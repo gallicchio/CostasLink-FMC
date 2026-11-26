@@ -1,5 +1,7 @@
 # CostasLink-FMC
 
+Low Latency (~10 ns) 5-6 GHz 3 km Radio Link for Quantum Position Verification
+
 **One low-latency 5–6 GHz radio link on an FMC card, with photon-detector inputs and Pockels-cell trigger outputs**,
 for quantum position verification. It follows [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2)
 (rev A), which measured 20.4 to 25 ns from its receive jack to its transmit jack. This board is designed for about 8
