@@ -1,0 +1,252 @@
+{
+ "key": "ina3221",
+ "mpn": "INA3221AIRGVR",
+ "package": {
+  "name": "RGV Package 16-Pin VQFN (RGV (VQFN, 16), 4.00mm × 4.00mm)",
+  "pins": 16,
+  "exposed_pad": "Thermal Pad: This pad must be connected to ground or left floating.",
+  "cite": "L2406: INA3221AIRGVR Active Production VQFN (RGV) | 16 2500 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "IN–3",
+   "kind": "ana",
+   "cite": "L163: IN–3 1 Analog input"
+  },
+  {
+   "num": "2",
+   "name": "IN+3",
+   "kind": "ana",
+   "cite": "L165: IN+3 2 Analog input Connect to supply side of the channel 3 shunt resistor."
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L153: GND 3 Analog Ground"
+  },
+  {
+   "num": "4",
+   "name": "VS",
+   "kind": "pwr",
+   "cite": "L171: VS 4 Analog Power supply, 2.7V to 5.5V."
+  },
+  {
+   "num": "5",
+   "name": "A0",
+   "kind": "in",
+   "cite": "L150: A0 5 Digital input"
+  },
+  {
+   "num": "6",
+   "name": "SCL",
+   "kind": "in",
+   "cite": "L167: SCL 6 Digital input Serial bus clock line; open-drain input."
+  },
+  {
+   "num": "7",
+   "name": "SDA",
+   "kind": "od",
+   "cite": "L168: SDA 7 Digital I/O Serial bus data line; open-drain input/output."
+  },
+  {
+   "num": "8",
+   "name": "Warning",
+   "kind": "od",
+   "cite": "L172: Warning 8 Digital output Averaged measurement warning alert; open-drain output."
+  },
+  {
+   "num": "9",
+   "name": "Critical",
+   "kind": "od",
+   "cite": "L152: Critical 9 Digital output Conversion-triggered critical alert; open-drain output."
+  },
+  {
+   "num": "10",
+   "name": "PV",
+   "kind": "od",
+   "cite": "L166: PV 10 Digital output Power valid alert; open-drain output."
+  },
+  {
+   "num": "11",
+   "name": "IN–1",
+   "kind": "ana",
+   "cite": "L155: IN–1 11 Analog input"
+  },
+  {
+   "num": "12",
+   "name": "IN+1",
+   "kind": "ana",
+   "cite": "L157: IN+1 12 Analog input Connect to supply side of the channel 1 shunt resistor."
+  },
+  {
+   "num": "13",
+   "name": "TC",
+   "kind": "od",
+   "cite": "L169: TC 13 Digital output Timing control alert; open-drain output."
+  },
+  {
+   "num": "14",
+   "name": "IN–2",
+   "kind": "ana",
+   "cite": "L159: IN–2 14 Analog input"
+  },
+  {
+   "num": "15",
+   "name": "IN+2",
+   "kind": "ana",
+   "cite": "L161: IN+2 15 Analog input Connect to supply side of the channel 2 shunt resistor."
+  },
+  {
+   "num": "16",
+   "name": "VPU",
+   "kind": "pwr",
+   "cite": "L170: VPU 16 Analog input Pull-up supply voltage used to bias power valid output circuitry."
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "gnd",
+   "cite": "L173: Thermal - - This pad must be connected to ground or left floating."
+  }
+ ],
+ "supplies": {
+  "VS": {
+   "vmin": 2.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L224: Operating supply voltage 2.7 5.5 V",
+    "L186: Voltage Supply, VS 6 V"
+   ]
+  },
+  "VPU": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": 26,
+   "cite": [
+    "L170: VPU 16 Analog input Pull-up supply voltage used to bias power valid output circuitry.",
+    "L190: VPU 26"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN+1",
+    "IN–1",
+    "IN+2",
+    "IN–2",
+    "IN+3",
+    "IN–3"
+   ],
+   "what": "absolute maximum analog input, differential (VIN+) – (VIN–)",
+   "value": "–26 to 26 V",
+   "cite": "L187: Differential (VIN+) – (VIN–)(2) –26 26"
+  },
+  {
+   "pins": [
+    "IN+1",
+    "IN–1",
+    "IN+2",
+    "IN–2",
+    "IN+3",
+    "IN–3"
+   ],
+   "what": "absolute maximum analog input, common-mode (VIN+) + (VIN–) / 2",
+   "value": "–0.3 to 26 V",
+   "cite": "L189: Analog inputs Common-mode (VIN+) + (VIN–) / 2 –0.3 26 V"
+  },
+  {
+   "pins": [
+    "IN+1",
+    "IN–1",
+    "IN+2",
+    "IN–2",
+    "IN+3",
+    "IN–3"
+   ],
+   "what": "the voltage at these pins must not exceed the range of –0.3V to +26V",
+   "value": "–0.3V to +26V",
+   "cite": "L208: (2) VIN+ and VIN– can have a differential voltage of –26V to +26V; however, the voltage at these pins must not exceed the range of –0.3V"
+  },
+  {
+   "pins": [
+    "VPU"
+   ],
+   "what": "absolute maximum VPU voltage (listed under analog inputs)",
+   "value": "26 V",
+   "cite": "L190: VPU 26"
+  },
+  {
+   "pins": [
+    "Critical",
+    "Warning",
+    "PV"
+   ],
+   "what": "absolute maximum digital output voltage: critical, warning, power valid",
+   "value": "6 V",
+   "cite": "L191: Critical, warning, power valid 6"
+  },
+  {
+   "pins": [
+    "TC"
+   ],
+   "what": "absolute maximum digital output voltage: timing control",
+   "value": "26 V",
+   "cite": "L193: Timing control 26"
+  },
+  {
+   "pins": [
+    "SDA"
+   ],
+   "what": "absolute maximum serial bus voltage, data line",
+   "value": "(GND – 0.3) to 6 V",
+   "cite": "L194: Data line, SDA (GND – 0.3) 6"
+  },
+  {
+   "pins": [
+    "SCL"
+   ],
+   "what": "absolute maximum serial bus voltage, clock line",
+   "value": "(GND – 0.3) to 6 V",
+   "cite": "L196: Clock line, SCL (GND – 0.3) 6"
+  },
+  {
+   "pins": [
+    "IN+1",
+    "IN–1",
+    "IN+2",
+    "IN–2",
+    "IN+3",
+    "IN–3",
+    "VS",
+    "VPU",
+    "A0",
+    "SCL",
+    "SDA",
+    "Warning",
+    "Critical",
+    "PV",
+    "TC"
+   ],
+   "what": "absolute maximum input current, into any pin",
+   "value": "5 mA",
+   "cite": "L197: Input, into any pin 5"
+  },
+  {
+   "pins": [
+    "Critical",
+    "Warning",
+    "PV",
+    "TC",
+    "SDA"
+   ],
+   "what": "absolute maximum open-drain digital output current",
+   "value": "10 mA",
+   "cite": "L199: Open-drain, digital output 10"
+  }
+ ],
+ "notes": "One package (RGV, 16-pin VQFN); Table 5-1 (L145-L174) used, checked against Figure 5-1 (L122-L140; the minus signs of IN–1, IN–2, IN–3 are lost in the text of the drawing). The table writes IN–n with an en dash. The Type column calls VS and GND 'Analog' and VPU 'Analog input'; VPU is described as the pull-up supply voltage that biases the power-valid output, so it is kind pwr here and listed in supplies with only its absolute maximum (26 V; the sheet gives no recommended range for it). SDA is an open-drain input/output (kind od); SCL is an input. Critical, Warning, PV and TC are open-drain outputs; TC is rated 26 V, the other three 6 V. A0 (address pin: connect to GND, SCL, SDA or VS) has no absolute maximum row of its own. The thermal pad may be grounded or left floating."
+}

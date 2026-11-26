@@ -1,0 +1,96 @@
+{
+ "key": "ad8317",
+ "mpn": "AD8317ACPZ-R7",
+ "package": {
+  "name": "8-Lead Lead Frame Chip Scale Package [LFCSP], 2 mm × 3 mm Body and 0.75 mm Package Height (CP-8-23)",
+  "pins": 8,
+  "exposed_pad": "Exposed pad must be connected to ground via a low impedance path",
+  "cite": "L1304: AD8317ACPZ-R7 −40°C to +85°C 8-Lead LFCSP, 7” Tape and Reel CP-8-23"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "INHI",
+   "kind": "ana",
+   "cite": "L267: 1 INHI RF Input."
+  },
+  {
+   "num": "2",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L268: 2 COMM Device Common. Connect to a low impedance ground plane."
+  },
+  {
+   "num": "3",
+   "name": "CLPF",
+   "kind": "ana",
+   "cite": "L269: 3 CLPF Loop Filter Capacitor."
+  },
+  {
+   "num": "4",
+   "name": "VSET",
+   "kind": "ana",
+   "cite": "L271: 4 VSET Setpoint Control Input for Controller Mode or Feedback Input for Measurement Mode."
+  },
+  {
+   "num": "5",
+   "name": "VOUT",
+   "kind": "ana",
+   "cite": "L272: 5 VOUT Measurement and Controller Output."
+  },
+  {
+   "num": "6",
+   "name": "TADJ",
+   "kind": "ana",
+   "cite": "L275: 6 TADJ Temperature Compensation Adjustment."
+  },
+  {
+   "num": "7",
+   "name": "VPOS",
+   "kind": "pwr",
+   "cite": "L277: 7 VPOS Positive Supply Voltage: 3.0 V to 5.5 V."
+  },
+  {
+   "num": "8",
+   "name": "INLO",
+   "kind": "ana",
+   "cite": "L278: 8 INLO RF Common for INHI. AC-coupled RF common."
+  },
+  {
+   "num": "EP",
+   "name": "EPAD",
+   "kind": "gnd",
+   "cite": "L279: EPAD Exposed Pad. Exposed pad must be connected to ground via a low impedance path."
+  }
+ ],
+ "supplies": {
+  "VPOS": {
+   "vmin": 3.0,
+   "vmax": 5.5,
+   "absmax": 5.7,
+   "cite": [
+    "L207: Supply Voltage 3.0 5.5 V",
+    "L226: Supply Voltage, VPOS 5.7 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "VSET"
+   ],
+   "what": "absolute maximum VSET voltage",
+   "value": "0 V to VPOS",
+   "cite": "L228: VSET Voltage 0 V to VPOS"
+  },
+  {
+   "pins": [
+    "INHI"
+   ],
+   "what": "absolute maximum input power (single-ended, referenced to 50 Ω)",
+   "value": "12 dBm",
+   "cite": "L230: Input Power (Single-Ended, Referenced 12 dBm"
+  }
+ ],
+ "notes": "Only one package in the sheet (8-lead LFCSP, CP-8-23); pin table is Table 3. The die pad table (L1245 region) was not used. No absolute maximum rows for TADJ, CLPF or VOUT are given."
+}

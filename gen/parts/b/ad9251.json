@@ -1,0 +1,569 @@
+{
+ "key": "ad9251",
+ "mpn": "AD9251BCPZ-80",
+ "package": {
+  "name": "64-Lead Lead Frame Chip Scale Package [LFCSP] (CP-64-17)",
+  "pins": 64,
+  "exposed_pad": "Exposed paddle (Pin 0, GND) is the only ground connection for the chip. Must be connected to PCB AGND.",
+  "cite": "L2378: AD9251BCPZ-80 –40°C to +85°C 64-Lead Lead Frame Chip Scale Package [LFCSP] CP-64-17"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "CLK+",
+   "kind": "lvds_in",
+   "cite": "L526: CLK+ 1"
+  },
+  {
+   "num": "2",
+   "name": "CLK−",
+   "kind": "lvds_in",
+   "cite": "L527: CLK– 2"
+  },
+  {
+   "num": "3",
+   "name": "SYNC",
+   "kind": "in",
+   "cite": "L528: SYNC 3"
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L529: NC 4"
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L530: NC 5"
+  },
+  {
+   "num": "6",
+   "name": "D0B",
+   "kind": "out",
+   "cite": "L531: (LSB) D0B 6"
+  },
+  {
+   "num": "7",
+   "name": "D1B",
+   "kind": "out",
+   "cite": "L532: D1B 7"
+  },
+  {
+   "num": "8",
+   "name": "D2B",
+   "kind": "out",
+   "cite": "L533: D2B 8"
+  },
+  {
+   "num": "9",
+   "name": "D3B",
+   "kind": "out",
+   "cite": "L534: D3B 9"
+  },
+  {
+   "num": "10",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "cite": "L535: DRVDD 10"
+  },
+  {
+   "num": "11",
+   "name": "D4B",
+   "kind": "out",
+   "cite": "L536: D4B 11"
+  },
+  {
+   "num": "12",
+   "name": "D5B",
+   "kind": "out",
+   "cite": "L537: D5B 12"
+  },
+  {
+   "num": "13",
+   "name": "D6B",
+   "kind": "out",
+   "cite": "L538: D6B 13"
+  },
+  {
+   "num": "14",
+   "name": "D7B",
+   "kind": "out",
+   "cite": "L539: D7B 14"
+  },
+  {
+   "num": "15",
+   "name": "D8B",
+   "kind": "out",
+   "cite": "L540: D8B 15"
+  },
+  {
+   "num": "16",
+   "name": "D9B",
+   "kind": "out",
+   "cite": "L541: D9B 16"
+  },
+  {
+   "num": "17",
+   "name": "D10B",
+   "kind": "out",
+   "cite": "L543: D10B 17"
+  },
+  {
+   "num": "18",
+   "name": "D11B",
+   "kind": "out",
+   "cite": "L544: D11B 18"
+  },
+  {
+   "num": "19",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "cite": "L545: DRVDD 19"
+  },
+  {
+   "num": "20",
+   "name": "D12B",
+   "kind": "out",
+   "cite": "L546: D12B 20"
+  },
+  {
+   "num": "21",
+   "name": "D13B",
+   "kind": "out",
+   "cite": "L547: (MSB) D13B 21"
+  },
+  {
+   "num": "22",
+   "name": "ORB",
+   "kind": "out",
+   "cite": "L548: ORB 22"
+  },
+  {
+   "num": "23",
+   "name": "DCOB",
+   "kind": "out",
+   "cite": "L549: DCOB 23"
+  },
+  {
+   "num": "24",
+   "name": "DCOA",
+   "kind": "out",
+   "cite": "L550: DCOA 24"
+  },
+  {
+   "num": "25",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L551: NC 25"
+  },
+  {
+   "num": "26",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L552: NC 26"
+  },
+  {
+   "num": "27",
+   "name": "D0A",
+   "kind": "out",
+   "cite": "L553: (LSB) D0A 27"
+  },
+  {
+   "num": "28",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "cite": "L554: DRVDD 28"
+  },
+  {
+   "num": "29",
+   "name": "D1A",
+   "kind": "out",
+   "cite": "L555: D1A 29"
+  },
+  {
+   "num": "30",
+   "name": "D2A",
+   "kind": "out",
+   "cite": "L556: D2A 30"
+  },
+  {
+   "num": "31",
+   "name": "D3A",
+   "kind": "out",
+   "cite": "L557: D3A 31"
+  },
+  {
+   "num": "32",
+   "name": "D4A",
+   "kind": "out",
+   "cite": "L558: D4A 32"
+  },
+  {
+   "num": "33",
+   "name": "D5A",
+   "kind": "out",
+   "cite": "L541: 33 D5A"
+  },
+  {
+   "num": "34",
+   "name": "D6A",
+   "kind": "out",
+   "cite": "L540: 34 D6A"
+  },
+  {
+   "num": "35",
+   "name": "D7A",
+   "kind": "out",
+   "cite": "L539: 35 D7A"
+  },
+  {
+   "num": "36",
+   "name": "D8A",
+   "kind": "out",
+   "cite": "L538: 36 D8A"
+  },
+  {
+   "num": "37",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "cite": "L537: 37 DRVDD"
+  },
+  {
+   "num": "38",
+   "name": "D9A",
+   "kind": "out",
+   "cite": "L536: 38 D9A"
+  },
+  {
+   "num": "39",
+   "name": "D10A",
+   "kind": "out",
+   "cite": "L535: 39 D10A"
+  },
+  {
+   "num": "40",
+   "name": "D11A",
+   "kind": "out",
+   "cite": "L534: 40 D11A"
+  },
+  {
+   "num": "41",
+   "name": "D12A",
+   "kind": "out",
+   "cite": "L533: 41 D12A"
+  },
+  {
+   "num": "42",
+   "name": "D13A",
+   "kind": "out",
+   "cite": "L532: 42 D13A (MSB)"
+  },
+  {
+   "num": "43",
+   "name": "ORA",
+   "kind": "out",
+   "cite": "L531: 43 ORA"
+  },
+  {
+   "num": "44",
+   "name": "SDIO/DCS",
+   "kind": "io",
+   "cite": "L530: 44 SDIO/DCS"
+  },
+  {
+   "num": "45",
+   "name": "SCLK/DFS",
+   "kind": "in",
+   "cite": "L529: 45 SCLK/DFS"
+  },
+  {
+   "num": "46",
+   "name": "CSB",
+   "kind": "in",
+   "cite": "L528: 46 CSB"
+  },
+  {
+   "num": "47",
+   "name": "OEB",
+   "kind": "in",
+   "cite": "L527: 47 OEB"
+  },
+  {
+   "num": "48",
+   "name": "PDWN",
+   "kind": "in",
+   "cite": "L526: 48 PDWN"
+  },
+  {
+   "num": "49",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L524: 49 AVDD"
+  },
+  {
+   "num": "50",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L523: 50 AVDD"
+  },
+  {
+   "num": "51",
+   "name": "VIN+A",
+   "kind": "ana",
+   "cite": "L522: 51 VIN+A"
+  },
+  {
+   "num": "52",
+   "name": "VIN−A",
+   "kind": "ana",
+   "cite": "L521: 52 VIN–A"
+  },
+  {
+   "num": "53",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L520: 53 AVDD"
+  },
+  {
+   "num": "54",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L519: 54 AVDD"
+  },
+  {
+   "num": "55",
+   "name": "VREF",
+   "kind": "ana",
+   "cite": "L518: 55 VREF"
+  },
+  {
+   "num": "56",
+   "name": "SENSE",
+   "kind": "ana",
+   "cite": "L517: 56 SENSE"
+  },
+  {
+   "num": "57",
+   "name": "VCM",
+   "kind": "ana",
+   "cite": "L516: 57 VCM"
+  },
+  {
+   "num": "58",
+   "name": "RBIAS",
+   "kind": "ana",
+   "cite": "L515: 58 RBIAS"
+  },
+  {
+   "num": "59",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L514: 59 AVDD"
+  },
+  {
+   "num": "60",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L513: 60 AVDD"
+  },
+  {
+   "num": "61",
+   "name": "VIN−B",
+   "kind": "ana",
+   "cite": "L512: 61 VIN–B"
+  },
+  {
+   "num": "62",
+   "name": "VIN+B",
+   "kind": "ana",
+   "cite": "L511: 62 VIN+B"
+  },
+  {
+   "num": "63",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L510: 63 AVDD"
+  },
+  {
+   "num": "64",
+   "name": "AVDD",
+   "kind": "pwr",
+   "cite": "L509: 64 AVDD"
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L571: 0 GND Exposed paddle is the only ground connection for the chip. Must be connected to PCB AGND."
+  }
+ ],
+ "supplies": {
+  "AVDD": {
+   "vmin": 1.7,
+   "vmax": 1.9,
+   "absmax": 2.0,
+   "cite": [
+    "L190: AVDD Full 1.7 1.8 1.9",
+    "L457: AVDD to AGND −0.3 V to +2.0 V"
+   ]
+  },
+  "DRVDD": {
+   "vmin": 1.7,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L191: DRVDD Full 1.7 3.6",
+    "L458: DRVDD to AGND −0.3 V to +3.9 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "VIN+A",
+    "VIN+B",
+    "VIN−A",
+    "VIN−B"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L459: VIN+A, VIN+B, VIN−A, VIN−B to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "CLK+",
+    "CLK−"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L460: CLK+, CLK− to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "SYNC"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L461: SYNC to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "VREF"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L463: VREF to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "SENSE"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L465: SENSE to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "VCM"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L466: VCM to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "RBIAS"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to AVDD + 0.2 V",
+   "cite": "L468: RBIAS to AGND −0.3 V to AVDD + 0.2 V"
+  },
+  {
+   "pins": [
+    "CSB"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L469: CSB to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "SCLK/DFS"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L470: SCLK/DFS to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "SDIO/DCS"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L472: SDIO/DCS to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "OEB"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L474: OEB to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "PDWN"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L476: PDWN to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "D0A",
+    "D1A",
+    "D2A",
+    "D3A",
+    "D4A",
+    "D5A",
+    "D6A",
+    "D7A",
+    "D8A",
+    "D9A",
+    "D10A",
+    "D11A",
+    "D12A",
+    "D13A",
+    "D0B",
+    "D1B",
+    "D2B",
+    "D3B",
+    "D4B",
+    "D5B",
+    "D6B",
+    "D7B",
+    "D8B",
+    "D9B",
+    "D10B",
+    "D11B",
+    "D12B",
+    "D13B"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L478: D0A/D0B through D13A/D13B to AGND −0.3 V to DRVDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "DCOA",
+    "DCOB"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "−0.3 V to DRVDD + 0.3 V",
+   "cite": "L480: DCOA/DCOB to AGND −0.3 V to DRVDD + 0.3 V"
+  }
+ ],
+ "notes": "Only one package (64-lead LFCSP, CP-64-17). Per-pin citations are to the pin drawing (Figure 5, L509-L558), which gives one number per name; Table 8 (L571-L610) agrees with it. The sheet numbers the exposed paddle as pin 0, GND: it is the only ground connection. The minus in CLK−, VIN−A, VIN−B is U+2212 in Table 8 and an en dash in the drawing; names here follow Table 8. CLK+/CLK− are a differential encode clock that the sheet says accepts PECL, LVDS or 1.8 V CMOS: kind lvds_in is a judgement. SENSE is a reference-mode select tied to analog levels (kind ana). NC pins 4, 5, 25, 26 are 'Do Not Connect'. ORA and ORB have no row in the absolute maximum table."
+}

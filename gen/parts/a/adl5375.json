@@ -1,0 +1,652 @@
+{
+ "key": "adl5375",
+ "value": "ADL5375-05",
+ "mpn": "ADL5375-05ACPZ-R7",
+ "maker": "Analog Devices",
+ "lcsc": "C579150",
+ "datasheet": {
+  "file": "datasheets/rf/adl5375.pdf",
+  "text": "datasheets/txt/adl5375.txt",
+  "doc": "ADL5375 Rev. D",
+  "date": "2014-06",
+  "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5375.pdf",
+  "cite": [
+   "L46: Rev. D",
+   "L75: 6/14—Rev. C to Rev. D"
+  ],
+  "note": "fetched 2026-11-25; byte-identical to the copy the earlier board used"
+ },
+ "package": {
+  "name": "CP-24-7, 24-lead LFCSP_WQ, 4 x 4 mm body, 0.5 mm pitch, exposed pad 2.50 mm square",
+  "pins": 24,
+  "exposed_pad": "ground plane, through a low impedance path (nine vias under it on the maker's board)",
+  "kicad_footprint": "Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm",
+  "kicad_note": "exists in the installed KiCad 10 library; body 4.00, pitch 0.50, pad 2.50 as the drawing (pad 2.45 to 2.65)",
+  "cite": [
+   "L2901: ADL5375-05ACPZ-R7 −40°C to +85°C 24-Lead LFCSP_WQ, 7” Tape and Reel CP-24-7 1,500",
+   "L2894: Figure 81. 24-Lead Lead Frame Chip Scale Package [LFCSP_WQ]",
+   "L2895: 4 mm × 4 mm Body, Very Very Thin Quad",
+   "L2863: 4.00 SQ",
+   "L2868: BSC",
+   "L2871: 2.50 SQ",
+   "L1800: on the circuit board, they should be stitched together with nine"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "DSOP",
+   "kind": "in",
+   "domain": "VPS1",
+   "cite": [
+    "L346: DSOP 1",
+    "L372: 1 DSOP Output Disable. A logic high on this pin disables the RF output. Connect this pin to ground or leave it"
+   ],
+   "note": "thresholds are fixed voltages (2.0 V, 0.8 V); VPS1 and VPS2 are one 5 V supply and the data sheet does not say which pin powers this input"
+  },
+  {
+   "num": "2",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L347: COMM 2",
+    "L374: 2, 5, 8, 11, 12, COMM Input Common Pins. Connect to the ground plane via a low impedance path."
+   ]
+  },
+  {
+   "num": "3",
+   "name": "LOIP",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L348: LOIP 3",
+    "L376: 3, 4 LOIP, LOIN Local Oscillator Inputs."
+   ]
+  },
+  {
+   "num": "4",
+   "name": "LOIN",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L349: LOIN 4",
+    "L376: 3, 4 LOIP, LOIN Local Oscillator Inputs."
+   ]
+  },
+  {
+   "num": "5",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L350: COMM 5",
+    "L374: 2, 5, 8, 11, 12, COMM Input Common Pins. Connect to the ground plane via a low impedance path."
+   ]
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L351: NC 6",
+    "L381: 6, 7, 13, 15, NC No Connect. These pins can be left open or tied to ground."
+   ]
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L354: NC 7",
+    "L381: 6, 7, 13, 15, NC No Connect. These pins can be left open or tied to ground."
+   ]
+  },
+  {
+   "num": "8",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L355: COMM 8",
+    "L374: 2, 5, 8, 11, 12, COMM Input Common Pins. Connect to the ground plane via a low impedance path."
+   ]
+  },
+  {
+   "num": "9",
+   "name": "QBBN",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L356: QBBN 9",
+    "L382: 9, 10, 21, 22 QBBN, QBBP, Differential In-Phase and Quadrature Baseband Inputs. These high impedance inputs should be dc-"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "QBBP",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L357: QBBP 10",
+    "L382: 9, 10, 21, 22 QBBN, QBBP, Differential In-Phase and Quadrature Baseband Inputs. These high impedance inputs should be dc-"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L358: COMM 11",
+    "L374: 2, 5, 8, 11, 12, COMM Input Common Pins. Connect to the ground plane via a low impedance path."
+   ]
+  },
+  {
+   "num": "12",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L359: COMM 12",
+    "L374: 2, 5, 8, 11, 12, COMM Input Common Pins. Connect to the ground plane via a low impedance path."
+   ]
+  },
+  {
+   "num": "13",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L351: 13 NC",
+    "L381: 6, 7, 13, 15, NC No Connect. These pins can be left open or tied to ground."
+   ]
+  },
+  {
+   "num": "14",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L350: 14 COMM",
+    "L375: 14, 17, 19, 20, 23"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L349: 15 NC",
+    "L381: 6, 7, 13, 15, NC No Connect. These pins can be left open or tied to ground."
+   ]
+  },
+  {
+   "num": "16",
+   "name": "RFOUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L348: 16 RFOUT",
+    "L389: 16 RFOUT RF Output. Single-ended, 50 Ω internally biased RF output. RFOUT must be ac-coupled to the load."
+   ]
+  },
+  {
+   "num": "17",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L347: 17 COMM",
+    "L375: 14, 17, 19, 20, 23"
+   ]
+  },
+  {
+   "num": "18",
+   "name": "VPS1",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L346: 18 VPS1",
+    "L390: 18, 24 VPS1, VPS2 Positive Supply Voltage Pins. All pins should be connected to the same supply (VS)."
+   ]
+  },
+  {
+   "num": "19",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L343: 19 COMM",
+    "L375: 14, 17, 19, 20, 23"
+   ]
+  },
+  {
+   "num": "20",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L342: 20 COMM",
+    "L375: 14, 17, 19, 20, 23"
+   ]
+  },
+  {
+   "num": "21",
+   "name": "IBBP",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L341: 21 IBBP",
+    "L383: IBBP, IBBN biased to the recommended level depending on the version."
+   ]
+  },
+  {
+   "num": "22",
+   "name": "IBBN",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L340: 22 IBBN",
+    "L383: IBBP, IBBN biased to the recommended level depending on the version."
+   ]
+  },
+  {
+   "num": "23",
+   "name": "COMM",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L339: 23 COMM",
+    "L375: 14, 17, 19, 20, 23"
+   ]
+  },
+  {
+   "num": "24",
+   "name": "VPS2",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L338: 24 VPS2",
+    "L390: 18, 24 VPS1, VPS2 Positive Supply Voltage Pins. All pins should be connected to the same supply (VS)."
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L392: EP Exposed Paddle. Connect to the ground plane via a low impedance path.",
+    "L364: 2. CONNECT EXPOSED PAD TO THE GROUND LANE"
+   ]
+  }
+ ],
+ "supplies": {
+  "VPS1": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L295: Voltage 4.75 5.25 4.75 5.25 V",
+    "L312: Supply Voltage, VPOS 5.5 V",
+    "L294: POWER SUPPLIES Pin VPS1 and Pin VPS2"
+   ]
+  },
+  "VPS2": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L295: Voltage 4.75 5.25 4.75 5.25 V",
+    "L312: Supply Voltage, VPOS 5.5 V",
+    "L294: POWER SUPPLIES Pin VPS1 and Pin VPS2",
+    "L1784: Pin VPS1 and Pin VPS2 should be connected to the same 5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "DSOP"
+   ],
+   "domain": "VPS1",
+   "vih": {
+    "v": 2.0
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "input only. High disables the RF output. Table 2 gives no absolute maximum for DSOP; the text allows it tied to the positive supply, to ground, or left unconnected (unconnected = output enabled). Input current is not given.",
+   "cite": [
+    "L292: DSOP High Level (Logic 1) 2.0 2.0 V",
+    "L293: DSOP Low Level (Logic 0) 0.8 0.8 V",
+    "L1719: connected to the positive voltage supply, the output stage is",
+    "L1821: either tied to ground or left unconnected."
+   ]
+  }
+ ],
+ "current": {
+  "VPS1": {
+   "typ_ma": 194,
+   "max_ma": null,
+   "cond": "ADL5375-05, VS = 5 V, 25 C, DSOP low (output on): the total of VPS1 and VPS2, which the data sheet gives as one figure; 126 mA typical with DSOP high. No maximum is given.",
+   "cite": [
+    "L296: Supply Current DSOP = low 194 203 mA",
+    "L297: DSOP = high 126 127 mA"
+   ]
+  },
+  "VPS2": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "included in the VPS1 figure: the data sheet gives one supply current for both pins",
+   "cite": "L294: POWER SUPPLIES Pin VPS1 and Pin VPS2"
+  }
+ },
+ "defaults": "no registers. The RF output is on whenever DSOP is at ground or unconnected and off when DSOP is above 2 V; L372: 1 DSOP Output Disable. A logic high on this pin disables the RF output. Connect this pin to ground or leave it; L1820: DSOP exceeds 2 V. The output is enabled when the DSOP pin is",
+ "sequencing": "not stated in the data sheet (looked for 'sequenc', 'power-up', 'power up', 'ramp': nothing). The baseband pins' absolute range of 0 V to 2 V carries no condition on the supply; L314: IBBP, IBBN, QBBP, QBBN 0 V to 2 V",
+ "traps": [
+  "L299: The input bias level can vary as long as the voltages on the individual IBBP, IBBN, QBBP, and QBBN pins remain within the specified absolute voltage level. -- for the -05 that level is 0 V to 1 V on each pin (L280), so bias plus swing must stay inside 0 to 1 V: at most 2 V p-p differential about 0.5 V",
+  "The absolute maximum on the four baseband pins is 0 V to 2 V, with no negative excursion allowed. L314: IBBP, IBBN, QBBP, QBBN 0 V to 2 V",
+  "L387: 500 mV p-p on each pin. This results in a differential drive of 1 V p-p. These inputs are not self-biased -- and have to be externally biased (L388); an ac-coupled drive needs its own 0.5 V bias network",
+  "Each baseband input sources about 41 uA, so a high-resistance bias network shifts the common mode. L281: Input Bias Current Current sourcing from each baseband input 41 32 µA",
+  "The NC pins: the pin drawing says not to connect them, the pin table says open or ground. L363: 1. NC = NO CONNECT. DO NOT CONNECT TO THIS PIN.; L381: 6, 7, 13, 15, NC No Connect. These pins can be left open or tied to ground.",
+  "L1806: drive a 50 Ω load. The internal balun provides a low dc path to -- ground (L1807), so RFOUT must be ac-coupled: a dc level on the output line is shorted through the balun",
+  "DSOP needs 2.0 V for a high, so a 1.8 V logic pin cannot disable the output; a 2.5 V or 3.3 V one can. L292: DSOP High Level (Logic 1) 2.0 2.0 V",
+  "At 5.8 GHz the part is well below its headline figures: output P1dB 4.9 dBm (9.6 dBm at 3.5 GHz), output return loss only -7.4 dB, carrier feedthrough -19.5 dBm against -1.36 dBm of signal (18 dB down, un-nulled). L250: Output P1dB 4.9 4.4 dBm; L251: Output Return Loss −7.4 −8.6 dB; L252: Carrier Feedthrough −19.5 −16.7 dBm",
+  "L1717: For applications above 3 GHz, improved OIP2 and LO leakage -- may result from driving the LO input differentially (L1718); the characterization is single-ended at 0 dBm",
+  "LO absolute maximum is 13 dBm on LOIP and LOIN; the specified drive is -6 to +6 dBm. L316: LOIP and LOIN 13 dBm",
+  "The nulled carrier does not stay nulled over temperature: provide about +/-10 mV of offset adjustment per channel. L1872: range of approximately ±10 mV should be provided."
+ ],
+ "figures": {
+  "version": {
+   "value": "ADL5375-05: every figure here is from the ADL5375-05 column or the ADL5375-05 graphs",
+   "unit": "",
+   "cond": "the data sheet covers the -05 (500 mV bias) and the -15 (1500 mV bias)",
+   "cite": [
+    "L15: ADL5375-05: 500 mV",
+    "L271: ADL5375-05 ADL5375-15"
+   ]
+  },
+  "baseband input common mode (bias level)": {
+   "value": 0.5,
+   "unit": "V",
+   "typ": 0.5,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); must be applied externally, the inputs are not self-biased; footnote 1 lets it vary while each pin stays inside its absolute voltage level",
+   "cite": [
+    "L279: I/Q Input Bias Level 1 500 1500 mV",
+    "L1681: tor performance. The recommended dc voltage for the baseband",
+    "L388: and have to be externally biased."
+   ]
+  },
+  "baseband pin voltage range, operating": {
+   "value": 1.0,
+   "unit": "V",
+   "min": 0,
+   "max": 1,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); on each of IBBP, IBBN, QBBP, QBBN (bias plus signal)",
+   "cite": "L280: Absolute Voltage Level1 On Pin IBBP, Pin IBBN, Pin QBBP, Pin QBBN 0 1 1 2 V"
+  },
+  "baseband differential drive, nominal (characterized)": {
+   "value": 1.0,
+   "unit": "V p-p differential",
+   "cond": "500 mV p-p on each pin about the 0.5 V bias; the level every Table 1 figure is specified at. The data sheet does not use the words 'full scale'",
+   "cite": [
+    "L1808: in the characterization of the ADL5375 is 1 V p-p differential",
+    "L387: 500 mV p-p on each pin. This results in a differential drive of 1 V p-p."
+   ]
+  },
+  "baseband differential drive, largest inside the pin range (computed)": {
+   "value": 2.0,
+   "unit": "V p-p differential",
+   "cond": "arithmetic, not a data-sheet figure: a 0.5 V bias with each pin held inside 0 V to 1 V allows 1 V p-p per pin",
+   "cite": "not in the data sheet: computed from L279 (500 mV bias) and L280 (0 V to 1 V on each pin)"
+  },
+  "output P1dB at 5.8 GHz": {
+   "value": 4.9,
+   "unit": "dBm",
+   "typ": 4.9,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 5800 MHz, VS = 5 V, 25 C, LO 0 dBm single-ended, fBB 1 MHz; typical only",
+   "cite": [
+    "L247: LO = 5800 MHz",
+    "L250: Output P1dB 4.9 4.4 dBm"
+   ]
+  },
+  "baseband drive that reaches output P1dB at 5.8 GHz": {
+   "value": null,
+   "unit": "V p-p differential",
+   "cond": "not given. The graphs of output power against baseband differential input level (0.2 to 4 V p-p) are at fLO = 900, 2150 and 3500 MHz only (Figures 13, 14, 15); none at 5.8 GHz. See the extrapolated figure below.",
+   "cite": [
+    "L613: Figure 13. Second- and Third-Order Distortion, Carrier Feedthrough,",
+    "L665: Figure 14. Second- and Third-Order Distortion, Carrier Feedthrough,",
+    "L724: Figure 15. Second- and Third-Order Distortion, Carrier Feedthrough,"
+   ]
+  },
+  "baseband drive that reaches output P1dB at 5.8 GHz (extrapolated)": {
+   "value": 2.3,
+   "unit": "V p-p differential",
+   "cond": "arithmetic, not a data-sheet figure: -1.36 dBm at 1 V p-p and OP1dB 4.9 dBm; a straight line through the 1 V p-p point reaches 5.9 dBm (4.9 dBm compressed by 1 dB) at 7.26 dB more drive, 2.31 V p-p. That is more than the 2 V p-p that keeps the pins inside 0 V to 1 V",
+   "cite": "not in the data sheet: computed from L248 (output power) and L250 (output P1dB)"
+  },
+  "baseband differential input impedance": {
+   "value": 60,
+   "unit": "kohm",
+   "typ": 60,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version)",
+   "cite": [
+    "L283: Differential Input 60 100 kΩ",
+    "L284: Impedance"
+   ]
+  },
+  "baseband input bias current": {
+   "value": 41,
+   "unit": "uA",
+   "typ": 41,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); sourced from each baseband input",
+   "cite": "L281: Input Bias Current Current sourcing from each baseband input 41 32 µA"
+  },
+  "baseband bandwidth, 0.1 dB": {
+   "value": 95,
+   "unit": "MHz",
+   "typ": 95,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 1900 MHz, baseband input 500 mV p-p sine wave",
+   "cite": [
+    "L285: Bandwidth (0.1 dB) LO = 1900 MHz, baseband input = 95 80 MHz",
+    "L286: 500 mV p-p sine wave"
+   ]
+  },
+  "baseband bandwidth, 3 dB": {
+   "value": 750,
+   "unit": "MHz",
+   "min": 750,
+   "cond": "from the Features list only (\"≥ 750 MHz\", no version, no conditions); Table 1 gives only the 0.1 dB bandwidth",
+   "cite": "L12: IQ3dB bandwidth: ≥ 750 MHz"
+  },
+  "absolute maximum on the baseband pins": {
+   "value": 2.0,
+   "unit": "V",
+   "min": 0,
+   "max": 2,
+   "cond": "IBBP, IBBN, QBBP, QBBN, both versions: 0 V to 2 V",
+   "cite": "L314: IBBP, IBBN, QBBP, QBBN 0 V to 2 V"
+  },
+  "output power at 5.8 GHz for 1 V p-p differential drive": {
+   "value": -1.36,
+   "unit": "dBm",
+   "typ": -1.36,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 5800 MHz, single sideband, VS = 5 V, 25 C, LO 0 dBm, fBB 1 MHz",
+   "cite": "L248: Output Power, POUT VIQ = 1 V p-p differential −1.36 0.16 dBm"
+  },
+  "modulator voltage gain at 5.8 GHz": {
+   "value": -5.3,
+   "unit": "dB",
+   "typ": -5.3,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); RF output divided by baseband input voltage",
+   "cite": "L249: Modulator Voltage Gain RF output divided by baseband input voltage −5.3 −3.8 dB"
+  },
+  "output return loss at 5.8 GHz": {
+   "value": -7.4,
+   "unit": "dB",
+   "typ": -7.4,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 5800 MHz",
+   "cite": "L251: Output Return Loss −7.4 −8.6 dB"
+  },
+  "LO drive level": {
+   "value": 0,
+   "unit": "dBm",
+   "min": -6,
+   "typ": 0,
+   "max": 6,
+   "cond": "single-ended into LOIP with LOIN ac-coupled to ground; characterized at 0 dBm. Absolute maximum 13 dBm",
+   "cite": [
+    "L274: LO Drive Level Characterization performed at typical level −6 0 +6 −6 0 +6 dBm",
+    "L316: LOIP and LOIN 13 dBm",
+    "L1799: of the ADL5375, is 0 dBm."
+   ]
+  },
+  "LO input return loss": {
+   "value": -10,
+   "unit": "dB",
+   "max": -10,
+   "cond": "specified only for 500 MHz < fLO < 3.3 GHz; at 5.8 GHz only the graph (Figure 8) applies, not read here",
+   "cite": [
+    "L275: Input Return Loss 500 MHz < fLO < 3.3 GHz ≤−10 ≤−10 dB",
+    "L522: Figure 8. Return Loss of LOIP (LOIN AC-Coupled to Ground) S11 and RFOUT"
+   ]
+  },
+  "carrier feedthrough at 5.8 GHz": {
+   "value": -19.5,
+   "unit": "dBm",
+   "typ": -19.5,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 5800 MHz, un-nulled, 25 C",
+   "cite": "L252: Carrier Feedthrough −19.5 −16.7 dBm"
+  },
+  "carrier feedthrough at 5.8 GHz, spread over devices and temperature": {
+   "value": "-25 to -16",
+   "unit": "dBm",
+   "cond": "read from figure 9 at 5.8 GHz, +/- 2 dB: about -17 dBm at +85 C, -21 dBm at +25 C, -24 dBm at -40 C, each a band about 3 dB wide over the devices shown; un-nulled",
+   "cite": "L557: Figure 9. Carrier Feedthrough vs. LO Frequency (fLO) and Temperature;"
+  },
+  "carrier feedthrough at 5.8 GHz after nulling at 25 C": {
+   "value": "-71 at 25 C; -30 to -24 at -40 C and +85 C",
+   "unit": "dBm",
+   "cond": "read from figure 10 at 5.8 GHz, +/- 3 dB: the null made at 25 C holds near -71 dBm at 25 C and is lost at the temperature extremes",
+   "cite": "L613: Figure 10. Carrier Feedthrough vs. LO Frequency (fLO) and Temperature"
+  },
+  "sideband suppression at 5.8 GHz": {
+   "value": -38.2,
+   "unit": "dBc",
+   "typ": -38.2,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); LO = 5800 MHz, no gain or phase trim",
+   "cite": "L253: Sideband Suppression −38.2 −39 dBc"
+  },
+  "sideband suppression at 5.8 GHz, spread over devices and temperature": {
+   "value": "-44 to -35",
+   "unit": "dBc",
+   "cond": "read from figure 11 at 5.8 GHz, +/- 3 dB, -40 C to +85 C, multiple devices",
+   "cite": "L665: Figure 11. Sideband Suppression vs. LO Frequency (fLO) and Temperature;"
+  },
+  "quadrature error at 5.8 GHz": {
+   "value": -0.51,
+   "unit": "degrees",
+   "typ": -0.51,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version)",
+   "cite": "L254: Quadrature Error −0.51 −0.50 Degrees"
+  },
+  "I/Q amplitude balance at 5.8 GHz": {
+   "value": -0.05,
+   "unit": "dB",
+   "typ": -0.05,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version)",
+   "cite": "L255: I/Q Amplitude Balance −0.05 −0.70 dB"
+  },
+  "output IP3 at 5.8 GHz": {
+   "value": 14.6,
+   "unit": "dBm",
+   "typ": 14.6,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); f1BB 3.5 MHz, f2BB 4.5 MHz, 0.5 V p-p differential per tone",
+   "cite": [
+    "L264: Output IP3 f1BB = 3.5 MHz, f2BB = 4.5 MHz, baseband I/Q 14.6 11.2 dBm",
+    "L265: amplitude per tone = 0.5 V p-p differential"
+   ]
+  },
+  "output IP2 at 5.8 GHz": {
+   "value": 39.1,
+   "unit": "dBm",
+   "typ": 39.1,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); f1BB 3.5 MHz, f2BB 4.5 MHz, 0.5 V p-p differential per tone",
+   "cite": "L262: Output IP2 f1BB = 3.5 MHz, f2BB = 4.5 MHz, baseband I/Q 39.1 38.7 dBm"
+  },
+  "noise floor at 5.8 GHz": {
+   "value": -153.0,
+   "unit": "dBm/Hz",
+   "typ": -153.0,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); I/Q inputs 0 V differential with dc bias only, 20 MHz carrier offset",
+   "cite": "L266: Noise Floor I/Q inputs = 0 V differential with a dc bias −153.0 −153.4 dBm/Hz"
+  },
+  "DSOP turn-on settling time": {
+   "value": 220,
+   "unit": "ns",
+   "typ": 220,
+   "cond": "DSOP high to low, to 90% of envelope; typical only. The text says approximately 200 ns",
+   "cite": [
+    "L290: Turn-On Settling Time DSOP high to low (90% of envelope) 220 220 ns",
+    "L1820: output power being restored is approximately 200 ns."
+   ]
+  },
+  "DSOP turn-off settling time": {
+   "value": 100,
+   "unit": "ns",
+   "typ": 100,
+   "cond": "DSOP low to high, to 10% of envelope; typical only. The text says less than 100 ns",
+   "cite": [
+    "L291: Turn-Off Settling Time DSOP low to high (10% of envelope) 100 100 ns",
+    "L1822: than 100 ns."
+   ]
+  },
+  "DSOP off isolation": {
+   "value": 84,
+   "unit": "dB",
+   "typ": 84,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); POUT (DSOP low) - POUT (DSOP high); LO leakage with DSOP high -55 dBm at LO = 2150 MHz (not given at 5.8 GHz)",
+   "cite": [
+    "L288: Off Isolation POUT (DSOP low) − POUT (DSOP high) 84 85 dB",
+    "L289: DSOP high, LO leakage, LO = 2150 MHz −55 −53 dBm"
+   ]
+  },
+  "supply current, output enabled": {
+   "value": 194,
+   "unit": "mA",
+   "typ": 194,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); DSOP low, VS = 5 V, 25 C; no maximum given",
+   "cite": "L296: Supply Current DSOP = low 194 203 mA"
+  },
+  "supply current, output disabled": {
+   "value": 126,
+   "unit": "mA",
+   "typ": 126,
+   "cond": "ADL5375-05 column of Table 1 (the -15 column is the other version); DSOP high",
+   "cite": "L297: DSOP = high 126 127 mA"
+  },
+  "internal power dissipation, absolute maximum": {
+   "value": 1500,
+   "unit": "mW",
+   "cond": "ADL5375-05; thetaJA 54 C/W with the paddle soldered down, maximum junction temperature 150 C",
+   "cite": [
+    "L320: ADL5375-05 1500 mW",
+    "L322: θJA (Exposed Paddle Soldered Down)1 54°C/W",
+    "L324: Maximum Junction Temperature 150°C"
+   ]
+  }
+ },
+ "notes": "ADL5375-05 only. All Table 1 figures are typical at VS = 5 V, 25 C, LO 0 dBm single-ended, 1 V p-p differential baseband at 1 MHz; the table has no minimum or maximum at 5.8 GHz. L98: VS = 5 V; TA = 25°C; LO = 0 dBm single-ended drive; baseband I/Q amplitude = 1 V p-p differential sine waves in quadrature with a"
+}

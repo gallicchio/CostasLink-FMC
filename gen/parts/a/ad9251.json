@@ -1,0 +1,1270 @@
+{
+ "key": "ad9251",
+ "value": "AD9251-80",
+ "mpn": "AD9251BCPZ-80",
+ "maker": "Analog Devices",
+ "lcsc": "C653380",
+ "datasheet": {
+  "file": "datasheets/rf/ad9251.pdf",
+  "text": "datasheets/txt/ad9251.txt",
+  "doc": "AD9251 Rev. C (D07938-6/21(C))",
+  "date": "2021-06",
+  "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD9251.pdf",
+  "cite": [
+   "L114: 6/2021—Rev. B to Rev. C Change",
+   "L2400: D07938-6/21(C)"
+  ]
+ },
+ "package": {
+  "name": "CP-64-17, 64-lead LFCSP, 9 x 9 mm body, 0.75 mm high, 0.50 mm pitch, exposed pad 6.20 mm square",
+  "pins": 64,
+  "exposed_pad": "the only ground connection of the chip (pin 0); must be soldered to the AGND plane",
+  "kicad_footprint": "Package_DFN_QFN:QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm",
+  "kicad_note": "No footprint in the installed KiCad 10 library has this pad: the drawing gives the exposed pad as 6.10 / 6.20 / 6.30 mm square, the library's 64-lead 9 x 9 mm 0.5 mm footprints have 6.0 mm (Package_DFN_QFN:QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm, the nearest) or 5.21 mm (Package_CSP:LFCSP-64-1EP_9x9mm_P0.5mm_EP5.21x5.21mm). Leads 0.18 to 0.30 wide, 0.35 to 0.45 long. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L2378: AD9251BCPZ-80 –40°C to +85°C 64-Lead Lead Frame Chip Scale Package [LFCSP] CP-64-17",
+   "L2369: Figure 59. 64-Lead Lead Frame Chip Scale Package [LFCSP]",
+   "L2370: 9 mm × 9 mm Body and 0.75 mm Package Height",
+   "L2330: 9.00 SQ",
+   "L2342: 0.50",
+   "L2343: 6.20 SQ",
+   "L456: Parameter Rating The exposed paddle is the only ground connection for the chip.",
+   "L457: AVDD to AGND −0.3 V to +2.0 V The exposed paddle must be soldered to the AGND plane of the"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "CLK+",
+   "kind": "in",
+   "domain": "AVDD",
+   "note": "differential clock input, biased inside to 0.9 V; not a DRVDD logic pin",
+   "cite": [
+    "L526: CLK+ 1",
+    "L572: 1, 2 CLK+, CLK− Differential Encode Clock. PECL, LVDS,"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "CLK-",
+   "kind": "in",
+   "domain": "AVDD",
+   "note": "printed CLK– / CLK−",
+   "cite": [
+    "L527: CLK– 2",
+    "L572: 1, 2 CLK+, CLK− Differential Encode Clock. PECL, LVDS,"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "SYNC",
+   "kind": "in",
+   "domain": "DRVDD",
+   "note": "30 k pull-down inside",
+   "cite": [
+    "L528: SYNC 3",
+    "L573: 3 SYNC Digital Input. SYNC input to clock divider."
+   ]
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "the table says Do Not Connect",
+   "cite": [
+    "L529: NC 4",
+    "L574: 4, 5, 25, 26 NC Do Not Connect."
+   ]
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "the table says Do Not Connect",
+   "cite": [
+    "L530: NC 5",
+    "L574: 4, 5, 25, 26 NC Do Not Connect."
+   ]
+  },
+  {
+   "num": "6",
+   "name": "D0B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "note": "LSB",
+   "cite": [
+    "L531: D0B 6",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "D1B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L532: D1B 7",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "D2B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L533: D2B 8",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "D3B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L534: D3B 9",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L535: DRVDD 10",
+    "L576: 10, 19, 28, 37 DRVDD Digital Output Driver Supply"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "D4B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L536: D4B 11",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "D5B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L537: D5B 12",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "D6B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L538: D6B 13",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "14",
+   "name": "D7B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L539: D7B 14",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "D8B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L540: D8B 15",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "16",
+   "name": "D9B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L541: D9B 16",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "17",
+   "name": "D10B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L543: D10B 17",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "18",
+   "name": "D11B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L544: D11B 18",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "19",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L545: DRVDD 19",
+    "L576: 10, 19, 28, 37 DRVDD Digital Output Driver Supply"
+   ]
+  },
+  {
+   "num": "20",
+   "name": "D12B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L546: D12B 20",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "21",
+   "name": "D13B",
+   "kind": "out",
+   "domain": "DRVDD",
+   "note": "MSB",
+   "cite": [
+    "L547: D13B 21",
+    "L575: 6 to 9, 11 to 18, 20, 21 D0B"
+   ]
+  },
+  {
+   "num": "22",
+   "name": "ORB",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L548: ORB 22",
+    "L577: 22 ORB Channel B Out-of-Range Digital Output."
+   ]
+  },
+  {
+   "num": "23",
+   "name": "DCOB",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L549: DCOB 23",
+    "L578: 23 DCOB Channel B Data Clock Digital Output."
+   ]
+  },
+  {
+   "num": "24",
+   "name": "DCOA",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L550: DCOA 24",
+    "L579: 24 DCOA Channel A Data Clock Digital Output."
+   ]
+  },
+  {
+   "num": "25",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "the table says Do Not Connect",
+   "cite": [
+    "L551: NC 25",
+    "L574: 4, 5, 25, 26 NC Do Not Connect."
+   ]
+  },
+  {
+   "num": "26",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "the table says Do Not Connect",
+   "cite": [
+    "L552: NC 26",
+    "L574: 4, 5, 25, 26 NC Do Not Connect."
+   ]
+  },
+  {
+   "num": "27",
+   "name": "D0A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "note": "LSB",
+   "cite": [
+    "L553: D0A 27",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "28",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L554: DRVDD 28",
+    "L576: 10, 19, 28, 37 DRVDD Digital Output Driver Supply"
+   ]
+  },
+  {
+   "num": "29",
+   "name": "D1A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L555: D1A 29",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "30",
+   "name": "D2A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L556: D2A 30",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "31",
+   "name": "D3A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L557: D3A 31",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "32",
+   "name": "D4A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L558: D4A 32",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "33",
+   "name": "D5A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L541: 33 D5A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "34",
+   "name": "D6A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L540: 34 D6A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "35",
+   "name": "D7A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L539: 35 D7A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "36",
+   "name": "D8A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L538: 36 D8A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "37",
+   "name": "DRVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L537: 37 DRVDD",
+    "L576: 10, 19, 28, 37 DRVDD Digital Output Driver Supply"
+   ]
+  },
+  {
+   "num": "38",
+   "name": "D9A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L536: 38 D9A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "39",
+   "name": "D10A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L535: 39 D10A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "40",
+   "name": "D11A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L534: 40 D11A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "41",
+   "name": "D12A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L533: 41 D12A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "42",
+   "name": "D13A",
+   "kind": "out",
+   "domain": "DRVDD",
+   "note": "MSB",
+   "cite": [
+    "L532: 42 D13A",
+    "L580: 27, 29 to 36, 38 to 42 D0A to"
+   ]
+  },
+  {
+   "num": "43",
+   "name": "ORA",
+   "kind": "out",
+   "domain": "DRVDD",
+   "cite": [
+    "L531: 43 ORA",
+    "L581: 43 ORA Channel A Out-of-Range Digital Output."
+   ]
+  },
+  {
+   "num": "44",
+   "name": "SDIO/DCS",
+   "kind": "io",
+   "domain": "DRVDD",
+   "note": "SPI data in and out; with CSB high, the duty cycle stabilizer enable. 30 k pull-down in SPI mode, pull-up in DCS mode",
+   "cite": [
+    "L530: 44 SDIO/DCS",
+    "L582: 44 SDIO/DCS SPI Data Input/Output (SDIO). Bidirectional SPI Data"
+   ]
+  },
+  {
+   "num": "45",
+   "name": "SCLK/DFS",
+   "kind": "in",
+   "domain": "DRVDD",
+   "note": "SPI clock; with CSB high, the data format select. 30 k pull-down",
+   "cite": [
+    "L529: 45 SCLK/DFS",
+    "L586: 45 SCLK/DFS SPI Clock (SCLK) Input in SPI mode."
+   ]
+  },
+  {
+   "num": "46",
+   "name": "CSB",
+   "kind": "in",
+   "domain": "DRVDD",
+   "note": "active low; 30 k pull-up",
+   "cite": [
+    "L528: 46 CSB",
+    "L591: 46 CSB SPI Chip Select. Active low enable; 30"
+   ]
+  },
+  {
+   "num": "47",
+   "name": "OEB",
+   "kind": "in",
+   "domain": "DRVDD",
+   "note": "low enables the outputs; 30 k pull-down",
+   "cite": [
+    "L527: 47 OEB",
+    "L592: 47 OEB Digital Input. Enable Channel A and Channel"
+   ]
+  },
+  {
+   "num": "48",
+   "name": "PDWN",
+   "kind": "in",
+   "domain": "DRVDD",
+   "note": "high powers down; 30 k pull-down",
+   "cite": [
+    "L526: 48 PDWN",
+    "L601: 48 PDWN Digital Input. 30 kΩ internal pull-down."
+   ]
+  },
+  {
+   "num": "49",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L524: 49 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "50",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L523: 50 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "51",
+   "name": "VIN+A",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L522: 51 VIN+A",
+    "L605: 51, 52 VIN+A, VIN−A Channel A Analog Inputs."
+   ]
+  },
+  {
+   "num": "52",
+   "name": "VIN-A",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L521: 52 VIN–A",
+    "L605: 51, 52 VIN+A, VIN−A Channel A Analog Inputs."
+   ]
+  },
+  {
+   "num": "53",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L520: 53 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "54",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L519: 54 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "55",
+   "name": "VREF",
+   "kind": "ana",
+   "domain": null,
+   "note": "reference in or out; 1.0 uF and 0.1 uF to ground",
+   "cite": [
+    "L518: 55 VREF",
+    "L606: 55 VREF Voltage Reference Input/Output."
+   ]
+  },
+  {
+   "num": "56",
+   "name": "SENSE",
+   "kind": "ana",
+   "domain": null,
+   "note": "reference mode select: AGND for the internal 1.0 V, AVDD for an external reference",
+   "cite": [
+    "L517: 56 SENSE",
+    "L607: 56 SENSE Reference Mode Selection."
+   ]
+  },
+  {
+   "num": "57",
+   "name": "VCM",
+   "kind": "ana",
+   "domain": null,
+   "note": "output, mid-supply, for biasing the analog inputs; decouple with 0.1 uF",
+   "cite": [
+    "L516: 57 VCM",
+    "L608: 57 VCM Analog output voltage at midsupply to set"
+   ]
+  },
+  {
+   "num": "58",
+   "name": "RBIAS",
+   "kind": "ana",
+   "domain": null,
+   "note": "10 k 1% to ground",
+   "cite": [
+    "L515: 58 RBIAS",
+    "L609: 58 RBIAS Sets Analog Current Bias. Connect to 10"
+   ]
+  },
+  {
+   "num": "59",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L514: 59 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "60",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L513: 60 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "61",
+   "name": "VIN-B",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L512: 61 VIN–B",
+    "L610: 61, 62 VIN−B, VIN+B Channel B Analog Inputs."
+   ]
+  },
+  {
+   "num": "62",
+   "name": "VIN+B",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L511: 62 VIN+B",
+    "L610: 61, 62 VIN−B, VIN+B Channel B Analog Inputs."
+   ]
+  },
+  {
+   "num": "63",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L510: 63 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "64",
+   "name": "AVDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L509: 64 AVDD",
+    "L604: 49, 50, 53, 54, 59, 60, 63, 64 AVDD"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "called pin 0; the only ground connection of the chip",
+   "cite": "L571: 0 GND Exposed paddle is the only ground connection for the chip. Must be"
+  }
+ ],
+ "supplies": {
+  "AVDD": {
+   "vmin": 1.7,
+   "vmax": 1.9,
+   "nom": 1.8,
+   "absmax": 2.0,
+   "cite": [
+    "L190: AVDD Full 1.7 1.8 1.9 1.7",
+    "L457: AVDD to AGND −0.3 V to +2.0 V The"
+   ]
+  },
+  "DRVDD": {
+   "vmin": 1.7,
+   "vmax": 3.6,
+   "nom": null,
+   "absmax": 3.9,
+   "cite": [
+    "L191: DRVDD Full 1.7 3.6 1.7",
+    "L458: DRVDD to AGND −0.3 V to +3.9 V user’s",
+    "L576: 10, 19, 28, 37 DRVDD Digital Output Driver Supply (1.8 V to"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SCLK/DFS",
+    "SYNC",
+    "PDWN"
+   ],
+   "domain": "DRVDD",
+   "vih": {
+    "v": 1.2
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated. The absolute maximum is DRVDD + 0.3 V, which is 0.3 V with DRVDD at 0 V.",
+   "clamp_ma": null,
+   "note": "Fixed thresholds, the same at every DRVDD: high above 1.2 V (up to DRVDD + 0.3 V), low below 0.8 V. Internal 30 k pull-down; input current at high level -50 to -75 uA as printed.",
+   "cite": [
+    "L287: LOGIC INPUTS (SCLK/DFS, SYNC, PDWN) 1",
+    "L288: High Level Input Voltage Full 1.2 DRVDD + 0.3",
+    "L289: Low Level Input Voltage Full 0 0.8 V",
+    "L320: Internal 30 kΩ pull-down.",
+    "L470: SCLK/DFS to AGND −0.3 V to DRVDD +",
+    "L461: SYNC to AGND −0.3 V to DRVDD +",
+    "L476: PDWN to AGND −0.3 V to DRVDD +"
+   ]
+  },
+  {
+   "pins": [
+    "OEB"
+   ],
+   "domain": "DRVDD",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated; absolute maximum DRVDD + 0.3 V",
+   "clamp_ma": null,
+   "note": "OEB is not named in any heading of the logic-input table (Table 3), so it has no stated thresholds. The equivalent-circuit figure draws it with SCLK/DFS, SYNC and PDWN (350 ohm series, 30 k pull-down), and the text says it is referenced to DRVDD and should not exceed it.",
+   "cite": [
+    "not stated: Table 3's logic-input headings (L287, L294, L301) do not include OEB",
+    "L1172: Figure 33. Equivalent SCLK/DFS, SYNC, OEB, and PDWN Input Circuit",
+    "L474: OEB to AGND −0.3 V to DRVDD +",
+    "L1816: Note that OEB is referenced to the digital output",
+    "L1817: driver supply (DRVDD) and should not exceed that supply"
+   ]
+  },
+  {
+   "pins": [
+    "CSB"
+   ],
+   "domain": "DRVDD",
+   "vih": {
+    "v": 1.2
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated; absolute maximum DRVDD + 0.3 V",
+   "clamp_ma": null,
+   "note": "Internal 30 k pull-up (the table's input resistance is 26 k); low-level input current 40 to 135 uA.",
+   "cite": [
+    "L294: LOGIC INPUTS (CSB) 2",
+    "L295: High Level Input Voltage Full 1.2 DRVDD + 0.3",
+    "L296: Low Level Input Voltage Full 0 0.8 V",
+    "L322: Internal 30 kΩ pull-up.",
+    "L469: CSB to AGND −0.3 V to DRVDD +"
+   ]
+  },
+  {
+   "pins": [
+    "SDIO/DCS"
+   ],
+   "domain": "DRVDD",
+   "vih": {
+    "v": 1.2
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated; absolute maximum DRVDD + 0.3 V",
+   "clamp_ma": null,
+   "note": "As an output (SPI read-back) its levels are not listed separately from the data outputs. Bidirectional: the SPI is three-wire.",
+   "cite": [
+    "L301: LOGIC INPUTS (SDIO/DCS)2",
+    "L302: High Level Input Voltage Full 1.2 DRVDD + 0.3",
+    "L303: Low Level Input Voltage Full 0 0.8 V",
+    "L472: SDIO/DCS to AGND −0.3 V to DRVDD +"
+   ]
+  },
+  {
+   "pins": [
+    "D0A",
+    "D1A",
+    "D2A",
+    "D3A",
+    "D4A",
+    "D5A",
+    "D6A",
+    "D7A",
+    "D8A",
+    "D9A",
+    "D10A",
+    "D11A",
+    "D12A",
+    "D13A",
+    "D0B",
+    "D1B",
+    "D2B",
+    "D3B",
+    "D4B",
+    "D5B",
+    "D6B",
+    "D7B",
+    "D8B",
+    "D9B",
+    "D10B",
+    "D11B",
+    "D12B",
+    "D13B",
+    "ORA",
+    "ORB",
+    "DCOA",
+    "DCOB"
+   ],
+   "domain": "DRVDD",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.05
+   },
+   "vol": {
+    "v": 0.2
+   },
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated for DRVDD at 0 V. High impedance in power-down and when OEB is high.",
+   "clamp_ma": null,
+   "note": "Levels are given at DRVDD = 3.3 V and 1.8 V only, none at 2.5 V. VOH min: DRVDD - 0.01 V at 50 uA, DRVDD - 0.05 V at 0.5 mA (3.29 / 3.25 V at 3.3 V; 1.79 / 1.75 V at 1.8 V). VOL max 0.2 V at 1.6 mA, 0.05 V at 50 uA.",
+   "cite": [
+    "L311: High Level Output Voltage, IOH = 0.5 mA Full 3.25",
+    "L316: High Level Output Voltage, IOH = 0.5 mA Full 1.75",
+    "L312: Low Level Output Voltage, IOL = 1.6 mA Full 0.2",
+    "L317: Low Level Output Voltage, IOL = 1.6 mA Full 0.2",
+    "L478: D0A/D0B through D13A/D13B to AGND −0.3 V to DRVDD +",
+    "L480: DCOA/DCOB to AGND −0.3 V to DRVDD +",
+    "L1297: During power-down,",
+    "L1298: the output buffers go into a high impedance state."
+   ]
+  },
+  {
+   "pins": [
+    "CLK+",
+    "CLK-"
+   ],
+   "domain": "AVDD",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.2,
+   "off_state": "not stated; absolute maximum AVDD + 0.2 V",
+   "clamp_ma": null,
+   "note": "Differential clock input: CMOS, LVDS or LVPECL, 0.2 to 3.6 V p-p differential, each pin between GND - 0.3 V and AVDD + 0.2 V; biased inside to 0.9 V through about 10 k, so normally ac-coupled.",
+   "cite": [
+    "L279: Logic Compliance CMOS/LVDS/LVPECL",
+    "L280: Internal Common-Mode Bias Full 0.9 V",
+    "L281: Differential Input Voltage Full 0.2 3.6 V",
+    "L282: Input Voltage Range Full GND − 0.3 AVDD + 0.2 V",
+    "L285: Input Resistance Full 8 10 12 kΩ",
+    "L460: CLK+, CLK− to AGND −0.3 V to AVDD + 0.2"
+   ]
+  }
+ ],
+ "current": {
+  "AVDD": {
+   "typ_ma": 80.5,
+   "max_ma": 85.5,
+   "cond": "AD9251-80 at 80 MSPS, AVDD = 1.8 V, 10 MHz full-scale sine, about 5 pF on each output bit, over temperature",
+   "cite": [
+    "L193: IAVDD2 Full 36.5/49.5",
+    "L193: 80.5 85.5 mA",
+    "L205: Measured with a 10 MHz input frequency at rated sample rate, full-scale sine wave, with approximately 5 pF loading on each output bit."
+   ]
+  },
+  "DRVDD": {
+   "typ_ma": 10.3,
+   "max_ma": null,
+   "cond": "AD9251-80 at 80 MSPS, DRVDD = 1.8 V, about 5 pF on each output bit; 19.5 mA typ at DRVDD = 3.3 V; no maximum, and nothing at 2.5 V. Both channels on their own buses.",
+   "cite": [
+    "L194: IDRVDD2 (1.8 V) Full 3.4/5.6",
+    "L194: 10.3 mA",
+    "L195: 19.5 mA"
+   ]
+  }
+ },
+ "defaults": "With CSB tied high (no SPI) the part runs from its pins as it powers up: SCLK/DFS low (its pull-down) gives offset binary, SDIO/DCS high (its pull-up) enables the duty cycle stabilizer, OEB low (pull-down) enables the outputs, PDWN low (pull-down) runs. Register defaults: output mode 0x00 = '3.3 V CMOS', both buses, offset binary; SPI MSB first. L2022: When the device is powered up, it is assumed that the user; L2023: intends to use the pins as static control lines for the duty cycle; L1840: AGND Offset binary (default) DCS disabled; L1842: DRVDD Twos complement DCS enabled (default); L1996: AGND (default) Outputs enabled; L1998: AGND (default) Normal operation; L2176: 0x14 Output mode 00 = 3.3 V CMOS; L1947: first is the default on power-up and can be changed via the SPI",
+ "sequencing": "No supply sequence is stated (looked for 'sequenc', 'power-up', 'power-on', 'ramp'). What is stated: the strap pins are read as static controls when the device powers up, and every digital input's absolute maximum is DRVDD + 0.3 V, so no input may be driven before DRVDD is up. L2012: When the pins are strapped to AVDD or; L2013: ground during device power-on, they are associated with a; L476: PDWN to AGND −0.3 V to DRVDD +",
+ "traps": [
+  "The exposed pad is the only ground: there is no ground pin. L571: 0 GND Exposed paddle is the only ground connection for the chip. Must be",
+  "The register default for the output mode is '3.3 V CMOS' (00); '1.8 V CMOS' is 10 and can only be chosen over the SPI. The data sheet does not say what the setting changes or which to use at 2.5 V. L2176: 0x14 Output mode 00 = 3.3 V CMOS; L2177: 10 = 1.8 V CMOS",
+  "The interleaved (multiplexed) bus can only be chosen over the SPI (register 0x14, bit 5); there is no pin strap for it. L2176: Output mux; L2178: (interleaved)",
+  "Output timing is typical only, at DRVDD = 1.8 V: no minimum, maximum, setup or hold figure, and none for another DRVDD. L342: Data Propagation Delay (tPD) Full 3 3 3 ns; L344: DCO to Data Skew (tSKEW) Full 0.1 0.1 0.1 ns; L328: AVDD = 1.8 V; DRVDD = 1.8 V,",
+  "In the timing figures each data transition follows a DCO edge by tSKEW (0.1 ns typ). In the interleaved figure both DCO edges sit at data transitions, so a capture on the DCO edge has about 0.1 ns of hold unless DCO is delayed (register 0x17, 0.56 to 4.48 ns) or the receiver delays it. L428: Figure 3. CMOS Interleaved Output Timing, Output as Appears on Channel A Output Pins; L2201: 0x17 OUTPUT_DELAY Enable Enable DCO/Data delay; L2202: 000 = 0.56 ns",
+  "The strap tables disagree about the rail: Table 11 says DRVDD, Table 14 and the text say AVDD, while the pins' limits are DRVDD + 0.3 V. With DRVDD above AVDD the two differ. L1842: DRVDD Twos complement DCS enabled (default); L1991: SCLK/DFS AVDD Twos complement enabled; L470: SCLK/DFS to AGND −0.3 V to DRVDD +",
+  "Logic-input thresholds are fixed (high above 1.2 V, low below 0.8 V) whatever DRVDD is, and the maximum input is DRVDD + 0.3 V. L288: High Level Input Voltage Full 1.2 DRVDD + 0.3",
+  "The analog inputs have no internal bias: 0.9 V common mode must be supplied (the VCM pin provides it), range 0.5 to 1.3 V. L1306: The analog inputs of the AD9251 are not internally dc-biased.; L186: Input Common-Mode Range Full 0.5 1.3 0.5",
+  "The analog inputs and clock pins may go only 0.2 V above AVDD, 2.0 V absolute on AVDD itself. L459: VIN+A, VIN+B, VIN−A, VIN−B to AGND −0.3 V to AVDD +; L457: AVDD to AGND −0.3 V to +2.0 V The",
+  "Below 20 MHz the duty cycle stabilizer does not work, and it is enabled by default (SDIO/DCS pulled up). L1673: cycle control loop does not function for clock rates less than; L1675: 20 MHz, nominally.",
+  "Lowest conversion rate 3 MSPS; an internal oscillator cuts in below about 5 MSPS. L1833: The lowest typical conversion rate of the AD9251 is 3 MSPS. At; L2257: rates below about 5 MSPS. When a low encode rate is detected,",
+  "Registers 0x08 to 0x18 are shadowed: a write takes effect only after 0x01 is written to 0xFF. L2050: Address 0x08 to Address 0x18 are shadowed. Writes to these; L2052: is issued by writing 0x01 to Address 0xFF, setting the transfer",
+  "SPI activity during conversion degrades performance; the data sheet says to keep the port quiet or buffer it. L2000: The SPI port should not be active during periods when the full",
+  "Pins 4, 5, 25 and 26 are 'Do Not Connect', not free pins. L574: 4, 5, 25, 26 NC Do Not Connect.",
+  "One AVDD/DRVDD supply is allowed only with a ferrite bead or choke between the two domains. L2298: domains must be isolated with a ferrite bead or filter choke and"
+ ],
+ "figures": {
+  "analog input bandwidth": {
+   "value": 700,
+   "unit": "MHz",
+   "cond": "typical at 25 C; called 'analog input bandwidth' (not 'full power'), no test level given. The text allows sampling 'from dc to 200 MHz' and says operation to 300 MHz 'occurs at the expense of increased ADC noise and distortion'.",
+   "cite": [
+    "L262: ANALOG INPUT BANDWIDTH 25°C 700 700",
+    "L32: Differential input with 700 MHz bandwidth",
+    "L1246: can sample any fS/2 frequency segment from dc to 200 MHz,",
+    "L1249: 300 MHz analog input is permitted but occurs at the expense of"
+   ]
+  },
+  "input span (full scale)": {
+   "value": 2.0,
+   "unit": "V p-p differential",
+   "cond": "VREF = 1.0 V (the only reference voltage: internal with SENSE at AGND, or 1.0 V applied with SENSE at AVDD); 1 V p-p on each input",
+   "cite": [
+    "L183: Input Span, VREF = 1.0 V Full 2",
+    "L1521: Fixed Internal Reference AGND to 0.2 1.0 internal 2.0",
+    "L1522: Fixed External Reference AVDD 1.0 applied to external VREF pin 2.0"
+   ]
+  },
+  "input common-mode voltage": {
+   "value": 0.9,
+   "typ": 0.9,
+   "min": 0.5,
+   "max": 1.3,
+   "unit": "V",
+   "cond": "typ 0.9 V (AVDD/2, recommended); range 0.5 to 1.3 V over temperature. The inputs are not biased inside; the VCM pin gives mid-supply for it.",
+   "cite": [
+    "L185: Input Common-Mode Voltage Full 0.9 0.9",
+    "L186: Input Common-Mode Range Full 0.5 1.3 0.5",
+    "L1308: dc bias externally. Setting the device so that VCM = AVDD/2 is",
+    "L608: 57 VCM Analog output voltage at midsupply to set common mode of the analog"
+   ]
+  },
+  "input capacitance": {
+   "value": 6,
+   "unit": "pF",
+   "cond": "each input pin to AGND, typ; a switched-capacitor input",
+   "cite": [
+    "L184: Input Capacitance 3 Full 6 6",
+    "L207: Input capacitance refers to the effective capacitance between one differential input pin and AGND."
+   ]
+  },
+  "analog input absolute maximum": {
+   "value": "-0.3 V to AVDD + 0.2 V",
+   "unit": "V",
+   "cond": "VIN+A, VIN+B, VIN-A, VIN-B to AGND",
+   "cite": "L459: VIN+A, VIN+B, VIN−A, VIN−B to AGND −0.3 V to AVDD +"
+  },
+  "analog supply AVDD": {
+   "value": 1.8,
+   "min": 1.7,
+   "max": 1.9,
+   "unit": "V",
+   "cond": "absolute maximum 2.0 V",
+   "cite": [
+    "L190: AVDD Full 1.7 1.8 1.9 1.7",
+    "L457: AVDD to AGND −0.3 V to +2.0 V The"
+   ]
+  },
+  "output driver supply DRVDD": {
+   "value": null,
+   "min": 1.7,
+   "max": 3.6,
+   "unit": "V",
+   "cond": "no typical; absolute maximum 3.9 V. Described as 1.8 V to 3.3 V.",
+   "cite": [
+    "L191: DRVDD Full 1.7 3.6 1.7",
+    "L458: DRVDD to AGND −0.3 V to +3.9 V user’s",
+    "L7: 1.8 V to 3.3 V output supply"
+   ]
+  },
+  "question: do the CMOS outputs work at 1.8 V and at 2.5 V driver supply?": {
+   "value": "Both are inside the DRVDD range (1.7 to 3.6 V). 1.8 V is the condition of every table, with levels: VOH 1.75 V min at 0.5 mA, VOL 0.2 V max at 1.6 mA. 2.5 V is allowed by the range but nothing is specified AT 2.5 V: output levels are given only for 3.3 V and 1.8 V, and the output-mode register offers only '3.3 V CMOS' (00, the default) and '1.8 V CMOS' (10) with no word on which to use at 2.5 V.",
+   "unit": "",
+   "cond": "DRVDD current and power are likewise given at 1.8 V and 3.3 V only",
+   "cite": [
+    "L191: DRVDD Full 1.7 3.6 1.7",
+    "L314: DRVDD = 1.8 V",
+    "L316: High Level Output Voltage, IOH = 0.5 mA Full 1.75",
+    "L317: Low Level Output Voltage, IOL = 1.6 mA Full 0.2",
+    "L309: DRVDD = 3.3 V",
+    "L2176: 0x14 Output mode 00 = 3.3 V CMOS",
+    "L2177: 10 = 1.8 V CMOS"
+   ]
+  },
+  "question: with what timing?": {
+   "value": "Typical values only, stated at DRVDD = 1.8 V: data delay tPD 3 ns and DCO delay tDCO 3 ns after the rising clock edge, DCO-to-data skew tSKEW 0.1 ns. No minimum or maximum, no setup or hold, no load condition in the table (about 5 pF per bit elsewhere), and no figure for 2.5 V or 3.3 V. DCO can be delayed 0.56 to 4.48 ns in 0.56 ns steps (register 0x17) and inverted (register 0x16 bit 7).",
+   "unit": "ns",
+   "cond": "AVDD = 1.8 V, DRVDD = 1.8 V, maximum sample rate, over temperature ('Full'), typ column only",
+   "cite": [
+    "L342: Data Propagation Delay (tPD) Full 3 3 3 ns",
+    "L343: DCO Propagation Delay (tDCO) Full 3 3 3 ns",
+    "L344: DCO to Data Skew (tSKEW) Full 0.1 0.1 0.1 ns",
+    "L328: AVDD = 1.8 V; DRVDD = 1.8 V,",
+    "L2201: 0x17 OUTPUT_DELAY Enable Enable DCO/Data delay",
+    "L2202: 000 = 0.56 ns",
+    "L2209: 111 = 4.48 ns",
+    "L2189: 0x16 OUTPUT_PHASE DCO"
+   ]
+  },
+  "data propagation delay tPD": {
+   "value": 3,
+   "typ": 3,
+   "min": null,
+   "max": null,
+   "unit": "ns",
+   "cond": "clock rising edge to data, DRVDD = 1.8 V, typ only",
+   "cite": "L342: Data Propagation Delay (tPD) Full 3 3 3 ns"
+  },
+  "DCO propagation delay tDCO": {
+   "value": 3,
+   "typ": 3,
+   "min": null,
+   "max": null,
+   "unit": "ns",
+   "cond": "clock rising edge to DCO edge, DRVDD = 1.8 V, typ only",
+   "cite": "L343: DCO Propagation Delay (tDCO) Full 3 3 3 ns"
+  },
+  "DCO to data skew tSKEW": {
+   "value": 0.1,
+   "typ": 0.1,
+   "min": null,
+   "max": null,
+   "unit": "ns",
+   "cond": "DRVDD = 1.8 V, typ only; drawn as the data changing after the DCO edge",
+   "cite": "L344: DCO to Data Skew (tSKEW) Full 0.1 0.1 0.1 ns"
+  },
+  "data against DCO, each channel on its own bus": {
+   "value": "DCO falls tDCO after the rising clock edge and the data change tSKEW after that; the rising DCO edge is drawn in the middle of the data word. At 80 MSPS (12.5 ns) that is about 6.2 ns before and 6.3 ns after the rising DCO edge if DCO is square, which the data sheet does not state.",
+   "unit": "",
+   "cond": "read from figure 2 (rendered page 8); the half-period numbers are computed, not printed. The text: 'data outputs are valid on the rising edge of the DCO'.",
+   "cite": [
+    "L403: Figure 2. CMOS Output Data Timing",
+    "L1841: data outputs are valid on the rising edge of the DCO, unless the",
+    "L337: 12.5 ns"
+   ]
+  },
+  "interleaved (multiplexed) output mode: how selected": {
+   "value": "SPI only: register 0x14 (output mode), bit 5, 'output mux enable (interleaved)'; then 0x01 to register 0xFF to transfer. No strap pin selects it (the straps are DCS, DFS, OEB, PDWN).",
+   "unit": "",
+   "cond": "bit position read from the rendered table (page 33): bits 7:6 CMOS level, bit 5 mux enable, bit 4 output disable, bit 2 invert, bits 1:0 format; default 0x00",
+   "cite": [
+    "L2176: 0x14 Output mode 00 = 3.3 V CMOS",
+    "L2177: enable",
+    "L2178: (interleaved)",
+    "L1818: multiplexed onto a single output bus to reduce the total number of",
+    "L2050: Address 0x08 to Address 0x18 are shadowed. Writes to these",
+    "L1987: SDIO/DCS AVDD (default) Duty cycle stabilizer enabled"
+   ]
+  },
+  "interleaved output mode: which pins carry data": {
+   "value": "The data sheet shows only the channel A output pins (D0A to D13A): channel A's sample N-9, then channel B's sample N-9, each for half a clock period, with DCOA/DCOB at the sample rate. What the channel B pins carry in this mode is not stated.",
+   "unit": "",
+   "cond": "from figure 3 (rendered page 8) and its caption; no text describes the mode beyond one sentence",
+   "cite": [
+    "L428: Figure 3. CMOS Interleaved Output Timing, Output as Appears on Channel A Output Pins",
+    "L422: CH A/CH B DATA CH A CH B CH A",
+    "L423: AS APPEARS ON N–9 N–9 N–8 N–8 N–7"
+   ]
+  },
+  "interleaved output mode: data against DCO": {
+   "value": "DCO falls tDCO (3 ns typ) after the rising clock edge; channel A's word appears tSKEW (0.1 ns typ) after that falling edge and channel B's word half a period later, drawn just after the rising DCO edge. So the rising DCO edge is at the END of channel A's word and the falling edge at the end of channel B's: about 6.1 ns of setup and 0.1 ns of hold at 80 MSPS, both typical and computed, not printed.",
+   "unit": "",
+   "cond": "read from figure 3, rendered at 230 dpi; edges located to about a tenth of a period; the figure is not to scale and gives no numbers of its own",
+   "cite": [
+    "L428: Figure 3. CMOS Interleaved Output Timing, Output as Appears on Channel A Output Pins",
+    "L344: DCO to Data Skew (tSKEW) Full 0.1 0.1 0.1 ns",
+    "L343: DCO Propagation Delay (tDCO) Full 3 3 3 ns"
+   ]
+  },
+  "pipeline latency": {
+   "value": 9,
+   "unit": "clock cycles",
+   "cond": "typ; the figures show sample N-9 on the outputs as sample N is taken",
+   "cite": [
+    "L345: Pipeline Delay (Latency) Full 9 9 9",
+    "L1825: The AD9251 provides latched data with a pipeline delay of",
+    "L1826: 9 clock cycles."
+   ]
+  },
+  "power per channel": {
+   "value": 73,
+   "unit": "mW",
+   "cond": "front-page figure at 80 MSPS (33 mW at 20 MSPS). Table, both channels, AD9251-80 at 80 MSPS: 145 mW with a dc input; 163.4 typ, 173 max with a 10 MHz sine and DRVDD = 1.8 V; 209 mW typ with DRVDD = 3.3 V",
+   "cite": [
+    "L28: 73 mW per channel at 80 MSPS",
+    "L197: DC Input Full",
+    "L197: 145 mW",
+    "L198: 163.4 173 mW",
+    "L199: 209 mW"
+   ]
+  },
+  "standby and power-down power": {
+   "value": 2.2,
+   "unit": "mW",
+   "cond": "power-down (PDWN high or SPI), typ; standby 37 mW (dc input, clock running); wake-up 350 us typ from power-down, 260 ns from standby (AD9251-80)",
+   "cite": [
+    "L201: Power-Down Power Full 2.2 2.2",
+    "L200: Standby Power 4 Full 37 37",
+    "L346: Wake-Up Time 2 Full 350 350",
+    "L347: Standby Full",
+    "L347: 260 ns"
+   ]
+  },
+  "clock input: levels": {
+   "value": "CMOS, LVDS or LVPECL; 0.2 V p-p min, 3.6 V p-p max differential; each pin GND - 0.3 V to AVDD + 0.2 V; self-biased to 0.9 V, 10 k (8 to 12), 4 pF. A single-ended 1.8 V CMOS clock goes to CLK+ with CLK- bypassed by 0.1 uF.",
+   "unit": "",
+   "cond": "over temperature",
+   "cite": [
+    "L279: Logic Compliance CMOS/LVDS/LVPECL",
+    "L281: Differential Input Voltage Full 0.2 3.6 V",
+    "L282: Input Voltage Range Full GND − 0.3 AVDD + 0.2 V",
+    "L280: Internal Common-Mode Bias Full 0.9 V",
+    "L285: Input Resistance Full 8 10 12 kΩ",
+    "L286: Input Capacitance Full 4 pF",
+    "L1670: clock inputs with a single-ended 1.8 V CMOS signal. In such",
+    "L1672: bypass the CLK− pin to ground with a 0.1 μF capacitor"
+   ]
+  },
+  "clock input: rate, pulse width, jitter": {
+   "value": 80,
+   "min": 3,
+   "max": 80,
+   "unit": "MSPS",
+   "cond": "conversion rate after the divider, AD9251-80. Input clock up to 625 MHz with the divider (1 to 8, SPI register 0x0B). Clock high time 6.25 ns typ at 12.5 ns period. Aperture delay 1.0 ns, aperture jitter 0.1 ps rms typ. Duty cycle: 'commonly a +/-5% tolerance is required' without the stabilizer; the stabilizer does not work below 20 MHz.",
+   "cite": [
+    "L336: Conversion Rate 1 Full 3",
+    "L336: 3 80 MSPS",
+    "L335: Input Clock Rate Full 625 625",
+    "L338: 6.25 ns",
+    "L339: Aperture Delay (tA) Full 1.0 1.0",
+    "L340: Aperture Uncertainty (Jitter, tJ) Full 0.1 0.1",
+    "L1618: to divide the input clock by integer values between 1 and 8.",
+    "L1649: sensitive to clock duty cycle. Commonly, a ±5% tolerance is"
+   ]
+  },
+  "minimum sample rate": {
+   "value": 3,
+   "unit": "MSPS",
+   "cond": "table minimum, every grade; 'at clock rates below 3 MSPS, dynamic performance can degrade'. A detector starts an internal oscillator below about 5 MSPS (register 0x101 bit 3, default on).",
+   "cite": [
+    "L336: Conversion Rate 1 Full 3",
+    "L1833: The lowest typical conversion rate of the AD9251 is 3 MSPS. At",
+    "L1834: clock rates below 3 MSPS, dynamic performance can degrade.",
+    "L2257: rates below about 5 MSPS. When a low encode rate is detected,"
+   ]
+  },
+  "configuration without the SPI (pin straps)": {
+   "value": "CSB tied high turns the SPI off and makes SCLK/DFS the data format (low = offset binary, high = twos complement) and SDIO/DCS the duty cycle stabilizer enable (high = on); OEB (low = outputs on) and PDWN (low = run) are always pins. Defaults by the internal pulls: offset binary, DCS on, outputs on, running.",
+   "unit": "",
+   "cond": "Table 11 names the high level DRVDD, Table 14 and the text name it AVDD",
+   "cite": [
+    "L2025: feature control. In this mode, connect the CSB chip select to",
+    "L2026: AVDD, which disables the serial port interface.",
+    "L1840: AGND Offset binary (default) DCS disabled",
+    "L1842: DRVDD Twos complement DCS enabled (default)",
+    "L1987: SDIO/DCS AVDD (default) Duty cycle stabilizer enabled",
+    "L1991: SCLK/DFS AVDD Twos complement enabled",
+    "L589: DFS high = twos complement output.",
+    "L590: DFS low = offset binary output."
+   ]
+  },
+  "configuration with the SPI": {
+   "value": "Three wires: CSB (active low), SCLK, SDIO (bidirectional). A 16-bit instruction, then data; MSB first by default. SCLK period 40 ns min (25 MHz), high and low 10 ns min, data setup and hold 2 ns, CSB setup and hold 2 ns. Registers 0x08 to 0x18 take effect on writing 0x01 to 0xFF. Channel-local bits are addressed through register 0x05 (default both). Chip ID 0x23.",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L1924: Three pins define the SPI of this ADC: the SCLK, the SDIO, and",
+    "L1922: During an instruction phase, a 16-bit instruction is transmitted.",
+    "L368: tCLK Period of the SCLK 40 ns",
+    "L371: tHIGH SCLK pulse width high 10",
+    "L366: tDS Setup time between the data and the rising edge of SCLK 2",
+    "L369: tS Setup time between CSB and SCLK 2",
+    "L2050: Address 0x08 to Address 0x18 are shadowed. Writes to these",
+    "L2113: 0x05 Channel index Open",
+    "L2103: AD9251 = 0x23"
+   ]
+  },
+  "DRVDD current formula": {
+   "value": "IDRVDD = VDRVDD x CLOAD x fCLK x N, N = 30 output bits",
+   "unit": "",
+   "cond": "the maximum, every bit switching every cycle",
+   "cite": [
+    "L1726: IDRVDD = VDRVDD × CLOAD × fCLK × N",
+    "L1728: where N is the number of output bits (30, in the case of the"
+   ]
+  },
+  "thermal resistance": {
+   "value": 23,
+   "unit": "C/W",
+   "cond": "junction to ambient, still air, 4-layer board, exposed pad soldered; 20 at 1.0 m/s, 18 at 2.5 m/s; junction to case 2.0. Maximum junction temperature 150 C; ambient -40 to +85 C.",
+   "cite": [
+    "L479: 64-Lead LFCSP 0 23 2.0",
+    "L484: Maximum Junction Temperature 150°C",
+    "L482: Operating Temperature Range (Ambient) −40°C to +85°C"
+   ]
+  },
+  "external parts the data sheet requires": {
+   "value": "RBIAS: 10 k 1% to ground. VCM: 0.1 uF to ground. VREF: 1.0 uF in parallel with 0.1 uF to ground.",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L2302: The AD9251 requires that a 10 kΩ resistor be placed between",
+    "L2297: The VCM pin should be decoupled to ground with a 0.1 μF",
+    "L2307: low ESR, 1.0 μF capacitor in parallel with a low ESR, 0.1 μF"
+   ]
+  }
+ },
+ "notes": "Transcribed from AD9251 Rev. C (6/2021), fetched 2026-11-25 from analog.com. The -80 grade's columns are the last three of Tables 1, 2 and 4. Pin numbers are from the pin configuration figure (L509 to L558), which pdftotext reads cleanly, cross-checked against Table 8's grouped rows. Pin names are written with ASCII signs (CLK-, VIN-A, VIN-B) where the sheet prints CLK–/CLK− and VIN–A/VIN−A. Figures 2 and 3 (output timing) are drawings: their readings above are mine, from page 8 rendered at 230 dpi."
+}

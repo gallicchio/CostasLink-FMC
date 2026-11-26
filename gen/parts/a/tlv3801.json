@@ -1,0 +1,574 @@
+{
+ "key": "tlv3801",
+ "value": "TLV3801",
+ "mpn": "TLV3801DSGR",
+ "maker": "Texas Instruments",
+ "lcsc": "C3658765",
+ "datasheet": {
+  "file": "datasheets/rf/tlv3801.pdf",
+  "text": "datasheets/txt/tlv3801.txt",
+  "doc": "SNOSDD7C (Revision C)",
+  "date": "2023-12",
+  "note": "the page header says revised December 2023; the revision history dates Revision C November 2023",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3801.pdf",
+  "cite": [
+   "L2: SNOSDD7C – DECEMBER 2021 – REVISED DECEMBER 2023",
+   "L110: Changes from Revision B (March 2023) to Revision C (November 2023)"
+  ]
+ },
+ "package": {
+  "name": "DSG, WSON-8, 2 x 2 mm, 0.5 mm pitch, 0.8 mm maximum height, exposed thermal pad 0.9 x 1.6 mm",
+  "pins": 8,
+  "exposed_pad": "not stated for the TLV3801: Table 5-1 has no thermal-pad row (the TLV3802's Table 5-2 says 'Connect directly to VEE'); the package drawing says the pad must be soldered to the board",
+  "kicad_footprint": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+  "kicad_note": "the installed footprint is named for drawing DSG0008A; the data sheet's drawing is DSG0008B. Body 2 x 2 mm, 8 pins, 0.5 mm pitch and a 0.9 x 1.6 mm pad agree by the name; the pad shapes were not compared",
+  "note": "the data sheet covers three parts: this is the TLV3801 column of Table 5-1 (the TLV3811 is a 6-ball DSBGA without a VEE pin, the TLV3802 a 12-pin WSON)",
+  "cite": [
+   "L141: Figure 5-1. WSON Package",
+   "L142: 8-Pin DSG",
+   "L44: TLV3801 WSON (8) 2.00 mm × 2.00 mm",
+   "L1313: TLV3801DSGR Active Production WSON (DSG) | 8",
+   "L1668: DSG0008B SCALE 5.500",
+   "L1721: 6X 0.5",
+   "L1716: THERMAL PAD 0.9 0.1 (0.2) TYP",
+   "L1725: 1.6 0.1",
+   "L1747: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+   "L217: Thermal Pad – – Connect directly to VEE"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT-",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L170: OUT– 1 B3 O Inverting output",
+    "L134: OUT- 1 8 Out+"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "the reference of the LVDS output stage (VCC - GND)",
+   "cite": [
+    "L175: GND 2 B2 I Ground",
+    "L135: GND 2"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "VEE",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply of the input stage; connect to GND on a single supply",
+   "cite": [
+    "L172: VEE 3 - I",
+    "L171: Negative power supply",
+    "L173: (If using single supply, connect to GND)",
+    "L139: VEE 3 6 VCC"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "IN-",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L167: IN– 4 B1 I Inverting input",
+    "L140: IN- 4 5 IN+"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "IN+",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L166: IN+ 5 A1 I Non-inverting input",
+    "L140: IN- 4 5 IN+"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L174: VCC 6, 7 A2 I Positive power supply",
+    "L139: VEE 3 6 VCC"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L174: VCC 6, 7 A2 I Positive power supply",
+    "L137: 7 VCC"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "OUT+",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L168: OUT+ 8 A3 O Non-inverting output",
+    "L134: OUT- 1 8 Out+"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "pas",
+   "domain": null,
+   "note": "what it connects to is not stated for the TLV3801; kind 'pas' is a placeholder, not the data sheet's word. The TLV3802's table says its pad goes directly to VEE, which on split supplies is not ground",
+   "cite": [
+    "L136: Thermal",
+    "L138: Pad",
+    "L1747: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+    "L217: Thermal Pad – – Connect directly to VEE"
+   ]
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.7,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "relative_to": "VEE",
+   "note": "VCC - VEE 2.7 to 5.25 V (input stage), single or split; on split supplies also VCC - GND 2.4 to 5.25 V (output stage). Absolute maximum 5.5 V for both VCC - VEE and VCC - GND",
+   "cite": [
+    "L279: Single supply operation: VCC – VEE with VEE = GND 2.7 5.25 V",
+    "L280: Split supply operation: VCC – VEE with VEE < GND (WSON) 2.7 5.25 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V",
+    "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V"
+   ]
+  },
+  "VEE": {
+   "vmin": null,
+   "vmax": 0,
+   "absmax": null,
+   "relative_to": "GND",
+   "note": "VEE = GND (single supply) or VEE < GND (split); no limit is given for VEE itself. From the two differences: with VCC - GND at its 2.4 V minimum and VCC - VEE at its 5.25 V maximum, VEE can be no lower than -2.85 V (arithmetic on the table, not a data-sheet number)",
+   "cite": [
+    "L279: Single supply operation: VCC – VEE with VEE = GND 2.7 5.25 V",
+    "L280: Split supply operation: VCC – VEE with VEE < GND (WSON) 2.7 5.25 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V",
+    "L246: (2) VEE less than or equal to GND"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "VCC": {
+   "typ_ma": 20,
+   "max_ma": 26.6,
+   "cond": "IQ (TLV3801), quiescent current per comparator, -40 to +125 C; table conditions VCC = 3.3 V, VEE = GND = 0, VCM = 2.5 V, 25 C unless noted. Figure 6-9 (graph) shows 19.2 mA at -40 C rising to 20.4 mA at 125 C. The front page's 17 mA is the TLV3811's figure",
+   "cite": [
+    "L382: TA = –40°C to +125°C 20 26.6 mA",
+    "L381: IQ Quiescent current",
+    "L383: (TLV3801) per comparator",
+    "L310: For VCC = 3.3 V, VEE = GND = 0, VCM = 2.5 V at TA = 25°C (Unless otherwise noted)"
+   ]
+  },
+  "VEE": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "the data sheet gives one quiescent current per comparator and does not say how it divides between the VEE and GND pins",
+   "cite": "not stated: only the IQ rows of table 6.5"
+  }
+ },
+ "defaults": "No power-up state, shutdown or latch: one functional mode, comparing whenever both supply conditions are met (VCC - VEE at least 2.7 V and VCC - GND at least 2.4 V); L877: The TLV380x has a single functional mode and is operational on the condition that both the input supply voltage; L878: (VCC - VEE) is greater than or equal to 2.7 V and the output supply voltage (VCC - GND) is greater than or",
+ "sequencing": "not stated in the data sheet (looked for 'sequenc', 'power-up', 'power up', 'ramp'). The only ordering rule is a level, not a time; L246: (2) VEE less than or equal to GND",
+ "traps": [
+  "L883: The TLV380x/TLV3811(C) feature an input stage, capable of operating between 1.5 V above VEE (GND for -- the inputs work only from 1.5 V above VEE upward (L282, L328): this is not a rail-to-rail input at the bottom, so on a single supply nothing below +1.5 V can be compared, ground-referred or negative pulses least of all",
+  "L885: back diodes between IN+ and IN- as well as two 50 Ω resistors, as shown in Figure 7-1. This prevents damage -- there are two pairs of back-to-back diodes between IN+ and IN- behind two 50 ohm resistors: once the inputs differ by more than about 1.4 V a current of (difference - 1.4 V) / 100 ohm flows from one input into the other (L918), loading the threshold source; the recommended differential range is +/-1.5 V (L284) and the current limit of 10 mA is reached at 2.4 V of difference",
+  "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V -- 5.5 V absolute maximum against 5.25 V recommended (L279): a 5 V rail at +5% is at the recommended limit, and on split supplies the two rails together must stay inside 5.25 V",
+  "L362: Output common VCC - GND < 2.6 V -- with VCC - GND below 2.6 V (a +2.5 V positive rail, as in the data sheet's own +/-2.5 V example) the LVDS common mode is specified lower: 0.92 V minimum, 1.2 V typical, 1.29 V maximum (L363)",
+  "L217: Thermal Pad – – Connect directly to VEE -- that row is the TLV3802's; the TLV3801's own pin table says nothing about its thermal pad, and the drawing only that it must be soldered (L1747). If it follows the TLV3802 the pad is at VEE, which on split supplies must not be tied to the ground plane",
+  "L382: TA = –40°C to +125°C 20 26.6 mA -- the TLV3801 draws 20 mA typical and 26.6 mA maximum; the 17 mA on the front page (L12) is the TLV3811's",
+  "L314: VOS TA = –40°C to +125°C –5(1) ±0.5 +5(1) mV -- the +/-5 mV offset limits carry note (1), 'Ensured by charaterization' (L444), and the front page's +/-0.5 mV is the typical value",
+  "2 mV of hysteresis, fixed, with no pin to change it; more needs positive feedback from an LVDS output (L957, L958), whose swing is only VOD, about 350 mV. L956: TLV3801 and TLV3802 have 2 mV.",
+  "pin 1 is OUT- and pin 8 is OUT+ on the TLV3801 (L168); the outputs sit on the opposite side from the inputs (pins 4 and 5), and their order is not the TLV3604's. L170: OUT– 1 B3 O Inverting output",
+  "the outputs' absolute maximum is GND to VCC with no margin below ground or above VCC, and 10 mA (L238). L237: Output (OUT+, OUT–) GND VCC V",
+  "L1230: 6. Use a 100 Ω termination resistor across the device's LVDS output. -- the outputs are LVDS into 100 ohm across the pair at the receiver (L923); without it there is no defined swing"
+ ],
+ "figures": {
+  "propagation delay": {
+   "value": 225,
+   "unit": "ps",
+   "typ": 225,
+   "min": null,
+   "max": null,
+   "cond": "typical only; VOVERDRIVE = 50 mV, VUNDERDRIVE = 50 mV, 50 MHz square wave; VCC = 3.3 V, VEE = GND = 0, VCM = 2.5 V, 25 C unless noted; temperature coefficient +/-0.2 ps/C typical",
+   "cite": [
+    "L402: tPD Propagation delay 225 ps",
+    "L401: VOVERDRIVE = 50 mV, VUNDERDRIVE = 50 mV, 50",
+    "L405: Tempco of tPD Coefficient of ±0.2 ps/℃",
+    "L310: For VCC = 3.3 V, VEE = GND = 0, VCM = 2.5 V at TA = 25°C (Unless otherwise noted)"
+   ]
+  },
+  "propagation delay skew, rising against falling": {
+   "value": 2.5,
+   "unit": "ps",
+   "cond": "typical, +/-2.5 ps; 50 mV overdrive and underdrive, 50 MHz square wave",
+   "cite": [
+    "L408: tPD_SKEW ±2.5 ps",
+    "L407: Propagation delay VOVERDRIVE = 50mV, VUNDERDRIVE = 50 mV, 50"
+   ]
+  },
+  "dispersion against overdrive, 20 mV to 100 mV": {
+   "value": 5,
+   "unit": "ps",
+   "cond": "typical",
+   "cite": "L419: tOD_DISPERSION Overdrive varied from 20 mV to 100 mV 5 ps"
+  },
+  "dispersion against overdrive, 10 mV to 1 V": {
+   "value": 15,
+   "unit": "ps",
+   "cond": "typical",
+   "cite": "L422: tOD_DISPERSION Overdrive varied from 10 mV to 1 V 15 ps"
+  },
+  "dispersion against underdrive, 20 mV to 100 mV": {
+   "value": 7,
+   "unit": "ps",
+   "cond": "typical",
+   "cite": "L425: tUD_DISPERSION Underdrive varied from 20 mV to 100 mV 7 ps"
+  },
+  "dispersion against underdrive, 10 mV to 1 V": {
+   "value": 10,
+   "unit": "ps",
+   "cond": "typical",
+   "cite": "L428: tUD_DISPERSION Underdrive varied from 10 mV to 1 V 10 ps"
+  },
+  "dispersion against common mode": {
+   "value": 2,
+   "unit": "ps",
+   "cond": "typical; VCM varied from VCM (min) to VCM (max), that is VEE + 1.5 V to VCC",
+   "cite": [
+    "L416: tCM_DISPERSION VCM varied from VCM (min) to VCM (max) 2 ps",
+    "L328: VCM-Range VCC – VEE = 2.7 V to 5.25 V VEE + 1.5 VCC V"
+   ]
+  },
+  "delay against overdrive (graph), 3.3 V, 25 C": {
+   "value": {
+    "10 mV": 230,
+    "50 mV": 225,
+    "250 mV": 218.5,
+    "1 V": 222
+   },
+   "unit": "ps",
+   "cond": "read from figure 6-15, +/- 2 ps; the 25 C curve. Figure 6-19 gives the same as dispersion referred to 10 mV: about -11 ps at 250 mV and -8 ps at 1 V at 25 C",
+   "cite": [
+    "L745: Figure 6-15. Propagation Delay vs. Overdrive, 3.3 V",
+    "L791: Figure 6-19. Dispersion vs. Overdrive, 3.3 V"
+   ]
+  },
+  "delay against common mode (graph), 3.3 V, 25 C": {
+   "value": {
+    "VCM 1.5 V": 225,
+    "VCM 3.3 V": 224.5
+   },
+   "unit": "ps",
+   "cond": "read from figure 6-13, +/- 2 ps; the 25 C curve is flat within about 1 ps from 1.5 V to 3.3 V",
+   "cite": "L710: Figure 6-13. Propagation Delay vs. Common-Mode, 3.3 V"
+  },
+  "delay against temperature (graph), 3.3 V, 50 mV overdrive": {
+   "value": {
+    "-40 C": 233,
+    "25 C": 225,
+    "85 C": 230,
+    "125 C": 241
+   },
+   "unit": "ps",
+   "cond": "read from figures 6-13 and 6-15, +/- 2 ps",
+   "cite": [
+    "L710: Figure 6-13. Propagation Delay vs. Common-Mode, 3.3 V",
+    "L745: Figure 6-15. Propagation Delay vs. Overdrive, 3.3 V"
+   ]
+  },
+  "input offset voltage": {
+   "value": 0.5,
+   "unit": "mV",
+   "typ": 0.5,
+   "min": -5,
+   "max": 5,
+   "cond": "typical +/-0.5 mV; limits -5 to +5 mV over -40 to +125 C, marked (1) ensured by characterization; VCC = 3.3 V, VEE = GND = 0, VCM = 2.5 V, 25 C unless noted",
+   "cite": [
+    "L314: VOS TA = –40°C to +125°C –5(1) ±0.5 +5(1) mV",
+    "L313: Input offset",
+    "L444: (1) Ensured by charaterization"
+   ]
+  },
+  "input offset voltage drift": {
+   "value": 1.2,
+   "unit": "uV/C, upper bound read from a graph",
+   "cond": "no drift row in table 6.5. Read from figure 6-3 (offset against temperature, 33 units): the units lie between about -0.7 and +1.3 mV and each changes by no more than about 0.2 mV from -40 to 125 C, which is 1.2 uV/C or less; +/- 1 uV/C",
+   "cite": "L560: Figure 6-3. Offset vs. Temperature"
+  },
+  "hysteresis": {
+   "value": 2,
+   "unit": "mV",
+   "cond": "typical, TLV3801 and TLV3802; internal and fixed. Figure 6-4 (graph, 33 units) shows 1.7 to 1.9 mV at -40 C, 1.8 to 2.0 mV at 25 C and 2.05 to 2.35 mV at 125 C, +/- 0.05 mV",
+   "cite": [
+    "L317: VHYS TLV3801, TLV3802 2 mV",
+    "L316: Input hysteresis",
+    "L956: TLV3801 and TLV3802 have 2 mV.",
+    "L560: Figure 6-4. TLV3801 Hysteresis vs. Temperature"
+   ]
+  },
+  "how hysteresis is set": {
+   "value": "it is not adjustable: 2 mV is built in and the TLV3801 has no hysteresis pin. More is added outside: one resistor R1 between the reference and the inverting pin and one resistor R2 from the inverting pin to one of the outputs; VHYS = VOD x R1 / (R1 + R2). The data sheet's example: R2 = 50 kohm, R1 = 8.3 kohm for 50 mV",
+   "unit": "",
+   "cond": "application section 8.2.2 (not part of the specification)",
+   "cite": [
+    "L957: Since the TLV380x/TLV3811(C) only have a minimal amount of internal hysteresis, external hysteresis can be",
+    "L958: applied in the form of a positive feedback loop that adjusts the trip point of the comparator depending on its",
+    "L1047: A way to implement external hysteresis is to add two resistors to the circuit: one in series between the reference",
+    "L1048: voltage and the inverting pin, and another from the inverting pin to one of the differential output pins.",
+    "L1111: VHYS = VODR1",
+    "L1117: example, R2 = 50 kΩ, and R1 is solved as = 8.3 kΩ."
+   ]
+  },
+  "input common-mode range": {
+   "value": "VEE + 1.5 V to VCC",
+   "unit": "V",
+   "min": "VEE + 1.5",
+   "max": "VCC",
+   "cond": "single supply (VEE = GND, VCC - VEE = 2.7 to 5.25 V) and split supply (VEE < GND, with VCC - GND = 2.4 to 5.25 V), -40 to +125 C; the two rows carry the same limits",
+   "cite": [
+    "L328: VCM-Range VCC – VEE = 2.7 V to 5.25 V VEE + 1.5 VCC V",
+    "L326: Single Supply: VEE = GND",
+    "L333: VEE + 1.5 VCC V",
+    "L331: Split Supply: VEE < GND",
+    "L332: VCM-Range Common-mode VCC – VEE = 2.7 V to 5.25 V and VCC – GND ="
+   ]
+  },
+  "input voltage range, recommended": {
+   "value": "VEE + 1.5 V to VCC + 0.1 V",
+   "unit": "V",
+   "cond": "WSON; differential input range -1.5 to +1.5 V",
+   "cite": [
+    "L282: Input voltage range (WSON) VEE + 1.5 VCC + 0.1 V",
+    "L284: Differential Input voltage range –1.5 +1.5 V",
+    "L883: The TLV380x/TLV3811(C) feature an input stage, capable of operating between 1.5 V above VEE (GND for"
+   ]
+  },
+  "input voltage, absolute maximum": {
+   "value": "VEE - 0.3 V to VCC + 0.3 V",
+   "unit": "V",
+   "cond": "WSON, measured from VEE; the inputs are diode-clamped to VEE and VCC; input current -10 to +10 mA",
+   "cite": [
+    "L234: Input pins (IN+, IN–) from VEE (WSON) (3) VEE – 0.3 VCC + 0.3 V",
+    "L247: (3) Input terminals are diode-clamped to VEE and VCC",
+    "L236: Current into input pins (IN+, IN–) –10 10 mA"
+   ]
+  },
+  "input bias current": {
+   "value": 2,
+   "unit": "uA",
+   "typ": 2,
+   "min": -10,
+   "max": 10,
+   "cond": "limits over -40 to +125 C; input offset current +/-0.1 uA typical, -4 to +4 uA. Figure 6-11 (graph, 3.3 V) shows about +1 to +3 uA over temperature; figure 6-12 (5 V) shows it falling through zero to about -3 uA at 25 C as VCM goes down to 1.5 V",
+   "cite": [
+    "L350: IB Input bias current TA = –40 °C to +125 °C –10 2 10 µA",
+    "L352: IOS TA = –40 °C to +125 °C –4 ±0.1 4 µA",
+    "L679: Figure 6-11. Bias Current vs. Common-Mode, 3.3 V Figure 6-12. Bias Current vs. Common-Mode, 5 V"
+   ]
+  },
+  "input capacitance": {
+   "value": 1,
+   "unit": "pF",
+   "cond": "typical, common mode; no differential figure is given",
+   "cite": [
+    "L355: CIC 1 pF",
+    "L354: Input capacitance,",
+    "L356: common mode"
+   ]
+  },
+  "input resistance": {
+   "value": null,
+   "unit": "kohm",
+   "cond": "not given; the input stage has two 50 ohm series resistors and diodes between the inputs",
+   "cite": "not in the data sheet: table 6.5 has no input resistance row (see L885 for the input stage)"
+  },
+  "LVDS differential output voltage VOD": {
+   "value": 350,
+   "unit": "mV",
+   "typ": 350,
+   "min": 250,
+   "max": 450,
+   "cond": "WSON, -40 to +125 C, 100 ohm across the outputs; mismatch between the two states -30 to +30 mV",
+   "cite": [
+    "L372: VOD TA = –40℃ to +125℃ 250 350 450 mV",
+    "L371: Differential output",
+    "L373: voltage (WSON)",
+    "L378: ΔVOD TA = –40℃ to +125℃ -30 30 mV",
+    "L923: with a 100 Ω resistor, the comparators provide a ±350 mV differential swing at an output common-mode"
+   ]
+  },
+  "LVDS output common-mode voltage VOCM": {
+   "value": 1.25,
+   "unit": "V",
+   "typ": 1.25,
+   "min": 1.125,
+   "max": 1.375,
+   "cond": "VCC - GND at least 2.6 V, -40 to +125 C; measured above GND. With VCC - GND below 2.6 V: 1.2 V typical, 0.92 V minimum, 1.29 V maximum. Mismatch -30 to +30 mV; 50 mV peak to peak typical",
+   "cite": [
+    "L359: 1.125 1.25 1.375 V",
+    "L358: Output common VCC - GND ≥ 2.6 V",
+    "L363: 0.92 1.2 1.29 V",
+    "L362: Output common VCC - GND < 2.6 V",
+    "L366: ΔVOCM mode voltage TA = –40℃ to +125℃ –30 30 mV",
+    "L369: VOCM_PP output common 50 mVpp",
+    "L924: voltage of 1.25 V above GND. Fully differential outputs enable fast digital toggling and reduce EMI compared to"
+   ]
+  },
+  "supply the LVDS levels depend on": {
+   "value": "the output stage runs between VCC and GND (pin 2), not VEE: the common mode is 1.25 V above GND and the output level is independent of the VCC and VEE levels, except that below VCC - GND = 2.6 V the common mode is specified lower. VCC - GND must be 2.4 to 5.25 V",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L873: the output; this allows the input to be referenced from either single or split supply (VCC and VEE) while the",
+    "L924: voltage of 1.25 V above GND. Fully differential outputs enable fast digital toggling and reduce EMI compared to",
+    "L1200: The output logic",
+    "L1201: level is independent of the VCC and VEE levels. The TLV3811(C) is specified for operation from 2.4 V to 5.25 V",
+    "L358: Output common VCC - GND ≥ 2.6 V",
+    "L362: Output common VCC - GND < 2.6 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V"
+   ]
+  },
+  "minimum input pulse width": {
+   "value": 240,
+   "unit": "ps",
+   "cond": "typical; VOVERDRIVE = VUNDERDRIVE = 50 mV, output pulse 90% of the input pulse width; figures 6-21 and 6-22 plot it against common mode",
+   "cite": [
+    "L441: PulseWidth 240 ps",
+    "L440: Minimum allowed VOVERDRIVE = VUNDERDRIVE = 50mV",
+    "L442: input pulse width PWOUT = 90% of PWIN",
+    "L827: Figure 6-21. Minimum Pulse Width vs. Common-Mode, 3.3 V"
+   ]
+  },
+  "toggle frequency": {
+   "value": 3,
+   "unit": "GHz",
+   "cond": "typical; VIN = 200 mV p-p sine wave, output at 50% swing (6 Gbps). At an output of VOD = 550 mV: 2.3 GHz (4.6 Gbps)",
+   "cite": [
+    "L436: fTOGGLE VIN = 200 mVPP Sine Wave, 50% Output swing 3 GHz",
+    "L439: TR Toggle Rate VIN = 200 mVPP Sine Wave, 50% Output swing 6 Gbps",
+    "L433: fTOGGLE VIN = 200 mVPP Sine Wave, VOD = 550 mV 2.3 GHz",
+    "L438: TR Toggle Rate VIN = 200 mVPP Sine Wave, VOD = 550 mV 4.6 Gbps"
+   ]
+  },
+  "output rise and fall time": {
+   "value": 135,
+   "unit": "ps",
+   "cond": "typical, 20% to 80%",
+   "cite": [
+    "L430: tR Rise time 20% to 80% 135 ps",
+    "L431: tF Fall time 80% to 20% 135 ps"
+   ]
+  },
+  "supply range": {
+   "value": "2.7 to 5.25",
+   "unit": "V",
+   "min": 2.7,
+   "max": 5.25,
+   "cond": "VCC - VEE, single or split; on split supplies VCC - GND 2.4 to 5.25 V as well; absolute maximum 5.5 V",
+   "cite": [
+    "L279: Single supply operation: VCC – VEE with VEE = GND 2.7 5.25 V",
+    "L280: Split supply operation: VCC – VEE with VEE < GND (WSON) 2.7 5.25 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V",
+    "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V"
+   ]
+  },
+  "supply current": {
+   "value": 20,
+   "unit": "mA",
+   "typ": 20,
+   "max": 26.6,
+   "cond": "IQ (TLV3801) per comparator, maximum over -40 to +125 C",
+   "cite": [
+    "L382: TA = –40°C to +125°C 20 26.6 mA",
+    "L383: (TLV3801) per comparator"
+   ]
+  },
+  "common-mode and supply rejection": {
+   "value": {
+    "CMRR typ": 80,
+    "PSRR typ": 80
+   },
+   "unit": "dB",
+   "cond": "typical only; CMRR for VCM = VEE + 1.5 V to VCC",
+   "cite": [
+    "L337: VCM = VEE + 1.5V to VCC 80 dB",
+    "L343: PSRR 80 dB",
+    "L347: PSRR (WSON) VCC – VEE = 2.7 V to 5.25 V and VCC – GND = 80 dB"
+   ]
+  },
+  "thermal resistance junction to ambient": {
+   "value": 69.4,
+   "unit": "C/W",
+   "cond": "DSG (WSON), 8 pins",
+   "cite": [
+    "L266: RqJA Junction-to-ambient thermal resistance 69.4 132.1 63.2 °C/W",
+    "L264: THERMAL METRIC (1) DSG (WSON) YBG (DSBGA) DSS (WSON) UNIT"
+   ]
+  },
+  "question: allowed input range relative to the negative rail": {
+   "value": "Recommended: VEE + 1.5 V to VCC + 0.1 V on each input (common-mode range VEE + 1.5 V to VCC), and no more than 1.5 V between the two inputs. Absolute maximum: VEE - 0.3 V to VCC + 0.3 V, the inputs being diode-clamped to VEE and VCC, 10 mA",
+   "unit": "V",
+   "cond": "TLV3801 in WSON; VEE is pin 3",
+   "cite": [
+    "L282: Input voltage range (WSON) VEE + 1.5 VCC + 0.1 V",
+    "L328: VCM-Range VCC – VEE = 2.7 V to 5.25 V VEE + 1.5 VCC V",
+    "L284: Differential Input voltage range –1.5 +1.5 V",
+    "L234: Input pins (IN+, IN–) from VEE (WSON) (3) VEE – 0.3 VCC + 0.3 V",
+    "L247: (3) Input terminals are diode-clamped to VEE and VCC",
+    "L236: Current into input pins (IN+, IN–) –10 10 mA"
+   ]
+  },
+  "question: can a pulse 0.5 V below ground be compared on a single supply": {
+   "value": "No. With VEE at ground the input range starts at +1.5 V, so -0.5 V is 2.0 V below it, and it is also 0.2 V past the absolute maximum of VEE - 0.3 V, where the clamp diode to VEE conducts. The data sheet does not say what the outputs do with an input below VEE + 1.5 V; it says only that outside the recommended range a resistor must limit the input current to less than 10 mA. It needs a negative rail (or the signal moved up): for -0.5 V to be inside the range VEE must be -2.0 V or lower, and the other input (the threshold) must also be at or above VEE + 1.5 V and within 1.5 V of the signal",
+   "unit": "",
+   "cond": "arithmetic on the recommended limits; split supplies are the data sheet's own answer for bipolar inputs, with an example at VCC = +2.5 V, VEE = -2.5 V (figure 8-6)",
+   "cite": [
+    "L282: Input voltage range (WSON) VEE + 1.5 VCC + 0.1 V",
+    "L234: Input pins (IN+, IN–) from VEE (WSON) (3) VEE – 0.3 VCC + 0.3 V",
+    "L247: (3) Input terminals are diode-clamped to VEE and VCC",
+    "L919: To avoid damaging the inputs when exceeding the recommended input voltage range, an external resistor",
+    "L920: should be used to limit the current. The current should be limited to less than 10 mA.",
+    "L1196: Split supply operation allows users to apply both positive and negative (bipolar) voltages",
+    "L1162: inputs in test and measurement systems such as oscilloscopes; therefore, the TLV380x can be configured in",
+    "L1163: split supply so that the inputs are in the allowable input voltage range.",
+    "L1174: VCC = +2.5V",
+    "L1185: VEE = -2.5V",
+    "L284: Differential Input voltage range –1.5 +1.5 V"
+   ]
+  },
+  "question: which single and split supplies it accepts": {
+   "value": "Single: VEE tied to GND, VCC 2.7 to 5.25 V. Split: VEE below GND, with VCC - VEE 2.7 to 5.25 V and VCC - GND 2.4 to 5.25 V. Absolute maximum 5.5 V for each difference, VEE never above GND. Worked from these: VEE can go no lower than -2.85 V (at VCC = +2.4 V); at VCC = +2.5 V, VEE may be 0 to -2.75 V, and VEE = -2.5 V gives inputs from -1.0 V to +2.5 V; at VCC = +3.3 V, VEE may be 0 to -1.95 V, which puts the bottom of the input range at -0.45 V, 50 mV short of a -0.5 V pulse; at VCC = +3.0 V, VEE to -2.25 V gives -0.75 V",
+   "unit": "V",
+   "cond": "the worked cases are arithmetic on the recommended operating conditions, not data-sheet numbers; with VCC - GND below 2.6 V the LVDS common mode is the lower specification",
+   "cite": [
+    "L279: Single supply operation: VCC – VEE with VEE = GND 2.7 5.25 V",
+    "L280: Split supply operation: VCC – VEE with VEE < GND (WSON) 2.7 5.25 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V",
+    "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V",
+    "L246: (2) VEE less than or equal to GND",
+    "L1198: When operating from a single supply, the supply voltage range for both the input and output stage is 2.7 V to",
+    "L1199: 5.25 V. When operating from split supply rails, the supply voltage range for the input stage (VCC - VEE) is 2.7",
+    "L1200: V to 5.25 V, and the supply voltage range for the output stage (VCC - GND) is 2.4 V to 5.25 V. The output logic",
+    "L362: Output common VCC - GND < 2.6 V",
+    "L363: 0.92 1.2 1.29 V"
+   ]
+  }
+ },
+ "notes": "Transcribed from the TLV3801 column of a three-part data sheet. Names: the data sheet writes IN– and OUT– with a dash that is written '-' here; figure 5-1 writes pin 8 'Out+'. The recommended input range tops out at VCC + 0.1 V while the common-mode row says VCC. Section 8 (applications) is marked by TI as not part of the specification. Graph readings are mine, from the rendered pages 10 to 12."
+}

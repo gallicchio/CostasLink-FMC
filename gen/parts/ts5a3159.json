@@ -1,0 +1,998 @@
+{
+ "key": "ts5a3159",
+ "value": "TS5A3159A",
+ "mpn": "TS5A3159ADBVR",
+ "maker": "Texas Instruments",
+ "lcsc": "C128405",
+ "datasheet": {
+  "file": "datasheets/ti/ts5a3159.pdf",
+  "text": "datasheets/txt/ts5a3159.txt",
+  "doc": "SCDS200F",
+  "date": "2018-01",
+  "url": "https://www.ti.com/lit/ds/symlink/ts5a3159a.pdf"
+ },
+ "package": {
+  "name": "DBV (DBV0006A), SOT-23-6 (JEDEC MO-178), 2.90 x 1.60 mm body, 0.95 mm pitch, 1.45 mm maximum height",
+  "pins": 6,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "cite": [
+   "L1536: TS5A3159ADBVR Active Production SOT-23 (DBV) | 6",
+   "L28: TS5A3159ADBVR SOT-23 (6) 2.90 mm × 1.60 mm",
+   "L131: DBV or DCK Packages",
+   "L132: 6-Pin SOT-23 or SC-70",
+   "L1860: DBV0006A SCALE 4.000",
+   "L1861: SOT-23 - 1.45 mm max height",
+   "L1879: 2X 0.95",
+   "L1926: 5. Refernce JEDEC MO-178."
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "NO",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L153: NO 1 A1 — Normally open switch port"
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L150: GND 2 B1 — Ground"
+  },
+  {
+   "num": "3",
+   "name": "NC",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L152: NC 3 C1 I/O Normally closed switched port"
+  },
+  {
+   "num": "4",
+   "name": "COM",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L149: COM 4 C2 I/O Common switch port"
+  },
+  {
+   "num": "5",
+   "name": "V+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L154: V+ 5 B2 I Power supply"
+  },
+  {
+   "num": "6",
+   "name": "IN",
+   "kind": "in",
+   "domain": "V+",
+   "cite": "L151: IN 6 A2 I/O Switch select. High = COM connected to NO; Low = COM connected to NC"
+  }
+ ],
+ "supplies": {
+  "V+": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L212: V+ Supply voltage 1.65 5.5 V",
+    "L169: V+ Supply voltage (3) –0.5 6.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "IN"
+   ],
+   "domain": "V+",
+   "vih": {
+    "v": 2.4
+   },
+   "vil": {
+    "v": 0.6
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated for IN itself with V+ at 0 V. What the sheet says: the control input is 5.5-V tolerant, its recommended range is 0 V to 5.5 V whatever V+ is, and its absolute maximum is a fixed 6.5 V (not V+ + 0.5 V). The power-down statements and leakage rows (V+ = 0 V) name the NC, NO and COM ports only | L19: Control Inputs are 5.5-V Tolerant | L213: VI Control input voltage 0 5.5 V | L179: VI Digital input voltage –0.5 6.5 V | L16: Isolation in Power-Down Mode, V+ = 0",
+   "clamp_ma": 50,
+   "cite": [
+    "L286: VIH Input logic high Full 2.4 5.5",
+    "L288: VIL Input logic low Full 0 0.8",
+    "L403: VIH Input logic high Full 2.4 5.5",
+    "L405: VIL Input logic low Full 0 0.8",
+    "L526: VIH Input logic high Full 1.8 5.5",
+    "L528: VIL Input logic low Full 0 0.6",
+    "L647: VIH Input logic high Full 1.5 5.5",
+    "L649: VIL Input logic low Full 0 0.6",
+    "L179: VI Digital input voltage –0.5 6.5 V",
+    "L180: IIK Digital input clamp current VI < 0 –50 mA",
+    "L213: VI Control input voltage 0 5.5 V"
+   ]
+  }
+ ],
+ "current": {
+  "V+": {
+   "typ_ma": 1e-05,
+   "max_ma": 0.0005,
+   "cond": "I+, VI = V+ or GND, switch on or off, V+ = 5.5 V: 10 nA typ and 50 nA max at 25 C, 500 nA max over -40 to 85 C (the numbers used here). V+ = 3.6 V: 10 / 25 nA, 100 nA over temperature. V+ = 2.7 V: 10 / 20 nA, 50 nA over temperature. The 1.8-V table (V+ = 1.95 V) prints the unit as uA: 5 typ, 15 max, 50 over temperature, which taken as printed is 0.05 mA and larger than at 5.5 V; left as printed, see figures",
+   "cite": [
+    "L347: 25°C 10 50",
+    "L348: I+ Positive supply current VI = V+ or GND, Switch on or off 5.5 V nA",
+    "L349: Full 500",
+    "L466: I+ Positive supply current VI = V+ or GND, Switch on or off 3.6 V nA",
+    "L591: I+ Positive supply current VI = V+ or GND, Switch on or off 2.7 V nA",
+    "L716: I+ Positive supply current VI = V+ or GND, Switch on or off μA"
+   ]
+  }
+ },
+ "defaults": "No power-up state of its own: COM is connected to NC when IN is low and to NO when IN is high; the overview's sentence is that when powered on COM is connected to NC. With V+ at 0 V the ports are isolated (power-down mode), with specified leakage | L1239: When powered on, each COM pin is connected to the NC pin. | L1240: If IN is low, COM is connected to NC. If IN is high, | L1241: COM is connected to NO. | L16: Isolation in Power-Down Mode, V+ = 0",
+ "sequencing": "No sequencing rule is stated (looked for 'sequenc', 'ramp', 'power-up', 'power up', 'powered', 'before'). The statements that bear on signals present before V+: isolation in power-down with leakage specified at V+ = 0 V and up to 5.5 V on the ports; against them the absolute maximum on the ports is written V+ + 0.5 V | L16: Isolation in Power-Down Mode, V+ = 0 | L1424: INC(PWROFF) Leakage current measured at the NC port during the power-down condition, V+ = 0 | L171: VNC, Analog voltage (3) (4) (5) –0.5 V+ + 0.5 V",
+ "traps": [
+  "L151: IN 6 A2 I/O Switch select. High = COM connected to NO; Low = COM connected to NC NC 3 C1 I/O Normally closed switched port => pin 3 is named NC, which here means 'normally closed': it is a switch terminal (connected to COM when IN is low), not a no-connect pin. Two rows of the pin table run together in the quote",
+  "L169: V+ Supply voltage (3) –0.5 6.5 V VNO, VNC, Analog voltage (3) (4) (5) –0.5 V+ + 0.5 V => the absolute maximum on NO, NC and COM is V+ + 0.5 V, not a fixed voltage (with V+ at 0 V: 0.5 V), while the sheet's own power-down leakage rows apply 0 to 5.5 V to the ports at V+ = 0 V (L268) and footnote 4 lets the voltage rating be exceeded when the clamp current is within its rating: the sheet does not reconcile the two",
+  "L192: (4) The input and output voltage ratings may be exceeded if the input and output clamp-current ratings are observed. (5) This value is limited to 5.5 V maximum. => footnote 5 caps the V+ + 0.5 V of the analog ports at 5.5 V (with V+ = 5.5 V the ports may not go to 6 V); footnote 4 is the only relief from the voltage ratings",
+  "L268: INC(PWROFF), VNC or VNO = 0 to 5.5 V, Switch off, 25°C –1 0.2 1 0V μA INO(PWROFF) VCOM = 5.5 V to 0, see Figure 15 Full –20 20 => what the sheet says with the supply at 0 V: the NC and NO ports leak at most 1 uA at 25 C and 20 uA over temperature with 0 to 5.5 V applied (COM the same, L277 to L279); the 3.3-V table gives 15 uA with 0 to 3.6 V. 'Isolation in Power-Down Mode, V+ = 0' is a listed feature (L16)",
+  "L1379: Unused switch I/Os, such as NO, NC, and COM, can be left floating or tied to GND. However, the IN pin must be driven high or low. Due to partial transistor turnon when control inputs are at threshold levels, floating control => IN must never float (the sentence ends 'inputs can cause increased ICC or unknown switch selection states.'): no internal pull is stated, so it needs a driver or a resistor; the application text pulls it low to GND (L1330)",
+  "L286: VIH Input logic high Full 2.4 5.5 V VIL Input logic low Full 0 0.8 => the control thresholds are fixed voltages, not fractions of V+: 2.4 V / 0.8 V at V+ 4.5 to 5.5 V and at 3 to 3.6 V, 1.8 V / 0.6 V at 2.3 to 2.7 V, 1.5 V / 0.6 V at 1.65 to 1.95 V; IN may be driven up to 5.5 V at any V+",
+  "L603: 0 ≤ (VNO or VNC) ≤ V+, Switch on, 25°C 1.65 5 rpeak Peak ON resistance Ω ICOM = –2 mA, See Figure 14 Full V 15 => the 1-ohm headline holds only at V+ = 4.5 V: at V+ = 1.65 V the peak on-resistance over the signal range is 5 ohm typical and 15 ohm maximum (ron at 1.5 V: 3.5 ohm max); at 2.3 V 2.7 ohm, at 3 V 2 ohm",
+  "L715: 25°C 1.95 5 15 I+ Positive supply current VI = V+ or GND, Switch on or off μA Full V 50 => the 1.8-V table prints the supply current in uA (5 typ, 15 and 50 max) where the 2.5-V, 3.3-V and 5-V tables use nA (10 typ, 20 to 500 max): either the 1.8-V unit is a misprint or the part draws a thousand times more at 1.95 V; the page reads the same as the text",
+  "L1361: Each VCC terminal should have a good bypass capacitor to prevent power disturbance. For devices with a single supply, a 0.1-μF bypass capacitor is recommended. => 0.1 uF from V+ to GND, as close to the pin as possible (the section calls the pin VCC)",
+  "L1242: The TS5A3159A is a break-before-make switch. This means that during switching, a connection is broken before a new connection is established. The NC and NO pins are never connected to each other. => break-before-make is guaranteed (1 ns min at 3 V and above, 2 ns min below; up to 20 to 70 ns max), so COM is open for that time at every change of IN",
+  "L213: VI Control input voltage 0 5.5 V TA Operating temperature –40 85 °C => two rows of the recommended conditions: IN may be driven from 0 V to 5.5 V whatever V+ is (1.65 V to 5.5 V); the part is rated -40 to 85 C only"
+ ],
+ "figures": {
+  "terminal connected to COM, IN low": {
+   "value": "NC",
+   "unit": "",
+   "cond": "IN = L: NC to COM on, NO to COM off",
+   "cite": [
+    "L1276: L ON OFF",
+    "L1240: If IN is low, COM is connected to NC.",
+    "L151: IN 6 A2 I/O Switch select. High = COM connected to NO; Low = COM connected to NC"
+   ]
+  },
+  "terminal connected to COM, IN high": {
+   "value": "NO",
+   "unit": "",
+   "cond": "IN = H: NC to COM off, NO to COM on",
+   "cite": [
+    "L1277: H OFF ON",
+    "L1240: If IN is high,",
+    "L1241: COM is connected to NO."
+   ]
+  },
+  "supply V+, recommended": {
+   "value": [
+    1.65,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": "L212: V+ Supply voltage 1.65 5.5 V"
+  },
+  "supply V+, absolute maximum": {
+   "value": 6.5,
+   "unit": "V max (-0.5 V min)",
+   "cond": "",
+   "cite": "L169: V+ Supply voltage (3) –0.5 6.5 V"
+  },
+  "control input IN, absolute maximum": {
+   "value": 6.5,
+   "unit": "V max (-0.5 V min), a fixed voltage, not relative to V+",
+   "cond": "footnote 4: may be exceeded if the clamp-current rating is observed",
+   "cite": [
+    "L179: VI Digital input voltage –0.5 6.5 V",
+    "L192: (4) The input and output voltage ratings may be exceeded if the input and output clamp-current ratings are observed."
+   ]
+  },
+  "control input IN, recommended range": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max, whatever V+ is",
+   "cond": "",
+   "cite": [
+    "L213: VI Control input voltage 0 5.5 V",
+    "L19: Control Inputs are 5.5-V Tolerant"
+   ]
+  },
+  "switch terminals NO, NC, COM, absolute maximum above V+": {
+   "value": 0.5,
+   "unit": "V above V+ (written 'V+ + 0.5'); -0.5 V min; footnote 5: limited to 5.5 V maximum",
+   "cond": "footnote 4: may be exceeded if the clamp-current ratings are observed",
+   "cite": [
+    "L171: VNC, Analog voltage (3) (4) (5) –0.5 V+ + 0.5 V",
+    "L170: VNO,",
+    "L172: VCOM",
+    "L193: (5) This value is limited to 5.5 V maximum.",
+    "L192: (4) The input and output voltage ratings may be exceeded if the input and output clamp-current ratings are observed."
+   ]
+  },
+  "analog signal range on NO, NC, COM": {
+   "value": 0,
+   "unit": "V min; the maximum is V+",
+   "cond": "recommended operating conditions; each electrical table repeats it",
+   "cite": [
+    "L211: VI/O Switch input/output voltage 0 V+ V",
+    "L241: VCOM, VNO, VNC Analog signal 0 V+ V",
+    "L1267: analog signals from 0 V to V+ with low distortion."
+   ]
+  },
+  "analog port diode current, absolute maximum": {
+   "value": -50,
+   "unit": "mA",
+   "cond": "VNC, VNO, VCOM < 0",
+   "cite": "L173: IK Analog port diode current VNC, VNO, VCOM < 0 –50 mA"
+  },
+  "digital input clamp current, absolute maximum": {
+   "value": -50,
+   "unit": "mA",
+   "cond": "VI < 0",
+   "cite": "L180: IIK Digital input clamp current VI < 0 –50 mA"
+  },
+  "on-state switch current, absolute maximum": {
+   "value": 200,
+   "unit": "mA, either sign",
+   "cond": "VNO, VNC, VCOM = 0 to V+",
+   "cite": "L174: INO, ON-state switch current –200 200 mA"
+  },
+  "on-state peak switch current, absolute maximum": {
+   "value": 400,
+   "unit": "mA, either sign",
+   "cond": "pulse at 1-ms duration, <10% duty cycle",
+   "cite": [
+    "L177: ICOM ON-state peak switch current –400 400 mA",
+    "L194: (6) Pulse at 1-ms duration <10% duty cycle."
+   ]
+  },
+  "continuous current through V+, absolute maximum": {
+   "value": 100,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L181: I+ Continuous current through V+ 100 mA"
+  },
+  "continuous current through GND, absolute maximum": {
+   "value": 100,
+   "unit": "mA, either sign",
+   "cond": "",
+   "cite": "L182: IGND Continuous current through GND –100 100 mA"
+  },
+  "IN VIH min, V+ = 4.5 V to 5.5 V": {
+   "value": 2.4,
+   "unit": "V (max 5.5 V)",
+   "cond": "full temperature range",
+   "cite": [
+    "L286: VIH Input logic high Full 2.4 5.5",
+    "L238: V+ = 4.5 V to 5.5 V, T = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIL max, V+ = 4.5 V to 5.5 V": {
+   "value": 0.8,
+   "unit": "V (min 0)",
+   "cond": "full temperature range",
+   "cite": [
+    "L288: VIL Input logic low Full 0 0.8",
+    "L238: V+ = 4.5 V to 5.5 V, T = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIH min, V+ = 3 V to 3.6 V": {
+   "value": 2.4,
+   "unit": "V (max 5.5 V)",
+   "cond": "full temperature range",
+   "cite": [
+    "L403: VIH Input logic high Full 2.4 5.5",
+    "L353: V+ = 3 V to 3.6 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIL max, V+ = 3 V to 3.6 V": {
+   "value": 0.8,
+   "unit": "V (min 0)",
+   "cond": "full temperature range",
+   "cite": [
+    "L405: VIL Input logic low Full 0 0.8",
+    "L353: V+ = 3 V to 3.6 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIH min, V+ = 2.3 V to 2.7 V": {
+   "value": 1.8,
+   "unit": "V (max 5.5 V)",
+   "cond": "full temperature range",
+   "cite": [
+    "L526: VIH Input logic high Full 1.8 5.5",
+    "L479: V+ = 2.3 V to 2.7, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIL max, V+ = 2.3 V to 2.7 V": {
+   "value": 0.6,
+   "unit": "V (min 0)",
+   "cond": "full temperature range",
+   "cite": [
+    "L528: VIL Input logic low Full 0 0.6",
+    "L479: V+ = 2.3 V to 2.7, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIH min, V+ = 1.65 V to 1.95 V": {
+   "value": 1.5,
+   "unit": "V (max 5.5 V)",
+   "cond": "full temperature range",
+   "cite": [
+    "L647: VIH Input logic high Full 1.5 5.5",
+    "L596: V+ = 1.65 V to 1.95 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "IN VIL max, V+ = 1.65 V to 1.95 V": {
+   "value": 0.6,
+   "unit": "V (min 0)",
+   "cond": "full temperature range",
+   "cite": [
+    "L649: VIL Input logic low Full 0 0.6",
+    "L596: V+ = 1.65 V to 1.95 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "on-resistance ron, V+ = 4.5 V": {
+   "value": 1.1,
+   "typ": 0.7,
+   "max_25c": 0.9,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "VNO or VNC = 2.5 V, ICOM = -100 mA",
+   "cite": [
+    "L249: ICOM = –100 mA, see Figure 14 Full 1.1",
+    "L247: VNO or VNC = 2.5 V, Switch on, 25°C 0.7 0.9",
+    "L248: ron ON-state resistance 4.5 V Ω",
+    "L238: V+ = 4.5 V to 5.5 V, T = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "peak on-resistance rpeak, V+ = 4.5 V": {
+   "value": 1.5,
+   "typ": 0.8,
+   "max_25c": 1.1,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "0 <= (VNO or VNC) <= V+, ICOM = -100 mA",
+   "cite": [
+    "L245: ICOM = –100 mA, see Figure 14 Full 1.5",
+    "L243: 0 ≤ (VNO or VNC) ≤ V+, Switch on, 25°C 0.8 1.1",
+    "L244: rpeak Peak ON resistance 4.5 V Ω",
+    "L238: V+ = 4.5 V to 5.5 V, T = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "on-resistance ron, V+ = 3 V": {
+   "value": 1.7,
+   "typ": 1.2,
+   "max_25c": 1.5,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "VNO or VNC = 2 V, ICOM = -100 mA",
+   "cite": [
+    "L366: ICOM = –100 mA, See Figure 14 Full 1.7",
+    "L364: VNO or VNC = 2 V, Switch on, 25°C 1.2 1.5",
+    "L365: ron ON-state resistance 3V Ω",
+    "L353: V+ = 3 V to 3.6 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "peak on-resistance rpeak, V+ = 3 V": {
+   "value": 2,
+   "typ": 1.3,
+   "max_25c": 1.6,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "0 <= (VNO or VNC) <= V+, ICOM = -100 mA",
+   "cite": [
+    "L362: ICOM = –100 mA, See Figure 14 Full 2",
+    "L360: 0 ≤ (VNO or VNC) ≤ V+, Switch on, 25°C 1.3 1.6",
+    "L361: rpeak Peak ON resistance 3V Ω",
+    "L353: V+ = 3 V to 3.6 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "on-resistance ron, V+ = 2.3 V": {
+   "value": 2.4,
+   "typ": 1.5,
+   "max_25c": 2,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "VNO or VNC = 1.8 V, ICOM = -8 mA",
+   "cite": [
+    "L490: ICOM = –8 mA, See Figure 14 Full 2.4",
+    "L488: VNO or VNC = 1.8 V, Switch on, 25°C 1.5 2",
+    "L489: ron ON-state resistance 2.3 V Ω",
+    "L479: V+ = 2.3 V to 2.7, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "peak on-resistance rpeak, V+ = 2.3 V": {
+   "value": 2.7,
+   "typ": 1.8,
+   "max_25c": 2.5,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "0 <= (VNO or VNC) <= V+, ICOM = -8 mA",
+   "cite": [
+    "L486: ICOM = –8 mA, See Figure 14 Full 2.7",
+    "L484: 0 ≤ (VNO or VNC) ≤ V+, Switch on, 25°C 1.8 2.5",
+    "L485: rpeak Peak ON resistance 2.3 V Ω",
+    "L479: V+ = 2.3 V to 2.7, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "on-resistance ron, V+ = 1.65 V": {
+   "value": 3.5,
+   "typ": 2,
+   "max_25c": 2.5,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'), typ and max_25c are the 25 C row",
+   "cond": "VNO or VNC = 1.5 V, ICOM = -2 mA",
+   "cite": [
+    "L609: ICOM = –2 mA, See Figure 14 Full V 3.5",
+    "L607: VNO or VNC = 1.5 V, Switch on, 25°C 1.65 2 2.5",
+    "L608: ron ON-state resistance Ω",
+    "L596: V+ = 1.65 V to 1.95 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "peak on-resistance rpeak, V+ = 1.65 V": {
+   "value": 15,
+   "typ": 5,
+   "unit": "ohm; value is the max over -40 to 85 C ('Full'); typ is the 25 C row, which has no max",
+   "cond": "0 <= (VNO or VNC) <= V+, ICOM = -2 mA",
+   "cite": [
+    "L605: ICOM = –2 mA, See Figure 14 Full V 15",
+    "L603: 0 ≤ (VNO or VNC) ≤ V+, Switch on, 25°C 1.65 5",
+    "L604: rpeak Peak ON resistance Ω",
+    "L596: V+ = 1.65 V to 1.95 V, TA = –40°C to 85°C (unless otherwise noted) (1)"
+   ]
+  },
+  "on-resistance match between channels, V+ = 4.5 V": {
+   "value": 0.1,
+   "unit": "ohm max, 25 C and full range (0.05 typ)",
+   "cond": "VNO or VNC = 2.5 V, ICOM = -100 mA",
+   "cite": [
+    "L251: ON-state resistance VNO or VNC = 2.5 V, Switch on, 25°C 0.05 0.1",
+    "L253: match between channels ICOM = –100 mA, see Figure 14 Full 0.1"
+   ]
+  },
+  "on-resistance match between channels, V+ = 3 V": {
+   "value": 0.15,
+   "unit": "ohm max, 25 C and full range (0.1 typ)",
+   "cond": "VNO or VNC = 2 V, 0.8 V, ICOM = -100 mA",
+   "cite": [
+    "L368: ON-state resistance match VNO or VNC = 2 V, 0.8 V, Switch on, 25°C 0.1 0.15",
+    "L370: between channels ICOM = –100 mA, See Figure 14 Full 0.15"
+   ]
+  },
+  "on-resistance flatness, V+ = 4.5 V": {
+   "value": 0.25,
+   "unit": "ohm max, 25 C and full range (0.1 typ)",
+   "cond": "VNO or VNC = 1 V, 1.5 V, 2.5 V, ICOM = -100 mA; over 0 to V+ the typical is 0.15",
+   "cite": [
+    "L259: flatness VNO or VNC = 1 V, 1.5 V, 2.5 V, Switch on, 25°C 0.1 0.25",
+    "L260: ICOM = –100 mA, see Figure 14 Full 0.25",
+    "L255: 25°C 0.15"
+   ]
+  },
+  "on-resistance flatness, V+ = 3 V": {
+   "value": 0.3,
+   "unit": "ohm max, 25 C and full range (0.15 typ)",
+   "cond": "VNO or VNC = 2 V, 0.8 V, ICOM = -100 mA; over 0 to V+ the typical is 0.2",
+   "cite": [
+    "L376: flatness VNO or VNC = 2 V, 0.8 V, Switch on, 25°C 0.15 0.3",
+    "L377: ICOM = –100 mA, See Figure 14 Full 0.3",
+    "L372: 25°C 0.2"
+   ]
+  },
+  "on-resistance, headline": {
+   "value": 1,
+   "unit": "ohm",
+   "cond": "features list",
+   "cite": "L18: Low ON-State Resistance (1 Ω)"
+  },
+  "power-off leakage NC, NO (V+ = 0 V), ports 0 to 5.5 V": {
+   "value": 20,
+   "typ": 0.2,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "5-V table: V+ = 0 V, VNC or VNO = 0 to 5.5 V, VCOM = 5.5 V to 0",
+   "cite": [
+    "L270: INO(PWROFF) VCOM = 5.5 V to 0, see Figure 15 Full –20 20",
+    "L268: INC(PWROFF), VNC or VNO = 0 to 5.5 V, Switch off, 25°C –1 0.2 1",
+    "L269: 0V μA"
+   ]
+  },
+  "power-off leakage COM (V+ = 0 V), ports 0 to 5.5 V": {
+   "value": 20,
+   "typ": 0.1,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "5-V table: V+ = 0 V, VNC or VNO = 0 to 5.5 V, VCOM = 5.5 V to 0",
+   "cite": [
+    "L279: OFF leakage current VCOM = 5.5 V to 0, see Figure 15 Full –20 20",
+    "L277: COM VNC or VNO = 0 to 5.5 V, Switch off, 25° –1 0.1 1",
+    "L278: ICOM(PWROFF) 0V μA"
+   ]
+  },
+  "power-off leakage NC, NO (V+ = 0 V), ports 0 to 3.6 V": {
+   "value": 15,
+   "typ": 0.2,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "3.3-V table: V+ = 0 V, VNC or VNO = 0 to 3.6 V, VCOM = 3.6 V to 0",
+   "cite": [
+    "L387: INO(PWROFF) VCOM = 3.6 V to 0, See Figure 15 Full –15 15",
+    "L385: INC(PWROFF), VNC or VNO = 0 to 3.6 V, Switch off, 25°C –1 0.2 1",
+    "L386: 0V μA"
+   ]
+  },
+  "power-off leakage COM (V+ = 0 V), ports 0 to 3.6 V": {
+   "value": 15,
+   "typ": 0.2,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "3.3-V table: V+ = 0 V, VNC or VNO = 3.6 V to 0, VCOM = 0 to 3.6 V",
+   "cite": [
+    "L396: off leakage current VCOM = 0 to 3.6 V, See Figure 15 Full –15 15",
+    "L394: COM VNC or VNO = 3.6 V to 0, Switch off, 25° –1 0.2 1",
+    "L395: ICOM(PWROFF) 0V μA"
+   ]
+  },
+  "power-off leakage NC, NO (V+ = 0 V), 2.5-V table": {
+   "value": 10,
+   "typ": 0.1,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "2.5-V table: V+ = 0 V, VNC or VNO = 0 to 3.6 V, VCOM = 3.6 V to 0 (3.6 V as printed)",
+   "cite": [
+    "L510: INO(PWROFF) VCOM = 3.6 V to 0, See Figure 15 Full –10 10",
+    "L508: INC(PWROFF), VNC or VNO = 0 to 3.6 V, Switch off, 25°C –1 0.1 1",
+    "L509: 0V μA"
+   ]
+  },
+  "power-off leakage COM (V+ = 0 V), 2.5-V table": {
+   "value": 20,
+   "typ": 0.1,
+   "max_25c": 10,
+   "unit": "uA; value is the max over -40 to 85 C ('Full', printed -10 min, 20 max); typ and max_25c are the 25 C row (printed -1 min, 0.1 typ, 10 max)",
+   "cond": "2.5-V table: V+ = 0 V, VNC or VNO = 2.7 V to 0, VCOM = 0 to 2.7 V; the asymmetric numbers are as printed",
+   "cite": [
+    "L519: OFF leakage current VCOM = 0 to 2.7 V, See Figure 15 Full –10 20",
+    "L517: COM VNC or VNO = 2.7 V to 0, Switch off, 25° –1 0.1 10",
+    "L518: ICOM(PWROFF) 0V μA"
+   ]
+  },
+  "power-off leakage NC, NO (V+ = 0 V), 1.8-V table": {
+   "value": 5,
+   "typ": 0.1,
+   "max_25c": 1,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "1.8-V table: V+ = 0 V, VNC or VNO = 0 to 1.95 V, VCOM = 1.95 V to 0",
+   "cite": [
+    "L631: INO(PWROFF) VCOM = 1.95 V to 0, See Figure 15 Full –5 5",
+    "L629: INC(PWROFF) VNC or VNO = 0 to 1.95 V, Switch off, 25°C –1 0.1 1",
+    "L630: 0V μA"
+   ]
+  },
+  "power-off leakage COM (V+ = 0 V), 1.8-V table": {
+   "value": 5,
+   "typ": 0.1,
+   "max_25c": 7,
+   "unit": "uA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row (printed -1 min, 0.1 typ, 7 max)",
+   "cond": "1.8-V table: V+ = 0 V, VNC or VNO = 1.95 V to 0, VCOM = 0 to 1.95 V; the 25 C max above the full-range max is as printed",
+   "cite": [
+    "L640: OFF leakage current VCOM = 0 to 1.95 V, See Figure 15 Full –5 5",
+    "L638: COM VNC or VNO = 1.95 V to 0, Switch off, 25° –1 0.1 7",
+    "L639: ICOM(PWROFF) 0V μA"
+   ]
+  },
+  "isolation in power-down, feature": {
+   "value": "stated",
+   "unit": "",
+   "cond": "V+ = 0",
+   "cite": [
+    "L16: Isolation in Power-Down Mode, V+ = 0",
+    "L1424: INC(PWROFF) Leakage current measured at the NC port during the power-down condition, V+ = 0",
+    "L1438: ICOM(PWROFF) Leakage current measured at the COM port during the power-down condition, V+ = 0"
+   ]
+  },
+  "off leakage NC, NO, V+ = 5.5 V": {
+   "value": 100,
+   "typ": 2,
+   "max_25c": 20,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch off",
+   "cite": [
+    "L264: INO(OFF) VNC or VNO = 4.5 V, VCOM = 1 V see Figure 15 Full –100 100",
+    "L261: VNC or VNO = 1 V, VCOM = 1 V 25°C –20 2 20",
+    "L263: 5.5 V nA"
+   ]
+  },
+  "off leakage NC, NO, V+ = 3.6 V": {
+   "value": 50,
+   "typ": 2,
+   "max_25c": 20,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch off",
+   "cite": [
+    "L381: INO(OFF) VNC or VNO = 3 V, VCOM = 1 V See Figure 15 Full –50 50",
+    "L378: VNC or VNO = 1 V, VCOM = 1 V 25°C –20 2 20",
+    "L380: 3.6 V nA"
+   ]
+  },
+  "on leakage NC, NO, V+ = 5.5 V": {
+   "value": 100,
+   "typ": 2,
+   "max_25c": 20,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch on, COM open",
+   "cite": [
+    "L274: INO(ON) ON leakage current see Figure 16 Full –100 100",
+    "L271: VNC or VNO = 1 V, 25°C –20 2 20",
+    "L273: VCOM = Open, or VNC or 5.5 V nA"
+   ]
+  },
+  "on leakage COM, V+ = 5.5 V": {
+   "value": 100,
+   "typ": 2,
+   "max_25c": 20,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch on, NC or NO open",
+   "cite": [
+    "L283: ON leakage current see Figure 16 Full –100 100",
+    "L280: VNC or VNO = Open, 25°C –20 2 20",
+    "L282: ICOM(ON) VCOM = 1 V, or VNC or 5.5 V nA"
+   ]
+  },
+  "on leakage NC, NO, V+ = 3.6 V": {
+   "value": 20,
+   "typ": 2,
+   "max_25c": 10,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch on, COM open",
+   "cite": [
+    "L391: INO(ON) on leakage current or VNC or VNO = 3 V, VCOM = See Figure 16 Full –20 20",
+    "L388: VNC or VNO = 1 V, VCOM = 25°C –10 2 10",
+    "L390: 3.6 V nA"
+   ]
+  },
+  "on leakage COM, V+ = 3.6 V": {
+   "value": 20,
+   "typ": 2,
+   "max_25c": 10,
+   "unit": "nA; value is the max magnitude over -40 to 85 C ('Full'); typ and max_25c are the 25 C row",
+   "cond": "switch on, NC or NO open",
+   "cite": [
+    "L400: on leakage current See Figure 16 Full –20 20",
+    "L397: VNC or VNO = Open, 25°C –10 2 10",
+    "L399: ICOM(ON) VCOM = 1 V, or VNC or 3.6 V nA"
+   ]
+  },
+  "IN input leakage, V+ = 5.5 V": {
+   "value": 100,
+   "unit": "nA max over -40 to 85 C (the 'Full' row is printed '100 100', no minus sign); 2 nA max at 25 C",
+   "cond": "VI = 5.5 V or 0",
+   "cite": [
+    "L291: Full 100 100",
+    "L289: 25°C 5.5 V –2 2",
+    "L290: IIH, IIL Input leakage current VI = 5.5 V or 0 nA"
+   ]
+  },
+  "IN input leakage, V+ = 3.6 V": {
+   "value": 100,
+   "unit": "nA max magnitude over -40 to 85 C; 2 nA max at 25 C",
+   "cond": "VI = 5.5 V or 0",
+   "cite": [
+    "L408: Full –100 100",
+    "L406: 25°C –2 2",
+    "L407: IIH, IIL Input leakage current VI = 5.5 V or 0 3.6 V nA"
+   ]
+  },
+  "IN input leakage, V+ = 2.7 V": {
+   "value": 20,
+   "unit": "nA max over -40 to 85 C (printed '20 20'); 2 nA max at 25 C",
+   "cond": "VI = 5.5 V or 0",
+   "cite": [
+    "L531: Full 20 20",
+    "L529: 25°C –2 2",
+    "L530: IIH, IIL Input leakage current VI = 5.5 V or 0 2.7 V nA"
+   ]
+  },
+  "IN input leakage, V+ = 1.95 V": {
+   "value": 20,
+   "unit": "nA max over -40 to 85 C (printed '20 20'); 2 nA max at 25 C",
+   "cond": "VI = 5.5 V or 0",
+   "cite": [
+    "L652: Full V 20 20",
+    "L650: 25°C 1.95 –2 2",
+    "L651: IIH, IIL Input leakage current VI = 5.5 V or 0 nA"
+   ]
+  },
+  "supply current I+, V+ = 5.5 V": {
+   "value": 500,
+   "typ": 10,
+   "max_25c": 50,
+   "unit": "nA max over -40 to 85 C; 10 typ and 50 max at 25 C",
+   "cond": "VI = V+ or GND, switch on or off",
+   "cite": [
+    "L349: Full 500",
+    "L347: 25°C 10 50",
+    "L348: I+ Positive supply current VI = V+ or GND, Switch on or off 5.5 V nA"
+   ]
+  },
+  "supply current I+, V+ = 3.6 V": {
+   "value": 100,
+   "typ": 10,
+   "max_25c": 25,
+   "unit": "nA max over -40 to 85 C; 10 typ and 25 max at 25 C",
+   "cond": "VI = V+ or GND, switch on or off",
+   "cite": [
+    "L467: Full 100",
+    "L465: 25°C 10 25",
+    "L466: I+ Positive supply current VI = V+ or GND, Switch on or off 3.6 V nA"
+   ]
+  },
+  "supply current I+, V+ = 2.7 V": {
+   "value": 50,
+   "typ": 10,
+   "max_25c": 20,
+   "unit": "nA max over -40 to 85 C; 10 typ and 20 max at 25 C",
+   "cond": "VI = V+ or GND, switch on or off",
+   "cite": [
+    "L592: Full 50",
+    "L590: 25°C 10 20",
+    "L591: I+ Positive supply current VI = V+ or GND, Switch on or off 2.7 V nA"
+   ]
+  },
+  "supply current I+, V+ = 1.95 V": {
+   "value": 50,
+   "typ": 5,
+   "max_25c": 15,
+   "unit": "uA AS PRINTED (the other three tables are in nA) max over -40 to 85 C; 5 typ and 15 max at 25 C",
+   "cond": "VI = V+ or GND, switch on or off; the unit of this one row is printed as uA on the page too (rendered page 10)",
+   "cite": [
+    "L717: Full V 50",
+    "L715: 25°C 1.95 5 15",
+    "L716: I+ Positive supply current VI = V+ or GND, Switch on or off μA"
+   ]
+  },
+  "break-before-make time tBBM, V+ = 4.5 V to 5.5 V": {
+   "value": 20,
+   "min": 1,
+   "typ": 6,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VNC = VNO = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L306: RL = 50 Ω, see Figure 19 Full to 5.5 1 20",
+    "L303: 25°C 5V 6",
+    "L305: tBBM Break-before-make time ns"
+   ]
+  },
+  "break-before-make time tBBM, V+ = 3 V to 3.6 V": {
+   "value": 40,
+   "min": 1,
+   "typ": 9,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VNC = VNO = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L437: RL = 50 Ω, See Figure 19 Full 1 40",
+    "L434: 25°C 3.3 V 9",
+    "L436: tBBM Break-before-make time 3 V to ns"
+   ]
+  },
+  "break-before-make time tBBM, V+ = 2.3 V to 2.7 V": {
+   "value": 45,
+   "min": 2,
+   "typ": 13,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C (25 C row: 2 min, 13 typ, 35 max)",
+   "cond": "VNC = VNO = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L546: RL = 50 Ω, See Figure 19 Full to 2 45",
+    "L543: 25°C 2.5 V 2 13 35",
+    "L545: tBBM Break-before-make time ns"
+   ]
+  },
+  "break-before-make time tBBM, V+ = 1.65 V to 1.95 V": {
+   "value": 70,
+   "min": 2,
+   "typ": 22,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VNC = VNO = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L686: RL = 50 Ω, See Figure 19 Full 2 70",
+    "L682: 25°C 1.8 V 22",
+    "L685: tBBM Break-before-make time V to ns"
+   ]
+  },
+  "break-before-make, statement": {
+   "value": "break-before-make; NC and NO are never connected to each other",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L1242: The TS5A3159A is a break-before-make switch. This means that during switching, a connection is broken before",
+    "L1243: a new connection is established. The NC and NO pins are never connected to each other."
+   ]
+  },
+  "turn-on time tON, V+ = 4.5 V to 5.5 V": {
+   "value": 35,
+   "min": 1,
+   "typ": 12,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L296: RL = 50 Ω, see Figure 18 Full to 5.5 1 35",
+    "L293: 25°C 5V 1 12 30"
+   ]
+  },
+  "turn-off time tOFF, V+ = 4.5 V to 5.5 V": {
+   "value": 30,
+   "min": 1,
+   "typ": 5,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L301: RL = 50 Ω, see Figure 18 Full to 5.5 1 30",
+    "L298: 25°C 5V 1 5 20"
+   ]
+  },
+  "turn-on time tON, V+ = 3 V to 3.6 V": {
+   "value": 50,
+   "min": 3,
+   "typ": 16,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L413: RL = 50 Ω, See Figure 18 Full 3 50",
+    "L410: 25°C 3.3 V 5 16 35"
+   ]
+  },
+  "turn-off time tOFF, V+ = 3 V to 3.6 V": {
+   "value": 30,
+   "min": 1,
+   "typ": 9,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L418: RL = 50 Ω, See Figure 18 Full 1 30",
+    "L415: 25°C 3.3 V 1 9 20"
+   ]
+  },
+  "turn-on time tON, V+ = 2.3 V to 2.7 V": {
+   "value": 50,
+   "min": 5,
+   "typ": 22,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L536: RL = 50 Ω, See Figure 18 Full to 5 50",
+    "L533: 25°C 2.5 V 5 22 40"
+   ]
+  },
+  "turn-off time tOFF, V+ = 2.3 V to 2.7 V": {
+   "value": 50,
+   "min": 2,
+   "typ": 6,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L541: RL = 50 Ω, See Figure 18 Full to 2 50",
+    "L538: 25°C 2.5 V 2 6 35"
+   ]
+  },
+  "turn-on time tON, V+ = 1.65 V to 1.95 V": {
+   "value": 75,
+   "min": 10,
+   "typ": 35,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L658: RL = 50 Ω, See Figure 18 Full 10 75",
+    "L654: 25°C 1.8 V 10 35 70"
+   ]
+  },
+  "turn-off time tOFF, V+ = 1.65 V to 1.95 V": {
+   "value": 50,
+   "min": 2,
+   "typ": 15,
+   "unit": "ns; value is the max over -40 to 85 C ('Full'), min is the 'Full' min, typ is at 25 C",
+   "cond": "VCOM = V+, RL = 50 ohm, CL = 35 pF",
+   "cite": [
+    "L679: RL = 50 Ω, See Figure 18 Full 2 50",
+    "L675: 25°C 1.8 V 2 15 40"
+   ]
+  },
+  "bandwidth (-3 dB)": {
+   "value": 100,
+   "unit": "MHz typ",
+   "cond": "RL = 50 ohm, 25 C; V+ = 5 V and 3.3 V (2.5 V: 100; 1.8 V: 105)",
+   "cite": [
+    "L322: BW Bandwidth RL = 50 Ω, 25°C 5V 100 MHz",
+    "L453: BW Bandwidth RL = 50 Ω, 25°C 3.3 V 100 MHz",
+    "L562: BW Bandwidth RL = 50 Ω, 25°C 2.5 V 100 MHz",
+    "L703: BW Bandwidth RL = 50 Ω, 25°C 1.8 V 105 MHz"
+   ]
+  },
+  "off isolation at 1 MHz": {
+   "value": -64,
+   "unit": "dB typ",
+   "cond": "RL = 50 ohm, 25 C; V+ = 5 V and 3.3 V",
+   "cite": [
+    "L338: OISO Off isolation 25°C 5V –64 dB",
+    "L456: OISO Off isolation 25°C 3.3 V –64 dB"
+   ]
+  },
+  "crosstalk at 1 MHz": {
+   "value": -64,
+   "unit": "dB typ",
+   "cond": "RL = 50 ohm, 25 C; V+ = 5 V and 3.3 V",
+   "cite": [
+    "L341: XTALK Crosstalk 25°C 5V –64 dB",
+    "L459: XTALK Crosstalk 25°C 3.3 V –64 dB"
+   ]
+  },
+  "charge injection, V+ = 5 V": {
+   "value": -20,
+   "unit": "pC typ",
+   "cond": "VGEN = 0, RGEN = 0, CL = 1 nF, 25 C",
+   "cite": "L309: QC Charge injection 25°C 5V –20 pC"
+  },
+  "charge injection, V+ = 3.3 V": {
+   "value": -11,
+   "unit": "pC typ",
+   "cond": "VGEN = 0, RGEN = 0, CL = 1 nF, 25 C",
+   "cite": "L440: QC Charge injection 25°C 3.3 V –11 pC"
+  },
+  "NC, NO off capacitance": {
+   "value": 18,
+   "unit": "pF typ",
+   "cond": "V+ = 5 V, 25 C",
+   "cite": "L312: VNC or VNO = V+ or GND, 25°C 5V 18 pF"
+  },
+  "NC, NO on capacitance": {
+   "value": 55,
+   "unit": "pF typ",
+   "cond": "V+ = 5 V, 25 C",
+   "cite": "L315: VNC or VNO = V+ or GND, 25°C 5V 55 pF"
+  },
+  "COM on capacitance": {
+   "value": 55,
+   "unit": "pF typ",
+   "cond": "V+ = 5 V, 25 C",
+   "cite": "L318: CCOM(ON) VCOM = V+ or GND, 25°C 5V 55 pF"
+  },
+  "IN input capacitance": {
+   "value": 2,
+   "unit": "pF typ",
+   "cond": "V+ = 5 V, 25 C",
+   "cite": "L320: CI Digital input capacitance VI = V+ or GND, See Figure 17 25°C 5V 2 pF"
+  },
+  "total harmonic distortion, V+ = 5 V": {
+   "value": 0.004,
+   "unit": "% typ",
+   "cond": "RL = 600 ohm, CL = 50 pF, f = 200 Hz to 20 kHz (as printed), 25 C",
+   "cite": "L344: THD Total harmonic distortion 25°C 5V 0.004%"
+  },
+  "supply bypass capacitor recommended": {
+   "value": 0.1,
+   "unit": "uF",
+   "cond": "single-supply device; as close to the power terminal as possible",
+   "cite": [
+    "L1362: supply, a 0.1-μF bypass capacitor is recommended.",
+    "L1326: A decoupling capacitor is recommended on the V+ pin.",
+    "L1366: The bypass capacitor should be",
+    "L1367: installed as close to the power terminal as possible for best results."
+   ]
+  },
+  "operating temperature": {
+   "value": [
+    -40,
+    85
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": "L214: TA Operating temperature –40 85 °C"
+  },
+  "thermal resistance junction to ambient, DBV": {
+   "value": 165,
+   "unit": "C/W",
+   "cond": "first number of the row: the DBV (SOT-23) column",
+   "cite": [
+    "L222: RθJA Junction-to-ambient thermal resistance 165 259 123 °C/W",
+    "L220: DBV (SOT-23) DCK (SC-70) YZP (DSBGA)"
+   ]
+  }
+ },
+ "notes": "Transcribed from Texas Instruments SCDS200F (June 2005, revised January 2018), the data sheet of the TS5A3159A. It is a different document from the data sheet of the plain TS5A3159 (which this file does not describe): the part ordered, TS5A3159ADBVR, is the 'A' device, and the sheet's features list calls it 'Terminal Compatible With TS5A3159 Device' (L17). Package: the sheet covers DBV (SOT-23), DCK (SC-70) and YZP (DSBGA); pin numbers are from the 'SOT-23, SC-70' column of the Pin Functions table (L146 to L154) and the 'DBV or DCK Packages' top view, confirmed on the rendered page 3; the DSBGA column was not used. Pin 3 is named NC = normally closed (a switch terminal, kind ana), not 'no connect'. The pin table's I/O column prints 'I/O' for IN and 'I' for V+ and a dash for NO (L151 to L154): IN is the control input. Logic entry for IN: thresholds are fixed voltages per supply table; the entry carries the worst of each (VIH 2.4 V from the 5-V and 3.3-V tables, VIL 0.6 V from the 2.5-V and 1.8-V tables), which belong to different supplies; all eight rows are under figures. Supply current: typ_ma and max_ma are the V+ = 5.5 V row (nA); the 1.8-V table's row is printed in uA and was left as printed (figure and trap). Tables settled from the rendered pages 5 to 10: in the 1.8-V table the rpeak 25 C value 5 and the flatness values 5 and 4.5 are in the TYP column; the 5-V and 2.5-V and 1.8-V IIH/IIL 'Full' rows print two positive numbers (100 100, 20 20); the COM power-off rows of the 2.5-V table (25 C max 10, Full -10 / 20) and of the 1.8-V table (25 C max 7, Full +/-5) are as printed. Not transcribed: delta-ron and flatness at 2.3 V and 1.65 V, on and off leakage of the 2.5-V and 1.8-V tables, THD below 5 V, capacitances below 5 V (the same 18, 55, 55, 2 pF in every table). sequencing: no rule in the sheet; the string lists what was searched and the related statements. The KiCad footprint SOT-23-6 names JEDEC MO-178 (variant AB), the outline the DBV0006A drawing refers to (L1926), at the same 0.95 mm pitch; it was chosen by name and size, not checked pad by pad."
+}

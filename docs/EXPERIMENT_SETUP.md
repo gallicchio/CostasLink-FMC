@@ -1,0 +1,168 @@
+# Setting up the quantum position-verification experiments: lessons for the people at the bench
+
+Written 2026-11-26 from this module's plan (`PLAN.md` sections 4 and 6), the station and timing studies
+(`docs/ROOF_AND_LAB.md`, `docs/SYNCHRONIZATION.md`, `docs/research/LATENCY_ESTIMATE.md`), and what CostasLink rev A
+taught on its bench (`~/pcbs/CostasLink-PYNQ-Z2/docs/NEXT_BOARD_PLAN.md` section 2 and its bring-up log). Labels:
+**measured** (rev A, or a part's data sheet), **est** (an estimate to be replaced by a measurement).
+
+## 1. Where the time goes, and what that means for the setup
+
+A position-verification round is a race against light: every nanosecond the prover spends is 15 cm of position it
+cannot claim (a signal goes there and back, 30 cm of round trip a nanosecond). The module is built to spend as few as
+possible, but **the module is not the largest term at any station**:
+
+| piece of the prover's turnaround | size | source |
+|---|---|---|
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8 to 10 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below); rev A measured 20.4 to 25 |
+| the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
+| the photon detector | 10 to 60 ns | by detector type |
+| **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
+| a 30 m round trip on coax, for scale | 236 ns | measured |
+
+**Lessons.**
+1. **The cable route decides the result.** Measure the actual routes at the prover's and verifier 0's buildings before
+   anything else (`TO_FETCH.md` item 11). A 20 m route is 150 ns: ten times the module.
+2. **No solid-dielectric cable anywhere in the loop**: RF, trigger or detector. Foam coax (LMR-400/600, Heliax) is 45 ns
+   faster than RG-58 over a 20 m route, there and back. Fibre is slower than foam coax and adds transceivers (16 to
+   64 ns a crossing, measured): keep it for Ethernet.
+3. **Keep the optics' cables short**: the boards go where the optics are (split B of `ROOF_AND_LAB.md`), the RF goes
+   up the coax, and the detector pulse travels 1 to 2 m, not 20, so the SNSPD's timing is not spent on a cable.
+
+## 2. Bring it up in this order, and do not skip a step
+
+Each step proves something the next one assumes. The order is `PLAN.md` section 6's:
+
+1. **One module answering itself** through its self-test path on the ZedBoard: power, the EEPROM and VADJ, the
+   synthesizers locking, the loop locking to its own carrier, a 1-of-8 symbol decoded. Nothing on the air.
+2. **Two modules as a link across the lab**, cabled first (attenuators, no antennas): a ZCU102 and the ZC706. This is
+   where the latency numbers are taken (section 6) and the level range is mapped.
+3. **A prover on the ZCU102 with a detector and a Pockels cell, one verifier.** The first time the optics are in the
+   loop; the trigger outputs drive the real cable to the real driver.
+4. **Two modules on the ZCU102: a two-verifier prover.**
+5. Our own carrier: a third radio at the prover, and a box on a roof.
+
+**Rev A's lessons for every step**: the level is everything once locked (4 dB more carrier made decisions wrong, 6 dB
+less stopped them: measured), so set and record the level before judging anything; and a decision that looks right on
+a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 billion over cables, measured).
+
+## 3. The stations
+
+| station | boards | between roof and lab |
+|---|---|---|
+| verifiers 1 and 2 (no optics) | at the antennas, in a box on the roof with the carrier | power and Ethernet (fibre is fine here: not in the loop) |
+| the prover and verifier 0 (optics) | in the lab beside the Pockels cells and detectors | two foam coax per link, carrying RF; nothing active on the roof at first |
+
+- **No transmit/receive switch at the antenna.** Every carrier is on all the time (the far loop is locked to it), so
+  a station receives while it transmits. Rev A's switch passed its own transmitter into its receiver 25 dB down in
+  either state (measured). Use **one dual-polarized dish per link** (transmit on one polarization, receive on the
+  other) or two dishes per link, and **carriers 500 MHz or more apart**: at 200 MHz apart rev A decoded every one of
+  2 million of its own events as a reply; at 600 MHz, none in 100 million (measured).
+- **Measure the dishes' isolation** (one dish's transmit jack to its neighbour's receive jack, against angle and
+  polarization) before trusting a geometry: rev A's test 6.
+- **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is at
+  the 3 x 3's limit (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
+  coax by the module's antenna feed) restores the cable's loss; the module's antenna jacks already carry the switched,
+  current-limited DC for it.
+- **Lightning and grounding** where the coax enters the building: arrestors that pass DC if a mast unit is used.
+
+## 4. Synchronizing the verifiers, without trusting the prover
+
+Three layers (`SYNCHRONIZATION.md`):
+
+| layer | from | good to |
+|---|---|---|
+| frequency | each station's GPSDO, 10 MHz into the module's REF IN | 1e-11 averaged |
+| coarse time | the GPSDO's 1 pps into PPS IN, time-stamped | 10 to 20 ns between stations (est) |
+| fine time | **two-way time transfer over a radio link between two verifiers**, with these modules | 100 to 200 ps (est) |
+
+**Lessons.**
+1. **The prover's links are never used for synchronization**, however convenient: the prover is the party under test.
+2. **Check the measured path delay against its surveyed value every second.** Nobody can make a signal early, but
+   someone can delay one direction; a delay shows in the path delay in full. An unexplained change is an alarm, not a
+   correction.
+3. **GPS is the second witness**, not the first: each second, the radio offset and the 1 pps offset must agree within
+   the coarse layer's error, or the round is not trusted.
+4. **If two verifiers cannot see each other**, chain them (time transfer is transitive) or put a relay of your own on a
+   mast; GPS common view alone is one witness.
+5. **One GPSDO per station**: REF OUT of the first module feeds REF IN of the next; 1 pps to one module per carrier.
+
+## 5. Calibrate once per station, and write it down
+
+- **Each GPSDO** side by side before it goes out (GPSDO-PYNQ-Z2 compares thirteen 10 MHz references in 12 ps steps and
+  their 1 pps on a 10 ns counter).
+- **Each module pair's transmit-plus-receive delay asymmetry**, side by side over a short cable, at the carrier
+  frequencies it will use. The two modules are the same design, so most of it cancels; unit to unit about 100 ps (est).
+- **Each long coax**, by the module's self-test path (it measures the module's own delays, and with a short at the far
+  end of a coax, the cable's). 50 ps a centimetre of mismatch between the two directions' cables.
+- **Each verifier-to-verifier link's path delay on its first day**, as the reference for the every-second check.
+- **The level at each receive jack** and the comparator thresholds that go with it. The comparator's crossing moves
+  about 1 ns per halving of the signal (rev A, measured); the module's level loop holds it within 1 dB, leaving about
+  0.15 ns that is constant and calibrated out.
+- **The LO's sign is not a calibration**: this module's synthesizers drive the mixers' LO pairs + to − (to keep the
+  pairs from crossing on the board). The loop locks with the idle on +I as the comparators see it, so nothing changes;
+  but anyone comparing raw I and Q with rev A's will see both signs turned over (`docs/DESIGN_NOTES.md`, "The LO
+  pairs' polarity").
+
+## 6. Measuring the latency without fooling yourself
+
+The numbers that will be quoted are requirements 10 to 12 of `PLAN.md` (receive jack to transmit jack; receive jack to
+trigger jack; detector jack to transmit jack). How to take them:
+
+1. **Two modules cabled through attenuators**, one sending a symbol on a known edge, the other answering. A scope on
+   the sender's transmit jack (through a coupler or splitter) and the answering module's transmit jack, **both channels
+   through cables of the same measured delay**; or one channel and a known delay line.
+2. **De-embed every cable and adapter**: measure each with the scope's own step or a VNA, and write the numbers next to
+   the result. A 30 cm SMA jumper is 1.5 ns.
+3. **Take the edge's 50 % point on both channels**, many events, and report the median and the spread, at the level the
+   link will run at (the crossing moves with the level).
+4. **Measure the received edge at the comparators first** (requirement 1: 4 ns or less, 10 to 90 %). Rev A's edge was
+   11.5 to 15.8 ns against 6.6 modelled, and that unexplained factor of two cost 3 to 6 ns of turnaround; if this
+   module's edge is slow, everything downstream is slow. Rev A's test 1 (a fast step into each stage in turn) is how to
+   find where it goes.
+5. **The FPGA's share** is Vivado's 2.5 to 2.8 ns for a ZCU102 at room temperature (scaled from its 4.0 to 4.1 ns slow
+   corner by what rev A's bench found, `docs/research/FASTPATH_TIMING.md`). Measure it alone with an LVDS edge in and a
+   pin out (rev A's test 2) before blaming the radio.
+6. **Count, do not look**: the latency that matters is the one at which the error rate is what the protocol needs, not
+   the earliest edge on a scope. Sweep the decision delay and record the error rate at each.
+
+## 7. Interference
+
+- **The lab's WiFi made rev A's daytime errors**: a carrier 1 dB stronger than the wanted one anywhere within 40 MHz
+  dragged the loop (measured). Choose the channels against a survey of the band at each station (the window comparators
+  and their counters measure the amplitude distribution, `PLAN.md` 3.4), and keep the module's band filter in.
+- **Gate the receiver** to when an event can come, where the protocol allows it: free immunity.
+- **Licensing**: the university's radio or compliance office decides the band (`TO_FETCH.md` item 8); the 5.8 GHz
+  choice is a technical one only with an experimental licence.
+
+## 8. The detectors and the Pockels cells
+
+- **Scope each detector's pulse into 50 Ω first** (amplitude, polarity, rise time, width, baseline: `TO_FETCH.md`
+  item 5). The module's detector inputs take either polarity, with thresholds from 12-bit DACs (1.2 mV a
+  step over 5 V at the DAC, `PLAN.md` 3.4, before the input's divider), but the thresholds are set from those numbers.
+- **The Pockels driver's own delay and jitter**, trigger edge to optical switching, is the largest unknown in the chain
+  (`TO_FETCH.md` item 6): measure it with a photodiode before building the timing budget around it.
+- **Each trigger output drives 20 m of 50 Ω cable to 3 V or more, edge under 4 ns at the far end, and no pulse at
+  power-up** (requirement 14): check all three on the real cable into the real driver before the driver's high voltage
+  is connected. The trigger driver only switches the driver's input; the high voltage is the driver's.
+- **Every LED off from software** (requirement 17): the optics lab needs dark.
+
+## 9. The module as built: what to expect from it
+
+Filled in from the released board's checks (`tools/final_checks.py`):
+- **RF, as laid** (`sim/aslaid/cascade.py` on the routed copper, with the makers' measured parts): receive gain about
+  35 dB at 5.8 GHz from the antenna jack to the demodulator's input, flat within about 1 dB across 5-6 GHz; transmit
+  about 33 dB from the modulator to the antenna jack. The antenna jacks are end-launch SMAs whose launch was field-solved
+  at better than 15 dB return loss across 4.9-6.0 GHz.
+- **The fast path's copper** (`tools/fastpath_lengths.py`): the longest pin-to-pin delays of each leg, to add to the
+  parts' and the FPGA's shares. See `hardware/checks/fastpath_lengths.json` for the routed numbers.
+
+## 10. Before the first experiment, settle these
+
+| question | why | where |
+|---|---|---|
+| the cable routes' lengths at the two optics stations | they are the largest term in the turnaround | `TO_FETCH.md` 11 |
+| whether verifier 0 can see verifiers 1 and 2 | the synchronization chain | `SYNCHRONIZATION.md` 7 |
+| the Pockels driver's delay and jitter | the largest unknown in the budget | `TO_FETCH.md` 6 |
+| the detectors' pulses | the detector inputs' thresholds | `TO_FETCH.md` 5 |
+| the band and the licence | which frequencies can be used at all | `TO_FETCH.md` 8 |
+| the dishes' isolation | whether one dual-polarized dish per link is enough | rev A's test 6 |

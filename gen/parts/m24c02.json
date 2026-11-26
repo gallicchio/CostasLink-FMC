@@ -1,0 +1,599 @@
+{
+ "key": "m24c02",
+ "value": "M24C02-W",
+ "mpn": "M24C02-WMN6TP",
+ "maker": "STMicroelectronics",
+ "lcsc": "C7562",
+ "datasheet": {
+  "file": "datasheets/st/m24c02.pdf",
+  "text": "datasheets/txt/m24c02.txt",
+  "doc": "DS9398 Rev 8",
+  "date": "2023-07",
+  "url": "https://www.st.com/resource/en/datasheet/m24c02-w.pdf"
+ },
+ "package": {
+  "name": "MN, SO8N (8-lead plastic small outline, 150 mil body width), body 4.9 x 3.9 mm, 6.0 mm across the leads, 1.27 mm pitch, 1.75 mm maximum height",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "cite": [
+   "L1765: MN = SO8N (150 mil width)",
+   "L1752: Example: M24 C02 -W MC 6 T P",
+   "L12: SO8N (MN)",
+   "L113: Figure 2. 8-pin package connections, top view",
+   "L1512: This SO8N is an 8-lead, 4.9 x 6 mm, plastic small outline, 150 mils body width, package.",
+   "L1556: D(2) 4.800 4.900 5.000",
+   "L1560: E1(3) 3.800 3.900 4.000",
+   "L1558: E 5.800 6.000 6.200",
+   "L1562: e - 1.270 -",
+   "L1550: A - - 1.750"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "E0",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L117: E0 1 8 VCC"
+  },
+  {
+   "num": "2",
+   "name": "E1",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L118: E1 2 7 WC"
+  },
+  {
+   "num": "3",
+   "name": "E2",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L119: E2 3 6 SCL"
+  },
+  {
+   "num": "4",
+   "name": "VSS",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L123: VSS 4 5 SDA"
+  },
+  {
+   "num": "5",
+   "name": "SDA",
+   "kind": "od",
+   "domain": "VCC",
+   "cite": "L123: VSS 4 5 SDA"
+  },
+  {
+   "num": "6",
+   "name": "SCL",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L119: E2 3 6 SCL"
+  },
+  {
+   "num": "7",
+   "name": "WC",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L118: E1 2 7 WC"
+  },
+  {
+   "num": "8",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L117: E0 1 8 VCC"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.5,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L808: VCC Supply voltage 2.5 5.5 V",
+    "L779: VCC Supply voltage -0.50 6.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SCL",
+    "SDA"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated: the sheet has no sentence, row or figure about an input driven while VCC is at 0 V (no Ioff, no 'inputs may exceed VCC', no back-powering statement). What it states: the absolute maximum on any input or output is a fixed 6.5 V (Table 4), but the operating maximum of VIH on SCL, SDA and WC in the -W device's table is VCC + 1 V (Table 12), and input leakage is specified only for VIN = VSS or VCC | L777: VIO Input or output range –0.50 6.5 V | L947: VIH - 0.7 VCC VCC+1 V | L923: ILI VIN = VSS or VCC, device in standby mode - ±2 µA",
+   "clamp_ma": null,
+   "cite": [
+    "L947: VIH - 0.7 VCC VCC+1 V",
+    "L944: VIL - –0.45 0.3 VCC V",
+    "L948: (SCL, SDA, WC)",
+    "L950: VOL Output low voltage - 0.4 V",
+    "L949: IOL = 2.1 mA, VCC = 2.5 V or",
+    "L951: IOL = 3 mA, VCC = 5.5 V",
+    "L777: VIO Input or output range –0.50 6.5 V",
+    "L171: SDA(out) is an open drain output that",
+    "L918: Table 12. DC characteristics (M24C01/02-W)"
+   ]
+  },
+  {
+   "pins": [
+    "WC"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated: the sheet has no sentence, row or figure about an input driven while VCC is at 0 V (no Ioff, no 'inputs may exceed VCC', no back-powering statement). What it states: the absolute maximum on any input or output is a fixed 6.5 V (Table 4), but the operating maximum of VIH on SCL, SDA and WC in the -W device's table is VCC + 1 V (Table 12), and input leakage is specified only for VIN = VSS or VCC. Left floating WC reads low (writes enabled): internal pull-down, 15 to 70 kohm while the pin is below 0.3 VCC, at least 500 kohm above 0.7 VCC | L777: VIO Input or output range –0.50 6.5 V | L947: VIH - 0.7 VCC VCC+1 V | L923: ILI VIN = VSS or VCC, device in standby mode - ±2 µA | L186: enabled when write control (WC) is either driven low or left floating. | L882: ZL VIN < 0.3 VCC 15 70 kΩ | L884: ZH VIN > 0.7 VCC 500 - kΩ",
+   "clamp_ma": null,
+   "cite": [
+    "L947: VIH - 0.7 VCC VCC+1 V",
+    "L944: VIL - –0.45 0.3 VCC V",
+    "L948: (SCL, SDA, WC)",
+    "L777: VIO Input or output range –0.50 6.5 V",
+    "L883: Input impedance (Ei, WC)",
+    "L918: Table 12. DC characteristics (M24C01/02-W)"
+   ]
+  },
+  {
+   "pins": [
+    "E0",
+    "E1",
+    "E2"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated: nothing about a chip-enable input with VCC at 0 V. No VIH or VIL is given for E2, E1, E0 (the rows of Table 12 name SCL, SDA and WC only): they 'must be tied to VCC or VSS'. Left floating they read low: internal pull-down, 15 to 70 kohm while the pin is below 0.3 VCC, at least 500 kohm above 0.7 VCC. Absolute maximum a fixed 6.5 V | L178: These inputs must be tied to VCC or VSS, as shown in Table 2. When not | L179: connected (left floating), these inputs are read as low (0). | L882: ZL VIN < 0.3 VCC 15 70 kΩ | L884: ZH VIN > 0.7 VCC 500 - kΩ | L777: VIO Input or output range –0.50 6.5 V",
+   "clamp_ma": null,
+   "cite": [
+    "L178: These inputs must be tied to VCC or VSS, as shown in Table 2. When not",
+    "L179: connected (left floating), these inputs are read as low (0).",
+    "L883: Input impedance (Ei, WC)",
+    "L777: VIO Input or output range –0.50 6.5 V",
+    "L924: (Ei, SCL, SDA)"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": null,
+   "max_ma": 1,
+   "cond": "ICC, read at fC = 400 kHz, 2.5 V <= VCC <= 5.5 V: 1 mA max (the number used here). Write, during tW: 0.5 mA max. Standby (device not selected, VIN = VSS or VCC): 2 uA max at VCC = 2.5 V, 3 uA max at 5.5 V. Table 12, the -W device; no typical values are given",
+   "cite": [
+    "L928: ICC Supply current (Read) - 1 mA",
+    "L932: ICC0(1) Supply current (Write) - 0.5 mA",
+    "L936: - 2 μA",
+    "L937: VIN = VSS or VCC, VCC = 2.5 V",
+    "L940: - 3 μA",
+    "L941: VIN = VSS or VCC, VCC = 5.5 V",
+    "L918: Table 12. DC characteristics (M24C01/02-W)"
+   ]
+  }
+ },
+ "defaults": "Delivered with every byte FFh. When VCC passes the internal reset threshold the device is reset and goes to standby, not selected. E2, E1, E0 and WC left open read low: address bits 0, writes enabled | L747: The device is delivered with all the memory array bits set to 1 (each byte contains FFh). | L222: When VCC passes over the POR threshold, the device is reset and enters the | L223: standby power mode; | L954: 2. The device is not selected after power-up, after a read instruction (after the stop condition), or after the completion of the | L179: connected (left floating), these inputs are read as low (0). | L186: enabled when write control (WC) is either driven low or left floating.",
+ "sequencing": "VCC must rise continuously from 0 V to VCC(min) (2.5 V for the -W) and be valid and stable before the first access; no rise time, slew rate or reset-threshold number is given. Power-down: VCC falls with the device in standby (after a stop condition, no write cycle in progress); no access below VCC(min). No rule relates VCC to the voltages on the inputs | L215: The VCC voltage has to rise continuously from 0 V up to the minimum VCC operating voltage (see Operating | L220: At power-up, the device does not respond to any instruction until VCC has reached the internal reset threshold | L221: voltage. This threshold is lower than the minimum VCC operating voltage | L223: however, the device must not be accessed until VCC reaches a valid and stable DC voltage | L225: In a similar way, during power-down (continuous decrease in VCC), the device must not be accessed when VCC | L226: drops below VCC(min). When VCC drops below the power-on-reset threshold voltage, the device stops responding | L227: to any instruction sent to it. | L230: During power-down (continuous decrease in VCC), the device must be in the standby power mode (mode reached | L231: after decoding a stop condition, assuming that there is no internal write cycle in progress).",
+ "traps": [
+  "L947: VIH - 0.7 VCC VCC+1 V (SCL, SDA, WC) IOL = 2.1 mA, VCC = 2.5 V or => for the -W device the operating maximum of a high level on SCL, SDA and WC is VCC + 1 V, although the absolute maximum is a fixed 6.5 V: bus pull-ups to a rail more than 1 V above this part's VCC are outside the table (the quote runs on into the VOL row's condition). The sheet says nothing about inputs driven with VCC at 0 V",
+  "L777: VIO Input or output range –0.50 6.5 V VCC Supply voltage -0.50 6.5 V => absolute maxima: 6.5 V on every input and output, a fixed voltage not tied to VCC, and 6.5 V on VCC",
+  "L1003: 1. If the application uses the voltage range R device with 2.5 V ≤ Vcc ≤ 5.5 V and -40 °C < TA < +85 °C, refer to Table 12 => the tables differ by device: the '6.5 V' maximum of VIH on SCL and SDA appears only in the -R and -F tables for VCC < 2.5 V (L995, L1047). The -W part ordered here is Table 12, where the maximum is VCC + 1 V",
+  "L178: b1) of the 7-bit device select code. These inputs must be tied to VCC or VSS, as shown in Table 2. When not connected (left floating), these inputs are read as low (0). => E2, E1, E0: the sheet both requires them tied and says that open reads 0 (address 1010 000). No VIH or VIL is given for them, so tie them directly to a rail",
+  "L185: operations are disabled to the entire memory array when write control (WC) is driven high. Write operations are enabled when write control (WC) is either driven low or left floating. => WC open means writable: to protect the memory WC must be driven or pulled high",
+  "L882: ZL VIN < 0.3 VCC 15 70 kΩ Input impedance (Ei, WC) ZH VIN > 0.7 VCC 500 - kΩ => the internal pull-down on WC and on E2, E1, E0 is as strong as 15 kohm while the pin is low (and at least 500 kohm once it is high): a pull-up to VCC must be stiff enough to lift the pin past 0.7 VCC against 15 kohm",
+  "L215: The VCC voltage has to rise continuously from 0 V up to the minimum VCC operating voltage (see Operating conditions in Section 8 DC and AC parameters). => the power-up condition is a monotonic rise from 0 V to 2.5 V (the -W minimum); the sheet gives no rise time or slew rate",
+  "L220: At power-up, the device does not respond to any instruction until VCC has reached the internal reset threshold voltage. This threshold is lower than the minimum VCC operating voltage => there is an internal power-on reset, but its threshold is not given as a number: only that it is below VCC(min)",
+  "L222: When VCC passes over the POR threshold, the device is reset and enters the standby power mode; however, the device must not be accessed until VCC reaches a valid and stable DC voltage within the specified [VCC(min), VCC(max)] range => no bus traffic addressed to the part between the reset threshold and a stable VCC of at least 2.5 V",
+  "L230: During power-down (continuous decrease in VCC), the device must be in the standby power mode (mode reached after decoding a stop condition, assuming that there is no internal write cycle in progress). => do not remove VCC during a transfer or during the 5 ms write cycle",
+  "L202: This voltage must remain stable and valid until the end of the transmission of the instruction and, for a write instruction, until the completion of the internal write cycle (tW). => VCC must hold for the 5 ms (max) after the stop condition of every write",
+  "L200: order to secure a stable DC supply voltage, it is recommended to decouple the VCC line with a suitable capacitor (usually of the order of 10 nF to 100 nF) close to the VCC/VSS package pins. => decoupling asked for: 10 nF to 100 nF at the VCC and VSS pins",
+  "L172: may be wired-AND with other open drain or open collector signals on the bus. A pull-up resistor must be connected from serial data (SDA) to VCC (Figure 11 indicates how to calculate the value of the pull-up resistor). => SDA is open drain and needs a pull-up; the sheet says to VCC (this part's supply), and Rbus x Cbus must stay below 400 ns at 400 kHz (L1182, L1183)",
+  "L443: During the internal write cycle, serial data (SDA) is disabled internally, and the device does not respond to any requests. => for up to 5 ms after each write the part does not acknowledge its address (the polling method of section 5.1.3 uses this)",
+  "L403: b7 b6 b5 b4 b3 b2 b1 b0 TSSOP8,SO8N, UFDFPN8 1 0 1 0 E2 E1 E0 RW => 7-bit address 1010 E2 E1 E0: 0x50 with the three pins low or open, up to 0x57 (computed from the bits)"
+ ],
+ "figures": {
+  "I2C device select code": {
+   "value": "1 0 1 0 E2 E1 E0 RW",
+   "unit": "b7 to b0, MSB first; RW = 1 read, 0 write",
+   "cond": "TSSOP8, SO8N, UFDFPN8 row of Table 2",
+   "cite": [
+    "L405: TSSOP8,SO8N, UFDFPN8 1 0 1 0 E2 E1 E0 RW",
+    "L403: b7 b6 b5 b4 b3 b2 b1 b0",
+    "L410: The 8th bit is the Read/Write bit (RW). This bit is set to 1 for read and 0 for write operations."
+   ]
+  },
+  "I2C address, 7-bit, E2 = E1 = E0 = 0 (or all three open)": {
+   "value": 80,
+   "unit": "decimal (0x50), computed from 1010 000",
+   "cond": "the three chip-enable inputs low or left floating",
+   "cite": [
+    "L405: TSSOP8,SO8N, UFDFPN8 1 0 1 0 E2 E1 E0 RW",
+    "L179: connected (left floating), these inputs are read as low (0)."
+   ]
+  },
+  "I2C address, 7-bit, E2 = E1 = E0 = 1": {
+   "value": 87,
+   "unit": "decimal (0x57), computed from 1010 111",
+   "cond": "the three chip-enable inputs tied to VCC",
+   "cite": "L405: TSSOP8,SO8N, UFDFPN8 1 0 1 0 E2 E1 E0 RW"
+  },
+  "E2, E1, E0 left unconnected": {
+   "value": "read as low (0); the same sentence says they must be tied to VCC or VSS",
+   "unit": "",
+   "cond": "internal pull-down: see 'input impedance (Ei, WC)'",
+   "cite": [
+    "L178: These inputs must be tied to VCC or VSS, as shown in Table 2. When not",
+    "L179: connected (left floating), these inputs are read as low (0)."
+   ]
+  },
+  "WC left unconnected": {
+   "value": "write operations enabled (the same as WC driven low); WC high disables writes to the whole array",
+   "unit": "",
+   "cond": "internal pull-down: see 'input impedance (Ei, WC)'",
+   "cite": [
+    "L185: operations are disabled to the entire memory array when write control (WC) is driven high. Write operations are",
+    "L186: enabled when write control (WC) is either driven low or left floating."
+   ]
+  },
+  "input impedance (Ei, WC), input low": {
+   "value": [
+    15,
+    70
+   ],
+   "unit": "kohm, min and max",
+   "cond": "VIN < 0.3 VCC; evaluated by characterization, not tested in production",
+   "cite": [
+    "L882: ZL VIN < 0.3 VCC 15 70 kΩ",
+    "L883: Input impedance (Ei, WC)",
+    "L886: 1. Evaluated by characterization – Not tested in production."
+   ]
+  },
+  "input impedance (Ei, WC), input high": {
+   "value": 500,
+   "unit": "kohm min",
+   "cond": "VIN > 0.7 VCC; evaluated by characterization, not tested in production",
+   "cite": [
+    "L884: ZH VIN > 0.7 VCC 500 - kΩ",
+    "L883: Input impedance (Ei, WC)"
+   ]
+  },
+  "write time tW": {
+   "value": 5,
+   "unit": "ms max",
+   "cond": "byte or page write; Table 15 (400 kHz) and Table 16 (100 kHz) give the same",
+   "cite": [
+    "L1101: tW tWR Write time - 5 ms",
+    "L1156: tW tWR Write time - 5 ms",
+    "L39: Byte and page write within 5 ms"
+   ]
+  },
+  "I2C clock frequency, maximum": {
+   "value": 400,
+   "unit": "kHz",
+   "cond": "",
+   "cite": [
+    "L812: fC Operating clock frequency - 400 kHz",
+    "L1073: fC fSCL Clock frequency - 400 kHz"
+   ]
+  },
+  "page size": {
+   "value": 16,
+   "unit": "bytes",
+   "cond": "",
+   "cite": "L20: Page size: 16-byte"
+  },
+  "memory size": {
+   "value": 256,
+   "unit": "bytes (2 Kbit)",
+   "cond": "M24C02",
+   "cite": "L19: 2-Kbit (256-byte) of EEPROM"
+  },
+  "supply VCC, operating, voltage range W": {
+   "value": [
+    2.5,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "Table 5",
+   "cite": [
+    "L808: VCC Supply voltage 2.5 5.5 V",
+    "L804: Table 5. Operating conditions (voltage range W)",
+    "L1760: W = VCC = 2.5 V to 5.5 V"
+   ]
+  },
+  "supply VCC, absolute maximum": {
+   "value": 6.5,
+   "unit": "V max (-0.50 V min)",
+   "cond": "Table 4",
+   "cite": "L779: VCC Supply voltage -0.50 6.5 V"
+  },
+  "power-up: VCC rise time or slew rate": {
+   "value": null,
+   "unit": "",
+   "cond": "NOT GIVEN as a number: the only condition is that VCC rises continuously from 0 V to VCC(min)",
+   "cite": [
+    "L215: The VCC voltage has to rise continuously from 0 V up to the minimum VCC operating voltage (see Operating",
+    "L216: conditions in Section 8 DC and AC parameters)."
+   ]
+  },
+  "power-on-reset threshold": {
+   "value": null,
+   "unit": "",
+   "cond": "NOT GIVEN as a number: only 'lower than the minimum VCC operating voltage' (2.5 V for the -W)",
+   "cite": [
+    "L219: In order to prevent inadvertent write operations during power-up, a power-on-reset (POR) circuit is included.",
+    "L220: At power-up, the device does not respond to any instruction until VCC has reached the internal reset threshold",
+    "L221: voltage. This threshold is lower than the minimum VCC operating voltage"
+   ]
+  },
+  "decoupling capacitor on VCC": {
+   "value": [
+    10,
+    100
+   ],
+   "unit": "nF, 'usually of the order of'",
+   "cond": "close to the VCC/VSS package pins",
+   "cite": [
+    "L200: it is recommended to decouple the VCC line with a suitable capacitor",
+    "L201: (usually of the order of 10 nF to 100 nF) close to the VCC/VSS package pins."
+   ]
+  },
+  "VIH min (SCL, SDA, WC)": {
+   "value": 0.7,
+   "unit": "x VCC",
+   "cond": "Table 12, M24C01/02-W",
+   "cite": [
+    "L947: VIH - 0.7 VCC VCC+1 V",
+    "L946: Input high voltage",
+    "L948: (SCL, SDA, WC)",
+    "L918: Table 12. DC characteristics (M24C01/02-W)"
+   ]
+  },
+  "VIH max (SCL, SDA, WC): above VCC": {
+   "value": 1,
+   "unit": "V above VCC (written 'VCC+1')",
+   "cond": "Table 12, M24C01/02-W: an operating limit, not the absolute maximum",
+   "cite": [
+    "L947: VIH - 0.7 VCC VCC+1 V",
+    "L918: Table 12. DC characteristics (M24C01/02-W)"
+   ]
+  },
+  "VIL max (SCL, SDA, WC)": {
+   "value": 0.3,
+   "unit": "x VCC",
+   "cond": "Table 12, M24C01/02-W",
+   "cite": [
+    "L944: VIL - –0.45 0.3 VCC V",
+    "L943: Input low voltage",
+    "L945: (SCL, SDA, WC)"
+   ]
+  },
+  "VIL min (SCL, SDA, WC)": {
+   "value": -0.45,
+   "unit": "V",
+   "cond": "Table 12, M24C01/02-W",
+   "cite": "L944: VIL - –0.45 0.3 VCC V"
+  },
+  "VOL max (SDA)": {
+   "value": 0.4,
+   "unit": "V",
+   "cond": "IOL = 2.1 mA at VCC = 2.5 V, or IOL = 3 mA at VCC = 5.5 V",
+   "cite": [
+    "L950: VOL Output low voltage - 0.4 V",
+    "L949: IOL = 2.1 mA, VCC = 2.5 V or",
+    "L951: IOL = 3 mA, VCC = 5.5 V"
+   ]
+  },
+  "input or output voltage, absolute maximum (all pins)": {
+   "value": 6.5,
+   "unit": "V max (-0.50 V min), a fixed voltage",
+   "cond": "Table 4",
+   "cite": "L777: VIO Input or output range –0.50 6.5 V"
+  },
+  "SDA output current, absolute maximum": {
+   "value": 5,
+   "unit": "mA",
+   "cond": "DC output current (SDA = 0)",
+   "cite": "L775: IOL DC output current (SDA = 0) – 5 mA"
+  },
+  "AC measurement input levels": {
+   "value": [
+    0.2,
+    0.8
+   ],
+   "unit": "x VCC",
+   "cond": "Table 8",
+   "cite": "L846: - Input levels 0.2 VCC to 0.8 VCC V"
+  },
+  "input leakage (Ei, SCL, SDA)": {
+   "value": 2,
+   "unit": "uA max, either sign",
+   "cond": "VIN = VSS or VCC, device in standby mode",
+   "cite": [
+    "L923: ILI VIN = VSS or VCC, device in standby mode - ±2 µA",
+    "L924: (Ei, SCL, SDA)"
+   ]
+  },
+  "output leakage (SDA)": {
+   "value": 2,
+   "unit": "uA max, either sign",
+   "cond": "SDA in Hi-Z, external voltage applied on SDA: VSS or VCC",
+   "cite": "L925: ILO Output leakage current SDA in Hi-Z, external voltage applied on SDA: VSS or VCC - ±2 µA"
+  },
+  "input capacitance, SDA": {
+   "value": 8,
+   "unit": "pF max",
+   "cond": "characterization",
+   "cite": "L878: CIN Input capacitance (SDA) - - 8 pF"
+  },
+  "input capacitance, other pins": {
+   "value": 6,
+   "unit": "pF max",
+   "cond": "characterization",
+   "cite": "L880: CIN Input capacitance (other pins) - - 6 pF"
+  },
+  "supply current, read (ICC)": {
+   "value": 1,
+   "unit": "mA max",
+   "cond": "fC = 400 kHz, 2.5 V <= VCC <= 5.5 V",
+   "cite": [
+    "L928: ICC Supply current (Read) - 1 mA",
+    "L927: fC = 400 kHz",
+    "L929: 2.5 V ≤ VCC ≤ 5.5 V"
+   ]
+  },
+  "supply current, write (ICC0)": {
+   "value": 0.5,
+   "unit": "mA max",
+   "cond": "during tW, 2.5 V <= VCC <= 5.5 V; characterization",
+   "cite": [
+    "L932: ICC0(1) Supply current (Write) - 0.5 mA",
+    "L931: During tW,"
+   ]
+  },
+  "standby supply current (ICC1), VCC = 2.5 V": {
+   "value": 2,
+   "unit": "uA max",
+   "cond": "device not selected, VIN = VSS or VCC",
+   "cite": [
+    "L936: - 2 μA",
+    "L937: VIN = VSS or VCC, VCC = 2.5 V",
+    "L938: ICC1 Standby supply current"
+   ]
+  },
+  "standby supply current (ICC1), VCC = 5.5 V": {
+   "value": 3,
+   "unit": "uA max",
+   "cond": "device not selected, VIN = VSS or VCC",
+   "cite": [
+    "L940: - 3 μA",
+    "L941: VIN = VSS or VCC, VCC = 5.5 V"
+   ]
+  },
+  "clock pulse width high tCHCL (tHIGH)": {
+   "value": 600,
+   "unit": "ns min",
+   "cond": "400 kHz table",
+   "cite": "L1075: tCHCL tHIGH Clock pulse width high 600 - ns"
+  },
+  "clock pulse width low tCLCH (tLOW)": {
+   "value": 1300,
+   "unit": "ns min",
+   "cond": "400 kHz table",
+   "cite": "L1077: tCLCH tLOW Clock pulse width low 1300 - ns"
+  },
+  "data in set-up time tDXCH (tSU:DAT)": {
+   "value": 100,
+   "unit": "ns min",
+   "cond": "400 kHz table",
+   "cite": "L1085: tDXCH tSU:DAT Data in set up time 100 - ns"
+  },
+  "data in hold time tCLDX (tHD:DAT)": {
+   "value": 0,
+   "unit": "ns min",
+   "cond": "400 kHz table",
+   "cite": "L1087: tCLDX tHD:DAT Data in hold time 0 - ns"
+  },
+  "clock low to data valid tCLQV (tAA)": {
+   "value": 900,
+   "unit": "ns max",
+   "cond": "400 kHz table",
+   "cite": "L1091: tCLQV(5) tAA Clock low to next data valid (access time) - 900 ns"
+  },
+  "bus free time tDHDL (tBUF)": {
+   "value": 1300,
+   "unit": "ns min",
+   "cond": "400 kHz table",
+   "cite": "L1099: tDHDL tBUF Time between Stop condition and next Start condition 1300 - ns"
+  },
+  "input glitch filter tNS on SCL and SDA": {
+   "value": 100,
+   "unit": "ns max pulse width ignored",
+   "cond": "characterization",
+   "cite": "L1104: Pulse width ignored (input filter on SCL and SDA) - single glitch - 100 ns"
+  },
+  "bus pull-up: Rbus x Cbus time constant, maximum": {
+   "value": 400,
+   "unit": "ns",
+   "cond": "at 400 kHz, figure 11",
+   "cite": [
+    "L1182: The Rbus x Cbus time constant",
+    "L1183: must be below the 400 ns"
+   ]
+  },
+  "bus load capacitance, AC measurement": {
+   "value": 100,
+   "unit": "pF max",
+   "cond": "Table 8",
+   "cite": "L842: Cbus Load capacitance 0 100 pF"
+  },
+  "write cycle endurance, 25 C": {
+   "value": 4000000,
+   "unit": "write cycles",
+   "cond": "TA <= 25 C",
+   "cite": "L893: TA ≤ 25 °C, VCC(min) < VCC < VCC(max) 4,000,000"
+  },
+  "write cycle endurance, 85 C": {
+   "value": 1200000,
+   "unit": "write cycles",
+   "cond": "TA = 85 C",
+   "cite": "L895: TA = 85 °C, VCC(min) < VCC < VCC(max) 1,200,000"
+  },
+  "data retention": {
+   "value": 200,
+   "unit": "years min",
+   "cond": "TA = 55 C",
+   "cite": "L904: Data retention(1) TA = 55 °C 200 Year"
+  },
+  "operating temperature, grade 6": {
+   "value": [
+    -40,
+    85
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": [
+    "L810: TA Ambient operating temperature –40 85 °C",
+    "L1770: 6 = Industrial: device tested with standard test flow over -40 to 85 °C"
+   ]
+  },
+  "ESD, human body model": {
+   "value": 3000,
+   "unit": "V",
+   "cond": "Table 4",
+   "cite": "L781: VESD Electrostatic pulse (human body model)(2) – 3000 V"
+  },
+  "delivery state of the memory": {
+   "value": "every byte FFh",
+   "unit": "",
+   "cond": "",
+   "cite": "L747: The device is delivered with all the memory array bits set to 1 (each byte contains FFh)."
+  }
+ },
+ "notes": "Transcribed from STMicroelectronics DS9398 Rev 8 (July 2023), 'M24C01/02-W M24C01/02-R M24C02-F'. The part number M24C02-WMN6TP decodes by Table 21 (L1750 to L1775): M24, C02 = 2 Kbit, W = VCC 2.5 V to 5.5 V, MN = SO8N (150 mil width), 6 = industrial grade, -40 to 85 C, T = tape and reel, P = RoHS (ECOPACK2); the table's printed example is the MC (DFN8) package. Tables used for the -W device, grade 6, in SO8N: Table 5 (operating conditions, voltage range W), Table 12 (DC characteristics, M24C01/02-W), Table 4 (absolute maximum ratings), Table 8 and Table 9 (AC measurement conditions, input parameters), Table 15 and Table 16 (AC characteristics, common to all devices), Table 2 (device select code, the 'TSSOP8, SO8N, UFDFPN8' row), Table 19 and figures 17 and 18 (SO8N). NOT used: Table 6 and Table 13 (-R), Table 7 and Table 14 (-F), whose VIH maxima (6.5 V on SCL and SDA, VCC + 0.6 V on WC, for VCC < 2.5 V) and VIL (0.25 VCC) differ from Table 12; the titles of the DC tables in this revision do not name the device grade. Pin numbers are from figure 2, '8-pin package connections, top view' (L117 to L123), confirmed on the rendered page 2; the DFN5 figure 3 has a different pin-out and was not used. WC is printed with an overbar on the page (active low: low or open = write enabled, high = write protected); the text file has plain 'WC'. SDA is kind od (open-drain output, also an input); SCL, WC, E0, E1, E2 are kind in. E0 to E2 have no thresholds in the sheet (logic levels null). abs_v is the 6.5 V of Table 4; the operating VIH maximum VCC + 1 V of Table 12 is not an absolute maximum and is recorded under figures, traps and off_state, not in above_rail. Not in the sheet (searched for 'rise', 'slew', 'ramp', 'tVCC', 'threshold', 'unpowered', 'VCC = 0', 'float', 'pull'): a power-up rise time or slew rate, a number for the power-on-reset threshold, any statement about inputs driven with VCC at 0 V, a clamp current, typical supply currents. The 7-bit addresses 0x50 to 0x57 are computed from the printed bit pattern 1010 E2 E1 E0. KiCad footprint SOIC-8_3.9x4.9mm_P1.27mm matches the body (3.9 x 4.9 mm) and the 1.27 mm pitch of Table 19; its pads reach 6.9 mm overall against 6.7 mm in the sheet's footprint example (L1591 to L1603); it was chosen by name and size, not checked pad by pad."
+}

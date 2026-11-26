@@ -1,0 +1,728 @@
+{
+ "key": "adl5380",
+ "value": "ADL5380",
+ "mpn": "ADL5380ACPZ-R7",
+ "maker": "Analog Devices",
+ "lcsc": "C579152",
+ "datasheet": {
+  "file": "datasheets/rf/adl5380.pdf",
+  "text": "datasheets/txt/adl5380.txt",
+  "doc": "ADL5380 Rev. C",
+  "date": "2026-11",
+  "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+  "cite": [
+   "L50: Rev. C",
+   "L77: 11/2026—Rev. B to Rev. C",
+   "L78: Updated Outline Dimensions",
+   "L79: Changes to Ordering Guide"
+  ],
+  "note": "fetched 2026-11-25. Rev. C replaces the Rev. B the earlier board used; its revision history lists two changes only (outline dimensions, ordering guide). The graphs' axes are images in this revision: graph readings below were made from rendered pages"
+ },
+ "package": {
+  "name": "CP-24-8, 24-lead LFCSP, 4 mm x 4 mm with exposed pad; pitch and pad size are not in this revision of the data sheet",
+  "pins": 24,
+  "exposed_pad": "a low impedance thermal and electrical ground plane (nine vias under it on the maker's board)",
+  "kicad_footprint": "Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm",
+  "kicad_note": "Rev. C carries no outline drawing: it names package option CP-24-8 and points to ADI's package index (analog.com returned 404 for the drawing at the three URLs tried). Rev. B named CP-24-7 with a drawing (4.00 mm body, 0.50 mm pitch, pad 2.50 mm square), which Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm matches; whether CP-24-8 has the same pad is not established here. Figure 104 (image, page 34) shows the evaluation board's land pattern: pad pitch 19.7 mil, lands 12 x 23 mil, paddle land 82 mil square, nine 12 mil vias on a 25 mil grid. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L1059: ADL5380ACPZ-R7 -40°C to +85°C 24-Lead LFCSP (4mm x 4mm w/ EP) REEL, 1500 CP-24-8",
+   "L1051: CP-24-8 LFCSP 24-Lead Lead Frame Chip Scale Package",
+   "L1053: For the latest package outline information and land patterns (footprints), go to Package Index.",
+   "L1038: Figure 104. Dimensions for Evaluation Board Layout for the ADL5380",
+   "L1034: Notice the use of nine via holes on the exposed paddle. These"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND3",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "2",
+   "name": "GND1",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "3",
+   "name": "IHI",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs. These outputs have a 50 Ω differential output",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "I baseband output, positive; 25 ohm in series on chip"
+  },
+  {
+   "num": "4",
+   "name": "ILO",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs. These outputs have a 50 Ω differential output",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "I baseband output, negative"
+  },
+  {
+   "num": "5",
+   "name": "GND1",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "6",
+   "name": "VCC1",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply. Positive supply for LO, IF, biasing, and baseband sections. Decouple these pins to the board ground",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "ENBL",
+   "kind": "in",
+   "domain": "VCC1",
+   "cite": [
+    "L234: 7 ENBL Enable Control. When pulled low, the part is fully enabled; when pulled high, the part is partially powered",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "LOW (or open) enables. Thresholds are fixed voltages (2.5 V, 1.7 V); VCC1, VCC2, VCC3 are one 5 V supply and the data sheet does not say which pin powers this input"
+  },
+  {
+   "num": "8",
+   "name": "GND4",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "9",
+   "name": "LOIP",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L236: 9, 10 LOIP, LOIN Local Oscillator Input. Pins must be ac-coupled. A differential drive through a balun is necessary to achieve",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "LOIN",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L236: 9, 10 LOIP, LOIN Local Oscillator Input. Pins must be ac-coupled. A differential drive through a balun is necessary to achieve",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "GND4",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "12",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L241: 12 NC No Connect. Do not connect to this pin.",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "VCC2",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply. Positive supply for LO, IF, biasing, and baseband sections. Decouple these pins to the board ground",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "14",
+   "name": "GND2",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "15",
+   "name": "QLO",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs. These outputs have a 50 Ω differential output",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "Q baseband output, negative"
+  },
+  {
+   "num": "16",
+   "name": "QHI",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs. These outputs have a 50 Ω differential output",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "Q baseband output, positive"
+  },
+  {
+   "num": "17",
+   "name": "GND2",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "18",
+   "name": "GND3",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L228: 18, 20, 23",
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "19",
+   "name": "ADJ",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L242: 19 ADJ A resistor to VS that optimizes third-order intercept. For operation <3 GHz, RADJ = 1.5 kΩ.",
+    "L243: For operation from 3 GHz to 4 GHz, RADJ = 200 Ω. For operation >5 GHz, RADJ = open.",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "20",
+   "name": "GND3",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L228: 18, 20, 23",
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "21",
+   "name": "RFIN",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L245: 21, 22 RFIN, RFIP RF Input. A single-ended 50 Ω signal can be applied differentially to the RF inputs through a 1:1 balun.",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "22",
+   "name": "RFIP",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L245: 21, 22 RFIN, RFIP RF Input. A single-ended 50 Ω signal can be applied differentially to the RF inputs through a 1:1 balun.",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "23",
+   "name": "GND3",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L228: 18, 20, 23",
+    "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect.",
+    "L223: Figure 2. Pin Configuration"
+   ],
+   "note": "which GNDn is on which pin is read from the drawing of Figure 2, which is an image in the PDF (page 6) and not in the text; the Rev. B text of the same drawing agrees"
+  },
+  {
+   "num": "24",
+   "name": "VCC3",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply. Positive supply for LO, IF, biasing, and baseband sections. Decouple these pins to the board ground",
+    "L223: Figure 2. Pin Configuration"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L249: EP Exposed Pad. The exposed pad should be connected to a low impedance thermal and electrical ground",
+    "L250: plane."
+   ]
+  }
+ ],
+ "supplies": {
+  "VCC1": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3"
+   ]
+  },
+  "VCC2": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3"
+   ]
+  },
+  "VCC3": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "ENBL"
+   ],
+   "domain": "VCC1",
+   "vih": {
+    "v": 2.5
+   },
+   "vil": {
+    "v": 1.7
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "input only, active LOW: low or open = fully enabled, high = partially powered down and outputs disabled. 2.5 V is in the Min column, 1.7 V in the Max column. Table 2 gives no absolute maximum for ENBL and no input current is given.",
+   "cite": [
+    "L119: ENBL High Level (Logic 1) 2.5 V",
+    "L120: ENBL Low Level (Logic 0) 1.7 V",
+    "L617: disabled using ENBL (Pin 7). If ENBL is grounded or left open, the",
+    "L618: part is fully enabled. Pulling ENBL high shuts off certain sections of"
+   ]
+  }
+ ],
+ "current": {
+  "VCC1": {
+   "typ_ma": 245,
+   "max_ma": null,
+   "cond": "the total of VCC1, VCC2 and VCC3 (one figure for all three), VS = 5 V, 25 C, 1.5 kohm from ADJ to VS, ENBL low (enabled); 145 mA with ENBL high. No maximum is given. With ADJ open (the above-5 GHz setting) Table 1 gives no current: see figures, about 217 mA from figure 39.",
+   "cite": [
+    "L113: Current 1.5 kΩ from ADJ pin to VS; ENBL pin low 245 mA",
+    "L114: 1.5 kΩ from ADJ pin to VS; ENBL pin high 145 mA"
+   ]
+  },
+  "VCC2": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "included in the VCC1 figure: the data sheet gives one supply current for the three pins",
+   "cite": "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3"
+  },
+  "VCC3": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "included in the VCC1 figure: the data sheet gives one supply current for the three pins",
+   "cite": "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3"
+  }
+ },
+ "defaults": "no registers. Fully enabled whenever ENBL is grounded or left open; L617: disabled using ENBL (Pin 7). If ENBL is grounded or left open, the; L618: part is fully enabled. Pulling ENBL high shuts off certain sections of",
+ "sequencing": "not stated in the data sheet (looked for 'sequenc', 'power-up', 'power up', 'ramp': nothing)",
+ "traps": [
+  "L234: 7 ENBL Enable Control. When pulled low, the part is fully enabled; when pulled high, the part is partially powered -- the enable is active LOW, and a high needs 2.5 V (L119): a 1.8 V logic pin cannot disable the part, and a 2.5 V pin has no margin",
+  "The baseband output common mode moves with the ADJ resistor, and the two tables disagree for ADJ open (the above-5 GHz setting): Table 1 says VS - 1.2 V (3.8 V), Table 4 says about 3.2 V. L107: VADJ ~ 2.4 V (ADJ pin open) VS − 1.2 V; L589: Open 2.5 3.2",
+  "L243: For operation from 3 GHz to 4 GHz, RADJ = 200 Ω. For operation >5 GHz, RADJ = open. -- every 5.8 GHz figure in Table 1 is with ADJ open; the 245 mA supply current is for 1.5 kohm to VS and is not the 5.8 GHz current",
+  "Rev. C has no package drawing and names a different package option (CP-24-8) from Rev. B (CP-24-7): pad and pitch are not in this data sheet. L1051: CP-24-8 LFCSP 24-Lead Lead Frame Chip Scale Package; L1053: For the latest package outline information and land patterns (footprints), go to Package Index.",
+  "Pin 12 must be left unconnected (unlike the ADL5375, whose NC pins may be grounded). L241: 12 NC No Connect. Do not connect to this pin.",
+  "L236: 9, 10 LOIP, LOIN Local Oscillator Input. Pins must be ac-coupled. A differential drive through a balun is necessary to achieve -- optimal performance; the RF port likewise (L652, L653). Single-ended drive presents 25 ohm and loses IIP2 above 1.6 GHz (L736, L688)",
+  "L88: with 450 Ω. Loss of the balun used to drive the RF port was de-embedded from these measurements. -- gain and noise figure at the board's connector are worse than the table by the balun's loss",
+  "At 5.8 GHz the RF port match is poor and the noise figure high: return loss -7.5 dB, NF 15.5 dB, 18.9 dB with a -5 dBm blocker 5 MHz away. L178: RF Input Return Loss RFIP, RFIN driven differentially through a balun −7.5 dB; L185: Noise Figure 15.5 dB; L186: Noise Figure Under Blocking Conditions With a −5 dBm input interferer 5 MHz away 18.9 dB",
+  "At 5.8 GHz the noise figure depends strongly on LO drive: read from figure 36, about 18.9 dB at -6 dBm, 15.7 dB at 0 dBm, 14.1 dB at +6 dBm, while gain, IP1dB and IIP3 stay flat. L404: Figure 36. Conversion Gain, IP1dB, Noise Figure, IIP3, and IIP2 vs. LO Level,",
+  "L609: load impedance that reduces the effective gain. For example, a 500 -- ohm differential load has 1 dB lower effective gain than a high (10 kohm) load (L610): the 25 ohm series resistor on each output pin divides against the load, and Table 1's gain is into 450 ohm",
+  "Turn-off after ENBL goes high takes 950 ns, twenty times the 45 ns turn-on. L118: Turn-Off Settling Time ENBL low to high 950 ns; L117: Turn-On Settling Time ENBL high to low 45 ns",
+  "Dissipation is close to the absolute maximum: 245 mA at 5.25 V is 1.29 W against 1370 mW (arithmetic on the table's figures). L201: Internal Maximum Power Dissipation 1370 mW; L113: Current 1.5 kΩ from ADJ pin to VS; ENBL pin low 245 mA",
+  "Absolute maximum RF input 15 dBm and LO input 13 dBm (re 50 ohm). L198: RF Input Power 15 dBm (re: 50 Ω); L197: LO Input Power 13 dBm (re: 50 Ω)"
+ ],
+ "figures": {
+  "conversion gain at 5.8 GHz": {
+   "value": 5.8,
+   "unit": "dB",
+   "typ": 5.8,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only. Voltage conversion gain into 450 ohm differential",
+   "cite": [
+    "L175: DYNAMIC PERFORMANCE at RF = 5800 MHz VADJ ~ 2.4 V (ADJ pin left open)",
+    "L176: Conversion Gain 5.8 dB",
+    "L87: VS = 5 V, TA = 25°C, fLO = 900 MHz, fIF = 4.5 MHz, PLO = 0 dBm, ZO = 50 Ω, unless otherwise noted. Baseband outputs differentially loaded"
+   ]
+  },
+  "conversion gain at 5.8 GHz over temperature and frequency": {
+   "value": "6.0 at -40 C, 5.7 at +25 C, 5.0 at +85 C",
+   "unit": "dB",
+   "cond": "read from figure 33 at 5.8 GHz, +/- 0.3 dB; across 5.1 to 6.0 GHz the three curves run from about 6.8 dB (5.1 GHz, -40 C) down to 4.2 dB (6.0 GHz, +85 C). Johanson 5400BL15B050E baluns, ADJ open",
+   "cite": [
+    "L404: Figure 33. Conversion Gain and Input 1 dB Compression Point (IP1dB) vs.",
+    "L399: RF = 5 GHz to 6 GHz; Johanson Technology 5400BL15B050E balun on LO and RF inputs, the ADJ pin is open."
+   ]
+  },
+  "conversion gain at 5.8 GHz, device spread": {
+   "value": "5.3 to 6.3 at +25 C",
+   "unit": "dB",
+   "cond": "read from figure 71 (cumulative distribution), +/- 0.2 dB; 5.7 to 6.6 at -40 C, 4.7 to 5.7 at +85 C",
+   "cite": "L563: Figure 71. Gain and IP1dB Distributions"
+  },
+  "noise figure at 5.8 GHz": {
+   "value": 15.5,
+   "unit": "dB",
+   "typ": 15.5,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only",
+   "cite": [
+    "L175: DYNAMIC PERFORMANCE at RF = 5800 MHz VADJ ~ 2.4 V (ADJ pin left open)",
+    "L185: Noise Figure 15.5 dB"
+   ]
+  },
+  "noise figure at 5.8 GHz with a blocker": {
+   "value": 18.9,
+   "unit": "dB",
+   "typ": 18.9,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; with a -5 dBm interferer 5 MHz away",
+   "cite": "L186: Noise Figure Under Blocking Conditions With a −5 dBm input interferer 5 MHz away 18.9 dB"
+  },
+  "noise figure at 5.8 GHz against LO level": {
+   "value": "18.9 at -6 dBm, 17.2 at -3 dBm, 15.7 at 0 dBm, 14.7 at +3 dBm, 14.1 at +6 dBm",
+   "unit": "dB",
+   "cond": "read from figure 36, fLO = 5800 MHz, +/- 0.3 dB",
+   "cite": [
+    "L404: Figure 36. Conversion Gain, IP1dB, Noise Figure, IIP3, and IIP2 vs. LO Level,",
+    "L405: fLO = 5800 MHz"
+   ]
+  },
+  "noise figure at 5.8 GHz over temperature": {
+   "value": "14.3 at -40 C, 15.5 at +25 C, 16.6 at +85 C",
+   "unit": "dB",
+   "cond": "read from figure 37 at 5.8 GHz, +/- 0.3 dB (the legend's '-25 C' is the +25 C curve); at 6.0 GHz about 15.8, 17.0, 18.0. Device spread at +25 C from figure 74: 14.3 to 16.6 dB",
+   "cite": [
+    "L410: Figure 37. Noise Figure vs. LO Frequency",
+    "L563: Figure 74. Noise Figure Distributions"
+   ]
+  },
+  "input P1dB at 5.8 GHz": {
+   "value": 8.2,
+   "unit": "dBm",
+   "typ": 8.2,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only",
+   "cite": [
+    "L175: DYNAMIC PERFORMANCE at RF = 5800 MHz VADJ ~ 2.4 V (ADJ pin left open)",
+    "L177: Input P1dB 8.2 dBm"
+   ]
+  },
+  "IIP3 at 5.8 GHz": {
+   "value": 20.6,
+   "unit": "dBm",
+   "typ": 20.6,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; -5 dBm each input tone",
+   "cite": "L180: Third-Order Input Intercept (IIP3) −5 dBm each input tone 20.6 dBm"
+  },
+  "IIP2 at 5.8 GHz": {
+   "value": 44,
+   "unit": "dBm",
+   "typ": 44,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; -5 dBm each input tone",
+   "cite": "L179: Second-Order Input Intercept (IIP2) −5 dBm each input tone 44 dBm"
+  },
+  "RF input return loss at 5.8 GHz": {
+   "value": -7.5,
+   "unit": "dB",
+   "typ": -7.5,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; RFIP, RFIN driven differentially through a balun",
+   "cite": "L178: RF Input Return Loss RFIP, RFIN driven differentially through a balun −7.5 dB"
+  },
+  "LO to RF leakage at 5.8 GHz": {
+   "value": -47,
+   "unit": "dBm",
+   "typ": -47,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; RFIN, RFIP terminated in 50 ohm",
+   "cite": "L181: LO to RF RFIN, RFIP terminated in 50 Ω −47 dBm"
+  },
+  "RF to LO leakage at 5.8 GHz": {
+   "value": -62,
+   "unit": "dBc",
+   "typ": -62,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only; LOIN, LOIP terminated in 50 ohm",
+   "cite": "L182: RF to LO LOIN, LOIP terminated in 50 Ω −62 dBc"
+  },
+  "baseband output common mode, ADJ open (Table 1)": {
+   "value": 3.8,
+   "unit": "V",
+   "typ": 3.8,
+   "cond": "Table 1 gives VS - 1.2 V with VADJ ~ 2.4 V (ADJ pin open), which is 3.8 V at VS = 5 V. Table 4 gives a different value for the same setting (next figure)",
+   "cite": [
+    "L104: Output Common Mode Dependent on ADJ pin setting",
+    "L107: VADJ ~ 2.4 V (ADJ pin open) VS − 1.2 V"
+   ]
+  },
+  "baseband output common mode, ADJ open (Table 4)": {
+   "value": 3.2,
+   "unit": "V",
+   "typ": 3.2,
+   "cond": "Table 4, 'approximately': ADJ open, VADJ about 2.5 V, baseband common-mode output about 3.2 V. Disagrees with Table 1's VS - 1.2 V",
+   "cite": [
+    "L581: Table 4. ADJ Pin Resistor Values and Approximate ADJ Pin Voltages",
+    "L589: Open 2.5 3.2"
+   ]
+  },
+  "baseband output common mode against the ADJ resistor": {
+   "value": "200 ohm to VS: 2.2; 600 ohm to VS: 2.3; 1.54 kohm to VS: 2.5; 3.8 kohm to VS: 2.7; 10 kohm to VS: 3.0; open: 3.2; 9 kohm to GND: 3.4; 3.5 kohm to GND: 3.6; 1.5 kohm to GND: 3.8",
+   "unit": "V",
+   "cond": "Table 4, approximate, with VADJ of 4.8, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1 V in the same order. Table 1 states the same thing relative to the supply: VS - 2.5 V at VADJ ~ 4 V (1.5 kohm), VS - 2.8 V at VADJ ~ 4.8 V (200 ohm)",
+   "cite": [
+    "L584: 200 Ω to VS 4.8 2.2",
+    "L585: 600 Ω to VS 4.5 2.3",
+    "L586: 1.54 kΩ to VS 4 2.5",
+    "L587: 3.8 kΩ to VS 3.5 2.7",
+    "L588: 10 kΩ to VS 3 3",
+    "L589: Open 2.5 3.2",
+    "L590: 9 kΩ to GND 2 3.4",
+    "L591: 3.5 kΩ to GND 1.5 3.6",
+    "L592: 1.5 kΩ to GND 1 3.8",
+    "L105: VADJ ~ 4 V (set by 1.5 kΩ from ADJ pin to VS) VS − 2.5 V",
+    "L106: VADJ ~ 4.8 V (set by 200 Ω from ADJ pin to VS) VS − 2.8 V"
+   ]
+  },
+  "ADJ pin setting for operation above 5 GHz": {
+   "value": "open",
+   "unit": "",
+   "cond": "1.5 kohm to VS below 3 GHz, 200 ohm to VS from 3 to 4 GHz, open above 5 GHz. A resistor to VS raises the bias current (better IIP3 and IP1dB, worse NF); to ground lowers it",
+   "cite": [
+    "L243: For operation from 3 GHz to 4 GHz, RADJ = 200 Ω. For operation >5 GHz, RADJ = open.",
+    "L619: (Pin 19). Adjusting the current up improves IIP3 and IP1dB but",
+    "L620: degrades SSB NF. Adjusting the current down improves SSB NF"
+   ]
+  },
+  "baseband output swing": {
+   "value": 2,
+   "unit": "V p-p differential",
+   "typ": 2,
+   "cond": "into a 200 ohm differential load; 'the typical maximum linear voltage swing'. Peak output current 12 mA each pin",
+   "cite": [
+    "L109: Output Swing Differential 200 Ω load 2 V p-p",
+    "L110: Peak Output Current Each pin 12 mA",
+    "L708: The typical maximum linear voltage swing for these outputs is 2 V"
+   ]
+  },
+  "baseband output impedance": {
+   "value": 50,
+   "unit": "ohm differential",
+   "typ": 50,
+   "cond": "25 ohm in series with each pin, on chip; loads of 200 ohm or more",
+   "cite": [
+    "L606: chip. The output impedance is set by on-chip 25 Ω series resistors",
+    "L607: that yield a 50 Ω differential output impedance for each baseband",
+    "L230: impedance (25 Ω per pin). Each output pair can swing 2 V p-p (differential) into a load of 200 Ω. The output",
+    "L703: low as 200 Ω (with some degradation in gain) or high impedance"
+   ]
+  },
+  "baseband bandwidth, 3 dB": {
+   "value": 390,
+   "unit": "MHz",
+   "typ": 390,
+   "cond": "demodulation bandwidth, 1 V p-p signal (the pin table says ~400 MHz)",
+   "cite": [
+    "L100: Demodulation Bandwidth 1 V p-p signal, 3 dB bandwidth 390 MHz",
+    "L231: 3 dB bandwidth is ~400 MHz."
+   ]
+  },
+  "baseband 0.1 dB gain flatness": {
+   "value": 37,
+   "unit": "MHz",
+   "typ": 37,
+   "cond": "Table 1, no further condition",
+   "cite": "L108: 0.1 dB Gain Flatness 37 MHz"
+  },
+  "baseband output dc offset, differential": {
+   "value": 10,
+   "unit": "mV",
+   "typ": 10,
+   "cond": "+/-10 mV typical, 0 dBm LO at 900 MHz; the description says typically < 20 mV. Not given at 5.8 GHz",
+   "cite": [
+    "L103: Output DC Offset (Differential) 0 dBm LO input at 900 MHz ±10 mV",
+    "L45: Differential dc offsets at the I and Q outputs are typically <20 mV."
+   ]
+  },
+  "gain into other loads (at 900 MHz)": {
+   "value": "6.9 into 450 ohm, 5.9 into 200 ohm",
+   "unit": "dB",
+   "cond": "voltage conversion gain at 900 MHz; a 500 ohm load is 1 dB below a 10 kohm load. Not repeated at 5.8 GHz",
+   "cite": [
+    "L98: Voltage Conversion Gain 450 Ω differential load on I and Q outputs at 900 MHz 6.9 dB",
+    "L99: 200 Ω differential load on I and Q outputs at 900 MHz 5.9 dB",
+    "L610: Ω differential load has 1 dB lower effective gain than a high (10 kΩ)"
+   ]
+  },
+  "LO drive level": {
+   "value": 0,
+   "unit": "dBm",
+   "min": -6,
+   "typ": 0,
+   "max": 6,
+   "cond": "driven differentially through a balun, ac-coupled; absolute maximum 13 dBm",
+   "cite": [
+    "L96: LO Input Level −6 0 +6 dBm",
+    "L668: The recommended drive level for the LO port is between −6 dBm",
+    "L197: LO Input Power 13 dBm (re: 50 Ω)"
+   ]
+  },
+  "I/Q gain mismatch at 5.8 GHz": {
+   "value": 0.07,
+   "unit": "dB",
+   "typ": 0.07,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only",
+   "cite": [
+    "L175: DYNAMIC PERFORMANCE at RF = 5800 MHz VADJ ~ 2.4 V (ADJ pin left open)",
+    "L183: IQ Magnitude Imbalance 0.07 dB"
+   ]
+  },
+  "I/Q gain mismatch at 5.8 GHz, device spread": {
+   "value": "0.02 to 0.18",
+   "unit": "dB",
+   "cond": "read from figure 72 (cumulative distribution at fLO = 5800 MHz, -40, +25, +85 C), +/- 0.02 dB; median about 0.08 dB. Figure 35 shows it inside 0 to 0.15 dB from 5.1 to 6.0 GHz",
+   "cite": [
+    "L568: Figure 72. IQ Gain Mismatch Distributions",
+    "L417: Figure 35. IQ Gain Mismatch vs. LO Frequency"
+   ]
+  },
+  "I/Q phase mismatch at 5.8 GHz": {
+   "value": -1.25,
+   "unit": "degrees",
+   "typ": -1.25,
+   "cond": "RF = 5800 MHz, ADJ pin open (VADJ ~ 2.4 V), VS = 5 V, 25 C, LO 0 dBm, IF 4.5 MHz, baseband outputs loaded with 450 ohm differential, balun loss de-embedded; typical only",
+   "cite": [
+    "L175: DYNAMIC PERFORMANCE at RF = 5800 MHz VADJ ~ 2.4 V (ADJ pin left open)",
+    "L184: IQ Phase Imbalance −1.25 Degrees"
+   ]
+  },
+  "I/Q phase mismatch at 5.8 GHz, device spread": {
+   "value": "-1.5 to -0.8",
+   "unit": "degrees",
+   "cond": "read from figure 75 (cumulative distribution at fLO = 5800 MHz), +/- 0.15 degrees; figure 38 shows about -0.2 to -1.7 degrees from 5.1 to 5.9 GHz and a fall to -3 degrees at 6.0 GHz on some devices",
+   "cite": [
+    "L568: Figure 75. IQ Quadrature Phase Error Distributions",
+    "L416: Figure 38. IQ Quadrature Phase Error vs. LO Frequency"
+   ]
+  },
+  "supply current, 1.5 kohm from ADJ to VS": {
+   "value": 245,
+   "unit": "mA",
+   "typ": 245,
+   "cond": "VS = 5 V, 25 C, ENBL low; the only supply current in Table 1 for the enabled part. No maximum",
+   "cite": "L113: Current 1.5 kΩ from ADJ pin to VS; ENBL pin low 245 mA"
+  },
+  "supply current, ADJ open (the 5.8 GHz setting)": {
+   "value": 217,
+   "unit": "mA",
+   "cond": "read from figure 39 at VADJ = 2.5 V, fLO = 5800 MHz, +/- 5 mA: about 210 mA at -40 C, 217 mA at +25 C, 225 mA at +85 C. Not in Table 1",
+   "cite": "L428: Figure 39. IIP3, Noise Figure, and Supply Current vs. VADJ, fLO = 5800 MHz"
+  },
+  "supply current, disabled": {
+   "value": 145,
+   "unit": "mA",
+   "typ": 145,
+   "cond": "ENBL high, 1.5 kohm from ADJ to VS",
+   "cite": "L114: 1.5 kΩ from ADJ pin to VS; ENBL pin high 145 mA"
+  },
+  "ENBL turn-on settling time": {
+   "value": 45,
+   "unit": "ns",
+   "typ": 45,
+   "cond": "ENBL high to low",
+   "cite": "L117: Turn-On Settling Time ENBL high to low 45 ns"
+  },
+  "ENBL turn-off settling time": {
+   "value": 950,
+   "unit": "ns",
+   "typ": 950,
+   "cond": "ENBL low to high; off isolation -70 dB",
+   "cite": [
+    "L118: Turn-Off Settling Time ENBL low to high 950 ns",
+    "L116: Off Isolation −70 dB"
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 15,
+   "unit": "dBm",
+   "cond": "re 50 ohm",
+   "cite": "L198: RF Input Power 15 dBm (re: 50 Ω)"
+  },
+  "internal power dissipation, absolute maximum": {
+   "value": 1370,
+   "unit": "mW",
+   "cond": "thetaJA 53 C/W (JESD 51-2), thetaJC 2.5 C/W, maximum junction temperature 150 C; about 30 C/W measured on the maker's board in still air",
+   "cite": [
+    "L201: Internal Maximum Power Dissipation 1370 mW",
+    "L202: θJA1 53°C/W",
+    "L203: θJC 2.5°C/W",
+    "L205: Maximum Junction Temperature 150°C",
+    "L1042: was measured to be approximately 30°C/W in still air."
+   ]
+  }
+ },
+ "notes": "Rev. C (11/2026). Table 1 is typical-only: no minimum or maximum for any RF figure. Its conditions; L87: VS = 5 V, TA = 25°C, fLO = 900 MHz, fIF = 4.5 MHz, PLO = 0 dBm, ZO = 50 Ω, unless otherwise noted. Baseband outputs differentially loaded"
+}

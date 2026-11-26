@@ -1,0 +1,570 @@
+{
+ "key": "qpl9547",
+ "value": "QPL9547",
+ "mpn": "QPL9547TR7",
+ "maker": "Qorvo",
+ "lcsc": "C5367093",
+ "datasheet": {
+  "file": "datasheets/rf/qpl9547.pdf",
+  "text": "datasheets/txt/qpl9547.txt",
+  "doc": "Datasheet, Rev. D",
+  "date": "2023-10",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/c73283a66074d3ceb85815f942d84a69.pdf?productCode=C5367093",
+  "url_note": "LCSC's copy of Qorvo's own sheet. qorvo.com (https://www.qorvo.com/products/p/QPL9547) answered every scripted fetch with HTTP 429 (a browser check), so whether Rev. D is still Qorvo's current revision was NOT confirmed",
+  "cite": "L49: Datasheet, Rev. D, October 11, 2023 | Subject to change without notice 1 of 11 www.qorvo.com"
+ },
+ "package": {
+  "name": "DFN, 8 pin, 2.00 x 2.00 x 0.85 mm, 0.50 mm pitch, exposed paddle 0.80 x 1.60 mm",
+  "pins": 8,
+  "exposed_pad": "RF/DC ground, the part's only ground: to the ground plane by the shortest path, with vias under the device",
+  "kicad_footprint": "Package_DFN_QFN:DFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.6mm",
+  "kicad_note": "body, pitch, pin count and paddle agree with the package drawing (a picture on page 8, read from the image: 2.00 +/- 0.05 square, 0.50 BSC, exposed DAP 0.80 x 1.60, lead 0.25 x 0.30). That footprint's lands are 0.70 x 0.25 mm at +/-1.00 mm; Qorvo's recommended metal pattern is 0.430 x 0.250 mm lands centred at +/-0.915 mm with a 0.800 x 1.600 mm paddle land. Qorvo_DFN-8-1EP_2x2mm_P0.5mm has lands nearer Qorvo's (0.48 x 0.25) but a 0.6 x 1.2 paddle, which does not fit. The paddle is pad 9.",
+  "cite": [
+   "L12: 8 Pin 2X2 mm DFN Package",
+   "L10: a small 2 x 2 mm surface-mount package. At 1.9 GHz, the",
+   "L259: Backside Paddle RF/DC GND plan though as short of a connection as possible. PCB vias under",
+   "L316: 3. Via holes are required under the backside paddle of this device for proper RF/DC grounding"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "Vbias",
+   "kind": "ana",
+   "domain": null,
+   "note": "sets the bias current; on the evaluation board R4 3.32 k from VDD, bypassed by 100 pF",
+   "cite": [
+    "L251: 1 Vbias Sets the LNA bias current for the device.",
+    "L174: 6. R4 sets the current draw. Can be changed for the desired bias point."
+   ]
+  },
+  {
+   "num": "2",
+   "name": "RF In",
+   "kind": "ana",
+   "domain": null,
+   "note": "internally matched to 50 ohm; a DC block is required",
+   "cite": "L252: 2 RF In RF Input pin, internally matched to 50 ohms. A DC block is required."
+  },
+  {
+   "num": "3",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not connected internally; may float or be grounded",
+   "cite": "L257: 3, 4, 5, 8 NC Not connected internally. This pin may be left floating or connected"
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not connected internally; may float or be grounded",
+   "cite": "L257: 3, 4, 5, 8 NC Not connected internally. This pin may be left floating or connected"
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not connected internally; may float or be grounded",
+   "cite": "L257: 3, 4, 5, 8 NC Not connected internally. This pin may be left floating or connected"
+  },
+  {
+   "num": "6",
+   "name": "Shut Down",
+   "kind": "in",
+   "domain": "RF Out",
+   "note": "HIGH turns the amplifier OFF; low or grounded is ON",
+   "cite": [
+    "L254: 6 Shut Down",
+    "L253: A high voltage (>1.17V) turns off the device. If the pin is pulled to ground or",
+    "L255: voltage less than 0.63V, then the device will operate under LNA ON state."
+   ]
+  },
+  {
+   "num": "7",
+   "name": "RF Out",
+   "kind": "pwr",
+   "domain": null,
+   "note": "RF output and the VDD supply pin in one: VDD through a choke, RF out through a DC block",
+   "cite": "L256: 7 RF Out RF Output pin, internally matched to 50 ohms. A DC block is required."
+  },
+  {
+   "num": "8",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not connected internally; may float or be grounded",
+   "cite": "L257: 3, 4, 5, 8 NC Not connected internally. This pin may be left floating or connected"
+  },
+  {
+   "num": "EP",
+   "name": "RF/DC GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "backside paddle",
+   "cite": [
+    "L259: Backside Paddle RF/DC GND plan though as short of a connection as possible. PCB vias under",
+    "L258: Ground connection. The back side of the package should be connected to the ground"
+   ]
+  }
+ ],
+ "supplies": {
+  "RF Out": {
+   "vmin": 3.15,
+   "vmax": 5.25,
+   "absmax": 7.0,
+   "cite": [
+    "L56: Supply Voltage (VDD) +3.15 +5 +5.25 V",
+    "L58: Supply Voltage (VDD) 7V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "Shut Down"
+   ],
+   "domain": "RF Out",
+   "vih": {
+    "v": 1.17
+   },
+   "vil": {
+    "v": 0.63
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "inverted sense: a level of 1.17 V or more (up to VDD) is OFF, 0 to 0.63 V is ON. Fixed thresholds, described as '1.8V logic'. No absolute maximum is given for this pin; the operating maximum is VDD. Input current 28 uA typ at 1.8 V",
+   "cite": [
+    "L79: On state 0 0.63 V",
+    "L81: Off state (Power down) 1.17 VDD V",
+    "L85: Shutdown pin current, ISD VPD = 1.8 V 28 µA",
+    "L25: • Shut-down mode pin with 1.8V logic",
+    "L253: A high voltage (>1.17V) turns off the device. If the pin is pulled to ground or"
+   ]
+  }
+ ],
+ "current": {
+  "RF Out": {
+   "typ_ma": 65,
+   "max_ma": 100,
+   "cond": "on state, VDD = +5.0 V, +25 C, bias resistor 3.32 k; off state (power down) 4.3 mA typ",
+   "cite": [
+    "L82: On state 65 100 mA",
+    "L84: Off state (Power down) 4.3 mA",
+    "L90: 1. Test conditions unless otherwise noted: VDD = +5.0 V, Temp = +25 °C, 50 Ω"
+   ]
+  }
+ },
+ "defaults": "on unless pin 6 is driven high: the pin 'pulled to ground or driven with a voltage less than 0.63V' gives the ON state, and the evaluation board fits 100 k from pin 6 to ground; what an open pin 6 does is not stated; L255: voltage less than 0.63V, then the device will operate under LNA ON state.; L172: 4. For FDD Applications: R2 = 100K",
+ "sequencing": "not stated in the data sheet (one supply and the shutdown pin; no order between them is given; looked for 'sequenc', 'power-up')",
+ "traps": [
+  "L253: A high voltage (>1.17V) turns off the device. If the pin is pulled to ground or driven with a -- the shutdown pin is active high: a logic 1 switches the amplifier OFF. A pin left to float is not specified; the maker's board pulls it down with 100 k",
+  "L256: RF Output pin, internally matched to 50 ohms. A DC block is required. VDD supply pin. -- the supply enters through the RF output pin (choke from VDD), and both RF pins need series DC blocks",
+  "the data sheet says nothing above 5.5 GHz although the part is titled 0.1 to 6 GHz: the S-parameter table ends at 5.5 GHz, the plots at 5 GHz, noise data at 3 GHz, P1dB at 2.6 GHz, and the evaluation board is a 0.6 to 4.2 GHz board. L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163; L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board; L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier",
+  "gain at the top of the table is 11.2 dB at 5.5 GHz against 19.5 dB at 1.9 GHz, falling about 2 dB per GHz, and output return loss there is 9.2 dB. L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163; L110: 1.9 -13.2 -138 19.5 64 -27.6 30 -12.2 -51",
+  "every guaranteed limit (gain 17.5 dB min, NF 0.5 dB max, P1dB +21 dBm min, OIP3 +35 dBm min) is at the 1900 MHz test frequency and +5 V, +25 C. L72: Test Frequency 1900 MHz; L90: 1. Test conditions unless otherwise noted: VDD = +5.0 V, Temp = +25 °C, 50 Ω; L61: Specifications are not guaranteed over all recommended operating",
+  "the bias current is set by a resistor to pin 1 (3.32 k for 65 mA at 5 V on the maker's board); the data sheet gives no other value and no table of resistor against current or supply. L174: 6. R4 sets the current draw. Can be changed for the desired bias point.; L183: R4 3.32K RES, 1%, 1/10W, 0402 various",
+  "L316: 3. Via holes are required under the backside paddle of this device for proper RF/DC grounding and thermal dissipation. We recommend a -- the paddle is the only ground and the heat path",
+  "this copy came from LCSC, not from qorvo.com (which refused scripted fetches): Rev. D of October 2023 may not be the current revision. L49: Datasheet, Rev. D, October 11, 2023 | Subject to change without notice 1 of 11 www.qorvo.com"
+ ],
+ "figures": {
+  "gain 5.0 GHz": {
+   "value": 12.15,
+   "unit": "dB",
+   "rows_either_side": {
+    "4.9 GHz": 12.3,
+    "5.1 GHz": 12.0
+   },
+   "cond": "no row at 5.0 GHz: value is MY linear interpolation between the 4.9 and 5.1 GHz rows; typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L126: 4.9 -15.8 143 12.3 -26 -22.5 -18 -10.2 -172",
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "gain 5.1 GHz": {
+   "value": 12.0,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "gain 5.3 GHz": {
+   "value": 11.6,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L128: 5.3 -15.7 137 11.6 -38 -22.2 -26 -9.6 171",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "gain 5.5 GHz": {
+   "value": 11.2,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "gain 5.8 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -2.00 dB per GHz",
+   "last_row_5.5GHz": 11.2,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "gain 6.0 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -2.00 dB per GHz",
+   "last_row_5.5GHz": 11.2,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "input return loss 5.0 GHz": {
+   "value": 15.8,
+   "unit": "dB",
+   "rows_either_side": {
+    "4.9 GHz": 15.8,
+    "5.1 GHz": 15.8
+   },
+   "cond": "no row at 5.0 GHz: value is MY linear interpolation between the 4.9 and 5.1 GHz rows; typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L126: 4.9 -15.8 143 12.3 -26 -22.5 -18 -10.2 -172",
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "input return loss 5.1 GHz": {
+   "value": 15.8,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "input return loss 5.3 GHz": {
+   "value": 15.7,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L128: 5.3 -15.7 137 11.6 -38 -22.2 -26 -9.6 171",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "input return loss 5.5 GHz": {
+   "value": 15.6,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "input return loss 5.8 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -0.50 dB per GHz",
+   "last_row_5.5GHz": 15.6,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "input return loss 6.0 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -0.50 dB per GHz",
+   "last_row_5.5GHz": 15.6,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "output return loss 5.0 GHz": {
+   "value": 10.05,
+   "unit": "dB",
+   "rows_either_side": {
+    "4.9 GHz": 10.2,
+    "5.1 GHz": 9.9
+   },
+   "cond": "no row at 5.0 GHz: value is MY linear interpolation between the 4.9 and 5.1 GHz rows; typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L126: 4.9 -15.8 143 12.3 -26 -22.5 -18 -10.2 -172",
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "output return loss 5.1 GHz": {
+   "value": 9.9,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L127: 5.1 -15.8 139 12.0 -32 -22.3 -22 -9.9 179",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "output return loss 5.3 GHz": {
+   "value": 9.6,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L128: 5.3 -15.7 137 11.6 -38 -22.2 -26 -9.6 171",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "output return loss 5.5 GHz": {
+   "value": 9.2,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "output return loss 5.8 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -1.75 dB per GHz",
+   "last_row_5.5GHz": 9.2,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "output return loss 6.0 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: the S-parameter table's last row is 5.5 GHz and the evaluation-board plots end at 5000 MHz: the data sheet has no figure of any kind above 5.5 GHz, although it calls the part 0.1 to 6 GHz. Over the last three rows (5.1 to 5.5 GHz) it changes by -1.75 dB per GHz",
+   "last_row_5.5GHz": 9.2,
+   "cite": [
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L3: 0.1 ~ 6 GHz Ultra Low-Noise Amplifier"
+   ]
+  },
+  "gain 5.0 GHz, evaluation board plot": {
+   "value": 12,
+   "unit": "dB",
+   "cond": "read from the plot 'Gain vs. Frequency' (QPL9547EVB-01, VDD = +5 V, IDD = 65 mA, 25 C) at its right-hand edge, 5000 MHz, +/- 0.7 dB; about 12.5 dB at -40 C and 11.5 dB at 105 C. The plots are pictures with no figure numbers",
+   "cite": [
+    "L216: Performance Plots – QPL9547EVB-01",
+    "L217: Test conditions unless otherwise noted: VDD = +5 V, IDD = 65 mA."
+   ]
+  },
+  "noise figure 5 to 6 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: noise figure is specified at 1900 MHz (0.3 typ, 0.5 max), tabulated on the evaluation board at 900, 1900 and 2600 MHz (0.38, 0.30, 0.45), plotted from 500 to 3000 MHz (about 0.65 dB at 3000 MHz, 25 C, read off the plot) and the noise parameters stop at 2.9 GHz (NFmin 0.27 dB)",
+   "cite": [
+    "L76: Noise Figure (2) 0.3 0.5 dB",
+    "L209: Noise figure (1) 0.38 0.30 0.45 dB",
+    "L156: 2.9 0.27 0.18 178 1.50",
+    "L234: 1. Input trace loss deducted. NF at cold temp is ≤ 0.3dB. Due to measurement uncertainties,"
+   ]
+  },
+  "noise figure at 1.9 GHz": {
+   "value": 0.3,
+   "typ": 0.3,
+   "max": 0.5,
+   "unit": "dB",
+   "cond": "test frequency 1900 MHz, VDD = +5.0 V, +25 C, input trace loss deducted",
+   "cite": [
+    "L76: Noise Figure (2) 0.3 0.5 dB",
+    "L72: Test Frequency 1900 MHz",
+    "L90: 1. Test conditions unless otherwise noted: VDD = +5.0 V, Temp = +25 °C, 50 Ω",
+    "L91: 2. Input trace loss deducted."
+   ]
+  },
+  "gain at 1.9 GHz": {
+   "value": 19.5,
+   "min": 17.5,
+   "typ": 19.5,
+   "unit": "dB",
+   "cond": "test frequency 1900 MHz, VDD = +5.0 V, +25 C",
+   "cite": [
+    "L73: Gain 17.5 19.5 dB",
+    "L72: Test Frequency 1900 MHz",
+    "L90: 1. Test conditions unless otherwise noted: VDD = +5.0 V, Temp = +25 °C, 50 Ω"
+   ]
+  },
+  "output P1dB at 1.9 GHz": {
+   "value": 22.7,
+   "min": 21.0,
+   "typ": 22.7,
+   "unit": "dBm",
+   "cond": "test frequency 1900 MHz, VDD = +5.0 V, +25 C",
+   "cite": [
+    "L77: Output P1dB +21.0 +22.7 dBm",
+    "L72: Test Frequency 1900 MHz"
+   ]
+  },
+  "output P1dB 5 to 6 GHz": {
+   "value": null,
+   "unit": "dBm",
+   "cond": "not in the data sheet: P1dB is specified at 1900 MHz, tabulated at 900, 1900, 2600 MHz (+22, +22.8, +23 dBm) and plotted from 900 to 2600 MHz only",
+   "cite": [
+    "L77: Output P1dB +21.0 +22.7 dBm",
+    "L207: Output P1dB +22 +22.8 +23 dBm"
+   ]
+  },
+  "OIP3 at 1.9 GHz": {
+   "value": 39.3,
+   "min": 35.0,
+   "typ": 39.3,
+   "unit": "dBm",
+   "cond": "1900 MHz, +2 dBm per tone at the output, 1 MHz apart, VDD = +5.0 V; nothing above 2600 MHz",
+   "cite": [
+    "L78: Output IP3 Pout=+2 dBm/tone, Δf=1 MHz +35.0 +39.3 dBm",
+    "L208: OIP3 Pout=+2 dBm/tone, ∆f=1 MHz +38.5 +39.2 +39.2 dBm"
+   ]
+  },
+  "reverse isolation 5.5 GHz": {
+   "value": 22.2,
+   "unit": "dB",
+   "cond": "typical, VDD = +5 V, IDD = 65 mA typ, +25 C, 50 ohm, reference planes on the device leads (the data sheet's S-parameter table)",
+   "cite": "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163"
+  },
+  "supply voltage": {
+   "value": 5.0,
+   "min": 3.15,
+   "typ": 5.0,
+   "max": 5.25,
+   "unit": "V",
+   "cond": "recommended operating conditions; all RF figures are at +5 V",
+   "cite": [
+    "L56: Supply Voltage (VDD) +3.15 +5 +5.25 V",
+    "L13: be biased from a single positive supply ranging from 3.3 to",
+    "L14: 5 volts. The device is housed in a green/RoHS-compliant"
+   ]
+  },
+  "supply current": {
+   "value": 65,
+   "typ": 65,
+   "max": 100,
+   "unit": "mA",
+   "cond": "on state, VDD = +5.0 V, +25 C, with the evaluation board's bias resistor R4 = 3.32 k; 4.3 mA typ in power-down",
+   "off_state_typ": 4.3,
+   "cite": [
+    "L82: On state 65 100 mA",
+    "L84: Off state (Power down) 4.3 mA",
+    "L183: R4 3.32K RES, 1%, 1/10W, 0402 various",
+    "L174: 6. R4 sets the current draw. Can be changed for the desired bias point."
+   ]
+  },
+  "external matching needed at 5.8 GHz": {
+   "value": null,
+   "unit": "",
+   "cond": "not in the data sheet. The only circuit is the QPL9547EVB-01, rated 0.6 to 4.2 GHz, and it has no matching parts at all: both RF pins are described as 'internally matched to 50 ohms'. Its parts are the supply choke L1 18 nH to pin 7, series blocks C1 and C2 100 pF, bias resistor R4 3.32 k from VDD to pin 1 with C5 100 pF, bypass C3 100 pF and C4 1.0 uF, R3 0 ohm in the supply, R2 100 k from pin 6 to ground and R1 0 ohm to the VPD terminal. Whether the 18 nH choke and 100 pF blocks suit 5.8 GHz, and what match would recover gain there, the data sheet does not say",
+   "evaluation_board_parts": {
+    "L1": "18 nH 0402 Coilcraft 0402CS-18NXGRW",
+    "C1, C2, C3, C5, C6, C7": "100 pF NP0 0402",
+    "C4": "1.0 uF X6S 0402",
+    "R4": "3.32 k 1%",
+    "R2": "100 k 1%",
+    "R1, R3": "0 ohm"
+   },
+   "cite": [
+    "L44: QPL9547EVB-01 0.6-4.2 GHz Evaluation Board",
+    "L252: 2 RF In RF Input pin, internally matched to 50 ohms. A DC block is required.",
+    "L256: 7 RF Out RF Output pin, internally matched to 50 ohms. A DC block is required.",
+    "L183: R4 3.32K RES, 1%, 1/10W, 0402 various",
+    "L184: R2 100K RES, 1%, 1/10W, 0402 various",
+    "L185: R1, R3 0Ω RES, 1/10W, 0402 various",
+    "L186: L1 18 nH IND, 2%, WW, 0402 Coilcraft 0402CS-18NXGRW",
+    "L187: C4 1.0 µF CAP, 10%, 25V, X6S, 0402 various",
+    "L188: C1, C2, C3, C5, C6, C7 100 pF CAP, 5%, 50V, NPO/COG, 0402 various",
+    "L174: 6. R4 sets the current draw. Can be changed for the desired bias point."
+   ]
+  },
+  "stability, the maker's statement": {
+   "value": "Unconditionally stable",
+   "unit": "",
+   "cond": "a feature-list line, with no frequency range, conditions or K factor attached",
+   "cite": "L24: • Unconditionally stable"
+  },
+  "stability from the data sheet's S-parameter table": {
+   "value": 1.204,
+   "unit": "Rollett K, minimum over the table",
+   "cond": "MY computation from the tabulated magnitudes and angles (26 rows, 0.7 to 5.5 GHz, device leads, 5 V, 65 mA): minimum K 1.204 at 0.7 GHz; minimum of mu and mu' 1.265 at 0.7 GHz; K = 1.533 at 5.1, 1.562 at 5.3, 1.603 at 5.5 GHz. The table says nothing below 0.7 or above 5.5 GHz",
+   "k_at_5.5GHz": 1.603,
+   "mu_at_5.5GHz": 1.463,
+   "cite": [
+    "L104: 0.7 -7.9 -71 25.8 114 -33.4 32 -10.9 -14",
+    "L129: 5.5 -15.6 135 11.2 -45 -22.2 -30 -9.2 163",
+    "L102: Test Conditions: VDD=+5 V, IDD=65 mA (typ.), T=+25°C, 50 Ω system impedance, reference on device leads"
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 22,
+   "unit": "dBm",
+   "cond": "CW, 50 ohm, T = 25 C",
+   "cite": "L60: RF Input Power, CW, 50Ω, T=25°C 22 dBm"
+  },
+  "shutdown control levels": {
+   "value": {
+    "on_max_V": 0.63,
+    "off_min_V": 1.17
+   },
+   "unit": "V",
+   "cond": "pin 6: 0 to 0.63 V is the LNA ON state, 1.17 V to VDD is OFF (power down); the pin draws 28 uA typ at 1.8 V",
+   "cite": [
+    "L79: On state 0 0.63 V",
+    "L81: Off state (Power down) 1.17 VDD V",
+    "L85: Shutdown pin current, ISD VPD = 1.8 V 28 µA",
+    "L253: A high voltage (>1.17V) turns off the device. If the pin is pulled to ground or",
+    "L255: voltage less than 0.63V, then the device will operate under LNA ON state.",
+    "L25: • Shut-down mode pin with 1.8V logic"
+   ]
+  },
+  "switching time": {
+   "value": 80,
+   "unit": "ns",
+   "cond": "typical, both directions: on, 50% of the control edge to within 0.5 dB of settled gain; off, 50% of the control edge to 20 dB down",
+   "cite": [
+    "L86: Switching Time (LNA On) 50% DC to 0.5dB of settled power/gain 80 ns",
+    "L87: Switching Time (LNA Off) 50% DC to -20dB from LNA On power/gain 80 ns"
+   ]
+  },
+  "thermal resistance, channel to case": {
+   "value": 38.6,
+   "unit": "C/W",
+   "cond": "typical; channel temperature for more than 10^6 hours MTTF: 190 C maximum; case -40 to +105 C",
+   "cite": [
+    "L88: Thermal Resistance Channel to case 38.6 °C/W",
+    "L59: Tj for >106 hours MTTF 190 °C",
+    "L57: TCASE −40 +105 °C"
+   ]
+  },
+  "ESD rating": {
+   "value": "HBM class 1C; CDM class C3",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L388: ESD – Human Body Model (HBM) Class 1C ESDA / JEDEC JS-001-2017 Caution!",
+    "L389: ESD – Charged Device Model (CDM) Class C3 JEDEC JESD22-C101F ESD-Sensitive Device"
+   ]
+  }
+ },
+ "notes": "Transcription a. Source: Qorvo's Rev. D data sheet of 2023-10-11 as held by LCSC, because qorvo.com returned HTTP 429 to every scripted request; its currency is unconfirmed. Pad table from 'Pad Configuration and Description', checked against the page image. The package and land-pattern drawings and all performance plots are pictures without figure numbers: values read from them say so. For 5 to 6 GHz the sheet offers only its S-parameter table up to 5.5 GHz; 5.8 and 6.0 GHz are null throughout. Qorvo's site may offer an S-parameter file; it could not be reached."
+}

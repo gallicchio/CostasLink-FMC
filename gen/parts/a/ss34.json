@@ -1,0 +1,231 @@
+{
+ "key": "ss34",
+ "value": "SS34",
+ "mpn": "SS34",
+ "maker": "MDD (Microdiode Semiconductor)",
+ "lcsc": "C8678",
+ "datasheet": {
+  "file": "datasheets/mdd/ss34.pdf",
+  "text": "datasheets/txt/ss34.txt",
+  "doc": "SS32 THRU SS3200, Rev:2024A5",
+  "date": "2024",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678"
+ },
+ "package": {
+  "name": "SMA (JEDEC DO-214AC), 2 terminals, body 3.80 to 4.50 mm x 2.30 to 2.80 mm, 4.70 to 5.30 mm over the terminals, 1.85 to 2.45 mm high, terminal width 1.30 to 1.70 mm",
+  "pins": 2,
+  "exposed_pad": null,
+  "kicad_footprint": "Diode_SMD:D_SMA",
+  "cite": [
+   "L8: DO-214AC/SMA",
+   "L47: JEDEC DO-214AC/SMA molded plastic body",
+   "L63: SS32 SS33 SS34 SS35 SS36 SS38 SS310 SS3150 SS3200",
+   "L21: 0.177(4.50)",
+   "L22: 0.150(3.80)",
+   "L14: 0.110(2.80)",
+   "L15: 0.090(2.30)",
+   "L41: 0.209(5.30)",
+   "L42: 0.184(4.70)",
+   "L29: 0.097(2.45)",
+   "L30: 0.073(1.85)",
+   "L12: 0.067 (1.70)",
+   "L13: 0.051 (1.30)",
+   "L50: Dimensions in inches and (millimeters)"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "K",
+   "kind": "pas",
+   "domain": null,
+   "cite": "L49: Color band denotes cathode end"
+  },
+  {
+   "num": "2",
+   "name": "A",
+   "kind": "pas",
+   "domain": null,
+   "cite": "L49: Color band denotes cathode end"
+  }
+ ],
+ "supplies": {},
+ "logic": [],
+ "current": {},
+ "defaults": "not applicable: a two-terminal rectifier, no supply pin and no power-up state",
+ "sequencing": null,
+ "traps": [
+  "L49: Color band denotes cathode end Mounting Position\u0003: Any Dimensions in inches and (millimeters) => the cathode is marked only by the colour band (and by the band drawn at one end of the outline, with a diode symbol under it whose bar is at that end); the data sheet gives NO pin numbers, so 1 = cathode, 2 = anode is this file's numbering, chosen to match KiCad's D_SMA",
+  "L74: Maximum instantaneous forward voltage at 3.0A VF 0.55 0.70 0.85 0.95 V => the only forward-voltage figure is a maximum at 3.0 A and 25 C ambient: 0.55 V for SS34 (the first cell spans SS32, SS33, SS34). Nothing is tabulated at 1 A or at 85 C; Fig. 3 is a typical curve marked 'for reference only'",
+  "L75: Maximum DC reverse current TA=25℃ 0.5 0.3 IR mA at rated DCblocking voltage TA=125℃ 5 3.0 => the leakage unit is mA, not uA: 0.5 mA maximum at 25 C and 5 mA at 125 C at the rated 40 V (the first cell of each row spans SS32 to SS36)",
+  "L69: Maximum average forward rectified current I(AV) at TL(see fig.1) 3.0 A => the 3.0 A rating is at a lead temperature that the table does not give as a number: it is only on the derating curve, Fig. 1",
+  "L58: Single phase half-wave 60Hz,resistive or inductive load,for capacitive load current derate by 20%. => for a capacitive load the current rating is derated by 20 percent",
+  "L80: Operating junction temperature range TJ -55 to +125 ℃ Storage temperature range TSTG -55 to +150 ℃ => the junction limit is 125 C, lower than the 150 C storage limit"
+ ],
+ "figures": {
+  "repetitive peak reverse voltage VRRM, maximum": {
+   "value": 40,
+   "unit": "V",
+   "cond": "SS34 is the third of the nine columns",
+   "cite": [
+    "L66: RMM 20 30 40 50 60 80 100 150 200 V",
+    "L65: Maximum repetitive peak reverse voltage VRR",
+    "L63: SS32 SS33 SS34 SS35 SS36 SS38 SS310 SS3150 SS3200"
+   ]
+  },
+  "RMS voltage VRMS, maximum": {
+   "value": 28,
+   "unit": "V",
+   "cond": "SS34 column (third)",
+   "cite": [
+    "L67: Maximum RMS voltage VRMS 14 21 28 35 42 56 70 105 140 V",
+    "L63: SS32 SS33 SS34 SS35 SS36 SS38 SS310 SS3150 SS3200"
+   ]
+  },
+  "DC blocking voltage VDC, maximum": {
+   "value": 40,
+   "unit": "V",
+   "cond": "SS34 column (third)",
+   "cite": [
+    "L68: Maximum DC blocking voltage VDC 20 30 40 50 60 80 100 150 200 V",
+    "L63: SS32 SS33 SS34 SS35 SS36 SS38 SS310 SS3150 SS3200"
+   ]
+  },
+  "average forward rectified current I(AV), maximum": {
+   "value": 3.0,
+   "unit": "A",
+   "cond": "at TL (see fig.1): the table gives no temperature number, only the reference to the derating curve. One cell for all nine types. Single phase half-wave 60 Hz, resistive or inductive load; for a capacitive load derate by 20%",
+   "cite": [
+    "L70: at TL(see fig.1) 3.0 A",
+    "L69: Maximum average forward rectified current I(AV)",
+    "L58: Single phase half-wave 60Hz,resistive or inductive load,for capacitive load current derate by 20%."
+   ]
+  },
+  "lead temperature at which the 3.0 A rating holds": {
+   "value": null,
+   "unit": "C",
+   "cond": "not tabulated: only the curve of Fig. 1 (average forward current against lead temperature, axis 25 to 150 C); not read off the curve",
+   "cite": [
+    "L97: Fig.1 Forward Current Derating Curve",
+    "L124: Lead Temperature (°C)",
+    "L194: The curve above is for reference only."
+   ]
+  },
+  "peak forward surge current IFSM, maximum": {
+   "value": 80,
+   "unit": "A",
+   "cond": "8.3 ms single half sine-wave superimposed on rated load (JEDEC Method); one cell for all nine types",
+   "cite": [
+    "L72: 8.3ms single half sine-wave IFSM 80 A",
+    "L71: Peak forward surge current",
+    "L73: superimposed onrated load (JEDEC Method)"
+   ]
+  },
+  "forward voltage VF at 3.0 A, maximum": {
+   "value": 0.55,
+   "unit": "V max",
+   "cond": "instantaneous, at 3.0 A; ratings at 25 C ambient. The 0.55 cell spans SS32, SS33 and SS34 (cell borders seen on PDF page 1)",
+   "cite": [
+    "L74: Maximum instantaneous forward voltage at 3.0A VF 0.55 0.70 0.85 0.95 V",
+    "L57: Ratings at 25 C ambient temperature unless otherwise specified."
+   ]
+  },
+  "forward voltage VF at 1 A, 25 C": {
+   "value": null,
+   "unit": "V",
+   "cond": "not in the table, which gives VF only at 3.0 A. 1 A appears only on the curve of Fig. 3 (typical, one curve for SS32~SS35, no temperature printed on it); not read off the curve",
+   "cite": [
+    "L129: Fig.3 Typical Forward Characteristic",
+    "L149: SS32~ SS35",
+    "L194: The curve above is for reference only."
+   ]
+  },
+  "forward voltage VF at 85 C (at 1 A or at 3 A)": {
+   "value": null,
+   "unit": "V",
+   "cond": "the table has one temperature (25 C ambient) and Fig. 3 has no temperature family",
+   "cite": "not in the data sheet (the VF row is line 74 of the text, its temperature the heading on line 57; Fig. 3 on PDF page 2 has four curves by type, none by temperature)"
+  },
+  "reverse leakage IR at 25 C, maximum": {
+   "value": 0.5,
+   "unit": "mA max",
+   "cond": "at rated DC blocking voltage (40 V for SS34), TA = 25 C; the 0.5 cell spans SS32 to SS36",
+   "cite": [
+    "L75: Maximum DC reverse current TA=25℃ 0.5 0.3",
+    "L76: IR mA",
+    "L77: at rated DCblocking voltage TA=125℃ 5 3.0"
+   ]
+  },
+  "reverse leakage IR at 125 C, maximum": {
+   "value": 5,
+   "unit": "mA max",
+   "cond": "at rated DC blocking voltage (40 V for SS34), TA = 125 C; the 5 cell spans SS32 to SS36. 125 C is the only elevated temperature in the table (Fig. 2 has typical curves at TJ = 75 C and 100 C, not read)",
+   "cite": [
+    "L77: at rated DCblocking voltage TA=125℃ 5 3.0",
+    "L76: IR mA",
+    "L75: Maximum DC reverse current TA=25℃ 0.5 0.3"
+   ]
+  },
+  "junction capacitance CJ, typical": {
+   "value": 250,
+   "unit": "pF typ",
+   "cond": "measured at 1 MHz and applied reverse voltage of 4.0 V D.C. (Note 1); the 250 cell spans SS32, SS33 and SS34",
+   "cite": [
+    "L78: Typical junction capacitance (NOTE 1) CJ 250 180 pF",
+    "L84: Note:1.Measured at 1MHz and applied reverse voltage of 4.0V D.C."
+   ]
+  },
+  "thermal resistance junction to ambient, typical": {
+   "value": 70,
+   "unit": "C/W typ",
+   "cond": "P.C.B. mounted with 0.2 x 0.2 inch (5.0 x 5.0 mm) copper pad areas (Note 2); one cell for all types",
+   "cite": [
+    "L79: Typical thermal resistance (NOTE 2) RJA 70 ℃/W",
+    "L85: 2.P.C.B. mounted with 0.2x0.2”(5.0x5.0mm) copper pad areas"
+   ]
+  },
+  "operating junction temperature range": {
+   "value": [
+    -55,
+    125
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": "L80: Operating junction temperature range TJ -55 to +125 ℃"
+  },
+  "storage temperature range": {
+   "value": [
+    -55,
+    150
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": "L81: Storage temperature range TSTG -55 to +150 ℃"
+  },
+  "suggested pad layout A, B, C, D, E": {
+   "value": [
+    1.68,
+    1.52,
+    3.93,
+    2.41,
+    5.45
+   ],
+   "unit": "mm",
+   "cond": "from the drawing on PDF page 3: A pad height, B pad length, C centre to centre, D gap between the pads, E over both pads",
+   "cite": [
+    "L249: A 1.68 0.066",
+    "L250: B 1.52 0.060",
+    "L251: C 3.93 0.154",
+    "L252: D 2.41 0.095",
+    "L253: E 5.45 0.215"
+   ]
+  },
+  "weight": {
+   "value": 0.064,
+   "unit": "g",
+   "cond": "",
+   "cite": "L51: Weight : 0.0018 ounce, 0.064 grams"
+  }
+ },
+ "notes": "JLCPCB Basic part (C8678), stock 2261642 on 2026-11-25 (from the coordinator, not from the data sheet). The sheet covers SS32 THRU SS3200 in nine columns; the SS34 column (the third) is used. The text loses the cell borders of the merged cells (VF, IR, CJ), so the spans were settled from PDF page 1: VF 0.55 V covers SS32-SS34, IR 0.5 / 5 mA covers SS32-SS36, CJ 250 pF covers SS32-SS34. Cathode marking: the sheet says 'Color band denotes cathode end'; its outline drawing shows the band at one end of the body and, under the side view, a diode symbol with its bar at the same end. The sheet gives NO pin numbers: num 1 = K (cathode) and 2 = A (anode) are this file's numbering, chosen to match KiCad's D_SMA footprint (pad 1 = cathode). Forward voltage is tabulated only at 3.0 A and at 25 C ambient; 1 A is only on the typical curve Fig. 3 and 85 C is nowhere, so those figures are null and no number was read off a curve. The elevated temperature for leakage is 125 C. Which dimension line is which (body, terminals, height) was read from the drawing on PDF page 1; the text has only the numbers. The KiCad footprint was chosen by name and size, not checked pad by pad: D_SMA has pads 2.5 x 1.8 mm centred 4.0 mm apart, the sheet's suggested layout 1.52 x 1.68 mm centred 3.93 mm apart. The revision is printed only as 'Rev:2024A5' (no month), so the date is given as the year. sequencing is null because the part has no supply. The text file has a control character (0x03) after 'Polarity' and 'Position'; it is kept in the one quotation that crosses it."
+}

@@ -1,0 +1,642 @@
+#!/usr/bin/env python3
+"""The figures the top-level README shows (docs/images/readme_*), from the board, its simulations and its estimates.
+
+    python3 docs/readme_figures.py                 everything
+    python3 docs/readme_figures.py renders         the 3D renders only (KiCad)
+    python3 docs/readme_figures.py charts          the charts and drawings only
+
+The charts are written as SVG with the same bytes on every run (no date, fixed ids). What each one plots, and from
+which file:
+  readme_block.svg      how the module works, and the latency path's legs (docs/research/LATENCY_ESTIMATE.md)
+  readme_latency.svg    rev A's turnaround against this board's, leg by leg (the same file's comparison table)
+  readme_chains.svg     the receive and transmit chains as laid against the makers' circuits at the pins
+                        (sim/aslaid/out/cascade.json, written by sim/aslaid/cascade.py on the routed copper)
+  readme_launch.svg     the antenna jack's launch by 3D field solve (sim/launch/el_*.npz, endlaunch.py) against the
+                        through-hole SMA's (sim/launch/antipad_2.6.log: its fitted 1.0 pF shunt)
+  readme_field.png      |E| at 5.8 GHz in the end launch (build/el_field, endlaunch.py --dump)
+  readme_fastpath.png   the latency path and the 50 ohm lines in the routed copper (hardware/CostasLink-FMC.kicad_pcb)
+  readme_sch_cmp.png    a schematic sheet: the window comparators (tools/render_sch.py)
+  readme_render_*.png   KiCad's 3D renders. Parts with no maker's 3D model are drawn as plain bodies of their pads' size
+                        (an IC's package, a jack's flange and barrel), KiCad's Amphenol 132134 for the vertical SMAs.
+"""
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+IMG = os.path.join(HERE, "images")
+EM = os.path.expanduser("~/.local/micromamba/envs/em/bin/python")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+
+# ---- the look: the data-viz reference palette's first three categorical slots (validated all-pairs on white:
+# scripts/validate_palette.js, 2026-11-26; orange and aqua under 3:1, so every series is labelled directly)
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+SURFACE, INK, INK2, GRID, AXIS = "#ffffff", "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+SEQ = ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]   # blue, near zero to most
+
+
+# =====================================================================================================================
+# 3D renders (KiCad's python and kicad-cli)
+RENDER_DIR = os.path.join(ROOT, "build", "render")
+SHARE3D = None
+
+
+def _has_model(fp):
+    for m in fp.Models():
+        p = m.m_Filename
+        for var in ("${KICAD10_3DMODEL_DIR}", "${KICAD9_3DMODEL_DIR}", "${KICAD8_3DMODEL_DIR}"):
+            p = p.replace(var, SHARE3D)
+        p = p.replace("${KIPRJMOD}", os.path.join(ROOT, "hardware"))
+        if os.path.exists(p):
+            return True
+    return False
+
+
+def _wrl(shapes):
+    """VRML 2.0 in KiCad's units (0.1 inch), x right, y up (the footprint's -y), z up from the board's face."""
+    out = ["#VRML V2.0 utf8"]
+    u = 1 / 2.54
+    for kind, a, col in shapes:
+        mat = "material Material { diffuseColor %.3f %.3f %.3f specularColor 0.25 0.25 0.25 shininess 0.35 }" % col
+        if kind == "box":
+            x0, y0, z0, x1, y1, z1 = a
+            out.append("Transform { translation %.4f %.4f %.4f children [ Shape { appearance Appearance { %s } "
+                       "geometry Box { size %.4f %.4f %.4f } } ] }" % (
+                           (x0 + x1) / 2 * u, -(y0 + y1) / 2 * u, (z0 + z1) / 2 * u, mat,
+                           abs(x1 - x0) * u, abs(y1 - y0) * u, abs(z1 - z0) * u))
+        else:                       # a cylinder along x, as a 20-sided prism (KiCad's VRML reader draws no Cylinder)
+            x0, x1, y, z, r = a
+            n = 20
+            ring = [(-(y + r * math.cos(2 * math.pi * i / n)), z + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+            pts = [(x0, yy, zz) for yy, zz in ring] + [(x1, yy, zz) for yy, zz in ring]
+            faces = [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)]       # wound outward
+            faces += [list(range(n)), list(range(n, 2 * n))[::-1]]
+            out.append("Shape { appearance Appearance { %s } geometry IndexedFaceSet { solid FALSE creaseAngle 0.8 "
+                       "coord Coordinate { point [ %s ] } coordIndex [ %s ] } }" % (
+                           mat, ", ".join("%.4f %.4f %.4f" % (px * u, py * u, pz * u) for px, py, pz in pts),
+                           ", ".join(" ".join(str(k) for k in f) + " -1" for f in faces)))
+    return "\n".join(out) + "\n"
+
+
+def _body(fp, pcbnew):
+    """The plain body a part without a model is drawn as, from its pads in the footprint's own frame."""
+    name = fp.GetFPIDAsString().split(":")[-1]
+    if name.startswith("MountingHole"):
+        return None
+    xs, ys = [], []
+    for p in fp.Pads():
+        pos = p.GetFPRelativePosition()
+        sz = p.GetSize(pcbnew.F_Cu) if hasattr(p, "GetSize") else p.GetSize()
+        a = round(p.GetFPRelativeOrientation().AsDegrees()) % 180 if hasattr(p, "GetFPRelativeOrientation") else 0
+        sx, sy = (sz.y, sz.x) if a == 90 else (sz.x, sz.y)
+        x, y = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+        xs += [x - pcbnew.ToMM(sx) / 2, x + pcbnew.ToMM(sx) / 2]
+        ys += [y - pcbnew.ToMM(sy) / 2, y + pcbnew.ToMM(sy) / 2]
+    if not xs:
+        return None
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    gold, black, steel, ceramic = (0.83, 0.69, 0.22), (0.11, 0.11, 0.12), (0.78, 0.78, 0.80), (0.90, 0.86, 0.76)
+    if name.startswith("SMA_EndLaunch"):                        # flange at the board's edge (x = 0), barrel outward
+        zc = 0.38
+        return [("box", (0.0, -3.175, zc - 3.175, 1.0, 3.175, zc + 3.175), gold),
+                ("cyl", (1.0, 9.52, 0.0, zc, 2.9), gold),
+                ("cyl", (-3.81, 0.0, 0.0, zc, 0.38), gold),
+                ("box", (-4.25, -3.175, 0.0, 0.0, -2.365, 0.3), gold),
+                ("box", (-4.25, 2.365, 0.0, 0.0, 3.175, 0.3), gold)]
+    if name.startswith("SMA_BWSMA"):                            # a right-angle jack, its barrel toward the edge (+x)
+        return [("box", (-3.05, -3.05, 0.0, 3.05, 3.05, 6.4), gold), ("cyl", (3.05, 11.45, 0.0, 3.2, 3.1), gold)]
+    if name.startswith("BarrelJack"):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        return [("box", (cx - 7.1, cy - 4.5, 0.0, cx + 7.1, cy + 4.5, 11.0), black)]
+    if "FMC" in name:
+        return [("box", (x0 - 2.5, y0 - 2.6, 0.0, x1 + 2.5, y1 + 2.6, 6.5), black)]
+    if name.startswith("Oscillator"):
+        return [("box", (x0 + 0.1, y0 + 0.1, 0.0, x1 - 0.1, y1 - 0.1, 1.0), steel)]
+    if name.startswith("Balun"):
+        return [("box", (x0 + 0.05, y0 + 0.05, 0.0, x1 - 0.05, y1 - 0.05, 0.65), ceramic)]
+    i = 0.12                                                     # an IC's package: inside its pads' ends
+    return [("box", (x0 + i, y0 + i, 0.0, x1 - i, y1 - i, 0.85), black)]
+
+
+def renders_inside():
+    """Runs in KiCad's python: a copy of the board with the stand-in bodies, then kicad-cli's three renders."""
+    global SHARE3D
+    import pcbnew
+    import kienv
+    SHARE3D = os.path.join(kienv.share(), "3dmodels")
+    os.makedirs(os.path.join(RENDER_DIR, "bodies"), exist_ok=True)
+    src = os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb")
+    dst = os.path.join(RENDER_DIR, "CostasLink-FMC.kicad_pcb")
+    board = pcbnew.LoadBoard(src)
+    n_body = n_lib = 0
+    for fp in board.GetFootprints():
+        if _has_model(fp):
+            continue
+        name = fp.GetFPIDAsString().split(":")[-1]
+        m = pcbnew.FP_3DMODEL()
+        if name.startswith("SMA_Vertical"):
+            m.m_Filename = os.path.join(SHARE3D, "Connector_Coaxial.3dshapes", "SMA_Amphenol_132134-10_Vertical.step")
+            n_lib += 1
+        else:
+            shapes = _body(fp, pcbnew)
+            if not shapes:
+                continue
+            path = os.path.join(RENDER_DIR, "bodies", "%s.wrl" % fp.GetReference())
+            open(path, "w").write(_wrl(shapes))
+            m.m_Filename = path
+            n_body += 1
+        fp.Add3DModel(m)
+    board.Save(dst)
+    print("renders: %d plain bodies, %d library stand-ins -> %s" % (n_body, n_lib, os.path.relpath(dst, ROOT)))
+    views = {
+        "angle": ["--rotate", "-48,0,-28", "--perspective", "--zoom", "1.05"],
+        "top": ["--side", "top", "--zoom", "1.5"],
+        "bottom": ["--side", "bottom", "--zoom", "1.5"],
+    }
+    for name, extra in views.items():
+        out = os.path.join(RENDER_DIR, "render_%s.png" % name)
+        kienv.run_cli(["pcb", "render", "-o", out, "-w", "2400", "-h", "1500", "--quality", "high",
+                       "--background", "transparent"] + extra + [dst])
+        print("renders: %s" % os.path.relpath(out, ROOT))
+
+
+def renders():
+    import kienv
+    env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
+    env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
+    subprocess.check_call(kienv.python() + [os.path.abspath(__file__), "--renders-inside"], cwd=ROOT, env=env)
+    subprocess.check_call([EM, os.path.abspath(__file__), "--crop-renders"], cwd=ROOT)
+
+
+def crop_renders():
+    from PIL import Image
+    for name in ("angle", "top", "bottom"):
+        src = os.path.join(RENDER_DIR, "render_%s.png" % name)
+        im = Image.open(src).convert("RGBA")
+        box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
+        im = im.crop((max(box[0] - 12, 0), max(box[1] - 12, 0), min(box[2] + 12, im.width), min(box[3] + 12, im.height)))
+        out = os.path.join(IMG, "readme_render_%s.png" % name)
+        im.save(out, optimize=True)
+        print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), im.width, im.height))
+
+
+# =====================================================================================================================
+# charts (matplotlib)
+def _plt():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({
+        "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
+        "font.family": "DejaVu Sans", "font.size": 10.5, "svg.fonttype": "path",
+        "axes.edgecolor": AXIS, "axes.linewidth": 0.8, "axes.labelcolor": INK2, "axes.titlecolor": INK,
+        "axes.titlesize": 12.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.titlepad": 22,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
+        "xtick.color": AXIS, "ytick.color": AXIS, "xtick.labelcolor": INK2, "ytick.labelcolor": INK2,
+        "lines.linewidth": 2.0, "legend.frameon": False, "legend.labelcolor": INK2, "legend.fontsize": 9.5,
+    })
+    return plt
+
+
+def _save(fig, name, png=False, dpi=150):
+    import matplotlib.pyplot as plt
+    if png:
+        out = os.path.join(IMG, name + ".png")
+        fig.savefig(out, dpi=dpi, bbox_inches="tight", pad_inches=0.12, metadata={"Software": None})
+    else:
+        plt.rcParams["svg.hashsalt"] = name                      # the same bytes on every run: no date, fixed ids
+        out = os.path.join(IMG, name + ".svg")
+        fig.savefig(out, format="svg", bbox_inches="tight", pad_inches=0.12, metadata={"Date": None})
+    plt.close(fig)
+    print("wrote %s" % os.path.relpath(out, ROOT))
+
+
+def _subtitle(ax, text):
+    ax.text(0, 1.012, text, transform=ax.transAxes, fontsize=9, color=INK2, va="bottom", ha="left")
+
+
+def _source(fig, text, y=-0.02):
+    fig.text(0.01, y, text, fontsize=7.8, color=INK2, ha="left", va="top")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def block():
+    """How the module works: the receive chain into the window comparators and the FMC, the FPGA's decision, the
+    transmit drive into the modulator and out; the latency path's legs as LATENCY_ESTIMATE.md gives them."""
+    plt = _plt()
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+    W, H = 150, 66
+    fig = plt.figure(figsize=(W * 0.084, H * 0.084))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+
+    def box(x, y, w, h, title, sub=None, edge=AXIS, fill="#ffffff"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.9", facecolor=fill,
+                                    edgecolor=edge, linewidth=1.0, zorder=2))
+        if sub:
+            ax.text(x + w / 2, y + h * 0.66, title, ha="center", va="center", fontsize=9.6, color=INK, fontweight="bold", zorder=3)
+            ax.text(x + w / 2, y + h * 0.28, sub, ha="center", va="center", fontsize=8.3, color=INK2, zorder=3)
+        else:
+            ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=9.6, color=INK, fontweight="bold", zorder=3)
+
+    def arrow(p0, p1, color=INK2, lw=1.3):
+        ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=10, color=color, linewidth=lw,
+                                     shrinkA=0, shrinkB=0, zorder=4))
+
+    def leg(x, y, text, ha="center"):
+        ax.text(x, y, text, ha=ha, va="center", fontsize=8.6, color=BLUE, fontweight="bold", zorder=5)
+
+    # the module's outline, and the carrier's FPGA beyond the connector
+    ax.add_patch(Rectangle((22, 3), 126, 60, facecolor="#f9f9f9", edgecolor=AXIS, linewidth=0.9, zorder=0))
+    ax.text(24, 60.6, "CostasLink-FMC: one radio link on an FMC LPC card", fontsize=10.5, color=INK, fontweight="bold", va="center")
+    box(1, 20, 15, 26, "FPGA", "on the carrier\nZCU102, ZC706,\nZedBoard", edge=INK2)
+    box(18.5, 12, 6, 42, "", edge=INK2, fill="#efefef")
+    ax.text(21.5, 33, "FMC LPC", rotation=90, ha="center", va="center", fontsize=9, color=INK, fontweight="bold", zorder=3)
+    # receive, top row, right to left
+    yR, hR = 41, 11
+    box(134, yR, 12, hR, "RX jack", "end launch")
+    box(116, yR, 15.5, hR, "LNA, filter,", "attenuator, gain")
+    box(99, yR, 14.5, hR, "I/Q demod.", "ADL5380")
+    box(82, yR, 14.5, hR, "amplifiers", "THS4541, I and Q")
+    box(57, yR - 4, 22, hR + 8, "window comparators", "4 per axis, and the sign\nTLV3801")
+    box(33, yR, 17, hR, "LVDS pairs", "to the FPGA")
+    for (a, b) in ((134, 131.5), (116, 113.5), (99, 96.5), (82, 79), (57, 50)):
+        arrow((a, yR + hR / 2), (b, yR + hR / 2), color=BLUE, lw=2.0)
+    arrow((33, yR + hR / 2), (24.5, yR + hR / 2), color=BLUE, lw=2.0)
+    arrow((18.5, 33), (16, 33), color=BLUE, lw=2.0)
+    leg(124, yR + hR + 2.6, "1.3 ns")
+    leg(89, yR + hR + 2.6, "edge 1 ns")
+    leg(68, yR + hR + 6.6, "0.23 ns")
+    leg(41.5, yR + hR + 2.6, "0.3 ns")
+    leg(8.5, 48.6, "2.6-3.0 ns\npin to pin, clockless")
+    # transmit, bottom row, left to right
+    yT, hT = 14, 11
+    box(33, yT, 17, hT, "LVDS pairs", "five levels an axis")
+    box(57, yT, 22, hT, "drive network", "80 ohm, into the mod.")
+    box(82, yT, 14.5, hT, "I/Q mod.", "ADL5375")
+    box(99, yT, 14.5, hT, "attenuator,", "driver")
+    box(116, yT, 15.5, hT, "PA, coupler", "PMA3-83MP+")
+    box(134, yT, 12, hT, "TX jack", "end launch")
+    arrow((16, 28), (18.5, 28), color=BLUE, lw=2.0)
+    arrow((24.5, yT + hT / 2), (33, yT + hT / 2), color=BLUE, lw=2.0)
+    for (a, b) in ((50, 57), (79, 82), (96.5, 99), (113.5, 116), (131.5, 134)):
+        arrow((a, yT + hT / 2), (b, yT + hT / 2), color=BLUE, lw=2.0)
+    leg(68, yT - 2.6, "0.3 ns")
+    leg(115, yT - 2.6, "0.9 ns")
+    # the slower things around the path
+    box(99, 28, 14.5, 9, "2 synthesizers", "MAX2871, LO")
+    arrow((106.2, 37), (106.2, yR), lw=1.0); arrow((106.2, 28), (106.2, yT + hT), lw=1.0)
+    box(82, 28, 14.5, 9, "ADC", "AD9251, I and Q")
+    arrow((89.2, yR), (89.2, 37), lw=1.0)
+    box(57, 28, 22, 6.5, "detectors in, triggers out", None)
+    box(33, 28, 17, 6.5, "10 MHz, 1 pps in", None)
+    box(116, 28, 15.5, 9, "self-test path", "TX into RX")
+    ax.text(85, 6.2, "The latency path in blue: about 8 to 9 ns from the RX jack to the TX jack (estimate; rev A measured "
+            "20.4 to 25). Loops, levels and thresholds run beside it, never in it.", ha="center", va="center",
+            fontsize=8.6, color=INK2)
+    _save(fig, "readme_block")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+LEGS = [  # (leg, rev A (lo, hi) ns, this board (lo, hi) ns): docs/research/LATENCY_ESTIMATE.md, the comparison table
+    ("receive RF, jack to demodulator", (1.1, 1.1), (1.3, 1.3)),
+    ("the edge reaching its threshold", (5.0, 10.0), (1.0, 1.0)),
+    ("comparator", (2.5, 3.1), (0.23, 0.23)),
+    ("comparator into the FPGA", (1.6, 1.6), (0.3, 0.3)),
+    ("FPGA, pin to pin", (5.0, 6.25), (2.6, 3.0)),
+    ("transmit drive into the modulator", (2.4, 2.4), (0.3, 0.3)),
+    ("transmit RF, modulator to jack", (0.5, 0.5), (0.9, 0.9)),
+    ("traces and connector", (1.0, 1.5), (1.0, 1.0)),
+]
+
+
+def latency():
+    plt = _plt()
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(9.6, 5.4))
+    n = len(LEGS)
+    y = np.arange(n)[::-1].astype(float)
+    hb = 0.36
+    for i, (name, a, b) in enumerate(LEGS):
+        for (lo, hi), dy, col in ((a, hb / 2 + 0.02, ORANGE), (b, -hb / 2 - 0.02, BLUE)):
+            mid = (lo + hi) / 2
+            ax.barh(y[i] + dy, mid, height=hb, color=col, edgecolor=SURFACE, linewidth=0, zorder=3)
+            if hi > lo:
+                ax.plot([lo, hi], [y[i] + dy] * 2, color=INK, lw=1.0, zorder=4)
+                ax.plot([lo, lo], [y[i] + dy - 0.08, y[i] + dy + 0.08], color=INK, lw=1.0, zorder=4)
+                ax.plot([hi, hi], [y[i] + dy - 0.08, y[i] + dy + 0.08], color=INK, lw=1.0, zorder=4)
+            lab = ("%.2g" % lo) if hi == lo else ("%.2g-%.3g" % (lo, hi))
+            ax.text(max(hi, mid) + 0.12, y[i] + dy, lab + " ns", va="center", ha="left", fontsize=8.6, color=INK2, zorder=5)
+    ax.set_yticks(y); ax.set_yticklabels([l[0] for l in LEGS], fontsize=9.6, color=INK)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(0, 15); ax.set_xlabel("ns")
+    ax.grid(axis="y", visible=False)
+    ax.set_title("Where the turnaround goes: RX jack to TX jack, leg by leg")
+    _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 8 to 9 ns")
+    ax.text(11.6, y[1] + hb / 2 + 0.02, "rev A's edge was twice\nits model: the largest\nunknown, measured first",
+            fontsize=8.2, color=INK2, ha="left", va="center")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=ORANGE, label="rev A (CostasLink-PYNQ-Z2)"), Patch(color=BLUE, label="this board")],
+              loc="lower right", fontsize=9.2)
+    _source(fig, "Ranges drawn as whiskers. Source: docs/research/LATENCY_ESTIMATE.md (per-leg figures are estimates "
+                 "and data-sheet values; the FPGA's are Vivado's, scaled to the bench).")
+    _save(fig, "readme_latency")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def chains():
+    plt = _plt()
+    import numpy as np
+    d = json.load(open(os.path.join(ROOT, "sim", "aslaid", "out", "cascade.json")))
+    fig, axs = plt.subplots(1, 2, figsize=(11.0, 4.4))
+    for ax, key, title in ((axs[0], "rx", "Receive: RX jack to the demodulator's input"),
+                           (axs[1], "tx", "Transmit: modulator's output to the TX jack")):
+        r = d[key]
+        f = np.array(r["f"]) / 1e9
+        m = (f >= 4.5) & (f <= 6.6)
+        ax.axvspan(4.9, 6.0, color="#f3f3f3", zorder=0)
+        ax.plot(f[m], np.array(r["reference"])[m], color=ORANGE, lw=1.8, ls=(0, (5, 2)), zorder=3)
+        ax.plot(f[m], np.array(r["aslaid"])[m], color=BLUE, lw=2.2, zorder=4)
+        i = np.argmin(abs(f - 6.6))
+        ax.text(f[i] + 0.04, r["aslaid"][i], "as laid", color=INK, fontsize=9, va="center")
+        ax.text(f[i] + 0.04, r["reference"][i], "makers' circuit\nat the pins", color=INK2, fontsize=8.6, va="center")
+        ax.set_xlim(4.5, 7.15); ax.set_ylim(28, 40)
+        ax.set_xticks([4.5, 5.0, 5.5, 6.0, 6.5])
+        ax.set_xlabel("GHz"); ax.set_ylabel("gain, dB")
+        ax.set_title(title, fontsize=11)
+        if key == "rx":
+            ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="as laid, routed copper"),
+                               plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)),
+                                          label="makers' circuits at the pins, less the line")],
+                      loc="lower left", fontsize=8.6)
+        g58 = float(np.interp(5.8, f, r["aslaid"]))
+        _subtitle(ax, "as laid %.1f dB at 5.8 GHz; band 4.9-6.0 GHz shaded" % g58)
+    _source(fig, "Every passive from its maker's measured S-parameters, the amplifiers' measured files less their test "
+                 "boards' parts, the copper extracted from the routed board, the end launches from the 3D field solve. "
+                 "sim/aslaid/cascade.py", y=-0.01)
+    fig.tight_layout(w_pad=3.0)
+    _save(fig, "readme_chains")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def launch():
+    plt = _plt()
+    import numpy as np
+    z = np.load(os.path.join(ROOT, "sim", "launch", "el_In1In2In3In4_w3.0_l4.25_t1.0.npz"))
+    f = z["f"] / 1e9
+    s11 = 20 * np.log10(np.abs(z["s11"]))
+    log = open(os.path.join(ROOT, "sim", "launch", "antipad_2.6.log")).read()
+    rep = json.loads(log[log.rindex("\n{") + 1:])                  # the run's closing report
+    C = rep["C_pF"] * 1e-12
+    wcz = 2 * np.pi * f * 1e9 * C * 50.0
+    s11_th = 20 * np.log10(wcz / np.sqrt(4 + wcz ** 2))
+    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    m = (f >= 3.0) & (f <= 8.0)
+    ax.axvspan(4.9, 6.0, color="#f3f3f3", zorder=0)
+    ax.axhline(-15, color=AXIS, lw=1.0, ls=(0, (3, 3)), zorder=1)
+    ax.text(3.05, -14.4, "15 dB return loss", fontsize=8.4, color=INK2)
+    ax.plot(f[m], s11_th[m], color=ORANGE, lw=1.8, ls=(0, (5, 2)), zorder=3)
+    ax.plot(f[m], s11[m], color=BLUE, lw=2.2, zorder=4)
+    band = (f >= 4.9) & (f <= 6.0)
+    worst = s11[band].max()
+    ax.text(7.95, s11_th[np.argmin(abs(f - 7.95))] - 1.4, "through-hole SMA, as rev A:\nits stub, %.1f pF" % rep["C_pF"],
+            fontsize=8.8, color=INK2, ha="right", va="top")
+    ax.text(5.45, -26.5, "end launch, four inner planes voided:\nworse than %.1f dB nowhere in 4.9-6.0 GHz" % worst,
+            fontsize=8.8, color=INK, ha="center", va="top")
+    ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="end launch (this board)"),
+                       plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)), label="through-hole SMA (rev A's kind)")],
+              loc="lower right", fontsize=9)
+    ax.set_xlim(3, 8); ax.set_ylim(-40, 0)
+    ax.set_xlabel("GHz"); ax.set_ylabel("S11, dB")
+    ax.set_title("The antenna jack's launch, by 3D field solve")
+    _subtitle(ax, "openEMS: the connector, the pad, the six-layer stack and its vias; band shaded")
+    _source(fig, "sim/launch/endlaunch.py (the end launch, solved); sim/launch/launch_fmc.py (the through-hole jack, "
+                 "solved at -3.1 dB at 5.8 GHz and fitted by the shunt drawn)")
+    _save(fig, "readme_launch")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def _plane(path):
+    """(the two in-plane coordinate arrays in mm, their names, |E| on them) from an openEMS frequency-domain dump."""
+    import h5py
+    import numpy as np
+    with h5py.File(path, "r") as h:
+        mesh = {k: np.array(h["Mesh"][k]) for k in ("x", "y", "z")}
+        fd = h["FieldData/FD"]
+        keys = sorted(fd.keys())
+        if any(k.endswith("_real") for k in keys):
+            c = np.array(fd[[k for k in keys if k.endswith("_real")][0]]) + 1j * np.array(fd[[k for k in keys if k.endswith("_imag")][0]])
+        else:
+            c = np.array(fd[keys[0]])                  # one complex array: (component, x, y, z)
+    comp = [i for i, n in enumerate(c.shape) if n == 3][0]
+    mag = np.sqrt((abs(c) ** 2).sum(axis=comp))
+    scale = 1e3 if max(abs(mesh["x"]).max(), abs(mesh["z"]).max()) < 1 else 1.0
+    lens = {k: len(v) for k, v in mesh.items()}
+    axes = []                                  # which mesh axis each remaining array axis is
+    for n in mag.shape:
+        k = [k for k in ("x", "y", "z") if lens[k] == n and k not in axes]
+        axes.append(k[0] if k else None)
+    flat = [k for k in ("x", "y", "z") if lens[k] == 1]
+    keep = [k for k in axes if k not in flat]
+    sq = mag.squeeze()
+    a0, a1 = keep[0], keep[1]
+    return mesh[a0] * scale, mesh[a1] * scale, a0, a1, sq
+
+
+def field():
+    """|E| at 5.8 GHz in the end launch: the side cut through the pin's axis, and the plane just above the top copper,
+    from endlaunch.py --dump (build/el_field). Metal is drawn grey over the field (there is none inside it)."""
+    import numpy as np
+    plt = _plt()
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import Rectangle, Polygon
+    d = os.path.join(ROOT, "build", "el_field")
+    if not os.path.exists(os.path.join(d, "E_xz.h5")):
+        print("field: no dump yet in build/el_field"); return
+    sys.path.insert(0, os.path.join(ROOT, "sim", "launch"))
+    import endlaunch as E
+    cmap = LinearSegmentedColormap.from_list("blue", SEQ)
+    METAL = dict(facecolor="#a9a9a9", edgecolor=INK, linewidth=0.7, zorder=3)
+    X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.6, 3.6)
+    # equal aspect on both: heights in proportion to their spans, so that both panels are as wide as the figure allows
+    fig, axs = plt.subplots(2, 1, figsize=(10.0, 9.2), gridspec_kw=dict(height_ratios=[ZL[1] - ZL[0], YL[1] - YL[0]]))
+    fig.subplots_adjust(left=0.08, right=0.86, top=0.88, bottom=0.10, hspace=0.30)
+    zc = E.Z_F + E.PIN_D / 2
+    ri, ro = E.COAX["d_inner"] / 2, E.COAX["d_outer"] / 2
+    g_pad = E.PITCH - (E.PAD_W + E.GPAD_W) / 2
+    for ax, name, title in ((axs[0], "E_xz", "Side cut through the pin's axis"),
+                            (axs[1], "E_xy", "Seen from above, 0.05 mm over the top copper")):
+        u, v, an, bn, m = _plane(os.path.join(d, name + ".h5"))
+        if m.shape != (len(u), len(v)):
+            m = m.T
+        db = 20 * np.log10(np.maximum(m / m.max(), 1e-6))
+        U, V = np.meshgrid(u, v, indexing="ij")
+        pc = ax.pcolormesh(U, V, db, cmap=cmap, vmin=-40, vmax=0, shading="gouraud", rasterized=True, zorder=1)
+        ax.set_aspect("equal")
+        ax.grid(False)
+        ax.set_ylabel("%s, mm" % bn)
+        ax.set_title(title, fontsize=11, pad=8)
+        ax.axvline(0, color=INK2, lw=0.8, ls=(0, (3, 2)), zorder=2)
+        if name == "E_xz":
+            ax.add_patch(Rectangle((u.min(), zc - ri), -u.min(), 2 * ri, **METAL))              # coax centre conductor
+            ax.add_patch(Rectangle((-0.05, E.Z_F), E.PIN_LEN + 0.05, E.PIN_D, **METAL))         # the pin on the pad
+            for z0 in (zc + ro, zc - ro):                                                     # the coax's outer wall
+                ax.plot([u.min(), 0], [z0, z0], color=INK, lw=0.9, zorder=3)
+            for _, z in E.LF.PLANES:                   # at y = 0 the inner planes begin where their void ends
+                ax.plot([E.PAD_LEN, u.max()], [z, z], color=INK, lw=0.9, zorder=3)
+            ax.plot([0.0, u.max()], [E.Z_F, E.Z_F], color=INK, lw=1.4, zorder=3)          # the pad, taper and line
+            ax.plot([0.3, u.max()], [E.Z_B, E.Z_B], color=INK, lw=0.9, zorder=3)          # the bottom pour
+            lab = dict(fontsize=8.6, color=INK, zorder=4, bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffffc8",
+                                                                     edgecolor="none"))
+            ax.text(-1.6, zc, "SMA pin", ha="center", va="center", **lab)
+            ax.text(1.9, zc, "pin on the pad", ha="center", va="center", **lab)
+            ax.text(2.1, 0.55, "inner planes cut away", ha="center", va="center", **lab)
+            ax.text(6.4, -0.32, "four inner planes and the bottom pour", ha="center", va="center", **lab)
+            ax.set_ylim(*ZL)
+        else:
+            hw0, hw1 = E.PAD_W / 2 + g_pad, E.LINE_W / 2 + E.LINE_GAP
+            x2, x3 = E.PAD_LEN, E.PAD_LEN + 1.0
+            xe = u.max()
+            ax.add_patch(Polygon([(0, -E.PAD_W / 2), (x2, -E.PAD_W / 2), (x3, -E.LINE_W / 2), (xe, -E.LINE_W / 2),
+                                  (xe, E.LINE_W / 2), (x3, E.LINE_W / 2), (x2, E.PAD_W / 2), (0, E.PAD_W / 2)], **METAL))
+            for sy in (-1, 1):                         # the top ground pour's edge beside the pad, the taper, the line
+                ax.plot([0.3, x2, x3, xe], [sy * hw0, sy * hw0, sy * hw1, sy * hw1], color=INK, lw=0.9, zorder=3)
+            lab = dict(fontsize=8.6, color=INK, zorder=4, bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffffc8",
+                                                                     edgecolor="none"))
+            ax.text(2.1, 0, "pad", ha="center", va="center", **lab)
+            ax.text(6.6, -1.1, "50 ohm line in its ground gaps", ha="center", va="center", **lab)
+            ax.text(2.1, 2.9, "top ground", ha="center", va="center", **lab)
+            ax.set_ylim(*YL)
+            ax.set_xlabel("x, mm   (0 is the board's edge: the connector to the left, the board to the right)")
+    for ax in axs:
+        ax.set_xlim(X0, X1)
+    cax = fig.add_axes([0.885, 0.2, 0.018, 0.6])
+    cb = fig.colorbar(pc, cax=cax)
+    cb.set_label("|E| at 5.8 GHz, dB below its peak", color=INK2)
+    cb.outline.set_edgecolor(AXIS)
+    fig.text(0.08, 0.955, "The end launch's field at 5.8 GHz, by 3D solve", fontsize=12.5, fontweight="bold",
+             color=INK, ha="left")
+    fig.text(0.08, 0.925, "openEMS: the SMA, the pad, the taper, the vias and the six-layer stack; metal grey",
+             fontsize=9, color=INK2, ha="left")
+    _source(fig, "sim/launch/endlaunch.py --dump (build/el_field); the same solve gives S11 -15.1 dB worst in 4.9-6.0 GHz",
+            y=0.045)
+    _save(fig, "readme_field", png=True, dpi=150)
+
+
+def schematic():
+    """The first two window comparators, cropped from their sheet (kicad-cli's SVG through Inkscape at 14000 px), and
+    the whole schematic as a PDF beside the images."""
+    from PIL import Image
+    import kienv
+    Image.MAX_IMAGE_PIXELS = None
+    sch = os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_sch")
+    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(IMG, "CostasLink-FMC_schematic.pdf"), sch])
+    svgdir = os.path.join(ROOT, "build", "sch_svg")
+    shutil.rmtree(svgdir, ignore_errors=True)
+    kienv.run_cli(["sch", "export", "svg", "-o", svgdir, sch])
+    svg = os.path.join(svgdir, "CostasLink-FMC-the window and sign comparators.svg")
+    big = os.path.join(ROOT, "build", "sch_cmp_big.png")
+    env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
+    env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
+    subprocess.run(["inkscape", svg, "--export-type=png", "--export-width=14000", "--export-background=white",
+                    "--export-filename=" + big], env=env, capture_output=True, timeout=900)
+    im = Image.open(big).convert("RGB")
+    W, H = im.size
+    c = im.crop((int(0.016 * W), int(0.13 * H), int(0.28 * W), int(0.25 * H)))
+    c = c.resize((c.width * 2 // 3, c.height * 2 // 3), Image.LANCZOS)
+    out = os.path.join(IMG, "readme_sch_cmp.png")
+    c.save(out, optimize=True)
+    print("wrote %s (%dx%d); docs/images/CostasLink-FMC_schematic.pdf" % (os.path.relpath(out, ROOT), c.width, c.height))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def fastpath():
+    """The routed copper, with the latency path's nets and the 50 ohm lines drawn over it."""
+    plt = _plt()
+    import numpy as np
+    sys.path.insert(0, os.path.join(ROOT, "sim", "aslaid"))
+    import geom as G
+    import netclass as NC
+    import floorplan as F
+    from matplotlib.collections import LineCollection
+    from matplotlib.patches import Rectangle, Polygon
+    B = G.load(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
+    rx_pat = re.compile(r"^DEM_[IQ](HI|LO)$|^[IQ]_(IN|OUT)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
+    tx_pat = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
+    rf = set(NC.RF_NETS)
+    fig, ax = plt.subplots(figsize=(12.0, 7.2))
+    ax.add_patch(Rectangle((0, 0), F.L, F.W, facecolor="#f4f4f2", edgecolor=AXIS, lw=1.0, zorder=0))
+    for p in B["pad"]:
+        poly = G.pad_poly(p, n=8)
+        ax.add_patch(Polygon(poly, closed=True, facecolor="#d6d6d6", edgecolor="none", zorder=1))
+    other, blue, orange, aqua = [], [], [], []
+    wo, wb, wor, wa = [], [], [], []
+    for (x0, y0, x1, y1, w, L, n) in B["seg"]:
+        seg = [(x0, y0), (x1, y1)]
+        if rx_pat.match(n):
+            blue.append(seg); wb.append(1.6)
+        elif tx_pat.match(n):
+            orange.append(seg); wor.append(1.6)
+        elif n in rf:
+            aqua.append(seg); wa.append(2.2)
+        else:
+            other.append(seg); wo.append(0.35)
+    ax.add_collection(LineCollection(other, linewidths=wo, colors="#c9c9c9", zorder=2, capstyle="round"))
+    ax.add_collection(LineCollection(aqua, linewidths=wa, colors=AQUA, zorder=3, capstyle="round"))
+    ax.add_collection(LineCollection(blue, linewidths=wb, colors=BLUE, zorder=4, capstyle="round"))
+    ax.add_collection(LineCollection(orange, linewidths=wor, colors=ORANGE, zorder=4, capstyle="round"))
+    ax.set_xlim(-1, F.L + 1); ax.set_ylim(F.W + 1, -1); ax.set_aspect("equal")
+    ax.axis("off")
+
+    def lab(ref, text, dx=0, dy=-4.5, ha="center"):
+        if ref in B["fp"]:
+            fx, fy = B["fp"][ref][0], B["fp"][ref][1]
+            ax.text(fx + dx, fy + dy, text, fontsize=8.8, color=INK, ha=ha, va="center", zorder=6,
+                    bbox=dict(boxstyle="round,pad=0.2", facecolor="#ffffffd0", edgecolor="none"))
+    lab("J101", "FMC connector\n(back face)", dx=0, dy=0)
+    lab("U850", "demodulator", dy=-5.5)
+    lab("U740", "modulator", dy=-5.0)
+    lab("U860", "amplifiers", dy=-4.2)
+    lab("U905", "window comparators", dy=6.0)
+    lab("J1300", "TX jack", dx=-7.5, dy=0)
+    lab("J1350", "RX jack", dx=-7.5, dy=0)
+    ax.text(0, -2.6, "The latency path in the routed copper", fontsize=12.5, color=INK, fontweight="bold", ha="left")
+    ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.4, label="receive: demodulator, amplifiers, comparators, FMC"),
+                       plt.Line2D([], [], color=ORANGE, lw=2.4, label="transmit: FMC, drive network, modulator"),
+                       plt.Line2D([], [], color=AQUA, lw=2.4, label="50 ohm RF lines")],
+              loc="upper left", bbox_to_anchor=(0.0, 0.0), ncol=3, fontsize=9.2, labelcolor=INK)
+    _save(fig, "readme_fastpath", png=True, dpi=170)
+
+
+def charts():
+    os.makedirs(IMG, exist_ok=True)
+    block()
+    latency()
+    chains()
+    launch()
+    field()
+    fastpath()
+    schematic()
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if "--renders-inside" in a:
+        renders_inside()
+    elif "--crop-renders" in a:
+        crop_renders()
+    elif "--charts-inside" in a:
+        charts()
+    else:
+        what = a[0] if a else "all"
+        if what in ("all", "renders"):
+            renders()
+        if what in ("all", "charts"):
+            subprocess.check_call([EM, os.path.abspath(__file__), "--charts-inside"], cwd=ROOT)

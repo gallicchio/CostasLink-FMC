@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""CostasLink-FMC's RF and LO sections, as laid, against the makers' reference circuits (CLAUDE_PCB.md section 14).
+
+    python3 sim/aslaid/chains.py            ASLAID_PCB=... to read another board (sim/aslaid/rf_board.py makes one
+                                            from the planned copper before the routing is done)
+
+Each section runs from one active part's pin (or a jack) to the next, with 50 ohm ports at its ends. The board's
+copper of its nets is extracted (extract.py: every track a line of its own width, gap and reference; every pad its
+capacitance; every via its inductance; every passive its maker's measured file when there is one, else a model), and
+compared with the same section built as the maker drew it: the maker's parts, no copper. The amplifiers' files were
+measured on the makers' test boards with their chokes and blocks fitted (the PMA3-83LN+ file: "Unit soldered on
+TB-830A+, no port extension"), so a section's absolute S21 counts the chokes twice; the DIFFERENCE between the
+as-laid section and the reference is what this board's layout and part choices add, and that is what is gated:
+
+    within 1 dB of the reference from 3.9 to 7.2 GHz; no dip or peak of 3 dB the reference lacks;
+    return loss at each 50 ohm end 10 dB or better at 5.0-6.5 GHz, and not both under 15 dB and more than 3 dB worse
+    than the reference's (a reference of the makers' parts at no length can reach 27 dB by luck of their parasitics).
+
+Writes out/chains.json and prints a table per section at 5.0, 5.5, 5.8, 6.0, 6.5 GHz.
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import circuit as C                                                     # noqa: E402
+import devices as D                                                     # noqa: E402
+import extract as X                                                     # noqa: E402
+import paths as P                                                       # noqa: E402
+
+F_ALL = np.arange(3.9e9, 7.2001e9, 0.05e9)
+F_SHOW = [5.0e9, 5.5e9, 5.8e9, 6.0e9, 6.5e9]
+BAND = (5.0e9, 6.5e9)
+
+# the makers' parts (their reference circuits: docs/research/APPLICATION_FACTS_RF.md)
+VENDOR = {
+    "L_LN_IN": ("18n", "L_0402", "LQG15HS18NJ02D"),     # PMA3-83LN+ L1: RF-IN to ground
+    "L_LN_OUT": ("39n", "L_0402", "0402CS-39NXGLW"),    # PMA3-83LN+ L2: the bias choke
+    "L_MP_OUT": ("33n", "L_0603", "0603CS-33NXJEU"),    # PMA3-83MP+ L1: the bias choke
+    "C_BLOCK": ("100p", "C_0402", "GRM1555C1H101JA01D"),
+    "C_MP_SH": ("0p3", "C_0402", "GQM1555C2DR30WB01D"),  # PMA3-83MP+ C3, C4: 0.3 pF at RF-IN and RF-OUT
+}
+
+
+def vz(key):
+    v, fp, mpn = VENDOR[key]
+    return D.part_z(key, v, fp, mpn=mpn)[0]
+
+
+def ours(ref):
+    row = X.board()["bom"][ref]
+    return D.part_z(ref, row[0], X.board()["fp"][ref][4], mpn=row[4])[0]
+
+
+def plane_node(c):
+    return lambda net, x, y, ref: P.plane_node(c, net, x, y, ref)
+
+
+# name: (nets, [ports], reference ladder from the first port to the second: [("series"|"shunt", zf-maker)], loads)
+# a port "SMA:Jxxx.1" is the jack's launch; a load is (pad, Z(f)) for a pin that is no 50 ohm port
+AD8317_IN = lambda f: 1.0 / (1.0 / 1000.0 + 1j * 2 * math.pi * f * 0.5e-12)     # assumed: 1 kohm || 0.5 pF
+SECTIONS = {
+    "RX1 antenna jack to LNA": (
+        ["RX_ANT", "RX_IN", "ST_LINE", "ST_SW"], ["SMA:J1350.1", "U810.2", "U780.4"],
+        lambda: [("series", ours("C1350")), ("shunt", vz("L_LN_IN"))], []),
+    "RX2 LNA to attenuator": (
+        ["RX_L_OUT", "RX_A1"], ["U810.8", "U820.5"],
+        lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))], []),
+    "RX3 attenuator to gain stage": (
+        ["RX_A2", "RX_G_IN"], ["U820.14", "U830.2"],
+        lambda: [("series", vz("C_BLOCK")), ("shunt", vz("L_LN_IN"))], []),
+    "RX4 gain stage to balun (and detector tap)": (
+        ["RX_G_OUT", "RX_DEM", "RXDET_TAP", "RXDET_IN", "U840_HI"], ["U830.8", "T850.1"],
+        lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))], [("U840.1", AD8317_IN)]),
+    "TX1 modulator to attenuator": (
+        ["TX_MOD", "TX_A1"], ["U740.16", "U750.5"],
+        lambda: [("series", vz("C_BLOCK"))], []),
+    "TX2 attenuator to driver": (
+        ["TX_A2", "TX_D_IN"], ["U750.14", "U760.2"],
+        lambda: [("series", vz("C_BLOCK")), ("shunt", vz("L_LN_IN"))], []),
+    "TX3 driver to power amplifier": (
+        ["TX_D_OUT", "TX_P_IN"], ["U760.8", "U770.2"],
+        lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK")), ("series", vz("C_BLOCK")),
+                 ("shunt", vz("C_MP_SH"))], []),
+    "TX4 power amplifier to antenna jack (and tap)": (
+        ["TX_P_OUT", "TX_OUT", "TX_ANT", "TX_TAP", "TX_TAP_B"], ["U770.8", "SMA:J1300.1", "U780.2"],
+        lambda: [("shunt", vz("L_MP_OUT")), ("shunt", vz("C_MP_SH")), ("series", vz("C_BLOCK"))], []),
+    "TXDET switch to detector": (
+        ["TXDET_SW", "TXDET_IN", "U790_HI"], ["U780.6"],
+        None, [("U790.1", AD8317_IN)]),
+    # (the synthesizer's + output to the mixer's - LO pin: gen/blocks2.synth)
+    "LO RX: synthesizer + to demodulator LO-": (
+        ["RFA_P_RX", "LO_RX_N"], ["U500.12", "U850.10"], lambda: [("series", ours("C515"))], []),
+    "LO RX: synthesizer - to demodulator LO+": (
+        ["RFA_N_RX", "LO_RX_P"], ["U500.13", "U850.9"], lambda: [("series", ours("C516"))], []),
+    "LO TX: synthesizer + to modulator LO-": (
+        ["RFA_P_TX", "LO_TX_N"], ["U520.12", "U740.4"], lambda: [("series", ours("C535"))], []),
+    "LO TX: synthesizer - to modulator LO+": (
+        ["RFA_N_TX", "LO_TX_P"], ["U520.13", "U740.3"], lambda: [("series", ours("C536"))], []),
+}
+
+
+def as_laid(name):
+    nets, ports, _, loads = SECTIONS[name]
+    c = C.Circuit(name)
+    info = X.extract(c, nets, supply_node=plane_node(c))
+    pad = info["pad"]
+    for e in ports:
+        if e.startswith("SMA:"):
+            P.add_launch(c, e, pad[e[4:]])
+        else:
+            c.port(e, pad[e])
+    for pin, zf in loads:
+        c.z2(pad[pin], "0", zf)
+    return c, info
+
+
+def reference(name):
+    nets, ports, ladder, _ = SECTIONS[name]
+    c = C.Circuit(name + " (reference)")
+    node = "A"
+    c.port(ports[0], node)
+    k = 0
+    for kind, zf in ladder():
+        if kind == "series":
+            k += 1
+            c.z2(node, "N%d" % k, zf)
+            node = "N%d" % k
+        else:
+            c.z2(node, "0", zf)
+    c.port(ports[1], node)
+    return c
+
+
+def sweep(c, src, dst):
+    s21, s11 = [], []
+    for f in F_ALL:
+        V = c.drive_port(f, src)
+        s21.append(V[c.ports[dst][0]])
+        s11.append(V[c.ports[src][0]] - 1.0)
+    return np.array(s21), np.array(s11)
+
+
+def db(x):
+    return 20 * np.log10(np.abs(x) + 1e-15)
+
+
+def dips(d):
+    """the largest local dip or peak in a curve of dB (a resonance's mark), against a straight line through its
+    neighbours 0.5 GHz each side"""
+    worst = 0.0
+    n = int(round(0.5e9 / (F_ALL[1] - F_ALL[0])))
+    for i in range(n, len(d) - n):
+        base = (d[i - n] + d[i + n]) / 2
+        worst = max(worst, abs(d[i] - base))
+    return worst
+
+
+def run():
+    out = {}
+    fails = []
+    for name, (nets, ports, ladder, loads) in SECTIONS.items():
+        try:
+            c, info = as_laid(name)
+        except KeyError as e:
+            print("%s: not on this board yet (%s)" % (name, e))
+            continue
+        if len(ports) < 2 or ladder is None:
+            # a tap or a detector feed: the level only
+            src = ports[0]
+            row = []
+            for f in F_SHOW:
+                V = c.drive_port(f, src)
+                pin = loads[0][0]
+                row.append(db(V[info["pad"][pin]]))
+            print("%-46s level at %s: %s dB" % (name, loads[0][0], " ".join("%6.1f" % v for v in row)))
+            out[name] = dict(level=[float(v) for v in row])
+            continue
+        a, b = ports[0], ports[1]
+        s21, s11 = sweep(c, a, b)
+        r = reference(name)
+        r21, r11 = sweep(r, a, b)
+        _, s22 = sweep(c, b, a)
+        _, r22 = sweep(r, b, a)
+        d = db(s21) - db(r21)
+        band = (F_ALL >= BAND[0]) & (F_ALL <= BAND[1])
+        worst_delta = float(np.max(np.abs(d)))
+        new_dip = dips(db(s21)) - dips(db(r21))
+        rl_in, rl_out = -db(s11), -db(s22)
+        verdict = []
+        if worst_delta > 1.0:
+            verdict.append("S21 %.1f dB from the reference" % (d[np.argmax(np.abs(d))]))
+        if new_dip > 3.0:
+            verdict.append("a %.1f dB dip or peak the reference lacks" % new_dip)
+        if rl_in[band].min() < 10 or rl_out[band].min() < 10:
+            verdict.append("return loss %.1f / %.1f dB in 5.0-6.5 GHz" % (rl_in[band].min(), rl_out[band].min()))
+        worse = ((rl_in < np.minimum(-db(r11) - 3, 15)) | (rl_out < np.minimum(-db(r22) - 3, 15))) & band
+        if worse.any():
+            verdict.append("return loss under 15 dB and more than 3 dB worse than the reference's")
+        print("%-46s %s -> %s  %s" % (name, a, b, "PASS" if not verdict else "FAIL: " + "; ".join(verdict)))
+        for f in F_SHOW:
+            i = int(np.argmin(np.abs(F_ALL - f)))
+            print("    %.1f GHz  S21 %6.2f dB (ref %6.2f, delta %+5.2f)  RL in %5.1f out %5.1f (ref %5.1f / %5.1f)" % (
+                f / 1e9, db(s21)[i], db(r21)[i], d[i], rl_in[i], rl_out[i], -db(r11)[i], -db(r22)[i]))
+        out[name] = dict(f=F_ALL.tolist(), s21=db(s21).tolist(), ref_s21=db(r21).tolist(), rl_in=rl_in.tolist(),
+                         rl_out=rl_out.tolist(), ref_rl_in=(-db(r11)).tolist(), ref_rl_out=(-db(r22)).tolist(),
+                         verdict=verdict, parts=info["parts"])
+        if verdict:
+            fails.append(name)
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    out["_board"] = os.environ.get("ASLAID_PCB", "hardware/CostasLink-FMC.kicad_pcb")
+    out["_launch"] = dict(C=P.LAUNCH_C, L=P.LAUNCH_L, note="rev A's launch fit until sim/launch's solves give this board's")
+    json.dump(out, open(os.path.join(HERE, "out", "chains.json"), "w"), indent=0)
+    print("chains: %d sections, %d fail%s" % (len([k for k in out if not k.startswith("_")]), len(fails),
+                                             (": " + ", ".join(fails)) if fails else ""))
+    return fails
+
+
+if __name__ == "__main__":
+    run()

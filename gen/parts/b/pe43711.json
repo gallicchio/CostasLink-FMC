@@ -1,0 +1,257 @@
+{
+ "key": "pe43711",
+ "mpn": "PE43711B-Z",
+ "package": {
+  "name": "24-lead 4 × 4 × 0.85 mm QFN",
+  "pins": 24,
+  "exposed_pad": "Exposed pad. Ground for proper operation.",
+  "cite": "L884: PE43711B-Z PE43711 digital step attenuator Green 24-lead 4 × 4 × 0.85 mm QFN"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "C0.25 (D0)",
+   "kind": "in",
+   "cite": "L776: 1 C0.25 (D0)(1) Attenuation control bit, 0.25"
+  },
+  {
+   "num": "2",
+   "name": "VDD",
+   "kind": "pwr",
+   "cite": "L779: 2 VDD Supply voltage"
+  },
+  {
+   "num": "3",
+   "name": "P/S",
+   "kind": "in",
+   "cite": "L781: 3 Serial/parallel mode select"
+  },
+  {
+   "num": "4",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "5",
+   "name": "RF1",
+   "kind": "ana",
+   "cite": "L785: 5 RF1(2) RF1 port (RF input)"
+  },
+  {
+   "num": "6",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "7",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "9",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "10",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "11",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "12",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "13",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "14",
+   "name": "RF2",
+   "kind": "ana",
+   "cite": "L787: 14 RF2(2) RF2 port (RF output)"
+  },
+  {
+   "num": "15",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L783: 4, 6–13, 15 GND Ground"
+  },
+  {
+   "num": "16",
+   "name": "LE",
+   "kind": "in",
+   "cite": "L789: 16 LE Serial interface Latch"
+  },
+  {
+   "num": "17",
+   "name": "CLK",
+   "kind": "in",
+   "cite": "L792: 17 CLK Serial interface Clock input"
+  },
+  {
+   "num": "18",
+   "name": "SI",
+   "kind": "in",
+   "cite": "L794: 18 SI Serial interface Data input"
+  },
+  {
+   "num": "19",
+   "name": "C16 (D6)",
+   "kind": "in",
+   "cite": "L796: 19 C16 (D6)(1) Parallel control bit, 16 dB"
+  },
+  {
+   "num": "20",
+   "name": "C8 (D5)",
+   "kind": "in",
+   "cite": "L798: 20 C8 (D5)(1) Parallel control bit, 8 dB"
+  },
+  {
+   "num": "21",
+   "name": "C4 (D4)",
+   "kind": "in",
+   "cite": "L800: 21 C4 (D4)(1) Parallel control bit, 4 dB"
+  },
+  {
+   "num": "22",
+   "name": "C2 (D3)",
+   "kind": "in",
+   "cite": "L802: 22 C2 (D3)(1) Parallel control bit, 2 dB"
+  },
+  {
+   "num": "23",
+   "name": "C1 (D2)",
+   "kind": "in",
+   "cite": "L804: 23 C1 (D2)(1) Parallel control bit, 1 dB"
+  },
+  {
+   "num": "24",
+   "name": "C0.5 (D1)",
+   "kind": "in",
+   "cite": "L806: 24 C0.5 (D1)(1) Parallel control bit, 0.5 dB"
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L808: Pad GND Exposed pad. Ground for"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.3,
+   "vmax": 5.5,
+   "absmax": 5.5,
+   "cite": [
+    "L104: Supply voltage, VDD 2.3 – 5.5 V",
+    "L68: Power supply voltage, VDD -0.3 5.5 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "C0.25 (D0)",
+    "C0.5 (D1)",
+    "C1 (D2)",
+    "C2 (D3)",
+    "C4 (D4)",
+    "C8 (D5)",
+    "C16 (D6)",
+    "P/S",
+    "LE",
+    "CLK",
+    "SI"
+   ],
+   "what": "absolute maximum digital input voltage (not tied to VDD: 3.6 V even with VDD at 5.5 V)",
+   "value": "-0.3 to 3.6 V",
+   "cite": "L70: Digital input voltage -0.3 3.6 V"
+  },
+  {
+   "pins": [
+    "RF1",
+    "RF2"
+   ],
+   "what": "absolute maximum peak RF input power, 50Ω, 48 MHz–6 GHz",
+   "value": "+31 dBm",
+   "cite": "L74: - 48 MHz–6 GHz +31"
+  },
+  {
+   "pins": [
+    "RF1",
+    "RF2"
+   ],
+   "what": "absolute maximum peak RF input power, 50Ω, 9 kHz–48 MHz",
+   "value": "See Figure 5",
+   "cite": "L73: - 9 kHz–48 MHz – See Figure 5 dBm"
+  },
+  {
+   "pins": [
+    "RF1",
+    "RF2"
+   ],
+   "what": "RF pins 5 and 14 must be at 0 VDC (no DC blocking capacitors needed if that is met)",
+   "value": "0 VDC",
+   "cite": "L813: 2. RF pins 5 and 14 must be at 0 VDC."
+  },
+  {
+   "pins": [
+    "C0.25 (D0)",
+    "C0.5 (D1)",
+    "C1 (D2)",
+    "C2 (D3)",
+    "C4 (D4)",
+    "C8 (D5)",
+    "C16 (D6)",
+    "P/S",
+    "LE",
+    "CLK",
+    "SI"
+   ],
+   "what": "recommended digital input high",
+   "value": "1.17 to 3.6 V",
+   "cite": "L108: Digital input high 1.17 – 3.6 V"
+  },
+  {
+   "pins": [
+    "RF1",
+    "RF2"
+   ],
+   "what": "recommended RF input power, CW, 48 MHz–6 GHz",
+   "value": "+23 dBm",
+   "cite": "L116: - 48 MHz–6 GHz +23"
+  },
+  {
+   "pins": [
+    "RF1",
+    "RF2"
+   ],
+   "what": "recommended RF input power, pulsed (5% duty cycle of 4620-µs period), 48 MHz–6 GHz",
+   "value": "+28 dBm",
+   "cite": "L120: - 48 MHz–6 GHz +28"
+  }
+ ],
+ "notes": "One package (24-lead 4 × 4 × 0.85 mm QFN). Table 9 (L774-L809) used. The name of pin 3 is missing from the text file (L781 has only the number and description): PDF page 24 shows it as P/S with an overbar on the P (serial/parallel mode select), in both Table 9 and Figure 35. The control-bit pins are written 'C0.25 (D0)' etc. in Table 9 (with a footnote mark) and C0.25, C0.5, C1, C2, C4, C8, C16 in the drawing; ground them if not in use. Pins 4, 6-13 and 15 are GND, as is the exposed pad. The recommended VDD maximum equals the absolute maximum (5.5 V). The digital input limit is an absolute 3.6 V, not VDD-relative."
+}

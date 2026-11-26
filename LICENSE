@@ -1,0 +1,60 @@
+CostasLink-FMC is open hardware and open source.
+
+  Hardware   CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)
+             The schematic, the PCB, the generators' design data (the circuit
+             model, the parts' transcriptions, the floorplan), the
+             manufacturing files, the drawings and renders, and the
+             documentation of how to make and bring up the board
+             (hardware/, gen/, mfg/, docs/, PLAN.md, the design documents).
+             Full text: LICENSE-HARDWARE.txt
+
+  Software   MIT License (below)
+             The gateware, the build, simulation, check and figure scripts
+             (gateware/, sim/, tools/, tests/, build.py, docs/readme_figures.py).
+
+Both licences are permissive: you may make, sell, modify and share the board
+and its derivatives, keeping the copyright and licence notices.
+
+CostasLink-FMC is one low-latency 5-6 GHz radio link on an FMC card, with
+photon-detector inputs and Pockels-cell trigger outputs, for quantum position
+verification. Designed by Jason Gallicchio with Claude (Anthropic's Claude
+Code), November 2026.
+
+Third-party material:
+  * Symbols, footprints and 3D models copied from the KiCad libraries are
+    CC-BY-SA 4.0 with the KiCad libraries' exception: using them in a design
+    does not put the design under CC-BY-SA.
+  * Datasheets, and the makers' S-parameter and SPICE files under datasheets/
+    (Murata, Coilcraft, Mini-Circuits, Analog Devices and others), are not
+    part of this work and are not to be published with it.
+  * 3D models converted from EasyEDA's are not part of this work.  The
+    footprints follow the makers' drawings.
+  * sim/aslaid/adl5611_sparams.json tabulates the S-parameters Analog Devices
+    publishes for the ADL5611.
+  * FMC is a VITA standard (VITA 57.1).  ZCU102, ZC706, Zynq and Vivado are
+    trademarks of AMD; ZedBoard is a trademark of Avnet.  This module is not
+    a product of any of them.
+
+------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Jason Gallicchio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

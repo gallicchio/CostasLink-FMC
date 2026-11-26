@@ -1,0 +1,183 @@
+{
+ "key": "sn74axc1t45",
+ "mpn": "SN74AXC1T45DBVR",
+ "package": {
+  "name": "DBV Package 6-Pin SOT-23 (DBV (SOT-23, 6), 2.9mm × 2.8mm)",
+  "pins": 6,
+  "exposed_pad": null,
+  "cite": "L1438: SN74AXC1T45DBVR Active Production SOT-23 (DBV) | 6 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VCCA",
+   "kind": "pwr",
+   "cite": "L148: VCCA 1 — A-port supply voltage. 0.65 V ≤ VCCA ≤ 3.6V."
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L147: GND 2 — Ground."
+  },
+  {
+   "num": "3",
+   "name": "A",
+   "kind": "io",
+   "cite": "L139: A 3 I/O"
+  },
+  {
+   "num": "4",
+   "name": "B",
+   "kind": "io",
+   "cite": "L142: B 4 I/O"
+  },
+  {
+   "num": "5",
+   "name": "DIR",
+   "kind": "in",
+   "cite": "L145: DIR 5 I"
+  },
+  {
+   "num": "6",
+   "name": "VCCB",
+   "kind": "pwr",
+   "cite": "L149: VCCB 6 — B-port supply voltage. 0.65 V ≤ VCCB ≤ 3.6V."
+  }
+ ],
+ "supplies": {
+  "VCCA": {
+   "vmin": 0.65,
+   "vmax": 3.6,
+   "absmax": 4.2,
+   "cite": [
+    "L211: VCCA Supply voltage A 0.65 3.6 V",
+    "L164: VCCA Supply voltage A –0.5 4.2 V"
+   ]
+  },
+  "VCCB": {
+   "vmin": 0.65,
+   "vmax": 3.6,
+   "absmax": 4.2,
+   "cite": [
+    "L212: VCCB Supply voltage B 0.65 3.6 V",
+    "L165: VCCB Supply voltage B –0.5 4.2 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "A"
+   ],
+   "what": "absolute maximum input voltage VI, I/O Ports (A Port)",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L166: I/O Ports (A Port) –0.5 4.2"
+  },
+  {
+   "pins": [
+    "B"
+   ],
+   "what": "absolute maximum input voltage VI, I/O Ports (B Port)",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L167: VI Input Voltage(2) I/O Ports (B Port) –0.5 4.2 V"
+  },
+  {
+   "pins": [
+    "DIR"
+   ],
+   "what": "absolute maximum input voltage VI, Control Inputs",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L168: Control Inputs –0.5 4.2"
+  },
+  {
+   "pins": [
+    "A"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state, A Port",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L169: A Port –0.5 4.2"
+  },
+  {
+   "pins": [
+    "B"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state, B Port",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L171: B Port –0.5 4.2"
+  },
+  {
+   "pins": [
+    "A"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high or low state, A Port (may be exceeded up to 4.2V maximum if the output current rating is observed)",
+   "value": "–0.5 to VCCA + 0.2 V",
+   "cite": "L172: A Port –0.5 VCCA + 0.2"
+  },
+  {
+   "pins": [
+    "B"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high or low state, B Port (may be exceeded up to 4.2V maximum if the output current rating is observed)",
+   "value": "–0.5 to VCCB + 0.2 V",
+   "cite": "L174: B Port –0.5 VCCB + 0.2"
+  },
+  {
+   "pins": [
+    "A",
+    "B",
+    "DIR"
+   ],
+   "what": "absolute maximum input clamp current IIK, VI < 0",
+   "value": "–50 mA",
+   "cite": "L175: IIK Input clamp current VI < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "what": "absolute maximum output clamp current IOK, VO < 0",
+   "value": "–50 mA",
+   "cite": "L176: IOK Output clamp current VO < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "what": "absolute maximum continuous output current IO",
+   "value": "–50 to 50 mA",
+   "cite": "L177: IO Continuous output current –50 50 mA"
+  },
+  {
+   "pins": [
+    "A",
+    "B",
+    "DIR"
+   ],
+   "what": "recommended input voltage VI",
+   "value": "0 to 3.6 V",
+   "cite": "L239: VI Input voltage (3) 0 3.6 V"
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "what": "recommended output voltage VO, active state",
+   "value": "0 to VCCO",
+   "cite": "L240: Active State 0 VCCO"
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "what": "recommended output voltage VO, tri-state",
+   "value": "0 to 3.6 V",
+   "cite": "L242: Tri-State 0 3.6"
+  }
+ ],
+ "notes": "The sheet covers DBV, DCK, DRL, DEA and DTQ packages; Table 4-1 has one NO. column and all five drawings (L98-L128) show the same numbering (1 VCCA, 2 GND, 3 A, 4 B, 5 DIR, 6 VCCB). Used the DBV drawing (Figure 4-1) and Table 4-1. No exposed pad on the DBV. DIR is referenced to VCCA. Footnote (2) at L186: input voltage and output negative-voltage ratings may be exceeded if the current ratings are observed; footnote (3) at L187: the output positive-voltage rating may be exceeded up to 4.2V."
+}

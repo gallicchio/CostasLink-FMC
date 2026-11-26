@@ -1,0 +1,154 @@
+{
+ "key": "tlv3801",
+ "mpn": "TLV3801DSGR",
+ "package": {
+  "name": "WSON Package 8-Pin DSG (WSON (8), 2.00 mm × 2.00 mm)",
+  "pins": 8,
+  "exposed_pad": "Drawn as 'Thermal Pad' in Figure 5-1; Table 5-1 (TLV3801) has no row for it. The only instruction is in Table 5-2 (TLV3802, 12-pin DSS): 'Connect directly to VEE'.",
+  "cite": "L1313: TLV3801DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT–",
+   "kind": "lvds_out",
+   "cite": "L170: OUT– 1 B3 O Inverting output"
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L175: GND 2 B2 I Ground"
+  },
+  {
+   "num": "3",
+   "name": "VEE",
+   "kind": "pwr",
+   "cite": "L172: VEE 3 - I"
+  },
+  {
+   "num": "4",
+   "name": "IN–",
+   "kind": "ana",
+   "cite": "L167: IN– 4 B1 I Inverting input"
+  },
+  {
+   "num": "5",
+   "name": "IN+",
+   "kind": "ana",
+   "cite": "L166: IN+ 5 A1 I Non-inverting input"
+  },
+  {
+   "num": "6",
+   "name": "VCC",
+   "kind": "pwr",
+   "cite": "L174: VCC 6, 7 A2 I Positive power supply"
+  },
+  {
+   "num": "7",
+   "name": "VCC",
+   "kind": "pwr",
+   "cite": "L174: VCC 6, 7 A2 I Positive power supply"
+  },
+  {
+   "num": "8",
+   "name": "OUT+",
+   "kind": "lvds_out",
+   "cite": "L168: OUT+ 8 A3 O Non-inverting output"
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "pwr",
+   "cite": "L217: Thermal Pad – – Connect directly to VEE"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.7,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L279: Single supply operation: VCC – VEE with VEE = GND 2.7 5.25 V",
+    "L281: Split supply operation: VCC – GND with VEE < GND (WSON) 2.4 5.25 V",
+    "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V"
+   ]
+  },
+  "VEE": {
+   "vmin": null,
+   "vmax": 0,
+   "absmax": null,
+   "cite": [
+    "L280: Split supply operation: VCC – VEE with VEE < GND (WSON) 2.7 5.25 V",
+    "L246: (2) VEE less than or equal to GND"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "absolute maximum voltage on input pins, from VEE (WSON); inputs are diode-clamped to VEE and VCC",
+   "value": "VEE – 0.3 to VCC + 0.3 V",
+   "cite": "L234: Input pins (IN+, IN–) from VEE (WSON) (3) VEE – 0.3 VCC + 0.3 V"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "absolute maximum current into input pins",
+   "value": "–10 to 10 mA",
+   "cite": "L236: Current into input pins (IN+, IN–) –10 10 mA"
+  },
+  {
+   "pins": [
+    "OUT+",
+    "OUT–"
+   ],
+   "what": "absolute maximum output voltage",
+   "value": "GND to VCC",
+   "cite": "L237: Output (OUT+, OUT–) GND VCC V"
+  },
+  {
+   "pins": [
+    "OUT+",
+    "OUT–"
+   ],
+   "what": "absolute maximum current into output pins",
+   "value": "10 mA",
+   "cite": "L238: Current into output pins (OUT+, OUT–) 10 mA"
+  },
+  {
+   "pins": [
+    "VCC",
+    "VEE",
+    "GND"
+   ],
+   "what": "absolute maximum supply voltage (VCC – VEE) and (VCC – GND), with VEE less than or equal to GND",
+   "value": "–0.3 to 5.5 V",
+   "cite": "L233: Supply voltage: (VCC – VEE) and (VCC – GND) (2) –0.3 5.5 V"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "recommended input voltage range (WSON)",
+   "value": "VEE + 1.5 to VCC + 0.1 V",
+   "cite": "L282: Input voltage range (WSON) VEE + 1.5 VCC + 0.1 V"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "recommended differential input voltage range",
+   "value": "–1.5 to +1.5 V",
+   "cite": "L284: Differential Input voltage range –1.5 +1.5 V"
+  }
+ ],
+ "notes": "The sheet covers the TLV3801 (DSG, 8-pin WSON), TLV3811(C) (YBG, 6-pin DSBGA) and TLV3802 (DSS, 12-pin WSON). Used the TLV3801 column of Table 5-1 (L162-L175), checked against Figure 5-1 on PDF page 3 (1 OUT-, 2 GND, 3 VEE, 4 IN-, 5 IN+, 6 VCC, 7 VCC, 8 OUT+). AMBIGUOUS: Table 5-1 has no thermal-pad row for the TLV3801; 'Connect directly to VEE' appears only in Table 5-2 for the TLV3802. EP kind is pwr because VEE is the negative supply (GND only in single-supply use). VCC limits are differences, not voltages to ground: VCC – VEE 2.7 to 5.25 V (input stage), VCC – GND 2.4 to 5.25 V in split-supply use (output stage), absolute maximum 5.5 V for both. VEE has no range of its own: it must be less than or equal to GND (vmax 0), and VCC – VEE at most 5.25 V. Outputs are LVDS. The table writes IN– and OUT– with an en dash."
+}

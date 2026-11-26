@@ -1,0 +1,1259 @@
+{
+ "key": "dac60508",
+ "value": "DAC60508Z",
+ "mpn": "DAC60508ZRTER",
+ "maker": "Texas Instruments",
+ "lcsc": "C2679476",
+ "datasheet": {
+  "file": "datasheets/ti/dac60508.pdf",
+  "text": "datasheets/txt/dac60508.txt",
+  "doc": "SLASEL1D",
+  "date": "2018-08",
+  "url": "https://www.ti.com/lit/ds/symlink/dac60508.pdf"
+ },
+ "package": {
+  "name": "RTE, WQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 0.8 mm square, 0.8 mm max height",
+  "pins": 16,
+  "exposed_pad": "any internal PCB ground plane, through multiple vias ('should be connected'); it must be soldered | L348: should be connected to any internal PCB ground plane using multiple vias for good thermal performance. | L3229: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+  "kicad_footprint": "Package_DFN_QFN:Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm",
+  "cite": [
+   "L2820: DAC60508ZRTER Active Production WQFN (RTE) | 16",
+   "L259: RTE Package",
+   "L260: 16-Pin WQFN",
+   "L50: WQFN (16) 3.00 mm × 3.00 mm",
+   "L3162: RTE0016D",
+   "L3163: WQFN - 0.8 mm max height",
+   "L3208: 12X 0.5",
+   "L3205: 0.8 0.1",
+   "L3144: 3 x 3, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "REF",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L301: REF 1 C1 I/O",
+    "L300: When using internal reference, this is the reference output voltage pin (default). When",
+    "L302: using an external reference, this is the reference input pin to the device.",
+    "L277: REF 1 12 CS"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "OUT0",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L303: OUT0 2 C2 O Analog output voltage from DAC 0.",
+    "L279: OUT0 2 11 OUT7"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "OUT1",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L304: OUT1 3 B1 O Analog output voltage from DAC 1.",
+    "L281: OUT1 3 Pad 10 OUT6"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "OUT2",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L305: OUT2 4 B2 O Analog output voltage from DAC 2.",
+    "L283: OUT2 4 9 OUT5"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "OUT3",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L306: OUT3 5 A1 O Analog output voltage from DAC 3.",
+    "L285: 5 6 7 8",
+    "L291: OUT3 GND VDD OUT4 Not to scale"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L307: GND 6 A2 GND Ground reference point for all circuitry on the device.",
+    "L285: 5 6 7 8",
+    "L291: OUT3 GND VDD OUT4 Not to scale"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L308: VDD 7 A3 PWR Analog supply voltage (2.7 V to 5.5 V).",
+    "L285: 5 6 7 8",
+    "L291: OUT3 GND VDD OUT4 Not to scale"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "OUT4",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L309: OUT4 8 A4 O Analog output voltage from DAC 4.",
+    "L285: 5 6 7 8",
+    "L291: OUT3 GND VDD OUT4 Not to scale"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "OUT5",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L310: OUT5 9 B4 O Analog output voltage from DAC 5.",
+    "L283: OUT2 4 9 OUT5"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "OUT6",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L311: OUT6 10 B3 O Analog output voltage from DAC 6.",
+    "L281: OUT1 3 Pad 10 OUT6"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "OUT7",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L312: OUT7 11 C3 O Analog output voltage from DAC 7.",
+    "L279: OUT0 2 11 OUT7"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "CS",
+   "kind": "in",
+   "domain": "VIO",
+   "cite": [
+    "L314: CS 12 C4 I",
+    "L313: Active low serial data enable. This input is the frame synchronization signal for the serial",
+    "L277: REF 1 12 CS"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "SCLK",
+   "kind": "in",
+   "domain": "VIO",
+   "cite": [
+    "L316: SCLK 13 D4 I Serial interface clock.",
+    "L275: 16 15 14 13",
+    "L270: VIO SDI SCLK",
+    "L265: SDO/ALARM"
+   ]
+  },
+  {
+   "num": "14",
+   "name": "SDI",
+   "kind": "in",
+   "domain": "VIO",
+   "cite": [
+    "L318: SDI 14 D3 I",
+    "L275: 16 15 14 13",
+    "L270: VIO SDI SCLK",
+    "L265: SDO/ALARM"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "SDO/ALARM",
+   "kind": "out",
+   "domain": "VIO",
+   "cite": [
+    "L322: SDO/ALARM O",
+    "L324: 15 D2",
+    "L320: DACx0508. Serial interface data output (default). The SDO pin is in high impedance",
+    "L2225: When 0: SDO/ALARM pin is a serial interface, push-pull, SDO",
+    "L275: 16 15 14 13",
+    "L270: VIO SDI SCLK",
+    "L265: SDO/ALARM"
+   ]
+  },
+  {
+   "num": "16",
+   "name": "VIO",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L345: VIO 16 D1 PWR",
+    "L344: IO supply voltage (1.7 V to 5.5 V). This pin sets the I/O operating voltage for the serial",
+    "L275: 16 15 14 13",
+    "L270: VIO SDI SCLK",
+    "L265: SDO/ALARM"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L348: should be connected to any internal PCB ground plane using multiple vias for good thermal performance.",
+    "L347: The thermal pad is located on the bottom-side of the WQFN package. The thermal pad",
+    "L3229: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance."
+   ]
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L388: VDD Analog supply voltage 2.7 5.5",
+    "L356: VDD to GND –0.3 6"
+   ]
+  },
+  "VIO": {
+   "vmin": 1.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L390: VIO IO supply voltage 1.7 5.5",
+    "L358: VIO to GND –0.3 6"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "SDI"
+   ],
+   "domain": "VIO",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated: no I-off, partial-power-down or supply-off statement for any pin. The nearest statements are that the device does not require specific supply sequencing (L2600), that the absolute maximum on the digital pins is VIO + 0.3 V (L361), that the recommended digital input voltage is 0 to VIO (L392), and that the absolute maximum input current to any pin except supply pins is 10 mA either way (L362)",
+   "clamp_ma": 10,
+   "cite": [
+    "L590: VIH High-level input voltage 0.7 × VIO V",
+    "L591: VIL Low-level input voltage 0.3 × VIO V",
+    "L361: Digital pins to GND –0.3 VIO + 0.3",
+    "L392: Digital input voltage 0 VIO V",
+    "L362: Input current Input current to any pin except supply pins –10 10 mA",
+    "L592: Input current ±2 µA"
+   ]
+  },
+  {
+   "pins": [
+    "SDO/ALARM"
+   ],
+   "domain": "VIO",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.4
+   },
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated: no I-off, partial-power-down or supply-off statement for any pin. The nearest statements are that the device does not require specific supply sequencing (L2600), that the absolute maximum on the digital pins is VIO + 0.3 V (L361), that the recommended digital input voltage is 0 to VIO (L392), and that the absolute maximum input current to any pin except supply pins is 10 mA either way (L362). As SDO the pin is high impedance whenever CS is high (L1791)",
+   "clamp_ma": 10,
+   "cite": [
+    "L595: VOH High-level output voltage ILOAD = 0.2 mA VIO – 0.4 V",
+    "L596: VOL Low-level output voltage ILOAD = -0.2 mA 0.4 V",
+    "L361: Digital pins to GND –0.3 VIO + 0.3",
+    "L362: Input current Input current to any pin except supply pins –10 10 mA",
+    "L1791: high, the SCLK and SDI signals are blocked and the SDO pin is in a Hi-Z state.",
+    "L2225: When 0: SDO/ALARM pin is a serial interface, push-pull, SDO"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 5,
+   "max_ma": 6,
+   "cond": "Active mode. Internal reference enabled. Gain = 1. DAC code = full scale. Outputs unloaded. SPI static. With the internal reference disabled: 4.5 typ, 5.5 max. Power-down: 0.015 typ, no maximum. Load current of the eight outputs and of the REF pin comes on top",
+   "cite": [
+    "L600: 5 6",
+    "L599: Active mode. Internal reference enabled. Gain = 1.",
+    "L601: DAC code = full scale. Outputs unloaded. SPI static",
+    "L602: mA",
+    "L604: 4.5 5.5",
+    "L603: IDD VDD supply current Active mode. Internal reference disabled. Gain = 1.",
+    "L606: Power-down 15 µA"
+   ]
+  },
+  "VIO": {
+   "typ_ma": 0.002,
+   "max_ma": 0.003,
+   "cond": "digital inputs at VIO or GND (table heading); no figure with SCLK running",
+   "cite": [
+    "L607: IIO VIO supply current 2 3 µA",
+    "L430: to GND, CLOAD = 200 pF to GND, digital inputs at VIO or GND, TA = –40°C to 125°C (unless otherwise noted)."
+   ]
+  }
+ },
+ "defaults": "DAC60508Z after power-on reset: every DAC register at zero code, outputs at zero scale (0 V) and active (not powered down), internal 2.5 V reference on and driving the REF pin, pin 15 a push-pull SDO that is high impedance while CS is high, asynchronous update (SYNC register FF00), buffer gain 1 and reference divider off (DIV = 1; the register table prints the reset value of REFDIV-EN as 0/1). The device may be addressed 250 us after the supplies are up | L1730: value for all DACs in the DACx0508Z devices is zero-code and midscale-code for the DACx0508M ones. Each | L1731: DAC channel remains at the power-up voltage until a valid command is written to it. | L1579: reset event, all DAC registers are set to either zero code (DACx0508Z) or midscale code (DACx0508M). The | L1919: CONFIG register. At power-up all output channels and the device internal referece are active by defaul. A DAC | L1667: The DACx0508 includes a 2.5 V precision bandgap reference enabled by default. Operation from an external | L1590: DIV = 1 or 2 as set by the REF-DIV bit in the GAIN register. Set to 1 by default. | L1591: GAIN = 1 or 2 as set by the BUFF-GAIN bit for that DAC channel in the GAIN register. Set to 1 by default in DACx0508Z and to 2 in DACx0508M. | L2284: 5 BUFF5-GAIN R/W 0/1 has a gain of 1. Default value for the DACx0508Z devices. | L2277: 8 REFDIV-EN R/W 0/1 When set to 1 the reference voltage is internally divided by a | L2231: 9 DSDO R/W 0 Disable SDO bit. When 1, SDO is always tri-stated. When 0, | L2225: When 0: SDO/ALARM pin is a serial interface, push-pull, SDO | L2074: SYNC R/W FF00 0 0 1 0 DACx-BRDCAST-EN DACx-SYNC-EN | L1729: default values and communication with the device is valid only after a 250 µs power-on-reset delay. The default",
+ "sequencing": "none required between VDD and VIO | L2600: The DACx0508 does not require specific supply sequencing.",
+ "traps": [
+  "L1675: divider provides additional flexibility in setting the full-scale output voltage for each DAC output and must be configured so that there is sufficient headroom from VDD to the DAC operating reference voltage (VREF/DIV). See => VDD must stay above the reference the DACs run from by a set margin (Recommended Operating Conditions): with the divider off the reference may be at most VDD/2, so the 2.5 V internal reference needs VDD of 5 V or more; with the divider on it may be up to VDD - 0.2 V (VDD above 3.3 V: up to VDD), so 2.5 V is allowed from 2.7 V up. On a 3.3 V supply the 2.5 V reference can only be used with REF-DIV set (arithmetic from the table rows)",
+  "L1678: Improper configuration of the reference divider issues a reference alarm condition. In this case, the reference buffer is shut down, and all the DAC outputs go to 0 V. The DAC data registers are unaffected by the alarm => a wrong divider setting is not just an accuracy loss: it raises the reference alarm, shuts the reference buffer down and puts every DAC output at 0 V until the divider is set correctly",
+  "L1590: DIV = 1 or 2 as set by the REF-DIV bit in the GAIN register. Set to 1 by default. GAIN = 1 or 2 as set by the BUFF-GAIN bit for that DAC channel in the GAIN register. Set to 1 by default in DACx0508Z and to 2 in DACx0508M. => at reset the DACx0508Z has the divider off (DIV = 1) and buffer gain 1: the combination Table 1 calls 'Not recommended', and one for which the 2.5 V reference needs VDD of 5 V or more. Read with the two traps above, a DAC60508Z on a supply below 5 V may come up in reference alarm, outputs held at 0 V, until the GAIN register is written with REFDIV-EN = 1. That conclusion is this file's reading of three statements together: the sheet does not say it in one place, gives no number for the alarm threshold, and prints the reset value of REFDIV-EN as '0/1' and of the GAIN register as both '0000' and '0x---'",
+  "L1617: ÷1 ×1 Not recommended ÷2 ×2 0 V to VREF ÷1 ×2 0 V to 2 × VREF => Table 1: divider off with gain 1 is 'Not recommended'. The usable ranges are 1/2 x VREF (divider on, gain 1), VREF (divider on, gain 2) and 2 x VREF (divider off, gain 2)",
+  "L1670: A minimum 150 nF capacitor is recommended between the reference output and GND for noise filtering. => the REF pin wants at least 150 nF to GND when the internal reference is used (recommended, for noise filtering); the pin is a 0.1-Ohm output good for 5 mA, and becomes the input when the internal reference is disabled by REF-PWDWN",
+  "L359: DAC outputs to GND –0.3 VDD + 0.3 Pin voltage REF to GND –0.3 VDD + 0.3 V Digital pins to GND –0.3 VIO + 0.3 => REF and the DAC outputs may not go more than 0.3 V above VDD, the digital pins not more than 0.3 V above VIO: an external reference must not be above VDD, and the logic levels follow VIO, not VDD. No I-off or supply-off statement is given",
+  "L2600: 5.5 V. The DACx0508 does not require specific supply sequencing. => VDD and VIO may come up in either order",
+  "L1733: power up, as indicated in Figure 62 and Figure 63. In order to ensure a POR event, VDD or VIO must be below their corresponding low thresholds for at least 100 µs. If VDD and VIO remain above their specified high threshold => a power-on reset is only certain if VDD has been below 1.2 V, or VIO below 0.7 V, for at least 100 us (Figures 62 and 63: no reset above 2.2 V and 1.5 V, undefined in between); a dip that stays above the low threshold may or may not reset the registers",
+  "L1729: default values and communication with the device is valid only after a 250 µs power-on-reset delay. The default => nothing may be written for 250 us after the supplies are up",
+  "L347: The thermal pad is located on the bottom-side of the WQFN package. The thermal pad Thermal Pad – – – should be connected to any internal PCB ground plane using multiple vias for good thermal performance. => the exposed pad goes to the ground plane through several vias (and the package drawing says it must be soldered)",
+  "L1826: requires 24 clock pulses. As a result the total number of clock cycles must be equal to 24 × N, where N is the total number of DACx0508 devices in the daisy chain. When the serial transfer to all devices is complete the CS => there is no address pin: several devices need a CS each, or a daisy chain through SDO in which all share CS and each takes 24 clocks. SDO has to stay enabled for that, and SCLK is then limited to the read and daisy-chain rate (12 to 25 MHz depending on VIO and FSDO), not the 50 MHz of a plain write",
+  "L2222: 12 ALM-EN R/W 0 Configure SDO/ALARM pin. When 1: SDO/ALARM pin is an active-low, open-drain, alarm pin. An external 10 kΩ pullup resistor to VIO is required. FSDO and DSDO bits are ignored. => if pin 15 is configured as ALARM it becomes an active-low open-drain output and needs an external 10 kOhm pull-up to VIO; as SDO (the reset state) it is push-pull and driven only while CS is low",
+  "L1635: simultaneous update of multiple DAC outputs. In both update modes a minimum wait time of 1 µs is required between DAC output updates. => at least 1 us between DAC output updates",
+  "L495: RLOAD = ∞ 0 2 Maximum capacitive load (3) nF RLOAD = 2 kΩ 0 10 => capacitive load is limited to 2 nF with no resistive load and 10 nF with 2 kOhm"
+ ],
+ "figures": {
+  "internal reference voltage VREFOUT": {
+   "value": [
+    2.495,
+    2.5,
+    2.505
+   ],
+   "unit": "V, min typ max",
+   "cond": "TA = 25 C; enabled by default; available at the REF pin",
+   "cite": [
+    "L575: Reference output voltage, VREFOUT TA = 25°C 2.495 2.5 2.505 V",
+    "L1667: The DACx0508 includes a 2.5 V precision bandgap reference enabled by default. Operation from an external",
+    "L1669: externally available at the REF pin."
+   ]
+  },
+  "internal reference initial accuracy": {
+   "value": 5,
+   "unit": "mV max, either sign",
+   "cond": "features list; the table gives 2.495 V to 2.505 V at 25 C",
+   "cite": [
+    "L18: – Initial Accuracy: ±5 mV Maximum",
+    "L575: Reference output voltage, VREFOUT TA = 25°C 2.495 2.5 2.505 V"
+   ]
+  },
+  "internal reference drift, DAC60508": {
+   "value": [
+    5,
+    8
+   ],
+   "unit": "ppm/C, typ and max",
+   "cond": "the row 'DAC70508 and DAC60508' (the DAC80508 row is 2 typ, 5 max)",
+   "cite": [
+    "L578: DAC70508 and DAC60508 5 8",
+    "L577: Reference output drift ppm/°C"
+   ]
+  },
+  "reference output impedance": {
+   "value": 0.1,
+   "unit": "Ohm typ",
+   "cond": "",
+   "cite": "L579: Reference output impedance 0.1 Ω"
+  },
+  "reference output noise, 0.1 Hz to 10 Hz": {
+   "value": 15,
+   "unit": "uVpp typ",
+   "cond": "",
+   "cite": "L580: Reference output noise 0.1 Hz to 10 Hz 15 µVpp"
+  },
+  "reference output noise density": {
+   "value": 130,
+   "unit": "nV/rtHz typ",
+   "cond": "10 kHz, REFLOAD = 10 nF",
+   "cite": "L581: Reference output noise density 10 kHz, REFLOAD = 10 nF 130 nV/√Hz"
+  },
+  "REF pin as output: load current": {
+   "value": 5,
+   "unit": "mA, either sign (printed in the TYP column)",
+   "cond": "source and sink",
+   "cite": [
+    "L582: Reference load current ±5 mA",
+    "L583: Reference load regulation Source and sink 100 µV/mA"
+   ]
+  },
+  "REF pin as output: load regulation": {
+   "value": 100,
+   "unit": "uV/mA typ",
+   "cond": "source and sink",
+   "cite": "L583: Reference load regulation Source and sink 100 µV/mA"
+  },
+  "reference line regulation": {
+   "value": 20,
+   "unit": "uV/V typ",
+   "cond": "",
+   "cite": "L584: Reference line regulation 20 µV/V"
+  },
+  "capacitor on the REF pin, minimum recommended": {
+   "value": 150,
+   "unit": "nF min, to GND",
+   "cond": "recommended between the reference output and GND for noise filtering; no maximum is given (the noise-density row is taken with 10 nF)",
+   "cite": [
+    "L1670: A minimum 150 nF capacitor is recommended between the reference output and GND for noise filtering.",
+    "L581: Reference output noise density 10 kHz, REFLOAD = 10 nF 130 nV/√Hz"
+   ]
+  },
+  "how the internal reference is disabled": {
+   "value": 1,
+   "unit": "value of bit 8 (REF-PWDWN) of the CONFIG register, address 0x3; reset value 0 = internal reference on",
+   "cond": "operation from an external reference is supported by disabling the internal reference in the CONFIG register; REF is then the reference input",
+   "cite": [
+    "L2233: 8 REF-PWDWN R/W 0 When set to 1 disables the device internal reference",
+    "L1668: reference is supported by disabling the internal reference in the CONFIG register. The internal reference is",
+    "L300: When using internal reference, this is the reference output voltage pin (default). When",
+    "L302: using an external reference, this is the reference input pin to the device.",
+    "L2077: CONFIG R/W 0000 0 0 1 1 RESERVED PW DACx-PWDWN"
+   ]
+  },
+  "REF pin as input (external reference): range, VDD = 2.7 V to 3.3 V, divider disabled": {
+   "value": 1.2,
+   "unit": "V min; the maximum is (VDD - 0.2)/2, that is 1.25 V at 2.7 V and 1.55 V at 3.3 V by arithmetic",
+   "cond": "VREFIN, recommended operating conditions",
+   "cite": [
+    "L394: Reference divider disabled 1.2 (VDD – 0.2)/2",
+    "L395: VDD = 2.7 V to 3.3 V",
+    "L397: VREFIN V"
+   ]
+  },
+  "REF pin as input (external reference): range, VDD = 2.7 V to 3.3 V, divider enabled": {
+   "value": 2.4,
+   "unit": "V min; the maximum is VDD - 0.2, that is 2.5 V at 2.7 V and 3.1 V at 3.3 V by arithmetic",
+   "cond": "VREFIN, recommended operating conditions",
+   "cite": [
+    "L396: Reference divider enabled 2.4 VDD – 0.2",
+    "L395: VDD = 2.7 V to 3.3 V",
+    "L397: VREFIN V"
+   ]
+  },
+  "REF pin as input (external reference): range, VDD = 3.3 V to 5.5 V, divider disabled": {
+   "value": 1.2,
+   "unit": "V min; the maximum is VDD/2, that is 1.65 V at 3.3 V and 2.5 V at 5 V by arithmetic",
+   "cond": "VREFIN, recommended operating conditions",
+   "cite": [
+    "L398: Reference divider disabled 1.2 VDD/2",
+    "L399: VDD = 3.3 V to 5.5 V",
+    "L397: VREFIN V"
+   ]
+  },
+  "REF pin as input (external reference): range, VDD = 3.3 V to 5.5 V, divider enabled": {
+   "value": 2.4,
+   "unit": "V min; the maximum is VDD",
+   "cond": "VREFIN, recommended operating conditions",
+   "cite": [
+    "L400: Reference divider enabled 2.4 VDD",
+    "L399: VDD = 3.3 V to 5.5 V",
+    "L397: VREFIN V"
+   ]
+  },
+  "minimum VDD for the 2.5 V reference with the divider disabled (REF-DIV = 0)": {
+   "value": 5.0,
+   "unit": "V (arithmetic from the row 'VDD = 3.3 V to 5.5 V, divider disabled: maximum VDD/2'; not a number printed in the sheet)",
+   "cond": "below 3.3 V the limit is (VDD - 0.2)/2, at most 1.55 V, so 2.5 V is never allowed there with the divider off",
+   "cite": [
+    "L398: Reference divider disabled 1.2 VDD/2",
+    "L399: VDD = 3.3 V to 5.5 V",
+    "L394: Reference divider disabled 1.2 (VDD – 0.2)/2",
+    "L1675: divider provides additional flexibility in setting the full-scale output voltage for each DAC output and must be configured so that there is sufficient headroom from VDD to the DAC operating reference voltage (VREF/DIV). See the Recommended Operating Conditions table for more information."
+   ]
+  },
+  "minimum VDD for the 2.5 V reference with the divider enabled (REF-DIV = 1)": {
+   "value": 2.7,
+   "unit": "V (arithmetic from the row 'VDD = 2.7 V to 3.3 V, divider enabled: maximum VDD - 0.2'; 2.5 V is allowed over the whole supply range)",
+   "cond": "the 2.4 V minimum of this row also means an external reference below 2.4 V is used with the divider disabled",
+   "cite": [
+    "L396: Reference divider enabled 2.4 VDD – 0.2",
+    "L395: VDD = 2.7 V to 3.3 V",
+    "L400: Reference divider enabled 2.4 VDD"
+   ]
+  },
+  "reference alarm (what a wrong divider setting does)": {
+   "value": 0,
+   "unit": "V at all DAC outputs",
+   "cond": "improper configuration of the reference divider: the reference buffer is shut down and all the DAC outputs go to 0 V; the data registers are unaffected; REF-ALM in STATUS reads 1",
+   "cite": [
+    "L1678: Improper configuration of the reference divider issues a reference alarm condition. In this case, the reference",
+    "L1679: buffer is shut down, and all the DAC outputs go to 0 V. The DAC data registers are unaffected by the alarm",
+    "L2353: 0 REF-ALM R 0 Reference alarm bit. Reads 1 when the difference between VREF/DIV and VDD is below the required minimum analog threshold. Reads 0 otherwise."
+   ]
+  },
+  "external reference input current": {
+   "value": 25,
+   "unit": "uA typ",
+   "cond": "VREFIN = 2.5 V",
+   "cite": "L551: Reference input current VREFIN = 2.5 V 25 µA"
+  },
+  "external reference input impedance": {
+   "value": 100,
+   "unit": "kOhm typ",
+   "cond": "",
+   "cite": "L552: Reference input impedance 100 kΩ"
+  },
+  "external reference input capacitance": {
+   "value": 5,
+   "unit": "pF typ",
+   "cond": "",
+   "cite": "L553: Reference input capacitance 5 pF"
+  },
+  "REF pin absolute maximum, above VDD by": {
+   "value": 0.3,
+   "unit": "V above VDD (minimum -0.3 V to GND)",
+   "cond": "",
+   "cite": "L360: Pin voltage REF to GND –0.3 VDD + 0.3 V"
+  },
+  "output range, REF-DIV = 1 and BUFF-GAIN = 0 (gain 1/2)": {
+   "value": 0.5,
+   "unit": "x VREF full scale (0 V to 1/2 x VREF; 1.25 V with the internal reference)",
+   "cond": "Table 1: DIV /2, GAIN x1",
+   "cite": [
+    "L485: Gain = ½ (BUFF-GAIN = 0, REF-DIV = 1) 0 ½ × VREF",
+    "L1616: ÷2 ×1 0 V to ½ × VREF",
+    "L1484: user selectable gain configuration providing full scale output voltages of 1.25 V (gain = ½), 2.5 V (gain = 1) or 5 V"
+   ]
+  },
+  "output range, REF-DIV = 1 and BUFF-GAIN = 1 (gain 1)": {
+   "value": 1,
+   "unit": "x VREF full scale (0 V to VREF; 2.5 V with the internal reference)",
+   "cond": "Table 1: DIV /2, GAIN x2",
+   "cite": [
+    "L484: Voltage range Gain = 1 (BUFF-GAIN = 1, REF-DIV = 1) 0 VREF V",
+    "L1618: ÷2 ×2 0 V to VREF",
+    "L1484: user selectable gain configuration providing full scale output voltages of 1.25 V (gain = ½), 2.5 V (gain = 1) or 5 V"
+   ]
+  },
+  "output range, REF-DIV = 0 and BUFF-GAIN = 1 (gain 2)": {
+   "value": 2,
+   "unit": "x VREF full scale (0 V to 2 x VREF; 5 V with the internal reference)",
+   "cond": "Table 1: DIV /1, GAIN x2",
+   "cite": [
+    "L483: Gain = 2 (BUFF-GAIN = 1, REF-DIV = 0) 0 2 × VREF",
+    "L1619: ÷1 ×2 0 V to 2 × VREF",
+    "L1484: user selectable gain configuration providing full scale output voltages of 1.25 V (gain = ½), 2.5 V (gain = 1) or 5 V"
+   ]
+  },
+  "output range, REF-DIV = 0 and BUFF-GAIN = 0": {
+   "value": null,
+   "unit": "",
+   "cond": "Table 1: DIV /1 with GAIN x1 is 'Not recommended'; the electrical table has no row for it. The text gives DIV = 1 and, for DACx0508Z, GAIN = 1 as the defaults, which is this combination",
+   "cite": [
+    "L1617: ÷1 ×1 Not recommended",
+    "L1615: DIV Setting GAIN Setting DAC OUTPUT RANGE",
+    "L1590: DIV = 1 or 2 as set by the REF-DIV bit in the GAIN register. Set to 1 by default.",
+    "L1591: GAIN = 1 or 2 as set by the BUFF-GAIN bit for that DAC channel in the GAIN register. Set to 1 by default in DACx0508Z and to 2 in DACx0508M."
+   ]
+  },
+  "output voltage headroom to GND or VDD, unloaded": {
+   "value": 0.004,
+   "unit": "V typ",
+   "cond": "",
+   "cite": [
+    "L486: to GND or VDD (unloaded) 0.004",
+    "L488: Output voltage headroom V"
+   ]
+  },
+  "output voltage headroom to GND or VDD, at 5 mA": {
+   "value": 0.15,
+   "unit": "V min",
+   "cond": "-5 mA <= IOUT <= 5 mA",
+   "cite": [
+    "L487: to GND or VDD (-5 mA ≤ IOUT ≤ 5 mA) 0.15",
+    "L488: Output voltage headroom V"
+   ]
+  },
+  "output voltage headroom to GND or VDD, at 10 mA": {
+   "value": 0.3,
+   "unit": "V min",
+   "cond": "-10 mA <= IOUT <= 10 mA",
+   "cite": [
+    "L489: to GND or VDD (-10 mA ≤ IOUT ≤ 10 mA) 0.3",
+    "L488: Output voltage headroom V"
+   ]
+  },
+  "output voltage headroom to GND or VDD, at 20 mA": {
+   "value": 0.5,
+   "unit": "V min",
+   "cond": "-20 mA <= IOUT <= 20 mA",
+   "cite": [
+    "L490: to GND or VDD (-20 mA ≤ IOUT ≤ 20 mA) 0.5",
+    "L488: Output voltage headroom V"
+   ]
+  },
+  "DAC output absolute maximum, above VDD by": {
+   "value": 0.3,
+   "unit": "V above VDD (minimum -0.3 V to GND)",
+   "cond": "",
+   "cite": "L359: DAC outputs to GND –0.3 VDD + 0.3"
+  },
+  "output at power-up, DAC60508Z": {
+   "value": 0,
+   "unit": "V nominal (zero code, register 0x0000; zero-code error 0.5 mV typ, 1.5 mV max)",
+   "cond": "held until a valid command is written; all output channels and the internal reference are active by default",
+   "cite": [
+    "L1730: value for all DACs in the DACx0508Z devices is zero-code and midscale-code for the DACx0508M ones. Each",
+    "L1731: DAC channel remains at the power-up voltage until a valid command is written to it.",
+    "L1579: reset event, all DAC registers are set to either zero code (DACx0508Z) or midscale code (DACx0508M). The",
+    "L1919: CONFIG register. At power-up all output channels and the device internal referece are active by defaul. A DAC",
+    "L453: Zero-code error DAC code = zero scale 0.5 1.5 mV",
+    "L239: DAC60508Z SDO Zero"
+   ]
+  },
+  "outputs during power-up: driven or high impedance": {
+   "value": null,
+   "unit": "",
+   "cond": "the sheet does not say in words; it says only that the power-on reset 'controls the output voltage at power up', that the outputs are maintained at zero scale, and that at power-up all output channels are active. Figure 41 (Power-On, Reset to Zero Scale) is an oscilloscope plot, not read",
+   "cite": [
+    "L1727: The DACx0508 includes a power-on reset function that controls the output voltage at power up. After the VDD",
+    "L1489: The DACx0508 incorporates a power-on-reset circuit that powers up and maintains the DAC outputs at either zero scale or midscale until a valid code is written to the device.",
+    "L1919: CONFIG register. At power-up all output channels and the device internal referece are active by defaul. A DAC",
+    "L1264: Figure 41. Power-On, Reset to Zero Scale"
+   ]
+  },
+  "power-up glitch magnitude": {
+   "value": 25,
+   "unit": "mV typ",
+   "cond": "DAC code = zero scale. VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2. CLOAD = 50 pF",
+   "cite": [
+    "L510: Power-up glitch magnitude 25 mV",
+    "L509: DAC code = zero scale. VDD = 5.5 V, VREFIN = 2.5 V,",
+    "L511: Gain = 2. CLOAD = 50 pF"
+   ]
+  },
+  "power-on-reset delay before the device may be addressed": {
+   "value": [
+    170,
+    250
+   ],
+   "unit": "us, NOM and MAX of tRSTDLYPOR (the text says 250 us)",
+   "cond": "same for both VIO ranges",
+   "cite": [
+    "L1975: tRSTDLYPOR POR reset delay 170 250 170 250 µs",
+    "L1729: default values and communication with the device is valid only after a 250 µs power-on-reset delay. The default"
+   ]
+  },
+  "POR thresholds on VDD (Figure 62)": {
+   "value": [
+    1.2,
+    2.2
+   ],
+   "unit": "V: a reset is ensured below the first, no reset occurs above the second, undefined between",
+   "cond": "",
+   "cite": [
+    "L1758: 1.20",
+    "L1754: 2.20",
+    "L1765: Figure 62. Threshold Levels for VDD POR Circuit"
+   ]
+  },
+  "POR thresholds on VIO (Figure 63)": {
+   "value": [
+    0.7,
+    1.5
+   ],
+   "unit": "V: a reset is ensured below the first, no reset occurs above the second, undefined between",
+   "cond": "",
+   "cite": [
+    "L1760: 0.70",
+    "L1757: 1.50",
+    "L1765: Figure 62. Threshold Levels for VDD POR Circuit Figure 63. Threshold Levels for VIO POR Circuit"
+   ]
+  },
+  "time below the low POR threshold to ensure a reset": {
+   "value": 100,
+   "unit": "us min",
+   "cond": "VDD or VIO",
+   "cite": [
+    "L1733: power up, as indicated in Figure 62 and Figure 63. In order to ensure a POR event, VDD or VIO must be below",
+    "L1734: their corresponding low thresholds for at least 100 µs. If VDD and VIO remain above their specified high threshold"
+   ]
+  },
+  "output in DAC power-down mode": {
+   "value": 1,
+   "unit": "kOhm to GND, internal",
+   "cond": "per channel, DACx-PWDWN bits of CONFIG; not the power-up state",
+   "cite": [
+    "L1920: output channel in power-down mode is connected internally to GND through a 1 kΩ resistor.",
+    "L2234: 7 DAC7-PWDWN R/W 0 When set to 1 the corresponding DAC is set in power-down mode and its output is connected to GND through a 1 kΩ",
+    "L2237: internal resistor."
+   ]
+  },
+  "power-up time out of DAC power-down": {
+   "value": 12,
+   "unit": "us typ",
+   "cond": "DACx-PWDWN 1 to 0 transition, DAC code = full scale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2; from CS rising edge to 90% of final value",
+   "cite": [
+    "L507: Power-up time 12 µs",
+    "L506: DACx-PWDWN 1 to 0 transition. DAC code = full",
+    "L508: scale. VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2 (4)",
+    "L558: (4) Time to exit DAC power-down mode. Measured from CS rising edge to 90% of DAC final value."
+   ]
+  },
+  "output voltage settling time": {
+   "value": 5,
+   "unit": "us typ",
+   "cond": "1/4 to 3/4 scale and 3/4 to 1/4 scale settling time to +/-2 LSB, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2",
+   "cite": [
+    "L503: Output voltage settling time 5 µs",
+    "L502: ¼ to ¾ scale and ¾ to ¼ scale settling time to ±2",
+    "L504: LSB, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2"
+   ]
+  },
+  "slew rate": {
+   "value": 1.8,
+   "unit": "V/us typ",
+   "cond": "VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2",
+   "cite": "L505: Slew rate VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2 1.8 V/µs"
+  },
+  "output noise, 0.1 Hz to 10 Hz": {
+   "value": 14,
+   "unit": "uVpp typ",
+   "cond": "DAC code = midscale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2",
+   "cite": [
+    "L513: Output noise 14 µVpp",
+    "L512: 0.1 Hz to 10 Hz, DAC code = midscale, VDD = 5.5 V,",
+    "L514: VREFIN = 2.5 V, Gain = 2"
+   ]
+  },
+  "output noise density, 1 kHz, midscale, gain 2": {
+   "value": 78,
+   "unit": "nV/rtHz typ",
+   "cond": "DAC code = midscale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2",
+   "cite": [
+    "L516: 78",
+    "L515: 1 kHz, DAC code = midscale, VDD = 5.5 V, VREFIN =",
+    "L517: 2.5 V, Gain = 2",
+    "L521: Output noise density nV/√Hz"
+   ]
+  },
+  "output noise density, 10 kHz, midscale, gain 2": {
+   "value": 74,
+   "unit": "nV/rtHz typ",
+   "cond": "DAC code = midscale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 2",
+   "cite": [
+    "L519: 74",
+    "L518: 10 kHz, DAC code = midscale, VDD = 5.5 V, VREFIN =",
+    "L520: 2.5 V, Gain = 2",
+    "L521: Output noise density nV/√Hz"
+   ]
+  },
+  "output noise density, 1 kHz, full scale, gain 1": {
+   "value": 55,
+   "unit": "nV/rtHz typ",
+   "cond": "DAC code = full scale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 1",
+   "cite": [
+    "L523: 55",
+    "L522: 1 kHz, DAC code = full scale, VDD = 5.5 V, VREFIN =",
+    "L524: 2.5 V, Gain = 1",
+    "L521: Output noise density nV/√Hz"
+   ]
+  },
+  "output noise density, 10 kHz, full scale, gain 1": {
+   "value": 50,
+   "unit": "nV/rtHz typ",
+   "cond": "DAC code = full scale, VDD = 5.5 V, VREFIN = 2.5 V, Gain = 1",
+   "cite": [
+    "L526: 50",
+    "L525: 10 kHz, DAC code = full scale, VDD = 5.5 V, VREFIN =",
+    "L527: 2.5 V, Gain = 1",
+    "L521: Output noise density nV/√Hz"
+   ]
+  },
+  "code change glitch impulse": {
+   "value": 4,
+   "unit": "nV-s typ",
+   "cond": "1 LSB change around major carrier",
+   "cite": "L532: Code change glitch impulse 1 LSB change around major carrier 4 nV-s"
+  },
+  "DC PSRR": {
+   "value": 10,
+   "unit": "uV/V typ",
+   "cond": "DAC code = midscale, VDD = 5 V +/- 10%",
+   "cite": "L531: DC PSRR DAC code = midscale, VDD = 5 V ± 10% 10 µV/V"
+  },
+  "AC PSRR": {
+   "value": 85,
+   "unit": "dB typ",
+   "cond": "DAC code = midscale, frequency = 60 Hz, amplitude = 200 mVPP superimposed on VDD",
+   "cite": [
+    "L529: AC PSRR 85 dB",
+    "L528: DAC code = midscale, frequency = 60 Hz, amplitude",
+    "L530: = 200 mVPP superimposed on VDD"
+   ]
+  },
+  "short-circuit current, full scale, output shorted to GND": {
+   "value": 30,
+   "unit": "mA typ",
+   "cond": "temporary overload condition protection",
+   "cite": [
+    "L491: DAC code = full scale. Output shorted to GND 30",
+    "L492: Short circuit current (2) mA",
+    "L555: (2) Temporary overload condition protection. Junction temperature can be exceeded during current limit. Operation above the specified"
+   ]
+  },
+  "short-circuit current, zero scale, output shorted to VDD": {
+   "value": 35,
+   "unit": "mA typ",
+   "cond": "temporary overload condition protection",
+   "cite": [
+    "L493: DAC code = zero scale. Output shorted to VDD 35",
+    "L492: Short circuit current (2) mA",
+    "L555: (2) Temporary overload condition protection. Junction temperature can be exceeded during current limit. Operation above the specified"
+   ]
+  },
+  "load regulation": {
+   "value": 85,
+   "unit": "uV/mA typ",
+   "cond": "DAC code = midscale, -10 mA <= IOUT <= 10 mA",
+   "cite": "L494: Load regulation DAC code = midscale, -10 mA ≤ IOUT ≤ 10 mA 85 µV/mA"
+  },
+  "maximum capacitive load, RLOAD = infinity": {
+   "value": 2,
+   "unit": "nF max",
+   "cond": "specified by design and characterization, not tested",
+   "cite": [
+    "L495: RLOAD = ∞ 0 2",
+    "L496: Maximum capacitive load (3) nF",
+    "L557: (3) Specified by design and characterization. Not tested during production."
+   ]
+  },
+  "maximum capacitive load, RLOAD = 2 kOhm": {
+   "value": 10,
+   "unit": "nF max",
+   "cond": "specified by design and characterization, not tested",
+   "cite": [
+    "L497: RLOAD = 2 kΩ 0 10",
+    "L496: Maximum capacitive load (3) nF",
+    "L557: (3) Specified by design and characterization. Not tested during production."
+   ]
+  },
+  "load each buffer amplifier can drive": {
+   "value": [
+    2,
+    10
+   ],
+   "unit": "kOhm in parallel with nF, to GND",
+   "cond": "also: 20 mA with 0.5 V from the supply rails (features list)",
+   "cite": [
+    "L1606: maximum output range of 0 V to VDD. Each buffer amplifier is capable of driving a load of 2 kΩ in parallel with",
+    "L1607: 10 nF to GND.",
+    "L21: • High Drive Capability: 20 mA with 0.5 V from"
+   ]
+  },
+  "DC output impedance, midscale": {
+   "value": 0.085,
+   "unit": "Ohm typ",
+   "cond": "DAC code = midscale",
+   "cite": [
+    "L498: DAC code = midscale 0.085",
+    "L499: DC output impedance Ω"
+   ]
+  },
+  "DC output impedance, output at GND or VDD": {
+   "value": 15,
+   "unit": "Ohm typ",
+   "cond": "",
+   "cite": [
+    "L500: DAC output at GND or VDD 15",
+    "L499: DC output impedance Ω"
+   ]
+  },
+  "resolution": {
+   "value": 12,
+   "unit": "bits",
+   "cond": "DAC60508; data are MSB-aligned in the 16-bit register, { DATA[11:0], x, x, x, x }",
+   "cite": [
+    "L435: DAC60508 12",
+    "L2376: DAC60508: { DATA[11:0], x, x, x, x }",
+    "L2369: 15:0 DACx-DATA[15:0] R/W 0x0000 or Stores the 16-, 14- or 12-bit data to be loaded to DACx in MSB"
+   ]
+  },
+  "integral nonlinearity (INL), DAC60508": {
+   "value": [
+    0.5,
+    1
+   ],
+   "unit": "LSB, typ and max, either sign",
+   "cond": "outputs unloaded; end point fit, 12-bit: code 16 to 4031",
+   "cite": [
+    "L438: DAC60508 ±0.5 ±1",
+    "L466: (1) Static performance specified with DAC outputs unloaded for all gain options, unless otherwise noted. End point fit between codes. 16-",
+    "L467: bit: Code 256 to 65280, 14-bit: Code 128 to 16127, 12-bit: Code 16 to 4031"
+   ]
+  },
+  "differential nonlinearity (DNL), DAC60508": {
+   "value": [
+    0.5,
+    1
+   ],
+   "unit": "LSB, typ and max, either sign",
+   "cond": "specified 12-bit monotonic",
+   "cite": "L441: DAC60508. Specified 12-bit monotonic ±0.5 ±1"
+  },
+  "offset error, DAC60508, WQFN package": {
+   "value": [
+    0.75,
+    1.5
+   ],
+   "unit": "mV, typ and max, either sign",
+   "cond": "the row 'DAC70508 and DAC60508. WQFN package: Gain = 1, Gain = 2 and Gain = 1/2' (the DSBGA row for gain 1 and 1/2 is 2.5 mV max)",
+   "cite": [
+    "L447: WQFN package: Gain = 1, Gain = 2 and Gain = ½. ±0.75 ±1.5",
+    "L446: DAC70508 and DAC60508.",
+    "L448: Offset error mV"
+   ]
+  },
+  "zero-code error": {
+   "value": [
+    0.5,
+    1.5
+   ],
+   "unit": "mV, typ and max",
+   "cond": "DAC code = zero scale",
+   "cite": "L453: Zero-code error DAC code = zero scale 0.5 1.5 mV"
+  },
+  "gain error, DAC60508": {
+   "value": [
+    0.05,
+    0.14
+   ],
+   "unit": "% FSR, typ and max, either sign",
+   "cond": "the row 'DAC70508 and DAC60508'",
+   "cite": [
+    "L459: DAC70508 and DAC60508 ±0.05 ±0.14",
+    "L458: Gain error % FSR"
+   ]
+  },
+  "full-scale error, DAC60508, gain 1 and gain 2": {
+   "value": [
+    0.075,
+    0.14
+   ],
+   "unit": "% FSR, typ and max, either sign",
+   "cond": "",
+   "cite": "L455: Full-scale error DAC70508 and DAC60508. Gain = 1 and Gain = 2 ±0.075 ±0.14 % FSR"
+  },
+  "full-scale error, DAC60508, gain 1/2": {
+   "value": [
+    0.1,
+    0.22
+   ],
+   "unit": "% FSR, typ and max, either sign",
+   "cond": "",
+   "cite": "L456: DAC70508 and DAC60508. Gain = ½ ±0.1 ±0.22"
+  },
+  "total unadjusted error, DAC60508, gain 1 and gain 2": {
+   "value": [
+    0.06,
+    0.14
+   ],
+   "unit": "% FSR, typ and max, either sign",
+   "cond": "",
+   "cite": "L443: TUE Total unadjusted error DAC70508 and DAC60508. Gain = 1 and Gain = 2 ±0.06 ±0.14 %FSR"
+  },
+  "total unadjusted error, DAC60508, gain 1/2": {
+   "value": [
+    0.1,
+    0.2
+   ],
+   "unit": "% FSR, typ and max, either sign",
+   "cond": "",
+   "cite": "L444: DAC70508 and DAC60508. Gain = ½ ±0.1 ±0.2"
+  },
+  "offset error drift": {
+   "value": 1,
+   "unit": "uV/C typ, either sign",
+   "cond": "",
+   "cite": "L460: Offset error drift ±1 µV/°C"
+  },
+  "VIO supply range": {
+   "value": [
+    1.7,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "sets the I/O operating voltage for the serial interface; absolute maximum 6 V",
+   "cite": [
+    "L390: VIO IO supply voltage 1.7 5.5",
+    "L344: IO supply voltage (1.7 V to 5.5 V). This pin sets the I/O operating voltage for the serial",
+    "L358: VIO to GND –0.3 6"
+   ]
+  },
+  "logic input high level VIH, minimum": {
+   "value": 0.7,
+   "unit": "x VIO min",
+   "cond": "CS, SCLK, SDI: relative to VIO, not VDD",
+   "cite": "L590: VIH High-level input voltage 0.7 × VIO V"
+  },
+  "logic input low level VIL, maximum": {
+   "value": 0.3,
+   "unit": "x VIO max",
+   "cond": "CS, SCLK, SDI: relative to VIO, not VDD",
+   "cite": "L591: VIL Low-level input voltage 0.3 × VIO V"
+  },
+  "SDO high level VOH, minimum, below VIO by": {
+   "value": 0.4,
+   "unit": "V below VIO (min VIO - 0.4)",
+   "cond": "ILOAD = 0.2 mA",
+   "cite": "L595: VOH High-level output voltage ILOAD = 0.2 mA VIO – 0.4 V"
+  },
+  "SDO low level VOL, maximum": {
+   "value": 0.4,
+   "unit": "V max",
+   "cond": "ILOAD = -0.2 mA",
+   "cite": "L596: VOL Low-level output voltage ILOAD = -0.2 mA 0.4 V"
+  },
+  "VIO supply current": {
+   "value": [
+    2,
+    3
+   ],
+   "unit": "uA, typ and max",
+   "cond": "digital inputs at VIO or GND",
+   "cite": [
+    "L607: IIO VIO supply current 2 3 µA",
+    "L430: to GND, CLOAD = 200 pF to GND, digital inputs at VIO or GND, TA = –40°C to 125°C (unless otherwise noted)."
+   ]
+  },
+  "digital input current": {
+   "value": 2,
+   "unit": "uA, either sign (printed in the TYP column)",
+   "cond": "",
+   "cite": "L592: Input current ±2 µA"
+  },
+  "VDD against VIO sequencing": {
+   "value": null,
+   "unit": "",
+   "cond": "none required",
+   "cite": "L2600: 5.5 V. The DACx0508 does not require specific supply sequencing."
+  },
+  "SCLK frequency, maximum, write, VIO = 1.7 V to 2.7 V": {
+   "value": 50,
+   "unit": "MHz max",
+   "cond": "write operation",
+   "cite": [
+    "L1941: fSCLK SCLK frequency 50 50 MHz",
+    "L1940: SERIAL INTERFACE – WRITE OPERATION",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V",
+    "L1939: MIN NOM MAX MIN NOM MAX"
+   ]
+  },
+  "SCLK frequency, maximum, write, VIO = 2.7 V to 5.5 V": {
+   "value": 50,
+   "unit": "MHz max",
+   "cond": "write operation",
+   "cite": [
+    "L1941: fSCLK SCLK frequency 50 50 MHz",
+    "L1940: SERIAL INTERFACE – WRITE OPERATION",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V",
+    "L1939: MIN NOM MAX MIN NOM MAX"
+   ]
+  },
+  "SCLK frequency, maximum, read and daisy chain, FSDO = 0, VIO = 1.7 V to 2.7 V": {
+   "value": 12,
+   "unit": "MHz max",
+   "cond": "",
+   "cite": [
+    "L1951: fSCLK SCLK frequency 12 18 MHz",
+    "L1950: SERIAL INTERFACE – READ AND DAISY CHAIN OPERATION, FSDO = 0",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V"
+   ]
+  },
+  "SCLK frequency, maximum, read and daisy chain, FSDO = 0, VIO = 2.7 V to 5.5 V": {
+   "value": 18,
+   "unit": "MHz max",
+   "cond": "",
+   "cite": [
+    "L1951: fSCLK SCLK frequency 12 18 MHz",
+    "L1950: SERIAL INTERFACE – READ AND DAISY CHAIN OPERATION, FSDO = 0",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V"
+   ]
+  },
+  "SCLK frequency, maximum, read and daisy chain, FSDO = 1, VIO = 1.7 V to 2.7 V": {
+   "value": 20,
+   "unit": "MHz max",
+   "cond": "",
+   "cite": [
+    "L1963: fSCLK SCLK frequency 20 25 MHz",
+    "L1962: SERIAL INTERFACE – READ AND DAISY CHAIN OPERATION, FSDO = 1",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V"
+   ]
+  },
+  "SCLK frequency, maximum, read and daisy chain, FSDO = 1, VIO = 2.7 V to 5.5 V": {
+   "value": 25,
+   "unit": "MHz max",
+   "cond": "",
+   "cite": [
+    "L1963: fSCLK SCLK frequency 20 25 MHz",
+    "L1962: SERIAL INTERFACE – READ AND DAISY CHAIN OPERATION, FSDO = 1",
+    "L1937: VIO = 1.7 V to 2.7 V VIO = 2.7 V to 5.5 V"
+   ]
+  },
+  "SDO enabled by default (the value is the reset value of DSDO, the disable bit)": {
+   "value": 0,
+   "unit": "DSDO = 0: SDO is driven while CS is low, and tri-stated while CS is high",
+   "cond": "push-pull SDO is the default function of pin 15 (ALM-EN = 0); it reads back and daisy-chains; FSDO = 0 at reset (SDO updates on an SCLK rising edge)",
+   "cite": [
+    "L2231: 9 DSDO R/W 0 Disable SDO bit. When 1, SDO is always tri-stated. When 0,",
+    "L2232: SDO is driven while CS is low, and tri-stated while CS is high",
+    "L2222: 12 ALM-EN R/W 0 Configure SDO/ALARM pin. When 1: SDO/ALARM pin is an",
+    "L2225: When 0: SDO/ALARM pin is a serial interface, push-pull, SDO",
+    "L320: DACx0508. Serial interface data output (default). The SDO pin is in high impedance",
+    "L2228: 10 FSDO R/W 0 Fast SDO bit (half-cycle speedup). When 0, SDO updates on an"
+   ]
+  },
+  "CS": {
+   "value": null,
+   "unit": "",
+   "cond": "active low frame signal; an access cycle is 24 bits (32 with error checking), and a cycle with fewer clock edges is ignored; CS high time 15 ns min, CS to SCLK falling edge setup 13 ns min for a write",
+   "cite": [
+    "L313: Active low serial data enable. This input is the frame synchronization signal for the serial",
+    "L314: CS 12 C4 I",
+    "L315: data. When the signal goes low, it enables the serial interface input shift register.",
+    "L1787: 24 bits long with error checking disabled and 32 bits long with error checking enabled, thus the CS pin must stay",
+    "L1788: low for at least 24 or 32 SCLK falling edges. The access cycle ends when the CS pin is de-asserted high. If the",
+    "L1948: tCSHIGH CS high time 15 15 ns",
+    "L1946: tCSS CS to SCLK falling edge setup 13 13 ns"
+   ]
+  },
+  "LDAC pin": {
+   "value": null,
+   "unit": "",
+   "cond": "there is no LDAC pin on this package (nor on the DSBGA): LDAC is bit 4 of the TRIGGER register (address 0x05)",
+   "cite": [
+    "L2304: 4 LDAC W 0 Set this bit to 1 to synchronously load those DACs that have",
+    "L2305: been set in synchronous mode in the SYNC register.",
+    "L1634: trigger is generated through the LDAC bit in the TRIGGER register. The synchronous update mode enables"
+   ]
+  },
+  "device ID register (address 0x01), DAC60508Z": {
+   "value": 10262,
+   "unit": "decimal (0x2816) with VERSIONID = 10; composed here from the fields, not printed as one number. Mask off bits 1:0 (VERSIONID, 'subject to change'): 0x2814",
+   "cond": "D15 = 0, D14:12 = 010 (12-bit), D11:8 = 1000 (8 channels), D7 = 0 (DACx0508Z: reset to zero), D6:2 = 00101, D1:0 = 10",
+   "cite": [
+    "L2140: 15:2 DEVICEID R ---- Device ID:",
+    "L2141: D15 Reserved - 0",
+    "L2142: D14:12 Resolution - 000 (16-bit); 001 (14-bit); 010 (12-bit)",
+    "L2143: D11:8 Channels - 1000 (8 channels)",
+    "L2144: D7 Reset - 0 (DACx0508Z: reset to zero); 1 (DACx0508M: reset-",
+    "L2146: D6:2 Reserved - 00101",
+    "L2147: 1:0 VERSIONID R 10 Version ID. Subject to change",
+    "L2073: DEVICE ID R — 0 0 0 1 DEVICEID VERSIONID"
+   ]
+  },
+  "software reset code": {
+   "value": 10,
+   "unit": "decimal (binary 1010) written to SOFT-RESET[3:0] of the TRIGGER register",
+   "cond": "initiates a POR event",
+   "cite": [
+    "L2306: 3:0 SOFT-RESET[3:0] W 0x0 When set to the reserved code 1010 resets the device to its",
+    "L2307: default state."
+   ]
+  },
+  "minimum wait between DAC output updates": {
+   "value": 1,
+   "unit": "us min",
+   "cond": "tDACWAIT",
+   "cite": [
+    "L1976: tDACWAIT Sequential DAC output updates 1 1 µs",
+    "L1635: simultaneous update of multiple DAC outputs. In both update modes a minimum wait time of 1 µs is required"
+   ]
+  },
+  "VDD supply range": {
+   "value": [
+    2.7,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "absolute maximum 6 V",
+   "cite": [
+    "L388: VDD Analog supply voltage 2.7 5.5",
+    "L356: VDD to GND –0.3 6"
+   ]
+  },
+  "VDD supply current, internal reference enabled": {
+   "value": [
+    5,
+    6
+   ],
+   "unit": "mA, typ and max",
+   "cond": "active mode, gain = 1, DAC code = full scale, outputs unloaded, SPI static",
+   "cite": [
+    "L600: 5 6",
+    "L599: Active mode. Internal reference enabled. Gain = 1.",
+    "L601: DAC code = full scale. Outputs unloaded. SPI static",
+    "L602: mA"
+   ]
+  },
+  "VDD supply current, internal reference disabled": {
+   "value": [
+    4.5,
+    5.5
+   ],
+   "unit": "mA, typ and max",
+   "cond": "active mode, gain = 1, DAC code = full scale, outputs unloaded, SPI static",
+   "cite": [
+    "L604: 4.5 5.5",
+    "L603: IDD VDD supply current Active mode. Internal reference disabled. Gain = 1.",
+    "L605: DAC code = full scale. Outputs unloaded. SPI static",
+    "L602: mA"
+   ]
+  },
+  "VDD supply current, power-down": {
+   "value": 15,
+   "unit": "uA typ",
+   "cond": "no maximum given",
+   "cite": "L606: Power-down 15 µA"
+  },
+  "supply bypass recommended": {
+   "value": [
+    0.1,
+    0.22
+   ],
+   "unit": "uF ceramic, X7R or NP0, on every supply pin",
+   "cond": "the power-supply section also says 1 uF to 10 uF and 0.1 uF",
+   "cite": [
+    "L2624: • Bypass all power supply pins to ground with a low ESR ceramic bypass capacitor. The typical recommended",
+    "L2625: bypass capacitance is 0.1- to 0.22-µF ceramic with a X7R or NP0 dielectric.",
+    "L2604: the power connections and analog output. In order to further minimize noise from the power supply, include a 1-",
+    "L2605: μF to 10-μF capacitor and 0.1-μF bypass capacitor. The current consumption on the VDD pin, the short-circuit"
+   ]
+  },
+  "thermal resistance junction to ambient, RTE": {
+   "value": 33.3,
+   "unit": "C/W",
+   "cond": "first of the two columns, RTE (WQFN)",
+   "cite": [
+    "L418: RθJA Junction-to-ambient thermal resistance 33.3 68.0 °C/W",
+    "L416: THERMAL METRIC (1) RTE (WQFN) YZF (DSBGA) UNIT"
+   ]
+  }
+ },
+ "notes": "The sheet covers DAC80508, DAC70508 and DAC60508, the Z (reset to zero) and M (reset to midscale) variants, the C variants with CLR in place of SDO/ALARM, and two packages. This file is the DAC60508Z in the RTE package (16-pin WQFN): pin numbers are from the 'WQFN NO.' column of the Pin Functions table and agree with the RTE drawing in the text (the DSBGA column has ball names and is not used); electrical rows are the ones marked DAC60508 or 'DAC70508 and DAC60508', and for offset error the WQFN-package row; pin 15 is SDO/ALARM (it is CLR only on the ZC and MC parts). The reference pin is named REF in this revision of the sheet (the request called it REF/VREFIO); there is no LDAC pin on either package, LDAC is a register bit. SDO/ALARM is given kind 'out' because it is a push-pull SDO at reset; as ALARM it is open-drain. The minimum-VDD figures for the 2.5 V reference are arithmetic on the VREFIN rows of the Recommended Operating Conditions, not numbers printed in the sheet. Reset state of the GAIN register is printed three ways: the register map gives 0000, the section heading gives 0x---, and the field table gives 0/1 for REFDIV-EN and for each BUFFx-GAIN, saying only for BUFFx-GAIN which device has which (0 on DACx0508Z); the transfer-function text says DIV is 'Set to 1 by default'. Taken together that puts a DACx0508Z at DIV = 1, GAIN = 1 after reset, the row Table 1 marks 'Not recommended'. The device ID value is composed from the field descriptions. The MIN / TYP / MAX columns were settled from PDF pages 7 to 9 and the two VIO column groups of the timing table from PDF page 28; the POR thresholds from PDF page 24. Nothing in the sheet says that any pin must not float, and no internal pull-up or pull-down is described; whether the outputs are driven or high impedance while the supply ramps is not stated in words (searched for 'float', 'pull', 'high impedance', 'Hi-Z', 'tri-state', 'power-up'). The power-down row of IDD has no maximum (revision D deleted it). The KiCad footprint named is the stock Texas_RTE0016D footprint with the 0.8 mm pad, the drawing number and pad size in this sheet; it was chosen by name and size, not checked pad by pad."
+}

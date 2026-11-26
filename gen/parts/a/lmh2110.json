@@ -1,0 +1,368 @@
+{
+ "key": "lmh2110",
+ "value": "LMH2110",
+ "mpn": "LMH2110TMX/NOPB",
+ "maker": "Texas Instruments",
+ "lcsc": "C129356",
+ "datasheet": {
+  "file": "datasheets/rf/lmh2110.pdf",
+  "text": "datasheets/txt/lmh2110.txt",
+  "doc": "SNWS022D",
+  "date": "2015-06",
+  "url": "https://www.ti.com/lit/ds/symlink/lmh2110.pdf",
+  "note": "the data sheet body is revision D of June 2015; the packaging addendum bound into the PDF is dated 10-Nov-2025",
+  "cite": [
+   "L7: SNWS022D – JANUARY 2010 – REVISED JUNE 2015",
+   "L2180: 10-Nov-2025"
+  ]
+ },
+ "package": {
+  "name": "YFQ0006, 6-bump DSBGA, 2 x 3 bumps on a 0.4 mm pitch, body 1.21 to 1.27 mm by 0.81 to 0.87 mm, 0.6 mm high",
+  "pins": 6,
+  "exposed_pad": null,
+  "ball_pitch_mm": 0.4,
+  "kicad_footprint": "Package_BGA:Texas_DSBGA-6_0.855x1.255mm_Layout2x3_P0.4mm_LevelB",
+  "kicad_note": "the footprint has six 0.23 mm pads on a 0.4 mm grid, numbers across the short side and letters A to C along the long side, as the YFQ drawing (page 34: pitch 0.4 mm, land 0.21 to 0.24 mm, body D 1.21 to 1.27 by E 0.81 to 0.87 mm). Its description text in the library names another TI drawing (YFF0006), so check the outline before use; a _LevelC variant with the same pads also exists. The 0.4 mm pitch and the land diameter are drawn, not in the text file: read from the drawing on PDF page 34.",
+  "cite": [
+   "L2193: LMH2110TMX/NOPB Active Production DSBGA (YFQ) | 6",
+   "L138: 6-Bump DSBGA",
+   "L2314: YFQ0006xxx",
+   "L2337: D: Max = 1.27 mm, Min = 1.21 mm",
+   "L2339: E: Max = 0.87 mm, Min = 0.81 mm",
+   "L43: DSBGA (6) 1.27 mm × 0.87 mm"
+  ]
+ },
+ "pins": [
+  {
+   "num": "A1",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L160: A1 VDD Power Supply Positive supply voltage."
+  },
+  {
+   "num": "A2",
+   "name": "OUT",
+   "kind": "ana",
+   "domain": null,
+   "note": "ground-referenced detector output; high impedance in shutdown",
+   "cite": "L161: A2 OUT Output Ground referenced detector output voltage."
+  },
+  {
+   "num": "B1",
+   "name": "RFIN",
+   "kind": "ana",
+   "domain": null,
+   "note": "internally terminated with 50 ohm",
+   "cite": "L162: B1 RFIN Analog Input RF input signal to the detector, internally terminated with 50 Ω."
+  },
+  {
+   "num": "B2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "may be left floating if grounding is not feasible",
+   "cite": "L163: B2 GND Power Supply Power Ground. May be left floating in case grounding is not feasible."
+  },
+  {
+   "num": "C1",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L164: C1 GND Power Supply Power Ground."
+  },
+  {
+   "num": "C2",
+   "name": "EN",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": [
+    "L166: C2 EN Logic Input must be < 2.5 V to have low IEN. For EN > 2.5 V, IEN increases slightly, while",
+    "L165: The device is enabled for EN = High, and in shutdown mode for EN = Low. EN"
+   ]
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.7,
+   "vmax": 5.0,
+   "absmax": 5.5,
+   "cite": [
+    "L213: Supply voltage 2.7 5 V",
+    "L182: Supply voltage VBAT – GND 5.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "EN"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "v": 1.1
+   },
+   "vil": {
+    "v": 0.6
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 3.6,
+   "above_rail": -0.4,
+   "below_gnd": 0.4,
+   "off_state": "must not be driven high with the supply off: 'The absolute maximum ratings are also exceeded when the enable (EN) is switched to HIGH ... while the supply voltage is switched off. This situation must be prevented at all times'; a 1 kohm series resistor is the suggested protection",
+   "clamp_ma": null,
+   "note": "the thresholds are fixed voltages (the part runs from an internal 2.5 V), not fractions of VDD. Three statements of the maximum: the absolute maximum table prints 'VEN< Min (VDD - 0.4 V, 3.6 V)' (0.4 V BELOW VDD as printed, hence above_rail -0.4), the pin table says 3.6 V, and section 7.3.3.2 says not higher than 3 V. EN must be below 2.5 V for low input current (50 nA maximum).",
+   "cite": [
+    "L276: VHIGH EN logic high input level Limits apply at temperature extremes. 1.1 V",
+    "L274: VLOW Limits apply at temperature extremes. 0.6 V",
+    "L275: (Shutdown mode)",
+    "L277: IEN Current into EN pin Limits apply at temperature extremes. 50 nA",
+    "L186: Enable input voltage GND – 0.4 < VEN and VEN< Min (VDD – 0.4 V, 3.6 V)",
+    "L167: Absolute maximum rating for EN = 3.6 V.",
+    "L1514: the voltage level on the enable must not be higher than 3 V to",
+    "L1517: The absolute maximum ratings are also exceeded when the",
+    "L1518: enable (EN) is switched to HIGH (from shutdown to active mode) while the supply voltage is switched off. This",
+    "L1519: situation must be prevented at all times. A possible solution to protect the device is to add a resistor of 1 kΩ in",
+    "L166: must be < 2.5 V to have low IEN. For EN > 2.5 V, IEN increases slightly, while"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 4.8,
+   "min_ma": 3.7,
+   "max_ma": 5.5,
+   "cond": "active (EN high), no RF, 25 C, the worse of VBAT = 2.7 V and 4.5 V; 2.9 to 5.9 mA at the temperature extremes. Shutdown (EN low): 3.7 uA typical, 4.7 uA maximum at 2.7 V; 4.6 and 5.7 uA at 4.5 V; 5 and 6.1 uA maximum at the temperature extremes",
+   "cite": [
+    "L250: Active mode: EN = HIGH, no signal present at RFIN 3.7 4.8 5.5",
+    "L252: 2.9 5.9",
+    "L254: Shutdown: EN = LOW, no signal VBAT = 2.7 V 3.7 4.7",
+    "L256: VBAT = 4.5 V 4.6 5.7",
+    "L257: VBAT = 2.7 V 5",
+    "L260: VBAT = 4.5 V 6.1",
+    "L246: VBAT = 2.7 V and 4.5 V (worst of the 2 is specified),"
+   ]
+  }
+ },
+ "defaults": "no registers. Active when EN is high (above 1.1 V), shutdown when EN is low (below 0.6 V), and in shutdown OUT is high impedance; the state of an unconnected EN is not stated; L1510: The device is active for EN = HIGH (VEN>1.1 V) and in the low-power shutdown mode for EN = LOW; L1511: In this state the output of the LMH2110 is switched to a high impedance mode. This high",
+ "sequencing": "EN must not go high while the supply is off (it exceeds the absolute maximum ratings); a 1 kohm resistor in series with EN is the suggested protection; L1518: enable (EN) is switched to HIGH (from shutdown to active mode) while the supply voltage is switched off. This; L1519: A possible solution to protect the device is to add a resistor of 1 kΩ in",
+ "traps": [
+  "L1517: The absolute maximum ratings are also exceeded when the -- (the sentence runs on to the next line) EN driven high with VDD off exceeds the absolute maximum ratings; the control line must be low, or current-limited by 1 kohm, whenever the detector's supply is off",
+  "L1514: the voltage level on the enable must not be higher than 3 V to -- a 3.3 V logic high on EN is above what this sentence allows, although the pin table says the absolute maximum is 3.6 V (L167) and the ratings table prints Min (VDD - 0.4 V, 3.6 V) (L186); a 1.8 V or 2.5 V logic high satisfies all three with VDD at 3.3 V or more",
+  "L483: RFIN = 5800 MHz, fit range –20 dBm to 3 dBm -- at 5.8 GHz the +/-1 dB range is only -22 to +10 dBm (32 dB), not the front page's 45 dB or -40 to +5 dBm, which are low-frequency figures (L485, L488, L494)",
+  "The RF input's absolute maxima are 12 dBm and 1 V DC; the data sheet does not say whether a series capacitor is needed, and its application drawings show none. L185: DC voltage 1 V; L183: Input power 12 dBm",
+  "It is slow: 2.2 us rise and 31 us fall for a 20 dB step, 15 to 19 us to turn on, all measured at 1900 MHz; no timing is given at 5.8 GHz. L519: tF 31 µs; L515: tR 2.2 µs",
+  "The intercept moves with frequency: -21 dBm at 5.8 GHz against -35.1 dBm at 1.9 GHz, so a calibration at one frequency does not hold at another. L493: PINT Logarithmic Intercept –22 –21 –19.9 dBm; L419: PINT Logarithmic Intercept –35.5 –35.1 –34.7 dBm",
+  "The 5.8 GHz limits are 'by design and measurements which are performed on a limited number of samples', mean +/-3 sigma, not production tested. L391: (5) All limits are specified by design and measurements which are performed on a limited number of samples. Limits",
+  "The ratings table prints the EN limit as VDD MINUS 0.4 V, which at VDD = 2.7 V is 2.3 V. L186: Enable input voltage GND – 0.4 < VEN and VEN< Min (VDD – 0.4 V, 3.6 V)",
+  "A 6-ball 0.4 mm pitch chip-scale package: the pitch is only on the drawing (PDF page 34), and the body is 1.27 x 0.87 mm maximum. L2337: D: Max = 1.27 mm, Min = 1.21 mm; L2339: E: Max = 0.87 mm, Min = 0.81 mm",
+  "Section 7.4 of this data sheet names another part (LMH2120) in the LMH2110's own text. L1531: To save power, the LMH2120 has an Enable/Disable feature that can bring the device in low-power shutdown"
+ ],
+ "figures": {
+  "detection range at 5.8 GHz, +/-1 dB log conformance: lowest power": {
+   "value": -22,
+   "unit": "dBm",
+   "cond": "PMIN, typical column; 25 C, VBAT = 2.7 V and 4.5 V; fit range -20 dBm to 3 dBm",
+   "cite": [
+    "L485: PMIN bottom end of dynamic Log conformance error within ±1 dB –22 dBm",
+    "L483: RFIN = 5800 MHz, fit range –20 dBm to 3 dBm"
+   ]
+  },
+  "detection range at 5.8 GHz, +/-1 dB log conformance: highest power": {
+   "value": 10,
+   "unit": "dBm",
+   "cond": "PMAX, typical column; above the 5 dBm recommended maximum input",
+   "cite": [
+    "L488: PMAX Log conformance error within ±1 dB 10 dBm",
+    "L216: RF input power −40 5 dBm"
+   ]
+  },
+  "dynamic range at 5.8 GHz, +/-1 dB log conformance": {
+   "value": 32,
+   "unit": "dB",
+   "cond": "25 C; 31 dB at the temperature extremes (both printed in the middle column)",
+   "cite": [
+    "L494: ±1-dB Log conformance error (ELC) 32",
+    "L496: 31"
+   ]
+  },
+  "dynamic range at 5.8 GHz, +/-3 dB log conformance": {
+   "value": 39,
+   "unit": "dB",
+   "cond": "25 C; 37 dB at the temperature extremes",
+   "cite": [
+    "L498: ±3-dB Log conformance error (ELC) 39",
+    "L502: 37"
+   ]
+  },
+  "dynamic range at 5.8 GHz, +/-0.5 dB variation over temperature": {
+   "value": 33,
+   "unit": "dB",
+   "cond": "input-referred variation over temperature, from PMIN; limit at the temperature extremes",
+   "cite": [
+    "L505: (EVOT), from PMIN 33",
+    "L504: Input referred variation over temperature"
+   ]
+  },
+  "slope at 5.8 GHz": {
+   "value": 44.8,
+   "min": 42.5,
+   "max": 47.1,
+   "unit": "mV/dB",
+   "cond": "25 C, fit range -20 dBm to 3 dBm; the output rises with input power",
+   "cite": "L492: KSLOPE Logarithmic slope 42.5 44.8 47.1 mV/dB"
+  },
+  "intercept at 5.8 GHz": {
+   "value": -21,
+   "min": -22,
+   "max": -19.9,
+   "unit": "dBm",
+   "cond": "25 C, fit range -20 dBm to 3 dBm",
+   "cite": "L493: PINT Logarithmic Intercept –22 –21 –19.9 dBm"
+  },
+  "output voltage at 5.8 GHz at PMIN": {
+   "value": 0.003,
+   "unit": "V",
+   "cond": "typical, at -22 dBm",
+   "cite": "L490: VMIN Minimum output voltage At PMIN 3 mV"
+  },
+  "output voltage at 5.8 GHz at PMAX": {
+   "value": 1.34,
+   "unit": "V",
+   "cond": "typical, at +10 dBm",
+   "cite": "L491: VMAX Maximum output voltage At PMAX 1.34 V"
+  },
+  "response time: rise": {
+   "value": 2.2,
+   "unit": "us",
+   "cond": "nominal; RF input stepped from -20 dBm to 0 dBm, 10% to 90%, at 1900 MHz (not given at 5.8 GHz); by design, not production tested",
+   "cite": [
+    "L515: tR 2.2 µs",
+    "L516: Signal at RFIN from –20 dBm to 0 dBm, 10% to 90%, 1900 MHz"
+   ]
+  },
+  "response time: fall": {
+   "value": 31,
+   "unit": "us",
+   "cond": "nominal; RF input stepped from 0 dBm to -20 dBm, 90% to 10%, at 1900 MHz",
+   "cite": [
+    "L519: tF 31 µs",
+    "L520: Signal at RFIN from 0 dBm to –20 dBm, 90% to 10%, 1900 MHz"
+   ]
+  },
+  "turn-on time from shutdown": {
+   "value": 15,
+   "max": 19,
+   "unit": "us",
+   "cond": "EN low-to-high to OUT at 90%, RFIN = -10 dBm at 1900 MHz",
+   "cite": [
+    "L512: tON 15 19 µs",
+    "L513: EN LOW-HIGH transition to OUT at 90%"
+   ]
+  },
+  "supply voltage": {
+   "value": 2.7,
+   "min": 2.7,
+   "max": 5.0,
+   "unit": "V",
+   "cond": "recommended operating range; absolute maximum 5.5 V; the tables are at 2.7 V and 4.5 V",
+   "cite": [
+    "L213: Supply voltage 2.7 5 V",
+    "L182: Supply voltage VBAT – GND 5.5 V"
+   ]
+  },
+  "supply current, active": {
+   "value": 4.8,
+   "min": 3.7,
+   "max": 5.5,
+   "unit": "mA",
+   "cond": "EN high, no RF, 25 C",
+   "cite": "L250: Active mode: EN = HIGH, no signal present at RFIN 3.7 4.8 5.5"
+  },
+  "supply current, shutdown": {
+   "value": 0.0037,
+   "max": 0.0047,
+   "unit": "mA",
+   "cond": "EN low, no RF, VBAT = 2.7 V, 25 C (4.6 and 5.7 uA at 4.5 V)",
+   "cite": [
+    "L254: Shutdown: EN = LOW, no signal VBAT = 2.7 V 3.7 4.7",
+    "L256: VBAT = 4.5 V 4.6 5.7"
+   ]
+  },
+  "package ball pitch": {
+   "value": 0.4,
+   "unit": "mm",
+   "cond": "YFQ0006 drawing, 2 x 3 bumps; read from the drawing on PDF page 34 (bump 0.25 to 0.28 mm, recommended land 0.21 to 0.24 mm): the dimension is drawn, and is not in the text file",
+   "cite": [
+    "L2314: YFQ0006xxx",
+    "L2337: D: Max = 1.27 mm, Min = 1.21 mm"
+   ]
+  },
+  "package body": {
+   "value": "1.21 to 1.27 by 0.81 to 0.87",
+   "unit": "mm",
+   "cond": "D by E; height 0.600 +/- 0.075",
+   "cite": [
+    "L2337: D: Max = 1.27 mm, Min = 1.21 mm",
+    "L2339: E: Max = 0.87 mm, Min = 0.81 mm",
+    "L2322: 0.600±0.075"
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 12,
+   "unit": "dBm",
+   "cond": "absolute maximum; recommended operating maximum 5 dBm",
+   "cite": [
+    "L183: Input power 12 dBm",
+    "L216: RF input power −40 5 dBm"
+   ]
+  },
+  "absolute maximum DC voltage on RFIN": {
+   "value": 1,
+   "unit": "V",
+   "cond": "absolute maximum",
+   "cite": "L185: DC voltage 1 V"
+  },
+  "RF input resistance": {
+   "value": 50,
+   "min": 44,
+   "max": 56,
+   "unit": "ohm",
+   "cond": "RIN, 25 C; figure 7 plots resistance and reactance against frequency (not read here)",
+   "cite": [
+    "L279: RIN Input resistance 44 50 56 Ω",
+    "L667: Figure 7. RF Input Impedance vs. Frequency,"
+   ]
+  },
+  "output impedance": {
+   "value": 0.2,
+   "max": 2,
+   "unit": "ohm",
+   "cond": "EN high, RFIN = -10 dBm at 1900 MHz, 1 mA load, DC; 3 ohm maximum at the temperature extremes; high impedance in shutdown (leakage 50 nA maximum with OUT at 2 V)",
+   "cite": [
+    "L284: 0.2 2",
+    "L286: ROUT Output impedance EN = High, RFIN = –10 dBm, 1900 MHz, ILOAD = 1 Ω",
+    "L288: 3",
+    "L301: IOUT,SD 50 nA"
+   ]
+  },
+  "output pedestal": {
+   "value": 0.0015,
+   "max": 0.008,
+   "unit": "V",
+   "cond": "no input signal; maximum at the temperature extremes",
+   "cite": [
+    "L280: Minimum output voltage No input signal 1.5",
+    "L282: (pedestal) No input signal, limits apply at temperature extremes 0 8"
+   ]
+  },
+  "RF frequency range": {
+   "value": "50 to 8000",
+   "unit": "MHz",
+   "cond": "recommended operating conditions",
+   "cite": "L215: RF frequency 50 8000 MHz"
+  }
+ },
+ "notes": "Tables are for VBAT = 2.7 V and 4.5 V, 'worst of the 2'; L246: VBAT = 2.7 V and 4.5 V (worst of the 2 is specified),"
+}

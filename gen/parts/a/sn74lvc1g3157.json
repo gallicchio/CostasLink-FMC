@@ -1,0 +1,767 @@
+{
+ "key": "sn74lvc1g3157",
+ "value": "SN74LVC1G3157",
+ "mpn": "SN74LVC1G3157DCKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C38663",
+ "datasheet": {
+  "file": "datasheets/ti/sn74lvc1g3157.pdf",
+  "text": "datasheets/txt/sn74lvc1g3157.txt",
+  "doc": "SCES424O",
+  "date": "2025-06",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g3157.pdf"
+ },
+ "package": {
+  "name": "DCK (DCK0006A), SC70-6 (SOT, JEDEC MO-203 variation AB), 2.00 x 1.25 mm body, 0.65 mm pitch, 1.1 mm maximum height",
+  "pins": 6,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+  "cite": [
+   "L1301: SN74LVC1G3157DCKR Active Production SC70 (DCK) | 6",
+   "L106: Figure 4-2. DCK Package, 6-Pin SC70 (Top View)",
+   "L22: SC70 (DCK) (6) 2.00mm × 1.25mm",
+   "L2085: DCK0006A SCALE 5.600",
+   "L2104: 4X 0.65",
+   "L2086: SOT - 1.1 max height",
+   "L2151: 4. Falls within JEDEC MO-203 variation AB."
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "B2",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L138: B2 1 I/O Switch I/O. Set S high to enable."
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L139: GND 2 P Ground"
+  },
+  {
+   "num": "3",
+   "name": "B1",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L140: B1 3 I/O Switch I/O. Set S low to enable."
+  },
+  {
+   "num": "4",
+   "name": "A",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L141: A 4 I/O Common terminal"
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L142: VCC 5 P Power supply"
+  },
+  {
+   "num": "6",
+   "name": "S",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L143: S 6 I Select"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L285: VCC Supply voltage 1.65 5.5 V",
+    "L213: VCC (DBV, DCK) Supply voltage(2) -0.5 6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "S"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.75
+   },
+   "vil": {
+    "frac": 0.25
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6,
+   "above_rail": null,
+   "off_state": "not stated for VCC at 0 V: the sheet has no power-off (partial-power-down) specification; its 'Ioff' is the off-channel leakage with VCC at 1.65 V to 5.5 V (L474). What it does say about S: the recommended control input voltage is 0 V to 5.5 V whatever VCC is, the absolute maximum is a fixed 6 V, and the control input current row has '0 to 5.5' in its VCC column with the condition 0 <= VIN <= VCC | L289: VIN Control input voltage 0 5.5 V | L217: VIN (DBV, DCK) Control input voltage(2) (3) -0.5 6 V | L430: IIN Control input current 0 to 5.5 0 ≤ VIN ≤ VCC –40°C to +85°C ±1 µA",
+   "clamp_ma": 50,
+   "cite": [
+    "L291: High-level input voltage, control VCC = 1.65V to 1.95V VCC * 0.75 V",
+    "L293: input VCC = 2.3V to 5.5V VCC * 0.7 V",
+    "L295: Low-level input voltage, control VCC = 1.65V to 1.95V VCC * 0.25 V",
+    "L297: input VCC = 2.3V to 5.5V VCC * 0.3 V",
+    "L217: VIN (DBV, DCK) Control input voltage(2) (3) -0.5 6 V",
+    "L219: IIK Control input clamp current VIN < 0 -50 mA",
+    "L289: VIN Control input voltage 0 5.5 V"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": null,
+   "max_ma": 0.035,
+   "cond": "ICC, S = VCC or GND, VCC = 5.5 V. Only maxima are given: 1 uA at 25 C, 10 uA at -40 to +85 C, 35 uA at -40 to +125 C (the number used here). With S 0.6 V below VCC the device draws up to 500 uA more (delta ICC)",
+   "cite": [
+    "L445: –40°C to +125°C 35",
+    "L444: ICC 5.5 S = VCC or GND –40°C to +85°C 10 µA",
+    "L442: 25°C 1",
+    "L448: ΔICC IDD Max 5.5 S = VCC - 0.6 V –40°C to +85°C 500 µA"
+   ]
+  }
+ },
+ "defaults": "No power-up state of its own: the channel that is on follows S (S low: A to B1; S high: A to B2). The sheet does not describe the switch while VCC ramps | L1049: depending upon the control input. If the control input is low, B1 channel is selected. If the control input is high, B2 | L1050: channel is selected. | L1056: L B1 | L1057: H B2",
+ "sequencing": "VCC first, then the signals (a recommendation, in the application section) | L1088: The inputs can be analog or digital, but TI recommends waiting until VCC has ramped to a level in Section 5.4 | L1089: before applying any signals.",
+ "traps": [
+  "L218: VI/O Switch I/O voltage(2) (3) (4) (5) -0.5 VCC + 0.5V V IIK Control input clamp current VIN < 0 -50 mA => the absolute maximum on A, B1 and B2 is VCC + 0.5 V, not a fixed voltage (the quote runs on into the next row, IIK): with VCC at 0 V that is 0.5 V, so a signal present on a switch terminal while the part is unpowered is outside the rating unless its current is limited (footnote 3; port diode current 50 mA, L220)",
+  "L231: (3) The input negative-voltage and output voltage ratings may be exceeded if the input and output current ratings are observed. (4) This value is limited to 5.5 V maximum. => footnote 4 caps the VCC + 0.5 V of the switch terminals at 5.5 V; footnote 3 allows exceeding the voltage ratings only with the currents inside their ratings",
+  "L474: (7) Ioff is the same as IS(off) (off-state switch leakage current). => 'Ioff' in this sheet is the leakage of the channel that is switched off, measured with VCC at 1.65 V to 5.5 V (L422). It is not a power-off specification: nothing in the sheet says what A, B1, B2 or S do with VCC at 0 V (no isolation in power-down, no partial-power-down statement)",
+  "L1088: The inputs can be analog or digital, but TI recommends waiting until VCC has ramped to a level in Section 5.4 before applying any signals. => the only sequencing statement: supply up (1.65 V to 5.5 V) before signals are applied",
+  "L1090: and specification. The Select pin should not be left floating; either pull up or pull down with a resistor that can be overdriven by a GPIO. => S has no stated internal pull: it needs a pull-up or pull-down. Footnote 1 of the recommended conditions (L308) says unused inputs must be held at VCC or GND",
+  "L212: VCC (YZP, DSF. DTB. DRY, DRL) Supply voltage(2) -0.5 6.5 V VCC (DBV, DCK) Supply voltage(2) -0.5 6 V => in the DCK (and DBV) package the absolute maximum of VCC is 6 V, not the 6.5 V of the other packages; the same holds for the control input S (L217). The revision history lists 'ABS max supply voltage changed' under revision N (L1195) and the separation of the DBV and DCK specifications under revision O (L1190)",
+  "L447: Quiescent Device Current, ΔICC IDD Max 5.5 S = VCC - 0.6 V –40°C to +85°C 500 µA => an S high level 0.6 V below VCC (S driven from a lower-voltage logic rail) costs up to 500 uA of supply current, against 1 to 35 uA with S at a rail",
+  "L386: (DBV, DCK) ON-state switch –40°C to +125°C 65 rrange resistance over signal 0 ≤ VBn ≤ VCC Ω range(2) (3) 25°C 25 => over the whole signal range 0 to VCC the on-resistance of the DCK part is far above the 6 ohm headline: up to 200 ohm at VCC 1.65 V, 65 ohm at 2.3 V, 25 ohm at 3 V, 15 ohm at 4.5 V (three layout lines of the rrange block run together in the quote)",
+  "L285: VCC Supply voltage 1.65 5.5 V Switch input or output voltage VI/O 0 VCC V => the recommended analog signal range is 0 V to VCC ('Max of VCC', L288): no signal below ground or above the supply",
+  "L467: (2) Measured by the voltage drop between I/O pins at the indicated current through the switch. ON-state resistance is determined by the lower of the voltages on the two (A or B) ports. => the rON rows with VI = VCC (signal at the top rail) are the large ones: 50 ohm max at 1.65 V, 30 at 2.3 V, 20 at 3 V, 15 at 4.5 V"
+ ],
+ "figures": {
+  "channel connected to A, S low": {
+   "value": "B1",
+   "unit": "",
+   "cond": "control input low",
+   "cite": [
+    "L1056: L B1",
+    "L1049: If the control input is low, B1 channel is selected.",
+    "L140: B1 3 I/O Switch I/O. Set S low to enable."
+   ]
+  },
+  "channel connected to A, S high": {
+   "value": "B2",
+   "unit": "",
+   "cond": "control input high",
+   "cite": [
+    "L1057: H B2",
+    "L1049: If the control input is high, B2",
+    "L1050: channel is selected.",
+    "L138: B2 1 I/O Switch I/O. Set S high to enable."
+   ]
+  },
+  "supply VCC, recommended": {
+   "value": [
+    1.65,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": "L285: VCC Supply voltage 1.65 5.5 V"
+  },
+  "supply VCC, absolute maximum (DBV, DCK)": {
+   "value": 6,
+   "unit": "V max (-0.5 V min)",
+   "cond": "the DBV and DCK row; the other packages' row says 6.5 V",
+   "cite": [
+    "L213: VCC (DBV, DCK) Supply voltage(2) -0.5 6 V",
+    "L212: VCC (YZP, DSF. DTB. DRY, DRL) Supply voltage(2) -0.5 6.5 V"
+   ]
+  },
+  "control input S, absolute maximum (DBV, DCK)": {
+   "value": 6,
+   "unit": "V max (-0.5 V min), a fixed voltage, not relative to VCC",
+   "cond": "the DBV and DCK row",
+   "cite": "L217: VIN (DBV, DCK) Control input voltage(2) (3) -0.5 6 V"
+  },
+  "control input S, recommended range": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max, whatever VCC is",
+   "cond": "",
+   "cite": "L289: VIN Control input voltage 0 5.5 V"
+  },
+  "switch terminals A, B1, B2, absolute maximum above VCC": {
+   "value": 0.5,
+   "unit": "V above VCC (written 'VCC + 0.5V'); -0.5 V min; footnote 4: limited to 5.5 V maximum",
+   "cond": "footnote 3: may be exceeded if the current ratings are observed",
+   "cite": [
+    "L218: VI/O Switch I/O voltage(2) (3) (4) (5) -0.5 VCC + 0.5V V",
+    "L232: (4) This value is limited to 5.5 V maximum.",
+    "L231: (3) The input negative-voltage and output voltage ratings may be exceeded if the input and output current ratings are observed."
+   ]
+  },
+  "analog signal range on A, B1, B2, recommended": {
+   "value": 0,
+   "unit": "V min; the maximum is VCC",
+   "cond": "'Switch input or output voltage (Max of VCC)'",
+   "cite": [
+    "L287: VI/O 0 VCC V",
+    "L286: Switch input or output voltage",
+    "L288: (Max of VCC)",
+    "L11: allows signals with amplitudes of up to VCC (peak) to"
+   ]
+  },
+  "control input clamp current, absolute maximum": {
+   "value": -50,
+   "unit": "mA",
+   "cond": "VIN < 0",
+   "cite": "L219: IIK Control input clamp current VIN < 0 -50 mA"
+  },
+  "switch terminal diode current, absolute maximum": {
+   "value": 50,
+   "unit": "mA, either sign",
+   "cond": "VI/O < 0 or VI/O > VCC",
+   "cite": "L220: II/OK I/O port diode current VI/O < 0 or VI/O > VCC -50 50 mA"
+  },
+  "on-state switch current, absolute maximum": {
+   "value": 128,
+   "unit": "mA, either sign",
+   "cond": "VI/O = 0 to VCC",
+   "cite": "L221: II/O On-state switch current(6) VI/O = 0 to VCC -128 128 mA"
+  },
+  "continuous current through VCC or GND, absolute maximum": {
+   "value": 100,
+   "unit": "mA, either sign",
+   "cond": "",
+   "cite": "L222: Continuous current through VCC or GND -100 100 mA"
+  },
+  "S VIH min, VCC = 1.65 V to 1.95 V": {
+   "value": 0.75,
+   "unit": "x VCC",
+   "cond": "",
+   "cite": "L291: High-level input voltage, control VCC = 1.65V to 1.95V VCC * 0.75 V"
+  },
+  "S VIH min, VCC = 2.3 V to 5.5 V": {
+   "value": 0.7,
+   "unit": "x VCC",
+   "cond": "",
+   "cite": "L293: input VCC = 2.3V to 5.5V VCC * 0.7 V"
+  },
+  "S VIL max, VCC = 1.65 V to 1.95 V": {
+   "value": 0.25,
+   "unit": "x VCC",
+   "cond": "",
+   "cite": "L295: Low-level input voltage, control VCC = 1.65V to 1.95V VCC * 0.25 V"
+  },
+  "S VIL max, VCC = 2.3 V to 5.5 V": {
+   "value": 0.3,
+   "unit": "x VCC",
+   "cond": "",
+   "cite": "L297: input VCC = 2.3V to 5.5V VCC * 0.3 V"
+  },
+  "S input transition rate, maximum, VCC = 1.8 V and 2.5 V": {
+   "value": 20,
+   "unit": "ns/V max",
+   "cond": "",
+   "cite": [
+    "L298: VCC = 1.8 ± 0.15V 20",
+    "L299: VCC = 2.5 ± 0.2V 20"
+   ]
+  },
+  "S input transition rate, maximum, VCC = 3.3 V and 5 V": {
+   "value": 10,
+   "unit": "ns/V max",
+   "cond": "",
+   "cite": [
+    "L301: VCC = 3.3V ± 0.3V 10",
+    "L302: VCC = 5V ± 0.5V 10"
+   ]
+  },
+  "on-resistance rON, VCC = 1.65 V, VI = 0 V, IO = 4 mA": {
+   "value": 20,
+   "typ": 11,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 1.65 V, VI = 0 V, IO = 4 mA",
+   "cite": [
+    "L327: VI = 0 V IO = 4 mA –40°C to +85°C 20",
+    "L328: –40°C to +125°C 20",
+    "L326: 25°C 11",
+    "L329: 1.65"
+   ]
+  },
+  "on-resistance rON, VCC = 1.65 V, VI = 1.65 V, IO = -4 mA": {
+   "value": 50,
+   "typ": 15,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 1.65 V, VI = 1.65 V, IO = -4 mA",
+   "cite": [
+    "L331: VI = 1.65 IO = -4 mA –40°C to +85°C 50",
+    "L332: –40°C to +125°C 50",
+    "L330: 25°C 15",
+    "L329: 1.65"
+   ]
+  },
+  "on-resistance rON, VCC = 2.3 V, VI = 0 V, IO = 8 mA": {
+   "value": 12,
+   "typ": 8,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 2.3 V, VI = 0 V, IO = 8 mA",
+   "cite": [
+    "L334: VI = 0 V IO = 8 mA –40°C to +85°C 12",
+    "L335: –40°C to +125°C 12",
+    "L333: 25°C 8",
+    "L336: 2.3"
+   ]
+  },
+  "on-resistance rON, VCC = 2.3 V, VI = 2.3 V, IO = -8 mA": {
+   "value": 30,
+   "typ": 11,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 2.3 V, VI = 2.3 V, IO = -8 mA",
+   "cite": [
+    "L338: VI = 2.3 V IO = -8 mA –40°C to +85°C 30",
+    "L339: –40°C to +125°C 30",
+    "L337: 25°C 11",
+    "L336: 2.3"
+   ]
+  },
+  "on-resistance rON, VCC = 3 V, VI = 0 V, IO = 24 mA": {
+   "value": 9,
+   "typ": 7,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 3 V, VI = 0 V, IO = 24 mA",
+   "cite": [
+    "L342: ON-state switch resistance(2) VI = 0 V IO = 24 mA –40°C to +85°C 9 Ω",
+    "L343: –40°C to +125°C 9",
+    "L340: 25°C 7",
+    "L344: 3"
+   ]
+  },
+  "on-resistance rON, VCC = 3 V, VI = 3 V, IO = -24 mA": {
+   "value": 20,
+   "typ": 9,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 3 V, VI = 3 V, IO = -24 mA",
+   "cite": [
+    "L346: VI = 3 V IO = -24 mA –40°C to +85°C 20",
+    "L347: –40°C to +125°C 20",
+    "L345: 25°C 9",
+    "L344: 3"
+   ]
+  },
+  "on-resistance rON, VCC = 4.5 V, VI = 0 V, IO = 30 mA": {
+   "value": 7,
+   "typ": 6,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 4.5 V, VI = 0 V, IO = 30 mA",
+   "cite": [
+    "L349: VI = 0 V IO = 30 mA –40°C to +85°C 7",
+    "L350: –40°C to +125°C 7",
+    "L348: 25°C 6",
+    "L352: 4.5"
+   ]
+  },
+  "on-resistance rON, VCC = 4.5 V, VI = 2.4 V, IO = 30 mA": {
+   "value": 12,
+   "typ": 7,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 4.5 V, VI = 2.4 V, IO = 30 mA",
+   "cite": [
+    "L352: 4.5 VI = 2.4 V IO = 30 mA –40°C to +85°C 12",
+    "L353: –40°C to +125°C 12",
+    "L351: 25°C 7",
+    "L352: 4.5"
+   ]
+  },
+  "on-resistance rON, VCC = 4.5 V, VI = 4.5 V, IO = -30 mA": {
+   "value": 15,
+   "typ": 7,
+   "unit": "ohm; value is the max at -40 to +85 C and at -40 to +125 C, typ is at 25 C",
+   "cond": "VCC = 4.5 V, VI = 4.5 V, IO = -30 mA",
+   "cite": [
+    "L355: VI = 4.5 V IO = -30 mA –40°C to +85°C 15",
+    "L356: –40°C to +125°C 15",
+    "L354: 25°C 7",
+    "L352: 4.5"
+   ]
+  },
+  "on-resistance over the signal range, rrange (DBV, DCK), VCC = 1.65 V, IA = -4 mA": {
+   "value": 200,
+   "unit": "ohm max, at 25 C and over temperature (the same number in all three rows)",
+   "cond": "VCC = 1.65 V, IA = -4 mA, 0 <= VBn <= VCC; specified by design",
+   "cite": [
+    "L382: 1.65 IA = -4 mA –40°C to +85°C 200",
+    "L383: –40°C to +125°C 200",
+    "L381: 25°C 200",
+    "L386: (DBV, DCK) ON-state switch",
+    "L387: rrange resistance over signal 0 ≤ VBn ≤ VCC Ω"
+   ]
+  },
+  "on-resistance over the signal range, rrange (DBV, DCK), VCC = 2.3 V, IA = -8 mA": {
+   "value": 65,
+   "unit": "ohm max, at 25 C and over temperature (the same number in all three rows)",
+   "cond": "VCC = 2.3 V, IA = -8 mA, 0 <= VBn <= VCC; specified by design",
+   "cite": [
+    "L385: 2.3 IA = -8 mA –40°C to +85°C 65",
+    "L386: (DBV, DCK) ON-state switch –40°C to +125°C 65",
+    "L384: 25°C 65",
+    "L386: (DBV, DCK) ON-state switch",
+    "L387: rrange resistance over signal 0 ≤ VBn ≤ VCC Ω"
+   ]
+  },
+  "on-resistance over the signal range, rrange (DBV, DCK), VCC = 3 V, IA = -24 mA": {
+   "value": 25,
+   "unit": "ohm max, at 25 C and over temperature (the same number in all three rows)",
+   "cond": "VCC = 3 V, IA = -24 mA, 0 <= VBn <= VCC; specified by design",
+   "cite": [
+    "L389: 3 IA = -24 mA –40°C to +85°C 25",
+    "L390: –40°C to +125°C 25",
+    "L388: range(2) (3) 25°C 25",
+    "L386: (DBV, DCK) ON-state switch",
+    "L387: rrange resistance over signal 0 ≤ VBn ≤ VCC Ω"
+   ]
+  },
+  "on-resistance over the signal range, rrange (DBV, DCK), VCC = 4.5 V, IA = -30 mA": {
+   "value": 15,
+   "unit": "ohm max, at 25 C and over temperature (the same number in all three rows)",
+   "cond": "VCC = 4.5 V, IA = -30 mA, 0 <= VBn <= VCC; specified by design",
+   "cite": [
+    "L392: 4.5 IA = -30 mA –40°C to +85°C 15",
+    "L393: –40°C to +125°C 15",
+    "L391: 25°C 15",
+    "L386: (DBV, DCK) ON-state switch",
+    "L387: rrange resistance over signal 0 ≤ VBn ≤ VCC Ω"
+   ]
+  },
+  "on-resistance, headline": {
+   "value": 6,
+   "unit": "ohm typ",
+   "cond": "VCC = 4.5 V (features list)",
+   "cite": [
+    "L16: Low ON-state resistance, typically approximately",
+    "L17: 6Ω (VCC = 4.5V)"
+   ]
+  },
+  "switch OFF leakage 'Ioff' (the same as IS(off)), 25 C": {
+   "value": 0.1,
+   "unit": "uA max, either sign (0.05 typ)",
+   "cond": "VCC 1.65 V to 5.5 V, 0 <= VI, VO <= VCC: the supply is ON; this is not a power-off figure",
+   "cite": [
+    "L421: 25°C ±0.05 ±0.1",
+    "L422: Ioff (7) Switch OFF leakage current 1.65 to 5.5 0 ≤ VI , VO ≤ VCC –40°C to +85°C ±1 µA",
+    "L474: (7) Ioff is the same as IS(off) (off-state switch leakage current)."
+   ]
+  },
+  "switch OFF leakage 'Ioff', over temperature": {
+   "value": 1,
+   "unit": "uA max, either sign",
+   "cond": "VCC 1.65 V to 5.5 V, -40 to +85 C and -40 to +125 C",
+   "cite": [
+    "L422: Ioff (7) Switch OFF leakage current 1.65 to 5.5 0 ≤ VI , VO ≤ VCC –40°C to +85°C ±1 µA",
+    "L423: –40°C to +125°C ±1"
+   ]
+  },
+  "switch ON leakage IS(on)": {
+   "value": 1,
+   "unit": "uA max over temperature, either sign (0.1 max at 25 C)",
+   "cond": "VCC = 5.5 V, VI = VCC or GND, VO open",
+   "cite": [
+    "L426: IS(on) 5.5 VI = VCC or GND, VO = Open –40°C to +85°C ±1 µA",
+    "L424: 25°C ±0.1",
+    "L428: –40°C to +125°C ±1"
+   ]
+  },
+  "control input current IIN": {
+   "value": 1,
+   "unit": "uA max over temperature, either sign (0.05 typ, 0.1 max at 25 C)",
+   "cond": "the VCC column of this row reads '0 to 5.5'; 0 <= VIN <= VCC",
+   "cite": [
+    "L430: IIN Control input current 0 to 5.5 0 ≤ VIN ≤ VCC –40°C to +85°C ±1 µA",
+    "L429: 25°C ±0.05 ±0.1",
+    "L431: –40°C to +125°C ±1"
+   ]
+  },
+  "supply current ICC, 25 C": {
+   "value": 1,
+   "unit": "uA max",
+   "cond": "VCC = 5.5 V, S = VCC or GND; no typical is given",
+   "cite": [
+    "L442: 25°C 1",
+    "L444: ICC 5.5 S = VCC or GND –40°C to +85°C 10 µA"
+   ]
+  },
+  "supply current ICC, -40 to +85 C": {
+   "value": 10,
+   "unit": "uA max",
+   "cond": "VCC = 5.5 V, S = VCC or GND",
+   "cite": "L444: ICC 5.5 S = VCC or GND –40°C to +85°C 10 µA"
+  },
+  "supply current ICC, -40 to +125 C": {
+   "value": 35,
+   "unit": "uA max",
+   "cond": "VCC = 5.5 V, S = VCC or GND",
+   "cite": [
+    "L445: –40°C to +125°C 35",
+    "L443: Supply current"
+   ]
+  },
+  "added supply current, S at VCC - 0.6 V (delta ICC)": {
+   "value": 500,
+   "unit": "uA max, 25 C and over temperature",
+   "cond": "VCC = 5.5 V",
+   "cite": [
+    "L448: ΔICC IDD Max 5.5 S = VCC - 0.6 V –40°C to +85°C 500 µA",
+    "L446: 25°C 500",
+    "L449: –40°C to +125°C 500",
+    "L447: Quiescent Device Current,"
+   ]
+  },
+  "break-before-make time TB-M, VCC = 1.8 V": {
+   "value": 0.5,
+   "unit": "ns min",
+   "cond": "DBV, DCK; the same in the -40 to +85 C table (L512) and the -40 to +125 C table",
+   "cite": [
+    "L541: 1.8 V ± 0.15 V 0.5",
+    "L543: TB-M Break before make time ns",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)",
+    "L512: 1.8 V ± 0.15 V 0.5"
+   ]
+  },
+  "break-before-make time TB-M, VCC = 2.5 V": {
+   "value": 0.5,
+   "unit": "ns min",
+   "cond": "DBV, DCK; both temperature tables",
+   "cite": [
+    "L542: 2.5 V ± 0.2 V 0.5",
+    "L513: 2.5 V ± 0.2 V 0.5"
+   ]
+  },
+  "break-before-make time TB-M, VCC = 3.3 V": {
+   "value": 0.5,
+   "unit": "ns min",
+   "cond": "DBV, DCK; both temperature tables",
+   "cite": [
+    "L544: 3.3 V ± 0.3 V 0.5",
+    "L515: 3.3 V ± 0.3 V 0.5"
+   ]
+  },
+  "break-before-make time TB-M, VCC = 5 V": {
+   "value": 0.5,
+   "unit": "ns min",
+   "cond": "DBV, DCK; both temperature tables",
+   "cite": [
+    "L545: 5 V ± 0.5 V 0.5",
+    "L516: 5 V ± 0.5 V 0.5"
+   ]
+  },
+  "break-before-make, feature": {
+   "value": "specified",
+   "unit": "",
+   "cond": "",
+   "cite": "L11: Specified break-before-make switching"
+  },
+  "enable time ten (S to Bn), VCC = 1.8 V": {
+   "value": 24.5,
+   "min": 1,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L529: 1.8 V ± 0.15 V 1 24.5",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "enable time ten (S to Bn), VCC = 2.5 V": {
+   "value": 14.5,
+   "min": 1,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L530: 2.5 V ± 0.2 V 1 14.5",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "enable time ten (S to Bn), VCC = 3.3 V": {
+   "value": 8,
+   "min": 2.5,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L532: 3.3 V ± 0.3 V 2.5 8",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "enable time ten (S to Bn), VCC = 5 V": {
+   "value": 7,
+   "min": 1.7,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L533: 5 V ± 0.5 V 1.7 7",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "disable time tdis (S to Bn), VCC = 1.8 V": {
+   "value": 13.5,
+   "min": 2.5,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L535: 1.8 V ± 0.15 V 2.5 13.5",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "disable time tdis (S to Bn), VCC = 2.5 V": {
+   "value": 8,
+   "min": 2,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L537: 2.5 V ± 0.2 V 2 8",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "disable time tdis (S to Bn), VCC = 3.3 V": {
+   "value": 6.5,
+   "min": 1.5,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L539: 3.3 V ± 0.3 V 1.5 6.5",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "disable time tdis (S to Bn), VCC = 5 V": {
+   "value": 5,
+   "min": 0.8,
+   "unit": "ns; value is the max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L540: 5 V ± 0.5 V 0.8 5",
+    "L519: 5.7 Switching Characteristics 125C (DBV, DCK)"
+   ]
+  },
+  "propagation delay tpd (A or Bn to Bn or A), VCC = 1.8 V": {
+   "value": 2,
+   "unit": "ns max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L524: 1.8 V ± 0.15 V 2",
+    "L526: tpd RL = 250Ω, CL = 50pF, Vload = VCC A or Bn Bn or A ns"
+   ]
+  },
+  "propagation delay tpd (A or Bn to Bn or A), VCC = 2.5 V": {
+   "value": 1.2,
+   "unit": "ns max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L525: 2.5 V ± 0.2 V 1.2",
+    "L526: tpd RL = 250Ω, CL = 50pF, Vload = VCC A or Bn Bn or A ns"
+   ]
+  },
+  "propagation delay tpd (A or Bn to Bn or A), VCC = 3.3 V": {
+   "value": 0.8,
+   "unit": "ns max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L527: 3.3 V ± 0.3 V 0.8",
+    "L526: tpd RL = 250Ω, CL = 50pF, Vload = VCC A or Bn Bn or A ns"
+   ]
+  },
+  "propagation delay tpd (A or Bn to Bn or A), VCC = 5 V": {
+   "value": 0.5,
+   "unit": "ns max",
+   "cond": "DBV, DCK; TA -40 to +125 C; RL = 250 ohm, CL = 50 pF",
+   "cite": [
+    "L528: 5 V ± 0.5 V 0.5",
+    "L526: tpd RL = 250Ω, CL = 50pF, Vload = VCC A or Bn Bn or A ns"
+   ]
+  },
+  "frequency response (-3 dB), switch on": {
+   "value": 340,
+   "unit": "MHz typ (the NOM column)",
+   "cond": "RL = 50 ohm, VCC 1.65 V to 4.5 V (all four rows)",
+   "cite": [
+    "L627: 1.65 V 340",
+    "L628: Frequency 2.3 V 340",
+    "L631: sine wave 3V 340",
+    "L633: 4.5 V 340",
+    "L684: (1) Set fin to 0 dBm and provide a bias of 0.4 V. Increase fin frequency until the gain is 3 dB below the insertion loss."
+   ]
+  },
+  "crosstalk between switches at 10 MHz": {
+   "value": -54,
+   "unit": "dB typ (the NOM column)",
+   "cond": "RL = 50 ohm, all four VCC rows",
+   "cite": [
+    "L634: 1.65 V -54",
+    "L640: 4.5 V -54"
+   ]
+  },
+  "feed-through attenuation, switch off, at 10 MHz": {
+   "value": -57,
+   "unit": "dB typ (the NOM column)",
+   "cond": "CL = 5 pF, RL = 50 ohm, all four VCC rows",
+   "cite": [
+    "L641: 1.65 V -57",
+    "L645: 4.5 V -57"
+   ]
+  },
+  "charge injection, VCC = 3.3 V": {
+   "value": 3,
+   "unit": "pC typ (the NOM column)",
+   "cond": "CL = 0.1 nF, RL = 1 Mohm",
+   "cite": "L647: CL = 0.1 nF, RL = 1 3.3 V 3"
+  },
+  "charge injection, VCC = 5 V": {
+   "value": 7,
+   "unit": "pC typ (the NOM column)",
+   "cond": "CL = 0.1 nF, RL = 1 Mohm",
+   "cite": "L649: 5V 7"
+  },
+  "control input capacitance CI": {
+   "value": 2.7,
+   "unit": "pF typ",
+   "cond": "VCC = 5 V",
+   "cite": "L452: CI 5 S (VDD/2) –40°C to +85°C 2.7 pF"
+  },
+  "switch capacitance, off, Cio(off)": {
+   "value": 5.2,
+   "unit": "pF typ",
+   "cond": "Bn, VCC = 5 V",
+   "cite": "L456: Cio(off) capacitance 5 Bn (VDD/2) –40°C to +85°C 5.2 pF"
+  },
+  "switch capacitance, on, Cio(on)": {
+   "value": 17.3,
+   "unit": "pF typ",
+   "cond": "A or Bn, VCC = 5 V",
+   "cite": [
+    "L459: Bn (VDD/2) –40°C to +85°C 17.3",
+    "L463: A (VDD/2) –40°C to +85°C 17.3"
+   ]
+  },
+  "operating temperature, DCK": {
+   "value": [
+    -40,
+    125
+   ],
+   "unit": "C, min and max",
+   "cond": "all packages but the BGA",
+   "cite": [
+    "L305: -40 125",
+    "L304: All other packages (DBV, DCK,"
+   ]
+  },
+  "thermal resistance junction to ambient, DCK": {
+   "value": 286.4,
+   "unit": "C/W",
+   "cond": "second number of the row: the DCK (SC70) column",
+   "cite": [
+    "L251: RθJA 258.2 286.4 244.1 284.2 324.5 129.4 °C/W",
+    "L247: DCK (SC70)"
+   ]
+  }
+ },
+ "notes": "Transcribed from Texas Instruments SCES424O (revised June 2025). JLCPCB code: the code the coordinator first gave, C2681224, is NOT Texas Instruments' part. According to the coordinator's brief, JLCPCB lists C2681224 as 'SN74LVC1G3157DCKR' made by UMW (Youtai Semiconductor), a different maker's part of the same name with its own data sheet (JLCPCB's listing gives it 12 ohm; stock 132901 on 2026-11-25), and Texas Instruments' SN74LVC1G3157DCKR is C38663 (SC-70-6, stock 101233 on 2026-11-25). This definition is transcribed from TI's data sheet, so lcsc is C38663; nothing here describes the UMW part. Package: the sheet covers DBV, DCK, DRL, DRY, DSF, DTB and YZP; pin numbers are from Table 4-1, whose single number column serves 'SOT-23, SC70, SON, X2SON, or SOT' (L135 to L137), and from figure 4-2 (DCK); the YZP ball table 4-2 was not used. Where the sheet has separate rows or tables for '(DBV, DCK)' those were used: absolute maximum of VCC and of the control input (6 V, not 6.5 V), rrange, the switching tables 5.6 and 5.7, THD. The rON table was settled from the rendered page 7: the 25 C number of each block is in the TYP column and the two over-temperature numbers are in the MAX column; the rrange numbers are all in the MAX column. Logic entry for S: the worst rows (VIH 0.75 x VCC and VIL 0.25 x VCC, both at VCC 1.65 V to 1.95 V); at 2.3 V to 5.5 V they are 0.7 and 0.3 x VCC; all four rows are under figures. The electrical-characteristics table's footnote 1 reads 'TA = 25C' (L466) under a heading 'Over operating free-air temperature range'; the rows carry their own temperature columns, which is what was transcribed. The sheet gives no typical supply current. Delta-rON and rON flatness rows (L394 to L420) and the YZP/DSF/DTB/DRY/DRL tables were not transcribed. Sequencing and power-off: searched for 'Ioff', 'power-down', 'power down', 'powered', 'VCC = 0', 'partial': only the off-channel leakage called Ioff and the application-section sentence at L1088. The KiCad footprint SOT-363_SC-70-6 names JEDEC MO-203 variant AB, which the sheet's DCK0006A drawing says it falls within, at the same 0.65 mm pitch; it was chosen by name and size, not checked pad by pad against the land pattern (pads 0.9 x 0.4 mm on a 2.2 mm row spacing, L2165 to L2178)."
+}

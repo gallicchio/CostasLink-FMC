@@ -1,0 +1,286 @@
+{
+ "key": "tca6408a",
+ "mpn": "TCA6408ARGTR",
+ "package": {
+  "name": "RGT Package, 16-Pin VQFN (VQFN (16), 3.00 mm × 3.00 mm)",
+  "pins": 16,
+  "exposed_pad": "Drawn as 'Thermal Pad' in Figure 5-2 but not in the pin table; the sheet names no net for it. The RGT0016A outline says the package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+  "cite": "L2023: TCA6408ARGTR Active Production VQFN (RGT) | 16 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "RESET",
+   "kind": "in",
+   "cite": "L238: RESET 3 1"
+  },
+  {
+   "num": "2",
+   "name": "P0",
+   "kind": "io",
+   "cite": "L202: P0 4 2"
+  },
+  {
+   "num": "3",
+   "name": "P1",
+   "kind": "io",
+   "cite": "L205: P1 5 3"
+  },
+  {
+   "num": "4",
+   "name": "P2",
+   "kind": "io",
+   "cite": "L208: P2 6 4"
+  },
+  {
+   "num": "5",
+   "name": "P3",
+   "kind": "io",
+   "cite": "L211: P3 7 5"
+  },
+  {
+   "num": "6",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L199: GND 8 6 Ground"
+  },
+  {
+   "num": "7",
+   "name": "P4",
+   "kind": "io",
+   "cite": "L214: P4 9 7"
+  },
+  {
+   "num": "8",
+   "name": "P5",
+   "kind": "io",
+   "cite": "L229: P5 10 8"
+  },
+  {
+   "num": "9",
+   "name": "P6",
+   "kind": "io",
+   "cite": "L232: P6 11 9"
+  },
+  {
+   "num": "10",
+   "name": "P7",
+   "kind": "io",
+   "cite": "L235: P7 12 10"
+  },
+  {
+   "num": "11",
+   "name": "INT",
+   "kind": "od",
+   "cite": "L200: INT 13 11 Interrupt output. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "12",
+   "name": "SCL",
+   "kind": "in",
+   "cite": "L240: SCL 14 12 Serial clock bus. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "13",
+   "name": "SDA",
+   "kind": "od",
+   "cite": "L241: SDA 15 13 Serial data bus. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "14",
+   "name": "VCCP",
+   "kind": "pwr",
+   "cite": "L245: VCCP 16 14 Supply voltage of TCA6408A for P-ports"
+  },
+  {
+   "num": "15",
+   "name": "VCCI",
+   "kind": "pwr",
+   "cite": "L243: VCCI 1 15"
+  },
+  {
+   "num": "16",
+   "name": "ADDR",
+   "kind": "in",
+   "cite": "L198: ADDR 2 16 Address input. Connect directly to VCCP or ground."
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "pas",
+   "cite": "L172: P1 3 Pad 10 P7"
+  }
+ ],
+ "supplies": {
+  "VCCI": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L297: VCCI Supply voltage for I2C pins 1.65 5.5 V",
+    "L261: VCCI Supply voltage for I2C pins –0.5 6.5 V"
+   ]
+  },
+  "VCCP": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L298: VCCP Supply voltage for P-ports 1.65 5.5",
+    "L262: VCCP Supply voltage for P-ports –0.5 6.5 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "ADDR",
+    "RESET",
+    "SCL",
+    "SDA",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "absolute maximum input voltage VI (the negative rating may be exceeded if the current ratings are observed)",
+   "value": "–0.5 to 6.5 V",
+   "cite": "L263: VI Input voltage(2) –0.5 6.5 V"
+  },
+  {
+   "pins": [
+    "INT",
+    "SDA",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "absolute maximum output voltage VO (may be exceeded if the current ratings are observed)",
+   "value": "–0.5 to 6.5 V",
+   "cite": "L264: VO Output voltage(2) –0.5 6.5 V"
+  },
+  {
+   "pins": [
+    "ADDR",
+    "RESET",
+    "SCL"
+   ],
+   "what": "absolute maximum input clamp current IIK, VI < 0",
+   "value": "±20 mA",
+   "cite": "L265: IIK Input clamp current ADDR, RESET, SCL VI < 0 ±20 mA"
+  },
+  {
+   "pins": [
+    "INT"
+   ],
+   "what": "absolute maximum output clamp current IOK, VO < 0",
+   "value": "±20 mA",
+   "cite": "L266: IOK Output clamp current INT VO < 0 ±20 mA"
+  },
+  {
+   "pins": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "absolute maximum input/output clamp current IIOK, VO < 0 or VO > VCCP",
+   "value": "±20 mA",
+   "cite": "L267: P-port VO < 0 or VO > VCCP ±20"
+  },
+  {
+   "pins": [
+    "SDA"
+   ],
+   "what": "absolute maximum input/output clamp current IIOK, VO < 0 or VO > VCCI",
+   "value": "±20 mA",
+   "cite": "L269: SDA VO < 0 or VO > VCCI ±20"
+  },
+  {
+   "pins": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "absolute maximum continuous output low current IOL, VO = 0 to VCCP",
+   "value": "50 mA",
+   "cite": "L270: Continuous output low current P-port VO = 0 to VCCP 50"
+  },
+  {
+   "pins": [
+    "SDA",
+    "INT"
+   ],
+   "what": "absolute maximum continuous output low current IOL, VO = 0 to VCCI",
+   "value": "25 mA",
+   "cite": "L272: Continuous output low current SDA, INT VO = 0 to VCCI 25"
+  },
+  {
+   "pins": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "absolute maximum continuous output high current IOH, VO = 0 to VCCP",
+   "value": "50 mA",
+   "cite": "L273: IOH Continuous output high current P-port VO = 0 to VCCP 50 mA"
+  },
+  {
+   "pins": [
+    "SCL",
+    "SDA"
+   ],
+   "what": "recommended high-level input voltage VIH",
+   "value": "0.7 × VCCI to VCCI",
+   "cite": "L299: SCL, SDA 0.7 × VCCI VCCI"
+  },
+  {
+   "pins": [
+    "RESET"
+   ],
+   "what": "recommended high-level input voltage VIH",
+   "value": "0.7 × VCCI to 5.5 V",
+   "cite": "L300: VIH High-level input voltage RESET 0.7 × VCCI 5.5 V"
+  },
+  {
+   "pins": [
+    "ADDR",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "what": "recommended high-level input voltage VIH",
+   "value": "0.7 × VCCP to 5.5 V",
+   "cite": "L301: ADDR, P7–P0 0.7 × VCCP 5.5"
+  }
+ ],
+ "notes": "The sheet covers PW (TSSOP-16), RGT (VQFN-16) and RSV (UQFN-16). Table 5-1 has two number columns, 'TSSOP' and 'UQFN, VQFN', which differ; used the 'UQFN, VQFN' column (L194-L245), checked against Figure 5-2 (L159-L183: left 1 RESET, 2 P0, 3 P1, 4 P2; bottom 5 P3, 6 GND, 7 P4, 8 P5; right 9 P6, 10 P7, 11 INT, 12 SCL; top 13 SDA, 14 VCCP, 15 VCCI, 16 ADDR). The thermal pad has no entry in the pin table and the sheet does not say what net to tie it to (kind pas; citation is the drawing label, 'Thermal' on L171 and 'Pad' on L172). INT is an open-drain interrupt output; SDA is the bidirectional open-drain data line (kind od, it is also an input); SCL is an input. All three need pull-ups to VCCI. RESET is active low and referenced to VCCI; ADDR and the P-ports are referenced to VCCP. P-ports are push-pull and are inputs at power on."
+}

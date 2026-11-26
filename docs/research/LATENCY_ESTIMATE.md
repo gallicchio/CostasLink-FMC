@@ -1,0 +1,61 @@
+# The module's latency: an estimate, piece by piece (2026-11-25)
+
+**Nothing here is measured on this board: it is not built.** Each piece says where its figure comes from. Rev A's
+column is from its bench (`bringup/LATENCY.md` in the rev A repository). The requirement numbers are PLAN.md
+section 4's.
+
+## The two legs the protocol needs, on a ZCU102 or a Kria K26
+
+**Challenge in to trigger out** (requirement 11): the receive jack to a trigger jack.
+
+| piece | figure | from |
+|---|---|---|
+| receive RF: jack, filter bank's through path, LNA, attenuator, gain, demodulator | about 1.3 ns | est, from rev A's 1.1 ns with one part more |
+| the received edge reaching its threshold | about 1 ns | est: 0.3 of a 3 to 4 ns edge (requirement 1). **The largest unknown**: rev A's edge was 12 to 16 ns against 6.6 by its model |
+| comparator (TLV3801) | 0.23 ns | its data sheet, typical at 50 mV of overdrive |
+| comparator to the FPGA's pin | about 0.3 ns | est: 40 mm of pair and the connector |
+| FPGA, pin to pin | 2.5 to 2.8 ns | Vivado's 4.0 to 4.1 ns at the slow corner, scaled by what rev A's bench found against its own slow-corner figure |
+| FPGA's pin to the trigger driver | about 0.3 ns | est |
+| trigger driver | 1 to 5 ns | by which driver: a translator and a gate driver about 4 to 5 ns (data sheets), a fast amplifier about 1 ns (est); `docs/DESIGN_NOTES.md` section 9 |
+| **total** | **about 7 to 11 ns** | |
+
+**Detector in to answer out** (requirement 12): a detector jack to the transmit jack.
+
+| piece | figure | from |
+|---|---|---|
+| detector input: divider, clamp, comparator (TLV3801) | about 0.5 ns | data sheet 0.23 ns, the rest est |
+| to the FPGA's pin | about 0.3 ns | est |
+| FPGA, pin to pin | 2.5 to 2.8 ns | Vivado's 3.9 to 4.1 ns at the slow corner, scaled as above |
+| the transmit drive network into the modulator | about 0.3 ns | est: 80 ohm into a few picofarads, and the pairs' own edges |
+| transmit RF: modulator, attenuator, driver, PA, coupler, jack | about 0.9 ns | est, from rev A's 0.5 ns with three parts more |
+| **total** | **about 4.5 to 5 ns** | |
+
+Together about 12 to 16 ns of electronics at the prover, beside the Pockels driver's own 25 to 55 ns and the cable
+to the roof (`docs/ROOF_AND_LAB.md`).
+
+## The radio's own turnaround, for comparison with rev A
+
+Receive jack to transmit jack with no optics (requirement 10): what rev A measured at 20.4 to 25 ns.
+
+| piece | rev A | this module on a ZCU102 (est) |
+|---|---|---|
+| receive RF | about 1.1 ns | about 1.3 ns |
+| the received edge reaching its threshold | 1 to 3 ns by model, plus 4 to 7 ns never explained | about 1 ns |
+| comparator | 2.5 to 3.1 ns (TLV3603) | 0.23 ns (TLV3801) |
+| comparator output into the FPGA | about 1.6 ns (through the PYNQ-Z2's 200 ohm) | about 0.3 ns |
+| FPGA, pin to pin | 5.0 to 6.25 ns, measured | 2.6 to 3.0 ns (Vivado's 4.2 to 4.5 ns, scaled; this path crosses banks) |
+| transmit drive into the modulator | about 2.4 ns (the 200 ohm again) | about 0.3 ns |
+| transmit RF | about 0.5 ns | about 0.9 ns |
+| traces and connector not counted above | 1 to 1.5 ns | about 1 ns |
+| **total** | **20.4 to 25 ns, measured** | **about 8 to 9 ns** |
+
+The figure given to Jason on 2026-11-25 was 9 to 10 ns, with the TLV3604 comparator (0.8 ns); the TLV3801 chosen
+since takes 0.6 ns off.
+
+## What would move it
+
+* **The edge.** If the new arms inherit rev A's unexplained slowness, every figure above grows by 3 to 6 ns. Test 1
+  finds the cause on rev A before the arms are drawn.
+* A band filter switched in ahead of the LNA: 2 to 3 ns (its group delay).
+* 1 of 24 instead of 1 of 8: about 1 ns more wait at a 3 ns edge (0.6 of the edge instead of 0.3).
+* A ZC706 instead of a ZCU102: about 1 to 1.5 ns more in each leg. A ZedBoard: about 2.5 ns more.

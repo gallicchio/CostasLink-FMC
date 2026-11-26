@@ -1,0 +1,176 @@
+{
+  "key": "tps259470",
+  "mpn": "TPS259470ARPWR",
+  "package": {
+    "name": "VQFN-HR (RPW)",
+    "pins": 10,
+    "exposed_pad": null,
+    "cite": "L4087: TPS259470ARPWR Active Production VQFN-HR (RPW) | 10 3000 |"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "EN/UVLO",
+      "kind": "in",
+      "cite": "L203: EN/UVLO 1 can be used to adjust the Undervoltage Lockout threshold. Do not leave floating. Refer to"
+    },
+    {
+      "num": "2",
+      "name": "OVLO",
+      "kind": "in",
+      "cite": "L208: OVLO used to adjust the Overvoltage Lockout threshold. This pin can also be used as an Active"
+    },
+    {
+      "num": "3",
+      "name": "AUXOFF",
+      "kind": "od",
+      "cite": "L223: AUXOFF sequence. This can be used to enable/disable the auxiliary supply eFuse to facilitate"
+    },
+    {
+      "num": "4",
+      "name": "FLT",
+      "kind": "od",
+      "cite": "L228: FLT"
+    },
+    {
+      "num": "5",
+      "name": "IN",
+      "kind": "pwr",
+      "cite": "L234: IN 5 Power Power input"
+    },
+    {
+      "num": "6",
+      "name": "OUT",
+      "kind": "pwr",
+      "cite": "L236: OUT 6 Power Power output"
+    },
+    {
+      "num": "7",
+      "name": "DVDT",
+      "kind": "ana",
+      "cite": "L238: DVDT 7"
+    },
+    {
+      "num": "8",
+      "name": "GND",
+      "kind": "gnd",
+      "cite": "L241: GND 8 Ground"
+    },
+    {
+      "num": "9",
+      "name": "ILM",
+      "kind": "ana",
+      "cite": "L258: ILM 9"
+    },
+    {
+      "num": "10",
+      "name": "ITIMER",
+      "kind": "ana",
+      "cite": "L264: ITIMER 10 before the device overcurrent response takes action. Leave this pin open for fastest"
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 2.7,
+      "vmax": 23,
+      "absmax": 28,
+      "cite": [
+        "L344: VIN Input Voltage Range IN 2.7 23 (1) V",
+        "L284: Maximum Input Voltage Range, –40°C ≤ TJ ≤ 125°C 28 V",
+        "L286: VIN IN"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "OUT"
+      ],
+      "what": "maximum output voltage range VOUT, –40°C ≤ TJ ≤ 125°C",
+      "value": "–0.3 to min (28, VIN + 21)",
+      "cite": "L292: Maximum Output Voltage Range, –40°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 21)"
+    },
+    {
+      "pins": [
+        "OUT"
+      ],
+      "what": "maximum output voltage range VOUT, –10°C ≤ TJ ≤ 125°C",
+      "value": "–0.3 to min (28, VIN + 22)",
+      "cite": "L294: Maximum Output Voltage Range, –10°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 22)"
+    },
+    {
+      "pins": [
+        "OUT"
+      ],
+      "what": "minimum output voltage pulse VOUT,PLS (< 1µs)",
+      "value": "–0.8",
+      "cite": "L295: VOUT,PLS Minimum Output Voltage Pulse (< 1µs) OUT –0.8"
+    },
+    {
+      "pins": [
+        "EN/UVLO"
+      ],
+      "what": "maximum enable pin voltage range",
+      "value": "–0.3 to 6.5 V",
+      "cite": "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V"
+    },
+    {
+      "pins": [
+        "OVLO"
+      ],
+      "what": "maximum OVLO pin voltage range (TPS259470x/4x)",
+      "value": "–0.3 to 6.5 V",
+      "cite": "L298: VOVLO (2) OVLO –0.3 6.5 V"
+    },
+    {
+      "pins": [
+        "DVDT"
+      ],
+      "what": "maximum dVdT pin voltage range",
+      "value": "Internally Limited",
+      "cite": "L301: VdVdT Maximum dVdT Pin Voltage Range dVdt Internally Limited V"
+    },
+    {
+      "pins": [
+        "ITIMER"
+      ],
+      "what": "maximum ITIMER pin voltage range",
+      "value": "Internally Limited",
+      "cite": "L302: VITIMER Maximum ITIMER Pin Voltage Range ITIMER Internally Limited V"
+    },
+    {
+      "pins": [
+        "AUXOFF"
+      ],
+      "what": "maximum AUXOFF pin voltage range (TPS259470x)",
+      "value": "–0.3 to 6.5 V",
+      "cite": "L306: VAUXOFF Maximum AUXOFF Pin Voltage Range (TPS259470x) AUXOFF –0.3 6.5 V"
+    },
+    {
+      "pins": [
+        "FLT"
+      ],
+      "what": "maximum FLT pin voltage range (TPS259470x)",
+      "value": "–0.3 to 6.5 V",
+      "cite": "L308: VFLTB Maximum FLT Pin Voltage Range (TPS259470x) (2) FLT –0.3 6.5 V"
+    },
+    {
+      "pins": [
+        "ILM"
+      ],
+      "what": "maximum ILM pin voltage range",
+      "value": "Internally Limited",
+      "cite": "L309: VILM Maximum ILM Pin Voltage Range ILM Internally Limited V"
+    },
+    {
+      "pins": [
+        "IN",
+        "OUT"
+      ],
+      "what": "maximum continuous switch current IMAX, IN to OUT",
+      "value": "Internally Limited",
+      "cite": "L310: IMAX Maximum Continuous Switch Current IN to OUT Internally Limited A"
+    }
+  ],
+  "notes": "One pin table (Table 5-1, L197-L267) covers all variants; pins 2, 3 and 4 are read from the rows marked TPS259470x: 2 OVLO (L206, not OVCSEL), 3 AUXOFF (L220, not PG), 4 FLT (L227, not PGTH). Numbers agree with Figure 5-1 on PDF page 5. Several rows span lines, so the number may sit a line or two from the cited name (2 on L210, 3 on L220, 4 on L230). FLT carries an overbar in the PDF (active low); the text drops it. Pin 7 is DVDT in the pin table and dVdt in the ratings tables. Kinds: the sheet's TYPE is Analog Input for EN/UVLO and OVLO (given 'in'), Digital Output and open drain for AUXOFF and FLT ('od'), Power for IN and OUT (both 'pwr'; OUT is the power output), Analog Output for DVDT, ILM, ITIMER (given 'ana': each is a node for an external capacitor or resistor to GND; 'out' would also follow the sheet). The package is HotRod QFN with no thermal pad; pins 5 (IN) and 6 (OUT) are the large centre lands. The Package Information table calls it 'RPW (QFN, 10)' (L63). supplies has IN only. IN absolute minimum is max(–15, VOUT – 21) for –40°C ≤ TJ, max(–15, VOUT – 22) for –10°C ≤ TJ (L283-L289); IN slew-rate maxima 100 V/µs rising (L290), 10 V/µs falling (L291) are supply-pin rows and are not in limits. OUT is treated as a signal pin: its rows are in limits, with no unit printed on them; recommended OUT maximum is min (23, VIN + 20) (L345). Rows for OVCSEL, PGTH and PG belong to the other variants and are left out. Note (2) on EN/UVLO, OVLO and FLT: a pull-up to VIN should be 350 kΩ or higher where IN can see reverse polarity. Recommended maxima: EN/UVLO 5 V (L346), OVLO 0.5 to 1.5 V (L347), FLT 5 V (L349), AUXOFF 5 V (L351); RILM 549 to 6650 Ω (L354)."
+}

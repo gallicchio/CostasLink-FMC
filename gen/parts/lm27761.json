@@ -1,0 +1,662 @@
+{
+  "key": "lm27761",
+  "value": "LM27761",
+  "mpn": "LM27761DSGR",
+  "maker": "Texas Instruments",
+  "lcsc": "C129351",
+  "datasheet": {
+    "file": "datasheets/ti/lm27761.pdf",
+    "text": "datasheets/txt/lm27761.txt",
+    "doc": "SNVSA85D",
+    "date": "2025-10",
+    "url": "https://www.ti.com/lit/ds/symlink/lm27761.pdf"
+  },
+  "package": {
+    "name": "DSG, WSON-8, 2 x 2 mm, 0.5 mm pitch, 0.8 mm high, exposed pad 0.9 x 1.6 mm",
+    "pins": 8,
+    "exposed_pad": "GND: 'Ground. DO NOT leave unconnected.'; the grounds of the output capacitor and of R2 return to it | L114: — Thermal Pad G Ground. DO NOT leave unconnected. | L852: best performance the ground connection for COUT must connect back to the GND connection at the thermal | L1195: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+    "kicad_footprint": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+    "cite": [
+      "L968: LM27761DSGR Active Production WSON (DSG) | 8",
+      "L98: Figure 4-1. DSG Package 8-Pin WSON With Thermal Pad Top View",
+      "L24: LM27761 DSG (WSON, 8) 2.00mm × 2.00mm",
+      "L1105: 2 x 2, 0.5 mm pitch",
+      "L1123: DSG0008A",
+      "L1124: WSON - 0.8 mm max height",
+      "L1163: 0.9 0.1",
+      "L1172: 1.6 0.1",
+      "L1168: 6X 0.5"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "VIN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": "L104: 1 VIN P Positive power supply input."
+    },
+    {
+      "num": "2",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": "L105: 2 GND G Ground"
+    },
+    {
+      "num": "3",
+      "name": "CPOUT",
+      "kind": "ana",
+      "domain": null,
+      "cite": "L106: 3 CPOUT P Negative unregulated output voltage."
+    },
+    {
+      "num": "4",
+      "name": "VOUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": "L107: 4 VOUT P Regulated negative output voltage."
+    },
+    {
+      "num": "5",
+      "name": "VFB",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L109: 5 VFB",
+        "L108: Feedback input. Connect VFB to an external resistor divider between VOUT and",
+        "L110: GND. DO NOT leave unconnected."
+      ]
+    },
+    {
+      "num": "6",
+      "name": "EN",
+      "kind": "in",
+      "domain": "VIN",
+      "cite": "L111: 6 EN I Active high enable input."
+    },
+    {
+      "num": "7",
+      "name": "C1-",
+      "kind": "ana",
+      "domain": null,
+      "cite": "L112: 7 C1– P Negative terminal for C1."
+    },
+    {
+      "num": "8",
+      "name": "C1+",
+      "kind": "ana",
+      "domain": null,
+      "cite": "L113: 8 C1+ P Positive terminal for C1."
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L114: — Thermal Pad G Ground. DO NOT leave unconnected.",
+        "L98: Figure 4-1. DSG Package 8-Pin WSON With Thermal Pad Top View"
+      ]
+    }
+  ],
+  "supplies": {
+    "VIN": {
+      "vmin": 2.7,
+      "vmax": 5.5,
+      "absmax": 5.8,
+      "cite": [
+        "L160: Operating input voltage, VIN 2.7 5.5 V",
+        "L130: Ground voltage, VIN to GND or GND to VOUT 5.8 V"
+      ]
+    },
+    "VOUT": {
+      "vmin": -5,
+      "vmax": -1.5,
+      "absmax": null,
+      "note": "the regulated NEGATIVE output, not a supply input. The absolute maximum is written as 'GND to VOUT 5.8 V': VOUT may be no lower than -5.8 V",
+      "cite": [
+        "L199: VOUT Adjustable output voltage 5.5 V ≥ VIN ≥ 2.7 V –5 –1.5 V",
+        "L130: Ground voltage, VIN to GND or GND to VOUT 5.8 V"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "domain": "VIN",
+      "vih": {
+        "v": 1.2
+      },
+      "vil": {
+        "v": 0.4
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": null,
+      "above_rail": 0.3,
+      "off_state": "not stated in words. The absolute maximum of EN is VIN + 0.3 V, so EN may not be driven high while VIN is at 0 V",
+      "clamp_ma": null,
+      "cite": [
+        "L202: VIH Enable pin input voltage high 5.5 V ≥ VIN ≥ 2.7 V 1.2 V",
+        "L203: VIL Enable pin input voltage low 5.5 V ≥ VIN ≥ 2.7 V 0.4 V",
+        "L131: EN (GND − 0.3 V) (VIN + 0.3 V)",
+        "L111: 6 EN I Active high enable input."
+      ]
+    }
+  ],
+  "current": {
+    "VIN": {
+      "typ_ma": 0.37,
+      "max_ma": 0.6,
+      "cond": "enabled, open circuit, no load (VIN = 5 V). Under load the input current is the output current plus this (the pump inverts 1:1; power dissipation equation 3): up to 250 mA more. Shutdown: 0.007 typ, 0.012 max",
+      "cite": [
+        "L191: Iq Supply current Open circuit, no load 370 600 µA",
+        "L192: ISD Shutdown supply current 7 12 µA",
+        "L668: PD = PIN – POUT = [VIN × (–IOUT + IQ) – (VOUT × IOUT)] (3)"
+      ]
+    },
+    "VOUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "VOUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 0 to 250 mA",
+      "cite": "L161: Operating output current, IOUT 0 250 mA"
+    }
+  },
+  "defaults": "EN low: shutdown, 7 uA typ, and the output is actively pulled to GND (about 1.85 mA). EN above 1.2 V: enabled; with no load the pump skips pulses and draws 370 uA typ. Nothing is said about a floating EN (no internal pull-down is mentioned). Below the UVLO threshold the device is forced into shutdown | L522: An enable pin (EN) pin is available to disable the device and place the LM27761 into shutdown mode reducing | L523: the quiescent current to 7 µA. In shutdown, the output of the LM27761 is pulled to ground by an internal pullup | L526: Applying a voltage greater than 1.2 V to the EN pin brings the device into enable mode. When unloaded, the | L527: input current during operation is 370 µA. | L491: The LM27761 has an internal comparator that monitors the voltage at VIN and forces the device into shutdown if",
+  "sequencing": "No sequencing rule is given. The one constraint in the ratings: EN at most 0.3 V above VIN | L131: EN (GND − 0.3 V) (VIN + 0.3 V)",
+  "traps": [
+    "L501: the power source is minimized. The frequency of pulsed operation is not limited and can drop into the sub-2-kHz => (continues 'range when unloaded.') the '2 MHz fixed-frequency' pump is NOT fixed at light load: it skips pulses, down to below 2 kHz with no load, and becomes constant 2 MHz only as the load rises (L502). The ripple spectrum on CPOUT therefore moves with load; the LDO after it has 35 dB typ of PSRR (L196)",
+    "L285: VIN = 5.5 V VOUT = –5 V => the conditions of Figure 5-6 (the caption is on line 288): with only 0.5 V between VIN and |VOUT| the output is in regulation at 100 mA but leaves it above about 150 mA (read from the 85 C and 25 C curves). The 250 mA rating is not available at -5 V from 5.5 V, and less still from 5.0 V",
+    "L599: into VIN. Because the anode of C3 is connected to ground, the output at the cathode of C3 equals –(VIN) when => (continues 'there is no load current. When a load is added the output voltage drop is determined by the parasitic resistance') CPOUT is -(VIN) only unloaded; under load it rises by IOUT x about 2 Ohm (typ at 5.5 V; 2.5 Ohm at 5 V; about 2.8 Ohm at 3 V by Figure 7-3), and the LDO needs 30 mV typ more at 100 mA. No maximum is specified for either",
+    "L130: Ground voltage, VIN to GND or GND to VOUT 5.8 V => the absolute maximum input is 5.8 V, only 0.3 V above the 5.5 V operating maximum: a 5 V rail with overshoot is close to it",
+    "L131: EN (GND − 0.3 V) (VIN + 0.3 V) => EN may not be more than 0.3 V above VIN: do not drive EN from logic powered before VIN. High level 1.2 V minimum, low level 0.4 V maximum (L202, L203); no EN pull-down is mentioned, so do not leave it floating",
+    "L108: Feedback input. Connect VFB to an external resistor divider between VOUT and => (continues 'GND. DO NOT leave unconnected.') the part is adjustable only: an open VFB leaves the LDO without feedback. VOUT = -1.22 V x (R1 + R2) / R2 (L691)",
+    "L693: The value for R2 must be no less than 50 kΩ. => R2 (VFB to GND) at least 50 kOhm; the sheet's own examples all use 500 kOhm with R1 of 237 kOhm to 1.54 MOhm, a high-impedance node next to a 2 MHz switch: R1 and R2 go close to the VFB pin (L854)",
+    "L114: — Thermal Pad G Ground. DO NOT leave unconnected. => the exposed pad is the ground return: the grounds of COUT and R2 are to return to it (L852, L855)",
+    "L752: flying capacitors. Polarized capacitors (tantalum, aluminum, electrolytic, and so forth.) must not be used for the => (continues 'flying capacitor, as polarized capacitors can become reverse-biased during LM27761 operation.') C1 is ceramic, 0.47 uF or 1 uF, 10 V",
+    "L731: switching. To prevent toggling, TI recommends a 2-µF capacitance. For example, 10-µF, 10-V output capacitor in => (continues 'a 0402 case size typically has only 2-uF capacitance when biased to 5 V.') the capacitor values are effective values after DC-bias derating: C3 on CPOUT sees the full |VIN|, and a small one lets the output ripple grow at the change between pulse skipping and constant switching (L730)",
+    "L523: the quiescent current to 7 µA. In shutdown, the output of the LM27761 is pulled to ground by an internal pullup => (continues 'current source (approximately 1.85 mA).') when disabled the negative rail is actively brought to 0 V, by a current source and not a resistor: a large capacitor or a load that sources current into the rail discharges slowly or not at all",
+    "L491: The LM27761 has an internal comparator that monitors the voltage at VIN and forces the device into shutdown if => (continues 'the input voltage drops to 2.4 V. If the input voltage rises above 2.6 V, the LM27761 resumes normal operation.') the electrical table prints the two numbers with the labels the other way round: 'VIN falling 2.6' and 'VIN rising 2.4' (L204, L206). Typical values, no limits: at the 2.7 V minimum input there is only 0.1 V between the supply and the resume threshold",
+    "L495: output shorts to ground. The input current is limited to 500 mA (typical) when the output is shorted directly to => a short on the output draws about 500 mA from VIN and the part then cycles thermally (shutdown at 150 C, release at 130 C)",
+    "L857: Connections using long trace lengths, narrow trace widths, or connections through vias must be avoided. => all four capacitors and both resistors on the same layer as the part, no vias in the capacitor connections; the returns of the input and CPOUT capacitors join at one point at the GND pin (L845)",
+    "L844: Place CCPOUT on the top layer (same layer as the LM27761) and as close to the VOUT and GND pins as => the layout text says 'VOUT' here although the capacitor in question (C3, 'CCPOUT') is the one on the CPOUT pin (pin 3); the layout example of Figure 7-8 puts it at CPOUT. Read as CPOUT"
+  ],
+  "figures": {
+    "input voltage, recommended": {
+      "value": [
+        2.7,
+        5.5
+      ],
+      "unit": "V; min, max",
+      "cond": "recommended operating conditions",
+      "cite": [
+        "L160: Operating input voltage, VIN 2.7 5.5 V",
+        "L434: inverts a positive voltage in the range of 2.7 V to 5.5 V"
+      ]
+    },
+    "input voltage, absolute maximum": {
+      "value": 5.8,
+      "unit": "V max",
+      "cond": "written as 'VIN to GND or GND to VOUT': the same 5.8 V also limits how far VOUT may be below GND",
+      "cite": "L130: Ground voltage, VIN to GND or GND to VOUT 5.8 V"
+    },
+    "undervoltage lockout": {
+      "value": [
+        2.4,
+        2.6
+      ],
+      "unit": "V typ; shutdown threshold (VIN falling), resume threshold (VIN rising)",
+      "cond": "from the text of section 6.3.1. The electrical table prints the same two numbers with the labels the other way round ('VIN falling 2.6', 'VIN rising 2.4')",
+      "cite": [
+        "L491: The LM27761 has an internal comparator that monitors the voltage at VIN and forces the device into shutdown if",
+        "L492: the input voltage drops to 2.4 V. If the input voltage rises above 2.6 V, the LM27761 resumes normal operation.",
+        "L204: VIN falling 2.6",
+        "L206: VIN rising 2.4",
+        "L205: UVLO Undervoltage lockout"
+      ]
+    },
+    "output voltage range": {
+      "value": [
+        -5,
+        -1.5
+      ],
+      "unit": "V; min, max",
+      "cond": "5.5 V >= VIN >= 2.7 V; adjustable with two resistors",
+      "cite": [
+        "L199: VOUT Adjustable output voltage 5.5 V ≥ VIN ≥ 2.7 V –5 –1.5 V",
+        "L12: adjustable between −1.5V and −5V."
+      ]
+    },
+    "feedback equation": {
+      "value": null,
+      "unit": "V",
+      "cond": "VOUT = -1.22 V x (R1 + R2) / R2, with R1 from VOUT to VFB and R2 from VFB to GND (typical application drawing); R2 no less than 50 kOhm. The sheet's own pairs, all with R2 = 500 kOhm: -1.8 V R1 = 237 kOhm, -3.3 V R1 = 856 kOhm, -5 V R1 = 1.54 MOhm (the equation gives -1.798, -3.309 and -4.978 V: arithmetic)",
+      "cite": [
+        "L691: VOUT = –1.22 V × (R1 + R2) / R2 (5)",
+        "L693: The value for R2 must be no less than 50 kΩ.",
+        "L286: R1 = 237 kΩ R2 = 500 kΩ",
+        "L323: R1 = 856 kΩ R2 = 500 kΩ",
+        "L286: R1 = 1.54 MΩ R2 = 500 kΩ",
+        "L108: Feedback input. Connect VFB to an external resistor divider between VOUT and"
+      ]
+    },
+    "feedback pin reference voltage VFB": {
+      "value": [
+        1.202,
+        1.22,
+        1.238
+      ],
+      "unit": "V; min, typ, max (printed without a sign)",
+      "cond": "+-1.5 % of 1.22 V; over temperature by the table's heading",
+      "cite": "L198: VFB Feedback pin reference voltage 1.202 1.22 1.238 V"
+    },
+    "output current": {
+      "value": [
+        0,
+        250
+      ],
+      "unit": "mA; min, max",
+      "cond": "recommended operating conditions; 300 mA is the absolute maximum continuous current of CPOUT and VOUT. See the load-regulation figure for -5 V below: the full 250 mA is not available at every VIN and VOUT",
+      "cite": [
+        "L161: Operating output current, IOUT 0 250 mA",
+        "L132: Continuous output current, CPOUT and VOUT 300 mA",
+        "L9: Up to 250mA output current"
+      ]
+    },
+    "output voltage accuracy at peak load": {
+      "value": 4,
+      "unit": "%, +-, features list",
+      "cond": "page 1 only; not in the electrical table",
+      "cite": "L11: ±4% regulation at peak load"
+    },
+    "switching frequency": {
+      "value": [
+        1.7,
+        2,
+        2.3
+      ],
+      "unit": "MHz; min, typ, max",
+      "cond": "VIN = 3.6 V; this is the constant frequency reached under load",
+      "cite": "L193: ƒSW Switching frequency VIN = 3.6 V 1.7 2 2.3 MHz"
+    },
+    "switching frequency at light load": {
+      "value": null,
+      "unit": "Hz",
+      "cond": "NOT fixed: at light load the charge pump skips pulses (PFM). The pulse frequency 'is not limited' and can fall below 2 kHz with no load; it rises with load until it becomes the constant 2 MHz. The load at which it becomes constant is not given. Page 1 nevertheless says 'fixed-frequency operation'",
+      "cite": [
+        "L499: To minimize quiescent current during light load operation, the LM27761 allows PFM or pulse-skipping operation.",
+        "L501: the power source is minimized. The frequency of pulsed operation is not limited and can drop into the sub-2-kHz",
+        "L502: range when unloaded. As the load increases, the frequency of pulsing increases until it transitions to constant",
+        "L503: frequency. The fundamental switching frequency in the LM27761 is 2 MHz.",
+        "L13: 2MHz (typical) low-noise fixed-frequency operation"
+      ]
+    },
+    "output ripple, VIN = 3 V, VOUT = -1.8 V (Figure 5-1)": {
+      "value": [
+        0.8,
+        1.0,
+        1.4,
+        1.8,
+        2.5
+      ],
+      "unit": "mV at IOUT = 0, 100, 150, 200, 250 mA; read from the published curve, not from a table, by eye, about +-0.1 mV",
+      "cond": "C1 = 1 uF, C2 = 4.7 uF, C3 = 4.7 uF, C4 = 2.2 uF, 25 C. The axis says 'Output Voltage Ripple (mV)': peak-to-peak or RMS is not stated, nor the measurement bandwidth",
+      "cite": [
+        "L243: Figure 5-1. Output Voltage Ripple vs Output Current",
+        "L237: VIN = 3 V, VOUT = -1.8 V",
+        "L227: Output Voltage Ripple (mV)",
+        "L217: Unless otherwise specified, TA = 25°C, VIN = 5 V, and values for C1 to C4 are as shown in the Typical Application."
+      ]
+    },
+    "output ripple, VIN = 5.5 V, VOUT = -5 V (Figure 5-1)": {
+      "value": [
+        2.9,
+        3.1,
+        2.6,
+        2.6,
+        2.7,
+        2.9
+      ],
+      "unit": "mV at IOUT = 10, 50, 100, 150, 200, 245 mA; read from the published curve, not from a table, by pixel position, about +-0.1 mV",
+      "cond": "same capacitors, 25 C; the curve has a hump of about 3.1 mV between 20 and 50 mA, the region of the change from pulse skipping to constant frequency",
+      "cite": [
+        "L243: Figure 5-1. Output Voltage Ripple vs Output Current",
+        "L238: VIN = 5.5 V, VOUT = -5 V"
+      ]
+    },
+    "output ripple against input voltage, VOUT = -1.8 V, 100 mA (Figure 5-2)": {
+      "value": 1.2,
+      "unit": "mV; read from the published curve, not from a table, by eye",
+      "cond": "about 1.15 to 1.25 mV over VIN = 2.7 V to 5.5 V",
+      "cite": [
+        "L245: Figure 5-2. Output Voltage Ripple vs Input Voltage",
+        "L243: VOUT = –1.8 V IOUT = 100 mA"
+      ]
+    },
+    "LDO dropout voltage at 100 mA": {
+      "value": 30,
+      "unit": "mV typ",
+      "cond": "ILOAD = 100 mA, VOUT = -5 V: the drop from CPOUT to VOUT; no maximum given",
+      "cite": [
+        "L195: VDO LDO dropout voltage ILOAD = 100 mA, VOUT = −5 V 30 mV",
+        "L16: 30mV LDO dropout voltage at 100mA,"
+      ]
+    },
+    "LDO dropout against load (Figure 5-12)": {
+      "value": [
+        [
+          14,
+          17
+        ],
+        [
+          27,
+          35
+        ],
+        [
+          41,
+          52
+        ],
+        [
+          55,
+          70
+        ],
+        [
+          68,
+          85
+        ]
+      ],
+      "unit": "mV at IOUT = 50, 100, 150, 200, 245 mA, each as [VOUT = -4.5 V curve, VOUT = -3 V curve]; read from the published curve, not from a table, by pixel position",
+      "cond": "the -5 V curve lies with the -4.5 V one and the -3.3 V curve with the -3 V one",
+      "cite": [
+        "L354: Figure 5-12. LDO Dropout Voltage vs IOUT",
+        "L346: VOUT = -5 V",
+        "L347: VOUT = -3 V"
+      ]
+    },
+    "charge-pump output resistance": {
+      "value": 2,
+      "unit": "Ohm typ",
+      "cond": "RNEG, output resistance to CPOUT, VIN = 5.5 V; page 1 says 2.5 Ohm at VIN = 5 V; no maximum given",
+      "cite": [
+        "L194: RNEG Output resistance to CPOUT VIN = 5.5 V 2 Ω",
+        "L10: 2.5Ω inverter output impedance, VIN = 5V"
+      ]
+    },
+    "charge-pump output impedance under load (Figures 7-3, 7-4)": {
+      "value": [
+        [
+          2.4,
+          2.8,
+          3.4
+        ],
+        [
+          null,
+          2.0,
+          2.4
+        ]
+      ],
+      "unit": "Ohm at -40 C, 25 C, 85 C; first row VIN = 3 V, VOUT = -1.8 V (flat above about 30 mA), second row VIN = 5.5 V, VOUT = -5 V (flat above about 100 mA at 25 C); read from the published curve, not from a table",
+      "cond": "below those currents the plotted impedance rises steeply (100 Ohm at 1 mA) because the pump is skipping pulses. At VIN = 5.5 V the 25 C curve lies on the 2 Ohm grid line and the -40 C curve could not be separated",
+      "cite": [
+        "L792: Figure 7-3. Charge-Pump Output Impedance vs",
+        "L792: Figure 7-4. Charge-Pump Output Impedance vs",
+        "L790: VIN = 3 V VOUT = –1.8 V",
+        "L790: VIN = 5.5 V VOUT = –5 V"
+      ]
+    },
+    "minimum VIN - |VOUT| at 100 mA": {
+      "value": 0.23,
+      "unit": "V typical, ARITHMETIC (not a data-sheet number)",
+      "cond": "The sheet gives no such figure. It gives: CPOUT = -(VIN) less the drop in the pump's output resistance, and the LDO's dropout from CPOUT to VOUT. ARITHMETIC at 100 mA with typical values: 0.1 A x 2 Ohm (table, VIN = 5.5 V) + 30 mV = 0.23 V; with page 1's 2.5 Ohm at VIN = 5 V: 0.28 V; with the 85 C curve of Figure 7-4 (2.4 Ohm): 0.27 V; at VIN = 3 V with Figure 7-3 (2.8 Ohm at 25 C, 3.4 Ohm at 85 C) and the -3 V dropout curve (35 mV): 0.32 V to 0.38 V. No maximum resistance or dropout is specified, so none of these is guaranteed. Evidence from the sheet's own curves: with VIN = 5.5 V and VOUT = -5 V (0.5 V difference) the output is in regulation at 100 mA and leaves it above about 150 mA (Figure 5-6)",
+      "cite": [
+        "L194: RNEG Output resistance to CPOUT VIN = 5.5 V 2 Ω",
+        "L195: VDO LDO dropout voltage ILOAD = 100 mA, VOUT = −5 V 30 mV",
+        "L528: enabled, the output voltage is equal to the inverse of the input voltage minus the voltage drop across the charge",
+        "L599: the output at the cathode of C3 equals –(VIN) when",
+        "L600: there is no load current. When a load is added the output voltage drop is determined by the parasitic resistance",
+        "L288: Figure 5-6. Load Regulation"
+      ]
+    },
+    "load regulation at VIN = 5.5 V, VOUT = -5 V (Figure 5-6)": {
+      "value": [
+        -5.02,
+        -5.02,
+        -5.0,
+        -4.92,
+        -4.87,
+        -4.81
+      ],
+      "unit": "V at IOUT = 10, 100, 150, 180, 200, 220 mA on the 85 C curve; read from the published curve, not from a table, by pixel position",
+      "cond": "R1 = 1.54 MOhm, R2 = 500 kOhm. The output leaves regulation (rises towards 0 V) above about 150 mA at 85 C; the 25 C curve leaves regulation at about the same current and is near -4.83 V at 250 mA (by eye). With 0.5 V between VIN and |VOUT| the part does not deliver its 250 mA rating",
+      "cite": [
+        "L288: Figure 5-6. Load Regulation",
+        "L285: VIN = 5.5 V VOUT = –5 V",
+        "L286: R1 = 1.54 MΩ R2 = 500 kΩ"
+      ]
+    },
+    "load regulation, VOUT = -1.8 V": {
+      "value": 4.6,
+      "unit": "uV/mA typ",
+      "cond": "0 to 250 mA, VOUT = -1.8 V",
+      "cite": "L200: Load regulation 0 to 250 mA, VOUT = −1.8 V 4.6 µV/mA"
+    },
+    "line regulation": {
+      "value": 1.5,
+      "unit": "mV/V typ",
+      "cond": "5.5 V >= VIN >= 2.7 V, ILOAD = 50 mA",
+      "cite": "L201: Line regulation 5.5 V ≥ VIN ≥ 2.7 V, ILOAD = 50 mA 1.5 mV/V"
+    },
+    "LDO PSRR": {
+      "value": 35,
+      "unit": "dB typ",
+      "cond": "ILOAD = 80 mA, VCPOUT = -5 V; the table gives no frequency, page 1 says 'at 2MHz with 80mA load current'",
+      "cite": [
+        "L196: PSRR Power supply rejection ratio ILOAD = 80 mA, VCPOUT = −5 V 35 dB",
+        "L14: 35dB (typical) LDO PSRR at 2MHz",
+        "L15: with 80mA load current"
+      ]
+    },
+    "output noise": {
+      "value": 20,
+      "unit": "uVrms typ",
+      "cond": "ILOAD = 80 mA, 10 Hz to 100 kHz",
+      "cite": "L197: VN Output noise voltage ILOAD = 80 mA, 10 Hz to 100 kHz 20 µVRMS"
+    },
+    "flying capacitor C1": {
+      "value": 1,
+      "unit": "uF",
+      "cond": "typical application; 0.47 uF or 1 uF, 10 V, low-ESR ceramic for high current; never a polarised capacitor",
+      "cite": [
+        "L42: 1 µF",
+        "L751: In typical high-current applications, TI recommends 0.47-µF or 1-µF 10-V low-ESR ceramic capacitors for the",
+        "L752: Polarized capacitors (tantalum, aluminum, electrolytic, and so forth.) must not be used for the"
+      ]
+    },
+    "input capacitor C2": {
+      "value": 4.7,
+      "unit": "uF",
+      "cond": "typical application, low-ESR ceramic; at least 2 uF effective after DC-bias derating near 250 mA",
+      "cite": [
+        "L34: 4.7 µF",
+        "L742: In typical applications, TI recommends a 4.7-µF low-ESR ceramic capacitor on the input. When operating near",
+        "L743: the maximum load of 250 mA, after taking into account the DC bias derating, a minimum recommended input",
+        "L744: capacitance is 2 µF or larger."
+      ]
+    },
+    "charge-pump output capacitor C3 (on CPOUT)": {
+      "value": 4.7,
+      "unit": "uF",
+      "cond": "typical application, low-ESR ceramic; 10 uF, 10 V recommended for higher current; at least 2 uF effective to prevent toggling between pulse skipping and constant switching",
+      "cite": [
+        "L42: 4.7 µF",
+        "L725: In typical applications, TI recommends a 4.7-µF low-ESR ceramic charge-pump output capacitor (C3). Different",
+        "L729: In higher-current applications, TI recommends a 10-µF, 10-V low-ESR ceramic output capacitor. If a small output",
+        "L731: To prevent toggling, TI recommends a 2-µF capacitance."
+      ]
+    },
+    "LDO output capacitor C4 (on VOUT)": {
+      "value": 2.2,
+      "unit": "uF",
+      "cond": "ceramic, close to the output: 'only requires' 2.2 uF for stability; no minimum effective value, maximum value or ESR range is given",
+      "cite": [
+        "L36: 2.2 µF",
+        "L756: transient response. The LM27761 only requires the use of a 2.2-µF ceramic output capacitor for stable",
+        "L757: operation. For typical applications, a 2.2-µF ceramic output capacitor located close to the output is sufficient."
+      ]
+    },
+    "capacitor ESR": {
+      "value": 15,
+      "unit": "mOhm, 'at most, typical' for the ceramic capacitors recommended",
+      "cond": "no ESR limit is specified; tantalum, OS-CON and aluminium electrolytic capacitors are not recommended because of their ESR. X7R or X5R; not Y5V or Z5U",
+      "cite": [
+        "L696: ceramic capacitors. These capacitors are small, inexpensive, and have very low ESR (≤ 15-mΩ typical).",
+        "L697: not recommend Tantalum capacitors, OS-CON capacitors, and aluminum electrolytic capacitors generally for use",
+        "L699: For most applications, ceramic capacitors with an X7R or X5R temperature characteristic are preferable for use",
+        "L702: TI does not recommend sing capacitors with a Y5V or Z5U temperature characteristic for the LM27761. These"
+      ]
+    },
+    "EN high level": {
+      "value": 1.2,
+      "unit": "V min",
+      "cond": "5.5 V >= VIN >= 2.7 V",
+      "cite": [
+        "L202: VIH Enable pin input voltage high 5.5 V ≥ VIN ≥ 2.7 V 1.2 V",
+        "L526: Applying a voltage greater than 1.2 V to the EN pin brings the device into enable mode. When unloaded, the"
+      ]
+    },
+    "EN low level": {
+      "value": 0.4,
+      "unit": "V max",
+      "cond": "5.5 V >= VIN >= 2.7 V",
+      "cite": "L203: VIL Enable pin input voltage low 5.5 V ≥ VIN ≥ 2.7 V 0.4 V"
+    },
+    "EN absolute maximum": {
+      "value": [
+        -0.3,
+        null
+      ],
+      "unit": "V; min, max: written as (GND - 0.3 V) and (VIN + 0.3 V)",
+      "cond": "EN may not be more than 0.3 V above VIN",
+      "cite": "L131: EN (GND − 0.3 V) (VIN + 0.3 V)"
+    },
+    "EN input current and pull-down": {
+      "value": null,
+      "unit": "",
+      "cond": "not given: no EN current, hysteresis or internal pull resistor is stated, and nothing is said about a floating EN",
+      "cite": "not in the data sheet (looked at the electrical table rows VIH and VIL, the pin table and sections 6.4.1 and 6.4.2)"
+    },
+    "start-up time": {
+      "value": [
+        0.3,
+        0.5
+      ],
+      "unit": "ms; from EN high to the output starting to move, and to the output settled; read from the oscilloscope picture of Figure 5-10 (200 us per division), not a specification",
+      "cond": "no start-up time is in the tables or the text. The picture's conditions are not printed beyond the section's defaults (25 C, VIN = 5 V, C1 to C4 as in the typical application); its load-current trace (200 mA per division) steps up by about one division as the output arrives",
+      "cite": [
+        "L330: Figure 5-10. Enable High",
+        "L217: Unless otherwise specified, TA = 25°C, VIN = 5 V, and values for C1 to C4 are as shown in the Typical Application."
+      ]
+    },
+    "output when disabled": {
+      "value": 1.85,
+      "unit": "mA, approximate discharge current",
+      "cond": "in shutdown the output is actively pulled to GND by an internal current source of about 1.85 mA until it reaches GND (the text says 'pullup', the output being negative); it is not left floating and not a resistor",
+      "cite": [
+        "L505: In shutdown, the LM27761 actively pulls down on the output of the device until the output voltage reaches GND.",
+        "L506: In this mode, the current drawn from the output is approximately 1.85 mA.",
+        "L523: In shutdown, the output of the LM27761 is pulled to ground by an internal pullup",
+        "L524: current source (approximately 1.85 mA)."
+      ]
+    },
+    "supply current, no load": {
+      "value": [
+        370,
+        600
+      ],
+      "unit": "uA; typ, max",
+      "cond": "enabled, open circuit, no load (pulse skipping); VIN = 5 V",
+      "cite": "L191: Iq Supply current Open circuit, no load 370 600 µA"
+    },
+    "shutdown supply current": {
+      "value": [
+        7,
+        12
+      ],
+      "unit": "uA; typ, max",
+      "cond": "",
+      "cite": [
+        "L192: ISD Shutdown supply current 7 12 µA",
+        "L8: Shutdown lowers quiescent current to 7µA (typical)"
+      ]
+    },
+    "input current limit": {
+      "value": 500,
+      "unit": "mA typ",
+      "cond": "input current with the output shorted to ground; thermal cycling is expected",
+      "cite": [
+        "L495: output shorts to ground. The input current is limited to 500 mA (typical) when the output is shorted directly to",
+        "L496: ground. When the LM27761 is current limiting, power dissipation in the device is likely to be quite high. In this"
+      ]
+    },
+    "thermal shutdown": {
+      "value": [
+        150,
+        130
+      ],
+      "unit": "C typ; shutdown, release",
+      "cond": "",
+      "cite": [
+        "L509: overheating. When the junction temperature rises to 150°C (typical), the device switches into shutdown mode.",
+        "L510: The LM27761 releases thermal shutdown when the junction temperature is reduced to 130°C (typical)."
+      ]
+    },
+    "thermal resistance junction to ambient": {
+      "value": 67.7,
+      "unit": "C/W",
+      "cond": "WSON (DSG) 8 pins; junction to case (bottom) 9.4, junction to board 37.6",
+      "cite": [
+        "L168: RθJA Junction-to-ambient thermal resistance 67.7 °C/W",
+        "L173: RθJC(bot) Junction-to-case (bottom) thermal resistance 9.4 °C/W",
+        "L170: RθJB Junction-to-board thermal resistance 37.6 °C/W"
+      ]
+    },
+    "operating temperature": {
+      "value": [
+        -40,
+        85
+      ],
+      "unit": "C ambient; min, max",
+      "cond": "junction -40 C to 125 C; TJMAX 150 C",
+      "cite": [
+        "L158: Operating ambient temperature, TA –40 85 °C",
+        "L159: Operating junction temperature, TJ –40 125 °C",
+        "L133: TJMAX (3) 150 °C"
+      ]
+    },
+    "power dissipation equation": {
+      "value": null,
+      "unit": "W",
+      "cond": "PD = VIN x (-IOUT + IQ) - (VOUT x IOUT) with IOUT negative as printed: the input current is the load current plus IQ (a 1:1 inverter), so efficiency is at most |VOUT| / VIN",
+      "cite": [
+        "L668: PD = PIN – POUT = [VIN × (–IOUT + IQ) – (VOUT × IOUT)] (3)",
+        "L16: efficiency greater than 80% with most loads"
+      ]
+    },
+    "ESD rating": {
+      "value": [
+        1000,
+        250
+      ],
+      "unit": "V; HBM, CDM",
+      "cond": "",
+      "cite": [
+        "L148: Electrostatic Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1) ±1000",
+        "L150: discharge Charged-device model (CDM), per JEDEC specification JESD22-C101(2) ±250"
+      ]
+    }
+  },
+  "notes": "ONE PACKAGE: DSG WSON-8; LM27761DSGR is the 3000-piece reel (LM27761DSGT 250 pieces), rated -40 C to 85 C. The pin drawing (Figure 4-1) shows only the numbers 1 to 8 around the pad; the names are from Table 4-1. KINDS. The sheet types VIN, CPOUT, VOUT, VFB, C1- and C1+ all as 'P' (power). Here VIN is the supply (pwr); VOUT, the regulated negative output, is pwr by the convention used for the other regulators, with a negative range in supplies and a null absmax (the rating is written as 'GND to VOUT 5.8 V'); CPOUT (the unregulated pump output, which needs only its capacitor), C1-, C1+ and VFB are ana. EN is given domain VIN because its absolute maximum is VIN + 0.3 V; its thresholds are fixed voltages. READ FROM CURVES, NOT TABLES (marked in each entry): output ripple (Figures 5-1, 5-2), LDO dropout against load (Figure 5-12), pump impedance (Figures 7-3, 7-4), the -5 V load regulation (Figure 5-6) and the start-up time (the oscilloscope picture of Figure 5-10: 200 us per division, read from the image, which is not in the text file). NOT IN THE SHEET: a start-up time or soft start; a minimum input-to-output difference; maxima for the pump resistance, the dropout, the PSRR or the noise; the unit of the ripple (peak-to-peak or RMS) and its bandwidth; the load at which pulse skipping ends; any statement about a floating EN, EN current or hysteresis; sequencing; a maximum output capacitance; behaviour with the output held negative or positive by another source. Searched the text for 'start', 'soft', 'float', 'pull', 'sequenc', 'ripple', 'minimum'. DISCREPANCIES IN THE SHEET: the UVLO labels in the table against the text (see traps); 'fixed-frequency operation' on page 1 against the PFM section; the layout guideline that places CCPOUT at 'the VOUT and GND pins'; a layout sentence that speaks of 'proper LED current regulation' (left from another part's sheet); 'pulled to ground by an internal pullup current source' for a negative output. The exposed-pad dimensions print as '0.9 0.1' and '1.6 0.1' in the text file (the plus-minus sign is lost). The KiCad footprint is the stock one named for this TI drawing (DSG0008A, 0.9 x 1.6 mm pad); it was chosen by name and size, not checked pad by pad."
+}

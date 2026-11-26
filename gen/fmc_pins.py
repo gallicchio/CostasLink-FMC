@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""The module's FMC interface: one table, and everything derived from it.
+
+This is the source of truth for which signal is on which FMC pin (PLAN.md section 3.1). From it come
+docs/INTERFACES.md, build/fmc_pinout.json (for the schematic's FMC sheet) and one Vivado constraint file per
+carrier site in gateware/constraints/. It imports nothing but the standard library, so KiCad's Python can read it.
+
+    python3 tools/fmc_carriers.py        first: where each FMC pin lands on each carrier (build/fmc_carriers.json)
+    python3 gen/fmc_pins.py              then this: the checks, the document, the constraint files
+
+Exits 1 if a rule of PLAN.md 3.1 is broken on any carrier site.
+
+The assignment within each half is provisional until the board is placed: pairs may be swapped within LA00-LA16 or
+within LA17-LA29 to shorten the routing, by editing this table and nothing else.
+
+2026-11-25, second form: the transmit drive became eight LVDS pairs (it was eight single-ended lines), and the
+table was regrouped so that each latency path stays in one bank. docs/DESIGN_NOTES.md section 6 has the reasons.
+"""
+import collections
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+M2C, C2M = "module to carrier", "carrier to module"
+# kinds: "lvds" = a differential pair; "se" = one single-ended line on one leg of a pair
+# (signal, FMC name, kind, direction, group, what it is)
+# Groups. The two latency paths each stay inside one FPGA bank on every carrier site:
+#   CHAL  the challenge leg: window comparators in, trigger lines out          (LA00-LA16)
+#   ANS   the answer leg: detectors' timing thresholds in, transmit pairs out   (LA17-LA29)
+# SLOW is everything else the module needs; OPTION is what a module on ZCU102 J4 does without (LA30-LA33).
+CHAL, ANS, SLOW, CLOCK, OPTION = "challenge", "answer", "slow", "clock", "option"
+FAST = (CHAL, ANS)
+T = []
+
+
+def pair(sig, la, group, what, direction=M2C):
+    T.append((sig, "LA%02d" % la, "lvds", direction, group, what))
+
+
+def line(sig, la, leg, direction, group, what):
+    T.append((sig, "LA%02d_%s" % (la, leg), "se", direction, group, what))
+
+
+# ---- LA00-LA16, one FPGA bank on every carrier site: the challenge leg, and quiet or input-only lines ----
+for i in range(4):
+    pair("IW%d" % (i + 1), i, CHAL, "I window comparator %d of 4, lowest threshold first" % (i + 1))
+for i in range(4):
+    pair("QW%d" % (i + 1), 4 + i, CHAL, "Q window comparator %d of 4, lowest threshold first" % (i + 1))
+pair("SGN_I", 8, CHAL, "sign of I, for bit streams")
+for i in range(4):
+    line("TRIG%d" % i, 9 + i // 2, "PN"[i % 2], C2M, CHAL, "trigger output %d of 4" % (i + 1))
+# the ADC's top eight bits (of the twelve wired): inputs to the FPGA, so they add no switching outputs to this bank
+for i in range(4, 12):
+    line("ADC_D%d" % i, 11 + (i - 4) // 2, "PN"[i % 2], M2C, SLOW, "ADC data bit %d; I and Q alternate on the bus" % i)
+line("SPI_CS_A0", 15, "P", C2M, SLOW, "chip-select address bit 0 of 3 (static during a transfer)")
+line("SPI_CS_A1", 15, "N", C2M, SLOW, "chip-select address bit 1")
+line("SPI_CS_A2", 16, "P", C2M, SLOW, "chip-select address bit 2")
+line("SPI_CS_STROBE", 16, "N", C2M, SLOW, "chip-select strobe: the addressed select is asserted only while this is high")
+# ---- LA17-LA29, one FPGA bank on every carrier site: the answer leg, and the serial bus ----
+pair("DET_A", 17, ANS, "detector A, timing threshold")
+pair("DET_B", 18, ANS, "detector B, timing threshold")
+# The transmit drive: four equal pairs an axis, each steering its current one way or the other into one summing
+# network on the module, so the five levels of an axis are -4, -2, 0, +2, +4 units and every pair is always on
+# (docs/DESIGN_NOTES.md section 6).
+# The ZCU102's second site (J4) puts LA17-LA21, LA22-LA25 and LA26-LA29 in three banks, so an axis's four pairs
+# are kept inside one of those runs: there, I is in one bank and Q in another, and the detectors in a third.
+for i in range(4):
+    pair("TXI%d" % i, 22 + i, ANS, "transmit drive, I axis, pair %d of 4" % (i + 1), C2M)
+for i in range(4):
+    pair("TXQ%d" % i, 26 + i, ANS, "transmit drive, Q axis, pair %d of 4" % (i + 1), C2M)
+line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock")
+line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
+line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
+line("LOOP_HOLD", 20, "N", C2M, SLOW, "hold the carrier loop")
+line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and triggers allowed; low at power-up")
+line("PPS_IN", 21, "N", M2C, SLOW, "the 1 pps jack, buffered (shares its pair with a static line)")
+# ---- the two clock pairs: the only clocks ----
+T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))
+T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock (the N leg is held low on the module)"))
+# ---- LA30-LA33, absent on ZCU102 J4: a module there has an 8-bit ADC and no qualifying thresholds ----
+pair("DET_A_HI", 30, OPTION, "detector A, qualifying threshold")
+pair("DET_B_HI", 31, OPTION, "detector B, qualifying threshold")
+for i in range(4):
+    line("ADC_D%d" % i, 32 + i // 2, "PN"[i % 2], M2C, OPTION, "ADC data bit %d, the low four of twelve" % i)
+
+# how each I/O family is constrained
+FAMILY = {
+    "HP": dict(lvds="IOSTANDARD LVDS DIFF_TERM_ADV TERM_100", lvds_out="IOSTANDARD LVDS", se="IOSTANDARD LVCMOS18",
+               vadj="1.8 V"),
+    "HR": dict(lvds="IOSTANDARD LVDS_25 DIFF_TERM TRUE", lvds_out="IOSTANDARD LVDS_25", se="IOSTANDARD LVCMOS25",
+               vadj="2.5 V"),
+}
+# Where a leg may be spread over banks, and why. The cost is in docs/research/FASTPATH_TIMING.md.
+SPLIT_OK = {("ZCU102 HPC1 (J4)", ANS): "that site puts LA17-LA29 in three banks; it is the second module's site"}
+FILE = {"ZCU102 HPC0 (J5)": "zcu102_j5_hpc0", "ZCU102 HPC1 (J4)": "zcu102_j4_hpc1", "ZC706 HPC (J37)": "zc706_j37_hpc",
+        "ZC706 LPC (J5)": "zc706_j5_lpc", "ZedBoard LPC": "zedboard_lpc"}
+
+
+def legs(fmc_name, kind):
+    """The FMC signal names a table row occupies."""
+    return [fmc_name + "_P", fmc_name + "_N"] if kind == "lvds" else [fmc_name]
+
+
+def main():
+    path = os.path.join(HERE, "build", "fmc_carriers.json")
+    if not os.path.exists(path):
+        sys.exit("run tools/fmc_carriers.py first: " + path + " is missing")
+    carriers = json.load(open(path), object_pairs_hook=collections.OrderedDict)
+    errors, used = [], collections.OrderedDict()
+
+    # 1. each FMC pin once; nothing needed on LA30-LA33; clocks only on the clock pairs
+    for sig, fmc, kind, direction, group, what in T:
+        for leg in legs(fmc, kind):
+            if leg in used:
+                errors.append("%s and %s both on %s" % (used[leg], sig, leg))
+            used[leg] = sig
+        m = re.match(r"LA(\d\d)", fmc)
+        if m and int(m.group(1)) >= 30 and group != OPTION:
+            errors.append("%s is on %s, which ZCU102 J4 does not connect" % (sig, fmc))
+        if m and group in FAST and (int(m.group(1)) > 16) != (group == ANS):
+            errors.append("%s is in the %s leg but on %s" % (sig, group, fmc))
+        if fmc.startswith("CLK") and direction != M2C:
+            errors.append("%s drives a clock pair from the carrier" % sig)
+    need = [l for l in used if re.match(r"LA([012]\d)_", l)]
+    counts = collections.Counter(g for s, f, k, d, g, w in T for _ in legs(f, k))
+
+    # 2. on every site: the fast group in one bank; every pair on a true P/N pair; every needed pin connected
+    site_rows = []
+    for site, s in carriers.items():
+        pins, fam = s["pins"], s["family"][:2]
+        banks = {CHAL: collections.Counter(), ANS: collections.Counter()}
+        for sig, fmc, kind, direction, group, what in T:
+            for leg in legs(fmc, kind):
+                d = pins.get(leg)
+                if not d or not d.get("ball"):
+                    if group != OPTION:
+                        errors.append("%s: %s (%s) has no FPGA pin" % (site, sig, leg))
+                    continue
+                if group in FAST:
+                    banks[group][d["bank"] if d["bank"] is not None
+                                 else pins[leg[:-1] + ("N" if leg.endswith("P") else "P")]["bank"]] += 1
+            if kind == "lvds":
+                p, n = pins.get(fmc + "_P"), pins.get(fmc + "_N")
+                if p and n and p.get("fpga_pn") and n.get("fpga_pn") and (p["fpga_pn"], n["fpga_pn"]) != ("P", "N"):
+                    errors.append("%s: %s lands with its P on an FPGA %s pin" % (site, sig, p["fpga_pn"]))
+        for g in FAST:
+            if len(banks[g]) != 1 and (site, g) not in SPLIT_OK:
+                errors.append("%s: the %s leg is spread over banks %s" % (site, g, dict(banks[g])))
+        for axis in ("TXI", "TXQ"):             # an axis's four pairs switch together: one bank, on every site
+            ab = set(pins[fmc + "_P"]["bank"] if pins[fmc + "_P"]["bank"] is not None else pins[fmc + "_N"]["bank"]
+                     for sig, fmc, kind, direction, group, what in T if sig.startswith(axis))
+            if len(ab) != 1:
+                errors.append("%s: the four %s pairs are spread over banks %s" % (site, axis, sorted(ab)))
+        ref = pins.get("CLK0_M2C_P") or {}
+        dco = pins.get("CLK1_M2C_P") or {}
+        for nm, d in (("REF_CLK", ref), ("ADC_DCO", dco)):
+            if not d.get("clock"):
+                errors.append("%s: %s is not on a clock-capable pin" % (site, nm))
+        site_rows.append((site, fam, FAMILY[fam]["vadj"],
+                          " / ".join("+".join(str(b) for b in sorted(banks[g])) for g in FAST),
+                          sum(1 for l in need if pins.get(l, {}).get("ball")), len(need)))
+
+        # the constraint file for this site
+        X = ["# %s: CostasLink-FMC on this site. Generated by gen/fmc_pins.py from build/fmc_carriers.json; do not edit."
+             % site, "# VADJ %s. LVDS inputs are terminated on the chip." % FAMILY[fam]["vadj"], ""]
+        for sig, fmc, kind, direction, group, what in T:
+            port = sig.lower()
+            if kind == "lvds":
+                p, n = pins.get(fmc + "_P") or {}, pins.get(fmc + "_N") or {}
+                if not p.get("ball"):
+                    X.append("# %s: %s is not connected on this site" % (sig, fmc))
+                    continue
+                X.append("set_property -dict {PACKAGE_PIN %-5s %s} [get_ports %s_p]   ;# %s, FMC %s; N on %s (FMC %s)"
+                         % (p["ball"], FAMILY[fam]["lvds" if direction == M2C else "lvds_out"], port, what, p["fmc"],
+                            n.get("ball"), n.get("fmc")))
+            else:
+                d = pins.get(fmc) or {}
+                if not d.get("ball"):
+                    X.append("# %s: %s is not connected on this site" % (sig, fmc))
+                    continue
+                X.append("set_property -dict {PACKAGE_PIN %-5s %s} [get_ports %s]   ;# %s, FMC %s, %s"
+                         % (d["ball"], FAMILY[fam]["se"], port, what, d["fmc"], direction))
+        os.makedirs(os.path.join(HERE, "gateware", "constraints"), exist_ok=True)
+        open(os.path.join(HERE, "gateware", "constraints", FILE[site] + ".xdc"), "w").write("\n".join(X) + "\n")
+
+    fmc_of = {}
+    for site, s in carriers.items():
+        for name, d in s["pins"].items():
+            fmc_of.setdefault(name, d["fmc"])
+    out = [dict(signal=sig, fmc=fmc, kind=kind, direction=direction, group=group, what=what,
+                pins=[fmc_of.get(l) for l in legs(fmc, kind)]) for sig, fmc, kind, direction, group, what in T]
+    os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
+    json.dump(out, open(os.path.join(HERE, "build", "fmc_pinout.json"), "w"), indent=1)
+
+    L = ["# The module's FMC interface", "",
+         "Generated by `gen/fmc_pins.py`, which is the source of truth; do not edit. PLAN.md section 3.1 has the reasons.",
+         "", "## The signals", "",
+         "| signal | FMC name | FMC pins | kind | direction | what |", "|---|---|---|---|---|---|"]
+    for r in out:
+        L.append("| %s | %s | %s | %s | %s | %s |" % (
+            r["signal"], r["fmc"] + ("_P / _N" if r["kind"] == "lvds" else ""), " / ".join(p or "?" for p in r["pins"]),
+            "LVDS pair" if r["kind"] == "lvds" else "single-ended", r["direction"], r["what"]))
+    cnt = lambda g: counts[g]
+    L += ["", "The assignment within LA00-LA16 and within LA17-LA29 is provisional until the board is placed.", "",
+          "## Pins used", "",
+          "| group | pins | where |", "|---|---|---|",
+          "| the challenge leg: window comparators in, triggers out | %d | LA00-LA16 |" % cnt(CHAL),
+          "| the answer leg: detectors' timing thresholds in, transmit pairs out | %d | LA17-LA29 |" % cnt(ANS),
+          "| slow: ADC (top eight bits), serial control, loop, 1 pps | %d | both halves |" % cnt(SLOW),
+          "| clocks | %d | CLK0_M2C, CLK1_M2C |" % cnt(CLOCK),
+          "| what a module on ZCU102 J4 does without: qualifying thresholds, the ADC's low four bits | %d | LA30-LA33 |"
+          % cnt(OPTION), "",
+          "## On each carrier site", "",
+          "| site | I/O family | VADJ | bank of the challenge leg / the answer leg | needed pins connected | constraint file |",
+          "|---|---|---|---|---|---|"]
+    for site, fam, vadj, bank, got, want in site_rows:
+        L.append("| %s | %s | %s | %s | %d of %d | `gateware/constraints/%s.xdc` |" % (site, fam, vadj, bank, got, want, FILE[site]))
+    L += ["", "## Checks", "",
+          "Each fails the build: every FMC pin used once; nothing the module needs on LA30-LA33; each latency leg in",
+          "one FPGA bank on every site (but the answer leg on ZCU102 J4, which puts LA17-LA29 in three banks: there",
+          "each axis's four pairs are still in one bank); every LVDS pair on a true P and N pair; both clocks on",
+          "clock-capable pins on every site; no clock pair driven by the carrier.", "",
+          "Result: " + ("**all pass.**" if not errors else "**%d failed:** " % len(errors) + "; ".join(errors)), ""]
+    open(os.path.join(HERE, "docs", "INTERFACES.md"), "w").write("\n".join(L))
+
+    print("%d signals on %d FMC pins: challenge leg %d, answer leg %d, slow %d, clocks %d, options %d" % (
+        len(T), len(used), counts[CHAL], counts[ANS], counts[SLOW], counts[CLOCK], counts[OPTION]))
+    for site, fam, vadj, bank, got, want in site_rows:
+        print("  %-18s %s %s  legs in banks %s  needed pins %d/%d" % (site, fam, vadj, bank, got, want))
+    for e in errors:
+        print("ERROR  " + e)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,231 @@
+{
+ "key": "tcxo25",
+ "value": "25 MHz TCXO, TC32H4",
+ "mpn": "TC32H4-25.000-33GNDTNL",
+ "maker": "HCI (Suzhou HangJing Elec&Tech Co., Ltd.)",
+ "lcsc": "C5119013",
+ "found_by": "tools/jlc_api.py by_code('C5119013') on 2026-11-25: model TC32H4-25.000-33GNDTNL, brand HCI, 'SMD3225-4P', listed as -40 to +85 C, 25 MHz, 3.3 V, CMOS, +/-2 ppm; 9,254 in stock",
+ "datasheet": {
+  "file": "datasheets/rf/tcxo25.pdf",
+  "text": "datasheets/txt/tcxo25.txt",
+  "doc": "TC32H4 series sheet, one page, no document number or revision printed (the outline drawing is marked OST3225p4ED Rev. 1, read from the image)",
+  "date": "2022-05 (the PDF's creation date; no date is printed)",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/35b97e0ac0d22b317bbd923d3d1b7305.pdf?productCode=C5119013",
+  "cite": [
+   "L4: TC32H4",
+   "L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE.",
+   "L53: Suzhou HangJing Elec&Tech Co., Ltd. ◆ Http://www.hci.com.hk ◆ No.1,First Qunxing"
+  ]
+ },
+ "package": {
+  "name": "SMD 3.2 x 2.5 mm ceramic seam-seal, 4 pads (body 3.2 +/-0.15 by 2.5 +/-0.15 by 0.95 +/-0.15 mm; pads 0.9 x 0.65 mm, read from the drawing)",
+  "pins": 4,
+  "exposed_pad": null,
+  "kicad_footprint": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+  "kicad_note": "The sheet's land pattern (image): four pads 1.3 x 1.1 mm with 0.7 mm between the two rows. The nearest in the installed KiCad 10 library is Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm (pads 1.3 x 1.1 mm, but 0.55 mm between the rows and 0.8 mm between the columns), same pad numbering (1 bottom left, 2 bottom right, 3 top right, 4 top left, seen from above). Not identical, so not entered. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE.",
+   "L8:  Small dimensions 3.2x2.5x1.1 with 4 solder pads."
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "E/D_NC",
+   "kind": "in",
+   "domain": "VCC",
+   "note": "the drawing's pad table says 'E/D or N.C.': the sheet does not say which this part number has, nor the polarity or thresholds of E/D",
+   "cite": "not in the data sheet's text: read from the pad table of the outline drawing on page 1 (an image, rendered and read by eye): PAD 1: E/D or N.C."
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "'The metal lid is connected to ground pin 2.'",
+   "cite": "not in the data sheet's text: read from the pad table of the outline drawing on page 1 (an image, rendered and read by eye): PAD 2: Ground GND"
+  },
+  {
+   "num": "3",
+   "name": "OUT",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "not in the data sheet's text: read from the pad table of the outline drawing on page 1 (an image, rendered and read by eye): PAD 3: Output RF"
+  },
+  {
+   "num": "4",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "not in the data sheet's text: read from the pad table of the outline drawing on page 1 (an image, rendered and read by eye): PAD 4: Supply voltage Vcc"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": null,
+   "vmax": null,
+   "nom": 3.3,
+   "absmax": null,
+   "cite": [
+    "L20: PARAMETER 1.8V 2.5V 3.3V",
+    "not stated: the sheet gives three nominal supplies (1.8, 2.5, 3.3 V) and no tolerance and no absolute maximum; that this part is the 3.3 V one is from the '33' in its number and JLCPCB's listing, which the sheet does not decode"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "OUT"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "frac": 0.9
+   },
+   "vol": {
+    "frac": 0.1
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "LVCMOS into 15 pF; 90% of Vcc minimum high, 10% of Vcc maximum low; no load current is given",
+   "cite": [
+    "L29: Output waveform and load LVCMOS 15pF",
+    "L30: Output voltage level HIGH 90%Vcc Minimum",
+    "L31: Output voltage level LOW 10%Vcc Maximum"
+   ]
+  },
+  {
+   "pins": [
+    "E/D_NC"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "nothing at all is said about pad 1 beyond 'E/D or N.C.' in the drawing",
+   "cite": "not stated: no thresholds, polarity or pull resistor for pad 1 anywhere on the sheet"
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": null,
+   "max_ma": null,
+   "stated_ma": 10,
+   "cond": "3.3 V column, 15 pF load; printed as '10mA' with no word on typical or maximum",
+   "cite": "L36: Supply current 5mA 7mA 10mA @15pF"
+  }
+ },
+ "defaults": "not stated in the data sheet (no start-up time, and nothing about pad 1 left open)",
+ "sequencing": "not stated in the data sheet",
+ "traps": [
+  "The ordering code is not decoded anywhere on the sheet, so which stability, temperature range and pad-1 function TC32H4-25.000-33GNDTNL has cannot be read from it. L24: Frequency stability ±2.5ppm / 5.0ppm / ±10ppm See note below table; L26: Operating temperature range –40 to +85°C / –40 to +90°C / –40 to +105°C",
+  "JLCPCB's '+/-2 ppm' is the sheet's initial tolerance at 25 C; stability over temperature is a separate row, +/-2.5 ppm at best, and aging +/-1 ppm a year on top. L23: Frequency tolerance ±2.0ppm Initial tol. @+25°C; L24: Frequency stability ±2.5ppm / 5.0ppm / ±10ppm See note below table; L28: Aging per year ±1.0ppm @+25°C",
+  "Pad 1 is 'E/D or N.C.' (drawing): if it is an enable its polarity and levels are not given. L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE.",
+  "The phase noise row is an example at 26 MHz, not a limit and not at 25 MHz, and stops at 10 kHz offset. L34: Phase noise (example 26MHz) -110dBc/Hz / -130dBc/Hz / -145dBc/Hz @100Hz / 1kHz / 10kHz",
+  "Edges are slow for a clock: 8 ns rise and fall, 10 to 90 %. L32: Rise and Fall times 8ns 8ns 8ns @10~90% of VCC",
+  "No supply tolerance, no absolute maximum ratings and no start-up time are given. L20: PARAMETER 1.8V 2.5V 3.3V",
+  "There is no control-voltage pad: this TCXO cannot be pulled. L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE."
+ ],
+ "figures": {
+  "output type": {
+   "value": "LVCMOS (the title says HCMOS), 15 pF load",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L29: Output waveform and load LVCMOS 15pF",
+    "L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE."
+   ]
+  },
+  "output levels": {
+   "value": "high 90% of Vcc minimum, low 10% of Vcc maximum",
+   "unit": "",
+   "cond": "into 15 pF; 2.97 V and 0.33 V at 3.3 V (computed)",
+   "cite": [
+    "L30: Output voltage level HIGH 90%Vcc Minimum",
+    "L31: Output voltage level LOW 10%Vcc Maximum"
+   ]
+  },
+  "supply": {
+   "value": 3.3,
+   "min": null,
+   "max": null,
+   "unit": "V",
+   "cond": "nominal; the sheet lists 1.8, 2.5 and 3.3 V versions without tolerance; 3.3 V for this part from its number and JLCPCB's listing",
+   "cite": "L20: PARAMETER 1.8V 2.5V 3.3V"
+  },
+  "supply current": {
+   "value": 10,
+   "unit": "mA",
+   "cond": "3.3 V, 15 pF; not said whether typical or maximum",
+   "cite": "L36: Supply current 5mA 7mA 10mA @15pF"
+  },
+  "initial tolerance": {
+   "value": 2.0,
+   "unit": "+/- ppm",
+   "cond": "at +25 C",
+   "cite": "L23: Frequency tolerance ±2.0ppm Initial tol. @+25°C"
+  },
+  "stability over temperature": {
+   "value": null,
+   "unit": "+/- ppm",
+   "cond": "the row lists three options, '+/-2.5ppm / 5.0ppm / +/-10ppm', against '-40 to +85 C / -40 to +90 C / -40 to +105 C', 'in combination'; which one this part number carries is not decoded. Deviation over temperature referred to +25 C.",
+   "cite": [
+    "L24: Frequency stability ±2.5ppm / 5.0ppm / ±10ppm See note below table",
+    "L26: Operating temperature range –40 to +85°C / –40 to +90°C / –40 to +105°C",
+    "L37: Note: Frequency stability is the frequency deviation over temperature range in reference to +25°C"
+   ]
+  },
+  "aging": {
+   "value": 1.0,
+   "unit": "+/- ppm per year",
+   "cond": "at +25 C",
+   "cite": "L28: Aging per year ±1.0ppm @+25°C"
+  },
+  "phase noise": {
+   "value": "-110 dBc/Hz at 100 Hz, -130 dBc/Hz at 1 kHz, -145 dBc/Hz at 10 kHz",
+   "unit": "dBc/Hz",
+   "cond": "'example 26MHz': not this frequency, no supply or temperature stated, nothing beyond 10 kHz",
+   "cite": "L34: Phase noise (example 26MHz) -110dBc/Hz / -130dBc/Hz / -145dBc/Hz @100Hz / 1kHz / 10kHz"
+  },
+  "phase jitter": {
+   "value": 1,
+   "max": 1,
+   "unit": "ps rms",
+   "cond": "'<1ps', 12 kHz to 20 MHz",
+   "cite": "L35: Phase jitter RMS <1ps 12kHz≤Fj≤20MHz"
+  },
+  "rise and fall time": {
+   "value": 8,
+   "unit": "ns",
+   "cond": "10 to 90 % of Vcc; no typical/maximum label",
+   "cite": "L32: Rise and Fall times 8ns 8ns 8ns @10~90% of VCC"
+  },
+  "duty cycle": {
+   "value": "45 to 55 %",
+   "unit": "%",
+   "cond": "at 50 % of Vcc",
+   "cite": "L33: Symmetry (duty cycle) 45~55% @ 50%VCC"
+  },
+  "start-up time": {
+   "value": null,
+   "unit": "ms",
+   "cond": "",
+   "cite": "not in the data sheet: no start-up time on the page"
+  },
+  "frequency range of the series": {
+   "value": "9.5 to 60",
+   "unit": "MHz",
+   "cond": "",
+   "cite": "L22: Frequency range 9.5 ~ 60MHz —-"
+  }
+ },
+ "notes": "Part number and maker found through tools/jlc_api.py (C5119013). The file is the copy LCSC serves today, byte-identical to the earlier board's (sha256 d4172ffe...). It is a one-page series sheet; the pad table, dimensions and land pattern are in a drawing that pdftotext cannot read, so the pins are cited to the image. The maker's own site (www.hci.com.hk) was not searched for a fuller sheet."
+}

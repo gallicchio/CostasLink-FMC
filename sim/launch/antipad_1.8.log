@@ -1,0 +1,29 @@
+openEMS - fixed number of threads: 6
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0-50-g1d710c2
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0-9-gfdff4b5
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_90
+		zlib   -- Version: 1.3.2
+		          compiled against: 1.3.1
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 244x172x123 --> 5.16206e+06 FDTD cells 
+FDTD timestep is: 1.52837e-14 s; Nyquist rate: 2726 timesteps @1.2001e+10 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 31241 timesteps (4.77477e-10s)
+Max. number of timesteps: 60000 ( --> 1.92055 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: Polygon) detected in property: PEC!
+Warning: Unused primitive (type: Box) detected in property: PEC!
+Setup time: 11.7266 s
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@     2m45s] Timestep:          681 || Speed:   21.3 MC/s (2.428e-01 s/TS) || Energy: ~1.29e-19 (- 0.00dB)

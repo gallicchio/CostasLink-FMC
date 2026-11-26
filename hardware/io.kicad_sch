@@ -1,0 +1,2947 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+	(uuid "35d08f53-8e34-02e6-7b52-40e7be243a2a")
+	(paper "A1")
+	(title_block
+		(title "CostasLink-FMC: where the FPGA's slow lines cross into the module")
+		(date "2026-11-25")
+		(rev "A")
+		(company "Jason Gallicchio with Claude")
+		(comment 1 "Drawn by gen/draw.py from the model (gen/blocks.py): a view, not the source")
+		(comment 2 "CERN-OHL-P-2.0")
+	)
+	(lib_symbols
+		(symbol "CostasLink-FMC:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:PWR_3V3_D"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "3V3_D"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_3V3_D_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_3V3_D_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "3V3_D"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:PWR_GND"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.810 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_GND_0_1"
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 -1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.2700 -1.2700)
+						(xy 1.2700 -1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.7620 -1.9050)
+						(xy 0.7620 -1.9050)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.2540 -2.5400)
+						(xy 0.2540 -2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_GND_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:PWR_VADJ"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "VADJ"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_VADJ_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_VADJ_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "VADJ"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:SN74AXC1T45"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74AXC1T45"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74AXC1T45_1_1"
+				(rectangle
+					(start -12.70 6.35)
+					(end 12.70 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -16.51 5.08 0)
+					(length 3.81)
+					(name "DIR"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 5.08 180)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 2.54 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -1.27 10.16 270)
+					(length 3.81)
+					(name "VCCA"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 1.27 10.16 270)
+					(length 3.81)
+					(name "VCCB"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:SN74AXC8T245"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 25.40 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74AXC8T245"
+				(at 0 -25.40 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74AXC8T245_1_1"
+				(rectangle
+					(start -13.97 20.32)
+					(end 13.97 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -17.78 19.05 0)
+					(length 3.81)
+					(name "DIR1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 16.51 0)
+					(length 3.81)
+					(name "DIR2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 13.97 0)
+					(length 3.81)
+					(name "OE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 19.05 180)
+					(length 3.81)
+					(name "A1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 16.51 180)
+					(length 3.81)
+					(name "A2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 13.97 180)
+					(length 3.81)
+					(name "A3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 11.43 180)
+					(length 3.81)
+					(name "A4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 8.89 180)
+					(length 3.81)
+					(name "A5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 6.35 180)
+					(length 3.81)
+					(name "A6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 3.81 180)
+					(length 3.81)
+					(name "A7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 1.27 180)
+					(length 3.81)
+					(name "A8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -1.27 180)
+					(length 3.81)
+					(name "B8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -3.81 180)
+					(length 3.81)
+					(name "B7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -6.35 180)
+					(length 3.81)
+					(name "B6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -8.89 180)
+					(length 3.81)
+					(name "B5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -11.43 180)
+					(length 3.81)
+					(name "B4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -13.97 180)
+					(length 3.81)
+					(name "B3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -16.51 180)
+					(length 3.81)
+					(name "B2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 17.78 -19.05 180)
+					(length 3.81)
+					(name "B1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 24.13 270)
+					(length 3.81)
+					(name "VCCA"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 24.13 270)
+					(length 3.81)
+					(name "VCCB"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 24.13 270)
+					(length 3.81)
+					(name "VCCB"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -1.27 -24.13 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 1.27 -24.13 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:SN74LVC138A"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC138A"
+				(at 0 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74LVC138A_1_1"
+				(rectangle
+					(start -12.70 10.16)
+					(end 12.70 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -16.51 8.89 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 6.35 0)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 3.81 0)
+					(length 3.81)
+					(name "C"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 1.27 0)
+					(length 3.81)
+					(name "G2A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 -1.27 0)
+					(length 3.81)
+					(name "G2B"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 -3.81 0)
+					(length 3.81)
+					(name "G1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 8.89 180)
+					(length 3.81)
+					(name "Y7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 6.35 180)
+					(length 3.81)
+					(name "Y6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 3.81 180)
+					(length 3.81)
+					(name "Y5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 1.27 180)
+					(length 3.81)
+					(name "Y4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -1.27 180)
+					(length 3.81)
+					(name "Y3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -3.81 180)
+					(length 3.81)
+					(name "Y2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -6.35 180)
+					(length 3.81)
+					(name "Y1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -8.89 180)
+					(length 3.81)
+					(name "Y0"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 13.97 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -13.97 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:SN74LVC1G06"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC1G06"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74LVC1G06_1_1"
+				(rectangle
+					(start -11.43 6.35)
+					(end 11.43 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -15.24 5.08 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 15.24 5.08 180)
+					(length 3.81)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 15.24 2.54 180)
+					(length 3.81)
+					(name "Y"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 10.16 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "CostasLink-FMC:SN74LVC2G04"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC2G04"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74LVC2G04_1_1"
+				(rectangle
+					(start -11.43 6.35)
+					(end 11.43 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -15.24 5.08 0)
+					(length 3.81)
+					(name "1A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 2.54 0)
+					(length 3.81)
+					(name "2A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 5.08 180)
+					(length 3.81)
+					(name "2Y"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 15.24 2.54 180)
+					(length 3.81)
+					(name "1Y"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 10.16 270)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol (lib_id "CostasLink-FMC:SN74AXC8T245") (at 80.0100 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "156a003b-f3e4-cc8e-ed3f-e41a4f8ef0aa")
+		(property "Reference" "U400" (at 66.0400 101.6000 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74AXC8T245" (at 66.0400 142.2400 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm" (at 80.0100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 80.0100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 80.0100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C882718" (at 80.0100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "2" (uuid "92226453-6745-9f88-227e-9b6291243417"))
+		(pin "11" (uuid "13d564f1-27a4-5693-b4c0-23055126ad69"))
+		(pin "22" (uuid "6cbf3742-a66c-a43c-98b2-091ba34dae7f"))
+		(pin "3" (uuid "37f9f832-50cc-a0b7-c0c6-043a7fd90c56"))
+		(pin "4" (uuid "f660c1ec-4cd1-d78f-b8b9-67ced6e67602"))
+		(pin "5" (uuid "f30b2bd2-a5cb-6202-8109-280aa7e8d095"))
+		(pin "6" (uuid "3424b97c-fa9d-95c9-f7c3-dd8475fca184"))
+		(pin "7" (uuid "d6e43019-080e-80c1-9457-481d529bcdef"))
+		(pin "8" (uuid "a125a35e-cd5c-e5c2-92af-c0b528443014"))
+		(pin "9" (uuid "27b35111-f708-6442-ceec-72f401b4b441"))
+		(pin "10" (uuid "29158e9a-2547-1d81-c93f-18329b45e1d0"))
+		(pin "14" (uuid "e5de81b5-c345-f186-fbd2-a4c9b1408a4d"))
+		(pin "15" (uuid "20f723e5-265c-1bd5-ddd7-3194f2866eb5"))
+		(pin "16" (uuid "eb08f38c-dea8-93c8-48d5-93f13862740b"))
+		(pin "17" (uuid "ef806950-85e2-cbf1-30c6-046418903bee"))
+		(pin "18" (uuid "ef816bee-d79b-c164-ee5b-c51573e65648"))
+		(pin "19" (uuid "2a77396e-71d3-1650-5e54-82f6267054b4"))
+		(pin "20" (uuid "550d61c9-d881-dc05-7ef3-9de479828c68"))
+		(pin "21" (uuid "bd5cca96-b27b-1c42-131e-14ceb51a8ec5"))
+		(pin "1" (uuid "5584fd89-0477-d558-a0d2-cf3c80d6b4b1"))
+		(pin "23" (uuid "644d84c7-a2bb-30aa-e485-97c7a8b0b6b5"))
+		(pin "24" (uuid "01bb4cfb-c1f3-b1fc-edea-571e9a2d605d"))
+		(pin "12" (uuid "557cf1e3-128c-f448-160c-a392f7346621"))
+		(pin "13" (uuid "aaa6ec06-31c3-0308-9f74-f7fac9556455"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U400") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 77.4700 92.7100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "44c6ca3b-0c05-4825-409d-db3a81c77b7d")
+		(property "Reference" "#PWR" (at 77.4700 92.7100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 77.4700 88.9000 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 77.4700 92.7100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 77.4700 92.7100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 77.4700 92.7100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3f38bc2f-bc9c-babe-3027-acf52f903738"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 33.0200 102.8700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f786feb2-1787-15d8-f156-3759bb4b0f97")
+		(property "Reference" "#PWR" (at 33.0200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 33.0200 99.0600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 33.0200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 33.0200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 33.0200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e371dcfa-a69f-fb97-543d-3fdbd25560fa"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "SPI_SCLK" (shape passive) (at 102.8700 102.8700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "19885ea4-dac1-4f4a-3614-a8799cfc146b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SPI_MOSI" (shape passive) (at 102.8700 105.4100 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d7610419-9ffb-2ff6-5f7f-909481b6082c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SPI_CS_A0" (shape passive) (at 102.8700 107.9500 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b6110fbc-a154-e7cf-b9d7-90745fc34eb6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 107.9500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SPI_CS_A1" (shape passive) (at 102.8700 110.4900 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "011ca625-6c93-1840-de6c-adee095fd3a3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 110.4900 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SPI_CS_A2" (shape passive) (at 102.8700 113.0300 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6273d070-d6f5-2b58-a485-822a5f194aaa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 113.0300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SPI_CS_STROBE" (shape passive) (at 102.8700 115.5700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b8e55b99-89e8-ac09-5a9c-e3b6e9cd92d2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "LOOP_HOLD" (shape passive) (at 102.8700 118.1100 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e87336b8-87ec-3752-3c9b-05339da98695")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "TX_ENABLE" (shape passive) (at 102.8700 120.6500 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7269167c-2d40-f280-749c-3fc497c72651")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 33.0200 105.4100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7facd4bb-594c-33e6-a37e-eed6f17f5257")
+		(property "Reference" "#PWR" (at 33.0200 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 33.0200 109.2200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 33.0200 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 33.0200 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 33.0200 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5608e098-83ca-dd64-80c2-b30d5ee3a18f"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 78.7400 151.1300 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "287dfd2a-643d-3971-ba0a-ce6a38bf3290")
+		(property "Reference" "#PWR" (at 78.7400 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 78.7400 154.9400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 78.7400 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 78.7400 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 78.7400 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3251f6d4-fbf1-5381-2a0e-af3439b4ab70"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 81.2800 158.7500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c30207aa-0f4c-8d2e-6ca9-745a976222b0")
+		(property "Reference" "#PWR" (at 81.2800 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 81.2800 162.5600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 81.2800 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 81.2800 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 81.2800 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9cfeacac-b50c-6b47-bfb0-119f35f1d8ee"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "TX_EN" (shape passive) (at 102.8700 123.1900 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cb912b51-2771-3561-66f8-e899b2f2a6f6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "LOOP_HOLD_M" (shape passive) (at 102.8700 125.7300 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c45c404e-7e45-2c61-e09f-e25d9d1fcde0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 125.7300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_STB" (shape passive) (at 102.8700 128.2700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6286fa70-fac9-f92a-d974-59d2e2d8ed09")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 128.2700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_A2" (shape passive) (at 102.8700 130.8100 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "09e0b821-c4ef-3a38-9a3e-e2af8b17ba92")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 130.8100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_A1" (shape passive) (at 102.8700 133.3500 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "426a6dc5-1199-3082-1531-56ce99887d2f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 133.3500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_A0" (shape passive) (at 102.8700 135.8900 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "44c76804-d353-6cf6-e050-25f10059b462")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "MOSI" (shape passive) (at 102.8700 138.4300 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5807480a-1375-a3d2-5e95-f84fab822116")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 138.4300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SCLK" (shape passive) (at 102.8700 140.9700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c58fc177-e5a4-57ba-bea1-96f130798586")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 102.8700 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "XLT_OE_N" (shape passive) (at 57.1500 107.9500 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5d526aa2-c217-9892-9324-fead7547f28d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 57.1500 107.9500 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 80.0100 85.0900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "363acebe-1d3e-4fc5-57e0-0ac888f0a071")
+		(property "Reference" "#PWR" (at 80.0100 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 80.0100 81.2800 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 80.0100 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 80.0100 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 80.0100 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9e756808-df2b-457f-2160-72b3d655b1ce"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 82.5500 77.4700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "681fe376-cdd7-ac36-0f8f-5576a4ec6c8f")
+		(property "Reference" "#PWR" (at 82.5500 77.4700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 82.5500 73.6600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 82.5500 77.4700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 82.5500 77.4700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 82.5500 77.4700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ee6a346f-c4e2-e7ab-9459-16ef6b388ff6"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:SN74LVC1G06") (at 196.8500 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "07dbdac7-91c7-bb26-ff53-780a6b7f454f")
+		(property "Reference" "U401" (at 185.4200 115.5700 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74LVC1G06" (at 185.4200 128.2700 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5" (at 196.8500 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 196.8500 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 196.8500 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C7828" (at 196.8500 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "2" (uuid "26c84be2-dd1b-6ac3-66c6-13d2120be486"))
+		(pin "1" (uuid "0c6df9d4-984b-1cf8-6b57-e2610d0c93ba"))
+		(pin "4" (uuid "950c1847-1fbb-1f75-5a97-70f9780d406a"))
+		(pin "5" (uuid "121e7021-a20d-e93b-5887-2056a6bfb349"))
+		(pin "3" (uuid "b4963d8a-28aa-5dac-49fb-3f718282f034"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U401") (unit 1)))))
+	(no_connect (at 212.0900 116.8400) (uuid "4441374f-6b48-c517-06ef-1fc66abd4306"))
+	(global_label "RAILS_PG" (shape passive) (at 176.5300 116.8400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f129b5c3-88f0-f918-7bb2-35f51df02416")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 176.5300 116.8400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 196.8500 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7b741b87-e065-ce58-0047-454f3bff4194")
+		(property "Reference" "#PWR" (at 196.8500 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 196.8500 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 196.8500 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 196.8500 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 196.8500 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b638b16c-20a7-a5e3-5ac6-6630346fa1c7"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "XLT_OE_N" (shape passive) (at 217.1700 119.3800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "644195cf-d4c5-4c74-a07d-b9754b90652e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 217.1700 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 196.8500 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7e0a60c3-5f45-92d2-c946-2a32fb364e42")
+		(property "Reference" "#PWR" (at 196.8500 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 196.8500 102.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 196.8500 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 196.8500 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 196.8500 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "019b07da-3fb1-0e1e-458e-e35807e40b3b"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:SN74LVC138A") (at 312.4200 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "cb71b28b-95f1-e23b-17dc-cc9b66556f46")
+		(property "Reference" "U402" (at 299.7200 111.7600 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74LVC138A" (at 299.7200 132.0800 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm" (at 312.4200 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 312.4200 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 312.4200 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C485077" (at 312.4200 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "97366083-bd19-6657-e914-90eec0563372"))
+		(pin "2" (uuid "a89e1e1a-5f8e-a2f7-60cd-9bd0315a0595"))
+		(pin "3" (uuid "fc552a8a-9cc9-971b-5f12-c7cdd27711e0"))
+		(pin "4" (uuid "68db98f1-e4a8-0173-2bf2-60570b345e78"))
+		(pin "5" (uuid "e05eef0c-b0e8-d196-553e-547288a39e92"))
+		(pin "6" (uuid "724d495f-f303-657c-8ac2-d09e43a9968f"))
+		(pin "7" (uuid "4a3c312d-7274-d689-aa1e-1cd41ac02739"))
+		(pin "9" (uuid "a70885a5-35e7-a23b-5133-292e4f880b8b"))
+		(pin "10" (uuid "97c72091-36d2-00b8-e0dc-bd6a1e7e3c3a"))
+		(pin "11" (uuid "4a1085c9-c5ee-2791-f7c5-3387e9d585d5"))
+		(pin "12" (uuid "e39dfed2-380d-60fa-5e34-402cd1a80c9d"))
+		(pin "13" (uuid "04414188-66a5-4d78-9dbe-0e6489e0fcef"))
+		(pin "14" (uuid "0ee7e765-0b04-c6dd-771e-8dcc858e3a75"))
+		(pin "15" (uuid "bdcbd650-ee05-8e87-e4cf-1a1c4e07e2f9"))
+		(pin "16" (uuid "a39345aa-f4fb-f55a-bd54-4f624e227b7f"))
+		(pin "8" (uuid "f6e637f0-c099-9efc-92d0-c4421ae52eef"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U402") (unit 1)))))
+	(global_label "CS_A0" (shape passive) (at 290.8300 113.0300 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7fb9d427-33db-62e8-bbdb-5f9394310595")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 290.8300 113.0300 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_A1" (shape passive) (at 290.8300 115.5700 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3af49d67-a804-5884-a8b9-ed46ba591376")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 290.8300 115.5700 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_A2" (shape passive) (at 290.8300 118.1100 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c03e0b2b-40f4-bf8b-bf84-0a7dce5a2d45")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 290.8300 118.1100 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 267.9700 120.6500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "795591f1-7812-f1ec-6631-3f1af8584a90")
+		(property "Reference" "#PWR" (at 267.9700 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 267.9700 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 267.9700 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 267.9700 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "85469d1a-5c8a-f84d-8683-dd1835fb7d5a"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 267.9700 123.1900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d3e40446-bc7c-37fa-d0dc-89d157ab153a")
+		(property "Reference" "#PWR" (at 267.9700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 267.9700 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 267.9700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 267.9700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 267.9700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fe2c17f4-fc9d-04f6-37af-09d078db22c8"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "CS_STB" (shape passive) (at 290.8300 125.7300 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "65a87533-2f13-6941-7c08-7af5ce513555")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 290.8300 125.7300 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_TELEM_N" (shape passive) (at 334.0100 113.0300 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c47cc753-5f27-be45-58fd-aa258c6cee11")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 113.0300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 312.4200 140.9700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "4abab181-f755-bdc5-e0a0-1a77c1ce0977")
+		(property "Reference" "#PWR" (at 312.4200 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 312.4200 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 312.4200 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 312.4200 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 312.4200 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5b793020-e5e0-9c3a-9d74-19c8a9a90231"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "CS_ADC_M_N" (shape passive) (at 334.0100 115.5700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "88012743-241c-a3eb-e7a6-0c3d8583d882")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_VCXO_N" (shape passive) (at 334.0100 118.1100 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "71ff7898-336d-2764-f3a3-c2adc9610ddd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_DAC_N" (shape passive) (at 334.0100 120.6500 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "91776288-a116-bd52-3b66-b67ea49c4b03")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SEL_ATT_TX_N" (shape passive) (at 334.0100 123.1900 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b851c656-dddc-c071-c503-51e80360f027")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SEL_ATT_RX_N" (shape passive) (at 334.0100 125.7300 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b948598c-89d1-9644-6c86-65427bfbcfc9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 125.7300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_SYN_TX_N" (shape passive) (at 334.0100 128.2700 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f6e76163-3cd9-8c4d-3cb5-3bf61380bcce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 128.2700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_SYN_RX_N" (shape passive) (at 334.0100 130.8100 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8c94cc04-7fb1-978c-69b1-9b8fbc641115")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 334.0100 130.8100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 312.4200 102.8700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8c194390-45b5-1257-d38a-d641034f71e1")
+		(property "Reference" "#PWR" (at 312.4200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 312.4200 99.0600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 312.4200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 312.4200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 312.4200 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b6eee144-9ada-1f10-ab20-d06a016f96fe"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:SN74LVC2G04") (at 434.3400 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "763ac93f-0bc6-514b-17b2-e529590f2079")
+		(property "Reference" "U403" (at 422.9100 115.5700 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74LVC2G04" (at 422.9100 128.2700 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 434.3400 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 434.3400 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 434.3400 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C105251" (at 434.3400 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "790216e9-041d-371c-5748-374c153303eb"))
+		(pin "3" (uuid "b2b31be9-3c0d-9981-8616-70988fb1225a"))
+		(pin "4" (uuid "1ee153ce-ceae-c7ba-177a-adf715f07b85"))
+		(pin "6" (uuid "52b16df7-d5cb-01a2-ed1c-3f9818ce2f96"))
+		(pin "5" (uuid "13bf42d1-5f4d-ecca-118e-a818e634db0b"))
+		(pin "2" (uuid "561c70e1-33a8-1d47-7744-68654228bd17"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U403") (unit 1)))))
+	(global_label "SEL_ATT_RX_N" (shape passive) (at 414.0200 116.8400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7f991b59-d54e-9a44-bb57-b9f36db73f3a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 414.0200 116.8400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 434.3400 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "aef1a7c5-5ea3-bd27-702e-3f22b0476df5")
+		(property "Reference" "#PWR" (at 434.3400 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 434.3400 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 434.3400 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 434.3400 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 434.3400 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "71604163-d4cc-8682-7959-18eb4b17c1b8"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "SEL_ATT_TX_N" (shape passive) (at 414.0200 119.3800 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1b5ea1d9-549b-bf7b-4465-4f3966fdaae4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 414.0200 119.3800 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "LE_ATT_TX" (shape passive) (at 454.6600 116.8400 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bfbb5a23-5a8a-593b-523b-b60fbdf479f0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 454.6600 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 434.3400 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "bc2a150b-069d-66ad-14c1-3a4b85cd93c0")
+		(property "Reference" "#PWR" (at 434.3400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 434.3400 102.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 434.3400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 434.3400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 434.3400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "8d3f8cbd-e42e-29f6-8397-e538ca45a923"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "LE_ATT_RX" (shape passive) (at 454.6600 119.3800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "11e42fd0-24ce-7c7b-c3b6-10f5f71d4f4f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 454.6600 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:SN74AXC1T45") (at 549.9100 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b2c2137a-0961-6dac-50dc-382f61d5ad4c")
+		(property "Reference" "U405" (at 537.2100 115.5700 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74AXC1T45" (at 537.2100 128.2700 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 549.9100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 549.9100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 549.9100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C2677376" (at 549.9100 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "5" (uuid "0ddb1511-feef-fdfe-5323-ee0a6b53658e"))
+		(pin "3" (uuid "9c71c7e4-e7da-4101-db09-1a1121240639"))
+		(pin "4" (uuid "6879a944-fd8e-89ea-3a06-67030fd10c1a"))
+		(pin "1" (uuid "a7fb1fe8-9437-eb29-6838-9a1612e2001f"))
+		(pin "6" (uuid "2e9fb20f-2171-8788-e629-23657a64c7e0"))
+		(pin "2" (uuid "e8aeb4a7-14ea-992e-bad6-f9cdee6d10f5"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U405") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 548.6400 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8f4e09ee-4288-4290-de72-2fecc320e136")
+		(property "Reference" "#PWR" (at 548.6400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 548.6400 102.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 548.6400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 548.6400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 548.6400 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "62d3d452-af2d-3111-b82a-5816ee421f26"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 549.9100 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f04e69a0-ef30-931e-3248-c47593e85bbe")
+		(property "Reference" "#PWR" (at 549.9100 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 549.9100 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 549.9100 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 549.9100 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 549.9100 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "407e9ac2-e676-1b97-561d-341935b81063"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "SPI_MISO" (shape passive) (at 571.5000 116.8400 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ee90d881-7dbb-416f-4dbf-4d7ac5f0d033")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 571.5000 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "MISO_M" (shape passive) (at 571.5000 119.3800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3759c9e6-d239-e167-30c2-d5ffcd8eb534")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 571.5000 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 511.8100 116.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "736e78a8-61d4-9560-fba6-4e01c3d293fc")
+		(property "Reference" "#PWR" (at 511.8100 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 511.8100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 511.8100 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 511.8100 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 511.8100 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b4c0a0da-a17b-ba4e-6a0a-d5e9d1a782ec"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 551.1800 99.0600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "5396cdf0-c49c-5665-e456-c90353f9850d")
+		(property "Reference" "#PWR" (at 551.1800 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 551.1800 95.2500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 551.1800 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 551.1800 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 551.1800 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "83b962bc-19ca-1ac9-ae73-c0c6dfb98a2f"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:SN74AXC1T45") (at 659.1300 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f2929b43-6ecc-cdfe-dcb4-3a89f57f5191")
+		(property "Reference" "U406" (at 646.4300 115.5700 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74AXC1T45" (at 646.4300 128.2700 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 659.1300 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 659.1300 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 659.1300 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C2677376" (at 659.1300 121.9200 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "5" (uuid "2acf5bb7-0652-63c1-2c0b-0893c6fde1f0"))
+		(pin "3" (uuid "03d1530a-63be-10bc-5ba5-2dc021401e3a"))
+		(pin "4" (uuid "51f095f0-4546-973f-39d7-44af7ec80c44"))
+		(pin "1" (uuid "5596b9e1-099e-6db3-e894-00355ab809d5"))
+		(pin "6" (uuid "6806914a-1d7a-a9f3-ffad-4ed30e10b659"))
+		(pin "2" (uuid "2447c0d0-7ec7-1340-9e37-dc9c1cadbeca"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U406") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 657.8600 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "a22c9a0d-ac0e-d0a3-8c5f-f7816431b855")
+		(property "Reference" "#PWR" (at 657.8600 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 657.8600 102.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 657.8600 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 657.8600 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 657.8600 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ea6605ca-cad4-5519-5822-2c981cfb14d1"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 659.1300 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8651a3a3-8629-3804-d63a-0d6683af47f4")
+		(property "Reference" "#PWR" (at 659.1300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 659.1300 140.9700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 659.1300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 659.1300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 659.1300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fc126978-c6de-3f3f-18b5-431210f8fc90"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "PPS_IN" (shape passive) (at 680.7200 116.8400 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ced378be-4725-2217-758b-8a7041188278")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 680.7200 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PPS_M" (shape passive) (at 680.7200 119.3800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "94d79616-6f54-f98b-441b-887508f580ef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 680.7200 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 621.0300 116.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "84a9eb20-bdb1-2b02-a9d8-e7714590974e")
+		(property "Reference" "#PWR" (at 621.0300 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 621.0300 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 621.0300 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 621.0300 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 621.0300 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "de56471e-b133-bc92-49d2-317b3671a9dc"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 660.4000 99.0600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "dd037522-4b62-5ae1-463a-3610669ecd2e")
+		(property "Reference" "#PWR" (at 660.4000 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 660.4000 95.2500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 660.4000 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 660.4000 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 660.4000 99.0600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a212a19c-25cc-29f6-e54c-68a51a6f930c"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:SN74AXC1T45") (at 76.2000 238.7600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8b6a67fd-f999-968d-8fcd-a6e3bfd8887e")
+		(property "Reference" "U407" (at 63.5000 232.4100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SN74AXC1T45" (at 63.5000 245.1100 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 76.2000 238.7600 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 76.2000 238.7600 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 76.2000 238.7600 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C2677376" (at 76.2000 238.7600 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "5" (uuid "d33034be-f013-fded-d28c-db72325a16da"))
+		(pin "3" (uuid "c16af9d5-0d70-002e-b5c5-7c15e93bdbf9"))
+		(pin "4" (uuid "59e9aa11-9343-23a7-36ae-9ae9f020a3d3"))
+		(pin "1" (uuid "63a080c0-cd8d-1c71-d09e-f53b127f2bd1"))
+		(pin "6" (uuid "08b16af2-a7e7-b574-0059-9b8b6c3ba7e2"))
+		(pin "2" (uuid "207131d3-6210-c736-6575-992cc5b03bed"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "U407") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 74.9300 223.5200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "113a9750-42b4-a2f0-e387-8d433999e49b")
+		(property "Reference" "#PWR" (at 74.9300 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 74.9300 219.7100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 74.9300 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 74.9300 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 74.9300 223.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1be5d6ea-681a-e6ba-23b7-50c49b0b64f9"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 76.2000 254.0000 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "5e2bc829-27ee-cdca-b2ae-a1da18920319")
+		(property "Reference" "#PWR" (at 76.2000 254.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 76.2000 257.8100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 76.2000 254.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 76.2000 254.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 76.2000 254.0000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9064f5a9-fa07-03ac-6142-b4226ad68103"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "CS_ADC_N" (shape passive) (at 97.7900 233.6800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "fe3cf903-6e2c-00b1-927d-19dbda58d32c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.7900 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CS_ADC_M_N" (shape passive) (at 97.7900 236.2200 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "95a86f53-8302-9774-3591-962f924ac1d6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 97.7900 236.2200 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 34.2900 233.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2ebe7040-6543-7a7f-d9d3-6860a2edd6b7")
+		(property "Reference" "#PWR" (at 34.2900 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 34.2900 237.4900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 34.2900 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 34.2900 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 34.2900 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a2e78b13-7f37-2dc4-2324-081bc0c2feeb"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 77.4700 215.9000 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "af01e2a7-7a18-cef0-5797-f7ab5143917a")
+		(property "Reference" "#PWR" (at 77.4700 215.9000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 77.4700 212.0900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 77.4700 215.9000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 77.4700 215.9000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 77.4700 215.9000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "14aa3826-d131-01c9-9d17-a0303ee05233"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 261.6200 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "5cc3328d-291a-bccb-1992-fcb2eac4a3dd")
+		(property "Reference" "C400" (at 259.0800 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 259.0800 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 261.6200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 261.6200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 261.6200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "45dc4071-38c4-f073-a224-08910d387963"))
+		(pin "2" (uuid "ac816d6d-f067-fcc3-5029-fbdc3cb1dd20"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C400") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 261.6200 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c2efd91f-cd77-2192-9a96-2dfb79b49aca")
+		(property "Reference" "#PWR" (at 261.6200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 261.6200 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 261.6200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 261.6200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 261.6200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6ea73aa1-e36e-d912-255f-49a71699e142"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 261.6200 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "28e9db49-22af-b99b-7437-45a7db52f113")
+		(property "Reference" "#PWR" (at 261.6200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 261.6200 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 261.6200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 261.6200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 261.6200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fe5f0ab6-edcf-6a11-12d8-88bba15c9e60"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 276.8600 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "dcfe0224-059d-ff4e-910f-438a15c39c6e")
+		(property "Reference" "C401" (at 274.3200 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 274.3200 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 276.8600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 276.8600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 276.8600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "fef6ed14-f282-aa6a-e797-3b80d0ee6070"))
+		(pin "2" (uuid "84871354-4020-ee91-8dba-25968ee1d87e"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C401") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 276.8600 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f52f3174-156d-2e36-7c1f-49ec0bfa7526")
+		(property "Reference" "#PWR" (at 276.8600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 276.8600 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 276.8600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 276.8600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 276.8600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4e53f906-6f4d-b93e-f1a4-05922efab409"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 276.8600 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "de70c7be-c064-c982-b279-a0d4223c3f16")
+		(property "Reference" "#PWR" (at 276.8600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 276.8600 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 276.8600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 276.8600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 276.8600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "638436b3-6de1-e152-c15e-cdb73ca415e4"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 292.1000 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "05cb7e6a-17a0-ef8d-45f2-6e829865795f")
+		(property "Reference" "C402" (at 289.5600 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 289.5600 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 292.1000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 292.1000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 292.1000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "603f822b-fcca-f8ca-001c-8a8a9e2b2424"))
+		(pin "2" (uuid "3673ee42-14d3-ff7b-d55c-3ae9bb2820b4"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C402") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 292.1000 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "eca9a702-2f4d-e280-f8f9-44ef621acb0e")
+		(property "Reference" "#PWR" (at 292.1000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 292.1000 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 292.1000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 292.1000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 292.1000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b8b9b082-7ea8-7838-02b6-1b758a110cc3"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 292.1000 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "9382fe33-db26-7dcf-5598-a60294b5bb5b")
+		(property "Reference" "#PWR" (at 292.1000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 292.1000 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 292.1000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 292.1000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 292.1000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e2b1e08a-e92f-9c1a-0404-c9c9c6497d0c"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 307.3400 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "86136b3e-ac8a-eb7a-10d9-a0f2f68b91e7")
+		(property "Reference" "C403" (at 304.8000 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 304.8000 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 307.3400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 307.3400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 307.3400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "62f50bf2-d879-ca28-8947-899cb3437c28"))
+		(pin "2" (uuid "32a34964-963c-d58d-8a06-c20ea177ffb7"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C403") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 307.3400 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "822f453c-1f82-523c-5745-b087b6dfdd83")
+		(property "Reference" "#PWR" (at 307.3400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 307.3400 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 307.3400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 307.3400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 307.3400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "47033658-a80e-4e65-0809-924751074866"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 307.3400 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "ecd1de4d-9d30-8f6a-24ea-8d08766acd46")
+		(property "Reference" "#PWR" (at 307.3400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 307.3400 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 307.3400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 307.3400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 307.3400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "77507717-1c78-069a-fcc8-4eb3a523833b"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 322.5800 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "29409829-33ce-5c7b-0377-184c27632dde")
+		(property "Reference" "C404" (at 320.0400 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 320.0400 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 322.5800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 322.5800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 322.5800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "26b2846a-ab08-8e00-aad6-56784e8c0159"))
+		(pin "2" (uuid "31b92329-0cba-d26b-ca2f-f34765ac4f93"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C404") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 322.5800 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b30bbb27-73b8-606e-9800-c5564da67e32")
+		(property "Reference" "#PWR" (at 322.5800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 322.5800 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 322.5800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 322.5800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 322.5800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "53f74fff-fc1e-b5a8-de93-6c67fc47beed"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 322.5800 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f8660484-4c45-b70b-a3da-5f7ba1a8e6a3")
+		(property "Reference" "#PWR" (at 322.5800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 322.5800 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 322.5800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 322.5800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 322.5800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "122b5f4c-f087-0b9c-0f59-ec9bcafc9c22"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 337.8200 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "dc2d017b-8f4f-8863-4f96-ea204fef9369")
+		(property "Reference" "C450" (at 335.2800 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 335.2800 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 337.8200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 337.8200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 337.8200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "aae35268-2f34-d48b-970a-3e0951f1b89c"))
+		(pin "2" (uuid "83f53bdb-0c60-3f00-c1ab-bc1f5df2d99d"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C450") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 337.8200 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1faf86e2-3e62-8b6c-6e8a-125730b2e826")
+		(property "Reference" "#PWR" (at 337.8200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 337.8200 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 337.8200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 337.8200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 337.8200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f0445b27-5abd-7ddc-dd77-db3056bb8bd2"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 337.8200 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7248cfc1-4998-b753-5527-2d232e992f42")
+		(property "Reference" "#PWR" (at 337.8200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 337.8200 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 337.8200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 337.8200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 337.8200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2f88facd-16c8-ca61-c8a1-2b1548f3c4c6"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 353.0600 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "64e47a53-883d-391c-5863-e0c82cefcc26")
+		(property "Reference" "C451" (at 350.5200 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 350.5200 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 353.0600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 353.0600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 353.0600 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "fefeb419-8d87-2a74-791c-5570d5ac0c96"))
+		(pin "2" (uuid "904a21c0-48c2-2e5c-5f6a-9327505d9de1"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C451") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 353.0600 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c3bdd35d-e86c-855b-10af-6cc8fc737b92")
+		(property "Reference" "#PWR" (at 353.0600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 353.0600 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 353.0600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 353.0600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 353.0600 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9eaa3bda-207e-44e4-bd1b-444d52ab329e"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 353.0600 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6c147568-16c9-06de-ea8e-85964852fc26")
+		(property "Reference" "#PWR" (at 353.0600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 353.0600 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 353.0600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 353.0600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 353.0600 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "9f64b59d-414c-425f-2050-170ae97a55d2"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 368.3000 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d78f2ae7-6e10-abd1-7625-d8b0311ccd4a")
+		(property "Reference" "C460" (at 365.7600 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 365.7600 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 368.3000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 368.3000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 368.3000 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "e91422b4-5517-4ca8-48bb-65de30988873"))
+		(pin "2" (uuid "d25034dc-0060-bd93-36f6-34585f7e2dcf"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C460") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 368.3000 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "4dfb8179-bedc-13c0-6aa3-8397f725337b")
+		(property "Reference" "#PWR" (at 368.3000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 368.3000 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 368.3000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 368.3000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 368.3000 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d926ff9b-70af-14db-b597-b7b4f4407a60"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 368.3000 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "108d5716-a93e-3db6-cacd-9efb28c54b51")
+		(property "Reference" "#PWR" (at 368.3000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 368.3000 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 368.3000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 368.3000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 368.3000 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e8572acf-2002-13cc-df80-4904d71babb2"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 383.5400 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "de791908-683c-a08a-45a4-328cb514977c")
+		(property "Reference" "C461" (at 381.0000 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 381.0000 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 383.5400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 383.5400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 383.5400 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "f67fb0fb-9873-393f-75b2-fdf36c250f66"))
+		(pin "2" (uuid "b39b0aec-8059-dec1-28f7-722974db9854"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C461") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 383.5400 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "9ad747c7-9b10-0fb6-fb34-7c537a7b5968")
+		(property "Reference" "#PWR" (at 383.5400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 383.5400 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 383.5400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 383.5400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 383.5400 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e6387751-5173-94d5-bf5c-bad46f722954"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 383.5400 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "77c0cd7d-a29c-28ea-354e-0aa96c522e9f")
+		(property "Reference" "#PWR" (at 383.5400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 383.5400 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 383.5400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 383.5400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 383.5400 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5b5efc64-ddb3-1e6b-079f-850e08f02418"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 398.7800 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e7da4834-d3c0-386d-baa1-21b237dbec4c")
+		(property "Reference" "C470" (at 396.2400 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 396.2400 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 398.7800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 398.7800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 398.7800 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "8adb7c48-71d5-6844-a385-5bc2fbd5cf1b"))
+		(pin "2" (uuid "69f793b5-5222-0458-dbe1-b4d38ced7d25"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C470") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 398.7800 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3944bfd0-9996-d9a2-6626-5a3d31e19896")
+		(property "Reference" "#PWR" (at 398.7800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 398.7800 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 398.7800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 398.7800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 398.7800 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f263fd9b-8549-314f-e6c1-d944b9264bb1"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 398.7800 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6a3360f1-bd90-3d94-7548-9d892260d278")
+		(property "Reference" "#PWR" (at 398.7800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 398.7800 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 398.7800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 398.7800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 398.7800 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "053ca5cb-f884-51c2-d6e2-7e499b823419"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:C") (at 414.0200 157.4800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "78192a65-a8f5-76a3-83ab-d61908ac95e3")
+		(property "Reference" "C471" (at 411.4800 156.2100 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "100n" (at 411.4800 158.7500 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 414.0200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 414.0200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 414.0200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "d75bd30d-00db-ae32-5fe1-763132433892"))
+		(pin "2" (uuid "67e2fcb3-ddb2-1284-8d59-b282fb06e47c"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "C471") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_D") (at 414.0200 153.6700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f75794fd-de59-f3db-ac2f-2c97d269786c")
+		(property "Reference" "#PWR" (at 414.0200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 414.0200 149.8600 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 414.0200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 414.0200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 414.0200 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "c0507aef-0743-2ef8-d90c-9896d9b316f8"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 414.0200 161.2900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1d349883-8b62-467c-efa0-cf8ec989117b")
+		(property "Reference" "#PWR" (at 414.0200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 414.0200 165.1000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 414.0200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 414.0200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 414.0200 161.2900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "480c5a17-9761-c647-f585-7bbba42f4f78"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(text "decoupling, each at its part's supply pin" (exclude_from_sim no) (at 254.0000 142.2400 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "14f634ee-5a33-fb90-ff15-6551861978c8"))
+	(symbol (lib_id "CostasLink-FMC:R") (at 60.9600 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "96cf899e-0699-4009-9447-49778dba2aae")
+		(property "Reference" "R400" (at 58.4200 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "10k" (at 58.4200 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 60.9600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 60.9600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 60.9600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "19b5e127-a447-3ce0-6b6b-5cb445b93612"))
+		(pin "2" (uuid "d43ef89b-3e5a-5037-7203-55cbd6fb1f24"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R400") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 52.0700 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "bd8b3815-d2d8-fdbe-be71-52bb37df0b9e")
+		(property "Reference" "#PWR" (at 52.0700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 52.0700 316.2300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 52.0700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 52.0700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 52.0700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1f08f694-9f55-3e6c-8626-d51900d6c5ae"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "XLT_OE_N" (shape passive) (at 69.8500 320.0400 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f68cd0cf-24f1-fee8-a8aa-8df3ba1e86a7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 69.8500 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:R") (at 132.0800 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "01e7ec5c-669b-417d-96c8-8c4d6b8ebbc9")
+		(property "Reference" "R401" (at 129.5400 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "2k2" (at 129.5400 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 132.0800 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 132.0800 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 132.0800 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "33d04a65-7af6-28e2-980f-a227b88a4f14"))
+		(pin "2" (uuid "178a6fb9-a59d-6002-ea6f-89e2c64111cf"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R401") (unit 1)))))
+	(global_label "TX_ENABLE" (shape passive) (at 123.1900 320.0400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c07268dc-9a8e-c00f-7771-99797462520d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 123.1900 320.0400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 140.9700 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "8693032a-e29c-b6ca-218e-91a78870ecb0")
+		(property "Reference" "#PWR" (at 140.9700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 140.9700 323.8500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 140.9700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 140.9700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 140.9700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d3232f5b-5d4f-9be5-6eaa-9f5afab656c1"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:R") (at 203.2000 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d99e3ce9-2b8c-066e-98a7-63276f002d11")
+		(property "Reference" "R402" (at 200.6600 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "10k" (at 200.6600 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 203.2000 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 203.2000 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 203.2000 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "a6fbaf58-0f51-d8da-30e2-98720ab544a5"))
+		(pin "2" (uuid "33662e97-1062-5bd5-aacf-b651e57525a8"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R402") (unit 1)))))
+	(global_label "TX_EN" (shape passive) (at 194.3100 320.0400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "41cf0eee-30bf-21e2-77c2-b2fe5b412f05")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 194.3100 320.0400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 212.0900 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d35dd814-d089-45a2-c001-750acf17f1d9")
+		(property "Reference" "#PWR" (at 212.0900 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 212.0900 323.8500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 212.0900 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 212.0900 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 212.0900 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2ab15582-d35b-93e1-cb67-baea2603dc70"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:R") (at 274.3200 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "9deff25f-1f1b-1392-f236-28ccb5d07037")
+		(property "Reference" "R403" (at 271.7800 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "10k" (at 271.7800 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 274.3200 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 274.3200 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 274.3200 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "de7c9cc5-0f6c-abc7-3d40-4dc859cadf31"))
+		(pin "2" (uuid "c318e05c-2806-fd69-9d30-e3c370036e58"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R403") (unit 1)))))
+	(global_label "CS_STB" (shape passive) (at 265.4300 320.0400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fafcad2c-f727-a409-f2e1-35884eb264b4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 265.4300 320.0400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 283.2100 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "a8e2fc43-9f6f-dff6-ef5d-d8a0d5e52a02")
+		(property "Reference" "#PWR" (at 283.2100 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 283.2100 323.8500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 283.2100 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 283.2100 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 283.2100 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ef9b75fe-36fe-05ff-ea23-680b52fc3808"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:R") (at 345.4400 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f6f3f484-8159-97f5-1de7-0a09c5d8935d")
+		(property "Reference" "R404" (at 342.9000 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "10k" (at 342.9000 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 345.4400 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 345.4400 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 345.4400 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "b8916b46-7ae1-729b-3553-21313b1fb958"))
+		(pin "2" (uuid "086d3b55-9ae1-d0f4-f5e2-4f90da9e8774"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R404") (unit 1)))))
+	(global_label "LOOP_HOLD_M" (shape passive) (at 336.5500 320.0400 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b8848a69-5ac9-de60-34b5-64c79facb171")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 336.5500 320.0400 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 354.3300 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "aec71ff1-9da2-ab24-4d89-fa26e80982e4")
+		(property "Reference" "#PWR" (at 354.3300 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 354.3300 323.8500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 354.3300 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 354.3300 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 354.3300 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "eeb60ae3-5c41-9538-c207-b18c7bf94f08"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:R") (at 416.5600 320.0400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7d5a563b-4667-57b2-8662-0a2f43b87447")
+		(property "Reference" "R407" (at 414.0200 318.7700 90) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Value" "10k" (at 414.0200 321.3100 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 416.5600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 416.5600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 416.5600 320.0400 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "c9e17d8d-683d-fdc7-57c1-04b44b52fe51"))
+		(pin "2" (uuid "e6a2c1eb-3012-06ed-6bf9-8e8e741025e5"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "R407") (unit 1)))))
+	(symbol (lib_id "CostasLink-FMC:PWR_VADJ") (at 407.6700 320.0400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "aa2a29a8-7838-cade-a7e8-47646871e848")
+		(property "Reference" "#PWR" (at 407.6700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "VADJ" (at 407.6700 316.2300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 407.6700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 407.6700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 407.6700 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e30c0542-c3d3-9bce-35a9-532b05a3834c"))
+		(instances (project "CostasLink-FMC" (path "/35d08f53-8e34-02e6-7b52-40e7be243a2a" (reference "#PWR") (unit 1)))))
+	(global_label "CS_ADC_N" (shape passive) (at 425.4500 320.0400 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cf6ee810-e960-f1b7-5894-ce3bba1099a5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 425.4500 320.0400 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(wire (pts (xy 77.4700 97.7900) (xy 77.4700 92.7100)) (stroke (width 0) (type default)) (uuid "2131e27d-2ece-7fb6-0833-b90168807455"))
+	(wire (pts (xy 62.2300 102.8700) (xy 33.0200 102.8700)) (stroke (width 0) (type default)) (uuid "d148344f-9f8b-fb30-7ecd-90f09e18efd4"))
+	(wire (pts (xy 97.7900 102.8700) (xy 102.8700 102.8700)) (stroke (width 0) (type default)) (uuid "48616eac-4f61-8648-aa67-42146022838a"))
+	(wire (pts (xy 97.7900 105.4100) (xy 102.8700 105.4100)) (stroke (width 0) (type default)) (uuid "3959edfa-dead-aa64-9481-ec45b93dfa8f"))
+	(wire (pts (xy 97.7900 107.9500) (xy 102.8700 107.9500)) (stroke (width 0) (type default)) (uuid "bb611a23-5bfb-b2ae-b8f0-68e4bea3d188"))
+	(wire (pts (xy 97.7900 110.4900) (xy 102.8700 110.4900)) (stroke (width 0) (type default)) (uuid "5b037af6-5111-ff49-91ea-6610c8781e76"))
+	(wire (pts (xy 97.7900 113.0300) (xy 102.8700 113.0300)) (stroke (width 0) (type default)) (uuid "6591093f-59bb-3ad3-72f1-3742bbdee176"))
+	(wire (pts (xy 97.7900 115.5700) (xy 102.8700 115.5700)) (stroke (width 0) (type default)) (uuid "7cd64363-c3e7-1252-7ab9-3e45a96a1fc9"))
+	(wire (pts (xy 97.7900 118.1100) (xy 102.8700 118.1100)) (stroke (width 0) (type default)) (uuid "7b3bf43a-7e24-dd65-bd97-9f50d08b8a2c"))
+	(wire (pts (xy 97.7900 120.6500) (xy 102.8700 120.6500)) (stroke (width 0) (type default)) (uuid "74d459da-04e1-b61e-d508-cceff7c97889"))
+	(wire (pts (xy 62.2300 105.4100) (xy 33.0200 105.4100)) (stroke (width 0) (type default)) (uuid "2af1be74-75a4-40da-4857-7de035dfc214"))
+	(wire (pts (xy 78.7400 146.0500) (xy 78.7400 151.1300)) (stroke (width 0) (type default)) (uuid "d0b67892-659e-a285-db94-b07255596d1c"))
+	(wire (pts (xy 81.2800 146.0500) (xy 81.2800 158.7500)) (stroke (width 0) (type default)) (uuid "332a033c-5c87-d68c-f6d6-6f3c773a3ae8"))
+	(wire (pts (xy 97.7900 123.1900) (xy 102.8700 123.1900)) (stroke (width 0) (type default)) (uuid "41e5d77c-49ac-cb9e-758d-3ad979168fcb"))
+	(wire (pts (xy 97.7900 125.7300) (xy 102.8700 125.7300)) (stroke (width 0) (type default)) (uuid "00813c1e-2d7b-70f7-7be3-d24b6685e37b"))
+	(wire (pts (xy 97.7900 128.2700) (xy 102.8700 128.2700)) (stroke (width 0) (type default)) (uuid "9387af11-0afd-2787-b100-93ea2e2f998b"))
+	(wire (pts (xy 97.7900 130.8100) (xy 102.8700 130.8100)) (stroke (width 0) (type default)) (uuid "122e1df9-93cf-b725-c7af-7c366d34455a"))
+	(wire (pts (xy 97.7900 133.3500) (xy 102.8700 133.3500)) (stroke (width 0) (type default)) (uuid "ddde631e-6fd5-fd40-b83b-f72b0eb798b8"))
+	(wire (pts (xy 97.7900 135.8900) (xy 102.8700 135.8900)) (stroke (width 0) (type default)) (uuid "c35371d7-42f8-5a10-61fa-6f3d77f75c5e"))
+	(wire (pts (xy 97.7900 138.4300) (xy 102.8700 138.4300)) (stroke (width 0) (type default)) (uuid "b0462fa5-5fa4-033c-9978-ed3e8a2d2614"))
+	(wire (pts (xy 97.7900 140.9700) (xy 102.8700 140.9700)) (stroke (width 0) (type default)) (uuid "49c4ccea-212e-7099-2d9e-857e8350a16c"))
+	(wire (pts (xy 62.2300 107.9500) (xy 57.1500 107.9500)) (stroke (width 0) (type default)) (uuid "f12896fc-0e66-681f-a707-384abf8003e3"))
+	(wire (pts (xy 80.0100 97.7900) (xy 80.0100 85.0900)) (stroke (width 0) (type default)) (uuid "95d62f6f-9086-36c8-c965-d1557c857585"))
+	(wire (pts (xy 82.5500 97.7900) (xy 82.5500 77.4700)) (stroke (width 0) (type default)) (uuid "78d0a7a5-ef33-5580-d883-d9e480aa0263"))
+	(wire (pts (xy 181.6100 116.8400) (xy 176.5300 116.8400)) (stroke (width 0) (type default)) (uuid "78d1b1c5-43a5-5819-31b3-d6a44c45685f"))
+	(wire (pts (xy 196.8500 132.0800) (xy 196.8500 137.1600)) (stroke (width 0) (type default)) (uuid "441197c9-00f9-ceac-647b-92e86857f566"))
+	(wire (pts (xy 212.0900 119.3800) (xy 217.1700 119.3800)) (stroke (width 0) (type default)) (uuid "96d16b6e-8f68-0d88-c1ff-4685f624c60b"))
+	(wire (pts (xy 196.8500 111.7600) (xy 196.8500 106.6800)) (stroke (width 0) (type default)) (uuid "1d6d128e-27be-41c3-bf6c-ae6072855c68"))
+	(wire (pts (xy 295.9100 113.0300) (xy 290.8300 113.0300)) (stroke (width 0) (type default)) (uuid "d3195579-c705-52d9-f96a-90835920f525"))
+	(wire (pts (xy 295.9100 115.5700) (xy 290.8300 115.5700)) (stroke (width 0) (type default)) (uuid "506fb275-5035-e6e3-929f-8c939a92ddba"))
+	(wire (pts (xy 295.9100 118.1100) (xy 290.8300 118.1100)) (stroke (width 0) (type default)) (uuid "1131186e-4c12-bc9f-e5dc-c678bd8e5b34"))
+	(wire (pts (xy 295.9100 120.6500) (xy 267.9700 120.6500)) (stroke (width 0) (type default)) (uuid "5feb7b50-883f-cbca-87c3-603e0fe343ac"))
+	(wire (pts (xy 295.9100 123.1900) (xy 267.9700 123.1900)) (stroke (width 0) (type default)) (uuid "e08cbf8a-8f5f-54a2-bee8-a9212b906a23"))
+	(wire (pts (xy 295.9100 125.7300) (xy 290.8300 125.7300)) (stroke (width 0) (type default)) (uuid "94b6db38-2ac4-9395-6dc6-cd676c7b5bc7"))
+	(wire (pts (xy 328.9300 113.0300) (xy 334.0100 113.0300)) (stroke (width 0) (type default)) (uuid "5f2f1a8f-2dd1-d31d-6de0-93a6d13961ea"))
+	(wire (pts (xy 312.4200 135.8900) (xy 312.4200 140.9700)) (stroke (width 0) (type default)) (uuid "f04bea0a-26b7-3686-49bb-954def1c3b08"))
+	(wire (pts (xy 328.9300 115.5700) (xy 334.0100 115.5700)) (stroke (width 0) (type default)) (uuid "a4033d2e-a504-175e-4287-9a6ce941100f"))
+	(wire (pts (xy 328.9300 118.1100) (xy 334.0100 118.1100)) (stroke (width 0) (type default)) (uuid "a00a0097-39ab-e3a6-a6b1-33ad1d5d557d"))
+	(wire (pts (xy 328.9300 120.6500) (xy 334.0100 120.6500)) (stroke (width 0) (type default)) (uuid "231db131-bf91-57d4-6e35-ac51764c230f"))
+	(wire (pts (xy 328.9300 123.1900) (xy 334.0100 123.1900)) (stroke (width 0) (type default)) (uuid "27f77e93-4d8e-4e9f-f97c-52496253a8fd"))
+	(wire (pts (xy 328.9300 125.7300) (xy 334.0100 125.7300)) (stroke (width 0) (type default)) (uuid "f6daa4a7-44fc-c29a-2512-5207afba8368"))
+	(wire (pts (xy 328.9300 128.2700) (xy 334.0100 128.2700)) (stroke (width 0) (type default)) (uuid "5c94d9fe-c7e0-8e79-4853-6818b3fe3d9f"))
+	(wire (pts (xy 328.9300 130.8100) (xy 334.0100 130.8100)) (stroke (width 0) (type default)) (uuid "e3ff185d-bf9f-7db7-2d0b-7d045e884c4b"))
+	(wire (pts (xy 312.4200 107.9500) (xy 312.4200 102.8700)) (stroke (width 0) (type default)) (uuid "f5eb496b-f647-8354-29c7-ddf90398480b"))
+	(wire (pts (xy 419.1000 116.8400) (xy 414.0200 116.8400)) (stroke (width 0) (type default)) (uuid "723e6a2b-d8d7-91a5-aee5-5f2018490171"))
+	(wire (pts (xy 434.3400 132.0800) (xy 434.3400 137.1600)) (stroke (width 0) (type default)) (uuid "4c71cbb6-6c28-6e06-fd6f-bd31a0b2f68c"))
+	(wire (pts (xy 419.1000 119.3800) (xy 414.0200 119.3800)) (stroke (width 0) (type default)) (uuid "75da6c0c-d755-4341-2e7a-dafa9f7ad31a"))
+	(wire (pts (xy 449.5800 116.8400) (xy 454.6600 116.8400)) (stroke (width 0) (type default)) (uuid "1e9c6bf5-2ab3-55d5-967c-9c4a62cf543a"))
+	(wire (pts (xy 434.3400 111.7600) (xy 434.3400 106.6800)) (stroke (width 0) (type default)) (uuid "cbf1ab23-5abf-84b9-b675-af551819839e"))
+	(wire (pts (xy 449.5800 119.3800) (xy 454.6600 119.3800)) (stroke (width 0) (type default)) (uuid "c9e41233-a5bd-e095-38a3-e69ad0eb3dc2"))
+	(wire (pts (xy 548.6400 111.7600) (xy 548.6400 106.6800)) (stroke (width 0) (type default)) (uuid "85cb9056-4979-0a4d-cc00-e17159e239c8"))
+	(wire (pts (xy 549.9100 132.0800) (xy 549.9100 137.1600)) (stroke (width 0) (type default)) (uuid "1e322145-d738-3d4b-3d4d-f2814de5c54b"))
+	(wire (pts (xy 566.4200 116.8400) (xy 571.5000 116.8400)) (stroke (width 0) (type default)) (uuid "6b596613-6fad-881f-55a1-395c24d967b6"))
+	(wire (pts (xy 566.4200 119.3800) (xy 571.5000 119.3800)) (stroke (width 0) (type default)) (uuid "553b7ab7-af5f-3434-31d0-8615d34b8b61"))
+	(wire (pts (xy 533.4000 116.8400) (xy 511.8100 116.8400)) (stroke (width 0) (type default)) (uuid "44163517-de1c-7f8b-b53c-7d0cdb1ba7c1"))
+	(wire (pts (xy 551.1800 111.7600) (xy 551.1800 99.0600)) (stroke (width 0) (type default)) (uuid "46e7fb0f-6b83-50a4-e786-3b60dc4c21d9"))
+	(wire (pts (xy 657.8600 111.7600) (xy 657.8600 106.6800)) (stroke (width 0) (type default)) (uuid "7efb16de-1df6-990a-4f2e-0d67006a23ff"))
+	(wire (pts (xy 659.1300 132.0800) (xy 659.1300 137.1600)) (stroke (width 0) (type default)) (uuid "e77a7d93-330e-b7d2-fb1a-d78c53805ce2"))
+	(wire (pts (xy 675.6400 116.8400) (xy 680.7200 116.8400)) (stroke (width 0) (type default)) (uuid "637f28d8-2aec-a7b4-c8dc-0dc57000776d"))
+	(wire (pts (xy 675.6400 119.3800) (xy 680.7200 119.3800)) (stroke (width 0) (type default)) (uuid "7c0530cd-adad-baa8-28a3-7e3d3ea31dea"))
+	(wire (pts (xy 642.6200 116.8400) (xy 621.0300 116.8400)) (stroke (width 0) (type default)) (uuid "01317b54-a6d3-f13a-6b22-1400961e0741"))
+	(wire (pts (xy 660.4000 111.7600) (xy 660.4000 99.0600)) (stroke (width 0) (type default)) (uuid "ecd847ab-fa03-5a28-771d-70f8cc5d88c5"))
+	(wire (pts (xy 74.9300 228.6000) (xy 74.9300 223.5200)) (stroke (width 0) (type default)) (uuid "abfd0526-3db2-56d5-71f7-3a0927e55c65"))
+	(wire (pts (xy 76.2000 248.9200) (xy 76.2000 254.0000)) (stroke (width 0) (type default)) (uuid "3b1c3b6b-e1e8-a923-9f25-11413a730880"))
+	(wire (pts (xy 92.7100 233.6800) (xy 97.7900 233.6800)) (stroke (width 0) (type default)) (uuid "5ce2ff1e-b625-3d9f-076c-3ccfd40a87fb"))
+	(wire (pts (xy 92.7100 236.2200) (xy 97.7900 236.2200)) (stroke (width 0) (type default)) (uuid "f14939dd-d16f-10c5-90f6-ba87af8e6ca0"))
+	(wire (pts (xy 59.6900 233.6800) (xy 34.2900 233.6800)) (stroke (width 0) (type default)) (uuid "7ab98f88-fe4a-6ae9-2ad7-816c6dce1c31"))
+	(wire (pts (xy 77.4700 228.6000) (xy 77.4700 215.9000)) (stroke (width 0) (type default)) (uuid "0bd814f8-c37c-136d-9598-173a4f13ecc6"))
+	(wire (pts (xy 57.1500 320.0400) (xy 52.0700 320.0400)) (stroke (width 0) (type default)) (uuid "78334e76-f3fb-571f-51a7-b4224c2ee285"))
+	(wire (pts (xy 64.7700 320.0400) (xy 69.8500 320.0400)) (stroke (width 0) (type default)) (uuid "174e868a-0a56-9f9f-be04-83ade11e1036"))
+	(wire (pts (xy 128.2700 320.0400) (xy 123.1900 320.0400)) (stroke (width 0) (type default)) (uuid "36c4e3a5-4d7b-aad1-cf0c-fa2186d8728a"))
+	(wire (pts (xy 135.8900 320.0400) (xy 140.9700 320.0400)) (stroke (width 0) (type default)) (uuid "25c04d93-2c85-6a57-b77b-bbd5f3f0d430"))
+	(wire (pts (xy 199.3900 320.0400) (xy 194.3100 320.0400)) (stroke (width 0) (type default)) (uuid "d1eafe12-918c-e46c-4cfe-6fb7b826b3d8"))
+	(wire (pts (xy 207.0100 320.0400) (xy 212.0900 320.0400)) (stroke (width 0) (type default)) (uuid "8251e030-09c8-8cf6-a780-1fae956f9976"))
+	(wire (pts (xy 270.5100 320.0400) (xy 265.4300 320.0400)) (stroke (width 0) (type default)) (uuid "6a3db56c-1c39-79a0-e856-575fdd34e400"))
+	(wire (pts (xy 278.1300 320.0400) (xy 283.2100 320.0400)) (stroke (width 0) (type default)) (uuid "bda5440b-9647-c288-5cc3-a5791a2dd940"))
+	(wire (pts (xy 341.6300 320.0400) (xy 336.5500 320.0400)) (stroke (width 0) (type default)) (uuid "6ee180de-da3b-82a7-8f97-c7591fe7b9c2"))
+	(wire (pts (xy 349.2500 320.0400) (xy 354.3300 320.0400)) (stroke (width 0) (type default)) (uuid "c833ccd7-74ca-5f9c-31c2-e16866b078d4"))
+	(wire (pts (xy 412.7500 320.0400) (xy 407.6700 320.0400)) (stroke (width 0) (type default)) (uuid "cf4c4745-e3fa-9cd7-9c1c-203a8e62f002"))
+	(wire (pts (xy 420.3700 320.0400) (xy 425.4500 320.0400)) (stroke (width 0) (type default)) (uuid "6468879c-5016-08b0-74fe-abc90980851e"))
+	(embedded_fonts no)
+)

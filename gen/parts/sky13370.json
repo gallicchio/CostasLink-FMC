@@ -1,0 +1,364 @@
+{
+ "key": "sky13370",
+ "value": "SKY13370-374LF",
+ "mpn": "SKY13370-374LF",
+ "maker": "Skyworks Solutions",
+ "lcsc": "C105628",
+ "datasheet": {
+  "file": "datasheets/rf/sky13370.pdf",
+  "text": "datasheets/txt/sky13370.txt",
+  "doc": "201408G",
+  "date": "2018-01",
+  "url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/501-600/SKY13370_374LF_201408G.pdf",
+  "cite": [
+   "L49: 201408G • Skyworks Proprietary",
+   "L49: January 15, 2018 1"
+  ],
+  "also": {
+   "S-parameters": "datasheets/rf/sparams/sky13370/ (two .s3p; https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/701-800/SKY13370_S_Parameters.zip)"
+  }
+ },
+ "package": {
+  "name": "DFN, 6 pin, 1.5 x 1.5 mm, 0.5 mm pitch, exposed pad 0.70 x 1.20 mm, 0.45 mm high",
+  "pins": 6,
+  "exposed_pad": "ground: 'Exposed ground paddle should be grounded for best performance'",
+  "kicad_footprint": "CostasLink-FMC:Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm",
+  "kicad_note": "no footprint in the installed library has this body with a paddle: Package_SON:WSON-6_1.5x1.5mm_P0.5mm has the body and pitch but no exposed pad. The maker's figure 9 (a picture) gives six lands 0.25 wide by 0.55 long at 0.50 pitch and a 0.60 x 1.20 mm centre land ('7X exposed solder area'); figure 11 gives the package: 1.5 x 1.5, pad 0.70 x 1.20, terminals 0.25 x 0.2 min | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L18: Small DFN (6-pin, 1.5 x 1.5 mm) package RFC",
+   "L29: The switch is manufactured in a compact, 1.5 x 1.5 mm, 6-pin",
+   "L30: Dual Flat No-Lead (DFN) package.",
+   "L42: Figure 2. SKY13370-374LF Pinout",
+   "L402: Figure 11. SKY13370-374LF 6-Pin DFN Package Dimensions",
+   "L371: Figure 9. SKY13370-374LF PCB Layout Footprint",
+   "L302: Exposed ground paddle should be grounded",
+   "L303: for best performance. 201408-007"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "V1",
+   "kind": "in",
+   "domain": null,
+   "note": "control: high gives the RFC to RF1 path",
+   "cite": [
+    "L57: 1 V1 enables an insertion loss path between the",
+    "L56: DC control voltage. A logic high voltage RF output: 50 Ω terminated when in",
+    "L58: RFC and RF1 pins."
+   ]
+  },
+  {
+   "num": "2",
+   "name": "RFC",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF common; must be DC blocked",
+   "cite": "L59: 2 RFC RF common input. Must be DC blocked."
+  },
+  {
+   "num": "3",
+   "name": "V2",
+   "kind": "in",
+   "domain": null,
+   "note": "control: high gives the RFC to RF2 path",
+   "cite": [
+    "L61: 3 V2 enables an insertion loss path between the",
+    "L62: RFC and RF2 pins."
+   ]
+  },
+  {
+   "num": "4",
+   "name": "RF2",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF output, 50 ohm terminated when isolated; must be DC blocked",
+   "cite": [
+    "L57: 4 RF2 isolation state. Must be DC blocked.",
+    "L56: RF output: 50 Ω terminated when in"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L59: 5 GND Ground"
+  },
+  {
+   "num": "6",
+   "name": "RF1",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF output, 50 ohm terminated when isolated; must be DC blocked",
+   "cite": [
+    "L61: 6 RF1 isolation state. Must be DC blocked.",
+    "L60: RF output: 50 Ω terminated when in"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "exposed ground paddle",
+   "cite": [
+    "L302: Exposed ground paddle should be grounded",
+    "L303: for best performance. 201408-007"
+   ]
+  }
+ ],
+ "supplies": {},
+ "logic": [
+  {
+   "pins": [
+    "V1",
+    "V2"
+   ],
+   "domain": null,
+   "vih": {
+    "v": 1.8
+   },
+   "vil": {
+    "v": 0.2
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6,
+   "above_rail": null,
+   "off_state": "not stated (there is no supply pin; the control pins power the switch)",
+   "clamp_ma": null,
+   "note": "fixed levels: '1' = +1.8 V to +5.0 V, '0' = 0 V to +0.2 V; 3.0 V typical; control current 45 uA typ, 85 uA max. A 1.8 V high is allowed and lowers the input P1dB from +39 to +36 dBm",
+   "cite": [
+    "L262: “1” = +1.8 V to +5.0 V. “0” = 0 V to +0.2 V.",
+    "L159: Control voltage VCTL 1.8 3.0 5.0 V",
+    "L160: Control current ICC 45 85 µA",
+    "L82: Control voltage VCTL 6 V",
+    "L131: 1 dB input compression point IP1dB VCTL = 1.8 V +36 dBm"
+   ]
+  }
+ ],
+ "current": {},
+ "defaults": "with both controls low (as at power-up before they are driven) the switch is in 'an undefined state', which the data sheet says will not damage it; neither path is promised and nothing says the ports are then terminated; L262: Any state other than described in this Table places the switch into an undefined state.",
+ "sequencing": "not stated in the data sheet (no supply pin; looked for 'sequenc', 'power')",
+ "traps": [
+  "L262: Any state other than described in this Table places the switch into an undefined state. An undefined state will not damage the -- the two controls must be driven as a complementary pair: 0-0 and 1-1 are undefined, so there is no all-off state",
+  "the insertion loss and isolation rows stop at 5.85 GHz although the part is titled to 6.0 GHz: 5.8 GHz is 50 MHz inside the last row, and from 5.85 to 6.0 GHz only return loss is specified. L116: 3.80 to 5.85 GHz 1.15 1.30 dB; L121: 3.80 to 5.85 GHz 18.0 24.0 dB; L3: SKY13370-374LF: 0.5 to 6.0 GHz SPDT Switch,",
+  "isolation in the top band is 18 dB minimum, 24 dB typical, well under the 31 dB headline (which is at 2.5 GHz). L121: 3.80 to 5.85 GHz 18.0 24.0 dB; L14:  High isolation: 31 dB @ 2.5 GHz",
+  "L75: DC blocking capacitors are required on all RF ports of the switch. -- all three RF ports need DC blocking capacitors",
+  "the terminations' power rating is not given: the +40 dBm absolute maximum is 'input power', with no word on power into an isolated, terminated output. L83: Input power PIN +40 dBm; L77: The isolated RF output is internally terminated to 50 Ω.",
+  "pin 5 is ground and so is the paddle, which 'should be grounded for best performance'. L59: 5 GND Ground; L302: Exposed ground paddle should be grounded",
+  "there is no P0.1dB figure; the compression given is the 1 dB point. L131: 1 dB input compression point IP1dB VCTL = 1.8 V +36 dBm; L132: VCTL = 3.0 V +39 dBm"
+ ],
+ "figures": {
+  "insertion loss 5.8 GHz": {
+   "value": 1.15,
+   "typ": 1.15,
+   "max": 1.3,
+   "unit": "dB",
+   "cond": "table row 3.80 to 5.85 GHz, RFC to RF1 or RF2, VCTL = 0 V and +3.0 V, +25 C, PIN = 0 dBm, 50 ohm, 47 pF blocking capacitors; that row is the last: nothing is specified from 5.85 to 6.0 GHz",
+   "cite": [
+    "L116: 3.80 to 5.85 GHz 1.15 1.30 dB",
+    "L112: RFC to RF1 or RF2:",
+    "L108: (VCTL = 0 V and +3.0 V, TOP = +25 C, PIN = 0 dBm, Characteristic"
+   ]
+  },
+  "insertion loss 5.8 GHz, from figure 3": {
+   "value": 1.15,
+   "unit": "dB",
+   "cond": "read from figure 3 (typical insertion loss vs frequency) at 5.8 GHz, both paths together, +/- 0.05 dB; about 1.2 dB at 6.0 GHz",
+   "at_6.0GHz": 1.2,
+   "cite": "L207: Figure 3. Typical Insertion Loss vs Frequency Figure 4. Typical Isolation vs Frequency"
+  },
+  "insertion loss 5.8 GHz, from the S-parameter files": {
+   "value": {
+    "RFC to J1": 1.17,
+    "RFC to J2": 1.2
+   },
+   "unit": "dB",
+   "cond": "one unit. Port order worked out from the data: port 1 is the common port (the low-loss partner in both files), port 2 is J1 (through in the 'RFC_J1' file) and port 3 is J2 (through in 'RFC_J2'). Nothing in the files ties J1 and J2 to pins RF1 and RF2; the part is symmetric in its specification",
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/sky13370/SKY13370_Vctrl_3000mV_RFC_J1_25C.s3p and ..._RFC_J2_25C.s3p (Skyworks' files from the product page, 3-port, 0.0003 to 7 GHz; the file names give 3.0 V control and 25 C, the headers nothing more)"
+  },
+  "isolation 5.8 GHz": {
+   "value": 24.0,
+   "min": 18.0,
+   "typ": 24.0,
+   "unit": "dB",
+   "cond": "table row 3.80 to 5.85 GHz, RFC to RF1 or RF2, VCTL = 0 V and +3.0 V, +25 C, PIN = 0 dBm, 50 ohm, 47 pF blocking capacitors",
+   "cite": [
+    "L121: 3.80 to 5.85 GHz 18.0 24.0 dB",
+    "L117: RFC to RF1 or RF2:",
+    "L108: (VCTL = 0 V and +3.0 V, TOP = +25 C, PIN = 0 dBm, Characteristic"
+   ]
+  },
+  "isolation 5.8 GHz, from figure 4": {
+   "value": 25,
+   "unit": "dB",
+   "cond": "read from figure 4 (typical isolation vs frequency) at 5.8 GHz, +/- 1 dB; about 24 dB at 6.0 GHz",
+   "cite": "L207: Figure 4. Typical Isolation vs Frequency"
+  },
+  "isolation 5.8 GHz, from the S-parameter files": {
+   "value": {
+    "RFC to the off port, J1 on": 24.0,
+    "RFC to the off port, J2 on": 24.4,
+    "on port to off port, J1 on": 26.1,
+    "on port to off port, J2 on": 26.1
+   },
+   "unit": "dB",
+   "cond": "one unit. Port order worked out from the data: port 1 is the common port (the low-loss partner in both files), port 2 is J1 (through in the 'RFC_J1' file) and port 3 is J2 (through in 'RFC_J2'). Nothing in the files ties J1 and J2 to pins RF1 and RF2; the part is symmetric in its specification",
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/sky13370/SKY13370_Vctrl_3000mV_RFC_J1_25C.s3p and ..._RFC_J2_25C.s3p (Skyworks' files from the product page, 3-port, 0.0003 to 7 GHz; the file names give 3.0 V control and 25 C, the headers nothing more)"
+  },
+  "return loss 5.8 GHz, on state": {
+   "value": 14,
+   "min": 11,
+   "typ": 14,
+   "unit": "dB",
+   "cond": "table row 0.5 to 6.0 GHz, at RFC or RF1 or RF2 with the path on; figure 5 reads about 14.5 dB at 5.8 GHz, +/- 1 dB; the S-parameter files give 14.4 and 13.7 dB at the common port",
+   "cite": [
+    "L124: 0.5 to 6.0 GHz 11 14 dB",
+    "L123: Input return loss (“on” state) |S11|",
+    "L246: Figure 5. Return Loss vs Frequency Figure 6. Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky13370/SKY13370_Vctrl_3000mV_RFC_J1_25C.s3p and ..._RFC_J2_25C.s3p (Skyworks' files from the product page, 3-port, 0.0003 to 7 GHz; the file names give 3.0 V control and 25 C, the headers nothing more)"
+   ]
+  },
+  "return loss 5.8 GHz, isolated output": {
+   "value": 15,
+   "typ": 15,
+   "unit": "dB",
+   "cond": "table row 4.90 to 5.85 GHz, the isolated (terminated) output RF1 or RF2, typical only; figure 6 reads about 17.5 dB at 5.8 GHz, +/- 1 dB; the S-parameter files give 23.8 and 26.1 dB",
+   "cite": [
+    "L129: 4.90 to 5.85 GHz 15 dB",
+    "L125: Isolated output RF1 or",
+    "L246: Figure 6. Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky13370/SKY13370_Vctrl_3000mV_RFC_J1_25C.s3p and ..._RFC_J2_25C.s3p (Skyworks' files from the product page, 3-port, 0.0003 to 7 GHz; the file names give 3.0 V control and 25 C, the headers nothing more)"
+   ]
+  },
+  "absorptive": {
+   "value": "yes: the isolated output is internally terminated in 50 ohm ('50 ohm matched RF ports in all states')",
+   "unit": "",
+   "cond": "the data sheet defines two states only (the truth table); in each the unselected output is terminated in 50 ohm. It says nothing of the undefined states",
+   "cite": [
+    "L77: The isolated RF output is internally terminated to 50 Ω.",
+    "L12:  50 Ω matched RF ports in all states",
+    "L4: 50 Ω Terminated",
+    "L57: 4 RF2 isolation state. Must be DC blocked."
+   ]
+  },
+  "P0.1dB": {
+   "value": null,
+   "unit": "dBm",
+   "cond": "not in the data sheet: only the 1 dB input compression point is given (500 to 6000 MHz), and there is no compression graph",
+   "cite": [
+    "L131: 1 dB input compression point IP1dB VCTL = 1.8 V +36 dBm",
+    "L130: 500 to 6000 MHz:"
+   ]
+  },
+  "input P1dB, 3.0 V control": {
+   "value": 39,
+   "unit": "dBm",
+   "cond": "typical, 500 to 6000 MHz, VCTL = 3.0 V",
+   "cite": [
+    "L132: VCTL = 3.0 V +39 dBm",
+    "L130: 500 to 6000 MHz:"
+   ]
+  },
+  "input P1dB, 1.8 V control": {
+   "value": 36,
+   "unit": "dBm",
+   "cond": "typical, 500 to 6000 MHz, VCTL = 1.8 V",
+   "cite": [
+    "L131: 1 dB input compression point IP1dB VCTL = 1.8 V +36 dBm",
+    "L130: 500 to 6000 MHz:"
+   ]
+  },
+  "input IP3 at 5.8 GHz": {
+   "value": 55,
+   "unit": "dBm (the table prints 'dB')",
+   "cond": "typical, +25 dBm per tone 1 MHz apart, VCTL = 3.0 V",
+   "cite": [
+    "L139: 5.8 GHz 55 dB",
+    "L136: Third order input intercept point IIP3"
+   ]
+  },
+  "harmonics at 5.8 GHz": {
+   "value": 75,
+   "unit": "dBc (2nd and 3rd, each)",
+   "cond": "typical, PIN = +25 dBm, VCTL = 3.0 V",
+   "cite": [
+    "L146: 5.8 GHz +75 dBc",
+    "L153: 5.8 GHz +75 dBc"
+   ]
+  },
+  "switching time": {
+   "value": 100,
+   "typ": 100,
+   "max": 250,
+   "unit": "ns",
+   "cond": "both the delay (50% VCTL to 90/10% RF) and the RF edge (90/10% or 10/90% RF)",
+   "cite": [
+    "L154: 50% VCTL to 90/10% RF 100 250 ns",
+    "L156: 90/10% RF or 10/90% RF 100 250 ns",
+    "L155: Switching speed"
+   ]
+  },
+  "control logic levels": {
+   "value": {
+    "low_min_V": 0,
+    "low_max_V": 0.2,
+    "high_min_V": 1.8,
+    "high_typ_V": 3.0,
+    "high_max_V": 5.0
+   },
+   "unit": "V",
+   "cond": "fixed levels, no supply pin; control current 45 uA typ, 85 uA max; the specifications are taken at 3.0 V",
+   "cite": [
+    "L159: Control voltage VCTL 1.8 3.0 5.0 V",
+    "L160: Control current ICC 45 85 µA",
+    "L262: “1” = +1.8 V to +5.0 V. “0” = 0 V to +0.2 V."
+   ]
+  },
+  "truth table": {
+   "value": {
+    "RFC to RF1": "V1 = 1, V2 = 0",
+    "RFC to RF2": "V1 = 0, V2 = 1"
+   },
+   "unit": "",
+   "cond": "V1 is pin 1, V2 is pin 3; the two must be complementary. 0-0 and 1-1 are 'an undefined state' that 'will not damage the device'",
+   "cite": [
+    "L259: V1 (Pin 1) V2 (Pin 3) Insertion Loss State",
+    "L260: 1 0 RFC to RF1",
+    "L261: 0 1 RFC to RF2",
+    "L262: Any state other than described in this Table places the switch into an undefined state. An"
+   ]
+  },
+  "DC blocks": {
+   "value": "required on all three RF ports",
+   "unit": "",
+   "cond": "47 pF for operation above 1 GHz on the evaluation board, larger for lower frequencies",
+   "cite": [
+    "L75: DC blocking capacitors are required on all RF ports of the switch.",
+    "L299: CBL = 47 pF for >1 GHz operation. Increase",
+    "L59: 2 RFC RF common input. Must be DC blocked."
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 40,
+   "unit": "dBm",
+   "cond": "nothing is said about the power the internal 50 ohm terminations may absorb, or about switching under power",
+   "cite": "L83: Input power PIN +40 dBm"
+  },
+  "absolute maximum control voltage": {
+   "value": 6,
+   "unit": "V",
+   "cond": "",
+   "cite": "L82: Control voltage VCTL 6 V"
+  },
+  "supply": {
+   "value": null,
+   "unit": "V",
+   "cond": "there is no supply pin: the control pin that is high powers the switch (45 uA typ, 85 uA max)",
+   "cite": "L160: Control current ICC 45 85 µA"
+  }
+ },
+ "notes": "Transcription a. Pin table from Table 1, checked against figure 2 (pinout) in the text and the page image. Package and land dimensions are from pictures (figures 9 and 11). Graph readings at 5.8 GHz are marked as such; the S-parameter files (3.0 V control, 25 C) agree with the table within 0.1 dB of loss and 1 dB of isolation."
+}

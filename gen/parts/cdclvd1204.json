@@ -1,0 +1,938 @@
+{
+ "key": "cdclvd1204",
+ "value": "CDCLVD1204",
+ "mpn": "CDCLVD1204RGTR",
+ "maker": "Texas Instruments",
+ "lcsc": "C485561",
+ "datasheet": {
+  "file": "datasheets/ti/cdclvd1204.pdf",
+  "text": "datasheets/txt/cdclvd1204.txt",
+  "doc": "SCAS898C",
+  "date": "2026-05",
+  "url": "https://www.ti.com/lit/ds/symlink/cdclvd1204.pdf"
+ },
+ "package": {
+  "name": "RGT, VQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 1.68 mm square, 1 mm max height",
+  "pins": 16,
+  "exposed_pad": "ground plane, through thermal vias; it must be soldered | L853: (PCB). To maximize the heat dissipation from the package, a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB within the footprint of the package. The thermal pad must be soldered down to ensure adequate heat conduction to of the package. | L1241: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+  "kicad_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+  "cite": [
+   "L996: CDCLVD1204RGTR Active Production VQFN (RGT) | 16",
+   "L141: Figure 4-1. RGT Package 16-Pin VQFN Top View",
+   "L36: CDCLVD1204 VQFN (16) 3.00mm × 3.00mm",
+   "L1173: RGT0016C",
+   "L1213: 12X 0.5",
+   "L1209: 1.68 0.07",
+   "L1174: VQFN - 1 mm max height"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L147: 1 GND G Device ground",
+    "L129: 1 2 3 4",
+    "L134: GND"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "IN_SEL",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": [
+    "L149: 2 IN_SEL I",
+    "L148: Input selection with an internal 200-kΩ pullup and pulldown; selects input port (see Table",
+    "L135: IN_SEL"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "INP1",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": [
+    "L151: 3, 4 INP1, INN1 I Differential redundant input pair or single-ended input",
+    "L136: INP1 INN1",
+    "L129: 1 2 3 4"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "INN1",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": [
+    "L151: 3, 4 INP1, INN1 I Differential redundant input pair or single-ended input",
+    "L136: INP1 INN1",
+    "L129: 1 2 3 4"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L152: 5 VCC P 2.5-V supply for the device",
+    "L127: OUTN3 16 5 VCC"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "INP0",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": [
+    "L153: 6, 7 INP0, INN0 I Differential input pair or single-ended input",
+    "L125: OUTP3 15 6 INP0"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "INN0",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": [
+    "L153: 6, 7 INP0, INN0 I Differential input pair or single-ended input",
+    "L123: OUTN2 14 7 INN0"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "VAC_REF",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L155: 8 VAC_REF O",
+    "L121: OUTP2 13 8 VAC_REF"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "OUTP0",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L157: 9, 10 OUTP0, OUTN0 O Differential LVDS output pair number 0",
+    "L114: OUTN1 OUTP1 OUTN0 OUTP0",
+    "L119: 12 11 10 9"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "OUTN0",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L157: 9, 10 OUTP0, OUTN0 O Differential LVDS output pair number 0",
+    "L114: OUTN1 OUTP1 OUTN0 OUTP0",
+    "L119: 12 11 10 9"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "OUTP1",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L158: 11,12 OUTP1, OUTN1 O Differential LVDS output pair number 1",
+    "L114: OUTN1 OUTP1 OUTN0 OUTP0",
+    "L119: 12 11 10 9"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "OUTN1",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L158: 11,12 OUTP1, OUTN1 O Differential LVDS output pair number 1",
+    "L114: OUTN1 OUTP1 OUTN0 OUTP0",
+    "L119: 12 11 10 9"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "OUTP2",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L159: 13,14 OUTP2, OUTN2 O Differential LVDS output pair number 2",
+    "L121: OUTP2 13 8 VAC_REF"
+   ]
+  },
+  {
+   "num": "14",
+   "name": "OUTN2",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L159: 13,14 OUTP2, OUTN2 O Differential LVDS output pair number 2",
+    "L123: OUTN2 14 7 INN0"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "OUTP3",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L160: 15,16 OUTP3, OUTN3 O Differential LVDS output pair number 3",
+    "L125: OUTP3 15 6 INP0"
+   ]
+  },
+  {
+   "num": "16",
+   "name": "OUTN3",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": [
+    "L160: 15,16 OUTP3, OUTN3 O Differential LVDS output pair number 3",
+    "L127: OUTN3 16 5 VCC"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L853: (PCB). To maximize the heat dissipation from the package, a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB within the footprint of the package. The thermal pad must be soldered down to ensure adequate heat conduction to of the package.",
+    "L1241: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance."
+   ]
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.375,
+   "vmax": 2.625,
+   "absmax": 2.8,
+   "cite": [
+    "L200: VCC Device supply voltage 2.375 2.5 2.625 V",
+    "L176: Supply voltage, VCC –0.3 2.8 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "IN_SEL"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.2
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.2,
+   "off_state": "not stated: no I-off, partial-power-down or supply-off statement anywhere; the only limit is the absolute maximum input voltage, VCC + 0.2 V (L177). The pin has three states: open, it sits at 0.5 x VCC on its internal 200-kOhm pull-up and pull-down (L233, L238) and no input is selected",
+   "clamp_ma": null,
+   "cite": [
+    "L234: VdIH Input high voltage 0.7 × VCC V",
+    "L235: VdIL Input low voltage 0.2 × VCC V",
+    "L233: VdI3 3-state input Open 0.5 × VCC V",
+    "L238: Rpull(IN_SEL) Input pullup or pulldown resistor 200 kΩ",
+    "L236: IdIH Input high current VCC = 2.625 V, VIH = 2.625 V 30 µA",
+    "L237: IdIL Input low current VCC = 2.625 V, VIL = 0 V –30 µA",
+    "L177: Input voltage, VI –0.2 VCC + 0.2 V"
+   ]
+  },
+  {
+   "pins": [
+    "INP0",
+    "INN0",
+    "INP1",
+    "INN1"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.2,
+   "off_state": "not stated: no I-off, partial-power-down or supply-off statement anywhere; the only limit is the absolute maximum input voltage, VCC + 0.2 V (L177), and for a single-ended LVCMOS clock the table's maximum high level is VCC (L244)",
+   "clamp_ma": null,
+   "cite": [
+    "L244: VIH Input high voltage Vth + 0.1 VCC V",
+    "L245: VIL Input low voltage 0 Vth – 0.1 V",
+    "L241: External threshold voltage applied Vth Input threshold voltage 1.1 1.5 V to complementary input",
+    "L253: VIN, DIFF VICM = 1.25 V 0.3 1.6 VPP",
+    "L255: VICM Input common mode voltage VIN, DIFF, PP > 0.4 V 1 VCC – 0.3 V",
+    "L177: Input voltage, VI –0.2 VCC + 0.2 V"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": 60,
+   "max_ma": 80,
+   "cond": "ICC800: all outputs, RL = 100 Ohm, f = 800 MHz (the largest of the three rows). ICC100 (all outputs, RL = 100 Ohm, f = 100 MHz): 40 typ, 58 max. ICCSTAT (outputs unterminated, f = 0 Hz): 17 typ, 28 max",
+   "cite": [
+    "L301: ICC800 Supply current 60 80 mA",
+    "L300: All outputs, RL = 100 Ω,",
+    "L302: f = 800 MHz",
+    "L298: ICC100 Supply current 40 58 mA",
+    "L297: All outputs, RL = 100 Ω,",
+    "L299: f = 100 MHz",
+    "L296: ICCSTAT Static supply current Outputs unterminated, f = 0 Hz 17 28 mA"
+   ]
+  }
+ },
+ "defaults": "No registers and no power-up state is described. The outputs repeat the input pair chosen by IN_SEL (0: INP0/INN0, 1: INP1/INN1); with IN_SEL open the input buffers are disabled and the outputs are static. With no input signal, the fail-safe statement is that input hysteresis prevents random oscillation of the outputs | L580: 0 INP0, INN0 | L581: 1 INP1, INN1 | L582: Open None(1) | L584: (1) The input buffers are disabled and the outputs are static. | L26: The part supports a fail safe | L27: function. The device incorporates an input hysteresis | L28: which prevents random oscillation of the outputs in | L29: the absence of an input signal.",
+ "sequencing": null,
+ "traps": [
+  "L176: Supply voltage, VCC –0.3 2.8 V Input voltage, VI –0.2 VCC + 0.2 V => the absolute maximum supply is 2.8 V: this is a 2.5 V part (recommended 2.375 V to 2.625 V), and a 3.3 V rail is beyond its absolute maximum",
+  "L177: Input voltage, VI –0.2 VCC + 0.2 V Output voltage, VO –0.2 VCC + 0.2 V => no input or output may be more than 0.2 V above VCC: a 3.3 V level on IN_SEL or on a clock input exceeds it, and so does any driven input while VCC is at 0 V. The sheet has no I-off or power-down specification for any pin",
+  "L679: resistance, RS, must be placed close to the LVCMOS driver if required. 3.3-V LVCMOS clock input swing must be limited to VIH ≤ VCC. => a 3.3 V LVCMOS clock has to be reduced so that its high level does not exceed VCC (2.5 V nominal)",
+  "L582: Open None(1) (1) The input buffers are disabled and the outputs are static. => IN_SEL left open (its internal 200-kOhm pull-up and pull-down hold it at 0.5 x VCC) selects NO input and the outputs stop: IN_SEL is a three-level pin and must be driven or strapped low (input 0) or high (input 1) for a clock to come out",
+  "L241: External threshold voltage applied Vth Input threshold voltage 1.1 1.5 V to complementary input => a single-ended (LVCMOS) clock needs a threshold of 1.1 V to 1.5 V applied to the other input of the pair; the input levels are then Vth + 0.1 V and Vth - 0.1 V, and the single-ended input is limited to 200 MHz",
+  "L255: VICM Input common mode voltage VIN, DIFF, PP > 0.4 V 1 VCC – 0.3 V => the input common mode must lie between 1 V and VCC - 0.3 V, and the differential swing between 0.3 and 1.6 Vpp: a source outside that is AC-coupled and biased from VAC_REF through 50 Ohm on each input (Figures 7-3 and 7-5)",
+  "L659: Figure 7-5 shows how to connect LVPECL inputs to the CDCLVD1204. The series resistors are required to reduce the LVPECL signal swing if the signal swing is >1.6 Vpp. => an LVPECL source swinging more than 1.6 Vpp needs series resistors; Figure 7-5 also draws 150 Ohm from each driver output to ground, 100 nF in each line and 50 Ohm from each input to VAC_REF",
+  "L521: different than the output common mode voltage of the CDCLVD1204, AC-coupling must be used. If the LVDS receiver has internal 100-Ω termination, external termination must be omitted. => each output pair needs 100 Ohm across it at the receiver end, once only: none on the board if the receiver has it inside; AC-couple if the receiver sets its own bias away from the 1.1 V to 1.375 V output common mode",
+  "L700: For unused input, TI recommends grounding both input pins (INP, INN) using 1-kΩ resistors. => an unused clock input pair: 1 kOhm from each pin to ground is recommended here, although section 7.4 says unused inputs can be left floating; the fail-safe statement is only that hysteresis prevents random oscillation of the outputs with no input signal",
+  "L853: (PCB). To maximize the heat dissipation from the package, a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB within the footprint of the package. The thermal pad must be => the exposed pad is soldered to a land with vias to the ground plane; the pin table does not list the pad",
+  "L154: Bias voltage output for capacitive coupled inputs. If used, TI recommends using a 0.1-µF to => (the sentence ends 'GND on this pin.') VAC_REF (1.25 V typical, specified at a 100-uA load) wants 0.1 uF to GND when it is used; no maximum load current is given",
+  "L300: All outputs, RL = 100 Ω, ICC800 Supply current 60 80 mA f = 800 MHz => supply current is 60 mA typical and 80 mA maximum with all four outputs terminated at 800 MHz (17 / 28 mA static and unterminated): the 2.5 V supply must provide it"
+ ],
+ "figures": {
+  "input types accepted (the value is the count)": {
+   "value": 3,
+   "unit": "kinds",
+   "cond": "LVDS, LVPECL, or LVCMOS, on either input pair; differential or single-ended",
+   "cite": [
+    "L617: The CDCLVD1204 inputs can be interfaced with LVDS, LVPECL, or LVCMOS drivers.",
+    "L10: • Universal inputs accept LVDS, LVPECL, and",
+    "L11: LVCMOS",
+    "L151: 3, 4 INP1, INN1 I Differential redundant input pair or single-ended input",
+    "L153: 6, 7 INP0, INN0 I Differential input pair or single-ended input"
+   ]
+  },
+  "differential input voltage VIN,DIFF, peak-to-peak": {
+   "value": [
+    0.3,
+    1.6
+   ],
+   "unit": "VPP, min and max",
+   "cond": "VICM = 1.25 V",
+   "cite": [
+    "L253: VIN, DIFF VICM = 1.25 V 0.3 1.6 VPP",
+    "L252: Differential input voltage",
+    "L254: peak-to-peak"
+   ]
+  },
+  "input common-mode voltage VICM, minimum": {
+   "value": 1,
+   "unit": "V min",
+   "cond": "VIN, DIFF, PP > 0.4 V",
+   "cite": "L255: VICM Input common mode voltage VIN, DIFF, PP > 0.4 V 1 VCC – 0.3 V"
+  },
+  "input common-mode voltage VICM, maximum, below VCC by": {
+   "value": 0.3,
+   "unit": "V below VCC (the maximum is VCC - 0.3 V: 2.075 V at the 2.375 V minimum supply, by arithmetic)",
+   "cond": "VIN, DIFF, PP > 0.4 V",
+   "cite": "L255: VICM Input common mode voltage VIN, DIFF, PP > 0.4 V 1 VCC – 0.3 V"
+  },
+  "differential input frequency, maximum": {
+   "value": 800,
+   "unit": "MHz max",
+   "cond": "clock input",
+   "cite": "L251: fIN Input frequency Clock input 800 MHz"
+  },
+  "differential input edge rate, minimum": {
+   "value": 0.75,
+   "unit": "V/ns min",
+   "cond": "20% to 80%",
+   "cite": "L258: ΔV/ΔT Input edge rate 20% to 80% 0.75 V/ns"
+  },
+  "LVCMOS (single-ended) input frequency, maximum": {
+   "value": 200,
+   "unit": "MHz max",
+   "cond": "2.5-V LVCMOS input",
+   "cite": [
+    "L240: fIN Input frequency 200 MHz",
+    "L239: 2.5-V LVCMOS INPUT (See Figure 6-3)"
+   ]
+  },
+  "LVCMOS input threshold voltage Vth, applied to the other input of the pair": {
+   "value": [
+    1.1,
+    1.5
+   ],
+   "unit": "V, min and max",
+   "cond": "external threshold voltage applied to complementary input",
+   "cite": [
+    "L242: Vth Input threshold voltage 1.1 1.5 V",
+    "L241: External threshold voltage applied",
+    "L243: to complementary input"
+   ]
+  },
+  "LVCMOS input high voltage VIH, minimum, above Vth by": {
+   "value": 0.1,
+   "unit": "V above Vth (min Vth + 0.1; the maximum is VCC)",
+   "cond": "single-ended input",
+   "cite": "L244: VIH Input high voltage Vth + 0.1 VCC V"
+  },
+  "LVCMOS input low voltage VIL, maximum, below Vth by": {
+   "value": 0.1,
+   "unit": "V below Vth (max Vth - 0.1; the minimum is 0)",
+   "cond": "single-ended input",
+   "cite": "L245: VIL Input low voltage 0 Vth – 0.1 V"
+  },
+  "LVCMOS input edge rate, minimum": {
+   "value": 1.5,
+   "unit": "V/ns min",
+   "cond": "20% to 80%",
+   "cite": "L248: ΔV/ΔT Input edge rate 20% to 80% 1.5 V/ns"
+  },
+  "how the unused input of the pair is biased for a single-ended clock": {
+   "value": null,
+   "unit": "",
+   "cond": "the description says VAC_REF must be applied to the unused negative input pin; Figure 7-6 marks that input Vth = (VIH + VIL)/2; the application example (not part of the specification) sets it with a 1k / 1k resistor divider from 2.5 V and a 0.1-uF capacitor",
+   "cite": [
+    "L16: In case of driving the inputs",
+    "L18: in single ended mode, the appropriate bias voltage,",
+    "L20: VAC_REF, must be applied to the unused negative",
+    "L22: input pin.",
+    "L692: VIH + VIL",
+    "L693: Vth =",
+    "L775: using the integrated reference voltage generator. A resistor divider is used to set the threshold voltage correctly",
+    "L776: for the LVCMOS clock. 0.1-µF capacitors are used to reduce noise on both VAC_REF and SECREF_N. Either"
+   ]
+  },
+  "clock input current IIH / IIL, maximum": {
+   "value": 10,
+   "unit": "uA max, either sign",
+   "cond": "VCC = 2.625 V, VIH = 2.625 V or VIL = 0 V; the same for the LVCMOS and the differential section",
+   "cite": [
+    "L246: IIH Input high current VCC = 2.625 V, VIH = 2.625 V 10 µA",
+    "L247: IIL Input low current VCC = 2.625 V, VIL = 0 V –10 µA",
+    "L256: IIH Input high current VCC = 2.625 V, VIH = 2.625 V 10 µA",
+    "L257: IIL Input low current VCC = 2.625 V, VIL = 0 V –10 µA"
+   ]
+  },
+  "clock input capacitance": {
+   "value": 2.5,
+   "unit": "pF typ",
+   "cond": "",
+   "cite": [
+    "L249: CIN Input capacitance 2.5 pF",
+    "L259: CIN Input capacitance 2.5 pF"
+   ]
+  },
+  "absolute maximum input voltage, above VCC by": {
+   "value": 0.2,
+   "unit": "V above VCC (minimum -0.2 V)",
+   "cond": "all inputs",
+   "cite": "L177: Input voltage, VI –0.2 VCC + 0.2 V"
+  },
+  "absolute maximum output voltage, above VCC by": {
+   "value": 0.2,
+   "unit": "V above VCC (minimum -0.2 V)",
+   "cond": "all outputs",
+   "cite": "L178: Output voltage, VO –0.2 VCC + 0.2 V"
+  },
+  "VAC_REF output voltage": {
+   "value": [
+    1.1,
+    1.25,
+    1.35
+   ],
+   "unit": "V, min typ max",
+   "cond": "VCC = 2.5 V, Iload = 100 uA",
+   "cite": "L303: VAC_REF Reference output voltage VCC = 2.5 V, Iload = 100 µA 1.1 1.25 1.35 V"
+  },
+  "VAC_REF load current at which it is specified": {
+   "value": 0.1,
+   "unit": "mA (the test condition; no maximum load current is given)",
+   "cond": "VCC = 2.5 V",
+   "cite": "L303: VAC_REF Reference output voltage VCC = 2.5 V, Iload = 100 µA 1.1 1.25 1.35 V"
+  },
+  "VAC_REF bypass capacitor": {
+   "value": 0.1,
+   "unit": "uF to GND, recommended if the pin is used",
+   "cond": "",
+   "cite": [
+    "L154: Bias voltage output for capacitive coupled inputs. If used, TI recommends using a 0.1-µF to",
+    "L156: GND on this pin."
+   ]
+  },
+  "random additive jitter tRJIT, maximum": {
+   "value": 0.3,
+   "unit": "ps RMS max",
+   "cond": "50% duty cycle input, edge speed = 0.75 V/ns, 10 kHz to 20 MHz",
+   "cite": [
+    "L283: tRJIT Random additive jitter edge speed = 0.75 V/ns, 0.3 ps, RMS",
+    "L282: 50% duty cycle input,",
+    "L284: 10 kHz to 20 MHz"
+   ]
+  },
+  "random additive jitter, 100-MHz clock": {
+   "value": 171,
+   "unit": "fs RMS (NOM column)",
+   "cond": "10 kHz to 20 MHz; additive phase noise for 100-MHz clock",
+   "cite": [
+    "L316: tRJIT Random additive jitter from 10 kHz to 20 MHz 171 fs, RMS",
+    "L308: ADDITIVE PHASE NOISE FOR 100-MHZ CLOCK"
+   ]
+  },
+  "random additive jitter, 737.27-MHz clock": {
+   "value": 65,
+   "unit": "fs RMS (NOM column)",
+   "cond": "10 kHz to 20 MHz; additive phase noise for 737.27-MHz clock",
+   "cite": [
+    "L325: tRJIT Random additive jitter from 10 kHz to 20 MHz 65 fs, RMS",
+    "L317: ADDITIVE PHASE NOISE FOR 737.27-MHZ CLOCK"
+   ]
+  },
+  "additive RMS jitter in the 100-MHz phase noise plot (Figure 5-1)": {
+   "value": 152,
+   "unit": "fs RMS",
+   "cond": "input clock RMS jitter 32 fs, 10 kHz to 20 MHz, TA = 25 C, VCC = 2.5 V",
+   "cite": [
+    "L368: Input clock RMS jitter is 32 fs from 10 kHz to 20 MHz and",
+    "L369: additive RMS jitter is 152 fs, TA = 25°C, and VCC = 2.5 V"
+   ]
+  },
+  "additive jitter in the 156.25-MHz application example": {
+   "value": 44,
+   "unit": "fs RMS",
+   "cond": "67 fs RMS source, 80 fs RMS at the output, integrated from 12 kHz to 20 MHz (application section, not part of the specification)",
+   "cite": [
+    "L797: The resultant additive jitter is a low 44 fs RMS for this configuration.",
+    "L796: with 67 fs RMS jitter drives the CDCLVD12xx, resulting in 80 fs RMS when integrated from 12 kHz to 20 MHz."
+   ]
+  },
+  "additive phase noise, 100-MHz clock, at 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz, 10 MHz, 20 MHz offset": {
+   "value": [
+    -132.9,
+    -138.8,
+    -147.4,
+    -153.6,
+    -155.2,
+    -156.2,
+    -156.6
+   ],
+   "unit": "dBc/Hz (NOM column)",
+   "cond": "",
+   "cite": [
+    "L309: phn100 Phase noise at 100 Hz offset –132.9 dBc/Hz",
+    "L310: phn1k Phase noise at 1 kHz offset –138.8 dBc/Hz",
+    "L311: phn10k Phase noise at 10 kHz offset –147.4 dBc/Hz",
+    "L312: phn100k Phase noise at 100 kHz offset –153.6 dBc/Hz",
+    "L313: phn1M Phase noise at 1 MHz offset –155.2 dBc/Hz",
+    "L314: phn10M Phase noise at 10 MHz offset –156.2 dBc/Hz",
+    "L315: phn20M Phase noise at 20 MHz offset –156.6 dBc/Hz"
+   ]
+  },
+  "additive phase noise, 737.27-MHz clock, at 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz, 10 MHz, 20 MHz offset": {
+   "value": [
+    -80.2,
+    -114.3,
+    -138,
+    -143.9,
+    -145.2,
+    -146.5,
+    -146.6
+   ],
+   "unit": "dBc/Hz (NOM column)",
+   "cond": "",
+   "cite": [
+    "L318: phn100 Phase noise at 100 Hz offset –80.2 dBc/Hz",
+    "L319: phn1k Phase noise at 1 kHz offset –114.3 dBc/Hz",
+    "L320: phn10k Phase noise at 10 kHz offset –138 dBc/Hz",
+    "L321: phn100k Phase noise at 100 kHz offset –143.9 dBc/Hz",
+    "L322: phn1M Phase noise at 1 MHz offset –145.2 dBc/Hz",
+    "L323: phn10M Phase noise at 10 MHz offset –146.5 dBc/Hz",
+    "L324: phn20M Phase noise at 20 MHz offset –146.6 dBc/Hz"
+   ]
+  },
+  "propagation delay tPD": {
+   "value": [
+    null,
+    1.5,
+    2.5
+   ],
+   "unit": "ns, min typ max (no minimum is given)",
+   "cond": "VIN, DIFF, PP = 0.3 V",
+   "cite": "L276: tPD Propagation delay VIN, DIFF, PP = 0.3 V 1.5 2.5 ns"
+  },
+  "output skew tSK,O, maximum": {
+   "value": 20,
+   "unit": "ps max",
+   "cond": "the greater of the spread of tPLHn and of tPHLn over the four outputs",
+   "cite": [
+    "L278: tSK, O Output skew 20 ps",
+    "L466: 1. Output skew is calculated as the greater of the following: As the difference between the fastest and the slowest tPLHn or the difference between the fastest and the slowest tPHLn (n = 0, 1, 2, 3)."
+   ]
+  },
+  "part-to-part skew tSK,PP, maximum": {
+   "value": 600,
+   "unit": "ps max",
+   "cond": "across multiple devices",
+   "cite": [
+    "L277: tSK, PP Part-to-part skew 600 ps",
+    "L468: 2. Part-to-part skew is calculated as the greater of the following: As the difference between the fastest and the"
+   ]
+  },
+  "pulse skew tSK,P": {
+   "value": [
+    -50,
+    50
+   ],
+   "unit": "ps, min and max",
+   "cond": "50% duty cycle input, crossing-point-to-crossing-point distortion",
+   "cite": [
+    "L280: tSK,P Pulse skew –50 50 ps",
+    "L279: 50% duty cycle input, crossing-",
+    "L281: point-to-crossing-point distortion"
+   ]
+  },
+  "output rise and fall time tR/tF": {
+   "value": [
+    50,
+    300
+   ],
+   "unit": "ps, min and max",
+   "cond": "20% to 80%, 100 Ohm, 5 pF",
+   "cite": "L295: tR/tF Output rise and fall time 20% to 80%,100 Ω, 5 pF 50 300 ps"
+  },
+  "differential output voltage |VOD|": {
+   "value": [
+    250,
+    null,
+    450
+   ],
+   "unit": "mV, min typ max (no typical in the table; Figure 5-2 is a graph, not read)",
+   "cond": "VIN, DIFF, PP = 0.3 V, RL = 100 Ohm",
+   "cite": "L261: |VOD| Differential output voltage magnitude VIN, DIFF, PP = 0.3 V,RL = 100 Ω 250 450 mV"
+  },
+  "change in differential output voltage magnitude, delta VOD": {
+   "value": [
+    -15,
+    15
+   ],
+   "unit": "mV, min and max",
+   "cond": "VIN, DIFF, PP = 0.3 V, RL = 100 Ohm",
+   "cite": [
+    "L263: ΔVOD VIN, DIFF, PP = 0.3 V,RL = 100 Ω –15 15 mV",
+    "L262: Change in differential output voltage",
+    "L264: magnitude"
+   ]
+  },
+  "steady-state common-mode output voltage VOC(SS) (the offset)": {
+   "value": [
+    1.1,
+    null,
+    1.375
+   ],
+   "unit": "V, min typ max (no typical given)",
+   "cond": "VIN, DIFF, PP = 0.3 V, RL = 100 Ohm",
+   "cite": [
+    "L266: VOC(SS) VIN, DIFF, PP = 0.3 V,RL = 100 Ω 1.1 1.375 V",
+    "L265: Steady-state common mode",
+    "L267: output voltage"
+   ]
+  },
+  "change in steady-state common-mode output voltage, delta VOC(SS)": {
+   "value": [
+    -15,
+    15
+   ],
+   "unit": "mV, min and max",
+   "cond": "VIN, DIFF, PP = 0.6 V, RL = 100 Ohm",
+   "cite": [
+    "L269: ΔVOC(SS) VIN, DIFF, PP = 0.6 V,RL = 100 Ω –15 15 mV",
+    "L268: Steady-state common mode",
+    "L270: output voltage"
+   ]
+  },
+  "output AC common mode VOS (peak-to-peak ripple, not the offset)": {
+   "value": [
+    null,
+    25,
+    70
+   ],
+   "unit": "mVPP, min typ max",
+   "cond": "VIN, DIFF, PP = 0.6 V, RL = 100 Ohm",
+   "cite": "L274: VOS Output AC common mode VIN, DIFF, PP = 0.6 V, RL = 100 Ω 25 70 mVPP"
+  },
+  "output overshoot and undershoot Vring, maximum": {
+   "value": 10,
+   "unit": "% of output amplitude VOD, max",
+   "cond": "",
+   "cite": [
+    "L272: Vring Output overshoot and undershoot 10%",
+    "L271: Percentage of output amplitude",
+    "L273: VOD"
+   ]
+  },
+  "short-circuit output current IOS, maximum": {
+   "value": 24,
+   "unit": "mA max, either sign",
+   "cond": "VOD = 0 V; the output can handle the permanent short",
+   "cite": [
+    "L275: IOS Short-circuit output current VOD = 0 V ±24 mA",
+    "L179: Driver short circuit current , IOSD See(2)",
+    "L186: (2) The output can handle the permanent short."
+   ]
+  },
+  "maximum clock frequency": {
+   "value": 800,
+   "unit": "MHz",
+   "cond": "differential input; 200 MHz for a single-ended LVCMOS input",
+   "cite": [
+    "L251: fIN Input frequency Clock input 800 MHz",
+    "L17: • Clock frequency: up to 800MHz",
+    "L240: fIN Input frequency 200 MHz"
+   ]
+  },
+  "supply voltage range": {
+   "value": [
+    2.375,
+    2.5,
+    2.625
+   ],
+   "unit": "V, min nom max",
+   "cond": "a 2.5 V part; absolute maximum 2.8 V",
+   "cite": [
+    "L200: VCC Device supply voltage 2.375 2.5 2.625 V",
+    "L176: Supply voltage, VCC –0.3 2.8 V",
+    "L19: • Device power supply: 2.375V to 2.625V"
+   ]
+  },
+  "static supply current ICCSTAT, outputs unterminated": {
+   "value": [
+    17,
+    28
+   ],
+   "unit": "mA, typ and max",
+   "cond": "outputs unterminated, f = 0 Hz",
+   "cite": "L296: ICCSTAT Static supply current Outputs unterminated, f = 0 Hz 17 28 mA"
+  },
+  "supply current ICC100, outputs loaded": {
+   "value": [
+    40,
+    58
+   ],
+   "unit": "mA, typ and max",
+   "cond": "all outputs, RL = 100 Ohm, f = 100 MHz",
+   "cite": [
+    "L298: ICC100 Supply current 40 58 mA",
+    "L297: All outputs, RL = 100 Ω,",
+    "L299: f = 100 MHz"
+   ]
+  },
+  "supply current ICC800, outputs loaded": {
+   "value": [
+    60,
+    80
+   ],
+   "unit": "mA, typ and max",
+   "cond": "all outputs, RL = 100 Ohm, f = 800 MHz",
+   "cite": [
+    "L301: ICC800 Supply current 60 80 mA",
+    "L300: All outputs, RL = 100 Ω,",
+    "L302: f = 800 MHz"
+   ]
+  },
+  "maximum power in the thermal example": {
+   "value": 210,
+   "unit": "mW",
+   "cond": "Imax x Vmax = 80 mA x 2.625 V, including termination resistors",
+   "cite": "L885: PowerinclTerm = Imax × Vmax = 80 mA × 2.625 V = 210 mW (maximum power consumption including termination resistors)"
+  },
+  "die temperature, maximum": {
+   "value": 125,
+   "unit": "C",
+   "cond": "",
+   "cite": "L851: For reliability and performance reasons, the die temperature must be limited to a maximum of 125°C."
+  },
+  "thermal resistance junction to ambient": {
+   "value": 51.3,
+   "unit": "C/W",
+   "cond": "RGT (VQFN) 16 pins",
+   "cite": "L208: RθJA Junction-to-ambient thermal resistance 51.3 °C/W"
+  },
+  "IN_SEL = 0 selects (the value is the input number)": {
+   "value": 0,
+   "unit": "input pair",
+   "cond": "INP0, INN0",
+   "cite": [
+    "L580: 0 INP0, INN0",
+    "L579: IN_SEL ACTIVE CLOCK INPUT"
+   ]
+  },
+  "IN_SEL = 1 selects (the value is the input number)": {
+   "value": 1,
+   "unit": "input pair",
+   "cond": "INP1, INN1",
+   "cite": [
+    "L581: 1 INP1, INN1",
+    "L579: IN_SEL ACTIVE CLOCK INPUT"
+   ]
+  },
+  "IN_SEL open (floating) selects": {
+   "value": null,
+   "unit": "",
+   "cond": "None: the input buffers are disabled and the outputs are static",
+   "cite": [
+    "L582: Open None(1)",
+    "L584: (1) The input buffers are disabled and the outputs are static.",
+    "L25: to the outputs. If this pin is left open, it disables"
+   ]
+  },
+  "IN_SEL input high voltage VdIH, minimum": {
+   "value": 0.7,
+   "unit": "x VCC min",
+   "cond": "",
+   "cite": "L234: VdIH Input high voltage 0.7 × VCC V"
+  },
+  "IN_SEL input low voltage VdIL, maximum": {
+   "value": 0.2,
+   "unit": "x VCC max",
+   "cond": "",
+   "cite": "L235: VdIL Input low voltage 0.2 × VCC V"
+  },
+  "IN_SEL 3-state (open) voltage VdI3": {
+   "value": 0.5,
+   "unit": "x VCC typ",
+   "cond": "pin open",
+   "cite": "L233: VdI3 3-state input Open 0.5 × VCC V"
+  },
+  "IN_SEL internal pull-up and pull-down resistor": {
+   "value": 200,
+   "unit": "kOhm typ, one to VCC and one to GND",
+   "cond": "the block diagram (PDF page 10) draws 200 kOhm from VCC to IN_SEL and 200 kOhm from IN_SEL to GND; the text renders the Ohm sign there as a colon",
+   "cite": [
+    "L238: Rpull(IN_SEL) Input pullup or pulldown resistor 200 kΩ",
+    "L148: Input selection with an internal 200-kΩ pullup and pulldown; selects input port (see Table",
+    "L548: 200 k:",
+    "L552: 200 k:"
+   ]
+  },
+  "IN_SEL input current, maximum": {
+   "value": 30,
+   "unit": "uA max, either sign",
+   "cond": "VCC = 2.625 V, VIH = 2.625 V (30 uA) or VIL = 0 V (-30 uA)",
+   "cite": [
+    "L236: IdIH Input high current VCC = 2.625 V, VIH = 2.625 V 30 µA",
+    "L237: IdIL Input low current VCC = 2.625 V, VIL = 0 V –30 µA"
+   ]
+  },
+  "fail-safe statement (outputs with no input signal)": {
+   "value": null,
+   "unit": "",
+   "cond": "'The part supports a fail safe function': input hysteresis prevents random oscillation of the outputs in the absence of an input signal. No output state (high or low) and no hysteresis voltage are given. Unused inputs: section 7.4 says they can be left floating, section 7.4.2 recommends 1 kOhm from each input pin to ground",
+   "cite": [
+    "L26: The part supports a fail safe",
+    "L27: function. The device incorporates an input hysteresis",
+    "L28: which prevents random oscillation of the outputs in",
+    "L29: the absence of an input signal.",
+    "L566: (see Table 7-1). Unused inputs and outputs can be left floating to reduce overall component cost. Both AC- and",
+    "L700: For unused input, TI recommends grounding both input pins (INP, INN) using 1-kΩ resistors."
+   ]
+  },
+  "resistor recommended from each pin of an unused input pair to ground": {
+   "value": 1,
+   "unit": "kOhm",
+   "cond": "",
+   "cite": "L700: For unused input, TI recommends grounding both input pins (INP, INN) using 1-kΩ resistors."
+  },
+  "unused outputs": {
+   "value": null,
+   "unit": "",
+   "cond": "can be left open without connecting any trace to the output pins",
+   "cite": "L587: Unused outputs can be left open without connecting any trace to the output pins."
+  },
+  "output termination, between the two outputs at the receiver end": {
+   "value": 100,
+   "unit": "Ohm",
+   "cond": "for two 50-Ohm lines; DC- or AC-coupled (100 nF in each line in Figure 7-2); omitted if the receiver has an internal 100-Ohm termination; AC coupling must be used if the receiver is internally biased to a different common-mode voltage",
+   "cite": [
+    "L518: The proper LVDS termination for signal integrity over two 50-Ω lines is 100 Ω between the outputs on the",
+    "L519: receiver end. Either DC-coupled termination or AC-coupled termination can be used for LVDS outputs. TI",
+    "L520: recommends placing a termination resistor close to the receiver. If the receiver is internally biased to a voltage",
+    "L521: different than the output common mode voltage of the CDCLVD1204, AC-coupling must be used. If the LVDS",
+    "L522: receiver has internal 100-Ω termination, external termination must be omitted.",
+    "L603: 100 nF",
+    "L614: Figure 7-2. Output AC Termination (With the Receiver Internally Biased)"
+   ]
+  },
+  "input termination, LVDS driver, DC-coupled (Figure 7-4)": {
+   "value": 100,
+   "unit": "Ohm across the input pair",
+   "cond": "",
+   "cite": [
+    "L649: 100 Ÿ",
+    "L657: Figure 7-4. LVDS Clock Driver Connected to CDCLVD1204 Input (DC-Coupled)"
+   ]
+  },
+  "input termination, LVDS driver, AC-coupled (Figure 7-3)": {
+   "value": 50,
+   "unit": "Ohm from each input to VAC_REF, with 100 nF in series with each line",
+   "cond": "",
+   "cite": [
+    "L629: 50 Ÿ 50 Ÿ VAC_REF",
+    "L620: 100 nF",
+    "L635: Figure 7-3. LVDS Clock Driver Connected to CDCLVD1204 Input (AC-Coupled)"
+   ]
+  },
+  "input termination, LVPECL driver (Figure 7-5)": {
+   "value": 50,
+   "unit": "Ohm from each input to VAC_REF, 100 nF in series with each line; at the driver 150 Ohm from each output to ground and series resistors (one is labelled 75 Ohm)",
+   "cond": "the series resistors are required to reduce the LVPECL signal swing if the signal swing is >1.6 Vpp",
+   "cite": [
+    "L671: 150 Ÿ 150 Ÿ 50 Ÿ 50 Ÿ",
+    "L669: 75 Ÿ 100 nF",
+    "L670: VAC_REF",
+    "L659: Figure 7-5 shows how to connect LVPECL inputs to the CDCLVD1204. The series resistors are required to",
+    "L660: reduce the LVPECL signal swing if the signal swing is >1.6 Vpp.",
+    "L676: Figure 7-5. LVPECL Clock Driver Connected to CDCLVD1204 Input"
+   ]
+  },
+  "input connection, 2.5-V LVCMOS driver (Figure 7-6)": {
+   "value": null,
+   "unit": "",
+   "cond": "direct, with a series resistance RS close to the driver if required; the other input of the pair at Vth = (VIH + VIL)/2; a 3.3-V LVCMOS swing must be limited to VIH <= VCC",
+   "cite": [
+    "L678: Figure 7-6 illustrates how to couple a 2.5-V LVCMOS clock input to the CDCLVD1204 directly. The series",
+    "L679: resistance, RS, must be placed close to the LVCMOS driver if required. 3.3-V LVCMOS clock input swing must",
+    "L680: be limited to VIH ≤ VCC.",
+    "L698: Figure 7-6. 2.5-V LVCMOS Clock Driver Connected to CDCLVD1204 Input"
+   ]
+  },
+  "exposed pad net": {
+   "value": null,
+   "unit": "",
+   "cond": "ground plane: a thermal land with multiple vias to a ground plane; the pad must be soldered. The pin table does not list the pad",
+   "cite": [
+    "L853: (PCB). To maximize the heat dissipation from the package, a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB within the footprint of the package. The thermal pad must be soldered down to ensure adequate heat conduction to of the package.",
+    "L1241: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance."
+   ]
+  },
+  "supply decoupling in Figure 9-1": {
+   "value": [
+    1,
+    10,
+    0.1
+   ],
+   "unit": "uF: board side of the ferrite bead; chip side; chip side",
+   "cond": "a ferrite bead between board supply and chip supply is recommended but not required",
+   "cite": [
+    "L842: 1 µF 10 µF 0.1 µF",
+    "L827: recommended to add as many high-frequency (for example, 0.1 µF) bypass capacitors as there are supply pins",
+    "L828: in the package. It is recommended, but not required, to insert a ferrite bead between the board power supply"
+   ]
+  }
+ },
+ "notes": "Single package (RGT, 16-pin VQFN): pin numbers are from Table 4-1 and agree with the numbers and names of Figure 4-1 in the text. Table 4-1 gives the pairs as '3, 4 INP1, INN1' and so on; the order within each pair (P first) is confirmed by the figure's own labels. The MIN / TYP / MAX columns of the electrical table were settled from PDF pages 5 and 6: tPD is 1.5 typ and 2.5 max (no minimum), VOD and VOC(SS) have a minimum and a maximum but no typical, and the row called VOS is the AC common-mode ripple in mVpp (25 typ, 70 max), not the offset: the offset is VOC(SS). Logic: IN_SEL has thresholds as fractions of VCC and a third (open) level. The four clock inputs are listed as a second group only for their absolute maximum (VCC + 0.2 V); their single-ended levels are relative to the externally applied threshold Vth (under figures), so vih and vil are null there. The sheet has no I-off, partial-power-down or power-sequencing statement (searched for 'sequenc', 'power-up', 'power up', 'power-on', 'ramp', 'Ioff', 'partial', 'hot'); the part has one supply, so sequencing is null. The fail-safe is one sentence in the description; the sheet does not say what level the outputs take with the inputs open, and it contradicts itself on unused inputs (leave floating in 7.4; 1 kOhm to ground in 7.4.2). The exposed pad is not in the pin table; the layout section says a thermal land with vias to a ground plane, so it is given kind gnd. Input-termination values come from the figures' own labels in the text; which resistor is which was read from the drawings on PDF pages 11 and 12 (in Figure 7-5 only one of the two series resistors carries the 75-Ohm label). The text renders the Ohm sign in those figures as another character, quoted as it is. Sections 8 onward (application) are marked by TI as not part of the specification. The KiCad footprint named is the stock VQFN-16 with a 1.68 mm pad, the size on drawing RGT0016C; it was chosen by name and size, not checked pad by pad."
+}

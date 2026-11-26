@@ -1,0 +1,537 @@
+{
+ "key": "lmh6554",
+ "value": "LMH6554",
+ "mpn": "LMH6554LEE/NOPB",
+ "maker": "Texas Instruments",
+ "lcsc": "C701927",
+ "datasheet": {
+  "file": "datasheets/rf/lmh6554.pdf",
+  "text": "datasheets/txt/lmh6554.txt",
+  "doc": "SNOSB30Q",
+  "date": "2026-03",
+  "url": "https://www.ti.com/lit/ds/symlink/lmh6554.pdf",
+  "cite": [
+   "L2: SNOSB30Q – OCTOBER 2008 – REVISED MARCH 2026",
+   "L1412: Changes from Revision P (January 2015) to Revision Q (March 2026) Page"
+  ]
+ },
+ "package": {
+  "name": "NHJ (NHJ0014A, LEE14A), 14-lead UQFN, 2.5 x 2.5 mm, 0.6 mm maximum height, 0.4 mm pitch, no exposed pad; 3 pads on each of two sides and 4 on each of the other two",
+  "pins": 14,
+  "exposed_pad": null,
+  "kicad_footprint": null,
+  "kicad_note": "nothing in the installed library matches: its 2.5 x 2.5 mm 14-pin footprints are 0.5 mm pitch (Maxim_FC2QFN-14, WQFN-14-1EP), and none is named for NHJ0014A. From the drawing on PDF page 27 (dimensions are drawn, not in the text file): body 2.5 +/- 0.1 mm square, 0.6 mm maximum height, 14 pads 0.2 +/- 0.05 by 0.4 +/- 0.1 mm at 0.4 mm pitch, pins 1 to 3 on one side, 4 to 7, 8 to 10, 11 to 14; recommended lands 0.2 x 0.6 mm on a 2.3 mm span; no centre pad",
+  "cite": [
+   "L1456: LMH6554LEE/NOPB Active Production UQFN (NHJ) | 14",
+   "L105: Figure 4-1. NHJ Package 14 Pins Top View",
+   "L1588: NHJ0014A",
+   "L1593: LEE14A (Rev B)",
+   "L29: UQFN (14) 2.50 mm × 2.50 mm"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "V+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L123: V+ 1 P Positive Supply"
+  },
+  {
+   "num": "2",
+   "name": "VCM",
+   "kind": "ana",
+   "domain": null,
+   "note": "output common-mode voltage input",
+   "cite": "L119: VCM 2 I Output Common Mode Voltage"
+  },
+  {
+   "num": "3",
+   "name": "V-",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L121: V- 3 P Negative Supply"
+  },
+  {
+   "num": "4",
+   "name": "+FB",
+   "kind": "ana",
+   "domain": null,
+   "note": "feedback from +OUT",
+   "cite": "L112: +FB 4 O Feedback from +OUT"
+  },
+  {
+   "num": "5",
+   "name": "-IN",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L114: -IN 5 I Negative Input"
+  },
+  {
+   "num": "6",
+   "name": "+IN",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L113: +IN 6 I Positive Input"
+  },
+  {
+   "num": "7",
+   "name": "-FB",
+   "kind": "ana",
+   "domain": null,
+   "note": "feedback from -OUT",
+   "cite": "L111: -FB 7 O Feedback from -OUT"
+  },
+  {
+   "num": "8",
+   "name": "V-",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: V- 8 P Negative Supply"
+  },
+  {
+   "num": "9",
+   "name": "VEN",
+   "kind": "in",
+   "domain": "V+",
+   "note": "enable; floats high (on); threshold midway between V+ and V-",
+   "cite": "L120: VEN 9 I Enable"
+  },
+  {
+   "num": "10",
+   "name": "V+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L124: V+ 10 P Positive Supply"
+  },
+  {
+   "num": "11",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L115: NC 11 — No Connection"
+  },
+  {
+   "num": "12",
+   "name": "-OUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L117: -OUT 12 O Negative Output"
+  },
+  {
+   "num": "13",
+   "name": "+OUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L118: +OUT 13 O Positive Output"
+  },
+  {
+   "num": "14",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L116: NC 14 — No Connection"
+  }
+ ],
+ "supplies": {
+  "V+": {
+   "vmin": 4.7,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "note": "all three are the total V+ minus V-. The supply section repeats 4.7 V to 5.25 V; one sentence in the single-supply section says '4.7-V to 5.3-V'",
+   "cite": [
+    "L170: Total Supply Voltage Temperature Range 4.7 5.25 V",
+    "L138: Supply Voltage (VS = V+ - V−) 5.5 V",
+    "L1253: combined supply voltage is between 4.7V and 5.25 V. The LMH6554 provides the best performance when the",
+    "L1096: 4.7-V to 5.3-V operating specification, non-symmetric"
+   ]
+  },
+  "V-": {
+   "vmin": -2.65,
+   "vmax": 0,
+   "absmax": null,
+   "note": "ground for a single 5 V supply; split supplies from +/-2.35 V to +/-2.65 V, or unequal ones with the same total. No rating for V- alone",
+   "cite": [
+    "L1095: operation is possible on split supplies as low as +2.35 V and −2.35 V and as high as +2.65 V and −2.65 V.",
+    "L747: LMH6554 can be configured to operate on a single 5V supply connected to V+ with V- grounded or configured"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "VEN"
+   ],
+   "domain": "V+",
+   "vih": {
+    "frac": 0.5
+   },
+   "vil": {
+    "frac": 0.5
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "clamp_ma": 30,
+   "off_state": "not stated for VEN itself; of the part as a whole: 'If the LMH6554 is driven by a large signal while the device is powered down the ESD diodes conducts', and VEN 'has ESD diodes to either supply'",
+   "note": "one threshold, typical only, midway between the supplies: 2.5 V on a single 5 V supply (enable and disable both printed as 2.5 V typical), 'typically +/-0.3V centered around (V+ + V-) / 2', so 0 V on +/-2.5 V supplies. The fraction 0.5 is of the total supply measured from V-. Not driven, the pin floats high (enabled) through an internal 20 kohm to V+, with 10 kohm in series. The 30 mA is the table's 'Maximum Input Current', not named for this pin.",
+   "cite": [
+    "L275: Enable Voltage Threshold Single 5V Supply (7) 2.5 V",
+    "L276: Disable Voltage Threshold Single 5V Supply (7) 2.5 V",
+    "L296: (7) VEN threshold is typically +/-0.3V centered around (V+ + V-) / 2 relative to ground.",
+    "L855: pin, when not driven, floats high (on). When the VEN pin is pulled low, the amplifier is disabled and the amplifier",
+    "L859: the VEN threshold is ½ way between the supplies (for example 2.5V",
+    "L860: R2 maintains active (enable) mode with VEN floating, and R1",
+    "L861: VEN also has ESD diodes to either supply.",
+    "L870: 20k",
+    "L874: 10k",
+    "L141: Maximum Input Current 30 mA",
+    "L1389: If the LMH6554 is driven by a"
+   ]
+  }
+ ],
+ "current": {
+  "V+": {
+   "typ_ma": 52,
+   "min_ma": 46,
+   "max_ma": 57,
+   "cond": "RL = infinity, 25 C, +/-2.5 V supplies; 60 mA maximum at the temperature extremes. Disabled (single 5 V supply): 0.45 minimum, 0.51 typical, 0.77 maximum, 0.85 mA at the extremes (the maxima were raised in revision Q)",
+   "cite": [
+    "L271: 46 52 57",
+    "L272: IS Supply Current (3) RL = ∞ At extreme mA",
+    "L273: 60",
+    "L278: 450 510 770",
+    "L281: 850",
+    "L1413: Updated supply current, disabled max value from 570µA to 770µA in Electrical Characteristics: +5 V ............4"
+   ]
+  },
+  "V-": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given separately",
+   "cite": "not in the data sheet: one supply current is tabulated"
+  }
+ },
+ "defaults": "no registers. VEN not driven floats high and the amplifier is on. VCM: the feature description says it must be driven from a low impedance and bypassed with 0.1 uF; section 6.4 of the same data sheet says it defaults to midsupply when open (see traps); L855: pin, when not driven, floats high (on). When the VEN pin is pulled low, the amplifier is disabled and the amplifier; L744: This pin must be driven by",
+ "sequencing": "no supply sequence is stated. The data sheet warns that a large input signal applied with the part unpowered flows through the ESD diodes and can power the chip up through its pins; L1390: large signal while the device is powered down the ESD diodes conducts. The current that flows through the ESD; L1391: hence powering up a chip with a",
+ "traps": [
+  "L748: Operation on a single 5V supply, depending on -- (continues: 'gain, is limited by the input common mode range; therefore, AC coupling can be required') the inputs work only within +/-1.25 V of midsupply, 1.25 V to 3.75 V on a single 5 V supply, so a ground-referenced DC-coupled input needs split supplies",
+  "L1063: Note that when AC coupling, both inputs need to be AC coupled irrespective of single-to- -- both input legs, not only the driven one",
+  "The enable threshold is midsupply (2.5 V on a single 5 V supply, typical, no limits): 1.8 V logic cannot enable it there and 2.5 V logic sits on the threshold; on +/-2.5 V supplies the threshold is 0 V. L275: Enable Voltage Threshold Single 5V Supply (7) 2.5 V; L296: (7) VEN threshold is typically +/-0.3V centered around (V+ + V-) / 2 relative to ground.",
+  "L764: asserted to a voltage greater than Vs– + 1.7V, or turned off by asserting PD low. -- section 6.4 is text from another amplifier's data sheet (a 'PD pin', a 1.7 V threshold, a 'Vocm' that defaults to midsupply when open): it contradicts this part's own table and feature description and should not be used",
+  "L744: The output common mode voltage is set by the VCM pin with a fixed gain of 1V/V. This pin must be driven by -- and bypassed to ground with 0.1 uF (L745); its range is only +/-1.18 V about midsupply (L264)",
+  "L1353: To ensure maximum output drive and highest performance, thermal shutdown is not provided. Therefore, it is of -- 52 mA at 5 V is 260 mW before any load, in a 60 C/W package; a shorted output is limited to 10 seconds (L288)",
+  "L952: As noted previously, capacitive loads must be isolated from the amplifier output with small valued resistors. -- see the capacitive-load figure for values",
+  "L742: 0.1% tolerance resistors are recommended for desired performance, and the amplifier is internally compensated -- current feedback: RF near 200 ohm sets the response; raising it lowers the bandwidth (figure 5-1)",
+  "Disabled, the outputs go high impedance but the feedback resistors still connect input to output: isolation is poor. L857: For this reason input to output isolation is poor in the disabled state and the part is not",
+  "The differential input resistance is 19 ohm: current-mode summing nodes, with 11 pA/rtHz of current noise each. L234: RIN Differential Input Resistance Differential 19 Ω; L221: in+ Input Noise Current f = 10 MHz 11 pA/√ Hz",
+  "Total supply 4.7 V to 5.25 V only, absolute maximum 5.5 V: a 5 V rail must be within 5%. L170: Total Supply Voltage Temperature Range 4.7 5.25 V; L1255: power supply regulation must be within 5%",
+  "Ground and power planes are to be removed under the amplifier and under RF and RG. L1332: and power plane metal must be removed from beneath the amplifier and from beneath RF and RG for best",
+  "The package is 0.4 mm pitch with no centre pad, and its dimensions are only in the drawing (PDF page 27), not in the text. L1588: NHJ0014A"
+ ],
+ "figures": {
+  "gain-bandwidth product": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "none is given: a current-feedback amplifier ('gain and bandwidth independence'); bandwidth is tabulated by gain instead",
+   "cite": [
+    "not in the data sheet: no gain-bandwidth product",
+    "L698: The proprietary current feedback architecture of the LMH6554 offers gain and bandwidth independence with"
+   ]
+  },
+  "small-signal bandwidth, G = 1": {
+   "value": 2800,
+   "unit": "MHz",
+   "cond": "typical; -3 dB, VOUT = 0.2 Vpp, V+ = +2.5 V, V- = -2.5 V, RL = 200 ohm, RF = 200 ohm, single-ended in, differential out",
+   "cite": [
+    "L194: AV = 1, VOUT = 0.2 VPP 2800",
+    "L190: RL = 200 Ω, VCM ="
+   ]
+  },
+  "small-signal bandwidth, G = 2": {
+   "value": 2500,
+   "unit": "MHz",
+   "cond": "typical; VOUT = 0.2 Vpp, same conditions",
+   "cite": "L195: AV = 2, VOUT = 0.2 VPP 2500 MHz"
+  },
+  "small-signal bandwidth, G = 4": {
+   "value": 1600,
+   "unit": "MHz",
+   "cond": "typical; VOUT = 0.2 Vpp, same conditions",
+   "cite": "L196: AV = 4, VOUT = 0.2 VPP 1600"
+  },
+  "small-signal bandwidth, G = 10": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "not given at a gain of 10. Nearest stated: the AV = 8 curve of figure 5-2 (VOD = 0.2 Vpp, +/-2.5 V), which reads about 1400 MHz, +/- 300 MHz; the same reading gives about 2000 MHz for AV = 4, where the table says 1600, so the graph reads high",
+   "cite": [
+    "not in the data sheet: the table stops at AV = 4",
+    "L338: Figure 5-2. Frequency Response vs Gain",
+    "L327: AV = 8 V/V"
+   ]
+  },
+  "large-signal bandwidth": {
+   "value": 1500,
+   "unit": "MHz",
+   "cond": "typical; AV = 2, VOUT = 2 Vpp (1800 MHz at AV = 1 and 2 Vpp; 1900 MHz at AV = 2 and 1.5 Vpp)",
+   "cite": [
+    "L198: AV = 2, VOUT = 2 VPP 1500 MHz",
+    "L197: AV = 1, VOUT = 2 VPP 1800",
+    "L199: AV = 2, VOUT = 1.5 VPP 1900"
+   ]
+  },
+  "0.1 dB bandwidth": {
+   "value": 830,
+   "unit": "MHz",
+   "cond": "typical; AV = 2, VOUT = 0.2 Vpp, RF = 250 ohm",
+   "cite": "L200: 0.1 dB Bandwidth AV = 2, VOUT = 0.2 VPP, RF = 250Ω 830 MHz"
+  },
+  "rise/fall time, G = 2, 2 V step": {
+   "value": 0.29,
+   "unit": "ns",
+   "cond": "typical, 10% to 90%; at the table's default gain of 2",
+   "cite": [
+    "L202: 2V Step, 10–90% 290",
+    "L203: Rise/Fall Time ps",
+    "L190: AV = +2, V+ = +2.5 V, V− = −2.5 V, RL = 200 Ω, VCM ="
+   ]
+  },
+  "rise/fall time, G = 2, 0.4 V step": {
+   "value": 0.15,
+   "unit": "ns",
+   "cond": "typical, 10% to 90%",
+   "cite": "L204: 0.4V Step, 10–90% 150"
+  },
+  "rise time, G = 4": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given: the rise time is tabulated at the default gain of 2 only, and the pulse responses (figures 5-5 to 5-7) are at that gain. Computed 0.35/BW from the 1600 MHz table figure, not in the data sheet: 0.22 ns",
+   "cite": [
+    "not in the data sheet: rise time is given at AV = 2 only",
+    "L196: AV = 4, VOUT = 0.2 VPP 1600"
+   ]
+  },
+  "rise time, G = 10": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given, and no bandwidth is tabulated at this gain to compute one from",
+   "cite": "not in the data sheet: rise time is given at AV = 2 only"
+  },
+  "slew rate": {
+   "value": 6200,
+   "unit": "V/us",
+   "cond": "typical; 4 V step",
+   "cite": "L201: SR Slew Rate 4V Step 6200 V/μs"
+  },
+  "settling time to 0.1%": {
+   "value": 4,
+   "unit": "ns",
+   "cond": "typical; 2 V step, RL = 200 ohm",
+   "cite": "L205: 0.1% Settling Time 2V Step, RL = 200Ω 4 ns"
+  },
+  "input common-mode range": {
+   "value": 1.3,
+   "min": 1.25,
+   "unit": "V either side of midsupply",
+   "cond": "+/-1.25 V minimum, +/-1.3 V typical on +/-2.5 V supplies, for CMRR > 32 dB. The data sheet gives no single-supply table; shifted by 2.5 V (arithmetic, not in the data sheet) that is 1.25 V to 3.75 V on a single 5 V supply, and it says AC coupling is recommended there",
+   "cite": [
+    "L236: CMVR Input Common Mode Voltage Range CMRR > 32 dB ±1.25 ±1.3 V",
+    "L1061: Single 5V supply operation is possible: however, as discussed earlier, AC input coupling is recommended due"
+   ]
+  },
+  "output common-mode range": {
+   "value": 1.25,
+   "min": 1.18,
+   "unit": "V either side of midsupply",
+   "cond": "the VCM pin's voltage range: +/-1.18 V minimum, +/-1.25 V typical on +/-2.5 V supplies; shifted by 2.5 V (arithmetic) 1.32 V to 3.68 V on a single 5 V supply",
+   "cite": "L264: Voltage Range ±1.18 ±1.25 V"
+  },
+  "output swing": {
+   "value": 1.42,
+   "min": 1.35,
+   "unit": "V either side of midsupply, each output",
+   "cond": "single-ended output, +/-1.35 V minimum, +/-1.42 V typical on +/-2.5 V supplies; the text gives 'up to 5.68 VPP differential'",
+   "cite": [
+    "L238: Output Voltage Swing (3) Single-Ended Output ±1.35 ±1.42 V",
+    "L1214: With up to 5.68 VPP differential output voltage swing the LMH6554 can be configured as a cable driver. The"
+   ]
+  },
+  "output current": {
+   "value": 150,
+   "min": 120,
+   "unit": "mA",
+   "cond": "+/-, VOUT = 0 V; short-circuit current 150 mA typical, to be limited to 10 seconds",
+   "cite": [
+    "L250: IOUT Output Current (3) VOUT = 0V ±120 ±150 mA",
+    "L252: ISC Short Circuit Current 150 mA",
+    "L288: (2) Short circuit current should be limited in duration to no more than 10 seconds. See Section 7.4.3 for more details."
+   ]
+  },
+  "input voltage noise": {
+   "value": 0.9,
+   "unit": "nV/rtHz",
+   "cond": "typical, f = 10 MHz",
+   "cite": "L220: en Input Voltage Noise Density f = 10 MHz 0.9 nV/√ Hz"
+  },
+  "input current noise": {
+   "value": 11,
+   "unit": "pA/rtHz",
+   "cond": "typical, f = 10 MHz, each input",
+   "cite": [
+    "L221: in+ Input Noise Current f = 10 MHz 11 pA/√ Hz",
+    "L222: in- Input Noise Current f = 10 MHz 11 pA/√ Hz"
+   ]
+  },
+  "VCM pin: input range": {
+   "value": "+/-1.18 minimum, +/-1.25 typical about midsupply",
+   "unit": "V",
+   "cond": "+/-2.5 V supplies",
+   "cite": "L264: Voltage Range ±1.18 ±1.25 V"
+  },
+  "VCM pin: input resistance": {
+   "value": 180,
+   "unit": "kohm",
+   "cond": "typical; input offset current 6 uA typical, 18 uA maximum",
+   "cite": [
+    "L266: Input Resistance 180 kΩ",
+    "L263: IOSCM Input Offset Current (5) 6 18 μA"
+   ]
+  },
+  "VCM pin: small-signal bandwidth": {
+   "value": 500,
+   "unit": "MHz",
+   "cond": "typical; VIN+ = VIN- = 0 V",
+   "cite": [
+    "L259: VIN + = VIN − = 0V 500 MHz",
+    "L258: Common Mode Small Signal"
+   ]
+  },
+  "VCM pin: slew rate": {
+   "value": 200,
+   "unit": "V/us",
+   "cond": "typical",
+   "cite": "L261: Slew Rate VIN + = VIN − = 0V 200 V/μs"
+  },
+  "VCM pin: gain and offset": {
+   "value": 0.995,
+   "min": 0.99,
+   "max": 1.0,
+   "unit": "V/V",
+   "cond": "gain; offset -16 minimum, -6.5 typical, +4 mV maximum",
+   "cite": [
+    "L267: Gain ΔVOCM/ΔVCM 0.99 0.995 1.0 V/V",
+    "L262: VOSCM Input Offset Voltage Common Mode, VID = 0, VCM = 0V −16 −6.5 4 mV"
+   ]
+  },
+  "supply current": {
+   "value": 52,
+   "min": 46,
+   "max": 57,
+   "unit": "mA",
+   "cond": "RL = infinity, 25 C; 60 mA maximum at the temperature extremes",
+   "cite": [
+    "L271: 46 52 57",
+    "L273: 60"
+   ]
+  },
+  "supply current, disabled": {
+   "value": 0.51,
+   "min": 0.45,
+   "max": 0.77,
+   "unit": "mA",
+   "cond": "Enable = 0, single 5 V supply; 0.85 mA maximum at the temperature extremes",
+   "cite": [
+    "L278: 450 510 770",
+    "L281: 850"
+   ]
+  },
+  "enable/disable time": {
+   "value": 15,
+   "unit": "ns",
+   "cond": "typical",
+   "cite": "L277: Enable/Disable Time 15 ns"
+  },
+  "stability with capacitive loads": {
+   "value": "series resistors needed",
+   "unit": "",
+   "cond": "capacitive loads must be isolated with a resistor in each output, 'particularly' when the resistive part of the load is 500 ohm or more. Figure 7-4's legend: 2.2 pF with 38 ohm, 6.8 pF with 22 ohm, 18 pF with 14 ohm, 68 pF with 5 ohm. Read from figure 7-5 (load 1 kohm in parallel with C, +/- 2 ohm): 5 pF 68 ohm, 10 pF 29 ohm, 15 pF 17 ohm, 20 pF 10 ohm, 25 pF 6 ohm, 30 pF 4.5 ohm, 40 pF 1.5 ohm. The two figures do not agree at small capacitance. 'This resistive value is a suggestion. System testing is required'",
+   "cite": [
+    "L952: As noted previously, capacitive loads must be isolated from the amplifier output with small valued resistors.",
+    "L971: To maintain stability resistance must be added between the capacitive load and the amplifier output pins. The",
+    "L979: CL=2.2 pF, RO=38:",
+    "L993: CL=6.8 pF, RO=22:",
+    "L996: CL=18 pF, RO=14:",
+    "L999: CL=68 pF, RO=5: 20",
+    "L1009: Figure 7-5. Suggested ROUT vs Capacitive Load",
+    "L973: is a suggestion. System testing is required to determine the desired value. Using a smaller resistor retains more"
+   ]
+  },
+  "resistors for a 50 ohm single-ended source (table 7-1)": {
+   "value": {
+    "0 dB": {
+     "RF": 200,
+     "RG": 191,
+     "RT": 62,
+     "RM": 27.7
+    },
+    "6 dB": {
+     "RF": 200,
+     "RG": 91,
+     "RT": 76.8,
+     "RM": 30.3
+    },
+    "12 dB": {
+     "RF": 200,
+     "RG": 35.7,
+     "RT": 147,
+     "RM": 37.3
+    }
+   },
+   "unit": "ohm",
+   "cond": "gains of 1, 2 and 4; RF stays 200 ohm at every gain (250 ohm for the flattest response at a gain of 2)",
+   "cite": [
+    "L946: 0dB 200Ω 191Ω 62Ω 27.7Ω",
+    "L947: 6dB 200Ω 91Ω 76.8Ω 30.3Ω",
+    "L948: 12dB 200Ω 35.7Ω 147Ω 37.3Ω",
+    "L743: to operate with optimum gain flatness with RF value of 200 Ω depending on PCB layout, and load resistance."
+   ]
+  },
+  "differential input resistance": {
+   "value": 19,
+   "unit": "ohm",
+   "cond": "typical; 1 pF differential",
+   "cite": [
+    "L234: RIN Differential Input Resistance Differential 19 Ω",
+    "L235: CIN Differential Input Capacitance Differential 1 pF"
+   ]
+  },
+  "input bias current": {
+   "value": -29,
+   "min": -75,
+   "max": 20,
+   "unit": "uA",
+   "cond": "IBI+ / IBI-; a differential output offset of IBI x 2RF (footnote 6)",
+   "cite": [
+    "L225: IBI+ / IBI- −75 −29 20 µA",
+    "L295: (6) IBI is referred to a differential output offset voltage by the following relationship: VOD(OFFSET) = IBI*2RF."
+   ]
+  },
+  "noise figure": {
+   "value": 7.7,
+   "unit": "dB",
+   "cond": "typical; 50 ohm system, AV = 7.3, 100 MHz",
+   "cite": "L223: NF Noise Figure (8) 50Ω System, AV = 7.3, 100 MHz 7.7 dB"
+  },
+  "thermal resistance, junction to ambient": {
+   "value": 60,
+   "unit": "C/W",
+   "cond": "NHJ package; maximum junction temperature 150 C; no thermal shutdown",
+   "cite": [
+    "L177: Junction-to-ambient thermal resistance 60 °C/W",
+    "L140: Maximum Operating Junction Temperature 150 °C"
+   ]
+  }
+ },
+ "notes": "Every table figure is for split +/-2.5 V supplies (the table is titled '+5 V' but its conditions are V+ = +2.5 V, V- = -2.5 V); no single-supply table exists, and the single-supply voltages above are shifts by 2.5 V, marked as arithmetic; L190: V+ = +2.5 V, V− = −2.5 V, RL = 200 Ω, VCM ="
+}

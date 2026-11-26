@@ -1,0 +1,201 @@
+{
+ "key": "dac60508",
+ "mpn": "DAC60508ZRTER",
+ "package": {
+  "name": "RTE Package 16-Pin WQFN (WQFN (16), 3.00 mm × 3.00 mm)",
+  "pins": 16,
+  "exposed_pad": "The thermal pad should be connected to any internal PCB ground plane using multiple vias for good thermal performance.",
+  "cite": "L2820: DAC60508ZRTER Active Production WQFN (RTE) | 16 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "REF",
+   "kind": "ana",
+   "cite": "L301: REF 1 C1 I/O"
+  },
+  {
+   "num": "2",
+   "name": "OUT0",
+   "kind": "ana",
+   "cite": "L303: OUT0 2 C2 O Analog output voltage from DAC 0."
+  },
+  {
+   "num": "3",
+   "name": "OUT1",
+   "kind": "ana",
+   "cite": "L304: OUT1 3 B1 O Analog output voltage from DAC 1."
+  },
+  {
+   "num": "4",
+   "name": "OUT2",
+   "kind": "ana",
+   "cite": "L305: OUT2 4 B2 O Analog output voltage from DAC 2."
+  },
+  {
+   "num": "5",
+   "name": "OUT3",
+   "kind": "ana",
+   "cite": "L306: OUT3 5 A1 O Analog output voltage from DAC 3."
+  },
+  {
+   "num": "6",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L307: GND 6 A2 GND Ground reference point for all circuitry on the device."
+  },
+  {
+   "num": "7",
+   "name": "VDD",
+   "kind": "pwr",
+   "cite": "L308: VDD 7 A3 PWR Analog supply voltage (2.7 V to 5.5 V)."
+  },
+  {
+   "num": "8",
+   "name": "OUT4",
+   "kind": "ana",
+   "cite": "L309: OUT4 8 A4 O Analog output voltage from DAC 4."
+  },
+  {
+   "num": "9",
+   "name": "OUT5",
+   "kind": "ana",
+   "cite": "L310: OUT5 9 B4 O Analog output voltage from DAC 5."
+  },
+  {
+   "num": "10",
+   "name": "OUT6",
+   "kind": "ana",
+   "cite": "L311: OUT6 10 B3 O Analog output voltage from DAC 6."
+  },
+  {
+   "num": "11",
+   "name": "OUT7",
+   "kind": "ana",
+   "cite": "L312: OUT7 11 C3 O Analog output voltage from DAC 7."
+  },
+  {
+   "num": "12",
+   "name": "CS",
+   "kind": "in",
+   "cite": "L314: CS 12 C4 I"
+  },
+  {
+   "num": "13",
+   "name": "SCLK",
+   "kind": "in",
+   "cite": "L316: SCLK 13 D4 I Serial interface clock."
+  },
+  {
+   "num": "14",
+   "name": "SDI",
+   "kind": "in",
+   "cite": "L318: SDI 14 D3 I"
+  },
+  {
+   "num": "15",
+   "name": "SDO/ALARM",
+   "kind": "out",
+   "cite": "L324: 15 D2 If configured as ALARM a 10 kΩ, pull-up resistor to VIO is required."
+  },
+  {
+   "num": "16",
+   "name": "VIO",
+   "kind": "pwr",
+   "cite": "L345: VIO 16 D1 PWR"
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "gnd",
+   "cite": "L348: Thermal Pad – – – should be connected to any internal PCB ground plane using multiple vias for good"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L388: VDD Analog supply voltage 2.7 5.5",
+    "L356: VDD to GND –0.3 6"
+   ]
+  },
+  "VIO": {
+   "vmin": 1.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L390: VIO IO supply voltage 1.7 5.5",
+    "L358: VIO to GND –0.3 6"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "OUT0",
+    "OUT1",
+    "OUT2",
+    "OUT3",
+    "OUT4",
+    "OUT5",
+    "OUT6",
+    "OUT7"
+   ],
+   "what": "absolute maximum pin voltage, DAC outputs to GND",
+   "value": "–0.3 to VDD + 0.3 V",
+   "cite": "L359: DAC outputs to GND –0.3 VDD + 0.3"
+  },
+  {
+   "pins": [
+    "REF"
+   ],
+   "what": "absolute maximum pin voltage, REF to GND",
+   "value": "–0.3 to VDD + 0.3 V",
+   "cite": "L360: Pin voltage REF to GND –0.3 VDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "SDI",
+    "SDO/ALARM"
+   ],
+   "what": "absolute maximum pin voltage, digital pins to GND",
+   "value": "–0.3 to VIO + 0.3 V",
+   "cite": "L361: Digital pins to GND –0.3 VIO + 0.3"
+  },
+  {
+   "pins": [
+    "REF",
+    "OUT0",
+    "OUT1",
+    "OUT2",
+    "OUT3",
+    "OUT4",
+    "OUT5",
+    "OUT6",
+    "OUT7",
+    "CS",
+    "SCLK",
+    "SDI",
+    "SDO/ALARM"
+   ],
+   "what": "absolute maximum input current to any pin except supply pins",
+   "value": "–10 to 10 mA",
+   "cite": "L362: Input current Input current to any pin except supply pins –10 10 mA"
+  },
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "SDI"
+   ],
+   "what": "recommended digital input voltage",
+   "value": "0 to VIO V",
+   "cite": "L392: Digital input voltage 0 VIO V"
+  }
+ ],
+ "notes": "The sheet covers RTE 16-pin WQFN and YZF 16-pin DSBGA; used the WQFN NO. column of Pin Functions (L295-L349), checked against the RTE drawing (L259-L291). Pin 15 is SDO/ALARM on the DACx0508 (which the DAC60508Z is, per the Device Comparison Table L239) and CLR only on the DACx0508C. SDO is high impedance when CS is high; configured as ALARM it is open-drain and needs a 10 kΩ pull-up to VIO. CS is active low. REF is the reference output by default (internal reference) or the reference input; recommended VREFIN limits are at L394-L400."
+}

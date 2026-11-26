@@ -1,0 +1,200 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-26T14:24:23",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a",
+            "violations": []
+        },
+        {
+            "path": "/the FMC connector and the identity EEPROM/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b77421ac-6178-4aeb-cf96-329ecd9fec7e",
+            "violations": []
+        },
+        {
+            "path": "/power: every rail from the 12 V bus/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/8378e02f-b8a1-f104-c017-b273c77305e3",
+            "violations": []
+        },
+        {
+            "path": "/where the FPGA's slow lines cross into the module/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/44c11bba-2c45-b43a-9795-f1673ed36661",
+            "violations": []
+        },
+        {
+            "path": "/the two synthesizers/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/a001d9a2-da96-fc82-0fab-118817eafc89",
+            "violations": []
+        },
+        {
+            "path": "/references, the VCXO's loops, 1 pps, the ADC's clock/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7",
+            "violations": []
+        },
+        {
+            "path": "/the transmitter/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/a2ff747f-94d3-d3c3-413f-8e2e9019e848",
+            "violations": []
+        },
+        {
+            "path": "/the receiver and its arms/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/502550e2-315f-7357-6649-d31973d1ea8e",
+            "violations": []
+        },
+        {
+            "path": "/the window and sign comparators/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b6e8321d-e821-e7a2-32fa-b41233b6a28d",
+            "violations": []
+        },
+        {
+            "path": "/the fast ADC/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/03bdb2e8-e764-1344-bfb7-d6060b1cefc7",
+            "violations": []
+        },
+        {
+            "path": "/the threshold and trim DACs/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/7b5505f7-a089-40b9-8083-7b2dac98213e",
+            "violations": []
+        },
+        {
+            "path": "/the detector inputs/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/ccc2a6a2-d4bb-1870-077e-2c9c06caa241",
+            "violations": []
+        },
+        {
+            "path": "/the trigger outputs/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/52ac966d-c0a4-4e0f-c9cc-66e366a9dc31",
+            "violations": [
+                {
+                    "description": "Pins of type Open collector and Tri-state are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1101 Pin 5 [OUTL, Open collector, Line]",
+                            "pos": {
+                                "x": 207.01,
+                                "y": 115.57
+                            },
+                            "uuid": "4b8fa4a6-8d86-2d70-70eb-2bd3f50a7961"
+                        },
+                        {
+                            "description": "Symbol U1101 Pin 4 [OUTH, Tri-state, Line]",
+                            "pos": {
+                                "x": 207.01,
+                                "y": 113.03
+                            },
+                            "uuid": "a0fea4b1-835d-89eb-e8ee-bd1bae137735"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Open collector and Tri-state are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1131 Pin 5 [OUTL, Open collector, Line]",
+                            "pos": {
+                                "x": 207.01,
+                                "y": 232.41
+                            },
+                            "uuid": "8ac34089-dc5f-2705-adb0-7ccef6b79175"
+                        },
+                        {
+                            "description": "Symbol U1131 Pin 4 [OUTH, Tri-state, Line]",
+                            "pos": {
+                                "x": 207.01,
+                                "y": 229.87
+                            },
+                            "uuid": "236d426d-e4ec-abc2-09cf-ba1ef71e76c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Open collector and Tri-state are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1111 Pin 5 [OUTL, Open collector, Line]",
+                            "pos": {
+                                "x": 435.61,
+                                "y": 115.57
+                            },
+                            "uuid": "741eaea8-7e55-f397-3a41-2337a5d4033a"
+                        },
+                        {
+                            "description": "Symbol U1111 Pin 4 [OUTH, Tri-state, Line]",
+                            "pos": {
+                                "x": 435.61,
+                                "y": 113.03
+                            },
+                            "uuid": "16264afb-cbb5-8d41-28a0-cc374b7f4f4f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Open collector and Tri-state are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1121 Pin 5 [OUTL, Open collector, Line]",
+                            "pos": {
+                                "x": 664.21,
+                                "y": 115.57
+                            },
+                            "uuid": "eaed3ca6-d2a9-d21e-830e-1a31718c9624"
+                        },
+                        {
+                            "description": "Symbol U1121 Pin 4 [OUTH, Tri-state, Line]",
+                            "pos": {
+                                "x": 664.21,
+                                "y": 113.03
+                            },
+                            "uuid": "0d82811a-b6c8-2e5e-3fc8-ebb3221948cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/expanders, telemetry, LEDs/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7",
+            "violations": []
+        },
+        {
+            "path": "/the antenna jacks and their mast feeds/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/6ecbabcf-a466-af92-7817-8f175db28fbd",
+            "violations": []
+        }
+    ],
+    "source": "CostasLink-FMC.kicad_sch"
+}

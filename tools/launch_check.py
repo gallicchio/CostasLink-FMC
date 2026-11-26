@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""The 5.8 GHz launches as the GERBERS have them (Prompt 32: "make sure that all 5-6 GHz connectors have proper
+capacitance and inductance in the gerbers").  Reads the plotted copper layers, not the board file, because the
+board file's rules and settings are what the plot interprets, and a rule that never matched left build 36's
+SMA antipads at 1.8 mm while the design said 4 mm.
+
+    python3 tools/launch_check.py [gerber directory]        default mfg/release/gerbers
+
+CostasLink-FMC (rewritten 2026-11-26 from rev A's, which read rev A's gen/routes):
+- every end-launch jack (gen/launch_geom.py): no copper on any of LG.VOID_LAYERS inside the void under its centre pad,
+  and no top pour inside the 1.27 mm gap beside the pad;
+- every through-hole SMA: no pad flash at the centre pin on the inner layers, and no plane copper within
+  copper.LAUNCH_R - 0.05 mm of the pin on In1 to In4 and B.Cu;
+- every relieved pad (a two-pad part's pad on a 50 ohm net, gen/copper.rf_relief): no In1 copper under it.
+Exit 1 with the list of what fails; writes hardware/checks/launches.json.
+"""
+import os, re, sys, math, json, glob
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+sys.path.insert(0, HERE)
+import board_info as BI
+from sexp import parse, kids, kid, val, num
+
+
+def gerber(path):
+    """(flashes [(x, y, aperture)], regions [[(x, y), ...]]) in mm."""
+    txt = open(path, encoding="utf-8", errors="replace").read()
+    fs = re.search(r"%FSLAX(\d)(\d)Y(\d)(\d)\*%", txt)
+    sc = 10 ** int(fs.group(2))
+    ap = {}
+    for m in re.finditer(r"%ADD(\d+)([A-Z]),([\d.X]+)\*%", txt):
+        ap[m.group(1)] = (m.group(2), [float(v) for v in m.group(3).split("X")])
+    cur, flashes, regions, inreg, poly, x, y = None, [], [], False, [], 0.0, 0.0
+    for line in txt.splitlines():
+        if line.startswith("D") and line.endswith("*") and line[1:-1].isdigit():
+            cur = line[1:-1]
+            continue
+        if line == "G36*":
+            inreg, poly = True, []
+            continue
+        if line == "G37*":
+            inreg = False
+            regions.append(poly)
+            continue
+        m = re.match(r"(?:X(-?\d+))?(?:Y(-?\d+))?D0([123])\*", line)
+        if not m:
+            continue
+        if m.group(1):
+            x = int(m.group(1)) / sc
+        if m.group(2):
+            y = int(m.group(2)) / sc
+        if inreg and m.group(3) in "12":
+            poly.append((x, y))
+        elif m.group(3) == "3":
+            flashes.append((x, y, ap.get(cur)))
+    return flashes, regions
+
+
+def inside(px, py, poly):
+    ok, n = False, len(poly)
+    for i in range(n):
+        x1, y1 = poly[i]
+        x2, y2 = poly[(i + 1) % n]
+        if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
+            ok = not ok
+    return ok
+
+
+def nearest_copper(px, py, regions, rmax=4.0):
+    """The smallest radius from (px, py) at which a sampled circle meets a filled region, or None."""
+    polys = [p for p in regions if len(p) > 2]
+    r = 0.3
+    while r <= rmax:
+        for a in range(0, 360, 10):
+            qx, qy = px + r * math.cos(math.radians(a)), py + r * math.sin(math.radians(a))
+            if any(inside(qx, qy, p) for p in polys):
+                return r
+        r += 0.05
+    return None
+
+
+def board_pads(pcb):
+    """[(ref, num, x, y, w, h, net, layers, drill, fpid, fx, fy, rot)] in the gerber frame (y up from the board's
+    bottom edge: the release plots with the drill origin at the bottom-left corner, gen/board.setup)."""
+    sys.path.insert(0, os.path.join(ROOT, "sim", "aslaid"))
+    import geom as G
+    import floorplan as F
+    B = G.load(pcb)
+    out = []
+    for p in B["pad"]:
+        fx, fy, rot, value, fpid, lay = B["fp"][p["ref"]]
+        w, h = (p["sx"], p["sy"]) if abs(round((p["ang"] - rot) / 90)) % 2 == 0 else (p["sy"], p["sx"])
+        out.append((p["ref"], p["num"], p["x"], F.W - p["y"], w, h, p["net"], p["layers"], p["drill"], str(fpid),
+                    fx, F.W - fy, rot))
+    return out
+
+
+def copper_at(regions, x, y):
+    return any(len(p) > 2 and inside(x, y, p) for p in regions)
+
+
+def main(argv):
+    import launch_geom as LG
+    import netclass as NC
+    class CU:                                    # copper.py needs pcbnew; its one constant is read from the source
+        LAUNCH_R = float(re.search(r"^LAUNCH_R = ([0-9.]+)", open(os.path.join(ROOT, "gen", "copper.py")).read(), re.M).group(1))
+    gdir = argv[1] if len(argv) > 1 else os.path.join(ROOT, "mfg", "release", "gerbers")
+    files = {os.path.basename(f): f for f in glob.glob(os.path.join(gdir, "*"))}
+    names = ("F_Cu", "In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu", "B_Cu")
+    # KiCad names them <board>-<layer>.<ext>, with Protel extensions (.gtl, .g1 ... .gbl) or .gbr
+    layer = {k: next((v for n, v in files.items() if ("-%s." % k) in n), None) for k in names}
+    if not all(layer.values()):
+        print("launch_check: missing copper gerbers in %s: %s" % (gdir, [k for k, v in layer.items() if not v]))
+        return 2
+    parsed = {k: gerber(v) for k, v in layer.items()}
+    pads = board_pads(BI.PCB)
+    fails, rows = [], []
+    void_layers = [l.replace(".", "_") for l in LG.VOID_LAYERS]
+    # the end launches
+    for (ref, num, x, y, w, h, net, lays, drill, fpid, fx, fy, rot) in pads:
+        if "EndLaunch" not in fpid or num != "1":
+            continue
+        th = math.radians(rot)
+        T = lambda lx, ly: (fx + lx * math.cos(th) + ly * math.sin(th), fy + lx * math.sin(th) - ly * math.cos(th))  # noqa
+        bad = {}
+        for lx in [-0.15 - k * 0.25 for k in range(int((LG.VOID_LEN - 0.3) / 0.25) + 1)]:
+            for ly in [-(LG.VOID_W / 2 - 0.1) + k * 0.2 for k in range(int((LG.VOID_W - 0.2) / 0.2) + 1)]:
+                px, py = T(lx, ly)
+                for k in void_layers:
+                    if copper_at(parsed[k][1], px, py):
+                        bad.setdefault(k, (lx, ly))
+        for k, (lx, ly) in bad.items():
+            fails.append("%s: %s copper inside the launch's void (%.2f, %.2f mm in the jack's frame)" % (ref, k, lx, ly))
+        gap = 0
+        for lx in [-0.5 - k * 0.25 for k in range(int((LG.PAD_LEN - 0.7) / 0.25) + 1)]:
+            for sy in (-1, 1):
+                px, py = T(lx, sy * (LG.PAD_W / 2 + LG.GAP_PAD - 0.1))
+                if copper_at(parsed["F_Cu"][1], px, py):
+                    gap += 1
+        if gap:
+            fails.append("%s: the top pour is inside the 1.27 mm gap beside the centre pad at %d points" % (ref, gap))
+        rows.append(dict(ref=ref, kind="end launch", void_layers_clear=not bad, gap_clear=not gap))
+    # the through-hole SMAs' centre pins
+    for (ref, num, x, y, w, h, net, lays, drill, fpid, fx, fy, rot) in pads:
+        if "SMA" not in fpid or "EndLaunch" in fpid or num != "1" or not drill:
+            continue
+        row = dict(ref=ref, kind="through hole")
+        for k in ("In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu"):
+            fl = [f for f in parsed[k][0] if math.hypot(f[0] - x, f[1] - y) < 0.3]
+            if fl:
+                fails.append("%s centre pin: a pad flash on %s: the ring is back" % (ref, k))
+        for k in ("In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu", "B_Cu"):
+            r = nearest_copper(x, y, parsed[k][1])
+            row[k] = r
+            if r is not None and r < CU.LAUNCH_R - 0.05:
+                fails.append("%s centre pin: %s copper %.2f mm from the pin, the launch wants %.2f" % (ref, k, r, CU.LAUNCH_R))
+        rows.append(row)
+    # the relieved pads
+    rf = set(NC.RF_NETS)
+    npads = {}
+    for p in pads:
+        npads.setdefault(p[0], []).append(p)
+    nrel = 0
+    for ref, ps in npads.items():
+        if len([p for p in ps if p[1]]) != 2 or any(p[8] for p in ps):
+            continue
+        for (r_, num, x, y, w, h, net, lays, drill, fpid, fx, fy, rot) in ps:
+            if net not in rf or "F.Cu" not in lays:
+                continue
+            nrel += 1
+            pts = [(x, y)] + [(x + sx * (w / 2 - 0.05), y + sy * (h / 2 - 0.05)) for sx in (-1, 1) for sy in (-1, 1)]
+            if any(copper_at(parsed["In1_Cu"][1], px, py) for px, py in pts):
+                fails.append("%s.%s: In1 copper under the relieved pad" % (ref, num))
+    out = os.path.join(BI.CHECKS, "launches.json")
+    os.makedirs(BI.CHECKS, exist_ok=True)
+    json.dump(dict(gerbers=os.path.relpath(gdir, ROOT), rows=rows, relieved=nrel, failures=fails), open(out, "w"), indent=1)
+    for row in rows:
+        print("  " + "  ".join("%s %s" % (k, ("%.2f" % v) if isinstance(v, float) else v) for k, v in row.items()))
+    if fails:
+        print("launch_check: %d failure(s)" % len(fails))
+        for f in fails[:40]:
+            print("  - " + f)
+        return 1
+    print("launch_check: %d launches and %d relieved pads as designed in the gerbers -> %s" % (
+        len(rows), nrel, os.path.relpath(out, ROOT)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

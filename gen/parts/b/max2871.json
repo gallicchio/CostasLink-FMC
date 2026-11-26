@@ -1,0 +1,295 @@
+{
+ "key": "max2871",
+ "mpn": "MAX2871ETJ+T",
+ "package": {
+  "name": "32 TQFN-EP (5mm x 5mm, 32-pin TQFN), package code T3255+5",
+  "pins": 32,
+  "exposed_pad": "Exposed Pad. Connect to board ground.",
+  "cite": "L1733: MAX2871ETJ+ -40°C to +85°C 32 TQFN-EP*"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "CLK",
+   "kind": "in",
+   "cite": "L739: 1 CLK"
+  },
+  {
+   "num": "2",
+   "name": "DATA",
+   "kind": "in",
+   "cite": "L741: 2 DATA Serial Data Input."
+  },
+  {
+   "num": "3",
+   "name": "LE",
+   "kind": "in",
+   "cite": "L743: 3 LE"
+  },
+  {
+   "num": "4",
+   "name": "CE",
+   "kind": "in",
+   "cite": "L745: 4 CE Chip Enable."
+  },
+  {
+   "num": "5",
+   "name": "SW",
+   "kind": "ana",
+   "cite": "L747: 5 SW"
+  },
+  {
+   "num": "6",
+   "name": "VCC_CP",
+   "kind": "pwr",
+   "cite": "L749: 6 VCC_CP Power Supply for Charge Pump."
+  },
+  {
+   "num": "7",
+   "name": "CP_OUT",
+   "kind": "ana",
+   "cite": "L750: 7 CP_OUT Charge-Pump Output."
+  },
+  {
+   "num": "8",
+   "name": "GND_CP",
+   "kind": "gnd",
+   "cite": "L751: 8 GND_CP Ground for Charge-Pump."
+  },
+  {
+   "num": "9",
+   "name": "GND_PLL",
+   "kind": "gnd",
+   "cite": "L752: 9 GND_PLL Ground for PLL."
+  },
+  {
+   "num": "10",
+   "name": "VCC_PLL",
+   "kind": "pwr",
+   "cite": "L753: 10 VCC_PLL Power Supply for PLL."
+  },
+  {
+   "num": "11",
+   "name": "GND_RF",
+   "kind": "gnd",
+   "cite": "L754: 11 GND_RF Ground for RF Outputs."
+  },
+  {
+   "num": "12",
+   "name": "RFOUTA_P",
+   "kind": "ana",
+   "cite": "L756: 12 RFOUTA_P"
+  },
+  {
+   "num": "13",
+   "name": "RFOUTA_N",
+   "kind": "ana",
+   "cite": "L759: 13 RFOUTA_N"
+  },
+  {
+   "num": "14",
+   "name": "RFOUTB_P",
+   "kind": "ana",
+   "cite": "L772: 14 RFOUTB_P"
+  },
+  {
+   "num": "15",
+   "name": "RFOUTB_N",
+   "kind": "ana",
+   "cite": "L775: 15 RFOUTB_N"
+  },
+  {
+   "num": "16",
+   "name": "VCC_RF",
+   "kind": "pwr",
+   "cite": "L778: 16 VCC_RF"
+  },
+  {
+   "num": "17",
+   "name": "VCC_VCO",
+   "kind": "pwr",
+   "cite": "L780: 17 VCC_VCO VCO Power Supply."
+  },
+  {
+   "num": "18",
+   "name": "GND_VCO",
+   "kind": "gnd",
+   "cite": "L781: 18 GND_VCO Ground for VCO."
+  },
+  {
+   "num": "19",
+   "name": "NOISE_FILT",
+   "kind": "ana",
+   "cite": "L782: 19 NOISE_FILT VCO Noise Decoupling."
+  },
+  {
+   "num": "20",
+   "name": "TUNE",
+   "kind": "ana",
+   "cite": "L783: 20 TUNE Control Input to the VCO."
+  },
+  {
+   "num": "21",
+   "name": "GND_TUNE",
+   "kind": "gnd",
+   "cite": "L785: 21 GND_TUNE"
+  },
+  {
+   "num": "22",
+   "name": "RSET",
+   "kind": "ana",
+   "cite": "L788: 22 RSET"
+  },
+  {
+   "num": "23",
+   "name": "BIAS_FILT",
+   "kind": "ana",
+   "cite": "L790: 23 BIAS_FILT VCO Noise Decoupling."
+  },
+  {
+   "num": "24",
+   "name": "REG",
+   "kind": "ana",
+   "cite": "L791: 24 REG Reference Voltage Compensation."
+  },
+  {
+   "num": "25",
+   "name": "LD",
+   "kind": "out",
+   "cite": "L793: 25 LD"
+  },
+  {
+   "num": "26",
+   "name": "RFOUT_EN",
+   "kind": "in",
+   "cite": "L795: 26 RFOUT_EN RF Output Enable."
+  },
+  {
+   "num": "27",
+   "name": "GND_DIG",
+   "kind": "gnd",
+   "cite": "L796: 27 GND_DIG Ground for Digital Circuitry."
+  },
+  {
+   "num": "28",
+   "name": "VCC_DIG",
+   "kind": "pwr",
+   "cite": "L797: 28 VCC_DIG Power Supply for Digital Circuitry."
+  },
+  {
+   "num": "29",
+   "name": "REF_IN",
+   "kind": "ana",
+   "cite": "L799: 29 REF_IN"
+  },
+  {
+   "num": "30",
+   "name": "MUX",
+   "kind": "io",
+   "cite": "L801: 30 MUX Multiplexed I/Os. See Table 5."
+  },
+  {
+   "num": "31",
+   "name": "GND_SD",
+   "kind": "gnd",
+   "cite": "L803: 31 GND_SD"
+  },
+  {
+   "num": "32",
+   "name": "VCC_SD",
+   "kind": "pwr",
+   "cite": "L806: 32 VCC_SD"
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "cite": "L808: — EP Exposed Pad. Connect to board ground."
+  }
+ ],
+ "supplies": {
+  "VCC_CP": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  },
+  "VCC_PLL": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  },
+  "VCC_RF": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  },
+  "VCC_VCO": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  },
+  "VCC_DIG": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  },
+  "VCC_SD": {
+   "vmin": 3.0,
+   "vmax": 3.6,
+   "absmax": 3.9,
+   "cite": [
+    "L104: Supply Voltage 3 3.3 3.6 V",
+    "L81: VCC_ to GND_. .....................................................-0.3V to +3.9V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "CLK",
+    "DATA",
+    "LE",
+    "CE",
+    "SW",
+    "CP_OUT",
+    "RFOUTA_P",
+    "RFOUTA_N",
+    "RFOUTB_P",
+    "RFOUTB_N",
+    "NOISE_FILT",
+    "TUNE",
+    "RSET",
+    "BIAS_FILT",
+    "REG",
+    "LD",
+    "RFOUT_EN",
+    "REF_IN",
+    "MUX"
+   ],
+   "what": "absolute maximum voltage, all other pins to GND_ (every pin that is not VCC_ or GND_)",
+   "value": "-0.3V to VCC_ + 0.3V",
+   "cite": "L82: All Other Pins to GND_..............................-0.3V to VCC_ + 0.3V"
+  }
+ ],
+ "notes": "One package (32 TQFN-EP, T3255+5). Used the Pin Description table (L736-L808), checked against the Pin Configuration drawing (L707-L730). Pin 32 is VCC_SD in the table (L806) but the drawing labels it VDD_SD (L725); the table name is used. The ground pins (GND_CP, GND_PLL, GND_RF, GND_VCO, GND_TUNE, GND_DIG, GND_SD) are to go to the board ground plane, 'not to the paddle'; the exposed pad itself connects to board ground. RFOUTA_P/N and RFOUTB_P/N are open-collector RF outputs (need a pull-up path to VCC_RF, e.g. 27nH, L250); kind ana as they are RF. SW is the fast-lock switch (no connect in normal mode). REF_IN is a high-impedance input biased at VCC_DIG/2, to be AC-coupled. MUX is a multiplexed I/O; LD is the lock-detect logic output. The absolute maximum table has only two voltage rows: VCC_ to GND_ and 'All Other Pins'. All supplies share one recommended row (3 to 3.6 V). Operating ranges that are not maximum ratings: REF_IN input sensitivity 0.7 to VCC_ Vp-p (L124), VCO tune voltage 0.5 to VCC_ - 0.5 V (L199-L201). The mpn suffix +T (tape and reel) is not in the ordering table, which lists MAX2871ETJ+."
+}

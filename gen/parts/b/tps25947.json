@@ -1,0 +1,247 @@
+{
+ "key": "tps25947",
+ "mpn": "TPS259472ARPWR",
+ "package": {
+  "name": "RPW Package 10-Pin QFN (RPW (QFN, 10), 2mm × 2mm; VQFN-HR (RPW) | 10)",
+  "pins": 10,
+  "exposed_pad": null,
+  "cite": "L4093: TPS259472ARPWR Active Production VQFN-HR (RPW) | 10 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "EN/UVLO",
+   "kind": "ana",
+   "cite": "L203: EN/UVLO 1"
+  },
+  {
+   "num": "2",
+   "name": "OVCSEL",
+   "kind": "ana",
+   "cite": "L212: OVCSEL TPS259472x: Overvoltage Clamp Threshold Select Pin."
+  },
+  {
+   "num": "3",
+   "name": "PG",
+   "kind": "od",
+   "cite": "L216: PG which is asserted High when the internal powerpath is fully turned ON and PGTH input"
+  },
+  {
+   "num": "4",
+   "name": "PGTH",
+   "kind": "ana",
+   "cite": "L232: PGTH"
+  },
+  {
+   "num": "5",
+   "name": "IN",
+   "kind": "pwr",
+   "cite": "L234: IN 5 Power Power input"
+  },
+  {
+   "num": "6",
+   "name": "OUT",
+   "kind": "pwr",
+   "cite": "L236: OUT 6 Power Power output"
+  },
+  {
+   "num": "7",
+   "name": "DVDT",
+   "kind": "ana",
+   "cite": "L238: DVDT 7"
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L241: GND 8 Ground"
+  },
+  {
+   "num": "9",
+   "name": "ILM",
+   "kind": "ana",
+   "cite": "L258: ILM 9"
+  },
+  {
+   "num": "10",
+   "name": "ITIMER",
+   "kind": "ana",
+   "cite": "L264: ITIMER 10"
+  }
+ ],
+ "supplies": {
+  "IN": {
+   "vmin": 2.7,
+   "vmax": 23,
+   "absmax": 28,
+   "cite": [
+    "L344: VIN Input Voltage Range IN 2.7 23 (1) V",
+    "L284: Maximum Input Voltage Range, –40°C ≤ TJ ≤ 125°C 28 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "absolute minimum input voltage, –40°C ≤ TJ ≤ 125°C (max 28 V)",
+   "value": "max(–15, VOUT – 21) V",
+   "cite": "L283: max(–15, VOUT –"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "absolute minimum input voltage, –10°C ≤ TJ ≤ 125°C (max 28 V)",
+   "value": "max(–15, VOUT – 22) V",
+   "cite": "L288: Maximum Input Voltage Range, –10°C ≤ TJ ≤ 125°C 28 V"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "absolute maximum input voltage rising slew rate",
+   "value": "100 V/μs",
+   "cite": "L290: SRIN(R) Maximum input voltage rising slew rate IN 100 V/μs"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "absolute maximum input voltage falling slew rate",
+   "value": "10 V/μs",
+   "cite": "L291: SRIN(F) Maximum input voltage falling slew rate IN 10 V/μs"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "absolute maximum output voltage range, –40°C ≤ TJ ≤ 125°C",
+   "value": "–0.3 to min (28, VIN + 21) V",
+   "cite": "L292: Maximum Output Voltage Range, –40°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 21)"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "absolute maximum output voltage range, –10°C ≤ TJ ≤ 125°C",
+   "value": "–0.3 to min (28, VIN + 22) V",
+   "cite": "L294: Maximum Output Voltage Range, –10°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 22)"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "absolute minimum output voltage pulse (< 1µs)",
+   "value": "–0.8 V",
+   "cite": "L295: VOUT,PLS Minimum Output Voltage Pulse (< 1µs) OUT –0.8"
+  },
+  {
+   "pins": [
+    "EN/UVLO"
+   ],
+   "what": "absolute maximum enable pin voltage range",
+   "value": "–0.3 to 6.5 V",
+   "cite": "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V"
+  },
+  {
+   "pins": [
+    "OVCSEL"
+   ],
+   "what": "absolute maximum OVCSEL pin voltage range (TPS259472x)",
+   "value": "Internally Limited",
+   "cite": "L300: VOVCSEL Maximum OVCSEL Pin Voltage Range (TPS259472x) OVCSEL Internally Limited V"
+  },
+  {
+   "pins": [
+    "DVDT"
+   ],
+   "what": "absolute maximum dVdT pin voltage range",
+   "value": "Internally Limited",
+   "cite": "L301: VdVdT Maximum dVdT Pin Voltage Range dVdt Internally Limited V"
+  },
+  {
+   "pins": [
+    "ITIMER"
+   ],
+   "what": "absolute maximum ITIMER pin voltage range",
+   "value": "Internally Limited",
+   "cite": "L302: VITIMER Maximum ITIMER Pin Voltage Range ITIMER Internally Limited V"
+  },
+  {
+   "pins": [
+    "PGTH"
+   ],
+   "what": "absolute maximum PGTH pin voltage range (TPS259472x/4x)",
+   "value": "–0.3 to 6.5 V",
+   "cite": "L304: VPGTH (2) PGTH –0.3 6.5 V"
+  },
+  {
+   "pins": [
+    "PG"
+   ],
+   "what": "absolute maximum PG pin voltage range (TPS259472x/4x)",
+   "value": "–0.3 to 6.5 V",
+   "cite": "L307: VPG Maximum PG Pin Voltage Range (TPS259472x/4x) PG –0.3 6.5 V"
+  },
+  {
+   "pins": [
+    "ILM"
+   ],
+   "what": "absolute maximum ILM pin voltage range",
+   "value": "Internally Limited",
+   "cite": "L309: VILM Maximum ILM Pin Voltage Range ILM Internally Limited V"
+  },
+  {
+   "pins": [
+    "EN/UVLO",
+    "PGTH"
+   ],
+   "what": "if the pin has a pull-up to VIN, use 350kΩ or higher where IN can be exposed to reverse polarity",
+   "value": "350kΩ or higher",
+   "cite": "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "for TPS259472x the input operating voltage must be limited to the selected Output Voltage Clamp threshold",
+   "value": "selected Output Voltage Clamp threshold",
+   "cite": "L358: (1) For TPS259472x variants, the input operating voltage must be limited to the selected Output Voltage Clamp threshold"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "recommended maximum output voltage",
+   "value": "min (23, VIN + 20) V",
+   "cite": "L345: VOUT Output Voltage Range OUT min (23, VIN + 20) V"
+  },
+  {
+   "pins": [
+    "EN/UVLO"
+   ],
+   "what": "recommended maximum enable pin voltage",
+   "value": "5 V",
+   "cite": "L346: VEN/UVLO Enable Pin Voltage Range EN/UVLO 5 (2) V"
+  },
+  {
+   "pins": [
+    "PGTH"
+   ],
+   "what": "recommended maximum PGTH pin voltage (TPS259472x/4x)",
+   "value": "5 V",
+   "cite": "L350: VPGTH PGTH Pin Voltage Range (TPS259472x/4x) PGTH 5 (4) V"
+  },
+  {
+   "pins": [
+    "PG"
+   ],
+   "what": "recommended maximum PG pin voltage (TPS259472x/4x)",
+   "value": "5 V",
+   "cite": "L352: VPG PG Pin Voltage Range (TPS259472x/4x) PG 5 (4) V"
+  }
+ ],
+ "notes": "One package (RPW, 10-pin VQFN-HR), but three device variants share pins 2, 3 and 4: for the TPS259472x (this part, Device Comparison Table L148-L151) pin 2 is OVCSEL (not OVLO), pin 3 is PG (not AUXOFF), pin 4 is PGTH (not FLT). The drawing (L171-L190) labels them OVLO/OVCSEL, PG/AUXOFF, PGTH/FLT. No thermal pad: IN (5) and OUT (6) are the large centre pads. Kinds follow the TYPE column: 'Analog Input/Output' -> ana (EN/UVLO is an active-high enable with an analog threshold), PG is an open-drain 'Digital Output' -> od, IN and OUT are 'Power' -> pwr (OUT is the power output, not a supply to the part, so only IN is in supplies). IN recommended maximum 23 V carries footnote (1): on the TPS259472x the input operating voltage must be limited to the selected clamp threshold (VOVC 3.88 V, 5.74 V or 13.85 V typical, L438-L440). The IN absolute minimum is max(–15, VOUT – 21) V, written across L283-L285. The ratings table writes the pin 'dVdt'; the pin table writes DVDT. Rows for OVLO, AUXOFF and FLT (TPS259470x/4x only) were left out."
+}

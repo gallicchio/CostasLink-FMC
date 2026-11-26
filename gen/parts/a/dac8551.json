@@ -1,0 +1,728 @@
+{
+ "key": "dac8551",
+ "value": "DAC8551",
+ "mpn": "DAC8551IDGKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C477934",
+ "datasheet": {
+  "file": "datasheets/ti/dac8551.pdf",
+  "text": "datasheets/txt/dac8551.txt",
+  "doc": "SLAS429E",
+  "date": "2017-06",
+  "url": "https://www.ti.com/lit/ds/symlink/dac8551.pdf"
+ },
+ "package": {
+  "name": "DGK, VSSOP-8, 3 x 3 mm body, 0.65 mm pitch, 4.75 to 5.05 mm over the leads, 1.1 mm max height, no exposed pad",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+  "cite": [
+   "L1701: DAC8551IDGKR Active Production VSSOP (DGK) | 8",
+   "L148: DGK Package",
+   "L149: 8-Pin VSSOP",
+   "L39: DAC8551 VSSOP (8) 3.00 mm × 3.00 mm",
+   "L1764: DGK0008A",
+   "L1779: 6X 0.65",
+   "L1765: VSSOP - 1.1 mm max height",
+   "L1838: 5. Reference JEDEC registration MO-187."
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L178: VDD 1 PWR Power supply input, 2.7 V to 5.5 V",
+    "L153: VDD 1 8 GND"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "VREF",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L181: VREF 2 I Reference voltage input",
+    "L155: VREF 2 7 DIN"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "VFB",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L179: VFB 3 I Feedback connection for the output amplifier. For voltage output operation, tie to VOUT externally.",
+    "L157: VFB 3 6 SCLK"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "VOUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L180: VOUT 4 O Analog output voltage from DAC. The output amplifier has rail-to-rail operation.",
+    "L159: VOUT 4 5 SYNC"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "SYNC",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": [
+    "L175: SYNC 5 I",
+    "L159: VOUT 4 5 SYNC"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "SCLK",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": [
+    "L172: SCLK 6 I Serial clock input. Data can be transferred at rates up to 30-MHz Schmitt-Trigger logic input.",
+    "L157: VFB 3 6 SCLK"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "DIN",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": [
+    "L169: DIN 7 I",
+    "L155: VREF 2 7 DIN"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L171: GND 8 GND Ground reference point for all circuitry on the part",
+    "L153: VDD 1 8 GND"
+   ]
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L218: Supply voltage (VDD to GND) 2.7 5.5 V",
+    "L195: Input voltage GND –0.3 6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SYNC",
+    "SCLK",
+    "DIN"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "frac": 0.9
+   },
+   "vil": {
+    "frac": 0.1
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated: no I-off, partial-power-down or supply-off statement anywhere; the absolute maximum on the digital inputs is VDD + 0.3 V (L196) and their recommended range is 0 to VDD (L219)",
+   "clamp_ma": null,
+   "cite": [
+    "L336: 2.7 V ≤ VDD < 3 V 0.9 X VDD",
+    "L335: VIH Input HIGH voltage V",
+    "L334: 3 V ≤ VDD ≤ 5.5 V 0.7 X VDD",
+    "L333: 2.7 V ≤ VDD < 3 V 0.1 X VDD",
+    "L332: VIL Input LOW voltage V",
+    "L331: 3 V ≤ VDD ≤ 5.5 V 0.3 X VDD",
+    "L196: Digital input voltage GND –0.3 VDD + 0.3 V",
+    "L219: Digital input voltage (DIN, SCLK, and SYNC) 0 VDD V"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 0.16,
+   "max_ma": 0.25,
+   "cond": "Normal mode, input code = 32768, no load, does not include reference current, VIH = VDD and VIL = GND, VDD = 3.6 V to 5.5 V. At VDD = 2.7 V to 3.6 V: 0.14 typ, 0.24 max. All power-down modes: 0.0002 typ, 0.002 max (3.6 V to 5.5 V); 0.00005 typ, 0.002 max (2.7 V to 3.6 V). The VREF pin draws its own current: 0.04 typ, 0.075 max at VREF = VDD = 5 V",
+   "cite": [
+    "L341: VIH = VDD and 160 250",
+    "L340: VDD = 3.6 V to 5.5 V,",
+    "L342: Normal mode, input code = 32768, VIL = GND",
+    "L343: no load, does not include μA",
+    "L345: IDD Supply current VIH = VDD and 140 240",
+    "L344: reference current VDD = 2.7 V to 3.6 V,",
+    "L348: All power-down modes, VDD = 3.6 V to 5.5 V 0.2 2",
+    "L350: VIH = VDD and VIL = GND VDD = 2.7 V to 3.6 V 0.05 2",
+    "L349: μA",
+    "L307: VREF = VDD = 5 V 40 75 μA"
+   ]
+  }
+ },
+ "defaults": "Power-on reset: the DAC register is filled with zeros and the output is 0 V until a valid write sequence. The power-up operating mode (normal, PD1 = PD0 = 0) is not stated in so many words | L1183: The DAC8551 contains a power-on-reset circuit that controls the output voltage during power up. On power up, | L1184: the DAC registers are filled with zeros and the output voltages are 0 V; they remain that way until a valid write | L1185: sequence is made to the DAC. The power-on reset is useful in applications where it is important to know the | L24: powers up at 0 V and remains there until a valid write",
+ "sequencing": null,
+ "traps": [
+  "L196: Digital input voltage GND –0.3 VDD + 0.3 V Output voltage GND –0.3 VDD + 0.3 V => the digital inputs and the output may not go more than 0.3 V above VDD (the limit is not a fixed 6 V): no logic level above the part's own supply, and with VDD at 0 V the limit is 0.3 V. The sheet has no I-off or supply-off statement",
+  "L333: 2.7 V ≤ VDD < 3 V 0.1 X VDD 3 V ≤ VDD ≤ 5.5 V 0.7 X VDD VIH Input HIGH voltage V => since revision D the thresholds are fractions of VDD: VIH 0.7 x VDD and VIL 0.3 x VDD for VDD of 3 V and above (2.31 V and 0.99 V at 3.3 V, 3.5 V and 1.5 V at 5 V, by arithmetic), tightening to 0.9 x VDD and 0.1 x VDD below 3 V. A part powered from 5 V is not driven to a guaranteed high by 3.3 V logic",
+  "L220: VREF Reference input voltage 0 VDD V VFB Output amplifier feedback input VOUT V => the reference input is recommended only from 0 to VDD, so the reference must not be above the supply (nothing is said about a reference that is present while VDD is off), and VFB is to sit at VOUT",
+  "L179: VFB 3 I Feedback connection for the output amplifier. For voltage output operation, tie to VOUT externally. => VFB is the output amplifier's inverting input: it must be connected to VOUT (directly, or at the load) for a voltage output; it is not an optional sense pin",
+  "L195: Input voltage GND –0.3 6 V Digital input voltage GND –0.3 VDD + 0.3 V => the absolute-maximum table's one fixed limit, -0.3 V to 6 V, is labelled only 'Input voltage' to GND with no pin named; it is taken here as the supply (VDD) limit. There is no row for VREF",
+  "L307: VREF = VDD = 5 V 40 75 μA Reference current VREF = VDD = 3.6 V 30 45 μA => the VREF pin draws up to 75 uA at 5 V (45 uA at 3.6 V; 125 kOhm typical input impedance): the reference source must supply it, and the supply-current figures exclude it",
+  "L397: (3) Maximum SCLK frequency is 30 MHz at VDD = 3.6 V to 5.5 V and 20 MHz at VDD = 2.7 V to 3.6 V. => at a 3.3 V supply SCLK is limited to 20 MHz (30 MHz only for VDD of 3.6 V to 5.5 V)",
+  "L253: Measured by line passing through DAC8551 ±12 LSB codes 485 and 64741 at VREF = 5 => relative accuracy of the plain DAC8551 grade (the IDGKR ordered here) is 12 LSB maximum, not the 8 LSB of the features list; the DAC8551A grade is 16 LSB",
+  "L313: (1) Linearity calculated using a reduced codes range of 485 and 64741 at VREF = 5V, codes 970 and 63947 at VREF = 2.5V; output unloaded, 100mV headroom between reference and supply => linearity is specified over codes 485 to 64741 only and with 100 mV between reference and supply: with VREF tied to VDD the top of the range is outside the linearity specification",
+  "L1184: the DAC registers are filled with zeros and the output voltages are 0 V; they remain that way until a valid write => the output powers up at 0 V (zero code) and stays there until the first valid 24-bit write; the sheet gives no supply-ramp condition for the power-on reset",
+  "L1143: 0 V to VDD. It is capable of driving a load of 2 kΩ in parallel with 1000 pF to GND. The source and sink => the amplifier is rated to drive 2 kOhm in parallel with 1000 pF; capacitive-load stability is 470 pF typical with no resistive load",
+  "L1602: Due to the single ground pin of the DAC8551, all return currents, including digital and analog return currents for => one GND pin carries the digital and the analog return currents",
+  "L1216: GND through a 1-kΩ resistor, a 100-kΩ resistor, or it is left open-circuited (High-Z). The output stage is illustrated => in the three power-down modes (selected by PD1 and PD0, bits 17 and 16 of every 24-bit write) the output is not driven: 1 kOhm or 100 kOhm to GND, or open. Both bits are 0 for normal operation"
+ ],
+ "figures": {
+  "output noise density": {
+   "value": null,
+   "unit": "nV/rtHz",
+   "cond": "not in the electrical table and no frequencies are tabulated: the only data is the graph Figure 26 (VDD = 5 V, VREF = 4.99 V, code 7FFFh, no load; 100 Hz to 100 kHz; vertical axis 100 to 350). No specification number can be transcribed; by eye on PDF page 12 the curve falls from about 300 at 100 Hz to about 120 at 100 kHz",
+   "cite": [
+    "L786: Figure 26. Output Noise Density",
+    "L773: Voltage Noise (nV/ÖHz)",
+    "L765: VDD = 5V",
+    "L766: VREF = 4.99V",
+    "L767: Code = 7FFFh",
+    "L768: No Load"
+   ]
+  },
+  "output noise, 0.1 Hz to 10 Hz": {
+   "value": null,
+   "unit": "uVpp",
+   "cond": "no 0.1 Hz to 10 Hz figure, table or plot",
+   "cite": "not in the data sheet (searched for 'noise', '0.1 Hz', 'VPP', 'peak-to-peak': the noise data are Figure 26, the SNR row and Figure 24 only)"
+  },
+  "signal-to-noise ratio": {
+   "value": 95,
+   "unit": "dB typ",
+   "cond": "BW = 20 kHz, VDD = 5 V, fOUT = 1 kHz, 1st 19 harmonics removed for SNR calculation",
+   "cite": [
+    "L295: SNR Signal-to-noise ratio 95 dB",
+    "L294: BW = 20 kHz, VDD = 5 V, fOUT = 1 kHz,",
+    "L296: 1st 19 harmonics removed for SNR calculation"
+   ]
+  },
+  "output voltage at power-up": {
+   "value": 0,
+   "unit": "V (DAC register filled with zeros, code 0000h)",
+   "cond": "held until a valid write sequence",
+   "cite": [
+    "L1183: The DAC8551 contains a power-on-reset circuit that controls the output voltage during power up. On power up,",
+    "L1184: the DAC registers are filled with zeros and the output voltages are 0 V; they remain that way until a valid write",
+    "L1185: sequence is made to the DAC. The power-on reset is useful in applications where it is important to know the",
+    "L16: • Power-On Reset to Zero",
+    "L24: powers up at 0 V and remains there until a valid write"
+   ]
+  },
+  "supply ramp requirement for the power-on reset": {
+   "value": null,
+   "unit": "",
+   "cond": "no ramp rate, threshold or minimum off-time is given for the power-on reset",
+   "cite": "not in the data sheet (searched for 'ramp', 'slew', 'rise time', 'threshold', 'power-on', 'power up': section 7.3.2 is the whole of it)"
+  },
+  "power-down mode PD1 PD0 = 0 1: output impedance to GND": {
+   "value": 1,
+   "unit": "kOhm typ",
+   "cond": "output switched from the amplifier to a resistor to GND",
+   "cite": [
+    "L1207: 0 1 Output typically 1 kΩ to GND",
+    "L1204: PD1 (DB17) PD0 (DB16) OPERATING MODE",
+    "L1216: GND through a 1-kΩ resistor, a 100-kΩ resistor, or it is left open-circuited (High-Z). The output stage is illustrated"
+   ]
+  },
+  "power-down mode PD1 PD0 = 1 0: output impedance to GND": {
+   "value": 100,
+   "unit": "kOhm typ",
+   "cond": "output switched from the amplifier to a resistor to GND",
+   "cite": [
+    "L1208: 1 0 Output typically 100 kΩ to GND",
+    "L1204: PD1 (DB17) PD0 (DB16) OPERATING MODE",
+    "L1216: GND through a 1-kΩ resistor, a 100-kΩ resistor, or it is left open-circuited (High-Z). The output stage is illustrated"
+   ]
+  },
+  "power-down mode PD1 PD0 = 1 1: output": {
+   "value": null,
+   "unit": "",
+   "cond": "High-Z (left open-circuited)",
+   "cite": [
+    "L1209: 1 1 High-Z",
+    "L1204: PD1 (DB17) PD0 (DB16) OPERATING MODE",
+    "L1216: GND through a 1-kΩ resistor, a 100-kΩ resistor, or it is left open-circuited (High-Z). The output stage is illustrated"
+   ]
+  },
+  "power-up time out of power-down, VDD = 5 V": {
+   "value": 2.5,
+   "unit": "us typ",
+   "cond": "coming out of power-down mode",
+   "cite": [
+    "L290: Coming out of power-down mode, VDD = 5 V 2.5",
+    "L291: Power-up time μs"
+   ]
+  },
+  "power-up time out of power-down, VDD = 3 V": {
+   "value": 5,
+   "unit": "us typ",
+   "cond": "coming out of power-down mode",
+   "cite": [
+    "L292: Coming out of power-down mode, VDD = 3 V 5",
+    "L291: Power-up time μs"
+   ]
+  },
+  "VIH minimum, 3 V <= VDD <= 5.5 V (covers 3.3 V and 5 V supplies)": {
+   "value": 0.7,
+   "unit": "x VDD min",
+   "cond": "2.31 V at VDD = 3.3 V and 3.5 V at VDD = 5 V, by arithmetic",
+   "cite": [
+    "L334: 3 V ≤ VDD ≤ 5.5 V 0.7 X VDD",
+    "L335: VIH Input HIGH voltage V"
+   ]
+  },
+  "VIH minimum, 2.7 V <= VDD < 3 V": {
+   "value": 0.9,
+   "unit": "x VDD min",
+   "cond": "",
+   "cite": [
+    "L336: 2.7 V ≤ VDD < 3 V 0.9 X VDD",
+    "L335: VIH Input HIGH voltage V"
+   ]
+  },
+  "VIL maximum, 3 V <= VDD <= 5.5 V (covers 3.3 V and 5 V supplies)": {
+   "value": 0.3,
+   "unit": "x VDD max",
+   "cond": "0.99 V at VDD = 3.3 V and 1.5 V at VDD = 5 V, by arithmetic",
+   "cite": [
+    "L331: 3 V ≤ VDD ≤ 5.5 V 0.3 X VDD",
+    "L332: VIL Input LOW voltage V"
+   ]
+  },
+  "VIL maximum, 2.7 V <= VDD < 3 V": {
+   "value": 0.1,
+   "unit": "x VDD max",
+   "cond": "",
+   "cite": [
+    "L333: 2.7 V ≤ VDD < 3 V 0.1 X VDD",
+    "L332: VIL Input LOW voltage V"
+   ]
+  },
+  "digital input absolute maximum, above VDD by": {
+   "value": 0.3,
+   "unit": "V above VDD (not a fixed voltage; minimum -0.3 V to GND)",
+   "cond": "DIN, SCLK, SYNC",
+   "cite": "L196: Digital input voltage GND –0.3 VDD + 0.3 V"
+  },
+  "digital input recommended range": {
+   "value": null,
+   "unit": "",
+   "cond": "0 to VDD",
+   "cite": "L219: Digital input voltage (DIN, SCLK, and SYNC) 0 VDD V"
+  },
+  "digital input current": {
+   "value": 1,
+   "unit": "uA, either sign (printed in the TYP column)",
+   "cond": "",
+   "cite": "L330: Input current ±1 μA"
+  },
+  "digital input pin capacitance, maximum": {
+   "value": 3,
+   "unit": "pF max",
+   "cond": "",
+   "cite": "L337: Pin capacitance 3 pF"
+  },
+  "reference input range": {
+   "value": null,
+   "unit": "",
+   "cond": "0 to VDD (the maximum is the supply, not a fixed voltage); linearity is specified with 100 mV headroom between reference and supply",
+   "cite": [
+    "L310: Reference input range 0 VDD V",
+    "L220: VREF Reference input voltage 0 VDD V",
+    "L313: (1) Linearity calculated using a reduced codes range of 485 and 64741 at VREF = 5V, codes 970 and 63947 at VREF = 2.5V; output",
+    "L314: unloaded, 100mV headroom between reference and supply"
+   ]
+  },
+  "reference input impedance": {
+   "value": 125,
+   "unit": "kOhm typ",
+   "cond": "",
+   "cite": "L311: Reference input impedance 125 kΩ"
+  },
+  "reference current, VREF = VDD = 5 V": {
+   "value": [
+    40,
+    75
+   ],
+   "unit": "uA, typ and max",
+   "cond": "",
+   "cite": [
+    "L307: VREF = VDD = 5 V 40 75 μA",
+    "L308: Reference current"
+   ]
+  },
+  "reference current, VREF = VDD = 3.6 V": {
+   "value": [
+    30,
+    45
+   ],
+   "unit": "uA, typ and max",
+   "cond": "",
+   "cite": [
+    "L309: VREF = VDD = 3.6 V 30 45 μA",
+    "L308: Reference current"
+   ]
+  },
+  "absolute maximum on VREF": {
+   "value": null,
+   "unit": "V",
+   "cond": "no row of the Absolute Maximum Ratings names VREF. The rows are, each to GND: 'Input voltage' -0.3 to 6 V, 'Digital input voltage' -0.3 to VDD + 0.3 V, 'Output voltage' -0.3 to VDD + 0.3 V. The recommended maximum on VREF is VDD",
+   "cite": [
+    "L195: Input voltage GND –0.3 6 V",
+    "L196: Digital input voltage GND –0.3 VDD + 0.3 V",
+    "L197: Output voltage GND –0.3 VDD + 0.3 V",
+    "L220: VREF Reference input voltage 0 VDD V"
+   ]
+  },
+  "VFB connection": {
+   "value": null,
+   "unit": "",
+   "cond": "tie VFB to VOUT externally for voltage output (it is the amplifier's inverting input; recommended value VFB = VOUT); it may be tied at the load",
+   "cite": [
+    "L179: VFB 3 I Feedback connection for the output amplifier. For voltage output operation, tie to VOUT externally.",
+    "L221: VFB Output amplifier feedback input VOUT V",
+    "L1146: The inverting input of the output amplifier is brought out to the VFB pin. This configuration allows for better",
+    "L1147: accuracy in critical applications by tying the VFB point and the amplifier output together directly at the load. Other"
+   ]
+  },
+  "output voltage range": {
+   "value": null,
+   "unit": "",
+   "cond": "0 to VREF (code range); the amplifier itself swings 0 V to VDD",
+   "cite": [
+    "L274: Output voltage range 0 VREF V",
+    "L1142: The output buffer amplifier is capable of generating rail-to-rail voltages on its output, giving an output range of",
+    "L1143: 0 V to VDD. It is capable of driving a load of 2 kΩ in parallel with 1000 pF to GND. The source and sink"
+   ]
+  },
+  "output absolute maximum, above VDD by": {
+   "value": 0.3,
+   "unit": "V above VDD (minimum -0.3 V to GND)",
+   "cond": "",
+   "cite": "L197: Output voltage GND –0.3 VDD + 0.3 V"
+  },
+  "load the output amplifier can drive": {
+   "value": [
+    2,
+    1000
+   ],
+   "unit": "kOhm in parallel with pF, to GND",
+   "cond": "source and sink capability is otherwise only in graphs (Figures 7 and 32), not read",
+   "cite": "L1143: 0 V to VDD. It is capable of driving a load of 2 kΩ in parallel with 1000 pF to GND. The source and sink"
+  },
+  "short-circuit current, VDD = 5 V": {
+   "value": 50,
+   "unit": "mA typ",
+   "cond": "",
+   "cite": [
+    "L287: VDD = 5 V 50",
+    "L288: Short-circuit current mA"
+   ]
+  },
+  "short-circuit current, VDD = 3 V": {
+   "value": 20,
+   "unit": "mA typ",
+   "cond": "",
+   "cite": [
+    "L289: VDD = 3 V 20",
+    "L288: Short-circuit current mA"
+   ]
+  },
+  "capacitive load stability, RL = infinity": {
+   "value": 470,
+   "unit": "pF typ",
+   "cond": "",
+   "cite": [
+    "L280: RL = ∞ 470 pF",
+    "L281: Capacitive load stability"
+   ]
+  },
+  "capacitive load stability, RL = 2 kOhm": {
+   "value": 1000,
+   "unit": "pF typ",
+   "cond": "",
+   "cite": [
+    "L282: RL = 2 kΩ 1000 pF",
+    "L281: Capacitive load stability"
+   ]
+  },
+  "DC output impedance": {
+   "value": 1,
+   "unit": "Ohm typ",
+   "cond": "at mid-code input",
+   "cite": "L286: DC output impedance At mid-code input 1 Ω"
+  },
+  "output voltage settling time": {
+   "value": [
+    8,
+    10
+   ],
+   "unit": "us, typ and max",
+   "cond": "to +/-0.003% FSR, 0200h to FD00h, RL = 2 kOhm, 0 pF < CL < 200 pF",
+   "cite": [
+    "L276: 8 10 μs",
+    "L275: To ±0.003% FSR, 0200h to FD00h, RL = 2 kΩ,",
+    "L277: Output voltage settling time 0 pF < CL < 200 pF"
+   ]
+  },
+  "output voltage settling time, second row": {
+   "value": 12,
+   "unit": "us typ",
+   "cond": "RL = 2 kOhm, CL = 50 pF (as printed: a smaller load than the first row with a longer time)",
+   "cite": [
+    "L278: RL = 2 kΩ, CL = 50 pF 12 μs",
+    "L277: Output voltage settling time 0 pF < CL < 200 pF"
+   ]
+  },
+  "slew rate": {
+   "value": 1.8,
+   "unit": "V/us typ",
+   "cond": "",
+   "cite": "L279: Slew rate 1.8 V/μs"
+  },
+  "code change glitch impulse (glitch energy)": {
+   "value": 0.1,
+   "unit": "nV-s typ",
+   "cond": "1 LSB change around major carry",
+   "cite": [
+    "L283: Code change glitch impulse 1 LSB change around major carry 0.1",
+    "L284: nV-s",
+    "L14: • Glitch Energy: 0.1 nV-s"
+   ]
+  },
+  "digital feedthrough": {
+   "value": 0.1,
+   "unit": "nV-s typ",
+   "cond": "50 kOhm series resistance on digital lines",
+   "cite": [
+    "L285: Digital feedthrough 50 kΩ series resistance on digital lines 0.1",
+    "L284: nV-s"
+   ]
+  },
+  "supply voltage range": {
+   "value": [
+    2.7,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": [
+    "L339: VDD Supply voltage 2.7 5.5 V",
+    "L218: Supply voltage (VDD to GND) 2.7 5.5 V"
+   ]
+  },
+  "supply current, normal mode, VDD = 3.6 V to 5.5 V": {
+   "value": [
+    160,
+    250
+   ],
+   "unit": "uA, typ and max",
+   "cond": "input code = 32768, no load, does not include reference current, VIH = VDD and VIL = GND",
+   "cite": [
+    "L341: VIH = VDD and 160 250",
+    "L340: VDD = 3.6 V to 5.5 V,",
+    "L342: Normal mode, input code = 32768, VIL = GND",
+    "L343: no load, does not include μA"
+   ]
+  },
+  "supply current, normal mode, VDD = 2.7 V to 3.6 V": {
+   "value": [
+    140,
+    240
+   ],
+   "unit": "uA, typ and max",
+   "cond": "input code = 32768, no load, does not include reference current, VIH = VDD and VIL = GND",
+   "cite": [
+    "L345: IDD Supply current VIH = VDD and 140 240",
+    "L344: reference current VDD = 2.7 V to 3.6 V,",
+    "L346: VIL = GND",
+    "L343: no load, does not include μA"
+   ]
+  },
+  "supply current, all power-down modes, VDD = 3.6 V to 5.5 V": {
+   "value": [
+    0.2,
+    2
+   ],
+   "unit": "uA, typ and max",
+   "cond": "all three power-down modes (the table does not split them); VIH = VDD and VIL = GND",
+   "cite": [
+    "L348: All power-down modes, VDD = 3.6 V to 5.5 V 0.2 2",
+    "L349: μA"
+   ]
+  },
+  "supply current, all power-down modes, VDD = 2.7 V to 3.6 V": {
+   "value": [
+    0.05,
+    2
+   ],
+   "unit": "uA, typ and max",
+   "cond": "all three power-down modes (the table does not split them); VIH = VDD and VIL = GND",
+   "cite": [
+    "L350: VIH = VDD and VIL = GND VDD = 2.7 V to 3.6 V 0.05 2",
+    "L349: μA"
+   ]
+  },
+  "supply bypass recommended": {
+   "value": [
+    1,
+    10,
+    0.1
+   ],
+   "unit": "uF: 1 to 10 uF, and 0.1 uF",
+   "cond": "",
+   "cite": "L1589: power connections and analog output. TI recommends including a 1-µF to 10-µF capacitor and 0.1-µF bypass"
+  },
+  "SCLK frequency, maximum, VDD = 3.6 V to 5.5 V": {
+   "value": 30,
+   "unit": "MHz max",
+   "cond": "SCLK cycle time 33 ns min",
+   "cite": [
+    "L397: (3) Maximum SCLK frequency is 30 MHz at VDD = 3.6 V to 5.5 V and 20 MHz at VDD = 2.7 V to 3.6 V.",
+    "L371: VDD = 3.6 V to 5.5 V 33",
+    "L370: t1 (3) SCLK cycle time ns"
+   ]
+  },
+  "SCLK frequency, maximum, VDD = 2.7 V to 3.6 V (covers a 3.3 V supply)": {
+   "value": 20,
+   "unit": "MHz max",
+   "cond": "SCLK cycle time 50 ns min",
+   "cite": [
+    "L397: (3) Maximum SCLK frequency is 30 MHz at VDD = 3.6 V to 5.5 V and 20 MHz at VDD = 2.7 V to 3.6 V.",
+    "L369: VDD = 2.7 V to 3.6 V 50",
+    "L370: t1 (3) SCLK cycle time ns"
+   ]
+  },
+  "minimum SYNC high time": {
+   "value": [
+    50,
+    33
+   ],
+   "unit": "ns min, at VDD = 2.7 V to 3.6 V and at 3.6 V to 5.5 V",
+   "cond": "",
+   "cite": [
+    "L390: VDD = 2.7 V to 3.6 V 50",
+    "L392: VDD = 3.6 V to 5.5 V 33",
+    "L391: t8 Minimum SYNC HIGH time ns"
+   ]
+  },
+  "relative accuracy (INL), DAC8551 grade, maximum": {
+   "value": 12,
+   "unit": "LSB max, either sign",
+   "cond": "measured by line passing through codes 485 and 64741 at VREF = 5 V, codes 970 and 63947 at VREF = 2.5 V; no typical in the table",
+   "cite": [
+    "L253: Measured by line passing through DAC8551 ±12 LSB",
+    "L254: codes 485 and 64741 at VREF = 5",
+    "L255: Relative accuracy",
+    "L256: V, codes 970 and 63947 at DAC8551A ±16 LSB",
+    "L257: VREF = 2.5 V"
+   ]
+  },
+  "differential nonlinearity (DNL), maximum, 2.5 V <= VREF <= 5.5 V, 0 C to 105 C": {
+   "value": 1,
+   "unit": "LSB max, either sign",
+   "cond": "",
+   "cite": "L258: 2.5 V ≤ VREF ≤ 5.5 V, 0°C ≤ TA ≤ 105°C ±1 LSB"
+  },
+  "differential nonlinearity (DNL), maximum, 4.2 V < VREF <= 5.5 V, -40 C to 105 C": {
+   "value": 1,
+   "unit": "LSB max, either sign",
+   "cond": "",
+   "cite": "L259: Differential nonlinearity 4.2 V < VREF ≤ 5.5 V, -40°C ≤ TA ≤ 105°C ±1 LSB"
+  },
+  "differential nonlinearity (DNL), maximum, 2.5 V <= VREF <= 4.2 V, -40 C to 0 C": {
+   "value": 2,
+   "unit": "LSB max, either sign",
+   "cond": "",
+   "cite": "L260: 2.5 V ≤ VREF ≤ 4.2 V, -40°C ≤ TA ≤ 0°C ±2 LSB"
+  },
+  "zero-code error (the offset figure of this sheet)": {
+   "value": [
+    2,
+    12
+   ],
+   "unit": "mV, typ and max, either sign",
+   "cond": "measured by line passing through codes 485 and 64741",
+   "cite": [
+    "L261: Zero-code error ±2 ±12 mV",
+    "L262: Measured by line passing through codes 485 and 64741"
+   ]
+  },
+  "full-scale error": {
+   "value": [
+    0.05,
+    0.5
+   ],
+   "unit": "% of FSR, typ and max, either sign",
+   "cond": "measured by line passing through codes 485 and 64741",
+   "cite": [
+    "L263: Full-scale error ±0.05% ±0.5% FSR",
+    "L262: Measured by line passing through codes 485 and 64741"
+   ]
+  },
+  "gain error, DAC8551 grade": {
+   "value": [
+    0.02,
+    0.15
+   ],
+   "unit": "% of FSR, typ and max, either sign",
+   "cond": "measured by line passing through codes 485 and 64741",
+   "cite": [
+    "L265: Measured by line passing through DAC8551 ±0.02% ±0.15% FSR",
+    "L266: Gain error",
+    "L267: codes 485 and 64741 DAC8551A ±0.02% ±0.2% FSR"
+   ]
+  },
+  "zero-code error drift": {
+   "value": 5,
+   "unit": "uV/C typ, either sign",
+   "cond": "",
+   "cite": "L268: Zero-code error drift ±5 μV/°C"
+  },
+  "gain temperature coefficient": {
+   "value": 1,
+   "unit": "ppm of FSR/C typ, either sign",
+   "cond": "",
+   "cite": [
+    "L270: Gain temperature coefficient ±1",
+    "L269: ppm of",
+    "L271: FSR/°C"
+   ]
+  },
+  "power-supply rejection ratio": {
+   "value": 0.75,
+   "unit": "mV/V typ",
+   "cond": "RL = 2 kOhm, CL = 200 pF",
+   "cite": "L272: PSRR Power-supply rejection ratio RL = 2 kΩ, CL = 200 pF 0.75 mV/V"
+  },
+  "thermal resistance junction to ambient": {
+   "value": 206,
+   "unit": "C/W",
+   "cond": "DGK (VSSOP) 8 pins",
+   "cite": "L229: RθJA Junction-to-ambient thermal resistance 206 °C/W"
+  }
+ },
+ "notes": "One package (DGK, 8-pin VSSOP) and one pin table. The sheet has two accuracy grades, DAC8551 and DAC8551A; the orderable DAC8551IDGKR (no 'A' after the I) is taken as the DAC8551 grade, whose rows are used (relative accuracy 12 LSB, gain error 0.15 % of FSR maximum). The sheet does not spell out that mapping and both grades carry the marking D81. Logic thresholds are a table by supply range: the logic entry holds the worst case of the whole table (VIH 0.9 x VDD, VIL 0.1 x VDD, which apply only for VDD below 3 V); for a 3.3 V or a 5 V supply the row that applies is 0.7 x VDD and 0.3 x VDD. All four rows are under figures. Absolute maximum: the table's first row reads 'Input voltage ... GND ... -0.3 ... 6 V' with no pin named (PDF page 4 has the same words); it is used as the VDD absolute maximum because it is the only limit not written relative to VDD. No row names VREF, so its absolute maximum is null. Output noise is not specified by any number: there is only the graph Figure 26 (noise density) and nothing for 0.1 Hz to 10 Hz, so both figures are null; the by-eye reading in the condition text is not a transcribed value. The second settling-time row (12 us at CL = 50 pF) is transcribed as printed. The features list says relative accuracy 8 LSB and settling 10 us; the table says 12 LSB maximum and 8 us typical, 10 us maximum. sequencing is null: one supply, and the sheet says nothing about ramp or order (searched for 'sequenc', 'ramp', 'power up', 'power-on', 'before'); what it does give is VREF and the digital inputs limited to VDD. The power-down supply current is one row for all three modes. Figures 56 and 57 label the device DAC8554, a misprint in the sheet that does not affect this file. The KiCad footprint named is the stock VSSOP-8 3 x 3 mm 0.65 mm pitch (its tags name Texas DGK0008A, the drawing in this sheet); it was chosen by name and size, not checked pad by pad."
+}

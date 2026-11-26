@@ -1,0 +1,253 @@
+{
+  "key": "tps7a47",
+  "mpn": "TPS7A4700RGWR",
+  "package": {
+    "name": "VQFN (RGW)",
+    "pins": 20,
+    "exposed_pad": "GND",
+    "cite": "L1404: TPS7A4700RGWR Active Production VQFN (RGW) | 20 3000 | LARGE T&R Yes"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "OUT",
+      "kind": "pwr",
+      "cite": "L183: OUT 1, 20 O"
+    },
+    {
+      "num": "2",
+      "name": "NC",
+      "kind": "nc",
+      "cite": "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN."
+    },
+    {
+      "num": "3",
+      "name": "SENSE",
+      "kind": "in",
+      "cite": "L194: SENSE 3 I This is the SENSE pin of the device and must be connected to OUT. Connect this pin to the"
+    },
+    {
+      "num": "4",
+      "name": "6P4V2",
+      "kind": "in",
+      "cite": "L151: 6P4V2 4 I"
+    },
+    {
+      "num": "5",
+      "name": "6P4V1",
+      "kind": "in",
+      "cite": "L148: 6P4V1 5 I"
+    },
+    {
+      "num": "6",
+      "name": "3P2V",
+      "kind": "in",
+      "cite": "L145: 3P2V 6 I"
+    },
+    {
+      "num": "7",
+      "name": "GND",
+      "kind": "gnd",
+      "cite": "L156: GND 7 — Ground"
+    },
+    {
+      "num": "8",
+      "name": "1P6V",
+      "kind": "in",
+      "cite": "L142: 1P6V 8 I"
+    },
+    {
+      "num": "9",
+      "name": "0P8V",
+      "kind": "in",
+      "cite": "L139: 0P8V 9 I"
+    },
+    {
+      "num": "10",
+      "name": "0P4V",
+      "kind": "in",
+      "cite": "L136: 0P4V 10 I"
+    },
+    {
+      "num": "11",
+      "name": "0P2V",
+      "kind": "in",
+      "cite": "L133: 0P2V 11 I"
+    },
+    {
+      "num": "12",
+      "name": "0P1V",
+      "kind": "in",
+      "cite": "L130: 0P1V 12 I"
+    },
+    {
+      "num": "13",
+      "name": "EN",
+      "kind": "in",
+      "cite": "L154: EN 13 I"
+    },
+    {
+      "num": "14",
+      "name": "NR",
+      "kind": "ana",
+      "cite": "L165: NR 14 — this pin to ground to assure stability. A 1-µF capacitor is recommended to be connected from"
+    },
+    {
+      "num": "15",
+      "name": "IN",
+      "kind": "pwr",
+      "cite": "L159: IN 15, 16 I A 10-µF capacitor is recommended to be connected from IN to GND (as close to the device"
+    },
+    {
+      "num": "16",
+      "name": "IN",
+      "kind": "pwr",
+      "cite": "L159: IN 15, 16 I A 10-µF capacitor is recommended to be connected from IN to GND (as close to the device"
+    },
+    {
+      "num": "17",
+      "name": "NC",
+      "kind": "nc",
+      "cite": "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN."
+    },
+    {
+      "num": "18",
+      "name": "NC",
+      "kind": "nc",
+      "cite": "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN."
+    },
+    {
+      "num": "19",
+      "name": "NC",
+      "kind": "nc",
+      "cite": "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN."
+    },
+    {
+      "num": "20",
+      "name": "OUT",
+      "kind": "pwr",
+      "cite": "L183: OUT 1, 20 O"
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 3.0,
+      "vmax": 35.0,
+      "absmax": 36,
+      "cite": [
+        "L265: VI 3.0 35.0 V",
+        "L206: IN pin to GND pin –0.4 +36 V"
+      ]
+    },
+    "OUT": {
+      "vmin": 1.4,
+      "vmax": 20.5,
+      "absmax": 36,
+      "cite": [
+        "L310: 1.4 20.5 V",
+        "L308: TPS7A4700,",
+        "L266: VO 1.4 34.0 V",
+        "L209: OUT pin to GND pin –0.4 +36 V"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "what": "absolute maximum voltage, EN pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L207: EN pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "EN"
+      ],
+      "what": "absolute maximum voltage, EN pin to IN pin",
+      "value": "–36 to +0.4 V",
+      "cite": "L208: EN pin to IN pin –36 +0.4 V"
+    },
+    {
+      "pins": [
+        "NR"
+      ],
+      "what": "absolute maximum voltage, NR pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L210: NR pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "SENSE"
+      ],
+      "what": "absolute maximum voltage, SENSE/FB pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L211: SENSE/FB pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "0P1V"
+      ],
+      "what": "absolute maximum voltage, 0P1V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L212: 0P1V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "0P2V"
+      ],
+      "what": "absolute maximum voltage, 0P2V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L214: 0P2V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "0P4V"
+      ],
+      "what": "absolute maximum voltage, 0P4V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L215: 0P4V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "0P8V"
+      ],
+      "what": "absolute maximum voltage, 0P8V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L216: 0P8V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "1P6V"
+      ],
+      "what": "absolute maximum voltage, 1P6V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L217: 1P6V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "3P2V"
+      ],
+      "what": "absolute maximum voltage, 3P2V pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L218: 3P2V pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "6P4V1"
+      ],
+      "what": "absolute maximum voltage, 6P4V1 pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L219: 6P4V1 pin to GND pin –0.4 +36 V"
+    },
+    {
+      "pins": [
+        "6P4V2"
+      ],
+      "what": "absolute maximum voltage, 6P4V2 pin to GND pin",
+      "value": "–0.4 to +36 V",
+      "cite": "L220: 6P4V2 pin to GND pin –0.4 +36 V"
+    }
+  ],
+  "notes": "One package only. Pin numbers are from Table 4-1 (L125-L198), checked against the drawing Figure 4-1 'RGW Package 5-mm × 5-mm VQFN-20 (Top View)' (L104-L123) on PDF pages 3-4, which I rendered and read; table and figure agree on every number. PIN 3 IS WRITTEN TWO WAYS: Table 4-1 has a row 'SENSE/FB 3' marked 'TPS7A4701 only' (L186-L189) and a row 'SENSE 3' marked 'TPS7A4700 only' (L193-L194); I used the SENSE row, which says the pin 'must be connected to OUT'. But Figure 4-1 labels pin 3 'SENSE/FB' for both devices (L112), and the abs-max table has only a 'SENSE/FB pin to GND pin' row (L211), which I applied to SENSE. Thermal pad: 'The thermal pad is internally connected to GND' and is to go to a large-area ground plane (L196-L198); the package drawing numbers it 21 (L1614). Kinds: the sheet's I/O column gives I for EN, SENSE and the eight ANY-OUT pins, so they are 'in', although SENSE is the error-amplifier input and the ANY-OUT pins are programming taps that are either grounded or left floating ('If not used, leave this pin floating', L131); NR has '—' in that column and is 'ana' (a capacitor of at least 10 nF to GND is required, L164-L165); the column gives I for IN and O for OUT, and I wrote 'pwr' for both as the supply input and the regulated supply output. NC pins 2, 17, 18, 19 'can be left open or tied to any voltage between GND and IN' (L162) and have no abs-max row. Output range: Recommended Operating Conditions gives VO 1.4 to 34.0 V for both devices without distinction (L266); Electrical Characteristics gives 1.4 to 20.5 V for 'TPS7A4700, TPS7A4701 using ANY-OUT option' (L308-L312) and 34 V only for the TPS7A4701 adjustable option (L314-L318, L822), so OUT vmax is 20.5 for the TPS7A4700 (also L10-L11, L800-L801). Input: recommended 3.0 to 35.0 V (L265), abs max +36 V (L206), while Features says 'Input Voltage Range: +3V to +36V' (L6). Recommended VEN is 0 to VIN (L267) and the only limit written relative to another pin is 'EN pin to IN pin' –36 to +0.4 V (L208). Other inconsistencies: the pin table says of each ANY-OUT pin 'Do not connect any voltage other than GND to this pin' (L131) while the abs-max rows allow –0.4 to +36 V (L212-L220); Table 6-1 writes the pin names without the V, 'Pin 6 (3P2)', 'Pin 8 (1P6)', 'Pin 9 (0P8)' and so on (L782-L787), with the same numbers. Abs-max rows left out of limits because they are not signal-pin rows: IN and OUT to GND (in supplies), peak output current 'Internally limited' (L221), TJ –40 to 125 °C (L222)."
+}

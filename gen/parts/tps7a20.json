@@ -1,0 +1,757 @@
+{
+  "key": "tps7a20",
+  "value": "TPS7A2033",
+  "mpn": "TPS7A2033PDBVR",
+  "maker": "Texas Instruments",
+  "lcsc": "C2862740",
+  "datasheet": {
+    "file": "datasheets/ti/tps7a20.pdf",
+    "text": "datasheets/txt/tps7a20.txt",
+    "doc": "SBVS338H",
+    "date": "2024-07",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+  },
+  "package": {
+    "name": "DBV, SOT-23-5, body 2.9 x 1.6 mm (2.9 x 2.8 mm with leads), 0.95 mm pitch, no exposed pad",
+    "pins": 5,
+    "exposed_pad": null,
+    "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "cite": [
+      "L2895: TPS7A2033PDBVR Active Production SOT-23 (DBV) | 5",
+      "L158: Figure 4-4. DBV Package, 5-Pin SOT-23 (Top View)",
+      "L43: DBV (SOT-23, 5) 2.9mm × 2.8mm",
+      "L3416: DBV0005A",
+      "L3417: SOT-23 - 1.45 mm max height",
+      "L3434: 2X 0.95",
+      "L3435: 3.05",
+      "L3436: 2.75",
+      "L3425: 1.75",
+      "L3427: 1.45",
+      "L3423: 3.0",
+      "L3424: 2.6"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L166: IN 4 1 I",
+        "L163: NAME X2SON SOT-23",
+        "L146: IN 1 5 OUT"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L181: GND 2 2 — Common ground.",
+        "L163: NAME X2SON SOT-23",
+        "L149: GND 2"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "EN",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L178: EN 3 3 I",
+        "L163: NAME X2SON SOT-23",
+        "L152: EN 3 4 N/C"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "N/C",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L182: N/C — 4 — No internal electrical connection.",
+        "L163: NAME X2SON SOT-23",
+        "L152: EN 3 4 N/C"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L172: OUT 1 5 O",
+        "L163: NAME X2SON SOT-23",
+        "L146: IN 1 5 OUT"
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 1.6,
+      "vmax": 6.0,
+      "absmax": 6.5,
+      "cite": [
+        "L230: VIN Input supply voltage 1.6 6.0 V",
+        "L201: VIN –0.3 6.5"
+      ]
+    },
+    "OUT": {
+      "vmin": 3.3,
+      "vmax": 3.3,
+      "absmax": 6.5,
+      "cite": [
+        "L232: VOUT Nominal output voltage range 0.8 5.5 V",
+        "L202: Voltage VOUT –0.3 6.5 or VIN + 0.3 (2) V",
+        "L212: (2) The maximum value of VOUT is the lesser of 6.5 V or (VIN + 0.3 V).",
+        "L2239: xx(x) is the nominal output voltage. For output voltages with a resolution of 100 mV, two digits are used",
+        "L2240: in the ordering number; otherwise, three digits are used (for example, 28 = 2.8V; 125 = 1.25V).",
+        "L2895: TPS7A2033PDBVR Active Production SOT-23 (DBV) | 5",
+        "L15: – 145mV (max) at 300mA (VOUT = 3.3V, DBV)",
+        "L279: IOUT = 1 mA to 300 mA, -1.5 1.5"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 0.9
+      },
+      "vil": {
+        "v": 0.3
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": 6.5,
+      "above_rail": null,
+      "off_state": "not stated in words. Near it: the recommended VEN range (0 V to 6.0 V, L231) and the absolute maximum (6.5 V, L203) are not written relative to VIN; Figure 5-43 plots the EN leakage against VEN - VIN (L950, L952); the start-up figures drive EN 500 us ahead of VIN (L1475, L1476); EN has an internal 500 kohm pull-down while below VEN(HI) (L178)",
+      "clamp_ma": null,
+      "cite": [
+        "L376: VEN(HI) High input threshold 0.9 V",
+        "L375: VIN = 1.6 V to 6.0 V",
+        "L377: VEN rising until the output is enabled",
+        "L373: VEN(LOW) Low input threshold 0.3 V",
+        "L374: VEN falling until the output is disabled",
+        "L203: VEN –0.3 6.5",
+        "L231: VEN Enable input voltage 0 6.0 V",
+        "L384: IEN EN input leakage current VEN = 6.0 V and VIN = 6.0 V 90 250 nA",
+        "L386: Smart enable pulldown resistor VEN = 0.25 V 500 KΩ"
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 0.0065,
+      "max_ma": 0.015,
+      "cond": "quiescent ground current, VEN = VIN = 6 V, IOUT = 0 mA: 6.5 uA typ and 8.5 uA max at 25 C, 10 uA max from -40 to 85 C, 15 uA max from -40 to 125 C (the last is entered). At IOUT = 300 mA: 2 mA typ. Shutdown (VEN = 0 V, VIN = 6.0 V, 25 C): 0.00007 typ, 0.0002 max",
+      "cite": [
+        "L295: TJ = 25°C 6.5 8.5",
+        "L297: TJ = –40°C to 85°C 10",
+        "L299: TJ = –40°C to 125°C 15",
+        "L298: IGND Quiescent ground current IOUT = 0 mA µA",
+        "L300: VEN = VIN = 6 V, IOUT = 300 mA 2000",
+        "L301: ISHDN Shutdown ground current VEN = 0 V (disabled), VIN = 6.0 V, TJ = 25°C 0.07 0.2 µA"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 0 to 300 mA",
+      "cite": "L233: IOUT Output current 0 300 mA"
+    }
+  },
+  "defaults": "EN has an internal 500 kohm pull-down that holds the regulator off when EN is open; it is disconnected once EN is above VEN(HI). While disabled (EN low, or IN below UVLO) this P version discharges OUT through about 150 ohm. Start-up is soft-started internally (750 us typ, 1150 us max) | L178: This pin has an internal 500kΩ pulldown resistor to hold the | L179: regulator off by default. When VEN > VEN(HI), the 500kΩ pulldown is disconnected | L173: An internal 150Ω (typical) pulldown resistor | L174: prevents a charge from remaining on VOUT when the regulator is in shutdown | L1810: discharge the output capacitance. The active discharge circuit is activated by driving EN low or by the voltage on | L1811: IN falling below the undervoltage lockout (UVLO) threshold. | L398: tSTR Start-up time 750 1150 µs",
+  "sequencing": "No sequencing rule is stated. EN may be tied to IN; the EN ratings are not written relative to VIN, and the start-up figures show EN rising 500 us behind VIN, 500 us ahead of VIN, and together with VIN | L1706: of the output voltage is not needed, connect EN to IN. | L1475: VOUT = 0.8 V, VIN = 0 V to 1.8 V, VEN = 0 V to 1.8 V, VEN rises | L1476: 500 µs ahead of VIN | L1449: VOUT = 0.8 V, VIN = 0 V to 1.8 V, VEN = 0 V to 1.8 V, VEN rises | L1450: 500 µs behind VIN | L231: VEN Enable input voltage 0 6.0 V",
+  "traps": [
+    "L243: (3) Effective output capacitance of 0.47 μF minimum and 200 μF maximum is required for stability. => stability needs 0.47 uF to 200 uF of EFFECTIVE output capacitance (1 uF nominal minimum in the table, which assumes about 50 percent derating)",
+    "L236: ESR Output capacitor effective series resistance 100 mΩ TJ Operating junction temperature –40 125 °C => first row quoted: output capacitor ESR 100 mohm maximum, so a ceramic capacitor; no minimum ESR (the second row is the junction temperature)",
+    "L240: (2) An input capacitor is not required for LDO stability. However, an input capacitor with an effective value of 0.47 μF minimum is => (continues 'recommended to counteract the effect of source resistance and inductance') the input capacitor is not a stability requirement of the LDO but 1 uF nominal (0.47 uF effective) is recommended; section 7.1.2 recommends it if the source impedance is greater than 0.5 ohm",
+    "L1812: Do not rely on the active discharge circuit for discharging a large amount of output capacitance after the input supply has collapsed because reverse current can possibly flow from the output to the input. This reverse current flow can cause damage to the device. Limit reverse current to no more than 5% of the device rated current for a => (ends 'short period of time.') reverse current (OUT above IN, for instance when IN collapses with a large output capacitor) can damage the part; the limit is 5 percent of the rated current (of 300 mA) and only briefly. There is no reverse-current protection",
+    "L212: (2) The maximum value of VOUT is the lesser of 6.5 V or (VIN + 0.3 V). => the output may not be more than 0.3 V above IN (absolute maximum): a pre-biased or back-fed output with IN low violates it. The sheet says nothing else about starting into a pre-biased output",
+    "L2241: TPS7A20xx(x)Pyyyz P indicates an active output discharge feature. => the P in TPS7A2033PDBVR means active output discharge: about 150 ohm from OUT to GND whenever the part is disabled or IN is below UVLO. Every DBV part number in the sheet is a P version",
+    "L1709: When the enable pin is floating, the REN(PULLDOWN) is connected and pulls the enable pin low to disable the device. => EN may be left open (the regulator is then off): about 500 kohm to ground while EN is below VEN(HI), disconnected above it; a pull-up used to enable the part works against this 500 kohm while EN is below VEN(HI)",
+    "L1705: If independent control of the output voltage is not needed, connect EN to IN. => an unused EN is tied to IN; the EN ratings (6.0 V recommended, 6.5 V absolute maximum) are not written relative to VIN",
+    "L2149: performance is optimum, the input supply must be at least VOUT(nom) + 0.3V or 1.6V, whichever is greater. => for the specified regulation and dynamic performance the 3.3 V part needs at least 3.6 V at IN; the dropout figure (145 mV max at 300 mA in DBV) is a different, smaller number",
+    "L1846: When the input voltage returns to a value greater than or equal to the nominal output voltage plus the dropout voltage (VOUT(NOM) + VDO), the output voltage can overshoot for a short period of time => leaving dropout produces an output overshoot; in dropout the transient performance is significantly degraded",
+    "L278: VIN = (VOUT(NOM) + 0.3 V) to 6.0 V, IOUT = 1 mA to 300 mA, -1.5 1.5 VOUT ≥ 2.8 V (DBV package) => DBV rows are separate and slightly worse than the other packages: +/-1.5 percent only for VOUT of 2.8 V and above (3.3 V qualifies), +/-40 mV below; load regulation 19 mV typ against 13 mV; dropout 145 mV max against 140 mV",
+    "L337: VOUT = VOUT(NOM) - 150 mV, VOUT < 1.5 V (DBV ICL Output current limit 360 520 730 mA VIN = VOUT(NOM) + 0.5 V package) => the only DBV current-limit row is for VOUT below 1.5 V (360, 520, 730 mA with VOUT 150 mV low and VIN = VOUT + 0.5 V); for VOUT of 1.5 V and above the table has rows for DQN and for YCJ, YCK but none for DBV",
+    "L1728: The current limit is a hybrid brick-wall-foldback scheme. The current limit transitions from a => brick-wall at ICL (520 mA typ) while the output is above VFOLDBACK, then folding back to ISC = 160 mA typ at 0 V; VFOLDBACK has no value in the sheet",
+    "L1790: Power dissipation during startup can be high from large VIN – VOUT voltage drops across the device or from high inrush currents charging large output capacitors. Under some conditions, the thermal shutdown protection disables the device before startup => (ends 'completes.') with a large VIN - VOUT or a large output capacitor the part can go into thermal shutdown before start-up finishes",
+    "L1879: temperature. As a rule of thumb, expect the effective capacitance to decrease by as much as 50%. The input => the capacitor values in the recommended operating table already assume the capacitor loses about half its nominal value"
+  ],
+  "figures": {
+    "IN recommended range": {
+      "value": [
+        1.6,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "for regulation the input must be at least VOUT(nom) + 0.3 V (3.6 V for 3.3 V out) or 1.6 V, whichever is greater",
+      "cite": [
+        "L230: VIN Input supply voltage 1.6 6.0 V",
+        "L2149: performance is optimum, the input supply must be at least VOUT(nom) + 0.3V or 1.6V, whichever is greater."
+      ]
+    },
+    "IN absolute maximum": {
+      "value": [
+        -0.3,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L201: VIN –0.3 6.5"
+    },
+    "EN recommended range": {
+      "value": [
+        0,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "not written relative to VIN",
+      "cite": "L231: VEN Enable input voltage 0 6.0 V"
+    },
+    "EN absolute maximum": {
+      "value": [
+        -0.3,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "not written relative to VIN",
+      "cite": "L203: VEN –0.3 6.5"
+    },
+    "OUT absolute maximum": {
+      "value": 6.5,
+      "unit": "V max, or VIN + 0.3 V if that is less (min -0.3 V)",
+      "cond": "the lesser of 6.5 V or (VIN + 0.3 V)",
+      "cite": [
+        "L202: Voltage VOUT –0.3 6.5 or VIN + 0.3 (2) V",
+        "L212: (2) The maximum value of VOUT is the lesser of 6.5 V or (VIN + 0.3 V)."
+      ]
+    },
+    "junction temperature": {
+      "value": [
+        -40,
+        125
+      ],
+      "unit": "C; min, max, recommended (absolute maximum 150)",
+      "cond": "",
+      "cite": [
+        "L237: TJ Operating junction temperature –40 125 °C",
+        "L205: Operating junction, TJ –40 150 °C"
+      ]
+    },
+    "output voltage, nominal (fixed)": {
+      "value": 3.3,
+      "unit": "V",
+      "cond": "fixed by the part number: 'xx(x) is the nominal output voltage', two digits for 100 mV resolution, so 33 is 3.3 V; the family covers 0.8 V to 5.5 V",
+      "cite": [
+        "L2239: xx(x) is the nominal output voltage. For output voltages with a resolution of 100 mV, two digits are used",
+        "L2240: in the ordering number; otherwise, three digits are used (for example, 28 = 2.8V; 125 = 1.25V).",
+        "L2895: TPS7A2033PDBVR Active Production SOT-23 (DBV) | 5",
+        "L232: VOUT Nominal output voltage range 0.8 5.5 V"
+      ]
+    },
+    "output voltage tolerance, DBV package, VOUT >= 2.8 V": {
+      "value": [
+        -1.5,
+        1.5
+      ],
+      "unit": "%; min, max",
+      "cond": "VIN = (VOUT(NOM) + 0.3 V) to 6.0 V, IOUT = 1 mA to 300 mA",
+      "cite": [
+        "L279: IOUT = 1 mA to 300 mA, -1.5 1.5",
+        "L278: VIN = (VOUT(NOM) + 0.3 V) to 6.0 V,",
+        "L280: VOUT ≥ 2.8 V (DBV package)",
+        "L281: ΔVOUT Output voltage tolerance"
+      ]
+    },
+    "output voltage tolerance, features list": {
+      "value": 1.5,
+      "unit": "% max, either sign",
+      "cond": "page 1",
+      "cite": "L12: • Output voltage tolerance: ±1.5% (max)"
+    },
+    "reference or feedback voltage": {
+      "value": null,
+      "unit": "V",
+      "cond": "fixed-output part: no feedback pin and no reference voltage is given",
+      "cite": "not in the data sheet (looked through the electrical characteristics table and section 6.3.1)"
+    },
+    "line regulation": {
+      "value": 0.03,
+      "unit": "%/V typ",
+      "cond": "VIN = (VOUT(NOM) + 0.3 V) to 6.0 V, IOUT = 1 mA",
+      "cite": [
+        "L290: ΔVOUT Line regulation 0.03 %/V",
+        "L289: VIN = (VOUT(NOM) + 0.3 V) to 6.0 V,",
+        "L291: IOUT = 1 mA"
+      ]
+    },
+    "load regulation, DBV package": {
+      "value": 19,
+      "unit": "mV typ",
+      "cond": "IOUT = 1 mA to 300 mA",
+      "cite": [
+        "L294: IOUT = 1 mA to 300 mA (DBV package) 19",
+        "L293: ΔVOUT Load regulation mV"
+      ]
+    },
+    "dropout at 300 mA, DBV package, 2.5 V <= VOUT < 5.5 V": {
+      "value": 145,
+      "unit": "mV max",
+      "cond": "IOUT = 300 mA, VOUT = 95% x VOUT(NOM); no typical value is given; the other packages' row is 140 mV max",
+      "cite": [
+        "L315: 145",
+        "L314: 2.5 V ≤ VOUT < 5.5 V",
+        "L316: (DBV)",
+        "L306: IOUT = 300 mA,",
+        "L308: VOUT = 95% x VOUT(NOM),",
+        "L309: VDO Dropout voltage mV",
+        "L313: 2.5 V ≤ VOUT < 5.5 V 140"
+      ]
+    },
+    "dropout at 300 mA, VOUT = 3.3 V, DBV, features list": {
+      "value": 145,
+      "unit": "mV max",
+      "cond": "page 1",
+      "cite": "L15: – 145mV (max) at 300mA (VOUT = 3.3V, DBV)"
+    },
+    "output current limit ICL, the DBV row of the table (VOUT < 1.5 V)": {
+      "value": [
+        360,
+        520,
+        730
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VOUT = VOUT(NOM) - 150 mV, VIN = VOUT(NOM) + 0.5 V, VOUT < 1.5 V (DBV package). This is the only DBV row: the table has no DBV row for VOUT >= 1.5 V, which is where a 3.3 V part belongs",
+      "cite": [
+        "L338: ICL Output current limit 360 520 730 mA",
+        "L337: VOUT = VOUT(NOM) - 150 mV, VOUT < 1.5 V (DBV",
+        "L339: VIN = VOUT(NOM) + 0.5 V package)"
+      ]
+    },
+    "output current limit ICL, VOUT >= 1.5 V, DQN package row": {
+      "value": [
+        360,
+        520,
+        730
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VOUT = 0.9 x VOUT(NOM), VIN = VOUT(NOM) + 0.3 V; row for the DQN package, given because there is no DBV row for this output range",
+      "cite": [
+        "L344: 360 520 730",
+        "L343: VOUT = 0.9 x VOUT(NOM), VOUT ≥ 1.5 V (DQN",
+        "L345: VIN = VOUT(NOM) + 0.3 V package)"
+      ]
+    },
+    "output current limit ICL, VOUT >= 1.5 V, YCJ and YCK packages row": {
+      "value": [
+        360,
+        520,
+        770
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VOUT = 0.9 x VOUT(NOM), VIN = VOUT(NOM) + 0.3 V; row for the YCJ and YCK packages",
+      "cite": [
+        "L341: 360 520 770",
+        "L340: VOUT = 0.9 x VOUT(NOM), VOUT ≥ 1.5 V (YCJ, YCK",
+        "L342: VIN = VOUT(NOM) + 0.3 V packages)"
+      ]
+    },
+    "short-circuit current limit ISC": {
+      "value": 160,
+      "unit": "mA typ",
+      "cond": "VOUT = 0 V. Type: 'a hybrid brick-wall-foldback scheme': brick-wall at ICL down to VFOLDBACK (no value given), then folding back to ISC",
+      "cite": [
+        "L346: ISC Short-circuit current limit VOUT = 0 V 160 mA",
+        "L1728: The current limit is a hybrid brick-wall-foldback scheme."
+      ]
+    },
+    "output current, recommended": {
+      "value": [
+        0,
+        300
+      ],
+      "unit": "mA; min, max",
+      "cond": "no minimum load is required; the tolerance rows are specified from 1 mA",
+      "cite": "L233: IOUT Output current 0 300 mA"
+    },
+    "quiescent ground current, no load, 25 C": {
+      "value": [
+        6.5,
+        8.5
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN = VIN = 6 V, IOUT = 0 mA, TJ = 25 C",
+      "cite": [
+        "L295: TJ = 25°C 6.5 8.5",
+        "L296: VEN = VIN = 6 V,",
+        "L298: IGND Quiescent ground current IOUT = 0 mA µA"
+      ]
+    },
+    "quiescent ground current, no load, -40 to 85 C": {
+      "value": 10,
+      "unit": "uA max",
+      "cond": "VEN = VIN = 6 V, IOUT = 0 mA",
+      "cite": [
+        "L297: TJ = –40°C to 85°C 10",
+        "L296: VEN = VIN = 6 V,",
+        "L298: IGND Quiescent ground current IOUT = 0 mA µA"
+      ]
+    },
+    "quiescent ground current, no load, -40 to 125 C": {
+      "value": 15,
+      "unit": "uA max",
+      "cond": "VEN = VIN = 6 V, IOUT = 0 mA",
+      "cite": [
+        "L299: TJ = –40°C to 125°C 15",
+        "L296: VEN = VIN = 6 V,",
+        "L298: IGND Quiescent ground current IOUT = 0 mA µA"
+      ]
+    },
+    "ground current at full load": {
+      "value": 2000,
+      "unit": "uA typ",
+      "cond": "VEN = VIN = 6 V, IOUT = 300 mA",
+      "cite": [
+        "L300: VEN = VIN = 6 V, IOUT = 300 mA 2000",
+        "L298: IGND Quiescent ground current IOUT = 0 mA µA"
+      ]
+    },
+    "ground current in dropout": {
+      "value": [
+        6.5,
+        15
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VIN <= VOUT(NOM), IOUT = 0 mA, VEN = VIN",
+      "cite": "L302: IGND(DO) IGND in dropout VIN ≤ VOUT(NOM) , IOUT = 0 mA, VEN = VIN 6.5 15 µA"
+    },
+    "shutdown ground current": {
+      "value": [
+        0.07,
+        0.2
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN = 0 V (disabled), VIN = 6.0 V, TJ = 25 C",
+      "cite": "L301: ISHDN Shutdown ground current VEN = 0 V (disabled), VIN = 6.0 V, TJ = 25°C 0.07 0.2 µA"
+    },
+    "output noise, 10 Hz to 100 kHz, IOUT = 300 mA": {
+      "value": 7,
+      "unit": "uVrms typ",
+      "cond": "BW = 10 Hz to 100 kHz, VOUT = 2.8 V; no noise-bypass capacitor exists on this part",
+      "cite": [
+        "L363: BW = 10 Hz to 100 kHz, IOUT = 300 mA 7",
+        "L365: VOUT = 2.8 V",
+        "L364: VN Output noise voltage µVRMS",
+        "L7: – No noise-bypass capacitor required"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, IOUT = 1 mA": {
+      "value": 10,
+      "unit": "uVrms typ",
+      "cond": "BW = 10 Hz to 100 kHz, VOUT = 2.8 V",
+      "cite": [
+        "L365: VOUT = 2.8 V IOUT = 1 mA 10",
+        "L363: BW = 10 Hz to 100 kHz,",
+        "L364: VN Output noise voltage µVRMS"
+      ]
+    },
+    "spot noise": {
+      "value": null,
+      "unit": "uV/rtHz",
+      "cond": "no spot-noise number in the tables; noise density is given only as curves (Figure 5-65 to Figure 5-72)",
+      "cite": "not in the data sheet as a number (curves only)"
+    },
+    "PSRR at 100 Hz, IOUT = 20 mA": {
+      "value": 95,
+      "unit": "dB typ",
+      "cond": "IOUT = 20 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L347: f = 100 Hz 95",
+        "L349: IOUT = 20 mA,",
+        "L351: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 1 kHz, IOUT = 20 mA": {
+      "value": 95,
+      "unit": "dB typ",
+      "cond": "IOUT = 20 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L348: f = 1 kHz 95",
+        "L349: IOUT = 20 mA,",
+        "L351: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 10 kHz, IOUT = 20 mA": {
+      "value": 75,
+      "unit": "dB typ",
+      "cond": "IOUT = 20 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L350: f = 10 kHz 75",
+        "L349: IOUT = 20 mA,",
+        "L351: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 100 kHz, IOUT = 20 mA": {
+      "value": 75,
+      "unit": "dB typ",
+      "cond": "IOUT = 20 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L352: f = 100 kHz 75",
+        "L349: IOUT = 20 mA,",
+        "L351: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 1 MHz, IOUT = 20 mA": {
+      "value": 45,
+      "unit": "dB typ",
+      "cond": "IOUT = 20 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L353: f = 1 MHz 45",
+        "L349: IOUT = 20 mA,",
+        "L351: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 100 Hz, IOUT = 300 mA": {
+      "value": 65,
+      "unit": "dB typ",
+      "cond": "IOUT = 300 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L355: f = 100 Hz 65",
+        "L357: IOUT = 300 mA,",
+        "L359: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 1 kHz, IOUT = 300 mA": {
+      "value": 92,
+      "unit": "dB typ",
+      "cond": "IOUT = 300 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L356: f = 1 kHz 92",
+        "L357: IOUT = 300 mA,",
+        "L359: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 10 kHz, IOUT = 300 mA": {
+      "value": 75,
+      "unit": "dB typ",
+      "cond": "IOUT = 300 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L358: f = 10 kHz 75",
+        "L357: IOUT = 300 mA,",
+        "L359: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 100 kHz, IOUT = 300 mA": {
+      "value": 60,
+      "unit": "dB typ",
+      "cond": "IOUT = 300 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L360: f = 100 kHz 60",
+        "L357: IOUT = 300 mA,",
+        "L359: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "PSRR at 1 MHz, IOUT = 300 mA": {
+      "value": 40,
+      "unit": "dB typ",
+      "cond": "IOUT = 300 mA, VIN = VOUT + 1.0 V; CIN = 1 uF, COUT = 1 uF by the table heading; no noise capacitor exists on this part; the output voltage of the PSRR rows is not stated",
+      "cite": [
+        "L361: f = 1 MHz 40",
+        "L357: IOUT = 300 mA,",
+        "L359: VIN = VOUT + 1.0 V",
+        "L354: PSRR Power-supply rejection ratio dB"
+      ]
+    },
+    "EN high input threshold VEN(HI)": {
+      "value": 0.9,
+      "unit": "V min",
+      "cond": "VIN = 1.6 V to 6.0 V, VEN rising until the output is enabled",
+      "cite": [
+        "L376: VEN(HI) High input threshold 0.9 V",
+        "L375: VIN = 1.6 V to 6.0 V",
+        "L377: VEN rising until the output is enabled"
+      ]
+    },
+    "EN low input threshold VEN(LOW)": {
+      "value": 0.3,
+      "unit": "V max",
+      "cond": "VIN = 1.6 V to 6.0 V, VEN falling until the output is disabled",
+      "cite": [
+        "L373: VEN(LOW) Low input threshold 0.3 V",
+        "L372: VIN = 1.6 V to 6.0 V,",
+        "L374: VEN falling until the output is disabled"
+      ]
+    },
+    "EN hysteresis": {
+      "value": null,
+      "unit": "V",
+      "cond": "not given in the tables (Figures 5-47 and 5-48 are curves of the two thresholds against temperature)",
+      "cite": "not in the data sheet as a number"
+    },
+    "EN input leakage current": {
+      "value": [
+        90,
+        250
+      ],
+      "unit": "nA; typ, max",
+      "cond": "VEN = 6.0 V and VIN = 6.0 V (the pull-down is disconnected above VEN(HI))",
+      "cite": "L384: IEN EN input leakage current VEN = 6.0 V and VIN = 6.0 V 90 250 nA"
+    },
+    "EN smart-enable pull-down resistor": {
+      "value": 500,
+      "unit": "kohm typ",
+      "cond": "VEN = 0.25 V; connected only while EN is below VEN(HI)",
+      "cite": [
+        "L386: Smart enable pulldown resistor VEN = 0.25 V 500 KΩ",
+        "L385: REN(PULL-"
+      ]
+    },
+    "UVLO threshold, VIN rising, DBV and DQN packages": {
+      "value": [
+        1.17,
+        1.35,
+        1.59
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "",
+      "cite": [
+        "L379: VIN rising (DBV and DQN packages) 1.17 1.35 1.59",
+        "L380: VUVLO UVLO threshold V"
+      ]
+    },
+    "UVLO threshold, VIN falling, DBV and DQN packages": {
+      "value": [
+        1.11,
+        1.3,
+        1.55
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "",
+      "cite": [
+        "L382: VIN falling (DBV and DQN packages) 1.11 1.3 1.55",
+        "L380: VUVLO UVLO threshold V"
+      ]
+    },
+    "UVLO hysteresis": {
+      "value": 50,
+      "unit": "mV typ",
+      "cond": "",
+      "cite": "L383: VUVLO(HYST) UVLO hysteresis 50 mV"
+    },
+    "start-up time tSTR": {
+      "value": [
+        750,
+        1150
+      ],
+      "unit": "us; typ, max",
+      "cond": "From VEN > VEN(HI) to VOUT = 95% of VOUT(NOM). Set internally (internal soft-start, no pin): the reference filter resistor is bypassed during start-up",
+      "cite": [
+        "L398: tSTR Start-up time 750 1150 µs",
+        "L397: From VEN > VEN(HI) to VOUT = 95% of VOUT(NOM),",
+        "L22: The TPS7A20 features an internal soft-start to lower",
+        "L1701: During start-up, the filter resistor is bypassed to reduce output rise time; the filter begins normal operation after"
+      ]
+    },
+    "input capacitor": {
+      "value": 1,
+      "unit": "uF nom",
+      "cond": "not required for stability; an effective 0.47 uF minimum is recommended",
+      "cite": [
+        "L234: CIN Input capacitor(2) 1 µF",
+        "L240: (2) An input capacitor is not required for LDO stability. However, an input capacitor with an effective value of 0.47 μF minimum is"
+      ]
+    },
+    "output capacitor": {
+      "value": [
+        1,
+        200
+      ],
+      "unit": "uF; min, max",
+      "cond": "effective capacitance of 0.47 uF minimum and 200 uF maximum is required for stability; the table values assume about 50 percent derating",
+      "cite": [
+        "L235: COUT Output capacitor(3) 1 200 µF",
+        "L243: (3) Effective output capacitance of 0.47 μF minimum and 200 μF maximum is required for stability.",
+        "L1880: and output capacitors recommended in the Recommended Operating Conditions table account for an effective",
+        "L1881: capacitance of approximately 50% of the nominal value."
+      ]
+    },
+    "output capacitor ESR": {
+      "value": 100,
+      "unit": "mohm max",
+      "cond": "recommended operating conditions; no minimum ESR",
+      "cite": "L236: ESR Output capacitor effective series resistance 100 mΩ"
+    },
+    "output discharge (pull-down) resistance": {
+      "value": 150,
+      "unit": "ohm typ",
+      "cond": "VEN < VEN(LOW) (output disabled), VIN = 3.1 V; P versions only, which every DBV part number is",
+      "cite": [
+        "L367: RPULLDOWN VEN < VEN(LOW) (output disabled), VIN = 3.1 V 150 Ω",
+        "L366: Output automatic discharge",
+        "L368: pulldown resistance",
+        "L1808: 6.3.7 Active Discharge (P Version Only)"
+      ]
+    },
+    "reverse current, maximum": {
+      "value": 5,
+      "unit": "% of the device rated current, for a short period of time",
+      "cond": "the rated current is 300 mA",
+      "cite": [
+        "L1814: flow can cause damage to the device. Limit reverse current to no more than 5% of the device rated current for a",
+        "L1815: short period of time."
+      ]
+    },
+    "thermal shutdown, TJ rising": {
+      "value": 165,
+      "unit": "C typ",
+      "cond": "",
+      "cite": [
+        "L369: TJ rising 165",
+        "L370: TSD Thermal shutdown °C"
+      ]
+    },
+    "thermal shutdown, TJ falling": {
+      "value": 140,
+      "unit": "C typ",
+      "cond": "",
+      "cite": [
+        "L371: TJ falling 140",
+        "L370: TSD Thermal shutdown °C"
+      ]
+    },
+    "thermal resistance junction to ambient, DBV": {
+      "value": 187.1,
+      "unit": "C/W",
+      "cond": "DBV (SOT-23) column",
+      "cite": [
+        "L259: RθJA Junction-to-ambient thermal resistance 187.1 166.1 199.6 201.4 °C/W",
+        "L255: DBV DQN YCJ YCK",
+        "L257: (SOT-23) (X2SON) (DSBGA) (DSBGA)"
+      ]
+    },
+    "power good": {
+      "value": null,
+      "unit": "",
+      "cond": "the part has no power-good pin",
+      "cite": "not in the data sheet (no PG pin in the pin tables)"
+    }
+  },
+  "notes": "Transcribed for the DBV (SOT-23-5) package and the 3.3 V fixed output: the SOT-23 column of the table 'Pin Functions: X2SON, SOT-23' and the rows marked DBV were used; the sheet also covers DQN (X2SON-4, different pin numbers, with a thermal pad) and YCJ/YCK (DSBGA-4). The DBV package has no exposed pad; pin 4 is N/C ('No internal electrical connection'). The P in the part number is the active output discharge | L2241: P indicates an active output discharge feature. | Section 6.3.7 is headed 'Active Discharge (P Version Only)' and the electrical table gives the pull-down as 150 ohm typ. Every DBV orderable number in the package addendum has the P. The output voltage is fixed by the part number: 'xx(x) is the nominal output voltage', so 33 is 3.3 V; nothing in the tables is specific to 3.3 V except through the ranges 'VOUT >= 2.8 V (DBV package)' for tolerance and '2.5 V <= VOUT < 5.5 V (DBV)' for dropout. OUT is the regulator's output, listed as kind pwr by convention; its range in supplies is the nominal 3.3 V (tolerance +/-1.5 percent over line, load and temperature, under figures) and its absolute maximum is the lesser of 6.5 V and VIN + 0.3 V (6.5 entered). EN is given domain IN because its thresholds are specified for VIN = 1.6 V to 6.0 V; its limits are not written relative to VIN. The current limit ICL has no DBV row for VOUT >= 1.5 V (only 'VOUT < 1.5 V (DBV package)'); the DQN and YCJ/YCK rows for VOUT >= 1.5 V are given under figures and named as such. The dropout has no typical value. PSRR is tabulated at 100 Hz, 1 kHz, 10 kHz, 100 kHz and 1 MHz for 20 mA and 300 mA with VIN = VOUT + 1.0 V; the output voltage of those rows is not stated (the noise rows say VOUT = 2.8 V). There is no noise-reduction pin or capacitor. Not in the sheet: EN hysteresis, a reference voltage, spot noise as a number, any sequencing rule, any statement about a pre-biased output beyond the absolute maximum of OUT relative to IN, a power-good function. Searched for 'reverse', 'pre-bias', 'sequenc', 'float', 'soft-start', 'inrush'. Section 7.1.5 speaks of soldering 'the thermal pad', which applies to the DQN package only. Other fixed voltages JLCPCB stocks in the DBV package (queried 2026-11-25, stock in brackets), from the coordinator's list, not from the data sheet: 1.8 V TPS7A2018PDBVR C963430 (36023); 3.0 V TPS7A2030PDBVR C963429 (24202); 1.2 V TPS7A2012PDBVR C2864597 (9086); 4.2 V TPS7A2042PDBVR C2877861 (6990); 0.9 V TPS7A2009PDBVR C2861215 (6459); 4.5 V TPS7A2045PDBVR C2873627 (4402); 3.6 V TPS7A2036PDBVR C2873626 (3550); 2.4 V TPS7A2024PDBVR C2861024 (2247); 3.1 V TPS7A2031PDBVR C2877858 (1514); 5.5 V TPS7A2055PDBVR C2877860 (844); 1.5 V TPS7A2015PDBVR C2877859 (477); 1.85 V TPS7A20185PDBVR C2877857 (377); 2.85 V TPS7A20285PDBVR C2866495 (305); out of stock: 5.0 V TPS7A2050PDBVR C2864504, 2.8 V TPS7A2028PDBVR C2869847, 2.5 V TPS7A2025PDBVR C2869949; the 3.3 V part itself C2862740 (91994). For a DBV part below 2.8 V the tolerance row is +/-40 mV instead of +/-1.5 percent, and below 2.5 V the dropout rows differ (205 mV max for 1.5 V to 2.5 V in DBV; 355, 490, 690 mV max below 1.5 V in rows not marked DBV, by design simulation only). The KiCad footprint SOT-23-5 was chosen by name and size (5 pins, 0.95 mm pitch, JEDEC MO-178 as the drawing references), not checked pad by pad."
+}

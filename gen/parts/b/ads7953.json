@@ -1,0 +1,318 @@
+{
+ "key": "ads7953",
+ "mpn": "ADS7953SRHBR",
+ "package": {
+  "name": "RHB Package, 32-Pin VQFN (VQFN (32), 5.00 mm × 5.00 mm)",
+  "pins": 32,
+  "exposed_pad": "Not in the pin table. The recommended layout for the VQFN device (Figure 70) labels the pad area AGND; the RHB0032D outline says the package thermal pad must be soldered to the printed circuit board.",
+  "cite": "L4183: ADS7953SRHBR Active Production VQFN (RHB) | 32 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "AGND",
+   "kind": "gnd",
+   "cite": "L668: AGND 1, 22"
+  },
+  {
+   "num": "2",
+   "name": "MXO",
+   "kind": "ana",
+   "cite": "L581: MXO 2 2 3 3 Multiplexer output"
+  },
+  {
+   "num": "3",
+   "name": "AINP",
+   "kind": "ana",
+   "cite": "L574: AINP 3 3 4 4 ADC input signal"
+  },
+  {
+   "num": "4",
+   "name": "AINM",
+   "kind": "ana",
+   "cite": "L577: AINM 4 4 5 5 ADC input ground"
+  },
+  {
+   "num": "5",
+   "name": "Ch15",
+   "kind": "ana",
+   "cite": "L629: Ch15 5"
+  },
+  {
+   "num": "6",
+   "name": "Ch14",
+   "kind": "ana",
+   "cite": "L626: Ch14 6"
+  },
+  {
+   "num": "7",
+   "name": "Ch13",
+   "kind": "ana",
+   "cite": "L623: Ch13 7"
+  },
+  {
+   "num": "8",
+   "name": "Ch12",
+   "kind": "ana",
+   "cite": "L620: Ch12 8"
+  },
+  {
+   "num": "9",
+   "name": "Ch11",
+   "kind": "ana",
+   "cite": "L617: Ch11 9"
+  },
+  {
+   "num": "10",
+   "name": "Ch10",
+   "kind": "ana",
+   "cite": "L614: Ch10 10"
+  },
+  {
+   "num": "11",
+   "name": "Ch9",
+   "kind": "ana",
+   "cite": "L611: Ch9 11"
+  },
+  {
+   "num": "12",
+   "name": "Ch8",
+   "kind": "ana",
+   "cite": "L608: Ch8 12"
+  },
+  {
+   "num": "13",
+   "name": "Ch7",
+   "kind": "ana",
+   "cite": "L605: Ch7 13"
+  },
+  {
+   "num": "14",
+   "name": "Ch6",
+   "kind": "ana",
+   "cite": "L602: Ch6 14"
+  },
+  {
+   "num": "15",
+   "name": "Ch5",
+   "kind": "ana",
+   "cite": "L599: Ch5 15"
+  },
+  {
+   "num": "16",
+   "name": "Ch4",
+   "kind": "ana",
+   "cite": "L596: Ch4 16"
+  },
+  {
+   "num": "17",
+   "name": "Ch3",
+   "kind": "ana",
+   "cite": "L593: Ch3 17"
+  },
+  {
+   "num": "18",
+   "name": "Ch2",
+   "kind": "ana",
+   "cite": "L590: Ch2 18"
+  },
+  {
+   "num": "19",
+   "name": "Ch1",
+   "kind": "ana",
+   "cite": "L587: Ch1 19"
+  },
+  {
+   "num": "20",
+   "name": "Ch0",
+   "kind": "ana",
+   "cite": "L584: Ch0 20"
+  },
+  {
+   "num": "21",
+   "name": "+VA",
+   "kind": "pwr",
+   "cite": "L667: +VA 21, 32"
+  },
+  {
+   "num": "22",
+   "name": "AGND",
+   "kind": "gnd",
+   "cite": "L668: AGND 1, 22"
+  },
+  {
+   "num": "23",
+   "name": "CS",
+   "kind": "in",
+   "cite": "L633: CS 23 23 16 16 Chip-select input pin; active low"
+  },
+  {
+   "num": "24",
+   "name": "SCLK",
+   "kind": "in",
+   "cite": "L636: SCLK 24 24 17 17 Serial clock input pin"
+  },
+  {
+   "num": "25",
+   "name": "SDI",
+   "kind": "in",
+   "cite": "L639: SDI 25 25 18 18 Serial data input pin"
+  },
+  {
+   "num": "26",
+   "name": "SDO",
+   "kind": "out",
+   "cite": "L659: SDO 26 26 19 19 Serial data output pin"
+  },
+  {
+   "num": "27",
+   "name": "BDGND",
+   "kind": "gnd",
+   "cite": "L670: BDGND 27 27 20 20 — Digital ground"
+  },
+  {
+   "num": "28",
+   "name": "+VBD",
+   "kind": "pwr",
+   "cite": "L669: +VBD 28 28 21 21 — Digital I/O supply"
+  },
+  {
+   "num": "29",
+   "name": "GPIO0",
+   "kind": "io",
+   "cite": "L663: 29 29 22 22 Digital Active high alarm output."
+  },
+  {
+   "num": "30",
+   "name": "REFM",
+   "kind": "ana",
+   "cite": "L570: REFM 30 30 23 23 Reference ground"
+  },
+  {
+   "num": "31",
+   "name": "REFP",
+   "kind": "ana",
+   "cite": "L567: REFP 31 31 24 24 Reference input"
+  },
+  {
+   "num": "32",
+   "name": "+VA",
+   "kind": "pwr",
+   "cite": "L667: +VA 21, 32"
+  },
+  {
+   "num": "EP",
+   "name": "Thermal pad",
+   "kind": "gnd",
+   "cite": "L3863: AGND"
+  }
+ ],
+ "supplies": {
+  "+VA": {
+   "vmin": 2.7,
+   "vmax": 5.25,
+   "absmax": 7,
+   "cite": [
+    "L720: V(+VA) Analog power-supply voltage 2.7 3.3 5.25 V",
+    "L694: +VA to AGND, +VBD to BDGND –0.3 7 V"
+   ]
+  },
+  "+VBD": {
+   "vmin": 1.7,
+   "vmax": 5.25,
+   "absmax": 7,
+   "cite": [
+    "L721: V(+VBD) Digital I/O-supply voltage 1.7 3.3 V(+VA) V",
+    "L694: +VA to AGND, +VBD to BDGND –0.3 7 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "AINP",
+    "Ch0",
+    "Ch1",
+    "Ch2",
+    "Ch3",
+    "Ch4",
+    "Ch5",
+    "Ch6",
+    "Ch7",
+    "Ch8",
+    "Ch9",
+    "Ch10",
+    "Ch11",
+    "Ch12",
+    "Ch13",
+    "Ch14",
+    "Ch15"
+   ],
+   "what": "absolute maximum voltage to AGND",
+   "value": "–0.3 to VA +0.3 V",
+   "cite": "L693: AINP or CHn to AGND –0.3 VA +0.3 V"
+  },
+  {
+   "pins": [
+    "CS",
+    "SCLK",
+    "SDI",
+    "GPIO0"
+   ],
+   "what": "absolute maximum digital input voltage to BDGND",
+   "value": "–0.3 to 7 V",
+   "cite": "L695: Digital input voltage to BDGND –0.3 7 V"
+  },
+  {
+   "pins": [
+    "SDO",
+    "GPIO0"
+   ],
+   "what": "absolute maximum digital output voltage to BDGND",
+   "value": "–0.3 to VA + 0.3 V",
+   "cite": "L696: Digital output to BDGND –0.3 VA + 0.3 V"
+  },
+  {
+   "pins": [
+    "REFP",
+    "REFM",
+    "AINP",
+    "AINM",
+    "MXO",
+    "Ch0",
+    "Ch1",
+    "Ch2",
+    "Ch3",
+    "Ch4",
+    "Ch5",
+    "Ch6",
+    "Ch7",
+    "Ch8",
+    "Ch9",
+    "Ch10",
+    "Ch11",
+    "Ch12",
+    "Ch13",
+    "Ch14",
+    "Ch15",
+    "CS",
+    "SCLK",
+    "SDI",
+    "SDO",
+    "GPIO0"
+   ],
+   "what": "absolute maximum input current to any pin except supply pins",
+   "value": "–10 to 10 mA",
+   "cite": "L697: Input current to any pin except supply pins –10 10 mA"
+  },
+  {
+   "pins": [
+    "+VBD"
+   ],
+   "what": "recommended maximum of the digital I/O supply is the analog supply: +VBD must not exceed +VA",
+   "value": "MAX V(+VA)",
+   "cite": "L721: V(+VBD) Digital I/O-supply voltage 1.7 3.3 V(+VA) V"
+  }
+ ],
+ "notes": "The sheet covers DBT 38-pin and 30-pin TSSOP and RHB 32-pin and RGE 24-pin VQFN. Used 'Pin Functions: VQFN Packages' (L560-L674), first column (ADS7953/ADS7957/ADS7961), which is the RHB 32-pin; checked against the RHB drawing on PDF page 5. The table writes the channels Ch0..Ch15; the drawing writes CH0..CH15. Pin 29 is GPIO0 with a second function Alarm (drawing: GPIO). CS is active low (overbar in the drawing). REFM (reference ground) and AINM (ADC input ground) are 'Analog input' in the I/O column, so kind ana. The thermal pad is not in the pin table or the pin drawing; the outline numbers it 33 and Figure 70 draws it as AGND. +VBD recommended maximum is written V(+VA), not a number: vmax 5.25 here is the +VA maximum. The digital output absolute maximum is written against VA (the analog supply), not VBD, in the sheet. Recommended reference voltage V(REF) is 2 to 3 V (L722); there is no absolute maximum row for REFP."
+}

@@ -1,0 +1,388 @@
+{
+ "key": "sky13351",
+ "value": "SKY13351-378LF",
+ "mpn": "SKY13351-378LF",
+ "maker": "Skyworks Solutions",
+ "lcsc": "C129189",
+ "datasheet": {
+  "file": "datasheets/rf/sky13351.pdf",
+  "text": "datasheets/txt/sky13351.txt",
+  "doc": "201132I",
+  "date": "2017-09",
+  "url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/401-500/SKY13351_378LF_201132I.pdf",
+  "cite": [
+   "L59: 201132I • Skyworks Proprietary",
+   "L59: September 8, 2017 1"
+  ],
+  "also": {
+   "S-parameters": "datasheets/rf/sparams/sky13351/ (two .s3p from https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/401-500/)"
+  }
+ },
+ "package": {
+  "name": "MLPD (micro leadframe, dual), 6 pin, 1 x 1 mm, 0.35 mm pitch, with an exposed pad; 0.41 to 0.50 mm high",
+  "pins": 6,
+  "exposed_pad": "the text does not say what to connect it to. In the maker's land pattern (figure 12, a picture) the 'exposed soldering area' is a centre strip in one piece with the land of pin 2, GND",
+  "kicad_footprint": null,
+  "kicad_note": "Package_DFN_QFN:Nisshinbo_DFN-6_1EP_1x1mm_P0.35mm has the same body, the 0.35 mm pitch, 0.33 x 0.15 mm lands like figure 12's, and its centre copper is also numbered 2; but it was drawn for another maker's part and its centre shape (0.30 x 0.35 mm with stubs) is not the Skyworks strip (0.21 mm wide, narrowing to 0.13 and 0.10 mm, running the height of the part and joined to pin 2). Not a checked match: compare with figure 12 before use",
+  "cite": [
+   "L21: Ultra-miniature, MLPD (6-pin, 1 x 1 mm) package",
+   "L30: The switch is manufactured in a compact, 1 x 1 mm, 6-pin",
+   "L32: exposed pad plastic Micro Leadframe Package Dual (MLPD)",
+   "L52: Figure 2. SKY13351-378LF Pinout",
+   "L488: Figure 14. SKY13351-378LF Package Dimensions",
+   "L418: Figure 12. SKY13351-378LF PCB Layout Footprint"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUTPUT1",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF port; must be DC blocked",
+   "cite": [
+    "L66: 1 OUTPUT1 RF port. Must be DC blocked.",
+    "L41: OUTPUT1 1 6 VCTL1"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L67: 2 GND Ground 5 INPUT RF port. Must be DC blocked",
+    "L44: GND 2 5 INPUT"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "OUTPUT2",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF port; must be DC blocked",
+   "cite": [
+    "L68: 3 OUTPUT2 RF port. Must be DC blocked.",
+    "L47: OUTPUT2 3 4 VCTL2"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "VCTL2",
+   "kind": "in",
+   "domain": null,
+   "note": "control: high gives the INPUT to OUTPUT1 path",
+   "cite": [
+    "L66: 4 VCTL2 DC control voltage",
+    "L310: 0 1 Insertion loss Isolation"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "INPUT",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF common port; must be DC blocked",
+   "cite": [
+    "L67: 5 INPUT RF port. Must be DC blocked",
+    "L25: connecting the RF common port (INPUT, pin 5) to either the"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "VCTL1",
+   "kind": "in",
+   "domain": null,
+   "note": "control: high gives the INPUT to OUTPUT2 path",
+   "cite": [
+    "L68: 6 VCTL1 DC control voltage",
+    "L309: 1 0 Isolation Insertion loss"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "exposed pad; one piece with pin 2 in the maker's land pattern (a picture); not in the pin table",
+   "cite": [
+    "L32: exposed pad plastic Micro Leadframe Package Dual (MLPD)",
+    "L418: Figure 12. SKY13351-378LF PCB Layout Footprint"
+   ]
+  }
+ ],
+ "supplies": {},
+ "logic": [
+  {
+   "pins": [
+    "VCTL1",
+    "VCTL2"
+   ],
+   "domain": null,
+   "vih": {
+    "v": 1.8
+   },
+   "vil": {
+    "v": 0.2
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated (there is no supply pin; the control pins power the switch)",
+   "clamp_ma": null,
+   "note": "fixed levels: high 1.8 to 5.0 V (2.7 V typical), low 0 to 0.2 V; 5 uA typ. The absolute-maximum table has NO control-voltage row: 5.0 V is the recommended maximum and nothing higher is stated. A 1.8 V high is allowed but costs about 8 dB of power handling (P0.5dB +22 against +30 dBm at 2.45 GHz)",
+   "cite": [
+    "L109: high VCTL_H 1.8 5.0 V",
+    "L108: low VCTL_L 0 0.2 V",
+    "L156: High VCTL_H 1.8 2.7 5.0 V",
+    "L155: Low VCTL_L 0 0.2 V",
+    "L136: @ 2.45 GHz +21 +22 dBm",
+    "L138: @ 2.45 GHz +29 +30 dBm"
+   ]
+  }
+ ],
+ "current": {},
+ "defaults": "with both controls low (as at power-up before they are driven) the switch is in 'an undefined state', which the data sheet says will not damage it; neither path is promised; L312: Any state other than described in this table places the switch into an undefined state.",
+ "sequencing": "not stated in the data sheet (no supply pin; looked for 'sequenc', 'power')",
+ "traps": [
+  "the truth table crosses the numbers: VCTL1 high (VCTL2 low) puts INPUT to OUTPUT1 in ISOLATION and INPUT to OUTPUT2 in insertion loss. L308: VCTL1 (Pin 6) VCTL2 (Pin 4) INPUT to OUTPUT1 Path INPUT to OUTPUT2 Path; L309: 1 0 Isolation Insertion loss; L310: 0 1 Insertion loss Isolation",
+  "L28: The switch is “reflective short” on the isolated port. -- it is a reflective switch: the unselected port is a short, not 50 ohm",
+  "the two controls must be complementary; 0-0 and 1-1 are undefined, so there is no all-off state. L312: Any state other than described in this table places the switch into an undefined state.; L313: An undefined state will not damage the device.",
+  "power handling follows the control voltage: with a 1.8 V high the 0.5 dB compression point is +22 dBm (2.45 GHz), and figure 7 puts the 0.1 dB point at 5.2 to 5.8 GHz near +18 dBm; 2.7 V gives +30 and about +26.5 dBm. L136: @ 2.45 GHz +21 +22 dBm; L138: @ 2.45 GHz +29 +30 dBm; L272: Figure 7. Compression vs Control Voltage Figure 8. 802.11g EVM vs Output Power @ 2.45 GHz,",
+  "all three RF ports must be DC blocked, and the maker's board bypasses each control line with 33 pF. L66: 1 OUTPUT1 RF port. Must be DC blocked.; L355: C4 and C6 are bypass capacitors (33 pF)",
+  "no absolute maximum is given for the control pins (the table lists input power and temperatures only). L84: Input power: PIN; L109: high VCTL_H 1.8 5.0 V",
+  "1 x 1 mm package at 0.35 mm pitch, with an exposed strip that the maker's land pattern joins to pin 2. L21: Ultra-miniature, MLPD (6-pin, 1 x 1 mm) package; L418: Figure 12. SKY13351-378LF PCB Layout Footprint",
+  "isolation at 5.8 GHz is 22 dB minimum, 26 dB typical, and falling toward 6 GHz (25 dB there in figure 4). L128: 3.0 to 6.0 GHz 22 26 dB; L204: Figure 4. Typical Isolation"
+ ],
+ "figures": {
+  "insertion loss 5.8 GHz": {
+   "value": 0.5,
+   "typ": 0.5,
+   "max": 0.65,
+   "unit": "dB",
+   "cond": "table row 3.0 to 6.0 GHz, VCTL = 0 V and +2.7 V, +25 C, PIN = 0 dBm, 50 ohm",
+   "cite": [
+    "L126: 3.0 to 6.0 GHz 0.50 0.65 dB",
+    "L125: Insertion loss IL 0.02 to 3.0 GHz 0.35 0.50 dB",
+    "L122: (VCTL = 0 V and +2.7 V, TOP = +25 C, PIN = 0 dBm, Characteristic"
+   ]
+  },
+  "insertion loss 5.8 GHz, from figure 3": {
+   "value": 0.56,
+   "unit": "dB",
+   "cond": "read from figure 3 (typical insertion loss, 2 to 6 GHz) at 5.8 GHz, both paths together, +/- 0.03 dB; 100 pF blocks, 33 pF bypass",
+   "cite": [
+    "L204: Figure 3. Typical Insertion Loss Figure 4. Typical Isolation",
+    "L171: (VCTL = 0 V and +2.7 V, TOP = +25 C, PIN = 0 dBm, Characteristic",
+    "L172: Bypass Capacitors = 33 pF, Unless Otherwise Noted)"
+   ]
+  },
+  "insertion loss 5.8 GHz, from the S-parameter files": {
+   "value": {
+    "INPUT to OUTPUT1": 0.47,
+    "INPUT to OUTPUT2": 0.47
+   },
+   "unit": "dB",
+   "cond": "3.0 V control. Port order worked out from the data and the file names: port 1 is INPUT (the low-loss partner in both files), port 2 is OUTPUT1 (through in the 'Input_Output1' file) and port 3 is OUTPUT2 (through in 'Input_Output2'). The files do not say which control pin is high for each",
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/sky13351/SKY13351_Vdd_0mV_Vctrl_3000mV_Input_Output1_25C.s3p and ..._Input_Output2_25C.s3p (Skyworks' files from the product page, 3-port, 0.02 to 6 GHz; the names give 0 V and 3.0 V control and 25 C; the header says 'Number_Units = 2' and is dated 2025/12/03)"
+  },
+  "isolation 5.8 GHz": {
+   "value": 26,
+   "min": 22,
+   "typ": 26,
+   "unit": "dB",
+   "cond": "table row 3.0 to 6.0 GHz, VCTL = 0 V and +2.7 V, +25 C, PIN = 0 dBm, 50 ohm",
+   "cite": [
+    "L128: 3.0 to 6.0 GHz 22 26 dB",
+    "L127: Isolation Iso 0.02 to 3.0 GHz 22 24 dB",
+    "L122: (VCTL = 0 V and +2.7 V, TOP = +25 C, PIN = 0 dBm, Characteristic"
+   ]
+  },
+  "isolation 5.8 GHz, from figure 4": {
+   "value": 26.5,
+   "unit": "dB",
+   "cond": "read from figure 4 (typical isolation) at 5.8 GHz, +/- 1 dB; the curve peaks near 32 dB at 4.7 GHz and is back to 25 dB at 6.0 GHz",
+   "cite": "L204: Figure 4. Typical Isolation"
+  },
+  "isolation 5.8 GHz, from the S-parameter files": {
+   "value": {
+    "INPUT to the off port, OUTPUT1 on": 28.0,
+    "INPUT to the off port, OUTPUT2 on": 27.9,
+    "on port to off port, OUTPUT1 on": 29.9,
+    "on port to off port, OUTPUT2 on": 29.7
+   },
+   "unit": "dB",
+   "cond": "3.0 V control. Port order worked out from the data and the file names: port 1 is INPUT (the low-loss partner in both files), port 2 is OUTPUT1 (through in the 'Input_Output1' file) and port 3 is OUTPUT2 (through in 'Input_Output2'). The files do not say which control pin is high for each",
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/sky13351/SKY13351_Vdd_0mV_Vctrl_3000mV_Input_Output1_25C.s3p and ..._Input_Output2_25C.s3p (Skyworks' files from the product page, 3-port, 0.02 to 6 GHz; the names give 0 V and 3.0 V control and 25 C; the header says 'Number_Units = 2' and is dated 2025/12/03)"
+  },
+  "return loss 5.8 GHz, insertion loss state": {
+   "value": 15,
+   "typ": 15,
+   "unit": "dB",
+   "cond": "table row 3.0 to 6.0 GHz, typical; figure 5 reads about 14.5 dB at 5.8 GHz, +/- 1 dB; the S-parameter files give 24.4 and 22.2 dB at INPUT",
+   "cite": [
+    "L130: 3.0 to 6.0 GHz 15 dB",
+    "L129: Return loss (insertion loss state) 0.02 to 3.0 GHz 25 dB",
+    "L238: Figure 5. Typical Return Loss Figure 6. Compression vs Control Voltage",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky13351/SKY13351_Vdd_0mV_Vctrl_3000mV_Input_Output1_25C.s3p and ..._Input_Output2_25C.s3p (Skyworks' files from the product page, 3-port, 0.02 to 6 GHz; the names give 0 V and 3.0 V control and 25 C; the header says 'Number_Units = 2' and is dated 2025/12/03)"
+   ]
+  },
+  "absorptive": {
+   "value": "no: reflective. 'The switch is \"reflective short\" on the isolated port'",
+   "unit": "",
+   "cond": "the S-parameter files show the off port returning all but 1.4 dB at 5.8 GHz",
+   "cite": [
+    "L28: The switch is “reflective short” on the isolated port.",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky13351/SKY13351_Vdd_0mV_Vctrl_3000mV_Input_Output1_25C.s3p and ..._Input_Output2_25C.s3p (Skyworks' files from the product page, 3-port, 0.02 to 6 GHz; the names give 0 V and 3.0 V control and 25 C; the header says 'Number_Units = 2' and is dated 2025/12/03)"
+   ]
+  },
+  "P0.1dB at 5.2 to 5.8 GHz, from figure 7": {
+   "value": {
+    "1.8 V": 18,
+    "2.7 V": 26.5,
+    "3.0 V": 28,
+    "3.3 V": 29,
+    "4.0 V": 31,
+    "5.0 V": 32.5
+   },
+   "unit": "dBm input, by control voltage",
+   "cond": "the data sheet tabulates no 0.1 dB point; these are where each curve of figure 7 (compression vs control voltage, 5.2 to 5.8 GHz, normalized transmission against input power) crosses -0.1 dB, read off the graph, +/- 1 dB",
+   "cite": "L272: Figure 7. Compression vs Control Voltage Figure 8. 802.11g EVM vs Output Power @ 2.45 GHz,"
+  },
+  "input P0.5dB at 2.45 GHz, 2.7 V control": {
+   "value": 30,
+   "min": 29,
+   "typ": 30,
+   "unit": "dBm",
+   "cond": "the tabulated compression figure: 0.5 dB, at 2.45 GHz only; +26 dBm at 48 MHz",
+   "cite": [
+    "L138: @ 2.45 GHz +29 +30 dBm",
+    "L137: VCTL = 0 and 2.7 V",
+    "L135: 0.5 dB input compression point IP0.5dB VCTL = 0 and 1.8 V",
+    "L140: @ 48 MHz +26 dBm"
+   ]
+  },
+  "input P0.5dB at 2.45 GHz, 1.8 V control": {
+   "value": 22,
+   "min": 21,
+   "typ": 22,
+   "unit": "dBm",
+   "cond": "0.5 dB compression at 2.45 GHz",
+   "cite": [
+    "L136: @ 2.45 GHz +21 +22 dBm",
+    "L135: 0.5 dB input compression point IP0.5dB VCTL = 0 and 1.8 V"
+   ]
+  },
+  "input P0.5dB at 5.2 to 5.8 GHz, from figure 7": {
+   "value": {
+    "1.8 V": 20.5,
+    "2.7 V": 29,
+    "3.0 V": 30.5,
+    "3.3 V": 31.5
+   },
+   "unit": "dBm input, by control voltage",
+   "cond": "where each curve of figure 7 crosses -0.5 dB, read off the graph, +/- 1 dB",
+   "cite": "L272: Figure 7. Compression vs Control Voltage Figure 8. 802.11g EVM vs Output Power @ 2.45 GHz,"
+  },
+  "input IP3 at 5.8 GHz": {
+   "value": 46,
+   "unit": "dBm",
+   "cond": "typical, VCTL = 2.7 V, +20 dBm per tone; +30 dBm at VCTL = 1.8 V",
+   "at_1.8V": 30,
+   "cite": [
+    "L147: VCTL = 2.7 V @ 5.8 GHz +46 dBm",
+    "L146: VCTL = 1.8 V @ 5.8 GHz +30 dBm",
+    "L141: Input IP3 IIP3 PIN = +20 dBm/tone"
+   ]
+  },
+  "switching time": {
+   "value": 100,
+   "unit": "ns",
+   "cond": "typical on/off time, 50% VCTL to 90/10% RF; RF rise/fall (10/90% or 90/10%) 40 ns typ; no maximum given",
+   "rise_fall_ns": 40,
+   "cite": [
+    "L133: On/off time 50% VCTL to 90/10% RF 100 ns",
+    "L132: Rise/fall time 10/90% or 90/10% RF 40 ns"
+   ]
+  },
+  "video feedthrough": {
+   "value": 25,
+   "unit": "mV",
+   "cond": "typical",
+   "cite": "L134: Video feedthrough 25 mV"
+  },
+  "control logic levels": {
+   "value": {
+    "low_min_V": 0,
+    "low_max_V": 0.2,
+    "high_min_V": 1.8,
+    "high_typ_V": 2.7,
+    "high_max_V": 5.0
+   },
+   "unit": "V",
+   "cond": "fixed levels, no supply pin; the specifications are taken at 2.7 V; current 5 uA typ",
+   "cite": [
+    "L155: Low VCTL_L 0 0.2 V",
+    "L156: High VCTL_H 1.8 2.7 5.0 V",
+    "L108: low VCTL_L 0 0.2 V",
+    "L109: high VCTL_H 1.8 5.0 V",
+    "L311: “1” = +1.8 V to +5 V. “0” = 0 V to +0.2 V.",
+    "L157: Supply current ICC VCTL_L = 0 V 5 μA",
+    "L158: VCTL_H = 5 V 5 μA"
+   ]
+  },
+  "truth table": {
+   "value": {
+    "INPUT to OUTPUT1 (pin 1)": "VCTL1 (pin 6) = 0, VCTL2 (pin 4) = 1",
+    "INPUT to OUTPUT2 (pin 3)": "VCTL1 (pin 6) = 1, VCTL2 (pin 4) = 0"
+   },
+   "unit": "",
+   "cond": "as printed in Table 5: the numbers cross, VCTL1 high gives the OUTPUT2 path. The description's words ('a positive voltage applied to either VCTL1 or VCTL2 pins') do not say which control goes with which output, so the table is the only statement. The two must be complementary; anything else is 'an undefined state' that 'will not damage the device'",
+   "cite": [
+    "L308: VCTL1 (Pin 6) VCTL2 (Pin 4) INPUT to OUTPUT1 Path INPUT to OUTPUT2 Path",
+    "L309: 1 0 Isolation Insertion loss",
+    "L310: 0 1 Insertion loss Isolation",
+    "L312: Any state other than described in this table places the switch into an undefined state.",
+    "L313: An undefined state will not damage the device.",
+    "L27: loss path (i.e., a positive voltage applied to either VCTL1 or VCTL2"
+   ]
+  },
+  "DC blocks": {
+   "value": "required on all three RF ports",
+   "unit": "",
+   "cond": "100 pF on the evaluation board (10 nF below 50 MHz), with a 33 pF bypass capacitor on each control line",
+   "cite": [
+    "L66: 1 OUTPUT1 RF port. Must be DC blocked.",
+    "L67: 5 INPUT RF port. Must be DC blocked",
+    "L68: 3 OUTPUT2 RF port. Must be DC blocked.",
+    "L354: C1, C3, and C5 are DC blocking capacitors (100 pF)",
+    "L355: C4 and C6 are bypass capacitors (33 pF)",
+    "L357: Use 10 nF DC blocking capacitors (C1, C3, and C5)"
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 31,
+   "unit": "dBm",
+   "cond": "CW above 500 MHz with 2.7 V control; +32 dBm with 5 V control; for an 802.11g 54 Mbps 64-QAM signal at 5.2 to 5.8 GHz the limit is +25 dBm",
+   "at_5V": 32,
+   "wlan_5.2_to_5.8GHz": 25,
+   "cite": [
+    "L86: >500 MHz, 2.7 V, CW +31 dBm",
+    "L85: >500 MHz, 5 V, CW +32 dBm",
+    "L88: 802.11g, 54 Mbps, 64 QAM, 5.2-5.8 GHz +25 dBm",
+    "L84: Input power: PIN"
+   ]
+  },
+  "supply": {
+   "value": null,
+   "unit": "V",
+   "cond": "there is no supply pin: the control pin that is high powers the switch (5 uA typ)",
+   "cite": [
+    "L157: Supply current ICC VCTL_L = 0 V 5 μA",
+    "L158: VCTL_H = 5 V 5 μA"
+   ]
+  }
+ },
+ "notes": "Transcription a. Pin table from Table 1 and the figure 2 pinout (both in the text), checked against the page image. The truth table was checked against the page image: it is as transcribed, with VCTL1 selecting OUTPUT2. Package and land dimensions are from pictures (figures 12 and 14). The data sheet tabulates a 0.5 dB compression point at 2.45 GHz; the 0.1 dB values at 5.2 to 5.8 GHz are graph readings from figure 7."
+}

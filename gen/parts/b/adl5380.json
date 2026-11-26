@@ -1,0 +1,215 @@
+{
+ "key": "adl5380",
+ "mpn": "ADL5380ACPZ-R7",
+ "package": {
+  "name": "24-Lead LFCSP (4mm x 4mm w/ EP), CP-24-8",
+  "pins": 24,
+  "exposed_pad": "Exposed Pad. The exposed pad should be connected to a low impedance thermal and electrical ground plane.",
+  "cite": "L1059: ADL5380ACPZ-R7 -40°C to +85°C 24-Lead LFCSP (4mm x 4mm w/ EP)"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND3",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "2",
+   "name": "GND1",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "3",
+   "name": "IHI",
+   "kind": "ana",
+   "cite": "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs."
+  },
+  {
+   "num": "4",
+   "name": "ILO",
+   "kind": "ana",
+   "cite": "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs."
+  },
+  {
+   "num": "5",
+   "name": "GND1",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "6",
+   "name": "VCC1",
+   "kind": "pwr",
+   "cite": "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply."
+  },
+  {
+   "num": "7",
+   "name": "ENBL",
+   "kind": "in",
+   "cite": "L234: 7 ENBL Enable Control."
+  },
+  {
+   "num": "8",
+   "name": "GND4",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "9",
+   "name": "LOIP",
+   "kind": "ana",
+   "cite": "L236: 9, 10 LOIP, LOIN Local Oscillator Input. Pins must be ac-coupled."
+  },
+  {
+   "num": "10",
+   "name": "LOIN",
+   "kind": "ana",
+   "cite": "L236: 9, 10 LOIP, LOIN Local Oscillator Input. Pins must be ac-coupled."
+  },
+  {
+   "num": "11",
+   "name": "GND4",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "12",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L241: 12 NC No Connect. Do not connect to this pin."
+  },
+  {
+   "num": "13",
+   "name": "VCC2",
+   "kind": "pwr",
+   "cite": "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply."
+  },
+  {
+   "num": "14",
+   "name": "GND2",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "15",
+   "name": "QLO",
+   "kind": "ana",
+   "cite": "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs."
+  },
+  {
+   "num": "16",
+   "name": "QHI",
+   "kind": "ana",
+   "cite": "L229: 3, 4, 15, 16 IHI, ILO, QLO, QHI I Channel and Q Channel Mixer Baseband Outputs."
+  },
+  {
+   "num": "17",
+   "name": "GND2",
+   "kind": "gnd",
+   "cite": "L227: 1, 2, 5, 8, 11, 14, 17, GND1, GND2, GND3, GND4 Ground Connect."
+  },
+  {
+   "num": "18",
+   "name": "GND3",
+   "kind": "gnd",
+   "cite": "L228: 18, 20, 23"
+  },
+  {
+   "num": "19",
+   "name": "ADJ",
+   "kind": "ana",
+   "cite": "L242: 19 ADJ A resistor to VS that optimizes third-order intercept."
+  },
+  {
+   "num": "20",
+   "name": "GND3",
+   "kind": "gnd",
+   "cite": "L228: 18, 20, 23"
+  },
+  {
+   "num": "21",
+   "name": "RFIN",
+   "kind": "ana",
+   "cite": "L245: 21, 22 RFIN, RFIP RF Input."
+  },
+  {
+   "num": "22",
+   "name": "RFIP",
+   "kind": "ana",
+   "cite": "L245: 21, 22 RFIN, RFIP RF Input."
+  },
+  {
+   "num": "23",
+   "name": "GND3",
+   "kind": "gnd",
+   "cite": "L228: 18, 20, 23"
+  },
+  {
+   "num": "24",
+   "name": "VCC3",
+   "kind": "pwr",
+   "cite": "L232: 6, 13, 24 VCC1, VCC2, VCC3 Supply."
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "cite": "L249: EP Exposed Pad. The exposed pad should be connected to a low impedance thermal and electrical ground"
+  }
+ ],
+ "supplies": {
+  "VCC1": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V"
+   ]
+  },
+  "VCC2": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V"
+   ]
+  },
+  "VCC3": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L112: Voltage 4.75 5.25 V",
+    "L111: POWER SUPPLIES VS = VCC1, VCC2, VCC3",
+    "L196: Supply Voltage: VCC1, VCC2, VCC3 5.5 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "LOIP",
+    "LOIN"
+   ],
+   "what": "absolute maximum LO input power",
+   "value": "13 dBm (re: 50 Ω)",
+   "cite": "L197: LO Input Power 13 dBm (re: 50 Ω)"
+  },
+  {
+   "pins": [
+    "RFIN",
+    "RFIP"
+   ],
+   "what": "absolute maximum RF input power",
+   "value": "15 dBm (re: 50 Ω)",
+   "cite": "L198: RF Input Power 15 dBm (re: 50 Ω)"
+  }
+ ],
+ "notes": "One package (24-lead LFCSP, CP-24-8). The pin drawing (Figure 2) is an image that the text file does not carry; read PDF page 6. Table 3 lists the ten ground pins together as 'GND1, GND2, GND3, GND4' without saying which is which; from the drawing: 1 GND3, 2 GND1, 5 GND1, 8 GND4, 11 GND4, 14 GND2, 17 GND2, 18 GND3, 20 GND3, 23 GND3. Also from the drawing: 3 IHI, 4 ILO, 15 QLO, 16 QHI, 6 VCC1, 13 VCC2, 24 VCC3, 9 LOIP, 10 LOIN, 21 RFIN, 22 RFIP, in the same order as Table 3 writes them. ENBL: pulled low (or grounded/left open, L617) the part is fully enabled; high partially powers down. NC pin 12: do not connect. ADJ takes a resistor to VS (1.5 kΩ below 3 GHz, 200 Ω for 3 to 4 GHz, open above 5 GHz). No absolute maximum rows for ENBL, ADJ or the baseband outputs (ENBL logic high min 2.5 V, low max 1.7 V, L119-L120; baseband peak output current 12 mA each pin, L110)."
+}

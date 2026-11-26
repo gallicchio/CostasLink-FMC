@@ -1,0 +1,156 @@
+{
+ "key": "cdclvd1204",
+ "mpn": "CDCLVD1204RGTR",
+ "package": {
+  "name": "RGT Package 16-Pin VQFN (3.00mm × 3.00mm)",
+  "pins": 16,
+  "exposed_pad": "Thermal Pad: must be soldered down; a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB",
+  "cite": "L996: CDCLVD1204RGTR Active Production VQFN (RGT) | 16 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L147: 1 GND G Device ground"
+  },
+  {
+   "num": "2",
+   "name": "IN_SEL",
+   "kind": "in",
+   "cite": "L149: 2 IN_SEL I"
+  },
+  {
+   "num": "3",
+   "name": "INP1",
+   "kind": "lvds_in",
+   "cite": "L151: 3, 4 INP1, INN1 I Differential redundant input pair or single-ended input"
+  },
+  {
+   "num": "4",
+   "name": "INN1",
+   "kind": "lvds_in",
+   "cite": "L151: 3, 4 INP1, INN1 I Differential redundant input pair or single-ended input"
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "cite": "L152: 5 VCC P 2.5-V supply for the device"
+  },
+  {
+   "num": "6",
+   "name": "INP0",
+   "kind": "lvds_in",
+   "cite": "L153: 6, 7 INP0, INN0 I Differential input pair or single-ended input"
+  },
+  {
+   "num": "7",
+   "name": "INN0",
+   "kind": "lvds_in",
+   "cite": "L153: 6, 7 INP0, INN0 I Differential input pair or single-ended input"
+  },
+  {
+   "num": "8",
+   "name": "VAC_REF",
+   "kind": "ana",
+   "cite": "L155: 8 VAC_REF O"
+  },
+  {
+   "num": "9",
+   "name": "OUTP0",
+   "kind": "lvds_out",
+   "cite": "L157: 9, 10 OUTP0, OUTN0 O Differential LVDS output pair number 0"
+  },
+  {
+   "num": "10",
+   "name": "OUTN0",
+   "kind": "lvds_out",
+   "cite": "L157: 9, 10 OUTP0, OUTN0 O Differential LVDS output pair number 0"
+  },
+  {
+   "num": "11",
+   "name": "OUTP1",
+   "kind": "lvds_out",
+   "cite": "L158: 11,12 OUTP1, OUTN1 O Differential LVDS output pair number 1"
+  },
+  {
+   "num": "12",
+   "name": "OUTN1",
+   "kind": "lvds_out",
+   "cite": "L158: 11,12 OUTP1, OUTN1 O Differential LVDS output pair number 1"
+  },
+  {
+   "num": "13",
+   "name": "OUTP2",
+   "kind": "lvds_out",
+   "cite": "L159: 13,14 OUTP2, OUTN2 O Differential LVDS output pair number 2"
+  },
+  {
+   "num": "14",
+   "name": "OUTN2",
+   "kind": "lvds_out",
+   "cite": "L159: 13,14 OUTP2, OUTN2 O Differential LVDS output pair number 2"
+  },
+  {
+   "num": "15",
+   "name": "OUTP3",
+   "kind": "lvds_out",
+   "cite": "L160: 15,16 OUTP3, OUTN3 O Differential LVDS output pair number 3"
+  },
+  {
+   "num": "16",
+   "name": "OUTN3",
+   "kind": "lvds_out",
+   "cite": "L160: 15,16 OUTP3, OUTN3 O Differential LVDS output pair number 3"
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "gnd",
+   "cite": "L124: Thermal Pad"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.375,
+   "vmax": 2.625,
+   "absmax": 2.8,
+   "cite": [
+    "L200: VCC Device supply voltage 2.375 2.5 2.625 V",
+    "L176: Supply voltage, VCC –0.3 2.8 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN_SEL",
+    "INP0",
+    "INN0",
+    "INP1",
+    "INN1"
+   ],
+   "what": "absolute maximum input voltage, VI",
+   "value": "–0.2 to VCC + 0.2 V",
+   "cite": "L177: Input voltage, VI –0.2 VCC + 0.2 V"
+  },
+  {
+   "pins": [
+    "OUTP0",
+    "OUTN0",
+    "OUTP1",
+    "OUTN1",
+    "OUTP2",
+    "OUTN2",
+    "OUTP3",
+    "OUTN3",
+    "VAC_REF"
+   ],
+   "what": "absolute maximum output voltage, VO",
+   "value": "–0.2 to VCC + 0.2 V",
+   "cite": "L178: Output voltage, VO –0.2 VCC + 0.2 V"
+  }
+ ],
+ "notes": "One package only (RGT, 16-pin VQFN); Table 4-1 used, checked against Figure 4-1. The thermal pad is not in Table 4-1; L852-L855 say it is the primary heat path, must be soldered down, with vias to a ground plane (kind gnd on that basis). VAC_REF is a bias voltage output, type O in the sheet (kind ana here); the output-voltage limit is listed against it because the sheet types it O. IN_SEL has an internal 200-kΩ pullup and pulldown (three-level select). Inputs are 'differential input pair or single-ended input'."
+}

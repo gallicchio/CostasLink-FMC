@@ -1,0 +1,836 @@
+{
+  "key": "tps62933f",
+  "value": "TPS62933F",
+  "mpn": "TPS62933FDRLR",
+  "maker": "Texas Instruments",
+  "lcsc": "C5219272",
+  "datasheet": {
+    "file": "datasheets/ti/tps62933.pdf",
+    "text": "datasheets/txt/tps62933.txt",
+    "doc": "SLUSEA4D",
+    "date": "2022-08",
+    "url": "https://www.ti.com/lit/ds/symlink/tps62933f.pdf"
+  },
+  "package": {
+    "name": "DRL, SOT-583 (SOT-5X3), 8 pins, body 1.6 x 2.1 mm, 0.5 mm pitch, 0.6 mm high, no exposed pad",
+    "pins": 8,
+    "exposed_pad": null,
+    "kicad_footprint": "Package_TO_SOT_SMD:SOT-583-8",
+    "cite": [
+      "L2554: TPS62933FDRLR Active Production SOT-5X3 (DRL) | 8",
+      "L152: Figure 7-1. TPS62932, TPS62933, and TPS62933F",
+      "L153: 8-Pin SOT583 DRL Package (Top View)",
+      "L25: TPS6293x SOT583 (8) 1.60 mm × 2.10 mm",
+      "L130: The TPS6293x is in a small SOT583 (1.6 mm × 2.1 mm) package with 0.5-mm pin pitch, and has an optimized",
+      "L2712: 6X 0.5",
+      "L2696: SOT-5X3 - 0.6 mm max height"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "RT",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L160: RT 1 A",
+        "L144: RT 1 8 FB"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "EN",
+      "kind": "in",
+      "domain": "VIN",
+      "cite": [
+        "L163: EN 2 A converter. An external resistor divider can be used to implement an adjustable VIN UVLO",
+        "L146: EN 2 7 SS"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "VIN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L166: VIN 3 P",
+        "L148: VIN 3 6 BST"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L169: GND 4 G controller circuit. Connect to system ground and the ground side of CIN and COUT.",
+        "L150: GND 4 5 SW"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "SW",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L172: SW 5 P",
+        "L150: GND 4 5 SW"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "BST",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L175: BST 6 P",
+        "L148: VIN 3 6 BST"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "SS",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L194: SS/PG 7 minimum soft-start time to approximately 1 ms. Do not float.",
+        "L190: TPS62932, TPS62933, and TPS62933F soft-start control pin. An external capacitor",
+        "L146: EN 2 7 SS",
+        "L152: Figure 7-1. TPS62932, TPS62933, and TPS62933F"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "FB",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L199: FB 8 A",
+        "L144: RT 1 8 FB"
+      ]
+    }
+  ],
+  "supplies": {
+    "VIN": {
+      "vmin": 3.8,
+      "vmax": 30,
+      "absmax": 32,
+      "cite": [
+        "L254: VIN 3.8 30",
+        "L218: VIN –0.3 32"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "domain": "VIN",
+      "vih": {
+        "v": 1.28
+      },
+      "vil": {
+        "v": 1.1
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": 6,
+      "above_rail": null,
+      "off_state": "not stated for VIN at 0 V; EN is rated in volts whatever VIN is (5.5 V recommended maximum, 6 V absolute maximum) and has an internal pull-up current source | L1258: The EN pin has an internal pullup current source, which allows the user to float the EN pin to enable the device.",
+      "clamp_ma": null,
+      "cite": [
+        "L320: VEN_RISE Enable threshold Rising enable threshold 1.21 1.28 V",
+        "L321: VEN_FALL Disable threshold Falling disable threshold 1.1 1.17 V",
+        "L219: Input voltage EN –0.3 6",
+        "L255: EN –0.1 5.5"
+      ]
+    }
+  ],
+  "current": {
+    "VIN": {
+      "typ_ma": 0.125,
+      "max_ma": null,
+      "cond": "non-switching quiescent current of the TPS62933F, EN = 5 V, VFB = 1 V; typical only. The F switches at every load (FCCM), so a running converter draws more than this at no load: no figure is given. Shutdown (VEN = 0 V): 0.002 typ, no maximum",
+      "cite": [
+        "L311: EN = 5 V, VFB = 1 V, TPS62933F 125",
+        "L310: IQ Nonswitching quiescent current",
+        "L313: ISHDN Shutdown supply current VEN = 0 V 2 µA"
+      ]
+    }
+  },
+  "defaults": "With EN left open the converter is enabled by the EN pull-up current. RT is read once when the device is first enabled (floating 500 kHz, GND 1200 kHz, a resistor 200 kHz to 2200 kHz). The output then rises under the soft start set by the SS capacitor, also into a pre-biased output. From then on the F switches continuously at the set frequency at every load | L162: Enable input to the converter. Driving EN high or leaving this pin floating enables the | L1200: The switching frequency is set by the condition of the RT input. The condition of this input is detected when the | L984: After the device is enabled, the output rises smoothly from 0 V to its regulated voltage. | L1340: If the output capacitor is prebiased at start-up, the devices initiate switching and start ramping up only after the | L1590: conditions. During FCCM, the switching frequency is maintained at a constant level over the entire load range,",
+  "sequencing": "No sequencing rule between pins is given. The output must never be above the input, and the input must not fall more than 0.3 V below the output | L2328: • Do not allow the output voltage to exceed the input voltage, nor go below ground. | L2370: TI recommends that the input supply must not be allowed to fall below the output voltage by more than 0.3 | L2371: V. Under such conditions, the output capacitors discharges through the body diode of the high-side power",
+  "traps": [
+    "L1589: The TPS62933F is designed to operate in forced continuous conduction mode (FCCM) under light load => (continues 'conditions. During FCCM, the switching frequency is maintained at a constant level over the entire load range') the F is the fixed-frequency variant: no pulse skipping at light load, lower ripple, poorer light-load efficiency. Its non-switching IQ is 125 uA typ against 12 uA for the plain part (L311)",
+    "L1532: For FCCM version, the inductor current is allowed to go negative. When this current exceed the LS negative => (continues 'current limit ILS_NEG, the LS switch is turned off and HS switch is turned on immediately') the F can carry current backwards, from the output towards the input, up to 1.2 / 2.4 / 3.6 A (L353, there named ILS_NOC). The sheet does not say what the input rail does with that current when the output is held above its set point by another source",
+    "L1438: To reduce EMI, the TPS62932, TPS62933, TPS62933P, and TPS62933O introduce frequency spread spectrum. => the TPS62933F is the one part NOT in this list (nor in the lists at L41, L128 and L997): it has no spread spectrum, so its switching energy stays in narrow lines at fSW and its harmonics. The sheet shows no way to turn the feature on or off on any variant",
+    "L1780: In addition, the SS pin cannot be floated, so a minimum 6.8-nF capacitor must be connected at this pin. => pin 7 of the F is SS (not PG): at least 6.8 nF to GND, about 1 ms; never floating (also L194 and L2327). There is no power-good output on this variant",
+    "L1276: calculate the values of R1 and R2 for a specified UVLO threshold. Once R1 and R2 are settled down, VEN can => (continues 'be calculated by Equation 5, which must be lower than 5.5 V with the maximum VIN.') EN is 5.5 V recommended maximum, 6 V absolute maximum (L255, L219): it must NOT be tied to a 12.6 V input. Leave it open (internal pull-up current), drive it open-drain, or divide VIN so that EN stays under 5.5 V",
+    "L1200: The switching frequency is set by the condition of the RT input. The condition of this input is detected when the => (continues 'device is first enabled. Once the converter is running, the switching frequency selection is fixed and cannot be changed until the next power-on cycle or EN toggle.') RT is sampled once: 9.09 kOhm gives 2100 kHz typ (L380), with no tolerance stated for resistor-set frequencies",
+    "L1252: Under all of these cases, the switching frequency folds back, meaning it is less than that programmed by the RT => the cases listed are light load (PFM, which does not apply to the F), low dropout, minimum on-time and current limit: even the F leaves its fixed frequency in dropout, at minimum on-time (high VIN, low VOUT) and in current limit",
+    "L382: tON_MIN (1) Minimum ON pulse width 70 ns => 70 ns and the 140 ns minimum off-time (L383) are typical values, 'not production tested, specified by design' (L419), with no maximum: a design that needs an on-time close to 70 ns has no guaranteed margin. At 2.1 MHz the period is 476 ns (arithmetic)",
+    "L1918: The recommendations given in Table 10-2 provide typical and minimum values of output capacitance for the => Table 10-2 ('Recommended LC Combination for TPS62933', L1932) stops at 1200 kHz (2.2 uH and 30 uF typical for 3.3 V, 3.3 uH and 20 uF for 5 V) and is titled for the TPS62933: the sheet recommends no inductor or output capacitor for 2.1 MHz, and gives no efficiency, ripple or loop data there. Equation 16 is the only guide",
+    "L1860: The maximum inductance is limited by the minimum current ripple required for the peak current mode control to => (continues 'perform correctly. To avoid subharmonic oscillation, as a rule-of-thumb, the minimum inductor ripple current must be no less than approximately 10% of the device maximum rated current (3 A)') the inductor may not be made arbitrarily large to cut ripple: at least 0.3 A of ripple current is needed",
+    "L1919: given conditions. These values are the effective figures. If the minimum values are to be used, the design must => the output capacitances of Table 10-2 are effective values after DC-bias derating; the maximum output capacitance is referred to an application report (L1921 to L1923)",
+    "L2328: Do not allow the output voltage to exceed the input voltage, nor go below ground. => no back-feeding of the output with the input off, and no negative output",
+    "L2370: TI recommends that the input supply must not be allowed to fall below the output voltage by more than 0.3 => (continues 'V. Under such conditions, the output capacitors discharges through the body diode of the high-side power MOSFET.') if VIN can collapse while VOUT is held up, the sheet asks for a Schottky diode around the converter (L2373)",
+    "L1782: A 0.1-µF ceramic capacitor must be connected between the BST to SW pins for proper operation. TI => BST capacitor 100 nF, X5R or better, 16 V or more (L1784); an optional series resistor must be under 10 Ohm (L1786)",
+    "L2334: Use a 100-nF capacitor connected directly to the VIN and GND pins of the device. See Section 10.2.2.9 for => plus the 10 uF decoupling capacitor of L1947; the path from GND to CIN as short as possible (L169, L170)",
+    "L1843: component damage, so do not allow the inductor to saturate. In any case, the inductor saturation current must => (continues 'not be less than the maximum peak inductor current at full load.') ideally the saturation current is at least the high-side limit, 5.8 A maximum (L1838, L333)",
+    "L1524: Furthermore, if a severe overload or short circuit causes the FB voltage to fall below the VUVP threshold, 65% => an overloaded output goes into hiccup: after 256 us in current limit the converter stops for 10.5 x tSS, then soft-starts again (L1526)",
+    "L2375: In some cases, a transient voltage suppressor (TVS) is used on the input of converters. One class of this => (continues 'device has a snap-back characteristic (thyristor type). The use of a device with this type of characteristic is not recommended.') a snap-back TVS on the input pulls VIN below VOUT when it fires",
+    "L222: SW, transient < 10 ns –3 33 V => absolute maxima: SW 32 V DC (L221) and -3 V to 33 V for transients under 10 ns; BST at most 6 V above SW (L225); FB, SS, RT and EN 6 V (L219 to L227)"
+  ],
+  "figures": {
+    "input voltage, recommended": {
+      "value": [
+        3.8,
+        30
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": [
+        "L254: VIN 3.8 30",
+        "L306: VIN Operation input voltage 3.8 30 V"
+      ]
+    },
+    "input voltage VIN, absolute maximum": {
+      "value": [
+        -0.3,
+        32
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L218: VIN –0.3 32"
+    },
+    "output voltage range": {
+      "value": [
+        0.8,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "set by the FB divider: RFBT = (VOUT - VREF) / VREF x RFBB, VREF = 0.8 V, RFBB 10 kOhm recommended",
+      "cite": [
+        "L259: VOUT 0.8 22 V",
+        "L1197: • VREF is the 0.8 V (the internal reference voltage).",
+        "L1198: • RFBB is 10 kΩ (recommended).",
+        "L1177: Setting RFBB = 10 kΩ and RFBT in the range of 10 kΩ to 300 kΩ is recommended for most applications."
+      ]
+    },
+    "rated output current": {
+      "value": 3,
+      "unit": "A max",
+      "cond": "TPS62933 and TPS62933x, which includes the F",
+      "cite": [
+        "L264: TPS62933, TPS62933x 0 3",
+        "L137: TPS62933F 3A FCCM SS"
+      ]
+    },
+    "feedback voltage VFB": {
+      "value": [
+        [
+          792,
+          800,
+          808
+        ],
+        [
+          788,
+          800,
+          812
+        ],
+        [
+          784,
+          800,
+          816
+        ]
+      ],
+      "unit": "mV; rows of min, typ, max at TJ = 25 C, 0 C to 85 C, -40 C to 150 C",
+      "cond": "",
+      "cite": [
+        "L325: TJ = 25°C 792 800 808 mV",
+        "L326: VFB FB voltage TJ = 0°C to 85°C 788 800 812 mV",
+        "L327: TJ = –40°C to 150°C 784 800 816 mV"
+      ]
+    },
+    "FB input leakage current": {
+      "value": 0.15,
+      "unit": "uA max",
+      "cond": "VFB = 0.8 V",
+      "cite": "L328: IFB Input leakage current VFB = 0.8 V 0.15 μA"
+    },
+    "pin 7 on the TPS62933F": {
+      "value": null,
+      "unit": "",
+      "cond": "SS, the soft-start pin (as on the TPS62932 and the plain TPS62933). The F has NO power-good output: PG on pin 7 is the TPS62933P and TPS62933O. A capacitor of at least 6.8 nF must be on the pin; it must not float",
+      "cite": [
+        "L137: TPS62933F 3A FCCM SS",
+        "L152: Figure 7-1. TPS62932, TPS62933, and TPS62933F",
+        "L146: EN 2 7 SS",
+        "L190: TPS62932, TPS62933, and TPS62933F soft-start control pin. An external capacitor",
+        "L193: details. A minimum 6.8-nF ceramic capacitor must be connected at this pin, which sets the",
+        "L194: minimum soft-start time to approximately 1 ms. Do not float."
+      ]
+    },
+    "light-load behaviour of the TPS62933F": {
+      "value": null,
+      "unit": "",
+      "cond": "forced continuous conduction (FCCM): no pulse skipping and no diode emulation; the switching frequency stays constant over the entire load range and the inductor current is allowed to go negative, at the cost of light-load efficiency",
+      "cite": [
+        "L1589: The TPS62933F is designed to operate in forced continuous conduction mode (FCCM) under light load",
+        "L1590: conditions. During FCCM, the switching frequency is maintained at a constant level over the entire load range,",
+        "L1591: which is suitable for applications requiring tight control of the switching frequency and output voltage ripple at",
+        "L1592: the cost of lower efficiency under light load.",
+        "L1561: • Forced continuous conduction mode (FCCM) with fixed switching frequency even at light load",
+        "L1532: For FCCM version, the inductor current is allowed to go negative.",
+        "L17: The TPS62933F operates in forced",
+        "L18: continuous current modulation which maintains",
+        "L19: lower output ripple during all load conditions."
+      ]
+    },
+    "frequency spread spectrum on the TPS62933F": {
+      "value": null,
+      "unit": "",
+      "cond": "NONE. Every statement of the feature lists the TPS62932, TPS62933, TPS62933P and TPS62933O and leaves the F out (features, description, overview, section 9.3.10). The F switches at one fixed frequency; the +-6 % dither of the electrical table belongs to the other four. The sheet never says in so many words 'the TPS62933F has no spread spectrum'",
+      "cite": [
+        "L40: EMI friendly with frequency spread spectrum",
+        "L41: (TPS62932, TPS62933, TPS62933P and",
+        "L42: TPS62933O)",
+        "L128: The TPS62932, TPS62933, TPS62933P and TPS62933O are featured",
+        "L129: with frequency spread spectrum, which helps with lowering down EMI noise.",
+        "L996: The TPS62932,",
+        "L997: TPS62933, TPS62933P, and TPS62933O also have a frequency spread spectrum feature, which helps with",
+        "L1438: To reduce EMI, the TPS62932, TPS62933, TPS62933P, and TPS62933O introduce frequency spread spectrum."
+      ]
+    },
+    "quiescent current, non-switching, TPS62933F": {
+      "value": 125,
+      "unit": "uA typ",
+      "cond": "EN = 5 V, VFB = 1 V; typical only, no maximum. In FCCM the part switches at every load, so the input current of a working converter at no load is higher than this; the sheet gives no figure for it (the plain part's row is 12 uA)",
+      "cite": [
+        "L311: EN = 5 V, VFB = 1 V, TPS62933F 125",
+        "L310: IQ Nonswitching quiescent current",
+        "L307: EN = 5 V, VFB = 0.85 V, TPS62932,"
+      ]
+    },
+    "shutdown supply current": {
+      "value": 2,
+      "unit": "uA typ",
+      "cond": "VEN = 0 V; no maximum given",
+      "cite": "L313: ISHDN Shutdown supply current VEN = 0 V 2 µA"
+    },
+    "low-side reverse (negative) current limit, TPS62933F": {
+      "value": [
+        1.2,
+        2.4,
+        3.6
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "ILS_NOC in the table, ILS_NEG in the text: when the negative inductor current exceeds it the low-side switch is turned off and the high-side switch turned on immediately",
+      "cite": [
+        "L353: ILS_NOC Reverse current limit TPS62933F 1.2 2.4 3.6 A",
+        "L1532: For FCCM version, the inductor current is allowed to go negative. When this current exceed the LS negative",
+        "L1533: current limit ILS_NEG, the LS switch is turned off and HS switch is turned on immediately, which is used to protect",
+        "L1534: the LS switch from excessive negative current."
+      ]
+    },
+    "high-side MOSFET peak current limit": {
+      "value": [
+        4.2,
+        5,
+        5.8
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "TPS62933 and TPS62933x",
+      "cite": [
+        "L333: TPS62933 and TPS62933x 4.2 5 5.8",
+        "L334: IHS_LIMIT High-side MOSFET current limit"
+      ]
+    },
+    "low-side MOSFET valley current limit": {
+      "value": [
+        2.9,
+        3.8,
+        4.5
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "TPS62933 and TPS62933x",
+      "cite": [
+        "L350: TPS62933 and TPS62933x 2.9 3.8 4.5",
+        "L351: ILS_LIMIT Low-side MOSFET current limit"
+      ]
+    },
+    "minimum on-time": {
+      "value": 70,
+      "unit": "ns typ",
+      "cond": "tON_MIN; not production tested, specified by design; no maximum given",
+      "cite": [
+        "L382: tON_MIN (1) Minimum ON pulse width 70 ns",
+        "L419: (1) Not production tested, specified by design.",
+        "L1368: Minimum on time (tON_MIN) is the smallest duration of time that the high-side switch can be on. tON_MIN is typically",
+        "L1369: 70 ns in the TPS6293x."
+      ]
+    },
+    "minimum off-time": {
+      "value": 140,
+      "unit": "ns typ",
+      "cond": "tOFF_MIN; not production tested, specified by design; no maximum given",
+      "cite": [
+        "L383: tOFF_MIN (1) Minimum OFF pulse width 140 ns",
+        "L419: (1) Not production tested, specified by design.",
+        "L1370: tOFF_MIN is typically 140 ns."
+      ]
+    },
+    "maximum on-time": {
+      "value": 7,
+      "unit": "us typ",
+      "cond": "on-time extension in dropout; lowest frequency about 140 kHz; maximum duty cycle 98 %",
+      "cite": [
+        "L384: tON_MAX (1) Maximum ON pulse width 7 μs",
+        "L1608: of about 140 kHz, the period is equal to tON_MAX + tOFF_MIN (7.14 μS typical). In this condition, the difference",
+        "L1004: The devices support the maximum 98% duty"
+      ]
+    },
+    "duty-cycle limits without frequency foldback (Equations 7 to 10)": {
+      "value": null,
+      "unit": "",
+      "cond": "DMIN = tON_MIN x fSW; DMAX = 1 - tOFF_MIN x fSW; VIN_MAX = VOUT / (fSW x tON_MIN); VIN_MIN = VOUT / (1 - fSW x tOFF_MIN). (The minus signs print as 'F' in the text file.) Beyond these limits the frequency folds back, also on the F",
+      "cite": [
+        "L1374: DMIN = t ON _MIN × fSW (7)",
+        "L1378: DMAX = 1 F t OFF _MIN × fSW (8)",
+        "L1383: VIN_MAX =",
+        "L1384: fSW × t ON _MIN (9)",
+        "L1396: VIN_MIN =",
+        "L1397: 1 F fSW × t OFF _MIN (10)",
+        "L1399: In TPS6293x, a frequency foldback scheme is employed once tON_MIN or tOFF_MIN is triggered, which can extend",
+        "L1401: The on time decreases while VIN voltage increases. Once the on time decreases to tON_MIN, the switching",
+        "L1402: frequency starts to decrease while VIN continues to go up, which lowers the duty cycle further to keep VOUT in"
+      ]
+    },
+    "RT resistor for 2.1 MHz": {
+      "value": 9.09,
+      "unit": "kOhm",
+      "cond": "the electrical table's test point: RT = 9.09 kOhm gives 2100 kHz typical. ARITHMETIC: the sheet's own Equation 2, fSW(kHz) = 17293 x RT(kOhm)^-0.942 (an image on PDF page 20, absent from the text file), gives 2162 kHz for 9.09 kOhm and asks for 9.38 kOhm for 2100 kHz: table and equation differ by about 3 %",
+      "cite": [
+        "L380: RT = 9.09 kΩ 2100",
+        "L378: fSW Switching center frequency",
+        "L1223: RT to GND 8.9 kΩ to 111 kΩ 200 kHz to 2200 kHz",
+        "L1204: resistor. See Equation 2.",
+        "L1217: • RT is the value of RT timing resistor in kΩ.",
+        "L1218: • fSW is the switching frequency in kHz."
+      ]
+    },
+    "switching frequency tolerance": {
+      "value": [
+        [
+          450,
+          500,
+          550
+        ],
+        [
+          1000,
+          1200,
+          1350
+        ]
+      ],
+      "unit": "kHz; min, typ, max with RT floating, then with RT = GND",
+      "cond": "limits are given ONLY for the two pin-strapped settings (+-10 %, and -17 % / +12.5 %). With an RT resistor only typical values are printed (310 kHz at 71.5 kOhm, 2100 kHz at 9.09 kOhm): no tolerance is specified for 2.1 MHz. The range with a resistor is 200 kHz to 2200 kHz (8.9 kOhm to 111 kOhm), so 2.1 MHz is within 5 % of the top of the range. RT is read once, at enable",
+      "cite": [
+        "L376: RT = floating 450 500 550",
+        "L377: RT = GND 1000 1200 1350",
+        "L379: RT = 71.5 kΩ 310",
+        "L380: RT = 9.09 kΩ 2100",
+        "L1223: RT to GND 8.9 kΩ to 111 kΩ 200 kHz to 2200 kHz",
+        "L1200: The switching frequency is set by the condition of the RT input. The condition of this input is detected when the",
+        "L1201: device is first enabled. Once the converter is running, the switching frequency selection is fixed and cannot be"
+      ]
+    },
+    "12.6 V in, 3.8 V out at 2.1 MHz: on-time and off-time (ARITHMETIC)": {
+      "value": [
+        143.6,
+        332.6
+      ],
+      "unit": "ns; on-time, off-time; ARITHMETIC from the ideal duty cycle",
+      "cond": "D = VOUT / VIN = 3.8 / 12.6 = 0.3016; tON = D / fSW = 0.3016 / 2.1 MHz = 143.6 ns, against tON_MIN = 70 ns typ: respected, by a factor of 2.05. tOFF = (1 - D) / fSW = 332.6 ns, against tOFF_MIN = 140 ns typ: respected. Equation 9: VIN_MAX = 3.8 / (2.1 MHz x 70 ns) = 25.9 V, above 12.6 V. Equation 10: VIN_MIN = 3.8 / (1 - 2.1 MHz x 140 ns) = 5.38 V. The duty cycle is the lossless one; tON_MIN and tOFF_MIN are typical values without limits, and the frequency at 9.09 kOhm has no stated tolerance (at 2.1 MHz + 10 % the on-time would be 130.6 ns)",
+      "cite": [
+        "L382: tON_MIN (1) Minimum ON pulse width 70 ns",
+        "L383: tOFF_MIN (1) Minimum OFF pulse width 140 ns",
+        "L1374: DMIN = t ON _MIN × fSW (7)",
+        "L1384: fSW × t ON _MIN (9)",
+        "L1397: 1 F fSW × t OFF _MIN (10)",
+        "L380: RT = 9.09 kΩ 2100"
+      ]
+    },
+    "12.6 V in, 5.6 V out at 2.1 MHz: on-time and off-time (ARITHMETIC)": {
+      "value": [
+        211.6,
+        264.6
+      ],
+      "unit": "ns; on-time, off-time; ARITHMETIC from the ideal duty cycle",
+      "cond": "D = 5.6 / 12.6 = 0.4444; tON = 211.6 ns, against 70 ns typ: respected, by a factor of 3.02. tOFF = 264.6 ns, against 140 ns typ: respected. Equation 9: VIN_MAX = 5.6 / (2.1 MHz x 70 ns) = 38.1 V (beyond the part's 30 V). Equation 10: VIN_MIN = 5.6 / (1 - 2.1 MHz x 140 ns) = 7.93 V: below about that input the frequency starts to fold back. Same caveats as the 3.8 V entry",
+      "cite": [
+        "L382: tON_MIN (1) Minimum ON pulse width 70 ns",
+        "L383: tOFF_MIN (1) Minimum OFF pulse width 140 ns",
+        "L1374: DMIN = t ON _MIN × fSW (7)",
+        "L1384: fSW × t ON _MIN (9)",
+        "L1397: 1 F fSW × t OFF _MIN (10)",
+        "L380: RT = 9.09 kΩ 2100"
+      ]
+    },
+    "recommended L and COUT at the highest tabulated frequency, 1200 kHz (Table 10-2)": {
+      "value": [
+        [
+          3.3,
+          2.2,
+          30,
+          10
+        ],
+        [
+          5,
+          3.3,
+          20,
+          10
+        ]
+      ],
+      "unit": "rows of VOUT V, typical inductor uH, typical effective COUT uF, minimum effective COUT uF",
+      "cond": "Table 10-2 has rows only at 500 kHz and 1200 kHz (and 12 V at 500 kHz): NOTHING is tabulated for 2.1 MHz, and the table is titled for the TPS62933. The capacitances are effective values after DC-bias derating; the minimum needs testing over all conditions",
+      "cite": [
+        "L1938: 1200 2.2 30 10",
+        "L1937: 3.3 31.3 10.0",
+        "L1941: 1200 3.3 20 10",
+        "L1940: 5 52.5 10.0",
+        "L1932: Table 10-2. Recommended LC Combination for TPS62933",
+        "L1934: VOUT(V) fSW (kHz) RTOP(kΩ) RDOWN(kΩ) Typical Inductor L (μH) Typical Effective COUT (μF)",
+        "L1919: These values are the effective figures."
+      ]
+    },
+    "recommended L and COUT at 500 kHz (Table 10-2)": {
+      "value": [
+        [
+          3.3,
+          4.7,
+          40,
+          15
+        ],
+        [
+          5,
+          6.8,
+          20,
+          10
+        ],
+        [
+          12,
+          12,
+          15,
+          10
+        ]
+      ],
+      "unit": "rows of VOUT V, typical inductor uH, typical effective COUT uF, minimum effective COUT uF",
+      "cond": "",
+      "cite": [
+        "L1936: 500 4.7 40 15",
+        "L1939: 500 6.8 20 10",
+        "L1942: 12 500 140.0 10.0 12 15 10"
+      ]
+    },
+    "inductor selection rule (Equations 15, 16)": {
+      "value": [
+        0.2,
+        0.6
+      ],
+      "unit": "ripple ratio K = dIL / IOUT_MAX; min, max ('the best value of K is 40%')",
+      "cond": "dIL = VOUT / VIN_MAX x (VIN_MAX - VOUT) / (L x fSW); L = (VIN - VOUT) / (fSW x K x IOUT_MAX) x VOUT / VIN at the maximum input; and, for the peak-current-mode loop, the ripple must be no less than about 10 % of the 3 A rating, which sets a largest inductance",
+      "cite": [
+        "L1811: current of the device, a reasonable value of K is 20% to 60%. Experience shows that the best value of K is 40%.",
+        "L1806: VOUT VIN_MAX F VOUT",
+        "L1807: ¿IL = ×",
+        "L1808: VIN_MAX L × fSW (15)",
+        "L1815: (VIN -VOUT ) V",
+        "L1816: L u OUT",
+        "L1817: fSW u K u IOUT _ MAX VIN (16)",
+        "L1861: perform correctly. To avoid subharmonic oscillation, as a rule-of-thumb, the minimum inductor ripple current must",
+        "L1862: be no less than approximately 10% of the device maximum rated current (3 A) under nominal conditions."
+      ]
+    },
+    "inductor from Equation 16 at 2.1 MHz, 12.6 V in (ARITHMETIC)": {
+      "value": [
+        [
+          3.8,
+          0.7,
+          1.05,
+          2.11,
+          4.2
+        ],
+        [
+          5.6,
+          0.82,
+          1.23,
+          2.47,
+          4.9
+        ]
+      ],
+      "unit": "rows of VOUT V, then L in uH for K = 0.6, 0.4, 0.2 with IOUT_MAX = 3 A, then the largest L that keeps 0.3 A of ripple; ARITHMETIC, not data-sheet values",
+      "cond": "Equation 16 evaluated with fSW = 2.1 MHz, VIN = 12.6 V, IOUT_MAX = 3 A (the device rating, as the sheet defines K). The sheet tabulates no inductor or capacitor for this frequency",
+      "cite": [
+        "L1815: (VIN -VOUT ) V",
+        "L1816: L u OUT",
+        "L1817: fSW u K u IOUT _ MAX VIN (16)",
+        "L1811: current of the device, a reasonable value of K is 20% to 60%. Experience shows that the best value of K is 40%.",
+        "L1862: be no less than approximately 10% of the device maximum rated current (3 A) under nominal conditions."
+      ]
+    },
+    "output ripple equations (19, 20)": {
+      "value": null,
+      "unit": "V",
+      "cond": "dVOUT_ESR = dIL x ESR = K x IOUT x ESR; dVOUT_C = dIL / (8 x fSW x COUT) = K x IOUT / (8 x fSW x COUT); the two are not in phase, so the peak-to-peak ripple is less than their sum. Small ceramics of 1 nF to 100 nF at the output reduce the spikes",
+      "cite": [
+        "L1873: ¿VOUT _ESR = ¿IL × ESR = K × IOUT × ESR (19)",
+        "L1877: ¿IL K × IOUT",
+        "L1878: ¿VOUT _C = =",
+        "L1879: 8 × fSW × COUT 8 × fSW × COUT (20)",
+        "L1883: The two components in the voltage ripple are not in phase, so the actual peak-to-peak ripple is smaller than the",
+        "L1884: sum of the two peaks.",
+        "L1929: Small case size ceramic capacitors in the range of 1 nF",
+        "L1930: to 100 nF can help reduce spikes on the output caused by inductor and board parasitics."
+      ]
+    },
+    "output capacitor for a load step (Equation 21)": {
+      "value": null,
+      "unit": "F",
+      "cond": "COUT >= dIOUT / (fSW x dVOUT x K) x [(1 - D) x (1 + K) + K^2 / 12 x (2 - D)] as printed in the PDF (the operators are partly lost in the text file); the loop needs about eight clock cycles to follow a step",
+      "cite": [
+        "L1894: COUT t u «(1 D) u (1 K) ( 2 D)»",
+        "L1895: fSW u 'VOUT u K «¬ 12 »¼ (21)",
+        "L1888: to the appropriate level. The control loop of the converter usually needs eight or more clock cycles to regulate",
+        "L1889: the inductor current equal to the new load level. The output capacitance must be large enough to supply the"
+      ]
+    },
+    "input capacitor": {
+      "value": 10,
+      "unit": "uF typical decoupling",
+      "cond": "plus 100 nF directly at VIN and GND; X5R or X7R, rated above the maximum input",
+      "cite": [
+        "L1947: capacitor. The typical recommended value for the decoupling capacitor is 10 μF, and an additional 0.1-µF",
+        "L1948: capacitor from the VIN pin to ground is recommended to provide high frequency filtering.",
+        "L2334: • Use a 100-nF capacitor connected directly to the VIN and GND pins of the device. See Section 10.2.2.9 for"
+      ]
+    },
+    "BST capacitor": {
+      "value": 100,
+      "unit": "nF",
+      "cond": "ceramic, X5R or better, 16 V or more, BST to SW; an optional series resistor under 10 Ohm",
+      "cite": [
+        "L1782: A 0.1-µF ceramic capacitor must be connected between the BST to SW pins for proper operation. TI",
+        "L1784: 16-V or higher voltage rating.",
+        "L1786: resistance smaller than 10 Ω be used between BST to the bootstrap capacitor."
+      ]
+    },
+    "EN voltage, recommended maximum": {
+      "value": 5.5,
+      "unit": "V max",
+      "cond": "EN is a 5.5 V pin on a 30 V part: it may float (enabled by its pull-up current) or be driven open-drain, but may not be tied to a 12.6 V input; with a divider from VIN, VEN must stay under 5.5 V at the highest VIN",
+      "cite": [
+        "L255: EN –0.1 5.5",
+        "L1276: VEN can",
+        "L1277: be calculated by Equation 5, which must be lower than 5.5 V with the maximum VIN.",
+        "L1258: The EN pin has an internal pullup current source, which allows the user to float the EN pin to enable the device.",
+        "L1259: If an application requires control of the EN pin, use an open-drain or open-collector or GPIO output logic to"
+      ]
+    },
+    "EN voltage, absolute maximum": {
+      "value": [
+        -0.3,
+        6
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L219: Input voltage EN –0.3 6"
+    },
+    "EN rising (enable) threshold": {
+      "value": [
+        1.21,
+        1.28
+      ],
+      "unit": "V; typ, max",
+      "cond": "",
+      "cite": "L320: VEN_RISE Enable threshold Rising enable threshold 1.21 1.28 V"
+    },
+    "EN falling (disable) threshold": {
+      "value": [
+        1.1,
+        1.17
+      ],
+      "unit": "V; min, typ",
+      "cond": "",
+      "cite": "L321: VEN_FALL Disable threshold Falling disable threshold 1.1 1.17 V"
+    },
+    "EN pull-up current": {
+      "value": [
+        0.7,
+        1.4
+      ],
+      "unit": "uA typ; Ip at VEN = 1.0 V, and the hysteresis current Ih added at VEN = 1.5 V",
+      "cond": "",
+      "cite": [
+        "L322: Ip EN pullup current VEN = 1.0 V 0.7 µA",
+        "L323: Ih EN pullup hysteresis current VEN = 1.5 V 1.4 µA"
+      ]
+    },
+    "soft-start charge current ISS": {
+      "value": [
+        4.5,
+        5.5,
+        6.5
+      ],
+      "unit": "uA; min, typ, max",
+      "cond": "TPS62932, TPS62933 and TPS62933F; tSS = CSS x VREF / ISS, VREF = 0.8 V (Equation 6: the operators are lost in the text file)",
+      "cite": [
+        "L358: ISS Soft-start charge current TPS62932, TPS62933, and TPS62933F 4.5 5.5 6.5 μA",
+        "L1333: CSS u VREF",
+        "L1334: t SS",
+        "L1335: ISS (6)",
+        "L1338: • VREF is 0.8 V (the internal reference voltage).",
+        "L1339: • ISS is 5.5 µA (typical), the internal pullup current."
+      ]
+    },
+    "soft-start capacitor, minimum": {
+      "value": 6.8,
+      "unit": "nF min",
+      "cond": "about 1 ms (6.8 nF x 0.8 V / 5.5 uA = 0.99 ms: arithmetic); 33 nF gives about 5 ms in the sheet's example",
+      "cite": [
+        "L193: details. A minimum 6.8-nF ceramic capacitor must be connected at this pin, which sets the",
+        "L194: SS/PG 7 minimum soft-start time to approximately 1 ms. Do not float.",
+        "L1780: In addition, the SS pin cannot be floated, so a minimum 6.8-nF capacitor must be connected at this pin.",
+        "L1778: The large CSS can reduce inrush current when driving large capacitive load. 33 nF is chosen for C4, which sets",
+        "L1779: the soft-start time, tSS, to approximately 5 ms."
+      ]
+    },
+    "VIN UVLO": {
+      "value": [
+        [
+          3.4,
+          3.6,
+          3.8
+        ],
+        [
+          3.1,
+          3.3,
+          3.5
+        ]
+      ],
+      "unit": "V; min, typ, max rising, then falling",
+      "cond": "hysteresis 300 mV typ",
+      "cite": [
+        "L314: Rising threshold 3.4 3.6 3.8 V",
+        "L316: VIN_UVLO Falling threshold 3.1 3.3 3.5 V",
+        "L318: Hysteresis 300 mV"
+      ]
+    },
+    "MOSFET on-resistance": {
+      "value": [
+        76,
+        32
+      ],
+      "unit": "mOhm typ; high side, low side",
+      "cond": "TJ = 25 C, VBST - SW = 5 V for the high side",
+      "cite": [
+        "L330: RDSON_HS High-side MOSFET on-resistance TJ = 25°C, VBST – SW = 5 V 76 mΩ",
+        "L331: RDSON_LS Low-side MOSFET on-resistance TJ = 25°C 32 mΩ"
+      ]
+    },
+    "output over-voltage and under-voltage thresholds": {
+      "value": [
+        115,
+        65
+      ],
+      "unit": "% of VFB typ; OVP, UVP",
+      "cond": "OVP 112 to 118 %, hysteresis 5 %, not latched; under 65 % with the current limit active for 256 us the converter goes into hiccup, off for 10.5 x tSS",
+      "cite": [
+        "L386: OVP detect (L→H) 112% 115% 118%",
+        "L388: Hysteresis 5%",
+        "L389: VUVP Output UVP threshold UVP detect (H→L) 65%",
+        "L391: thiccup_ON 256 μs",
+        "L393: 10.5 ×",
+        "L395: tSS"
+      ]
+    },
+    "thermal shutdown": {
+      "value": [
+        165,
+        30
+      ],
+      "unit": "C typ; threshold, hysteresis",
+      "cond": "not production tested",
+      "cite": [
+        "L397: TSHDN (1) Thermal shutdown threshold Shutdown temperature 165 °C",
+        "L398: THYS (1) Hysteresis 30 °C"
+      ]
+    },
+    "thermal resistance junction to ambient": {
+      "value": [
+        112.2,
+        60.2
+      ],
+      "unit": "C/W; JEDEC board, TI EVM (2 layers, 2 oz)",
+      "cond": "the JEDEC figure is not for design",
+      "cite": [
+        "L284: RθJA Junction-to-ambient thermal resistance 112.2 N/A °C/W",
+        "L290: RθJA_EVM N/A 60.2 °C/W",
+        "L297: (3) The real RθJA is tested on TI EVM (2 layer, 2-ounce copper thickness)."
+      ]
+    },
+    "SW, BST, FB, SS, RT absolute maxima": {
+      "value": [
+        [
+          -0.3,
+          32
+        ],
+        [
+          -3,
+          33
+        ],
+        [
+          -0.3,
+          6
+        ],
+        [
+          -0.3,
+          6
+        ]
+      ],
+      "unit": "V; min, max for SW DC, SW transient under 10 ns, BST - SW, and each of FB, SS/PG, RT",
+      "cond": "BST itself: SW + 6 V",
+      "cite": [
+        "L221: SW, DC –0.3 32",
+        "L222: SW, transient < 10 ns –3 33 V",
+        "L225: BST–SW –0.3 6",
+        "L223: BST –0.3 SW + 6",
+        "L220: FB –0.3 6",
+        "L226: SS/PG –0.3 6",
+        "L227: RT –0.3 6"
+      ]
+    },
+    "efficiency of the TPS62933F at light load": {
+      "value": null,
+      "unit": "%",
+      "cond": "a curve only (Figure 8-22: VOUT = 5 V, 500 kHz, 6.8 uH); not read off. No curve or number is given for the F at 2.1 MHz",
+      "cite": [
+        "L723: Figure 8-22. TPS62933F Efficiency, VOUT = 5 V,",
+        "L724: fSW = 500 kHz, L = 6.8 µH"
+      ]
+    },
+    "ESD rating": {
+      "value": [
+        2000,
+        500
+      ],
+      "unit": "V; HBM, CDM",
+      "cond": "all pins",
+      "cite": [
+        "L241: ±2000",
+        "L245: ±500"
+      ]
+    }
+  },
+  "notes": "THE F VERSION. Transcribed again from the family sheet SLUSEA4D for the TPS62933F (TI's copy fetched on 2026-11-25 is the same revision D and its first 45 pages are word for word the file here). What the sheet says is particular to the F: 3 A, FCCM (forced continuous conduction, constant frequency at every load), pin 7 = SS; non-switching IQ 125 uA typ (12 uA for the 62932, 62933 and 62933P, 45 uA for the O); a low-side reverse current limit of 1.2 / 2.4 / 3.6 A (the IPEAK_MIN row of the PFM parts does not apply); NOT in any of the four lists of parts with frequency spread spectrum; marking 933F. Everything else in the electrical table is common to the 'TPS62933 and TPS62933x' rows. PIN TABLE. Table 7-1 with Figure 7-1 (TPS62932, TPS62933 and TPS62933F: pin 7 = SS); Figure 7-2 (P and O) has PG on pin 7, and the PG rows of the electrical table do not apply to the F. ARITHMETIC. The entries marked ARITHMETIC (the two on-time checks, the Equation 2 comparison, the inductors from Equation 16) are calculations on data-sheet numbers, made by the script that wrote this file; they are not data-sheet values and choose nothing. NOT IN THE SHEET. Any recommended inductor, capacitor, efficiency, ripple or loop curve at 2.1 MHz (the tables and curves are at 500 kHz and 1200 kHz); a tolerance for a resistor-set frequency; maxima for the minimum on-time and off-time, for IQ and for the shutdown current; the no-load input current of a switching F; a statement, in words, that the F lacks spread spectrum (it is absent from every list); what happens to current the F pushes back into VIN; a minimum load; EN with VIN at 0 V. TEXT FILE. Equation 2 is an image and is absent from the text; on PDF page 20 it reads fSW(kHz) = 17293 x RT(kOhm)^-0.942. In Equations 8, 10 and 15 the minus sign prints as 'F', and in several others the operators are lost. The reverse limit is ILS_NOC in the table and ILS_NEG in section 9.3.12. EN is typed 'A' (analog) in the pin table; it is entered as kind in, with its precision thresholds in volts. The KiCad footprint is the stock SOT-583-8, chosen by name and size, not checked pad by pad."
+}

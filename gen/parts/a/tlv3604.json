@@ -1,0 +1,414 @@
+{
+ "key": "tlv3604",
+ "value": "TLV3604",
+ "mpn": "TLV3604DCKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C2916042",
+ "datasheet": {
+  "file": "datasheets/rf/tlv3604.pdf",
+  "text": "datasheets/txt/tlv3604.txt",
+  "doc": "SNOSDA2F (Revision F)",
+  "date": "2024-06",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv3604.pdf",
+  "cite": [
+   "L2: SNOSDA2F – AUGUST 2020 – REVISED JUNE 2024",
+   "L1158: Changes from Revision E (July 2023) to Revision F (June 2024)"
+  ]
+ },
+ "package": {
+  "name": "DCK, SC70-6 (SOT, JEDEC MO-203 variation AB), 0.65 mm pitch, 1.1 mm maximum height",
+  "pins": 6,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+  "kicad_note": "the installed footprint has 6 pads at 0.65 mm pitch and names JEDEC MO-203 variant AB, the outline the data sheet's drawing DCK0006A says it falls within; no exposed pad",
+  "note": "the data sheet covers three parts: this is the TLV3604 column of Table 4-1, the only one in the 6-pin SC70 (the TLV3605 is a 12-pin QFN, the TLV3607 a 16-pin WQFN, with different pins)",
+  "cite": [
+   "L127: Figure 4-1. DCK Package",
+   "L128: 6-Pin SC70",
+   "L37: TLV3604 SC70 (6) 1.25mm × 2.00mm",
+   "L1217: TLV3604DCKR Active Production SC70 (DCK) | 6",
+   "L1366: DCK0006A SCALE 5.600",
+   "L1385: 4X 0.65",
+   "L1432: 4. Falls within JEDEC MO-203 variation AB."
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT+",
+   "kind": "lvds_out",
+   "domain": "VCCI/VCCO",
+   "cite": "L155: OUT+ 1 12 O Non-inverting output"
+  },
+  {
+   "num": "2",
+   "name": "VEE",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; the part has no separate ground pin",
+   "cite": "L157: VEE 2 3, 5, 9, 11 I Negative power supply"
+  },
+  {
+   "num": "3",
+   "name": "IN+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L153: IN+ 3 4 I Non-inverting input"
+  },
+  {
+   "num": "4",
+   "name": "IN-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L154: IN– 4 6 I Inverting input"
+  },
+  {
+   "num": "5",
+   "name": "VCCI/VCCO",
+   "kind": "pwr",
+   "domain": null,
+   "note": "one pin: the table lists pin 5 under both VCCI and VCCO, and Figure 4-1 labels it VCCI/VCCO",
+   "cite": [
+    "L158: VCCI 5 2 I Positive input section power supply",
+    "L159: VCCO 5 1 I Positive output section power supply",
+    "L121: VEE 2 5 VCCI/VCCO"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "OUT-",
+   "kind": "lvds_out",
+   "domain": "VCCI/VCCO",
+   "cite": "L156: OUT– 6 10 O Inverting output"
+  }
+ ],
+ "supplies": {
+  "VCCI/VCCO": {
+   "vmin": 2.4,
+   "vmax": 5.5,
+   "absmax": 6.0,
+   "relative_to": "VEE",
+   "note": "given as VCCI - VEE and VCCO - VEE; absolute minimum -0.3 V",
+   "cite": [
+    "L279: Input Supply Voltage: VCCI – VEE 2.4 5.5 V",
+    "L280: Output Supply Voltage: VCCO – VEE 2.4 5.5 V",
+    "L241: Input Supply Voltage: VCCI – VEE –0.3 6 V",
+    "L242: Output Supply Voltage: VCCO – VEE –0.3 6 V"
+   ]
+  },
+  "VEE": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "note": "the data sheet gives no range for VEE itself, only the differences VCCI - VEE and VCCO - VEE (2.4 to 5.5 V, 6 V absolute maximum); every table is taken at VEE = 0V",
+   "cite": [
+    "L157: VEE 2 3, 5, 9, 11 I Negative power supply",
+    "L279: Input Supply Voltage: VCCI – VEE 2.4 5.5 V",
+    "L322: VCCI = VCCO = 2.5 to 5V, VEE = 0V, VCM = VEE + 300mV, RLOAD = 100Ω, CL = 1pF probe capacitance, typical at TA = 25°C"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "VCCI/VCCO": {
+   "typ_ma": 12.1,
+   "max_ma": 16.5,
+   "cond": "ICC (TLV3604), total quiescent current, VCCI = VCCO = 2.5 V and 5 V; the maximum over -40 to +125 C; table conditions RLOAD = 100 ohm. Figure 5-1 (graph) shows about 12.1 to 12.9 mA from -40 to 125 C",
+   "cite": [
+    "L366: ICC (TLV3604) Total quiescent current 12.1 16.5 mA",
+    "L365: VCCI = VCCO = 2.5V and 5V",
+    "L367: TA = –40℃ to +125℃",
+    "L322: VCCI = VCCO = 2.5 to 5V, VEE = 0V, VCM = VEE + 300mV, RLOAD = 100Ω, CL = 1pF probe capacitance, typical at TA = 25°C"
+   ]
+  }
+ },
+ "defaults": "No power-up state, shutdown or latch on the TLV3604 (SHDN and LE/HYS exist only on the TLV3605 and TLV3607): it compares whenever its supply is above the minimum; L773: The TLV3604 has a single functional mode and is operational when the power supply voltage is greater than",
+ "sequencing": "not stated in the data sheet (looked for 'sequenc', 'power-up', 'power up', 'ramp'); the TLV3604 has one positive supply pin, VCCI and VCCO together on pin 5",
+ "traps": [
+  "L875: internal hysteresis, external hysteresis can be applied in the form of a positive feedback loop that adjusts the -- the TLV3604 has no internal hysteresis (0 mV typical, L332) and no LE/HYS pin: on a slow or noisy input it chatters unless positive feedback is added from an LVDS output, whose swing is only VOD, about 350 mV",
+  "L159: VCCO 5 1 I Positive output section power supply -- on the TLV3604 VCCI and VCCO are the same pin 5 (L158 gives VCCI the same pin), so the output stage cannot be given a lower supply than the input stage; the separate pins are on the TLV3605 and TLV3607",
+  "L258: (2) Input terminals are diode-clamped to the power-supply rails. Input signals that can swing more than 0.3V beyond the supply rails or 6V, -- inputs are clamped by diodes to both rails; anything that can pull an input more than 0.3 V past a rail must be limited to 10 mA or less (L259, L249), and the same holds for the outputs (L260)",
+  "L1101: 6. Use a 100Ω termination resistor across the device's LVDS outputs. -- the outputs are specified into 100 ohm across the pair (RLOAD = 100 ohm, L322): the termination must be at the receiver, and an FPGA input without its internal 100 ohm needs the resistor",
+  "L392: tOD_DISPERSION Overdrive dispersion Overdrive varied from 10mV to 250mV 350 ps -- the delay moves by 350 ps typical between 10 mV and 250 mV of overdrive, nearly half of the 800 ps delay itself; Figure 5-20 puts most of it below 50 mV of overdrive",
+  "L337: IB Input bias current -5 -1 5 uA -- the inputs draw up to 5 uA either way (and 67 kohm differential, L334): a threshold set by a high-value divider moves by the bias current times its resistance",
+  "L327: VIO (1) Input offset voltage -5 ±0.5 5 mV -- the offset is +/-5 mV maximum over -40 to +125 C and the data sheet gives no drift figure and no offset-against-temperature graph",
+  "L157: VEE 2 3, 5, 9, 11 I Negative power supply -- VEE is the only reference pin (the SC70 has no ground pin) and every table is taken at VEE = 0V: the data sheet does not say what the 1.2 V LVDS common mode is measured from when VEE is not ground, and shows no split-supply use of this part",
+  "L266: TLV3604 Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1) ±1500 -- the TLV3604 is rated 1500 V HBM, lower than the 2000 V of the TLV3605 and TLV3607"
+ ],
+ "figures": {
+  "propagation delay": {
+   "value": 800,
+   "unit": "ps",
+   "typ": 800,
+   "min": null,
+   "max": null,
+   "cond": "typical only; VOVERDRIVE = VUNDERDRIVE = 50 mV, 50 MHz square wave; VCCI = VCCO = 2.5 V to 5 V, VEE = 0 V, VCM = VEE + 300 mV, RLOAD = 100 ohm, CL = 1 pF, 25 C unless noted",
+   "cite": [
+    "L382: tPD Propagation delay 800 ps",
+    "L381: VOVERDRIVE = VUNDERDRIVE = 50mV, 50MHz",
+    "L322: VCCI = VCCO = 2.5 to 5V, VEE = 0V, VCM = VEE + 300mV, RLOAD = 100Ω, CL = 1pF probe capacitance, typical at TA = 25°C"
+   ]
+  },
+  "propagation delay skew, rising against falling": {
+   "value": 40,
+   "unit": "ps",
+   "cond": "typical; VOVERDRIVE = VUNDERDRIVE = 50 mV, 50 MHz square wave",
+   "cite": "L385: tPD_SKEW Propagation delay skew Squarewave 40 ps"
+  },
+  "dispersion against overdrive": {
+   "value": 350,
+   "unit": "ps",
+   "cond": "typical; overdrive varied from 10 mV to 250 mV",
+   "cite": "L392: tOD_DISPERSION Overdrive dispersion Overdrive varied from 10mV to 250mV 350 ps"
+  },
+  "dispersion against underdrive": {
+   "value": 200,
+   "unit": "ps",
+   "cond": "typical; underdrive varied from 10 mV to 250 mV",
+   "cite": "L393: tUD_DISPERSION Underdrive dispersion Underdrive varied from 10mV to 250mV 200 ps"
+  },
+  "dispersion against common mode": {
+   "value": 200,
+   "unit": "ps",
+   "cond": "typical; VCM varied from VEE to VCCI",
+   "cite": "L391: tCM_DISPERSION Common dispersion VCM varied from VEE to VCCI 200 ps"
+  },
+  "delay against overdrive (graph), VCC = 3.3 V, 25 C": {
+   "value": {
+    "10 mV": 1040,
+    "50 mV": 750,
+    "250 mV": 735
+   },
+   "unit": "ps",
+   "cond": "read from figure 5-20 (tPLH against input overdrive at VCC = 3.3 V), +/- 20 ps; the 25 C curve. About 300 ps of spread from 10 to 250 mV, nearly all of it below 50 mV",
+   "cite": "L711: Figure 5-20. TPLH vs Input Overdrive @ VCC = 3.3V"
+  },
+  "delay against common mode (graph), VCC = 3.3 V, 25 C": {
+   "value": {
+    "VCM -0.2 to 1.5 V": 750,
+    "peak near VCM 1.9 V": 785,
+    "VCM 3.4 V": 725
+   },
+   "unit": "ps",
+   "cond": "read from figure 5-14 (tPLH against VCM at VCC = 3.3 V), +/- 15 ps; the 25 C curve, 50 mV overdrive. About 60 ps of spread over the whole range, against the table's 200 ps typical",
+   "cite": "L656: Figure 5-14. TPLH vs VCM @ VCC = 3.3V"
+  },
+  "delay against temperature (graph), VCC = 3.3 V, 50 mV overdrive": {
+   "value": {
+    "-40 C": 710,
+    "25 C": 750,
+    "85 C": 800,
+    "125 C": 845
+   },
+   "unit": "ps",
+   "cond": "read from figure 5-20 at 50 mV overdrive, +/- 15 ps",
+   "cite": "L711: Figure 5-20. TPLH vs Input Overdrive @ VCC = 3.3V"
+  },
+  "input offset voltage": {
+   "value": 0.5,
+   "unit": "mV",
+   "typ": 0.5,
+   "min": -5,
+   "max": 5,
+   "cond": "typical +/-0.5 mV; limits -5 to +5 mV at VCCI = VCCO = 2.5 V and 5 V over -40 to +125 C",
+   "cite": [
+    "L327: VIO (1) Input offset voltage -5 ±0.5 5 mV",
+    "L326: VCCI = VCCO = 2.5V and 5V",
+    "L328: TA = –40°C to +125℃"
+   ]
+  },
+  "input offset voltage drift": {
+   "value": null,
+   "unit": "uV/C",
+   "cond": "no drift row in table 5.5 and no offset-against-temperature graph (figures 5-2 to 5-4 are offset against VCM for 50 devices, which lie within about +/-2 mV)",
+   "cite": "not in the data sheet: looked for 'drift', 'uV/C', 'temperature coefficient' and through the typical characteristics"
+  },
+  "hysteresis": {
+   "value": 0,
+   "unit": "mV",
+   "cond": "typical; the TLV3604 has no internal hysteresis",
+   "cite": [
+    "L332: VHYST Input hysteresis voltage 0 mV",
+    "L874: Since the TLV3604 does not have"
+   ]
+  },
+  "how hysteresis is set": {
+   "value": "externally only: one resistor R1 between the reference and the inverting pin and one resistor R2 from the inverting pin to one of the outputs; VHYS = VOD x R1 / (R1 + R2). The data sheet's example: R2 = 50 kohm, R1 = 8.3 kohm for 50 mV at VREF = 2.5 V. The LE/HYS pin with its single resistor to VEE is on the TLV3605 and TLV3607 only",
+   "unit": "",
+   "cond": "application section 7.2.1 (not part of the specification); equations (5) and (6)",
+   "cite": [
+    "L921: A way to implement external hysteresis is to add two resistors to the circuit: one in series between the reference",
+    "L922: voltage and the inverting pin, and another from the inverting pin to one of the differential output pins.",
+    "L985: VHYS = VODR1",
+    "L991: example, R2 = 50kΩ, and R1 is solved as = 8.3kΩ.",
+    "L875: internal hysteresis, external hysteresis can be applied in the form of a positive feedback loop that adjusts the"
+   ]
+  },
+  "input common-mode range": {
+   "value": "VEE - 0.2 V to VCCI + 0.2 V",
+   "unit": "V",
+   "min": "VEE - 0.2",
+   "max": "VCCI + 0.2",
+   "cond": "VCCI = VCCO = 2.5 V and 5 V, -40 to +125 C; with VEE = 0 and 3.3 V: -0.2 to +3.5 V",
+   "cite": [
+    "L330: VCM VEE – 0.2 VCCI + 0.2 V",
+    "L329: Input common mode voltage VCCI = VCCO = 2.5V and 5V",
+    "L778: The TLV3604, TLV3605, and TLV3607 feature input stages capable of operating 200mV below or above the"
+   ]
+  },
+  "input voltage range, recommended and absolute maximum": {
+   "value": "VEE - 0.3 V to VCCI + 0.3 V",
+   "unit": "V",
+   "cond": "the recommended range and the absolute maximum are the same numbers; differential input absolute maximum +/-(VCCI + 0.3 V); input current +/-10 mA",
+   "cite": [
+    "L281: Input Voltage Range (IN+, IN–) VEE – 0.3 VCCI + 0.3 V",
+    "L244: Input Voltage (IN+, IN–)(2) VEE – 0.3 VCCI + 0.3 V",
+    "L245: Differential Input Voltage (VDI = IN+, IN–) –(VCCI + 0.3) +(VCCI + 0.3) V",
+    "L249: Current into Input pins (IN+, IN–, SHDN, LE/HYS)(2) –10 +10 mA"
+   ]
+  },
+  "input bias current": {
+   "value": -1,
+   "unit": "uA",
+   "typ": -1,
+   "min": -5,
+   "max": 5,
+   "cond": "VCCI = VCCO = 2.5 V and 5 V, limits over -40 to +125 C; input offset current -1 to +1 uA",
+   "cite": [
+    "L337: IB Input bias current -5 -1 5 uA",
+    "L340: IOS Input offset current -1 1 uA"
+   ]
+  },
+  "input capacitance": {
+   "value": 1,
+   "unit": "pF",
+   "cond": "typical",
+   "cite": "L333: CIN Input capacitance 1 pF"
+  },
+  "input resistance": {
+   "value": {
+    "differential": 67,
+    "common mode": 5000
+   },
+   "unit": "kohm",
+   "cond": "typical",
+   "cite": [
+    "L334: RDM Input differential mode resistance 67 kΩ",
+    "L335: RCM Input common mode resistance 5 MΩ"
+   ]
+  },
+  "LVDS differential output voltage VOD": {
+   "value": 350,
+   "unit": "mV",
+   "typ": 350,
+   "min": 250,
+   "max": 450,
+   "cond": "VCCI = VCCO = 2.5 V and 5 V, -40 to +125 C, RLOAD = 100 ohm; mismatch between the two states 10 mV maximum",
+   "cite": [
+    "L359: VOD Differential output voltage 250 350 450 mV",
+    "L358: VCCI = VCCO = 2.5V and 5V",
+    "L362: ΔVOD 10 mV",
+    "L322: VCCI = VCCO = 2.5 to 5V, VEE = 0V, VCM = VEE + 300mV, RLOAD = 100Ω, CL = 1pF probe capacitance, typical at TA = 25°C"
+   ]
+  },
+  "LVDS output common-mode voltage VOCM": {
+   "value": 1.2,
+   "unit": "V",
+   "typ": 1.2,
+   "min": 1.125,
+   "max": 1.375,
+   "cond": "VCCI = VCCO = 2.5 V and 5 V, -40 to +125 C, VEE = 0 V; mismatch 50 mV maximum; 20 mV peak to peak typical",
+   "cite": [
+    "L350: VOCM Output common mode voltage 1.125 1.2 1.375 V",
+    "L349: VCCI = VCCO = 2.5V and 5V",
+    "L353: ΔVOCM 50 mV",
+    "L356: VOCM_PP 20 mVpp"
+   ]
+  },
+  "supply the LVDS levels depend on": {
+   "value": "VCCO, which on the TLV3604 is pin 5 together with VCCI; the same VOD and VOCM limits hold at 2.5 V and at 5 V, so the levels do not follow the supply. The levels are measured with VEE = 0 V, and VEE is the only reference pin",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L159: VCCO 5 1 I Positive output section power supply",
+    "L349: VCCI = VCCO = 2.5V and 5V",
+    "L350: VOCM Output common mode voltage 1.125 1.2 1.375 V",
+    "L359: VOD Differential output voltage 250 350 450 mV",
+    "L322: VCCI = VCCO = 2.5 to 5V, VEE = 0V, VCM = VEE + 300mV, RLOAD = 100Ω, CL = 1pF probe capacitance, typical at TA = 25°C"
+   ]
+  },
+  "minimum input pulse width": {
+   "value": 600,
+   "unit": "ps",
+   "cond": "typical; VOVERDRIVE = VUNDERDRIVE = 50 mV, output pulse 90% of the input pulse width",
+   "cite": [
+    "L414: PulseWidth 600 ps",
+    "L413: Minimum allowed input pulse VOVERDRIVE = VUNDERDRIVE = 50mV",
+    "L415: width PWOUT = 90% of PWIN"
+   ]
+  },
+  "toggle frequency": {
+   "value": 1.5,
+   "unit": "GHz",
+   "cond": "typical; VIN = 200 mV p-p sine wave, output at 50% swing; as a toggle rate 3.0 Gbps",
+   "cite": [
+    "L396: fTOGGLE Input toggle frequency VIN = 200mVPP Sine Wave, 50% Output swing 1.5 GHz",
+    "L408: TR Toggle rate VIN = 200mVPP Sine Wave, 50% Output swing 3.0 Gbps"
+   ]
+  },
+  "output rise and fall time": {
+   "value": 350,
+   "unit": "ps",
+   "cond": "typical, 20% to 80%",
+   "cite": [
+    "L394: tR Rise time 20% to 80% 350 ps",
+    "L395: tF Fall time 80% to 20% 350 ps"
+   ]
+  },
+  "supply range": {
+   "value": "2.4 to 5.5",
+   "unit": "V",
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "VCCI - VEE and VCCO - VEE; absolute maximum 6 V; the electrical table is specified from 2.5 V to 5 V",
+   "cite": [
+    "L279: Input Supply Voltage: VCCI – VEE 2.4 5.5 V",
+    "L241: Input Supply Voltage: VCCI – VEE –0.3 6 V",
+    "L1082: The TLV3604, TLV3605, and TLV3607 are recommended for operation from 2.4V to 5.5V. One benefit of the",
+    "L321: 5.5 Electrical Characteristics (VCCI = VCCO = 2.5V to 5V)"
+   ]
+  },
+  "supply current": {
+   "value": 12.1,
+   "unit": "mA",
+   "typ": 12.1,
+   "max": 16.5,
+   "cond": "ICC (TLV3604), total quiescent, 2.5 V and 5 V, maximum over -40 to +125 C",
+   "cite": "L366: ICC (TLV3604) Total quiescent current 12.1 16.5 mA"
+  },
+  "common-mode and supply rejection": {
+   "value": {
+    "CMRR typ": 80,
+    "CMRR min": 50,
+    "PSRR typ": 80,
+    "PSRR min": 55
+   },
+   "unit": "dB",
+   "cond": "CMRR for VCM = VEE - 0.2 V to VCCI + 0.2 V; -40 to +125 C",
+   "cite": [
+    "L343: CMRR (1) Common-mode rejection ratio VCM = VEE – 0.2V to VCCI + 0.2V, 50 80 dB",
+    "L346: PSRR (1) Power-supply rejection ratio 55 80 dB"
+   ]
+  },
+  "thermal resistance junction to ambient": {
+   "value": 170.3,
+   "unit": "C/W",
+   "cond": "DCK (SC70), 6 pins",
+   "cite": [
+    "L298: RθJA Junction-to-ambient thermal resistance 170.3 85.8 72.1 °C/W",
+    "L296: THERMAL METRIC DCK (SC70) RVK (WQFN) RTE (WQFN) UNIT"
+   ]
+  }
+ },
+ "notes": "Transcribed from the TLV3604 column of a three-part data sheet. Names: the data sheet writes IN– and OUT– with a dash that is written '-' here. The electrical table's heading is 2.5 V to 5 V although the recommended range is 2.4 V to 5.5 V. Section 7 (applications) is marked by TI as not part of the specification. Graph readings are mine, from the rendered pages 11 and 12."
+}

@@ -1,0 +1,919 @@
+{
+  "key": "tps259540",
+  "value": "TPS259540",
+  "mpn": "TPS259540DSGR",
+  "maker": "Texas Instruments",
+  "lcsc": "C2155771",
+  "datasheet": {
+    "file": "datasheets/ti/tps2595.pdf",
+    "text": "datasheets/txt/tps2595.txt",
+    "doc": "SLVSE57C",
+    "date": "2018-04",
+    "url": "https://www.ti.com/lit/ds/symlink/tps2595.pdf",
+    "cite": [
+      "L7: SLVSE57C – JUNE 2017 – REVISED APRIL 2018",
+      "L10: TPS2595xx 2.7 V to 18 V, 4-A, 34-mΩ eFuse With Fast Overvoltage Protection"
+    ]
+  },
+  "package": {
+    "name": "DSG, WSON-8, 2 x 2 mm, 0.5 mm pitch, exposed pad 0.9 x 1.6 mm",
+    "pins": 8,
+    "exposed_pad": "GND: used primarily for heat dissipation, must be connected to GND and soldered to the board | L243: PAD GND Thermal/Ground The exposed pad is used primarily for heat dissipation and must be connected to GND. | L2679: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+    "kicad_footprint": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+    "kicad_note": "stock footprint (KiCad 10), chosen by the drawing's name DSG0008A, 0.5 mm pitch and the 0.9 x 1.6 mm pad; not checked pad by pad against the land pattern on the PDF's last pages",
+    "cite": [
+      "L2337: TPS259540DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R Yes NIPDAU Level-2-260C-1 YEAR -40 to 125 ES40",
+      "L43: TPS2595xxDSG WSON (8) 2.00 mm × 2.00 mm",
+      "L173: TPS2595x0/1 DSG Package",
+      "L174: 8-Pin WSON",
+      "L2588: DSG 8 WSON - 0.8 mm max height",
+      "L2589: 2 x 2, 0.5 mm pitch PLASTIC SMALL OUTLINE - NO LEAD",
+      "L2607: DSG0008A SCALE 5.500",
+      "L2647: THERMAL PAD 0.9 0.1 (DIM A) TYP",
+      "L2656: 1.5 1.6 0.1",
+      "L2652: 6X 0.5"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "dVdt",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L221: 1 dVdt Analog I/O",
+        "L220: A capacitor from this pin to GND sets the output turn on slew rate. Leave this pin",
+        "L222: floating for the fastest turn on slew rate. (See Switching Characteristics).",
+        "L178: dVdt 1 8 GND"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "EN/UVLO",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L224: EN/UVLO",
+        "L223: Active high enable for the TPS2595x0, TPS2595x1, TPS2595x5 variants. A resistor",
+        "L225: divider can be used to adjust the undervoltage lockout threshold. Do not leave floating.",
+        "L226: 2 Analog input",
+        "L182: EN/UVLO 2 7 ILM"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L230: 3,4 IN Power Power input",
+        "L186: IN 3 6 FLT (PAD)"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L230: 3,4 IN Power Power input",
+        "L190: IN 4 5 OUT"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L231: 5 OUT Power Power output",
+        "L190: IN 4 5 OUT"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "FLT",
+      "kind": "od",
+      "domain": "IN",
+      "cite": [
+        "L233: FLT",
+        "L232: TPS2595x0, TPS2595x1, TPS2595x3: Fault event indicator which is pulled low when a",
+        "L234: fault is detected. It is an open drain output that requires an external pull up resistance.",
+        "L235: 6 Digital output",
+        "L186: IN 3 6 FLT (PAD)"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "ILM",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L240: 7 ILM Analog I/O resistor from this pin to GND sets the output current limit. The pin voltage can also be",
+        "L239: This is a dual function pin used to limit and monitor the output current. An external",
+        "L241: used to monitor the output load current. Do not leave floating.",
+        "L182: EN/UVLO 2 7 ILM"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L242: 8 GND Ground Ground",
+        "L178: dVdt 1 8 GND"
+      ]
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L243: PAD GND Thermal/Ground The exposed pad is used primarily for heat dissipation and must be connected to GND.",
+        "L184: GND",
+        "L185: (PAD) GND",
+        "L2679: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance."
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 2.7,
+      "vmax": 13.3,
+      "absmax": 20,
+      "vmax_table": 18,
+      "absmin": -0.3,
+      "note": "the recommended operating table prints 2.7 V to 18 V for the TPS2595x0/1/3 with footnote (1): 'The nominal input voltage should be limited to the output clamp voltage for the selected device option'. For the TPS25954x the overvoltage clamp threshold is 13.3 / 13.7 / 14.3 V (min / typ / max). vmax is therefore given as 13.3 V, the level below which the clamp is certain not to act; the family figure, 18 V, is in vmax_table",
+      "cite": [
+        "L290: VIN Input voltage range (TPS2595x0/1/3) IN 2.7 18 (1) V",
+        "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option as listed in the Electrical",
+        "L307: Characteristics section",
+        "L367: TPS25954x 13.3 13.7 14.3 V",
+        "L366: VOVC Overvoltage clamp threshold TPS25953x VIN Rising, ROUT = 10 kΩ 5.5 5.7 5.9 V",
+        "L259: VIN Maximum input voltage IN –0.3 20 V"
+      ]
+    },
+    "OUT": {
+      "vmin": 0,
+      "vmax": null,
+      "absmax": null,
+      "max_above_IN": 0.3,
+      "absmin": -0.3,
+      "note": "OUT is the switch's output, listed as kind pwr by the project's convention. Its maximum is written relative to the input, VIN + 0.3 V, in the recommended conditions and in the absolute maxima alike: the output may never be more than 0.3 V above the input. Absolute minimum -0.3 V (-1.2 V for a pulse under 1 us)",
+      "cite": [
+        "L292: VOUT Output voltage OUT 0 VIN + 0.3 V",
+        "L260: VOUT Maximum output voltage OUT –0.3 VIN + 0.3 V",
+        "L261: VOUT,PLS Minimum output voltage pulse (< 1 µs) OUT –1.2 V"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN/UVLO"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 1.27
+      },
+      "vil": {
+        "v": 1.03
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": 7,
+      "above_rail": null,
+      "off_state": "not stated. The pin's rating (7 V absolute, 0 V to 6 V recommended) is not written relative to IN; nothing is said about driving it with IN at 0 V",
+      "clamp_ma": null,
+      "rec_max_v": 6,
+      "note": "an analog comparator input, active high on the TPS2595x0: vih is the maximum of the rising threshold VUVLO(R) (1.13 / 1.2 / 1.27 V), vil the minimum of the falling threshold VUVLO(F) (1.03 / 1.1 / 1.17 V). The microamp shutdown current is specified for VEN < 0.5 V. Leakage +/-0.1 uA. May be driven directly from a GPIO. Do not leave floating",
+      "cite": [
+        "L420: VUVLO(R) VEN rising 1.13 1.2 1.27 V",
+        "L422: VUVLO(F) VEN falling 1.03 1.1 1.17 V",
+        "L419: IEN EN/UVLO pin leakage current –0.1 0.1 µA",
+        "L262: VEN Maximum enable pin voltage EN/UVLO or –0.3 7 V",
+        "L294: VEN Enable pin voltage 0 6 V",
+        "L308: (2) For supply voltages below 6V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 6V, it is recommended to",
+        "L309: use an appropriate resistor divider between IN, EN and GND to ensure the voltage at the EN pin is within the specified limits.",
+        "L355: TPS2595x0/1/5 VEN < 0.5V",
+        "L225: divider can be used to adjust the undervoltage lockout threshold. Do not leave floating.",
+        "L1557: In this mode of operation, the device enable pin is driven by an external host. The pin can be driven directly from"
+      ]
+    },
+    {
+      "pins": [
+        "FLT"
+      ],
+      "domain": "IN",
+      "vih": null,
+      "vil": null,
+      "voh": null,
+      "vol": null,
+      "abs_v": 7,
+      "above_rail": null,
+      "off_state": "not stated",
+      "clamp_ma": null,
+      "rec_max_v": 6,
+      "max_sink_ma": 10,
+      "note": "open drain, pulled low when a fault has turned the part off; it needs an external pull-up. No VOL is given: the pin's resistance when low is 12 ohm typ. Leakage +/-0.1 uA (VEN = 2 V, VFLTB = 0 V to 6 V). Absolute maximum sink current 10 mA",
+      "cite": [
+        "L432: RFLTB FLT pin resistance FLT ↓ 12 Ω",
+        "L433: IFLTB FLT pin leakage current VEN = 2 V, VFLTB = 0 V to 6 V –0.1 0.1 µA",
+        "L264: VFLTB Maximum fault pin voltage (TPS2595x0/1/3) FLT –0.3 7 V",
+        "L296: VFLTB Fault pin voltage (TPS2595x0/1/3) FLT 0 6 V",
+        "L267: IFLTB Maximum fault pin sink current FLT 10 mA",
+        "L232: TPS2595x0, TPS2595x1, TPS2595x3: Fault event indicator which is pulled low when a",
+        "L234: fault is detected. It is an open drain output that requires an external pull up resistance."
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 0.175,
+      "max_ma": 0.25,
+      "cond": "IQ with VEN >= VUVLO (TPS2595x0/1/5), electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V for TPS25954x, VEN = 5 V, RILM = 487 ohm, CdVdt open, OUT open, unless noted. Shutdown, VEN < 0.5 V: 0.00004 typ for VIN <= 5 V; 0.00045 typ, 0.002 max for 5 V < VIN <= 18 V. Nothing is given for VEN between 0.5 V and the falling threshold, nor for the latched-off state",
+      "cite": [
+        "L352: IQ IN quiescent current 175 250 µA",
+        "L351: TPS2595x0/1/5 VEN ≥ VUVLO",
+        "L354: VIN ≤ 5 V 0.04 µA",
+        "L355: TPS2595x0/1/5 VEN < 0.5V",
+        "L356: ISD IN shutdown current 5 V < VIN ≤ 18 V 0.45 2 µA",
+        "L346: (Test conditions unless otherwise noted) –40°C ≤ TJ ≤ 125°C, VIN = 12 V for TPS25954x/7x, VIN = 5 V for TPS25953x, VIN =",
+        "L347: 3.3 V for TPS25952x, VEN = 5 V (= 0 V for TPS2595x3 only) , RILM = 487 Ω , CdVdT = Open, OUT = Open. All voltages"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the switch's output, not a supply input. Continuous output current 4 A for TJ -40 to 125 C (5 A to 105 C, by design, not tested). No output leakage or reverse-current figure is given",
+      "cite": [
+        "L298: Continuous output current (TJ = –40 to 125οC) IN to OUT 4 A",
+        "L300: Continuous output current (TJ = –40 to 105οC) IN to OUT 5 (3) A",
+        "L310: (3) Guaranteed by design. Not tested at production."
+      ]
+    }
+  },
+  "defaults": "The part waits for the input to rise above the fixed undervoltage protection threshold (2.54 V typ rising) and for EN/UVLO to be above its threshold (1.2 V typ rising), then turns the FET on, the output rising at the internal rate (38.2 V/ms typ at 12 V with the dVdt pin open) or at the rate set by the dVdt capacitor. EN/UVLO below its falling threshold turns the FET off. The TPS259540 has no quick output discharge. FLT is pulled low only when a fault has turned the part off. EN/UVLO and ILM must not float | L1119: the voltage is at a sufficient level. During the start-up condition, the device waits for the input supply to rise above | L1120: a fixed threshold VUVP before it proceeds to turn ON the FET. Similarly, during the ON condition, if the input | L1125: input supply and feeding it to the EN/UVLO pin. Whenever the voltage at the EN/UVLO pin falls below a | L1126: threshold VUVLO, the device turns OFF the FET. The FET is turned ON again when the voltage rises above the | L361: Threshold TPS2595x0/1/3 VIN Rising 2.44 2.54 2.64 V | L420: VUVLO(R) VEN rising 1.13 1.2 1.27 V | L449: 12 V 38.2 12.4 | L220: A capacitor from this pin to GND sets the output turn on slew rate. Leave this pin | L222: floating for the fastest turn on slew rate. (See Switching Characteristics). | L152: TPS259540DSG 13.7 V (typ) Latch-off Active high No | L1503: When the TPS2595x0, TPS2595x1, TPS2595x3 devices are turned off as a result of a fault as described in the | L1504: table above, the FLT pin is pulled low. | L225: divider can be used to adjust the undervoltage lockout threshold. Do not leave floating. | L241: used to monitor the output load current. Do not leave floating.",
+  "sequencing": "No sequencing section. Two constraints follow from the ratings: (1) OUT may not be more than 0.3 V above IN (recommended and absolute maximum), so the output must not be held up or back-fed while the input is low; the sheet describes no reverse-current blocking; (2) EN/UVLO is a 7 V pin (6 V recommended): it may be tied to IN only for supplies below 6 V, above that a divider between IN, EN and GND is asked for. Faults are cleared by removing power or by re-enabling with EN/UVLO | L260: VOUT Maximum output voltage OUT –0.3 VIN + 0.3 V | L292: VOUT Output voltage OUT 0 VIN + 0.3 V | L262: VEN Maximum enable pin voltage EN/UVLO or –0.3 7 V | L294: VEN Enable pin voltage 0 6 V | L308: (2) For supply voltages below 6V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 6V, it is recommended to | L309: use an appropriate resistor divider between IN, EN and GND to ensure the voltage at the EN pin is within the specified limits. | L1505: All faults will be cleared if the device loses power or if it is re-enabled using the EN/UVLO (or EN/OVLO) pin.",
+  "traps": [
+    "L260: VOUT Maximum output voltage OUT –0.3 VIN + 0.3 V => the output may never be more than 0.3 V above the input, by the absolute maximum and the recommended conditions alike (line 292), and the sheet says nothing of reverse-current blocking (the word 'reverse' is not in it). A load that holds the output up while the input falls or is switched off (a large capacitor, a cable powered from its far end) takes the part outside its ratings",
+    "L261: VOUT,PLS Minimum output voltage pulse (< 1 µs) OUT –1.2 V => the output may go only 0.3 V below ground (line 260), 1.2 V for less than 1 us. A feed line is inductive: when the part limits or cuts the current the output rings negative. The sheet's remedy is a Schottky diode across the output, close to the OUT pin (lines 2040 and 2130)",
+    "L262: VEN Maximum enable pin voltage EN/UVLO or –0.3 7 V => EN/UVLO stands 7 V at most and 0 V to 6 V is its recommended range: on a 12 V supply it cannot be tied to IN; a divider is needed (footnote 2, line 308)",
+    "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option as listed in the Electrical => (continues 'Characteristics section') for the TPS25954x the clamp threshold is 13.3 V min, 13.7 V typ, 14.3 V max: the '2.7 V to 18 V' of the title is not this version's working range. Above the threshold the part holds the output at 13.55 V typ and dissipates (VIN - VOUT) x IOUT until it overheats; the TPS259540 then latches off. A 12.0 V to 12.6 V supply is 0.7 V below the lowest threshold (arithmetic); an upstream overvoltage lockout set near 13.5 V is ABOVE it",
+    "L1498: Overcurrent Current Limiting No Short circuit Current Limiting No ILM pin open Shutdown No => FLT does NOT report an overcurrent or a short circuit: in both the response is current limiting and the FLT column says No (so do undervoltage, the overvoltage clamp and an open ILM pin). FLT goes low only once the part has shut down: overtemperature, or ILM shorted with IOUT above 3 A. A shorted feed therefore shows nothing on FLT until the part has heated to its thermal shutdown",
+    "L1461: Thermal shutdown occurs when the junction temperature TJ exceeds TSD. When the TPS2595x0 detects a => (continues 'thermal overload, it shuts down and remains latched off until the device is re-enabled or power cycled.') the TPS259540 is the latch-off version: after a thermal shutdown it stays off, with FLT low, until EN/UVLO is toggled or the input is removed. The 93 ms auto-retry timer is for the x1, x3 and x5 parts only (line 440)",
+    "L301: RILM ILM pin resistance (Active Current Limiting Operation) ILM 487 5000 Ω => RILM may be 487 ohm to 5000 ohm: by Equation 4 the lowest current limit that can be set is 2000 / 5000 + 0.04 = 0.44 A (arithmetic). A 0.5 A limit is at the bottom of the part's range (the features list gives the range as 0.5 A to 4 A), and the table's row there, RILM = 4420 ohm, 0.46 / 0.49 / 0.52 A, is marked as guaranteed by design and characterization, not tested at production",
+    "L384: RILM = Open (Single Point Failure Test IEC 62368-1) 0 A => an open ILM pin (a missing or cracked resistor) sets the limit to 0 A: the load is shut off, and FLT does not say so (line 1500). ILM shorted to ground gives a circuit-breaker threshold of 3 A typ (line 386). The pin must not float (line 241)",
+    "L302: CdVdt dVdt capacitor value dVdt 3300 pF VdVdt dVdt pin capacitor voltage rating dVdt 4 V => a dVdt capacitor, if fitted, is 3300 pF at least (the figure is in the MIN column), rated 4 V; the pin's absolute maximum is 2.5 V. The pin may be left floating for the fastest ramp. Equation 3's constant here is 42000 (pF x V/ms), 21 times the TPS25947's 2000: 10 nF gives 4.2 V/ms on this part",
+    "L264: VFLTB Maximum fault pin voltage (TPS2595x0/1/3) FLT –0.3 7 V => FLT is a 7 V open-drain pin (0 V to 6 V recommended) that may sink 10 mA at most (line 267): its pull-up goes to a logic rail through a resistor, not to the 12 V supply",
+    "L355: TPS2595x0/1/5 VEN < 0.5V ISD IN shutdown current 5 V < VIN ≤ 18 V 0.45 2 µA => the microamp shutdown current is specified with EN below 0.5 V. The falling UVLO threshold is 1.03 V at the lowest, so an EN level between 0.5 V and 1.03 V turns the output off without a specified supply current",
+    "L1396: threshold ISC is adjusted based on the selected current limit. When a short circuit is detected, the device quickly => the short-circuit threshold ISC 'is adjusted based on the selected current limit' and is given nowhere as a number or a ratio; only the response time (5 us typ) is. After the fast response the part limits at ILIMIT like any overload",
+    "L378: (IILM / IOUT) IOUT = 1 A 249 276 304 µA/A => the current-monitor gain is specified at 1 A (249 / 276 / 304 uA/A) and at 4 A (254 / 276 / 299) only. At 0.5 A there is no row; Figure 21 (a curve, read by eye on PDF page 13) shows the spread widening to roughly -12 / +15 percent there",
+    "L1902: When the TPS2595x5 device is disabled, the output voltage is left floating and the power-down profile is entirely => (said of the x5 parts without their discharge pin wired; the TPS259540 has no discharge pin at all: its row of the device comparison table says 'No') when the part is off the output is left floating and falls only as fast as the load discharges it",
+    "L1505: All faults will be cleared if the device loses power or if it is re-enabled using the EN/UVLO (or EN/OVLO) pin. => a latched fault is cleared only by re-enabling through EN/UVLO or by removing the input. The sheet does not say how low or for how long EN must go; for a latch-off part on a pin tied to a divider from IN, that means cycling the input",
+    "L1773: For TPS2592xx device, the inrush current is determined as shown in Equation 8. => a misprint ('TPS2592xx') in the design procedure; Equation 8 there, IINRUSH = COUT x VIN / TdVdT (read from PDF page 28), is the general capacitor law and applies to this part"
+  ],
+  "figures": {
+    "what '540' is, quoted": {
+      "value": 13.7,
+      "unit": "V typ output voltage clamp",
+      "cond": "device comparison table, columns DEVICE NUMBER / OUTPUT VOLTAGE CLAMP / RESPONSE TO THERMAL SHUTDOWN (TSD) / ENABLE / QUICK OUTPUT DISCHARGE: 'TPS259540DSG 13.7 V (typ) Latch-off Active high No'. The 4 selects the 13.7 V clamp (2 = 3.8 V, 3 = 5.7 V, 7 = no clamp); the last digit 0 = latch-off, active-high enable, no discharge (1 = auto-retry; 3 = auto-retry, active-low enable; 5 = auto-retry with quick output discharge)",
+      "cite": [
+        "L152: TPS259540DSG 13.7 V (typ) Latch-off Active high No",
+        "L144: RESPONSE TO THERMAL QUICK OUTPUT",
+        "L145: DEVICE NUMBER OUTPUT VOLTAGE CLAMP ENABLE",
+        "L146: SHUTDOWN (TSD) DISCHARGE",
+        "L153: TPS259541DSG 13.7 V (typ) Auto-retry Active high No",
+        "L147: TPS259520DSG 3.8 V (typ) Latch-off Active high No",
+        "L149: TPS259530DSG 5.7 V (typ) Latch-off Active high No",
+        "L154: TPS259570DSG No OV clamp Latch-off Active high No",
+        "L151: TPS259533DSG 5.7 V (typ) Auto-retry Active low No",
+        "L159: TPS259525DSG 3.8 V (typ) Auto-retry Active high Yes"
+      ]
+    },
+    "IN recommended range as tabulated (TPS2595x0/1/3)": {
+      "value": [
+        2.7,
+        18
+      ],
+      "unit": "V; min, max",
+      "cond": "the maximum carries footnote (1): the nominal input voltage should be limited to the output clamp voltage for the selected device option",
+      "cite": [
+        "L290: VIN Input voltage range (TPS2595x0/1/3) IN 2.7 18 (1) V",
+        "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option as listed in the Electrical",
+        "L307: Characteristics section",
+        "L2026: The TPS2595xx devices are designed for a supply voltage range of 2.7 V ≤ VIN ≤ 18 V. An input ceramic bypass"
+      ]
+    },
+    "IN recommended range for the TPS25954x, with footnote (1) applied": {
+      "value": [
+        2.7,
+        13.3
+      ],
+      "unit": "V; min, max",
+      "cond": "13.3 V is the minimum of the overvoltage clamp threshold VOVC; the typical is 13.7 V, the maximum 14.3 V. Which of the two clamp rows footnote (1) means by 'output clamp voltage' (VOVC, the threshold, or VCLAMP, 13 / 13.55 / 14.1 V, the output while clamping) it does not say",
+      "cite": [
+        "L290: VIN Input voltage range (TPS2595x0/1/3) IN 2.7 18 (1) V",
+        "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option as listed in the Electrical",
+        "L307: Characteristics section",
+        "L367: TPS25954x 13.3 13.7 14.3 V",
+        "L371: TPS25954x 13 13.55 14.1 V"
+      ]
+    },
+    "IN absolute maximum": {
+      "value": [
+        -0.3,
+        20
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": [
+        "L259: VIN Maximum input voltage IN –0.3 20 V",
+        "L14: – 20 V Absolute Maximum"
+      ]
+    },
+    "IN undervoltage protection threshold VUVP (fixed, internal), TPS2595x0/1/3": {
+      "value": [
+        2.44,
+        2.54,
+        2.64
+      ],
+      "unit": "V rising; min, typ, max",
+      "cond": "falling 2.33 / 2.43 / 2.53 V",
+      "cite": [
+        "L361: Threshold TPS2595x0/1/3 VIN Rising 2.44 2.54 2.64 V",
+        "L362: TPS2595x0/1/3 VIN Falling 2.33 2.43 2.53 V",
+        "L360: VUVP"
+      ]
+    },
+    "overvoltage clamp threshold VOVC, TPS25954x": {
+      "value": [
+        13.3,
+        13.7,
+        14.3
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "VIN rising, ROUT = 10 kohm",
+      "cite": [
+        "L367: TPS25954x 13.3 13.7 14.3 V",
+        "L366: VOVC Overvoltage clamp threshold TPS25953x VIN Rising, ROUT = 10 kΩ 5.5 5.7 5.9 V"
+      ]
+    },
+    "output voltage while clamping VCLAMP, TPS25954x": {
+      "value": [
+        13,
+        13.55,
+        14.1
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "VIN >= VOVC, IOUT = 10 mA",
+      "cite": [
+        "L371: TPS25954x 13 13.55 14.1 V",
+        "L370: VCLAMP Output voltage while clamping TPS25953x VIN ≥ VOVC, IOUT = 10 mA 5.2 5.45 5.7 V"
+      ]
+    },
+    "output clamp response time tOVC": {
+      "value": [
+        5,
+        10
+      ],
+      "unit": "us typ; at IOUT = 4 A, at IOUT = 100 mA",
+      "cond": "TPS25952x/3x/4x",
+      "cite": [
+        "L372: IOUT = 4 A 5 µs",
+        "L374: IOUT = 100 mA 10 µs",
+        "L373: tOVC Output clamp response time (1) TPS25952x/3x/4x"
+      ]
+    },
+    "what the sheet says the input must be limited to, quoted": {
+      "value": 13.7,
+      "unit": "V typ (13.3 V min): the clamp threshold",
+      "cond": "footnote (1) of the recommended operating conditions, quoted in the citations. Section 8.3.2.2: above VOVC the output is clamped to VCLAMP within tOVC for as long as the overvoltage lasts; the FET then dissipates (VIN - VOUT) x current, which leads to thermal shutdown if it persists, and the TPS259540 stays latched off. The clamp is NOT reported on FLT",
+      "cite": [
+        "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option as listed in the Electrical",
+        "L307: Characteristics section",
+        "L1193: (such as TVS/Zener diodes) in this condition. Once the input supply voltage rises above the OVC threshold",
+        "L1194: voltage VOVC, the device responds by clamping the voltage to VCLAMP within a very short response time tOVC. As",
+        "L1195: long as an overvoltage condition is present on the input, the output voltage will be clamped to VCLAMP. When the",
+        "L1196: input drops below the output clamp threshold VOVC, the clamp releases the output voltage. See Figure 49.",
+        "L1197: During the overvoltage clamp condition, there could be significant heat dissipation in the internal FET depending",
+        "L1198: on the VIN - VOUT voltage drop and the current through the FET leading to a thermal shutdown if the condition",
+        "L1199: persists for an extended period of time. In this case, the device would either stay latched-off or start a auto retry",
+        "L1200: cycle as explained in the Overtemperature Protection (OTP) section.",
+        "L1491: Output Voltage Clamp (OVC)",
+        "L1492: Overvoltage No",
+        "L1493: (TPS25952x,TPS25953x,TPS25954x only)"
+      ]
+    },
+    "is a 12.0 V to 12.6 V input inside the recommended range": {
+      "value": 12.6,
+      "unit": "V: the top of the asked range",
+      "cond": "YES. 12.6 V is above the 2.7 V minimum and 0.7 V below the lowest clamp threshold, 13.3 V (arithmetic). The electrical table itself is taken at VIN = 12 V for the TPS25954x, and the sheet's design example runs a TPS25954x from 12 V with 'Default: VOVC = 13.7 V' as its overvoltage protection",
+      "cite": [
+        "L290: VIN Input voltage range (TPS2595x0/1/3) IN 2.7 18 (1) V",
+        "L367: TPS25954x 13.3 13.7 14.3 V",
+        "L346: (Test conditions unless otherwise noted) –40°C ≤ TJ ≤ 125°C, VIN = 12 V for TPS25954x/7x, VIN = 5 V for TPS25953x, VIN =",
+        "L1707: Table 3 lists the TPS25954x design requirements.",
+        "L1711: Input voltage , VIN 12 V",
+        "L1713: Overvoltage protection set point , VOV Default: VOVC = 13.7 V"
+      ]
+    },
+    "current limit ILIMIT at RILM = 487 ohm": {
+      "value": [
+        3.87,
+        4.17,
+        4.42
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V for TPS25954x, VEN = 5 V, RILM = 487 ohm, CdVdt open, OUT open, unless noted",
+      "cite": [
+        "L380: RILM = 487 Ω 3.87 4.17 4.42 A",
+        "L382: ILIMIT IOUT Current limit (2) (3)"
+      ]
+    },
+    "current limit ILIMIT at RILM = 1780 ohm": {
+      "value": [
+        1.09,
+        1.17,
+        1.24
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V for TPS25954x, VEN = 5 V, RILM = 487 ohm, CdVdt open, OUT open, unless noted",
+      "cite": [
+        "L381: RILM = 1780 Ω 1.09 1.17 1.24 A",
+        "L382: ILIMIT IOUT Current limit (2) (3)"
+      ]
+    },
+    "current limit ILIMIT at RILM = 4420 ohm": {
+      "value": [
+        0.46,
+        0.49,
+        0.52
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "footnote (3) on this row (PDF page 7): guaranteed by design and characterization, not tested at production",
+      "cite": [
+        "L383: RILM = 4420 Ω 0.46 0.49 0.52 A",
+        "L382: ILIMIT IOUT Current limit (2) (3)",
+        "L401: (3) Guaranteed by design and characterization. Not tested at production."
+      ]
+    },
+    "current limit with RILM open (single point failure test)": {
+      "value": 0,
+      "unit": "A typ",
+      "cond": "the part shuts off; FLT: No",
+      "cite": [
+        "L384: RILM = Open (Single Point Failure Test IEC 62368-1) 0 A",
+        "L1500: ILM pin open Shutdown No"
+      ]
+    },
+    "circuit-breaker threshold with RILM shorted to GND ICB": {
+      "value": 3,
+      "unit": "A typ",
+      "cond": "single point failure test",
+      "cite": [
+        "L386: ICB 3 A",
+        "L385: IOUT Circuit Breaker Threshold RILM = Short to GND (Single Point Failure Test IEC 62368-",
+        "L387: during RILM Short condition 1)",
+        "L1501: ILM pin short Shutdown If IOUT > ICB Yes If IOUT > ICB"
+      ]
+    },
+    "RILM equation": {
+      "value": 2000,
+      "unit": "ohm x A: RILM = 2000 / (ILIMIT - 0.04)",
+      "cond": "Equation 4 (and 6), read from PDF page 21 because the text file garbles it; the example prints 546 ohm for 3.7 A",
+      "cite": [
+        "L1290: 2000",
+        "L1291: R ILM",
+        "L1292: I LIMIT 0.04",
+        "L1288: The device exits current limiting when the load current falls below limit. Equation 4 can be used to find the RILM",
+        "L1289: value for a desired current limit.",
+        "L1739: 2000",
+        "L1741: I LIMIT 0.04 (6)",
+        "L1742: For ILIMIT = 3.7 A, from Equation 6, RILM is 546 Ω, choose closest standard value resistor with 1% tolerance."
+      ]
+    },
+    "RILM for a 0.5 A limit (ARITHMETIC with Equation 4)": {
+      "value": 4347.8,
+      "unit": "ohm",
+      "cond": "2000 / (0.5 - 0.04) = 4347.8 ohm. Nearest 1 percent values: 4.32 kohm gives 0.503 A by the equation, 4.42 kohm 0.492 A; 4.42 kohm is the table's row: 0.46 / 0.49 / 0.52 A (min / typ / max)",
+      "cite": [
+        "L1290: 2000",
+        "L1291: R ILM",
+        "L1292: I LIMIT 0.04",
+        "L383: RILM = 4420 Ω 0.46 0.49 0.52 A"
+      ]
+    },
+    "RILM recommended range": {
+      "value": [
+        487,
+        5000
+      ],
+      "unit": "ohm; min, max",
+      "cond": "active current limiting operation. ARITHMETIC: 5000 ohm gives the lowest settable limit, 0.44 A. Features: current range 0.5 A to 4 A, accuracy +/-7.5 percent; UL recognition for RILM >= 487 ohm",
+      "cite": [
+        "L301: RILM ILM pin resistance (Active Current Limiting Operation) ILM 487 5000 Ω",
+        "L32: – Current Range: 0.5 A to 4 A",
+        "L33: – Current Limit Accuracy: ±7.5%",
+        "L39: – RILM >= 487 Ω (4.42 A maximum)"
+      ]
+    },
+    "current limit response time tLIM": {
+      "value": 250,
+      "unit": "us typ",
+      "cond": "IOUT > ILIMIT + 20% to IOUT <= ILIMIT",
+      "cite": "L388: tLIM Current limit response time (2) IOUT > ILIMIT + 20% to IOUT ≤ ILIMIT 250 µs"
+    },
+    "current monitor gain GIMON at ILM (IILM / IOUT)": {
+      "value": [
+        249,
+        276,
+        304
+      ],
+      "unit": "uA/A at IOUT = 1 A; min, typ, max",
+      "cond": "254 / 276 / 299 at IOUT = 4 A. The pin's voltage is this current in RILM: VILM = IOUT x GIMON x RILM (no equation is printed for it; the description says the load current is sensed 'by measuring the voltage drop across the current limit resistor'). No row below 1 A. Nothing is said about capacitance on the ILM pin beyond keeping its trace short",
+      "cite": [
+        "L378: (IILM / IOUT) IOUT = 1 A 249 276 304 µA/A",
+        "L376: Current monitor gain as IOUT = 4 A 254 276 299 µA/A",
+        "L377: GIMON measured on ILM pin",
+        "L239: This is a dual function pin used to limit and monitor the output current. An external",
+        "L240: 7 ILM Analog I/O resistor from this pin to GND sets the output current limit. The pin voltage can also be",
+        "L241: used to monitor the output load current. Do not leave floating.",
+        "L23: sense of the output load current by measuring the",
+        "L25: voltage drop across the current limit resistor.",
+        "L2125: routing for the RILM and CdVdT components to the device must be as short as possible to reduce parasitic",
+        "L2126: effects on the current limit and soft start timing. These traces must not have any coupling to switching signals"
+      ]
+    },
+    "ILM voltage at 0.5 A with RILM = 4.42 kohm (ARITHMETIC)": {
+      "value": 0.61,
+      "unit": "V typ",
+      "cond": "0.5 A x 276 uA/A x 4420 ohm = 0.610 V; 0.596 V with 4.32 kohm; 1.22 V per amp. The gain is not specified at 0.5 A (with the 1 A limits, 249 to 304 uA/A, it would be 0.550 V to 0.672 V)",
+      "cite": [
+        "L378: (IILM / IOUT) IOUT = 1 A 249 276 304 µA/A",
+        "L383: RILM = 4420 Ω 0.46 0.49 0.52 A"
+      ]
+    },
+    "on-resistance RON at 25 C": {
+      "value": [
+        34,
+        37
+      ],
+      "unit": "mohm; typ, max",
+      "cond": "VIN = 4 V to 18 V, TJ = 25 C",
+      "cite": [
+        "L391: TJ = 25°C 34 37 mΩ",
+        "L392: VIN = 4 V to 18 V TJ = –40°C to 85°C 47 mΩ",
+        "L394: RON ON state resistance",
+        "L16: • Low On-Resistance: RON = 34 mΩ (Typical)"
+      ]
+    },
+    "on-resistance RON over temperature": {
+      "value": [
+        47,
+        53
+      ],
+      "unit": "mohm max; TJ -40 to 85 C, TJ -40 to 125 C",
+      "cond": "VIN = 4 V to 18 V",
+      "cite": [
+        "L392: VIN = 4 V to 18 V TJ = –40°C to 85°C 47 mΩ",
+        "L393: TJ = –40°C to 125°C 53 mΩ"
+      ]
+    },
+    "EN/UVLO rising threshold VUVLO(R)": {
+      "value": [
+        1.13,
+        1.2,
+        1.27
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "TPS2595x0/1/5",
+      "cite": [
+        "L420: VUVLO(R) VEN rising 1.13 1.2 1.27 V",
+        "L418: ENABLE / UNDERVOLTAGE LOCKOUT (EN/UVLO) - TPS2595x0/1/5"
+      ]
+    },
+    "EN/UVLO falling threshold VUVLO(F)": {
+      "value": [
+        1.03,
+        1.1,
+        1.17
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "TPS2595x0/1/5",
+      "cite": [
+        "L422: VUVLO(F) VEN falling 1.03 1.1 1.17 V",
+        "L418: ENABLE / UNDERVOLTAGE LOCKOUT (EN/UVLO) - TPS2595x0/1/5"
+      ]
+    },
+    "EN/UVLO pin leakage current": {
+      "value": [
+        -0.1,
+        0.1
+      ],
+      "unit": "uA; min, max",
+      "cond": "",
+      "cite": "L419: IEN EN/UVLO pin leakage current –0.1 0.1 µA"
+    },
+    "EN/UVLO absolute maximum": {
+      "value": [
+        -0.3,
+        7
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L262: VEN Maximum enable pin voltage EN/UVLO or –0.3 7 V"
+    },
+    "EN/UVLO recommended range": {
+      "value": [
+        0,
+        6
+      ],
+      "unit": "V; min, max",
+      "cond": "footnote (2): EN may be pulled up to IN directly only for supplies below 6 V; above 6 V a resistor divider between IN, EN and GND",
+      "cite": [
+        "L294: VEN Enable pin voltage 0 6 V",
+        "L308: (2) For supply voltages below 6V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 6V, it is recommended to",
+        "L309: use an appropriate resistor divider between IN, EN and GND to ensure the voltage at the EN pin is within the specified limits."
+      ]
+    },
+    "UVLO divider equation": {
+      "value": null,
+      "unit": "",
+      "cond": "Equation 1, read from PDF page 19: VSUPPLY = VUVLO x (R1 + R2) / R2, R1 from VIN to EN, R2 from EN to GND; Equation 7 is the same with VUVLO(R) = 1.2 V. The string current is to be 20 times the leakage; the example uses R1 = 1 Mohm and R2 = 387 kohm for 4.3 V",
+      "cite": [
+        "L1159: V UVLO u R1 R2",
+        "L1160: V SUPPLY",
+        "L1161: R2 (1)",
+        "L1748: R1 R2",
+        "L1749: V UV u V UVLO(R)",
+        "L1750: R2 (7)",
+        "L1752: Where VUVLO(R) is UVLO rising threshold (1.2 V). Because R1 and R2 leak the current from input supply VIN,",
+        "L1756: these calculations. So, the resistor string current, IR12 must be chosen to be 20 times greater than the leakage",
+        "L1757: current expected.",
+        "L1758: To set the UVLO at VUVR = 4.3 V, select R2 = 387 kΩ, and R1 = 1 MΩ."
+      ]
+    },
+    "FLT: behaviour, quoted": {
+      "value": null,
+      "unit": "",
+      "cond": "open drain, pulled low when a fault has turned the part off; needs an external pull-up. Table 2 (event: response, FLT indication): overtemperature: shutdown, Yes. Overvoltage: output voltage clamp, No. Undervoltage: shutdown (UVP or UVLO), No. Overcurrent: current limiting, No. Short circuit: current limiting, No. ILM pin open: shutdown, No. ILM pin short: shutdown if IOUT > ICB, Yes if IOUT > ICB. All faults are cleared if the part loses power or is re-enabled with EN/UVLO",
+      "cite": [
+        "L232: TPS2595x0, TPS2595x1, TPS2595x3: Fault event indicator which is pulled low when a",
+        "L234: fault is detected. It is an open drain output that requires an external pull up resistance.",
+        "L1489: EVENT / FAULT PROTECTION RESPONSE FLT INDICATION",
+        "L1490: Overtemperature Shutdown Yes",
+        "L1491: Output Voltage Clamp (OVC)",
+        "L1492: Overvoltage No",
+        "L1493: (TPS25952x,TPS25953x,TPS25954x only)",
+        "L1497: Undervoltage Shutdown (UVP or UVLO) No",
+        "L1498: Overcurrent Current Limiting No",
+        "L1499: Short circuit Current Limiting No",
+        "L1500: ILM pin open Shutdown No",
+        "L1501: ILM pin short Shutdown If IOUT > ICB Yes If IOUT > ICB",
+        "L1503: When the TPS2595x0, TPS2595x1, TPS2595x3 devices are turned off as a result of a fault as described in the",
+        "L1504: table above, the FLT pin is pulled low.",
+        "L1505: All faults will be cleared if the device loses power or if it is re-enabled using the EN/UVLO (or EN/OVLO) pin."
+      ]
+    },
+    "FLT pin resistance when low RFLTB": {
+      "value": 12,
+      "unit": "ohm typ",
+      "cond": "",
+      "cite": "L432: RFLTB FLT pin resistance FLT ↓ 12 Ω"
+    },
+    "FLT pin leakage current": {
+      "value": [
+        -0.1,
+        0.1
+      ],
+      "unit": "uA; min, max",
+      "cond": "VEN = 2 V, VFLTB = 0 V to 6 V",
+      "cite": "L433: IFLTB FLT pin leakage current VEN = 2 V, VFLTB = 0 V to 6 V –0.1 0.1 µA"
+    },
+    "FLT absolute maximum": {
+      "value": [
+        -0.3,
+        7
+      ],
+      "unit": "V; min, max",
+      "cond": "recommended 0 V to 6 V; maximum sink current 10 mA",
+      "cite": [
+        "L264: VFLTB Maximum fault pin voltage (TPS2595x0/1/3) FLT –0.3 7 V",
+        "L296: VFLTB Fault pin voltage (TPS2595x0/1/3) FLT 0 6 V",
+        "L267: IFLTB Maximum fault pin sink current FLT 10 mA"
+      ]
+    },
+    "dVdt capacitor equation": {
+      "value": 42000,
+      "unit": "pF x V/ms: CdVdt (pF) = 42000 / SRON (V/ms)",
+      "cond": "Equation 3, read from PDF page 21; Equation 2 (PDF page 20): SRON (V/ms) = IINRUSH (mA) / COUT (uF). ARITHMETIC: 3300 pF gives 12.7 V/ms (the table: 12.4 V/ms at 12 V), 10 nF 4.2 V/ms, 100 nF 0.42 V/ms; the inrush in mA is the slew rate times the load capacitance in uF",
+      "cite": [
+        "L1279: 42000",
+        "L1280: C dVdt pF",
+        "L1282: SR ON ¨ ¸",
+        "L1262: § V · I INRUSH mA",
+        "L1263: SR ON ¨ ¸",
+        "L1264: © ms ¹ COUT PF (2)",
+        "L1265: For loads requiring a slower rising slew rate, a capacitance can be added to the dVdt pin to adjust the rising slew",
+        "L1266: rate and lower the inrush current during turn on. The required CdVdt capacitance to produce a given slew rate can",
+        "L1267: be calculated using Equation 3."
+      ]
+    },
+    "output rising slew rate at 12 V, CdVdt open / 3300 pF": {
+      "value": [
+        38.2,
+        12.4
+      ],
+      "unit": "V/ms typ",
+      "cond": "TJ = 25 C, ROUT = 100 ohm, COUT = 1 uF; turn-on delay 153 / 335 us; rise time 248 / 763 us; turn-off delay 11.0 / 11.4 us. With the pin open and 1 uF the sheet computes 38.2 mA of inrush",
+      "cite": [
+        "L449: 12 V 38.2 12.4",
+        "L448: SRON Output Rising slew rate 5V 21.9 11.6 V/ms",
+        "L452: 12 V 153 335",
+        "L455: 12 V 248 763",
+        "L458: 12 V 11.0 11.4",
+        "L445: Typical Values are taken at TJ = 25°C unless specifically noted otherwise. ROUT = 100 Ω, COUT = 1 µF",
+        "L1842: = OPEN is 38.2 mV/µs. With slew rate of 38.2 mV/µs, the ramp-up time TdVdt for 12 V input is 248 µs.",
+        "L1845: I INRUSH = = 38.2 mA"
+      ]
+    },
+    "dVdt capacitor value, recommended minimum": {
+      "value": 3300,
+      "unit": "pF min",
+      "cond": "the figure stands in the MIN column of the recommended operating conditions; capacitor voltage rating 4 V minimum; the pin's absolute maximum is 2.5 V. The pin may instead be left floating. No maximum is given; the curves go to 6800 pF and one waveform uses 22 nF",
+      "cite": [
+        "L302: CdVdt dVdt capacitor value dVdt 3300 pF",
+        "L303: VdVdt dVdt pin capacitor voltage rating dVdt 4 V",
+        "L266: VdVdt Maximum dVdt pin voltage dVdt 2.5 V",
+        "L220: A capacitor from this pin to GND sets the output turn on slew rate. Leave this pin",
+        "L222: floating for the fastest turn on slew rate. (See Switching Characteristics).",
+        "L952: Up, CdVdT = Open Up, CdVdT = 22 nF"
+      ]
+    },
+    "short circuit: what happens, quoted": {
+      "value": 5,
+      "unit": "us typ: short-circuit response time tSC",
+      "cond": "the part 'quickly limits the current to ILIMIT' (within tSC, IOUT > ISC to IOUT <= ILIMIT) and stays in current limiting while the short lasts; the output voltage has collapsed, the FET dissipates about VIN x ILIMIT, and the part heats to thermal shutdown (157 C typ). The TPS2595x0 then stays LATCHED OFF until it is re-enabled with EN/UVLO or power cycled: no retry (the 93 ms retry interval is for the x1/x3/x5). FLT stays high during the current limiting and goes low at the shutdown. TIMING: the time to thermal shutdown is given only as a curve (Figure 26 = Figure 59) and one sentence: at TA = 85 C 'the thermal shutdown time for 6.229 W is more than 10 ms'. ARITHMETIC: a short on a 12 V input at a 0.49 A limit is 5.9 W, 6.6 W at 12.6 V and 0.52 A; by eye from Figure 26 (PDF page 13) that is of the order of 0.1 s at 25 C and 10 ms to 20 ms at 85 C. The threshold ISC is not given",
+      "cite": [
+        "L389: tSC Short circuit response time (4) IOUT > ISC to IOUT ≤ ILIMIT 5 µs",
+        "L1395: The current through the device increases very rapidly during a transient short circuit event. The short circuit",
+        "L1396: threshold ISC is adjusted based on the selected current limit. When a short circuit is detected, the device quickly",
+        "L1397: limits the current to ILIMIT. The device stops limiting the current once the load current falls below the programmed",
+        "L1398: ILIMIT threshold. See Figure 52.",
+        "L1399: The output voltage drops in the current limiting state, resulting in increased power dissipation in the internal FET",
+        "L1400: and leads to a thermal shutdown if the condition persists for an extended period of time. In this case, the device",
+        "L1401: either stays latched-off or starts an auto retry cycle as explained in the Overtemperature Protection (OTP)",
+        "L1402: section.",
+        "L1461: Thermal shutdown occurs when the junction temperature TJ exceeds TSD. When the TPS2595x0 detects a",
+        "L1462: thermal overload, it shuts down and remains latched off until the device is re-enabled or power cycled. When the",
+        "L1470: TPS2595x0 (Latch-off) TJ ≥ TSD",
+        "L1469: TJ < TSD and Device Power Cycled or re-",
+        "L1471: enabled using EN/UVLO pin",
+        "L1499: Short circuit Current Limiting No",
+        "L1392: Figure 51. TPS2595x0 Overcurrent Response (Latch-Off)",
+        "L1355: Soft Short on VOUT Short Manual Restart",
+        "L1356: Removed (Device Re-enabled)",
+        "L1866: The Figure 59 shows TA = 85°C and the thermal shutdown time for 6.229 W is more than 10 ms, which is well",
+        "L1867: within the acceptable limits to not use an external capacitor CdVdt with a start-up load of 4 Ω.",
+        "L908: Figure 25. Turn OFF Delay vs Input Voltage Figure 26. Thermal Shutdown Time vs Power Dissipation"
+      ]
+    },
+    "thermal shutdown TSD": {
+      "value": 157,
+      "unit": "C typ, TJ rising",
+      "cond": "hysteresis 5 C typ",
+      "cite": [
+        "L437: TSD Thermal shutdown TJ Rising 157 °C",
+        "L438: TSDHYS Thermal shutdown hysteresis TJ Falling 5 °C"
+      ]
+    },
+    "thermal shutdown auto-retry interval": {
+      "value": null,
+      "unit": "ms",
+      "cond": "not applicable to the TPS259540: the row is for the TPS2595x1/3/5 (93 ms typ)",
+      "cite": [
+        "L440: tTSD,RST TPS2595x1/3/5 93 ms",
+        "L439: Thermal Shutdown Auto-Retry Device Enabled and TJ < TSD -",
+        "L441: Interval TSDHYS"
+      ]
+    },
+    "thermal resistance junction to ambient": {
+      "value": 65.6,
+      "unit": "C/W",
+      "cond": "DSG (WSON), 8 pins; the board is not described",
+      "cite": [
+        "L325: RθJA Junction-to-ambient thermal resistance 65.6 °C/W",
+        "L323: THERMAL METRIC (1) DSG (WSON) UNIT",
+        "L324: 8 PINS"
+      ]
+    },
+    "thermal resistance, other metrics": {
+      "value": [
+        73.3,
+        28.3,
+        2,
+        28.4,
+        9.8
+      ],
+      "unit": "C/W; junction-to-case (top), junction-to-board, psi-JT, psi-JB, junction-to-case (bottom)",
+      "cond": "",
+      "cite": [
+        "L326: RθJC(top) Junction-to-case (top) thermal resistance 73.3 °C/W",
+        "L327: RθJB Junction-to-board thermal resistance 28.3 °C/W",
+        "L328: ψJT Junction-to-top characterization parameter 2 °C/W",
+        "L329: ψJB Junction-to-board characterization parameter 28.4 °C/W",
+        "L330: RθJC(bot) Junction-to-case (bottom) thermal resistance 9.8 °C/W"
+      ]
+    },
+    "quiescent current IQ": {
+      "value": [
+        175,
+        250
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN >= VUVLO, electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V for TPS25954x, VEN = 5 V, RILM = 487 ohm, CdVdt open, OUT open, unless noted",
+      "cite": [
+        "L352: IQ IN quiescent current 175 250 µA",
+        "L351: TPS2595x0/1/5 VEN ≥ VUVLO"
+      ]
+    },
+    "shutdown current ISD, 5 V < VIN <= 18 V": {
+      "value": [
+        0.45,
+        2
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN < 0.5 V; 0.04 uA typ for VIN <= 5 V",
+      "cite": [
+        "L356: ISD IN shutdown current 5 V < VIN ≤ 18 V 0.45 2 µA",
+        "L355: TPS2595x0/1/5 VEN < 0.5V",
+        "L354: VIN ≤ 5 V 0.04 µA"
+      ]
+    },
+    "OUT absolute maximum": {
+      "value": [
+        -0.3,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written VIN + 0.3",
+      "cond": "minimum output voltage pulse (< 1 us) -1.2 V; recommended 0 V to VIN + 0.3 V",
+      "cite": [
+        "L260: VOUT Maximum output voltage OUT –0.3 VIN + 0.3 V",
+        "L261: VOUT,PLS Minimum output voltage pulse (< 1 µs) OUT –1.2 V",
+        "L292: VOUT Output voltage OUT 0 VIN + 0.3 V"
+      ]
+    },
+    "continuous output current, recommended maximum": {
+      "value": 4,
+      "unit": "A",
+      "cond": "TJ -40 to 125 C; 5 A for TJ -40 to 105 C, by design, not tested at production",
+      "cite": [
+        "L298: Continuous output current (TJ = –40 to 125οC) IN to OUT 4 A",
+        "L300: Continuous output current (TJ = –40 to 105οC) IN to OUT 5 (3) A",
+        "L310: (3) Guaranteed by design. Not tested at production."
+      ]
+    },
+    "ESD": {
+      "value": [
+        2500,
+        500
+      ],
+      "unit": "V; HBM, CDM",
+      "cond": "",
+      "cite": [
+        "L279: Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001 (1) ±2500",
+        "L281: ±500",
+        "L280: V(ESD) Electrostatic discharge Charged-device model (CDM), per JEDEC specification JESD22- V"
+      ]
+    },
+    "input capacitor": {
+      "value": 0.1,
+      "unit": "uF",
+      "cond": "the sheet is not consistent: 'higher than 0.1 uF' if the supply is more than a few inches away; 0.001 uF to 0.1 uF 'where acceptable'; 0.01 uF or greater in the layout guidelines; the application drawing shows 0.1 uF as optional",
+      "cite": [
+        "L2026: The TPS2595xx devices are designed for a supply voltage range of 2.7 V ≤ VIN ≤ 18 V. An input ceramic bypass",
+        "L2027: capacitor higher than 0.1 μF is recommended if the input supply is located more than a few inches from the",
+        "L1872: CIN is a bypass capacitor to help control transient voltages, unit emissions, and local supply noise. Where",
+        "L1873: acceptable, a value in the range from 0.001 μF to 0.1 μF is recommended for CIN.",
+        "L2110: • For all applications, a ceramic decoupling capacitor of 0.01 µF or greater is recommended between the IN",
+        "L1701: (1) CIN is optional and 0.1 µF is recommended to suppress transients due to the inductance of PCB routing or from input"
+      ]
+    },
+    "output protection against negative spikes": {
+      "value": null,
+      "unit": "",
+      "cond": "a Schottky diode across the output, physically close to the OUT pin, for inductive loads",
+      "cite": [
+        "L2040: • Use a Schottky diode across the output to absorb negative spikes.",
+        "L2130: inductance. For example, a protection Schottky diode is recommended to address negative transients due to",
+        "L2131: switching of inductive loads, and it must be physically close to the OUT pins.",
+        "L2033: inductance generates a positive voltage spike on the input, and the output inductance generates a negative",
+        "L2034: voltage spike on the output. The peak amplitude of voltage spikes (transients) is dependent on the value of"
+      ]
+    }
+  },
+  "notes": "Transcribed for the TPS259540DSGR. ROWS USED: the sheet covers twelve parts in one package with three pin drawings; the drawing used is 'TPS2595x0/1 DSG Package' (pin 2 EN/UVLO, pin 6 FLT), not the x5 drawing (pin 6 QOD) nor the x3 drawing (pin 2 EN/OVLO). In the tables the rows marked TPS25954x, TPS2595x0/1/3, TPS2595x0/1/5 or unmarked were used: VIN 2.7 V to 18 V with footnote (1); VOVC 13.3 / 13.7 / 14.3 V and VCLAMP 13 / 13.55 / 14.1 V; the ENABLE / UNDERVOLTAGE LOCKOUT block; the FAULT INDICATION block; VUVP for the x0/1/3; IQ and ISD for the x0/1/5; 'TPS2595x0 (Latch-off)' in Table 1. Not used: the TPS25952x and TPS25953x clamp rows, the EN/OVLO block (x3), the QOD rows (x5), tTSD,RST (x1/3/5). What '540' is: 13.7 V (typ) output clamp, latch-off after thermal shutdown, active-high enable, no quick output discharge (device comparison table, line 152). CONVENTIONS: IN and OUT are kind pwr (OUT is the switch output). supplies.IN.vmax is 13.3 V, the minimum clamp threshold of the TPS25954x, because footnote (1) limits the nominal input to the clamp voltage; the table's family figure, 18 V, is kept in vmax_table. A second reader may fairly write 18 V or 13.7 V there: the footnote does not name the row. supplies.OUT has no numeric maximum because the sheet writes it as VIN + 0.3 V (max_above_IN). EN/UVLO is kind in with domain IN (the comparator runs from IN), its levels fixed voltages and its rating 7 V whatever IN is; vih / vil are the outer limits of the rising and falling thresholds. FLT is open drain; its pull-up goes to an external supply of 6 V or less. The exposed pad is GND and is listed as EP. Pin 1 is named dVdt as in the pin table. EQUATIONS: Equations 1, 2, 3, 4 and 8 are garbled in the text file and were read from PDF pages 19, 20, 21, 21 and 28; the electrical table was checked against PDF page 7, where footnote (3) (guaranteed by design and characterization) is on the RILM = 4420 ohm row. Entries marked ARITHMETIC are computed here and are not statements of the sheet. Two entries say 'by eye' from a curve (Figures 21 and 26) and are approximate. NOT IN THE SHEET: any statement on reverse current or on the output above the input beyond the VIN + 0.3 V rating; the short-circuit threshold ISC; a VOL for FLT; the supply current with EN between 0.5 V and the threshold or when latched off; monitor gain below 1 A; a limit on capacitance at ILM; a maximum dVdt capacitor; EN/UVLO or FLT behaviour with IN at 0 V; the board behind the thermal figures. ODDITIES: the design procedure prints 'TPS2592xx'; the functional-mode headings number two modes '2'; three different input-capacitor recommendations; the sheet's body is revision C of April 2018 with a packaging addendum dated 23-Oct-2026. FOOTPRINT: KiCad's stock Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm matches the drawing's name (DSG0008A), pitch (0.5 mm) and pad (0.9 x 1.6 mm); chosen by name and size, not checked pad by pad. The url follows the project's pattern for TI sheets and was not fetched."
+}

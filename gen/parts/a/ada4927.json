@@ -1,0 +1,596 @@
+{
+ "key": "ada4927",
+ "value": "ADA4927-1",
+ "mpn": "ADA4927-1YCPZ-R7",
+ "maker": "Analog Devices",
+ "lcsc": "C208641",
+ "datasheet": {
+  "file": "datasheets/rf/ada4927.pdf",
+  "text": "datasheets/txt/ada4927.txt",
+  "doc": "ADA4927-1/ADA4927-2 Rev. B (D07574-0-5/16(B))",
+  "date": "2016-05",
+  "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4927-1_4927-2.pdf",
+  "note": "every page footer says Rev. B; the revision history's own line reads '5/2016-Rev. A to Rev. 0' and the PDF's title metadata says Rev. A",
+  "cite": [
+   "L144: Rev. B | Page 2 of 25",
+   "L129: 5/2016—Rev. A to Rev. 0",
+   "L1842: D07574-0-5/16(B)"
+  ]
+ },
+ "package": {
+  "name": "CP-16-21, 16-lead LFCSP_VQ, 3 mm x 3 mm body, 0.75 mm high, 0.50 mm pitch, exposed pad 1.30 mm square",
+  "pins": 16,
+  "exposed_pad": "any plane between and including +VS and -VS",
+  "kicad_footprint": "Package_DFN_QFN:LFCSP-16-1EP_3x3mm_P0.5mm_EP1.3x1.3mm",
+  "kicad_note": "figure 59: 3.00 mm square body, 0.50 mm pitch, exposed pad 1.30 mm square (1.15 to 1.45); the library footprint of that name has the same body, pitch and pad",
+  "cite": [
+   "L1830: ADA4927-1YCPZ-R7 −40°C to +105°C 16-Lead LFCSP_VQ CP-16-21",
+   "L1782: Figure 59. 16-Lead Lead Frame Chip Scale Package [LFCSP]",
+   "L1783: 3 mm × 3 mm Body and 0.75 mm Package Height",
+   "L1784: (CP-16-21)",
+   "L1752: 3.00 SQ 0.23",
+   "L1756: 0.50",
+   "L1761: 1.30 SQ",
+   "L429: 17 (EPAD) Exposed Pad (EPAD) Connect the exposed pad to any plane between and including +VS and −VS."
+  ],
+  "pin_table_used": "Table 9, ADA4927-1 (the single, 16 leads); Table 10 is the dual ADA4927-2 and is numbered differently"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "-FB",
+   "kind": "ana",
+   "domain": null,
+   "note": "the negative output, brought out a second time for the feedback resistor",
+   "cite": "L419: 1 −FB Negative Output for Feedback Component Connection"
+  },
+  {
+   "num": "2",
+   "name": "+IN",
+   "kind": "ana",
+   "domain": null,
+   "note": "summing node",
+   "cite": "L420: 2 +IN Positive Input Summing Node"
+  },
+  {
+   "num": "3",
+   "name": "-IN",
+   "kind": "ana",
+   "domain": null,
+   "note": "summing node",
+   "cite": "L421: 3 −IN Negative Input Summing Node"
+  },
+  {
+   "num": "4",
+   "name": "+FB",
+   "kind": "ana",
+   "domain": null,
+   "note": "the positive output, brought out a second time for the feedback resistor",
+   "cite": "L422: 4 +FB Positive Output for Feedback Component Connection"
+  },
+  {
+   "num": "5",
+   "name": "+VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L423: 5 to 8 +VS Positive Supply Voltage"
+  },
+  {
+   "num": "6",
+   "name": "+VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L423: 5 to 8 +VS Positive Supply Voltage"
+  },
+  {
+   "num": "7",
+   "name": "+VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L423: 5 to 8 +VS Positive Supply Voltage"
+  },
+  {
+   "num": "8",
+   "name": "+VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L423: 5 to 8 +VS Positive Supply Voltage"
+  },
+  {
+   "num": "9",
+   "name": "VOCM",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L424: 9 VOCM Output Common-Mode Voltage"
+  },
+  {
+   "num": "10",
+   "name": "+OUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L425: 10 +OUT Positive Output for Load Connection"
+  },
+  {
+   "num": "11",
+   "name": "-OUT",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L426: 11 −OUT Negative Output for Load Connection"
+  },
+  {
+   "num": "12",
+   "name": "PD",
+   "kind": "in",
+   "domain": "+VS",
+   "note": "active low power-down (printed with an overbar): high = enabled",
+   "cite": "L427: 12 PD Power-Down Pin"
+  },
+  {
+   "num": "13",
+   "name": "-VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L428: 13 to 16 −VS Negative Supply Voltage"
+  },
+  {
+   "num": "14",
+   "name": "-VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L428: 13 to 16 −VS Negative Supply Voltage"
+  },
+  {
+   "num": "15",
+   "name": "-VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L428: 13 to 16 −VS Negative Supply Voltage"
+  },
+  {
+   "num": "16",
+   "name": "-VS",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L428: 13 to 16 −VS Negative Supply Voltage"
+  },
+  {
+   "num": "EP",
+   "name": "EPAD",
+   "kind": "pas",
+   "domain": null,
+   "note": "pin 17 in the table; connect to any plane between and including +VS and -VS",
+   "cite": "L429: 17 (EPAD) Exposed Pad (EPAD) Connect the exposed pad to any plane between and including +VS and −VS."
+  }
+ ],
+ "supplies": {
+  "+VS": {
+   "vmin": 4.5,
+   "vmax": 11.0,
+   "absmax": 11,
+   "note": "all three are the total between +VS and -VS. The absolute maximum equals the top of the operating range",
+   "cite": [
+    "L304: Operating Range 4.5 11.0 V",
+    "L330: Supply Voltage 11 V"
+   ]
+  },
+  "-VS": {
+   "vmin": -5,
+   "vmax": 0,
+   "absmax": null,
+   "note": "the two conditions the tables are written for: 0 V (single +5 V) and -5 V (+/-5 V). No range is given for -VS alone; the limits are on the total",
+   "cite": [
+    "L237: +VS = 5 V, −VS = 0 V, VOCM = 2.5 V, RF = 301 Ω, RG = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise",
+    "L149: +VS = 5 V, −VS = − 5 V, VOCM = 0 V, RF = 301 Ω, RG = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "PD"
+   ],
+   "domain": "+VS",
+   "vih": {
+    "v": 3.0
+   },
+   "vil": {
+    "v": 1.7
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": 5,
+   "note": "single +5 V supply: powered down below 1.7 V, enabled above 3.0 V, both printed in the typical column with no guaranteed limit (on +/-5 V: 1.8 V and 3.2 V). A 1.8 V or 2.5 V logic high is below the enable figure. The pin sources 95 to 105 uA when held at 0 V and takes +/-2 uA at 5 V. No absolute maximum voltage is given for the pin, only +/-5 mA of input current.",
+   "cite": [
+    "L310: PD Input Voltage Powered down <1.7 V",
+    "L311: Enabled >3.0 V",
+    "L315: Enabled PD = 5 V −2 +2 µA",
+    "L316: Disabled PD = 0 V −105 −95 µA",
+    "L334: Input Currents +IN, −IN, PD ±5 mA",
+    "L222: PD Input Voltage Powered down <1.8 V",
+    "L223: Enabled >3.2 V"
+   ]
+  }
+ ],
+ "current": {
+  "+VS": {
+   "typ_ma": 20,
+   "max_ma": 21.6,
+   "cond": "single +5 V supply, 25 C, per amplifier; 0.6 mA maximum powered down; drift +/-7 uA/C. On +/-5 V: 20.0 typical, 22.1 maximum, 2.4 mA powered down",
+   "cite": [
+    "L305: Quiescent Current per Amplifier 20 21.6 mA",
+    "L307: Powered down 0.6 mA",
+    "L306: variation ±7.0 µA/°C",
+    "L217: Quiescent Current per Amplifier 20.0 22.1 mA",
+    "L219: Powered down 2.4 mA"
+   ]
+  },
+  "-VS": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given separately",
+   "cite": "not in the data sheet: one quiescent current per amplifier is tabulated"
+  }
+ },
+ "defaults": "no registers. VOCM left open sits near midsupply from an internal divider of two 10 kohm resistors, within about 100 mV; the state of an open PD pin is not stated (the part 'is generally enabled by pulling the power-down pin to the positive supply'); L1582: divider comprising two 10 kΩ resistors at a voltage approximately; L1588: voltage that is within about 100 mV of the expected value.; L1610: The ADA4927 is generally enabled for information regarding applications that require the power-",
+ "sequencing": "not stated in the data sheet (looked for sequence, power-up, float, latch: nothing)",
+ "traps": [
+  "L1564: single +5 V supply. To avoid nonlinearities, the voltage swing -- on a single 5 V supply the summing nodes must stay between 1.3 V and 3.7 V (L271): the input range does not include ground, so a ground-referenced source cannot be DC-coupled without shifting the nodes up",
+  "The data sheet says the centred input range suits AC-coupled, differential and dual-supply use. L1559: mode range is best suited to ac-coupled, differential-to-differential,",
+  "The absolute maximum supply, 11 V, is the same number as the top of the operating range. L330: Supply Voltage 11 V; L304: Operating Range 4.5 11.0 V",
+  "L1262: words, the closed-loop bandwidth and stability of the ADA4927 Similarly, the differential input voltage is defined as -- (continues: 'depend primarily on the feedback resistor value') a current-feedback part: RF sets bandwidth and stability, 301 ohm at gain 1 to 604 ohm at gain 20; a capacitor across RF is not allowed (L1270 'must be resistive')",
+  "The power-down pin is not for cold use. L1608: The power-down feature should not be used in applications in; L1609: which the ambient temperature falls below 0°C. Contact sales",
+  "Power-down does not release the outputs. L1609: a particular device is not in use and does not place the output in which the ambient temperature falls below 0°C.",
+  "PD's enable level is 3.0 V typical on a 5 V supply (3.2 V on +/-5 V), with no guaranteed limit: 1.8 V and 2.5 V logic cannot be relied on to enable it, and held low the pin sources about 100 uA. L311: Enabled >3.0 V; L316: Disabled PD = 0 V −105 −95 µA",
+  "VOCM is a 5 kohm input (3.8 to 7.5 kohm; the text says 'approximately 10 k'), so a divider feeding it is loaded; drive it from under 100 ohm for an accurate level. L294: Input Resistance 3.8 5.0 7.5 kΩ; L1592: divider be used with source resistance less than 100 Ω. The output",
+  "VOCM may only be set between 1.5 V and 3.5 V on a single 5 V supply, and each output swings only 1.0 V to 4.0 V. L293: Input Voltage Range 1.5 to 3.5 V; L275: Output Voltage Swing Each single-ended output +1.0 +4.0 V",
+  "The differential input resistance is 14 ohm: the inputs are current summing nodes, not voltage inputs. L268: Input Resistance Differential 14 Ω",
+  "Absolute maximum input current on +IN, -IN and PD is +/-5 mA; no voltage limit is given for them. L334: Input Currents +IN, −IN, PD ±5 mA",
+  "L1629: However, clear the area near the feedback resistors (RF), gain Make signal routing short and direct to avoid parasitic -- ground and power planes are to be cleared under RF, RG and the summing nodes (pins 2 and 3): stray capacitance there peaks the response",
+  "20 mA from 5 V is 100 mW in a package of 87 C/W. L367: 16-Lead LFCSP (Exposed Pad) 87 °C/W ADA4927-2"
+ ],
+ "figures": {
+  "gain-bandwidth product": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "none exists: this is a current-feedback amplifier, whose bandwidth is set by the feedback resistor and not by the gain (a 'nominally constant feed-back resistance, bandwidth product')",
+   "cite": [
+    "not in the data sheet: no gain-bandwidth product is given",
+    "L1261: constant feed-back resistance, bandwidth product. In other −OUT terminals with respect to a common ground reference.",
+    "L1267: The chief difference is that the ADA4927 dynamic performance Common-mode voltage refers to the average of two node"
+   ]
+  },
+  "small-signal bandwidth, G = 1, single +5 V": {
+   "value": 2000,
+   "unit": "MHz",
+   "cond": "typical; -3 dB, VOUT,dm = 0.1 V p-p, RF = RG = 301 ohm (G = 1), RL,dm = 1 kohm, VOCM = 2.5 V. On +/-5 V: 2300 MHz",
+   "cite": [
+    "L243: 3 dB Small Signal Bandwidth VOUT, dm = 0.1 V p-p 2000 MHz",
+    "L237: RF = 301 Ω, RG = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise noted.",
+    "L155: 3 dB Small Signal Bandwidth VOUT, dm = 0.1 V p-p 2300 MHz"
+   ]
+  },
+  "small-signal bandwidth, G = 2": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "not given: the table is for G = 1 and figure 7 plots gains of 1, 10 and 20 only",
+   "cite": [
+    "not in the data sheet: gains of 1, 10 and 20 only",
+    "L527: Figure 7. Small Signal Frequency Response for Various Gains Figure 10. Large Signal Frequency Response for Various Gains"
+   ]
+  },
+  "small-signal bandwidth, G = 4": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "not given (see G = 2)",
+   "cite": [
+    "not in the data sheet: gains of 1, 10 and 20 only",
+    "L527: Figure 7. Small Signal Frequency Response for Various Gains Figure 10. Large Signal Frequency Response for Various Gains"
+   ]
+  },
+  "small-signal bandwidth, G = 10": {
+   "value": 350,
+   "unit": "MHz",
+   "cond": "read from figure 7, +/- 60 MHz: G = 10 with RF = 442 ohm, VOUT,dm = 100 mV p-p, +/-5 V supplies, RL,dm = 1 kohm. No number is printed, and there is no curve for a single 5 V supply at this gain",
+   "cite": [
+    "L527: Figure 7. Small Signal Frequency Response for Various Gains Figure 10. Large Signal Frequency Response for Various Gains",
+    "L517: G = 10, RF = 442Ω",
+    "L495: +VS = 5 V, −VS = −5 V, VOCM = 0 V, RG = 301 Ω, RF = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise"
+   ]
+  },
+  "small-signal bandwidth, G = 20": {
+   "value": 220,
+   "unit": "MHz",
+   "cond": "read from figure 7, +/- 40 MHz: G = 20 with RF = 604 ohm, +/-5 V supplies",
+   "cite": [
+    "L527: Figure 7. Small Signal Frequency Response for Various Gains Figure 10. Large Signal Frequency Response for Various Gains",
+    "L519: G = 20, RF = 604Ω"
+   ]
+  },
+  "large-signal bandwidth, G = 1, single +5 V": {
+   "value": 1300,
+   "unit": "MHz",
+   "cond": "typical; VOUT,dm = 2.0 V p-p. On +/-5 V: 1500 MHz. Figure 10 (+/-5 V) reads about 340 MHz at G = 10 and 230 MHz at G = 20, +/- 50 MHz",
+   "cite": [
+    "L244: 3 dB Large Signal Bandwidth VOUT, dm = 2.0 V p-p 1300 MHz",
+    "L156: 3 dB Large Signal Bandwidth VOUT, dm = 2.0 V p-p 1500 MHz",
+    "L527: Figure 10. Large Signal Frequency Response for Various Gains"
+   ]
+  },
+  "bandwidth for 0.1 dB flatness": {
+   "value": 150,
+   "unit": "MHz",
+   "cond": "typical; ADA4927-1, VOUT,dm = 0.1 V p-p, G = 1, single +5 V",
+   "cite": "L245: Bandwidth for 0.1 dB Flatness VOUT, dm = 0.1 V p-p, ADA4927-1 150 MHz"
+  },
+  "rise time, G = 1": {
+   "value": 0.3,
+   "unit": "ns",
+   "cond": "no rise time is tabulated at any gain. Read from figure 37 (small-signal pulse response, 100 mV p-p, +/-5 V, RF = RG = 301 ohm): 10% to 90% in about 0.3 ns, +/- 0.1 ns, at 1 ns per division, and it includes the generator's edge. Figure 40 (2 V p-p) reads the same",
+   "cite": [
+    "L1077: Figure 37. Small Signal Pulse Response Figure 40. Large Signal Pulse Response",
+    "L495: RF = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise noted."
+   ]
+  },
+  "rise time, G = 2": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given: no table entry and no pulse response at this gain",
+   "cite": "not in the data sheet: pulse responses are shown at the default gain of 1 only"
+  },
+  "rise time, G = 4": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given: no table entry and no pulse response at this gain",
+   "cite": "not in the data sheet: pulse responses are shown at the default gain of 1 only"
+  },
+  "rise time, G = 10": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given. Computed 0.35/BW from the 350 MHz read off figure 7, not in the data sheet: about 1.0 ns",
+   "cite": [
+    "not in the data sheet: pulse responses are shown at the default gain of 1 only",
+    "L527: Figure 7. Small Signal Frequency Response for Various Gains Figure 10. Large Signal Frequency Response for Various Gains"
+   ]
+  },
+  "slew rate, single +5 V": {
+   "value": 4200,
+   "unit": "V/us",
+   "cond": "typical; VOUT,dm = 2 V step, 25% to 75%. On +/-5 V: 5000 V/us",
+   "cite": [
+    "L247: Slew Rate VOUT, dm = 2 V step, 25% to 75% 4200 V/µs",
+    "L159: Slew Rate VOUT, dm = 2 V step, 25% to 75% 5000 V/µs"
+   ]
+  },
+  "settling time to 0.1%": {
+   "value": 10,
+   "unit": "ns",
+   "cond": "typical; VOUT,dm = 2 V step, single +5 V",
+   "cite": "L248: Settling Time to 0.1% VOUT, dm = 2 V step 10 ns"
+  },
+  "input common-mode range, single +5 V": {
+   "value": "1.3 to 3.7",
+   "unit": "V",
+   "cond": "at the summing nodes (+IN, -IN); printed as minimum 1.3 and maximum 3.7. On +/-5 V: -3.5 to +3.5 V",
+   "cite": [
+    "L271: Input Common-Mode Voltage Range 1.3 3.7 V",
+    "L183: Input Common-Mode Voltage Range −3.5 +3.5 V",
+    "L1563: 3.5 V to +3.5 V and is specified as +1.3 V to +3.7 V with a"
+   ]
+  },
+  "output common-mode range, single +5 V": {
+   "value": "1.5 to 3.5",
+   "unit": "V",
+   "cond": "the VOCM input voltage range (the output common mode follows VOCM with a gain of 0.97). On +/-5 V: +/-3.5 V",
+   "cite": [
+    "L293: Input Voltage Range 1.5 to 3.5 V",
+    "L297: Gain ΔVOUT, cm/ΔVOCM, ΔVOCM = ±1 V 0.90 0.97 1.00 V/V",
+    "L205: Input Voltage Range ±3.5 V"
+   ]
+  },
+  "output swing, single +5 V": {
+   "value": "1.0 to 4.0",
+   "unit": "V",
+   "cond": "each single-ended output (so up to 6 V p-p differential by arithmetic); on +/-5 V: -3.8 to +3.8 V with RF = RG = 10 kohm",
+   "cite": [
+    "L275: Output Voltage Swing Each single-ended output +1.0 +4.0 V",
+    "L187: Output Voltage Swing Each single-ended output, RF = RG = 10 kΩ −3.8 +3.8 V"
+   ]
+  },
+  "linear output current": {
+   "value": 50,
+   "unit": "mA p-p",
+   "cond": "typical, single +5 V; 65 mA p-p on +/-5 V",
+   "cite": [
+    "L276: Linear Output Current 50 mA p-p",
+    "L188: Linear Output Current 65 mA p-p"
+   ]
+  },
+  "input voltage noise": {
+   "value": 1.4,
+   "unit": "nV/rtHz",
+   "cond": "typical, referred to input, f = 100 kHz, G = 28",
+   "cite": "L259: Voltage Noise (RTI) f = 100 kHz, G = 28 1.4 nV/√Hz"
+  },
+  "input current noise": {
+   "value": 19,
+   "unit": "pA/rtHz",
+   "cond": "typical, f = 100 kHz, G = 28, single +5 V; 14 pA/rtHz on +/-5 V. It flows in the feedback resistor: each input's current times RF appears at the output",
+   "cite": [
+    "L260: Input Current Noise f = 100 kHz, G = 28 19 pA/√Hz",
+    "L172: Input Current Noise f = 100 kHz, G = 28 14 pA/√Hz",
+    "L1339: Inverting Input inIN inIN × (RF2) 1 vnO2 = (inIN)(RF2)"
+   ]
+  },
+  "VOCM pin: input range": {
+   "value": "1.5 to 3.5",
+   "unit": "V",
+   "cond": "single +5 V",
+   "cite": "L293: Input Voltage Range 1.5 to 3.5 V"
+  },
+  "VOCM pin: input resistance": {
+   "value": 5.0,
+   "min": 3.8,
+   "max": 7.5,
+   "unit": "kohm",
+   "cond": "table 5; the text describes an internal divider of two 10 kohm resistors and also says 'approximately 10 k'",
+   "cite": [
+    "L294: Input Resistance 3.8 5.0 7.5 kΩ",
+    "L1582: divider comprising two 10 kΩ resistors at a voltage approximately",
+    "L1601: impedance of the VOCM pin is approximately 10 kΩ. If multiple"
+   ]
+  },
+  "VOCM pin: small-signal bandwidth": {
+   "value": 1300,
+   "unit": "MHz",
+   "cond": "typical; VOUT,cm = 100 mV p-p",
+   "cite": "L289: 3 dB Bandwidth VOUT, cm = 100 mV p-p 1300 MHz"
+  },
+  "VOCM pin: slew rate": {
+   "value": 1000,
+   "unit": "V/us",
+   "cond": "typical; VIN = 1.5 V to 3.5 V, 25% to 75%",
+   "cite": "L290: Slew Rate VIN = 1.5 V to 3.5 V, 25% to 75% 1000 V/µs"
+  },
+  "VOCM pin: gain to output common mode": {
+   "value": 0.97,
+   "min": 0.9,
+   "max": 1.0,
+   "unit": "V/V",
+   "cond": "",
+   "cite": "L297: Gain ΔVOUT, cm/ΔVOCM, ΔVOCM = ±1 V 0.90 0.97 1.00 V/V"
+  },
+  "VOCM pin: offset": {
+   "value": 2.0,
+   "min": -5.0,
+   "max": 10,
+   "unit": "mV",
+   "cond": "VOS,cm = VOUT,cm - VOCM, single +5 V, VOCM driven from a low impedance",
+   "cite": [
+    "L295: Input Offset Voltage VOS, cm = VOUT, cm, VDIN+ = VDIN− = +VS/2 −5.0 +2.0 +10 mV",
+    "L1596: that the VOCM input is driven by a low impedance voltage source."
+   ]
+  },
+  "supply current, single +5 V": {
+   "value": 20,
+   "max": 21.6,
+   "unit": "mA",
+   "cond": "per amplifier, 25 C; 0.6 mA maximum powered down",
+   "cite": [
+    "L305: Quiescent Current per Amplifier 20 21.6 mA",
+    "L307: Powered down 0.6 mA"
+   ]
+  },
+  "stability with capacitive loads": {
+   "value": null,
+   "unit": "",
+   "cond": "the data sheet has no capacitive-load graph, table or series-resistor recommendation. What it says about stability: the feedback elements must be resistive with values that ensure stability, and capacitance at the summing nodes peaks the response. Its ADC example puts 24.3 ohm and 30 nH in series with each output ahead of 47 pF",
+   "cite": [
+    "not in the data sheet: searched for capacitive, CL, series resistor, oscillat",
+    "L1270: must be resistive with values that ensure stability and sufficient VOUT, cm = (V+OUT + V−OUT)/2",
+    "L1636: can exhibit peaking due to excessive summing node capacitance. 1.30",
+    "L1729: 47pF ADC 14"
+   ]
+  },
+  "feedback resistor recommended for each gain": {
+   "value": {
+    "differential input (table 12)": {
+     "0 dB (G = 1)": {
+      "RF": 301,
+      "RG": 301
+     },
+     "20 dB (G = 10)": {
+      "RF": 442,
+      "RG": 44.2
+     },
+     "26 dB (G = 20)": {
+      "RF": 604,
+      "RG": 30.1
+     }
+    },
+    "single-ended 50 ohm source (table 13)": {
+     "0 dB": {
+      "RF": 309,
+      "RG1": 301,
+      "RT": 56.2,
+      "RG2": 328
+     },
+     "20 dB": {
+      "RF": 511,
+      "RG1": 39.2,
+      "RT": 158,
+      "RG2": 77.2
+     },
+     "26 dB": {
+      "RF": 806,
+      "RG1": 28,
+      "RT": 649,
+      "RG2": 74.4
+     }
+    }
+   },
+   "unit": "ohm",
+   "cond": "the only gains the data sheet gives values for are 1, 10 and 20 (0, 20 and 26 dB); nothing for gains of 2 or 4. The worked single-ended G = 1 example uses 348 ohm, and the ADC example at G = 10 uses 511 ohm",
+   "cite": [
+    "L1354: 0 301 301 602 8.0",
+    "L1355: 20 442 44.2 88.4 21.8",
+    "L1356: 26 604 30.1 60.2 37.9",
+    "L1361: 0 309 301 56.2 401 328 8.1",
+    "L1362: 20 511 39.2 158 73.2 77.2 18.6",
+    "L1363: 26 806 28 649 54.2 74.4 29.1",
+    "L1496: with a gain of 1, RF = 348 Ω, and",
+    "L1719: Two objectives of the design are to make RF close to 500 Ω and"
+   ]
+  },
+  "differential input resistance": {
+   "value": 14,
+   "unit": "ohm",
+   "cond": "typical, between the summing nodes; common-mode 120 kohm; 0.5 pF differential",
+   "cite": [
+    "L268: Input Resistance Differential 14 Ω",
+    "L269: Common mode 120 kΩ",
+    "L270: Input Capacitance Differential 0.5 pF"
+   ]
+  },
+  "input bias current, single +5 V": {
+   "value": -12,
+   "min": -30,
+   "max": 4.0,
+   "unit": "uA",
+   "cond": "25 C",
+   "cite": "L265: Input Bias Current −30 −12 +4.0 µA"
+  },
+  "input offset voltage": {
+   "value": 0.3,
+   "min": -1.3,
+   "max": 1.3,
+   "unit": "mV",
+   "cond": "25 C; drift +/-1.5 uV/C",
+   "cite": [
+    "L263: Offset Voltage VIP = VIN = VOCM = 0 V −1.3 +0.3 +1.3 mV",
+    "L264: variation ±1.5 µV/°C"
+   ]
+  },
+  "power-down timing, single +5 V": {
+   "value": "500 ns on, 20 us off",
+   "unit": "",
+   "cond": "typical",
+   "cite": [
+    "L313: Turn-On Time 500 ns",
+    "L312: Turn-Off Time 20 μs"
+   ]
+  },
+  "thermal resistance, junction to ambient": {
+   "value": 87,
+   "unit": "C/W",
+   "cond": "16-lead LFCSP, exposed pad soldered, 4-layer JEDEC board; maximum junction temperature 150 C",
+   "cite": [
+    "L367: 16-Lead LFCSP (Exposed Pad) 87 °C/W ADA4927-2",
+    "L342: Junction Temperature 150°C"
+   ]
+  }
+ },
+ "notes": "The data sheet prints true minus signs in the pin names (−FB, −IN, −OUT, −VS); they are written here with a hyphen. Its tables are for +/-5 V (tables 1 to 3) and single +5 V (tables 4 to 6), both at G = 1 with RF = RG = 301 ohm; the typical curves are at +/-5 V unless marked; L495: +VS = 5 V, −VS = −5 V, VOCM = 0 V, RG = 301 Ω, RF = 301 Ω, RT = 56.2 Ω (when used), RL, dm = 1 kΩ, unless otherwise"
+}

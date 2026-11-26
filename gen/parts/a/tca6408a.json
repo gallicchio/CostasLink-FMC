@@ -1,0 +1,619 @@
+{
+ "key": "tca6408a",
+ "value": "TCA6408A",
+ "mpn": "TCA6408ARGTR",
+ "maker": "Texas Instruments",
+ "lcsc": "C181499",
+ "datasheet": {
+  "file": "datasheets/ti/tca6408a.pdf",
+  "text": "datasheets/txt/tca6408a.txt",
+  "doc": "SCPS192E",
+  "date": "2023-01",
+  "url": "https://www.ti.com/lit/ds/symlink/tca6408a.pdf"
+ },
+ "package": {
+  "name": "RGT, VQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 1.45 mm square",
+  "pins": 16,
+  "exposed_pad": "net not stated; it must be soldered | L2241: The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+  "kicad_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm",
+  "cite": [
+   "L2023: TCA6408ARGTR Active Production VQFN (RGT) | 16",
+   "L191: Figure 5-2. RGT Package, 16-Pin VQFN",
+   "L44: TCA6408A VQFN (16) 3.00 mm × 3.00 mm",
+   "L2212: 12X 0.5",
+   "L2207: 1.45 0.1"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "RESET",
+   "kind": "in",
+   "domain": "VCCI",
+   "cite": "L238: RESET 3 1"
+  },
+  {
+   "num": "2",
+   "name": "P0",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L202: P0 4 2"
+  },
+  {
+   "num": "3",
+   "name": "P1",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L205: P1 5 3"
+  },
+  {
+   "num": "4",
+   "name": "P2",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L208: P2 6 4"
+  },
+  {
+   "num": "5",
+   "name": "P3",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L211: P3 7 5"
+  },
+  {
+   "num": "6",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L199: GND 8 6 Ground"
+  },
+  {
+   "num": "7",
+   "name": "P4",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L214: P4 9 7"
+  },
+  {
+   "num": "8",
+   "name": "P5",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L229: P5 10 8"
+  },
+  {
+   "num": "9",
+   "name": "P6",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L232: P6 11 9"
+  },
+  {
+   "num": "10",
+   "name": "P7",
+   "kind": "io",
+   "domain": "VCCP",
+   "cite": "L235: P7 12 10"
+  },
+  {
+   "num": "11",
+   "name": "INT",
+   "kind": "od",
+   "domain": "VCCI",
+   "cite": "L200: INT 13 11 Interrupt output. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "12",
+   "name": "SCL",
+   "kind": "in",
+   "domain": "VCCI",
+   "cite": "L240: SCL 14 12 Serial clock bus. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "13",
+   "name": "SDA",
+   "kind": "od",
+   "domain": "VCCI",
+   "cite": "L241: SDA 15 13 Serial data bus. Connect to VCCI through a pull-up resistor."
+  },
+  {
+   "num": "14",
+   "name": "VCCP",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L245: VCCP 16 14 Supply voltage of TCA6408A for P-ports"
+  },
+  {
+   "num": "15",
+   "name": "VCCI",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L243: VCCI 1 15"
+  },
+  {
+   "num": "16",
+   "name": "ADDR",
+   "kind": "in",
+   "domain": "VCCP",
+   "cite": "L198: ADDR 2 16 Address input. Connect directly to VCCP or ground."
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "pas",
+   "domain": null,
+   "cite": "L2241: The package thermal pad must be soldered to the printed circuit board"
+  }
+ ],
+ "supplies": {
+  "VCCI": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L297: VCCI Supply voltage for I2C pins 1.65 5.5 V",
+    "L261: VCCI Supply voltage for I2C pins –0.5 6.5 V"
+   ]
+  },
+  "VCCP": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L298: VCCP Supply voltage for P-ports 1.65 5.5",
+    "L262: VCCP Supply voltage for P-ports –0.5 6.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SCL",
+    "SDA"
+   ],
+   "domain": "VCCI",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated; the recommended maximum high level on SCL and SDA is VCCI itself (L299), and SDA has a rated clamp current for VO > VCCI (L269)",
+   "clamp_ma": 20,
+   "cite": [
+    "L299: SCL, SDA 0.7 × VCCI VCCI",
+    "L302: SCL, SDA, RESET –0.5 0.3 × VCCI",
+    "L371: SDA 3",
+    "L372: IOL VOL = 0.4 V 1.65 V to 5.5 V mA",
+    "L263: VI Input voltage(2) –0.5 6.5 V",
+    "L265: IIK Input clamp current ADDR, RESET, SCL VI < 0 ±20 mA",
+    "L269: SDA VO < 0 or VO > VCCI ±20"
+   ]
+  },
+  {
+   "pins": [
+    "RESET"
+   ],
+   "domain": "VCCI",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated; the recommended maximum high level is 5.5 V whatever VCCI is (L300)",
+   "clamp_ma": 20,
+   "cite": [
+    "L300: VIH High-level input voltage RESET 0.7 × VCCI 5.5 V",
+    "L302: SCL, SDA, RESET –0.5 0.3 × VCCI",
+    "L263: VI Input voltage(2) –0.5 6.5 V",
+    "L265: IIK Input clamp current ADDR, RESET, SCL VI < 0 ±20 mA"
+   ]
+  },
+  {
+   "pins": [
+    "ADDR"
+   ],
+   "domain": "VCCP",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated; the recommended maximum high level is 5.5 V whatever VCCP is (L301)",
+   "clamp_ma": 20,
+   "cite": [
+    "L301: ADDR, P7–P0 0.7 × VCCP 5.5",
+    "L304: ADDR, P7–P0 –0.5 0.3 × VCCP",
+    "L263: VI Input voltage(2) –0.5 6.5 V",
+    "L265: IIK Input clamp current ADDR, RESET, SCL VI < 0 ±20 mA"
+   ]
+  },
+  {
+   "pins": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+   ],
+   "domain": "VCCP",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": {
+    "below": 0.6
+   },
+   "vol": {
+    "v": 0.25
+   },
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated for VCCP at 0 V; as an input the pin may go above VCCP to 5.5 V (L1217), and the P-port has a rated clamp current for VO > VCCP (L267)",
+   "clamp_ma": 20,
+   "cite": [
+    "L301: ADDR, P7–P0 0.7 × VCCP 5.5",
+    "L304: ADDR, P7–P0 –0.5 0.3 × VCCP",
+    "L355: 2.3 V 1.7",
+    "L356: IOH = –10 mA",
+    "L366: voltage 1.65 V 0.6",
+    "L368: IOL = 10 mA",
+    "L264: VO Output voltage(2) –0.5 6.5 V",
+    "L267: P-port VO < 0 or VO > VCCP ±20",
+    "L1217: input voltage may be raised above VCC to a maximum of 5.5 V.",
+    "L362: 3V 0.25",
+    "L369: 3V 0.25"
+   ],
+   "vol_note": "the rows for VCCP = 3 V (L362, L369: 0.25 V at 8 and 10 mA): this board's VCCP is 3.3 V. The 0.6 V of the 1.65 V row (L366) does not apply"
+  },
+  {
+   "pins": [
+    "INT"
+   ],
+   "domain": "VCCI",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": 20,
+   "cite": [
+    "L373: INT 3 15",
+    "L372: IOL VOL = 0.4 V 1.65 V to 5.5 V mA",
+    "L264: VO Output voltage(2) –0.5 6.5 V",
+    "L266: IOK Output clamp current INT VO < 0 ±20 mA",
+    "L1231: The INT output has an open-drain structure and requires pull-up resistor to VCCP or VCCI"
+   ]
+  }
+ ],
+ "current": {
+  "VCCP": {
+   "typ_ma": 0.01,
+   "max_ma": 0.02,
+   "cond": "ICC is ICCI + ICCP together (the data sheet does not split them). Operating mode, fSCL = 400 kHz, all I/O inputs at a rail, IO = 0, VCCP 3.6 V to 5.5 V. At VCCP 2.3 V to 3.6 V: 0.0065 typ, 0.015 max. At 1.65 V to 2.3 V: 0.004 typ, 0.009 max. Standby (fSCL = 0): 0.0015 / 0.007, 0.001 / 0.0032, 0.0005 / 0.0017 for the same three ranges",
+   "cite": [
+    "L380: 3.6 V to 5.5 V 10 20",
+    "L382: 2.3 V to 3.6 V 6.5 15",
+    "L384: fSCL = 400 kHz 1.65 V to 2.3 V 4 9",
+    "L386: 3.6 V to 5.5 V 1.5 7 μA",
+    "L389: 2.3 V to 3.6 V 1 3.2",
+    "L393: 1.65 V to 2.3 V 0.5 1.7",
+    "L387: (ICCI + ICCP)"
+   ]
+  },
+  "VCCI": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given separately: it is inside the ICC (ICCI + ICCP) figure listed under VCCP. One input 0.6 V below VCCI adds up to 0.025 mA to ICCI",
+   "cite": [
+    "L387: (ICCI + ICCP)",
+    "L397: ΔICCI 1.65 V to 5.5 V 25 μA"
+   ]
+  }
+ },
+ "defaults": "After power-on reset, and after RESET low, every P pin is an input with its output driver in high impedance; Output Port register 1111 1111, Polarity 0000 0000, Configuration 1111 1111 | L203: At power on, P0 is configured as an input. | L1513: 03 Configuration Read/write byte 1111 1111 | L1511: 01 Output Port Read/write byte 1111 1111 | L1552: the corresponding port pin is enabled as an input with a high-impedance output driver. | L26: No glitch on power up",
+ "sequencing": "VCCP before VCCI is recommended | L1797: Ramping up the device VCCP before VCCI is recommended to prevent SDA from potentially being stuck LOW.",
+ "traps": [
+  "L1797: Ramping up the device VCCP before VCCI is recommended to prevent SDA from potentially being stuck LOW. => if VCCI (the I2C side) comes up before VCCP, SDA may be held low",
+  "L299: SCL, SDA 0.7 × VCCI VCCI VIH High-level input voltage RESET 0.7 × VCCI 5.5 V => the recommended maximum on SCL and SDA is VCCI, not 5.5 V: the I2C pull-ups must go to the same rail as VCCI. RESET, ADDR and P7-P0 may go to 5.5 V",
+  "L1219: In this case, there are low-impedance paths between the I/O pin and either VCC or GND. The external voltage applied to this I/O pin should not exceed the recommended levels for proper operation. => the 5 V tolerance of a P pin holds only while it is configured as an input",
+  "L410: states. After that, VCCP must be lowered to below 0.2 V and back up to the operating voltage for a power-reset cycle. => a power-on reset needs VCCP taken right down (0.2 V here; section 8.4.1 says below VPORF, 0.7 V min)",
+  "L237: Active-low reset input. Connect to VCCI through a pull-up resistor, if no active connection is => (the sentence ends 'used.') RESET must not float",
+  "L198: ADDR 2 16 Address input. Connect directly to VCCP or ground. => ADDR is on the VCCP side, not VCCI, and is strapped directly, not through a resistor",
+  "L1656: D. Resistors are required for inputs (on P-port) that may float. If a driver to an input will never let the input float, a resistor is not needed. => P pins are inputs after reset, with no internal pull",
+  "L399: standby P-port, One input at VCCP – 0.6 V, ΔICCP mode 1.65 V to 5.5 V 80 μA => an input held 0.6 V below its rail (a lower-voltage driver) costs up to 80 uA on VCCP, 25 uA on VCCI",
+  "L2241: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance. => the data sheet does not say which net the pad goes to"
+ ],
+ "figures": {
+  "I2C address, ADDR low": {
+   "value": 32,
+   "unit": "decimal (0x20), 7-bit",
+   "cond": "ADDR = L",
+   "cite": "L1488: L 32 (decimal), 20 (hexadecimal)"
+  },
+  "I2C address, ADDR high": {
+   "value": 33,
+   "unit": "decimal (0x21), 7-bit",
+   "cond": "ADDR = H",
+   "cite": "L1489: H 33 (decimal), 21 (hexadecimal)"
+  },
+  "I2C clock, maximum": {
+   "value": 400,
+   "unit": "kHz",
+   "cond": "Fast mode",
+   "cite": "L17: 400-kHz Fast I2C bus"
+  },
+  "power-on reset voltage VPOR": {
+   "value": 1.4,
+   "unit": "V max (1 V typ)",
+   "cond": "VI = VCCP or GND, IO = 0",
+   "cite": "L346: VPOR Power-on reset voltage(2) VI = VCCP or GND, IO = 0 1.65 V to 5.5 V 1 1.4 V"
+  },
+  "POR trip point, VCC falling, VPORF": {
+   "value": 0.7,
+   "unit": "V min",
+   "cond": "TA = 25 C, not tested",
+   "cite": "L1845: VPORF Voltage trip point of POR on falling VCC 0.7 V"
+  },
+  "POR trip point, VCC rising, VPORR": {
+   "value": 1.4,
+   "unit": "V max",
+   "cond": "TA = 25 C, not tested",
+   "cite": "L1846: VPORR Voltage trip point of POR on rising VCC 1.4 V"
+  },
+  "supply rise and fall time": {
+   "value": [
+    0.1,
+    2000
+   ],
+   "unit": "ms, min and max",
+   "cond": "tRT and tFT, TA = 25 C",
+   "cite": [
+    "L1836: tRT Rise rate See Figure 10-1 0.1 2000 ms",
+    "L1835: tFT Fall rate See Figure 10-1 0.1 2000 ms"
+   ]
+  },
+  "P-port VOH min, IOH = -8 mA, VCCP = 1.65 V": {
+   "value": 1.2,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L347: 1.65 V 1.2",
+    "L349: IOH = –8 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -8 mA, VCCP = 2.3 V": {
+   "value": 1.8,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L348: 2.3 V 1.8",
+    "L349: IOH = –8 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -8 mA, VCCP = 3 V": {
+   "value": 2.6,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L350: 3V 2.6",
+    "L349: IOH = –8 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -8 mA, VCCP = 4.5 V": {
+   "value": 4.1,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L352: P-port high-level output 4.5 V 4.1",
+    "L349: IOH = –8 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -10 mA, VCCP = 1.65 V": {
+   "value": 1.1,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L354: voltage 1.65 V 1.1",
+    "L356: IOH = –10 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -10 mA, VCCP = 2.3 V": {
+   "value": 1.7,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L355: 2.3 V 1.7",
+    "L356: IOH = –10 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -10 mA, VCCP = 3 V": {
+   "value": 2.5,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L357: 3V 2.5",
+    "L356: IOH = –10 mA"
+   ]
+  },
+  "P-port VOH min, IOH = -10 mA, VCCP = 4.5 V": {
+   "value": 4.0,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L358: 4.5 V 4.0",
+    "L356: IOH = –10 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 8 mA, VCCP = 1.65 V": {
+   "value": 0.45,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L359: 1.65 V 0.45",
+    "L361: IOL = 8 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 8 mA, VCCP = 2.3 V": {
+   "value": 0.25,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L360: 2.3 V 0.25",
+    "L361: IOL = 8 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 8 mA, VCCP = 3 V": {
+   "value": 0.25,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L362: 3V 0.25",
+    "L361: IOL = 8 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 8 mA, VCCP = 4.5 V": {
+   "value": 0.2,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L364: P-port low-level output 4.5 V 0.2",
+    "L361: IOL = 8 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 10 mA, VCCP = 1.65 V": {
+   "value": 0.6,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L366: voltage 1.65 V 0.6",
+    "L368: IOL = 10 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 10 mA, VCCP = 2.3 V": {
+   "value": 0.3,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L367: 2.3 V 0.3",
+    "L368: IOL = 10 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 10 mA, VCCP = 3 V": {
+   "value": 0.25,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L369: 3V 0.25",
+    "L368: IOL = 10 mA"
+   ]
+  },
+  "P-port VOL max, IOL = 10 mA, VCCP = 4.5 V": {
+   "value": 0.2,
+   "unit": "V",
+   "cond": "",
+   "cite": [
+    "L370: 4.5 V 0.2",
+    "L368: IOL = 10 mA"
+   ]
+  },
+  "P-port output current, recommended maximum, high": {
+   "value": 10,
+   "unit": "mA",
+   "cond": "per pin",
+   "cite": "L305: IOH High-level output current P7–P0 10 mA"
+  },
+  "P-port output current, recommended maximum, low": {
+   "value": 25,
+   "unit": "mA",
+   "cond": "per pin",
+   "cite": "L306: IOL Low-level output current P7–P0 25 mA"
+  },
+  "continuous current through VCCP, absolute maximum": {
+   "value": 160,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L275: ICC Continuous current through VCCP 160 mA"
+  },
+  "continuous current through GND, absolute maximum": {
+   "value": 200,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L274: Continuous current through GND 200"
+  },
+  "continuous current through VCCI, absolute maximum": {
+   "value": 10,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L276: Continuous current through VCCI 10"
+  },
+  "SDA sink current at VOL = 0.4 V, minimum": {
+   "value": 3,
+   "unit": "mA",
+   "cond": "VCCP 1.65 V to 5.5 V",
+   "cite": [
+    "L371: SDA 3",
+    "L372: IOL VOL = 0.4 V 1.65 V to 5.5 V mA"
+   ]
+  },
+  "INT sink current at VOL = 0.4 V": {
+   "value": 3,
+   "unit": "mA min (15 typ)",
+   "cond": "VCCP 1.65 V to 5.5 V",
+   "cite": [
+    "L373: INT 3 15",
+    "L372: IOL VOL = 0.4 V 1.65 V to 5.5 V mA"
+   ]
+  },
+  "input leakage, SCL SDA RESET ADDR": {
+   "value": 0.1,
+   "unit": "uA max, either sign",
+   "cond": "VI at its rail or GND",
+   "cite": [
+    "L374: SCL, SDA, RESET VI = VCCI or GND ±0.1",
+    "L376: ADDR VI = VCCP or GND ±0.1"
+   ]
+  },
+  "input leakage, P-port": {
+   "value": 1,
+   "unit": "uA max",
+   "cond": "VI = VCCP (IIH) or GND (IIL)",
+   "cite": [
+    "L377: IIH P-port VI = VCCP 1 μA",
+    "L379: IIL P-port VI = GND 1 μA"
+   ]
+  },
+  "RESET pulse, minimum": {
+   "value": 4,
+   "unit": "ns",
+   "cond": "tW",
+   "cite": "L451: tW Reset pulse duration 4 4 ns"
+  }
+ },
+ "notes": "Pin numbers are from the 'UQFN, VQFN' column of Table 5-1 (the RGT and RSV packages share them; the TSSOP column differs). VOH and VOL in the P-port logic group are the worst rows of the table at 10 mA (VOH 0.6 V below VCCP at 2.3 V; VOL 0.6 V at 1.65 V); the whole table is under figures. The data sheet has no I-off or partial-power-down specification for any pin. The KiCad footprint named is the stock one that matches the drawing's 1.45 mm pad; it was chosen by name and size, not checked pad by pad."
+}

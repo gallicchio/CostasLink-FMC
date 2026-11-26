@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Settings and deletions that need no routing, applied to a routed board (the generator does the same from now on;
+a board routed before a fix gets it here instead of a three-hour re-route):
+
+    python3 tools/post_fixups.py [board.kicad_pcb]           default hardware/CostasLink-FMC.kicad_pcb, in place
+
+1. every through-hole SMA's centre pin without its rings on the inner layers (CLAUDE_PCB.md section 14);
+2. vias tented on both faces (a mask opening beside a pad is a bridge);
+3. a ground via with nothing but zones on it (a stitching via: no track ends in it) is removed from a fiducial's
+   clear ring (1.6 mm, the mask opening's edge and a margin);
+4. the SMA jacks' labels (gen/jack_labels.py: name, direction, limit) in place of the names alone, and the board's
+   name and revision moved to the back;
+5. every footprint's value as the model now has it (build/board_input.json: a value changed after routing, such as
+   R651's 10k to 12k on 2026-11-26, needs no new copper);
+6. the zones refilled, the board saved. Prints what it changed.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+
+if __name__ == "__main__" and "--inside" not in sys.argv:
+    import kienv
+    sys.exit(subprocess.call(kienv.python() + [os.path.abspath(__file__), "--inside"] + sys.argv[1:], cwd=ROOT))
+
+import pcbnew                                                           # noqa: E402
+import board_info as BI                                                 # noqa: E402
+import floorplan as F                                                   # noqa: E402
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--inside"]
+    path = args[0] if args else BI.PCB
+    board = pcbnew.LoadBoard(path)
+    mm = pcbnew.ToMM
+    rings = 0
+    for fp in board.GetFootprints():
+        fpid = fp.GetFPIDAsString()
+        if "SMA" in fpid and "EndLaunch" not in fpid:
+            for pad in fp.Pads():
+                if pad.GetNumber() == "1" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                    pad.Padstack().SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
+                    rings += 1
+    ds = board.GetDesignSettings()
+    ds.m_TentViasFront = True
+    ds.m_TentViasBack = True
+    ends = []
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_TRACK":
+            for p in (t.GetStart(), t.GetEnd()):
+                ends.append((mm(p.x), mm(p.y), t.GetNetname()))
+    gone = 0
+    for v in list(board.GetTracks()):
+        if v.GetClass() != "PCB_VIA" or v.GetNetname() != "GND":
+            continue
+        x, y = mm(v.GetPosition().x), mm(v.GetPosition().y)
+        if not any(math.hypot(x - fx, y - fy) < 1.6 + mm(v.GetWidth(pcbnew.F_Cu)) / 2 + 0.05 for fx, fy in F.FIDUCIALS):
+            continue
+        r = mm(v.GetWidth(pcbnew.F_Cu)) / 2
+        if any(n == "GND" and math.hypot(ex - x, ey - y) <= r + 1e-3 for ex, ey, n in ends):
+            continue                                   # a track's end in it: it carries something, leave it for DRC
+        board.Delete(v)            # not Remove: in KiCad 10's Python a removed item's wrapper, once garbage-collected,
+        gone += 1                  # leaves the board corrupt (the next GetFootprints() segfaults)
+    import jack_labels as JL
+    old = JL.remove_old(board, pcbnew)
+    back = JL.name_to_back(board, pcbnew, BI.NAME + " rev")
+    placed = JL.place(board, pcbnew, (0.0, 0.0, F.L, F.W))
+    hidden = [r[1] for r in placed if r[0] == "hidden"]
+    data = json.load(open(os.path.join(ROOT, "build", "board_input.json")))["parts"]
+    values = []
+    for fp in board.GetFootprints():
+        d = data.get(fp.GetReference())
+        if d and d.get("value") and fp.GetValue() != d["value"]:
+            values.append("%s %s -> %s" % (fp.GetReference(), fp.GetValue(), d["value"]))
+            fp.SetValue(d["value"])
+    print("post_fixups: %d old jack labels off, %d jack labels on (%d reference designators hidden), name to the back: "
+          "%d; values from the model: %s" % (old, len(placed) - 1, hidden[0] if hidden else 0, back,
+                                             ", ".join(values) or "none changed"))
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.Save(path)
+    print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "
+          "rings; zones refilled -> %s" % (rings, gone, os.path.relpath(path, ROOT)))
+
+
+if __name__ == "__main__":
+    main()

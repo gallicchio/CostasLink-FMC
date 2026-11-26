@@ -1,0 +1,661 @@
+{
+ "key": "pca9306",
+ "value": "PCA9306",
+ "mpn": "PCA9306DCTR",
+ "maker": "Texas Instruments",
+ "lcsc": "C123752",
+ "datasheet": {
+  "file": "datasheets/ti/pca9306.pdf",
+  "text": "datasheets/txt/pca9306.txt",
+  "doc": "SCPS113O",
+  "date": "2023-09",
+  "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf"
+ },
+ "package": {
+  "name": "DCT (DCT0008A), SSOP-8, body 2.9 to 3.1 mm by 2.9 to 3.1 mm, 3.95 to 4.25 mm across the leads, 0.65 mm pitch, 1.3 mm maximum height (front page: 'SSOP (8) 2.95 mm x 4 mm', pins included)",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
+  "cite": [
+   "L1211: PCA9306DCTR Active Production SSOP (DCT) | 8",
+   "L177: Figure 5-1. DCT Package 8-Pin SSOP (Top View)",
+   "L38: SSOP (8) 2.95 mm x 4 mm",
+   "L46: (2) The package size (length × width) is a nominal value and",
+   "L1378: DCT0008A SCALE 3.500",
+   "L1379: SSOP - 1.3 mm max height",
+   "L1392: 6X 0.65",
+   "L1386: 4.25",
+   "L1388: 3.95",
+   "L1398: 3.1 2X",
+   "L1399: 2.9 1.95",
+   "L1409: 3.1 0.13 C A B 1.3",
+   "L1411: 2.9 1.0",
+   "L1458: 8X (1.1)",
+   "L1464: 8X (0.4)",
+   "L1473: (3.8)"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L215: GND 1 A1 — Ground, 0 V"
+  },
+  {
+   "num": "2",
+   "name": "VREF1",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L220: VREF1 2 B1 I Low-voltage-side reference supply voltage for SCL1 and SDA1"
+  },
+  {
+   "num": "3",
+   "name": "SCL1",
+   "kind": "io",
+   "domain": "VREF1",
+   "cite": "L216: SCL1 3 C1 I/O Serial clock, low-voltage side"
+  },
+  {
+   "num": "4",
+   "name": "SDA1",
+   "kind": "io",
+   "domain": "VREF1",
+   "cite": "L218: SDA1 4 D1 I/O Serial data, low-voltage side"
+  },
+  {
+   "num": "5",
+   "name": "SDA2",
+   "kind": "io",
+   "domain": "VREF2",
+   "cite": "L219: SDA2 5 D2 I/O Serial data, high-voltage side"
+  },
+  {
+   "num": "6",
+   "name": "SCL2",
+   "kind": "io",
+   "domain": "VREF2",
+   "cite": "L217: SCL2 6 C2 I/O Serial clock, high-voltage side"
+  },
+  {
+   "num": "7",
+   "name": "VREF2",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L221: VREF2 7 B2 I High-voltage-side reference supply voltage for SCL2 and SDA2"
+  },
+  {
+   "num": "8",
+   "name": "EN",
+   "kind": "in",
+   "domain": "VREF1",
+   "cite": "L214: EN 8 A2 I Switch enable input"
+  }
+ ],
+ "supplies": {
+  "VREF1": {
+   "vmin": 0,
+   "vmax": 5.5,
+   "absmax": 7,
+   "cite": [
+    "L268: VREF1 (1) Reference voltage 0 5.5 V",
+    "L237: VREF1 DC reference voltage range –0.5 7 V"
+   ]
+  },
+  "VREF2": {
+   "vmin": 0,
+   "vmax": 5.5,
+   "absmax": 7,
+   "cite": [
+    "L269: VREF2 (1) Reference voltage 0 5.5 V",
+    "L238: VREF2 DC reference bias voltage range –0.5 7 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "EN"
+   ],
+   "domain": "VREF1",
+   "vih": {
+    "below": -0.6
+   },
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "EN low is the part's off state (switch off, ports disconnected). Nothing is stated about EN with VREF1 or VREF2 at 0 V: its recommended range is 0 V to 5.5 V and its absolute maximum a fixed 7 V, both written without reference to either supply. EN is the gate of the pass transistors: there is no VIL; the off state is specified only at EN = 0 V, and a switch conducts when EN is 0.6 V or more above its bus line. With EN tied to VREF2 (the normal circuit) the part is enabled whenever power is applied to VREF2 | L28: ports. When EN is low, the translator switch is off, and | L29: a high-impedance state exists between ports. | L270: EN Enable input voltage 0 5.5 V | L239: VI Input voltage range(2) –0.5 7 V | L851: The PCA9306 device is a double-pole, single-throw switch in which the gate of the transistors is controlled by the | L852: voltage on the EN pin. In Figure 9-1, the PCA9306 device is always enabled when power is applied to VREF2. | L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA.",
+   "clamp_ma": 50,
+   "cite": [
+    "L991: EN Enable input voltage VREF1 + 0.6 2.1 5 V",
+    "L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA.",
+    "L270: EN Enable input voltage 0 5.5 V",
+    "L239: VI Input voltage range(2) –0.5 7 V",
+    "L242: IIK Input clamp current VI < 0 –50 mA"
+   ]
+  },
+  {
+   "pins": [
+    "SCL1",
+    "SDA1"
+   ],
+   "domain": "VREF1",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "Not stated for VREF1 = 0 V or for VREF2 = 0 V: the sheet has no specification, sentence or test condition with a reference supply at 0 V (no Ioff, no partial-power-down statement, no leakage with VREF1 or VREF2 off), although its recommended operating conditions list 0 V as the minimum of VREF1, VREF2 and EN. What it does state is the EN-low state: the translator switch is off and a high-impedance state exists between ports; leakage 5 uA max at VI = 5 V with EN = 0 V (the row names no pin); the I/O ports are 5-V tolerant; the absolute maximum of the I/O pins is a fixed 7 V, written without reference to either supply. A switch conducts when EN is 0.6 V or more above its bus line | L28: ports. When EN is low, the translator switch is off, and | L29: a high-impedance state exists between ports. | L305: IIH Input leakage current VI = 5 V, EN = 0 V 5 μA | L26: 5-V Tolerant I2C I/O ports to support mixed-mode | L240: VI/O Input/output voltage range(2) –0.5 7 V | L268: VREF1 (1) Reference voltage 0 5.5 V | L269: VREF2 (1) Reference voltage 0 5.5 V | L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA.",
+   "clamp_ma": null,
+   "cite": [
+    "L240: VI/O Input/output voltage range(2) –0.5 7 V",
+    "L267: VI/O Input/output voltage SCL1, SDA1, SCL2, SDA2 0 5.5 V",
+    "L220: VREF1 2 B1 I Low-voltage-side reference supply voltage for SCL1 and SDA1",
+    "L24: Open-drain I2C I/O ports (SCL1, SDA1, SCL2, and",
+    "L1032: The PCA9306 device does not provide any drive capability like the PCA9515 or PCA9517 series of devices."
+   ]
+  },
+  {
+   "pins": [
+    "SCL2",
+    "SDA2"
+   ],
+   "domain": "VREF2",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "Not stated for VREF1 = 0 V or for VREF2 = 0 V: the sheet has no specification, sentence or test condition with a reference supply at 0 V (no Ioff, no partial-power-down statement, no leakage with VREF1 or VREF2 off), although its recommended operating conditions list 0 V as the minimum of VREF1, VREF2 and EN. What it does state is the EN-low state: the translator switch is off and a high-impedance state exists between ports; leakage 5 uA max at VI = 5 V with EN = 0 V (the row names no pin); the I/O ports are 5-V tolerant; the absolute maximum of the I/O pins is a fixed 7 V, written without reference to either supply. A switch conducts when EN is 0.6 V or more above its bus line | L28: ports. When EN is low, the translator switch is off, and | L29: a high-impedance state exists between ports. | L305: IIH Input leakage current VI = 5 V, EN = 0 V 5 μA | L26: 5-V Tolerant I2C I/O ports to support mixed-mode | L240: VI/O Input/output voltage range(2) –0.5 7 V | L268: VREF1 (1) Reference voltage 0 5.5 V | L269: VREF2 (1) Reference voltage 0 5.5 V | L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA.",
+   "clamp_ma": null,
+   "cite": [
+    "L240: VI/O Input/output voltage range(2) –0.5 7 V",
+    "L267: VI/O Input/output voltage SCL1, SDA1, SCL2, SDA2 0 5.5 V",
+    "L221: VREF2 7 B2 I High-voltage-side reference supply voltage for SCL2 and SDA2",
+    "L24: Open-drain I2C I/O ports (SCL1, SDA1, SCL2, and",
+    "L1032: The PCA9306 device does not provide any drive capability like the PCA9515 or PCA9517 series of devices."
+   ]
+  }
+ ],
+ "current": {
+  "VREF2": {
+   "typ_ma": 0.005,
+   "max_ma": null,
+   "cond": "IREF, 'reference-transistor current', 5 uA typical, from the design-requirements table of the application section; the electrical characteristics have no supply-current row and no maximum. It is the bias current that flows from the high rail through the 200 k resistor into VREF2 and EN and out of VREF1: Ibias = (VCC2 - Ven)/200k with Ven = VREF1 + Vth, Vth about 0.6 V",
+   "cite": [
+    "L994: IREF Reference-transistor current 5 μA",
+    "L810: Ibias = (VCC2 - Ven)/200k",
+    "L805: Ven = VREF1 + Vth"
+   ]
+  },
+  "VREF1": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given: no supply current is specified for VREF1. The bias current from VREF2 flows OUT of this pin into whatever supplies VREF1, which must be able to sink it (see traps)",
+   "cite": [
+    "L739: regulation because of the bias current from VREF2 to VREF1. If the LDO cannot sink the bias current, then the"
+   ]
+  }
+ },
+ "defaults": "A pass switch: no register and no driven output. With EN low the switch is off and the ports are disconnected; with EN tied to VREF2 (the normal circuit) it is on whenever power is applied to VREF2. The sheet does not describe the ports while a supply ramps | L28: ports. When EN is low, the translator switch is off, and | L29: a high-impedance state exists between ports. | L852: In Figure 9-1, the PCA9306 device is always enabled when power is applied to VREF2. | L867: L Disconnect",
+ "sequencing": "No supply-sequencing rule is stated (looked for 'sequenc', 'ramp', 'power-up', 'power up', 'powered', 'before'). The related statements: VREF2 and EN reach the high rail only through the 200 k resistor; for insertion of a remote board the part is kept disabled, then enabled once that board is powered and both buses are idle | L634: PCA9306 can be used to support this application because it can be disabled while making the connection. Then | L635: it is enabled once the remote board is powered on and the buses on both sides are IDLE. | L1111: The VREF2 pin must be connected to the VDPU power supply through a 200-kΩ resistor.",
+ "traps": [
+  "L28: • High-impedance SCL1, SDA1, SCL2, and SDA2 ports. When EN is low, the translator switch is off, and pins for EN = low a high-impedance state exists between ports. => EN low: switch off, high impedance between the ports. Two columns share these two lines: the feature bullet 'High-impedance SCL1, SDA1, SCL2, and SDA2 pins for EN = low' and the description sentence 'When EN is low, the translator switch is off, and a high-impedance state exists between ports.' The functional-modes table says 'L: Disconnect' (L867)",
+  "L268: VREF1 (1) Reference voltage 0 5.5 V VREF2 (1) Reference voltage 0 5.5 V EN Enable input voltage 0 5.5 V => 0 V is inside the recommended range of VREF1, VREF2 and EN, and that is ALL the sheet says about a reference supply at 0 V: no Ioff, no partial-power-down statement, no leakage or isolation figure with VREF1 or VREF2 at 0 V, no statement of what the ports do. The only off-state data are for EN = 0 V (L304 to L307)",
+  "L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA. => EN has no logic threshold (no VIH or VIL): it is the gate of the pass transistors. A switch is off only while EN is less than 0.6 V above the lower of its two bus lines, so with a bus line at 0 V, EN must be below about 0.6 V; the off-state rows are tested at EN = 0 V",
+  "L304: VIK Input clamp voltage II = –18 mA, EN = 0 V -1.2 0 V IIH Input leakage current VI = 5 V, EN = 0 V 5 μA => the only leakage figure in the sheet: 5 uA max at VI = 5 V with EN = 0 V. The row does not say which pin and gives no VREF1 or VREF2 condition",
+  "L1111: The VREF2 pin must be connected to the VDPU power supply through a 200-kΩ resistor. Failure to have a high-impedance resistor between VREF2 and VDPU results in excessive current draw and unreliable device operation. => VREF2 is never tied straight to the high-side rail: always through the resistor (200 k typical). VREF1 may be tied directly to its supply (L1110)",
+  "L1113: operation. It is also worth noting, that in order to support voltage translation, the PCA9306 must have the EN and VREF2 pins shorted and then pulled up to VDPU through a high-impedance resistor. => for translation EN and VREF2 are tied together and share the one resistor to the high rail; the pair then sits at VREF1 + Vth (about 0.6 V above VREF1), not at the high rail",
+  "L1000: For the bidirectional clamping configuration (higher voltage to lower voltage or lower voltage to higher voltage), the EN input must be connected to VREF2 and both pins pulled to high-side VDPU through a pullup resistor (typically 200 kΩ). This allows VREF2 to regulate the EN input. => the same requirement in the design procedure: EN tied to VREF2, one pull-up of typically 200 k to the high-side pull-up rail",
+  "L274: (1) To support translation, VREF1 supports 1.2 V to VREF2 - 0.6 V. VREF2 must be between VREF1 + 0.6 V to 5.5 V. See Section 9.2 for more => ordering and spacing of the two rails: VREF1 is the lower one, 1.2 V minimum, and the high rail must be at least 0.6 V above it (figure 8-6 writes 0.7 V, L691). What happens with VREF2 BELOW VREF1 is not stated anywhere; equal rails are the 'switch configuration' (L637)",
+  "L637: PCA9306 has the capability of being used with its VREF1 voltage equal to VREF2. This essentially turns the device from a translator to a device which can be used as a switch, and in some situations this can be useful. => equal rails are allowed (no translation, a plain switch); EN is then driven by a GPIO whose high level does not exceed Vref2 + Vth (L651, L652)",
+  "L605: Note: GPIO logic high must not exceed 3.3 V +Vth in this example => when EN is driven from a GPIO instead of being tied to VREF2, its high level must not exceed the bus rail plus Vth (about 0.6 V): a 5 V GPIO on a 3.3 V bus is too high",
+  "L551: Care should be taken to make sure VREF2 has an external resistor tied between it and VCC2. If VREF2 is tied directly to the VCC2 rail without a resistor, then there is no external resistance from the VCC2 to VCC1 to limit the current such as in Figure 8-2. => without the resistor the two rails are joined through the reference transistor: 'a low impedance path' that can 'break the pass FET' above the 128 mA absolute maximum (L553 to L555)",
+  "L557: Figure 8-2 shows an improper set up. If VCC2 is larger than VCC1 but less than Vth, the impedance between VCC1 and VCC2 is high resulting in a low drain to source current, which does not cause damage to the device. Concern arises when VCC2 becomes larger than VCC1 by Vth. During this event, the NFET turns on and begin to conduct => (of the set-up with VREF2 tied directly, no resistor) current flows from the high rail to the low rail as soon as the high rail is more than Vth above the low one; this is the sheet's only description of a rail-to-rail path, and it covers VCC2 above VCC1 only",
+  "L738: The VREF1 pin can be supplied by a low-dropout regulator (LDO), but in some cases the LDO may lose its regulation because of the bias current from VREF2 to VREF1. If the LDO cannot sink the bias current, then the => the bias current (about (VCC2 - VREF1 - 0.6 V)/200 k) flows INTO the VREF1 rail; a regulator that cannot sink current lets VREF1 rise. A pull-down on VREF1 of 0.75 x VOUT/Ibias is the sheet's remedy (L812 to L814)",
+  "L743: then the VREF1 voltage ends up stabilizing when Vgs of the pass FET is equal to Vth. This means VREF1 node voltage is VCC2 - Vth. Note that any targets/controllers running off of the LDO now see the VCC2 - Vth voltage which may cause damage to those targets/controllers if they are not rated to handle the increased voltage. => with no path for the bias current the low rail floats up to the high rail minus 0.6 V; this is also the nearest the sheet comes to describing VREF1 unpowered while the high rail is present",
+  "L890: As with the standard I2C system, pullup resistors are required to provide the logic-high levels on the translator bus. The size of these pullup resistors depends on the system, but each side of the repeater must have a pullup resistor. => pull-ups on both sides: SCL1 and SDA1 to VREF1's rail, SCL2 and SDA2 to the high rail (L857, L858); the part never drives a line high",
+  "L1002: (typically 200 kΩ). This allows VREF2 to regulate the EN input. A 100-pF filter capacitor connected to VREF2 is recommended. => 100 pF from VREF2 (and EN) to ground, close to the pin; a larger capacitor slows turn-on and turn-off through the 200 k (L1134, L1135)",
+  "L1005: outputs to VDPU). However, if either output is push-pull, data must be unidirectional or the outputs must be 3-state capable and be controlled by some direction-control mechanism to prevent high-to-low contentions in either direction. => push-pull drivers on either side need direction control; open-drain on both sides needs none",
+  "L520: capacitive load on both sides of the PCA9306 device must be taken into account when approximating the total load of the system, ensuring the sum of both sides is under 400 pF. => the two bus segments are one bus for capacitance: their sum must stay under 400 pF",
+  "L990: VREF2 Reference voltage VREF1 + 0.6 2.1 5 V EN Enable input voltage VREF1 + 0.6 2.1 5 V VREF1 Reference voltage 1.2 1.5 4.4 V => the sheet gives three different ranges for the rails: recommended operating conditions 0 to 5.5 V for both (L268, L269); overview VREF1 1.2 to 3.3 V and VREF2 1.8 to 5.5 V (L512, L513); this design-requirements table VREF1 1.2 to 4.4 V, VREF2 and EN VREF1 + 0.6 V to 5 V"
+ ],
+ "figures": {
+  "state with EN low": {
+   "value": "translator switch off; high impedance between ports; 'Disconnect'",
+   "unit": "",
+   "cond": "EN = L",
+   "cite": [
+    "L28: ports. When EN is low, the translator switch is off, and",
+    "L29: a high-impedance state exists between ports.",
+    "L28: High-impedance SCL1, SDA1, SCL2, and SDA2",
+    "L29: pins for EN = low",
+    "L30: Lockup-free operation for isolation when EN = low",
+    "L867: L Disconnect"
+   ]
+  },
+  "state with EN high": {
+   "value": "switch on: SCL1 to SCL2 and SDA1 to SDA2 connected; lows pass, highs are blocked and made by the pull-ups",
+   "unit": "",
+   "cond": "EN = H",
+   "cite": [
+    "L24: When EN is high, the",
+    "L25: translator switch is ON, and the SCL1 and SDA1",
+    "L26: I/O are connected to the SCL2 and SDA2 I/O,",
+    "L864: Logic Lows are propagated from one side to the other, Logic Highs blocked (independent",
+    "L866: pull up resistors passively drive the line high)"
+   ]
+  },
+  "EN level at which a switch conducts, above its bus line": {
+   "value": 0.6,
+   "unit": "V (EN at least this much higher than SCL1 or SCL2; the same for SDA)",
+   "cond": "footnote of the functional-modes table; no VIH / VIL is specified for EN",
+   "cite": "L869: (1) The SCL switch conducts if EN is ≥ 0.6 V higher than SCL1 or SCL2. The same is true of SDA."
+  },
+  "FET threshold voltage Vth": {
+   "value": 0.6,
+   "unit": "V, approximately, at room temperature",
+   "cond": "",
+   "cite": [
+    "L529: The value of Vth is approximately 0.6 V at room",
+    "L530: temperature.",
+    "L808: Vth is approximately 0.6 V"
+   ]
+  },
+  "EN and VREF2 voltage in the normal circuit (tied together, 200 k to the high rail)": {
+   "value": 0.6,
+   "unit": "V above VREF1 (Ven = VREF1 + Vth)",
+   "cond": "the pin pair sits at VREF1 + Vth, not at the high rail; the rest drops across the resistor",
+   "cite": [
+    "L805: Ven = VREF1 + Vth",
+    "L532: In a normal set up shown in Figure 8-1, the enable pin and VREF2 are shorted together and tied to a 200-kΩ",
+    "L533: resistor, and a reference voltage equal to VREF1 plus the FET threshold voltage is established."
+   ]
+  },
+  "EN driven by a GPIO: maximum high level above the bus rail": {
+   "value": 0.6,
+   "unit": "V above the rail (written '3.3 V +Vth' for a 3.3 V bus, 'Vref2 + Vth' in the switch configuration)",
+   "cond": "figure notes 8-3, 8-4, 8-5",
+   "cite": [
+    "L605: Note: GPIO logic high must not",
+    "L606: exceed 3.3 V +Vth in this example",
+    "L651: GPIO: high logic does not",
+    "L652: exceed Vref2 + Vth"
+   ]
+  },
+  "leakage with EN = 0 V (IIH)": {
+   "value": 5,
+   "unit": "uA max",
+   "cond": "VI = 5 V, EN = 0 V; the row names no pin and no VREF1 / VREF2 condition",
+   "cite": "L305: IIH Input leakage current VI = 5 V, EN = 0 V 5 μA"
+  },
+  "input clamp voltage VIK": {
+   "value": -1.2,
+   "unit": "V min (0 V max)",
+   "cond": "II = -18 mA, EN = 0 V",
+   "cite": "L304: VIK Input clamp voltage II = –18 mA, EN = 0 V -1.2 0 V"
+  },
+  "off capacitance, SCLn SDAn, EN = 0 V": {
+   "value": 6,
+   "unit": "pF max (4 typ)",
+   "cond": "VO = 3 V or 0",
+   "cite": "L307: Cio(off) Off capacitance SCLn, SDAn VO = 3 V or 0, EN = 0 V 4 6 pF"
+  },
+  "on capacitance, SCLn SDAn, EN = 3 V": {
+   "value": 12.5,
+   "unit": "pF max (10.5 typ)",
+   "cond": "VO = 3 V or 0",
+   "cite": "L308: Cio(on) On capacitance SCLn, SDAn VO = 3 V or 0, EN = 3 V 10.5 12.5 pF"
+  },
+  "EN input capacitance": {
+   "value": 11,
+   "unit": "pF typ",
+   "cond": "VI = 3 V or 0",
+   "cite": "L306: Ci (EN) Input capacitance VI = 3 V or 0 11 pF"
+  },
+  "absolute maximum, VREF1": {
+   "value": 7,
+   "unit": "V max (-0.5 V min)",
+   "cond": "",
+   "cite": "L237: VREF1 DC reference voltage range –0.5 7 V"
+  },
+  "absolute maximum, VREF2": {
+   "value": 7,
+   "unit": "V max (-0.5 V min)",
+   "cond": "",
+   "cite": "L238: VREF2 DC reference bias voltage range –0.5 7 V"
+  },
+  "absolute maximum, EN (input voltage VI)": {
+   "value": 7,
+   "unit": "V max (-0.5 V min), a fixed voltage",
+   "cond": "footnote 2: the negative rating may be exceeded if the current ratings are observed",
+   "cite": [
+    "L239: VI Input voltage range(2) –0.5 7 V",
+    "L251: (2) The input and input/output negative voltage ratings may be exceeded if the input and output current ratings are observed."
+   ]
+  },
+  "absolute maximum, SCL1 SDA1 SCL2 SDA2 (input/output voltage VI/O)": {
+   "value": 7,
+   "unit": "V max (-0.5 V min), a fixed voltage",
+   "cond": "",
+   "cite": "L240: VI/O Input/output voltage range(2) –0.5 7 V"
+  },
+  "absolute maximum, continuous channel current": {
+   "value": 128,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L241: Continuous channel current 128 mA"
+  },
+  "absolute maximum, input clamp current": {
+   "value": -50,
+   "unit": "mA",
+   "cond": "VI < 0",
+   "cite": "L242: IIK Input clamp current VI < 0 –50 mA"
+  },
+  "recommended, SCL1 SDA1 SCL2 SDA2": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": "L267: VI/O Input/output voltage SCL1, SDA1, SCL2, SDA2 0 5.5 V"
+  },
+  "recommended, VREF1": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max (the table's row; footnote 1 narrows it for translation)",
+   "cond": "",
+   "cite": "L268: VREF1 (1) Reference voltage 0 5.5 V"
+  },
+  "recommended, VREF2": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max (the table's row; footnote 1 narrows it for translation)",
+   "cond": "",
+   "cite": "L269: VREF2 (1) Reference voltage 0 5.5 V"
+  },
+  "recommended, EN": {
+   "value": [
+    0,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": "L270: EN Enable input voltage 0 5.5 V"
+  },
+  "recommended, pass switch current": {
+   "value": 64,
+   "unit": "mA max",
+   "cond": "",
+   "cite": "L271: IPASS Pass switch current 64 mA"
+  },
+  "VREF1 to support translation, minimum": {
+   "value": 1.2,
+   "unit": "V min; the maximum is VREF2 - 0.6 V",
+   "cond": "footnote 1 of the recommended operating conditions",
+   "cite": "L274: (1) To support translation, VREF1 supports 1.2 V to VREF2 - 0.6 V. VREF2 must be between VREF1 + 0.6 V to 5.5 V."
+  },
+  "VREF2 to support translation, maximum": {
+   "value": 5.5,
+   "unit": "V max; the minimum is VREF1 + 0.6 V",
+   "cond": "footnote 1 of the recommended operating conditions",
+   "cite": "L274: (1) To support translation, VREF1 supports 1.2 V to VREF2 - 0.6 V. VREF2 must be between VREF1 + 0.6 V to 5.5 V."
+  },
+  "minimum difference VREF2 - VREF1 for translation": {
+   "value": 0.6,
+   "unit": "V",
+   "cond": "footnote 1 and the design-requirements table; figure 8-6 writes 'Vcc2 >= Vref1 + 0.7 V'",
+   "cite": [
+    "L274: VREF2 must be between VREF1 + 0.6 V to 5.5 V.",
+    "L990: VREF2 Reference voltage VREF1 + 0.6 2.1 5 V",
+    "L691: where Vcc2 >= Vref1 + 0.7 V"
+   ]
+  },
+  "VREF1 supply range, as the overview states it": {
+   "value": [
+    1.2,
+    3.3
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": [
+    "L512: The voltage supply range for VREF1 is 1.2 V to 3.3 V and the supply",
+    "L18: input, and is operational from 1.2-V to 3.3-V VREF1"
+   ]
+  },
+  "VREF2 supply range, as the overview states it": {
+   "value": [
+    1.8,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "",
+   "cite": [
+    "L513: range for VREF2 is 1.8 V to 5.5 V.",
+    "L19: and 1.8-V to 5.5-V VREF2."
+   ]
+  },
+  "design requirements, VREF2": {
+   "value": 5,
+   "typ": 2.1,
+   "unit": "V max; min VREF1 + 0.6 V; typ 2.1 V",
+   "cond": "application section 9.2.1",
+   "cite": "L990: VREF2 Reference voltage VREF1 + 0.6 2.1 5 V"
+  },
+  "design requirements, EN": {
+   "value": 5,
+   "typ": 2.1,
+   "unit": "V max; min VREF1 + 0.6 V; typ 2.1 V",
+   "cond": "application section 9.2.1",
+   "cite": "L991: EN Enable input voltage VREF1 + 0.6 2.1 5 V"
+  },
+  "design requirements, VREF1": {
+   "value": 4.4,
+   "min": 1.2,
+   "typ": 1.5,
+   "unit": "V max; min 1.2 V; typ 1.5 V",
+   "cond": "application section 9.2.1",
+   "cite": "L992: VREF1 Reference voltage 1.2 1.5 4.4 V"
+  },
+  "design requirements, pass switch current": {
+   "value": 6,
+   "unit": "mA typ",
+   "cond": "application section 9.2.1",
+   "cite": "L993: IPASS Pass switch current 6 mA"
+  },
+  "reference-transistor (bias) current IREF": {
+   "value": 5,
+   "unit": "uA typ",
+   "cond": "application section 9.2.1; Ibias = (VCC2 - Ven)/200k",
+   "cite": [
+    "L994: IREF Reference-transistor current 5 μA",
+    "L810: Ibias = (VCC2 - Ven)/200k"
+   ]
+  },
+  "pull-up resistor from VREF2 and EN to the high rail": {
+   "value": 200,
+   "unit": "kohm (typical; may be lower, the bias current rises in proportion)",
+   "cond": "minimum set by 128 mA: RCC(min) >= (VCC2 - Ven)/0.128",
+   "cite": [
+    "L1001: the EN input must be connected to VREF2 and both pins pulled to high-side VDPU through a pullup resistor",
+    "L1002: (typically 200 kΩ).",
+    "L818: The 200k resistor can be changed to a lower value; however, the bias",
+    "L819: current proportionally increases as the resistor decreases.",
+    "L828: RCC(min) ≥ (VCC2 - Ven)/0.128 : Ven = VREF1 + Vth"
+   ]
+  },
+  "filter capacitor on VREF2": {
+   "value": 100,
+   "unit": "pF, recommended",
+   "cond": "as close to VREF2 as possible; a larger one lengthens turn-on and turn-off",
+   "cite": [
+    "L1002: A 100-pF filter capacitor connected to VREF2 is",
+    "L1003: recommended.",
+    "L1133: The 100-pF filter capacitor should be",
+    "L1134: placed as close to VREF2 as possible."
+   ]
+  },
+  "on-resistance RON, VI = 0, IO = 64 mA, EN = 4.5 V": {
+   "value": 5.5,
+   "typ": 3.5,
+   "unit": "ohm max (3.5 typ)",
+   "cond": "",
+   "cite": [
+    "L309: EN = 4.5 V 3.5 5.5",
+    "L310: VI = 0 IO = 64 mA EN = 3 V 4.7 7"
+   ]
+  },
+  "on-resistance RON, VI = 0, IO = 64 mA, EN = 3 V": {
+   "value": 7,
+   "typ": 4.7,
+   "unit": "ohm max (4.7 typ)",
+   "cond": "",
+   "cite": "L310: VI = 0 IO = 64 mA EN = 3 V 4.7 7"
+  },
+  "on-resistance RON, VI = 0, IO = 64 mA, EN = 2.3 V": {
+   "value": 9.5,
+   "typ": 6.3,
+   "unit": "ohm max (6.3 typ)",
+   "cond": "",
+   "cite": [
+    "L311: EN = 2.3 V 6.3 9.5",
+    "L310: VI = 0 IO = 64 mA"
+   ]
+  },
+  "on-resistance RON, VI = 0, IO = 15 mA, EN = 1.5 V": {
+   "value": 32,
+   "typ": 25.5,
+   "unit": "ohm max (25.5 typ)",
+   "cond": "",
+   "cite": "L312: RON (2) On-state resistance SCLn, SDAn VI = 0 IO = 15 mA EN = 1.5 V 25.5 32 Ω"
+  },
+  "on-resistance RON, VI = 2.4 V, IO = 15 mA, EN = 4.5 V": {
+   "value": 15,
+   "min": 1,
+   "typ": 6,
+   "unit": "ohm max (1 min, 6 typ)",
+   "cond": "current sink configuration only",
+   "cite": [
+    "L313: EN = 4.5 V 1 6 15",
+    "L314: VI = 2.4 V(3) IO = 15 mA"
+   ]
+  },
+  "on-resistance RON, VI = 2.4 V, IO = 15 mA, EN = 3 V": {
+   "value": 140,
+   "min": 20,
+   "typ": 60,
+   "unit": "ohm max (20 min, 60 typ)",
+   "cond": "current sink configuration only",
+   "cite": [
+    "L315: EN = 3 V 20 60 140",
+    "L314: VI = 2.4 V(3) IO = 15 mA"
+   ]
+  },
+  "on-resistance RON, VI = 1.7 V, IO = 15 mA, EN = 2.3 V": {
+   "value": 140,
+   "min": 20,
+   "typ": 60,
+   "unit": "ohm max (20 min, 60 typ)",
+   "cond": "current sink configuration only",
+   "cite": "L316: VI = 1.7 V(3) IO = 15 mA EN = 2.3 V 20 60 140"
+  },
+  "on-resistance, headline": {
+   "value": 3.5,
+   "unit": "ohm",
+   "cond": "features list",
+   "cite": "L22: Low 3.5-Ω ON-state resistance between input and"
+  },
+  "tPLH max, translating down (side 2 to side 1), EN = 3.3 V, CL = 50 pF": {
+   "value": 0.8,
+   "unit": "ns max (0 min); 0.6 at 30 pF, 0.3 at 15 pF",
+   "cond": "all packages",
+   "cite": "L340: tPLH 0 0.8 0 0.6 0 0.3"
+  },
+  "tPHL max, translating down, EN = 3.3 V, CL = 50 pF": {
+   "value": 1.2,
+   "unit": "ns max (0 min); 1 at 30 pF; at 15 pF the DCU, DCT row is 0.75",
+   "cond": "",
+   "cite": [
+    "L342: tPHL 0 1.2 0 1 0",
+    "L343: DCU, DCT 0.75"
+   ]
+  },
+  "tPLH max, translating down, EN = 2.5 V, CL = 50 pF": {
+   "value": 1,
+   "unit": "ns max (0 min); 0.7 at 30 pF, 0.4 at 15 pF",
+   "cond": "all packages",
+   "cite": "L354: tPLH 0 1 0 0.7 0 0.4"
+  },
+  "tPHL max, translating down, EN = 2.5 V, CL = 50 pF": {
+   "value": 1.3,
+   "unit": "ns max (0 min); 1 at 30 pF; at 15 pF the DCT, DCU row is 0.75",
+   "cond": "",
+   "cite": [
+    "L356: tPHL 0 1.3 0 1 0",
+    "L357: DCT, DCU 0.75"
+   ]
+  },
+  "tPLH max, translating up (side 1 to side 2), EN = 3.3 V, CL = 50 pF": {
+   "value": 0.9,
+   "unit": "ns max (0 min); 0.6 at 30 pF, 0.4 at 15 pF",
+   "cond": "RL = 300 ohm, VT = 3.3 V",
+   "cite": "L368: tPLH 0 0.9 0 0.6 0 0.4"
+  },
+  "tPHL max, translating up, EN = 3.3 V, DCU / DCT, CL = 50 pF": {
+   "value": 1.7,
+   "unit": "ns max; 1.4 at 30 pF, 1.0 at 15 pF",
+   "cond": "RL = 300 ohm, VT = 3.3 V; the DCU, DCT row",
+   "cite": "L371: DCU, DCT 1.7 1.4 1.0"
+  },
+  "tPLH max, translating up, EN = 2.5 V, CL = 50 pF": {
+   "value": 1,
+   "unit": "ns max (0 min); 0.6 at 30 pF, 0.4 at 15 pF",
+   "cond": "RL = 300 ohm, VT = 3.3 V",
+   "cite": "L382: tPLH 0 1 0 0.6 0 0.4"
+  },
+  "tPHL max, translating up, EN = 2.5 V, DCT / DCU, CL = 50 pF": {
+   "value": 2.1,
+   "unit": "ns max; 1.7 at 30 pF, 1.3 at 15 pF",
+   "cond": "RL = 300 ohm, VT = 3.3 V; the DCT, DCU row",
+   "cite": "L385: DCT, DCU 2.1 1.7 1.3"
+  },
+  "bus capacitance limit, both sides together": {
+   "value": 400,
+   "unit": "pF",
+   "cond": "I2C limit; the sum of both sides counts",
+   "cite": [
+    "L519: In I2C applications, the bus capacitance limit of 400 pF restricts the number of devices and bus length.",
+    "L521: load of the system, ensuring the sum of both sides is under 400 pF."
+   ]
+  },
+  "operating temperature": {
+   "value": [
+    -40,
+    85
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": "L272: TA Operating ambient temperature –40 85 °C"
+  },
+  "thermal resistance junction to ambient, DCT": {
+   "value": 254.1,
+   "unit": "C/W",
+   "cond": "first number of the row: the DCT column",
+   "cite": [
+    "L291: RθJA Junction-to-ambient thermal resistance 254.1 275.5 299.3 125.5 °C/W",
+    "L289: DCT DCU DQE YZT"
+   ]
+  }
+ },
+ "notes": "Transcribed from Texas Instruments SCPS113O (October 2004, revised September 2023). Choice of part (from the coordinator's brief): PCA9306DCTR was chosen as the best-stocked at JLCPCB (C123752, stock 75674 on 2026-11-25); then PCA9306DQER C440032 X2SON-8 stock 14903 and PCA9306DCUR C33196 VSSOP-8 stock 6525; NXP's PCA9306D,118 C2677369 SO-8 stock 5866 is another maker's part with its own data sheet. Package: the sheet covers DCT, DCU, DQE and YZT; pin numbers are from the 'DCT, DCU, DQE' column of Table 5-1 (L211 to L221) and figure 5-1, confirmed on the rendered page 4; the YZT ball column was not used. Kinds: VREF1 and VREF2 are kind pwr because the sheet calls them reference supply voltages and its power-supply section treats them as the supply pins; they are not ordinary supply inputs (VREF2 is fed through 200 k and sits at VREF1 + 0.6 V). supplies: vmin 0 and vmax 5.5 are the rows of the recommended-operating-conditions table as printed; for translation footnote 1 gives VREF1 1.2 V to VREF2 - 0.6 V and VREF2 VREF1 + 0.6 V to 5.5 V, and the overview and the design-requirements table give other ranges (all under figures). SCL1, SDA1, SCL2, SDA2 are kind io (the pin table's I/O column), with the domain the pin table ties each pair to; they are the two ends of a pass transistor, with no thresholds and no output levels of their own (logic levels null), and the absolute maximum 7 V is not relative to a supply. EN: kind in, domain VREF1, because the only stated minimum enable voltage is VREF1 + 0.6 V (design-requirements table); it is encoded as vih = {below: -0.6}, that is VREF1 MINUS (-0.6 V) = VREF1 + 0.6 V, the nearest of the three forms. No VIL exists. clamp_ma is 50 for EN (the row 'Input clamp current, VI < 0'); it is null for the I/O pins because the sheet has no I/O clamp row. Supply at 0 V: searched for 'Ioff', 'power-down', 'power down', 'powered', 'unpowered', '0 V', 'float', 'below', 'less than', 'lower': nothing about VREF1 or VREF2 at 0 V beyond the 0 V minimum in the recommended conditions; nothing about VREF2 below VREF1. IIH (5 uA) and VIK rows name no pin. The electrical table was confirmed on the rendered page 6 (MIN / TYP / MAX columns). KiCad footprint: Package_SO:SSOP-8_2.95x2.8mm_P0.65mm is the nearest stock footprint by name and size (the front page's 2.95 mm, 0.65 mm pitch, 8 pins), but it is not an exact match of this drawing: its pads are 0.3 x 1.6 mm centred 3.4 mm apart (reaching 2.5 mm from the centre line), the sheet's land pattern is 0.4 x 1.1 mm centred 3.8 mm apart (L1458, L1464, L1473), and the drawing's body is 2.9 to 3.1 mm in both directions against the footprint's 2.95 x 2.8 mm. The stock TSSOP-8, MSOP-8 and VSSOP-8 3x3 footprints are for a 4.9 mm lead span and do not fit the 3.95 to 4.25 mm span. Check or replace before layout."
+}

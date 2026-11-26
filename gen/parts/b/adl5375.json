@@ -1,0 +1,218 @@
+{
+ "key": "adl5375",
+ "mpn": "ADL5375-05ACPZ-R7",
+ "package": {
+  "name": "24-Lead Lead Frame Chip Scale Package [LFCSP_WQ] (CP-24-7)",
+  "pins": 24,
+  "exposed_pad": "Exposed Paddle. Connect to the ground plane via a low impedance path.",
+  "cite": "L2901: ADL5375-05ACPZ-R7 −40°C to +85°C 24-Lead LFCSP_WQ, 7” Tape and Reel CP-24-7"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "DSOP",
+   "kind": "in",
+   "cite": "L346: DSOP 1"
+  },
+  {
+   "num": "2",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L347: COMM 2"
+  },
+  {
+   "num": "3",
+   "name": "LOIP",
+   "kind": "ana",
+   "cite": "L348: LOIP 3"
+  },
+  {
+   "num": "4",
+   "name": "LOIN",
+   "kind": "ana",
+   "cite": "L349: LOIN 4"
+  },
+  {
+   "num": "5",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L350: COMM 5"
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L351: NC 6"
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L354: NC 7"
+  },
+  {
+   "num": "8",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L355: COMM 8"
+  },
+  {
+   "num": "9",
+   "name": "QBBN",
+   "kind": "ana",
+   "cite": "L356: QBBN 9"
+  },
+  {
+   "num": "10",
+   "name": "QBBP",
+   "kind": "ana",
+   "cite": "L357: QBBP 10"
+  },
+  {
+   "num": "11",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L358: COMM 11"
+  },
+  {
+   "num": "12",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L359: COMM 12"
+  },
+  {
+   "num": "13",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L351: 13 NC"
+  },
+  {
+   "num": "14",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L350: 14 COMM"
+  },
+  {
+   "num": "15",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L349: 15 NC"
+  },
+  {
+   "num": "16",
+   "name": "RFOUT",
+   "kind": "ana",
+   "cite": "L348: 16 RFOUT"
+  },
+  {
+   "num": "17",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L347: 17 COMM"
+  },
+  {
+   "num": "18",
+   "name": "VPS1",
+   "kind": "pwr",
+   "cite": "L346: 18 VPS1"
+  },
+  {
+   "num": "19",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L343: 19 COMM"
+  },
+  {
+   "num": "20",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L342: 20 COMM"
+  },
+  {
+   "num": "21",
+   "name": "IBBP",
+   "kind": "ana",
+   "cite": "L341: 21 IBBP"
+  },
+  {
+   "num": "22",
+   "name": "IBBN",
+   "kind": "ana",
+   "cite": "L340: 22 IBBN"
+  },
+  {
+   "num": "23",
+   "name": "COMM",
+   "kind": "gnd",
+   "cite": "L339: 23 COMM"
+  },
+  {
+   "num": "24",
+   "name": "VPS2",
+   "kind": "pwr",
+   "cite": "L338: 24 VPS2"
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "cite": "L392: EP Exposed Paddle. Connect to the ground plane via a low impedance path."
+  }
+ ],
+ "supplies": {
+  "VPS1": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L295: Voltage 4.75 5.25 4.75 5.25 V",
+    "L294: POWER SUPPLIES Pin VPS1 and Pin VPS2",
+    "L312: Supply Voltage, VPOS 5.5 V"
+   ]
+  },
+  "VPS2": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.5,
+   "cite": [
+    "L295: Voltage 4.75 5.25 4.75 5.25 V",
+    "L294: POWER SUPPLIES Pin VPS1 and Pin VPS2",
+    "L312: Supply Voltage, VPOS 5.5 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IBBP",
+    "IBBN",
+    "QBBP",
+    "QBBN"
+   ],
+   "what": "absolute maximum voltage",
+   "value": "0 V to 2 V",
+   "cite": "L314: IBBP, IBBN, QBBP, QBBN 0 V to 2 V"
+  },
+  {
+   "pins": [
+    "LOIP",
+    "LOIN"
+   ],
+   "what": "absolute maximum LO power",
+   "value": "13 dBm",
+   "cite": "L316: LOIP and LOIN 13 dBm"
+  },
+  {
+   "pins": [
+    "IBBP",
+    "IBBN",
+    "QBBP",
+    "QBBN"
+   ],
+   "what": "specified absolute voltage level on each baseband pin, ADL5375-05 (bias level 500 mV)",
+   "value": "0 to 1 V",
+   "cite": "L280: Absolute Voltage Level1 On Pin IBBP, Pin IBBN, Pin QBBP, Pin QBBN 0 1 1 2 V"
+  }
+ ],
+ "notes": "One package (24-lead LFCSP, CP-24-7; the front page calls it LFCSP_VQ, the outline and ordering guide LFCSP_WQ). Two versions (-05 and -15) share the pinout; this is the -05 (baseband bias 500 mV, pins held within 0 to 1 V; the -15 is 1 to 2 V). Per-pin citations are to the drawing (Figure 2, L338-L359); Table 3 (L371-L392) agrees. Pin order of the baseband group in Table 3: 9 QBBN, 10 QBBP, 21 IBBP, 22 IBBN. The sheet contradicts itself on NC pins 6, 7, 13, 15: the figure note (L363) says 'DO NOT CONNECT TO THIS PIN', Table 3 (L381) says 'can be left open or tied to ground'. The supply pins are VPS1 and VPS2 (connect to the same supply VS); the absolute maximum table calls the supply VPOS. DSOP: logic high disables the RF output; ground or leave floating to enable. No absolute maximum row exists for DSOP (logic high min 2.0 V, low max 0.8 V, L292-L293). COMM pins and the exposed paddle go to the ground plane."
+}

@@ -1,0 +1,1047 @@
+{
+  "key": "tps7a47",
+  "value": "TPS7A4700",
+  "mpn": "TPS7A4700RGWR",
+  "maker": "Texas Instruments",
+  "lcsc": "C114839",
+  "datasheet": {
+    "file": "datasheets/ti/tps7a47.pdf",
+    "text": "datasheets/txt/tps7a47.txt",
+    "doc": "SBVS204G",
+    "date": "2026-05",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
+  },
+  "package": {
+    "name": "RGW, VQFN-20, 5 x 5 mm, 0.65 mm pitch, exposed pad 3.15 mm square",
+    "pins": 20,
+    "exposed_pad": "GND: internally connected to GND; connect it to a large-area ground plane | L196: Connect the thermal pad to a large-area ground plane. The thermal pad is internally | L198: connected to GND. | L1119: thermal pad must be soldered to a copper pad area under the device. Thermal vias are recommended to",
+    "kicad_footprint": "Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm",
+    "cite": [
+      "L1404: TPS7A4700RGWR Active Production VQFN (RGW) | 20",
+      "L123: Figure 4-1. RGW Package 5-mm × 5-mm VQFN-20 (Top View)",
+      "L43: TPS7A470x VQFN (20) 5 mm × 5 mm",
+      "L1562: 5 x 5, 0.65 mm pitch",
+      "L1580: RGW0020A",
+      "L1601: 3.15±0.1",
+      "L1607: 16X 0.65"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L183: OUT 1, 20 O",
+        "L108: OUT 1 15 IN"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN.",
+        "L110: NC 2 14 NR"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "SENSE",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L194: SENSE 3 I This is the SENSE pin of the device and must be connected to OUT.",
+        "L193: Control-loop error amplifier input (TPS7A4700 only).",
+        "L112: SENSE/FB 3 13 EN"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "6P4V2",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L151: 6P4V2 4 I",
+        "L150: When connected to GND, this pin adds 6.4 V to the nominal output voltage of the regulator.",
+        "L152: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L114: 6P4V2 4 12 0P1V"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "6P4V1",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L148: 6P4V1 5 I",
+        "L147: When connected to GND, this pin adds 6.4 V to the nominal output voltage of the regulator.",
+        "L149: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L116: 6P4V1 5 11 0P2V"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "3P2V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L145: 3P2V 6 I",
+        "L144: When connected to GND, this pin adds 3.2 V to the nominal output voltage of the regulator.",
+        "L146: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L121: 3P2V GND 1P6V 0P8V 0P4V",
+        "L118: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L156: GND 7 — Ground",
+        "L121: 3P2V GND 1P6V 0P8V 0P4V",
+        "L118: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "1P6V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L142: 1P6V 8 I",
+        "L141: When connected to GND, this pin adds 1.6 V to the nominal output voltage of the regulator.",
+        "L143: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L121: 3P2V GND 1P6V 0P8V 0P4V",
+        "L118: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "9",
+      "name": "0P8V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L139: 0P8V 9 I",
+        "L138: When connected to GND, this pin adds 0.8 V to the nominal output voltage of the regulator.",
+        "L140: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L121: 3P2V GND 1P6V 0P8V 0P4V",
+        "L118: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "10",
+      "name": "0P4V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L136: 0P4V 10 I",
+        "L135: When connected to GND, this pin adds 0.4 V to the nominal output voltage of the regulator.",
+        "L137: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L121: 3P2V GND 1P6V 0P8V 0P4V",
+        "L118: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "11",
+      "name": "0P2V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L133: 0P2V 11 I",
+        "L132: When connected to GND, this pin adds 0.2 V to the nominal output voltage of the regulator.",
+        "L134: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L116: 6P4V1 5 11 0P2V"
+      ]
+    },
+    {
+      "num": "12",
+      "name": "0P1V",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L130: 0P1V 12 I",
+        "L129: When connected to GND, this pin adds 0.1 V to the nominal output voltage of the regulator.",
+        "L131: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating.",
+        "L114: 6P4V2 4 12 0P1V"
+      ]
+    },
+    {
+      "num": "13",
+      "name": "EN",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L154: EN 13 I",
+        "L112: SENSE/FB 3 13 EN"
+      ]
+    },
+    {
+      "num": "14",
+      "name": "NR",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L165: NR 14 — this pin to ground to assure stability. A 1-µF capacitor is recommended to be connected from",
+        "L110: NC 2 14 NR"
+      ]
+    },
+    {
+      "num": "15",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L159: IN 15, 16 I",
+        "L108: OUT 1 15 IN"
+      ]
+    },
+    {
+      "num": "16",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L159: IN 15, 16 I",
+        "L104: OUT NC NC NC IN",
+        "L106: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "17",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN.",
+        "L104: OUT NC NC NC IN",
+        "L106: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "18",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN.",
+        "L104: OUT NC NC NC IN",
+        "L106: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "19",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN.",
+        "L104: OUT NC NC NC IN",
+        "L106: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "20",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L183: OUT 1, 20 O",
+        "L104: OUT NC NC NC IN",
+        "L106: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L196: Connect the thermal pad to a large-area ground plane. The thermal pad is internally",
+        "L198: connected to GND.",
+        "L197: Thermal Pad —"
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 3.0,
+      "vmax": 35.0,
+      "absmax": 36,
+      "cite": [
+        "L265: VI 3.0 35.0 V",
+        "L206: IN pin to GND pin –0.4 +36 V"
+      ]
+    },
+    "OUT": {
+      "vmin": 1.4,
+      "vmax": 20.5,
+      "absmax": 36,
+      "cite": [
+        "L310: 1.4 20.5 V",
+        "L209: OUT pin to GND pin –0.4 +36 V",
+        "L266: VO 1.4 34.0 V"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 2.0
+      },
+      "vil": {
+        "v": 0.4
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": 36,
+      "above_rail": 0.4,
+      "off_state": "not stated in words. The absolute maximum 'EN pin to IN pin' is +0.4 V (L208), so EN may never be more than 0.4 V above IN, which includes IN at 0 V; the recommended VEN range is 0 V to VIN (L267) and the EN high level is 2.0 V to VI (L338)",
+      "clamp_ma": null,
+      "cite": [
+        "L338: V+EN(HI) Enable high-level voltage 2.0 VI V",
+        "L339: V+EN(LO) Enable low-level voltage 0.0 0.4 V",
+        "L207: EN pin to GND pin –0.4 +36 V",
+        "L208: EN pin to IN pin –36 +0.4 V",
+        "L267: VEN 0 VIN V",
+        "L332: VEN = VI 0.78 2 µA"
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 0.58,
+      "max_ma": 1.0,
+      "cond": "ground pin current, IO = 0 mA. At IO = 1 A: 6.1 typ (no max). Shutdown (VEN = 0.4 V): 0.00255 typ, 0.008 max; with VI = 35 V: 0.00304 typ, 0.060 max",
+      "cite": [
+        "L329: IO = 0 mA 0.58 1.0 mA",
+        "L331: IO = 1 A 6.1 mA",
+        "L335: VEN = 0.4 V 2.55 8 µA",
+        "L337: VEN = 0.4 V, VI = 35 V 3.04 60 µA"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 0 to 1.0 A",
+      "cite": "L268: IO 0 1.0 A"
+    }
+  },
+  "defaults": "The part turns on only with EN above V+EN(HI) and IN above UVLO; disabled, OUT is high impedance (there is no output discharge). With every program pin open the output is the 1.4 V reference; each grounded pin adds its weight. The output ramps at a rate set by the NR capacitor | L730: The TPS7A470x only turns on when both EN and UVLO are above the respective voltage thresholds. The UVLO | L763: Disabled: When EN goes below V+EN(LO), the device is disabled. During this time, OUT is high impedance, | L775: pins open, or floating, the output is thereby programmed to the minimum possible output voltage equal to V(REF). | L746: The noise reduction capacitor serves a dual purpose of both governing output noise | L747: reduction and programming the soft-start ramp during turn-on.",
+  "sequencing": "No sequencing section. The one constraint is the absolute maximum of EN relative to IN (+0.4 V): EN must not be driven while IN is absent or lower. EN may be tied directly to IN | L208: EN pin to IN pin –36 +0.4 V | L733: EN can be connected directly to VI if independent | L734: turn-on is not needed. | L155: If enable is not required, tie EN to IN.",
+  "traps": [
+    "L208: EN pin to IN pin –36 +0.4 V OUT pin to GND pin –0.4 +36 V NR pin to GND pin –0.4 +36 V => first row quoted: EN may be at most 0.4 V above IN (absolute maximum), although EN to ground is rated 36 V. EN must not be driven from a rail that is up before IN, or from logic while IN is off; the sheet's own advice for an unused EN is to tie it to IN (the rows that follow are OUT and NR)",
+    "L153: Enable pin. The device is enabled when the voltage on this pin exceeds the maximum EN 13 I enable voltage, VEN(HI). If enable is not required, tie EN to IN. => an unused EN goes to IN; EN high is 2.0 V minimum, low is 0.4 V maximum; EN draws 0.78 uA typ, 2 uA max. Nothing is said about a floating EN",
+    "L131: Do not connect any voltage other than GND to this pin. If not used, leave this pin floating. => each program pin (0P1V ... 6P4V2) is either tied to ground or left open: never pulled up, never driven high, never tied to OUT or IN. The same sentence is printed for all eight pins",
+    "L770: Each pin is either connected to ground (active) or is left open (floating). The => a program pin is active when grounded and inactive when floating; a pin that is open adds nothing, so an open solder joint lowers the output by that pin's weight",
+    "L879: The program pins can be pulled low using external general-purpose input/output pins (GPIOs) => the pins may be pulled low by a GPIO, which, with the rule above, may only pull the pin to ground or release it",
+    "L194: This is the SENSE pin of the device and must be connected to OUT. Connect this pin to the => (continues 'point of load to maximize accuracy.') on the TPS7A4700 pin 3 is SENSE and must be connected to OUT, at the load for accuracy; the row calls it the control-loop error amplifier input (line 193)",
+    "L164: be reduced to very low levels. A capacitor greater than or equal to 10 nF must be tied from => (continues 'this pin to ground to assure stability') the NR capacitor is a stability requirement: 10 nF minimum, 1 uF recommended. NR sits at VOUT on the TPS7A4700, so the capacitor must be rated for the output voltage",
+    "L181: Regulator output. A capacitor greater than or equal to 10 µF must be tied from this pin to ground to assure stability. A 47-µF ceramic output capacitor is highly recommended => output capacitor 10 uF minimum for stability, 47 uF ceramic recommended; the output range and accuracy rows of the table are specified with COUT = 20 uF",
+    "L157: Input supply. A capacitor greater than or equal to 1 µF must be tied from this pin to ground to assure stability. => input capacitor 1 uF minimum for stability, 10 uF recommended",
+    "L196: Connect the thermal pad to a large-area ground plane. The thermal pad is internally => (sentence ends 'connected to GND.') the exposed pad is the GND net and the main heat path",
+    "L162: NC 2, 17-19 — This pin can be left open or tied to any voltage between GND and IN. => pins 2, 17, 18, 19 may be left open or tied to any voltage between GND and IN",
+    "L763: Disabled: When EN goes below V+EN(LO), the device is disabled. During this time, OUT is high impedance, => no output discharge: when disabled the output is high impedance and the output capacitor holds its charge until the load drains it",
+    "L968: Larger capacitances, up to 1 µF, affect noise reduction at lower frequencies while also tending to further reduce noise at higher frequencies. => 1 uF is the largest NR capacitor the sheet discusses; no maximum is stated. A larger NR capacitor lengthens start-up (equation 5: 100,000 x CNR x ln((VR + 5) / 5), about 65 ms printed for 5 V out with 1 uF)",
+    "L725: The LDO is not designed to operate at a steady-state current limit. During a current-limit event, the LDO sources => (continues 'constant current.') the current limit is a constant-current type (1 A min, 1.26 A typ), not for steady-state use; at high VIN and low VOUT it ends in thermal shutdown",
+    "L1246: Because the TPS7A470x is capable of supporting high input voltages, a great deal of power can be expected to be dissipated across the device at low output voltages, which causes a thermal shutdown. => power dissipation is the practical limit of a 36 V LDO: junction must stay at or below 125 C (also the absolute maximum operating junction temperature)",
+    "L1046: Because the LDO cannot sink charge current, the control loop must turn off the main pass-FET => the regulator cannot sink current: an overshoot after a load release decays only through the load",
+    "L956: For example, a 5-nH lead inductance and a 10-µF input capacitor form an LC filter with a resonance frequency of 712 kHz at the edge of the control loop bandwidth. => a low-ESR ceramic input capacitor with lead inductance can ring at the edge of the loop bandwidth; the sheet suggests short leads or a tantalum capacitor of a few hundred milliohms ESR in parallel",
+    "L1250: For reliable operation, the junction temperature must be limited to a maximum of 125°C. To estimate the => the absolute maximum table gives the operating virtual junction temperature as -40 C to 125 C: there is no margin above 125 C in the ratings"
+  ],
+  "figures": {
+    "IN recommended range": {
+      "value": [
+        3.0,
+        35.0
+      ],
+      "unit": "V; min, max",
+      "cond": "recommended operating conditions",
+      "cite": [
+        "L265: VI 3.0 35.0 V",
+        "L298: VI Input voltage range 3 35 V"
+      ]
+    },
+    "IN absolute maximum": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "IN pin to GND pin",
+      "cite": "L206: IN pin to GND pin –0.4 +36 V"
+    },
+    "EN absolute maximum to GND": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "EN pin to GND pin",
+      "cite": "L207: EN pin to GND pin –0.4 +36 V"
+    },
+    "EN absolute maximum relative to IN": {
+      "value": [
+        -36,
+        0.4
+      ],
+      "unit": "V; min, max",
+      "cond": "EN pin to IN pin: EN may be at most 0.4 V above IN",
+      "cite": "L208: EN pin to IN pin –36 +0.4 V"
+    },
+    "EN recommended range": {
+      "value": [
+        0,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written as VIN",
+      "cond": "recommended operating conditions",
+      "cite": "L267: VEN 0 VIN V"
+    },
+    "OUT absolute maximum": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "OUT pin to GND pin; no IN-to-OUT rating is given",
+      "cite": "L209: OUT pin to GND pin –0.4 +36 V"
+    },
+    "NR absolute maximum": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "NR pin to GND pin",
+      "cite": "L210: NR pin to GND pin –0.4 +36 V"
+    },
+    "SENSE (SENSE/FB) absolute maximum": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "SENSE/FB pin to GND pin",
+      "cite": "L211: SENSE/FB pin to GND pin –0.4 +36 V"
+    },
+    "program pins 0P1V to 6P4V2 absolute maximum": {
+      "value": [
+        -0.4,
+        36
+      ],
+      "unit": "V; min, max",
+      "cond": "each of 0P1V, 0P2V, 0P4V, 0P8V, 1P6V, 3P2V, 6P4V1, 6P4V2 to GND; the pin table nevertheless forbids any voltage other than GND on them",
+      "cite": [
+        "L212: 0P1V pin to GND pin –0.4 +36 V",
+        "L214: 0P2V pin to GND pin –0.4 +36 V",
+        "L215: 0P4V pin to GND pin –0.4 +36 V",
+        "L216: 0P8V pin to GND pin –0.4 +36 V",
+        "L217: 1P6V pin to GND pin –0.4 +36 V",
+        "L218: 3P2V pin to GND pin –0.4 +36 V",
+        "L219: 6P4V1 pin to GND pin –0.4 +36 V",
+        "L220: 6P4V2 pin to GND pin –0.4 +36 V"
+      ]
+    },
+    "junction temperature, absolute maximum and operating": {
+      "value": [
+        -40,
+        125
+      ],
+      "unit": "C; min, max",
+      "cond": "Operating virtual junction (absolute maximum table); the same range is the operating range in the electrical table",
+      "cite": [
+        "L222: Temperature Operating virtual junction, TJ –40 125 °C",
+        "L354: TJ Operating junction temperature –40 125 °C"
+      ]
+    },
+    "UVLO threshold, VI rising": {
+      "value": 2.67,
+      "unit": "V typ",
+      "cond": "VI = VO(nom) + 1.0 V or 3.0 V whichever is greater, VEN = VI, IO = 0 mA, CIN = 10 uF, COUT = 10 uF, CNR = 10 nF, SENSE tied to OUT, program pins open, TJ -40 to 125 C, unless noted",
+      "cite": [
+        "L299: VI rising 2.67 V",
+        "L300: VUVLO Under-voltage lockout threshold"
+      ]
+    },
+    "UVLO threshold, VI falling": {
+      "value": 2.5,
+      "unit": "V typ",
+      "cond": "VI = VO(nom) + 1.0 V or 3.0 V whichever is greater, VEN = VI, IO = 0 mA, CIN = 10 uF, COUT = 10 uF, CNR = 10 nF, SENSE tied to OUT, program pins open, TJ -40 to 125 C, unless noted",
+      "cite": [
+        "L301: VI falling 2.5 V",
+        "L300: VUVLO Under-voltage lockout threshold"
+      ]
+    },
+    "UVLO hysteresis": {
+      "value": 177,
+      "unit": "mV typ",
+      "cond": "VI = VO(nom) + 1.0 V or 3.0 V whichever is greater, VEN = VI, IO = 0 mA, CIN = 10 uF, COUT = 10 uF, CNR = 10 nF, SENSE tied to OUT, program pins open, TJ -40 to 125 C, unless noted",
+      "cite": "L303: VUVLO(HYS) Under-voltage lockout hysteresis 177 mV"
+    },
+    "output voltage range, TPS7A4700 (ANY-OUT)": {
+      "value": [
+        1.4,
+        20.5
+      ],
+      "unit": "V; min, max",
+      "cond": "VI >= VO(nom) + 1.0 V or 3 V (whichever is greater), COUT = 20 uF; programmable in 100 mV steps",
+      "cite": [
+        "L310: 1.4 20.5 V",
+        "L308: TPS7A4700,",
+        "L312: VI ≥ VO(nom) + 1.0 V or 3 V OUT option",
+        "L313: Output voltage range (whichever is greater),",
+        "L314: COUT = 20 µF",
+        "L800: the output voltage can be programmed to any value from 1.4 V to",
+        "L801: 20.5 V in 100-mV steps."
+      ]
+    },
+    "output voltage range, recommended operating conditions (both devices)": {
+      "value": [
+        1.4,
+        34.0
+      ],
+      "unit": "V; min, max",
+      "cond": "the table is for the family; 34 V is reached only by the TPS7A4701 with external resistors",
+      "cite": [
+        "L266: VO 1.4 34.0 V",
+        "L316: 1.4 34 V"
+      ]
+    },
+    "base voltage with all program pins open (internal reference)": {
+      "value": 1.4,
+      "unit": "V",
+      "cond": "VOUT = VREF + (sum of the voltages of the program pins tied to ground)",
+      "cite": [
+        "L771: (V(REF) = 1.4 V)",
+        "L777: VOUT = VREF + (S ANY-OUT Pins to Ground)",
+        "L775: pins open, or floating, the output is thereby programmed to the minimum possible output voltage equal to V(REF).",
+        "L806: 1.4 Open Open Open Open Open Open Open Open"
+      ]
+    },
+    "0P1V (pin 12) adds, when grounded": {
+      "value": 0.1,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L129: When connected to GND, this pin adds 0.1 V to the nominal output voltage of the regulator.",
+        "L787: Pin 12 (0P1) 100 mV",
+        "L130: 0P1V 12 I"
+      ]
+    },
+    "0P2V (pin 11) adds, when grounded": {
+      "value": 0.2,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L132: When connected to GND, this pin adds 0.2 V to the nominal output voltage of the regulator.",
+        "L786: Pin 11 (0P2) 200 mV",
+        "L133: 0P2V 11 I"
+      ]
+    },
+    "0P4V (pin 10) adds, when grounded": {
+      "value": 0.4,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L135: When connected to GND, this pin adds 0.4 V to the nominal output voltage of the regulator.",
+        "L785: Pin 10 (0P4) 400 mV",
+        "L136: 0P4V 10 I"
+      ]
+    },
+    "0P8V (pin 9) adds, when grounded": {
+      "value": 0.8,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L138: When connected to GND, this pin adds 0.8 V to the nominal output voltage of the regulator.",
+        "L784: Pin 9 (0P8) 800 mV",
+        "L139: 0P8V 9 I"
+      ]
+    },
+    "1P6V (pin 8) adds, when grounded": {
+      "value": 1.6,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L141: When connected to GND, this pin adds 1.6 V to the nominal output voltage of the regulator.",
+        "L783: Pin 8 (1P6) 1.6 V",
+        "L142: 1P6V 8 I"
+      ]
+    },
+    "3P2V (pin 6) adds, when grounded": {
+      "value": 3.2,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L144: When connected to GND, this pin adds 3.2 V to the nominal output voltage of the regulator.",
+        "L782: Pin 6 (3P2) 3.2 V",
+        "L145: 3P2V 6 I"
+      ]
+    },
+    "6P4V1 (pin 5) adds, when grounded": {
+      "value": 6.4,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L147: When connected to GND, this pin adds 6.4 V to the nominal output voltage of the regulator.",
+        "L781: Pin 5 (6P4V1) 6.4 V",
+        "L148: 6P4V1 5 I"
+      ]
+    },
+    "6P4V2 (pin 4) adds, when grounded": {
+      "value": 6.4,
+      "unit": "V",
+      "cond": "",
+      "cite": [
+        "L150: When connected to GND, this pin adds 6.4 V to the nominal output voltage of the regulator.",
+        "L780: Pin 4 (6P4V2) 6.4 V",
+        "L151: 6P4V2 4 I"
+      ]
+    },
+    "program pin settings for 3.3 V": {
+      "value": 3.3,
+      "unit": "V",
+      "cond": "Table 6-2 row, columns 0P1V 0P2V 0P4V 0P8V 1P6V 3P2V 6P4V1 6P4V2: GND GND Open Open GND Open Open Open (0.1 + 0.2 + 1.6 added to 1.4)",
+      "cite": [
+        "L811: 3.3 GND GND Open Open GND Open Open Open",
+        "L804: 0P1V 0P2V 0P4V 0P8V 1P6V 3P2V 6P4V1 6P4V2"
+      ]
+    },
+    "program pin settings for 5 V": {
+      "value": 5,
+      "unit": "V",
+      "cond": "Table 6-2 row, same column order: Open Open GND Open Open GND Open Open (0.4 + 3.2 added to 1.4)",
+      "cite": [
+        "L813: 5 Open Open GND Open Open GND Open Open",
+        "L804: 0P1V 0P2V 0P4V 0P8V 1P6V 3P2V 6P4V1 6P4V2"
+      ]
+    },
+    "program pin settings for 12 V": {
+      "value": 12,
+      "unit": "V",
+      "cond": "Table 6-2 row, same column order: Open GND Open GND Open GND GND Open",
+      "cite": [
+        "L815: 12 Open GND Open GND Open GND GND Open",
+        "L804: 0P1V 0P2V 0P4V 0P8V 1P6V 3P2V 6P4V1 6P4V2"
+      ]
+    },
+    "reference voltage V(REF)": {
+      "value": 1.4,
+      "unit": "V typ",
+      "cond": "the table row is marked 'V(REF) = V(FB), TPS7A4701 only'; no tolerance is given for the reference: the tolerance is the output accuracy rows",
+      "cite": "L302: V(REF) Reference voltage V(REF) = V(FB), TPS7A4701 only 1.4 V"
+    },
+    "NR pin voltage": {
+      "value": null,
+      "unit": "V",
+      "cond": "equals VOUT for the TPS7A4700 and for the TPS7A4701 with ANY-OUT (1.4 V only for the TPS7A4701 in adjustable mode): the NR capacitor must be rated for the output voltage",
+      "cite": [
+        "L305: VOUT V",
+        "L304: TPS7A4700, TPS7A4701 using ANY-OUT",
+        "L306: VNR Noise reduction pin voltage option",
+        "L307: TPS7A4701 in adjustable mode only 1.4 V"
+      ]
+    },
+    "output accuracy, nominal": {
+      "value": [
+        -1.0,
+        1.0
+      ],
+      "unit": "%VO; min, max",
+      "cond": "TJ = 25 C, COUT = 20 uF",
+      "cite": "L319: Nominal accuracy TJ = 25°C, COUT = 20 µF –1.0 1.0 %VO"
+    },
+    "output accuracy, overall": {
+      "value": [
+        -2.5,
+        2.5
+      ],
+      "unit": "%VO; min, max",
+      "cond": "VO(nom) + 1.0 V <= VI <= 35 V, 0 mA <= IO <= 1 A, COUT = 20 uF",
+      "cite": [
+        "L321: Overall accuracy –2.5 2.5 %VO",
+        "L320: VO(nom) + 1.0 V ≤ VI ≤ 35 V,",
+        "L322: 0 mA ≤ IO ≤ 1 A, COUT = 20 µF"
+      ]
+    },
+    "line regulation": {
+      "value": 0.092,
+      "unit": "%VO typ",
+      "cond": "VO(nom) + 1.0 V <= VI <= 35 V",
+      "cite": "L323: ΔVO(ΔVI) Line regulation VO(nom) + 1.0 V ≤ VI ≤ 35 V 0.092 %VO"
+    },
+    "load regulation": {
+      "value": 0.3,
+      "unit": "%VO typ",
+      "cond": "0 mA <= IO <= 1 A",
+      "cite": "L324: ΔVO(ΔIO) Load regulation 0 mA ≤ IO ≤ 1 A 0.3 %VO"
+    },
+    "SENSE/FB pin current I(FB)": {
+      "value": 350,
+      "unit": "nA typ",
+      "cond": "row named 'Feedback pin current'",
+      "cite": "L340: I(FB) Feedback pin current 350 nA"
+    },
+    "dropout at 0.5 A": {
+      "value": 216,
+      "unit": "mV typ",
+      "cond": "VI = 95% VO(nom), IO = 0.5 A",
+      "cite": [
+        "L325: VI = 95% VO(nom), IO = 0.5 A 216 mV",
+        "L326: V(DO) Dropout voltage"
+      ]
+    },
+    "dropout at 1 A (rated current)": {
+      "value": [
+        307,
+        450
+      ],
+      "unit": "mV; typ, max",
+      "cond": "VI = 95% VO(nom), IO = 1 A",
+      "cite": [
+        "L327: VI = 95% VO(nom), IO = 1 A 307 450 mV",
+        "L326: V(DO) Dropout voltage"
+      ]
+    },
+    "output current limit I(CL)": {
+      "value": [
+        1,
+        1.26
+      ],
+      "unit": "A; min, typ",
+      "cond": "VO = 90% VO(nom). Type: the features list says 'Built-In Fixed Current Limit'; section 6.3.1 says the LDO sources constant current in a current-limit event; no foldback is described",
+      "cite": [
+        "L328: I(CL) Current limit VO = 90% VO(nom) 1 1.26 A",
+        "L24: Built-In Fixed Current Limit and",
+        "L725: The LDO is not designed to operate at a steady-state current limit. During a current-limit event, the LDO sources"
+      ]
+    },
+    "output current, recommended": {
+      "value": [
+        0,
+        1.0
+      ],
+      "unit": "A; min, max",
+      "cond": "no minimum load is required: the accuracy row covers 0 mA to 1 A",
+      "cite": [
+        "L268: IO 0 1.0 A",
+        "L322: 0 mA ≤ IO ≤ 1 A, COUT = 20 µF"
+      ]
+    },
+    "ground pin current, no load": {
+      "value": [
+        0.58,
+        1.0
+      ],
+      "unit": "mA; typ, max",
+      "cond": "IO = 0 mA",
+      "cite": [
+        "L329: IO = 0 mA 0.58 1.0 mA",
+        "L330: I(GND) Ground pin current"
+      ]
+    },
+    "ground pin current, full load": {
+      "value": 6.1,
+      "unit": "mA typ",
+      "cond": "IO = 1 A",
+      "cite": [
+        "L331: IO = 1 A 6.1 mA",
+        "L330: I(GND) Ground pin current"
+      ]
+    },
+    "shutdown supply current": {
+      "value": [
+        2.55,
+        8
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN = 0.4 V",
+      "cite": [
+        "L335: VEN = 0.4 V 2.55 8 µA",
+        "L336: I(SHDN) Shutdown supply current"
+      ]
+    },
+    "shutdown supply current, VI = 35 V": {
+      "value": [
+        3.04,
+        60
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN = 0.4 V, VI = 35 V",
+      "cite": [
+        "L337: VEN = 0.4 V, VI = 35 V 3.04 60 µA",
+        "L336: I(SHDN) Shutdown supply current"
+      ]
+    },
+    "EN pin current": {
+      "value": [
+        0.78,
+        2
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN = VI",
+      "cite": [
+        "L332: VEN = VI 0.78 2 µA",
+        "L333: I(EN) Enable pin current"
+      ]
+    },
+    "EN pin current, VI = VEN = 35 V": {
+      "value": [
+        0.81,
+        2
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VI = VEN = 35 V",
+      "cite": [
+        "L334: VI = VEN = 35 V 0.81 2 µA",
+        "L333: I(EN) Enable pin current"
+      ]
+    },
+    "EN high-level voltage V+EN(HI)": {
+      "value": [
+        2.0,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written as VI",
+      "cond": "VI = VO(nom) + 1.0 V or 3.0 V whichever is greater, VEN = VI, IO = 0 mA, CIN = 10 uF, COUT = 10 uF, CNR = 10 nF, SENSE tied to OUT, program pins open, TJ -40 to 125 C, unless noted",
+      "cite": "L338: V+EN(HI) Enable high-level voltage 2.0 VI V"
+    },
+    "EN low-level voltage V+EN(LO)": {
+      "value": [
+        0.0,
+        0.4
+      ],
+      "unit": "V; min, max",
+      "cond": "VI = VO(nom) + 1.0 V or 3.0 V whichever is greater, VEN = VI, IO = 0 mA, CIN = 10 uF, COUT = 10 uF, CNR = 10 nF, SENSE tied to OUT, program pins open, TJ -40 to 125 C, unless noted",
+      "cite": "L339: V+EN(LO) Enable low-level voltage 0.0 0.4 V"
+    },
+    "EN hysteresis": {
+      "value": null,
+      "unit": "V",
+      "cond": "not given in the tables (Figure 5-5 is a curve of the enable threshold against temperature)",
+      "cite": "not in the data sheet as a number (looked at the electrical characteristics rows V+EN(HI), V+EN(LO) and section 6.3.2)"
+    },
+    "output noise, 10 Hz to 100 kHz, VO = 1.4 V": {
+      "value": 4.17,
+      "unit": "uVrms typ",
+      "cond": "VI = 3 V, VO(nom) = 1.4 V, COUT = 50 uF, CNR = 1 uF, BW = 10 Hz to 100 kHz",
+      "cite": [
+        "L345: 4.17 µVRMS",
+        "L344: VI = 3 V, VO(nom) = 1.4 V, COUT = 50 µF,",
+        "L346: CNR = 1 µF, BW = 10 Hz to 100 kHz",
+        "L347: Vn Output noise voltage"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VO = 5 V": {
+      "value": 4.67,
+      "unit": "uVrms typ",
+      "cond": "VIN = 6 V, VO(nom) = 5 V, COUT = 50 uF, CNR = 1 uF, BW = 10 Hz to 100 kHz",
+      "cite": [
+        "L349: 4.67 µVRMS",
+        "L348: VIN = 6 V, VO(nom) = 5 V, COUT = 50 µF,",
+        "L350: CNR = 1 µF, BW = 10 Hz to 100 kHz",
+        "L347: Vn Output noise voltage"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 10 V (legend of Figure 5-1)": {
+      "value": 7.25,
+      "unit": "uVrms",
+      "cond": "printed in the legend of Figure 5-1: IOUT = 500 mA, COUT = 50 uF, CNR = 1 uF (typical-characteristics conditions)",
+      "cite": [
+        "L374: VOUT = 10 V, VNOISE = 7.25 µVRMS",
+        "L385: IOUT = 500 mA",
+        "L397: Figure 5-1. Noise vs Output Voltage"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 15 V (legend of Figure 5-1)": {
+      "value": 12.28,
+      "unit": "uVrms",
+      "cond": "printed in the legend of Figure 5-1: IOUT = 500 mA, COUT = 50 uF, CNR = 1 uF (typical-characteristics conditions)",
+      "cite": [
+        "L375: VOUT = 15 V, VNOISE = 12.28 µVRMS",
+        "L385: IOUT = 500 mA",
+        "L397: Figure 5-1. Noise vs Output Voltage"
+      ]
+    },
+    "output noise, features list": {
+      "value": 4,
+      "unit": "uVrms",
+      "cond": "page 1: (10Hz, 100kHz)",
+      "cite": [
+        "L7: Output Voltage Noise:",
+        "L8: 4 µVRMS (10Hz, 100kHz)"
+      ]
+    },
+    "spot noise": {
+      "value": null,
+      "unit": "uV/rtHz",
+      "cond": "no spot-noise number in the tables; noise density is given only as curves (Figure 5-1, Figure 5-22)",
+      "cite": "not in the data sheet as a number (curves only)"
+    },
+    "PSRR at 1 kHz": {
+      "value": 78,
+      "unit": "dB typ",
+      "cond": "VI = 16 V, VO(nom) = 15 V, COUT = 50 uF, IO = 500 mA, CNR = 1 uF, f = 1 kHz",
+      "cite": [
+        "L342: PSRR Power-supply rejection ratio 78 dB",
+        "L341: VI = 16 V, VO(nom) = 15 V, COUT = 50 µF,",
+        "L343: IO = 500 mA, CNR = 1 µF, f = 1 kHz"
+      ]
+    },
+    "PSRR at 100 Hz, features list": {
+      "value": 82,
+      "unit": "dB",
+      "cond": "page 1, conditions not stated there",
+      "cite": [
+        "L11: 82dB (100Hz)",
+        "L9: Power-Supply Ripple Rejection:"
+      ]
+    },
+    "PSRR from 10 Hz to 10 MHz, features list": {
+      "value": 55,
+      "unit": "dB, written as 'at least'",
+      "cond": "page 1, conditions not stated there",
+      "cite": [
+        "L12: – ≥ 55dB (10Hz, 10MHz)",
+        "L9: Power-Supply Ripple Rejection:"
+      ]
+    },
+    "PSRR at 100 kHz": {
+      "value": null,
+      "unit": "dB",
+      "cond": "the table does not give 100 kHz",
+      "cite": "not in the data sheet as a number: the only PSRR row in the table is at 1 kHz; the curves (Figure 5-11 to Figure 5-18, captions at text lines 526 to 608) are the only source and no number was read off a curve. The features list on page 1 claims at least 55 dB from 10 Hz to 10 MHz (text line 12), with no conditions"
+    },
+    "PSRR at 1 MHz": {
+      "value": null,
+      "unit": "dB",
+      "cond": "the table does not give 1 MHz",
+      "cite": "not in the data sheet as a number: the only PSRR row in the table is at 1 kHz; the curves (Figure 5-11 to Figure 5-18, captions at text lines 526 to 608) are the only source and no number was read off a curve. The features list on page 1 claims at least 55 dB from 10 Hz to 10 MHz (text line 12), with no conditions"
+    },
+    "start-up time (legend of Figure 5-21)": {
+      "value": 65,
+      "unit": "ms",
+      "cond": "printed in the legend of Figure 5-21: VIN = 6 V, VOUT = 5 V, IOUT = 500 mA, CIN = 10 uF, COUT = 50 uF (the text prints 'mF' for the micro sign), CNR = 1 uF by the typical-characteristics conditions",
+      "cite": [
+        "L657: Startup Time = 65 ms",
+        "L658: VIN = 6 V, VOUT = 5 V",
+        "L660: IOUT = 500 mA",
+        "L662: COUT = 50 mF",
+        "L666: Figure 5-21. Startup",
+        "L620: CNR = 1 µF"
+      ]
+    },
+    "start-up time": {
+      "value": null,
+      "unit": "s",
+      "cond": "set by the NR capacitor and the output voltage: equation 5 on PDF page 16 reads tSS = 100,000 x CNR x ln((VR + 5) / 5), VR = VO in the ANY-OUT configuration (the equation is garbled in the text file and was read from the PDF page)",
+      "cite": [
+        "L993: The startup time for the TPS7A470x depends on the output voltage and the capacitance of the CNR capacitor.",
+        "L997: tSS 100,000 ‡ CNR ‡ ln ¨ R ¸",
+        "L1002: VR = VO voltage if using the ANY-OUT configuration, or 1.4 V if using the adjustable configuration",
+        "L970: Note that CNR also serves a secondary purpose in programming the turn-on rise time of the output voltage and",
+        "L971: thereby controls the turn-on surge current."
+      ]
+    },
+    "input capacitor, minimum for stability": {
+      "value": 1,
+      "unit": "uF min",
+      "cond": "pin table; 10 uF is recommended, and section 7.2.2.1.1 says the part is characterised with 10 uF or greater at input and output",
+      "cite": [
+        "L157: Input supply. A capacitor greater than or equal to 1 µF must be tied from this pin to ground to",
+        "L158: assure stability.",
+        "L159: A 10-µF capacitor is recommended to be connected from IN to GND (as close to the device",
+        "L962: The TPS7A470x is designed and characterized for operation with ceramic capacitors of 10 µF or greater at the"
+      ]
+    },
+    "output capacitor, minimum for stability": {
+      "value": 10,
+      "unit": "uF min",
+      "cond": "pin table; 47 uF ceramic is highly recommended; the output range and accuracy rows are specified with COUT = 20 uF; ceramics to be derated 50 percent",
+      "cite": [
+        "L181: Regulator output. A capacitor greater than or equal to 10 µF must be tied from this pin",
+        "L182: to ground to assure stability. A 47-µF ceramic output capacitor is highly recommended",
+        "L962: The TPS7A470x is designed and characterized for operation with ceramic capacitors of 10 µF or greater at the",
+        "L319: Nominal accuracy TJ = 25°C, COUT = 20 µF –1.0 1.0 %VO",
+        "L943: It is recommended to apply a 50%",
+        "L944: derating of the nominal capacitance in the design."
+      ]
+    },
+    "NR capacitor, minimum for stability": {
+      "value": 10,
+      "unit": "nF min",
+      "cond": "pin table; 1 uF is recommended and is the largest value the sheet discusses",
+      "cite": [
+        "L164: A capacitor greater than or equal to 10 nF must be tied from",
+        "L165: this pin to ground to assure stability. A 1-µF capacitor is recommended to be connected from",
+        "L968: Larger capacitances, up to 1",
+        "L969: µF, affect noise reduction at lower frequencies while also tending to further reduce noise at higher frequencies."
+      ]
+    },
+    "capacitor ESR limits": {
+      "value": null,
+      "unit": "ohm",
+      "cond": "no ESR limit is given as a number; the sheet says low-ESR ceramic capacitors",
+      "cite": "L937: These LDOs are designed to be stable using low equivalent series resistance (ESR), ceramic capacitors at"
+    },
+    "thermal shutdown, temperature increasing": {
+      "value": 170,
+      "unit": "C typ",
+      "cond": "Shutdown",
+      "cite": [
+        "L351: Shutdown, temperature increasing 170 °C",
+        "L352: Tsd Thermal shutdown temperature"
+      ]
+    },
+    "thermal shutdown reset, temperature decreasing": {
+      "value": 150,
+      "unit": "C typ",
+      "cond": "Reset",
+      "cite": [
+        "L353: Reset, temperature decreasing 150 °C",
+        "L352: Tsd Thermal shutdown temperature"
+      ]
+    },
+    "thermal resistance junction to ambient, RGW": {
+      "value": 32.5,
+      "unit": "C/W",
+      "cond": "",
+      "cite": "L275: RθJA Junction-to-ambient thermal resistance 32.5"
+    },
+    "power good": {
+      "value": null,
+      "unit": "",
+      "cond": "the part has no power-good pin",
+      "cite": "not in the data sheet (no PG pin in Table 4-1)"
+    },
+    "output discharge resistance": {
+      "value": null,
+      "unit": "ohm",
+      "cond": "none: when disabled OUT is high impedance",
+      "cite": "L763: Disabled: When EN goes below V+EN(LO), the device is disabled. During this time, OUT is high impedance,"
+    },
+    "ESD HBM, TPS7A4700": {
+      "value": [
+        -1000,
+        1000
+      ],
+      "unit": "V; min, max",
+      "cond": "TPS7A4700 rows (the TPS7A4701 rows say 2500 V)",
+      "cite": [
+        "L244: –1000 1000",
+        "L246: TPS7A4700 V",
+        "L243: Human body model (HBM), per ANSI/ESDA/",
+        "L252: –2500 2500"
+      ]
+    }
+  },
+  "notes": "Transcribed for the TPS7A4700 (ANY-OUT only: output set by grounding the pins 0P1V ... 6P4V2, range 1.4 V to 20.5 V in 100 mV steps). The sheet has one package (RGW) and one pin drawing for both devices. What the TPS7A4701 differs in: its pin 3 is SENSE/FB and may be used as a feedback input with two external resistors (adjustable up to 34 V, V(REF) = V(FB) = 1.4 V typ, feedback pin current 350 nA typ, current through R2 at least 5 uA, NR pin at 1.4 V in adjustable mode), or as SENSE with the same ANY-OUT pins; its HBM ESD rating is 2500 V against 1000 V for the TPS7A4700; part marking 7A4701 against PXSQ. The electrical table is otherwise common to both. Pin 3 is named SENSE here (the Table 4-1 row marked 'TPS7A4700 only'); the drawing and the absolute maximum table print SENSE/FB. OUT is the regulator's output, listed as kind pwr by convention; its range in supplies is the TPS7A4700 output range 1.4 V to 20.5 V (the recommended operating table prints 1.4 V to 34.0 V for the family) and its absolute maximum is 36 V to GND. EN is given domain IN: its high level is written as 2.0 V to VI and its absolute maximum relative to IN is +0.4 V (above_rail 0.4), besides 36 V to GND (abs_v). The program pins, SENSE and NR are kind ana. Not in the sheet: any statement on reverse current (OUT above IN), on a pre-biased output, on supply sequencing, on a floating EN, on EN hysteresis, on a maximum NR capacitor, on a minimum load, on ESR limits; searched for 'reverse', 'pre-bias', 'sequenc', 'float', 'ESR', 'minimum load', 'discharg'. There is no power-good pin and no output discharge. PSRR is tabulated only at 1 kHz (78 dB typ); 100 kHz and 1 MHz exist only as curves and were not read off; page 1 claims 82 dB at 100 Hz and at least 55 dB from 10 Hz to 10 MHz without conditions. The start-up equation 5 is garbled in the text file and was read from PDF page 16. The legends of Figures 5-21 and 7-1 print 'mF' where the PDF has the micro sign. Section 7.1 prints 'TPS7A740x', a misprint for TPS7A470x. The dropout rows' condition is printed as 'VI = 95% VO(nom)'. The electrical table's default conditions are COUT = 10 uF and CNR = 10 nF, but the noise and PSRR rows use COUT = 50 uF and CNR = 1 uF and the accuracy rows COUT = 20 uF. The KiCad footprint is the stock one named for this TI drawing (RGW0020A, 3.15 mm pad); it was chosen by name and size, not checked pad by pad."
+}

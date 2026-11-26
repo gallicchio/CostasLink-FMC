@@ -1,0 +1,878 @@
+# Chat with Claude about CostasLink-FMC
+
+Every prompt is recorded here as it was typed, with minor typos fixed, followed by the response. The project grew out
+of one Claude Code session (Fable 5.2) that began in ~/pcbs/CostasLink-PYNQ-Z2 on 2026-11-25; the two prompts that led
+to it are the prologue. Times are US Pacific. The rules are ~/OpticsPCBs/CLAUDE_PCB.md.
+
+## Prologue A (2026-11-25, 13:03)
+
+> I want you to pick up exploring a next-generation version of this "Low Latency Classical Communications for Quantum
+> Position Verification" board with problems fixed and the improvements we've already talked about, including going to
+> a different FPGA carrier: either ECP5 on board like in ../ECP5-2ADC-2DAC or ../DroneChirp-ECP5 or a Kria or a better
+> UltraScale integration. I'd like to do "idle to 1-of-N", where N is larger than it is now. With 2 comparators on the
+> I arm and 2 on the Q arm, I believe you can do a 3x3 constellation (with 9 distinguishable points). With an idle
+> state as one of these, that's idle to 1-in-8, where 8 is a nice power of 2. With 3 comparators on each arm, the
+> constellation can be 4x4 (16 distinguishable points) and it would be idle to 1-in-15, which is maybe less nice since
+> it's not a power of 2, but still useful. I'm not sure how much farther it's worth pushing, but the more states there
+> are, the more complicated the hash function can be, and the more resistant to attacks the quantum position
+> verification protocol can be even in the case where the adversary can use shared entanglement.
+>
+> From a hardware perspective, it would be nice for the prover to have at least 3 bi-directional paths of
+> communication between up to 3 verifiers for triangulation. The critical parameter is the latency between the time
+> that the Prover is theoretically able to know which of N messages were sent from each of the verifiers to the time
+> that the prover transmits its measurement result. This includes time to set the basis with Pockels Cells and record
+> the measurement result.  The measurements will come from SNSPDs or APDs. We should be able to do low-latency
+> reception of the APDs directly. My understanding is that the $100k+ SNSPDs output an analog voltage. If this board
+> is the first to see that, apply appropriate thresholds, and record the measurement result, we can probably reduce
+> the latency as compared to having to send it through a separate digitizer.
+>
+> As for the FPGA carrier, the goal is low latency and the ability to monitor as much of what's going on autonomously
+> as possible. It would be nice, for example, to have ADCs on board to look at the incoming (and maybe even outgoing)
+> I and Q signals to optimize and display constellation diagrams without the need for an oscilloscope. This can be the
+> way a fast sampling scope does, by only sampling a repeating pattern at particular times rather than necessarily
+> having extremely fast ADCs.
+>
+> I want you to first think about the best way to approach this "Low Latency Classical Communications for Quantum
+> Position Verification" board, then dive into what has been done so far and what has been learned, and then formulate
+> the best plan for a new version of this board. We have ordered my colleague's boards in
+> ~/OpticsPCBs/SyzygyRadioDrivers, but they have not come back yet and we have not tested them. I imagine that the
+> board you will think about now will be finalized as we get practice with those boards and the original Costas Board.
+
+**The answer** is `~/pcbs/CostasLink-PYNQ-Z2/docs/NEXT_BOARD_PLAN.md` (13:03 - 14:23): the approach, what rev A and
+the studies settled, the grid constellations, the radio module, the field I/O, the board as its own scope, the
+carriers, three links at one site, a latency budget, ten tests to run first on hardware in hand, the order of work.
+Its recommendation:
+
+- one FPGA per node sees every fast signal, so the radio is a module with no FPGA and the FPGA is on a carrier;
+- the module on an FMC connector (it needs about 62 signals; a SYZYGY port has 28);
+- four comparators per axis: a 5 x 5 grid centred on the idle, 24 messages or a clean 16;
+- above four messages the latency is the edge, and rev A's 12 to 16 ns edge is twice its model;
+- the carrier loop, the level, the offsets and the thresholds closed in the FPGA from an ADC on I and Q;
+- detector inputs with thresholds and trigger outputs on every module;
+- the carrier's FPGA chosen after measuring pin-to-pin delay on a ZCU102 and on the built ECP5 board.
+
+Read on the way, by two research agents: the ECP5-2ADC-2DAC and DroneChirp projects, and a colleague's
+SyzygyRadioBoard (its four detector inputs are logic buffers with fixed thresholds, not comparators).
+
+## Prologue B (2026-11-25, 14:23)
+
+> What do you mean by "FMC module plus carrier"? Do you mean to develop an FMC module for a single RX+TX pair along
+> with 4 outputs for the BME Pockels Driver and some number of inputs for APDs or SNSPDs? I can test one or two on my
+> ZCU102 board (2 only if both fit next to each other and don't interfere with the inductor or other things that stick
+> up that prevented me from plugging in the FMCOMMS5 board directly into my particular version of the ZCU102 even
+> though the FMCOMMS5 board plugs into the ZC706 board just fine). Then a carrier would be a large board that would
+> accept a Kria SOM and break it out into 3 FMC ports and whatever else would be required (power, and other
+> carrier-board telemetry)? If my understanding is correct, this seems like a reasonable plan. I think I have a second
+> ZCU102, and I know that I have a spare ZC706 and ZedBoard to test these as links across the lab or even outside.
+>
+> I'd go with four comparators per axis.
+>
+> Detector and trigger I/O on every radio module would be my preference, so that we could test those on the ZCU102 or
+> other FMC-capable boards before investing in the carrier.
+>
+> As for the Carrier loop closed in the FPGA, I have less of a strong preference. Whatever would be best.
+>
+> I think that "no click" could simply be the same as the idle, although there are often subtle security reasons for
+> the protocol to be more explicit (rather than implicit) about these kinds of things. (Does an adversary gain an
+> advantage if "no click" is the same as idle?)
+>
+> If buying two KV260 kits now makes sense, I can do that. These are K26 modules with a carrier. We can do some amount
+> of testing with the carrier, but will eventually want to make our own carrier and move the K26 module to that,
+> correct?
+>
+> As for the band, you should be creative here. I've been working from 5 GHz to 6 GHz because I can buy cheap antennas
+> from AliExpress that are surprisingly good and directional. We are transmitting so little that we will coordinate
+> with the university on any licensing concerns. If there are other bands (I hear there is something appropriate down
+> in the 3-ish GHz that is lightly licensed), I'd be happy to explore that. 10 GHz or 24 GHz or whatever other higher
+> bands are good too, but you'll need to provide a plan for antennas. Maybe this means finding appropriate dishes that
+> I can buy and test. Maybe it means doing a heroic patch-array design effort.
+
+**The answer** (14:23 - 14:36), recorded in NEXT_BOARD_PLAN.md sections 4.4, 5, 7 and 12:
+
+- **Yes on every point.** One module is one receiver and one transmitter, two detector inputs (two thresholds each)
+  and four trigger outputs; the carrier is a later board of ours (a Kria module, three FMC sites, power,
+  housekeeping).
+- **A two-verifier experiment fits on boards already in the lab** (ZCU102s, the ZC706, the ZedBoard), which adds a
+  requirement: the module's I/O runs at 1.8 V and at 2.5 V.
+- **The FMCOMMS5** is a double-width board; Analog Devices' own instructions for it on a ZCU102 call for two FMC
+  spacers. The clearances beside and between the two sites are to be measured on the board before the outline is
+  drawn.
+- **The carrier loop:** closed in the FPGA, the analog loop fitted as the fallback.
+- **"No click" as the idle:** in the model silence is one more symbol, so nothing is gained by an adversary, provided
+  the verifiers count it strictly (an answer at one verifier and silence at another is wrong; every round is counted,
+  "invalid" included; a late answer is wrong). An explicit "no click" adds evidence, not security, and costs at most
+  the detection window's width. Both in gateware, explicit by default. Reasoning, not a proof.
+- **KV260 kits:** yes, the module moves to our carrier later; the kit's own carrier has no FMC site. Two are cheap
+  insurance against the 26-week lead time and are not urgent.
+- **The band:** three research agents started (spectrum rules, chipsets, antennas).
+
+## Prompt 1 (2026-11-25, 14:36)
+
+> This all sounds like a reasonable plan. I don't think you had anything to say about bands outside of 5-6GHz, but if
+> you have insights, I'd be happy to hear them. Otherwise push forward on the FMC design plan. Look at
+> $HOME/OpticsLab/CLAUDE_PCB.md (or whatever it's called), and modify it as you learn new lessons (for example, around
+> the FMC).
+
+## Prompt 2 (2026-11-25, about 14:55, while Response 1 was in progress)
+
+> As you are working on this, keep in mind that some of these boards can go on the roof, right next to the antennas.
+> For stations where there is quantum optics (the Prover and Verifier #0), there needs to be a viable plan to get
+> signals between the lab and the roof, which may be 10 or 20 meters of cable runs. Maybe these boards still go next
+> to the antennas and the Pockels and detector signals make the long journey. Maybe there is a radio head with LNAs
+> and Power Amplifiers and possibly a TX/RX switch up at the antenna and this board is in the lab. Or maybe the
+> functions are split in some other way. But latency needs to be minimized, so probably no transceivers and fiber
+> optic connection.
+
+## Response 1 and 2 (2026-11-25, 14:36 - 15:40)
+
+**Written so far** (each file says what is measured, what is from a standard or a data sheet, and what is an
+estimate):
+
+- `PLAN.md`: the module's specification. Decisions, what is reused, the FMC interface and pin plan, mechanics, the
+  radio, the baseband and comparators, the loops, detectors and triggers, power, fifteen requirements as numbers with
+  rev A's figures beside them, gateware, the order of work, and the likely causes of a dead board.
+- `docs/ROOF_AND_LAB.md` (Prompt 2): the cable is crossed twice whichever signals it carries, 7.6 to 7.8 ns a metre
+  of route in foam coax, so the splits differ in what else they add. Boards without optics go at the antennas; the
+  prover and verifier 0 keep theirs in the lab with two foam coax per link carrying RF. At campus distances bare
+  coax is enough, with nothing active on the roof; a mast amplifier is an option the range triggers. No T/R switch:
+  every carrier is always on. Eight requirements for the module follow, the first being a switched DC feed on each
+  antenna jack.
+- `docs/research/BANDS_AND_ANTENNAS.md` (prologue B): the module stays at 3 to 6 GHz; another band is a converter at
+  the mast; 10.0 to 10.5 GHz first; an FCC Part 5 experimental licence is the route that fits; buy dishes, do not
+  design patch arrays below 24 GHz; the challenge direction needs the width, the answer direction does not.
+- `docs/research/CARRIER_PIN_MAPS.md` and `tools/fmc_carriers.py`: where every FMC pin lands on the ZCU102 (both
+  sites), the ZC706 (both) and the ZedBoard, from two sources compared. Findings: LA00-LA16 is one bank on every
+  site, so the whole clockless path goes there; the ZCU102's second site leaves LA30-LA33 unconnected, so the module
+  needs none of them; the two sources disagree about LA18 on that site.
+- `docs/TO_FETCH.md`: nine items only a person can fetch or measure, the ZCU102's clearances first.
+- `README.md`.
+- `docs/research/FMC_FACTS.md`: the LPC pinout (checked by program against three AMD figures), the power limits
+  (12 V at 1 A, 3.3 V at 3 A, 10 W a module), the identity EEPROM and what each carrier does with it, the mechanics,
+  the connector and its paste apertures, the carriers side by side, open designs to read, fifteen traps.
+  **Three facts changed the plan:** a ZCU102 gives a card with a blank EEPROM 0 V of VADJ, and JLCPCB fits it blank,
+  so the module's own rails wait for nothing and the EEPROM sits on the auxiliary supply; two 69 mm modules on a
+  ZCU102 have about 1 mm between them, so the board is drawn at 68.5 mm with nothing past its long edges; and the
+  module is at the standard's 10 W, so the power budget is made by script before the schematic and an auxiliary DC
+  jack is fitted.
+- `~/OpticsPCBs/CLAUDE_PCB.md`: a row for this board in the table at the top, and section 45, "Lessons from planning
+  CostasLink-FMC": designing a mezzanine against the carriers on the shelf (ten rules), planning (five), and latency
+  links with more than a few messages (six). Not committed: that repository is shared.
+- `~/pcbs/CostasLink-PYNQ-Z2/docs/NEXT_BOARD_PLAN.md`: Jason's decisions recorded in its section 12, with pointers
+  here.
+
+**Research agents** (general-purpose, in the background): spectrum rules; chipsets by band; antennas and patch
+arrays; the FMC standard and the carriers. Their reports are condensed into the documents above with their sources.
+
+**Not done, and why:**
+- No schematic. PLAN.md section 7 lists what gates each sheet: four tests on rev A, the ZCU102's clearances, scope
+  captures of the detectors, the BME driver's delay, and the parts survey at JLCPCB.
+- No git repository here yet; nothing is committed anywhere.
+- The disputed ZCU102 pin (LA18 on J4) was settled at 15:45 from UG1182 table 3-50: Y8 / Y7, as Analog Devices has
+  it. Vivado's own board file is the wrong one. The answer and its page are recorded in `tools/fmc_carriers.py`,
+  which now exits 0.
+
+**Next, without waiting for anyone:** the parts survey with prices and stock, `docs/POWER_BUDGET.md` by script, the
+fork of rev A's generator, and the FMC, power, synthesizer and housekeeping sheets.
+
+**For Jason:** `docs/TO_FETCH.md`, the ZCU102's clearances first.
+
+## Prompt 3 (2026-11-25, about 15:50)
+
+> I'm looking at the PLAN.md. Why are the I2C ADC and DACs dropped from the signal path? Wasn't it useful to have DACs
+> to set the comparator thresholds and ADCs to measure telemetry?
+>
+> The only thing I might add to the plan is a plan for accurate synchronization. Is there a way to get a 10 MHz GPSDO
+> and 1pps in somewhere for synchronization. The accuracy of 1pps at different locations is probably not good enough
+> to be the only source of synchronization, so the network of verifiers needs to synchronize itself to the required
+> QPV accuracy without trusting the prover. (The plan is to have these RF links between Verifier #0 and the other
+> verifiers, although this might not be possible depending on the geometry.
+>
+> In an optics lab, it would be good to be able to turn the LEDs off. Maybe this is not worth it, because the ZCU102
+> is full of LEDs. Maybe we can just cover everything with a black cloth tent.
+>
+> I put some PDFs in pcbs/CostasLink-FMC/docs/datasheets. Some might be duplicates and some might be different
+> versions. Keep what is useful and remove the rest. You can move them to a better location.
+
+## Prompt 4 (2026-11-25, a few minutes later, while Response 3 was in progress)
+
+> Then start on the work that you can do without me.
+
+## Response 3 and 4 (2026-11-25, 15:50 - 16:40)
+
+- **The DACs and ADCs are not dropped; the plan's line was badly worded.** DACs still set every threshold and trim,
+  and ADCs still measure the board. What goes is the slow shared I2C bus they hung on (a millisecond a write, 860
+  samples a second, every reader waiting on every other: REVB rows 29 and U3). The thresholds move to serial DACs
+  the FPGA writes in microseconds, a fast ADC watches I and Q, and a slow multi-channel ADC still reads the
+  telemetry. PLAN.md section 2 now says so, and 3.9 names the telemetry ADC.
+- **Synchronization: `docs/SYNCHRONIZATION.md`.** Every module gets REF IN (10 MHz), PPS IN and REF OUT on SMA, and a
+  multiplexer that puts REF IN, the TCXO or the recovered VCXO on the carrier's clock pair. Three layers, none
+  through the prover: frequency from each station's GPSDO; coarse time from its 1 pps (10 to 20 ns between
+  receivers); fine time from two-way time transfer over a verifier-to-verifier link with these modules (100 to
+  200 ps, est). The stations check the measured path delay against its surveyed value every second, which bounds
+  what a delayed signal can do, and compare the radio's answer with GPS's as a second witness. If two verifiers
+  cannot see each other: a chain through a third, a relay the verifiers own, or GPS alone at a few nanoseconds.
+  The pin plan changes by one line (PPS IN takes the integrator reset's pin).
+- **LEDs:** one software switch for every LED and the signal bar; on at power-up, dim. It does not reach the
+  carrier's own LEDs, so a cloth is still needed over a ZCU102. PLAN.md 3.9, requirement 17.
+- **The PDFs** are in `datasheets/zcu102/` (git-ignored), renamed, with `docs/DATASHEETS.md` as the tracked index.
+  Kept five: UG1182 v1.7, the rev 1.0 schematic, AMD's note 68050, a forum thread on clock pins, the quick-start
+  guide. Removed three: two identical copies of UG1182 v1.5 (its 140 FMC rows equal v1.7's, checked by program) and
+  a page that is the quick start for another Analog Devices board.
+- **What the PDFs settled:** the schematic confirms LA18 on J4 is Y8 / Y7; note 68050 shows that revision D boards
+  have four FMC pairs on other pins, which is where Vivado's board file got its answer; and the user guide's text
+  layer clips two cells ("AG1" for two different pins). `tools/fmc_carriers.py` now reads the user guide as a
+  third witness, with two of three deciding, and checks 142 ZCU102 pins three ways.
+
+**The work that does not need Jason, started (Prompt 4):**
+
+- **`gen/fmc_pins.py`: the interface as one table.** 57 signals on 71 FMC pins: 34 in the fast group on LA00-LA16,
+  26 in the slow group on LA17-LA29, three on the two clock pairs, eight options on LA30-LA33. It checks, on all
+  five carrier sites, that every needed pin is connected (60 of 60), that the fast group is in one FPGA bank (66,
+  65, 11, 10, 34), that every LVDS pair lands on a true pair and that both clocks are on clock pins. It writes
+  `docs/INTERFACES.md`, `build/fmc_pinout.json` and a Vivado constraint file per site in `gateware/constraints/`.
+  All checks pass. One failed first, on a mistyped pin name in Analog Devices' table, corrected from the schematic
+  PDF and recorded with its source.
+- **`tools/parts_survey.py` and `docs/research/PARTS_SURVEY.md`.** 280 part numbers in 33 functions asked of
+  JLCPCB's parts search at 15:52; first choices with code, stock and price. Three findings: **ten ADL5380
+  demodulators in stock**; **none of the 5 GHz PAs the plan named is in stock**, so the first choice is the
+  wide-band PMA3-83MP+ (54 in stock), which also frees the module from the WiFi bands; the 5 GHz ceramic filters
+  are nearly gone. Also chosen: PMA3-83LN+ as LNA, TLV3604 for the nine window and sign comparators, TLV3801 for
+  the detectors, three 12-bit DAC60508, the 14-bit AD9251-80 (its 12-bit sibling has one in stock), LMG1025-Q1 as
+  the trigger driver. The integrated circuits come to about $310 a board. None is final until its data sheet is
+  read.
+- **`tools/power_budget.py` and `docs/POWER_BUDGET.md`.** From a provisional table, mostly estimates: 0.64 A of the
+  FMC's 1 A at 12 V, 0.74 A of 3 A at 3.3 V, and 10.2 W against the standard's 10 W, which is a thermal rule and no
+  carrier's limit. A mast unit's 0.4 A does not fit on the FMC's 12 V pins as well, so the auxiliary DC jack feeds
+  it. PLAN.md 3.8 says what is done about the heat.
+- **`build.py`** runs the three in order and fails if any check does.
+- `tools/` is forked from rev A (the JLCPCB query, the checks, the renderers).
+
+**Not started:** the fork of rev A's schematic generator and the first sheets (FMC, power, synthesizers,
+housekeeping). Before them: each chosen part's data sheet into `datasheets/`, with its figures into the survey and
+the budget.
+
+## Prompt 5 (2026-11-25, about 16:45)
+
+> Keep going. Start designing this using all of the techniques in CLAUDE_PCB.md and in the other recent PCBs in
+> ~/pcbs/.
+
+## Response 5 (2026-11-25, 16:45 - 17:00, stopped by Prompt 6)
+
+The coordinator began as DroneChirp-ECP5 was run: a board agent to fork that project's generator and draw the first
+sheets, a part-facts agent and a timing agent. Jason stopped the first agent's launch.
+
+## Prompt 6 (2026-11-25, about 17:00)
+
+> You are a more powerful LLM than was used on the others, so you should pick techniques that are most appropriate
+> and only fall back on the others' techniques if you find that they are better than what you would have come up
+> with.
+
+## Response 6 (2026-11-25, from 17:00; continued below under "Continuing", after Prompt 7)
+
+- **`docs/METHOD.md`**: how this board is designed, chosen from what went wrong on the earlier ones. The circuit is
+  a model first (`gen/model.py`: parts whose pins know their kind, supply and limits) and the schematic a view of it,
+  read back through KiCad and compared; the electrical rules run on every pin and net in every power state with
+  nothing listed by hand; every data sheet is transcribed twice independently and the two compared by program,
+  each citation confirmed against the data sheet's text; analog blocks are simulated before they are drawn; RF is
+  cells copied from the makers' boards with the copper simulated before the order. Taken from the earlier boards:
+  the KiCad file writer and checkers, the pin audit as a second check, the JLCPCB tools, the RF studies. Not taken:
+  sheets as coordinates with the netlist read from the drawing, a hand-kept audit list, the pushing placer, a
+  wholesale fork.
+- **The model runs**: the FMC connector (160 pins typed from the standard and the pin table) and the identity
+  EEPROM; 7 parts, 78 nets, no errors in four states (VADJ 1.8 V, 2.5 V, off; the auxiliary supply alone).
+  `tests/test_model.py` wires nine faults (3.3 V logic into a 1.8 V FPGA pin, the same with VADJ off, a 1.8 V
+  output into a 3.3 V input, a 2.5 V part on 1.8 V, a crossed LVDS pair, two drivers, a trigger line with no
+  pull-down, one whose pull-up wins, a supply pin on a signal): all nine caught.
+- **Part definitions**: `gen/parts/SCHEMA.md` and `tools/check_part.py`, which fails a definition whose quoted
+  words are not on the cited line of the data sheet's text. Two reading-only agents are transcribing 25 digital and
+  power parts and 22 RF and analog parts.
+- **The clockless path in Vivado** (`gateware/fastpath/`): eight comparators and two detectors through 256-entry
+  tables to the transmit and trigger lines, placed and routed on each carrier site from the generated constraint
+  files, for tool-reported pin-to-pin delays.
+- **The schematic as a view, checked** (`gen/draw.py`): the FMC block drawn as a KiCad sheet (the connector as four
+  units, one per row, in position order; grounds on a bus; the EEPROM with its resistors in line), upgraded,
+  ERC'd and netlisted by KiCad 10, and KiCad's netlist compared with the model's: 178 pins, the same. ERC has no
+  electrical item: 64 labels with one pin (signals whose sheets are not in the model yet) and 40 library-link
+  warnings to clear when the project library is written. Rendered and looked at: `docs/images/sheet_fmc-2.png`,
+  `docs/images/CostasLink-FMC_schematic.pdf`. The drawing style is a first one (cells and labels), to be raised
+  block by block without touching the circuit.
+- **`docs/DESIGN_NOTES.md`**: every rail from one 12 V bus (the FMC's or the jack's, through two diodes), two
+  buck converters and an LDO per rail; the three I/O domains and what crosses between them in each power state;
+  the comparators' supply switched off when VADJ is absent; one "rails good" signal enabling the translators;
+  three select-address lines and a strobe (four address lines would pulse a synthesizer's latch); the module's I2C
+  segment behind a translator so unpowered parts do not load the carrier's bus.
+- **First tool-reported timing** (Vivado 2022.1, the clockless path through 256-entry tables, slow corner / fast
+  corner): ZCU102 4.1 / 1.6 ns; ZC706 6.2 to 6.6 / 2.5 to 2.9 ns. The ZedBoard and the ZCU102's second site are
+  still running.
+- `python3 build.py` runs all of it: pin maps, interface, budget, model, the nine wired faults, part definitions,
+  the drawn schematic against the model.
+
+**Finished since:** the Vivado runs on all five carrier sites and on a Kria K26 part
+(`docs/research/FASTPATH_TIMING.md`); the two transcriptions (48 part definitions in `gen/parts/a/`, every citation
+confirmed by `tools/check_part.py`).
+
+## Prompt 7 (2026-11-25, evening)
+
+> The original Costas board was reported to have a 20 ns latency. What is your current estimate of this one, either
+> with the ZCU102 or the Kria?
+
+### Response 7
+
+**About 9 to 10 ns, against rev A's 20.4 to 25 ns, for the same measurement** (antenna jack in to antenna jack out
+through the clockless path). An estimate: only the FPGA term is from a tool, and nothing is built.
+
+| piece | rev A | this module on a ZCU102 (est) |
+|---|---|---|
+| FPGA, pin to pin | 5.0 to 6.25 ns, measured | about 2.5 to 2.8 ns |
+| transmit drive into the modulator | about 2.4 ns | about 0.8 ns |
+| transmit RF, with the PA | about 0.5 ns | about 0.7 ns |
+| receive RF | about 1.1 ns | about 1.3 ns |
+| the received edge reaching its threshold | 1 to 3 ns modelled, plus 4 to 7 ns never explained | about 1 ns |
+| comparator | 2.5 to 3.1 ns | 0.8 ns |
+| comparator output into the FPGA pin | about 1.6 ns | about 0.15 ns |
+| traces and connector | 1 to 1.5 ns | 1.5 to 1.8 ns |
+| **total** | **20.4 to 25 ns, measured** | **about 9 to 10 ns** |
+
+* The FPGA figure is Vivado's 4.1 ns at the slow corner scaled by what rev A's bench found against its own
+  slow-corner figure (about two-thirds).
+* The largest uncertainty is the edge: the estimate assumes it comes down from rev A's 12 to 16 ns to 3 to 4 ns. If
+  the new board inherits rev A's unexplained slowness, the total is 12 to 15 ns.
+* A band filter ahead of the LNA adds 2 to 3 ns; 1 of 24 instead of 1 of 8 adds about 1 ns at a 3 ns edge.
+* A Kria K26 came out within 0.3 ns of the ZCU102 when its run finished (4.3 to 4.5 ns at the slow corner against
+  4.1 to 4.3), so the estimate is the same on either.
+* For the protocol the board has two legs: challenge in to Pockels trigger out about 9 to 12 ns, detector in to
+  answer out about 5 to 6 ns.
+
+## Continuing Prompts 5 and 6 (2026-11-25, evening): what the data sheets changed
+
+Not a new prompt: the work Jason set in Prompts 5 and 6, continued after the transcriptions came back.
+
+- **Decisions from the data sheets** (`docs/DESIGN_NOTES.md` sections 5 to 11, PLAN.md brought into line):
+  the PA needs its own 8 V rail; the converter is the forced-continuous TPS62933F (the plain part would have
+  skipped pulses at this board's loads and dithers its frequency); the two supplies join through eFuses that
+  limit the carrier's current to the FMC's 1 A, and it is the version with an overvoltage lockout because the data
+  sheet warns against the clamping version for joining supplies; TLV3801 for the windows (its delay moves 5 to
+  15 ps with overdrive against 350 ps); the detector comparators on +2.5 and -2.5 V so a pulse below ground is in
+  range; the LMG1025 trigger driver cannot be driven from a 1.8 or 2.5 V pin, with three ways round it set out;
+  a second step attenuator makes transmit power a setting.
+- **A new transmit drive**: four LVDS pairs an axis, joined on the module, instead of four single-ended lines.
+  Differential by construction, its levels set by the drivers' regulated swing and not by the I/O supply. Checked
+  against the IBIS driver models that ship with Vivado (`sim/ibis.py`, `sim/tx_drive.py`,
+  `docs/research/TX_DRIVE.md`): the models show each leg to be a 40 ohm source, so joined directly a leg would
+  carry 12 to 21 mA; with 68 ohm in each leg the five levels are straight to 0.5 %, the common mode lands on the
+  modulator's 0.5 V bias, and no leg carries more than 7 mA. A model, not a measurement; the same copper can be
+  populated as CMOS drive.
+- **The interface regrouped** (`gen/fmc_pins.py`): each latency path in one FPGA bank (comparators and triggers
+  on LA00-LA16; detectors and transmit pairs on LA17-LA29). The eight extra pins came from the ADC's low four
+  bits and the detectors' qualifying thresholds, which moved to the pins a second module on a ZCU102 lacks. All
+  checks pass on five sites; the Vivado runs were restarted for the new arrangement
+  (`tools/fastpath_timing.py`).
+- **Second witnesses for the pins**: JLCPCB's symbol server refuses automated requests, so the witnesses are
+  KiCad's library, rev A's library and, where there is neither, a second reading of the sheet by a reader who has
+  not seen the first (running).
+
+- **The Vivado runs for the new interface** (`docs/research/FASTPATH_TIMING.md`, tool figures): on the ZCU102
+  the challenge leg is 4.0 to 4.1 ns and the answer leg 3.9 to 4.1 ns at the slow corner; crossing between the two
+  banks costs 0.1 to 0.4 ns; the second site, where the answer leg is in three banks, loses about 0.2 ns; a Kria
+  K26 is within 0.3 ns of the ZCU102. An LVDS output is no slower than a single-ended one.
+- **`docs/research/LATENCY_ESTIMATE.md`**: the estimate piece by piece with where each figure comes from. With the
+  TLV3801 the radio's own turnaround is about 8 to 9 ns (9 to 10 was given with the TLV3604); challenge to trigger
+  7 to 11 ns by the trigger driver; detector to answer 4.5 to 5 ns.
+- **`tools/compare_parts.py`** (`docs/research/PART_WITNESSES.md`): 26 definitions have a second witness for
+  their pins and nothing unsettled, and are no longer provisional. One real difference so far: the mast feed
+  switch's definition was for the 3.8 V clamp version, not the one chosen.
+- **The model has regulators**: a rail is made by a named part from a parent rail; a headroom rule in every power
+  state; a power tree computed from the parts' own currents with each regulator's rating. Two more wired faults:
+  11 of 11 caught.
+- **KiCad's ERC on the drawn FMC sheet has nothing left but the 72 labels waiting for their sheets**: the project
+  has its own symbol library (`hardware/lib`), library tables and a project file, and every footprint is checked
+  to exist in KiCad's libraries.
+- Lessons added to `~/OpticsPCBs/CLAUDE_PCB.md` section 45 ("What the data sheets overturned"). Not committed.
+
+## Continuing (2026-11-25, night): the power block
+
+- **The second reading of 23 pin tables agreed with the first on every pin** (`docs/research/PART_WITNESSES.md`):
+  34 definitions now have two witnesses and are no longer provisional. What it did find: the mast feed switch had
+  been transcribed for the wrong variant (3.8 V clamp). The chosen variants of both eFuses are being read.
+- **A fault in my own plan, found by the data sheet**: I had the TPS7A94 down from memory as an 18 V regulator and
+  gave it the PA's 8 V rail. It is a 5.7 V part. The 8 V rail is a TPS7A4700; the 5 V rails' bus is 5.5 V, not
+  5.6 (`docs/DESIGN_NOTES.md` 10.1).
+- **The power block is in the model** (`gen/blocks.py`: two TPS62933F converters at 2.1 MHz, the 8 V LDO, four
+  TPS7A94, six TPS7A20, the LM27761 for -2.5 V; the two eFuses wait for their data sheets): 115 parts, 145 nets,
+  no rule errors in five power states (a fifth was added: on the jack with no carrier).
+- **New in the model's rules**: regulators and a headroom rule; a power tree computed from the parts' own
+  currents; a rule for pins held only by resistors to supplies (an enable on a divider), with a wired fault for
+  each. 12 of 12 faults caught.
+- **The power tree's finding: about 0.9 A at 12 V, 10.8 W**, by typical figures, against the FMC's 1 A and the
+  standard's 10 W. It fits by typical figures and not by maximum ones. What is done: the FMC's eFuse trips at
+  about 1.25 A (a fault limit, not a 1.0 A policeman), the jack is the supply for a hot board or a mast feed, and
+  DESIGN_NOTES.md 10.2 lists what could be cut. `tools/power_budget.py` and its document are retired: the budget
+  is the model's.
+- **Both sheets drawn and read back through KiCad**: 486 pins, the same as the model; ERC has nothing but the 72
+  labels waiting for sheets not yet in the model. The comparison caught three drawing faults on the way (stubs of
+  neighbouring supply pins touching; two cells overlapping; cells running into the rows of loose parts), none of
+  which could reach the circuit. The power sheet is correct and not yet good to read: the regulators want cells
+  drawn on purpose (`docs/images/sheet_power-3.png`).
+
+- **The answers to the five questions** (`docs/research/PART_QUESTIONS_2.md`): UG571 says an UltraScale LVDS
+  driver has its 100 ohm internal termination on while driving, which is what the model's 86 ohm between legs is;
+  nothing is stated about joined outputs; the modulator allows its bias to move within 0 to 1 V; the DACs chain
+  and release the shared data line; the ADC's two strap tables contradict each other, so it is set over the bus.
+- **The serial bus** (`docs/DESIGN_NOTES.md` section 3): the PE43711 is transparent while its latch line is
+  high, so each attenuator's select is inverted and written with a strobe pulse after shifting; the MAX2871
+  shifts only while its select is low, so it is framed like the DACs. Two small gates are being read for it.
+- **Rev A's synthesizer circuit and loop-filter values** are noted in DESIGN_NOTES.md section 12 with what is
+  still to design in the reference tree.
+
+- **The two eFuses and the jack are in the model** (`docs/DESIGN_NOTES.md` 1.1a): the data sheet's own priority
+  arrangement, the jack first; its "input good" line pulled up from the jack itself, because an unpowered part
+  lets that pin sit at 1 V; a lockout at 15 V that releases at 13.7 V (the thresholds are 9 % apart, so one set
+  just above the supply would never release); a series diode, because a reversed plug with the bus up would be
+  past the part's limit. Two power states added: the jack together with the carrier, and a 20 V laptop supply in
+  the jack.
+- **The I/O block is in the model** (`gen/blocks.py`, `io`): the 8-bit translator with its enable held off until
+  the rails are good, three single translators to the FPGA, the select decoder, the attenuators' inverted latch
+  lines, pull-downs for the transmit enable (on both sides) and the select strobe.
+- **The level rule was wrong in two ways and is now right**: it compared a driver's level at its rated load
+  current with a CMOS input that draws none, and it took one rail at its lowest for the driver and its highest
+  for the receiver. It now uses the data sheets' 100 uA rows where the load is inputs and resistors of 1 kohm or
+  more, and one voltage for a shared rail. The twelve wired faults are still caught.
+- **161 parts, 181 nets, no rule errors in seven power states. Three sheets drawn; KiCad's netlist has 650 pins,
+  the same as the model; ERC has nothing but the labels waiting for blocks to come.**
+
+**Running when this was written:** a second reading of three pin tables (the two gates and the 8 V regulator).
+**Next:** the I2C segment (the translator read for it does not suit two 3.3 V sides: a buffer is to choose);
+telemetry and the expanders; the synthesizers and the reference tree; then the gated analog blocks. The
+power sheet's regulators want cells drawn on purpose. **Next:** the eFuses and the jack;
+housekeeping and the I/O domains; the synthesizers from rev A's circuit; then the gated analog blocks.
+
+## Prompt 8 (2026-11-25, late)
+
+> Be sure to write all genralizeable lessons into CLAUDE_PBC.md. Be sure you are still logging the prompts and
+> responses in CLAUDE_CODE_CHAT.md
+
+### Response 8
+
+Both files were audited against the day's work.
+
+**`~/OpticsPCBs/CLAUDE_PCB.md`** (the file meant; section 45). It had the lessons about parts and the FMC, and
+lacked the method itself and about twenty others. Added, by anchor inside section 45 (another session has since
+added a section 46 after it):
+
+- *The circuit as a model, the schematic as a view*: the typed model; every rule in every named power state;
+  rules tested with faults wired in on purpose; declared loose ends; part definitions with a line cited for every
+  value; one definition per orderable part number; what to do when two tables of one data sheet disagree; what a
+  second witness did and did not find; how reading agents are briefed.
+- *Buses, translators and regulators*: how each part on a serial bus latches; a translator's control pins; pulling
+  a line down on both sides of a translator; light-load behaviour of switching parts; three figures of a low-noise
+  LDO; a current limiter set for faults; equally spaced levels from identical sources; comparator dispersion; what
+  goes on pins a second site lacks.
+- *Estimates from tools*: calibrating a timing tool against one bench figure; timing a table as a table; an
+  estimate kept as a file.
+- *KiCad and a generated drawing*: the project file `kicad-cli` needs; power outputs and flags; pin direction from
+  the symbol's side; footprints checked to exist.
+- *This file*: add by anchor, never to the end. Three of my lessons had landed inside the other session's new
+  section an hour earlier; they were moved back.
+
+Not committed there: that repository is shared, and nothing is committed unless Jason asks.
+
+**This log.** Prologues A and B and Prompts 1 to 7 are here verbatim with their responses. What was wrong: Response
+6 was still headed "in progress" (its continuation is the two "Continuing" sections, written as the work went),
+and this prompt had not been entered. Both are fixed. The agents' reports are not prompts and are not logged as
+such; what they found is in the responses.
+
+**Finished a few minutes later:** the second reading of the two gates and the 8 V regulator agreed with the
+first on every pin. 38 definitions now have two witnesses, every part the board uses among them, and the witness
+comparison is a step of `build.py` (it fails the build on an unsettled difference). The model's one remaining
+note is the DC jack, whose part is not chosen.
+
+## Prompt 9 (2026-11-25, night)
+
+> Keep going. Push this is far as you can to getting something i can submit to JLCPCB.
+
+### Response 9 (in progress; written as the work goes)
+
+**The whole circuit is in the model** (first hours of the night):
+
+- `gen/blocks2.py` adds the eleven blocks still missing: the two synthesizers (rev A's circuit), the references and
+  loops (TCXO, VCXO, REF IN squarer, the transmit-reference switch, REF OUT, the CDCLVD1204 to the carrier's clock,
+  the VCXO's DAC and rev A's integrator with its reset switch, the 2.40 V mid-point, 1 pps in, the ADC's own 80 MHz
+  oscillator), the transmitter (the LVDS drive networks, ADL5375-05, PE43711, PMA3-83LN+, PMA3-83MP+, a 1 k pick-off
+  to an absorptive switch feeding a log detector or the self-test path), the receiver (self-test injection, LNA,
+  attenuator, gain, log detector, rev A's balun, ADL5380, two THS4541 arms at a gain of 2 on 5 V), nine TLV3801
+  comparators, the AD9251, three DAC60508, two detector inputs, four trigger outputs (the baseline: translator and
+  LMG1025), two TCA6408A expanders, the ADS7953 telemetry, the LEDs and their dark switch, and the two antenna jacks
+  with switched mast feeds from the jack's supply only.
+- **What the data sheets changed while it was written** (`docs/research/APPLICATION_FACTS_RF.md`, read by an agent
+  with every line cited): the ADL5380's ENBL is active low (grounded, as rev A had it, not tied to the supply); an
+  unused MAX2871 output is tied to VCC_RF; the AD8317 takes 47 nF, not 47 pF, at its input; the PMA3-83LN+ wants
+  18 nH from its input to ground and a 39 nH choke; the PMA3-83MP+ is characterized with 1.7 V on Iadj (139 mA)
+  and draws 63 mA with it grounded, so Iadj gets 1.7 V from the PA's own 8 V; 100 pF DC blocks as the makers draw
+  them; the gain blocks' 5.0 V minimum is above the 5 V LDOs' output, so they run from the 5.5 V bus through beads.
+- **Two rules were added to the model**: a supply range across two pins (TLV3801 and OPA2388 on +2.5/-2.5 V are
+  judged on VCC - VEE, as their sheets state it), and outputs that release a shared line (the DAC chain's and the
+  telemetry ADC's data-out on one MISO, each with its own select).
+- **No filter bank on the first boards** (PLAN.md 3.3 had one): two SP3T switches in front of the LNA would cost
+  1.8 dB of noise figure for filters not yet chosen, and JLCPCB stocks no 5 to 6 GHz filter.
+- **678 parts, 423 nets; no rule errors in any of the seven power states; nothing waiting.** About 0.85 A at 12 V
+  (10.2 W), the loads the definitions do not give added as estimates. **14 sheets drawn; KiCad's netlist has 2305
+  pins, the same as the model; ERC: no errors**, four warnings (the LMG1025's two output pins joined, as its sheet
+  says).
+- **The FMC connector's orientation is settled from a board JLCPCB has built** (michael-betz/fmc_lpc_template): the
+  connector on the back face, rows C to H toward the front, pin 1 toward the board's pin-1 edge; pcbnew's flip of
+  the KiCad footprint mirrors the pin rows only. The board generator will read the pads back and refuse to lay copper
+  until C1, C40, H1 and H40 are where the standard says.
+
+**The board** (later the same night):
+
+- **Every part now has a footprint checked against its package drawing** (`docs/research/APPLICATION_FACTS_BB.md`,
+  read by a second agent): KiCad's own where one matches, three drawn from the makers' land patterns (the eFuses'
+  RPW0010A, the SKY13370, and rev A's balun and SMA, GPSDO's vertical SMA and OWLternating Current's DC jack copied).
+  A definition's "EP" now takes the footprint's own pad number, and the FMC pins the footprint's "C01" names.
+- **The I2C path changed again**: the TCA6408A's sheet asks for its port supply before its bus supply, and the
+  carrier's auxiliary rail is up first, so a TCA4307 hot-swap buffer (its definition read twice, both readings
+  agreeing) now joins the carrier's bus to the expanders only while the module's logic rail is up. **5V0_A is
+  5.10 V**: the DAC60508's gain of two on its internal reference needs 5.0 V or more, or every output goes to 0 V.
+  40 definitions have two witnesses; the one part still unread is the ADC's oscillator (its sheet will not download:
+  TO_FETCH 12).
+- **`gen/board.py`** builds the board inside KiCad's Python: the outline (68.5 x 120 mm, the standard's mounting
+  holes and two more under the overhang), the FMC connector on the back with six pads checked against the
+  standard, an anchor for every chip (`gen/floorplan.py`), the two RF chains laid in a line in signal order, every
+  passive at the pin it serves, then a legalizer that moves each part to the nearest free spot (687 parts, no
+  overlaps; the first push-apart left 418).
+- **`gen/copper.py`** routes with DroneChirp-ECP5's router (vendored): the 50 ohm lines on the top only at 0.29 mm,
+  vias in the exposed pads and at every ground pad, short hops first, the rails, the signals, then rip-up and
+  reroute; ground on In1 and In4 and fills on the other four layers. `gen/project.py` writes the rules (JLCPCB's
+  six-layer limits, the RF class, the CPWG gap, the SMA antipads); `tools/drc.py` runs KiCad's DRC;
+  `mfg/make_release.py` writes the gerbers, BOM and CPL (rotations through the table earlier boards' previews
+  confirmed, everything unconfirmed listed for JLCPCB's preview).
+
+## Prompt 10 (2026-11-25, night)
+
+> Why are there so many SMAs all crammed next to each other in the center? Are those only useful for debug or bringu up, in which case they can be MMCX, or are they required for operation, like TX, RX, or clocks?
+
+### Response 10
+
+All nine are for operation, none for debug: the two detector inputs and four Pockels triggers are the prover's
+in-service latency paths, and REF IN, REF OUT and 1 PPS are the synchronization inputs and output
+(PLAN.md 3.2: "SMA for everything a cable reaches in service"; the bench monitors the plan gave MMCX were not
+fitted). They sit together in the middle because the long edges must stay clear for a second module beside this one
+on a ZCU102, the rear edge is the connector's, and the front edge holds the antennas and the DC jack; the six
+latency jacks are as near the connector as they can be. REF IN, REF OUT and 1 PPS do not need to be there: two of
+them fit on the front edge and the third can go to the overhang. Proposed: move those three; keep the six latency
+jacks as SMA unless Jason prefers MMCX for them.
+
+**Done after Response 10:** REF IN and 1 PPS IN moved to the front edge as right-angle SMAs (rev A's part), REF OUT
+left alone in the grid's third column, the overhang's standoffs moved to its far corners; the schematic redrawn (2331
+pins, the same as the model). The passives' JLCPCB codes are chosen (`gen/passives.json`: 88 values, 30 Basic; no
+Basic green 0603 LED exists, so it is an Extended part with 693k in stock).
+
+## Prompt 11 (2026-11-25, night)
+
+> SMA is fine, given that these are in use in normal operation.
+
+### Response 11
+
+Kept as SMA: the six detector and trigger jacks stay vertical SMAs beside the connector, as built. Routing goes on
+with the reference jacks on the front edge.
+
+## Prompt 12 (2026-11-25, night)
+
+> If SMA connectors are too close together,  especially vertical ones, it's difficult to tighten the cables with fingers and sometimes impossible with a torque wrench. It's also impossible to add or remove one in the middle. SMA is fine, but spread them out enough to get in with a torque wrench.
+
+### Response 12
+
+Spread for a torque wrench, and checked by the generator (`gen/board.py` verify_jacks refuses a board that breaks it):
+
+- **Vertical jacks 16 mm apart, centre to centre, in two rows** (`gen/floorplan.py` JACK_PITCH). A 5/16 in SMA
+  torque wrench's head reaches about 7.5 mm from the nut's axis; the neighbour's cable nut is 4.6 mm to a corner:
+  12.1 mm is the least, 16 leaves room for fingers. Two rows, so every jack has an open side and none is in the
+  middle of a block: DET A, DET B, TRIG 3 in the row nearer the transmit side, TRIG 0, 1, 2 in the other, REF OUT
+  beyond them.
+- **Edge jacks 14 mm apart** (EDGE_PITCH): TX ANT, REF IN, the DC jack, 1 PPS IN, RX ANT along the front edge,
+  whose nuts turn in free air past the edge. The overhang's two standoffs sit between them.
+- The detector and trigger jacks are a little further from the connector than before (the nearest 21 mm east of
+  it, the farthest 53 mm): their comparators and drivers stay at the connector, so the extra copper is on the
+  50 ohm lines to the jacks, about 0.1 to 0.3 ns.
+
+
+**Routing, so far** (the same night, after Prompt 12):
+
+- The first full run on the respaced board left 106 of about 430 nets in pieces; its DRC found only six kinds of
+  placement fault, all fixed in the generator since: parts over the connector's two locating holes, the edge SMAs'
+  legs outside their own courtyards, two mounting holes whose 5.4 mm pads touched the 68.5 mm edge (now 4.6 mm
+  pads), and ground fills left as islands (now stitched by a 2 mm grid of vias and island-free).
+- **A fan-out stage** gives every fine-pitch chip pin and every connector pin a via of its own before anything else
+  is routed (581 pins). Its first version made none: a pad-size test compared nanometres with millimetres.
+- **The small decoupling capacitors moved to the back face**, under the pins they serve (152 parts): the board is
+  assembled on both faces anyway (the FMC connector is on the back), and on the top they had walled in the
+  modulator's baseband pins.
+- Routing the signals before the rails did better than the other way round (84 nets in pieces against 102). The
+  grid router is at its limit on this board, so the next trial lays only the planned copper (the 50 ohm lines, every
+  pad's via, the fan-out, the short hops), locks it, and lets Freerouting finish (`tools/freeroute.py`): CLAUDE_PCB.md
+  section 5 records that Freerouting did worse when it routed whole boards, which is why it only finishes here.
+
+## Prompt 13 (2026-11-25, night)
+
+> Keep going all night if you need to. Use both sides of the board to the extent that it  helps. Grow the board if you need to. Rethink the placement and routing from first principles if you need to get out of a rut.
+
+### Response 13 (in progress; written as the work goes)
+
+Where the routing stood when Prompt 13 came, and what has changed since, each change measured on a full run:
+
+- **Point-of-load regulators.** The map of unrouted connections (`tools/unrouted_map.py`, from KiCad's own DRC)
+  showed the long failures to be rails: 5V0_A's and 2V5's regulators were at the far end and their loads beside
+  the connector. Every low-noise LDO now stands beside its loads, so only the switchers' three buses cross the
+  board, and they are routed first, 0.6 mm wide, on In3.
+- **The rest of the failures were pins walled in within a few hundred steps** (67 of the first 80), nearly all on
+  QFNs. Three causes, each fixed:
+  - passives standing at the pins' tips, where the vias must go: every fine-pitch chip now owns a 1.6 mm band
+    beyond its courtyard on both faces (CLAUDE_PCB.md section 5's rule), its own passives outside it;
+  - the generic fan-out put each via at the nearest free spot, which was in front of the next pin: the fan-out is
+    now a pattern, a straight stub out of each pin to a via in one of two staggered rows;
+  - the router's grid rounds a clearance up by a cell, so a stub passing a neighbour's via with 0.2 mm to spare
+    (the rule is 0.15) was called blocked: the pattern is now checked by exact geometry (section 5 says so too).
+  Pins given a via: 384, then 432, then 464 of the 575 that want one; the ADC's 64 all have one.
+
+## Prompt 14 (2026-11-25, night)
+
+> Is Freerouting that Java program that you've tried to use on other boards, which is never as good as you carefully placing and routing things yourself with your own python?
+
+### Response 14
+
+Yes: the same Java autorouter (the jar came from the IcepiZero board), and CLAUDE_PCB.md section 5 says it made
+things worse there. This session had not run it before tonight. It was tried only as a finisher after the planned
+copper, because the grid router stalled at 84 to 100 nets in pieces; an hour in, it had produced nothing. The stall's
+causes have turned out to be placement and escape faults (passives in the fan-out's spots, regulators far from their
+loads), which careful placement fixes and an autorouter would only route round. Freerouting is stopped and kept out
+of what ships; the routing stays with gen/copper.py.
+
+## Prompt 15 (2026-11-25, night)
+
+> If there are more simulations to run that involve extracting the layout to an RLC network for each signal and possibly power path, do those. If there are 3D or 2D electromagnetic simulations that should be run to confirm copper snd dielectric patterns around SMAs, passive, and other co.ponents, run those. I don't want any annoying "does not meet specs at 5 GHz or 5.5 GHz or 6 GHz" types of surprises when the boards come back. You've got the long weekend to really get all of this right, so do everything within reason to simulate and check these things.
+
+### Response 15 (in progress; written as the work goes)
+
+The plan is `docs/SIMULATION_PLAN.md`: ten checks, from the stack (the line's width, the SMA launches, an 0402 on the
+line) to the routed board (each RF path as laid against its vendor's circuit, the supply pins and chokes, the leak
+from transmitter to receiver, DC drop on every rail, the LVDS pairs, section 14's layout gates). The tools are rev
+A's, which found its 30 dB loss after the fact; here they run before the order. First results:
+
+- **The 50 ohm line is 0.30 mm, not 0.29** (`sim/xsec.py`, rev A's 2D finite-difference solver with the solder mask
+  added): 0.30 mm with a 0.25 mm gap is 49.8 ohm on this stack; 0.29 is 51.3. The RF class is changed.
+- **The SMA launch on six layers** (`sim/launch/launch_fmc.py`, rev A's openEMS model re-stacked): four antipads
+  solving. Until it reports, every SMA's centre pin gets a 4.0 mm antipad on In1 to In4 and B.Cu, and no other net
+  within 2 mm on the inner and back layers.
+- **Section 14's layout rules are now in the generator**, so they are not findings after the fact: a ground via
+  beside every RF shunt's ground pad, each choke's first bypass capacitor on its cold pad, a via fence along every
+  50 ohm line (502 vias), the antipads.
+- **The router**: crowded passive pads (rows of dividers) now get a via each before routing (226), and the vendored
+  router has a negotiated-congestion mode (PathFinder: the router's own copper is soft and priced, rounds of rip-up
+  raise the price until no two nets share a cell), running now.
+
+Night of 2026-11-26, continued:
+
+- **The SMA launch as drawn fails at 5.8 GHz.** openEMS on this stack, antipads 2.6, 3.4 and 4.0 mm: S11 -3.1, -4.0,
+  -4.2 dB, a 0.8-1.0 pF shunt. The cause by arithmetic is the centre pin's stub: the trace leaves the pad on the top,
+  so the barrel through 1.6 mm and the pin's 1.9 mm below the board hang off it as an open line of about 37 degrees.
+  Two more solves, with and without the stub (`sim/launch/launch_ab.py`), are to confirm it; an agent is listing
+  end-launch SMAs JLCPCB stocks. The fix for the two antenna jacks is an end-launch jack (the pin flat on the top
+  line, no hole), or a launch from the bottom layer.
+- **The as-laid check of every RF section** (`sim/aslaid/chains.py`, against the makers' circuits, each passive
+  from Murata's measured file) found three faults in the copper and they are fixed: the demodulator 25 mm from the
+  chain's end (5.4 dB; it now stands at the end, its synthesizer above it, and the LO pairs are swapped in the circuit
+  so they do not cross), every 50 ohm line into a 0.5 mm pitch pin (a 0.2 mm neck now; all 50 nets lie on the top),
+  and a value parser that read 1p5 as 1e-125. Still open: the transmit driver 45 mm from the power amplifier (2.3 dB),
+  to be fixed with the jack.
+- **Placement, from first principles where the hand anchors had gone stale**: chips placed by annealing from the
+  anchors, passives following their chips, small passives free to take the back. Overlap at the anchors was 1435 mm^2;
+  parts more than 10 mm from their own nets fell from 78 to 16. A full routing on it is running.
+
+## Prompt 16 (2026-11-26, morning)
+
+> What are the remaining outstanding issues? What is still being worked on?
+
+### Response 16
+
+Not ready to order. The best full routing (build/trialE7, the current design) leaves 40 nets in pieces: 18 rails and
+22 signals. No complete board has been through DRC yet. The end-launch with all four inner planes voided under its pad
+just passes (worst S11 -15.1 dB at 4.9-6.0 GHz); the stub A/B confirms the cause of the old launch's failure (no stub:
+-11.2 dB at 5.8 GHz against -4.2 as drawn). Still to do on a routed board: DRC, the as-laid chains again, simulation
+plan rows 6-10, the release; and the questions for Jason in docs/TO_FETCH.md.
+
+## Prompt 17 (2026-11-26, morning)
+
+> Write up what you've learned, including about connectors and 3D simulation, in appropriate sections of $HOME/OpticsPCBs/CLAUDE_PCB.md for all future similar PCB work.
+
+### Response 17
+
+Written into `~/OpticsPCBs/CLAUDE_PCB.md` where a later board will look (not committed; the file is shared):
+- §3: an LCSC listing is not a drawing (the "board edge" SMAs that are vertical, the ones rated to 3-6 GHz), and the
+  two end-launch jacks stocked for 5-6 GHz.
+- §5: "A generated board that will not route: placement first": measuring the spread, stale anchors, annealing from
+  them, the back face, corridors for the 50 ohm runs, straight runs, escape lanes, the route-alone diagnostic.
+- §7: an end-launch connector's slot is a board-thickness requirement.
+- §8: a pad that meets the routed edge.
+- §14: above about 3 GHz an end launch, not a through-hole SMA (the stub, the solves, and the earlier studies' -7 dB
+  read the same way); how the end launch's voids and taper were solved; the long run on the baseband side; necks;
+  pair chirality; the mixers' pin sides. A new subsection, "3D field solves and the whole-chain cascade".
+- §45's subsection of the same day became pointers to those.
+And the launch's void is now all four inner planes (gen/launch_geom.py), the one solve through 15 dB.
+
+## Prompt 18 (2026-11-26)
+
+> I downloaded the Coilcraft S-parameters and Spice PDFs in the datasheets directory. You can move them where you need them and, if they are what you need, remove them from the TO_FETCH.md list.
+
+### Response 18
+
+The files are what was needed, and TO_FETCH item 15 is gone. Moved to `datasheets/rf/sparams/passives/coilcraft/`
+(the two zips unpacked beside themselves, the SPICE notes in `spice/`). Coilcraft's S-parameters end just above each
+part's self-resonance (0402CS-39N 5.2 GHz, 0603CS-33N 3.7 GHz), below the band; its lumped SPICE model reproduces the
+files exactly, so `sim/aslaid/devices.py` uses the model (extrapolated above the limit, and says so). My earlier
+stand-in self-resonances were wrong (2.4 and 2.35 GHz against Coilcraft's 4.58 and 3.08) and are deleted. The makers'
+chokes and this board's Murata ones are within a few percent of each other at 5.8 GHz where it matters; the cascade
+barely moved (receive 35.2 dB, transmit 33.2 dB at 5.8 GHz). Lesson added to CLAUDE_PCB.md section 14.
+
+## Prompt 19 (2026-11-26)
+
+> Keep pushing both of these boards all the way to JLCPCB submission. When you're done, write a prompt for a series of other LLM agents to do a top-to-bottom design review of the entire concept down to the 3D EM simulations.
+
+> (mid-turn) I meant just the CostasLink-FMC board.
+
+### Response 19 (in progress)
+
+Just CostasLink-FMC (Jason, mid-turn). So far:
+- **DRC classes fixed in the generator** (from the first complete board's DRC): exact-geometry via placement uses each
+  neighbour's class clearance; the hole check sees pads' drills; the fiducials have a clear ring the router knows;
+  vias tented; the end-launch pad's edge, pad-to-pad inside fine-pitch parts and the RF class's vias have their own
+  rules; the necks under straight runs are removed; the through-hole SMAs' centre pins lose their inner rings
+  (found by the gerber check, `tools/launch_check.py`, rewritten for this board).
+- **Walled-in nets 8 → 1 → 0** (the route-alone diagnostic): escape lanes reserved before the searched RF lines and
+  1.9 mm long on fine-pitch chips; chips' ground pins tied in to their exposed pads (133); small chips' same-net pins
+  tied before any via (15). The one left reported is a long route over the search budget, not a wall.
+- **The 80 MHz oscillator's data sheet** (TXC 7X series, the file LCSC and JLCPCB serve): pads as assumed (1 enable,
+  2 GND, 3 OUT, 4 VDD), the footprint fits; its levels and current corrected in the model; no provisional part left.
+  TO_FETCH item 12 closed.
+- **The release pipeline as one run** (`tools/final_checks.py`): post-route fix-ups, DRC, release, gerber launch check,
+  rail drop, the chains whole on the routed copper. Dry run on the last complete board: the routing does not touch the
+  RF lines (the cascade is the same as on the planned copper).
+- Routing: four full runs on the current code (negotiated with and without In3 as the rails' layer, signals first).
+- The review prompt is drafted: `docs/DESIGN_REVIEW_PROMPT.md`.
+
+> (mid-turn) The processor load on bell is 100%. I have two Claude sessions going that might be using the processors, DroneChirp and Costas. Are there any rogue processes that you started that you cannot safely kill that should be stopped, or is all of the processor use for legitimate purposes?
+
+## Prompt 20 (2026-11-26)
+
+> Keep going as you are until we have a board to submit to JLCPCB that it likely to boot up, impress me with 10 nanosecond or faster latency, and provide us with lessons on how to set up the actual quantum experiments.
+
+### Response 20 (in progress)
+
+- **Latency, measured on the copper** (`tools/fastpath_lengths.py`, the longest pin-to-pin path of each leg): on the
+  last complete board the baseband amplifier's output reached its farthest comparator over 97 mm and 13 vias (0.78 ns)
+  and the drive network the modulator over 102 mm (0.79 ns), where the budget had about 0.3 ns. The window comparators
+  had scattered (one 35 mm from the rest). Now the latency legs' nets weigh like the 50 ohm nets in placement and are
+  routed first (`netclass.FAST_PATTERNS`); the comparators sit together at x 15-25.
+- **Stock at JLCPCB for every IC and connector**: enough for three boards. Tight: ADL5380 (10 left), PMA3-83MP+ (54),
+  the VCXO (90), THS4541 (111), the FMC connector (129). Ten demodulators is this order, not the ten-module plan.
+- **The FMC connector's check** (pads where the standard puts them, on the back face) passes in every build.
+- **Lessons for the experiments**: `docs/EXPERIMENT_SETUP.md` (where the time goes, the bring-up order, the stations,
+  synchronization without the prover, calibration, how to measure latency without fooling oneself, interference, the
+  detectors and Pockels cells, what to settle first).
+- Routing: negotiated runs with a time budget (a run its timeout kills saves nothing); the latency-ordered ones are
+  trials L3 and L4.
+
+## Prompt 21 (2026-11-26)
+
+> Make sure that there is a README.md with 3D renderings of the board and renderings of the enclosure (where applicable). It should briefly describe the motivation and the technical specs achieved (at least in simulation, with placeholders for measurements). Any interesting bits of schematic, PCB, simulated spectra, or simulated 3D electromagnetics  should become images in the README with brief descriptions to motivate anyone working in this field to dig more deeply or to contact me at jason@hmc.edu, which should be at the bottom. Say that it was designed by me and Claude, with a link to CLAUDE_CODE_CHAT.md or wherever you're keeping these prompts and responses.
+
+### Response 21 (in progress)
+
+- **README.md rewritten** for people in the field: what the module is for, rev A against this board, the specs with a
+  column for measurements, and images with a line or two each: a block diagram of the latency path, the latency leg by
+  leg, the RF chains as laid, the end launch's S11 and its field by 3D solve, the latency path in the routed copper,
+  two window comparators from the schematic, KiCad's renders (top at an angle, top, bottom). Credit to Jason and
+  Claude, the chat log linked, jason@hmc.edu at the bottom. No enclosure of its own: it rides on its carrier.
+- **The figures are generated** by `docs/readme_figures.py` (`renders`, `charts`), the same bytes on every run, from
+  the board and the simulations' own files; they are rerun on the released board. Parts with no maker's 3D model are
+  drawn as plain bodies of their pads' size for the renders only (KiCad's VRML reader draws boxes but no cylinders:
+  barrels are 20-sided prisms).
+- **The schematic's drawing, fixed** (`gen/draw.py`, `tools/kisch.py`): the root sheet's 14 sheets ran off the page
+  in one row and its title still said "the sheets drawn so far" (now a grid, a current title); a top and a bottom
+  pin's names met inside short boxes (the TLV3801 read "GNDVCC": the box is now tall enough); a supply on a side pin
+  had its glyph on the neighbouring pin's label (the THS4541's PD; now beyond the labels). Read back: the same netlist
+  as the model, the same 4 ERC warnings. `tools/render_sch.py` named two settings this project lacks; fixed.
+- **The end launch's result was in no document**: `docs/SIMULATION_PLAN.md` row 2b now has it (-15.1 dB worst in
+  4.9-6.0 GHz with all four inner planes voided; -14.8 with three, -12.3 with two). The solve's one "unused
+  primitive" warning was bisected box by box to the top pour and one pad via together; openEMS's PEC dump shows that
+  via's metal whole, like its five fellows: harmless.
+- `docs/DESIGN_NOTES.md` 10.2 brought to the generated power tree (852 mA, 10.2 W, where it said 0.9 A, 10.8 W).
+- The routing runs H1 and H2 (the older ordering) were stopped by PID to give the machine back two cores (load 62 on
+  32); the latency-ordered L3 and L4 go on.
+- **The end launch's field picture**: the solve was rerun with 5.8 GHz field dumps (`endlaunch.py --dump`; the same
+  -15.05 dB worst in band as before). The side cut shows the field under the 1.5 mm pad filling the board to the bottom
+  pour where the inner planes are cut away; seen from above, it leaves the pad's wide gaps and narrows into the
+  line's. Metal is drawn grey over the field.
+- **Still to do on the released board**: `python3 docs/readme_figures.py` again (renders, the copper map, the chains),
+  and the README's gain and fast-path numbers from its checks. The README's copper map and renders are of the last
+  complete board until then.
+- For Jason: the top silkscreen's reference designators overlap in many places (cosmetic; JLCPCB prints them as
+  drawn). The project has no LICENSE files yet; the README states the licences (CERN-OHL-P-2.0, MIT) as rev A's.
+
+## Prompt 22 (2026-11-26)
+
+> Cosmetic silk screen issues are fine on this tight board. Most important for the silk screen is labels on the SMAs: what they are, whether they are inputs or outputs, and what voltage or power limits they need to respect.
+>
+> The license can be the same as before: CERN-OHL-P-2.0 for hardware, MIT for software
+
+### Response 22
+
+- **Every SMA's label now says what it is, which way, and its limit** (`gen/jack_labels.py`; the generator writes
+  them, and `tools/post_fixups.py` puts them on the routed board without rerouting):
+  TX OUT +20dBm / DC FEED 15V; RX IN +16dBm MAX / DC FEED 15V; DET A IN, DET B IN / -2..+5V; TRIG0-3 / OUT 5V;
+  REF IN / +7..+13dBm; REF OUT / 3.3V; 1PPS IN / 2.5-5V. Each limit is derived from the parts behind the jack:
+  the LNA's +16 dBm absolute maximum, the mast feed's 10-15 V and 0.5 A, the detector divider's range and its 0402
+  terminations, the trigger driver into 50 ohm, the squarers' thresholds. The full table with sources is
+  `docs/DESIGN_NOTES.md` section 14; the README has a short one.
+- **Placement**: beside its own jack and at least 2.5 mm nearer it than any other jack; over no pad and as little
+  as possible of any body; a silk arrow where the parts round a jack leave no room (DET A, TRIG0, TRIG1, REF OUT,
+  REF IN). Reference designators under a label are hidden (28), the jacks' own too; the board's name and revision
+  moved to the back.
+- **A design fix the labels found**: REF IN's squarer was biased at half its rail, where its worst-case Schmitt
+  window (VT+ to 2.24 V, VT- from 0.84 V at 3.3 V) needs +8.1 dBm, not the +7 the notes promised. R651 is now 12k
+  over R652's 10k (1.47-1.53 V): +7.0 dBm guaranteed, +13 dBm still inside the rails. A value change only
+  (JLCPCB C25752, Basic, 629,537 in stock); the schematic, the model's board input and the release BOM carry it;
+  the routed board gets it from `post_fixups.py`.
+- **A KiCad crash found on the way**: `board.Remove()` followed by Python's garbage collection corrupts the board in
+  KiCad 10 (a segfault at the next `GetFootprints()`); both scripts now use `board.Delete()`. Lessons in
+  `~/OpticsPCBs/CLAUDE_PCB.md` sections 6 and 11.
+- **Licence files**: `LICENSE` (the summary, third-party notes and MIT text) and `LICENSE-HARDWARE.txt` (CERN-OHL-P-2.0,
+  unmodified), as rev A's; the README links them.
+
+## Prompt 23 (2026-11-26)
+
+> Set the git remote to `git@github.com:gallicchio/CostasLink-FMC.git`, commit, and I'll push.
+
+> (mid-turn) Keep going. Then pull, resolve any possible merge with the default README.md, and then I'll push. DroneChirp name can go in public repos.
+
+> (mid-turn) Where did the "earlier rule keeps DroneChirp's name out of public repos" come from?
+
+### Response 23
+
+- **Where the DroneChirp "rule" came from: from me, not from Jason.** On 2026-11-25, writing PLAN.md, I cited a parts
+  survey in `../DroneChirp-TXR/docs/research/` without naming the project, "since that project has no public remote"
+  (its folder had no git remote). Each summary of this long session restated that guess more firmly, until it was
+  listed among Jason's release rules. Both DroneChirp repositories are public on his GitHub; the notes are corrected,
+  with the lesson: check a repository's visibility (`gh repo view`), and never record a guess as his instruction.
+- **The repository**: `git init` on `main`, origin `git@github.com:gallicchio/CostasLink-FMC.git` (public, already
+  created with a README). Audited before the first commit:
+  - kept out: `datasheets/` (vendor PDFs, their text, the makers' S-parameter and SPICE files), `build/`,
+    `tools/freerouting.jar` (64 MB, GPL, someone else's), `tools/jlc_cache.json` (46 MB of JLCPCB's catalogue),
+    `mfg/release/` (the files of an unfinished board: committed with the release), KiCad's per-user `.kicad_prl`,
+    PID files;
+  - four absolute paths made relative at their source (`gen/draw.py` rewrites the netlist's `(source ...)`,
+    `sim/aslaid/cascade.py` writes the board's path relative, two part files' "copied from" notes);
+  - left as they are: DroneChirp's name (Jason: it can be public), the build machine's name in Prompt 20 (as in rev A's
+    public history), Jason's address in the README and in Prompt 21 (he asked for it there), `~/pcbs/<sibling>`
+    references to his other boards;
+  - the README's status line no longer says the board is routed and checked: it is in its last routing passes.
+- Then the remote's default README is pulled and merged into this one; Jason pushes.

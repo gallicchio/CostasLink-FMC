@@ -1,0 +1,221 @@
+{
+ "key": "sn74lvc138a",
+ "mpn": "SN74LVC138APWR",
+ "package": {
+  "name": "PW package, TSSOP (16), 5.00 mm × 4.40 mm",
+  "pins": 16,
+  "exposed_pad": null,
+  "cite": "L939: SN74LVC138APWR Active Production TSSOP (PW) | 16 2000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A",
+   "kind": "in",
+   "cite": "L243: A 1 2 A2 I Select input A (least significant bit)"
+  },
+  {
+   "num": "2",
+   "name": "B",
+   "kind": "in",
+   "cite": "L244: B 2 3 A1 I Select input B"
+  },
+  {
+   "num": "3",
+   "name": "C",
+   "kind": "in",
+   "cite": "L245: C 3 4 B1 I Select input C (most significant bit)"
+  },
+  {
+   "num": "4",
+   "name": "G2A",
+   "kind": "in",
+   "cite": "L246: G2A 4 5 C2 I Active low enable A"
+  },
+  {
+   "num": "5",
+   "name": "G2B",
+   "kind": "in",
+   "cite": "L247: G2B 5 7 C1 I Active low enable B"
+  },
+  {
+   "num": "6",
+   "name": "G1",
+   "kind": "in",
+   "cite": "L248: G1 6 8 D1 I Active high enable"
+  },
+  {
+   "num": "7",
+   "name": "Y7",
+   "kind": "out",
+   "cite": "L259: Y7 7 9 E2 O Output 7 (most significant bit)"
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L249: GND 8 10 E1 — Ground"
+  },
+  {
+   "num": "9",
+   "name": "Y6",
+   "kind": "out",
+   "cite": "L258: Y6 9 12 E3 O Output 6"
+  },
+  {
+   "num": "10",
+   "name": "Y5",
+   "kind": "out",
+   "cite": "L257: Y5 10 13 E4 O Output 5"
+  },
+  {
+   "num": "11",
+   "name": "Y4",
+   "kind": "out",
+   "cite": "L256: Y4 11 14 D4 O Output 4"
+  },
+  {
+   "num": "12",
+   "name": "Y3",
+   "kind": "out",
+   "cite": "L255: Y3 12 15 C3 O Output 3"
+  },
+  {
+   "num": "13",
+   "name": "Y2",
+   "kind": "out",
+   "cite": "L254: Y2 13 17 C4 O Output 2"
+  },
+  {
+   "num": "14",
+   "name": "Y1",
+   "kind": "out",
+   "cite": "L253: Y1 14 18 B4 O Output 1"
+  },
+  {
+   "num": "15",
+   "name": "Y0",
+   "kind": "out",
+   "cite": "L252: Y0 15 19 A4 O Output 0 (least significant bit)"
+  },
+  {
+   "num": "16",
+   "name": "VCC",
+   "kind": "pwr",
+   "cite": "L251: VCC 16 20 A3 — Supply voltage"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 3.6,
+   "absmax": 6.5,
+   "cite": [
+    "L316: VCC Supply voltage SN74LVC138A (1) 1.65 3.6 V",
+    "L275: VCC Supply voltage –0.5 6.5 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "A",
+    "B",
+    "C",
+    "G2A",
+    "G2B",
+    "G1"
+   ],
+   "what": "absolute maximum input voltage VI",
+   "value": "–0.5 to 6.5 V",
+   "cite": "L277: VI Input voltage –0.5 6.5 V"
+  },
+  {
+   "pins": [
+    "Y0",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Y6",
+    "Y7"
+   ],
+   "what": "absolute maximum output voltage VO",
+   "value": "–0.5 to VCC + 0.5 V",
+   "cite": "L278: VO Output voltage (2) (3) –0.5 VCC + 0.5 V"
+  },
+  {
+   "pins": [
+    "A",
+    "B",
+    "C",
+    "G2A",
+    "G2B",
+    "G1"
+   ],
+   "what": "absolute maximum input clamp current IIK, VI < 0",
+   "value": "–50 mA",
+   "cite": "L279: IIK Input clamp current VI < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "Y0",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Y6",
+    "Y7"
+   ],
+   "what": "absolute maximum output clamp current IOK, VO < 0",
+   "value": "–50 mA",
+   "cite": "L280: IOK Output clamp current VO < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "Y0",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Y6",
+    "Y7"
+   ],
+   "what": "absolute maximum continuous output current IO",
+   "value": "±50 mA",
+   "cite": "L281: IO Continuous output current ±50 mA"
+  },
+  {
+   "pins": [
+    "A",
+    "B",
+    "C",
+    "G2A",
+    "G2B",
+    "G1"
+   ],
+   "what": "recommended input voltage VI",
+   "value": "0 to 5.5 V",
+   "cite": "L330: VI Input voltage 0 5.5 V"
+  },
+  {
+   "pins": [
+    "Y0",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y5",
+    "Y6",
+    "Y7"
+   ],
+   "what": "recommended output voltage VO",
+   "value": "0 to VCC",
+   "cite": "L331: VO Output voltage 0 VCC V"
+  }
+ ],
+ "notes": "The sheet covers many packages. Used the first number column of Pin Functions (L234-L259), headed 'SOIC, SSOP, TVSOP, SO, TSSOP, VQFN, UQFN', checked against the 'D, DB, DGV, NS, OR PW PACKAGE' drawing (L167-L177). The LCCC and BGA columns number differently and were not used. G2A and G2B are active-low enables and the Y outputs are active low (overbars in the PDF drawing are lost in the text). VCC range is the SN74LVC138A operating row (1.65 to 3.6 V); data retention only is 1.5 V (L317). No exposed pad on the PW. Footnote L289: input and output negative-voltage ratings may be exceeded if the current ratings are observed."
+}

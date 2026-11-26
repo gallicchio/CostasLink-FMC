@@ -1,0 +1,104 @@
+{
+ "key": "lmg1025",
+ "mpn": "LMG1025QDEERQ1",
+ "package": {
+  "name": "DEE (WSON 6), 2mm x 2mm; DEE 6-Pin WSON",
+  "pins": 6,
+  "exposed_pad": "Thermal Pad: internally connected to GND through substrate. Connect this pad to large copper area, generally a ground plane.",
+  "cite": "L33: LMG1025QDEERQ1 DEE (WSON 6) 2mm x 2mm"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "IN+",
+   "kind": "in",
+   "cite": "L117: IN+ 1 I Positive logic-level input."
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L116: GND 2 G Power supply and source return."
+  },
+  {
+   "num": "3",
+   "name": "VDD",
+   "kind": "pwr",
+   "cite": "L123: VDD 3 P Input voltage supply. Decouple through a compact capacitor to GND."
+  },
+  {
+   "num": "4",
+   "name": "OUTH",
+   "kind": "out",
+   "cite": "L122: OUTH 4 O Pull-up gate drive output."
+  },
+  {
+   "num": "5",
+   "name": "OUTL",
+   "kind": "out",
+   "cite": "L120: OUTL 5 O"
+  },
+  {
+   "num": "6",
+   "name": "IN–",
+   "kind": "in",
+   "cite": "L118: IN– 6 I Negative logic-level input."
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "gnd",
+   "cite": "L125: Thermal Pad - -"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "absmax": 5.75,
+   "cite": [
+    "L162: VDD Supply voltage 4.75 5 5.25 V",
+    "L142: VDD Supply voltage 0 5.75 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "absolute maximum IN+, IN- pin voltage (with respect to GND)",
+   "value": "-0.3 to VDD + 0.3 V",
+   "cite": "L143: VIN IN+, IN- pin voltage -0.3 VDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "OUTH",
+    "OUTL"
+   ],
+   "what": "absolute maximum OUTH, OUTL pin voltage (with respect to GND)",
+   "value": "-0.3 to 5.75 V",
+   "cite": "L144: VOUT OUTH, OUTL pin voltage -0.3 5.75 V"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "recommended IN+ or IN- input voltage",
+   "value": "0 to VDD V",
+   "cite": "L163: VINx IN+ or IN- input voltage 0 VDD V"
+  },
+  {
+   "pins": [
+    "OUTH",
+    "OUTL"
+   ],
+   "what": "recommended OUTH, OUTL pin voltage",
+   "value": "0 to 5.25 V",
+   "cite": "L164: VOUTx OUTH, OUTL pin voltage 0 5.25 V"
+  }
+ ],
+ "notes": "The sheet covers DEE and DRV 6-pin WSON. Table 4-1 has a single NO. column for both. The DEE drawing (Figure 4-1) is an image the text does not carry (the drawing at L103-L108 of the text is Figure 4-2, DRV); read PDF page 3: the DEE drawing has the same numbering, 1 IN+, 2 GND, 3 VDD, 4 OUTH, 5 OUTL, 6 IN-. The table writes IN– with an en dash; the ratings tables write IN-. OUTH is the pull-up and OUTL the pull-down gate drive output (split outputs, both type O; kind out)."
+}

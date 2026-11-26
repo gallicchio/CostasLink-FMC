@@ -1,0 +1,290 @@
+{
+ "key": "vcxo25",
+ "value": "25 MHz VCXO, SX3V",
+ "mpn": "SX3V25.000B20100F30TNN",
+ "maker": "Shenzhen SCTF Electronics Co., Ltd.",
+ "lcsc": "C5179998",
+ "found_by": "tools/jlc_api.py by_code('C5179998') on 2026-11-25: model SX3V25.000B20100F30TNN, brand Shenzhen SCTF Elec, 'SMD3225-4P', listed as -40 to +85 C, 10 mA, 25 MHz, 3.3 V, CMOS, +/-30 ppm stability, +/-50 ppm APR; 90 in stock",
+ "datasheet": {
+  "file": "datasheets/rf/vcxo25.pdf",
+  "text": "datasheets/txt/vcxo25.txt",
+  "doc": "SCTF specification for approval SCTF2022LC926, version B01, for SX3V25.000B20100F30TNN",
+  "date": "2022-09",
+  "url": "copied from CostasLink-PYNQ-Z2's datasheets/SX3V25.000B20100F30TNN_C5179998.pdf (JLCPCB's copy of 2026-10). LCSC now serves a different document for this code, saved as datasheets/rf/vcxo25_series_2024.pdf: https://datasheet.lcsc.com/datasheet/pdf/497e31a19dd3bc27f2fded56dbc223ce.pdf?productCode=C5179998",
+  "cite": [
+   "L1: SCTF2022LC926",
+   "L2: 2022/9/24",
+   "L19: Part NO.： SX3V25.000B20100F30TNN"
+  ]
+ },
+ "package": {
+  "name": "SMD3225, 4 pads (body 3.2 +/-0.1 by 2.5 +/-0.1 by 1.0 +/-0.1 mm; pads 0.9 x 0.65 mm, read from the drawing)",
+  "pins": 4,
+  "exposed_pad": null,
+  "kicad_footprint": "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
+  "kicad_note": "The sheet's land pattern (image, page 4): pads 1.20 x 0.95 mm on 2.20 x 1.75 mm centres. Nearest in the installed KiCad 10 library: Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm (pads 1.3 x 1.1 mm on 2.1 x 1.65 mm centres), same pad numbering. Not identical, so not entered. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L74: SMD3225",
+   "L17: SMD3225 25.000MHz/3.3V",
+   "L155: DIMENSIONS"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VC",
+   "kind": "ana",
+   "domain": null,
+   "note": "control voltage, 0.3 to 3 V, 5 Mohm minimum input",
+   "cite": "L160: 1. Voltage control"
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L161: 2. GND"
+  },
+  {
+   "num": "3",
+   "name": "OUT",
+   "kind": "out",
+   "domain": "VDD",
+   "cite": "L162: 3. Output"
+  },
+  {
+   "num": "4",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L163: 4. VDD"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.97,
+   "vmax": 3.63,
+   "nom": 3.3,
+   "absmax": null,
+   "cite": [
+    "L80: 3 3.3V ±10% max.",
+    "L79: Operating voltage",
+    "not stated: no absolute maximum ratings in the sheet; vmin and vmax are 3.3 V -10 % and +10 % computed (the 2024 series sheet prints 2.97 and 3.63 V)"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "OUT"
+   ],
+   "domain": "VDD",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "frac": 0.9
+   },
+   "vol": {
+    "frac": 0.1
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "CMOS into 15 pF; no load current given",
+   "cite": [
+    "L124: 17 0.9Vdd min.",
+    "L123: High output voltage",
+    "L127: 18 0.1Vdd max.",
+    "L126: Low output voltage",
+    "L83: 4 CMOS",
+    "L86: 5 15pF"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": null,
+   "max_ma": 10,
+   "cond": "15 pF load; no typical",
+   "cite": [
+    "L94: 7 10 mA max.",
+    "L93: Current consumption"
+   ]
+  }
+ },
+ "defaults": "not stated beyond the start-up time: 2 ms max to 90 % of final amplitude; L130: 19 2mS max. To 90% of Final Amplitude; L129: Start-up Time",
+ "sequencing": "not stated in the data sheet",
+ "traps": [
+  "The direction of pull (whether frequency rises with control voltage) and the slope in ppm per volt are not stated; only the range is. L97: 8 ±100ppm min.; L106: 11 0.3V~3V",
+  "The control voltage is specified from 0.3 to 3 V only, centre 1.65 V: a DAC that reaches the rails goes outside it at both ends. L106: 11 0.3V~3V; L103: 10 1.65V",
+  "Overall stability +/-50 ppm against an absolute pull range of +/-50 ppm minimum: what is guaranteed to be reachable is +/-50 ppm about nominal, not +/-100. L90: 6 ±50ppm ℃; L100: 9 ±50ppm min.",
+  "Modulation bandwidth is given only as a minimum of 15 kHz: the control pin passes noise at least that fast. L112: 13 15KHz min.",
+  "'Enable Delay Time' is listed though no pad is an enable. L132: Enable Delay Time; L133: 20 2 mS max.",
+  "No absolute maximum ratings and no phase noise or jitter are given. L71: ■ Electrical Specification 电气参数",
+  "LCSC's current data sheet for this code is a different, image-only document (the 3V series sheet, dated 2024-11-28); it agrees with this one on every figure both give (checked by eye). L19: Part NO.： SX3V25.000B20100F30TNN"
+ ],
+ "figures": {
+  "output type": {
+   "value": "CMOS, 15 pF load",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L83: 4 CMOS",
+    "L82: Output",
+    "L86: 5 15pF",
+    "L85: Output load condition"
+   ]
+  },
+  "output levels": {
+   "value": "high 0.9 Vdd minimum, low 0.1 Vdd maximum",
+   "unit": "",
+   "cond": "2.97 V and 0.33 V at 3.3 V (computed)",
+   "cite": [
+    "L124: 17 0.9Vdd min.",
+    "L127: 18 0.1Vdd max."
+   ]
+  },
+  "supply": {
+   "value": 3.3,
+   "min": 2.97,
+   "max": 3.63,
+   "unit": "V",
+   "cond": "'3.3V +/-10% max.'; limits computed",
+   "cite": [
+    "L80: 3 3.3V ±10% max.",
+    "L79: Operating voltage"
+   ]
+  },
+  "supply current": {
+   "value": null,
+   "max": 10,
+   "unit": "mA",
+   "cond": "maximum; no typical",
+   "cite": [
+    "L94: 7 10 mA max.",
+    "L93: Current consumption"
+   ]
+  },
+  "stability, overall": {
+   "value": 50,
+   "unit": "+/- ppm",
+   "cond": "includes tolerance at 25 C, temperature (-40 to 85 C), supply variation and first-year aging; control voltage at centre",
+   "cite": [
+    "L90: 6 ±50ppm ℃ and frequency stability vs. operating temperature",
+    "L89: Frequency stability（Overall）",
+    "L88: Frequency stability includes frequency tolerance@25",
+    "L92: range and voltage variance and first year aging.",
+    "L136: 21 -40～85℃"
+   ]
+  },
+  "aging": {
+   "value": 3,
+   "unit": "+/- ppm",
+   "cond": "first year at 25 C",
+   "cite": [
+    "L142: 23 ±3ppm 1st. Year at 25℃",
+    "L141: Aging"
+   ]
+  },
+  "pull range": {
+   "value": 100,
+   "min": 100,
+   "unit": "+/- ppm",
+   "cond": "minimum, over the control voltage range; 2.5 kHz at 25 MHz (computed)",
+   "cite": [
+    "L97: 8 ±100ppm min.",
+    "L96: Pulling Range"
+   ]
+  },
+  "absolute pull range (APR)": {
+   "value": 50,
+   "min": 50,
+   "unit": "+/- ppm",
+   "cond": "minimum",
+   "cite": [
+    "L100: 9 ±50ppm min.",
+    "L99: Absolute Pull Range (APR)"
+   ]
+  },
+  "control voltage range": {
+   "value": "0.3 to 3",
+   "min": 0.3,
+   "max": 3.0,
+   "unit": "V",
+   "cond": "centre voltage 1.65 V",
+   "cite": [
+    "L106: 11 0.3V~3V",
+    "L105: Control Voltage Range",
+    "L103: 10 1.65V",
+    "L102: Center Voltage"
+   ]
+  },
+  "control slope": {
+   "value": null,
+   "unit": "ppm/V",
+   "cond": "not printed. Computed from the two rows above: at least +/-100 ppm over +/-1.35 V is an average of at least 74 ppm/V (1.85 kHz/V at 25 MHz); linearity 10 % max. Sign not stated.",
+   "cite": [
+    "not in the data sheet: no slope (Kv) row",
+    "L109: 12 10% max.",
+    "L108: Linearity"
+   ]
+  },
+  "control input impedance": {
+   "value": 5,
+   "min": 5,
+   "unit": "Mohm",
+   "cond": "minimum",
+   "cite": [
+    "L115: 14 5 MΩ min.",
+    "L114: VC Input Impedance"
+   ]
+  },
+  "modulation bandwidth": {
+   "value": 15,
+   "min": 15,
+   "unit": "kHz",
+   "cond": "minimum",
+   "cite": [
+    "L112: 13 15KHz min.",
+    "L111: Modulation Band Width"
+   ]
+  },
+  "phase noise": {
+   "value": null,
+   "unit": "dBc/Hz",
+   "cond": "",
+   "cite": "not in the data sheet: neither the approval sheet nor the 2024 series sheet gives phase noise or jitter (the series sheet's part-number key has only 'N = Standard' for phase noise)"
+  },
+  "start-up time": {
+   "value": 2,
+   "max": 2,
+   "unit": "ms",
+   "cond": "maximum, to 90 % of final amplitude",
+   "cite": [
+    "L130: 19 2mS max. To 90% of Final Amplitude",
+    "L129: Start-up Time"
+   ]
+  },
+  "rise and fall time": {
+   "value": 5,
+   "max": 5,
+   "unit": "ns",
+   "cond": "maximum; levels not stated here (the 2024 series sheet says 10 % to 90 % of Vdd)",
+   "cite": [
+    "L121: 16 5 nS max.",
+    "L120: Rise / Fall Time"
+   ]
+  },
+  "duty cycle": {
+   "value": "45 to 55 %",
+   "unit": "%",
+   "cond": "",
+   "cite": [
+    "L118: 15 45%-55%",
+    "L117: Duty Cycle"
+   ]
+  }
+ },
+ "notes": "Part number and maker found through tools/jlc_api.py (C5179998). Two documents exist for this code. (1) The part-specific approval sheet SCTF2022LC926 of 2022-09-24, eight pages with text, which JLCPCB served in 2026-10 and the earlier board kept: it is the file cited here (datasheets/rf/vcxo25.pdf). (2) What LCSC serves on 2026-11-25: SCTF's '3V Series' sheet, two content pages scanned as images with no text, 'updated 2024-11-28', kept as datasheets/rf/vcxo25_series_2024.pdf. Read by eye, the series sheet gives the same pad functions (1 Vcon, 2 GND, 3 Output, 4 Vdd) and the same figures, prints the supply as 2.97 / 3.3 / 3.63 V, and decodes the part number: B = 3.3 V, 20 = +/-20 ppm tolerance, 100 = +/-100 ppm pullability, F = -40 to +85 C, 30 = +/-30 ppm drift, T = CMOS, N = standard current, N = standard phase noise. The pad functions are text in the approval sheet (L160 to L163); the dimensions are a drawing."
+}

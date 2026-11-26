@@ -1,0 +1,1120 @@
+{
+  "key": "lt3045",
+  "value": "LT3045",
+  "mpn": "LT3045EMSE#TRPBF",
+  "maker": "Analog Devices",
+  "lcsc": "C666577",
+  "datasheet": {
+    "file": "datasheets/adi/lt3045.pdf",
+    "text": "datasheets/txt/lt3045.txt",
+    "doc": "LT3045 Rev. D",
+    "date": "2022-11",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3045.pdf"
+  },
+  "package": {
+    "name": "MSE, MSOP-12 with exposed pad, 3 x 4.039 mm body, 0.65 mm pitch, exposed pad 1.651 x 2.845 mm",
+    "pins": 12,
+    "exposed_pad": "GND (it is pin 13): solder it to the PCB ground and tie it directly to the GND pin | L106: EXPOSED PAD (PIN 13) IS GND, MUST BE SOLDERED TO PCB | L1030: Pin 13): Ground. The exposed backside is an electrical | L1032: connection to GND. To ensure proper electrical and ther- | L1034: mal performance, solder the exposed backside to the PCB | L1036: ground and tie it directly to the GND pin.",
+    "kicad_footprint": "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm",
+    "cite": [
+      "L118: LT3045EMSE#PBF LT3045EMSE#TRPBF 3045 12-Lead Plastic MSOP –40°C to 125°C",
+      "L100: MSE PACKAGE",
+      "L102: 12-LEAD PLASTIC MSOP",
+      "L2152: MSE Package",
+      "L2153: 12-Lead Plastic MSOP, Exposed Die Pad",
+      "L2174: 4.039 ±0.102",
+      "L2182: 3.00 ±0.102",
+      "L2200: 0.650",
+      "L2158: 2.845 ±0.102",
+      "L2166: 1.651 ±0.102",
+      "L2201: MSOP (MSE12) 0213 REV G"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L92: IN 1 12 OUT",
+        "L977: IN (Pins 1, 2/Pins 1, 2, 3): Input.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L93: IN 2 11 OUT",
+        "L977: IN (Pins 1, 2/Pins 1, 2, 3): Input.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L94: IN 3 13 10 OUTS",
+        "L977: IN (Pins 1, 2/Pins 1, 2, 3): Input.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "EN/UV",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L96: EN/UV 4 9 GND",
+        "L999: EN/UV (Pin 3/Pin 4): Enable/UVLO.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "PG",
+      "kind": "od",
+      "domain": "IN",
+      "cite": [
+        "L97: PG 5 8 SET",
+        "L1012: PG (Pin 4/Pin 5): Power Good.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "ILIM",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L98: ILIM 6 7 PGFB",
+        "L1026: ILIM (Pin 5/Pin 6): Current Limit Programming Pin.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "PGFB",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L98: ILIM 6 7 PGFB",
+        "L984: PGFB (Pin 6/Pin 7): Power Good Feedback.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "SET",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L97: PG 5 8 SET",
+        "L1007: SET (Pin 7/Pin 8): SET.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "9",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L96: EN/UV 4 9 GND",
+        "L1028: GND (Pin 8, Exposed Pad Pin 11/Pin 9, Exposed Pad",
+        "L1030: Pin 13): Ground.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "10",
+      "name": "OUTS",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L94: IN 3 13 10 OUTS",
+        "L1048: OUTS (Pin 9/Pin 10): Output Sense.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "11",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L93: IN 2 11 OUT",
+        "L1048: OUT (Pin 10/Pins 11, 12): Output.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "12",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L92: IN 1 12 OUT",
+        "L1048: OUT (Pin 10/Pins 11, 12): Output.",
+        "L100: MSE PACKAGE",
+        "L976: PIN FUNCTIONS (DFN/MSOP)"
+      ]
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L106: EXPOSED PAD (PIN 13) IS GND, MUST BE SOLDERED TO PCB",
+        "L1030: Pin 13): Ground. The exposed backside is an electrical",
+        "L1032: connection to GND. To ensure proper electrical and ther-",
+        "L1034: mal performance, solder the exposed backside to the PCB",
+        "L1036: ground and tie it directly to the GND pin."
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 2,
+      "vmax": 20,
+      "absmax": 22,
+      "cite": [
+        "L141: Input Voltage Range l 2 20 V",
+        "L75: IN Pin Voltage..........................................................±22V"
+      ]
+    },
+    "OUT": {
+      "vmin": 0,
+      "vmax": 15,
+      "absmax": 16,
+      "cite": [
+        "L144: Output Voltage Range VIN > VOUT l 0 15 V",
+        "L85: OUT Pin Voltage (Note 10)..............................–0.3V, 16V"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN/UV"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 1.32
+      },
+      "vil": null,
+      "voh": null,
+      "vol": null,
+      "abs_v": 22,
+      "above_rail": null,
+      "off_state": "EN/UV may be driven with IN at 0 V and above IN: the table gives its current at VEN/UV = 20 V with VIN = 0 V (8 uA typ, 15 uA max), and the pin text says it can be driven above the input voltage and maintain proper functionality | L205: VEN/UV = 20V, VIN = 0V l 8 15 µA | L1008: The EN/UV pin can be driven above the input | L1009: voltage and maintain proper functionality. | L77: IN-to-EN/UV Differential..........................................±22V",
+      "clamp_ma": null,
+      "cite": [
+        "L190: EN/UV Pin Threshold EN/UV Trip Point Rising (Turn-On), VIN = 2V l 1.18 1.24 1.32 V",
+        "L191: EN/UV Pin Hysteresis EN/UV Trip Point Hysteresis, VIN = 2V 130 mV",
+        "L76: EN/UV Pin Voltage...................................................±22V",
+        "L77: IN-to-EN/UV Differential..........................................±22V",
+        "L203: EN/UV Pin Current VEN/UV = 0V, VIN = 20V l ±1 µA",
+        "L205: VEN/UV = 20V, VIN = 0V l 8 15 µA",
+        "L1010: EN/UV to IN. Do not float the EN/UV pin."
+      ]
+    },
+    {
+      "pins": [
+        "PG"
+      ],
+      "domain": "IN",
+      "vih": null,
+      "vil": null,
+      "voh": null,
+      "vol": {
+        "v": 0.1
+      },
+      "abs_v": 22,
+      "above_rail": null,
+      "off_state": "not stated for IN at 0 V. In shutdown the power-good function is disabled; the sheet's remedy (pull PG up to EN/UV or OUT) implies PG is not held low then | L1553: The power good functionality is disabled in shutdown, | L1555: i.e. when EN/UV is set to 0V.",
+      "clamp_ma": null,
+      "cite": [
+        "L218: PG Output Low Voltage IPG = 100µA l 30 100 mV",
+        "L219: PG Leakage Current VPG = 20V l 1 µA",
+        "L78: PG Pin Voltage (Note 10)................................–0.3V, 22V",
+        "L1012: PG is an open-collector",
+        "L1014: flag that indicates output voltage regulation. PG pulls low",
+        "L1016: if PGFB is below 300mV."
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 2.4,
+      "max_ma": 4,
+      "cond": "GND pin current at ILOAD = 1 mA with VIN = VOUT(NOMINAL) (in dropout, the worst case), max over temperature. Other rows: 2.2 typ at 10 uA load; 3.5 typ, 5.5 max at 50 mA; 4.3 typ, 7 max at 100 mA; 15 typ, 25 max at 500 mA. Shutdown (VEN/UV = 0 V, VIN = 6 V): 0.0003 typ, 0.001 max at 25 C, 0.010 max for TJ up to 125 C",
+      "cite": [
+        "L167: VIN = VOUT(NOMINAL) ILOAD = 1mA l 2.4 4 mA",
+        "L166: GND Pin Current ILOAD = 10µA 2.2 mA",
+        "L168: (Note 6) ILOAD = 50mA l 3.5 5.5 mA",
+        "L169: ILOAD = 100mA l 4.3 7 mA",
+        "L170: ILOAD = 500mA l 15 25 mA",
+        "L206: Quiescent Current in VIN = 6V 0.3 1 µA",
+        "L207: Shutdown (VEN/UV = 0V) TJ ≤ 125°C (E/I-Grade) l 10 µA"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 500 mA; a 10 uA minimum load is required only for outputs below 1 V",
+      "cite": [
+        "L8: n Output Current: 500mA",
+        "L222: Minimum Load Required VOUT < 1V l 10 µA"
+      ]
+    }
+  },
+  "defaults": "With EN/UV low the part is in shutdown: the output is off and the quiescent current is below 1 uA. PG is an open-collector flag: low while PGFB is below 300 mV, high impedance above; the power-good function is disabled in shutdown. The output rises with the time constant of RSET and CSET unless fast start-up (2 mA into SET while PGFB is below 300 mV) is used | L1000: EN/UV pin low places the part in shutdown. | L1001: current in shutdown drops to less than 1µA and the out- | L1002: put voltage turns off. | L1014: flag that indicates output voltage regulation. PG pulls low | L1016: if PGFB is below 300mV. | L1553: The power good functionality is disabled in shutdown, | L1478: and limits inrush current. The RC time constant, formed | L1491: remains engaged while PGFB is below 300mV, unless the",
+  "sequencing": "No order is required: EN/UV may be driven above IN and with IN at 0 V. One caution: at high input voltage, with the output low and a heavy load (after a short circuit, or when EN/UV is raised after the input is already on), the foldback current limit can leave the output at a second stable point until the input is cycled | L1008: The EN/UV pin can be driven above the input | L1712: removal of a short-circuit or if the EN/UV pin is pulled high | L1713: after the input voltage has already turned ON. | L1717: supply may need to be cycled down to zero and brought",
+  "traps": [
+    "L1010: EN/UV to IN. Do not float the EN/UV pin. flows through an external resistor connected between SET => the first two sentences are the left column: an unused EN/UV is tied to IN, and EN/UV must never float (the words from 'flows through' belong to the SET paragraph in the other column)",
+    "L1008: falling edge. The EN/UV pin can be driven above the input the error amplifier and the regulation set-point for the => left column, continuing 'voltage and maintain proper functionality': EN/UV may be driven above IN, and with IN at 0 V (8 uA typ, 15 uA max at 20 V); absolute maximum 22 V either sign and 22 V between IN and EN/UV (the words from 'the error amplifier' are the other column)",
+    "L142: Minimum IN Pin Voltage ILOAD = 500mA, VIN UVLO Rising l 1.78 2 V => the table's input range starts at 2 V (input UVLO rising 1.78 V typ, 2 V max), although page 1 says 1.8 V to 20 V",
+    "L1503: If fast start-up capability is not used, tie PGFB to IN or to => left column, continuing 'OUT for output voltages above 300mV. Note that doing so also disables power good functionality.': an unused PGFB is tied to IN (or to OUT if the output is above 300 mV); the sheet gives no other option. The text at lines 1490 to 1502 says the 2 mA fast start-up source remains engaged while PGFB is below 300 mV",
+    "L998: not needed, and if reverse input protection is additionally EN/UV (Pin 3/Pin 4): Enable/UVLO. Pulling the LT3045’s required, tie the anode of a 1N4148 diode to IN and its => right column (the words 'EN/UV (Pin 3/Pin 4): Enable/UVLO. Pulling the LT3045's' in the middle are the other column), continuing 'cathode to PGFB': with PGFB tied to IN, reverse-input protection needs a 1N4148 from IN (anode) to PGFB (cathode); PGFB may not be driven more than 0.3 V below GND (lines 1002 to 1005)",
+    "L1549: functionality is not used, float the PG pin. Please note that => left column: an unused PG pin is left floating. PG is open collector, 22 V absolute maximum, 100 mV max low at 100 uA; no maximum sink current is given",
+    "L1553: The power good functionality is disabled in shutdown, No load recovery is disabled for input voltages less than i.e. when EN/UV is set to 0V. If power good functionality => the first and third clauses are the left column (the middle clause about no-load recovery is the other column): power good is disabled in shutdown (EN/UV at 0 V); if PG must be valid in shutdown the sheet says to connect the PG pull-up resistor to EN/UV or to OUT (lines 1501 to 1503) instead of a live rail, which implies that PG is not held low in shutdown",
+    "L1551: are disabled for output voltages below 300mV. sink to discharge the output capacitor in the event OUTS => left column, continuing 'programmable power good and fast start-up capabilities': both are disabled for output voltages below 300 mV (the words from 'sink to discharge' are the other column)",
+    "L979: at the IN pin. In general, a battery’s output impedance functionality is not needed, tie ILIM to GND. A parasitic => right column, continuing 'If the programmable current limit' (the words up to 'impedance' are the other column): an unused ILIM is tied to GND. Otherwise one resistor to GND sets the limit at 150 mA x kohm / RILIM; ILIM absolute maximum is 1 V",
+    "L75: OUT-to-OUTS Differential (Note 14). ...................... ±1.2V => OUTS may not differ from OUT by more than 1.2 V (absolute maximum): OUTS is always tied to OUT, at the output capacitor (Note 4: 'OUTS ties directly to OUT' for the specifications)",
+    "L1050: performance and load regulation, Kelvin connect OUTS output capacitor with an ESR below 20mΩ and an ESL => two columns on one line. Left, OUTS, continuing 'directly to the output capacitor and the load': OUTS is the error amplifier's sense input and is Kelvin-connected to OUT at the output capacitor. Right, OUT, between 'For stability, use a minimum 10uF' and 'below 2nH': the output capacitor requirement",
+    "L1245: ESL ceramic capacitors. A minimum 10µF output capaci- Output Sensing and Stability tance with an ESR below 20mΩ and an ESL below 2nH is required for stability. => the sentence is the right column (the words 'Output Sensing and Stability' are a heading in the other column): stability needs at least 10 uF of ceramic output capacitance with ESR below 20 mohm and ESL below 2 nH, connected so that no trace impedance sits between OUTS and the capacitor",
+    "L1390: The LT3045 is stable with a minimum 4.7µF IN pin capacitor. use a higher ESR tantalum or electrolytic capacitor at the => first sentence, left column: minimum 4.7 uF at IN (the rest of the line is the other column, about damping long input leads)",
+    "L1709: Due to current limit foldback, however, at high input volt- SET pin capacitor (CSET) to 22µF. => right column, continuing 'limit the maximum value of the': the SET capacitor may not exceed 22 uF (the words up to 'input volt-' begin the overload-recovery paragraph in the other column)",
+    "L1706: and keeps the input-to-output differential low to allow the must be current limited to 20mA or less. Moreover, to limit => right column, continuing 'for applications where SET is actively driven by a voltage source, the voltage source': it must be current limited to 20 mA or less (SET and OUTS absolute maximum current 20 mA)",
+    "L269: Note 13: For output voltages less than 1V, the LT3045 requires a 10µA => (continues 'minimum load current for stability.') outputs below 1 V need at least 10 uA of load; above 1 V no minimum load",
+    "L1721: circuit. In all of these cases, the reverse current protection circuitry prevents current flow from output to the input. => right column: the output may be held up with IN grounded, at an intermediate voltage or open, without current from OUT into IN (reverse output current 14 uA typ, 25 uA max at 5 V with SET open)",
+    "L1723: Nonetheless, due to the OUTS-to-SET clamp, unless the SET pin is floating, current can flow to GND through the SET pin resistor as well as up to 15mA to GND through => (continues 'the output overshoot recovery circuitry.') a held-up or pre-biased output is loaded by RSET and by up to 15 mA into the overshoot-recovery sink; the sheet says a Schottky diode from OUTS (anode) to SET reduces that current significantly",
+    "L1565: VIN IN LT3045 If OUTS is externally held above SET, the current sink => right column, continuing 'turns ON in an attempt to restore OUTS to its programmed voltage': an output held above its set point by something else is pulled down by the overshoot-recovery sink (about 4 mA typ) for as long as it is held",
+    "L220: Reverse Input Current VIN = –20V, VEN/UV = 0V, VOUT = 0V, VSET = 0V l 100 µA => IN withstands a reversed supply to -20 V with at most 100 uA and no negative voltage at the load (absolute maximum 22 V either sign); see the PGFB diode above when PGFB is tied to IN",
+    "L275: OUTS, and OUT pins and the GND pin. Do not drive these pins more than => Note 10: ILIM, PG, PGFB, SET, OUTS and OUT have parasitic diodes to GND and may not be driven more than 0.3 V below GND, in normal operation or in a fault",
+    "L240: internal current limit foldback which starts to decrease current limit at => (Note 3, continuing 'VIN - VOUT > 12V') above 12 V of input-to-output differential the internal current limit folds back (330 mA typ, 230 mA min at VIN = 20 V into a short): 500 mA is not available at every input voltage",
+    "L1717: supply may need to be cycled down to zero and brought In circuits where a backup battery is required, several => left column, overload recovery: at high input voltage with the output low and a heavy load, the foldback gives two stable operating points and the output may stay low until the input supply is cycled to zero (the words from 'In circuits' are the other column)",
+    "L1407: other factors, the PSRR degradation can be easily over with a diameter of 0.26\" is about half the inductance of a 30dB at 1MHz. This degradation is present even if the => first and third parts are the right column (the middle, about wire diameter, is the other column): high-frequency current in the input capacitor couples magnetically into the output and can cost more than 30 dB of PSRR at 1 MHz; the sheet recommends its demo board layout",
+    "L1203: the SET pin creates a 0.1% error in the reference voltage. VIN PCB LAYOUT => left column, continuing 'Leakages of 100nA into or out of': SET is a 100 uA node, so leakage of the board or of the SET capacitor is a direct output error; the sheet asks for a guard ring and a low-leakage capacitor (the last words belong to Figure 3)",
+    "L1235: passing the SET pin with a small capacitance to ground these requirements. While the LT3045 is robust enough => left column, in 'Bypassing the SET pin with a small capacitance to ground resolves this issue — 10nF is sufficient': SET is high impedance and picks up signals; at least 10 nF across RSET (the words from 'these requirements' are the other column)",
+    "L106: EXPOSED PAD (PIN 13) IS GND, MUST BE SOLDERED TO PCB EXPOSED PAD (PIN 11) IS GND, MUST BE SOLDERED TO PCB => MSE package: the exposed pad is pin 13 and is GND; it must be soldered (the second sentence is the DFN package's pin 11)"
+  ],
+  "figures": {
+    "IN operating range (table)": {
+      "value": [
+        2,
+        20
+      ],
+      "unit": "V; min, max",
+      "cond": "over the full operating temperature range (the row has the dot); the features list says 1.8 V to 20 V",
+      "cite": [
+        "L141: Input Voltage Range l 2 20 V",
+        "L9: n Wide Input Voltage Range: 1.8V to 20V"
+      ]
+    },
+    "minimum IN pin voltage (input UVLO rising)": {
+      "value": [
+        1.78,
+        2
+      ],
+      "unit": "V; typ, max",
+      "cond": "ILOAD = 500 mA, VIN UVLO rising; over the full operating temperature range (the row has the dot). The EN/UV threshold must also be met (Note 2)",
+      "cite": [
+        "L142: Minimum IN Pin Voltage ILOAD = 500mA, VIN UVLO Rising l 1.78 2 V",
+        "L236: Note 2: The EN/UV pin threshold must be met to ensure device operation."
+      ]
+    },
+    "input UVLO hysteresis": {
+      "value": 75,
+      "unit": "mV typ",
+      "cond": "",
+      "cite": "L143: (Note 2) VIN UVLO Hysteresis 75 mV"
+    },
+    "IN absolute maximum": {
+      "value": [
+        -22,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "written +/-22V",
+      "cite": "L75: IN Pin Voltage..........................................................±22V"
+    },
+    "EN/UV absolute maximum": {
+      "value": [
+        -22,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "written +/-22V; also IN-to-EN/UV differential +/-22V",
+      "cite": [
+        "L76: EN/UV Pin Voltage...................................................±22V",
+        "L77: IN-to-EN/UV Differential..........................................±22V"
+      ]
+    },
+    "IN-to-OUT differential absolute maximum": {
+      "value": [
+        -22,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "written +/-22V; IN-to-OUTS differential the same",
+      "cite": [
+        "L76: IN-to-OUT Differential..............................................±22V",
+        "L77: IN-to-OUTS Differential. ..........................................±22V"
+      ]
+    },
+    "OUT absolute maximum": {
+      "value": [
+        -0.3,
+        16
+      ],
+      "unit": "V; min, max",
+      "cond": "Note 10: not more than 0.3 V below GND",
+      "cite": [
+        "L85: OUT Pin Voltage (Note 10)..............................–0.3V, 16V",
+        "L273: Note 10: Parasitic diodes exist internally between the ILIM, PG, PGFB, SET,",
+        "L275: OUTS, and OUT pins and the GND pin. Do not drive these pins more than",
+        "L276: 0.3V below the GND pin during a fault condition. These pins must remain at"
+      ]
+    },
+    "OUTS absolute maximum": {
+      "value": [
+        -0.3,
+        16
+      ],
+      "unit": "V; min, max",
+      "cond": "OUTS pin current +/-20 mA",
+      "cite": [
+        "L83: OUTS Pin Voltage (Note 10). ..........................–0.3V, 16V",
+        "L84: OUTS Pin Current (Note 7).................................. ±20mA"
+      ]
+    },
+    "OUT-to-OUTS differential absolute maximum": {
+      "value": [
+        -1.2,
+        1.2
+      ],
+      "unit": "V; min, max",
+      "cond": "written +/-1.2V; guaranteed by design (Note 14)",
+      "cite": [
+        "L75: OUT-to-OUTS Differential (Note 14). ...................... ±1.2V",
+        "L272: Note 14: Maximum OUT-to-OUTS differential is guaranteed by design."
+      ]
+    },
+    "SET absolute maximum": {
+      "value": [
+        -0.3,
+        16
+      ],
+      "unit": "V; min, max",
+      "cond": "SET pin current +/-20 mA",
+      "cite": [
+        "L81: SET Pin Voltage (Note 10). .............................–0.3V, 16V",
+        "L82: SET Pin Current (Note 7)..................................... ±20mA"
+      ]
+    },
+    "ILIM absolute maximum": {
+      "value": [
+        -0.3,
+        1
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L79: ILIM Pin Voltage (Note 10). ..............................–0.3V, 1V"
+    },
+    "PGFB absolute maximum": {
+      "value": [
+        -0.3,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L80: PGFB Pin Voltage (Note 10)............................–0.3V, 22V"
+    },
+    "PG absolute maximum": {
+      "value": [
+        -0.3,
+        22
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L78: PG Pin Voltage (Note 10)................................–0.3V, 22V"
+    },
+    "junction temperature, E grade": {
+      "value": [
+        -40,
+        125
+      ],
+      "unit": "C; min, max",
+      "cond": "E-Grade, I-Grade; the E grade is tested at 25 C and guaranteed 0 C to 125 C, with -40 C to 125 C assured by design, characterization and correlation (Note 9)",
+      "cite": [
+        "L80: E-Grade, I-Grade. .............................. –40°C to 125°C",
+        "L118: LT3045EMSE#PBF LT3045EMSE#TRPBF 3045 12-Lead Plastic MSOP –40°C to 125°C",
+        "L263: such that TJ ≈ TA. The LT3045E is 100% tested at 25°C and performance",
+        "L264: is guaranteed from 0°C to 125°C. Specifications",
+        "L265: operating temperature range are assured by design, characterization, and"
+      ]
+    },
+    "output voltage range": {
+      "value": [
+        0,
+        15
+      ],
+      "unit": "V; min, max",
+      "cond": "VIN > VOUT; over the full operating temperature range (the row has the dot); set by one resistor: VSET = ISET x RSET, the output follows SET at unity gain",
+      "cite": [
+        "L144: Output Voltage Range VIN > VOUT l 0 15 V",
+        "L1013: VSET = ISET • RSET."
+      ]
+    },
+    "SET pin current ISET, 25 C": {
+      "value": [
+        99,
+        100,
+        101
+      ],
+      "unit": "uA; min, typ, max",
+      "cond": "VIN = 2 V, ILOAD = 1 mA, VOUT = 1.3 V (plus or minus 1 percent initial accuracy on page 1)",
+      "cite": [
+        "L145: SET Pin Current (ISET) VIN = 2V, ILOAD = 1mA, VOUT = 1.3V 99 100 101 µA",
+        "L11: n 100µA SET Pin Current: ±1% Initial Accuracy"
+      ]
+    },
+    "SET pin current ISET, over line, load and temperature": {
+      "value": [
+        98,
+        100,
+        102
+      ],
+      "unit": "uA; min, typ, max",
+      "cond": "2 V < VIN < 20 V, 0 V < VOUT < 15 V, 1 mA < ILOAD < 500 mA (Note 3: not for all combinations of input voltage and output current); over the full operating temperature range (the row has the dot)",
+      "cite": [
+        "L146: 2V < VIN < 20V, 0V < VOUT < 15V, 1mA < ILOAD < 500mA (Note 3) l 98 100 102 µA",
+        "L237: Note 3: Maximum junction temperature limits operating conditions."
+      ]
+    },
+    "fast start-up SET pin current": {
+      "value": 2,
+      "unit": "mA typ",
+      "cond": "VPGFB = 289 mV, VIN = 2.8 V, VSET = 1.3 V",
+      "cite": [
+        "L147: Fast Start-Up Set Pin VPGFB = 289mV, VIN = 2.8V, VSET = 1.3V 2 mA",
+        "L148: Current"
+      ]
+    },
+    "output offset voltage VOS (VOUT - VSET), 25 C": {
+      "value": [
+        -1,
+        1
+      ],
+      "unit": "mV; min, max",
+      "cond": "VIN = 2 V, ILOAD = 1 mA, VOUT = 1.3 V; OUTS tied to OUT",
+      "cite": [
+        "L149: Output Offset Voltage VIN = 2V, ILOAD = 1mA, VOUT = 1.3V –1 1 mV",
+        "L150: VOS (VOUT – VSET)"
+      ]
+    },
+    "output offset voltage VOS (VOUT - VSET), over line, load and temperature": {
+      "value": [
+        -2,
+        2
+      ],
+      "unit": "mV; min, max",
+      "cond": "2 V < VIN < 20 V, 0 V < VOUT < 15 V, 1 mA < ILOAD < 500 mA; over the full operating temperature range (the row has the dot)",
+      "cite": "L150: VOS (VOUT – VSET) 2V < VIN < 20V, 0V < VOUT < 15V, 1mA < ILOAD < 500mA (Note 3) l –2 2 mV"
+    },
+    "SET resistor for 3.3 V output (Table 1)": {
+      "value": 33.2,
+      "unit": "kohm, 1 percent value",
+      "cond": "Table 1: VOUT (V), RSET (kohm)",
+      "cite": [
+        "L1151: 3.3 33.2",
+        "L1149: VOUT (V) RSET (kΩ)",
+        "L1147: Table 1. 1% Resistor for Common Output Voltages"
+      ]
+    },
+    "minimum load": {
+      "value": 10,
+      "unit": "uA min",
+      "cond": "only for VOUT < 1 V; over the full operating temperature range (the row has the dot); required for stability (Note 13)",
+      "cite": [
+        "L222: Minimum Load Required VOUT < 1V l 10 µA",
+        "L269: Note 13: For output voltages less than 1V, the LT3045 requires a 10µA",
+        "L270: minimum load current for stability."
+      ]
+    },
+    "reference or feedback voltage": {
+      "value": null,
+      "unit": "V",
+      "cond": "there is no voltage reference and no feedback divider: the reference is the 100 uA SET current into RSET",
+      "cite": [
+        "L1486: Unlike most linear regulators, the LT3045 does not use a",
+        "L1487: voltage reference; instead, it uses a 100µA current refer-"
+      ]
+    },
+    "dropout at 1 mA and 50 mA": {
+      "value": [
+        220,
+        275,
+        330
+      ],
+      "unit": "mV; typ, max at 25 C, max over temperature",
+      "cond": "ILOAD = 1 mA, 50 mA",
+      "cite": [
+        "L160: Dropout Voltage ILOAD = 1mA, 50mA 220 275 mV",
+        "L161: l 330 mV"
+      ]
+    },
+    "dropout at 300 mA": {
+      "value": [
+        220,
+        280,
+        350
+      ],
+      "unit": "mV; typ, max at 25 C, max over temperature",
+      "cond": "ILOAD = 300 mA; Note 5: measured where the output is 1 percent out of regulation",
+      "cite": [
+        "L162: ILOAD = 300mA (Note 5) 220 280 mV",
+        "L163: l 350 mV",
+        "L247: dropout voltage is measured when output is 1% out of regulation."
+      ]
+    },
+    "dropout at 500 mA (rated current)": {
+      "value": [
+        260,
+        350,
+        450
+      ],
+      "unit": "mV; typ, max at 25 C, max over temperature",
+      "cond": "ILOAD = 500 mA; Note 5: measured where the output is 1 percent out of regulation; below 1.5 V out the dropout is limited by the minimum input voltage",
+      "cite": [
+        "L164: ILOAD = 500mA (Note 5) 260 350 mV",
+        "L165: l 450 mV",
+        "L247: dropout voltage is measured when output is 1% out of regulation."
+      ]
+    },
+    "internal current limit, VIN = 2 V": {
+      "value": [
+        570,
+        710,
+        850
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 2 V, VOUT = 0 V; over the full operating temperature range (the row has the dot). Type: internal limit with foldback for VIN - VOUT above 12 V (Note 12)",
+      "cite": [
+        "L209: Internal Current Limit VIN = 2V, VOUT = 0V l 570 710 850 mA",
+        "L265: Note 12: The internal back-up current limit circuitry incorporates foldback",
+        "L266: protection that decreases current limit for VIN – VOUT > 12V. Some level of"
+      ]
+    },
+    "internal current limit, VIN = 12 V": {
+      "value": 700,
+      "unit": "mA typ",
+      "cond": "VIN = 12 V, VOUT = 0 V",
+      "cite": "L210: (Note 12) VIN = 12V, VOUT = 0V 700 mA"
+    },
+    "internal current limit, VIN = 20 V (foldback)": {
+      "value": [
+        230,
+        330,
+        430
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 20 V, VOUT = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L211: VIN = 20V, VOUT = 0V l 230 330 430 mA"
+    },
+    "programmable current limit scale factor": {
+      "value": 150,
+      "unit": "mA x kohm typ",
+      "cond": "2 V < VIN < 20 V; current limit = 150 mA x kohm / RILIM; ILIM threshold 300 mV; ILIM sources 1/500 of the output current",
+      "cite": [
+        "L212: Programmable Programming Scale Factor: 2V < VIN < 20V (Note 11) 150 mA • kΩ",
+        "L1510: With a 150mA • kΩ programming",
+        "L1512: 150mA •kΩ",
+        "L1513: Current Limit =",
+        "L1514: RILIM",
+        "L1507: current limit threshold is 300mV. Connecting",
+        "L1035: sources current proportional (1:500) to output current;"
+      ]
+    },
+    "programmable current limit, RILIM = 300 ohm": {
+      "value": [
+        450,
+        500,
+        550
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 2 V, VOUT = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L213: Current Limit VIN = 2V, VOUT = 0V, RILIM = 300Ω l 450 500 550 mA"
+    },
+    "programmable current limit, RILIM = 1.5 kohm": {
+      "value": [
+        90,
+        100,
+        110
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 2 V, VOUT = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L214: VIN = 2V, VOUT = 0V, RILIM = 1.5kΩ l 90 100 110 mA"
+    },
+    "output current, rated": {
+      "value": 500,
+      "unit": "mA",
+      "cond": "features list",
+      "cite": "L8: n Output Current: 500mA"
+    },
+    "GND pin current, ILOAD = 10 uA": {
+      "value": 2.2,
+      "unit": "mA typ",
+      "cond": "VIN = VOUT(NOMINAL): tested in dropout, the worst case (Note 6); does not include SET or ILIM pin current",
+      "cite": [
+        "L166: GND Pin Current ILOAD = 10µA 2.2 mA",
+        "L167: VIN = VOUT(NOMINAL)",
+        "L239: is the worst-case GND pin current."
+      ]
+    },
+    "GND pin current, ILOAD = 1 mA": {
+      "value": [
+        2.4,
+        4
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = VOUT(NOMINAL); over the full operating temperature range (the row has the dot)",
+      "cite": "L167: VIN = VOUT(NOMINAL) ILOAD = 1mA l 2.4 4 mA"
+    },
+    "GND pin current, ILOAD = 50 mA": {
+      "value": [
+        3.5,
+        5.5
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = VOUT(NOMINAL); over the full operating temperature range (the row has the dot)",
+      "cite": "L168: (Note 6) ILOAD = 50mA l 3.5 5.5 mA"
+    },
+    "GND pin current, ILOAD = 100 mA": {
+      "value": [
+        4.3,
+        7
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = VOUT(NOMINAL); over the full operating temperature range (the row has the dot)",
+      "cite": "L169: ILOAD = 100mA l 4.3 7 mA"
+    },
+    "GND pin current, ILOAD = 500 mA": {
+      "value": [
+        15,
+        25
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = VOUT(NOMINAL); over the full operating temperature range (the row has the dot)",
+      "cite": "L170: ILOAD = 500mA l 15 25 mA"
+    },
+    "quiescent current in shutdown, 25 C": {
+      "value": [
+        0.3,
+        1
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN/UV = 0 V, VIN = 6 V",
+      "cite": [
+        "L206: Quiescent Current in VIN = 6V 0.3 1 µA",
+        "L207: Shutdown (VEN/UV = 0V)"
+      ]
+    },
+    "quiescent current in shutdown, TJ <= 125 C (E and I grades)": {
+      "value": 10,
+      "unit": "uA max",
+      "cond": "VEN/UV = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L207: Shutdown (VEN/UV = 0V) TJ ≤ 125°C (E/I-Grade) l 10 µA"
+    },
+    "quiescent current, features text": {
+      "value": 2.2,
+      "unit": "mA nominal",
+      "cond": "page 1: 'Operating quiescent current is nominally 2.2mA'",
+      "cite": "L15: voltage. Operating quiescent current is nominally 2.2mA"
+    },
+    "output noise spectral density at 10 Hz, CSET = 0.47 uF": {
+      "value": 500,
+      "unit": "nV/rtHz typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF, VOUT = 3.3 V",
+      "cite": "L171: Output Noise Spectral ILOAD = 500mA, Frequency = 10Hz, COUT = 10µF, CSET = 0.47µF, VOUT = 3.3V 500 nV/√Hz"
+    },
+    "output noise spectral density at 10 Hz, CSET = 4.7 uF": {
+      "value": 70,
+      "unit": "nV/rtHz typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF, 1.3 V <= VOUT <= 15 V",
+      "cite": "L172: Density (Notes 4, 8) ILOAD = 500mA, Frequency = 10Hz, COUT = 10µF, CSET = 4.7µF, 1.3V ≤ VOUT ≤ 15V 70 nV/√Hz"
+    },
+    "output noise spectral density at 10 kHz, 1.3 V <= VOUT <= 15 V": {
+      "value": 2,
+      "unit": "nV/rtHz typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF, CSET = 0.47 uF",
+      "cite": "L173: ILOAD = 500mA, Frequency = 10kHz, COUT = 10µF, CSET = 0.47µF, 1.3V ≤ VOUT ≤ 15V 2 nV/√Hz"
+    },
+    "output noise spectral density at 10 kHz, 0 V <= VOUT < 1.3 V": {
+      "value": 5,
+      "unit": "nV/rtHz typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF, CSET = 0.47 uF",
+      "cite": "L174: ILOAD = 500mA, Frequency = 10kHz, COUT = 10µF, CSET = 0.47µF, 0V ≤ VOUT < 1.3V 5 nV/√Hz"
+    },
+    "output RMS noise, 10 Hz to 100 kHz, CSET = 0.47 uF, VOUT = 3.3 V": {
+      "value": 2.5,
+      "unit": "uVrms typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF",
+      "cite": "L175: Output RMS Noise ILOAD = 500mA, BW = 10Hz to 100kHz, COUT = 10µF, CSET = 0.47µF, VOUT = 3.3V 2.5 µVRMS"
+    },
+    "output RMS noise, 10 Hz to 100 kHz, CSET = 4.7 uF, 1.3 V <= VOUT <= 15 V": {
+      "value": 0.8,
+      "unit": "uVrms typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF",
+      "cite": "L176: (Notes 4, 8) ILOAD = 500mA, BW = 10Hz to 100kHz, COUT = 10µF, CSET = 4.7µF, 1.3V ≤ VOUT ≤ 15V 0.8 µVRMS"
+    },
+    "output RMS noise, 10 Hz to 100 kHz, CSET = 4.7 uF, 0 V <= VOUT < 1.3 V": {
+      "value": 1.8,
+      "unit": "uVrms typ",
+      "cond": "ILOAD = 500 mA, COUT = 10 uF",
+      "cite": "L177: ILOAD = 500mA, BW = 10Hz to 100kHz, COUT = 10µF, CSET = 4.7µF, 0V ≤ VOUT < 1.3V 1.8 µVRMS"
+    },
+    "reference current RMS noise, 10 Hz to 100 kHz": {
+      "value": 6,
+      "unit": "nArms typ",
+      "cond": "multiplied by RSET it adds to the output noise unless a SET capacitor bypasses RSET (Note 8)",
+      "cite": [
+        "L178: Reference Current RMS BW = 10Hz to 100kHz 6 nARMS",
+        "L179: Output Noise (Notes 4, 8)"
+      ]
+    },
+    "PSRR at 120 Hz, 1.3 V <= VOUT <= 15 V": {
+      "value": 117,
+      "unit": "dB typ",
+      "cond": "1.3 V <= VOUT <= 15 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 500 mVp-p, CSET = 4.7 uF",
+      "cite": [
+        "L180: Ripple Rejection VRIPPLE = 500mVP-P, fRIPPLE = 120Hz, ILOAD = 500mA, COUT = 10µF, CSET = 4.7µF 117 dB",
+        "L181: 1.3V ≤ VOUT ≤ 15V",
+        "L182: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 10 kHz, 1.3 V <= VOUT <= 15 V": {
+      "value": 90,
+      "unit": "dB typ",
+      "cond": "1.3 V <= VOUT <= 15 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 150 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L181: 1.3V ≤ VOUT ≤ 15V VRIPPLE = 150mVP-P, fRIPPLE = 10kHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 90 dB",
+        "L181: 1.3V ≤ VOUT ≤ 15V",
+        "L182: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 100 kHz, 1.3 V <= VOUT <= 15 V": {
+      "value": 77,
+      "unit": "dB typ",
+      "cond": "1.3 V <= VOUT <= 15 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 150 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L182: VIN – VOUT = 2V (Avg) VRIPPLE = 150mVP-P, fRIPPLE = 100kHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 77 dB",
+        "L181: 1.3V ≤ VOUT ≤ 15V",
+        "L182: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 1 MHz, 1.3 V <= VOUT <= 15 V": {
+      "value": 76,
+      "unit": "dB typ",
+      "cond": "1.3 V <= VOUT <= 15 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 150 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L183: (Notes 4, 8) VRIPPLE = 150mVP-P, fRIPPLE = 1MHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 76 dB",
+        "L181: 1.3V ≤ VOUT ≤ 15V",
+        "L182: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 10 MHz, 1.3 V <= VOUT <= 15 V": {
+      "value": 53,
+      "unit": "dB typ",
+      "cond": "1.3 V <= VOUT <= 15 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 80 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L184: VRIPPLE = 80mVP-P, fRIPPLE = 10MHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 53 dB",
+        "L181: 1.3V ≤ VOUT ≤ 15V",
+        "L182: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 120 Hz, 0 V <= VOUT < 1.3 V": {
+      "value": 104,
+      "unit": "dB typ",
+      "cond": "0 V <= VOUT < 1.3 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 500 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L185: Ripple Rejection VRIPPLE = 500mVP-P, fRIPPLE = 120Hz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 104 dB",
+        "L186: 0V ≤ VOUT < 1.3V",
+        "L187: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 10 kHz, 0 V <= VOUT < 1.3 V": {
+      "value": 85,
+      "unit": "dB typ",
+      "cond": "0 V <= VOUT < 1.3 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 50 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L186: 0V ≤ VOUT < 1.3V VRIPPLE = 50mVP-P, fRIPPLE = 10kHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 85 dB",
+        "L186: 0V ≤ VOUT < 1.3V",
+        "L187: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 100 kHz, 0 V <= VOUT < 1.3 V": {
+      "value": 72,
+      "unit": "dB typ",
+      "cond": "0 V <= VOUT < 1.3 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 50 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L187: VIN – VOUT = 2V (Avg) VRIPPLE = 50mVP-P, fRIPPLE = 100kHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 72 dB",
+        "L186: 0V ≤ VOUT < 1.3V",
+        "L187: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 1 MHz, 0 V <= VOUT < 1.3 V": {
+      "value": 64,
+      "unit": "dB typ",
+      "cond": "0 V <= VOUT < 1.3 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 50 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L188: (Notes 4, 8) VRIPPLE = 50mVP-P, fRIPPLE = 1MHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 64 dB",
+        "L186: 0V ≤ VOUT < 1.3V",
+        "L187: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "PSRR at 10 MHz, 0 V <= VOUT < 1.3 V": {
+      "value": 54,
+      "unit": "dB typ",
+      "cond": "0 V <= VOUT < 1.3 V, VIN - VOUT = 2 V (average), ILOAD = 500 mA, COUT = 10 uF, OUTS tied to OUT; TA = 25 C; VRIPPLE = 50 mVp-p, CSET = 0.47 uF",
+      "cite": [
+        "L189: VRIPPLE = 50mVP-P, fRIPPLE = 10MHz, ILOAD = 500mA, COUT = 10µF, CSET = 0.47µF 54 dB",
+        "L186: 0V ≤ VOUT < 1.3V",
+        "L187: VIN – VOUT = 2V (Avg)"
+      ]
+    },
+    "EN/UV threshold, rising (turn-on)": {
+      "value": [
+        1.18,
+        1.24,
+        1.32
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "VIN = 2 V; over the full operating temperature range (the row has the dot); with a divider from IN it sets an input UVLO: VIN(UVLO) = 1.24 V x (1 + REN2/REN1) + IEN x REN2 (PDF page 20; the equation is split over three text lines)",
+      "cite": [
+        "L190: EN/UV Pin Threshold EN/UV Trip Point Rising (Turn-On), VIN = 2V l 1.18 1.24 1.32 V",
+        "L1521: VIN(UVLO) = 1.24V • ⎜ 1+ EN2 ⎟ +IEN •REN2"
+      ]
+    },
+    "EN/UV hysteresis": {
+      "value": 130,
+      "unit": "mV typ",
+      "cond": "VIN = 2 V; the falling threshold is the rising threshold less this hysteresis; no min or max",
+      "cite": "L191: EN/UV Pin Hysteresis EN/UV Trip Point Hysteresis, VIN = 2V 130 mV"
+    },
+    "EN/UV pin current, VEN/UV = 0 V": {
+      "value": 1,
+      "unit": "uA max, either sign",
+      "cond": "VIN = 20 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L203: EN/UV Pin Current VEN/UV = 0V, VIN = 20V l ±1 µA"
+    },
+    "EN/UV pin current at the threshold": {
+      "value": 0.03,
+      "unit": "uA typ",
+      "cond": "VEN/UV = 1.24 V, VIN = 20 V",
+      "cite": "L204: VEN/UV = 1.24V, VIN = 20V 0.03 µA"
+    },
+    "EN/UV pin current with IN at 0 V": {
+      "value": [
+        8,
+        15
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VEN/UV = 20 V, VIN = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L205: VEN/UV = 20V, VIN = 0V l 8 15 µA"
+    },
+    "PGFB trip point, rising": {
+      "value": [
+        291,
+        300,
+        309
+      ],
+      "unit": "mV; min, typ, max",
+      "cond": "over the full operating temperature range (the row has the dot); the pin text gives the output threshold as 0.3 V x (1 + RPG2/RPG1); the applications text (PDF page 20) prints VOUT(PG_THRESHOLD) = 0.3 V x (1 + RPG2/RPG1) - IPGFB x RPG2, an equation split over three text lines",
+      "cite": [
+        "L215: PGFB Trip Point PGFB Trip Point Rising l 291 300 309 mV",
+        "L994: the following transfer function: 0.3V • (1 + RPG2/RPG1).",
+        "L1534: VOUT(PG_ THRESHOLD) = 0.3V • ⎜ 1+ PG2 ⎟ –IPGFB •RPG2"
+      ]
+    },
+    "PGFB hysteresis": {
+      "value": 7,
+      "unit": "mV typ",
+      "cond": "",
+      "cite": "L216: PGFB Hysteresis PGFB Trip Point Hysteresis 7 mV"
+    },
+    "PGFB pin current": {
+      "value": 25,
+      "unit": "nA typ",
+      "cond": "VIN = 2 V, VPGFB = 300 mV",
+      "cite": "L217: PGFB Pin Current VIN = 2V, VPGFB = 300mV 25 nA"
+    },
+    "PG output low voltage": {
+      "value": [
+        30,
+        100
+      ],
+      "unit": "mV; typ, max",
+      "cond": "IPG = 100 uA; over the full operating temperature range (the row has the dot)",
+      "cite": "L218: PG Output Low Voltage IPG = 100µA l 30 100 mV"
+    },
+    "PG leakage current": {
+      "value": 1,
+      "unit": "uA max",
+      "cond": "VPG = 20 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L219: PG Leakage Current VPG = 20V l 1 µA"
+    },
+    "PG deglitch time": {
+      "value": 5,
+      "unit": "us",
+      "cond": "applications text; 7 mV hysteresis",
+      "cite": "L1540: power good comparator has 7mV hysteresis and 5µs of"
+    },
+    "reverse input current": {
+      "value": 100,
+      "unit": "uA max",
+      "cond": "VIN = -20 V, VEN/UV = 0 V, VOUT = 0 V, VSET = 0 V; over the full operating temperature range (the row has the dot)",
+      "cite": "L220: Reverse Input Current VIN = –20V, VEN/UV = 0V, VOUT = 0V, VSET = 0V l 100 µA"
+    },
+    "reverse output current": {
+      "value": [
+        14,
+        25
+      ],
+      "unit": "uA; typ, max",
+      "cond": "VIN = 0, VOUT = 5 V, SET = Open",
+      "cite": "L221: Reverse Output Current VIN = 0, VOUT = 5V, SET = Open 14 25 µA"
+    },
+    "output overshoot recovery sink current": {
+      "value": 4,
+      "unit": "mA typ",
+      "cond": "a current sink turns on when OUTS is higher than SET; disabled for input voltages less than 2.5 V or output voltages less than 1.5 V; with the output held up and IN off up to 15 mA can flow",
+      "cite": [
+        "L1552: This current is typically about 4mA.",
+        "L1554: No load recovery is disabled for input voltages less than",
+        "L1556: 2.5V or output voltages less than 1.5V.",
+        "L1725: SET pin resistor as well as up to 15mA to GND through"
+      ]
+    },
+    "start-up time, CSET = 0.47 uF, fast start-up off": {
+      "value": 55,
+      "unit": "ms typ",
+      "cond": "VOUT(NOM) = 5 V, ILOAD = 500 mA, VIN = 6 V, VPGFB = 6 V",
+      "cite": "L226: Start-Up Time VOUT(NOM) = 5V, ILOAD = 500mA, CSET = 0.47µF, VIN = 6V, VPGFB = 6V 55 ms"
+    },
+    "start-up time, CSET = 4.7 uF, fast start-up off": {
+      "value": 550,
+      "unit": "ms typ",
+      "cond": "VOUT(NOM) = 5 V, ILOAD = 500 mA, VIN = 6 V, VPGFB = 6 V",
+      "cite": "L227: VOUT(NOM) = 5V, ILOAD = 500mA, CSET = 4.7µF, VIN = 6V, VPGFB = 6V 550 ms"
+    },
+    "start-up time, CSET = 4.7 uF, with fast start-up": {
+      "value": 10,
+      "unit": "ms typ",
+      "cond": "VOUT(NOM) = 5 V, ILOAD = 500 mA, VIN = 6 V, RPG1 = 50 kohm, RPG2 = 700 kohm (with Fast Start-Up to 90% of VOUT)",
+      "cite": [
+        "L228: VOUT(NOM) = 5V, ILOAD = 500mA, CSET = 4.7µF, VIN = 6V, RPG1 = 50kΩ, 10 ms",
+        "L229: RPG2 = 700kΩ (with Fast Start-Up to 90% of VOUT)"
+      ]
+    },
+    "soft-start time": {
+      "value": null,
+      "unit": "s",
+      "cond": "set by the SET resistor and capacitor: tSS is about 2.3 x RSET x CSET from 0 to 90 percent of nominal VOUT, with fast start-up disabled",
+      "cite": [
+        "L1481: tSS ≈ 2.3 • RSET • CSET (Fast Start-Up Disabled)",
+        "L1479: by the SET pin resistor and capacitor, controls soft-start",
+        "L1480: time. Ramp-up rate from 0 to 90% of nominal VOUT is:"
+      ]
+    },
+    "output capacitor, minimum for stability": {
+      "value": 10,
+      "unit": "uF min",
+      "cond": "ceramic; ESR below 20 mohm and ESL below 2 nH",
+      "cite": [
+        "L1049: power to the load. For stability, use a minimum 10µF",
+        "L1050: output capacitor with an ESR below 20mΩ and an ESL",
+        "L1051: below 2nH.",
+        "L1247: required for stability."
+      ]
+    },
+    "output capacitor ESR, maximum": {
+      "value": 20,
+      "unit": "mohm max",
+      "cond": "and ESL below 2 nH",
+      "cite": "L1246: tance with an ESR below 20mΩ and an ESL below 2nH is"
+    },
+    "input capacitor, minimum": {
+      "value": 4.7,
+      "unit": "uF min",
+      "cond": "more with long supply leads: about 1 uF per 6 inches of wire in addition",
+      "cite": [
+        "L1390: The LT3045 is stable with a minimum 4.7µF IN pin capacitor.",
+        "L1379: Use a rough guideline of 1µF (in",
+        "L1380: addition to the 4.7µF minimum) per 6\" of wire length."
+      ]
+    },
+    "SET capacitor, maximum": {
+      "value": 22,
+      "unit": "uF max",
+      "cond": "to limit the transient current through the SET-to-OUTS clamp; the noise rows use 0.47 uF and 4.7 uF",
+      "cite": [
+        "L1708: a transient fault condition, limit the maximum value of the",
+        "L1709: SET pin capacitor (CSET) to 22µF."
+      ]
+    },
+    "SET capacitor, minimum suggested against pickup": {
+      "value": 10,
+      "unit": "nF",
+      "cond": "'10nF is sufficient' to stop unwanted signals coupling into SET with a minimum output capacitor at heavy load",
+      "cite": [
+        "L1236: resolves this issue — 10nF is sufficient.",
+        "L1235: passing the SET pin with a small capacitance to ground"
+      ]
+    },
+    "thermal shutdown, TJ rising": {
+      "value": 165,
+      "unit": "C typ",
+      "cond": "",
+      "cite": "L224: Thermal Shutdown TJ Rising 165 °C"
+    },
+    "thermal shutdown hysteresis": {
+      "value": 8,
+      "unit": "C typ",
+      "cond": "",
+      "cite": "L225: Hysteresis 8 °C"
+    },
+    "thermal resistance junction to ambient, MSE": {
+      "value": 33,
+      "unit": "C/W",
+      "cond": "MSE package; junction to case 8 C/W; TJMAX 150 C",
+      "cite": "L104: TJMAX = 150°C, θJA = 33°C/W, θJC = 8°C/W"
+    },
+    "output discharge resistance": {
+      "value": null,
+      "unit": "ohm",
+      "cond": "none: no discharge resistor is described; the output is turned off in shutdown, and the only sink is the overshoot recovery current when OUTS is above SET",
+      "cite": "not in the data sheet (looked in the pin functions, the block diagram and the applications information)"
+    }
+  },
+  "notes": "Transcribed for the MSE package (12-lead MSOP with exposed pad): the right-hand drawing of PIN CONFIGURATION and the second pin number of each 'PIN FUNCTIONS (DFN/MSOP)' heading were used; the DD package (DFN-10) has different numbers. The E grade (LT3045EMSE) shares every row with the I grade; the only grade-specific row used is the shutdown current 'TJ <= 125 C (E/I-Grade)'. The E grade is tested at 25 C and guaranteed 0 C to 125 C; -40 C to 125 C is assured by design, characterization and correlation (Note 9). The text file is in two columns from the pin functions onward, so most trap quotes are whole text lines carrying words of both columns; each trap says which half is meant. OUT is the regulator's output, listed as kind pwr by convention; its range in supplies is the output voltage range 0 V to 15 V and its absolute maximum 16 V. OUTS, SET, ILIM and PGFB are kind ana; PG is open collector (od). EN/UV and PG are given domain IN only because a domain is required: EN/UV has a fixed threshold (1.24 V typ rising, 130 mV hysteresis) and may be above IN; PG may be pulled up to any voltage up to 22 V. vih for EN/UV is the maximum of the rising trip point (1.32 V); the sheet gives no guaranteed low level (the falling threshold is the rising one less 130 mV typ), so vil is null. The output is set by a current reference: 100 uA (99 to 101 uA at 25 C, 98 to 102 uA over line, load and temperature) out of SET into one resistor, VOUT = ISET x RSET (33.2 kohm for 3.3 V in Table 1), with the error amplifier at unity gain; there is no feedback divider and no reference voltage. Page 1 says the input range is 1.8 V to 20 V; the table says 2 V to 20 V with the input UVLO rising at 1.78 V typ, 2 V max (2 V entered). The power-good threshold formula is printed two ways: 0.3V x (1 + RPG2/RPG1) in the pin text and, in the applications text (PDF page 20), with a further term minus IPGFB x RPG2. No output discharge resistor exists; no EN/UV low level, PG sink current limit or zero-load ground current maximum is given. The KiCad footprint was chosen by name and size (MSOP-12, 3 x 4.039 mm, 0.65 mm pitch, pad 1.651 x 2.845 mm, the dimensions of the MSE12 drawing), not checked pad by pad."
+}

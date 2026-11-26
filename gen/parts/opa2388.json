@@ -1,0 +1,748 @@
+{
+ "key": "opa2388",
+ "value": "OPA2388",
+ "mpn": "OPA2388IDR",
+ "maker": "Texas Instruments",
+ "lcsc": "C1517414",
+ "datasheet": {
+  "file": "datasheets/ti/opa2388.pdf",
+  "text": "datasheets/txt/opa2388.txt",
+  "doc": "SBOS777D",
+  "date": "2020-07",
+  "url": "https://www.ti.com/lit/ds/symlink/opa2388.pdf"
+ },
+ "package": {
+  "name": "D, SOIC-8, 4.90 x 3.90 mm body, 1.27 mm pitch, no exposed pad",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "cite": [
+   "L1850: OPA2388IDR Active Production SOIC (D) | 8",
+   "L225: Figure 5-3. OPA2388 8-Pin SOIC (D) Package and",
+   "L35: SOIC (8) 4.90 mm × 3.90 mm",
+   "L36: OPA2388",
+   "L2645: D0008A",
+   "L2658: 6X .050",
+   "L2659: [1.27]",
+   "L2667: [4.81-5.00]",
+   "L2678: [3.81-3.98]"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT A",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L251: OUT A 1 1 O Output, channel A"
+  },
+  {
+   "num": "2",
+   "name": "-IN A",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L243: –IN A 2 2 I Inverting input, channel A"
+  },
+  {
+   "num": "3",
+   "name": "+IN A",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L247: +IN A 3 3 I Noninverting input, channel A"
+  },
+  {
+   "num": "4",
+   "name": "V-",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L255: V– 4 11 — Negative (lowest) power supply"
+  },
+  {
+   "num": "5",
+   "name": "+IN B",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L248: +IN B 5 5 I Noninverting input, channel B"
+  },
+  {
+   "num": "6",
+   "name": "-IN B",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L244: –IN B 6 6 I Inverting input, channel B"
+  },
+  {
+   "num": "7",
+   "name": "OUT B",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L252: OUT B 7 7 O Output, channel B"
+  },
+  {
+   "num": "8",
+   "name": "V+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L256: V+ 8 4 — Positive (highest) power supply"
+  }
+ ],
+ "supplies": {
+  "V+": {
+   "vmin": 2.5,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L301: Single-supply 2.5 5.5",
+    "L271: Single-supply 6",
+    "L302: Supply voltage, VS = (V+) – (V–) V",
+    "L303: Dual-supply ±1.25 ±2.75",
+    "L272: Supply voltage VS = (V+) – (V–) V",
+    "L273: Dual-supply ±3"
+   ],
+   "relative_to": "V-"
+  },
+  "V-": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "cite": [
+    "not stated separately: the sheet specifies only VS = (V+) - (V-), entered under V+ (2.5 V to 5.5 V single supply, or +/-1.25 V to +/-2.75 V dual; absolute maximum 6 V, or +/-3 V)",
+    "L302: Supply voltage, VS = (V+) – (V–) V",
+    "L255: V– 4 11 — Negative (lowest) power supply"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "V+": {
+   "typ_ma": 1.9,
+   "max_ma": 2.6,
+   "cond": "PER AMPLIFIER, as the sheet gives it ('Quiescent current per amplifier'); the package holds two and no per-package figure is given. VS = +/-2.75 V (5.5 V), IO = 0 A, 25 C; the same 1.9 typ, 2.6 max over -40 C to +125 C. At VS = +/-1.25 V (2.5 V): 1.7 typ, 2.4 max per amplifier",
+   "cite": [
+    "L522: IO = 0 A 1.9 2.6",
+    "L523: VS = ±2.75 V (VS = 5.5 V)",
+    "L524: 1.9 2.6",
+    "L517: IO = 0 A 1.7 2.4",
+    "L518: VS = ±1.25 V (VS = 2.5 V)",
+    "L519: 1.7 2.4",
+    "L520: Quiescent current per",
+    "L521: IQ mA"
+   ]
+  },
+  "V-": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given separately: the quiescent current is specified once, per amplifier (see V+)",
+   "cite": "not stated separately: see V+"
+  }
+ },
+ "defaults": "no registers and no logic pins; the amplifier is operational when the supply is above 2.5 V, and needs about 1 ms after power-up to reach its specified offset | L1370: At power-up, the amplifier requires approximately 1 ms to achieve the specified VOS accuracy. | L1381: The OPA388 has a single functional mode and is operational when the power-supply voltage is greater than 2.5 V (±1.25 V).",
+ "sequencing": null,
+ "traps": [
+  "L1330: Input voltages exceeding the power supplies, however, can cause excessive current to flow into or out of the input pins. Momentary voltages greater than the power supply can be tolerated if the input current is limited to 10 mA. => the inputs conduct when taken beyond a rail. The sheet has no separate statement for the supply at 0 V: then any driven input is 'exceeding the power supplies', and its current must be limited to 10 mA (absolute maximum, L277)",
+  "L1335: required if input voltage exceeds supply rails by > 0.3V. +5V => (the quote is the note of Figure 7-3, and runs on into the figure's supply label) a current-limiting resistor is required when an input can go more than 0.3 V beyond a rail; the figure draws 5 kOhm and '10 mA max' (L1340)",
+  "L274: Common-mode (V–) – 0.5 (V+) + 0.5 Voltage V Signal input pins Differential (V+) – (V–) + 0.2 => absolute maximum on an input: 0.5 V beyond either rail; differential (V+) - (V-) + 0.2 V; input current 10 mA (L277)",
+  "L1354: This differential input voltage results in activation of parasitic diodes inside the front-end input chopping switches that combine with 10-kΩ electromagnetic interference (EMI) filter resistors to create the equivalent circuit shown in Figure 7-4. => there is a clamp between the two inputs behind series resistors: when the loop is open or the output is on a rail (comparator use, overload) a differential input voltage draws input current well above the 30 pA of normal operation (L1350, L1351). The text says 10 kOhm resistors; Figure 7-4 itself is drawn with 100 Ohm (PDF page 20; '100 W' in the text, L1358)",
+  "L1277: Supply voltages greater than 7 V can permanently damage the device (see the Absolute Maximum Ratings table). => this sentence contradicts the table it points to, which gives 6 V single supply, +/-3 V dual (L271, L273): 6 V is entered as the absolute maximum",
+  "L1402: The OPAx388 is a unity-gain stable, precision operational amplifier family free from unexpected output and phase reversal. => no phase reversal (Figure 6-27) and unity-gain stable, by the sheet's statement; this sentence is in section 8, which TI marks as not part of the specification (L1396)",
+  "L512: CLOAD Capacitive load drive See Figure 6-26 Open-loop output ZO f = 1 MHz, IO = 0 A, see Figure 6-25 100 Ω => no capacitive-load limit is given as a number: only the overshoot curve of Figure 6-26 (overshoot rises with load, read from the PDF page 15 at about 60 % at 1000 pF in gain +1) and an open-loop output impedance of 100 Ohm at 1 MHz. The typical curves are taken with CL = 100 pF (L536). No isolation-resistor advice appears in the sheet",
+  "L278: Output short circuit(2) Continuous Continuous Operating, TA –55 150 => the continuous short-circuit rating is qualified by footnote 2 (L287): short to ground, one amplifier per package; short-circuit current +/-60 mA typ at 5.5 V (L509)",
+  "L1368: The OPA388 family of operational amplifiers uses an auto-calibration technique with a time-continuous, 200-kHz operational amplifier in the signal path. This amplifier is zero-corrected every 5 µs using a proprietary technique. => the auto-zero runs every 5 us (200 kHz); the sheet says the design 'has no aliasing or flicker noise' (L1370, L1371) and gives no figure for chopping residue",
+  "L1370: At power-up, the amplifier requires approximately 1 ms to achieve the specified VOS accuracy. => offset is not within specification for about 1 ms after the supply comes up",
+  "L388: ±30 ±350 TA = 0°C to +85°C ±400 RIN = 100 kΩ, OPA388, OPA2388 => (the quote runs across the table's cells) input bias current is specified with RIN = 100 kOhm: 30 pA typ, 350 pA max at 25 C, 400 pA max from 0 C to 85 C, 700 pA max from -40 C to 125 C; input offset current 700 pA max at 25 C, 800 pA over temperature (L402 to L406)",
+  "L1694: Following these guidelines reduces the likelihood of junctions being at different temperatures, which can cause thermoelectric voltage drift of 0.1 µV/°C or higher, depending on materials used. => thermocouple effects at the board can exceed the amplifier's own drift (0.05 uV/C max, L368): keep the two input paths thermally alike",
+  "L1684: Place a 0.1-µF capacitor closely across the supply pins. These guidelines must be applied => 0.1 uF across V+ and V-, close to the pins",
+  "L1378: The filter is designed for a cutoff frequency of approximately 20 MHz (–3 dB), with a rolloff of 20 dB per decade. => the inputs have an internal EMI low-pass filter, common-mode and differential; EMIRR is given only as a curve (Figure 6-38)"
+ ],
+ "figures": {
+  "supply range, single supply": {
+   "value": [
+    2.5,
+    5.5
+   ],
+   "unit": "V, min and max",
+   "cond": "VS = (V+) - (V-)",
+   "cite": [
+    "L301: Single-supply 2.5 5.5",
+    "L302: Supply voltage, VS = (V+) – (V–) V"
+   ]
+  },
+  "supply range, dual supply": {
+   "value": [
+    1.25,
+    2.75
+   ],
+   "unit": "V each side, min and max (written +/-1.25 and +/-2.75)",
+   "cond": "",
+   "cite": [
+    "L303: Dual-supply ±1.25 ±2.75",
+    "L302: Supply voltage, VS = (V+) – (V–) V"
+   ]
+  },
+  "absolute maximum supply, single supply": {
+   "value": 6,
+   "unit": "V",
+   "cond": "VS = (V+) - (V-)",
+   "cite": [
+    "L271: Single-supply 6",
+    "L272: Supply voltage VS = (V+) – (V–) V"
+   ]
+  },
+  "absolute maximum supply, dual supply": {
+   "value": 3,
+   "unit": "V each side (written +/-3)",
+   "cond": "",
+   "cite": [
+    "L273: Dual-supply ±3",
+    "L272: Supply voltage VS = (V+) – (V–) V"
+   ]
+  },
+  "supply voltage that can damage, per section 7.3.1": {
+   "value": 7,
+   "unit": "V",
+   "cond": "contradicts the absolute-maximum table (6 V)",
+   "cite": "L1277: Supply voltages greater than 7 V can permanently damage"
+  },
+  "input common-mode voltage range": {
+   "value": [
+    -0.1,
+    0.1
+   ],
+   "unit": "V: min below V-, max above V+",
+   "cond": "written (V-) - 0.1 to (V+) + 0.1",
+   "cite": "L428: VCM (V–) – 0.1 (V+) + 0.1 V"
+  },
+  "absolute maximum input voltage, common-mode": {
+   "value": [
+    -0.5,
+    0.5
+   ],
+   "unit": "V: min below V-, max above V+",
+   "cond": "written (V-) - 0.5 to (V+) + 0.5",
+   "cite": [
+    "L274: Common-mode (V–) – 0.5 (V+) + 0.5",
+    "L276: Signal input pins"
+   ]
+  },
+  "absolute maximum input voltage, differential": {
+   "value": 0.2,
+   "unit": "V above (V+) - (V-)",
+   "cond": "written (V+) - (V-) + 0.2, in the MAX column",
+   "cite": "L276: Signal input pins Differential (V+) – (V–) + 0.2"
+  },
+  "absolute maximum input current": {
+   "value": 10,
+   "unit": "mA, either sign",
+   "cond": "signal input pins",
+   "cite": [
+    "L277: Current ±10 mA",
+    "L276: Signal input pins"
+   ]
+  },
+  "input over-rail voltage above which a current-limiting resistor is required": {
+   "value": 0.3,
+   "unit": "V",
+   "cond": "note of Figure 7-3",
+   "cite": [
+    "L1336: exceeds supply rails by",
+    "L1337: > 0.3V."
+   ]
+  },
+  "input current limit for momentary over-rail voltages": {
+   "value": 10,
+   "unit": "mA",
+   "cond": "",
+   "cite": "L1332: supply can be tolerated if the input current is limited to 10 mA."
+  },
+  "output swing from positive rail, no load": {
+   "value": 15,
+   "unit": "mV max (1 typ)",
+   "cond": "25 C",
+   "cite": [
+    "L500: No load 1 15",
+    "L503: Voltage output swing"
+   ]
+  },
+  "output swing from positive rail, RLOAD = 10 kOhm": {
+   "value": 20,
+   "unit": "mV max (5 typ)",
+   "cond": "25 C, load to VS / 2",
+   "cite": [
+    "L501: Positive rail RLOAD = 10 kΩ 5 20",
+    "L503: Voltage output swing"
+   ]
+  },
+  "output swing from positive rail, RLOAD = 2 kOhm": {
+   "value": 50,
+   "unit": "mV max (20 typ)",
+   "cond": "25 C, load to VS / 2",
+   "cite": [
+    "L502: RLOAD = 2 kΩ 20 50",
+    "L503: Voltage output swing"
+   ]
+  },
+  "output swing from negative rail, no load": {
+   "value": 15,
+   "unit": "mV max (5 typ)",
+   "cond": "25 C",
+   "cite": [
+    "L504: VO No load 5 15 mV",
+    "L505: from rail"
+   ]
+  },
+  "output swing from negative rail, RLOAD = 10 kOhm": {
+   "value": 20,
+   "unit": "mV max (10 typ)",
+   "cond": "25 C, load to VS / 2",
+   "cite": [
+    "L506: Negative rail RLOAD = 10 kΩ 10 20",
+    "L505: from rail"
+   ]
+  },
+  "output swing from negative rail, RLOAD = 2 kOhm": {
+   "value": 60,
+   "unit": "mV max (40 typ)",
+   "cond": "25 C, load to VS / 2",
+   "cite": [
+    "L507: RLOAD = 2 kΩ 40 60",
+    "L505: from rail"
+   ]
+  },
+  "output swing from either rail over temperature, RLOAD = 10 kOhm": {
+   "value": 25,
+   "unit": "mV max (10 typ)",
+   "cond": "TA = -40 C to +125 C, both rails",
+   "cite": "L508: TA = –40°C to +125°C, both rails, RLOAD = 10 kΩ 10 25"
+  },
+  "short-circuit current, VS = 5.5 V": {
+   "value": 60,
+   "unit": "mA typ, either sign",
+   "cond": "",
+   "cite": [
+    "L509: VS = 5.5 V ±60 mA",
+    "L510: ISC Short-circuit current"
+   ]
+  },
+  "short-circuit current, VS = 2.5 V": {
+   "value": 30,
+   "unit": "mA typ, either sign",
+   "cond": "",
+   "cite": [
+    "L511: VS = 2.5 V ±30 mA",
+    "L510: ISC Short-circuit current"
+   ]
+  },
+  "quiescent current per amplifier, VS = 5.5 V": {
+   "value": 2.6,
+   "unit": "mA max (1.9 typ)",
+   "cond": "IO = 0 A, 25 C; the same limits over -40 C to +125 C",
+   "cite": [
+    "L522: IO = 0 A 1.9 2.6",
+    "L523: VS = ±2.75 V (VS = 5.5 V)",
+    "L524: 1.9 2.6",
+    "L520: Quiescent current per"
+   ]
+  },
+  "quiescent current per amplifier, VS = 2.5 V": {
+   "value": 2.4,
+   "unit": "mA max (1.7 typ)",
+   "cond": "IO = 0 A, 25 C; the same limits over -40 C to +125 C",
+   "cite": [
+    "L517: IO = 0 A 1.7 2.4",
+    "L518: VS = ±1.25 V (VS = 2.5 V)",
+    "L519: 1.7 2.4",
+    "L520: Quiescent current per"
+   ]
+  },
+  "input offset voltage": {
+   "value": 5,
+   "unit": "uV max, either sign (0.25 typ)",
+   "cond": "25 C, OPA388 and OPA2388",
+   "cite": [
+    "L363: OPA388, OPA2388 ±0.25 ±5",
+    "L365: VOS Input offset voltage µV"
+   ]
+  },
+  "input offset voltage over temperature": {
+   "value": 7.5,
+   "unit": "uV max, either sign",
+   "cond": "TA = -40 C to +125 C, OPA388 and OPA2388",
+   "cite": [
+    "L366: TA = –40°C to +125°C OPA388, OPA2388 ±7.5",
+    "L365: VOS Input offset voltage µV"
+   ]
+  },
+  "input offset voltage drift": {
+   "value": 0.05,
+   "unit": "uV/C max, either sign (0.005 typ)",
+   "cond": "TA = -40 C to +125 C, OPA388 and OPA2388",
+   "cite": [
+    "L368: TA = –40°C to +125°C OPA388, OPA2388 ±0.005 ±0.05",
+    "L369: dVOS/dT Input offset voltage drift µV/°C"
+   ]
+  },
+  "power-supply rejection": {
+   "value": 1,
+   "unit": "uV/V max, either sign (0.1 typ)",
+   "cond": "TA = -40 C to +125 C, OPA388 and OPA2388",
+   "cite": [
+    "L372: Power-supply rejection OPA388, OPA2388 ±0.1 ±1",
+    "L373: PSRR TA = –40°C to +125°C µV/V"
+   ]
+  },
+  "input bias current, 25 C": {
+   "value": 350,
+   "unit": "pA max, either sign (30 typ)",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L388: ±30 ±350",
+    "L390: RIN = 100 kΩ, OPA388, OPA2388",
+    "L394: IB Input bias current",
+    "L401: pA"
+   ]
+  },
+  "input bias current, 0 C to 85 C": {
+   "value": 400,
+   "unit": "pA max, either sign",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L389: TA = 0°C to +85°C ±400",
+    "L390: RIN = 100 kΩ, OPA388, OPA2388"
+   ]
+  },
+  "input bias current, -40 C to 125 C": {
+   "value": 700,
+   "unit": "pA max, either sign",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L392: ±700",
+    "L391: TA = –40°C to",
+    "L393: +125°C",
+    "L390: RIN = 100 kΩ, OPA388, OPA2388"
+   ]
+  },
+  "input offset current, 25 C": {
+   "value": 700,
+   "unit": "pA max, either sign",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L402: ±700",
+    "L404: RIN = 100 kΩ, OPA388, OPA2388",
+    "L408: IOS Input offset current"
+   ]
+  },
+  "input offset current, 0 C to 85 C": {
+   "value": 800,
+   "unit": "pA max, either sign",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L403: TA = 0°C to +85°C ±800",
+    "L404: RIN = 100 kΩ, OPA388, OPA2388"
+   ]
+  },
+  "input offset current, -40 C to 125 C": {
+   "value": 800,
+   "unit": "pA max, either sign",
+   "cond": "RIN = 100 kOhm, OPA388 and OPA2388",
+   "cite": [
+    "L406: ±800",
+    "L405: TA = –40°C to",
+    "L407: +125°C",
+    "L404: RIN = 100 kΩ, OPA388, OPA2388"
+   ]
+  },
+  "input voltage noise, 0.1 Hz to 10 Hz": {
+   "value": 0.14,
+   "unit": "uV peak to peak, typ",
+   "cond": "",
+   "cite": "L416: EN Input voltage noise f = 0.1 Hz to 10 Hz 0.14 µVPP"
+  },
+  "input voltage noise density, 10 Hz": {
+   "value": 7,
+   "unit": "nV/rtHz typ",
+   "cond": "",
+   "cite": [
+    "L417: f = 10 Hz 7",
+    "L420: eN nV/√Hz"
+   ]
+  },
+  "input voltage noise density, 100 Hz": {
+   "value": 7,
+   "unit": "nV/rtHz typ",
+   "cond": "",
+   "cite": [
+    "L419: Input voltage noise f = 100 Hz 7",
+    "L420: eN nV/√Hz"
+   ]
+  },
+  "input voltage noise density, 1 kHz": {
+   "value": 7,
+   "unit": "nV/rtHz typ",
+   "cond": "",
+   "cite": [
+    "L421: density f = 1 kHz 7",
+    "L420: eN nV/√Hz"
+   ]
+  },
+  "input voltage noise density, 10 kHz": {
+   "value": 7,
+   "unit": "nV/rtHz typ",
+   "cond": "",
+   "cite": [
+    "L422: f = 10 kHz 7",
+    "L420: eN nV/√Hz"
+   ]
+  },
+  "input current noise density, 1 kHz": {
+   "value": 100,
+   "unit": "fA/rtHz typ",
+   "cond": "",
+   "cite": [
+    "L424: IN f = 1 kHz 100 fA/√Hz",
+    "L423: Input current noise"
+   ]
+  },
+  "CMRR, VS = +/-1.25 V": {
+   "value": 124,
+   "unit": "dB min (138 typ)",
+   "cond": "(V-) - 0.1 V < VCM < (V+) + 0.1 V, 25 C, OPA388 and OPA2388",
+   "cite": [
+    "L431: V OPA388, 124 138",
+    "L430: VS = ±1.25",
+    "L432: OPA2388",
+    "L433: (V–) – 0.1 V < VCM < (V+) + 0.1 V"
+   ]
+  },
+  "CMRR, VS = +/-2.75 V": {
+   "value": 124,
+   "unit": "dB min (140 typ)",
+   "cond": "(V-) - 0.1 V < VCM < (V+) + 0.1 V, 25 C",
+   "cite": [
+    "L437: VS = ±2.75 V 124 140",
+    "L433: (V–) – 0.1 V < VCM < (V+) + 0.1 V"
+   ]
+  },
+  "CMRR over temperature, VS = +/-1.25 V": {
+   "value": 114,
+   "unit": "dB min (134 typ)",
+   "cond": "(V-) < VCM < (V+) + 0.1 V, TA = -40 C to +125 C, OPA388 and OPA2388",
+   "cite": [
+    "L441: V OPA388, 114 134",
+    "L439: CMRR VS = ±1.25 dB",
+    "L442: (V–) < VCM < (V+) + 0.1 V, OPA2388",
+    "L443: TA = –40°C to +125°C"
+   ]
+  },
+  "CMRR over temperature, VS = +/-2.75 V": {
+   "value": 124,
+   "unit": "dB min (140 typ)",
+   "cond": "(V-) - 0.05 V < VCM < (V+) + 0.1 V, TA = -40 C to +125 C",
+   "cite": [
+    "L448: VS = ±2.75 V 124 140",
+    "L447: (V–) – 0.05 V < VCM < (V+) + 0.1 V,",
+    "L449: TA = –40°C to +125°C"
+   ]
+  },
+  "differential input impedance": {
+   "value": 100,
+   "unit": "MOhm typ, in parallel with 2 pF",
+   "cond": "",
+   "cite": "L452: zid 100 || 2 MΩ || pF"
+  },
+  "common-mode input impedance": {
+   "value": 60,
+   "unit": "TOhm typ, in parallel with 4.5 pF",
+   "cond": "",
+   "cite": "L455: zic 60 || 4.5 TΩ || pF"
+  },
+  "open-loop gain, RLOAD = 10 kOhm": {
+   "value": 126,
+   "unit": "dB min (148 typ)",
+   "cond": "(V-) + 0.15 V < VO < (V+) - 0.15 V, 25 C",
+   "cite": "L471: (V–) + 0.15 V < VO < (V+) – 0.15 V, RLOAD = 10 kΩ 126 148"
+  },
+  "open-loop gain over temperature, RLOAD = 10 kOhm": {
+   "value": 120,
+   "unit": "dB min (126 typ)",
+   "cond": "(V-) + 0.15 V < VO < (V+) - 0.15 V, TA = -40 C to +125 C, OPA388 and OPA2388",
+   "cite": [
+    "L473: RLOAD = 10 kΩ, OPA388, OPA2388 120 126",
+    "L472: (V–) + 0.15 V < VO < (V+) – 0.15 V,",
+    "L474: TA = –40°C to +125°C"
+   ]
+  },
+  "open-loop gain, RLOAD = 2 kOhm": {
+   "value": 126,
+   "unit": "dB min (148 typ)",
+   "cond": "(V-) + 0.25 V < VO < (V+) - 0.25 V, 25 C",
+   "cite": "L478: (V–) + 0.25 V < VO < (V+) – 0.25 V, RLOAD = 2 kΩ 126 148"
+  },
+  "open-loop gain, RLOAD = 2 kOhm, 0.30 V from the rails": {
+   "value": 120,
+   "unit": "dB min (148 typ)",
+   "cond": "(V-) + 0.30 V < VO < (V+) - 0.30 V, OPA388 and OPA2388; no temperature condition is printed on this row",
+   "cite": [
+    "L480: OPA388, OPA2388 120 148",
+    "L479: (V–) + 0.30 V < VO < (V+) – 0.30 V,",
+    "L481: RLOAD = 2 kΩ"
+   ]
+  },
+  "gain bandwidth (unity-gain bandwidth)": {
+   "value": 10,
+   "unit": "MHz typ",
+   "cond": "",
+   "cite": "L486: GBW Unity-gain bandwidth 10 MHz"
+  },
+  "slew rate": {
+   "value": 5,
+   "unit": "V/us typ",
+   "cond": "G = 1, 4-V step",
+   "cite": "L487: SR Slew rate G = 1, 4-V step 5 V/µs"
+  },
+  "THD + noise": {
+   "value": 0.0005,
+   "unit": "% typ",
+   "cond": "G = 1, f = 1 kHz, VO = 1 VRMS",
+   "cite": [
+    "L489: THD+N G = 1, f = 1 kHz, VO = 1 VRMS 0.0005%",
+    "L488: Total harmonic"
+   ]
+  },
+  "settling time to 0.1 %": {
+   "value": 0.75,
+   "unit": "us typ",
+   "cond": "VS = +/-2.5 V, G = 1, 1-V step",
+   "cite": [
+    "L492: To 0.1% 0.75 µs",
+    "L491: VS = ±2.5 V, G = 1,",
+    "L493: 1-V step"
+   ]
+  },
+  "settling time to 0.01 %": {
+   "value": 2,
+   "unit": "us typ",
+   "cond": "VS = +/-2.5 V, G = 1, 1-V step",
+   "cite": [
+    "L496: To 0.01% 2 µs",
+    "L495: VS = ±2.5 V, G = 1,",
+    "L497: 1-V step"
+   ]
+  },
+  "overload recovery time": {
+   "value": 10,
+   "unit": "us typ",
+   "cond": "VIN x G = VS",
+   "cite": "L498: tOR Overload recovery time VIN × G = VS 10 µs"
+  },
+  "open-loop output impedance": {
+   "value": 100,
+   "unit": "Ohm typ",
+   "cond": "f = 1 MHz, IO = 0 A",
+   "cite": "L514: ZO f = 1 MHz, IO = 0 A, see Figure 6-25 100 Ω"
+  },
+  "capacitive load drive": {
+   "value": null,
+   "unit": "",
+   "cond": "no number: the table says 'See Figure 6-26' (small-signal overshoot vs capacitive load)",
+   "cite": "L512: CLOAD Capacitive load drive See Figure 6-26"
+  },
+  "small-signal overshoot at 100 pF, G = +1 (graph reading)": {
+   "value": 27,
+   "unit": "%, approximately; read by eye from Figure 6-26 on the rendered PDF page 15",
+   "cond": "10-mV step, VS = +/-2.5 V; G = -1 reads about 30 %",
+   "cite": [
+    "L1038: Figure 6-26. Small-Signal Overshoot vs Capacitive Load (10-mV",
+    "L1021: Overshoot (%)",
+    "L1033: Capacitive Load (pF)"
+   ]
+  },
+  "small-signal overshoot at 1000 pF, G = +1 (graph reading)": {
+   "value": 61,
+   "unit": "%, approximately; read by eye from Figure 6-26 on the rendered PDF page 15",
+   "cond": "10-mV step, VS = +/-2.5 V; G = -1 reads about 82 %",
+   "cite": [
+    "L1038: Figure 6-26. Small-Signal Overshoot vs Capacitive Load (10-mV",
+    "L1021: Overshoot (%)",
+    "L1033: Capacitive Load (pF)"
+   ]
+  },
+  "EMI input filter cutoff": {
+   "value": 20,
+   "unit": "MHz, approximately (-3 dB), 20 dB per decade",
+   "cond": "internal, common-mode and differential",
+   "cite": "L1378: The filter is designed for a cutoff frequency of approximately 20 MHz (–3 dB), with a rolloff of 20 dB per decade."
+  },
+  "EMIRR IN+ at 1000 MHz (graph reading)": {
+   "value": 65,
+   "unit": "dB, approximately; read by eye from Figure 6-38 on the rendered PDF page 17",
+   "cond": "PRF = -10 dBm; about 25 dB at 10 MHz and about 45 dB at 100 MHz on the same curve",
+   "cite": [
+    "L1211: Figure 6-38. EMIRR vs Frequency",
+    "L1195: EMIRR IN+ (dB)",
+    "L1210: PRF = –10 dBm"
+   ]
+  },
+  "auto-zero (chopping) correction period": {
+   "value": 5,
+   "unit": "us",
+   "cond": "the sheet also calls the signal-path amplifier '200-kHz'",
+   "cite": "L1369: This amplifier is zero-corrected every 5 µs using a proprietary technique."
+  },
+  "auto-zero (chopping) frequency": {
+   "value": 200,
+   "unit": "kHz",
+   "cond": "as the sheet words it: 'a time-continuous, 200-kHz operational amplifier in the signal path'",
+   "cite": "L1368: uses an auto-calibration technique with a time-continuous, 200-kHz"
+  },
+  "time after power-up to reach specified offset": {
+   "value": 1,
+   "unit": "ms, approximately",
+   "cond": "",
+   "cite": "L1370: At power-up, the amplifier requires approximately 1 ms to achieve the specified VOS accuracy."
+  },
+  "supply bypass capacitor": {
+   "value": 0.1,
+   "unit": "uF",
+   "cond": "across the supply pins, close to them",
+   "cite": "L1684: Place a 0.1-µF capacitor closely across the supply pins."
+  },
+  "input clamp series resistance, text of 7.3.3": {
+   "value": 10,
+   "unit": "kOhm",
+   "cond": "'10-kOhm EMI filter resistors'; Figure 7-4 is drawn with 100 Ohm instead",
+   "cite": "L1355: of parasitic diodes inside the front-end input chopping switches that combine with 10-kΩ electromagnetic"
+  },
+  "input clamp series resistance, Figure 7-4": {
+   "value": 100,
+   "unit": "Ohm",
+   "cond": "as drawn (PDF page 20); the text file renders the ohm sign as W",
+   "cite": "L1358: 100 W Clamp"
+  },
+  "thermal resistance junction to ambient": {
+   "value": 120.0,
+   "unit": "C/W",
+   "cond": "OPA2388 D (SOIC), the first numeric column of 6.5",
+   "cite": [
+    "L335: RθJA Junction-to-ambient thermal resistance 120.0",
+    "L333: THERMAL METRIC(1) D (SOIC)",
+    "L331: 6.5 Thermal Information: OPA2388"
+   ]
+  },
+  "ESD, human-body model": {
+   "value": 4000,
+   "unit": "V, either sign",
+   "cond": "",
+   "cite": "L291: Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1) ±4000"
+  },
+  "specified temperature range": {
+   "value": [
+    -40,
+    125
+   ],
+   "unit": "C, min and max",
+   "cond": "",
+   "cite": "L304: Specified temperature –40 125 °C"
+  }
+ },
+ "notes": "OPA2388 in D (SOIC-8): pin numbers are from the 'OPA2388 D (SOIC), DGK (VSSOP)' column of the table 'Pin Functions: OPA2388 and OPA4388' (the OPA4388 column and the OPA388 table differ) and agree with Figure 5-3 as rendered on PDF page 5. Names: the sheet writes –IN A, –IN B and V– with a dash that is written '-' here (the text of the figure even shows them as a plus-minus sign). Supplies as written by the sheet: VS = (V+) - (V-), 2.5 V to 5.5 V single supply or +/-1.25 V to +/-2.75 V dual, absolute maximum 6 V or +/-3 V. That range of (V+) - (V-) is entered under V+; V- has nulls, with the explanation in its cite. Section 7.3.1 says 'greater than 7 V can permanently damage' against the table's 6 V: 6 is entered. There are no logic pins: logic is empty, and the inputs' limits are under figures and traps. The supply current is PER AMPLIFIER, as the sheet gives it (two amplifiers in the package). Rows marked 'OPA388, OPA2388' are used; OPA4388 rows are not. The sheet has no statement for the supply at 0 V (no I-off, no 'inputs may exceed the supply when unpowered'); what it says is that inputs beyond the rails conduct and must be limited to 10 mA. No sequencing or supply-ramp statement (searched for sequenc, ramp, power-up, slew of the supply): sequencing is null. Capacitive load: no limit given, only Figure 6-26; the two overshoot figures and the EMIRR figure are my readings by eye of the rendered PDF pages 15 and 17, approximate, and no other value in this file is a graph reading. In figures, a value given as 'max (x typ)' is the maximum, with the typical in the unit string. The KiCad footprint is the stock generic SOIC-8 (JEDEC MS-012 AA, which the D0008A drawing references); it was chosen by name and size, not checked pad by pad."
+}

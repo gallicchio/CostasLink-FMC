@@ -1,0 +1,571 @@
+#!/usr/bin/env python3
+"""The radio's blocks (PLAN.md sections 3.3 to 3.9; docs/DESIGN_NOTES.md sections 6 to 12).
+
+References: 5xx the synthesizers, 6xx the reference and the loops, 7xx the transmitter, 8xx the receiver and its
+arms, 9xx the comparators, the fast ADC and the threshold DACs, 10xx the detector inputs, 11xx the trigger outputs,
+12xx housekeeping (expanders, telemetry, LEDs), 13xx the antenna jacks and their mast feeds.
+
+Values that are not settled yet carry the word "provisional" in their comment, with what settles them.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lib                                                              # noqa: E402
+
+R, C, L, FB = lib.R, lib.C, lib.L, lib.FB
+DCB = "100p"         # an RF DC block: 100 pF C0G 0402, as the PMA3 and ADL5375 data sheets' own circuits use
+CHOKE = "6n8"        # the mast feed's choke at the line, 0402 wire-wound (LQW15AN6N8G80D, 1.45 A)
+SW_BLK = "47p"       # the RF switch's blocks: "CBL = 47 pF for >1 GHz" (SKY13370, APPLICATION_FACTS_RF.md)
+
+
+def decouple(c, ref, rail, vals=("100n",)):
+    """Capacitors from a supply pin to ground: ref is the first reference, numbered up from there."""
+    n = int(ref[1:])
+    for i, v in enumerate(vals):
+        c.two("C%d" % (n + i), C(v, "0603" if v in ("4u7", "10u") else "0402"), rail, "GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def synth(c):
+    """Two MAX2871 synthesizers, rev A's circuit (DESIGN_NOTES.md 12): the receive one on the VCXO, the transmit
+    one on the TCXO or REF IN. Output A, differential, to the demodulator's or modulator's LO through 27 nH pull-ups
+    at the pins and 1.5 pF blocks; output B unused (off in its register at power-up)."""
+    c.block = "synth"
+    for base, k, rail, le, ld in ((500, "RX", "3V3_PLL_RX", "CS_SYN_RX_N", "LD_RX"),
+                                  (520, "TX", "3V3_PLL_TX", "CS_SYN_TX_N", "LD_TX")):
+        u = "U%d" % base
+        c.add(u, lib.ic("max2871"), CLK="SCLK", DATA="MOSI", LE=le, CE="CE_" + k, SW=None, CP_OUT="CP_" + k,
+              VCC_CP=rail, VCC_PLL=rail, VCC_RF=rail, VCC_VCO=rail, VCC_DIG=rail, VCC_SD=rail,
+              GND_CP="GND", GND_PLL="GND", GND_RF="GND", GND_VCO="GND", GND_TUNE="GND", GND_DIG="GND", GND_SD="GND",
+              EP="GND", RFOUTA_P="RFA_P_" + k, RFOUTA_N="RFA_N_" + k, RFOUTB_P=rail, RFOUTB_N=rail,   # unused: "tied directly to VCC_RF"
+              NOISE_FILT="NF_" + k, TUNE="TUNE_" + k, RSET="RSET_" + k, BIAS_FILT="BF_" + k, REG="REG_" + k,
+              LD=ld, RFOUT_EN="RFEN_" + k, REF_IN="REFIN_" + k, MUX=None)
+        b = base
+        for i in range(6):                                   # one 100 nF at each of the six supply pins
+            c.two("C%d" % (b + 1 + i), C("100n"), rail, "GND")
+        c.two("C%d" % (b + 7), C("10u", "0603"), rail, "GND")
+        c.two("R%d" % (b + 1), R("10k"), rail, "CE_" + k)
+        c.two("R%d" % (b + 2), R("10k"), rail, "RFEN_" + k)
+        c.two("R%d" % (b + 3), R("5k1"), "RSET_" + k, "GND")
+        c.two("C%d" % (b + 8), C("1u"), "NF_" + k, "GND")
+        c.two("C%d" % (b + 9), C("1u"), "BF_" + k, "GND")
+        c.two("C%d" % (b + 10), C("1u"), "REG_" + k, "GND")
+        # the loop filter: 80 kHz at a 25 MHz phase detector (rev A's values)
+        c.two("C%d" % (b + 11), C("390p"), "CP_" + k, "GND")
+        c.two("R%d" % (b + 4), R("820R"), "CP_" + k, "LF_" + k)
+        c.two("C%d" % (b + 12), C("6n8"), "LF_" + k, "GND")
+        c.two("R%d" % (b + 5), R("2k"), "CP_" + k, "TUNE_" + k)
+        c.two("C%d" % (b + 13), C("160p"), "TUNE_" + k, "GND")
+        c.two("C%d" % (b + 14), C("100n"), "REF_" + k, "REFIN_" + k)
+        # output A: a pull-up at each pin, a block to the LO line. The synthesizer's + output drives the mixer's - LO
+        # input and its - the +: two chips with pins numbered the same way round, side by side on one face, meet pin
+        # for opposite pin, so the pair would otherwise cross (a via in a 5.8 GHz line; 2026-11-26, LO_RX_N and both
+        # LO_TX lines had needed one). The LO's sign is free: it turns I and Q both over (the demodulator), or the
+        # carrier's phase by 180 degrees (the modulator); the Costas loop's I x Q and a BPSK decision are blind to it.
+        c.two("L%d" % (b + 1), L("27n", "0402"), rail, "RFA_P_" + k)
+        c.two("L%d" % (b + 2), L("27n", "0402"), rail, "RFA_N_" + k)
+        c.two("C%d" % (b + 15), C("1p5"), "RFA_P_" + k, "LO_%s_N" % k)
+        c.two("C%d" % (b + 16), C("1p5"), "RFA_N_" + k, "LO_%s_P" % k)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def clocks(c):
+    """The references (DESIGN_NOTES.md 12): TCXO and VCXO at 25 MHz; REF IN squared; a switch choosing the transmit
+    synthesizer's reference (TCXO or REF IN), which also leaves on REF OUT; a buffer that sends either reference to
+    the carrier's clock pair as LVDS; the VCXO's control from a DAC or from the analog loop; the 1 pps input; the
+    fast ADC's own oscillator."""
+    c.block = "clocks"
+    c.add("Y600", lib.ic("tcxo25"), VCC="3V3_PLL_TX", GND="GND", OUT="TCXO_OUT", **{"E/D_NC": "3V3_PLL_TX"})
+    c.two("C600", C("100n"), "3V3_PLL_TX", "GND")
+    c.add("Y610", lib.ic("vcxo25"), VDD="3V3_PLL_RX", GND="GND", OUT="VCXO_OUT", VC="VCXO_VC")
+    c.two("C610", C("100n"), "3V3_PLL_RX", "GND")
+    c.two("R611", R("33R"), "VCXO_OUT", "REF_RX")                 # the receive synthesizer's reference, always
+    c.two("C611", C("10n"), "VCXO_VC", "GND")
+
+    # REF IN: 50 ohm, AC coupled, biased at the Schmitt buffer's middle. +7 to +13 dBm of sine (provisional range)
+    c.add("J650", lib.sma_edge(), SIG="REFIN_JACK", GND="GND")            # on the front edge (Prompt 10)
+    c.two("R650", R("49R9"), "REFIN_JACK", "GND")
+    c.two("C650", C("100n"), "REFIN_JACK", "REFIN_AC")
+    # the squarer's bias: its Schmitt window at 3.23-3.37 V is VT+ up to 2.24 V and VT- down to 0.84 V (its sheet's 3 V
+    # and 4.5 V rows, L221-L230, interpolated). At half the rail a sine must reach 0.81 V peak (+8.1 dBm) to cross both
+    # in the worst part; 12k over 10k sets 1.47-1.53 V, where 0.71 V peak (+7.0 dBm) does, and +13 dBm stays in the rails
+    c.two("R651", R("12k"), "3V3_A", "REFIN_AC")
+    c.two("R652", R("10k"), "REFIN_AC", "GND")
+    # on 3V3_A, the rail at the front edge where REF IN's jack is (Prompt 10): no 3V3_PLL_TX across the board
+    c.add("U650", lib.ic("sn74lvc1g17"), A="REFIN_AC", Y="REFIN_SQ", VCC="3V3_A", GND="GND", NC=None)
+    c.two("C652", C("100n"), "3V3_A", "GND")
+    # the transmit reference: TCXO (S low, at rest) or REF IN (S high)
+    c.add("U660", lib.ic("sn74lvc1g3157"), B1="TCXO_OUT", B2="REFIN_SQ", A="REF_TX_SRC", S="REF_SEL",
+          VCC="3V3_PLL_TX", GND="GND")
+    c.two("C660", C("100n"), "3V3_PLL_TX", "GND")
+    c.two("R660", R("100k"), "REF_SEL", "GND")
+    c.must_rest_low("REF_SEL", "the transmit synthesizer starts on the TCXO")
+    c.two("R661", R("33R"), "REF_TX_SRC", "REF_TX")
+    # REF OUT: the transmit reference again, buffered, 33 ohm into the cable
+    c.add("U670", lib.ic("sn74lvc1g17"), A="REF_TX_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
+    c.two("C670", C("100n"), "3V3_A", "GND")
+    c.two("R670", R("33R"), "REFOUT_DRV", "REFOUT_JACK")
+    c.add("J670", lib.sma_vertical(), SIG="REFOUT_JACK", GND="GND")
+
+    # the carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO, each brought to
+    # the buffer's 2.5 V range by a divider and AC coupled onto VAC_REF (provisional: the data sheet's figure 7-6)
+    c.add("U640", lib.ic("cdclvd1204"), VCC="2V5", GND="GND", EP="GND", IN_SEL="CLK_SEL_B", VAC_REF="VAC_REF",
+          INP0="CLKIN0_P", INN0="CLKIN0_N", INP1="CLKIN1_P", INN1="CLKIN1_N",
+          OUTP0="REF_CLK_P", OUTN0="REF_CLK_N", OUTP1=None, OUTN1=None, OUTP2=None, OUTN2=None, OUTP3=None, OUTN3=None)
+    c.two("C640", C("100n"), "2V5", "GND")
+    c.two("C641", C("10n"), "2V5", "GND")
+    c.two("C642", C("100n"), "VAC_REF", "GND")
+    for n, src, p, nn in ((0, "REF_TX_SRC", "CLKIN0_P", "CLKIN0_N"), (1, "VCXO_OUT", "CLKIN1_P", "CLKIN1_N")):
+        b = 6400 + 10 * n
+        c.two("R%d" % b, R("1k"), src, "CLK%d_DIV" % n)               # 3.3 V to 1.65 V
+        c.two("R%d" % (b + 1), R("1k"), "CLK%d_DIV" % n, "GND")
+        c.two("C%d" % b, C("10n"), "CLK%d_DIV" % n, p)
+        c.two("R%d" % (b + 2), R("10k"), "VAC_REF", p)
+        c.two("R%d" % (b + 3), R("10k"), "VAC_REF", nn)
+        c.two("C%d" % (b + 1), C("10n"), nn, "GND")
+    # IN_SEL is a 2.5 V pin: the expander's 3.3 V through a divider, low (input 0) at rest
+    c.two("R655", R("4k7"), "CLK_SEL", "CLK_SEL_B")
+    c.two("R656", R("10k"), "CLK_SEL_B", "GND")
+    c.must_rest_low("CLK_SEL_B", "the carrier's clock starts on the transmit reference")
+
+    # the VCXO's control: DAC8551 (16 bits, the FPGA's loop) or the analog integrator, by a switch (DAC at rest)
+    c.add("U620", lib.ic("dac8551"), VDD="3V3_A", VREF="VREF_VC", VFB="VC_DAC", VOUT="VC_DAC", SYNC="CS_VCXO_N",
+          SCLK="SCLK", DIN="MOSI", GND="GND")
+    c.two("C620", C("100n"), "3V3_A", "GND")
+    c.two("R620", R("100R"), "3V3_A", "VREF_VC")
+    c.two("C621", C("1u"), "VREF_VC", "GND")
+    c.add("U630", lib.ic("ts5a3159"), COM="VC_SW", NC="VC_DAC", NO="VC_ANA", IN="LOOP_SEL", **{"V+": "3V3_A"},
+          GND="GND")
+    c.two("R631", R("100R"), "VC_SW", "VCXO_VC")         # the DAC and the op-amp see 100 ohm before the 10 nF
+    c.two("C630", C("100n"), "3V3_A", "GND")
+    c.two("R630", R("100k"), "LOOP_SEL", "GND")
+    c.must_rest_low("LOOP_SEL", "the VCXO starts on the DAC, which powers up at a known code")
+    # the analog loop: rev A's integrator of the Q arm, with a reset switch across its capacitor (REVB U4), and the
+    # mid-point that every common mode comes from, on the same dual op-amp
+    c.add("U635", lib.ic("opa2388"), **{"V+": "3V3_A", "V-": "GND", "-IN A": "INT_SUM", "+IN A": "INT_REF",
+                                        "OUT A": "VC_ANA", "+IN B": "VMID_DIV", "-IN B": "VMID_DRV", "OUT B": "VMID_DRV"})
+    c.two("R639", R("22R"), "VMID_DRV", "VMID")          # its capacitive-load curve stops at 1 nF: 22 ohm before 1 uF
+    c.two("C635", C("100n"), "3V3_A", "GND")
+    c.two("R635", R("10k"), "Q_OUTP", "INT_SUM")
+    c.two("R636", R("10k"), "Q_OUTN", "INT_REF")
+    c.two("C636", C("100n"), "INT_SUM", "VC_ANA")
+    c.two("C637", C("100n"), "INT_REF", "VMID")
+    c.add("U638", lib.ic("ts5a3159"), COM="INT_SUM", NO="VC_ANA", NC=None, IN="LOOP_HOLD_M", **{"V+": "3V3_A"},
+          GND="GND")
+    c.two("C638", C("100n"), "3V3_A", "GND")
+    # the mid-point: 2.40 V from 3.3 V, buffered
+    c.two("R637", R("3k74"), "3V3_A", "VMID_DIV")
+    c.two("R638", R("10k"), "VMID_DIV", "GND")
+    c.two("C639", C("100n"), "VMID_DIV", "GND")
+    c.two("C631", C("1u"), "VMID", "GND")
+
+    # 1 pps in: high impedance (a 50 ohm termination fitted only if the source wants one), a 5 V tolerant buffer
+    c.add("J680", lib.sma_edge(), SIG="PPS_JACK", GND="GND")              # on the front edge (Prompt 10)
+    c.two("R680", R("49R9"), "PPS_JACK", "GND", dnp=True)
+    c.two("R681", R("100R"), "PPS_JACK", "PPS_RAW")
+    c.two("R682", R("10k"), "PPS_RAW", "GND")
+    c.add("U680", lib.ic("sn74lvc1g17"), A="PPS_RAW", Y="PPS_M", VCC="3V3_D", GND="GND", NC=None)
+    c.two("C680", C("100n"), "3V3_D", "GND")
+
+    # the fast ADC's oscillator: 80 MHz at 1.8 V, AC coupled into CLK+, CLK- held at AC ground
+    c.add("Y690", lib.osc80(), VDD="1V8_ADC", OE="1V8_ADC", OUT="ADC_OSC", GND="GND")
+    c.two("C690", C("100n"), "1V8_ADC", "GND")
+    c.two("C691", C("100n"), "ADC_OSC", "ADC_CLKP")
+    c.two("C692", C("100n"), "ADC_CLKN", "GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def tx(c):
+    """The transmitter (DESIGN_NOTES.md 6): the LVDS drive networks, the ADL5375-05, a PE43711, the PMA3-83LN+ as
+    driver, the PMA3-83MP+ on 8 V, a 1 k pick-off to a switch that sends it to a log detector or to the receiver
+    (self-test). The modulator's output and the triggers are off while the transmit enable is low."""
+    c.block = "tx"
+    for ax, b in (("I", 700), ("Q", 720)):
+        for k in range(4):
+            c.two("R%d" % (b + 2 * k), R("68R1"), "TX%s%d_P" % (ax, k), "TX%s_JP" % ax)
+            c.two("R%d" % (b + 2 * k + 1), R("68R1"), "TX%s%d_N" % (ax, k), "TX%s_JN" % ax)
+        c.two("R%d" % (b + 8), R("174R"), "TX%s_JP" % ax, "BB%sP" % ax)
+        c.two("R%d" % (b + 9), R("124R"), "BB%sP" % ax, "GND")
+        c.two("R%d" % (b + 10), R("174R"), "TX%s_JN" % ax, "BB%sN" % ax)
+        c.two("R%d" % (b + 11), R("124R"), "BB%sN" % ax, "GND")
+        c.two("R%d" % (b + 12), R("909R"), "TRIM_%sP" % ax, "BB%sP" % ax)
+        c.two("R%d" % (b + 13), R("909R"), "TRIM_%sN" % ax, "BB%sN" % ax)
+    c.add("U740", lib.ic("adl5375"), IBBP="BBIP", IBBN="BBIN", QBBP="BBQP", QBBN="BBQN", LOIP="LO_TX_P",
+          LOIN="LO_TX_N", RFOUT="TX_MOD", VPS1="5V0_TX", VPS2="5V0_TX", COMM="GND", EP="GND", NC=None, DSOP="TX_INH")
+    decouple(c, "C740", "5V0_TX", ("100p", "100n"))
+    decouple(c, "C742", "5V0_TX", ("100p", "100n", "10u"))
+    c.two("C745", C(DCB), "TX_MOD", "TX_A1")
+    c.add("U750", lib.ic("pe43711"), RF1="TX_A1", RF2="TX_A2", VDD="3V3_PLL_TX", GND="GND", LE="LE_ATT_TX", CLK="SCLK",
+          SI="MOSI", **{"P/S": "3V3_PLL_TX", "C0.25": "GND", "C0.5": "GND", "C1": "GND", "C2": "GND", "C4": "GND",
+                        "C8": "GND", "C16": "GND"})
+    decouple(c, "C750", "3V3_PLL_TX", ("100p", "100n"))
+    c.two("C752", C(DCB), "TX_A2", "TX_D_IN")
+
+    gain_block = lambda *a: ln_block(c, *a)
+
+    gain_block("U760", "TX_D_IN", "TX_D_OUT", "5V5_GB_TX", 760)
+    c.two("C763", C(DCB), "TX_D_OUT", "TX_P_IN")
+    # the PA, its maker's circuit: 33 nH 0603 choke, 0.3 pF at each RF pin, 10 pF, 1 uF, 10 uF; Iadj at 1.7 V
+    # (115 uA) from its own 8 V through 3.48 k / 1 k, so the bias goes when the PA's supply does
+    c.add("U770", lib.ic("pma3_83mp"), **{"RF-IN": "TX_P_IN", "RF-OUT & VDD": "TX_P_OUT", "NC": None,
+                                          "Ground": "GND", "Iadj": "PA_IADJ"})
+    c.two("L770", L("33n", "0603"), "TX_P_OUT", "BIAS_U770")
+    c.filtered("TX_P_OUT", "BIAS_U770", drop=0.02)
+    c.filtered("BIAS_U770", "8V0_PA", drop=0.0)
+    c.two("R770", R("0R", "0603"), "8V0_PA", "BIAS_U770")
+    for i, v in enumerate(("10p", "1u", "10u")):
+        c.two("C%d" % (770 + i), C(v, "0603" if v == "10u" else "0402"), "BIAS_U770", "GND")
+    c.two("C774", C("0p3"), "TX_P_IN", "GND")
+    c.two("C775", C("0p3"), "TX_P_OUT", "GND")
+    c.two("R771", R("3k48"), "8V0_PA", "PA_IADJ")
+    c.two("R772", R("1k"), "PA_IADJ", "GND")
+    c.two("C773", C(DCB), "TX_P_OUT", "TX_OUT")
+    # the pick-off: 1 k into the switch (0.21 dB off the line; -26 dB of the line at the switch)
+    c.two("R775", R("1k"), "TX_OUT", "TX_TAP")
+    c.add("U780", lib.ic("sky13370"), RFC="TX_TAP_B", RF1="TXDET_SW", RF2="ST_SW", V1="ST_V1", V2="ST_V2", GND="GND")
+    c.two("R780", R("100k"), "ST_V1", "GND")
+    c.two("R781", R("100k"), "ST_V2", "GND")
+    c.two("C781", C(SW_BLK), "TXDET_SW", "TXDET_IN")
+    c.two("C782", C(SW_BLK), "ST_SW", "ST_LINE")
+    c.must_rest_low("ST_V1", "the self-test switch is off until software sets it")
+    c.must_rest_low("ST_V2", "the self-test switch is off until software sets it")
+    log_detector(c, "U790", "TXDET_IN", "TXDET_V", 790)
+    c.two("C776", C(SW_BLK), "TX_TAP", "TX_TAP_B")
+    # the modulator and the triggers are held off unless the transmit enable is high
+    c.add("U795", lib.ic("sn74lvc1g06"), A="TX_EN", Y="TX_INH", VCC="3V3_D", GND="GND", NC=None)
+    c.two("C795", C("100n"), "3V3_D", "GND")
+    c.two("R795", R("10k"), "5V0_TX", "TX_INH")
+
+
+def ln_block(c, u, rf_in, rf_out, feed, b):
+    """PMA3-83LN+ as its maker draws it (pma3_83ln.txt L165-L171, L208-L213): 18 nH from RF-IN to ground, the
+    bias through 39 nH to pin 8, 10 pF and 10 nF at the choke's supply end; the output block is the next stage's."""
+    c.add(u, lib.ic("pma3_83ln"), **{"RF-IN": rf_in, "RF-OUT & DC-IN": rf_out, "NC": None, "Ground": "GND"})
+    c.two("L%d" % b, L("39n", "0402"), rf_out, "BIAS_" + u)
+    c.two("L%d" % (b + 1), L("18n", "0402"), rf_in, "GND")
+    c.two("R%d" % b, R("0R", "0603"), feed, "BIAS_" + u)        # the feed, a place for a damping resistor
+    c.filtered("BIAS_" + u, feed, drop=0.02)
+    c.filtered(rf_out, "BIAS_" + u, drop=0.02)                 # the pin's supply arrives through the choke
+    c.two("C%d" % b, C("10p"), "BIAS_" + u, "GND")
+    c.two("C%d" % (b + 1), C("10n"), "BIAS_" + u, "GND")
+    c.two("C%d" % (b + 2), C("4u7", "0603"), feed, "GND")
+
+
+def log_detector(c, u, rf, vout, b):
+    """AD8317: a 52.3 ohm match and two blocks at its input (provisional: the data sheet's figure), VSET to VOUT
+    (measurement mode), TADJ through 500 ohm for 5.8 GHz."""
+    c.add(u, lib.ic("ad8317"), INHI="%s_HI" % u, INLO="%s_LO" % u, VPOS="3V3_A", COMM="GND", EPAD="GND",
+          VSET=vout, VOUT=vout, CLPF=None, TADJ="%s_TADJ" % u)
+    c.two("R%d" % b, R("52R3"), rf, "GND")
+    c.two("C%d" % b, C("47n"), rf, "%s_HI" % u)                 # 47 nF, "for 1 MHz to 10 GHz" (L705)
+    c.two("C%d" % (b + 1), C("47n"), "%s_LO" % u, "GND")
+    c.two("R%d" % (b + 1), R("499R"), "%s_TADJ" % u, "GND")
+    c.two("C%d" % (b + 2), C("100n"), "3V3_A", "GND")
+    c.two("C%d" % (b + 3), C("100p"), "3V3_A", "GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def rx(c):
+    """The receiver after its jack (PLAN.md 3.3): the self-test injection, PMA3-83LN+ as LNA, PE43711, PMA3-83LN+
+    as gain, a 1 k pick-off to a log detector, rev A's balun into the ADL5380, and its I and Q outputs DC coupled
+    into one THS4541 each at a gain of 2 on 5 V, outputs about the 2.40 V mid-point. No filter bank on these first
+    boards: the band is the antennas' until the frequencies are chosen (PLAN.md 3.3)."""
+    c.block = "rx"
+    c.two("R801", R("1k"), "ST_LINE", "RX_IN")                     # self-test in: -26 dB, off the line by 0.21 dB
+    gain_block = lambda *a: ln_block(c, *a)
+
+    gain_block("U810", "RX_IN", "RX_L_OUT", "5V5_GB_RX", 810)
+    c.two("C813", C(DCB), "RX_L_OUT", "RX_A1")
+    c.add("U820", lib.ic("pe43711"), RF1="RX_A1", RF2="RX_A2", VDD="3V3_A", GND="GND", LE="LE_ATT_RX", CLK="SCLK",
+          SI="MOSI", **{"P/S": "3V3_A", "C0.25": "GND", "C0.5": "GND", "C1": "GND", "C2": "GND", "C4": "GND",
+                        "C8": "GND", "C16": "GND"})
+    decouple(c, "C820", "3V3_A", ("100p", "100n"))
+    c.two("C822", C(DCB), "RX_A2", "RX_G_IN")
+    gain_block("U830", "RX_G_IN", "RX_G_OUT", "5V5_GB_RX", 830)
+    c.two("C833", C(DCB), "RX_G_OUT", "RX_DEM")
+    c.two("R835", R("1k"), "RX_DEM", "RXDET_TAP")
+    c.two("C835", C(DCB), "RXDET_TAP", "RXDET_IN")
+    log_detector(c, "U840", "RXDET_IN", "RXDET_V", 840)
+
+    # the demodulator, through rev A's balun; both balanced legs blocked (the balun has a DC path to ground)
+    c.add("T850", lib.balun(), UNBAL="RX_DEM", BAL1="BAL_1", BAL2="BAL_2", GND="GND")
+    c.two("C850", C("1p5"), "BAL_1", "DEM_RFP")
+    c.two("C851", C("1p5"), "BAL_2", "DEM_RFN")
+    c.add("U850", lib.ic("adl5380"), RFIP="DEM_RFP", RFIN="DEM_RFN", LOIP="LO_RX_P", LOIN="LO_RX_N",
+          ENBL="GND", ADJ=None, NC=None,    # ENBL low (or open) = enabled (pin table L234; rev A grounded it)
+          VCC1="5V0_RX", VCC2="5V0_RX", VCC3="5V0_RX",
+          GND1="GND", GND2="GND", GND3="GND", GND4="GND", EP="GND",
+          IHI="DEM_IHI", ILO="DEM_ILO", QHI="DEM_QHI", QLO="DEM_QLO")
+    decouple(c, "C852", "5V0_RX", ("100p", "100n"))
+    decouple(c, "C854", "5V0_RX", ("100p", "100n"))
+    decouple(c, "C856", "5V0_RX", ("100p", "100n", "10u"))
+
+    # the arms: gain 2 (402 / 200 ohm), Vocm from the mid-point; the demodulator's 3.2 to 3.8 V common mode puts
+    # the amplifier's inputs near 3.1 V (provisional: the THS4541's input range on 5 V is being read)
+    ths = lib.ic("ths4541")
+    for ax, u, b, hi, lo in (("I", "U860", 860, "DEM_IHI", "DEM_ILO"), ("Q", "U870", 870, "DEM_QHI", "DEM_QLO")):
+        c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_OUTP" % ax, "OUT-": "%s_OUTN" % ax,
+                         "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "5V0_A", "NC": None})
+        c.two("R%d" % b, R("200R"), hi, "%s_INN" % ax)          # IHI faces the - input: the pair arrives uncrossed
+        c.two("R%d" % (b + 1), R("200R"), lo, "%s_INP" % ax)
+        c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_OUTP" % ax)
+        c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_OUTN" % ax)
+        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_OUTP" % ax, dnp=True)   # the narrow setting's place
+        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_OUTN" % ax, dnp=True)
+        c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
+        c.two("R%d" % (b + 4), R("100R"), "VMID", "%s_VOCM" % ax)
+        c.two("C%d" % (b + 3), C("100n"), "%s_VOCM" % ax, "GND")
+        c.two("C%d" % (b + 4), C("100n"), "5V0_A", "GND")
+        c.two("C%d" % (b + 5), C("10n"), "5V0_A", "GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def comparators(c):
+    """Eight window comparators and the sign comparator (DESIGN_NOTES.md 7): TLV3801 on 3V3_CMP, LVDS out to the
+    connector. The two upper windows of an axis on its + leg and the two lower on its - leg, so every threshold is
+    above the 2.40 V mid-point. Each threshold through 100 ohm with 1 uF at the pin."""
+    c.block = "cmp"
+    tlv = lib.ic("tlv3801")
+    rows = [("U900", "I_OUTN", "IW1"), ("U901", "I_OUTN", "IW2"), ("U902", "I_OUTP", "IW3"), ("U903", "I_OUTP", "IW4"),
+            ("U904", "Q_OUTN", "QW1"), ("U905", "Q_OUTN", "QW2"), ("U906", "Q_OUTP", "QW3"), ("U907", "Q_OUTP", "QW4"),
+            ("U908", "I_OUTP", "SGN_I")]
+    for i, (u, leg, out) in enumerate(rows):
+        th = "TH_" + out
+        c.add(u, tlv, **{"IN+": leg, "IN-": th + "_F", "OUT+": out + "_P", "OUT-": out + "_N", "VCC": "3V3_CMP",
+                         "VEE": "GND", "GND": "GND", "Thermal Pad": "GND"})
+        c.two("R%d" % (900 + 2 * i), R("100R"), th, th + "_F")
+        c.two("C%d" % (900 + 2 * i), C("1u"), th + "_F", "GND")
+        c.two("C%d" % (901 + 2 * i), C("100n"), "3V3_CMP", "GND")
+    c.two("C920", C("10u", "0603"), "3V3_CMP", "GND")
+
+
+def adc(c):
+    """AD9251-80 (PLAN.md 3.5): I on channel A, Q on B, each through a divider that brings the arm's 2.40 V common
+    mode to the converter's 0.9 V and its swing to 0.38 of itself; the twelve high bits of A's multiplexed bus to
+    the carrier. Its serial lines come from the carrier's side of the translator (VADJ, the bus's own supply)."""
+    c.block = "adc"
+    conn = {"AVDD": "1V8_ADC", "DRVDD": "VADJ", "GND": "GND", "NC": None, "CLK+": "ADC_CLKP", "CLK-": "ADC_CLKN",
+            "SYNC": "GND", "OEB": "GND", "PDWN": "GND", "CSB": "CS_ADC_N", "SCLK/DFS": "SPI_SCLK",
+            "SDIO/DCS": "SPI_MOSI", "VIN+A": "ADC_AP", "VIN-A": "ADC_AN", "VIN+B": "ADC_BP", "VIN-B": "ADC_BN",
+            "VREF": "ADC_VREF", "SENSE": "GND", "VCM": "ADC_VCM", "RBIAS": "ADC_RBIAS", "DCOA": "ADC_DCO",
+            "DCOB": None, "ORA": None, "ORB": None, "D0A": None, "D1A": None}
+    for i in range(12):
+        conn["D%dA" % (i + 2)] = "ADC_D%d" % i
+    for i in range(14):
+        conn["D%dB" % i] = None
+    c.add("U910", lib.ic("ad9251"), **conn)
+    for i in range(4):
+        c.two("C%d" % (950 + i), C("100n"), "1V8_ADC", "GND")
+        c.two("C%d" % (954 + i), C("100n"), "VADJ", "GND")
+    c.two("C958", C("10u", "0603"), "1V8_ADC", "GND")
+    c.two("C959", C("1u"), "ADC_VREF", "GND")
+    c.two("C961", C("100n"), "ADC_VREF", "GND")
+    c.two("C962", C("100n"), "ADC_VCM", "GND")
+    c.two("R950", R("10k"), "ADC_RBIAS", "GND")
+    for n, (leg, pin) in enumerate((("I_OUTP", "ADC_AP"), ("I_OUTN", "ADC_AN"), ("Q_OUTP", "ADC_BP"),
+                                    ("Q_OUTN", "ADC_BN"))):
+        c.two("R%d" % (951 + 2 * n), R("1k"), leg, pin)
+        c.two("R%d" % (952 + 2 * n), R("604R"), pin, "GND")
+    c.two("C963", C("4p7"), "ADC_AP", "ADC_AN")
+    c.two("C964", C("4p7"), "ADC_BP", "ADC_BN")
+
+
+def dacs(c):
+    """Three DAC60508 in a chain on one select (DESIGN_NOTES.md 3): the window thresholds; the sign threshold and the
+    detector thresholds; the transmit trims. 5 V, internal reference at a gain of two (provisional: the data sheet's
+    reference capacitor)."""
+    c.block = "dac"
+    d = lib.ic("dac60508")
+    outs = {"U930": ["TH_IW1", "TH_IW2", "TH_IW3", "TH_IW4", "TH_QW1", "TH_QW2", "TH_QW3", "TH_QW4"],
+            "U931": ["TH_SGN_I", "DETA_LO_D", "DETA_HI_D", "DETB_LO_D", "DETB_HI_D", None, None, None],
+            "U932": ["TRIM_IP", "TRIM_IN", "TRIM_QP", "TRIM_QN", None, None, None, None]}
+    chain = ["MOSI", "DAC_SDO1", "DAC_SDO2", "MISO_M"]
+    for i, (u, o) in enumerate(outs.items()):
+        conn = {"VDD": "5V0_A", "VIO": "3V3_D", "GND": "GND", "EP": "GND", "REF": "DAC_REF%d" % i, "CS": "CS_DAC_N",
+                "SCLK": "SCLK", "SDI": chain[i], "SDO/ALARM": chain[i + 1]}
+        for k in range(8):
+            conn["OUT%d" % k] = o[k]
+        c.add(u, d, **conn)
+        c.two("C%d" % (930 + 3 * i), C("100n"), "5V0_A", "GND")
+        c.two("C%d" % (931 + 3 * i), C("100n"), "3V3_D", "GND")
+        c.two("C%d" % (932 + 3 * i), C("150n"), "DAC_REF%d" % i, "GND")
+    c.tristate_out("U932", "SDO/ALARM", "CS_DAC_N")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def detectors(c):
+    """Two detector inputs (DESIGN_NOTES.md 8): 50 ohm as two 24.9 ohm that also halve the pulse; 100 ohm and
+    clamps to both rails; two TLV3801 on +2.5 and -2.5 V each (the low threshold times, the high one qualifies);
+    thresholds -1.0 to +2.0 V from the DACs through a divider to -2.5 V and a buffer."""
+    c.block = "det"
+    tlv = lib.ic("tlv3801")
+    for x, b in (("A", 1000), ("B", 1050)):
+        jack, div, inp = "DET%s_JACK" % x, "DET%s_DIV" % x, "DET%s_IN" % x
+        c.add("J%d" % b, lib.sma_vertical(), SIG=jack, GND="GND")
+        c.two("R%d" % b, R("24R9"), jack, div)
+        c.two("R%d" % (b + 1), R("24R9"), div, "GND")
+        c.two("R%d" % (b + 2), R("100R"), div, inp)
+        c.add("D%d" % b, lib.bav99(), A="N2V5", K="2V5", **{"K/A": inp})
+        for k, (lvl, out) in enumerate((("LO", "DET_%s" % x), ("HI", "DET_%s_HI" % x))):
+            u = "U%d" % (b + k)
+            th = "DET%s_%s_TH" % (x, lvl)
+            c.add(u, tlv, **{"IN+": inp, "IN-": th + "_F", "OUT+": out + "_P", "OUT-": out + "_N", "VCC": "2V5",
+                             "VEE": "N2V5", "GND": "GND", "Thermal Pad": "N2V5"})
+            c.two("C%d" % (b + 4 * k), C("100n"), "2V5", "GND")
+            c.two("C%d" % (b + 4 * k + 1), C("100n"), "N2V5", "GND")
+            c.two("R%d" % (b + 3 + 3 * k), R("100R"), th, th + "_F")
+            c.two("C%d" % (b + 4 * k + 2), C("100n"), th + "_F", "GND")
+            # the divider from the DAC (0 to 5 V) to -2.5 V: -1.0 to +2.0 V
+            c.two("R%d" % (b + 4 + 3 * k), R("10k"), "DET%s_%s_D" % (x, lvl), "DET%s_%s_DIV" % (x, lvl))
+            c.two("R%d" % (b + 5 + 3 * k), R("15k"), "DET%s_%s_DIV" % (x, lvl), "N2V5")
+            c.two("C%d" % (b + 4 * k + 3), C("100n"), "DET%s_%s_DIV" % (x, lvl), "GND")
+        c.add("U%d" % (b + 2), lib.ic("opa2388"), **{"V+": "2V5", "V-": "N2V5",
+                                                     "+IN A": "DET%s_LO_DIV" % x, "-IN A": "DET%s_LO_TH" % x,
+                                                     "OUT A": "DET%s_LO_TH" % x,
+                                                     "+IN B": "DET%s_HI_DIV" % x, "-IN B": "DET%s_HI_TH" % x,
+                                                     "OUT B": "DET%s_HI_TH" % x})
+        c.two("C%d" % (b + 8), C("100n"), "2V5", "GND")
+        c.two("C%d" % (b + 9), C("100n"), "N2V5", "GND")
+
+
+def triggers(c):
+    """Four trigger outputs (DESIGN_NOTES.md 9, the baseline): VADJ to 3.3 V through an SN74AXC1T45, an LMG1025 on
+    5 V, 2 ohm into the cable. Low at rest on both sides of the translator; held low while the transmit enable is
+    low (TX_INH on IN-). Provisional until the Pockels driver's own threshold and delay are measured (TO_FETCH 6)."""
+    c.block = "trig"
+    for k in range(4):
+        b = 1100 + 10 * k
+        t3 = "TRIG%d_3V3" % k
+        c.add("U%d" % b, lib.ic("sn74axc1t45"), VCCA="VADJ", VCCB="3V3_D", GND="GND", DIR="VADJ",
+              A="TRIG%d" % k, B=t3)
+        c.two("C%d" % b, C("100n"), "VADJ", "GND")
+        c.two("C%d" % (b + 1), C("100n"), "3V3_D", "GND")
+        c.two("R%d" % b, R("10k"), "TRIG%d" % k, "GND")
+        c.two("R%d" % (b + 1), R("10k"), t3, "GND")
+        c.must_rest_low("TRIG%d" % k, "no trigger while the FPGA is unconfigured")
+        c.must_rest_low(t3, "no trigger while the translator is unpowered")
+        c.add("U%d" % (b + 1), lib.ic("lmg1025"), VDD="5V0_A", GND="GND", **{"IN+": t3, "IN-": "TX_INH",
+                                                                         "OUTH": "TRIG%d_DRV" % k,
+                                                                         "OUTL": "TRIG%d_DRV" % k,
+                                                                         "Thermal Pad": "GND"})
+        c.two("C%d" % (b + 2), C("100n"), "5V0_A", "GND")
+        c.two("C%d" % (b + 3), C("1u", "0603"), "5V0_A", "GND")
+        c.two("R%d" % (b + 2), R("2R", "0603"), "TRIG%d_DRV" % k, "TRIG%d_JACK" % k)
+        c.add("J%d" % b, lib.sma_vertical(), SIG="TRIG%d_JACK" % k, GND="GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def housekeeping(c):
+    """Two TCA6408A expanders on the carrier's I2C (their bus side on the auxiliary 3.3 V, the port side on the
+    module's logic rail: no buffer is needed and nothing is back-powered), the telemetry ADC, and the LEDs, all of
+    which one open-drain switch can turn off."""
+    c.block = "hk"
+    ex = lib.ic("tca6408a")
+    ports = {"U1200": ["ST_V1", "ST_V2", "LOOP_SEL", "PA_EN", "LED_EN", "REF_SEL", "CLK_SEL", "LED_STAT_K"],
+             "U1201": ["MAST_TX_EN", "MAST_RX_EN", "FLT_N", "LD_RX", "LD_TX", "EXP_P5", "EXP_P6", "EXP_P7"]}
+    # the expanders' bus behind a hot-swap buffer: their sheet asks for VCCP before VCCI (tca6408a.txt L1797), and
+    # neither is up before the carrier's auxiliary 3.3 V. The buffer runs from that auxiliary rail (2.5 mA), joins
+    # the two sides only while the module's logic rail is up, and its pins are high impedance unpowered (L29)
+    c.add("U1205", lib.ic("tca4307"), VCC="3P3VAUX", GND="GND", EN="I2C_EN", SCLIN="FMC_SCL", SDAIN="FMC_SDA",
+          SCLOUT="HK_SCL", SDAOUT="HK_SDA", READY="I2C_READY")
+    c.two("C1206", C("100n"), "3P3VAUX", "GND")
+    c.two("R1206", R("1k"), "3V3_D", "I2C_EN")
+    c.two("R1207", R("100k"), "I2C_EN", "GND")
+    c.two("R1208", R("10k"), "3P3VAUX", "I2C_READY")       # "Connect a 10-kOhm resistor from this pin to VCC" (L131)
+    c.two("R1209", R("4k7"), "3V3_D", "HK_SCL")
+    c.two("R1210", R("4k7"), "3V3_D", "HK_SDA")
+    for i, (u, p) in enumerate(ports.items()):
+        conn = {"VCCI": "3V3_D", "VCCP": "3V3_D", "GND": "GND", "EP": "GND", "SCL": "HK_SCL", "SDA": "HK_SDA",
+                "RESET": "EXP_RST_N", "INT": None, "ADDR": "GND" if i == 0 else "3V3_D"}
+        for k in range(8):
+            conn["P%d" % k] = p[k]
+        c.add(u, ex, **conn)
+        c.two("C%d" % (1200 + 2 * i), C("100n"), "3V3_D", "GND")
+        c.two("C%d" % (1201 + 2 * i), C("1u"), "3V3_D", "GND")
+    c.two("R1200", R("10k"), "3V3_D", "EXP_RST_N")
+    for k, n in enumerate(("EXP_P5", "EXP_P6", "EXP_P7")):
+        c.two("R%d" % (1201 + k), R("10k"), n, "GND")
+    # every fault line of the four eFuses, joined (open drain), read on one port
+    c.two("R1204", R("10k"), "3V3_D", "FLT_N")
+    # the LEDs: on at power-up (LED_EN pulled up), off from software; about 1 mA each
+    c.two("R1205", R("10k"), "3V3_D", "LED_EN")
+    c.add("U1210", lib.ic("sn74lvc1g06"), A="LED_EN", Y="LED_K", VCC="3V3_D", GND="GND", NC=None)
+    c.two("C1210", C("100n"), "3V3_D", "GND")
+    for k, (src, what) in enumerate((("3V3_D", "power"), ("LD_RX", "RX locked"), ("LD_TX", "TX locked"))):
+        c.two("R%d" % (1211 + k), R("1k"), src, "LED%d_A" % k)
+        c.add("D%d" % (1211 + k), lib.led(), **{"1": "LED_K", "2": "LED%d_A" % k})
+    c.two("R1214", R("1k"), "3V3_D", "LED3_A")
+    c.add("D1214", lib.led(), **{"1": "LED_STAT_K", "2": "LED3_A"})
+
+    # telemetry: ADS7953, 16 channels, 0 to 2.475 V (the 2.5 V rail as its reference), on the serial bus
+    chans = [("VCXO_VC", "10k", "10k"), ("RXDET_V", "1k", None), ("TXDET_V", "1k", None), ("12V_BUS", "51k", "10k"),
+             ("5V5_SW", "20k", "10k"), ("3V8_SW", "10k", "10k"), ("5V0_RX", "20k", "10k"), ("5V0_TX", "20k", "10k"),
+             ("8V0_PA", "30k", "10k"), ("ILM_20", "10k", None), ("ILM_35", "10k", None), ("ILM_MTX", "10k", None),
+             ("ILM_MRX", "10k", None), ("NTC_PA", None, None), ("NTC_DEM", None, None), ("NTC_OSC", None, None)]
+    conn = {"+VA": "3V3_A", "+VBD": "3V3_D", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
+            "REFM": "GND", "CS": "CS_TELEM_N", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO_M", "GPIO0": None,
+            "MXO": "TEL_MUX", "AINP": "TEL_MUX", "AINM": "GND"}
+    for ch, (src, rtop, rbot) in enumerate(chans):
+        node = "TEL%d" % ch
+        conn["Ch%d" % ch] = node
+        b = 1220 + 2 * ch
+        if src.startswith("NTC"):
+            c.two("R%d" % b, R("10k"), "TEL_REF", node)
+            c.add("TH%d" % (1220 + ch), lib.ntc(), **{"1": node, "2": "GND"})
+        else:
+            c.two("R%d" % b, R(rtop), src, node)
+            if rbot:
+                c.two("R%d" % (b + 1), R(rbot), node, "GND")
+        c.two("C%d" % (1220 + ch), C("10n"), node, "GND")
+    c.add("U1220", lib.ic("ads7953"), **conn)
+    c.tristate_out("U1220", "SDO", "CS_TELEM_N")
+    c.two("C1240", C("100n"), "3V3_A", "GND")
+    c.two("C1241", C("100n"), "3V3_D", "GND")
+    c.two("R1260", R("10R"), "2V5", "TEL_REF")
+    c.two("C1242", C("10u", "0603"), "TEL_REF", "GND")
+    c.two("C1243", C("470p"), "TEL_MUX", "GND")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def antennas(c):
+    """The two antenna jacks at the board's far edge, each with a DC feed for a mast unit: a TPS259470A from the
+    jack's supply (never the FMC's 12 V), 0.5 A, switched from software and read on the telemetry; 6.8 nH at the
+    line, 100 pF, 1 uH; 10 k from the feed to ground drains the line's static charge while the feed is off."""
+    c.block = "ant"
+    ef = lib.ic("tps259470")
+    for k, b, line in (("TX", 1300, "TX_OUT"), ("RX", 1350, "RX_IN")):
+        ant, rf, feed = "%s_ANT" % k, "M%s_RF" % k, "M%s_FEED" % k
+        c.add("J%d" % b, lib.sma_end_launch(), SIG=ant, GND="GND")     # end launch: no pin stub (2026-11-26)
+        if k == "TX":
+            c.two("C%d" % b, C(DCB), line, ant)
+        else:
+            c.two("C%d" % b, C(DCB), ant, line)
+        c.two("L%d" % b, L(CHOKE, "0402"), ant, rf)
+        c.two("C%d" % (b + 1), C("100p"), rf, "GND")
+        c.two("L%d" % (b + 1), L("1u", "1008"), rf, feed)
+        c.two("C%d" % (b + 2), C("1u", "0603"), feed, "GND")
+        c.two("R%d" % b, R("10k"), feed, "GND")
+        u = "U%d" % (b + 1)
+        c.regulator(u, "OUT", feed, 12.0, 0.05, "12V_JACK", kind="switch", dropout=0.65,
+                    note="the mast feed, from the jack only; 0.5 A")
+        c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
+              ILM="ILM_M" + k, ITIMER="ITIMER_M" + k, **{"EN/UVLO": "MAST_%s_EN" % k})
+        c.two("R%d" % (b + 1), R("100k"), "MAST_%s_EN" % k, "GND")
+        c.two("R%d" % (b + 2), R("6k65"), "ILM_M" + k, "GND")
+        c.two("C%d" % (b + 3), C("10n"), "DVDT_M" + k, "GND")
+        c.two("C%d" % (b + 4), C("2n2"), "ITIMER_M" + k, "GND")
+        c.two("C%d" % (b + 5), C("1u", "0603"), "JACK_IN", "GND")
+        c.must_rest_low("MAST_%s_EN" % k, "no DC on the antenna cable until software asks for it")
+    # the gain blocks' own feed: the 5.5 V bus through a bead (their supply range is 5.0 to 6.0 V, above the 5 V
+    # LDOs' output)
+    for k in ("TX", "RX"):
+        c.filtered("5V5_GB_" + k, "5V5_SW", drop=0.05)
+    c.two("FB1390", FB("600R"), "5V5_SW", "5V5_GB_TX")
+    c.two("C1390", C("10u", "0805"), "5V5_GB_TX", "GND")
+    c.two("FB1391", FB("600R"), "5V5_SW", "5V5_GB_RX")
+    c.two("C1391", C("10u", "0805"), "5V5_GB_RX", "GND")
+
+
+ALL = [synth, clocks, tx, rx, comparators, adc, dacs, detectors, triggers, housekeeping, antennas]

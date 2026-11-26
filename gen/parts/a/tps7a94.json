@@ -1,0 +1,1558 @@
+{
+  "key": "tps7a94",
+  "value": "TPS7A9401",
+  "mpn": "TPS7A9401DSCR",
+  "maker": "Texas Instruments",
+  "lcsc": "C5220127",
+  "datasheet": {
+    "file": "datasheets/ti/tps7a94.pdf",
+    "text": "datasheets/txt/tps7a94.txt",
+    "doc": "SBVS336C",
+    "date": "2023-06",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a94.pdf"
+  },
+  "package": {
+    "name": "DSC, WSON-10, 3 x 3 mm, 0.5 mm pitch, 0.8 mm high, exposed pad 1.65 x 2.4 mm",
+    "pins": 10,
+    "exposed_pad": "GND: electrically connected to the GND pin; solder it to a large-area ground plane with thermal vias | L168: The thermal pad is electrically connected to the GND pin; see the Board Layout section for | L2502: For good thermal performance, connect the thermal pad to a large-area GND plane. | L2514: Connect the GND pin to the device thermal pad and connect both this pin and the thermal pad to the ground on | L2165: Solder the thermal pad",
+    "kicad_footprint": "Package_SON:Texas_DSC0010J",
+    "cite": [
+      "L2895: TPS7A9401DSCR Active Production WSON (DSC) | 10",
+      "L140: Figure 5-1. DSC Package, 10-Pin WSON (Top View)",
+      "L31: TPS7A94 DSC (WSON, 10) 3.00 mm × 3.00 mm",
+      "L26: Package: 3.00-mm × 3.00-mm, 10-pin WSON:",
+      "L2665: DSC0010J",
+      "L2666: WSON - 0.8 mm max height",
+      "L2691: 1.65±0.1",
+      "L2705: 2.4±0.1",
+      "L2712: 8X 0.5"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L156: IN 1, 2 P",
+        "L126: IN 1 10 OUT"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L156: IN 1, 2 P",
+        "L128: IN 2 9 OUT"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "EN_UV",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L147: EN_UV 3 I",
+        "L146: Precision enable and undervoltage lockout pin; see the Precision Enable (External UVLO)",
+        "L130: EN_UV 3 8 SNS"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "PG",
+      "kind": "od",
+      "domain": "IN",
+      "cite": [
+        "L163: PG 4 O",
+        "L162: Open-drain, power-good indicator pin for the LDO output voltage.",
+        "L132: PG 4 7 NR/SS"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "FB_PG",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L151: FB_PG 5 I",
+        "L149: Power-good feedback pin. This pin has a dual function: this pin programs the PG pin output",
+        "L134: FB_PG 5 6 GND"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L154: GND 6 G Ground pin; see the Board Layout section for details.",
+        "L134: FB_PG 5 6 GND"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "NR/SS",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L159: NR/SS 7 I",
+        "L158: Output voltage set and noise-reduction pin; see the Programmable Soft-Start and Noise-",
+        "L132: PG 4 7 NR/SS"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "SNS",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L166: SNS 8 I",
+        "L165: Output sense pin. This pin is the input to the noninverting terminal of the error amplifier",
+        "L130: EN_UV 3 8 SNS"
+      ]
+    },
+    {
+      "num": "9",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L161: OUT 9, 10 O Regulated output pin",
+        "L128: IN 2 9 OUT"
+      ]
+    },
+    {
+      "num": "10",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L161: OUT 9, 10 O Regulated output pin",
+        "L126: IN 1 10 OUT"
+      ]
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L168: The thermal pad is electrically connected to the GND pin; see the Board Layout section for",
+        "L169: Thermal pad G",
+        "L2514: Connect the GND pin to the device thermal pad and connect both this pin and the thermal pad to the ground on"
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 1.7,
+      "vmax": 5.7,
+      "absmax": 6.0,
+      "cite": [
+        "L228: VIN Input supply voltage range 1.7 5.7 V",
+        "L188: IN, PG, EN_UV –0.3 6.0"
+      ]
+    },
+    "OUT": {
+      "vmin": 0.4,
+      "vmax": 5.5,
+      "absmax": null,
+      "cite": [
+        "L229: VOUT Output voltage range 0.4 VIN - VDO V",
+        "L288: VOUT Output voltage range 0 5.5 V",
+        "L191: OUT –0.3 VIN + 0.3"
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN_UV"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 1.25
+      },
+      "vil": null,
+      "voh": null,
+      "vol": null,
+      "abs_v": 6.0,
+      "above_rail": null,
+      "off_state": "not stated for IN at 0 V. The pin's absolute maximum (6.0 V to GND) is not written relative to IN; it has no internal pull-down and must not float; its current is +-1 uA for 0 V to 5.5 V with VIN = 5.7 V | L1401: does not incorporate an internal pulldown resistor to GND and must not be left floating.",
+      "clamp_ma": null,
+      "cite": [
+        "L368: VIH(EN_UV) EN_UV trip point rising (turn-on) VIN = 1.7 V, no load 1.20 1.22 1.25 V",
+        "L369: VHYS(EN_UV) EN_UV trip point hysteresis VIN = 1.7 V, no load 150 mV",
+        "L367: IEN_UV EN_UV pin current VIN = 5.7 V, 0 V ≤ VEN_UV ≤ 5.5 V –1 1 µA",
+        "L188: IN, PG, EN_UV –0.3 6.0",
+        "L1400: If VEN_UV ≥ VIH(EN_UV), the regulator is enabled. If VEN_UV ≤ VIL(EN_UV), the regulator is disabled."
+      ]
+    },
+    {
+      "pins": [
+        "PG"
+      ],
+      "domain": "IN",
+      "vih": null,
+      "vil": null,
+      "voh": null,
+      "vol": {
+        "v": 0.4
+      },
+      "abs_v": 6.0,
+      "above_rail": null,
+      "off_state": "not stated for IN at 0 V. The PG state is only valid with the FB_PG divider fitted and the device in normal operation; VOL is specified at VIN = 1.7 V | L1588: The state of the PG signal is only valid when the FB_PG pin resistor divider network is set properly and the",
+      "clamp_ma": null,
+      "cite": [
+        "L377: VOL(PG) PG pin low-level output voltage 0.4 V",
+        "L376: VIN = 1.7 V, VOUT < VFB_PG(threshold), IPG = –1 mA (current",
+        "L379: IPG(LKG) PG pin leakage current VIN = 5.7 V, VOUT > VFB_PG(threshold), VPG = 5.5 V 1 µA",
+        "L188: IN, PG, EN_UV –0.3 6.0",
+        "L195: PG (sink current into the device) 5 mA",
+        "L236: RPG Power-good pull-up resistance 10 100 kΩ"
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 15,
+      "max_ma": 22,
+      "cond": "GND pin current at IOUT = 0.1 mA (VIN = 5.7 V, VOUT = 5.1 V): 8 min, 15 typ, 22 max. At IOUT = 1 A (VIN = 1.7 V, VOUT = 1.2 V): 34 min, 41 typ, 51 max. Shutdown (PG open, VIN = 5.7 V, VEN_UV = 0.4 V): 0.0001 typ, 0.030 max",
+      "cite": [
+        "L348: VIN = 5.7 V, VOUT = 5.1 V, IOUT = 0.1 mA 8 15 22",
+        "L349: IGND GND pin current mA",
+        "L350: VIN = 1.7 V, IOUT = 1 A, VOUT = 1.2 V 34 41 51",
+        "L366: ISDN Shutdown GND pin current PG = (open), VIN = 5.7 V, VEN_UV = 0.4 V 0.1 30 µA"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 0 to 1 A",
+      "cite": "L230: IOUT Output current 0 1 A"
+    }
+  },
+  "defaults": "Off until IN is above its UVLO (1.6 V typ rising) and EN_UV is above 1.22 V typ; EN_UV has no internal pull-down and must be driven or divided from IN. Before start-up the FB_PG divider's impedance is sampled to choose the current limit (100, 80 or 60 %). The output then follows NR/SS as CNR/SS is charged (2.1 mA fast current to about 93 %, then 150 uA). Disabled, in UVLO, or with the output above the input, OUT is pulled to GND through 195 Ohm and NR/SS through 15 Ohm | L1400: If VEN_UV ≥ VIH(EN_UV), the regulator is enabled. | L1596: Prior to start up, the input impedance of the FB_PG pin is sampled and the ICL value is adjusted based on the | L1694: To achieve a monotonic start up, the device output voltage tracks the VNR/SS reference voltage until this | L1211: The first pulldown MOSFET connects a resistor (RPULLDOWN) from OUT to ground when the device is disabled | L1215: 1. Driving the EN_UV pin below the VEN(LOW) threshold | L1216: 2. The IN pin voltage falling below the undervoltage lockout VUVLO threshold | L1217: 3. Having the output voltage greater than the input voltage",
+  "sequencing": "No sequencing section. Two constraints follow from the ratings and the functional-mode table: OUT must never be more than 0.3 V above IN (absolute maximum), so the output must not be held up or back-fed with IN absent; and the regulator shuts down and restarts whenever VIN < VOUT + 90 mV or VIN < VNR/SS + 20 mV. EN_UV may be used with a divider from another rail to sequence supplies | L191: OUT –0.3 VIN + 0.3 | L1253: VIN < VOUT + 90 mV or | L1254: VIN < VNR/SS + 20 mV | L1205: 2. The precision enable circuit allows a simple sequencing of multiple power supplies with a resistor divider | L1433: Using the EN_UV pin as an externally set UVLO allows simple sequencing of cascaded power supplies. An",
+  "traps": [
+    "L2495: The device is designed to operate from an input voltage supply ranging from 1.7 V to 5.7 V. => this is a 5 V-class regulator: IN is 5.7 V maximum recommended and 6.0 V ABSOLUTE maximum (L188, the same row as PG and EN_UV). It cannot be fed from a 12 V or 13 V rail, and EN_UV cannot be tied to one",
+    "L1401: does not incorporate an internal pulldown resistor to GND and must not be left floating. => EN_UV must always be driven or divided: there is no pull-up and no pull-down. Rising threshold 1.20 / 1.22 / 1.25 V, hysteresis 150 mV typ (L368, L369)",
+    "L1435: In addition to the resistor divider, a zener diode can be needed between the EN_UV pin and ground to => (continues 'comply with the absolute maximum ratings on this pin.') EN_UV is a 6.0 V pin; the sheet's own circuit is a divider from IN, never a statement that EN_UV may be tied straight to IN",
+    "L1519: For proper device operation, the resistor divider network input to the FB_PG pin must be connected. The FB_PG => FB_PG must never float, even if PG is not used: its divider's parallel impedance is measured at start-up and selects the current limit (below 12.5 kOhm 100 %, 12.5 to 50 kOhm 80 %, 50 to 100 kOhm 60 %; L1529 to L1532). FB_PG absolute maximum is 1.5 V (L189)",
+    "L1584: The PG pin pullup resistor value must be between 10 kΩ and 100 kΩ. => PG is open drain (VOL 0.4 V at 1 mA, leakage 1 uA): 10 kOhm to 100 kOhm to IN or another rail of at most 6.0 V absolute; unused, leave it open or ground it (L1526)",
+    "L2503: Kelvin connects the SNS pin through a low-impedance connection to the output capacitor and load for optimal => (continues 'transient performance. Do not float this pin.') SNS is the error amplifier's input and must be connected to OUT at the load",
+    "L2051: The device is designed to be stable using low equivalent series resistance (ESR) and low equivalent series => the output capacitor has BOTH a minimum and a maximum ESR, 1 mOhm to 20 mOhm (L233), and the whole output loop may have at most 2 nH (L234); CIN and COUT 4.7 uF minimum, 10 uF nominal, 1000 uF maximum (L231, L232)",
+    "L1954: To avoid engaging the current limit during start-up with a large COUT capacitor, make sure that: => CNR/SS must be at least 1 uF (L1955; recommended range 1 to 100 uF, 4.7 uF typical, L235), and above 100 uF of output capacitance COUT / CNR/SS must stay below 100 (L1956)",
+    "L1957: Because the set resistor is also placed on the NR/SS pin, consider using a thin-film resistor and => the output voltage is 150 uA x RNR/SS: the resistor's tolerance and drift are the output's, on top of the +-1 % current reference; any leakage or noise on the NR/SS node goes straight to the output",
+    "L1761: Because the error amplifier is always operating in unity-gain configuration, the output voltage noise can only => (continues 'be adjusted by increasing the CNR/SS capacitor.') there is no feedback divider and no feed-forward capacitor on this part; CNR/SS is the only noise adjustment, and a larger one lengthens start-up (13.97 ms at 4.7 uF, 28.21 ms at 10 uF for 3.3 V, Table 8-2)",
+    "L348: VIN = 5.7 V, VOUT = 5.1 V, IOUT = 0.1 mA 8 15 22 => the ground (quiescent) current is large for an LDO: 15 mA typ, 22 mA max with almost no load, and 41 mA typ, 51 mA max at 1 A (L350). It counts in the power budget and in the dissipation",
+    "L1512: For this device, the pass element is not the limiting dropout voltage factor. Because the reference => the dropout does not fall towards zero at light load: 140 mV typ at 1 mA, 150 mV typ and 240 mV max at 1 A (L331, L334). Any design needs at least 0.24 V of headroom at every load, and more for PSRR",
+    "L1506: Operating the device at or near dropout significantly degrades both => (continues 'transient performance and PSRR, and can also trigger the overshoot prevention circuit.') the PSRR figures are for 0.5 V of headroom; at 0.35 V the curve of Figure 6-6 reads about 14 dB lower at 100 kHz than at 0.5 V",
+    "L1275: While in dropout, if a heavy load transient event forces VIN < VOUT(NOM) + 90 mV or VIN < VNR/SS + => (continues '20 mV, the device restarts to prevent the output voltage from overshooting') an input that sags to within 90 mV of the output makes the regulator shut down, discharge and soft-start again: the load sees a full power cycle",
+    "L1217: 3. Having the output voltage greater than the input voltage => one of the three conditions that turn on the 195 Ohm output pull-down and the 15 Ohm NR/SS pull-down. With the absolute maximum of OUT at VIN + 0.3 V (L191), the output must not be back-fed or held up by another supply when IN is low or absent; no reverse-current protection is claimed",
+    "L1609: For voltages between 0.4 V and 1.2 V, the current limit cannot => (continues 'be adjusted and is always set to 100%.') the 80 % and 60 % current-limit settings exist only for outputs of 1.2 V and above; below 0.4 V the limit is not programmable at all",
+    "L1225: Under some conditions, the thermal shutdown protection can disable the device before start up completes. For => thermal shutdown at 175 C typ, reset at 160 C; the recommended junction maximum is 125 C. RthetaJA is 46.1 C/W on the JEDEC board and 25.6 C/W on TI's four-layer EVM (L247)",
+    "L2058: The input and output capacitors recommended herein account for a capacitance derating of => (continues 'approximately 50%, but at high VIN and VOUT conditions (VIN = 5.5 V to VOUT = 5.0 V), the derating can be greater than 50%') choose the capacitor by its capacitance at the working voltage",
+    "L2519: To avoid negative system performance, do not use vias or long traces to the input and output => (continues 'capacitors.') input and output capacitors on the component side, directly at the pins, with their grounds joined at the GND pin; this is what the 2 nH loop limit asks for"
+  ],
+  "figures": {
+    "input voltage, recommended": {
+      "value": [
+        1.7,
+        5.7
+      ],
+      "unit": "V; min, max",
+      "cond": "recommended operating conditions; the same range in the electrical table",
+      "cite": [
+        "L228: VIN Input supply voltage range 1.7 5.7 V",
+        "L274: VIN Input supply voltage range 1.7 5.7 V",
+        "L2495: The device is designed to operate from an input voltage supply ranging from 1.7 V to 5.7 V. Ensure that the"
+      ]
+    },
+    "input voltage IN, absolute maximum": {
+      "value": [
+        -0.3,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "IN, PG and EN_UV share this row; all voltages with respect to GND",
+      "cite": [
+        "L188: IN, PG, EN_UV –0.3 6.0",
+        "L186: all voltages with respect to GND"
+      ]
+    },
+    "input UVLO, VIN rising": {
+      "value": [
+        1.6,
+        1.7
+      ],
+      "unit": "V; typ, max",
+      "cond": "no load",
+      "cite": "L275: VUVLO Input supply UVLO VIN rising, no load 1.6 1.7 V"
+    },
+    "input UVLO hysteresis": {
+      "value": [
+        40,
+        53
+      ],
+      "unit": "mV; min, typ",
+      "cond": "no load (the numbers are printed in the MIN and TYP columns)",
+      "cite": "L276: VHYS(UVLO) Input supply UVLO hysteresis No load 40 53 mV"
+    },
+    "output voltage range, recommended": {
+      "value": [
+        0.4,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written as VIN - VDO",
+      "cond": "recommended operating conditions; the part is 'fully specified above 0.4 VOUT'",
+      "cite": [
+        "L229: VOUT Output voltage range 0.4 VIN - VDO V",
+        "L1021: and an output voltage range from 0 V to VIN – VDO and is fully specified above 0.4 VOUT."
+      ]
+    },
+    "output voltage range, electrical table": {
+      "value": [
+        0,
+        5.5
+      ],
+      "unit": "V; min, max",
+      "cond": "electrical-table conditions unless noted: TJ = -40 C to +125 C, VIN = VOUT(NOM) + 0.5 V, VOUT(NOM) = 3.3 V, IOUT = 1 mA, VEN = 1.8 V, CIN = COUT = 10 uF, CNR/SS = 0 nF, PG pulled up to VIN with 100 kOhm; typical at 25 C",
+      "cite": [
+        "L288: VOUT Output voltage range 0 5.5 V",
+        "L18: Wide output voltage range: 0 V to 5.5 V"
+      ]
+    },
+    "output voltage setting": {
+      "value": null,
+      "unit": "V",
+      "cond": "one resistor from NR/SS to GND, no feedback divider: VOUT = INR/SS x RNR/SS, INR/SS = 150 uA typ; the error amplifier is a unity-gain buffer of the NR/SS voltage",
+      "cite": [
+        "L1162: VOUT = INR/SS × RNR/SS.",
+        "L1908: VOUT = INR/SS(NOM) × RNR/SS",
+        "L1684: resistor connected from this pin to GND sets the output voltage by the pin internal reference current INR/SS, VOUT",
+        "L1125: Because the error amplifier is always operating in"
+      ]
+    },
+    "NR/SS reference current INR/SS": {
+      "value": 150,
+      "unit": "uA typ",
+      "cond": "VIN = 1.7 V, IOUT = 1 mA, VOUT = 1.2 V",
+      "cite": [
+        "L277: VIN = 1.7 V, IOUT = 1 mA, VOUT = 1.2 V 150 µA",
+        "L280: INR/SS NR/SS pin current"
+      ]
+    },
+    "INR/SS accuracy, 1.2 V <= VOUT <= 5.1 V": {
+      "value": [
+        -1,
+        1
+      ],
+      "unit": "%; min, max",
+      "cond": "1.7 V <= VIN <= 5.5 V, 1 mA <= IOUT <= 1 A, over temperature",
+      "cite": [
+        "L282: –1 1 %",
+        "L281: 1.7 V ≤ VIN ≤ 5.5 V, 1.2 V ≤ VOUT ≤ 5.1 V, 1 mA ≤ IOUT ≤",
+        "L15: Accuracy over line, load, and temperature: 1%"
+      ]
+    },
+    "INR/SS accuracy, 0.4 V <= VOUT < 1.2 V": {
+      "value": [
+        -1.5,
+        1.5
+      ],
+      "unit": "%; min, max",
+      "cond": "1.7 V <= VIN <= 5.5 V, 1 mA <= IOUT <= 1 A, over temperature",
+      "cite": [
+        "L279: –1.5 1.5 %",
+        "L278: 1.7 V ≤ VIN ≤ 5.5 V, 0.4 V ≤ VOUT < 1.2 V, 1 mA ≤ IOUT ≤"
+      ]
+    },
+    "output offset voltage VOS (VNR/SS - VOUT), 1.2 V <= VOUT <= 5.1 V": {
+      "value": [
+        -2,
+        0.1,
+        2
+      ],
+      "unit": "mV; min, typ (printed +-0.1), max",
+      "cond": "1.7 V <= VIN <= 5.7 V, 1 mA <= IOUT <= 1 A",
+      "cite": [
+        "L290: –2 ±0.1 2",
+        "L289: 1.7 V ≤ VIN ≤ 5.7 V, 1.2 V ≤ VOUT ≤ 5.1 V,",
+        "L291: Output offset voltage (VNR/SS – 1 mA ≤ IOUT ≤ 1 A"
+      ]
+    },
+    "output offset voltage VOS, 0.4 V <= VOUT < 1.2 V": {
+      "value": [
+        -5,
+        0.2,
+        5
+      ],
+      "unit": "mV; min, typ (printed +-0.2), max",
+      "cond": "1.7 V <= VIN <= 5.7 V, 1 mA <= IOUT <= 1 A",
+      "cite": [
+        "L294: –5 ±0.2 5",
+        "L293: VOUT) 1.7 V ≤ VIN ≤ 5.7 V, 0.4 V ≤ VOUT < 1.2 V,"
+      ]
+    },
+    "RNR/SS for 1.2 V (Table 8-3)": {
+      "value": [
+        8.06,
+        1.209
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1943: 1.2 8.06 1.209",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 1.5 V (Table 8-3)": {
+      "value": [
+        10.0,
+        1.5
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1944: 1.5 10.0 1.5",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 2.5 V (Table 8-3)": {
+      "value": [
+        16.5,
+        2.475
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1945: 2.5 16.5 2.475",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 3.0 V (Table 8-3)": {
+      "value": [
+        20.0,
+        3.0
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1946: 3.0 20.0 3.0",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 3.3 V (Table 8-3)": {
+      "value": [
+        22.1,
+        3.315
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1947: 3.3 22.1 3.315",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 3.6 V (Table 8-3)": {
+      "value": [
+        24.3,
+        3.645
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1948: 3.6 24.3 3.645",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 4.7 V (Table 8-3)": {
+      "value": [
+        31.6,
+        4.74
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1949: 4.7 31.6 4.74",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "RNR/SS for 5.0 V (Table 8-3)": {
+      "value": [
+        33.2,
+        4.98
+      ],
+      "unit": "kOhm standard 1 % value, and the calculated output in V",
+      "cond": "Table 8-3; the table has no row for 1.8 V",
+      "cite": [
+        "L1950: 5.0 33.2 4.98",
+        "L1932: Table 8-3. Recommended RNR/SS Values"
+      ]
+    },
+    "output current, rated": {
+      "value": [
+        0,
+        1
+      ],
+      "unit": "A; min, max",
+      "cond": "recommended operating conditions",
+      "cite": "L230: IOUT Output current 0 1 A"
+    },
+    "dropout at 1 mA, VIN >= 2.0 V": {
+      "value": 140,
+      "unit": "mV typ",
+      "cond": "VOUT = 99% x VOUT(NOM); measured when the output drops 1 % below target; no maximum given",
+      "cite": [
+        "L331: 140",
+        "L330: VIN ≥ 2.0 V, IOUT = 1 mA,",
+        "L329: VDO Dropout voltage(2)",
+        "L414: (2) Measured when output voltage drops 1% below targeted value."
+      ]
+    },
+    "dropout at 1 A, VIN >= 2.0 V": {
+      "value": [
+        150,
+        240
+      ],
+      "unit": "mV; typ, max",
+      "cond": "VOUT = 99% x VOUT(NOM)",
+      "cite": [
+        "L334: 150 240",
+        "L333: VIN ≥ 2.0 V, IOUT = 1 A,",
+        "L329: VDO Dropout voltage(2)"
+      ]
+    },
+    "dropout at 1 mA, 1.7 V <= VIN < 2.0 V": {
+      "value": 160,
+      "unit": "mV typ",
+      "cond": "VOUT = 99% x VOUT(NOM)",
+      "cite": [
+        "L324: 160",
+        "L323: 1.7 V ≤ VIN < 2.0 V, IOUT = 1 mA,"
+      ]
+    },
+    "dropout at 1 A, 1.7 V <= VIN < 2.0 V": {
+      "value": [
+        165,
+        220
+      ],
+      "unit": "mV; typ, max",
+      "cond": "VOUT = 99% x VOUT(NOM)",
+      "cite": [
+        "L327: 165 220",
+        "L326: 1.7 V ≤ VIN < 2.0 V, IOUT = 1 A,"
+      ]
+    },
+    "dropout at 0.25 A (not tabulated; read from Figure 6-43, VOUT = 3.3 V)": {
+      "value": [
+        138,
+        144,
+        150,
+        154
+      ],
+      "unit": "mV at -40 C, 25 C, 85 C, 125 C; read from the curve, about +-2 mV",
+      "cond": "no table row at 0.25 A: the only guaranteed bound is the 1 A maximum (240 mV). CIN = COUT = 10 uF, CNR/SS = 4.7 uF. Figure 6-44 (VOUT = 5.1 V) reads 136, 142, 147, 151 mV",
+      "cite": [
+        "L674: Figure 6-43. Dropout Voltage vs IOUT for VOUT = 3.3 V",
+        "L674: Figure 6-44. Dropout Voltage vs IOUT for VOUT = 5.1 V"
+      ]
+    },
+    "dropout at 0.5 A (not tabulated; read from Figure 6-43, VOUT = 3.3 V)": {
+      "value": [
+        139,
+        145,
+        151,
+        156
+      ],
+      "unit": "mV at -40 C, 25 C, 85 C, 125 C; read from the curve, about +-2 mV",
+      "cond": "no table row at 0.5 A: the only guaranteed bound is the 1 A maximum (240 mV). Figure 6-44 (VOUT = 5.1 V) reads 137, 143, 149, 153 mV",
+      "cite": [
+        "L674: Figure 6-43. Dropout Voltage vs IOUT for VOUT = 3.3 V",
+        "L674: Figure 6-44. Dropout Voltage vs IOUT for VOUT = 5.1 V"
+      ]
+    },
+    "dropout at 1 A (read from Figure 6-43, VOUT = 3.3 V, for comparison with the table)": {
+      "value": [
+        141,
+        148,
+        154,
+        159
+      ],
+      "unit": "mV at -40 C, 25 C, 85 C, 125 C; read from the curve at 0.98 A, about +-2 mV",
+      "cond": "the table's 150 mV typ at 1 A agrees. The dropout is nearly flat with current: it does not go to zero at light load",
+      "cite": [
+        "L674: Figure 6-43. Dropout Voltage vs IOUT for VOUT = 3.3 V",
+        "L1515: Notice that the",
+        "L1516: dropout does not go to 0 V at light loads."
+      ]
+    },
+    "PSRR at 1 MHz (the only PSRR row in the table)": {
+      "value": 51,
+      "unit": "dB typ",
+      "cond": "f = 1 MHz, VIN = 3.8 V, VOUT(NOM) = 3.3 V (headroom 0.5 V), IOUT = 750 mA, CNR/SS = 4.7 uF",
+      "cite": [
+        "L382: PSRR Power-supply ripple rejection 51 dB",
+        "L381: f = 1 MHz, VIN = 3.8 V, VOUT(NOM) = 3.3 V,",
+        "L383: IOUT = 750 mA, CNR/SS = 4.7 µF"
+      ]
+    },
+    "PSRR, features list": {
+      "value": [
+        102,
+        110,
+        95,
+        78,
+        50
+      ],
+      "unit": "dB at 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz",
+      "cond": "page 1; the description beside it gives the 1 kHz and 1 MHz figures as at 500 mV headroom and 750 mA; no conditions are printed for the 100 kHz figure",
+      "cite": [
+        "L10: 102 dB at 100Hz",
+        "L11: 110 dB at 1 kHz",
+        "L12: 95 dB at 10 kHz",
+        "L13: 78 dB at 100 kHz",
+        "L14: 50 dB at 1 MHz",
+        "L12: 50 dB at 1 MHz) under low operating headroom",
+        "L13: (500 mV) and high output current (750 mA)."
+      ]
+    },
+    "PSRR up to 2 MHz, overview text": {
+      "value": 50,
+      "unit": "dB, written as '> 50 dB to 2 MHz'",
+      "cond": "section 7.1; no conditions given there",
+      "cite": [
+        "L1019: ultra-high PSRR (> 50 dB",
+        "L1020: to 2 MHz)"
+      ]
+    },
+    "PSRR at 100 kHz, headroom 0.5 V, VOUT = 3.3 V, by load (Figure 6-3)": {
+      "value": [
+        79,
+        82,
+        75,
+        69,
+        65
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 3.8 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-3. PSRR vs Frequency and IOUT for VOUT = 3.3 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 3.8 V"
+      ]
+    },
+    "PSRR at 1 MHz, headroom 0.5 V, VOUT = 3.3 V, by load (Figure 6-3)": {
+      "value": [
+        56,
+        51,
+        49,
+        50,
+        49
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 3.8 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-3. PSRR vs Frequency and IOUT for VOUT = 3.3 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 3.8 V"
+      ]
+    },
+    "PSRR at 2 MHz, headroom 0.5 V, VOUT = 3.3 V, by load (Figure 6-3)": {
+      "value": [
+        69,
+        65,
+        62,
+        60,
+        58
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 3.8 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-3. PSRR vs Frequency and IOUT for VOUT = 3.3 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 3.8 V"
+      ]
+    },
+    "PSRR at 10 MHz, headroom 0.5 V, VOUT = 3.3 V, by load (Figure 6-3)": {
+      "value": [
+        45,
+        39,
+        34,
+        31,
+        29
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 3.8 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross. Read at 9.5 MHz, the right edge of the plot",
+      "cite": [
+        "L441: Figure 6-3. PSRR vs Frequency and IOUT for VOUT = 3.3 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 3.8 V"
+      ]
+    },
+    "PSRR at 100 kHz, 750 mA, VOUT = 3.3 V, by headroom (Figure 6-6)": {
+      "value": [
+        55,
+        60,
+        69,
+        74
+      ],
+      "unit": "dB at VIN - VOUT = 0.35 V, 0.4 V, 0.5 V, 0.6 V",
+      "cond": "IOUT = 750 mA, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; the 0.7 V and 0.9 V curves read 72 and 78 dB and could not be told apart; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L448: Figure 6-6. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L446: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = VOUT + VOpHr,",
+        "L447: VOUT = 3.3 V, IOUT = 750 mA"
+      ]
+    },
+    "PSRR at 1 MHz, 750 mA, VOUT = 3.3 V, by headroom (Figure 6-6)": {
+      "value": [
+        null,
+        42,
+        50,
+        49
+      ],
+      "unit": "dB at VIN - VOUT = 0.35 V, 0.4 V, 0.5 V, 0.6 V",
+      "cond": "IOUT = 750 mA, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; the 0.35 V curve is hidden behind a label at 1 MHz, about 33 to 35 dB by eye; 0.7 V and 0.9 V read 47 to 51 dB; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L448: Figure 6-6. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L446: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = VOUT + VOpHr,",
+        "L447: VOUT = 3.3 V, IOUT = 750 mA"
+      ]
+    },
+    "PSRR at 2 MHz, 750 mA, VOUT = 3.3 V, by headroom (Figure 6-6)": {
+      "value": [
+        49,
+        53,
+        60,
+        56
+      ],
+      "unit": "dB at VIN - VOUT = 0.35 V, 0.4 V, 0.5 V, 0.6 V",
+      "cond": "IOUT = 750 mA, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; 0.7 V and 0.9 V read 58 dB; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L448: Figure 6-6. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L446: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = VOUT + VOpHr,",
+        "L447: VOUT = 3.3 V, IOUT = 750 mA"
+      ]
+    },
+    "PSRR at 10 MHz, 750 mA, VOUT = 3.3 V, by headroom (Figure 6-6)": {
+      "value": [
+        28,
+        30,
+        31,
+        32
+      ],
+      "unit": "dB at VIN - VOUT = 0.35 V, 0.4 V, 0.5 V, 0.6 V",
+      "cond": "IOUT = 750 mA, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; 0.7 V and 0.9 V read 34 dB; read at 9.5 MHz, the right edge of the plot; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L448: Figure 6-6. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L446: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = VOUT + VOpHr,",
+        "L447: VOUT = 3.3 V, IOUT = 750 mA"
+      ]
+    },
+    "PSRR at 100 kHz, headroom 1.0 V, VOUT = 3.3 V, by load (Figure 6-9)": {
+      "value": [
+        79,
+        75,
+        73,
+        72
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 4.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-9. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 1 MHz, headroom 1.0 V, VOUT = 3.3 V, by load (Figure 6-9)": {
+      "value": [
+        61,
+        53,
+        53,
+        51
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 4.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-9. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 2 MHz, headroom 1.0 V, VOUT = 3.3 V, by load (Figure 6-9)": {
+      "value": [
+        70,
+        61,
+        59,
+        57
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 4.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-9. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 10 MHz, headroom 1.0 V, VOUT = 3.3 V, by load (Figure 6-9)": {
+      "value": [
+        46,
+        36,
+        33,
+        32
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 4.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-9. PSRR vs Frequency for Operating Headroom (VOpHr)",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 100 kHz, headroom 2.0 V, VOUT = 3.3 V, by load (Figure 6-10)": {
+      "value": [
+        82,
+        78,
+        77,
+        76
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 5.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; null where the curves overlap and could not be separated; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-10. PSRR vs Frequency for Operating Headroom",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 1 MHz, headroom 2.0 V, VOUT = 3.3 V, by load (Figure 6-10)": {
+      "value": [
+        62,
+        null,
+        null,
+        53
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 5.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; null where the curves overlap and could not be separated; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-10. PSRR vs Frequency for Operating Headroom",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 2 MHz, headroom 2.0 V, VOUT = 3.3 V, by load (Figure 6-10)": {
+      "value": [
+        71,
+        62,
+        61,
+        59
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 5.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; null where the curves overlap and could not be separated; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-10. PSRR vs Frequency for Operating Headroom",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 10 MHz, headroom 2.0 V, VOUT = 3.3 V, by load (Figure 6-10)": {
+      "value": [
+        47,
+        37,
+        35,
+        33
+      ],
+      "unit": "dB at IOUT = 100 mA, 500 mA, 800 mA, 1 A",
+      "cond": "VIN = 5.3 V, VOUT = 3.3 V, CNR/SS = 4.7 uF, COUT = 10 uF; null where the curves overlap and could not be separated; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L475: Figure 6-10. PSRR vs Frequency for Operating Headroom",
+        "L474: VOUT = 3.3 V, CNR/SS = 4.7 μF, COUT = 10 μF"
+      ]
+    },
+    "PSRR at 100 kHz, headroom 0.5 V, VOUT = 5.0 V, by load (Figure 6-4)": {
+      "value": [
+        81,
+        82,
+        75,
+        69,
+        63
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 5.5 V, VOUT = 5.0 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-4. PSRR vs Frequency and IOUT for VOUT = 5.0 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 5.5 V"
+      ]
+    },
+    "PSRR at 1 MHz, headroom 0.5 V, VOUT = 5.0 V, by load (Figure 6-4)": {
+      "value": [
+        51,
+        47,
+        50,
+        53,
+        49
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 5.5 V, VOUT = 5.0 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-4. PSRR vs Frequency and IOUT for VOUT = 5.0 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 5.5 V"
+      ]
+    },
+    "PSRR at 2 MHz, headroom 0.5 V, VOUT = 5.0 V, by load (Figure 6-4)": {
+      "value": [
+        62,
+        58,
+        54,
+        51,
+        47
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 5.5 V, VOUT = 5.0 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-4. PSRR vs Frequency and IOUT for VOUT = 5.0 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 5.5 V"
+      ]
+    },
+    "PSRR at 10 MHz, headroom 0.5 V, VOUT = 5.0 V, by load (Figure 6-4)": {
+      "value": [
+        46,
+        40,
+        35,
+        32,
+        30
+      ],
+      "unit": "dB at IOUT = 100 mA, 250 mA, 500 mA, 750 mA, 1 A",
+      "cond": "VIN = 5.5 V, VOUT = 5.0 V, CNR/SS = 4.7 uF, COUT = 10 uF; read off the published curve by pixel position on a 300 dpi rendering of the PDF page, not from a table; about +-2 dB, worse near the notch at 1 MHz where the curves are steep and cross",
+      "cite": [
+        "L441: Figure 6-4. PSRR vs Frequency and IOUT for VOUT = 5.0 V",
+        "L440: CNR/SS = 4.7 μF, COUT = 10 μF, VIN = 5.5 V"
+      ]
+    },
+    "PSRR above 200 kHz with a split output capacitor": {
+      "value": [
+        5,
+        7
+      ],
+      "unit": "dB improvement; min, max",
+      "cond": "4.7 uF || 4.7 uF || 1.0 uF in place of one 10 uF output capacitor (lower ESR and ESL); no change below 200 kHz",
+      "cite": [
+        "L1893: Notice that below 200 kHz, there is no impact on",
+        "L1894: performance but above 200 kHz, the PSRR improves by 5 dB to 7 dB."
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 1.2 V": {
+      "value": 0.46,
+      "unit": "uVrms typ",
+      "cond": "BW = 10 Hz to 100 kHz, 1.7 V <= VIN <= 5.7 V, VOUT(NOM) = 1.2 V, IOUT = 1.0 A, CNR/SS = 4.7 uF; no maximum given",
+      "cite": [
+        "L385: 0.46",
+        "L384: BW = 10 Hz to 100 kHz, 1.7 V ≤ VIN ≤ 5.7 V,",
+        "L386: VOUT(NOM) = 1.2 V, IOUT = 1.0 A, CNR/SS = 4.7 µF",
+        "L387: Vn Output noise voltage"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 0.8 V": {
+      "value": 0.835,
+      "unit": "uVrms typ",
+      "cond": "BW = 10 Hz to 100 kHz, VIN = 1.8 V, VOUT(NOM) = 0.8 V, IOUT = 1.0 A, CNR/SS = 4.7 uF",
+      "cite": [
+        "L389: 0.835",
+        "L388: BW = 10 Hz to 100 kHz, VIN = 1.8 V, VOUT(NOM) = 0.8 V,",
+        "L390: IOUT = 1.0 A, CNR/SS = 4.7 µF"
+      ]
+    },
+    "noise spectral density": {
+      "value": [
+        6.6,
+        1.3,
+        1.1
+      ],
+      "unit": "nV/rtHz typ at 100 Hz, 1 kHz, 10 kHz",
+      "cond": "1.7 V <= VIN <= 5.7 V, VOUT(NOM) = 1.2 V, IOUT = 1.0 A, CNR/SS = 4.7 uF",
+      "cite": [
+        "L392: 6.6",
+        "L391: f = 100 Hz, 1.7 V ≤VIN ≤ 5.7 V, VOUT(NOM) = 1.2 V,",
+        "L395: Noise spectral density 1.3 nV/√Hz",
+        "L394: f = 1 kHz, 1.7 V ≤VIN ≤ 5.7 V, VOUT(NOM) = 1.2 V,",
+        "L398: 1.1",
+        "L397: f = 10 kHz, 1.7 V ≤ VIN ≤ 5.7 V, VOUT(NOM) = 1.2 V,"
+      ]
+    },
+    "output noise against CNR/SS, VOUT = 3.3 V (Table 8-2)": {
+      "value": [
+        0.98,
+        0.62,
+        0.46,
+        0.42
+      ],
+      "unit": "uVrms typ, 10 Hz to 100 kHz, for CNR/SS = 1, 2.2, 4.7, 10 uF",
+      "cond": "COUT = 10 uF; the text gives 0.5 V headroom and 1 A load for these measurements. The noise does not rise with output voltage (unity-gain buffer)",
+      "cite": [
+        "L1881: 0.98 1 10 3.73",
+        "L1882: 0.62 2.2 10 6.21",
+        "L1883: 0.46 4.7 10 13.97",
+        "L1884: 0.42 10 10 28.21",
+        "L1880: Vn (μVRMS), 10-Hz to 100-kHz BW CNR/SS (µF) COUT (µF) START-UP TIME (ms)",
+        "L1869: show the measured 10-Hz to 100-kHz RMS noise for a 3.3-V device output voltage",
+        "L1870: with a 0.5-V headroom for different CNR/SS and COUT capacitors and a 1-A load current."
+      ]
+    },
+    "output current limit, 100 % setting": {
+      "value": [
+        1.2,
+        1.3,
+        1.4
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "VOUT forced at 90 % of VOUT(NOM), VIN = VOUT(NOM) + 200 mV or 1.7 V whichever is greater, VOUT(NOM) >= 1.2 V, FB_PG resistance to GND <= 12.5 kOhm",
+      "cite": [
+        "L337: VIN = VOUT(NOM) + 200 mV or VIN = 1.7 V whichever is 1.2 1.3 1.4 A",
+        "L336: VOUT forced at 90% of VOUT(NOM),",
+        "L338: greater, VOUT(NOM) ≥ 1.2 V, RPGFB-to-GND ≤ 12.5 kΩ (±1%)"
+      ]
+    },
+    "output current limit, 80 % setting": {
+      "value": [
+        0.96,
+        1.04,
+        1.12
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "as above with FB_PG resistance to GND = 50 kOhm",
+      "cite": [
+        "L340: ICL Output current limit VIN = VOUT(NOM) + 200 mV or VIN = 1.7 V whichever is 0.96 1.04 1.12 A",
+        "L341: greater, VOUT(NOM) ≥ 1.2 V, RPGFB-to-GND = 50 kΩ (±1%)"
+      ]
+    },
+    "output current limit, 60 % setting": {
+      "value": [
+        0.72,
+        0.78,
+        0.84
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "as above with FB_PG resistance to GND = 100 kOhm",
+      "cite": [
+        "L343: VIN = VOUT(NOM) + 200 mV or VIN = 1.7 V whichever is 0.72 0.78 0.84 A",
+        "L344: greater, VOUT(NOM) ≥ 1.2 V, RPGFB-to-GND = 100 kΩ (±1%)"
+      ]
+    },
+    "current limit type": {
+      "value": null,
+      "unit": "",
+      "cond": "brick-wall (not foldback); short-circuit current within 5 % typ of the limit at 0.9 x VOUT; programmable only for VOUT(nom) >= 1.2 V (always 100 % from 0.4 V to 1.2 V)",
+      "cite": [
+        "L1591: The current limit is a brick-wall scheme",
+        "L346: ΔISC Output current limit variation (3) 5 %",
+        "L415: (3) Brickwall current limit: ICL_% = (ISC - ICL_@0.9xVOUT) / ICL_@0.9xVOUT x 100.",
+        "L1609: For voltages between 0.4 V and 1.2 V, the current limit cannot",
+        "L1610: be adjusted and is always set to 100%. Programmable Current Limit vs Output Voltage describes this"
+      ]
+    },
+    "FB_PG divider for 3.3 V out (Table 8-1)": {
+      "value": [
+        [
+          12.4,
+          187,
+          100,
+          95
+        ],
+        [
+          49.9,
+          732,
+          80,
+          95
+        ],
+        [
+          100,
+          1470,
+          60,
+          95
+        ]
+      ],
+      "unit": "rows of RFB_PG(BOTTOM) kOhm, RFB_PG(TOP) kOhm, current-limit setting %, PG threshold %",
+      "cond": "1 % resistors; the limit is chosen by the parallel impedance of the two resistors, sampled before start-up",
+      "cite": [
+        "L1637: 12.4 187 100 95",
+        "L1638: VOUT(nom) = 3.3 V 49.9 732 80 95",
+        "L1639: 100 1470 60 95",
+        "L1633: NOMINAL OUTPUT VOLTAGE (V) RFB_PG(BOTTOM) (kΩ) RFB_PG(TOP) (kΩ) ICL SETTING (%) PG THRESHOLD (%)",
+        "L1596: Prior to start up, the input impedance of the FB_PG pin is sampled and the ICL value is adjusted based on the"
+      ]
+    },
+    "FB_PG divider for 5.1 V out (Table 8-1)": {
+      "value": [
+        [
+          12.4,
+          287,
+          100,
+          95
+        ],
+        [
+          49.9,
+          1150,
+          80,
+          95
+        ],
+        [
+          100,
+          2320,
+          60,
+          95
+        ]
+      ],
+      "unit": "rows of RFB_PG(BOTTOM) kOhm, RFB_PG(TOP) kOhm, current-limit setting %, PG threshold %",
+      "cond": "1 % resistors",
+      "cite": [
+        "L1640: 12.4 287 100 95",
+        "L1641: VOUT(nom) = 5.1 V 49.9 1150 80 95",
+        "L1642: 100 2320 60 95",
+        "L1633: NOMINAL OUTPUT VOLTAGE (V) RFB_PG(BOTTOM) (kΩ) RFB_PG(TOP) (kΩ) ICL SETTING (%) PG THRESHOLD (%)"
+      ]
+    },
+    "ground pin current, 0.1 mA load": {
+      "value": [
+        8,
+        15,
+        22
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 5.7 V, VOUT = 5.1 V, IOUT = 0.1 mA",
+      "cite": [
+        "L348: VIN = 5.7 V, VOUT = 5.1 V, IOUT = 0.1 mA 8 15 22",
+        "L349: IGND GND pin current mA"
+      ]
+    },
+    "ground pin current, 1 A load": {
+      "value": [
+        34,
+        41,
+        51
+      ],
+      "unit": "mA; min, typ, max",
+      "cond": "VIN = 1.7 V, IOUT = 1 A, VOUT = 1.2 V",
+      "cite": [
+        "L350: VIN = 1.7 V, IOUT = 1 A, VOUT = 1.2 V 34 41 51",
+        "L349: IGND GND pin current mA"
+      ]
+    },
+    "shutdown ground current": {
+      "value": [
+        0.1,
+        30
+      ],
+      "unit": "uA; typ, max",
+      "cond": "PG open, VIN = 5.7 V, VEN_UV = 0.4 V",
+      "cite": "L366: ISDN Shutdown GND pin current PG = (open), VIN = 5.7 V, VEN_UV = 0.4 V 0.1 30 µA"
+    },
+    "EN_UV rising threshold (turn-on)": {
+      "value": [
+        1.2,
+        1.22,
+        1.25
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "VIN = 1.7 V, no load",
+      "cite": "L368: VIH(EN_UV) EN_UV trip point rising (turn-on) VIN = 1.7 V, no load 1.20 1.22 1.25 V"
+    },
+    "EN_UV hysteresis": {
+      "value": 150,
+      "unit": "mV typ",
+      "cond": "VIN = 1.7 V, no load; the falling threshold is not tabulated: 1.22 V - 0.15 V = 1.07 V typ is arithmetic. The shutdown-current row is tested at VEN_UV = 0.4 V",
+      "cite": [
+        "L369: VHYS(EN_UV) EN_UV trip point hysteresis VIN = 1.7 V, no load 150 mV",
+        "L366: ISDN Shutdown GND pin current PG = (open), VIN = 5.7 V, VEN_UV = 0.4 V 0.1 30 µA"
+      ]
+    },
+    "EN_UV pin current": {
+      "value": [
+        -1,
+        1
+      ],
+      "unit": "uA; min, max",
+      "cond": "VIN = 5.7 V, 0 V <= VEN_UV <= 5.5 V",
+      "cite": "L367: IEN_UV EN_UV pin current VIN = 5.7 V, 0 V ≤ VEN_UV ≤ 5.5 V –1 1 µA"
+    },
+    "EN_UV absolute maximum": {
+      "value": [
+        -0.3,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "to GND; the same row as IN",
+      "cite": "L188: IN, PG, EN_UV –0.3 6.0"
+    },
+    "EN_UV tied to IN at 13 V": {
+      "value": null,
+      "unit": "",
+      "cond": "NOT POSSIBLE: neither pin may see 13 V. IN is 1.7 V to 5.7 V recommended and 6.0 V absolute maximum, and EN_UV has the same 6.0 V absolute maximum. Within the part's own range the sheet never says 'tie EN_UV to IN': it shows a divider from IN (Figure 8-6), says the pin must not float, and characterises the pin current only up to VEN_UV = 5.5 V; a direct connection to an IN of 5.5 V or less stays inside every printed limit",
+      "cite": [
+        "L188: IN, PG, EN_UV –0.3 6.0",
+        "L228: VIN Input supply voltage range 1.7 5.7 V",
+        "L367: IEN_UV EN_UV pin current VIN = 5.7 V, 0 V ≤ VEN_UV ≤ 5.5 V –1 1 µA",
+        "L1401: does not incorporate an internal pulldown resistor to GND and must not be left floating.",
+        "L1435: In addition to the resistor divider, a zener diode can be needed between the EN_UV pin and ground to",
+        "L1436: comply with the absolute maximum ratings on this pin."
+      ]
+    },
+    "PG output": {
+      "value": null,
+      "unit": "",
+      "cond": "open drain: pulled low while the divided output is below the FB_PG threshold, released (high impedance) above it; pull-up 10 kOhm to 100 kOhm to IN or to an external rail; if unused, leave floating or connect to GND",
+      "cite": [
+        "L162: Open-drain, power-good indicator pin for the LDO output voltage.",
+        "L236: RPG Power-good pull-up resistance 10 100 kΩ",
+        "L1584: The PG pin pullup resistor value must be between 10 kΩ and 100 kΩ.",
+        "L1526: If PG functionality is not used, leave this pin floating or",
+        "L1527: connected to GND."
+      ]
+    },
+    "PG low-level output voltage": {
+      "value": 0.4,
+      "unit": "V max",
+      "cond": "VIN = 1.7 V, VOUT below the FB_PG threshold, 1 mA into the pin",
+      "cite": [
+        "L377: VOL(PG) PG pin low-level output voltage 0.4 V",
+        "L376: VIN = 1.7 V, VOUT < VFB_PG(threshold), IPG = –1 mA (current",
+        "L378: into device)"
+      ]
+    },
+    "PG leakage current": {
+      "value": 1,
+      "unit": "uA max",
+      "cond": "VIN = 5.7 V, VOUT above the threshold, VPG = 5.5 V",
+      "cite": "L379: IPG(LKG) PG pin leakage current VIN = 5.7 V, VOUT > VFB_PG(threshold), VPG = 5.5 V 1 µA"
+    },
+    "PG absolute maximum": {
+      "value": [
+        -0.3,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "sink current 5 mA absolute maximum",
+      "cite": [
+        "L188: IN, PG, EN_UV –0.3 6.0",
+        "L195: PG (sink current into the device) 5 mA"
+      ]
+    },
+    "FB_PG trip point, rising": {
+      "value": [
+        0.19,
+        0.2,
+        0.21
+      ],
+      "unit": "V; min, typ, max",
+      "cond": "1.7 V <= VIN <= 5.7 V; PG is released when the divided output reaches this. The table's formula RTOP = RBOTTOM x (VOUT(nom) / 0.2 V x K - 1), rearranged, gives the threshold as a fraction of VOUT: K = 0.2 V x (1 + RTOP / RBOTTOM) / VOUT(nom)",
+      "cite": [
+        "L374: VFB_PG FB_PG pin trip point (rising) 1.7 V ≤ VIN ≤ 5.7 V 0.19 0.2 0.21 V",
+        "L1622: ( VOUT(nom) / 0.2 V × K – 1)",
+        "L1621: RFB_PG(TOP) = RFB_PG(BOTTOM) ×"
+      ]
+    },
+    "FB_PG hysteresis": {
+      "value": 6,
+      "unit": "mV typ",
+      "cond": "1.7 V <= VIN <= 5.7 V",
+      "cite": "L375: VHYS(FB_PG) FB_PG pin hysteresis 1.7 V ≤ VIN ≤ 5.7 V 6 mV"
+    },
+    "FB_PG leakage current": {
+      "value": [
+        -100,
+        100
+      ],
+      "unit": "nA; min, max",
+      "cond": "VIN = 5.7 V, VFB_PG = 0.2 V",
+      "cite": "L380: IFB_PG FB_PG pin leakage current VIN = 5.7 V, VFB_PG = 0.2 V –100 100 nA"
+    },
+    "FB_PG absolute maximum": {
+      "value": [
+        -0.3,
+        1.5
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L189: FB_PG –0.3 1.5"
+    },
+    "PG delay, rising": {
+      "value": 1.1,
+      "unit": "ms typ",
+      "cond": "from VOUT crossing the PG threshold to PG reaching 20 % of its value",
+      "cite": [
+        "L371: tPGDH PG delay time rising 1.1 ms",
+        "L370: Time from VOUT crossing PG threshold% to PG reaching",
+        "L372: 20% of the value"
+      ]
+    },
+    "PG delay, falling": {
+      "value": 3,
+      "unit": "us typ",
+      "cond": "from 90 % of VOUT to 80 % of PG",
+      "cite": "L373: tPGDL PG delay time falling Time from 90% of VOUT to 80% of PG 3 µs"
+    },
+    "PG threshold range": {
+      "value": [
+        85,
+        95
+      ],
+      "unit": "% of VOUT; min, max",
+      "cond": "for the 60 % and 80 % current-limit settings; with the 100 % setting the range is not limited",
+      "cite": [
+        "L1550: resistor divider ratio sets the power-good assert threshold",
+        "L1551: voltage between 85% to 95% of the VFB_PG voltage for 60% and 80% of the nominal factory-",
+        "L1553: If the current limit is set for 100% of the nominal factory-programmed current limit, the PG threshold",
+        "L1554: range is not limited."
+      ]
+    },
+    "input capacitor CIN": {
+      "value": [
+        4.7,
+        10,
+        1000
+      ],
+      "unit": "uF; min, typ (nominal), max",
+      "cond": "ceramic X7R or X5R; the recommended values already allow about 50 % derating; required for stability",
+      "cite": [
+        "L231: CIN Input capacitor 4.7 10 1000 µF",
+        "L2058: The input and output capacitors recommended herein account for a capacitance derating of",
+        "L2059: approximately 50%",
+        "L1829: Operating without an input capacitor is not",
+        "L1830: recommended because this capacitor is required for stability."
+      ]
+    },
+    "output capacitor COUT": {
+      "value": [
+        4.7,
+        10,
+        1000
+      ],
+      "unit": "uF; min, typ (nominal), max",
+      "cond": "ceramic, low ESR and low ESL; above 100 uF keep COUT / CNR/SS below 100",
+      "cite": [
+        "L232: COUT Output capacitor 4.7 10 1000 µF",
+        "L1956: When the output capacitor is greater than 100 μF, maintain a COUT to CNR/SS ratio < 100"
+      ]
+    },
+    "output capacitor ESR": {
+      "value": [
+        1,
+        20
+      ],
+      "unit": "mOhm; min, max",
+      "cond": "recommended operating conditions: both a minimum and a maximum are printed",
+      "cite": "L233: COUT_ESR Output capacitor ESR 1 20 mΩ"
+    },
+    "total output loop inductance ZOUT_ESL": {
+      "value": 2,
+      "unit": "nH max",
+      "cond": "recommended operating conditions (the row is named 'Total output loop impedance')",
+      "cite": "L234: ZOUT_ESL Total output loop impedance 2 nH"
+    },
+    "noise-reduction capacitor CNR/SS": {
+      "value": [
+        1,
+        4.7,
+        100
+      ],
+      "unit": "uF; min, typ, max",
+      "cond": "from NR/SS to GND, in parallel with the set resistor; 4.7 uF recommended for the noise and start-up trade-off. The electrical table itself is taken with CNR/SS = 0 nF",
+      "cite": [
+        "L235: CNR/SS Noise-reduction capacitor 1 4.7 100 µF",
+        "L1766: applications, use a 4.7-μF CNR/SS for optimal noise and start-up time trade off.",
+        "L1955: A minimum NR/SS capacitor of 1 μF is used",
+        "L271: CNR/SS = 0 nF"
+      ]
+    },
+    "feed-forward capacitor CFF": {
+      "value": null,
+      "unit": "",
+      "cond": "none: the part has no feedback divider and no FB pin for the output voltage (unity-gain buffer), so there is no place for a feed-forward capacitor",
+      "cite": "not in the data sheet (searched for 'feed-forward', 'feedforward', 'CFF': no occurrence; the output is set by RNR/SS alone, L1162 and L1761)"
+    },
+    "NR/SS low-pass cutoff": {
+      "value": null,
+      "unit": "Hz",
+      "cond": "fcutoff = 1 / (2 x pi x RNR/SS x CNR/SS) (Equation 4): with 22.1 kOhm and 4.7 uF this is 1.5 Hz (arithmetic)",
+      "cite": [
+        "L1768: Cutoff Frequency (fcutoff) = 1 / (2 × π × RNR/SS × CNR/SS) (4)",
+        "L1764: LPF is a single-pole filter and Equation 4 calculates the LPF cutoff frequency."
+      ]
+    },
+    "thermal resistance junction to ambient": {
+      "value": [
+        46.1,
+        25.6
+      ],
+      "unit": "C/W; JEDEC 2s2p board, TI EVM model",
+      "cond": "DSC WSON-10",
+      "cite": [
+        "L247: RθJA Junction-to-ambient thermal resistance 46.1 25.6 °C/W",
+        "L256: (2) JEDEC standard. (2s2p)",
+        "L257: (3) EVM thermal model using JEDEC measurement methodology, see TPS7A94EVM-046 thermal analysis."
+      ]
+    },
+    "thermal resistance junction to case, top and bottom": {
+      "value": [
+        35.2,
+        3.9
+      ],
+      "unit": "C/W; top, bottom (the exposed pad)",
+      "cond": "JEDEC",
+      "cite": [
+        "L248: RθJC(top) Junction-to-case (top) thermal resistance 35.2 - °C/W",
+        "L252: RθJC(bot) Junction-to-case (bottom) thermal resistance 3.9 - °C/W"
+      ]
+    },
+    "thermal resistance junction to board": {
+      "value": 19.1,
+      "unit": "C/W",
+      "cond": "JEDEC; psi-JB 19 (JEDEC) and 11.5 (EVM), psi-JT 0.5 and 0.3",
+      "cite": [
+        "L249: RθJB Junction-to-board thermal resistance 19.1 - °C/W",
+        "L251: ψJB Junction-to-board characterization parameter 19 11.5 °C/W",
+        "L250: ψJT Junction-to-top characterization parameter 0.5 0.3 °C/W"
+      ]
+    },
+    "thermal shutdown": {
+      "value": [
+        175,
+        160
+      ],
+      "unit": "C typ; shutdown (rising), reset (falling)",
+      "cond": "",
+      "cite": [
+        "L406: TSD(shutdown) Thermal shutdown temperature Shutdown, temperature increasing 175",
+        "L408: TSD(reset) Reset, temperature decreasing 160"
+      ]
+    },
+    "junction temperature": {
+      "value": [
+        -40,
+        125
+      ],
+      "unit": "C; min, max",
+      "cond": "recommended; absolute maximum operating junction -55 C to 150 C",
+      "cite": [
+        "L237: TJ Junction temperature –40 125 °C",
+        "L196: Operating junction, TJ –55 150"
+      ]
+    },
+    "soft-start time, Equation 3": {
+      "value": null,
+      "unit": "s",
+      "cond": "tSS = VOUT(target) x CNR/SS / (INR/SS + IFAST_SS). The fast current runs until NR/SS reaches about 93 % of the set voltage, then only INR/SS (150 uA) finishes the charge. ARITHMETIC with 3.3 V, 4.7 uF, 0.15 mA + 2.1 mA: 6.9 ms, about half of Table 8-2's 13.97 ms for the same case; the sheet does not explain the difference, so Table 8-2 is the figure to use",
+      "cite": [
+        "L1741: Soft-Start Time (tSS) = (VOUT(target) × CNR/SS) / (INR/SS + IFAST_SS) (3)",
+        "L1732: The 2.1-mA (typical) IFAST_SS current and 150 μA (typical) INR/SS current quickly charge CNR/SS until the voltage",
+        "L1733: reaches approximately 93% of the set output voltage, then the IFAST_SS current disengages and only the INR/SS"
+      ]
+    },
+    "start-up time against CNR/SS, VOUT = 3.3 V (Table 8-2)": {
+      "value": [
+        3.73,
+        6.21,
+        13.97,
+        28.21
+      ],
+      "unit": "ms typ for CNR/SS = 1, 2.2, 4.7, 10 uF",
+      "cond": "COUT = 10 uF; 'typical start-up time', the end point of the measurement is not defined in the table",
+      "cite": [
+        "L1881: 0.98 1 10 3.73",
+        "L1882: 0.62 2.2 10 6.21",
+        "L1883: 0.46 4.7 10 13.97",
+        "L1884: 0.42 10 10 28.21",
+        "L1879: Table 8-2. Typical Output Noise for 3.3-VOUT vs CNR/SS, COUT, and Typical Start-Up Time",
+        "L1880: Vn (μVRMS), 10-Hz to 100-kHz BW CNR/SS (µF) COUT (µF) START-UP TIME (ms)"
+      ]
+    },
+    "NR/SS fast start-up charging current IFAST_SS": {
+      "value": [
+        2.1,
+        1.5
+      ],
+      "unit": "mA typ; at VIN >= 2.5 V, at VIN = 1.7 V",
+      "cond": "VNR/SS = GND, VFB_PG < 0.2 V, IOUT = 0 mA",
+      "cite": [
+        "L285: NR/SS fast start-up charging VNR/SS = GND, VIN ≥ 2.5 V, VFB_PG < 0.2 V, IOUT = 0 mA 2.1",
+        "L287: current VNR/SS = GND, VIN = 1.7 V, VFB_PG < 0.2 V, IOUT = 0 mA 1.5",
+        "L286: IFAST_SS"
+      ]
+    },
+    "behaviour with OUT above IN (reverse current)": {
+      "value": null,
+      "unit": "",
+      "cond": "No reverse-current protection or reverse-current figure is stated. What the sheet says: the absolute maximum of OUT is VIN + 0.3 V; the part is disabled whenever VIN < VOUT + 90 mV or VIN < VNR/SS + 20 mV (Table 7-1 and Figure 8-1; the text of section 8.1.1 says 300 mV for the VOUT comparator) and then restarts from a discharged state; 'output voltage greater than the input voltage' turns on both pull-downs (195 Ohm on OUT, 15 Ohm on NR/SS); the discharge works when IN is at or above a diode drop",
+      "cite": [
+        "L191: OUT –0.3 VIN + 0.3",
+        "L1253: VIN < VOUT + 90 mV or",
+        "L1254: VIN < VNR/SS + 20 mV",
+        "L1217: 3. Having the output voltage greater than the input voltage",
+        "L1318: voltage or 300 mV (typical) lower than VOUT.",
+        "L1329: Offset = 90 mV",
+        "L1287: internal discharge circuits to ground when the IN pin voltage is higher than or equal to a diode-drop voltage.",
+        "L1341: The restart always occurs from a discharged state"
+      ]
+    },
+    "output active discharge resistance": {
+      "value": 195,
+      "unit": "Ohm typ",
+      "cond": "VIN = 1.7 V, VEN_UV = GND; OUT to GND when disabled",
+      "cite": [
+        "L404: RPULLDOWN VIN = 1.7 V, VEN_UV = GND 195 Ω",
+        "L1211: The first pulldown MOSFET connects a resistor (RPULLDOWN) from OUT to ground when the device is disabled"
+      ]
+    },
+    "NR/SS active discharge resistance": {
+      "value": 15,
+      "unit": "Ohm typ",
+      "cond": "VIN = 1.7 V, VEN_UV = GND; NR/SS to GND when disabled",
+      "cite": [
+        "L401: RPULLDOWN_NRSS VIN = 1.7 V, VEN_UV = GND 15 Ω",
+        "L400: NRSS active discharge"
+      ]
+    },
+    "NR/SS and SNS absolute maximum": {
+      "value": [
+        -0.3,
+        6.0
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L192: NR/SS, SNS –0.3 6.0"
+    },
+    "OUT absolute maximum": {
+      "value": [
+        -0.3,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written as VIN + 0.3",
+      "cond": "relative to the input: OUT may never be more than 0.3 V above IN",
+      "cite": "L191: OUT –0.3 VIN + 0.3"
+    },
+    "line regulation of the offset, VOUT 1.2 V and 3.3 V": {
+      "value": 2.1,
+      "unit": "uV/V typ",
+      "cond": "IOUT = 1 mA, VIN = (VOUT + 0.5 V) to 5.7 V",
+      "cite": [
+        "L309: 2.1",
+        "L308: VOUT = 1.2 V & VOUT = 3.3 V, IOUT = 1 mA,",
+        "L307: Line regulation: ΔVOS"
+      ]
+    },
+    "load regulation of the offset": {
+      "value": 0.03,
+      "unit": "mV typ",
+      "cond": "VIN = VOUT(NOM) + 0.5 V, 1.2 V <= VOUT <= 5.1 V, 1 mA <= IOUT <= 1 A",
+      "cite": [
+        "L315: Load regulation: ΔVOS (1) 0.03 mV",
+        "L314: VIN = VOUT(NOM) + 0.5 V, 1.2V ≤ VOUT ≤ 5.1 V, 1 mA ≤"
+      ]
+    },
+    "ESD rating": {
+      "value": [
+        2000,
+        500
+      ],
+      "unit": "V; HBM, CDM",
+      "cond": "",
+      "cite": [
+        "L208: Human body model (HBM), per ANSI/ESDA/JEDEC JS-001(1) ±2000",
+        "L210: Charged device model (CDM), per per ANSI/ESDA/JEDEC JS-002(2) ±500"
+      ]
+    }
+  },
+  "notes": "ONE PART, ONE PACKAGE. The sheet covers the TPS7A94 in the DSC (WSON-10) package only; the orderable part is TPS7A9401DSCR (marking 7A9401). Section 8.1.16 nevertheless speaks of 'the TPS7A9401DRC thermal model' and calls the DRC a 10-pin VQFN: the package information table, the pin drawing and the mechanical drawing (DSC0010J) all say DSC. INPUT RANGE. 1.7 V to 5.7 V, 6.0 V absolute maximum: the brief asked whether EN may be tied to IN at 13 V; the part cannot be used at 13 V at all. NOT IN THE SHEET. No feed-forward capacitor (there is no feedback divider: the output is INR/SS x RNR/SS and the amplifier is a unity-gain buffer). No reverse-current protection or reverse-current figure. No sequencing section. No statement on EN_UV or PG with IN at 0 V. No falling EN_UV threshold as a number (only the 150 mV hysteresis). No minimum load: the accuracy rows start at 1 mA and the IGND row is at 0.1 mA. No dropout rows at 0.25 A or 0.5 A and no PSRR rows other than 1 MHz at 750 mA: those figures here were READ FROM THE CURVES (Figures 6-3, 6-4, 6-6, 6-9, 6-10, 6-43, 6-44) by pixel position and are marked so; they are typical, at 25 C unless a temperature is named. Searched the text for 'feed-forward', 'CFF', 'reverse', 'sequenc', 'float', 'minimum load', 'pre-bias', 'diode'. DISCREPANCIES IN THE SHEET. (1) Section 8.1.1 says the overshoot comparator trips when VIN is '300 mV (typical) lower than VOUT' (twice), while Figure 8-1 beside it shows an offset of 90 mV and Table 7-1 and the note in 7.4.2 say VIN < VOUT + 90 mV. (2) Equation 3 gives 6.9 ms for 3.3 V and 4.7 uF with the typical currents, Table 8-2 gives 13.97 ms. (3) The electrical table's default is CNR/SS = 0 nF although the recommended minimum is 1 uF; the noise and PSRR rows state 4.7 uF. (4) Equation 11 prints PD = (VOUT - VIN) x IOUT and Equation 12 prints TJ = TA = (RthetaJA x PD); both are evidently sign and operator misprints. (5) The FB_PG pin is called PG_FB and RPGFB in places. (6) The UVLO hysteresis numbers 40 and 53 mV are printed in the MIN and TYP columns. CONVENTIONS. OUT is listed as kind pwr with a range in supplies, as for the other regulators here; its absmax is null because the sheet gives it only relative to the input (VIN + 0.3 V). OUT's vmin is the recommended 0.4 V and vmax the electrical table's 5.5 V; the working maximum is VIN - VDO. EN_UV is given domain IN; its limits are in volts. PG is open drain with domain IN. The KiCad footprint is the stock one named for this TI drawing (DSC0010J; its description cites another TI part's sheet); it was chosen by name and size, not checked pad by pad: the drawing here has a 1.65 x 2.4 mm pad, 0.5 mm pitch, 10 lands of 0.24 x 0.6 mm at a 2.8 mm row spacing."
+}

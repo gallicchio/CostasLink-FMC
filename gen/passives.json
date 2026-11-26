@@ -1,0 +1,714 @@
+{
+ "R 1k 0402": {
+  "lcsc": "C11702",
+  "mpn": "0402WGF1001TCE",
+  "library": "Basic",
+  "stock": 25521040,
+  "spec": "1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 100n 0402": {
+  "lcsc": "C307331",
+  "mpn": "CL05B104KB54PNC",
+  "library": "Basic",
+  "stock": 19184751,
+  "spec": "100nF 50V X7R ±10% 0402",
+  "why": "X7R 50V >= 2 x 12.6 V; Basic"
+ },
+ "R 100R 0402": {
+  "lcsc": "C25076",
+  "mpn": "0402WGF1000TCE",
+  "library": "Basic",
+  "stock": 9450101,
+  "spec": "100Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 10k 0402": {
+  "lcsc": "C25744",
+  "mpn": "0402WGF1002TCE",
+  "library": "Basic",
+  "stock": 32782639,
+  "spec": "10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "D SS34 SMA": {
+  "lcsc": "C8678",
+  "mpn": "SS34",
+  "library": "Basic",
+  "stock": 2250307,
+  "spec": "3A 40V 500uA@40V 550mV@3A Independent SMA(DO-214AC)",
+  "why": "kept from the model: Basic, 40 V 3 A Schottky"
+ },
+ "C 10u 1206": {
+  "lcsc": "C13585",
+  "mpn": "CL31A106KBHNNNE",
+  "library": "Basic",
+  "stock": 3761572,
+  "spec": "10uF 50V X5R ±10% 1206",
+  "why": "X5R 50V >= 2 x 15 V; Basic"
+ },
+ "R 402k 0402": {
+  "lcsc": "C25785",
+  "mpn": "0402WGF4023TCE",
+  "library": "Extended",
+  "stock": 133107,
+  "spec": "402kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 402kΩ, most stock among Extended"
+ },
+ "R 54k9 0402": {
+  "lcsc": "C11626",
+  "mpn": "0402WGF5492TCE",
+  "library": "Extended",
+  "stock": 482126,
+  "spec": "50V 54.9kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 54.9kΩ, most stock among Extended"
+ },
+ "R 2k67 0402": {
+  "lcsc": "C5126204",
+  "mpn": "FRC0402F2671TS",
+  "library": "Extended",
+  "stock": 78430,
+  "spec": "2.67kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 2.67kΩ, most stock among Extended"
+ },
+ "C 10n 0402": {
+  "lcsc": "C15195",
+  "mpn": "CL05B103KB5NNNC",
+  "library": "Basic",
+  "stock": 4795005,
+  "spec": "10nF 50V X7R ±10% 0402",
+  "why": "X7R 50V >= 2 x 5.66 V; Basic"
+ },
+ "C 2n2 0402": {
+  "lcsc": "C2987940",
+  "mpn": "GRM1555C1H222GA01D",
+  "library": "Extended",
+  "stock": 9850,
+  "spec": "2.2nF 50V C0G ±2% 0402",
+  "why": "C0G as required; 50V (>= 10 V floor; 5.5 V across it); no Basic/Preferred C0G at this value, most stock"
+ },
+ "R 100k 0402": {
+  "lcsc": "C25741",
+  "mpn": "0402WGF1003TCE",
+  "library": "Basic",
+  "stock": 11694563,
+  "spec": "100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 1k33 0402": {
+  "lcsc": "C2974006",
+  "mpn": "FRC0402F1331TS",
+  "library": "Extended",
+  "stock": 19703,
+  "spec": "1.33kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 1.33kΩ, most stock among Extended"
+ },
+ "R 34k8 0402": {
+  "lcsc": "C2998092",
+  "mpn": "FRC0402F3482TS",
+  "library": "Extended",
+  "stock": 108140,
+  "spec": "34.8kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 34.8kΩ, most stock among Extended"
+ },
+ "R 56k2 0402": {
+  "lcsc": "C54968",
+  "mpn": "0402WGF5622TCE",
+  "library": "Extended",
+  "stock": 74275,
+  "spec": "50V 56.2kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 56.2kΩ, most stock among Extended"
+ },
+ "C 22u 1206": {
+  "lcsc": "C342620",
+  "mpn": "C3216X5R1V226MTJ00E",
+  "library": "Extended",
+  "stock": 151231,
+  "spec": "22uF 35V X5R ±20% 1206",
+  "why": "X5R 35V >= 2 x 12.6 V; no Basic/Preferred part meets the rating, most stock"
+ },
+ "L 4u7 4020": {
+  "lcsc": "C167828",
+  "mpn": "FNR4020S4R7MT",
+  "library": "Extended",
+  "stock": 58843,
+  "spec": "2.5A 2A 4.7uH 98mΩ Magnetic Shielded Inductor ±20% SMD,4x4mm",
+  "why": "4x4x2.0 mm, listed as magnetically shielded, Isat 2.5 >= 2 A, Irms 2A, DCR 98mΩ; most stock of the 4020s JLCPCB lists as shielded"
+ },
+ "R 59k0 0402": {
+  "lcsc": "C3013182",
+  "mpn": "FRC0402F5902TS",
+  "library": "Extended",
+  "stock": 151585,
+  "spec": "50V 59kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 59kΩ, most stock among Extended"
+ },
+ "R 14k7 0402": {
+  "lcsc": "C138055",
+  "mpn": "RC0402FR-0714K7L",
+  "library": "Extended",
+  "stock": 48082,
+  "spec": "14.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 14.7kΩ, most stock among Extended"
+ },
+ "R 9k09 0402": {
+  "lcsc": "C11549",
+  "mpn": "0402WGF9091TCE",
+  "library": "Extended",
+  "stock": 43469,
+  "spec": "50V 62.5mW 9.09kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 9.09kΩ, most stock among Extended"
+ },
+ "R 37k4 0402": {
+  "lcsc": "C2998134",
+  "mpn": "FRC0402F3742TS",
+  "library": "Extended",
+  "stock": 76970,
+  "spec": "37.4kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 37.4kΩ, most stock among Extended"
+ },
+ "FB 600R 0603": {
+  "lcsc": "C107335",
+  "mpn": "MPZ1608S601ATA00",
+  "library": "Extended",
+  "stock": 879264,
+  "spec": "1 150mΩ 1A 600Ω@100MHz ±25% 0603",
+  "why": "600 ohm @ 100 MHz, rated 1A >= 1 A, DCR 150mΩ; the Basic GZ1608D601TF (C1002) is only 200 mA, so most stock among Extended"
+ },
+ "C 10u 0805": {
+  "lcsc": "C440198",
+  "mpn": "GRM21BR61H106KE43L",
+  "library": "Basic",
+  "stock": 828052,
+  "spec": "10uF 50V X5R ±10% 0805",
+  "why": "X5R 50V >= 2 x 12.6 V; Basic"
+ },
+ "C 1u 0402": {
+  "lcsc": "C52923",
+  "mpn": "CL05A105KA5NQNC",
+  "library": "Basic",
+  "stock": 12255394,
+  "spec": "1uF 25V X5R ±10% 0402",
+  "why": "X5R 25V >= 2 x 8.16 V; Basic"
+ },
+ "R 33k2 0402": {
+  "lcsc": "C122548",
+  "mpn": "0402WGF3322TCE",
+  "library": "Extended",
+  "stock": 600459,
+  "spec": "33.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 33.2kΩ, most stock among Extended"
+ },
+ "C 4u7 0603": {
+  "lcsc": "C19666",
+  "mpn": "CL10A475KO8NNNC",
+  "library": "Basic",
+  "stock": 2965956,
+  "spec": "16V 4.7uF X5R ±10% 0603",
+  "why": "X5R 16V >= 2 x 5.66 V; Basic"
+ },
+ "R 280k 0402": {
+  "lcsc": "C2929997",
+  "mpn": "FRC0402F2803TS",
+  "library": "Extended",
+  "stock": 207474,
+  "spec": "280kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 280kΩ, most stock among Extended"
+ },
+ "R 12k4 0402": {
+  "lcsc": "C2929935",
+  "mpn": "FRC0402F1242TS",
+  "library": "Extended",
+  "stock": 487404,
+  "spec": "12.4kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 12.4kΩ, most stock among Extended"
+ },
+ "R 34k0 0402": {
+  "lcsc": "C2933089",
+  "mpn": "FRC0402F3402TS",
+  "library": "Extended",
+  "stock": 52794,
+  "spec": "34kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 34kΩ, most stock among Extended"
+ },
+ "R 287k 0402": {
+  "lcsc": "C5126158",
+  "mpn": "FRC0402F2873TS",
+  "library": "Extended",
+  "stock": 60721,
+  "spec": "287kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 287kΩ, most stock among Extended"
+ },
+ "R 16k5 0402": {
+  "lcsc": "C3013155",
+  "mpn": "FRC0402F1652TS",
+  "library": "Extended",
+  "stock": 384449,
+  "spec": "16.5kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 16.5kΩ, most stock among Extended"
+ },
+ "R 133k 0402": {
+  "lcsc": "C2998045",
+  "mpn": "FRC0402F1333TS",
+  "library": "Extended",
+  "stock": 101091,
+  "spec": "133kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 133kΩ, most stock among Extended"
+ },
+ "R 47k 0402": {
+  "lcsc": "C25792",
+  "mpn": "0402WGF4702TCE",
+  "library": "Basic",
+  "stock": 4830092,
+  "spec": "47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 1u 0805": {
+  "lcsc": "C28323",
+  "mpn": "CL21B105KBFNNNE",
+  "library": "Basic",
+  "stock": 3651089,
+  "spec": "1uF 50V X7R ±10% 0805",
+  "why": "X7R 50V (>= 10 V floor; 3.88 V across it); Basic"
+ },
+ "C 2u2 0603": {
+  "lcsc": "C23630",
+  "mpn": "CL10A225KO8NNNC",
+  "library": "Basic",
+  "stock": 2309250,
+  "spec": "16V 2.2uF X5R ±10% 0603",
+  "why": "X5R 16V (>= 10 V floor; 3.37 V across it); Basic"
+ },
+ "R 105k 0402": {
+  "lcsc": "C2933067",
+  "mpn": "FRC0402F1053TS",
+  "library": "Extended",
+  "stock": 460717,
+  "spec": "105kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 105kΩ, most stock among Extended"
+ },
+ "R 2k2 0402": {
+  "lcsc": "C25879",
+  "mpn": "0402WGF2201TCE",
+  "library": "Basic",
+  "stock": 2579752,
+  "spec": "2.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 10u 0603": {
+  "lcsc": "C96446",
+  "mpn": "CL10A106MA8NRNC",
+  "library": "Basic",
+  "stock": 4869697,
+  "spec": "10uF 25V X5R ±20% 0603",
+  "why": "X5R 25V >= 2 x 8.16 V; Basic"
+ },
+ "R 5k1 0402": {
+  "lcsc": "C25905",
+  "mpn": "0402WGF5101TCE",
+  "library": "Basic",
+  "stock": 5282136,
+  "spec": "5.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 390p 0402": {
+  "lcsc": "C162100",
+  "mpn": "GRM1555C1H391FA01D",
+  "library": "Extended",
+  "stock": 470,
+  "spec": "390pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "R 820R 0402": {
+  "lcsc": "C2909387",
+  "mpn": "FRC0402F8200TS",
+  "library": "Extended",
+  "stock": 1007273,
+  "spec": "50V 62.5mW 820Ω Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 820Ω, most stock among Extended"
+ },
+ "C 6n8 0402": {
+  "lcsc": "C3856821",
+  "mpn": "GRM1555C1H682GE01D",
+  "library": "Extended",
+  "stock": 1159,
+  "spec": "50V 6.8nF C0G ±2% 0402",
+  "why": "C0G as required; 50V (>= 10 V floor; 5.5 V across it); no Basic/Preferred C0G at this value, most stock"
+ },
+ "R 2k 0402": {
+  "lcsc": "C4109",
+  "mpn": "0402WGF2001TCE",
+  "library": "Basic",
+  "stock": 9505941,
+  "spec": "2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 160p 0402": {
+  "lcsc": "C1864374",
+  "mpn": "GCM1555C1H161FA16D",
+  "library": "Extended",
+  "stock": 3136,
+  "spec": "160pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GCM; 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "L 27n 0402": {
+  "lcsc": "C2041663",
+  "mpn": "LQW15AN27NG8ZD",
+  "library": "Extended",
+  "stock": 20706,
+  "spec": "27nH 288mΩ 680mA ±2% 0402",
+  "why": "Murata LQW15AN wire-wound, ±2% (tightest grade stocked), 680mA; most stock of that grade"
+ },
+ "C 1p5 0402": {
+  "lcsc": "C76901",
+  "mpn": "GJM1555C1H1R5WB01D",
+  "library": "Extended",
+  "stock": 17007,
+  "spec": "1.5pF 50V C0G 0402",
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "R 33R 0402": {
+  "lcsc": "C25105",
+  "mpn": "0402WGF330JTCE",
+  "library": "Basic",
+  "stock": 4210606,
+  "spec": "33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 49R9 0402": {
+  "lcsc": "C25120",
+  "mpn": "0402WGF499JTCE",
+  "library": "Basic",
+  "stock": 1094593,
+  "spec": "49.9Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 4k7 0402": {
+  "lcsc": "C25900",
+  "mpn": "0402WGF4701TCE",
+  "library": "Basic",
+  "stock": 12154906,
+  "spec": "4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 22R 0402": {
+  "lcsc": "C25092",
+  "mpn": "0402WGF220JTCE",
+  "library": "Basic",
+  "stock": 6578881,
+  "spec": "22Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 3k74 0402": {
+  "lcsc": "C15172",
+  "mpn": "0402WGF3741TCE",
+  "library": "Extended",
+  "stock": 146663,
+  "spec": "3.74kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 3.74kΩ, most stock among Extended"
+ },
+ "R 68R1 0402": {
+  "lcsc": "C227191",
+  "mpn": "AC0402FR-0768R1L",
+  "library": "Extended",
+  "stock": 13239,
+  "spec": "50V 62.5mW 68.1Ω Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact 68.1Ω RF match, 1% thick film; no Basic/Preferred part at this value, most stock"
+ },
+ "R 174R 0402": {
+  "lcsc": "C5121513",
+  "mpn": "FRC0402F1740TS",
+  "library": "Extended",
+  "stock": 40699,
+  "spec": "174Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 174Ω, most stock among Extended"
+ },
+ "R 124R 0402": {
+  "lcsc": "C2974005",
+  "mpn": "FRC0402F1240TS",
+  "library": "Extended",
+  "stock": 13768,
+  "spec": "124Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 124Ω, most stock among Extended"
+ },
+ "R 909R 0402": {
+  "lcsc": "C103182",
+  "mpn": "RTT029090FTH",
+  "library": "Extended",
+  "stock": 13608,
+  "spec": "50V 62.5mW 909Ω Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 909Ω, most stock among Extended"
+ },
+ "C 100p 0402": {
+  "lcsc": "C2941926",
+  "mpn": "GCM1555C1H101FA16D",
+  "library": "Extended",
+  "stock": 9014,
+  "spec": "100pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GCM; 50V >= 1.5 x 8.16 V"
+ },
+ "L 39n 0402": {
+  "lcsc": "C2044129",
+  "mpn": "LQW15AN39NG8ZD",
+  "library": "Extended",
+  "stock": 8486,
+  "spec": "39nH 456mΩ 530mA Wire-wound inductor ±2% 0402",
+  "why": "Murata LQW15AN wire-wound, ±2% (tightest grade stocked), 530mA; most stock of that grade"
+ },
+ "L 18n 0402": {
+  "lcsc": "C91622",
+  "mpn": "LQW15AN18NG00D",
+  "library": "Extended",
+  "stock": 44865,
+  "spec": "18nH 270mΩ 370mA Unshielded Inductor ±2% 0402",
+  "why": "Murata LQW15AN wire-wound, ±2% (tightest grade stocked), 370mA; most stock of that grade"
+ },
+ "R 0R 0603": {
+  "lcsc": "C21189",
+  "mpn": "0603WAF0000T5E",
+  "library": "Basic",
+  "stock": 14557206,
+  "spec": "0Ω 100mW 75V Thick Film Resistor ±1% 0603",
+  "why": "0 ohm jumper, Basic, 100mW"
+ },
+ "C 10p 0402": {
+  "lcsc": "C161520",
+  "mpn": "GRM1555C1H100FA01D",
+  "library": "Extended",
+  "stock": 36308,
+  "spec": "10pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V >= 1.5 x 8.16 V"
+ },
+ "L 33n 0603": {
+  "lcsc": "C98073",
+  "mpn": "LQW18AN33NG00D",
+  "library": "Extended",
+  "stock": 31502,
+  "spec": "230mΩ 33nH 420mA Consumer grade Unshielded Inductor ±2% 0603",
+  "why": "Murata LQW18AN wire-wound, 420mA >= 200 mA, ±2%; most stock"
+ },
+ "C 0p3 0402": {
+  "lcsc": "C76909",
+  "mpn": "GJM1555C1HR30WB01D",
+  "library": "Extended",
+  "stock": 137600,
+  "spec": "0.3pF 50V C0G 0402",
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V >= 1.5 x 8.16 V"
+ },
+ "R 3k48 0402": {
+  "lcsc": "C49654038",
+  "mpn": "GR0402F3K48TAG00",
+  "library": "Extended",
+  "stock": 9665,
+  "spec": "3.48kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 3.48kΩ, most stock among Extended"
+ },
+ "C 47p 0402": {
+  "lcsc": "C393684",
+  "mpn": "GCM1555C1H470FA16D",
+  "library": "Extended",
+  "stock": 10853,
+  "spec": "47pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GCM; 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "R 52R3 0402": {
+  "lcsc": "C5126209",
+  "mpn": "FRC0402F52R3TS",
+  "library": "Extended",
+  "stock": 27896,
+  "spec": "50V 52.3Ω 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact 52.3Ω RF match, 1% thick film; no Basic/Preferred part at this value, most stock"
+ },
+ "C 47n 0402": {
+  "lcsc": "C880605",
+  "mpn": "TCC0402X7R473K500AT",
+  "library": "Extended",
+  "stock": 1230110,
+  "spec": "47nF 50V X7R ±10% 0402",
+  "why": "X7R 50V >= 2 x 5.5 V; no Basic/Preferred part meets the rating, most stock"
+ },
+ "R 499R 0402": {
+  "lcsc": "C2960788",
+  "mpn": "FRC0402F4990TS",
+  "library": "Extended",
+  "stock": 821243,
+  "spec": "499Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 499Ω, most stock among Extended"
+ },
+ "R 200R 0402": {
+  "lcsc": "C25087",
+  "mpn": "0402WGF2000TCE",
+  "library": "Basic",
+  "stock": 1034480,
+  "spec": "200Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 402R 0402": {
+  "lcsc": "C2933096",
+  "mpn": "FRC0402F4020TS",
+  "library": "Extended",
+  "stock": 153284,
+  "spec": "402Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 402Ω, most stock among Extended"
+ },
+ "C 0p5 0402": {
+  "lcsc": "C76912",
+  "mpn": "GJM1555C1HR50WB01D",
+  "library": "Extended",
+  "stock": 120630,
+  "spec": "0.5pF 50V C0G 0402",
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "C 2p2 0402": {
+  "lcsc": "C88887",
+  "mpn": "GJM1555C1H2R2WB01D",
+  "library": "Extended",
+  "stock": 18792,
+  "spec": "2.2pF 50V C0G 0402",
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "R 604R 0402": {
+  "lcsc": "C8369",
+  "mpn": "0402WGF6040TCE",
+  "library": "Extended",
+  "stock": 43702,
+  "spec": "50V 604Ω 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 604Ω, most stock among Extended"
+ },
+ "C 4p7 0402": {
+  "lcsc": "C3862434",
+  "mpn": "GCQ1555C1H4R7WB01D",
+  "library": "Extended",
+  "stock": 1955,
+  "spec": "4.7pF 50V C0G 0402",
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GCQ); 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "C 150n 0402": {
+  "lcsc": "C7393865",
+  "mpn": "TCC0402X7R154K160AT",
+  "library": "Extended",
+  "stock": 181439,
+  "spec": "150nF 16V X7R ±10% 0402",
+  "why": "X7R 16V >= 2 x 5.5 V; no Basic/Preferred part meets the rating, most stock"
+ },
+ "R 24R9 0402": {
+  "lcsc": "C226372",
+  "mpn": "AC0402FR-0724R9L",
+  "library": "Extended",
+  "stock": 191122,
+  "spec": "24.9Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact 24.9Ω RF match, 1% thick film; no Basic/Preferred part at this value, most stock"
+ },
+ "R 15k 0402": {
+  "lcsc": "C25756",
+  "mpn": "0402WGF1502TCE",
+  "library": "Basic",
+  "stock": 1886670,
+  "spec": "15kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 1u 0603": {
+  "lcsc": "C15849",
+  "mpn": "CL10A105KB8NNNC",
+  "library": "Basic",
+  "stock": 11503568,
+  "spec": "1uF 50V X5R ±10% 0603",
+  "why": "X5R 50V >= 2 x 15 V; Basic"
+ },
+ "R 2R 0603": {
+  "lcsc": "C22977",
+  "mpn": "0603WAF200KT5E",
+  "library": "Basic",
+  "stock": 585944,
+  "spec": "100mW 2Ω 75V Thick Film Resistor ±1% ±200ppm/℃ 0603",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "D green LED_SMD:LED_0603_1608Metric": {
+  "lcsc": "C84267",
+  "mpn": "NCD0603G1",
+  "library": "Extended",
+  "stock": 693791,
+  "spec": "130° 2.6V~3.6V 20mA 515nm~530nm 520nm 72mW 900mcd Discrete Diode Emerald Green 0603",
+  "why": "BREAKS rule 7: JLCPCB has no Basic (or Preferred) green 0603 LED; most-stocked Extended emerald green 0603"
+ },
+ "R 51k 0402": {
+  "lcsc": "C25794",
+  "mpn": "0402WGF5102TCE",
+  "library": "Basic",
+  "stock": 1228904,
+  "spec": "50V 51kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 20k 0402": {
+  "lcsc": "C25765",
+  "mpn": "0402WGF2002TCE",
+  "library": "Basic",
+  "stock": 2387095,
+  "spec": "20kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "R 30k 0402": {
+  "lcsc": "C25776",
+  "mpn": "0402WGF3002TCE",
+  "library": "Extended",
+  "stock": 5155219,
+  "spec": "30kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 30kΩ, most stock among Extended"
+ },
+ "TH 10k NTC 0402": {
+  "lcsc": "C77131",
+  "mpn": "NCP15XH103F03RC",
+  "library": "Extended",
+  "stock": 303140,
+  "spec": "0.5mm 100mW 10kΩ 1mW/℃ 1mm 310uA 3380K 3434K 3455K ±1% ±1% 0402",
+  "why": "kept from the model (in stock): Murata NCP15XH103F03RC 10k 1% B3380"
+ },
+ "R 10R 0402": {
+  "lcsc": "C25077",
+  "mpn": "0402WGF100JTCE",
+  "library": "Basic",
+  "stock": 3307005,
+  "spec": "10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value"
+ },
+ "C 470p 0402": {
+  "lcsc": "C117605",
+  "mpn": "GRM1555C1H471FA01D",
+  "library": "Extended",
+  "stock": 2192,
+  "spec": "470pF 50V C0G ±1% 0402",
+  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V (>= 10 V floor; 5.5 V across it)"
+ },
+ "L 6n8 0402": {
+  "lcsc": "C882467",
+  "mpn": "LQW15AN6N8G80D",
+  "library": "Extended",
+  "stock": 8589,
+  "spec": "1.45A 6.8nH 68mΩ Unshielded Inductor ±2% 0402",
+  "why": "already chosen: Murata LQW15AN wire-wound, ±2%, 1.45 A; in stock"
+ },
+ "L 1u 1008": {
+  "lcsc": "C5832370",
+  "mpn": "FTC252012S1R0MBCA",
+  "library": "Extended",
+  "stock": 278712,
+  "spec": "1uH 35mΩ 4A 5.6A Consumer grade ±20% 1008 Molding",
+  "why": "1008, rated 4A >= 0.6 A (Isat 5.6); no Basic/Preferred 1 uH 1008, most stock"
+ },
+ "R 6k65 0402": {
+  "lcsc": "C2998056",
+  "mpn": "FRC0402F6651TS",
+  "library": "Extended",
+  "stock": 96470,
+  "spec": "50V 6.65kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic/Preferred part at 6.65kΩ, most stock among Extended"
+ },
+ "R 12k 0402": {
+  "lcsc": "C25752",
+  "mpn": "0402WGF1202TCE",
+  "library": "Basic",
+  "stock": 629537,
+  "spec": "12kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Basic; 1% thick film, exact value (REF IN's bias, 2026-11-26)"
+ }
+}

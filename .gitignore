@@ -1,0 +1,27 @@
+# vendor documents: copyrighted, kept on disk only (docs/DATASHEETS.md lists them)
+/datasheets/
+
+# generated
+/build/
+__pycache__/
+
+# reviewers' copies of the project
+/design_reviews/*/project/
+
+# temporary questions and answers
+/QUESTIONS.md
+/ANSWERS.md
+
+# third-party: Freerouting's jar (GPL; only tools/freeroute.py uses it: put a release's jar here by hand), and
+# JLCPCB's catalogue answers (tools/jlc_api.py's cache, rebuilt by querying when absent)
+/tools/freerouting.jar
+/tools/jlc_cache.json
+
+# the manufacturing files are committed with the release they belong to (mfg/make_release.py writes them)
+/mfg/release/
+
+# process ids of long runs
+*pids.txt
+
+# KiCad's per-user window state
+*.kicad_prl

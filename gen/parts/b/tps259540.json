@@ -1,0 +1,160 @@
+{
+ "key": "tps259540",
+ "mpn": "TPS259540DSGR",
+ "package": {
+  "name": "TPS2595x0/1 DSG Package 8-Pin WSON (WSON (8), 2.00 mm \u00d7 2.00 mm)",
+  "pins": 8,
+  "exposed_pad": "GND (PAD): The exposed pad is used primarily for heat dissipation and must be connected to GND.",
+  "cite": "L2337: TPS259540DSGR Active Production WSON (DSG) | 8 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "dVdt",
+   "kind": "ana",
+   "cite": "L221: 1 dVdt Analog I/O"
+  },
+  {
+   "num": "2",
+   "name": "EN/UVLO",
+   "kind": "ana",
+   "cite": "L224: EN/UVLO"
+  },
+  {
+   "num": "3",
+   "name": "IN",
+   "kind": "pwr",
+   "cite": "L230: 3,4 IN Power Power input"
+  },
+  {
+   "num": "4",
+   "name": "IN",
+   "kind": "pwr",
+   "cite": "L230: 3,4 IN Power Power input"
+  },
+  {
+   "num": "5",
+   "name": "OUT",
+   "kind": "pwr",
+   "cite": "L231: 5 OUT Power Power output"
+  },
+  {
+   "num": "6",
+   "name": "FLT",
+   "kind": "od",
+   "cite": "L233: FLT"
+  },
+  {
+   "num": "7",
+   "name": "ILM",
+   "kind": "ana",
+   "cite": "L240: 7 ILM Analog I/O"
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L242: 8 GND Ground Ground"
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L243: PAD GND Thermal/Ground The exposed pad is used primarily for heat dissipation and must be connected to GND."
+  }
+ ],
+ "supplies": {
+  "IN": {
+   "vmin": 2.7,
+   "vmax": 18,
+   "absmax": 20,
+   "cite": [
+    "L290: VIN Input voltage range (TPS2595x0/1/3) IN 2.7 18 (1) V",
+    "L259: VIN Maximum input voltage IN \u20130.3 20 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "absolute maximum output voltage",
+   "value": "\u20130.3 to VIN + 0.3 V",
+   "cite": "L260: VOUT Maximum output voltage OUT \u20130.3 VIN + 0.3 V"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "absolute minimum output voltage pulse (< 1 \u00b5s)",
+   "value": "\u20131.2 V",
+   "cite": "L261: VOUT,PLS Minimum output voltage pulse (< 1 \u00b5s) OUT \u20131.2 V"
+  },
+  {
+   "pins": [
+    "EN/UVLO"
+   ],
+   "what": "absolute maximum enable pin voltage",
+   "value": "\u20130.3 to 7 V",
+   "cite": "L262: VEN Maximum enable pin voltage EN/UVLO or \u20130.3 7 V"
+  },
+  {
+   "pins": [
+    "FLT"
+   ],
+   "what": "absolute maximum fault pin voltage (TPS2595x0/1/3)",
+   "value": "\u20130.3 to 7 V",
+   "cite": "L264: VFLTB Maximum fault pin voltage (TPS2595x0/1/3) FLT \u20130.3 7 V"
+  },
+  {
+   "pins": [
+    "dVdt"
+   ],
+   "what": "absolute maximum dVdt pin voltage",
+   "value": "2.5 V",
+   "cite": "L266: VdVdt Maximum dVdt pin voltage dVdt 2.5 V"
+  },
+  {
+   "pins": [
+    "FLT"
+   ],
+   "what": "absolute maximum fault pin sink current",
+   "value": "10 mA",
+   "cite": "L267: IFLTB Maximum fault pin sink current FLT 10 mA"
+  },
+  {
+   "pins": [
+    "IN"
+   ],
+   "what": "the nominal input voltage should be limited to the output clamp voltage for the selected device option (TPS25954x: VOVC 13.3 / 13.7 / 14.3 V)",
+   "value": "output clamp voltage",
+   "cite": "L306: (1) The nominal input voltage should be limited to the output clamp voltage for the selected device option"
+  },
+  {
+   "pins": [
+    "OUT"
+   ],
+   "what": "recommended output voltage",
+   "value": "0 to VIN + 0.3 V",
+   "cite": "L292: VOUT Output voltage OUT 0 VIN + 0.3 V"
+  },
+  {
+   "pins": [
+    "EN/UVLO"
+   ],
+   "what": "recommended enable pin voltage (above 6 V supply use a divider between IN, EN and GND)",
+   "value": "0 to 6 V",
+   "cite": "L294: VEN Enable pin voltage 0 6 V"
+  },
+  {
+   "pins": [
+    "FLT"
+   ],
+   "what": "recommended fault pin voltage (TPS2595x0/1/3)",
+   "value": "0 to 6 V",
+   "cite": "L296: VFLTB Fault pin voltage (TPS2595x0/1/3) FLT 0 6 V"
+  }
+ ],
+ "notes": "One package (DSG, 8-pin WSON) but three pinout variants. Used the 'TPS2595x0/1 DSG Package' drawing (L178-L190) and the Pin Functions table (L216-L243): for the TPS259540 (x0: 13.7 V clamp, latch-off, active-high enable, Device Comparison Table L152) pin 2 is EN/UVLO (EN/OVLO is the x3) and pin 6 is FLT (QOD is the x5). FLT is an open-drain fault indicator, active low, needing an external pull-up (kind od). Kinds follow the TYPE column: Analog input / Analog I/O -> ana, Power -> pwr (OUT is the power output, so only IN is in supplies). IN recommended maximum 18 V carries footnote (1): keep the nominal input at or below the clamp voltage (TPS25954x VOVC 13.3/13.7/14.3 V at L367). Footnote (2) L308: below 6 V EN may be pulled up to IN directly. The ratings table has no row for ILM. Rows for QOD (x5) were left out."
+}

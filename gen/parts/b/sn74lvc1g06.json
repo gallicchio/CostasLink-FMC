@@ -1,0 +1,104 @@
+{
+  "key": "sn74lvc1g06",
+  "mpn": "SN74LVC1G06DCKR",
+  "package": {
+    "name": "SC70 (DCK)",
+    "pins": 5,
+    "exposed_pad": null,
+    "cite": "L799: SN74LVC1G06DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "NC",
+      "kind": "nc",
+      "cite": "L153: NC(1) 1 — — — Not connected"
+    },
+    {
+      "num": "2",
+      "name": "A",
+      "kind": "in",
+      "cite": "L149: A 2 2 B1 A1 I Input"
+    },
+    {
+      "num": "3",
+      "name": "GND",
+      "kind": "gnd",
+      "cite": "L151: GND 3 3 C1 B1 — Ground"
+    },
+    {
+      "num": "4",
+      "name": "Y",
+      "kind": "od",
+      "cite": "L156: Y 4 4 C2 B2 O Output"
+    },
+    {
+      "num": "5",
+      "name": "VCC",
+      "kind": "pwr",
+      "cite": "L155: VCC 5 6 A2 A2 — Power pin"
+    }
+  ],
+  "supplies": {
+    "VCC": {
+      "vmin": 1.65,
+      "vmax": 5.5,
+      "absmax": 6.5,
+      "cite": [
+        "L213: Operating 1.65 5.5",
+        "L173: VCC Supply voltage –0.5 6.5 V"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "A"
+      ],
+      "what": "absolute maximum input voltage (VI)",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L174: VI Input voltage(2) –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "Y"
+      ],
+      "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state (VO)",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L175: VO Voltage applied to any output in the high-impedance or power-off state(2) –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "Y"
+      ],
+      "what": "absolute maximum voltage applied to any output in the high or low state (VO)",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L176: VO Voltage applied to any output in the high or low state(2) (3) –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "A"
+      ],
+      "what": "absolute maximum input clamp current (IIK), VI < 0",
+      "value": "–50 mA",
+      "cite": "L177: IIK Input clamp current VI < 0 –50 mA"
+    },
+    {
+      "pins": [
+        "Y"
+      ],
+      "what": "absolute maximum output clamp current (IOK), VO < 0",
+      "value": "–50 mA",
+      "cite": "L178: IOK Output clamp current VO < 0 –50 mA"
+    },
+    {
+      "pins": [
+        "Y"
+      ],
+      "what": "absolute maximum continuous output current (IO)",
+      "value": "±50 mA",
+      "cite": "L179: IO Continuous output current ±50 mA"
+    }
+  ],
+  "notes": "Pin numbers are from Table 4-1, column 'DBV, DCK, DRL, DPW' (L146-L156), checked against the drawing Figure 4-3 'DCK Package 5-Pin SC70 Top View' (L122-L129) on PDF page 3, which I rendered and read: 1 NC, 2 A, 3 GND, 4 Y, 5 VCC; table and figure agree. NC is 'No internal connection' (L158); the DNU row applies to YZP only. The table marks Y as 'O Output'; kind is od because the sheet's title and description say the output is open-drain (L4, L12, L463). Package is written 'DCK (SC70, 5)' on the front page (L31) and 'SC70 (DCK) | 5' against SN74LVC1G06DCKR in the orderable table (L799). Abs-max rows left out of limits because they are not signal-pin rows: continuous current through VCC or GND ±100 mA (L180), Tj and Tstg (L181-L182). Recommended VI and VO are 0 to 5.5 V (L226-L227). Inconsistencies in the sheet, none in the pin table: the abs-max row for the output in the high or low state is a flat 6.5 V yet still carries footnote (3) about the value of VCC (L176, L189); Electrical Characteristics labels VOL 'High-level output voltage' (L283-L285) and II 'Inflection-point current' (L289-L291); Features says 'Schmitt trigger action on all ports' (L23) while section 6.3.2 calls the inputs standard CMOS and tells the reader to use a Schmitt-trigger device ahead of them (L485-L492); Thermal Information heads the DRY column '5 PINS' (L248) although DRY is drawn and tabled as 6-pin (L137, L37-L38)."
+}

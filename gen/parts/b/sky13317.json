@@ -1,0 +1,112 @@
+{
+ "key": "sky13317",
+ "mpn": "SKY13317-373LF",
+ "package": {
+  "name": "8-pin Micro Leadframe (MLP) package, 1.5 x 1.5 mm",
+  "pins": 8,
+  "exposed_pad": "Exposed paddle must be grounded (note in Figure 8, the evaluation board schematic; the note is in the drawing, not in the text file)",
+  "cite": "L32: 1.5 mm, 8-pin Micro Leadframe (MLP) package."
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "RFC",
+   "kind": "ana",
+   "cite": "L52: 1 RFC Antenna. DC blocking capacitor required."
+  },
+  {
+   "num": "2",
+   "name": "N/C",
+   "kind": "nc",
+   "cite": "L53: 2 N/C No connect"
+  },
+  {
+   "num": "3",
+   "name": "V1",
+   "kind": "in",
+   "cite": "L54: 3 V1 Switch logic control (see Table 4)"
+  },
+  {
+   "num": "4",
+   "name": "RF1",
+   "kind": "ana",
+   "cite": "L55: 4 RF1 RF port 1. DC blocking capacitor required."
+  },
+  {
+   "num": "5",
+   "name": "RF2",
+   "kind": "ana",
+   "cite": "L52: 5 RF2 RF port 2. DC blocking capacitor required."
+  },
+  {
+   "num": "6",
+   "name": "V2",
+   "kind": "in",
+   "cite": "L53: 6 V2 Switch logic control (see Table 4)"
+  },
+  {
+   "num": "7",
+   "name": "V3",
+   "kind": "in",
+   "cite": "L54: 7 V3 Switch logic control (see Table 4)"
+  },
+  {
+   "num": "8",
+   "name": "RF3",
+   "kind": "ana",
+   "cite": "L55: 8 RF3 RF port 3. DC blocking capacitor required."
+  },
+  {
+   "num": "EP",
+   "name": "Exposed paddle",
+   "kind": "gnd",
+   "cite": "L202: Figure 8. SKY13317-373LF Evaluation Board Schematic"
+  }
+ ],
+ "supplies": {},
+ "limits": [
+  {
+   "pins": [
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "what": "absolute maximum operating voltage, VDD (the part has no supply pin; the control pins are the only DC pins)",
+   "value": "8 V",
+   "cite": "L63: Operating voltage VDD 8 V"
+  },
+  {
+   "pins": [
+    "RFC",
+    "RF1",
+    "RF2",
+    "RF3"
+   ],
+   "what": "absolute maximum input power @ 0/3 V",
+   "value": "+30 dBm",
+   "cite": "L61: Input power @ 0/3 V PIN +30 dBm"
+  },
+  {
+   "pins": [
+    "RFC",
+    "RF1",
+    "RF2",
+    "RF3"
+   ],
+   "what": "absolute maximum input power @ 0/5 V",
+   "value": "+30 dBm",
+   "cite": "L62: Input power @ 0/5 V PIN +30 dBm"
+  },
+  {
+   "pins": [
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "what": "control voltage levels (operating, not a maximum rating)",
+   "value": "High = 1.8 to 5.0 V, Low = 0 to 0.25 V",
+   "cite": "L142: “High” = 1.8 to 5.0 V. “Low” = 0 to 0.25 V."
+  }
+ ],
+ "notes": "One package (8-pin MLP). Pin table is Table 1 (L50-L55), two pins per text line; checked against Figure 2 on PDF page 1 (left side top to bottom 1 RFC, 2 N/C, 3 V1, 4 RF1; right side top to bottom 8 RF3, 7 V3, 6 V2, 5 RF2). The part has no supply pin, so supplies is empty; Table 2 gives 'Operating voltage VDD 8 V' maximum, entered as a limit on the control pins V1, V2, V3. The exposed paddle is not in Table 1; the only statement is the note inside Figure 8 (PDF page 5): 'Exposed paddle must be grounded.' That sentence is not in the text file, so the EP citation points at the figure caption. All RF ports need DC blocking capacitors."
+}

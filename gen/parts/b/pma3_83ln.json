@@ -1,0 +1,128 @@
+{
+ "key": "pma3_83ln",
+ "mpn": "PMA3-83LN+",
+ "package": {
+  "name": "3x3mm 12-lead QFN-Style package; CASE STYLE: DQ1225 (Plastic package, exposed paddle)",
+  "pins": 12,
+  "exposed_pad": "PADDLE (Ground): Connects to ground",
+  "cite": "L248: Case Style DQ1225 Plastic package, exposed paddle, lead finish: Matte-Tin"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "2",
+   "name": "RF-IN",
+   "kind": "ana",
+   "cite": "L166: RF-IN 2"
+  },
+  {
+   "num": "3",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L179: 1,3 to 7, Not used internally. Connected to"
+  },
+  {
+   "num": "8",
+   "name": "RF-OUT & DC-IN",
+   "kind": "ana",
+   "cite": "L171: 8 Connects to RF out via C3 and VDD via L2"
+  },
+  {
+   "num": "9",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L181: 9 to 12 ground on test board (except 11 and 12)"
+  },
+  {
+   "num": "10",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L181: 9 to 12 ground on test board (except 11 and 12)"
+  },
+  {
+   "num": "11",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L181: 9 to 12 ground on test board (except 11 and 12)"
+  },
+  {
+   "num": "12",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L181: 9 to 12 ground on test board (except 11 and 12)"
+  },
+  {
+   "num": "EP",
+   "name": "Ground",
+   "kind": "gnd",
+   "cite": "L176: Ground Paddle Connects to ground"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 5.0,
+   "vmax": 6.0,
+   "absmax": 7.0,
+   "cite": [
+    "L122: Device Operating Voltage (VDD) +6.0 +5.0 V",
+    "L145: DC Voltage on VDD +7 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "RF-IN"
+   ],
+   "what": "absolute maximum input power (CW), VDD= +5 V or +6 V, 5 minutes max.",
+   "value": "+19 dBm (5 minutes max.)",
+   "cite": "L142: +19 dBm (5 minutes max.)"
+  },
+  {
+   "pins": [
+    "RF-IN"
+   ],
+   "what": "absolute maximum input power (CW), VDD= +5 V or +6 V, continuous",
+   "value": "+16 dBm (continuous)",
+   "cite": "L144: +16 dBm (continuous)"
+  },
+  {
+   "pins": [
+    "RF-OUT & DC-IN"
+   ],
+   "what": "absolute maximum DC voltage on VDD (applied to pad 8 through L2)",
+   "value": "+7 V",
+   "cite": "L145: DC Voltage on VDD +7 V"
+  }
+ ],
+ "notes": "One package (DQ1225, 12 leads plus paddle). Pad table at L162-L181, checked against the drawing on PDF page 3. Pad 8 is both the RF output and the DC supply input (VDD through L2); kind ana. The supply is called VDD in the sheet; there is no separate supply pad. The sheet gives two operating voltages, +5.0 and +6.0 V (typical columns, 'single +5V or +6V supply'), not a min/max range: vmin 5.0 and vmax 6.0 are those two points. NC pads 1, 3 to 7, 9 to 12 are 'not used internally', grounded on the test board except 11 and 12. The text file writes the description cell of the NC row across L179 and L181."
+}

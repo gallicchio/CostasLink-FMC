@@ -1,0 +1,472 @@
+{
+ "key": "lmg1025",
+ "value": "LMG1025-Q1",
+ "mpn": "LMG1025QDEERQ1",
+ "maker": "Texas Instruments",
+ "lcsc": "C1858371",
+ "datasheet": {
+  "file": "datasheets/rf/lmg1025.pdf",
+  "text": "datasheets/txt/lmg1025.txt",
+  "doc": "SNOSD74C (Rev. C)",
+  "date": "2024-12",
+  "url": "https://www.ti.com/lit/ds/symlink/lmg1025-q1.pdf",
+  "cite": "L2: SNOSD74C – MAY 2019 – REVISED DECEMBER 2024"
+ },
+ "package": {
+  "name": "DEE (DEE0006A), WSON-6, 2 x 2 mm, 0.65 mm pitch, 0.8 mm max height, wettable flanks, exposed pad 0.9 x 1.6 mm",
+  "pins": 6,
+  "exposed_pad": "internally connected to GND through the substrate; connect to a large copper area, generally a ground plane",
+  "kicad_footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+  "kicad_note": "The DEE drawing (page 27, read from the rendered page): body 1.9 to 2.1 mm square, 4X 0.65 pitch, leads 0.25 to 0.35 wide by 0.35 to 0.45 long, exposed pad 0.9 +/-0.1 by 1.6 +/-0.1. The nearest footprint in the installed KiCad 10 library is Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm, whose pad is 1.0 x 1.6 mm (the DRV package's size), 0.1 mm wider than the DEE's nominal: within the DEE's tolerance but not its nominal, so it is not entered as the footprint. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L33: LMG1025QDEERQ1 DEE (WSON 6) 2mm x 2mm",
+   "L1264: DEE0006A",
+   "L1321: 4X 0.65",
+   "L1315: 1.6 0.1",
+   "L1306: 0.9 0.1",
+   "L124: Internally connected to GND through substrate. Connect this pad to large copper area,"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "IN+",
+   "kind": "in",
+   "domain": "VDD",
+   "note": "internal pull-down to GND, 150 k typ",
+   "cite": "L117: IN+ 1 I Positive logic-level input."
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L116: GND 2 G Power supply and source return."
+  },
+  {
+   "num": "3",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L123: VDD 3 P Input voltage supply. Decouple through a compact capacitor to GND."
+  },
+  {
+   "num": "4",
+   "name": "OUTH",
+   "kind": "out",
+   "domain": "VDD",
+   "note": "pull-up half of the output only: high or open (truth table, L446)",
+   "cite": "L122: OUTH 4 O Pull-up gate drive output."
+  },
+  {
+   "num": "5",
+   "name": "OUTL",
+   "kind": "od",
+   "domain": "VDD",
+   "note": "pull-down half of the output only: low or open (truth table)",
+   "cite": "L120: OUTL 5 O"
+  },
+  {
+   "num": "6",
+   "name": "IN-",
+   "kind": "in",
+   "domain": "VDD",
+   "note": "printed IN– in the pin table; internal pull-up to VDD, 150 k typ",
+   "cite": "L118: IN– 6 I Negative logic-level input."
+  },
+  {
+   "num": "EP",
+   "name": "Thermal Pad",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L124: Internally connected to GND through substrate."
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 4.75,
+   "vmax": 5.25,
+   "nom": 5.0,
+   "absmax": 5.75,
+   "cite": [
+    "L162: VDD Supply voltage 4.75 5 5.25 V",
+    "L142: VDD Supply voltage 0 5.75 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "IN+",
+    "IN-"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "v": 2.6
+   },
+   "vil": {
+    "v": 1.1
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated. The only limit given is the absolute maximum of VDD + 0.3 V on IN+ and IN-, which is 0.3 V when VDD is at 0 V; the recommended input range is 0 V to VDD.",
+   "clamp_ma": null,
+   "note": "Schmitt inputs with thresholds fixed in volts, not fractions of VDD. vih here is the MAXIMUM of the rising (high) threshold, 2.6 V, the level a driver must exceed to be sure of a high; the threshold's minimum is 1.7 V. vil is the MINIMUM of the falling (low) threshold, 1.1 V; its maximum is 1.8 V. Hysteresis 0.38 V min, 1 V max.",
+   "cite": [
+    "L212: VIH IN+, IN- high threshold 1.7 2.6 V",
+    "L213: VIL IN+, IN- low threshold 1.1 1.8 V",
+    "L214: VHYST IN+, IN- hysteresis 0.38 1 V",
+    "L143: VIN IN+, IN- pin voltage -0.3 VDD + 0.3 V",
+    "L163: VINx IN+ or IN- input voltage 0 VDD V"
+   ]
+  },
+  {
+   "pins": [
+    "OUTH",
+    "OUTL"
+   ],
+   "domain": "VDD",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.052
+   },
+   "vol": {
+    "v": 0.045
+   },
+   "abs_v": 5.75,
+   "above_rail": null,
+   "off_state": "not stated for VDD at 0 V. In undervoltage lockout OUTL is pulled down to ground.",
+   "clamp_ma": null,
+   "note": "voh and vol are the maxima at 100 mA: VDD - VOH 52 mV max (OUTH), VOL 45 mV max (OUTL). Recommended range on the pins 0 to 5.25 V.",
+   "cite": [
+    "L222: VDD-VOH OUTH voltage 52 mV",
+    "L220: VOL OUTL voltage IOUTL = 100 mA, IN+= IN- = 0 V 45 mV",
+    "L144: VOUT OUTH, OUTL pin voltage -0.3 5.75 V",
+    "L164: VOUTx OUTH, OUTL pin voltage 0 5.25 V",
+    "L435: During UVLO condition, the OUTL pin is pulled"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": null,
+   "max_ma": 0.075,
+   "cond": "quiescent, IN+ = IN- = 0 V, VDD = 5 V, over temperature (no typical in the table; figure 5-3 shows about 0.044 mA at 25 C). Switching adds to it: see figures 'operating current ...'.",
+   "cite": "L197: IVDD, Q VDD Quiescent Current IN+ = IN- = 0 V 75"
+  }
+ },
+ "defaults": "With the inputs left open IN+ is pulled down and IN- pulled up inside the part, so the output is off (OUTH open, OUTL low); below the undervoltage lockout threshold OUTL is pulled down to ground. L400: IN+ is connected with a pull-down resistor; L401: while IN– is connected with a pull-up resistor to prevent unintended turn-on; L435: During UVLO condition, the OUTL pin is pulled",
+ "sequencing": "No sequencing rule is stated (looked for 'sequenc', 'power-up', 'before VDD'). What is stated: the lockout releases between 4.0 and 4.35 V on rising VDD and the output follows 40 us typ, 78 us max later, and the inputs' absolute maximum is VDD + 0.3 V, so an input may not be driven high before VDD is up. L205: VDD, UVLO Under-voltage Lockout VDD rising 4.0 4.35 V; L234: tstart Startup Time, VDD rising above UVLO 40 78; L143: VIN IN+, IN- pin voltage -0.3 VDD + 0.3 V",
+ "traps": [
+  "The rising input threshold can be as high as 2.6 V, so neither a 1.8 V nor a 2.5 V CMOS high is a guaranteed logic high; the data sheet's own example is a 3.3 V controller. L212: VIH IN+, IN- high threshold 1.7 2.6 V",
+  "L143: VIN IN+, IN- pin voltage -0.3 VDD + 0.3 V -- the inputs may not be driven while VDD is at 0 V (limit 0.3 V), and nothing is said about partial power-down.",
+  "The absolute maximum supply is only 0.5 V above the recommended maximum, and the outputs share it. L142: VDD Supply voltage 0 5.75 V; L144: VOUT OUTH, OUTL pin voltage -0.3 5.75 V",
+  "L492: It is strongly recommended to use at least a 2-Ω resistor at each OUTH and OUTL to avoid voltage overstress -- and L493 requires ringing to stay below VDD + 0.3 V.",
+  "The lockout can hold the output off up to 4.35 V on the way up, so a 5 V rail that sags below about 4.3 V stops the output. L205: VDD, UVLO Under-voltage Lockout VDD rising 4.0 4.35 V",
+  "L403: Both IN+ and IN– are single ended inputs, and these two pins -- cannot be used as a differential input pair (L404); IN- inverts and ANDs with IN+.",
+  "OUTH only pulls up and OUTL only pulls down: each is open in the other state, so a load that must be driven both ways needs the two joined (allowed: L487). L446: L H H Open; L487: For symmetric drive strengths, it is acceptable to short OUTH and OUTL and",
+  "L124: Internally connected to GND through substrate. Connect this pad to large copper area, -- the exposed pad is ground, not isolated.",
+  "Supply current rises with switching frequency: 40 mA typ at 30 MHz with no load. L199: 40 mA",
+  "The application text assumes 'a minimum hysteresis of 0.5 V' but the table's minimum is 0.38 V. L554: For an assumed shunt resistor parasitic inductance of 0.5 nH and a minimum hysteresis of 0.5 V, the maximum; L214: VHYST IN+, IN- hysteresis 0.38 1 V",
+  "The DEE and DRV packages have the same pin numbers but different thermal figures and exposed-pad sizes; the ordered part is the DEE. L172: Junction-to-ambient thermal resistance 72.4 66.7"
+ ],
+ "figures": {
+  "propagation delay, turn on (IN+ to OUTH)": {
+   "value": 2.6,
+   "typ": 2.6,
+   "min": 1.5,
+   "max": 4.1,
+   "unit": "ns",
+   "cond": "IN- = 0 V, 100 pF load, over the operating temperature range (VDD not stated in this table's heading; the electrical table is at 5 V)",
+   "cite": "L239: tpd, r Propagation delay, turn on IN- = 0 V, IN+ to OUTH, 100-pF load 1.5 2.6 4.1 ns"
+  },
+  "propagation delay, turn off (IN+ to OUTL)": {
+   "value": 2.9,
+   "typ": 2.9,
+   "min": 1.8,
+   "max": 4.4,
+   "unit": "ns",
+   "cond": "IN- = 0 V, 100 pF load, over the operating temperature range",
+   "cite": "L240: tpd, f Propagation delay, turn off IN- = 0 V, IN+ to OUTL, 100-pF load 1.8 2.9 4.4 ns"
+  },
+  "pulse distortion (tpd,f - tpd,r)": {
+   "value": 300,
+   "typ": 300,
+   "min": 0,
+   "max": 610,
+   "unit": "ps",
+   "cond": "over the operating temperature range; the pulse comes out longer than it went in",
+   "cite": "L241: 0 300 610 ps"
+  },
+  "propagation delay against temperature": {
+   "value": "rising about 2.2 ns at -40 C, 2.6 ns at 25 C, 2.9 ns at 140 C; falling about 2.4, 2.9 and 3.3 ns",
+   "unit": "ns",
+   "cond": "read from figure 5-4, +/- 0.05 ns; 100 pF load, VDD = 5 V",
+   "cite": "L318: Figure 5-4. Propagation Delay with 100pF Load"
+  },
+  "output rise time": {
+   "value": 650,
+   "typ": 650,
+   "min": null,
+   "max": null,
+   "unit": "ps",
+   "cond": "0 ohm in series with a 220 pF load, 20% to 80% of the gate voltage; typical only",
+   "cite": [
+    "L242: trise Output rise time",
+    "L248: Rise and fall time calcuated as time from 20% of the gate voltage to 80% of the gate voltage of the GaN FET."
+   ]
+  },
+  "output fall time": {
+   "value": 850,
+   "typ": 850,
+   "min": null,
+   "max": null,
+   "unit": "ps",
+   "cond": "0 ohm in series with a 220 pF load, 20% to 80%; typical only",
+   "cite": "L243: tfall Output fall time"
+  },
+  "minimum input pulse width that changes the output": {
+   "value": 1.25,
+   "typ": 1.25,
+   "min": null,
+   "max": null,
+   "unit": "ns",
+   "cond": "0 ohm in series with a 220 pF load; typical only, no guaranteed figure",
+   "cite": [
+    "L245: tmin",
+    "L244: Minimum input pulse width that changes"
+   ]
+  },
+  "input high threshold (rising)": {
+   "value": null,
+   "typ": null,
+   "min": 1.7,
+   "max": 2.6,
+   "unit": "V",
+   "cond": "VDD = 5 V, over temperature; no typical given",
+   "cite": "L212: VIH IN+, IN- high threshold 1.7 2.6 V"
+  },
+  "input low threshold (falling)": {
+   "value": null,
+   "typ": null,
+   "min": 1.1,
+   "max": 1.8,
+   "unit": "V",
+   "cond": "VDD = 5 V, over temperature; no typical given",
+   "cite": "L213: VIL IN+, IN- low threshold 1.1 1.8 V"
+  },
+  "input hysteresis": {
+   "value": null,
+   "typ": null,
+   "min": 0.38,
+   "max": 1.0,
+   "unit": "V",
+   "cond": "VDD = 5 V, over temperature",
+   "cite": "L214: VHYST IN+, IN- hysteresis 0.38 1 V"
+  },
+  "input pull-down (IN+) and pull-up (IN-) resistance": {
+   "value": 150,
+   "typ": 150,
+   "min": 100,
+   "max": 250,
+   "unit": "kohm",
+   "cond": "IN+ to GND, IN- to VDD",
+   "cite": [
+    "L215: RIN+ Positive input pull-down resistance To GND 100 150 250",
+    "L216: RIN- Negative input pull-up resistance to VDD 100 150 250"
+   ]
+  },
+  "input capacitance": {
+   "value": 1.45,
+   "unit": "pF",
+   "cond": "each input to GND, typical",
+   "cite": "L217: CIN+ Positive input pin capacitance To GND 1.45 pF"
+  },
+  "supply range": {
+   "value": 5.0,
+   "min": 4.75,
+   "max": 5.25,
+   "unit": "V",
+   "cond": "recommended; absolute maximum 5.75 V",
+   "cite": [
+    "L162: VDD Supply voltage 4.75 5 5.25 V",
+    "L142: VDD Supply voltage 0 5.75 V"
+   ]
+  },
+  "undervoltage lockout, VDD rising": {
+   "value": null,
+   "min": 4.0,
+   "max": 4.35,
+   "unit": "V",
+   "cond": "hysteresis 85 mV typ",
+   "cite": [
+    "L205: VDD, UVLO Under-voltage Lockout VDD rising 4.0 4.35 V",
+    "L206: UVLO Hysteresis 85 mV"
+   ]
+  },
+  "start-up time after VDD crosses the lockout": {
+   "value": 40,
+   "typ": 40,
+   "max": 78,
+   "unit": "us",
+   "cond": "IN- = GND, IN+ = VDD, VDD rising above 4.4 V to OUTH rising",
+   "cite": "L234: tstart Startup Time, VDD rising above UVLO 40 78"
+  },
+  "peak source current (OUTH)": {
+   "value": 7,
+   "unit": "A",
+   "cond": "VOUTH = 0 V, VDD = 5 V; typical, no minimum",
+   "cite": "L225: IOH Peak source current 7 A"
+  },
+  "peak sink current (OUTL)": {
+   "value": 5,
+   "unit": "A",
+   "cond": "VOUTL = 5 V, VDD = 5 V; typical, no minimum",
+   "cite": "L227: IOL Peak sink current VOUTL = 5 V, IN+= IN- = 0 V, VDD = 5 V 5 A"
+  },
+  "output resistance, pull-up (OUTH)": {
+   "value": 0.52,
+   "max": 0.52,
+   "unit": "ohm",
+   "cond": "computed: the table gives VDD - VOH 52 mV MAX at IOUTH = 100 mA, VDD = 5 V; a resistance as such is not printed, and there is no typical",
+   "cite": [
+    "L222: VDD-VOH OUTH voltage 52 mV",
+    "L221: IOUTH = 100 mA, IN+= 5 V, IN- = 0 V, VDD"
+   ]
+  },
+  "output resistance, pull-down (OUTL)": {
+   "value": 0.45,
+   "max": 0.45,
+   "unit": "ohm",
+   "cond": "computed: the table gives VOL 45 mV MAX at IOUTL = 100 mA; a resistance as such is not printed, and there is no typical",
+   "cite": "L220: VOL OUTL voltage IOUTL = 100 mA, IN+= IN- = 0 V 45 mV"
+  },
+  "quiescent current": {
+   "value": null,
+   "typ": null,
+   "max": 75,
+   "unit": "uA",
+   "cond": "IN+ = IN- = 0 V; figure 5-3 shows about 44 uA at 25 C",
+   "cite": [
+    "L197: IVDD, Q VDD Quiescent Current IN+ = IN- = 0 V 75",
+    "L313: Figure 5-3. Quiescent Current"
+   ]
+  },
+  "operating current at 30 MHz, no load": {
+   "value": 40,
+   "unit": "mA",
+   "cond": "fsw = 30 MHz, no load, 2 ohm as ROUTH and ROUTL; typical",
+   "cite": [
+    "L199: 40 mA",
+    "L198: fsw = 30 MHz, no load, 2Ω as ROUTH and"
+   ]
+  },
+  "operating current at 30 MHz, 100 pF load": {
+   "value": 51,
+   "unit": "mA",
+   "cond": "fsw = 30 MHz, 100 pF load, 2 ohm as ROUTH and ROUTL; typical",
+   "cite": [
+    "L203: 51 mA",
+    "L202: fsw = 30 MHz, 100-pF load, 2Ω as ROUTH"
+   ]
+  },
+  "operating current at 1 MHz, 100 pF load": {
+   "value": 1.7,
+   "unit": "mA",
+   "cond": "read from figure 5-1, +/- 0.5 mA: the line is straight through the origin to about 100 mA at 60 MHz, so about 1.7 mA per MHz; 2 ohm in series with 100 pF, VDD = 5 V",
+   "cite": "L283: Figure 5-1. IVDD,op with 2 Ω in Series with 100pF"
+  },
+  "thermal resistance, DEE package": {
+   "value": 66.7,
+   "unit": "C/W",
+   "cond": "junction to ambient; junction to board 30.8, junction to case (bottom) 6.7, junction to case (top) 87.3. The first number on each line is the DRV package's.",
+   "cite": [
+    "L172: Junction-to-ambient thermal resistance 72.4 66.7",
+    "L174: Junction-to-board thermal resistance 35.8 30.8",
+    "L177: Junction-to-case (bottom) thermal resistance 13.8 6.7"
+   ]
+  },
+  "junction temperature": {
+   "value": 125,
+   "max": 125,
+   "unit": "C",
+   "cond": "recommended operating maximum; absolute maximum 150 C; thermal shutdown at 170 C typ with 20 C hysteresis",
+   "cite": [
+    "L165: TJ Operating Temperature -40 125",
+    "L146: TJ Operating Temperature -40 150",
+    "L208: TOTP 170"
+   ]
+  },
+  "truth table": {
+   "value": "IN- L, IN+ L: OUTH open, OUTL L. IN- L, IN+ H: OUTH H, OUTL open. IN- H, IN+ L: OUTH open, OUTL L. IN- H, IN+ H: OUTH open, OUTL L.",
+   "unit": "",
+   "cond": "when not in undervoltage lockout; static levels, no maximum on-time is given",
+   "cite": [
+    "L443: Table 6-1. Truth Table",
+    "L446: L H H Open"
+   ]
+  },
+  "bypass capacitors recommended": {
+   "value": "0.1 uF 0402 or feed-through closest to the part, plus 1 uF 0603",
+   "unit": "",
+   "cond": "between VDD and GND on the same side of the board as the driver",
+   "cite": [
+    "L775: As a general practice, the combination of a 0.1 µF of 0402 or feed-through capacitor",
+    "L776: (closest to LMG1025-Q1) and a 1 µF 0603 capacitor is recommended."
+   ]
+  },
+  "series resistors recommended": {
+   "value": 2,
+   "min": 2,
+   "unit": "ohm",
+   "cond": "at least 2 ohm at each of OUTH and OUTL, against inductive ringing; 'for applications requiring smaller resistance, please contact the factory'",
+   "cite": [
+    "L492: It is strongly recommended to use at least a 2-Ω resistor at each OUTH and OUTL to avoid voltage overstress",
+    "L494: For applications requiring smaller resistance, please contact the factory for guidance."
+   ]
+  },
+  "question: is a 1.8 V CMOS high a valid input high?": {
+   "value": "No, not guaranteed. The rising threshold is 1.7 V minimum and 2.6 V maximum, so a 1.8 V rail cannot reach the worst-case threshold at all; it would switch only parts whose threshold happens to be near the minimum.",
+   "unit": "",
+   "cond": "VDD = 5 V, over temperature; thresholds are fixed voltages, not fractions of VDD",
+   "cite": "L212: VIH IN+, IN- high threshold 1.7 2.6 V"
+  },
+  "question: is a 2.5 V CMOS high a valid input high?": {
+   "value": "No, not guaranteed. The rising threshold's maximum, 2.6 V, is above a 2.5 V rail. The data sheet's own example of a logic source is a 3.3 V controller; a 3.3 V high clears 2.6 V.",
+   "unit": "",
+   "cond": "VDD = 5 V, over temperature",
+   "cite": [
+    "L212: VIH IN+, IN- high threshold 1.7 2.6 V",
+    "L470: is often encountered because the PWM signal from the digital controller is often a 3.3-V logic signal, which"
+   ]
+  },
+  "question: can it hold 4 V or more across 50 ohm for 50 ns to several microseconds, repeated at up to 1 MHz?": {
+   "value": "By its DC figures, yes, with OUTH and OUTL joined. The high level is a switch to VDD that drops at most 52 mV at 100 mA, and 5 V into 50 ohm is 100 mA, exactly the table's test current. With the recommended 2 ohm in series the load sees about 4.76 V at VDD = 5 V and 4.52 V at VDD = 4.75 V (computed: VDD x 50 / (50 + 2 + 0.52)); without the resistor 4.95 V and 4.70 V. The level is VDD and cannot be set. The truth table is static (no maximum on-time), but the data sheet gives no continuous output current rating and no 50 ohm or resistive-load test: its loads are 100 and 220 pF, and 100 mA is the only DC output point it specifies.",
+   "unit": "",
+   "cond": "computed from the table's maxima; OUTH alone only pulls up, so the fall into a 50 ohm load to ground needs OUTL joined or the load's own pull-down",
+   "cite": [
+    "L222: VDD-VOH OUTH voltage 52 mV",
+    "L221: IOUTH = 100 mA, IN+= 5 V, IN- = 0 V, VDD",
+    "L162: VDD Supply voltage 4.75 5 5.25 V",
+    "L446: L H H Open",
+    "L487: For symmetric drive strengths, it is acceptable to short OUTH and OUTL and",
+    "L492: It is strongly recommended to use at least a 2-Ω resistor at each OUTH and OUTL to avoid voltage overstress"
+   ]
+  },
+  "question: what does it dissipate doing so?": {
+   "value": 13,
+   "unit": "mW",
+   "cond": "computed, worst case, not a data-sheet figure: conduction (0.095 A)^2 x 0.52 ohm = 4.7 mW while the output is high (times the duty cycle; 5.1 mW with no series resistor), plus switching at 1 MHz of about 1.7 mA x 5 V = 8 mW (figure 5-1's slope with 100 pF; 6.7 mW from the no-load 40 mA at 30 MHz). About 13 mW at 100 % duty, under 1 C of rise at 66.7 C/W. The power is in the load, not the driver: 0.45 W in the 50 ohm while high and 18 mW in a 2 ohm series resistor, each times the duty cycle, and VDD must supply about 95 mA while the output is high.",
+   "cite": [
+    "L222: VDD-VOH OUTH voltage 52 mV",
+    "L283: Figure 5-1. IVDD,op with 2 Ω in Series with 100pF",
+    "L199: 40 mA",
+    "L172: Junction-to-ambient thermal resistance 72.4 66.7"
+   ]
+  }
+ },
+ "notes": "Transcribed from TI SNOSD74C (Rev. C, December 2024), fetched 2026-11-25 from ti.com. The pin table has one NO. column for both packages (DEE and DRV); the DEE's top view is figure 4-1, an image with no text in the .txt (read from the rendered page 3: IN+ 1, GND 2, VDD 3 on the left; IN- 6, OUTL 5, OUTH 4 on the right), and the numbered diagram that pdftotext shows at L103 to L108 is figure 4-2, the DRV's, with the same numbers. Revision C added the DRV package and changed the block diagram's pin numbers (L883, L885). The front page's '300ns distortion' (L15) is the table's 300 ps."
+}

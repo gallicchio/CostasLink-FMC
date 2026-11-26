@@ -1,0 +1,118 @@
+{
+  "key": "opa2388",
+  "mpn": "OPA2388IDR",
+  "package": {
+    "name": "SOIC (D)",
+    "pins": 8,
+    "exposed_pad": null,
+    "cite": "L1850: OPA2388IDR Active Production SOIC (D) | 8 2500 | LARGE T&R"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "OUT A",
+      "kind": "out",
+      "cite": "L251: OUT A 1 1 O Output, channel A"
+    },
+    {
+      "num": "2",
+      "name": "–IN A",
+      "kind": "in",
+      "cite": "L243: –IN A 2 2 I Inverting input, channel A"
+    },
+    {
+      "num": "3",
+      "name": "+IN A",
+      "kind": "in",
+      "cite": "L247: +IN A 3 3 I Noninverting input, channel A"
+    },
+    {
+      "num": "4",
+      "name": "V–",
+      "kind": "pwr",
+      "cite": "L255: V– 4 11 — Negative (lowest) power supply"
+    },
+    {
+      "num": "5",
+      "name": "+IN B",
+      "kind": "in",
+      "cite": "L248: +IN B 5 5 I Noninverting input, channel B"
+    },
+    {
+      "num": "6",
+      "name": "–IN B",
+      "kind": "in",
+      "cite": "L244: –IN B 6 6 I Inverting input, channel B"
+    },
+    {
+      "num": "7",
+      "name": "OUT B",
+      "kind": "out",
+      "cite": "L252: OUT B 7 7 O Output, channel B"
+    },
+    {
+      "num": "8",
+      "name": "V+",
+      "kind": "pwr",
+      "cite": "L256: V+ 8 4 — Positive (highest) power supply"
+    }
+  ],
+  "supplies": {
+    "V+": {
+      "vmin": 2.5,
+      "vmax": 5.5,
+      "absmax": 6.0,
+      "cite": [
+        "L301: Single-supply 2.5 5.5",
+        "L302: Supply voltage, VS = (V+) – (V–) V",
+        "L271: Single-supply 6",
+        "L272: Supply voltage VS = (V+) – (V–) V"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "–IN A",
+        "+IN A",
+        "–IN B",
+        "+IN B"
+      ],
+      "what": "absolute maximum input voltage, common-mode",
+      "value": "(V–) – 0.5 to (V+) + 0.5 V",
+      "cite": "L274: Common-mode (V–) – 0.5 (V+) + 0.5"
+    },
+    {
+      "pins": [
+        "–IN A",
+        "+IN A",
+        "–IN B",
+        "+IN B"
+      ],
+      "what": "absolute maximum input voltage, differential",
+      "value": "(V+) – (V–) + 0.2 V",
+      "cite": "L276: Signal input pins Differential (V+) – (V–) + 0.2"
+    },
+    {
+      "pins": [
+        "–IN A",
+        "+IN A",
+        "–IN B",
+        "+IN B"
+      ],
+      "what": "absolute maximum input current",
+      "value": "±10 mA",
+      "cite": "L277: Current ±10 mA"
+    },
+    {
+      "pins": [
+        "OUT A",
+        "OUT B"
+      ],
+      "what": "output short circuit (note 2: short-circuit to ground, one amplifier per package)",
+      "value": "Continuous",
+      "cite": "L278: Output short circuit(2) Continuous Continuous"
+    }
+  ],
+  "notes": "Pin numbers are from the 'OPA2388, D (SOIC), DGK (VSSOP)' column of the table 'Pin Functions: OPA2388 and OPA4388' (L237-L256), not the OPA388 table (L188-L200) and not the OPA4388 column; they agree with Figure 5-3 on PDF page 5. The text of Figure 5-3 prints '±IN' and 'V±' where the PDF shows a minus sign; the table is right. Pin names keep the sheet's en dash (U+2013): –IN A, –IN B, V–. supplies['V+'] is the TOTAL supply VS = (V+) – (V–), not V+ to ground: 2.5 V to 5.5 V recommended (dual-supply ±1.25 V to ±2.75 V), 6 V absolute maximum (dual-supply ±3 V). The sheet gives no separate rating for V–. Kinds follow the I/O column (I = in, O = out); V– is 'pwr' because the sheet calls it the negative (lowest) power supply, though it is ground in single-supply use. The D package has no exposed pad. The package cite is the orderable-addendum row for the exact part number."
+}

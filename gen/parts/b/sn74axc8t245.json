@@ -1,0 +1,423 @@
+{
+ "key": "sn74axc8t245",
+ "mpn": "SN74AXC8T245PWR",
+ "package": {
+  "name": "PW Package, 24-Pin TSSOP (PW (TSSOP, 24), 7.8mm × 6.4mm)",
+  "pins": 24,
+  "exposed_pad": null,
+  "cite": "L1452: SN74AXC8T245PWR Active Production TSSOP (PW) | 24 2000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VCCA",
+   "kind": "pwr",
+   "cite": "L199: VCCA 1 24 — A-port supply voltage. 0.65V ≤ VCCA ≤ 3.6V"
+  },
+  {
+   "num": "2",
+   "name": "DIR1",
+   "kind": "in",
+   "cite": "L189: DIR1 2 1 I Direction-control signal 1. Referenced to VCCA."
+  },
+  {
+   "num": "3",
+   "name": "A1",
+   "kind": "io",
+   "cite": "L173: A1 3 2 I/O Input/output A1. Referenced to VCCA."
+  },
+  {
+   "num": "4",
+   "name": "A2",
+   "kind": "io",
+   "cite": "L174: A2 4 3 I/O Input/output A2. Referenced to VCCA."
+  },
+  {
+   "num": "5",
+   "name": "A3",
+   "kind": "io",
+   "cite": "L175: A3 5 4 I/O Input/output A3. Referenced to VCCA."
+  },
+  {
+   "num": "6",
+   "name": "A4",
+   "kind": "io",
+   "cite": "L176: A4 6 5 I/O Input/output A4. Referenced to VCCA."
+  },
+  {
+   "num": "7",
+   "name": "A5",
+   "kind": "io",
+   "cite": "L177: A5 7 6 I/O Input/output A5. Referenced to VCCA."
+  },
+  {
+   "num": "8",
+   "name": "A6",
+   "kind": "io",
+   "cite": "L178: A6 8 7 I/O Input/output A6. Referenced to VCCA."
+  },
+  {
+   "num": "9",
+   "name": "A7",
+   "kind": "io",
+   "cite": "L179: A7 9 8 I/O Input/output A7. Referenced to VCCA."
+  },
+  {
+   "num": "10",
+   "name": "A8",
+   "kind": "io",
+   "cite": "L180: A8 10 9 I/O Input/output A8. Referenced to VCCA."
+  },
+  {
+   "num": "11",
+   "name": "DIR2",
+   "kind": "in",
+   "cite": "L191: DIR2 11 10 I Referenced to VCCA."
+  },
+  {
+   "num": "12",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L193: 12 11 — Ground"
+  },
+  {
+   "num": "13",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L195: 13 12 — Ground"
+  },
+  {
+   "num": "14",
+   "name": "B8",
+   "kind": "io",
+   "cite": "L188: B8 14 13 I/O Input/output B8. Referenced to VCCB."
+  },
+  {
+   "num": "15",
+   "name": "B7",
+   "kind": "io",
+   "cite": "L187: B7 15 14 I/O Input/output B7. Referenced to VCCB."
+  },
+  {
+   "num": "16",
+   "name": "B6",
+   "kind": "io",
+   "cite": "L186: B6 16 15 I/O Input/output B6. Referenced to VCCB."
+  },
+  {
+   "num": "17",
+   "name": "B5",
+   "kind": "io",
+   "cite": "L185: B5 17 16 I/O Input/output B5. Referenced to VCCB."
+  },
+  {
+   "num": "18",
+   "name": "B4",
+   "kind": "io",
+   "cite": "L184: B4 18 17 I/O Input/output B4. Referenced to VCCB."
+  },
+  {
+   "num": "19",
+   "name": "B3",
+   "kind": "io",
+   "cite": "L183: B3 19 18 I/O Input/output B3. Referenced to VCCB."
+  },
+  {
+   "num": "20",
+   "name": "B2",
+   "kind": "io",
+   "cite": "L182: B2 20 19 I/O Input/output B2. Referenced to VCCB."
+  },
+  {
+   "num": "21",
+   "name": "B1",
+   "kind": "io",
+   "cite": "L181: B1 21 20 I/O Input/output B1. Referenced to VCCB."
+  },
+  {
+   "num": "22",
+   "name": "OE",
+   "kind": "in",
+   "cite": "L197: OE 22 21 I"
+  },
+  {
+   "num": "23",
+   "name": "VCCB",
+   "kind": "pwr",
+   "cite": "L200: 23 22 — B-port supply voltage. 0.65V ≤ VCCB ≤ 3.6V"
+  },
+  {
+   "num": "24",
+   "name": "VCCB",
+   "kind": "pwr",
+   "cite": "L202: 24 23 — B-port supply voltage. 0.65V ≤ VCCB ≤ 3.6V"
+  }
+ ],
+ "supplies": {
+  "VCCA": {
+   "vmin": 0.65,
+   "vmax": 3.6,
+   "absmax": 4.2,
+   "cite": [
+    "L266: VCCA Supply voltage 0.65 3.6 V",
+    "L217: Supply voltage, VCCA –0.5 4.2 V"
+   ]
+  },
+  "VCCB": {
+   "vmin": 0.65,
+   "vmax": 3.6,
+   "absmax": 4.2,
+   "cite": [
+    "L267: VCCB Supply voltage 0.65 3.6 V",
+    "L218: Supply voltage, VCCB –0.5 4.2 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "what": "absolute maximum input voltage VI, I/O ports (A port)",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L219: I/O ports (A port) –0.5 4.2"
+  },
+  {
+   "pins": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "absolute maximum input voltage VI, I/O ports (B port)",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L220: Input voltage, VI (2) I/O ports (B port) –0.5 4.2 V"
+  },
+  {
+   "pins": [
+    "DIR1",
+    "DIR2",
+    "OE"
+   ],
+   "what": "absolute maximum input voltage VI, Control inputs",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L221: Control inputs –0.5 4.2"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state, A port",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L223: Voltage applied to any output A port –0.5 4.2"
+  },
+  {
+   "pins": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state, B port",
+   "value": "–0.5 to 4.2 V",
+   "cite": "L225: in the high-impedance or power-off state, VO (2) B port –0.5 4.2"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high or low state, A port (may be exceeded up to 4.2V maximum if the output current rating is observed)",
+   "value": "–0.5 to VCCA + 0.2 V",
+   "cite": "L226: A port –0.5 VCCA + 0.2"
+  },
+  {
+   "pins": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "absolute maximum voltage applied to any output in the high or low state, B port (may be exceeded up to 4.2V maximum if the output current rating is observed)",
+   "value": "–0.5 to VCCB + 0.2 V",
+   "cite": "L228: B port –0.5 VCCB + 0.2"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "DIR1",
+    "DIR2",
+    "OE"
+   ],
+   "what": "absolute maximum input clamp current IIK, VI < 0",
+   "value": "–50 mA",
+   "cite": "L229: Input clamp current, IIK VI < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "absolute maximum output clamp current IOK, VO < 0",
+   "value": "–50 mA",
+   "cite": "L230: Output clamp current, IOK VO < 0 –50 mA"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "absolute maximum continuous output current IO",
+   "value": "–50 to 50 mA",
+   "cite": "L231: Continuous output current, IO –50 50 mA"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "DIR1",
+    "DIR2",
+    "OE"
+   ],
+   "what": "recommended input voltage VI",
+   "value": "0 to 3.6 V",
+   "cite": "L294: VI Input voltage(3) 0 3.6 V"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "recommended output voltage VO, active state",
+   "value": "0 to VCCO",
+   "cite": "L295: Active state 0 VCCO (2)"
+  },
+  {
+   "pins": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+   ],
+   "what": "recommended output voltage VO, tri-state",
+   "value": "0 to 3.6 V",
+   "cite": "L297: Tri-state 0 3.6"
+  }
+ ],
+ "notes": "The sheet covers PW (TSSOP-24), RHL (VQFN-24) and RJW (UQFN-24). Table 4-1 has two number columns, 'PW, RHL' and 'RJW', which differ by one; used the 'PW, RHL' column, checked against Figure 4-1 (L119-L139). The PAD note (may be grounded or left floating) belongs to the RHL/RJW; the PW has no pad. OE is active low (pull to GND to enable all outputs); DIR1, DIR2 and OE are referenced to VCCA. DIR2: tie to GND for backward compatibility with the SN74AVC8T245. Footnotes L240-L241: input voltage and output negative-voltage ratings may be exceeded if the current ratings are observed; output positive-voltage rating may be exceeded up to 4.2V."
+}

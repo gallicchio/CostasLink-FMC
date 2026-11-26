@@ -1,0 +1,1735 @@
+{
+ "key": "tps259470",
+ "value": "TPS259470A",
+ "mpn": "TPS259470ARPWR",
+ "maker": "Texas Instruments",
+ "lcsc": "C3662799",
+ "datasheet": {
+  "file": "datasheets/ti/tps25947.pdf",
+  "text": "datasheets/txt/tps25947.txt",
+  "doc": "SLVSFC9C",
+  "date": "2026-05",
+  "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+  "cite": [
+   "L2: SLVSFC9C – OCTOBER 2020 – REVISED MAY 2026",
+   "L4: TPS25947xx, 2.7V to 23V, 5.5A, 28mΩ True Reverse Current Blocking eFuse with Input"
+  ]
+ },
+ "package": {
+  "name": "RPW, VQFN-HR-10 (HotRod QFN), 2 x 2 mm, 0.45 mm pitch, no exposed pad",
+  "pins": 10,
+  "exposed_pad": "none: the RPW0010A drawing has ten terminals and no thermal pad. Pins 5 (IN) and 6 (OUT) are two long pads down the middle of the package and carry the heat | L3896: • The IN and OUT pins are used for heat dissipation. Connect to as much copper area on top and bottom | L3897: PCB layers using as possible with thermal vias. The vias under the device also help to minimize the voltage",
+  "kicad_footprint": "CostasLink-FMC:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+  "kicad_note": "No stock footprint: KiCad 10's Package_DFN_QFN has Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm, a different TI drawing, and nothing named RPW0010A. The footprint has to be drawn from the land pattern on PDF page 73 (drawing 4225183/A): pins 1 to 4 down one side and 10 to 7 down the other, pads 0.6 x 0.25 mm on centres 1.8 mm apart across the package, rows spaced 0.475 / 0.45 / 0.475 mm (not a uniform pitch), the four corner pads (1, 4, 7, 10) L-shaped with a 0.25 x 0.65 mm tab; pins 5 and 6 are two strips 0.3 x 2.4 mm, 0.25 mm either side of the centre line. These dimensions were read off the drawing for this note and must be taken again from the page when the footprint is drawn | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1",
+  "cite": [
+   "L4087: TPS259470ARPWR Active Production VQFN-HR (RPW) | 10 3000 | LARGE T&R Yes SN Level-2-260C-1 YEAR -40 to 125 2A9H",
+   "L63: TPS25947xxRPW RPW (QFN, 10) 2mm × 2mm",
+   "L195: Figure 5-1. TPS25947xx RPW Package 10-Pin QFN Top View",
+   "L4249: RPW0010A VQFN-HR - 1 mm max height",
+   "L48: • Small footprint: QFN 2mm × 2mm, 0.45mm pitch",
+   "L4287: 2X 1.9 2X 0.45 PKG",
+   "L4282: 4X 0.475 4X 0.35",
+   "L4315: RPW0010A VQFN-HR - 1 mm max height",
+   "L4347: PKG 8X (0.6)",
+   "L4428: PADS 1, 4,7 & 10: 93%; PADS 5 & 6: 82%"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "EN/UVLO",
+   "kind": "in",
+   "domain": "IN",
+   "cite": [
+    "L203: EN/UVLO 1 can be used to adjust the Undervoltage Lockout threshold. Do not leave floating. Refer to",
+    "L201: Active High Enable for the device. A Resistor Divider on this pin from input supply to GND",
+    "L205: Section 7.3.2 for details.",
+    "L171: EN/UVLO 1 10 ITIMER"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "OVLO",
+   "kind": "in",
+   "domain": "IN",
+   "cite": [
+    "L208: OVLO used to adjust the Overvoltage Lockout threshold. This pin can also be used as an Active",
+    "L206: TPS259470x, TPS259474x: A Resistor Divider on this pin from supply to GND can be",
+    "L210: 2 Low Enable for the device. Do not leave floating. Refer to Section 7.3.3 for details.",
+    "L176: OVLO/",
+    "L177: 2 9 ILM"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "AUXOFF",
+   "kind": "od",
+   "domain": "IN",
+   "cite": [
+    "L220: 3 TPS259470x: Auxiliary channel control signal. This pin is an Open Drain signal which",
+    "L221: is asserted High when the input supply is valid and channel has completed inrush",
+    "L223: AUXOFF sequence. This can be used to enable/disable the auxiliary supply eFuse to facilitate",
+    "L225: smooth switchover in a Priority power MUXing configuration. Refer to Section 7.3.10 for",
+    "L183: 3 8 GND",
+    "L184: AUXOFF"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "FLT",
+   "kind": "od",
+   "domain": "IN",
+   "cite": [
+    "L227: Digital TPS259470x: Active low Fault event indicator. This pin is an Open Drain signal which will",
+    "L228: FLT",
+    "L229: Output be pulled low when a fault is detected. Refer to Section 7.3.9 for more details.",
+    "L230: 4",
+    "L190: FLT 4 7"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "IN",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L234: IN 5 Power Power input",
+    "L180: 5 6",
+    "L167: IN OUT"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "OUT",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L236: OUT 6 Power Power output",
+    "L180: 5 6",
+    "L167: IN OUT"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "DVDT",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L238: DVDT 7",
+    "L237: Analog A capacitor from this pin to GND sets the output turn on slew rate. Leave this pin floating",
+    "L239: Output for the fastest turn on slew rate. Refer to Section 7.3.5.1 for details.",
+    "L190: FLT 4 7",
+    "L189: PGTH/ DVDT"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L241: GND 8 Ground",
+    "L240: This pin is the ground reference for all internal circuits and must be connected to system",
+    "L242: GND.",
+    "L183: 3 8 GND"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "ILM",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L258: ILM 9",
+    "L256: This pin is a dual function pin used to limit and monitor the output current. An external",
+    "L257: Analog resistor from this pin to GND sets the output current limit threshold during start-up as well",
+    "L259: Output as steady state. The pin voltage can also be used as analog output load current monitor",
+    "L260: signal. Do not leave floating. Refer to Section 7.3.5.2 or Section 7.3.5.3 for more details.",
+    "L177: 2 9 ILM"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "ITIMER",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L264: ITIMER 10 before the device overcurrent response takes action. Leave this pin open for fastest",
+    "L261: A capacitor from this pin to GND sets the overcurrent blanking interval during which the",
+    "L262: output current can temporarily exceed set current limit (but lower than fast-trip threshold)",
+    "L266: response to overcurrent events. Refer to Section 7.3.5.2 or Section 7.3.5.3 for more",
+    "L171: EN/UVLO 1 10 ITIMER"
+   ]
+  }
+ ],
+ "supplies": {
+  "IN": {
+   "vmin": 2.7,
+   "vmax": 23,
+   "absmax": 28,
+   "absmin": -15,
+   "note": "absolute minimum is max(-15 V, VOUT - 21 V) for TJ from -40 C (VOUT - 22 V from -10 C): the input may be taken negative, but no further than 21 V below the output",
+   "cite": [
+    "L344: VIN Input Voltage Range IN 2.7 23 (1) V",
+    "L284: Maximum Input Voltage Range, –40°C ≤ TJ ≤ 125°C 28 V",
+    "L283: max(–15, VOUT –",
+    "L285: 21)",
+    "L286: VIN IN",
+    "L288: Maximum Input Voltage Range, –10°C ≤ TJ ≤ 125°C 28 V",
+    "L289: 22)"
+   ]
+  },
+  "OUT": {
+   "vmin": null,
+   "vmax": 23,
+   "absmax": 28,
+   "absmin": -0.3,
+   "note": "OUT is the switch's output, listed as kind pwr by the project's convention. Recommended maximum is min(23 V, VIN + 20 V); absolute maximum is min(28 V, VIN + 21 V) for TJ from -40 C (VIN + 22 V from -10 C); absolute minimum -0.3 V, -0.8 V for a pulse under 1 us",
+   "cite": [
+    "L345: VOUT Output Voltage Range OUT min (23, VIN + 20) V",
+    "L292: Maximum Output Voltage Range, –40°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 21)",
+    "L293: VOUT OUT",
+    "L294: Maximum Output Voltage Range, –10°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 22)",
+    "L295: VOUT,PLS Minimum Output Voltage Pulse (< 1µs) OUT –0.8"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "EN/UVLO"
+   ],
+   "domain": "IN",
+   "vih": {
+    "v": 1.223
+   },
+   "vil": {
+    "v": 1.076
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated for IN at 0 V. The pin's rating (6.5 V) does not depend on IN. With the input reversed, current flows out of a pin that is tied to the input, which is why the sheet asks for 350 kohm or more in a pull-up to VIN | L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where | L320: IN can be exposed to reverse polarity. | L1746: that all signal pins (for example, EN/UVLO, OVLO, and PGTH) which are connected to input supply must have | L1747: a sufficiently large pull-up resistor to limit the current flowing out of these pins during reverse polarity conditions.",
+   "clamp_ma": null,
+   "rec_max_v": 5,
+   "note": "an analog comparator input, active high: vih is the maximum of the rising threshold VUVLO(R) (1.183 / 1.20 / 1.223 V), vil the minimum of the falling threshold VUVLO(F) (1.076 / 1.09 / 1.116 V). Below VSD(F) (0.45 V min, 0.74 V typ) the part enters its lowest-current shutdown. Leakage +/-0.1 uA. Recommended maximum 5 V. Do not leave floating",
+   "cite": [
+    "L429: VUVLO(R) UVLO Rising threshold 1.183 1.20 1.223 V",
+    "L430: VUVLO(F) UVLO Falling threshold 1.076 1.09 1.116 V",
+    "L431: VSD(F) EN/UVLO Falling Threshold for lowest shutdown current 0.45 0.74 V",
+    "L432: IENLKG EN/UVLO leakage current –0.1 0.1 µA",
+    "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V",
+    "L346: VEN/UVLO Enable Pin Voltage Range EN/UVLO 5 (2) V",
+    "L360: (2) For supply voltages below 5V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 5V or systems which can",
+    "L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ.",
+    "L203: EN/UVLO 1 can be used to adjust the Undervoltage Lockout threshold. Do not leave floating. Refer to"
+   ]
+  },
+  {
+   "pins": [
+    "OVLO"
+   ],
+   "domain": "IN",
+   "vih": {
+    "v": 1.223
+   },
+   "vil": {
+    "v": 1.076
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated for IN at 0 V. The pin's rating (6.5 V) does not depend on IN; the same 350 kohm advice applies to a pull-up to VIN | L297: Maximum OVLO Pin Voltage Range (TPS259470x/4x) VOVLO (2) OVLO –0.3 6.5 V | L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where | L1746: that all signal pins (for example, EN/UVLO, OVLO, and PGTH) which are connected to input supply must have",
+   "clamp_ma": null,
+   "rec_min_v": 0.5,
+   "rec_max_v": 1.5,
+   "note": "an analog comparator input whose HIGH level turns the output OFF (overvoltage lockout; the sheet also calls it an active low enable): above VOV(R) (1.183 / 1.20 / 1.223 V) the output is cut off, below VOV(F) (1.076 / 1.09 / 1.116 V) it is restored. Leakage +/-0.1 uA for 0.5 V < VOVLO < 1.5 V. The recommended operating table gives the pin's range as 0.5 V to 1.5 V. Do not leave floating",
+   "cite": [
+    "L434: VOV(R) OVLO Rising threshold 1.183 1.20 1.223 V",
+    "L435: VOV(F) OVLO Falling threshold 1.076 1.09 1.116 V",
+    "L436: IOVLKG OVLO pin leakage current, 0.5V < VOVLO < 1.5V –0.1 0.1 µA",
+    "L297: Maximum OVLO Pin Voltage Range (TPS259470x/4x) VOVLO (2) OVLO –0.3 6.5 V",
+    "L347: VOVLO OVLO Pin Voltage Range (TPS259470x/4x) OVLO 0.5 1.5 V",
+    "L208: OVLO used to adjust the Overvoltage Lockout threshold. This pin can also be used as an Active",
+    "L210: 2 Low Enable for the device. Do not leave floating. Refer to Section 7.3.3 for details."
+   ]
+  },
+  {
+   "pins": [
+    "AUXOFF"
+   ],
+   "domain": "IN",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": {
+    "v": 1.0
+   },
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "with no supply the pin is 'expected to stay low' but is not actively pulled to 0 V: 0.67 V typ, 1 V max at 26 uA of pull-up current, 0.79 V typ, 1 V max at 242 uA (VIN < VUVP(F), VEN < VSD(F)) | L2580: When there is no supply to the device, the AUXOFF pin is expected to stay low. However, there is no active | L2581: pull-down in this condition to drive this pin all the way down to 0V. If the AUXOFF pin is pulled up to an | L2582: independent supply which is present even if the device is unpowered, there can be a small voltage seen on this | L2583: pin depending on the pin sink current, which is a function of the pull-up supply voltage and resistor. Minimize | L510: PG/AUXOFF pin voltage while de-asserted. VIN < VUVP(F), 0.67 1 V VEN < VSD(F), Weak pull-up (IPG = 26μA) | L513: VPGD PG/AUXOFF pin voltage while de-asserted, VIN < VUVP(F), 0.79 1 V VEN < VSD(F), Strong pull-up (IPG = 242μA)",
+   "clamp_ma": null,
+   "rec_max_v": 5,
+   "note": "open drain, active HIGH (released, so pulled high by the external resistor) when the input supply is valid and the inrush sequence is complete; pulled low otherwise. vol 1.0 V is the only maximum the sheet gives and it is for the UNPOWERED part; powered (VIN > VUVP(R)) the table gives 0 V typ with no maximum and no pull-down resistance. Leakage when released 0.9 uA typ, 3 uA max. Recommended maximum 5 V",
+   "cite": [
+    "L510: PG/AUXOFF pin voltage while de-asserted. VIN < VUVP(F), 0.67 1 V VEN < VSD(F), Weak pull-up (IPG = 26μA)",
+    "L513: VPGD PG/AUXOFF pin voltage while de-asserted, VIN < VUVP(F), 0.79 1 V VEN < VSD(F), Strong pull-up (IPG = 242μA)",
+    "L516: PG/AUXOFF pin voltage while de-asserted, VIN > VUVP(R) 0 V",
+    "L517: IPGLKG PG/AUXOFF Pin leakage current, PG/AUXOFF asserted 0.9 3 µA",
+    "L306: VAUXOFF Maximum AUXOFF Pin Voltage Range (TPS259470x) AUXOFF –0.3 6.5 V",
+    "L351: VAUXOFF AUXOFF Pin Voltage Range (TPS259470x) AUXOFF 5 (4) V",
+    "L2533: The TPS259470x variants provide an active high digital output (AUXOFF) which is asserted to indicate when",
+    "L2535: successfully completed its inrush sequence. The AUXOFF pin is an open-drain signal which must be pulled up to"
+   ]
+  },
+  {
+   "pins": [
+    "FLT"
+   ],
+   "domain": "IN",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "not stated for IN at 0 V (the 'no supply' paragraphs speak of AUXOFF and PG only). During undervoltage and input reverse polarity the fault table gives the FLT pin status as H (released) | L2490: Shutdown N H | L2493: Input Reverse Polarity Shutdown N H",
+   "clamp_ma": null,
+   "rec_max_v": 5,
+   "note": "open drain, active LOW. No VOL is given: the pull-down is specified as a resistance, 12.3 ohm typ. Leakage +/-1 uA. Recommended maximum 5 V",
+   "cite": [
+    "L524: RFLT FLT Internal Pull down resistance 12.3 Ω",
+    "L523: IFLTLKG FLT leakage current –1 1 µA",
+    "L308: VFLTB Maximum FLT Pin Voltage Range (TPS259470x) (2) FLT –0.3 6.5 V",
+    "L349: VFLTB FLT Pin Voltage Range (TPS259470x) FLT 5 (4) V",
+    "L227: Digital TPS259470x: Active low Fault event indicator. This pin is an Open Drain signal which will",
+    "L229: Output be pulled low when a fault is detected. Refer to Section 7.3.9 for more details."
+   ]
+  }
+ ],
+ "current": {
+  "IN": {
+   "typ_ma": 0.428,
+   "max_ma": 0.61,
+   "cond": "IQ(ON), TPS259470x, electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted. Other states: 0.193 typ during reverse current blocking (VOUT = VIN + 1 V); 0.073 typ, 0.130 max disabled (VSD(F) < VEN < VUVLO(F)); 0.0044 typ, 0.0287 max in shutdown (VEN < VSD(F)); 0.190 typ, 0.267 max in the OVLO condition with VOUT = VIN + 1 V; -0.0037 typ with VIN = -14 V and VOUT = 0 V",
+   "cite": [
+    "L414: IN Supply Quiescent Current (TPS259470x) 428 610 µA",
+    "L417: IN Supply Quiescent Current during RCB, VOUT = VIN + 1V 193 µA",
+    "L419: IQ(OFF) IN Supply disabled State Current (VSD(F) < VEN < VUVLO(F)) 73 130 µA",
+    "L420: ISD IN Supply Shutdown Current (VEN < VSD(F)) 4.4 28.7 µA",
+    "L421: IQ(OVLO) IN Supply OFF Current (OVLO condition), VOUT = VIN + 1V 190 267 µA",
+    "L422: IINLKG(IRPP) IN Supply Leakage Current (VIN = –14V, VOUT = 0V) –3.7 µA",
+    "L387: (Test conditions unless otherwise noted) –40°C ≤ TJ ≤ 125°C, VIN = 12V, OUT = Open, VEN/UVLO = 2V, VOVLO = 0V for",
+    "L388: TPS259470x/4x, OVCSEL = 390kΩ to GND for TPS259472x, RILM = 549Ω, dVdT = Open, ITIMER = Open, AUXOFF =",
+    "L389: Open for TPS259470x, FLT = Open for TPS259470x, PGTH = Open for TPS259472x/4x, PG = Open for TPS259472x/4x. All"
+   ]
+  },
+  "OUT": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "OUT is the switch's output, not a supply input. What the part takes FROM the output when the output is held above the input: 0.319 typ, 0.443 max in the OVLO condition (VOUT > VIN); 0.234 typ in the ON state with reverse current blocking (VOUT = VIN + 1 V); 0.00486 typ unpowered (VOUT = 12 V, VIN = 0 V); 0.0101 typ with (VOUT - VIN) = 21.5 V. Rated continuous switch current 5.5 A (TJ <= 125 C)",
+   "cite": [
+    "L423: IOUTLKG(OVLO) OUT Leakage Current (OVLO condition), VOUT > VIN 319 443 µA",
+    "L506: OUT Leakage Current during ON state with RCB, VOUT = IOUTLKG(RCB) 234 µA VIN + 1V",
+    "L502: OUT Leakage Current during unpowered condition (VOUT = IREVLKG(OFF) 4.86 µA 12V, VIN = 0V)",
+    "L505: IREVLKG Reverse leakage current, (VOUT – VIN) = 21.5V 10.1 µA",
+    "L355: IMAX Continuous Switch Current, TJ ≤ 125°C IN to OUT 5.5 A"
+   ]
+  }
+ },
+ "defaults": "The part starts by watching IN: above the fixed undervoltage protection threshold (2.53 V typ rising) it samples EN/UVLO, and a level above VUVLO turns the power path on, the output rising at the rate set by the DVDT capacitor (pin open: fastest). EN/UVLO low, or OVLO high, turns the path off. AUXOFF is pulled low at power-up and through inrush, and is released (high) once the gate is fully driven; FLT is released unless a fault is present. ITIMER open gives the fastest overcurrent response. ILM open sets the current limit to nearly zero; EN/UVLO, OVLO and ILM must not float | L1425: The device starts its operation by monitoring the IN bus. When the input supply voltage (VIN) exceeds the | L1426: Undervoltage Protection threshold (VUVP), the device samples the EN/UVLO pin. A high level (> VUVLO) on | L1427: this pin enables the internal power path (BFET+HFET) to start conducting and allow current to flow from IN to | L1428: OUT. When EN/UVLO is held low (< VUVLO), the internal power path is turned off. In case of reverse voltages | L2546: After power up, AUXOFF pin is pulled low initially. The device initiates a inrush sequence in which the HFET is | L2547: turned on in a controlled manner. When the FET gate voltage has reached the full overdrive indicating that the | L2548: inrush sequence is complete and device is capable of delivering full power, the AUXOFF pin is asserted high. | L1978: The fastest output slew rate is achieved by leaving the dVdt pin open. | L2184: 1. Leave the ITIMER pin open to allow the part to limit the current with the minimum possible delay. | L2107: 1. Leaving the ILM pin open sets the current limit to nearly zero and results in the part entering",
+ "sequencing": "No supply-sequencing section. What the sheet does say: (1) the part samples EN/UVLO only after VIN exceeds VUVP; (2) EN/UVLO, OVLO, AUXOFF and FLT are 6.5 V pins (5 V recommended; OVLO 0.5 V to 1.5 V recommended) whatever IN is, and a pull-up from any of them to VIN should be 350 kohm or more where the input can be reversed or, for EN/UVLO, where the supply is above 5 V; (3) the switching-time table holds only for a power-up with the supply already steady and the load fully discharged; (4) if AUXOFF is pulled up to a supply that is present while the part is unpowered, the pin is not actively held at 0 V (up to 1 V) | L1425: The device starts its operation by monitoring the IN bus. When the input supply voltage (VIN) exceeds the | L1426: Undervoltage Protection threshold (VUVP), the device samples the EN/UVLO pin. A high level (> VUVLO) on | L360: (2) For supply voltages below 5V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 5V or systems which can | L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ. | L364: (4) For systems which can be exposed to reverse polarity on input supply, if this pin is referred to input supply, it is recommended to use a | L365: pull-up resistor with a minimum value of 350kΩ to limit the current through the pin. | L582: (COUT) and Load Resistance (RL). The Switching Characteristics are only valid for the power-up sequence where the supply | L583: is available in steady state condition and the load voltage is completely discharged before the device is enabled. Typical | L2581: pull-down in this condition to drive this pin all the way down to 0V. If the AUXOFF pin is pulled up to an | L2582: independent supply which is present even if the device is unpowered, there can be a small voltage seen on this",
+ "traps": [
+  "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V => EN/UVLO stands 6.5 V at most (5 V recommended): it cannot be tied to a 12 V input. It needs a divider from IN (or a logic level), and the sheet wants 350 kohm or more in the upper resistor where the supply is above 5 V or can be reversed",
+  "L360: (2) For supply voltages below 5V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 5V or systems which can => (footnote 2 of the recommended operating conditions; it continues 'be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ') direct connection of EN to IN is allowed only below 5 V",
+  "L297: Maximum OVLO Pin Voltage Range (TPS259470x/4x) VOVLO (2) OVLO –0.3 6.5 V => OVLO stands 6.5 V at most, so it too cannot go to 12 V directly; and its RECOMMENDED range is only 0.5 V to 1.5 V (line 347)",
+  "L347: VOVLO OVLO Pin Voltage Range (TPS259470x/4x) OVLO 0.5 1.5 V => the recommended operating range of the OVLO pin is 0.5 V to 1.5 V. A divider set for a 13.5 V lockout puts 1.07 V on the pin at 12 V (arithmetic), inside it. But the electrical table is tested with VOVLO = 0 V, and the sheet's own priority-MUX circuit (Figure 8-10) drives the auxiliary part's OVLO pin from AUXOFF pulled up to VLOGIC, and its USB circuit from a PD controller: the sheet does not reconcile these with the 0.5 V to 1.5 V row. The absolute maximum is 6.5 V",
+  "L306: VAUXOFF Maximum AUXOFF Pin Voltage Range (TPS259470x) AUXOFF –0.3 6.5 V => AUXOFF is an open-drain output rated 6.5 V (5 V recommended): its pull-up goes to a logic rail, not to the 12 V bus",
+  "L308: VFLTB Maximum FLT Pin Voltage Range (TPS259470x) (2) FLT –0.3 6.5 V => FLT is an open-drain output rated 6.5 V (5 V recommended): its pull-up goes to a logic rail, not to the 12 V bus",
+  "L434: VOV(R) OVLO Rising threshold 1.183 1.20 1.223 V VOV(F) OVLO Falling threshold 1.076 1.09 1.116 V => the OVLO thresholds are 1.20 V rising and 1.09 V falling: 9 percent of hysteresis. A lockout set to trip at 13.5 V rising releases only when the input has fallen to about 12.26 V (12.1 V to 12.6 V over the falling threshold's limits; arithmetic). A supply that idles at 12.6 V can therefore stay locked out after a surge until it sags or is removed",
+  "L2533: The TPS259470x variants provide an active high digital output (AUXOFF) which is asserted to indicate when => AUXOFF is active HIGH: released (pulled high by its resistor) when this part's input is valid and inrush is complete, low otherwise. In the priority MUX it is wired to the OTHER part's OVLO pin, where high means OFF. The name describes what it does to the auxiliary channel, not its own state",
+  "L2549: Thereafter, the AUXOFF pin is de-asserted only if the input supply becomes invalid (below UVP/UVLO or above => (continues 'OVLO thresholds). No load side events/faults have any control over the AUXOFF de-assertion.') AUXOFF follows the INPUT only. If the priority part is in current limit, in thermal shutdown, or blocking reverse current, AUXOFF stays high and the auxiliary part stays off: the auxiliary supply does not take over when the priority channel faults, only when the priority input goes out of its UV/OV window (Table 7-4: Overcurrent H, Short-Circuit H, Overtemperature H)",
+  "L2581: pull-down in this condition to drive this pin all the way down to 0V. If the AUXOFF pin is pulled up to an => an unpowered part does not hold AUXOFF at 0 V: up to 1 V (0.67 V typ at 26 uA, 0.79 V typ at 242 uA; lines 510 to 515). The auxiliary part's OVLO pin turns it off at 1.183 V at the lowest and, once off, turns it back on only below 1.076 V at the lowest: a margin of under 0.1 V to the 1 V maximum. The sheet's advice is a pull-up that sinks little current",
+  "L2516: Reverse Current ((VOUT – Reverse Current Blocking N L VIN) > VREVTH) => FLT is pulled LOW while the part blocks reverse current ((VOUT - VIN) > VREVTH), with nothing latched (Table 7-3, last row: fault latched N, FLT pin status L). In plain ORing the part on the lower supply therefore shows FLT low in normal operation; FLT low is not by itself a fault there. A part held off through OVLO, or with its input below UVLO, is in a row whose FLT status is H; the table does not say which row wins when a part is held off AND has its output above its input",
+  "L2507: Output Short-Circuit to Circuit Breaker followed by N H GND Current Limit => an output short circuit does NOT pull FLT low (status H): the part fast-trips, then limits the current; FLT goes low only if the overload persists past the ITIMER interval in current limit (row 'Persistent Overcurrent ... L tITIMER') or the part overheats. Input overvoltage (OVLO) and undervoltage also leave FLT high",
+  "L2456: the device is power cycled or re-enabled. When the TPS25947xA (auto-retry variant) detects thermal overload, it => (continues 'remains off until it has cooled down by TSDHYS. Thereafter, the device remains off for an additional delay of tRST') the TPS259470A is the auto-retry version: after a thermal shutdown it cools by 10 C, waits a further 110 ms (typ) and tries again, without end while it is enabled and the fault lasts. Overcurrent alone does not turn it off: it limits the current (not latched) until it overheats",
+  "L1744: There’s no reverse current flowing from output to the input in this condition. The lowest negative voltage the => (continues 'device can handle at the input is limited to -15V or VOUT – 21V, whichever is higher') the -15 V reverse-input rating holds only with the output near 0 V. With the output held at 12.6 V by the other supply, the input may go no lower than -8.4 V (arithmetic: 12.6 - 21); at -12 V on the input the output must be below 9 V",
+  "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where => (absolute-maximum footnote 2, on EN/UVLO, OVLO, PGTH and FLT; it continues 'IN can be exposed to reverse polarity') with a reversed input, current flows out of signal pins tied to the input: 350 kohm minimum; section 8.3 puts the limit at under 10 uA",
+  "L2320: The ILM pin is sensitive to capacitive loading. Careful design and layout is needed to establish the => (continues 'parasitic capacitive loading on the ILM pin is < 50pF for stable operation') the current-monitor pin may not carry a filter capacitor, a long trace or a cable: under 50 pF in all, and whatever hangs on the pin (an RC filter, an ADC input's sampling capacitor) counts toward it. The sheet's figure shows the pin going to an MCU ADC and offers no remedy beyond layout",
+  "L2107: 1. Leaving the ILM pin open sets the current limit to nearly zero and results in the part entering current limit with the slightest amount of loading at the output. => ILM open means a current limit near zero (the circuit-breaker threshold with the pin open is 0.1 A typ): a missing or cracked RILM turns the load off. ILM shorted to ground is detected as a fault after 1.1 A typ, 2.1 A max, and latches. The pin must not float",
+  "L2109: 2. The current limit circuit employs a foldback mechanism. The current limit threshold in the foldback region (0V < VOUT < VFB) is lower than the steady state current limit threshold (ILIM). => the current limit folds back: below VOUT = 1.9 V typ (VFB) the limit is lower than ILIM. The sheet gives no figure for the folded-back limit, so what a load may draw while the output is below 1.9 V (start-up, recovery from a short) is not specified",
+  "L2188: 3. Active current limiting based on RILM is active during start-up for both TPS259470x/2x (Current => (continues 'device regulates the current to the set limit. However, during start-up the current limit is engaged without waiting for the ITIMER delay.') the ITIMER blanking does not apply during start-up, and the limit is active during start-up",
+  "L1810: While recovering from a OVLO event, the TPS259470x variants bypass the inrush control (dVdt) and start up in => (continues 'a current limited manner to provide faster turn ON and minimize power supply droop.') after an overvoltage lockout, and so for the auxiliary part of a priority MUX each time it takes over, the TPS259470x starts WITHOUT the dVdt ramp: the output capacitance is charged at the current limit, not at the inrush the DVDT capacitor was chosen for",
+  "L1981: For CdVdt > 10nF, TI recommends to add a 100Ω resistor in series with the capacitor on the dVdt pin. => a DVDT capacitor above 10 nF wants 100 ohm in series; 10 nF itself is at the boundary. The capacitor must be rated for VIN + 5 V (line 348), and in a MUX of unequal supplies for the higher rail",
+  "L3150: 1. The TPS259472x (OVC variants) are not recommended for use in ORing applications. While the => (continues 'device is in clamping state, if the output is forced to a higher voltage by the other channel, the device can get damaged.') the clamping versions (TPS259472x) must not be used to join supplies; the TPS259470x (lockout) is the one the ORing and MUX circuits use",
+  "L3143: When the bus voltages (IN1 and IN2) are matched, device in each path sees a forward voltage drop and is => (continues 'ON delivering the load current. During this period, current is shared between the rails in the ratio of differential voltage drop across each device.') plain ORing gives no priority: two 12 V supplies both conduct and share the load, the higher one taking more. Only the AUXOFF-to-OVLO connection makes one supply carry everything",
+  "L3260: This configuration provides the most compact priority power MUXing solution with multiple benefits, including => (Option 1, AUXOFF of the priority part straight to OVLO of the auxiliary part; continues to line 3264: 'fastest switchover time from primary to auxiliary, but at the cost of a slightly increased quiescent current on the auxiliary path while primary path is active. Also, it uses the fewest external components, but at the cost of bypassing overvoltage protection on auxiliary channel.') in the simplest MUX the auxiliary input has NO overvoltage lockout, because its OVLO pin is used as the off switch; keeping it needs an extra N-FET (Option 2, Figure 8-13)",
+  "L423: IOUTLKG(OVLO) OUT Leakage Current (OVLO condition), VOUT > VIN 319 443 µA => an auxiliary part held off through OVLO while the bus is up draws from the bus through its OUT pin: 0.319 mA typ, 0.443 mA max, and 0.190 mA typ, 0.267 mA max from its own input (line 421)",
+  "L290: SRIN(R) Maximum input voltage rising slew rate IN 100 V/μs => the absolute-maximum table limits how fast the input may move: 100 V/us rising and 10 V/us falling (line 291; both rows were added in revision C). ARITHMETIC: 12 V arriving in under 0.12 us, or collapsing in under 1.2 us, is outside the rating. The sheet does not say how to meet it",
+  "L3770: In the case of a short-circuit and overload current limit when the device interrupts current flow, the input => (continues 'inductance generates a positive voltage spike on the input, and the output inductance generates a negative voltage spike on the output') when the part interrupts current the input rings up and the output rings below ground (absolute minimum on OUT -0.3 V, -0.8 V for under 1 us). The sheet's remedies: a Schottky diode from OUT to ground, 1 uF or more at OUT, an input capacitor rated twice the supply, and a TVS, which must be bidirectional (or have a series diode) if the input can be reversed",
+  "L382: (2) Based on simulations conducted with the device mounted on a custom 4-layer PCB (2s2p) with 8 thermal vias under device. => the 41.7 C/W junction-to-ambient figure needs a custom four-layer board with 8 thermal vias under the part; on a JEDEC four-layer board with no vias it is 74.5 C/W (line 383). The package has no thermal pad: the heat leaves through the IN and OUT pins",
+  "L455: Overcurrent Threshold, RILM = 549Ω 5.400 6.068 6.600 A => the smallest RILM is 549 ohm (6.07 A typ) and the largest 6.65 kohm (0.50 A typ); the tolerance widens at low currents: 0.850 A to 1.150 A at a nominal 1.007 A (3.32 kohm), 0.425 A to 0.575 A at 0.5 A. A limit set to a nominal 1.0 A may act anywhere from 0.85 A, and may pass 1.15 A. The features list says '±10% accuracy for ILIM > 1A'; the table's rows are -16 / +14 percent at 1.007 A and -11 / +8 percent at 2.028 A",
+  "L487: Analog Load Current Monitor Gain (IMON : IOUT), IOUT = 0.5A 165 182 200 µA/A to 1A, IOUT < ILIM => the current-monitor gain is 182 uA/A typ with limits 165 to 200 (-9 / +10 percent) in both ranges, although the features list says '±6%' for IOUT >= 1 A (line 28); below 0.5 A no gain is specified",
+  "L2069: 2. Shorting the ITIMER pin to ground results in minimum overcurrent response delay (similar to ITIMER pin open condition), but increases the device current consumption. This is not a => (the same note is printed for the active-current-limit versions at line 2185) ITIMER must not be grounded; open is the way to get the shortest delay. Its capacitor must be rated 4 V (line 353)"
+ ],
+ "figures": {
+  "IN recommended operating range": {
+   "value": [
+    2.7,
+    23
+   ],
+   "unit": "V; min, max",
+   "cond": "recommended operating conditions; footnote (1) on the maximum concerns the TPS259472x only",
+   "cite": [
+    "L344: VIN Input Voltage Range IN 2.7 23 (1) V",
+    "L3761: The TPS25947xx devices are designed for a supply voltage range of 2.7V ≤ VIN ≤ 23V. TI recommends an",
+    "L7: • Wide operating input voltage range: 2.7V to 23V"
+   ]
+  },
+  "IN absolute maximum": {
+   "value": [
+    -15,
+    28
+   ],
+   "unit": "V; min, max",
+   "cond": "the minimum is written max(-15, VOUT - 21) for -40 C <= TJ <= 125 C and max(-15, VOUT - 22) for -10 C <= TJ <= 125 C: -15 V only while the output is at or below 6 V",
+   "cite": [
+    "L284: Maximum Input Voltage Range, –40°C ≤ TJ ≤ 125°C 28 V",
+    "L283: max(–15, VOUT –",
+    "L285: 21)",
+    "L288: Maximum Input Voltage Range, –10°C ≤ TJ ≤ 125°C 28 V",
+    "L287: max(–15, VOUT –",
+    "L289: 22)",
+    "L8: – 28V absolute maximum",
+    "L9: – Withstands negative voltages up to –15V"
+   ]
+  },
+  "IN slew rate, absolute maximum": {
+   "value": [
+    100,
+    10
+   ],
+   "unit": "V/us; rising, falling",
+   "cond": "absolute maximum ratings",
+   "cite": [
+    "L290: SRIN(R) Maximum input voltage rising slew rate IN 100 V/μs",
+    "L291: SRIN(F) Maximum input voltage falling slew rate IN 10 V/μs",
+    "L4038: • Added SRIN(R) and SRIN(F) to absolute maximum ratings...................................................................................7"
+   ]
+  },
+  "OUT recommended maximum": {
+   "value": 23,
+   "unit": "V",
+   "cond": "written min (23, VIN + 20)",
+   "cite": "L345: VOUT Output Voltage Range OUT min (23, VIN + 20) V"
+  },
+  "OUT absolute maximum": {
+   "value": [
+    -0.3,
+    28
+   ],
+   "unit": "V; min, max",
+   "cond": "the maximum is written min (28, VIN + 21) for -40 C <= TJ <= 125 C, min (28, VIN + 22) for -10 C <= TJ; minimum output pulse (< 1 us) -0.8 V",
+   "cite": [
+    "L292: Maximum Output Voltage Range, –40°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 21)",
+    "L294: Maximum Output Voltage Range, –10°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 22)",
+    "L295: VOUT,PLS Minimum Output Voltage Pulse (< 1µs) OUT –0.8",
+    "L293: VOUT OUT"
+   ]
+  },
+  "IN undervoltage protection threshold VUVP (fixed, internal)": {
+   "value": [
+    2.44,
+    2.53,
+    2.64
+   ],
+   "unit": "V rising; min, typ, max",
+   "cond": "falling 2.35 / 2.42 / 2.55 V. electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": [
+    "L395: VUVP(R) IN Supply UVP Rising threshold 2.44 2.53 2.64 V",
+    "L396: VUVP(F) IN Supply UVP Falling threshold 2.35 2.42 2.55 V"
+   ]
+  },
+  "continuous switch current, recommended maximum": {
+   "value": 5.5,
+   "unit": "A",
+   "cond": "TJ <= 125 C",
+   "cite": "L355: IMAX Continuous Switch Current, TJ ≤ 125°C IN to OUT 5.5 A"
+  },
+  "OVLO rising threshold VOV(R)": {
+   "value": [
+    1.183,
+    1.2,
+    1.223
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L434: VOV(R) OVLO Rising threshold 1.183 1.20 1.223 V"
+  },
+  "OVLO falling threshold VOV(F)": {
+   "value": [
+    1.076,
+    1.09,
+    1.116
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L435: VOV(F) OVLO Falling threshold 1.076 1.09 1.116 V"
+  },
+  "OVLO pin leakage current": {
+   "value": [
+    -0.1,
+    0.1
+   ],
+   "unit": "uA; min, max",
+   "cond": "0.5 V < VOVLO < 1.5 V",
+   "cite": "L436: IOVLKG OVLO pin leakage current, 0.5V < VOVLO < 1.5V –0.1 0.1 µA"
+  },
+  "OVLO pin recommended voltage range": {
+   "value": [
+    0.5,
+    1.5
+   ],
+   "unit": "V; min, max",
+   "cond": "recommended operating conditions, TPS259470x/4x",
+   "cite": "L347: VOVLO OVLO Pin Voltage Range (TPS259470x/4x) OVLO 0.5 1.5 V"
+  },
+  "OVLO response time tOVLO": {
+   "value": 1.2,
+   "unit": "us typ",
+   "cond": "VOVLO > VOV(R) to VOUT falling",
+   "cite": [
+    "L554: tOVLO VOVLO > VOV(R) to VOUT↓ 1.2 µs",
+    "L553: Overvoltage lock-out response time",
+    "L555: (TPS259470x/4x)"
+   ]
+  },
+  "OVLO fast recovery time tSWOV (TPS259470x)": {
+   "value": 90,
+   "unit": "us typ",
+   "cond": "VOVLO < VOV(F) to VOUT rising",
+   "cite": [
+    "L567: tSWOV VOVLO < VOV(F) to VOUT↑ 90 µs",
+    "L566: OVLO fast recovery response",
+    "L568: time (TPS259470x)"
+   ]
+  },
+  "OVLO divider equation": {
+   "value": null,
+   "unit": "",
+   "cond": "Equation 2, read from PDF page 27 because the text file garbles it: VIN(OV) = VOV x (R1 + R2) / R2, R1 from the supply to the OVLO pin, R2 from the pin to GND (Figure 7-5). Above VOV(R) the output is turned off; it is turned on again when the pin falls below VOV(F). After the lockout the TPS259470x restarts in current limit, without the dVdt ramp",
+   "cite": [
+    "L1808: V × R1 + R2",
+    "L1809: VIN OV = OV R2 (2)",
+    "L1775: The TPS259470x/4x variants allow the user to implement Overvoltage Lockout to protect the load from input",
+    "L1776: overvoltage conditions. The OVLO comparator on the OVLO pin allows the Overvoltage Protection threshold to",
+    "L1777: be adjusted to a user defined value. After the voltage at the OVLO pin crosses the OVLO rising threshold VOV(R),",
+    "L1778: the device turns off the power to the output. Thereafter, the devices wait for the voltage at the OVLO pin to",
+    "L1779: fall below the OVLO falling threshold VOV(F) before the output power is turned ON again. The rising and falling",
+    "L1780: thresholds are slightly different to provide hystereses. The Figure 7-5 and Equation 2 show how a resistor divider",
+    "L1781: can be used to set the OVLO set point for a given voltage supply.",
+    "L1810: While recovering from a OVLO event, the TPS259470x variants bypass the inrush control (dVdt) and start up in",
+    "L1811: a current limited manner to provide faster turn ON and minimize power supply droop."
+   ]
+  },
+  "OVLO divider for a lockout at about 13.5 V rising (ARITHMETIC, not from the sheet)": {
+   "value": [
+    402,
+    39.2
+   ],
+   "unit": "kohm; R1 (IN to OVLO), R2 (OVLO to GND): example E96 values, ratio R1/R2 = 10.25 needed",
+   "cond": "arithmetic with Equation 2 and the 1.20 V typ rising threshold: (R1 + R2) / R2 = 13.5 / 1.20 = 11.25. With 402 k and 39.2 k: lockout at 13.51 V typ (13.31 to 13.76 V over the threshold's limits, resistor tolerance not included); released at 12.27 V typ falling (12.11 to 12.56 V); 1.07 V on the pin at 12.0 V in, 1.12 V at 12.6 V, 2.49 V at 28 V; 27 uA through the divider at 12 V. R1 is above the 350 kohm the sheet asks of a pull-up to VIN",
+   "cite": [
+    "L1808: V × R1 + R2",
+    "L1809: VIN OV = OV R2 (2)",
+    "L434: VOV(R) OVLO Rising threshold 1.183 1.20 1.223 V",
+    "L435: VOV(F) OVLO Falling threshold 1.076 1.09 1.116 V",
+    "L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ."
+   ]
+  },
+  "UVLO and OVLO from one three-resistor string, 10 V on and 13.5 V off (ARITHMETIC, not from the sheet)": {
+   "value": [
+    470,
+    16.5,
+    47.5
+   ],
+   "unit": "kohm; R1 (IN to EN/UVLO), R2 (EN/UVLO to OVLO), R3 (OVLO to GND): example values",
+   "cond": "arithmetic with the sheet's Equations 10 and 11 (read from PDF page 44): VIN(UV) = VUVLO(R) x (R1 + R2 + R3) / (R2 + R3), VIN(OV) = VOV(R) x (R1 + R2 + R3) / R3. With 470 k, 16.5 k, 47.5 k: turn-on at 10.01 V typ (9.87 to 10.20), turn-off (undervoltage) at 9.09 V typ; lockout at 13.49 V typ (13.30 to 13.75), released at 12.25 V typ (12.10 to 12.55); 22 uA through the string at 12 V. The sheet's own example is 470 k, 11 k, 47 k for 10.8 V and 13.2 V, and asks for a string current 20 times the pins' leakage (0.1 uA max each)",
+   "cite": [
+    "L2908: VUVLO R × R1 + R2 + R3",
+    "L2909: VIN UV = R2 + R3 (10)",
+    "L2911: VOV R × R1 + R2 + R3",
+    "L2912: VIN OV = R3 (11)",
+    "L2914: Where VUVLO(R) is the UVLO rising threshold and VOV(R) is the OVLO rising threshold. Because R1, R2 and R3",
+    "L2918: error to these calculations. So, the resistor string current, IR123 must be chosen to be 20 times greater than the",
+    "L2919: leakage current expected on the EN/UVLO and OVLO pins.",
+    "L2920: From the device electrical specifications, both the EN/UVLO and OVLO leakage currents are 0.1μA (maximum),",
+    "L2921: VOV(R) = 1.2V and VUVLO(R) = 1.2V. From design requirements, VIN(OV) = 13.2V and VIN(UV) = 10.8V. To solve the",
+    "L2922: equation, first choose the value of R1 = 470kΩ and use the above equations to solve for R2 = 10.7kΩ and R3 =",
+    "L2924: Using the closest standard 1% resistor values, we get R1 = 470kΩ, R2 = 11kΩ, and R3 = 47kΩ."
+   ]
+  },
+  "OVLO pin as an active-low enable": {
+   "value": null,
+   "unit": "",
+   "cond": "the pin table and the USB PD section: holding OVLO high keeps the part off and blocks current in both directions; pulling it low turns the part on within tSWOV. A host GPIO may drive EN/UVLO or OVLO",
+   "cite": [
+    "L208: OVLO used to adjust the Overvoltage Lockout threshold. This pin can also be used as an Active",
+    "L210: 2 Low Enable for the device. Do not leave floating. Refer to Section 7.3.3 for details.",
+    "L3542: verifies minimum supply droop during Fast Role Swap (FRS) events. The PD controller can also use the OVLO",
+    "L3543: pin as an active low enable signal to control the power path. Holding the OVLO pin high keeps the device in",
+    "L3544: OFF state in sink mode and blocks current in both directions. After the PD controller determines the need to",
+    "L3545: start sourcing power, it can pull the OVLO pin low to trigger a fast recovery from OFF to ON state within tSWOV,",
+    "L2811: In a Host MCU controlled system, EN/UVLO or OVLO can also be driven from the host GPIO to control the",
+    "L2812: device."
+   ]
+  },
+  "EN/UVLO rising threshold VUVLO(R)": {
+   "value": [
+    1.183,
+    1.2,
+    1.223
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L429: VUVLO(R) UVLO Rising threshold 1.183 1.20 1.223 V"
+  },
+  "EN/UVLO falling threshold VUVLO(F)": {
+   "value": [
+    1.076,
+    1.09,
+    1.116
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L430: VUVLO(F) UVLO Falling threshold 1.076 1.09 1.116 V"
+  },
+  "EN/UVLO falling threshold for lowest shutdown current VSD(F)": {
+   "value": [
+    0.45,
+    0.74
+   ],
+   "unit": "V; min, typ",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L431: VSD(F) EN/UVLO Falling Threshold for lowest shutdown current 0.45 0.74 V"
+  },
+  "EN/UVLO leakage current": {
+   "value": [
+    -0.1,
+    0.1
+   ],
+   "unit": "uA; min, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L432: IENLKG EN/UVLO leakage current –0.1 0.1 µA"
+  },
+  "UVLO divider equation": {
+   "value": null,
+   "unit": "",
+   "cond": "Equation 1, read from PDF page 26 because the text file garbles it: VIN(UV) = VUVLO x (R1 + R2) / R2, R1 from the supply to EN/UVLO, R2 from the pin to GND (Figure 7-4)",
+   "cite": [
+    "L1771: V × R1 + R2",
+    "L1772: VIN UV = UVLO R2 (1)",
+    "L1752: is fixed internally. Also, the UVLO comparator on the EN/UVLO pin allows the Undervoltage Protection threshold",
+    "L1753: to be externally adjusted to a user defined value. The Figure 7-4 and Equation 1 show how a resistor divider can",
+    "L1754: be used to set the UVLO set point for a given voltage supply."
+   ]
+  },
+  "UVLO divider for turn-on at about 10 V (ARITHMETIC, not from the sheet)": {
+   "value": [
+    402,
+    54.9
+   ],
+   "unit": "kohm; R1 (IN to EN/UVLO), R2 (EN/UVLO to GND): example E96 values, ratio R1/R2 = 7.33 needed",
+   "cond": "arithmetic with Equation 1 and the 1.20 V typ rising threshold: (R1 + R2) / R2 = 10 / 1.20 = 8.33. With 402 k and 54.9 k: turn-on at 9.99 V typ rising (9.85 to 10.18 V over the threshold's limits); turn-off at 9.07 V typ falling (8.95 to 9.29 V); 1.51 V on the pin at 12.6 V in, 3.36 V at 28 V (under the 5 V recommended maximum); 26 uA through the divider at 12 V",
+   "cite": [
+    "L1771: V × R1 + R2",
+    "L1772: VIN UV = UVLO R2 (1)",
+    "L429: VUVLO(R) UVLO Rising threshold 1.183 1.20 1.223 V",
+    "L430: VUVLO(F) UVLO Falling threshold 1.076 1.09 1.116 V",
+    "L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ."
+   ]
+  },
+  "EN/UVLO absolute maximum": {
+   "value": [
+    -0.3,
+    6.5
+   ],
+   "unit": "V; min, max",
+   "cond": "footnote (2): pull-up to VIN 350 kohm or more",
+   "cite": [
+    "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V",
+    "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where",
+    "L320: IN can be exposed to reverse polarity."
+   ]
+  },
+  "EN/UVLO recommended maximum": {
+   "value": 5,
+   "unit": "V",
+   "cond": "footnote (2): direct connection to IN only for supplies below 5 V; above 5 V, or where the input can be reversed, a pull-up of at least 350 kohm",
+   "cite": [
+    "L346: VEN/UVLO Enable Pin Voltage Range EN/UVLO 5 (2) V",
+    "L360: (2) For supply voltages below 5V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 5V or systems which can",
+    "L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ."
+   ]
+  },
+  "OVLO absolute maximum": {
+   "value": [
+    -0.3,
+    6.5
+   ],
+   "unit": "V; min, max",
+   "cond": "TPS259470x/4x; footnote (2)",
+   "cite": [
+    "L297: Maximum OVLO Pin Voltage Range (TPS259470x/4x) VOVLO (2) OVLO –0.3 6.5 V",
+    "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where"
+   ]
+  },
+  "AUXOFF absolute maximum": {
+   "value": [
+    -0.3,
+    6.5
+   ],
+   "unit": "V; min, max",
+   "cond": "TPS259470x",
+   "cite": "L306: VAUXOFF Maximum AUXOFF Pin Voltage Range (TPS259470x) AUXOFF –0.3 6.5 V"
+  },
+  "AUXOFF recommended maximum": {
+   "value": 5,
+   "unit": "V",
+   "cond": "footnote (4): a pull-up to the input supply 350 kohm or more where the input can be reversed",
+   "cite": [
+    "L351: VAUXOFF AUXOFF Pin Voltage Range (TPS259470x) AUXOFF 5 (4) V",
+    "L364: (4) For systems which can be exposed to reverse polarity on input supply, if this pin is referred to input supply, it is recommended to use a",
+    "L365: pull-up resistor with a minimum value of 350kΩ to limit the current through the pin."
+   ]
+  },
+  "FLT absolute maximum": {
+   "value": [
+    -0.3,
+    6.5
+   ],
+   "unit": "V; min, max",
+   "cond": "TPS259470x; footnote (2)",
+   "cite": [
+    "L308: VFLTB Maximum FLT Pin Voltage Range (TPS259470x) (2) FLT –0.3 6.5 V",
+    "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where"
+   ]
+  },
+  "FLT recommended maximum": {
+   "value": 5,
+   "unit": "V",
+   "cond": "footnote (4)",
+   "cite": [
+    "L349: VFLTB FLT Pin Voltage Range (TPS259470x) FLT 5 (4) V",
+    "L364: (4) For systems which can be exposed to reverse polarity on input supply, if this pin is referred to input supply, it is recommended to use a",
+    "L365: pull-up resistor with a minimum value of 350kΩ to limit the current through the pin."
+   ]
+  },
+  "may EN/UVLO, OVLO, AUXOFF or FLT be tied directly to a 12 V input": {
+   "value": 6.5,
+   "unit": "V: the absolute maximum of each of the four pins",
+   "cond": "NO, none of them. Each is rated 6.5 V absolute and 5 V recommended (OVLO: 0.5 V to 1.5 V recommended). EN/UVLO and OVLO take a divider from the input; AUXOFF and FLT take a pull-up to a logic supply. Only for supplies below 5 V does the sheet allow EN tied to IN",
+   "cite": [
+    "L296: VEN/UVLO Maximum Enable Pin Voltage Range (2) EN/UVLO –0.3 6.5 V",
+    "L297: Maximum OVLO Pin Voltage Range (TPS259470x/4x) VOVLO (2) OVLO –0.3 6.5 V",
+    "L306: VAUXOFF Maximum AUXOFF Pin Voltage Range (TPS259470x) AUXOFF –0.3 6.5 V",
+    "L308: VFLTB Maximum FLT Pin Voltage Range (TPS259470x) (2) FLT –0.3 6.5 V",
+    "L346: VEN/UVLO Enable Pin Voltage Range EN/UVLO 5 (2) V",
+    "L347: VOVLO OVLO Pin Voltage Range (TPS259470x/4x) OVLO 0.5 1.5 V",
+    "L349: VFLTB FLT Pin Voltage Range (TPS259470x) FLT 5 (4) V",
+    "L351: VAUXOFF AUXOFF Pin Voltage Range (TPS259470x) AUXOFF 5 (4) V",
+    "L360: (2) For supply voltages below 5V, it is okay to pull up the EN pin to IN directly. For supply voltages greater than 5V or systems which can"
+   ]
+  },
+  "pull-up from a signal pin to VIN, minimum": {
+   "value": 350,
+   "unit": "kohm",
+   "cond": "where IN can be reversed, and for EN/UVLO where the supply is above 5 V; section 8.3 states the aim as under 10 uA through the pin during reverse polarity",
+   "cite": [
+    "L319: (2) If this pin has a pull-up up to VIN, it is recommended to use a resistance of 350kΩ or higher to limit the current under conditions where",
+    "L320: IN can be exposed to reverse polarity.",
+    "L361: be exposed to reverse polarity on input supply, it is recommended to use a pull-up resistor with a minimum value of 350kΩ.",
+    "L365: pull-up resistor with a minimum value of 350kΩ to limit the current through the pin.",
+    "L3766: is higher. Any low voltage signals (for example. EN/UVLO, OVLO, PGTH) derived from the input supply must",
+    "L3767: have a sufficiently large pull-up resistor to limit the current through those pins to < 10μA during reverse polarity"
+   ]
+  },
+  "DVDT, ITIMER, ILM absolute maximum": {
+   "value": null,
+   "unit": "V",
+   "cond": "all three are printed 'Internally Limited'",
+   "cite": [
+    "L301: VdVdT Maximum dVdT Pin Voltage Range dVdt Internally Limited V",
+    "L302: VITIMER Maximum ITIMER Pin Voltage Range ITIMER Internally Limited V",
+    "L309: VILM Maximum ILM Pin Voltage Range ILM Internally Limited V"
+   ]
+  },
+  "current limit ILIM at RILM = 6.65 kohm": {
+   "value": [
+    0.425,
+    0.5,
+    0.575
+   ],
+   "unit": "A; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L451: Overcurrent Threshold, RILM = 6.65kΩ 0.425 0.500 0.575 A"
+  },
+  "current limit ILIM at RILM = 3.32 kohm": {
+   "value": [
+    0.85,
+    1.007,
+    1.15
+   ],
+   "unit": "A; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L452: Overcurrent Threshold, RILM = 3.32kΩ 0.850 1.007 1.150 A"
+  },
+  "current limit ILIM at RILM = 1.65 kohm": {
+   "value": [
+    1.8,
+    2.028,
+    2.2
+   ],
+   "unit": "A; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L453: ILIM Overcurrent Threshold, RILM = 1.65kΩ 1.800 2.028 2.200 A"
+  },
+  "current limit ILIM at RILM = 750 ohm": {
+   "value": [
+    3.96,
+    4.452,
+    4.84
+   ],
+   "unit": "A; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L454: Overcurrent Threshold, RILM = 750Ω 3.960 4.452 4.840 A"
+  },
+  "current limit ILIM at RILM = 549 ohm": {
+   "value": [
+    5.4,
+    6.068,
+    6.6
+   ],
+   "unit": "A; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L455: Overcurrent Threshold, RILM = 549Ω 5.400 6.068 6.600 A"
+  },
+  "RILM equation": {
+   "value": 3334,
+   "unit": "ohm x A: RILM (ohm) = 3334 / ILIM (A)",
+   "cond": "Equation 7 (active current limiting; Equation 5 is the same for the circuit-breaker versions), read from PDF page 32; the worked example prints 3334 / 6 A = 555.6 ohm, nearest 1 percent value 549 ohm",
+   "cite": [
+    "L2102: RILM Ω = 3334 (7)",
+    "L2103: IILM A",
+    "L2099: full blanking timer interval is provided for every overcurrent event. Equation 7 can be used to calculate the RILM",
+    "L2100: value for a desired overcurrent threshold.",
+    "L2992: RILM Ω = 3334 = 3334",
+    "L2993: 6A = 555.6Ω (17)",
+    "L2997: Choose nearest 1% standard resistor value as 549Ω."
+   ]
+  },
+  "RILM recommended range": {
+   "value": [
+    549,
+    6650
+   ],
+   "unit": "ohm; min, max",
+   "cond": "recommended operating conditions; the UL recognition is stated for RILM >= 750 ohm; features: threshold adjustable 0.5 A to 6 A",
+   "cite": [
+    "L354: RILM ILM Pin Resistance ILM 549 6650 Ω",
+    "L46: – RILM ≥ 750Ω",
+    "L24: – Adjustable threshold (ILIM) 0.5A to 6A"
+   ]
+  },
+  "RILM for a 1.0 A limit (ARITHMETIC with Equation 7)": {
+   "value": 3334,
+   "unit": "ohm",
+   "cond": "3334 / 1.0 = 3334 ohm; the nearest 1 percent value, 3.32 kohm, is a row of the table: 0.850 / 1.007 / 1.150 A (min / typ / max), that is -15 / +15 percent about 1.0 A",
+   "cite": [
+    "L2102: RILM Ω = 3334 (7)",
+    "L2103: IILM A",
+    "L452: Overcurrent Threshold, RILM = 3.32kΩ 0.850 1.007 1.150 A"
+   ]
+  },
+  "RILM for a 2.5 A limit (ARITHMETIC with Equation 7)": {
+   "value": 1333.6,
+   "unit": "ohm",
+   "cond": "3334 / 2.5 = 1333.6 ohm; the nearest 1 percent value, 1.33 kohm, gives 3334 / 1330 = 2.507 A by the equation. No table row at 2.5 A: the neighbours are 1.65 kohm (1.800 / 2.028 / 2.200 A) and 750 ohm (3.960 / 4.452 / 4.840 A)",
+   "cite": [
+    "L2102: RILM Ω = 3334 (7)",
+    "L2103: IILM A",
+    "L453: ILIM Overcurrent Threshold, RILM = 1.65kΩ 1.800 2.028 2.200 A",
+    "L454: Overcurrent Threshold, RILM = 750Ω 3.960 4.452 4.840 A"
+   ]
+  },
+  "circuit-breaker threshold with ILM open (single point failure)": {
+   "value": 0.1,
+   "unit": "A typ",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": [
+    "L457: 0.1 A",
+    "L456: Circuit Breaker Threshold, ILM Pin Open (Single point",
+    "L458: failure)"
+   ]
+  },
+  "circuit-breaker threshold with ILM shorted to GND (single point failure)": {
+   "value": [
+    1.1,
+    2.1
+   ],
+   "unit": "A; typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": [
+    "L461: 1.1 2.1 A",
+    "L460: Circuit Breaker Threshold, ILM Pin Shorted to GND (Single",
+    "L462: point failure)"
+   ]
+  },
+  "scalable fast-trip threshold, ratio to ILIM": {
+   "value": 201,
+   "unit": "% typ",
+   "cond": "the text says ISC = 2 x ILIM; response 500 ns typ (the row's condition is IOUT > 3 x ILIM)",
+   "cite": [
+    "L478: ISCGain Scalable Fast Trip Threshold (ISC) : ILIM Ratio 201 %",
+    "L563: tSC Scalable fast-trip response time IOUT > 3 × ILIM to IOUT↓ 500 ns",
+    "L2216: The internal fast-trip comparator employs a scalable threshold (ISC) which is equal to 2 × ILIM. This enables the"
+   ]
+  },
+  "fixed fast-trip threshold IFT": {
+   "value": 22.2,
+   "unit": "A typ",
+   "cond": "response 500 ns typ",
+   "cite": [
+    "L479: IFT Fixed Fast-trip current threshold 22.2 A",
+    "L564: tFT Fixed fast-trip response time IOUT > IFT to IOUT↓ 500 ns"
+   ]
+  },
+  "current-limit response time tLIM": {
+   "value": 400,
+   "unit": "us typ",
+   "cond": "IOUT > 1.2 x ILIM and ITIMER expired, to IOUT settling within 5 percent of ILIM",
+   "cite": [
+    "L561: tLIM Current limit response time (TPS259470x/2x) 400 µs",
+    "L560: IOUT > 1.2 × ILIM and ITIMER expired to IOUT",
+    "L562: settling to within 5% of ILIM"
+   ]
+  },
+  "VOUT threshold to leave current-limit foldback VFB": {
+   "value": 1.9,
+   "unit": "V typ",
+   "cond": "below it the limit is lower than ILIM; the folded-back value is not given",
+   "cite": [
+    "L480: VFB VOUT threshold to exit Current Limit Foldback 1.9 V",
+    "L2109: 2. The current limit circuit employs a foldback mechanism. The current limit threshold in the foldback",
+    "L2110: region (0V < VOUT < VFB) is lower than the steady state current limit threshold (ILIM)."
+   ]
+  },
+  "current monitor gain GIMON at ILM (IMON : IOUT)": {
+   "value": [
+    165,
+    182,
+    200
+   ],
+   "unit": "uA/A; min, typ, max",
+   "cond": "the same figures for IOUT = 0.5 A to 1 A and for 1 A to 5.5 A, IOUT < ILIM. The features list says 'accuracy: ±6% (IOUT ≥ 1A)'",
+   "cite": [
+    "L488: 165 182 200 µA/A",
+    "L487: Analog Load Current Monitor Gain (IMON : IOUT), IOUT = 0.5A",
+    "L489: to 1A, IOUT < ILIM",
+    "L492: 165 182 200 µA/A",
+    "L491: Analog Load Current Monitor Gain (IMON : IOUT), IOUT = 1A to",
+    "L493: 5.5A, IOUT < ILIM",
+    "L28: – Output load current monitor accuracy: ±6%",
+    "L29: (IOUT ≥ 1A)"
+   ]
+  },
+  "current monitor equation": {
+   "value": null,
+   "unit": "",
+   "cond": "Equation 9, read from PDF page 34: IOUT (A) = VILM (uV) / (RILM (ohm) x GIMON (uA/A)); that is, VILM = IOUT x GIMON x RILM across the same resistor that sets the limit",
+   "cite": [
+    "L2280: VILM μV",
+    "L2281: IOUT A = μA (9)",
+    "L2282: RILM Ω × GIMON A",
+    "L2276: The device allows the system to accurately monitor the output load current by providing an analog current sense",
+    "L2277: output on the ILM pin which is proportional to the current through the FET. The user can sense the voltage (VILM)",
+    "L2278: across the RILM to get a measure of the output load current."
+   ]
+  },
+  "ILM voltage at 1.0 A with RILM = 3.32 kohm (ARITHMETIC)": {
+   "value": [
+    0.548,
+    0.604,
+    0.664
+   ],
+   "unit": "V; from GIMON min, typ, max",
+   "cond": "1.0 A x 182 uA/A x 3320 ohm; the scale is 0.604 V per amp typ. The pin sits near 0.6 V when the load is at the limit, whatever the resistor (3334 x 182 uA/A = 0.607 V): the sheet does not state this threshold as a voltage",
+   "cite": [
+    "L2280: VILM μV",
+    "L2281: IOUT A = μA (9)",
+    "L2282: RILM Ω × GIMON A",
+    "L492: 165 182 200 µA/A"
+   ]
+  },
+  "ILM voltage at 2.5 A with RILM = 1.33 kohm (ARITHMETIC)": {
+   "value": [
+    0.549,
+    0.605,
+    0.665
+   ],
+   "unit": "V; from GIMON min, typ, max",
+   "cond": "2.5 A x 182 uA/A x 1330 ohm; the scale is 0.242 V per amp typ, so 1.0 A reads 0.242 V on this resistor",
+   "cite": [
+    "L2280: VILM μV",
+    "L2281: IOUT A = μA (9)",
+    "L2282: RILM Ω × GIMON A",
+    "L492: 165 182 200 µA/A"
+   ]
+  },
+  "ILM pin, maximum parasitic capacitance": {
+   "value": 50,
+   "unit": "pF",
+   "cond": "for stable operation; said three times",
+   "cite": [
+    "L2320: The ILM pin is sensitive to capacitive loading. Careful design and layout is needed to establish the",
+    "L2321: parasitic capacitive loading on the ILM pin is < 50pF for stable operation.",
+    "L2826: TI recommends to keep parasitic capacitance on ILM pin below 50pF to ensure stable operation.",
+    "L3907: parasitic effects on the current limit, overcurrent blanking interval and soft-start timing. TI recommends to",
+    "L3908: keep parasitic capacitance on ILM pin below 50pF to establish stable operation. These traces must not have"
+   ]
+  },
+  "on-resistance RON, typical": {
+   "value": 28.2,
+   "unit": "mohm typ",
+   "cond": "VIN = 12 V, IOUT = 3 A, TJ = 25 C (features: 28.3 mohm)",
+   "cite": [
+    "L425: VIN = 12V, IOUT = 3A, TJ = 25°C 28.2 mΩ",
+    "L426: RON",
+    "L11: resistance: RON = 28.3mΩ (typical)"
+   ]
+  },
+  "on-resistance RON, maximum": {
+   "value": 45,
+   "unit": "mohm max",
+   "cond": "2.7 V <= VIN <= 23 V, IOUT = 3 A, -40 C <= TJ <= 125 C",
+   "cite": [
+    "L427: 2.7 ≤ VIN ≤ 23V, IOUT = 3A, –40°C ≤ TJ ≤ 125°C 45 mΩ",
+    "L426: RON"
+   ]
+  },
+  "forward regulation voltage VFWD (VIN - VOUT)": {
+   "value": [
+    4.7,
+    16.9
+   ],
+   "unit": "mV; min, typ",
+   "cond": "IOUT = 10 mA: at light load the blocking FET is regulated to hold this drop, so the output sits about 17 mV below the input",
+   "cite": [
+    "L495: VFWD VIN – VOUT Forward regulation voltage, IOUT = 10mA 4.7 16.9 mV",
+    "L1438: The device has integrated reverse current blocking FET (BFET) which operates like an ideal diode. The BFET",
+    "L1439: is linearly regulated to maintain a small constant forward drop (VFWD) in forward conduction mode and turned off",
+    "L1440: completely to block reverse current if output voltage exceeds the input voltage."
+   ]
+  },
+  "fast turn-off threshold VREVTH (VIN - VOUT), entering reverse current blocking": {
+   "value": [
+    -36.45,
+    -29.3,
+    -22.3
+   ],
+   "unit": "mV; min, typ, max",
+   "cond": "comparator response tRCB 1 us typ at (VOUT - VIN) > 1.3 x VREVTH",
+   "cite": [
+    "L497: VREVTH –36.45 –29.3 –22.3 mV",
+    "L496: VIN – VOUT threshold for fast BFET turn off (enter reverse",
+    "L498: current blocking)",
+    "L571: tRCB (VOUT – VIN) > 1.3 × VREVTH to BFET OFF 1 µs",
+    "L570: Reverse Current Blocking comparator",
+    "L572: response time"
+   ]
+  },
+  "fast turn-on threshold VFWDTH (VIN - VOUT), leaving reverse current blocking": {
+   "value": [
+    83,
+    104.1,
+    125
+   ],
+   "unit": "mV; min, typ, max",
+   "cond": "recovery time tSWRCB 50 us typ",
+   "cite": [
+    "L500: VFWDTH 83 104.1 125 mV",
+    "L499: VIN – VOUT threshold for fast BFET turn on (exit reverse",
+    "L501: current blocking)",
+    "L569: tSWRCB Reverse Current Blocking recovery time (VIN – VOUT) > VFWDTH to VOUT ↑ 50 µs"
+   ]
+  },
+  "OUT leakage, part unpowered (VOUT = 12 V, VIN = 0 V) IREVLKG(OFF)": {
+   "value": 4.86,
+   "unit": "uA typ",
+   "cond": "no maximum given",
+   "cite": [
+    "L503: IREVLKG(OFF) 4.86 µA",
+    "L502: OUT Leakage Current during unpowered condition (VOUT =",
+    "L504: 12V, VIN = 0V)"
+   ]
+  },
+  "reverse leakage current IREVLKG, (VOUT - VIN) = 21.5 V": {
+   "value": 10.1,
+   "unit": "uA typ",
+   "cond": "no maximum given",
+   "cite": "L505: IREVLKG Reverse leakage current, (VOUT – VIN) = 21.5V 10.1 µA"
+  },
+  "OUT leakage in the ON state with reverse current blocking IOUTLKG(RCB)": {
+   "value": 234,
+   "unit": "uA typ",
+   "cond": "VOUT = VIN + 1 V",
+   "cite": [
+    "L507: IOUTLKG(RCB) 234 µA",
+    "L506: OUT Leakage Current during ON state with RCB, VOUT =",
+    "L508: VIN + 1V"
+   ]
+  },
+  "OUT leakage in the OVLO condition IOUTLKG(OVLO)": {
+   "value": [
+    319,
+    443
+   ],
+   "unit": "uA; typ, max",
+   "cond": "VOUT > VIN",
+   "cite": "L423: IOUTLKG(OVLO) OUT Leakage Current (OVLO condition), VOUT > VIN 319 443 µA"
+  },
+  "reverse current blocking: how it works": {
+   "value": null,
+   "unit": "",
+   "cond": "two mechanisms: a linear loop that regulates the forward drop at VFWD and turns the blocking FET off gracefully, so that no DC reverse current flows; and a comparator (VREVTH) for fast reverse transients, after which the part waits for VIN - VOUT to exceed VFWDTH before a fast recovery",
+   "cite": [
+    "L2324: The device functions like an ideal diode and blocks reverse current flow from OUT to IN under all conditions.",
+    "L2325: The device has integrated back-to-back MOSFETs connected in a common drain configuration. The voltage",
+    "L2326: drop between the IN and OUT pins is constantly monitored and the gate drive of the blocking FET (BFET) is",
+    "L2327: adjusted as needed to regulate the forward voltage drop at VFWD. This closed loop regulation scheme (linear",
+    "L2328: ORing control) enables graceful turn-off of the MOSFET during a reverse-current event and ensures there is no",
+    "L2329: DC reverse current flow.",
+    "L2330: The device also uses a conventional comparator (VREVTH) based reverse blocking mechanism to provide fast",
+    "L2331: response (tRCB) to transient reverse currents. After the device enters reverse current blocking condition, it",
+    "L2332: waits for the (VIN – VOUT) forward drop to exceed the VFWDTH before it performs a fast recovery to reach full",
+    "L2333: forward conduction state. This provides sufficient hystereses to prevent supply noise or ripple from affecting",
+    "L2334: the reverse-current blocking response. The recovery from reverse-current blocking is very fast (tSWRCB). This",
+    "L2394: During slow voltage ramp at output, the linear ORing based reverse blocking mechanism ensures there is no DC",
+    "L2395: current flow from OUT to IN, thereby avoiding input rail from getting slowly charged up to output voltage."
+   ]
+  },
+  "joining two supplies: active ORing (section 8.2.4), quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "the whole section is quoted in the citations. Two parts, IN to each supply, OUT joined (Figure 8-7 draws two TPS259474x, each with its own UVLO/OVLO divider). No reverse current from one source to the other; with matched bus voltages BOTH parts conduct and share the load in the ratio of their voltage drops: no priority",
+   "cite": [
+    "L3029: A typical redundant power supply configuration is shown in Figure 8-7 below. Schottky ORing diodes have been",
+    "L3030: popular for connecting parallel power supplies, such as parallel operation of wall adapter with a battery or a",
+    "L3031: hold-up storage capacitor. The disadvantage of using ORing diodes is high voltage drop and associated power",
+    "L3032: loss. The TPS259470x/4x with integrated, low-ohmic, back-to-back FETs provide a simple and efficient method.",
+    "L3033: Figure 8-7 below shows the Active ORing implementation using TPS249474x devices.",
+    "L3085: Figure 8-7. Two Devices, Active ORing Configuration",
+    "L3087: The linear ORing mechanism in TPS25947xx ensures that there is no reverse current flowing from one power",
+    "L3088: source to the other during fast or slow ramp of either supply.",
+    "L3089: The following waveform shows the active ORing behavior when the supply rails are being ramped up",
+    "L3090: sequentially.",
+    "L3143: When the bus voltages (IN1 and IN2) are matched, device in each path sees a forward voltage drop and is",
+    "L3144: ON delivering the load current. During this period, current is shared between the rails in the ratio of differential",
+    "L3145: voltage drop across each device.",
+    "L3146: In addition to supply ORing, the devices protect the system from overvoltage, excessive inrush current, overload",
+    "L3147: and short-circuit faults at all times."
+   ]
+  },
+  "joining two supplies: notes to the ORing section, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "clamping versions not to be used; with unequal rails the pins of the lower-voltage channel and the dVdt capacitor rating must suit the higher rail",
+   "cite": [
+    "L3150: 1. The TPS259472x (OVC variants) are not recommended for use in ORing applications. While the",
+    "L3151: device is in clamping state, if the output is forced to a higher voltage by the other channel, the",
+    "L3152: device can get damaged.",
+    "L3153: 2. ORing can be done either between two similar rails or between dissimilar rails. For ORing cases",
+    "L3154: with skewed voltage combinations, take care to design circuit components on PGTH/EN/OVLO",
+    "L3155: pins for the lower voltage channel devices such that the Absolute maximum ratings on those",
+    "L3156: pins are not exceeded when higher voltage is present on the other channel. Also, the dVdt pin",
+    "L3157: capacitor rating must be selected based on the highest of the 2 supplies. See also Recommended",
+    "L3158: Operating Conditions table for more details.",
+    "L362: (3) In a PowerMUX/ORing scenario with unequal supplies, the dVdt capacitor rating for each device must be selected based on the",
+    "L363: highest of the 2 rails."
+   ]
+  },
+  "joining two supplies: priority power MUX with AUXOFF (section 8.2.5), quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "the principle is quoted in the citations. Figure 8-10 (Option 1), read from PDF page 50: each part has IN to its supply and OUT to the common bus; the primary part has a three-resistor string VIN1 - EN/UVLO - OVLO - GND; its AUXOFF has a pull-up to VLOGIC and is wired directly to the OVLO pin of the auxiliary part (and brought out as 'IN1 supply active'); the auxiliary part has a two-resistor divider VIN2 - EN/UVLO - GND and no overvoltage divider; each part has its own FLT pull-up to VLOGIC, its own RILM, ITIMER and dVdt capacitors; the auxiliary part's AUXOFF is pulled up and brought out as 'IN2 supply active'",
+   "cite": [
+    "L3162: Applications having two energy sources such as PCIe cards, Tablets and Portable battery powered equipment",
+    "L3163: require preference of one source to another. For example, mains power (wall-adapter) has the priority over the",
+    "L3164: internal battery back-up power. These applications demand for switchover from mains power to backup power",
+    "L3165: only when main input voltage falls below a user defined threshold. The TPS25947xx devices provide a simple",
+    "L3166: option for priority power multiplexing needs.",
+    "L3167: Figure 8-10 below shows a typical priority power multiplexing implementation using TPS259470x devices. When",
+    "L3168: primary (priority) power source (IN1) is present and within the valid range (not in UV/OV condition), the primary",
+    "L3169: path device path powers the OUT bus irrespective of whether auxiliary supply voltage (VIN2) is greater than,",
+    "L3170: equal to or less than primary supply voltage (VIN1). The device in auxiliary path is held in off condition by forcing",
+    "L3171: its OVLO pin to high using the AUXOFF signal from the primary path device.",
+    "L3172: After the primary supply voltage falls outside the user-defined valid operating range (UV/OV condition), the",
+    "L3173: primary path device de-asserts the AUXOFF which signals the auxiliary path device to turn on and the system",
+    "L3174: starts operating from the auxiliary supply. During this transition, the auxiliary path device bypasses its dVdt",
+    "L3175: limited startup and performs a fast recovery to start delivering power within tSWOV.",
+    "L3187: When the primary supply is restored, the primary path device turns on fully at a defined slew rate and then",
+    "L3188: asserts its AUXOFF pin high to turn the auxiliary path device off, allowing a seamless transition from auxiliary to",
+    "L3189: the primary supply with minimal output voltage droop and with no shoot-through current.",
+    "L3211: The AUXOFF pins of the devices can be used as a digital indication to identify which of the 2 supplies is active",
+    "L3212: and delivering power to the load.",
+    "L3258: Figure 8-10. Priority Power MUXing with 2 × TPS259470x - Option 1"
+   ]
+  },
+  "priority power MUX: what Option 1 costs, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "active current limit on both channels, overvoltage protection on the primary channel only, fastest switchover; the auxiliary channel loses its overvoltage protection and draws slightly more quiescent current while held off",
+   "cite": [
+    "L3260: This configuration provides the most compact priority power MUXing solution with multiple benefits, including",
+    "L3261: active current limit protection on both channels as well as overvoltage protection on primary channel. It also",
+    "L3262: provides the fastest switchover time from primary to auxiliary, but at the cost of a slightly increased quiescent",
+    "L3263: current on the auxiliary path while primary path is active. Also, it uses the fewest external components, but at the",
+    "L3264: cost of bypassing overvoltage protection on auxiliary channel."
+   ]
+  },
+  "priority power MUX: Options 2 and 3, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "Option 2 (Figure 8-13, read from PDF page 52), for overvoltage protection on both channels: the auxiliary part keeps its own three-resistor string, and a signal N-FET is drawn with its gate on the primary part's AUXOFF, its drain on VIN2 and its source on the OVLO tap of that string, so that AUXOFF high lifts the auxiliary OVLO pin; switchover times as in Option 1. Option 3 (Figure 8-14, PDF page 53), for the lowest quiescent current on the idle auxiliary channel: the N-FET, gate on the primary AUXOFF, is drawn from the auxiliary part's EN/UVLO tap to ground, so that AUXOFF high pulls EN/UVLO low; the switchover from primary to auxiliary is slower. The sheet then gives the droop when switching from a higher rail to a lower one (Equation 21, as Equation 20, time tSWRCB) and from a lower rail to a higher one (Equation 22, as Equation 19, with tSW = the turn-on time tON, set by the dVdt capacitor)",
+   "cite": [
+    "L3317: There's a possible variation to the above configuration in case overvoltage protection is needed on both",
+    "L3318: channels. This needs an additional signal N-FET to drive the OVLO pin of the auxiliary path device as shown in",
+    "L3319: Figure 8-13 below. The switchover times are similar to the previous configuration.",
+    "L3365: Figure 8-13. Priority Power MUXing with 2 × TPS259470x - Option 2",
+    "L3367: Another variation of the previous configuration establishes minimum quiescent current on the auxiliary chanel",
+    "L3368: while primary channel is active, but at the cost of additional N-FET to drive the EN/UVLO pin of auxiliary path",
+    "L3369: device as shown in Figure 8-14 below. At the same time, it has a higher switchover delay from primary to",
+    "L3370: auxiliary supply as compared to the previous configuration.",
+    "L3418: Figure 8-14. Priority Power MUXing with 2 × TPS259470x - Option 3",
+    "L3420: While switching from a higher supply rail to lower supply rail, the minimum bus voltage can be calculated using",
+    "L3421: Equation 21. Here, the switchover time is equal to the time taken by the device to come out of reverse-current",
+    "L3422: blocking state (tSWRCB).",
+    "L3429: While switching from a lower supply rail to higher supply rail, the minimum bus voltage can be calculated using",
+    "L3430: Equation 22. Here, the switchover time (tSW) is the time taken by the device to turn on fully and start delivering",
+    "L3439: current to the load, which is equal to the device turn-on time (tON), which in turn includes the turn-on delay (tD,ON)",
+    "L3440: and rise time (tR) determined by the dVdt capacitor (CdVdt) and bus voltage."
+   ]
+  },
+  "priority power MUX: output droop at switchover, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "Equations 19 and 20, read from PDF page 49. Primary to auxiliary: VOUT(min) = min(VIN1, VIN2) - tSW (us) x ILOAD (A) / COUT (uF), with tSW = tSWOV (90 us typ). Auxiliary to primary: VOUT(min) = min(VIN1, VIN2) - VFWDTH - tSWRCB (us) x ILOAD (A) / COUT (uF), with tSWRCB 50 us typ and VFWDTH 104 mV typ. ARITHMETIC for 1 A and 100 uF: 0.9 V of droop primary to auxiliary; 0.1 V + 0.5 V auxiliary to primary. The auxiliary part 'bypasses its dVdt limited startup' at takeover",
+   "cite": [
+    "L3190: A key consideration in power MUXing applications is the minimum voltage the output bus droops to during the",
+    "L3191: switchover from one supply to another. This in turn depends on multiple factors including the output load current",
+    "L3192: (ILOAD), output bus hold-up capacitance (COUT) and switchover time (tSW).",
+    "L3193: While switching from primary supply (VIN1) to auxiliary supply (VIN2), the minimum bus voltage can be calculated",
+    "L3194: using Equation 19. Here, the switchover time (tSW) is equal to the fast OVLO recovery time (tSWOV) taken by the",
+    "L3195: TPS259470x variants to turn on fully and start delivering current to the load.",
+    "L3197: t μs × ILOAD A",
+    "L3198: VOUT min V = min VIN1, VIN2 − SW (19)",
+    "L3199: COUT μF",
+    "L3202: While switching from auxiliary supply (VIN2) to primary supply (VIN1), the minimum bus voltage can be calculated",
+    "L3203: using Equation 20. Here the maximum switchover time is equal to the RCB recovery time (tSWRCB), depending",
+    "L3204: on whether VIN1 is equal to or lower than VIN2 to start with.",
+    "L3206: t μs × ILOAD A",
+    "L3207: VOUT min V = min VIN1, VIN2 − VFWDTH V − SWRCB (20)",
+    "L3208: COUT μF",
+    "L567: tSWOV VOVLO < VOV(F) to VOUT↑ 90 µs",
+    "L569: tSWRCB Reverse Current Blocking recovery time (VIN – VOUT) > VFWDTH to VOUT ↑ 50 µs",
+    "L500: VFWDTH 83 104.1 125 mV"
+   ]
+  },
+  "priority power MUX: notes to the section, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "similar rails (12 V primary and 12 V auxiliary is the sheet's own example) or dissimilar rails; pin ratings and the dVdt capacitor rating with unequal supplies",
+   "cite": [
+    "L3522: 1. The TPS259472x (OVC variants) are not recommended for use in power MUXing or ORing",
+    "L3523: applications. While the device is in clamping state, if the output is forced to a higher voltage by the",
+    "L3524: other channel, the device can get damaged.",
+    "L3525: 2. Power MUXing can be done either between two similar rails (such as 12V Primary and 12V Aux,",
+    "L3526: 3.3V Primary and 3.3V Aux) or between dissimilar rails (such as 12V Primary and 5V Aux or vice",
+    "L3527: versa).",
+    "L3528: 3. For power MUXing cases with skewed voltage combinations, take care to design circuit",
+    "L3529: components on PGTH/EN/OVLO pins for the lower voltage channel devices such that the",
+    "L3530: Absolute maximum ratings on those pins are not exceeded when higher voltage is present on",
+    "L3531: the other channel. Also, the dVdt pin capacitor rating must be selected based on the highest of the",
+    "L3532: 2 supplies. See also Recommended Operating Conditions table for more details."
+   ]
+  },
+  "AUXOFF: function and polarity, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "open-drain output, ACTIVE HIGH: asserted (released; high through the external pull-up) when the input supply is valid (above UVP/UVLO and below OVLO) AND the inrush sequence is complete; low at power-up, during inrush, and whenever the input is invalid. Only the input controls its de-assertion: no load-side event or fault does. Table 7-4: undervoltage L, input reverse polarity L, overvoltage L, inrush L; steady state H, overcurrent H, short-circuit H, ILM open H, ILM shorted H, reverse current H, overtemperature H",
+   "cite": [
+    "L2533: The TPS259470x variants provide an active high digital output (AUXOFF) which is asserted to indicate when",
+    "L2534: the priority input supply is in a valid range (above UVP/UVLO and below OVLO thresholds) and the device has",
+    "L2535: successfully completed its inrush sequence. The AUXOFF pin is an open-drain signal which must be pulled up to",
+    "L2536: an external supply.",
+    "L2546: After power up, AUXOFF pin is pulled low initially. The device initiates a inrush sequence in which the HFET is",
+    "L2547: turned on in a controlled manner. When the FET gate voltage has reached the full overdrive indicating that the",
+    "L2548: inrush sequence is complete and device is capable of delivering full power, the AUXOFF pin is asserted high.",
+    "L2549: Thereafter, the AUXOFF pin is de-asserted only if the input supply becomes invalid (below UVP/UVLO or above",
+    "L2550: OVLO thresholds). No load side events/faults have any control over the AUXOFF de-assertion.",
+    "L2551: This pin is used to control the auxiliary channel when 2 TPS259470x devices are connected in a priority power",
+    "L2552: MUX configuration. It can also be used as a supply valid status indication to the downstream load or system",
+    "L2553: supervisor.",
+    "L2557: Undervoltage (UVP or UVLO) L",
+    "L2559: Input Reverse Polarity L",
+    "L2561: Overvoltage (OVLO) L",
+    "L2563: Inrush L",
+    "L2565: Steady State H",
+    "L2567: Overcurrent H",
+    "L2569: Short-Circuit H",
+    "L2571: ILM Pin Open H",
+    "L2573: ILM Pin Shorted to GND H",
+    "L2575: Reverse current ((VOUT – VIN) > VREVTH) H",
+    "L2577: Overtemperature H"
+   ]
+  },
+  "AUXOFF low level with the part unpowered VPGD": {
+   "value": [
+    0.67,
+    1
+   ],
+   "unit": "V; typ, max",
+   "cond": "VIN < VUVP(F), VEN < VSD(F), weak pull-up (IPG = 26 uA); 0.79 V typ, 1 V max with a strong pull-up (242 uA); 0 V typ with VIN > VUVP(R). The sheet: no active pull-down without supply, keep the sink current small so that the auxiliary channel is not turned off inadvertently",
+   "cite": [
+    "L511: 0.67 1 V",
+    "L510: PG/AUXOFF pin voltage while de-asserted. VIN < VUVP(F),",
+    "L512: VEN < VSD(F), Weak pull-up (IPG = 26μA)",
+    "L514: 0.79 1 V",
+    "L513: VPGD PG/AUXOFF pin voltage while de-asserted, VIN < VUVP(F),",
+    "L515: VEN < VSD(F), Strong pull-up (IPG = 242μA)",
+    "L516: PG/AUXOFF pin voltage while de-asserted, VIN > VUVP(R) 0 V",
+    "L2580: When there is no supply to the device, the AUXOFF pin is expected to stay low. However, there is no active",
+    "L2581: pull-down in this condition to drive this pin all the way down to 0V. If the AUXOFF pin is pulled up to an",
+    "L2582: independent supply which is present even if the device is unpowered, there can be a small voltage seen on this",
+    "L2583: pin depending on the pin sink current, which is a function of the pull-up supply voltage and resistor. Minimize",
+    "L2584: the sink current to keep this pin voltage low enough not to be detected as a logic HIGH by associated external",
+    "L2585: circuits in this condition. This also ensures that the auxiliary channel is not turned off inadvertently in a priority",
+    "L2586: power MUX configuration."
+   ]
+  },
+  "AUXOFF leakage when asserted (released)": {
+   "value": [
+    0.9,
+    3
+   ],
+   "unit": "uA; typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L517: IPGLKG PG/AUXOFF Pin leakage current, PG/AUXOFF asserted 0.9 3 µA"
+  },
+  "dVdt capacitor equation": {
+   "value": 2000,
+   "unit": "pF x V/ms: CdVdt (pF) = 2000 / SR (V/ms)",
+   "cond": "Equation 4, read from PDF page 30; and Equation 3, SR (V/ms) = IINRUSH (mA) / COUT (the PDF prints '(F)'; the worked Equation 14 uses uF: 0.6 V/ms x 470 uF = 282 mA). Pin open: fastest slew",
+   "cite": [
+    "L1973: CdVdt pF = 2000",
+    "L1974: V (4)",
+    "L1975: SR ms",
+    "L1956: V I mA",
+    "L1957: SR ms = INRUSH (3)",
+    "L1958: COUT F",
+    "L2939: CdVdt pF = 2000 2000",
+    "L2940: V = 0.6 = 3333pF (13)",
+    "L2947: V",
+    "L2948: IINRUSH mA = SR ms × COUT μF = 0.6 × 470 = 282mA (14)",
+    "L1978: The fastest output slew rate is achieved by leaving the dVdt pin open."
+   ]
+  },
+  "inrush for 100 uF at 12 V with CdVdt = 10 nF (ARITHMETIC with Equations 3 and 4)": {
+   "value": 20,
+   "unit": "mA",
+   "cond": "SR = 2000 / 10000 pF = 0.2 V/ms; IINRUSH = 0.2 V/ms x 100 uF = 20 mA; ramp 12 V / 0.2 V/ms = 60 ms; average dissipation during the ramp 0.02 A x 12 V / 2 = 0.12 W (Equation 15's form). The 2000 is a typical figure: the dVdt pin's charging current is 0.81 / 2.21 / 3.82 uA (min / typ / max), so the slew rate and the inrush can be expected to spread in about that proportion (an inference, not a statement of the sheet). This inrush does not apply after an OVLO event or at MUX takeover, when the part starts in current limit",
+   "cite": [
+    "L1973: CdVdt pF = 2000",
+    "L1974: V (4)",
+    "L1975: SR ms",
+    "L1956: V I mA",
+    "L1957: SR ms = INRUSH (3)",
+    "L1958: COUT F",
+    "L547: IdVdt dVdt Pin Charging Current 0.81 2.21 3.82 µA",
+    "L2960: I A × VIN V",
+    "L2961: PDINRUSH W = INRUSH 2 = 0.2822× 12 = 1.69W (15)",
+    "L1810: While recovering from a OVLO event, the TPS259470x variants bypass the inrush control (dVdt) and start up in"
+   ]
+  },
+  "dVdt pin charging current IdVdt": {
+   "value": [
+    0.81,
+    2.21,
+    3.82
+   ],
+   "unit": "uA; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L547: IdVdt dVdt Pin Charging Current 0.81 2.21 3.82 µA"
+  },
+  "output rising slew rate at 12 V, CdVdt open / 1800 pF / 3300 pF": {
+   "value": [
+    28.1,
+    1.09,
+    0.61
+   ],
+   "unit": "V/ms typ",
+   "cond": "TJ = 25 C, RL = 100 ohm, COUT = 1 uF; rise time 0.35 / 8.1 / 15.37 ms; turn-on delay 0.1 / 1.32 / 2.35 ms; turn-off delay 25.32 us",
+   "cite": [
+    "L589: SRON Output Rising slew rate 12V 28.1 1.09 0.61 V/ms",
+    "L595: tR Rise time 12V 0.35 8.1 15.37 ms",
+    "L592: tD,ON Turn on delay 12V 0.1 1.32 2.35 ms",
+    "L620: tD,OFF Turn off delay 12V 25.32 25.32 25.32 µs",
+    "L584: Values are taken at TJ = 25°C unless specifically noted otherwise. RL = 100Ω, COUT = 1µF"
+   ]
+  },
+  "dVdt capacitor: series resistor and voltage rating": {
+   "value": 100,
+   "unit": "ohm, for CdVdt > 10 nF",
+   "cond": "capacitor voltage rating at least VIN + 5 V; in a MUX or ORing of unequal supplies, by the higher rail",
+   "cite": [
+    "L1981: For CdVdt > 10nF, TI recommends to add a 100Ω resistor in series with the capacitor on the dVdt pin.",
+    "L348: VdVdT dVdt Capacitor Voltage Rating dVdt VIN + 5V (3) V",
+    "L362: (3) In a PowerMUX/ORing scenario with unequal supplies, the dVdt capacitor rating for each device must be selected based on the",
+    "L363: highest of the 2 rails."
+   ]
+  },
+  "ITIMER equation": {
+   "value": null,
+   "unit": "",
+   "cond": "Equation 8, read from PDF page 32: tITIMER (ms) = dVITIMER (V) x CITIMER (nF) / IITIMER (uA). While ILIM < IOUT < 2 x ILIM the pin's capacitor is discharged at 1.8 uA from VINT; if the overload ends before it has fallen by dVITIMER nothing happens; otherwise the part starts limiting the current at ILIM. ARITHMETIC: 1.51 V / 1.8 uA = 0.84 ms per nF typ; the sheet's example reaches 2 ms with 2.38 nF and fits 2.2 nF. Open pin: the shortest delay. Not applied during start-up",
+   "cite": [
+    "L2120: ΔVITIMER V × ΔCITIMER nF",
+    "L2121: tITIMER ms = (8)",
+    "L2122: IITIMER μA",
+    "L2082: the current after a user adjustable transient fault blanking interval. When the load current exceeds the set",
+    "L2083: overcurrent threshold (ILIM) set by the ILM pin resistor (RILM), but stays lower than the short-circuit threshold (2 ×",
+    "L2084: ILIM), the device starts discharging the ITIMER pin capacitor using an internal 1.8μA pulldown current. If the load",
+    "L2085: current drops below the overcurrent threshold before the ITIMER capacitor (CITIMER) discharges by ΔVITIMER,",
+    "L2094: the ITIMER is reset by pulling it up to VINT internally and the current limit action is not engaged. This allows",
+    "L2095: short load transient pulses to pass through the device without getting current limited. If the overcurrent condition",
+    "L2096: persists, the C ITIMER continues to discharge and after it discharges by ΔVITIMER, the current limit starts regulating",
+    "L2097: the HFET to actively limit the current to the set overcurrent threshold (ILIM). At the same time, the CITIMER is",
+    "L2184: 1. Leave the ITIMER pin open to allow the part to limit the current with the minimum possible delay.",
+    "L3002: CITIMER nF = ITIMER = 21.51",
+    "L3003: × 1.8",
+    "L3004: = 2.38nF (18)",
+    "L3014: Choose nearest standard capacitor value as 2.2nF."
+   ]
+  },
+  "ITIMER discharge differential voltage threshold": {
+   "value": [
+    1.286,
+    1.51,
+    1.741
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L485: ΔVITIMER ITIMER discharge differential voltage threshold 1.286 1.51 1.741 V"
+  },
+  "ITIMER internal discharge current": {
+   "value": [
+    1.2,
+    1.8,
+    2.5
+   ],
+   "unit": "uA; min, typ, max",
+   "cond": "IOUT > ILIM",
+   "cite": "L484: IITIMER ITIMER pin internal discharge current, IOUT > ILIM 1.2 1.8 2.5 µA"
+  },
+  "ITIMER internal pull-up voltage VINT": {
+   "value": [
+    2.3,
+    2.57,
+    2.72
+   ],
+   "unit": "V; min, typ, max",
+   "cond": "pull-up resistance 15 kohm typ; capacitor voltage rating 4 V minimum",
+   "cite": [
+    "L482: VINT ITIMER pin internal pull-up voltage 2.3 2.57 2.72 V",
+    "L483: RITIMER ITIMER pin internal pull-up resistance 15 kΩ",
+    "L353: VITIMER ITIMER Pin Capacitor Voltage Rating ITIMER 4 V"
+   ]
+  },
+  "ITIMER: notes": {
+   "value": null,
+   "unit": "",
+   "cond": "grounding the pin is not a recommended mode; a large capacitor also lengthens the recharge, so a second overload soon after the first gets a shorter blanking interval",
+   "cite": [
+    "L2185: 2. Shorting the ITIMER pin to ground results in minimum overcurrent response delay (similar",
+    "L2186: to ITIMER pin open condition), but increases the device current consumption. This is not a",
+    "L2187: recommended mode of operation.",
+    "L2194: 5. Increasing the CITIMER value extends the overcurrent blanking interval, but it also extends the time",
+    "L2195: needed for the CITIMER to recharge up to VINT. If the next overcurrent event occurs before the",
+    "L2196: CITIMER is recharged fully, it takes less time to discharge to the ITIMER expiry threshold, thereby",
+    "L2197: providing a shorter blanking interval than intended."
+   ]
+  },
+  "FLT: behaviour, quoted": {
+   "value": null,
+   "unit": "",
+   "cond": "open drain, active low, TPS259470x only. Table 7-3 (event: response, latched, FLT status, delay), checked against PDF page 38: overtemperature: shutdown, latched Y, FLT L. Undervoltage: shutdown, N, H. Input reverse polarity: shutdown, N, H. Input overvoltage: shutdown, N, H. Transient overcurrent (ILIM < IOUT < 2 x ILIM): none, N, printed 'N'. Persistent overcurrent: current limit, N, L after tITIMER. Output short-circuit to GND: circuit breaker followed by current limit, N, H. ILM open in steady state: shutdown, N, L after tITIMER. ILM shorted to GND: shutdown, latched Y, L after tITIMER. Reverse current ((VOUT - VIN) > VREVTH): reverse current blocking, N, L. Latched faults are cleared by taking VIN to 0 V or EN/UVLO below VSD; on the auto-retry part FLT is released when the tRST timer expires and the part restarts",
+   "cite": [
+    "L2482: The following table summarizes the device response to various fault conditions. Additionally, an active low",
+    "L2483: external fault indication (FLT) pin is available on the TPS259470x variants.",
+    "L2485: Event Protection Response Fault Latched Internally FLT Pin Status (1) FLT Assertion Delay(1)",
+    "L2487: Overtemperature Shutdown Y L",
+    "L2489: Undervoltage (UVP or",
+    "L2490: Shutdown N H",
+    "L2491: UVLO)",
+    "L2493: Input Reverse Polarity Shutdown N H",
+    "L2495: Shutdown(1) (2) N H",
+    "L2496: Input Overvoltage",
+    "L2499: Transient Overcurrent (ILIM",
+    "L2500: None N N",
+    "L2501: < IOUT < 2 × ILIM)",
+    "L2505: Persistent Overcurrent Current Limit(4) N L tITIMER",
+    "L2507: Output Short-Circuit to Circuit Breaker followed by",
+    "L2508: N H",
+    "L2509: GND Current Limit",
+    "L2511: ILM Pin Open",
+    "L2512: Shutdown N L tITIMER",
+    "L2513: (During Steady State)",
+    "L2514: ILM Pin Shorted to GND Shutdown Y L tITIMER",
+    "L2516: Reverse Current ((VOUT –",
+    "L2517: Reverse Current Blocking N L",
+    "L2518: VIN) > VREVTH)",
+    "L2520: (1) Applicable to TPS259470x variants only.",
+    "L2523: (4) Applicable to TPS259470x/2x variants only.",
+    "L2525: Faults which are latched internally can be cleared either by power cycling the part (pulling VIN to 0V) or by pulling",
+    "L2526: the EN/UVLO pin voltage below VSD. This also releases the FLT pin for the TPS259470x variants and resets the",
+    "L2527: tRST timer for the TPS25947xA (auto-retry) variants.",
+    "L2528: During a latched fault, pulling the EN/UVLO just below the UVLO threshold has no impact on the device. This is",
+    "L2529: true for both TPS25947xL (latch-off) and TPS25947xA (auto-retry) variants.",
+    "L2530: For TPS25947xA (auto-retry) variants, on expiry of the tRST timer after a fault, the device restarts automatically",
+    "L2531: and the FLT pin is de-asserted (TPS259470A variant)."
+   ]
+  },
+  "FLT internal pull-down resistance": {
+   "value": 12.3,
+   "unit": "ohm typ",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L524: RFLT FLT Internal Pull down resistance 12.3 Ω"
+  },
+  "FLT leakage current": {
+   "value": [
+    -1,
+    1
+   ],
+   "unit": "uA; min, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L523: IFLTLKG FLT leakage current –1 1 µA"
+  },
+  "response to a fault: TPS259470A": {
+   "value": null,
+   "unit": "",
+   "cond": "the device comparison table: TPS259470ARPW = adjustable OVLO, active current limit, AUXOFF and FLT pins, auto-retry (the 'L' part latches off). After a thermal shutdown the part waits to cool by the hysteresis, then a further tRST, then tries again while still enabled",
+   "cite": [
+    "L144: TPS259470ARPW Auto-Retry",
+    "L145: Adjustable OVLO AUXOFF FLT",
+    "L147: Active Current Limit",
+    "L142: Part Number AUXOFF or PG FLT or PGTH Response to Fault",
+    "L2456: the device is power cycled or re-enabled. When the TPS25947xA (auto-retry variant) detects thermal overload, it",
+    "L2457: remains off until it has cooled down by TSDHYS. Thereafter, the device remains off for an additional delay of tRST",
+    "L2458: after which it automatically retries to turn on if it is still enabled.",
+    "L2476: TPS25947xA (Auto-Retry) TJ ≥ TSD",
+    "L2477: EN/UVLO toggled below VSD(F) OR tRST timer"
+   ]
+  },
+  "auto-retry interval after fault tRST": {
+   "value": 110,
+   "unit": "ms typ",
+   "cond": "TPS25947xA",
+   "cite": "L565: tRST Auto-Retry Interval after fault (TPS25947xA) 110 ms"
+  },
+  "thermal shutdown threshold TSD, rising": {
+   "value": 154,
+   "unit": "C typ",
+   "cond": "hysteresis 10 C typ",
+   "cite": [
+    "L526: TSD Thermal Shutdown Rising Threshold, TJ↑ 154 °C",
+    "L527: TSDHYS Thermal Shutdown Hysteresis, TJ↓ 10 °C"
+   ]
+  },
+  "thermal resistance junction to ambient": {
+   "value": [
+    41.7,
+    74.5
+   ],
+   "unit": "C/W; custom 4-layer board with 8 thermal vias under the part, JEDEC 4-layer board with no vias",
+   "cond": "simulations. ARITHMETIC at the 45 mohm maximum RON: 1.0 A dissipates 45 mW (3 C rise at 74.5 C/W), 2.5 A 281 mW (21 C rise)",
+   "cite": [
+    "L372: 41.7 (2) °C/W",
+    "L374: 74.5 (3) °C/W",
+    "L373: RθJA Junction-to-ambient thermal resistance",
+    "L382: (2) Based on simulations conducted with the device mounted on a custom 4-layer PCB (2s2p) with 8 thermal vias under device.",
+    "L383: (3) Based on simulations conducted with the device mounted on a JEDEC 4-layer PCB (2s2p) with no thermal vias under device.",
+    "L427: 2.7 ≤ VIN ≤ 23V, IOUT = 3A, –40°C ≤ TJ ≤ 125°C 45 mΩ"
+   ]
+  },
+  "thermal characterization parameters": {
+   "value": [
+    1,
+    20,
+    27.6
+   ],
+   "unit": "C/W; psi-JT, psi-JB (custom board), psi-JB (JEDEC)",
+   "cond": "",
+   "cite": [
+    "L375: ΨJT Junction-to-top characterization parameter 1 °C/W",
+    "L376: 20 (2) °C/W",
+    "L378: 27.6 (3) °C/W",
+    "L377: ΨJB Junction-to-board characterization parameter"
+   ]
+  },
+  "quiescent current IQ(ON), TPS259470x": {
+   "value": [
+    428,
+    610
+   ],
+   "unit": "uA; typ, max",
+   "cond": "electrical characteristics: -40 C <= TJ <= 125 C, VIN = 12 V, OUT open, VEN/UVLO = 2 V, VOVLO = 0 V, RILM = 549 ohm, dVdt open, ITIMER open, AUXOFF open, FLT open, unless noted",
+   "cite": "L414: IN Supply Quiescent Current (TPS259470x) 428 610 µA"
+  },
+  "IN current during reverse current blocking": {
+   "value": 193,
+   "unit": "uA typ",
+   "cond": "VOUT = VIN + 1 V",
+   "cite": "L417: IN Supply Quiescent Current during RCB, VOUT = VIN + 1V 193 µA"
+  },
+  "IN current, disabled IQ(OFF)": {
+   "value": [
+    73,
+    130
+   ],
+   "unit": "uA; typ, max",
+   "cond": "VSD(F) < VEN < VUVLO(F)",
+   "cite": "L419: IQ(OFF) IN Supply disabled State Current (VSD(F) < VEN < VUVLO(F)) 73 130 µA"
+  },
+  "IN shutdown current ISD": {
+   "value": [
+    4.4,
+    28.7
+   ],
+   "unit": "uA; typ, max",
+   "cond": "VEN < VSD(F)",
+   "cite": "L420: ISD IN Supply Shutdown Current (VEN < VSD(F)) 4.4 28.7 µA"
+  },
+  "IN current in the OVLO condition IQ(OVLO)": {
+   "value": [
+    190,
+    267
+   ],
+   "unit": "uA; typ, max",
+   "cond": "VOUT = VIN + 1 V",
+   "cite": "L421: IQ(OVLO) IN Supply OFF Current (OVLO condition), VOUT = VIN + 1V 190 267 µA"
+  },
+  "input reversed: lowest input voltage": {
+   "value": -15,
+   "unit": "V, or VOUT - 21 V, whichever is higher",
+   "cond": "steady-state negative input is blocked from the output and no reverse current flows. ARITHMETIC: with the output held at 12.0 V by the other supply the input may go no lower than -9.0 V, at 12.6 V no lower than -8.4 V; the full -15 V needs the output at or below 6 V",
+   "cite": [
+    "L1742: The TPS25947xx device is internally protected against steady state negative voltages applied at the input supply",
+    "L1743: pin. The device blocks the negative voltage from appearing at the output, thereby protecting the load circuits.",
+    "L1744: There’s no reverse current flowing from output to the input in this condition. The lowest negative voltage the",
+    "L1745: device can handle at the input is limited to -15V or VOUT – 21V, whichever is higher. It is also recommended",
+    "L3765: The lowest negative voltage the device can handle at the input is limited to –15V or VOUT –21V, whichever",
+    "L3766: is higher. Any low voltage signals (for example. EN/UVLO, OVLO, PGTH) derived from the input supply must",
+    "L283: max(–15, VOUT –",
+    "L284: Maximum Input Voltage Range, –40°C ≤ TJ ≤ 125°C 28 V",
+    "L285: 21)",
+    "L1428: OUT. When EN/UVLO is held low (< VUVLO), the internal power path is turned off. In case of reverse voltages",
+    "L1429: appearing at the input, the power path remains OFF thereby protecting the output load."
+   ]
+  },
+  "IN leakage with the input reversed IINLKG(IRPP)": {
+   "value": -3.7,
+   "unit": "uA typ",
+   "cond": "VIN = -14 V, VOUT = 0 V",
+   "cite": "L422: IINLKG(IRPP) IN Supply Leakage Current (VIN = –14V, VOUT = 0V) –3.7 µA"
+  },
+  "input at 0 V (or absent) while the output is held up by another supply": {
+   "value": 4.86,
+   "unit": "uA typ drawn from the output (VOUT = 12 V, VIN = 0 V)",
+   "cond": "the part blocks: 'blocks reverse current flow from OUT to IN under all conditions'. The output may be up to min(28, VIN + 21) V above ground, 21 V with the input at 0 V. The input is not charged up through the part, which the sheet notes 'prevents incorrect supply presence indication'. Its AUXOFF is low (not actively: up to 1 V) and, per Table 7-3, its FLT is released during undervoltage but LOW when powered and blocking reverse current",
+   "cite": [
+    "L503: IREVLKG(OFF) 4.86 µA",
+    "L502: OUT Leakage Current during unpowered condition (VOUT =",
+    "L504: 12V, VIN = 0V)",
+    "L2324: The device functions like an ideal diode and blocks reverse current flow from OUT to IN under all conditions.",
+    "L292: Maximum Output Voltage Range, –40°C ≤ TJ ≤ 125°C –0.3 min (28, VIN + 21)",
+    "L2428: When the input supply droops or gets disconnected while the output storage element (bulk capacitor or super",
+    "L2429: capacitor) is charged to the full voltage, the linear ORing scheme minimizes the self-discharge from OUT to IN.",
+    "L2430: This ensures maximum hold-up time for the output storage element in critical power back-up applications.",
+    "L2431: It also prevents incorrect supply presence indication in applications which sense the input voltage to detect if the",
+    "L2432: supply is connected.",
+    "L2580: When there is no supply to the device, the AUXOFF pin is expected to stay low. However, there is no active",
+    "L2581: pull-down in this condition to drive this pin all the way down to 0V. If the AUXOFF pin is pulled up to an",
+    "L2490: Shutdown N H",
+    "L2517: Reverse Current Blocking N L"
+   ]
+  },
+  "signal pins during reverse polarity": {
+   "value": 10,
+   "unit": "uA maximum through each pin, by a sufficiently large pull-up",
+   "cond": "EN/UVLO and OVLO dividers taken from the input: upper resistor 350 kohm or more. A TVS on the input must be bidirectional or have a series diode",
+   "cite": [
+    "L3766: is higher. Any low voltage signals (for example. EN/UVLO, OVLO, PGTH) derived from the input supply must",
+    "L3767: have a sufficiently large pull-up resistor to limit the current through those pins to < 10μA during reverse polarity",
+    "L3768: conditions. See also the Absolute Maximum Ratings table for more details.",
+    "L1746: that all signal pins (for example, EN/UVLO, OVLO, and PGTH) which are connected to input supply must have",
+    "L1747: a sufficiently large pull-up resistor to limit the current flowing out of these pins during reverse polarity conditions.",
+    "L3808: If there is a likelihood of input reverse polarity in the system, TI recommends to use a bi-directional",
+    "L3809: TVS, or a reverse blocking diode in series with the TVS."
+   ]
+  },
+  "reverse-polarity test captions": {
+   "value": -15,
+   "unit": "V hot-plugged or ramped on IN",
+   "cond": "typical-characteristic captions only (COUT = 220 uF, PG pulled up to 3 V); no waveform values are in the text",
+   "cite": [
+    "L1223: COUT = 220μF, PG pulled up to 3V, -15V hot-plugged to IN",
+    "L1262: COUT = 220μF, PG pulled up to 3V, VIN ramped down from 0V COUT = 220μF, ROUT = 20Ω, VIN Overvoltage threshold set to",
+    "L1263: to -15V and then ramped up to 0V 13.2V, VIN ramped up from 12V to 16V",
+    "L1225: UVLO stepped up to 1.4V Figure 6-43. Input Reverse Polarity Protection - Fast Ramp",
+    "L1265: Figure 6-44. Input Reverse Polarity Protection - Slow Ramp Figure 6-45. Overvoltage Lockout Response - TPS259470x/4x"
+   ]
+  },
+  "ESD": {
+   "value": [
+    2000,
+    500
+   ],
+   "unit": "V; HBM, CDM",
+   "cond": "",
+   "cite": [
+    "L326: ±2000",
+    "L325: Human body model (HBM), per ANSI/ESDA/JEDEC",
+    "L328: Charged device model (CDM), ANSI/ESDA/JEDEC JS-002(2) ±500"
+   ]
+  },
+  "input and output capacitors": {
+   "value": 0.1,
+   "unit": "uF minimum ceramic from IN to GND",
+   "cond": "more than 0.1 uF if the supply is more than a few inches away; 1 uF or more, low ESR, at OUT; for transient damping CIN = 1 uF rated at least twice the supply voltage",
+   "cite": [
+    "L3876: • For all applications, TI recommends a ceramic decoupling capacitor of 0.1μF or greater between the IN",
+    "L3877: terminal and GND terminal.",
+    "L3761: The TPS25947xx devices are designed for a supply voltage range of 2.7V ≤ VIN ≤ 23V. TI recommends an",
+    "L3762: input ceramic bypass capacitor higher than 0.1μF if the input supply is located more than a few inches from",
+    "L3786: • Connect a low ESR capacitor larger than 1μF at the OUT pin very close to the device.",
+    "L3787: • Use a low-value ceramic capacitor CIN = 1μF to absorb the energy and dampen the transients. The capacitor",
+    "L3788: voltage rating must be at least twice the input supply voltage to be able to withstand the positive voltage",
+    "L3915: to switching of inductive loads. TI recommends to add a ceramic decoupling capacitor of 1μF or greater",
+    "L3916: between OUT and GND. These components must be physically close to the OUT pins. Take care to minimize"
+   ]
+  }
+ },
+ "notes": "Transcribed for the TPS259470ARPWR. ROWS USED: the sheet covers six parts in one package and one pin drawing; pins 2, 3 and 4 are OVLO/OVCSEL, PG/AUXOFF and PGTH/FLT. For the TPS259470x they are OVLO (pin 2, Table 5-1 row 'TPS259470x, TPS259474x'), AUXOFF (pin 3, row 'TPS259470x') and FLT (pin 4, row 'TPS259470x'); the OVCSEL, PG and PGTH rows were not used. In the tables the rows marked TPS259470x, TPS259470x/4x or unmarked were used: VOVLO, VAUXOFF, VFLTB in the absolute maxima and recommended conditions; 'IN Supply Quiescent Current (TPS259470x)'; the OVERVOLTAGE LOCKOUT block; the AUXILIARY CHANNEL CONTROL rows; the FAULT INDICATION block; tOVLO, tLIM, tSWOV, tRST. Not used: the OUTPUT VOLTAGE CLAMP block, 'IN Supply Current during OVC', VOVCSEL, VPGTH, VPG, the POWERGOOD THRESHOLD block, tOVC, tCB, tPGA, tPGD. The suffix: 0 = adjustable OVLO with active current limit, AUXOFF and FLT; A = auto-retry (L = latch-off), from the device comparison table. CONVENTIONS: IN and OUT are kind pwr (OUT is the switch output); EN/UVLO and OVLO are kind in with domain IN because the part's comparators run from IN, but their levels are fixed voltages and their rating (6.5 V) does not depend on IN; AUXOFF and FLT are open drain (od), their pull-ups go to an external supply of 5 V or less. vih / vil of EN/UVLO and OVLO are the outer limits of the rising and falling thresholds; OVLO high turns the output OFF. vol of AUXOFF (1.0 V) is the unpowered figure, the only maximum given. The package has no exposed pad, so there is no EP pin. Pin 7 is named DVDT as in the pin table; the text also writes dVdt. EQUATIONS: the text file garbles every typeset equation; Equations 1, 2, 3, 4, 7, 8, 9, 10, 11, 19 and 20 were read from the PDF pages (26, 27, 29, 30, 32, 32, 34, 44, 44, 49, 49) and the citations point at the garbled lines. Figures 8-10, 8-13 and 8-14 (the MUX circuits) and Table 7-3 were read from PDF pages 50, 52, 53 and 38. Every entry marked ARITHMETIC is computed here from the sheet's equations and typical figures and is not a statement of the sheet; resistor values in those entries are examples, not choices. ODDITIES: the recommended operating range of the OVLO pin is printed 0.5 V to 1.5 V although the electrical table's condition is VOVLO = 0 V and the application circuits drive the pin from logic; Table 7-3 marks 'Input Overvoltage: Shutdown' with footnotes (1) (2) (470x and 472x), where 470x/4x is evidently meant, and gives the FLT status of a transient overcurrent as 'N'; section 8.2.4 writes 'TPS249474x'; the PGTH leakage is quoted as 1 uA in the design example and 0.3 uA in the table; Equation 3's capacitance unit prints as '(F)'; the features list's ±10 percent (ILIM) and ±6 percent (monitor) are tighter than the tables' rows at 1 A. Figure 6-4's caption prints 'TPS2594704x'. NOT IN THE SHEET: a VOL for FLT or for a powered AUXOFF; the folded-back current limit; maxima for the reverse leakage currents; any statement on EN/UVLO, OVLO or FLT with IN at 0 V; a figure for how the dVdt constant spreads; monitor gain below 0.5 A. FOOTPRINT: KiCad's stock library (10.0, searched for RPW, VQFN-HR-10 and 0.45 mm) has no RPW0010A; the RPU0010A it does have is another drawing. The url follows the project's pattern for TI sheets and was not fetched. Section 8.2.7 (two parts in parallel on ONE supply, the second enabled by the first's AUXOFF) is not transcribed."
+}

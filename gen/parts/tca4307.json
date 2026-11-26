@@ -1,0 +1,214 @@
+{
+ "key": "tca4307",
+ "value": "TCA4307",
+ "mpn": "TCA4307DGKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C880333",
+ "datasheet": {
+  "file": "datasheets/ti/tca4307.pdf",
+  "text": "datasheets/txt/tca4307.txt",
+  "doc": "SCPS270B",
+  "date": "2023",
+  "url": "https://www.ti.com/lit/ds/symlink/tca4307.pdf"
+ },
+ "package": {
+  "name": "DGK, VSSOP-8, 3 x 3 mm body (4.9 mm over the leads), 0.65 mm pitch, no exposed pad",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+  "cite": [
+   "L44: VSSOP (DGK, 8) 3 mm × 4.9 mm",
+   "L115: Figure 4-1. 8-Pin VSSOP, DGK Package",
+   "L1149: DGK0008A"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "EN",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": [
+    "L121: Active-high chip enable pin. If EN is low, the TCA4307 is in a low current mode. It also",
+    "L124: isolates SDAIN from SDAOUT and isolates SCLIN from SCLOUT."
+   ]
+  },
+  {
+   "num": "2",
+   "name": "SCLOUT",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": [
+    "L126: SCLOUT 2 I/O Serial clock output. Connect this pin to the SCL bus on the card."
+   ]
+  },
+  {
+   "num": "3",
+   "name": "SCLIN",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": [
+    "L127: SCLIN 3 I/O Serial clock input. Connect this pin to the SCL bus on the backplane."
+   ]
+  },
+  {
+   "num": "4",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": [
+    "L128: GND 4 - Supply ground"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "READY",
+   "kind": "od",
+   "domain": "VCC",
+   "cite": [
+    "L129: Connection flag/rise-time accelerator control. Ready is low when either EN is low or the",
+    "L131: is complete. Connect a 10-kΩ resistor from this pin to VCC to provide the pull-up current."
+   ]
+  },
+  {
+   "num": "6",
+   "name": "SDAIN",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": [
+    "L132: SDAIN 6 I/O Serial data input. Connect this pin to the SDA bus on the backplane."
+   ]
+  },
+  {
+   "num": "7",
+   "name": "SDAOUT",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": [
+    "L133: SDAOUT 7 I/O Serial data output. Connect this pin to the SDA bus on the card."
+   ]
+  },
+  {
+   "num": "8",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L134: Supply Power. Main input power supply from backplane. This is the supply voltage for the"
+   ]
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.3,
+   "vmax": 5.5,
+   "absmax": 7,
+   "cite": [
+    "L190: VCC Supply voltage 2.3 5.5",
+    "L153: VCC –0.5 7 V"
+   ]
+  }
+ },
+ "current": {
+  "VCC": {
+   "typ_ma": 2.5,
+   "max_ma": 4.5,
+   "cite": [
+    "L233: ICC Supply current SDAIN, SCLIN = 0V 2.5 4.5 mA"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "EN"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "EN may be up to 5.5 V whatever VCC is (L191: EN input 0 to 5.5 V)",
+   "clamp_ma": null,
+   "cite": [
+    "L263: VIH High-level input voltage EN 0.7 × VCC VCC",
+    "L266: VIL Low-level input voltage EN 0 0.3 × VCC",
+    "L191: VI Input voltage range EN input 0 5.5",
+    "L157: EN, READY –0.5 7 V"
+   ]
+  },
+  {
+   "pins": [
+    "SDAIN",
+    "SCLIN",
+    "SDAOUT",
+    "SCLOUT"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "'Powered-off high-impedance I2C pins' (L29, section 7.3.5 at L515); 0 to 5.5 V whatever VCC is (L193)",
+   "clamp_ma": null,
+   "cite": [
+    "L29: Powered-off high-impedance I2C pins",
+    "L193: VIO Input/output voltage range SDAIN, SCLIN, SDAOUT, SCLOUT 0 5.5",
+    "L155: SDAIN, SCLIN, SDAOUT, SCLOUT –0.5 7 V",
+    "L269: IOL = 4 mA 0.15 0.4"
+   ]
+  },
+  {
+   "pins": [
+    "READY"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 7,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L194: VO Output voltage range READY 0 5.5",
+    "L157: EN, READY –0.5 7 V"
+   ]
+  }
+ ],
+ "figures": {
+  "supply current, typical": {
+   "value": 2.5,
+   "unit": "mA",
+   "cite": [
+    "L233: ICC Supply current SDAIN, SCLIN = 0V 2.5 4.5 mA"
+   ]
+  },
+  "pre-charge voltage": {
+   "value": 1.0,
+   "unit": "V",
+   "cite": [
+    "L246: VPRE Pre-charge voltage SDA, SCL = Hi-Z 0.8 1 1.2 V"
+   ]
+  },
+  "stuck-bus disconnect time": {
+   "value": 40,
+   "unit": "ms",
+   "cite": [
+    "L562: For the TCA4307, once a stuck bus event is detected (about 40 ms), the bus disconnects, even if EN is high."
+   ]
+  }
+ },
+ "notes": "Transcription a, 2026-11-25 (CostasLink-FMC), from the copy DroneChirp-ECP5 fetched; its pin table there (gen/pintables_board.py PINS['TCA4307']) is the second reading."
+}

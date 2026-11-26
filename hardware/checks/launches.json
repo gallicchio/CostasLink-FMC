@@ -1,0 +1,133 @@
+{
+ "gerbers": "mfg/release/gerbers",
+ "rows": [
+  {
+   "ref": "J1300",
+   "kind": "end launch",
+   "void_layers_clear": false,
+   "gap_clear": true
+  },
+  {
+   "ref": "J1350",
+   "kind": "end launch",
+   "void_layers_clear": false,
+   "gap_clear": true
+  },
+  {
+   "ref": "J1110",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J680",
+   "kind": "through hole",
+   "In1_Cu": 2.0500000000000007,
+   "In2_Cu": 2.0500000000000007,
+   "In3_Cu": 2.0500000000000007,
+   "In4_Cu": 2.0500000000000007,
+   "B_Cu": 2.0500000000000007
+  },
+  {
+   "ref": "J1130",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J1120",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J670",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J1100",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J1000",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J1050",
+   "kind": "through hole",
+   "In1_Cu": 2.1500000000000004,
+   "In2_Cu": 2.1500000000000004,
+   "In3_Cu": 2.1500000000000004,
+   "In4_Cu": 2.1500000000000004,
+   "B_Cu": 2.1500000000000004
+  },
+  {
+   "ref": "J650",
+   "kind": "through hole",
+   "In1_Cu": 2.0500000000000007,
+   "In2_Cu": 2.0500000000000007,
+   "In3_Cu": 2.0500000000000007,
+   "In4_Cu": 2.0500000000000007,
+   "B_Cu": 2.0500000000000007
+  }
+ ],
+ "relieved": 82,
+ "failures": [
+  "J1300: In3_Cu copper inside the launch's void (-0.40, -1.40 mm in the jack's frame)",
+  "J1300: In4_Cu copper inside the launch's void (-0.40, -1.40 mm in the jack's frame)",
+  "J1350: In3_Cu copper inside the launch's void (-0.40, -1.40 mm in the jack's frame)",
+  "J1350: In4_Cu copper inside the launch's void (-0.40, -1.40 mm in the jack's frame)",
+  "J1110 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1110 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1110 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1110 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J1130 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1130 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1130 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1130 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J1120 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1120 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1120 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1120 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J670 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J670 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J670 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J670 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J1100 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1100 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1100 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1100 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J1000 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1000 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1000 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1000 centre pin: a pad flash on In4_Cu: the ring is back",
+  "J1050 centre pin: a pad flash on In1_Cu: the ring is back",
+  "J1050 centre pin: a pad flash on In2_Cu: the ring is back",
+  "J1050 centre pin: a pad flash on In3_Cu: the ring is back",
+  "J1050 centre pin: a pad flash on In4_Cu: the ring is back"
+ ]
+}

@@ -1,0 +1,1025 @@
+{
+ "key": "lmh7322",
+ "value": "LMH7322",
+ "mpn": "LMH7322SQ/NOPB",
+ "maker": "Texas Instruments",
+ "lcsc": "C701930",
+ "datasheet": {
+  "file": "datasheets/rf/lmh7322.pdf",
+  "text": "datasheets/txt/lmh7322.txt",
+  "doc": "SNOSAU8I (Revision I)",
+  "date": "2013-03",
+  "url": "https://www.ti.com/lit/ds/symlink/lmh7322.pdf",
+  "cite": [
+   "L2: SNOSAU8I – MARCH 2007 – REVISED MARCH 2013",
+   "L1972: Changes from Revision H (March 2013) to Revision I"
+  ]
+ },
+ "package": {
+  "name": "RTW (order code SQ), WQFN-24, 4 x 4 mm, 0.5 mm pitch, 0.8 mm maximum height, exposed pad 2.6 x 2.6 mm",
+  "pins": 24,
+  "exposed_pad": "the DAP is connected inside to both VEE pins; connect it with them to the most negative supply (VEE), not to ground unless VEE is ground",
+  "kicad_footprint": "Package_DFN_QFN:WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+  "kicad_note": "chosen by the drawing RTW0024A: body 3.9 to 4.1 mm, 24 pins (20X 0.5 pitch), pad 2.6 +/- 0.1 mm. The library's Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm has a 2.7 mm pad, which is the top of this drawing's tolerance; pad shapes were not compared",
+  "cite": [
+   "L21: The LMH7322 is available in a 24-pin WQFN",
+   "L467: 24-pin WQFN",
+   "L482: Figure 3. Footprint",
+   "L1995: LMH7322SQ/NOPB Active Production WQFN (RTW) | 24",
+   "L2118: RTW0024A SCALE 3.000",
+   "L2125: 4.1 B",
+   "L2150: 20X 0.5",
+   "L2157: 2.6 0.1",
+   "L2179: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.",
+   "L1069: 25. DAP Central pad at the bottom of the A & B This pad is connected to the VEE pins and its purpose is to transfer",
+   "L1100: to each other, through bond wires. As a consequence, the DAP is at the same potential as the VEE pins and can"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VCCOA",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1017: 1. VCCOA Positive Supply Output Stage part A The supply pin for the output stage is independent of the supply pin for",
+    "L458: VCCOA 1"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "LEA",
+   "kind": "in",
+   "domain": "VCCOA",
+   "note": "latch enable, true input of a differential RSPECL pair",
+   "cite": [
+    "L1019: 2. LEA Latch Enable Input part A Logic ‘1’ sets the part on hold. Logic levels are RSPECL (Reduced",
+    "L461: LEA 2"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "LEA_N",
+   "kind": "in",
+   "domain": "VCCOA",
+   "note": "latch enable not; the name LEA is printed with an overbar in Figure 3 (read from the rendered page 7); the text file loses the bar",
+   "cite": [
+    "L1021: 3. LEA Latch Enable Input Not part A Logic ‘0’ sets the part on hold. Logic levels are RSPECL compatible.",
+    "L464: LEA 3"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "VEEA",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; joined to VEEB through the DAP",
+   "cite": [
+    "L1022: 4. VEEA Negative Supply part A The supply pin for the negative supply is connected to the VEEB via a",
+    "L468: VEEA 4"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "VCCIA",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1024: 5. VCCIA Positive Supply for Input Stage part A The supply pin for the input stage is independent of the supply for the",
+    "L470: VCCIA 5"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "RHYSA",
+   "kind": "ana",
+   "domain": null,
+   "note": "hysteresis resistor, to RHREFA only",
+   "cite": [
+    "L1026: 6. RHYSA Hysteresis Resistor part A The hysteresis voltage is determined by connecting a resistor from this",
+    "L1027: pin to RHREFA.",
+    "L473: RHYSA 6"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "INA-",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L1028: 7. INA- Negative Input part A Input for analog voltages between 200 mV below VEEA and 2V below",
+    "L478: INA- INA+ INB+ INB-",
+    "L476: 7 8 9 10 11 12"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "INA+",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L1041: 8. INA+ Positive Input part A Input for analog voltages between 200 mV below VEEA and 2V below",
+    "L478: INA- INA+ INB+ INB-",
+    "L476: 7 8 9 10 11 12"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "RHREFA",
+   "kind": "ana",
+   "domain": null,
+   "note": "the other end of the hysteresis resistor; connected to VEE inside",
+   "cite": [
+    "L1043: 9. RHREFA Reference Voltage Hysteresis part A The hysteresis voltage is determined by connecting a resistor from this",
+    "L1044: Resistor pin to RHYSA.",
+    "L480: RHREFA RHREFB"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "RHREFB",
+   "kind": "ana",
+   "domain": null,
+   "note": "the other end of the hysteresis resistor; connected to VEE inside",
+   "cite": [
+    "L1045: 10. RHREFB Reference Voltage Hysteresis part B The hysteresis voltage is determined by connecting a resistor from this",
+    "L480: RHREFA RHREFB"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "INB+",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L1047: 11. INB+ Positive Input part B Input for analog voltages between 200 mV below VEEB and 2V below",
+    "L478: INA- INA+ INB+ INB-",
+    "L476: 7 8 9 10 11 12"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "INB-",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L1049: 12. INB− Negative Input part B Input for analog voltages between 200 mV below VEEB and 2V below",
+    "L478: INA- INA+ INB+ INB-",
+    "L476: 7 8 9 10 11 12"
+   ]
+  },
+  {
+   "num": "13",
+   "name": "RHYSB",
+   "kind": "ana",
+   "domain": null,
+   "note": "hysteresis resistor, to RHREFB only",
+   "cite": [
+    "L1051: 13. RHYSB Hysteresis Resistor part B The hysteresis voltage is determined by connecting a resistor from this",
+    "L473: 13 RHYSB"
+   ]
+  },
+  {
+   "num": "14",
+   "name": "VCCIB",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1053: 14. VCCIB Positive Supply for Input Stage part B The supply pin for the input stage is independent of the supply for the",
+    "L470: 14 VCCIB"
+   ]
+  },
+  {
+   "num": "15",
+   "name": "VEEB",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; joined to VEEA through the DAP",
+   "cite": [
+    "L1055: 15. VEEB Negative Supply part B The supply pin for the negative supply is connected to the VEEA via a",
+    "L468: 15 VEEB"
+   ]
+  },
+  {
+   "num": "16",
+   "name": "LEB_N",
+   "kind": "in",
+   "domain": "VCCOB",
+   "note": "latch enable not; the name LEB is printed with an overbar in Figure 3 (read from the rendered page 7); the text file loses the bar",
+   "cite": [
+    "L1057: 16. LEB Latch Enable Input Not part B Logic ‘0’ sets the part on hold. Logic levels are RSPECL compatible.",
+    "L464: 16 LEB"
+   ]
+  },
+  {
+   "num": "17",
+   "name": "LEB",
+   "kind": "in",
+   "domain": "VCCOB",
+   "note": "latch enable, true input of a differential RSPECL pair",
+   "cite": [
+    "L1058: 17. LEB Latch Enable Input Logic part B ‘1’ sets the part on hold. Logic levels are RSPECL compatible.",
+    "L461: 17 LEB"
+   ]
+  },
+  {
+   "num": "18",
+   "name": "VCCOB",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1059: 18. VCCOB Positive Supply for Output part B The supply pin for the output stage is independent of the supply pin for",
+    "L458: 18 VCCOB"
+   ]
+  },
+  {
+   "num": "19",
+   "name": "QB_N",
+   "kind": "out",
+   "domain": "VCCOB",
+   "note": "inverted output; the name QB is printed with an overbar in Figure 3 (read from the rendered page 7); the text file loses the bar. RSPECL open-emitter follower referenced to VCCO: it gives no level until an external resistor draws current from it (50 ohm to VCCO - 2 V, or a larger resistor to VEE). Kind 'out' is the nearest the schema has; it is neither push-pull nor a current-mode LVDS driver",
+   "cite": [
+    "L1061: 19. QB Inverted Output part B Output levels are determined by the choice of VCCOB.",
+    "L453: QA QA QB QB",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "20",
+   "name": "QB",
+   "kind": "out",
+   "domain": "VCCOB",
+   "note": "RSPECL open-emitter follower referenced to VCCO: it gives no level until an external resistor draws current from it (50 ohm to VCCO - 2 V, or a larger resistor to VEE). Kind 'out' is the nearest the schema has; it is neither push-pull nor a current-mode LVDS driver",
+   "cite": [
+    "L1062: 20. QB Output part B Output levels are determined by the choice of VCCOB.",
+    "L453: QA QA QB QB",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "21",
+   "name": "VCCOB",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1063: 21. VCCOB Positive Supply for Output part B See other VCCOB",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "22",
+   "name": "VCCOA",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L1065: 22. VCCOA Positive Supply for Output part A See other VCCOA.",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "23",
+   "name": "QA",
+   "kind": "out",
+   "domain": "VCCOA",
+   "note": "RSPECL open-emitter follower referenced to VCCO: it gives no level until an external resistor draws current from it (50 ohm to VCCO - 2 V, or a larger resistor to VEE). Kind 'out' is the nearest the schema has; it is neither push-pull nor a current-mode LVDS driver",
+   "cite": [
+    "L1067: 23. QA Output part A Output levels are determined by the choice of VCCOA.",
+    "L453: QA QA QB QB",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "24",
+   "name": "QA_N",
+   "kind": "out",
+   "domain": "VCCOA",
+   "note": "inverted output; the name QA is printed with an overbar in Figure 3 (read from the rendered page 7); the text file loses the bar. RSPECL open-emitter follower referenced to VCCO: it gives no level until an external resistor draws current from it (50 ohm to VCCO - 2 V, or a larger resistor to VEE). Kind 'out' is the nearest the schema has; it is neither push-pull nor a current-mode LVDS driver",
+   "cite": [
+    "L1068: 24. QA Inverted Output part A Output levels are determined by the choice of VCCOA.",
+    "L453: QA QA QB QB",
+    "L455: 24 23 22 21 20 19"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "DAP",
+   "kind": "pwr",
+   "domain": null,
+   "note": "die attach pad, at the potential of the VEE pins; heat goes out through it",
+   "cite": [
+    "L1069: 25. DAP Central pad at the bottom of the A & B This pad is connected to the VEE pins and its purpose is to transfer",
+    "L1070: package heat outside the part.",
+    "L1100: to each other, through bond wires. As a consequence, the DAP is at the same potential as the VEE pins and can"
+   ]
+  }
+ ],
+ "supplies": {
+  "VCCIA": {
+   "vmin": 2.7,
+   "vmax": 12,
+   "absmax": 13.2,
+   "relative_to": "VEE",
+   "note": "given as VCCx - VEE; VCCI and VCCO are independent of each other",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1024: 5. VCCIA Positive Supply for Input Stage part A The supply pin for the input stage is independent of the supply for the"
+   ]
+  },
+  "VCCIB": {
+   "vmin": 2.7,
+   "vmax": 12,
+   "absmax": 13.2,
+   "relative_to": "VEE",
+   "note": "given as VCCx - VEE; VCCI and VCCO are independent of each other",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1053: 14. VCCIB Positive Supply for Input Stage part B The supply pin for the input stage is independent of the supply for the"
+   ]
+  },
+  "VCCOA": {
+   "vmin": 2.7,
+   "vmax": 12,
+   "absmax": 13.2,
+   "relative_to": "VEE",
+   "note": "given as VCCx - VEE; VCCI and VCCO are independent of each other",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1017: 1. VCCOA Positive Supply Output Stage part A The supply pin for the output stage is independent of the supply pin for"
+   ]
+  },
+  "VCCOB": {
+   "vmin": 2.7,
+   "vmax": 12,
+   "absmax": 13.2,
+   "relative_to": "VEE",
+   "note": "given as VCCx - VEE; VCCI and VCCO are independent of each other",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1059: 18. VCCOB Positive Supply for Output part B The supply pin for the output stage is independent of the supply pin for"
+   ]
+  },
+  "VEEA": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "note": "no range of its own: every supply is given as VCCx - VEE (2.7 to 12 V, 13.2 V absolute maximum). VEEA, VEEB and the DAP are one node, joined inside the package",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1099: To ensure that both VEE pins are operating at the same voltage, both pins are connected to the DAP, and thus",
+    "L1100: to each other, through bond wires. As a consequence, the DAP is at the same potential as the VEE pins and can"
+   ]
+  },
+  "VEEB": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "note": "no range of its own: every supply is given as VCCx - VEE (2.7 to 12 V, 13.2 V absolute maximum). VEEA, VEEB and the DAP are one node, joined inside the package",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1099: To ensure that both VEE pins are operating at the same voltage, both pins are connected to the DAP, and thus",
+    "L1100: to each other, through bond wires. As a consequence, the DAP is at the same potential as the VEE pins and can"
+   ]
+  },
+  "DAP": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "note": "no range of its own: every supply is given as VCCx - VEE (2.7 to 12 V, 13.2 V absolute maximum). VEEA, VEEB and the DAP are one node, joined inside the package",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L1099: To ensure that both VEE pins are operating at the same voltage, both pins are connected to the DAP, and thus",
+    "L1100: to each other, through bond wires. As a consequence, the DAP is at the same potential as the VEE pins and can"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "LEA",
+    "LEA_N"
+   ],
+   "domain": "VCCOA",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.2,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "a differential pair at RSPECL levels referenced to VCCO: no single-ended VIH or VIL is given. Common-mode range VEE + 1.4 V to VCCO - 0.8 V; differential range +/-0.4 V typical; at least 100 mV of difference; bias current 3 uA typical, 10 uA maximum. PECL drive is allowed when VCCO - VEE is 3.3 V or more. Absolute maximum VEE - 0.2 V to VCCO + 0.2 V. Logic 1 on LE (0 on the not pin) holds the output",
+   "cite": [
+    "L269: VRI-LE Latch Enable Voltage Range for CMRR ≥ 50 dB VEE+1.4 VCCO-0.8 V",
+    "L289: VRID-LE Latch Enable Differential Voltage ±0.4 V",
+    "L267: IB-LE Latch Enable Bias Current Biased at RSPECL Level 3 10 µA",
+    "L1083: supply (VCCO –VEE) is larger or equal to 3.3V. The minimum differential latch input voltage should be 100 mV.",
+    "L1082: the latch pins should comply with RSPECL, but can also be driven with PECL type of signals if the minimum",
+    "L100: Voltage at LE Pins VEE-0.2V to VCCO+0.2V",
+    "L1019: 2. LEA Latch Enable Input part A Logic ‘1’ sets the part on hold. Logic levels are RSPECL (Reduced",
+    "L1021: 3. LEA Latch Enable Input Not part A Logic ‘0’ sets the part on hold. Logic levels are RSPECL compatible."
+   ]
+  },
+  {
+   "pins": [
+    "QA",
+    "QA_N"
+   ],
+   "domain": "VCCOA",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 1.1
+   },
+   "vol": {
+    "below": 1.5
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "typical levels only, loaded with 50 ohm to VCCO - 2 V; the absolute maximum current at an output pin is 25 mA",
+   "cite": [
+    "L292: VOH Output Voltage High VCCO−1.1 mV",
+    "L294: VOL Output Voltage Low VCCO−1.5 mV",
+    "L248: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300",
+    "L101: Current at Output Pins 25mA",
+    "L862: The output voltages for ‘1’ and ‘0’ have a difference of approximately 400 mV and are respectively 1.1V (for the"
+   ]
+  },
+  {
+   "pins": [
+    "LEB",
+    "LEB_N"
+   ],
+   "domain": "VCCOB",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.2,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "a differential pair at RSPECL levels referenced to VCCO: no single-ended VIH or VIL is given. Common-mode range VEE + 1.4 V to VCCO - 0.8 V; differential range +/-0.4 V typical; at least 100 mV of difference; bias current 3 uA typical, 10 uA maximum. PECL drive is allowed when VCCO - VEE is 3.3 V or more. Absolute maximum VEE - 0.2 V to VCCO + 0.2 V. Logic 1 on LE (0 on the not pin) holds the output",
+   "cite": [
+    "L269: VRI-LE Latch Enable Voltage Range for CMRR ≥ 50 dB VEE+1.4 VCCO-0.8 V",
+    "L289: VRID-LE Latch Enable Differential Voltage ±0.4 V",
+    "L267: IB-LE Latch Enable Bias Current Biased at RSPECL Level 3 10 µA",
+    "L1083: supply (VCCO –VEE) is larger or equal to 3.3V. The minimum differential latch input voltage should be 100 mV.",
+    "L1082: the latch pins should comply with RSPECL, but can also be driven with PECL type of signals if the minimum",
+    "L100: Voltage at LE Pins VEE-0.2V to VCCO+0.2V",
+    "L1019: 2. LEA Latch Enable Input part A Logic ‘1’ sets the part on hold. Logic levels are RSPECL (Reduced",
+    "L1021: 3. LEA Latch Enable Input Not part A Logic ‘0’ sets the part on hold. Logic levels are RSPECL compatible."
+   ]
+  },
+  {
+   "pins": [
+    "QB",
+    "QB_N"
+   ],
+   "domain": "VCCOB",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 1.1
+   },
+   "vol": {
+    "below": 1.5
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "note": "typical levels only, loaded with 50 ohm to VCCO - 2 V; the absolute maximum current at an output pin is 25 mA",
+   "cite": [
+    "L292: VOH Output Voltage High VCCO−1.1 mV",
+    "L294: VOL Output Voltage Low VCCO−1.5 mV",
+    "L248: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300",
+    "L101: Current at Output Pins 25mA",
+    "L862: The output voltages for ‘1’ and ‘0’ have a difference of approximately 400 mV and are respectively 1.1V (for the"
+   ]
+  }
+ ],
+ "current": {
+  "VCCIA": {
+   "typ_ma": 6.3,
+   "max_ma": 12,
+   "cond": "per channel at VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; 10 mA maximum at 25 C, 12 mA at the temperature extremes. 6.5 mA typical at 12 V, 6.2 mA at 2.7 V, same limits",
+   "cite": [
+    "L298: IVCCI VCCI Supply Current/ Channel 6.3 10 mA",
+    "L299: 12",
+    "L183: IVCCI VCCI Supply Current/ Channel 6.5 10",
+    "L383: IVCCI VCCI Supply Current/ Channel 6.2 10 mA",
+    "L248: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300"
+   ]
+  },
+  "VCCOA": {
+   "typ_ma": 15.8,
+   "max_ma": 25,
+   "cond": "per channel, load current excluded, at VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; 20 mA maximum at 25 C, 25 mA at the temperature extremes. 16.3 mA typical at 12 V, 15.5 mA at 2.7 V. The load adds about 28 mA a channel into 50 ohm to VCCO - 2 V (18 mA for the high output, 10 mA for the low)",
+   "cite": [
+    "L300: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.8 20 mA",
+    "L301: 25",
+    "L186: IVCCO VCCO Supply Current/ Channel Load Current Excluded 16.3 20 mA",
+    "L385: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.5 20 mA",
+    "L836: resistor to the VT, the output currents for the high and the low state are respectively 18 mA and 10 mA."
+   ]
+  },
+  "VEEA": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "IVEE is defined in the list of terms but no table gives it a value",
+   "cite": "not stated: the tables have no IVEE row, though the term is defined in the list of terms"
+  },
+  "VCCIB": {
+   "typ_ma": 6.3,
+   "max_ma": 12,
+   "cond": "per channel at VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; 10 mA maximum at 25 C, 12 mA at the temperature extremes. 6.5 mA typical at 12 V, 6.2 mA at 2.7 V, same limits",
+   "cite": [
+    "L298: IVCCI VCCI Supply Current/ Channel 6.3 10 mA",
+    "L299: 12",
+    "L183: IVCCI VCCI Supply Current/ Channel 6.5 10",
+    "L383: IVCCI VCCI Supply Current/ Channel 6.2 10 mA",
+    "L248: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300"
+   ]
+  },
+  "VCCOB": {
+   "typ_ma": 15.8,
+   "max_ma": 25,
+   "cond": "per channel, load current excluded, at VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; 20 mA maximum at 25 C, 25 mA at the temperature extremes. 16.3 mA typical at 12 V, 15.5 mA at 2.7 V. The load adds about 28 mA a channel into 50 ohm to VCCO - 2 V (18 mA for the high output, 10 mA for the low)",
+   "cite": [
+    "L300: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.8 20 mA",
+    "L301: 25",
+    "L186: IVCCO VCCO Supply Current/ Channel Load Current Excluded 16.3 20 mA",
+    "L385: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.5 20 mA",
+    "L836: resistor to the VT, the output currents for the high and the low state are respectively 18 mA and 10 mA."
+   ]
+  },
+  "VEEB": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "IVEE is defined in the list of terms but no table gives it a value",
+   "cite": "not stated: the tables have no IVEE row, though the term is defined in the list of terms"
+  }
+ },
+ "defaults": "No power-up state is described. Each channel compares unless its latch is enabled, and a latch pair left to itself is not covered: the data sheet's way to hold a channel permanently on is two 10 kohm resistors; L1085: supply. If the LE pin is connected to VEE via a resistor of 10 kΩ and the LE-not pin is connected via 10 kΩ to the; L1086: VCCO pin the part is continuously on.",
+ "sequencing": "not stated in the data sheet (looked for 'sequenc', 'power-up', 'power up', 'ramp'); the supplies are limited only as differences from VEE",
+ "traps": [
+  "L1126: output resistor to a termination voltage or to the negative rail as can be seen on the front page in the Typical -- (the sentence begins 'All outputs need an' on L1125) the outputs are open emitter followers: with nothing pulling current out of them there is no output at all (L826). Each needs 50 ohm to a termination voltage 2 V below VCCO (L1739), or a larger resistor to VEE",
+  "L1217: These levels of 1000 mV and 1400 mV comply with the LVDS levels. As can be seen in this setup, -- 'LVDS compatible' means only that with VCCO = 2.5 V the emitter-follower levels land at 1.0 V and 1.4 V (L1216): the levels move volt for volt with VCCO (VCCO - 1.1 V and VCCO - 1.5 V), the outputs still need their pull-down resistors, and because every VCCx must be at least 2.7 V above VEE (L124) a 2.5 V VCCO requires VEE below ground: the data sheet's LVDS circuit uses -5 V",
+  "L1100: As a consequence, the DAP is at the same potential as the VEE pins and can -- the exposed pad is at VEE. On split supplies it must go to the negative rail with both VEE pins, not to the ground plane",
+  "L1086: Since the latch input stage is referenced to VCCO, the resistors to set the LE -- the latch inputs are referenced to VCCO, not VCCI; their tie-off resistors go to VCCO and VEE, and with different VCCI and VCCO the wrong choice stops the latch working (L1088). Their range is VEE + 1.4 V to VCCO - 0.8 V (L269)",
+  "L260: VRI Input Voltage Range for CMRR ≥ 50 dB VEE−0.2 VCCI−1.5 V -- the input range ends 1.5 V below VCCI, and the pin table says 2 V below (L1028, L1029); at the bottom it goes 0.2 V below VEE, which is also the absolute maximum (L99), so there is no margin below VEE - 0.2 V",
+  "L261: VRID Input Differential Voltage Range −1 +1 V -- the differential input range is +/-1 V: beyond it the clamp diodes between the inputs conduct through the two 250 ohm resistors (L785, L879, L880) and the input current is far above the table's (L791); figure 13 shows the current leaving +/-5 uA at about +/-1.4 V",
+  "L1668: Therefore, the hysteresis resistor should only be connected between RHYS and RHREF or left open if no -- the hysteresis resistor goes between RHYS and RHREF and nowhere else; RHREF is tied to VEE inside (L1667). The DC tables are taken with RHYS = 1 kohm (L249), which by figure 16 is about 45 mV of hysteresis, and the AC tables with none (L306)",
+  "L258: VOS Input Offset Voltage −8 −2 +8 mV -- +/-8 mV of offset at 25 C with a typical of -2 mV, and 12 uV/C of drift (L259): far larger than the TLV3604's or TLV3801's",
+  "L300: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.8 20 mA -- the supply currents exclude the load: each terminated output adds 18 mA when high and 10 mA when low into 50 ohm to VCCO - 2 V (L836), about 28 mA a channel on top of 6.3 + 15.8 mA, so the pair draws about 100 mA; 38 C/W (L129)",
+  "VOH and VOL are typical values only, with no limits, and their difference (400 mV) does not agree with the 355 mV typical differential output on L296; the units column says mV beside 'VCCO-1.1 V'. L292: VOH Output Voltage High VCCO−1.1 mV",
+  "L85: These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam -- ESD: 2.5 kV human body model, 250 V machine model (L93, L94)"
+ ],
+ "figures": {
+  "propagation delay": {
+   "value": 718,
+   "unit": "ps",
+   "value_by_overdrive": {
+    "20 mV": 783,
+    "50 mV": 718,
+    "100 mV": 708,
+    "1 V": 708
+   },
+   "at_12V": {
+    "20 mV": 818,
+    "50 mV": 723,
+    "100 mV": 708,
+    "1 V": 703
+   },
+   "at_2.7V": {
+    "20 mV": 783,
+    "50 mV": 728,
+    "100 mV": 713,
+    "1 V": 718
+   },
+   "cond": "typical only (no limits); value is at 50 mV overdrive; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C; constant input slew rate, input starting 100 mV below the reference. The front page's 700 ps is the round figure",
+   "cite": [
+    "L317: tPDLH Propagation Delay. Overdrive 20 mV 783",
+    "L319: Overdrive 50 mV 718",
+    "L320: Input SR = Constant Overdrive 100 mV 708",
+    "L322: Overdrive 1V 708",
+    "L321: VIN startvalue = VREF – 100 mV ps",
+    "L305: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300",
+    "L306: mV, RHYS = none. Boldface limits apply at temperature extremes.",
+    "L225: tPDH Propagation Delay. Overdrive 20 mV 818",
+    "L227: Overdrive 50 mV 723",
+    "L228: Input SR = Constant Overdrive 100 mV 708",
+    "L230: Overdrive 1V 703",
+    "L425: tPDH Propagation Delay. Overdrive 20 mV 783",
+    "L427: Overdrive 50 mV 728",
+    "L428: Input SR = Constant Overdrive 100 mV 713",
+    "L430: Overdrive 1V 718",
+    "L12: Propagation Delay 700 ps"
+   ]
+  },
+  "dispersion against overdrive, 20 mV to 100 mV": {
+   "value": 75,
+   "unit": "ps",
+   "cond": "typical; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 110 ps at 12 V, 70 ps at 2.7 V",
+   "cite": [
+    "L323: tOD-disp Input Overdrive Dispersion tPDH @ Overdrive 20 mV ↔ 100 mV 75",
+    "L231: tOD-disp Input Overdrive Dispersion tPDH @ Overdrive 20 mV ↔ 100 mV 110",
+    "L431: tOD-disp Input Overdrive Dispersion tPDH @ Overdrive 20 mV ↔ 100 mV 70"
+   ]
+  },
+  "dispersion against overdrive, 100 mV to 1 V": {
+   "value": 5,
+   "unit": "ps",
+   "cond": "typical; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 5 ps at 12 V and at 2.7 V",
+   "cite": [
+    "L325: tPDH @ Overdrive 100 mV ↔ 1V 5",
+    "L233: tPDH @ Overdrive 100 mV ↔ 1V 5",
+    "L433: tPDH @ Overdrive 100 mV ↔ 1V 5"
+   ]
+  },
+  "dispersion against common mode": {
+   "value": 24,
+   "unit": "ps",
+   "cond": "typical; slew rate 1 V/ns, overdrive 100 mV, VCM from 0 V to VCCI - 1.5 V; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 43 ps at 12 V, 12 ps at 2.7 V",
+   "cite": [
+    "L327: tCM-disp Input Common Mode Dispersion SR = 1 V/ns; Overdrive = 100 mV; 24 ps",
+    "L328: 0V ≤ VCM ≤ VCCI- 1.5V",
+    "L236: tCM-disp Input Common Mode Dispersion SR = 1 V/ns; Overdrive = 100 mV; 43 ps",
+    "L435: tCM-disp Input Common Mode Dispersion SR = 1 V/ns; Overdrive = 100 mV; 12 ps"
+   ]
+  },
+  "dispersion against input slew rate": {
+   "value": 50,
+   "unit": "ps",
+   "cond": "typical; 0.1 V/ns to 1 V/ns, overdrive 100 mV; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 48 ps at 12 V, 54 ps at 2.7 V",
+   "cite": [
+    "L326: tSR-disp Input Slew Rate Dispersion 0.1 V/ns to 1 V/ns; Overdrive = 100 mV 50 ps",
+    "L234: tSR-disp Input Slew Rate Dispersion 0.1 V/ns to 1 V/ns; Overdrive = 100 48 ps",
+    "L434: tSR-disp Input Slew Rate Dispersion 0.1 V/ns to 1 V/ns; Overdrive = 100 mV 54 ps"
+   ]
+  },
+  "skew between Q and Q-not": {
+   "value": {
+    "tPDH - tPDL": 29,
+    "tPDL - tPDH": 47
+   },
+   "unit": "ps",
+   "cond": "typical; overdrive 100 mV, CL = 2 pF; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C",
+   "cite": [
+    "L329: ΔtPDLH Q to Q Time Skew |tPDH – tPDL| Overdrive = 100 mV; CL = 2 pF 29 ps",
+    "L330: ΔtPDHL Q to Q Time Skew |tPDL – tPDH| Overdrive = 100 mV; CL = 2 pF 47 ps"
+   ]
+  },
+  "delay against overdrive (graph)": {
+   "value": {
+    "below 20 mV": "rises steeply, past 850",
+    "100 mV": 705,
+    "200 mV": 695,
+    "1 V": 705
+   },
+   "unit": "ps",
+   "cond": "read from figure 6 (propagation delay against overdrive voltage), the VS = 5 V curve, +/- 10 ps; VCM = 0.3 V. The 2.7 V curve lies about 15 ps higher, the 12 V curve within 10 ps of the 5 V one",
+   "cite": [
+    "L529: Propagation Delay vs. Overdrive Voltage",
+    "L557: Figure 6."
+   ]
+  },
+  "delay against common mode (graph)": {
+   "value": {
+    "VCM 0 V": 715,
+    "flat part": 678,
+    "top of range, about 3.7 V at VS = 5 V": 690
+   },
+   "unit": "ps",
+   "cond": "read from figure 7 (propagation delay against common-mode voltage), the VS = 5 V curve, +/- 10 ps; overdrive 100 mV. The delay turns up at both ends of the range",
+   "cite": [
+    "L559: Propagation Delay vs. Common Mode Voltage",
+    "L588: Figure 7."
+   ]
+  },
+  "delay against temperature (graph)": {
+   "value": {
+    "-40 C": 670,
+    "25 C": 690,
+    "85 C": 770,
+    "125 C": 950
+   },
+   "unit": "ps",
+   "cond": "read from figure 4 (propagation delay against supply voltage, a curve for each of four temperatures) at 5 V and from the unnumbered figure beside it (propagation delay against temperature), +/- 15 ps; at 125 C it reaches about 1040 ps at 12 V. The delay is far from flat with temperature",
+   "cite": [
+    "L494: Propagation Delay vs. Supply Voltage Propagation Delay vs. Temperature",
+    "L527: Figure 4. Figure ."
+   ]
+  },
+  "input offset voltage": {
+   "value": -2,
+   "unit": "mV",
+   "typ": -2,
+   "min": -8,
+   "max": 8,
+   "cond": "VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; the same at 12 V and 2.7 V",
+   "cite": [
+    "L258: VOS Input Offset Voltage −8 −2 +8 mV",
+    "L162: VOS Input Offset Voltage −8 −2 +8 mV",
+    "L360: VOS Input Offset Voltage −8 −2 +8 mV",
+    "L248: Unless otherwise specified, all limits are specified for TJ = 25°C, VCCI = VCCO = 5V, VEE = 0V, RL = 50Ω to VCCO-2V, VCM = 300",
+    "L249: mV, RHYS = 1 kΩ.Boldface limits apply at temperature extremes."
+   ]
+  },
+  "input offset voltage drift": {
+   "value": 12,
+   "unit": "uV/C",
+   "cond": "typical; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C",
+   "cite": [
+    "L259: TC VOS Input Offset Voltage TC 12 µV/°C",
+    "L163: TC VOS Input Offset Voltage TC 12 µV/°C",
+    "L361: TC VOS Input Offset Voltage TC 12 µV/°C"
+   ]
+  },
+  "hysteresis": {
+   "value": 50,
+   "unit": "mV",
+   "typ": 50,
+   "min": 25,
+   "max": 75,
+   "cond": "with RHYS = 0 ohm (the pins shorted), the largest setting; none with the resistor left out. VHYS = V(HYS+) - V(HYS-)",
+   "cite": [
+    "L265: Hyst Hysteresis VHYS = V(HYS+) -V(HYS-) , RHYS = 0Ω 25 50 75 mV",
+    "L169: Hyst Hysteresis VHYS = V(HYS+) -V(HYS-) , RHYS = 0Ω 25 50 75 mV",
+    "L368: Hyst Hysteresis VHYS = V(HYS+) -V(HYS-) , RHYS = 0Ω 25 50 75 mV",
+    "L1659: the RHYS pin determines the setting of the internal reference voltage. When no resistor is present the internal",
+    "L1660: used reference voltage is set to zero (the difference between A and B level is zero, see explanation Using"
+   ]
+  },
+  "how hysteresis is set": {
+   "value": "one resistor per channel between RHYS and RHREF, from zero ohm (most) to open (none); RHREF is connected to VEE inside, and the resistor must not go anywhere else",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L1657: The LMH7322 offers the possibility to introduce hysteresis by connecting a resistor between the RHYS pin and",
+    "L1658: the RHREF pin. This hysteresis setting resistor may vary between zero ohm and infinite. The current drawn from",
+    "L1667: variations in the hysteresis level are avoided, the RHREF and VEE are connected internally within the LMH7322.",
+    "L1668: Therefore, the hysteresis resistor should only be connected between RHYS and RHREF or left open if no",
+    "L1026: 6. RHYSA Hysteresis Resistor part A The hysteresis voltage is determined by connecting a resistor from this",
+    "L1027: pin to RHREFA."
+   ]
+  },
+  "hysteresis against resistor (graph)": {
+   "value": {
+    "0": 58,
+    "2.5 kohm": 32,
+    "5 kohm": 21,
+    "10 kohm": 11,
+    "16 kohm": 6,
+    "32 kohm": 1
+   },
+   "unit": "mV",
+   "cond": "read from figure 16 (hysteresis voltage against hysteresis resistor; the same plot is figure 33), +/- 3 mV; VCM = 300 mV, 25 C, one curve for VS = 2.7 V, 5 V and 12 V",
+   "cite": [
+    "L717: Hysteresis Voltage vs. Hysteresis Resistor",
+    "L747: Figure 16.",
+    "L1693: Figure 33. Hysteresis Voltage vs. Hysteresis Resistor"
+   ]
+  },
+  "input voltage (common-mode) range": {
+   "value": "VEE - 0.2 V to VCCI - 1.5 V",
+   "unit": "V",
+   "min": "VEE - 0.2",
+   "max": "VCCI - 1.5",
+   "cond": "for CMRR of 50 dB or more; the same at 12 V, 5 V and 2.7 V. Table 2 says the inputs take 200 mV below VEE to 2 V below VCCI. Absolute maximum VEE - 0.2 V to VCCI + 0.2 V",
+   "cite": [
+    "L260: VRI Input Voltage Range for CMRR ≥ 50 dB VEE−0.2 VCCI−1.5 V",
+    "L164: VRI Input Voltage Range for CMRR ≥ 50 dB VEE−0.2 VCCI−1.5 V",
+    "L362: VRI Input Voltage Range for CMRR ≥ 50 dB VEE−0 VCCI− V",
+    "L363: .2 1.5",
+    "L1028: 7. INA- Negative Input part A Input for analog voltages between 200 mV below VEEA and 2V below",
+    "L1029: VCCIA.",
+    "L99: Voltage at Input Pins VEE-0.2V to VCCI + 0.2V",
+    "L765: inputs have a common mode voltage range that extends 200 mV below the negative supply voltage thus allowing"
+   ]
+  },
+  "input differential voltage range": {
+   "value": 1,
+   "unit": "V",
+   "min": -1,
+   "max": 1,
+   "cond": "the range in which the input clamp is not working; absolute maximum +/-13 V, with the clamp current then flowing through the protection resistors",
+   "cite": [
+    "L261: VRID Input Differential Voltage Range −1 +1 V",
+    "L878: VRID Input Differential Voltage Range Differential voltage between positive and negative input at which the input clamp",
+    "L879: is not working. The difference can be as high as the supply voltage but excessive",
+    "L880: input currents are flowing through the clamp diodes and protection resistors.",
+    "L98: Differential Voltage at Input Pins ±13V"
+   ]
+  },
+  "input bias current": {
+   "value": -2.6,
+   "unit": "uA",
+   "typ": -2.6,
+   "min": -5,
+   "max": null,
+   "cond": "VIN differential = 0 V, RHYS = 8 kohm, biased at VCM; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C. -2.9 uA typical at 12 V, -2.5 uA at 2.7 V. Input offset current 40 nA typical, -250 to +250 nA; 0.3 nA/C. Figure 12 (graph) shows about -2 uA at -40 C to -3.2 uA at 125 C",
+   "cite": [
+    "L254: IB Input Bias Current VIN Differential = 0V; RHYS = 8 kΩ −5 −2.6 µA",
+    "L158: IB Input Bias Current VIN Differential = 0V; RHYS = 8 kΩ −5 −2.9 µA",
+    "L357: IB Input Bias Current VIN Differential = 0V; RHYS = 8 kΩ Biased at VCM −5 −2.5 µA",
+    "L256: IOS Input Offset Current VIN Differential = 0V −250 40 +250 nA",
+    "L257: TC IOS Input Offset Current TC VIN Differential = 0V 0.3 nA/°C",
+    "L639: Bias Current vs. Temperature"
+   ]
+  },
+  "input capacitance": {
+   "value": null,
+   "unit": "pF",
+   "cond": "no input capacitance is given anywhere",
+   "cite": "not in the data sheet: looked for 'capacitance' and 'pF' in the tables and the input topology section"
+  },
+  "output type and its supply": {
+   "value": "RSPECL (reduced-swing PECL): two complementary open emitter followers per channel, referenced to that channel's VCCO pin. High is VCCO - 1.1 V and low is VCCO - 1.5 V, so the standard is chosen by VCCO: 5 V gives RSPECL (3.9 V / 3.5 V), ground gives RSECL (-1.1 V / -1.5 V) with a negative VEE, and 2.5 V gives LVDS-compatible levels (1.4 V / 1.0 V). Each output needs 50 ohm to VT = VCCO - 2 V or a resistor to VEE. VCCO and VCCI are separate pins and may differ; both must be 2.7 to 12 V above VEE",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L825: The output stage of the LMH7322 is built using two emitter followers, which are referenced to the VCCO (see",
+    "L826: Figure 18.) Each of the output transistors is active when a current is flowing through any external output resistor",
+    "L1018: the input pin. This allows output levels of different logic families.",
+    "L1061: 19. QB Inverted Output part B Output levels are determined by the choice of VCCOB.",
+    "L292: VOH Output Voltage High VCCO−1.1 mV",
+    "L294: VOL Output Voltage Low VCCO−1.5 mV",
+    "L47: VOH = 3.9V VT = VCCO-2V",
+    "L48: VOL = 3.5V",
+    "L1178: the low level is 1.5V below this supply. The output levels are now −1100 mV for the logic ‘1’ and −1500 mV for",
+    "L1216: VCCO to 2.5V. As discussed before the output levels are now at VCCO –1.1V for the logic ‘1’ and at VCCO −1.5V for",
+    "L1217: the logic ‘0’. These levels of 1000 mV and 1400 mV comply with the LVDS levels. As can be seen in this setup,",
+    "L828: the outputs is done by connecting the emitters to a termination voltage which lies 2V below the VCCO. In this case",
+    "L1126: output resistor to a termination voltage or to the negative rail as can be seen on the front page in the Typical",
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L18: RSPECL compatible. When used in combination with",
+    "L19: a VCCO supply voltage of 2.5V the outputs have LVDS"
+   ]
+  },
+  "output levels": {
+   "value": {
+    "VOH": "VCCO - 1.1 V",
+    "VOL": "VCCO - 1.5 V"
+   },
+   "unit": "V",
+   "cond": "typical only, no limits; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C; the same expressions at 12 V and 2.7 V",
+   "cite": [
+    "L292: VOH Output Voltage High VCCO−1.1 mV",
+    "L294: VOL Output Voltage Low VCCO−1.5 mV",
+    "L177: VOH Output Voltage High VIN Differential = 50 mV VCCO−1.1 mV",
+    "L179: VOL Output Voltage Low VIN Differential = 50 mV VCCO−1.5 mV",
+    "L377: VOH Output Voltage High VCCO−1.1 mV",
+    "L379: VOL Output Voltage Low VCCO−1.5 mV"
+   ]
+  },
+  "output differential voltage VOD": {
+   "value": 355,
+   "unit": "mV",
+   "cond": "typical only; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = 1 kohm, TJ = 25 C. 360 mV at 12 V, 350 mV at 2.7 V. The text speaks of a 400 mV swing",
+   "cite": [
+    "L296: VOD Output Voltage Differential 355 mV",
+    "L181: VOD Output Voltage Differential VIN Differential = 50 mV 360 mV",
+    "L381: VOD Output Voltage Differential 350 mV",
+    "L862: The output voltages for ‘1’ and ‘0’ have a difference of approximately 400 mV and are respectively 1.1V (for the"
+   ]
+  },
+  "LVDS levels and what they need": {
+   "value": {
+    "VOH": 1.4,
+    "VOL": 1.0,
+    "common mode (mid-point, arithmetic)": 1.2,
+    "VCCO": 2.5
+   },
+   "unit": "V",
+   "cond": "VCCO = 2.5 V only; the data sheet's circuit (figure 24) has VCCI = 5 V and VEE = -5 V. No LVDS common-mode or differential limits are specified, only these typical levels",
+   "cite": [
+    "L1215: As seen in Figure 24, the LMH7322 can be configured to create LVDS levels. This is done by connecting the",
+    "L1216: VCCO to 2.5V. As discussed before the output levels are now at VCCO –1.1V for the logic ‘1’ and at VCCO −1.5V for",
+    "L1217: the logic ‘0’. These levels of 1000 mV and 1400 mV comply with the LVDS levels. As can be seen in this setup,",
+    "L1230: VOH = 1.4V",
+    "L1231: VOL = 1.0V",
+    "L1249: Figure 24. ANALOG TO LVDS",
+    "L762: outputs, and is compatible with LVDS (Low Voltage Differential Signaling) if VCCO is set to 2.5V. The use of"
+   ]
+  },
+  "output load current": {
+   "value": {
+    "high": 18,
+    "low": 10
+   },
+   "unit": "mA",
+   "cond": "per output into 50 ohm to VT = VCCO - 2 V (the data sheet's example at VCCO = 2.5 V); with 400 ohm to -5 V instead, 16 mA and 15 mA. Absolute maximum output current 25 mA",
+   "cite": [
+    "L835: 2.5V is used and a VT of VCCO-2V and a negative supply of −5V. When connecting the outputs through a 50Ω",
+    "L836: resistor to the VT, the output currents for the high and the low state are respectively 18 mA and 10 mA.",
+    "L837: Connecting the outputs through a 400Ω resistor to the −5V supply the output currents for the high and the low",
+    "L838: state are respectively 16 mA and 15 mA. Higher resistor values to the VEE will further reduce power consumption",
+    "L101: Current at Output Pins 25mA"
+   ]
+  },
+  "minimum pulse width": {
+   "value": 260,
+   "unit": "ps",
+   "cond": "typical; overdrive +/-50 mV, CL = 2 pF, at 50% of output swing; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 255 ps at 12 V, 265 ps at 2.7 V",
+   "cite": [
+    "L312: Minimum Pulse Width Overdrive = ±50 mV; CL = 2 pF 260 ps",
+    "L313: @ 50% of Output Swing",
+    "L202: Minimum Pulse Width Overdrive = ±50 mV; CL = 2 pF 255 ps",
+    "L401: Minimum Pulse Width Overdrive = ±50 mV; CL = 2 pF 265 ps"
+   ]
+  },
+  "maximum toggle rate": {
+   "value": 3.9,
+   "unit": "Gb/s",
+   "cond": "typical; overdrive +/-50 mV, CL = 2 pF, at 50% of output swing; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 4 Gb/s at 12 V, 3.8 Gb/s at 2.7 V",
+   "cite": [
+    "L310: TR Maximum Toggle Rate Overdrive = ±50 mV; CL = 2 pF 3.9 Gb/s",
+    "L311: @ 50% of Output Swing",
+    "L200: TR Maximum Toggle Rate Overdrive = ±50 mV; CL = 2 pF 4 Gb/s",
+    "L399: TR Maximum Toggle Rate Overdrive = ±50 mV; CL = 2 pF 3.8 Gb/s"
+   ]
+  },
+  "output rise and fall time": {
+   "value": 160,
+   "unit": "ps",
+   "cond": "typical, 20% to 80%, overdrive 100 mV, CL = 2 pF; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C. 155 ps at 12 V, 165 ps at 2.7 V",
+   "cite": [
+    "L331: tr Output Rise Time (20%–80%) Overdrive = 100 mV; CL = 2 pF 160 ps",
+    "L332: tf Output Fall Time (20%–80%) Overdrive = 100 mV; CL = 2 pF 160 ps",
+    "L240: tr Output Rise Time (20%–80%) Overdrive = 100 mV; CL = 2 pF 155 ps",
+    "L439: tr Output Rise Time (20%–80%) Overdrive = 100 mV; CL = 2 pF 165 ps"
+   ]
+  },
+  "random jitter": {
+   "value": 572,
+   "unit": "fs rms",
+   "cond": "typical; overdrive +/-100 mV, CL = 2 pF, 140 MHz, 10 Hz to 20 MHz; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C",
+   "cite": [
+    "L314: tjitter_RMS RMS Random Jitter Overdrive = ±100 mV; CL = 2 pF 572 fs",
+    "L315: Center Frequency = 140 MHz",
+    "L316: Bandwidth = 10 Hz–20 MHz"
+   ]
+  },
+  "latch timing": {
+   "value": {
+    "setup": 95,
+    "hold": 29,
+    "latch to output": 893
+   },
+   "unit": "ps",
+   "cond": "typical; VCCI = VCCO = 5 V, VEE = 0 V, RL = 50 ohm to VCCO - 2 V, VCM = 300 mV, RHYS = none, TJ = 25 C",
+   "cite": [
+    "L333: tsLE Latch Setup Time 95 ps",
+    "L334: thLE Latch Hold Time 29 ps",
+    "L335: tPD_LE Latch to Output Delay Time 893 ps"
+   ]
+  },
+  "supply range": {
+   "value": "2.7 to 12",
+   "unit": "V",
+   "min": 2.7,
+   "max": 12,
+   "cond": "each VCCx - VEE, single or split supplies; absolute maximum 13.2 V",
+   "cite": [
+    "L124: Supply Voltage (VCCx–VEE) 2.7V to 12V",
+    "L97: Supply Voltages (VCCx–VEE) 13.2V",
+    "L768: 12V, while using single or dual supply voltages. This is a very useful feature because it provides a flexible way to"
+   ]
+  },
+  "supply current": {
+   "value": 22.1,
+   "unit": "mA per channel",
+   "value_by_rail": {
+    "VCCI typ": 6.3,
+    "VCCI max": 12,
+    "VCCO typ": 15.8,
+    "VCCO max": 25
+   },
+   "cond": "value is the sum of the two typical rows at 5 V (arithmetic); load current excluded; maxima at the temperature extremes (10 and 20 mA at 25 C). The introduction says 23 mA at 5 V per comparator",
+   "cite": [
+    "L298: IVCCI VCCI Supply Current/ Channel 6.3 10 mA",
+    "L299: 12",
+    "L300: IVCCO VCCO Supply Current/ Channel Load Current Excluded 15.8 20 mA",
+    "L301: 25",
+    "L771: supply current is 23 mA at 5V (per comparator, load current excluded.) The LMH7322 is available in a 24-Pin"
+   ]
+  },
+  "thermal resistance junction to ambient": {
+   "value": 38,
+   "unit": "C/W",
+   "cond": "24-pin WQFN, soldered to a board",
+   "cite": "L129: 24-Pin WQFN 38°C/W"
+  }
+ },
+ "notes": "The data sheet is in the old National format: no numbered pin table at the front, only Figure 3 (a drawing) and Table 2 in the application section; both were used, and the overbars were read from the rendered page 7. Names with an overbar are written with _N here. The three sets of tables are for 12 V, 5 V and 2.7 V with VEE = 0 V; the typical curves are taken at VCCI = +5 V, VCCO = +3.3 V, VEE = -5 V. Limits in bold in the PDF (the second number of a pair, on the line below) apply at the temperature extremes. Graph readings are mine, from the rendered pages 8 to 10."
+}

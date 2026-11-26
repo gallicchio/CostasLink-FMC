@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "CostasLink-FMC") (type "KiCad") (uri "${KIPRJMOD}/lib/CostasLink-FMC.kicad_sym") (options "") (descr "Every symbol this board uses; written by gen/draw.py"))
+)

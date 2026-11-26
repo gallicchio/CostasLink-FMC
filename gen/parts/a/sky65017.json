@@ -1,0 +1,435 @@
+{
+ "key": "sky65017",
+ "value": "SKY65017-70LF",
+ "mpn": "SKY65017-70LF",
+ "maker": "Skyworks Solutions",
+ "lcsc": "C2649469",
+ "datasheet": {
+  "file": "datasheets/rf/sky65017.pdf",
+  "text": "datasheets/txt/sky65017.txt",
+  "doc": "200528J",
+  "date": "2018-12",
+  "url": "https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/101-200/SKY65017_70LF_200528J.pdf",
+  "cite": [
+   "L50: 200528J • Skyworks Proprietary",
+   "L50: December 11, 2018 1"
+  ],
+  "also": {
+   "S-parameters": "datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/301-400/SKY65017_DC_9GHz_S_Parameter.s2p)",
+   "application note": "Skyworks 200942 Rev. B, 'Gain Block Bias Networks' (linked from the product page; read but not saved)"
+  }
+ },
+ "package": {
+  "name": "SOT-89, 4-pin (three leads at 1.50 mm pitch and the tab), body 4.50 x 2.45 mm, 4.15 mm over the leads, 1.50 mm high",
+  "pins": 4,
+  "exposed_pad": "none separate: pin 4 is the tab, ground, and carries the heat (the footprint's 'exposed soldering area')",
+  "kicad_footprint": null,
+  "kicad_note": "Package_TO_SOT_SMD:SOT-89-3 has the right body and the 1.5 mm pitch but only pads 1, 2, 3, its pad 2 being the centre lead and the tab in one piece; the data sheet numbers the tab as pin 4. Both are ground here, so it would serve with pin 4 mapped to pad 2, but the pin count differs, and its lands were not compared with figure 10 (leads 0.42/0.50/0.42 mm wide at 1.50 mm, tab land 1.73 x 2.70 mm)",
+  "cite": [
+   "L22: SOT-89 (4-pin, 1.5 x 4.0 mm) package easily cascaded without external impedance matching networks.",
+   "L43: Figure 2. SKY65017-70LF Pinout Package",
+   "L345: Figure 11. SKY65017-70LF Package Dimensions",
+   "L340: Figure 10. SKY65017-70LF PCB Layout Footprint"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "INPUT",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF input, 50 ohm; carries an internally generated DC voltage: needs a series DC block",
+   "cite": [
+    "L66: 1 INPUT",
+    "L65: RF input with 50 Ω nominal input impedance. An internally generated DC voltage is present at"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L68: 2 GND Ground"
+  },
+  {
+   "num": "3",
+   "name": "OUTPUT",
+   "kind": "pwr",
+   "domain": null,
+   "note": "RF output and DC supply input on one pin: bias current through a choke, RF out through a DC block",
+   "cite": [
+    "L70: 3 OUTPUT",
+    "L69: RF output. DC supply voltage input and RF output with 50 Ω nominal output impedance. The"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "note": "the tab",
+   "cite": "L72: 4 GND Ground"
+  }
+ ],
+ "supplies": {
+  "OUTPUT": {
+   "vmin": 4.5,
+   "vmax": 5.5,
+   "absmax": 6.0,
+   "note": "current-biased: 4.5 to 5.5 V is the voltage that appears at the pin with 100 mA forced ('measured @ P1dB'), not a rail to apply; a stiff 5 V rail needs the maker's 'regulated current source' (Table 5 footnote)",
+   "cite": [
+    "L116: Operating voltage VCC Measured @ P1dB 4.5 5.0 5.5 V",
+    "L78: Supply voltage VCC 6 V",
+    "L267: 1 To ensure that the supply current does not exceed the recommended value, a regulated current"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "OUTPUT": {
+   "typ_ma": 100,
+   "max_ma": null,
+   "abs_max_ma": 120,
+   "cond": "100 mA is the bias the specifications assume, set from outside by the resistor or current source, not a measured typical; no operating maximum is given; 120 mA is the absolute maximum",
+   "cite": [
+    "L106: (IDD = 100 mA, TC = 25 °C, PIN = -10 dBm, Characteristic Impedance [ZO] =",
+    "L80: Supply current ICC 120 mA"
+   ]
+  }
+ },
+ "defaults": "not stated in the data sheet (no control pin; it is on whenever bias current flows into pin 3)",
+ "sequencing": "not stated in the data sheet (one supply; looked for 'sequenc', 'power-up')",
+ "traps": [
+  "L65: An internally generated DC voltage is present at this pin, so an external DC block -- the input pin carries DC: a series capacitor is required at the input as well as at the output",
+  "L71: Supply current is determined by an external resistor connected between the DC power supply and this pin. -- the part is biased by current, through the output pin: the supply must be current-limited by a series resistor, or a current source",
+  "L267: To ensure that the supply current does not exceed the recommended value, a regulated current source should be used to supply the -- on a 5 V rail the resistor is 0 ohm and nothing limits the current: the maker asks for a regulated current source there. With a resistor the rail must be 6 V or more (10 ohm at 6 V)",
+  "the nominal bias, 5.0 V x 100 mA = 500 mW, sits at 98 percent of the absolute maximum dissipation (510 mW at a 25 C case), and 100 mA is 83 percent of the 120 mA maximum current. L81: Power dissipation @ TC = 25 °C PD 510 mW; L80: Supply current ICC 120 mA; L106: (IDD = 100 mA, TC = 25",
+  "absolute maximum RF input is only +10 dBm, about 10 dB above the drive that reaches P1dB (+20 dBm out at 20 dB gain, at 2 GHz). L79: RF input power PIN +10 dBm; L111: 1 dB output compression point OP1dB @ 2 GHz +19 +20 dBm",
+  "gain, noise figure, P1dB and OIP3 are specified at 2 GHz only; nothing is tabulated at 5 to 6 GHz, the VSWR row stops at 5.0 GHz and the graphs of gain and input match stop at 5 GHz. L108: Small signal gain |S21| @ 2 GHz 19 20 22 dB; L110: Noise figure2 NF @ 2 GHz 4.5 5.0 dB; L111: 1 dB output compression point OP1dB @ 2 GHz +19 +20 dBm; L112: Input and output VSWR2 VSWR 0.1 to 5.0 GHz 1.9:1 2.0:1 -",
+  "output match fades toward 6 GHz: about 9.5 dB return loss at 5 GHz and 7 dB at 5.8 to 6 GHz, read from figure 6. L181: Figure 6. Output Return Loss vs Frequency",
+  "the maker's own S-parameter file contradicts the data sheet's graphs above 4 GHz: S21 15.0 dB at 5.8 GHz, input and output return loss 5.1 and 5.8 dB, and Rollett K below 1 from 4.01 to 5.70 GHz (minimum 0.90 at 5.03 GHz); the file states no conditions. Computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p. L155: Figure 3. Small Signal Gain vs Frequency Figure 4. Isolation vs Frequency",
+  "L193: The Evaluation Board is shipped with L3 in place, which shifts an -- the supply decoupling network has a series resonance that can fall in band; the board's L3 (110 nH) is there to move it",
+  "noise figure, bandwidth, VSWR, isolation and flatness are 'not tested in production'. L120: 2 Not tested in production. Verified by design."
+ ],
+ "figures": {
+  "gain at 2 GHz (the only table row)": {
+   "value": 20,
+   "min": 19,
+   "typ": 20,
+   "max": 22,
+   "unit": "dB",
+   "cond": "IDD = 100 mA, TC = 25 C, PIN = -10 dBm, 50 ohm",
+   "sparam_file": 19.8,
+   "cite": [
+    "L108: Small signal gain |S21| @ 2 GHz 19 20 22 dB",
+    "L106: (IDD = 100 mA, TC = 25 °C, PIN = -10 dBm, Characteristic Impedance [ZO] =",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "3 dB gain bandwidth": {
+   "value": 6,
+   "unit": "GHz",
+   "cond": "typical; not tested in production, verified by design",
+   "cite": [
+    "L109: 3 dB gain bandwidth2 BW3DB 6 GHz",
+    "L120: 2 Not tested in production. Verified by design."
+   ]
+  },
+  "gain flatness": {
+   "value": 1.5,
+   "unit": "dB (plus or minus)",
+   "cond": "typical, 10 MHz to 6 GHz; not tested in production",
+   "cite": [
+    "L118: Gain flatness2 10 MHz to 6 GHz ±1.5 dB",
+    "L120: 2 Not tested in production. Verified by design."
+   ]
+  },
+  "gain 5.0 GHz": {
+   "value": 19.5,
+   "unit": "dB",
+   "cond": "read from figure 3 (small signal gain vs frequency, IDD = 100 mA; -40, +25 and +85 C lie within about 1 dB), +/- 0.5 dB; the figure's axis ends at 5 GHz. The maker's S-parameter file gives 2.7 dB less (sparam_file)",
+   "sparam_file": 16.8,
+   "cite": [
+    "L155: Figure 3. Small Signal Gain vs Frequency Figure 4. Isolation vs Frequency",
+    "L125: (IDD = 100 mA, Characteristic Impedance [Zo] = 50 Ω, Unless Otherwise Noted)",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "gain 5.8 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: figure 3 ends at 5 GHz and the table has a row at 2 GHz only; the sheet's only words on 6 GHz are the 6 GHz typical 3 dB bandwidth and the +/-1.5 dB flatness to 6 GHz. The maker's S-parameter file gives the value in sparam_file",
+   "sparam_file": 15.04,
+   "cite": [
+    "L109: 3 dB gain bandwidth2 BW3DB 6 GHz",
+    "L118: Gain flatness2 10 MHz to 6 GHz ±1.5 dB",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "gain 6.0 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet as a number (see gain 5.8 GHz); a 3 dB bandwidth of 6 GHz typ would put it near 17 dB, which is my reading of that line and not a tabulated value. The maker's S-parameter file gives the value in sparam_file",
+   "sparam_file": 14.57,
+   "cite": [
+    "L109: 3 dB gain bandwidth2 BW3DB 6 GHz",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "input and output VSWR, 0.1 to 5.0 GHz": {
+   "value": 1.9,
+   "typ": 1.9,
+   "max": 2.0,
+   "unit": ":1",
+   "cond": "table, 0.1 to 5.0 GHz only; not tested in production. As return loss (my arithmetic): 10.2 dB typ, 9.5 dB at the 2.0:1 limit",
+   "return_loss_dB_typ": 10.16,
+   "return_loss_dB_at_max": 9.54,
+   "cite": [
+    "L112: Input and output VSWR2 VSWR 0.1 to 5.0 GHz 1.9:1 2.0:1 -",
+    "L120: 2 Not tested in production. Verified by design."
+   ]
+  },
+  "input return loss 5.0 GHz": {
+   "value": 13,
+   "unit": "dB",
+   "cond": "read from figure 5 (input return loss vs frequency, IDD = 100 mA, all three temperatures together), +/- 1 dB; the axis ends at 5 GHz. The maker's S-parameter file gives much less (sparam_file)",
+   "sparam_file": 6.11,
+   "cite": [
+    "L181: Figure 5. Input Return Loss vs Frequency Figure 6. Output Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "input return loss 5.8 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: figure 5 ends at 5 GHz and the VSWR row covers 0.1 to 5.0 GHz. The maker's S-parameter file gives the value in sparam_file",
+   "sparam_file": 5.13,
+   "cite": [
+    "L112: Input and output VSWR2 VSWR 0.1 to 5.0 GHz 1.9:1 2.0:1 -",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "input return loss 6.0 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet (see 5.8 GHz). The maker's S-parameter file gives the value in sparam_file",
+   "sparam_file": 5.22,
+   "cite": [
+    "L112: Input and output VSWR2 VSWR 0.1 to 5.0 GHz 1.9:1 2.0:1 -",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "output return loss 5.0 GHz": {
+   "value": 9.5,
+   "unit": "dB",
+   "cond": "read from figure 6 (output return loss vs frequency, IDD = 100 mA), +/- 1 dB; this is below the table's 1.9:1 typical VSWR (10.2 dB)",
+   "sparam_file": 4.68,
+   "cite": [
+    "L181: Figure 6. Output Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "output return loss 5.8 GHz": {
+   "value": 7,
+   "unit": "dB",
+   "cond": "read from figure 6, whose axis alone runs on to 6 GHz, +/- 1 dB",
+   "sparam_file": 5.75,
+   "cite": [
+    "L181: Figure 6. Output Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "output return loss 6.0 GHz": {
+   "value": 7,
+   "unit": "dB",
+   "cond": "read from figure 6 at its right-hand edge, +/- 1 dB",
+   "sparam_file": 5.85,
+   "cite": [
+    "L181: Figure 6. Output Return Loss vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "output P1dB at 2 GHz (the only row)": {
+   "value": 20,
+   "min": 19,
+   "typ": 20,
+   "unit": "dBm",
+   "cond": "IDD = 100 mA, TC = 25 C, PIN = -10 dBm, 50 ohm",
+   "cite": [
+    "L111: 1 dB output compression point OP1dB @ 2 GHz +19 +20 dBm",
+    "L106: (IDD = 100 mA, TC = 25 °C, PIN = -10 dBm, Characteristic Impedance [ZO] ="
+   ]
+  },
+  "output P1dB 5 to 6 GHz": {
+   "value": null,
+   "unit": "dBm",
+   "cond": "not in the data sheet: P1dB is given at 2 GHz only, and there is no graph of it",
+   "cite": "L111: 1 dB output compression point OP1dB @ 2 GHz +19 +20 dBm"
+  },
+  "noise figure at 2 GHz (the only row)": {
+   "value": 4.5,
+   "typ": 4.5,
+   "max": 5.0,
+   "unit": "dB",
+   "cond": "IDD = 100 mA, TC = 25 C, PIN = -10 dBm, 50 ohm; not tested in production, verified by design",
+   "cite": [
+    "L110: Noise figure2 NF @ 2 GHz 4.5 5.0 dB",
+    "L120: 2 Not tested in production. Verified by design."
+   ]
+  },
+  "noise figure 5 to 6 GHz": {
+   "value": null,
+   "unit": "dB",
+   "cond": "not in the data sheet: noise figure is given at 2 GHz only, and there is no graph of it",
+   "cite": "L110: Noise figure2 NF @ 2 GHz 4.5 5.0 dB"
+  },
+  "OIP3 at 2 GHz": {
+   "value": 33,
+   "min": 32,
+   "typ": 33,
+   "unit": "dBm",
+   "cond": "2 GHz, 0 dBm per tone, 10 MHz apart, IDD = 100 mA",
+   "cite": [
+    "L115: Δf = 10 MHz +32 +33 dBm",
+    "L113: @ 2 GHz, PIN = 0 dBm/tone,",
+    "L114: Third order output intercept point OIP3"
+   ]
+  },
+  "reverse isolation": {
+   "value": 23,
+   "unit": "dB",
+   "cond": "typical, 0.1 to 6.0 GHz; not tested in production",
+   "sparam_file_5.8GHz": 25.28,
+   "cite": [
+    "L117: Reverse isolation2 |S12| 0.1 to 6.0 GHz 23 dB",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  },
+  "supply: voltage at the OUTPUT pin": {
+   "value": 5.0,
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "unit": "V",
+   "cond": "'Operating voltage VCC, measured @ P1dB', with IDD = 100 mA forced: the part is biased by current, and this is the voltage that results at pin 3",
+   "cite": [
+    "L116: Operating voltage VCC Measured @ P1dB 4.5 5.0 5.5 V",
+    "L106: (IDD = 100 mA, TC = 25 °C, PIN = -10 dBm, Characteristic Impedance [ZO] =",
+    "L69: The nominal voltage required at this pin is",
+    "L71: listed in Table 3. Supply current is determined by an external resistor connected between the DC"
+   ]
+  },
+  "supply current": {
+   "value": 100,
+   "unit": "mA",
+   "cond": "the bias current at which everything is specified; it is set from outside (resistor or current source), not a measured typical. Absolute maximum 120 mA",
+   "abs_max": 120,
+   "cite": [
+    "L106: (IDD = 100 mA, TC = 25 °C, PIN = -10 dBm, Characteristic Impedance [ZO] =",
+    "L80: Supply current ICC 120 mA",
+    "L71: Supply current is determined by an external resistor connected between the DC power supply and this"
+   ]
+  },
+  "bias resistor": {
+   "value": {
+    "5 V": 0,
+    "6 V": 10,
+    "7 V": 20,
+    "8 V": 30,
+    "9 V": 40,
+    "10 V": 50,
+    "12 V": 70
+   },
+   "unit": "ohm, by supply voltage",
+   "cond": "Table 5, 'Current Limiting Resistor Values', R1 between the supply and the choke, with its minimum power rating 250 mW at 6 V, 500 mW at 7 and 8 V, 1000 mW at 9 and 10 V, 2000 mW at 12 V. The values are (supply - 5 V) / 100 mA. At 5 V the resistor is 0 ohm and the footnote asks for a regulated current source instead",
+   "cite": [
+    "L257: Table 5. Current Limiting Resistor Values",
+    "L260: 51 0 -",
+    "L261: 6 10 250",
+    "L262: 7 20 500",
+    "L263: 8 30 500",
+    "L264: 9 40 1000",
+    "L265: 10 50 1000",
+    "L266: 12 70 2000",
+    "L267: 1 To ensure that the supply current does not exceed the recommended value, a regulated current",
+    "L203: The power supply current, IDD, must be limited can be connected to the RF ports of",
+    "L205: supply or by replacing L3 with resistor R1, the value of which is The very small"
+   ]
+  },
+  "external parts (evaluation board)": {
+   "value": "input and output blocks C1, C2 47 nF; from the supply: bypass C4 47 nF, ferrite L2 (1600 ohm, 1810), L3 110 nH or the resistor R1 in its place, choke L1 33 nH to pin 3; no matching parts",
+   "unit": "",
+   "cond": "Table 4 and figure 8; L3 'shifts an in-band series resonance of the supply decoupling network out-of-band'",
+   "cite": [
+    "L249: C1, C2, C4 47 nF 0603 GRM188R71E473K Murata",
+    "L250: L1 33 nH 0603 0603CS-33NX_LU Coilcraft",
+    "L251: L2 1600 Ω 1810 FBMH4525HM162N-T Taiyo-Yuden",
+    "L252: L3 110 nH 0805 0805CS-111X_L Coilcraft",
+    "L253: R1 See Table 5 0603 Variable Variable",
+    "L242: Figure 8. SKY65017-70LF Evaluation Board Schematic",
+    "L193: The Evaluation Board is shipped with L3 in place, which shifts an",
+    "L194: in-band series resonance of the supply decoupling network",
+    "L22: easily cascaded without external impedance matching networks."
+   ]
+  },
+  "absolute maximum RF input power": {
+   "value": 10,
+   "unit": "dBm",
+   "cond": "",
+   "cite": "L79: RF input power PIN +10 dBm"
+  },
+  "absolute maximum power dissipation": {
+   "value": 510,
+   "unit": "mW",
+   "cond": "at TC = 25 C; the nominal bias, 5.0 V x 100 mA, is 500 mW (my arithmetic)",
+   "cite": [
+    "L81: Power dissipation @ TC = 25 °C PD 510 mW",
+    "L116: Operating voltage VCC Measured @ P1dB 4.5 5.0 5.5 V"
+   ]
+  },
+  "thermal resistance junction to case": {
+   "value": 70,
+   "unit": "C/W",
+   "cond": "listed in the absolute maximum table; 500 mW gives 35 C of rise (my arithmetic)",
+   "cite": "L85: Thermal resistance ΘJC 70 °C/W"
+  },
+  "absolute maximum junction temperature": {
+   "value": 150,
+   "unit": "C",
+   "cond": "operating case temperature -40 to +85 C",
+   "cite": [
+    "L84: Junction temperature TJ +150 °C",
+    "L82: Operating case temperature TC -40 +85 °C"
+   ]
+  },
+  "stability, the maker's statement": {
+   "value": null,
+   "unit": "",
+   "cond": "the data sheet makes no statement on stability and gives no K factor (searched 'stab', 'oscillat'); it says only that the part can be 'easily cascaded without external impedance matching networks'",
+   "cite": "L22: easily cascaded without external impedance matching networks."
+  },
+  "stability from the S-parameter file": {
+   "value": 0.9,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 6401 points 0.001 to 9 GHz: minimum K 0.900 at 5.029 GHz; minimum of mu and mu' 0.838 at 4.679 GHz; 1093 points have K<1 or mu<1, all between 4.01 and 5.704 GHz; K = 0.923 at 5.0, 1.063 at 5.8, 1.132 at 6.0 GHz. So by this file the part is only conditionally stable from about 4.0 to 5.7 GHz. The file's conditions are not stated",
+   "k_at_5.0GHz": 0.923,
+   "k_at_5.8GHz": 1.063,
+   "k_at_6.0GHz": 1.132,
+   "mu_at_5.8GHz": 1.056,
+   "k_below_1_from_GHz": 4.01,
+   "k_below_1_to_GHz": 5.704,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+  },
+  "S-parameter file against the data sheet": {
+   "value": "they agree at 2 GHz (S21 19.80 dB against 20 dB typ) and part company above about 4 GHz: at 5 GHz the file has S21 16.80 dB, S11 -6.11 dB, S22 -4.68 dB where figures 3, 5 and 6 show about 19.5 dB, -13 dB and -9.5 dB; at 5.8 GHz the file has S21 15.04 dB, S11 -5.13 dB, S22 -5.75 dB; at 6.0 GHz S21 14.57 dB",
+   "unit": "",
+   "cond": "which of the two describes the part on a board at 5.8 GHz cannot be settled from the documents: the file states no conditions and the data sheet's graphs stop at 5 GHz",
+   "cite": [
+    "L108: Small signal gain |S21| @ 2 GHz 19 20 22 dB",
+    "L155: Figure 3. Small Signal Gain vs Frequency Figure 4. Isolation vs Frequency",
+    "not in the data sheet: computed from datasheets/rf/sparams/sky65017/SKY65017_DC_9GHz_S_Parameter.s2p (Skyworks' file from the product page; its header says only 'Agilent E8358A ... June 17, 2009': no bias, temperature, fixture or reference plane is stated)"
+   ]
+  }
+ },
+ "notes": "Transcription a. Pin table of the SOT-89 from Table 1, checked against the figure 2 image. The data sheet tabulates RF performance at 2 GHz only; values at 5 GHz and above are graph readings with their uncertainty, or null, each with the value from Skyworks' S-parameter file beside it. That file disagrees with the graphs above about 4 GHz (see the figure 'S-parameter file against the data sheet')."
+}

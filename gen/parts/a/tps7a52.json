@@ -1,0 +1,1202 @@
+{
+  "key": "tps7a52",
+  "value": "TPS7A52-Q1",
+  "mpn": "TPS7A5201QRGRRQ1",
+  "maker": "Texas Instruments",
+  "lcsc": "C523802",
+  "datasheet": {
+    "file": "datasheets/ti/tps7a52.pdf",
+    "text": "datasheets/txt/tps7a52.txt",
+    "doc": "SBVS296B",
+    "date": "2018-06",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a52-q1.pdf"
+  },
+  "package": {
+    "name": "RGR, VQFN-20, 3.5 x 3.5 mm, 0.5 mm pitch, exposed pad 2.05 mm square",
+    "pins": 20,
+    "exposed_pad": "GND: internally connected to GND; connect it to a large-area ground plane and to the GND pins | L219: Connect the thermal pad to a large-area ground plane. The thermal pad is internally connected to GND. | L198: Ground pin. These pins must be connected to ground, the thermal pad, and each other with a low-",
+    "kicad_footprint": "Package_DFN_QFN:QFN-20-1EP_3.5x3.5mm_P0.5mm_EP2x2mm",
+    "cite": [
+      "L2399: TPS7A5201QRGRRQ1 Active Production VQFN (RGR) | 20",
+      "L149: RGR Package",
+      "L150: 3.5-mm × 3.5-mm, 20-Pin VQFN",
+      "L2542: 3.5 x 3.5, 0.5 mm pitch",
+      "L2560: RGR0020A",
+      "L2604: 2.05 0.1",
+      "L2607: 16X 0.5"
+    ]
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L213: OUT 1, 19, 20 O",
+        "L160: OUT 1 15 IN"
+      ]
+    },
+    {
+      "num": "2",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L204: 2, 6, 7, 9,",
+        "L162: NC 2 14 EN"
+      ]
+    },
+    {
+      "num": "3",
+      "name": "FB",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L196: FB 3 I",
+        "L164: FB 3 Thermal 13 NR/SS"
+      ]
+    },
+    {
+      "num": "4",
+      "name": "PG",
+      "kind": "od",
+      "domain": "IN",
+      "cite": [
+        "L216: PG 4 O",
+        "L166: PG 4 12 BIAS"
+      ]
+    },
+    {
+      "num": "5",
+      "name": "DNC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L191: DNC 5 — Do not connect",
+        "L168: DNC 5 11 NC"
+      ]
+    },
+    {
+      "num": "6",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L204: 2, 6, 7, 9,",
+        "L175: NC NC",
+        "L170: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "7",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L204: 2, 6, 7, 9,",
+        "L175: NC NC",
+        "L170: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "8",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L199: GND 8, 18 —",
+        "L176: GND",
+        "L170: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "9",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L204: 2, 6, 7, 9,",
+        "L177: NC NC",
+        "L170: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "10",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L206: 10, 11",
+        "L177: NC NC",
+        "L170: 6 7 8 9 10"
+      ]
+    },
+    {
+      "num": "11",
+      "name": "NC",
+      "kind": "nc",
+      "domain": null,
+      "cite": [
+        "L205: NC — No internal connection",
+        "L206: 10, 11",
+        "L168: DNC 5 11 NC"
+      ]
+    },
+    {
+      "num": "12",
+      "name": "BIAS",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L188: BIAS 12 I",
+        "L166: PG 4 12 BIAS"
+      ]
+    },
+    {
+      "num": "13",
+      "name": "NR/SS",
+      "kind": "ana",
+      "domain": null,
+      "cite": [
+        "L209: NR/SS 13 —",
+        "L164: FB 3 Thermal 13 NR/SS"
+      ]
+    },
+    {
+      "num": "14",
+      "name": "EN",
+      "kind": "in",
+      "domain": "IN",
+      "cite": [
+        "L193: EN 14 I",
+        "L162: NC 2 14 EN"
+      ]
+    },
+    {
+      "num": "15",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L202: IN 15-17 I",
+        "L160: OUT 1 15 IN"
+      ]
+    },
+    {
+      "num": "16",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L202: IN 15-17 I",
+        "L153: OUT OUT GND IN IN",
+        "L158: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "17",
+      "name": "IN",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L202: IN 15-17 I",
+        "L153: OUT OUT GND IN IN",
+        "L158: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "18",
+      "name": "GND",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L199: GND 8, 18 —",
+        "L153: OUT OUT GND IN IN",
+        "L158: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "19",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L213: OUT 1, 19, 20 O",
+        "L153: OUT OUT GND IN IN",
+        "L158: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "20",
+      "name": "OUT",
+      "kind": "pwr",
+      "domain": null,
+      "cite": [
+        "L213: OUT 1, 19, 20 O",
+        "L153: OUT OUT GND IN IN",
+        "L158: 20 19 18 17 16"
+      ]
+    },
+    {
+      "num": "EP",
+      "name": "EP",
+      "kind": "gnd",
+      "domain": null,
+      "cite": [
+        "L219: Connect the thermal pad to a large-area ground plane. The thermal pad is internally connected to GND.",
+        "L218: Thermal Thermal"
+      ]
+    }
+  ],
+  "supplies": {
+    "IN": {
+      "vmin": 1.1,
+      "vmax": 6.5,
+      "absmax": 7.0,
+      "cite": [
+        "L263: VIN Input supply voltage range 1.1 6.5 V",
+        "L235: IN, BIAS, PG, EN –0.3 7.0"
+      ]
+    },
+    "BIAS": {
+      "vmin": 3.0,
+      "vmax": 6.5,
+      "absmax": 7.0,
+      "cite": [
+        "L265: VBIAS Bias supply voltage range 3.0 6.5 V",
+        "L235: IN, BIAS, PG, EN –0.3 7.0"
+      ]
+    },
+    "OUT": {
+      "vmin": 0.8,
+      "vmax": 5,
+      "absmax": 7.0,
+      "cite": [
+        "L266: VOUT Output voltage range (2) 0.8 5 V",
+        "L238: OUT (2) –0.3 VIN + 0.3",
+        "L250: (2) The absolute maximum rating is VIN + 0.3 V or 7.0 V, whichever is smaller."
+      ]
+    }
+  },
+  "logic": [
+    {
+      "pins": [
+        "EN"
+      ],
+      "domain": "IN",
+      "vih": {
+        "v": 1.1
+      },
+      "vil": {
+        "v": 0.5
+      },
+      "voh": null,
+      "vol": null,
+      "abs_v": 7.0,
+      "above_rail": null,
+      "off_state": "not stated. Near it: the recommended range of VEN is 0 V to VIN (L267); the pin table says an unused EN must be connected to IN or BIAS (L194); the feature table says there is no sequencing requirement between BIAS, IN, and EN (L1093); the absolute maximum of EN is 7.0 V and is not written relative to VIN (L235)",
+      "clamp_ma": null,
+      "cite": [
+        "L389: VIH(EN) 1.1 V",
+        "L388: EN pin high-level input voltage",
+        "L386: VIL(EN) 0.5 V",
+        "L385: EN pin low-level input voltage",
+        "L235: IN, BIAS, PG, EN –0.3 7.0",
+        "L267: VEN Enable voltage range 0 VIN V",
+        "L381: IEN EN pin current VIN = 6.5 V, VEN = 0 V and 6.5 V –0.5 0.5 µA"
+      ]
+    },
+    {
+      "pins": [
+        "PG"
+      ],
+      "domain": "IN",
+      "vih": null,
+      "vil": null,
+      "voh": null,
+      "vol": {
+        "v": 0.4
+      },
+      "abs_v": 7.0,
+      "above_rail": null,
+      "off_state": "not stated for the supplies at 0 V; the sheet says only when PG is valid | L1619: The state of PG is only valid when the device operates above the minimum supply voltage. During short UVLO",
+      "clamp_ma": null,
+      "cite": [
+        "L395: VOL(PG) PG pin low-level output voltage 0.4 V",
+        "L394: VOUT < VIT(PG), IPG = –1 mA",
+        "L397: Ilkg(PG) PG pin leakage current VOUT > VIT(PG), VPG = 6.5 V 1 µA",
+        "L235: IN, BIAS, PG, EN –0.3 7.0",
+        "L242: PG (sink current into device) 5 mA",
+        "L1293: The PG signal is an open-drain digital output that requires a pullup resistor to a voltage source and is active high."
+      ]
+    }
+  ],
+  "current": {
+    "IN": {
+      "typ_ma": 3,
+      "max_ma": 4,
+      "cond": "GND pin current (the sheet gives no separate IN current and no figure at zero load): VIN = 6.5 V, IOUT = 5 mA. At VIN = 1.4 V, IOUT = 2 A: 3.7 typ, 5 max. Shutdown (PG open, VIN = 6.5 V, VEN = 0.5 V): 0.025 max",
+      "cite": [
+        "L377: VIN = 6.5 V, IOUT = 5 mA 3 4",
+        "L379: IGND GND pin current VIN = 1.4 V, IOUT = 2 A 3.7 5",
+        "L380: Shutdown, PG = open, VIN = 6.5 V, VEN = 0.5 V 25 µA"
+      ]
+    },
+    "BIAS": {
+      "typ_ma": 2.3,
+      "max_ma": 3.5,
+      "cond": "VIN = 1.1 V, VBIAS = 6.5 V, VOUT(nom) = 0.8 V, IOUT = 2 A",
+      "cite": [
+        "L383: IBIAS BIAS pin current 2.3 3.5 mA",
+        "L382: VIN = 1.1 V, VBIAS = 6.5 V,",
+        "L384: VOUT(nom) = 0.8 V, IOUT = 2 A"
+      ]
+    },
+    "OUT": {
+      "typ_ma": null,
+      "max_ma": null,
+      "cond": "OUT is the regulator's output, not a supply input: it draws no supply current. Rated output current 0 to 2 A",
+      "cite": "L268: IOUT Output current 0 2 A"
+    }
+  },
+  "defaults": "The output is off until IN (and BIAS, when IN is below 1.4 V) is above its UVLO and EN is high; while EN or UVLO is low the output is actively discharged through a resistor of several hundred ohms. PG is open drain: low until VOUT reaches VIT(PG), then high impedance. The output ramps with the NR/SS capacitor (soft start) | L1283: When either EN or UVLO is low, the device connects a resistor of several hundred ohms from VOUT to GND, | L1294: The PG circuit sets the PG pin into a high-impedance state to indicate that the power is good. | L1635: Region A: The device does not turn on until the input reaches the UVLO rising threshold. | L1255: EN = 0 Off On | L1219: The external capacitor at the NR/SS pin (CNR/SS), as shown in Figure 40, sets the output start-up time by setting",
+  "sequencing": "No sequencing requirement between BIAS, IN and EN (feature table). BIAS is required only when VIN is below 1.4 V, and then must be at least 3.0 V. The recommended operating table limits VEN to VIN | L1093: No sequencing requirement between BIAS, IN, and EN | L282: BIAS supply is required when the VIN supply is below 1.4 V. Conversely, no BIAS supply is required when the VIN supply is higher than | L1932: input supply is less than 1.4 V, then a bias rail of at least 3.0 V must be used. | L267: VEN Enable voltage range 0 VIN V",
+  "traps": [
+    "L194: device. If enable functionality is not required, this pin must be connected to IN or BIAS. => an unused EN is tied to IN or BIAS, it must not be left open (no internal pull-up or pull-down is described). The recommended operating table gives the EN range as 0 V to VIN (line 267), which a tie to a BIAS rail above VIN would exceed: the sheet is not consistent here. The absolute maximum of EN is 7.0 V whatever VIN is",
+    "L267: VEN Enable voltage range 0 VIN V IOUT Output current 0 2 A CIN Input capacitor 10 22 µF => the recommended maximum on EN is VIN itself (first row quoted; the rows that follow are IOUT and CIN): do not drive EN above IN in normal operation",
+    "L189: A 10-µF capacitor or larger must be connected between this pin and ground. If not used, this pin must be left floating or tied to ground. => BIAS needs 10 uF or more to ground when used; an unused BIAS pin is left floating or grounded, it is not tied to IN by instruction",
+    "L282: BIAS supply is required when the VIN supply is below 1.4 V. Conversely, no BIAS supply is required when the VIN supply is higher than => with VIN below 1.4 V a BIAS rail (3.0 V to 6.5 V) is mandatory; at 1.4 V and above it is optional and helps for VIN up to 2.2 V",
+    "L191: DNC 5 — Do not connect Enable pin. Driving this pin to logic high enables the device; driving this pin to logic low disables the => pin 5 (DNC) must be left unconnected: no net at all, not ground (the words after 'Do not connect' are the next table row, EN). Pins 2, 6, 7, 9, 10, 11 are NC with 'No internal connection'",
+    "L198: Ground pin. These pins must be connected to ground, the thermal pad, and each other with a low- => (sentence ends 'impedance connection.') both GND pins (8, 18) and the thermal pad are joined to ground at the part",
+    "L219: Connect the thermal pad to a large-area ground plane. The thermal pad is internally connected to GND. => the exposed pad is the GND net and is the main heat path: solder it to a ground plane",
+    "L1415: The TPS7A52-Q1 is designed and characterized for operation with ceramic capacitors of 22 µF or greater (10 µF or greater of capacitance) at the output and 10 µF or greater (5 µF or greater of capacitance) at the input. Use at => stability needs a ceramic output capacitor of 22 uF or more with at least 10 uF of real capacitance after derating, and 10 uF or more (5 uF real) at the input; the sheet says to derate ceramics by at least 50 percent, more at 5 V",
+    "L212: Regulated output pin. A 22-µF or larger ceramic capacitor (10 µF or greater of capacitance) from OUT to => (continues 'ground is required for stability and must be placed as close to the output as possible') the output capacitor is a stability requirement, not an option",
+    "L1286: Current flows from the output to the input (reverse current) when VOUT > VIN, which can cause damage to the device (when VOUT > VIN + 0.3 V). => reverse current (OUT above IN) can destroy the part once VOUT exceeds VIN by 0.3 V: there is no reverse-current protection",
+    "L1735: • The output is biased when the input supply is not established => an output held up (pre-biased, or by a large COUT or another rail) while IN is absent or lower is one of the listed reverse-current damage cases; the sheet's remedy is external protection such as a Schottky diode from OUT to IN (Figure 46)",
+    "L1737: If an excessive reverse current flow is expected in the application, then external protection must be used to => (continues 'protect the device') external protection is required wherever OUT can sit above IN",
+    "L250: (2) The absolute maximum rating is VIN + 0.3 V or 7.0 V, whichever is smaller. => absolute maximum of OUT: VIN + 0.3 V or 7.0 V, whichever is smaller",
+    "L1611: For proper operation of the power-good circuit, the pullup resistor value must be between 10 kΩ and 100 kΩ. The => PG pull-up must be 10 kohm to 100 kohm; no recommended PG voltage is given (leakage is tested at VPG = 6.5 V, absolute maximum 7.0 V, absolute maximum sink current 5 mA)",
+    "L1615: Using a large CFF with a small CNR/SS causes the power-good signal to incorrectly indicate that the output voltage => (continues 'has settled during turnon') a feed-forward capacitor delays FB, which PG monitors: PG can report good too early. Line 1616 then says 'The CFF time constant must be greater than the soft-start time constant for proper operation of the PG during start-up', which reads oddly against the first sentence; transcribed as printed",
+    "L1093: Low-noise, high-PSRR output No sequencing requirement between BIAS, IN, and EN => IN, BIAS and EN may come up in any order (feature table, system start-up column)",
+    "L1094: Power-good output Thermal shutdown Fast transient response Start-up with negative bias on OUT => the feature table lists start-up with a NEGATIVE bias on OUT; a positive pre-bias on OUT is not discussed anywhere except as a reverse-current hazard when it exceeds VIN + 0.3 V",
+    "L1681: For this device, dropout voltage increases exponentially when the input voltage nears its maximum operating voltage because the charge pump is internally clamped to 8.0 V. => dropout rises steeply as VIN approaches its maximum (charge pump clamped at 8.0 V): the RGR table gives 157 mV typ, 300 mV max at VIN = 5.5 V against 103 mV typ, 190 mV max at 1.4 V",
+    "L1573: This resistive network must provide a current equal to or greater than 5 µA for dc accuracy. => the feedback divider must carry at least 5 uA; R1 of 12.1 kohm is recommended for noise and PSRR",
+    "L1450: For low-noise applications, a 10-nF to 1-µF CNR/SS is recommended. => no maximum NR/SS capacitor is stated; 1 uF is the largest value the sheet recommends. The capacitor also sets the soft-start time (0.8 V x CNR/SS / INR/SS)",
+    "L1285: Do not rely on the active discharge circuit for discharging large output capacitors when the input voltage drops => (continues 'below the targeted output voltage') the internal discharge resistor is not a way to empty a large output capacitor when IN collapses: that case is reverse current",
+    "L1628: downward line transient below approximately 0.8 V causes the UVLO to assert for a short time; however, the => a fast dip of VIN below about 0.8 V may assert UVLO only briefly and leave the internal circuits not fully reset; the sheet's remedies are more input capacitance or a BIAS rail",
+    "L1325: Continuously operating in these fault conditions or above a junction temperature of 140°C is not recommended because the long-term reliability of the device is reduced. => the 150 C junction rating is not for continuous use: above 140 C, or in current limit, long-term reliability is reduced",
+    "L1419: a fast current transient can cause VIN to ring above the absolute maximum voltage rating and damage the device. => with an inductive input feed, load steps can ring VIN above the 7.0 V absolute maximum; add input capacitance"
+  ],
+  "figures": {
+    "IN recommended range": {
+      "value": [
+        1.1,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "1.1 V only with BIAS; without BIAS the minimum is 1.4 V (footnote 1 of the table)",
+      "cite": [
+        "L263: VIN Input supply voltage range 1.1 6.5 V",
+        "L282: BIAS supply is required when the VIN supply is below 1.4 V. Conversely, no BIAS supply is required when the VIN supply is higher than"
+      ]
+    },
+    "IN range without BIAS (features list)": {
+      "value": [
+        1.4,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "page 1",
+      "cite": "L23: Without BIAS: 1.4 V to 6.5 V"
+    },
+    "IN range with BIAS (features list)": {
+      "value": [
+        1.1,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "page 1",
+      "cite": "L24: With BIAS: 1.1 V to 6.5 V"
+    },
+    "BIAS recommended range": {
+      "value": [
+        3.0,
+        6.5
+      ],
+      "unit": "V; min, max",
+      "cond": "required when VIN is below 1.4 V; may be left floating or grounded if not used",
+      "cite": [
+        "L265: VBIAS Bias supply voltage range 3.0 6.5 V",
+        "L190: If not used, this pin must be left floating or tied to ground."
+      ]
+    },
+    "VIN below which BIAS is required": {
+      "value": 1.4,
+      "unit": "V",
+      "cond": "BIAS supply is required when VIN is below 1.4 V; not required at or above 1.4 V; it helps dc and ac performance for VIN up to 2.2 V",
+      "cite": [
+        "L282: BIAS supply is required when the VIN supply is below 1.4 V. Conversely, no BIAS supply is required when the VIN supply is higher than",
+        "L283: or equal to 1.4 V. A BIAS supply helps improve dc and ac performance for VIN ≤ 2.2 V.",
+        "L1932: input supply is less than 1.4 V, then a bias rail of at least 3.0 V must be used."
+      ]
+    },
+    "IN, BIAS, PG, EN absolute maximum": {
+      "value": [
+        -0.3,
+        7.0
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L235: IN, BIAS, PG, EN –0.3 7.0"
+    },
+    "IN, BIAS, PG, EN absolute maximum, pulsed": {
+      "value": [
+        -0.3,
+        7.5
+      ],
+      "unit": "V; min, max",
+      "cond": "5% duty cycle, pulse duration = 200 us",
+      "cite": "L236: IN, BIAS, PG, EN (5% duty cycle, pulse duration = 200 µs) –0.3 7.5"
+    },
+    "OUT absolute maximum above VIN": {
+      "value": 0.3,
+      "unit": "V above VIN, max; and never above 7.0 V (min -0.3 V)",
+      "cond": "the smaller of VIN + 0.3 V and 7.0 V",
+      "cite": [
+        "L238: OUT (2) –0.3 VIN + 0.3",
+        "L250: (2) The absolute maximum rating is VIN + 0.3 V or 7.0 V, whichever is smaller."
+      ]
+    },
+    "NR/SS, FB absolute maximum": {
+      "value": [
+        -0.3,
+        3.6
+      ],
+      "unit": "V; min, max",
+      "cond": "",
+      "cite": "L239: NR/SS, FB –0.3 3.6"
+    },
+    "PG sink current absolute maximum": {
+      "value": 5,
+      "unit": "mA max",
+      "cond": "sink current into device",
+      "cite": "L242: PG (sink current into device) 5 mA"
+    },
+    "EN recommended range": {
+      "value": [
+        0,
+        null
+      ],
+      "unit": "V; min, max: the maximum is written as VIN",
+      "cond": "recommended operating conditions",
+      "cite": "L267: VEN Enable voltage range 0 VIN V"
+    },
+    "junction temperature, recommended": {
+      "value": [
+        -40,
+        150
+      ],
+      "unit": "C; min, max",
+      "cond": "",
+      "cite": "L280: TJ Operating junction temperature –40 150 °C"
+    },
+    "output voltage range, recommended operating conditions": {
+      "value": [
+        0.8,
+        5
+      ],
+      "unit": "V; min, max",
+      "cond": "adjustable with an external divider; does not include device accuracy or resistor accuracy",
+      "cite": [
+        "L266: VOUT Output voltage range (2) 0.8 5 V",
+        "L284: (2) This output voltage range does not include device accuracy or accuracy of the feedback resistors."
+      ]
+    },
+    "output voltage range, electrical characteristics": {
+      "value": [
+        0.8,
+        5.2
+      ],
+      "unit": "V; min, max",
+      "cond": "VIN = 1.4 V or VOUT(nom) + 0.4 V whichever is greater, VBIAS open, VOUT(nom) = 0.8 V, VEN = 1.1 V, CIN = 10 uF, COUT = 22 uF, TJ -40 to 150 C unless noted; typ at 25 C",
+      "cite": "L327: Range 0.8 5.2 V"
+    },
+    "output accuracy, without BIAS, TJ -40 to 150 C": {
+      "value": [
+        -2.0,
+        1.0
+      ],
+      "unit": "%; min, max",
+      "cond": "0.8 V <= VOUT <= 5.15 V, 5 mA <= IOUT <= 2 A, over VIN",
+      "cite": [
+        "L329: Accuracy –2.0% 1.0%",
+        "L328: 0.8 V ≤ VOUT ≤ 5.15 V, 5 mA ≤ IOUT ≤ 2 A, over",
+        "L330: VIN , –40℃ < TJ < 150℃"
+      ]
+    },
+    "output accuracy, with BIAS, TJ -40 to 150 C": {
+      "value": [
+        -1.75,
+        0.75
+      ],
+      "unit": "%; min, max",
+      "cond": "VIN = 1.1 V, 5 mA <= IOUT <= 2 A, 3.0 V <= VBIAS <= 6.5 V",
+      "cite": [
+        "L332: –1.75% 0.75%",
+        "L331: Accuracy with VIN = 1.1 V, 5 mA ≤ IOUT ≤ 2 A, 3.0 V ≤ VBIAS ≤",
+        "L333: VOUT Output voltage BIAS 6.5 V, –40℃ < TJ < 150℃"
+      ]
+    },
+    "output accuracy, without BIAS, TJ -40 to 125 C": {
+      "value": [
+        -1,
+        1
+      ],
+      "unit": "%; min, max",
+      "cond": "0.8 V <= VOUT <= 5.15 V, 5 mA <= IOUT <= 2 A, over VIN",
+      "cite": [
+        "L334: Accuracy 0.8 V ≤ VOUT ≤ 5.15 V, 5 mA ≤ IOUT ≤ 2 A, over –1% 1%",
+        "L335: VIN, –40℃ < TJ < 125℃"
+      ]
+    },
+    "output accuracy, with BIAS, TJ -40 to 125 C": {
+      "value": [
+        -0.75,
+        0.75
+      ],
+      "unit": "%; min, max",
+      "cond": "VIN = 1.1 V, 5 mA <= IOUT <= 2 A, 3.0 V <= VBIAS <= 6.5 V",
+      "cite": [
+        "L336: Accuracy with VIN = 1.1 V, 5 mA ≤ IOUT ≤ 2 A, 3.0 V ≤ VBIAS ≤ –0.75% 0.75%",
+        "L337: BIAS 6.5 V, –40℃ < TJ < 125℃"
+      ]
+    },
+    "feedback voltage VFB": {
+      "value": 0.8,
+      "unit": "V typ",
+      "cond": "no separate tolerance is given for VFB: the tolerance is the output accuracy rows; VOUT = VNR/SS x (1 + R1 / R2)",
+      "cite": [
+        "L316: VFB Feedback voltage 0.8 V",
+        "L1575: VOUT = VNR/SS × (1 + R1 / R2)"
+      ]
+    },
+    "NR/SS pin voltage": {
+      "value": 0.8,
+      "unit": "V typ",
+      "cond": "",
+      "cite": "L317: VNR/SS NR/SS pin voltage 0.8 V"
+    },
+    "FB pin leakage current": {
+      "value": [
+        -100,
+        100
+      ],
+      "unit": "nA; min, max",
+      "cond": "VIN = 6.5 V",
+      "cite": "L399: IFB FB pin leakage current VIN = 6.5 V –100 100 nA"
+    },
+    "feedback divider current, minimum": {
+      "value": 5,
+      "unit": "uA min",
+      "cond": "for dc accuracy",
+      "cite": [
+        "L1573: This resistive network must provide a",
+        "L1574: current equal to or greater than 5 µA for dc accuracy."
+      ]
+    },
+    "feedback top resistor R1, recommended": {
+      "value": 12.1,
+      "unit": "kohm nom",
+      "cond": "selected to optimize PSRR and noise by matching the internal R1 value; bottom resistor R2 160 kohm nom in the same table",
+      "cite": [
+        "L275: R1 12.1 kΩ",
+        "L274: Top resistor value in feedback network for",
+        "L285: (3) The 12.1-kΩ resistor is selected to optimize PSRR and noise by matching the internal R1 value.",
+        "L278: R2 160 kΩ"
+      ]
+    },
+    "line regulation": {
+      "value": 0.03,
+      "unit": "mV/V typ",
+      "cond": "IOUT = 5 mA, 1.4 V <= VIN <= 6.5 V",
+      "cite": "L338: ΔVOUT/ ΔVIN Line regulation IOUT = 5 mA, 1.4 V ≤ VIN ≤ 6.5 V 0.03 mV/V"
+    },
+    "load regulation, without BIAS": {
+      "value": 0.08,
+      "unit": "mV/A typ",
+      "cond": "5 mA <= IOUT <= 2 A",
+      "cite": "L343: 5 mA ≤ IOUT ≤ 2 A 0.08"
+    },
+    "load regulation, with BIAS": {
+      "value": 0.07,
+      "unit": "mV/A typ",
+      "cond": "5 mA <= IOUT <= 2 A, 3.0 V <= VBIAS <= 6.5 V, VIN = 1.1 V",
+      "cite": [
+        "L340: 0.07",
+        "L339: 5 mA ≤ IOUT ≤ 2 A, 3.0 V ≤ VBIAS ≤ 6.5 V,",
+        "L341: VIN = 1.1 V"
+      ]
+    },
+    "dropout at 2 A, RGR package, without BIAS, VIN = 1.4 V": {
+      "value": [
+        103,
+        190
+      ],
+      "unit": "mV; typ, max",
+      "cond": "IOUT = 2 A, VFB = 0.8 V - 3%",
+      "cite": [
+        "L345: VIN = 1.4 V, IOUT = 2 A, VFB = 0.8 V – 3% 103 190",
+        "L347: RGR package"
+      ]
+    },
+    "dropout at 2 A, RGR package, without BIAS, VIN = 5.3 V": {
+      "value": [
+        135,
+        220
+      ],
+      "unit": "mV; typ, max",
+      "cond": "IOUT = 2 A, VFB = 0.8 V - 3%",
+      "cite": [
+        "L346: VIN = 5.3 V, IOUT = 2 A, VFB = 0.8 V – 3% 135 220",
+        "L347: RGR package"
+      ]
+    },
+    "dropout at 2 A, RGR package, without BIAS, VIN = 5.5 V": {
+      "value": [
+        157,
+        300
+      ],
+      "unit": "mV; typ, max",
+      "cond": "IOUT = 2 A, VFB = 0.8 V - 3%",
+      "cite": "L347: RGR package VIN = 5.5 V, IOUT = 2 A, VFB = 0.8 V – 3% 157 300 mV"
+    },
+    "dropout at 2 A, RGR package, with BIAS, VIN = 1.1 V": {
+      "value": [
+        73,
+        120
+      ],
+      "unit": "mV; typ, max",
+      "cond": "3.0 V <= VBIAS <= 6.5 V, IOUT = 2 A, VFB = 0.8 V - 3%",
+      "cite": [
+        "L349: 73 120",
+        "L348: VIN = 1.1 V, 3.0 V ≤ VBIAS ≤ 6.5 V,",
+        "L350: IOUT = 2 A, VFB = 0.8 V – 3%",
+        "L347: RGR package"
+      ]
+    },
+    "dropout at 2 A with BIAS, features list": {
+      "value": 115,
+      "unit": "mV max",
+      "cond": "page 1; the table's RGR row says 120 mV max",
+      "cite": [
+        "L28: Low Dropout: 115 mV (max) at 2 A With BIAS",
+        "L15: sourcing 2 A with only 115 mV of maximum dropout."
+      ]
+    },
+    "output current limit ILIM": {
+      "value": [
+        2.7,
+        3.3,
+        4
+      ],
+      "unit": "A; min, typ, max",
+      "cond": "VOUT forced at 0.9 x VOUT(nom), VIN = VOUT(nom) + 0.4 V. Type: the sheet calls it a foldback current limit (Table 1, section 7.3.3.1, Figure 38) and gives a lower short-circuit figure",
+      "cite": [
+        "L374: ILIM Output current limit 2.7 3.3 4 A",
+        "L373: VOUT forced at 0.9 × VOUT(nom),",
+        "L375: VIN = VOUT(nom) + 0.4 V",
+        "L1328: 7.3.3.1 Foldback Current Limit (ICL)",
+        "L1092: Foldback current limit"
+      ]
+    },
+    "short-circuit current limit ISC": {
+      "value": 1.0,
+      "unit": "A typ",
+      "cond": "RLOAD = 20 mohm",
+      "cite": "L376: ISC Short-circuit current limit RLOAD = 20 mΩ 1.0 A"
+    },
+    "output current, recommended": {
+      "value": [
+        0,
+        2
+      ],
+      "unit": "A; min, max",
+      "cond": "no minimum load is required; the accuracy rows are specified from 5 mA",
+      "cite": "L268: IOUT Output current 0 2 A"
+    },
+    "GND pin current, light load": {
+      "value": [
+        3,
+        4
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = 6.5 V, IOUT = 5 mA (no figure is given at zero load)",
+      "cite": "L377: VIN = 6.5 V, IOUT = 5 mA 3 4"
+    },
+    "GND pin current, full load": {
+      "value": [
+        3.7,
+        5
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = 1.4 V, IOUT = 2 A",
+      "cite": "L379: IGND GND pin current VIN = 1.4 V, IOUT = 2 A 3.7 5"
+    },
+    "shutdown current (GND pin)": {
+      "value": 25,
+      "unit": "uA max",
+      "cond": "Shutdown, PG = open, VIN = 6.5 V, VEN = 0.5 V",
+      "cite": "L380: Shutdown, PG = open, VIN = 6.5 V, VEN = 0.5 V 25 µA"
+    },
+    "BIAS pin current": {
+      "value": [
+        2.3,
+        3.5
+      ],
+      "unit": "mA; typ, max",
+      "cond": "VIN = 1.1 V, VBIAS = 6.5 V, VOUT(nom) = 0.8 V, IOUT = 2 A",
+      "cite": [
+        "L383: IBIAS BIAS pin current 2.3 3.5 mA",
+        "L382: VIN = 1.1 V, VBIAS = 6.5 V,",
+        "L384: VOUT(nom) = 0.8 V, IOUT = 2 A"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 0.8 V, with BIAS": {
+      "value": 4.4,
+      "unit": "uVrms typ",
+      "cond": "VIN = 1.1 V, VBIAS = 5.0 V, IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L414: VOUT = 0.8 V, VBIAS = 5.0 V, IOUT = 2 A, 4.4",
+        "L413: BW = 10 Hz to 100 kHz, VIN = 1.1 V,",
+        "L415: CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 µF"
+      ]
+    },
+    "output noise, 10 Hz to 100 kHz, VOUT = 5.0 V": {
+      "value": 7.7,
+      "unit": "uVrms typ",
+      "cond": "IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L418: VOUT = 5.0 V, IOUT = 2 A, CNR/SS = 100 nF, 7.7",
+        "L417: BW = 10 Hz to 100 kHz,",
+        "L419: CFF = 10 nF, COUT = 22 µF"
+      ]
+    },
+    "output noise at 5.0 V, CNR/SS 10 nF, CFF 10 nF, COUT 22 uF": {
+      "value": 11.7,
+      "unit": "uVrms",
+      "cond": "Table 4: 10 Hz to 100 kHz, VOUT = 5.0 V, VIN = 5.5 V, R1 = 12.1 kohm, IOUT = 2 A; columns are noise (uVrms), CNR/SS (nF), CFF (nF), COUT (uF)",
+      "cite": [
+        "L1515: 11.7 10 10 22",
+        "L1508: Table 4 lists the output voltage noise for the 10-Hz to 100-kHz band at a 5.0-V output for a variety of conditions",
+        "L1509: with an input voltage of 5.5 V, an R1 of 12.1 kΩ, and a load current of 2 A. The 5.0-V output was used because"
+      ]
+    },
+    "output noise at 5.0 V, CNR/SS 100 nF, CFF 10 nF, COUT 22 uF": {
+      "value": 7.7,
+      "unit": "uVrms",
+      "cond": "Table 4: 10 Hz to 100 kHz, VOUT = 5.0 V, VIN = 5.5 V, R1 = 12.1 kohm, IOUT = 2 A; columns are noise (uVrms), CNR/SS (nF), CFF (nF), COUT (uF)",
+      "cite": [
+        "L1516: 7.7 100 10 22",
+        "L1508: Table 4 lists the output voltage noise for the 10-Hz to 100-kHz band at a 5.0-V output for a variety of conditions",
+        "L1509: with an input voltage of 5.5 V, an R1 of 12.1 kΩ, and a load current of 2 A. The 5.0-V output was used because"
+      ]
+    },
+    "output noise at 5.0 V, CNR/SS 100 nF, CFF 100 nF, COUT 22 uF": {
+      "value": 6,
+      "unit": "uVrms",
+      "cond": "Table 4: 10 Hz to 100 kHz, VOUT = 5.0 V, VIN = 5.5 V, R1 = 12.1 kohm, IOUT = 2 A; columns are noise (uVrms), CNR/SS (nF), CFF (nF), COUT (uF)",
+      "cite": [
+        "L1517: 6 100 100 22",
+        "L1508: Table 4 lists the output voltage noise for the 10-Hz to 100-kHz band at a 5.0-V output for a variety of conditions",
+        "L1509: with an input voltage of 5.5 V, an R1 of 12.1 kΩ, and a load current of 2 A. The 5.0-V output was used because"
+      ]
+    },
+    "output noise at 5.0 V, CNR/SS 100 nF, CFF 10 nF, COUT 1000 uF": {
+      "value": 7.4,
+      "unit": "uVrms",
+      "cond": "Table 4: 10 Hz to 100 kHz, VOUT = 5.0 V, VIN = 5.5 V, R1 = 12.1 kohm, IOUT = 2 A; columns are noise (uVrms), CNR/SS (nF), CFF (nF), COUT (uF)",
+      "cite": [
+        "L1518: 7.4 100 10 1000",
+        "L1508: Table 4 lists the output voltage noise for the 10-Hz to 100-kHz band at a 5.0-V output for a variety of conditions",
+        "L1509: with an input voltage of 5.5 V, an R1 of 12.1 kΩ, and a load current of 2 A. The 5.0-V output was used because"
+      ]
+    },
+    "output noise at 5.0 V, CNR/SS 100 nF, CFF 100 nF, COUT 1000 uF": {
+      "value": 5.8,
+      "unit": "uVrms",
+      "cond": "Table 4: 10 Hz to 100 kHz, VOUT = 5.0 V, VIN = 5.5 V, R1 = 12.1 kohm, IOUT = 2 A; columns are noise (uVrms), CNR/SS (nF), CFF (nF), COUT (uF)",
+      "cite": [
+        "L1519: 5.8 100 100 1000",
+        "L1508: Table 4 lists the output voltage noise for the 10-Hz to 100-kHz band at a 5.0-V output for a variety of conditions",
+        "L1509: with an input voltage of 5.5 V, an R1 of 12.1 kΩ, and a load current of 2 A. The 5.0-V output was used because"
+      ]
+    },
+    "spot noise": {
+      "value": null,
+      "unit": "uV/rtHz",
+      "cond": "no spot-noise number in the tables; noise density is given only as curves (Figure 10 to Figure 14)",
+      "cite": "not in the data sheet as a number (curves only, captions at text lines 594 to 666)"
+    },
+    "PSRR at 10 kHz, VOUT = 0.8 V, VBIAS = 5.0 V": {
+      "value": 42,
+      "unit": "dB typ",
+      "cond": "VIN - VOUT = 0.4 V, IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L401: VOUT = 0.8 V, 42",
+        "L400: f = 10 kHz,",
+        "L402: VBIAS = 5.0 V",
+        "L403: VIN – VO UT = 0.4 V,",
+        "L404: IOUT = 2 A, CNR/SS = 100 nF,",
+        "L406: CFF = 10 nF,",
+        "L407: COUT = 22 µF"
+      ]
+    },
+    "PSRR at 500 kHz, VOUT = 0.8 V, VBIAS = 5.0 V": {
+      "value": 39,
+      "unit": "dB typ",
+      "cond": "VIN - VOUT = 0.4 V, IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L404: IOUT = 2 A, CNR/SS = 100 nF, VOUT = 0.8 V, 39",
+        "L403: f = 500 kHz,",
+        "L405: VBIAS = 5.0 V",
+        "L403: VIN – VO UT = 0.4 V,",
+        "L404: IOUT = 2 A, CNR/SS = 100 nF,",
+        "L406: CFF = 10 nF,",
+        "L407: COUT = 22 µF"
+      ]
+    },
+    "PSRR at 10 kHz, VOUT = 5.0 V, without BIAS": {
+      "value": 40,
+      "unit": "dB typ",
+      "cond": "VIN - VOUT = 0.4 V, IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L408: 40",
+        "L407: f = 10 kHz,",
+        "L409: VOUT = 5.0 V",
+        "L403: VIN – VO UT = 0.4 V,",
+        "L404: IOUT = 2 A, CNR/SS = 100 nF,",
+        "L406: CFF = 10 nF,",
+        "L407: COUT = 22 µF"
+      ]
+    },
+    "PSRR at 500 kHz, VOUT = 5.0 V, without BIAS": {
+      "value": 25,
+      "unit": "dB typ",
+      "cond": "VIN - VOUT = 0.4 V, IOUT = 2 A, CNR/SS = 100 nF, CFF = 10 nF, COUT = 22 uF",
+      "cite": [
+        "L411: 25",
+        "L410: f = 500 kHz,",
+        "L412: VOUT = 5.0 V",
+        "L403: VIN – VO UT = 0.4 V,",
+        "L404: IOUT = 2 A, CNR/SS = 100 nF,",
+        "L406: CFF = 10 nF,",
+        "L407: COUT = 22 µF"
+      ]
+    },
+    "PSRR at 500 kHz, features list": {
+      "value": 40,
+      "unit": "dB",
+      "cond": "page 1, conditions not stated there",
+      "cite": [
+        "L34: 40 dB at 500 kHz",
+        "L32: Power-Supply Ripple Rejection:"
+      ]
+    },
+    "PSRR at 100 kHz": {
+      "value": null,
+      "unit": "dB",
+      "cond": "the table does not give 100 kHz",
+      "cite": "not in the data sheet as a number: the PSRR rows of the table are at 10 kHz and 500 kHz only; the curves (Figure 1 to Figure 7, PSRR vs Frequency, captions at text lines 466 to 559) are the only source and no number was read off a curve"
+    },
+    "PSRR at 1 MHz": {
+      "value": null,
+      "unit": "dB",
+      "cond": "the table does not give 1 MHz",
+      "cite": "not in the data sheet as a number: the PSRR rows of the table are at 10 kHz and 500 kHz only; the curves (Figure 1 to Figure 7, PSRR vs Frequency, captions at text lines 466 to 559) are the only source and no number was read off a curve"
+    },
+    "EN high-level input voltage VIH(EN) (enable)": {
+      "value": 1.1,
+      "unit": "V min",
+      "cond": "VIN = 1.4 V or VOUT(nom) + 0.4 V whichever is greater, VBIAS open, VOUT(nom) = 0.8 V, VEN = 1.1 V, CIN = 10 uF, COUT = 22 uF, TJ -40 to 150 C unless noted; typ at 25 C",
+      "cite": [
+        "L389: VIH(EN) 1.1 V",
+        "L388: EN pin high-level input voltage",
+        "L390: (enable device)"
+      ]
+    },
+    "EN low-level input voltage VIL(EN) (disable)": {
+      "value": 0.5,
+      "unit": "V max",
+      "cond": "VIN = 1.4 V or VOUT(nom) + 0.4 V whichever is greater, VBIAS open, VOUT(nom) = 0.8 V, VEN = 1.1 V, CIN = 10 uF, COUT = 22 uF, TJ -40 to 150 C unless noted; typ at 25 C",
+      "cite": [
+        "L386: VIL(EN) 0.5 V",
+        "L385: EN pin low-level input voltage",
+        "L387: (disable device)"
+      ]
+    },
+    "EN hysteresis": {
+      "value": null,
+      "unit": "V",
+      "cond": "not given: the sheet says the exact threshold is between VIH(EN) and VIL(EN)",
+      "cite": "L1275: The exact enable threshold is between VIH(EN) and VIL(EN) because EN is a digital control."
+    },
+    "EN pin current": {
+      "value": [
+        -0.5,
+        0.5
+      ],
+      "unit": "uA; min, max",
+      "cond": "VIN = 6.5 V, VEN = 0 V and 6.5 V",
+      "cite": "L381: IEN EN pin current VIN = 6.5 V, VEN = 0 V and 6.5 V –0.5 0.5 µA"
+    },
+    "IN UVLO rising, with BIAS": {
+      "value": [
+        1.02,
+        1.09
+      ],
+      "unit": "V; typ, max",
+      "cond": "VIN rising with VBIAS = 3.0 V",
+      "cite": "L318: VUVLO1+(IN) Rising input supply UVLO with BIAS VIN rising with VBIAS = 3.0 V 1.02 1.09 V"
+    },
+    "IN UVLO hysteresis, with BIAS": {
+      "value": 320,
+      "unit": "mV typ",
+      "cond": "VBIAS = 3.0 V",
+      "cite": "L319: VHYS1(IN) VUVLO1(IN) hysteresis VBIAS = 3.0 V 320 mV"
+    },
+    "IN UVLO falling, with BIAS": {
+      "value": [
+        0.55,
+        0.711
+      ],
+      "unit": "V; min, typ",
+      "cond": "VIN falling with VBIAS = 3.0 V",
+      "cite": "L320: VUVLO1-(IN) Falling input supply UVLO with BIAS VIN falling with VBIAS = 3.0 V 0.55 0.711 V"
+    },
+    "IN UVLO rising, without BIAS": {
+      "value": [
+        1.31,
+        1.39
+      ],
+      "unit": "V; typ, max",
+      "cond": "VIN rising",
+      "cite": "L321: VUVLO2+(IN) Rising input supply UVLO without BIAS VIN rising 1.31 1.39 V"
+    },
+    "IN UVLO hysteresis, without BIAS": {
+      "value": 253,
+      "unit": "mV typ",
+      "cond": "",
+      "cite": "L322: VHYS2(IN) VUVLO2(IN) hysteresis 253 mV"
+    },
+    "IN UVLO falling, without BIAS": {
+      "value": [
+        0.65,
+        1.064
+      ],
+      "unit": "V; min, typ",
+      "cond": "VIN falling",
+      "cite": "L323: VUVLO2-(IN) Falling input supply UVLO without BIAS VIN falling 0.65 1.064 V"
+    },
+    "BIAS UVLO rising": {
+      "value": [
+        2.83,
+        2.9
+      ],
+      "unit": "V; typ, max",
+      "cond": "VBIAS rising, VIN = 1.1 V",
+      "cite": "L324: VUVLO+(BIAS) Rising bias supply UVLO VBIAS rising, VIN = 1.1 V 2.83 2.9 V"
+    },
+    "BIAS UVLO falling": {
+      "value": [
+        2.45,
+        2.531
+      ],
+      "unit": "V; min, typ",
+      "cond": "VBIAS falling, VIN = 1.1 V",
+      "cite": "L325: VUVLO-(BIAS) Falling bias supply UVLO VBIAS falling, VIN = 1.1 V 2.45 2.531 V"
+    },
+    "BIAS UVLO hysteresis": {
+      "value": 290,
+      "unit": "mV typ",
+      "cond": "VIN = 1.1 V",
+      "cite": "L326: VHYS(BIAS) VUVLO(BIAS) hysteresis VIN = 1.1 V 290 mV"
+    },
+    "NR/SS charging current INR/SS": {
+      "value": [
+        4.0,
+        6.5,
+        10
+      ],
+      "unit": "uA; min, typ, max",
+      "cond": "VNR/SS = GND, VIN = 6.5 V. The application text (line 1445) says 'a typical value of 6.2 uA': the table and the text disagree",
+      "cite": [
+        "L398: INR/SS NR/SS pin charging current VNR/SS = GND, VIN = 6.5 V 4.0 6.5 10 µA",
+        "L1445: INR/SS is provided in the Electrical Characteristics table and has a typical value of 6.2 µA."
+      ]
+    },
+    "soft-start time": {
+      "value": null,
+      "unit": "s",
+      "cond": "set by the NR/SS capacitor: tSS = (VNR/SS x CNR/SS) / INR/SS, with VNR/SS 0.8 V and INR/SS as above; no time is given in the tables",
+      "cite": [
+        "L1444: tSS = (VNR/SS × CNR/SS) / INR/SS",
+        "L1219: The external capacitor at the NR/SS pin (CNR/SS), as shown in Figure 40, sets the output start-up time by setting",
+        "L1220: the rise time of the internal reference (VNR/SS)."
+      ]
+    },
+    "NR/SS filter resistor RNR": {
+      "value": 250,
+      "unit": "kohm typ",
+      "cond": "low-pass with CNR/SS, fcutoff = 1 / (2 x pi x RNR x CNR/SS)",
+      "cite": [
+        "L1449: value of RNR is 250 k",
+        "L1109: RNR/SS = 250 k"
+      ]
+    },
+    "NR/SS capacitor, recommended": {
+      "value": 10,
+      "unit": "nF nom",
+      "cond": "recommended operating conditions; for low noise 10 nF to 1 uF is recommended; not required",
+      "cite": [
+        "L272: CNR/SS NR/SS capacitor 10 nF",
+        "L1451: applications, a 10-nF to 1-µF CNR/SS is recommended."
+      ]
+    },
+    "feed-forward capacitor CFF, recommended": {
+      "value": 10,
+      "unit": "nF nom",
+      "cond": "FB to OUT; not required for stability",
+      "cite": [
+        "L273: CFF Feed-forward capacitor 10 nF",
+        "L1455: Although a feed-forward capacitor (CFF) from the FB pin to the OUT pin is not required to achieve stability, a"
+      ]
+    },
+    "input capacitor": {
+      "value": [
+        10,
+        22
+      ],
+      "unit": "uF; min, nom",
+      "cond": "ceramic; 10 uF or larger with 5 uF or greater of capacitance; use at least 22 uF to minimise input impedance",
+      "cite": [
+        "L269: CIN Input capacitor 10 22 µF",
+        "L201: A 10-µF or larger ceramic capacitor (5 µF or greater of capacitance) from IN to",
+        "L1416: at the output and 10 µF or greater (5 µF or greater of capacitance) at the input. Use at",
+        "L1417: least a 22-µF capacitor at the input to minimize input impedance."
+      ]
+    },
+    "output capacitor, minimum for stability": {
+      "value": 22,
+      "unit": "uF min (10 uF or greater of actual capacitance)",
+      "cond": "ceramic, low ESR; required for stability",
+      "cite": [
+        "L212: A 22-µF or larger ceramic capacitor (10 µF or greater of capacitance) from OUT to",
+        "L213: ground is required for stability",
+        "L1415: The TPS7A52-Q1 is designed and characterized for operation with ceramic capacitors of 22 µF or greater (10 µF"
+      ]
+    },
+    "BIAS capacitor, minimum": {
+      "value": 10,
+      "unit": "uF min",
+      "cond": "if BIAS is used",
+      "cite": [
+        "L270: CBIAS Bias capacitor 10 µF",
+        "L189: A 10-µF capacitor or larger must be connected between"
+      ]
+    },
+    "output capacitor ESR limits": {
+      "value": null,
+      "unit": "ohm",
+      "cond": "no ESR limit is given as a number; the sheet says low-ESR ceramic capacitors",
+      "cite": "L1403: The TPS7A52-Q1 is designed to be stable using low equivalent series resistance (ESR) ceramic capacitors at"
+    },
+    "thermal shutdown, temperature increasing": {
+      "value": 160,
+      "unit": "C typ",
+      "cond": "Shutdown",
+      "cite": "L420: Shutdown, temperature increasing 160"
+    },
+    "thermal shutdown reset, temperature decreasing": {
+      "value": 140,
+      "unit": "C typ",
+      "cond": "Reset",
+      "cite": "L422: Reset, temperature decreasing 140"
+    },
+    "thermal resistance junction to ambient, RGR": {
+      "value": 43.4,
+      "unit": "C/W",
+      "cond": "RGR (VQFN) column",
+      "cite": [
+        "L301: RθJA Junction-to-ambient thermal resistance 43.4 39.9 °C/W",
+        "L299: THERMAL METRIC (1) RGR (VQFN) RTK (VQFNP) UNIT"
+      ]
+    },
+    "PG threshold, VOUT falling, VIT-(PG)": {
+      "value": [
+        0.82,
+        0.88,
+        0.93
+      ],
+      "unit": "x VOUT; min, typ, max",
+      "cond": "For falling VOUT",
+      "cite": "L391: VIT-(PG) PG pin threshold For falling VOUT 0.82VOUT 0.88VOUT 0.93VOUT V"
+    },
+    "PG hysteresis": {
+      "value": 0.02,
+      "unit": "x VOUT typ",
+      "cond": "",
+      "cite": "L392: VHYS(PG) PG pin hysteresis 0.02VOUT V"
+    },
+    "PG threshold, VOUT rising, VIT+(PG)": {
+      "value": [
+        0.84,
+        0.9,
+        0.95
+      ],
+      "unit": "x VOUT; min, typ, max",
+      "cond": "For rising VOUT",
+      "cite": "L393: VIT+(PG) PG pin threshold For rising VOUT 0.84VOUT 0.90VOUT 0.95VOUT V"
+    },
+    "PG low-level output voltage": {
+      "value": 0.4,
+      "unit": "V max",
+      "cond": "VOUT < VIT(PG), IPG = -1 mA (current into device)",
+      "cite": [
+        "L395: VOL(PG) PG pin low-level output voltage 0.4 V",
+        "L394: VOUT < VIT(PG), IPG = –1 mA",
+        "L396: (current into device)"
+      ]
+    },
+    "PG leakage current": {
+      "value": 1,
+      "unit": "uA max",
+      "cond": "VOUT > VIT(PG), VPG = 6.5 V",
+      "cite": "L397: Ilkg(PG) PG pin leakage current VOUT > VIT(PG), VPG = 6.5 V 1 µA"
+    },
+    "PG pull-up resistance": {
+      "value": [
+        10,
+        100
+      ],
+      "unit": "kohm; min, max",
+      "cond": "",
+      "cite": [
+        "L271: RPG Power-good pullup resistance 10 100 kΩ",
+        "L1611: For proper operation of the power-good circuit, the pullup resistor value must be between 10 kΩ and 100 kΩ. The"
+      ]
+    },
+    "output discharge resistance": {
+      "value": null,
+      "unit": "ohm",
+      "cond": "no number: 'a resistor of several hundred ohms' from VOUT to GND when EN or UVLO is low",
+      "cite": "L1283: When either EN or UVLO is low, the device connects a resistor of several hundred ohms from VOUT to GND,"
+    }
+  },
+  "notes": "This is the data sheet of the automotive TPS7A52-Q1 (SBVS296B), used because C523802 (TPS7A5201QRGRRQ1) is the part JLCPCB stocks in this family with a 20-pin package (stock 2677 on 2026-11-25). The commercial TPS7A5201RPSR, C2876777 (stock 2206), is a different package (VQFN-12, 2.2 x 2.5 mm) with a different data sheet; nothing here was taken from it. The sheet covers two packages with the same pin numbers, RGR (3.5 x 3.5 mm VQFN) and RTK (4 x 4 mm VQFNP, wettable flanks): the RGR drawing, the RGR dropout rows and the RGR thermal column were used. OUT is the regulator's output, listed as kind pwr by convention; its range in supplies is the recommended output voltage range 0.8 V to 5 V (the electrical characteristics table says 0.8 V to 5.2 V, the features list 0.8 V to 5.2 V), and its absolute maximum is VIN + 0.3 V or 7.0 V, whichever is smaller (7.0 entered). The IN minimum of 1.1 V applies only with BIAS (3.0 V to 6.5 V); without BIAS the minimum is 1.4 V. EN and PG are given domain IN: the recommended EN range is written as 0 V to VIN and the test conditions pull PG up to VIN; their absolute maximum (7.0 V) is not relative to any rail. DNC (pin 5, 'Do not connect') is entered as kind nc, as are the NC pins ('No internal connection'). Contradictions inside the sheet: dropout with BIAS is 115 mV max on page 1 but 120 mV max in the RGR row of the table; the NR/SS charging current is 6.5 uA typ in the table but 6.2 uA in the application text; the EN recommended maximum is VIN but the pin table allows tying EN to BIAS. PSRR is tabulated only at 10 kHz and 500 kHz; 100 kHz and 1 MHz exist only as curves and were not read off. No output noise density (spot noise) number, no EN hysteresis, no ESR limit, no zero-load ground current and no discharge resistance value are given. The current limit is called foldback (ILIM 3.3 A typ at 0.9 x VOUT, ISC 1.0 A typ into 20 mohm); section 7.3.3.1 nevertheless says the LDO sources constant current during a current-limit event. The KiCad footprint was chosen by name and size (20 pins, 3.5 x 3.5 mm, 0.5 mm pitch); its exposed pad is 2 x 2 mm against 2.05 +/- 0.1 mm in the drawing, and it was not checked pad by pad."
+}

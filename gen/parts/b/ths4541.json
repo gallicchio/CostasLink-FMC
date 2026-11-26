@@ -1,0 +1,146 @@
+{
+ "key": "ths4541",
+ "mpn": "THS4541IRUNR",
+ "package": {
+  "name": "RUN Package 10-Pin WQFN (RUN (WQFN, 10), 2mm × 2mm)",
+  "pins": 10,
+  "exposed_pad": null,
+  "cite": "L3728: THS4541IRUNR Active Production QFN (RUN) | 10 3000 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT–",
+   "kind": "ana",
+   "cite": "L138: OUT– 1 9 OUT+"
+  },
+  {
+   "num": "2",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L140: NC 2 8 NC"
+  },
+  {
+   "num": "3",
+   "name": "PD",
+   "kind": "in",
+   "cite": "L142: PD 3 7 Vocm"
+  },
+  {
+   "num": "4",
+   "name": "IN+",
+   "kind": "ana",
+   "cite": "L144: IN+ 4 6 IN–"
+  },
+  {
+   "num": "5",
+   "name": "Vs–",
+   "kind": "pwr",
+   "cite": "L147: Vs–"
+  },
+  {
+   "num": "6",
+   "name": "IN–",
+   "kind": "ana",
+   "cite": "L144: IN+ 4 6 IN–"
+  },
+  {
+   "num": "7",
+   "name": "Vocm",
+   "kind": "ana",
+   "cite": "L142: PD 3 7 Vocm"
+  },
+  {
+   "num": "8",
+   "name": "NC",
+   "kind": "nc",
+   "cite": "L140: NC 2 8 NC"
+  },
+  {
+   "num": "9",
+   "name": "OUT+",
+   "kind": "ana",
+   "cite": "L138: OUT– 1 9 OUT+"
+  },
+  {
+   "num": "10",
+   "name": "Vs+",
+   "kind": "pwr",
+   "cite": "L134: Vs+"
+  }
+ ],
+ "supplies": {
+  "Vs+": {
+   "vmin": 2.7,
+   "vmax": 5.4,
+   "absmax": 5.5,
+   "cite": [
+    "L216: Vs+ Single-supply voltage 2.7 5 5.4 V",
+    "L186: Voltage Supply voltage, (Vs+) – Vs– 5.5"
+   ]
+  },
+  "Vs–": {
+   "vmin": null,
+   "vmax": null,
+   "absmax": null,
+   "cite": [
+    "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input",
+    "L186: Voltage Supply voltage, (Vs+) – Vs– 5.5"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "IN+",
+    "IN–",
+    "OUT+",
+    "OUT–",
+    "PD",
+    "Vocm"
+   ],
+   "what": "absolute maximum input/output voltage range",
+   "value": "(Vs–) – 0.5 to (Vs+) + 0.5 V",
+   "cite": "L187: Input/output voltage range (Vs–) – 0.5 (Vs+) + 0.5 V"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–"
+   ],
+   "what": "absolute maximum differential input voltage",
+   "value": "±1 V",
+   "cite": "L188: Differential input voltage ±1"
+  },
+  {
+   "pins": [
+    "IN+",
+    "IN–",
+    "PD",
+    "Vocm"
+   ],
+   "what": "absolute maximum continuous input current",
+   "value": "±20 mA",
+   "cite": "L189: Current Continuous input current ±20"
+  },
+  {
+   "pins": [
+    "OUT+",
+    "OUT–"
+   ],
+   "what": "absolute maximum continuous output current",
+   "value": "±80 mA",
+   "cite": "L191: Continuous output current ±80"
+  },
+  {
+   "pins": [
+    "Vs+",
+    "Vs–"
+   ],
+   "what": "absolute maximum supply voltage, (Vs+) – Vs– (total across the supplies)",
+   "value": "5.5 V",
+   "cite": "L186: Voltage Supply voltage, (Vs+) – Vs– 5.5"
+  }
+ ],
+ "notes": "AMBIGUOUS BETWEEN PACKAGES: the sheet covers RGT (16-pin VQFN) and RUN (10-pin WQFN), but in this revision Table 5-1 (L154-L168) has a single NO. column that carries only the RGT numbers (FB+ 4, FB– 1, IN+ 2, IN– 3, OUT+ 10, OUT– 11, PD 12, Vocm 9, Vs+ 5-8, Vs– 13-16). Those numbers are WRONG for the RUN. The RUN numbering is given only by Figure 5-2 (right-hand half of L134-L147, checked on PDF page 3): 1 OUT–, 2 NC, 3 PD, 4 IN+, 5 Vs–, 6 IN–, 7 Vocm, 8 NC, 9 OUT+, 10 Vs+. Pins 5 and 10 are the end pads; the text has their numbers on L146 and L136. The RUN has no FB+/FB– pins and no exposed thermal pad (footnote (1) and L3547 speak of the RGT pad). PD is active low (overbar): logic low = power off. Vs– is the negative supply (ground in single-supply use); the sheet gives no separate range for it, only (Vs+) – Vs– of 2.7 to 5.4 V recommended and 5.5 V absolute maximum. Names use the en dash the sheet prints (OUT–, IN–, Vs–)."
+}

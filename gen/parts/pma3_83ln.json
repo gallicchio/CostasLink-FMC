@@ -1,0 +1,994 @@
+{
+ "key": "pma3_83ln",
+ "value": "PMA3-83LN+",
+ "mpn": "PMA3-83LN+",
+ "maker": "Mini-Circuits",
+ "lcsc": "C879858",
+ "datasheet": {
+  "file": "datasheets/rf/pma3_83ln.pdf",
+  "text": "datasheets/txt/pma3_83ln.txt",
+  "doc": "REV. E, ECO-021503",
+  "date": "2024-04",
+  "url": "https://www.minicircuits.com/pdfs/PMA3-83LN+.pdf",
+  "cite": [
+   "L70: REV. E",
+   "L71: ECO-021503",
+   "L74: 240417"
+  ],
+  "also": {
+   "maker's data table": "datasheets/rf/pma3_83ln_data_VIEW.pdf (https://www.minicircuits.com/pages/s-params/PMA3-83LN+_VIEW.pdf), text datasheets/txt/pma3_83ln_data_VIEW.txt",
+   "maker's graphs": "datasheets/rf/pma3_83ln_GRAPHS.pdf",
+   "case style drawing": "datasheets/rf/pma3_83ln_case_DQ1225.pdf (https://www.minicircuits.com/case_style/DQ1225.pdf, Rev. P)",
+   "suggested layout": "datasheets/rf/pma3_83ln_layout_PL-456.pdf",
+   "S-parameters": "datasheets/rf/sparams/pma3_83ln/ (six .s2p: 5 V and 6 V at -45, +25, +85 C; https://www.minicircuits.com/pages/s-params/PMA3-83LN+_S2P.zip)"
+  }
+ },
+ "package": {
+  "name": "Mini-Circuits case style DQ1225: 12-lead QFN-style, 3 x 3 mm, 0.51 mm pitch (0.020 in), exposed paddle 1.45 x 1.45 mm, 0.89 mm high",
+  "pins": 12,
+  "exposed_pad": "ground (the only ground connection of the part)",
+  "kicad_footprint": "Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm",
+  "kicad_note": "that footprint's own description names the DQ1225 drawing; its body 3 x 3 mm, pitch 0.51 mm, 12 pads and 1.45 mm paddle agree with the case style drawing (which is a separate Mini-Circuits document, not part of the data sheet: pitch and paddle size are from it). The paddle is pad 13 in that footprint.",
+  "cite": [
+   "L14: CASE STYLE: DQ1225",
+   "L32: 3x3 mm 12-Lead QFN-Style package, accommodating",
+   "L248: Case Style DQ1225 Plastic package, exposed paddle, lead finish: Matte-Tin"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "RF-IN",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF input; needs the external shunt inductor L1 to ground; a 100 pF series block is optional",
+   "cite": [
+    "L166: RF-IN 2 L1 (optional blocking capacitor of 100pF",
+    "L165: Connects to RF input and to ground via"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "RF-OUT & DC-IN",
+   "kind": "pwr",
+   "domain": null,
+   "note": "RF output and DC feed on one pin: VDD through the choke L2, RF out through the block C3",
+   "cite": [
+    "L171: 8 Connects to RF out via C3 and VDD via L2",
+    "L170: RF-OUT & DC-IN RF-OUT &"
+   ]
+  },
+  {
+   "num": "9",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; NOT grounded on the maker's test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; NOT grounded on the maker's test board",
+   "cite": [
+    "L179: 1,3 to 7, Not used internally. Connected to",
+    "L181: 9 to 12 ground on test board (except 11 and 12)"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "Ground",
+   "kind": "gnd",
+   "domain": null,
+   "note": "the paddle",
+   "cite": "L176: Ground Paddle Connects to ground"
+  }
+ ],
+ "supplies": {
+  "RF-OUT & DC-IN": {
+   "vmin": 5.0,
+   "vmax": 6.0,
+   "absmax": 7.0,
+   "note": "the data sheet gives two operating points, +5.0 V and +6.0 V, not a range; nothing is specified between or outside them (the maker's data table also has 6.25 V)",
+   "cite": [
+    "L122: Device Operating Voltage (VDD) +6.0 +5.0 V",
+    "L32: single +5V or +6V supply, is well matched for 50Ω and comes in a tiny 3x3",
+    "L145: DC Voltage on VDD +7 V"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "RF-OUT & DC-IN": {
+   "typ_ma": 60,
+   "max_ma": null,
+   "cond": "VDD = +5.0 V, +25 C, small signal (no maximum given at 5 V); 77 typ and 94 max at +6.0 V; at P1dB 88 mA typ (5 V), 109 mA typ (6 V)",
+   "typ_ma_at_6v": 77,
+   "max_ma_at_6v": 94,
+   "cite": [
+    "L123: Device Operating Current (IDD) 77 94 60 mA",
+    "L128: 2. Current increases at P1dB to 109 mA typ. at +6V VDD and 88mA typ. at"
+   ]
+  }
+ },
+ "defaults": "not stated in the data sheet (the part has no control pin; it amplifies whenever VDD is on pin 8)",
+ "sequencing": "not stated in the data sheet (one supply, fed through the output pin; looked for 'sequenc', 'power', 'turn')",
+ "traps": [
+  "L171: 8 Connects to RF out via C3 and VDD via L2 -- the supply enters through the RF output pin: a choke (L2 39 nH) from VDD and a series capacitor (C3 100 pF) to the load are required, and VDD stands on the output pad",
+  "L165: Connects to RF input and to ground via -- the input pin is tied to ground at DC through the external 18 nH inductor L1 of the maker's circuit, so whatever drives it sees a DC short unless the optional 100 pF series capacitor is fitted",
+  "absolute maximum supply is +7 V, 1 V above the +6 V operating point. L145: DC Voltage on VDD +7 V",
+  "absolute maximum CW input power is +16 dBm continuous (+19 dBm for 5 minutes). L144: +16 dBm (continuous); L142: +19 dBm (5 minutes max.)",
+  "ESD: human body model class 1A, 250 to <500 V. L264: Human Body Model (HBM): Class 1A (250 to <500V)",
+  "L86: ELECTRICAL SPECIFICATIONS1 AT +25°C AND +5V, UNLESS NOTED OTHERWISE -- minimum and maximum limits exist at one frequency per supply only (5 GHz at +5 V: gain 18.7 min, NF 1.9 max, P1dB +17.2 min, OIP3 +24.0 min); everything at 5.8 and 6 GHz is typical or interpolated",
+  "supply current rises under drive: 88 mA at P1dB against 60 mA small-signal at +5 V. L128: 2. Current increases at P1dB to 109 mA typ. at +6V VDD and 88mA typ. at",
+  "input match moves with temperature in the maker's data table: at 5.8 GHz and 5 V the input return loss is 13.4 dB at +25 C, 8.9 dB at +85 C, 26.3 dB at -45 C; the output return loss goes the other way (22.5, 14.3, 16.7 dB) (data table lines 131, 611, 371; not in the data sheet, which is 25 C only). L86: ELECTRICAL SPECIFICATIONS1 AT +25°C AND +5V, UNLESS NOTED OTHERWISE",
+  "NC pads 11 and 12 are the two the maker's test board leaves unconnected; the others are grounded. L181: 9 to 12 ground on test board (except 11 and 12)"
+ ],
+ "figures": {
+  "noise figure 5.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 1.6,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 1.4,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40"
+   ]
+  },
+  "noise figure 5.8 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 1.76,
+   "rows_either_side": {
+    "5.0 GHz": 1.6,
+    "8.0 GHz": 2.2
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 1.46,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "L95: 8.0 2.2 2.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46"
+   ]
+  },
+  "noise figure 6.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 1.8,
+   "rows_either_side": {
+    "5.0 GHz": 1.6,
+    "8.0 GHz": 2.2
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 1.48,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "L95: 8.0 2.2 2.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48"
+   ]
+  },
+  "noise figure 5.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 1.5,
+   "typ": 1.5,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 1.39,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39"
+   ]
+  },
+  "noise figure 5.8 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 1.69,
+   "rows_either_side": {
+    "5.0 GHz": 1.5,
+    "8.0 GHz": 2.2
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 1.45,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "L95: 8.0 2.2 2.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45"
+   ]
+  },
+  "noise figure 6.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 1.73,
+   "rows_either_side": {
+    "5.0 GHz": 1.5,
+    "8.0 GHz": 2.2
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 1.49,
+   "cite": [
+    "L94: 5.0 1.5 1.6 1.9",
+    "L95: 8.0 2.2 2.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49"
+   ]
+  },
+  "gain 5.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 20.5,
+   "typ": 20.5,
+   "min": 18.7,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 20.89,
+   "sparam_file": 20.89,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "gain 5.8 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 20.02,
+   "rows_either_side": {
+    "5.0 GHz": 20.5,
+    "8.0 GHz": 18.7
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 20.81,
+   "sparam_file": 20.81,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "L101: 8.0 19.2 18.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "gain 6.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 19.9,
+   "rows_either_side": {
+    "5.0 GHz": 20.5,
+    "8.0 GHz": 18.7
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 20.8,
+   "sparam_file": 20.8,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "L101: 8.0 19.2 18.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "gain 5.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 21.2,
+   "typ": 21.2,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 21.46,
+   "sparam_file": 21.46,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "gain 5.8 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 20.67,
+   "rows_either_side": {
+    "5.0 GHz": 21.2,
+    "8.0 GHz": 19.2
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 21.37,
+   "sparam_file": 21.37,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "L101: 8.0 19.2 18.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "gain 6.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 20.53,
+   "rows_either_side": {
+    "5.0 GHz": 21.2,
+    "8.0 GHz": 19.2
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 21.36,
+   "sparam_file": 21.36,
+   "cite": [
+    "L100: 5.0 21.2 18.7 20.5",
+    "L101: 8.0 19.2 18.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 5.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 12.4,
+   "typ": 12.4,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 13.36,
+   "sparam_file": 13.36,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 5.8 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 10.77,
+   "rows_either_side": {
+    "5.0 GHz": 12.4,
+    "8.0 GHz": 6.3
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 13.41,
+   "sparam_file": 13.41,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "L106: 8.0 6.3 6.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 6.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 10.37,
+   "rows_either_side": {
+    "5.0 GHz": 12.4,
+    "8.0 GHz": 6.3
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 13.31,
+   "sparam_file": 13.31,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "L106: 8.0 6.3 6.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 5.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 12.5,
+   "typ": 12.5,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 14.35,
+   "sparam_file": 14.35,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 5.8 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 10.85,
+   "rows_either_side": {
+    "5.0 GHz": 12.5,
+    "8.0 GHz": 6.3
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 14.31,
+   "sparam_file": 14.31,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "L106: 8.0 6.3 6.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "input return loss 6.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 10.43,
+   "rows_either_side": {
+    "5.0 GHz": 12.5,
+    "8.0 GHz": 6.3
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 14.18,
+   "sparam_file": 14.18,
+   "cite": [
+    "L105: 5.0 12.5 12.4",
+    "L106: 8.0 6.3 6.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 5.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 18.4,
+   "typ": 18.4,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 25.83,
+   "sparam_file": 25.83,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 5.8 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 16.85,
+   "rows_either_side": {
+    "5.0 GHz": 18.4,
+    "8.0 GHz": 12.6
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 22.47,
+   "sparam_file": 22.47,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "L111: 8.0 12.9 12.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 6.0 GHz VDD 5 V": {
+   "unit": "dB",
+   "value": 16.47,
+   "rows_either_side": {
+    "5.0 GHz": 18.4,
+    "8.0 GHz": 12.6
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 22.0,
+   "sparam_file": 22.0,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "L111: 8.0 12.9 12.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 5 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 5.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 20.3,
+   "typ": 20.3,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 30.24,
+   "sparam_file": 30.24,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 5.8 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 18.33,
+   "rows_either_side": {
+    "5.0 GHz": 20.3,
+    "8.0 GHz": 12.9
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 26.47,
+   "sparam_file": 26.47,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "L111: 8.0 12.9 12.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output return loss 6.0 GHz VDD 6 V": {
+   "unit": "dB",
+   "value": 17.83,
+   "rows_either_side": {
+    "5.0 GHz": 20.3,
+    "8.0 GHz": 12.9
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 26.12,
+   "sparam_file": 26.12,
+   "cite": [
+    "L110: 5.0 20.3 18.4",
+    "L111: 8.0 12.9 12.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's file, unit 2 on TB-830A+, 6 V, 25 C, -25 dBm)"
+   ]
+  },
+  "output P1dB 5.0 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 18.9,
+   "typ": 18.9,
+   "min": 17.2,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 18.8,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40"
+   ]
+  },
+  "output P1dB 5.8 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 18.47,
+   "rows_either_side": {
+    "5.0 GHz": 18.9,
+    "8.0 GHz": 17.3
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 19.66,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "L116: 8.0 +18.0 +17.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46"
+   ]
+  },
+  "output P1dB 6.0 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 18.37,
+   "rows_either_side": {
+    "5.0 GHz": 18.9,
+    "8.0 GHz": 17.3
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 19.34,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "L116: 8.0 +18.0 +17.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48"
+   ]
+  },
+  "output P1dB 5.0 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 20.3,
+   "typ": 20.3,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 20.51,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39"
+   ]
+  },
+  "output P1dB 5.8 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 19.69,
+   "rows_either_side": {
+    "5.0 GHz": 20.3,
+    "8.0 GHz": 18.0
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 20.76,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "L116: 8.0 +18.0 +17.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45"
+   ]
+  },
+  "output P1dB 6.0 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 19.53,
+   "rows_either_side": {
+    "5.0 GHz": 20.3,
+    "8.0 GHz": 18.0
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 20.38,
+   "cite": [
+    "L115: 5.0 +20.3 +17.2 +18.9",
+    "L116: 8.0 +18.0 +17.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49"
+   ]
+  },
+  "OIP3 5.0 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 29.7,
+   "typ": 29.7,
+   "min": 24.0,
+   "cond": "data sheet table row 5.0 GHz, VDD = +5 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 29.28,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40"
+   ]
+  },
+  "OIP3 5.8 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 28.77,
+   "rows_either_side": {
+    "5.0 GHz": 29.7,
+    "8.0 GHz": 26.2
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 30.56,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "L121: 8.0 +28.5 +26.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46"
+   ]
+  },
+  "OIP3 6.0 GHz VDD 5 V": {
+   "unit": "dBm",
+   "value": 28.53,
+   "rows_either_side": {
+    "5.0 GHz": 29.7,
+    "8.0 GHz": 26.2
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +5 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 29.46,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "L121: 8.0 +28.5 +26.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48"
+   ]
+  },
+  "OIP3 5.0 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 34.0,
+   "typ": 34.0,
+   "cond": "data sheet table row 5.0 GHz, VDD = +6 V, +25 C, typical, on test board TB-830A+ with the Figure 1 parts",
+   "maker_data_table": 32.87,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39"
+   ]
+  },
+  "OIP3 5.8 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 32.53,
+   "rows_either_side": {
+    "5.0 GHz": 34.0,
+    "8.0 GHz": 28.5
+   },
+   "cond": "no table row at 5.8 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 34.65,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "L121: 8.0 +28.5 +26.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45"
+   ]
+  },
+  "OIP3 6.0 GHz VDD 6 V": {
+   "unit": "dBm",
+   "value": 32.17,
+   "rows_either_side": {
+    "5.0 GHz": 34.0,
+    "8.0 GHz": 28.5
+   },
+   "cond": "no table row at 6.0 GHz: value is MY linear interpolation between the data sheet's 5.0 and 8.0 GHz typical rows, VDD = +6 V, +25 C; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 33.13,
+   "cite": [
+    "L120: 5.0 +34.0 +24.0 +29.7",
+    "L121: 8.0 +28.5 +26.2",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49"
+   ]
+  },
+  "5.8 GHz VDD 5 V at -45 C (maker's data table)": {
+   "value": {
+    "gain_dB": 21.09,
+    "input_return_loss_dB": 26.34,
+    "output_return_loss_dB": 16.67,
+    "K": 1.11,
+    "OIP3_dBm": 33.56,
+    "P1dB_dBm": 19.32,
+    "noise_figure_dB": 1.09
+   },
+   "unit": "see keys",
+   "cond": "5800 MHz row of the maker's data table, TEST CONDITIONS: Vd = 5.00V, Id = 67.90mA @ Temperature = -45°C",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 330: TEST CONDITIONS: Vd = 5.00V, Id = 67.90mA @ Temperature = -45°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 371: 5800 21.09 25.49 26.34 16.67 1.11 0.62 33.56 19.32 1.09"
+   ]
+  },
+  "5.8 GHz VDD 5 V at +85 C (maker's data table)": {
+   "value": {
+    "gain_dB": 19.87,
+    "input_return_loss_dB": 8.94,
+    "output_return_loss_dB": 14.26,
+    "K": 1.17,
+    "OIP3_dBm": 27.72,
+    "P1dB_dBm": 18.71,
+    "noise_figure_dB": 1.88
+   },
+   "unit": "see keys",
+   "cond": "5800 MHz row of the maker's data table, TEST CONDITIONS: Vd = 5.00V, Id = 54.81mA @ Temperature = +85°C",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 570: TEST CONDITIONS: Vd = 5.00V, Id = 54.81mA @ Temperature = +85°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 611: 5800 19.87 27.18 8.94 14.26 1.17 0.92 27.72 18.71 1.88"
+   ]
+  },
+  "supply voltage": {
+   "value": 5.0,
+   "unit": "V",
+   "cond": "two specified operating points, +5.0 V and +6.0 V (each a 'Typ.' column, no tolerance given); the table's default is +5 V",
+   "also": 6.0,
+   "cite": [
+    "L122: Device Operating Voltage (VDD) +6.0 +5.0 V",
+    "L86: ELECTRICAL SPECIFICATIONS1 AT +25°C AND +5V, UNLESS NOTED OTHERWISE",
+    "L32: single +5V or +6V supply, is well matched"
+   ]
+  },
+  "supply current VDD 5 V": {
+   "value": 60,
+   "typ": 60,
+   "max": null,
+   "unit": "mA",
+   "cond": "VDD = +5.0 V, +25 C, small signal; rises to 88 mA typ at P1dB",
+   "cite": [
+    "L123: Device Operating Current (IDD) 77 94 60 mA",
+    "L128: 2. Current increases at P1dB to 109 mA typ. at +6V VDD and 88mA typ. at"
+   ]
+  },
+  "supply current VDD 6 V": {
+   "value": 77,
+   "typ": 77,
+   "max": 94,
+   "unit": "mA",
+   "cond": "VDD = +6.0 V, +25 C, small signal; rises to 109 mA typ at P1dB",
+   "cite": [
+    "L123: Device Operating Current (IDD) 77 94 60 mA",
+    "L128: 2. Current increases at P1dB to 109 mA typ. at +6V VDD and 88mA typ. at"
+   ]
+  },
+  "supply current drift": {
+   "value": -109,
+   "unit": "uA/C",
+   "cond": "VDD = +5 V, (current at 85 C - current at -45 C)/130; -152 uA/C at +6 V; and 0.016 mA/mV against supply voltage",
+   "cite": [
+    "L124: Device Current Variation vs. Temperature3 -152 -109 µA/°C",
+    "L125: Device Current Variation vs. Voltage 0.016 0.016 mA/mV",
+    "L129: 3. (Current at 85°C ­- Current at -45°C)/130"
+   ]
+  },
+  "absolute maximum input power, continuous": {
+   "value": 16,
+   "unit": "dBm",
+   "cond": "CW, VDD = +5 V or +6 V, measured on TB-830A+",
+   "cite": [
+    "L144: +16 dBm (continuous)",
+    "L143: Input Power (CW), VDD= +5 V or +6 V5",
+    "L148: 5. Measured on Mini-Circuits test board, TB-830A+"
+   ]
+  },
+  "absolute maximum input power, 5 minutes": {
+   "value": 19,
+   "unit": "dBm",
+   "cond": "CW, 5 minutes max., VDD = +5 V or +6 V",
+   "cite": [
+    "L142: +19 dBm (5 minutes max.)",
+    "L143: Input Power (CW), VDD= +5 V or +6 V5"
+   ]
+  },
+  "absolute maximum total power dissipation": {
+   "value": 0.95,
+   "unit": "W",
+   "cond": "",
+   "cite": "L141: Total Power Dissipation 0.95 W"
+  },
+  "thermal resistance, junction to ground lead": {
+   "value": 47,
+   "unit": "C/W",
+   "cond": "typical, both supplies",
+   "cite": "L126: Thermal Resistance, junction-to-ground lead 47 47 °C/W"
+  },
+  "absolute maximum junction temperature": {
+   "value": 150,
+   "unit": "C",
+   "cond": "",
+   "cite": "L139: Junction Temperature +150°C"
+  },
+  "operating temperature (ground lead)": {
+   "value": "-40 to +105",
+   "unit": "C",
+   "cond": "listed in the absolute maximum table",
+   "cite": "L135: Operating Temperature (ground lead) -40°C to +105°C"
+  },
+  "external parts needed": {
+   "value": "bias: yes, a choke L2 39 nH from VDD to pin 8, bypass C1 0.01 uF and C2 10 pF, output block C3 100 pF; input: a shunt inductor L1 18 nH from pin 2 to ground, and optionally a 100 pF series block; no other matching parts ('well matched for 50 ohm')",
+   "unit": "",
+   "cond": "the maker's recommended application circuit, Figure 1, which is also the characterization circuit; all 0402",
+   "parts": {
+    "C1": "0.01 uF Murata GRM155R71E103KA01D",
+    "C2": "10 pF Murata GJM1555C1H100JB01D",
+    "C3": "100 pF Murata GRM1555C1H101JA01D",
+    "L1": "18 nH Murata LQG15HS18NJ02D",
+    "L2": "39 nH Coilcraft 0402CS-39NXGLW"
+   },
+   "cite": [
+    "L204: Figure 1. PMA3-83LN+ Characterization and Application Circuit",
+    "L165: Connects to RF input and to ground via",
+    "L166: RF-IN 2 L1 (optional blocking capacitor of 100pF",
+    "L171: 8 Connects to RF out via C3 and VDD via L2",
+    "L209: C1 Murata GRM155R71E103KA01D 0.01µF 0402",
+    "L210: C2 Murata GJM1555C1H100JB01D 10pF 0402",
+    "L211: C3 Murata GRM1555C1H101JA01D 100pF 0402",
+    "L212: L1 Murata LQG15HS18NJ02D 18nH 0402",
+    "L213: L2 Coilcraft 0402CS-39NXGLW 39nH 0402",
+    "L32: is well matched for 50Ω and comes"
+   ]
+  },
+  "stability, the maker's statement": {
+   "value": null,
+   "unit": "",
+   "cond": "the data sheet has no statement on stability and no K factor (searched for 'stab', 'oscillat', 'K')",
+   "cite": "not in the data sheet: the 4-page sheet was read in full"
+  },
+  "stability K, maker's data table, VDD 5 V": {
+   "value": 1.17,
+   "unit": "",
+   "cond": "column 'Stability K' at 5800 MHz, 25 C; 1.16 at 5000 MHz and 1.18 at 6000 MHz; the column 'Measure' is 0.77, 0.79, 0.80",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 127: 5000 20.89 26.43 13.36 25.83 1.16 0.77 29.28 18.80 1.40",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 132: 6000 20.80 26.73 13.31 22.00 1.18 0.80 29.46 19.34 1.48"
+   ]
+  },
+  "stability K, maker's data table, VDD 6 V": {
+   "value": 1.17,
+   "unit": "",
+   "cond": "column 'Stability K' at 5800 MHz, 25 C; 1.15 at 5000 MHz and 1.18 at 6000 MHz; the column 'Measure' is 0.75, 0.77, 0.78",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 47: 5000 21.46 26.78 14.35 30.24 1.15 0.75 32.87 20.51 1.39",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 51: 5800 21.37 27.00 14.31 26.47 1.17 0.77 34.65 20.76 1.45",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 52: 6000 21.36 27.08 14.18 26.12 1.18 0.78 33.13 20.38 1.49"
+   ]
+  },
+  "stability from the S-parameter file, VDD 5 V, +25 C": {
+   "value": 1.092,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.092 at 1.2 GHz, minimum of mu and mu' 1.020 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.172, mu = 1.398. The file's first point, 0.01 GHz, gives K = 14.195: there S21 is -50.1 dB and S22 reads -0.0018 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.172,
+   "mu_at_5.8GHz": 1.398,
+   "k_at_0.01GHz_first_point": 14.195,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus25DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "stability from the S-parameter file, VDD 5 V, -45 C": {
+   "value": 1.083,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.083 at 1.3 GHz, minimum of mu and mu' 1.020 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.111, mu = 1.323. The file's first point, 0.01 GHz, gives K = -453.057: there S21 is -54.6 dB and S22 reads +0.0046 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.111,
+   "mu_at_5.8GHz": 1.323,
+   "k_at_0.01GHz_first_point": -453.057,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Minus45DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "stability from the S-parameter file, VDD 5 V, +85 C": {
+   "value": 1.099,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.099 at 1.25 GHz, minimum of mu and mu' 1.019 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.167, mu = 1.257. The file's first point, 0.01 GHz, gives K = 46.555: there S21 is -50.4 dB and S22 reads -0.0036 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.167,
+   "mu_at_5.8GHz": 1.257,
+   "k_at_0.01GHz_first_point": 46.555,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_5V_Plus85DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "stability from the S-parameter file, VDD 6 V, +25 C": {
+   "value": 1.087,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.087 at 1.25 GHz, minimum of mu and mu' 1.020 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.172, mu = 1.446. The file's first point, 0.01 GHz, gives K = 9.513: there S21 is -48.9 dB and S22 reads -0.0008 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.172,
+   "mu_at_5.8GHz": 1.446,
+   "k_at_0.01GHz_first_point": 9.513,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus25DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "stability from the S-parameter file, VDD 6 V, -45 C": {
+   "value": 1.074,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.074 at 2.05 GHz, minimum of mu and mu' 1.019 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.096, mu = 1.288. The file's first point, 0.01 GHz, gives K = -75.733: there S21 is -46.1 dB and S22 reads +0.0041 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.096,
+   "mu_at_5.8GHz": 1.288,
+   "k_at_0.01GHz_first_point": -75.733,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Minus45DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "stability from the S-parameter file, VDD 6 V, +85 C": {
+   "value": 1.093,
+   "unit": "Rollett K, minimum from 0.02 to 20 GHz",
+   "cond": "computed by the scratch script rfa/B/sp.py from the maker's file, 380 points 0.01 to 20 GHz. From 0.02 GHz to 20 GHz: minimum K 1.093 at 1.15 GHz, minimum of mu and mu' 1.019 at 0.02 GHz, no point with K<1 or mu<1. At 5.8 GHz K = 1.187, mu = 1.315. The file's first point, 0.01 GHz, gives K = 54.924: there S21 is -49.1 dB and S22 reads -0.0047 dB (total reflection through the blocking capacitor, within measurement error of 0 dB), so K at that point says nothing about the amplifier",
+   "k_at_5.8GHz": 1.187,
+   "mu_at_5.8GHz": 1.315,
+   "k_at_0.01GHz_first_point": 54.924,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83ln/PMA3-83LN+_6V_Plus85DegC_Unit2.s2p (the maker's S-parameter file; unit 2 on TB-830A+ with the Figure 1 parts, -25 dBm)"
+  },
+  "reverse isolation 5.8 GHz VDD 5 V": {
+   "value": 26.65,
+   "unit": "dB",
+   "cond": "maker's data table, 5800 MHz, 5.00 V, 25 C; the data sheet itself gives no isolation",
+   "cite": "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83LN+, REV. OR 9/25/2015, one unit, datasheets/txt/pma3_83ln_data_VIEW.txt line 131: 5800 20.81 26.65 13.41 22.47 1.17 0.79 30.56 19.66 1.46"
+  },
+  "ESD rating": {
+   "value": "HBM class 1A (250 to <500 V); MM class M1 (pass 50 V)",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L264: Human Body Model (HBM): Class 1A (250 to <500V) in accordance with ANSI/ESD STM 5.1 -",
+    "L266: Machine Model (MM): Class M1 (pass 50V) in accordance with ANSI/ESD STM5.2-1999"
+   ]
+  }
+ },
+ "notes": "Transcription a. The data sheet's table has rows at 0.5, 2, 4, 5 and 8 GHz only; 5.8 and 6.0 GHz values are linear interpolations between the 5.0 and 8.0 GHz rows and are labelled so, with the maker's own data-table row (one unit, 25 C) and S-parameter file beside them. Package pitch and paddle size come from the case style drawing DQ1225, a separate document. The pad table and the column positions of the specification table were checked against the page image. The maker's data table reports Id = 64.76 mA at 5.00 V and 81.87 mA at 6.00 V for its unit."
+}

@@ -1,0 +1,131 @@
+# Roof and lab: where the boards go at each station
+
+Jason, 2026-11-25 (Prompt 2): some boards can sit on the roof beside the antennas. The stations with quantum optics
+(the prover and verifier 0) need a way to get signals between the lab and the roof over 10 or 20 m of cable: the
+boards at the antennas with the Pockels and detector signals making the journey, or a radio head (LNA, PA, perhaps a
+T/R switch) at the antenna with the board in the lab, or some other split. Latency is to be minimized, so probably no
+transceivers and no fibre.
+
+This follows `~/pcbs/CostasLink-PYNQ-Z2/docs/REVB_DESIGN_SPACE.md` section 4.3 and `TRANSCEIVER_LATENCY.md` section 9,
+which compared the same splits for a 30 m run and chose RF over coax. It adds the shorter runs, what the choice asks
+of this module, and one fact that changes the first experiments: at campus distances the link has enough margin to
+run **bare coax, with nothing on the roof but the antennas**.
+
+Labels: **measured** (rev A's bench), **data sheet** (cable makers' tables, read 2026-11-25), **est**.
+
+## 1. The answer
+
+| station | where the boards go | between roof and lab |
+|---|---|---|
+| verifiers 1 and 2 (no optics) | **at the antennas**: carrier and modules in a box on the roof | power and Ethernet |
+| the prover and verifier 0 (optics in the lab) | **in the lab**, beside the Pockels cells and detectors | **two low-loss foam coax per link**, carrying RF. Nothing active on the roof at first; an amplifier unit at the mast when a link's range asks for it |
+
+One module design does both. What it needs for that is in section 5.
+
+## 2. The cable is in the loop whichever signals it carries
+
+The prover's clock runs from the challenge reaching its receive antenna to the answer leaving its transmit antenna.
+The basis has to get from the roof to the Pockels cell and the result from the detector back to the roof, so a route
+of length L is crossed twice **in every split**. RF, logic pulses and detector pulses all travel at the cable's
+speed. The splits differ in what else they add, not in this term.
+
+| cable | speed | loss at 5.8 GHz | round trip, 10 m route | round trip, 20 m route | one-way loss, 10 / 20 m |
+|---|---|---|---|---|---|
+| free space, for comparison | 3.34 ns/m | | 67 ns | 133 ns | |
+| 1/2 in. foam Heliax (LDF4-50A) | 3.79 ns/m (88 %) | 0.20 dB/m | 76 ns | 152 ns | 2.0 / 4.0 dB |
+| LMR-600 | 3.83 ns/m (87 %) | 0.24 dB/m | 77 ns | 153 ns | 2.4 / 4.8 dB |
+| LMR-400 | 3.92 ns/m (85 %) | 0.35 dB/m | 78 ns | 157 ns | 3.5 / 7.1 dB |
+| RG-58, RG-223 (solid dielectric) | 5.05 ns/m (66 %) | | **101 ns** | **202 ns** | |
+| single-mode fibre | 4.9 ns/m | | 98 ns | 196 ns | plus two transceiver crossings |
+
+(Data sheet. Speeds are the makers' velocity factors; one copy of the LMR-400 sheet says 84 %.)
+
+* **Every metre of route is 7.6 to 7.8 ns of turnaround**, 1.2 m of position. A 20 m route is 150 ns: ten times the
+  module's own share (14 to 18 ns, est). The route's length matters more than anything on the board.
+* **The dielectric is a latency choice.** Foam cable is 45 ns faster than RG-58 over a 20 m route, there and back.
+  This applies to the trigger and detector cables as much as to the RF ones: no solid-dielectric cable anywhere in
+  the loop.
+* Fibre is slower than foam coax by 1 ns/m before its transceivers (16 to 64 ns a crossing, measured). It stays out
+  of the loop, as Jason expects. It is the right way to bring Ethernet to a roof box.
+
+## 3. The splits
+
+| | A: boards on the roof, pulses on the cables | **B: boards in the lab, RF on the cables** | C: radio on the roof, FPGA in the lab |
+|---|---|---|---|
+| on the roof | carrier (FPGA, Linux), three modules, power: about 40 W in a box in the sun | antennas; later, perhaps, a small amplifier unit per link, powered up the coax | modules |
+| cables, prover | 4 to 8 trigger coax down, 2 to 6 detector coax up, power, Ethernet | **6 coax** (transmit and receive for each of three links) | about 20 pairs a module: comparator outputs down, drive lines up |
+| added to the turnaround beyond the cable | nothing | nothing; about 0.5 ns if an amplifier unit is fitted (est) | pair-to-pair skew of nanoseconds over 20 m |
+| the radio's noise and power | best: LNA and PA at the antenna | the cable's loss comes off both directions unless amplified at the mast | best |
+| the detector's pulse | travels 10 to 20 m before the comparator: slower edge, more timing jitter, unless a small discriminator sits in the lab | **1 to 2 m to the board** | 1 to 2 m |
+| what is outdoors, unattended | a computer that can hang, analog thresholds, 40 W of heat, every calibration | **nothing active** (or a sealed amplifier) | the analog radio |
+| to service or probe | on the roof | **on the bench** | both places |
+| verdict | right where there are no optics | **right where there are optics** | no: the skew alone rules it out |
+
+**Why B for the prover and verifier 0.** The latency is the same as A's to within a nanosecond. B keeps everything
+that can fail, drift or need a scope indoors, and keeps the detector's pulse short, which is what the SNSPD's timing
+is paid for. A's advantage is the radio's link budget, and section 4 shows the budget does not need it at these
+distances.
+
+**A stays possible with the same hardware.** The trigger outputs drive 50 ohm cable of any length, and the detector
+inputs take a pulse that has come down 20 m. If a site's cable route makes six thick coax impractical, the prover's
+box can go up.
+
+**No T/R switch at the antenna.** Every carrier is on all the time, because the far end's loop is locked to it, so a
+station receives while it transmits. A switch cannot do that; rev A's passed its own transmitter into its receiver
+25 dB down in either state (measured, REVB row 55). The alternatives:
+
+* **one dual-polarized dish per link**, transmit on one polarization and receive on the other, on carriers 500 MHz
+  or more apart, with the module's band filter ahead of its LNA. The 5 to 7 GHz dishes with two ports are built for
+  this (`research/BANDS_AND_ANTENNAS.md`). Three dishes at the prover;
+* or two dishes per link, as rev A's demonstration used. Six at the prover.
+
+Either way, two coax per link. One coax per link is possible with a frequency diplexer at each end, at the cost of
+the diplexers' delay (a nanosecond or two each for a wide split, est) and a fixed channel plan. Not at first.
+
+## 4. Bare coax first
+
+With +20 dBm peak at the module and 24 dBi dishes, rev A's budget gave about -42 dBm at 1 km (REVB_DESIGN_SPACE 1),
+some 45 dB over the noise of a 200 MHz arm (est). Putting the module in the lab takes the cable's loss off twice:
+once from the transmitted power, once from the received signal ahead of the LNA.
+
+| route | cable | lost from the link, both ends of one direction | margin left at 1 km | at 300 m |
+|---|---|---|---|---|
+| 10 m | LMR-400 | 7 dB | 38 dB | 48 dB |
+| 20 m | LMR-600 | 9.6 dB | 35 dB | 46 dB |
+| 20 m | LMR-400 | 14 dB | 31 dB | 41 dB |
+
+(If only one end of the link is a lab station, half of this. The 5 x 5 grid wants about 34 dB for a false event an
+hour; the 3 x 3 about 30 dB. `NEXT_BOARD_PLAN.md` 3.1.)
+
+* **Inside about 300 m, bare coax carries even the 5 x 5 grid** with 20 m of LMR-400.
+* **At 1 km, 20 m of LMR-400 is at the 3 x 3's limit**: use LMR-600 or Heliax, or fit the mast unit.
+* **The mast unit** is then an option the range triggers, not a prerequisite: a PA and an LNA on a small board in a
+  sealed box at the dish, powered up the coax by the module, no control lines (REVB_DESIGN_SPACE 4.3). It restores
+  the whole loss. It is a second, small RF board, designed after the module works.
+
+The same unit is where another band would live. A mast unit with a mixer and a local oscillator turns the module's
+3 to 6 GHz ports into an intermediate frequency for 10 GHz or above, and the coax then carries the lower frequency,
+where it loses less (`research/BANDS_AND_ANTENNAS.md`).
+
+## 5. What this asks of the module
+
+| # | requirement | why |
+|---|---|---|
+| 1 | Antenna jacks are SMA, 50 ohm, and each can feed DC up its coax: switched from software, current-limited, its current read back. The static-drain and ESD parts at the jack must not short that DC | a mast amplifier or converter powered up the cable, with no extra wire. Rev A's 6.8 nH shunt to ground at each jack would short it |
+| 2 | Footprints to put the 25 MHz reference on the same coax | a mast converter's oscillator locked to the module's, so the link still carries frequency from one station to another |
+| 3 | The receiver works from about -75 to -15 dBm at its jack | an antenna directly; an antenna through 7 dB of cable; a mast LNA's output |
+| 4 | The transmitter gives its full linear power at the jack without a mast unit | bare coax |
+| 5 | Each trigger output drives 50 ohm cable of 20 m and more to 3 V or more at the far end, edge under 4 ns there | split A; and the BME driver may not sit beside the board in any split |
+| 6 | Each detector input takes a pulse that has come through 20 m of cable: threshold steps of a millivolt or less, either polarity | split A |
+| 7 | The module runs unattended from -20 to +60 C with every trim automatic | the roof stations; nobody trims a board on a roof |
+| 8 | The board reports its own temperatures, currents and lock, and has a hardware watchdog on the carrier | the roof stations |
+
+Not needed on the module: a T/R switch.
+
+## 6. Open
+
+* The actual route lengths at the prover's and verifier 0's buildings, and whether six coax of 10 to 16 mm fit the
+  route (`TO_FETCH.md`).
+* Lightning and grounding where the coax enters the building: arrestors that pass DC if the mast unit is used.
+* Whether verifier 0 needs the low latency at all (it does not: its delays are calibrated out). It could be a roof
+  box with its optics signals on long cables. Treating it like the prover keeps one arrangement for both.

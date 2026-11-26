@@ -1,0 +1,590 @@
+{
+ "key": "ths4541",
+ "value": "THS4541",
+ "mpn": "THS4541IRUNR",
+ "maker": "Texas Instruments",
+ "lcsc": "C2057378",
+ "datasheet": {
+  "file": "datasheets/rf/ths4541.pdf",
+  "text": "datasheets/txt/ths4541.txt",
+  "doc": "SLOS375B",
+  "date": "2024-02",
+  "url": "https://www.ti.com/lit/ds/symlink/ths4541.pdf",
+  "cite": [
+   "L2: SLOS375B – AUGUST 2014 – REVISED FEBRUARY 2024",
+   "L3680: Changes from Revision A (September 2014) to Revision B (February 2024) Page"
+  ]
+ },
+ "package": {
+  "name": "RUN (RUN0010A), 10-pin WQFN, 2 x 2 mm, 0.5 mm pitch, 0.8 mm maximum height, no exposed pad",
+  "pins": 10,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_DFN_QFN:Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm",
+  "kicad_note": "the footprint is named for the same TI drawing, RUN0010A, and has ten pads and no centre pad, as the outline on PDF page 63 (four pads on each of two sides, pins 5 and 10 alone on the other two). The exposed-thermal-pad note under the pin table is about the 16-pin RGT only.",
+  "cite": [
+   "L3728: THS4541IRUNR Active Production QFN (RUN) | 10",
+   "L148: Figure 5-2. RUN Package",
+   "L149: 10-Pin WQFN",
+   "L4084: RUN 10 WQFN - 0.8 mm max height",
+   "L4085: 2 X 2, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD",
+   "L4103: RUN0010A SCALE 5.000"
+  ],
+  "pin_table_used": "Figure 5-2 (the drawing of the RUN package). Table 5-1 prints pin numbers for the 16-pin RGT only, and they are not the RUN's."
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "OUT-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L138: OUT– 1"
+  },
+  {
+   "num": "2",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": [
+    "L140: NC 2 8 NC",
+    "L162: NC — — No internal connection"
+   ]
+  },
+  {
+   "num": "3",
+   "name": "PD",
+   "kind": "in",
+   "domain": "Vs+",
+   "note": "active low power-down: low = off, high = normal operation; threshold referred to Vs-",
+   "cite": [
+    "L142: PD 3 7 Vocm",
+    "L165: PD 12 Input Power down. PD = logic low = power off mode; PD = logic high = normal operation."
+   ]
+  },
+  {
+   "num": "4",
+   "name": "IN+",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L144: IN+ 4 6 IN–",
+    "L160: IN+ 2 Input Noninverting (positive) amplifier input"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "Vs-",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; ground in single-supply use",
+   "cite": [
+    "L146: 5",
+    "L147: Vs–"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "IN-",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L144: 6 IN–",
+    "L161: IN– 3 Input Inverting (negative) amplifier input"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "Vocm",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L142: 7 Vocm",
+    "L166: Vocm 9 Input Common-mode voltage input"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L140: 8 NC"
+  },
+  {
+   "num": "9",
+   "name": "OUT+",
+   "kind": "ana",
+   "domain": null,
+   "cite": [
+    "L138: 9 OUT+",
+    "L163: OUT+ 10 Output Noninverted (positive) amplifier output"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "Vs+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": [
+    "L136: 10",
+    "L134: Vs+"
+   ]
+  }
+ ],
+ "supplies": {
+  "Vs+": {
+   "vmin": 2.7,
+   "vmax": 5.4,
+   "absmax": 5.5,
+   "note": "all three are the total (Vs+) - (Vs-); nominal 5 V",
+   "cite": [
+    "L216: Vs+ Single-supply voltage 2.7 5 5.4 V",
+    "L186: Supply voltage, (Vs+) – Vs– 5.5"
+   ],
+   "relative_to": "Vs-"
+  },
+  "Vs-": {
+   "vmin": -2.7,
+   "vmax": 0,
+   "absmax": null,
+   "note": "ground for a single supply; split supplies of +/-1.35 V to +/-2.7 V are allowed as long as the total stays under 5.5 V. No separate absolute maximum: the rating is on the difference.",
+   "cite": [
+    "L28: Split-supply voltage range: ±1.35V to ±2.7V a single 2.7V to 5.4V power supply.",
+    "L3546: Split (or bipolar) supplies can be used with the THS4541, as long as the total value across the device remains",
+    "L3547: less than 5.5 V (absolute maximum). The thermal pad on the RGT package is electrically isolated; connect the"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "PD"
+   ],
+   "domain": "Vs+",
+   "vih": {
+    "v": 1.7
+   },
+   "vil": {
+    "v": 0.7
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.5,
+   "off_state": "not stated",
+   "clamp_ma": 20,
+   "note": "both thresholds are measured from Vs- (ground on a single supply), not fractions of Vs+: enable at (Vs-) + 1.7 V minimum, disable at (Vs-) + 0.7 V maximum, so 1.8 V logic drives it. No internal pull-up or pull-down: the pin must not float. Bias current 20 nA typical, 50 nA maximum. The 20 mA is the table's 'continuous input current', not a rating named for this pin. Absolute range (Vs-) - 0.5 V to (Vs+) + 0.5 V.",
+   "cite": [
+    "L394: Enable voltage threshold V A",
+    "L395: 1.7",
+    "L397: Disable voltage threshold V A",
+    "L398: 0.7",
+    "L399: Disable pin bias current PD = Vs– → Vs+ 20 50 nA B",
+    "L187: Input/output voltage range (Vs–) – 0.5 (Vs+) + 0.5 V",
+    "L189: Continuous input current ±20",
+    "L2680: not float the PD pin because there is no internal pullup or pulldown resistor on this pin to reduce disabled",
+    "L2693: This minimum logic-high level allows for direct operation from 1.8-V supply logic."
+   ]
+  }
+ ],
+ "current": {
+  "Vs+": {
+   "typ_ma": 10.1,
+   "min_ma": 9.7,
+   "max_ma": 10.5,
+   "cond": "quiescent, 25 C, Vs+ = 5 V; 9.4 to 11 mA over -40 to +125 C. Powered down: 2 uA typical, 8 uA maximum with PD = Vs-; 6 and 30 uA with PD = (Vs-) + 0.7 V",
+   "cite": [
+    "L388: Vs+ = 5 V 9.7 10.1 10.5 A",
+    "L390: 9.4 10.1 11 B",
+    "L402: PD = Vs– 2 8 A",
+    "L400: PD = (Vs–) + 0.7 V 6 30 A"
+   ]
+  },
+  "Vs-": {
+   "typ_ma": null,
+   "max_ma": null,
+   "cond": "not given separately: the same current returns through Vs-",
+   "cite": "not in the data sheet: only one quiescent current is tabulated"
+  }
+ },
+ "defaults": "no registers. Vocm left open sits at midsupply from two internal 100 kohm resistors; PD has no internal pull resistor and must be driven (high to run); L2656: If floated, this reference is at half the total supply voltage across the device using two; L2680: not float the PD pin because there is no internal pullup or pulldown resistor on this pin to reduce disabled",
+ "sequencing": "not stated in the data sheet (looked for sequence, power-up, ramp): the only related advice is to tie PD to the positive supply when the part should run whenever the supplies are present; L2686: be powered on when the supplies are present, tie the PD pin to the positive supply voltage.",
+ "traps": [
+  "L2665: For the RUN package, connect the OUT– pin to the IN+ pin through an Rf, and the -- the 10-pin RUN has no FB+ / FB- pins: the feedback resistors go from the output pins themselves, OUT- (pin 1) to IN+ (pin 4) and OUT+ (pin 9) to IN- (pin 6)",
+  "Table 5-1's pin numbers are the 16-pin RGT's (PD is 12 there); the RUN numbering exists only in the drawing, figure 5-2, where PD is pin 3. L148: Figure 5-2. RUN Package; L165: PD 12 Input Power down. PD = logic low = power off mode; PD = logic high = normal operation.",
+  "L2680: not float the PD pin because there is no internal pullup or pulldown resistor on this pin to reduce disabled -- PD needs a driven level: high (at least 1.7 V above Vs-) to run",
+  "L2662: No output current limit or thermal shutdown features are provided in this lower-power device. The -- a shorted output is not protected; the continuous output current rating is +/-80 mA (L191)",
+  "The absolute maximum differential input voltage is +/-1 V: back-to-back diodes across the inputs conduct in overdrive and can absorb +/-15 mA, so the input resistors must limit the current. L188: Differential input voltage ±1; L2702: The internal input diodes can safely absorb up to ±15 mA in an overdrive condition. For designs that require",
+  "Total supply absolute maximum 5.5 V against a 5.4 V operating maximum: a 5 V rail has 8% of margin. L186: Supply voltage, (Vs+) – Vs– 5.5; L3545: and 5.4 V (8% high on a 5-V nominal supply). Supply decoupling is required, as described in Section 8.1.1.",
+  "L2442: Directly driving a capacitive load with a closed-loop amplifier such as the THS4541 can -- figure 6-8 shows the output ringing at full amplitude through the whole pulse at a gain of 2 into 22 pF with Ro = 0; with 17 ohm in each output it is clean (figure 7-11)",
+  "The inputs need about 1.3 V of headroom to the positive rail (3.7 V on a 5 V supply) though they work to 0.1 V below the negative rail. L2134: approximately a 1.3 V headroom to the positive supply; therefore, the maximum Vocm to that value reduces",
+  "Vocm cannot be set near either rail: 0.88 V (0.94 V over temperature) above Vs- to 1.1 V (1.2 V) below Vs+. L2526: The Vocm range extends from a very; L2527: low 0.91 V above the negative supply to 1.1 V below the positive supply, supporting a wide range of modern",
+  "The outputs stop 0.2 V (0.25 V guaranteed) short of each rail, so 0 V out needs a small negative supply. L3550: linear operation requires approximately a 200-mV headroom",
+  "A disabled amplifier does not isolate: the signal still reaches the outputs through the feedback and gain resistors. L2533: Input signals applied to a disabled THS4541 still appear at the outputs at some level through this passive",
+  "The RUN package is 146 C/W junction to ambient against 52 C/W for the RGT. L224: Junction-to-ambient thermal resistance 52 146 °C/W",
+  "The two resistor tables do not agree to the last digit (gain 2: Rg1 191 ohm exact in table 7-1, 193 exact and 191 standard in table 8-1). L1938: 2 60.1 191 218 2.85; L2879: 2 60.1 60.4 193 191 220 221 50.171 0.34% 2.014 0.72%",
+  "At a gain of 0.1 the phase margin is 18 degrees and at a gain of 1 it is 41 degrees: low gains peak. L2076: 0.1 1.1 457 18; L2077: 1 1.94 380 41"
+ ],
+ "figures": {
+  "gain-bandwidth product": {
+   "value": 850,
+   "unit": "MHz",
+   "cond": "typical; Vout = 100 mVpp, measured at G = 20; (Vs+) - (Vs-) = 5 V, Rf = 402 ohm, Rload = 499 ohm",
+   "cite": [
+    "L258: Gain-bandwidth product Vout = 100 mVPP, G = 20 850 MHz C",
+    "L246: Rf = 402 Ω, Rload = 499 Ω, 50-Ω input match, G = 2 V/V,"
+   ]
+  },
+  "small-signal bandwidth, G = 1": {
+   "value": 620,
+   "unit": "MHz",
+   "cond": "typical; Vout = 100 mVpp, Rf = 402 ohm, 50 ohm matched single-ended input, Rload = 499 ohm",
+   "cite": "L253: Vout = 100 mVPP, G = 1 620 C"
+  },
+  "small-signal bandwidth, G = 2": {
+   "value": 500,
+   "unit": "MHz",
+   "cond": "typical; Vout = 100 mVpp, circuit of figure 7-1",
+   "cite": "L254: Vout = 100 mVPP, G = 2 (see Figure 7-1) 500 C"
+  },
+  "small-signal bandwidth, G = 4": {
+   "value": null,
+   "unit": "MHz",
+   "cond": "not given: the table and figure 6-1 state gains of 1, 2, 5 and 10 only. The nearest stated gain is 5: 210 MHz",
+   "cite": [
+    "not in the data sheet: the table steps from G = 2 to G = 5",
+    "L256: Vout = 100 mVPP, G = 5 210 C",
+    "L681: Figure 6-1. Small-Signal Frequency Response vs Gain Figure 6-2. Frequency Response vs Vopp"
+   ]
+  },
+  "small-signal bandwidth, G = 5": {
+   "value": 210,
+   "unit": "MHz",
+   "cond": "typical; Vout = 100 mVpp",
+   "cite": "L256: Vout = 100 mVPP, G = 5 210 C"
+  },
+  "small-signal bandwidth, G = 10": {
+   "value": 125,
+   "unit": "MHz",
+   "cond": "typical; Vout = 100 mVpp",
+   "cite": "L257: Vout = 100 mVPP, G = 10 125 C"
+  },
+  "large-signal bandwidth, G = 2": {
+   "value": 340,
+   "unit": "MHz",
+   "cond": "typical; Vout = 2 Vpp",
+   "cite": "L259: Large-signal bandwidth Vout = 2 VPP, G = 2 (see Figure 7-1) 340 MHz C"
+  },
+  "bandwidth for 0.1 dB flatness, G = 2": {
+   "value": 100,
+   "unit": "MHz",
+   "cond": "typical; Vout = 2 Vpp",
+   "cite": "L260: Bandwidth for 0.1-dB flatness Vout = 2 VPP, G = 2 (see Figure 7-1) 100 MHz C"
+  },
+  "rise/fall time, G = 2": {
+   "value": 1.4,
+   "unit": "ns",
+   "cond": "typical; 2 V output step, input edge 0.3 ns or faster, DC-coupled circuit of figure 7-3. The table does not say 10% to 90%",
+   "cite": [
+    "L263: Rise/fall time 1.4 ns C",
+    "L262: Vout = 2-V step, G = 2 input ≤ 0.3 ns tr"
+   ]
+  },
+  "rise time, G = 4": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given at a gain of 4. Nearest stated: the G = 5 step response of figure 6-9, where the 2 Vpp edge reads about 1.7 ns (10% to 90%, +/- 0.5 ns, read from the graph, 2 ns per division). Computed 0.35/BW at G = 5 (210 MHz), not in the data sheet: 1.7 ns",
+   "cite": [
+    "not in the data sheet: the table gives a rise time at G = 2 only",
+    "L803: Figure 6-9. Small- and Large-Signal Step Response Figure 6-10. Step Response into Capacitive Load",
+    "L801: G = 5 V/V, 50-MHz input, 0.3-ns input edge rate, single-ended G = 5 V/V, 500-mVPP output into 22-pF Cload, see Figure"
+   ]
+  },
+  "rise time, G = 10": {
+   "value": null,
+   "unit": "ns",
+   "cond": "not given at a gain of 10 (no table entry, no step response plotted). Computed 0.35/BW from the 125 MHz small-signal bandwidth, not in the data sheet: 2.8 ns",
+   "cite": [
+    "not in the data sheet: no rise time or step response at G = 10",
+    "L257: Vout = 100 mVPP, G = 10 125 C"
+   ]
+  },
+  "settling time to 1%, G = 2": {
+   "value": 4,
+   "unit": "ns",
+   "cond": "typical; 2 V step, 2 ns input edge; 8 ns to 0.1%",
+   "cite": [
+    "L265: To 1%, Vout = 2-V step, tr = 2 ns, G = 2 (seeFigure",
+    "L266: 4 C",
+    "L269: To 0.1%,Vout = 2-V step, tr = 2 ns, G = 2 (see Figure",
+    "L270: 8 C"
+   ]
+  },
+  "overshoot and undershoot, G = 2": {
+   "value": 10,
+   "unit": "%",
+   "cond": "typical; 2 V step, input edge 0.3 ns or faster",
+   "cite": "L273: Overshoot and undershoot 10% C"
+  },
+  "slew rate": {
+   "value": 1500,
+   "unit": "V/us",
+   "cond": "typical; 2 Vpp, estimated from the large-signal bandwidth (footnote 2), average of rising and falling",
+   "cite": [
+    "L261: Slew rate(2) Vout = 2-VPP, FPBW (see Figure 7-1) 1500 V/µs C",
+    "L439: (2) This slew rate is the average of the rising and falling time estimated from the large-signal bandwidth as: (VP / √"
+   ]
+  },
+  "input common-mode range, low limit": {
+   "value": -0.1,
+   "typ": -0.2,
+   "unit": "V relative to Vs-",
+   "cond": "25 C: typical (Vs-) - 0.2 V, limit (Vs-) - 0.1 V; over -40 to +125 C: typical (Vs-) - 0.1 V, limit Vs-. Defined by less than 3 dB of CMRR degradation from midsupply. On a single 5 V supply: 0.1 V below ground at 25 C, ground over temperature",
+   "cite": [
+    "L336: Common-mode input low V",
+    "L333: (Vs–) – (Vs–) –",
+    "L335: 0.2 0.1",
+    "L338: Vs– B"
+   ]
+  },
+  "input common-mode range, high limit": {
+   "value": -1.3,
+   "typ": -1.2,
+   "unit": "V relative to Vs+",
+   "cond": "minimum (Vs+) - 1.3 V at 25 C and over temperature, typical (Vs+) - 1.2 V. On a single 5 V supply: 3.7 V guaranteed, 3.8 V typical",
+   "cite": [
+    "L343: Common-mode input high V",
+    "L341: (Vs+) –1.2 A",
+    "L342: 1.3",
+    "L346: 1.3"
+   ]
+  },
+  "output common-mode (Vocm) range on a single 5 V supply": {
+   "value": "0.88 to 3.9",
+   "unit": "V",
+   "cond": "25 C, from the common-mode loop's headroom limits (less than 12 mV shift from the midsupply offset): 0.88 V above Vs-, 1.1 V below Vs+. Over -40 to +125 C: 0.94 V and 1.2 V, that is 0.94 to 3.8 V. The 5 V figures are the headrooms applied to a 5 V supply",
+   "cite": [
+    "L423: TA = 25°C 0.88 A",
+    "L427: headroom to negative supply midsupply CM Vos TA = –40°C to +85°C 0.94 B",
+    "L428: 0.94 B",
+    "L429: TA = 25°C 1.1 A",
+    "L433: headroom to positive supply midsupply CM Vos TA = –40°C to +85°C 1.2 B",
+    "L434: 1.2 B"
+   ]
+  },
+  "input voltage noise": {
+   "value": 2.2,
+   "unit": "nV/rtHz",
+   "cond": "typical, f > 100 kHz",
+   "cite": "L291: Input voltage noise f > 100 kHz 2.2 nV/√ Hz C"
+  },
+  "input current noise": {
+   "value": 1.9,
+   "unit": "pA/rtHz",
+   "cond": "typical, f > 1 MHz",
+   "cite": "L292: Input current noise f > 1 MHz 1.9 pA/√ Hz C"
+  },
+  "output swing, low": {
+   "value": 0.25,
+   "typ": 0.2,
+   "unit": "V above Vs-",
+   "cond": "each output; maximum (Vs-) + 0.25 V, typical (Vs-) + 0.2 V, at 25 C and over temperature",
+   "cite": [
+    "L355: Output voltage low V",
+    "L354: 0.2 0.25",
+    "L358: 0.2 0.25"
+   ]
+  },
+  "output swing, high": {
+   "value": 0.25,
+   "typ": 0.2,
+   "unit": "V below Vs+",
+   "cond": "each output; minimum (Vs+) - 0.25 V, typical (Vs+) - 0.2 V. On a single 5 V supply each output therefore swings 0.25 V to 4.75 V guaranteed",
+   "cite": [
+    "L362: Output voltage high V",
+    "L361: 0.25 0.2",
+    "L365: 0.25 0.2"
+   ]
+  },
+  "output current drive": {
+   "value": 100,
+   "min": 75,
+   "unit": "mA",
+   "cond": "25 C; +/-75 mA minimum over temperature; absolute maximum continuous +/-80 mA",
+   "cite": [
+    "L366: TA = 25°C ±75 ±100 A",
+    "L367: Output current drive mA",
+    "L191: Continuous output current ±80"
+   ]
+  },
+  "Vocm pin: input range": {
+   "value": "0.88 to 3.9",
+   "unit": "V",
+   "cond": "single 5 V supply, 25 C (0.94 to 3.8 V over temperature); the same limits as the output common-mode range, since the pin sets it with a gain of 0.982",
+   "cite": [
+    "L427: headroom to negative supply midsupply CM Vos TA = –40°C to +85°C 0.94 B",
+    "L433: headroom to positive supply midsupply CM Vos TA = –40°C to +85°C 1.2 B",
+    "L408: Gain 0.975 0.982 0.995 V/V A"
+   ]
+  },
+  "Vocm pin: input impedance": {
+   "value": "47 kohm in parallel with 1.2 pF",
+   "unit": "kohm || pF",
+   "cond": "typical, pin driven to midsupply; the open pin is biased by two 100 kohm resistors across the supply",
+   "cite": [
+    "L410: Input impedance Vocm input driven to ((Vs+) – Vs–) / 2 47 || 1.2 kΩ || pF C",
+    "L2656: If floated, this reference is at half the total supply voltage across the device using two",
+    "L2657: resistors. This Vcm error amplifier transmits a correction signal into the main amplifier to force the"
+   ]
+  },
+  "Vocm pin: small-signal bandwidth": {
+   "value": 150,
+   "unit": "MHz",
+   "cond": "typical; Vocm = 100 mVpp, from the Vocm pin to the average of the outputs",
+   "cite": [
+    "L406: Small-signal bandwidth Vocm = 100 mVPP 150 MHz C",
+    "L443: (4) Specifications are from the input Vocm pin to the differential output average voltage."
+   ]
+  },
+  "Vocm pin: slew rate": {
+   "value": 400,
+   "unit": "V/us",
+   "cond": "typical; 2 V step on Vocm",
+   "cite": "L407: Slew rate(2) Vocm = 2-V step 400 V/µs C"
+  },
+  "Vocm pin: bias current": {
+   "value": 0.1,
+   "min": -0.7,
+   "max": 0.7,
+   "unit": "uA",
+   "cond": "positive out of the pin",
+   "cite": "L409: Input bias current Considered positive out of node –0.7 0.1 0.7 µA A"
+  },
+  "Vocm pin: default offset from midsupply when open": {
+   "value": 8,
+   "max": 40,
+   "unit": "mV",
+   "cond": "+/-; pin open",
+   "cite": [
+    "L412: Vocm pin open –40 ±8 40 mV A",
+    "L411: Default voltage offset from"
+   ]
+  },
+  "supply current": {
+   "value": 10.1,
+   "min": 9.7,
+   "max": 10.5,
+   "unit": "mA",
+   "cond": "25 C, Vs+ = 5 V; 9.4 to 11 mA over -40 to +125 C",
+   "cite": [
+    "L388: Vs+ = 5 V 9.7 10.1 10.5 A",
+    "L390: 9.4 10.1 11 B"
+   ]
+  },
+  "power-down supply current": {
+   "value": 0.002,
+   "max": 0.008,
+   "unit": "mA",
+   "cond": "PD = Vs-",
+   "cite": "L402: PD = Vs– 2 8 A"
+  },
+  "turn-on and turn-off delay": {
+   "value": "100 on, 60 off",
+   "unit": "ns",
+   "cond": "typical; to 90% and to 10% of the final output",
+   "cite": [
+    "L403: Turn-on time delay Time from PD = low to Vout = 90% of final value 100 ns C",
+    "L404: Turn-off time delay Time from PD = low to Vout = 10% of final value 60 ns C"
+   ]
+  },
+  "stability with capacitive loads": {
+   "value": "series resistors needed",
+   "unit": "",
+   "cond": "the data sheet says a direct capacitive load can be unstable and gives series output resistors Ro (one in each output) for a +/-0.5 dB flat response. At G = 2 (figure 6-5's legend): 10 pF 24.9 ohm, 22 pF 16 ohm, 51 pF 9.1 ohm, 100 pF 5.4 ohm. Read from figure 6-6 (+/- 2 ohm): G = 2 needs no resistor below about 1.7 pF and peaks near 32 ohm at 4 to 5 pF; G = 4 needs none below about 2.5 pF, about 10 ohm at 10 to 20 pF, about 5 ohm at 100 pF; G = 10 needs none up to about 10 pF and about 2 ohm at 100 pF. Capacitance is the differential load in parallel with 500 ohm",
+   "cite": [
+    "L2442: Directly driving a capacitive load with a closed-loop amplifier such as the THS4541 can",
+    "L2444: add two small series resistors (Ro) at the outputs of the THS4541.",
+    "L737: Figure 6-6. Recommended Ro vs Cload",
+    "L710: Cload=10 pF, Ro = 24.9 : Av=2",
+    "L711: Cload=22 pF, Ro = 16 : 35 Av=4",
+    "L712: Cload=51 pF, Ro = 9.1 : Av=10",
+    "L713: Cload=100 pF, Ro = 5.4 : 30",
+    "L2472: Operating at higher gains requires lower Ro values to achieve a ±0.5-dB flat response for the same capacitive"
+   ]
+  },
+  "phase margin by gain (Rf = 402 ohm)": {
+   "value": "G = 0.1: 18 deg; G = 1: 41 deg; G = 2: 59 deg",
+   "unit": "degrees",
+   "cond": "estimated in table 7-2 from the loop gain, with the 50 ohm matched circuit's noise gains 1.1, 1.94 and 2.85",
+   "cite": [
+    "L2076: 0.1 1.1 457 18",
+    "L2077: 1 1.94 380 41",
+    "L2078: 2 2.85 302 59"
+   ]
+  },
+  "resistors for a 50 ohm matched single-ended input, Rf = 402 ohm": {
+   "value": {
+    "2": {
+     "Rt": 60.4,
+     "Rg1": 191,
+     "Rg2": 221
+    },
+    "4": {
+     "Rt": 71.5,
+     "Rg1": 88.7,
+     "Rg2": 118
+    },
+    "10": {
+     "Rt": 169,
+     "Rg1": 23.7,
+     "Rg2": 61.9
+    }
+   },
+   "unit": "ohm",
+   "cond": "the 1% values of table 8-1 for gains of 2, 4 and 10 (Rs = 50 ohm); noise gains 2.85, 4.37 and 7.44 from table 7-1",
+   "cite": [
+    "L2879: 2 60.1 60.4 193 191 220 221 50.171 0.34% 2.014 0.72%",
+    "L2881: 4 72.0 71.5 88.9 88.7 118 118 49.704 –0.59% 4.005 0.14%",
+    "L2887: 10 170 169 23.5 23.7 62.0 61.9 50.009 0.02% 9.961 –0.39%",
+    "L2893: (1) Rf = 402 Ω, Rs = 50 Ω, and AvMAX = 14.32 V/V.",
+    "L1940: 4 72 89.7 119 4.37",
+    "L1946: 10 170 23.6 62.5 7.44"
+   ]
+  },
+  "differential input impedance": {
+   "value": "110 kohm in parallel with 0.85 pF",
+   "unit": "kohm || pF",
+   "cond": "typical, inputs at midsupply",
+   "cite": "L349: 110 || 0.85 kΩ || pF C"
+  },
+  "input bias current": {
+   "value": 10,
+   "max": 13,
+   "unit": "uA",
+   "cond": "25 C, positive out of the node; 14.5 uA maximum over -40 to +125 C",
+   "cite": [
+    "L319: TA = 25°C 10 13 A",
+    "L324: 12 14.5 B"
+   ]
+  },
+  "input offset voltage": {
+   "value": 100,
+   "max": 450,
+   "unit": "uV",
+   "cond": "+/-, 25 C; +/-850 uV over -40 to +125 C; drift +/-0.5 typical, +/-2.4 uV/C maximum",
+   "cite": [
+    "L313: TA = 25°C –450 ±100 450 A",
+    "L317: 850 ±100 850 B",
+    "L318: Input offset voltage drift(3) TA = –40°C to +125°C –2.4 ±0.5 2.4 µV/°C B"
+   ]
+  },
+  "thermal resistance, junction to ambient (RUN)": {
+   "value": 146,
+   "unit": "C/W",
+   "cond": "RUN column; maximum junction temperature 150 C",
+   "cite": [
+    "L224: Junction-to-ambient thermal resistance 52 146 °C/W",
+    "L193: Junction 150"
+   ]
+  }
+ },
+ "notes": "The data sheet prints the names with an en dash (Vs–, OUT–, IN–); they are written here with a hyphen. All 5 V figures are for (Vs+) - (Vs-) = 5 V, Rf = 402 ohm, Rload = 499 ohm, gain 2 with a 50 ohm matched single-ended input unless stated; L246: Rf = 402 Ω, Rload = 499 Ω, 50-Ω input match, G = 2 V/V,"
+}

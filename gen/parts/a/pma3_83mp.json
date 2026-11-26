@@ -1,0 +1,814 @@
+{
+ "key": "pma3_83mp",
+ "value": "PMA3-83MP+",
+ "mpn": "PMA3-83MP+",
+ "maker": "Mini-Circuits",
+ "lcsc": "C5445183",
+ "datasheet": {
+  "file": "datasheets/rf/pma3_83mp.pdf",
+  "text": "datasheets/txt/pma3_83mp.txt",
+  "doc": "REV. C, ECO-022821",
+  "date": "2024-08",
+  "url": "https://www.minicircuits.com/pdfs/PMA3-83MP+.pdf",
+  "cite": [
+   "L74: REV. C",
+   "L75: ECO-022821",
+   "L78: 240822"
+  ],
+  "also": {
+   "maker's data table": "datasheets/rf/pma3_83mp_data_VIEW.pdf (https://www.minicircuits.com/pages/s-params/PMA3-83MP+_VIEW.pdf), text datasheets/txt/pma3_83mp_data_VIEW.txt",
+   "maker's graphs": "datasheets/rf/pma3_83mp_GRAPHS.pdf",
+   "case style drawing": "datasheets/rf/pma3_83ln_case_DQ1225.pdf (the same case style, DQ1225 Rev. P)",
+   "suggested layout": "datasheets/rf/pma3_83mp_layout_PL-706.pdf (98-PL-706 rev A: RO4350B 0.020 in, coplanar waveguide 0.040 in trace, 0.0217 in gap)",
+   "S-parameters": "datasheets/rf/sparams/pma3_83mp/ (nine .s2p: 7.6, 8.0, 8.4 V at -45, +25, +85 C; https://www.minicircuits.com/pages/s-params/PMA3-83MP+_S2P.zip)"
+  }
+ },
+ "package": {
+  "name": "Mini-Circuits case style DQ1225: 12-lead MCLP (QFN-style), 3 x 3 mm, 0.51 mm pitch (0.020 in), exposed paddle 1.45 x 1.45 mm, 0.89 mm high",
+  "pins": 12,
+  "exposed_pad": "ground (the only ground connection of the part, and its heat path)",
+  "kicad_footprint": "Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm",
+  "kicad_note": "that footprint's own description names the DQ1225 drawing; body 3 x 3 mm, pitch 0.51 mm, 12 pads and the 1.45 mm paddle agree with the case style drawing (a separate Mini-Circuits document: pitch and paddle size are from it, not from the data sheet). The paddle is pad 13 in that footprint.",
+  "cite": [
+   "L14: y Patent Pending CASE STYLE: DQ1225",
+   "L31: (3 x 3 mm-12 lead),",
+   "L266: Case Style DQ1225 Plastic package, exposed paddle, lead finish: Matt Tin"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "2",
+   "name": "RF-IN",
+   "kind": "ana",
+   "domain": null,
+   "note": "RF input through the series capacitor C1",
+   "cite": "L176: RF-IN 2 Connects to RF input via C1"
+  },
+  {
+   "num": "3",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "5",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "8",
+   "name": "RF-OUT & VDD",
+   "kind": "pwr",
+   "domain": null,
+   "note": "RF output and DC feed on one pin: VDD through the choke L1, RF out through the block C2",
+   "cite": [
+    "L178: Connects to RF out via C2 and",
+    "L180: 8 & VDD connects to VDD via L1",
+    "L181: 8 RF-OUT & VDD Current Adjustment Pad."
+   ]
+  },
+  {
+   "num": "9",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "10",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "11",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "note": "not used internally; grounded on the test board",
+   "cite": [
+    "L185: No 1,3-7, Not used internally. Connected",
+    "L186: Connection 9,10,11 to ground on Test Board"
+   ]
+  },
+  {
+   "num": "12",
+   "name": "Iadj",
+   "kind": "ana",
+   "domain": null,
+   "note": "current adjustment pad: takes the bias control voltage VIadj, +1.7 V nominal, +2.0 V absolute maximum (the text file prints the name as 'ladj')",
+   "cite": [
+    "L182: 9-10 &11 ladj 12",
+    "L181: Current Adjustment Pad.",
+    "L183: Connects to VIadj",
+    "L155: DC voltage at VIadj +2.0 V"
+   ]
+  },
+  {
+   "num": "EP",
+   "name": "Ground",
+   "kind": "gnd",
+   "domain": null,
+   "note": "the paddle",
+   "cite": [
+    "L189: Ground Paddle",
+    "L188: Connects to ground on Test"
+   ]
+  }
+ ],
+ "supplies": {
+  "RF-OUT & VDD": {
+   "vmin": 7.6,
+   "vmax": 8.4,
+   "absmax": 9.0,
+   "cite": [
+    "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V",
+    "L157: DC voltage at VDD +9 V"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "RF-OUT & VDD": {
+   "typ_ma": 144,
+   "max_ma": 175,
+   "cond": "VDD = +8 V, VIadj = +1.7 V, +25 C; the Iadj pad itself draws 115 uA typ",
+   "cite": [
+    "L126: Device Operating Current (IDD) 144 175 mA",
+    "L128: Current at Vladj (Iadj) 115 µA",
+    "L87: VDD= +8V & VIadj= +1.7 V"
+   ]
+  }
+ },
+ "defaults": "not stated in the data sheet (no logic pins; the bias current follows the voltage on the Iadj pad: the maker's data table shows 63 mA with the pad grounded and 158 mA at 2.0 V)",
+ "sequencing": "not stated in the data sheet (two voltages, VDD and VIadj; looked for 'sequenc', 'power', 'turn': no order is given)",
+ "traps": [
+  "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V -- it is an 8 V part: operating voltage 7.6 to 8.4 V, and every figure is at +8 V; a 5 V rail is outside the specified range",
+  "L56: VDD Operates over +5V to +8V Allows the designer to tailor Pout and OIP3 via DC input for easier integration. -- this feature line is the only mention of 5 V; the specification table, the data table and the S-parameter files have nothing below 7.6 V",
+  "the Iadj pad needs its own +1.7 V and its absolute maximum is +2.0 V: it cannot be tied to VDD or to any logic rail. L155: DC voltage at VIadj +2.0 V; L87: VDD= +8V & VIadj= +1.7 V",
+  "the supply enters through the RF output pin: choke L1 from VDD, series capacitor C2 to the load, and 8 V stands on the output pad. L178: Connects to RF out via C2 and; L180: 8 & VDD connects to VDD via L1",
+  "dissipation: 8 V x 144 mA typ is 1.15 W; at the 175 mA maximum it is 1.40 W, the absolute maximum total power dissipation, and 46.3 C/W puts the junction 53 C (typ) above the ground lead, whose limit is +85 C. L126: Device Operating Current (IDD) 144 175 mA; L149: Total Power Dissipation 1.4 W; L134: Thermal Resistance, junction-to-ground Lead 46.3 °C/W; L143: Operating Temperature (ground lead) -40°C to +85°C",
+  "current rises in the cold: the maker's data table shows 176 mA at -45 C and 8.0 V (1.41 W) and 182 mA at 8.4 V (1.53 W), above the 1.4 W rating (data table lines 208 and 340, with 117 mA at +85 C on line 406: about -0.45 mA/C). The data sheet's own drift figure, -50 uA/C, is nine times smaller and would put only 147 mA at -45 C. L130: Device Current Variation vs.Temperature -50 µA/°C; L149: Total Power Dissipation 1.4 W",
+  "the maker's circuit has 0.3 pF shunt capacitors at the input and the output, and its bill of materials is a picture that is not in the text file. L201: Fig 1. Application and R1",
+  "input return loss is only 8.4 dB typ at 5 GHz (8.3 dB at 4 GHz). L100: 5000 8.4; L99: Input Return loss 4000 8.3 dB",
+  "no minimum for P1dB, OIP3 or return loss anywhere; gain alone has limits, and none at 8 GHz. L110: 5000 +25.1; L96: 8000 — 17.3 —",
+  "the data sheet's P1dB at 5 GHz (+25.1 dBm typ) is higher than the maker's own data table at 5000 MHz (+24.42 dBm, 25 C; +22.75 dBm at +85 C: data table lines 43 and 439). L110: 5000 +25.1",
+  "ESD: human body model class 1A, 250 V. L280: Human Body Model (HBM): Class 1A (250V)",
+  "absolute maximum CW input power +17 dBm continuous (+22 dBm for 5 minutes). L153: +17 dBm (continuous); L151: +22 dBm (5 minutes max.)"
+ ],
+ "figures": {
+  "gain 5.0 GHz": {
+   "unit": "dB",
+   "value": 18.6,
+   "typ": 18.6,
+   "min": 16.7,
+   "max": 20.5,
+   "cond": "data sheet table row 5000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts",
+   "maker_data_table": 18.98,
+   "sparam_file": 18.58,
+   "cite": [
+    "L95: 5000 16.7 18.6 20.5",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "gain 5.8 GHz": {
+   "unit": "dB",
+   "value": 18.25,
+   "rows_either_side": {
+    "5000 MHz": 18.6,
+    "8000 MHz": 17.3
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 19.52,
+   "sparam_file": 19.01,
+   "cite": [
+    "L95: 5000 16.7 18.6 20.5",
+    "L96: 8000 — 17.3 —",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "gain 6.0 GHz": {
+   "unit": "dB",
+   "value": 18.17,
+   "rows_either_side": {
+    "5000 MHz": 18.6,
+    "8000 MHz": 17.3
+   },
+   "cond": "no table row at 6000 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 19.45,
+   "sparam_file": 18.86,
+   "cite": [
+    "L95: 5000 16.7 18.6 20.5",
+    "L96: 8000 — 17.3 —",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "input return loss 5.0 GHz": {
+   "unit": "dB",
+   "value": 8.4,
+   "typ": 8.4,
+   "cond": "data sheet table row 5000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts",
+   "maker_data_table": 7.41,
+   "sparam_file": 7.53,
+   "cite": [
+    "L100: 5000 8.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "input return loss 5.8 GHz": {
+   "unit": "dB",
+   "value": 8.93,
+   "rows_either_side": {
+    "5000 MHz": 8.4,
+    "8000 MHz": 10.4
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 10.19,
+   "sparam_file": 10.79,
+   "cite": [
+    "L100: 5000 8.4",
+    "L101: 8000 10.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "input return loss 6.0 GHz": {
+   "unit": "dB",
+   "value": 9.07,
+   "rows_either_side": {
+    "5000 MHz": 8.4,
+    "8000 MHz": 10.4
+   },
+   "cond": "no table row at 6000 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 10.0,
+   "sparam_file": 10.63,
+   "cite": [
+    "L100: 5000 8.4",
+    "L101: 8000 10.4",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "output return loss 5.0 GHz": {
+   "unit": "dB",
+   "value": 11.8,
+   "typ": 11.8,
+   "cond": "data sheet table row 5000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts",
+   "maker_data_table": 10.44,
+   "sparam_file": 10.46,
+   "cite": [
+    "L105: 5000 11.8",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "output return loss 5.8 GHz": {
+   "unit": "dB",
+   "value": 14.95,
+   "rows_either_side": {
+    "5000 MHz": 11.8,
+    "8000 MHz": 23.6
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 21.49,
+   "sparam_file": 30.21,
+   "cite": [
+    "L105: 5000 11.8",
+    "L106: 8000 23.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "output return loss 6.0 GHz": {
+   "unit": "dB",
+   "value": 15.73,
+   "rows_either_side": {
+    "5000 MHz": 11.8,
+    "8000 MHz": 23.6
+   },
+   "cond": "no table row at 6000 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 31.42,
+   "sparam_file": 25.42,
+   "cite": [
+    "L105: 5000 11.8",
+    "L106: 8000 23.6",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66",
+    "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's file, board TB1, 8.0 V, 25 C, measured 2021-10-26)"
+   ]
+  },
+  "output P1dB 5.0 GHz": {
+   "unit": "dBm",
+   "value": 25.1,
+   "typ": 25.1,
+   "cond": "data sheet table row 5000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts",
+   "maker_data_table": 24.42,
+   "cite": [
+    "L110: 5000 +25.1",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70"
+   ]
+  },
+  "output P1dB 5.8 GHz": {
+   "unit": "dBm",
+   "value": 25.15,
+   "rows_either_side": {
+    "5000 MHz": 25.1,
+    "8000 MHz": 25.3
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 26.19,
+   "cite": [
+    "L110: 5000 +25.1",
+    "L111: 8000 +25.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59"
+   ]
+  },
+  "output P1dB 6.0 GHz": {
+   "unit": "dBm",
+   "value": 25.17,
+   "rows_either_side": {
+    "5000 MHz": 25.1,
+    "8000 MHz": 25.3
+   },
+   "cond": "no table row at 6000 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 26.16,
+   "cite": [
+    "L110: 5000 +25.1",
+    "L111: 8000 +25.3",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66"
+   ]
+  },
+  "OIP3 5.0 GHz": {
+   "unit": "dBm",
+   "value": 35.2,
+   "typ": 35.2,
+   "cond": "data sheet table row 5000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts, two tones 1 MHz apart at +18 dBm per tone at the output",
+   "maker_data_table": 33.87,
+   "cite": [
+    "L117: 5000 +35.2",
+    "L114: Output IP3 (OIP3)",
+    "L116: (POUT= +18 dBm/Tone)",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70"
+   ]
+  },
+  "OIP3 5.8 GHz": {
+   "unit": "dBm",
+   "value": 36.11,
+   "rows_either_side": {
+    "5000 MHz": 35.2,
+    "8000 MHz": 38.6
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 35.13,
+   "cite": [
+    "L117: 5000 +35.2",
+    "L118: 8000 +38.6",
+    "L114: Output IP3 (OIP3)",
+    "L116: (POUT= +18 dBm/Tone)",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59"
+   ]
+  },
+  "OIP3 6.0 GHz": {
+   "unit": "dBm",
+   "value": 36.33,
+   "rows_either_side": {
+    "5000 MHz": 35.2,
+    "8000 MHz": 38.6
+   },
+   "cond": "no table row at 6000 MHz: value is MY linear interpolation between the data sheet's 5000 and 8000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 36.28,
+   "cite": [
+    "L117: 5000 +35.2",
+    "L118: 8000 +38.6",
+    "L114: Output IP3 (OIP3)",
+    "L116: (POUT= +18 dBm/Tone)",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66"
+   ]
+  },
+  "noise figure 5.0 GHz": {
+   "unit": "dB",
+   "value": 3.1,
+   "rows_either_side": {
+    "4000 MHz": 3.2,
+    "6000 MHz": 3.0
+   },
+   "cond": "no table row at 5000 MHz: value is MY linear interpolation between the data sheet's 4000 and 6000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 2.7,
+   "cite": [
+    "L121: Noise Figure 4000 3.2 dB",
+    "L122: 6000 3.0",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70"
+   ]
+  },
+  "noise figure 5.8 GHz": {
+   "unit": "dB",
+   "value": 3.02,
+   "rows_either_side": {
+    "4000 MHz": 3.2,
+    "6000 MHz": 3.0
+   },
+   "cond": "no table row at 5800 MHz: value is MY linear interpolation between the data sheet's 4000 and 6000 MHz typical rows, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts; the maker's data table has a row at this frequency (maker_data_table)",
+   "maker_data_table": 2.59,
+   "cite": [
+    "L121: Noise Figure 4000 3.2 dB",
+    "L122: 6000 3.0",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59"
+   ]
+  },
+  "noise figure 6.0 GHz": {
+   "unit": "dB",
+   "value": 3.0,
+   "typ": 3.0,
+   "cond": "data sheet table row 6000 MHz, typical, VDD = +8 V, VIadj = +1.7 V, +25 C, 50 ohm, on test board TB-PMA3-83MP+ with the Fig 1 parts",
+   "maker_data_table": 2.66,
+   "cite": [
+    "L122: 6000 3.0",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66"
+   ]
+  },
+  "saturated output power": {
+   "value": null,
+   "unit": "dBm",
+   "cond": "not given: neither the data sheet nor the maker's data table or graphs has a saturated power or a power sweep; the only large-signal figures are P1dB and OIP3 (searched for 'sat', 'PSAT', 'P3dB')",
+   "cite": "not in the data sheet: all four pages, the 20-page data table and the 3 pages of graphs were searched"
+  },
+  "5.8 GHz at -45 C (maker's data table)": {
+   "value": {
+    "gain_dB": 20.02,
+    "input_return_loss_dB": 11.48,
+    "output_return_loss_dB": 22.85,
+    "K": 1.35,
+    "OIP3_dBm": 36.65,
+    "P1dB_dBm": 27.27,
+    "noise_figure_dB": 2.15
+   },
+   "unit": "see keys",
+   "cond": "5800 MHz row of the maker's data table, TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 176mA Temperature = -45°C",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 208: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 176mA Temperature = -45°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 245: 5800 20.02 27.06 11.48 22.85 1.35 0.88 36.65 27.27 2.15"
+   ]
+  },
+  "5.8 GHz at +85 C (maker's data table)": {
+   "value": {
+    "gain_dB": 18.92,
+    "input_return_loss_dB": 9.25,
+    "output_return_loss_dB": 19.48,
+    "K": 1.36,
+    "OIP3_dBm": 32.04,
+    "P1dB_dBm": 24.79,
+    "noise_figure_dB": 2.95
+   },
+   "unit": "see keys",
+   "cond": "5800 MHz row of the maker's data table, TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 117mA @ Temperature = +85°C",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 406: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 117mA @ Temperature = +85°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 443: 5800 18.92 26.76 9.25 19.48 1.36 0.96 32.04 24.79 2.95"
+   ]
+  },
+  "5.8 GHz with the Iadj pad grounded (maker's data table)": {
+   "value": {
+    "gain_dB": 18.13,
+    "input_return_loss_dB": 8.84,
+    "output_return_loss_dB": 14.54,
+    "K": 1.27,
+    "OIP3_dBm": 33.52,
+    "P1dB_dBm": 26.45,
+    "noise_figure_dB": 2.67,
+    "Id_mA": 63
+   },
+   "unit": "see keys",
+   "cond": "5800 MHz row, TEST CONDITIONS: Vd = 8.00V , Iadj connection = Ground, Id = 63mA @ Temperature = +25°C; the table steps the Iadj voltage from ground to 2.0 V (Id 63 to 158 mA)",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 604: TEST CONDITIONS: Vd = 8.00V , Iadj connection = Ground, Id = 63mA @ Temperature = +25°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 641: 5800 18.13 25.41 8.84 14.54 1.27 0.91 33.52 26.45 2.67",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 1264: TEST CONDITIONS: Vd = 8.00V, Iadj connection = 2.0V, Id = 158mA @ Temperature = +25°C"
+   ]
+  },
+  "supply voltage": {
+   "value": 8.0,
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "unit": "V",
+   "cond": "'Device Operating Voltage (VDD)'; every specification is at +8 V with VIadj = +1.7 V",
+   "cite": [
+    "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V",
+    "L87: VDD= +8V & VIadj= +1.7 V",
+    "L31: design operates on a single supply of +8V"
+   ]
+  },
+  "supply current": {
+   "value": 144,
+   "typ": 144,
+   "max": 175,
+   "unit": "mA",
+   "cond": "VDD = +8 V, VIadj = +1.7 V, +25 C; falls 50 uA per C of temperature rise and rises 0.02 mA per mV of supply; the maker's data table's unit draws 139 mA at 25 C, 176 mA at -45 C, 117 mA at +85 C",
+   "cite": [
+    "L126: Device Operating Current (IDD) 144 175 mA",
+    "L130: Device Current Variation vs.Temperature -50 µA/°C",
+    "L132: Device Current Variation vs Voltage 0.02 mA/mV",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 10: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 139mA @ Temperature = +25°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 208: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 176mA Temperature = -45°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 406: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 117mA @ Temperature = +85°C"
+   ]
+  },
+  "bias control voltage VIadj": {
+   "value": 1.7,
+   "unit": "V",
+   "cond": "the voltage on pad 12 (Iadj) at which everything is specified; it draws 115 uA typ; absolute maximum +2.0 V; no tolerance or range is given in the data sheet",
+   "abs_max": 2.0,
+   "current_uA": 115,
+   "cite": [
+    "L87: VDD= +8V & VIadj= +1.7 V",
+    "L128: Current at Vladj (Iadj) 115 µA",
+    "L155: DC voltage at VIadj +2.0 V",
+    "L181: Current Adjustment Pad.",
+    "L183: Connects to VIadj"
+   ]
+  },
+  "absolute maximum input power, continuous": {
+   "value": 17,
+   "unit": "dBm",
+   "cond": "CW",
+   "cite": [
+    "L153: +17 dBm (continuous)",
+    "L152: Input power (CW)"
+   ]
+  },
+  "absolute maximum input power, 5 minutes": {
+   "value": 22,
+   "unit": "dBm",
+   "cond": "CW, 5 minutes max.",
+   "cite": [
+    "L151: +22 dBm (5 minutes max.)",
+    "L152: Input power (CW)"
+   ]
+  },
+  "thermal resistance, junction to ground lead": {
+   "value": 46.3,
+   "unit": "C/W",
+   "cond": "typical",
+   "cite": "L134: Thermal Resistance, junction-to-ground Lead 46.3 °C/W"
+  },
+  "absolute maximum junction temperature": {
+   "value": 150,
+   "unit": "C",
+   "cond": "",
+   "cite": "L147: Junction Temperature +150°C"
+  },
+  "operating temperature (ground lead), maximum": {
+   "value": 85,
+   "unit": "C",
+   "cond": "-40 to +85 C at the ground lead, listed in the absolute maximum table; no case temperature is given",
+   "min": -40,
+   "cite": "L143: Operating Temperature (ground lead) -40°C to +85°C"
+  },
+  "absolute maximum total power dissipation": {
+   "value": 1.4,
+   "unit": "W",
+   "cond": "",
+   "cite": "L149: Total Power Dissipation 1.4 W"
+  },
+  "dissipation and junction rise (arithmetic)": {
+   "value": 1.152,
+   "unit": "W",
+   "cond": "MY arithmetic from the data sheet's figures, not a data-sheet value: 8.0 V x 144 mA typ = 1.152 W, times 46.3 C/W = 53 C above the ground lead, so 138 C junction with the lead at +85 C; at the 175 mA maximum, 8.0 V x 175 mA = 1.40 W, which equals the absolute maximum total power dissipation; RF output power is not subtracted",
+   "junction_rise_C": 53.3,
+   "at_max_current_W": 1.4,
+   "cite": [
+    "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V",
+    "L126: Device Operating Current (IDD) 144 175 mA",
+    "L134: Thermal Resistance, junction-to-ground Lead 46.3 °C/W",
+    "L149: Total Power Dissipation 1.4 W",
+    "L147: Junction Temperature +150°C"
+   ]
+  },
+  "external parts needed": {
+   "value": "yes. Bias: choke L1 33 nH (0603) from VDD to pad 8 with bypass C5 10 pF, C6 1 uF, C7 10 uF; a 1.7 V source for the Iadj pad. RF: series blocks C1 (input) and C2 (output), 100 pF each, and on the maker's board a 0.3 pF shunt capacitor at the input (C3) and at the output (C4)",
+   "unit": "",
+   "cond": "Fig 1, the application and characterization circuit. Its bill of materials is drawn as a picture in the PDF (page 3) and is NOT in the text file: values below were read from the page image at 300 dpi. The text file's stray 'R1' beside the caption is a leftover: the layout drawing PL-706 rev A records 'REMOVED R1'",
+   "parts": {
+    "C1": "100 pF 0402 Murata GRM1555C1H101JA01D",
+    "C2": "100 pF 0402 Murata GRM1555C1H101JA01D",
+    "C3": "0.3 pF 0402 Murata GQM1555C2DR30WB01D",
+    "C4": "0.3 pF 0402 Murata GQM1555C2DR30WB01D",
+    "C5": "10 pF 0402 Murata GRM1555C1H100JA01D",
+    "C6": "1 uF 0402 Murata GRM155C71A105KE11D",
+    "C7": "10 uF 0603 Murata GRM188D71A106MA73J",
+    "L1": "33 nH 0603 Coilcraft 0603CS-33NXJEU"
+   },
+   "cite": [
+    "L201: Fig 1. Application and R1",
+    "L176: RF-IN 2 Connects to RF input via C1",
+    "L178: Connects to RF out via C2 and",
+    "L180: 8 & VDD connects to VDD via L1",
+    "L183: Connects to VIadj",
+    "L272: Suggested Layout for PCB Design PL-706"
+   ]
+  },
+  "stability, the maker's statement": {
+   "value": null,
+   "unit": "",
+   "cond": "the data sheet has no statement on stability (searched for 'stab', 'oscillat'); the maker's data table has a 'Stability K' column",
+   "cite": "not in the data sheet: the 4-page sheet was read in full"
+  },
+  "stability K, maker's data table": {
+   "value": 1.36,
+   "unit": "",
+   "cond": "column 'Stability K' at 5800 MHz, 8.00 V, 1.7 V, 25 C; 1.41 at 5000 MHz and 1.36 at 6000 MHz; the column 'Measure' is 0.93, 0.92, 0.94",
+   "cite": [
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 10: TEST CONDITIONS: Vd = 8.00V, Vadj = 1.7V , Id = 139mA @ Temperature = +25°C",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 43: 5000 18.98 28.14 7.41 10.44 1.41 0.93 33.87 24.42 2.70",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 48: 6000 19.45 26.89 10.00 31.42 1.36 0.94 36.28 26.16 2.66"
+   ]
+  },
+  "stability from the S-parameter file, VDD 7.6 V, -45 C": {
+   "value": 1.263,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.263 at 0.3 GHz, minimum of mu and mu' 1.005 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.368, mu = 2.010, S21 = 19.45 dB, S11 = -12.21 dB, S22 = -24.15 dB",
+   "k_at_5.8GHz": 1.368,
+   "mu_at_5.8GHz": 2.01,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_7.6V_Minus45DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 7.6 V, +25 C": {
+   "value": 1.273,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.273 at 0.35 GHz, minimum of mu and mu' 1.007 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.382, mu = 1.927, S21 = 18.93 dB, S11 = -10.86 dB, S22 = -30.84 dB",
+   "k_at_5.8GHz": 1.382,
+   "mu_at_5.8GHz": 1.927,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_7.6V_Plus25DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 7.6 V, +85 C": {
+   "value": 1.279,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.279 at 0.3 GHz, minimum of mu and mu' 1.008 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.388, mu = 1.785, S21 = 18.31 dB, S11 = -9.72 dB, S22 = -24.36 dB",
+   "k_at_5.8GHz": 1.388,
+   "mu_at_5.8GHz": 1.785,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_7.6V_Plus85DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.0 V, -45 C": {
+   "value": 1.261,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.261 at 0.25 GHz, minimum of mu and mu' 1.007 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.360, mu = 1.995, S21 = 19.56 dB, S11 = -12.05 dB, S22 = -24.35 dB",
+   "k_at_5.8GHz": 1.36,
+   "mu_at_5.8GHz": 1.995,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Minus45DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.0 V, +25 C": {
+   "value": 1.277,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.277 at 0.3 GHz, minimum of mu and mu' 1.008 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.389, mu = 1.947, S21 = 19.01 dB, S11 = -10.79 dB, S22 = -30.21 dB",
+   "k_at_5.8GHz": 1.389,
+   "mu_at_5.8GHz": 1.947,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus25DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.0 V, +85 C": {
+   "value": 1.283,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.283 at 0.4 GHz, minimum of mu and mu' 1.008 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.393, mu = 1.802, S21 = 18.42 dB, S11 = -9.68 dB, S22 = -24.70 dB",
+   "k_at_5.8GHz": 1.393,
+   "mu_at_5.8GHz": 1.802,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.0_Plus85DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.4 V, -45 C": {
+   "value": 1.259,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.259 at 0.2 GHz, minimum of mu and mu' 1.006 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.356, mu = 1.988, S21 = 19.60 dB, S11 = -11.84 dB, S22 = -24.81 dB",
+   "k_at_5.8GHz": 1.356,
+   "mu_at_5.8GHz": 1.988,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.4_Minus45DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.4 V, +25 C": {
+   "value": 1.271,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.271 at 0.4 GHz, minimum of mu and mu' 1.008 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.384, mu = 1.935, S21 = 19.10 dB, S11 = -10.66 dB, S22 = -29.65 dB",
+   "k_at_5.8GHz": 1.384,
+   "mu_at_5.8GHz": 1.935,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.4_Plus25DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "stability from the S-parameter file, VDD 8.4 V, +85 C": {
+   "value": 1.279,
+   "unit": "Rollett K, minimum over the file",
+   "cond": "computed by the scratch script rfa/B/sp.py over the whole file, 408 points 0.01 to 20 GHz: minimum K 1.279 at 0.3 GHz, minimum of mu and mu' 1.009 at 0.02 GHz, 0 points with K<1 or mu<1; at 5.8 GHz K = 1.398, mu = 1.819, S21 = 18.50 dB, S11 = -9.65 dB, S22 = -24.94 dB",
+   "k_at_5.8GHz": 1.398,
+   "mu_at_5.8GHz": 1.819,
+   "cite": "not in the data sheet: computed from datasheets/rf/sparams/pma3_83mp/PMA3-83MP+_8.4_Plus85DegC_TB1.s2p (the maker's S-parameter file, board TB1 with the Fig 1 parts; the file states no input power)"
+  },
+  "reverse isolation 5.8 GHz": {
+   "value": 26.96,
+   "unit": "dB",
+   "cond": "maker's data table, 5800 MHz, 8.00 V, 1.7 V, 25 C; the data sheet itself gives no isolation",
+   "cite": "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59"
+  },
+  "ESD rating": {
+   "value": "HBM class 1A (250 V)",
+   "unit": "",
+   "cond": "",
+   "cite": "L280: Human Body Model (HBM): Class 1A (250V) in accordance with ANSI/ESD STM 5.1 - 2001"
+  },
+  "question: with peaks 11 dB above the resting level, can it deliver +20 dBm peak linearly at 5.8 GHz?": {
+   "value": "By its typical figures, yes, with about 5 dB in hand; nothing is guaranteed. +20 dBm is 5.1 dB below the typical output P1dB interpolated from the data sheet's table (+25.1 dBm at 5 GHz, +25.3 dBm at 8 GHz, no row between: 25.15 dBm), 6.2 dB below the maker's data-table P1dB at 5800 MHz (+26.19 dBm at 25 C) and 4.8 dB below that table's +85 C value (+24.79 dBm). The resting level is then +9 dBm and the drive at the peak about +0.5 dBm (gain 19.52 dB), far under the +17 dBm input limit. The maker measures OIP3 with two tones of +18 dBm each, a peak envelope of +24 dBm, 4 dB above the peak asked for, and gives +35.2 dBm at 5 GHz (table) and +35.13 dBm at 5800 MHz (data table): by the usual 2 x (OIP3 - P) rule, two tones of +14 dBm each (peak envelope +20 dBm) have third-order products about 42 dB down. What the sheet does NOT give: any minimum for P1dB or OIP3, a saturated power, gain compression or phase shift against power below P1dB, or anything at a supply other than 8 V. It needs +8 V (7.6 to 8.4 V) at 144 mA typ, 175 mA max, and 1.7 V on the Iadj pad.",
+   "unit": "",
+   "cond": "typical, +25 C unless said, VDD = +8 V, VIadj = +1.7 V; the interpolation, the back-off differences and the third-order estimate are MY arithmetic on the cited figures",
+   "p1db_interpolated_dBm": 25.15,
+   "p1db_maker_data_table_5800MHz_dBm": 26.19,
+   "p1db_maker_data_table_5800MHz_85C_dBm": 24.79,
+   "psat_dBm": null,
+   "oip3_maker_data_table_5800MHz_dBm": 35.13,
+   "backoff_from_interpolated_p1db_dB": 5.15,
+   "cite": [
+    "L110: 5000 +25.1",
+    "L111: 8000 +25.3",
+    "L117: 5000 +35.2",
+    "L116: (POUT= +18 dBm/Tone)",
+    "L226: 3. Output IP3 (OIP3): Two tones, spaced 1 MHz apart, 18 dBm/tone at output.",
+    "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V",
+    "L126: Device Operating Current (IDD) 144 175 mA",
+    "L153: +17 dBm (continuous)",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 47: 5800 19.52 26.96 10.19 21.49 1.36 0.92 35.13 26.19 2.59",
+    "not in the data sheet: Mini-Circuits Typical Performance Data, PMA3-83MP+, REV. OR 11/3/2021, one unit, datasheets/txt/pma3_83mp_data_VIEW.txt line 443: 5800 18.92 26.76 9.25 19.48 1.36 0.96 32.04 24.79 2.95"
+   ]
+  },
+  "question: the S-parameter files are for 7.6, 8.0 and 8.4 V; what supply does the data sheet specify?": {
+   "value": "The same: the specification table gives the device operating voltage as +7.6 min, +8.0 typ, +8.4 max, and every figure is at +8 V. The files' three voltages are exactly that range. The feature list's 'VDD Operates over +5V to +8V' is the only mention of anything lower: the data sheet, the data table and the S-parameter files hold no figure below 7.6 V (JLCPCB's listing '5V~8V' repeats that line). Whether it works on 5 V, and how well, is not in the maker's published data.",
+   "unit": "",
+   "cond": "",
+   "cite": [
+    "L124: Device Operating Voltage (VDD) +7.6 +8.0 +8.4 V",
+    "L87: VDD= +8V & VIadj= +1.7 V",
+    "L31: design operates on a single supply of +8V",
+    "L56: VDD Operates over +5V to +8V Allows the designer to tailor Pout and OIP3 via DC"
+   ]
+  }
+ },
+ "notes": "Transcription a. The data sheet's table has rows at 400, 2000, 4000, 5000 and 8000 MHz (noise figure: 400, 2000, 4000, 6000, 8000); 5.8 and 6.0 GHz values are linear interpolations labelled as such, with the maker's own data-table row (one unit) and S-parameter file (board TB1) beside them; those two disagree with each other by about 0.5 dB of gain. No saturated power is published. The pad table and the specification table's columns were checked against the page image; the bill of materials was read from the image. The text prints 'ladj' and 'Vladj' where the page shows Iadj and VIadj."
+}

@@ -1,0 +1,118 @@
+{
+  "key": "ts5a3159",
+  "mpn": "TS5A3159ADBVR",
+  "package": {
+    "name": "SOT-23 (DBV)",
+    "pins": 6,
+    "exposed_pad": null,
+    "cite": "L1536: TS5A3159ADBVR Active Production SOT-23 (DBV) | 6 3000 | LARGE"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "NO",
+      "kind": "io",
+      "cite": "L153: NO 1 A1 — Normally open switch port"
+    },
+    {
+      "num": "2",
+      "name": "GND",
+      "kind": "gnd",
+      "cite": "L150: GND 2 B1 — Ground"
+    },
+    {
+      "num": "3",
+      "name": "NC",
+      "kind": "io",
+      "cite": "L152: NC 3 C1 I/O Normally closed switched port"
+    },
+    {
+      "num": "4",
+      "name": "COM",
+      "kind": "io",
+      "cite": "L149: COM 4 C2 I/O Common switch port"
+    },
+    {
+      "num": "5",
+      "name": "V+",
+      "kind": "pwr",
+      "cite": "L154: V+ 5 B2 I Power supply"
+    },
+    {
+      "num": "6",
+      "name": "IN",
+      "kind": "in",
+      "cite": "L151: IN 6 A2 I/O Switch select. High = COM connected to NO; Low = COM connected to NC"
+    }
+  ],
+  "supplies": {
+    "V+": {
+      "vmin": 1.65,
+      "vmax": 5.5,
+      "absmax": 6.5,
+      "cite": [
+        "L212: V+ Supply voltage 1.65 5.5 V",
+        "L169: V+ Supply voltage (3) –0.5 6.5 V"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "NO",
+        "NC",
+        "COM"
+      ],
+      "what": "absolute maximum analog voltage VNO, VNC, VCOM",
+      "value": "–0.5 to V+ + 0.5 V; note (5): This value is limited to 5.5 V maximum",
+      "cite": "L171: VNC, Analog voltage (3) (4) (5) –0.5 V+ + 0.5 V"
+    },
+    {
+      "pins": [
+        "NO",
+        "NC",
+        "COM"
+      ],
+      "what": "analog port diode current IK, VNC, VNO, VCOM < 0",
+      "value": "–50 mA",
+      "cite": "L173: IK Analog port diode current VNC, VNO, VCOM < 0 –50 mA"
+    },
+    {
+      "pins": [
+        "NO",
+        "NC",
+        "COM"
+      ],
+      "what": "ON-state switch current INO, INC, ICOM, VNO, VNC, VCOM = 0 to V+",
+      "value": "–200 to 200 mA",
+      "cite": "L174: INO, ON-state switch current –200 200 mA"
+    },
+    {
+      "pins": [
+        "NO",
+        "NC",
+        "COM"
+      ],
+      "what": "ON-state peak switch current, note (6): pulse at 1-ms duration <10% duty cycle",
+      "value": "–400 to 400 mA",
+      "cite": "L177: ICOM ON-state peak switch current –400 400 mA"
+    },
+    {
+      "pins": [
+        "IN"
+      ],
+      "what": "absolute maximum digital input voltage VI",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L179: VI Digital input voltage –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "IN"
+      ],
+      "what": "digital input clamp current IIK, VI < 0",
+      "value": "–50 mA",
+      "cite": "L180: IIK Digital input clamp current VI < 0 –50 mA"
+    }
+  ],
+  "notes": "Sheet is SCDS200F, the TS5A3159A. Pin numbers are from the 'SOT-23, SC-70' column of Pin Functions (L144-L154), not the DSBGA column; they agree with the DBV/DCK top view on PDF page 3 (1 NO, 2 GND, 3 NC, 4 COM, 5 V+, 6 IN). NC here is the normally closed switch port (L142), not a no-connect. The table's I/O column is unreliable: it prints I/O for IN (a switch select, rated as a digital input), a dash for NO and I for V+. Kinds given: IN = in, V+ = pwr, and the three switch ports NO, NC, COM = io (bidirectional analog; 'ana' or 'pas' would be as defensible). Logic: IN high connects COM to NO, low connects COM to NC. Absolute-maximum rows for the supply pins are left out of limits: continuous current through V+ 100 mA (L181), through GND –100 to 100 mA (L182). Note (4): the input and output voltage ratings may be exceeded if the clamp-current ratings are observed. Recommended: switch input/output voltage 0 to V+ (L211), control input voltage 0 to 5.5 V (L213). No exposed pad."
+}

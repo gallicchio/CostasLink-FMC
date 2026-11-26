@@ -1,0 +1,116 @@
+{
+  "key": "sn74lvc2g04",
+  "mpn": "SN74LVC2G04DCKR",
+  "package": {
+    "name": "SC70 (DCK)",
+    "pins": 6,
+    "exposed_pad": null,
+    "cite": "L848: SN74LVC2G04DCKR Active Production SC70 (DCK) | 6 3000 | LARGE T&R Yes"
+  },
+  "pins": [
+    {
+      "num": "1",
+      "name": "1A",
+      "kind": "in",
+      "cite": "L102: 1A 1 I Input channel 1"
+    },
+    {
+      "num": "2",
+      "name": "GND",
+      "kind": "gnd",
+      "cite": "L106: GND 2 G Input channel 2"
+    },
+    {
+      "num": "3",
+      "name": "2A",
+      "kind": "in",
+      "cite": "L104: 2A 3 I Ground Pin"
+    },
+    {
+      "num": "4",
+      "name": "2Y",
+      "kind": "out",
+      "cite": "L105: 2Y 4 O Output channel 2"
+    },
+    {
+      "num": "5",
+      "name": "VCC",
+      "kind": "pwr",
+      "cite": "L107: VCC 5 P Power Pin"
+    },
+    {
+      "num": "6",
+      "name": "1Y",
+      "kind": "out",
+      "cite": "L103: 1Y 6 O Output channel 1"
+    }
+  ],
+  "supplies": {
+    "VCC": {
+      "vmin": 1.65,
+      "vmax": 5.5,
+      "absmax": 6.5,
+      "cite": [
+        "L154: Operating 1.65 5.5",
+        "L123: VCC Supply voltage –0.5 6.5 V"
+      ]
+    }
+  },
+  "limits": [
+    {
+      "pins": [
+        "1A",
+        "2A"
+      ],
+      "what": "absolute maximum input voltage (VI)",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L124: VI Input voltage(2) –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "what": "absolute maximum voltage applied to any output in the high-impedance or power-off state (VO)",
+      "value": "–0.5 to 6.5 V",
+      "cite": "L125: VO Voltage applied to any output in the high-impedance or power-off state(2) –0.5 6.5 V"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "what": "absolute maximum voltage applied to any output in the high or low state (VO)",
+      "value": "–0.5 to VCC + 0.5 V",
+      "cite": "L126: VO Voltage applied to any output in the high or low state(2)(3) –0.5 VCC + 0.5 V"
+    },
+    {
+      "pins": [
+        "1A",
+        "2A"
+      ],
+      "what": "absolute maximum input clamp current (IIK), VI < 0",
+      "value": "–50 mA",
+      "cite": "L127: IIK Input clamp current VI < 0 –50 mA"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "what": "absolute maximum output clamp current (IOK), VO < 0",
+      "value": "–50 mA",
+      "cite": "L128: IOK Output clamp current VO < 0 –50 mA"
+    },
+    {
+      "pins": [
+        "1Y",
+        "2Y"
+      ],
+      "what": "absolute maximum continuous output current (IO)",
+      "value": "±50 mA",
+      "cite": "L129: IO Continuous output current ±50 mA"
+    }
+  ],
+  "notes": "The sheet has one drawing and one table for DBV, DCK and DRL together: Figure 4-1 'DBV, DCK Package, DRL Package, 6-Pin SOT-23, SOT-SC70, SOT (Top View)' (L84-L96) and Table 4-1 (L98-L107); the DSBGA has its own drawing. Because the figure is a drawing I rendered PDF page 3 and read it: 1 1A, 2 GND, 3 2A, 4 2Y, 5 VCC, 6 1Y. INCONSISTENT PIN TABLE: in Table 4-1 the DESCRIPTION cells of 2A and GND are exchanged in the sheet itself, not by the text extraction (L104 '2A 3 I Ground Pin', L106 'GND 2 G Input channel 2'). The NAME, NO. and TYPE columns agree with Figure 4-1 and with the front-page logic diagram (L34-L39: 1A 1, 1Y 6, 2A 3, 2Y 4), so I read pin 2 as GND (type G) and pin 3 as 2A (type I) and take only the two description cells as wrong. Package is written 'DCK (SC70, 6)' (L17), 'SOT-SC70' (L96, L204) and 'SC70 (DCK) | 6' against SN74LVC2G04DCKR in the orderable table (L848). Abs-max rows left out of limits because they are not signal-pin rows: continuous current through VCC or GND ±100 mA (L130), Tstg (L131); this table has no junction-temperature row. Recommended VI is 0 to 5.5 V, VO 0 to VCC (L167-L168). Other inconsistency: the overview calls the gates 'Schmitt-trigger inverters' (L398) while section 7.3.3 says the device has standard CMOS inputs that need fast transitions (L424-L431)."
+}

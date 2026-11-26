@@ -1,0 +1,24 @@
+"""The board's net classes by name, for the router (gen/copper.py) and the rules (gen/project.py)."""
+RF_W = 0.30                 # 50 ohm CPWG on F.Cu over In1, 0.25 mm gap: 49.8 ohm by the field solve with the mask (sim/xsec.py)
+RF_GAP = 0.25
+
+# the 50 ohm nets: the two chains, their taps, the LOs, the balun's legs (the mast feeds' chokes start on the line)
+RF_NETS = {"TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_OUT", "TX_OUT", "TX_ANT", "TX_TAP",
+           "TX_TAP_B", "TXDET_SW", "TXDET_IN", "ST_SW", "ST_LINE", "RX_ANT", "RX_IN", "RX_L_OUT", "RX_A1", "RX_A2",
+           "RX_G_IN", "RX_G_OUT", "RX_DEM", "RXDET_TAP", "RXDET_IN", "BAL_1", "BAL_2", "DEM_RFP", "DEM_RFN",
+           "LO_TX_P", "LO_TX_N", "LO_RX_P", "LO_RX_N", "RFA_P_RX", "RFA_N_RX", "RFA_P_TX", "RFA_N_TX",
+           "U790_HI", "U840_HI", "REFIN_JACK", "REFOUT_JACK", "PPS_JACK", "DETA_JACK", "DETB_JACK", "DETA_DIV",
+           "DETB_DIV", "TRIG0_JACK", "TRIG1_JACK", "TRIG2_JACK", "TRIG3_JACK"}
+
+# The latency legs' nets (docs/research/LATENCY_ESTIMATE.md): the demodulator to the baseband amplifiers to the window
+# comparators to the FMC, the detectors to theirs, the FMC to the trigger drivers and jacks, the FMC's transmit pairs
+# through the drive network into the modulator. Placed close (gen/chip_place.py weighs them like the 50 ohm nets) and
+# routed first (gen/copper.py), because every millimetre is 6-7 ps of the turnaround (tools/fastpath_lengths.py).
+import re as _re
+FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT)[PN]$", r"^[IQ]W\d_[PN]$", r"^SGN_I_[PN]$",
+                 r"^DET_[AB](_HI)?_[PN]$", r"^DET[AB]_(IN|DIV|JACK|HI_D|LO_D|HI_DIV|LO_DIV)$",
+                 r"^TRIG\d(_3V3|_DRV|_JACK)?$", r"^TX[IQ]\d_[PN]$", r"^BB[IQ][PN]$", r"^TX[IQ]_J[PN]$"]
+
+
+def is_fast(net):
+    return any(_re.match(p, net or "") for p in FAST_PATTERNS)

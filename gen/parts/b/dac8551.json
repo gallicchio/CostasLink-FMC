@@ -1,0 +1,118 @@
+{
+ "key": "dac8551",
+ "mpn": "DAC8551IDGKR",
+ "package": {
+  "name": "DGK Package 8-Pin VSSOP (VSSOP (8), 3.00 mm × 3.00 mm)",
+  "pins": 8,
+  "exposed_pad": null,
+  "cite": "L1701: DAC8551IDGKR Active Production VSSOP (DGK) | 8 2500 | LARGE T&R"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VDD",
+   "kind": "pwr",
+   "cite": "L178: VDD 1 PWR Power supply input, 2.7 V to 5.5 V"
+  },
+  {
+   "num": "2",
+   "name": "VREF",
+   "kind": "ana",
+   "cite": "L181: VREF 2 I Reference voltage input"
+  },
+  {
+   "num": "3",
+   "name": "VFB",
+   "kind": "ana",
+   "cite": "L179: VFB 3 I Feedback connection for the output amplifier."
+  },
+  {
+   "num": "4",
+   "name": "VOUT",
+   "kind": "ana",
+   "cite": "L180: VOUT 4 O Analog output voltage from DAC."
+  },
+  {
+   "num": "5",
+   "name": "SYNC",
+   "kind": "in",
+   "cite": "L175: SYNC 5 I"
+  },
+  {
+   "num": "6",
+   "name": "SCLK",
+   "kind": "in",
+   "cite": "L172: SCLK 6 I Serial clock input."
+  },
+  {
+   "num": "7",
+   "name": "DIN",
+   "kind": "in",
+   "cite": "L169: DIN 7 I"
+  },
+  {
+   "num": "8",
+   "name": "GND",
+   "kind": "gnd",
+   "cite": "L171: GND 8 GND Ground reference point for all circuitry on the part"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.7,
+   "vmax": 5.5,
+   "absmax": 6,
+   "cite": [
+    "L218: Supply voltage (VDD to GND) 2.7 5.5 V",
+    "L195: Input voltage GND –0.3 6 V"
+   ]
+  }
+ },
+ "limits": [
+  {
+   "pins": [
+    "DIN",
+    "SCLK",
+    "SYNC"
+   ],
+   "what": "absolute maximum digital input voltage (to GND)",
+   "value": "–0.3 to VDD + 0.3 V",
+   "cite": "L196: Digital input voltage GND –0.3 VDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "VOUT"
+   ],
+   "what": "absolute maximum output voltage (to GND)",
+   "value": "–0.3 to VDD + 0.3 V",
+   "cite": "L197: Output voltage GND –0.3 VDD + 0.3 V"
+  },
+  {
+   "pins": [
+    "DIN",
+    "SCLK",
+    "SYNC"
+   ],
+   "what": "recommended digital input voltage",
+   "value": "0 to VDD",
+   "cite": "L219: Digital input voltage (DIN, SCLK, and SYNC) 0 VDD V"
+  },
+  {
+   "pins": [
+    "VREF"
+   ],
+   "what": "recommended reference input voltage",
+   "value": "0 to VDD",
+   "cite": "L220: VREF Reference input voltage 0 VDD V"
+  },
+  {
+   "pins": [
+    "VFB"
+   ],
+   "what": "recommended output amplifier feedback input",
+   "value": "VOUT",
+   "cite": "L221: VFB Output amplifier feedback input VOUT V"
+  }
+ ],
+ "notes": "One package (DGK, 8-pin VSSOP); Pin Functions table (L164-L181) used, checked against the drawing (L153-L159). AMBIGUOUS: the first absolute maximum row is labelled 'Input voltage' (to GND, –0.3 to 6 V) and no row names VDD; it is taken as the supply ('Power supply input' in the pin table), so VDD absmax is 6 V. On that reading VREF and VFB have no absolute maximum row of their own; if 'Input voltage' is instead read as the analog inputs, 6 V applies to them. SYNC is active low (overbar in the PDF). All three logic inputs are Schmitt-trigger. VFB is tied to VOUT externally for voltage output."
+}
