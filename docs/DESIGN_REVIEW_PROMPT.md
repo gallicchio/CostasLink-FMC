@@ -166,6 +166,16 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   changes: is anything left from a superseded state (run DRC, and look for stubs and unused vias)? The one gate not
   met is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and
   what part values would fix it? The PA's output shunt capacitor is now a place, on the as-laid model's word alone.
+- The copper as built, looked at net by net on 2026-11-27 (DESIGN_NOTES.md 17.12), and left: the comparators' LVDS
+  pairs are not laid as pairs (11 of 13 with one leg on the top and one on an inner layer); one transmit leg of
+  sixteen is 0.10 mm wide (`TXQ1_N`); the receive synthesizer's tuning node is 17 mm long with its 160 pF 5.3 mm
+  from the pin, because the VCXO stands where its filter belongs (`sim/loop_filter_pickup.py` estimates what its
+  neighbours do to the LO: are the assumed couplings fair, and is anything that toggles in operation beside it?).
+  Is each rightly left for the next layout, or does one of them justify a new route now?
+- The silkscreen (`tools/silk_marks.py`, `gen/pin_marks.py`): which parts can be fitted turned round is decided
+  from the pads' own symmetry; is that the right test (a part with symmetric pads wired the same either way, a
+  polarised two-pad part that is not a diode)? Look at the plotted silkscreen with the mask openings for a mark
+  that could be read as a neighbour's, and at `mfg/release/PLACEMENT_CHECKS.txt` against it.
 - The modulator's drive network is placed by hand (`floorplan.CELLS["U740"]`): is it the mirror image it claims to be
   on the routed board, and are each pin's node and each joined node as short as the tables in 17.7 say?
 - Run `python3 tools/drc.py` and read every violation and every unconnected item. Run `tools/net_check.py`,

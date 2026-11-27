@@ -1376,7 +1376,7 @@ def negotiate(R, nets, kind, say, iters=None):
         hist_cells = getattr(R, "_nc_cells", [])
         hist_cells.append(len(cells))
         R._nc_cells = hist_cells
-        if time.time() - t_nc > float(os.environ.get("COSTASLINK_NC_BUDGET", "9000")):
+        if time.time() - t_nc > float(os.environ.get("COSTASLINK_NC_BUDGET", "14000")):
             say("   negotiation: out of its time budget")
             break
         if len(hist_cells) >= 4 and hist_cells[-1] > 0.9 * hist_cells[-2] and hist_cells[-2] > 0.9 * hist_cells[-3]:
@@ -1788,7 +1788,9 @@ def build(board, fps, data):
         nrv = sum(R.fanout(n, reach=2.5, width=0.25) for n in inets)
         say("copper: %d power islands on In3 for %d rails, %d rail vias into them (%.0f s)" % (ni, len(inets), nrv,
                                                                                                time.time() - t1))
-    frozen_first = os.environ.get("COSTASLINK_FASTFREEZE") == "1" or os.environ.get("COSTASLINK_FASTONLY") == "1"
+    # The defaults are the shipped board's (build/trialY2, 2026-11-27): the latency nets first and frozen, then the
+    # negotiated routing with a budget of 14000 s. COSTASLINK_FASTFREEZE=0 and COSTASLINK_NC=0 give the older orders.
+    frozen_first = os.environ.get("COSTASLINK_FASTFREEZE", "1") == "1" or os.environ.get("COSTASLINK_FASTONLY") == "1"
     if frozen_first:
         # the latency nets are laid while every other pin still holds its escape lane (2026-11-27: laid after the
         # lanes were lifted and then frozen, they walled in pins beside them: an inverter's by the modulator, a
@@ -1901,7 +1903,7 @@ def build(board, fps, data):
                 (" (" + " ".join(ragain[:40]) + ")") if ragain else "", len(resume_from.fresh),
                 (" (" + " ".join(resume_from.fresh[:60]) + ")") if resume_from.fresh else "", len(resume_from.patched),
                 " ".join(left) or "none"))
-    elif os.environ.get("COSTASLINK_NC") == "1":
+    elif os.environ.get("COSTASLINK_NC", "1") == "1":
         negotiate(R, nets, kind, say)
     elif os.environ.get("COSTASLINK_ORDER") == "signals_first":
         signals_stage()

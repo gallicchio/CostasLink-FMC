@@ -4,7 +4,7 @@ anchors. (2026-11-26: the hand anchors of the comparators, detectors, triggers a
 vertical jacks were spread for a torque wrench; the legalizer then threw 51 anchored parts 1-23 mm, and their passives
 with them, and no routing order could join what that left: CLAUDE_PCB.md section 45.)
 
-    called by gen/board.py after the RF chains are laid and before the two-pin parts (COSTASLINK_SA=0 to skip)
+    called by gen/board.py after the RF chains are laid and before the two-pin parts (only with COSTASLINK_SA=1: the shipped board was placed without it)
 
 The cost is the half-perimeter length of every net, summed with weights, plus a heavy price on overlap:
   - a net seen through its series parts: a resistor or capacitor between two signal nets joins them, so chip - R - chip

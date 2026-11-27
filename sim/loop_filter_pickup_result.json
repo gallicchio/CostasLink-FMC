@@ -1,0 +1,75 @@
+{
+ "rows": [
+  {
+   "node": "LF",
+   "neighbour": "a track 6 mm alongside at 0.2 mm (what the 6.8 nF's node would see at its worst; as routed it has none)",
+   "cc_pF": 0.06,
+   "note": "LF_RX: 5.6 mm on the back, no neighbour within 0.35 mm",
+   "edge_phase_deg": 0.62,
+   "edge_tune_uV": 18.1,
+   "ripple_30mV_1p5MHz_dBc": -122.0,
+   "clock_3V3_25MHz_dBc": -157.0
+  },
+  {
+   "node": "TUNE",
+   "neighbour": "MAST_RX_EN, 6.5 mm alongside at 0.20 mm (a level that is set once)",
+   "cc_pF": 0.065,
+   "note": "TUNE_RX: 15 mm on In2",
+   "edge_phase_deg": 15.19,
+   "edge_tune_uV": 1380.9,
+   "ripple_30mV_1p5MHz_dBc": -68.0,
+   "clock_3V3_25MHz_dBc": -55.0
+  },
+  {
+   "node": "TUNE",
+   "neighbour": "INT_SUM and INT_REF, 5.3 mm alongside at 0.10 to 0.20 mm (the analog loop's integrator: slow)",
+   "cc_pF": 0.065,
+   "note": "TUNE_RX",
+   "edge_phase_deg": 15.19,
+   "edge_tune_uV": 1380.9,
+   "ripple_30mV_1p5MHz_dBc": -68.0,
+   "clock_3V3_25MHz_dBc": -55.0
+  },
+  {
+   "node": "TUNE",
+   "neighbour": "SCLK's via 0.26 mm from the track (SPI's clock)",
+   "cc_pF": 0.005,
+   "note": "TUNE_RX",
+   "edge_phase_deg": 1.17,
+   "edge_tune_uV": 106.3,
+   "ripple_30mV_1p5MHz_dBc": -91.0,
+   "clock_3V3_25MHz_dBc": -78.0
+  },
+  {
+   "node": "CP",
+   "neighbour": "REF_TX, 1.0 mm alongside at 0.22 mm (the 10 or 25 MHz reference)",
+   "cc_pF": 0.01,
+   "note": "CP_TX: 12 mm on In2, 7 mm on the back",
+   "edge_phase_deg": 0.67,
+   "edge_tune_uV": 29.1,
+   "ripple_30mV_1p5MHz_dBc": -103.0,
+   "clock_3V3_25MHz_dBc": -113.0
+  },
+  {
+   "node": "CP",
+   "neighbour": "a logic track 6 mm alongside at 0.2 mm, were one routed there",
+   "cc_pF": 0.06,
+   "note": "either CP node",
+   "edge_phase_deg": 4.02,
+   "edge_tune_uV": 174.9,
+   "ripple_30mV_1p5MHz_dBc": -87.0,
+   "clock_3V3_25MHz_dBc": -98.0
+  }
+ ],
+ "filter": {
+  "C1": 3.9e-10,
+  "C2": 6.8e-09,
+  "C3": 1.6e-10,
+  "R2": 820.0,
+  "R3": 2000.0
+ },
+ "icp": 0.0025569,
+ "n": 232,
+ "kvco_hz_per_v": 100000000.0,
+ "assumed": "mutual capacitance 0.010 pF/mm at 0.2 mm, 0.015 pF/mm at 0.10 mm, a via 0.005 pF"
+}

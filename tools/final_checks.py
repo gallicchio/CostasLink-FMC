@@ -70,12 +70,18 @@ def main():
     filled = os.path.join(ROOT, "build", "drc", BI.NAME + ".kicad_pcb")
     if os.path.exists(filled):
         shutil.copy(filled, BI.PCB)               # ship the board as DRC refilled and checked it (CLAUDE_PCB.md section 5)
+        rep = os.path.join(ROOT, "build", "drc", "drc.json")
+        if os.path.exists(rep):
+            shutil.copy(rep, os.path.join(BI.CHECKS, "drc.json"))        # and its report beside the other checks
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
     step("the latency path's copper", [sys.executable, "tools/fastpath_lengths.py", BI.PCB], tail=12)
     step("each differential pair's two legs", [sys.executable, "tools/pair_skew.py", BI.PCB], tail=44)
     step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
+    # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
+    # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
+    step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
     step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
     print("== final_checks: %s" % ("every gate met" if not NOT_MET else "%d gates not met:" % len(NOT_MET)))

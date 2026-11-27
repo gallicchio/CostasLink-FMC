@@ -1414,3 +1414,61 @@ Written after Response 39; no further prompt. DESIGN_NOTES.md 17.10 and 17.11 ha
 He ties it to "the RF path"; Response 39's corridor was for the baseband lines of the latency path. Both are looked
 at below.)
 
+### Response 40
+
+**Committed and pushed first** (bedc61e, "Rev A routed whole on eight layers"): the routed board, the generator, the
+tools and the README. That commit is the backup: the board file itself is in it, and `mfg/make_release.py` writes
+the manufacturing files from it. Three README statements were stale and were corrected before it: the decision times
+(3.7 to 3.8 ns and 3.7 to 4.3 ns on the routed copper, not 4.1 to 4.7), the pairs' arrival (I over 0.07 ns, Q over
+0.14), and "50 ohm striplines" (true of 0.15 mm; one leg of sixteen is 0.10 mm). `hardware/checks/drc.json` in the
+repository was two days old and is the routed board's now.
+
+**The corridor: not built.** Measured on the routed board (DESIGN_NOTES.md 17.12 has the table):
+- the two RF chains are already a straight row each on the top layer, 0.30 mm, no via (32 and 28 mm of line); a
+  corridor changes nothing for them, and their shortfall toward 5.0 GHz is the stages' match, not the lines;
+- for the baseband lines it is worth 0.1 ns of copper (1.42 to about 1.3) and, with every transmit pair arriving
+  together, 0.1 ns of decision time (the trajectory model run both ways); nothing in loss;
+- against it, a new floorplan for a quarter of the board and routes from scratch. His bar was 0.5 ns or a more
+  robust board (Prompt 37).
+
+**What the look at the copper found, and left** (17.12): the comparators' LVDS pairs are not laid as pairs (11 of 13
+with one leg on the top and one inside; about 19 % of overshoot for 0.15 to 0.3 ns, legs within 38 ps); one
+transmit leg of sixteen is 0.10 mm wide; the detectors' and self-test's 50 ohm side lines change layer.
+
+**The loop-filter capacitor at 6 mm: no, not uncomfortable.** Its node (between the 820 ohm and the 6.8 nF) is the
+filter's least sensitive: `sim/loop_filter_pickup.py` gives 0.6 degrees of LO phase for a 3.3 V edge on a track
+6 mm alongside it, against 4 at the charge pump's node and 15 at the tuning pin's, and as routed it has no
+neighbour at all. The node that is too long is the receive synthesizer's tuning line (17 mm, three vias, its
+160 pF 5.3 mm from the pin), because the VCXO stands where the filter's end belongs. Its neighbours as routed are
+quiet (a level, the analog loop's integrator, the SPI clock's via: about -78 dBc by the estimate). Left, and
+written down for the next layout: moving it means about twenty parts and routes from scratch.
+
+**The silkscreen** (`gen/pin_marks.py`, `tools/silk_marks.py`, now a release gate; 17.12):
+- 80 parts fit their pads turned round (decided from the pads' own symmetry); 18 more cannot.
+- All 80 had KiCad's own pin-1 or cathode mark left after the pads clip the silkscreen. **67 of the 80 had a
+  reference designator printed across it.**
+- Now every reference stands beside its own part where it covers nothing, or is not printed (392 printed, 285
+  not), and 31 parts whose library mark is small or under a jack's label have a 0.5 mm dot at pin 1 as well.
+  80 of 80 are marked, none printed over, none covered when the parts are fitted.
+- Applied by `tools/post_fixups.py` (no routing); the plots are `docs/images/silk_top.png` and `silk_bottom.png`.
+
+**The release run again** (`build/final_checks.log`): as before (DRC no error, nothing unconnected, six
+track_dangling warnings; 1.42 ns; one gate not met, the chains toward 5.0 GHz), with the silkscreen's gate met.
+`mfg/release/` is regenerated; the README's renders are regenerated from the board with its new silkscreen.
+
+**Not committed**: everything after bedc61e (the silkscreen pass and the board with it, the two new tools,
+`sim/loop_filter_pickup.py`, the notes). The commit and push he asked for were done first, as he wrote them.
+
+**Found while checking the generator's own silkscreen step** (17.12, last paragraph): the four settings every board
+since 03:08 was built with were written only under `build/`, which git does not keep; run plain, the generator
+placed 334 parts elsewhere. They are its defaults now, and a plain run resuming from `hardware/` gives the shipped
+placement part for part and a whole board in 9 minutes (not the same copper track for track: 29 nets are routed
+again). The backup he asked for is unaffected: it is the board file in bedc61e.
+
+## Prompt 41 (2026-11-27)
+
+> Save this state, but then reroute properly, with emphasis on the fast, impedance-matched RF path and true matched-length impedance matched differential pairs. I want you to take the time to do this right and make a board whose layout I'm proud to show off and whose latency and reliability will be difficult to beat.
+
+(My reading, not his words: "save this state" is a commit and a push, as the backup of Prompt 40 was, with a tag
+on it so the first routed board is easy to return to.)
+

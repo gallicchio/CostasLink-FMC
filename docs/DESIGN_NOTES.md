@@ -960,3 +960,99 @@ The rails' gate and the chains' are where the run found something:
 - The release run now writes the model's parts file itself: a part made a place after the routing was still in the
   BOM until a board was next generated.
 
+### 17.12 A corridor weighed and not built; the loop filters as built; which way round each part goes (2026-11-27, Prompt 40)
+
+**The question** (Jason): would a dedicated corridor make the RF path simpler, neater, lower loss and less prone to
+as-built surprises? If so, a day on it; if the gains are not worth it, the silkscreen's pin-1 and diode marks
+instead. Measured on the routed board (`hardware/`, commit bedc61e, which is the backup he asked for):
+
+| what a corridor could change | as routed | with a corridor | what measured it |
+|---|---|---|---|
+| the two RF chains (5 to 6 GHz) | every net on the top layer, 0.30 mm, no via: 32 mm of line receive, 28 mm transmit, in a straight row each | the same: they are planned copper, laid before anything is routed | the board's segments by net and layer (session script; the nets are `netclass.RF_NETS`) |
+| the chains' shortfall toward 5.0 GHz | 1.7 and 2.9 dB under the reference | the same: it is the stages' match, not the lines (17.11) | `sim/aslaid/cascade.py` |
+| the turnaround's copper | 1.42 ns | about 1.3 ns (the straight-line floor is 1.22) | `tools/fastpath_lengths.py`; 17.9 |
+| the transmit pairs' arrival | I's four pairs over 0.07 ns, Q's over 0.14 | together | `hardware/checks/fastpath_lengths.json` |
+| the decisions that follow | 3.73 to 3.78 ns (3 x 3), 3.73 to 4.27 (5 x 5) | 3.65 to 3.67 and 3.65 to 4.16 | the trajectory model of `docs/readme_figures.py` run with the pairs as routed and then all together (session script) |
+| vias on a transmit leg | 2 to 8 | 2 | `tools/fastpath_lengths.py` |
+
+So a corridor is worth 0.1 ns of copper and 0.1 ns of decision time in a turnaround of 8 to 9 ns, nothing in loss,
+and nothing for the RF chains; against it, a new floorplan for the board's north-west quarter and the routes from
+scratch that follow, each of which found a new way to shut a pin in over the last two days. **Not built.** His own
+bar was 0.5 ns or a more robust board (Prompt 37).
+
+**What the look found in the copper as built**, none of it changed:
+
+- The 50 ohm side lines do change layer: the transmit detector's line (`TXDET_IN`, 21 mm, 15 of them on In2 through
+  two vias), the self-test switch's two short links (through In5). They carry taps to the detectors and the
+  self-test, 20 dB or more down, not the link. The receive detector's line has 9.5 mm at 0.10 mm width (about
+  85 ohm): its reading will ripple with frequency and is to be calibrated, as it would be anyway.
+- **One transmit leg of sixteen is 0.10 mm wide, about 61 ohm** (`TXQ1_N`, 85 mm on In2; the router's fallback
+  where 0.15 mm did not fit). `sim/tx_line.py` with every leg at that width overshoots 20 % at the modulator's pin
+  against 10 % at 50 ohm; one leg of eight on its axis is an eighth of that difference: about 1 % of a step for a
+  nanosecond. Left.
+- **The comparators' LVDS pairs to the FMC connector are not laid as pairs.** Thirteen pairs, 10 to 22 mm, each
+  leg a 0.10 mm track routed on its own; in 11 of the 13 one leg is mostly on the top (about 85 ohm) and the other
+  on an inner layer (about 61 ohm). Between the legs that is about 146 ohm into the carrier's 100 ohm pair: a
+  fifth of the step reflected, which a current-mode driver turns into about 19 % of overshoot for twice the
+  section's delay (0.15 to 0.3 ns), in the direction of more margin. The legs are within 38 ps of each other
+  (`tools/pair_skew.py`). It works at this length; it is the least tidy copper on the board, and the first thing
+  to lay by hand in the next layout (both legs on one layer, side by side, 0.15 mm), before any corridor.
+
+**The loop filters as built** (Jason: is 6 mm uncomfortably far for the receive synthesizer's loop-filter
+capacitor?). No: that capacitor's node is the one place in the filter where length is cheap. The 6.8 nF and its
+820 ohm are a series branch to ground; the track between them (`LF_RX`, 6 mm, 5.6 of them on the back, nothing
+within 0.35 mm of it) adds about 3 nH to 820 ohm and under 1 pF to 6.8 nF, and whatever couples into it meets the 6.8 nF first.
+`sim/loop_filter_pickup.py` (the filter, the VCO's 100 MHz/V and the loop closed; the coupling capacitances are
+assumed, a tenth of a line's own):
+
+| node | its track as built | a 3.3 V edge on a track 6 mm alongside | 30 mV of ripple at 1.5 MHz on it |
+|---|---|---|---|
+| between the 820 ohm and the 6.8 nF (`LF_RX`) | 5.6 mm, no neighbour | 0.6 degrees of LO phase | -122 dBc |
+| the charge pump's (`CP_TX`: 23 mm, three vias; `CP_RX`: 8 mm) | the reference's line beside `CP_TX` for 1 mm | 4 degrees | -87 dBc |
+| the tuning pin's (`TUNE_RX`: 17 mm, 15 of them on In2, three vias; `TUNE_TX`: 3.3 mm) | beside `TUNE_RX`: a mast feed's enable for 6.5 mm (set once), the analog loop's integrator nodes for 5 mm (slow), the SPI clock's via at 0.26 mm | 15 degrees | -68 dBc |
+
+The node that should be short is the tuning pin's, and on the receive synthesizer it is not: the VCXO stands where
+the filter's last resistor and capacitor belong (east of the chip, 2.5 mm from its tuning pin), so the 2 kohm sits
+by the charge pump's pin and the tuning node runs under the chip to the far side, with its 160 pF 5.3 mm from the
+pin. The transmit synthesizer has the cell that keeps it short (`floorplan.CELLS["U520"]`, 2.6 mm). As routed,
+`TUNE_RX` is a stripline between two ground planes and its neighbours are quiet: the enable is a level, the
+integrator's nodes do not swing, and the SPI clock's via (it runs whenever the carrier loop writes the VCXO's DAC,
+once a microsecond) is estimated at -78 dBc at the clock's frequency. **Left as it is; for the next layout: the
+receive synthesizer gets the transmit one's cell, and the VCXO moves 3 mm east to make room** (about twenty parts
+and the routes from scratch, which is why it is not done now).
+
+**Which way round each part goes** (`gen/pin_marks.py`, `tools/silk_marks.py`, a release gate):
+
+- 98 parts have more than two pads or are diodes. 18 cannot be fitted turned round (their pads fit one way only: the
+  SOT-23s, the five-pin SC-70s and SOT-23-5s, the FMC connector with its two pegs, the DC jack). **80 can**: every
+  QFN, DFN, TSSOP, SOIC, six-pin SOT, the three oscillators, the balun, the four LEDs, the input diode.
+- All 80 had KiCad's own mark at pin 1 (the cathode) left after the pads' mask openings are taken out of the
+  silkscreen, at the right pin. **67 of the 80 had a reference designator printed across it**: every reference
+  stood where the library puts it, 1 mm high, 650 of them on a board with no room for half.
+- Now: every reference is put beside its own part where it covers no mask opening, no mark, no other part's
+  courtyard, no other text and no connector's label, the 80 parts' first, or it is not printed (392 printed, 285
+  not: most of the 0402s in the dense rows; the assembler works from the placement file, and every reference is
+  on the fabrication layer). The 31 parts whose library mark is under 0.1 mm2 (the 2 mm packages' 0.3 mm
+  triangle), or covered by a connector's label, get a 0.5 mm dot at pin 1 as well, each clear of every part and
+  nearer its own pin 1 than any other marked part's pad.
+- The audit after it: 80 of 80 marked at pin 1, none printed over, none covered when the parts are fitted. Six
+  chips' references found no place (U270, U401, U403, U795, U1130, U1131) and one diode's (D1050).
+- Silkscreen needs no routing: `tools/post_fixups.py` applies it to a routed board, and the generator to a new one.
+- The silkscreen as it will print, with the mask openings under it: [the top](images/silk_top.png),
+  [the bottom, seen from below](images/silk_bottom.png) (KiCad's plot of the silkscreen, mask and edge layers of
+  the shipped board).
+
+**Rebuilding the board from the repository** (found while checking the generator's new silkscreen step, the same
+day). The board file in `hardware/` is the record of the routed copper, and commit bedc61e is the backup Jason
+asked for. The generator could not have given it back: every board since 03:08 that morning was built with
+`COSTASLINK_SA=0 COSTASLINK_NC=1 COSTASLINK_FASTFREEZE=1 COSTASLINK_NC_BUDGET=14000`, and those four settings
+were written only in the trial log under `build/`, which git does not keep. Run plain, the generator annealed the
+chips' places, put 334 parts elsewhere, and a resume on that placement left 5 nets in pieces
+(`build/silkgen`, removed). **The four settings are the generator's defaults now** (`gen/board.py`,
+`gen/copper.py`). Checked: `COSTASLINK_OUT=build/regen COSTASLINK_RESUME=hardware/CostasLink-FMC.kicad_pcb
+python3 gen/board.py`, nothing else set, gives the shipped placement part for part (0 of 690 differ) and a board
+with no net in pieces in 9 minutes. It is not the shipped copper track for track: a resume lays the planned copper
+anew and routes again what no longer fits it (29 of 433 nets here, 45 nets' tracks differ), so a resumed board
+needs its DRC and its gates like any other. A route from scratch (no `COSTASLINK_RESUME`) takes one to two hours
+and stops its negotiation on a clock, so it is not expected to repeat the shipped copper either.
+

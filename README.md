@@ -87,7 +87,10 @@ in [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
 ## The connectors
 
 Every connector carries its name, its direction and its limit on the silkscreen beside it; where the parts round a
-jack leave no room, the label stands off and an arrow points to it.
+jack leave no room, the label stands off and an arrow points to it. Every part that fits its pads turned round (80
+of them) has a pin-1 or cathode mark with nothing printed over it, and a 0.5 mm dot as well where the footprint's
+own mark is small ([`tools/silk_marks.py`](tools/silk_marks.py)); reference designators are printed only where
+they cover nothing.
 
 | the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC |
 |---|---|

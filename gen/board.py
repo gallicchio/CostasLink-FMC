@@ -1025,6 +1025,8 @@ def labels(board, parts):
             print("labels: %d reference designators give way to the jacks' labels" % r[1])
         else:
             print("labels: %-6s %s" % (r[0], r[4]))
+    import pin_marks
+    print("labels: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(jack_labels.JACKS)))
 
 
 def verify_jacks(parts):
@@ -1099,7 +1101,10 @@ def main():
     cor = rf_corridors(pl)
     pl.keep += cor
     print("placer: %d corridors kept for the 50 ohm lines between fixed parts" % len(cor))
-    if os.environ.get("COSTASLINK_SA", "1") == "1":
+    # The annealing of the chips' places is off unless asked for (COSTASLINK_SA=1): every board routed since
+    # 2026-11-27 03:08, the shipped one among them, was placed without it, and until 2026-11-27 that setting lived
+    # only in the trial log (build/, not in git): the generator run plain placed 334 parts elsewhere.
+    if os.environ.get("COSTASLINK_SA", "0") == "1":
         import chip_place
         chip_place.anneal(pl, moves=int(os.environ.get("COSTASLINK_SA_MOVES", "90000")))
     pl.two_pins()

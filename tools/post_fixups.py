@@ -12,7 +12,10 @@ a board routed before a fix gets it here instead of a three-hour re-route):
    name and revision moved to the back;
 5. every footprint's value as the model now has it (build/board_input.json: a value changed after routing, such as
    R651's 10k to 12k on 2026-11-26, needs no new copper);
-6. the zones refilled, the board saved. Prints what it changed.
+6. the silkscreen's marks and references (gen/pin_marks.py): a dot at pin 1 of every part that can be fitted turned
+   round and whose own mark is small, covered or printed over; every reference designator beside its own part where
+   it covers no pad, no mark and no other text, or not printed;
+7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
 import math
@@ -98,6 +101,8 @@ def main():
     print("post_fixups: %d old jack labels off, %d jack labels on (%d reference designators hidden), name to the back: "
           "%d; values from the model: %s" % (old, len(placed) - 1, hidden[0] if hidden else 0, back,
                                              ", ".join(values) or "none changed"))
+    import pin_marks
+    print("post_fixups: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(JL.JACKS)))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(path)
     print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "
