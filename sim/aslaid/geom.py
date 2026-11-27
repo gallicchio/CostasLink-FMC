@@ -51,6 +51,22 @@ def load(pcb=PCB):
             B["pad"].append(dict(ref=ref, num=val(pad, 1), x=fx + dx * c + dy * s, y=fy - dx * s + dy * c,
                                  sx=num(sz, 1), sy=num(sz, 2), ang=ang, shape=val(pad, 3), kind=val(pad, 2),
                                  layers=lays, net=netname(pad), drill=num(dr, 1) if dr is not None and len(dr) > 1 and val(dr, 1) != "oval" else 0.0))
+            if val(pad, 3) == "custom":
+                # A custom pad (a QFN's chamfered corner pin): its copper is its primitives' polygon, and (size) only
+                # the anchor's, 0.19 mm here where the pad is 0.25 x 0.83. Taken as the polygon's box. (2026-11-27:
+                # with the anchor's size a track ending on such a pad joined nothing in tools/rail_drop.py's graph,
+                # and the pad was a fifth of its area in the extraction. 40 such pads on the board.)
+                prim = kid(pad, "primitives")
+                xs, ys = [], []
+                for g in (kids(prim, "gr_poly") if prim is not None else []):
+                    w = kid(g, "width")
+                    hw = num(w, 1) / 2.0 if w is not None else 0.0
+                    for q in kids(kid(g, "pts"), "xy"):
+                        xs += [num(q, 1) - hw, num(q, 1) + hw]
+                        ys += [num(q, 2) - hw, num(q, 2) + hw]
+                if xs:
+                    B["pad"][-1].update(sx=max(xs) - min(xs), sy=max(ys) - min(ys), shape="rect",
+                                        ox=(max(xs) + min(xs)) / 2.0, oy=(max(ys) + min(ys)) / 2.0)
     for z in kids(doc, "zone"):
         net = netname(z)
         for f in kids(z, "filled_polygon"):
@@ -68,6 +84,8 @@ def pad_poly(p, n=16):
         pts = np.c_[sx * np.cos(t), sx * np.sin(t)]
     else:
         pts = np.array([(-sx, -sy), (sx, -sy), (sx, sy), (-sx, sy)])
+    if p.get("ox") or p.get("oy"):
+        pts = pts + (p.get("ox", 0.0), p.get("oy", 0.0))     # a custom pad's copper, off its anchor
     a = math.radians(p["ang"])
     c, s = math.cos(a), math.sin(a)
     # KiCad: y down, angle counter-clockwise on screen

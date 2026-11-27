@@ -17,8 +17,14 @@ BODY_LEN = 9.52                        # behind the flange's face
 
 # the launch (sim/launch/endlaunch.py decides these)
 GAP_PAD = PITCH - (PAD_W + GPAD_W) / 2  # 1.27 mm: the top pour's gap beside the centre pad (the layout's)
-TAPER = 1.0                            # from the pad's 1.50 mm to the line's 0.30 mm, and from 1.27 to 0.25 mm of gap
-VOID_LAYERS = ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu")   # voided under the pad: its reference is then B.Cu's pour
+import stack as _ST
+# from the pad's 1.50 mm to the line's 0.30 mm, and from 1.27 to 0.25 mm of gap. The taper lies beyond the voids, over
+# In1 0.21 mm below: wider than the line there, it is a shunt capacitance, so the shorter the better. On eight layers
+# (sim/launch/el8_In1toIn6*.log, 2026-11-26/27; worst S11 in 4.9-6.0 GHz): 1.5 mm -11.8 dB, 1.0 mm -14.9 dB,
+# 0.5 mm -19.2 dB, 0.25 mm -23.1 dB (and -18.7 dB over 3.9 to 7.2 GHz). The six-layer board keeps the 1.0 mm it was
+# solved with (-15.1 dB).
+TAPER = 0.25 if _ST.N == 8 else 1.0
+VOID_LAYERS = tuple(_ST.INNER)                          # every inner layer voided under the pad: its reference is then B.Cu's pour
 # (sim/launch/el_*.log, S11 at 5.8 GHz / worst at 4.9-6.0 GHz: In1-In2 -12.6 / -12.3 dB; In1-In3 -15.3 / -14.8;
 # all four -15.6 / -15.1, the only one through 15 dB; In1-In3 with a 4 mm void -15.5 / -14.9)
 VOID_W, VOID_LEN = 3.0, PAD_LEN

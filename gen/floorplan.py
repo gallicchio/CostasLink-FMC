@@ -41,7 +41,14 @@ EL_START = None                                         # set below, once L is k
 # corner: 12.1 mm at the least, so 16 mm between vertical jacks (whose cables stand up together) and 14 mm along the
 # front edge (whose nuts are past the edge, in free air, with the DC plug's 5 mm body among them)
 JACK_PITCH = 16.0
-JX0 = 33.6                                  # the vertical jacks' first column
+# The vertical jacks' grid (2026-11-26, the top-to-bottom review): its first column 24.5 mm from the connector's pads and
+# its rows at 22.5 and 38.5, where they had been at 33.6 and 26.5 / 42.5. The 19 mm between the connector and the first
+# column is where the receive baseband must be (the comparators at their pads, the amplifiers and the ADC beside
+# them); with the jacks there, the comparators scattered over 30 mm and the amplifiers' outputs ran 44 to 81 mm.
+# It costs the detector and trigger lines 4.4 mm (30 ps); the rows moved 4 mm so the third column clears the receive
+# synthesizer.
+JX0 = 38.0
+JY0, JY1 = 22.5, 38.5
 EDGE_PITCH = 14.25
 
 # The connector's pad field, on the top face as well: kept for the vias that take each line down to its pad
@@ -49,51 +56,76 @@ CONN_CLEAR_X = 13.9
 # and the connector's two unplated locating holes (FMC_FACTS.md 4: u, v = 8.9, 7.31 and 11.95, 61.69)
 KEEP = [(3.2, 8.3, CONN_CLEAR_X, 60.3)] + [(x - 1.7, y - 1.7, x + 1.7, y + 1.7) for x, y in (std(8.9, 7.31), std(11.95, 61.69))]
 
+# The receive baseband, placed by hand and fixed (the latency path and the board's most sensitive nets).
+# One column of comparators 8.4 mm east of the connector's last pad row, 3.0 mm apart, turned so that every signal
+# pin (IN+, the supply, OUT+) faces east and every quiet one (IN-, ground, OUT-) west: no pin faces a neighbour, and
+# nothing has to be placed between two of them. From the pin-40 end: the detectors' four, then the Q windows, the
+# sign comparator and the I windows, each arm output's comparators next to each other and in the order of their pads.
+CMP_X = 21.2
+CMP_Y = {"U1001": 21.5, "U1000": 24.5, "U1051": 27.5, "U1050": 30.5,
+         "U907": 39.0, "U906": 42.0, "U905": 45.0, "U904": 48.0,
+         "U908": 51.0, "U903": 54.0, "U902": 57.0, "U901": 60.0, "U900": 63.0}
+ARM_X = 27.9                # the amplifiers 7 mm east of the column, outputs toward it: OUT+ to the comparators above,
+                            # OUT- to those below, so neither output crosses the other
+
 # anchors: ref -> (x, y, rotation in degrees, side). Rotation is KiCad's (counter-clockwise on screen).
 A = {
     # ---- the connector ----
     "J101": (CONN[0], CONN[1], 0, "B"),
-    # ---- the challenge leg: nine comparators east of their LA pairs (LA00-LA08, Y 42-53) ----
-    "U900": (16.5, 54.5, 0, "F"), "U901": (16.5, 50.5, 0, "F"), "U902": (21.0, 52.5, 0, "F"),
-    "U903": (21.0, 48.5, 0, "F"), "U904": (16.5, 46.5, 0, "F"), "U905": (21.0, 44.5, 0, "F"),
-    "U906": (25.5, 46.5, 0, "F"), "U907": (16.5, 42.5, 0, "F"), "U908": (25.5, 50.5, 0, "F"),
-    "U930": (30.0, 49.0, 0, "F"), "U300": (25.5, 57.5, 0, "F"),
-    "U640": (17.0, 61.0, 0, "F"),                       # the carrier's clock buffer, at CLK0 (Y 54-55)
-    # ---- the triggers, east of LA09/LA10 (Y 41-42.5) ----
-    "U1100": (16.0, 38.5, 0, "F"), "U1101": (20.0, 38.5, 0, "F"),
-    "U1110": (16.0, 35.5, 0, "F"), "U1111": (20.0, 35.5, 0, "F"),
-    "U1120": (25.0, 41.0, 0, "F"), "U1121": (29.0, 41.0, 0, "F"),
-    "U1130": (25.0, 38.0, 0, "F"), "U1131": (29.0, 38.0, 0, "F"),
-    # ---- the detectors, east of LA17/LA18 (Y 31-35) ----
-    "U1000": (17.0, 31.5, 0, "F"), "U1001": (17.0, 28.0, 0, "F"), "D1000": (21.5, 30.0, 0, "F"),
-    "U1050": (25.0, 32.0, 0, "F"), "U1051": (25.0, 28.5, 0, "F"), "D1050": (29.0, 30.5, 0, "F"),
-    "U1002": (22.0, 24.0, 0, "F"), "U1052": (30.0, 24.0, 0, "F"), "U931": (34.0, 30.0, 0, "F"),
-    "U340": (36.0, 24.0, 0, "F"),
+    # ---- the receive baseband ----
+    "U870": (ARM_X, 43.2, 90, "F"), "U860": (ARM_X, 58.5, 90, "F"),
+    # the ADC beside the amplifiers and south of the line from the demodulator to them (at 57.5 the I pair ran under
+    # it), turned so that its analog pins face that line and its data pins face the board's edge and the far side:
+    # its divider is on the amplifiers' own pins, and its twelve lines run 40 to 60 mm along the edge, not 70 to 130
+    # across the board. Its oscillator on the side away from the amplifiers' inputs.
+    "U910": (42.5, 60.0, 0, "F"), "Y690": (34.6, 61.8, 0, "F"), "U310": (53.5, 57.5, 0, "F"), "U407": (51.0, 52.5, 0, "F"),
+    # the window thresholds' DAC 6 mm east of the amplifiers' column, level with the gap between them (between the
+    # two amplifiers, 1 mm from each one's feedback parts and 3.6 mm from the comparators' pads, ten of its pins found
+    # no place for a via: build/fastV5; its outputs are levels, and 15 mm to the comparators costs them nothing);
+    # the comparators' and the amplifiers' regulators beside them
+    "U930": (34.0, 49.5, 0, "F"), "U300": (26.0, 66.0, 0, "F"), "U240": (31.3, 65.6, 0, "F"),
+    # ---- the detectors: their comparators continue the column; clamps and dividers east of them, toward the jacks ----
+    "D1000": (26.5, 21.0, 0, "F"), "D1050": (26.5, 31.0, 0, "F"), "U931": (32.0, 14.7, 0, "F"),
+    "U1002": (33.1, 6.3, 0, "F"), "U1052": (40.2, 13.5, 90, "F"),
+    "U250": (38.9, 5.4, 90, "F"), "U340": (25.5, 4.1, 0, "F"),      # +2.5 V and the -2.5 V charge pump: by the detectors,
+                                                                    # 40 mm from the demodulator the annealer had put it beside
+    # ---- the triggers: each translator and driver by its own jack (the long run is the FPGA's line, on any layer;
+    # a 50 ohm line to a far jack would be 40 mm of top copper across the board's middle) ----
+    "U1100": (27.0, 35.0, 0, "F"), "U1101": (30.8, 35.0, 0, "F"),
+    "U1110": (44.5, 30.5, 0, "F"), "U1111": (48.4, 30.5, 0, "F"),
+    "U1130": (53.0, 30.5, 0, "F"), "U1131": (56.9, 30.5, 0, "F"),
+    "U1120": (61.0, 30.5, 0, "F"), "U1121": (64.9, 30.5, 0, "F"),
     # The vertical jacks, JACK_PITCH apart so that a torque wrench fits between two cables, in two rows so that every
-    # one has an open side and can be reached without taking a neighbour off (Jason, Prompt 12). The detectors and
-    # triggers as near the connector as that allows; REF OUT beyond them. REF IN and 1 PPS are on the front edge
-    # (Prompt 10: they have no latency to save).
-    # (x0 34.2: 0.8 mm west of the first plan, so the receive synthesizer above the demodulator clears J1120's 9.2 mm
-    # courtyard; J670 stays at x 83, 16.8 mm on)
-    "J1000": (JX0, 26.5, 0, "F"), "J1050": (JX0 + JACK_PITCH, 26.5, 0, "F"), "J1130": (JX0 + 2 * JACK_PITCH, 26.5, 0, "F"),
-    "J1100": (JX0, 26.5 + JACK_PITCH, 0, "F"), "J1110": (JX0 + JACK_PITCH, 26.5 + JACK_PITCH, 0, "F"),
-    "J1120": (JX0 + 2 * JACK_PITCH, 26.5 + JACK_PITCH, 0, "F"),
-    "J670": (83.0, 24.0, 0, "F"),
+    # one has an open side and can be reached without taking a neighbour off (Jason, Prompt 12). REF OUT beyond them.
+    # REF IN and 1 PPS are on the front edge (Prompt 10: they have no latency to save).
+    "J1000": (JX0, JY0, 0, "F"), "J1050": (JX0 + JACK_PITCH, JY0, 0, "F"), "J1130": (JX0 + 2 * JACK_PITCH, JY0, 0, "F"),
+    "J1100": (JX0, JY1, 0, "F"), "J1110": (JX0 + JACK_PITCH, JY1, 0, "F"),
+    "J1120": (JX0 + 2 * JACK_PITCH, JY1, 0, "F"),
+    "J670": (86.5, 24.0, 0, "F"),
     # the front edge, EDGE_PITCH apart: TX ANT, REF IN, the DC jack, 1 PPS IN, RX ANT
     "J650": (L - SMA_PIN_IN, 20.0, 0, "F"), "J680": (L - SMA_PIN_IN, 48.5, 0, "F"),
-    # ---- the transmit chain: the drive network east of LA22-LA29 (Y 19-31), the modulator, out to the far end ----
-    "U740": (23.0, 16.0, 0, "F"), "U932": (18.0, 21.0, 0, "F"), "U795": (30.0, 20.0, 0, "F"),
+    # ---- the transmit chain (gen CHAINS below lays it from the jack back to the modulator) ----
+    "U740": (23.0, 16.0, 0, "F"), "U750": (34.0, 16.0, 0, "F"), "U760": (44.0, 16.0, 0, "F"),
+    "U770": (96.0, 6.0, 0, "F"),
     # the transmit synthesizer above the modulator, output A facing down: the pair runs north of the FMC hole at
     # (65.5, 6.7) and turns east into the LO pins (swapped in the circuit: no crossing)
     "U520": (70.5, 14.0, 180, "F"),
-    "C536": (69.7, 8.4, 90, "F"), "C535": (70.84, 8.4, 90, "F"), "L522": (68.9, 10.2, 0, "F"), "L521": (72.0, 10.2, 180, "F"), "U270": (40.0, 3.0, 0, "F"),
-    "Y600": (45.0, 9.0, 0, "F"),
-    "U750": (34.0, 16.0, 0, "F"), "U760": (44.0, 16.0, 0, "F"),
-    "U770": (96.0, 6.0, 0, "F"), "U210": (82.0, 14.0, 0, "F"),
-    "U780": (106.0, 18.0, 0, "F"), "U790": (106.0, 24.0, 0, "F"),
-    "J1300": (L, 6.0, 0, "F"), "U1301": (L - 16.0, 14.0, 0, "F"),
-    # ---- the receive chain, from the far end back to the arms beside the comparators ----
-    "J1350": (L, 62.5, 0, "F"), "U1351": (L - 16.0, 54.0, 0, "F"),
+    "C536": (69.7, 8.4, 90, "F"), "C535": (70.84, 8.4, 90, "F"), "L522": (68.9, 10.2, 0, "F"), "L521": (72.0, 10.2, 180, "F"),
+    # its reference: the TCXO, the switch that chooses it or REF IN, its regulator; the carrier's clock buffer with them,
+    # so the long run to the connector is its LVDS pair and no single-ended clock crosses the board
+    "Y600": (55.7, 12.6, 0, "F"), "U660": (60.7, 7.7, 0, "F"), "U270": (61.0, 3.2, 0, "F"), "U640": (45.6, 5.2, 180, "F"),
+    # the two clock drivers (2026-11-27), each beside its source with its output toward the clock buffer: the
+    # VCXO's below the VCXO; the transmit reference's on the back, west of its switch (under the TCXO's edge). On the
+    # top below the switch, where it first stood, it was in the I2C expander's fan-out rows and four of that chip's
+    # pins got no via (build/diagY1).
+    "U665": (57.1, 10.0, 180, "B"), "U615": (81.6, 49.95, 180, "F"),
+    # the modulator's regulator, its trims' DAC and its inhibit beside it
+    "U230": (84.0, 13.0, 0, "F"), "U932": (47.8, 14.2, 0, "F"), "U795": (66.5, 2.45, 0, "F"),
+    "U210": (93.5, 13.0, 0, "F"),
+    "U780": (107.5, 23.2, 0, "F"), "U790": (101.8, 24.9, 0, "F"),
+    "J1300": (L, 6.0, 0, "F"), "U1301": (L - 26.0, 19.6, 0, "F"),
+    # ---- the receive chain, from the far end back to the demodulator ----
+    "J1350": (L, 62.5, 0, "F"), "U1351": (L - 27.0, 49.5, 0, "F"),
     "U810": (104.0, 58.0, 180, "F"), "U820": (97.0, 58.0, 180, "F"), "U830": (90.0, 58.0, 180, "F"),
     # the demodulator where the RF chain ends, and the balun and its two blocks in the chain's line (2026-11-26: with
     # them at x 46-52 the 25 mm of RX_DEM could not be laid on the top and the fallback took it 30 mm round at 67 ohm,
@@ -108,42 +140,221 @@ A = {
     "U850": (74.0, 56.5, 180, "F"),
     # the detector tap on the free side of the line, toward the edge: resistor, block, the detector
     "C835": (81.26, 66.0, 90, "F"), "U840": (77.5, 66.0, 0, "F"),
-    "U860": (37.0, 62.0, 0, "F"), "U870": (37.0, 52.0, 0, "F"),
     # the receive synthesizer beside the demodulator, its output A facing the LO pins (the pair swapped in the circuit,
     # gen/blocks2.synth: no crossing); its pull-ups at the pins and its blocks in the two lines
-    "U500": (74.0, 47.25, 0, "F"), "U260": (64.0, 47.5, 0, "F"),
+    "U500": (74.0, 47.25, 0, "F"), "U260": (64.7, 49.4, 0, "F"),
     "L501": (72.2, 51.0, 0, "F"), "L502": (75.8, 51.0, 180, "F"),
     "C515": (73.43, 52.7, 270, "F"), "C516": (74.57, 52.7, 270, "F"),
-    # the VCXO's control (DAC, op-amp, the two switches) and the open-drain buffer where the demodulator was: all slow
-    "Y610": (66.0, 57.6, 0, "F"), "U620": (48.0, 60.0, 0, "F"), "U630": (54.0, 56.5, 0, "F"),
-    "U635": (57.5, 61.5, 0, "F"), "U638": (59.5, 55.5, 0, "F"),
+    # the VCXO beside the synthesizer it is the reference of, and its control with it (the DAC, the two switches, the
+    # fallback integrator and the mid-point buffer): the annealer had the VCXO 18 mm from its synthesizer and its
+    # control line 70 mm long, across the logic. The telemetry ADC with them, in the middle of what it reads.
+    "Y610": (81.5, 46.8, 0, "F"), "U630": (81.0, 41.5, 0, "F"), "U620": (87.3, 44.7, 0, "F"),
+    "U638": (86.5, 39.6, 0, "F"), "U635": (87.0, 33.2, 90, "F"), "U1220": (79.0, 35.0, 0, "F"),
+    "U280": (92.5, 35.0, 0, "F"), "U220": (81.6, 53.6, 0, "F"),
     # ---- the slow lines' translators and decoder, the identity EEPROM, the expanders: the pin-40 end ----
-    "U400": (30.0, 60.0, 0, "F"), "U401": (35.0, 45.0, 0, "F"), "U402": (34.0, 36.0, 90, "F"),
-    "U403": (36.0, 18.0, 0, "F"), "U405": (31.0, 44.5, 0, "F"), "U406": (31.0, 34.0, 0, "F"),
-    "U407": (60.0, 45.0, 0, "F"),
-    "U101": (17.0, 6.0, 90, "F"), "U1205": (22.0, 6.0, 0, "F"), "U1200": (26.0, 3.0, 0, "F"),
-    "U1201": (26.0, 9.0, 0, "F"), "U200": (16.0, 13.0, 0, "F"),
-    "U1210": (53.0, 64.0, 0, "F"),
-    "D1211": (60.0, 66.5, 90, "F"), "D1212": (62.0, 66.5, 90, "F"), "D1213": (64.0, 66.5, 90, "F"),
-    "D1214": (66.0, 66.5, 90, "F"),
-    # ---- the fast ADC, its clock; telemetry ----
-    "U910": (78.0, 36.0, 0, "F"), "Y690": (84.0, 42.0, 0, "F"), "U310": (84.0, 30.0, 0, "F"),
-    "U1220": (81.5, 45.5, 0, "F"), "U280": (84.0, 48.0, 0, "F"), "U290": (43.0, 34.5, 0, "F"),
-    # ---- REF IN's squarer, the reference switch, REF OUT's buffer, 1 pps in ----
-    "U650": (104.0, 24.0, 0, "F"), "U660": (58.0, 16.0, 0, "F"), "U670": (76.0, 26.0, 0, "F"), "U680": (104.0, 46.0, 0, "F"),
+    "U400": (23.6, 13.5, 0, "F"), "U402": (53.2, 5.4, 0, "F"), "U403": (47.8, 26.5, 0, "F"), "U401": (27.0, 6.5, 0, "F"),
+    "U405": (16.5, 18.5, 0, "F"), "U406": (29.0, 25.4, 0, "F"),
+    "U101": (18.1, 3.7, 90, "F"), "U1205": (45.7, 39.6, 90, "F"), "U200": (16.3, 13.0, 0, "F"),
+    "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (60.8, 14.0, 0, "F"),
+    "U1210": (53.3, 65.4, 0, "F"),
+    # the four status LEDs in a row at the long edge, west of the mounting hole at (65.5, 63.25), whose courtyard
+    # reaches x 62.5 to 68.5 and y 66.2 (2026-11-27: the row stood at x 60 to 66, its last LED's pad on the hole's
+    # grounded pad and the one before it 0.05 mm from it; the placer had been moving them off for that reason, and
+    # fixing them in place on the same day put them back on the hole. gen/board.py now stops at such a part.)
+    "D1211": (56.0, 66.5, 90, "F"), "D1212": (58.0, 66.5, 90, "F"), "D1213": (60.0, 66.5, 90, "F"),
+    "D1214": (62.0, 66.5, 90, "F"),
+    # ---- REF IN's squarer, REF OUT's buffer, 1 pps in ----
+    "U650": (107.2, 19.5, 0, "F"), "U670": (79.5, 26.0, 0, "F"), "U680": (107.2, 48.5, 0, "F"),
     # ---- power over the carrier's edge ----
-    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (106.0, 34.0, 0, "F"), "D350": (110.0, 42.0, 0, "F"),
+    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (106.0, 34.0, 0, "F"), "D350": (110.0, 41.4, 0, "F"),
     "U320": (96.0, 28.0, 0, "F"), "U330": (96.0, 42.0, 0, "F"),
-    # the low-noise LDOs beside their loads (point of load): only the switchers' buses cross the board
-    "U220": (81.0, 53.5, 0, "F"),      # 5V0_RX: its loads are the demodulator and the receive chain, x 72-100 "U230": (40.0, 21.5, 0, "F"), "U240": (44.0, 51.0, 0, "F"),
-    "U250": (28.0, 20.5, 0, "F"),
 }
+for _r, _y in CMP_Y.items():
+    A[_r] = (CMP_X, _y, 0, "F")
 # the parts that stay where their anchor puts them
+# Room for the fan-out (2026-11-27, build/fastV5: 85 chip pins found no place for a via, most of them because another
+# chip's pads stood 1 to 2.5 mm in front of them; a pin's two rows of vias need 1.8 mm, and the chip facing it as
+# much). Where two chips' pins faced each other across less than that, one was turned or moved:
+#   U250 (the +2.5 V regulator) turned 90: its pins face the board's edge and the gap between the two rows of chips,
+#        not the detector's amplifier 1.0 mm west of it and the clock buffer 2.4 mm east;
+#   U635 (the VCXO loop's amplifier, SOIC) turned 90: its pads no longer face the telemetry ADC's 1.6 mm away;
+#   U406 (a translator) 4 mm east, clear of the detector comparator it stood 0.9 mm from;
+#   Y610 (the VCXO) 0.5 mm east: the receive synthesizer's second row of vias clears its pads' lanes;
+#   U930 (the thresholds' DAC) out from between the two amplifiers; U1201 (an expander) 2.3 mm from the transmit
+#        synthesizer (both above);
+#   U860 (the I amplifier) 1.1 mm south, level with the gap between two comparators' bypass capacitors on the back:
+#        its supply pin's via fell on one of them;
+#   U1052 (detector B's amplifier, SOIC) turned 90, away from a trim DAC's pins 2.3 mm east; U270 (a regulator)
+#        1.5 mm east of the decoder it stood 0.9 mm from; U1200 (the other expander) 1.4 mm south of U1201;
+#   U1205 (the FMC's I2C buffer) to open board at (45.7, 39.6), turned 90, between the trigger lines (y 32 to 34)
+#        and the Q demodulator lines (y 44): its anchor between two jacks never fitted (5.9 mm of pads in a 6.4 mm
+#        gap), the placer dropped it 3.8 mm south into the trigger drivers' row, and a trigger line ran under its
+#        body between its two rows of pads; FMC_SCL and FMC_SDA failed on every board routed that way.
 FIXED = {"J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
          "J680",
          # the receive end and its LO, placed part by part (an anchored passive is otherwise only a first guess, and the
          # legalizer moved these out of the chips' fan-out bands, stranding the 50 ohm lines: 2026-11-26)
-         "U500", "U850", "T850", "C850", "C851", "C515", "C516", "L501", "L502", "U520", "C535", "C536", "L521", "L522", "U840", "C835"}
+         "U500", "U850", "T850", "C850", "C851", "C515", "C516", "L501", "L502", "U520", "C535", "C536", "L521", "L522", "U840", "C835",
+         # the receive baseband, with its DAC and regulators
+         "U860", "U870", "U910", "U930", "U300", "U240",
+         # the detectors' clamps on their lines; the carrier's clock buffer away from the comparators' inputs
+         "D1000", "D1050", "U640", "D350", "U665", "U615",
+         # the VCXO and its control: away from the two switchers, where the annealer put the integrator's switch
+         "Y610", "U630", "U620", "U638", "U635",
+         # the input protection and the two switchers on their hand anchors (the annealer does not move them, and must
+         # not move another chip onto them: the translator took the FMC eFuse's place, 18 mm from its 12 V pins)
+         "U200", "U320", "U330", "U350",
+         # the four status LEDs in their row at the edge (2026-11-27: left to the placer, which pulls a two-pin part
+         # toward the pin it serves, three of the four had left the row, one 3 mm up the board and one 6 mm along it)
+         "D1211", "D1212", "D1213", "D1214"} | set(CMP_Y)
+
+# The cells placed by hand (gen/board.py cells): chip -> {ref: (the pad that faces what it serves, the direction the
+# part's other pad points, the part's centre from the chip's in mm, its face)}.
+# A baseband amplifier (THS4541, outputs west on pins 9 and 1, inputs east on 6 and 4, pins 9 and 6 on the pin-40
+# side): on the top, the outputs' 22 ohm at the west end, the inputs' 200 ohm at the east end, a feedback resistor
+# along each long side with its unfitted capacitor's place beyond it, the taps beside the output pins; on the back,
+# under the chip, the two bypass capacitors at the supply pin's via and the common-mode pin's 100 ohm and 100 nF.
+def _arm(b, taps_n, taps_s):
+    cell = {
+        "R%d" % (b + 5): ("1", -1, 0, -2.85, -1.0),      # OUT+ through 22 ohm, toward the comparators
+        "R%d" % (b + 6): ("1", -1, 0, -2.85, +1.0),      # OUT-
+        "R%d" % b: ("2", +1, 0, +2.85, -1.0),            # the demodulator's + leg into IN-
+        "R%d" % (b + 1): ("2", +1, 0, +2.85, +1.0),      # its - leg into IN+
+        "R%d" % (b + 2): ("2", +1, 0, 0.0, -2.9),        # feedback, OUT+ (west) to IN- (east)
+        "R%d" % (b + 3): ("2", +1, 0, 0.0, +2.9),        # feedback, OUT- to IN+
+        "C%d" % b: ("2", +1, 0, 0.0, -4.15),             # the narrow setting's places, unfitted
+        "C%d" % (b + 1): ("2", +1, 0, 0.0, +4.15),
+        "C%d" % (b + 4): ("1", +1, 0, -0.85, 0.0, "B"),  # 100 nF at Vs+ (pin 10, the west end; its via 1.9 mm west)
+        "C%d" % (b + 5): ("1", +1, 0, -0.85, +1.15, "B"),  # 10 nF beside it
+        "C%d" % (b + 3): ("1", +1, 0, +1.45, -1.875, "B"),  # 100 nF at Vocm (pin 7; its via 1.9 mm north of the row)
+        "R%d" % (b + 4): ("2", 0, -1, -0.05, -3.35, "B"),  # 100 ohm from the mid-point into Vocm
+    }
+    for k, ref in enumerate(taps_n):
+        cell[ref] = ("1", 0, -1, -1.6 - 1.15 * k, -2.75)
+    for k, ref in enumerate(taps_s):
+        cell[ref] = ("1", 0, +1, -1.6 - 1.15 * k, +2.75)
+    return cell
+
+
+# A comparator (TLV3801, IN+ / VCC / VCC / OUT+ down its east side, OUT- / GND / VEE / IN- down its west): the bypass
+# capacitor on the back 3 mm east of the supply pins, past their via; the threshold's 100 ohm on the top 3 mm west of
+# IN-, and its capacitor on the back under that resistor, one via between them. A detector's comparator has a second
+# bypass capacitor, for its -2.5 V, on the back beside the threshold's.
+def _cmp(r_th, c_th, c_vcc, c_vee=None):
+    # (3.8 and 3.3 mm from the chip's centre: past both rows of the fan-out's vias, 1.9 and 2.7 mm out)
+    cell = {c_vcc: ("1", +1, 0, +3.8, 0.0, "B"), r_th: ("2", -1, 0, -3.3, +0.75), c_th: ("1", -1, 0, -3.3, +0.75, "B")}
+    if c_vee:
+        cell[c_vee] = ("1", -1, 0, -3.3, -0.45, "B")
+    return cell
+
+
+# A switcher (TPS62933F, RT / EN / VIN / GND down its west side, FB / SS / BST / SW down its east): the 10 uF input
+# capacitor against VIN and GND, the 100 nF above it; the bootstrap capacitor across BST and SW at the pins; the
+# inductor 2 mm east of SW; the two output capacitors below the inductor, their ground pads back toward the chip's
+# ground pin; the feedback divider and the frequency resistor above the chip, the soft-start capacitor beside them.
+# (2026-11-26: placed by the generic rule, the inductor was 11 to 13 mm from the switch pin and the input capacitor
+# 7 to 10 mm from VIN on every board routed until then.)
+def _buck(n):
+    return {
+        "C3%d0" % n: ("1", 0, +1, -2.8, +1.3),           # 10 uF, VIN pad level with pin 3
+        "C3%d1" % n: ("1", -1, 0, -3.0, -1.75),          # 100 nF above it
+        "C3%d2" % n: ("1", 0, +1, +1.95, +0.28),         # bootstrap: BST pad up, SW pad down, both at their pins
+        "L3%d0" % n: ("1", +1, 0, +4.9, +1.9),
+        "C3%d3" % n: ("1", -1, 0, +4.9, +5.6),           # the output capacitors, rail pads east under the inductor's
+        "C3%d4" % n: ("1", -1, 0, +4.9, +8.1),
+        "R3%d1" % n: ("1", 0, -1, +0.75, -2.5),          # FB to ground, straight up from pin 8
+        "R3%d0" % n: ("2", 0, -1, -0.35, -2.5),           # the output to FB
+        "R3%d4" % n: ("1", 0, -1, -1.5, -2.6),          # RT
+        "C3%d5" % n: ("1", 0, -1, +1.95, -1.9),          # soft start
+    }
+
+
+CELLS = {"U320": _buck(2), "U330": _buck(3),
+         # The transmit synthesizer (MAX2871, turned 180: NF, TUNE, RSET, BF and REG down its west side). Their parts in
+         # one column just past its fan-out's vias, the tune line's capacitor and the loop filter's last resistor on
+         # the top level with the TUNE pin (the high-impedance end stays 2.6 mm long; the charge pump's low-impedance
+         # end runs round the chip from its east side), the three others on the back under them. (2026-11-27: placed
+         # by the generic rule they stood 6 to 8 mm out, past the expander that then stood 2.9 mm from this chip.)
+         "U520": {"C528": ("1", -1, 0, -5.4, -1.6), "C533": ("1", -1, 0, -5.4, -0.55), "R525": ("2", -1, 0, -5.4, +0.5),
+                  # the loop filter's 820 ohm and 6.8 nF in the same column, below the 2 kohm, their pads on the
+                  # charge pump's net and on the filter's node in line with it (2026-11-27: left to the placer, the
+                  # 6.8 nF stood 7 mm from the 820 ohm among other parts' ground vias, and its node was the one
+                  # net of build/trialY2 that no rip-up could join)
+                  "R524": ("2", -1, 0, -5.4, +1.55), "C532": ("1", -1, 0, -5.4, +2.6),
+                  "R523": ("1", -1, 0, -5.4, +0.5, "B"), "C529": ("1", -1, 0, -5.4, +1.55, "B"),
+                  "C530": ("1", -1, 0, -5.4, +2.6, "B"),
+                  # two of its 100 nF, for the supply pins at its north-west corner (17, and 14 to 16 round it), above
+                  # those on the back (one had been pushed off to the reference switch, 9 mm away)
+                  "C523": ("1", -1, 0, -5.4, -0.55, "B"), "C524": ("1", -1, 0, -5.4, -1.6, "B")},
+         # The modulator's baseband pins (ADL5375: BBIP 21 and BBIN 22 in the middle of its north side, BBQP 10 and
+         # BBQN 9 of its south, 0.5 mm apart, ground pins either side), each with its divider's 174 ohm, its 124 ohm
+         # to ground and the trim's 909 ohm. Mirror images about the chip's centre line, the + pin's parts east and
+         # the - pin's west, so each pin's node is the same on both polarities:
+         #   north (I): the three in one row on the top, 1.05 mm apart, their pads on the pin's node toward the chip:
+         #     the node is the pin, 0.7 mm of track and a row of three pads;
+         #   south (Q): the 174 ohm on the top at the pin; the 124 and the 909 on the back under the row's end, one
+         #     via from the node for both. (The row's second place on the - side falls 0.02 mm inside the transmit
+         #     synthesizer's courtyard and its third on that chip's output inductor.)
+         # (2026-11-27: hung at the pins and left to the placer, R731, BBQN's 124 ohm, stood 5 mm from its pin and
+         # R730 4.3 mm; BBIN's node was 11.2 mm of copper and BBIP's 4.3, BBQN's 10.9 and BBQP's 2.8.) The supply
+         # pin beside BBIN (24, the north row's west end) leaves by the chip's corner to a via in the pocket there,
+         # and its 100 pF is on the back at that via, under the chip's corner.
+         "U740": {"R708": ("2", 0, -1, +0.55, -3.67), "R709": ("1", 0, -1, +1.60, -3.67), "R712": ("2", 0, -1, +2.65, -3.67),
+                  "R710": ("2", 0, -1, -0.55, -3.67), "R711": ("1", 0, -1, -1.60, -3.67), "R713": ("2", 0, -1, -2.65, -3.67),
+                  "R728": ("2", 0, +1, +0.55, +3.67), "R730": ("2", 0, +1, -0.55, +3.67),
+                  # (1.2 and not 1.5 mm out: at 1.5 the - side's pad stood where the synthesizer's output inductor's
+                  # supply pad has its only place for a via, and that pad and pin 10 were cut off: build/diagV13)
+                  "R729": ("1", 0, +1, +1.2, +4.38, "B"), "R731": ("1", 0, +1, -1.2, +4.38, "B"),
+                  "R732": ("2", +1, 0, +2.68, +2.85, "B"), "R733": ("2", -1, 0, -2.68, +2.85, "B"),
+                  "C742": ("1", +1, 0, -1.355, -2.05, "B")},
+         # the receive detector's 100 pF on the back just past its supply pin's vias (it stood 6 mm away on two
+         # placements running: the board's edge is 3 mm south of this chip and its RF parts are on the other sides)
+         "U840": {"C843": ("1", +1, 0, +4.15, -0.25, "B")},
+         # the DC jack's input capacitor between its diode and its fuse, on the top (on the back under the jack it was
+         # walled in by the jack's own slots)
+         "U350": {"C350": ("1", 0, +1, -1.0, +5.2)},
+         "U860": _arm(860, ["R951"], ["R953"]),
+         "U870": _arm(870, ["R955", "R635"], ["R957", "R636"])}
+for _i in range(9):
+    CELLS["U%d" % (900 + _i)] = _cmp("R%d" % (900 + 2 * _i), "C%d" % (900 + 2 * _i), "C%d" % (901 + 2 * _i))
+for _b in (1000, 1050):
+    for _k in (0, 1):
+        CELLS["U%d" % (_b + _k)] = _cmp("R%d" % (_b + 3 + 3 * _k), "C%d" % (_b + 4 * _k + 2), "C%d" % (_b + 4 * _k),
+                                        "C%d" % (_b + 4 * _k + 1))
+
+# Two-pin parts that stand at a named chip pin whatever the model's order says (gen/board.py place_two):
+# ref -> (chip, pin, the part's pad that faces the chip).
+#  - The transmit drive's sixteen 68 ohm resistors at the modulator's baseband pins, with the dividers: each of the
+#    FPGA's eight LVDS pairs then runs the board as a pair and ends in its own resistors, and the joined nodes are a
+#    few millimetres long. At the connector, as first placed, the joined nodes ran 64 to 104 mm from a 27 ohm source
+#    into the divider's 300 ohm: an unterminated line that rings (sim/tx_line.py).
+HANG = {}
+# (Nothing hangs now: the modulator's 28 resistors are all placed by hand, in CELLS["U740"].)
+
+# The sixteen 68.1 ohm of the transmit drive, in CELLS["U740"]: each FPGA pair's + leg's resistor on the top and its
+# - leg's on the back at the same place, so the pair's two legs, laid side by side (gen/copper.py, partner()), end
+# together; four pairs in a column 1.5 mm apart, the pads on the joined nodes toward the modulator. The I pairs'
+# column 5.3 mm west of the chip, where the lines arrive from the connector (the inverter U795 that stood there is
+# 3 mm south); the Q pairs' column 4.8 mm east, past the south row and its two back parts (west of the chip on that
+# side are the LO's parts and the synthesizer). Each joined node is then a bus down its column's inner side and
+# 4 to 6 mm to its 174 ohm: short against a 300 ps edge (40 ps). (Until 2026-11-27 these hung at the pins and the
+# placer put them where it could: a pair's two resistors 2.5 to 5.6 mm apart, the - legs' on the far side of the
+# chip from their own 174 ohm.)
+# 1.5 mm from pair to pair down a column (at 1.05 mm, pad against pad, a pair's two vias and the track round the
+# first of them had 0.5 mm: one leg's pad of sixteen was walled in by its neighbours' on build/diagV17).
+# The pairs down a column in the order their pins have along the connector (COSTASLINK_SPLIT=1, an experiment of
+# Prompt 39): pairs 2, 3, 0, 1 from the pin-1 edge, on both axes (the connector has I2 at H28/H29, I3 at G27/G28, I0 at
+# G24/G25, I1 at D23/D24; Q2 at H31/H32, Q3 at G30/G31, Q0 at D26/D27, Q1 at C26/C27). All four pairs of an axis join
+# one node through equal resistors, so their order is free; in the order 0, 1, 2, 3 the outer two lines of each axis
+# cross the inner two on their way.
+import os as _os
+_ROW = {2: 0, 3: 1, 0: 2, 1: 3} if _os.environ.get("COSTASLINK_SPLIT") == "1" else {0: 0, 1: 1, 2: 2, 3: 3}
+for _k, (_dx, _ux, _dy0) in enumerate(((-5.335, -1, -5.10), (+4.765, +1, +2.95))):
+    _b = 700 + 20 * _k
+    for _i in range(4):
+        CELLS["U740"]["R%d" % (_b + 2 * _i)] = ("2", _ux, 0, _dx, _dy0 + 1.5 * _ROW[_i])
+        CELLS["U740"]["R%d" % (_b + 2 * _i + 1)] = ("2", _ux, 0, _dx, _dy0 + 1.5 * _ROW[_i], "B")
+
 
 # The RF chains, laid in a straight line in signal order (CLAUDE_PCB.md section 5: "run each signal path through its
 # chips in the order the schematic draws it"; rev A's lesson that a part placed by a generic rule strands its line).
@@ -188,3 +399,22 @@ if L != L0:
     for _ch in CHAINS.values():
         if _ch.get("start") and _ch["start"][0] < L0 - 15.0:
             _ch["start"] = (_sx(_ch["start"][0]), _ch["start"][1])
+
+# The clock buffer (CDCLVD1204, turned half round on 2026-11-27: its two inputs then face the free strip along the
+# board's edge and the corner beside it, its outputs the connector, and nothing of it faces the 2.5 V regulator, under
+# whose thermal vias the placer had put its input capacitors). In the strip, two rows: at the pins the two 100 ohm ends
+# of the lines, each across its input and the VAC_REF pin beside it; beyond them the two 10 nF the lines arrive at and
+# VAC_REF's 100 nF. The supply pin between the two groups keeps its via (x 46.35, 0.4 mm from either pad).
+CELLS["U640"] = {
+    "R6402": ("1", +1, 0, -0.42, -2.75),      # VAC_REF (pins 7, 8) west, input 0 (pin 6) east
+    "C6400": ("2", +1, 0, +0.54, -3.85),      # input 0 below it, the line's end east
+    "C642": ("1", -1, 0, -1.38, -3.85),       # VAC_REF's 100 nF, over the 100 ohm's VAC_REF pad
+    "R6412": ("1", +1, 0, +2.33, -2.75),      # VAC_REF (pin 4) west, input 1 (pin 3) east
+    "C6410": ("2", +1, 0, +3.29, -3.85),      # input 1 below it, the line's end east
+}
+# each clock driver's 68.1 ohm at its output pin, the line leaving west
+CELLS["U665"] = {"R6400": ("1", -1, 0, -2.48, +0.65, "B")}
+CELLS["U615"] = {"R6410": ("1", -1, 0, -2.48, -0.65)}
+# the chip-select decoder's bypass capacitor on the back just north of its supply pin (16, the east column's top): the
+# place under the pin is the transmit regulator's input capacitor's, and left to the placer it went 6 mm away
+CELLS["U402"] = {"C403": ("1", 0, +1, +3.1, -3.5, "B")}

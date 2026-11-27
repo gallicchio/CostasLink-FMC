@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Widen every supply rail on the supplies' layer into a pour, on a routed eight-layer board.
+
+    python3 tools/rail_pours.py <board.kicad_pcb> [--pad 1.0]
+
+The router lays each rail on In4 as a track (0.3 mm; the buses 0.8 mm), from the regulator to a via at every pin. In4
+carries nothing else, so the copper beside each track is free: this adds, for each rail, a zone on In4 covering its
+own tracks and vias there and `pad` mm either side of them. KiCad's filler keeps each pour off the other rails'
+copper; a rail with less copper outranks one with more where two overlap, ground fills what is left, and a piece of
+pour that reaches none of its rail's copper is removed. Nothing the router laid is changed, so the board stays
+connected as it was; the pours only lower each rail's resistance and inductance (tools/rail_drop.py reads zones).
+Run before DRC (tools/final_checks.py does). Does nothing on a six-layer board, where In3 is shared with signals.
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+
+if "--inside" not in sys.argv:
+    import subprocess
+    import kienv
+    r = subprocess.run(kienv.python() + [os.path.abspath(__file__), "--inside"] + sys.argv[1:], cwd=ROOT, text=True,
+                       capture_output=True)
+    sys.stdout.write("\n".join(ln for ln in r.stdout.splitlines() if ln.strip() and "Font '" not in ln) + "\n")
+    if r.returncode:
+        sys.stderr.write(r.stderr[-3000:])
+    sys.exit(r.returncode)
+
+import pcbnew                                                           # noqa: E402
+import stack as ST                                                      # noqa: E402
+
+NAME = "rail pour "
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    pad = float(sys.argv[sys.argv.index("--pad") + 1]) if "--pad" in sys.argv else 1.0
+    pcb = os.path.abspath(args[0])
+    if ST.N != 8:
+        print("rail_pours: a six-layer board has no layer for the supplies alone; nothing done")
+        return 0
+    board = pcbnew.LoadBoard(pcb)
+    if board.GetCopperLayerCount() != 8:
+        print("rail_pours: %s has %d copper layers; nothing done" % (os.path.relpath(pcb, ROOT), board.GetCopperLayerCount()))
+        return 0
+    layer = board.GetLayerID(ST.ROUTE[ST.POWER])
+    sup = set(json.load(open(os.path.join(ROOT, "build", "board_input.json")))["supplies"]) - {"GND"}
+    mm, to = pcbnew.FromMM, pcbnew.ToMM
+    for z in list(board.Zones()):                      # a second run replaces the first's pours
+        if z.GetZoneName().startswith(NAME):
+            board.Delete(z)
+    bb = board.GetBoardEdgesBoundingBox()
+    bx0, by0, bx1, by1 = to(bb.GetX()) + 0.5, to(bb.GetY()) + 0.5, to(bb.GetRight()) - 0.5, to(bb.GetBottom()) - 0.5
+    boxes = {}
+    for t in board.GetTracks():
+        n = t.GetNetname()
+        if n not in sup:
+            continue
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()
+            x0 = x1 = to(p.x)
+            y0 = y1 = to(p.y)
+        elif t.GetLayer() == layer:
+            # a slanted track in pieces of a millimetre: one box round the whole of it would be a square of its length
+            a, e = t.GetStart(), t.GetEnd()
+            ax, ay, ex, ey = to(a.x), to(a.y), to(e.x), to(e.y)
+            k = max(1, int(max(abs(ex - ax), abs(ey - ay)) / 1.0)) if (abs(ex - ax) > 0.05 and abs(ey - ay) > 0.05) else 1
+            for q in range(k):
+                x0, x1 = sorted((ax + (ex - ax) * q / k, ax + (ex - ax) * (q + 1) / k))
+                y0, y1 = sorted((ay + (ey - ay) * q / k, ay + (ey - ay) * (q + 1) / k))
+                boxes.setdefault(n, []).append((max(bx0, x0 - pad), max(by0, y0 - pad), min(bx1, x1 + pad), min(by1, y1 + pad)))
+            continue
+        else:
+            continue
+        boxes.setdefault(n, []).append((max(bx0, x0 - pad), max(by0, y0 - pad), min(bx1, x1 + pad), min(by1, y1 + pad)))
+    polys = {}
+    for n, bl in boxes.items():
+        if not any(t.GetNetname() == n and t.GetClass() != "PCB_VIA" and t.GetLayer() == layer for t in board.GetTracks()):
+            continue                                   # a rail with nothing on In4: its vias alone make no pour
+        ps = pcbnew.SHAPE_POLY_SET()
+        for (x0, y0, x1, y1) in bl:
+            if x1 - x0 < 0.3 or y1 - y0 < 0.3:
+                continue
+            ps.NewOutline()
+            for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+                ps.Append(mm(x), mm(y))
+        try:
+            ps.Simplify()
+        except TypeError:
+            ps.Simplify(pcbnew.SHAPE_POLY_SET.PM_FAST)
+        outs = []
+        for o in range(ps.OutlineCount()):
+            ol = ps.COutline(o)
+            pts = [(ol.CPoint(q).x, ol.CPoint(q).y) for q in range(ol.PointCount())]
+            area = abs(sum(pts[q][0] * pts[q - 1][1] - pts[q - 1][0] * pts[q][1] for q in range(len(pts)))) / 2e12
+            if area >= 1.0:
+                outs.append((area, pts))
+        if outs:
+            polys[n] = outs
+    order = sorted(polys, key=lambda n: sum(a for a, _ in polys[n]))       # the least copper first: the highest priority
+    made = 0
+    for rank, n in enumerate(order):
+        ni = board.GetNetsByName()[n]
+        for k, (area, pts) in enumerate(polys[n]):
+            z = pcbnew.ZONE(board)
+            z.SetLayer(layer)
+            z.SetNet(ni)
+            z.SetZoneName("%s%s %d" % (NAME, n, k))
+            z.SetAssignedPriority(100 + len(order) - rank)
+            z.SetLocalClearance(mm(0.2))
+            z.SetMinThickness(mm(0.2))
+            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+            z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+            ol = z.Outline()
+            ol.NewOutline()
+            for (x, y) in pts:
+                ol.Append(int(x), int(y))
+            board.Add(z)
+            made += 1
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    # A pour with a piece of fill that none of its rail's vias or tracks on this layer stands in is taken out again
+    # (DRC's isolated_copper: two such on build/trialX5, each a pour round a via whose fill the neighbouring rails'
+    # pours had cut off from it).
+    joins = {}
+    for t in board.GetTracks():
+        if t.GetNetname() in sup:
+            if t.GetClass() == "PCB_VIA":
+                joins.setdefault(t.GetNetCode(), []).append(t.GetPosition())
+            elif t.GetLayer() == layer:
+                a_, e_ = t.GetStart(), t.GetEnd()
+                k = max(1, int(max(abs(e_.x - a_.x), abs(e_.y - a_.y)) / mm(0.4)))
+                joins.setdefault(t.GetNetCode(), []).extend(
+                    pcbnew.VECTOR2I(int(a_.x + (e_.x - a_.x) * q / k), int(a_.y + (e_.y - a_.y) * q / k)) for q in range(k + 1))
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetNetname() in sup and p.IsOnLayer(layer):
+                joins.setdefault(p.GetNetCode(), []).append(p.GetPosition())
+    dropped = 0
+    for z in list(board.Zones()):
+        if not z.GetZoneName().startswith(NAME):
+            continue
+        fill = z.GetFilledPolysList(layer)
+        pts = joins.get(z.GetNetCode(), [])
+        if fill.OutlineCount() == 0 or any(not any(fill.Contains(q, i) for q in pts) for i in range(fill.OutlineCount())):
+            board.Delete(z)
+            dropped += 1
+    if dropped:
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.Save(pcb)
+    print("rail_pours: %d pours for %d rails on %s (%.1f mm either side of each track and via)%s" % (
+        made - dropped, len(order), ST.ROUTE[ST.POWER], pad,
+        ("; %d taken out again, a piece of their fill joined to nothing" % dropped) if dropped else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

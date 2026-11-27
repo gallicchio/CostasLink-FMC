@@ -109,22 +109,39 @@ def clocks(c):
     c.two("R670", R("33R"), "REFOUT_DRV", "REFOUT_JACK")
     c.add("J670", lib.sma_vertical(), SIG="REFOUT_JACK", GND="GND")
 
-    # the carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO, each brought to
-    # the buffer's 2.5 V range by a divider and AC coupled onto VAC_REF (provisional: the data sheet's figure 7-6)
+    # The carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO.
+    #
+    # Each source through a Schmitt buffer of its own, 124 ohm at the buffer, the line across the board, and at the
+    # clock buffer's pin 10 nF and 68.1 ohm to VAC_REF (the line's end: a 0.10 mm stripline here is about 62 ohm), the
+    # - input on VAC_REF itself (its sheet's description: "the appropriate bias voltage, VAC_REF, must be applied to
+    # the unused negative input pin"). The pin sees 3.3 V x 68.1 / (68.1 + 124 + the driver's some 20 ohm) = 1.06 Vpp
+    # about VAC_REF (1.1 to 1.35 V), on an edge the 74LVC makes and not the oscillator. 1.06 V and no more because of
+    # the first edge after the clock has stood still (power-up, the reference switch changing over): the 10 nF then
+    # holds the line's resting level and the whole step lands on one side of VAC_REF, 1.35 + 1.17 = 2.52 V or
+    # 1.1 - 1.17 = -0.07 V at the corners (the rail 5 % high, the driver 10 ohm), inside the pin's -0.2 V to
+    # VCC + 0.2 V (sim/clk_edge.py; 68.1 and 100 ohm, a faster edge, would reach 3.3 V and -0.85 V).
+    #
+    # Until 2026-11-27 each source drove a 1k/1k divider at its own end and the divided clock crossed the board (the
+    # VCXO's 55 mm) to a 10 nF at the pin. The clock buffer's sheet characterises an LVCMOS input at 1.5 V/ns (20 to
+    # 80 %); the oscillators' own edges are up to 5 ns (VCXO) and 8 ns (TCXO) into 15 pF, and 500 ohm of divider into
+    # 9 pF of line and pin made that 0.11 to 0.22 V/ns on a 500 ohm line among the SPI and telemetry lines: an edge
+    # that slow is moved by a few millivolts of crosstalk and can cross the threshold twice. (And its first edge after
+    # a rest reached 1.25 + 1.65 = 2.9 V at the pin.) DESIGN_NOTES.md 17.8. Found when that line was the one net the
+    # first full route left in pieces.
     c.add("U640", lib.ic("cdclvd1204"), VCC="2V5", GND="GND", EP="GND", IN_SEL="CLK_SEL_B", VAC_REF="VAC_REF",
-          INP0="CLKIN0_P", INN0="CLKIN0_N", INP1="CLKIN1_P", INN1="CLKIN1_N",
+          INP0="CLKIN0_P", INN0="VAC_REF", INP1="CLKIN1_P", INN1="VAC_REF",
           OUTP0="REF_CLK_P", OUTN0="REF_CLK_N", OUTP1=None, OUTN1=None, OUTP2=None, OUTN2=None, OUTP3=None, OUTN3=None)
     c.two("C640", C("100n"), "2V5", "GND")
     c.two("C641", C("10n"), "2V5", "GND")
     c.two("C642", C("100n"), "VAC_REF", "GND")
-    for n, src, p, nn in ((0, "REF_TX_SRC", "CLKIN0_P", "CLKIN0_N"), (1, "VCXO_OUT", "CLKIN1_P", "CLKIN1_N")):
+    for n, src, rail, u, p in ((0, "REF_TX_SRC", "3V3_PLL_TX", "U665", "CLKIN0_P"), (1, "VCXO_OUT", "3V3_PLL_RX", "U615", "CLKIN1_P")):
         b = 6400 + 10 * n
-        c.two("R%d" % b, R("1k"), src, "CLK%d_DIV" % n)               # 3.3 V to 1.65 V
-        c.two("R%d" % (b + 1), R("1k"), "CLK%d_DIV" % n, "GND")
-        c.two("C%d" % b, C("10n"), "CLK%d_DIV" % n, p)
-        c.two("R%d" % (b + 2), R("10k"), "VAC_REF", p)
-        c.two("R%d" % (b + 3), R("10k"), "VAC_REF", nn)
-        c.two("C%d" % (b + 1), C("10n"), nn, "GND")
+        # on its source's own rail: the edge it draws current on is the reference's own
+        c.add(u, lib.ic("sn74lvc1g17"), A=src, Y="CLK%d_DRV" % n, VCC=rail, GND="GND", NC=None)
+        c.two("C" + u[1:], C("100n"), rail, "GND")
+        c.two("R%d" % b, R("124R"), "CLK%d_DRV" % n, "CLK%d_LINE" % n)        # at the driver: sets the swing
+        c.two("C%d" % b, C("10n"), "CLK%d_LINE" % n, p)                       # at the clock buffer's pin
+        c.two("R%d" % (b + 2), R("68R1"), "VAC_REF", p)                       # the line's end, and the pin's bias
     # IN_SEL is a 2.5 V pin: the expander's 3.3 V through a divider, low (input 0) at rest
     c.two("R655", R("4k7"), "CLK_SEL", "CLK_SEL_B")
     c.two("R656", R("10k"), "CLK_SEL_B", "GND")
@@ -148,8 +165,8 @@ def clocks(c):
                                         "OUT A": "VC_ANA", "+IN B": "VMID_DIV", "-IN B": "VMID_DRV", "OUT B": "VMID_DRV"})
     c.two("R639", R("22R"), "VMID_DRV", "VMID")          # its capacitive-load curve stops at 1 nF: 22 ohm before 1 uF
     c.two("C635", C("100n"), "3V3_A", "GND")
-    c.two("R635", R("10k"), "Q_OUTP", "INT_SUM")
-    c.two("R636", R("10k"), "Q_OUTN", "INT_REF")
+    c.two("R635", R("10k"), "Q_AMPP", "INT_SUM")
+    c.two("R636", R("10k"), "Q_AMPN", "INT_REF")
     c.two("C636", C("100n"), "INT_SUM", "VC_ANA")
     c.two("C637", C("100n"), "INT_REF", "VMID")
     c.add("U638", lib.ic("ts5a3159"), COM="INT_SUM", NO="VC_ANA", NC=None, IN="LOOP_HOLD_M", **{"V+": "3V3_A"},
@@ -218,7 +235,12 @@ def tx(c):
     for i, v in enumerate(("10p", "1u", "10u")):
         c.two("C%d" % (770 + i), C(v, "0603" if v == "10u" else "0402"), "BIAS_U770", "GND")
     c.two("C774", C("0p3"), "TX_P_IN", "GND")
-    c.two("C775", C("0p3"), "TX_P_OUT", "GND")
+    # The output's 0.3 pF, the maker's test board's: a place, not fitted. On this board the output pin's own pad and
+    # line already are that capacitance, and with the 0.3 pF added the chain as laid loses 0.4 to 1.0 dB across the
+    # band (33.7 / 35.3 / 34.0 / 34.2 dB at 5.0 / 5.5 / 5.8 / 6.0 GHz without it, 32.7 / 34.9 / 33.4 / 33.5 with:
+    # sim/aslaid/cascade.py on the routed board, 2026-11-27; DESIGN_NOTES.md 17.11). The input's stays: without it the
+    # chain gains 1.2 dB at 5.0 GHz and loses 1.3 to 1.7 dB at 5.8 to 6.0.
+    c.two("C775", C("0p3"), "TX_P_OUT", "GND", dnp=True)
     c.two("R771", R("3k48"), "8V0_PA", "PA_IADJ")
     c.two("R772", R("1k"), "PA_IADJ", "GND")
     c.two("C773", C(DCB), "TX_P_OUT", "TX_OUT")
@@ -304,17 +326,24 @@ def rx(c):
     decouple(c, "C856", "5V0_RX", ("100p", "100n", "10u"))
 
     # the arms: gain 2 (402 / 200 ohm), Vocm from the mid-point; the demodulator's 3.2 to 3.8 V common mode puts
-    # the amplifier's inputs near 3.1 V (provisional: the THS4541's input range on 5 V is being read)
+    # the amplifier's inputs near 3.1 V (provisional: the THS4541's input range on 5 V is being read).
+    # Each output drives its comparators through 22 ohm (2026-11-26, the top-to-bottom review): the THS4541's sheet
+    # says a capacitive load straight on its output "can lead to an unstable response" and asks for series Ro, with
+    # the feedback taken at the pin (its section 7.7, figure 7-11: 17 ohm for 22 pF at a gain of 2). The comparators'
+    # inputs and their copper are 5 to 8 pF a leg. The ADC's divider and the fallback integrator tap the amplifier's
+    # own pin, so neither hangs on the comparators' net.
     ths = lib.ic("ths4541")
     for ax, u, b, hi, lo in (("I", "U860", 860, "DEM_IHI", "DEM_ILO"), ("Q", "U870", 870, "DEM_QHI", "DEM_QLO")):
-        c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_OUTP" % ax, "OUT-": "%s_OUTN" % ax,
+        c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_AMPP" % ax, "OUT-": "%s_AMPN" % ax,
                          "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "5V0_A", "NC": None})
         c.two("R%d" % b, R("200R"), hi, "%s_INN" % ax)          # IHI faces the - input: the pair arrives uncrossed
         c.two("R%d" % (b + 1), R("200R"), lo, "%s_INP" % ax)
-        c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_OUTP" % ax)
-        c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_OUTN" % ax)
-        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_OUTP" % ax, dnp=True)   # the narrow setting's place
-        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_OUTN" % ax, dnp=True)
+        c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_AMPP" % ax)
+        c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_AMPN" % ax)
+        c.two("R%d" % (b + 5), R("22R"), "%s_AMPP" % ax, "%s_OUTP" % ax)
+        c.two("R%d" % (b + 6), R("22R"), "%s_AMPN" % ax, "%s_OUTN" % ax)
+        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_AMPP" % ax, dnp=True)   # the narrow setting's place
+        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_AMPN" % ax, dnp=True)
         c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
         c.two("R%d" % (b + 4), R("100R"), "VMID", "%s_VOCM" % ax)
         c.two("C%d" % (b + 3), C("100n"), "%s_VOCM" % ax, "GND")
@@ -365,12 +394,15 @@ def adc(c):
     c.two("C961", C("100n"), "ADC_VREF", "GND")
     c.two("C962", C("100n"), "ADC_VCM", "GND")
     c.two("R950", R("10k"), "ADC_RBIAS", "GND")
-    for n, (leg, pin) in enumerate((("I_OUTP", "ADC_AP"), ("I_OUTN", "ADC_AN"), ("Q_OUTP", "ADC_BP"),
-                                    ("Q_OUTN", "ADC_BN"))):
-        c.two("R%d" % (951 + 2 * n), R("1k"), leg, pin)
-        c.two("R%d" % (952 + 2 * n), R("604R"), pin, "GND")
-    c.two("C963", C("4p7"), "ADC_AP", "ADC_AN")
-    c.two("C964", C("4p7"), "ADC_BP", "ADC_BN")
+    # 200 over 124 ohm: 77 ohm a leg into the converter with 1.5 pF across, about 200 MHz, so the samples see the same
+    # edge the comparators do (2026-11-26: 1 k over 604 with 4.7 pF was 29 MHz, where PLAN.md 3.5 asks for the edge and
+    # sim/lock samples the arms' own 283 MHz). The arm's 2.40 V becomes 0.92 V; each leg takes 7.4 mA from its arm.
+    for n, (leg, pin) in enumerate((("I_AMPP", "ADC_AP"), ("I_AMPN", "ADC_AN"), ("Q_AMPP", "ADC_BP"),
+                                    ("Q_AMPN", "ADC_BN"))):
+        c.two("R%d" % (951 + 2 * n), R("200R"), leg, pin)
+        c.two("R%d" % (952 + 2 * n), R("124R"), pin, "GND")
+    c.two("C963", C("1p5"), "ADC_AP", "ADC_AN")
+    c.two("C964", C("1p5"), "ADC_BP", "ADC_BN")
 
 
 def dacs(c):

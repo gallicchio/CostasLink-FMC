@@ -21,7 +21,7 @@ JACKS = {
     "J1110": ("TRIG1", "OUT 5V"),
     "J1120": ("TRIG2", "OUT 5V"),
     "J1130": ("TRIG3", "OUT 5V"),
-    "J650": ("REF IN 10MHz", "+7..+13dBm"),
+    "J650": ("REF IN 10MHz", "+7..13dBm/3V3 CMOS"),
     "J670": ("REF OUT", "3.3V CMOS"),
     "J680": ("1PPS IN", "2.5-5V"),
     "J350": ("DC IN +", "11-15V"),      # 10.5 V is the true floor; a clipped leading "1" must not read "0.5"

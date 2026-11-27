@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The KiCad project's design rules and net classes, for JLCPCB's JLC06161H-7628 six-layer stack-up.
+"""The KiCad project's design rules and net classes, for JLCPCB's multilayer process (the stack-up is gen/stack.py's:
+JLC08161H-7628, eight layers, since 2026-11-26).
 
     python3 gen/project.py      writes hardware/CostasLink-FMC.kicad_pro (rules, classes) and .kicad_dru
 
 JLCPCB's limits for multilayer boards (as DroneChirp-ECP5's gen/project.py, the same stack-up): track and space
-0.09 mm, via 0.15 mm hole in a 0.25 mm pad, hole to hole 0.2 mm. Ours are stricter: 0.15 mm everywhere (0.127 mm
-inside a fine-pitch footprint), 0.45/0.25 mm vias. The RF class is the 50 ohm grounded coplanar line: 0.29 mm with
+0.09 mm, via 0.15 mm hole in a 0.25 mm pad, hole to hole 0.2 mm. Ours: 0.10 mm signal tracks 0.10 mm apart (since
+2026-11-26; 0.15 / 0.127 before, which left no track between two vias 0.8 mm apart), 0.45/0.25 mm vias. The RF class is the 50 ohm grounded coplanar line: 0.29 mm with
 a 0.25 mm gap to the pour (DroneChirp-ECP5 sim/rf_lines.py: the same top dielectric, 0.2104 mm of 7628).
 """
 import json
@@ -18,7 +19,7 @@ import board_info as BI                                                 # noqa: 
 import netclass as copper                                                # noqa: E402
 
 LIMITS = {
-    "min_clearance": 0.12, "min_track_width": 0.12, "min_via_diameter": 0.45, "min_through_hole_diameter": 0.25,
+    "min_clearance": 0.09, "min_track_width": 0.10, "min_via_diameter": 0.45, "min_through_hole_diameter": 0.25,
     "min_via_annular_width": 0.1, "min_microvia_diameter": 0.3, "min_microvia_drill": 0.1,
     "min_hole_clearance": 0.2, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.6,
     "min_text_thickness": 0.1, "min_copper_edge_clearance": 0.3, "min_connection": 0.0, "min_resolved_spokes": 1,
@@ -26,9 +27,10 @@ LIMITS = {
 }
 # name, track, clearance, via diameter, via drill, pair width, pair gap
 CLASSES = [
-    ("Default", 0.15, 0.127, 0.45, 0.25, 0.15, 0.15),    # 5 mil: JLCPCB's six-layer limit is 0.09 mm
+    ("Default", 0.10, 0.09, 0.45, 0.25, 0.10, 0.10),     # 0.10 mm tracks 0.10 mm apart (the router's grid leaves 0.10
+                                                          # or more; the rule is JLCPCB's six-layer limit, 0.09 mm)
     ("RF", copper.RF_W, 0.2, 0.45, 0.25, copper.RF_W, copper.RF_GAP),
-    ("Power", 0.15, 0.127, 0.45, 0.25, 0.4, 0.2),
+    ("Power", 0.15, 0.09, 0.45, 0.25, 0.4, 0.2),
 ]
 
 DRU = '''(version 1)
@@ -44,8 +46,11 @@ DRU = '''(version 1)
     (condition "A.Pad_Type == 'Through-hole' && A.NetClass == 'RF' && B.Type == 'Zone'")
     (layer inner))
 # The end-launch jacks' centre pads run to the routed edge by design (Amphenol 132322's land pattern; CLAUDE_PCB.md
-# section 8): no copper-to-edge clearance for those pads alone
+# section 8): no copper-to-edge clearance for those pads alone. Ignored, not set to 0 mm: a pad that ends exactly on
+# the edge still "collides" with it at 0 mm, and both jacks were reported on every board since they were end launches
+# (2026-11-27). tools/launch_check.py measures these pads in the plotted gerbers.
 (rule "End-launch pad at the edge"
+    (severity ignore)
     (constraint edge_clearance (min 0mm))
     (condition "A.memberOfFootprint('J1300') || A.memberOfFootprint('J1350') || B.memberOfFootprint('J1300') || B.memberOfFootprint('J1350')"))
 # Pad to pad, the land patterns' own spacing: the ADL5380's 0.5 mm pitch leaves 0.15 mm between its RF pins and their

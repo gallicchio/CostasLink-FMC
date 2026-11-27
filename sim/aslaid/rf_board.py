@@ -54,9 +54,12 @@ def main():
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     board = pcbnew.LoadBoard(src)
     # the zones the finished board gets (gen/copper.ground_fills), the top's at the CPWG gap
-    zs = [zone(board, "GND", pcbnew.In1_Cu, 0.2, 0.2), zone(board, "GND", pcbnew.In4_Cu, 0.2, 0.2),
-          zone(board, "GND", pcbnew.F_Cu, NC.RF_GAP, 0.25), zone(board, "GND", pcbnew.In2_Cu, 0.2, 0.25),
-          zone(board, "GND", pcbnew.In3_Cu, 0.2, 0.25), zone(board, "GND", pcbnew.B_Cu, 0.2, 0.25, solid=False)]
+    import stack as ST
+    ids = {"In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu, "In3.Cu": pcbnew.In3_Cu, "In4.Cu": pcbnew.In4_Cu,
+           "In5.Cu": pcbnew.In5_Cu, "In6.Cu": pcbnew.In6_Cu}
+    zs = [zone(board, "GND", ids[n], 0.2, 0.2) for n in ST.GROUND] + \
+         [zone(board, "GND", pcbnew.F_Cu, NC.RF_GAP, 0.25), zone(board, "GND", pcbnew.B_Cu, 0.2, 0.25, solid=False)] + \
+         [zone(board, "GND", ids[n], 0.2, 0.25) for n in ST.FILLS if n in ids]
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(dst)
     print("rf_board: %s -> %s (%d zones filled)" % (os.path.relpath(src, ROOT), os.path.relpath(dst, ROOT), len(zs)))

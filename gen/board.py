@@ -17,6 +17,7 @@ everything not fixed is pushed apart until no two courtyards on one face come wi
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -61,6 +62,7 @@ import pcbnew                                                           # noqa: 
 import board_info as BI                                                 # noqa: E402
 import floorplan as F                                                   # noqa: E402
 import netclass as NCL                                                  # noqa: E402
+import stack as ST                                                      # noqa: E402
 
 OUT_PCB = os.path.join(os.environ["COSTASLINK_OUT"], BI.NAME + ".kicad_pcb") if os.environ.get("COSTASLINK_OUT") else BI.PCB
 BAND = 1.6                  # mm beyond a fine-pitch chip's courtyard kept for its fan-out vias
@@ -136,6 +138,10 @@ class Part:
         near = min((math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(pts) for b in pts[i + 1:]), default=9)
         # a fine-pitch chip owns a band beyond its courtyard for its fan-out (CLAUDE_PCB.md section 5)
         self.band = BAND if (len(pts) >= 8 and near <= 0.66 and ref != "J101") else 0.0
+        # a small chip at that pitch (an SC70's five or six pads): no band, but its pins' via places are kept clear of
+        # two-pin parts on both faces like a larger chip's (2026-11-27: a pull-up and a bypass capacitor on the back
+        # stood where a five-pin inverter's two signal pins put their vias, and both pins went without)
+        self.fine = (4 <= len(pts) < 8 and near <= 0.66)
 
     def box(self):
         (x0, y0, x1, y1), _ = self.geo[self.rot]
@@ -334,9 +340,41 @@ class Placer:
                 laid += 1
         return laid
 
+    # ---- the cells placed by hand: a chip's own parts at the pins they serve, the same for each chip of a kind ----
+    def cells(self):
+        """floorplan.CELLS: chip -> {ref: (the pad that faces what it serves, the direction its other pad points, its
+        centre from the chip's, its face)}. The baseband amplifiers' resistors and the comparators' bypass and threshold
+        parts (2026-11-26: placed by the generic rule they stood outside every chip's fan-out band, and in a cluster
+        the bands join: the amplifiers' resistors were 4 to 8 mm from their pins and the comparators' bypass capacitors
+        8 to 12 mm from theirs)."""
+        n = 0
+        for u, cell in getattr(F, "CELLS", {}).items():
+            if u not in self.parts:
+                continue
+            cx, cy = self.centre(u)
+            for ref, spec in cell.items():
+                near, ux, uy, dx, dy = spec[:5]
+                side = spec[5] if len(spec) > 5 else "F"
+                if ref not in self.parts:
+                    print("   CELL %s: no part %s" % (u, ref))
+                    continue
+                p = self.parts[ref]
+                p.side = side
+                self.orient(ref, near, ux, -uy if side == "B" else uy)      # the back mirrors y
+                b = p.box()
+                p.x += cx + dx - (b[0] + b[2]) / 2
+                p.y += cy + dy - (b[1] + b[3]) / 2
+                p.fixed = True
+                p.home = (u, None)
+                self.placed.add(ref)
+                n += 1
+        return n
+
     # ---- the two-pin parts ----
     def two_pins(self):
         todo = [r for r in self.order if not self.is_chip(r) and r not in self.placed]
+        first = list(getattr(F, "HANG", {}))        # the hung parts first, in the floorplan's order
+        todo = [r for r in first if r in todo] + [r for r in todo if r not in first]
         used = {}                                  # (chip, pin) -> how many parts already hang there
         for _ in range(8):
             left = []
@@ -368,6 +406,9 @@ class Placer:
         n1, n2 = d["pins"].get("1"), d["pins"].get("2")
         s1, s2 = n1 in self.supplies, n2 in self.supplies
         p = self.parts[ref]
+        hang = getattr(F, "HANG", {}).get(ref)    # the floorplan names the pin it stands at (the transmit drive's
+        if hang and hang[0] in self.placed:       # resistors at the modulator's baseband pins), as a block four wide
+            return self.stand(ref, hang[0], self.pin_of(hang[0], hang[1]), hang[2], used, block=True, shift=hang[3])
         if s1 and s2:                              # decoupling: at a supply pin of its chip, the ground pad outward
             rail = n2 if n1 == "GND" else n1
             chip = self.last_chip_before(ref, {rail})
@@ -377,8 +418,7 @@ class Placer:
                 return self.hang(ref, n1, "1") or self.hang(ref, n2, "2")
             pins = [n for n, net in self.data["parts"][chip]["pins"].items() if net == rail] or \
                    [n for n, net in self.data["parts"][chip]["pins"].items() if net in (n1, n2)]
-            pins.sort(key=lambda n: used.get((chip, n), 0))
-            pin = pins[0]
+            pin = self.bypass_pin(chip, rail, pins, d["value"])
             near = "1" if n1 == rail else "2"
             if self.to_back(ref, chip):
                 return self.under(ref, chip, pin, near, used)
@@ -409,7 +449,40 @@ class Placer:
                 return True
         return False
 
+    @staticmethod
+    def _farads(v):
+        """A capacitor's value from its name (100p, 4u7, 10u), for comparing two of them; 0 if it does not read."""
+        m = re.match(r"^(\d+)([pnu])(\d*)$", v or "")
+        if not m:
+            return 0.0
+        return float(m.group(1) + "." + (m.group(3) or "0")) * {"p": 1e-12, "n": 1e-9, "u": 1e-6}[m.group(2)]
+
+    def bypass_pin(self, chip, rail, pins, value):
+        """Which of a chip's pins on one rail the next bypass capacitor goes to. The model declares them pin by pin,
+        each pin's from the smallest up (100 pF, 100 nF, 10 uF): a capacitor larger than the one before it shares that
+        one's pin, and any other starts at the next pin, the first unused one at least 0.9 mm from every pin already
+        served. (2026-11-26: every capacitor went to the chip's first pin on the rail, because the count of what a pin
+        already had was kept under another key: the ADC's four 100 nF stood in a line out from pin 49, 3 to 9 mm from
+        it, and seven of its eight supply pins had none.)"""
+        st = self.__dict__.setdefault("_bypass", {})
+        used, last = st.setdefault((chip, rail), ([], None))
+        v = self._farads(value)
+        if last is not None and v > last[1] > 0:
+            pin = last[0]
+        else:
+            c = self.parts[chip]
+            free = [n for n in pins if n not in used]
+            far = [n for n in free if all(math.hypot(c.pad(n)[0] - c.pad(u)[0], c.pad(n)[1] - c.pad(u)[1]) >= 0.9
+                                          for u in used)]
+            pin = (far or free or [min(pins, key=used.count)])[0]
+        used.append(pin)
+        st[(chip, rail)] = (used, (pin, v))
+        return pin
+
     BACK_PKGS = ("0402", "0603")
+    FLIP_PKGS = ("0402", "0603", "0805", "1206")   # what may take the back when the top's free spot is further: the
+                                                   # regulators' 10 uF capacitors too (1.8 mm tall, under the 4.7 mm
+                                                   # the carrier's side allows)
     KEEP_TOP = {"U320", "U330", "J101"}            # the bucks' hot loops stay on the top with their chip
 
     def to_back(self, ref, chip):
@@ -441,6 +514,7 @@ class Placer:
         p.x = px + ux * dist - cx0 + (0 if ux else side_off)
         p.y = py + uy * dist - cy0
         p.home = (chip, pin)
+        p.dec = True                              # a bypass capacitor under its pin: first to its place (legalize)
         self.placed.add(ref)
         return True
 
@@ -457,8 +531,10 @@ class Placer:
                 best = (score, rot)
         p.rot = best[1]
 
-    def stand(self, ref, chip, pin, near, used):
-        """Put `ref` outside `chip`'s courtyard straight out from `pin`, the pad `near` toward the pin."""
+    def stand(self, ref, chip, pin, near, used, block=False, shift=0.0):
+        """Put `ref` outside `chip`'s courtyard straight out from `pin`, the pad `near` toward the pin. With `block`,
+        the parts at one pin fill rows four wide instead of one line outward (eleven parts stand at each of the
+        modulator's baseband pins: in a line the last was 12 mm from the pin)."""
         p, c = self.parts[ref], self.parts[chip]
         px, py = c.pad(pin)
         cx, cy = self.centre(chip)
@@ -480,12 +556,17 @@ class Placer:
         if c.side == "B":                         # on the back the part above is free: sit on top beside the pin
             edge = 0.0
         else:
-            edge = dists[(ux, uy)] + getattr(c, "band", 0.0)
+            edge = dists[(ux, uy)] + (0.0 if block else getattr(c, "band", 0.0))
         dist = edge + GAP + half + 0.05 + k * (2 * half + GAP)
         ox = (box[0] + box[2]) / 2
         oy = (box[1] + box[3]) / 2
-        p.x = px + ux * dist - ox
-        p.y = py + uy * dist - oy
+        lat = 0.0
+        if block:
+            wide = (box[3] - box[1]) if ux else (box[2] - box[0])
+            dist = edge + GAP + half + 0.05 + (k // 4) * (2 * half + GAP)
+            lat = ((k % 4) - 1.5) * (wide + GAP) + shift
+        p.x = px + ux * dist - ox + (0.0 if ux else lat)
+        p.y = py + uy * dist - oy + (lat if ux else 0.0)
         if c.side == "B":                         # the connector: east of its pad field, level with the pin
             p.x = F.CONN_CLEAR_X + 1.0 + 1.2 * k - ox
             p.y = py - oy
@@ -540,7 +621,7 @@ class Placer:
         from anything on their own nets, 26 of them more than 20 mm, on the front alone). LEDs and the like stay on top."""
         d = self.data["parts"][ref]
         p = self.parts[ref]
-        return (d["npins"] == 2 and d["prefix"] in ("R", "C", "L", "FB") and d.get("pkg") in self.BACK_PKGS and
+        return (d["npins"] == 2 and d["prefix"] in ("R", "C", "L", "FB") and d.get("pkg") in self.FLIP_PKGS and
                 not p.fixed and p.side == "F" and not p.th and
                 not any(n in NCL.RF_NETS for n in d["pins"].values()))
 
@@ -557,14 +638,34 @@ class Placer:
                     for gy in range(int(math.floor(b[1] / S)), int(math.floor(b[3] / S)) + 1)]
 
         bands = []
+        lanes = {}                                # cell -> the via places kept clear (see below)
+        hung = list(getattr(F, "HANG", {}))
 
         def free(p, b):
             if b[0] < F.EDGE_KEEP or b[1] < F.EDGE_KEEP or b[2] > F.L - F.EDGE_KEEP or b[3] > F.W - F.EDGE_KEEP:
                 return False
-            if not self.is_chip(p.ref):                  # a two-pin part on either face: its vias go through both
-                for bb in bands:
+            if not self.is_chip(p.ref) and p.ref not in hung:
+                # A two-pin part keeps out of every fine-pitch chip's fan-out band on the top, and out of its own
+                # chip's on both faces (its vias go through both). On the back it may stand in another chip's band:
+                # that chip's pins keep their way out on the top and lose only a via's place. (2026-11-26: with every
+                # band closed to every part on both faces, the bands of a cluster joined and its parts were thrown
+                # out of it: bypass capacitors 8 to 20 mm from their pins, a feedback divider 10 mm from its
+                # regulator. The hung parts are their chip's own, at its pins.)
+                own = p.home[0] if p.home else None
+                for owner, bb in bands:
+                    if p.side == "B" and own is not None and owner != own:
+                        continue
                     if overlap(b, bb, 0.0):
                         return False
+            if not self.is_chip(p.ref):
+                # ... and no two-pin part, hung or not, on either face, stands where a fine-pitch chip's supply or
+                # signal pin puts its via (2026-11-27: on the first board routed with the bands open on the back, 17
+                # nets were left in pieces, nine of them at a pin that had been given no via and was then walled in
+                # on the top: the modulator's supply pin among its own drive resistors, a detector comparator's)
+                for c in cells(b):
+                    for lb in lanes.get(c, ()):
+                        if overlap(b, lb, 0.0):
+                            return False
             for kb in self.keep:
                 if overlap(b, kb, 0.1):
                     return False
@@ -590,6 +691,18 @@ class Placer:
         # the big chips first, so they keep their anchors and the small ones flow round them
         chips = sorted([r for r in self.order if self.is_chip(r) and r not in fixed], key=lambda r: -area(r))
         twos = [r for r in self.order if not self.is_chip(r) and r not in fixed]
+        dec = [r for r in twos if getattr(self.parts[r], "dec", False)]
+        # the bypass capacitors take their places first, then the hung parts, then the rest (the modulator's bypass
+        # capacitors were 8 to 14 mm from its pins once its drive network had taken the room)
+        def local(r):                             # a part of a net of three pads or fewer with a chip's pin on it:
+            for n in self.data["parts"][r]["pins"].values():      # a feedback divider, a loop filter's part, a
+                if n and n != "GND" and n not in self.supplies and len(self.net_pins.get(n, ())) <= 3 and \
+                        any(self.is_chip(c) for c, _ in self.net_pins[n]):       # reference's capacitor
+                    return True
+            return False
+        first = dec + [r for r in hung if r in twos and r not in dec]
+        loc = [r for r in twos if r not in first and local(r)]
+        twos = first + loc + [r for r in twos if r not in first and r not in loc]
         failed = []
         ring = []
         for k in range(1, 200):                  # spiral offsets, nearest first, out to 40 mm
@@ -614,10 +727,35 @@ class Placer:
                         q.y += self.parts[home].y - before[home][1]
                 for c in chips + fixed:                 # once the chips are down: their bands
                     q = self.parts[c]
-                    if getattr(q, "band", 0) and q.side == "F":
+                    if (getattr(q, "band", 0) or getattr(q, "fine", False)) and q.side == "F":
                         b = q.box()
-                        bands.append((b[0] - q.band, b[1] - q.band, b[2] + q.band, b[3] + q.band))
+                        if getattr(q, "band", 0):
+                            bands.append((c, (b[0] - q.band, b[1] - q.band, b[2] + q.band, b[3] + q.band)))
+                        for num, net in self.data["parts"][c]["pins"].items():
+                            if not net or net == "GND" or net in NCL.RF_NETS or NCL.is_fast(net) or \
+                                    len(self.net_pins.get(net, ())) < 2:
+                                continue                # no via of its own: ground goes to the paddle, a 50 ohm or a
+                            try:                        # latency net stays on the top
+                                px, py = q.pad(num)
+                            except KeyError:
+                                continue
+                            dd = {(-1, 0): px - b[0], (1, 0): b[2] - px, (0, -1): py - b[1], (0, 1): b[3] - py}
+                            ux, uy = min(dd, key=dd.get)
+                            if dd[(ux, uy)] > 1.0:
+                                continue                # an exposed pad
+                            ex, ey = px + ux * dd[(ux, uy)], py + uy * dd[(ux, uy)]
+                            # from just inside the courtyard's edge to past the fan-out's second row of vias
+                            lb = (min(ex - ux * 0.3, ex + ux * 1.65) if ux else px - 0.3,
+                                  min(ey - uy * 0.3, ey + uy * 1.65) if uy else py - 0.3,
+                                  max(ex - ux * 0.3, ex + ux * 1.65) if ux else px + 0.3,
+                                  max(ey - uy * 0.3, ey + uy * 1.65) if uy else py + 0.3)
+                            for cc in cells(lb):
+                                lanes.setdefault(cc, []).append(lb)
+                            self.__dict__.setdefault("lane_boxes", []).append((c, num, net, lb))
             x0, y0, rot0 = p.x, p.y, p.rot
+            if self.to_pin(p, r, free, ring):
+                put(p)
+                continue
             rots = [rot0] if self.is_chip(r) else [rot0, (rot0 + 180) % 360] if False else [rot0, (rot0 + 90) % 360]
             flip = self.may_flip(r)
             back = None                                  # the back's nearest free spot: (radius, x, y, rot)
@@ -650,6 +788,53 @@ class Placer:
                 failed.append(r)
             put(p)
         return failed
+
+    def to_pin(self, p, r, free, ring):
+        """A two-pin part that serves one pin of a chip goes to the free spot nearest that pin, on either face, its
+        serving pad toward the pin: the search runs outward from the pin itself. (2026-11-26: the search had run
+        outward from a target worked out before anything else was placed, a place in a line of the pin's other parts;
+        where that was taken the part went to whatever was free near the target, not near the pin, and
+        tools/pin_distance.py found 239 of 411 such parts over 4 to 6 mm on the boards routed until then.) A bypass
+        capacitor prefers the back, any other part the top; the other face wins only if it is 0.8 mm nearer."""
+        if self.is_chip(r) or p.th or not p.home or p.home[1] is None or p.home[0] not in self.parts:
+            return False
+        try:
+            hx, hy = self.parts[p.home[0]].pad(p.home[1])
+        except KeyError:
+            return False
+        pins = self.data["parts"][r]["pins"]
+        hnet = self.data["parts"][p.home[0]]["pins"].get(p.home[1])
+        near = "1" if pins.get("1") == hnet else "2"
+        dec = getattr(p, "dec", False)
+        sides = ["B", "F"] if (dec or p.side == "B") else (["F", "B"] if self.may_flip(r) else ["F"])
+        best = None                                      # (cost, side, x, y, rot)
+        for dx, dy in ring:
+            rr = math.hypot(dx, dy)
+            if rr < 0.6:
+                continue
+            if best is not None and rr > best[0]:
+                break
+            if rr > 16.0:
+                break
+            ux, uy = ((1 if dx >= 0 else -1), 0) if abs(dx) >= abs(dy) else (0, (1 if dy >= 0 else -1))
+            for k, side in enumerate(sides):
+                cost = rr + (self.FLIP_COST if k else 0.0)
+                if best is not None and cost >= best[0]:
+                    continue
+                p.side = side
+                self.orient(r, near, ux, -uy if side == "B" else uy)
+                p.x = p.y = 0.0
+                b = p.box()
+                p.x = hx + dx - (b[0] + b[2]) / 2
+                p.y = hy + dy - (b[1] + b[3]) / 2
+                if free(p, p.box()):
+                    best = (cost, side, p.x, p.y, p.rot)
+        if best is None:
+            return False
+        _, p.side, p.x, p.y, p.rot = best
+        if best[1] == "B":
+            self.flipped = getattr(self, "flipped", 0) + 1
+        return True
 
     # ---- pushing apart ----
     def resolve(self, rounds=400):
@@ -728,13 +913,30 @@ class Placer:
                     out.append((a, b))
         return out
 
+    def on_keepouts(self):
+        """Parts whose courtyard enters a hole's or a fiducial's keep-out: a fixed part is never moved off one, so
+        a hand anchor on a hole stays there (2026-11-27: two LEDs on a mounting hole's pad through a whole route)."""
+        out = []
+        for r, p in self.parts.items():
+            if p.d["prefix"] == "J" and p.d["npins"] > 100:
+                continue                               # the FMC connector, whose own two holes these are
+            b = p.box()
+            for kb in getattr(self, "hard_keep", self.keep):
+                # the keep-out is round (a hole's pad, a fiducial's ring): the box's nearest point to its centre
+                cx, cy, rad = (kb[0] + kb[2]) / 2, (kb[1] + kb[3]) / 2, (kb[2] - kb[0]) / 2
+                qx, qy = min(max(cx, b[0]), b[2]), min(max(cy, b[1]), b[3])
+                if math.hypot(qx - cx, qy - cy) < rad - 1e-6:
+                    out.append("%s on the keep-out at (%.1f, %.1f)" % (r, cx, cy))
+                    break
+        return out
+
 
 # ---------------------------------------------------------------------------------------------------------------
 def setup(board):
-    board.SetCopperLayerCount(6)
+    board.SetCopperLayerCount(ST.N)
     ds = board.GetDesignSettings()
     ds.SetBoardThickness(mm(1.6))
-    ds.m_MinClearance = mm(0.1)
+    ds.m_MinClearance = mm(0.09)
     ds.m_HoleClearance = mm(0.2)
     ds.m_HoleToHoleMin = mm(0.25)
     ds.m_CopperEdgeClearance = mm(0.3)
@@ -746,7 +948,7 @@ def setup(board):
     # vias tented both sides: an open via beside a pad is a solder-mask bridge (DRC of build/trialE7, 30 of them)
     ds.m_TentViasFront = True
     ds.m_TentViasBack = True
-    for name in ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"):
+    for name in ST.INNER:
         board.SetLayerType(board.GetLayerID(name), pcbnew.LT_SIGNAL)
     ds.SetAuxOrigin(P(0, F.W))                    # the drill and placement origin: the board's bottom-left corner
     ds.SetGridOrigin(P(0, F.W))
@@ -891,6 +1093,9 @@ def main():
     pl.keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS] + F.KEEP
     pl.anchor()
     print("placer: %d parts laid in the RF chains" % pl.chains())
+    print("placer: %d parts placed by hand in their chips' cells" % pl.cells())
+    # the holes and the fiducials: what on_keepouts() tests (not the connector's own area, nor the corridors)
+    pl.hard_keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS]
     cor = rf_corridors(pl)
     pl.keep += cor
     print("placer: %d corridors kept for the 50 ohm lines between fixed parts" % len(cor))
@@ -900,10 +1105,42 @@ def main():
     pl.two_pins()
     failed = pl.legalize()
     left = pl.overlaps()
+    # a chip the placer moved off the floorplan's anchor: the anchor did not fit, and where the chip went was nobody's
+    # decision (2026-11-27: the I2C buffer, anchored between two jacks 0.5 mm narrower than its pads, had been dropped
+    # 3.8 mm into the trigger drivers' row for days)
+    in_chain = {st[1] for ch in F.CHAINS.values() for st in ch["items"]
+                if st and st[0] in ("s", "p", "c")}                    # an RF chain's parts are laid from its start
+    moved = sorted(((math.hypot(parts[r].x - a[0], parts[r].y - a[1]), r) for r, a in F.A.items()
+                    if r in parts and r not in in_chain and math.hypot(parts[r].x - a[0], parts[r].y - a[1]) > 0.3),
+                   reverse=True)
+    if moved:
+        print("placer: %d anchored parts moved off their anchors: %s" % (
+            len(moved), " ".join("%s %.1f mm" % (r, dd) for dd, r in moved[:30])))
     print("placer: %d two-pin parts moved to the back where the front's free spot was further" % getattr(pl, "flipped", 0))
     print("placer: %d parts; %d found no free spot within 24 mm%s; %d overlaps left%s" % (
         len(parts), len(failed), (" (" + " ".join(failed[:20]) + ")") if failed else "", len(left),
         (": " + " ".join("%s/%s" % ab for ab in left[:30])) if left else ""))
+    # a chip (on either face: a via goes through both) standing where another chip's pin puts its via. The legalizer
+    # keeps two-pin parts out of these places and moves no anchored chip for them (2026-11-27: a clock driver anchored
+    # below its source stood in the I2C expander's rows, four of that chip's pins got no via, and only the list of
+    # pins without one showed it, after the planned copper was laid)
+    in_lane = {}
+    for (c, num, net, lb) in getattr(pl, "lane_boxes", []):
+        for r, q in parts.items():
+            if r == c or not pl.is_chip(r) or q.d["prefix"] in ("J", "T"):
+                continue
+            if overlap(q.box(), lb, 0.0):
+                in_lane.setdefault((r, c), []).append(num)
+    if in_lane:
+        print("placer: %d chips stand where another chip's pins put their vias: %s" % (
+            len(in_lane), "; ".join("%s in %s's (pins %s)" % (r, c, " ".join(sorted(set(nn), key=lambda t: (len(t), t))))
+                                    for (r, c), nn in sorted(in_lane.items()))))
+    on_keep = pl.on_keepouts()
+    if on_keep:
+        print("placer: %d parts on a hole or a fiducial: %s" % (len(on_keep), "; ".join(on_keep[:20])))
+    if (left or on_keep) and "--place" not in args and os.environ.get("COSTASLINK_OVERLAPS_OK") != "1":
+        raise SystemExit("board: %d courtyards overlap and %d parts stand on a hole or fiducial: not routed "
+                         "(COSTASLINK_OVERLAPS_OK=1 routes it all the same)" % (len(left), len(on_keep)))
     missing_pads = []
     for ref, p in parts.items():
         fp = p.fp
@@ -932,7 +1169,7 @@ def main():
     # pad carries its full ring on every layer; tools/launch_check.py found them in the gerbers of build/trialE7)
     for ref, p in parts.items():
         fpid = p.fp.GetFPIDAsString()
-        if "SMA" in fpid and "EndLaunch" not in fpid:
+        if "SMA" in fpid and "EndLaunch" not in fpid and "D_SMA" not in fpid:
             for pad in p.fp.Pads():
                 if pad.GetNumber() == "1" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
                     pad.Padstack().SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
@@ -955,7 +1192,7 @@ def main():
         import copper
         import tidy
         copper.build(board, fps, data)
-        if os.environ.get("COSTASLINK_PLANNED"):
+        if os.environ.get("COSTASLINK_PLANNED") or os.environ.get("COSTASLINK_FASTONLY") == "1":
             board.Save(OUT_PCB)
             print("board: planned copper saved for tools/freeroute.py -> %s" % os.path.relpath(OUT_PCB, ROOT))
             return 0
@@ -963,6 +1200,12 @@ def main():
         j, r = tidy.tidy(board)
         print("tidy: %d near misses joined, %d dead stubs and vias removed" % (j, r))
         if j or r:
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        # a ground via in every island of a ground fill that holds a ground pad and no via (2026-11-27: three such
+        # on build/trialX5, DRC's "unconnected" between two ground zones; the pass was in tidy.py and never called)
+        ns = tidy.stitch_islands(board)
+        if ns:
+            print("tidy: %d ground vias in fill islands that had a pad and no via" % ns)
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         board.Save(OUT_PCB)
     print("board: %d footprints -> %s (%.0f s)" % (len(parts), os.path.relpath(OUT_PCB, ROOT), time.time() - t0))

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """The model's rules must fire on the faults they exist for. Each case wires one fault and expects one rule.
+The wired-in parts are UT00, RT00 and so on: U900 to U908 became the real comparators, and every case had been failing
+on "reference U900 used twice" since then, unnoticed (found 2026-11-26 by running the build after a circuit change).
 
     python3 tests/test_model.py
 """
@@ -34,42 +36,46 @@ def main():
     ok = []
     # a 3.3 V output straight onto an FPGA pin: over VADJ + 0.3 V, and worse with VADJ off
     ok.append(case("3.3 V logic into a 1.8 V FPGA pin",
-                   lambda c: c.add("U900", BUF, A="GND", Y="SPI_MISO", VCC="3P3V", GND="GND"),
+                   lambda c: c.add("UT00", BUF, A="GND", Y="SPI_MISO", VCC="3P3V", GND="GND"),
                    "over a pin's maximum", "VADJ 1.8 V"))
     ok.append(case("the same pin with VADJ off",
-                   lambda c: c.add("U900", BUF, A="GND", Y="SPI_MISO", VCC="3P3V", GND="GND"),
+                   lambda c: c.add("UT00", BUF, A="GND", Y="SPI_MISO", VCC="3P3V", GND="GND"),
                    "over a pin's maximum", "VADJ off"))
     # a 1.8 V FPGA output into a 3.3 V CMOS input: the high is too low
     ok.append(case("a 1.8 V output into a 3.3 V CMOS input",
-                   lambda c: c.add("U900", BUF, A="LOOP_HOLD", Y="X900", VCC="3P3V", GND="GND") and
-                   c.two("R900", lib.R("10k"), "X900", "GND"),
+                   lambda c: c.add("UT00", BUF, A="LOOP_HOLD", Y="X900", VCC="3P3V", GND="GND") and
+                   c.two("RT00", lib.R("10k"), "X900", "GND"),
                    "logic high too low", "VADJ 1.8 V"))
     # the EEPROM put on VADJ: under its minimum at 1.8 V
     def eeprom_on_vadj(c):
-        c.add("U901", lib.ic("M24C02"), VCC="VADJ", VSS="GND", SCL="FMC_SCL", SDA="FMC_SDA", E0="GND", E1="GND",
+        c.add("UT01", lib.ic("M24C02"), VCC="VADJ", VSS="GND", SCL="FMC_SCL", SDA="FMC_SDA", E0="GND", E1="GND",
               E2="GND", WC="GND")
     ok.append(case("a 2.5 V part on a 1.8 V rail", eeprom_on_vadj, "supply", "VADJ 1.8 V"))
     # a comparator with its outputs crossed
     ok.append(case("an LVDS pair crossed",
-                   lambda c: c.add("U902", CMP, OUT_P="IW1_N", OUT_N="IW1_P", VCC="3P3V", GND="GND"),
+                   lambda c: c.add("UT02", CMP, OUT_P="IW1_N", OUT_N="IW1_P", VCC="3P3V", GND="GND"),
                    "pair polarity"))
     # two outputs on one net
     def two(c):
-        c.add("U903", BUF, A="GND", Y="X903", VCC="3P3V", GND="GND")
-        c.add("U904", BUF, A="GND", Y="X903", VCC="3P3V", GND="GND")
+        c.add("UT03", BUF, A="GND", Y="X903", VCC="3P3V", GND="GND")
+        c.add("UT04", BUF, A="GND", Y="X903", VCC="3P3V", GND="GND")
     ok.append(case("two push-pull outputs on one net", two, "two drivers"))
     # a line that must rest low, with no pull-down; then with a pull-up that wins
-    ok.append(case("a trigger line with no pull-down",
-                   lambda c: c.must_rest_low("TRIG0", "a Pockels driver must not fire at power-up"), "rests low"))
+    # (on a line of its own: TRIG0 has had its real pull-down since the trigger block was drawn, and this case, written
+    # before it, then found nothing to catch)
+    def no_pull(c):
+        c.add("UT08", BUF, A="XT08", Y="XT08Y", VCC="3P3V", GND="GND")
+        c.must_rest_low("XT08", "a line that must rest low and has nothing pulling it there")
+    ok.append(case("a line that must rest low, with no pull-down", no_pull, "rests low"))
     def pulled_up(c):
         c.must_rest_low("TRIG0", "a Pockels driver must not fire at power-up")
-        c.two("R905", lib.R("100k"), "TRIG0", "GND")
-        c.two("R906", lib.R("10k"), "TRIG0", "3P3V")
+        c.two("RT05", lib.R("100k"), "TRIG0", "GND")
+        c.two("RT06", lib.R("10k"), "TRIG0", "3P3V")
     ok.append(case("a trigger line whose pull-up beats its pull-down", pulled_up, "rests low"))
     # a supply pin on a net that is not a supply
     ok.append(case("a supply pin on a signal",
-                   lambda c: c.add("U907", BUF, A="GND", Y="X907", VCC="PG_C2M", GND="GND") and
-                   c.two("R907", lib.R("10k"), "X907", "GND"), "supply"))
+                   lambda c: c.add("UT07", BUF, A="GND", Y="X907", VCC="PG_C2M", GND="GND") and
+                   c.two("RT07", lib.R("10k"), "X907", "GND"), "supply"))
     # regulators: a 5 V rail made from a bus that can sag under it; a regulator asked for more than its rating
     LDO = PartType("an LDO", [Pin(1, "IN", PWR), Pin(2, "OUT", PWR), Pin(3, "GND", GND)],
                    supplies={"IN": dict(vmin=2.0, vmax=6.0, absmax=7.0), "OUT": dict(vmin=5.0, vmax=5.0, absmax=7.0)},
@@ -79,15 +85,15 @@ def main():
 
     def sagging(c):
         c.rail("BUS5", 5.2, tol=0.04)
-        c.regulator("U901", "OUT", "RAIL5", 5.0, 0.02, "BUS5", dropout=0.3)
-        c.add("U901", LDO, IN="BUS5", OUT="RAIL5", GND="GND")
+        c.regulator("UT01", "OUT", "RAIL5", 5.0, 0.02, "BUS5", dropout=0.3)
+        c.add("UT01", LDO, IN="BUS5", OUT="RAIL5", GND="GND")
     ok.append(case("an LDO whose input can sag under its output plus dropout", sagging, "headroom"))
 
     def overloaded(c):
         c.rail("BUS6", 5.8, tol=0.02)
-        c.regulator("U901", "OUT", "RAIL5", 5.0, 0.02, "BUS6", dropout=0.3, imax=300)
-        c.add("U901", LDO, IN="BUS6", OUT="RAIL5", GND="GND")
-        c.add("U902", LOAD, V="RAIL5", GND="GND")
+        c.regulator("UT01", "OUT", "RAIL5", 5.0, 0.02, "BUS6", dropout=0.3, imax=300)
+        c.add("UT01", LDO, IN="BUS6", OUT="RAIL5", GND="GND")
+        c.add("UT02", LOAD, V="RAIL5", GND="GND")
     ok.append(case("a regulator loaded past its rating", overloaded, "regulator current"))
     # an enable pin limited to 6 V, pulled up to the 12 V bus with no lower resistor
     ENP = PartType("a part with a 6 V enable", [Pin(1, "EN", IN, "VIN", vih=Level(v=1.3), vil=Level(v=1.0), abs_v=6.0, above_rail=1e9),
@@ -95,9 +101,9 @@ def main():
                    supplies={"VIN": dict(vmin=3.8, vmax=30, absmax=32)}, provisional=False)
 
     def pulled_up(c):
-        c.add("U903", ENP, EN="EN_X", VIN="12P0V", GND="GND")
-        c.two("R903", lib.R("100k"), "12P0V", "EN_X")
-        c.two("C903", lib.C("10n"), "EN_X", "GND")
+        c.add("UT03", ENP, EN="EN_X", VIN="12P0V", GND="GND")
+        c.two("RT03", lib.R("100k"), "12P0V", "EN_X")
+        c.two("CT03", lib.C("10n"), "EN_X", "GND")
     ok.append(case("a 6 V enable pulled up to 12 V", pulled_up, "over a pin's maximum", "sits at"))
     print("\n%d of %d faults caught" % (sum(ok), len(ok)))
     return 0 if all(ok) else 1

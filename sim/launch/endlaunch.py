@@ -147,7 +147,7 @@ def build(CSX, FDTD, mesh, voids=("In1.Cu", "In2.Cu"), void_w=3.0, void_len=PAD_
                  list(np.arange(-y_half, -y_half + pad_uni + 1e-9, res_far)))
     mesh.SmoothMeshLines("y", res_far, ratio=1.3)
     zl = [Z_B, Z_F, z_c, z_c + PIN_D / 2, z_c - r_i, z_c + r_i, Z_B - LEG_T, Z_F + LEG_T] + [z for _, z in LF.PLANES]
-    for (za, zb) in ((Z_B, LF.Z_IN4), (LF.Z_IN4, LF.Z_IN3), (LF.Z_IN3, LF.Z_IN2), (LF.Z_IN2, LF.Z_IN1), (LF.Z_IN1, Z_F)):
+    for (za, zb) in zip(LF.ZS, LF.ZS[1:]):
         zl += list(np.linspace(za, zb, max(3, int(round((zb - za) / res_z)) + 1)))
     mesh.AddLine("z", LF.uniq(zl, 0.02))           # (0.008 kept two lines 8 um apart: the time step is the smallest cell's)
     mesh.SmoothMeshLines("z", res, ratio=1.3)

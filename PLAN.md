@@ -165,7 +165,9 @@ The ADC's lines in the comparators' bank are inputs to the FPGA: they add no swi
   the outline is drawn, the tall parts beside and between J5 and J4 are measured on the board itself
   (`docs/TO_FETCH.md` item 1). CLAUDE_PCB.md section 36 has the rule: read the carrier's own mechanics, not the
   standard's width.
-* **Layers:** six, with ground on layer 2 under every RF and baseband line, on the stack-up whose launches and
+* **Layers:** eight since 2026-11-26, on JLCPCB's JLC08161H-7628 (F.Cu parts and 50 ohm lines, In1 ground, In2
+  signals, In3 ground, In4 the supplies, In5 signals, In6 ground, B.Cu parts and signals; signal tracks 0.10 mm with
+  0.10 mm between them; DESIGN_NOTES.md 17.5, `gen/stack.py`), with ground on layer 2 under every RF and baseband line, on the stack-up whose launches and
   lines are solved again for this board (CLAUDE_PCB.md section 14: a new stack or connector means the launch study
   is run again).
 * **Cans** over the receive chain, each synthesizer and the detector front end, of the kind JLCPCB places.
@@ -202,7 +204,8 @@ path; DC feed and static drain.
 
 ### 3.4 The baseband and the comparators
 
-* **Arms.** One fully differential amplifier per axis, its bandwidth switched between about 100 and 250 MHz. Every
+* **Arms.** One fully differential amplifier per axis, its bandwidth switched between about 100 and 250 MHz, each
+  output through 22 ohm to its comparators (the amplifier's sheet asks it for a capacitive load; DESIGN_NOTES.md 13). Every
   common mode comes from one buffered mid-point (rows 17, 59). The amplifier is chosen after test 1 has found why
   rev A's edge is twice its model: until then the THS4541 is the baseline and a faster part the alternative.
 * **Eight window comparators**, four on each axis, at -1.5, -0.5, +0.5 and +1.5 steps about the idle: the two upper
@@ -258,11 +261,14 @@ faster ways are set out in DESIGN_NOTES.md section 9.
 A 25 MHz TCXO for the transmit synthesizer and a 25 MHz VCXO, steered by the loop, for the receive synthesizer, as on
 rev A. Added for synchronization (`docs/SYNCHRONIZATION.md`):
 
-* **REF IN**, an SMA jack for a GPSDO's 10 MHz (or 25 MHz), squared up on the module. From software it can replace
+* **REF IN**, an SMA jack for a GPSDO's 10 MHz (or 25 MHz), squared up on the module: a sine of +7 to +13 dBm, or
+  3.3 V logic from a 50 ohm source such as a Leo Bodnar LBE-1420 or LBE-1421 (Jason, Prompt 35; the margins are in
+  DESIGN_NOTES.md section 14). From software it can replace
   the TCXO as the transmit synthesizer's reference.
 * **A multiplexer** sends REF IN, the TCXO or the recovered VCXO to the carrier's clock pair, so the FPGA and every
   time stamp can run on GPS frequency.
-* **PPS IN**, an SMA jack to an FPGA pin through a fast buffer.
+* **PPS IN**, an SMA jack to an FPGA pin through a fast buffer: 10 kohm, so a 3.3 V pulse from a 50 ohm source
+  arrives whole; a place for a 50 ohm termination is left unfitted.
 * **REF OUT**, an SMA jack with the chosen reference, for the next module and for other instruments. A pulse per
   second can leave on a trigger jack.
 

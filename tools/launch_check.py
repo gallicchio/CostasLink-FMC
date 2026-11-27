@@ -10,7 +10,7 @@ CostasLink-FMC (rewritten 2026-11-26 from rev A's, which read rev A's gen/routes
 - every end-launch jack (gen/launch_geom.py): no copper on any of LG.VOID_LAYERS inside the void under its centre pad,
   and no top pour inside the 1.27 mm gap beside the pad;
 - every through-hole SMA: no pad flash at the centre pin on the inner layers, and no plane copper within
-  copper.LAUNCH_R - 0.05 mm of the pin on In1 to In4 and B.Cu;
+  copper.LAUNCH_R - 0.05 mm of the pin on every inner layer and B.Cu;
 - every relieved pad (a two-pad part's pad on a 50 ohm net, gen/copper.rf_relief): no In1 copper under it.
 Exit 1 with the list of what fails; writes hardware/checks/launches.json.
 """
@@ -107,7 +107,9 @@ def main(argv):
         LAUNCH_R = float(re.search(r"^LAUNCH_R = ([0-9.]+)", open(os.path.join(ROOT, "gen", "copper.py")).read(), re.M).group(1))
     gdir = argv[1] if len(argv) > 1 else os.path.join(ROOT, "mfg", "release", "gerbers")
     files = {os.path.basename(f): f for f in glob.glob(os.path.join(gdir, "*"))}
-    names = ("F_Cu", "In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu", "B_Cu")
+    import stack as ST
+    inner = [n.replace(".", "_") for n in ST.INNER]
+    names = ["F_Cu"] + inner + ["B_Cu"]
     # KiCad names them <board>-<layer>.<ext>, with Protel extensions (.gtl, .g1 ... .gbl) or .gbr
     layer = {k: next((v for n, v in files.items() if ("-%s." % k) in n), None) for k in names}
     if not all(layer.values()):
@@ -146,11 +148,11 @@ def main(argv):
         if "SMA" not in fpid or "EndLaunch" in fpid or num != "1" or not drill:
             continue
         row = dict(ref=ref, kind="through hole")
-        for k in ("In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu"):
+        for k in inner:
             fl = [f for f in parsed[k][0] if math.hypot(f[0] - x, f[1] - y) < 0.3]
             if fl:
                 fails.append("%s centre pin: a pad flash on %s: the ring is back" % (ref, k))
-        for k in ("In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu", "B_Cu"):
+        for k in inner + ["B_Cu"]:
             r = nearest_copper(x, y, parsed[k][1])
             row[k] = r
             if r is not None and r < CU.LAUNCH_R - 0.05:

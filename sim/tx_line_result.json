@@ -1,0 +1,57 @@
+{
+ "rows": [
+  {
+   "layout": "resistors at the connector, joined node 64 mm of 0.10 mm track (trial F4)",
+   "at_the_pin": {
+    "overshoot_pct": 36.0,
+    "settles_ns": 1.84
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 30.8,
+    "settles_ns": 1.28
+   }
+  },
+  {
+   "layout": "resistors at the connector, joined node 104 mm of 0.10 mm track (trial L4)",
+   "at_the_pin": {
+    "overshoot_pct": 36.0,
+    "settles_ns": 2.97
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 34.5,
+    "settles_ns": 2.94
+   }
+  },
+  {
+   "layout": "resistors at the modulator, each leg 65 mm of 0.10 mm track",
+   "at_the_pin": {
+    "overshoot_pct": 22.4,
+    "settles_ns": 2.02
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 18.3,
+    "settles_ns": 1.99
+   }
+  },
+  {
+   "layout": "resistors at the modulator, each leg 65 mm of 0.20 mm track",
+   "at_the_pin": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.07
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.07
+   }
+  }
+ ],
+ "model": {
+  "rs": 40.0,
+  "z_carrier": 50.0,
+  "mm_carrier": 80.0,
+  "ps_per_mm": 7.1,
+  "c_pin_pf": 1.0,
+  "edge_ns": 0.3,
+  "f_mod_mhz": 750.0
+ }
+}

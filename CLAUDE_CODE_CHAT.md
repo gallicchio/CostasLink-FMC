@@ -1080,3 +1080,337 @@ minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
 - README: a "Locking to the carrier" section with four figures and a comparison table; a specs row. DESIGN_NOTES.md
   section 16 holds the loop's design for the gateware; SIMULATION_PLAN.md row 11. Not modelled: the oscillators' phase
   noise (no data), interferers, the level loop.
+
+## Prompt 34 (2026-11-26)
+
+> Take a step back and reassess the whole strategy from top to bottom. Is this the right architecture for this low-latency link, mostly for "idle to 1-of-N" for quantum position verification, but sometimes for bursts of symbols? Is this the right way of implementing it? Are the parts chosen correctly? Do the PCB floorplan placement, layout, and routing strategies make sense? Do all of the SPICE-level and electromagnetic-level simulations make sense and are informative for making this design as good as reasonably possible? Does the size of the board, number of layers, and assignment of each layer make sense to best achieve the goals and make the board robust in an experiment, easy to use remotely, and likely to work on the first JLCPCB assembly run? Once you're done with the top-to-bottom overview, make any changes that need making and then press on to get the board fully routed and ready to submit to JLCPCB.
+
+### Response 34 (in progress; written as the work goes)
+
+**The review.** Its findings and changes are `docs/DESIGN_NOTES.md` section 17; in short:
+
+- **Kept**: the architecture (carrier line on +I, coherent zero-IF, window comparators into the FPGA's fabric, LVDS
+  pairs summed into a linear modulator), the parts, the baseband amplifiers (they pin the comparators' common mode),
+  six layers and 120 x 68.5 mm. The copper's floor is the board's length: 222 mm there and back, 1.5 ns.
+- **Found by reading the routed board against the schematic, not by any gate**:
+  - the THS4541's outputs drove the comparators and their copper with no series resistor (its sheet: "can lead to an
+    unstable response"): 22 ohm added in each, feedback at the pin;
+  - the ADC's divider hung on the comparators' nets with the ADC 60 mm away, so the amplifiers' outputs ran 80 to
+    176 mm; and the divider made the ADC's input 29 MHz wide: now 200 over 124 ohm at the amplifiers' pins, 200 MHz,
+    the ADC beside the amplifiers;
+  - the transmit drive's resistors were at the connector, the joined nodes 64 to 104 mm from the modulator, matched
+    at neither end: 36 % of overshoot by `sim/tx_line.py` (new). Now at the modulator, the legs 0.20 mm (50 ohm) on
+    In2: 10 %;
+  - the annealer had placed by wire length: the -2.5 V charge pump 8 mm from the demodulator, the VCXO 18 mm from
+    its synthesizer, the comparators over 30 mm. Every chip is now on a hand anchor by function, the comparators one
+    column at their pads, the amplifiers' own parts placed as a cell, no annealing;
+  - the vertical jacks' grid moved 4.4 mm from the connector and 4 mm toward the transmit side, for 19 mm of clear
+    board beside the connector.
+- **Routing**: rails had been 27 % of the routed length and 35 % of its area; the three switcher buses are now laid
+  first, 0.8 mm, on In3. Signal tracks 0.10 mm with 0.10 mm between (two grid cells where 0.15 / 0.127 took three;
+  JLCPCB's limit is 0.09). No fan-out via on a latency net's pin. Fences on the 5 to 6 GHz lines only (119 from 228).
+- **A broken gate**: `tests/test_model.py` had failed on every case since the comparators were drawn (its wired-in
+  faults used the reference U900), unseen because no release run included `build.py`. Fixed (12 of 12 caught) and
+  `build.py` is now step 0 of `tools/final_checks.py`.
+- **Two mistakes of mine on the way, each caught by a run**: 0.10 mm planned stubs off the routing grid owned no grid
+  cell, so 100 short nets looked unroutable (the route-alone diagnostic, 10 minutes into two trials, which were
+  stopped by task ID); the stubs stay 0.15 mm. And three figures in my first draft of section 17 were from memory, not
+  the data (the rails' share, the VCXO's distance, the via counts): corrected from `build/trialF4`.
+- **The largest finding, late and by accident**: the passives were not at their pins, on any board routed so far, and
+  no gate measured it. `tools/pin_distance.py` (new) on the board of trial F4: 69 of 132 bypass capacitors over 4 mm
+  from their supply pin (worst 25 mm), the ADC's 15 to 20 mm from it, the transmit synthesizer's 11 to 17 mm, a
+  switcher's inductor on 13 mm of switch node, its input capacitor 10 mm from VIN; 239 of 411 parts over their limit.
+  Four faults in `gen/board.py` (a part displaced from its place went to the free spot nearest that place, not its
+  pin; fan-out bands closed to every part on both faces; every bypass capacitor to its chip's first pin on the rail;
+  the model's order) are fixed, and the switchers, baseband amplifiers and comparators are hand-drawn cells (93
+  parts). Now: bypass capacitors median 1.9 mm, none over 5; 1 of 362 parts over its limit. The gate is in
+  `tools/final_checks.py`. I had called the earlier board "29 nets from submittable"; it was not.
+- **Not done, and why**: eight layers (JLCPCB's 8-layer stack-up tables are not published where I can read them, and
+  the top dielectric decides every RF width: `docs/TO_FETCH.md` item 16; I asked their calculator's server once and the
+  request was refused by this session's permission rules, so I did not try another way).
+
+## Prompt 35 (2026-11-26, mid-turn, while Response 34 was in progress)
+
+> Keep going. When you're done, two minor things to address:
+>
+> 1. REF IN in is given as 50 ohm 10 MHz sine. I'd like this also to allow a logic signal from a Leo Bodnar GPSDO Locked Clock Source LBE-1420 or LBE-1421. Maybe nothing needs to change (especially since REF OUT is 3.3 V CMOS and is presumably meant to connect to the next board's REF IN), but check that this will work and update the relevant documentation, including the README.md.
+> 2. Does the FMC connector bring 12 V to modules? What on this module runs from the FMC's 12 V as opposed to the DC jack's 10.5 to 15 V input? When is the DC jack's 10.5 to 15 V input required to run things and when can it run just from the FMC?
+
+### Response 35
+
+**1. REF IN and a Leo Bodnar LBE-1420 / LBE-1421: it works as drawn; nothing changed but the documents and the label.**
+
+- Their maker's pages (read 2026-11-26): "Output signal is a 3.3V CMOS square wave with 50Ω source impedance", +11 dBm
+  at 10 MHz, edges of 0.3 ns, any frequency from 1 Hz to 1.1 GHz (1.4 GHz on the LBE-1421's second output); the
+  LBE-1421's first output can be switched to 1 PPS. The data sheets themselves are PDFs I could not read as text.
+- Into REF IN's 49.9 ohm that is 1.65 V peak to peak, so 0.825 V either side of the squarer's bias. The Schmitt
+  buffer's thresholds over the supply's range and the part's spread: the high level clears VT+ by 0.10 V or more
+  (2.34 V against 2.24 at 3.37 V; 2.28 against 2.17 at 3.23 V) and the low level clears VT- by 0.16 V or more. A
+  typical part has about 0.5 V to spare. The margin assumes the full 3.3 V swing; the maker gives no tolerance.
+- Weighed and left: a 100 ohm termination would give 0.37 V of margin, but a +13 dBm sine would then swing the
+  squarer's input 0.4 V below ground. 50 ohm keeps the +7 to +13 dBm sine range.
+- **PPS IN**: an LBE-1421's 1 PPS (3.3 V from 50 ohm) would be 1.65 V into 50 ohm, under the buffer's threshold. The
+  model has had the 49.9 ohm termination unfitted since the block was drawn, so the input is 10 kohm and the pulse
+  arrives whole; but DESIGN_NOTES.md section 14 and the README said "50 ohm". Both corrected.
+- Changed: the jack's label (REF IN 10MHz / +7..13dBm/3V3 CMOS), DESIGN_NOTES.md section 14, PLAN.md 3.7, the
+  README's connector table and specifications, EXPERIMENT_SETUP.md section 4.
+
+**2. Yes, the FMC brings 12 V** (pins C35 and C37, 1 A by the standard), and the whole module can run from it.
+
+- Every rail is made from one 12 V bus. The FMC's 12 V and the DC jack each feed the bus through an electronic
+  fuse; with the jack powered (10.5 to 15 V) its fuse holds the FMC's off, so the jack carries everything.
+- From the FMC alone: everything but the two mast feeds. 852 mA typical (the fuse trips at 1.25 A).
+- The jack is required for the DC up the antenna cables (0.5 A a jack, wired to the jack only) and to run the
+  module off a carrier; it is the better source when a carrier should not give an ampere through its FMC.
+- The carrier's VADJ powers only the lines to the FPGA and its auxiliary 3.3 V the EEPROM and the I2C buffer; its
+  main 3.3 V is unused. The README has a paragraph on this now.
+
+## Prompt 36 (2026-11-26, while the routing of Response 34 was running)
+
+> You can't read JLCPCB's 8 layer stack up? I find that hard to believe.  How is the DroneChirp-ECP5 agent doing an 8 layer board as we speak?
+
+### Response 36
+
+He was right, and I had stopped too early.
+
+- **What I had tried before saying it could not be read**: JLCPCB's impedance page (the 4- and 6-layer tables are there
+  as text, no 8-layer ones), its calculator page (loads its data by script), and one direct request to the
+  calculator's server, which this session's permission rules refused. I had not done a plain web search.
+- **One search found it**: github.com/kornilovvp/jlcpcb-altium-stackup keeps JLCPCB's calculator answer for every
+  8-layer 1.6 mm template (its README dates the data 2026-10). Read through a fetch of the project's saved file;
+  JLCPCB's server was not asked. Each template's layers sum to its stated total.
+  `docs/research/JLC_8LAYER_STACK.md` has the tables and the source.
+- **JLC08161H-7628** (1.6028 mm): four 7628 prepregs of 0.2104 mm and three 0.2 mm cores. The dielectric under the top
+  copper is the six-layer board's, so every 50 ohm width and top-layer model stands.
+- **The DroneChirp-ECP5 agent is not on eight layers**: its repository (read, not changed) has `PCB_LAYERS = 6` and
+  every tree it is running is six-layer. It ran an 8-layer routing trial that morning on an assumed stack (27 % fewer
+  nets in pieces) and recorded at 10:52 "stay at 6 layers" for the reason I had given; its `docs/TO_FETCH.md` has the
+  same item. `~/OpticsPCBs/CLAUDE_PCB.md` now says where the tables are (sections 5 and 45; not committed).
+- **This board is now eight layers** (`gen/stack.py`, DESIGN_NOTES.md 17.5): F, ground, signals, ground, supplies,
+  signals, ground, B. The router keeps four signal layers and the rails get a layer of their own. Ported: the router's
+  layer set (it had four layers written into its search), the copper generator, the launch voids, the release's gerber
+  list, the gerber launch check, the rail-drop tool, the as-laid extraction's layer table, the 3D launch solver's
+  stack, the cost estimate ($1,760 to $1,908 delivered by estimate, against $1,741 to $1,845 on six).
+  `COSTASLINK_LAYERS=6` still builds the six-layer board, and the two six-layer routing runs go on as the fallback.
+- Running: two 8-layer routing trials, the launch's 3D solve on the new stack (about an hour), the two 6-layer trials.
+- To confirm before the order: JLCPCB's own Layer Stackup dialog for JLC08161H-7628 against the table, and the cart's
+  price (TO_FETCH 16).
+
+## Prompt 37 (2026-11-26, while the 8-layer routing was running)
+
+> If going to 8 layers and moving things to the back would shave off more than 0.5 ns or would make the board more robust and reliable and likely to work on the first assembly run, it's worth the $100.
+
+### Response 37
+
+Eight layers is worth it on his second count (robustness) and the board is already on it; it does not buy 0.5 ns.
+
+- **The latency path's copper, RX to TX** (`tools/fastpath_lengths.py`; the last two with the latency nets laid alone on
+  the planned copper, `build/fastW` and `build/fast8`): 2.10 ns on the board in `hardware/` when the review began, 1.78
+  on the best six-layer board before it, 1.55 on the new floorplan with six layers, **1.37 with eight**.
+- Eight layers gave 0.18 ns: with two inner signal layers the sixteen transmit lines split up, the longest 85 mm with
+  2 vias where it was 102 mm with 6.
+  **[Corrected on 2026-11-27, see "Response 34, continued (the morning of 2026-11-27)": the eight-layer figure was
+  measured by a tool that left out every net with copper on In5. `build/fast8` is 1.49 ns, not 1.37; eight layers
+  gave 0.06 ns on that build and 0.09 ns on the routed board (1.44 against 1.53).]**
+- Why not 0.5: the antenna jacks are 111 mm from the connector, about 225 mm there and back however it is laid.
+  About 0.25 ns of detour is left above that: the transmit lines round the transmit synthesizer (0.11), the drive
+  network spread over 15 mm at the modulator (0.08), the comparators 20 mm from their pads (0.07). Recovering it
+  means hand-laying those on the back and re-laying the transmit LO; not done.
+- For robustness: ground beside every signal layer, the supplies on their own layer, no two signal layers facing
+  each other; and `tools/rail_pours.py` (new, tested on the three buses) widens every rail into a pour on the
+  supplies' layer.
+- Where the larger delays are: the FPGA (2.6 to 3.0 ns, not on this board), and the baseband amplifiers. The
+  simulations assume 283 MHz for them (gain-bandwidth over noise gain); the THS4541's sheet gives 500 MHz at this gain
+  (its line 9), which would be about 0.2 ns better. A faster part is a decision for after rev A's edge is measured.
+
+### Response 34, continued (the night of 2026-11-26 to 27: from the first full route to the next)
+
+Written as the work goes; no prompt came in between. Where a number is given, the build or script it came from is
+named; DESIGN_NOTES.md 17.5 to 17.7 has the tables.
+
+- **The first full route on the new placement** (`build/trialW2`, six layers, latency nets frozen): 17 of 433 nets
+  in pieces after 2.5 hours. The two eight-layer runs then under way on the same placement were stopped (by task ID)
+  and each failure traced instead.
+- **Tools written for that**: `tools/pin_walls.py` (what stands round a pin); the fan-out now says what blocked each
+  pin it left without a via; the diagnostic (`COSTASLINK_FASTFREEZE=1 COSTASLINK_DIAG=1`, ten to twenty minutes)
+  routes every net alone beside the frozen latency nets and names what bounds each failure;
+  `tools/pair_skew.py` (each differential pair's two legs; now in the release run); the placer reports every
+  anchored part it moved off its anchor.
+- **Found and fixed** (each in DESIGN_NOTES.md 17.6 with how it was found):
+  - every walled-in pin had no via: 113 pins without one, most because another chip stood 1 to 2.5 mm in front.
+    Ten chips turned or moved; vias under the body of chips with no exposed pad; no part where a via goes. 46 left
+    on `build/diagV11`, sixteen of them the switchers' and synthesizers' pins with parts hand-placed against them;
+  - latency nets laid after the escape lanes were lifted; now laid with every other pin's lane held, a sibling that
+    walls one in is taken up and laid after it;
+  - the buses crossed under chips on whichever layer was left open: kept out on all, with windows at their pads;
+  - **the DC jack's diode (package "SMA") was given an SMA jack's antipad** through all six inner layers;
+  - **a 50 ohm net (the receive detector's input) laid as 131 mm round the board** by the top-only pass;
+  - **29 crossings of two nets on one layer** and **93 hole-clearance errors of 5 um** on `build/trialW2`, found by
+    running DRC on it: the negotiated router's shared-cell test missed diagonals; a via's keep-out is now its
+    drill's;
+  - long nets failing on search budget: a weighted second try;
+  - a paddle via on a bus's track; a translator's direction pin walled in; the I2C buffer under a trigger line;
+    three of four status LEDs out of their row.
+- **The transmit drive at the modulator, by hand** (DESIGN_NOTES.md 17.7): all 28 resistors in
+  `floorplan.CELLS["U740"]`; the two legs of each FPGA pair laid together and evened. On the latency nets laid alone:
+  the turnaround's copper 1.37 ns (`build/fast8`) to 1.24 ns (`build/diagV16`: 368 + 24 + 47 + 140 ps in, 594 + 71
+  out); the transmit pairs' legs from up to 119 ps apart to 17 ps on seven pairs of eight (the eighth, 67 ps, is
+  what the pair-by-pair order of `build/diagV18` is for).
+  **[Corrected on 2026-11-27: the two turnaround figures are wrong, for the reason given under Response 37 above.
+  With the tool corrected `build/fast8` is 1.49 ns and `build/diagV16` 1.47. The pairs' matching stands
+  (`tools/pair_skew.py` does not walk the copper).]**
+- **The launch on eight layers**: -14.9 dB with the six-layer board's 1 mm taper, -23.1 dB with 0.25 mm
+  (`sim/launch/el8_In1toIn6*.log`, six solves); the board has 0.25 mm.
+- **A check that was not one**: the as-laid cascade run on a diagnostic board showed a 25 dB dip in the transmit
+  chain. The diagnostic board has no ground fills, the tidy step had removed its ground vias as dangling, and a
+  0.3 pF shunt capacitor's ground return came out 11 mm long. The cascade means something on a routed board only.
+- **Running**: `build/trialX4`, the full eight-layer route (started 02:33).
+
+### Response 34, continued (the morning of 2026-11-27: the first full eight-layer route, and what it showed)
+
+No prompt came in. DESIGN_NOTES.md 17.8 has the table; this is the order things happened in.
+
+- **`build/trialX5`, the first full eight-layer route**: 2 h 12 min, 7838 tracks, 2605 vias, **one net of 433 in
+  pieces** (the VCXO's clock to the clock buffer). DRC on it, run at once: no crossing and no hole-clearance error
+  (last night's two router faults stay fixed), and nine other things, below.
+- **A correction to what I reported last night and under Response 37.** The turnaround's copper on the routed
+  eight-layer board is **1.44 ns**, not 1.26 (and `build/fast8` was 1.49, not 1.37). `tools/fastpath_lengths.py`
+  named the six-layer board's layers; on eight, a net with copper on In5 could not be walked, was reported as 0 mm
+  and left out of "the longest": 13 of the 16 transmit legs. Six layers was 1.53 ns (`build/trialW2`), so **eight
+  layers bought 0.09 ns, not 0.18**. They are still the right choice on the ground Jason gave second (robustness: a
+  layer for the supplies alone, both signal layers striplines between planes), which is the ground I adopted them
+  on; but the number I gave him for the first ground was wrong. The tool now takes every layer, counts a via standing
+  in a pad, prints the sum, and fails on a net it cannot walk. What last night's work on the transmit drive bought
+  is the drive network (119 to 63 ps), the pairs' matching (81 to 28 ps) and the pins' nodes, not turnaround.
+  Each transmit leg is 3 to 18 % longer than the straight run between its ends; about 85 ps is the most a better
+  route of them could still give.
+- **The net that would not route was a circuit fault too.** Each reference clock reached the CDCLVD1204 through a
+  1k/1k divider at the oscillator and up to 55 mm of line: 0.11 to 0.22 V/ns where its sheet characterises an LVCMOS
+  input at 1.5 V/ns (`sim/clk_edge.py`), and 2.9 V on a 2.5 V part's pin on the first edge after a rest. Now a
+  74LVC1G17 beside each source, 124 ohm at its output, 10 nF and 68.1 ohm to VAC_REF at the buffer's pin, the -
+  inputs on VAC_REF: 1.06 Vpp at about 0.9 to 1.0 V/ns (the driver's edge assumed 1.0 ns), and -0.07 to 2.52 V on
+  that first edge at the corners. 690 parts (two chips and two capacitors more, six parts fewer). The clock buffer
+  is turned half round and its five input parts are placed by hand in the strip along the edge: the placer had put
+  its input capacitors under the 2.5 V regulator's thermal vias.
+- **Two status LEDs stood on a mounting hole's pad, one shorted to it.** My doing, last night: the placer kept
+  moving three of the four LEDs out of their row, and I fixed them in the row without asking why. The row is west
+  of the hole now, and the placement stops before any routing if a part stands on a hole or a fiducial.
+- **The router**: a wide track leaves a via at the via's pad width for its first grid step (four clearance errors
+  of 10 to 40 um, each a 0.8 mm bus's end at a via); no second via within six steps of a path's last (two drills of
+  one net overlapping); the rip-up pass takes the walls of every pocket a net is shut in, not the last one searched,
+  and never rips a bus.
+- **The rest of DRC's list**: ground-fill islands holding a ground pad and no via (a pass that existed and was
+  never called; and ground pads no via reaches are now joined by a track before the fills); the end-launch pads'
+  edge rule (`severity ignore`: a pad that ends on the edge collides with it even at 0 mm); rail pours whose fill
+  joined nothing; stubs left dangling when their via was removed in the tidy pass's last round.
+- **`COSTASLINK_RESUME=<board>`**: the router brought back to a saved board's state in six minutes. My first version
+  kept the buses as the planned stage lays them; last night's rip-up had moved one, and the resumed board had 85
+  shorts. With every movable net taken from the file, DRC on the resumed board matched the original's. It is for
+  an unchanged placement: tried on the new one (57 parts moved) it had to route 126 nets again and came out with 22
+  shorts.
+- **New gates**: `tools/pin_distance.py` also measures the nets that have no chip pin on them (the divided clock
+  was one: three passive pads, measured by nothing); the placer prints the chips that stand in another chip's via
+  rows.
+- **The diagnostic before the route, this time after I had started the route.** I launched the full route on the
+  new placement and the ten-minute diagnostic beside it. The diagnostic found a net shut in by the latency lines
+  (the transmit inhibit's inverter, a five-pin chip with no planned via), a clock driver I had placed in the I2C
+  expander's via rows, and the 3.8 V bus under the transmit synthesizer (the buses' last pass ran before the
+  fan-out; and my first fix of the bus-end clearance, refusing the via, had made it worse). The route was stopped
+  twenty minutes in and each was fixed (DESIGN_NOTES.md 17.8).
+
+## Prompt 38 (2026-11-27)
+
+> The disk is filling on Bell. If there are large old files that you no longer need, remove them.
+
+### Response 38
+
+Removed 822 MB, all from this project's `build/` (git-ignored, regenerable): it went from 949 MB to 127 MB.
+
+- **Removed**: the board and project files of 209 superseded trial builds (699 MB: every `*.kicad_pcb`, `.kicad_pro`,
+  `.kicad_prl` under `build/` except the ones kept below), 55 old test renders at its top level (`pcb_*.svg`,
+  `labels_test*`; 123 MB; `sch_cmp_big.png` kept, `docs/readme_figures.py` reads it), the six-layer launch's field
+  dump (`build/el_field`, superseded by `build/el_field8`), and a second copy of the Freerouting jar in the session's
+  scratch folder (64 MB of RAM-backed /tmp, not the disk).
+- **Kept**: each build's `run.log`, `route_report.txt` and JSON results (small; DESIGN_NOTES.md cites them by
+  build name); `build/trialY2` (the full route now running), `build/diagY3` (its diagnostic), `build/trialX5` (last
+  night's routed board), `build/drc`, `build/el_field8`, the schematic and render folders the figures are made from.
+  Not regenerable or still used: `datasheets/` (334 MB), `tools/jlc_cache.json` (64 MB, the parts' prices and stock).
+- **Not touched**: anything outside this project. The rev A repository (2.0 GB: bring-up captures 766 MB, the other
+  models' design reviews 465 MB, its build folder 317 MB with the PYNQ images) is measurement data and tracked
+  material, not mine to judge. For scale, measured while looking: `DroneChirp-ECP5` 9.6 GB and `DroneChirp-TXR`
+  5.6 GB, which belong to other sessions.
+- A boards' builds can no longer be re-measured from these files; the ones the notes rely on (`fast8`, `diagV11` to
+  `V20`, `trialW2`, `trialX5`) were re-measured with the corrected length tool this morning before this, and the
+  figures are in DESIGN_NOTES.md 17.7 and 17.8.
+
+## Prompt 39 (2026-11-27)
+
+> I don't understand how going to 8 layers bought so little. Are you taking full advantage of the freedom of those 8 layers?
+
+### Response 39
+
+No, not fully; and what is left to take is about 0.1 ns, not the half nanosecond the question hopes for.
+DESIGN_NOTES.md 17.9 has the table.
+
+- **Why so little**: all the inner layers are the same FR-4 at 7.1 ps/mm, so layers can only remove detours and
+  vias. Of last night's 1.44 ns, 1.22 ns is the straight distance between the parts (every line straight, two vias
+  each). Six layers had 0.31 ns above that, eight have 0.19 to 0.22.
+- **My first answer named a cause and it was wrong.** I said the I and Q legs cross and hop layers for it, and that
+  putting each axis on its own stripline layer with the resistors in the connector's pin order would fix it. Built
+  and measured: 1.51 ns against 1.41. A pair's second leg had been running under its first on the other layer; held
+  to one layer it came out longer.
+- **Five orders and assignments tried** on the routed board's placement, latency nets alone: 1.33 to 1.51 ns.
+  Only laying the lines before any via is a clear gain (1.33), and it leaves 66 more chip pins without a place for
+  their via. Not adopted.
+- **Where the 0.19 ns is**: two to five vias on each long leg in its first 15 mm out of the connector (60 latency
+  nets in a 12 mm strip), and the Q legs' way round the transmit synthesizer. A corridor for the long lines in the
+  floorplan would take about 0.1 ns of it. The faster outer layers (6.1 ps/mm) would take 0.13 ns and are not
+  practical: the back holds 270 parts and the connector.
+- **The full route finished meanwhile** (`build/trialY2`, 73 minutes): 4 of 433 nets in pieces, 1.41 ns of
+  turnaround copper, all pairs within 29 ps. A resume with the rip-up pass on those four is running.
+
+### Response 34, continued (2026-11-27: the board routed whole, and the release run on it)
+
+Written after Response 39; no further prompt. DESIGN_NOTES.md 17.10 and 17.11 have the tables.
+
+- **The board in `hardware/` is fully routed**: 0 of 433 nets in pieces; DRC with the zones refilled has no error
+  and nothing unconnected (six warnings: a 0.7 mm stub and five slivers under 0.05 mm inside connector pads). It is
+  the full route `build/trialY2` (73 minutes, 4 nets left) carried through four six-minute resumes, each followed
+  by DRC: the rip-up pass with every net rippable (2 left); the transmit loop filter's two parts into the
+  synthesizer's cell and the search from a net's enclosed end (0 left); the ADC's regulator 2.5 mm east.
+- **A ground pin that had been joined to nothing on every board since the 26th**: the ADC's 1.8 V regulator stood
+  in the ADC's via rows, and its ground pin reached only a patch of fill. DRC had reported it each time as
+  "unconnected" between two ground zones; I had read those as islands of fill.
+- **`tools/final_checks.py` on it**: every gate met but one. 690 parts, 130 BOM lines, none without a JLCPCB code;
+  0 of 360 parts over their distance limits; turnaround copper 1.42 ns (659 ps in, 761 ps out); every FPGA pair
+  within 29 ps; every supply pin reached, largest drop 14 mV; 11 launches and 82 relieved pads as designed in the
+  gerbers; 90 vias standing in pads (order with vias filled and capped: docs/TO_FETCH.md 17).
+- **The gate not met**: the RF chains as laid, toward 5.0 GHz. Receive 1.7 dB under the reference at 5.2 GHz,
+  transmit 2.9 dB under at 5.1 GHz; at 5.8 GHz 0.2 dB under and 0.6 dB over. Recorded, not fixed (the chains have
+  gain to spare and the matching parts are 0402 places). The day's routing did not change them: last night's
+  routed board gives the same figures to 0.01 dB.
+- **Found by that run**: the rails' gate had been reporting 27 supply pins as unreached, above the eight lines the
+  release run shows (five ways two pieces of copper join that the tool did not see, KiCad's custom pads among them);
+  and the PA's 0.3 pF output shunt, the maker's test board's, costs this board 0.4 to 1.0 dB of transmit gain: it is
+  now a place, not fitted. The release run ends with a list of the gates not met.
+- **Not done**: nothing is committed. `docs/images/readme_iq.svg` is still as it was.
+- **The README** is rewritten from the routed board: eight layers, 690 parts, the latency table (1.42 ns), the
+  chains' gains with the gate not met said in so many words, the launch on eight layers (23.1 dB), the cost
+  ($1,761 to $1,910 for five boards, two assembled); its renders and charts are regenerated
+  (`docs/readme_figures.py`; the launch's field picture from a new eight-layer solve, `build/el_field8`).
+- **Left as they are, and said**: the receive synthesizer's loop filter capacitor is 6 mm from its resistor (named in
+  `tools/pin_distance.py`, for the next layout); the buses are still laid with the pins' escape lanes counting as
+  copper (to change before the next route from scratch); `tools/doc_check.py`, carried over from rev A, does not run
+  here (it reads files this project does not write); the 0.1 ns a corridor for the long lines would give
+  (Response 39).
+- The build folder again, after the route: 22 more superseded board files removed (139 MB left; the routed board's
+  sources `build/trialY2` and `build/resumeY2d` kept).
+
+## Prompt 40 (2026-11-27)
+
+> Update the README.md, commit, and push. If a dedicated coordinator would make the RF path simpler, neater, lower loss, and less prone to as-built surprises, spend the day on that. Keep this version, though, as a backup (if it can be reconstructed in a reasonable amount of time from what's in git, that would be an acceptable backup.) If the potential gains are really not worth it, let's make sure that the silk screen has enough pin-1 indicators and diode-direction indicators to avoid rotation issues in part placement. Is 6mm uncomfortably far for the receive synthesizer's loop-filter capacitor?
+
+(My reading, not his words: "coordinator" is the "corridor" of Response 39, the reserved lane for the long lines.
+He ties it to "the RF path"; Response 39's corridor was for the baseband lines of the latency path. Both are looked
+at below.)
+

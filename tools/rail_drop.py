@@ -4,7 +4,7 @@
 
     python3 tools/rail_drop.py [board.kicad_pcb] [--path RAIL]
 
-The copper: tracks (35 um outer, 17.5 um inner: JLC06161H-7628's 1 oz / 0.5 oz), 1 mOhm a via, a zone of the rail
+The copper: tracks (35 um outer, 17.5 um inner: the stack-up's 1 oz / 0.5 oz, gen/stack.py), 1 mOhm a via, a zone of the rail
 as a node every via and through-hole pad inside it joins. A rail's sources are the pads on it of a regulator's output
 pin (its model pin name OUT, VOUT, VO or the like), of a bead or a switcher's inductor, of the FMC connector or the
 DC jack. Each chip's worst pin is printed with the drop at the chip's share of the rail's current if the model gives
@@ -23,8 +23,10 @@ sys.path.insert(0, os.path.join(ROOT, "sim", "aslaid"))
 import geom as G                                                        # noqa: E402
 
 RHO = 1.72e-8
-T = {"F.Cu": 35e-6, "B.Cu": 35e-6, "In1.Cu": 17.5e-6, "In2.Cu": 17.5e-6, "In3.Cu": 17.5e-6, "In4.Cu": 17.5e-6}
-LAYERS = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import stack as ST                                                      # noqa: E402
+T = dict({n: 17.5e-6 for n in ST.INNER}, **{"F.Cu": 35e-6, "B.Cu": 35e-6})
+LAYERS = list(ST.COPPER)
 OUT_PINS = ("OUT", "VOUT", "VO", "OUTPUT", "LDO_OUT", "VREG")
 SKIP = {"GND"}
 
@@ -42,6 +44,7 @@ def main():
     parts, rails = bi["parts"], [r for r in bi["supplies"] if r not in SKIP]
     fills = B["fill"]
     worst_all = []
+    lost_all = []                 # pins no path of copper reaches in this tool's graph: a failure, not a blank
     for net in rails:
         adj = collections.defaultdict(list)
 
@@ -69,6 +72,11 @@ def main():
                         link(key(L2, u0, v0), j, r * t)
                         link(j, key(L2, u1, v1), r * (1 - t))
                         link(key(L, px, py), j, 0.0)
+                    else:
+                        # ... or inside the round end of one (two ends a few hundredths apart, a wide track's cap)
+                        for (qx, qy) in ((u0, v0), (u1, v1)):
+                            if 0.004 < math.hypot(px - qx, py - qy) <= w2 / 2 + 0.005:
+                                link(key(L, px, py), key(L2, qx, qy), 0.0)
         zone_layers = {L for (L, n) in fills if n == net}
         vias = [(v[0], v[1]) for v in B["via"] if v[4] == net]
         ends = collections.defaultdict(list)
@@ -100,8 +108,39 @@ def main():
                 for (ex, ey, w) in ends.get(L, []):
                     if G.inside(G.np.array([[ex, ey]]), [P])[0]:
                         link(pn, key(L, ex, ey), 0.0002)
+                # a via standing in the pad, or touching it, with no track between them on the pad's face (2026-11-27:
+                # the ADC's VADJ pin was "unreached": its rail came up a via in a capacitor's pad. The same gap as
+                # tools/fastpath_lengths.py had that morning.)
+                for (vx, vy) in vias:
+                    if abs(vx - p["x"]) > 3.0 or abs(vy - p["y"]) > 3.0:
+                        continue
+                    pts = [[vx, vy]] + [[vx + 0.22 * math.cos(a_ * math.pi / 6), vy + 0.22 * math.sin(a_ * math.pi / 6)]
+                                        for a_ in range(12)]
+                    if G.inside(G.np.array(pts), [P]).any():
+                        link(pn, key(L, vx, vy), 0.0002)
                 if L in zone_layers and G.inside(G.np.array([[p["x"], p["y"]]]), fills[(L, net)])[0]:
                     link(pn, ("ZONE", L), 0.0005)
+            # a track that runs through the pad without ending in it: the point of it nearest the pad's centre
+            for L in lays:
+                pn = key(L, p["x"], p["y"])
+                for (u0, v0, u1, v1, w2, L2, n2) in segs:
+                    if L2 != L:
+                        continue
+                    dx, dy = u1 - u0, v1 - v0
+                    ll = dx * dx + dy * dy
+                    if ll < 1e-9:
+                        continue
+                    t = max(0.0, min(1.0, ((p["x"] - u0) * dx + (p["y"] - v0) * dy) / ll))
+                    qx, qy = u0 + t * dx, v0 + t * dy
+                    if abs(qx - p["x"]) < 3.0 and abs(qy - p["y"]) < 3.0 and G.inside(G.np.array([[qx, qy]]), [P])[0]:
+                        r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
+                        j = key(L2, qx, qy)
+                        link(key(L2, u0, v0), j, r * t)
+                        link(j, key(L2, u1, v1), r * (1 - t))
+                        link(pn, j, 0.0002)
+            # a pin drawn as several pads (a regulator's output, its tab) is one pin
+            if (p["ref"], p["num"]) in pad_nodes:
+                link(pad_nodes[(p["ref"], p["num"])], node, 0.0)
             pad_nodes[(p["ref"], p["num"])] = node
         # the sources
         src = []
@@ -142,6 +181,31 @@ def main():
                 worst_all.append((w, net, ref, num))
         print("%-12s %2d sources; worst pin per chip, mOhm: %s%s" % (net, len(src), ", ".join(line) or "-",
                                                                      ("   UNREACHED: " + " ".join(unreached)) if unreached else ""))
+        lost_all.extend("%s %s" % (net, u) for u in unreached)
+        if unreached and os.environ.get("RAIL_DEBUG"):
+            # the island each unreached chip's worst pin is on, and the reached node nearest to it: where the gap is
+            for u in unreached:
+                ref, num = u.split(".")
+                start = pad_nodes[(ref, num)]
+                seen, todo = {start}, [start]
+                while todo:
+                    x = todo.pop()
+                    for v, _ in adj[x]:
+                        if v not in seen:
+                            seen.add(v)
+                            todo.append(v)
+                isl = [k for k in seen if isinstance(k, tuple) and len(k) == 3 and isinstance(k[1], float)]
+                best = None
+                for k in isl:
+                    for q in dist:
+                        if isinstance(q, tuple) and len(q) == 3 and isinstance(q[1], float) and q[0] == k[0]:
+                            dd = math.hypot(q[1] - k[1], q[2] - k[2])
+                            if best is None or dd < best[0]:
+                                best = (dd, k, q)
+                print("   DEBUG %s %s: an island of %d nodes, x %.1f..%.1f y %.1f..%.1f; nearest reached copper on its "
+                      "layers: %s" % (net, u, len(seen), min(k[1] for k in isl), max(k[1] for k in isl),
+                                      min(k[2] for k in isl), max(k[2] for k in isl),
+                                      ("%.2f mm, between %s and %s" % best) if best else "none"))
         if want_path == net:
             for (ref, num), nd in pad_nodes.items():
                 if (dist.get(nd, 0), ref, num) and nd in prev:
@@ -164,7 +228,12 @@ def main():
     rows = sorted(((w * amps.get(n, 0.0), n, r, p, w) for w, n, r, p in worst_all if n in amps), reverse=True)
     print("drop at the rail's whole current through its worst pin (an upper bound): " +
           ", ".join("%s %s.%s %.0f mV" % (n, r, p, v * 1e3) for v, n, r, p, w in rows[:12]))
+    if lost_all:
+        print("rail_drop: %d pins with no path of copper from their rail's source in this tool's graph (DRC says "
+              "whether they are joined; this tool then has no figure for them): %s" % (len(lost_all), "; ".join(lost_all)))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -11,8 +11,11 @@
     (condition "A.Pad_Type == 'Through-hole' && A.NetClass == 'RF' && B.Type == 'Zone'")
     (layer inner))
 # The end-launch jacks' centre pads run to the routed edge by design (Amphenol 132322's land pattern; CLAUDE_PCB.md
-# section 8): no copper-to-edge clearance for those pads alone
+# section 8): no copper-to-edge clearance for those pads alone. Ignored, not set to 0 mm: a pad that ends exactly on
+# the edge still "collides" with it at 0 mm, and both jacks were reported on every board since they were end launches
+# (2026-11-27). tools/launch_check.py measures these pads in the plotted gerbers.
 (rule "End-launch pad at the edge"
+    (severity ignore)
     (constraint edge_clearance (min 0mm))
     (condition "A.memberOfFootprint('J1300') || A.memberOfFootprint('J1350') || B.memberOfFootprint('J1300') || B.memberOfFootprint('J1350')"))
 # Pad to pad, the land patterns' own spacing: the ADL5380's 0.5 mm pitch leaves 0.15 mm between its RF pins and their

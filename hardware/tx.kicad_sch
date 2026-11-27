@@ -5108,7 +5108,7 @@
 		(property "Description" "" (at 69.8500 370.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "7185cf50-43ea-201b-94b9-639fb678e210"))
 		(instances (project "CostasLink-FMC" (path "/dee9c31b-3c56-bee4-d649-e4e8d06a8a9b" (reference "#PWR") (unit 1)))))
-	(symbol (lib_id "CostasLink-FMC:C") (at 132.0800 370.8400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+	(symbol (lib_id "CostasLink-FMC:C") (at 132.0800 370.8400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes)
 		(uuid "eb2c9909-9e48-8456-d164-757d93cfe6e3")
 		(property "Reference" "C775" (at 130.8100 368.3000 90) (effects (font (size 1.27 1.27)) (justify right top)))
 		(property "Value" "0p3" (at 130.8100 373.3800 90) (effects (font (size 1.27 1.27)) (justify right bottom)))

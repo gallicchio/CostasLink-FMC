@@ -396,7 +396,9 @@ def chains():
 def launch():
     plt = _plt()
     import numpy as np
-    z = np.load(os.path.join(ROOT, "sim", "launch", "el_In1In2In3In4_w3.0_l4.25_t1.0.npz"))
+    # the eight-layer board's launch: all six inner planes voided 3.0 mm wide under the pad, the taper 0.25 mm
+    # (the solver's file name rounds the taper to one decimal)
+    z = np.load(os.path.join(ROOT, "sim", "launch", "el_In1In2In3In4In5In6_w3.0_l4.25_t0.2.npz"))
     f = z["f"] / 1e9
     s11 = 20 * np.log10(np.abs(z["s11"]))
     log = open(os.path.join(ROOT, "sim", "launch", "antipad_2.6.log")).read()
@@ -415,7 +417,7 @@ def launch():
     worst = s11[band].max()
     ax.text(7.95, s11_th[np.argmin(abs(f - 7.95))] - 1.4, "through-hole SMA, as rev A:\nits stub, %.1f pF" % rep["C_pF"],
             fontsize=8.8, color=INK2, ha="right", va="top")
-    ax.text(5.45, -26.5, "end launch, four inner planes voided:\nworse than %.1f dB nowhere in 4.9-6.0 GHz" % worst,
+    ax.text(5.45, -29.5, "end launch, six inner planes voided:\nworse than %.1f dB nowhere in 4.9-6.0 GHz" % worst,
             fontsize=8.8, color=INK, ha="center", va="top")
     ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="end launch (this board)"),
                        plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)), label="through-hole SMA (rev A's kind)")],
@@ -423,9 +425,9 @@ def launch():
     ax.set_xlim(3, 8); ax.set_ylim(-40, 0)
     ax.set_xlabel("GHz"); ax.set_ylabel("S11, dB")
     ax.set_title("The antenna jack's launch, by 3D field solve")
-    _subtitle(ax, "openEMS: the connector, the pad, the six-layer stack and its vias; band shaded")
+    _subtitle(ax, "openEMS: the connector, the pad, the eight-layer stack and its vias; band shaded")
     _source(fig, "sim/launch/endlaunch.py (the end launch, solved); sim/launch/launch_fmc.py (the through-hole jack, "
-                 "solved at -3.1 dB at 5.8 GHz and fitted by the shunt drawn)")
+                 "solved on the six-layer stack at -3.1 dB at 5.8 GHz and fitted by the shunt drawn)")
     _save(fig, "readme_launch")
 
 
@@ -464,11 +466,14 @@ def field():
     plt = _plt()
     from matplotlib.colors import LinearSegmentedColormap
     from matplotlib.patches import Rectangle, Polygon
-    d = os.path.join(ROOT, "build", "el_field")
+    d = os.path.join(ROOT, "build", "el_field8")       # the eight-layer stack's solve (2026-11-27)
     if not os.path.exists(os.path.join(d, "E_xz.h5")):
-        print("field: no dump yet in build/el_field"); return
+        print("field: no dump yet in build/el_field8"); return
     sys.path.insert(0, os.path.join(ROOT, "sim", "launch"))
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
     import endlaunch as E
+    import launch_geom as LG
+    TAPER = LG.TAPER                           # the board's taper (0.25 mm on eight layers)
     cmap = LinearSegmentedColormap.from_list("blue", SEQ)
     METAL = dict(facecolor="#a9a9a9", edgecolor=INK, linewidth=0.7, zorder=3)
     X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.6, 3.6)
@@ -505,11 +510,11 @@ def field():
             ax.text(-1.6, zc, "SMA pin", ha="center", va="center", **lab)
             ax.text(1.9, zc, "pin on the pad", ha="center", va="center", **lab)
             ax.text(2.1, 0.55, "inner planes cut away", ha="center", va="center", **lab)
-            ax.text(6.4, -0.32, "four inner planes and the bottom pour", ha="center", va="center", **lab)
+            ax.text(6.4, -0.32, "six inner planes and the bottom pour", ha="center", va="center", **lab)
             ax.set_ylim(*ZL)
         else:
             hw0, hw1 = E.PAD_W / 2 + g_pad, E.LINE_W / 2 + E.LINE_GAP
-            x2, x3 = E.PAD_LEN, E.PAD_LEN + 1.0
+            x2, x3 = E.PAD_LEN, E.PAD_LEN + TAPER
             xe = u.max()
             ax.add_patch(Polygon([(0, -E.PAD_W / 2), (x2, -E.PAD_W / 2), (x3, -E.LINE_W / 2), (xe, -E.LINE_W / 2),
                                   (xe, E.LINE_W / 2), (x3, E.LINE_W / 2), (x2, E.PAD_W / 2), (0, E.PAD_W / 2)], **METAL))
@@ -530,9 +535,9 @@ def field():
     cb.outline.set_edgecolor(AXIS)
     fig.text(0.08, 0.955, "The end launch's field at 5.8 GHz, by 3D solve", fontsize=12.5, fontweight="bold",
              color=INK, ha="left")
-    fig.text(0.08, 0.925, "openEMS: the SMA, the pad, the taper, the vias and the six-layer stack; metal grey",
+    fig.text(0.08, 0.925, "openEMS: the SMA, the pad, the taper, the vias and the eight-layer stack; metal grey",
              fontsize=9, color=INK2, ha="left")
-    _source(fig, "sim/launch/endlaunch.py --dump (build/el_field); the same solve gives S11 -15.1 dB worst in 4.9-6.0 GHz",
+    _source(fig, "sim/launch/endlaunch.py --dump (build/el_field8); the same solve gives S11 -23.1 dB worst in 4.9-6.0 GHz",
             y=0.045)
     _save(fig, "readme_field", png=True, dpi=150)
 

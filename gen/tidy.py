@@ -242,6 +242,177 @@ def drop_covered_stubs(board, log=print):
     return n
 
 
+def drop_contained(board, log=print):
+    """Remove every track that lies wholly inside another track of its net on its layer (both its ends within the
+    other's copper, and no wider). A resumed route takes from the saved board a planned stub the tidy pass had trimmed
+    the time before, beside the full stub the planned stage lays again: two or three copies of one stub of slightly
+    different lengths, each dangling to KiCad and each "touched by other copper" to the stub pass below, which then
+    trimmed instead of removing (2026-11-27: 56 dangling tracks on build/resumeY2b, 9 on the first route).
+    Returns how many it removed."""
+    groups = {}
+    for t in board.GetTracks():
+        if t.GetClass() != "PCB_VIA":
+            groups.setdefault((t.GetNetCode(), t.GetLayer()), []).append(t)
+    gone = []
+    for ts in groups.values():
+        if len(ts) < 2:
+            continue
+        info = [(_mm(t.GetStart()), _mm(t.GetEnd()), pcbnew.ToMM(t.GetWidth()), t) for t in ts]
+        dead = set()
+        for i, (a0, a1, wa, ta) in enumerate(info):
+            la = math.hypot(a1[0] - a0[0], a1[1] - a0[1])
+            for j, (b0, b1, wb, tb) in enumerate(info):
+                if i == j or j in dead or wa > wb + 1e-6:
+                    continue
+                lb = math.hypot(b1[0] - b0[0], b1[1] - b0[1])
+                if la > lb + 1e-6 or (abs(la - lb) <= 1e-6 and i < j and abs(wa - wb) <= 1e-6):
+                    continue                       # the longer one stays; of two alike, the first
+                slack = (wb - wa) / 2.0 + 0.002
+                if _seg_near(a0, b0, b1)[0] <= slack and _seg_near(a1, b0, b1)[0] <= slack:
+                    dead.add(i)
+                    break
+        gone += [info[i][3] for i in dead]
+    for t in gone:
+        _remove(board, t)
+    if gone:
+        log("   tidy: %d tracks lying wholly inside another of their net removed" % len(gone))
+    return len(gone)
+
+
+def merge_twin_vias(board, min_gap=0.25, log=print):
+    """Two vias of one net whose holes are nearer than `min_gap` and that merge_close_vias left (more than its 0.15 mm
+    apart): the second is removed, and on every layer where a track ends at it a segment is laid to the first, no
+    wider than lies inside the two pads' own copper (so it can come near nothing they did not). A track that only
+    joined the two is left a stub for the passes below. (2026-11-27, build/trialX5: a 0.8 mm bus came down a via from
+    In4 to the back, went 0.2 mm along and up a second via to the top, the two drills overlapping. The router no
+    longer lays that, router.VIA_APART; this is for a board routed before.) Returns how many vias it removed."""
+    vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetCode() > 0]
+    by_net = {}
+    for v in vias:
+        by_net.setdefault(v.GetNetCode(), []).append(v)
+    plans = []
+    for net, vs in by_net.items():
+        gone = set()
+        for i, a in enumerate(vs):
+            if i in gone:
+                continue
+            for j in range(i + 1, len(vs)):
+                if j in gone:
+                    continue
+                b_ = vs[j]
+                pa, pb = _mm(a.GetPosition()), _mm(b_.GetPosition())
+                d = math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+                if d < 0.01 or d - pcbnew.ToMM(a.GetDrillValue() + b_.GetDrillValue()) / 2.0 >= min_gap:
+                    continue
+                r = min(pcbnew.ToMM(a.GetWidth(pcbnew.F_Cu)), pcbnew.ToMM(b_.GetWidth(pcbnew.F_Cu))) / 2.0
+                hw = math.sqrt(max(0.0, r * r - (d / 2.0) ** 2))
+                if hw < 0.05:
+                    log("   tidy: two vias of %s %.2f mm apart at (%.2f, %.2f): too far to bridge inside their pads, left" % (
+                        a.GetNetname(), d, pa[0], pa[1]))
+                    continue
+                gone.add(j)
+                plans.append((net, pa, pb, 2.0 * hw, a.GetNetname()))
+    n = 0
+    for net, pa, pb, wmax, name in plans:
+        ends = {}                                   # layer -> the widest track ending at the second via
+        linked = set()                              # layers with a track from one via to the other already
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" or t.GetNetCode() != net:
+                continue
+            e0, e1 = _mm(t.GetStart()), _mm(t.GetEnd())
+            at_b = [math.hypot(e[0] - pb[0], e[1] - pb[1]) < 0.01 for e in (e0, e1)]
+            at_a = [math.hypot(e[0] - pa[0], e[1] - pa[1]) < 0.01 for e in (e0, e1)]
+            if (at_b[0] and at_a[1]) or (at_b[1] and at_a[0]):
+                linked.add(t.GetLayer())
+            elif any(at_b):
+                ends[t.GetLayer()] = max(ends.get(t.GetLayer(), 0.0), pcbnew.ToMM(t.GetWidth()))
+        for L, w in ends.items():
+            if L in linked:
+                continue
+            s_ = pcbnew.PCB_TRACK(board)
+            s_.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(pb[0]), pcbnew.FromMM(pb[1])))
+            s_.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(pa[0]), pcbnew.FromMM(pa[1])))
+            s_.SetWidth(pcbnew.FromMM(min(w, wmax)))
+            s_.SetLayer(L)
+            s_.SetNetCode(net)
+            board.Add(s_)
+        # widen a thin link already there (snap_to_vias's 0.15 mm) on the layers a track ends on
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" or t.GetNetCode() != net or t.GetLayer() not in ends:
+                continue
+            e0, e1 = _mm(t.GetStart()), _mm(t.GetEnd())
+            if {(round(e0[0], 2), round(e0[1], 2)), (round(e1[0], 2), round(e1[1], 2))} == \
+                    {(round(pa[0], 2), round(pa[1], 2)), (round(pb[0], 2), round(pb[1], 2))}:
+                want = pcbnew.FromMM(min(ends[t.GetLayer()], wmax))
+                if t.GetWidth() < want:
+                    t.SetWidth(want)
+        for v in board.GetTracks():                 # a fresh proxy for the via to remove
+            if v.GetClass() == "PCB_VIA" and v.GetNetCode() == net and \
+                    math.hypot(*(p - q for p, q in zip(_mm(v.GetPosition()), pb))) < 0.001:
+                _remove(board, v)
+                n += 1
+                log("   tidy: two vias of %s, holes overlapping, made one at (%.2f, %.2f)" % (name, pa[0], pa[1]))
+                break
+    return n
+
+
+def neck_wide_ends(board, clear=0.10, log=print):
+    """A track wider than the via it ends on, where the end's round cap comes within `clear` of another net's copper
+    on its layer: the first grid step from the via is narrowed to the via's pad. The router checks the cells of a path
+    for the track's width, but until 2026-11-27 not the cell a via lands on (it checked that one for the via, 0.24 mm
+    from its centre where a 0.8 mm bus needs 0.4): four clearance errors of 0.05 to 0.08 mm on build/trialX5, each a
+    0.8 mm track's end at a via. One step on, the full width is where the router proved it fits. Returns how many."""
+    vias = {}
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            vias.setdefault(t.GetNetCode(), []).append((_mm(t.GetPosition()), pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu))))
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    tracks = list(board.GetTracks())
+    n = 0
+    for t in tracks:
+        if t.GetClass() == "PCB_VIA":
+            continue
+        w = pcbnew.ToMM(t.GetWidth())
+        net, L = t.GetNetCode(), t.GetLayer()
+        for which in (0, 1):
+            e = _mm(t.GetStart() if which == 0 else t.GetEnd())
+            o = _mm(t.GetEnd() if which == 0 else t.GetStart())
+            hit = next(((c, dia) for c, dia in vias.get(net, []) if math.hypot(c[0] - e[0], c[1] - e[1]) < 0.01), None)
+            if hit is None or w <= hit[1] + 0.01:
+                continue
+            vp = pcbnew.VECTOR2I(pcbnew.FromMM(e[0]), pcbnew.FromMM(e[1]))
+            acc = pcbnew.FromMM(w / 2.0 + clear)
+            near = any(o_.GetNetCode() != net and o_.IsOnLayer(L) and o_.HitTest(vp, acc) for o_ in pads) or \
+                any(o_.GetNetCode() != net and (o_.GetClass() == "PCB_VIA" or o_.GetLayer() == L) and o_.HitTest(vp, acc)
+                    for o_ in tracks)
+            if not near:
+                continue
+            length = math.hypot(o[0] - e[0], o[1] - e[1])
+            diag = abs(o[0] - e[0]) > 0.01 and abs(o[1] - e[1]) > 0.01
+            step = 0.1414 if diag else 0.1
+            if length <= step + 0.01:
+                t.SetWidth(pcbnew.FromMM(hit[1]))
+            else:
+                q = (e[0] + (o[0] - e[0]) * step / length, e[1] + (o[1] - e[1]) * step / length)
+                vq = pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1]))
+                if which == 0:
+                    t.SetStart(vq)
+                else:
+                    t.SetEnd(vq)
+                s_ = pcbnew.PCB_TRACK(board)
+                s_.SetStart(vp)
+                s_.SetEnd(vq)
+                s_.SetWidth(pcbnew.FromMM(hit[1]))
+                s_.SetLayer(L)
+                s_.SetNetCode(net)
+                board.Add(s_)
+            n += 1
+            log("   tidy: the %.1f mm end of %s at its via at (%.2f, %.2f) on %s narrowed to the via's pad for one step" % (
+                w, t.GetNetname(), e[0], e[1], board.GetLayerName(L)))
+            break
+    return n
+
+
 def tidy(board, log=print):
     """Joins first, always: a round that joined anything recomputes KiCad's connectivity before
     removing a thing (a via removed before the tracks that nearly reached it were joined took the
@@ -249,10 +420,15 @@ def tidy(board, log=print):
     joined = removed = 0
     snap_to_vias(board, log)
     removed += merge_close_vias(board, max_move=0.15, log=log)
+    removed += merge_twin_vias(board, log=log)
+    neck_wide_ends(board, log=log)
     removed += dedupe(board, log)
+    removed += drop_contained(board, log)
     joined += join_isolated_pads(board, log)
     removed += drop_covered_stubs(board, log)
-    for _ in range(8):
+    # (20 rounds, not 8: a round that joins or trims anything ends there, and vias go only in a round with no stub left,
+    # so a planned stub whose unused via went in the eighth round stayed, dangling: nine such on build/trialX5)
+    for _ in range(20):
         board.BuildConnectivity()
         conn = board.GetConnectivity()
         pads, zones = {}, {}
@@ -346,7 +522,7 @@ def stitch_islands(board, net_name="GND", via_d=0.45, drill=0.25, clear=0.2, ste
     if gnd is None:
         return 0
     code = gnd.GetNetCode()
-    cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
+    cu = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu] + ([pcbnew.In5_Cu] if board.GetCopperLayerCount() == 8 else [])
     vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
     pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
     holes = [(v.GetPosition(), v.GetDrillValue()) for v in vias] + \
@@ -378,7 +554,7 @@ def stitch_islands(board, net_name="GND", via_d=0.45, drill=0.25, clear=0.2, ste
         if z.GetNetCode() != code or z.GetIsRuleArea():
             continue
         for L in z.GetLayerSet().Seq():
-            if L not in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+            if L not in (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu) and not (board.GetCopperLayerCount() == 8 and L == pcbnew.In5_Cu):
                 continue
             fill = z.GetFilledPolysList(L)
             for i in range(fill.OutlineCount()):

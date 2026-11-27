@@ -27,14 +27,20 @@ import board_info as BI                                                 # noqa: 
 import floorplan as F                                                   # noqa: E402
 
 ECP5_AREA = 15.8 * 11.9                         # cm2
-PCB_LINES = [  # (line, ECP5's cart for 5 boards, scales with area or count)
-    ("engineering fee (6 layers)", 33.00, False),
-    ("board", 13.20, True),
-    ("confirm production file", 1.05, False),
-    ("surface finish, ENIG", 19.00, True),
-    ("stack-up fee, JLC06161H-7628", 33.08, True),
-    ("material, FR4 TG155", 3.81, True),
-    ("4-wire Kelvin test", 17.89, True),
+LAYERS = BI.PCB_LAYERS
+# the lines that grow with the layer count: on eight layers the six-layer cart's figure times 1.3 (low) to 1.6 (high),
+# an estimate until a cart gives the number (DroneChirp-ECP5's 8-layer comparison used the same factors). The
+# stack-up's own record carries a fee of 330 with a coefficient of 55, units not stated
+# (docs/research/JLC_8LAYER_STACK.md): the high figure takes it as 330 CNY.
+UP = (1.3, 1.6) if LAYERS == 8 else (1.0, 1.0)
+PCB_LINES = [  # (line, ECP5's cart for 5 boards, scales with area or count, grows with the layers)
+    ("engineering fee (%d layers)" % LAYERS, 33.00, False, True),
+    ("board", 13.20, True, True),
+    ("confirm production file", 1.05, False, False),
+    ("surface finish, ENIG", 19.00, True, False),
+    ("stack-up fee, %s" % BI.STACKUP, 33.08, True, True),
+    ("material, FR4 TG155", 3.81, True, True),
+    ("4-wire Kelvin test", 17.89, True, False),
 ]
 SMALL_VIA = 38.14                               # ECP5's 0.15 mm vias; this board's are 0.45/0.25 mm: $0 to scaled
 FEES = dict(setup=51.50, stencil=16.54, markup=1.0066, feeder=2.7006, smt_pad=0.0017, smt_board=1.4873,
@@ -118,10 +124,13 @@ def main():
     area = F.L * F.W / 100.0
     k = area / ECP5_AREA * a.boards / 5
     rows = []                                   # (bucket, line, low, high)
-    for name, cost, scaled in PCB_LINES:
+    for name, cost, scaled, grows in PCB_LINES:
         lo = cost * k if scaled else cost
         hi = cost * (a.boards / 5) if scaled else cost
-        rows.append(("PCB", "%s (%d PCBs)" % (name, a.boards) if scaled else name, min(lo, hi), max(lo, hi)))
+        lo, hi = min(lo, hi) * (UP[0] if grows else 1.0), max(lo, hi) * (UP[1] if grows else 1.0)
+        if LAYERS == 8 and name.startswith("stack-up fee"):
+            hi = max(hi, 330.0 / 7.2 + 55.0 / 7.2 * area / 1e4 * a.boards)
+        rows.append(("PCB", "%s (%d PCBs)" % (name, a.boards) if scaled else name, lo, hi))
     rows.append(("PCB", "small-via fee (0.25 mm drills; ECP5 paid it for 0.15 mm)", 0.0, SMALL_VIA * k))
     n = a.assembled
     rows += [
@@ -165,8 +174,9 @@ def main():
     when = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     asked = sorted({d[9] for d in detail if d[9]})
     L = ["# %s: what an order costs" % BI.NAME, "",
-         "%d PCBs, %d assembled. Fees from ECP5-2ADC-2DAC's 6-layer cart (2026-10-09), scaled to this board's %.0f cm2; "
-         "parts from JLCPCB's API (asked %s); written %s by `python3 mfg/cost_estimate.py`." % (
+         ("%d PCBs, %d assembled. Fees from ECP5-2ADC-2DAC's 6-layer cart (2026-10-09), scaled to this board's %.0f cm2" +
+          (" and, for its eight layers, by 1.3 to 1.6 on the lines that grow with them (an estimate)" if LAYERS == 8 else "") +
+          "; parts from JLCPCB's API (asked %s); written %s by `python3 mfg/cost_estimate.py`.") % (
              a.boards, n, area, (asked[0][:16] + " to " + asked[-1][:16]) if asked else "?", when), "",
          "| | line | low | high |", "|---|---|---:|---:|"]
     for b, name, lo, hi in rows:

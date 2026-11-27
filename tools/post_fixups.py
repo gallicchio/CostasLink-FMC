@@ -42,7 +42,7 @@ def main():
     rings = 0
     for fp in board.GetFootprints():
         fpid = fp.GetFPIDAsString()
-        if "SMA" in fpid and "EndLaunch" not in fpid:
+        if "SMA" in fpid and "EndLaunch" not in fpid and "D_SMA" not in fpid:
             for pad in fp.Pads():
                 if pad.GetNumber() == "1" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
                     pad.Padstack().SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
@@ -89,6 +89,12 @@ def main():
         if d and d.get("value") and fp.GetValue() != d["value"]:
             values.append("%s %s -> %s" % (fp.GetReference(), fp.GetValue(), d["value"]))
             fp.SetValue(d["value"])
+        if d and bool(d.get("dnp")) != bool(fp.IsDNP()):
+            # fitted or not, as the model now has it (a part made a place to tune after the routing)
+            values.append("%s %s" % (fp.GetReference(), "not fitted" if d.get("dnp") else "fitted"))
+            fp.SetDNP(bool(d.get("dnp")))
+            fp.SetExcludedFromPosFiles(bool(d.get("dnp")))
+            fp.SetExcludedFromBOM(bool(d.get("dnp")))
     print("post_fixups: %d old jack labels off, %d jack labels on (%d reference designators hidden), name to the back: "
           "%d; values from the model: %s" % (old, len(placed) - 1, hidden[0] if hidden else 0, back,
                                              ", ".join(values) or "none changed"))

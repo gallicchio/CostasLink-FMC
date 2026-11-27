@@ -15,32 +15,49 @@ vias and need a free cell on every routing layer in the via's class.
 Grid pitch 0.1 mm, so the RP2354A's 0.4 mm pins sit on it.
 """
 import heapq, math
+import os
 from array import array
 
 PITCH = 0.1
-LAYERS = ["F.Cu", "In2.Cu", "B.Cu", "In3.Cu"]    # In1.Cu and In4.Cu are the ground planes; In3 last, so the
-                                                 # pod's indices (0 F, 1 In2, 2 B) keep their meaning
-NL = len(LAYERS)
-CLEAR = 0.137                                  # CostasLink-FMC: rules ask 0.127 (5 mil; JLCPCB's 6-layer limit is 0.09);
-                                               # the grid rounds (DroneChirp-ECP5 had 0.16 for its 0.15)
+RULE = 0.09                                    # the board's clearance rule (gen/project.py): what the self-test holds the grid to
+import stack                                   # CostasLink-FMC: the layers and their uses are gen/stack.py's
+LAYERS = list(stack.ROUTE)                       # six layers: F, In2, B, In3 (In1 and In4 ground); eight: F, In2, B,
+NL = len(LAYERS)                                 # In5, In4 (In1, In3 and In6 ground): 0 F, 1 In2, 2 B keep their meaning
+CLEAR = 0.095                                  # CostasLink-FMC, 2026-11-26: 0.10 mm tracks 0.10 mm apart, two grid cells
+                                               # centre to centre where 0.15 / 0.127 took three (JLCPCB's limit for
+                                               # six layers is 0.09 mm of track and of space). A cell exactly 0.20 mm
+                                               # from a 0.10 mm track's centre must be free, so the figure here is a
+                                               # hair under 0.10: every gap the grid leaves is 0.10 mm or more
 # half widths: fine 0.127 mm, thin 0.15, mid 0.2, wide 0.4, via 0.45 mm pad
 # half widths: fine 0.127 mm, thin 0.15, mid 0.2, mid2 0.3, wide 0.4, fat 0.8 (a track wider than its
 # class's half width overlaps its neighbours: Response 8's first board routed 0.8 mm rails as "wide")
 # DroneChirp-ECP5: "vin", the drone input's power path (gen/project.py's Power_VIN class), for the widening only: 1.5 mm
 # and the class's 0.04 mm over the grid's clearance either side (routing.Router.cls_for), 1.58 mm
-CLASSES = {"fine": 0.0635, "thin": 0.075, "mid": 0.1, "mid2": 0.15, "wide": 0.2, "fat": 0.4, "vin": 0.8, "via": 0.225}
-CLS = ["fine", "thin", "mid", "mid2", "wide", "fat", "vin", "via"]
+CLASSES = {"hair": 0.05, "fine": 0.0635, "thin": 0.075, "mid": 0.1, "mid2": 0.15, "wide": 0.2, "fat": 0.4, "vin": 0.8,
+           "via": 0.24}        # the 0.45 mm pad's half and 0.015: a via's drill then keeps the 0.2 mm hole clearance from
+                               # whatever it is laid beside (routing.HOLE_CLEAR), as copper laid beside a via does
+CLS = ["hair", "fine", "thin", "mid", "mid2", "wide", "fat", "vin", "via"]
 REGION = 40000                                 # a walled-in search smaller than this keeps its cells (rip-up)
 VIA_COST = 40.0                                # about 4 mm of track
 TURN_COST = 2.0
 # per layer, the cost multiplier of (horizontal, vertical) steps: F.Cu free,
 # In2 and B.Cu nudged toward one direction each so they cross cleanly
-DIR_PENALTY = {0: (1.0, 1.0), 1: (1.0, 1.3), 2: (1.3, 1.0), 3: (1.3, 1.0)}   # In3 across In2, as B.Cu
+DIR_PENALTY = dict(stack.DIR_PENALTY)
+GREEDY = 1.6          # the heuristic's weight on a search's second try (Grid.route)
+VIA_APART = int(os.environ.get("COSTASLINK_VIA_APART", "6"))   # steps of 0.1 mm or more between two vias of one path:
+                      # holes 0.25 mm wide are then 0.35 mm apart
+LAND_CHECK = False    # True: a via's landing cell must itself take the track on the layer it changes to. Off, because
+                      # routing.lay() now narrows a wide track to the via's pad for its first step instead (the search
+                      # had checked that cell for the via alone, 0.24 mm from its centre where a 0.8 mm bus needs 0.4:
+                      # four clearance errors on build/trialX5). With the check on, a 0.8 mm bus could no longer come
+                      # down beside any pad on the back, went round under a synthesizer on the open face, and took
+                      # the places of that chip's vias (build/diagY1, 2026-11-27). The self-test turns it on.
+GUIDE_OUT = 3.0       # a step's cost outside the guide (Grid.guide: the corridor along a pair's other leg)
 
 
 def width_class(w):
     hw = w / 2.0
-    for c in ("fine", "thin", "mid", "mid2", "wide", "fat", "vin"):
+    for c in ("hair", "fine", "thin", "mid", "mid2", "wide", "fat", "vin"):
         if hw <= CLASSES[c] + 1e-6:
             return c
     raise ValueError("no width class for a %.2f mm track" % w)
@@ -204,6 +221,20 @@ class Grid:
     # ---- the search -------------------------------------------------------
     def route(self, starts, goals, cls, layers=None, allow_via=True, max_pop=600000, bbox=None,
               via_cost=VIA_COST, layer_cost=None, own=0):
+        """The search, and once more with the heuristic weighted GREEDY times if it ran out of budget: a long net on
+        five routing layers, each with its own direction and layer costs, has a best path some 10 % dearer than the
+        straight line the heuristic knows, and the exact search then opens every state inside that margin (2026-11-27:
+        eleven nets of 60 to 90 mm, the ADC's data lines and the reference clock among them, ran through 600 000
+        steps each with nothing in their way). The weighted search takes a path up to GREEDY times the best."""
+        path = self._route(starts, goals, cls, layers, allow_via, max_pop, bbox, via_cost, layer_cost, own, 1.0)
+        if path is None and self.last_why.startswith("search budget"):
+            self.greedy_tries = getattr(self, "greedy_tries", 0) + 1
+            path = self._route(starts, goals, cls, layers, allow_via, max_pop, bbox, via_cost, layer_cost, own, GREEDY)
+            if path is not None:
+                self.greedy_found = getattr(self, "greedy_found", 0) + 1
+        return path
+
+    def _route(self, starts, goals, cls, layers, allow_via, max_pop, bbox, via_cost, layer_cost, own, hw):
         """starts, goals: sets of (L, k).  Returns [(L, k), ...] or None.  own: the net's pour number (Grid.zone).
         layer_cost: {L: multiplier} on a layer's step costs (default 1).  A search that
         fails leaves the cells it explored in last_region (for the rip-up) and why in
@@ -220,7 +251,8 @@ class Grid:
             sgrid = [self.soft[(L, cls)] for L in range(NL)]
             svg = [self.soft[(L, "via")] for L in range(NL)]
             hist, pres = self.hist, self.pres
-        vg0, vg1, vg2, vg3 = vg                       # a via needs its cell free on all four routing layers
+        vgs = tuple(vg)                               # a via needs its cell free on every routing layer
+        guide = getattr(self, "guide", None)          # cells along the pair's other leg: steps elsewhere cost more
         keep = self.keep
         zone = self.zone
         novia = self.novia
@@ -255,7 +287,7 @@ class Grid:
                 if v < m:
                     m = v
             m -= slack
-            return m * 0.98 if m > 0 else 0.0
+            return m * 0.98 * hw if m > 0 else 0.0
 
         pq = []
         push, pop = heapq.heappush, heapq.heappop
@@ -276,6 +308,7 @@ class Grid:
             lc = layer_cost.get(L, 1.0) if layer_cost else 1.0
             cost[L] = (ph * lc, pv * lc, (ph + pv) * lc / 2.0)
         pops, found = 0, -1
+        land, apart = LAND_CHECK, VIA_APART
         seen = self.last_region = []          # where a search that walls in went (rip-up)
         self.last_why = "?"
         while pq:
@@ -313,22 +346,53 @@ class Grid:
                     cc = ph if di else pv
                 if d >= 0 and d != nd:
                     cc += TURN_COST
+                if guide is not None and not guide[kk]:
+                    cc *= GUIDE_OUT
                 if nc:
                     cc = cc * (1.0 + pres * sgrid[L][kk]) + hist[L][kk]
                 ng = gc + cc
                 if stamp[s2] != gen or ng < best[s2]:
                     best[s2], stamp[s2], par[s2] = ng, gen, st
                     push(pq, (ng + h(ii, jj), ng, s2, nd))
-            if allow_via and not novia[k] and not vg0[k] and not vg1[k] and not vg2[k] and not vg3[k]:   # (In3's too)
+            via_ok = allow_via and not novia[k]
+            if via_ok:
+                for v in vgs:
+                    if v[k]:
+                        via_ok = False
+                        break
+            if via_ok:
+                # not a second via within VIA_APART steps of the path's last: one path had changed layer twice 0.2 mm
+                # apart (In4 to the back, two cells along, the back to the top), two drills of one net overlapping
+                # (2026-11-27, 3V8_SW at (34.5, 11.3) and (34.7, 11.3) on build/trialX5: KiCad's hole_to_hole)
+                cur = st
+                for _ in range(apart):
+                    pp = par[cur]
+                    if pp < 0:
+                        break
+                    if pp // n != cur // n:
+                        via_ok = False
+                        break
+                    cur = pp
+            if via_ok:
                 hv = None
                 vc = via_cost
                 if nc:
-                    sv = svg[0][k] + svg[1][k] + svg[2][k] + svg[3][k]
-                    vc = via_cost * (1.0 + pres * sv) + hist[0][k] + hist[1][k] + hist[2][k] + hist[3][k]
+                    sv = 0
+                    hs = 0.0
+                    for LL in range(NL):
+                        sv += svg[LL][k]
+                        hs += hist[LL][k]
+                    vc = via_cost * (1.0 + pres * sv) + hs
                 for LL in use:
                     if LL == L:
                         continue
                     s2 = LL * n + k
+                    # the cell the track lands on, on the layer it changes to, must take the track too: a via's own
+                    # clearance is 0.24 mm from its centre, a 0.8 mm bus's 0.4, and a bus that came down a via 0.6 mm
+                    # from a rail's track began there 0.05 mm from it (2026-11-27: four clearance errors on
+                    # build/trialX5, each the end of a 0.8 mm track at a via); and never into a keep-out
+                    if land and (keep[LL][k] or ((grid[LL][k] or (zone[LL][k] and zone[LL][k] != own)) and s2 not in goal)):
+                        continue
                     ng = gc + vc
                     if stamp[s2] != gen or ng < best[s2]:
                         best[s2], stamp[s2], par[s2] = ng, gen, st
@@ -440,9 +504,42 @@ def _selftest():
     old = clearance(cells)
     new = clearance(fit(g, 0, cells, stub, "mid"))
     print("router selftest: a 0.2 mm line to a 0.15 mm stub beside another net's via: %.3f mm with every stub cell a "
-          "goal, %.3f mm with fit's (rules: 0.150)" % (old, new))
-    if new < 0.15 - 1e-6:
+          "goal, %.3f mm with fit's (rules: %.3f)" % (old, new, RULE))
+    if new < RULE - 1e-6:
         raise SystemExit("router selftest FAILED: a line ends %.3f mm from another net's via" % new)
+    # The 2026-11-27 cases. A 0.8 mm line that starts on layer 1 and must end on layer 0, where another net's 0.3 mm
+    # track stands 0.6 mm from the start. With layer 1 closed all round the start, the only move is a via there, and
+    # the line's first cell on layer 0 would be 0.6 mm from the track's centre where 0.4 + 0.15 + CLEAR is asked: no
+    # path. With layer 1 open, a path, its copper on layer 0 clear of the track, no two vias within VIA_APART steps.
+    global LAND_CHECK
+    was_land = LAND_CHECK
+    LAND_CHECK = True
+    for closed in (True, False):
+        g = Grid(10.0, 10.0, edge_clear=0.0)
+        g.add(g.obstacle(("seg", 5.0, 2.0, 5.0, 8.0, 0.15), [0]))
+        if closed:
+            for (x0, y0, x1, y1) in ((5.65, 4.0, 7.0, 6.0), (4.0, 4.0, 5.55, 6.0), (5.55, 4.0, 5.65, 4.95), (5.55, 5.05, 5.65, 6.0)):
+                g.keepout(x0, y0, x1, y1, [1], via=False)
+        else:
+            g.keepout(6.05, 4.05, 7.05, 5.95, [1], via=False)
+        path = g.route({(1, g.k(5.6, 5.0))}, {(0, g.k(8.5, 5.0))}, "fat", layers=(0, 1))
+        need = CLASSES["fat"] + 0.15 + CLEAR
+        if closed:
+            if path is not None:
+                raise SystemExit("router selftest FAILED: a 0.8 mm line came down a via 0.6 mm from another net's track")
+            continue
+        if path is None:
+            raise SystemExit("router selftest FAILED: no path for the 0.8 mm line across two layers")
+        near = min(abs(g.pos(k)[0] - 5.0) for L, k in path if L == 0)
+        idx = [i for i, ((L, _), (L2, _2)) in enumerate(zip(path, path[1:])) if L != L2]
+        print("router selftest: a 0.8 mm line down a via beside a 0.3 mm track: refused where it would land 0.60 mm "
+              "from the track's centre; otherwise lands %.2f mm from it (rules: %.3f), %d via%s" % (
+                  near, need, len(idx), "" if len(idx) == 1 else "s"))
+        if near < need - 1e-6:
+            raise SystemExit("router selftest FAILED: a 0.8 mm line lands %.2f mm from another net's track" % near)
+        if any(b - a < VIA_APART for a, b in zip(idx, idx[1:])):
+            raise SystemExit("router selftest FAILED: two vias of one path within %d steps" % VIA_APART)
+    LAND_CHECK = was_land
     return old, new
 
 

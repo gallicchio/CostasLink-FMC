@@ -237,6 +237,28 @@ CMOS lines through larger resistors, or four of them as rev A's single-ended dri
 the low four on the pins a second module on a ZCU102 does not have) and from the detectors' qualifying thresholds
 (on those same pins). `gen/fmc_pins.py`; `docs/INTERFACES.md`.
 
+**6.7 The resistors stand at the modulator, and the legs are 50 ohm lines** (2026-11-26, the review of section 17;
+`sim/tx_line.py`, `sim/tx_line_result.json`). The first placement put the sixteen 68.1 ohm at the connector and ran the
+two joined nodes of each axis to the modulator: 64 mm on one routed board, 104 mm on another. A joined node is a
+27 ohm source, and the divider at its far end is 280 ohm: a line matched at neither end. With the FPGA maker's 40 ohm
+a leg, 80 mm of the carrier's own 50 ohm line and a 0.3 ns edge:
+
+| layout | overshoot at the modulator's pin | within 5 % after |
+|---|---:|---:|
+| resistors at the connector, joined node 64 mm of 0.10 mm track | 36 % | 1.8 ns |
+| the same, 104 mm | 36 % | 3.0 ns |
+| resistors at the modulator, each leg 65 mm of 0.10 mm track (65 ohm) | 22 % | 2.0 ns |
+| resistors at the modulator, each leg 65 mm of 0.20 mm track (50 ohm) | **10 %** | 2.1 ns |
+
+So each of the eight pairs runs the board as a pair, 0.20 mm wide on In2 (about 50 ohm a leg, like the carrier's), and
+ends in its own two resistors beside the modulator's baseband pins (`gen/floorplan.py` HANG; `gen/copper.py` LINE50).
+The FPGA's driver is then the line's source termination, as its maker intends, and what is left is the driver's own
+mismatch: 10 % for 2 ns with a 40 ohm leg, none with the 50 ohm UG571 implies (6.5). A 100 ohm resistor across each
+pair at the modulator would remove that too and put every driver on its specified load, at the cost of half the level
+(5 of the transmit attenuator's 13 dB in hand) and eight parts where there is no room: not fitted, and the first
+thing to try if the measured steps overshoot. The legs and the network are alike and linear, so one pair switching
+alone has the same shape as four.
+
 ## 7. The comparators
 
 **TLV3801 for the eight windows and the sign comparator, not the TLV3604** the plan had as its baseline:
@@ -394,7 +416,11 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   output; lock detect on an LED and an expander pin.
 * **References**: the TCXO or REF IN (squared by an SN74LVC1G17 biased at 1.5 V; +7 to +13 dBm of sine) through an
   SN74LVC1G3157 to the transmit synthesizer and, buffered, to REF OUT; a CDCLVD1204 on 2.5 V sends that or the VCXO to
-  the carrier's CLK0 as LVDS, its 3.3 V inputs divided and AC coupled onto VAC_REF (its pins' limit is VCC + 0.2 V);
+  the carrier's CLK0 as LVDS. Each of its two inputs is driven by an SN74LVC1G17 beside the source, through 124 ohm
+  into the line and, at the buffer's pin, 10 nF and 68.1 ohm to VAC_REF, with the - input on VAC_REF (1.06 Vpp about
+  VAC_REF; its pins' limit is VCC + 0.2 V, kept on the first edge after a rest too). Until 2026-11-27 each source
+  drove a 1k/1k divider at its own end; that reached the buffer on an edge a tenth of the 1.5 V/ns its sheet
+  characterises it at (section 17.8);
   the VCXO's control from a DAC8551 or rev A's integrator, through a TS5A3159 and 100 ohm. The 2.40 V mid-point for
   the arms comes from the integrator's op-amp, through 22 ohm into 1 uF (the OPA2388's capacitive-load curve stops at
   1 nF).
@@ -407,10 +433,19 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   boards: two SP3T switches before the LNA would cost 1.8 dB of noise figure for filters not chosen, and JLCPCB
   stocks no 5 to 6 GHz filter.
 * **Arms**: THS4541 at a gain of 2 (402/200 ohm) on 5.10 V, Vocm from the mid-point, DC coupled from the
-  demodulator. Places for a feedback capacitor and an input capacitor are left unfitted.
+  demodulator. Places for a feedback capacitor and an input capacitor are left unfitted. **Each output reaches its
+  comparators through 22 ohm, with the feedback taken at the amplifier's pin** (2026-11-26, section 17): the data
+  sheet says a capacitive load straight on the output "can lead to an unstable response" and asks for series
+  resistors (its section 7.7 and figure 7-11: 17 ohm for 22 pF at this gain). A leg's load is 2 or 3 comparator inputs
+  of 1 pF and about 12 mm of copper: 4 pF, 0.09 ns behind 22 ohm. The comparators' bias current (10 uA each at most)
+  drops 0.7 mV in it, steady, and the thresholds' calibration takes it out.
 * **Comparators, ADC, DACs**: as sections 7 and 3; the AD9251's serial lines and select on the carrier's side of the
   translator, because its pins are limited to DRVDD + 0.3 V (APPLICATION_FACTS_BB.md); its inputs through dividers
-  that take the arms' 2.40 V to its 0.9 V. **5V0_A is 5.10 V**: the DAC60508's gain of two needs VDD of 5.0 V or more.
+  that take the arms' 2.40 V to its 0.9 V: **200 over 124 ohm with 1.5 pF across the pair** since 2026-11-26 (0.92 V;
+  77 ohm a leg, about 200 MHz into the converter), tapped at the amplifiers' own pins. They had been 1 k over 604
+  with 4.7 pF: 29 MHz, a 12 ns edge, where PLAN.md 3.5 asks the ADC to show the received edge and the carrier loop's
+  simulation samples the arms' own 283 MHz. Each leg takes 7.4 mA from its amplifier (30 mA in all on 5V0_A, 13 mA at
+  12 V, which the model's budget does not count). **5V0_A is 5.10 V**: the DAC60508's gain of two needs VDD of 5.0 V or more.
 * **Detectors and triggers**: sections 8 and 9's baseline (translator and LMG1025, 2 ohm into the cable). TX_INH,
   an open-drain inverter of the transmit enable pulled up to 5 V, holds the modulator's DSOP and every driver's IN-.
 * **Housekeeping**: two TCA6408A behind a TCA4307 hot-swap buffer (their sheet asks for VCCP before VCCI, which the
@@ -442,9 +477,9 @@ short as the room allows; this table is the whole of each.
 | J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
 | J1000, J1050, detectors A and B | DET A IN / -2..+5V | in: 50 ohm (two 24.9 ohm, a divide-by-two), clamped, to two TLV3801 each | **-2 to +5 V at the jack** (PLAN.md 3.6; the clamps behind 100 ohm hold the comparators' inputs). The terminations are 0402s of 62.5 mW: pulses to +5 V, but held DC only to about ±2.5 V |
 | J1100 to J1130, triggers 0 to 3 | TRIG0 / OUT 5V | out: an LMG1025 on 5 V through 2 ohm | about 4.5 V into 50 ohm (its data sheet), for 20 m of foam coax to a Pockels driver's trigger. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603 |
-| J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm |
+| J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm. **A 3.3 V logic square wave from a 50 ohm source works as well** (a Leo Bodnar LBE-1420 or LBE-1421, Jason, Prompt 35: "3.3V CMOS square wave with 50Ω source impedance", +11 dBm at 10 MHz, by its maker's page): 1.65 V peak to peak at the jack, so 0.825 V either side of the bias, 0.10 V or more beyond both thresholds at every corner of the supply and the part (2.34 V against VT+ of 2.24 at 3.37 V; 2.28 against 2.17 at 3.23 V; 0.66 against VT- of 0.84). 10 or 25 MHz, as the synthesizer's registers are set. The same goes for the next module's REF OUT (about 1.7 V p-p into this 50 ohm) |
 | J670, REF OUT | REF OUT / 3.3V CMOS | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
-| J680, 1 PPS in (edge) | 1PPS IN / 2.5-5V | in: 49.9 ohm to ground, 100 ohm into an SN74LVC1G17 on 3.3 V | **2.5 to 5 V at the jack**: VT+ is up to 2.24 V; the input takes 5.5 V (6.5 V absolute). The 0402 termination takes 0.5 W at 5 V: a pulse of up to about 100 ms a second keeps its average at 50 mW, under its 62.5 mW |
+| J680, 1 PPS in (edge) | 1PPS IN / 2.5-5V | in: 10 kohm to ground and 100 ohm into an SN74LVC1G17 on 3.3 V; the 49.9 ohm termination's place (R680) is left unfitted | **2.5 to 5 V at the jack**: VT+ is up to 2.24 V; the input takes 5.5 V (6.5 V absolute). Unterminated on purpose: a 3.3 V logic pulse from a 50 ohm source (an LBE-1421's 1 PPS output, most GPS receivers) would be 1.65 V into 50 ohm, under the threshold, and is the full 3.3 V into 10 kohm, with the source's own 50 ohm ending the cable. A 5 V driver with no resistance of its own on a long cable overshoots at an open end: fit R680 (49.9 ohm, an 0402 of 62.5 mW: pulses of up to 100 ms a second at 5 V) for such a source. (This row said 50 ohm until 2026-11-26; the model has had R680 unfitted since the block was drawn) |
 | J350, DC jack | DC IN + / 11-15V (0.8 mm text: the only clear patch; 11, not the true 10.5, so that a leading 1 clipped by C205's pad cannot read 0.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 852 mA typical against the standard's 1 A; VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
@@ -465,7 +500,7 @@ each line kept or changed for a stated reason (`gen/passives.json`'s "why" for e
 | 10 pF 0402 (4, the RF amplifiers' bias decoupling) | Murata C0G ±1% | Basic C32949, C0G ±5% | at the chokes' cold end, which a 39 nH choke isolates from the line |
 | 47 pF 0402 (3, self-test and detector taps) | Murata C0G ±1% | Basic C1567, C0G ±5% | DC blocks behind 1 kohm or into the detector's 51 ohm; past self-resonance both makers' 0402s are about 0.35 nH |
 | 2.2 pF 0402 (2, the demodulator's baseband outputs) | ±0.05 pF | Preferred C1559, ±0.25 pF | a pole near 1.4 GHz, far above the 250 MHz arms |
-| 4.7 pF 0402 (2, the fast ADC's input) | ±0.05 pF | Preferred C1569, ±0.25 pF | baseband |
+| 4.7 pF 0402 (2, the fast ADC's input) | ±0.05 pF | Preferred C1569, ±0.25 pF | baseband (no longer fitted: 1.5 pF there since 2026-11-26, section 13) |
 | 470 pF 0402 (1, the telemetry ADC's input) | C0G | Preferred C1537, X7R | it reads slow DC |
 | 2.2 nF 0402 (4, the eFuses' ITIMER) | C0G | Preferred C1531, X7R | their sheet asks a 4 V rating only (L353); the 2 ms overload blanking becomes about 1.6 to 2.4 ms |
 | 52.3 ohm (2, the log detectors' match) | Extended | 51 ohm, Preferred C25125 | with the AD8317's own input, 48.9 ohm: under 0.1 dB, which calibration takes out |
@@ -474,7 +509,7 @@ each line kept or changed for a stated reason (`gen/passives.json`'s "why" for e
 Kept Extended, each because a Basic part would change what the circuit does: the RF chain's high-Q capacitors and
 wire-wound inductors (their makers' measured files are in the cascade) and its 100 pF DC blocks; the regulators',
 eFuses' and power-good dividers (no Basic part at those E96 values; the nearest change a rail or a threshold, and
-5V0_A must stay at 5.0 V or more for the DACs); the THS4541's 402 ohm, the ADC driver's 604 ohm, the PA's bias, the
+5V0_A must stay at 5.0 V or more for the DACs); the THS4541's 402 ohm, the ADC driver's 604 ohm (gone since 2026-11-26: its divider is 200 over 124 ohm, both already on the board), the PA's bias, the
 transmit drive network, the loop filters' 820 ohm, 6.8 nF and 160 pF (C0G for the loop); the 600 ohm ferrites (the
 Basic one is rated 200 mA, against 1 A); the 35 V 22 uF bulk capacitors (the Basic is 25 V, under twice 12.6 V); the
 1 uH and 4.7 uH power inductors; the green LED (no Basic green 0603 exists). Six codes fewer to load; the order is
@@ -506,3 +541,422 @@ figures. No hardware changes came of it: the DAC8551, the VCXO, the ADC and rev 
   measure it on the first board with the loop held. Interferers: the FFT takes the strongest line within +-2 MHz,
   so a CW stronger than the carrier there would be acquired; the lock watch does not see that. Check the far end's
   modulation (the idle's place and the messages' spacing) before declaring lock.
+
+## 17. The top-to-bottom review (2026-11-26, Prompt 34)
+
+Jason: "Take a step back and reassess the whole strategy from top to bottom." What was kept, what was found wrong,
+what changed, and what was weighed and left.
+
+**17.1 Kept: the architecture.**
+
+- A carrier line on +I with the grid centred on it, a coherent zero-IF receiver, window comparators straight into the
+  FPGA's fabric, and the FPGA's own LVDS pairs summed into a linear modulator. Nothing clocked is in the path: an ADC's
+  pipeline alone (the AD9251's is 9 cycles, 112 ns) is ten times the budget. An envelope receiver needs no lock but
+  has one dimension: 1 of 8 would be nine levels on one axis, where the grid has three on two.
+- Where the turnaround's time is (LATENCY_ESTIMATE.md): the FPGA 2.6 to 3.0 ns, the two RF chains 1.9 ns as laid,
+  the received edge about 1 ns, the comparator 0.23 ns, and copper. **The copper has a floor set by the board's
+  length**: the antennas are 111 mm from the connector, there and back is 222 mm, 1.5 ns at 6.7 ps/mm, whichever part
+  of it is RF line and whichever baseband. Only a shorter board lowers that (20 mm is 0.27 ns), and the board is full.
+  What the layout controls is the detours on top of it: 0.9 to 1.2 ns on the boards routed before this review.
+- The baseband amplifiers stay. The comparators could take the demodulator's outputs directly on a 5 V supply, saving
+  the amplifiers' 0.56 ns and their copper; but each window compares one leg with a DAC's voltage, so the leg's common
+  mode is a threshold error, and the demodulator's is 3.2 or 3.8 V by which of its tables one reads, moving with
+  temperature. The amplifier's common-mode loop pins it to the 2.40 V mid-point.
+- The parts. Nothing was found that a better stocked part would do: the TLV3801 (225 ps, 5 ps of dispersion), the
+  ADL5380 and ADL5375 (390 and 750 MHz of baseband), the PMA3-83 amplifiers (matched from 0.5 to 8 GHz, so no input
+  network to lay out wrong, rev A's fault), the MAX2871s with rev A's loop filter.
+- 120 x 68.5 mm. Six layers were kept at first and became eight the same evening (17.5).
+
+**17.2 Found, and changed.**
+
+| found | how | changed |
+|---|---|---|
+| The baseband amplifiers' outputs drove the comparators' inputs and their copper directly | the THS4541's sheet, section 7.7: "can lead to an unstable response" | 22 ohm in each output, feedback at the pin (section 13) |
+| The ADC's divider hung on the comparators' nets, and the ADC was 60 mm away: every amplifier output net ran 80 to 176 mm with 4 to 19 vias | `tools/fastpath_lengths.py`; the nets' spans on the board of trial F4 | the dividers and the fallback integrator's 10 k tap the amplifiers' pins; the ADC stands beside the amplifiers, south of the demodulator's line to them, its data pins toward the board's edge |
+| The ADC's input was 29 MHz wide (1 k over 604 ohm into 4.7 pF) | arithmetic; PLAN.md 3.5 asks it to show the edge, and `sim/lock` assumes it samples the arms' bandwidth | 200 over 124 ohm, 1.5 pF: about 200 MHz |
+| The transmit drive's resistors were at the connector, their joined nodes 64 to 104 mm from the modulator | `sim/tx_line.py`: 36 % of overshoot, 1.8 to 3.0 ns to settle | at the modulator, the legs as 50 ohm lines: 10 % (6.7) |
+| Every latency net's pin had a fan-out stub and via | the fan-out's rule gave every fine-pitch signal pin one | none on a latency net: the router lays those first and changes layer only where it must |
+| The annealer's placement, by wire length alone: the -2.5 V charge pump beside the demodulator, the VCXO 18 mm from its synthesizer with a 70 mm control line through the logic, the carrier's clock buffer 32 mm from its pins, the nine window comparators over 30 mm | reading the placement against the schematic | every chip on a hand anchor by function (`gen/floorplan.py`), no annealing; the comparators one column at their pads in pad order, the amplifiers beside it with their own parts placed as a cell, the VCXO and its control beside the receive synthesizer, the charge pump with the detectors |
+| The vertical jacks' grid stood between the connector and everything else | the floorplan | 4.4 mm further from the connector and 4 mm toward the transmit side: 19 mm of clear board beside the connector for the receive baseband; 30 ps on the detector and trigger lines |
+| Supply rails as searched tracks were 27 % of the routed length and 35 % of its area (track width plus clearance); the three switcher buses were laid after the fan-out vias | the copper of trial F4 by layer and kind | the buses first, 0.8 mm, on In3; In3 the rails' layer |
+| Every rail but the three buses was laid at 0.3 mm: the DC jack's 2.5 A, the FMC's 12 V, the switch nodes | `gen/copper.py`: one width for every rail | those start at 0.8 to 1.2 mm and narrow only where a pad will not take it (`HEAVY`) |
+| 0.15 mm tracks with 0.127 mm between them left no track between two vias 0.8 mm apart | the router's grid: three cells a track | 0.10 mm and 0.10 mm, two cells (JLCPCB's six-layer limit is 0.09); planned stubs stay 0.15 mm, because a thinner one off the grid can own no cell |
+| Via fences along the detector, trigger and reference jacks' lines | `gen/copper.fences` fenced every 50 ohm net | fences on the 5 to 6 GHz lines only: 119 where there were 228 |
+| The model's fault tests had failed since the comparators were drawn (the tests wired in a "U900" of their own), unseen | running `build.py` after the circuit change | the tests' parts renamed, one stale case rewritten: 12 of 12 caught; `build.py` is now the first step of `tools/final_checks.py` |
+| The notes and the README called 1 PPS IN a 50 ohm input | the model: R680 is unfitted | section 14 corrected: 10 kohm, the termination's place left for a source that needs it |
+
+**17.2a The largest finding: the passives were not at their pins, and nothing measured it.** Found late in the review,
+when the new cluster's bypass capacitors came out 8 to 12 mm from the comparators and the same measurement was then
+run on the boards routed before (`tools/pin_distance.py`, new; pad to pad in the board's plane):
+
+| on the board of trial F4 (the best routed until then) | parts | median | worst | over the limit |
+|---|---:|---:|---:|---:|
+| bypass capacitors up to 1 uF, to the nearest pin on their supply (4 mm) | 132 | 4.2 mm | 24.9 mm | 69 |
+| larger capacitors on a supply (6 mm) | 34 | 6.1 mm | 21.9 mm | 17 |
+| parts on a chip's own small net: feedback dividers, loop filters, references (4 mm) | 241 | 4.9 mm | 57 mm | 151 |
+| the switchers' inductors and bootstrap capacitors (4 mm) | 4 | 5.3 mm | 13.0 mm | 2 |
+
+The ADC's bypass capacitors were 15 to 20 mm from it, the transmit synthesizer's 11 to 17 mm from its pins, a
+switcher's inductor on 13 mm of switch node and its input capacitor 7 to 10 mm from VIN. A board built from that
+would have been lucky to lock and quiet enough for nothing. The causes, all in `gen/board.py`, and what replaced
+them:
+
+- **Each part's place was worked out before anything was placed, and a taken place meant "the nearest free spot to
+  that place", not to the pin.** Now a part that serves a pin is searched for outward from the pin itself, on both
+  faces, its serving pad toward the pin (`to_pin`).
+- **Every fine-pitch chip's fan-out band was closed to every two-pin part on both faces.** In a cluster the bands
+  join, and its parts were thrown out of it. Now a part keeps out of every band on the top and out of its own chip's
+  on both faces, and may stand in another chip's band on the back.
+- **Every bypass capacitor of a chip went to its first pin on the rail** (the count of what a pin already had was
+  kept under another key): four capacitors in a line out from one pin, seven supply pins with none. Now a capacitor
+  larger than the one declared before it shares that one's pin, and any other starts at the next pin
+  (`bypass_pin`).
+- **The order was the model's**, so a block declared early took the room of a later block's bypass capacitors. Now:
+  bypass capacitors first, then the parts hung at a named pin, then the parts of small nets, then the rest.
+- **The switchers, the baseband amplifiers and the comparators are cells placed by hand** (`gen/floorplan.py` CELLS:
+  93 parts), the same for each chip of a kind.
+
+After: bypass capacitors median 1.9 mm, none over 5 mm; the switchers' parts 2.9 mm; one part of 362 over its limit
+(a bias resistor of the carrier's clock buffer, 6.1 mm against 6). `tools/pin_distance.py` is a step of
+`tools/final_checks.py`. PLAN.md section 9 had asked for exactly this of the RF parts ("anchored by hand and the
+distance measured by the build"); it was done for the 50 ohm chains and for nothing else.
+
+**17.3 Weighed and left.**
+
+- **Eight layers: first left, then adopted the same evening** (17.5). I had written here that JLCPCB's 8-layer
+  stack-ups were not published and left the board on six. Jason (Prompt 36): "You can't read JLCPCB's 8 layer stack
+  up? I find that hard to believe." He was right: one web search found a public copy of JLCPCB's own calculator
+  data, with a template that keeps the six-layer board's 0.2104 mm of 7628 under the top copper.
+- **A shorter board.** 0.27 ns for 20 mm, and no room.
+- **A termination across each transmit pair at the modulator.** 6.7.
+- **REF IN at 100 ohm instead of 50**, for more margin with a logic source. It would take a +13 dBm sine below
+  ground at the squarer's input; 50 ohm keeps the +7 to +13 dBm range and leaves a 3.3 V logic source 0.10 V
+  beyond both thresholds (section 14).
+- **A dedicated power layer** (In3 as pours only). Tried on an earlier placement (trial M): 124 nets unrouted, with
+  three layers left for signals.
+
+**17.4 The simulations.**
+
+- Informative, and each changed the board: the 2D solve of the 50 ohm line (0.30 mm, not the closed form's 0.29);
+  the 3D solves of the launches (the through-hole SMA reflects half its power at 5.8 GHz: end launches, all four
+  inner planes voided); the chains as laid from the makers' measured files (the demodulator moved to the chain's
+  end, the necks, the LO pairs' swap, the relief windows); the transmit drive from the FPGA maker's models; the
+  carrier loop (track on the idle's samples, not the mean).
+- **Missing until this review: anything at circuit level between the demodulator and the comparators, and between
+  the connector and the modulator.** Both faults there (the amplifiers' capacitive load, the drive's unterminated
+  run) were in the part of the board no simulation looked at. `sim/tx_line.py` now covers the second. The first is
+  the data sheet's own rule and an RC (22 ohm into 4 pF); a transient with TI's model of the THS4541 on the routed
+  copper would be the better check and is not done.
+- Still to run on the routed board (SIMULATION_PLAN.md rows 6 to 10): the supply pins' impedance, the transmitter's
+  leak into the receiver, the rails' drop (`tools/rail_drop.py` runs in the release gates), the pairs' skew, the
+  layout gates.
+- **The received edge is still the largest unknown** (rev A's was twice its model's). One candidate the simulations
+  here now exclude for this board: rev A's receive chain lost 30 dB at 5.8 GHz on a resonant input branch, and a
+  chain working on the skirt of a resonance has a narrow band and a slow envelope. This board's chains are flat
+  within 1 dB over 4.8 to 6.2 GHz as laid. How to measure the edge on this board without a probe: sweep a window's
+  threshold and time its comparator's edge in the FPGA (225 ps comparators, a 21 ps time stamp), which samples the
+  waveform at the comparator's own input.
+
+**17.5 Eight layers** (`gen/stack.py`; `docs/research/JLC_8LAYER_STACK.md`).
+
+| layer | six layers, as it was | eight layers, JLC08161H-7628 |
+|---|---|---|
+| F.Cu | parts, 50 ohm lines, routes | the same |
+| In1 | ground, 0.2104 mm under F | ground, **the same 0.2104 mm of 7628 under F** |
+| In2 | signals, 0.4 mm from In1 and 0.2 mm from In3's signals and rails | signals between two grounds, 0.2 mm from each: the latency lines, 50 ohm at 0.15 mm |
+| In3 | signals and every rail | ground |
+| In4 | ground | the supplies: the three buses and every rail |
+| In5 | | signals, between the supplies and a ground |
+| In6 | | ground |
+| B.Cu | parts, routes | the same |
+
+- **What it buys**: the rails off the signal layers (they were 27 % of the routed length and 35 % of its area); no
+  two signal layers facing each other 0.2 mm apart; a ground plane beside every signal layer; the same four signal
+  layers for the router, with nothing else on them.
+- **What carries over unchanged**: everything solved for the top layer (the 0.30 mm line and its gap, the relief
+  windows under the 50 ohm lines' pads, the cascade's pad model), because the dielectric under F is the same.
+- **What had to be redone**: the antenna launch's 3D solve, on the eight-layer stack with all six inner layers voided
+  under the pad (`sim/launch/endlaunch.py`); the as-laid extraction's table of what lies under each layer
+  (`sim/aslaid/extract.py`: through a relief window the pad now sees In2's fill 0.41 mm down, not 0.61).
+- **The launch on eight layers** (`sim/launch/el8_In1toIn6*.log`). With the six-layer board's geometry it came out
+  where that one had, 0.05 dB short of the 15 dB line. Five more solves found which dimension matters:
+
+  | taper from the 1.5 mm pad to the 0.30 mm line | void under the pad | worst S11, 4.9 to 6.0 GHz |
+  |---|---|---|
+  | 1.5 mm | 3.0 mm | -11.8 dB |
+  | 1.0 mm (the six-layer board's) | 3.0 mm | -14.9 dB |
+  | 1.0 mm | 4.0 mm | -14.5 dB |
+  | 1.0 mm | 2.6 mm | -14.5 dB |
+  | 0.5 mm | 3.0 mm | -19.2 dB |
+  | **0.25 mm** | **3.0 mm** | **-23.1 dB** (-24.0 at 5.8 GHz; -18.7 over 3.9 to 7.2 GHz) |
+
+  The taper lies beyond the voids, over In1 0.21 mm below, and is wider than the line there: a shunt capacitance,
+  smaller the shorter it is. The eight-layer board has 0.25 mm (`gen/launch_geom.py`), 8 dB inside the line.
+- **What is not known**: the price. The template's record carries a fee of 330 with a coefficient of 55, units not
+  stated (its six-layer counterpart cost $33 on an earlier order); `mfg/cost_estimate.py` carries the bare boards as
+  an estimate until a cart gives the number.
+- **Before the order**: the table is a third party's copy of JLCPCB's calculator data from 2026-10. Compare it with
+  the Layer Stackup dialog on the order page (TO_FETCH 16).
+- `COSTASLINK_LAYERS=6` builds the six-layer board as it was.
+
+**17.6 The first full route on the new placement, and what it showed** (2026-11-27, `build/trialW2`, six layers, the
+latency nets frozen first). 17 of 433 nets were left in pieces after 2.5 hours. Instead of another run, each
+failure was traced to its cause; the next run waited until a ten-minute diagnostic came back clean
+(`COSTASLINK_FASTFREEZE=1 COSTASLINK_DIAG=1`: the planned copper, the latency nets frozen, then every other net routed
+alone and taken out again, with what bounds the pocket of each one that fails).
+
+| what was found | how | what was changed |
+|---|---|---|
+| Every walled-in pin had no via of its own: its only way out was on the top, and a frozen latency line or a neighbour's track had closed it | `tools/pin_walls.py` (new: every other net's copper round a pin, by bearing) on the 12 walled pins | below |
+| 113 chip pins had found no place for a via. Most, because another chip's pads stood 1 to 2.5 mm in front of them (a pin's two rows of vias need 1.8 mm, and so does the chip facing it); the rest, a part on the back or a bus on an inner layer | the fan-out now prints, for each pin it leaves, what stood at each place it tried | ten chips turned or moved in the floorplan (the list is in `gen/floorplan.py` above `FIXED`); a via under the body for a chip with no exposed pad (the TSSOPs, the VSSOPs), whose outward lane is then given up to the chip facing it; no part, on either face, where a pin's via goes. 113 pins without a via became 46: sixteen are the switchers' and the synthesizers' pins with their own parts hand-placed against them |
+| The latency lines, laid after every pin's escape lane was lifted and then frozen, ran across other pins' only exits | the walled pins' neighbours were latency nets in 5 of 12 cases | laid while every other pin still holds its lane; a latency line a sibling walls in (the next pin's line turned across its exit) has the sibling taken up and laid after it |
+| The power buses, kept out from under fine-pitch chips on the supplies' layer alone, crossed under them on the next layer, and when that was closed, on the back | the fan-out's reasons: "3V8_SW:track" on In2, then on B.Cu, at 8 and 14 pins | kept out on every layer, with a window round each of a bus's own pads on that pad's face; the switchers and fuses, whose nets the buses are, exempt |
+| **The DC jack's diode was treated as an SMA jack**: its package is called SMA (DO-214AC), and the code that cuts an antipad under each SMA's centre pin matched the name. A 4 mm square was cut out of all six inner layers and the back under the diode, and a bus capacitor beside it could not be reached | a net walled in by "keep: 228 cells" and nothing else | the match excludes `D_SMA` (three places) |
+| **A 50 ohm net laid as 131 mm of line round half the board**: the receive detector's input, three pads within 9 mm. The top-only pass joined two of them by the only top-layer path there was, x 61 to 96 and y 19 to 65, failed the third, and left the copper | the fan-out's reasons named `RXDET_IN` in front of three chips 40 mm from its pads | that pass is confined to 6 mm round a net's pads and takes out what a failed try laid; the net has its two vias under the detector again |
+| **Nets crossing on the same layer, 29 times**, on the routed board | `tools/drc.py` on the trial | the negotiated router's test for two nets sharing a cell sampled a track's centre line every 0.05 mm and counted a cell only where a sample fell exactly on its centre: along a diagonal, at the two ends. Now every cell within 0.036 mm of the line |
+| **93 hole-clearance errors of 5 um** | the same DRC | at 0.095 mm of spacing a via's pad keeps other copper 0.320 mm from its centre, and the 0.2 mm hole clearance asks 0.325. A via now keeps 0.335 mm, laid first or second |
+| Eleven long nets ran out of search budget with nothing in their way | the diagnostic's "search budget" against "walled in" | on five routing layers, each with its own direction cost, a long net's best path costs some 10 % more than the straight line the heuristic knows, and an exact search opens every state inside that margin. A search that runs out is tried once more with the heuristic weighted 1.6 |
+| A paddle via landed on a bus's track on the back | DRC on a partly routed board | the vias in an exposed pad are checked against every layer |
+| A trigger translator's direction pin, tied to its own supply pin across the body, was walled in by the latency net beside it | the diagnostic | such a pair is tied under the body before anything else is laid; every chip's supply pins now get a planned via, whatever the pitch |
+| The FMC's I2C buffer stood in the trigger drivers' row with a trigger line under its body: its anchor, between two jacks, had never fitted (5.9 mm of pads in a 6.4 mm gap) and the placer had dropped it 3.8 mm south. FMC_SCL and FMC_SDA failed on every board | the diagnostic, then a render | anchored on open board at (45.7, 39.6), between the trigger lines and the Q demodulator lines |
+
+**17.7 The transmit drive at the modulator, laid by hand** (2026-11-27). Following the I2C lines' failure to the
+modulator's corner showed what the placer had made of the drive network's 28 resistors, which the review had moved
+to the modulator and left "hung at the pins":
+
+| what | as the placer left it | now |
+|---|---|---|
+| the 124 ohm from each baseband pin to ground, the divider's 174 ohm, the trim's 909 ohm | within 5 mm: BBQN's 124 ohm 5.0 mm from its pin and its 174 ohm 4.3 mm; the copper on BBIN's node 11.2 mm against BBIP's 4.3, BBQN's 10.9 against BBQP's 2.8 | a cell (`floorplan.CELLS["U740"]`): mirror images about the chip's centre line. North (I), three in a row on the top, pads on the pin's node toward the chip, 1.05 mm apart. South (Q), the 174 ohm on the top at the pin and the other two on the back at the row's end (the row's next places are the synthesizer's courtyard and its output inductor) |
+| the sixteen 68.1 ohm, one a leg | a pair's two resistors 2.5 to 5.6 mm apart, the - legs' on the far side of the chip from their own 174 ohm | each pair's + resistor on the top and its - resistor on the back at the same place; the four I pairs in a column 5.3 mm west of the chip, where the lines arrive, the four Q pairs 4.8 mm east. Each joined node is a bus down its column and 4 to 6 mm to its 174 ohm |
+| the two legs of each FPGA pair, each a 50 ohm line of its own | laid one at a time: up to 13 mm apart across the board, and 70 to 81 ps different in length on three pairs of eight (`tools/pair_skew.py`, new). No delay tap in the FPGA moves one leg of a pair against the other | the second leg is laid along the first (`copper.partner`, the router's `guide`), and where they still differ the longer is laid again along the shorter. The gate: 30 ps a pair, a tenth of the driver's edge |
+| the comparators' LVDS pairs | the + leg 1.4 to 5.3 mm longer on every one (10 to 38 ps): the TLV3801's OUT+ and OUT- are at the ends of opposite sides, and the column stands with one side toward the connector | left, with its own limit of 40 ps: the cure is length added to the shorter leg, on the path the board exists to shorten, and the difference is a fixed offset of each comparator, calibrated with its threshold |
+
+What it measured, the latency nets laid alone on the planned copper (`tools/fastpath_lengths.py`,
+`tools/pair_skew.py`):
+
+| build | what was new in it | transmit pairs, longest leg | drive network | a pair's two legs, worst | each pin's node, copper (I+ / I- / Q+ / Q-) |
+|---|---|---|---|---|---|
+| `build/fast8` (lengths), `build/diagV11` (legs, nodes) | the placer's network, legs laid singly | 722 ps | 119 ps | 81 ps | 4.3 / 11.2 / 2.8 / 10.9 mm |
+| `build/diagV13` | the pins' cell; legs laid along their partners | 818 ps | 103 ps | 119 ps | 2.1 / 6.5 / 4.3 / 4.6 |
+| `build/diagV15` | the line resistors as stacked pairs in two columns | 681 ps | 82 ps | 42 ps | 2.2 / 8.0 / 5.5 / 4.6 |
+| `build/diagV16` | the longer leg laid again along the shorter; a lane cut where a pad stands in it | 727 ps | 75 ps | 67 ps (one pair; the rest 17 ps) | 2.2 / 2.6 / 5.5 / 4.9 |
+| `build/diagV20` | pair by pair; the columns 1.5 mm from pair to pair; a via at every supply pad | 708 ps | 63 ps | 28 ps | 2.2 / 2.5 / 5.6 / 4.9 |
+
+With the receive side's 428 + 24 + 73 + 163 ps on `build/diagV20` the turnaround's copper is 1.46 ns, against 1.49 ns
+on `build/fast8` and 1.53 ns on the six-layer board (`build/trialW2`).
+
+**These figures were corrected on 2026-11-27.** The two length columns and this paragraph first read 620, 691, 607,
+594 and 595 ps and "1.26 ns, against 1.37 and 1.55": `tools/fastpath_lengths.py` listed the six-layer board's copper
+layers by name, a track on In5 was joined to no via in its walk, and a net with one was reported as 0 mm and left out.
+Thirteen of the sixteen transmit legs were, so each "longest leg" was the longest of the three on In2 alone, and the
+receive side's 394 + 24 + 44 + 140 was short in the same way. The tool now takes every layer, counts a via standing
+in a pad, and fails on a net it cannot walk (section 17.8). What the changes of this section bought is therefore the
+drive network (119 to 63 ps), the pairs' matching (81 to 28 ps) and the pins' nodes, and not the 0.1 ns of turnaround
+first claimed for them; eight layers against six is 0.09 ns, not 0.18.
+
+Three more things this turned up:
+
+- **The detectors' threshold dividers were in the latency class** (`netclass.FAST_PATTERNS`): DETx_HI_D, _LO_D,
+  _HI_DIV and _LO_DIV are a DAC's levels through 10 k and 15 k to an amplifier. Laid first and frozen with the real
+  latency nets, they walled in a divider resistor's -2.5 V pad on two diagnostics. Out of the class.
+- **Every supply pad of a two-pad part now gets a planned via** (318 pads, from 120 "crowded" ones): a rail goes
+  down to its own layer in any case, and a pad left to the router has only its own face to leave by.
+- **Keeping the latency lines to In2** (In5's cost for them 2.0 instead of 1.2, so that In5 stays free for the nets
+  that cross them) was tried and was worse: In2 cannot take sixteen legs side by side, and four pairs came out 41
+  to 116 ps apart (`build/diagV21`). Reverted. The ADC's four low data lines, which run 85 mm up the connector's
+  side across every transmit and comparator line and had run out of search budget on each diagnostic, get a
+  longer last search instead (4 million steps).
+
+The numbers of the routed board are in section 17.8 and the release's log.
+
+The lesson common to most of these is in `~/OpticsPCBs/CLAUDE_PCB.md`: a router's "in pieces" is the end of a chain,
+and each link (no via, because a neighbour is too close, because the floorplan never asked how much room a fan-out
+needs) is cheaper to find with a ten-minute diagnostic than with another route.
+
+### 17.8 The first full eight-layer route, and what it showed (2026-11-27)
+
+`build/trialX5`: 692 parts, 7838 tracks, 2605 vias, two hours and twelve minutes; the negotiation went from 165 nets
+sharing 6698 cells to none in twelve rounds. One net of 433 was left in pieces, and DRC on the rest, run before
+anything was done about that net, had no crossing and no hole-clearance error (17.6's two router faults stay fixed).
+What that one net and that DRC led to:
+
+| found | how | what changed |
+|---|---|---|
+| **The latency figures of the last two days were too low.** The routed board's turnaround copper is 1.44 ns, not the 1.26 ns reported for the latency-only build; the six-layer board's was 1.53 | `tools/fastpath_lengths.py` named the six-layer board's layers; a track on In5 joined nothing in its walk and its net was reported as 0 mm and left out: 13 of 16 transmit legs, so "the longest leg" was the longest of three. Found when the tool's "longest" (81 mm) was shorter than a leg `tools/pair_skew.py` printed beside it (92 mm) | Every layer; a via standing in a pad counts; a net with copper and no path between its pins is an error, and the tool prints the turnaround's sum. Section 17.7's table is corrected. Each transmit leg is 3 to 18 % longer than the straight run between its ends (the longest 91.6 mm for 81.6), so about 85 ps is the most a better route of them could still give |
+| **The one net in pieces was the VCXO's clock to the clock buffer**, shut in at both ends: 353 cells round a divider resistor's pad (a telemetry line wound round three sides of it) and 6477 under the 2.5 V regulator, where the placer had put the clock buffer's input capacitors among the regulator's thermal vias | the router's "walls of" line; `tools/pin_walls.py` | The rip-up pass took the walls of the pocket searched last only, the net stayed shut at its other end, and everything was put back. It now takes every pocket of the net, the smallest first, a wall from each in turn, the nets with most copper on the pocket's edge first, and never a bus |
+| **That clock reached the buffer on an edge a tenth of what the buffer asks.** The CDCLVD1204's sheet wants 1.5 V/ns of an LVCMOS input; each oscillator (edges up to 5 and 8 ns into 15 pF) drove a 1 k/1 k divider at its own end and the divided clock crossed the board on a 500 ohm line: 0.11 to 0.22 V/ns | reading the net that would not route, then `sim/clk_edge.py` | A 74LVC1G17 beside each source, 124 ohm at its output, and at the buffer's pin 10 nF and 68.1 ohm to VAC_REF (the line's end), the - inputs on VAC_REF: 1.06 Vpp about VAC_REF at about 0.9 to 1.0 V/ns (with the driver's edge assumed 1.0 ns; its sheet gives none), and inside the pin's absolute limits on the first edge after a rest, which the old circuit was not. Two chips and two capacitors more, six parts fewer: 690 |
+| **The clock buffer's own parts had no place** | the same pocket | The buffer turned half round: inputs to the free strip along the edge, outputs to the connector, nothing toward the regulator; its five input parts placed by hand in that strip (`floorplan.CELLS`) |
+| **Two status LEDs stood on a mounting hole's pad**, one shorted to it | DRC: `shorting_items`, `courtyards_overlap` | The placer had been moving three of the four LEDs out of their row; on the 26th I fixed them in the row without asking why it moved them. The row is now west of the hole, and `gen/board.py` stops before routing if any part stands on a hole or a fiducial (round test) or two courtyards overlap |
+| **Four clearance errors of 10 to 40 um**, each the end of a 0.8 mm bus track at a via | DRC | The search checked a path's cells for the track's width, but the cell a via lands on only for the via (0.24 mm from its centre; a 0.8 mm track needs 0.4). A wide track now leaves a via at the via's pad width for its first grid step (`routing.lay`); one step on, the full width is where the search proved it fits. Refusing the landing instead (`router.LAND_CHECK`, kept for the self-test) was tried first and was worse: a 0.8 mm bus could then come down beside no pad on the back, went round under the transmit synthesizer on the open face and took the places of four of that chip's vias (`build/diagY1`). For a board routed before: the tidy pass narrows such an end the same way |
+| **Two vias of one net 0.2 mm apart**, their drills overlapping | DRC: `hole_to_hole` | One path had changed layer twice two cells apart. No second via within six steps of a path's last (`router.VIA_APART`); the tidy pass makes one of such a pair |
+| **Three ground-fill islands with a ground pad and no via** | DRC: "unconnected" between two ground zones | `tidy.stitch_islands` existed and was never called. Called after the tidy pass |
+| **Both end-launch pads reported at the edge on every board** | DRC | A pad that ends on the edge "collides" with it even at 0 mm of clearance; the rule for those two footprints is now `severity ignore`. `tools/launch_check.py` measures the pads in the gerbers |
+
+Four more from the ten-minute diagnostic of the placement that came out of this table (`build/diagY1`), found
+while the full route of it was twenty minutes in; the route was stopped:
+
+- **The transmit inhibit's inverter (U795) stands between the transmit regulator and the transmit resistors'
+  column**, its output pin toward the column. The latency lines come up their vias exactly there, and with the clock
+  buffer's parts new in the strip they pass, their vias moved and closed the pin in (105 cells). A five-pin chip got
+  no planned via on a signal pin, only an escape lane. **Every chip with pins 0.8 mm apart or closer now gets the
+  fan-out, from four connected pads up** (it asked six), and the placer keeps two-pin parts out of a small
+  fine-pitch chip's via places on both faces as it does for a large one's (a pull-up and a capacitor on the back
+  stood in this inverter's). The inverter itself moved 0.3 mm: there is one place 0.9 mm wide where its lanes
+  leave both the regulator's output pin and its own output pin their vias.
+- **The transmit reference's clock driver, placed below its switch, stood in the I2C expander's fan-out rows**: four
+  of that chip's pins without a via. The placer does not hold an anchored chip out of another chip's rows; it now
+  prints which chips stand in which. On the back now, west of the switch.
+- **The 3.8 V bus ran under the transmit synthesizer on the back** and took the via places of its three SPI pins and
+  a supply pin. The buses are laid before any fan-out via, kept out from under the chips; a bus pad that cannot be
+  reached that way (the transmit regulator's bead, in a ring of chips) gets a last pass with the two faces open,
+  and that pass also ran before the fan-out. It now runs after it. (Last night's board did not show this: its
+  rip-up pass had taken the bus up and laid it again along the board's edge.)
+- **With the two-pin parts moved by all this, the chip-select decoder's bypass capacitor came out 6 mm from its
+  pin** (the place under the pin is the regulator's input capacitor's). Placed by hand just north of the pin.
+
+**Resuming a route.** `COSTASLINK_RESUME=<board>` brings the router back to a saved board's state in the six minutes
+the planned copper and the latency nets take (they are laid again; the latency pairs came out to the last via as the
+first run's), takes every other net's routes from the file, and goes on to the rip-up pass. The first version kept
+the buses as the planned stage lays them; the first run's rip-up had moved a bus, and the result had 85 shorts. Every
+net the router can move is now taken from the file, and DRC on the resumed board then matched the first run's item for
+item (`build/resumeX5b`). `COSTASLINK_RESUME_OLD=1` lays the planned stage with the router as it was before the two
+via rules, for a board routed before them.
+
+It is for the same placement. It also routes again what no longer fits a changed one, and that was tried on the
+placement of this section (57 parts moved, four added, six gone; `build/resumeX5c`): the fan-out's vias move with the
+parts, 126 nets had to be routed again on a full board, three were left in pieces, and the buses, kept as the file
+had them, shorted against latency lines laid afresh (22 shorts). A changed placement gets a full route
+(`build/trialY1`).
+
+`sim/clk_edge.py`, the clock's edge at the buffer's pin:
+
+| clock | circuit | the oscillator's edge | swing | 20 to 80 % |
+|---|---|---|---|---|
+| the transmit reference (TCXO) | before: 1k/1k at the oscillator, 25 mm of line | a typical part, 2 ns assumed | 1.49 V | 0.22 V/ns |
+| the transmit reference (TCXO) | before: 1k/1k at the oscillator, 25 mm of line | the sheet's maximum, 8 ns | 1.49 V | 0.13 V/ns |
+| the transmit reference (TCXO) | after: 74LVC1G17, 124 ohm, 25 mm of line, 68.1 ohm to VAC_REF | any (the buffer's own 1.0 ns, assumed) | 1.06 V | 0.89 V/ns |
+| the VCXO | before: 1k/1k at the oscillator, 60 mm of line | a typical part, 2 ns assumed | 1.49 V | 0.13 V/ns |
+| the VCXO | before: 1k/1k at the oscillator, 60 mm of line | the sheet's maximum, 5 ns | 1.49 V | 0.11 V/ns |
+| the VCXO | after: 74LVC1G17, 124 ohm, 60 mm of line, 68.1 ohm to VAC_REF | any (the buffer's own 1.0 ns, assumed) | 1.06 V | 0.94 V/ns |
+
+The 1.5 V/ns is the sheet's figure for a full 2.5 V LVCMOS swing; the same input takes 0.3 Vpp at 800 MHz as a
+differential one, which is 0.75 V/ns at most. The swing is held to 1.06 Vpp, and the edge with it, by the first edge
+after the clock has stood still: the 10 nF then holds the line's resting level, and the whole step lands on one side of
+VAC_REF. At the corners (VAC_REF 1.1 to 1.35 V, the 3.3 V rail 5 % either way, the driver 10 to 30 ohm):
+
+| at the driver / at the pin | the pin on that first edge | allowed |
+|---|---|---|
+| 124.0 ohm / 68.1 ohm (the board) | -0.07 V to 2.52 V | -0.2 V to 2.7 V |
+| 68.1 ohm / 100.0 ohm (first drawn: 1.75 Vpp, 1.4 V/ns) | -0.85 V to 3.30 V | -0.2 V to 2.7 V |
+
+The circuit before the change put 1.25 + 1.65 = 2.9 V on the pin on that edge.
+
+### 17.9 Why eight layers bought 0.09 ns, and five tries at more (2026-11-27, Prompt 39)
+
+Every inner layer here is the same FR-4 at 7.1 ps/mm, so a layer more can shorten nothing but detours and vias. On
+`build/trialX5` the turnaround's copper is 1.44 ns as routed; with every latency line straight between its ends and
+two vias on each it would be 1.22 ns (`tools/fastpath_lengths.py`'s nets, their pads' positions). Distance, which the
+floorplan sets, is 85 % of it. Six layers had 0.31 ns of detour and vias, eight had 0.22 last night and have 0.19 on
+`build/trialY2` (1.41 ns).
+
+Where that 0.19 ns is, on the routed board's paths: each long transmit leg takes two to five vias in its first 15 mm,
+leaving the connector among the comparators' 26 lines and the connector's own pads' vias (60 latency nets in a strip
+12 mm wide, on two inner layers and the back); the Q axis's legs go round the transmit synthesizer or through the gap
+between it and the modulator; and every via is a through via, so a chip's vias stand in the way on every layer.
+
+Tried, each a build of the latency nets alone on the placement of `build/trialY2` (8 minutes):
+
+| build | what | receive + transmit | turnaround | cost |
+|---|---|---|---|---|
+| `build/diagY3`, `build/trialY2` | as it is: the chips' vias, the pads' and ground vias, then the lines, the shortest first | 659 + 753 ps | **1.41 ns** | |
+| `build/fastLF` | the lines before any via (`COSTASLINK_LINES_FIRST=1`) | 602 + 724 | 1.33 | 66 more chip pins without a place for their via (121 against 55): the transmit synthesizer's, the comparators' decoder's, the I2C expander's |
+| `build/fastB2` | the lines after the chips' vias and before the pads' and ground vias (`=2`) | 651 + 767 | 1.42 | 56 pads fewer with a via |
+| `build/fastSA` | the I axis's legs on In2 and the Q axis's on In5, the resistors in the connector's pin order (`COSTASLINK_SPLIT=1`) | 677 + 836 | 1.51 | five pairs over 30 ps |
+| `build/fastSB` | that, and before the pads' vias | 651 + 811 | 1.46 | three pairs over |
+| `build/fastLG` | the long lines before the short ones (`COSTASLINK_LONG_FIRST=1`) | 705 + 785 | 1.49 | the legs 52 ps shorter, a drive node 18 mm long |
+| `build/fastLG2` | that, and before the pads' vias | 666 + 710 | 1.38 | a drive node in pieces, one pair at 44 ps |
+
+The layer split was my guess at the cause (that the two axes' legs change layer to cross each other) and it was wrong:
+with a pair's two legs held to one layer the second leg could no longer run under the first, and came out longer. The
+orders move the result by 0.03 to 0.08 ns either way, which is the spread of this router's choices. Only laying the
+lines before every via is a clear gain (0.08 ns), and it is paid for in pins without vias, the cause of the nets left
+in pieces two nights ago. None of it is on the board. The switches stay in the code, off.
+
+What would take the rest: a corridor for the long lines in the floorplan, as the 50 ohm lines have (the chips whose
+vias stand on `build/fastLF`'s paths moved off them): about 0.1 ns for a re-floorplan of the north-west quarter.
+The outer layers are 14 % faster (6.1 ps/mm), 0.13 ns on the long lines if they could run on the back, which holds
+270 parts and the connector. And the distance itself: the mixers at the connector with the 50 ohm lines running the
+board on the top (about 0.2 ns, for 1.5 dB of line a chain and the RF floorplan again), or the antenna jacks nearer
+the connector.
+
+### 17.10 The board that routes whole (2026-11-27): `build/trialY2` and four resumes
+
+`build/trialY2`, the full route of the placement of 17.8 (73 minutes): 4 of 433 nets in pieces. From there by
+resumes of six minutes each (`COSTASLINK_RESUME`), every one followed by DRC:
+
+| build | what | nets in pieces | DRC |
+|---|---|---|---|
+| `build/trialY2` | the full route | 4: a switcher's supply pin, a telemetry line, a threshold line, the transmit loop filter's node | |
+| `build/resumeY2a` | the rip-up pass with every net rippable | 2 | |
+| `build/resumeY2b` | the loop filter's 820 ohm and 6.8 nF in the synthesizer's cell (3 parts moved); the search from a net's enclosed end | 0 | no error; one ground pin joined to nothing; 56 dangling stubs |
+| `build/resumeY2c` | the ADC's regulator 2.5 mm east, out of the ADC's via rows (5 parts moved) | 0 | 8 shorts: the saved 3.8 V bus on the new ground vias |
+| `build/resumeY2d` | the same from `resumeY2b`, a bus with a moved pad kept as laid; contained tracks removed | **0** | **no error, nothing unconnected, 6 dangling stubs** |
+
+What each showed:
+
+- **The nets the short-join pass had made whole could not be taken up.** The rip-up pass takes up only a net it has
+  a routing spec for, and a spec was written when a net was first routed by the long search; 229 nets joined by the
+  short pass had none. A switcher's supply pin shut in by its own enable line: "0 nets taken up". Every rail and
+  signal now gets its spec before the routing.
+- **A search that "walls in" after flooding the board has found its goal enclosed, not itself.** Two nets failed
+  after 2.5 million steps from one pad; the pad at the other end was the enclosed one, the search from it was skipped
+  (a rule of the 24th: "every other piece is shut in"), no pocket was recorded and nothing was taken up. A piece now
+  counts as shut in only if its search stayed inside a pocket.
+- **The transmit loop filter's 6.8 nF, a part with no chip pin on its net, had been placed by the legalizer 7 mm
+  from its resistor**, among other parts' ground vias, and its pad could not be reached at all. It and the 820 ohm
+  are in the synthesizer's cell now, in line under the 2 kohm (section 17.8's new gate had measured the 7 mm; the
+  limit I gave that gate, 8 mm, let it pass, and the router then found what the gate had not).
+- **The ADC's 1.8 V regulator stood in the ADC's via rows, and its ground pin, between its two input pins, had no
+  via, no track and no way to either**: it was joined to a patch of the top fill and to nothing else, on every board
+  routed since the floorplan of the 26th. DRC had said so each time, as "unconnected" between two ground zones, and
+  I had read those lines as islands of fill wanting a stitching via. The placer's new line (17.8) names the pair.
+  The regulator moved 2.5 mm east, where the top was empty.
+- **A wide supply's planned stub and its trimmed copies.** Each resume put back, beside the stub the planned stage
+  lays, the shorter copy the tidy pass had left the time before: 56 and then 84 dangling tracks. The resume no
+  longer takes a track that lies inside one laid here, and the tidy pass removes any that lies inside another.
+- **Still to change before the next route from scratch** (it alters the planned copper, so not during these
+  resumes): the buses are laid while every pin's escape lane counts as that pin's copper, and a switcher's supply
+  pin whose lane touched its own input capacitor's pad counted as joined; the rip-up pass joined it afterwards.
+
+### 17.11 The release run on the routed board, and three gates that had not been measuring (2026-11-27)
+
+`tools/final_checks.py` on `build/resumeY2d`, now `hardware/CostasLink-FMC.kicad_pcb`:
+
+| gate | result |
+|---|---|
+| the model, its rules in every power state, the twelve wired faults, the schematic read back | pass (690 parts, 433 nets) |
+| DRC, zones refilled | no error, nothing unconnected; 6 warnings (a 0.7 mm stub at an amplifier's input pad and five slivers under 0.05 mm inside connector pads) |
+| release | gerbers, drill, BOM (130 lines), placement; no part without a JLCPCB code; 38 footprints to check in their preview |
+| launches in the gerbers | 11 launches and 82 relieved pads as designed |
+| parts at their pins | 0 of 360 over their limits |
+| latency copper | 659 ps in + 761 ps out = 1.42 ns |
+| pairs | every FPGA pair within 29 ps leg to leg; the comparators' pairs within 38 ps (their pinout's) |
+| vias in pads | 42 in two-pad parts' pads, 48 in chip pins: the board is to be ordered with its vias filled and capped |
+| rails | every supply pin reached; highest 207 mOhm (3.3 V logic at the telemetry ADC); largest drop 14 mV |
+| chains whole | **not met**: receive 1.7 dB under the reference at 5.2 GHz, transmit 2.9 dB under at 5.1 GHz; within 0.2 dB and over it at 5.8 GHz (SIMULATION_PLAN.md) |
+
+The rails' gate and the chains' are where the run found something:
+
+- **The rails' gate had been printing "UNREACHED" for 27 supply pins**, four whole rails among them (every load of
+  the 2.5 V and of the three low-noise 5 V rails), on lines above the eight the release run shows. The copper was
+  joined (DRC); the tool's graph was not: a regulator's output pin drawn as two pads, the source on one and the
+  copper on the other; a via standing in a pad; a track through a pad without an end in it; two ends inside each
+  other's caps; and KiCad's custom pads, read at their anchor's size (`sim/aslaid/geom.py`: a QFN's chamfered corner
+  pins, 40 pads, 0.19 mm for 0.25 x 0.83). All five are in; a pin it cannot reach now fails the gate, and the release
+  run ends with a list of the gates not met, whatever the tails show.
+- **The PA's 0.3 pF output shunt, the maker's test board's, costs this board 0.4 to 1.0 dB** and is now a place
+  (SIMULATION_PLAN.md). Found by terminating one section of the chain at a time and leaving out one shunt part at
+  a time. The day's routing did not move the chains: `build/trialX5` gives the same figures to 0.01 dB.
+- The release run now writes the model's parts file itself: a part made a place after the routing was still in the
+  BOM until a board was next generated.
+

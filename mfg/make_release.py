@@ -26,7 +26,8 @@ import board_info as BI                                                 # noqa: 
 import jlc_rotation                                                     # noqa: E402
 
 OUT = os.path.join(ROOT, "mfg", "release")
-LAYERS = "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
+import stack as ST                                                      # noqa: E402
+LAYERS = ",".join(ST.COPPER) + ",F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 TAG = "%s_rev%s" % (BI.NAME, BI.REV)
 
 

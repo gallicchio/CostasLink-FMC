@@ -5,10 +5,14 @@
 
 With a trial's board: it is copied into hardware/ first (the shipped board), with its placement, so that the release
 and every check read the same file. Then, in order:
+  0. the circuit's own build (build.py: the pin maps, the model's rules in every power state, the rules against
+     their wired faults, the schematic read back through KiCad);
   1. DRC with the zones refilled (tools/drc.py; the filled board is saved beside the report);
   2. the release: gerbers, drill, BOM, CPL, placement checks (mfg/make_release.py);
   3. the launches and relief windows in the plotted gerbers (tools/launch_check.py);
-  4. the rails' DC resistance and drop on the filled board (tools/rail_drop.py);
+  4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
+     the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
+     the rails' DC resistance and drop on the filled board (tools/rail_drop.py);
   5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py).
 Each step's last lines are printed; the run stops at nothing, so one report shows every gate.
 """
@@ -23,6 +27,9 @@ sys.path.insert(0, os.path.join(ROOT, "gen"))
 import board_info as BI                                                 # noqa: E402
 
 
+NOT_MET = []      # (gate, why): a non-zero exit, or a line of its output that says FAIL, UNREACHED or OVER
+
+
 def step(name, cmd, env=None, tail=14):
     print("== %s: %s" % (name, " ".join(os.path.relpath(c, ROOT) if c.startswith(ROOT) else c for c in cmd)), flush=True)
     e = dict(os.environ)
@@ -32,6 +39,11 @@ def step(name, cmd, env=None, tail=14):
     for ln in lines[-tail:]:
         print("   " + ln[:230])
     print("   (exit %d)" % r.returncode, flush=True)
+    # what the tail may have cut off (2026-11-27: the rails' gate printed "UNREACHED" for 27 pins on lines above its
+    # last eight, and the chains' gate prints FAIL and exits 0)
+    said = [ln.strip() for ln in lines if any(k in ln for k in ("FAIL", "UNREACHED", "OVER ", "Traceback"))]
+    if r.returncode or said:
+        NOT_MET.append((name, said[0][:200] if said else "exit %d" % r.returncode))
     return r.returncode
 
 
@@ -44,16 +56,31 @@ def main():
             if os.path.exists(p):
                 shutil.copy(p, os.path.join(ROOT, "build", f))
         print("final_checks: %s -> %s" % (os.path.relpath(src, ROOT), os.path.relpath(BI.PCB, ROOT)))
+    # the circuit's own gates first (2026-11-26: the fault tests had been failing for a day on a reference clash,
+    # unseen, because no release run included them)
+    step("the model, its rules, the fault tests, the schematic read back", [sys.executable, "build.py"], tail=10)
     subprocess.run([sys.executable, os.path.join(ROOT, "gen", "project.py")], cwd=ROOT, capture_output=True)
+    # the model's parts, values and what is fitted, as the release and the extraction read them (2026-11-27: a
+    # capacitor made a place after the routing was still in the BOM and in the chains' model: this file is written
+    # when a board is generated, and none had been since)
+    step("the model's parts for the release", [sys.executable, "gen/board.py", "--input"], tail=2)
     step("fix-ups that need no routing", [sys.executable, "tools/post_fixups.py", BI.PCB], tail=3)
+    step("the supplies widened into pours on their own layer", [sys.executable, "tools/rail_pours.py", BI.PCB], tail=3)
     step("DRC", [sys.executable, "tools/drc.py", BI.PCB], tail=24)
     filled = os.path.join(ROOT, "build", "drc", BI.NAME + ".kicad_pcb")
     if os.path.exists(filled):
         shutil.copy(filled, BI.PCB)               # ship the board as DRC refilled and checked it (CLAUDE_PCB.md section 5)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
+    step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
+    step("the latency path's copper", [sys.executable, "tools/fastpath_lengths.py", BI.PCB], tail=12)
+    step("each differential pair's two legs", [sys.executable, "tools/pair_skew.py", BI.PCB], tail=44)
+    step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
     step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
+    print("== final_checks: %s" % ("every gate met" if not NOT_MET else "%d gates not met:" % len(NOT_MET)))
+    for name, why in NOT_MET:
+        print("   %s: %s" % (name, why))
 
 
 if __name__ == "__main__":

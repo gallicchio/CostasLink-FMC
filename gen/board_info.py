@@ -14,4 +14,6 @@ PCB = os.path.join(HW, NAME + ".kicad_pcb")
 SCH = os.path.join(HW, NAME + ".kicad_sch")
 CHECKS = os.path.join(HW, "checks")
 RELEASE = os.path.join(ROOT, "mfg", "release")
-PCB_LAYERS = 6                          # JLC06161H-7628
+import stack as _ST                                                     # noqa: E402
+PCB_LAYERS = _ST.N                      # gen/stack.py: eight on JLC08161H-7628 (six on JLC06161H-7628 with COSTASLINK_LAYERS=6)
+STACKUP = _ST.NAME

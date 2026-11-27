@@ -24,7 +24,7 @@ import netclass as NCL
 GLOBAL = {"GND", "12V_BUS", "5V5_SW", "3V8_SW", "3P3V", "12P0V", "VADJ", "3P3VAUX", "12V_JACK"}
 W_RAIL = 0.33
 W_RF = 4.0                      # a net of the 50 ohm class (the jacks' pulse lines, the detector inputs): short first
-W_HOME = float(os.environ.get("COSTASLINK_SA_HOME", "1.0"))   # per mm from the chip's anchor: the floorplan's intent, which conflicts may overrule
+W_HOME = float(os.environ.get("COSTASLINK_SA_HOME", "3.0"))   # per mm from the chip's anchor: the floorplan's intent, which conflicts may overrule
 KEEP = {"U200", "U320", "U330", "U350"}       # the bucks (hot loops with their inductors) and the input protection
 W_OV = 40.0                     # per mm^2 of overlap
 PASSIVE_AREA = 1.1              # mm^2 of front courtyard a chip's passive takes on average (half go to the back)

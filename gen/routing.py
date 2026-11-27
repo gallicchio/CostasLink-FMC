@@ -24,9 +24,13 @@ from array import array
 import pcbnew
 import router as R
 
-LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu, pcbnew.In3_Cu]     # DroneChirp-ECP5: In3 is index 3
-LIDX = {pcbnew.F_Cu: 0, pcbnew.In2_Cu: 1, pcbnew.B_Cu: 2, pcbnew.In3_Cu: 3}
+_ID = {"F.Cu": pcbnew.F_Cu, "B.Cu": pcbnew.B_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu, "In3.Cu": pcbnew.In3_Cu,
+       "In4.Cu": pcbnew.In4_Cu, "In5.Cu": pcbnew.In5_Cu, "In6.Cu": pcbnew.In6_Cu}
+LAYERS = [_ID[n] for n in R.LAYERS]            # CostasLink-FMC: the router's layers are gen/stack.py's
+LIDX = {L: i for i, L in enumerate(LAYERS)}
 VIA = (0.45, 0.25)                 # pad, drill: JLCPCB's standard 4-layer via
+HOLE_CLEAR = 0.2                   # the board's hole clearance (gen/project.py, gen/board.py): drill to other copper
+VIA_KEEP = max(VIA[0] / 2 + R.CLEAR, VIA[1] / 2 + HOLE_CLEAR + 0.01)    # a via's centre from any other net's copper
 TAB_MIN = 0.75                     # a chip's ground pad this wide or more is a paddle or tab (vias inside it)
 # Planes: a via or through-hole pad of the net, inside the polygon (board
 # mm; None = everywhere), is joined through that plane.  GND is In1.Cu, solid;
@@ -103,6 +107,7 @@ class Router:
                 self.nets[str(name)] = ni
         self.failed = []
         self.region = {}                          # net -> (class, cells) of a walled-in search
+        self.regions = {}                         # net -> [(class, cells)]: every pocket of its last routing
         self.n_tracks = self.n_vias = 0
         # DroneChirp-ECP5: nets whose class asks more than the grid's clearance (Power_VIN, 0.2 mm for the drone's 26 V;
         # gen/project.py): their copper stamps that clearance, and their own searches run a class wider by the difference
@@ -216,7 +221,7 @@ class Router:
     @staticmethod
     def pad_layers(pad):
         if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-            return [0, 1, 2, 3]
+            return list(range(R.NL))
         return [LIDX[l] for l in LAYERS if pad.IsOnLayer(l)]
 
     def load_pads(self):
@@ -238,7 +243,7 @@ class Router:
                     # coupled and isolated ports in: Response 9)
                     for net, p0, p1 in copper_split(fp, a, b, self.B):
                         self._item(net, ("seg", p0[0], p0[1], p1[0], p1[1], w / 2), [LIDX[it.GetLayer()]], what="copper")
-                    self._novia_shape(shape, VIA[0] / 2 + R.CLEAR)
+                    self._novia_shape(shape, VIA_KEEP)
             for z in fp.Zones():
                 n_rules += 1
                 if not z.GetIsRuleArea():
@@ -262,7 +267,7 @@ class Router:
                         sh = ("rect", (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0.0)
                         self._item(pad.GetNetname() or "GND", sh, [0], what="%s.%s" % (fp.GetReference(), pad.GetNumber()),
                                    inner=self._inner_cells(sh))
-                        self._novia_shape(sh, VIA[0] / 2 + R.CLEAR)
+                        self._novia_shape(sh, VIA_KEEP)
                     continue
                 shape = self.pad_shape(pad, self.B)
                 x, y = shape[1], shape[2]
@@ -275,7 +280,7 @@ class Router:
                     bb = pad.GetBoundingBox()
                     x0, y0 = self.B(pcbnew.VECTOR2I(bb.GetX(), bb.GetY()))
                     x1, y1 = self.B(pcbnew.VECTOR2I(bb.GetRight(), bb.GetBottom()))
-                    self._item("<npth>", ("rect", (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0.0), [0, 1, 2, 3], clear=0.3, what="npth")
+                    self._item("<npth>", ("rect", (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0.0), list(range(R.NL)), clear=0.3, what="npth")
                     self._novia_shape(("rect", (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0.0), 0.5)
                     continue
                 layers = self.pad_layers(pad)
@@ -298,7 +303,7 @@ class Router:
                     self.tabs.append((pad, shape, fp.GetReference()))
                     continue
                 # no vias inside any other pad (SMD or through hole), nor touching it
-                self._novia_shape(shape, VIA[0] / 2 + R.CLEAR)
+                self._novia_shape(shape, VIA_KEEP)
         self.n_tab_vias = self.tab_vias()          # first, before any fence or fan-out via can stand in a tab
         print("copper: %d footprint rule areas, %d exposed pads, %d vias in %d smaller paddles and tabs"
               % (n_rules, len(self.eps), self.n_tab_vias, len(self.tabs)), flush=True)
@@ -321,6 +326,16 @@ class Router:
                     y = cy - (ny - 1) * pitch / 2 + j * pitch
                     k = self.g.k(x, y)
                     if self.g.novia[k]:
+                        continue
+                    # ... and clear of every other net's copper on every layer: a via is a through via, and what
+                    # was laid before this (a bus on the back, a hand-placed part's pad under the chip) is under
+                    # the paddle too (2026-11-27: a paddle via landed on a bus's track on the back, build/diagV9)
+                    lifted = self.lift_near(net, x, y, 1.0)
+                    try:
+                        free = all(not self.g.g[(L, "via")][k] for L in range(R.NL))
+                    finally:
+                        self.drop_ids(lifted)
+                    if not free:
                         continue
                     self.via(net, x, y)
                     n += 1
@@ -349,7 +364,7 @@ class Router:
                         continue
                     self.via("GND", x, y)
                     n += 1
-            self._novia_shape(shape, VIA[0] / 2 + R.CLEAR)     # then no other via in it, nor touching it
+            self._novia_shape(shape, VIA_KEEP)     # then no other via in it, nor touching it
         return n
 
     def _inner_cells(self, shape, m=0.075):
@@ -415,7 +430,11 @@ class Router:
         v.SetNet(self.nets[net])
         self.board.Add(v)
         self.n_vias += 1
-        it = self._item(net, ("disc", x, y, size[0] / 2), [0, 1, 2, 3], plane=True, what="via")
+        # every other net's copper 0.2 mm from the drill (the board's hole clearance), which is further out than the
+        # track clearance from the pad once that is 0.095: 0.125 + 0.2 = 0.325 from the centre against 0.225 + 0.095
+        # (2026-11-27: 93 hole-clearance errors of 5 um on the first board routed at 0.10 mm spacing, build/trialW2)
+        it = self._item(net, ("disc", x, y, size[0] / 2), list(range(R.NL)), plane=True, what="via",
+                        clear=max(R.CLEAR, HOLE_CLEAR + size[1] / 2 - size[0] / 2 + 0.01))
         it.obj, it.seg = v, ("via", x, y, size[1])
         self._novia(x, y, size[1] / 2 + VIA[1] / 2 + 0.25)
         if getattr(self, "_vcount", None) is not None:
@@ -677,13 +696,14 @@ class Router:
                     out.update((L, k) for k in R.fit(self.g, L, cells, it.shape, cls, tiny))
         return out
 
-    def route_net(self, net, width, layers=(0, 1, 2, 3), layer_cost=None, via_cost=R.VIA_COST,
+    def route_net(self, net, width, layers=tuple(range(R.NL)), layer_cost=None, via_cost=R.VIA_COST,
                   max_pop=1500000, allow_via=True, bbox_margin=None):
         """Join the net's pieces, the smallest to the rest each time.  A piece that cannot
         be joined is set aside (the others may still reach it) and the rest go on: one
         blocked pad does not leave the whole net unrouted.  True if it ends in one piece."""
         cls = self.cls_for(net, width)
         tries = 0
+        self.regions[net] = []
         stuck = set()                                 # items of pieces that failed as a start
         shut = set()                                  # items of pieces whose own search was walled in
         ok = True
@@ -736,10 +756,16 @@ class Router:
             if path is None:
                 if self.g.last_region:
                     self.region[net] = (cls, self.g.last_region)
+                    self.regions[net].append((cls, self.g.last_region))
                 what = ",".join(sorted(self.items[i].what for i in src if self.items[i].what not in ("track", "via")))
                 self.failed.append((net, "from %s: %s" % (what or "a track", getattr(self.g, "last_why", "?"))))
                 stuck.update(src)
-                if getattr(self.g, "last_why", "").startswith("walled"):
+                # shut in a pocket of its own only if the search stayed in one: a search that ran out of cells after
+                # flooding more than router.REGION of them (last_region is then empty) was not shut in, its goal was.
+                # (2026-11-27, build/trialY2: two nets "walled in" after 2.5 million steps from one pad; the pad at the
+                # other end was the enclosed one, the search from it was skipped as hopeless, no pocket was recorded
+                # and the rip-up pass found nothing to take up.)
+                if getattr(self.g, "last_why", "").startswith("walled") and self.g.last_region:
                     shut.update(src)
                 ok = False
                 continue
@@ -761,7 +787,7 @@ class Router:
                     out[(ref, num)] = xy
         return out
 
-    def route_between(self, net, ga, gb, width, layers=(0, 1, 2, 3), layer_cost=None, allow_via=True,
+    def route_between(self, net, ga, gb, width, layers=tuple(range(R.NL)), layer_cost=None, allow_via=True,
                       max_pop=100000, margin=2.0):
         """Join two given pieces of a net, searching only round them (margin mm): one short
         connection, without the rest of the net's pull.  True if laid; a failure is not recorded."""
@@ -792,10 +818,38 @@ class Router:
         segs, vias = R.simplify(path, self.g.nx, self.g.x0, self.g.y0)
         n0 = len(self.items)
         self._soft_mode = getattr(self.g, "nc", False)
-        try:
+        # A track wider than a via's pad leaves the via at the pad's width for its first grid step. The search checks
+        # every cell of a path for the track's width but the cell a via lands on only for the via; one step on, the
+        # full width is where it was proved to fit. (2026-11-27: four clearance errors on build/trialX5, each the end
+        # of a 0.8 mm bus at a via 0.6 mm from another rail's track or a pad.)
+        if width > VIA[0] + 1e-6 and vias:
+            vset = {(round(x, 3), round(y, 3)) for (x, y) in vias}
+            cut = []
             for (L, x0, y0, x1, y1) in segs:
-                self.track(net, L, (x0, y0), (x1, y1), width)
-                self.items[-1].cls = R.width_class(width)
+                ln = math.hypot(x1 - x0, y1 - y0)
+                step = R.PITCH * (1.4142 if abs(x1 - x0) > 1e-6 and abs(y1 - y0) > 1e-6 else 1.0)
+                a_via = (round(x0, 3), round(y0, 3)) in vset
+                b_via = (round(x1, 3), round(y1, 3)) in vset
+                if ln <= step * (1 if not (a_via and b_via) else 2) + 1e-6 and (a_via or b_via):
+                    cut.append((L, x0, y0, x1, y1, VIA[0]))                 # no longer than the necks themselves
+                    continue
+                ta = step / ln if a_via else 0.0
+                tb = 1.0 - step / ln if b_via else 1.0
+                pa = (x0 + (x1 - x0) * ta, y0 + (y1 - y0) * ta)
+                pb = (x0 + (x1 - x0) * tb, y0 + (y1 - y0) * tb)
+                if a_via:
+                    cut.append((L, x0, y0, pa[0], pa[1], VIA[0]))
+                cut.append((L, pa[0], pa[1], pb[0], pb[1], width))
+                if b_via:
+                    cut.append((L, pb[0], pb[1], x1, y1, VIA[0]))
+        else:
+            cut = [(L, x0, y0, x1, y1, width) for (L, x0, y0, x1, y1) in segs]
+        try:
+            for (L, x0, y0, x1, y1, w_) in cut:
+                self.track(net, L, (x0, y0), (x1, y1), w_)
+                # (a neck is judged as the via it lies in: the negotiation's shared-cell test would otherwise call
+                # the via's own cell a conflict for a 0.45 mm track on every round)
+                self.items[-1].cls = "via" if (w_ < width - 1e-6) else R.width_class(w_)
             for (x, y) in vias:
                 self.via(net, x, y)
                 self.items[-1].cls = "via"
@@ -820,7 +874,13 @@ class Router:
                     sh = it.shape
                     cls = getattr(it, "cls", "thin")
                     if sh[0] == "seg":
-                        cen = g.shape_cells(("seg", sh[1], sh[2], sh[3], sh[4], 0.0), 0.0)
+                        # the cells its centre line runs through: those within 0.036 mm of it. (Until 2026-11-27 the
+                        # radius was 0: the line was sampled every 0.05 mm and a cell counted only where a sample fell
+                        # exactly on its centre, which along a diagonal is at the two ends alone. Two nets crossing in
+                        # the middle of a diagonal run were not seen to share anything, were hardened as they lay,
+                        # and came out of the router shorted: 29 crossings on build/trialW2. 0.036 is over half the
+                        # sampling step and under the 0.071 mm to the cells beside a diagonal.)
+                        cen = g.shape_cells(("seg", sh[1], sh[2], sh[3], sh[4], 0.0), 0.036)
                         lays = list(it.cells)
                     else:
                         cen = g.shape_cells(("disc", sh[1], sh[2], 0.0), 0.0)
@@ -925,6 +985,32 @@ class Router:
         if planned:
             kept = sum(1 for L, ks in edge.items() for k in ks if self.g.keep[L][k])
             out.append("keep:%d cells; layers %s" % (kept, sorted(edge)))
+        return out
+
+    def wall_counts(self, net, cls, region):
+        """{net: how many of its router-laid tracks and vias bound `region`}: which walls make most of a pocket."""
+        n = self.g.nx * self.g.ny
+        nx = self.g.nx
+        edge = {}
+        for st in region:
+            L, k = divmod(st, n)
+            g, kl = self.g.g[(L, cls)], self.g.keep[L]
+            for dk in (1, -1, nx, -nx, nx + 1, nx - 1, -nx + 1, -nx - 1):
+                kk = k + dk
+                if 0 <= kk < n and (g[kk] or kl[kk]):
+                    edge.setdefault(L, set()).add(kk)
+        out = {}
+        for other, ids in self.by_net.items():
+            if other == net:
+                continue
+            c = 0
+            for i in ids:
+                it = self.items[i]
+                if it.routed and it.what != "dead" and any(
+                        edge.get(L) and not edge[L].isdisjoint(ks) for (L, c_), ks in it.stamp.items() if c_ == cls):
+                    c += 1
+            if c:
+                out[other] = c
         return out
 
     # ---- after routing --------------------------------------------------------------

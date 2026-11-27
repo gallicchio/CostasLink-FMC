@@ -31,6 +31,7 @@ clearance to the top pour), trace_gap (the CPWG gap), bcu_clear (the B.Cu pour's
 edge), inner_pads (remove_unused_layers no/yes), pin_below, legs_below, solder_h.  Everything in mm.
 """
 import os
+import sys
 import shutil
 import tempfile
 import numpy as np
@@ -47,19 +48,37 @@ C0 = 2.99792458e8
 # CostasLink-FMC: JLCPCB's JLC06161H-7628, six layers (DroneChirp-ECP5 sim/rf_lines.py STACK6): F.Cu, 0.2104 mm of 7628,
 # In1 (ground), 0.4 mm core, In2, 0.2028 mm prepreg, In3, 0.4 mm core, In4 (ground), 0.2104 mm of 7628, B.Cu. In2 and In3
 # are signal layers whose ground fill reaches the launch: modelled as planes with the same antipad.
-T_PP, T_CORE, T_PP_MID = 0.2104, 0.4, 0.2028
 ER_PREPREG, TD_PREPREG = 4.4, 0.02
 ER_CORE, TD_CORE = 4.6, 0.02
 Z_B = 0.0
-Z_IN4 = Z_B + T_PP
-Z_IN3 = Z_IN4 + T_CORE
-Z_IN2 = Z_IN3 + T_PP_MID
-Z_IN1 = Z_IN2 + T_CORE
-Z_F = Z_IN1 + T_PP
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "gen"))
+import stack as _ST                                                     # noqa: E402
+if _ST.N == 8:
+    # JLC08161H-7628 (docs/research/JLC_8LAYER_STACK.md): four 7628 prepregs of 0.2104 mm and three 0.2 mm cores
+    T_PP, T_CORE = 0.2104, 0.2
+    Z_IN6 = Z_B + T_PP
+    Z_IN5 = Z_IN6 + T_CORE
+    Z_IN4 = Z_IN5 + T_PP
+    Z_IN3 = Z_IN4 + T_CORE
+    Z_IN2 = Z_IN3 + T_PP
+    Z_IN1 = Z_IN2 + T_CORE
+    Z_F = Z_IN1 + T_PP
+    PLANES = [("In1.Cu", Z_IN1), ("In2.Cu", Z_IN2), ("In3.Cu", Z_IN3), ("In4.Cu", Z_IN4), ("In5.Cu", Z_IN5), ("In6.Cu", Z_IN6)]
+    SLABS = [(Z_IN1, Z_F, ER_PREPREG, TD_PREPREG), (Z_IN2, Z_IN1, ER_CORE, TD_CORE), (Z_IN3, Z_IN2, ER_PREPREG, TD_PREPREG),
+             (Z_IN4, Z_IN3, ER_CORE, TD_CORE), (Z_IN5, Z_IN4, ER_PREPREG, TD_PREPREG), (Z_IN6, Z_IN5, ER_CORE, TD_CORE),
+             (Z_B, Z_IN6, ER_PREPREG, TD_PREPREG)]
+else:
+    T_PP, T_CORE, T_PP_MID = 0.2104, 0.4, 0.2028
+    Z_IN4 = Z_B + T_PP
+    Z_IN3 = Z_IN4 + T_CORE
+    Z_IN2 = Z_IN3 + T_PP_MID
+    Z_IN1 = Z_IN2 + T_CORE
+    Z_F = Z_IN1 + T_PP
+    PLANES = [("In1.Cu", Z_IN1), ("In2.Cu", Z_IN2), ("In3.Cu", Z_IN3), ("In4.Cu", Z_IN4)]
+    SLABS = [(Z_IN1, Z_F, ER_PREPREG, TD_PREPREG), (Z_IN2, Z_IN1, ER_CORE, TD_CORE), (Z_IN3, Z_IN2, ER_PREPREG, TD_PREPREG),
+             (Z_IN4, Z_IN3, ER_CORE, TD_CORE), (Z_B, Z_IN4, ER_PREPREG, TD_PREPREG)]
 BOARD_T = 1.6
-PLANES = [("In1.Cu", Z_IN1), ("In2.Cu", Z_IN2), ("In3.Cu", Z_IN3), ("In4.Cu", Z_IN4)]
-SLABS = [(Z_IN1, Z_F, ER_PREPREG, TD_PREPREG), (Z_IN2, Z_IN1, ER_CORE, TD_CORE), (Z_IN3, Z_IN2, ER_PREPREG, TD_PREPREG),
-         (Z_IN4, Z_IN3, ER_CORE, TD_CORE), (Z_B, Z_IN4, ER_PREPREG, TD_PREPREG)]
+ZS = [Z_B] + sorted(z for _, z in PLANES) + [Z_F]          # every copper level, bottom up
 
 # ---- the connector and the footprint
 SMA = dict(drill_signal=1.3, pad_od=2.0, post_xy=2.55, post_drill=1.6, post_pad_od=2.2)
@@ -221,10 +240,9 @@ def build(CSX, FDTD, mesh,
     ptfe.AddCylinder([0, 0, Z_F], [0, 0, z_top], radius=r_o, priority=P_SUB + 1)
 
     # ---- mesh
-    zl = [Z_B, Z_IN4, Z_IN3, Z_IN2, Z_IN1, Z_F]
-    for a, b, n in ((Z_B, Z_IN4, nz_prepreg), (Z_IN4, Z_IN3, nz_core), (Z_IN3, Z_IN2, nz_prepreg), (Z_IN2, Z_IN1, nz_core),
-                    (Z_IN1, Z_F, nz_prepreg)):
-        zl += list(np.linspace(a, b, n))
+    zl = list(ZS)
+    for a, b in zip(ZS, ZS[1:]):
+        zl += list(np.linspace(a, b, nz_prepreg if abs((b - a) - T_PP) < 0.02 else nz_core))
     zl += [Z_F + flange_relief, Z_F + 2 * flange_relief]
     zl += list(np.arange(z_top, Z_F + 1.3 - 1e-9, -res_coax))
     zl += [z_air_bot, z_bot]

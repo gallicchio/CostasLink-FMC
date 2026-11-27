@@ -13,8 +13,8 @@ number it computed itself has not found anything yet.
 
 ## Common brief (prepend to every stage)
 
-You are reviewing **CostasLink-FMC**, a six-layer FMC LPC mezzanine module (120 × 68.5 mm, JLCPCB JLC06161H-7628
-stack, 688 parts, JLCPCB assembly) for a low-latency radio link used in quantum position-verification experiments: one
+You are reviewing **CostasLink-FMC**, an eight-layer FMC LPC mezzanine module (120 × 68.5 mm, JLCPCB JLC08161H-7628
+stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/stack.py`; 690 parts, JLCPCB assembly) for a low-latency radio link used in quantum position-verification experiments: one
 5-6 GHz receiver and one transmitter per module, a MAX2871 synthesizer for each, an ADL5375 I/Q modulator and an
 ADL5380 I/Q demodulator, Mini-Circuits PMA3 amplifiers, PE43711 step attenuators, window comparators (TLV3801) on I and
 Q with DAC thresholds, a 12-bit 80 MS/s ADC, detector inputs and four Pockels-cell trigger outputs (LMG1025), a
@@ -149,9 +149,28 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 
 ## Stage 4: placement, routing, DRC and the manufacturing package
 
+- The gates added on 2026-11-26/27 (DESIGN_NOTES.md 17.6, 17.7), each of which found a fault the others had passed:
+  `tools/pin_distance.py` (every bypass, feedback and switch-node part against the pin it serves),
+  `tools/pair_skew.py` (the two legs of each differential pair: are the limits, 30 ps for the FPGA's transmit pairs
+  and 40 ps for the comparators', the right ones, and is the comparators' exemption sound?),
+  `tools/fastpath_lengths.py`, the placer's list of anchored parts it moved, the fan-out's list of pins it left
+  without a via and why, and the route-alone diagnostic (`COSTASLINK_FASTFREEZE=1 COSTASLINK_DIAG=1`). Run them and
+  read their output; `tools/pin_walls.py <board> U740.24 ...` shows what stands round any pin.
+- What the first full routes showed on 2026-11-27 (DESIGN_NOTES.md 17.8 to 17.11), each worth a second pair of eyes:
+  three measuring tools had been passing without measuring (the latency lengths left out every net with copper on
+  In5; the rails' resistances left out 27 pins; a gate's limit was set where the board stood): are there others?
+  Read `tools/fastpath_lengths.py`, `tools/rail_drop.py` and `sim/aslaid/geom.py` for ways two pieces of copper can
+  be joined that they still do not see. The clock buffer's inputs were redrawn (`sim/clk_edge.py`: is 1.06 Vpp at
+  about 1 V/ns enough, and is the first edge after a rest really inside the pin's limits?). The board in `hardware/`
+  is a full route (`build/trialY2`) carried through four resumes (`COSTASLINK_RESUME`) with three small placement
+  changes: is anything left from a superseded state (run DRC, and look for stubs and unused vias)? The one gate not
+  met is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and
+  what part values would fix it? The PA's output shunt capacitor is now a place, on the as-laid model's word alone.
+- The modulator's drive network is placed by hand (`floorplan.CELLS["U740"]`): is it the mirror image it claims to be
+  on the routed board, and are each pin's node and each joined node as short as the tables in 17.7 say?
 - Run `python3 tools/drc.py` and read every violation and every unconnected item. Run `tools/net_check.py`,
   `tools/pcb_check.py`, `tools/launch_check.py` if they apply. Is the board fully connected? Are the DRC rules
-  (`gen/project.py`, the `.kicad_dru`) right for JLCPCB's six-layer process and do any rules hide a real problem
+  (`gen/project.py`, the `.kicad_dru`) right for JLCPCB's eight-layer process and do any rules hide a real problem
   (exceptions, relaxed clearances)?
 - The planned copper's methods (`gen/copper.py`): are the necks, straight runs, relief windows, escape lanes, ground-to-
   paddle ties, fences and stitching geometrically sound, and did the router's fallbacks leave anything poor (thin RF
@@ -161,15 +180,32 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   rotations and sides (`mfg/jlc_rotation.py`, `PLACEMENT_CHECKS.txt`), the board's options (thickness, copper weights,
   impedance control, via tenting, surface finish) against CLAUDE_PCB.md section 8.
 - Silkscreen and labels: polarity, pin 1, jack names and limits; LEDs switchable off.
+- **The latency path's nets, one by one, on the routed copper** (the author's own review of 2026-11-26,
+  `docs/DESIGN_NOTES.md` section 17, found five faults here that every gate had passed; look for more of the kind).
+  For each net from the demodulator's outputs to the FMC and from the FMC to the modulator's pins
+  (`gen/netclass.py` FAST_PATTERNS, `tools/fastpath_lengths.py`): what drives it and with what impedance; everything
+  that hangs on it and where each part stands along it (a tap's resistor at the net or at its far end; a series or
+  summing resistor at the source or at the load); each branch's length against the edge's rise time; whether it is a
+  terminated line, a source-matched line or neither, and what the step looks like if neither (`sim/tx_line.py` is
+  the pattern); its vias. Check the THS4541's and the TLV3801's layout advice in their data sheets against the
+  cells as placed (`gen/floorplan.py` ARM_CELLS, CMP_Y).
+- **Placement by function**: for each chip, its nearest neighbours and whether any is a source of what it is
+  sensitive to (the two switchers and their inductors, the charge pump, the 80 MHz ADC clock and bus, the 25 MHz
+  references against the comparators' inputs, the VCXO's control, the demodulator's outputs, the thresholds).
+- **Every gate is run by the release**: read `tools/final_checks.py` and `build.py` and list any check script in
+  `tools/`, `tests/` or `sim/` that neither runs (a fault test had failed for a day, unseen, for this reason), and any
+  tool left over from rev A that no longer runs here (`tools/label_check.py` imports a module this repository lacks).
 
 ## Stage 5: the RF layout and the simulations, down to the 3D field solves (two agents)
 
 ### 5a. The field solves
 - **The line:** `sim/xsec.py` (0.30 mm CPWG, 0.25 mm gap, 0.2104 mm of 7628, solder mask; 49.8 Ω). Reproduce it with
   an independent method (a closed form for CPWG with a ground plane, a different 2D solver, or openEMS) and check the
-  stack's numbers against JLCPCB's JLC06161H-7628 table (dielectric constants at 5.8 GHz, copper thickness, mask).
+  stack's numbers against JLCPCB's JLC08161H-7628 table (`docs/research/JLC_8LAYER_STACK.md`: a third party's copy of
+  the calculator's data, to be compared with the order page; dielectric constants at 5.8 GHz, copper thickness, mask).
 - **The launches:** `sim/launch/launch_fmc.py` (the through-hole SMA: why it was rejected) and `sim/launch/endlaunch.py`
-  (the end launch that replaced it: S11 −15.1 dB worst across 4.9-6.0 GHz with all four inner planes voided). For each:
+  (the end launch that replaced it: on the eight-layer stack, all six inner layers voided under the pad and a 0.25 mm
+  taper, S11 −23.1 dB worst across 4.9-6.0 GHz; the taper's length is what moves it, DESIGN_NOTES.md 17.5). For each:
   does the model's geometry match the footprint and the board (`gen/launch_geom.py`, the drawn rule areas in
   `gen/copper.end_launch`, the real connector's drawing: pin 0.76 mm, pads, legs, flange); the mesh (resolution at the
   pin, the pad edges and the void edges; the smallest cell; grading), the ports (where the reference planes are; the

@@ -17,7 +17,11 @@ import devices as D
 import rf_lines as RL
 
 H1 = 0.2104                 # L1 to In1 (JLC06161H-7628: the same top dielectric as rev A's four-layer stack)
-H2 = 0.2104 + 0.4           # L1 to In2 through a void in In1 (six layers: a 0.4 mm core, In2 ground-filled near RF)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "gen"))
+import stack as ST                                                      # noqa: E402
+# L1 to In2 through a void in In1: a 0.2 mm core on eight layers (JLC08161H-7628), 0.4 mm on six; In2 is
+# ground-filled near RF
+H2 = 0.2104 + (0.2 if ST.N == 8 else 0.4)
 HB = 1.6
 EPS = 8.854187817e-12
 ER = 4.4
@@ -125,12 +129,24 @@ def ref_at(pts, layer):
     """per point: (h to the nearest plane under it, the plane's net)"""
     # JLC06161H-7628: F | 0.2104 | In1 | 0.4 | In2 | 0.2028 | In3 | 0.4 | In4 | 0.2104 | B (sim/launch/launch_fmc.py);
     # In1 and In4 solid ground, In2 and In3 signal layers with ground fill (rev A's table was its four-layer stack's)
-    order = {"F.Cu": [("In1.Cu", H1), ("In2.Cu", H2), ("In3.Cu", H2 + 0.2028), ("B.Cu", HB)],
-             "B.Cu": [("In4.Cu", H1), ("In3.Cu", H2), ("In2.Cu", H2 + 0.2028), ("F.Cu", HB)],
-             "In1.Cu": [("F.Cu", H1), ("In2.Cu", 0.4)],
-             "In2.Cu": [("In1.Cu", 0.4), ("In3.Cu", 0.2028), ("In4.Cu", 0.8028)],
-             "In3.Cu": [("In4.Cu", 0.4), ("In2.Cu", 0.2028), ("In1.Cu", 0.8028)],
-             "In4.Cu": [("B.Cu", H1), ("In3.Cu", 0.4)]}[layer]
+    if ST.N == 8:
+        # JLC08161H-7628: F | 0.2104 | In1 | 0.2 | In2 | 0.2104 | In3 | 0.2 | In4 | 0.2104 | In5 | 0.2 | In6 | 0.2104 | B
+        # (docs/research/JLC_8LAYER_STACK.md); In1, In3 and In6 solid ground, In4 the supplies, In2 and In5 signals
+        order = {"F.Cu": [("In1.Cu", H1), ("In2.Cu", H2), ("In3.Cu", H2 + 0.2104), ("B.Cu", HB)],
+                 "B.Cu": [("In6.Cu", H1), ("In5.Cu", H2), ("In4.Cu", H2 + 0.2104), ("F.Cu", HB)],
+                 "In1.Cu": [("F.Cu", H1), ("In2.Cu", 0.2)],
+                 "In2.Cu": [("In1.Cu", 0.2), ("In3.Cu", 0.2104)],
+                 "In3.Cu": [("In2.Cu", 0.2104), ("In4.Cu", 0.2)],
+                 "In4.Cu": [("In3.Cu", 0.2), ("In5.Cu", 0.2104)],
+                 "In5.Cu": [("In6.Cu", 0.2), ("In4.Cu", 0.2104)],
+                 "In6.Cu": [("B.Cu", H1), ("In5.Cu", 0.2)]}[layer]
+    else:
+        order = {"F.Cu": [("In1.Cu", H1), ("In2.Cu", H2), ("In3.Cu", H2 + 0.2028), ("B.Cu", HB)],
+                 "B.Cu": [("In4.Cu", H1), ("In3.Cu", H2), ("In2.Cu", H2 + 0.2028), ("F.Cu", HB)],
+                 "In1.Cu": [("F.Cu", H1), ("In2.Cu", 0.4)],
+                 "In2.Cu": [("In1.Cu", 0.4), ("In3.Cu", 0.2028), ("In4.Cu", 0.8028)],
+                 "In3.Cu": [("In4.Cu", 0.4), ("In2.Cu", 0.2028), ("In1.Cu", 0.8028)],
+                 "In4.Cu": [("B.Cu", H1), ("In3.Cu", 0.4)]}[layer]
     x0, y0 = pts.min(0) - 1
     x1, y1 = pts.max(0) + 1
     out = [(None, None)] * len(pts)

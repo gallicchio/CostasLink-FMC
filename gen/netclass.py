@@ -10,13 +10,22 @@ RF_NETS = {"TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_O
            "U790_HI", "U840_HI", "REFIN_JACK", "REFOUT_JACK", "PPS_JACK", "DETA_JACK", "DETB_JACK", "DETA_DIV",
            "DETB_DIV", "TRIG0_JACK", "TRIG1_JACK", "TRIG2_JACK", "TRIG3_JACK"}
 
+# Of those, the lines that carry pulses and references, not 5 to 6 GHz: the jacks' 50 ohm lines for the detectors, the
+# triggers, the references and the 1 pps. They are laid as 50 ohm lines on the top like the rest but get no via fence
+# (gen/copper.fences): a fence every 1.2 mm is for 5.8 GHz, and across the board's middle it walls every layer.
+PULSE_NETS = {"REFIN_JACK", "REFOUT_JACK", "PPS_JACK", "DETA_JACK", "DETB_JACK", "DETA_DIV", "DETB_DIV",
+              "TRIG0_JACK", "TRIG1_JACK", "TRIG2_JACK", "TRIG3_JACK"}
+
 # The latency legs' nets (docs/research/LATENCY_ESTIMATE.md): the demodulator to the baseband amplifiers to the window
 # comparators to the FMC, the detectors to theirs, the FMC to the trigger drivers and jacks, the FMC's transmit pairs
 # through the drive network into the modulator. Placed close (gen/chip_place.py weighs them like the 50 ohm nets) and
 # routed first (gen/copper.py), because every millimetre is 6-7 ps of the turnaround (tools/fastpath_lengths.py).
 import re as _re
-FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT)[PN]$", r"^[IQ]W\d_[PN]$", r"^SGN_I_[PN]$",
-                 r"^DET_[AB](_HI)?_[PN]$", r"^DET[AB]_(IN|DIV|JACK|HI_D|LO_D|HI_DIV|LO_DIV)$",
+FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT|AMP)[PN]$", r"^[IQ]W\d_[PN]$", r"^SGN_I_[PN]$",
+                 # (the detectors' inputs, not their thresholds: DETx_HI_D, _LO_D, _HI_DIV and _LO_DIV are a DAC's
+                 # levels through 10k and 15k to an amplifier, DC, and were in this list until 2026-11-27: laid first
+                 # and frozen with the latency nets, they walled in a divider resistor's -2.5 V pad)
+                 r"^DET_[AB](_HI)?_[PN]$", r"^DET[AB]_(IN|DIV|JACK)$",
                  r"^TRIG\d(_3V3|_DRV|_JACK)?$", r"^TX[IQ]\d_[PN]$", r"^BB[IQ][PN]$", r"^TX[IQ]_J[PN]$"]
 
 
