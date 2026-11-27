@@ -1047,3 +1047,36 @@ minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
 ## Prompt 32 (2026-11-26)
 
 > Commit and push
+
+## Prompt 33 (2026-11-26)
+
+> Add a discussion of the PLL locking, the Costas locking for when a PRBS is being transmitted (along with constellation plots of that), and a discussion of how the FPGA based locking for this version compare with the hardware locking in the previous version, especially when it comes to pull-in range, locking quality, and false locks. Plots im the README.md are necessary to make this clear. Then commit and push. Do any simulations that are helpful for this.
+
+### Response 33
+
+- **What locks, nested** (`sim/lock/carrier_loop.py`, new): the receive synthesizer multiplies the VCXO by 232 with
+  rev A's loop filter (58 to 151 kHz across the MAX2871's VCO gain, 42 to 50° of margin, the same as rev A's own
+  analysis); the VCXO's control (15 kHz or more); the carrier loop in the FPGA, designed here: 3.1 kHz, 60° of margin
+  with 2 us from sample to DAC, 23 Hz a DAC code at the LO.
+- **No Costas squaring needed**: the grid is centred on the idle, so a PRBS of messages averages to the idle and the
+  received signal keeps a carrier line. Rev A's BPSK had none, so its sign(I) x Q loop had two lock points.
+- **Acquisition as designed**: an FFT of the ADC's samples finds the beat (the carrier 16 to 20 dB above the rest
+  with a 3 x 3 PRBS on), the DAC jumps, a second FFT gives the VCXO's gain, then a phase loop on the mean's angle,
+  then tracking on the idle's samples alone. Simulated from -500 to +550 kHz with the VCXO's gain 0.8 to 1.2 of
+  nominal: locked in 0.8 to 1.5 ms every time but one start (-550 kHz with a VCXO at 0.85, beyond its reach).
+- **Rev A, from its measured drift integrated from each start**: from above, locked in up to 0.17 s; from 15 to
+  125 kHz below, a false lock 43 to 49 kHz below; further, a rail. The widest start two boards can have is +-63 ppm
+  (+-365 kHz: the VCXO's +-50 ppm and the far TCXO's +-13).
+- **Found by the simulation**: tracking every sample's mean turns a 5 x 5 PRBS's Q into 6.5° rms of phase at 3 kHz
+  (2.4° at 300 Hz), the corners moving 0.41 step rms; tracking on the idle's samples gives 0.02° (the DAC's 23 Hz
+  steps alone 0.017°), decision-directed 0.03°. Both trackers have eight false zeros each, so they take over only
+  when the mean's phase agrees, and a watch on the mean sends the loop back to pulling in. A decision-directed handover
+  at 11° had slid off for a millisecond before that rule.
+- Two bugs of mine caught by sanity checks before any number was used: the messages' waveform was drawn as spikes at
+  the edges instead of held levels (the first runs had almost no data in them), and the PRBS's first bits from a small
+  seed were mostly zeros.
+- The trajectory code's chain was factored into `iq_setup`/`iq_receive`/`iq_steps` (`docs/readme_figures.py`); the
+  trajectory figure came out byte-identical.
+- README: a "Locking to the carrier" section with four figures and a comparison table; a specs row. DESIGN_NOTES.md
+  section 16 holds the loop's design for the gateware; SIMULATION_PLAN.md row 11. Not modelled: the oscillators' phase
+  noise (no data), interferers, the level loop.

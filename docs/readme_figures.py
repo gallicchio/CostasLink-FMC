@@ -577,6 +577,75 @@ def lab_snr_db():
     return (TX_PEAK_DBM - IDLE_BELOW_DB - LAB_PATH_DB) - (-174.0 + 10 * math.log10(200e6) + NF_DB)
 
 
+def iq_setup(fc=5.8e9):
+    """The pieces of the board's chain that iq_trajectories and sim/lock share: the transmit pairs and the I and Q
+    copper as routed, the drive network and the modulator, the RF chains as laid (complex, iq_chain), the demodulator
+    and the arms. Times in ns on a 0.01 ns grid of 4096 points; the idle A in steps (step / idle = 0.98)."""
+    import numpy as np
+    d = json.load(open(os.path.join(ROOT, "hardware", "checks", "fastpath_lengths.json")))
+    ps = {r["net"]: r["ps"] for g in d.values() for r in g}
+
+    def pick(pat):
+        v = [p for n, p in ps.items() if re.match(pat, n) and p > 0]
+        return max(v) if v else 0.0
+    S = dict(np=np)
+    S["rxd"] = {ax: (pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax)) * 1e-3 for ax in "IQ"}     # ns
+    S["txd"] = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
+    S["pairs"] = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)]
+                  for ax in "IQ"}
+    rf, rf0 = iq_chain(fc)
+    S["dt"], S["N"] = 0.01, 4096                         # ns
+    S["t"] = np.arange(S["N"]) * S["dt"]
+    f = S["f"] = np.fft.fftfreq(S["N"], S["dt"] * 1e-9)  # Hz
+    S["tx_pole"] = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
+    S["h_rf"] = rf(fc + f) / rf0
+    S["rx_pole"] = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 283e6)
+    S["enbw"] = np.pi / 2 * 390e6 * 283e6 / (390e6 + 283e6)
+    S["A"] = 1.0 / 0.98                                  # the idle, in steps
+    S["T0"] = 1.0                                        # the first pair switches at 1 ns
+    S["d0"] = min(min(S["pairs"]["I"]) + S["txd"]["I"], min(S["pairs"]["Q"]) + S["txd"]["Q"])
+    return S
+
+
+def iq_receive(S, i_move, j_move, hold, sigma=0.0, rng=None):
+    """I and Q at the comparators for a message of (i_move, j_move) steps from the idle, held `hold` ns, then back."""
+    np, t, f, A = S["np"], S["t"], S["f"], S["A"]
+
+    def tx_axis(ax, move):
+        u = np.zeros(S["N"])
+        for dl in S["pairs"][ax]:
+            e = S["T0"] + dl + S["txd"][ax] - S["d0"]
+            u += move / 4.0 * (np.clip((t - e) / 0.3, 0, 1) - np.clip((t - e - hold) / 0.3, 0, 1))
+        return u
+    s_ = (A + tx_axis("I", i_move)) + 1j * tx_axis("Q", j_move)
+    y = np.fft.ifft(np.fft.fft(s_ - A) * S["tx_pole"] * S["h_rf"]) + A   # the step through the RF chains, the idle's
+    out = []                                                                # carrier at the loop's phase
+    for part, ax in ((y.real, "I"), (y.imag, "Q")):
+        base = A if ax == "I" else 0.0
+        X = np.fft.fft(part - base) * S["rx_pole"] * np.exp(-2j * np.pi * f * S["rxd"][ax] * 1e-9)
+        v = np.fft.ifft(X).real + base
+        if sigma:
+            n = np.fft.ifft(np.fft.fft(rng.standard_normal(S["N"])) * S["rx_pole"]).real
+            v = v + n / n.std() * sigma
+        out.append(v)
+    return out
+
+
+def iq_steps(fc=5.8e9):
+    """The received steps, I + jQ less the idle, for one step on I and one on Q: (t in ns, s_I, s_Q), each settled to
+    1 and j by t = T0 + 25 ns and held there after."""
+    S = iq_setup(fc)
+    np, t = S["np"], S["t"]
+    out = []
+    for i, j in ((1, 0), (0, 1)):
+        I, Q = iq_receive(S, i, j, 25.0)
+        s_ = (I - S["A"]) + 1j * Q
+        k = t > S["T0"] + 24.0
+        s_[k] = s_[np.argmax(k) - 1]
+        out.append(s_)
+    return t - S["T0"], out[0], out[1]
+
+
 def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, through iq_chain's stages,
     with the receiver's noise of a demonstration across the lab with rev A's dishes and cables (lab_snr_db: 38 dB in
@@ -588,52 +657,13 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     from matplotlib.lines import Line2D
     plt = _plt()
     rng = np.random.default_rng(seed)
-    d = json.load(open(os.path.join(ROOT, "hardware", "checks", "fastpath_lengths.json")))
-    ps = {r["net"]: r["ps"] for g in d.values() for r in g}
-
-    def pick(pat):
-        v = [p for n, p in ps.items() if re.match(pat, n) and p > 0]
-        return max(v) if v else 0.0
-    rxd = {ax: (pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax)) * 1e-3 for ax in "IQ"}        # ns
-    txd = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
-    pairs = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)] for ax in "IQ"}
-    rf, rf0 = iq_chain(fc)
-    dt, N = 0.01, 4096                                   # ns
-    t = np.arange(N) * dt
-    f = np.fft.fftfreq(N, dt * 1e-9)                     # Hz
-    tx_pole = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
-    h_rf = rf(fc + f) / rf0
-    rx_pole = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 283e6)
-    enbw = np.pi / 2 * 390e6 * 283e6 / (390e6 + 283e6)
-    r_step = 0.98                                        # step / idle
-    A = 1.0 / r_step                                     # the idle, in steps
-    T0 = 1.0                                             # the first pair switches at 1 ns
-    d0 = min(min(pairs["I"]) + txd["I"], min(pairs["Q"]) + txd["Q"])
-
+    S = iq_setup(fc)
+    t, dt, N, enbw, A, T0 = S["t"], S["dt"], S["N"], S["enbw"], S["A"], S["T0"]
     HOLD = 20.0                                          # ns: a message is a brief step, then back to the idle (and
                                                          # the FFT's window then holds the whole pulse: no wrap)
 
-    def tx_axis(ax, move):
-        u = np.zeros(N)
-        for dl in pairs[ax]:
-            e = T0 + dl + txd[ax] - d0
-            u += move / 4.0 * (np.clip((t - e) / 0.3, 0, 1) - np.clip((t - e - HOLD) / 0.3, 0, 1))
-        return u
-
     def receive(i_move, j_move, sigma):
-        s_ = (A + tx_axis("I", i_move)) + 1j * tx_axis("Q", j_move)
-        S = np.fft.fft(s_ - A) * tx_pole * h_rf                       # the step through the RF chains
-        y = np.fft.ifft(S) + A                                         # the idle's carrier, at the loop's phase
-        out = []
-        for part, ax in ((y.real, "I"), (y.imag, "Q")):
-            base = A if ax == "I" else 0.0
-            X = np.fft.fft(part - base) * rx_pole * np.exp(-2j * np.pi * f * rxd[ax] * 1e-9)
-            v = np.fft.ifft(X).real + base
-            if sigma:
-                n = np.fft.ifft(np.fft.fft(rng.standard_normal(N)) * rx_pole).real
-                v = v + n / n.std() * sigma
-            out.append(v)
-        return out
+        return iq_receive(S, i_move, j_move, HOLD, sigma, rng)
     cut = t < T0 + HOLD + 12.0
     out_ = t < T0 + HOLD
     fig, axs = plt.subplots(2, 2, figsize=(12.0, 10.4), gridspec_kw=dict(height_ratios=[1.6, 1.0]))

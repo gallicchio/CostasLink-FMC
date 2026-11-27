@@ -46,6 +46,7 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 | RX jack to a trigger jack | about 7 to 11 ns, est. | |
 | detector jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required (rev A: 11.5 to 15.8, measured) | |
+| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([Locking](#locking-to-the-carrier); rev A: two lock points, a false lock, 2 s by software) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 35.5 to 36.2 dB across 4.8 to 6.2 GHz (35.8 at 5.8), as laid | |
 | transmit gain, modulator to TX jack | 32.9 to 34.8 dB across 4.8 to 6.2 GHz (33.6 at 5.8), as laid | |
@@ -212,6 +213,90 @@ errors, the carrier loop's phase noise, the PA's compression (`docs/readme_figur
 Rev A's measured constellations, and the study of its schemes they came from, are in
 [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`, `bringup/plots/`).
 
+## Locking to the carrier
+
+The receive LO must sit on the far transmitter's carrier, in frequency and in phase. Three stages do it, each well
+inside the next:
+
+| | what it does | bandwidth |
+|---|---|---|
+| the carrier loop, in the FPGA | reads I and Q from the ADC at 80 MS/s; writes the 16-bit DAC (23 Hz a step at the LO) once a microsecond | 3.1 kHz, 60° of margin with 2 us from sample to DAC |
+| the VCXO's control | the DAC through 100 ohm into 10 nF, then the VCXO's modulation input | 15 kHz or more |
+| the receive synthesizer (MAX2871) | multiplies the VCXO's 25 MHz by 232 to the LO; rev A's loop filter, which locked there | 58 to 151 kHz across its VCO's gain, 42 to 50° of margin |
+
+![The closed-loop responses: the carrier loop at 3 kHz inside the VCXO's 15 kHz and the synthesizer's 80 kHz](docs/images/readme_lock_loops.png)
+
+**Why a PRBS needs no Costas loop here.** The grid is centred on the idle, so a PRBS of messages averages to the
+idle: the received signal keeps a line at the carrier however busy the link. Rev A's BPSK had none (+1 and -1 average
+to nothing), so its loop squared the data away, sign(I) x Q, a Costas loop, and so had two lock points, 0° and 180°,
+that nothing could tell apart. This board locks to the line, with one lock point: the idle on +I.
+
+**How it acquires** (simulated; the gateware is to be written to this):
+1. An FFT of 1024 means of 250 ns (+-2 MHz in 256 us) finds the carrier, 16 to 20 dB above anything else with a 3 x 3
+   PRBS on.
+2. The DAC jumps by it; 60 us later a second FFT, and the two give the VCXO's gain (its data sheet gives only the
+   range), so the next jump lands within about 100 Hz.
+3. A phase loop on the angle of every sample's mean pulls in. It has only the one zero.
+4. Once the idle's own samples read the phase within 0.2 rad for 50 us, and the mean's phase over 128 us agrees, the
+   loop tracks on the idle's samples alone: it holds through every symbol. A watch on the mean's phase over 0.5 ms
+   sends it back to step 3 past 0.35 rad.
+
+![Time to lock against the starting offset, rev A measured and this board simulated; the lock points of four detectors](docs/images/readme_lock_pullin.png)
+
+**Pull-in and false locks.** The two ends' oscillators can start up to +-63 ppm apart (+-365 kHz at 5.8 GHz: the
+VCXO's +-50 ppm and the far TCXO's +-13). Rev A's analog loop, from its own measured drift integrated from each start
+(three carriers):
+- from anywhere above the carrier it came down to the lock, in up to 0.17 s;
+- from 15 to 20 kHz below down to 90 to 125 kHz below it parked in a false lock, 43 to 49 kHz below;
+- from further down it ran to its rail and stayed.
+
+Software found it again in about 2 s. This board's loop locks from anywhere in that range, 0.8 to 1.5 ms after the
+carrier appears, with a PRBS on. The one start it missed, -550 kHz, was beyond what that VCXO (at 0.85 of its nominal
+gain) can reach.
+
+On the right of that figure are the detectors' lock points:
+- the angle of the mean has one;
+- the two that track well, the idle's samples alone and decision-directed (each sample against its nearest point,
+  the Costas loop's generalisation), have eight false ones each, where the grid turned by 36 to 135° puts other
+  points in the idle's window or in the wrong cells.
+
+That is why those two are handed the loop only near the lock, and watched while they hold it.
+
+![The receiver's I and Q as a scope's persistence while the loop locks with a 3 x 3 PRBS on, and the frequency and phase against time](docs/images/readme_lock_prbs.png)
+
+**Locking with a PRBS on**, as a scope would show it:
+1. the grid spinning at +250 kHz;
+2. after one jump (a VCXO 15 % stronger than nominal), 36.5 kHz left;
+3. the phase loop taking over at 41°;
+4. locked, 0.03° rms.
+
+It takes 1.13 ms in all.
+
+![A 5 x 5 PRBS locked three ways, as a scope's persistence, and the phase error against the loop's bandwidth](docs/images/readme_lock_quality.png)
+
+**Locking quality.** Tracking every sample's mean takes each message's Q as phase. With a 5 x 5 PRBS and a 3 kHz loop
+that is 6.5° rms, which moves the corner points 0.41 of a step rms against windows +-0.5 wide; a 300 Hz loop still
+leaves 2.4°. Holding through symbols, or deciding each sample against its nearest point, leaves 0.02 to 0.03° rms:
+the DAC's 23 Hz steps (0.017° alone) and the receiver's noise across the lab.
+
+| | rev A: an analog Costas loop, measured | this board: in the FPGA, simulated |
+|---|---|---|
+| detector | sign(I) x Q: a comparator switching the Q arm | the angle of the ADC's samples: their mean to pull in, the idle's alone to track |
+| lock points | two, 0° and 180° | one: the idle on +I |
+| pull-in | from above, in up to 0.17 s; from 15 to 125 kHz below, a false lock; further below, a rail | from anywhere the VCXO reaches, in 0.8 to 1.5 ms |
+| recovery | about 2 s, by software | the gateware's own: about 1 ms |
+| false locks | 43 to 49 kHz below the carrier; an interferer drags it to a rail | none while pulling in; the trackers' false zeros are fenced off by the watch |
+| bandwidth | 2.8 to 4.5 kHz, damping 0.4 to 0.9, both moving with the level | 3.1 kHz at any level: an angle, and a gain the FFT measured |
+| phase error with data on | not measured | 0.02° rms tracking the idle, a 5 x 5 PRBS across the lab |
+| offsets | the Q arm's mid-point 4 to 10 mV from its integrator's reference | read with the carrier off, and subtracted |
+
+Not modelled:
+- the VCXO's and TCXO's phase noise (neither data sheet gives any);
+- interferers (rev A's study of them is its `docs/LOCK.md`);
+- the level loop (the idle's level is taken as held).
+
+The simulation is `sim/lock/carrier_loop.py`; its numbers are in `sim/lock/out/lock.json`.
+
 ## Setting up an experiment with it
 
 [`docs/EXPERIMENT_SETUP.md`](docs/EXPERIMENT_SETUP.md) covers:
@@ -233,7 +318,7 @@ Rev A's measured constellations, and the study of its schemes they came from, ar
 | [`hardware/`](hardware/) | the KiCad project the generators write; [`hardware/checks/`](hardware/checks/) has DRC, ERC and the fast path's lengths |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the whole schematic, drawn from the model by [`gen/draw.py`](gen/draw.py) and read back pin by pin |
 | [`mfg/release/`](mfg/release/) | gerbers, drill, BOM and placement for JLCPCB |
-| [`sim/`](sim/) | the 2D and 3D field solves, the chains as laid, the transmit drive from the FPGA maker's driver models |
+| [`sim/`](sim/) | the 2D and 3D field solves, the chains as laid, the transmit drive from the FPGA maker's driver models, the carrier loop ([`sim/lock/`](sim/lock/)) |
 | [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | every simulation, what it found, and what changed because of it |
 | [`docs/INTERFACES.md`](docs/INTERFACES.md) | every signal on the FMC connector, checked on five carrier sites |
 | [`gateware/`](gateware/) | a constraint file for each carrier site, and the clockless path timed on each |

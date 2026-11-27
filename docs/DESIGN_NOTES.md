@@ -479,3 +479,30 @@ transmit drive network, the loop filters' 820 ohm, 6.8 nF and 160 pF (C0G for th
 Basic one is rated 200 mA, against 1 A); the 35 V 22 uF bulk capacitors (the Basic is 25 V, under twice 12.6 V); the
 1 uH and 4.7 uH power inductors; the green LED (no Basic green 0603 exists). Six codes fewer to load; the order is
 about $25 less (`mfg/cost_estimate.py`: $1,741 to $1,845 delivered for 5 PCBs, 2 assembled).
+
+## 16. The carrier loop in the FPGA: the design the gateware is to follow (2026-11-26)
+
+Simulated in `sim/lock/carrier_loop.py` with the board's parts and chains; the README's "Locking to the carrier" has the
+figures. No hardware changes came of it: the DAC8551, the VCXO, the ADC and rev A's synthesizer filter are enough.
+
+- **Why one lock point.** The grid is centred on the idle, so a PRBS of messages averages to the idle: the received
+  signal keeps a line at the carrier, and the loop locks to it with I > 0. No Costas squaring, no 180° ambiguity.
+- **Acquire.** 250 ns means of the ADC's samples (20 at 80 MS/s), 1024 of them into an FFT (+-2 MHz, 256 us, a Hann
+  window, the peak interpolated). Jump the DAC by the beat over the VCXO's gain; wait 60 us; FFT again. The two
+  readings and the jump give the gain (the data sheet gives the pull range, not the slope or its sign); repeat until
+  the beat is under 2 kHz. Three FFTs from anywhere within +-550 kHz with the gain 0.8 to 1.2 of nominal.
+- **Pull in.** A PI loop on atan2 of each microsecond's mean of the samples: crossover 3 kHz, zero at 750 Hz, its gain
+  divided by the measured VCXO gain so the bandwidth does not depend on the part. One write to the DAC a microsecond;
+  2 us from the samples to the new code.
+- **Track.** On the idle's own samples: each sample within +-0.5 step of the idle on both axes with both neighbours
+  there too. The loop holds through every symbol by itself. Decision-directed (each sample against its nearest point)
+  works as well when locked. Either takes over only once it has read under 0.2 rad for 50 us and the mean's phase over
+  ~128 us is under 0.15 rad: both trackers have eight false zeros (36 to 135° away), the mean has none.
+- **Watch.** While tracking, the mean's phase over ~0.5 ms; past 0.35 rad, back to pulling in. This is the false-lock
+  check PLAN.md 3.5 asks for, done by the gateware in a millisecond instead of rev A's 2 s by software.
+- **What not to do.** Track on every sample's mean with the 5 x 5 grid: its messages' Q becomes phase, 6.5° rms at a
+  3 kHz loop (2.4° at 300 Hz), moving the corner points 0.41 step rms against +-0.5 step windows.
+- **Still open.** The VCXO's and the TCXO's phase noise (neither data sheet gives any) sets how narrow the loop may be;
+  measure it on the first board with the loop held. Interferers: the FFT takes the strongest line within +-2 MHz,
+  so a CW stronger than the carrier there would be acquired; the lock watch does not see that. Check the far end's
+  modulation (the idle's place and the messages' spacing) before declaring lock.
