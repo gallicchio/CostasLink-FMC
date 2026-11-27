@@ -987,3 +987,20 @@ minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
   with the copper as routed (about 9 to 10 ns); a table of the critical paths in copper, leg by leg; the connectors'
   table with the DC jack and the FMC connector; the cost table (5 PCBs, 2 assembled, $1,741 to $1,845 delivered).
 - Committed for Jason to push.
+
+## Prompt 29 (2026-11-26)
+
+> "The schematic" section of the README.md is not helpful. Put some simulations of IQ trajectories there instead.
+
+> (mid-turn) Trajectories for the smaller and larger grids. Then commit and push.
+
+### Response 29
+
+- **The README's schematic crop is replaced by simulated IQ trajectories** (`docs/images/readme_iq.svg`,
+  `docs/readme_figures.py` `iq_trajectories`): from the idle to every message of the 3 x 3 and the 5 x 5 grid, in the
+  comparators' frame (windows at +-0.5 and +-1.5 steps), each axis the sum of its four LVDS pairs' edges with the
+  pairs' and the I and Q paths' delays as routed (I 0.1 ns after Q), through the arms' response (a 4th-order Bessel).
+  At the arms' 100 MHz setting (3.5 ns edge) the 3 x 3 grid decides in 3.5 to 3.6 ns, the 5 x 5 in 3.5 to 4.6 ns; at
+  250 MHz (1.4 ns), 1.5 to 1.6 and 1.5 to 2.0 ns. Off-axis 5 x 5 paths, and 3 x 3 diagonals for the 0.1 ns of skew,
+  cross other messages' windows on the way: the gateware decides when both axes have settled.
+- The schematic PDF is linked from the README's table of files. Committed; pushed if this shell's SSH can.

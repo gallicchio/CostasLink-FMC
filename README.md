@@ -185,14 +185,19 @@ earlier 6-layer order of ours, scaled to this board's 82 cm2; the parts at JLCPC
 Most of it is silicon: thirteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
 assembled board adds about $560 with duty.
 
-## The schematic
+## The received trajectories
 
-![Two of the nine window comparators](docs/images/readme_sch_cmp.png)
+![From the idle to every message of the 3 x 3 and 5 x 5 grids: the received I and Q, simulated](docs/images/readme_iq.svg)
 
-Two of the nine window comparators. Each compares I or Q with its own threshold from a DAC and sends LVDS straight to
-the FPGA. The schematic is drawn by [`gen/draw.py`](gen/draw.py) from the circuit model, then read back through
-KiCad's netlist and compared pin by pin. The whole schematic is
-[`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf).
+Each message is a step from the idle to a point of the grid, on both axes at once; the window comparators decide it
+when the received I and Q settle inside its windows. Simulated with each axis's four LVDS pairs and the I and Q paths
+delayed as routed (I reaches the comparators 0.1 ns after Q) and the arms at their slower 100 MHz setting (a 3.5 ns
+edge): the 3 x 3 grid's eight messages are decided 3.5 to 3.6 ns after the first pair switches, the 5 x 5 grid's 24
+in 3.5 to 4.6 ns, because its outer points must cross the +-1.5 thresholds as well. At the arms' 250 MHz setting
+(a 1.4 ns edge): 1.5 to 1.6 ns, and 1.5 to 2.0 ns. The paths to the 5 x 5 grid's off-axis points cross other
+messages' windows on the way, as a 3 x 3 diagonal does for the 0.1 ns of skew: the gateware decides when both axes
+have settled, not on the first window entered. A model of timing only, not of noise or of the carrier loop
+(`docs/readme_figures.py`, `iq_trajectories`).
 
 ## Setting up an experiment with it
 
@@ -213,6 +218,7 @@ KiCad's netlist and compared pin by pin. The whole schematic is
 | [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) | each block's decisions and their reasons |
 | [`gen/`](gen/) | the circuit model ([`model.py`](gen/model.py), [`blocks.py`](gen/blocks.py), [`parts/`](gen/parts/): each part transcribed from its data sheet with citations), the schematic ([`draw.py`](gen/draw.py)) and the board ([`board.py`](gen/board.py), [`copper.py`](gen/copper.py)), all generated |
 | [`hardware/`](hardware/) | the KiCad project the generators write; [`hardware/checks/`](hardware/checks/) has DRC, ERC and the fast path's lengths |
+| [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the whole schematic, drawn from the model by [`gen/draw.py`](gen/draw.py) and read back pin by pin |
 | [`mfg/release/`](mfg/release/) | gerbers, drill, BOM and placement for JLCPCB |
 | [`sim/`](sim/) | the 2D and 3D field solves, the chains as laid, the transmit drive from the FPGA maker's driver models |
 | [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | every simulation, what it found, and what changed because of it |

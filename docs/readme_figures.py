@@ -537,6 +537,96 @@ def field():
     _save(fig, "readme_field", png=True, dpi=150)
 
 
+def iq_trajectories(fc=100e6, save=True):
+    """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, in the comparators' frame
+    (steps about the idle; windows at +-0.5 and +-1.5: PLAN.md 3.4). Each axis is the sum of its four LVDS pairs'
+    edges (PLAN.md 3.4: five levels from four equal pairs), each pair delayed by its routed copper, and the axes'
+    delays as routed (hardware/checks/fastpath_lengths.json: TX and RX legs of each axis); then the arms' response, a
+    4th-order Bessel low-pass at 100 MHz (the arms' slower setting; it gives the 3.5 ns edge PLAN.md requires). A
+    model of the timing, not of noise or of the carrier loop: the idle sits on +I, the loop's phase error is zero."""
+    import numpy as np
+    from scipy import signal
+    plt = _plt()
+    d = json.load(open(os.path.join(ROOT, "hardware", "checks", "fastpath_lengths.json")))
+    ps = {r["net"]: r["ps"] for g in d.values() for r in g}
+
+    def pick(pat, how=max):
+        v = [p for n, p in ps.items() if re.match(pat, n) and p > 0]
+        return how(v) if v else 0.0
+    rx = {ax: pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax) for ax in "IQ"}
+    tx = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) for ax in "IQ"}
+    pairs = {ax: sorted(np.mean([ps.get("TX%s%d_P" % (ax, k), 0), ps.get("TX%s%d_N" % (ax, k), 0)]) for k in range(4))
+             for ax in "IQ"}
+    delay = {ax: (np.array(pairs[ax]) + tx[ax] + rx[ax]) * 1e-3 for ax in "IQ"}     # ns, a pair each
+    t0 = min(delay["I"].min(), delay["Q"].min())
+    for ax in "IQ":
+        delay[ax] = delay[ax] - t0
+    dt = 0.005                                           # ns
+    b, a_ = signal.bessel(4, 2 * np.pi * fc * 1e-9, analog=True, norm="mag")     # in rad/ns
+    t = np.arange(0, 14, dt)
+    step = signal.lsim((b, a_), np.ones_like(t), t)[1]
+    rise = t[np.argmax(step >= 0.9)] - t[np.argmax(step >= 0.1)]
+
+    def axis(target, ax):
+        # four pairs, each a quarter of the move, each switching at its own routed delay (an LVDS edge, 0.3 ns)
+        u = np.zeros_like(t)
+        for dly in delay[ax]:
+            u += target / 4.0 * np.clip((t - dly) / 0.3, 0, 1)
+        return signal.lsim((b, a_), u, t)[1]
+
+    def cell(v):
+        return np.where(v > 1.5, 2, np.where(v > 0.5, 1, np.where(v >= -0.5, 0, np.where(v >= -1.5, -1, -2))))
+    fig, axs = plt.subplots(1, 2, figsize=(11.6, 5.9))
+    summary = {}
+    for axp, n, name in ((axs[0], 1, "3 x 3 grid: idle and 1 of 8"), (axs[1], 2, "5 x 5 grid: idle and 1 of 24")):
+        lim = n + 0.9
+        for th in (-1.5, -0.5, 0.5, 1.5):
+            if abs(th) < n + 0.6:
+                axp.axvline(th, color=AXIS, lw=0.9, ls=(0, (3, 3)), zorder=1)
+                axp.axhline(th, color=AXIS, lw=0.9, ls=(0, (3, 3)), zorder=1)
+        times = []
+        for i in range(-n, n + 1):
+            for j in range(-n, n + 1):
+                axp.plot(i, j, "o", ms=5.5, color=INK, zorder=4)
+                if i == 0 and j == 0:
+                    continue
+                I, Q = axis(i, "I"), axis(j, "Q")
+                axp.plot(I, Q, color=BLUE, lw=1.6, zorder=2, alpha=0.9)
+                k = np.arange(0, len(t), int(1.0 / dt))
+                axp.plot(I[k], Q[k], ".", ms=4.5, color=BLUE, zorder=3)
+                ok = (cell(I) == i) & (cell(Q) == j)
+                bad = np.where(~ok)[0]
+                kd = bad[-1] + 1 if len(bad) else 0
+                if kd < len(t):
+                    axp.plot(I[kd], Q[kd], "D", ms=6, color=ORANGE, mec=SURFACE, mew=0.8, zorder=5)
+                    times.append(t[kd])
+        axp.plot(0, 0, "o", ms=9, mfc=SURFACE, mec=INK, mew=1.6, zorder=6)
+        axp.annotate("idle", (0, 0), xytext=(0.18, 0.22), fontsize=9, color=INK)
+        axp.set_xlim(-lim, lim); axp.set_ylim(-lim, lim); axp.set_aspect("equal")
+        axp.set_xticks(range(-n, n + 1)); axp.set_yticks(range(-n, n + 1))
+        axp.set_xlabel("I, steps about the idle"); axp.set_ylabel("Q, steps")
+        axp.set_title(name, fontsize=11.5)
+        axp.grid(False)
+        summary[n] = (min(times), max(times))
+        _subtitle(axp, "decided %.1f to %.1f ns after the first pair switches" % summary[n])
+    from matplotlib.lines import Line2D
+    fig.legend(handles=[Line2D([], [], color=BLUE, lw=1.6, marker=".", ms=6, label="received I and Q, a dot every 1 ns"),
+                        Line2D([], [], color=ORANGE, lw=0, marker="D", ms=6, label="enters its own windows to stay: the decision"),
+                        Line2D([], [], color=AXIS, lw=0.9, ls=(0, (3, 3)), label="the comparators' thresholds")],
+               loc="lower center", ncol=3, fontsize=9.2, bbox_to_anchor=(0.5, -0.04))
+    fig.suptitle("From the idle to every message: the received trajectories, simulated", x=0.06, ha="left",
+                 fontsize=12.5, fontweight="bold", color=INK, y=1.0)
+    fig.text(0.06, 0.935, "Arms at %.0f MHz (a %.1f ns edge, 10-90 %%); the four LVDS pairs of each axis and the I and Q "
+             "paths delayed as routed (I %.2f ns after Q)" % (fc / 1e6, rise, (delay["I"].mean() - delay["Q"].mean())),
+             fontsize=9, color=INK2, ha="left")
+    fig.subplots_adjust(top=0.82, bottom=0.17, wspace=0.28)
+    if save:
+        _save(fig, "readme_iq")
+    else:
+        plt.close(fig)
+    return summary, rise
+
+
 def schematic():
     """The first two window comparators, cropped from their sheet (kicad-cli's SVG through Inkscape at 14000 px), and
     the whole schematic as a PDF beside the images."""
@@ -631,6 +721,7 @@ def charts():
     field()
     fastpath()
     schematic()
+    print("iq trajectories:", iq_trajectories())
 
 
 if __name__ == "__main__":
