@@ -103,6 +103,29 @@ hour; the 3 x 3 about 30 dB. `NEXT_BOARD_PLAN.md` 3.1.)
   sealed box at the dish, powered up the coax by the module, no control lines (REVB_DESIGN_SPACE 4.3). It restores
   the whole loss. It is a second, small RF board, designed after the module works.
 
+**Range, with 6 dB held back** for pointing, Fresnel-zone clearance and weather (2026-11-26; the README's table).
+Each distance below is where the signal to noise, 45 dB at 1 km before cables less 20 log(d / 1 km) and the cables'
+loss, falls to the grid's need plus the reserve:
+
+| set-up, the same at both ends | cable lost | 3 x 3 (30 + 6 dB) | 5 x 5 (34 + 6 dB) |
+|---|---|---|---|
+| module at the dish, 1 m of cable, no amplifiers | 0.7 dB | 2.6 km | 1.6 km |
+| module in the lab, 20 m of LMR-400 | 14 dB | 0.55 km | 0.35 km |
+| module in the lab, 20 m of LMR-600 | 9.6 dB | 0.9 km | 0.6 km |
+| a mast unit (PA +20 dBm, LNA) at each dish | 0.7 dB | 2.6 km | 1.6 km |
+| a mast unit with a +27 dBm PA | 0.7 dB, +7 dB | 5.8 km | 3.7 km |
+| a mast unit with a +30 dBm PA | 0.7 dB, +10 dB | 8.2 km | 5.2 km |
+
+**At 3 km (Jason's aim) on the 3 x 3 grid**: the bare module is 1.2 dB short; a +27 dBm mast PA and an LNA leave
+5.8 dB to spare (+30 dBm, 8.8 dB). Without the reserve every range doubles. Dish gain counts twice: 30 dBi dishes
+(about 0.7 m) in place of 24 dBi add 12 dB, the bare module then reaching about 10 km. The 45 dB checks from first
+principles: 107.7 dB of free space at 1 km and 5.8 GHz, +20 dBm and two 24 dBi dishes give -39.7 dBm, about -42 with
+the board's losses; -174 dBm/Hz over 200 MHz with a 3 dB noise figure is -88 dBm. A +27 dBm PA radiates +51 dBm EIRP
+from a 24 dBi dish: the licence's question (`docs/TO_FETCH.md` item 8). The module's antenna jacks already carry each
+mast unit's DC (10 to 15 V from the DC jack, 0.5 A, switched from software: `docs/DESIGN_NOTES.md` section 14), about
+7 W: enough for a +27 to +30 dBm PA and an LNA. Each adds its group delay, a few hundred picoseconds (est), against
+7.6 to 7.8 ns per metre of cable it lets the station keep.
+
 The same unit is where another band would live. A mast unit with a mixer and a local oscillator turns the module's
 3 to 6 GHz ports into an intermediate frequency for 10 GHz or above, and the coax then carries the lower frequency,
 where it loses less (`research/BANDS_AND_ANTENNAS.md`).

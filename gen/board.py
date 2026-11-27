@@ -802,8 +802,8 @@ def holes(board, netinfo):
 
 
 def labels(board, parts):
-    """The DC jack's rating beside it; every SMA's name, direction and limit (gen/jack_labels.py, which finds each a
-    place beside its jack); the board's name and revision on the back, where there is room."""
+    """Every external connector's name, direction and limit (gen/jack_labels.py, which finds each a place beside its
+    connector, on its own face); the board's name and revision on the back, where there is room."""
     import jack_labels
 
     def text(s, x, y, size=1.2, rot=0, layer=pcbnew.F_SilkS):
@@ -817,9 +817,6 @@ def labels(board, parts):
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    if "J350" in parts:
-        b = parts["J350"].box()
-        text("12V 2.5A", min(b[0], F.L - 12) - 3.0, (b[1] + b[3]) / 2, 1.2, 90)
     text("%s rev %s  %s" % (BI.NAME, BI.REV, BI.DATE), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
     for r in jack_labels.place(board, pcbnew, (0.0, 0.0, F.L, F.W)):
         if r[0] == "hidden":

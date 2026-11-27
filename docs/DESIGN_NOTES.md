@@ -402,7 +402,7 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   PMA3-83LN+'s 18 nH input shunt and 39 nH choke, the PMA3-83MP+'s 33 nH choke, 0.3 pF at its pins and 1.7 V on Iadj
   from its own 8 V; the gain blocks on the 5.5 V bus through beads (their minimum is 5.0 V); the ADL5380's ENBL
   grounded (active low); rev A's balun with a 1.5 pF block in each balanced leg. A 1 k pick-off at each chain's end
-  feeds a log detector (AD8317, 52.3 ohm and 47 nF, 500 ohm on TADJ); the transmit one through an absorptive switch
+  feeds a log detector (AD8317, 51 ohm and 47 nF, 500 ohm on TADJ); the transmit one through an absorptive switch
   that can send it, 26 dB down, to a 1 k injection at the LNA's input instead (self-test). **No filter bank** on these
   boards: two SP3T switches before the LNA would cost 1.8 dB of noise figure for filters not chosen, and JLCPCB
   stocks no 5 to 6 GHz filter.
@@ -431,23 +431,51 @@ whose pins are numbered the same way round. The sign this turns over is not seen
 
 ## 14. The jacks and their limits (2026-11-26)
 
-Every SMA says on the top silkscreen what it is, which way the signal goes and the limit it must be kept to
-(`gen/jack_labels.py` writes the labels and finds each a place beside its jack; Jason, Prompt 22). The labels are as
+Every external connector says on the silkscreen of its own face what it is, which way the signal goes and the
+limit it must be kept to (`gen/jack_labels.py` writes the labels and finds each a place beside its connector; Jason,
+Prompts 22 and 28). The labels are as
 short as the room allows; this table is the whole of each.
 
 | jack | label | carries | the limit, and where it comes from |
 |---|---|---|---|
-| J1300, TX antenna (end launch) | TX OUT +20dBm / DC FEED 15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
-| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC FEED 15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
+| J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
+| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
 | J1000, J1050, detectors A and B | DET A IN / -2..+5V | in: 50 ohm (two 24.9 ohm, a divide-by-two), clamped, to two TLV3801 each | **-2 to +5 V at the jack** (PLAN.md 3.6; the clamps behind 100 ohm hold the comparators' inputs). The terminations are 0402s of 62.5 mW: pulses to +5 V, but held DC only to about ±2.5 V |
 | J1100 to J1130, triggers 0 to 3 | TRIG0 / OUT 5V | out: an LMG1025 on 5 V through 2 ohm | about 4.5 V into 50 ohm (its data sheet), for 20 m of foam coax to a Pockels driver's trigger. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603 |
-| J650, REF IN (edge) | REF IN / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm |
-| J670, REF OUT | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
+| J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm |
+| J670, REF OUT | REF OUT / 3.3V CMOS | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J680, 1 PPS in (edge) | 1PPS IN / 2.5-5V | in: 49.9 ohm to ground, 100 ohm into an SN74LVC1G17 on 3.3 V | **2.5 to 5 V at the jack**: VT+ is up to 2.24 V; the input takes 5.5 V (6.5 V absolute). The 0402 termination takes 0.5 W at 5 V: a pulse of up to about 100 ms a second keeps its average at 50 mW, under its 62.5 mW |
-| J350, DC jack | 12V 2.5A | in: the auxiliary supply, through an eFuse | 10 to 15 V (`docs/MODEL_CHECKS.md`, 12V_JACK); it feeds the mast feeds and can feed the whole module |
+| J350, DC jack | DC IN + / 11-15V (0.8 mm text: the only clear patch; 11, not the true 10.5, so that a leading 1 clipped by C205's pad cannot read 0.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 852 mA typical against the standard's 1 A; VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
 arrow points to its jack. Reference designators give way (28 hidden on the current board; the jacks' own among them),
 and the board's name and revision went to the back.
 
+
+## 15. Basic parts where they are good enough (2026-11-26)
+
+JLCPCB charges $2.70 to load each Extended part code, per order, plus 35 % duty on it. Jason, Prompt 27: switch to
+Basic parts where the Extended ones are not needed. Every Extended passive was searched again on JLCPCB that day, and
+each line kept or changed for a stated reason (`gen/passives.json`'s "why" for each).
+
+| line | was | now | why it is good enough |
+|---|---|---|---|
+| 10 pF 0402 (4, the RF amplifiers' bias decoupling) | Murata C0G ±1% | Basic C32949, C0G ±5% | at the chokes' cold end, which a 39 nH choke isolates from the line |
+| 47 pF 0402 (3, self-test and detector taps) | Murata C0G ±1% | Basic C1567, C0G ±5% | DC blocks behind 1 kohm or into the detector's 51 ohm; past self-resonance both makers' 0402s are about 0.35 nH |
+| 2.2 pF 0402 (2, the demodulator's baseband outputs) | ±0.05 pF | Preferred C1559, ±0.25 pF | a pole near 1.4 GHz, far above the 250 MHz arms |
+| 4.7 pF 0402 (2, the fast ADC's input) | ±0.05 pF | Preferred C1569, ±0.25 pF | baseband |
+| 470 pF 0402 (1, the telemetry ADC's input) | C0G | Preferred C1537, X7R | it reads slow DC |
+| 2.2 nF 0402 (4, the eFuses' ITIMER) | C0G | Preferred C1531, X7R | their sheet asks a 4 V rating only (L353); the 2 ms overload blanking becomes about 1.6 to 2.4 ms |
+| 52.3 ohm (2, the log detectors' match) | Extended | 51 ohm, Preferred C25125 | with the AD8317's own input, 48.9 ohm: under 0.1 dB, which calibration takes out |
+| 390 pF 0402 (2, the synthesizers' loop filters) | Murata C0G ±1%, short at JLCPCB | Yageo C541474, C0G ±1% (still Extended) | the same part class; the Murata line had 446 in stock against a 645-piece feeder minimum |
+
+Kept Extended, each because a Basic part would change what the circuit does: the RF chain's high-Q capacitors and
+wire-wound inductors (their makers' measured files are in the cascade) and its 100 pF DC blocks; the regulators',
+eFuses' and power-good dividers (no Basic part at those E96 values; the nearest change a rail or a threshold, and
+5V0_A must stay at 5.0 V or more for the DACs); the THS4541's 402 ohm, the ADC driver's 604 ohm, the PA's bias, the
+transmit drive network, the loop filters' 820 ohm, 6.8 nF and 160 pF (C0G for the loop); the 600 ohm ferrites (the
+Basic one is rated 200 mA, against 1 A); the 35 V 22 uF bulk capacitors (the Basic is 25 V, under twice 12.6 V); the
+1 uH and 4.7 uH power inductors; the green LED (no Basic green 0603 exists). Six codes fewer to load; the order is
+about $25 less (`mfg/cost_estimate.py`: $1,741 to $1,845 delivered for 5 PCBs, 2 assembled).

@@ -876,3 +876,114 @@ Just CostasLink-FMC (Jason, mid-turn). So far:
     references to his other boards;
   - the README's status line no longer says the board is routed and checked: it is in its last routing passes.
 - Then the remote's default README is pulled and merged into this one; Jason pushes.
+
+## Prompt 24 (2026-11-26)
+
+> All of the "for you to judge" are fine to leave in. The 3km will hopefully be possible with external power amplifiers and possibly external LNAs if needed.
+
+### Response 24
+
+- Noted for this and later public repositories: build-machine names, Jason's address where he asks for it, and
+  `~/pcbs/<sibling>` references stay in.
+- **3 km in the link budget** (`docs/ROOF_AND_LAB.md` section 4, est): 9.5 dB more free-space loss than at 1 km leaves
+  about 35.5 dB over an arm's noise once a PA and an LNA at each dish restore the cable's loss: the 3 x 3 grid with
+  5 dB to spare, the 5 x 5 just; bare coax would leave 21.5 dB, too little. A +27 dBm mast PA adds 7 dB, if the
+  licence allows the EIRP. The antenna jacks already feed each mast unit 10 to 15 V at up to 0.5 A. The README has a
+  range row. Not committed (Jason commits or asks).
+
+### Prompt 20, continued (2026-11-26, afternoon)
+
+- **The latency-ordered runs L3 and L4 finished: 35 and 33 nets still in pieces** (the previous best was 40), most in
+  the left third, between the FMC connector, the trigger and detector circuits and their translators.
+- **Both antenna jacks were open on both boards**: the end launch's clearance rule area forbids zone fills over the
+  whole launch, and so kept the taper's own zone empty (a filled area of exactly zero). The generator now draws the
+  taper as a filled copper polygon of the jack's net, and `tools/post_fixups.py` converts a routed board's taper zones
+  the same way; DRC then finds no break on TX_ANT or RX_ANT. Neither the 3D solve nor the cascade could have seen it:
+  both use the intended taper.
+- **The fast path in the copper, measured between the chain's chips and connectors** (`tools/fastpath_lengths.py`
+  no longer counts a branch to a pull-down or to the ADC's tap as the path): about 2.1 ns (L4) and 2.4 ns (L3) of
+  copper on the turnaround, where the floorplan's straight lines give about 0.8 ns and the estimate allowed about 1.
+  The worst leg is the drive network into the modulator, 0.76 to 0.96 ns. The turnaround estimate becomes about 9 to
+  10.4 ns. Routing the latency nets first was not enough: the negotiation ripped and rerouted them round congestion.
+- **Now**: the latency nets are routed first on the nearly empty board, each held within 5 mm of its pins' box, and
+  frozen (`COSTASLINK_FASTFREEZE`; neither negotiation nor rip-up may move them). Four runs since 15:14: F1 (frozen),
+  F2 (frozen, rails on In3), F3 (as F2 with a longer negotiation), F4 (the longer negotiation alone, for comparison).
+  PIDs in `build/trial_pids.txt`.
+
+## Prompt 25 (2026-11-26)
+
+> In the README.md, estimate the range both without any external amplifiers and short cables, then with cables and external amplifiers. Make my 3 km into a real mumber.
+
+### Response 25
+
+- **A Range section in the README** (and the working in `docs/ROOF_AND_LAB.md` section 4), by link budget with 6 dB
+  held back for pointing, Fresnel-zone clearance and weather, the same set-up at both ends:
+  - no external amplifiers: 2.6 km on the 3 x 3 grid (1.6 km on the 5 x 5) with the modules at the dishes on 1 m of
+    cable; 0.55 km (0.35) with the modules in the lab on 20 m of LMR-400, 0.9 km (0.6) on LMR-600;
+  - with a PA and an LNA at each dish (the cable's loss restored): 2.6 km at +20 dBm, **5.8 km at +27 dBm** (3.7 on
+    the 5 x 5), 8.2 km at +30 dBm.
+  - **3 km on the 3 x 3 grid**: 1.2 dB beyond the bare module; 5.8 dB to spare with a +27 dBm PA and an LNA at each
+    dish. 30 dBi dishes (about 0.7 m) instead of 24 dBi would add 12 dB and take the bare module to about 10 km.
+  - Checked from first principles: 107.7 dB of free space at 1 km and 5.8 GHz, -39.7 dBm received before the board's
+    losses (the notes' -42), -88 dBm of noise in 200 MHz with a 3 dB noise figure: 45 to 46 dB at 1 km.
+- Not committed.
+
+## Prompt 26 (2026-11-26)
+
+> What is the current estimated cost breakdown to order 5 PCBs with 2 assembled? Include a line for consigned parts, tariffs, shipping, etc.
+
+### Response 26
+
+`mfg/cost_estimate.py` (new; `build/COST_ESTIMATE.md`): itemised as JLCPCB's cart is, on the fees of ECP5-2ADC-2DAC's
+6-layer cart of 2026-10-09 (same stack-up, ENIG, both sides assembled; the model reproduced that cart to the cent),
+area-scaled lines given as a range until this board's own cart; components from JLCPCB's API with attrition and
+minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
+
+- PCB (5 boards): $72 to $138. PCBA (2 boards): $1,226, of which components $852 (the parts the two boards use are $811;
+  minimum buys add $35), feeder loading $267 (99 Extended codes, 54 of them passives), fixed fees about $107.
+- Consigned: none. One passive line is short (C162100, the 390 pF at C511 and C531: 446 in stock, a 645 feeder
+  minimum): an in-stock 390 pF goes in its place before the order.
+- Duty $454 to $477; shipping $25 to $40. **Total delivered $1,778 to $1,881, about $890 to $940 an assembled board.**
+- Thin stock to watch until the order: ADL5380 (10), PMA3-83MP+ (54), the VCXO (90), THS4541 (111), the FMC
+  connector (129).
+
+## Prompt 27 (2026-11-26)
+
+> If you don't need the Extended parts, and you're quite sure that Basic parts are good enough, switch to basic parts.
+
+### Response 27
+
+- Seven lines moved to Basic or Preferred parts where that changes nothing that matters (`docs/DESIGN_NOTES.md`
+  section 15): the 10 pF bias decoupling and 47 pF tap blocks to Basic C0G ±5%; the 2.2 pF demodulator-output and
+  4.7 pF ADC-input capacitors to Preferred C0G ±0.25 pF; the telemetry ADC's 470 pF and the eFuses' 2.2 nF timers to
+  Preferred X7R; the detectors' 52.3 ohm to a Preferred 51 ohm (a model change: R790, R840; schematic redrawn, the
+  same netlist as the model, the same ERC).
+- The 390 pF loop-filter capacitor, short at JLCPCB (a 645-piece feeder minimum against 446 in stock), is now Yageo's
+  C0G ±1% (C541474, 7,523 in stock): every part is in stock for 2 boards.
+- Kept Extended, with the reason for each: the RF chain's modelled parts, every divider that sets a voltage or a
+  threshold, the analog path's gain and bias resistors, the loop filters, the 1 A ferrites, the 35 V bulk capacitors,
+  the power inductors and the green LED.
+- The estimate is now $1,741 to $1,845 delivered (93 Extended codes, from 99). Not committed.
+
+## Prompt 28 (2026-11-26)
+
+> The external connectors all need to be clearly labeled with their function, whether they are "in" or "out", and preferably their voltages or voltage limits.
+
+> (mid-turn) Especially the SMAs. On README.md, also show a top and bottom render of the board.
+
+> (mid-turn) Then commit and I will push. I am showing someone the latest README.md with the latest renders and numbers and critical paths. The price estimate table should be on the README.md too.
+
+### Response 28
+
+- **Every external connector is labelled** with what it is, in or out, and its limit (`gen/jack_labels.py`, now for
+  both faces): the eleven SMAs (the antennas' DC now "DC OUT 10-15V", so its direction shows; REF IN with its 10 MHz;
+  REF OUT "3.3V CMOS"); the DC jack "DC IN + / 11-15V" (centre positive; 10.5 V is the true floor, and 11 is printed
+  so that a leading 1 clipped by C205's pad cannot read 0.5); the FMC connector, on the back, "FMC LPC / IN 12V, VADJ
+  1.8/2.5V". The DC jack's limits from its circuit: on above 10 V at the eFuse (about 10.5 at the jack), locked out
+  above 15.1 V (about 15.6), 2.5 A, survives 28 V. `docs/DESIGN_NOTES.md` section 14 has the full table.
+- **The shipped board is now L4's** (the latest routed, 33 connections to finish) with the release's fix-ups: the
+  end-launch tapers as copper, the labels, R651 12k and the detectors' 51 ohm.
+- **README**: the top and bottom renders under the opening, with close-ups of the labelled connectors; the turnaround
+  with the copper as routed (about 9 to 10 ns); a table of the critical paths in copper, leg by leg; the connectors'
+  table with the DC jack and the FMC connector; the cost table (5 PCBs, 2 assembled, $1,741 to $1,845 delivered).
+- Committed for Jason to push.

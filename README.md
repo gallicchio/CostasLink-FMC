@@ -5,13 +5,18 @@ Low Latency (~10 ns) 5-6 GHz 3 km Radio Link for Quantum Position Verification
 **One low-latency 5–6 GHz radio link on an FMC card, with photon-detector inputs and Pockels-cell trigger outputs**,
 for quantum position verification. It follows [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2)
 (rev A), which measured 20.4 to 25 ns from its receive jack to its transmit jack. This board is designed for about 8
-to 9 ns.
+to 9 ns; with its copper as routed today, about 9 to 10 ns.
 
 ![The module, rendered by KiCad](docs/images/readme_render_angle.png)
 
+| top: every connector labelled with what it is, in or out, and its limit | bottom: the FMC connector |
+|---|---|
+| ![Top](docs/images/readme_render_top.png) | ![Bottom](docs/images/readme_render_bottom.png) |
+
 Rev A of this board is designed and in its last routing passes for JLCPCB; nothing has been ordered or built yet. The
-renders and the copper map show the latest routed board. Every number below is a simulation or an estimate, beside a
-column for the measurement.
+renders, the copper map and the latency figures are the latest routed board's, which still has 33 connections to
+finish. Every number below is a simulation or an estimate, beside a column for the measurement. Parts with no maker's
+3D model are drawn as plain bodies of their size.
 
 ## Why
 
@@ -37,7 +42,7 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 
 | | simulated or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est. (rev A: 20.4 to 25, measured) | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est.; **9 to 10 ns** with the copper as routed today (rev A: 20.4 to 25, measured) | |
 | RX jack to a trigger jack | about 7 to 11 ns, est. | |
 | detector jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required (rev A: 11.5 to 15.8, measured) | |
@@ -45,6 +50,7 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 | receive gain, RX jack to the demodulator | 35.0 to 35.8 dB across 4.8 to 6.2 GHz, as laid | |
 | transmit gain, modulator to TX jack | 32.9 to 34.5 dB across 4.8 to 6.2 GHz, as laid | |
 | antenna jacks' return loss | 15.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
+| range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [Range](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | 852 mA from the carrier's 12 V (the FMC allows 1 A), 10.2 W typical; or from its own DC jack | |
 | timing inputs | 10 MHz from a GPSDO (+7 to +13 dBm), 1 pps; REF OUT to the next module | |
@@ -54,11 +60,40 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 | board | 120 x 68.5 mm, 6 layers, 688 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks | |
 | enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
 
-## The jacks
+## Range
 
-Each SMA carries its name, its direction and its limit on the silkscreen beside it.
+How far one link reaches at 5.8 GHz, by link budget (est.), for the 3 x 3 grid (idle and 1 of 8) and the 5 x 5:
 
-| jack | direction | keep it within |
+| set-up, the same at both ends | 3 x 3 | 5 x 5 |
+|---|---|---|
+| module at the dish, 1 m of cable, no amplifiers | **2.6 km** | 1.6 km |
+| module in the lab, 20 m of LMR-400 to each dish | 0.55 km | 0.35 km |
+| module in the lab, 20 m of LMR-600 to each dish | 0.9 km | 0.6 km |
+| 20 m of cable; a +20 dBm PA and an LNA at each dish | 2.6 km | 1.6 km |
+| 20 m of cable; a +27 dBm PA and an LNA at each dish | **5.8 km** | 3.7 km |
+| 20 m of cable; a +30 dBm PA and an LNA at each dish | 8.2 km | 5.2 km |
+
+**3 km on the 3 x 3 grid** is 1.2 dB beyond the bare module, and within reach, with 5.8 dB to spare, of a +27 dBm
+amplifier and an LNA at each dish. The module's antenna jacks already carry their DC (10 to 15 V, 0.5 A).
+
+The budget: +20 dBm peak from the module; 24 dBi dishes at both ends (rev A's); free space (107.7 dB at 1 km); the
+receiver's noise in a 200 MHz arm with a 3 dB noise figure, which gives 45 dB of signal to noise at 1 km before any
+cable; 30 dB needed for the 3 x 3 grid and 34 for the 5 x 5 (a false event an hour); and 6 dB held back for pointing,
+Fresnel-zone clearance and weather. Without that reserve every range doubles. Dish gain counts at both ends: 30 dBi
+dishes (about 0.7 m) in place of 24 dBi add 12 dB, and take the bare module to about 10 km. A lab station at one end
+only lands halfway between its rows. Above +20 dBm, the radiated power is a question for the licence. The working is
+in [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
+
+## The connectors
+
+Every connector carries its name, its direction and its limit on the silkscreen beside it; where the parts round a
+jack leave no room, the label stands off and an arrow points to it.
+
+| the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC |
+|---|---|
+| ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
+
+| connector | direction | keep it within |
 |---|---|---|
 | TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when the mast feed is on**: no instrument without a DC block then |
 | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; the mast feed as TX |
@@ -67,6 +102,8 @@ Each SMA carries its name, its direction and its limit on the silkscreen beside 
 | REF IN | in, 50 ohm | 10 MHz sine, +7 to +13 dBm |
 | REF OUT | out | 3.3 V CMOS through 33 ohm: 10 MHz or the 25 MHz TCXO |
 | 1 PPS IN | in, 50 ohm | 2.5 to 5 V |
+| DC jack | in, centre positive | 10.5 to 15 V to run (locked out above about 15.6 V; survives 28 V; a reversed plug sees a diode); 2.5 A limit |
+| FMC connector (back) | in from the carrier | 12 V (852 mA of its 1 A), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 The reasons for each are in [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) section 14.
 
@@ -107,9 +144,46 @@ and narrows into the line's.
 
 ![The latency path's nets and the 50 ohm lines in the routed board](docs/images/readme_fastpath.png)
 
-The nets on the latency path are placed with the same weight as the 50 ohm lines and routed before everything else.
-[`tools/fastpath_lengths.py`](tools/fastpath_lengths.py) measures each leg pin to pin through the copper, vias
-included ([`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)).
+The critical paths, measured pin to pin through the routed copper, vias included, between the chips and connectors
+on each leg ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
+[`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)):
+
+| leg | its longest net | length | vias | delay |
+|---|---|---:|---:|---:|
+| demodulator to the baseband amplifiers | DEM_QLO | 49 mm | 7 | 0.41 ns |
+| amplifiers to the window comparators | I_OUTP | 44 mm | 7 | 0.36 ns |
+| comparators to the FMC (LVDS) | QW2_P | 27 mm | 2 | 0.21 ns |
+| FMC to the transmit drive network | TXQ2_N | 46 mm | 6 | 0.36 ns |
+| drive network into the modulator | TXI_JP | 104 mm | 9 | 0.76 ns |
+| **turnaround's copper, RX to TX** | | | | **2.1 ns** |
+| detector inputs to their comparators | DETA_IN | 31 mm | 4 | 0.24 ns |
+| detector comparators to the FMC | DET_B_HI_P | 20 mm | 2 | 0.16 ns |
+| FMC to the trigger drivers | TRIG1 | 144 mm | 15 | 1.09 ns |
+| trigger drivers to the jacks | TRIG0_JACK | 71 mm | 7 | 0.53 ns |
+
+The floorplan's straight lines would give the turnaround about 0.8 ns of copper, and the estimate allowed about 1 ns:
+the rest is routing detours. Routes now in progress lay every latency net first, on the near-empty board, within
+5 mm of a straight path, and freeze it there; their numbers will replace these.
+
+## What it costs to build
+
+Five bare boards with two assembled by JLCPCB, itemised as their cart is (`mfg/cost_estimate.py`: the fees from an
+earlier 6-layer order of ours, scaled to this board's 82 cm2; the parts at JLCPCB's prices on 2026-11-26):
+
+| | low | high |
+|---|---:|---:|
+| bare boards (5): 6-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $72 | $138 |
+| components for 2 boards (132 lines, with JLCPCB's attrition and minimum buys) | $841 | $841 |
+| loading the 93 Extended part codes ($2.70 each) | $251 | $251 |
+| assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $107 | $107 |
+| consigned parts (every part is in JLCPCB's stock for 2 boards) | $0 | $0 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $445 | $468 |
+| shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
+| **total, delivered** | **$1,741** | **$1,845** |
+| per assembled board | $871 | $922 |
+
+Most of it is silicon: thirteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
+assembled board adds about $560 with duty.
 
 ## The schematic
 
@@ -119,14 +193,6 @@ Two of the nine window comparators. Each compares I or Q with its own threshold 
 the FPGA. The schematic is drawn by [`gen/draw.py`](gen/draw.py) from the circuit model, then read back through
 KiCad's netlist and compared pin by pin. The whole schematic is
 [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf).
-
-## The board
-
-| top | bottom, with the FMC connector |
-|---|---|
-| ![Top](docs/images/readme_render_top.png) | ![Bottom](docs/images/readme_render_bottom.png) |
-
-Parts with no maker's 3D model are drawn as plain bodies of their size (`docs/readme_figures.py`).
 
 ## Setting up an experiment with it
 

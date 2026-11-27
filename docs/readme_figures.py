@@ -184,6 +184,13 @@ def crop_renders():
         out = os.path.join(IMG, "readme_render_%s.png" % name)
         im.save(out, optimize=True)
         print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), im.width, im.height))
+        if name == "top":                       # close-ups of the labelled connectors: the SMA grid, the right edge
+            W, H = im.size
+            for tag, (a, b, c, d) in (("jacks_grid", (0.13, 0.14, 0.80, 0.84)), ("jacks_edge", (0.80, 0.0, 1.0, 1.0))):
+                crop = im.crop((int(a * W), int(b * H), int(c * W), int(d * H)))
+                out = os.path.join(IMG, "readme_render_%s.png" % tag)
+                crop.save(out, optimize=True)
+                print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), crop.width, crop.height))
 
 
 # =====================================================================================================================

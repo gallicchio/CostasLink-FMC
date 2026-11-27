@@ -80,12 +80,12 @@
   "why": "X7R 50V >= 2 x 5.66 V; Basic"
  },
  "C 2n2 0402": {
-  "lcsc": "C2987940",
-  "mpn": "GRM1555C1H222GA01D",
-  "library": "Extended",
-  "stock": 9850,
-  "spec": "2.2nF 50V C0G ±2% 0402",
-  "why": "C0G as required; 50V (>= 10 V floor; 5.5 V across it); no Basic/Preferred C0G at this value, most stock"
+  "lcsc": "C1531",
+  "mpn": "0402B222K500NT",
+  "library": "Preferred",
+  "stock": 743616,
+  "spec": "2.2nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Preferred X7R ±10% (Prompt 27): the eFuses' ITIMER (their sheet asks only a 4 V rating, L353); X7R's tolerance moves the 2 ms overload blanking to about 1.6-2.4 ms"
  },
  "R 100k 0402": {
   "lcsc": "C25741",
@@ -312,12 +312,12 @@
   "why": "Basic; 1% thick film, exact value"
  },
  "C 390p 0402": {
-  "lcsc": "C162100",
-  "mpn": "GRM1555C1H391FA01D",
+  "lcsc": "C541474",
+  "mpn": "CC0402FRNPO9BN391",
   "library": "Extended",
-  "stock": 470,
-  "spec": "390pF 50V C0G ±1% 0402",
-  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V (>= 10 V floor; 5.5 V across it)"
+  "stock": 7523,
+  "spec": "390pF 50V NP0 ±1% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "C0G ±1%, as the Murata GRM1555C1H391FA01D it replaces (2026-11-26: 446 of those in stock against a 645-piece feeder minimum); the synthesizers' loop filters"
  },
  "R 820R 0402": {
   "lcsc": "C2909387",
@@ -472,12 +472,12 @@
   "why": "0 ohm jumper, Basic, 100mW"
  },
  "C 10p 0402": {
-  "lcsc": "C161520",
-  "mpn": "GRM1555C1H100FA01D",
-  "library": "Extended",
-  "stock": 36308,
-  "spec": "10pF 50V C0G ±1% 0402",
-  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V >= 1.5 x 8.16 V"
+  "lcsc": "C32949",
+  "mpn": "CL05C100JB5NNNC",
+  "library": "Basic",
+  "stock": 1740122,
+  "spec": "10pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Basic C0G ±5% (Prompt 27: Basic where good enough): the RF amplifiers' bias decoupling at the chokes' cold end, which a 39 nH choke isolates from the line; tolerance immaterial"
  },
  "L 33n 0603": {
   "lcsc": "C98073",
@@ -504,20 +504,12 @@
   "why": "1% thick film, exact value; no Basic/Preferred part at 3.48kΩ, most stock among Extended"
  },
  "C 47p 0402": {
-  "lcsc": "C393684",
-  "mpn": "GCM1555C1H470FA16D",
-  "library": "Extended",
-  "stock": 10853,
-  "spec": "47pF 50V C0G ±1% 0402",
-  "why": "C0G ±1%, tightest tolerance in stock, Murata GCM; 50V (>= 10 V floor; 5.5 V across it)"
- },
- "R 52R3 0402": {
-  "lcsc": "C5126209",
-  "mpn": "FRC0402F52R3TS",
-  "library": "Extended",
-  "stock": 27896,
-  "spec": "50V 52.3Ω 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "exact 52.3Ω RF match, 1% thick film; no Basic/Preferred part at this value, most stock"
+  "lcsc": "C1567",
+  "mpn": "0402CG470J500NT",
+  "library": "Basic",
+  "stock": 693858,
+  "spec": "47pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Basic C0G ±5% (Prompt 27): DC blocks in the self-test and detector taps, behind 1 kohm or into the detector's 51 ohm; past self-resonance both makers' 0402s are about 0.35 nH"
  },
  "C 47n 0402": {
   "lcsc": "C880605",
@@ -560,12 +552,12 @@
   "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
  },
  "C 2p2 0402": {
-  "lcsc": "C88887",
-  "mpn": "GJM1555C1H2R2WB01D",
-  "library": "Extended",
-  "stock": 18792,
-  "spec": "2.2pF 50V C0G 0402",
-  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+  "lcsc": "C1559",
+  "mpn": "0402CG2R2C500NT",
+  "library": "Preferred",
+  "stock": 134597,
+  "spec": "2.2pF 50V C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Preferred C0G ±0.25 pF (Prompt 27): across the demodulator's baseband outputs, a pole near 1.4 GHz far above the 250 MHz arms"
  },
  "R 604R 0402": {
   "lcsc": "C8369",
@@ -576,12 +568,12 @@
   "why": "1% thick film, exact value; no Basic/Preferred part at 604Ω, most stock among Extended"
  },
  "C 4p7 0402": {
-  "lcsc": "C3862434",
-  "mpn": "GCQ1555C1H4R7WB01D",
-  "library": "Extended",
-  "stock": 1955,
-  "spec": "4.7pF 50V C0G 0402",
-  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GCQ); 50V (>= 10 V floor; 5.5 V across it)"
+  "lcsc": "C1569",
+  "mpn": "0402CG4R7C500NT",
+  "library": "Preferred",
+  "stock": 455382,
+  "spec": "4.7pF 50V C0G 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Preferred C0G ±0.25 pF (Prompt 27): the fast ADC's input filter, baseband"
  },
  "C 150n 0402": {
   "lcsc": "C7393865",
@@ -672,12 +664,12 @@
   "why": "Basic; 1% thick film, exact value"
  },
  "C 470p 0402": {
-  "lcsc": "C117605",
-  "mpn": "GRM1555C1H471FA01D",
-  "library": "Extended",
-  "stock": 2192,
-  "spec": "470pF 50V C0G ±1% 0402",
-  "why": "C0G ±1%, tightest tolerance in stock, Murata GRM; 50V (>= 10 V floor; 5.5 V across it)"
+  "lcsc": "C1537",
+  "mpn": "0402B471K500NT",
+  "library": "Preferred",
+  "stock": 578519,
+  "spec": "470pF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+  "why": "Preferred X7R ±10% (Prompt 27): the telemetry ADC's input, which reads slow DC"
  },
  "L 6n8 0402": {
   "lcsc": "C882467",
@@ -710,5 +702,13 @@
   "stock": 629537,
   "spec": "12kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "Basic; 1% thick film, exact value (REF IN's bias, 2026-11-26)"
+ },
+ "R 51R 0402": {
+  "lcsc": "C25125",
+  "mpn": "0402WGF510JTCE",
+  "library": "Preferred",
+  "stock": 1607002,
+  "spec": "-55℃~+155℃ 50V 51Ω 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface M",
+  "why": "Preferred 1% thick film (Prompt 27): the log detectors' input terminations, 51 ohm in place of 52.3: with the AD8317's own input about 48.9 ohm, under 0.1 dB of level, which is calibrated"
  }
 }

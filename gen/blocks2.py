@@ -254,11 +254,12 @@ def ln_block(c, u, rf_in, rf_out, feed, b):
 
 
 def log_detector(c, u, rf, vout, b):
-    """AD8317: a 52.3 ohm match and two blocks at its input (provisional: the data sheet's figure), VSET to VOUT
-    (measurement mode), TADJ through 500 ohm for 5.8 GHz."""
+    """AD8317: a 51 ohm match and two blocks at its input (the data sheet's figure is 52.3 ohm; 51 is a Preferred part
+    at JLCPCB, and with the detector's own input it is 48.9 ohm: under 0.1 dB, which calibration takes out; Prompt 27),
+    VSET to VOUT (measurement mode), TADJ through 500 ohm for 5.8 GHz."""
     c.add(u, lib.ic("ad8317"), INHI="%s_HI" % u, INLO="%s_LO" % u, VPOS="3V3_A", COMM="GND", EPAD="GND",
           VSET=vout, VOUT=vout, CLPF=None, TADJ="%s_TADJ" % u)
-    c.two("R%d" % b, R("52R3"), rf, "GND")
+    c.two("R%d" % b, R("51R"), rf, "GND")
     c.two("C%d" % b, C("47n"), rf, "%s_HI" % u)                 # 47 nF, "for 1 MHz to 10 GHz" (L705)
     c.two("C%d" % (b + 1), C("47n"), "%s_LO" % u, "GND")
     c.two("R%d" % (b + 1), R("499R"), "%s_TADJ" % u, "GND")

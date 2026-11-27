@@ -109,6 +109,22 @@ def take(R, net, widths, **kw):
     return ok
 
 
+FROZEN = set()      # the latency legs, routed first on the nearly empty board and never ripped (COSTASLINK_FASTFREEZE)
+
+
+def freeze_fast(R, nets, kind, say):
+    """The latency legs (netclass.FAST_PATTERNS) routed before anything but the planned copper and the short hops, each
+    held within 5 mm of its pins' box, and frozen: negotiation never sees them, rip-up never takes them out. Routed
+    first but left negotiable, they came out 1.3 ns longer than the floorplan's straight lines on the boards of
+    2026-11-26 (tools/fastpath_lengths.py), because congestion pushed them round."""
+    fast = sorted([n for n in nets if kind[n] == "sig" and is_fast(n) and R.unrouted(n)], key=lambda n: span(R, n))
+    t1 = time.time()
+    for net in fast:
+        if take(R, net, (SIG_W,), layer_cost=ANY, max_pop=600000, bbox_margin=5.0):
+            FROZEN.add(net)
+    say("copper: %d of %d latency nets routed first and frozen (%.0f s)" % (len(FROZEN), len(fast), time.time() - t1))
+
+
 def repair(R, rounds=2, most=6, depth=1, budget=1200.0):
     """Rip-up and reroute (DroneChirp-ECP5's gen/routes.repair): for each net still in pieces, route it again to see
     the pocket its search was walled into, take out the router's copper of the nets that bound it (`most` at most),
@@ -124,7 +140,8 @@ def repair(R, rounds=2, most=6, depth=1, budget=1200.0):
         if take(R, net, widths, **kw):
             return [net]
         cls, region = R.region.get(net, (None, None))
-        walls = [n for n in R.walls(net, cls, region) if n in SPEC and n not in saved][:most] if region else []
+        walls = [n for n in R.walls(net, cls, region) if n in SPEC and n not in saved and n not in FROZEN][:most] \
+            if region else []
         if not walls or (net, tuple(walls)) in tried:
             return [net]
         tried.add((net, tuple(walls)))
@@ -932,16 +949,35 @@ def end_launch(R, board, B, fp):
     ys = [T(*q)[1] for q in clear + void]
     ridx = {"In2.Cu": 1, "In3.Cu": 3}
     R.keepout(min(xs), min(ys), max(xs), max(ys), [ridx[l] for l in LG.VOID_LAYERS if l in ridx], via=True)
-    # the taper, a zone of the pad's net, and the line's first 0.3 mm
+    # the taper, a filled copper polygon of the pad's net (not a zone: the clearance rule area above forbids zone fills
+    # on the top over the whole launch, the taper's own included, and a zone there stays empty: both antenna jacks
+    # were open on the boards of 2026-11-26), and the line's first 0.3 mm
     taper = [(x_pad + 0.05, -LG.PAD_W / 2), (x_tap, -RF_W / 2), (x_tap, RF_W / 2), (x_pad + 0.05, LG.PAD_W / 2)]
-    R.zone(net, pcbnew.F_Cu, [T(*q) for q in taper], priority=10, clearance=RF_GAP, min_width=0.1, connect="solid",
-           name="launch taper " + ref, item=True)
+    taper_copper(board, net, [T(*q) for q in taper])
+    R._poly_item(net, RT.LIDX[pcbnew.F_Cu], [T(*q) for q in taper])
     R.track(net, 0, T(x_tap + 0.05, 0.0), T(x_tap - LG.STUB, 0.0), RF_W)
     # ground vias down each ground pad
     for sy in (-1, 1):
         for gx in LG.GND_VIAS_X:
             R.via("GND", *T(-gx, sy * LG.PITCH))
     return 1
+
+
+def taper_copper(board, net, pts):
+    """A filled polygon of copper on the top, of the net named, through the board points pts (mm). Shared with
+    tools/post_fixups.py, which turns a routed board's launch-taper zones into these."""
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(pcbnew.SHAPE_T_POLY)
+    s.SetLayer(pcbnew.F_Cu)
+    s.SetFilled(True)
+    s.SetWidth(0)
+    ps = s.GetPolyShape()
+    ps.NewOutline()
+    for x, y in pts:
+        ps.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
+    s.SetNet(board.FindNet(net))
+    board.Add(s)
+    return s
 
 
 def shunt_ground_vias(R, board, kind):
@@ -1177,6 +1213,9 @@ def build(board, fps, data):
     sig = [n for n in nets if kind[n] == "sig"]
     nj, tried = join_near(R, sig)
     say("copper: %d short connections joined first (of %d within %.0f mm)" % (nj, tried, NEAR))
+    if os.environ.get("COSTASLINK_FASTFREEZE") == "1":
+        freeze_fast(R, nets, kind, say)
+
     def rails_stage():
         # 4. the rails
         rails = sorted([n for n in nets if kind[n] == "rail" and R.unrouted(n)], key=lambda n: span(R, n))

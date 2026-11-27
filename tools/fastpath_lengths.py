@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The fast path's copper as routed: every net of the latency legs, its longest pin-to-pin path through the copper
-(not the sum of its branches), the vias on it, and its delay.
+(not the sum of its branches) between the chips and connectors on it (or, on a resistor network's node, between all
+its pads), the vias on it, and its delay.
 
     python3 tools/fastpath_lengths.py [board.kicad_pcb]        default hardware/CostasLink-FMC.kicad_pcb
 
@@ -10,7 +11,8 @@ mask (eps_eff about 3.3: 6.1 ps/mm, sim/xsec.py's table), the inner layers strip
   demodulator outputs to the baseband amplifiers; the amplifiers to the comparators; the comparators' LVDS to the FMC;
   the detector inputs to their comparators and on to the FMC; the FMC to the trigger drivers and on to the jacks;
   the FMC's transmit pairs through the drive network into the modulator.
-Writes hardware/checks/fastpath_lengths.json and prints each group's longest net.
+Writes hardware/checks/fastpath_lengths.json for the shipped board (a trial's beside its board), and prints
+each group's longest net.
 """
 import collections
 import json
@@ -87,12 +89,14 @@ def net_paths(B, net):
             for (ex, ey, w) in ends.get(L, []):
                 if math.hypot(ex - vx, ey - vy) <= v[2] / 2 + w / 2:
                     link(hub, key(L, ex, ey), PS_VIA / 2, 0.0, 1)
-    pads = []
+    pads, chain = [], []
     for p in B["pad"]:
         if p["net"] != net:
             continue
         hub = ("P", p["ref"], p["num"])
         pads.append(hub)
+        if p["ref"][:1] in "UJT":
+            chain.append(hub)
         P = G.pad_poly(p)
         for L in layers:
             if not (L in p["layers"] or p["drill"] or "*.Cu" in p["layers"]):
@@ -100,8 +104,12 @@ def net_paths(B, net):
             for (ex, ey, w) in ends.get(L, []):
                 if G.inside(G.np.array([[ex, ey]]), [P])[0]:
                     link(hub, key(L, ex, ey), 0.0, 0.0)
+    # the latency runs between the chain's parts (chips, connectors, transformers): a branch to a pull-down or to the
+    # ADC's tap costs capacitance, not this path's delay. A net with fewer than two of them (a resistor network's node)
+    # is measured between all its pads
+    ends = chain if len(chain) >= 2 else pads
     worst = (0.0, 0.0, 0)
-    for s in pads:
+    for s in ends:
         dist = {s: (0.0, 0.0, 0)}
         pq = [(0.0, 0.0, 0, s)]
         while pq:
@@ -113,7 +121,7 @@ def net_paths(B, net):
                 if v not in dist or nd < dist[v][0] - 1e-9:
                     dist[v] = (nd, mm + m2, vias + via)
                     heapq.heappush(pq, (nd, mm + m2, vias + via, v))
-        for t in pads:
+        for t in ends:
             if t != s and t in dist and dist[t][0] > worst[0]:
                 worst = dist[t]
     total = sum(math.hypot(s[2] - s[0], s[3] - s[1]) for s in segs)
@@ -138,8 +146,10 @@ def main():
             print("%-44s %2d nets; longest pin-to-pin %-12s %5.1f mm, %d vias, %4.0f ps" % (name, len(rows), n, mm, v, ps))
         else:
             print("%-44s no nets matched" % name)
-    os.makedirs(BI.CHECKS, exist_ok=True)
-    json.dump(out, open(os.path.join(BI.CHECKS, "fastpath_lengths.json"), "w"), indent=1)
+    # the shipped board's lengths go with its checks; a trial board's beside it
+    where = BI.CHECKS if os.path.abspath(pcb) == os.path.abspath(BI.PCB) else os.path.dirname(os.path.abspath(pcb))
+    os.makedirs(where, exist_ok=True)
+    json.dump(out, open(os.path.join(where, "fastpath_lengths.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

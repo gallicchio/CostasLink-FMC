@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-11-26T14:24:26")
+		(date "2026-11-26T16:01:37")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -20630,7 +20630,7 @@
 		)
 		(comp
 			(ref "R790")
-			(value "52R3")
+			(value "51R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -23853,7 +23853,7 @@
 		)
 		(comp
 			(ref "R840")
-			(value "52R3")
+			(value "51R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field

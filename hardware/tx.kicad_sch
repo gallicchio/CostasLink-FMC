@@ -5244,7 +5244,7 @@
 	(symbol (lib_id "CostasLink-FMC:R") (at 60.9600 381.0000 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "b60354d0-2f91-f3c4-4fe8-7ce40c5830d9")
 		(property "Reference" "R790" (at 58.4200 379.7300 90) (effects (font (size 1.27 1.27)) (justify right top)))
-		(property "Value" "52R3" (at 58.4200 382.2700 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "51R" (at 58.4200 382.2700 90) (effects (font (size 1.27 1.27)) (justify right bottom)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 60.9600 381.0000 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Datasheet" "~" (at 60.9600 381.0000 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
 		(property "Description" "" (at 60.9600 381.0000 90) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))

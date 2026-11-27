@@ -67,6 +67,16 @@ def main():
             continue                                   # a track's end in it: it carries something, leave it for DRC
         board.Delete(v)            # not Remove: in KiCad 10's Python a removed item's wrapper, once garbage-collected,
         gone += 1                  # leaves the board corrupt (the next GetFootprints() segfaults)
+    tapers = 0                             # an end launch's taper zone, kept empty by its own rule area: copper instead
+    for z in list(board.Zones()):
+        if z.GetZoneName().startswith("launch taper "):
+            ol = z.Outline().COutline(0)
+            pts = [(mm(ol.CPoint(i).x), mm(ol.CPoint(i).y)) for i in range(ol.PointCount())]
+            import copper
+            copper.taper_copper(board, z.GetNetname(), pts)
+            board.Delete(z)
+            tapers += 1
+    print("post_fixups: %d end-launch tapers as copper polygons (their zones could not fill)" % tapers)
     import jack_labels as JL
     old = JL.remove_old(board, pcbnew)
     back = JL.name_to_back(board, pcbnew, BI.NAME + " rev")
