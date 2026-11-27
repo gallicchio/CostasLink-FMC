@@ -198,7 +198,10 @@ the board's own chains:
 - the TX and RX RF chains as laid, complex, from the routed copper's cascade (1.9 ns of group delay between them);
 - the demodulator's 390 MHz and the arms' 283 MHz;
 - each axis's receive copper;
-- the receiver's noise at each grid's range limit (36 and 40 dB in 200 MHz), twelve runs a message.
+- the receiver's noise of a demonstration across the lab as rev A's was: each board on 10 m of foam coax to a dish,
+  about 16 m of air, 59 dB jack to jack as measured on rev A (less its T/R switches, which this board does not have).
+  With +20 dBm at the 5 x 5 grid's corner, the idle reaches the RX jack at -50 dBm: 38 dB above the noise in 200 MHz,
+  where the 3 x 3 grid needs 30 and the 5 x 5 34. Sixteen runs a message, drawn faintly round the noiseless path.
 
 The out-and-back loops are the transmit pairs' skew as routed: Q's four pairs arrive over 0.29 ns, I's over 0.11, so a
 path leans toward one axis on the way out and the other on the way back. The 3 x 3 grid's messages are decided 4.1 to

@@ -563,10 +563,24 @@ def iq_chain(fc=5.8e9):
     return rf, rf(fc)
 
 
-def iq_trajectories(fc=5.8e9, save=True, runs=12, seed=1):
+# the noise of a demonstration across the lab as rev A's was (CostasLink-PYNQ-Z2, BRINGUP_LOG 4.59): each board on its
+# own 10 m of foam coax (9.4 dB at 5.8 GHz, 4.42) to a dish, about 16 m of air; measured jack to jack 63.0-63.6 dB
+# through rev A's two T/R switch arms (2.2 dB each), so 58.6-59.2 dB without them, as this board has none
+LAB_PATH_DB = 59.0
+TX_PEAK_DBM, IDLE_BELOW_DB = 20.0, 11.0                 # +20 dBm at the 5 x 5 corner; the idle 11 dB under it (PLAN)
+NF_DB = 3.0                                             # the README's range budget's
+
+
+def lab_snr_db():
+    """the idle's signal to noise in 200 MHz across the lab: -50 dBm against -88 dBm, 38 dB"""
+    import math
+    return (TX_PEAK_DBM - IDLE_BELOW_DB - LAB_PATH_DB) - (-174.0 + 10 * math.log10(200e6) + NF_DB)
+
+
+def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, through iq_chain's stages,
-    with the receiver's noise at each grid's range limit (its need plus the 6 dB reserve: 36 and 40 dB in 200 MHz, the
-    README's Range). The idle is the carrier on +I, about one step out: PLAN.md's PA row puts the 5 x 5 corner 11 dB
+    with the receiver's noise of a demonstration across the lab with rev A's dishes and cables (lab_snr_db: 38 dB in
+    200 MHz; the 3 x 3 grid needs 30, the 5 x 5 34, README's Range). The idle is the carrier on +I, about one step out: PLAN.md's PA row puts the 5 x 5 corner 11 dB
     above it, so step / idle = 0.98. Windows at the idle +-0.5 and +-1.5 steps on I, 0 +-0.5 and +-1.5 on Q (PLAN.md
     3.4). Not modelled: the modulator's and demodulator's quadrature errors (a fraction of a degree by their sheets),
     the carrier loop's phase noise, the PA's compression."""
@@ -626,7 +640,7 @@ def iq_trajectories(fc=5.8e9, save=True, runs=12, seed=1):
     summary = {}
     for col, (n, need, name) in enumerate(((1, 30.0, "3 x 3 grid: the idle and 1 of 8"),
                                            (2, 34.0, "5 x 5 grid: the idle and 1 of 24"))):
-        snr = need + 6.0
+        snr = lab_snr_db()
         sigma = A / np.sqrt(10 ** (snr / 10) * 200e6 / enbw)
         axp, axt = axs[0][col], axs[1][col]
         lim = (-n - 0.2 + A - 0.6, A + n + 0.6)
@@ -646,12 +660,12 @@ def iq_trajectories(fc=5.8e9, save=True, runs=12, seed=1):
                     continue
                 for k in range(runs):
                     I, Q = receive(i, j, sigma)
-                    axp.plot(I[cut], Q[cut], color=BLUE, lw=0.45, alpha=0.18, zorder=2)
-                    if k < 2:
+                    axp.plot(I[cut], Q[cut], color=BLUE, lw=0.6, alpha=0.32, zorder=2)
+                    if k < 4:
                         axt.plot(t[cut], I[cut] - A, color=BLUE, lw=0.4, alpha=0.25)
                         axt.plot(t[cut], Q[cut], color=ORANGE, lw=0.4, alpha=0.25)
                 I, Q = receive(i, j, 0.0)
-                axp.plot(I[cut], Q[cut], color=BLUE, lw=1.5, zorder=3)
+                axp.plot(I[cut], Q[cut], color=SEQ[5], lw=0.9, zorder=3)
                 kk = np.arange(0, int((T0 + HOLD + 12) / dt), int(1.0 / dt))
                 axp.plot(I[kk], Q[kk], ".", ms=4, color=INK, zorder=4)
                 ok = (cell(I - A) == i) & (cell(Q) == j)
@@ -671,20 +685,20 @@ def iq_trajectories(fc=5.8e9, save=True, runs=12, seed=1):
         axp.set_title(name, fontsize=11.5)
         axp.grid(False)
         summary[n] = (min(times), max(times))
-        _subtitle(axp, "%.0f dB in 200 MHz (its range limit); decided %.1f to %.1f ns after the first pair switches" % (
-            snr, min(times), max(times)))
+        _subtitle(axp, "%.0f dB in 200 MHz (it needs %.0f); decided %.1f to %.1f ns after the first pair switches" % (
+            snr, need, min(times), max(times)))
         axt.set_xlim(0, T0 + HOLD + 12); axt.set_xlabel("ns"); axt.set_ylabel("steps from the idle")
         axt.set_title("I (blue), Q (orange): each message 20 ns, then back", fontsize=10)
-    fig.legend(handles=[Line2D([], [], color=BLUE, lw=1.5, marker=".", mfc=INK, mec=INK, ms=6, label="without noise, a dot every 1 ns"),
-                        Line2D([], [], color=BLUE, lw=0.6, alpha=0.4, label="%d runs with the receiver's noise" % runs),
+    fig.legend(handles=[Line2D([], [], color=SEQ[5], lw=0.9, marker=".", mfc=INK, mec=INK, ms=6, label="without noise, a dot every 1 ns"),
+                        Line2D([], [], color=BLUE, lw=0.8, alpha=0.5, label="%d runs with the receiver's noise" % runs),
                         Line2D([], [], color=ORANGE, lw=0, marker="D", ms=6, label="enters its own windows to stay"),
                         Line2D([], [], color=AXIS, lw=0.9, ls=(0, (3, 3)), label="the comparators' thresholds")],
                loc="lower center", ncol=4, fontsize=9, bbox_to_anchor=(0.5, -0.01))
     fig.suptitle("From the idle to every message, through the board's own chains (simulated)", x=0.06, ha="left",
                  fontsize=12.5, fontweight="bold", color=INK, y=0.995)
-    fig.text(0.06, 0.968, "%.1f GHz carrier; the transmit drive, the modulator, the TX and RX RF chains as laid (complex), "
-             "the demodulator and the arms; the pairs and the I and Q copper as routed" % (fc / 1e9),
-             fontsize=9, color=INK2, ha="left")
+    fig.text(0.06, 0.968, "%.1f GHz carrier through the board's chains as laid and routed; the noise of a demonstration "
+             "across the lab with rev A's dishes and 10 m cables: %.0f dB jack to jack, the idle at %.0f dBm into the RX jack"
+             % (fc / 1e9, LAB_PATH_DB, TX_PEAK_DBM - IDLE_BELOW_DB - LAB_PATH_DB), fontsize=9, color=INK2, ha="left")
     fig.subplots_adjust(top=0.91, bottom=0.08, hspace=0.32, wspace=0.22)
     if save:
         _save(fig, "readme_iq", png=True, dpi=130)

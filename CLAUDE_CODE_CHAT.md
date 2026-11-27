@@ -1027,3 +1027,23 @@ minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
   3 x 3 grid decided 4.1 to 4.2 ns after the first pair switches, the 5 x 5 in 4.1 to 4.7 ns.
 - The cascade on the shipped board (with the taper fix): receive 35.5 to 36.2 dB across 4.8 to 6.2 GHz, transmit
   32.9 to 34.8; the README and its chains figure are updated.
+
+## Prompt 31 (2026-11-26)
+
+> Add some noise at the level where we would want to test it and demonstrate it across the lab with the antennas and cables that we used in the revA demos.
+
+### Response 31
+
+- **The trajectories' noise is now a demonstration across the lab as rev A's was** (`docs/readme_figures.py`
+  `lab_snr_db`): each board on its 10 m of foam coax (9.4 dB at 5.8 GHz, rev A's BRINGUP_LOG 4.42) to a dish, about
+  16 m of air; rev A measured 63.0-63.6 dB jack to jack through its two T/R switch arms (2.2 dB each, 4.59), so
+  58.6-59.2 dB without them, as this board has none: 59 dB. With +20 dBm at the 5 x 5 corner the idle is +9 dBm at the
+  TX jack and -50 dBm at the RX jack; against -88 dBm of noise in 200 MHz (3 dB noise figure), 38 dB, where the 3 x 3
+  grid needs 30 and the 5 x 5 34. Sixteen noisy runs a message, drawn more strongly than before round a thinner,
+  darker noiseless path; four a message in the time panels.
+- At 38 dB the noise is small (sigma about 0.014 of a step): a haze along each path, the decisions unchanged (4.1 to
+  4.2 ns and 4.1 to 4.7 ns). Not committed.
+
+## Prompt 32 (2026-11-26)
+
+> Commit and push
