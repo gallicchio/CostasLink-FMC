@@ -1004,3 +1004,26 @@ minimum buys; 35 % DDP duty (JLCPCB's tariff table, September 2026).
   250 MHz (1.4 ns), 1.5 to 1.6 and 1.5 to 2.0 ns. Off-axis 5 x 5 paths, and 3 x 3 diagonals for the 0.1 ns of skew,
   cross other messages' windows on the way: the gateware decides when both axes have settled.
 - The schematic PDF is linked from the README's table of files. Committed; pushed if this shell's SSH can.
+
+## Prompt 30 (2026-11-26)
+
+> First of all, I thought idle had to be at a non-zero power so that the PLL can lock on. Second, I was expecting the limited bandwidth to make more whispy and curvy paths on the constellation diagram. Look at CostasLink-PYNQ-Z2 for all of the constellation optimizaton and measurement that took place. Then make the plots in the README.md here look more similar to the measured ones with simulated limited bandwidth and a response actually based on simulation of the TX and RX RF chains.
+
+### Response 30
+
+- **The idle is the carrier, on +I, about one step from zero** (the trajectories had been drawn relative to it, which
+  put it at the origin): PLAN.md's PA row puts the 5 x 5 corner 11 dB above the idle, so step / idle = 0.98.
+- **Rev A's study and measurements**: its `docs/TRAJECTORIES.md` modelled I and Q through identical first-order
+  filters, so its simulated paths were straight; its measured constellations (`bringup/plots/twoscope_*`, the
+  scopes' XY views) bowed and wandered with the sender's 15 % I-to-Q leak at 8.6 degrees, the Q spike as I stepped,
+  and noise. Limited bandwidth alone slows a path along its line; curves need I and Q to differ.
+- **The new simulation** (`docs/readme_figures.py`, `iq_chain` and `iq_trajectories`) goes through the board's own
+  chains: each axis's four LVDS pairs delayed as routed, the drive network and the ADL5375's 750 MHz, the TX and RX RF
+  chains as laid, complex (`sim/aslaid/cascade.py` now also writes each chain's complex response; 1.9 ns of group
+  delay between them), the ADL5380's 390 MHz, the arms as fitted (THS4541 at a gain of 2: 283 MHz) and each axis's
+  receive copper, with the receiver's noise at each grid's range limit (36 and 40 dB in 200 MHz). Each message is a
+  20 ns pulse (an FFT window holding a step to its end had wrapped its falling edge back to the start).
+- **Results**: out-and-back loops from the transmit pairs' skew (Q's four pairs over 0.29 ns, I's over 0.11); the
+  3 x 3 grid decided 4.1 to 4.2 ns after the first pair switches, the 5 x 5 in 4.1 to 4.7 ns.
+- The cascade on the shipped board (with the taper fix): receive 35.5 to 36.2 dB across 4.8 to 6.2 GHz, transmit
+  32.9 to 34.8; the README and its chains figure are updated.

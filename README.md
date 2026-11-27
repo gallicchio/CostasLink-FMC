@@ -47,8 +47,8 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 | detector jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required (rev A: 11.5 to 15.8, measured) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 35.0 to 35.8 dB across 4.8 to 6.2 GHz, as laid | |
-| transmit gain, modulator to TX jack | 32.9 to 34.5 dB across 4.8 to 6.2 GHz, as laid | |
+| receive gain, RX jack to the demodulator | 35.5 to 36.2 dB across 4.8 to 6.2 GHz (35.8 at 5.8), as laid | |
+| transmit gain, modulator to TX jack | 32.9 to 34.8 dB across 4.8 to 6.2 GHz (33.6 at 5.8), as laid | |
 | antenna jacks' return loss | 15.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [Range](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
@@ -187,17 +187,27 @@ assembled board adds about $560 with duty.
 
 ## The received trajectories
 
-![From the idle to every message of the 3 x 3 and 5 x 5 grids: the received I and Q, simulated](docs/images/readme_iq.svg)
+![From the idle to every message of the 3 x 3 and 5 x 5 grids and back, through the board's own chains, simulated](docs/images/readme_iq.png)
 
-Each message is a step from the idle to a point of the grid, on both axes at once; the window comparators decide it
-when the received I and Q settle inside its windows. Simulated with each axis's four LVDS pairs and the I and Q paths
-delayed as routed (I reaches the comparators 0.1 ns after Q) and the arms at their slower 100 MHz setting (a 3.5 ns
-edge): the 3 x 3 grid's eight messages are decided 3.5 to 3.6 ns after the first pair switches, the 5 x 5 grid's 24
-in 3.5 to 4.6 ns, because its outer points must cross the +-1.5 thresholds as well. At the arms' 250 MHz setting
-(a 1.4 ns edge): 1.5 to 1.6 ns, and 1.5 to 2.0 ns. The paths to the 5 x 5 grid's off-axis points cross other
-messages' windows on the way, as a 3 x 3 diagonal does for the 0.1 ns of skew: the gateware decides when both axes
-have settled, not on the first window entered. A model of timing only, not of noise or of the carrier loop
-(`docs/readme_figures.py`, `iq_trajectories`).
+The idle is the carrier, on +I, about one step out from zero: the carrier loop locks to it, and the 5 x 5 grid's corner
+is 11 dB above it, the PA's linear reach. Each message is a 20 ns step from the idle to a point of the grid and back,
+and the window comparators decide it once I and Q have settled inside its windows. The paths are simulated through
+the board's own chains:
+- each axis's four LVDS pairs, delayed as routed;
+- the drive network and the modulator's 750 MHz;
+- the TX and RX RF chains as laid, complex, from the routed copper's cascade (1.9 ns of group delay between them);
+- the demodulator's 390 MHz and the arms' 283 MHz;
+- each axis's receive copper;
+- the receiver's noise at each grid's range limit (36 and 40 dB in 200 MHz), twelve runs a message.
+
+The out-and-back loops are the transmit pairs' skew as routed: Q's four pairs arrive over 0.29 ns, I's over 0.11, so a
+path leans toward one axis on the way out and the other on the way back. The 3 x 3 grid's messages are decided 4.1 to
+4.2 ns after the first pair switches, the 5 x 5 grid's in 4.1 to 4.7 ns: its outer points must cross the +-1.5
+thresholds as well. Paths to off-axis points cross other messages' windows on the way, so the gateware decides when
+both axes have settled, not on the first window entered. Not modelled: the modulator's and demodulator's quadrature
+errors, the carrier loop's phase noise, the PA's compression (`docs/readme_figures.py`, `iq_trajectories`).
+Rev A's measured constellations, and the study of its schemes they came from, are in
+[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`, `bringup/plots/`).
 
 ## Setting up an experiment with it
 

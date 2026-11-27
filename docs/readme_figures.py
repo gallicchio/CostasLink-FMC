@@ -537,94 +537,160 @@ def field():
     _save(fig, "readme_field", png=True, dpi=150)
 
 
-def iq_trajectories(fc=100e6, save=True):
-    """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, in the comparators' frame
-    (steps about the idle; windows at +-0.5 and +-1.5: PLAN.md 3.4). Each axis is the sum of its four LVDS pairs'
-    edges (PLAN.md 3.4: five levels from four equal pairs), each pair delayed by its routed copper, and the axes'
-    delays as routed (hardware/checks/fastpath_lengths.json: TX and RX legs of each axis); then the arms' response, a
-    4th-order Bessel low-pass at 100 MHz (the arms' slower setting; it gives the 3.5 ns edge PLAN.md requires). A
-    model of the timing, not of noise or of the carrier loop: the idle sits on +I, the loop's phase error is zero."""
+def iq_chain(fc=5.8e9):
+    """The board's baseband-to-baseband response, axis by axis, for the trajectories: returns (f, H) where H maps the
+    transmitted (I, Q) to the received (I, Q) at the comparators as a 2 x 2 matrix of complex responses per frequency.
+    Stages, each from its source:
+      the transmit drive: four LVDS pairs an axis (their edges and delays in iq_tx), then the drive network into the
+        modulator's baseband inputs, about 40 ohm into 3 pF (estimate: four 68 ohm legs and the 174/124 ohm divider);
+      ADL5375's baseband, 750 MHz (its sheet, as CostasLink-PYNQ-Z2's sim/trajectories.py took it);
+      the TX and RX RF chains as laid, complex, from sim/aslaid/cascade.py on the routed copper (cascade.json):
+        H_rf(fc + f), normalised at the carrier (the loop takes out its phase, the level loop its gain). An RF response
+        not symmetric about the carrier turns part of I into Q and back: the curvature of the paths;
+      ADL5380's baseband, 390 MHz (its sheet, ADJ open, as fitted);
+      the arms, THS4541 at a gain of 2 (402 / 200 ohm): 850 MHz / noise gain 3 = 283 MHz (GBW over noise gain, rev A's
+        convention; the narrow setting's 0.5 pF and the 400 MHz filter's 2.2 pF are not fitted);
+      each axis's receive copper as routed (fastpath_lengths.json)."""
     import numpy as np
-    from scipy import signal
+    cj = json.load(open(os.path.join(ROOT, "sim", "aslaid", "out", "cascade.json")))
+    fr = np.array(cj["rx"]["f"])
+    hrf = (np.array(cj["tx"]["aslaid_re"]) + 1j * np.array(cj["tx"]["aslaid_im"])) * \
+          (np.array(cj["rx"]["aslaid_re"]) + 1j * np.array(cj["rx"]["aslaid_im"]))
+    mag, ph = np.abs(hrf), np.unwrap(np.angle(hrf))
+
+    def rf(fx):                                         # interpolated in magnitude and unwrapped phase
+        return np.interp(fx, fr, mag) * np.exp(1j * np.interp(fx, fr, ph))
+    return rf, rf(fc)
+
+
+def iq_trajectories(fc=5.8e9, save=True, runs=12, seed=1):
+    """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, through iq_chain's stages,
+    with the receiver's noise at each grid's range limit (its need plus the 6 dB reserve: 36 and 40 dB in 200 MHz, the
+    README's Range). The idle is the carrier on +I, about one step out: PLAN.md's PA row puts the 5 x 5 corner 11 dB
+    above it, so step / idle = 0.98. Windows at the idle +-0.5 and +-1.5 steps on I, 0 +-0.5 and +-1.5 on Q (PLAN.md
+    3.4). Not modelled: the modulator's and demodulator's quadrature errors (a fraction of a degree by their sheets),
+    the carrier loop's phase noise, the PA's compression."""
+    import numpy as np
+    from matplotlib.lines import Line2D
     plt = _plt()
+    rng = np.random.default_rng(seed)
     d = json.load(open(os.path.join(ROOT, "hardware", "checks", "fastpath_lengths.json")))
     ps = {r["net"]: r["ps"] for g in d.values() for r in g}
 
-    def pick(pat, how=max):
+    def pick(pat):
         v = [p for n, p in ps.items() if re.match(pat, n) and p > 0]
-        return how(v) if v else 0.0
-    rx = {ax: pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax) for ax in "IQ"}
-    tx = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) for ax in "IQ"}
-    pairs = {ax: sorted(np.mean([ps.get("TX%s%d_P" % (ax, k), 0), ps.get("TX%s%d_N" % (ax, k), 0)]) for k in range(4))
-             for ax in "IQ"}
-    delay = {ax: (np.array(pairs[ax]) + tx[ax] + rx[ax]) * 1e-3 for ax in "IQ"}     # ns, a pair each
-    t0 = min(delay["I"].min(), delay["Q"].min())
-    for ax in "IQ":
-        delay[ax] = delay[ax] - t0
-    dt = 0.005                                           # ns
-    b, a_ = signal.bessel(4, 2 * np.pi * fc * 1e-9, analog=True, norm="mag")     # in rad/ns
-    t = np.arange(0, 14, dt)
-    step = signal.lsim((b, a_), np.ones_like(t), t)[1]
-    rise = t[np.argmax(step >= 0.9)] - t[np.argmax(step >= 0.1)]
+        return max(v) if v else 0.0
+    rxd = {ax: (pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax)) * 1e-3 for ax in "IQ"}        # ns
+    txd = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
+    pairs = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)] for ax in "IQ"}
+    rf, rf0 = iq_chain(fc)
+    dt, N = 0.01, 4096                                   # ns
+    t = np.arange(N) * dt
+    f = np.fft.fftfreq(N, dt * 1e-9)                     # Hz
+    tx_pole = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
+    h_rf = rf(fc + f) / rf0
+    rx_pole = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 283e6)
+    enbw = np.pi / 2 * 390e6 * 283e6 / (390e6 + 283e6)
+    r_step = 0.98                                        # step / idle
+    A = 1.0 / r_step                                     # the idle, in steps
+    T0 = 1.0                                             # the first pair switches at 1 ns
+    d0 = min(min(pairs["I"]) + txd["I"], min(pairs["Q"]) + txd["Q"])
 
-    def axis(target, ax):
-        # four pairs, each a quarter of the move, each switching at its own routed delay (an LVDS edge, 0.3 ns)
-        u = np.zeros_like(t)
-        for dly in delay[ax]:
-            u += target / 4.0 * np.clip((t - dly) / 0.3, 0, 1)
-        return signal.lsim((b, a_), u, t)[1]
+    HOLD = 20.0                                          # ns: a message is a brief step, then back to the idle (and
+                                                         # the FFT's window then holds the whole pulse: no wrap)
 
-    def cell(v):
-        return np.where(v > 1.5, 2, np.where(v > 0.5, 1, np.where(v >= -0.5, 0, np.where(v >= -1.5, -1, -2))))
-    fig, axs = plt.subplots(1, 2, figsize=(11.6, 5.9))
+    def tx_axis(ax, move):
+        u = np.zeros(N)
+        for dl in pairs[ax]:
+            e = T0 + dl + txd[ax] - d0
+            u += move / 4.0 * (np.clip((t - e) / 0.3, 0, 1) - np.clip((t - e - HOLD) / 0.3, 0, 1))
+        return u
+
+    def receive(i_move, j_move, sigma):
+        s_ = (A + tx_axis("I", i_move)) + 1j * tx_axis("Q", j_move)
+        S = np.fft.fft(s_ - A) * tx_pole * h_rf                       # the step through the RF chains
+        y = np.fft.ifft(S) + A                                         # the idle's carrier, at the loop's phase
+        out = []
+        for part, ax in ((y.real, "I"), (y.imag, "Q")):
+            base = A if ax == "I" else 0.0
+            X = np.fft.fft(part - base) * rx_pole * np.exp(-2j * np.pi * f * rxd[ax] * 1e-9)
+            v = np.fft.ifft(X).real + base
+            if sigma:
+                n = np.fft.ifft(np.fft.fft(rng.standard_normal(N)) * rx_pole).real
+                v = v + n / n.std() * sigma
+            out.append(v)
+        return out
+    cut = t < T0 + HOLD + 12.0
+    out_ = t < T0 + HOLD
+    fig, axs = plt.subplots(2, 2, figsize=(12.0, 10.4), gridspec_kw=dict(height_ratios=[1.6, 1.0]))
     summary = {}
-    for axp, n, name in ((axs[0], 1, "3 x 3 grid: idle and 1 of 8"), (axs[1], 2, "5 x 5 grid: idle and 1 of 24")):
-        lim = n + 0.9
+    for col, (n, need, name) in enumerate(((1, 30.0, "3 x 3 grid: the idle and 1 of 8"),
+                                           (2, 34.0, "5 x 5 grid: the idle and 1 of 24"))):
+        snr = need + 6.0
+        sigma = A / np.sqrt(10 ** (snr / 10) * 200e6 / enbw)
+        axp, axt = axs[0][col], axs[1][col]
+        lim = (-n - 0.2 + A - 0.6, A + n + 0.6)
         for th in (-1.5, -0.5, 0.5, 1.5):
             if abs(th) < n + 0.6:
-                axp.axvline(th, color=AXIS, lw=0.9, ls=(0, (3, 3)), zorder=1)
+                axp.axvline(A + th, color=AXIS, lw=0.9, ls=(0, (3, 3)), zorder=1)
                 axp.axhline(th, color=AXIS, lw=0.9, ls=(0, (3, 3)), zorder=1)
+        axp.axhline(0, color=INK2, lw=0.6, zorder=1)
+        axp.axvline(0, color=INK2, lw=0.6, zorder=1)
         times = []
+
+        def cell(v):
+            return np.where(v > 1.5, 2, np.where(v > 0.5, 1, np.where(v >= -0.5, 0, np.where(v >= -1.5, -1, -2))))
         for i in range(-n, n + 1):
             for j in range(-n, n + 1):
-                axp.plot(i, j, "o", ms=5.5, color=INK, zorder=4)
                 if i == 0 and j == 0:
                     continue
-                I, Q = axis(i, "I"), axis(j, "Q")
-                axp.plot(I, Q, color=BLUE, lw=1.6, zorder=2, alpha=0.9)
-                k = np.arange(0, len(t), int(1.0 / dt))
-                axp.plot(I[k], Q[k], ".", ms=4.5, color=BLUE, zorder=3)
-                ok = (cell(I) == i) & (cell(Q) == j)
-                bad = np.where(~ok)[0]
+                for k in range(runs):
+                    I, Q = receive(i, j, sigma)
+                    axp.plot(I[cut], Q[cut], color=BLUE, lw=0.45, alpha=0.18, zorder=2)
+                    if k < 2:
+                        axt.plot(t[cut], I[cut] - A, color=BLUE, lw=0.4, alpha=0.25)
+                        axt.plot(t[cut], Q[cut], color=ORANGE, lw=0.4, alpha=0.25)
+                I, Q = receive(i, j, 0.0)
+                axp.plot(I[cut], Q[cut], color=BLUE, lw=1.5, zorder=3)
+                kk = np.arange(0, int((T0 + HOLD + 12) / dt), int(1.0 / dt))
+                axp.plot(I[kk], Q[kk], ".", ms=4, color=INK, zorder=4)
+                ok = (cell(I - A) == i) & (cell(Q) == j)
+                bad = np.where(~ok & out_)[0]
                 kd = bad[-1] + 1 if len(bad) else 0
-                if kd < len(t):
+                if kd < N:
                     axp.plot(I[kd], Q[kd], "D", ms=6, color=ORANGE, mec=SURFACE, mew=0.8, zorder=5)
-                    times.append(t[kd])
-        axp.plot(0, 0, "o", ms=9, mfc=SURFACE, mec=INK, mew=1.6, zorder=6)
-        axp.annotate("idle", (0, 0), xytext=(0.18, 0.22), fontsize=9, color=INK)
-        axp.set_xlim(-lim, lim); axp.set_ylim(-lim, lim); axp.set_aspect("equal")
-        axp.set_xticks(range(-n, n + 1)); axp.set_yticks(range(-n, n + 1))
-        axp.set_xlabel("I, steps about the idle"); axp.set_ylabel("Q, steps")
+                    times.append(t[kd] - T0)
+                axp.plot(A + i, j, "o", ms=6, mfc=SURFACE, mec=INK, mew=1.2, zorder=6)
+        axp.plot(A, 0, "o", ms=10, color=BLUE, mec=SURFACE, mew=1.5, zorder=7)
+        axp.annotate("idle: the carrier\nthe loop locks to", (A, 0), xytext=(A + 0.55, -0.32) if n == 1 else (A + 0.2, 0.62),
+                     fontsize=8.6, color=INK, zorder=8, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6),
+                     bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffffd8", edgecolor="none"))
+        axp.annotate("zero carrier", (0, 0), xytext=(0.06, 0.08), fontsize=8, color=INK2)
+        axp.set_xlim(*lim); axp.set_ylim(-n - 0.8, n + 0.8); axp.set_aspect("equal")
+        axp.set_xlabel("I, steps"); axp.set_ylabel("Q, steps")
         axp.set_title(name, fontsize=11.5)
         axp.grid(False)
         summary[n] = (min(times), max(times))
-        _subtitle(axp, "decided %.1f to %.1f ns after the first pair switches" % summary[n])
-    from matplotlib.lines import Line2D
-    fig.legend(handles=[Line2D([], [], color=BLUE, lw=1.6, marker=".", ms=6, label="received I and Q, a dot every 1 ns"),
-                        Line2D([], [], color=ORANGE, lw=0, marker="D", ms=6, label="enters its own windows to stay: the decision"),
+        _subtitle(axp, "%.0f dB in 200 MHz (its range limit); decided %.1f to %.1f ns after the first pair switches" % (
+            snr, min(times), max(times)))
+        axt.set_xlim(0, T0 + HOLD + 12); axt.set_xlabel("ns"); axt.set_ylabel("steps from the idle")
+        axt.set_title("I (blue), Q (orange): each message 20 ns, then back", fontsize=10)
+    fig.legend(handles=[Line2D([], [], color=BLUE, lw=1.5, marker=".", mfc=INK, mec=INK, ms=6, label="without noise, a dot every 1 ns"),
+                        Line2D([], [], color=BLUE, lw=0.6, alpha=0.4, label="%d runs with the receiver's noise" % runs),
+                        Line2D([], [], color=ORANGE, lw=0, marker="D", ms=6, label="enters its own windows to stay"),
                         Line2D([], [], color=AXIS, lw=0.9, ls=(0, (3, 3)), label="the comparators' thresholds")],
-               loc="lower center", ncol=3, fontsize=9.2, bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle("From the idle to every message: the received trajectories, simulated", x=0.06, ha="left",
-                 fontsize=12.5, fontweight="bold", color=INK, y=1.0)
-    fig.text(0.06, 0.935, "Arms at %.0f MHz (a %.1f ns edge, 10-90 %%); the four LVDS pairs of each axis and the I and Q "
-             "paths delayed as routed (I %.2f ns after Q)" % (fc / 1e6, rise, (delay["I"].mean() - delay["Q"].mean())),
+               loc="lower center", ncol=4, fontsize=9, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("From the idle to every message, through the board's own chains (simulated)", x=0.06, ha="left",
+                 fontsize=12.5, fontweight="bold", color=INK, y=0.995)
+    fig.text(0.06, 0.968, "%.1f GHz carrier; the transmit drive, the modulator, the TX and RX RF chains as laid (complex), "
+             "the demodulator and the arms; the pairs and the I and Q copper as routed" % (fc / 1e9),
              fontsize=9, color=INK2, ha="left")
-    fig.subplots_adjust(top=0.82, bottom=0.17, wspace=0.28)
+    fig.subplots_adjust(top=0.91, bottom=0.08, hspace=0.32, wspace=0.22)
     if save:
-        _save(fig, "readme_iq")
+        _save(fig, "readme_iq", png=True, dpi=130)
     else:
         plt.close(fig)
-    return summary, rise
+    return summary
 
 
 def schematic():

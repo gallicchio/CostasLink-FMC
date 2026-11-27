@@ -238,6 +238,20 @@ def rx_gain(c, load):
     return np.array(out)
 
 
+def rx_complex(c, load):
+    """the receive chain's complex voltage gain into the demodulator, normalised so that |h|^2 is rx_gain's transducer
+    gain: for the trajectories' baseband model (docs/readme_figures.py), where the phase across the band matters"""
+    node, z0 = c.ports["RXANT"]
+    out = []
+    for f in F_ALL:
+        V = c.drive_port(f, "RXANT")
+        a, b = load
+        vd = V[a] - (V[b] if b != "0" else 0.0)
+        p_av = abs(2.0) ** 2 / (8 * z0)
+        out.append(vd / math.sqrt(2 * D.ADL5380_RDIFF * p_av))
+    return np.array(out)
+
+
 # ---- transmit ----
 def tx_aslaid():
     clip_launches()
@@ -275,6 +289,20 @@ def tx_reference(lines=True):
     run_line(c, "D0", "D1", L[3])
     jack(c, "TXANT", "D1")
     return c
+
+
+def tx_complex(c):
+    """the transmit chain's complex voltage gain from the modulator to the antenna port, normalised as tx_gain (the
+    source current's own phase taken out)"""
+    node, If = c.srcs["MOD"]
+    n, z0 = c.ports["TXANT"]
+    out = []
+    for f in F_ALL:
+        i = If(f)
+        V = c.solve(f, {node: i})
+        p_av = 1.0 / (8 * D.adl5375_zout(f).real)
+        out.append(V[n] / (i / abs(i)) / math.sqrt(2 * z0 * p_av))
+    return np.array(out)
 
 
 def tx_gain(c):
@@ -338,14 +366,18 @@ def main():
     g, r = rx_gain(ca, load), rx_gain(cr, lr)
     r0 = rx_gain(*rx_reference(lines=False))
     print("receive path: %s mm of line between the stages" % "+".join("%.1f" % path_mm(a, b) for a, b in PATHS["rx"]))
+    h = rx_complex(ca, load)
     out["rx"] = dict(f=F_ALL.tolist(), aslaid=g.tolist(), reference=r.tolist(), at_pins=r0.tolist(),
+                     aslaid_re=h.real.tolist(), aslaid_im=h.imag.tolist(),
                      verdict=judge("receive chain", g, r, r0, sum(path_mm(a, b) for a, b in PATHS["rx"])))
     ca, info = tx_aslaid()
     cr = tx_reference()
     g, r = tx_gain(ca), tx_gain(cr)
     r0 = tx_gain(tx_reference(lines=False))
     print("transmit path: %s mm of line between the stages" % "+".join("%.1f" % path_mm(a, b) for a, b in PATHS["tx"]))
+    h = tx_complex(ca)
     out["tx"] = dict(f=F_ALL.tolist(), aslaid=g.tolist(), reference=r.tolist(), at_pins=r0.tolist(),
+                     aslaid_re=h.real.tolist(), aslaid_im=h.imag.tolist(),
                      verdict=judge("transmit chain", g, r, r0, sum(path_mm(a, b) for a, b in PATHS["tx"])))
     b = os.environ.get("ASLAID_PCB", "hardware/CostasLink-FMC.kicad_pcb")
     out["_board"] = os.path.relpath(os.path.abspath(b), ROOT) if os.path.isabs(b) else b   # no place on one machine
