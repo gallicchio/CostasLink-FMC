@@ -1,10 +1,10 @@
 {
  "board": "hardware/CostasLink-FMC.kicad_pcb",
  "covered_when_fitted": [],
- "dots": 31,
- "looked_at": 98,
- "marked": 80,
- "need": 80,
+ "dots": 35,
+ "looked_at": 102,
+ "marked": 84,
+ "need": 84,
  "none": [],
  "parts": {
   "D1000": {
@@ -79,6 +79,38 @@
    "side": "F",
    "verdict": "its pads fit one way only"
   },
+  "RN700": {
+   "footprint": "R_Array_Convex_4x0402",
+   "mark_mm2": 0.2,
+   "pin1": "1",
+   "seen_mm2": 0.2,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "RN701": {
+   "footprint": "R_Array_Convex_4x0402",
+   "mark_mm2": 0.2,
+   "pin1": "1",
+   "seen_mm2": 0.2,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "RN720": {
+   "footprint": "R_Array_Convex_4x0402",
+   "mark_mm2": 0.2,
+   "pin1": "1",
+   "seen_mm2": 0.2,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "RN721": {
+   "footprint": "R_Array_Convex_4x0402",
+   "mark_mm2": 0.2,
+   "pin1": "1",
+   "seen_mm2": 0.2,
+   "side": "B",
+   "verdict": "mark"
+  },
   "T850": {
    "footprint": "Balun_TDK_HHM1907B1",
    "mark_mm2": 0.273,
@@ -97,9 +129,9 @@
   },
   "U1001": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
@@ -121,17 +153,17 @@
   },
   "U1050": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U1051": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
@@ -377,9 +409,9 @@
   },
   "U340": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.234,
+   "mark_mm2": 0.257,
    "pin1": "1",
-   "seen_mm2": 0.234,
+   "seen_mm2": 0.257,
    "side": "F",
    "verdict": "mark"
   },
@@ -508,7 +540,7 @@
    "mark_mm2": 0.144,
    "pin1": "1",
    "seen_mm2": 0.144,
-   "side": "F",
+   "side": "B",
    "verdict": "mark"
   },
   "U650": {
@@ -524,7 +556,7 @@
    "mark_mm2": 0.222,
    "pin1": "1",
    "seen_mm2": 0.222,
-   "side": "F",
+   "side": "B",
    "verdict": "mark"
   },
   "U665": {
@@ -673,49 +705,49 @@
   },
   "U901": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U902": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U903": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U904": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U905": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
   "U906": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
@@ -729,9 +761,9 @@
   },
   "U908": {
    "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
+   "mark_mm2": 0.234,
    "pin1": "1",
-   "seen_mm2": 0.257,
+   "seen_mm2": 0.234,
    "side": "F",
    "verdict": "mark"
   },
@@ -788,11 +820,11 @@
    "mark_mm2": 0.834,
    "pin1": "1",
    "seen_mm2": 0.834,
-   "side": "F",
+   "side": "B",
    "verdict": "mark"
   }
  },
  "printed_over": [],
- "references_not_printed": 304,
- "references_printed": 392
+ "references_not_printed": 297,
+ "references_printed": 391
 }

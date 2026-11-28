@@ -314,6 +314,25 @@
         "clearance": 0.09,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.2,
+        "diff_pair_width": 0.12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Pair",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.12,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.09,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
         "diff_pair_width": 0.4,
         "line_style": 0,
         "microvia_diameter": 0.3,
@@ -553,6 +572,198 @@
       {
         "netclass": "RF",
         "pattern": "U840_HI"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DEM_IHI"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DEM_ILO"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DEM_QHI"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DEM_QLO"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_A_HI_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_A_HI_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_A_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_A_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_B_HI_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_B_HI_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_B_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DET_B_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW1_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW1_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW2_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW2_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW3_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW3_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW4_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IW4_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW1_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW1_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW2_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW2_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW3_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW3_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW4_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "QW4_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "REF_CLK_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "REF_CLK_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "SGN_I_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "SGN_I_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI0_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI0_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI1_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI1_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI2_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI2_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI3_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXI3_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ0_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ0_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ1_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ1_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ2_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ2_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ3_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TXQ3_P"
       }
     ]
   },

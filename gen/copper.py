@@ -513,6 +513,8 @@ def plan_fan(R, board, kind, fp, pads, tally, only=None):
                 continue
             if len(R.by_net.get(net, [])) < 2:
                 continue
+            if not R.unrouted(net):
+                continue                               # laid whole already (gen/fastpath.py): nothing to reach
             if only is not None and not only(net):
                 continue
             if is_fast(net):
@@ -532,6 +534,8 @@ def plan_fan(R, board, kind, fp, pads, tally, only=None):
             for sgn, d in order:
                 base = tip if sgn > 0 else tin
                 vx, vy = base[0] + sgn * u[0] * d, base[1] + sgn * u[1] * d
+                if not (0.5 <= vx <= F.L - 0.5 and 0.5 <= vy <= F.W - 0.5):
+                    continue                           # off the board (a chip 4 mm from the edge: 2026-11-27)
                 kk = R.g.k(vx, vy)
                 if R.g.novia[kk] and not _via_hole_ok(R, vx, vy):
                     continue
@@ -569,6 +573,9 @@ def plan_fan(R, board, kind, fp, pads, tally, only=None):
                     base = tip if sgn > 0 else tin
                     vx, vy = base[0] + sgn * u[0] * d, base[1] + sgn * u[1] * d
                     d = sgn * d
+                    if not (0.5 <= vx <= F.L - 0.5 and 0.5 <= vy <= F.W - 0.5):
+                        why.append("%.2f off the board" % d)
+                        continue
                     if R.g.novia[R.g.k(vx, vy)] and not _via_hole_ok(R, vx, vy):
                         why.append("%.2f no-via area" % d)
                         continue
@@ -745,6 +752,8 @@ def rf_necks(R, board, kind, B):
             net = p.GetNetname()
             if kind.get(net) != "rf":
                 continue
+            if not R.unrouted(net):                        # laid whole by hand (gen/fastpath.py lo()): no neck beside it
+                continue
             pb = p.GetBoundingBox()
             x0, y0 = B(pcbnew.VECTOR2I(pb.GetX(), pb.GetY()))
             x1, y1 = B(pcbnew.VECTOR2I(pb.GetRight(), pb.GetBottom()))
@@ -875,6 +884,11 @@ def tie_same_net_pins(R, board, kind, B, width=0.25):
     for fp in board.GetFootprints():
         pads = [p for p in fp.Pads() if p.GetNumber() and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
         if not 3 <= len(pads) <= 8:
+            continue
+        if fp.GetLayer() == pcbnew.B_Cu:
+            # the ties below are laid on the top: a chip on the back got its tie on the wrong face, joined to nothing
+            # (2026-11-27: the transmit bus's arrays, whose node pads are joined by their bars; before them the one
+            # small chip on the back had no two pins on one net)
             continue
         bb = fp.GetBoundingBox(False, False)
         cx, cy = B(bb.GetCenter())
@@ -1042,6 +1056,8 @@ def fan_chips(R, board, kind):
             net = p.GetNetname()
             if net == "GND" or kind.get(net) == "rf" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
                 continue
+            if not R.unrouted(net):
+                continue                          # a pair laid whole by gen/fastpath.py: its pad needs no via
             sz = p.GetSize(pcbnew.F_Cu)
             if pcbnew.ToMM(sz.x) > 1.4 and pcbnew.ToMM(sz.y) > 1.4:
                 continue                          # an exposed pad: its vias are already in it
@@ -1649,6 +1665,9 @@ def build(board, fps, data):
         print(s, flush=True)
         log.append(s)
 
+    # the fast path's pairs, by hand, before anything else has a place (gen/fastpath.py; DESIGN_NOTES.md 18)
+    import fastpath
+    fastpath.lay(R, board, B, say)
     say("copper: %d SMA launches given their antipads (%.1f mm)" % (launches(R, board, B), 2 * LAUNCH_R))
     # 1. the 50 ohm lines, on the top only, from necks at the fine-pitch pins
     say("copper: %d 50 ohm pins given a %.1f mm neck" % (rf_necks(R, board, kind, B), NECK_W))

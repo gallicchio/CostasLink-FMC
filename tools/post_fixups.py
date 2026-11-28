@@ -15,6 +15,9 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 6. the silkscreen's marks and references (gen/pin_marks.py): a dot at pin 1 of every part that can be fitted turned
    round and whose own mark is small, covered or printed over; every reference designator beside its own part where
    it covers no pad, no mark and no other text, or not printed;
+6b. a 50 ohm net's runs on In2 and In5 narrowed from the top's 0.30 mm to 0.15 mm, which is 50 ohm between planes;
+6c. a short track across each join that a net depends on and that is less than 0.05 mm of copper deep
+    (tools/thin_joins.py: the router calls a track joined to a pad when they share a 0.1 mm cell);
 7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
@@ -101,6 +104,21 @@ def main():
     print("post_fixups: %d old jack labels off, %d jack labels on (%d reference designators hidden), name to the back: "
           "%d; values from the model: %s" % (old, len(placed) - 1, hidden[0] if hidden else 0, back,
                                              ", ".join(values) or "none changed"))
+    # 6b. A 50 ohm net that left the top keeps its 0.30 mm there, and between planes that is 35 ohm: its runs on In2
+    # and In5 are narrowed to 0.15 mm, 50.5 ohm (sim/pair_xsec.py). Narrowing a track about its own centre line
+    # cannot bring it nearer anything. (2026-11-27: the transmit detector's input had 15 mm of 35 ohm line on In2.)
+    import netclass as NCL
+    inner = {board.GetLayerID(n) for n in ("In2.Cu", "In5.Cu")}
+    narrowed = {}
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_TRACK" and t.GetNetname() in NCL.RF_NETS and t.GetLayer() in inner and mm(t.GetWidth()) > 0.151:
+            t.SetWidth(pcbnew.FromMM(0.15))
+            narrowed[t.GetNetname()] = narrowed.get(t.GetNetname(), 0.0) + mm(t.GetLength())
+    print("post_fixups: 50 ohm nets' runs between planes narrowed to 0.15 mm: %s"
+          % (", ".join("%s %.1f mm" % kv for kv in sorted(narrowed.items())) or "none"))
+    # 6c. a track across every join that a net depends on and that is only two shapes' edges touching
+    import thin_joins
+    print("post_fixups: %d thin joins welded with a track across them (tools/thin_joins.py)" % thin_joins.weld(board))
     import pin_marks
     print("post_fixups: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(JL.JACKS)))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

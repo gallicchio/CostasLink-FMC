@@ -643,9 +643,15 @@ def merge_close_vias(board, min_gap=0.25, max_move=0.15, log=print):
                 t.SetStart(pcbnew.VECTOR2I(int(ax), int(ay)))
             if math.hypot(ex - bx, ey - by) < tol:
                 t.SetEnd(pcbnew.VECTOR2I(int(ax), int(ay)))
-    drop = set(drop)
+    # One via goes for each merge. (2026-11-27: two vias of one net on the very same spot, a planned one and its
+    # copy taken back from a saved board, were both removed, since the one kept has the dropped one's position; the
+    # tracks were then trimmed back as stubs and a comparator pair's leg was left in two pieces: build/resumeP1.)
+    import collections
+    left = collections.Counter(drop)
     for v in [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]:     # fresh proxies: older ones went stale
-        if (v.GetNetCode(), v.GetPosition().x, v.GetPosition().y) in drop:
+        k = (v.GetNetCode(), v.GetPosition().x, v.GetPosition().y)
+        if left[k] > 0:
+            left[k] -= 1
             _remove(board, v)
     for t in [t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"]:     # the tracks that joined the pair: no length now
         if t.GetStart().x == t.GetEnd().x and t.GetStart().y == t.GetEnd().y:

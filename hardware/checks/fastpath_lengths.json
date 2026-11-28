@@ -1,340 +1,366 @@
 {
+ "demodulator's pins to their 22 ohm": [
+  {
+   "net": "DEM_QLO_S",
+   "mm": 1.3,
+   "vias": 0,
+   "ps": 8
+  },
+  {
+   "net": "DEM_QHI_S",
+   "mm": 1.3,
+   "vias": 0,
+   "ps": 8
+  },
+  {
+   "net": "DEM_ILO_S",
+   "mm": 1.3,
+   "vias": 0,
+   "ps": 8
+  },
+  {
+   "net": "DEM_IHI_S",
+   "mm": 1.3,
+   "vias": 0,
+   "ps": 8
+  }
+ ],
  "demodulator to baseband amplifiers": [
   {
    "net": "DEM_IHI",
-   "mm": 51.0,
-   "vias": 4,
-   "ps": 398
+   "mm": 49.8,
+   "vias": 2,
+   "ps": 371
   },
   {
    "net": "DEM_ILO",
-   "mm": 52.2,
+   "mm": 49.8,
    "vias": 2,
-   "ps": 388
+   "ps": 371
   },
   {
    "net": "DEM_QHI",
-   "mm": 48.3,
+   "mm": 46.9,
    "vias": 2,
-   "ps": 361
+   "ps": 351
+  },
+  {
+   "net": "DEM_QLO",
+   "mm": 46.9,
+   "vias": 2,
+   "ps": 351
   },
   {
    "net": "Q_INP",
-   "mm": 5.1,
+   "mm": 5.2,
+   "vias": 2,
+   "ps": 52
+  },
+  {
+   "net": "Q_INN",
+   "mm": 5.2,
+   "vias": 2,
+   "ps": 52
+  },
+  {
+   "net": "I_INN",
+   "mm": 5.2,
    "vias": 2,
    "ps": 52
   },
   {
    "net": "I_INP",
-   "mm": 4.1,
-   "vias": 0,
-   "ps": 25
-  },
-  {
-   "net": "I_INN",
-   "mm": 3.7,
+   "mm": 3.8,
    "vias": 0,
    "ps": 23
-  },
-  {
-   "net": "Q_INN",
-   "mm": 3.7,
-   "vias": 0,
-   "ps": 23
-  },
-  {
-   "net": "DEM_QLO",
-   "mm": 2.3,
-   "vias": 0,
-   "ps": 14
   }
  ],
  "baseband amplifiers to their output resistors": [
   {
    "net": "Q_AMPP",
-   "mm": 4.0,
+   "mm": 1.6,
    "vias": 0,
-   "ps": 24
-  },
-  {
-   "net": "I_AMPN",
-   "mm": 3.8,
-   "vias": 0,
-   "ps": 23
-  },
-  {
-   "net": "I_AMPP",
-   "mm": 3.6,
-   "vias": 0,
-   "ps": 22
+   "ps": 10
   },
   {
    "net": "Q_AMPN",
-   "mm": 2.8,
+   "mm": 1.6,
    "vias": 0,
-   "ps": 17
+   "ps": 10
+  },
+  {
+   "net": "I_AMPP",
+   "mm": 1.6,
+   "vias": 0,
+   "ps": 10
+  },
+  {
+   "net": "I_AMPN",
+   "mm": 1.6,
+   "vias": 0,
+   "ps": 10
   }
  ],
  "output resistors to the comparators": [
   {
    "net": "I_OUTP",
-   "mm": 8.3,
-   "vias": 2,
-   "ps": 73
-  },
-  {
-   "net": "Q_OUTN",
-   "mm": 3.9,
-   "vias": 2,
-   "ps": 47
-  },
-  {
-   "net": "I_OUTN",
-   "mm": 7.2,
+   "mm": 8.1,
    "vias": 0,
-   "ps": 44
+   "ps": 49
   },
   {
    "net": "Q_OUTP",
-   "mm": 5.5,
+   "mm": 5.0,
    "vias": 0,
-   "ps": 34
+   "ps": 30
+  },
+  {
+   "net": "Q_OUTN",
+   "mm": 5.0,
+   "vias": 0,
+   "ps": 30
+  },
+  {
+   "net": "I_OUTN",
+   "mm": 5.0,
+   "vias": 0,
+   "ps": 30
   }
  ],
  "window comparators to the FMC (LVDS)": [
   {
-   "net": "IW2_P",
-   "mm": 20.9,
-   "vias": 2,
-   "ps": 164
-  },
-  {
-   "net": "QW2_P",
-   "mm": 17.0,
-   "vias": 2,
-   "ps": 140
-  },
-  {
    "net": "QW3_P",
-   "mm": 21.3,
+   "mm": 15.5,
    "vias": 1,
-   "ps": 140
-  },
-  {
-   "net": "IW1_P",
-   "mm": 17.0,
-   "vias": 2,
-   "ps": 139
-  },
-  {
-   "net": "IW1_N",
-   "mm": 15.6,
-   "vias": 2,
-   "ps": 130
-  },
-  {
-   "net": "IW2_N",
-   "mm": 17.7,
-   "vias": 1,
-   "ps": 118
-  },
-  {
-   "net": "IW4_P",
-   "mm": 13.9,
-   "vias": 2,
-   "ps": 118
-  },
-  {
-   "net": "QW4_P",
-   "mm": 12.9,
-   "vias": 2,
-   "ps": 111
-  },
-  {
-   "net": "SGN_I_N",
-   "mm": 12.9,
-   "vias": 2,
-   "ps": 110
+   "ps": 105
   },
   {
    "net": "QW3_N",
-   "mm": 16.0,
+   "mm": 15.5,
    "vias": 1,
-   "ps": 108
+   "ps": 105
   },
   {
-   "net": "IW3_P",
-   "mm": 12.2,
-   "vias": 2,
-   "ps": 104
+   "net": "IW2_N",
+   "mm": 15.5,
+   "vias": 1,
+   "ps": 105
   },
   {
-   "net": "QW1_P",
-   "mm": 11.3,
-   "vias": 2,
-   "ps": 99
+   "net": "IW2_P",
+   "mm": 15.5,
+   "vias": 1,
+   "ps": 105
   },
   {
    "net": "SGN_I_P",
-   "mm": 13.9,
+   "mm": 15.2,
    "vias": 1,
-   "ps": 95
+   "ps": 103
   },
   {
-   "net": "QW2_N",
-   "mm": 13.1,
+   "net": "SGN_I_N",
+   "mm": 15.2,
    "vias": 1,
-   "ps": 90
+   "ps": 103
   },
   {
-   "net": "IW4_N",
-   "mm": 11.9,
+   "net": "QW4_P",
+   "mm": 15.2,
    "vias": 1,
-   "ps": 83
-  },
-  {
-   "net": "IW3_N",
-   "mm": 10.5,
-   "vias": 1,
-   "ps": 74
+   "ps": 103
   },
   {
    "net": "QW4_N",
-   "mm": 10.0,
+   "mm": 15.2,
    "vias": 1,
-   "ps": 71
+   "ps": 103
+  },
+  {
+   "net": "IW4_P",
+   "mm": 14.9,
+   "vias": 1,
+   "ps": 101
+  },
+  {
+   "net": "QW2_N",
+   "mm": 14.9,
+   "vias": 1,
+   "ps": 101
+  },
+  {
+   "net": "IW1_P",
+   "mm": 14.6,
+   "vias": 1,
+   "ps": 99
+  },
+  {
+   "net": "IW1_N",
+   "mm": 14.6,
+   "vias": 1,
+   "ps": 99
+  },
+  {
+   "net": "IW4_N",
+   "mm": 14.6,
+   "vias": 1,
+   "ps": 99
+  },
+  {
+   "net": "QW2_P",
+   "mm": 14.6,
+   "vias": 1,
+   "ps": 99
+  },
+  {
+   "net": "IW3_P",
+   "mm": 13.4,
+   "vias": 1,
+   "ps": 92
+  },
+  {
+   "net": "IW3_N",
+   "mm": 13.4,
+   "vias": 1,
+   "ps": 92
+  },
+  {
+   "net": "QW1_P",
+   "mm": 12.6,
+   "vias": 1,
+   "ps": 87
   },
   {
    "net": "QW1_N",
-   "mm": 9.3,
+   "mm": 12.6,
    "vias": 1,
-   "ps": 67
+   "ps": 87
   }
  ],
  "detector inputs to their comparators": [
   {
    "net": "DETB_DIV",
    "mm": 18.7,
-   "vias": 0,
-   "ps": 114
+   "vias": 2,
+   "ps": 148
   },
   {
    "net": "DETA_DIV",
-   "mm": 12.5,
-   "vias": 0,
-   "ps": 77
-  },
-  {
-   "net": "DETB_IN",
-   "mm": 10.8,
-   "vias": 0,
-   "ps": 66
+   "mm": 16.9,
+   "vias": 2,
+   "ps": 125
   },
   {
    "net": "DETA_IN",
-   "mm": 8.5,
-   "vias": 0,
-   "ps": 52
+   "mm": 14.9,
+   "vias": 2,
+   "ps": 120
   },
   {
-   "net": "DETA_JACK",
-   "mm": 4.7,
+   "net": "DETB_IN",
+   "mm": 13.2,
    "vias": 0,
-   "ps": 28
+   "ps": 80
   },
   {
    "net": "DETB_JACK",
-   "mm": 4.3,
+   "mm": 5.1,
    "vias": 0,
-   "ps": 26
+   "ps": 31
+  },
+  {
+   "net": "DETA_JACK",
+   "mm": 5.0,
+   "vias": 0,
+   "ps": 31
   }
  ],
  "detector comparators to the FMC (LVDS)": [
   {
-   "net": "DET_A_P",
-   "mm": 21.0,
-   "vias": 2,
-   "ps": 168
-  },
-  {
    "net": "DET_B_P",
-   "mm": 18.0,
-   "vias": 2,
-   "ps": 147
-  },
-  {
-   "net": "DET_B_HI_P",
-   "mm": 17.6,
-   "vias": 2,
-   "ps": 144
-  },
-  {
-   "net": "DET_A_N",
-   "mm": 17.2,
-   "vias": 2,
-   "ps": 141
-  },
-  {
-   "net": "DET_A_HI_P",
-   "mm": 12.2,
-   "vias": 2,
-   "ps": 105
-  },
-  {
-   "net": "DET_B_HI_N",
-   "mm": 14.9,
+   "mm": 19.5,
    "vias": 1,
-   "ps": 101
+   "ps": 129
   },
   {
    "net": "DET_B_N",
-   "mm": 14.6,
+   "mm": 19.5,
    "vias": 1,
-   "ps": 99
+   "ps": 129
+  },
+  {
+   "net": "DET_B_HI_N",
+   "mm": 18.4,
+   "vias": 1,
+   "ps": 122
+  },
+  {
+   "net": "DET_B_HI_P",
+   "mm": 18.4,
+   "vias": 1,
+   "ps": 122
+  },
+  {
+   "net": "DET_A_P",
+   "mm": 18.3,
+   "vias": 1,
+   "ps": 121
+  },
+  {
+   "net": "DET_A_N",
+   "mm": 18.3,
+   "vias": 1,
+   "ps": 121
+  },
+  {
+   "net": "DET_A_HI_P",
+   "mm": 14.5,
+   "vias": 1,
+   "ps": 98
   },
   {
    "net": "DET_A_HI_N",
-   "mm": 11.9,
+   "mm": 14.5,
    "vias": 1,
-   "ps": 83
+   "ps": 98
   }
  ],
  "FMC to the trigger drivers": [
   {
    "net": "TRIG2",
-   "mm": 59.4,
-   "vias": 2,
-   "ps": 441
+   "mm": 58.3,
+   "vias": 3,
+   "ps": 443
   },
   {
    "net": "TRIG3",
-   "mm": 51.6,
+   "mm": 50.9,
    "vias": 2,
-   "ps": 385
+   "ps": 380
   },
   {
    "net": "TRIG1",
-   "mm": 40.3,
+   "mm": 45.5,
    "vias": 2,
-   "ps": 306
+   "ps": 341
   },
   {
    "net": "TRIG0",
-   "mm": 21.7,
+   "mm": 35.1,
    "vias": 2,
-   "ps": 173
+   "ps": 268
   },
   {
    "net": "TRIG0_3V3",
-   "mm": 5.4,
+   "mm": 7.8,
    "vias": 2,
-   "ps": 56
+   "ps": 70
   },
   {
    "net": "TRIG3_3V3",
-   "mm": 4.2,
+   "mm": 4.9,
    "vias": 2,
-   "ps": 48
+   "ps": 53
   },
   {
    "net": "TRIG2_3V3",
@@ -349,6 +375,12 @@
    "ps": 36
   },
   {
+   "net": "TRIG0_DRV",
+   "mm": 1.6,
+   "vias": 0,
+   "ps": 9
+  },
+  {
    "net": "TRIG2_DRV",
    "mm": 1.6,
    "vias": 0,
@@ -356,12 +388,6 @@
   },
   {
    "net": "TRIG1_DRV",
-   "mm": 1.6,
-   "vias": 0,
-   "ps": 9
-  },
-  {
-   "net": "TRIG0_DRV",
    "mm": 1.6,
    "vias": 0,
    "ps": 9
@@ -376,9 +402,9 @@
  "trigger drivers to the jacks": [
   {
    "net": "TRIG0_JACK",
-   "mm": 4.5,
+   "mm": 11.0,
    "vias": 0,
-   "ps": 27
+   "ps": 67
   },
   {
    "net": "TRIG3_JACK",
@@ -401,138 +427,132 @@
  ],
  "FMC transmit pairs into the drive network": [
   {
-   "net": "TXQ1_P",
-   "mm": 89.3,
-   "vias": 8,
-   "ps": 706
-  },
-  {
-   "net": "TXQ0_P",
-   "mm": 89.9,
-   "vias": 6,
-   "ps": 688
-  },
-  {
    "net": "TXQ1_N",
-   "mm": 89.2,
-   "vias": 5,
-   "ps": 679
+   "mm": 61.8,
+   "vias": 0,
+   "ps": 377
   },
   {
-   "net": "TXQ0_N",
-   "mm": 86.2,
-   "vias": 6,
-   "ps": 663
-  },
-  {
-   "net": "TXI0_P",
-   "mm": 77.1,
-   "vias": 8,
-   "ps": 624
-  },
-  {
-   "net": "TXI1_P",
-   "mm": 83.5,
-   "vias": 4,
-   "ps": 622
+   "net": "TXQ1_P",
+   "mm": 61.8,
+   "vias": 0,
+   "ps": 377
   },
   {
    "net": "TXI1_N",
-   "mm": 82.6,
-   "vias": 4,
-   "ps": 619
+   "mm": 60.3,
+   "vias": 0,
+   "ps": 368
   },
   {
-   "net": "TXI3_P",
-   "mm": 81.2,
-   "vias": 4,
-   "ps": 616
+   "net": "TXI1_P",
+   "mm": 60.3,
+   "vias": 0,
+   "ps": 368
+  },
+  {
+   "net": "TXQ0_P",
+   "mm": 59.1,
+   "vias": 0,
+   "ps": 361
+  },
+  {
+   "net": "TXQ0_N",
+   "mm": 59.1,
+   "vias": 0,
+   "ps": 361
   },
   {
    "net": "TXI0_N",
-   "mm": 77.2,
-   "vias": 6,
-   "ps": 605
+   "mm": 56.2,
+   "vias": 0,
+   "ps": 343
+  },
+  {
+   "net": "TXI0_P",
+   "mm": 56.2,
+   "vias": 0,
+   "ps": 343
   },
   {
    "net": "TXI3_N",
-   "mm": 80.1,
-   "vias": 2,
-   "ps": 588
+   "mm": 55.1,
+   "vias": 0,
+   "ps": 336
   },
   {
-   "net": "TXQ2_P",
-   "mm": 78.1,
-   "vias": 2,
-   "ps": 574
-  },
-  {
-   "net": "TXQ2_N",
-   "mm": 77.8,
-   "vias": 2,
-   "ps": 572
-  },
-  {
-   "net": "TXI2_P",
-   "mm": 74.7,
-   "vias": 3,
-   "ps": 559
+   "net": "TXI3_P",
+   "mm": 55.1,
+   "vias": 0,
+   "ps": 336
   },
   {
    "net": "TXQ3_N",
-   "mm": 74.2,
-   "vias": 3,
-   "ps": 556
+   "mm": 54.6,
+   "vias": 0,
+   "ps": 333
   },
   {
    "net": "TXQ3_P",
-   "mm": 74.1,
-   "vias": 3,
-   "ps": 551
+   "mm": 54.6,
+   "vias": 0,
+   "ps": 333
   },
   {
    "net": "TXI2_N",
-   "mm": 73.0,
-   "vias": 2,
-   "ps": 537
+   "mm": 53.7,
+   "vias": 0,
+   "ps": 328
+  },
+  {
+   "net": "TXI2_P",
+   "mm": 53.7,
+   "vias": 0,
+   "ps": 328
+  },
+  {
+   "net": "TXQ2_P",
+   "mm": 53.2,
+   "vias": 0,
+   "ps": 325
+  },
+  {
+   "net": "TXQ2_N",
+   "mm": 53.2,
+   "vias": 0,
+   "ps": 325
   }
  ],
  "drive network into the modulator": [
   {
-   "net": "TXI_JN",
-   "mm": 7.4,
-   "vias": 1,
-   "ps": 55
-  },
-  {
-   "net": "TXQ_JN",
-   "mm": 7.2,
-   "vias": 1,
-   "ps": 54
-  },
-  {
    "net": "TXI_JP",
-   "mm": 7.5,
-   "vias": 0,
-   "ps": 46
+   "mm": 33.0,
+   "vias": 2,
+   "ps": 252
   },
   {
-   "net": "BBQN",
-   "mm": 4.7,
-   "vias": 1,
-   "ps": 39
-  },
-  {
-   "net": "BBQP",
-   "mm": 4.4,
-   "vias": 1,
-   "ps": 37
+   "net": "TXI_JN",
+   "mm": 32.5,
+   "vias": 2,
+   "ps": 249
   },
   {
    "net": "TXQ_JP",
-   "mm": 5.5,
+   "mm": 27.9,
+   "vias": 2,
+   "ps": 217
+  },
+  {
+   "net": "TXQ_JN",
+   "mm": 26.5,
+   "vias": 2,
+   "ps": 207
+  },
+  {
+   "net": "BBQP",
+   "mm": 0.8,
    "vias": 0,
-   "ps": 34
+   "ps": 5
   },
   {
    "net": "BBIN",
@@ -542,6 +562,12 @@
   },
   {
    "net": "BBIP",
+   "mm": 0.7,
+   "vias": 0,
+   "ps": 4
+  },
+  {
+   "net": "BBQN",
    "mm": 0.7,
    "vias": 0,
    "ps": 4

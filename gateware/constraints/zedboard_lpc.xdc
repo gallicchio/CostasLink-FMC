@@ -2,16 +2,16 @@
 # VADJ 2.5 V. LVDS inputs are terminated on the chip.
 
 set_property -dict {PACKAGE_PIN M19   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw1_p]   ;# I window comparator 1 of 4, lowest threshold first, FMC G6; N on M20 (FMC G7)
-set_property -dict {PACKAGE_PIN N19   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw2_p]   ;# I window comparator 2 of 4, lowest threshold first, FMC D8; N on N20 (FMC D9)
-set_property -dict {PACKAGE_PIN P17   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw3_p]   ;# I window comparator 3 of 4, lowest threshold first, FMC H7; N on P18 (FMC H8)
+set_property -dict {PACKAGE_PIN P17   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw2_p]   ;# I window comparator 2 of 4, lowest threshold first, FMC H7; N on P18 (FMC H8)
+set_property -dict {PACKAGE_PIN N19   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw3_p]   ;# I window comparator 3 of 4, lowest threshold first, FMC D8; N on N20 (FMC D9)
 set_property -dict {PACKAGE_PIN N22   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports iw4_p]   ;# I window comparator 4 of 4, lowest threshold first, FMC G9; N on P22 (FMC G10)
-set_property -dict {PACKAGE_PIN M21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw1_p]   ;# Q window comparator 1 of 4, lowest threshold first, FMC H10; N on M22 (FMC H11)
-set_property -dict {PACKAGE_PIN J18   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw2_p]   ;# Q window comparator 2 of 4, lowest threshold first, FMC D11; N on K18 (FMC D12)
-set_property -dict {PACKAGE_PIN L21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw3_p]   ;# Q window comparator 3 of 4, lowest threshold first, FMC C10; N on L22 (FMC C11)
-set_property -dict {PACKAGE_PIN T16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw4_p]   ;# Q window comparator 4 of 4, lowest threshold first, FMC H13; N on T17 (FMC H14)
-set_property -dict {PACKAGE_PIN J21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports sgn_i_p]   ;# sign of I, for bit streams, FMC G12; N on J22 (FMC G13)
-set_property -dict {PACKAGE_PIN R20   IOSTANDARD LVCMOS25} [get_ports trig0]   ;# trigger output 1 of 4, FMC D14, carrier to module
-set_property -dict {PACKAGE_PIN R21   IOSTANDARD LVCMOS25} [get_ports trig1]   ;# trigger output 2 of 4, FMC D15, carrier to module
+set_property -dict {PACKAGE_PIN J18   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw1_p]   ;# Q window comparator 1 of 4, lowest threshold first, FMC D11; N on K18 (FMC D12)
+set_property -dict {PACKAGE_PIN J21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw2_p]   ;# Q window comparator 2 of 4, lowest threshold first, FMC G12; N on J22 (FMC G13)
+set_property -dict {PACKAGE_PIN T16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw3_p]   ;# Q window comparator 3 of 4, lowest threshold first, FMC H13; N on T17 (FMC H14)
+set_property -dict {PACKAGE_PIN R20   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw4_p]   ;# Q window comparator 4 of 4, lowest threshold first, FMC D14; N on R21 (FMC D15)
+set_property -dict {PACKAGE_PIN M21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports sgn_i_p]   ;# sign of I, for bit streams, FMC H10; N on M22 (FMC H11)
+set_property -dict {PACKAGE_PIN L21   IOSTANDARD LVCMOS25} [get_ports trig0]   ;# trigger output 1 of 4, FMC C10, carrier to module
+set_property -dict {PACKAGE_PIN L22   IOSTANDARD LVCMOS25} [get_ports trig1]   ;# trigger output 2 of 4, FMC C11, carrier to module
 set_property -dict {PACKAGE_PIN R19   IOSTANDARD LVCMOS25} [get_ports trig2]   ;# trigger output 3 of 4, FMC C14, carrier to module
 set_property -dict {PACKAGE_PIN T19   IOSTANDARD LVCMOS25} [get_ports trig3]   ;# trigger output 4 of 4, FMC C15, carrier to module
 set_property -dict {PACKAGE_PIN N17   IOSTANDARD LVCMOS25} [get_ports adc_d4]   ;# ADC data bit 4; I and Q alternate on the bus, FMC H16, module to carrier

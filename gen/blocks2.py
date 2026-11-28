@@ -320,7 +320,14 @@ def rx(c):
           ENBL="GND", ADJ=None, NC=None,    # ENBL low (or open) = enabled (pin table L234; rev A grounded it)
           VCC1="5V0_RX", VCC2="5V0_RX", VCC3="5V0_RX",
           GND1="GND", GND2="GND", GND3="GND", GND4="GND", EP="GND",
-          IHI="DEM_IHI", ILO="DEM_ILO", QHI="DEM_QHI", QLO="DEM_QLO")
+          IHI="DEM_IHI_S", ILO="DEM_ILO_S", QHI="DEM_QHI_S", QLO="DEM_QLO_S")
+    # Each output pair back-terminated (2026-11-27, Prompt 41): the chip has 25 ohm in series with each pin on chip
+    # (its sheet's "50 ohm differential output impedance"), the pair to the amplifiers is 100 ohm between its legs
+    # (50 ohm a leg, sim/pair_xsec.py) and ends in the amplifier's 2 x 200 ohm. 22 ohm more at each pin makes the
+    # source 47 ohm a leg: what the far end reflects is absorbed here, and the amplifier sees one clean step
+    # (without them: 20 % of overshoot and a ring every 0.65 ns). It costs 0.9 dB (400 / 494 against 400 / 450).
+    for k, n in ((867, "DEM_IHI"), (868, "DEM_ILO"), (877, "DEM_QHI"), (878, "DEM_QLO")):
+        c.two("R%d" % k, R("22R"), n + "_S", n)
     decouple(c, "C852", "5V0_RX", ("100p", "100n"))
     decouple(c, "C854", "5V0_RX", ("100p", "100n"))
     decouple(c, "C856", "5V0_RX", ("100p", "100n", "10u"))
@@ -336,8 +343,13 @@ def rx(c):
     for ax, u, b, hi, lo in (("I", "U860", 860, "DEM_IHI", "DEM_ILO"), ("Q", "U870", 870, "DEM_QHI", "DEM_QLO")):
         c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_AMPP" % ax, "OUT-": "%s_AMPN" % ax,
                          "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "5V0_A", "NC": None})
-        c.two("R%d" % b, R("200R"), hi, "%s_INN" % ax)          # IHI faces the - input: the pair arrives uncrossed
-        c.two("R%d" % (b + 1), R("200R"), lo, "%s_INP" % ax)
+        # (2026-11-27, Prompt 41) LO into IN- and HI into IN+, which they were not: at the demodulator each pair's
+        # HI pin is the southern one and at the amplifier IN- is the northern, and a pair laid as a pair does not
+        # cross itself. Both arms are inverted, which is a half turn of the constellation, and the carrier loop
+        # takes it out: it steers the LO until the idle is on +I as the comparators and the ADC see it (so does the
+        # analog fallback, which locks where Q is zero with I positive).
+        c.two("R%d" % b, R("200R"), lo, "%s_INN" % ax)
+        c.two("R%d" % (b + 1), R("200R"), hi, "%s_INP" % ax)
         c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_AMPP" % ax)
         c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_AMPN" % ax)
         c.two("R%d" % (b + 5), R("22R"), "%s_AMPP" % ax, "%s_OUTP" % ax)
@@ -363,8 +375,14 @@ def comparators(c):
             ("U908", "I_OUTP", "SGN_I")]
     for i, (u, leg, out) in enumerate(rows):
         th = "TH_" + out
-        c.add(u, tlv, **{"IN+": leg, "IN-": th + "_F", "OUT+": out + "_P", "OUT-": out + "_N", "VCC": "3V3_CMP",
+        # Both pairs of pins swapped (2026-11-27, Prompt 41): the signal on IN-, the threshold on IN+, OUT- to the
+        # connector's P pin and OUT+ to its N pin. The logic at the FPGA is the same (the pair is high when the
+        # signal is above the threshold). The comparator stands with its output end toward the connector, OUT+ on
+        # the north corner and OUT- on the south; the connector's N pads are the north ones: the pair runs to its
+        # pads without crossing itself (DESIGN_NOTES.md 18.3).
+        c.add(u, tlv, **{"IN-": leg, "IN+": th + "_F", "OUT-": out + "_P", "OUT+": out + "_N", "VCC": "3V3_CMP",
                          "VEE": "GND", "GND": "GND", "Thermal Pad": "GND"})
+        c.swap(u, "IN-", leg)
         c.two("R%d" % (900 + 2 * i), R("100R"), th, th + "_F")
         c.two("C%d" % (900 + 2 * i), C("1u"), th + "_F", "GND")
         c.two("C%d" % (901 + 2 * i), C("100n"), "3V3_CMP", "GND")
@@ -444,8 +462,10 @@ def detectors(c):
         for k, (lvl, out) in enumerate((("LO", "DET_%s" % x), ("HI", "DET_%s_HI" % x))):
             u = "U%d" % (b + k)
             th = "DET%s_%s_TH" % (x, lvl)
-            c.add(u, tlv, **{"IN+": inp, "IN-": th + "_F", "OUT+": out + "_P", "OUT-": out + "_N", "VCC": "2V5",
+            # both pairs of pins swapped, as the window comparators' (comparators(), above)
+            c.add(u, tlv, **{"IN-": inp, "IN+": th + "_F", "OUT-": out + "_P", "OUT+": out + "_N", "VCC": "2V5",
                              "VEE": "N2V5", "GND": "GND", "Thermal Pad": "N2V5"})
+            c.swap(u, "IN-", inp)
             c.two("C%d" % (b + 4 * k), C("100n"), "2V5", "GND")
             c.two("C%d" % (b + 4 * k + 1), C("100n"), "N2V5", "GND")
             c.two("R%d" % (b + 3 + 3 * k), R("100R"), th, th + "_F")

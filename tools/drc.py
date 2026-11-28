@@ -44,7 +44,10 @@ def main():
     print("unconnected: %d" % len(unc))
     for u in unc[:15]:
         print("   " + " | ".join(i["description"] for i in u["items"])[:170])
-    return 0
+    # an error or an unconnected item fails the run (2026-11-27: this returned 0 whatever it found, and the release's
+    # gates passed a board with a "zones_intersect" error on it)
+    n_err = sum(n for (sev, t), n in kinds.items() if sev == "error")
+    return 1 if n_err or unc else 0
 
 
 if __name__ == "__main__":

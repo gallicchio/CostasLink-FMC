@@ -1,0 +1,394 @@
+{
+ "pairs": [
+  {
+   "pair": "IW1",
+   "mm": 15.49,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.0,
+   "layers": {
+    "F": 13.3,
+    "B": 2.2
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 78,
+   "ok": true
+  },
+  {
+   "pair": "IW2",
+   "mm": 15.53,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.2,
+   "layers": {
+    "F": 12.3,
+    "B": 3.2
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 77,
+   "ok": true
+  },
+  {
+   "pair": "IW3",
+   "mm": 13.97,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 83.0,
+   "layers": {
+    "F": 11.3,
+    "B": 2.7
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 75,
+   "ok": true
+  },
+  {
+   "pair": "IW4",
+   "mm": 15.48,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.0,
+   "layers": {
+    "F": 12.2,
+    "B": 3.3
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 78,
+   "ok": true
+  },
+  {
+   "pair": "QW1",
+   "mm": 13.21,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 78.5,
+   "layers": {
+    "F": 10.5,
+    "B": 2.7
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 74,
+   "ok": true
+  },
+  {
+   "pair": "QW2",
+   "mm": 15.48,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.0,
+   "layers": {
+    "F": 12.5,
+    "B": 2.9
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 78,
+   "ok": true
+  },
+  {
+   "pair": "QW3",
+   "mm": 15.53,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.2,
+   "layers": {
+    "F": 12.3,
+    "B": 3.2
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 77,
+   "ok": true
+  },
+  {
+   "pair": "QW4",
+   "mm": 15.48,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.0,
+   "layers": {
+    "F": 13.6,
+    "B": 1.9
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 78,
+   "ok": true
+  },
+  {
+   "pair": "SGN_I",
+   "mm": 15.53,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 92.2,
+   "layers": {
+    "F": 11.1,
+    "B": 4.4
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 77,
+   "ok": true
+  },
+  {
+   "pair": "DET_A",
+   "mm": 18.55,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 110.2,
+   "layers": {
+    "F": 16.7,
+    "B": 1.9
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 81,
+   "ok": true
+  },
+  {
+   "pair": "DET_B",
+   "mm": 20.09,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 119.4,
+   "layers": {
+    "F": 17.2,
+    "B": 2.9
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 82,
+   "ok": true
+  },
+  {
+   "pair": "TXI0",
+   "mm": 56.21,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 333.9,
+   "layers": {
+    "B": 56.2
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 96,
+   "ok": true
+  },
+  {
+   "pair": "TXI1",
+   "mm": 60.33,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 358.4,
+   "layers": {
+    "B": 60.3
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 96,
+   "ok": true
+  },
+  {
+   "pair": "TXI2",
+   "mm": 53.7,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 319.0,
+   "layers": {
+    "B": 53.7
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 97,
+   "ok": true
+  },
+  {
+   "pair": "TXI3",
+   "mm": 55.1,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 327.3,
+   "layers": {
+    "B": 55.1
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 96,
+   "ok": true
+  },
+  {
+   "pair": "TXQ0",
+   "mm": 59.13,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 351.2,
+   "layers": {
+    "B": 59.1
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 96,
+   "ok": true
+  },
+  {
+   "pair": "TXQ1",
+   "mm": 61.81,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 367.2,
+   "layers": {
+    "B": 61.8
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 91,
+   "ok": true
+  },
+  {
+   "pair": "TXQ2",
+   "mm": 53.2,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 316.0,
+   "layers": {
+    "B": 53.2
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 97,
+   "ok": true
+  },
+  {
+   "pair": "TXQ3",
+   "mm": 54.6,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 324.3,
+   "layers": {
+    "B": 54.6
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 96,
+   "ok": true
+  },
+  {
+   "pair": "REF_CLK",
+   "mm": 15.97,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 94.9,
+   "layers": {
+    "B": 16.0
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 90,
+   "ok": true
+  },
+  {
+   "pair": "DET_A_HI",
+   "mm": 14.79,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 87.8,
+   "layers": {
+    "F": 13.2,
+    "B": 1.6
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 77,
+   "ok": true
+  },
+  {
+   "pair": "DET_B_HI",
+   "mm": 19.33,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 114.8,
+   "layers": {
+    "F": 17.8,
+    "B": 1.5
+   },
+   "vias_a_leg": 1,
+   "coupled_pct": 82,
+   "ok": true
+  },
+  {
+   "pair": "DEM_I",
+   "mm": 50.45,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 354.2,
+   "layers": {
+    "In2": 48.2,
+    "F": 2.2
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 94,
+   "ok": true
+  },
+  {
+   "pair": "DEM_Q",
+   "mm": 47.64,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 334.3,
+   "layers": {
+    "In2": 45.4,
+    "F": 2.2
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 94,
+   "ok": true
+  }
+ ],
+ "groups": {
+  "the transmit pairs, connector to resistor array": {
+   "n": 8,
+   "ps": [
+    316.0,
+    367.2
+   ],
+   "worst_leg_to_leg_mm": 0.0
+  },
+  "the window and sign comparators' pairs": {
+   "n": 9,
+   "ps": [
+    78.5,
+    92.2
+   ],
+   "worst_leg_to_leg_mm": 0.0
+  },
+  "the detectors' pairs": {
+   "n": 4,
+   "ps": [
+    87.8,
+    119.4
+   ],
+   "worst_leg_to_leg_mm": 0.0
+  },
+  "the demodulator's I and Q": {
+   "n": 2,
+   "ps": [
+    334.3,
+    354.2
+   ],
+   "worst_leg_to_leg_mm": 0.0
+  },
+  "the reference clock to the carrier": {
+   "n": 1,
+   "ps": [
+    94.9,
+    94.9
+   ],
+   "worst_leg_to_leg_mm": 0.0
+  }
+ },
+ "lo_legs": [
+  {
+   "lo": "LO_TX",
+   "p_mm": 7.124,
+   "n_mm": 7.148,
+   "between_legs_mm": 0.024,
+   "between_legs_ps": 0.14,
+   "degrees_at_5g8": 0.3,
+   "ok": true
+  },
+  {
+   "lo": "LO_RX",
+   "p_mm": 4.323,
+   "n_mm": 4.306,
+   "between_legs_mm": 0.017,
+   "between_legs_ps": 0.1,
+   "degrees_at_5g8": 0.2,
+   "ok": true
+  }
+ ],
+ "failures": []
+}

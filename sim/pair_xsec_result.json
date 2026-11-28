@@ -1,0 +1,186 @@
+{
+ "pair F 0.10/0.10": {
+  "k": 0.38,
+  "ps_mm_even": 6.18,
+  "ps_mm_odd": 6.0,
+  "zdiff": 97.41,
+  "zeven": 107.4,
+  "zodd": 48.7
+ },
+ "pair F 0.15/0.15": {
+  "k": 0.27,
+  "ps_mm_even": 6.24,
+  "ps_mm_odd": 5.94,
+  "zdiff": 101.22,
+  "zeven": 87.76,
+  "zodd": 50.61
+ },
+ "pair F 0.16/0.15": {
+  "k": 0.27,
+  "ps_mm_even": 6.25,
+  "ps_mm_odd": 5.94,
+  "zdiff": 99.31,
+  "zeven": 85.49,
+  "zodd": 49.66
+ },
+ "pair F 0.18/0.15": {
+  "k": 0.26,
+  "ps_mm_even": 6.26,
+  "ps_mm_odd": 5.94,
+  "zdiff": 95.78,
+  "zeven": 81.32,
+  "zodd": 47.89
+ },
+ "pair F 0.18/0.20": {
+  "k": 0.2,
+  "ps_mm_even": 6.27,
+  "ps_mm_odd": 5.93,
+  "zdiff": 103.79,
+  "zeven": 78.33,
+  "zodd": 51.89
+ },
+ "pair F 0.20/0.15": {
+  "k": 0.25,
+  "ps_mm_even": 6.27,
+  "ps_mm_odd": 5.94,
+  "zdiff": 92.57,
+  "zeven": 77.56,
+  "zodd": 46.28
+ },
+ "pair F 0.20/0.20": {
+  "k": 0.2,
+  "ps_mm_even": 6.28,
+  "ps_mm_odd": 5.93,
+  "zdiff": 100.1,
+  "zeven": 74.83,
+  "zodd": 50.05
+ },
+ "pair F 0.20/0.25": {
+  "k": 0.16,
+  "ps_mm_even": 6.29,
+  "ps_mm_odd": 5.94,
+  "zdiff": 105.51,
+  "zeven": 72.68,
+  "zodd": 52.75
+ },
+ "pair F 0.22/0.25": {
+  "k": 0.16,
+  "ps_mm_even": 6.3,
+  "ps_mm_odd": 5.94,
+  "zdiff": 101.81,
+  "zeven": 69.67,
+  "zodd": 50.91
+ },
+ "pair In2 0.10/0.10": {
+  "k": 0.23,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 90.36,
+  "zeven": 72.63,
+  "zodd": 45.18
+ },
+ "pair In2 0.10/0.15": {
+  "k": 0.15,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 100.32,
+  "zeven": 68.52,
+  "zodd": 50.16
+ },
+ "pair In2 0.11/0.15": {
+  "k": 0.15,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 97.12,
+  "zeven": 65.85,
+  "zodd": 48.56
+ },
+ "pair In2 0.12/0.15": {
+  "k": 0.15,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 94.18,
+  "zeven": 63.39,
+  "zodd": 47.09
+ },
+ "pair In2 0.12/0.18": {
+  "k": 0.12,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 97.87,
+  "zeven": 61.81,
+  "zodd": 48.93
+ },
+ "pair In2 0.12/0.20": {
+  "k": 0.1,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 99.84,
+  "zeven": 60.94,
+  "zodd": 49.92
+ },
+ "pair In2 0.13/0.20": {
+  "k": 0.1,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 96.84,
+  "zeven": 58.83,
+  "zodd": 48.42
+ },
+ "pair In2 0.13/0.25": {
+  "k": 0.07,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 100.35,
+  "zeven": 57.24,
+  "zodd": 50.17
+ },
+ "pair In2 0.14/0.25": {
+  "k": 0.06,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 97.38,
+  "zeven": 55.37,
+  "zodd": 48.69
+ },
+ "pair In2 0.15/0.30": {
+  "k": 0.04,
+  "ps_mm_even": 7.07,
+  "ps_mm_odd": 7.07,
+  "zdiff": 96.7,
+  "zeven": 52.66,
+  "zodd": 48.35
+ },
+ "single F 0.10": {
+  "ps_mm": 6.1,
+  "z": 79.9
+ },
+ "single F 0.15": {
+  "ps_mm": 6.12,
+  "z": 70.3
+ },
+ "single F 0.30 cpw": {
+  "ps_mm": 6.07,
+  "z": 49.8
+ },
+ "single F 0.36": {
+  "ps_mm": 6.21,
+  "z": 48.2
+ },
+ "single In2 0.10": {
+  "ps_mm": 7.07,
+  "z": 59.7
+ },
+ "single In2 0.13": {
+  "ps_mm": 7.07,
+  "z": 53.8
+ },
+ "single In2 0.15": {
+  "ps_mm": 7.07,
+  "z": 50.5
+ },
+ "single In2 0.30": {
+  "ps_mm": 7.07,
+  "z": 35.1
+ }
+}

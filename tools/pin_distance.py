@@ -76,7 +76,9 @@ LINES = {
     r"^REF_[RT]X$": "a reference's line from its 33 ohm at the oscillator to the synthesizer's capacitor",
     r"^LED\d_A$": "an LED and its resistor, the resistor at the pin that drives it",
     r"^VMID$": "the baseband's mid-rail, from its buffer's resistor to both amplifiers",
-    r"^TX[IQ]_J[PN]$": "the transmit drive's joined node: four 68.1 ohm and the 174 ohm, placed by hand (floorplan.CELLS)",
+    r"^TX[IQ]_J[PN]$": "the transmit drive's joined node: from the four resistor arrays west of the mounting hole to the "
+                       "174 ohm at the modulator, laid by hand (gen/fastpath.py; 20 to 33 mm, sim/tx_line.py)",
+    r"^DEM_[IQ](HI|LO)$": "a demodulator pair's leg, from its 22 ohm at the chip to the amplifier's 200 ohm (gen/fastpath.py)",
     r"^LF_RX$": "NOT by design: the receive loop filter's 6.8 nF, 6.0 mm from its 820 ohm. A series branch to ground, "
                 "and the filter's least sensitive node (sim/loop_filter_pickup.py; DESIGN_NOTES.md 17.12): left. The "
                 "node to shorten in the next layout is TUNE_RX, with a cell at the receive synthesizer as the transmit one's",

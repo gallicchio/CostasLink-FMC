@@ -110,7 +110,9 @@ def main():
             z.SetLayer(layer)
             z.SetNet(ni)
             z.SetZoneName("%s%s %d" % (NAME, n, k))
-            z.SetAssignedPriority(100 + len(order) - rank)
+            # each pour its own priority: two outlines of one rail can lie one inside a hole of the other, and KiCad
+            # calls two zones of one priority that overlap an error whatever their nets (2026-11-27: 12V_BUS)
+            z.SetAssignedPriority(100 + 40 * (len(order) - rank) + min(k, 39))
             z.SetLocalClearance(mm(0.2))
             z.SetMinThickness(mm(0.2))
             z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)

@@ -362,6 +362,14 @@ def main():
                 s.power("GND", fx, 33.02)
             s.text(40.64, 20.32, "the carrier's supplies enter here (the marks tell KiCad's ERC they are driven)" if b == "fmc"
                    else "rails that arrive from outside, are made through an inductor, or are fed by two parts at once: marked as driven", size=1.27)
+        # which of this sheet's resistors share a package on the board (floorplan.ARRAYS: the model and this drawing
+        # keep the four resistors; the board, the BOM and the placement list have the array)
+        import floorplan as _FP
+        packed = [(a, m) for a, m in sorted(getattr(_FP, "ARRAYS", {}).items()) if m[0] in c.parts and c.parts[m[0]].block == b]
+        if packed:
+            s.text(40.64, 12.7, "On the board these are fitted as 0402 x 4 arrays (%s, %s): %s" % (
+                _FP.ARRAY_PART["value"], _FP.ARRAY_PART["mpn"],
+                ";  ".join("%s = %s" % (a, " ".join(m)) for a, m in packed)), size=1.27)
         s.save(HW, is_root=False)
         pinmaps.update(d.pinmap)
         root.sheet(25.4 + (k % 5) * 76.2, 50.8 + (k // 5) * 63.5, 63.5, 38.1, TITLES.get(b, b), b + ".kicad_sch", k + 2)

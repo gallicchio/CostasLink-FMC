@@ -594,10 +594,18 @@ def iq_setup(fc=5.8e9):
         v = [p for n, p in ps.items() if re.match(pat, n) and p > 0]
         return max(v) if v else 0.0
     S = dict(np=np)
-    S["rxd"] = {ax: (pick(r"^DEM_%s(HI|LO)$" % ax) + pick(r"^%s_OUT[PN]$" % ax)) * 1e-3 for ax in "IQ"}     # ns
-    S["txd"] = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
-    S["pairs"] = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)]
-                  for ax in "IQ"}
+    S["rxd"] = {ax: (pick(r"^DEM_%s(HI|LO)(_S)?$" % ax) + pick(r"^%s_AMP[PN]$" % ax) + pick(r"^%s_OUT[PN]$" % ax)) * 1e-3
+                for ax in "IQ"}                                                                             # ns
+    through = {r["net"]: r["ps"] for r in d.get("transmit pairs, connector to divider", [])}
+    if len(through) == 8:
+        # each pair followed from the connector through its resistor array and its node to the divider
+        # (tools/fastpath_lengths.py transmit()); past the divider only the modulator pin's own node is left
+        S["txd"] = {ax: pick(r"^BB%s[PN]$" % ax) * 1e-3 for ax in "IQ"}
+        S["pairs"] = {ax: [through["TX%s%d" % (ax, k)] * 1e-3 for k in range(4)] for ax in "IQ"}
+    else:
+        S["txd"] = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
+        S["pairs"] = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)]
+                      for ax in "IQ"}
     rf, rf0 = iq_chain(fc)
     S["dt"], S["N"] = 0.01, 4096                         # ns
     S["t"] = np.arange(S["N"]) * S["dt"]
@@ -780,7 +788,7 @@ def fastpath():
     from matplotlib.collections import LineCollection
     from matplotlib.patches import Rectangle, Polygon
     B = G.load(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
-    rx_pat = re.compile(r"^DEM_[IQ](HI|LO)$|^[IQ]_(IN|OUT)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
+    rx_pat = re.compile(r"^DEM_[IQ](HI|LO)(_S)?$|^[IQ]_(IN|OUT|AMP)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
     tx_pat = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
     rf = set(NC.RF_NETS)
     fig, ax = plt.subplots(figsize=(12.0, 7.2))

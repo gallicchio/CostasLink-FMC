@@ -41,7 +41,7 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 
 | | simulated or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est., 1.4 ns of it the board's copper as routed (rev A: 20.4 to 25, measured) | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est., 1.1 ns of it the board's copper as routed (rev A: 20.4 to 25, measured) | |
 | RX jack to a trigger jack | about 7 to 11 ns, est. | |
 | detector jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required (rev A: 11.5 to 15.8, measured) | |
@@ -57,7 +57,7 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 | detector inputs | 2, either polarity, each with thresholds from 12-bit DACs | |
 | trigger outputs | 4, each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
 | carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | 120 x 68.5 mm, 8 layers, 690 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks | |
+| board | 120 x 68.5 mm, 8 layers, 682 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks | |
 | enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
 
 ## Range
@@ -87,7 +87,7 @@ in [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
 ## The connectors
 
 Every connector carries its name, its direction and its limit on the silkscreen beside it; where the parts round a
-jack leave no room, the label stands off and an arrow points to it. Every part that fits its pads turned round (80
+jack leave no room, the label stands off and an arrow points to it. Every part that fits its pads turned round (84
 of them) has a pin-1 or cathode mark with nothing printed over it, and a 0.5 mm dot as well where the footprint's
 own mark is small ([`tools/silk_marks.py`](tools/silk_marks.py)); reference designators are printed only where
 they cover nothing.
@@ -167,23 +167,39 @@ on each leg ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
 
 | leg | its longest net | length | vias | delay |
 |---|---|---:|---:|---:|
-| demodulator to the baseband amplifiers | DEM_IHI | 51 mm | 4 | 0.40 ns |
-| amplifiers to their output resistors | Q_AMPP | 4 mm | 0 | 0.02 ns |
-| output resistors to the window comparators | I_OUTP | 8 mm | 2 | 0.07 ns |
-| comparators to the FMC (LVDS) | IW2_P | 21 mm | 2 | 0.16 ns |
-| FMC to the transmit drive's resistors | TXQ1_P | 89 mm | 8 | 0.71 ns |
-| drive network into the modulator | TXI_JN | 7 mm | 1 | 0.06 ns |
-| **turnaround's copper, RX to TX** | | | | **1.42 ns** |
-| detector inputs to their comparators | DETB_DIV | 19 mm | 0 | 0.11 ns |
-| detector comparators to the FMC | DET_A_P | 21 mm | 2 | 0.17 ns |
-| FMC to the trigger drivers | TRIG2 | 59 mm | 2 | 0.44 ns |
-| trigger drivers to the jacks | TRIG0_JACK | 4 mm | 0 | 0.03 ns |
+| demodulator to its 22 ohm back-termination | DEM_QLO_S | 1 mm | 0 | 0.01 ns |
+| 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 50 mm | 2 | 0.37 ns |
+| amplifiers to their output resistors | Q_AMPP | 2 mm | 0 | 0.01 ns |
+| output resistors to the window comparators | I_OUTP | 8 mm | 0 | 0.05 ns |
+| comparators to the FMC (LVDS pairs) | QW3_P | 16 mm | 1 | 0.10 ns |
+| FMC to the transmit drive's resistor arrays (pairs, on the back) | TXQ1_N | 62 mm | 0 | 0.38 ns |
+| arrays, joined node and divider into the modulator | TXI_JP | 33 mm | 2 | 0.25 ns |
+| **turnaround's copper, RX to TX** | | | | **1.13 ns** |
+| detector inputs to their comparators | DETB_DIV | 19 mm | 2 | 0.15 ns |
+| detector comparators to the FMC | DET_B_P | 20 mm | 1 | 0.13 ns |
+| FMC to the trigger drivers | TRIG2 | 58 mm | 3 | 0.44 ns |
+| trigger drivers to the jacks | TRIG0_JACK | 11 mm | 0 | 0.07 ns |
 
-Distance is most of it: with every one of these lines straight between its ends, on two vias, the turnaround's
-copper would be 1.22 ns, and the antenna jacks are 111 mm from the connector. The lines that run the board (the
-transmit pairs' sixteen legs and the demodulator's four outputs) are 0.15 mm striplines, 50 ohm, on two inner layers,
-each between planes; one leg of the sixteen is 0.10 mm, about 61 ohm, where the wider track did not fit. The two legs
-of every pair the FPGA drives are within 30 ps of each other ([`tools/pair_skew.py`](tools/pair_skew.py)).
+The transmit figure is taken pair by pair, from the connector through its resistor, the joined node and the divider to
+the modulator's pin: 0.58 ns for the slowest of the eight. The antenna jacks are 111 mm from the connector, and
+distance is most of what is left.
+
+Every differential pair is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
+pair from end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](sim/pair_xsec.py)):
+
+| pairs | where | each pair's two legs |
+|---|---|---|
+| the FPGA's 8 transmit pairs | one bus on the back, no via, 53 to 62 mm, into four 68 ohm resistor arrays beside the modulator | equal to 0.00 mm |
+| the 9 window and sign comparators' and the 4 detectors' | on the top over the connector, one via pair each, 13 to 20 mm | equal to 0.00 mm |
+| the demodulator's I and Q | between planes, back-terminated at the chip, 48 and 50 mm | equal to 0.00 mm |
+| the reference clock to the carrier | on the back, no via, 16 mm | equal to 0.00 mm |
+| the two LOs, synthesizer to mixer | on the top through their series capacitors | within 0.03 mm (0.3 degrees at 5.8 GHz) |
+
+Tracks are 0.15 mm, 0.15 mm apart, on an outer layer and 0.12 mm, 0.20 mm apart, between planes: 100 ohm between the
+legs either way. 74 to 97 % of each pair runs at that gap; the rest is its two ends. The release is held to this by
+[`tools/pair_check.py`](tools/pair_check.py) ([`hardware/checks/pairs.json`](hardware/checks/pairs.json)). The node
+that each axis's four pairs join in is a 35 ohm line, the impedance of the four resistors and their pairs side by
+side, so a step reaches the modulator once ([`sim/tx_line.py`](sim/tx_line.py)).
 
 ## What it costs to build
 
@@ -224,9 +240,9 @@ the board's own chains:
   With +20 dBm at the 5 x 5 grid's corner, the idle reaches the RX jack at -50 dBm: 38 dB above the noise in 200 MHz,
   where the 3 x 3 grid needs 30 and the 5 x 5 34. Sixteen runs a message, drawn faintly round the noiseless path.
 
-The out-and-back loops are the transmit pairs' skew as routed: Q's four pairs arrive over 0.14 ns, I's over 0.07, so a
-path leans toward one axis on the way out and the other on the way back. The 3 x 3 grid's messages are decided 3.7 to
-3.8 ns after the first pair switches, the 5 x 5 grid's in 3.7 to 4.3 ns: its outer points must cross the +-1.5
+The transmit pairs arrive nearly together as routed (I's four over 0.02 ns, Q's over 0.01 ns, the I axis 0.03 ns after
+the Q), so little of a path's shape is skew. The 3 x 3 grid's messages are decided 3.7 to
+3.8 ns after the first pair switches, the 5 x 5 grid's in 3.7 to 4.2 ns: its outer points must cross the +-1.5
 thresholds as well. Paths to off-axis points cross other messages' windows on the way, so the gateware decides when
 both axes have settled, not on the first window entered. Not modelled: the modulator's and demodulator's quadrature
 errors, the carrier loop's phase noise, the PA's compression (`docs/readme_figures.py`, `iq_trajectories`).

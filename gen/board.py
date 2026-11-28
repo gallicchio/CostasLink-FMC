@@ -41,6 +41,18 @@ def outer():
                           lcsc=inst.type.lcsc, mpn=inst.type.mpn, prefix=inst.type.prefix, pkg=inst.type.footprint,
                           pins={n: net for n, net in inst.net.items()}, npins=len(inst.type.pins),
                           names={p.num: p.name for p in inst.type.pins})
+    # The resistor arrays (floorplan.ARRAYS): four of the model's two-pin resistors in one package on the board. The
+    # model, its rules and the schematic keep the four; the board, the BOM and the placement list have the array.
+    import floorplan as FP
+    for arr, members in getattr(FP, "ARRAYS", {}).items():
+        pins, names, first = {}, {}, parts[members[0]]
+        for m, (leg, node) in zip(members, FP.ARRAY_PINS):
+            r = parts.pop(m)
+            pins[str(leg)], pins[str(node)] = r["pins"]["1"], r["pins"]["2"]
+            names[str(leg)], names[str(node)] = m + ".1", m + ".2"
+        parts[arr] = dict(fp=FP.ARRAY_PART["fp"], value=FP.ARRAY_PART["value"], block=first["block"], dnp=False,
+                          order=first["order"], lcsc=FP.ARRAY_PART["lcsc"], mpn=FP.ARRAY_PART["mpn"], prefix="RN",
+                          pkg="0402x4", pins=pins, npins=8, names=names, packs=list(members))
     json.dump(dict(parts=parts, supplies=supplies, pairs=c.pairs), open(INPUT, "w"), indent=0)
     if "--input" in sys.argv:                            # the model's parts and nets for the release, no board
         print("board: wrote %s (%d parts)" % (os.path.relpath(INPUT, ROOT), len(parts)))
@@ -360,7 +372,11 @@ class Placer:
                     continue
                 p = self.parts[ref]
                 p.side = side
-                self.orient(ref, near, ux, -uy if side == "B" else uy)      # the back mirrors y
+                # (Until 2026-11-27 the y direction was turned over for a part on the back, "the back mirrors y".
+                # The part's pads are already taken on its own face: every back-side part of a cell with a north or
+                # south direction stood reversed, among them the amplifiers' common-mode resistors and the
+                # modulator's 124 ohm; tools/cell_pads.py reads each cell part's pads back from the board.)
+                self.orient(ref, near, ux, uy)
                 b = p.box()
                 p.x += cx + dx - (b[0] + b[2]) / 2
                 p.y += cy + dy - (b[1] + b[3]) / 2

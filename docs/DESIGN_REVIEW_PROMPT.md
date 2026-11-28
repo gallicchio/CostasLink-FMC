@@ -151,10 +151,12 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 
 - The gates added on 2026-11-26/27 (DESIGN_NOTES.md 17.6, 17.7), each of which found a fault the others had passed:
   `tools/pin_distance.py` (every bypass, feedback and switch-node part against the pin it serves),
-  `tools/pair_skew.py` (the two legs of each differential pair: are the limits, 30 ps for the FPGA's transmit pairs
-  and 40 ps for the comparators', the right ones, and is the comparators' exemption sound?),
+  `tools/pair_check.py` (is every differential pair laid as a pair: one layer set, equal vias, its legs within
+  0.10 mm, no crossing, 60 % or more of it at its gap; and the two LOs' legs the same length. Are those the right
+  limits, and is the list of pairs complete: the ADC's two inputs are not on it),
+  `tools/cell_pads.py` (every part of a hand-placed cell the way round its cell says, read from the board),
   `tools/fastpath_lengths.py`, the placer's list of anchored parts it moved, the fan-out's list of pins it left
-  without a via and why, and the route-alone diagnostic (`COSTASLINK_FASTFREEZE=1 COSTASLINK_DIAG=1`). Run them and
+  without a via and why, and the route-alone diagnostic (`COSTASLINK_DIAG=1`). Run them and
   read their output; `tools/pin_walls.py <board> U740.24 ...` shows what stands round any pin.
 - What the first full routes showed on 2026-11-27 (DESIGN_NOTES.md 17.8 to 17.11), each worth a second pair of eyes:
   three measuring tools had been passing without measuring (the latency lengths left out every net with copper on

@@ -92,6 +92,21 @@ def main():
                 for (ex, ey, w) in ends.get(L, []):
                     if 0 < math.hypot(ex - vx, ey - vy) <= 0.225 + w / 2:
                         link(key(L, ex, ey), key(L, vx, vy), 0.0002)
+            # ... and a track that passes over the via's land between its own ends (2026-11-27: the transmit
+            # synthesizer was "unreached" on a board whose every net KiCad and tools/thin_joins.py found whole: its
+            # supply runs along a row of capacitors' vias on the back and ends at none of them)
+            for (u0, v0, u1, v1, w2, L2, n2) in segs:
+                dx, dy = u1 - u0, v1 - v0
+                ll = dx * dx + dy * dy
+                if ll < 1e-9:
+                    continue
+                t = ((vx - u0) * dx + (vy - v0) * dy) / ll
+                if 0.0 < t < 1.0 and math.hypot(vx - u0 - t * dx, vy - v0 - t * dy) <= 0.225 + w2 / 2 - 0.05:
+                    r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
+                    j = key(L2, u0 + t * dx, v0 + t * dy)
+                    link(key(L2, u0, v0), j, r * t)
+                    link(j, key(L2, u1, v1), r * (1 - t))
+                    link(j, key(L2, vx, vy), 0.0002)
         pad_nodes = {}
         for p in B["pad"]:
             if p["net"] != net:

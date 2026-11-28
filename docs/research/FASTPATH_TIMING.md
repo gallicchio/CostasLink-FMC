@@ -26,18 +26,25 @@ Input pin to output pin, in nanoseconds. "Slow" is the slow process corner at th
 
 | carrier site | FPGA | challenge leg: comparators to triggers | answer leg: detectors to transmit pairs | comparators to transmit pairs (crosses banks) |
 |---|---|---|---|---|
-| ZCU102 J5 | XCZU9EG-2 | slow 4.0 to 4.1; fast 1.6 | slow 3.9 to 4.1; fast 1.8 to 2.0 | slow 4.2 to 4.5; fast 1.8 to 1.9 |
-| ZCU102 J4 | XCZU9EG-2 | slow 4.1 to 4.3; fast 1.6 to 1.7 | slow 3.8 to 4.3; fast 1.7 to 1.9 | slow 4.3 to 4.6; fast 1.8 to 2.0 |
-| ZC706 J5 (LPC) | XC7Z045-2 | slow 6.2 to 6.4; fast 2.7 to 2.8 | slow 4.7 to 6.6; fast 2.2 to 3.1 | slow 6.2 to 6.7; fast 2.8 to 3.1 |
-| ZC706 J37 (HPC) | XC7Z045-2 | slow 6.2 to 6.3; fast 2.7 to 2.8 | slow 4.6 to 5.8; fast 2.2 to 2.6 | slow 6.2 to 6.6; fast 2.9 to 3.1 |
-| ZedBoard | XC7Z020-1 | slow 8.1 to 8.3; fast 2.6 to 2.7 | slow 6.1 to 6.9; fast 2.1 to 2.5 | slow 8.0 to 8.7; fast 2.4 to 3.0 |
+| ZCU102 J5 | XCZU9EG-2 | slow 4.0; fast 1.5 to 1.6 | slow 3.8 to 4.1; fast 1.7 to 1.9 | slow 4.2 to 4.4; fast 1.7 to 2.0 |
+| ZCU102 J4 | XCZU9EG-2 | slow 4.0 to 4.2; fast 1.6 | slow 3.8 to 4.3; fast 1.7 to 1.9 | slow 4.2 to 4.6; fast 1.8 to 1.9 |
+| ZC706 J5 (LPC) | XC7Z045-2 | slow 6.4; fast 2.6 to 2.9 | slow 4.6 to 6.3; fast 2.1 to 3.1 | slow 6.3 to 6.6; fast 2.7 to 3.0 |
+| ZC706 J37 (HPC) | XC7Z045-2 | slow 6.2 to 6.4; fast 2.6 to 2.8 | slow 5.1 to 6.1; fast 2.1 to 2.6 | slow 6.3 to 6.8; fast 2.9 to 3.2 |
+| ZedBoard | XC7Z020-1 | slow 8.2 to 8.3; fast 2.6 to 2.7 | slow 6.1 to 7.9; fast 2.0 to 2.8 | slow 8.2 to 8.8; fast 2.4 to 2.9 |
 | a Kria K26, two fast banks chosen by the script | XCK26-2LV | slow 4.3 to 4.6; fast 1.6 to 1.7 | slow 4.0 to 4.2; fast 1.7 to 1.8 | slow 4.6 to 4.8; fast 1.8 to 2.0 |
 
 (`build/fastpath/<site>/delays.txt`.)
 
+The five FMC rows are the run of 2026-11-27, after the connector's pins were reassigned so that every comparator
+pair reaches its pads without crossing another (DESIGN_NOTES.md 18.3: the window pairs and the sign pair moved
+within LA00 to LA10, each still in the bank it was in). Against the rows of 2026-11-25 nothing moved by more than
+0.2 ns on the ZCU102 or the ZC706 (the ZCU102's answer leg is 0.05 ns faster at both corners). The ZedBoard's
+slowest answer path is 1 ns slower at the slow corner (7.9 against 6.9 ns). The K26 row has no FMC pins in it and
+was not run again.
+
 ## Reading them
 
-* **The ZedBoard row checks the method.** Its chip is the PYNQ-Z2's family and grade, and its 8.0 to 8.7 ns at the
+* **The ZedBoard row checks the method.** Its chip is the PYNQ-Z2's family and grade, and its 8.2 to 8.8 ns at the
   slow corner is what Vivado gave rev A's own clockless path on the PYNQ-Z2 (8.5 to 9.3 ns within one bank,
   `bringup/LATENCY.md`). Rev A's bench then measured that path at 5.0 to 6.25 ns at room temperature: 0.6 to 0.67
   of the slow-corner figure.

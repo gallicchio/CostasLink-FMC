@@ -35,6 +35,7 @@ PS_MM = {"F.Cu": 6.1, "B.Cu": 6.1, "In1.Cu": 7.1, "In2.Cu": 7.1, "In3.Cu": 7.1, 
          "In6.Cu": 7.1}
 PS_VIA = 10.0
 GROUPS = [
+    ("demodulator's pins to their 22 ohm", r"^DEM_[IQ](HI|LO)_S$"),
     ("demodulator to baseband amplifiers", r"^DEM_[IQ](HI|LO)$|^[IQ]_IN[PN]$"),
     ("baseband amplifiers to their output resistors", r"^[IQ]_AMP[PN]$"),
     ("output resistors to the comparators", r"^[IQ]_OUT[PN]$"),
@@ -52,11 +53,56 @@ def key(L, x, y):
     return (L, round(x, 2), round(y, 2))
 
 
+# A net whose fast path is between two named kinds of part, whatever else hangs on it (an amplifier's output has its
+# feedback resistor, the ADC's tap and the fallback integrator's on it besides the 22 ohm the signal leaves by)
+BETWEEN = {r"^[IQ]_AMP[PN]$": ("U860", "U870", "R865", "R866", "R875", "R876"),
+           # a modulator pin's node: the 174 ohm the step arrives through, not the 124 and 909 ohm that hang on it
+           r"^BB[IQ][PN]$": ("U740", "R708", "R710", "R728", "R730")}
+
+
+def _walk(adj, s):
+    import heapq
+    dist = {s: (0.0, 0.0, 0)}
+    pq = [(0.0, 0.0, 0, s)]
+    while pq:
+        d, mm, vias, u = heapq.heappop(pq)
+        if d > dist[u][0] + 1e-9:
+            continue
+        for v, ps, m2, via in adj[u]:
+            nd = d + ps
+            if v not in dist or nd < dist[v][0] - 1e-9:
+                dist[v] = (nd, mm + m2, vias + via)
+                heapq.heappush(pq, (nd, mm + m2, vias + via, v))
+    return dist
+
+
+def pad_delay(B, net, a, b):
+    """(ps, mm, vias) through the net's copper from pad a to pad b, each (ref, pad number); None if not joined."""
+    adj, pads, chain, total = _graph(B, net)
+    d = _walk(adj, ("P",) + tuple(a)).get(("P",) + tuple(b))
+    return None if d is None else (d[0], d[1], d[2] // 2)
+
+
 def net_paths(B, net):
     """(the longest pad-to-pad delay in ps through the copper, its length in mm, the vias on it, the net's total mm):
     a graph of the net's tracks (T-junctions split, vias joining layers, pads joining whatever ends inside them),
     shortest path between every pair of pads, the longest of those."""
-    import heapq
+    adj, pads, chain, total = _graph(B, net)
+    for pat, refs in BETWEEN.items():
+        if re.match(pat, net):
+            pads = chain = [h for h in pads if h[1] in refs]
+    ends = chain if len(chain) >= 2 else pads
+    worst = (0.0, 0.0, 0)
+    for s in ends:
+        dist = _walk(adj, s)
+        for t in ends:
+            if t != s and t in dist and dist[t][0] > worst[0]:
+                worst = dist[t]
+    return worst[0], worst[1], worst[2] // 2 if worst[2] else 0, total
+
+
+def _graph(B, net):
+    mids = {}
     segs = [s for s in B["seg"] if s[6] == net]
     adj = collections.defaultdict(list)
 
@@ -64,7 +110,10 @@ def net_paths(B, net):
         adj[a].append((b, ps, mm, via))
         adj[b].append((a, ps, mm, via))
     for (x0, y0, x1, y1, w, L, n) in segs:
-        cuts = [0.0, 1.0]
+        # Each node is keyed by a point read from the file, never by one worked out here: a track end at 11.205 and
+        # the same end as x0 + (x1 - x0) * 1.0 can round to 11.20 and 11.21. (2026-11-27: eleven of the sixteen
+        # hand-laid transmit legs, whose corners fall on half hundredths, were "copper with no path between its pins".)
+        cuts = {0.0: (x0, y0), 1.0: (x1, y1)}
         for (u0, v0, u1, v1, w2, L2, n2) in segs:
             if L2 != L:
                 continue
@@ -75,16 +124,30 @@ def net_paths(B, net):
                     continue
                 t = ((px - x0) * dx + (py - y0) * dy) / ll
                 if 0.01 < t < 0.99 and math.hypot(px - x0 - t * dx, py - y0 - t * dy) <= w / 2:
-                    cuts.append(t)
-        cuts = sorted(set(cuts))
-        for ta, tb in zip(cuts, cuts[1:]):
-            a = key(L, x0 + (x1 - x0) * ta, y0 + (y1 - y0) * ta)
-            b = key(L, x0 + (x1 - x0) * tb, y0 + (y1 - y0) * tb)
+                    cuts[t] = (px, py)
+        # ... and a via of the net standing on the track between its ends (a bar through a column of vias)
+        for v in B["via"]:
+            if v[4] != net:
+                continue
+            dx, dy = x1 - x0, y1 - y0
+            ll = dx * dx + dy * dy
+            if ll < 1e-9:
+                continue
+            t = ((v[0] - x0) * dx + (v[1] - y0) * dy) / ll
+            if 0.01 < t < 0.99 and math.hypot(v[0] - x0 - t * dx, v[1] - y0 - t * dy) <= w / 2:
+                cuts[t] = (v[0], v[1])
+                mids.setdefault(L, []).append((v[0], v[1], w))
+        ts = sorted(cuts)
+        for ta, tb in zip(ts, ts[1:]):
+            a = key(L, *cuts[ta])
+            b = key(L, *cuts[tb])
             mm = math.hypot(x1 - x0, y1 - y0) * (tb - ta)
             link(a, b, PS_MM.get(L, 7.1) * mm, mm)
     ends = collections.defaultdict(list)
     for (x0, y0, x1, y1, w, L, n) in segs:
         ends[L] += [(x0, y0, w), (x1, y1, w)]
+    for L, pts in mids.items():
+        ends[L] += pts
     layers = list(PS_MM)
     for v in B["via"]:
         if v[4] != net:
@@ -121,26 +184,34 @@ def net_paths(B, net):
                 link(hub, ("V", round(v[0], 2), round(v[1], 2)), PS_VIA / 2, 0.0, 1)
     # the latency runs between the chain's parts (chips, connectors, transformers): a branch to a pull-down or to the
     # ADC's tap costs capacitance, not this path's delay. A net with fewer than two of them (a resistor network's node)
-    # is measured between all its pads
-    ends = chain if len(chain) >= 2 else pads
-    worst = (0.0, 0.0, 0)
-    for s in ends:
-        dist = {s: (0.0, 0.0, 0)}
-        pq = [(0.0, 0.0, 0, s)]
-        while pq:
-            d, mm, vias, u = heapq.heappop(pq)
-            if d > dist[u][0] + 1e-9:
-                continue
-            for v, ps, m2, via in adj[u]:
-                nd = d + ps
-                if v not in dist or nd < dist[v][0] - 1e-9:
-                    dist[v] = (nd, mm + m2, vias + via)
-                    heapq.heappush(pq, (nd, mm + m2, vias + via, v))
-        for t in ends:
-            if t != s and t in dist and dist[t][0] > worst[0]:
-                worst = dist[t]
+    # is measured between all its pads (net_paths)
     total = sum(math.hypot(s[2] - s[0], s[3] - s[1]) for s in segs)
-    return worst[0], worst[1], worst[2] // 2 if worst[2] else 0, total
+    return adj, pads, chain, total
+
+
+def transmit(B):
+    """Each transmit pair from its connector pads through its two resistors of an array to its axis's dividers:
+    {pair: ps}, the mean of its two legs. An array's resistor is between pins n and 9 - n."""
+    out = {}
+    pads = {}
+    for p in B["pad"]:
+        pads.setdefault(p["net"], []).append((p["ref"], p["num"]))
+    for net in sorted(pads):
+        m = re.match(r"^(TX[IQ])(\d)_([PN])$", net)
+        if not m:
+            continue
+        ax, k, leg = m.groups()
+        conn = [q for q in pads[net] if q[0] == "J101"]
+        arr = [q for q in pads[net] if q[0].startswith("RN")]
+        node = "%s_J%s" % (ax, leg)
+        div = [q for q in pads.get(node, []) if q[0].startswith("R") and not q[0].startswith("RN")]
+        if not (len(conn) == 1 and len(arr) == 1 and len(div) == 1):
+            continue
+        d1 = pad_delay(B, net, conn[0], arr[0])
+        d2 = pad_delay(B, node, (arr[0][0], str(9 - int(arr[0][1]))), div[0])
+        if d1 and d2:
+            out.setdefault(ax + k, []).append(d1[0] + d2[0])
+    return {k: sum(v) / len(v) for k, v in out.items() if len(v) == 2}
 
 
 def main():
@@ -169,9 +240,18 @@ def main():
     where = BI.CHECKS if os.path.abspath(pcb) == os.path.abspath(BI.PCB) else os.path.dirname(os.path.abspath(pcb))
     os.makedirs(where, exist_ok=True)
     json.dump(out, open(os.path.join(where, "fastpath_lengths.json"), "w"), indent=1)
-    rx = sum(out[g][0]["ps"] for g in ("demodulator to baseband amplifiers", "baseband amplifiers to their output resistors",
+    rx = sum(out[g][0]["ps"] for g in ("demodulator's pins to their 22 ohm", "demodulator to baseband amplifiers", "baseband amplifiers to their output resistors",
                                        "output resistors to the comparators", "window comparators to the FMC (LVDS)") if out.get(g))
     tx = sum(out[g][0]["ps"] for g in ("FMC transmit pairs into the drive network", "drive network into the modulator") if out.get(g))
+    # pair by pair through the arrays where the board has them: the longest pair and the longest node are not one path
+    through = transmit(B)
+    if len(through) == 8:
+        for ax in ("TXI", "TXQ"):
+            v = [through[k] for k in through if k.startswith(ax)]
+            print("   %s, connector to divider, pair by pair: %.0f to %.0f ps" % (ax, min(v), max(v)))
+        out["transmit pairs, connector to divider"] = [dict(net=k, ps=round(v)) for k, v in sorted(through.items(), key=lambda t: -t[1])]
+        bb = max((r["ps"] for r in out.get("drive network into the modulator", []) if r["net"].startswith("BB")), default=0)
+        tx = round(max(through.values())) + bb
     print("the turnaround's copper, each leg's longest net: receive %d ps + transmit %d ps = %.2f ns" % (rx, tx, (rx + tx) / 1000.0))
     if lost:
         print("fastpath_lengths: %d nets have copper and no path between their pins (in pieces, or a layer this tool "

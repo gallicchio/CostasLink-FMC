@@ -31,6 +31,8 @@ CLASSES = [
                                                           # or more; the rule is JLCPCB's six-layer limit, 0.09 mm)
     ("RF", copper.RF_W, 0.2, 0.45, 0.25, copper.RF_W, copper.RF_GAP),
     ("Power", 0.15, 0.09, 0.45, 0.25, 0.4, 0.2),
+    # the differential pairs laid by gen/fastpath.py: 0.12 mm tracks 0.20 mm apart inside (0.15 / 0.15 outside)
+    ("Pair", 0.12, 0.09, 0.45, 0.25, 0.12, 0.20),
 ]
 
 DRU = '''(version 1)
@@ -39,6 +41,11 @@ DRU = '''(version 1)
 (rule "CPWG gap"
     (constraint clearance (min 0.25mm))
     (condition "A.NetClass == 'RF' && B.Type == 'Zone'"))
+# The differential pairs (gen/fastpath.py; sim/pair_xsec.py solves them with no copper beside them): a ground pour on
+# a pair's own layer keeps 0.30 mm from its tracks (two gaps: nearer, it lowers the pair's impedance)
+(rule "Pair to pour"
+    (constraint clearance (min 0.3mm))
+    (condition "A.NetClass == 'Pair' && A.Type == 'Track' && B.Type == 'Zone'"))
 # The SMA launches: the planes stay 1.35 mm from a through-hole RF pin's 1.3 mm hole on the inner and back layers
 # (DroneChirp-ECP5, review B of Prompt 31: a 4 mm antipad)
 (rule "SMA launch antipad, inner"
@@ -90,6 +97,12 @@ def write():
                         "line_style": 0, "microvia_diameter": 0.3, "microvia_drill": 0.1, "pcb_color": "rgba(0, 0, 0, 0.000)",
                         "schematic_color": "rgba(0, 0, 0, 0.000)", "wire_width": 6, "priority": 2147483647 if name == "Default" else 0})
     pats = [{"netclass": "RF", "pattern": n} for n in sorted(copper.RF_NETS)]
+    try:
+        model = json.load(open(os.path.join(os.path.dirname(BI.HW), "build", "board_input.json")))
+        pair_nets = sorted({n for _, p, q in model["pairs"] for n in (p, q)} | {"DEM_IHI", "DEM_ILO", "DEM_QHI", "DEM_QLO"})
+    except (OSError, KeyError):
+        pair_nets = []
+    pats += [{"netclass": "Pair", "pattern": n} for n in pair_nets]
     d["net_settings"] = {"classes": classes, "meta": {"version": 4}, "net_colors": None,
                          "netclass_assignments": None, "netclass_patterns": pats}
     json.dump(d, open(pro, "w"), indent=2)

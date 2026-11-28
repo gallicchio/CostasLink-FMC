@@ -45,13 +45,18 @@ def line(sig, la, leg, direction, group, what):
 
 
 # ---- LA00-LA16, one FPGA bank on every carrier site: the challenge leg, and quiet or input-only lines ----
+# The nine comparator pairs in the order of the comparators' column, pin-40 end first (2026-11-27, Prompt 41): their
+# pads are then at nine successive pitches of the connector (LA09 D14/D15, LA07 H13/H14, LA08 G12/G13, LA05 D11/D12,
+# LA04 H10/H11, LA03 G9/G10, LA01 D8/D9, LA02 H7/H8, LA00 G6/G7), no two at one height, and each pair runs from its
+# comparator to its pads without crossing another (DESIGN_NOTES.md 18.3). Before: IW1 to IW4 on LA00 to LA03, QW1
+# to QW4 on LA04 to LA07, the sign on LA08, and QW3 and QW1 at the same height in rows C and H.
+for sig, la in (("IW1", 0), ("IW2", 2), ("IW3", 1), ("IW4", 3)):
+    pair(sig, la, CHAL, "I window comparator %s of 4, lowest threshold first" % sig[-1])
+for sig, la in (("QW1", 5), ("QW2", 8), ("QW3", 7), ("QW4", 9)):
+    pair(sig, la, CHAL, "Q window comparator %s of 4, lowest threshold first" % sig[-1])
+pair("SGN_I", 4, CHAL, "sign of I, for bit streams")
 for i in range(4):
-    pair("IW%d" % (i + 1), i, CHAL, "I window comparator %d of 4, lowest threshold first" % (i + 1))
-for i in range(4):
-    pair("QW%d" % (i + 1), 4 + i, CHAL, "Q window comparator %d of 4, lowest threshold first" % (i + 1))
-pair("SGN_I", 8, CHAL, "sign of I, for bit streams")
-for i in range(4):
-    line("TRIG%d" % i, 9 + i // 2, "PN"[i % 2], C2M, CHAL, "trigger output %d of 4" % (i + 1))
+    line("TRIG%d" % i, (6, 10)[i // 2], "PN"[i % 2], C2M, CHAL, "trigger output %d of 4" % (i + 1))
 # the ADC's top eight bits (of the twelve wired): inputs to the FPGA, so they add no switching outputs to this bank
 for i in range(4, 12):
     line("ADC_D%d" % i, 11 + (i - 4) // 2, "PN"[i % 2], M2C, SLOW, "ADC data bit %d; I and Q alternate on the bus" % i)
@@ -204,7 +209,15 @@ def main():
             r["signal"], r["fmc"] + ("_P / _N" if r["kind"] == "lvds" else ""), " / ".join(p or "?" for p in r["pins"]),
             "LVDS pair" if r["kind"] == "lvds" else "single-ended", r["direction"], r["what"]))
     cnt = lambda g: counts[g]
-    L += ["", "The assignment within LA00-LA16 and within LA17-LA29 is provisional until the board is placed.", "",
+    L += ["", "The assignment within LA00-LA16 and within LA17-LA29 is the routed board's: each comparator pair reaches its",
+          "pads without crossing another, and each axis's four transmit pairs lie side by side in the bus.", "",
+          "## Polarity", "",
+          "A comparator pair is high (its _P above its _N) when its arm's leg is above its threshold. On the board the",
+          "comparators are wired with both pairs of pins exchanged (signal on IN-, threshold on IN+, OUT- to _P), which",
+          "gives the same logic and lets every pair reach the connector without crossing itself. Both baseband arms are",
+          "inverted against the demodulator's outputs (the amplifiers' inputs are exchanged, for the same reason): a",
+          "half turn of the constellation, which the carrier loop takes up when it locks. The sign of a transmit pair",
+          "is as drawn: _P high raises the modulator's + baseband pin of that axis.", "",
           "## Pins used", "",
           "| group | pins | where |", "|---|---|---|",
           "| the challenge leg: window comparators in, triggers out | %d | LA00-LA16 |" % cnt(CHAL),

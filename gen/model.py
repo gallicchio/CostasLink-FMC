@@ -93,6 +93,8 @@ class Circuit:
         self.also_made = set()                          # (ref, pin name): second sources of a rail
         self.expected = {}                              # net -> the block that will take it, not yet in the model
         self.pairs = []                                 # (name, P net, N net)
+        self.swapped = {}                               # ref -> (the pin the signal is on, the signal's net): a chip
+                                                        # wired with its outputs AND its inputs exchanged on purpose
         self.rest_low = []                              # (net, why)
         self.tristate = {}                              # (ref, pin name) -> the select net that enables that output
         self.block = "top"
@@ -163,6 +165,12 @@ class Circuit:
 
     def pair(self, name, p_net, n_net):
         self.pairs.append((name, p_net, n_net))
+
+    def swap(self, ref, pin_name, signal):
+        """A comparator (or any chip with a differential input and output) wired with OUT+ on a pair's N leg and
+        OUT- on its P leg, and its inputs exchanged to make up for it: `signal` is on its inverting input
+        `pin_name`. The pair rule then asks for exactly that, both halves."""
+        self.swapped[ref] = (pin_name, signal)
 
     def tristate_out(self, ref, pin_name, select):
         """Part `ref`'s output `pin_name` drives only while `select` is active and is released otherwise (a serial
@@ -437,6 +445,19 @@ class Circuit:
                     if p.kind not in (LVDS_OUT, LVDS_IN):
                         continue
                     pol = polarity(p.name)
+                    if ref in self.swapped:
+                        # exchanged on purpose: the outputs must both be crossed, and the signal on the declared
+                        # inverting input, or the pair's sense at the far end is not what the circuit says
+                        pin_name, signal = self.swapped[ref]
+                        on = [n for n, q in self.parts[ref].net.items() if self.pin(ref, n).name == pin_name]
+                        if pol and pol == want:
+                            self.say("error", "pair polarity", "%s: %s is declared swapped, but pin %s %s is on the "
+                                     "%s leg (%s)" % (name, ref, num, p.name, want, net))
+                        elif not on or self.parts[ref].net[on[0]] != signal:
+                            self.say("error", "pair polarity", "%s: %s is declared swapped with %s on %s, which "
+                                     "carries %s" % (name, ref, signal, pin_name,
+                                                     self.parts[ref].net[on[0]] if on else "nothing"))
+                        continue
                     if pol and pol != want:
                         self.say("error", "pair polarity", "%s: %s pin %s %s is on the %s leg (%s)"
                                  % (name, ref, num, p.name, want, net))

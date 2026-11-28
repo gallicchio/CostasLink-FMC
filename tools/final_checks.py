@@ -7,7 +7,8 @@ With a trial's board: it is copied into hardware/ first (the shipped board), wit
 and every check read the same file. Then, in order:
   0. the circuit's own build (build.py: the pin maps, the model's rules in every power state, the rules against
      their wired faults, the schematic read back through KiCad);
-  1. DRC with the zones refilled (tools/drc.py; the filled board is saved beside the report);
+  1. DRC with the zones refilled (tools/drc.py; the filled board is saved beside the report); every net whole by
+     real copper at every join (tools/thin_joins.py);
   2. the release: gerbers, drill, BOM, CPL, placement checks (mfg/make_release.py);
   3. the launches and relief windows in the plotted gerbers (tools/launch_check.py);
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
@@ -73,11 +74,15 @@ def main():
         rep = os.path.join(ROOT, "build", "drc", "drc.json")
         if os.path.exists(rep):
             shutil.copy(rep, os.path.join(BI.CHECKS, "drc.json"))        # and its report beside the other checks
+    step("no net held together by two shapes' edges", [sys.executable, "tools/thin_joins.py", BI.PCB], tail=8)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
+    step("every part of a hand-placed cell the way round its cell says", [sys.executable, "tools/cell_pads.py", BI.PCB], tail=6)
     step("the latency path's copper", [sys.executable, "tools/fastpath_lengths.py", BI.PCB], tail=12)
-    step("each differential pair's two legs", [sys.executable, "tools/pair_skew.py", BI.PCB], tail=44)
+    # every pair laid as a pair: one layer set, equal vias, legs within 0.10 mm, no crossing, most of it coupled
+    # (tools/pair_skew.py, which allowed 30 and 40 ps between a pair's legs, is gone with the copper it measured)
+    step("every differential pair laid as a pair", [sys.executable, "tools/pair_check.py", BI.PCB], tail=36)
     step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)

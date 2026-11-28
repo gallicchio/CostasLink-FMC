@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-27T10:35:24",
+    "date": "2026-11-27T19:25:57",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -70,12 +70,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [I_INP] on F.Cu, length 0.6950 mm",
+                    "description": "Track [VAC_REF] on F.Cu, length 0.0755 mm",
                     "pos": {
-                        "x": 28.41,
-                        "y": 61.4
+                        "x": 20.15,
+                        "y": 66.365924
                     },
-                    "uuid": "cdf43402-56c5-458d-9422-2422ef3d4818"
+                    "uuid": "35ff42aa-9134-49a5-b867-608c9bdb3148"
                 }
             ],
             "severity": "warning",
@@ -85,27 +85,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [CP_TX] on B.Cu, length 0.0500 mm",
-                    "pos": {
-                        "x": 75.4,
-                        "y": 9.45
-                    },
-                    "uuid": "ee6ca278-e72c-4478-afc1-0de2af2c5578"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [PPS_IN] on B.Cu, length 0.0283 mm",
+                    "description": "Track [ADC_D1] on B.Cu, length 0.0286 mm",
                     "pos": {
                         "x": 11.7,
-                        "y": 26.9
+                        "y": 11.7
                     },
-                    "uuid": "d141093c-7395-405a-ad51-f7577c9f6263"
+                    "uuid": "7704242b-bd93-480c-99cf-0a78d0547284"
                 }
             ],
             "severity": "warning",
@@ -115,27 +100,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [LOOP_HOLD] on B.Cu, length 0.0500 mm",
-                    "pos": {
-                        "x": 10.4,
-                        "y": 32.6
-                    },
-                    "uuid": "d1614df7-d586-4864-9ed8-0d244a0d4bdb"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [ADC_D0] on B.Cu, length 0.0280 mm",
+                    "description": "Track [ADC_D5] on B.Cu, length 0.0280 mm",
                     "pos": {
                         "x": 12.0,
-                        "y": 13.8
+                        "y": 38.2
                     },
-                    "uuid": "fa7f0e6f-2f41-4fa1-a323-518238b23d6d"
+                    "uuid": "73ce8e21-4edb-4ef6-9f2a-e8c9f584a2ae"
                 }
             ],
             "severity": "warning",
@@ -145,12 +115,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [ADC_D4] on B.Cu, length 0.0283 mm",
+                    "description": "Track [12P0V] on B.Cu, length 0.1398 mm",
                     "pos": {
-                        "x": 11.7,
-                        "y": 39.6
+                        "x": 5.9,
+                        "y": 12.9
                     },
-                    "uuid": "642ce3ca-0f1d-456a-b31e-6822e26b3a69"
+                    "uuid": "c28e57ef-8a37-49ed-bc3e-61284ea8a16a"
                 }
             ],
             "severity": "warning",

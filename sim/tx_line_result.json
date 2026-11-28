@@ -43,6 +43,72 @@
     "overshoot_pct": 10.1,
     "settles_ns": 2.07
    }
+  },
+  {
+   "layout": "as laid: the node 14 mm of 0.15 mm track (50 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 10.2,
+    "settles_ns": 1.99
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.0
+   }
+  },
+  {
+   "layout": "as laid: the node 24 mm of 0.15 mm track (50 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 14.1,
+    "settles_ns": 1.99
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.02
+   }
+  },
+  {
+   "layout": "as laid: the node 30 mm of 0.15 mm track (50 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 20.1,
+    "settles_ns": 1.99
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.02
+   }
+  },
+  {
+   "layout": "as laid: the node 14 mm of 0.30 mm track (35 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.02
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.02
+   }
+  },
+  {
+   "layout": "as laid: the node 24 mm of 0.30 mm track (35 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.02
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.07
+   }
+  },
+  {
+   "layout": "as laid: the node 30 mm of 0.30 mm track (35 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 10.8,
+    "settles_ns": 2.03
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 10.1,
+    "settles_ns": 2.08
+   }
   }
  ],
  "model": {

@@ -1056,3 +1056,278 @@ anew and routes again what no longer fits it (29 of 433 nets here, 45 nets' trac
 needs its DRC and its gates like any other. A route from scratch (no `COSTASLINK_RESUME`) takes one to two hours
 and stops its negotiation on a clock, so it is not expected to repeat the shipped copper either.
 
+## 18. The fast path laid by hand: true pairs, matched impedance (2026-11-27, Prompt 41)
+
+Jason: "reroute properly, with emphasis on the fast, impedance-matched RF path and true matched-length impedance
+matched differential pairs ... a board whose layout I'm proud to show off and whose latency and reliability will be
+difficult to beat." The first routed board is commit f4649b3, tag `revA-first-route`. This section is the working
+record of the second: decisions first, then what each step found.
+
+### 18.1 What the first board's pairs were (`hardware/` at f4649b3)
+
+Every differential pair was two nets routed one at a time: 8 transmit pairs (74 to 91 mm, the legs on different
+inner layers, 2 to 8 vias a leg), 13 comparator pairs (10 to 22 mm, 11 of them with one leg on the top and one
+inside), the demodulator's I and Q (46 to 55 mm), the reference clock to the carrier (92.7 mm and 74.2 mm: 18.5 mm
+between its legs), the ADC's inputs and clock, the two LO pairs (the transmit one 4.3 and 2.8 mm).
+
+### 18.2 The geometries (`sim/pair_xsec.py`, a 2D field solve of this stack; `sim/pair_xsec_result.json`)
+
+| where | tracks, gap | between the legs | each leg, odd mode | delay |
+|---|---|---|---|---|
+| a pair on In2 or In5 (between planes) | 0.12 mm, 0.20 mm | 99.8 ohm | 49.9 ohm | 7.07 ps/mm |
+| a pair on the top or the back | 0.15 mm, 0.15 mm | 101.2 ohm | 50.6 ohm | 5.94 ps/mm |
+| a pair's neck among the connector's pads or at a pin, top or back | 0.10 mm, 0.10 mm | 97.4 ohm | | 6.00 ps/mm |
+| one track on In2 or In5 | 0.15 mm | | 50.5 ohm | 7.07 ps/mm |
+| the 50 ohm line on the top | 0.30 mm, ground 0.25 mm either side | | 49.8 ohm | 6.07 ps/mm |
+| (a 0.30 mm track taken inside without narrowing) | | | 35.1 ohm | |
+| (a 0.10 mm track: inside, outside) | | | 59.7, 79.9 ohm | |
+
+Pair to pair (the same solve, four tracks): outer pairs 0.30 mm apart (0.75 mm pitch) put 1.8 % of a step on the
+neighbour's near end and 0.2 % on its far end over 70 mm at a 300 ps edge; inner pairs 0.40 mm apart 0.5 % and none.
+An outer layer is 16 % faster than an inner one.
+
+### 18.3 Decisions
+
+1. **The transmit pairs: one bus of eight on the back, no via.** The connector's pads are on the back; the pairs
+   leave them eastward between the pads of rows G and H (necked, one pair to a gap: the gaps at y 20.27, 21.55,
+   24.09, 25.37, 26.63, 27.90, 29.17, 30.43; TXQ1 from row C steps one gap south past TXQ0's own pads), gather at
+   0.75 mm pitch, climb north-east and run east on the modulator's axis (y 6.5) to four 0402 x 4 resistor arrays in
+   a column west of the standard's mounting hole (68 ohm 1 %, YC124-FR-0768RL, C728752, 31 in stock on 2026-11-27;
+   the 5 % YC124-JR-0768RL, C136840, fits the same pads). Each array ends two neighbouring pairs of one axis
+   (Q2 Q3, I2 I3, Q0 Q1, I0 I1 from the north). Past each resistor a 0.5 mm stub and a via to one of four bars on
+   In2 (IJP, IJN, QJP, QJN, each in its own column of vias), and from the bars the I nodes round the north of the
+   hole and the Q nodes round the south to the dividers at the modulator's pins (about 14 mm; `sim/tx_line.py`
+   run with the node 1, 6, 14 and 20 mm long: 10.1 % of overshoot at the pin for all but the last, 13 %).
+   Why the back and not an inner layer: 0.36 ns from connector to resistors where the first board took 0.55 to
+   0.71, no via in any pair, and the crosstalk above. Estimated connector to modulator pin: 0.47 ns (0.76).
+2. **The demodulator's I and Q: two pairs on In2**, between ground planes all the way (small signals, past the
+   ADC's logic), a via pair at each end with ground vias beside it, equal lengths. **Back-terminated**: 22 ohm in
+   series with each of the demodulator's four output pins (25 ohm on chip + 22 = 47 ohm a leg against the pair's
+   50; the far end is 2 x 200 ohm into the amplifier). Without it the pair is driven from 50 ohm and ended in
+   400: 20 % of overshoot at the amplifier, ringing every 0.65 ns. It costs 0.9 dB.
+3. **The comparators turned a quarter**, OUT- and OUT+ (pins 1 and 8, the two corners of one end) toward the
+   connector, IN- and IN+ toward the amplifiers. Each LVDS pair leaves that end symmetrically, runs west on the
+   top over the connector, drops through a via pair in the connector's empty columns (E/F between rows D and G,
+   J/K east of row H) and reaches its pads on the back in 1 to 2 mm. Equal lengths within the window group.
+4. **The reference clock to the carrier, the ADC's two input pairs and its clock, the two LO pairs: pairs too.**
+5. **Every 50 ohm net at 50 ohm on whatever layer it is on** (0.30 mm with its gap on the top; 0.15 mm inside).
+6. **The receive synthesizer's loop filter in a cell like the transmit one's** (17.12).
+7. Rules for every pair: both legs on one layer, one gap, the legs within 0.1 mm of each other in length; another
+   pair 0.30 mm away or more on an outer layer and 0.40 mm inside; any other copper 0.25 mm; the ground pour 0.30 mm;
+   a via pair with a ground via beside each signal via.
+8. The pin order at the connector (gen/fmc_pins.py: an axis's four pairs in one FPGA bank on every carrier site)
+   interleaves the axes two by two, which is why the bars are on an inner layer: no pair crosses another.
+
+What it moves: the chips of the top row (the bus's lane, 6.3 mm wide with no via in it), the detectors'
+comparators (they stood where the bus leaves the connector), the clock buffer, the transmit drive's sixteen 0402s
+(now four arrays on the back).
+
+### 18.4 Progress log (working notes; the planned-copper builds are `build/fp1`)
+
+Done and measured by `COSTASLINK_OUT=build/fp1 COSTASLINK_PLANNED=1 python3 gen/board.py` (two minutes):
+
+- **Circuit**: the comparators' inputs and outputs both exchanged (declared with `c.swap`, which the model's pair
+  rule checks on both halves); 22 ohm in series with each demodulator output; the nine window pairs' pins
+  permuted within LA00 to LA09 so that their pads follow the comparators' column (`gen/fmc_pins.py`; the triggers
+  moved to LA06 and LA10). Model: 694 parts, 437 nets, no error; the constraint files are regenerated.
+- **`gen/fastpath.py`** lays the pairs before any other copper (called first in `copper.build`); the sixteen 68 ohm
+  0402s are packed into four arrays when the model is handed to the board (`floorplan.ARRAYS`, `gen/board.py`).
+- **The transmit bus**: eight pairs on the back, 53.2 to 61.8 mm, every pair's legs equal (row C's pair makes up
+  0.95 mm with one bump among the connector's empty columns). At the dividers after 506 to 549 ps (the Q pairs
+  over 9 ps, the I pairs over 23 ps, I 32 ps after Q); the first board took 590 to 760 ps.
+  The bars' south ends feed the nodes: the pairs that leave the connector last (the southern arrays') then reach
+  the node first, which takes 37 ps of the 39 ps between the Q arrays' pairs.
+- **The comparators' pairs**: thirteen, each leg within 0.06 mm of its partner; the nine of the windows 13.5 to
+  16.0 mm (80 to 95 ps; seven of them within 1.5 ps, the two row-D pairs QW1 and IW3 9 and 15 ps short: a row-D
+  pair's length does not depend on where its vias are). The first board: 10 to 22 mm, legs up to 38 ps apart.
+- Found on the way: the router joins copper by shared 0.1 mm grid cells, and a track narrower than a cell laid
+  off the grid shared none (four legs were routed a second time); the same-net tie step laid its ties on the top
+  for a part on the back; the fan-out gave vias to pins of nets already whole. All three fixed.
+
+Still to do, in this order: the ADC out of the demodulator pairs' line (to the board's lower middle, turned so
+its analog side faces west) and those two pairs on In2, the I pair folding back under the demodulator between its
+paddle's vias; the amplifiers' inputs exchanged (HI to IN+, LO to IN-: both arms inverted, a half turn of the
+constellation, which the carrier loop takes out since it puts the idle on +I) so that neither pair crosses itself;
+the reference clock's pair; the ADC's pairs; the receive synthesizer's cell; the LO pairs' lengths; every 50 ohm
+net at its width on its layer; then the route-alone diagnostic, the full route, DRC and the gates, and a gate for
+the pairs themselves (`tools/pair_check.py`: one layer, one gap, legs within 0.1 mm).
+
+### 18.5 Progress log, continued (2026-11-27 afternoon; `build/fp1` planned copper, `build/diagP1`, `build/diagP2`)
+
+- **`tools/pair_check.py`** (replaces `tools/pair_skew.py`, whose limits were 30 and 40 ps between a pair's legs):
+  every pair on one set of layers with equal vias, its legs within 0.10 mm, no crossing, 60 % or more of it at
+  its gap. On the planned copper: **24 of 24** (8 transmit, 9 window and sign, 4 detector, the demodulator's two,
+  the reference clock), every pair's legs equal to 0.00 mm, 74 to 97 % coupled.
+  It found, the first time it ran, that the thirteen comparator pairs' legs **crossed each other twice** (my
+  offset put them on the wrong sides after the breakout): a pair whose legs change sides and change back
+  measures as a pair in every other respect. Crossing is now a failure of its own.
+- **The demodulator's pairs**: I 51.5 mm (362 ps), Q 48.6 mm (341 ps), 49 and 46 mm of it on In2, two vias a
+  leg. The I pair comes back west under the demodulator between its paddle's vias (the paddle's middle row of
+  vias is left out where the pair is). The ADC moved to the board's lower middle (56.0, 50.3), turned a quarter.
+  The unfitted low-pass capacitor of each pair is on the back, its two pads on the pair's two vias at the
+  amplifier.
+- **The reference clock**: the buffer is on the back south of the comparators' column (on the top its + pin is
+  the northern one whichever way it is turned, and the connector's is the southern): 16.0 mm on the back, no via,
+  legs equal. It was 92.7 and 74.2 mm.
+- **The receive synthesizer's cell** is the transmit one's turned half round; the VCXO 1.3 mm east for it.
+- **The route-alone diagnostic** on the first complete placement (`build/diagP1`): 3 of 298 nets could not be
+  routed even alone. Two connector pads between two transmit pairs' gaps (TX_ENABLE at H25, PPS_IN at H26): every
+  pad the pairs pass on both sides now has a via in it (five). The detectors' +2.5 V at two comparators 3.1 mm
+  apart: every comparator's two supply pins now carry one planned via.
+- **The amplifiers' outputs** (being added): each amplifier level with the gap between its + output's
+  comparators and its - output's, the thresholds' parts moved to the back with a via in each IN+ pad, and each
+  output's track laid on the top along the column with a 1 mm branch into each signal pin, no via (as routed on
+  the planned board these four nets had three vias each).
+- `tools/fastpath_lengths.py` on the planned board, its own way (each leg's longest net, 6.1 and 7.1 ps/mm, 10 ps
+  a via): receive 635 ps, transmit 629 ps, **1.26 ns** (the first board: 659 + 761 = 1.42). The transmit figure
+  adds the longest pair to the longest node though no pair has both; pair by pair it is 506 to 549 ps.
+
+Known and not yet done: the I node is 24 mm (it leaves the bars' south end and goes back north round the hole);
+the two row-D window pairs are 9 and 14 ps shorter than the other seven; the LO pair to the modulator is 4.3 and
+2.8 mm; the ADC's two input pairs and its clock; the 50 ohm side lines' widths on inner layers.
+
+### 18.6 The first full route, and what it and the gates found (2026-11-27, later; `build/routeP1`, `build/diagP3`, `build/fp1`)
+
+The first full route of the hand-laid board (63 minutes) joined 297 of 298 nets and failed DRC with 70 errors.
+Every one was in copper or parts placed by hand that morning, and every one shows in a DRC of the planned copper
+alone, which takes four minutes:
+
+| what DRC said | what it was | what was done |
+|---|---|---|
+| 23 clearances between transmit pairs | where the bus opens from its 0.75 mm pitch to the arrays' pitch all eight pairs began their 45 degree step at one x: side by side on a diagonal they are 0.53 mm apart, 0.08 mm of copper to copper | each pair steps 0.311 mm after its outer neighbour |
+| 21 shorts, 13 hole clearances, 13 mask bridges | every comparator's bypass capacitor on the back stood the wrong way round, its ground pad under the supply pins' via: the placer turned a back-side part's y direction over | the placer mended (below); `tools/cell_pads.py` reads every cell part's pads back from the board |
+| 2 shorts (planned copper) | the Q pair's run north passed 0.26 mm inside a trigger jack's ground leg | the run moved 0.5 mm west |
+
+One net was in pieces (the expander's fault line): the expander stood with 0.7 mm between its west pins and the
+TCXO. The TCXO moved 1.5 mm west.
+
+`tools/pin_distance.py` on the new placement: 17 of 348 parts over their limits, then 0 of 344, by:
+
+- **the ADC's analog side as a cell.** A level translator and the 80 MHz oscillator had been anchored against the
+  converter's analog pins, and its reference capacitors stood 6.3 to 6.5 mm out beyond them. Now: the reference's
+  100 nF, the common-mode pin's 100 nF and the bias resistor in one column 1 mm from the pins; the reference's
+  1 uF on the back under its 100 nF; each input's 1.5 pF across its two pins in the same column; the oscillator on
+  the back under the chip's corner at the clock pins (the clock keeps to the back, the inputs to the top); the
+  four output-supply 100 nF on the back under the chip; the translator 12 mm away.
+- **the charge pump's cell**: flying capacitor across its pins, pump capacitor at the paddle's edge, the input
+  and output capacitors and the divider on the back under the chip. Nothing of it on the north-west, where the
+  transmit bus passes. (Left to the placer, the flying capacitor was 3.7 mm from a 2 MHz pump and the pump's
+  output capacitor 6.8 mm, under the threshold DAC, whose reference capacitor stood at the pump.)
+- one capacitor each at the second threshold DAC, the expander and the receive 5 V regulator.
+
+**The placer reversed every back-side cell part that points north or south**, and had since the cells were
+written (`gen/board.py` cells(): "the back mirrors y", applied to pads already taken on their own face).
+`tools/cell_pads.py`, written to read each hand-placed part's pads back from the board (the pad its cell names
+must be nearer the chip's pin on its net than its other pad is), found seven besides the comparators': both
+baseband amplifiers' common-mode resistors, the modulator's two 124 ohm on the back (their node pad was the far
+one, 1 mm of stub), and three whose cells had been written to suit the fault. The first board (tag
+`revA-first-route`) has them so; none was a short there. The placer is mended, the cells written to suit it are
+turned back, and the check runs with the release's gates: 149 parts judged, none the wrong way round.
+
+The route-alone diagnostic on that placement (`build/diagP3`): 1 of 294 (the receive regulator's enable: its new
+input capacitor's ground pad stood where the pin's via goes; the capacitor is now north of that).
+
+**The joined nodes are 35 ohm lines.** Each node is driven by four legs side by side, each 68.1 ohm with its
+pair's 50 ohm behind it: 29.5 ohm. As first laid the node's bars and lines were 0.15 mm (50 ohm) and 14 to 30 mm
+long. `sim/tx_line.py`, case C: at the modulator's pin a 24 mm node of 50 ohm overshoots 14 % and a 30 mm one
+20 %, where the drive alone gives 10 %; at 35 ohm (0.30 mm inside) both give 10 to 11 %. After the modulator's own
+750 MHz the difference is gone (10.1 % in every case), so this buys a clean pin, not a different eye.
+The I nodes still leave their bars' south ends and run 23.5 mm: tapped at the north end the node would be 6.5 mm
+shorter, but the pairs that end at the southern array are the longest of the bus (56.2 and 60.3 mm against 53.7
+and 55.1), so the last arrival would be the same 548 ps and the four pairs would arrive over 77 ps, not 23.
+
+**The transmit LO's legs are one length.** The synthesizer's output pins face north and the modulator's LO pins
+west; as routed the leg on the inside of the turn was 1.48 mm the shorter (5.46 against 6.94 mm, 8.8 ps, 18
+degrees of 5.8 GHz between the legs). The inner leg now drops 0.7 mm south of its capacitor before it comes up
+beside the modulator: 7.96 and 7.99 mm. `tools/pair_check.py` checks both LOs' legs (0.10 mm).
+
+**The FPGA's pins, timed again** (`tools/fastpath_timing.py`, Vivado 2022.1, the five FMC sites) after the
+connector's pins were reassigned: nothing moved by more than 0.2 ns on the ZCU102 or the ZC706
+(docs/research/FASTPATH_TIMING.md).
+
+Not done, and why: the ADC's two input pairs are not coupled pairs (each leg leaves its amplifier through
+200 ohm on its own side of the chip, 5 mm from the other; they meet at the 1.5 pF at the converter; 80 MS/s);
+the two row-D window pairs are 9 and 14 ps shorter than the other seven.
+
+### 18.7 The routed board (2026-11-27 evening; `build/routeP3`, `build/resumeP2`, installed in `hardware/`)
+
+The planned copper passed DRC, the pair check, the pin distances and the cell check, and the route-alone
+diagnostic found no net walled in (`build/diagP5`: 0 of 294). The full route (`build/routeP3`, 114 minutes on a
+loaded machine) then ended with **no DRC error and four nets in pieces**, each walled in by other nets' copper in
+a crowded corner though each could be routed alone. What they were, and what else the routed board showed:
+
+| net | where | what was done |
+|---|---|---|
+| 3V8_IN_NEG | the charge pump's enable pin, between its feedback pin and a flying-capacitor pin, their parts 1 mm out | a via in the pin's pad and 2 mm on the back to the input capacitor under the chip |
+| N2V5 | the four detector comparators' paddles (on -2.5 V, so no ground via) and their capacitors on the back; a divider resistor in the bottom row | a via at each paddle's west end, 0.45 mm from its capacitor's pad; a via in the resistor's pad |
+| REF_SEL | the reference switch (on the back) to its pull-down 1.5 mm away, cut off by the switch's own output | laid straight, on the back |
+| MAST_TX_EN | the expander's second pin, between its neighbours' escapes | joined by the router once the others were laid |
+| (REF_TX_SRC, after REF_SEL was laid) | the switch's output had to cross the line leaving its own series resistor | the resistor turned round (a cell, `CELLS["U660"]`), the output laid on the back to its near pad |
+
+- **The amplifiers' outputs to their 22 ohm**, the one link of the latency path not yet laid by hand: the router
+  had taken each by 3.3 mm of 0.10 mm track round a tap's pad, one of the four through two vias
+  (`tools/fastpath_lengths.py`: 40 ps). Each is now 1.6 mm straight from the pin to the resistor's pad, 10 ps.
+- **A neck beside a hand-laid LO leg**: the step that gives every fine-pitch 50 ohm pin a 0.2 mm neck laid one at
+  the modulator's LO pin as well, 0.3 mm of it past the point where the hand-laid leg arrives: a triangle of
+  copper, and the pair check read the leg 0.52 mm long. A net already laid whole gets no neck.
+- **The tidy pass removed both of two vias on one spot** (a planned via and its copy taken back from the saved
+  board on a resume): it then trimmed the tracks to that via as stubs, and a window comparator's leg was in two
+  pieces (`build/resumeP1`; the pair check and DRC both said so). It removes one via for each merge now.
+
+These were laid as planned copper (`gen/fastpath.py` ties(), arms()) and the board brought back with
+`COSTASLINK_RESUME=build/routeP3/...` (seven minutes): the routes of 296 nets taken from the saved board, 8
+routed again because the new planned copper stood in their way, the placement the same but for the one resistor
+turned round. **`build/resumeP2`: every net whole; DRC no errors, nothing unconnected.** How the shipped board was
+made, then: a full route, and two resumes from it as the hand-laid repairs were added. A plain run of the
+generator at this commit lays those repairs first and routes from scratch; that run has not been made.
+
+On it: `tools/pair_check.py` 24 of 24 pairs (every pair's legs equal to 0.00 mm, 74 to 97 % coupled) and both
+LOs' legs equal (0.02 mm); `tools/fastpath_lengths.py`: receive 543 ps (demodulator to its 22 ohm 8, to the
+amplifier 371, to its output resistor 10, to the comparator 49, to the connector 105) and transmit 584 ps (pair
+by pair, connector through array, node and divider to the modulator's pin: I 556 to 579, Q 536 to 545):
+**1.13 ns of copper in the turnaround, where the first board had 1.42.**
+
+### 18.8 The release gates on that board, and what is open (2026-11-27, 20:00; `build/final_checks.log`)
+
+`tools/final_checks.py build/resumeP2/CostasLink-FMC.kicad_pcb`: **one gate not met, the one that was not met
+before** (the RF chains as laid toward 5.0 GHz: receive 1.7 dB below the pins' circuit less the line at 5.2 GHz, as
+on the first board; transmit 2.9 dB below at 5.1 GHz, where the first board was 3.9). Everything else passes: the
+model and its twelve fault tests, the schematic read back, DRC (no error, nothing unconnected), the release files,
+the launches, the pin distances (0 of 344 over), the cells (150 parts, none turned), the pairs (24 of 24, both
+LOs), the silkscreen (84 of 84 marks clear), the rails.
+
+Three things the gates found on the way, each of them a gate that had been passing what it should not:
+
+- **A net can be whole in KiCad and held together by two shapes' edges.** `tools/rail_drop.py` called the transmit
+  synthesizer unreached though DRC had nothing unconnected: its whole supply reached it through a track that ran
+  past an inductor's pad with 0.035 mm of copper in common. The router works on a 0.1 mm grid and calls a track
+  joined to a pad when they share a cell; 162 track-to-pad contacts on this board were by the edge only, and five
+  nets depended on one (the synthesizer's supply; both of the modulator's I baseband pins' nodes, 0.040 mm each;
+  the 2.5 V regulator's feedback; a detector's threshold). `tools/thin_joins.py` puts each net together again
+  counting only joins 0.05 mm deep or more, and `tools/post_fixups.py` lays a track across each thin join a net
+  depends on: seven welded, none left. The first board (tag `revA-first-route`) was not checked for this.
+- **`tools/drc.py` returned 0 whatever it found**, and the gates passed a board with a `zones_intersect` error
+  (two pours of one rail, one inside a hole of the other, at one priority). It fails on any error or unconnected
+  item now; each pour has its own priority.
+- **`tools/rail_drop.py` did not follow a track across a via's land between the track's ends**; with that mended it
+  reaches every pin.
+
+**Open, for the next session:**
+
+1. **Two regulators stand 47 to 50 mm from their loads**, moved to the bottom row on 2026-11-27 to clear the
+   transmit bus's lane: the transmit synthesizer's 3.3 V (U270: 0.52 ohm to the synthesizer, at most 89 mV at the
+   rail's whole current, where the first board's worst rail was 0.21 ohm) and the +2.5 V (U250: 0.34 to 0.41 ohm to
+   the detector comparators, at most 59 mV). Both are within their chips' limits (the MAX2871 from 3.0 V). The
+   negotiated route also left five rails with little or nothing on the supplies' layer (3V3_D, 2V5, 3V3_PLL_TX,
+   8V0_PA, N2V5 run on In2 and In5 as 0.2 and 0.3 mm tracks), so `tools/rail_pours.py` has nothing of theirs to
+   widen. Two ways on: `rail_pours.py` taught to pour In4 along a rail's runs on In2 and In5 as well (a second
+   path joined by the vias at the runs' ends; written and not yet applied: its first edit did not go in); or the
+   two regulators moved back beside their loads, which is a new placement there and a new route. No free place of
+   a SOT-23-5's size is left within 10 mm of the synthesizer as the board stands.
+2. The ADC's two input pairs are not coupled pairs; the two row-D window pairs are 9 and 14 ps shorter than the
+   other seven; the I node is 23.5 mm (18.6).
+3. `docs/TO_FETCH.md` 18 and 19: the arrays' stock at the order (31 on 2026-11-27) and the placement preview for
+   the parts now on the back.
+4. A plain run of the generator at this commit has not been made (18.7): the shipped board is `build/routeP3`
+   brought back twice with `COSTASLINK_RESUME` as repairs were laid by hand.
+

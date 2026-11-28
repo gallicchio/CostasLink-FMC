@@ -12,6 +12,10 @@ the node to the modulator's pin, 124 ohm from the pin to ground, the trim's 909 
      matched at neither end.
   B. the resistors at the modulator (the floorplan since the review): each of the eight pairs runs the board as a pair
      and ends in its own two 68.1 ohm; the joined node is a few millimetres.
+  C. as laid by hand (2026-11-27, DESIGN_NOTES.md 18): each pair runs 57 mm as a 100 ohm pair on the back and ends in
+     its 68.1 ohm in four arrays west of the mounting hole; the joined node runs 14 to 30 mm on an inner layer to the
+     divider. The node's line is driven by four legs side by side, each 68.1 ohm with its pair's 50 ohm behind it:
+     29.5 ohm. A line of that impedance is matched at its source.
 
 The half circuit of one polarity, in the frequency domain (ABCD of each leg from its driver to the node, a Thevenin
 source each), for a step of the driver with a 0.3 ns edge:
@@ -71,8 +75,9 @@ def pin_load():
 def response(case, mm, z0):
     """The pin's voltage for a unit step of all four legs, and what the modulator's 750 MHz makes of it."""
     zp = pin_load()
-    if case == "A":                                    # resistors at the connector: 10 mm of pair, then the node's run
-        leg = chain(series(RS), line(MM_CARRIER, Z_CARRIER), line(10.0, z0), series(R68))
+    if case in ("A", "C"):                             # a joined node that runs: 10 mm of pair before it (A), or the
+        before = 10.0 if case == "A" else 57.0         # pair's whole 57 mm at 50 ohm a leg (C)
+        leg = chain(series(RS), line(MM_CARRIER, Z_CARRIER), line(before, z0 if case == "A" else 50.0), series(R68))
         a, b, c, d = line(mm, z0)
         zl = R174 + zp
         zin = (a * zl + b) / (c * zl + d)
@@ -109,7 +114,13 @@ def main():
     for case, mm, z0, what in (("A", 64.0, 65.0, "resistors at the connector, joined node 64 mm of 0.10 mm track (trial F4)"),
                                ("A", 104.0, 65.0, "resistors at the connector, joined node 104 mm of 0.10 mm track (trial L4)"),
                                ("B", 65.0, 65.0, "resistors at the modulator, each leg 65 mm of 0.10 mm track"),
-                               ("B", 65.0, 50.0, "resistors at the modulator, each leg 65 mm of 0.20 mm track")):
+                               ("B", 65.0, 50.0, "resistors at the modulator, each leg 65 mm of 0.20 mm track"),
+                               ("C", 14.0, 50.5, "as laid: the node 14 mm of 0.15 mm track (50 ohm)"),
+                               ("C", 24.0, 50.5, "as laid: the node 24 mm of 0.15 mm track (50 ohm)"),
+                               ("C", 30.0, 50.5, "as laid: the node 30 mm of 0.15 mm track (50 ohm)"),
+                               ("C", 14.0, 35.1, "as laid: the node 14 mm of 0.30 mm track (35 ohm)"),
+                               ("C", 24.0, 35.1, "as laid: the node 24 mm of 0.30 mm track (35 ohm)"),
+                               ("C", 30.0, 35.1, "as laid: the node 30 mm of 0.30 mm track (35 ohm)")):
         pin, rf = response(case, mm, z0)
         rows.append(dict(layout=what, at_the_pin=measure(pin), after_750_MHz=measure(rf)))
     print("%-76s %-22s %s" % ("layout", "at the pin", "after the modulator's 750 MHz"))

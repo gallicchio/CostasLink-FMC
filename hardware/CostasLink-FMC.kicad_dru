@@ -4,6 +4,11 @@
 (rule "CPWG gap"
     (constraint clearance (min 0.25mm))
     (condition "A.NetClass == 'RF' && B.Type == 'Zone'"))
+# The differential pairs (gen/fastpath.py; sim/pair_xsec.py solves them with no copper beside them): a ground pour on
+# a pair's own layer keeps 0.30 mm from its tracks (two gaps: nearer, it lowers the pair's impedance)
+(rule "Pair to pour"
+    (constraint clearance (min 0.3mm))
+    (condition "A.NetClass == 'Pair' && A.Type == 'Track' && B.Type == 'Zone'"))
 # The SMA launches: the planes stay 1.35 mm from a through-hole RF pin's 1.3 mm hole on the inner and back layers
 # (DroneChirp-ECP5, review B of Prompt 31: a 4 mm antipad)
 (rule "SMA launch antipad, inner"

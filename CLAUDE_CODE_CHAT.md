@@ -1472,3 +1472,59 @@ again). The backup he asked for is unaffected: it is the board file in bedc61e.
 (My reading, not his words: "save this state" is a commit and a push, as the backup of Prompt 40 was, with a tag
 on it so the first routed board is easy to return to.)
 
+### Response 41 (DESIGN_NOTES.md section 18 is the working record; finished under Prompts 42 and 43)
+
+Saved first: commit f4649b3 and tag `revA-first-route`, both pushed.
+
+Then the fast path laid by hand, pair by pair (`gen/fastpath.py`, called before any other copper), each geometry
+from a field solve of this stack (`sim/pair_xsec.py`: 0.12 / 0.20 mm inside, 0.15 / 0.15 mm outside, each about
+100 ohm between the legs):
+
+- the eight transmit pairs as one bus on the back, no via, into four resistor arrays west of the mounting hole;
+- the thirteen comparator pairs, the comparators turned so their output ends face the connector;
+- the demodulator's I and Q on In2, each back-terminated with 22 ohm at the chip;
+- the reference clock on the back from a buffer moved to the back.
+
+Circuit changes: comparator inputs and outputs exchanged together; the amplifiers' HI and LO inputs exchanged (both
+arms inverted; the carrier loop takes the half turn out); 22 ohm in series with each demodulator output; the
+window pairs' and triggers' connector pins permuted; the sixteen 68.1 ohm 0402s become four 68 ohm arrays.
+
+## Prompt 42 (2026-11-27)
+
+> This already looks better. Keep going until we can submit
+
+### Response 42
+
+The first full route of the hand-laid board failed DRC with 70 errors, all in copper and parts laid by hand that
+morning (DESIGN_NOTES.md 18.6); a DRC of the planned copper alone, four minutes, shows every one, and is now run
+before any route. Mended, with what the gates then found:
+
+- the placer had turned every back-side cell part that points north or south the wrong way round since the cells
+  were written (`tools/cell_pads.py` reads each one back from the board; 150 parts, none turned now);
+- the ADC's analog side and the charge pump given cells; the joined nodes made 35 ohm lines (`sim/tx_line.py`
+  case C); the transmit LO's two legs made one length (they were 1.48 mm apart, 18 degrees at 5.8 GHz); each
+  amplifier's output laid straight to its 22 ohm (the router had gone round by 3.3 mm, once through two vias);
+- Vivado's pin timing run again on the five FMC sites after the pin reassignment: nothing moved by more than
+  0.2 ns on the ZCU102 or the ZC706;
+- the second full route (`build/routeP3`, 114 minutes) had no DRC error and four nets in pieces; five short
+  connections laid by hand and two resumes later every net is whole (18.7);
+- five nets were held together by 0.03 to 0.04 mm of copper where a track ran past a pad, the transmit
+  synthesizer's supply among them: `tools/thin_joins.py` finds them and the fix-ups weld them (18.8);
+- `tools/drc.py` returned 0 whatever it found: it fails on an error now.
+
+The board in `hardware/` and the release in `mfg/release/`: DRC no errors, nothing unconnected; 24 of 24 pairs
+with their legs equal; 1.13 ns of copper in the turnaround (the first board: 1.42); one gate not met, the one not
+met before (the RF chains as laid toward 5.0 GHz).
+
+## Prompt 43 (2026-11-27)
+
+> When the results come back, commit, push, and pause your work for a few days until my credits reset Tuesday at 2pm.
+
+### Response 43
+
+README brought to the new board (the table, the pairs, the figures and renders remade); committed and pushed.
+Stopped there. Open for the next session (DESIGN_NOTES.md 18.8): two regulators stand 47 to 50 mm from their
+loads since the re-floorplan (the transmit synthesizer's 3.3 V is 0.52 ohm from it, at most 89 mV; the first
+board's worst rail was 0.21 ohm), and five rails run as thin tracks off the supplies' layer; a change to
+`tools/rail_pours.py` that pours In4 along those runs was written and did not go in. **[My reading of "pause your
+work for a few days until my credits reset Tuesday at 2pm": stop now and wait to be asked; nothing was scheduled.]**
