@@ -1,11 +1,10 @@
 # CostasLink-FMC
 
-Low Latency (~10 ns) 5-6 GHz 3 km Radio Link for Quantum Position Verification
+Low Latency (8 to 9 ns) 5-6 GHz 3 km Radio Link for Quantum Position Verification
 
 **One low-latency 5–6 GHz radio link on an FMC card, with photon-detector inputs and Pockels-cell trigger outputs**,
-for quantum position verification. It follows [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2)
-(rev A), which measured 20.4 to 25 ns from its receive jack to its transmit jack. This board is designed for about 8
-to 9 ns.
+for quantum position verification. It is designed to answer a message in about 8 to 9 ns, receive jack to transmit
+jack: the time a signal spends in 1.6 to 1.8 m of RG58 cable.
 
 ![The module, rendered by KiCad](docs/images/readme_render_angle.png)
 
@@ -28,24 +27,15 @@ experiment's photon detectors and Pockels cells connect to the same fast path.
 
 ![How the module works: the receive chain, the window comparators, the FPGA, the transmit chain](docs/images/readme_block.svg)
 
-| | rev A (CostasLink-PYNQ-Z2), measured | this board |
-|---|---|---|
-| host | a PYNQ-Z2, through its 40-pin header | any FMC carrier at 1.8 or 2.5 V |
-| messages | idle and 1 of 4; 1 of 8 over cables | idle and 1 of 8, then 1 of 16 or 24 |
-| transmitter | saturated, two-bit ladders | linear, five levels per axis |
-| loops (carrier, level, thresholds) | analog, trimmed by software over I2C | closed in the FPGA from a fast ADC on I and Q |
-| the board's view of itself | five comparators and an 860 S/s ADC | the ADC as a sampling scope: constellation and edges |
-| detectors and Pockels cells | none | two detector inputs with thresholds, four trigger outputs |
-
 ## What it does, so far on paper
 
 | | simulated or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est., 1.1 ns of it the board's copper as routed (rev A: 20.4 to 25, measured) | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est.: the delay of 1.6 to 1.8 m of RG58 or RG174 cable (solid polyethylene, 5.05 ns/m). 1.1 ns of it is the board's copper as routed | |
 | RX jack to a trigger jack | about 7 to 11 ns, est. | |
 | detector jack to TX jack | about 4.5 to 5 ns, est. | |
-| received edge at the comparators, 10 to 90 % | 4 ns or less, required (rev A: 11.5 to 15.8, measured) | |
-| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([Locking](#locking-to-the-carrier); rev A: two lock points, a false lock, 2 s by software) | |
+| received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
+| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([Locking](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 34.9 to 36.1 dB across 5.0 to 6.0 GHz (35.6 at 5.8), as laid | |
 | transmit gain, modulator to TX jack | 33.7 to 35.3 dB across 5.0 to 6.0 GHz (34.0 at 5.8), as laid | |
@@ -76,7 +66,7 @@ How far one link reaches at 5.8 GHz, by link budget (est.), for the 3 x 3 grid (
 **3 km on the 3 x 3 grid** is 1.2 dB beyond the bare module, and within reach, with 5.8 dB to spare, of a +27 dBm
 amplifier and an LNA at each dish. The module's antenna jacks already carry their DC (10 to 15 V, 0.5 A).
 
-The budget: +20 dBm peak from the module; 24 dBi dishes at both ends (rev A's); free space (107.7 dB at 1 km); the
+The budget: +20 dBm peak from the module; 24 dBi dishes at both ends (the ones already in hand); free space (107.7 dB at 1 km); the
 receiver's noise in a 200 MHz arm with a 3 dB noise figure, which gives 45 dB of signal to noise at 1 km before any
 cable; 30 dB needed for the 3 x 3 grid and 34 for the 5 x 5 (a false event an hour); and 6 dB held back for pointing,
 Fresnel-zone clearance and weather. Without that reserve every range doubles. Dish gain counts at both ends: 30 dBi
@@ -122,6 +112,21 @@ The reasons for each are in [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) secti
   its main 3.3 V is not used. So the carrier must be on for the module to be talked to, whichever way it is powered.
 
 ## Where the time goes
+
+This board follows [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (rev A in what follows),
+which was built and measured. Its measurements, beside what this board is designed for:
+
+| | rev A (CostasLink-PYNQ-Z2), measured | this board, on paper |
+|---|---|---|
+| turnaround, RX jack to TX jack | 20.4 to 25 ns | about 8 to 9 ns |
+| received edge at the comparators, 10 to 90 % | 11.5 to 15.8 ns | 4 ns or less, required |
+| carrier loop | two lock points, a false lock, 2 s to lock by software | one lock point, 0.8 to 1.5 ms |
+| host | a PYNQ-Z2, through its 40-pin header | any FMC carrier at 1.8 or 2.5 V |
+| messages | idle and 1 of 4; 1 of 8 over cables | idle and 1 of 8, then 1 of 16 or 24 |
+| transmitter | saturated, two-bit ladders | linear, five levels per axis |
+| loops (carrier, level, thresholds) | analog, trimmed by software over I2C | closed in the FPGA from a fast ADC on I and Q |
+| the board's view of itself | five comparators and an 860 S/s ADC | the ADC as a sampling scope: constellation and edges |
+| detectors and Pockels cells | none | two detector inputs with thresholds, four trigger outputs |
 
 ![Rev A's turnaround against this board's, leg by leg](docs/images/readme_latency.svg)
 
@@ -210,8 +215,8 @@ earlier 6-layer order of ours, scaled to this board's 82 cm2 and its eight layer
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $89 | $188 |
-| components for 2 boards (130 lines, with JLCPCB's attrition and minimum buys) | $842 | $842 |
-| loading the 92 Extended part codes ($2.70 each) | $248 | $248 |
+| components for 2 boards (131 lines, with JLCPCB's attrition and minimum buys) | $839 | $839 |
+| loading the 93 Extended part codes ($2.70 each) | $251 | $251 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $107 | $107 |
 | consigned parts (every part is in JLCPCB's stock for 2 boards) | $0 | $0 |
 | US duty, 35 % of the goods, pre-collected by JLCPCB | $450 | $485 |

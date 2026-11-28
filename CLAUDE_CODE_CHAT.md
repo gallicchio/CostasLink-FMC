@@ -1528,3 +1528,27 @@ loads since the re-floorplan (the transmit synthesizer's 3.3 V is 0.52 ohm from 
 board's worst rail was 0.21 ohm), and five rails run as thin tracks off the supplies' layer; a change to
 `tools/rail_pours.py` that pours In4 along those runs was written and did not go in. **[My reading of "pause your
 work for a few days until my credits reset Tuesday at 2pm": stop now and wait to be asked; nothing was scheduled.]**
+
+## Prompt 44 (2026-11-28)
+
+> Do a quick check to make sure that README.md is up to date with the latest images and numbers. Instead of (~10 ns), it should say 8 to 9 ns. Also, don't mention  [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (rev A)'s numbers until later. I don't want people skimming this page quickly to see these old numbers and think that they apply to this board. Finally, put the 8 to 9 ns also in terms of length of RG174 or RG316 or RG58 cable in meters (which ever cable is slowest and a most dramatic comparison.) Then wait again until Tuesday at 2pm to continue.
+
+### Response 44
+
+README checked against the board in `hardware/` and its checks: the 17 images are all there and were remade from
+this board on 2026-11-27; the chains' gains, the power, the latency table, the pairs and the silkscreen count match
+their tools' outputs. Two rows of the cost table were one part line out (131 lines, 93 Extended codes; the total
+is the same). Changed as asked: the headline says 8 to 9 ns; that is also given as 1.6 to 1.8 m of RG58 (RG58 and
+RG174 are both solid polyethylene, 0.66 c, 5.05 ns/m; RG316 is PTFE, 0.695 c, so the slowest two tie and RG58 is
+named); the earlier board, its measurements and the table comparing the two are no longer in the first hundred
+lines: they are under "Where the time goes". The repository's description on GitHub still says "(~10 ns)": not
+changed, it was not asked for.
+
+## Prompt 45 (2026-11-28, while that was being done)
+
+> Commit and push and *then* wait until Tuesday 2pm.
+
+### Response 45
+
+Committed and pushed. Stopped; nothing scheduled.
+
