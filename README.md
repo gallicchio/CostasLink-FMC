@@ -1,6 +1,6 @@
 # CostasLink-FMC
 
-Low Latency (8 to 9 ns) 5-6 GHz 3 km Radio Link for Quantum Position Verification
+Low Latency (8 to 9 ns) 5-6 GHz few-kilometer Radio Link for Quantum Position Verification. Those two 1-meter SMA cables going in and out? They add more latency than this board's RF-FPGA-RF round trip!
 
 **One low-latency 5–6 GHz radio link on an FMC card, with photon-detector inputs and Pockels-cell trigger outputs**,
 for quantum position verification. It is designed to answer a message in about 8 to 9 ns, receive jack to transmit
