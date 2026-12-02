@@ -32,7 +32,7 @@ multi-level symbols, the carrier comparison, ten tests to run first). It is not 
 | from | what | how |
 |---|---|---|
 | ~/pcbs/CostasLink-PYNQ-Z2 (rev A, built, 15 days on the bench) | the generator (`gen/`: schematic sheets, parts, placement, router, board writer, RF launches), `tools/` (checks, renders, JLCPCB queries), `sim/` (budget, constellations, trajectories, the as-laid RF model), the gateware core and its test benches, the Python driver, link daemon, page and self-test | fork. The radio sheets carry over with the changes of section 3; the PYNQ header sheet is replaced by the FMC sheet |
-| the same, `bringup/REVB.md` | 72 rows of what to change | each row is either applied here, with its number cited, or listed in section 10 as not applied and why |
+| the same, `bringup/REVB.md` | 72 rows of what to change, R1-R5, Q1-Q11, U1-U4 | every row with what this board does and where, or why not: `docs/REVA_ROWS.md` |
 | ~/pcbs/DroneChirp-TXR (2026-11) | the generator's later improvements: planned RF copper and arm placement, shield cans that JLCPCB places, fences checked from the built copper, the laminate-and-etch Monte Carlo | port the modules, not the pod |
 | ~/OpticsPCBs/tools/pin_audit | the power-pin, pair-polarity and standard-connector audits | a board file for this module from the first schematic |
 | ~/pcbs/ECP5-2ADC-2DAC (board A brought up) | experience of a dual pipeline ADC on an FPGA bus, and of a carry-chain time stamp (21 ps a code, measured) | the ADC's capture and the time stamp's calibration, as gateware |

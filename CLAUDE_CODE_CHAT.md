@@ -1816,3 +1816,22 @@ degrees), pair_check judged the router's legs as part of the ADC's hand-laid pai
 fix-ups' LCSC fields were visible, so the order codes were printed on both faces' silkscreen; hidden now.
 tools/gate_selftest.py: 6 of 6 gates caught their fault on a spoiled copy of this board. README figures and numbers
 refreshed from it. The ADL5380 is down to 3 at JLCPCB (2 needed).
+
+## Prompt 56 (2026-12-02, during Response 46)
+
+> Check in and push. Then look at CostasLink-ZYNQ-Z2 (or whatever the name is) to make sure that all thongs that
+> needed to be addressed in revB are addressed with this board. Then do those remaining things.
+
+### Response notes
+
+**Checked in.** This repository was already clean and pushed (a45d454). Rev A's repository (CostasLink-PYNQ-Z2) had
+the study of the next board and the transceivers' latency measurements uncommitted: committed and pushed there as
+c44dd8d.
+
+**Rev A's list, row by row.** PLAN.md section 2 promised that each of rev A's `bringup/REVB.md` rows (1 to 72, R1 to
+R5, Q1 to Q11, U1 to U4) would be cited where it is applied or listed as open; only 13 were cited. All of them are
+now in `docs/REVA_ROWS.md`, each with what this board does and where. Open from it: row 5 (the reference's copper
+ran 4.6 mm beside a transmit baseband net at 0.25 mm on In5, measured on the routed board), row 7 (the LEDs were an
+InGaN green of 2.6 to 3.6 V, from 3.3 V through 1 k: little or no light), U1 (no signal bar, no carrier lock state),
+C8 (the isolation as a number: rows 10, 47, 49, 54, 57, 70), row 53 (stability), R1 and R2 (a width-for-current gate,
+the 1 mm bypass rule).
