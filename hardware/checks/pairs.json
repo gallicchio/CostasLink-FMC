@@ -12,10 +12,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.271,
-   "nearest_other": "IW2_P",
+   "nearest_other_mm": 0.266,
+   "nearest_other": "GND",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.49,
+   "gnd_via_mm": 0.75,
    "ok": true
   },
   {
@@ -33,8 +33,8 @@
    "nearest_other_mm": 0.164,
    "nearest_other": "GND",
    "near_mm": 0.32,
-   "gnd_via_mm": 2.53,
-   "ok": false
+   "gnd_via_mm": 0.76,
+   "ok": true
   },
   {
    "pair": "IW3",
@@ -48,11 +48,11 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 75,
-   "nearest_other_mm": 0.221,
-   "nearest_other": "IW4_P",
-   "near_mm": 0.17,
-   "gnd_via_mm": 3.45,
-   "ok": false
+   "nearest_other_mm": 0.163,
+   "nearest_other": "GND",
+   "near_mm": 0.49,
+   "gnd_via_mm": 1.35,
+   "ok": true
   },
   {
    "pair": "IW4",
@@ -66,10 +66,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.271,
+   "nearest_other_mm": 0.174,
    "nearest_other": "SGN_I_P",
-   "near_mm": 0.0,
-   "gnd_via_mm": 1.9,
+   "near_mm": 0.22,
+   "gnd_via_mm": 1.25,
    "ok": true
   },
   {
@@ -84,11 +84,11 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 74,
-   "nearest_other_mm": 0.399,
-   "nearest_other": "SGN_I_N",
-   "near_mm": 0.0,
-   "gnd_via_mm": 2.87,
-   "ok": false
+   "nearest_other_mm": 0.222,
+   "nearest_other": "GND",
+   "near_mm": 0.2,
+   "gnd_via_mm": 1.18,
+   "ok": true
   },
   {
    "pair": "QW2",
@@ -102,10 +102,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.298,
-   "nearest_other": "2V5",
+   "nearest_other_mm": 0.329,
+   "nearest_other": "GND",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.37,
+   "gnd_via_mm": 0.74,
    "ok": true
   },
   {
@@ -120,10 +120,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 77,
-   "nearest_other_mm": 0.266,
-   "nearest_other": "FMC_SCL",
+   "nearest_other_mm": 0.294,
+   "nearest_other": "TRIG2",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.71,
+   "gnd_via_mm": 0.75,
    "ok": true
   },
   {
@@ -138,28 +138,28 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.293,
+   "nearest_other_mm": 0.209,
    "nearest_other": "GND",
-   "near_mm": 0.0,
-   "gnd_via_mm": 1.57,
+   "near_mm": 0.17,
+   "gnd_via_mm": 0.94,
    "ok": true
   },
   {
    "pair": "SGN_I",
-   "mm": 15.53,
+   "mm": 11.36,
    "between_legs_mm": 0.0,
    "between_legs_ps": 0.0,
-   "ps": 92.2,
+   "ps": 67.5,
    "layers": {
-    "F": 11.1,
-    "B": 4.4
+    "F": 9.1,
+    "B": 2.3
    },
    "vias_a_leg": 1,
-   "coupled_pct": 77,
-   "nearest_other_mm": 0.359,
+   "coupled_pct": 68,
+   "nearest_other_mm": 0.349,
    "nearest_other": "IW4_N",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.38,
+   "gnd_via_mm": 1.14,
    "ok": true
   },
   {
@@ -176,8 +176,8 @@
    "coupled_pct": 81,
    "nearest_other_mm": 0.185,
    "nearest_other": "GND",
-   "near_mm": 0.25,
-   "gnd_via_mm": 1.64,
+   "near_mm": 0.37,
+   "gnd_via_mm": 1.28,
    "ok": true
   },
   {
@@ -192,10 +192,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 82,
-   "nearest_other_mm": 0.315,
+   "nearest_other_mm": 0.262,
    "nearest_other": "GND",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.42,
+   "gnd_via_mm": 1.2,
    "ok": true
   },
   {
@@ -243,8 +243,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.3,
-   "nearest_other": "TXI3_N",
+   "nearest_other_mm": 0.267,
+   "nearest_other": "FMC_SDA",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
@@ -277,9 +277,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.155,
-   "nearest_other": "FMC_SCL",
-   "near_mm": 0.3,
+   "nearest_other_mm": 0.26,
+   "nearest_other": "GND",
+   "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
   },
@@ -311,8 +311,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.298,
-   "nearest_other": "GND",
+   "nearest_other_mm": 0.275,
+   "nearest_other": "12V_BUS",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
@@ -328,9 +328,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.162,
+   "nearest_other_mm": 0.26,
    "nearest_other": "GND",
-   "near_mm": 0.21,
+   "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
   },
@@ -345,9 +345,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 90,
-   "nearest_other_mm": 0.2,
-   "nearest_other": "CLKIN0_P",
-   "near_mm": 0.22,
+   "nearest_other_mm": 0.375,
+   "nearest_other": "3V8_SW",
+   "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
   },
@@ -363,10 +363,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 77,
-   "nearest_other_mm": 0.295,
-   "nearest_other": "ADC_D2",
-   "near_mm": 0.0,
-   "gnd_via_mm": 2.38,
+   "nearest_other_mm": 0.155,
+   "nearest_other": "GND",
+   "near_mm": 0.28,
+   "gnd_via_mm": 1.34,
    "ok": true
   },
   {
@@ -381,10 +381,10 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 82,
-   "nearest_other_mm": 0.302,
-   "nearest_other": "N2V5",
+   "nearest_other_mm": 0.316,
+   "nearest_other": "GND",
    "near_mm": 0.0,
-   "gnd_via_mm": 1.92,
+   "gnd_via_mm": 0.75,
    "ok": true
   },
   {
@@ -399,11 +399,11 @@
    },
    "vias_a_leg": 2,
    "coupled_pct": 94,
-   "nearest_other_mm": 0.235,
-   "nearest_other": "5V0_RX",
-   "near_mm": 0.13,
-   "gnd_via_mm": 2.74,
-   "ok": false
+   "nearest_other_mm": 0.156,
+   "nearest_other": "GND",
+   "near_mm": 0.3,
+   "gnd_via_mm": 1.03,
+   "ok": true
   },
   {
    "pair": "DEM_Q",
@@ -419,9 +419,9 @@
    "coupled_pct": 94,
    "nearest_other_mm": 0.157,
    "nearest_other": "TH_QW2",
-   "near_mm": 1.17,
-   "gnd_via_mm": 2.74,
-   "ok": false
+   "near_mm": 0.55,
+   "gnd_via_mm": 1.32,
+   "ok": true
   }
  ],
  "groups": {
@@ -444,8 +444,8 @@
   "the sign comparator's pair": {
    "n": 1,
    "ps": [
-    92.2,
-    92.2
+    67.5,
+    67.5
    ],
    "worst_leg_to_leg_mm": 0.0
   },
@@ -477,12 +477,22 @@
  "adc_inputs": [
   {
    "pair": "ADC_A",
-   "inside_mm": 23.22,
-   "between_legs_mm": 14.556,
-   "coupled_pct": 0,
-   "nearest_other_mm": 0.128,
-   "nearest_other": "GND",
-   "near_mm": 2.61,
+   "inside_mm": 26.25,
+   "between_legs_mm": 3.794,
+   "coupled_pct": 54,
+   "nearest_other_mm": 0.112,
+   "nearest_other": "INT_SUM",
+   "near_mm": 4.29,
+   "ok": false
+  },
+  {
+   "pair": "ADC_B",
+   "inside_mm": 23.57,
+   "between_legs_mm": 1.884,
+   "coupled_pct": 59,
+   "nearest_other_mm": 0.1,
+   "nearest_other": "TH_IW3",
+   "near_mm": 2.14,
    "ok": false
   }
  ],
@@ -507,12 +517,8 @@
   }
  ],
  "failures": [
-  "IW2: a via of it is 2.5 mm from the nearest ground via",
-  "IW3: a via of it is 3.4 mm from the nearest ground via",
-  "QW1: a via of it is 2.9 mm from the nearest ground via",
-  "DEM_I: a via of it is 2.7 mm from the nearest ground via",
-  "DEM_Q: a via of it is 2.7 mm from the nearest ground via",
-  "ADC_A: its inside run is not a pair (14.56 mm between the legs, 0 % coupled, 2.6 mm beside other copper)",
-  "55 RF or fast vias without a ground via within 1.5 mm"
+  "ADC_A: its inside run is not a pair (3.79 mm between the legs, 54 % coupled, 4.3 mm beside other copper)",
+  "ADC_B: its inside run is not a pair (1.88 mm between the legs, 59 % coupled, 2.1 mm beside other copper)",
+  "1 RF or fast vias without a ground via near enough"
  ]
 }

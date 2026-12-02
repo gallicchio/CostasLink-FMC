@@ -614,8 +614,41 @@ def ties(R, board, B):
           guard=RR.CLEAR)
     # the -2.5 V end of a detector threshold's divider, in a pocket of other nets' pads on the back: a via in its pad
     R.via("N2V5", *pad_xy(board, B, "R1008", "2"))
+    # pins that ended whole routes in pieces, each boxed in by its neighbours' fan-out (build/routeB4, 2026-12-02): a
+    # via in the pad gives each its way down (the board's vias are filled and capped)
+    # (a through via: the other face's parts are under it too. build/resumeB4c: the via in R661's pad, on the back,
+    # shorted a pull-up on the top. So the pad's centre first, then a short stub on the pad's own face to the
+    # nearest spot that exact geometry finds clear of every other net on every layer.)
+    import copper as CP
+    import routing as RT
+    import pcbnew
+    for ref, pin in F.PAD_VIAS:
+        fp = board.FindFootprintByReference(ref)
+        q, = [q for q in fp.Pads() if q.GetNumber() == pin]
+        net, (px, py) = q.GetNetname(), B(q.GetPosition())
+        face = "B.Cu" if fp.GetLayer() == pcbnew.B_Cu else "F.Cu"
+        L = 0 if face == "F.Cu" else RR.NL - 1
+        near = [i for i in range(len(R.items)) if CP._in_box(R, i, (px - 3, py - 3, px + 3, py + 3))]
+        r = RT.VIA[0] / 2
+        spot = None
+        for d in (0.0, 0.6, 0.8, 1.0, 1.2, 1.5):
+            for k in range(1 if d == 0 else 16):
+                a_ = k * math.pi / 8
+                x, y = round((px + d * math.cos(a_)) / 0.05) * 0.05 if d else px, round((py + d * math.sin(a_)) / 0.05) * 0.05 if d else py
+                stub = [(px + (x - px) * t / 8, py + (y - py) * t / 8) for t in range(9)]
+                if (CP._via_hole_ok(R, x, y, apart=0.5) and CP._clear(R, net, near, [(x, y)], r, range(RR.NL), need=0.13)
+                        and (not d or CP._clear(R, net, near, stub, 0.075, [L], need=0.11))):
+                    spot = (x, y)
+                    break
+            if spot:
+                break
+        assert spot, "no room for a via at %s.%s" % (ref, pin)
+        if spot != (px, py):
+            track(R, net, face, [(px, py), spot], 0.15, guard=RR.CLEAR)
+        R.via(net, *spot)
     rep = ["   -2.5 V: a via in each of %d detector comparators' paddles and in R1008's pad; a via in the charge pump's "
-           "enable pin; the reference select to its pull-down; the reference switch's output to its resistor" % n]
+           "enable pin; the reference select to its pull-down; the reference switch's output to its resistor; a via "
+           "in the pads of %s" % (n, ", ".join("%s.%s" % rp for rp in F.PAD_VIAS))]
     REPORT.extend(rep)
     return "five supply, level and reference connections that the router had left walled in", rep
 

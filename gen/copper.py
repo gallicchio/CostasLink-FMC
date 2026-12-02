@@ -1136,6 +1136,47 @@ def paddle_rescue(R):
     return out
 
 
+def pad_pairs(R, board, B):
+    """Two pads of one net on opposite faces, joined after routing by one via between them with a stub from each
+    (floorplan PAD_PAIRS). After routing, not with the planned copper: a via laid there moves the fan-out's choices,
+    and a resume then meets the buses it keeps from the file (build/resumeB4e: 34 shorts). Returns how many."""
+    import fastpath as FP
+    n = 0
+    for (ra, pa), (rb, pb) in getattr(F, "PAD_PAIRS", []):
+        fa_, fb_ = board.FindFootprintByReference(ra), board.FindFootprintByReference(rb)
+        qa, = [q for q in fa_.Pads() if q.GetNumber() == pa]
+        qb, = [q for q in fb_.Pads() if q.GetNumber() == pb]
+        net = qa.GetNetname()
+        assert qb.GetNetname() == net, (ra, pa, rb, pb)
+        (xa, ya), (xb, yb) = B(qa.GetPosition()), B(qb.GetPosition())
+        fa = "B.Cu" if fa_.GetLayer() == pcbnew.B_Cu else "F.Cu"
+        fb = "B.Cu" if fb_.GetLayer() == pcbnew.B_Cu else "F.Cu"
+        La, Lb = (0 if fa == "F.Cu" else RR.NL - 1), (0 if fb == "F.Cu" else RR.NL - 1)
+        mx, my = (xa + xb) / 2, (ya + yb) / 2
+        near = [i for i in range(len(R.items)) if _in_box(R, i, (mx - 3, my - 3, mx + 3, my + 3))]
+        r = RT.VIA[0] / 2
+        best = None
+        for d in (0.5, 0.65, 0.8, 1.0, 1.2, 1.5):
+            for k in range(16):
+                a_ = k * math.pi / 8
+                x, y = round((mx + d * math.cos(a_)) / 0.05) * 0.05, round((my + d * math.sin(a_)) / 0.05) * 0.05
+                sa = [(xa + (x - xa) * t / 8, ya + (y - ya) * t / 8) for t in range(9)]
+                sb = [(xb + (x - xb) * t / 8, yb + (y - yb) * t / 8) for t in range(9)]
+                if (_via_hole_ok(R, x, y, apart=0.5) and _clear(R, net, near, [(x, y)], r, range(RR.NL), need=0.13)
+                        and _clear(R, net, near, sa, 0.075, [La], need=0.11)
+                        and _clear(R, net, near, sb, 0.075, [Lb], need=0.11)):
+                    best = (x, y)
+                    break
+            if best:
+                break
+        assert best, "no room for a via joining %s.%s and %s.%s" % (ra, pa, rb, pb)
+        FP.track(R, net, fa, [(xa, ya), best], 0.15, guard=RR.CLEAR)
+        FP.track(R, net, fb, [(xb, yb), best], 0.15, guard=RR.CLEAR)
+        R.via(net, *best)
+        n += 1
+    return n
+
+
 def connector_grounds(R, board):
     """A via in each of the FMC connector's ground pads (rev B). Until then the fan-out gave every signal pad of
     the connector a via and no ground pad one: a ground pin reached the planes through the back's fill and whatever
@@ -2094,6 +2135,7 @@ def build(board, fps, data):
     say("copper: rip-up and reroute joined %d" % nfix)
     for net in [n for n in nets if n != "GND" and R.unrouted(n)]:     # a last try at full budget
         take(R, net, sig_spec(net)[0], layer_cost=sig_spec(net)[1], max_pop=BUDGET_MAX)
+    say("copper: %d pairs of pads on opposite faces joined by a via (floorplan PAD_PAIRS)" % pad_pairs(R, board, B))
     gj, gl = ground_leftovers(R)
     say("copper: %d ground pads that no via or track reached joined by a track%s" % (
         gj, ("; left to the fills: " + " ".join(gl[:40])) if gl else ""))

@@ -33,6 +33,15 @@ FIDUCIALS = [(3.0, 3.0), (3.0, W - 3.0), (L - 12.0, 27.0)]
 # the back's own three (rev B: 345 parts are assembled there): the same two at the connector's end, and the third
 # where the back is clear (on the back, (108, 27) is crowded by the self-test switch's parts)
 FIDUCIALS_B = [(3.0, 3.0), (3.0, W - 3.0), (111.5, 12.0)]
+# Pins given a via in their pad by gen/fastpath.py ties(): each was boxed in by its neighbours' fan-out and ended a
+# whole route in pieces (build/routeB4): the threshold DAC's MOSI, between SCLK's and its data out's escapes with the
+# demodulator's Q pair under them; the expander's MAST_TX_EN, its west pins facing the reference switch on the back;
+# the transmit reference at its 33 ohm, in a pocket of the clock switch's parts on the back; and the expander's 3.3 V
+# (pins 14 to 16 had no via: with MAST_TX_EN's via in place the rail's way to them was walled in, build/resumeB4b).
+PAD_VIAS = [("U930", "14"), ("U1201", "2"), ("R661", "2"), ("U1201", "15")]
+# pads of one net on opposite faces joined by one via between them (gen/fastpath.py ties()): the 1.8 V regulator's
+# output and its output capacitor on the back, whose escape lanes lay one over the other and were never joined
+PAD_PAIRS = []          # (U310.5 and C312.1 were the first; C312 now stands beside its pin on the top: CELLS)
 EDGE_KEEP = 0.6                                         # no courtyard nearer the edge than this (the jacks' barrels
                                                         # and the connector excepted)
 SMA_PIN_IN = 7.0                                        # an edge SMA's centre pin this far inside the edge (rev A)
@@ -320,7 +329,7 @@ for _r, _y in DET_Y.items():
 #        and the Q demodulator lines (y 44): its anchor between two jacks never fitted (5.9 mm of pads in a 6.4 mm
 #        gap), the placer dropped it 3.8 mm south into the trigger drivers' row, and a trigger line ran under its
 #        body between its two rows of pads; FMC_SCL and FMC_SDA failed on every board routed that way.
-FIXED = {"U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
+FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
          "J680",
          # the receive end and its LO, placed part by part (an anchored passive is otherwise only a first guess, and the
          # legalizer moved these out of the chips' fan-out bands, stranding the 50 ohm lines: 2026-11-26)
@@ -671,6 +680,11 @@ CELLS["U250"] = _ldo94(5, enable=False)          # its enable is the carrier's V
 for _n in (6, 8, 9):
     CELLS["U2%d0" % _n] = _ldo20(_n)
 CELLS["U270"] = _ldo20(7, turned=True)
+# The ADC's 1.8 V regulator (TPS7A2018, SOT-23-5; OUT is pin 5, its north-east corner): its 2.2 uF output capacitor on
+# the top just east of that pin (north is the 3.3 V regulator U260), the rail's pad toward it. Left to the generic rule it went on the back, and the two
+# pads' escape lanes, one over the other, were taken by the router for a join that no via made (build/routeB4: the
+# capacitor was off the rail and only KiCad's DRC saw it).
+CELLS["U310"] = {"C312": ("1", +1, 0, +3.65, -0.95)}
 # The PA's 8 V regulator (TPS7A4700, VQFN-20: OUT at its north-west corner, pins 1, 3 and 20; IN at its north-east,
 # 15 and 16; NR and EN down its east side): an output 22 uF west of pins 1 and 3 and one north of pin 20; the
 # input's 10 uF north of pin 16 with its bead under it on the back; the noise-reduction capacitor and the enable's

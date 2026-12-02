@@ -1793,3 +1793,9 @@ does not have it, and the board will be routed again with it.
   not on the label.
 - The route of commit cb4e397 ended in 98 minutes with two nets in pieces (3P3VAUX, which now reaches the EEPROM on
   the back, and MISO_M). It is being repaired by a resume, which also writes the new silkscreen.
+
+The resume after the route of cb4e397 mended 3P3VAUX but not MISO_M, and lost TCXO_OUT. The cause was mine: a
+comment added at the end of a floorplan line had hidden U1205's and U200's anchors, and the parts that moved into
+their room pushed the threshold DAC U932 12.6 mm into a regulator's pins. Restored (commit f6f0da5); the generator
+now stops when an anchored part lands more than 5 mm off its anchor, and the lesson is in CLAUDE_PCB.md. Routed again
+from scratch (build/routeB4).

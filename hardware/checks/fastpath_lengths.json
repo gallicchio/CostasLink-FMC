@@ -51,12 +51,6 @@
    "ps": 351
   },
   {
-   "net": "Q_INP",
-   "mm": 5.2,
-   "vias": 2,
-   "ps": 52
-  },
-  {
    "net": "Q_INN",
    "mm": 5.2,
    "vias": 2,
@@ -67,6 +61,12 @@
    "mm": 5.2,
    "vias": 2,
    "ps": 52
+  },
+  {
+   "net": "Q_INP",
+   "mm": 4.2,
+   "vias": 0,
+   "ps": 26
   },
   {
    "net": "I_INP",
@@ -153,18 +153,6 @@
    "ps": 105
   },
   {
-   "net": "SGN_I_P",
-   "mm": 15.2,
-   "vias": 1,
-   "ps": 103
-  },
-  {
-   "net": "SGN_I_N",
-   "mm": 15.2,
-   "vias": 1,
-   "ps": 103
-  },
-  {
    "net": "QW4_P",
    "mm": 15.2,
    "vias": 1,
@@ -235,44 +223,56 @@
    "mm": 12.6,
    "vias": 1,
    "ps": 87
+  },
+  {
+   "net": "SGN_I_P",
+   "mm": 11.4,
+   "vias": 1,
+   "ps": 79
+  },
+  {
+   "net": "SGN_I_N",
+   "mm": 11.4,
+   "vias": 1,
+   "ps": 79
   }
  ],
  "detector inputs to their comparators": [
   {
-   "net": "DETB_DIV",
-   "mm": 18.7,
-   "vias": 2,
+   "net": "DETB_JACK",
+   "mm": 22.6,
+   "vias": 1,
    "ps": 148
   },
   {
-   "net": "DETA_DIV",
-   "mm": 16.9,
-   "vias": 2,
-   "ps": 125
-  },
-  {
    "net": "DETA_IN",
-   "mm": 14.9,
+   "mm": 14.4,
    "vias": 2,
-   "ps": 120
+   "ps": 118
   },
   {
    "net": "DETB_IN",
-   "mm": 13.2,
+   "mm": 13.3,
    "vias": 0,
-   "ps": 80
-  },
-  {
-   "net": "DETB_JACK",
-   "mm": 5.1,
-   "vias": 0,
-   "ps": 31
+   "ps": 81
   },
   {
    "net": "DETA_JACK",
-   "mm": 5.0,
+   "mm": 5.1,
+   "vias": 1,
+   "ps": 41
+  },
+  {
+   "net": "DETB_DIV",
+   "mm": 1.9,
    "vias": 0,
-   "ps": 31
+   "ps": 12
+  },
+  {
+   "net": "DETA_DIV",
+   "mm": 1.9,
+   "vias": 0,
+   "ps": 12
   }
  ],
  "detector comparators to the FMC (LVDS)": [
@@ -328,39 +328,33 @@
  "FMC to the trigger drivers": [
   {
    "net": "TRIG2",
-   "mm": 58.3,
+   "mm": 60.5,
    "vias": 3,
-   "ps": 443
+   "ps": 458
   },
   {
    "net": "TRIG3",
-   "mm": 50.9,
+   "mm": 52.3,
    "vias": 2,
-   "ps": 380
+   "ps": 391
   },
   {
    "net": "TRIG1",
-   "mm": 45.5,
+   "mm": 46.2,
    "vias": 2,
-   "ps": 341
+   "ps": 347
   },
   {
    "net": "TRIG0",
-   "mm": 35.1,
+   "mm": 35.4,
    "vias": 2,
-   "ps": 268
+   "ps": 271
   },
   {
    "net": "TRIG0_3V3",
-   "mm": 7.8,
+   "mm": 5.0,
    "vias": 2,
-   "ps": 70
-  },
-  {
-   "net": "TRIG3_3V3",
-   "mm": 4.9,
-   "vias": 2,
-   "ps": 53
+   "ps": 54
   },
   {
    "net": "TRIG2_3V3",
@@ -373,6 +367,12 @@
    "mm": 2.6,
    "vias": 2,
    "ps": 36
+  },
+  {
+   "net": "TRIG3_3V3",
+   "mm": 1.8,
+   "vias": 2,
+   "ps": 32
   },
   {
    "net": "TRIG0_DRV",
@@ -401,28 +401,28 @@
  ],
  "trigger drivers to the jacks": [
   {
-   "net": "TRIG0_JACK",
-   "mm": 11.0,
-   "vias": 0,
-   "ps": 67
-  },
-  {
    "net": "TRIG3_JACK",
-   "mm": 4.3,
-   "vias": 0,
-   "ps": 26
+   "mm": 13.2,
+   "vias": 2,
+   "ps": 105
   },
   {
    "net": "TRIG2_JACK",
-   "mm": 4.3,
+   "mm": 6.7,
    "vias": 0,
-   "ps": 26
+   "ps": 41
   },
   {
    "net": "TRIG1_JACK",
-   "mm": 4.3,
+   "mm": 6.5,
    "vias": 0,
-   "ps": 26
+   "ps": 40
+  },
+  {
+   "net": "TRIG0_JACK",
+   "mm": 5.9,
+   "vias": 0,
+   "ps": 36
   }
  ],
  "FMC transmit pairs into the drive network": [
@@ -550,9 +550,9 @@
   },
   {
    "net": "BBQP",
-   "mm": 0.8,
+   "mm": 1.0,
    "vias": 0,
-   "ps": 5
+   "ps": 6
   },
   {
    "net": "BBIN",
