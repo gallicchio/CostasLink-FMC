@@ -18,6 +18,8 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 6b. a 50 ohm net's runs on In2 and In5 narrowed from the top's 0.30 mm to 0.15 mm, which is 50 ohm between planes;
 6c. a short track across each join that a net depends on and that is less than 0.05 mm of copper deep
     (tools/thin_joins.py: the router calls a track joined to a pad when they share a 0.1 mm cell);
+6d. each footprint's LCSC field, and each unconnected pin on the net name the schematic gives it, so that KiCad's
+    schematic parity (tools/parity_check.py) compares like with like;
 7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
@@ -119,6 +121,45 @@ def main():
     # 6c. a track across every join that a net depends on and that is only two shapes' edges touching
     import thin_joins
     print("post_fixups: %d thin joins welded with a track across them (tools/thin_joins.py)" % thin_joins.weld(board))
+    # 6d. what KiCad's own "update the board from the schematic" would write, so that the two agree pad for pad
+    # (tools/parity_check.py): each footprint's LCSC field, and each pin the schematic leaves unconnected on the net
+    # name KiCad gives it there, unconnected-(REF-PIN-PadN), read from the schematic's netlist
+    model = json.load(open(os.path.join(ROOT, "build", "board_input.json")))["parts"]
+    nfield = 0
+    for fp in board.GetFootprints():
+        p = model.get(fp.GetReference())
+        if p and p.get("lcsc") and (not fp.HasField("LCSC") or fp.GetFieldText("LCSC") != p["lcsc"]):
+            fp.SetField("LCSC", p["lcsc"])
+            nfield += 1
+    import sexp
+    unc = {}
+    netlist = getattr(BI, "NETLIST", os.path.join(BI.CHECKS, "netlist.net"))
+    if os.path.exists(netlist):
+        tree = sexp.parse(open(netlist).read())[0]
+        for group in sexp.kids(tree, "nets"):
+            for net in sexp.kids(group, "net"):
+                name = sexp.val(sexp.kid(net, "name"))
+                if name.startswith("unconnected-("):
+                    for node in sexp.kids(net, "node"):
+                        ref = sexp.val(sexp.kid(node, "ref"))
+                        # the netlist names a pin of a multi-unit symbol with its unit's letter (J101A); KiCad's
+                        # parity check names it with the reference alone (J101): the board takes the parity's form
+                        k = len("unconnected-(")
+                        unc[(ref, sexp.val(sexp.kid(node, "pin")))] = "unconnected-(" + ref + name[name.index("-", k):]
+    nets = board.GetNetsByName()
+    nunc = 0
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            name = unc.get((fp.GetReference(), pad.GetNumber()))
+            if name and not pad.GetNetname():
+                if name not in nets:
+                    ni = pcbnew.NETINFO_ITEM(board, name)
+                    board.Add(ni)
+                    nets = board.GetNetsByName()
+                pad.SetNet(nets[name])
+                nunc += 1
+    print("post_fixups: the LCSC field on %d footprints; %d unconnected pins on the schematic's names for them (of %d "
+          "in its netlist)" % (nfield, nunc, len(unc)))
     import pin_marks
     print("post_fixups: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(JL.JACKS)))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

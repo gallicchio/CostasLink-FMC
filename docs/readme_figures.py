@@ -15,7 +15,7 @@ which file:
                         through-hole SMA's (sim/launch/antipad_2.6.log: its fitted 1.0 pF shunt)
   readme_field.png      |E| at 5.8 GHz in the end launch (build/el_field, endlaunch.py --dump)
   readme_fastpath.png   the latency path and the 50 ohm lines in the routed copper (hardware/CostasLink-FMC.kicad_pcb)
-  readme_sch_cmp.png    a schematic sheet: the window comparators (tools/render_sch.py)
+  readme_sch_cmp.png    a piece of the receiver's sheet: the amplifiers and the window comparators
   readme_render_*.png   KiCad's 3D renders. Parts with no maker's 3D model are drawn as plain bodies of their pads' size
                         (an IC's package, a jack's flange and barrel), KiCad's Amphenol 132134 for the vertical SMAs.
 """
@@ -761,7 +761,8 @@ def schematic():
     svgdir = os.path.join(ROOT, "build", "sch_svg")
     shutil.rmtree(svgdir, ignore_errors=True)
     kienv.run_cli(["sch", "export", "svg", "-o", svgdir, sch])
-    svg = os.path.join(svgdir, "CostasLink-FMC-the window and sign comparators.svg")
+    # the receiver's sheet: the baseband amplifiers and the window comparators (gen/sheet_rx.py)
+    svg = [os.path.join(svgdir, f) for f in os.listdir(svgdir) if "receiver" in f][0]
     big = os.path.join(ROOT, "build", "sch_cmp_big.png")
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
     env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
@@ -769,7 +770,7 @@ def schematic():
                     "--export-filename=" + big], env=env, capture_output=True, timeout=900)
     im = Image.open(big).convert("RGB")
     W, H = im.size
-    c = im.crop((int(0.016 * W), int(0.13 * H), int(0.28 * W), int(0.25 * H)))
+    c = im.crop((int(0.55 * W), int(0.06 * H), int(0.80 * W), int(0.40 * H)))
     c = c.resize((c.width * 2 // 3, c.height * 2 // 3), Image.LANCZOS)
     out = os.path.join(IMG, "readme_sch_cmp.png")
     c.save(out, optimize=True)
@@ -777,6 +778,18 @@ def schematic():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def _generator_frame():
+    """A copy of the shipped board moved back to the generator's frame (its corner at 0, 0, as gen/floorplan.py's
+    coordinates are): the shipped board stands 25 mm inside its page (tools/page_fit.py)."""
+    dst_dir = os.path.join(ROOT, "build", "readme_frame")
+    os.makedirs(dst_dir, exist_ok=True)
+    dst = os.path.join(dst_dir, "CostasLink-FMC.kicad_pcb")
+    shutil.copy(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"), dst)
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "page_fit.py"), "--undo", dst], cwd=ROOT,
+                   capture_output=True)
+    return dst
+
+
 def fastpath():
     """The routed copper, with the latency path's nets and the 50 ohm lines drawn over it."""
     plt = _plt()
@@ -787,7 +800,7 @@ def fastpath():
     import floorplan as F
     from matplotlib.collections import LineCollection
     from matplotlib.patches import Rectangle, Polygon
-    B = G.load(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
+    B = G.load(_generator_frame())
     rx_pat = re.compile(r"^DEM_[IQ](HI|LO)(_S)?$|^[IQ]_(IN|OUT|AMP)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
     tx_pat = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
     rf = set(NC.RF_NETS)

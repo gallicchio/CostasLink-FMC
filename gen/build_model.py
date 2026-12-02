@@ -28,6 +28,12 @@ STATES = [
     dict(name="ZCU102 with the jack powered too", set={"VADJ": (1.71, 1.89), "12V_BUS": (9.4, 15.0)}),
     # the wrong supply in the jack: its eFuse stays off, and the carrier feeds the bus
     dict(name="a 20 V laptop supply in the jack", set={"VADJ": (1.71, 1.89), "12V_JACK": (20.0, 20.0)}),
+    # power-up: the TPS7A20s' 3.3 and 1.8 V are up in about a millisecond, the TPS7A94s' 5 V rails take some 11 ms
+    # (5.1 V x 4.7 uF / (0.15 + 2.1 mA), tps7a94.txt equation 3): for that while, 3.3 V parts drive 5 V parts
+    # that are not up yet. The FPGA is not configured that early (it takes hundreds of ms after the carrier's power):
+    # its pins float, and the nets that must rest low do (the rest-low rule proves it in every state)
+    dict(name="power-up, the 5 V regulators still rising", set={"VADJ": (1.71, 1.89)},
+         off=("12V_JACK", "5V0_A", "5V0_RX", "5V0_TX"), configured=False),
 ]
 
 

@@ -92,7 +92,7 @@ def fmc_connector():
         pos = "%s%02d" % (pos[0], int(pos[1:]))          # the footprint's pad names: C01 ... C40
         if name in role:
             kind, spec = role[name]
-            pins.append(Pin(pos, name, kind, "VADJ" if kind in (IN, OUT) else None, **spec))
+            pins.append(Pin(pos, name, kind, "VADJ" if kind in (IN, OUT, LVDS_IN, LVDS_OUT) else None, **spec))
         elif name in fixed:
             kind, dom, spec = fixed[name]
             pins.append(Pin(pos, name, kind, dom, **spec))

@@ -6,13 +6,24 @@
 	(paper "A3")
 	(title_block
 		(title "CostasLink-FMC: one low-latency radio link on an FMC card")
-		(date "2026-11-25")
-		(rev "A")
+		(date "2026-12-01")
+		(rev "B")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/draw.py from the model: a view, not the source")
 		(comment 2 "CERN-OHL-P-2.0")
 	)
 	(lib_symbols)
+	(text "The fast path runs along the middle row: the FPGA's drive lines into the transmitter, the antenna into the receiver and its nine comparators, back to the FPGA. Each sheet reads left to right."
+		(exclude_from_sim no)
+		(at 25.4 33.02 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "30964b52-f957-c020-894f-8d26f78998a2")
+	)
 	(text "CostasLink-FMC: the circuit, one sheet per block (drawn from the model, gen/blocks.py)"
 		(exclude_from_sim no)
 		(at 25.4 25.4 0)
@@ -25,9 +36,240 @@
 		)
 		(uuid "9761b8b3-6fa2-5eda-4a99-a2ed8eba1dde")
 	)
+	(text_box "Four trigger outputs: 3.3 V into 50 ohm in about\na nanosecond."
+		(exclude_from_sim no)
+		(at 115.57 182.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "0a24bb03-8135-5a6c-abf5-ddae36c20992")
+	)
+	(text_box "Two detector inputs, each against a low and a\nhigh threshold, LVDS to the FPGA."
+		(exclude_from_sim no)
+		(at 204.47 182.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "121bebf5-24b9-5a55-42f3-aeb80dd6fff0")
+	)
+	(text_box "The carrier's connector: every signal and\nsupply, and the identity EEPROM."
+		(exclude_from_sim no)
+		(at 26.67 119.38 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "12eb036d-73aa-247a-8c93-38b8e981aef1")
+	)
+	(text_box "16 FPGA lines through the resistor network into\nthe modulator; LO; PA; antenna; self-test tap."
+		(exclude_from_sim no)
+		(at 115.57 119.38 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "3a619f37-e1cb-cef2-296f-1c42ebc267dd")
+	)
+	(text_box "I2C expanders, LEDs, the 16-channel telemetry\nADC."
+		(exclude_from_sim no)
+		(at 26.67 182.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "78c03eb3-944b-5f29-7c82-f43daa64d2b8")
+	)
+	(text_box "Both baseband arms sampled at 80 MS/s for the\nFPGA's slow loops and for looking."
+		(exclude_from_sim no)
+		(at 293.37 119.38 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "87967aaf-714c-1d15-5d82-ce8f678c8346")
+	)
+	(text_box "Antenna, LNA, attenuator, demodulator and its\nLO, I/Q amplifiers, nine comparators to the\nFPGA."
+		(exclude_from_sim no)
+		(at 204.47 119.38 0)
+		(size 73.66 8.89)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "97a1d58f-ec44-37b6-5281-ae087caef2c5")
+	)
+	(text_box "The comparators' thresholds and the modulator's\ncarrier trims."
+		(exclude_from_sim no)
+		(at 293.37 182.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "a7d35805-e252-4ed2-f544-5103259cb9ab")
+	)
+	(text_box "12 V from the carrier or the jack; two\nswitchers; a quiet regulator for every rail."
+		(exclude_from_sim no)
+		(at 293.37 55.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "ab3dfdae-8464-7977-940e-9d751004fd5a")
+	)
+	(text_box "The FPGA's slow lines into the module at 3.3 V;\nthe SPI select decoder."
+		(exclude_from_sim no)
+		(at 115.57 55.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "e0dea709-b018-2a1e-e8ba-9aa7d0de1a88")
+	)
+	(text_box "TCXO or REF IN for the transmitter; the VCXO the\nreceiver's loop steers; REF_CLK; VMID; 1 pps."
+		(exclude_from_sim no)
+		(at 204.47 55.88 0)
+		(size 73.66 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left top)
+		)
+		(uuid "fa057360-63d3-c366-6875-70a5ab9522fb")
+	)
 	(sheet
-		(at 254 114.3)
-		(size 63.5 38.1)
+		(at 292.1 116.84)
+		(size 76.2 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -41,7 +283,7 @@
 		)
 		(uuid "03bdb2e8-e764-1344-bfb7-d6060b1cefc7")
 		(property "Sheetname" "the fast ADC"
-			(at 254 113.03 0)
+			(at 292.1 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -52,97 +294,7 @@
 			)
 		)
 		(property "Sheetfile" "adc.kicad_sch"
-			(at 254 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "10")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 177.8 50.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "44c11bba-2c45-b43a-9795-f1673ed36661")
-		(property "Sheetname" "where the FPGA's slow lines cross into the module"
-			(at 177.8 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "io.kicad_sch"
-			(at 177.8 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "4")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 101.6 114.3)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "502550e2-315f-7357-6649-d31973d1ea8e")
-		(property "Sheetname" "the receiver and its arms"
-			(at 101.6 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rx.kicad_sch"
-			(at 101.6 153.67 0)
+			(at 292.1 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -161,8 +313,8 @@
 		)
 	)
 	(sheet
-		(at 101.6 177.8)
-		(size 63.5 38.1)
+		(at 114.3 53.34)
+		(size 76.2 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -174,9 +326,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "52ac966d-c0a4-4e0f-c9cc-66e366a9dc31")
-		(property "Sheetname" "the trigger outputs"
-			(at 101.6 176.53 0)
+		(uuid "44c11bba-2c45-b43a-9795-f1673ed36661")
+		(property "Sheetname" "where the FPGA's slow lines cross into the module"
+			(at 114.3 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -186,8 +338,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "trig.kicad_sch"
-			(at 101.6 217.17 0)
+		(property "Sheetfile" "io.kicad_sch"
+			(at 114.3 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -200,14 +352,14 @@
 		(instances
 			(project "CostasLink-FMC"
 				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "13")
+					(page "4")
 				)
 			)
 		)
 	)
 	(sheet
-		(at 254 177.8)
-		(size 63.5 38.1)
+		(at 203.2 116.84)
+		(size 76.2 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -219,9 +371,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "6ecbabcf-a466-af92-7817-8f175db28fbd")
-		(property "Sheetname" "the antenna jacks and their mast feeds"
-			(at 254 176.53 0)
+		(uuid "502550e2-315f-7357-6649-d31973d1ea8e")
+		(property "Sheetname" "the receiver: antenna to comparators"
+			(at 203.2 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -231,368 +383,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "ant.kicad_sch"
-			(at 254 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "15")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 330.2 114.3)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "7b5505f7-a089-40b9-8083-7b2dac98213e")
-		(property "Sheetname" "the threshold and trim DACs"
-			(at 330.2 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "dac.kicad_sch"
-			(at 330.2 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "11")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 101.6 50.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "8378e02f-b8a1-f104-c017-b273c77305e3")
-		(property "Sheetname" "power: every rail from the 12 V bus"
-			(at 101.6 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "power.kicad_sch"
-			(at 101.6 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 254 50.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "a001d9a2-da96-fc82-0fab-118817eafc89")
-		(property "Sheetname" "the two synthesizers"
-			(at 254 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "synth.kicad_sch"
-			(at 254 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 114.3)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "a2ff747f-94d3-d3c3-413f-8e2e9019e848")
-		(property "Sheetname" "the transmitter"
-			(at 25.4 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "tx.kicad_sch"
-			(at 25.4 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "7")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 177.8 114.3)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b6e8321d-e821-e7a2-32fa-b41233b6a28d")
-		(property "Sheetname" "the window and sign comparators"
-			(at 177.8 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "cmp.kicad_sch"
-			(at 177.8 153.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "9")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 25.4 50.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b77421ac-6178-4aeb-cf96-329ecd9fec7e")
-		(property "Sheetname" "the FMC connector and the identity EEPROM"
-			(at 25.4 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "fmc.kicad_sch"
-			(at 25.4 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "2")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 177.8 177.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7")
-		(property "Sheetname" "expanders, telemetry, LEDs"
-			(at 177.8 176.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "hk.kicad_sch"
-			(at 177.8 217.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "CostasLink-FMC"
-				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
-					(page "14")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 330.2 50.8)
-		(size 63.5 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b8e26fe6-01be-f166-93b9-4dc3b5aefcf7")
-		(property "Sheetname" "references, the VCXO's loops, 1 pps, the ADC's clock"
-			(at 330.2 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "clocks.kicad_sch"
-			(at 330.2 90.17 0)
+		(property "Sheetfile" "rx.kicad_sch"
+			(at 203.2 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -611,8 +403,8 @@
 		)
 	)
 	(sheet
-		(at 25.4 177.8)
-		(size 63.5 38.1)
+		(at 114.3 180.34)
+		(size 76.2 30.48)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -624,9 +416,9 @@
 		(fill
 			(color 0 0 0 0)
 		)
-		(uuid "ccc2a6a2-d4bb-1870-077e-2c9c06caa241")
-		(property "Sheetname" "the detector inputs"
-			(at 25.4 176.53 0)
+		(uuid "52ac966d-c0a4-4e0f-c9cc-66e366a9dc31")
+		(property "Sheetname" "the trigger outputs"
+			(at 114.3 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -636,8 +428,233 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "det.kicad_sch"
-			(at 25.4 217.17 0)
+		(property "Sheetfile" "trig.kicad_sch"
+			(at 114.3 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 292.1 180.34)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7b5505f7-a089-40b9-8083-7b2dac98213e")
+		(property "Sheetname" "the threshold and trim DACs"
+			(at 292.1 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "dac.kicad_sch"
+			(at 292.1 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 292.1 53.34)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8378e02f-b8a1-f104-c017-b273c77305e3")
+		(property "Sheetname" "power: every rail from the 12 V bus"
+			(at 292.1 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 292.1 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 114.3 116.84)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a2ff747f-94d3-d3c3-413f-8e2e9019e848")
+		(property "Sheetname" "the transmitter: FPGA to antenna"
+			(at 114.3 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "tx.kicad_sch"
+			(at 114.3 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 116.84)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b77421ac-6178-4aeb-cf96-329ecd9fec7e")
+		(property "Sheetname" "the FMC connector and the identity EEPROM"
+			(at 25.4 115.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fmc.kicad_sch"
+			(at 25.4 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 180.34)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7")
+		(property "Sheetname" "expanders, telemetry, LEDs"
+			(at 25.4 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "hk.kicad_sch"
+			(at 25.4 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -651,6 +668,96 @@
 			(project "CostasLink-FMC"
 				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
 					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 53.34)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b8e26fe6-01be-f166-93b9-4dc3b5aefcf7")
+		(property "Sheetname" "references, the VCXO's loops, 1 pps"
+			(at 203.2 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clocks.kicad_sch"
+			(at 203.2 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 180.34)
+		(size 76.2 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ccc2a6a2-d4bb-1870-077e-2c9c06caa241")
+		(property "Sheetname" "the detector inputs"
+			(at 203.2 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "det.kicad_sch"
+			(at 203.2 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "CostasLink-FMC"
+				(path "/b3104d3f-91db-43fd-4a56-8e79123e598a"
+					(page "10")
 				)
 			)
 		)

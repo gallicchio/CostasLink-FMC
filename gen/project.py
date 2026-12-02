@@ -80,6 +80,11 @@ DRU = '''(version 1)
 def write():
     pro = os.path.join(BI.HW, BI.NAME + ".kicad_pro")
     d = json.load(open(pro)) if os.path.exists(pro) else {"meta": {"filename": BI.NAME + ".kicad_pro", "version": 3}}
+    # The schematic's inter-sheet references stay off: tried for rev B's audit (CLAUDE_PCB.md, no disappearing
+    # labels), they put "[]" beside every name tag that stays on its own sheet (the sheets name wired nets with small
+    # global labels) and made 570 pairs of overlapping words on the PDF. Where a net goes is in the sheets' notes.
+    drw = d.setdefault("schematic", {}).setdefault("drawing", {})
+    drw.update({"intersheets_ref_show": False})
     rules = d.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})
     rules.update(LIMITS)
     ds = d["board"]["design_settings"]

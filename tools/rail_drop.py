@@ -28,6 +28,13 @@ import stack as ST                                                      # noqa: 
 T = dict({n: 17.5e-6 for n in ST.INNER}, **{"F.Cu": 35e-6, "B.Cu": 35e-6})
 LAYERS = list(ST.COPPER)
 OUT_PINS = ("OUT", "VOUT", "VO", "OUTPUT", "LDO_OUT", "VREG")
+# The gate (rev B): no chip's supply pin more than LIMIT_OHM of copper from its rail's source, and no more than
+# LIMIT_V lost at the rail's whole current. (The first routed board had the transmit synthesizer 0.52 ohm and up to
+# 89 mV from its regulator, 60 mm away, and nothing said so: the figure was printed and no limit was set.)
+LIMIT_OHM = 0.25
+LIMIT_V = 0.040
+# a pin that is rightly over, with the reason: "RAIL REF" -> why
+BY_DESIGN = {}
 SKIP = {"GND"}
 
 
@@ -42,6 +49,8 @@ def main():
     B = G.load(pcb)
     bi = json.load(open(os.path.join(ROOT, "build", "board_input.json")))
     parts, rails = bi["parts"], [r for r in bi["supplies"] if r not in SKIP]
+    supplies = set(bi["supplies"])
+    no_source = []
     fills = B["fill"]
     worst_all = []
     lost_all = []                 # pins no path of copper reaches in this tool's graph: a failure, not a blank
@@ -165,8 +174,16 @@ def main():
             if (d.get("npins", 0) > 2 and name.upper() in OUT_PINS) or ref.startswith(("FB", "J101", "J350")) or \
                     (ref.startswith("L") and d.get("pkg") not in ("0402", "0603")):
                 src.append(nd)
+            # a rail fed through a two-pin part from another rail (the jack's diode, a bias resistor from a rail,
+            # a gain block's RF choke from its bias node): its pad on this net is where the current comes in
+            elif d.get("npins", 0) == 2 and d.get("prefix") in ("D", "R", "L") and \
+                    any(n2 in supplies and n2 not in (net, "GND") for k2, n2 in (d.get("pins") or {}).items() if k2 != num):
+                src.append(nd)
         if not src:
-            print("%-12s no source found among %d pads" % (net, len(pad_nodes)))
+            # (until rev B this printed and went on: JACK_IN and the PA's bias nets were never measured, the audit
+            # of 2026-12-01 found)
+            print("%-12s no source found among %d pads: FAIL" % (net, len(pad_nodes)))
+            no_source.append(net)
             continue
         dist = {s: 0.0 for s in src}
         prev = {}
@@ -243,11 +260,31 @@ def main():
     rows = sorted(((w * amps.get(n, 0.0), n, r, p, w) for w, n, r, p in worst_all if n in amps), reverse=True)
     print("drop at the rail's whole current through its worst pin (an upper bound): " +
           ", ".join("%s %s.%s %.0f mV" % (n, r, p, v * 1e3) for v, n, r, p, w in rows[:12]))
+    over = []
+    for w, n, r, p in worst_all:
+        why = []
+        if w > LIMIT_OHM:
+            why.append("%.0f mOhm, over %.0f" % (w * 1e3, LIMIT_OHM * 1e3))
+        if n in amps and w * amps[n] > LIMIT_V:
+            why.append("%.0f mV at the rail's %.0f mA, over %.0f mV" % (w * amps[n] * 1e3, amps[n] * 1e3, LIMIT_V * 1e3))
+        if why:
+            tag = "%s %s" % (n, r)
+            if tag in BY_DESIGN:
+                print("   %s.%s: %s: by design, %s" % (tag, p, "; ".join(why), BY_DESIGN[tag]))
+            else:
+                over.append("%s.%s %s" % (tag, p, "; ".join(why)))
+    for o in over:
+        print("OVER  " + o)
+    print("rail_drop: %d chips' worst supply pins judged against %.0f mOhm and %.0f mV, %d over"
+          % (len(worst_all), LIMIT_OHM * 1e3, LIMIT_V * 1e3, len(over)))
+    if no_source:
+        print("rail_drop: %d rails with no source this tool recognises, so not measured: %s" % (len(no_source), " ".join(no_source)))
+        return 1
     if lost_all:
         print("rail_drop: %d pins with no path of copper from their rail's source in this tool's graph (DRC says "
               "whether they are joined; this tool then has no figure for them): %s" % (len(lost_all), "; ".join(lost_all)))
         return 1
-    return 0
+    return 1 if over else 0
 
 
 if __name__ == "__main__":

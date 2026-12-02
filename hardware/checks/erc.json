@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-27T19:25:19",
+    "date": "2026-12-01T20:38:48",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -48,28 +48,18 @@
             "violations": []
         },
         {
-            "path": "/the two synthesizers/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/a001d9a2-da96-fc82-0fab-118817eafc89",
-            "violations": []
-        },
-        {
-            "path": "/references, the VCXO's loops, 1 pps, the ADC's clock/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7",
-            "violations": []
-        },
-        {
-            "path": "/the transmitter/",
+            "path": "/the transmitter: FPGA to antenna/",
             "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/a2ff747f-94d3-d3c3-413f-8e2e9019e848",
             "violations": []
         },
         {
-            "path": "/the receiver and its arms/",
+            "path": "/the receiver: antenna to comparators/",
             "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/502550e2-315f-7357-6649-d31973d1ea8e",
             "violations": []
         },
         {
-            "path": "/the window and sign comparators/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b6e8321d-e821-e7a2-32fa-b41233b6a28d",
+            "path": "/references, the VCXO's loops, 1 pps/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7",
             "violations": []
         },
         {
@@ -97,41 +87,18 @@
                         {
                             "description": "Symbol U1101 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 207.01,
-                                "y": 115.57
+                                "x": 198.12,
+                                "y": 91.44
                             },
-                            "uuid": "4b8fa4a6-8d86-2d70-70eb-2bd3f50a7961"
+                            "uuid": "8856c2e9-03dc-b856-0768-8b32f20bef78"
                         },
                         {
                             "description": "Symbol U1101 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 207.01,
-                                "y": 113.03
+                                "x": 198.12,
+                                "y": 88.9
                             },
-                            "uuid": "a0fea4b1-835d-89eb-e8ee-bd1bae137735"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Open collector and Tri-state are connected",
-                    "items": [
-                        {
-                            "description": "Symbol U1131 Pin 5 [OUTL, Open collector, Line]",
-                            "pos": {
-                                "x": 207.01,
-                                "y": 232.41
-                            },
-                            "uuid": "8ac34089-dc5f-2705-adb0-7ccef6b79175"
-                        },
-                        {
-                            "description": "Symbol U1131 Pin 4 [OUTH, Tri-state, Line]",
-                            "pos": {
-                                "x": 207.01,
-                                "y": 229.87
-                            },
-                            "uuid": "236d426d-e4ec-abc2-09cf-ba1ef71e76c8"
+                            "uuid": "2e852975-cd9a-9995-a304-5569a2d69114"
                         }
                     ],
                     "severity": "warning",
@@ -143,18 +110,18 @@
                         {
                             "description": "Symbol U1111 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 435.61,
-                                "y": 115.57
+                                "x": 198.12,
+                                "y": 167.64
                             },
-                            "uuid": "741eaea8-7e55-f397-3a41-2337a5d4033a"
+                            "uuid": "8f9b4d9d-c770-627c-f07e-82571009c5b9"
                         },
                         {
                             "description": "Symbol U1111 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 435.61,
-                                "y": 113.03
+                                "x": 198.12,
+                                "y": 165.1
                             },
-                            "uuid": "16264afb-cbb5-8d41-28a0-cc374b7f4f4f"
+                            "uuid": "acf01cc5-afad-bc9a-814c-c273a9ab08a1"
                         }
                     ],
                     "severity": "warning",
@@ -166,18 +133,41 @@
                         {
                             "description": "Symbol U1121 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 664.21,
-                                "y": 115.57
+                                "x": 198.12,
+                                "y": 243.84
                             },
-                            "uuid": "eaed3ca6-d2a9-d21e-830e-1a31718c9624"
+                            "uuid": "c66a2e30-ebfe-952c-850a-801221f317d5"
                         },
                         {
                             "description": "Symbol U1121 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 664.21,
-                                "y": 113.03
+                                "x": 198.12,
+                                "y": 241.3
                             },
-                            "uuid": "0d82811a-b6c8-2e5e-3fc8-ebb3221948cc"
+                            "uuid": "4da1c8f6-9f63-0020-6ffc-7fff785857a7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Open collector and Tri-state are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1131 Pin 5 [OUTL, Open collector, Line]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 320.04
+                            },
+                            "uuid": "c7327bc2-a392-f901-d9ae-437e95b31246"
+                        },
+                        {
+                            "description": "Symbol U1131 Pin 4 [OUTH, Tri-state, Line]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 317.5
+                            },
+                            "uuid": "1b275ae1-088c-264c-7a0c-48b335071fa7"
                         }
                     ],
                     "severity": "warning",
@@ -188,11 +178,6 @@
         {
             "path": "/expanders, telemetry, LEDs/",
             "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7",
-            "violations": []
-        },
-        {
-            "path": "/the antenna jacks and their mast feeds/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/6ecbabcf-a466-af92-7817-8f175db28fbd",
             "violations": []
         }
     ],

@@ -578,7 +578,7 @@ def ties(R, board, B):
         it gets no ground via, and its bypass capacitor is on the back. A via at the paddle's west end, 0.45 mm from
         the capacitor's pad, and pin 3 run into the paddle on the top;
       - the charge pump's enable (pin 6, between the feedback pin and a flying-capacitor pin, with their parts 1 mm
-        out): a via in its pad and 2 mm on the back, between the capacitors under the chip, to the input capacitor;
+        out): a via in its pad;
       - the reference switch's select, on the back from its pin straight to its pull-down, 1.5 mm east."""
     n = 0
     for u in F.DET_Y:
@@ -593,13 +593,12 @@ def ties(R, board, B):
         x3, y3 = pad_xy(board, B, u, "3")
         track(R, "N2V5", "F.Cu", [(x3, y3), (x3, cy + 0.2 * (1 if y3 > cy else -1))], 0.2, guard=RR.CLEAR)
         n += 1
-    x6, y6 = pad_xy(board, B, "U340", "6")
-    ux, uy = pad_xy(board, B, "U340", "9")
-    xc, yc = pad_xy(board, B, "C340", "1")
-    assert x6 > ux > xc and yc < uy < y6 and abs(y6 - uy - 0.25) < 0.01, (x6, y6, ux, uy, xc, yc)
-    R.via("3V8_IN_NEG", x6, y6)
-    d = uy - yc - 0.175
-    track(R, "3V8_IN_NEG", "B.Cu", [(x6, y6), (x6 - 0.25, uy), (xc + d, uy), (xc, uy - d), (xc, yc)], 0.15, guard=RR.CLEAR)
+    # the charge pump's enable (pin 6, between the feedback pin and a flying-capacitor pin, with their parts 1 mm
+    # out): a via in its pad. (Until rev B the pin was the pump's own input and was tied on the back to the input
+    # capacitor; it is the carrier's VADJ now, CMP_EN, and the router takes it from the via.)
+    fp340 = board.FindFootprintByReference("U340")
+    (en_net, x6, y6), = [(q.GetNetname(),) + tuple(B(q.GetPosition())) for q in fp340.Pads() if q.GetNumber() == "6"]
+    R.via(en_net, x6, y6)
     xa, ya = pad_xy(board, B, "U660", "6")
     xb, yb = pad_xy(board, B, "R660", "1")
     assert 1.5 < xb - xa < 3.0 and 0.0 < yb - ya < 0.4, (xa, ya, xb, yb)
@@ -615,16 +614,49 @@ def ties(R, board, B):
           guard=RR.CLEAR)
     # the -2.5 V end of a detector threshold's divider, in a pocket of other nets' pads on the back: a via in its pad
     R.via("N2V5", *pad_xy(board, B, "R1008", "2"))
-    rep = ["   -2.5 V: a via in each of %d detector comparators' paddles and in R1008's pad; the charge pump's enable to "
-           "its input capacitor on the back; the reference select to its pull-down; the reference switch's output to "
-           "its resistor" % n]
+    rep = ["   -2.5 V: a via in each of %d detector comparators' paddles and in R1008's pad; a via in the charge pump's "
+           "enable pin; the reference select to its pull-down; the reference switch's output to its resistor" % n]
     REPORT.extend(rep)
     return "five supply, level and reference connections that the router had left walled in", rep
 
 
+def adc(R, board, B):
+    """The fast ADC's two inputs, each a pair on In5 from east of its amplifier to the converter's pins. The two legs
+    of an input leave their amplifier on opposite sides of it (each through its 200 ohm beside its output pin), so
+    they cannot be a pair from the start: the router brings each leg from its 200 ohm to the pair's west end, and
+    from there the two run together, 0.12 mm tracks 0.20 mm apart, to a pair of vias at the converter, where each
+    leg's 124 ohm to ground and the 1.5 pF across the two stand. (The converter samples at 80 MS/s: what the pair
+    buys is that both legs see the same neighbours, not timing.)"""
+    A = F.ADC_PAIRS
+    h = (W_IN + G_IN) / 2
+    rep = []
+    for name, d in A["pairs"].items():
+        fp = board.FindFootprintByReference(d["cap"])
+        pads = sorted(((B(q.GetPosition()), q.GetNetname()) for q in fp.Pads()), key=lambda t: t[0][1])
+        (xn, yn), net_n = pads[0]
+        (xs, ys), net_s = pads[1]
+        assert abs(xn - xs) < 1e-3 and 0.8 < ys - yn < 1.1, (name, pads)
+        ye, hv = (yn + ys) / 2, (ys - yn) / 2
+        yr = d["y_run"]
+        k = abs(ye - yr)
+        centre = [(A["x_start"], yr), (A["x_step"] - k, yr), (A["x_step"], ye), (A["x_via"] - 0.75, ye)]
+        tot = {}
+        for net, sgn in ((net_n, -1), (net_s, +1)):
+            leg = offset(centre, -sgn * h)                    # heading east, offset()'s left is north
+            leg += [(A["x_via"] - 0.75 + (hv - h), ye + sgn * hv), (A["x_via"], ye + sgn * hv)]
+            track(R, net, "In5.Cu", leg, W_IN)
+            R.via(net, A["x_via"], ye + sgn * hv)
+            track(R, net, "F.Cu", [(A["x_via"], ye + sgn * hv), (xn, ye + sgn * hv)], W_OUT, guard=RR.CLEAR)
+            tot[net] = length(leg)
+        rep.append("   %s: %s and %s together for %.1f mm on In5 (%.2f mm between the two), a via each, 1.6 mm on the top "
+                   "to the 1.5 pF" % (name, net_n, net_s, tot[net_n], abs(tot[net_n] - tot[net_s])))
+    REPORT.extend(rep)
+    return "the ADC's two inputs as pairs from east of the amplifiers to the converter", rep
+
+
 def lay(R, board, B, say):
     """Everything this module lays, first of all the board's copper."""
-    for fn in (tx, lvds, dem, refclk, arms, lo, ties):
+    for fn in (tx, lvds, dem, refclk, arms, lo, adc, ties):
         what, rep = fn(R, board, B)
         say("fastpath: " + what)
         for ln in rep:

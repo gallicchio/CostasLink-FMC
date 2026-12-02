@@ -59,7 +59,12 @@ def main():
         print("final_checks: %s -> %s" % (os.path.relpath(src, ROOT), os.path.relpath(BI.PCB, ROOT)))
     # the circuit's own gates first (2026-11-26: the fault tests had been failing for a day on a reference clash,
     # unseen, because no release run included them)
+    # the generator's frame (the board's corner at 0, 0) for every tool that reads the floorplan's coordinates; the
+    # board goes back onto its page as the last step (tools/page_fit.py)
+    step("the board in the generator's frame", [sys.executable, "tools/page_fit.py", "--undo", BI.PCB], tail=1)
     step("the model, its rules, the fault tests, the schematic read back", [sys.executable, "build.py"], tail=10)
+    # the PDF Jason reads: no two words on one another (CLAUDE_PCB.md section 4)
+    step("the schematic's PDF: no word over another", [sys.executable, "tools/sch_text_check.py"], tail=6)
     subprocess.run([sys.executable, os.path.join(ROOT, "gen", "project.py")], cwd=ROOT, capture_output=True)
     # the model's parts, values and what is fitted, as the release and the extraction read them (2026-11-27: a
     # capacitor made a place after the routing was still in the BOM and in the chains' model: this file is written
@@ -75,6 +80,9 @@ def main():
         if os.path.exists(rep):
             shutil.copy(rep, os.path.join(BI.CHECKS, "drc.json"))        # and its report beside the other checks
     step("no net held together by two shapes' edges", [sys.executable, "tools/thin_joins.py", BI.PCB], tail=8)
+    # the board against the redrawn schematic, part for part and pad for pad (KiCad's own parity)
+    step("the board carries what the schematic draws", [sys.executable, "tools/parity_check.py", BI.PCB], tail=12)
+    step("no RF net detoured", [sys.executable, "tools/detour_check.py", BI.PCB], tail=3)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
@@ -89,6 +97,12 @@ def main():
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
     step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
+    # what KiCad's 3D viewer shows: a model for every part (KiCad's own of the same package, or this project's plain
+    # body), then the board onto its page with its title block (the release above plotted against the board's own
+    # origin, so its files do not change)
+    step("a 3D model for every part", [sys.executable, "tools/models3d.py", BI.PCB], tail=3)
+    step("every 3D model resolves", [sys.executable, "tools/models3d.py", "--check", BI.PCB], tail=3)
+    step("the board on its page", [sys.executable, "tools/page_fit.py", BI.PCB], tail=1)
     print("== final_checks: %s" % ("every gate met" if not NOT_MET else "%d gates not met:" % len(NOT_MET)))
     for name, why in NOT_MET:
         print("   %s: %s" % (name, why))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Does every part placed by hand in a chip's cell stand the way round its cell says? (gen/floorplan.py CELLS: for
-each part "the pad that faces what it serves".)
+each part "the pad that faces what it serves".) And every other shunt to ground within 6 mm of a chip pin on its
+net: is its other pad the nearer one to that pin?
 
     python3 tools/cell_pads.py [board.kicad_pcb]      default hardware/CostasLink-FMC.kicad_pcb; exit 1 if one does not
 
@@ -31,7 +32,9 @@ import floorplan as F                                                   # noqa: 
 
 # parts whose named pad is rightly the farther one from the pin, with the reason
 BY_DESIGN = {"C742": "its supply pad is at pin 24's via, in the pocket at the modulator's north-west corner; the pin itself "
-                     "is over the middle of the capacitor"}
+                     "is over the middle of the capacitor",
+             "C522": "its supply pad is at the via that feeds pin 10 and the two output chokes (0.4 mm from it, on the back); "
+                     "its ground pad is toward the chip's paddle"}
 
 
 def main():
@@ -79,7 +82,43 @@ def main():
                       "the part is the wrong way round" % (ref, u, spec[0], net, d_named, pin[0], d_other))
     print("cell_pads: %d parts placed by hand judged, %d the wrong way round; %d not judged (their named pad's net is "
           "not on their chip)" % (n, bad, unjudged))
-    return 1 if bad else 0
+    # every other two-pin shunt to ground (a bypass capacitor the placer put by itself): its other pad must be the
+    # one nearer the nearest chip pin on that pad's net (rev B, the CLAUDE_PCB.md audit: on the first routed board 48
+    # of 116 such parts on the back stood with their ground pad toward the pin)
+    in_cells = {r for cell in F.CELLS.values() for r in cell}
+    chips = {}
+    for fp in board.GetFootprints():
+        if len(fp.Pads()) >= 3 and fp.GetReference()[:1] == "U":
+            for p in fp.Pads():
+                if p.GetNetname() and p.GetNetname() != "GND":
+                    chips.setdefault(p.GetNetname(), []).append((fp.GetReference(), p.GetNumber(), mm(p.GetPosition().x),
+                                                                 mm(p.GetPosition().y)))
+    g_n = g_bad = 0
+    sides = {}
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        if ref in in_cells or ref[:1] not in "CR" or len([p for p in fp.Pads() if p.GetNumber()]) != 2 or fp.IsDNP():
+            continue
+        pp = pads(ref)
+        gnd = [q for q in pp if q[1] == "GND"]
+        sig = [q for q in pp if q[1] != "GND"]
+        if len(gnd) != 1 or len(sig) != 1 or sig[0][1] not in chips:
+            continue
+        d_sig, pin = min((math.hypot(sig[0][2] - c[2], sig[0][3] - c[3]), c) for c in chips[sig[0][1]])
+        if d_sig > 6.0:
+            continue                                     # not at a chip: a filter or a divider's leg elsewhere
+        g_n += 1
+        d_gnd = math.hypot(gnd[0][2] - pin[2], gnd[0][3] - pin[3])
+        side = "back" if fp.GetLayer() == pcbnew.B_Cu else "top"
+        sides.setdefault(side, [0, 0])[0] += 1
+        if d_sig > d_gnd + 0.05:
+            g_bad += 1
+            sides[side][1] += 1
+            print("   %s (%s side): its %s pad %.2f mm from %s pin %s, its ground pad %.2f mm: the wrong way round"
+                  % (ref, side, sig[0][1], d_sig, pin[0], pin[1], d_gnd))
+    print("cell_pads: %d shunts to ground placed by the placer judged (%s), %d the wrong way round"
+          % (g_n, ", ".join("%s %d of %d wrong" % (k, v[1], v[0]) for k, v in sorted(sides.items())), g_bad))
+    return 1 if (bad or g_bad) else 0
 
 
 if __name__ == "__main__":

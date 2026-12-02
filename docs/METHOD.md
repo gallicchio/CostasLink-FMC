@@ -41,6 +41,11 @@ each pin knows its kind, its supply and its limits, the model checks itself:
   pins on one rail are compared with that rail at one voltage: a rule that fails correct circuits gets ignored,
   so it is made right rather than loose;
 * every pin held only by resistors to supplies: the voltage they put on it, against its maximum;
+* every source (logic, LVDS and analog outputs, rails through resistors) into a pin whose own supply is off: the
+  current its series resistance allows, against the pin's input current (since rev B, 2026-12-01: the window
+  comparators' rail followed VADJ while their amplifiers and threshold DACs stayed on, and the logic-only rule
+  passed it). Rails a regulator's enable takes from VADJ are marked so, and a part held off by its enable pin
+  drives nothing;
 * every output that must rest low at power-up, solved as a resistor network with the FPGA's pins floating;
 * every pair's polarity from the pin that drives it to the pin that receives it;
 * every pin connected or marked unconnected on purpose; no net with one pin;

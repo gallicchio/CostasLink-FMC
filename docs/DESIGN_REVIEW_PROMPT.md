@@ -1,7 +1,8 @@
 # Design review of CostasLink-FMC: prompts for a series of review agents
 
-Written 2026-11-26 at the end of the push to a JLCPCB release, for a top-to-bottom review of the whole concept, from
-the system's purpose down to the 3D field solves, before the order is placed.
+For a top-to-bottom review of rev B (this board; rev A is its predecessor, CostasLink-PYNQ-Z2), from the system's
+purpose down to the 3D field solves, before the order is placed. First written 2026-11-26; brought up to rev B on
+2026-12-01 (`docs/DESIGN_NOTES.md` section 19 lists what rev B changed).
 
 **How to run it.** Stages 1 to 6 are independent: run them in parallel, one agent each (stage 2 is four agents, one per
 block group). Give every agent the **common brief** below followed by its own stage. Each writes its report to
@@ -14,7 +15,8 @@ number it computed itself has not found anything yet.
 ## Common brief (prepend to every stage)
 
 You are reviewing **CostasLink-FMC**, an eight-layer FMC LPC mezzanine module (120 × 68.5 mm, JLCPCB JLC08161H-7628
-stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/stack.py`; 690 parts, JLCPCB assembly) for a low-latency radio link used in quantum position-verification experiments: one
+stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/stack.py`; about 680 parts, JLCPCB
+assembly) for a low-latency radio link used in quantum position-verification experiments: one
 5-6 GHz receiver and one transmitter per module, a MAX2871 synthesizer for each, an ADL5375 I/Q modulator and an
 ADL5380 I/Q demodulator, Mini-Circuits PMA3 amplifiers, PE43711 step attenuators, window comparators (TLV3801) on I and
 Q with DAC thresholds, a 12-bit 80 MS/s ADC, detector inputs and four Pockels-cell trigger outputs (LMG1025), a
@@ -31,8 +33,14 @@ board taught (its `bringup/`, `docs/NEXT_BOARD_PLAN.md`, `sim/aslaid/REPORT.md`)
   (each IC's pins and limits transcribed from its data sheet, with two witnesses), `gen/model.py` (the rules checked in
   seven power states; `python3 gen/build_model.py` writes `docs/MODEL_CHECKS.md`), `gen/passives.json` (each passive's
   LCSC part and why).
-- The schematic is drawn from the model: `hardware/*.kicad_sch` (`gen/draw.py`; `docs/SCHEMATIC_CHECKS.md`).
-- The board is generated: `gen/floorplan.py` (anchors, RF chains, fixed parts), `gen/board.py` (placement),
+- The schematic is drawn from the model, sheet by sheet by hand-written programs: `gen/sheet_*.py` with the toolbox
+  `gen/sch.py`, the symbols' arrangements `gen/sch_sym.py`, the shared cells `gen/sch_blocks.py`;
+  `gen/draw.py` runs them, reads KiCad's netlist back and compares it with the model pin by pin
+  (`docs/SCHEMATIC_CHECKS.md`). `tools/sch_text_check.py` checks the PDF for text on text,
+  `tools/parity_check.py` the board against the schematic (KiCad's parity).
+- The board is generated: `gen/floorplan.py` (anchors, cells of hand-placed parts round each chip, RF chains, fixed
+  parts), `gen/fastpath.py` (every differential pair and the latency path's critical copper, laid by hand before
+  anything is routed), `gen/board.py` (placement),
   `gen/chip_place.py` (annealing), `gen/copper.py` (all planned copper: launches, necks, straight RF runs, relief
   windows, escape lanes, fences, fan-out, buses, routing passes, stitching, fills), `gen/router.py` and `gen/routing.py`
   (the grid router), `gen/project.py` (design rules), `gen/launch_geom.py` (the end-launch geometry).
@@ -43,11 +51,15 @@ board taught (its `bringup/`, `docs/NEXT_BOARD_PLAN.md`, `sim/aslaid/REPORT.md`)
   extraction: `extract.py`, `devices.py` with the makers' measured files in `datasheets/rf/sparams`, `chains.py` section
   by section, `cascade.py` the chains whole, `rf_board.py`, `pdn.py`, `gates.py`), `sim/tx_drive.py`, `sim/ibis.py`.
   The plan and results: `docs/SIMULATION_PLAN.md`.
-- The checks and tools: `tools/final_checks.py` (every release gate in one run: post-route fix-ups, DRC, the release,
-  the gerber launch check, rail drop, the chains whole), `tools/drc.py`, `tools/rail_drop.py`,
-  `tools/fastpath_lengths.py` (the latency legs' copper, pin to pin), `tools/placement_spread.py`,
-  `tools/launch_check.py`, `tools/net_check.py`, `tools/pcb_check.py`, `tools/path_walk.py`,
-  `tools/fastpath_timing.py` (Vivado's pin-to-pin delays per carrier site).
+- The checks and tools: `tools/final_checks.py` (every release gate in one run, in order: the schematic and its PDF,
+  the post-route fix-ups, the rail pours, DRC, thin joins, schematic parity, detours, the release, the gerber launch
+  check, part-to-pin distances, the cells' orientation, the latency lengths, the pairs, vias in pads, the silkscreen's
+  marks, the rails' resistance, the chains whole, the 3D models, the page). Each gate's own script is in `tools/`:
+  `drc.py`, `thin_joins.py`, `parity_check.py`, `detour_check.py`, `pin_distance.py`, `cell_pads.py`,
+  `fastpath_lengths.py`, `pair_check.py`, `via_in_pad.py`, `silk_marks.py`, `rail_drop.py`, `models3d.py`,
+  `page_fit.py`, `sch_text_check.py`; and outside the gates `tools/placement_spread.py`, `tools/path_walk.py`
+  (walk the netlist from a pin), `tools/pin_walls.py`, `tools/fastpath_timing.py` (Vivado's pin-to-pin delays per
+  carrier site).
 - How the experiments are to be set up, and what is expected of the module there: `docs/EXPERIMENT_SETUP.md`.
 - The release: `mfg/make_release.py`, `mfg/jlc_rotation.py`, `mfg/release/` (gerbers zip, BOM, CPL,
   `PLACEMENT_CHECKS.txt`).
@@ -98,14 +110,15 @@ Probe at least:
 - **Synchronization and the carrier loop:** the VCXO/TCXO plan, the 10 MHz and 1 pps inputs, lock time, the digital loop's
   resolution and the analog fallback.
 - **The band and the antennas:** licensing assumptions, the 5.8 GHz choice, what happens at the band edges (the as-laid
-  chains are flat to ±1 dB over 4.9-6.0 GHz but miss the amplifiers' own gain peak near 5.25 GHz).
+  chains are within 0.2 to 0.6 dB of the makers' circuits at 5.8 GHz, but fall 1.7 dB (receive) and 2.9 dB (transmit)
+  short of them near 5.1 to 5.2 GHz: the amplifiers' own gain peak there is not reproduced).
 - **The LO polarity swap** (`gen/blocks2.synth`): both LO pairs are wired + to − so they do not cross. That turns I and Q
   both over on receive and the carrier by 180° on transmit. Confirm nothing downstream depends on the absolute sign:
   the sign comparators (SGN_I), the window thresholds, the gateware's decision table, rev A's calibration data.
-- **The 10 ns target.** Add up the turnaround with the routed copper (`python3 tools/fastpath_lengths.py`, the longest
+- **The 8 to 9 ns estimate.** Add up the turnaround with the routed copper (`python3 tools/fastpath_lengths.py`, the longest
   pin-to-pin delay of each leg), the parts' data-sheet delays (group delays of the RF parts, the THS4541's, the
   TLV3801's at the real overdrive, the drive network's RC into the modulator) and Vivado's FPGA figures. Where does it
-  land against 10 ns, and which single change would take the most off it?
+  land against the README's 8 to 9 ns, and which single change would take the most off it?
 - Requirements that are not numbers, and numbers with no bench test.
 - `docs/EXPERIMENT_SETUP.md`: is anything wrong, missing or unsafe in how the stations, synchronization, calibration
   and latency measurement are to be done?
@@ -115,7 +128,10 @@ Probe at least:
 For each part in your group: every pin's connection against the data sheet's pin table and application circuit; every
 absolute maximum and recommended operating condition against what the circuit applies in every power state (`gen/model.py`
 checks seven; are those the right seven, including power-up order, the 12 V jack present or not, VADJ 1.8 or 2.5 V,
-hot-plug); logic levels across every interface; the passive values against the data sheet's formulas; decoupling and
+hot-plug); every part whose supply can be off while what drives its pins is on (the model's `_backpower` rule
+covers sources it knows of: logic, LVDS, outputs whose names say OUT, rails through resistors; it found the window
+comparators' case in rev B; it does not know power-up order between rails that are both "on", nor what an external
+cable brings to a jack: look for those); logic levels across every interface; the passive values against the data sheet's formulas; decoupling and
 filtering against the data sheet's layout guidance. Re-read `docs/research/PART_QUESTIONS_2.md` and
 `PART_WITNESSES.md`: were the open questions closed correctly?
 
@@ -126,10 +142,13 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   matches, supplies within the data sheets' voltages), PE43711 (control interface, levels), SKY13370 (the detector and
   self-test switch), AD8317 (the RF detectors and their taps), the bias tees on the antenna jacks for the mast units.
 - **2b, baseband and decisions:** THS4541 (U860, U870), the TLV3801 window comparators and their threshold DACs
-  (DAC60508), the AD9251 ADC (input drive, VCM, clock from the 80 MHz oscillator Y690, whose pinout is provisional:
-  `docs/TO_FETCH.md` item 12), the LVDS outputs to the FMC and their terminations.
-- **2c, detectors, triggers and clocks:** the detector input splitters and comparators, the LMG1025 trigger drivers and
-  their output networks into 50 Ω, the TCXO, VCXO and its DAC/loop, the clock buffer to the FMC (CDCLVD), REF IN squaring,
+  (DAC60508), the AD9251 ADC (input drive: 200 Ω and 124 Ω a leg with 1.5 pF across; VCM; the clock from the 80 MHz
+  oscillator Y690; the interleaved output on port A, which only the SPI sets; **rev B wires I to channel B turned
+  over**, I's + leg on VIN-B, so that neither input pair crosses: check that `docs/INTERFACES.md` and the gateware
+  say "I = minus channel B"), the LVDS outputs to the FMC and their terminations.
+- **2c, detectors, triggers and clocks:** the detector inputs (rev B: the 50 Ω end as two 0.4 W 0805s at the
+  comparators, the clamp, the comparators on ±2.5 V that are off until the carrier's VADJ is up: CMP_EN), the LMG1025
+  trigger drivers on their own 5 V rail behind a ferrite and their output networks into 50 Ω, the TCXO, VCXO and its DAC/loop, the clock buffer to the FMC (CDCLVD), REF IN squaring,
   REF OUT, 1 pps.
 - **2d, power, protection, housekeeping and the FMC side:** the two bucks (switching frequency against the RF bands
   and the ADC's sampling), every LDO's dropout and noise at its real load (`docs/MODEL_CHECKS.md` power budget), the
@@ -152,28 +171,28 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 - The gates added on 2026-11-26/27 (DESIGN_NOTES.md 17.6, 17.7), each of which found a fault the others had passed:
   `tools/pin_distance.py` (every bypass, feedback and switch-node part against the pin it serves),
   `tools/pair_check.py` (is every differential pair laid as a pair: one layer set, equal vias, its legs within
-  0.10 mm, no crossing, 60 % or more of it at its gap; and the two LOs' legs the same length. Are those the right
-  limits, and is the list of pairs complete: the ADC's two inputs are not on it),
+  0.10 mm, no crossing, 60 % or more of it at its gap, no other net's copper within 0.25 mm of it for more than
+  5 mm, a ground via within 2.5 mm of each of its vias; the ADC's two input pairs on their inner layer; and the two
+  LOs' legs the same length. Are those the right limits, and is the list of pairs complete?),
   `tools/cell_pads.py` (every part of a hand-placed cell the way round its cell says, read from the board),
   `tools/fastpath_lengths.py`, the placer's list of anchored parts it moved, the fan-out's list of pins it left
   without a via and why, and the route-alone diagnostic (`COSTASLINK_DIAG=1`). Run them and
   read their output; `tools/pin_walls.py <board> U740.24 ...` shows what stands round any pin.
-- What the first full routes showed on 2026-11-27 (DESIGN_NOTES.md 17.8 to 17.11), each worth a second pair of eyes:
-  three measuring tools had been passing without measuring (the latency lengths left out every net with copper on
-  In5; the rails' resistances left out 27 pins; a gate's limit was set where the board stood): are there others?
-  Read `tools/fastpath_lengths.py`, `tools/rail_drop.py` and `sim/aslaid/geom.py` for ways two pieces of copper can
-  be joined that they still do not see. The clock buffer's inputs were redrawn (`sim/clk_edge.py`: is 1.06 Vpp at
-  about 1 V/ns enough, and is the first edge after a rest really inside the pin's limits?). The board in `hardware/`
-  is a full route (`build/trialY2`) carried through four resumes (`COSTASLINK_RESUME`) with three small placement
-  changes: is anything left from a superseded state (run DRC, and look for stubs and unused vias)? The one gate not
-  met is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and
-  what part values would fix it? The PA's output shunt capacitor is now a place, on the as-laid model's word alone.
-- The copper as built, looked at net by net on 2026-11-27 (DESIGN_NOTES.md 17.12), and left: the comparators' LVDS
-  pairs are not laid as pairs (11 of 13 with one leg on the top and one on an inner layer); one transmit leg of
-  sixteen is 0.10 mm wide (`TXQ1_N`); the receive synthesizer's tuning node is 17 mm long with its 160 pF 5.3 mm
-  from the pin, because the VCXO stands where its filter belongs (`sim/loop_filter_pickup.py` estimates what its
-  neighbours do to the LO: are the assumed couplings fair, and is anything that toggles in operation beside it?).
-  Is each rightly left for the next layout, or does one of them justify a new route now?
+- What the routes of 2026-11-27 to 12-01 showed (DESIGN_NOTES.md 17.8 to 18.8 and 19), each worth a second pair of
+  eyes: measuring tools had passed without measuring (the latency lengths left out every net with copper on In5; the
+  rails' resistances left out 27 pins and then stopped at a via's land; the DRC wrapper returned 0 whatever it found;
+  a gate's limit was set where the board stood): are there others? Read `tools/fastpath_lengths.py`,
+  `tools/rail_drop.py`, `tools/thin_joins.py` and `sim/aslaid/geom.py` for ways two pieces of copper can be joined
+  that they still do not see. The clock buffer's inputs (`sim/clk_edge.py`: is 1.06 Vpp at about 1 V/ns enough, and
+  is the first edge after a rest really inside the pin's limits?). The board in `hardware/` is one plain run of the
+  generator on rev B's placement: is anything left from a superseded state (stubs, unused vias)? The one gate not met
+  is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and what
+  part values would fix it? The PA's output shunt capacitor is a place, on the as-laid model's word alone.
+- Rev B moved every regulator beside its load with its parts in a cell round it (`gen/floorplan.py` `_ldo94`,
+  `_ldo20`): check each regulator's input and output capacitors at its pins on the routed board, and
+  `tools/rail_drop.py`'s figures against its new 250 mΩ / 40 mV limit. The FMC connector's ground pads now each carry
+  a via, and every pair's via has a ground via beside it (`gen/copper.py` `connector_grounds`, `return_vias`): are
+  the return paths of the comparators' and the transmit pairs whole from the connector to the chips?
 - The silkscreen (`tools/silk_marks.py`, `gen/pin_marks.py`): which parts can be fitted turned round is decided
   from the pads' own symmetry; is that the right test (a part with symmetric pads wired the same either way, a
   polarised two-pad part that is not a diode)? Look at the plotted silkscreen with the mask openings for a mark
@@ -206,7 +225,8 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   references against the comparators' inputs, the VCXO's control, the demodulator's outputs, the thresholds).
 - **Every gate is run by the release**: read `tools/final_checks.py` and `build.py` and list any check script in
   `tools/`, `tests/` or `sim/` that neither runs (a fault test had failed for a day, unseen, for this reason), and any
-  tool left over from rev A that no longer runs here (`tools/label_check.py` imports a module this repository lacks).
+  tool left over from rev A that no longer runs here (rev B removed four such: `label_check.py`, `net_check.py`,
+  `doc_check.py`, `power_path_ecp5.py`).
 
 ## Stage 5: the RF layout and the simulations, down to the 3D field solves (two agents)
 
@@ -240,8 +260,8 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   ADL5380 input (50 Ω differential and 0.25 pF a pin), the ADL5375 output (from its return loss with an assumed phase),
   the AD8317 input (assumed 1 kΩ ∥ 0.5 pF). Which of these could move the answer by a decibel or more?
 - `sim/aslaid/cascade.py` and its gate: the reference (the makers' circuits at the pins), the line-loss allowance, the
-  launch block (its S22 derived by unitarity from a coax-fed solve), the results (receive 35.2 dB, transmit 33.2 dB at
-  5.8 GHz). Re-run it on the routed board in `hardware/` (`ASLAID_PCB` unset) and compare with the planned-copper result
+  launch block (its S22 derived by unitarity from a coax-fed solve), the results (`sim/aslaid/out/cascade.json`:
+  receive about 35.6 dB, transmit about 34.0 dB at 5.8 GHz). Re-run it on the routed board in `hardware/` (`ASLAID_PCB` unset) and compare with the planned-copper result
   in `docs/SIMULATION_PLAN.md`: did the routing take any RF line's coplanar ground away?
 - CLAUDE_PCB.md section 14's layout gates, measured on the board: a matching part on the pin's pad, a ground via at every
   shunt's ground pad, a bypass on each choke's cold pad, ground under every RF line on every layer it sees, stitching

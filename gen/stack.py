@@ -32,7 +32,11 @@ if N == 8:
     # layer costs by what is being routed
     TOP = {0: 1.0, 1: 1.6, 2: 2.0, 3: 1.6, 4: 5.0}               # the 50 ohm fallbacks: the top first
     ANY = {0: 1.3, 1: 1.0, 2: 1.2, 3: 1.0, 4: 5.0}               # signals: off the supplies' layer unless nothing else serves
-    RAILS = {0: 3.0, 1: 2.5, 2: 2.5, 3: 2.5, 4: 1.0}             # rails: on their own layer
+    # rails: on their own layer, and off it only to reach a pad. (At 2.5 for the two signal layers between planes,
+    # the board routed by negotiation on 2026-11-27 had five rails with little or nothing on In4: the 3.3 V logic
+    # rail 143 mm on In2 and In5 and 6 mm on In4, the transmit synthesizer's supply 0.52 ohm from its regulator.
+    # tools/rail_pours.py widens a rail only where it is on In4.)
+    RAILS = {0: 3.0, 1: 9.0, 2: 3.0, 3: 9.0, 4: 1.0}
     # The 50 ohm latency lines: the two striplines, In2 a little the cheaper. (In5 at 2.0, to keep it for the nets
     # that cross them, was tried on 2026-11-27 and was worse: In2 cannot take sixteen legs side by side, the second
     # legs went the long way round, and four pairs of eight came out 41 to 116 ps apart where they are within 28 ps

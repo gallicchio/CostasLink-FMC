@@ -1,0 +1,44 @@
+# Ordering rev B from JLCPCB: the options to set
+
+The release (`python3 mfg/make_release.py`, or `tools/final_checks.py` which runs it) writes the Gerbers and drill
+files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release/`, and copies this file there.
+What the order page asks, and what this board needs:
+
+## The board
+
+| option | set to | why |
+|---|---|---|
+| layers | 8 | `gen/stack.py`: F / GND / signals / GND / supplies / signals / GND / B |
+| dimensions | 120 x 68.5 mm | the Gerbers' outline |
+| thickness | 1.6 mm, and a note on the order: **"finished thickness 1.6 mm, not over 1.70 mm"** | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
+| impedance control | yes, stack-up **JLC08161H-7628** (the lines and their targets: `docs/DESIGN_NOTES.md` and `gen/stack.py`; JLCPCB's form asks only for the stack) | every line width was solved on this stack (`sim/pair_xsec.py`, `sim/xsec.py`); a different stack moves every 50 ohm line and every pair; `docs/TO_FETCH.md` item 16: compare JLCPCB's stack-up dialog with `docs/research/JLC_8LAYER_STACK.md` |
+| material | FR-4, TG155 or better | the PA's and the regulators' heat |
+| outer / inner copper | 1 oz / 0.5 oz | the stack-up's own; the rails' resistance and the lines' widths assume it |
+| via covering | **Epoxy filled and capped** | vias stand in pads (`tools/via_in_pad.py` counts them): an open via in a pad draws its solder away (`docs/TO_FETCH.md` item 17: that it is still free on 8 layers) |
+| minimum via | 0.25 mm hole, 0.45 mm pad | `gen/project.py` |
+| minimum track and space | 0.10 mm and 0.09 mm | `gen/project.py` (JLCPCB's multilayer limit is 0.09) |
+| surface finish | ENIG | the QFNs' and the FMC connector's flat pads |
+| solder mask | green (any) | none of the board's figures depends on the colour |
+| board outline tolerance | standard | the end-launch SMAs' pads reach the routed edge by design (`gen/project.py`'s edge rule) |
+| 4-wire Kelvin test | yes | 8 layers of filled vias: an open or a short inside is found before assembly |
+
+## Assembly
+
+| option | set to | why |
+|---|---|---|
+| assembly side | both sides | 345 of the 683 parts are on the back, the FMC connector among them |
+| fiducials | the board's own three on each side (at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner) | the back carries 345 parts |
+| panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
+| stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
+| reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
+| parts | every part is in JLCPCB's stock for two boards (2026-11-26); re-check the few with little stock at the order (`docs/TO_FETCH.md` item 18: the 68 ohm arrays) | |
+| X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
+| confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
+| consigned parts | none | |
+
+## Before paying
+
+- The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
+- `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
+- The stock of the parts with few left.
+- The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

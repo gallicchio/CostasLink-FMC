@@ -3,7 +3,8 @@
 
     python3 mfg/make_release.py
 
-Writes mfg/release/CostasLink-FMC_revA_{gerbers.zip, bom.csv, cpl.csv, PLACEMENT_CHECKS.txt, RELEASE_NOTES.md}.
+Writes mfg/release/CostasLink-FMC_revB_{gerbers.zip, bom.csv, cpl.csv}, PLACEMENT_CHECKS.txt and a copy of
+docs/ORDER_NOTES.md (the options to set on the order page).
 Each part's LCSC code: a chip's from its definition (gen/parts/*.json), a passive's from gen/passives.json (chosen by
 JLCPCB's stock and the voltage it sees, build/passives_needed.json). The CPL's rotations go through mfg/jlc_rotation.py
 (vendored from DroneChirp-ECP5: corrections read off JLCPCB's own placement preview on earlier boards); every part
@@ -114,6 +115,9 @@ def main():
     for (fpn, code), refs in by_fp.items():
         L.append("%-58s %-10s %3d: %s" % (fpn, code, len(refs), " ".join(refs[:12]) + (" ..." if len(refs) > 12 else "")))
     open(os.path.join(OUT, "PLACEMENT_CHECKS.txt"), "w").write("\n".join(L) + "\n")
+    # the options to set on JLCPCB's order page, beside the files
+    import shutil
+    shutil.copy(os.path.join(ROOT, "docs", "ORDER_NOTES.md"), os.path.join(OUT, "ORDER_NOTES.md"))
     print("release: %s, %s (%d lines), %s; %d parts without an LCSC code%s; %d footprints to check in the preview" % (
         os.path.relpath(zpath, ROOT), os.path.relpath(bom, ROOT), len(rows), os.path.relpath(cpl, ROOT), len(missing),
         (" (" + " ".join(missing[:20]) + ")") if missing else "", len(by_fp)))

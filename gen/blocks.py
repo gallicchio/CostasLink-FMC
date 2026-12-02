@@ -71,6 +71,12 @@ def power(c):
     c.add("J350", lib.dc_jack(), TIP="12V_JACK", SLEEVE="GND")
     c.two("D350", lib.D("SS34", lcsc="C8678"), "JACK_IN", "12V_JACK")   # cathode to the eFuse: a reversed plug sees a diode
     c.two("C350", C("10u", "1206"), "JACK_IN", "GND")
+    # A TVS across the eFuse's input (rev B; the audit of CLAUDE_PCB.md's lessons, 2026-12-01). A supply plugged in
+    # rings to about twice its voltage on a ceramic input, and the series diode holds the peak on C350: 24 V from a
+    # 12 V supply, 30 V from the 15 V the jack's lockout allows, where the TPS259470A's IN is rated 28 V (its sheet
+    # 6.1, and its section on transients asks for a TVS). SMAJ20A: 20 V standoff, so the 20 V supply of the states
+    # below leaves it off; it breaks down from 22.2 V.
+    c.two("D351", lib.D("SMAJ20A", lcsc="C908772"), "JACK_IN", "GND")
     for ref, vin, ilm, ov in (("U200", "12P0V", "2k67", None), ("U350", "JACK_IN", "1k33", "OV_JACK")):
         k = ref[1:3]
         c.add(ref, ef, IN=vin, OUT="12V_BUS", GND="GND", OVLO=ov or "JACK_GOOD", AUXOFF="JACK_GOOD" if ov else None,
@@ -134,13 +140,14 @@ def power(c):
     c.must_rest_low("PA_EN", "the PA has no supply until the transmit enable is given")
 
     # ---- TPS7A94: 150 uA into a resistor at NR/SS sets the output; FB_PG's divider sets power-good at 95 % ----
-    def a94(n, bus, rail, volts, rset, rtop, imax=1000, dropout=0.24):
+    def a94(n, bus, rail, volts, rset, rtop, imax=1000, dropout=0.24, en=None):
         ref = "U2%d0" % n
         node = bead("2%d" % n, bus, "%s_IN_%s" % (bus.split("_")[0], rail.split("_", 1)[-1]))
         c.regulator(ref, "OUT", rail, volts, 0.015, bus, dropout=dropout + 0.05, imax=imax)
-        c.add(ref, lib.ic("tps7a94"), IN=node, OUT=rail, SNS=rail, EN_UV="EN_" + rail, PG="RAILS_PG",
+        c.add(ref, lib.ic("tps7a94"), IN=node, OUT=rail, SNS=rail, EN_UV=en or ("EN_" + rail), PG="RAILS_PG",
               FB_PG="FB_" + rail, GND="GND", EP="GND", **{"NR/SS": "NR_" + rail})
-        c.two("R2%d1" % n, R("100k"), node, "EN_" + rail)             # on whenever its input is there
+        if en is None:
+            c.two("R2%d1" % n, R("100k"), node, "EN_" + rail)         # on whenever its input is there
         c.two("R2%d2" % n, R(rset), "NR_" + rail, "GND")
         c.two("C2%d2" % n, C("4u7", "0603"), "NR_" + rail, "GND")
         c.two("R2%d3" % n, R(rtop), rail, "FB_" + rail)
@@ -153,7 +160,14 @@ def power(c):
     # they raise a reference alarm and drive every output to 0 V (APPLICATION_FACTS_BB.md, dac60508.txt L398, L1678).
     # Its load is about 50 mA, where the regulator's dropout is some 12 mV (0.24 ohm, from 0.24 V at 1 A).
     a94(4, "5V5_SW", "5V0_A", 5.10, "34k0", "287k", dropout=0.05)
-    a94(5, "3V8_SW", "2V5", 2.475, "16k5", "133k")
+    # +2.5 V (and -2.5 V, power3) only while the carrier gives VADJ, as the comparators' 3.3 V is: the four detector
+    # comparators and the reference clock's buffer are on these rails and drive LVDS into the carrier's bank, and
+    # until rev B nothing held them off while that bank was unpowered (the module on its DC jack with the carrier
+    # off, or a ZCU102 before its controller has raised VADJ). CMP_EN is VADJ x 100/110: 1.56 V at the least VADJ
+    # (1.71 V) against this regulator's 1.25 V turn-on at most and the charge pump's 1.2 V (tps7a94.txt L368,
+    # lm27761.txt L202).
+    a94(5, "3V8_SW", "2V5", 2.475, "16k5", "133k", en="CMP_EN")
+    c.gate("2V5", "VADJ")
     # every TPS7A94's power-good is open drain: joined, and pulled up to the logic rail, they are "rails good"
     c.two("R209", R("47k"), "3V3_D", "RAILS_PG")
 
@@ -193,6 +207,8 @@ def power2(c):
         c.two("C%s1" % ref[1:3], C("1u"), node, "GND")
         c.regulator(ref, "OUT", rail, volts, 0.02, "3V8_SW", dropout=0.145 + 0.05, imax=300)
         c.add(ref, pt, IN=node, OUT=rail, EN=en or node, GND="GND")
+        if en == "CMP_EN":
+            c.gate(rail, "VADJ")
         c.two("C%s2" % ref[1:3], C("2u2", "0603"), rail, "GND")
 
 
@@ -205,7 +221,8 @@ def power3(c):
     c.filtered(node, "3V8_SW", drop=0.05)
     c.two("FB340", FB("600R"), "3V8_SW", node)
     c.regulator("U340", "VOUT", "N2V5", -2.5, 0.04, "3V8_SW", kind="inverter", imax=250)
-    c.add("U340", lib.ic("lm27761"), VIN=node, GND="GND", EP="GND", CPOUT="CP_NEG", VOUT="N2V5", VFB="FB_N2V5", EN=node,
+    c.gate("N2V5", "VADJ")
+    c.add("U340", lib.ic("lm27761"), VIN=node, GND="GND", EP="GND", CPOUT="CP_NEG", VOUT="N2V5", VFB="FB_N2V5", EN="CMP_EN",
           **{"C1+": "CP_C1P", "C1-": "CP_C1N"})
     c.two("C340", C("4u7", "0603"), node, "GND")
     c.two("C341", C("1u"), "CP_C1P", "CP_C1N")

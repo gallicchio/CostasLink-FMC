@@ -80,6 +80,7 @@ class Rail:
     def __init__(self, name, nom, lo, hi, source, note="", parent=None):
         self.name, self.nom, self.lo, self.hi, self.source, self.note = name, nom, lo, hi, source, note
         self.parent = parent        # the rail its regulator runs from: off when that is off
+        self.needs = ()             # rails its regulator's enable follows: off when any of them is off (gate())
 
 
 class Circuit:
@@ -105,6 +106,11 @@ class Circuit:
         a, b = nom * (1 - tol) if lo is None else lo, nom * (1 + tol) if hi is None else hi
         self.rails[name] = Rail(name, nom, min(a, b), max(a, b), source, note, parent)   # a negative rail too
         self.nets.setdefault(name, [])
+
+    def gate(self, rail, *needs):
+        """The regulator making `rail` is enabled from the rails `needs` (a divider from VADJ, say): in a state where
+        any of them is off, so is `rail`."""
+        self.rails[rail].needs = tuple(needs)
 
     def regulator(self, ref, out_pin, rail, nom, tol, parent, kind="ldo", dropout=0.0, imax=None, eff=0.88, note=""):
         """The rail `rail` is made by part `ref` at its pin named `out_pin`, from the rail `parent`.
@@ -155,6 +161,14 @@ class Circuit:
         self.parts[ref] = inst
         return inst
 
+    def tie(self, ref, nums, net):
+        """Connect pins by number (pins that share a name, as a part's many "NC" pins, when only some of them go to
+        the net)."""
+        inst = self.parts[ref]
+        for p in inst.type.pins:
+            if p.num in nums:
+                self._tie(inst, p, net)
+
     def _tie(self, inst, pin, net):
         inst.net[pin.num] = net
         if net is not None:
@@ -200,6 +214,8 @@ class Circuit:
                 break
             if up in state.get("off", ()):
                 return (0.0, 0.0)
+            if up in self.rails and any((self.rail_range(n, state) or (0, 1))[1] == 0 for n in self.rails[up].needs):
+                return (0.0, 0.0)
             up = self.rails[up].parent if up in self.rails else None
         r = self.rails[net]
         lo, hi = state.get("set", {}).get(net, (r.lo, r.hi))
@@ -224,6 +240,7 @@ class Circuit:
             self._headroom(st)
             self._dividers(st)
             self._levels(st)
+            self._backpower(st)
         self._conflicts()
         self._pairs()
         for st in states:
@@ -296,6 +313,10 @@ class Circuit:
                 sup = self.supply_of(inst, p, st)
                 limit = min(p.spec.get("abs_v", 1e9), (sup[1] if sup else 1e9) + p.spec.get("above_rail", 1e9))
                 if v > limit + 1e-9:
+                    # over the rail by a diode's worth, through the resistors' own resistance: what flows into the
+                    # pin's clamp, if its definition rates one (as _levels allows a series resistor)
+                    if p.spec.get("abs_v", 1e9) > limit and (v - limit) * g * 1000 <= p.spec.get("clamp_ma", 0):
+                        continue
                     self.say("error", "over a pin's maximum", "[%s] %s pin %s %s sits at %.2f V on its resistors (%s), "
                              "and is limited to %.2f V" % (st["name"], inst.ref, p.num, p.name, v, net, limit))
 
@@ -385,10 +406,13 @@ class Circuit:
                         if other is not None and (other == "GND" or other in self.rails or other in self.derived) \
                                 and (ohms(inst.value) or 0) < 1000:
                             heavy = True
+            quiet = not st.get("configured", True) and any(g in self._rest_low_nets() for g in group)
             for di, dp, dr in drv:
                 ds = self.supply_of(di, dp, st)
                 if ds is None or ds[1] == 0:
                     continue                             # an unpowered driver drives nothing
+                if not st.get("configured", True) and (dp.spec.get("hiz") or quiet):
+                    continue                             # floating until configured, or held low until then
                 voh_s = dp.spec["voh"] if heavy else dp.spec.get("voh_light", dp.spec["voh"])
                 vol_s = dp.spec["vol"] if heavy else dp.spec.get("vol_light", dp.spec["vol"])
                 voh_min, voh_max, vol_max = voh_s.at(ds[0]), ds[1], vol_s.at(ds[0])
@@ -425,6 +449,109 @@ class Circuit:
                     if vol_max > vil + 1e-9:
                         self.say("error", "logic low too high", "%s: low is at most %.2f V, the input wants %.2f V"
                                  % (who, vol_max, vil))
+
+    # ---- an unpowered part's pins, driven from parts and rails that are on (CLAUDE_PCB.md: gate a part's supply and
+    # you must also gate whatever drives its inputs). _levels judges logic drivers into logic inputs; this judges
+    # every source: logic and LVDS outputs, analog outputs (an analog pin whose name says OUT), and rails reached
+    # through resistors, into any signal pin of a part none of whose positive supplies is on.
+    CLAMP_MA_DEFAULT = 10.0          # where a pin's definition gives no input current: the usual analog part's +/-10 mA
+    # parts held off by a pin: (pin name, on when high). A part whose enable pin can only be low is not a source.
+    ENABLE_PINS = {"THS4541": ("PD", True)}
+
+    def _unpowered(self, inst, st):
+        sup = [self.rail_range(inst.net.get(p.num), st) for p in inst.type.pins if p.kind == PWR]
+        sup = [r for r in sup if r is not None and r[1] >= 0]
+        return bool(sup) and all(r[1] == 0 for r in sup)
+
+    def _part_off(self, inst, st):
+        """Unpowered, or held off by its enable pin: it drives nothing."""
+        if self._unpowered(inst, st):
+            return True
+        en = self.ENABLE_PINS.get(inst.type.value)
+        if en:
+            q = inst.type.by_name[en[0]][0]
+            net = inst.net.get(q.num)
+            high = net not in (None, "GND") and any(v > 0 for v, r, w in self._sources(net, st, skip=inst.ref))
+            return high != en[1]
+        return False
+
+    def _pin_off(self, inst, p, st):
+        """A pin is unpowered when its own supply is off (a logic pin), or its part's every supply is (an analog one)."""
+        if p.domain:
+            r = self.supply_of(inst, p, st)
+            return r is not None and r[1] == 0
+        return self._unpowered(inst, st)
+
+    def _pin_volts(self, inst, p, st):
+        """The most a source pin can put out: its own supply's top, or its part's highest supply."""
+        if p.domain:
+            r = self.supply_of(inst, p, st)
+            return r[1] if r else 0.0
+        if self._part_off(inst, st):
+            return 0.0
+        sp = [self.rail_range(inst.net.get(q.num), st) for q in inst.type.pins if q.kind == PWR]
+        return max([r[1] for r in sp if r is not None] or [0.0])
+
+    def _sources(self, net, st, skip=None):
+        """What can push current into `net`: [(volts, series ohms, what)], walking through resistors, ferrites and
+        inductors of any value (not capacitors)."""
+        out, seen, todo = [], {net: 0.0}, [net]
+        while todo:
+            n = todo.pop()
+            rr = self.rail_range(n, st) if (n in self.rails or n in self.derived) else None
+            if rr is not None:
+                if rr[1] > 0:
+                    out.append((rr[1], seen[n], "the rail " + n))
+                continue
+            for ref, num in self.nets.get(n, []):
+                inst = self.parts[ref]
+                if inst.dnp or ref == skip:
+                    continue
+                p = self.pin(ref, num)
+                if len(inst.type.pins) == 2 and inst.type.prefix in ("R", "FB", "L"):
+                    ohm = ohms(inst.value) if inst.type.prefix == "R" else 0.0
+                    other = [v for k, v in inst.net.items() if k != num][0]
+                    if other is None or other == "GND" or ohm is None:
+                        continue
+                    if other not in seen or seen[other] > seen[n] + ohm:
+                        seen[other] = seen[n] + ohm
+                        todo.append(other)
+                    continue
+                src = p.kind in (OUT, IO, LVDS_OUT) or (p.kind == ANA and "OUT" in p.name.upper())
+                if src and not st.get("configured", True) and (p.spec.get("hiz") or n in self._rest_low_nets()):
+                    src = False                          # floating until configured, or held low until then
+                if src:
+                    v = self._pin_volts(inst, p, st)
+                    if v > 0:
+                        out.append((v, seen[n], "%s %s" % (ref, p.name)))
+        return out
+
+    def _rest_low_nets(self):
+        return {n for n, why in self.rest_low}
+
+    def _backpower(self, st):
+        for inst in self.parts.values():
+            if inst.dnp or len(inst.type.pins) <= 2:
+                continue
+            for p in inst.type.pins:
+                if p.kind in (PWR, GND, NC, PAS) or not self._pin_off(inst, p, st):
+                    continue
+                net = inst.net.get(p.num)
+                if net is None or net == "GND":
+                    continue
+                limit = min(p.spec.get("abs_v", 1e9), p.spec.get("above_rail", 0.3))
+                clamp = p.spec.get("clamp_ma", self.CLAMP_MA_DEFAULT)
+                for v, r, what in self._sources(net, st, skip=inst.ref):
+                    if v <= limit + 1e-9:
+                        continue
+                    ma = (v - limit) / r * 1000 if r > 0 else float("inf")
+                    if ma > clamp:
+                        self.say("error", "into an unpowered part",
+                                 "[%s] %s pushes up to %.2f V%s into %s %s on %s, whose supplies are off: %s "
+                                 "where the pin allows %.0f mA%s"
+                                 % (st["name"], what, v, (" through %.0f ohm" % r) if r else "", inst.ref, p.name, net,
+                                    ("%.1f mA" % ma) if r else "no resistance", clamp,
+                                    "" if "clamp_ma" in p.spec else " (assumed: its definition gives none)"))
 
     def _conflicts(self):
         for net, nodes in self.nets.items():

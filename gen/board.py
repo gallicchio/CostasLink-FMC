@@ -516,7 +516,7 @@ class Placer:
         dists = {(-1, 0): px - bx[0], (1, 0): bx[2] - px, (0, -1): py - bx[1], (0, 1): bx[3] - py}
         ux, uy = min(dists, key=dists.get)
         p.side = "B"
-        self.orient(ref, near, ux, -uy)          # the back mirrors y
+        self.orient(ref, near, ux, uy)           # pads taken on the part's own face (rev B: "-uy" turned half over)
         k = used.get((chip, pin, "B"), 0)
         used[(chip, pin, "B")] = k + 1
         box = p.box()
@@ -838,7 +838,10 @@ class Placer:
                 if best is not None and cost >= best[0]:
                     continue
                 p.side = side
-                self.orient(r, near, ux, -uy if side == "B" else uy)
+                # the pads are taken on the part's own face, so the back needs no turning over (rev B: with y turned
+                # over here, 58 of 132 back-side bypass parts stood with their ground pad toward the pin; the cells
+                # were mended on 2026-11-27, this path was not; tools/cell_pads.py now judges these too)
+                self.orient(r, near, ux, uy)
                 p.x = p.y = 0.0
                 b = p.box()
                 p.x = hx + dx - (b[0] + b[2]) / 2
@@ -988,10 +991,48 @@ def outline(board):
         board.Add(s)
 
 
+def face_pins(parts):
+    """Every two-pin shunt to ground that is not in a cell (the cells set their own way round), with its other pad
+    within 6 mm of a chip pin on that pad's net: if its ground pad is the nearer one to that pin, turn it half round
+    in place. Read from the footprints as KiCad has them: the placer's own model of a part on the back mirrors y
+    where KiCad mirrors x and then turns it, so a back-side part at 0 or 180 degrees stood the other way round from
+    what the placer meant (rev B: 58 of 132 bypass parts on the back; tools/cell_pads.py judges the same rule)."""
+    mm = pcbnew.ToMM
+    in_cells = {r for cell in F.CELLS.values() for r in cell}
+    pins = {}
+    for ref, p in parts.items():
+        if ref.startswith("U") and len(p.d["pins"]) >= 3:
+            for pad in p.fp.Pads():
+                n = p.d["pins"].get(pad.GetNumber())
+                if n and n != "GND":
+                    pins.setdefault(n, []).append((mm(pad.GetPosition().x), mm(pad.GetPosition().y)))
+    turned = 0
+    for ref, p in parts.items():
+        if ref in in_cells or ref[:1] not in "CR" or len(p.d["pins"]) != 2 or getattr(p, "fixed", False):
+            continue
+        pads = {pad.GetNumber(): pad for pad in p.fp.Pads() if pad.GetNumber()}
+        nets = {k: p.d["pins"].get(k) for k in pads}
+        g = [k for k, n in nets.items() if n == "GND"]
+        sg = [k for k, n in nets.items() if n and n != "GND"]
+        if len(g) != 1 or len(sg) != 1 or nets[sg[0]] not in pins:
+            continue
+        sx, sy = mm(pads[sg[0]].GetPosition().x), mm(pads[sg[0]].GetPosition().y)
+        gx, gy = mm(pads[g[0]].GetPosition().x), mm(pads[g[0]].GetPosition().y)
+        d, (qx, qy) = min((math.hypot(sx - x, sy - y), (x, y)) for x, y in pins[nets[sg[0]]])
+        if d > 6.0:
+            continue
+        if d > math.hypot(gx - qx, gy - qy) + 0.05:
+            p.rot = (p.rot + 180) % 360
+            p.fp.SetOrientationDegrees(p.fp.GetOrientationDegrees() + 180)
+            turned += 1
+    return turned
+
+
 def marks(board):
-    """Fiducials as netless graphics (CLAUDE_PCB.md section 5): a 1 mm copper dot in a 3 mm mask opening."""
+    """Fiducials as netless graphics (CLAUDE_PCB.md section 5): a 1 mm copper dot in a 3 mm mask opening, on both
+    sides (rev B: 345 parts are assembled on the back, and the back had none; the CLAUDE_PCB.md audit)."""
     for x, y in F.FIDUCIALS:
-        for layer, d in ((pcbnew.F_Cu, 1.0), (pcbnew.F_Mask, 3.0)):
+        for layer, d in ((pcbnew.F_Cu, 1.0), (pcbnew.F_Mask, 3.0), (pcbnew.B_Cu, 1.0), (pcbnew.B_Mask, 3.0)):
             s = pcbnew.PCB_SHAPE(board)
             s.SetShape(pcbnew.SHAPE_T_CIRCLE)
             s.SetCenter(P(x, y))
@@ -1186,6 +1227,7 @@ def main():
                 missing_pads.append("%s.%s (model only)" % (ref, num))
     if missing_pads:
         print("   PADS WITHOUT A PIN OR PINS WITHOUT A PAD: " + " ".join(missing_pads[:40]))
+    print("placer: %d shunts to ground turned to face their pins, read on the written board" % face_pins(parts))
     # every through-hole SMA's centre pin without its rings on the inner layers (CLAUDE_PCB.md section 14: the stock
     # pad carries its full ring on every layer; tools/launch_check.py found them in the gerbers of build/trialE7)
     for ref, p in parts.items():

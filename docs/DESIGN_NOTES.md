@@ -542,6 +542,26 @@ figures. No hardware changes came of it: the DAC8551, the VCXO, the ADC and rev 
   so a CW stronger than the carrier there would be acquired; the lock watch does not see that. Check the far end's
   modulation (the idle's place and the messages' spacing) before declaring lock.
 
+### 16.1 The signs, end to end (rev B, 2026-12-01)
+
+An inverted arm is a mirror of the constellation, not a rotation (CLAUDE_PCB.md); both axes inverted alike is a
+half turn, which the loop takes out. From the demodulator to what the FPGA sees, read from the model's nets
+(gen/blocks2.py):
+
+| stage | I | Q | where it is set |
+|---|---|---|---|
+| demodulator | IHI - ILO = +I | QHI - QLO = +Q | ADL5380 pin names |
+| amplifier | I_AMPP - I_AMPN = +2 I | Q_AMPP - Q_AMPN = +2 Q | HI on IN+; OUT+ - OUT- = (Rf/Rg)(IN+ side - IN- side) |
+| window comparators | IW3, IW4 on I_OUTP (high as +I passes their thresholds); IW1, IW2 on I_OUTN (high as -I does) | QW1 to QW4 the same | comparators(): _P high when the leg is above its threshold |
+| sign comparator | SGN_I high when I_OUTP is above TH_SGN_I (set at the middle): I > 0 | none | U908 |
+| fast ADC | channel B = **-I** (I_AMPP's divider on VIN-B) | channel A = +Q | adc(); docs/INTERFACES.md |
+| analog fallback | none | integrates Q: VC_ANA falls while Q > 0 (Q_AMPP into the inverting input) | R635, R636, C636 |
+| VCXO | unknown: its data sheet gives the pull range, not the sign | | measured at start-up (above) |
+
+So the one mirror in the receive path is the ADC's channel B, which the gateware undoes (I = -B). Until rev B a
+comment in the model and docs/INTERFACES.md said both arms were inverted; that was true before Prompt 41 put HI on
+IN+ and was left unchanged afterwards (re-derived for the audit, 19.2 item 4).
+
 ## 17. The top-to-bottom review (2026-11-26, Prompt 34)
 
 Jason: "Take a step back and reassess the whole strategy from top to bottom." What was kept, what was found wrong,
@@ -1331,3 +1351,198 @@ Three things the gates found on the way, each of them a gate that had been passi
 4. A plain run of the generator at this commit has not been made (18.7): the shipped board is `build/routeP3`
    brought back twice with `COSTASLINK_RESUME` as repairs were laid by hand.
 
+## 19. Rev B: everything open addressed, the schematic redrawn, the board routed again (from 2026-12-01, Prompt 46)
+
+**Names.** "Rev A" in these notes is the earlier board, CostasLink-PYNQ-Z2. This board's first revision is **rev B**
+(`gen/board_info.py`), so that the two are never confused; the git tag `revA-first-route` keeps its old name.
+
+This section is the working record of the week: a list of everything the design record left open on 2026-12-01
+(sections 1 to 18 of this file, PLAN.md, docs/SIMULATION_PLAN.md, docs/TO_FETCH.md, docs/DESIGN_REVIEW_PROMPT.md,
+read through for it), what is being done about each, and the results. `[ ]` not done, `[x]` done (with where),
+`[-]` left as it is, with the reason, `[p]` only a person or the bench can close it (docs/TO_FETCH.md).
+
+### 19.1 The worklist
+
+**Circuit changes**
+
+- [x] C1. The +2.5 V and -2.5 V rails on only while the carrier gives VADJ, like the comparators' 3.3 V: the four
+  detector comparators and the clock buffer on those rails drive LVDS into the carrier's bank too, and nothing
+  gated them.
+- [x] C2. The four trigger drivers (7 A peak each) off the 5 V analog rail they shared with the baseband arms, the
+  threshold DACs and the log detectors: a rail of their own behind a ferrite.
+- [x] C3. The ADC's channels exchanged (I on B, Q on A) if that lets its two input pairs run without crossing;
+  the pairs laid as pairs.
+- [x] C4. The detector jacks' 50 ohm terminations: 62.5 mW parts under a label that reads -2 to +5 V.
+- [ ] C5. The RF chains' shortfall toward 5.0 GHz (the one gate not met): match values searched for with the
+  as-laid model, on this machine's cores.
+- [x] C6. The first LNA's supply: section 13 has the gain blocks on the 5.5 V switcher bus through beads, section 10
+  on the receive LDO. What the model has, and whether it is right.
+- [x] C7. RX IN's limit is +16 dBm and the module's own TX OUT gives +20: a cable from one jack to the other.
+- [ ] C8. The module's transmitter in its own receiver: no isolation number, the baseband low-pass an unfitted
+  place. The budget, and the capacitors' values if it calls for them.
+- [x] C9. The antenna jacks' mast-feed chokes (1 uH on a 5.8 GHz line): what they are in the as-laid model.
+- [x] C10. Found under S8: the window comparators' inputs driven while their rail is off (the amplifiers through
+  22 ohm, the threshold DACs through 100 ohm) and the Vocm pins at power-up. The amplifiers' PD from the
+  comparators' rail through 10 kohm (R869, R879); the thresholds and the Vocm feeds through 1 kohm.
+
+**Layout**
+
+- [x] L1. Every regulator beside its load with its own parts tight round it (cells for the four TPS7A94, the
+  TPS7A47, the six TPS7A20); the transmit synthesizer's regulator back beside the synthesizer.
+- [x] L2. The rails on the supplies' layer: a rail leaves In4 only to reach a pad; `tools/rail_drop.py` fails a
+  rail over a stated resistance.
+- [-] L3. The two row-D window pairs brought to the length of the other seven.
+- [ ] L4. Section 17.10's "still to change before the next route from scratch".
+- [x] L5. The pair check also to measure each pair's distance to other copper and the ground via beside each
+  signal via (18.3 rule 7).
+- [ ] L6. The reference's copper against the transmit baseband after the buffer and the switch moved (PLAN 3.7).
+- [ ] L7. A plain run of the generator makes the shipped board (18.8 open 4).
+- [-] The I nodes stay tapped at the bars' south ends (18.6: the north tap arrives no sooner and spreads the four
+  pairs over 77 ps); I arrives 32 ps after Q at the dividers and is not equalised.
+
+**Simulations and calculations**
+
+- [ ] S1. Thermal: the PA at its 1.4 W limit, the 8 V regulator from 12 to 15 V, the demodulator's paddle with its
+  middle row of vias gone, the modulator, the synthesizers.
+- [ ] S2. The 12 V budget at maximum figures against the FMC's 1 A.
+- [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
+- [ ] S4. The reference clock buffer's input edge with the buffer where it now is.
+- [ ] S5. The loop filters' pickup on the routed board.
+- [ ] S6. The as-laid model's assumed device models: which could move a chain by a decibel.
+- [x] S7. The arms' amplifiers into their comparators through 22 ohm; the amplifier's input range from the
+  demodulator's 3.2 to 3.8 V common mode; the 2.40 V mid-point's buffer into 1 uF. Calculated:
+  - 22 ohm against the THS4541 sheet's figure 7-11 (17 ohm for 22 pF at a gain of 2); each leg carries five
+    comparator inputs and its copper, under 22 pF; the ADC's divider taps the amplifier's own pin, not the arm.
+  - The input pins' common mode is Vocm x 200/602 + the source's x 402/602: 0.80 V + 0.668 x (3.2 to 3.8 V) =
+    2.93 to 3.34 V, against the THS4541's (Vs+) - 1.3 V = 3.72 V at 5V0_A's lowest (5.02 V): 0.38 V to spare.
+  - The mid-point: the OPA2388 drives 22 ohm before the 1 uF and takes its feedback at its own pin; at its 10 MHz
+    crossover the load is the 22 ohm (the capacitor is 0.016 ohm there), so the phase lag of the capacitor sits
+    near 2 kHz where the loop gain is about 70 dB. Its DC load is microamps (two Vocm pins through 1 kohm, the
+    integrator's reference capacitor).
+- [x] S8. With the module's rails off: the ADC's pins, the transmit pairs into an unpowered modulator. Now a rule of
+  the model (see the S8 notes below), run in eight states including power-up; it found the window comparators and
+  the Vocm pins, both changed; the ADC's outputs are on VADJ itself (DRVDD) and the transmit pairs' FPGA pins float
+  until configured, and neither is flagged.
+
+**Drawings and files**
+
+- [x] D1. The schematic redrawn: each sheet a signal path from left to right, wired, with notes under the chips.
+- [x] D2. The board's sheet its own size, the board inside its margins, a title block.
+- [x] D3. A 3D model on every part that KiCad's viewer finds (`tools/models3d.py`).
+- [x] D4. README: "rev A" is the earlier board everywhere, this board is rev B; shorter.
+- [ ] D5. PLAN.md, this file's early sections, SIMULATION_PLAN.md and the review prompt brought up to the board
+  as built (the list of contradictions is in the record of this session).
+- [x] D6. The identity EEPROM's image and how it is written before first power-up (a ZCU102 gives no VADJ to a
+  module whose EEPROM is blank).
+- [x] D7. The release's order notes: thickness, copper, impedance control, via filling, finish, the end launches.
+
+**Gates**
+
+- [ ] G1. Each gate tried on a board spoiled on purpose: does it fail when it should? (17.10, 18.8: four gates
+  have been found passing what they did not measure.)
+- [x] G2. The check scripts that `tools/final_checks.py` does not run: run, mended or removed.
+- [ ] G3. ~/OpticsPCBs/CLAUDE_PCB.md gone through rule by rule against this board.
+
+**Where each stands** (2026-12-01, as the rev B route ran):
+- C1 to C4: in the model (`gen/blocks.py`, `gen/blocks2.py`) and laid: CMP_EN gates the 2.5 V regulator and the
+  -2.5 V pump; 5V0_TRIG behind FB1100 and 10 uF; I on channel B turned over, the two input pairs laid on In5 by
+  `gen/fastpath.py adc()`; 24.9 ohm 0805s (Vishay RCS0805, 0.4 W, C4309448) at the comparators.
+- C6: the gain blocks are on 5V5_GB_RX and 5V5_GB_TX, the 5.5 V switcher bus through a 600 ohm bead and 10 uF each
+  (the model; section 10's table was stale). Right: the gain blocks' own data sheets ask 5 V at the pin through
+  their chokes and 0 ohm, and the LDOs' noise is not needed there.
+- C7: left unprotected: the LNA's absolute maximum is +19 dBm for 5 minutes and +16 dBm continuous, the module's own
+  PA gives +20 only when PA_EN (resting low) is set; the limit is on the silkscreen and in the README's table.
+- C9: the bias tee (6.8 nH, 100 pF, 1 uH 1008) is in `sim/aslaid/cascade.py`'s receive and transmit paths.
+- L1: every regulator has a cell (`gen/floorplan.py` `_ldo94`, `_ldo20`, `CELLS["U210"]`) and stands by its load;
+  the transmit synthesizer's 3.3 V regulator (U270) beside it.
+- L2: `gen/stack.py` RAILS makes the router keep rails on In4 (In2 and In5 cost 3, the faces 9);
+  `tools/rail_drop.py` fails a pin over 250 mOhm or 40 mV at the rail's whole current.
+- L3: not done, on purpose: the two row-D window pairs are 78 and 83 ps against the others' 92; lengthening them
+  would only make two decisions as late as the rest, and 14 ps is small beside the comparators' own spread. The sign
+  comparator's pair was instead made the shortest (68 ps): it is the data bit.
+- L5: `tools/pair_check.py` now fails a pair with another net's copper within 0.25 mm of it for more than 5 mm, or a
+  via of it more than 2.5 mm from a ground via; `gen/copper.py` puts a ground via within 1.5 mm of every pair's via
+  and a via in each of the FMC connector's ground pads.
+- D1 to D4: the schematic drawn by hand from the model (`gen/sheet_*.py`); `tools/page_fit.py`; `tools/models3d.py`;
+  the README shortened, rev A defined once, the rest in `docs/TOUR.md`.
+- G2: `tools/detour_check.py` and the new `tools/parity_check.py` added to the gates; `label_check.py`,
+  `net_check.py`, `doc_check.py` (rev A's) and `power_path_ecp5.py` (the ECP5 board's) removed: none could run here.
+- C5: not done: re-tuning the match needs the makers' measured S-parameters for every candidate value, and the files
+  are those of the parts fitted. `sim/aslaid/cascade.py` on the board of d482f7c: receive 1.7 dB short of the
+  makers' circuits less the line at 5.2 GHz, transmit 2.9 dB at 5.1 GHz, both within 0.2 to 0.6 dB at 5.8 GHz.
+- S2, as an estimate only: the model carries typical currents (852 mA, 10.2 W from 12P0V). The part files do not yet
+  carry each data sheet's maximum; at the usual 10 to 25 % of a maximum over a typical figure for the RF parts that
+  draw most (the two synthesizers, the demodulator and modulator, the PA), the draw would be 0.95 to 1.05 A, at or
+  just over the FMC's 1 A. So the carrier's 12 V is enough on the bench and marginal at the limit: the DC jack is the
+  supply for a hot roof (the README says so), and the 12P0V eFuse trips at 1.25 A, not at 1 A. Still to do: the
+  maximum currents transcribed and summed by the model.
+- S8, found while checking it, and changed (C10): with the carrier's VADJ off and the module powered (from the DC
+  jack with the carrier off, or a ZCU102 whose EEPROM is blank, which gives VADJ 0 V), CMP_EN turns the
+  comparators' 3.3 V off, as it should (no LVDS into an unpowered FPGA bank). But the baseband amplifiers (5V0_A,
+  always on) held their arms at 2.4 V and drove the nine comparators' inputs through 22 ohm, and the threshold DACs
+  (5 V, always on) held their codes through 100 ohm: about 18 mA into each comparator's input clamp, where the
+  TLV3801 allows its supply + 0.3 V and 10 mA (its sheet, L230 to L233). The model's power-state rule judges logic
+  pins only, so it passed. Now: each THS4541's PD pin is on 3V3_CMP (on above 1.7 V, off below 0.7 V: its sheet
+  L392 to L397), so the arms are on exactly when the comparators are; and the nine threshold resistors are 1 kohm
+  (at most 4.4 mA, also when software writes a code above 3.6 V by mistake; the filter is then 1 ms). PD goes
+  through 10 kohm (R869, R879): 3V3_CMP (a TPS7A20, up in about a millisecond) can lead 5V0_A (a TPS7A94 with a
+  4.7 uF soft start: 5.1 V x 4.7 uF / (0.15 + 2.1 mA) = 11 ms, its sheet's equation 3) by about 10 ms, and PD's limit is Vs+ + 0.5 V and 20 mA (THS4541 L183 to L190).
+  The model now checks it (gen/model.py _backpower, in every state): any source (a logic, LVDS or analog output,
+  or a rail through resistors) into a pin whose supply is off, error past the pin's input current (10 mA where its
+  definition gives none); the rails enabled from VADJ (3V3_CMP, 2V5, N2V5) are marked so (Circuit.gate), and a
+  THS4541 whose PD can only be low drives nothing. tests/test_model.py wires the old fault and the rule catches it
+  (13 of 13).
+- S8, power-up: a state added to the model (the TPS7A20s' rails up in a millisecond, the TPS7A94s' 5 V still rising
+  for some 11 ms, the FPGA not yet configured). It found VMID (3V3_A) pushing into each THS4541's Vocm through
+  100 ohm while 5V0_A is not up, about 19 mA; R864 and R874 are now 1 kohm (2 mA; 0.7 mV of common-mode error).
+- S8, the detector inputs, open: a source left driving a detector jack while 2V5 is off (VADJ off, or the module
+  off) pushes, at 5 V DC, (2.5 - 0.65) V / 100 ohm = 18.5 mA through the clamps into the unpowered 2.5 V rail,
+  shared by the BAV99 (rated 215 mA) and the two comparators' input diodes (TLV3801: 10 mA). A detector's pulse
+  train averages far less (10 ns at 1 MHz is 1 %). Not changed: a Schottky clamp would take nearly all of it, but
+  the low-capacitance ones are still 2 pF or more against the BAV99's 1.5 pF on the detector's 100 ohm node. On
+  the bench: power the module before the detectors, or terminate the jack in the detector's own 50 ohm.
+
+**Only a person or the bench** (docs/TO_FETCH.md): the carriers' revisions and clearances, the 1:1 print with the
+real jacks, JLCPCB's placement preview and its stack-up and via-filling pages, the stock of the parts with few
+left, the detectors' real pulses, tests 1, 2, 7 and 8 of PLAN.md.
+
+
+### 19.2 The audit of CLAUDE_PCB.md's failure lessons against rev B (2026-12-01)
+
+Every lesson of `~/OpticsPCBs/CLAUDE_PCB.md` read against this project by a read-only agent (Prompt 46 asked for all
+the ways earlier boards failed to be checked here). It listed 44 lessons not handled or only partly, by its own
+numbering below, and some 90 handled (in CLAUDE_CODE_CHAT.md's record of the response). Found alongside it: the
+demodulator's paddle and the four 5 V regulators' paddles had no via (now: a paddle's own sub-pads no longer keep its
+vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or two edge rows are tried).
+
+| # | lesson | state |
+|---|---|---|
+| 1 | the RF layout gates measured on the routed board (fences, shunt vias, chokes, supply networks) | to do: `sim/aslaid/gates.py` and `pdn.py` are rev A's, never run here; port them and run them from final_checks |
+| 2 | width for current, vias for current | rail gate fails on a rail it cannot measure (done); a width-and-current gate to write and run on the route |
+| 3 | a TVS where a supply is plugged in on a cable | done: D351, SMAJ20A at JACK_IN |
+| 4 | an inverted arm is a mirror: re-derive every sign | done: 16.1, and INTERFACES.md (channel B = -I; the arms were said to be inverted and are not) |
+| 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
+| 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
+| 7 | in stock is not free to order | to do: the ADL5380 (5 free on 2026-11-27); a stock gate in the release |
+| 8 | the isolation budget; supply networks are RF circuits; shield cans | to do: C8 and S3; the cans PLAN.md promised: decide |
+| 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
+| 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |
+| 11 | each RF net's length against its shortest path | done: detour_check takes netclass.RF_NETS and no longer the diode's D_SMA (the committed board: 0 RF nets detoured) |
+| 12 | every pair's polarity, connector to chip, through series parts | to do |
+| 13 | fiducials on each assembled side; panel rails | done: three on each side; ORDER_NOTES asks for rails on the long edges only |
+| 14 | the end-launch slot is a thickness requirement; impedance table | ORDER_NOTES: thickness note, stencil, nitrogen (done); an impedance table in the release to do |
+| 15 | gate a part's supply and what drives its inputs | done (C10, the model's `_backpower`) |
+| 16 | every shunt's signal pad nearer its chip, checked after placing | done: the placer's model of the back mirrors y where KiCad mirrors x and turns, so back-side parts at 0 or 180 degrees stood reversed (58 of 132); `face_pins()` turns them on the written board, and cell_pads.py judges every shunt |
+| 17 | a ground via within about 1.5 mm of every layer change | the generator now places return vias for every fast and RF net (done); a gate for it to do |
+| 18 | a keep-out round a sensitive input | to do: the detector inputs against the trigger and switch nets |
+| 19 | test access (MMCX for monitors, rails at a glance) | to decide |
+| 20 | a bring-up plan, a connector test each, the experiment's gateware first | to do: docs/BRINGUP.md |
+| 21 | a gate fails on what a carrier enforces; budget in the worst state | to do: S1, S2 at maximum figures as an error |
+| 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); the root sheet to decide |
+| 23 | the vendor's low-pass at the PA | to do: a harmonic estimate and a decision |
+| 24 | extract and refit; vary the board as well as the parts | to do: the makers' S-parameter kits on TO_FETCH (C5) |
+| 25 | one relation per row, enforced; labels against the model | to do |
+| 26 | an overhang hung from its connector needs a bracket | to do: a line, and a person item |
+| 27 | trace every path; stale tools; the review brief | to do: D5 |
+| 28 | the makers' application circuits first | done: the gain blocks' NC pads grounded as on the makers' test boards |
+| 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use |

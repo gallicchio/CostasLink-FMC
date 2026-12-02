@@ -86,7 +86,8 @@ def clocks(c):
 
     # REF IN: 50 ohm, AC coupled, biased at the Schmitt buffer's middle. +7 to +13 dBm of sine (provisional range)
     c.add("J650", lib.sma_edge(), SIG="REFIN_JACK", GND="GND")            # on the front edge (Prompt 10)
-    c.two("R650", R("49R9"), "REFIN_JACK", "GND")
+    # 0.25 W in 1206 (rev B): a 3.3 V CMOS reference, which the jack's label allows, puts 0.11 W in it
+    c.two("R650", R("49R9", "1206"), "REFIN_JACK", "GND")
     c.two("C650", C("100n"), "REFIN_JACK", "REFIN_AC")
     # the squarer's bias: its Schmitt window at 3.23-3.37 V is VT+ up to 2.24 V and VT- down to 0.84 V (its sheet's 3 V
     # and 4.5 V rows, L221-L230, interpolated). At half the rail a sine must reach 0.81 V peak (+8.1 dBm) to cross both
@@ -180,7 +181,8 @@ def clocks(c):
 
     # 1 pps in: high impedance (a 50 ohm termination fitted only if the source wants one), a 5 V tolerant buffer
     c.add("J680", lib.sma_edge(), SIG="PPS_JACK", GND="GND")              # on the front edge (Prompt 10)
-    c.two("R680", R("49R9"), "PPS_JACK", "GND", dnp=True)
+    # unfitted; when fitted, a 5 V pulse into 50 ohm is 0.5 W while high: 0.25 W in 1206, not 62.5 mW in 0402
+    c.two("R680", R("49R9", "1206"), "PPS_JACK", "GND", dnp=True)
     c.two("R681", R("100R"), "PPS_JACK", "PPS_RAW")
     c.two("R682", R("10k"), "PPS_RAW", "GND")
     c.add("U680", lib.ic("sn74lvc1g17"), A="PPS_RAW", Y="PPS_M", VCC="3V3_D", GND="GND", NC=None)
@@ -228,6 +230,7 @@ def tx(c):
     # (115 uA) from its own 8 V through 3.48 k / 1 k, so the bias goes when the PA's supply does
     c.add("U770", lib.ic("pma3_83mp"), **{"RF-IN": "TX_P_IN", "RF-OUT & VDD": "TX_P_OUT", "NC": None,
                                           "Ground": "GND", "Iadj": "PA_IADJ"})
+    c.tie("U770", ("1", "3", "4", "5", "6", "7", "9", "10", "11"), "GND")    # as its test board (pma3_83mp.txt L184)
     c.two("L770", L("33n", "0603"), "TX_P_OUT", "BIAS_U770")
     c.filtered("TX_P_OUT", "BIAS_U770", drop=0.02)
     c.filtered("BIAS_U770", "8V0_PA", drop=0.0)
@@ -265,6 +268,9 @@ def ln_block(c, u, rf_in, rf_out, feed, b):
     """PMA3-83LN+ as its maker draws it (pma3_83ln.txt L165-L171, L208-L213): 18 nH from RF-IN to ground, the
     bias through 39 nH to pin 8, 10 pF and 10 nF at the choke's supply end; the output block is the next stage's."""
     c.add(u, lib.ic("pma3_83ln"), **{"RF-IN": rf_in, "RF-OUT & DC-IN": rf_out, "NC": None, "Ground": "GND"})
+    # the "not connected" pads its maker's test board grounds (pma3_83ln.txt L179: all but 11 and 12), as there: the
+    # S-parameters the chain model uses were measured that way (rev B, the CLAUDE_PCB.md audit, 2026-12-01)
+    c.tie(u, ("1", "3", "4", "5", "6", "7", "9", "10"), "GND")
     c.two("L%d" % b, L("39n", "0402"), rf_out, "BIAS_" + u)
     c.two("L%d" % (b + 1), L("18n", "0402"), rf_in, "GND")
     c.two("R%d" % b, R("0R", "0603"), feed, "BIAS_" + u)        # the feed, a place for a damping resistor
@@ -342,12 +348,23 @@ def rx(c):
     ths = lib.ic("ths4541")
     for ax, u, b, hi, lo in (("I", "U860", 860, "DEM_IHI", "DEM_ILO"), ("Q", "U870", 870, "DEM_QHI", "DEM_QLO")):
         c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_AMPP" % ax, "OUT-": "%s_AMPN" % ax,
-                         "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "5V0_A", "NC": None})
+                         "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "%s_PD" % ax, "NC": None})
+        # PD on the comparators' own rail (rev B, 2026-12-01): the arms are on exactly when the comparators are.
+        # With the carrier's VADJ off, CMP_EN turns 3V3_CMP off (no LVDS into an unpowered FPGA bank); an amplifier
+        # left on would hold its arm at 2.4 V and drive its comparators' inputs through 22 ohm into their clamps,
+        # 10 mA or more where the TLV3801 allows 10 mA and its supply + 0.3 V (its sheet L230 to L233). PD is on
+        # above (Vs-) + 1.7 V and off below + 0.7 V (THS4541 sheet L392 to L397); the TPS7A20's output discharge
+        # holds a disabled 3V3_CMP near 0 V. Through 10 kohm: 3V3_CMP (a TPS7A20, up in a millisecond) can be up
+        # before 5V0_A (a TPS7A94 whose 4.7 uF soft start takes about 11 ms: its sheet's equation 3), and PD's limit is Vs+ + 0.5 V and
+        # 20 mA (its sheet L183 to L190): 10 kohm holds that case to 0.3 mA and costs 0.5 mV of the pin's 50 nA.
+        c.two("R%d" % (b + 9), R("10k"), "3V3_CMP", "%s_PD" % ax)
         # (2026-11-27, Prompt 41) LO into IN- and HI into IN+, which they were not: at the demodulator each pair's
         # HI pin is the southern one and at the amplifier IN- is the northern, and a pair laid as a pair does not
-        # cross itself. Both arms are inverted, which is a half turn of the constellation, and the carrier loop
-        # takes it out: it steers the LO until the idle is on +I as the comparators and the ADC see it (so does the
-        # analog fallback, which locks where Q is zero with I positive).
+        # cross itself. So the arms are NOT inverted: with its feedback from OUT+ to IN-, the THS4541 gives
+        # OUT+ - OUT- = (402/200) x (what drives IN+'s resistor - what drives IN-'s) = 2 (HI - LO). (Until rev B this
+        # comment said both arms were inverted, as they had been before Prompt 41 put HI on IN-; re-derived for
+        # the CLAUDE_PCB.md audit's lesson on signs. Either way both axes alike: a half turn at most, which the
+        # carrier loop takes out; the one mirror is the ADC's channel B, below.)
         c.two("R%d" % b, R("200R"), lo, "%s_INN" % ax)
         c.two("R%d" % (b + 1), R("200R"), hi, "%s_INP" % ax)
         c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_AMPP" % ax)
@@ -357,7 +374,10 @@ def rx(c):
         c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_AMPP" % ax, dnp=True)   # the narrow setting's place
         c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_AMPN" % ax, dnp=True)
         c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
-        c.two("R%d" % (b + 4), R("100R"), "VMID", "%s_VOCM" % ax)
+        # 1 kohm (rev B; 100 ohm before): for the 11 ms 5V0_A takes to rise, VMID (on 3V3_A, up in a millisecond)
+        # pushes into Vocm's clamp on an unpowered amplifier: (2.4 - 0.5) V / 1 kohm is 2 mA, not 19 mA. Vocm's
+        # 0.7 uA at most costs 0.7 mV of common mode; with the 100 nF the filter is 1.6 kHz.
+        c.two("R%d" % (b + 4), R("1k"), "VMID", "%s_VOCM" % ax)
         c.two("C%d" % (b + 3), C("100n"), "%s_VOCM" % ax, "GND")
         c.two("C%d" % (b + 4), C("100n"), "5V0_A", "GND")
         c.two("C%d" % (b + 5), C("10n"), "5V0_A", "GND")
@@ -367,7 +387,7 @@ def rx(c):
 def comparators(c):
     """Eight window comparators and the sign comparator (DESIGN_NOTES.md 7): TLV3801 on 3V3_CMP, LVDS out to the
     connector. The two upper windows of an axis on its + leg and the two lower on its - leg, so every threshold is
-    above the 2.40 V mid-point. Each threshold through 100 ohm with 1 uF at the pin."""
+    above the 2.40 V mid-point. Each threshold through 1 kohm with 1 uF at the pin."""
     c.block = "cmp"
     tlv = lib.ic("tlv3801")
     rows = [("U900", "I_OUTN", "IW1"), ("U901", "I_OUTN", "IW2"), ("U902", "I_OUTP", "IW3"), ("U903", "I_OUTP", "IW4"),
@@ -383,14 +403,18 @@ def comparators(c):
         c.add(u, tlv, **{"IN-": leg, "IN+": th + "_F", "OUT-": out + "_P", "OUT+": out + "_N", "VCC": "3V3_CMP",
                          "VEE": "GND", "GND": "GND", "Thermal Pad": "GND"})
         c.swap(u, "IN-", leg)
-        c.two("R%d" % (900 + 2 * i), R("100R"), th, th + "_F")
+        # 1 kohm (rev B; 100 ohm before): the DACs are on 5 V and always up, the comparators' 3.3 V only with the
+        # carrier's VADJ, so a code held while 3V3_CMP is off, or a code above 3.6 V written by mistake, puts at most
+        # (5 - 0.6) V / 1 kohm = 4.4 mA into the comparator's input clamp, under its 10 mA. The threshold's filter is
+        # 1 ms instead of 0.1 ms; thresholds are set, not swept.
+        c.two("R%d" % (900 + 2 * i), R("1k"), th, th + "_F")
         c.two("C%d" % (900 + 2 * i), C("1u"), th + "_F", "GND")
         c.two("C%d" % (901 + 2 * i), C("100n"), "3V3_CMP", "GND")
     c.two("C920", C("10u", "0603"), "3V3_CMP", "GND")
 
 
 def adc(c):
-    """AD9251-80 (PLAN.md 3.5): I on channel A, Q on B, each through a divider that brings the arm's 2.40 V common
+    """AD9251-80 (PLAN.md 3.5): Q on channel A, minus I on B, each through a divider that brings the arm's 2.40 V common
     mode to the converter's 0.9 V and its swing to 0.38 of itself; the twelve high bits of A's multiplexed bus to
     the carrier. Its serial lines come from the carrier's side of the translator (VADJ, the bus's own supply)."""
     c.block = "adc"
@@ -415,8 +439,12 @@ def adc(c):
     # 200 over 124 ohm: 77 ohm a leg into the converter with 1.5 pF across, about 200 MHz, so the samples see the same
     # edge the comparators do (2026-11-26: 1 k over 604 with 4.7 pF was 29 MHz, where PLAN.md 3.5 asks for the edge and
     # sim/lock samples the arms' own 283 MHz). The arm's 2.40 V becomes 0.92 V; each leg takes 7.4 mA from its arm.
-    for n, (leg, pin) in enumerate((("I_AMPP", "ADC_AP"), ("I_AMPN", "ADC_AN"), ("Q_AMPP", "ADC_BP"),
-                                    ("Q_AMPN", "ADC_BN"))):
+    # Q on channel A, as drawn; I on channel B and turned over (I's + leg on VIN-B): the Q arm is the northern one
+    # on the board and channel A's pins the northern, and at each arm the + leg's tap is north of the - leg's while
+    # channel B's pins have - north of +. So neither pair crosses the other or itself (rev B; until then I was on A
+    # and Q on B, and the pairs were not laid as pairs). The gateware takes I as minus channel B (docs/INTERFACES.md).
+    for n, (leg, pin) in enumerate((("I_AMPP", "ADC_BN"), ("I_AMPN", "ADC_BP"), ("Q_AMPP", "ADC_AP"),
+                                    ("Q_AMPN", "ADC_AN"))):
         c.two("R%d" % (951 + 2 * n), R("200R"), leg, pin)
         c.two("R%d" % (952 + 2 * n), R("124R"), pin, "GND")
     c.two("C963", C("1p5"), "ADC_AP", "ADC_AN")
@@ -455,8 +483,11 @@ def detectors(c):
     for x, b in (("A", 1000), ("B", 1050)):
         jack, div, inp = "DET%s_JACK" % x, "DET%s_DIV" % x, "DET%s_IN" % x
         c.add("J%d" % b, lib.sma_vertical(), SIG=jack, GND="GND")
-        c.two("R%d" % b, R("24R9"), jack, div)
-        c.two("R%d" % (b + 1), R("24R9"), div, "GND")
+        # The 50 ohm end as two 24.9 ohm, halving the pulse. 0.4 W parts in 0805 (Vishay RCS0805, rev B): the jack is
+        # marked -2 to +5 V, and 5 V held there puts 0.25 W in each. As 62.5 mW 0402s they were good for 2.5 V of
+        # DC and the label was not true (DESIGN_NOTES.md 14).
+        c.two("R%d" % b, R("24R9", "0805"), jack, div)
+        c.two("R%d" % (b + 1), R("24R9", "0805"), div, "GND")
         c.two("R%d" % (b + 2), R("100R"), div, inp)
         c.add("D%d" % b, lib.bav99(), A="N2V5", K="2V5", **{"K/A": inp})
         for k, (lvl, out) in enumerate((("LO", "DET_%s" % x), ("HI", "DET_%s_HI" % x))):
@@ -488,6 +519,13 @@ def triggers(c):
     5 V, 2 ohm into the cable. Low at rest on both sides of the translator; held low while the transmit enable is
     low (TX_INH on IN-). Provisional until the Pockels driver's own threshold and delay are measured (TO_FETCH 6)."""
     c.block = "trig"
+    # The four drivers on a rail of their own behind a ferrite (rev B). Each can source 7 A for the nanosecond of an
+    # edge; until now they shared the 5 V analog regulator's output with the baseband arms, the threshold DACs and
+    # the log detectors, and a trigger fires just as the comparators are deciding the next message. The edge's
+    # charge comes from each driver's own 1 uF and 100 nF and the rail's 10 uF; the ferrite keeps it there.
+    c.filtered("5V0_TRIG", "5V0_A", drop=0.03)
+    c.two("FB1100", FB("600R"), "5V0_A", "5V0_TRIG")
+    c.two("C1104", C("10u", "0805"), "5V0_TRIG", "GND")
     for k in range(4):
         b = 1100 + 10 * k
         t3 = "TRIG%d_3V3" % k
@@ -499,12 +537,12 @@ def triggers(c):
         c.two("R%d" % (b + 1), R("10k"), t3, "GND")
         c.must_rest_low("TRIG%d" % k, "no trigger while the FPGA is unconfigured")
         c.must_rest_low(t3, "no trigger while the translator is unpowered")
-        c.add("U%d" % (b + 1), lib.ic("lmg1025"), VDD="5V0_A", GND="GND", **{"IN+": t3, "IN-": "TX_INH",
+        c.add("U%d" % (b + 1), lib.ic("lmg1025"), VDD="5V0_TRIG", GND="GND", **{"IN+": t3, "IN-": "TX_INH",
                                                                          "OUTH": "TRIG%d_DRV" % k,
                                                                          "OUTL": "TRIG%d_DRV" % k,
                                                                          "Thermal Pad": "GND"})
-        c.two("C%d" % (b + 2), C("100n"), "5V0_A", "GND")
-        c.two("C%d" % (b + 3), C("1u", "0603"), "5V0_A", "GND")
+        c.two("C%d" % (b + 2), C("100n"), "5V0_TRIG", "GND")
+        c.two("C%d" % (b + 3), C("1u", "0603"), "5V0_TRIG", "GND")
         c.two("R%d" % (b + 2), R("2R", "0603"), "TRIG%d_DRV" % k, "TRIG%d_JACK" % k)
         c.add("J%d" % b, lib.sma_vertical(), SIG="TRIG%d_JACK" % k, GND="GND")
 

@@ -1552,3 +1552,86 @@ changed, it was not asked for.
 
 Committed and pushed. Stopped; nothing scheduled.
 
+## Prompt 46 (2026-12-01)
+
+> It is time to pick up work where you left off. Keep pushing on the high-level design changes that need to be made, and then push it all the way through to the schematic, PCB, BOM, and placement files. Implement all necessary and optional changes, even if they take time. You've got all week to work on this. Use the available cores here on the computer called bell if things need to be simulated or re-simulated. If something requires a full re-route, do that full re-route. The goal is to have the best possible board that is most likely to work with as low-latency and as high-performance as possible without spending ridiculously more than I'd spend for the current set of parts and board fabrication. Look through docs/DESIGN_NOTES.md and make sure everything that needs to be addressed is addressed.
+>
+> The schematics could use descriptions beneath chips. For example, what is the function and purpose of the SN74AXC8T245? Where does it fit into the greater design? What are things that someone looking at this schematic should know about it? The schematic should have text boxes explaining these things. In the past, you've made lines of text that are too long. Put explanatory "comment" text boxes, but don't allow more than around 80 characters before wrapping. If there is a list, make it an itemized or bulleted list rather than a comma-separated list in one big long line. All of the chips on the page called "where the FPGA's slow lines cross into the module" should have brief explanations like this.  In general, you also seem to be violating the request in ~/OpticsPCBs/CLAUDE_PCB.md that says to make the schematics beautiful, like the hand-drawn ones in the Art of Electronics, where the chips are arranged logically and connected with wires, rather than plunked down and connected only implicitly with net names. It's impossible to use the schematic to follow the TX and RX paths. I would love for it to have looked more like an expanded version of a block diagram. I requested large schematic pages specifically to allow the construction of these traditional schematic diagrams.
+>
+> Make the "sheet" of the PCB the correct size and move the PCB to fit just within the margins of the PCB sheet. For examples, look at the schematics in ~/pcbs/ECP5-2ADC-2DAC/ that are much easier to read.
+>
+> When I look at the 3D model, I don't see several of the chips and I don't see any of the SMAs or the barrel connector or FMC connector. There should be 3D models of these. The render that README.md points to has these, so I don't know if this is only an issue with the 3D renderer when I open it myself with kicad-10.0.7-x86_64.AppImage and open the "3D Viewer".
+>
+> In README.md, there are many references to "revA" or "rev A" or "Rev A". It's not clear if this refers to the CostasLink-PYNQ-Z2 board or revA (the first JLCPCB submission) of this board. You can probably call the first version of this board revB to make the distinction more clear. Make sure that the README.md is updated with the latest information. If anything, avoid adding lots of new text and instead simplify this first impression that people will have of this board (as long as important information that you eliminate is explained elsewhere and linked to from README.md.)
+>
+> When you've made these changes, continue to route the board and make the BOM placement files and everything else, all the way through to a high-confidence submission. Then go through ~/OpticsPCBs/CLAUDE_PCB.md and make sure everything there that applies to this board is done on this board. Things that would not apply, for example, are the educational silkscreens, where we drew out op-amps and transistors for some educational boards. All of the ways that previous boards have failed, though, should be checked.
+>
+> Then make sure that ./docs/DESIGN_REVIEW_PROMPT.md is correct and useful as a prompt to other LLMs that will do a top-to-bottom design review.
+>
+> Remember to record this and all other prompts in CLAUDE_CODE_CHAT.md along with the responses.
+
+
+## Prompt 47 (2026-12-01, during Response 46)
+
+> Keep going. Now you're on Opus 5.5 Extra.
+
+### Response 46 (in progress; written as the work goes)
+
+**Circuit (rev B), in the model:** the detectors' ±2.5 V and their comparators' 3.3 V gated by the carrier's VADJ
+(CMP_EN); the trigger drivers on a rail of their own behind a ferrite and 10 µF; the detector inputs' 50 Ω end as two
+0.4 W 0805s; the fast ADC's channels swapped so neither input pair crosses the other (I is minus channel B; the
+gateware note is in `docs/INTERFACES.md`). The model's 12 fault tests still all caught.
+
+**Placement and planned copper:** every regulator moved beside its load with a cell of its own (the four TPS7A94s,
+the five TPS7A20s, the PA's regulator); the detector inputs terminated at their comparators; the EEPROM, the trigger
+drivers' 2 Ω, the ADC's shunts and supply capacitors, the synthesizer's last loose capacitors and the reference
+select's pull-down placed by hand where the route-alone diagnostic found them walled in. The ADC's two inputs are
+now laid by hand as pairs on In5. New: a via in each of the FMC connector's ground pads (until now the connector's
+ground pins reached the planes only through the back's fill), and a ground via within 1.5 mm of every via of every
+pair. `tools/pair_check.py` now also measures what copper runs beside each pair and how far each pair's vias are
+from a ground via; `tools/rail_drop.py` now has a limit (250 mΩ, 40 mV). The route-alone diagnostic came back clean
+(0 of 291 nets walled in) and the full route started at 19:06.
+
+**Schematic, redrawn:** all eleven sheets are now drawn by hand from the model (`gen/sch.py`, `gen/sch_sym.py`,
+`gen/sch_blocks.py`, `gen/sheet_*.py`): signal left to right on wires, series parts on their lines, shunts hanging
+from their nodes, each supply pin's capacitors at the pin, amplifiers and comparators as triangles, the two
+synthesizers drawn under the mixers they feed, so that the receive path can be followed from the antenna jack to the
+comparators' pins and the transmit path from the FPGA's sixteen lines to the antenna on one sheet each. Every chip
+has a note under it (at most 80 characters a line, lists as lists), every chip on "where the FPGA's slow lines cross
+into the module" among them. Three checks: the drawing against the model as it is drawn; KiCad's netlist against
+the model pin by pin (the same); the PDF's words against one another (`tools/sch_text_check.py`, new: 0 overlapping
+pairs of 10,016 words). ERC is back to the four by-design warnings of the old drawing.
+
+**PCB page, 3D models:** `tools/page_fit.py` puts the board 25 mm inside a page of its size plus margins, with the
+title block filled in (the release plots against the board's own origin, so no manufacturing file changes);
+`tools/models3d.py` gives every part a model KiCad 10's viewer can find (682 of 682). Both now run at the end of
+`tools/final_checks.py`.
+
+**README:** 90 lines instead of 381. Rev A is defined once as CostasLink-PYNQ-Z2 and this board is rev B; the long
+sections moved verbatim to `docs/TOUR.md` and are linked.
+
+**A fault found while checking pins driven by unpowered parts (S8), and a rule for it:** with the carrier's VADJ off
+and the module powered, the comparators' 3.3 V goes off (rightly), but the two baseband amplifiers and the nine
+threshold DACs stayed on and drove the comparators' inputs: about 18 mA into each input's clamp, where the TLV3801
+allows 10 mA. The model's power-state rule judged logic pins only. Changed: each THS4541's power-down pin now comes
+from the comparators' rail through 10 kΩ (R869, R879: the amplifier is on only while the comparators are, and the
+resistor covers 3V3_CMP rising before 5V0_A), and the threshold resistors are 1 kΩ instead of 100 Ω. The model has a
+new rule (any source into a pin whose supply is off, with the current its resistance allows; rails enabled from VADJ
+marked as such), the old fault wired as a thirteenth test (caught), and the lesson is in CLAUDE_PCB.md. The detector
+inputs have a milder form of the same case (a source left driving a jack while ±2.5 V is off): written up in
+DESIGN_NOTES.md as open, not changed.
+
+## Prompt 48 (2026-12-01, during Response 46)
+
+> Commit and push whenever there is a milestone.
+
+### Response 46, continued
+
+**The audit of CLAUDE_PCB.md's failure lessons against rev B** (a read-only agent and six forks, every lesson read):
+44 items not handled or only partly, 6 of them high; the rest checked and found handled. What is being done about
+each is in DESIGN_NOTES.md 19.2. Found alongside it: the demodulator's exposed paddle had no via at all (its I pair
+on In2 runs along the paddle's centre line, where the 2 x 2 grid fell), nor did the four 5 V regulators' (TI's
+footprint draws small ground pads over the paddle, and the router kept vias out of "any other pad"). The maker's
+evaluation board has nine; the via step now treats a paddle's own sub-pads as the paddle and, where the standard
+grid is blocked, tries the makers' 0.635 mm pattern. The rail gate now fails on a rail it cannot measure (JACK_IN,
+the gain blocks' bias nets and their outputs were skipped with a printed line).

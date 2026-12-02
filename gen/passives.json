@@ -710,5 +710,21 @@
   "stock": 1607002,
   "spec": "-55℃~+155℃ 50V 51Ω 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface M",
   "why": "Preferred 1% thick film (Prompt 27): the log detectors' input terminations, 51 ohm in place of 52.3: with the AD8317's own input about 48.9 ohm, under 0.1 dB of level, which is calibrated"
+ },
+ "R 24R9 0805": {
+  "lcsc": "C4309448",
+  "mpn": "RCS080524R9FKEA",
+  "library": "Extended",
+  "stock": 2368,
+  "spec": "24.9Ω 400mW Thick Film Resistor ±1% ±100ppm/℃ 0805 (Vishay RCS0805, pulse proof)",
+  "why": "0.4 W in 0805 for the detector jacks' terminations: 0.25 W each at the label's +5 V; queried 2026-12-01"
+ },
+ "R 49R9 1206": {
+  "lcsc": "C18018",
+  "mpn": "1206W4F499JT5E",
+  "library": "Extended",
+  "stock": 97466,
+  "spec": "49.9Ω 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206",
+  "why": "0.25 W for the reference and 1 PPS jacks' 50 ohm ends: 0.11 W at the REF IN label's 3.3 V CMOS, a 5 V pulse at 10 % duty 0.05 W (the 0402's 62.5 mW was under the first; the CLAUDE_PCB.md audit, 2026-12-01); RCS0805 49.9 had 4 in stock; queried 2026-12-01"
  }
 }

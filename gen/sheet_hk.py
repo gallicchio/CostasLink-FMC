@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Housekeeping: the I2C bus from the carrier through a hot-swap buffer to two expanders (the module's slow control
+and status lines), the LEDs, and the 16-channel telemetry ADC."""
+from sch import *      # noqa: F401,F403
+import sch
+
+PAPER = "A2"
+TITLE = "expanders, telemetry, LEDs"
+G = 2.54
+# the telemetry channels: (series resistor, its input, shunt resistor or None, capacitor, what it reads)
+TEL = [("R1220", "R1221", "C1220", "the VCXO's control voltage, halved"),
+       ("R1222", None, "C1221", "the receive detector (AD8317)"),
+       ("R1224", None, "C1222", "the transmit detector (AD8317)"),
+       ("R1226", "R1227", "C1223", "the 12 V bus, /6.1"),
+       ("R1228", "R1229", "C1224", "the 5.5 V switcher, /3"),
+       ("R1230", "R1231", "C1225", "the 3.8 V switcher, /2"),
+       ("R1232", "R1233", "C1226", "5V0_RX, /3"),
+       ("R1234", "R1235", "C1227", "5V0_TX, /3"),
+       ("R1236", "R1237", "C1228", "the PA's 8 V, /4"),
+       ("R1238", None, "C1229", "the 12 V eFuse's current monitor"),
+       ("R1240", None, "C1230", "the jack eFuse's current monitor"),
+       ("R1242", None, "C1231", "the transmit mast feed's current"),
+       ("R1244", None, "C1232", "the receive mast feed's current"),
+       ("R1246", "TH1233", "C1233", "an NTC: temperature"),
+       ("R1248", "TH1234", "C1234", "an NTC: temperature"),
+       ("R1250", "TH1235", "C1235", "an NTC: temperature")]
+
+
+def i2c(x, y):
+    b = chip("U1205", x, y, pin="SCLIN")
+    for pin in ("SCLIN", "SDAIN"):
+        q = xy(b, pin)
+        W(q, (q[0] - 6 * G, q[1]))
+        port(q[0] - 6 * G, q[1], netof("U1205", pin), face="left")
+    q = xy(b, "EN")
+    n = (q[0] - 4 * G, q[1])
+    W(q, n)
+    down("R1207", n[0], n[1], drop=0.0, text="left")
+    e = ser("R1206", n[0], n[1], dx=-1, lead=G, text="above")
+    W(e, (e[0], e[1] - G))
+    flag("3V3_D", e[0], e[1] - G)
+    tag(n[0] + G, n[1], "I2C_EN", size=0.8)
+    q = xy(b, "READY")
+    n = (q[0] + 4 * G, q[1])
+    W(q, n)
+    e = ser("R1208", n[0], n[1], lead=0.0, text="below")
+    W(e, (e[0], e[1] - G))
+    flag("3P3VAUX", e[0], e[1] - G)
+    tag(q[0] + G, q[1], "I2C_READY", up=False, size=0.8)
+    decouple(b, ["VCC"], ["C1206"], side=+1)
+    about(b, "TCA4307, a hot-swap I2C buffer, powered from the carrier's 3.3 V AUX (up before anything on the "
+             "module).\n"
+             "- It joins the carrier's bus (FMC_SCL/SDA, which the identity EEPROM is on) to the module's (the two "
+             "expanders) only while EN is high: EN is the module's 3.3 V logic rail through 1k/100k. Unpowered, "
+             "its pins are high impedance, so a module that is off does not hold the carrier's bus.", cols=52,
+          dx=-30.0)
+    return b
+
+
+def expander(ref, x, y, caps, pulls, text):
+    """One TCA6408A with its SDA pin at (x, y): its bus pins wired by the caller; RESET, ADDR; each line out to the
+    right, with the pull-up or pull-down `pulls` gives it (line name -> resistor) lying on the line."""
+    u = chip(ref, x, y, pin="SDA")
+    decouple(u, ["VCCP", "VCCI"], caps, side=+1)
+    grounds(u, ["6", "17"])
+    for k in range(8):
+        pin = "P%d" % k
+        q = xy(u, pin)
+        net = netof(ref, pin)
+        r = pulls.get(net)
+        if r is None:
+            W(q, (q[0] + 4 * G, q[1]))
+            port(q[0] + 4 * G, q[1], net, face="right", size=1.0)
+            continue
+        n = (q[0] + 3 * G, q[1])
+        W(q, n)
+        e = ser(r, n[0], n[1], lead=0.0, text="above")
+        other = far_net(r, net)
+        if other == "GND":
+            gnd(e[0], e[1], rot=90)
+        else:
+            flag(other, e[0], e[1], rot=90)
+        if net.startswith("EXP_P"):
+            tag(q[0] + G, q[1], net, up=False, size=0.8)
+        else:
+            port(n[0], n[1], net, face="up", size=0.7)
+    about(u, text, cols=46, dy=2 * G)
+    return u
+
+
+def leds(x, y):
+    """Four LEDs: power, the two synthesizers' lock, a status line. Three share a cathode line that the inverter
+    switches off; the fourth is the expander's own line."""
+    cols = [("R1211", "D1211", "3V3_D", "power"), ("R1212", "D1212", "LD_RX", "receive LO locked"),
+            ("R1213", "D1213", "LD_TX", "transmit LO locked"), ("R1214", "D1214", "3V3_D", "status")]
+    ys = []
+    for k, (r, d, src, what) in enumerate(cols):
+        xc = x + k * 10 * G
+        t, b = V(r, xc, y, text="right")
+        if is_supply(src):
+            W(t, (t[0], t[1] - G))
+            flag(src, t[0], t[1] - G)
+        else:
+            W(t, (t[0], t[1] - 2 * G))
+            port(t[0], t[1] - 2 * G, src, face="up", shape="input", size=1.0)
+        a, kk = V(d, xc, b[1] + 2 * G + 3.81, text="right", flip=True)
+        W(b, a)
+        port(xc, b[1] + G, netof(d, "2"), face="right", size=0.7)
+        ys.append(kk)
+    yk = ys[0][1] + 3 * G
+    for kk in ys[:3]:
+        W(kk, (kk[0], yk))
+    W((ys[0][0], yk), (ys[2][0], yk))
+    W(ys[3], (ys[3][0], ys[3][1] + 2 * G))
+    port(ys[3][0], ys[3][1] + 2 * G, "LED_STAT_K", face="down", size=1.0)
+    inv = chip("U1210", ys[2][0] + 14 * G, yk, pin="Y", mirror="y")
+    W(xy(inv, "Y"), (ys[2][0], yk))
+    tag(ys[1][0] + G, yk, "LED_K", up=False, size=0.8)
+    q = xy(inv, "A")
+    n = (q[0] + 3 * G, q[1])
+    W(q, n)
+    e = ser("R1205", n[0], n[1], lead=0.0, text="below")
+    W(e, (e[0], e[1] - G))
+    flag("3V3_D", e[0], e[1] - G)
+    port(n[0], n[1], "LED_EN", face="up", shape="input", size=0.8)
+    decouple(inv, ["VCC"], ["C1210"], side=+1)
+    finish(inv)
+    about(inv, "The LEDs: power, the two synthesizers' lock detect, and a status line of the expander's. Three "
+               "share a cathode line that this open-drain inverter pulls low while LED_EN is high: on at "
+               "power-up (LED_EN pulled up), off from software for quiet measurements. About 1 mA each.", cols=50,
+          dy=2 * G, dx=-40.0)
+
+
+def telemetry(x, y):
+    u = chip("U1220", x, y, pin="Ch0")
+    for k, (rs, rsh, cf, what) in enumerate(TEL):
+        q = xy(u, "Ch%d" % k)
+        n = (q[0] - 10 * G, q[1])
+        W(n, q)
+        net = netof("U1220", "Ch%d" % k)
+        src = far_net(rs, net)
+        a, b = H(rs, n[0] - 2 * G - 3.81, q[1], text="above")
+        W(b, n)
+        if src == "TEL_REF" or not is_supply(src):
+            W(a, (a[0] - 2 * G, a[1]))
+            port(a[0] - 2 * G, a[1], src, face="left", shape="input", size=1.0)
+        else:
+            W(a, (a[0] - G, a[1]), (a[0] - G, a[1] - G))
+            flag(src, a[0] - G, a[1] - G)
+        down(cf, n[0] + 4 * G, q[1], drop=0.0)
+        if rsh:
+            down(rsh, n[0], q[1], drop=0.0, text="left")
+        tag(n[0] + 6 * G, q[1], net, size=0.7)
+    mx, ai = xy(u, "MXO"), xy(u, "AINP")
+    xm = mx[0] + 3 * G
+    W(mx, (xm, mx[1]), (xm, ai[1]), ai)
+    W((xm, ai[1]), (xm + 4 * G, ai[1]))
+    down("C1243", xm + 4 * G, ai[1], drop=0.0)
+    tag(xm, mx[1], "TEL_MUX", size=0.8)
+    rp = xy(u, "REFP")
+    n = (rp[0] + 4 * G, rp[1])
+    W(rp, n)
+    down("C1242", n[0], n[1], drop=0.0)
+    e = ser("R1260", n[0], n[1], lead=G, text="above")
+    W(e, (e[0], e[1] - G))
+    flag("2V5", e[0], e[1] - G)
+    port(rp[0] + G, rp[1], "TEL_REF", face="up", size=0.7)
+    for pin in ("CS", "SCLK", "SDI", "SDO"):
+        q = xy(u, pin)
+        W(q, (q[0] + 4 * G, q[1]))
+        port(q[0] + 4 * G, q[1], netof("U1220", pin), face="right", shape="output" if pin == "SDO" else "input",
+             size=1.0)
+    decouple(u, ["21", "32"], ["C1240"], side=-1, rise=5 * G)
+    decouple(u, ["28"], ["C1241"], side=+1)
+    grounds(u, ["1", "22", "27", "33"])
+    finish(u)
+    about(u, "ADS7953, a 16-channel 12-bit ADC: what the module reports about itself.\n"
+             "- 0 to 2.5 V (its reference is the 2.5 V rail through 10 ohm and 10 uF); the rails come in divided, "
+             "each channel through its resistor and 10 nF.\n"
+             "- Ch0 the VCXO's control, Ch1 and Ch2 the two detectors, Ch3 to Ch8 the rails, Ch9 to Ch12 the "
+             "eFuses' current monitors, Ch13 to Ch15 three NTC thermistors (10k over 10k NTC from TEL_REF).\n"
+             "- The multiplexer's output feeds its own input through 470 pF.", cols=56, dy=4 * G)
+
+
+def draw(c):
+    title(25.4, 27.94, "Housekeeping: the I2C expanders, the LEDs, the telemetry ADC")
+    b = i2c(76.2, 76.2)
+    so, do = xy(b, "SCLOUT"), xy(b, "SDAOUT")
+    e1 = expander("U1200", 228.6, 106.68, ["C1200", "C1201"], {},
+                  "TCA6408A at I2C address 0x20: the module's control lines.\n"
+                  "- P0, P1: the self-test switch. P2: LOOP_SEL. P3: PA_EN. P4: LED_EN. P5: REF_SEL. P6: CLK_SEL. "
+                  "P7: the status LED.\n"
+                  "- Every line is an input until software sets it: each has its resting level from its own "
+                  "resistor (the PA and the mast feeds off, the switches at rest).")
+    e2 = expander("U1201", 228.6, 106.68 + 48 * G, ["C1202", "C1203"],
+                  {"FLT_N": "R1204", "EXP_P5": "R1201", "EXP_P6": "R1202", "EXP_P7": "R1203"},
+                  "TCA6408A at 0x21: the mast feeds and the status inputs.\n"
+                  "- P0, P1: the two mast feeds' enables. P2: FLT_N, every eFuse's fault (open drain, pulled up). "
+                  "P3, P4: the two synthesizers' lock detect (also the LEDs). P5 to P7 spare, pulled down.")
+    # the module's bus: SCL and SDA to both expanders, pulled up at the buffer
+    xs, xd = so[0] + 20 * G, so[0] + 10 * G
+    W(so, (xs, so[1]))
+    W(do, (xd, do[1]))
+    up("R1209", so[0] + 4 * G, so[1], rise=0.0, text="right")
+    tag(so[0] + 7 * G, so[1], "HK_SCL", size=0.8)
+    tag(do[0] + 2 * G, do[1], "HK_SDA", up=False, size=0.8)
+    ys, yd = [], []
+    for e in (e1, e2):
+        s_, d_ = xy(e, "SCL"), xy(e, "SDA")
+        W((xs, s_[1]), s_)
+        W((xd, d_[1]), d_)
+        ys.append(s_[1])
+        yd.append(d_[1])
+        q = xy(e, "RESET")
+        W(q, (q[0] - G, q[1]))
+        port(q[0] - G, q[1], "EXP_RST_N", face="up", size=0.7)
+        finish(e)
+    W((xs, so[1]), (xs, max(ys)))
+    W((xd, do[1]), (xd, max(yd)))
+    # SDA's pull-up lying to the left of its line down to the expanders (standing on the line, it would cross SCL)
+    yp = do[1] + 2 * G
+    e = ser("R1210", xd, yp, lead=0.0, text="below")
+    W(e, (e[0], e[1] - G))
+    flag("3V3_D", e[0], e[1] - G)
+    # the expanders' reset: pulled up, nothing drives it (a place to reset them from a test clip)
+    q = xy(e1, "RESET")
+    n = (q[0] - 4 * G, q[1])
+    W((q[0] - G, q[1]), n)
+    e = ser("R1200", n[0], n[1], dx=-1, lead=0.0, text="above")
+    W(e, (e[0], e[1] - G))
+    flag("3V3_D", e[0], e[1] - G)
+    finish(b)
+    leds(76.2, 330.2)
+    telemetry(431.8, 76.2)

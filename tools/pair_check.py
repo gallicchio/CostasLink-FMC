@@ -16,6 +16,18 @@ tracks and vias:
     more is the gate (a 10 mm pair with 2 mm of ends at each end);
   - the delay, at 5.94 ps/mm on an outer layer and 7.07 ps/mm inside.
 
+  - what stands beside the pair (rev B): the nearest copper of any other net on the pair's own layers, and how
+    much of the pair has such copper nearer than NEAR_MM (the transmit bus's pairs are 0.30 mm apart by design,
+    1.8 % of crosstalk; nearer is not designed). More than NEAR_MAX_MM
+    of it fails: a pair is a pair only while its two legs see the same neighbours, and a track run along one
+    leg for centimetres is a third conductor in it;
+  - the nearest ground via to each of the pair's own vias (where the pair changes layer its common-mode return
+    changes plane, and the planes are joined only where there is a ground via): reported, over GNDVIA_MM fails.
+
+The fast ADC's two inputs are not in the model's list (the two legs of each leave their amplifier on opposite sides
+of it and are a pair only from where they meet: gen/fastpath.py adc()). They are judged on their inside layer alone:
+the same length there within 0.10 mm, and 90 % or more of it coupled.
+
 Then, group by group, the spread of the pairs' delays; and the two LOs' legs (synthesizer pin, series capacitor, mixer
 pin: not coupled lines, but the two legs' copper within 0.10 mm). Writes <board's directory>/checks/pairs.json for the shipped
 board.
@@ -40,8 +52,18 @@ LIMIT_MM = 0.10
 LO_LEGS = [("LO_TX", ("RFA_N_TX", "LO_TX_P"), ("RFA_P_TX", "LO_TX_N")), ("LO_RX", ("RFA_N_RX", "LO_RX_P"), ("RFA_P_RX", "LO_RX_N"))]
 LO_HZ = 5.8e9
 COUPLED_MIN = 0.60
+# The transmit bus's own pairs run 0.30 mm apart: 1.8 % of a pair's swing on its neighbour's near end and under
+# 0.5 % at the far end of 49 mm with a 100 ps edge (sim/pair_xsec.py crosstalk("F", 0.15, 0.15, 0.30)). Nearer than
+# that for more than a few millimetres is not designed.
+NEAR_MM = 0.25
+NEAR_MAX_MM = 5.0
+GNDVIA_MM = 2.5
+RETURN_MM = 1.5                      # every RF or fast net's via: a ground via this near (rev B)
+ADC_INPUTS = [("ADC_A", "ADC_AP", "ADC_AN"), ("ADC_B", "ADC_BP", "ADC_BN")]
+ADC_COUPLED_MIN = 0.90
 GROUPS = [("the transmit pairs, connector to resistor array", r"^TX[IQ]\d$"),
-          ("the window and sign comparators' pairs", r"^([IQ]W\d|SGN_I)$"),
+          ("the window comparators' pairs", r"^[IQ]W\d$"),
+          ("the sign comparator's pair", r"^SGN_I$"),
           ("the detectors' pairs", r"^DET_[AB](_HI)?$"),
           ("the demodulator's I and Q", r"^DEM_[IQ]$"),
           ("the reference clock to the carrier", r"^REF_CLK$")]
@@ -68,9 +90,61 @@ def main():
     for x1, y1, x2, y2, w, lay, net in re.findall(
             r'\(segment\s+\(start ([-\d.]+) ([-\d.]+)\)\s+\(end ([-\d.]+) ([-\d.]+)\)\s+\(width ([\d.]+)\)\s+(?:\(locked yes\)\s+)?\(layer "([^"]+)"\)\s+\(net "([^"]*)"\)', s):
         segs.setdefault(net, []).append((lay, (float(x1), float(y1)), (float(x2), float(y2)), float(w)))
-    vias = {}
+    vias, via_at = {}, {}
     for m in re.finditer(r'\(via\s+\(at ([-\d.]+) ([-\d.]+)\)(?:(?!\(via)[\s\S])*?\(net "([^"]*)"\)', s):
         vias[m.group(3)] = vias.get(m.group(3), 0) + 1
+        via_at.setdefault(m.group(3), []).append((float(m.group(1)), float(m.group(2))))
+    # every track by layer in 1 mm cells, to find what stands beside a pair
+    cells = {}
+    for net, ss in segs.items():
+        for lay, a, b, w in ss:
+            for cx in range(int(math.floor(min(a[0], b[0]) - 1)), int(math.floor(max(a[0], b[0]) + 1)) + 1):
+                for cy in range(int(math.floor(min(a[1], b[1]) - 1)), int(math.floor(max(a[1], b[1]) + 1)) + 1):
+                    cells.setdefault((lay, cx, cy), []).append((net, a, b, w))
+    vcells = {}
+    for net, vv in via_at.items():
+        for (x, y) in vv:
+            vcells.setdefault((int(math.floor(x)), int(math.floor(y))), []).append((net, x, y))
+    gnd_vias = via_at.get("GND", [])
+
+    def beside(mine, own):
+        """(nearest other copper mm, net, x, y, mm of these tracks with other copper nearer than NEAR_MM)"""
+        best, near = (9.0, "", 0.0, 0.0), 0.0
+        for lay, a, b, w in mine:
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            n = max(1, int(L / 0.1))
+            for i in range(n):
+                t = (i + 0.5) / n
+                p = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                d = 9.0
+                who = ""
+                for net2, a2, b2, w2 in cells.get((lay, int(math.floor(p[0])), int(math.floor(p[1]))), ()):
+                    if net2 in own:
+                        continue
+                    g = d_pt_seg(p, a2, b2) - w / 2 - w2 / 2
+                    if g < d:
+                        d, who = g, net2
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        for net2, x, y in vcells.get((int(math.floor(p[0])) + dx, int(math.floor(p[1])) + dy), ()):
+                            if net2 in own:
+                                continue
+                            g = math.hypot(p[0] - x, p[1] - y) - w / 2 - 0.225
+                            if g < d:
+                                d, who = g, net2
+                if d < best[0]:
+                    best = (d, who, p[0], p[1])
+                if d < NEAR_MM:
+                    near += L / n
+        return best + (near,)
+
+    def gnd_via_far(nets):
+        """the farthest that one of these nets' vias is from its nearest ground via (0 if they have no via)"""
+        far = 0.0
+        for n in nets:
+            for (x, y) in via_at.get(n, []):
+                far = max(far, min([math.hypot(x - gx, y - gy) for gx, gy in gnd_vias] or [99.0]))
+        return far
     model = json.load(open(os.path.join(ROOT, "build", "board_input.json")))
     pairs = [(n, p, q) for n, p, q in model["pairs"]] + [("DEM_I", "DEM_IHI", "DEM_ILO"), ("DEM_Q", "DEM_QHI", "DEM_QLO")]
     rows, bad = [], []
@@ -122,17 +196,68 @@ def main():
             why.append("%.2f mm between the legs" % d)
         if frac < COUPLED_MIN:
             why.append("%.0f %% coupled" % (100 * frac))
+        nb = beside(sp + sn, (pn, nn))
+        if nb[4] / 2 > NEAR_MAX_MM:
+            why.append("%.1f mm of it has another net's copper within %.2f mm (nearest %s, %.2f mm, at %.1f, %.1f)"
+                       % (nb[4] / 2, NEAR_MM, nb[1], nb[0], nb[2], nb[3]))
+        gv = gnd_via_far((pn, nn))
+        if gv > GNDVIA_MM:
+            why.append("a via of it is %.1f mm from the nearest ground via" % gv)
         if why:
             bad.append("%s: %s" % (name, "; ".join(why)))
         rows.append(dict(pair=name, mm=round((P["mm"] + N["mm"]) / 2, 2), between_legs_mm=round(d, 3),
                          between_legs_ps=round(abs(P["ps"] - N["ps"]), 2), ps=round((P["ps"] + N["ps"]) / 2, 1),
                          layers={k.replace(".Cu", ""): round(v, 1) for k, v in sorted(P["by"].items(), key=lambda t: -t[1])},
-                         vias_a_leg=P["vias"], coupled_pct=round(100 * frac), ok=not why))
-    print("%-9s %8s %10s %9s %8s %5s  %s" % ("pair", "length", "leg to leg", "", "delay", "vias", "layers (mm), coupled"))
+                         vias_a_leg=P["vias"], coupled_pct=round(100 * frac),
+                         nearest_other_mm=round(nb[0], 3), nearest_other=nb[1], near_mm=round(nb[4] / 2, 2),
+                         gnd_via_mm=round(gv, 2), ok=not why))
+    print("%-9s %8s %10s %9s %8s %5s  %s" % ("pair", "length", "leg to leg", "", "delay", "vias",
+                                            "layers (mm), coupled; nearest other copper, mm of the pair with it within "
+                                            "%.2f mm; its vias' farthest ground via" % NEAR_MM))
     for r in rows:
-        print("%-9s %6.2f mm %7.3f mm %6.2f ps %6.0f ps %4d   %s, %d %%%s" % (
+        print("%-9s %6.2f mm %7.3f mm %6.2f ps %6.0f ps %4d   %s, %d %%; %.2f mm (%s), %.1f mm; %s%s" % (
             r["pair"], r["mm"], r["between_legs_mm"], r["between_legs_ps"], r["ps"], r["vias_a_leg"],
-            " + ".join("%s %.1f" % kv for kv in r["layers"].items()), r["coupled_pct"], "" if r["ok"] else "   NOT A PAIR"))
+            " + ".join("%s %.1f" % kv for kv in r["layers"].items()), r["coupled_pct"],
+            r["nearest_other_mm"], r["nearest_other"] or "none within 1 mm", r["near_mm"],
+            ("%.1f mm" % r["gnd_via_mm"]) if r["vias_a_leg"] else "no via", "" if r["ok"] else "   NOT A PAIR"))
+    # the ADC's inputs: pairs on their inside layer only
+    adc_rows = []
+    for name, pn, nn in ADC_INPUTS:
+        sp = [t for t in segs.get(pn, []) if t[0].startswith("In")]
+        sn = [t for t in segs.get(nn, []) if t[0].startswith("In")]
+        if not sp or not sn:
+            continue                       # a board without them laid as pairs (before rev B) has nothing to judge
+        tot, cpl = [], []
+        for mine, other in ((sp, sn), (sn, sp)):
+            L_all = c_all = 0.0
+            for lay, a, b, w in mine:
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                L_all += L
+                want = GAP_FOR.get(round(w, 2))
+                if want is None or L == 0:
+                    continue
+                n = max(1, int(L / 0.1))
+                for i in range(n):
+                    t = (i + 0.5) / n
+                    p = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                    gap = min([d_pt_seg(p, a2, b2) - w / 2 - w2 / 2 for lay2, a2, b2, w2 in other if lay2 == lay] or [9.0])
+                    if abs(gap - want) <= 0.03:
+                        c_all += L / n
+            tot.append(L_all)
+            cpl.append(c_all)
+        frac = sum(cpl) / sum(tot)
+        d = abs(tot[0] - tot[1])
+        nb = beside(sp + sn, (pn, nn))
+        ok = d <= LIMIT_MM and frac >= ADC_COUPLED_MIN and nb[4] / 2 <= NEAR_MAX_MM
+        adc_rows.append(dict(pair=name, inside_mm=round(sum(tot) / 2, 2), between_legs_mm=round(d, 3),
+                             coupled_pct=round(100 * frac), nearest_other_mm=round(nb[0], 3), nearest_other=nb[1],
+                             near_mm=round(nb[4] / 2, 2), ok=ok))
+        print("%-9s inside: %.2f mm, %.3f mm between the legs, %d %% coupled; nearest other copper %.2f mm (%s), %.1f mm of "
+              "the pair with it within %.2f mm%s" % (name, sum(tot) / 2, d, 100 * frac, nb[0], nb[1] or "none within 1 mm",
+                                                     nb[4] / 2, NEAR_MM, "" if ok else "   NOT A PAIR"))
+        if not ok:
+            bad.append("%s: its inside run is not a pair (%.2f mm between the legs, %d %% coupled, %.1f mm beside other copper)"
+                       % (name, d, 100 * frac, nb[4] / 2))
     groups = {}
     for title, pat in GROUPS:
         v = [r for r in rows if re.match(pat, r["pair"])]
@@ -153,6 +278,23 @@ def main():
               "%.1f degrees of 5.8 GHz)%s" % (name, lp, ln, d, ps, lo_rows[-1]["degrees_at_5g8"], "" if lo_rows[-1]["ok"] else "   NOT EQUAL"))
         if not lo_rows[-1]["ok"]:
             bad.append("%s: %.2f mm between its legs" % (name, d))
+    # every via of every RF and fast net, pairs or not: a ground via within RETURN_MM (CLAUDE_PCB.md: a layer change
+    # gets a ground via within about 1.5 mm; rev B's audit found 34 of 79 such vias without one on the first route)
+    from netclass import RF_NETS, is_fast
+    far_vias = []
+    n_checked = 0
+    for n, pts in sorted(via_at.items()):
+        if n == "GND" or not (n in RF_NETS or is_fast(n)):
+            continue
+        for (x, y) in pts:
+            n_checked += 1
+            d = min([math.hypot(x - gx, y - gy) for gx, gy in gnd_vias] or [99.0])
+            if d > RETURN_MM:
+                far_vias.append("%s at (%.2f, %.2f): %.2f mm" % (n, x, y, d))
+    print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm%s"
+          % (n_checked, len(far_vias), RETURN_MM, (": " + "; ".join(far_vias[:12])) if far_vias else ""))
+    if far_vias:
+        bad.append("%d RF or fast vias without a ground via within %.1f mm" % (len(far_vias), RETURN_MM))
     for b in bad:
         print("FAIL  " + b)
     n_bad_pairs = sum(1 for r in rows if not r["ok"]) + sum(1 for b in bad if "no copper" in b)
@@ -160,7 +302,7 @@ def main():
           "%d LOs, %d with equal legs" % (len(pairs), len(pairs) - n_bad_pairs, LIMIT_MM, 100 * COUPLED_MIN,
                                          len(lo_rows), sum(1 for r in lo_rows if r["ok"])))
     if os.path.abspath(pcb) == os.path.abspath(BI.PCB):
-        json.dump(dict(pairs=rows, groups=groups, lo_legs=lo_rows, failures=bad), open(os.path.join(BI.CHECKS, "pairs.json"), "w"), indent=1)
+        json.dump(dict(pairs=rows, groups=groups, adc_inputs=adc_rows, lo_legs=lo_rows, failures=bad), open(os.path.join(BI.CHECKS, "pairs.json"), "w"), indent=1)
     sys.exit(1 if bad else 0)
 
 

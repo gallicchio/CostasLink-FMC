@@ -15,6 +15,7 @@ Order (CLAUDE_PCB.md section 5, "Layout order"):
   5. every other signal net, the shortest first;
   6. ground fills on all six layers, the inner signal layers' fills last.
 """
+import json
 import math
 import os
 import sys
@@ -440,13 +441,13 @@ def _in_box(R, i, box):
     return b is not None and not (b[2] < box[0] or b[0] > box[2] or b[3] < box[1] or b[1] > box[3])
 
 
-def _via_hole_ok(R, x, y):
+def _via_hole_ok(R, x, y, apart=0.5):
     """A via's drill 0.5 mm or more from every other via's drill, and its hole 0.25 mm or more from every pad's drill
     (the jacks' 1.6 mm posts: DRC of build/trialE7 found twelve ground vias within 0.1 mm of them, the check having
     looked at vias only)."""
     for it in R.items:
         sh = getattr(it, "seg", None)
-        if sh and sh[0] == "via" and math.hypot(sh[1] - x, sh[2] - y) < 0.5:
+        if sh and sh[0] == "via" and math.hypot(sh[1] - x, sh[2] - y) < apart:
             return False
     for (dx, dy, dr) in getattr(R, "drills", ()):
         if math.hypot(dx - x, dy - y) < dr / 2 + RT.VIA[1] / 2 + 0.25 + 0.02:
@@ -1082,6 +1083,134 @@ def fan_chips(R, board, kind):
     return made
 
 
+def _gnd_via_fits(R, x, y):
+    """Would a ground via at (x, y) clear every other net's copper on every layer, every other hole, every lane?"""
+    k = R.g.k(x, y)
+    # 0.56 mm between via centres: a via's pad 0.2 mm from another net's drill (0.225 + 0.2 + 0.125; on the 0.1 mm
+    # grid a ground via came 0.54 mm from a comparator pair's via, 0.19 mm of hole clearance: build/fp2)
+    if any(R.g.keep[L][k] for L in range(RR.NL)) or not _via_hole_ok(R, x, y, apart=0.56):
+        return False
+    lifted = R.lift_near("GND", x, y, 1.0)
+    try:
+        return all(not R.g.g[(L, "via")][k] for L in range(RR.NL))
+    finally:
+        R.drop_ids(lifted)
+
+
+def paddle_rescue(R):
+    """Ground vias in an exposed paddle the via grid left nearly empty, judged by exact geometry at the board's own
+    clearance instead of by the grid's stamps: a hand-laid pair carries a 0.25 mm guard against other signals, and
+    a ground via is not one (2026-12-01: the ADL5380's paddle, 1.2 W, had no via at all; its I pair runs on In2
+    under the paddle's centre line, and the stamped guard covered every row the paddle has room for). Rows along
+    the paddle's edges, then columns, at the makers' 0.635 mm pitch. Returns {ref: vias added}."""
+    out = {}
+    have = {r: (k, f) for r, k, f in getattr(R, "ep_report", [])}
+    r = RT.VIA[0] / 2
+    for net, shape, ref in R.eps:
+        k, f = have.get(ref, (0, 0))
+        if not ref.startswith("U") or (k > 0 and 2 * k >= f):      # chips only (a connector's launch pads have
+            continue                                               # their own pattern), and only a paddle the grid
+                                                                   # left with none, or under half its vias
+        _, cx, cy, hw, hh, ang = shape
+        box = (cx - hw - 1.0, cy - hh - 1.0, cx + hw + 1.0, cy + hh + 1.0)
+        near = [i for i in range(len(R.items)) if _in_box(R, i, box)]
+        got = []
+        for off in (0.80, 0.75, 0.70):
+            ey, ex = min(off, hh - r), min(off, hw - r)
+            cand = [(cx + dx, cy + sy * ey) for sy in (-1, 1) for dx in (-0.635, 0.0, 0.635) if abs(dx) <= hw - r] + \
+                   [(cx + sx * ex, cy + dy) for sx in (-1, 1) for dy in (-0.635, 0.0, 0.635) if abs(dy) <= hh - r]
+            ok = []
+            for (x, y) in cand:
+                if any(math.hypot(x - a, y - b) < 0.6 for a, b in ok):
+                    continue
+                if R.g.novia[R.g.k(x, y)] or not _via_hole_ok(R, x, y, apart=0.56):
+                    continue
+                if _clear(R, net, near, [(x, y)], r, range(RR.NL), need=0.13):
+                    ok.append((x, y))
+            if len(ok) > len(got):
+                got = ok
+        for (x, y) in got:
+            R.via(net, x, y)
+        if got:
+            out[ref] = len(got)
+    return out
+
+
+def connector_grounds(R, board):
+    """A via in each of the FMC connector's ground pads (rev B). Until then the fan-out gave every signal pad of
+    the connector a via and no ground pad one: a ground pin reached the planes through the back's fill and whatever
+    stitching via stood nearest, up to 3.5 mm away (tools/pair_check.py, measuring from the comparator pairs' vias,
+    found it). The board's vias are filled and capped, so the via stands in the pad. After the signal pads' vias,
+    which have one place each. Returns (made, the pads where one did not fit)."""
+    fp = board.FindFootprintByReference("J101")
+    made, miss = 0, []
+    for p in fp.Pads():
+        if p.GetNetname() != "GND" or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+            continue
+        x, y = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+        if _gnd_via_fits(R, x, y):
+            R.via("GND", x, y)
+            made += 1
+        else:
+            miss.append(p.GetNumber())
+    return made, miss
+
+
+def _pair_nets(R):
+    """The nets laid as pairs: the model's (tools/pair_check.py judges those), the demodulator's and the ADC's inputs."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_pairs = json.load(open(os.path.join(root, "build", "board_input.json")))["pairs"]
+    return ({n for pr in model_pairs for n in pr[1:]}
+            | {"DEM_IHI", "DEM_ILO", "DEM_QHI", "DEM_QLO", "ADC_AP", "ADC_AN", "ADC_BP", "ADC_BN"}) & set(R.by_net)
+
+
+def _return_nets(R):
+    """The pairs, and every RF and fast net (rev B: CLAUDE_PCB.md asks a ground via within about 1.5 mm of every
+    layer change of a fast or RF line, not only of the pairs'; the audit found 34 of 79 such vias without one)."""
+    return _pair_nets(R) | {n for n in R.by_net if n in RF_NETS or is_fast(n)}
+
+
+def return_vias(R, pair_nets, want=1.5, ring=(0.75, 0.9, 1.05, 1.2, 1.35, 1.5)):
+    """A ground via within `want` mm of every via of a pair (rev B): where a pair changes layer its common-mode
+    return changes plane, and the planes meet only at a ground via. After routing, so it takes no net's place:
+    for each such via with no ground via that near, the nearest free spot on rings round it. Returns (made, the
+    vias still without one)."""
+    gnd = [(it.seg[1], it.seg[2]) for it in R.items if getattr(it, "seg", None) and it.seg[0] == "via" and it.net == "GND"]
+    made, left = 0, []
+    for net in sorted(pair_nets):
+        for i in R.by_net.get(net, []):
+            it = R.items[i]
+            sh = getattr(it, "seg", None)
+            if not sh or sh[0] != "via":
+                continue
+            x, y = sh[1], sh[2]
+            if any(math.hypot(x - gx, y - gy) <= want for gx, gy in gnd):
+                continue
+            done = False
+            box = (x - want - 1.0, y - want - 1.0, x + want + 1.0, y + want + 1.0)
+            near = [k for k in range(len(R.items)) if _in_box(R, k, box)]
+            for r in ring:
+                for j in range(24):
+                    a = j * math.pi / 12
+                    vx, vy = round((x + r * math.cos(a)) / 0.05) * 0.05, round((y + r * math.sin(a)) / 0.05) * 0.05
+                    if not (1.0 < vx < F.L - 1.0 and 1.0 < vy < F.W - 1.0) or not _gnd_via_fits(R, vx, vy):
+                        continue
+                    # ... and by exact geometry at each net's own clearance: the grid's stamps are good to its
+                    # 0.1 mm pitch, and an RF line asks 0.2 mm (build/fp7: two such vias 0.175 mm from their lines)
+                    if not _clear(R, "GND", near, [(vx, vy)], RT.VIA[0] / 2, range(RR.NL), need=0.13):
+                        continue
+                    R.via("GND", vx, vy)
+                    gnd.append((vx, vy))
+                    made += 1
+                    done = True
+                    break
+                if done:
+                    break
+            if not done:
+                left.append("%s (%.1f, %.1f)" % (net, x, y))
+    return made, left
+
+
 def stitch(R, pitch=2.0):
     """Ground vias on a grid wherever one fits on every layer (CLAUDE_PCB.md section 5: fill unused area with ground on
     every layer and stitch the layers together; a fill no via reaches is an island)."""
@@ -1635,8 +1764,9 @@ def build(board, fps, data):
                 for fp in board.GetFootprints() for p in fp.Pads()
                 if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)]
     # the fiducials' clear ring: no copper, no via (their 3 mm mask openings had tracks and a via in them)
-    for fx, fy in F.FIDUCIALS:
-        R.keepout(fx - 2.0, fy - 2.0, fx + 2.0, fy + 2.0, [0], via=True)    # 1.6 mm ring + a 0.6 mm bus's half
+    for fx, fy, side in [(fx, fy, side) for fx, fy in F.FIDUCIALS for side in (pcbnew.F_Cu, pcbnew.B_Cu)]:
+        if side == pcbnew.F_Cu:                     # 1.6 mm ring + a 0.6 mm bus's half, on both outer layers
+            R.keepout(fx - 2.0, fy - 2.0, fx + 2.0, fy + 2.0, [0, RR.NL - 1], via=True)
         z = pcbnew.ZONE(board)
         z.SetIsRuleArea(True)
         z.SetDoNotAllowZoneFills(True)
@@ -1644,7 +1774,7 @@ def build(board, fps, data):
         z.SetDoNotAllowVias(True)
         z.SetDoNotAllowPads(False)
         z.SetDoNotAllowFootprints(False)
-        z.SetLayer(pcbnew.F_Cu)
+        z.SetLayer(side)
         ol = z.Outline()
         ol.NewOutline()
         for k in range(32):
@@ -1740,6 +1870,10 @@ def build(board, fps, data):
                     for j in range(j0, j1 + 1):
                         row = j * R.g.nx
                         R.g.keep[L][row + i0:row + i1 + 1] = saved3[L][row + i0:row + i1 + 1]
+    # The buses' own pins give up their escape lanes before the buses are laid: a lane is the pin's net, and a
+    # switcher's supply pin whose lane touched its own input capacitor's pad counted as joined to it; the lanes were
+    # lifted later and the pin was left for the rip-up pass to join (DESIGN_NOTES.md 17.10).
+    lift_lanes(R, only=lambda n: n in BUSES)
     how = {}
     for net in BUSES:
         if net in R.by_net and R.unrouted(net):
@@ -1765,6 +1899,11 @@ def build(board, fps, data):
     # 2. ground: exposed pads; and the fine-pitch chips' fan-out, before the ground vias, which would otherwise take
     # its spots
     nv = R.ep_vias()
+    resc = paddle_rescue(R)
+    nv += sum(resc.values())
+    if resc:
+        say("copper: paddles the grid left short, given vias by exact geometry: %s"
+            % ", ".join("%s %d" % kv for kv in sorted(resc.items())))
     nf = fan_chips(R, board, kind)
     # A pad the windows do not let a bus reach (a bead on the back in a cluster of chips whose bands join: the
     # comparators' column, the baseband corner): the two faces opened for what is left of that bus, the inner layers
@@ -1789,6 +1928,14 @@ def build(board, fps, data):
         ", ".join(BUSES), ST.ROUTE[ST.POWER], sum(1 for n in BUSES if n in R.by_net and R.unrouted(n)), time.time() - t1,
         "; ".join("%s %s" % (n, how[n]) for n in BUSES if n in how)))
     say("copper: %d chip and connector pins given a via of their own" % nf)
+    ncg, cg_miss = connector_grounds(R, board)
+    say("copper: %d of the connector's ground pads given a via in the pad%s" % (
+        ncg, ("; none fitted in %d: %s" % (len(cg_miss), " ".join(cg_miss))) if cg_miss else ""))
+    # ... and a ground via beside each pair's own vias, while the places beside them are free (again after routing,
+    # for the vias the router adds to a pair's lead-in)
+    nrv0, rv_left0 = return_vias(R, _return_nets(R))
+    say("copper: %d ground vias beside the pairs' own vias%s" % (
+        nrv0, ("; no place within 1.5 mm of %d: %s" % (len(rv_left0), "; ".join(rv_left0[:20]))) if rv_left0 else ""))
     if os.environ.get("COSTASLINK_LINES_FIRST") == "2":
         # ... or after the chips' own fan-out, whose vias have one place each, and before the passives' and the ground
         # vias, which have several
@@ -1799,7 +1946,9 @@ def build(board, fps, data):
     say("copper: %d crowded passive pads given a via of their own" % npv)
     say("copper: %d chip ground pins tied in to their exposed pads" % ground_to_paddle(R, board, B))
     ng = ground_pad_vias(R, board, B) + R.fanout("GND", reach=2.0, skip_refs=R.ep_refs)
-    say("copper: %d vias in exposed pads, %d ground vias beside the pads" % (nv, ng))
+    short = ["%s %d of %d" % (r, k, f) for r, k, f in getattr(R, "ep_report", []) if k < f]
+    say("copper: %d vias in exposed pads, %d ground vias beside the pads%s" % (
+        nv, ng, ("; paddles short of the standard grid: " + ", ".join(short)) if short else ""))
     R.freeze_vias()
     if os.environ.get("COSTASLINK_ISLANDS", "0") == "1":
         t1 = time.time()
@@ -1946,6 +2095,9 @@ def build(board, fps, data):
     gj, gl = ground_leftovers(R)
     say("copper: %d ground pads that no via or track reached joined by a track%s" % (
         gj, ("; left to the fills: " + " ".join(gl[:40])) if gl else ""))
+    nrv, rv_left = return_vias(R, _return_nets(R))
+    say("copper: %d more ground vias beside the pairs' own vias after routing%s" % (
+        nrv, ("; no place within 1.5 mm of %d: %s" % (len(rv_left), "; ".join(rv_left[:20]))) if rv_left else ""))
     say("copper: %d ground stitching vias" % stitch(R))
     ground_fills(R)
     for z in board.Zones():                       # no islands: a fill that no via reaches is removed

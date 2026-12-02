@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "CostasLink-FMC"
 TITLE = "CostasLink-FMC"
 TAGLINE = "One low-latency 5 to 6 GHz radio link with detector inputs and trigger outputs, on an FMC card"
-REV = "A"
+REV = "B"          # rev A is the earlier board, CostasLink-PYNQ-Z2 (DESIGN_NOTES.md 19)
 DATE = "2026-11-25"
 AUTHORS = "Jason Gallicchio and Claude"
 LICENCE = "Hardware CERN-OHL-P-2.0, software MIT"
@@ -13,6 +13,7 @@ HW = os.path.join(ROOT, "hardware")
 PCB = os.path.join(HW, NAME + ".kicad_pcb")
 SCH = os.path.join(HW, NAME + ".kicad_sch")
 CHECKS = os.path.join(HW, "checks")
+NETLIST = os.path.join(CHECKS, "netlist.net")     # KiCad's netlist of the drawn schematic (gen/draw.py)
 RELEASE = os.path.join(ROOT, "mfg", "release")
 import stack as _ST                                                     # noqa: E402
 PCB_LAYERS = _ST.N                      # gen/stack.py: eight on JLC08161H-7628 (six on JLC06161H-7628 with COSTASLINK_LAYERS=6)

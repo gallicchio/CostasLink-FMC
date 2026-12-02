@@ -260,6 +260,16 @@ class Router:
                 if z.GetDoNotAllowVias():
                     self.keepout(x0 - m, y0 - m, x1 + m, y1 + m, [], via=True)
             bars = ring_bars(fp, self.B)
+            # a footprint's exposed ground pads first: the small ground pads some makers draw over a paddle (TI's
+            # DSC0010J: paste windows and via spots, each a pad numbered as the paddle) are the paddle, and must not
+            # keep its own vias out (2026-12-01: the four TPS7A94s' paddles had no via at all)
+            ep_boxes = []
+            for pad in fp.Pads():
+                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and pad.GetNetname() == "GND" and self.pad_layers(pad):
+                    sh = self.pad_shape(pad, self.B)
+                    sz = pad.GetSize(pcbnew.F_Cu)
+                    if sh[0] == "rect" and min(pcbnew.ToMM(sz.x), pcbnew.ToMM(sz.y)) >= 1.5:
+                        ep_boxes.append((sh[1] - sh[3], sh[2] - sh[4], sh[1] + sh[3], sh[2] + sh[4]))
             for pad in fp.Pads():
                 if bars is not None:
                     # the can's ring: four bars of ground; vias may stand inside the can, not on the ring
@@ -302,7 +312,11 @@ class Router:
                         and min(shape[3], shape[4]) * 2 >= TAB_MIN):
                     self.tabs.append((pad, shape, fp.GetReference()))
                     continue
-                # no vias inside any other pad (SMD or through hole), nor touching it
+                # no vias inside any other pad (SMD or through hole), nor touching it; but a ground pad lying inside
+                # its footprint's paddle is part of the paddle
+                if net == "GND" and att == pcbnew.PAD_ATTRIB_SMD and any(
+                        x0 - 1e-6 <= x <= x1 + 1e-6 and y0 - 1e-6 <= y <= y1 + 1e-6 for x0, y0, x1, y1 in ep_boxes):
+                    continue
                 self._novia_shape(shape, VIA_KEEP)
         self.n_tab_vias = self.tab_vias()          # first, before any fence or fan-out via can stand in a tab
         print("copper: %d footprint rule areas, %d exposed pads, %d vias in %d smaller paddles and tabs"
@@ -316,29 +330,55 @@ class Router:
         datasheet pattern (1.0 mm gave 2 x 2: the design review); then the smaller paddles and
         tabs (tab_vias, made with the pads).  Returns the number made."""
         n = 0
+        self.ep_report = []
+
+        def free_at(net, x, y):
+            k = self.g.k(x, y)
+            if self.g.novia[k]:
+                return False
+            # ... and clear of every other net's copper on every layer: a via is a through via, and what
+            # was laid before this (a bus on the back, a hand-placed part's pad under the chip) is under
+            # the paddle too (2026-11-27: a paddle via landed on a bus's track on the back, build/diagV9)
+            lifted = self.lift_near(net, x, y, 1.0)
+            try:
+                return all(not self.g.g[(L, "via")][k] for L in range(R.NL))
+            finally:
+                self.drop_ids(lifted)
+
+        def grid(cx, cy, hw, hh, p, ins, ox=0.0, oy=0.0):
+            out = []
+            for c, h, o, ax in ((cx, hw, ox, 0), (cy, hh, oy, 1)):
+                m = max(1, int((2 * h - 2 * ins) / p + 1e-9) + 1)
+                pos = [c - (m - 1) * p / 2 + i * p + o * p for i in range(m)]
+                out.append([v for v in pos if abs(v - c) <= h - ins + 1e-9] or [c])
+            return [(x, y) for x in out[0] for y in out[1]]
+
         for net, shape, ref in self.eps:
             _, cx, cy, hw, hh, ang = shape
-            nx = max(1, int((2 * hw - 2 * inset) / pitch) + 1)
-            ny = max(1, int((2 * hh - 2 * inset) / pitch) + 1)
-            for i in range(nx):
-                for j in range(ny):
-                    x = cx - (nx - 1) * pitch / 2 + i * pitch
-                    y = cy - (ny - 1) * pitch / 2 + j * pitch
-                    k = self.g.k(x, y)
-                    if self.g.novia[k]:
-                        continue
-                    # ... and clear of every other net's copper on every layer: a via is a through via, and what
-                    # was laid before this (a bus on the back, a hand-placed part's pad under the chip) is under
-                    # the paddle too (2026-11-27: a paddle via landed on a bus's track on the back, build/diagV9)
-                    lifted = self.lift_near(net, x, y, 1.0)
-                    try:
-                        free = all(not self.g.g[(L, "via")][k] for L in range(R.NL))
-                    finally:
-                        self.drop_ids(lifted)
-                    if not free:
-                        continue
-                    self.via(net, x, y)
-                    n += 1
+            best = [q for q in grid(cx, cy, hw, hh, pitch, inset) if free_at(net, *q)]
+            full = len(grid(cx, cy, hw, hh, pitch, inset))
+            if len(best) < full:
+                # the standard grid is short (a pair under the chip, a part on the back): try the makers' own
+                # 0.635 mm pitch (the ADL5380's and ADL5375's evaluation boards: nine vias in a 2.08 mm paddle),
+                # nearer the paddle's edge, on and off the centre lines; keep whichever places the most
+                # (2026-12-01: the ADL5380's paddle had none, its I pair running on In2 along the centre line)
+                cands = [grid(cx, cy, hw, hh, 0.635, 0.35, ox, oy)
+                         for ox, oy in ((0.0, 0.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5))]
+                # ... and two rows (or two columns) at the paddle's edges, which a pair along its centre line clears
+                # (on the ADL5380 the 0.635 mm rows missed it by 0.01 mm)
+                ex, ey = hw - 0.35, hh - 0.35
+                xs = sorted({q[0] for q in grid(cx, cy, hw, hh, 0.635, 0.35)})
+                ys = sorted({q[1] for q in grid(cx, cy, hw, hh, 0.635, 0.35)})
+                cands.append([(x, cy + sy * ey) for x in xs for sy in (-1, 1)])
+                cands.append([(cx + sx * ex, y) for y in ys for sx in (-1, 1)])
+                for c in cands:
+                    got = [q for q in c if free_at(net, *q)]
+                    if len(got) > len(best):
+                        best = got
+            for x, y in best:
+                self.via(net, x, y)
+                n += 1
+            self.ep_report.append((ref, len(best), full))
         return n
 
     def tab_vias(self, spacing=0.75, margin=0.05):

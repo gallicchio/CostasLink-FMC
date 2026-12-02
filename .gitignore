@@ -23,5 +23,6 @@ __pycache__/
 # process ids of long runs
 *pids.txt
 
-# KiCad's per-user window state
+# KiCad's per-user window state, and its local history of every save
 *.kicad_prl
+.history/

@@ -30,33 +30,45 @@ import sexp                                                             # noqa: 
 import build_model                                                      # noqa: E402
 from model import PWR, GND, IN, OUT, IO, OD, PAS, ANA, NC, LVDS_IN, LVDS_OUT   # noqa: E402
 
-NAME = "CostasLink-FMC"
+import sch                                                              # noqa: E402
+import sch_sym                                                          # noqa: E402,F401  (fills sch.ARR)
+import sheet_io                                                         # noqa: E402
+import sheet_rx                                                         # noqa: E402
+import sheet_tx                                                         # noqa: E402
+import sheet_clocks                                                     # noqa: E402
+import sheet_adc                                                        # noqa: E402
+import sheet_dac                                                        # noqa: E402
+import sheet_det                                                        # noqa: E402
+import sheet_trig                                                       # noqa: E402
+import sheet_hk                                                         # noqa: E402
+import sheet_power                                                      # noqa: E402
+import sheet_fmc                                                        # noqa: E402
+
+NAME = sch.NAME
 HW = os.path.join(ROOT, "hardware")
 kisch.POWER_LIB = NAME
-ETYPE = {PWR: "power_in", GND: "power_in", IN: "input", LVDS_IN: "input", OUT: "output", LVDS_OUT: "output",
-         IO: "bidirectional", OD: "open_collector", PAS: "passive", ANA: "passive", NC: "no_connect"}
-# KiCad's own two-pin symbols, copied into the project's library under the project's name, so that the project
-# opens on a machine whose KiCad has no library tables set up (every symbol the sheets use is in hardware/lib).
-STOCK_FROM = {"R": "Device:R", "C": "Device:C", "L": "Device:L", "FB": "Device:FerriteBead", "D": "Device:D",
-              "LED": "Device:LED", "TH": "Device:Thermistor_NTC", "J": "Connector:Conn_Coaxial"}
-STOCK = {k: "%s:%s" % (NAME, v.split(":")[1]) for k, v in STOCK_FROM.items()}
-# a two-pin part's package -> KiCad's footprint
-FOOT = {("R", "0402"): "Resistor_SMD:R_0402_1005Metric", ("R", "0603"): "Resistor_SMD:R_0603_1608Metric",
-        ("C", "0402"): "Capacitor_SMD:C_0402_1005Metric", ("C", "0603"): "Capacitor_SMD:C_0603_1608Metric",
-        ("C", "0805"): "Capacitor_SMD:C_0805_2012Metric", ("C", "1206"): "Capacitor_SMD:C_1206_3216Metric",
-        ("FB", "0603"): "Inductor_SMD:L_0603_1608Metric", ("FB", "0402"): "Inductor_SMD:L_0402_1005Metric",
-        ("L", "0402"): "Inductor_SMD:L_0402_1005Metric", ("L", "0603"): "Inductor_SMD:L_0603_1608Metric",
-        ("L", "4020"): "Inductor_SMD:L_Changjiang_FNR4020S",       # a shielded 4 x 4 x 2 mm power inductor
-        ("D", "SMA"): "Diode_SMD:D_SMA", ("L", "1008"): "Inductor_SMD:L_1008_2520Metric",
-        ("R", "0805"): "Resistor_SMD:R_0805_2012Metric", ("LED", "0603"): "LED_SMD:LED_0603_1608Metric",
-        ("TH", "0402"): "Resistor_SMD:R_0402_1005Metric"}
+ETYPE, STOCK_FROM, STOCK, FOOT, foot, lib_id = sch.ETYPE, sch.STOCK_FROM, sch.STOCK, sch.FOOT, sch.foot, sch.lib_id
 PROJECT_FP = os.path.join(HW, "lib", NAME + ".pretty")   # footprints this board brings (rev A's, GPSDO's, drawn)
+# the root sheet as a block diagram: where each sheet's box stands (top-left, mm) and what it holds
+ROOT_AT = {"fmc": (25.4, 116.84), "io": (114.3, 53.34), "clocks": (203.2, 53.34), "power": (292.1, 53.34),
+           "tx": (114.3, 116.84), "rx": (203.2, 116.84), "adc": (292.1, 116.84),
+           "trig": (114.3, 180.34), "det": (203.2, 180.34), "dac": (292.1, 180.34), "hk": (25.4, 180.34)}
+ROOT_SAYS = {"fmc": "The carrier's connector: every signal and supply, and the identity EEPROM.",
+             "io": "The FPGA's slow lines into the module at 3.3 V; the SPI select decoder.",
+             "clocks": "TCXO or REF IN for the transmitter; the VCXO the receiver's loop steers; REF_CLK; VMID; 1 pps.",
+             "power": "12 V from the carrier or the jack; two switchers; a quiet regulator for every rail.",
+             "tx": "16 FPGA lines through the resistor network into the modulator; LO; PA; antenna; self-test tap.",
+             "rx": "Antenna, LNA, attenuator, demodulator and its LO, I/Q amplifiers, nine comparators to the FPGA.",
+             "adc": "Both baseband arms sampled at 80 MS/s for the FPGA's slow loops and for looking.",
+             "trig": "Four trigger outputs: 3.3 V into 50 ohm in about a nanosecond.",
+             "det": "Two detector inputs, each against a low and a high threshold, LVDS to the FPGA.",
+             "dac": "The comparators' thresholds and the modulator's carrier trims.",
+             "hk": "I2C expanders, LEDs, the 16-channel telemetry ADC."}
+# The sheets drawn by hand (gen/sheet_*.py with gen/sch.py's toolbox): name -> module. Whatever part of the model
+# none of them draws is drawn the first way, block by block, by Drawer below, until its sheet is written.
+NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("det", sheet_det), ("trig", sheet_trig), ("hk", sheet_hk)])
 
 
-def foot(ptype):
-    """The footprint's full name: a two-pin part's from its package, an IC's as its definition gives it."""
-    fp = ptype.footprint or ""
-    return fp if ":" in fp or not fp else FOOT[(ptype.prefix, fp)]
 TITLES = {"fmc": "the FMC connector and the identity EEPROM", "power": "power: every rail from the 12 V bus",
           "io": "where the FPGA's slow lines cross into the module", "synth": "the two synthesizers",
           "clocks": "references, the VCXO's loops, 1 pps, the ADC's clock", "tx": "the transmitter",
@@ -70,71 +82,16 @@ PITCH = 116.84
 STUB = 5.08
 
 
-UNIT_OF = {}                    # a symbol's lib id -> {pin number: unit}
-SIDE_OF = {}                    # a symbol's lib id -> {pin number: the side of the box it is on}
-SOURCES = set()                 # (part type's value, pin name): a regulator's output, drawn as a power output
+UNIT_OF, SIDE_OF, SOURCES, TRISTATE = sch.UNIT_OF, sch.SIDE_OF, sch.SOURCES, sch.TRISTATE
 DIR = {"left": (-1, 0), "right": (1, 0), "top": (0, -1), "bottom": (0, 1)}
-# outputs that release their line: a serial bus's data-out shared by several parts (the model's tristate_out), and
-# the LMG1025's OUTH, which is open while OUTL pulls low (its truth table), joined to OUTL as its data sheet says
-TRISTATE = {("LMG1025-Q1", "OUTH")}
 FLAGGED = set()                 # derived nodes already given a PWR_FLAG: one flag for the whole schematic
-
-
-def lib_id(ptype):
-    return "%s:%s" % (NAME, re.sub(r"[^A-Za-z0-9_+.-]", "_", ptype.value))
+flag = sch.flag_sym
 
 
 def define(ptype):
-    """A box symbol for an IC; for a connector, one unit per row of the connector, pins in position order."""
-    lid = lib_id(ptype)
-    if kisch.SYMS.has(lid):
-        return lid, UNIT_OF[lid]
-    unit_of = {}
-    if ptype.prefix == "J":
-        rows = collections.OrderedDict()
-        for p in ptype.pins:
-            rows.setdefault(re.match(r"[A-Za-z]*", p.num).group(0), []).append(p)
-        units = []
-        for ui, (row, pins) in enumerate(rows.items(), 1):
-            units.append(dict(right=[(p.num, p.name, "no_connect" if p.kind == NC else "passive") for p in pins]))
-            for p in pins:
-                unit_of[p.num] = ui
-        SIDE_OF[lid] = {p.num: "right" for p in ptype.pins}
-    else:
-        side = {"left": [], "right": [], "top": [], "bottom": []}
-        src = set()                         # a regulator's output drives its rail: one pin says so, its twins are passive
-        for p in ptype.pins:
-            where = ("top" if p.kind == PWR else "bottom" if p.kind == GND else
-                     "left" if p.kind in (IN, LVDS_IN, ANA, PAS) else "right")
-            et = "tri_state" if (ptype.value, p.name) in TRISTATE else ETYPE[p.kind]
-            if (ptype.value, p.name) in SOURCES:
-                et = "passive" if p.name in src else "power_out"
-                src.add(p.name)
-            side[where].append((p.num, p.name, et))
-            unit_of[p.num] = 1
-            SIDE_OF.setdefault(lid, {})[p.num] = where
-        units = [side]
-    kisch.make_box(lid, units, ref=ptype.prefix, value=ptype.value)
-    UNIT_OF[lid] = unit_of
-    return lid, unit_of
-
-
-def flag():
-    lid = NAME + ":PWR_FLAG"
-    if not kisch.SYMS.has(lid):
-        kisch.SYMS.define(lid, "\n".join([
-            '(symbol "PWR_FLAG"', '(power)', '(pin_numbers (hide yes))', '(pin_names (offset 0) (hide yes))',
-            '(exclude_from_sim no) (in_bom yes) (on_board yes)',
-            '(property "Reference" "#FLG" (at 0 1.905 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-            '(property "Value" "PWR_FLAG" (at 0 3.81 0) (effects (font (size 1.27 1.27))))',
-            '(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-            '(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))',
-            '(symbol "PWR_FLAG_0_0" (pin power_out line (at 0 0 90) (length 0) (name "pwr" (effects (font (size 1.27 1.27)))) '
-            '(number "1" (effects (font (size 1.27 1.27))))))',
-            '(symbol "PWR_FLAG_0_1" (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)) '
-            '(stroke (width 0) (type default)) (fill (type none))))',
-            '(embedded_fonts no)', ')']))
-    return lid
+    """The symbol and which unit each pin is in (gen/sch.py makes it)."""
+    lid = sch.define_connector(ptype) if ptype.prefix == "J" else sch.define(ptype)
+    return lid, UNIT_OF[lid]
 
 
 class Drawer:
@@ -142,11 +99,11 @@ class Drawer:
         paper = PAPER.get(block, paper)
         self.c, self.block = c, block
         self.s = kisch.Sch(NAME, block + ".kicad_sch", paper=paper,
-                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev="A", date="2026-11-25",
+                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev="B", date="2026-12-01",
                            company="Jason Gallicchio with Claude",
                            comments=["Drawn by gen/draw.py from the model (gen/blocks.py): a view, not the source",
                                      "CERN-OHL-P-2.0"])
-        self.inst = [i for i in c.parts.values() if i.block == block]
+        self.inst = [i for i in c.parts.values() if i.block == block and i.ref not in sch.DRAWN]
         self.is_supply = lambda n: n == "GND" or n in c.rails      # a node behind a ferrite is a labelled net
         self.drawn = set()
         self.flagged = set()        # filtered supply nodes already marked as driven (through their ferrite)
@@ -186,7 +143,7 @@ class Drawer:
         else:
             rot = {(1, 0): 0, (-1, 0): 180, (0, -1): 90, (0, 1): 270}[(dx, dy)]
             s.glabel(x2, y2, net, shape="passive", rot=rot)
-            if net in self.c.derived and net not in FLAGGED and inline is None:
+            if net in self.c.derived and net not in FLAGGED and net not in sch.FLAGS and inline is None:
                 FLAGGED.add(net)            # a node behind a ferrite: KiCad cannot see through the ferrite
                 s.sym(flag(), x2, y2, ref="#FLGD%02d" % len(FLAGGED), value="PWR_FLAG")   # once, on one sheet
 
@@ -312,7 +269,7 @@ def kicad_nets(path):
     return out
 
 
-def main():
+def main(only=None):
     c = build_model.build()
     os.makedirs(os.path.join(HW, "checks"), exist_ok=True)
     share = kienv.share()
@@ -338,11 +295,57 @@ def main():
         TRISTATE.add((c.parts[ref].type.value, pin))
     blocks = list(collections.OrderedDict((i.block, 1) for i in c.parts.values()))
     root = kisch.Sch(NAME, NAME + ".kicad_sch", paper="A3", title=NAME + ": one low-latency radio link on an FMC card",
-                     rev="A", date="2026-11-25", company="Jason Gallicchio with Claude",
+                     rev="B", date="2026-12-01", company="Jason Gallicchio with Claude",
                      comments=["Drawn by gen/draw.py from the model: a view, not the source", "CERN-OHL-P-2.0"])
     root.text(25.4, 25.4, NAME + ": the circuit, one sheet per block (drawn from the model, gen/blocks.py)", size=2.5, bold=True)
+    root.text(25.4, 33.0, "The fast path runs along the middle row: the FPGA's drive lines into the transmitter, the "
+              "antenna into the receiver and its nine comparators, back to the FPGA. Each sheet reads left to right.",
+              size=1.5)
     pinmaps = {}
+    problems = []
+    drawn_new = {}
+    # the nets KiCad's ERC would find no source for: the carrier's and the jack's supplies, whatever is made through
+    # an eFuse, an inductor or a ferrite, and ground; the hand-drawn sheets flag each once (gen/sch.py drive_flags())
+    sourced = {inst.net.get(p.num) for inst in c.parts.values() for p in inst.type.pins
+               if (inst.type.value, p.name) in SOURCES}
+    powered = {inst.net.get(p.num) for inst in c.parts.values() for p in inst.type.pins if p.kind == PWR}
+    sch.NEED = ({"GND"} | set(c.rails) | set(c.derived) | sch.FLAG_AS_RAIL | powered) - sourced - {None}
+    for name, mod in NEW.items():                        # the sheets drawn by hand, first: they say which parts are theirs
+        s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
+                      date="2026-12-01", company="Jason Gallicchio with Claude",
+                      comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source" % name,
+                                "CERN-OHL-P-2.0"])
+        sch.begin(s, c, name)
+        mod.draw(c)
+        flip = sch.reversed_parts()
+        if flip:                                         # draw it again with those parts' pin 1 at their pin-1 net
+            for r in [r for r, sh in sch.DRAWN.items() if sh == name]:
+                del sch.DRAWN[r]
+            sch.FLIP |= flip
+            s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
+                          date="2026-12-01", company="Jason Gallicchio with Claude",
+                          comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source"
+                                    % name, "CERN-OHL-P-2.0"])
+            sch.begin(s, c, name)
+            mod.draw(c)
+            left = sch.reversed_parts()
+            if left:
+                problems.append("%s: drawn turned round and still the other way: %s" % (name, " ".join(sorted(left))))
+        problems += sch.done()
+        drawn_new[name] = s
+        TITLES[name] = mod.TITLE
+    if only:
+        return drawn_new, problems
+    blocks = [b for b in blocks if b in drawn_new or any(i.block == b and i.ref not in sch.DRAWN for i in c.parts.values())]
+    blocks = [b for b in NEW if b in blocks] + [b for b in blocks if b not in NEW]
     for k, b in enumerate(blocks):
+        if b in drawn_new:
+            drawn_new[b].save(HW, is_root=False)
+            bx, by = ROOT_AT.get(b, (25.4 + (k % 5) * 76.2, 50.8 + (k // 5) * 63.5))
+            root.sheet(bx, by, 76.2, 30.48, TITLES.get(b, b), b + ".kicad_sch", k + 2)
+            if ROOT_SAYS.get(b):
+                root.note(bx + 1.27, by + 2.54, ROOT_SAYS[b], size=1.2, cols=48, w=73.66)
+            continue
         d = Drawer(c, b)
         s = d.run()
         def home(r):                                     # the sheet a rail's mark goes on: its regulator's
@@ -411,6 +414,7 @@ def main():
     # ---- the drawing against the model, pin by pin ----
     got = kicad_nets(net)
     bad = ["%s: footprint %s is not in KiCad's libraries" % m for m in missing]
+    bad += ["the drawing: " + p for p in problems]
     group = collections.defaultdict(set)                 # KiCad's net -> its pins
     for node, name in got.items():
         group[name].add(node)
@@ -469,5 +473,27 @@ def main():
     return 1 if bad else 0
 
 
+def preview(names):
+    """Draw the named hand-drawn sheets alone into build/sch_preview, print what done() found, and plot each to a PNG
+    to look at (python3 gen/draw.py --only io [rx ...])."""
+    import subprocess
+    global NEW
+    NEW = collections.OrderedDict((n, m) for n, m in NEW.items() if n in names)
+    sheets, problems = main(only=names)
+    out = os.path.join(ROOT, "build", "sch_preview")
+    os.makedirs(out, exist_ok=True)
+    for name, s in sheets.items():
+        path = s.save(out, is_root=True)
+        pdf = os.path.join(out, name + ".pdf")
+        kienv.run_cli(["sch", "export", "pdf", "-o", pdf, path])
+        subprocess.call(["pdftoppm", "-r", "110", "-png", "-singlefile", pdf, os.path.join(out, name)])
+    for p in problems:
+        print("  " + p)
+    print("%d sheets drawn into %s; %d problems" % (len(sheets), os.path.relpath(out, ROOT), len(problems)))
+    return 1 if problems else 0
+
+
 if __name__ == "__main__":
+    if "--only" in sys.argv:
+        sys.exit(preview(sys.argv[sys.argv.index("--only") + 1:]))
     sys.exit(main())

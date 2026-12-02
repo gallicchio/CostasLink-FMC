@@ -1,0 +1,24 @@
+# CostasLink-FMC_fru.bin, written by tools/fru_image.py; read back:
+# board area: Jason Gallicchio and Claude | CostasLink-FMC | B-000 | CostasLink-FMC rev B | costaslink-fmc-revB-fru-1; made 2026-12-01 00:00:00
+# DC load, output 0: 1.80 V (1.71 to 2.62 V), up to 100 mA
+# DC load, output 1: 3.30 V (3.13 to 3.46 V), up to 0 mA
+# DC load, output 2: 12.00 V (11.40 to 12.60 V), up to 1000 mA
+# VITA 57.1 FMC main definition: module single width, P1 LPC, P2 not fitted, clocks module to carrier; bank A signals 68
+# 182 bytes used of 256
+
+0000  01 00 00 01 00 0e 00 f0 01 0d 00 80 1d f8 db 4a
+0010  61 73 6f 6e 20 47 61 6c 6c 69 63 63 68 69 6f 20
+0020  61 6e 64 20 43 6c 61 75 64 65 ce 43 6f 73 74 61
+0030  73 4c 69 6e 6b 2d 46 4d 43 c5 42 2d 30 30 30 d4
+0040  43 6f 73 74 61 73 4c 69 6e 6b 2d 46 4d 43 20 72
+0050  65 76 20 42 d9 63 6f 73 74 61 73 6c 69 6e 6b 2d
+0060  66 6d 63 2d 72 65 76 42 2d 66 72 75 2d 31 c1 ba
+0070  02 02 0d 36 b9 00 b4 00 ab 00 06 01 00 00 00 00
+0080  64 00 02 02 0d 1f d0 01 4a 01 39 01 5a 01 00 00
+0090  00 00 00 00 02 02 0d f7 f8 02 b0 04 74 04 ec 04
+00a0  00 00 00 00 e8 03 fa 82 0b fc 7d a2 12 00 00 0c
+00b0  44 00 00 00 00 00 ff ff ff ff ff ff ff ff ff ff
+00c0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+00d0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+00e0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+00f0  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff

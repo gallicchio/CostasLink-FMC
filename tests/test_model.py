@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 import build_model                                                      # noqa: E402
 import lib                                                              # noqa: E402
-from model import PartType, Pin, Level, PWR, GND, IN, OUT, LVDS_OUT, CMOS_IN, CMOS_OUT   # noqa: E402
+from model import PartType, Pin, Level, PWR, GND, IN, OUT, ANA, LVDS_OUT, CMOS_IN, CMOS_OUT   # noqa: E402
 
 BUF = PartType("a 3.3 V CMOS buffer", [Pin(1, "A", IN, "VCC", **CMOS_IN), Pin(2, "Y", OUT, "VCC", **CMOS_OUT),
                                        Pin(3, "VCC", PWR), Pin(4, "GND", GND)],
@@ -105,6 +105,18 @@ def main():
         c.two("RT03", lib.R("100k"), "12P0V", "EN_X")
         c.two("CT03", lib.C("10n"), "EN_X", "GND")
     ok.append(case("a 6 V enable pulled up to 12 V", pulled_up, "over a pin's maximum", "sits at"))
+    # an amplifier on an always-on rail into a comparator whose rail follows VADJ (rev B, 2026-12-01: the arms' THS4541
+    # into the window comparators, about 18 mA into each input's clamp while the carrier's VADJ was off)
+    AMP = PartType("an always-on amplifier", [Pin(1, "OUT", ANA), Pin(2, "V+", PWR), Pin(3, "GND", GND)],
+                   supplies={"V+": dict(vmin=4.5, vmax=5.5, absmax=6.0)}, provisional=False)
+    CIN = PartType("a comparator's input", [Pin(1, "IN", ANA), Pin(2, "VCC", PWR), Pin(3, "GND", GND)],
+                   supplies={"VCC": dict(vmin=2.7, vmax=5.25, absmax=5.5)}, provisional=False)
+
+    def left_on(c):
+        c.add("UT09", AMP, OUT="XA09", GND="GND", **{"V+": "5V0_A"})
+        c.two("RT09", lib.R("22R"), "XA09", "XA09F")
+        c.add("UT10", CIN, IN="XA09F", VCC="3V3_CMP", GND="GND")
+    ok.append(case("an amplifier left on into a comparator that is off", left_on, "into an unpowered part", "VADJ off"))
     print("\n%d of %d faults caught" % (sum(ok), len(ok)))
     return 0 if all(ok) else 1
 
