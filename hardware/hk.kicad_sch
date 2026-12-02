@@ -1425,6 +1425,116 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "CostasLink-FMC:PWR_3V3_CMP"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "3V3_CMP"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_3V3_CMP_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_3V3_CMP_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "3V3_CMP"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "CostasLink-FMC:PWR_3V3_D"
 			(power)
 			(pin_numbers
@@ -1535,7 +1645,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "CostasLink-FMC:PWR_3V8_SW"
+		(symbol "CostasLink-FMC:PWR_5V0_A"
 			(power)
 			(pin_numbers
 				(hide yes)
@@ -1556,7 +1666,7 @@
 					(hide yes)
 				)
 			)
-			(property "Value" "3V8_SW"
+			(property "Value" "5V0_A"
 				(at 0 3.556 0)
 				(effects
 					(font
@@ -1582,7 +1692,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "PWR_3V8_SW_0_1"
+			(symbol "PWR_5V0_A_0_1"
 				(polyline
 					(pts
 						(xy -0.7620 1.2700)
@@ -1623,11 +1733,11 @@
 					)
 				)
 			)
-			(symbol "PWR_3V8_SW_1_1"
+			(symbol "PWR_5V0_A_1_1"
 				(pin power_in line
 					(at 0.00 0.00 90)
 					(length 0.00)
-					(name "3V8_SW"
+					(name "5V0_A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -1848,116 +1958,6 @@
 					(at 0.00 0.00 90)
 					(length 0.00)
 					(name "5V0_TX"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "CostasLink-FMC:PWR_5V5_SW"
-			(power)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Value" "5V5_SW"
-				(at 0 3.556 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "PWR_5V5_SW_0_1"
-				(polyline
-					(pts
-						(xy -0.7620 1.2700)
-						(xy 0.0000 2.5400)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.0000 0.0000)
-						(xy 0.0000 2.5400)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.0000 2.5400)
-						(xy 0.7620 1.2700)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "PWR_5V5_SW_1_1"
-				(pin power_in line
-					(at 0.00 0.00 90)
-					(length 0.00)
-					(name "5V5_SW"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4237,14 +4237,14 @@
 		(pin "1" (uuid "8e5f238b-1de7-7b5a-cac8-d3f26301b116"))
 		(pin "2" (uuid "78c2ae86-01d1-f3f8-6709-abd2e6adf99b"))
 		(instances (project "CostasLink-FMC" (path "/79ab2447-7def-d720-9719-3ace23c0c710" (reference "R1228") (unit 1)))))
-	(symbol (lib_id "CostasLink-FMC:PWR_5V5_SW") (at 391.1600 124.4600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-		(uuid "1436e16a-b7c1-0b1c-845a-9f070dee42d0")
+	(symbol (lib_id "CostasLink-FMC:PWR_5V0_A") (at 391.1600 124.4600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "62b0e0c4-b10d-2e82-4644-e7db81e68200")
 		(property "Reference" "#PWR" (at 391.1600 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "5V5_SW" (at 391.1600 120.6500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "5V0_A" (at 391.1600 120.6500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 391.1600 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 391.1600 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 391.1600 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "63ada039-a11c-0850-9852-b414106ee7d3"))
+		(pin "1" (uuid "859c9ae8-6268-1eb2-3e57-8399c1ccc02e"))
 		(instances (project "CostasLink-FMC" (path "/79ab2447-7def-d720-9719-3ace23c0c710" (reference "#PWR") (unit 1)))))
 	(symbol (lib_id "CostasLink-FMC:C") (at 416.5600 130.8100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "19ff90f1-dbc1-9070-6b11-1ad3ae614a3e")
@@ -4296,14 +4296,14 @@
 		(pin "1" (uuid "4f43cada-95ff-b9d8-352e-ce7f0fb4fc1a"))
 		(pin "2" (uuid "b8f55686-4209-d29d-f18d-4d0a461a7413"))
 		(instances (project "CostasLink-FMC" (path "/79ab2447-7def-d720-9719-3ace23c0c710" (reference "R1230") (unit 1)))))
-	(symbol (lib_id "CostasLink-FMC:PWR_3V8_SW") (at 391.1600 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
-		(uuid "53101666-1939-9e84-5079-ad5f41b00d7d")
+	(symbol (lib_id "CostasLink-FMC:PWR_3V3_CMP") (at 391.1600 137.1600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "fdefa8a9-03d1-1919-8a88-db255461a305")
 		(property "Reference" "#PWR" (at 391.1600 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Value" "3V8_SW" (at 391.1600 133.3500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "3V3_CMP" (at 391.1600 133.3500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 391.1600 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 391.1600 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 391.1600 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(pin "1" (uuid "9f9da182-1ef6-8438-ec4e-3af25e02f6e9"))
+		(pin "1" (uuid "6ee9b312-6b2d-5c3f-9c5e-09b6d750aca6"))
 		(instances (project "CostasLink-FMC" (path "/79ab2447-7def-d720-9719-3ace23c0c710" (reference "#PWR") (unit 1)))))
 	(symbol (lib_id "CostasLink-FMC:C") (at 416.5600 143.5100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "ddb6560e-c5c4-1ac9-02da-1920d4713786")
@@ -4978,7 +4978,7 @@
 	(text_box "The LEDs: power, the two synthesizers' lock\ndetect, and a status line of the expander's. Three\nshare a cathode line that this open-drain inverter\npulls low while LED_EN is high: on at power-up\n(LED_EN pulled up), off from software for quiet\nmeasurements. About 1 mA each." (exclude_from_sim no) (at 128.2700 374.6500 0) (size 44.4500 12.7000)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.00 1.00)) (justify left top)) (uuid "4112c8b9-691e-6b46-4273-44bc51621aee"))
-	(text_box "ADS7953, a 16-channel 12-bit ADC: what the module\nreports about itself.\n- 0 to 2.5 V (its reference is the 2.5 V rail through 10\n  ohm and 10 uF); the rails come in divided, each\n  channel through its resistor and 10 nF.\n- Ch0 the VCXO's control, Ch1 and Ch2 the two detectors,\n  Ch3 to Ch8 the rails, Ch9 to Ch12 the eFuses' current\n  monitors, Ch13 to Ch15 three NTC thermistors (10k over\n  10k NTC from TEL_REF).\n- The multiplexer's output feeds its own input through\n  470 pF." (exclude_from_sim no) (at 436.8800 287.0200 0) (size 52.0700 21.5900)
+	(text_box "ADS7953, a 16-channel 12-bit ADC: what the module\nreports about itself.\n- 0 to 2.5 V (its reference is the 2.5 V rail through 10\n  ohm and 10 uF); the rails come in divided, each\n  channel through its resistor and 10 nF.\n- In operation: the two detectors, the VCXO's control,\n  three temperatures (10k over a 10k NTC), the currents\n  from the FMC and the jack, the two mast feeds'\n  currents, the 12 V bus.\n- At bring-up: the PA's 8 V, 5V0_RX, 5V0_TX, 5V0_A,\n  3V3_CMP.\n- Not read: the switcher buses, the synthesizers' 3.3 V,\n  1V8_ADC, +/-2.5 V (probe them).\n- The multiplexer's output feeds its own input through\n  470 pF." (exclude_from_sim no) (at 436.8800 287.0200 0) (size 49.5300 27.9400)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.00 1.00)) (justify left top)) (uuid "17510c3e-5e68-3398-2352-e17ecf6ea458"))
 	(wire (pts (xy 76.2000 76.2000) (xy 60.9600 76.2000)) (stroke (width 0) (type default)) (uuid "868aa43e-c5a2-87ef-a667-c5e7cd6ddb70"))

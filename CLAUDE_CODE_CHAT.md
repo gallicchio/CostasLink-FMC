@@ -1692,3 +1692,22 @@ footprints if the routed board has room, otherwise dropped and recorded; the PA'
 no filter; test access: no jacks, the unmeasured rails onto the telemetry ADC where they fit. None fit: its 16
 channels are all used, so those rails are probed at their capacitors at bring-up. DESIGN_NOTES.md 19.2 items 7, 8,
 19 and 23.
+
+## Prompt 53 (2026-12-01, during Response 46)
+
+> Are the telemetry ADC's 16 channels being used for the 16 things that most need monitoring, or just the first 16
+> things that you thought of? Prioritize would would be best to monitor in operation, then for bring-up, then for
+> debugging unusual things.
+> [interrupted] Sorry, prioritize the channels that would be best to monitor in operation, then in bring-up, then
+> for debugging unusual things.
+
+### Response 53
+
+Ranked: eleven channels are what matters in operation (both detectors, the VCXO's control, three temperatures, the
+FMC's and the jack's currents, both mast feeds' currents, the 12 V bus), and all eleven were already there. Of the
+five left for bring-up, three were right (the PA's 8 V, 5V0_RX, 5V0_TX) and two were not: the two switcher buses,
+which a good regulator output already vouches for. Their channels now read 5V0_A (the threshold DACs disable their
+outputs below 5.0 V; the amplifiers and trigger drivers) and 3V3_CMP (whether the rails that follow VADJ came up, the
+likeliest surprise at bring-up). Left to a probe: the buses, the synthesizers' 3.3 V, the ADC's 1.8 V, +/-2.5 V (2.5 V
+is the ADC's own reference). The same channel numbers and parts, two resistors to other rails; the route under way
+does not have it, and the board will be routed again with it.

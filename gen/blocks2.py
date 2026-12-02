@@ -590,9 +590,17 @@ def housekeeping(c):
     c.two("R1214", R("1k"), "3V3_D", "LED3_A")
     c.add("D1214", lib.led(), **{"1": "LED_STAT_K", "2": "LED3_A"})
 
-    # telemetry: ADS7953, 16 channels, 0 to 2.475 V (the 2.5 V rail as its reference), on the serial bus
+    # telemetry: ADS7953, 16 channels, 0 to 2.475 V (the 2.5 V rail as its reference), on the serial bus. What they
+    # read, by what matters most (Jason, Prompt 53: operation first, then bring-up, then debugging):
+    # - in operation (11): the two detectors (received and transmitted level), the VCXO's control (the carrier loop
+    #   near a rail), the PA's, the demodulator's and the oscillators' temperatures, the current from the FMC's 12 V
+    #   (852 mA of its 1 A) and from the jack, each mast feed's current, the 12 V bus;
+    # - at bring-up (5): the PA's 8 V (also says the transmit enable works), 5V0_RX, 5V0_TX, 5V0_A (the threshold
+    #   DACs disable their outputs below 5.0 V) and 3V3_CMP (whether the rails that follow VADJ came up);
+    # - left to a probe: the two switcher buses (a good regulator output already says its bus is good; until rev B
+    #   they had channels 4 and 5), the synthesizers' 3.3 V, the ADC's 1.8 V, +/-2.5 V (2.5 V is the reference).
     chans = [("VCXO_VC", "10k", "10k"), ("RXDET_V", "1k", None), ("TXDET_V", "1k", None), ("12V_BUS", "51k", "10k"),
-             ("5V5_SW", "20k", "10k"), ("3V8_SW", "10k", "10k"), ("5V0_RX", "20k", "10k"), ("5V0_TX", "20k", "10k"),
+             ("5V0_A", "20k", "10k"), ("3V3_CMP", "10k", "10k"), ("5V0_RX", "20k", "10k"), ("5V0_TX", "20k", "10k"),
              ("8V0_PA", "30k", "10k"), ("ILM_20", "10k", None), ("ILM_35", "10k", None), ("ILM_MTX", "10k", None),
              ("ILM_MRX", "10k", None), ("NTC_PA", None, None), ("NTC_DEM", None, None), ("NTC_OSC", None, None)]
     conn = {"+VA": "3V3_A", "+VBD": "3V3_D", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",

@@ -12,8 +12,8 @@ TEL = [("R1220", "R1221", "C1220", "the VCXO's control voltage, halved"),
        ("R1222", None, "C1221", "the receive detector (AD8317)"),
        ("R1224", None, "C1222", "the transmit detector (AD8317)"),
        ("R1226", "R1227", "C1223", "the 12 V bus, /6.1"),
-       ("R1228", "R1229", "C1224", "the 5.5 V switcher, /3"),
-       ("R1230", "R1231", "C1225", "the 3.8 V switcher, /2"),
+       ("R1228", "R1229", "C1224", "5V0_A, the DACs and amplifiers, /3"),
+       ("R1230", "R1231", "C1225", "3V3_CMP, which follows VADJ, /2"),
        ("R1232", "R1233", "C1226", "5V0_RX, /3"),
        ("R1234", "R1235", "C1227", "5V0_TX, /3"),
        ("R1236", "R1237", "C1228", "the PA's 8 V, /4"),
@@ -21,9 +21,9 @@ TEL = [("R1220", "R1221", "C1220", "the VCXO's control voltage, halved"),
        ("R1240", None, "C1230", "the jack eFuse's current monitor"),
        ("R1242", None, "C1231", "the transmit mast feed's current"),
        ("R1244", None, "C1232", "the receive mast feed's current"),
-       ("R1246", "TH1233", "C1233", "an NTC: temperature"),
-       ("R1248", "TH1234", "C1234", "an NTC: temperature"),
-       ("R1250", "TH1235", "C1235", "an NTC: temperature")]
+       ("R1246", "TH1233", "C1233", "an NTC: the PA's temperature"),
+       ("R1248", "TH1234", "C1234", "an NTC: the demodulator's"),
+       ("R1250", "TH1235", "C1235", "an NTC: the oscillators'")]
 
 
 def i2c(x, y):
@@ -177,8 +177,10 @@ def telemetry(x, y):
     about(u, "ADS7953, a 16-channel 12-bit ADC: what the module reports about itself.\n"
              "- 0 to 2.5 V (its reference is the 2.5 V rail through 10 ohm and 10 uF); the rails come in divided, "
              "each channel through its resistor and 10 nF.\n"
-             "- Ch0 the VCXO's control, Ch1 and Ch2 the two detectors, Ch3 to Ch8 the rails, Ch9 to Ch12 the "
-             "eFuses' current monitors, Ch13 to Ch15 three NTC thermistors (10k over 10k NTC from TEL_REF).\n"
+             "- In operation: the two detectors, the VCXO's control, three temperatures (10k over a 10k NTC), "
+             "the currents from the FMC and the jack, the two mast feeds' currents, the 12 V bus.\n"
+             "- At bring-up: the PA's 8 V, 5V0_RX, 5V0_TX, 5V0_A, 3V3_CMP.\n"
+             "- Not read: the switcher buses, the synthesizers' 3.3 V, 1V8_ADC, +/-2.5 V (probe them).\n"
              "- The multiplexer's output feeds its own input through 470 pF.", cols=56, dy=4 * G)
 
 

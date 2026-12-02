@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-01T20:38:50")
+		(date "2026-12-01T21:40:57")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -46269,6 +46269,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R1230")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R869")
 				(pin "1")
 				(pintype "passive")
@@ -47308,11 +47313,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R1230")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "R330")
 				(pin "1")
 				(pintype "passive")
@@ -47369,6 +47369,11 @@
 			)
 			(node
 				(ref "FB1100")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1228")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -47885,11 +47890,6 @@
 				(ref "L320")
 				(pin "2")
 				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1228")
-				(pin "1")
 				(pintype "passive")
 			)
 			(node

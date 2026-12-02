@@ -1536,7 +1536,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 16 | every shunt's signal pad nearer its chip, checked after placing | done: the placer's model of the back mirrors y where KiCad mirrors x and turns, so back-side parts at 0 or 180 degrees stood reversed (58 of 132); `face_pins()` turns them on the written board, and cell_pads.py judges every shunt |
 | 17 | a ground via within about 1.5 mm of every layer change | the generator now places return vias for every fast and RF net (done); a gate for it to do |
 | 18 | a keep-out round a sensitive input | to do: the detector inputs against the trigger and switch nets |
-| 19 | test access (MMCX for monitors, rails at a glance) | decided (Prompt 52): no jacks; the unmeasured rails onto the telemetry ADC where they fit, and none fit (its 16 channels are all in use): 3V3_PLL_RX/TX, 1V8_ADC, 2V5, N2V5, 3V3_CMP, 5V0_A are probed at their capacitors at bring-up |
+| 19 | test access (MMCX for monitors, rails at a glance) | decided (Prompts 52, 53): no jacks; the telemetry ADC's 16 channels ranked by use (11 for operation, 5 for bring-up); 5V0_A and 3V3_CMP took the two switcher buses' channels; 3V3_PLL_RX/TX, 1V8_ADC, 2V5, N2V5 and the buses are probed at their capacitors |
 | 20 | a bring-up plan, a connector test each, the experiment's gateware first | to do: docs/BRINGUP.md |
 | 21 | a gate fails on what a carrier enforces; budget in the worst state | to do: S1, S2 at maximum figures as an error |
 | 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); the root sheet to decide |
