@@ -46,3 +46,17 @@ The EEPROM is on the carrier's own I2C bus and its auxiliary 3.3 V (both present
 
 On a ZC706 or ZedBoard the image is optional; write it all the same, so that the module carries its identity and
 works first time on a ZCU102.
+
+## A second reading of the image
+
+`tools/fru_image.py --check` parses the image with the same reading of the specifications that wrote it. As an
+independent check, the open-source frugy (MicroTCA Tech Lab, BSD licence; version 0.5.4, 2026-12-01) read
+`hardware/fru/CostasLink-FMC_fru.bin` back as intended, and wrote the same content again into an image identical
+to this one in all 256 bytes:
+
+    python3 -m venv /tmp/frugy && /tmp/frugy/bin/pip install frugy
+    /tmp/frugy/bin/frugy -d hardware/fru/CostasLink-FMC_fru.bin                  # board info, 3 DC loads, the FMC record
+    /tmp/frugy/bin/frugy -r hardware/fru/CostasLink-FMC_fru.bin -o fru.yml
+    /tmp/frugy/bin/frugy -w fru.yml -o again.bin -e 256 && cmp hardware/fru/CostasLink-FMC_fru.bin again.bin
+
+frugy is not a dependency of the build; run this again whenever `tools/fru_image.py` changes.

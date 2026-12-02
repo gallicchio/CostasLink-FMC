@@ -17,7 +17,8 @@ The image (IPMI Platform Management FRU Information Storage Definition v1.0, wit
     VITA 57.1 FMC main definition (OEM record 0xFA, VITA's IANA number 0x0012A2): single width, an LPC connector on
     P1, no P2, the clocks from the module to the carrier, 68 of bank A's signals used.
 The byte layouts follow the IPMI FRU specification and the open-source frugy's implementation of VITA 57.1
-(MicroTCA-Tech-Lab/frugy, multirecords_fmc.py and multirecords_ipmi.py, read 2026-12-01). The VADJ range is the
+(MicroTCA-Tech-Lab/frugy, multirecords_fmc.py and multirecords_ipmi.py, read 2026-12-01); frugy 0.5.4 itself reads
+the image back as intended and writes the same 256 bytes from it (docs/FRU_EEPROM.md). The VADJ range is the
 module's: 1.71 to 2.62 V (its parts are checked at 1.8 and 2.5 V, docs/MODEL_CHECKS.md), so a ZCU102 picks 1.8 V.
 """
 import datetime

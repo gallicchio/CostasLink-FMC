@@ -1635,3 +1635,18 @@ footprint draws small ground pads over the paddle, and the router kept vias out 
 evaluation board has nine; the via step now treats a paddle's own sub-pads as the paddle and, where the standard
 grid is blocked, tries the makers' 0.635 mm pattern. The rail gate now fails on a rail it cannot measure (JACK_IN,
 the gain blocks' bias nets and their outputs were skipped with a printed line).
+
+## Prompt 49 (2026-12-01, during Response 46)
+
+> I give you permission to install the frugy package.
+
+### Response 49
+
+Installed in a scratch virtual environment (not the project's or the system's Python). frugy 0.5.4 read
+`hardware/fru/CostasLink-FMC_fru.bin` back as intended (board info, the three DC Load records, the FMC main
+definition: single width, LPC, no P2, clocks module to carrier, 68 signals), and writing the same content again gave
+an identical 256-byte image. Recorded in `docs/FRU_EEPROM.md` with the commands to repeat it.
+
+(Between Prompts 48 and 49, Jason also asked to keep spend down, "running fewer and accept slower progress", and
+whether https://github.com/riehlies/kisi is useful: it is, as a second witness for impedance, crosstalk, IR drop,
+PDN impedance and temperature, and it is noted in ~/OpticsPCBs/CLAUDE_PCB.md as a tool to try; not run.)
