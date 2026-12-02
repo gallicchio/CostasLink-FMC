@@ -40,5 +40,6 @@ What the order page asks, and what this board needs:
 
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
-- The stock of the parts with few left.
+- The stock of the parts with few left. The ADL5380 (U850, LCSC C579152) above all: 6 at JLCPCB on 2026-12-01, down
+  from 18 in October, and nothing else fits its place; two boards need 2.
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

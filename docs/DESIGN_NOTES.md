@@ -1524,8 +1524,8 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 4 | an inverted arm is a mirror: re-derive every sign | done: 16.1, and INTERFACES.md (channel B = -I; the arms were said to be inverted and are not) |
 | 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
 | 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
-| 7 | in stock is not free to order | to do: the ADL5380 (5 free on 2026-11-27); a stock gate in the release |
-| 8 | the isolation budget; supply networks are RF circuits; shield cans | to do: C8 and S3; the cans PLAN.md promised: decide |
+| 7 | in stock is not free to order | the ADL5380: 6 in stock on 2026-12-01 (18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
+| 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded; C8 and S3 to do |
 | 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
 | 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |
 | 11 | each RF net's length against its shortest path | done: detour_check takes netclass.RF_NETS and no longer the diode's D_SMA (the committed board: 0 RF nets detoured) |
@@ -1536,11 +1536,11 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 16 | every shunt's signal pad nearer its chip, checked after placing | done: the placer's model of the back mirrors y where KiCad mirrors x and turns, so back-side parts at 0 or 180 degrees stood reversed (58 of 132); `face_pins()` turns them on the written board, and cell_pads.py judges every shunt |
 | 17 | a ground via within about 1.5 mm of every layer change | the generator now places return vias for every fast and RF net (done); a gate for it to do |
 | 18 | a keep-out round a sensitive input | to do: the detector inputs against the trigger and switch nets |
-| 19 | test access (MMCX for monitors, rails at a glance) | to decide |
+| 19 | test access (MMCX for monitors, rails at a glance) | decided (Prompt 52): no jacks; the unmeasured rails onto the telemetry ADC where they fit, and none fit (its 16 channels are all in use): 3V3_PLL_RX/TX, 1V8_ADC, 2V5, N2V5, 3V3_CMP, 5V0_A are probed at their capacitors at bring-up |
 | 20 | a bring-up plan, a connector test each, the experiment's gateware first | to do: docs/BRINGUP.md |
 | 21 | a gate fails on what a carrier enforces; budget in the worst state | to do: S1, S2 at maximum figures as an error |
 | 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); the root sheet to decide |
-| 23 | the vendor's low-pass at the PA | to do: a harmonic estimate and a decision |
+| 23 | the vendor's low-pass at the PA | decided (Prompt 52): a harmonic estimate recorded against the licence when it is known; no filter added |
 | 24 | extract and refit; vary the board as well as the parts | to do: the makers' S-parameter kits on TO_FETCH (C5) |
 | 25 | one relation per row, enforced; labels against the model | to do |
 | 26 | an overhang hung from its connector needs a bracket | to do: a line, and a person item |

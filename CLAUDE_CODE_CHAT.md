@@ -1677,3 +1677,18 @@ path in copper; the cost; the received trajectories; locking to the carrier; set
 here). The paragraphs are tightened, the tables and numbers kept, and links fixed for the README's place in the
 tree. `docs/TOUR.md` is removed. The figures and numbers are still the 2026-11-27 board's; they will be refreshed
 from the rev B route when it is done.
+
+## Prompt 52 (2026-12-01, during Response 46)
+
+> Does anything need a decision from me before I leave for the night?
+
+> I agree with your default decisions.
+
+### Response 52
+
+Nothing blocked the night's work. Four decisions were put with a default each, and Jason agreed to the defaults: the
+ADL5380's stock (6 at JLCPCB tonight, 2 needed) is his timing, noted in ORDER_NOTES; shield cans: unfitted clip
+footprints if the routed board has room, otherwise dropped and recorded; the PA's harmonics: estimated and recorded,
+no filter; test access: no jacks, the unmeasured rails onto the telemetry ADC where they fit. None fit: its 16
+channels are all used, so those rails are probed at their capacitors at bring-up. DESIGN_NOTES.md 19.2 items 7, 8,
+19 and 23.
