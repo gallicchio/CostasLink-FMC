@@ -1650,3 +1650,15 @@ an identical 256-byte image. Recorded in `docs/FRU_EEPROM.md` with the commands 
 (Between Prompts 48 and 49, Jason also asked to keep spend down, "running fewer and accept slower progress", and
 whether https://github.com/riehlies/kisi is useful: it is, as a second witness for impedance, crosstalk, IR drop,
 PDN impedance and temperature, and it is noted in ~/OpticsPCBs/CLAUDE_PCB.md as a tool to try; not run.)
+
+## Prompt 50 (2026-12-01, during Response 46)
+
+> In readme_block.svg, the arrow down from the "2 synthesizers" points to the attenuator (which oddly ends with a
+> comma) rather than the "I/Q mod." where it should point.
+
+### Response 50
+
+The synthesizers' box stood over the transmit attenuator, so its down arrow landed there; the modulator is one box
+to the left of the demodulator above it. The box now spans from over the modulator to under the demodulator, its
+arrows land on each, and the ADC's box is narrower under the amplifiers it samples. The two titles that ended in a
+comma ("attenuator,", "LNA, filter,") no longer do. `docs/readme_figures.py`, `block()`.

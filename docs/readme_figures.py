@@ -269,7 +269,7 @@ def block():
     # receive, top row, right to left
     yR, hR = 41, 11
     box(134, yR, 12, hR, "RX jack", "end launch")
-    box(116, yR, 15.5, hR, "LNA, filter,", "attenuator, gain")
+    box(116, yR, 15.5, hR, "LNA, filter", "attenuator, gain")
     box(99, yR, 14.5, hR, "I/Q demod.", "ADL5380")
     box(82, yR, 14.5, hR, "amplifiers", "THS4541, I and Q")
     box(57, yR - 4, 22, hR + 8, "window comparators", "4 per axis, and the sign\nTLV3801")
@@ -288,7 +288,7 @@ def block():
     box(33, yT, 17, hT, "LVDS pairs", "five levels an axis")
     box(57, yT, 22, hT, "drive network", "80 ohm, into the mod.")
     box(82, yT, 14.5, hT, "I/Q mod.", "ADL5375")
-    box(99, yT, 14.5, hT, "attenuator,", "driver")
+    box(99, yT, 14.5, hT, "attenuator", "and driver")
     box(116, yT, 15.5, hT, "PA, coupler", "PMA3-83MP+")
     box(134, yT, 12, hT, "TX jack", "end launch")
     arrow((16, 28), (18.5, 28), color=BLUE, lw=2.0)
@@ -298,10 +298,12 @@ def block():
     leg(68, yT - 2.6, "0.3 ns")
     leg(115, yT - 2.6, "0.9 ns")
     # the slower things around the path
-    box(99, 28, 14.5, 9, "2 synthesizers", "MAX2871, LO")
-    arrow((106.2, 37), (106.2, yR), lw=1.0); arrow((106.2, 28), (106.2, yT + hT), lw=1.0)
-    box(82, 28, 14.5, 9, "ADC", "AD9251, I and Q")
-    arrow((89.2, yR), (89.2, 37), lw=1.0)
+    # the LOs: up into the demodulator (x 99 to 113.5) and down into the modulator (x 82 to 96.5); the ADC under the
+    # amplifiers it samples (2026-12-01: the down arrow had landed on the attenuator)
+    box(94, 28, 19.5, 9, "2 synthesizers", "MAX2871, the LOs")
+    arrow((106.2, 37), (106.2, yR), lw=1.0); arrow((95.5, 28), (95.5, yT + hT), lw=1.0)
+    box(81.5, 28, 10.5, 9, "ADC", "AD9251")
+    arrow((86.75, yR), (86.75, 37), lw=1.0)
     box(57, 28, 22, 6.5, "detectors in, triggers out", None)
     box(33, 28, 17, 6.5, "10 MHz, 1 pps in", None)
     box(116, 28, 15.5, 9, "self-test path", "TX into RX")
