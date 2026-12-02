@@ -452,7 +452,7 @@ def _via_hole_ok(R, x, y, apart=0.5):
     for (dx, dy, dr) in getattr(R, "drills", ()):
         if math.hypot(dx - x, dy - y) < dr / 2 + RT.VIA[1] / 2 + 0.25 + 0.02:
             return False
-    for (fx, fy) in F.FIDUCIALS:                   # the fiducials' clear ring (the router's keep-out is not seen here)
+    for (fx, fy) in F.FIDUCIALS + F.FIDUCIALS_B:   # the fiducials' clear ring (the router's keep-out is not seen here)
         if math.hypot(fx - x, fy - y) < 1.6 + RT.VIA[0] / 2 + 0.05:
             return False
     return True
@@ -1222,7 +1222,7 @@ def stitch(R, pitch=2.0):
             k = R.g.k(x, y)
             if not R.g.novia[k] and all(not R.g.g[(L, "via")][k] for L in range(RR.NL)) and \
                     not any(R.g.keep[L][k] for L in range(RR.NL)) and not any(
-                        abs(x - fx) < 2.0 and abs(y - fy) < 2.0 for fx, fy in F.FIDUCIALS):
+                        abs(x - fx) < 2.0 and abs(y - fy) < 2.0 for fx, fy in F.FIDUCIALS + F.FIDUCIALS_B):
                 R.via("GND", x, y)
                 made += 1
             x += pitch
@@ -1764,9 +1764,9 @@ def build(board, fps, data):
                 for fp in board.GetFootprints() for p in fp.Pads()
                 if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH)]
     # the fiducials' clear ring: no copper, no via (their 3 mm mask openings had tracks and a via in them)
-    for fx, fy, side in [(fx, fy, side) for fx, fy in F.FIDUCIALS for side in (pcbnew.F_Cu, pcbnew.B_Cu)]:
-        if side == pcbnew.F_Cu:                     # 1.6 mm ring + a 0.6 mm bus's half, on both outer layers
-            R.keepout(fx - 2.0, fy - 2.0, fx + 2.0, fy + 2.0, [0, RR.NL - 1], via=True)
+    for fx, fy, side in [(x, y, pcbnew.F_Cu) for x, y in F.FIDUCIALS] + [(x, y, pcbnew.B_Cu) for x, y in F.FIDUCIALS_B]:
+        # 1.6 mm ring + a 0.6 mm bus's half, on its own outer layer, and no via
+        R.keepout(fx - 2.0, fy - 2.0, fx + 2.0, fy + 2.0, [0 if side == pcbnew.F_Cu else RR.NL - 1], via=True)
         z = pcbnew.ZONE(board)
         z.SetIsRuleArea(True)
         z.SetDoNotAllowZoneFills(True)

@@ -1502,6 +1502,13 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   train averages far less (10 ns at 1 MHz is 1 %). Not changed: a Schottky clamp would take nearly all of it, but
   the low-capacitance ones are still 2 pF or more against the BAV99's 1.5 pF on the detector's 100 ohm node. On
   the bench: power the module before the detectors, or terminate the jack in the detector's own 50 ohm.
+- The FMC standard's power limits, read again for Prompt 54 (docs/research/FMC_FACTS.md 2): 12P0V 1 A, and **a
+  module dissipates 10 W at most** (VITA 57.1 rule 5.93). The model's typical draw is 852 mA from 12 V, 10.2 W: 2 %
+  over the rule at typical figures, and more at maximum ones (S2). The rule is about a chassis's cooling; on the
+  bench, or in a roof box sized for it, it costs nothing, but a carrier that enforces it would see this module as
+  over. Not changed; to be measured at bring-up (12V_BUS and the FMC eFuse's current are telemetry channels 3 and 9).
+  None of the three carriers' user guides gives its own 12 V figure; on the ZedBoard the 12 V input goes straight to
+  the FMC pins.
 
 **Only a person or the bench** (docs/TO_FETCH.md): the carriers' revisions and clearances, the 1:1 print with the
 real jacks, JLCPCB's placement preview and its stack-up and via-filling pages, the stock of the parts with few
@@ -1520,7 +1527,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 |---|---|---|
 | 1 | the RF layout gates measured on the routed board (fences, shunt vias, chokes, supply networks) | to do: `sim/aslaid/gates.py` and `pdn.py` are rev A's, never run here; port them and run them from final_checks |
 | 2 | width for current, vias for current | rail gate fails on a rail it cannot measure (done); a width-and-current gate to write and run on the route |
-| 3 | a TVS where a supply is plugged in on a cable | done: D351, SMAJ20A at JACK_IN |
+| 3 | a TVS where a supply is plugged in on a cable | done: D351, an SMF20A (SOD-123FL, 20 V standoff) at JACK_IN |
 | 4 | an inverted arm is a mirror: re-derive every sign | done: 16.1, and INTERFACES.md (channel B = -I; the arms were said to be inverted and are not) |
 | 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
 | 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |

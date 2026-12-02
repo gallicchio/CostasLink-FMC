@@ -30,6 +30,9 @@ HOLES_STD = [std(10.9, 3.0), std(10.9, 66.0), std(65.5, 5.5), std(65.5, 62.05)] 
 HOLES_OVER = [(L - 3.5, 13.0), (L - 3.5, 55.5)]        # the overhang's own standoffs, between the edge jacks (PLAN.md 3.2)
 HOLE_D = 2.7
 FIDUCIALS = [(3.0, 3.0), (3.0, W - 3.0), (L - 12.0, 27.0)]
+# the back's own three (rev B: 345 parts are assembled there): the same two at the connector's end, and the third
+# where the back is clear (on the back, (108, 27) is crowded by the self-test switch's parts)
+FIDUCIALS_B = [(3.0, 3.0), (3.0, W - 3.0), (111.5, 12.0)]
 EDGE_KEEP = 0.6                                         # no courtyard nearer the edge than this (the jacks' barrels
                                                         # and the connector excepted)
 SMA_PIN_IN = 7.0                                        # an edge SMA's centre pin this far inside the edge (rev A)
@@ -55,6 +58,10 @@ EDGE_PITCH = 14.25
 CONN_CLEAR_X = 13.9
 # and the connector's two unplated locating holes (FMC_FACTS.md 4: u, v = 8.9, 7.31 and 11.95, 61.69)
 KEEP = [(3.2, 8.3, CONN_CLEAR_X, 60.3)] + [(x - 1.7, y - 1.7, x + 1.7, y + 1.7) for x, y in (std(8.9, 7.31), std(11.95, 61.69))]
+# two labels' places, kept from parts (Prompt 54: REF IN's had been under a chip, and the parts that left the space
+# under the DC jack for its label were replaced by others drifting in): REF IN's three lines beside its jack, where
+# the identity EEPROM stood before it went to the back; DC IN's two under its jack, where its diode stood
+KEEP += [(103.2, 9.0, 113.4, 13.7), (106.3, 39.45, 119.4, 43.4)]
 # (the transmit bus's lane is added to it below, once the bus is defined)
 
 # The receive baseband, placed by hand and fixed (the latency path and the board's most sensitive nets).
@@ -272,7 +279,7 @@ A = {
     "U405": (27.6, 2.8, 0, "F"), "U406": (28.6, 34.0, 0, "F"),
     # the identity EEPROM stood up on end east of the PA's regulator (rev B: the regulators' row took its old place;
     # left unanchored the placer put it on a trigger translator's place and four chips were pushed off theirs)
-    "U101": (105.8, 13.2, 90, "F"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
+    "U101": (105.8, 13.2, 90, "B"),     # on the back (Prompt 54): the top beside REF IN is its label's "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
     "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (61.2, 15.8, 0, "F"),
     "U1210": (53.3, 65.4, 0, "F"),
     # the four status LEDs in a row at the long edge, west of the mounting hole at (65.5, 63.25), whose courtyard
@@ -284,7 +291,7 @@ A = {
     # ---- REF IN's squarer, REF OUT's buffer, 1 pps in ----
     "U650": (107.2, 19.5, 0, "F"), "U670": (79.5, 26.0, 0, "F"), "U680": (107.2, 48.5, 0, "F"),
     # ---- power over the carrier's edge ----
-    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (106.0, 34.0, 0, "F"), "D350": (110.0, 41.4, 0, "F"),
+    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (106.0, 34.0, 0, "F"), "D350": (110.0, 41.4, 0, "B"),
     "U320": (96.0, 28.0, 0, "F"), "U330": (96.0, 42.0, 0, "F"),
 }
 for _r, _y in CMP_Y.items():
@@ -310,7 +317,7 @@ for _r, _y in DET_Y.items():
 #        and the Q demodulator lines (y 44): its anchor between two jacks never fitted (5.9 mm of pads in a 6.4 mm
 #        gap), the placer dropped it 3.8 mm south into the trigger drivers' row, and a trigger line ran under its
 #        body between its two rows of pads; FMC_SCL and FMC_SDA failed on every board routed that way.
-FIXED = {"L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
+FIXED = {"U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
          "J680",
          # the receive end and its LO, placed part by part (an anchored passive is otherwise only a first guess, and the
          # legalizer moved these out of the chips' fan-out bands, stranding the 50 ohm lines: 2026-11-26)
@@ -472,7 +479,17 @@ CELLS = {"U320": _buck(2), "U330": _buck(3),
          "U350": {"C350": ("1", 0, +1, -1.0, +5.2)},
          # the jack's TVS on the back, under and just south of the series diode, its cathode (JACK_IN) west toward
          # the diode's own JACK_IN pad and the eFuse
-         "D350": {"D351": ("1", +1, 0, +2.5, +1.25, "B")},
+         # rev B, Prompt 54: the jack's diode and its TVS both on the back under the jack, so that the top below the
+         # jack is clear for its label (11-15 V, 3 A, needed only for the antennas' DC); the TVS just south of the
+         # diode, its cathode (JACK_IN) west as the diode's is
+         "D350": {"D351": ("1", +1, 0, +6.6, 0.0, "B")},
+         # the identity EEPROM on the back (Prompt 54) with its own four parts beside its pins, also on the back: 3P3VAUX's
+         # 100 nF at pin 8, the write-protect pull-down at pin 7, the address resistors at pins 1 and 2
+         # the self-test switch's V2 pull-down on the top just south-west of pin 3, where it stood on the clean boards
+         # (build/fp11: placed on the back, it took the RF fan-out via's room, 0.17 mm from it)
+         "U780": {"R781": ("1", 0, +1, -1.5, +2.2)},
+         "U101": {"C101": ("1", 0, -1, +1.9, -5.0, "B"), "R104": ("1", 0, -1, +0.64, -5.0, "B"),
+                  "R102": ("2", 0, +1, +1.9, +5.0, "B"), "R103": ("2", 0, +1, +0.64, +5.0, "B")},
          # the demodulator's four 22 ohm, each 0.56 mm off its pair's axis and 1.7 mm past its pin
          "U850": {"R867": ("1", +1, 0, +3.38, +0.56), "R868": ("1", +1, 0, +3.38, -0.56),
                   "R877": ("1", -1, 0, -3.38, +0.56), "R878": ("1", -1, 0, -3.38, -0.56)},

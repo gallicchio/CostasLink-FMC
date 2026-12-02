@@ -27,7 +27,7 @@ What the order page asks, and what this board needs:
 | option | set to | why |
 |---|---|---|
 | assembly side | both sides | 345 of the 683 parts are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side (at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner) | the back carries 345 parts |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 | the back carries 345 parts |
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |

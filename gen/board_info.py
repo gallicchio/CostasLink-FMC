@@ -6,8 +6,12 @@ NAME = "CostasLink-FMC"
 TITLE = "CostasLink-FMC"
 TAGLINE = "One low-latency 5 to 6 GHz radio link with detector inputs and trigger outputs, on an FMC card"
 REV = "B"          # rev A is the earlier board, CostasLink-PYNQ-Z2 (DESIGN_NOTES.md 19)
-DATE = "2026-11-25"
+# The design's date: on the silkscreen first, as the revision people can read (Jason, Prompt 54: the year and month
+# matter most, the day need not be exact); the schematic's title blocks take it too
+DATE = "2026-12-01"
 AUTHORS = "Jason Gallicchio and Claude"
+DESIGNER = "Jason Gallicchio"
+URL = "github.com/gallicchio/CostasLink-FMC"
 LICENCE = "Hardware CERN-OHL-P-2.0, software MIT"
 HW = os.path.join(ROOT, "hardware")
 PCB = os.path.join(HW, NAME + ".kicad_pcb")

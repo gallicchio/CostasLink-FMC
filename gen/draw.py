@@ -25,6 +25,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import kienv                                                            # noqa: E402
+import board_info as BI                                                 # noqa: E402
 import kisch                                                            # noqa: E402
 import sexp                                                             # noqa: E402
 import build_model                                                      # noqa: E402
@@ -99,7 +100,7 @@ class Drawer:
         paper = PAPER.get(block, paper)
         self.c, self.block = c, block
         self.s = kisch.Sch(NAME, block + ".kicad_sch", paper=paper,
-                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev="B", date="2026-12-01",
+                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev="B", date=BI.DATE,
                            company="Jason Gallicchio with Claude",
                            comments=["Drawn by gen/draw.py from the model (gen/blocks.py): a view, not the source",
                                      "CERN-OHL-P-2.0"])
@@ -295,7 +296,7 @@ def main(only=None):
         TRISTATE.add((c.parts[ref].type.value, pin))
     blocks = list(collections.OrderedDict((i.block, 1) for i in c.parts.values()))
     root = kisch.Sch(NAME, NAME + ".kicad_sch", paper="A3", title=NAME + ": one low-latency radio link on an FMC card",
-                     rev="B", date="2026-12-01", company="Jason Gallicchio with Claude",
+                     rev="B", date=BI.DATE, company="Jason Gallicchio with Claude",
                      comments=["Drawn by gen/draw.py from the model: a view, not the source", "CERN-OHL-P-2.0"])
     root.text(25.4, 25.4, NAME + ": the circuit, one sheet per block (drawn from the model, gen/blocks.py)", size=2.5, bold=True)
     root.text(25.4, 33.0, "The fast path runs along the middle row: the FPGA's drive lines into the transmitter, the "
@@ -312,7 +313,7 @@ def main(only=None):
     sch.NEED = ({"GND"} | set(c.rails) | set(c.derived) | sch.FLAG_AS_RAIL | powered) - sourced - {None}
     for name, mod in NEW.items():                        # the sheets drawn by hand, first: they say which parts are theirs
         s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
-                      date="2026-12-01", company="Jason Gallicchio with Claude",
+                      date=BI.DATE, company="Jason Gallicchio with Claude",
                       comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source" % name,
                                 "CERN-OHL-P-2.0"])
         sch.begin(s, c, name)
@@ -323,7 +324,7 @@ def main(only=None):
                 del sch.DRAWN[r]
             sch.FLIP |= flip
             s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
-                          date="2026-12-01", company="Jason Gallicchio with Claude",
+                          date=BI.DATE, company="Jason Gallicchio with Claude",
                           comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source"
                                     % name, "CERN-OHL-P-2.0"])
             sch.begin(s, c, name)

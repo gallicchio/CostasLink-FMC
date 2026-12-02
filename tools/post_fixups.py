@@ -68,7 +68,7 @@ def main():
         if v.GetClass() != "PCB_VIA" or v.GetNetname() != "GND":
             continue
         x, y = mm(v.GetPosition().x), mm(v.GetPosition().y)
-        if not any(math.hypot(x - fx, y - fy) < 1.6 + mm(v.GetWidth(pcbnew.F_Cu)) / 2 + 0.05 for fx, fy in F.FIDUCIALS):
+        if not any(math.hypot(x - fx, y - fy) < 1.6 + mm(v.GetWidth(pcbnew.F_Cu)) / 2 + 0.05 for fx, fy in F.FIDUCIALS + F.FIDUCIALS_B):
             continue
         r = mm(v.GetWidth(pcbnew.F_Cu)) / 2
         if any(n == "GND" and math.hypot(ex - x, ey - y) <= r + 1e-3 for ex, ey, n in ends):

@@ -1031,8 +1031,9 @@ def face_pins(parts):
 def marks(board):
     """Fiducials as netless graphics (CLAUDE_PCB.md section 5): a 1 mm copper dot in a 3 mm mask opening, on both
     sides (rev B: 345 parts are assembled on the back, and the back had none; the CLAUDE_PCB.md audit)."""
-    for x, y in F.FIDUCIALS:
-        for layer, d in ((pcbnew.F_Cu, 1.0), (pcbnew.F_Mask, 3.0), (pcbnew.B_Cu, 1.0), (pcbnew.B_Mask, 3.0)):
+    for layer, d, pts in ((pcbnew.F_Cu, 1.0, F.FIDUCIALS), (pcbnew.F_Mask, 3.0, F.FIDUCIALS),
+                          (pcbnew.B_Cu, 1.0, F.FIDUCIALS_B), (pcbnew.B_Mask, 3.0, F.FIDUCIALS_B)):
+        for x, y in pts:
             s = pcbnew.PCB_SHAPE(board)
             s.SetShape(pcbnew.SHAPE_T_CIRCLE)
             s.SetCenter(P(x, y))
@@ -1076,7 +1077,12 @@ def labels(board, parts):
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    text("%s rev %s  %s" % (BI.NAME, BI.REV, BI.DATE), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
+    text("%s  %s  rev %s" % (BI.DATE, BI.NAME, BI.REV), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
+    # the board's identity on the top, over the FMC connector, read along it (Jason, Prompt 54: the date first, then
+    # the name, the designer, the repository): that field holds no part, only the connector's vias, which may show
+    # through the ink; between the connector's two locating holes (y 7.3 and 61.7)
+    for s_, x_, size in ((BI.DATE, 5.0, 2.0), (BI.NAME, 8.2, 1.6), (BI.DESIGNER, 11.0, 1.3), (BI.URL, 13.5, 1.0)):
+        text(s_, x_, 34.5, size, rot=90)
     for r in jack_labels.place(board, pcbnew, (0.0, 0.0, F.L, F.W)):
         if r[0] == "hidden":
             print("labels: %d reference designators give way to the jacks' labels" % r[1])
@@ -1149,12 +1155,12 @@ def main():
         parts[ref] = Part(ref, d, fp)
         fps[ref] = fp
     pl = Placer(data, parts)
-    pl.keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS] + F.KEEP
+    pl.keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS + F.FIDUCIALS_B] + F.KEEP
     pl.anchor()
     print("placer: %d parts laid in the RF chains" % pl.chains())
     print("placer: %d parts placed by hand in their chips' cells" % pl.cells())
     # the holes and the fiducials: what on_keepouts() tests (not the connector's own area, nor the corridors)
-    pl.hard_keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS]
+    pl.hard_keep = keep + [(x - 1.6, y - 1.6, x + 1.6, y + 1.6) for x, y in F.FIDUCIALS + F.FIDUCIALS_B]
     cor = rf_corridors(pl)
     pl.keep += cor
     print("placer: %d corridors kept for the 50 ohm lines between fixed parts" % len(cor))

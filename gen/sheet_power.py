@@ -196,7 +196,7 @@ def draw(c):
     # ---- the two inputs ---------------------------------------------------------------------------------------------
     fe = efuse("U200", 127.0, 101.6, "12P0V", ("R200", "R201"), None, "R205", "R202", "C203", "C204",
                "TPS259470A, an eFuse: the carrier's 12 V (FMC 12P0V) onto the module's 12 V bus.\n"
-               "- Under-voltage lockout at 10.3 V (402k over 54.9k); current limit 3.0 A (2.67k on ILM; ILM is "
+               "- Under-voltage lockout at 10.3 V (402k over 54.9k); current limit 1.25 A (2.67k on ILM: 3.34 kohm.A over it; ILM is "
                "also read by the telemetry ADC).\n"
                "- OVLO is the jack's good line (JACK_GOOD): while a supply at the DC jack is good, this input is off and "
                "the jack feeds the bus (no two supplies fight).")
@@ -214,9 +214,9 @@ def draw(c):
     fj = efuse("U350", 127.0, yj, None, ("R350", "R351"), None, "R355", "R352", "C353", "C354",
                "TPS259470A, the DC jack's eFuse (a 12 V supply on the barrel jack, center positive).\n"
                "- SS34 in series: reverse polarity is blocked.\n"
-               "- UVLO 10.3 V; OVLO 15.6 V (402k over 34.8k); current limit 6 A (1.33k).\n"
+               "- UVLO 10.3 V; OVLO 15.6 V (402k over 34.8k); current limit 2.5 A (1.33k).\n"
                "- AUXOFF (JACK_GOOD) is the divided jack voltage, read by the other eFuse's OVLO.\n"
-               "- D351, an SMAJ20A: a supply plugged in rings to twice its voltage, and the diode holds the "
+               "- D351, an SMF20A TVS: a supply plugged in rings to twice its voltage, and the diode holds the "
                "peak; the TVS keeps it under the eFuse's 28 V.")
     jin = xy(fj, "IN")
     W(kk, (jin[0] - 10 * G, kk[1]))

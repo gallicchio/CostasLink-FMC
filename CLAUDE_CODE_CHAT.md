@@ -1711,3 +1711,52 @@ outputs below 5.0 V; the amplifiers and trigger drivers) and 3V3_CMP (whether th
 likeliest surprise at bring-up). Left to a probe: the buses, the synthesizers' 3.3 V, the ADC's 1.8 V, +/-2.5 V (2.5 V
 is the ADC's own reference). The same channel numbers and parts, two resistors to other rails; the route under way
 does not have it, and the board will be routed again with it.
+
+## Prompt 54 (2026-12-01, during Response 46)
+
+> If there is room on the silkscreen, I'd like the date, "CostasLink-FMC", my name (Jason Gallicchio) and the github
+> site (in that order of priority). There's no need for "CostasLink-FMC" right next to the github site, since that
+> includes the name. The date is prioritized first as both something that people can see as a definite time point,
+> but also as a proxy for a revision number. Even just the year and month (like 2026-12) would be preferable over only
+> something like "revB" without a date. The day would be nice too, but doesn't need to be exact or prioritized – I'm
+> unlikely to send two different versions to JLCPCB in the same month because it takes time to manufacture, ship,
+> and test. If the vias poke through the silkscreen, it's still readable.
+>
+> All of this information (and more) can probably fit on top over the FMC connector. It's fine to also keep it on the
+> back. I like that you've labeled the voltages on the connectors. For the DC IN connector, add the current that a
+> supply should be spec'd to have. "11-15V 3A" or 1A or whatever. If this is not required for operation, you should
+> get rid of one of the capacitor or resistor labels to say something to indicate what it's for, if it's actually
+> optional on all of those carriers. Is is only a bias-T to power an LNA or PA down the TX or RX SMA cable? Even the
+> README.md is not clear on this. With a more clear README.md and a more clear silkscreen label, users know when they
+> do and don't need to power this barrel connector. Can all of the FMC connectors on all of the carriers provide
+> sufficient current? I think yes for the radio, but no for the external bias-T. The description "(a mast amplifier
+> or converter, 0.5 A a jack), and runs the module off a carrier." is very unclear. Also, the "10 MHz" label is not
+> visible for the SMA input, at least in the rendering on README.md. I care more that you can read 10 MHz and the
+> voltage than I care about the word CMOS. There is blank PCB space that can be used for this label if you were more
+> thoughtful about its placement.
+
+### Response 54
+
+- **Identity, top:** over the FMC connector, read along it: 2026-12-01 (2 mm), CostasLink-FMC, Jason Gallicchio,
+  github.com/gallicchio/CostasLink-FMC (1 mm, JLCPCB's least stroke). From one date, `gen/board_info.py DATE`, which
+  the schematic's title blocks now take too.
+- **Identity, back:** "2026-12-01  CostasLink-FMC  rev B", where it was.
+- **The DC jack:** yes, it is needed only for the bias tees, which put 10 to 15 V up the antenna cables for an
+  amplifier at the dish. The radio runs from the carrier's 12 V: 852 mA typical, about 1.05 A at the parts' maximum
+  figures, against the 1 A the FMC standard asks of a carrier. The bias tees are wired to the jack alone. None of
+  the three carriers' user guides gives its own 12 V figure.
+  - Its label now reads "DC IN 11-15V 3A / ANTENNA DC ONLY". 3 A covers the radio and both feeds, with room.
+  - The README's power section now says when to plug it in and when not.
+  - Found on the way: the power sheet's notes gave the eFuses' limits as 3.0 and 6 A; they are 1.25 and 2.5 A
+    (3.34 kohm.A over R_ILM).
+- **REF IN:** "REF IN 10MHz / +7..13dBm / OR 3.3V". It had stood under the identity EEPROM.
+- **Placement, to free the space for the labels:**
+  - the EEPROM and its four parts moved to the back;
+  - the jack's diode and its TVS moved to the back under the jack;
+  - the TVS is now an SMF20A in SOD-123FL (JLCPCB Preferred);
+  - the two labels' places are kept free of parts.
+- **The label placer:**
+  - a part's body under a label now costs far more than a label standing off with an arrow;
+  - reference designators give way cheaply.
+- **Also noted:** the standard limits a module to 10 W dissipated, and the typical figure is 10.2 W. Recorded in
+  DESIGN_NOTES.md 19, not changed.

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-01T21:40:57")
+		(date "2026-12-01T22:27:22")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -4497,13 +4497,13 @@
 		)
 		(comp
 			(ref "D351")
-			(value "SMAJ20A")
-			(footprint "Diode_SMD:D_SMA")
+			(value "SMF20A")
+			(footprint "Diode_SMD:D_SOD-123F")
 			(fields
 				(field
-					(name "LCSC") "C908772")
+					(name "LCSC") "C41411782")
 				(field
-					(name "Footprint") "Diode_SMD:D_SMA")
+					(name "Footprint") "Diode_SMD:D_SOD-123F")
 				(field
 					(name "Datasheet")
 				)
@@ -4518,7 +4518,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C908772")
+				(value "C41411782")
 			)
 			(property
 				(name "Sheetname")

@@ -74,9 +74,11 @@ def power(c):
     # A TVS across the eFuse's input (rev B; the audit of CLAUDE_PCB.md's lessons, 2026-12-01). A supply plugged in
     # rings to about twice its voltage on a ceramic input, and the series diode holds the peak on C350: 24 V from a
     # 12 V supply, 30 V from the 15 V the jack's lockout allows, where the TPS259470A's IN is rated 28 V (its sheet
-    # 6.1, and its section on transients asks for a TVS). SMAJ20A: 20 V standoff, so the 20 V supply of the states
-    # below leaves it off; it breaks down from 22.2 V.
-    c.two("D351", lib.D("SMAJ20A", lcsc="C908772"), "JACK_IN", "GND")
+    # 6.1, and its section on transients asks for a TVS). 20 V standoff, so the 20 V supply of the states below leaves
+    # it off; it breaks down from 22.2 V. SMF20A in SOD-123FL, 200 W (JLCPCB's Preferred, no extended fee): the ring
+    # of a plug-in is little energy, and the SMA package's SMAJ20A did not fit under the jack with the diode
+    # (Prompt 54 cleared the top below the jack for its label).
+    c.two("D351", lib.D("SMF20A", package="SOD-123F", lcsc="C41411782"), "JACK_IN", "GND")
     for ref, vin, ilm, ov in (("U200", "12P0V", "2k67", None), ("U350", "JACK_IN", "1k33", "OV_JACK")):
         k = ref[1:3]
         c.add(ref, ef, IN=vin, OUT="12V_BUS", GND="GND", OVLO=ov or "JACK_GOOD", AUXOFF="JACK_GOOD" if ov else None,

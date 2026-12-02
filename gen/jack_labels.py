@@ -21,10 +21,12 @@ JACKS = {
     "J1110": ("TRIG1", "OUT 5V"),
     "J1120": ("TRIG2", "OUT 5V"),
     "J1130": ("TRIG3", "OUT 5V"),
-    "J650": ("REF IN 10MHz", "+7..13dBm/3V3 CMOS"),
-    "J670": ("REF OUT", "3.3V CMOS"),
+    "J650": ("REF IN 10MHz", "+7..13dBm", "OR 3.3V"),  # the frequency and the level first (Jason, Prompt 54)
+    "J670": ("REF OUT", "3.3V"),       # the level, not the family (Jason, Prompt 54)
     "J680": ("1PPS IN", "2.5-5V"),
-    "J350": ("DC IN +", "11-15V"),      # 10.5 V is the true floor; a clipped leading "1" must not read "0.5"
+    # 10.5 V is the true floor; a clipped leading "1" must not read "0.5". 3 A: the radio's 1.05 A at most and the two
+    # antenna feeds' 0.5 A each, with room. It is needed only for the antenna feeds (Jason, Prompt 54)
+    "J350": ("DC IN 11-15V 3A", "ANTENNA DC ONLY"),
     "J101": ("FMC LPC", "IN 12V, VADJ 1.8/2.5V"),
 }
 # what the generator wrote before these: removed from a routed board before relabelling
@@ -32,10 +34,11 @@ OLD = {"TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
-       "TRIG0", "TRIG1", "TRIG2", "TRIG3", "REF IN 10MHz", "12V 2.5A", "DC IN 10.5-15V", "FMC LPC, TO THE CARRIER", "DC IN", "DC IN +"}
+       "TRIG0", "TRIG1", "TRIG2", "TRIG3", "REF IN 10MHz", "12V 2.5A", "DC IN 10.5-15V", "FMC LPC, TO THE CARRIER", "DC IN", "DC IN +",
+       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS"}
 
 SIZE, THICK, GAP, EDGE = 0.9, 0.15, 0.2, 0.6        # mm: text height, stroke, clearance, board-edge margin
-SIZES = {"J350": 0.8}       # the DC jack: the clear patch beside the bus capacitor C205 is about 6 x 4 mm
+SIZES = {}                 # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; now it may stand off)
 
 
 def _overlap(r, R):
@@ -94,7 +97,7 @@ def place(board, pcbnew, outline):
     placed = {s: list(texts[s]) for s in S}             # the board's own texts are as fixed as a placed label
     out = []
     x0b, y0b, x1b, y1b = outline
-    R = 9.0                                             # how far from its connector a label may stand, mm
+    R = 12.0                                            # how far from its connector a label may stand, mm
 
     def near(rects, win):
         return [q for q in rects if q[2] > win[0] and q[0] < win[2] and q[3] > win[1] and q[1] < win[3]]
@@ -125,7 +128,11 @@ def place(board, pcbnew, outline):
         w, h = bb[2] - bb[0], bb[3] - bb[1]
         a = anchor[ref]
         win = [a[0] - R - w, a[1] - R - w, a[2] + R + w, a[3] + R + w]
-        o_pads, o_placed = near(pads[side], win), near(placed[side], win)
+        # what is already printed: the reference designators (they give way, hidden below, so covering one costs little)
+        # and the labels placed before this one (never covered)
+        o_pads = near(pads[side], win)
+        o_refs = near(placed[side][:len(texts[side])], win)
+        o_placed = near(placed[side][len(texts[side]):], win)
         o_yards = near([y for r, y in yards[side] if r != ref and r not in JACKS], win)
         o_big = [y for y in o_yards if (y[2] - y[0]) * (y[3] - y[1]) > 6.0]      # an IC's or a connector's body hides
         o_small = [y for y in o_yards if (y[2] - y[0]) * (y[3] - y[1]) <= 6.0]   # whole letters; an 0402 a fraction
@@ -142,12 +149,17 @@ def place(board, pcbnew, outline):
                         d_own = gap(c, a)
                         cost = 8.0 * max(d_own - 0.3, 0.0) + (0.5 if ang else 0.0)
                         if best is None or cost < best[0]:
-                            # nearer its own connector than any other, by 2.5 mm, or a reader cannot tell whose it is:
-                            # such a place is taken only if there is no other
+                            # nearer its own connector than any other, by 2.5 mm, or a reader cannot tell whose it is
+                            # without the arrow, which such a place then gets (below). Until rev B this was all but
+                            # forbidden, and on the crowded right edge it put REF IN's label on a chip and a mounting
+                            # hole and DC IN's on a resistor (Prompt 54): a label under a body says nothing at all
                             if any(gap(c, q) < d_own + 2.5 for q in others):
-                                cost += 1e4
-                            cost += (15 * _overlap(c, o_pads) + 4 * _overlap(c, o_small) + 40 * _overlap(c, o_big)
-                                     + 60 * _overlap(c, o_mine) + 60 * _overlap(c, o_placed))
+                                cost += 40.0
+                            # a body over a label hides it once the board is built (Jason, Prompt 54: REF IN's
+                            # "10MHz" stood under a chip, with blank board a few millimetres away), and a pad's mask
+                            # opening clips it: both all but forbidden, a long leader to blank board preferred
+                            cost += (100 * _overlap(c, o_pads) + 30 * _overlap(c, o_small) + 400 * _overlap(c, o_big)
+                                     + 600 * _overlap(c, o_mine) + 600 * _overlap(c, o_placed) + 3 * _overlap(c, o_refs))
                             if best is None or cost < best[0]:
                                 best = (cost, x, y, ang, c)
                     x += 0.5

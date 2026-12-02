@@ -77,15 +77,15 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 
 | connector | direction | keep it within |
 |---|---|---|
-| TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when the mast feed is on**: no instrument without a DC block then |
-| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; the mast feed as TX |
+| TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when its bias tee is switched on**: no instrument without a DC block then |
+| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
 | detector A, B | in, 50 ohm | -2 to +5 V pulses; about ±2.5 V held DC |
 | trigger 0 to 3 | out | about 4.5 V into 50 ohm; never driven from outside |
 | REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (a Leo Bodnar LBE-1420 or LBE-1421; another module's REF OUT) |
 | REF OUT | out | 3.3 V CMOS through 33 ohm: 10 MHz or the 25 MHz TCXO |
 | 1 PPS IN | in, 10 kohm | 2.5 to 5 V; a 3.3 V pulse from a 50 ohm source arrives whole |
-| DC jack | in, centre positive | 10.5 to 15 V to run (locked out above about 15.6 V; a reversed plug sees a diode); needed for the antennas' mast feeds |
-| FMC connector (back) | in from the carrier | 12 V (852 mA of its 1 A), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed only to send DC up the antenna cables**; the radio runs from the FMC. Locked out above about 15.6 V; a reversed plug sees a diode |
+| FMC connector (back) | in from the carrier | 12 V (852 mA typical of the 1 A the standard asks a carrier for), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
 off with an arrow. Every part that fits its pads turned round has a pin-1 or cathode mark with nothing printed over
@@ -96,14 +96,17 @@ section 14.
 |---|---|
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
 
-**Power: the FMC connector or the DC jack.** Every rail comes from one 12 V bus, fed from the carrier's 12 V (FMC
-pins C35, C37) and from the DC jack, each through an electronic fuse:
-- **From the FMC alone the whole radio runs**: 852 mA typical of the FMC's 1 A (the fuse trips at 1.25 A).
-- **The DC jack (10.5 to 15 V) feeds the antenna cables' DC** (a mast amplifier or converter, 0.5 A a jack), and
-  runs the module off a carrier.
-- **With both, the jack carries everything**: the choice for a carrier that should not give an ampere, or a hot day.
-- VADJ (1.8 or 2.5 V) powers only the lines to the FPGA, the auxiliary 3.3 V the identity EEPROM. The carrier must be
-  on for the module to be talked to, however it is powered.
+**When to plug in the DC jack.**
+- **Not for the radio.** It runs from the carrier's 12 V alone: 852 mA typical, about 1.05 A at the parts' maximum
+  figures, against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
+  a figure of its own; the module's fuse trips at 1.25 A).
+- **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
+  0.5 A, up its cable, for an amplifier at the dish. That DC comes from the jack alone: two such feeds are more than
+  any FMC supplies. Without a supply in the jack the feeds stay off.
+- **When a supply is in the jack, it powers everything** and the carrier's 12 V carries nothing. Use 11 to 15 V
+  rated for 3 A.
+- The carrier must be on either way: its VADJ drives the lines to the FPGA, and its auxiliary 3.3 V the identity
+  EEPROM.
 
 ## Where the time goes
 
