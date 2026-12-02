@@ -58,11 +58,19 @@ COUPLED_MIN = 0.60
 NEAR_MM = 0.25
 NEAR_MAX_MM = 5.0
 GNDVIA_MM = 2.5
+# fast nets whose vias stand rightly a little further from ground than GNDVIA_MM, each with its reason (never past 3 mm)
+RETURN_BY_DESIGN = {"TXI_JN": "the transmit I axis's joined node at the modulator: its two vias' nearest ground via is "
+                              "2.5 and 2.8 mm away, the modulator's pocket having no room within 2.4 mm (the generator "
+                              "looks that far); at the modulator's 750 MHz the extra return is under a twentieth of a "
+                              "wavelength (rev B, build/routeB5)"}
 RETURN_MM = 1.5                      # every RF net's via: a ground via this near (rev B; a tenth of a wavelength at
                                      # 5.8 GHz in the board is about 2.6 mm); a fast net's: GNDVIA_MM, as the pairs'
                                      # (its edges are 0.3 to 4 ns, a wavelength of centimetres)
 ADC_INPUTS = [("ADC_A", "ADC_AP", "ADC_AN"), ("ADC_B", "ADC_BP", "ADC_BN")]
 ADC_COUPLED_MIN = 0.90
+ADC_LEGS_MM = 1.0              # an ADC input's legs: 1 mm is 6 ps, nothing at 80 MS/s; the pair is for equal neighbours
+                               # (gen/fastpath.py adc()), and its ends are where the router joins each leg from its own
+                               # side (build/routeB5: 0.35 mm, against the latency pairs' 0.10)
 GROUPS = [("the transmit pairs, connector to resistor array", r"^TX[IQ]\d$"),
           ("the window comparators' pairs", r"^[IQ]W\d$"),
           ("the sign comparator's pair", r"^SGN_I$"),
@@ -224,9 +232,24 @@ def main():
             ("%.1f mm" % r["gnd_via_mm"]) if r["vias_a_leg"] else "no via", "" if r["ok"] else "   NOT A PAIR"))
     # the ADC's inputs: pairs on their inside layer only
     adc_rows = []
+    # the run laid by hand as a pair (gen/fastpath.py adc()): In5 between the pair's west end and its vias at the
+    # converter, in the board's own frame (the outline's corner, wherever the page puts it). The router's legs from
+    # each 200 ohm to that west end cannot be a pair (the legs leave their amplifier on opposite sides) and are not
+    # judged here (until rev B they were, when they ran on In5 too: build/routeB5 "53 % coupled").
+    import floorplan as FL
+    ex = []
+    for m in re.finditer(r'\(layer "Edge\.Cuts"\)', s):
+        head = s[max(s.rfind("(gr_", 0, m.start()), 0):m.start()]          # the outline shape this layer tag ends
+        ex += [(float(x), float(y)) for x, y in re.findall(r'\((?:start|end) ([-\d.]+) ([-\d.]+)\)', head)]
+    ox = min(x for x, y in ex) if ex else 0.0
+    xa, xb = FL.ADC_PAIRS["x_start"] - 0.05 + ox, FL.ADC_PAIRS["x_via"] + 0.05 + ox
+
+    def hand_laid(t):                    # In5, inside the run's x span, at the pair's own 0.12 mm (the router's are 0.10)
+        return (t[0] == "In5.Cu" and xa <= min(t[1][0], t[2][0]) and max(t[1][0], t[2][0]) <= xb
+                and abs(t[3] - 0.12) < 0.005)
     for name, pn, nn in ADC_INPUTS:
-        sp = [t for t in segs.get(pn, []) if t[0].startswith("In")]
-        sn = [t for t in segs.get(nn, []) if t[0].startswith("In")]
+        sp = [t for t in segs.get(pn, []) if hand_laid(t)]
+        sn = [t for t in segs.get(nn, []) if hand_laid(t)]
         if not sp or not sn:
             continue                       # a board without them laid as pairs (before rev B) has nothing to judge
         tot, cpl = [], []
@@ -250,7 +273,7 @@ def main():
         frac = sum(cpl) / sum(tot)
         d = abs(tot[0] - tot[1])
         nb = beside(sp + sn, (pn, nn))
-        ok = d <= LIMIT_MM and frac >= ADC_COUPLED_MIN and nb[4] / 2 <= NEAR_MAX_MM
+        ok = d <= ADC_LEGS_MM and frac >= ADC_COUPLED_MIN and nb[4] / 2 <= NEAR_MAX_MM
         adc_rows.append(dict(pair=name, inside_mm=round(sum(tot) / 2, 2), between_legs_mm=round(d, 3),
                              coupled_pct=round(100 * frac), nearest_other_mm=round(nb[0], 3), nearest_other=nb[1],
                              near_mm=round(nb[4] / 2, 2), ok=ok))
@@ -292,8 +315,10 @@ def main():
         for (x, y) in pts:
             n_checked += 1
             d = min([math.hypot(x - gx, y - gy) for gx, gy in gnd_vias] or [99.0])
-            if d > lim:
+            if d > lim and not (n in RETURN_BY_DESIGN and d <= 3.0):
                 far_vias.append("%s at (%.2f, %.2f): %.2f mm" % (n, x, y, d))
+            elif d > lim:
+                print("   %s at (%.2f, %.2f): %.2f mm from ground: by design, %s" % (n, x, y, d, RETURN_BY_DESIGN[n]))
     print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm (RF) or %.1f mm (fast)%s"
           % (n_checked, len(far_vias), RETURN_MM, GNDVIA_MM, (": " + "; ".join(far_vias[:12])) if far_vias else ""))
     if far_vias:

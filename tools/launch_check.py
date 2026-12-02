@@ -90,7 +90,9 @@ def board_pads(pcb):
     out = []
     for p in B["pad"]:
         fx, fy, rot, value, fpid, lay = B["fp"][p["ref"]]
-        w, h = (p["sx"], p["sy"]) if abs(round((p["ang"] - rot) / 90)) % 2 == 0 else (p["sy"], p["sx"])
+        # the pad's extent on the board: its size turned by its own absolute angle (until rev B the angle relative to
+        # its footprint, right for the near-square 0402 pads and wrong for the 1206 terminations at 270 degrees)
+        w, h = (p["sx"], p["sy"]) if abs(round(p["ang"] / 90)) % 2 == 0 else (p["sy"], p["sx"])
         out.append((p["ref"], p["num"], p["x"], F.W - p["y"], w, h, p["net"], p["layers"], p["drill"], str(fpid),
                     fx, F.W - fy, rot))
     return out

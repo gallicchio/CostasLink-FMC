@@ -1396,7 +1396,8 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] L5. The pair check also to measure each pair's distance to other copper and the ground via beside each
   signal via (18.3 rule 7).
 - [ ] L6. The reference's copper against the transmit baseband after the buffer and the switch moved (PLAN 3.7).
-- [ ] L7. A plain run of the generator makes the shipped board (18.8 open 4).
+- [x] L7. A plain run of the generator makes the shipped board (18.8 open 4). Done 2026-12-02: build/routeB5, commit
+  cc66ca3 run plain, 61 minutes, 0 nets in pieces, KiCad's DRC no error and nothing unconnected; it is the shipped board.
 - [-] The I nodes stay tapped at the bars' south ends (18.6: the north tap arrives no sooner and spreads the four
   pairs over 77 ps); I arrives 32 ps after Q at the dividers and is not equalised.
 
@@ -1438,7 +1439,8 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 
 **Gates**
 
-- [ ] G1. Each gate tried on a board spoiled on purpose: does it fail when it should? (17.10, 18.8: four gates
+- [x] G1. Each gate tried on a board spoiled on purpose: does it fail when it should? (tools/gate_selftest.py on the
+  shipped board, 2026-12-02: 6 of 6 caught their fault.) (17.10, 18.8: four gates
   have been found passing what they did not measure.)
 - [x] G2. The check scripts that `tools/final_checks.py` does not run: run, mended or removed.
 - [ ] G3. ~/OpticsPCBs/CLAUDE_PCB.md gone through rule by rule against this board.
@@ -1531,7 +1533,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 4 | an inverted arm is a mirror: re-derive every sign | done: 16.1, and INTERFACES.md (channel B = -I; the arms were said to be inverted and are not) |
 | 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
 | 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
-| 7 | in stock is not free to order | the ADL5380: 6 in stock on 2026-12-01 (18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
+| 7 | in stock is not free to order | the ADL5380: 3 in stock on 2026-12-02 (6 the evening before, 18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
 | 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded; C8 and S3 to do |
 | 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
 | 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |

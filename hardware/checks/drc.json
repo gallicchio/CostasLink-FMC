@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-02T02:28:18",
+    "date": "2026-12-02T04:20:18",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -64,249 +64,18 @@
     "kicad_version": "10.0.7",
     "schematic_parity": [],
     "source": "CostasLink-FMC.kicad_pcb",
-    "unconnected_items": [
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [3V3_PLL_TX] on F.Cu, length 0.2831 mm",
-                    "pos": {
-                        "x": 68.415,
-                        "y": 10.2
-                    },
-                    "uuid": "5c6df57b-023a-48e7-a0c4-a98b249504d8"
-                },
-                {
-                    "description": "Track [3V3_PLL_TX] on In2.Cu, length 1.8000 mm",
-                    "pos": {
-                        "x": 66.099999,
-                        "y": 10.9
-                    },
-                    "uuid": "60a07ad5-9ee9-4ef4-95fb-349d95813674"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 2 [GND] of C528 on F.Cu",
-                    "pos": {
-                        "x": 64.619999,
-                        "y": 12.4
-                    },
-                    "uuid": "1795071a-81f8-4368-b5a2-2bdd39c774e7"
-                },
-                {
-                    "description": "Pad 2 [GND] of C524 on B.Cu",
-                    "pos": {
-                        "x": 64.619999,
-                        "y": 12.4
-                    },
-                    "uuid": "5570035d-f91d-43e7-be0e-ef8aff4a76ea"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [1V8_ADC] on F.Cu, length 0.6539 mm",
-                    "pos": {
-                        "x": 64.837499,
-                        "y": 52.65
-                    },
-                    "uuid": "0e040a0e-5e6f-49da-876d-114c7b570950"
-                },
-                {
-                    "description": "Track [1V8_ADC] on B.Cu, length 0.4596 mm",
-                    "pos": {
-                        "x": 65.137499,
-                        "y": 52.394615
-                    },
-                    "uuid": "a3675e32-0835-440e-ad1d-e2a58d7676ee"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        }
-    ],
+    "unconnected_items": [],
     "violations": [
         {
-            "description": "Items shorting two nets (nets 3V3_D and REF_TX)",
-            "items": [
-                {
-                    "description": "Pad 1 [3V3_D] of R1200 on F.Cu",
-                    "pos": {
-                        "x": 58.39,
-                        "y": 13.1
-                    },
-                    "uuid": "35a290e9-6926-4deb-948f-44ce0e4dd2a6"
-                },
-                {
-                    "description": "Via [REF_TX] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 58.65,
-                        "y": 13.18
-                    },
-                    "uuid": "b322a750-de3c-4d5e-b13a-1258204cc891"
-                }
-            ],
-            "severity": "error",
-            "type": "shorting_items"
-        },
-        {
-            "description": "Clearance violation (netclass 'Default' clearance 0.0900 mm; actual 0.0182 mm)",
-            "items": [
-                {
-                    "description": "Via [MAST_TX_EN] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 59.7625,
-                        "y": 15.55
-                    },
-                    "uuid": "a57ccc44-d840-4875-a47f-ee3e54555f4d"
-                },
-                {
-                    "description": "Pad 2 [GND] of C1201 on B.Cu",
-                    "pos": {
-                        "x": 60.266718,
-                        "y": 15.877428
-                    },
-                    "uuid": "d7df8c6a-2ea3-4d82-9d67-ac2551cf11f7"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation (netclass 'Default' clearance 0.0900 mm; actual 0.0534 mm)",
-            "items": [
-                {
-                    "description": "Via [3V3_D] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 60.95,
-                        "y": 14.3625
-                    },
-                    "uuid": "341d3406-26b2-446c-9b9a-2c354990481e"
-                },
-                {
-                    "description": "Pad 2 [LED2_A] of R1213 on B.Cu",
-                    "pos": {
-                        "x": 61.498402,
-                        "y": 14.553126
-                    },
-                    "uuid": "ecc1c48e-e072-48f2-a033-6f65e76b5ef9"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1534 mm)",
-            "items": [
-                {
-                    "description": "Pad 2 [LED2_A] of R1213 on B.Cu",
-                    "pos": {
-                        "x": 61.498402,
-                        "y": 14.553126
-                    },
-                    "uuid": "ecc1c48e-e072-48f2-a033-6f65e76b5ef9"
-                },
-                {
-                    "description": "Via [3V3_D] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 60.95,
-                        "y": 14.3625
-                    },
-                    "uuid": "341d3406-26b2-446c-9b9a-2c354990481e"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1182 mm)",
-            "items": [
-                {
-                    "description": "Pad 2 [GND] of C1201 on B.Cu",
-                    "pos": {
-                        "x": 60.266718,
-                        "y": 15.877428
-                    },
-                    "uuid": "d7df8c6a-2ea3-4d82-9d67-ac2551cf11f7"
-                },
-                {
-                    "description": "Via [MAST_TX_EN] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 59.7625,
-                        "y": 15.55
-                    },
-                    "uuid": "a57ccc44-d840-4875-a47f-ee3e54555f4d"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
-            "items": [
-                {
-                    "description": "Pad 1 [3V3_D] of R1200 on F.Cu",
-                    "pos": {
-                        "x": 58.39,
-                        "y": 13.1
-                    },
-                    "uuid": "35a290e9-6926-4deb-948f-44ce0e4dd2a6"
-                },
-                {
-                    "description": "Via [REF_TX] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 58.65,
-                        "y": 13.18
-                    },
-                    "uuid": "b322a750-de3c-4d5e-b13a-1258204cc891"
-                }
-            ],
-            "severity": "error",
-            "type": "hole_clearance"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Via [REF_TX] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 58.65,
-                        "y": 13.18
-                    },
-                    "uuid": "b322a750-de3c-4d5e-b13a-1258204cc891"
-                },
-                {
-                    "description": "Pad 1 [3V3_D] of R1200 on F.Cu",
-                    "pos": {
-                        "x": 58.39,
-                        "y": 13.1
-                    },
-                    "uuid": "35a290e9-6926-4deb-948f-44ce0e4dd2a6"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [ADC_D0] on B.Cu, length 0.0280 mm",
+                    "description": "Track [ADC_D1] on B.Cu, length 0.0286 mm",
                     "pos": {
-                        "x": 12.0,
-                        "y": 13.8
+                        "x": 11.7,
+                        "y": 11.7
                     },
-                    "uuid": "7bea20dd-aa69-47e6-9ab2-dc32746a33ab"
+                    "uuid": "83ea5bd8-055a-417c-ab3a-421cdad91e78"
                 }
             ],
             "severity": "warning",
@@ -316,12 +85,12 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [ADC_D2] on B.Cu, length 0.0500 mm",
+                    "description": "Track [ADC_D8] on B.Cu, length 0.0286 mm",
                     "pos": {
-                        "x": 10.4,
-                        "y": 14.3
+                        "x": 6.6,
+                        "y": 38.4
                     },
-                    "uuid": "d633f9a2-5dc5-405b-8d4d-0a1d8e404c1c"
+                    "uuid": "b3b6f843-c4e2-4dea-a301-93c260a41ac9"
                 }
             ],
             "severity": "warning",
@@ -331,88 +100,16 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [ADC_D5] on B.Cu, length 0.0280 mm",
+                    "description": "Track [SPI_CS_A1] on B.Cu, length 0.0280 mm",
                     "pos": {
-                        "x": 12.0,
-                        "y": 38.2
+                        "x": 12.4,
+                        "y": 35.2
                     },
-                    "uuid": "d048a303-88c2-4b84-a604-f4ba0d56580e"
+                    "uuid": "346b6cf0-7375-4620-9593-263959c0e2e6"
                 }
             ],
             "severity": "warning",
             "type": "track_dangling"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
-        },
-        {
-            "description": "Non-Mirrored text on back layer",
-            "items": [],
-            "severity": "warning",
-            "type": "nonmirrored_text_on_back_layer"
         }
     ]
 }

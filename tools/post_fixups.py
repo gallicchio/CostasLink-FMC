@@ -130,6 +130,13 @@ def main():
         p = model.get(fp.GetReference())
         if p and p.get("lcsc") and (not fp.HasField("LCSC") or fp.GetFieldText("LCSC") != p["lcsc"]):
             fp.SetField("LCSC", p["lcsc"])
+        # a field added so is visible, on the silkscreen of its part's face: the order codes were printed on the
+        # board (rev B, found by DRC's "non-mirrored text on the back layer" on the 12 parts on the back; the audit
+        # of 2026-12-01 had asked whether it printed). Hidden, on every footprint, whatever set it.
+        if fp.HasField("LCSC"):
+            fld = fp.GetField("LCSC")
+            if fld.IsVisible():
+                fld.SetVisible(False)
             nfield += 1
     import sexp
     unc = {}

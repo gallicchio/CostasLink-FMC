@@ -38,7 +38,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([below](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 34.9 to 36.1 dB across 5.0 to 6.0 GHz (35.6 at 5.8), as laid | |
+| receive gain, RX jack to the demodulator | 34.9 to 36.0 dB across 5.0 to 6.0 GHz (35.5 at 5.8), as laid | |
 | transmit gain, modulator to TX jack | 33.7 to 35.3 dB across 5.0 to 6.0 GHz (34.0 at 5.8), as laid | |
 | antenna jacks' return loss | 23.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
@@ -136,7 +136,7 @@ its model, so the first bench test is to find out why
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, less the
 line the board needs between them; the target is within 1 dB. At 5.8 GHz the receiver is 0.2 dB under and the
-transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.7 dB, the transmitter by 2.9 dB at the
+transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.8 dB, the transmitter by 2.9 dB at the
 worst): the amplifiers' gain peak near 5.2 GHz is not reproduced. An attenuator sets each chain's level, so this costs
 margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
 
@@ -165,14 +165,14 @@ Each leg measured pin to pin through the routed copper, vias included
 | 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 50 mm | 2 | 0.37 ns |
 | amplifiers to their output resistors | Q_AMPP | 2 mm | 0 | 0.01 ns |
 | output resistors to the window comparators | I_OUTP | 8 mm | 0 | 0.05 ns |
-| comparators to the FMC (LVDS pairs) | QW3_P | 16 mm | 1 | 0.10 ns |
+| comparators to the FMC (LVDS pairs) | QW3_P | 16 mm | 1 | 0.11 ns |
 | FMC to the transmit drive's resistor arrays (pairs, on the back) | TXQ1_N | 62 mm | 0 | 0.38 ns |
 | arrays, joined node and divider into the modulator | TXI_JP | 33 mm | 2 | 0.25 ns |
 | **turnaround's copper, RX to TX** | | | | **1.13 ns** |
-| detector inputs to their comparators | DETB_DIV | 19 mm | 2 | 0.15 ns |
+| detector inputs to their comparators | DETB_JACK | 23 mm | 1 | 0.15 ns |
 | detector comparators to the FMC | DET_B_P | 20 mm | 1 | 0.13 ns |
-| FMC to the trigger drivers | TRIG2 | 58 mm | 3 | 0.44 ns |
-| trigger drivers to the jacks | TRIG0_JACK | 11 mm | 0 | 0.07 ns |
+| FMC to the trigger drivers | TRIG2 | 61 mm | 3 | 0.46 ns |
+| trigger drivers to the jacks | TRIG3_JACK | 13 mm | 2 | 0.11 ns |
 
 Taken pair by pair, the slowest transmit pair is 0.58 ns from the connector to the modulator's pin. The antenna jacks
 are 111 mm from the connector, and distance is most of what is left.
@@ -195,19 +195,19 @@ pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](
 ## What it costs to build
 
 Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-11-26):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-02):
 
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $89 | $188 |
-| components for 2 boards (131 lines, with JLCPCB's attrition and minimum buys) | $839 | $839 |
-| loading the 93 Extended part codes ($2.70 each) | $251 | $251 |
+| components for 2 boards (132 lines, with JLCPCB's attrition and minimum buys) | $847 | $847 |
+| loading the 94 Extended part codes ($2.70 each) | $254 | $254 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $107 | $107 |
 | consigned parts (every part is in JLCPCB's stock for 2 boards) | $0 | $0 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $450 | $485 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $454 | $489 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,761** | **$1,910** |
-| per assembled board | $881 | $955 |
+| **total, delivered** | **$1,776** | **$1,924** |
+| per assembled board | $888 | $962 |
 
 Most of it is silicon: thirteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
 assembled board adds about $560 with duty.

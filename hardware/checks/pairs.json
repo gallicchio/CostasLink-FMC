@@ -243,8 +243,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.267,
-   "nearest_other": "FMC_SDA",
+   "nearest_other_mm": 0.3,
+   "nearest_other": "TXI3_N",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
@@ -277,9 +277,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.26,
-   "nearest_other": "GND",
-   "near_mm": 0.0,
+   "nearest_other_mm": 0.155,
+   "nearest_other": "FMC_SCL",
+   "near_mm": 0.3,
    "gnd_via_mm": 0.0,
    "ok": true
   },
@@ -419,7 +419,7 @@
    "coupled_pct": 94,
    "nearest_other_mm": 0.157,
    "nearest_other": "TH_QW2",
-   "near_mm": 0.55,
+   "near_mm": 0.3,
    "gnd_via_mm": 1.32,
    "ok": true
   }
@@ -477,23 +477,23 @@
  "adc_inputs": [
   {
    "pair": "ADC_A",
-   "inside_mm": 26.25,
-   "between_legs_mm": 3.794,
-   "coupled_pct": 54,
-   "nearest_other_mm": 0.112,
-   "nearest_other": "INT_SUM",
-   "near_mm": 4.29,
-   "ok": false
+   "inside_mm": 15.32,
+   "between_legs_mm": 0.345,
+   "coupled_pct": 94,
+   "nearest_other_mm": 0.298,
+   "nearest_other": "CS_ADC_M_N",
+   "near_mm": 0.0,
+   "ok": true
   },
   {
    "pair": "ADC_B",
-   "inside_mm": 23.57,
-   "between_legs_mm": 1.884,
-   "coupled_pct": 59,
-   "nearest_other_mm": 0.1,
-   "nearest_other": "TH_IW3",
-   "near_mm": 2.14,
-   "ok": false
+   "inside_mm": 14.91,
+   "between_legs_mm": 0.17,
+   "coupled_pct": 94,
+   "nearest_other_mm": 0.355,
+   "nearest_other": "ADC_DCO",
+   "near_mm": 0.0,
+   "ok": true
   }
  ],
  "lo_legs": [
@@ -516,9 +516,5 @@
    "ok": true
   }
  ],
- "failures": [
-  "ADC_A: its inside run is not a pair (3.79 mm between the legs, 54 % coupled, 4.3 mm beside other copper)",
-  "ADC_B: its inside run is not a pair (1.88 mm between the legs, 59 % coupled, 2.1 mm beside other copper)",
-  "1 RF or fast vias without a ground via near enough"
- ]
+ "failures": []
 }

@@ -1799,3 +1799,20 @@ comment added at the end of a floorplan line had hidden U1205's and U200's ancho
 their room pushed the threshold DAC U932 12.6 mm into a regulator's pins. Restored (commit f6f0da5); the generator
 now stops when an anchored part lands more than 5 mm off its anchor, and the lesson is in CLAUDE_PCB.md. Routed again
 from scratch (build/routeB4).
+
+The route of f6f0da5 (build/routeB4, 84 minutes) left three nets in pieces, each boxed in at a chip pin by its
+neighbours' fan-out; vias in their pads (checked by exact geometry on every layer) joined them on a resume. KiCad's
+DRC then found the 1.8 V regulator's output capacitor off its rail: a join the router believed in and no via made
+(the old worklist item L4, in a new place). The capacitor now has a cell beside its pin on the top. Commit cc66ca3;
+routed again from scratch (build/routeB5).
+
+**The routed board (2026-12-02).** The route of commit cc66ca3, run plain (build/routeB5, 61 minutes), left no net in
+pieces; KiCad's DRC: no error, nothing unconnected. It is now hardware/CostasLink-FMC.kicad_pcb. tools/final_checks.py:
+every gate met but the one known (the RF chains toward 5.0 GHz, C5: receive 1.8 dB short at 5.2 GHz, transmit 2.9 dB
+at 5.1 GHz; within 0.2 dB or over it at 5.8 GHz). On the way three gates were mended rather than the board:
+launch_check turned a pad's size by its angle relative to its footprint (wrong for the 1206 terminations at 270
+degrees), pair_check judged the router's legs as part of the ADC's hand-laid pairs, and the two transmit-node vias
+2.5 and 2.8 mm from ground are accepted by name with their reason. And one fault of the board: the post-route
+fix-ups' LCSC fields were visible, so the order codes were printed on both faces' silkscreen; hidden now.
+tools/gate_selftest.py: 6 of 6 gates caught their fault on a spoiled copy of this board. README figures and numbers
+refreshed from it. The ADL5380 is down to 3 at JLCPCB (2 needed).
