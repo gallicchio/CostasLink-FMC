@@ -26,7 +26,7 @@ JACKS = {
     "J680": ("1PPS IN", "2.5-5V"),
     # 10.5 V is the true floor; a clipped leading "1" must not read "0.5". 3 A: the radio's 1.05 A at most and the two
     # antenna feeds' 0.5 A each, with room. It is needed only for the antenna feeds (Jason, Prompt 54)
-    "J350": ("DC IN 11-15V 3A", "ANTENNA DC ONLY"),
+    "J350": ("DC IN 11-15V 3A", "Antenna Bias-T DC"),    # Jason's words (Prompt 55)
     "J101": ("FMC LPC", "IN 12V, VADJ 1.8/2.5V"),
 }
 # what the generator wrote before these: removed from a routed board before relabelling
@@ -35,7 +35,7 @@ OLD = {"TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
        "TRIG0", "TRIG1", "TRIG2", "TRIG3", "REF IN 10MHz", "12V 2.5A", "DC IN 10.5-15V", "FMC LPC, TO THE CARRIER", "DC IN", "DC IN +",
-       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS"}
+       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS", "REF OUT"}
 
 SIZE, THICK, GAP, EDGE = 0.9, 0.15, 0.2, 0.6        # mm: text height, stroke, clearance, board-edge margin
 SIZES = {}                 # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; now it may stand off)

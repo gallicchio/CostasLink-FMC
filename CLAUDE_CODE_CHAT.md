@@ -1760,3 +1760,36 @@ does not have it, and the board will be routed again with it.
   - reference designators give way cheaply.
 - **Also noted:** the standard limits a module to 10 W dissipated, and the typical figure is 10.2 W. Recorded in
   DESIGN_NOTES.md 19, not changed.
+
+## Prompt 55 (2026-12-01 to 02, during Response 46)
+
+> When I said that the date should have the highest priority, I meant that if there was not enough room, the date
+> should on the board. If there is enough room, it doesn't meant that it should be the top thing or the biggest thing.
+> If there is enough room, like over the FMC connector, The name of the board should be first and biggest, then my
+> name, then the date, and finally the github address.
+>
+> Maybe change the Jack label from "ANTENNA DC ONLY" to "Antenna Bias-T DC". You can use lower case if that saves
+> space.
+>
+> If the REF IN and REF OUT either need to be AC coupled or cannot be AC coupled, it should say so on the label. If it
+> doesn't matter, you can leave it. I want to be able to plug in an AC-coupled sine 10 MHz as well as a DC-coupled
+> 3.3V logic-level square-wave reference if possible without degrading performance.
+>
+> Otherwise, keep going with the route.
+
+### Response 55
+
+- Over the FMC connector: CostasLink-FMC (2 mm), Jason Gallicchio, 2026-12-01, the repository. The back keeps
+  "CostasLink-FMC  rev B  2026-12-01".
+- The jack: "DC IN 11-15V 3A / Antenna Bias-T DC".
+- **REF IN** takes both without a note:
+  - the jack's 49.9 ohm, then a 100 nF series capacitor and a 1.5 V bias into a Schmitt buffer;
+  - an AC-coupled sine of +7 to +13 dBm is what it was designed for;
+  - a DC-coupled 3.3 V square from a 50 ohm source is 1.65 V p-p at the jack, re-centred by the capacitor, and
+    crosses even the worst-case part's thresholds (85 mV to spare on the high one);
+  - a stiff 3.3 V source has more margin.
+- **REF OUT** is DC-coupled 3.3 V CMOS through 33 ohm, and drives either kind of input. Into 50 ohm, about 1.8 V p-p,
+  with its buffer at 35 mA peak: past the 24 mA its data sheet recommends, within the 50 mA maximum. In the README,
+  not on the label.
+- The route of commit cb4e397 ended in 98 minutes with two nets in pieces (3P3VAUX, which now reaches the EEPROM on
+  the back, and MISO_M). It is being repaired by a resume, which also writes the new silkscreen.

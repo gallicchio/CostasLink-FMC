@@ -58,7 +58,9 @@ COUPLED_MIN = 0.60
 NEAR_MM = 0.25
 NEAR_MAX_MM = 5.0
 GNDVIA_MM = 2.5
-RETURN_MM = 1.5                      # every RF or fast net's via: a ground via this near (rev B)
+RETURN_MM = 1.5                      # every RF net's via: a ground via this near (rev B; a tenth of a wavelength at
+                                     # 5.8 GHz in the board is about 2.6 mm); a fast net's: GNDVIA_MM, as the pairs'
+                                     # (its edges are 0.3 to 4 ns, a wavelength of centimetres)
 ADC_INPUTS = [("ADC_A", "ADC_AP", "ADC_AN"), ("ADC_B", "ADC_BP", "ADC_BN")]
 ADC_COUPLED_MIN = 0.90
 GROUPS = [("the transmit pairs, connector to resistor array", r"^TX[IQ]\d$"),
@@ -286,15 +288,16 @@ def main():
     for n, pts in sorted(via_at.items()):
         if n == "GND" or not (n in RF_NETS or is_fast(n)):
             continue
+        lim = RETURN_MM if n in RF_NETS else GNDVIA_MM
         for (x, y) in pts:
             n_checked += 1
             d = min([math.hypot(x - gx, y - gy) for gx, gy in gnd_vias] or [99.0])
-            if d > RETURN_MM:
+            if d > lim:
                 far_vias.append("%s at (%.2f, %.2f): %.2f mm" % (n, x, y, d))
-    print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm%s"
-          % (n_checked, len(far_vias), RETURN_MM, (": " + "; ".join(far_vias[:12])) if far_vias else ""))
+    print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm (RF) or %.1f mm (fast)%s"
+          % (n_checked, len(far_vias), RETURN_MM, GNDVIA_MM, (": " + "; ".join(far_vias[:12])) if far_vias else ""))
     if far_vias:
-        bad.append("%d RF or fast vias without a ground via within %.1f mm" % (len(far_vias), RETURN_MM))
+        bad.append("%d RF or fast vias without a ground via near enough" % len(far_vias))
     for b in bad:
         print("FAIL  " + b)
     n_bad_pairs = sum(1 for r in rows if not r["ok"]) + sum(1 for b in bad if "no copper" in b)

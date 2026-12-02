@@ -81,8 +81,8 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
 | detector A, B | in, 50 ohm | -2 to +5 V pulses; about ±2.5 V held DC |
 | trigger 0 to 3 | out | about 4.5 V into 50 ohm; never driven from outside |
-| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (a Leo Bodnar LBE-1420 or LBE-1421; another module's REF OUT) |
-| REF OUT | out | 3.3 V CMOS through 33 ohm: 10 MHz or the 25 MHz TCXO |
+| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source, either one AC- or DC-coupled (the input has its own series capacitor and bias); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
+| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
 | 1 PPS IN | in, 10 kohm | 2.5 to 5 V; a 3.3 V pulse from a 50 ohm source arrives whole |
 | DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed only to send DC up the antenna cables**; the radio runs from the FMC. Locked out above about 15.6 V; a reversed plug sees a diode |
 | FMC connector (back) | in from the carrier | 12 V (852 mA typical of the 1 A the standard asks a carrier for), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |

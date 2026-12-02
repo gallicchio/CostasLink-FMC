@@ -279,7 +279,10 @@ A = {
     "U405": (27.6, 2.8, 0, "F"), "U406": (28.6, 34.0, 0, "F"),
     # the identity EEPROM stood up on end east of the PA's regulator (rev B: the regulators' row took its old place;
     # left unanchored the placer put it on a trigger translator's place and four chips were pushed off theirs)
-    "U101": (105.8, 13.2, 90, "B"),     # on the back (Prompt 54): the top beside REF IN is its label's "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
+    # U101 on the back (Prompt 54): the top beside REF IN is its label's. (Written first with this comment at the end
+    # of the line, it took U1205's and U200's anchors with it: build/fp10 to routeB3 had U932 12.6 mm off its place
+    # and MISO_M in pieces.)
+    "U101": (105.8, 13.2, 90, "B"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
     "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (61.2, 15.8, 0, "F"),
     "U1210": (53.3, 65.4, 0, "F"),
     # the four status LEDs in a row at the long edge, west of the mounting hole at (65.5, 63.25), whose courtyard

@@ -1077,11 +1077,12 @@ def labels(board, parts):
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    text("%s  %s  rev %s" % (BI.DATE, BI.NAME, BI.REV), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
-    # the board's identity on the top, over the FMC connector, read along it (Jason, Prompt 54: the date first, then
-    # the name, the designer, the repository): that field holds no part, only the connector's vias, which may show
-    # through the ink; between the connector's two locating holes (y 7.3 and 61.7)
-    for s_, x_, size in ((BI.DATE, 5.0, 2.0), (BI.NAME, 8.2, 1.6), (BI.DESIGNER, 11.0, 1.3), (BI.URL, 13.5, 1.0)):
+    text("%s  rev %s  %s" % (BI.NAME, BI.REV, BI.DATE), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
+    # The board's identity on the top, over the FMC connector, read along it: where there is room, the name first and
+    # largest, then the designer, the date, the repository (Jason, Prompt 55; the date comes first only where room is
+    # short, as on the back). That field holds no part, only the connector's vias, which may show through the ink;
+    # between the connector's two locating holes (y 7.3 and 61.7).
+    for s_, x_, size in ((BI.NAME, 5.0, 2.0), (BI.DESIGNER, 8.2, 1.6), (BI.DATE, 11.0, 1.3), (BI.URL, 13.5, 1.0)):
         text(s_, x_, 34.5, size, rot=90)
     for r in jack_labels.place(board, pcbnew, (0.0, 0.0, F.L, F.W)):
         if r[0] == "hidden":
@@ -1184,6 +1185,13 @@ def main():
     if moved:
         print("placer: %d anchored parts moved off their anchors: %s" % (
             len(moved), " ".join("%s %.1f mm" % (r, dd) for dd, r in moved[:30])))
+    # an anchor is a decision: one moved far means another part took its place, and the route that follows is of a
+    # board nobody chose (rev B, 2026-12-01: a comment at the end of a floorplan line hid two anchors, and the chips
+    # they placed pushed U932 12.6 mm into a regulator's pins; MISO_M ended two routes in pieces before it was seen)
+    far = [(dd, r) for dd, r in moved if dd > 5.0]
+    if far and "--place" not in sys.argv and os.environ.get("COSTASLINK_OVERLAPS_OK") != "1":
+        raise SystemExit("board: %d anchored parts more than 5 mm off their anchors (%s): not routed"
+                         % (len(far), " ".join("%s %.1f mm" % (r, dd) for dd, r in far)))
     print("placer: %d two-pin parts moved to the back where the front's free spot was further" % getattr(pl, "flipped", 0))
     print("placer: %d parts; %d found no free spot within 24 mm%s; %d overlaps left%s" % (
         len(parts), len(failed), (" (" + " ".join(failed[:20]) + ")") if failed else "", len(left),

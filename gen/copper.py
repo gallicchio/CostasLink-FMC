@@ -1170,7 +1170,7 @@ def _return_nets(R):
     return _pair_nets(R) | {n for n in R.by_net if n in RF_NETS or is_fast(n)}
 
 
-def return_vias(R, pair_nets, want=1.5, ring=(0.75, 0.9, 1.05, 1.2, 1.35, 1.5)):
+def return_vias(R, pair_nets, want=1.5, ring=(0.75, 0.9, 1.05, 1.2, 1.35, 1.5, 1.8, 2.1, 2.4)):
     """A ground via within `want` mm of every via of a pair (rev B): where a pair changes layer its common-mode
     return changes plane, and the planes meet only at a ground via. After routing, so it takes no net's place:
     for each such via with no ground via that near, the nearest free spot on rings round it. Returns (made, the
@@ -1190,6 +1190,8 @@ def return_vias(R, pair_nets, want=1.5, ring=(0.75, 0.9, 1.05, 1.2, 1.35, 1.5)):
             box = (x - want - 1.0, y - want - 1.0, x + want + 1.0, y + want + 1.0)
             near = [k for k in range(len(R.items)) if _in_box(R, k, box)]
             for r in ring:
+                if r > want and net in RF_NETS:
+                    break                               # an RF net's via wants its ground within 1.5 mm or none here
                 for j in range(24):
                     a = j * math.pi / 12
                     vx, vy = round((x + r * math.cos(a)) / 0.05) * 0.05, round((y + r * math.sin(a)) / 0.05) * 0.05
