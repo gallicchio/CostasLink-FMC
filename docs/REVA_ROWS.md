@@ -18,12 +18,12 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 2 | the 5 V input path dropped more than budgeted | 12 V in through eFuses, bucks, LDOs at their loads; `tools/rail_drop.py` (250 mohm, 40 mV) in the release gates; the 12 V bus on telemetry | done |
 | 3 | a hot spot at the demodulator; its paddle not reaching the planes | 6 vias in the ADL5380's paddle (it had none until 2026-12-01; the maker's board has 9), the paddle-via report in the generator; an NTC at the demodulator on telemetry | done; thermal estimate open (S1) |
 | 4 | LO TX MON detoured 115 mm; RFOUTB and the taps outside the RF class | both LOs laid by hand as equal-leg pairs (`gen/fastpath.py lo()`), the 27 nH pull-ups at the pins, RFOUTB off; no LO monitor taps; `tools/detour_check.py` in the gates, judging every RF net of the model | done |
-| 5 | +-25 MHz sidebands: the reference's trace 0.14 mm from a ladder net | measured on the routed board: REF_TX ran 4.6 mm on In5 with 0.25 mm of edge clearance from TXQ_JP (`build/refbb`, 2026-12-02); the reference nets now keep 0.6 mm from everything (router class) | open, being done |
+| 5 | +-25 MHz sidebands: the reference's trace 0.14 mm from a ladder net | measured on the routed board: REF_TX ran 2.6 mm on In5 within 0.5 mm of TXQ_JP, 0.25 mm at the closest (`tools/ref_clear.py`); the reference nets now keep 0.6 mm from everything (router class) | open, being done |
 | 6 | the TX made +3.8 dBm against +9.8 planned | a PA (PMA3-83MP+, +20 dBm) after a driver; the as-laid chain 33.7-35.3 dB over 5.0-6.0 GHz | done; C5 (the low end) open |
 | 7 | the power LEDs too bright and too red | rev B used an InGaN emerald green (2.6-3.6 V) from 3.3 V through 1 k: barely lit or not at all at the high end of its Vf | open, being done (row 7's own AlGaInP yellow-green) |
 | 8 | the RX gain fell 28-32 dB under plan at 5.8 GHz (the LNA's input shunt on a branch) | different gain blocks (PMA3-83LN+, matched), no shunt on a branch; the as-laid chain 34.9-36.0 dB over 5.0-6.0 GHz; the mast-feed chokes in the model (C9) | done |
 | 9 | the loop locked 90 degrees round: an inverted I arm is a mirror | the signs end to end in DESIGN_NOTES 16.1: the arms are not inverted, the ADC's channel B is -I (the gateware undoes it); the loop in the FPGA | done |
-| 10 | a TX leak entering the receiver after the DSA | separate 5 V regulators for RX and TX, the gain blocks' rails behind their own beads, ground planes on In1, In3 and In6, return vias at every RF via; the leak's number is C8 | open (C8, an isolation budget) |
+| 10 | a TX leak entering the receiver after the DSA | separate 5 V regulators for RX and TX, the gain blocks' rails behind their own beads, ground planes on In1, In3 and In6, return vias at every RF via; the budget in DESIGN_NOTES 19.3: the board's own path at least 100 dB, measured at bring-up | budget done; bench |
 | 11 | 0402 RF pads over In1 cost 2-8 dB | a relief window in In1 under every two-pad RF part's pads (74, checked in the gerbers by `tools/launch_check.py`) | done |
 | 12 | the MAX2871 outputs' pull-ups far from the pins | pull-ups and blocks at the pins, the LO pairs on the top over ground | done; APWR -4 is firmware |
 | 13 | the LNA's VCC pin saw 2.6 nH | different parts; every bypass at its pin by `tools/pin_distance.py` | done |
@@ -58,8 +58,8 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 
 | # | rev A | rev B | state |
 |---|---|---|---|
-| R1 | the 5 V current through one 0.25 mm via and necks | heavy nets have widths of their own (gen/copper.py HEAVY); a width-for-current gate is to write (audit item 2) | open |
-| R2 | no decoupling within 2.5 mm of RF supply pins | `tools/pin_distance.py`, 5 mm for bypass parts; the audit's 1 mm for each chip's smallest is item 36 | partly; open |
+| R1 | the 5 V current through one 0.25 mm via and necks | heavy nets have widths of their own (gen/copper.py HEAVY); `tools/rail_drop.py` carries each part's current from the model along its copper and judges every track and via (IPC-2221, 10 C); `tools/widen_heavy.py` widens what is over where there is room. It found one on the shipped board: the FMC's 12 V into the eFuse through 2.6 mm of 0.15 mm (852 mA; widened to 0.35) | done |
+| R2 | no decoupling within 2.5 mm of RF supply pins | `tools/pin_distance.py`, 5 mm for bypass parts. Each chip's smallest capacitor on the shipped board: 46 of 73 chips within 1 mm, 54 within 2 mm; over 2.5 mm: both detectors, both attenuators, the demodulator's 100p and eight logic chips | partly; open |
 | R3 | high outputs into an unpowered Zynq's clamps | the comparators' rails follow VADJ; translators with Ioff; the model's `_backpower` rule in every power state | done |
 | R4 | the RF lines' corners; no anti-pads under wide RF pads | relief windows under RF pads (row 11); lines laid straight | done |
 | R5 | no RC on the thresholds | 1 kohm and 1 uF at each threshold pin | done |
@@ -101,16 +101,16 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 44 | +20 dBm needed | the PA; RX IN's +16 dBm limit on its label (C7) | done |
 | 45 | the carrier's clock for the verifiers | REF OUT, REF IN, 1 PPS in, the reference to the carrier's clock pins | done |
 | 46 | software on the carrier's Linux | software | software |
-| 47 | a second radio near the receiver | C8 | open |
-| 49 | the TX synthesizer reaches the receiver | separate synthesizer rails; cans (Prompt 52: clips where room) | open (C8, cans) |
+| 47 | a second radio near the receiver | DESIGN_NOTES 19.3: 98 dB from TX ANT to RX ANT at 500 MHz apart, mostly the antennas' and an external channel filter's | budget done; system |
+| 49 | the TX synthesizer reaches the receiver | separate synthesizer rails; cans (Prompt 52: clips where room); 19.3's target | partly (cans) |
 | 50 | the antenna switch block's loss and leak | two antennas, no T/R switch | architecture |
 | 51 | TX ANT's match | end launches by 3D field solve (23 dB return loss); the as-laid chain | done |
 | 52 | the monitor couplers unmeasured | a resistive 1 k pick-off of known factor | done |
-| 53 | out of band the chain collapses when driven | the as-laid cascade gives gain, not stability | open (a k-factor check over 3-6 GHz) |
-| 54 | the board's leaks have no requirement | to write as a number (C8) | open |
+| 53 | out of band the chain collapses when driven | both gain blocks unconditionally stable in every one of the makers' files (each supply, -45/25/85 C): mu 1.22 or more over 3-6 GHz, over 1 from 20 MHz to 20 GHz (`sim/aslaid/stability.py`); the stages joined only by passive parts | done |
+| 54 | the board's leaks have no requirement | DESIGN_NOTES 19.3: TX OUT to RX IN at least 100 dB at 500 MHz apart; muted, under -88 dBm at RX ANT at every carrier 4.9-6.0 GHz | done (a number); bench |
 | 55 | a fast quiet TX mute | two antennas; the modulator's DSOP and the PA's enable; the baseband null | partly; bench |
 | 56 | a held loop moves | the DAC holds the VCXO | architecture |
-| 57 | the RX synthesizer modulates the TX carrier | separate rails; C8 | open (C8) |
+| 57 | the RX synthesizer modulates the TX carrier | separate rails and regulators | done by design; bench |
 | 58 | withdrawn | | |
 | 59 | a weak pilot locks on either side | no pilot: the loop locks to the idle | architecture |
 | 60 | a false lock after events | row 26 | gateware |
@@ -123,7 +123,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 67 | the loop's side after a gap | one lock point | architecture |
 | 68 | 80 ns of gateware pipeline | the fast path (`gateware/fastpath.v`) | gateware |
 | 69 | TRIG IN pairs only forward | not applicable (no TRIG IN) | not applicable |
-| 70 | own TX events in own receiver at 200 MHz apart | the plan 500 MHz apart; the low-pass place across the demodulator pair; the isolation (C8) | partly (C8) |
+| 70 | own TX events in own receiver at 200 MHz apart | the plan 500 MHz apart; 19.3's budget (98 dB together; the low-pass place gives 3 dB, left unfitted) | budget done; system |
 | 71 | a narrow capture range | row 26 | gateware |
 | 72 | the pin audit | the model's rules on every pin in every state | done |
 
@@ -133,6 +133,5 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
   measures it on the routed board.
 - **Row 7:** the LEDs as row 7 asked: AlGaInP yellow-green (LTST-C191KGKT), about 1 mA.
 - **U1:** the carrier's lock states and a signal bar on LEDs, through the same off switch as the others.
-- **Rows 10, 47, 49, 54, 57, 70 (C8):** the board's own TX-to-RX isolation as a number, and the cans.
-- **Row 53:** a stability check (k-factor) of each chain over 3-6 GHz from the as-laid cascade.
-- **R1, R2:** the width-for-current gate; the smallest bypass within 1 mm.
+- **Row 49:** the shield cans' clips, where the routed board has room.
+- **R2:** each chip's smallest bypass capacitor within 1 mm (the RF chips first).

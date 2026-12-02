@@ -1378,8 +1378,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] C6. The first LNA's supply: section 13 has the gain blocks on the 5.5 V switcher bus through beads, section 10
   on the receive LDO. What the model has, and whether it is right.
 - [x] C7. RX IN's limit is +16 dBm and the module's own TX OUT gives +20: a cable from one jack to the other.
-- [ ] C8. The module's transmitter in its own receiver: no isolation number, the baseband low-pass an unfitted
-  place. The budget, and the capacitors' values if it calls for them.
+- [x] C8. The module's transmitter in its own receiver: no isolation number, the baseband low-pass an unfitted
+  place. The budget, and the capacitors' values if it calls for them. Section 19.3: 98 dB from TX ANT to RX ANT;
+  the board's share 100 dB TX OUT to RX IN, measured at bring-up; the 2.2 pF stay unfitted.
 - [x] C9. The antenna jacks' mast-feed chokes (1 uH on a 5.8 GHz line): what they are in the as-laid model.
 - [x] C10. Found under S8: the window comparators' inputs driven while their rail is off (the amplifiers through
   22 ohm, the threshold DACs through 100 ohm) and the Vocm pins at power-up. The amplifiers' PD from the
@@ -1556,3 +1557,36 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 27 | trace every path; stale tools; the review brief | to do: D5 |
 | 28 | the makers' application circuits first | done: the gain blocks' NC pads grounded as on the makers' test boards |
 | 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use |
+
+### 19.3 The module's transmitter in its own receiver: the budget (C8; rev A's REVB rows 10, 47, 49, 54, 57, 70)
+
+PLAN.md requirement 5: with the two carriers 500 MHz apart, the module's own transmitter under the receiver's noise
+in its own receive channel. The numbers (est., from README "Range" and this board's parts; each to be measured):
+
+| quantity | value | from |
+|---|---|---|
+| the receiver's noise, referred to RX ANT | -88 dBm | a 200 MHz arm, 3 dB noise figure |
+| the transmitter's carrier at TX ANT | +20 dBm | the PA |
+| what reaches the arms | a 500 MHz beat in both I and Q | the demodulator mixes it down like the wanted carrier |
+| the arms' rejection at 500 MHz against their passband | about 10 dB | the demodulator's baseband, the amplifiers at a noise gain of 3; the unfitted 2.2 pF across each demodulator pair adds about 3 dB (with the pair's 2 x (50 + 22) ohm, a pole near 500 MHz, 0.3 ns of time constant) |
+| so the carrier allowed at RX ANT | -78 dBm | -88 + 10 |
+| so the isolation needed, TX ANT to RX ANT | **98 dB** | the antennas' coupling, any filter and the board's own leak together |
+
+**What follows.** No board meets 98 dB by itself. Two dishes side by side, cross-polarized, give 40-60 dB (est.;
+set by how they are mounted); a channel filter in front of RX ANT for each receive carrier of the plan (a cavity
+filter 500 MHz off its centre) 40-60 dB more. Those two are the system's, outside the module (rev A's row 43: the
+filters are per link and external). The module's part is never to be the limit:
+
+- **The board's target:** the transmitter's carrier from TX OUT to RX IN, both on 50 ohm, at least 100 dB under its
+  own level with the receiver tuned 500 MHz away; and with the transmitter muted (time division: the modulator's
+  output off, the PA off), its leak under -88 dBm referred to RX ANT at every carrier of 4.9 to 6.0 GHz (rev A's row
+  54 asked the same). Measured at bring-up: TX OUT into a load, RX IN terminated, the receive attenuator stepped
+  until the beat is at the ADC's noise; the FPGA's FFT reads it in both arms.
+- **What the board does for it:** separate 5 V regulators for the two chains and separate synthesizer rails, each
+  gain block's supply behind its own bead, ground planes on In1, In3 and In6, a return via at every RF via, the two
+  synthesizers' references kept off the transmit baseband's layers (rev A's row 5, `tools/ref_clear.py`). The
+  shield cans' clips: where the routed board has room (Prompt 52).
+- **The 2.2 pF places stay unfitted.** 3 dB at 500 MHz for 0.3 ns on the latency path is the wrong trade; the remedy
+  is the receive channel filter. They are there if the bench finds a beat near the decision margin.
+- **Not computed:** the leak through the board itself (radiation inside the module, the shared 12 V and ground) has
+  no model here; rev A's bench (row 10) is the only figure: about -53 dBm at RX MON with its transmitter at +4 dBm.

@@ -10,6 +10,12 @@ pin (its model pin name OUT, VOUT, VO or the like), of a bead or a switcher's in
 DC jack. Each chip's worst pin is printed with the drop at the chip's share of the rail's current if the model gives
 one, else the resistance alone. Dijkstra on resistance: a lower bound where the copper branches (parallel paths
 lower it further), which is the right side to err on for a check.
+
+The current (rev A's REVB R1, 2026-12-02): each part's typical current from the circuit model (its supply pins, a
+regulator's input, a bead's whole node) carried from its farthest pin back to the source along those paths, summed
+where they share copper; a rail with two sources judged with each alone as well. Every track 0.5 mm long or more
+and every via judged against the current that warms it DT (IPC-2221's outer curve); one over fails.
+`--json FILE` writes the tracks over, for tools/widen_heavy.py.
 """
 import collections
 import heapq
@@ -38,6 +44,95 @@ BY_DESIGN = {}
 SKIP = {"GND"}
 
 
+# the current a track or via carries for a DT rise: IPC-2221's outer-layer curve I = 0.048 DT^0.44 A^0.725 (A in
+# square mils), used for the inner layers too (IPC-2152 found inner tracks no hotter than outer ones of the same
+# section; IPC-2221's inner curve, half this, came from tracks in still air). A via: its barrel, PLATE thick.
+DT = 10.0
+PLATE = 18e-6
+NECK_MM = 0.5                       # tracks shorter than this, between pads and vias, are judged by their ends' copper
+
+
+def capacity(what):
+    if what[0] == "via":
+        a = math.pi * what[1] * 1e-3 * PLATE
+    else:
+        a = what[1] * 1e-3 * T.get(what[2], 35e-6)
+    return 0.048 * DT ** 0.44 * (a / (25.4e-6) ** 2) ** 0.725
+
+
+def need_width(what, amps):
+    """The track width that carries `amps` at DT on the track's layer."""
+    a = (amps / (0.048 * DT ** 0.44)) ** (1 / 0.725) * (25.4e-6) ** 2
+    return a / T.get(what[2], 35e-6) * 1e3
+
+
+def desc(what):
+    return ("via %.2f" % what[1]) if what[0] == "via" else ("%.2f mm on %s" % (what[1], what[2]))
+
+
+def model_loads():
+    """{net: {ref: mA}}: the typical current each part draws from each supply net's copper, from the circuit model:
+    its own supply pins, a regulator's input (what the rail it makes takes from its parent, through its
+    efficiency), and a bead's or series resistor's (all of the node behind it)."""
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
+    import build_model
+    c = build_model.build()
+    tree = c.tree(build_model.PENDING_LOADS)     # (the loads the part definitions do not give count upstream too)
+    made = {(g["ref"], g["pin"]) for g in c.regs.values()} | c.also_made
+    out = collections.defaultdict(lambda: collections.defaultdict(float))
+    for inst in c.parts.values():
+        if inst.dnp:
+            continue
+        for sname, ma in inst.type.current.items():
+            if (inst.ref, sname) in made or not ma:
+                continue
+            out[inst.net[inst.type.by_name[sname][0].num]][inst.ref] += ma
+
+    def root(n):
+        while n in c.derived:
+            n = c.derived[n][0]
+        return n
+    for rail, t in tree.items():
+        for child, i in t["feeds"]:
+            g = c.regs[child]
+            inst = c.parts.get(g["ref"])
+            if inst is None:
+                continue
+            ins = [n for n in inst.net.values() if n and n not in (child, "GND") and root(n) == rail]
+            if ins:
+                out[ins[0]][g["ref"]] += i
+
+    def depth(n):
+        k = 0
+        while n in c.derived:
+            n, k = c.derived[n][0], k + 1
+        return k
+    for node in sorted(c.derived, key=depth, reverse=True):
+        parent = c.derived[node][0]
+        via = [r for r, inst in c.parts.items() if not inst.dnp and len(inst.net) == 2
+               and set(inst.net.values()) == {node, parent}]
+        if via:
+            out[parent][via[0]] += sum(out[node].values())
+    return out
+
+
+def dijkstra(adj, sources):
+    dist = {s: 0.0 for s in sources}
+    prev = {}
+    pq = [(0.0, s) for s in sources]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist.get(u, 1e9):
+            continue
+        for v, r in adj[u]:
+            nd = d + r
+            if nd < dist.get(v, 1e9):
+                dist[v] = nd
+                prev[v] = u
+                heapq.heappush(pq, (nd, v))
+    return dist, prev
+
+
 def key(L, x, y):
     return (L, round(x, 2), round(y, 2))
 
@@ -51,19 +146,25 @@ def main():
     parts, rails = bi["parts"], [r for r in bi["supplies"] if r not in SKIP]
     supplies = set(bi["supplies"])
     no_source = []
+    amps_at = model_loads()
+    judged = []
     fills = B["fill"]
     worst_all = []
     lost_all = []                 # pins no path of copper reaches in this tool's graph: a failure, not a blank
     for net in rails:
         adj = collections.defaultdict(list)
+        el = {}                                   # an edge's copper, for the current check: ("track", w, L, mm), ("via", drill)
 
-        def link(a, b, r):
+        def link(a, b, r, what=None):
             adj[a].append((b, r))
             adj[b].append((a, r))
+            if what:
+                el[(a, b)] = el[(b, a)] = what
         segs = [s for s in B["seg"] if s[6] == net]
         for (x0, y0, x1, y1, w, L, n) in segs:
             ln = math.hypot(x1 - x0, y1 - y0) * 1e-3
-            link(key(L, x0, y0), key(L, x1, y1), RHO * ln / (w * 1e-3 * T.get(L, 35e-6)) if ln else 0.0)
+            link(key(L, x0, y0), key(L, x1, y1), RHO * ln / (w * 1e-3 * T.get(L, 35e-6)) if ln else 0.0,
+                 ("track", w, L, ln * 1e3, x0, y0, x1, y1))
         # T-junctions: an end on another segment's body
         for (x0, y0, x1, y1, w, L, n) in segs:
             for (px, py) in ((x0, y0), (x1, y1)):
@@ -78,8 +179,8 @@ def main():
                     if 0.02 < t < 0.98 and math.hypot(px - u0 - t * dx, py - v0 - t * dy) <= w2 / 2:
                         r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
                         j = key(L2, u0 + t * dx, v0 + t * dy)
-                        link(key(L2, u0, v0), j, r * t)
-                        link(j, key(L2, u1, v1), r * (1 - t))
+                        link(key(L2, u0, v0), j, r * t, ("track", w2, L2, math.sqrt(ll) * t, u0, v0, u1, v1))
+                        link(j, key(L2, u1, v1), r * (1 - t), ("track", w2, L2, math.sqrt(ll) * (1 - t), u0, v0, u1, v1))
                         link(key(L, px, py), j, 0.0)
                     else:
                         # ... or inside the round end of one (two ends a few hundredths apart, a wide track's cap)
@@ -88,12 +189,13 @@ def main():
                                 link(key(L, px, py), key(L2, qx, qy), 0.0)
         zone_layers = {L for (L, n) in fills if n == net}
         vias = [(v[0], v[1]) for v in B["via"] if v[4] == net]
+        drill = {(v[0], v[1]): v[3] for v in B["via"] if v[4] == net}
         ends = collections.defaultdict(list)
         for (x0, y0, x1, y1, w, L, n) in segs:
             ends[L] += [(x0, y0, w), (x1, y1, w)]
         for (vx, vy) in vias:
             for i in range(len(LAYERS) - 1):
-                link(key(LAYERS[i], vx, vy), key(LAYERS[i + 1], vx, vy), 0.001)
+                link(key(LAYERS[i], vx, vy), key(LAYERS[i + 1], vx, vy), 0.001, ("via", drill[(vx, vy)]))
             for L in zone_layers:
                 if G.inside(G.np.array([[vx, vy]]), fills[(L, net)])[0]:
                     link(key(L, vx, vy), ("ZONE", L), 0.0005)
@@ -113,8 +215,8 @@ def main():
                 if 0.0 < t < 1.0 and math.hypot(vx - u0 - t * dx, vy - v0 - t * dy) <= 0.225 + w2 / 2 - 0.05:
                     r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
                     j = key(L2, u0 + t * dx, v0 + t * dy)
-                    link(key(L2, u0, v0), j, r * t)
-                    link(j, key(L2, u1, v1), r * (1 - t))
+                    link(key(L2, u0, v0), j, r * t, ("track", w2, L2, math.sqrt(ll) * t, u0, v0, u1, v1))
+                    link(j, key(L2, u1, v1), r * (1 - t), ("track", w2, L2, math.sqrt(ll) * (1 - t), u0, v0, u1, v1))
                     link(j, key(L2, vx, vy), 0.0002)
         pad_nodes = {}
         for p in B["pad"]:
@@ -159,8 +261,8 @@ def main():
                     if abs(qx - p["x"]) < 3.0 and abs(qy - p["y"]) < 3.0 and G.inside(G.np.array([[qx, qy]]), [P])[0]:
                         r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
                         j = key(L2, qx, qy)
-                        link(key(L2, u0, v0), j, r * t)
-                        link(j, key(L2, u1, v1), r * (1 - t))
+                        link(key(L2, u0, v0), j, r * t, ("track", w2, L2, math.sqrt(ll) * t, u0, v0, u1, v1))
+                        link(j, key(L2, u1, v1), r * (1 - t), ("track", w2, L2, math.sqrt(ll) * (1 - t), u0, v0, u1, v1))
                         link(pn, j, 0.0002)
             # a pin drawn as several pads (a regulator's output, its tab) is one pin
             if (p["ref"], p["num"]) in pad_nodes:
@@ -214,6 +316,33 @@ def main():
         print("%-12s %2d sources; worst pin per chip, mOhm: %s%s" % (net, len(src), ", ".join(line) or "-",
                                                                      ("   UNREACHED: " + " ".join(unreached)) if unreached else ""))
         lost_all.extend("%s %s" % (net, u) for u in unreached)
+        # rev A's REVB R1 (the 5 V current through one 0.25 mm via and necks): each part's current carried from its
+        # farthest pin on this net back to the source along the same paths, summed where paths share copper, and
+        # every track and via judged at the sum
+        # (a rail with two sources, the 12 V bus from the FMC's eFuse or the jack's: each source alone carrying all of
+        # it, as when the other is absent, as well as both together)
+        flow = collections.defaultdict(float)
+        for group in [src] + ([[s_] for s_ in src] if 1 < len(src) <= 6 else []):
+            d1, p1 = dijkstra(adj, group)
+            f1 = collections.defaultdict(float)
+            for ref, ma in (amps_at.get(net) or {}).items():
+                pads = [nd for (r2, n2), nd in pad_nodes.items() if r2 == ref and nd in d1 and nd not in group]
+                if not pads:
+                    continue
+                u = max(pads, key=lambda nd: d1[nd])
+                while u in p1:
+                    v = p1[u]
+                    if (u, v) in el and u != v:
+                        f1[frozenset((u, v))] += ma / 1000.0
+                    u = v
+            for e_, a_ in f1.items():
+                flow[e_] = max(flow[e_], a_)
+        for edge, amp in flow.items():
+            what = el[tuple(edge)]
+            cap = capacity(what)
+            if what[0] == "track" and what[3] < NECK_MM:
+                continue
+            judged.append((amp / cap, amp, cap, net, what))
         if unreached and os.environ.get("RAIL_DEBUG"):
             # the island each unreached chip's worst pin is on, and the reached node nearest to it: where the gap is
             for u in unreached:
@@ -273,6 +402,17 @@ def main():
                 print("   %s.%s: %s: by design, %s" % (tag, p, "; ".join(why), BY_DESIGN[tag]))
             else:
                 over.append("%s.%s %s" % (tag, p, "; ".join(why)))
+    judged.sort(key=lambda t: -t[0])
+    print("current: %d tracks and vias judged at the summed currents of the parts beyond them; the most loaded: %s" % (
+        len(judged), ", ".join("%s %s %.0f mA of %.0f" % (n, desc(w), a * 1e3, c * 1e3) for f, a, c, n, w in judged[:6])))
+    hot = []
+    for f, a, c, n, w in judged:
+        if f > 1.0:
+            over.append("%s %s carries %.0f mA, over the %.0f mA that heats it %d C (IPC-2221)" % (n, desc(w), a * 1e3, c * 1e3, DT))
+            hot.append(dict(net=n, kind=w[0], amps=a, need=need_width(w, a) if w[0] == "track" else None,
+                            layer=w[2] if w[0] == "track" else None, ends=list(w[4:8]) if w[0] == "track" else None))
+    if "--json" in sys.argv:
+        json.dump(hot, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1)
     for o in over:
         print("OVER  " + o)
     print("rail_drop: %d chips' worst supply pins judged against %.0f mOhm and %.0f mV, %d over"

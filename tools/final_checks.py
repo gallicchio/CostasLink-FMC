@@ -72,6 +72,8 @@ def main():
     step("the model's parts for the release", [sys.executable, "gen/board.py", "--input"], tail=2)
     step("fix-ups that need no routing", [sys.executable, "tools/post_fixups.py", BI.PCB], tail=3)
     step("the supplies widened into pours on their own layer", [sys.executable, "tools/rail_pours.py", BI.PCB], tail=3)
+    # rev A's REVB R1: a track carrying more than its width allows is widened where there is room (rail_drop judges)
+    step("narrow tracks under heavy current widened", [sys.executable, "tools/widen_heavy.py", BI.PCB], tail=4)
     step("DRC", [sys.executable, "tools/drc.py", BI.PCB], tail=24)
     filled = os.path.join(ROOT, "build", "drc", BI.NAME + ".kicad_pcb")
     if os.path.exists(filled):
@@ -83,6 +85,8 @@ def main():
     # the board against the redrawn schematic, part for part and pad for pad (KiCad's own parity)
     step("the board carries what the schematic draws", [sys.executable, "tools/parity_check.py", BI.PCB], tail=12)
     step("no RF net detoured", [sys.executable, "tools/detour_check.py", BI.PCB], tail=3)
+    # rev A's REVB row 5: the reference clocks kept 0.5 mm from the transmit baseband
+    step("the references clear of the transmit baseband", [sys.executable, "tools/ref_clear.py", BI.PCB], tail=4)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
