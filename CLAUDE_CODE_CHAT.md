@@ -1662,3 +1662,18 @@ The synthesizers' box stood over the transmit attenuator, so its down arrow land
 to the left of the demodulator above it. The box now spans from over the modulator to under the demodulator, its
 arrows land on each, and the ADC's box is narrower under the amplifiers it samples. The two titles that ended in a
 comma ("attenuator,", "LNA, filter,") no longer do. `docs/readme_figures.py`, `block()`.
+
+## Prompt 51 (2026-12-01, during Response 46)
+
+> You moved things out of README.md into TOUR.md. I meant for you to keep all of those things in README.md,
+> especially the things with the nice figures. I was just encouraging you to tighten the paragraphs of text. Move
+> those things back with shorter paragraphs and then get rid of TOUR.md.
+
+### Response 51
+
+Every section and figure is back in README.md, in the old order (what it does; range; the connectors with their
+labels' renders and how it is powered; where the time goes; the RF chains as laid; the antenna jack; the latency
+path in copper; the cost; the received trajectories; locking to the carrier; setting up an experiment; what is
+here). The paragraphs are tightened, the tables and numbers kept, and links fixed for the README's place in the
+tree. `docs/TOUR.md` is removed. The figures and numbers are still the 2026-11-27 board's; they will be refreshed
+from the rev B route when it is done.

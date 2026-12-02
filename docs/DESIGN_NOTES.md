@@ -1464,7 +1464,8 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   via of it more than 2.5 mm from a ground via; `gen/copper.py` puts a ground via within 1.5 mm of every pair's via
   and a via in each of the FMC connector's ground pads.
 - D1 to D4: the schematic drawn by hand from the model (`gen/sheet_*.py`); `tools/page_fit.py`; `tools/models3d.py`;
-  the README shortened, rev A defined once, the rest in `docs/TOUR.md`.
+  the README's paragraphs tightened, rev A defined once (every section and figure kept in the README: Prompt 51
+  undid a move of half of it to a separate tour page).
 - G2: `tools/detour_check.py` and the new `tools/parity_check.py` added to the gates; `label_check.py`,
   `net_check.py`, `doc_check.py` (rev A's) and `power_path_ecp5.py` (the ECP5 board's) removed: none could run here.
 - C5: not done: re-tuning the match needs the makers' measured S-parameters for every candidate value, and the files
