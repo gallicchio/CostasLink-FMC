@@ -555,7 +555,7 @@ def housekeeping(c):
     c.block = "hk"
     ex = lib.ic("tca6408a")
     ports = {"U1200": ["ST_V1", "ST_V2", "LOOP_SEL", "PA_EN", "LED_EN", "REF_SEL", "CLK_SEL", "LED_STAT_K"],
-             "U1201": ["MAST_TX_EN", "MAST_RX_EN", "FLT_N", "LD_RX", "LD_TX", "EXP_P5", "EXP_P6", "EXP_P7"]}
+             "U1201": ["MAST_TX_EN", "MAST_RX_EN", "FLT_N", "LD_RX", "LD_TX", "SIG_BAR1", "SIG_BAR2", "SIG_BAR3"]}
     # the expanders' bus behind a hot-swap buffer: their sheet asks for VCCP before VCCI (tca6408a.txt L1797), and
     # neither is up before the carrier's auxiliary 3.3 V. The buffer runs from that auxiliary rail (2.5 mA), joins
     # the two sides only while the module's logic rail is up, and its pins are high impedance unpowered (L29)
@@ -576,7 +576,7 @@ def housekeeping(c):
         c.two("C%d" % (1200 + 2 * i), C("100n"), "3V3_D", "GND")
         c.two("C%d" % (1201 + 2 * i), C("1u"), "3V3_D", "GND")
     c.two("R1200", R("10k"), "3V3_D", "EXP_RST_N")
-    for k, n in enumerate(("EXP_P5", "EXP_P6", "EXP_P7")):
+    for k, n in enumerate(("SIG_BAR1", "SIG_BAR2", "SIG_BAR3")):
         c.two("R%d" % (1201 + k), R("10k"), n, "GND")
     # every fault line of the four eFuses, joined (open drain), read on one port
     c.two("R1204", R("10k"), "3V3_D", "FLT_N")
@@ -589,6 +589,13 @@ def housekeeping(c):
         c.add("D%d" % (1211 + k), lib.led(), **{"1": "LED_K", "2": "LED%d_A" % k})
     c.two("R1214", R("1k"), "3V3_D", "LED3_A")
     c.add("D1214", lib.led(), **{"1": "LED_STAT_K", "2": "LED3_A"})
+    # the signal bar (rev A's REVB U1, Jason: "LEDs to indicate lock status and signal strength with a bar of LEDs or
+    # something"): three LEDs on the second expander's spare lines, set by the FPGA from the received level (the
+    # log detector on telemetry and the receive attenuator's setting), for pointing a dish without a laptop; their
+    # cathodes on the switched line with the others. The carrier loop's state is the status LED's (blink codes).
+    for k in range(3):
+        c.two("R%d" % (1215 + k), R("1k"), "SIG_BAR%d" % (k + 1), "LED%d_A" % (4 + k))
+        c.add("D%d" % (1215 + k), lib.led(), **{"1": "LED_K", "2": "LED%d_A" % (4 + k)})
 
     # telemetry: ADS7953, 16 channels, 0 to 2.475 V (the 2.5 V rail as its reference), on the serial bus. What they
     # read, by what matters most (Jason, Prompt 53: operation first, then bring-up, then debugging):

@@ -47,7 +47,7 @@ PENDING_LOADS = {
     "3V3_PLL_RX": [("the MAX2871's supply pins other than VCC_VCO (est; rev A's rail carried about 175 mA)", 50)],
     "3V3_PLL_TX": [("the MAX2871's supply pins other than VCC_VCO (est; rev A's rail carried about 175 mA)", 50)],
     "5V0_A": [("four LMG1025 at rest, and a trigger pulse's average (est)", 10)],
-    "3V3_D": [("four LEDs at about 1.3 mA", 5)],
+    "3V3_D": [("seven LEDs at about 1.3 mA (yellow-green, 2.0 V, through 1 k)", 9)],
 }
 FMC_12V_MA = 1000          # docs/research/FMC_FACTS.md section 2
 

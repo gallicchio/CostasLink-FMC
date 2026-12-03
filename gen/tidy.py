@@ -44,21 +44,25 @@ def _seg_near(p, a, b):
     return math.hypot(p[0] - q[0], p[1] - q[1]), q
 
 
-def _touches(board, item, p, layer, net, pads, zones):
-    """does same-net copper other than `item` touch the point p (mm) on `layer`?"""
+def _touches(board, item, p, layer, net, pads, zones, reach=0.001):
+    """does same-net copper other than `item` touch the point p (mm) on `layer`? With `reach`, within that distance
+    of it: a stub's own half width, so that a pad its edge overlaps counts (build/routeB8, 2026-12-02: a track from the
+    transmit synthesizer's pin 16 ran past its pull-up inductor's pad, 0.04 mm of the track's edge over the pad's,
+    and the router counted that its join; the trim walked the track's centre line, which never meets the pad, cut it
+    back past the pad, and the pad was left with no copper to its rail)"""
     vp = pcbnew.VECTOR2I(pcbnew.FromMM(p[0]), pcbnew.FromMM(p[1]))
     for pad in pads.get(net, []):
-        if pad.IsOnLayer(layer) and pad.HitTest(vp, pcbnew.FromMM(0.001)):
+        if pad.IsOnLayer(layer) and pad.HitTest(vp, pcbnew.FromMM(reach)):
             return True
     for t in board.GetTracks():
         if t.GetNetCode() != net or _id(t) == _id(item):
             continue
         if t.GetClass() == "PCB_VIA":
-            if t.IsOnLayer(layer) and math.hypot(*(a - b for a, b in zip(_mm(t.GetPosition()), p))) <= pcbnew.ToMM(t.GetWidth(layer)) / 2.0 + 0.001:
+            if t.IsOnLayer(layer) and math.hypot(*(a - b for a, b in zip(_mm(t.GetPosition()), p))) <= pcbnew.ToMM(t.GetWidth(layer)) / 2.0 + reach:
                 return True
         elif t.GetLayer() == layer:
             d, _ = _seg_near(p, _mm(t.GetStart()), _mm(t.GetEnd()))
-            if d <= pcbnew.ToMM(t.GetWidth()) / 2.0 + 0.001:
+            if d <= pcbnew.ToMM(t.GetWidth()) / 2.0 + reach:
                 return True
     for z in zones.get(net, []):
         if z.IsOnLayer(layer) and z.HitTestFilledArea(layer, vp):
@@ -486,7 +490,7 @@ def tidy(board, log=print):
                 for k in range(1, steps):
                     f = k / float(steps)
                     pt = (fe[0] + (ae[0] - fe[0]) * f, fe[1] + (ae[1] - fe[1]) * f)
-                    if _touches(board, t, pt, layer, net, pads, zones):
+                    if _touches(board, t, pt, layer, net, pads, zones, reach=pcbnew.ToMM(t.GetWidth()) / 2.0):
                         cut = pt
                         break
                 if cut is not None and math.hypot(cut[0] - ae[0], cut[1] - ae[1]) > 0.01:

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "gen"))
 sys.path.insert(0, HERE)
 import board_info as BI
 from sexp import parse, kids, kid, val, num
-from netclass import RF_NETS
+from netclass import RF_NETS, REF_NETS
 
 RATIO, MIN_MM = 2.0, 15.0           # print
 RF_RATIO, RF_EXTRA_MM = 1.5, 10.0   # fail: both, so a 14 mm comparator tap (J103, 5.6 mm extra) passes; 10 mm is a
@@ -62,7 +62,8 @@ def nets(pcb):
             e["pads"].append((fx + dx * c + dy * s, fy - dx * s + dy * c))
             e["rf"] |= rf
     for name, e in out.items():
-        e["rf"] |= bool(RF_NAMES.search(name)) or name in RF_NETS     # the model's own list (rev B audit: 35 of 50
+        e["rf"] |= bool(RF_NAMES.search(name)) or name in RF_NETS or name in REF_NETS   # (and the reference clocks:
+        # build/routeB11's REF_TX wandered 50 mm round the back for a 12 mm join)     # the model's own list (rev B audit: 35 of 50
                                                                      # RF nets were judged only by their names)
     return out
 

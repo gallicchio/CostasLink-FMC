@@ -31,3 +31,21 @@ FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT|AMP)[PN]$", r"^[IQ]W\d_[P
 
 def is_fast(net):
     return any(_re.match(p, net or "") for p in FAST_PATTERNS)
+
+
+# The reference clocks' single-ended nets (the TCXO, the selected reference to each synthesizer, the 80 MHz and VCXO
+# buffers, REF IN's squarer and REF OUT's driver) and the transmit baseband they must keep away from (rev A's REVB row
+# 5: +-25 MHz sidebands on the carrier from a reference trace 0.14 mm from a drive-ladder net; rev B's first routed
+# board had REF_TX 2.6 mm within 0.5 mm of TXQ_JP on In5). The router keeps the references off the baseband's layers
+# (gen/copper.py sig_spec); tools/ref_clear.py measures the routed board.
+REF_NETS = {"TCXO_OUT", "REF_TX_SRC", "REF_TX", "REFIN_TX", "CLK0_DRV", "CLK1_DRV", "VCXO_OUT", "REF_RX",
+            "REFIN_SQ", "REFIN_AC", "REFOUT_DRV"}
+# (not the carrier-null trims, TRIM_*: a DAC's DC through 909 ohm into the drive's node of about 40 ohm, so what couples
+# onto them reaches the modulator some 27 dB down; in this class until build/routeB13 they walled REF_TX into a
+# 38 mm detour and were themselves walled in)
+TXBB_PATTERNS = [r"^TX[IQ]\d_[PN]$", r"^TX[IQ]_J[PN]$", r"^BB[IQ][PN]$"]
+REF_FROM_TXBB = 0.5         # mm, copper edge to copper edge, on one layer or across In4 and In5 (no plane between)
+
+
+def is_txbb(net):
+    return any(_re.match(p, net or "") for p in TXBB_PATTERNS)

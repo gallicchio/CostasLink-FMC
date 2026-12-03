@@ -1590,3 +1590,57 @@ filters are per link and external). The module's part is never to be the limit:
   is the receive channel filter. They are there if the bench finds a beat near the decision margin.
 - **Not computed:** the leak through the board itself (radiation inside the module, the shared 12 V and ground) has
   no model here; rev A's bench (row 10) is the only figure: about -53 dBm at RX MON with its transmitter at +4 dBm.
+
+### 19.4 Rev A's rows still open, done (2026-12-02, Prompt 56)
+
+`docs/REVA_ROWS.md` lists every row of rev A's `bringup/REVB.md` with what this board does. What it found open and
+what was changed for it:
+
+- **Row 5, the reference beside the transmit baseband.** Measured on the routed board: REF_TX 2.6 mm within 0.5 mm
+  of TXQ_JP on In5. `tools/ref_clear.py` now fails a board where a reference net (netclass.REF_NETS) comes within
+  0.5 mm of a baseband net on one layer, or across In4 and In5. A layer cost that keeps the references on the outer
+  layers (gen/copper.py OFF_TXBB) was not enough: build/routeB7 ran REF_TX 0.34 mm from TXI_JP on the back and
+  REFIN_SQ 0.36 mm from BBIP and BBIN on the top. What meets it is a halo (gen/routing.py `_halo`): while the router
+  searches for a reference net, the baseband's tracks and vias stand 0.55 mm wider for it alone, and the other way
+  round for a baseband net routed after a reference (build/routeB11: TRIM_IN came 0.40 mm from REF_TX). The layer
+  cost was then dropped: with the halo it sent REF_TX 71 mm round the back for a 12 mm join (build/routeB11), and
+  `tools/detour_check.py` now judges the reference nets as it does the 50 ohm ones.
+- **Row 7 and U1, the LEDs.** Yellow-green AlGaInP (LTST-C191KGKT, 2.0 V) in place of an InGaN green whose 2.6 to
+  3.6 V left 3.3 V through 1 k with little or no current. Seven in a row on the long edge, named on the silkscreen:
+  power, the two synthesizers' lock, the link (the status line, set by the FPGA), and a three-step signal bar on
+  the second expander's spare lines (P5 to P7, pulled down: off until software sets them). All on the one switched
+  cathode line but the status LED, which is its own expander line. The LED switch went to the back under the row.
+  The five resistors whose source is far sit in a row on the back 8 mm north of the LEDs: left to the placer they
+  gathered at the expander, and build/routeB6 ended with one anode walled in there.
+- **Row 53, stability.** `sim/aslaid/stability.py`: mu at least 1.22 over 3-6 GHz in every file of both gain blocks.
+- **R1, current in narrow copper.** `tools/rail_drop.py` carries each part's current along its copper and judges
+  every track and via; `tools/widen_heavy.py` (in the release run) widens what is over. On the shipped board: the
+  FMC's 12 V into the eFuse through 2.6 mm of 0.15 mm, 852 mA against 604 mA; to 0.35 mm.
+- **R2, the smallest bypass at its pin.** The demodulator's two 100 pF from the back (2.9 and 3.3 mm) to the top
+  beside pins 13 and 24 (1.44 and 1.42 mm); the transmit detector's from 3.9 to 1.61 mm. Each chip's smallest
+  capacitor, pad centre to pin centre: 45 of 73 chips within 1 mm, 59 within 2.5. Over 2.5: the two attenuators'
+  and the receive detector's 100 pF (2.7 to 2.9 mm, about 2.3 edge to edge: inside rev A's 2.5 mm), the two bucks'
+  100 nF (2.7; their 10 uF are at the pins), and logic parts' and the eFuses' (up to 4.2 mm).
+- **C8:** section 19.3.
+- **What the six routes after these changes found (build/routeB6 to B12, about an hour each):**
+  - B6: two nets walled in where the placer had gathered the LED resistors at the expander. Now in a row on the back.
+  - B7: an RF detour, from the detector's termination R840 placed past a gap the 50 ohm class could not take.
+  - B7 and B8: the transmit synthesizer's LO pull-up inductor cut off its rail. The router had joined its pad
+    through a track's edge, 0.04 mm over the pad, and the tidy pass trimmed that track by its centre line. It now
+    trims by the track's width (gen/tidy.py `_touches`). Also a stacked pair of capacitors' ground pads with no via:
+    C524.2 has a via in its pad.
+  - B9: the integrator switch's IN pin walled in by its neighbours' fan-out: a via in its pad.
+  - B10: R840, anchored north-west of the DC block, stood against RX_DEM's line. The router laid 6 mm of that line
+    at 0.1 mm, and the receive chain lost 1.3 dB at 5.0 to 5.8 GHz; only the chains' gate, already failing for C5,
+    showed it. R840 now sits at its load, beside C840. A new gate, `tools/rf_width.py`, fails any single-ended
+    50 ohm net laid narrower than 0.30 mm on the top (the pairs and the detectors' inputs are narrower by design).
+  - B11: every gate but C5 and one reference stretch (above).
+  - B12: the halo both ways; REF_TX and SIG_BAR1 walled in (the expander's three signal-bar pins have vias in their
+    pads since).
+  - B13, B14: REF_TX 38 to 40 mm for a 12 mm join, TRIM_IN walled in at the DAC's pin. The transmit Q drive pair runs
+    east on In5 at y 12 from x 59 to 74, just north of REF_TX's way, and in the general pass the corridor south of it
+    was taken before REF_TX's turn. The trims left the halo's class (they reach the drive's node through 909 ohm,
+    27 dB down); that alone changed nothing.
+  - B15 (installed, 2026-12-02): the reference nets laid in the early pass with the latency nets, held within 5 mm
+    of their pins' box, and frozen; a via in the DAC's TRIM_IN pad. Every net whole; every release gate met but C5
+    (the chains toward 5.0 GHz, unchanged: receive 1.8 dB short at 5.2 GHz); gate_selftest 6 of 6.

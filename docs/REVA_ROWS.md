@@ -18,9 +18,9 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 2 | the 5 V input path dropped more than budgeted | 12 V in through eFuses, bucks, LDOs at their loads; `tools/rail_drop.py` (250 mohm, 40 mV) in the release gates; the 12 V bus on telemetry | done |
 | 3 | a hot spot at the demodulator; its paddle not reaching the planes | 6 vias in the ADL5380's paddle (it had none until 2026-12-01; the maker's board has 9), the paddle-via report in the generator; an NTC at the demodulator on telemetry | done; thermal estimate open (S1) |
 | 4 | LO TX MON detoured 115 mm; RFOUTB and the taps outside the RF class | both LOs laid by hand as equal-leg pairs (`gen/fastpath.py lo()`), the 27 nH pull-ups at the pins, RFOUTB off; no LO monitor taps; `tools/detour_check.py` in the gates, judging every RF net of the model | done |
-| 5 | +-25 MHz sidebands: the reference's trace 0.14 mm from a ladder net | measured on the routed board: REF_TX ran 2.6 mm on In5 within 0.5 mm of TXQ_JP, 0.25 mm at the closest (`tools/ref_clear.py`); the reference nets now keep 0.6 mm from everything (router class) | open, being done |
+| 5 | +-25 MHz sidebands: the reference's trace 0.14 mm from a ladder net | measured on the first routed board: REF_TX 2.6 mm within 0.5 mm of TXQ_JP on In5. Now every reference net keeps 0.5 mm from the transmit baseband's drive (a halo in the router, both ways; the references laid early and frozen); `tools/ref_clear.py` and `tools/detour_check.py` judge it on the routed board (DESIGN_NOTES 19.4) | done |
 | 6 | the TX made +3.8 dBm against +9.8 planned | a PA (PMA3-83MP+, +20 dBm) after a driver; the as-laid chain 33.7-35.3 dB over 5.0-6.0 GHz | done; C5 (the low end) open |
-| 7 | the power LEDs too bright and too red | rev B used an InGaN emerald green (2.6-3.6 V) from 3.3 V through 1 k: barely lit or not at all at the high end of its Vf | open, being done (row 7's own AlGaInP yellow-green) |
+| 7 | the power LEDs too bright and too red | yellow-green AlGaInP (LTST-C191KGKT, 2.0 V) at about 1.3 mA from 3.3 V through 1 k, all off from software | done |
 | 8 | the RX gain fell 28-32 dB under plan at 5.8 GHz (the LNA's input shunt on a branch) | different gain blocks (PMA3-83LN+, matched), no shunt on a branch; the as-laid chain 34.9-36.0 dB over 5.0-6.0 GHz; the mast-feed chokes in the model (C9) | done |
 | 9 | the loop locked 90 degrees round: an inverted I arm is a mirror | the signs end to end in DESIGN_NOTES 16.1: the arms are not inverted, the ADC's channel B is -I (the gateware undoes it); the loop in the FPGA | done |
 | 10 | a TX leak entering the receiver after the DSA | separate 5 V regulators for RX and TX, the gain blocks' rails behind their own beads, ground planes on In1, In3 and In6, return vias at every RF via; the budget in DESIGN_NOTES 19.3: the board's own path at least 100 dB, measured at bring-up | budget done; bench |
@@ -59,7 +59,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | # | rev A | rev B | state |
 |---|---|---|---|
 | R1 | the 5 V current through one 0.25 mm via and necks | heavy nets have widths of their own (gen/copper.py HEAVY); `tools/rail_drop.py` carries each part's current from the model along its copper and judges every track and via (IPC-2221, 10 C); `tools/widen_heavy.py` widens what is over where there is room. It found one on the shipped board: the FMC's 12 V into the eFuse through 2.6 mm of 0.15 mm (852 mA; widened to 0.35) | done |
-| R2 | no decoupling within 2.5 mm of RF supply pins | `tools/pin_distance.py`, 5 mm for bypass parts. Each chip's smallest capacitor on the shipped board: 46 of 73 chips within 1 mm, 54 within 2 mm; over 2.5 mm: both detectors, both attenuators, the demodulator's 100p and eight logic chips | partly; open |
+| R2 | no decoupling within 2.5 mm of RF supply pins | `tools/pin_distance.py`, 5 mm for bypass parts; the demodulator's and the transmit detector's 100 pF moved beside their pins (1.4 to 1.6 mm, from 2.9 to 3.9). Every RF chip's smallest capacitor within 2.5 mm edge to edge (2.9 mm centre to centre at most); 45 of 73 chips within 1 mm (DESIGN_NOTES 19.4) | done |
 | R3 | high outputs into an unpowered Zynq's clamps | the comparators' rails follow VADJ; translators with Ioff; the model's `_backpower` rule in every power state | done |
 | R4 | the RF lines' corners; no anti-pads under wide RF pads | relief windows under RF pads (row 11); lines laid straight | done |
 | R5 | no RC on the thresholds | 1 kohm and 1 uF at each threshold pin | done |
@@ -84,7 +84,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 
 | # | Jason's request | rev B | state |
 |---|---|---|---|
-| U1 | "LEDs to indicate lock status and signal strength with a bar of LEDs or something" | rev B had a power LED, the two synthesizers' lock and one status LED: not the carrier's lock states, no bar | open, being done |
+| U1 | "LEDs to indicate lock status and signal strength with a bar of LEDs or something" | seven LEDs on the long edge, named on the silkscreen: power, both synthesizers' lock, the link (the carrier loop's state, set by the FPGA: on locked, blinking searching) and a three-step signal bar on the expander's spare lines (pointing a dish without a laptop) | done (gateware sets the link and the bar) |
 | U2 | an ADC on I and Q into the FPGA | AD9251, 80 MS/s, both arms | done |
 | U3 | the FPGA owns the slow ADC | the ADS7953 on the FPGA's SPI | done |
 | U4 | a switch to dump the integrator | U638 across C636, from LOOP_HOLD | done |
@@ -129,9 +129,4 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 
 ## Open, from this table
 
-- **Row 5:** the reference nets kept away from the transmit baseband (a router class: 0.6 mm), and a check that
-  measures it on the routed board.
-- **Row 7:** the LEDs as row 7 asked: AlGaInP yellow-green (LTST-C191KGKT), about 1 mA.
-- **U1:** the carrier's lock states and a signal bar on LEDs, through the same off switch as the others.
-- **Row 49:** the shield cans' clips, where the routed board has room.
-- **R2:** each chip's smallest bypass capacitor within 1 mm (the RF chips first).
+- **Row 49:** the shield cans' clips, where the routed board has room (Prompt 52).

@@ -92,6 +92,10 @@ off with an arrow. Every part that fits its pads turned round has a pin-1 or cat
 it ([`tools/silk_marks.py`](tools/silk_marks.py)). The reasons for each limit: [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md)
 section 14.
 
+Seven LEDs on the long edge, left to right as the silkscreen names them: power, the receive and transmit
+synthesizers locked, the link (the carrier loop's state, set by the FPGA), and a three-step signal bar for pointing
+an antenna. One software switch turns them all off, for the optics lab.
+
 | the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC |
 |---|---|
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |

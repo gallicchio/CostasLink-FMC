@@ -89,13 +89,15 @@ def expander(ref, x, y, caps, pulls, text):
 
 
 def leds(x, y):
-    """Four LEDs: power, the two synthesizers' lock, a status line. Three share a cathode line that the inverter
-    switches off; the fourth is the expander's own line."""
-    cols = [("R1211", "D1211", "3V3_D", "power"), ("R1212", "D1212", "LD_RX", "receive LO locked"),
-            ("R1213", "D1213", "LD_TX", "transmit LO locked"), ("R1214", "D1214", "3V3_D", "status")]
+    """Seven LEDs: the status line of the expander's own; then power, the two synthesizers' lock and the three steps
+    of the signal bar (rev B, Prompt 56: rev A's U1), whose cathodes share a line the inverter switches off."""
+    cols = [("R1214", "D1214", "3V3_D", "status"),
+            ("R1211", "D1211", "3V3_D", "power"), ("R1212", "D1212", "LD_RX", "receive LO locked"),
+            ("R1213", "D1213", "LD_TX", "transmit LO locked"), ("R1215", "D1215", "SIG_BAR1", "signal, 1 of 3"),
+            ("R1216", "D1216", "SIG_BAR2", "signal, 2 of 3"), ("R1217", "D1217", "SIG_BAR3", "signal, 3 of 3")]
     ys = []
     for k, (r, d, src, what) in enumerate(cols):
-        xc = x + k * 10 * G
+        xc = x + k * 8 * G
         t, b = V(r, xc, y, text="right")
         if is_supply(src):
             W(t, (t[0], t[1] - G))
@@ -107,15 +109,16 @@ def leds(x, y):
         W(b, a)
         port(xc, b[1] + G, netof(d, "2"), face="right", size=0.7)
         ys.append(kk)
-    yk = ys[0][1] + 3 * G
-    for kk in ys[:3]:
+    W(ys[0], (ys[0][0], ys[0][1] + 2 * G))
+    port(ys[0][0], ys[0][1] + 2 * G, "LED_STAT_K", face="down", size=1.0)
+    on_k = ys[1:]
+    yk = on_k[0][1] + 3 * G
+    for kk in on_k:
         W(kk, (kk[0], yk))
-    W((ys[0][0], yk), (ys[2][0], yk))
-    W(ys[3], (ys[3][0], ys[3][1] + 2 * G))
-    port(ys[3][0], ys[3][1] + 2 * G, "LED_STAT_K", face="down", size=1.0)
-    inv = chip("U1210", ys[2][0] + 14 * G, yk, pin="Y", mirror="y")
-    W(xy(inv, "Y"), (ys[2][0], yk))
-    tag(ys[1][0] + G, yk, "LED_K", up=False, size=0.8)
+    W((on_k[0][0], yk), (on_k[-1][0], yk))
+    inv = chip("U1210", on_k[-1][0] + 14 * G, yk, pin="Y", mirror="y")
+    W(xy(inv, "Y"), (on_k[-1][0], yk))
+    tag(on_k[1][0] + G, yk, "LED_K", up=False, size=0.8)
     q = xy(inv, "A")
     n = (q[0] + 3 * G, q[1])
     W(q, n)
@@ -125,9 +128,13 @@ def leds(x, y):
     port(n[0], n[1], "LED_EN", face="up", shape="input", size=0.8)
     decouple(inv, ["VCC"], ["C1210"], side=+1)
     finish(inv)
-    about(inv, "The LEDs: power, the two synthesizers' lock detect, and a status line of the expander's. Three "
-               "share a cathode line that this open-drain inverter pulls low while LED_EN is high: on at "
-               "power-up (LED_EN pulled up), off from software for quiet measurements. About 1 mA each.", cols=50,
+    about(inv, "The LEDs, yellow-green (AlGaInP, 2.0 V: rev A's row 7), about 1.3 mA each.\n"
+               "- Status (the expander's own line): the carrier loop's state, from the FPGA: on locked, slow "
+               "blink searching, fast blink interference, off no carrier.\n"
+               "- The signal bar, three steps from the expander's spare lines: the received level the FPGA "
+               "reads (log detector and attenuator), for pointing.\n"
+               "- Power, the two synthesizers' lock detect and the bar share a cathode line this open-drain "
+               "inverter pulls low while LED_EN is high: on at power-up, off from software.", cols=50,
           dy=2 * G, dx=-40.0)
 
 
@@ -195,10 +202,11 @@ def draw(c):
                   "- Every line is an input until software sets it: each has its resting level from its own "
                   "resistor (the PA and the mast feeds off, the switches at rest).")
     e2 = expander("U1201", 228.6, 106.68 + 48 * G, ["C1202", "C1203"],
-                  {"FLT_N": "R1204", "EXP_P5": "R1201", "EXP_P6": "R1202", "EXP_P7": "R1203"},
+                  {"FLT_N": "R1204", "SIG_BAR1": "R1201", "SIG_BAR2": "R1202", "SIG_BAR3": "R1203"},
                   "TCA6408A at 0x21: the mast feeds and the status inputs.\n"
                   "- P0, P1: the two mast feeds' enables. P2: FLT_N, every eFuse's fault (open drain, pulled up). "
-                  "P3, P4: the two synthesizers' lock detect (also the LEDs). P5 to P7 spare, pulled down.")
+                  "P3, P4: the two synthesizers' lock detect (also the LEDs). P5 to P7: the signal bar's three "
+                  "LEDs, pulled down (off until software sets them).")
     # the module's bus: SCL and SDA to both expanders, pulled up at the buffer
     xs, xd = so[0] + 20 * G, so[0] + 10 * G
     W(so, (xs, so[1]))
@@ -232,5 +240,5 @@ def draw(c):
     W(e, (e[0], e[1] - G))
     flag("3V3_D", e[0], e[1] - G)
     finish(b)
-    leds(76.2, 330.2)
+    leds(76.2, 317.5)
     telemetry(431.8, 76.2)

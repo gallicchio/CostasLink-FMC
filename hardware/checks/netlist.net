@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-02T04:19:33")
+		(date "2026-12-02T20:47:43")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -37077,7 +37077,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "0157c072-936c-9cc4-5758-e2829fa03980")
+			(tstamps "42939ee7-76b3-5895-c0db-b9a1b09c0d2b")
 			(units
 				(unit
 					(name "A")
@@ -37131,7 +37131,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9ca0222b-ed5e-6cc5-65b9-64bca2f14dd4")
+			(tstamps "1f9b81a2-0449-afab-ed93-2411f42c8e39")
 			(units
 				(unit
 					(name "A")
@@ -37185,7 +37185,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9af7a74c-8857-7fea-5ff4-1d57741bd061")
+			(tstamps "1a2c3f10-120b-deea-9dff-461ce8eeffa8")
 			(units
 				(unit
 					(name "A")
@@ -37239,7 +37239,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "07e89d06-d264-b3cc-5e56-19135c7ac206")
+			(tstamps "4a861fb7-9def-13fb-e54a-a4b1a13bca5d")
 			(units
 				(unit
 					(name "A")
@@ -37293,7 +37293,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "dd677c42-2e50-d196-cf2c-783bfc0cd64a")
+			(tstamps "e5b1d143-40a8-616c-1bc8-84083bc6ac9c")
 			(units
 				(unit
 					(name "A")
@@ -37347,7 +37347,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "19ff90f1-dbc1-9070-6b11-1ad3ae614a3e")
+			(tstamps "1dcfa3e0-2628-54bf-e839-37c75d6acb90")
 			(units
 				(unit
 					(name "A")
@@ -37401,7 +37401,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "ddb6560e-c5c4-1ac9-02da-1920d4713786")
+			(tstamps "00d70b02-9a6d-e657-ac9f-736b342ee9ae")
 			(units
 				(unit
 					(name "A")
@@ -37455,7 +37455,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "db0df55b-c4b2-fb3b-bf90-3265d3d2dc09")
+			(tstamps "fe17ccce-c3c2-e62c-b352-7b1ba201888e")
 			(units
 				(unit
 					(name "A")
@@ -37509,7 +37509,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "b59869c9-c6b5-aa0d-e325-9e160ae9ec87")
+			(tstamps "51486f38-f43c-0eb4-7841-3216beafa676")
 			(units
 				(unit
 					(name "A")
@@ -37563,7 +37563,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "faf38d2c-506d-2283-99d3-4027a7f659b9")
+			(tstamps "79184c29-ac23-c67b-ec2e-cd15a8192223")
 			(units
 				(unit
 					(name "A")
@@ -37617,7 +37617,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "21c29c95-32b6-9201-f48a-d61a756b8d3e")
+			(tstamps "37a96977-5e1a-132d-043d-767086249b10")
 			(units
 				(unit
 					(name "A")
@@ -37671,7 +37671,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "100a5d76-b2dd-b8dc-5ecf-dbd0164f2bf9")
+			(tstamps "f6eef2af-46cd-9ae2-bd3b-8d2575513ea2")
 			(units
 				(unit
 					(name "A")
@@ -37725,7 +37725,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "691ad64e-d987-f999-8146-5acb21dd7bee")
+			(tstamps "2cb6bf53-815d-539c-0c5d-8f108e66c866")
 			(units
 				(unit
 					(name "A")
@@ -37779,7 +37779,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "689cd8ef-6e9f-252f-af45-5eb07d79f4d5")
+			(tstamps "0a6f5198-ca7d-60a2-bad6-b0194384d0de")
 			(units
 				(unit
 					(name "A")
@@ -37833,7 +37833,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "7892abac-8cde-1d28-57bd-be65f4cfbcaa")
+			(tstamps "0e41ab6e-636f-e182-92b4-4d68783fad35")
 			(units
 				(unit
 					(name "A")
@@ -37887,7 +37887,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "dc6b8d2c-4723-25ee-2a4f-c3263658aaaf")
+			(tstamps "7ed60aa0-1f4a-059d-7d31-9f5d64b88ad2")
 			(units
 				(unit
 					(name "A")
@@ -37941,7 +37941,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "7f446ca8-8fc3-0310-b280-34ea8b7a6c3c")
+			(tstamps "0ec8d93d-81c5-ce70-ae74-09f765a75cc6")
 			(units
 				(unit
 					(name "A")
@@ -37995,7 +37995,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "87d49bf5-3aa5-6593-8f90-0cb8f1d4ee22")
+			(tstamps "ce7d51b1-e136-d70a-a1e8-029f86b9535f")
 			(units
 				(unit
 					(name "A")
@@ -38049,7 +38049,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "d7bca422-100b-b39c-4a98-cad43c588933")
+			(tstamps "0ac0c7f4-846b-cfff-2f63-31ce674ea5a4")
 			(units
 				(unit
 					(name "A")
@@ -38103,7 +38103,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "dec68e8b-59d1-1830-19ce-b4aaec70db48")
+			(tstamps "969b08ce-ede7-4598-5afe-583a689c04d5")
 			(units
 				(unit
 					(name "A")
@@ -38157,7 +38157,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "73018087-8e61-384f-aa9a-134c30761a91")
+			(tstamps "5033a78c-0f4f-2a98-063f-05e1432cdb20")
 			(units
 				(unit
 					(name "A")
@@ -38174,7 +38174,7 @@
 		)
 		(comp
 			(ref "D1211")
-			(value "green")
+			(value "yellow-green")
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
@@ -38211,7 +38211,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "5f22abc7-69b4-5f0c-c701-66cccd982664")
+			(tstamps "e71b775c-f447-50cf-89c0-1fec7afa921e")
 			(units
 				(unit
 					(name "A")
@@ -38228,7 +38228,7 @@
 		)
 		(comp
 			(ref "D1212")
-			(value "green")
+			(value "yellow-green")
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
@@ -38265,7 +38265,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9c03b2c8-0543-42f4-1be2-8b81b61cc76e")
+			(tstamps "cfc94cfe-4942-8118-1abb-3322e8b8b961")
 			(units
 				(unit
 					(name "A")
@@ -38282,7 +38282,7 @@
 		)
 		(comp
 			(ref "D1213")
-			(value "green")
+			(value "yellow-green")
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
@@ -38319,7 +38319,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "a5ba822a-b685-8b18-605f-eab4a0bedf5e")
+			(tstamps "ccd42a97-89e9-222e-e383-49bb9743c59c")
 			(units
 				(unit
 					(name "A")
@@ -38336,7 +38336,7 @@
 		)
 		(comp
 			(ref "D1214")
-			(value "green")
+			(value "yellow-green")
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
@@ -38373,7 +38373,169 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "96979fc8-4efb-d964-6f87-f42dffb73a78")
+			(tstamps "6a90c3fd-240c-aca6-7ca9-baceb6cf4914")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1215")
+			(value "yellow-green")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "56179728-d5be-6c3b-7a8c-687a763f2713")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1216")
+			(value "yellow-green")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "cd3d0e78-ad2d-63bb-1451-0089c61a7c0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1217")
+			(value "yellow-green")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "600067d6-b4e6-beaf-3ec6-15f067d25ed1")
 			(units
 				(unit
 					(name "A")
@@ -38697,7 +38859,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "63a72d0f-2036-7a3e-ec71-baad51fe681a")
+			(tstamps "2d287ad8-a3b4-2b65-ac04-3f4ac44c08ce")
 			(units
 				(unit
 					(name "A")
@@ -39021,7 +39183,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "cbcb5035-cd0c-bd20-7dd2-3bd618267ced")
+			(tstamps "1208c4f8-ec2c-1491-4786-7ffdafd8a609")
 			(units
 				(unit
 					(name "A")
@@ -39075,7 +39237,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "93054d29-a53c-0cec-c177-3f1b19c9b135")
+			(tstamps "d673ae09-c10c-ed67-872f-8fecb5cdc101")
 			(units
 				(unit
 					(name "A")
@@ -39129,7 +39291,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "28e53dee-b8ca-23a7-c4f3-784d495a90f9")
+			(tstamps "306157b9-76bc-4811-c256-0a79c98055f3")
 			(units
 				(unit
 					(name "A")
@@ -39183,7 +39345,169 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "88e42008-9990-95cf-f037-2d4d52e2b58b")
+			(tstamps "8cedcc25-342d-c9af-9468-3ad034f9c583")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1215")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "15007cfe-7761-512b-7158-b4b67712d4b7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1216")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "77ec0fa4-2d80-9bc5-329c-ceaba53339e1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1217")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "df807ca0-3c4c-eae4-c88c-26338be9903c")
 			(units
 				(unit
 					(name "A")
@@ -39237,7 +39561,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "61048f2c-bae9-d865-d14e-f2dc4fc87801")
+			(tstamps "54f11a58-ddaa-5515-3e90-966b37b97af0")
 			(units
 				(unit
 					(name "A")
@@ -39291,7 +39615,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "848d95fc-1e3b-3611-8f60-7027ff1822be")
+			(tstamps "360575e4-813d-3658-0b58-619e4c8ced3c")
 			(units
 				(unit
 					(name "A")
@@ -39345,7 +39669,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "3ca7dbaf-bd3b-fedd-98c7-c5393b45e950")
+			(tstamps "9702f603-8c2c-cc7e-f55d-050858b7852a")
 			(units
 				(unit
 					(name "A")
@@ -39399,7 +39723,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "88f3dbac-8928-79e8-b16f-b56f219197b4")
+			(tstamps "8dc159e6-2c55-dc80-9b66-3e724d9b8a62")
 			(units
 				(unit
 					(name "A")
@@ -39453,7 +39777,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "30573081-2cf5-e804-8e6d-2b5dcef59e44")
+			(tstamps "3d06c74f-e6df-9a99-6553-f69210660dd1")
 			(units
 				(unit
 					(name "A")
@@ -39507,7 +39831,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "90538ea3-c3e6-3e0e-9082-9631ba8d3aca")
+			(tstamps "895572f0-5805-de66-67c7-207e2dac1d71")
 			(units
 				(unit
 					(name "A")
@@ -39561,7 +39885,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "7a743f80-427f-288b-23bd-58e12382aa21")
+			(tstamps "217f96f2-60d2-7692-9dc0-b20149963143")
 			(units
 				(unit
 					(name "A")
@@ -39615,7 +39939,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "bc5702c3-4f18-2a48-d133-cf442642e7e0")
+			(tstamps "a2d969dc-0234-2a06-3210-c9798531eaa1")
 			(units
 				(unit
 					(name "A")
@@ -39669,7 +39993,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9c689039-10dc-163b-ce38-e767d53b40e7")
+			(tstamps "8bdf3798-545b-079e-20f4-ffb3f366deb0")
 			(units
 				(unit
 					(name "A")
@@ -39723,7 +40047,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "0ee596d2-aac9-dad4-84d0-ac800f00113c")
+			(tstamps "bad0f1a3-5224-6202-396e-db8216625837")
 			(units
 				(unit
 					(name "A")
@@ -39777,7 +40101,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "0f120e4c-590d-ce60-2225-d4c054e991b3")
+			(tstamps "f7add188-98ee-d68d-6a1d-b6cfadab73b5")
 			(units
 				(unit
 					(name "A")
@@ -39831,7 +40155,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "b2b1cbb3-df97-90a8-c1d3-2d542e5a655e")
+			(tstamps "142d1368-f9fc-4ef0-d084-0305823423fa")
 			(units
 				(unit
 					(name "A")
@@ -39885,7 +40209,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "83e2aca4-cffa-52c2-4ae7-2025c727bc45")
+			(tstamps "f22aa59c-148d-31c2-b80b-cd9969d15787")
 			(units
 				(unit
 					(name "A")
@@ -39939,7 +40263,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "f870c03c-8056-9601-4ba9-fafbd21c2882")
+			(tstamps "ece5ab48-3819-e96a-e963-ea7f90595786")
 			(units
 				(unit
 					(name "A")
@@ -39993,7 +40317,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "8028272c-84e7-df4b-6b3e-df08c39e9ec6")
+			(tstamps "64790817-ab98-5bf0-ce70-daa0165297c7")
 			(units
 				(unit
 					(name "A")
@@ -40047,7 +40371,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "d1f3b382-7d7f-b855-bb76-35d9f93ba7cc")
+			(tstamps "a7a279ed-4346-1f4c-74af-c0f92601eb9e")
 			(units
 				(unit
 					(name "A")
@@ -40101,7 +40425,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "2e4582b9-2509-5080-94ab-88dd62a413d0")
+			(tstamps "abf930c9-e873-c63d-c00d-0b9d999f7666")
 			(units
 				(unit
 					(name "A")
@@ -40155,7 +40479,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9de826e6-a428-687b-3414-6c2168e990f7")
+			(tstamps "a2dc38da-9891-1f65-ee3d-7859e2277d2d")
 			(units
 				(unit
 					(name "A")
@@ -40209,7 +40533,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "1eff66df-36e3-fcce-727b-6dec5043187c")
+			(tstamps "8bc08a69-ff14-8537-4ff3-8a3592291204")
 			(units
 				(unit
 					(name "A")
@@ -40263,7 +40587,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "114cb8bd-fdb0-fa43-3a3f-d0bde1ee8a83")
+			(tstamps "36fe027d-bd0b-b566-ab20-f53f762af15c")
 			(units
 				(unit
 					(name "A")
@@ -40317,7 +40641,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "94af2819-8287-6f64-4987-19c1b8ac6272")
+			(tstamps "9cd1a606-85d0-92c3-d741-24945c26ecdd")
 			(units
 				(unit
 					(name "A")
@@ -40371,7 +40695,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "15522e07-06a1-5b33-98d2-866bd53609ff")
+			(tstamps "8f376bfe-e766-b61b-4b0d-298e82b4cf9e")
 			(units
 				(unit
 					(name "A")
@@ -40425,7 +40749,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "97277730-60f4-1810-78c0-5bb384a02925")
+			(tstamps "4c53e3e1-d31b-568d-6d21-5330ef1d36ca")
 			(units
 				(unit
 					(name "A")
@@ -40479,7 +40803,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "10b7e29f-1c0c-68b5-e984-5fce08b0fcda")
+			(tstamps "4aae44d0-2664-c03d-0062-b0d8a679c562")
 			(units
 				(unit
 					(name "A")
@@ -40539,7 +40863,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "397c5d49-e01c-edb9-7407-61990b182b25")
+			(tstamps "e3958036-82d7-7418-0c88-1a14d4a97906")
 			(units
 				(unit
 					(name "A")
@@ -40599,7 +40923,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "df4d21e7-0a55-3b1a-9774-426f2272451e")
+			(tstamps "e56c8449-0303-20e4-b464-a1184290b691")
 			(units
 				(unit
 					(name "A")
@@ -40659,7 +40983,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "81b0c1e0-1e59-7840-9fae-69784f6e2590")
+			(tstamps "2ed075eb-363e-b875-2263-954441de3636")
 			(units
 				(unit
 					(name "A")
@@ -40975,7 +41299,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "92d678b7-f2b0-abc5-76cd-11fe403a0c23")
+			(tstamps "42027b2c-be78-3dcf-12f5-37aa19ae9e07")
 			(units
 				(unit
 					(name "A")
@@ -41036,7 +41360,7 @@
 				(names "/expanders, telemetry, LEDs/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "51fb1b01-8157-03a1-fe2e-908f9d148ea1")
+			(tstamps "6141fb9f-bf89-e8b0-7ded-873aec37c7a7")
 			(units
 				(unit
 					(name "A")
@@ -50429,54 +50753,6 @@
 		)
 		(net
 			(code "156")
-			(name "EXP_P5")
-			(class "Default")
-			(node
-				(ref "R1201")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1201")
-				(pin "8")
-				(pinfunction "P5_8")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "157")
-			(name "EXP_P6")
-			(class "Default")
-			(node
-				(ref "R1202")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1201")
-				(pin "9")
-				(pinfunction "P6_9")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "158")
-			(name "EXP_P7")
-			(class "Default")
-			(node
-				(ref "R1203")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1201")
-				(pin "10")
-				(pinfunction "P7_10")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "159")
 			(name "EXP_RST_N")
 			(class "Default")
 			(node
@@ -50498,7 +50774,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "157")
 			(name "FB_2V5")
 			(class "Default")
 			(node
@@ -50519,7 +50795,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "158")
 			(name "FB_3V8")
 			(class "Default")
 			(node
@@ -50540,7 +50816,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "159")
 			(name "FB_5V0_A")
 			(class "Default")
 			(node
@@ -50561,7 +50837,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "160")
 			(name "FB_5V0_RX")
 			(class "Default")
 			(node
@@ -50582,7 +50858,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "161")
 			(name "FB_5V0_TX")
 			(class "Default")
 			(node
@@ -50603,7 +50879,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "162")
 			(name "FB_5V5")
 			(class "Default")
 			(node
@@ -50624,7 +50900,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "163")
 			(name "FB_N2V5")
 			(class "Default")
 			(node
@@ -50645,7 +50921,7 @@
 			)
 		)
 		(net
-			(code "167")
+			(code "164")
 			(name "FLT_20_N")
 			(class "Default")
 			(node
@@ -50661,7 +50937,7 @@
 			)
 		)
 		(net
-			(code "168")
+			(code "165")
 			(name "FLT_35_N")
 			(class "Default")
 			(node
@@ -50677,7 +50953,7 @@
 			)
 		)
 		(net
-			(code "169")
+			(code "166")
 			(name "FLT_N")
 			(class "Default")
 			(node
@@ -50705,7 +50981,7 @@
 			)
 		)
 		(net
-			(code "170")
+			(code "167")
 			(name "FMC_GA0")
 			(class "Default")
 			(node
@@ -50721,7 +50997,7 @@
 			)
 		)
 		(net
-			(code "171")
+			(code "168")
 			(name "FMC_GA1")
 			(class "Default")
 			(node
@@ -50737,7 +51013,7 @@
 			)
 		)
 		(net
-			(code "172")
+			(code "169")
 			(name "FMC_SCL")
 			(class "Default")
 			(node
@@ -50760,7 +51036,7 @@
 			)
 		)
 		(net
-			(code "173")
+			(code "170")
 			(name "FMC_SDA")
 			(class "Default")
 			(node
@@ -50783,7 +51059,7 @@
 			)
 		)
 		(net
-			(code "174")
+			(code "171")
 			(name "GND")
 			(class "Default")
 			(node
@@ -54514,7 +54790,7 @@
 			)
 		)
 		(net
-			(code "175")
+			(code "172")
 			(name "HK_SCL")
 			(class "Default")
 			(node
@@ -54542,7 +54818,7 @@
 			)
 		)
 		(net
-			(code "176")
+			(code "173")
 			(name "HK_SDA")
 			(class "Default")
 			(node
@@ -54570,7 +54846,7 @@
 			)
 		)
 		(net
-			(code "177")
+			(code "174")
 			(name "I2C_EN")
 			(class "Default")
 			(node
@@ -54591,7 +54867,7 @@
 			)
 		)
 		(net
-			(code "178")
+			(code "175")
 			(name "I2C_READY")
 			(class "Default")
 			(node
@@ -54607,7 +54883,7 @@
 			)
 		)
 		(net
-			(code "179")
+			(code "176")
 			(name "ILM_20")
 			(class "Default")
 			(node
@@ -54628,7 +54904,7 @@
 			)
 		)
 		(net
-			(code "180")
+			(code "177")
 			(name "ILM_35")
 			(class "Default")
 			(node
@@ -54649,7 +54925,7 @@
 			)
 		)
 		(net
-			(code "181")
+			(code "178")
 			(name "ILM_MRX")
 			(class "Default")
 			(node
@@ -54670,7 +54946,7 @@
 			)
 		)
 		(net
-			(code "182")
+			(code "179")
 			(name "ILM_MTX")
 			(class "Default")
 			(node
@@ -54691,7 +54967,7 @@
 			)
 		)
 		(net
-			(code "183")
+			(code "180")
 			(name "INT_REF")
 			(class "Default")
 			(node
@@ -54712,7 +54988,7 @@
 			)
 		)
 		(net
-			(code "184")
+			(code "181")
 			(name "INT_SUM")
 			(class "Default")
 			(node
@@ -54739,7 +55015,7 @@
 			)
 		)
 		(net
-			(code "185")
+			(code "182")
 			(name "ITIMER_20")
 			(class "Default")
 			(node
@@ -54755,7 +55031,7 @@
 			)
 		)
 		(net
-			(code "186")
+			(code "183")
 			(name "ITIMER_35")
 			(class "Default")
 			(node
@@ -54771,7 +55047,7 @@
 			)
 		)
 		(net
-			(code "187")
+			(code "184")
 			(name "ITIMER_MRX")
 			(class "Default")
 			(node
@@ -54787,7 +55063,7 @@
 			)
 		)
 		(net
-			(code "188")
+			(code "185")
 			(name "ITIMER_MTX")
 			(class "Default")
 			(node
@@ -54803,7 +55079,7 @@
 			)
 		)
 		(net
-			(code "189")
+			(code "186")
 			(name "IW1_N")
 			(class "Pair")
 			(node
@@ -54820,7 +55096,7 @@
 			)
 		)
 		(net
-			(code "190")
+			(code "187")
 			(name "IW1_P")
 			(class "Pair")
 			(node
@@ -54837,7 +55113,7 @@
 			)
 		)
 		(net
-			(code "191")
+			(code "188")
 			(name "IW2_N")
 			(class "Pair")
 			(node
@@ -54854,7 +55130,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "189")
 			(name "IW2_P")
 			(class "Pair")
 			(node
@@ -54871,7 +55147,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "190")
 			(name "IW3_N")
 			(class "Pair")
 			(node
@@ -54888,7 +55164,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "191")
 			(name "IW3_P")
 			(class "Pair")
 			(node
@@ -54905,7 +55181,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "192")
 			(name "IW4_N")
 			(class "Pair")
 			(node
@@ -54922,7 +55198,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "193")
 			(name "IW4_P")
 			(class "Pair")
 			(node
@@ -54939,7 +55215,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "194")
 			(name "I_AMPN")
 			(class "Default")
 			(node
@@ -54970,7 +55246,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "195")
 			(name "I_AMPP")
 			(class "Default")
 			(node
@@ -55001,7 +55277,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "196")
 			(name "I_INN")
 			(class "Default")
 			(node
@@ -55027,7 +55303,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "197")
 			(name "I_INP")
 			(class "Default")
 			(node
@@ -55053,7 +55329,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "198")
 			(name "I_OUTN")
 			(class "Default")
 			(node
@@ -55075,7 +55351,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "199")
 			(name "I_OUTP")
 			(class "Default")
 			(node
@@ -55103,7 +55379,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "200")
 			(name "I_PD")
 			(class "Default")
 			(node
@@ -55119,7 +55395,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "201")
 			(name "I_VOCM")
 			(class "Default")
 			(node
@@ -55140,7 +55416,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "202")
 			(name "JACK_GOOD")
 			(class "Default")
 			(node
@@ -55167,7 +55443,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "203")
 			(name "JACK_IN")
 			(class "Default")
 			(node
@@ -55232,7 +55508,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "204")
 			(name "JTAG_LOOP")
 			(class "Default")
 			(node
@@ -55249,7 +55525,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "205")
 			(name "LD_RX")
 			(class "Default")
 			(node
@@ -55271,7 +55547,7 @@
 			)
 		)
 		(net
-			(code "209")
+			(code "206")
 			(name "LD_TX")
 			(class "Default")
 			(node
@@ -55293,7 +55569,7 @@
 			)
 		)
 		(net
-			(code "210")
+			(code "207")
 			(name "LED0_A")
 			(class "Default")
 			(node
@@ -55309,7 +55585,7 @@
 			)
 		)
 		(net
-			(code "211")
+			(code "208")
 			(name "LED1_A")
 			(class "Default")
 			(node
@@ -55325,7 +55601,7 @@
 			)
 		)
 		(net
-			(code "212")
+			(code "209")
 			(name "LED2_A")
 			(class "Default")
 			(node
@@ -55341,7 +55617,7 @@
 			)
 		)
 		(net
-			(code "213")
+			(code "210")
 			(name "LED3_A")
 			(class "Default")
 			(node
@@ -55352,6 +55628,54 @@
 			)
 			(node
 				(ref "R1214")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "211")
+			(name "LED4_A")
+			(class "Default")
+			(node
+				(ref "D1215")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1215")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "212")
+			(name "LED5_A")
+			(class "Default")
+			(node
+				(ref "D1216")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1216")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "213")
+			(name "LED6_A")
+			(class "Default")
+			(node
+				(ref "D1217")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1217")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -55396,6 +55720,24 @@
 			)
 			(node
 				(ref "D1213")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1215")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1216")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1217")
 				(pin "1")
 				(pinfunction "K_1")
 				(pintype "passive")
@@ -57445,6 +57787,69 @@
 		)
 		(net
 			(code "309")
+			(name "SIG_BAR1")
+			(class "Default")
+			(node
+				(ref "R1201")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1215")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1201")
+				(pin "8")
+				(pinfunction "P5_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "310")
+			(name "SIG_BAR2")
+			(class "Default")
+			(node
+				(ref "R1202")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1216")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1201")
+				(pin "9")
+				(pinfunction "P6_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "311")
+			(name "SIG_BAR3")
+			(class "Default")
+			(node
+				(ref "R1203")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1217")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1201")
+				(pin "10")
+				(pinfunction "P7_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "312")
 			(name "SPI_CS_A0")
 			(class "Default")
 			(node
@@ -57461,7 +57866,7 @@
 			)
 		)
 		(net
-			(code "310")
+			(code "313")
 			(name "SPI_CS_A1")
 			(class "Default")
 			(node
@@ -57478,7 +57883,7 @@
 			)
 		)
 		(net
-			(code "311")
+			(code "314")
 			(name "SPI_CS_A2")
 			(class "Default")
 			(node
@@ -57495,7 +57900,7 @@
 			)
 		)
 		(net
-			(code "312")
+			(code "315")
 			(name "SPI_CS_STROBE")
 			(class "Default")
 			(node
@@ -57512,7 +57917,7 @@
 			)
 		)
 		(net
-			(code "313")
+			(code "316")
 			(name "SPI_MISO")
 			(class "Default")
 			(node
@@ -57529,7 +57934,7 @@
 			)
 		)
 		(net
-			(code "314")
+			(code "317")
 			(name "SPI_MOSI")
 			(class "Default")
 			(node
@@ -57552,7 +57957,7 @@
 			)
 		)
 		(net
-			(code "315")
+			(code "318")
 			(name "SPI_SCLK")
 			(class "Default")
 			(node
@@ -57575,7 +57980,7 @@
 			)
 		)
 		(net
-			(code "316")
+			(code "319")
 			(name "SS_3V8")
 			(class "Default")
 			(node
@@ -57591,7 +57996,7 @@
 			)
 		)
 		(net
-			(code "317")
+			(code "320")
 			(name "SS_5V5")
 			(class "Default")
 			(node
@@ -57607,7 +58012,7 @@
 			)
 		)
 		(net
-			(code "318")
+			(code "321")
 			(name "ST_LINE")
 			(class "RF")
 			(node
@@ -57622,7 +58027,7 @@
 			)
 		)
 		(net
-			(code "319")
+			(code "322")
 			(name "ST_SW")
 			(class "RF")
 			(node
@@ -57638,7 +58043,7 @@
 			)
 		)
 		(net
-			(code "320")
+			(code "323")
 			(name "ST_V1")
 			(class "Default")
 			(node
@@ -57660,7 +58065,7 @@
 			)
 		)
 		(net
-			(code "321")
+			(code "324")
 			(name "ST_V2")
 			(class "Default")
 			(node
@@ -57682,7 +58087,7 @@
 			)
 		)
 		(net
-			(code "322")
+			(code "325")
 			(name "SW_3V8")
 			(class "Default")
 			(node
@@ -57704,7 +58109,7 @@
 			)
 		)
 		(net
-			(code "323")
+			(code "326")
 			(name "SW_5V5")
 			(class "Default")
 			(node
@@ -57726,7 +58131,7 @@
 			)
 		)
 		(net
-			(code "324")
+			(code "327")
 			(name "TCXO_OUT")
 			(class "Default")
 			(node
@@ -57743,7 +58148,7 @@
 			)
 		)
 		(net
-			(code "325")
+			(code "328")
 			(name "TEL0")
 			(class "Default")
 			(node
@@ -57769,7 +58174,7 @@
 			)
 		)
 		(net
-			(code "326")
+			(code "329")
 			(name "TEL1")
 			(class "Default")
 			(node
@@ -57790,7 +58195,7 @@
 			)
 		)
 		(net
-			(code "327")
+			(code "330")
 			(name "TEL2")
 			(class "Default")
 			(node
@@ -57811,7 +58216,7 @@
 			)
 		)
 		(net
-			(code "328")
+			(code "331")
 			(name "TEL3")
 			(class "Default")
 			(node
@@ -57837,7 +58242,7 @@
 			)
 		)
 		(net
-			(code "329")
+			(code "332")
 			(name "TEL4")
 			(class "Default")
 			(node
@@ -57863,7 +58268,7 @@
 			)
 		)
 		(net
-			(code "330")
+			(code "333")
 			(name "TEL5")
 			(class "Default")
 			(node
@@ -57889,7 +58294,7 @@
 			)
 		)
 		(net
-			(code "331")
+			(code "334")
 			(name "TEL6")
 			(class "Default")
 			(node
@@ -57915,7 +58320,7 @@
 			)
 		)
 		(net
-			(code "332")
+			(code "335")
 			(name "TEL7")
 			(class "Default")
 			(node
@@ -57941,7 +58346,7 @@
 			)
 		)
 		(net
-			(code "333")
+			(code "336")
 			(name "TEL8")
 			(class "Default")
 			(node
@@ -57967,7 +58372,7 @@
 			)
 		)
 		(net
-			(code "334")
+			(code "337")
 			(name "TEL9")
 			(class "Default")
 			(node
@@ -57988,7 +58393,7 @@
 			)
 		)
 		(net
-			(code "335")
+			(code "338")
 			(name "TEL10")
 			(class "Default")
 			(node
@@ -58009,7 +58414,7 @@
 			)
 		)
 		(net
-			(code "336")
+			(code "339")
 			(name "TEL11")
 			(class "Default")
 			(node
@@ -58030,7 +58435,7 @@
 			)
 		)
 		(net
-			(code "337")
+			(code "340")
 			(name "TEL12")
 			(class "Default")
 			(node
@@ -58051,7 +58456,7 @@
 			)
 		)
 		(net
-			(code "338")
+			(code "341")
 			(name "TEL13")
 			(class "Default")
 			(node
@@ -58077,7 +58482,7 @@
 			)
 		)
 		(net
-			(code "339")
+			(code "342")
 			(name "TEL14")
 			(class "Default")
 			(node
@@ -58103,7 +58508,7 @@
 			)
 		)
 		(net
-			(code "340")
+			(code "343")
 			(name "TEL15")
 			(class "Default")
 			(node
@@ -58129,7 +58534,7 @@
 			)
 		)
 		(net
-			(code "341")
+			(code "344")
 			(name "TEL_MUX")
 			(class "Default")
 			(node
@@ -58151,7 +58556,7 @@
 			)
 		)
 		(net
-			(code "342")
+			(code "345")
 			(name "TEL_REF")
 			(class "Default")
 			(node
@@ -58187,7 +58592,7 @@
 			)
 		)
 		(net
-			(code "343")
+			(code "346")
 			(name "TH_IW1")
 			(class "Default")
 			(node
@@ -58203,7 +58608,7 @@
 			)
 		)
 		(net
-			(code "344")
+			(code "347")
 			(name "TH_IW1_F")
 			(class "Default")
 			(node
@@ -58224,7 +58629,7 @@
 			)
 		)
 		(net
-			(code "345")
+			(code "348")
 			(name "TH_IW2")
 			(class "Default")
 			(node
@@ -58240,7 +58645,7 @@
 			)
 		)
 		(net
-			(code "346")
+			(code "349")
 			(name "TH_IW2_F")
 			(class "Default")
 			(node
@@ -58261,7 +58666,7 @@
 			)
 		)
 		(net
-			(code "347")
+			(code "350")
 			(name "TH_IW3")
 			(class "Default")
 			(node
@@ -58277,7 +58682,7 @@
 			)
 		)
 		(net
-			(code "348")
+			(code "351")
 			(name "TH_IW3_F")
 			(class "Default")
 			(node
@@ -58298,7 +58703,7 @@
 			)
 		)
 		(net
-			(code "349")
+			(code "352")
 			(name "TH_IW4")
 			(class "Default")
 			(node
@@ -58314,7 +58719,7 @@
 			)
 		)
 		(net
-			(code "350")
+			(code "353")
 			(name "TH_IW4_F")
 			(class "Default")
 			(node
@@ -58335,7 +58740,7 @@
 			)
 		)
 		(net
-			(code "351")
+			(code "354")
 			(name "TH_QW1")
 			(class "Default")
 			(node
@@ -58351,7 +58756,7 @@
 			)
 		)
 		(net
-			(code "352")
+			(code "355")
 			(name "TH_QW1_F")
 			(class "Default")
 			(node
@@ -58372,7 +58777,7 @@
 			)
 		)
 		(net
-			(code "353")
+			(code "356")
 			(name "TH_QW2")
 			(class "Default")
 			(node
@@ -58388,7 +58793,7 @@
 			)
 		)
 		(net
-			(code "354")
+			(code "357")
 			(name "TH_QW2_F")
 			(class "Default")
 			(node
@@ -58409,7 +58814,7 @@
 			)
 		)
 		(net
-			(code "355")
+			(code "358")
 			(name "TH_QW3")
 			(class "Default")
 			(node
@@ -58425,7 +58830,7 @@
 			)
 		)
 		(net
-			(code "356")
+			(code "359")
 			(name "TH_QW3_F")
 			(class "Default")
 			(node
@@ -58446,7 +58851,7 @@
 			)
 		)
 		(net
-			(code "357")
+			(code "360")
 			(name "TH_QW4")
 			(class "Default")
 			(node
@@ -58462,7 +58867,7 @@
 			)
 		)
 		(net
-			(code "358")
+			(code "361")
 			(name "TH_QW4_F")
 			(class "Default")
 			(node
@@ -58483,7 +58888,7 @@
 			)
 		)
 		(net
-			(code "359")
+			(code "362")
 			(name "TH_SGN_I")
 			(class "Default")
 			(node
@@ -58499,7 +58904,7 @@
 			)
 		)
 		(net
-			(code "360")
+			(code "363")
 			(name "TH_SGN_I_F")
 			(class "Default")
 			(node
@@ -58520,7 +58925,7 @@
 			)
 		)
 		(net
-			(code "361")
+			(code "364")
 			(name "TRIG0")
 			(class "Default")
 			(node
@@ -58542,7 +58947,7 @@
 			)
 		)
 		(net
-			(code "362")
+			(code "365")
 			(name "TRIG0_3V3")
 			(class "Default")
 			(node
@@ -58564,7 +58969,7 @@
 			)
 		)
 		(net
-			(code "363")
+			(code "366")
 			(name "TRIG0_DRV")
 			(class "Default")
 			(node
@@ -58586,7 +58991,7 @@
 			)
 		)
 		(net
-			(code "364")
+			(code "367")
 			(name "TRIG0_JACK")
 			(class "RF")
 			(node
@@ -58602,7 +59007,7 @@
 			)
 		)
 		(net
-			(code "365")
+			(code "368")
 			(name "TRIG1")
 			(class "Default")
 			(node
@@ -58624,7 +59029,7 @@
 			)
 		)
 		(net
-			(code "366")
+			(code "369")
 			(name "TRIG1_3V3")
 			(class "Default")
 			(node
@@ -58646,7 +59051,7 @@
 			)
 		)
 		(net
-			(code "367")
+			(code "370")
 			(name "TRIG1_DRV")
 			(class "Default")
 			(node
@@ -58668,7 +59073,7 @@
 			)
 		)
 		(net
-			(code "368")
+			(code "371")
 			(name "TRIG1_JACK")
 			(class "RF")
 			(node
@@ -58684,7 +59089,7 @@
 			)
 		)
 		(net
-			(code "369")
+			(code "372")
 			(name "TRIG2")
 			(class "Default")
 			(node
@@ -58706,7 +59111,7 @@
 			)
 		)
 		(net
-			(code "370")
+			(code "373")
 			(name "TRIG2_3V3")
 			(class "Default")
 			(node
@@ -58728,7 +59133,7 @@
 			)
 		)
 		(net
-			(code "371")
+			(code "374")
 			(name "TRIG2_DRV")
 			(class "Default")
 			(node
@@ -58750,7 +59155,7 @@
 			)
 		)
 		(net
-			(code "372")
+			(code "375")
 			(name "TRIG2_JACK")
 			(class "RF")
 			(node
@@ -58766,7 +59171,7 @@
 			)
 		)
 		(net
-			(code "373")
+			(code "376")
 			(name "TRIG3")
 			(class "Default")
 			(node
@@ -58788,7 +59193,7 @@
 			)
 		)
 		(net
-			(code "374")
+			(code "377")
 			(name "TRIG3_3V3")
 			(class "Default")
 			(node
@@ -58810,7 +59215,7 @@
 			)
 		)
 		(net
-			(code "375")
+			(code "378")
 			(name "TRIG3_DRV")
 			(class "Default")
 			(node
@@ -58832,7 +59237,7 @@
 			)
 		)
 		(net
-			(code "376")
+			(code "379")
 			(name "TRIG3_JACK")
 			(class "RF")
 			(node
@@ -58848,7 +59253,7 @@
 			)
 		)
 		(net
-			(code "377")
+			(code "380")
 			(name "TRIM_IN")
 			(class "Default")
 			(node
@@ -58864,7 +59269,7 @@
 			)
 		)
 		(net
-			(code "378")
+			(code "381")
 			(name "TRIM_IP")
 			(class "Default")
 			(node
@@ -58880,7 +59285,7 @@
 			)
 		)
 		(net
-			(code "379")
+			(code "382")
 			(name "TRIM_QN")
 			(class "Default")
 			(node
@@ -58896,7 +59301,7 @@
 			)
 		)
 		(net
-			(code "380")
+			(code "383")
 			(name "TRIM_QP")
 			(class "Default")
 			(node
@@ -58912,7 +59317,7 @@
 			)
 		)
 		(net
-			(code "381")
+			(code "384")
 			(name "TUNE_RX")
 			(class "Default")
 			(node
@@ -58933,7 +59338,7 @@
 			)
 		)
 		(net
-			(code "382")
+			(code "385")
 			(name "TUNE_TX")
 			(class "Default")
 			(node
@@ -58954,7 +59359,7 @@
 			)
 		)
 		(net
-			(code "383")
+			(code "386")
 			(name "TXDET_IN")
 			(class "RF")
 			(node
@@ -58974,7 +59379,7 @@
 			)
 		)
 		(net
-			(code "384")
+			(code "387")
 			(name "TXDET_SW")
 			(class "RF")
 			(node
@@ -58990,7 +59395,7 @@
 			)
 		)
 		(net
-			(code "385")
+			(code "388")
 			(name "TXDET_V")
 			(class "Default")
 			(node
@@ -59012,7 +59417,7 @@
 			)
 		)
 		(net
-			(code "386")
+			(code "389")
 			(name "TXI0_N")
 			(class "Pair")
 			(node
@@ -59028,7 +59433,7 @@
 			)
 		)
 		(net
-			(code "387")
+			(code "390")
 			(name "TXI0_P")
 			(class "Pair")
 			(node
@@ -59044,7 +59449,7 @@
 			)
 		)
 		(net
-			(code "388")
+			(code "391")
 			(name "TXI1_N")
 			(class "Pair")
 			(node
@@ -59060,7 +59465,7 @@
 			)
 		)
 		(net
-			(code "389")
+			(code "392")
 			(name "TXI1_P")
 			(class "Pair")
 			(node
@@ -59076,7 +59481,7 @@
 			)
 		)
 		(net
-			(code "390")
+			(code "393")
 			(name "TXI2_N")
 			(class "Pair")
 			(node
@@ -59092,7 +59497,7 @@
 			)
 		)
 		(net
-			(code "391")
+			(code "394")
 			(name "TXI2_P")
 			(class "Pair")
 			(node
@@ -59108,7 +59513,7 @@
 			)
 		)
 		(net
-			(code "392")
+			(code "395")
 			(name "TXI3_N")
 			(class "Pair")
 			(node
@@ -59124,7 +59529,7 @@
 			)
 		)
 		(net
-			(code "393")
+			(code "396")
 			(name "TXI3_P")
 			(class "Pair")
 			(node
@@ -59140,7 +59545,7 @@
 			)
 		)
 		(net
-			(code "394")
+			(code "397")
 			(name "TXI_JN")
 			(class "Default")
 			(node
@@ -59170,7 +59575,7 @@
 			)
 		)
 		(net
-			(code "395")
+			(code "398")
 			(name "TXI_JP")
 			(class "Default")
 			(node
@@ -59200,7 +59605,7 @@
 			)
 		)
 		(net
-			(code "396")
+			(code "399")
 			(name "TXQ0_N")
 			(class "Pair")
 			(node
@@ -59216,7 +59621,7 @@
 			)
 		)
 		(net
-			(code "397")
+			(code "400")
 			(name "TXQ0_P")
 			(class "Pair")
 			(node
@@ -59232,7 +59637,7 @@
 			)
 		)
 		(net
-			(code "398")
+			(code "401")
 			(name "TXQ1_N")
 			(class "Pair")
 			(node
@@ -59248,7 +59653,7 @@
 			)
 		)
 		(net
-			(code "399")
+			(code "402")
 			(name "TXQ1_P")
 			(class "Pair")
 			(node
@@ -59264,7 +59669,7 @@
 			)
 		)
 		(net
-			(code "400")
+			(code "403")
 			(name "TXQ2_N")
 			(class "Pair")
 			(node
@@ -59280,7 +59685,7 @@
 			)
 		)
 		(net
-			(code "401")
+			(code "404")
 			(name "TXQ2_P")
 			(class "Pair")
 			(node
@@ -59296,7 +59701,7 @@
 			)
 		)
 		(net
-			(code "402")
+			(code "405")
 			(name "TXQ3_N")
 			(class "Pair")
 			(node
@@ -59312,7 +59717,7 @@
 			)
 		)
 		(net
-			(code "403")
+			(code "406")
 			(name "TXQ3_P")
 			(class "Pair")
 			(node
@@ -59328,7 +59733,7 @@
 			)
 		)
 		(net
-			(code "404")
+			(code "407")
 			(name "TXQ_JN")
 			(class "Default")
 			(node
@@ -59358,7 +59763,7 @@
 			)
 		)
 		(net
-			(code "405")
+			(code "408")
 			(name "TXQ_JP")
 			(class "Default")
 			(node
@@ -59388,7 +59793,7 @@
 			)
 		)
 		(net
-			(code "406")
+			(code "409")
 			(name "TX_A1")
 			(class "RF")
 			(node
@@ -59404,7 +59809,7 @@
 			)
 		)
 		(net
-			(code "407")
+			(code "410")
 			(name "TX_A2")
 			(class "RF")
 			(node
@@ -59420,7 +59825,7 @@
 			)
 		)
 		(net
-			(code "408")
+			(code "411")
 			(name "TX_ANT")
 			(class "RF")
 			(node
@@ -59442,7 +59847,7 @@
 			)
 		)
 		(net
-			(code "409")
+			(code "412")
 			(name "TX_D_IN")
 			(class "RF")
 			(node
@@ -59464,7 +59869,7 @@
 			)
 		)
 		(net
-			(code "410")
+			(code "413")
 			(name "TX_D_OUT")
 			(class "RF")
 			(node
@@ -59486,7 +59891,7 @@
 			)
 		)
 		(net
-			(code "411")
+			(code "414")
 			(name "TX_EN")
 			(class "Default")
 			(node
@@ -59508,7 +59913,7 @@
 			)
 		)
 		(net
-			(code "412")
+			(code "415")
 			(name "TX_ENABLE")
 			(class "Default")
 			(node
@@ -59530,7 +59935,7 @@
 			)
 		)
 		(net
-			(code "413")
+			(code "416")
 			(name "TX_INH")
 			(class "Default")
 			(node
@@ -59576,7 +59981,7 @@
 			)
 		)
 		(net
-			(code "414")
+			(code "417")
 			(name "TX_MOD")
 			(class "RF")
 			(node
@@ -59592,7 +59997,7 @@
 			)
 		)
 		(net
-			(code "415")
+			(code "418")
 			(name "TX_OUT")
 			(class "RF")
 			(node
@@ -59612,7 +60017,7 @@
 			)
 		)
 		(net
-			(code "416")
+			(code "419")
 			(name "TX_P_IN")
 			(class "RF")
 			(node
@@ -59633,7 +60038,7 @@
 			)
 		)
 		(net
-			(code "417")
+			(code "420")
 			(name "TX_P_OUT")
 			(class "RF")
 			(node
@@ -59660,7 +60065,7 @@
 			)
 		)
 		(net
-			(code "418")
+			(code "421")
 			(name "TX_TAP")
 			(class "RF")
 			(node
@@ -59675,7 +60080,7 @@
 			)
 		)
 		(net
-			(code "419")
+			(code "422")
 			(name "TX_TAP_B")
 			(class "RF")
 			(node
@@ -59691,7 +60096,7 @@
 			)
 		)
 		(net
-			(code "420")
+			(code "423")
 			(name "U790_HI")
 			(class "RF")
 			(node
@@ -59707,7 +60112,7 @@
 			)
 		)
 		(net
-			(code "421")
+			(code "424")
 			(name "U790_LO")
 			(class "Default")
 			(node
@@ -59723,7 +60128,7 @@
 			)
 		)
 		(net
-			(code "422")
+			(code "425")
 			(name "U790_TADJ")
 			(class "Default")
 			(node
@@ -59739,7 +60144,7 @@
 			)
 		)
 		(net
-			(code "423")
+			(code "426")
 			(name "U840_HI")
 			(class "RF")
 			(node
@@ -59755,7 +60160,7 @@
 			)
 		)
 		(net
-			(code "424")
+			(code "427")
 			(name "U840_LO")
 			(class "Default")
 			(node
@@ -59771,7 +60176,7 @@
 			)
 		)
 		(net
-			(code "425")
+			(code "428")
 			(name "U840_TADJ")
 			(class "Default")
 			(node
@@ -59787,7 +60192,7 @@
 			)
 		)
 		(net
-			(code "426")
+			(code "429")
 			(name "UV_20")
 			(class "Default")
 			(node
@@ -59808,7 +60213,7 @@
 			)
 		)
 		(net
-			(code "427")
+			(code "430")
 			(name "UV_35")
 			(class "Default")
 			(node
@@ -59829,7 +60234,7 @@
 			)
 		)
 		(net
-			(code "428")
+			(code "431")
 			(name "VAC_REF")
 			(class "Default")
 			(node
@@ -59867,7 +60272,7 @@
 			)
 		)
 		(net
-			(code "429")
+			(code "432")
 			(name "VADJ")
 			(class "Default")
 			(node
@@ -60061,7 +60466,7 @@
 			)
 		)
 		(net
-			(code "430")
+			(code "433")
 			(name "VCXO_OUT")
 			(class "Default")
 			(node
@@ -60083,7 +60488,7 @@
 			)
 		)
 		(net
-			(code "431")
+			(code "434")
 			(name "VCXO_VC")
 			(class "Default")
 			(node
@@ -60109,7 +60514,7 @@
 			)
 		)
 		(net
-			(code "432")
+			(code "435")
 			(name "VC_ANA")
 			(class "Default")
 			(node
@@ -60137,7 +60542,7 @@
 			)
 		)
 		(net
-			(code "433")
+			(code "436")
 			(name "VC_DAC")
 			(class "Default")
 			(node
@@ -60160,7 +60565,7 @@
 			)
 		)
 		(net
-			(code "434")
+			(code "437")
 			(name "VC_SW")
 			(class "Default")
 			(node
@@ -60176,7 +60581,7 @@
 			)
 		)
 		(net
-			(code "435")
+			(code "438")
 			(name "VMID")
 			(class "Default")
 			(node
@@ -60206,7 +60611,7 @@
 			)
 		)
 		(net
-			(code "436")
+			(code "439")
 			(name "VMID_DIV")
 			(class "Default")
 			(node
@@ -60232,7 +60637,7 @@
 			)
 		)
 		(net
-			(code "437")
+			(code "440")
 			(name "VMID_DRV")
 			(class "Default")
 			(node
@@ -60254,7 +60659,7 @@
 			)
 		)
 		(net
-			(code "438")
+			(code "441")
 			(name "VREF_VC")
 			(class "Default")
 			(node
@@ -60275,7 +60680,7 @@
 			)
 		)
 		(net
-			(code "439")
+			(code "442")
 			(name "XLT_OE_N")
 			(class "Default")
 			(node
@@ -60297,7 +60702,7 @@
 			)
 		)
 		(net
-			(code "440")
+			(code "443")
 			(name "unconnected-(J101A-DP0_C2M_N-PadC03)")
 			(class "Default")
 			(node
@@ -60308,7 +60713,7 @@
 			)
 		)
 		(net
-			(code "441")
+			(code "444")
 			(name "unconnected-(J101A-DP0_C2M_P-PadC02)")
 			(class "Default")
 			(node
@@ -60319,7 +60724,7 @@
 			)
 		)
 		(net
-			(code "442")
+			(code "445")
 			(name "unconnected-(J101A-DP0_M2C_N-PadC07)")
 			(class "Default")
 			(node
@@ -60330,7 +60735,7 @@
 			)
 		)
 		(net
-			(code "443")
+			(code "446")
 			(name "unconnected-(J101A-DP0_M2C_P-PadC06)")
 			(class "Default")
 			(node
@@ -60341,7 +60746,7 @@
 			)
 		)
 		(net
-			(code "444")
+			(code "447")
 			(name "unconnected-(J101B-GBTCLK0_M2C_N-PadD05)")
 			(class "Default")
 			(node
@@ -60352,7 +60757,7 @@
 			)
 		)
 		(net
-			(code "445")
+			(code "448")
 			(name "unconnected-(J101B-GBTCLK0_M2C_P-PadD04)")
 			(class "Default")
 			(node
@@ -60363,7 +60768,7 @@
 			)
 		)
 		(net
-			(code "446")
+			(code "449")
 			(name "unconnected-(J101B-PG_C2M-PadD01)")
 			(class "Default")
 			(node
@@ -60374,7 +60779,7 @@
 			)
 		)
 		(net
-			(code "447")
+			(code "450")
 			(name "unconnected-(J101B-TCK-PadD29)")
 			(class "Default")
 			(node
@@ -60385,7 +60790,7 @@
 			)
 		)
 		(net
-			(code "448")
+			(code "451")
 			(name "unconnected-(J101B-TMS-PadD33)")
 			(class "Default")
 			(node
@@ -60396,7 +60801,7 @@
 			)
 		)
 		(net
-			(code "449")
+			(code "452")
 			(name "unconnected-(J101B-TRST_L-PadD34)")
 			(class "Default")
 			(node
@@ -60407,7 +60812,7 @@
 			)
 		)
 		(net
-			(code "450")
+			(code "453")
 			(name "unconnected-(J101D-VREF_A_M2C-PadH01)")
 			(class "Default")
 			(node
@@ -60418,7 +60823,7 @@
 			)
 		)
 		(net
-			(code "451")
+			(code "454")
 			(name "unconnected-(J350-SWITCH-Pad3)")
 			(class "Default")
 			(node
@@ -60429,7 +60834,7 @@
 			)
 		)
 		(net
-			(code "452")
+			(code "455")
 			(name "unconnected-(U200-AUXOFF-Pad3)")
 			(class "Default")
 			(node
@@ -60440,7 +60845,7 @@
 			)
 		)
 		(net
-			(code "453")
+			(code "456")
 			(name "unconnected-(U210-0P1V-Pad12)")
 			(class "Default")
 			(node
@@ -60451,7 +60856,7 @@
 			)
 		)
 		(net
-			(code "454")
+			(code "457")
 			(name "unconnected-(U210-0P4V-Pad10)")
 			(class "Default")
 			(node
@@ -60462,7 +60867,7 @@
 			)
 		)
 		(net
-			(code "455")
+			(code "458")
 			(name "unconnected-(U210-0P8V-Pad9)")
 			(class "Default")
 			(node
@@ -60473,7 +60878,7 @@
 			)
 		)
 		(net
-			(code "456")
+			(code "459")
 			(name "unconnected-(U210-1P6V-Pad8)")
 			(class "Default")
 			(node
@@ -60484,7 +60889,7 @@
 			)
 		)
 		(net
-			(code "457")
+			(code "460")
 			(name "unconnected-(U210-3P2V-Pad6)")
 			(class "Default")
 			(node
@@ -60495,7 +60900,7 @@
 			)
 		)
 		(net
-			(code "458")
+			(code "461")
 			(name "unconnected-(U210-6P4V2-Pad4)")
 			(class "Default")
 			(node
@@ -60506,7 +60911,7 @@
 			)
 		)
 		(net
-			(code "459")
+			(code "462")
 			(name "unconnected-(U210-NC-Pad2)")
 			(class "Default")
 			(node
@@ -60517,7 +60922,7 @@
 			)
 		)
 		(net
-			(code "460")
+			(code "463")
 			(name "unconnected-(U210-NC-Pad17)")
 			(class "Default")
 			(node
@@ -60528,7 +60933,7 @@
 			)
 		)
 		(net
-			(code "461")
+			(code "464")
 			(name "unconnected-(U210-NC-Pad18)")
 			(class "Default")
 			(node
@@ -60539,7 +60944,7 @@
 			)
 		)
 		(net
-			(code "462")
+			(code "465")
 			(name "unconnected-(U210-NC-Pad19)")
 			(class "Default")
 			(node
@@ -60550,7 +60955,7 @@
 			)
 		)
 		(net
-			(code "463")
+			(code "466")
 			(name "unconnected-(U260-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60561,7 +60966,7 @@
 			)
 		)
 		(net
-			(code "464")
+			(code "467")
 			(name "unconnected-(U270-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60572,7 +60977,7 @@
 			)
 		)
 		(net
-			(code "465")
+			(code "468")
 			(name "unconnected-(U280-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60583,7 +60988,7 @@
 			)
 		)
 		(net
-			(code "466")
+			(code "469")
 			(name "unconnected-(U290-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60594,7 +60999,7 @@
 			)
 		)
 		(net
-			(code "467")
+			(code "470")
 			(name "unconnected-(U300-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60605,7 +61010,7 @@
 			)
 		)
 		(net
-			(code "468")
+			(code "471")
 			(name "unconnected-(U310-N{slash}C-Pad4)")
 			(class "Default")
 			(node
@@ -60616,7 +61021,7 @@
 			)
 		)
 		(net
-			(code "469")
+			(code "472")
 			(name "unconnected-(U401-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60627,7 +61032,7 @@
 			)
 		)
 		(net
-			(code "470")
+			(code "473")
 			(name "unconnected-(U500-MUX-Pad30)")
 			(class "Default")
 			(node
@@ -60638,7 +61043,7 @@
 			)
 		)
 		(net
-			(code "471")
+			(code "474")
 			(name "unconnected-(U500-SW-Pad5)")
 			(class "Default")
 			(node
@@ -60649,7 +61054,7 @@
 			)
 		)
 		(net
-			(code "472")
+			(code "475")
 			(name "unconnected-(U520-MUX-Pad30)")
 			(class "Default")
 			(node
@@ -60660,7 +61065,7 @@
 			)
 		)
 		(net
-			(code "473")
+			(code "476")
 			(name "unconnected-(U520-SW-Pad5)")
 			(class "Default")
 			(node
@@ -60671,7 +61076,7 @@
 			)
 		)
 		(net
-			(code "474")
+			(code "477")
 			(name "unconnected-(U615-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60682,7 +61087,7 @@
 			)
 		)
 		(net
-			(code "475")
+			(code "478")
 			(name "unconnected-(U638-NC-Pad3)")
 			(class "Default")
 			(node
@@ -60693,7 +61098,7 @@
 			)
 		)
 		(net
-			(code "476")
+			(code "479")
 			(name "unconnected-(U640-OUTN1-Pad12)")
 			(class "Default")
 			(node
@@ -60704,7 +61109,7 @@
 			)
 		)
 		(net
-			(code "477")
+			(code "480")
 			(name "unconnected-(U640-OUTN2-Pad14)")
 			(class "Default")
 			(node
@@ -60715,7 +61120,7 @@
 			)
 		)
 		(net
-			(code "478")
+			(code "481")
 			(name "unconnected-(U640-OUTN3-Pad16)")
 			(class "Default")
 			(node
@@ -60726,7 +61131,7 @@
 			)
 		)
 		(net
-			(code "479")
+			(code "482")
 			(name "unconnected-(U640-OUTP1-Pad11)")
 			(class "Default")
 			(node
@@ -60737,7 +61142,7 @@
 			)
 		)
 		(net
-			(code "480")
+			(code "483")
 			(name "unconnected-(U640-OUTP2-Pad13)")
 			(class "Default")
 			(node
@@ -60748,7 +61153,7 @@
 			)
 		)
 		(net
-			(code "481")
+			(code "484")
 			(name "unconnected-(U640-OUTP3-Pad15)")
 			(class "Default")
 			(node
@@ -60759,7 +61164,7 @@
 			)
 		)
 		(net
-			(code "482")
+			(code "485")
 			(name "unconnected-(U650-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60770,7 +61175,7 @@
 			)
 		)
 		(net
-			(code "483")
+			(code "486")
 			(name "unconnected-(U665-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60781,7 +61186,7 @@
 			)
 		)
 		(net
-			(code "484")
+			(code "487")
 			(name "unconnected-(U670-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60792,7 +61197,7 @@
 			)
 		)
 		(net
-			(code "485")
+			(code "488")
 			(name "unconnected-(U680-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60803,7 +61208,7 @@
 			)
 		)
 		(net
-			(code "486")
+			(code "489")
 			(name "unconnected-(U740-NC-Pad6)")
 			(class "Default")
 			(node
@@ -60814,7 +61219,7 @@
 			)
 		)
 		(net
-			(code "487")
+			(code "490")
 			(name "unconnected-(U740-NC-Pad7)")
 			(class "Default")
 			(node
@@ -60825,7 +61230,7 @@
 			)
 		)
 		(net
-			(code "488")
+			(code "491")
 			(name "unconnected-(U740-NC-Pad13)")
 			(class "Default")
 			(node
@@ -60836,7 +61241,7 @@
 			)
 		)
 		(net
-			(code "489")
+			(code "492")
 			(name "unconnected-(U740-NC-Pad15)")
 			(class "Default")
 			(node
@@ -60847,7 +61252,7 @@
 			)
 		)
 		(net
-			(code "490")
+			(code "493")
 			(name "unconnected-(U760-NC-Pad11)")
 			(class "Default")
 			(node
@@ -60858,7 +61263,7 @@
 			)
 		)
 		(net
-			(code "491")
+			(code "494")
 			(name "unconnected-(U760-NC-Pad12)")
 			(class "Default")
 			(node
@@ -60869,7 +61274,7 @@
 			)
 		)
 		(net
-			(code "492")
+			(code "495")
 			(name "unconnected-(U790-CLPF-Pad3)")
 			(class "Default")
 			(node
@@ -60880,7 +61285,7 @@
 			)
 		)
 		(net
-			(code "493")
+			(code "496")
 			(name "unconnected-(U795-NC-Pad1)")
 			(class "Default")
 			(node
@@ -60891,7 +61296,7 @@
 			)
 		)
 		(net
-			(code "494")
+			(code "497")
 			(name "unconnected-(U810-NC-Pad11)")
 			(class "Default")
 			(node
@@ -60902,7 +61307,7 @@
 			)
 		)
 		(net
-			(code "495")
+			(code "498")
 			(name "unconnected-(U810-NC-Pad12)")
 			(class "Default")
 			(node
@@ -60913,7 +61318,7 @@
 			)
 		)
 		(net
-			(code "496")
+			(code "499")
 			(name "unconnected-(U830-NC-Pad11)")
 			(class "Default")
 			(node
@@ -60924,7 +61329,7 @@
 			)
 		)
 		(net
-			(code "497")
+			(code "500")
 			(name "unconnected-(U830-NC-Pad12)")
 			(class "Default")
 			(node
@@ -60935,7 +61340,7 @@
 			)
 		)
 		(net
-			(code "498")
+			(code "501")
 			(name "unconnected-(U840-CLPF-Pad3)")
 			(class "Default")
 			(node
@@ -60946,7 +61351,7 @@
 			)
 		)
 		(net
-			(code "499")
+			(code "502")
 			(name "unconnected-(U850-ADJ-Pad19)")
 			(class "Default")
 			(node
@@ -60957,7 +61362,7 @@
 			)
 		)
 		(net
-			(code "500")
+			(code "503")
 			(name "unconnected-(U850-NC-Pad12)")
 			(class "Default")
 			(node
@@ -60968,7 +61373,7 @@
 			)
 		)
 		(net
-			(code "501")
+			(code "504")
 			(name "unconnected-(U860-NC-Pad2)")
 			(class "Default")
 			(node
@@ -60979,7 +61384,7 @@
 			)
 		)
 		(net
-			(code "502")
+			(code "505")
 			(name "unconnected-(U860-NC-Pad8)")
 			(class "Default")
 			(node
@@ -60990,7 +61395,7 @@
 			)
 		)
 		(net
-			(code "503")
+			(code "506")
 			(name "unconnected-(U870-NC-Pad2)")
 			(class "Default")
 			(node
@@ -61001,7 +61406,7 @@
 			)
 		)
 		(net
-			(code "504")
+			(code "507")
 			(name "unconnected-(U870-NC-Pad8)")
 			(class "Default")
 			(node
@@ -61012,7 +61417,7 @@
 			)
 		)
 		(net
-			(code "505")
+			(code "508")
 			(name "unconnected-(U910-D0A-Pad27)")
 			(class "Default")
 			(node
@@ -61023,7 +61428,7 @@
 			)
 		)
 		(net
-			(code "506")
+			(code "509")
 			(name "unconnected-(U910-D0B-Pad6)")
 			(class "Default")
 			(node
@@ -61034,7 +61439,7 @@
 			)
 		)
 		(net
-			(code "507")
+			(code "510")
 			(name "unconnected-(U910-D1A-Pad29)")
 			(class "Default")
 			(node
@@ -61045,7 +61450,7 @@
 			)
 		)
 		(net
-			(code "508")
+			(code "511")
 			(name "unconnected-(U910-D1B-Pad7)")
 			(class "Default")
 			(node
@@ -61056,7 +61461,7 @@
 			)
 		)
 		(net
-			(code "509")
+			(code "512")
 			(name "unconnected-(U910-D2B-Pad8)")
 			(class "Default")
 			(node
@@ -61067,7 +61472,7 @@
 			)
 		)
 		(net
-			(code "510")
+			(code "513")
 			(name "unconnected-(U910-D3B-Pad9)")
 			(class "Default")
 			(node
@@ -61078,7 +61483,7 @@
 			)
 		)
 		(net
-			(code "511")
+			(code "514")
 			(name "unconnected-(U910-D4B-Pad11)")
 			(class "Default")
 			(node
@@ -61089,7 +61494,7 @@
 			)
 		)
 		(net
-			(code "512")
+			(code "515")
 			(name "unconnected-(U910-D5B-Pad12)")
 			(class "Default")
 			(node
@@ -61100,7 +61505,7 @@
 			)
 		)
 		(net
-			(code "513")
+			(code "516")
 			(name "unconnected-(U910-D6B-Pad13)")
 			(class "Default")
 			(node
@@ -61111,7 +61516,7 @@
 			)
 		)
 		(net
-			(code "514")
+			(code "517")
 			(name "unconnected-(U910-D7B-Pad14)")
 			(class "Default")
 			(node
@@ -61122,7 +61527,7 @@
 			)
 		)
 		(net
-			(code "515")
+			(code "518")
 			(name "unconnected-(U910-D8B-Pad15)")
 			(class "Default")
 			(node
@@ -61133,7 +61538,7 @@
 			)
 		)
 		(net
-			(code "516")
+			(code "519")
 			(name "unconnected-(U910-D9B-Pad16)")
 			(class "Default")
 			(node
@@ -61144,7 +61549,7 @@
 			)
 		)
 		(net
-			(code "517")
+			(code "520")
 			(name "unconnected-(U910-D10B-Pad17)")
 			(class "Default")
 			(node
@@ -61155,7 +61560,7 @@
 			)
 		)
 		(net
-			(code "518")
+			(code "521")
 			(name "unconnected-(U910-D11B-Pad18)")
 			(class "Default")
 			(node
@@ -61166,7 +61571,7 @@
 			)
 		)
 		(net
-			(code "519")
+			(code "522")
 			(name "unconnected-(U910-D12B-Pad20)")
 			(class "Default")
 			(node
@@ -61177,7 +61582,7 @@
 			)
 		)
 		(net
-			(code "520")
+			(code "523")
 			(name "unconnected-(U910-D13B-Pad21)")
 			(class "Default")
 			(node
@@ -61188,7 +61593,7 @@
 			)
 		)
 		(net
-			(code "521")
+			(code "524")
 			(name "unconnected-(U910-DCOB-Pad23)")
 			(class "Default")
 			(node
@@ -61199,7 +61604,7 @@
 			)
 		)
 		(net
-			(code "522")
+			(code "525")
 			(name "unconnected-(U910-NC-Pad4)")
 			(class "Default")
 			(node
@@ -61210,7 +61615,7 @@
 			)
 		)
 		(net
-			(code "523")
+			(code "526")
 			(name "unconnected-(U910-NC-Pad5)")
 			(class "Default")
 			(node
@@ -61221,7 +61626,7 @@
 			)
 		)
 		(net
-			(code "524")
+			(code "527")
 			(name "unconnected-(U910-NC-Pad25)")
 			(class "Default")
 			(node
@@ -61232,7 +61637,7 @@
 			)
 		)
 		(net
-			(code "525")
+			(code "528")
 			(name "unconnected-(U910-NC-Pad26)")
 			(class "Default")
 			(node
@@ -61243,7 +61648,7 @@
 			)
 		)
 		(net
-			(code "526")
+			(code "529")
 			(name "unconnected-(U910-ORA-Pad43)")
 			(class "Default")
 			(node
@@ -61254,7 +61659,7 @@
 			)
 		)
 		(net
-			(code "527")
+			(code "530")
 			(name "unconnected-(U910-ORB-Pad22)")
 			(class "Default")
 			(node
@@ -61265,7 +61670,7 @@
 			)
 		)
 		(net
-			(code "528")
+			(code "531")
 			(name "unconnected-(U931-OUT5-Pad9)")
 			(class "Default")
 			(node
@@ -61276,7 +61681,7 @@
 			)
 		)
 		(net
-			(code "529")
+			(code "532")
 			(name "unconnected-(U931-OUT6-Pad10)")
 			(class "Default")
 			(node
@@ -61287,7 +61692,7 @@
 			)
 		)
 		(net
-			(code "530")
+			(code "533")
 			(name "unconnected-(U931-OUT7-Pad11)")
 			(class "Default")
 			(node
@@ -61298,7 +61703,7 @@
 			)
 		)
 		(net
-			(code "531")
+			(code "534")
 			(name "unconnected-(U932-OUT4-Pad8)")
 			(class "Default")
 			(node
@@ -61309,7 +61714,7 @@
 			)
 		)
 		(net
-			(code "532")
+			(code "535")
 			(name "unconnected-(U932-OUT5-Pad9)")
 			(class "Default")
 			(node
@@ -61320,7 +61725,7 @@
 			)
 		)
 		(net
-			(code "533")
+			(code "536")
 			(name "unconnected-(U932-OUT6-Pad10)")
 			(class "Default")
 			(node
@@ -61331,7 +61736,7 @@
 			)
 		)
 		(net
-			(code "534")
+			(code "537")
 			(name "unconnected-(U932-OUT7-Pad11)")
 			(class "Default")
 			(node
@@ -61342,7 +61747,7 @@
 			)
 		)
 		(net
-			(code "535")
+			(code "538")
 			(name "unconnected-(U1200-INT-Pad11)")
 			(class "Default")
 			(node
@@ -61353,7 +61758,7 @@
 			)
 		)
 		(net
-			(code "536")
+			(code "539")
 			(name "unconnected-(U1201-INT-Pad11)")
 			(class "Default")
 			(node
@@ -61364,7 +61769,7 @@
 			)
 		)
 		(net
-			(code "537")
+			(code "540")
 			(name "unconnected-(U1210-NC-Pad1)")
 			(class "Default")
 			(node
@@ -61375,7 +61780,7 @@
 			)
 		)
 		(net
-			(code "538")
+			(code "541")
 			(name "unconnected-(U1220-GPIO0-Pad29)")
 			(class "Default")
 			(node
@@ -61386,7 +61791,7 @@
 			)
 		)
 		(net
-			(code "539")
+			(code "542")
 			(name "unconnected-(U1301-AUXOFF-Pad3)")
 			(class "Default")
 			(node
@@ -61397,7 +61802,7 @@
 			)
 		)
 		(net
-			(code "540")
+			(code "543")
 			(name "unconnected-(U1351-AUXOFF-Pad3)")
 			(class "Default")
 			(node

@@ -2,9 +2,9 @@
  "board": "hardware/CostasLink-FMC.kicad_pcb",
  "covered_when_fitted": [],
  "dots": 35,
- "looked_at": 103,
- "marked": 85,
- "need": 85,
+ "looked_at": 106,
+ "marked": 88,
+ "need": 88,
  "none": [],
  "parts": {
   "D1000": {
@@ -48,6 +48,30 @@
    "verdict": "mark"
   },
   "D1214": {
+   "footprint": "LED_0603_1608Metric",
+   "mark_mm2": 0.312,
+   "pin1": "1",
+   "seen_mm2": 0.312,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "D1215": {
+   "footprint": "LED_0603_1608Metric",
+   "mark_mm2": 0.312,
+   "pin1": "1",
+   "seen_mm2": 0.312,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "D1216": {
+   "footprint": "LED_0603_1608Metric",
+   "mark_mm2": 0.312,
+   "pin1": "1",
+   "seen_mm2": 0.312,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "D1217": {
    "footprint": "LED_0603_1608Metric",
    "mark_mm2": 0.312,
    "pin1": "1",
@@ -276,7 +300,7 @@
    "mark_mm2": 0.0,
    "pin1": "1",
    "seen_mm2": 0.0,
-   "side": "F",
+   "side": "B",
    "verdict": "its pads fit one way only"
   },
   "U1220": {
@@ -833,6 +857,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 312,
- "references_printed": 380
+ "references_not_printed": 323,
+ "references_printed": 375
 }

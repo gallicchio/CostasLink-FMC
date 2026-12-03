@@ -11,11 +11,66 @@
 "parts": [
 {
 "ref": "D1214",
-"value": "green",
+"value": "yellow-green",
 "kind": "local",
-"mm": 45.66,
+"mm": 46.1,
 "pin": "U1200.10",
 "net": "LED_STAT_K",
+"limit": 6.0,
+"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"static_level": null
+},
+{
+"ref": "R1217",
+"value": "1k",
+"kind": "local",
+"mm": 40.98,
+"pin": "U1201.10",
+"net": "SIG_BAR3",
+"limit": 6.0,
+"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"static_level": null
+},
+{
+"ref": "R1216",
+"value": "1k",
+"kind": "local",
+"mm": 40.46,
+"pin": "U1201.9",
+"net": "SIG_BAR2",
+"limit": 6.0,
+"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"static_level": null
+},
+{
+"ref": "R1213",
+"value": "1k",
+"kind": "local",
+"mm": 39.79,
+"pin": "U1201.7",
+"net": "LD_TX",
+"limit": 6.0,
+"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"static_level": null
+},
+{
+"ref": "R1215",
+"value": "1k",
+"kind": "local",
+"mm": 39.78,
+"pin": "U1201.8",
+"net": "SIG_BAR1",
+"limit": 6.0,
+"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"static_level": null
+},
+{
+"ref": "R1212",
+"value": "1k",
+"kind": "local",
+"mm": 20.56,
+"pin": "U500.25",
+"net": "LD_RX",
 "limit": 6.0,
 "far_on_purpose": "the LEDs and their resistors, at the board's edge",
 "static_level": null
@@ -32,17 +87,6 @@
 "static_level": "a synthesizer's RF-enable pull-up, 10 kohm to its supply: a level set once"
 },
 {
-"ref": "C206",
-"value": "22u",
-"kind": "bulk",
-"mm": 6.25,
-"pin": "U320.3",
-"net": "12V_BUS",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C1104",
 "value": "10u",
 "kind": "bulk",
@@ -54,24 +98,13 @@
 "static_level": null
 },
 {
-"ref": "C205",
+"ref": "C206",
 "value": "22u",
 "kind": "bulk",
 "mm": 5.25,
 "pin": "U350.6",
 "net": "12V_BUS",
 "limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C841",
-"value": "47n",
-"kind": "local",
-"mm": 5.14,
-"pin": "U840.8",
-"net": "U840_LO",
-"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -90,7 +123,7 @@
 "ref": "C842",
 "value": "100n",
 "kind": "bypass",
-"mm": 4.72,
+"mm": 4.94,
 "pin": "U840.7",
 "net": "3V3_A",
 "limit": 5.0,
@@ -142,12 +175,45 @@
 "static_level": null
 },
 {
+"ref": "C205",
+"value": "22u",
+"kind": "bulk",
+"mm": 4.43,
+"pin": "U350.6",
+"net": "12V_BUS",
+"limit": 8.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C841",
+"value": "47n",
+"kind": "local",
+"mm": 4.33,
+"pin": "U840.8",
+"net": "U840_LO",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R791",
+"value": "499R",
+"kind": "local",
+"mm": 4.3,
+"pin": "U790.6",
+"net": "U790_TADJ",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R1203",
 "value": "10k",
 "kind": "local",
 "mm": 4.29,
 "pin": "U1201.10",
-"net": "EXP_P7",
+"net": "SIG_BAR3",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -241,23 +307,23 @@
 "static_level": null
 },
 {
-"ref": "R323",
-"value": "14k7",
-"kind": "local",
-"mm": 4.03,
-"pin": "U320.2",
-"net": "EN_5V5",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R772",
 "value": "1k",
 "kind": "local",
 "mm": 4.03,
 "pin": "U770.12",
 "net": "PA_IADJ",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R323",
+"value": "14k7",
+"kind": "local",
+"mm": 4.03,
+"pin": "U320.2",
+"net": "EN_5V5",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -290,7 +356,7 @@
 "kind": "local",
 "mm": 3.92,
 "pin": "U1201.9",
-"net": "EXP_P6",
+"net": "SIG_BAR2",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -310,7 +376,7 @@
 "ref": "C858",
 "value": "10u",
 "kind": "bulk",
-"mm": 3.87,
+"mm": 3.88,
 "pin": "U850.24",
 "net": "5V0_RX",
 "limit": 8.0,
@@ -324,17 +390,6 @@
 "mm": 3.86,
 "pin": "U740.18",
 "net": "5V0_TX",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C793",
-"value": "100p",
-"kind": "bypass",
-"mm": 3.86,
-"pin": "U790.7",
-"net": "3V3_A",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -362,14 +417,14 @@
 "static_level": null
 },
 {
-"ref": "C920",
-"value": "10u",
-"kind": "bulk",
+"ref": "C1352",
+"value": "1u",
+"kind": "bypass",
 "mm": 3.84,
-"pin": "U908.6",
-"net": "3V3_CMP",
-"limit": 8.0,
-"far_on_purpose": null,
+"pin": "U1351.6",
+"net": "MRX_FEED",
+"limit": 5.0,
+"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
 "static_level": null
 },
 {
@@ -384,14 +439,14 @@
 "static_level": null
 },
 {
-"ref": "C1352",
-"value": "1u",
-"kind": "bypass",
+"ref": "C920",
+"value": "10u",
+"kind": "bulk",
 "mm": 3.84,
-"pin": "U1351.6",
-"net": "MRX_FEED",
-"limit": 5.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"pin": "U908.6",
+"net": "3V3_CMP",
+"limit": 8.0,
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -439,28 +494,6 @@
 "static_level": null
 },
 {
-"ref": "R791",
-"value": "499R",
-"kind": "local",
-"mm": 3.69,
-"pin": "U790.6",
-"net": "U790_TADJ",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1304",
-"value": "2n2",
-"kind": "local",
-"mm": 3.67,
-"pin": "U1301.10",
-"net": "ITIMER_MTX",
-"limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
-"static_level": null
-},
-{
 "ref": "C852",
 "value": "100p",
 "kind": "bypass",
@@ -483,17 +516,6 @@
 "static_level": null
 },
 {
-"ref": "C855",
-"value": "100n",
-"kind": "bypass",
-"mm": 3.62,
-"pin": "U850.13",
-"net": "5V0_RX",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C514",
 "value": "100n",
 "kind": "local",
@@ -501,17 +523,6 @@
 "pin": "U500.29",
 "net": "REFIN_RX",
 "limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C857",
-"value": "100n",
-"kind": "bypass",
-"mm": 3.55,
-"pin": "U850.24",
-"net": "5V0_RX",
-"limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -626,8 +637,8 @@
 "static_level": null
 },
 {
-"ref": "C856",
-"value": "100p",
+"ref": "C857",
+"value": "100n",
 "kind": "bypass",
 "mm": 3.32,
 "pin": "U850.24",
@@ -643,6 +654,17 @@
 "mm": 3.3,
 "pin": "U402.6",
 "net": "CS_STB",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1206",
+"value": "1k",
+"kind": "local",
+"mm": 3.29,
+"pin": "U1205.1",
+"net": "I2C_EN",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -670,8 +692,8 @@
 "static_level": null
 },
 {
-"ref": "R1206",
-"value": "1k",
+"ref": "R1207",
+"value": "100k",
 "kind": "local",
 "mm": 3.29,
 "pin": "U1205.1",
@@ -681,13 +703,13 @@
 "static_level": null
 },
 {
-"ref": "R1207",
-"value": "100k",
-"kind": "local",
-"mm": 3.29,
-"pin": "U1205.1",
-"net": "I2C_EN",
-"limit": 6.0,
+"ref": "C936",
+"value": "100n",
+"kind": "bypass",
+"mm": 3.16,
+"pin": "U932.7",
+"net": "5V0_A",
+"limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -714,12 +736,12 @@
 "static_level": null
 },
 {
-"ref": "C936",
+"ref": "C506",
 "value": "100n",
 "kind": "bypass",
-"mm": 3.16,
-"pin": "U932.7",
-"net": "5V0_A",
+"mm": 3.15,
+"pin": "U500.17",
+"net": "3V3_PLL_RX",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -733,28 +755,6 @@
 "net": "1V8_ADC",
 "limit": 5.0,
 "far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C506",
-"value": "100n",
-"kind": "bypass",
-"mm": 3.15,
-"pin": "U500.17",
-"net": "3V3_PLL_RX",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1212",
-"value": "1k",
-"kind": "local",
-"mm": 3.14,
-"pin": "U500.25",
-"net": "LD_RX",
-"limit": 6.0,
-"far_on_purpose": "the LEDs and their resistors, at the board's edge",
 "static_level": null
 },
 {
@@ -791,17 +791,6 @@
 "static_level": null
 },
 {
-"ref": "C1353",
-"value": "10n",
-"kind": "local",
-"mm": 2.94,
-"pin": "U1351.7",
-"net": "DVDT_MRX",
-"limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
-"static_level": null
-},
-{
 "ref": "C203",
 "value": "10n",
 "kind": "local",
@@ -813,13 +802,46 @@
 "static_level": null
 },
 {
-"ref": "C854",
-"value": "100p",
+"ref": "C1303",
+"value": "10n",
+"kind": "local",
+"mm": 2.94,
+"pin": "U1301.7",
+"net": "DVDT_MTX",
+"limit": 6.0,
+"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"static_level": null
+},
+{
+"ref": "C1353",
+"value": "10n",
+"kind": "local",
+"mm": 2.94,
+"pin": "U1351.7",
+"net": "DVDT_MRX",
+"limit": 6.0,
+"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"static_level": null
+},
+{
+"ref": "C855",
+"value": "100n",
 "kind": "bypass",
 "mm": 2.94,
 "pin": "U850.13",
 "net": "5V0_RX",
 "limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C353",
+"value": "10n",
+"kind": "local",
+"mm": 2.93,
+"pin": "U350.7",
+"net": "DVDT_35",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -835,34 +857,12 @@
 "static_level": null
 },
 {
-"ref": "C353",
-"value": "10n",
-"kind": "local",
-"mm": 2.93,
-"pin": "U350.7",
-"net": "DVDT_35",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C930",
 "value": "100n",
 "kind": "bypass",
 "mm": 2.93,
 "pin": "U930.7",
 "net": "5V0_A",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1241",
-"value": "100n",
-"kind": "bypass",
-"mm": 2.93,
-"pin": "U1220.28",
-"net": "3V3_D",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -879,14 +879,25 @@
 "static_level": null
 },
 {
-"ref": "C1303",
-"value": "10n",
+"ref": "C1304",
+"value": "2n2",
 "kind": "local",
 "mm": 2.93,
-"pin": "U1301.7",
-"net": "DVDT_MTX",
+"pin": "U1301.10",
+"net": "ITIMER_MTX",
 "limit": 6.0,
 "far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"static_level": null
+},
+{
+"ref": "C1241",
+"value": "100n",
+"kind": "bypass",
+"mm": 2.93,
+"pin": "U1220.28",
+"net": "3V3_D",
+"limit": 5.0,
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -923,50 +934,6 @@
 "static_level": null
 },
 {
-"ref": "C820",
-"value": "100p",
-"kind": "bypass",
-"mm": 2.92,
-"pin": "U820.2",
-"net": "3V3_A",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C792",
-"value": "100n",
-"kind": "bypass",
-"mm": 2.92,
-"pin": "U790.7",
-"net": "3V3_A",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1240",
-"value": "100n",
-"kind": "bypass",
-"mm": 2.92,
-"pin": "U1220.21",
-"net": "3V3_A",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R356",
-"value": "402k",
-"kind": "local",
-"mm": 2.92,
-"pin": "U350.2",
-"net": "OV_JACK",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C750",
 "value": "100p",
 "kind": "bypass",
@@ -985,6 +952,61 @@
 "pin": "U330.2",
 "net": "EN_3V8",
 "limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R356",
+"value": "402k",
+"kind": "local",
+"mm": 2.92,
+"pin": "U350.2",
+"net": "OV_JACK",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1240",
+"value": "100n",
+"kind": "bypass",
+"mm": 2.92,
+"pin": "U1220.21",
+"net": "3V3_A",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C792",
+"value": "100n",
+"kind": "bypass",
+"mm": 2.92,
+"pin": "U790.7",
+"net": "3V3_A",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C820",
+"value": "100p",
+"kind": "bypass",
+"mm": 2.92,
+"pin": "U820.2",
+"net": "3V3_A",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "L320",
+"value": "4u7",
+"kind": "switch",
+"mm": 2.9,
+"pin": "U320.5",
+"net": "SW_5V5",
+"limit": 4.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -1011,34 +1033,12 @@
 "static_level": "a synthesizer's RF-enable pull-up, 10 kohm to its supply: a level set once"
 },
 {
-"ref": "L320",
-"value": "4u7",
-"kind": "switch",
-"mm": 2.9,
-"pin": "U320.5",
-"net": "SW_5V5",
-"limit": 4.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R1201",
 "value": "10k",
 "kind": "local",
 "mm": 2.9,
 "pin": "U1201.8",
-"net": "EXP_P5",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1302",
-"value": "6k65",
-"kind": "local",
-"mm": 2.89,
-"pin": "U1301.9",
-"net": "ILM_MTX",
+"net": "SIG_BAR1",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1055,23 +1055,12 @@
 "static_level": null
 },
 {
-"ref": "R1352",
-"value": "6k65",
+"ref": "R200",
+"value": "402k",
 "kind": "local",
 "mm": 2.89,
-"pin": "U1351.9",
-"net": "ILM_MRX",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R202",
-"value": "2k67",
-"kind": "local",
-"mm": 2.89,
-"pin": "U200.9",
-"net": "ILM_20",
+"pin": "U200.1",
+"net": "UV_20",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1088,34 +1077,45 @@
 "static_level": null
 },
 {
-"ref": "R200",
-"value": "402k",
+"ref": "R202",
+"value": "2k67",
 "kind": "local",
 "mm": 2.89,
-"pin": "U200.1",
-"net": "UV_20",
+"pin": "U200.9",
+"net": "ILM_20",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "R355",
+"ref": "R1352",
+"value": "6k65",
+"kind": "local",
+"mm": 2.89,
+"pin": "U1351.9",
+"net": "ILM_MRX",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1302",
+"value": "6k65",
+"kind": "local",
+"mm": 2.89,
+"pin": "U1301.9",
+"net": "ILM_MTX",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1351",
 "value": "100k",
 "kind": "local",
 "mm": 2.89,
-"pin": "U350.4",
-"net": "FLT_35_N",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R357",
-"value": "34k8",
-"kind": "local",
-"mm": 2.89,
-"pin": "U350.2",
-"net": "OV_JACK",
+"pin": "U1351.1",
+"net": "MAST_RX_EN",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1132,23 +1132,23 @@
 "static_level": null
 },
 {
-"ref": "R1213",
-"value": "1k",
+"ref": "R357",
+"value": "34k8",
 "kind": "local",
 "mm": 2.89,
-"pin": "U1201.7",
-"net": "LD_TX",
+"pin": "U350.2",
+"net": "OV_JACK",
 "limit": 6.0,
-"far_on_purpose": "the LEDs and their resistors, at the board's edge",
+"far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "R1351",
+"ref": "R355",
 "value": "100k",
 "kind": "local",
 "mm": 2.89,
-"pin": "U1351.1",
-"net": "MAST_RX_EN",
+"pin": "U350.4",
+"net": "FLT_35_N",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1242,22 +1242,22 @@
 "static_level": null
 },
 {
-"ref": "C331",
+"ref": "C321",
 "value": "100n",
 "kind": "bypass",
 "mm": 2.68,
-"pin": "U330.3",
+"pin": "U320.3",
 "net": "12V_BUS",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C321",
+"ref": "C331",
 "value": "100n",
 "kind": "bypass",
 "mm": 2.68,
-"pin": "U320.3",
+"pin": "U330.3",
 "net": "12V_BUS",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -1286,23 +1286,23 @@
 "static_level": null
 },
 {
-"ref": "C510",
-"value": "1u",
-"kind": "local",
-"mm": 2.62,
-"pin": "U500.24",
-"net": "REG_RX",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C530",
 "value": "1u",
 "kind": "local",
 "mm": 2.62,
 "pin": "U520.24",
 "net": "REG_TX",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C510",
+"value": "1u",
+"kind": "local",
+"mm": 2.62,
+"pin": "U500.24",
+"net": "REG_RX",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1330,23 +1330,23 @@
 "static_level": null
 },
 {
-"ref": "C533",
-"value": "160p",
-"kind": "local",
-"mm": 2.5,
-"pin": "U520.20",
-"net": "TUNE_TX",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C513",
 "value": "160p",
 "kind": "local",
 "mm": 2.5,
 "pin": "U500.20",
 "net": "TUNE_RX",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C533",
+"value": "160p",
+"kind": "local",
+"mm": 2.5,
+"pin": "U520.20",
+"net": "TUNE_TX",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1396,23 +1396,23 @@
 "static_level": null
 },
 {
-"ref": "R523",
-"value": "5k1",
-"kind": "local",
-"mm": 2.47,
-"pin": "U520.22",
-"net": "RSET_TX",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R503",
 "value": "5k1",
 "kind": "local",
 "mm": 2.47,
 "pin": "U500.22",
 "net": "RSET_RX",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R523",
+"value": "5k1",
+"kind": "local",
+"mm": 2.47,
+"pin": "U520.22",
+"net": "RSET_TX",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1447,6 +1447,17 @@
 "pin": "Y690.1",
 "net": "1V8_ADC",
 "limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1205",
+"value": "10k",
+"kind": "local",
+"mm": 2.29,
+"pin": "U1210.2",
+"net": "LED_EN",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -1495,22 +1506,22 @@
 "static_level": null
 },
 {
-"ref": "C320",
+"ref": "C330",
 "value": "10u",
 "kind": "bulk",
 "mm": 2.1,
-"pin": "U320.3",
+"pin": "U330.3",
 "net": "12V_BUS",
 "limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C330",
+"ref": "C320",
 "value": "10u",
 "kind": "bulk",
 "mm": 2.1,
-"pin": "U330.3",
+"pin": "U320.3",
 "net": "12V_BUS",
 "limit": 8.0,
 "far_on_purpose": null,
@@ -1561,6 +1572,17 @@
 "static_level": null
 },
 {
+"ref": "R102",
+"value": "100R",
+"kind": "local",
+"mm": 2.02,
+"pin": "U101.1",
+"net": "EE_E0",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R103",
 "value": "100R",
 "kind": "local",
@@ -1572,13 +1594,13 @@
 "static_level": null
 },
 {
-"ref": "R102",
-"value": "100R",
-"kind": "local",
-"mm": 2.02,
-"pin": "U101.1",
-"net": "EE_E0",
-"limit": 6.0,
+"ref": "C250",
+"value": "10u",
+"kind": "bulk",
+"mm": 2.01,
+"pin": "U250.1",
+"net": "3V8_IN_2V5",
+"limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -1611,17 +1633,6 @@
 "mm": 2.01,
 "pin": "U220.1",
 "net": "5V5_IN_RX",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C250",
-"value": "10u",
-"kind": "bulk",
-"mm": 2.01,
-"pin": "U250.1",
-"net": "3V8_IN_2V5",
 "limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1770,17 +1781,6 @@
 "static_level": null
 },
 {
-"ref": "R950",
-"value": "10k",
-"kind": "local",
-"mm": 1.79,
-"pin": "U910.58",
-"net": "ADC_RBIAS",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C962",
 "value": "100n",
 "kind": "local",
@@ -1792,13 +1792,13 @@
 "static_level": null
 },
 {
-"ref": "C950",
-"value": "100n",
-"kind": "bypass",
-"mm": 1.78,
-"pin": "U910.49",
-"net": "1V8_ADC",
-"limit": 5.0,
+"ref": "R950",
+"value": "10k",
+"kind": "local",
+"mm": 1.79,
+"pin": "U910.58",
+"net": "ADC_RBIAS",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -1809,6 +1809,17 @@
 "mm": 1.78,
 "pin": "U1131.3",
 "net": "5V0_TRIG",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C950",
+"value": "100n",
+"kind": "bypass",
+"mm": 1.78,
+"pin": "U910.49",
+"net": "1V8_ADC",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1869,12 +1880,12 @@
 "static_level": null
 },
 {
-"ref": "R221",
+"ref": "R231",
 "value": "100k",
 "kind": "local",
 "mm": 1.66,
-"pin": "U220.3",
-"net": "EN_5V0_RX",
+"pin": "U230.3",
+"net": "EN_5V0_TX",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1891,12 +1902,12 @@
 "static_level": null
 },
 {
-"ref": "R231",
+"ref": "R221",
 "value": "100k",
 "kind": "local",
 "mm": 1.66,
-"pin": "U230.3",
-"net": "EN_5V0_TX",
+"pin": "U220.3",
+"net": "EN_5V0_RX",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1946,6 +1957,17 @@
 "static_level": null
 },
 {
+"ref": "C793",
+"value": "100p",
+"kind": "bypass",
+"mm": 1.61,
+"pin": "U790.7",
+"net": "3V3_A",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C6410",
 "value": "10n",
 "kind": "local",
@@ -1968,23 +1990,23 @@
 "static_level": null
 },
 {
-"ref": "R876",
-"value": "22R",
-"kind": "local",
-"mm": 1.59,
-"pin": "U870.1",
-"net": "Q_AMPN",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R875",
 "value": "22R",
 "kind": "local",
 "mm": 1.59,
 "pin": "U870.9",
 "net": "Q_AMPP",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R876",
+"value": "22R",
+"kind": "local",
+"mm": 1.59,
+"pin": "U870.1",
+"net": "Q_AMPN",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2012,17 +2034,6 @@
 "static_level": null
 },
 {
-"ref": "C245",
-"value": "10u",
-"kind": "bulk",
-"mm": 1.55,
-"pin": "U240.9",
-"net": "5V0_A",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C225",
 "value": "10u",
 "kind": "bulk",
@@ -2045,12 +2056,34 @@
 "static_level": null
 },
 {
+"ref": "C245",
+"value": "10u",
+"kind": "bulk",
+"mm": 1.55,
+"pin": "U240.9",
+"net": "5V0_A",
+"limit": 8.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C226",
 "value": "10u",
 "kind": "bulk",
 "mm": 1.55,
 "pin": "U220.9",
 "net": "5V0_RX",
+"limit": 8.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C256",
+"value": "10u",
+"kind": "bulk",
+"mm": 1.55,
+"pin": "U250.9",
+"net": "2V5",
 "limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2067,12 +2100,12 @@
 "static_level": null
 },
 {
-"ref": "C256",
+"ref": "C236",
 "value": "10u",
 "kind": "bulk",
 "mm": 1.55,
-"pin": "U250.9",
-"net": "2V5",
+"pin": "U230.9",
+"net": "5V0_TX",
 "limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2084,17 +2117,6 @@
 "mm": 1.55,
 "pin": "U240.9",
 "net": "5V0_A",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C236",
-"value": "10u",
-"kind": "bulk",
-"mm": 1.55,
-"pin": "U230.9",
-"net": "5V0_TX",
 "limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2139,6 +2161,17 @@
 "mm": 1.52,
 "pin": "U665.5",
 "net": "3V3_PLL_TX",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1210",
+"value": "100n",
+"kind": "bypass",
+"mm": 1.52,
+"pin": "U1210.5",
+"net": "3V3_D",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2210,6 +2243,28 @@
 "static_level": null
 },
 {
+"ref": "C854",
+"value": "100p",
+"kind": "bypass",
+"mm": 1.44,
+"pin": "U850.13",
+"net": "5V0_RX",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C856",
+"value": "100p",
+"kind": "bypass",
+"mm": 1.42,
+"pin": "U850.24",
+"net": "5V0_RX",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C935",
 "value": "150n",
 "kind": "local",
@@ -2243,23 +2298,23 @@
 "static_level": null
 },
 {
-"ref": "C322",
-"value": "100n",
-"kind": "switch",
-"mm": 1.29,
-"pin": "U320.6",
-"net": "BST_5V5",
-"limit": 4.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C332",
 "value": "100n",
 "kind": "switch",
 "mm": 1.29,
 "pin": "U330.6",
 "net": "BST_3V8",
+"limit": 4.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C322",
+"value": "100n",
+"kind": "switch",
+"mm": 1.29,
+"pin": "U320.6",
+"net": "BST_5V5",
 "limit": 4.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2298,17 +2353,6 @@
 "static_level": null
 },
 {
-"ref": "R340",
-"value": "105k",
-"kind": "local",
-"mm": 1.24,
-"pin": "U340.5",
-"net": "FB_N2V5",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C451",
 "value": "100n",
 "kind": "bypass",
@@ -2320,13 +2364,13 @@
 "static_level": null
 },
 {
-"ref": "C875",
-"value": "10n",
-"kind": "bypass",
-"mm": 1.23,
-"pin": "U870.10",
-"net": "5V0_A",
-"limit": 5.0,
+"ref": "R340",
+"value": "105k",
+"kind": "local",
+"mm": 1.24,
+"pin": "U340.5",
+"net": "FB_N2V5",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -2336,6 +2380,17 @@
 "kind": "bypass",
 "mm": 1.23,
 "pin": "U860.10",
+"net": "5V0_A",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C875",
+"value": "10n",
+"kind": "bypass",
+"mm": 1.23,
+"pin": "U870.10",
 "net": "5V0_A",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -2359,17 +2414,6 @@
 "mm": 1.22,
 "pin": "U860.7",
 "net": "I_VOCM",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R867",
-"value": "22R",
-"kind": "local",
-"mm": 1.2,
-"pin": "U850.3",
-"net": "DEM_IHI_S",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2408,6 +2452,17 @@
 "static_level": null
 },
 {
+"ref": "R867",
+"value": "22R",
+"kind": "local",
+"mm": 1.2,
+"pin": "U850.3",
+"net": "DEM_IHI_S",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C401",
 "value": "100n",
 "kind": "bypass",
@@ -2415,50 +2470,6 @@
 "pin": "U405.6",
 "net": "3V3_D",
 "limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1056",
-"value": "100n",
-"kind": "local",
-"mm": 1.18,
-"pin": "U1051.5",
-"net": "DETB_HI_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C912",
-"value": "1u",
-"kind": "local",
-"mm": 1.18,
-"pin": "U906.5",
-"net": "TH_QW3_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1006",
-"value": "100n",
-"kind": "local",
-"mm": 1.18,
-"pin": "U1001.5",
-"net": "DETA_HI_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C906",
-"value": "1u",
-"kind": "local",
-"mm": 1.18,
-"pin": "U903.5",
-"net": "TH_IW4_F",
-"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -2485,56 +2496,12 @@
 "static_level": null
 },
 {
-"ref": "C908",
-"value": "1u",
-"kind": "local",
-"mm": 1.18,
-"pin": "U904.5",
-"net": "TH_QW1_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C916",
 "value": "1u",
 "kind": "local",
 "mm": 1.18,
 "pin": "U908.5",
 "net": "TH_SGN_I_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C900",
-"value": "1u",
-"kind": "local",
-"mm": 1.18,
-"pin": "U900.5",
-"net": "TH_IW1_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1002",
-"value": "100n",
-"kind": "local",
-"mm": 1.18,
-"pin": "U1000.5",
-"net": "DETA_LO_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C904",
-"value": "1u",
-"kind": "local",
-"mm": 1.18,
-"pin": "U902.5",
-"net": "TH_IW3_F",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2551,6 +2518,17 @@
 "static_level": null
 },
 {
+"ref": "C908",
+"value": "1u",
+"kind": "local",
+"mm": 1.18,
+"pin": "U904.5",
+"net": "TH_QW1_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C1052",
 "value": "100n",
 "kind": "local",
@@ -2562,12 +2540,78 @@
 "static_level": null
 },
 {
-"ref": "R341",
-"value": "100k",
+"ref": "C904",
+"value": "1u",
 "kind": "local",
-"mm": 1.17,
-"pin": "U340.5",
-"net": "FB_N2V5",
+"mm": 1.18,
+"pin": "U902.5",
+"net": "TH_IW3_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C906",
+"value": "1u",
+"kind": "local",
+"mm": 1.18,
+"pin": "U903.5",
+"net": "TH_IW4_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1002",
+"value": "100n",
+"kind": "local",
+"mm": 1.18,
+"pin": "U1000.5",
+"net": "DETA_LO_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1056",
+"value": "100n",
+"kind": "local",
+"mm": 1.18,
+"pin": "U1051.5",
+"net": "DETB_HI_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1006",
+"value": "100n",
+"kind": "local",
+"mm": 1.18,
+"pin": "U1001.5",
+"net": "DETA_HI_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C900",
+"value": "1u",
+"kind": "local",
+"mm": 1.18,
+"pin": "U900.5",
+"net": "TH_IW1_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C912",
+"value": "1u",
+"kind": "local",
+"mm": 1.18,
+"pin": "U906.5",
+"net": "TH_QW3_F",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2579,6 +2623,17 @@
 "mm": 1.17,
 "pin": "U340.8",
 "net": "CP_C1P",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R341",
+"value": "100k",
+"kind": "local",
+"mm": 1.17,
+"pin": "U340.5",
+"net": "FB_N2V5",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2617,11 +2672,22 @@
 "static_level": null
 },
 {
-"ref": "C1055",
+"ref": "C1051",
 "value": "100n",
 "kind": "bypass",
 "mm": 1.1,
-"pin": "U1051.9",
+"pin": "U1050.9",
+"net": "N2V5",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1001",
+"value": "100n",
+"kind": "bypass",
+"mm": 1.1,
+"pin": "U1000.9",
 "net": "N2V5",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -2639,22 +2705,11 @@
 "static_level": null
 },
 {
-"ref": "C1051",
+"ref": "C1055",
 "value": "100n",
 "kind": "bypass",
 "mm": 1.1,
-"pin": "U1050.9",
-"net": "N2V5",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1001",
-"value": "100n",
-"kind": "bypass",
-"mm": 1.1,
-"pin": "U1000.9",
+"pin": "U1051.9",
 "net": "N2V5",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -2683,11 +2738,22 @@
 "static_level": null
 },
 {
-"ref": "C955",
+"ref": "C956",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.97,
-"pin": "U910.19",
+"pin": "U910.28",
+"net": "VADJ",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C954",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.97,
+"pin": "U910.10",
 "net": "VADJ",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -2705,22 +2771,11 @@
 "static_level": null
 },
 {
-"ref": "C956",
+"ref": "C955",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.97,
-"pin": "U910.28",
-"net": "VADJ",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C954",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.97,
-"pin": "U910.10",
+"pin": "U910.19",
 "net": "VADJ",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -2760,111 +2815,12 @@
 "static_level": null
 },
 {
-"ref": "R912",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U906.5",
-"net": "TH_QW3_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R916",
 "value": "1k",
 "kind": "local",
 "mm": 0.76,
 "pin": "U908.5",
 "net": "TH_SGN_I_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1053",
-"value": "100R",
-"kind": "local",
-"mm": 0.76,
-"pin": "U1050.5",
-"net": "DETB_LO_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R910",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U905.5",
-"net": "TH_QW2_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R900",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U900.5",
-"net": "TH_IW1_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R904",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U902.5",
-"net": "TH_IW3_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R906",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U903.5",
-"net": "TH_IW4_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1003",
-"value": "100R",
-"kind": "local",
-"mm": 0.76,
-"pin": "U1000.5",
-"net": "DETA_LO_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1056",
-"value": "100R",
-"kind": "local",
-"mm": 0.76,
-"pin": "U1051.5",
-"net": "DETB_HI_TH_F",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R908",
-"value": "1k",
-"kind": "local",
-"mm": 0.76,
-"pin": "U904.5",
-"net": "TH_QW1_F",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2881,6 +2837,94 @@
 "static_level": null
 },
 {
+"ref": "R1006",
+"value": "100R",
+"kind": "local",
+"mm": 0.76,
+"pin": "U1001.5",
+"net": "DETA_HI_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R908",
+"value": "1k",
+"kind": "local",
+"mm": 0.76,
+"pin": "U904.5",
+"net": "TH_QW1_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1003",
+"value": "100R",
+"kind": "local",
+"mm": 0.76,
+"pin": "U1000.5",
+"net": "DETA_LO_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R912",
+"value": "1k",
+"kind": "local",
+"mm": 0.76,
+"pin": "U906.5",
+"net": "TH_QW3_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R910",
+"value": "1k",
+"kind": "local",
+"mm": 0.76,
+"pin": "U905.5",
+"net": "TH_QW2_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1056",
+"value": "100R",
+"kind": "local",
+"mm": 0.76,
+"pin": "U1051.5",
+"net": "DETB_HI_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1053",
+"value": "100R",
+"kind": "local",
+"mm": 0.76,
+"pin": "U1050.5",
+"net": "DETB_LO_TH_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R904",
+"value": "1k",
+"kind": "local",
+"mm": 0.76,
+"pin": "U902.5",
+"net": "TH_IW3_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R914",
 "value": "1k",
 "kind": "local",
@@ -2892,12 +2936,23 @@
 "static_level": null
 },
 {
-"ref": "R1006",
-"value": "100R",
+"ref": "R900",
+"value": "1k",
 "kind": "local",
 "mm": 0.76,
-"pin": "U1001.5",
-"net": "DETA_HI_TH_F",
+"pin": "U900.5",
+"net": "TH_IW1_F",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R906",
+"value": "1k",
+"kind": "local",
+"mm": 0.76,
+"pin": "U903.5",
+"net": "TH_IW4_F",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2947,12 +3002,12 @@
 "static_level": null
 },
 {
-"ref": "C280",
+"ref": "C270",
 "value": "1u",
 "kind": "bypass",
 "mm": 0.68,
-"pin": "U280.1",
-"net": "3V8_IN_A",
+"pin": "U270.1",
+"net": "3V8_IN_PLL_TX",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -2969,12 +3024,12 @@
 "static_level": null
 },
 {
-"ref": "C270",
+"ref": "C280",
 "value": "1u",
 "kind": "bypass",
 "mm": 0.68,
-"pin": "U270.1",
-"net": "3V8_IN_PLL_TX",
+"pin": "U280.1",
+"net": "3V8_IN_A",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3024,17 +3079,6 @@
 "static_level": null
 },
 {
-"ref": "C311",
-"value": "1u",
-"kind": "bypass",
-"mm": 0.56,
-"pin": "U310.1",
-"net": "3V8_IN_ADC",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C1120",
 "value": "100n",
 "kind": "bypass",
@@ -3052,6 +3096,17 @@
 "mm": 0.56,
 "pin": "U520.16",
 "net": "3V3_PLL_TX",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C311",
+"value": "1u",
+"kind": "bypass",
+"mm": 0.56,
+"pin": "U310.1",
+"net": "3V8_IN_ADC",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3079,17 +3134,6 @@
 "static_level": null
 },
 {
-"ref": "R1110",
-"value": "10k",
-"kind": "local",
-"mm": 0.49,
-"pin": "U1110.3",
-"net": "TRIG1",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C692",
 "value": "100n",
 "kind": "local",
@@ -3112,13 +3156,13 @@
 "static_level": null
 },
 {
-"ref": "C864",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.44,
-"pin": "U860.10",
-"net": "5V0_A",
-"limit": 5.0,
+"ref": "R1110",
+"value": "10k",
+"kind": "local",
+"mm": 0.49,
+"pin": "U1110.3",
+"net": "TRIG1",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -3134,12 +3178,12 @@
 "static_level": null
 },
 {
-"ref": "C680",
+"ref": "C864",
 "value": "100n",
 "kind": "bypass",
-"mm": 0.39,
-"pin": "U680.5",
-"net": "3V3_D",
+"mm": 0.44,
+"pin": "U860.10",
+"net": "5V0_A",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3156,11 +3200,11 @@
 "static_level": null
 },
 {
-"ref": "C1210",
+"ref": "C680",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.39,
-"pin": "U1210.5",
+"pin": "U680.5",
 "net": "3V3_D",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -3189,17 +3233,6 @@
 "static_level": null
 },
 {
-"ref": "C600",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.39,
-"pin": "Y600.4",
-"net": "3V3_PLL_TX",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C670",
 "value": "100n",
 "kind": "bypass",
@@ -3211,11 +3244,22 @@
 "static_level": null
 },
 {
-"ref": "C1112",
+"ref": "C600",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.39,
+"pin": "Y600.4",
+"net": "3V3_PLL_TX",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1122",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.36,
-"pin": "U1111.3",
+"pin": "U1121.3",
 "net": "5V0_TRIG",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -3233,100 +3277,23 @@
 "static_level": null
 },
 {
+"ref": "C1112",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.36,
+"pin": "U1111.3",
+"net": "5V0_TRIG",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C1132",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.36,
 "pin": "U1131.3",
 "net": "5V0_TRIG",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1122",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.36,
-"pin": "U1121.3",
-"net": "5V0_TRIG",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1205",
-"value": "10k",
-"kind": "local",
-"mm": 0.3,
-"pin": "U1210.2",
-"net": "LED_EN",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1007",
-"value": "10k",
-"kind": "local",
-"mm": 0.3,
-"pin": "U1002.5",
-"net": "DETA_HI_DIV",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1000",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U1000.6",
-"net": "2V5",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C901",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U900.6",
-"net": "3V3_CMP",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C905",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U902.6",
-"net": "3V3_CMP",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1054",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U1051.6",
-"net": "2V5",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C913",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U906.6",
-"net": "3V3_CMP",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3343,11 +3310,11 @@
 "static_level": null
 },
 {
-"ref": "C907",
+"ref": "C915",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.25,
-"pin": "U903.6",
+"pin": "U907.6",
 "net": "3V3_CMP",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -3376,6 +3343,39 @@
 "static_level": null
 },
 {
+"ref": "C901",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U900.6",
+"net": "3V3_CMP",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1054",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U1051.6",
+"net": "2V5",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C909",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U904.6",
+"net": "3V3_CMP",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C903",
 "value": "100n",
 "kind": "bypass",
@@ -3387,11 +3387,44 @@
 "static_level": null
 },
 {
-"ref": "C909",
+"ref": "C913",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.25,
-"pin": "U904.6",
+"pin": "U906.6",
+"net": "3V3_CMP",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1000",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U1000.6",
+"net": "2V5",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C907",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U903.6",
+"net": "3V3_CMP",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C905",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.25,
+"pin": "U902.6",
 "net": "3V3_CMP",
 "limit": 5.0,
 "far_on_purpose": null,
@@ -3409,13 +3442,24 @@
 "static_level": null
 },
 {
-"ref": "C915",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.25,
-"pin": "U907.6",
-"net": "3V3_CMP",
-"limit": 5.0,
+"ref": "C261",
+"value": "2u2",
+"kind": "bulk",
+"mm": 0.23,
+"pin": "U260.5",
+"net": "3V3_PLL_RX",
+"limit": 8.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C291",
+"value": "2u2",
+"kind": "bulk",
+"mm": 0.23,
+"pin": "U290.5",
+"net": "3V3_D",
+"limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -3442,28 +3486,6 @@
 "static_level": null
 },
 {
-"ref": "C291",
-"value": "2u2",
-"kind": "bulk",
-"mm": 0.23,
-"pin": "U290.5",
-"net": "3V3_D",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C261",
-"value": "2u2",
-"kind": "bulk",
-"mm": 0.23,
-"pin": "U260.5",
-"net": "3V3_PLL_RX",
-"limit": 8.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "C450",
 "value": "100n",
 "kind": "bypass",
@@ -3471,6 +3493,17 @@
 "pin": "U405.1",
 "net": "VADJ",
 "limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R630",
+"value": "100k",
+"kind": "local",
+"mm": 0.21,
+"pin": "U630.6",
+"net": "LOOP_SEL",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -3497,45 +3530,23 @@
 "static_level": null
 },
 {
-"ref": "R630",
-"value": "100k",
-"kind": "local",
-"mm": 0.21,
-"pin": "U630.6",
-"net": "LOOP_SEL",
-"limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1009",
+"ref": "C1130",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U1002.4",
-"net": "N2V5",
+"pin": "U1130.1",
+"net": "VADJ",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C1111",
+"ref": "C1008",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U1110.6",
-"net": "3V3_D",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C461",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.15,
-"pin": "U406.6",
-"net": "3V3_D",
+"pin": "U1002.8",
+"net": "2V5",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3552,23 +3563,34 @@
 "static_level": null
 },
 {
-"ref": "C637",
+"ref": "C635",
 "value": "100n",
-"kind": "local",
+"kind": "bypass",
 "mm": 0.15,
-"pin": "U635.3",
-"net": "INT_REF",
-"limit": 6.0,
+"pin": "U635.8",
+"net": "3V3_A",
+"limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C630",
+"ref": "C461",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U630.5",
-"net": "3V3_A",
+"pin": "U406.6",
+"net": "3V3_D",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1059",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.15,
+"pin": "U1052.4",
+"net": "N2V5",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3581,6 +3603,50 @@
 "pin": "U407.6",
 "net": "3V3_D",
 "limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1131",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.15,
+"pin": "U1130.6",
+"net": "3V3_D",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1101",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.15,
+"pin": "U1100.6",
+"net": "3V3_D",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C1110",
+"value": "100n",
+"kind": "bypass",
+"mm": 0.15,
+"pin": "U1110.1",
+"net": "VADJ",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C637",
+"value": "100n",
+"kind": "local",
+"mm": 0.15,
+"pin": "U635.3",
+"net": "INT_REF",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -3607,23 +3673,23 @@
 "static_level": null
 },
 {
-"ref": "C1008",
+"ref": "C1009",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U1002.8",
-"net": "2V5",
+"pin": "U1002.4",
+"net": "N2V5",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C1110",
+"ref": "C630",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U1110.1",
-"net": "VADJ",
+"pin": "U630.5",
+"net": "3V3_A",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3640,78 +3706,34 @@
 "static_level": null
 },
 {
-"ref": "C1101",
+"ref": "C1111",
 "value": "100n",
 "kind": "bypass",
 "mm": 0.15,
-"pin": "U1100.6",
+"pin": "U1110.6",
 "net": "3V3_D",
 "limit": 5.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "C1130",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.15,
-"pin": "U1130.1",
-"net": "VADJ",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C635",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.15,
-"pin": "U635.8",
-"net": "3V3_A",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1131",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.15,
-"pin": "U1130.6",
-"net": "3V3_D",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C1059",
-"value": "100n",
-"kind": "bypass",
-"mm": 0.15,
-"pin": "U1052.4",
-"net": "N2V5",
-"limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R1057",
-"value": "10k",
+"ref": "R639",
+"value": "22R",
 "kind": "local",
 "mm": 0.13,
-"pin": "U1052.5",
-"net": "DETB_HI_DIV",
+"pin": "U635.6",
+"net": "VMID_DRV",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
 {
-"ref": "R1004",
+"ref": "R1007",
 "value": "10k",
 "kind": "local",
 "mm": 0.13,
-"pin": "U1002.3",
-"net": "DETA_LO_DIV",
+"pin": "U1002.5",
+"net": "DETA_HI_DIV",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3728,12 +3750,12 @@
 "static_level": null
 },
 {
-"ref": "R1054",
+"ref": "R1004",
 "value": "10k",
 "kind": "local",
 "mm": 0.13,
-"pin": "U1052.3",
-"net": "DETB_LO_DIV",
+"pin": "U1002.3",
+"net": "DETA_LO_DIV",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -3750,12 +3772,23 @@
 "static_level": null
 },
 {
-"ref": "R639",
-"value": "22R",
+"ref": "R1054",
+"value": "10k",
 "kind": "local",
 "mm": 0.13,
-"pin": "U635.6",
-"net": "VMID_DRV",
+"pin": "U1052.3",
+"net": "DETB_LO_DIV",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R1057",
+"value": "10k",
+"kind": "local",
+"mm": 0.13,
+"pin": "U1052.5",
+"net": "DETB_HI_DIV",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null

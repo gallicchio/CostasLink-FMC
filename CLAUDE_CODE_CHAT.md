@@ -1831,7 +1831,32 @@ c44dd8d.
 **Rev A's list, row by row.** PLAN.md section 2 promised that each of rev A's `bringup/REVB.md` rows (1 to 72, R1 to
 R5, Q1 to Q11, U1 to U4) would be cited where it is applied or listed as open; only 13 were cited. All of them are
 now in `docs/REVA_ROWS.md`, each with what this board does and where. Open from it: row 5 (the reference's copper
-ran 4.6 mm beside a transmit baseband net at 0.25 mm on In5, measured on the routed board), row 7 (the LEDs were an
+ran 2.6 mm within 0.5 mm of a transmit baseband net on In5, measured on the routed board), row 7 (the LEDs were an
 InGaN green of 2.6 to 3.6 V, from 3.3 V through 1 k: little or no light), U1 (no signal bar, no carrier lock state),
 C8 (the isolation as a number: rows 10, 47, 49, 54, 57, 70), row 53 (stability), R1 and R2 (a width-for-current gate,
 the 1 mm bypass rule).
+
+**The rows done (2026-12-02).** Rows 5, 7, U1, R1, R2, 53 and C8 are done; `docs/REVA_ROWS.md` says how, and
+DESIGN_NOTES 19.3 and 19.4 say why. New gates: `tools/ref_clear.py` (the references 0.5 mm from the transmit
+baseband), `tools/rf_width.py` (every single-ended 50 ohm line at its width), the current check in
+`tools/rail_drop.py` with `tools/widen_heavy.py`, `sim/aslaid/stability.py`; `tools/detour_check.py` judges the
+reference nets too. Ten full routes (build/routeB6 to B15, about an hour each) found something every time. In
+order: two walled-in nets; an RF detour; a pad cut off by the tidy pass's centre-line trim; a 1.3 dB loss from a
+resistor I had anchored against a 50 ohm line; a reference line 71 mm long; nets walled in at crowded pins. Each was
+fixed in the generator. B15 is installed: every gate met but C5, gate_selftest 6 of 6. The one row left open is 49
+(the shield cans' clips, where room allows).
+
+## Prompt 57 (2026-12-02, during Response 46)
+
+> It seems that you've been on B15 for much longer than an hour. Is progress being made on B15? Has sufficient
+> progress been made in the last 5 or 10 rounds? If not, you may need to try a different tactic. Remember that you
+> can use all available processing cores if that would help. If nothing is helping, you may need to step back from
+> the python and actually "look" at what's holding things up and fix the problems by hand.
+
+### Response notes
+
+B15 had finished in 51 minutes, every net whole; I had not set a watcher on it, so nothing told me. The rounds B6 to
+B14 each failed on something different and new, found by looking at the routed copper each time, and the failures
+narrowed from several gates to one; B15 met every gate but C5. Tactic from here, if a route fails again: route four
+to six variants at once on this machine's 32 cores (the router uses one), and lay by hand in the planned copper any
+net that keeps failing in one place, as the LO and drive pairs are.

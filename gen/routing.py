@@ -736,7 +736,55 @@ class Router:
                     out.update((L, k) for k in R.fit(self.g, L, cells, it.shape, cls, tiny))
         return out
 
-    def route_net(self, net, width, layers=tuple(range(R.NL)), layer_cost=None, via_cost=R.VIA_COST,
+    # ---- a net's halo (rev A's REVB row 5, rev B 2026-12-02): while a net named in `halo` is searched, the tracks and
+    # vias of the nets it is to keep away from stand that much wider for it alone (the reference clocks against the
+    # transmit baseband: a layer cost alone moved them from beside it on In5 to beside it on the outer layers,
+    # build/routeB7). Across In4 and In5, which have no plane between them, the halo is on both. Both ways: the
+    # baseband's nets routed after a reference keep the same distance from it.
+    halo = {}                       # net -> (test(other net) -> bool, edge-to-edge mm)
+    HALO_FACING = {}                # router layer -> the layers facing it with no plane between
+
+    def _halo(self, net, on):
+        spec = self.halo.get(net)
+        if not spec:
+            return
+        if not on:
+            self.g.sub(self._halo_stamp)
+            self._halo_stamp = {}
+            return
+        test, d = spec
+        if not hasattr(self, "_halo_cache"):
+            self._halo_cache = {}
+        st = {}
+        for i, it in enumerate(self.items):
+            if it.what not in ("track", "via") or not test(it.net) or not getattr(it, "shape", None):
+                continue
+            key = (i, d)
+            if key not in self._halo_cache:
+                lays = set(it.cells)
+                for L in list(lays):
+                    lays |= set(self.HALO_FACING.get(L, ()))
+                self._halo_cache[key] = self.g.obstacle(it.shape, sorted(lays), d)
+            for k, v in self._halo_cache[key].items():
+                st.setdefault(k, []).extend(v)
+        self.g.add(st)
+        self._halo_stamp = st
+
+    def route_net(self, net, *a, **k):
+        self._halo(net, True)
+        try:
+            return self._route_net(net, *a, **k)
+        finally:
+            self._halo(net, False)
+
+    def route_between(self, net, *a, **k):
+        self._halo(net, True)
+        try:
+            return self._route_between(net, *a, **k)
+        finally:
+            self._halo(net, False)
+
+    def _route_net(self, net, width, layers=tuple(range(R.NL)), layer_cost=None, via_cost=R.VIA_COST,
                   max_pop=1500000, allow_via=True, bbox_margin=None):
         """Join the net's pieces, the smallest to the rest each time.  A piece that cannot
         be joined is set aside (the others may still reach it) and the rest go on: one
@@ -827,7 +875,7 @@ class Router:
                     out[(ref, num)] = xy
         return out
 
-    def route_between(self, net, ga, gb, width, layers=tuple(range(R.NL)), layer_cost=None, allow_via=True,
+    def _route_between(self, net, ga, gb, width, layers=tuple(range(R.NL)), layer_cost=None, allow_via=True,
                       max_pop=100000, margin=2.0):
         """Join two given pieces of a net, searching only round them (margin mm): one short
         connection, without the rest of the net's pull.  True if laid; a failure is not recorded."""

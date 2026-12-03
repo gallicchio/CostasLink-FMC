@@ -85,6 +85,7 @@ def main():
     # the board against the redrawn schematic, part for part and pad for pad (KiCad's own parity)
     step("the board carries what the schematic draws", [sys.executable, "tools/parity_check.py", BI.PCB], tail=12)
     step("no RF net detoured", [sys.executable, "tools/detour_check.py", BI.PCB], tail=3)
+    step("every 50 ohm line at its width on the top", [sys.executable, "tools/rf_width.py", BI.PCB], tail=3)
     # rev A's REVB row 5: the reference clocks kept 0.5 mm from the transmit baseband
     step("the references clear of the transmit baseband", [sys.executable, "tools/ref_clear.py", BI.PCB], tail=4)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)

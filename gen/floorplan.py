@@ -38,7 +38,13 @@ FIDUCIALS_B = [(3.0, 3.0), (3.0, W - 3.0), (111.5, 12.0)]
 # demodulator's Q pair under them; the expander's MAST_TX_EN, its west pins facing the reference switch on the back;
 # the transmit reference at its 33 ohm, in a pocket of the clock switch's parts on the back; and the expander's 3.3 V
 # (pins 14 to 16 had no via: with MAST_TX_EN's via in place the rail's way to them was walled in, build/resumeB4b).
-PAD_VIAS = [("U930", "14"), ("U1201", "2"), ("R661", "2"), ("U1201", "15")]
+# (2026-12-02: C524.2, the ground pad of a capacitor on the back stacked under C528 on the top: no via and no track
+# reached it, the fills did not either, and DRC found both pads unconnected on build/routeB8)
+# (and U638.6, the integrator switch's IN: walled in on the top by its neighbours' fan-out on build/routeB9)
+# (and the expander's three signal-bar pins: SIG_BAR1 was walled in at its pin on the top on build/routeB12)
+PAD_VIAS = [("U930", "14"), ("U1201", "2"), ("R661", "2"), ("U1201", "15"), ("C524", "2"), ("U638", "6"),
+            ("U1201", "8"), ("U1201", "9"), ("U1201", "10"),
+            ("U932", "3")]    # the DAC's TRIM_IN, walled in by its neighbours' planned fan-out (build/routeB13, B14)
 # pads of one net on opposite faces joined by one via between them (gen/fastpath.py ties()): the 1.8 V regulator's
 # output and its output capacitor on the back, whose escape lanes lay one over the other and were never joined
 PAD_PAIRS = []          # (U310.5 and C312.1 were the first; C312 now stands beside its pin on the top: CELLS)
@@ -272,6 +278,12 @@ A = {
     "L1351": (111.3, 57.15, 180, "F"),
     # the detector tap on the free side of the line, toward the edge: resistor, block, the detector
     "C835": (81.26, 66.0, 90, "F"), "U840": (77.5, 66.0, 0, "F"),
+    # the receive detector's 51 ohm termination at its load: west of the detector's input capacitor C840, pad 1 beside
+    # C840's line pad, ground outward (build/routeB7: placed 2 mm east of the DC block, past a gap the 50 ohm class
+    # could not take, its line ran 24 mm along the board's edge for 11; build/routeB10: anchored north-west of the
+    # block, its ground pad stood against RX_DEM's 50 ohm line, which was then laid at 0.1 mm round it, and the
+    # receive chain lost 1.3 dB)
+    "R840": (71.25, 65.65, 180, "F"),
     # the receive synthesizer beside the demodulator, its output A facing the LO pins (the pair swapped in the circuit,
     # gen/blocks2.synth: no crossing); its pull-ups at the pins and its blocks in the two lines
     "U500": (74.0, 47.25, 0, "F"), "U260": (64.7, 49.4, 0, "F"),
@@ -293,13 +305,23 @@ A = {
     # and MISO_M in pieces.)
     "U101": (105.8, 13.2, 90, "B"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
     "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (61.2, 15.8, 0, "F"),
-    "U1210": (53.3, 65.4, 0, "F"),
+    # the LEDs' switch on the back under the row's west end, making room on the top for seven LEDs (2026-12-02)
+    "U1210": (52.8, 66.4, 0, "B"),
     # the four status LEDs in a row at the long edge, west of the mounting hole at (65.5, 63.25), whose courtyard
     # reaches x 62.5 to 68.5 and y 66.2 (2026-11-27: the row stood at x 60 to 66, its last LED's pad on the hole's
     # grounded pad and the one before it 0.05 mm from it; the placer had been moving them off for that reason, and
     # fixing them in place on the same day put them back on the hole. gen/board.py now stops at such a part.)
-    "D1211": (56.0, 66.5, 90, "F"), "D1212": (58.0, 66.5, 90, "F"), "D1213": (60.0, 66.5, 90, "F"),
-    "D1214": (62.0, 66.5, 90, "F"),
+    # 2026-12-02 (Prompt 56, rev A's REVB U1): seven at a 1.65 mm pitch (courtyards 1.46 mm wide), read in the order
+    # of bring-up: power, the receive LO's lock, the transmit LO's, the carrier link (the status line), then the
+    # signal bar's three steps growing toward the hole. The first's courtyard clears the op-amp U1002's at x 51.1.
+    "D1211": (52.0, 66.5, 90, "F"), "D1212": (53.65, 66.5, 90, "F"), "D1213": (55.3, 66.5, 90, "F"),
+    "D1214": (56.95, 66.5, 90, "F"), "D1215": (58.6, 66.5, 90, "F"), "D1216": (60.25, 66.5, 90, "F"),
+    "D1217": (61.9, 66.5, 90, "F"),
+    # the five LED resistors whose source is far (the two synthesizers' lock lines, the signal bar's three expander
+    # lines) in a row on the back, in the clear patch 8 mm north of the LEDs (build/routeB6, 2026-12-02: left to the
+    # placer they gathered at the expander's crowded back, and one LED's anode was walled in there)
+    "R1212": (59.2, 56.5, 90, "B"), "R1213": (60.35, 56.5, 90, "B"), "R1215": (61.5, 56.5, 90, "B"),
+    "R1216": (62.65, 56.5, 90, "B"), "R1217": (63.8, 56.5, 90, "B"),
     # ---- REF IN's squarer, REF OUT's buffer, 1 pps in ----
     "U650": (107.2, 19.5, 0, "F"), "U670": (79.5, 26.0, 0, "F"), "U680": (107.2, 48.5, 0, "F"),
     # ---- power over the carrier's edge ----
@@ -345,7 +367,8 @@ FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1
          "U200", "U320", "U330", "U350",
          # the four status LEDs in their row at the edge (2026-11-27: left to the placer, which pulls a two-pin part
          # toward the pin it serves, three of the four had left the row, one 3 mm up the board and one 6 mm along it)
-         "D1211", "D1212", "D1213", "D1214",
+         "D1211", "D1212", "D1213", "D1214", "D1215", "D1216", "D1217", "U1210",
+         "R1212", "R1213", "R1215", "R1216", "R1217", "R840",
          # chips whose own parts are placed by hand round them (CELLS): the chip stays where its cell is
          "U340", "U931", "U1201", "U210", "U220", "U230", "U250", "U260", "U270", "U280", "U290",
          "Y690"} | set(CMP_Y) | set(DET_Y) | {a for a, _ in TX_ARRAYS}
@@ -504,7 +527,14 @@ CELLS = {"U320": _buck(2), "U330": _buck(3),
                   "R102": ("2", 0, +1, +1.9, +5.0, "B"), "R103": ("2", 0, +1, +0.64, +5.0, "B")},
          # the demodulator's four 22 ohm, each 0.56 mm off its pair's axis and 1.7 mm past its pin
          "U850": {"R867": ("1", +1, 0, +3.38, +0.56), "R868": ("1", +1, 0, +3.38, -0.56),
-                  "R877": ("1", -1, 0, -3.38, +0.56), "R878": ("1", -1, 0, -3.38, -0.56)},
+                  "R877": ("1", -1, 0, -3.38, +0.56), "R878": ("1", -1, 0, -3.38, -0.56),
+                  # rev A's REVB R2 (2026-12-02): the 100 pF of supply pins 13 and 24 on the top beside them, 1.4 and
+                  # 1.4 mm (on the back past the paddle's vias they were 2.9 and 3.3 mm): pin 13's north-west of it
+                  # between the chip and the Q resistors, pin 24's south-east of it beside the RF input's 1.5 pF
+                  "C854": ("1", 0, -1, -3.1, -2.1), "C856": ("1", 0, +1, +1.8, +3.5)},
+         # the transmit detector's 100 pF on the top east of its supply pin 7, 1.3 mm (it stood 3.9 mm away on the
+         # back; R2)
+         "U790": {"C793": ("1", 0, +1, +2.2, +0.4)},
          "U860": _arm(860, ["R951"], ["R953"]),
          "U870": _arm(870, ["R955", "R635"], ["R957", "R636"])}
 for _i in range(9):

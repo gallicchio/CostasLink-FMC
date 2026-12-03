@@ -239,8 +239,10 @@ def sma_vertical():
                     cite="GPSDO-PYNQ-Z2 library SMA_Vertical_THT_Universal; JLCPCB C496549", desc="SMA jack, vertical")
 
 
-def led(value="green"):
-    """An 0603 LED: pin 1 the cathode, pin 2 the anode (KiCad's LED_0603 footprint)."""
+def led(value="yellow-green"):
+    """An 0603 LED: pin 1 the cathode, pin 2 the anode (KiCad's LED_0603 footprint). Yellow-green AlGaInP, 2.0 V
+    (rev A's REVB row 7: its red ones read as 'error', and an InGaN green's 2.6-3.6 V leaves 3.3 V through 1 k
+    with little or no current at the top of its range)."""
     return two_pin("LED", value, "LED_SMD:LED_0603_1608Metric", prefix="D")
 
 

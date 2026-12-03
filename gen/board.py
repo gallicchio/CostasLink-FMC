@@ -1084,6 +1084,8 @@ def labels(board, parts):
     # between the connector's two locating holes (y 7.3 and 61.7).
     for s_, x_, size in ((BI.NAME, 5.0, 2.0), (BI.DESIGNER, 8.2, 1.6), (BI.DATE, 11.0, 1.3), (BI.URL, 13.5, 1.0)):
         text(s_, x_, 34.5, size, rot=90)
+    # the LEDs' legend, in the row's order, on the strip between the op-amps and the edge west of the row
+    text("PWR RX TX LINK SIGNAL", 43.6, F.W - 0.85, 0.8)
     for r in jack_labels.place(board, pcbnew, (0.0, 0.0, F.L, F.W)):
         if r[0] == "hidden":
             print("labels: %d reference designators give way to the jacks' labels" % r[1])

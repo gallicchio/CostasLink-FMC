@@ -26,7 +26,7 @@ import router as RR
 import routing as RT
 import floorplan as F
 
-from netclass import RF_W, RF_GAP, RF_NETS, PULSE_NETS, is_fast         # noqa: E402
+from netclass import RF_W, RF_GAP, RF_NETS, PULSE_NETS, REF_NETS, REF_FROM_TXBB, is_fast, is_txbb   # noqa: E402
 SIG_W = 0.10                # 2026-11-26: 0.10 mm signal tracks, 0.10 mm apart (gen/router.py CLEAR), where the router lays them
 PLAN_W = 0.15               # the planned stubs (fan-out, crowded pads, lanes) stay 0.15 mm: they start and end where the
                             # pads and vias are, off the 0.1 mm grid, and a track thinner than the grid's half diagonal
@@ -63,6 +63,9 @@ ON_IN2 = dict(ST.LINES)
 # and no leg changes layer for it. (In5's steps along the board cost 1.3; 0.8 makes a Q leg's run there cost what
 # an I leg's costs on In2.)
 SPLIT = os.environ.get("COSTASLINK_SPLIT") == "1"
+# (the reference clocks were kept off In2, In4 and In5 by a layer cost from build/routeB6 to B12: it moved their
+# coupling to the baseband onto the outer layers and sent REF_TX 50 mm round the back. The halo (R.halo, below) keeps
+# the distance on every layer, and the stripline layers are the better place for a clock.)
 ON_I = {0: 2.5, 1: 1.0, 2: 2.5, 3: 3.0, 4: 6.0}
 ON_Q = {0: 2.5, 1: 3.0, 2: 2.5, 3: 0.8, 4: 6.0}
 
@@ -219,7 +222,9 @@ def freeze_fast(R, nets, kind, say, when="first"):
         if o in fast and o not in taken:
             paired.append(o)
             taken.add(o)
-    fast = paired
+    # then the reference clocks (2026-12-02): laid in the general pass they found the direct way already taken and,
+    # kept from the transmit baseband by their halo, went 38 to 71 mm round for a 12 mm join (build/routeB11 to B14)
+    fast = paired + sorted([n for n in nets if n in REF_NETS and kind[n] == "sig" and R.unrouted(n)], key=lambda n: span(R, n))
     t1 = time.time()
 
     def lay(net):
@@ -1802,6 +1807,13 @@ def build(board, fps, data):
     R = RT.Router(board, P, B, F.L, F.W)
     kind0 = kinds(data)
     R.net_clear = {n: 0.2 for n, k in kind0.items() if k == "rf"}     # the 50 ohm nets keep 0.2 mm (their class)
+    # the reference clocks keep REF_FROM_TXBB from the transmit baseband's tracks and vias (and a grid cell more)
+    R.halo = {n: (is_txbb, REF_FROM_TXBB + 0.05) for n in REF_NETS}
+    # ... and the other way: a baseband net routed after a reference keeps the same distance from it (build/routeB11:
+    # TRIM_IN, routed late, came 0.40 mm from REF_TX's copper on the back)
+    R.halo.update({n: (lambda m: m in REF_NETS, REF_FROM_TXBB + 0.05) for n in kind0 if is_txbb(n)})
+    R.HALO_FACING = {ST.ROUTE.index("In4.Cu"): (ST.ROUTE.index("In5.Cu"),),
+                     ST.ROUTE.index("In5.Cu"): (ST.ROUTE.index("In4.Cu"),)} if "In4.Cu" in ST.ROUTE else {}
     R.load_pads()
     R.drills = [(B(p.GetPosition())[0], B(p.GetPosition())[1], pcbnew.ToMM(p.GetDrillSize().x))
                 for fp in board.GetFootprints() for p in fp.Pads()
