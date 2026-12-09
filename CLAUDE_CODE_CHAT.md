@@ -2007,3 +2007,54 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 
 > yes, start. Your defaults seem like good places to start. Do as much as you can.
 
+### Response notes
+
+- L4 ticked: the change was in gen/copper.py since 562a33d.
+- S4: sim/clk_edge.py on the routed lines (68.6 and 67.6 mm), with TI's IBIS model of the 74LVC1G17-Q1 in place of
+  the assumed 1.0 ns edge: 1.5 V/ns typical, 0.97 V/ns slow, clean; the sheet's differential-input row (0.75 V/ns)
+  is how the input is driven. No change. Commit 710a45f.
+- S3: sim/supply_spurs.py: 1.7 uV at most at any comparator from the two switchers, even with the beads as wires
+  and no rejection at the loads; the -2.5 V pump's own ripple at the detector comparators' VEE is the one path of
+  note. Bead resonances 38 to 252 kHz, under the regulators' 60 to 75 dB there. No change. Commit 0738558.
+
+## Prompt 66 (2026-12-09, during Response 65)
+
+> If you give me TDK’s site, I can get what you need and put it in datasheets.
+
+### Response notes
+
+- Asked for the MPZ1608S601A's data sheet, its impedance curves (|Z|, R, X; against DC bias if given) and its
+  S-parameters or SPICE model, from TDK's product page, into datasheets/tdk/. S3's answer holds without them.
+
+## Prompt 67 (2026-12-09, during Response 65)
+
+> As you reach reasonable milestones, commit now and push. Make sure that the README.md images and descriptions are
+> correct. Another agent modified CLAUDE_PCB.md while addressing similar PCB routing issues. Check the changes and
+> make sure that if there are lessons to learn, you're learning them.
+
+### Response notes
+
+- CLAUDE_PCB.md's new lessons (DroneChirp-TXR RC3) checked against this board:
+  - the identity text: this board follows Prompt 55 (name first and largest, then Jason, the date, the URL); the
+    DroneChirp entry gave only Prompt 54's order, so Prompt 55's words were added beside it;
+  - the solder-mask dam: KiCad's bridge rule here flags only overlapping openings; a new gate,
+    tools/mask_dams.py (in final_checks), measures every dam: the narrowest is 0.150 mm (JLCPCB: 0.10 green);
+  - pads sharing a number: every SMD group has copper of its own; the 35 joined by fill alone are the vertical
+    SMAs' plated ground pins, through the planes;
+  - removing by a position key: the twin-via pass removes one via and stops; nothing removes both of a pair;
+  - a near-miss join: join_isolated_pads is bounded by the pad's half width and a reach, and DRC gates clearance;
+  - tools/hand_repair.py now uses Delete, not Remove (post_fixups.py's note on KiCad 10's wrappers).
+- README checked against the re-routed board:
+  - redrawn: the schematic PDF (it lacked the fan circuit), the chains, the latency path, the trajectories;
+  - tools/fastpath_lengths.py wrote its JSON before adding each transmit pair's delay through to the divider, so
+    the trajectories always used each pair's delay to its array alone; fixed; decided 3.6 to 3.7 ns (was 3.7 to
+    3.8);
+  - corrected: receive gain 35.0 to 36.1 dB; 853 mA; the receiver 1.7 dB short; the comparator pairs 11 to 20 mm
+    and 68 to 97 % coupled; the cost ($1,876 to $2,160 delivered: the fan's parts, and the ADL5380 now consigned).
+- Lessons added to CLAUDE_PCB.md (not committed): IBIS before acting on an edge rate; bound a supply-spur path
+  first; KiCad's mask-bridge rule; TDK's site refuses scripts.
+
+## Prompt 68 (2026-12-09, during Response 65)
+
+> Feel free to look at the other boards in `~/pcbs`, but note that other agents may be changing things.
+

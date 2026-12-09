@@ -236,10 +236,6 @@ def main():
             print("%-44s %2d nets; longest pin-to-pin %-12s %5.1f mm, %d vias, %4.0f ps" % (name, len(rows), n, mm, v, ps))
         else:
             print("%-44s no nets matched" % name)
-    # the shipped board's lengths go with its checks; a trial board's beside it
-    where = BI.CHECKS if os.path.abspath(pcb) == os.path.abspath(BI.PCB) else os.path.dirname(os.path.abspath(pcb))
-    os.makedirs(where, exist_ok=True)
-    json.dump(out, open(os.path.join(where, "fastpath_lengths.json"), "w"), indent=1)
     rx = sum(out[g][0]["ps"] for g in ("demodulator's pins to their 22 ohm", "demodulator to baseband amplifiers", "baseband amplifiers to their output resistors",
                                        "output resistors to the comparators", "window comparators to the FMC (LVDS)") if out.get(g))
     tx = sum(out[g][0]["ps"] for g in ("FMC transmit pairs into the drive network", "drive network into the modulator") if out.get(g))
@@ -252,6 +248,11 @@ def main():
         out["transmit pairs, connector to divider"] = [dict(net=k, ps=round(v)) for k, v in sorted(through.items(), key=lambda t: -t[1])]
         bb = max((r["ps"] for r in out.get("drive network into the modulator", []) if r["net"].startswith("BB")), default=0)
         tx = round(max(through.values())) + bb
+    # written after the pairs' through delays are added (until 2026-12-09 it was written before, and the README's
+    # trajectories, docs/readme_figures.py iq_setup, fell back to each pair's delay to its array alone)
+    where = BI.CHECKS if os.path.abspath(pcb) == os.path.abspath(BI.PCB) else os.path.dirname(os.path.abspath(pcb))
+    os.makedirs(where, exist_ok=True)
+    json.dump(out, open(os.path.join(where, "fastpath_lengths.json"), "w"), indent=1)
     print("the turnaround's copper, each leg's longest net: receive %d ps + transmit %d ps = %.2f ns" % (rx, tx, (rx + tx) / 1000.0))
     if lost:
         print("fastpath_lengths: %d nets have copper and no path between their pins (in pieces, or a layer this tool "

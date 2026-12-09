@@ -38,7 +38,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([below](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 34.9 to 36.0 dB across 5.0 to 6.0 GHz (35.5 at 5.8), as laid | |
+| receive gain, RX jack to the demodulator | 35.0 to 36.1 dB across 5.0 to 6.0 GHz (35.6 at 5.8), as laid | |
 | transmit gain, modulator to TX jack | 33.7 to 35.3 dB across 5.0 to 6.0 GHz (34.0 at 5.8), as laid | |
 | antenna jacks' return loss | 23.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
@@ -103,7 +103,7 @@ an antenna. One software switch turns them all off, for the optics lab.
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
 
 **When to plug in the DC jack.**
-- **Not for the radio.** It runs from the carrier's 12 V alone: 852 mA typical, 1.02 A with every part at its
+- **Not for the radio.** It runs from the carrier's 12 V alone: 853 mA typical, 1.02 A with every part at its
   maximum; with a fan of 0.08 A on its header, 0.93 and 1.12 A (`sim/budget_max.py`), against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
   a figure of its own; the module's fuse trips at 1.25 A).
 - **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
@@ -142,7 +142,7 @@ its model, so the first bench test is to find out why
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, less the
 line the board needs between them; the target is within 1 dB. At 5.8 GHz the receiver is 0.2 dB under and the
-transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.8 dB, the transmitter by 2.9 dB at the
+transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.7 dB, the transmitter by 2.9 dB at the
 worst): the amplifiers' gain peak near 5.2 GHz is not reproduced, and as laid both chains are flatter than the makers'
 circuits. A search over the matching parts' values found none that lifts 5.0 GHz without losing gain at 5.8. An
 attenuator sets each chain's level, so this costs margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
@@ -190,34 +190,34 @@ pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](
 | pairs | where | each pair's two legs |
 |---|---|---|
 | the FPGA's 8 transmit pairs | one bus on the back, no via, 53 to 62 mm, into four 68 ohm resistor arrays beside the modulator | equal to 0.00 mm |
-| the 9 window and sign comparators' and the 4 detectors' | on the top over the connector, one via pair each, 13 to 20 mm | equal to 0.00 mm |
+| the 9 window and sign comparators' and the 4 detectors' | on the top over the connector, one via pair each, 11 to 20 mm | equal to 0.00 mm |
 | the demodulator's I and Q | between planes, back-terminated at the chip, 48 and 50 mm | equal to 0.00 mm |
 | the reference clock to the carrier | on the back, no via, 16 mm | equal to 0.00 mm |
 | the two LOs, synthesizer to mixer | on the top through their series capacitors | within 0.03 mm (0.3 degrees at 5.8 GHz) |
 
-100 ohm between the legs either way: 0.15 mm tracks 0.15 mm apart outside, 0.12 mm 0.20 mm apart between planes; 74 to
+100 ohm between the legs either way: 0.15 mm tracks 0.15 mm apart outside, 0.12 mm 0.20 mm apart between planes; 68 to
 97 % of each pair runs at that gap ([`tools/pair_check.py`](tools/pair_check.py)). Each axis's four pairs join in a
 35 ohm line, the impedance of the four in parallel, so a step reaches the modulator once ([`sim/tx_line.py`](sim/tx_line.py)).
 
 ## What it costs to build
 
 Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-02):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-08):
 
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $89 | $188 |
-| components for 2 boards (132 lines, with JLCPCB's attrition and minimum buys) | $847 | $847 |
-| loading the 94 Extended part codes ($2.70 each) | $254 | $254 |
+| components for 2 boards (134 lines, with JLCPCB's attrition and minimum buys) | $869 | $869 |
+| loading the 95 Extended part codes ($2.70 each) | $257 | $257 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $107 | $107 |
-| consigned parts (every part is in JLCPCB's stock for 2 boards) | $0 | $0 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $454 | $489 |
+| consigned parts: the ADL5380, out of JLCPCB's stock on 2026-12-08, bought elsewhere and sent to them | $50 | $150 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $480 | $550 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,776** | **$1,924** |
-| per assembled board | $888 | $962 |
+| **total, delivered** | **$1,876** | **$2,160** |
+| per assembled board | $938 | $1,080 |
 
 Most of it is silicon: thirteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
-assembled board adds about $560 with duty.
+assembled board adds about $590 with duty.
 
 ## The received trajectories
 
@@ -234,8 +234,9 @@ once I and Q settle inside its windows. Simulated through the board's own chains
   of air, 59 dB jack to jack. The idle arrives at -50 dBm, 38 dB above the noise in 200 MHz (the 3 x 3 grid needs 30,
   the 5 x 5 34). Sixteen noisy runs a message are drawn faintly round each path.
 
-The transmit pairs arrive within 0.03 ns of each other, so little of a path's shape is skew. The 3 x 3 grid's messages
-are decided 3.7 to 3.8 ns after the first pair switches, the 5 x 5 grid's in 3.7 to 4.2 ns. Paths to off-axis points
+Each axis's four transmit pairs reach its divider within 0.025 ns of each other (I about 0.03 ns after Q), so little
+of a path's shape is skew. The 3 x 3 grid's messages are decided 3.6 to 3.7 ns after the first pair switches, the
+5 x 5 grid's in 3.6 to 4.2 ns. Paths to off-axis points
 cross other windows on the way, so the gateware decides when both axes have settled. Not modelled: quadrature errors,
 the loop's phase noise, the PA's compression (`docs/readme_figures.py`, `iq_trajectories`). Rev A's measured
 constellations are in [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).

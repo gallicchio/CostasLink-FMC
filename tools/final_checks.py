@@ -98,6 +98,7 @@ def main():
     # (tools/pair_skew.py, which allowed 30 and 40 ps between a pair's legs, is gone with the copper it measured)
     step("every differential pair laid as a pair", [sys.executable, "tools/pair_check.py", BI.PCB], tail=36)
     step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
+    step("a solder-mask dam JLCPCB can make between every two nets' pads", [sys.executable, "tools/mask_dams.py", BI.PCB], tail=6)
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)

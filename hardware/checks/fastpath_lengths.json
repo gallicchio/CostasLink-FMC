@@ -572,5 +572,39 @@
    "vias": 0,
    "ps": 4
   }
+ ],
+ "transmit pairs, connector to divider": [
+  {
+   "net": "TXI3",
+   "ps": 579
+  },
+  {
+   "net": "TXI2",
+   "ps": 578
+  },
+  {
+   "net": "TXI1",
+   "ps": 573
+  },
+  {
+   "net": "TXI0",
+   "ps": 556
+  },
+  {
+   "net": "TXQ1",
+   "ps": 545
+  },
+  {
+   "net": "TXQ3",
+   "ps": 538
+  },
+  {
+   "net": "TXQ2",
+   "ps": 537
+  },
+  {
+   "net": "TXQ0",
+   "ps": 536
+  }
  ]
 }

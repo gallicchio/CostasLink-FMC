@@ -126,6 +126,6 @@ via("GND", 65.15, 31.0).SetPosition(P(65.25, 31.05))
 print("   GND via (65.15, 31.0) to (65.25, 31.05)")
 
 for item in GONE:
-    b.Remove(item)
+    b.Delete(item)      # Delete, not Remove: a removed item's wrapper, once collected, corrupts the board (post_fixups.py)
 pcbnew.SaveBoard(path, b)
 print("saved %s" % path)
