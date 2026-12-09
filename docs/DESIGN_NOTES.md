@@ -1417,7 +1417,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   below): the card needs air moving across it, 2 m/s or more; and the PA's paddle had no via (now nine).
 - [x] S2. The 12 V budget at maximum figures against the FMC's 1 A. 1020 mA with every part at its maximum
   (`sim/budget_max.py`, 2026-12-08; "S2" below).
-- [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
+- [x] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances. Done
+  2026-12-09 ("S3, calculated" below): from the two switchers, 1.7 uV at most at any comparator's input even with
+  the beads taken as wires and no rejection at the loads (the smallest threshold step is 1.22 mV); the one path of
+  note is the -2.5 V pump's own ripple at the detector comparators' VEE. No change.
 - [x] S4. The reference clock buffer's input edge with the buffer where it now is. Done 2026-12-09 ("S4,
   calculated" below): as laid, with TI's IBIS model of the driver, 1.5 V/ns typical and 0.97 V/ns at the slow
   corner, clean; above the sheet's 0.75 V/ns for the differential input it is driven as. No change.
@@ -1625,6 +1628,36 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   FPGA's CLK0_M2C (its clock managers add tens of picoseconds). The slow corner's ramp is the model's at 3.0 V, applied
   at 3.3 V, so it is pessimistic. Not changed: a smaller driver resistor buys little (100 ohm: 1.24 V, +14 % on the
   edge) and takes the first edge after a rest to -0.23 V at the corners, past the pin's -0.2 V absolute limit.
+- S3, calculated (2026-12-09). `sim/supply_spurs.py`: each path from a supply's ripple to a comparator's input as a
+  chain of stages in dB, at the first ten harmonics.
+  - **Sources.** The two TPS62933F at 2.1 MHz: 0.30 and 0.26 A p-p in their 4.7 uH, into two 22 uF 1206 each, about
+    0.2 mV at the fundamental and as much again at the next few harmonics (the capacitors are past their resonance
+    there). The LM27761 at its own 2 MHz: 2 mV p-p on N2V5 (its figure 5-1).
+  - **Stages.** The bead with its capacitor: TDK's simple model for the MPZ1608 series, at L from 0.5 to 3 uH, since
+    the part's curve is not on disk yet; also the bound with the bead as a wire. The regulators' rejection read off
+    their curves: TPS7A94 about 50 dB at 2 MHz and 35 dB at 10 MHz; TPS7A20 about 40 dB at the comparators' 80 mA.
+    The circuit's own RC filters, computed. Where a part's sheet gives no rejection at MHz (the THS4541 to its
+    output common mode, the TLV3801, the DAC60508, the OPA2388, the ADL5380), 0 dB, as a bound.
+  - **Result, window comparators** (judged against a threshold step, 1.22 mV): 1.5 uV at most, through 5V0_A into
+    an arm's common mode or 3V3_CMP into the comparator, with the beads as wires. With any bead in the range,
+    0.02 uV or less. The thresholds (1 kohm and 1 uF) and Vocm (VMID's three filters) are 130 dB and more down.
+  - **Result, detector comparators** (a step of 0.73 mV): through 2V5, 1.7 uV at most. The largest is N2V5's own
+    ripple at the comparators' VEE: 1 mV peak if the TLV3801 rejected none of it, 10 uV at an assumed 40 dB (80 dB at
+    DC); either is small against a detector's pulse of hundreds of millivolts. Through the threshold buffer's supply
+    and its 100 ohm and 100 nF, 8 uV; through the BAV99's 1.5 pF into the input node, 2 uV.
+  - **The beads' resonances**, bus to the node behind each bead:
+    - with 10 uF (the TPS7A94s, the TPS7A47, the gain blocks, the trigger drivers): 38 to 92 kHz, Q 2 to 5, a peak
+      of +6 to +13 dB;
+    - with 1 uF (the six TPS7A20s): 103 to 252 kHz, Q 5 to 12, +14 to +21 dB;
+    - with FB340's 4.7 uF (the pump's input): 55 to 134 kHz.
+
+    Every regulator behind them rejects 60 to 75 dB at those frequencies. The gain blocks and the trigger drivers
+    are fed straight from their beads, and a peak there amplifies only what the bus carries at 30 to 90 kHz (load
+    steps), under 13 dB.
+  - **Not covered.** The switching edges' ringing at 50 to 500 MHz, and the inductors' field coupling into the
+    arms. Both are layout effects, for the bench: a spectrum analyser on an arm's leg (I_OUTP at R865) and on a
+    detector threshold, with each switcher running. A damped bead network (a lossy capacitor at the TPS7A20s'
+    inputs) is a BOM change if the bench finds the 100 to 250 kHz peaks.
 
 **Only a person or the bench** (docs/TO_FETCH.md): the carriers' revisions and clearances, the 1:1 print with the
 real jacks, JLCPCB's placement preview and its stack-up and via-filling pages, the stock of the parts with few
@@ -1648,7 +1681,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
 | 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
 | 7 | in stock is not free to order | the ADL5380: 3 in stock on 2026-12-02 (6 the evening before, 18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
-| 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded: dropped, no room (19.3, 2026-12-08); C8 done; S3 to do |
+| 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded: dropped, no room (19.3, 2026-12-08); C8 done; S3 done (2026-12-09) |
 | 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
 | 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |
 | 11 | each RF net's length against its shortest path | done: detour_check takes netclass.RF_NETS and no longer the diode's D_SMA (the committed board: 0 RF nets detoured) |
