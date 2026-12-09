@@ -16,6 +16,7 @@ __pycache__/
 # JLCPCB's catalogue answers (tools/jlc_api.py's cache, rebuilt by querying when absent)
 /tools/freerouting.jar
 /tools/jlc_cache.json
+/mfg/jlc_footprint_cache.json
 
 # the manufacturing files are committed with the release they belong to (mfg/make_release.py writes them)
 /mfg/release/

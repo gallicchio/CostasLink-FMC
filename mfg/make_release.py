@@ -9,11 +9,18 @@ Each part's LCSC code: a chip's from its definition (gen/parts/*.json), a passiv
 JLCPCB's stock and the voltage it sees, build/passives_needed.json). The CPL's rotations go through mfg/jlc_rotation.py
 (vendored from DroneChirp-ECP5: corrections read off JLCPCB's own placement preview on earlier boards); every part
 nobody has read in a preview is listed in PLACEMENT_CHECKS.txt, to be looked at in JLCPCB's preview before paying.
+
+Against JLCPCB's own records (mfg/release_checks.py, rev A's checks ported 2026-12-08): every part's land pattern
+against our footprint (mfg/footprint_check.py, FOOTPRINT_CHECK.txt); the rotation their drawing predicts where no
+preview has read the part; their origin where it is not ours (the CPL point moves there); their drawing placed by the
+CPL onto our pads, pin for pin; each code's record against the model's value, maker's number and package, and its
+stock for two boards (CODE_CHECK.txt). A failure prints FAIL and the release exits 1, its files written for a look.
 """
 import collections
 import csv
 import json
 import os
+import re
 import sys
 import zipfile
 
@@ -25,6 +32,8 @@ sys.path.insert(0, HERE)
 import kienv                                                            # noqa: E402
 import board_info as BI                                                 # noqa: E402
 import jlc_rotation                                                     # noqa: E402
+import footprint_check as FC                                            # noqa: E402
+import release_checks as RC                                             # noqa: E402
 
 OUT = os.path.join(ROOT, "mfg", "release")
 import stack as ST                                                      # noqa: E402
@@ -83,12 +92,40 @@ def main():
         w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
         for (value, fp, lcsc), refs in rows.items():
             w.writerow([value, ",".join(refs), fp, lcsc])
+    failures = []
+    # each code's record at JLCPCB against the model
+    problems, low, clines = RC.code_check([(v, fp, c, refs) for (v, fp, c), refs in rows.items()], P)
+    failures += problems
+    open(os.path.join(OUT, "CODE_CHECK.txt"), "w").write(
+        "\n".join(["%s rev %s: each LCSC code's JLCPCB record against the model (mfg/release_checks.py)" % (BI.NAME, BI.REV),
+                   ""] + clines + ["", "problems:"] + (problems or ["none"]) + ["", "short of stock for %d boards:"
+                                                                              % RC.BOARDS] + (low or ["none"])) + "\n")
+    # does every ordered part fit its copper (JLCPCB's land pattern against our footprint)?
+    nbad, fp_lines = FC.report(bom, pcb=BI.PCB, bom_label=os.path.relpath(bom, ROOT))
+    open(os.path.join(OUT, "FOOTPRINT_CHECK.txt"), "w").write("\n".join(fp_lines) + "\n")
+    undrawn, code = set(), ""
+    for ln in fp_lines:
+        m = re.match(r"  (?:ok|!!|\?) +(C\d+)", ln)
+        if m:
+            code = m.group(1)
+        if ln.startswith("       HOLE"):
+            failures.append("%s wants a hole the board lacks: %s" % (code, ln.strip()))
+        if ln.startswith("       NOFP") or (ln.startswith("  ?  ") and "easyeda said no" in ln):
+            undrawn.add(code)
+    B = FC.read_board_full(BI.PCB)
+    fps = {f["ref"]: f for f in B["fps"]}
+    fitted = [(ref, P[ref]["lcsc"]) for ref in sorted(P) if not P[ref]["dnp"] and P[ref]["lcsc"] and ref in fps]
+    preds = RC.predictions(fitted, fps, FC.FITS)
+    for ref, c in fitted:
+        if c in undrawn:
+            preds[(c, fps[ref]["short"])] = (None, "JLCPCB has NO DRAWING of this part: their engineer draws it at "
+                                                   "review, and the CPL carries KiCad's angle")
     # the placement list
     pos = os.path.join(OUT, "pos_native.csv")
     kienv.run_cli(["pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both",
                    "--use-drill-file-origin", "-o", pos, BI.PCB])
     conv, conv_fp = jlc_rotation.verify_bottom_convention(BI.PCB)
-    unchecked = []
+    unchecked, moved, jlc_rows = [], [], {}
     cpl = os.path.join(OUT, TAG + "_cpl.csv")
     with open(pos) as fh, open(cpl, "w", newline="") as out:
         w = csv.writer(out)
@@ -99,12 +136,45 @@ def main():
                 continue
             side = r["Side"].lower()
             fpn = P[ref]["fp"].split(":")[1]
-            rot = jlc_rotation.cpl_rotation(float(r["Rot"]), side, fpn, P[ref]["lcsc"])
-            if not jlc_rotation.checked(fpn, P[ref]["lcsc"]):
-                unchecked.append((ref, fpn, P[ref]["lcsc"]))
-            w.writerow([ref, "%.4fmm" % float(r["PosX"]), "%.4fmm" % float(r["PosY"]), "Top" if side == "top" else "Bottom",
-                        "%g" % rot])
+            code = P[ref]["lcsc"]
+            fp = fps[ref]
+            # KiCad's own position export against the board file as this script read it
+            X0, Y0 = RC.to_cpl(fp["at"][0], fp["at"][1], B["aux"])
+            if abs(X0 - float(r["PosX"])) > 0.002 or abs(Y0 - float(r["PosY"])) > 0.002 or \
+                    abs((float(r["Rot"]) - fp["at"][2] + 180) % 360 - 180) > 0.01 or fp["short"] != fpn:
+                failures.append("%s: KiCad's position file (%s, %s, %s) is not the board file's (%.4f, %.4f, %g, %s)"
+                                % (ref, r["PosX"], r["PosY"], r["Rot"], X0, Y0, fp["at"][2], fp["short"]))
+            if code in jlc_rotation.VIEWER_HALF_TURN:
+                failures.append("%s (%s) is turned about its body in JLCPCB's viewer: this release does not move "
+                                "the point for it" % (ref, code))
+            fit = FC.FITS.get((code, side == "bottom", fp["short"]))
+            sx, sy = RC.datum_shift(fp, fit)
+            if sx or sy:
+                moved.append((ref, code, sx, -sy))
+            pred = preds.get((code, fp["short"]), (None, ""))[0]
+            rot = jlc_rotation.cpl_rotation(float(r["Rot"]), side, fpn, code, predicted=pred)
+            if not jlc_rotation.checked(fpn, code):
+                unchecked.append((ref, fpn, code))
+            X, Y = float(r["PosX"]) + sx, float(r["PosY"]) - sy
+            jlc_rows[ref] = dict(X=X, Y=Y, side=side, R=rot)
+            w.writerow([ref, "%.4fmm" % X, "%.4fmm" % Y, "Top" if side == "top" else "Bottom", "%g" % rot])
     os.remove(pos)
+    # JLCPCB's drawing of each part, placed as the CPL says, onto our pads pin for pin
+    sim_bad, sim_ok = RC.simulate(fitted, fps, FC.FITS, jlc_rows, B["aux"])
+    failures += sim_bad
+    # a part of three or more pads must not ship at KiCad's bare angle unread and unpredicted (rev A's rule;
+    # CLAUDE_PCB.md section 8: the ECP5 board's SMAs and sockets did, and lay the wrong way in the preview)
+    bare = collections.OrderedDict()
+    for ref, c in fitted:
+        fp = fps[ref]
+        if fp["short"] in jlc_rotation.ROTATION_NA or len(RC.pad_spots(fp)) < 3 or c in undrawn:
+            continue
+        corr, conf, _ = jlc_rotation.correction(fp["short"], c)
+        if conf == "none" and preds.get((c, fp["short"]), (None, ""))[0] is None:
+            bare.setdefault((c, fp["short"]), []).append(ref)
+    for (c, short), rs in bare.items():
+        failures.append("no rotation for %s %s (%s): %s. Read the body's direction off JLCPCB's drawing and put it in "
+                        "mfg/jlc_rotation.py as 'predicted'" % (c, short, " ".join(rs), preds[(c, short)][1]))
     by_fp = collections.OrderedDict()
     for ref, fpn, code in unchecked:
         by_fp.setdefault((fpn, code), []).append(ref)
@@ -114,6 +184,23 @@ def main():
          "Back-side footprints are stored mirrored %s (read from %s)." % (conv, conv_fp), ""]
     for (fpn, code), refs in by_fp.items():
         L.append("%-58s %-10s %3d: %s" % (fpn, code, len(refs), " ".join(refs[:12]) + (" ..." if len(refs) > 12 else "")))
+        corr, conf, why = jlc_rotation.correction(fpn, code)
+        pred, pwhy = preds.get((code, fpn), (None, ""))
+        if conf != "none":
+            L.append("      correction %d, %s: %s" % (corr, conf, why[:150]))
+            if pred is not None and pred != corr:
+                L.append("      LOOK: JLCPCB's drawing by pin number would say %d (%s)" % (pred, pwhy))
+        elif pred is not None:
+            L.append("      correction %d, predicted: %s" % (pred, pwhy))
+        else:
+            L.append("      no correction (KiCad's angle): %s" % pwhy)
+    L += ["", "JLCPCB's origin is not ours for these: the CPL point is moved by (dx, dy) mm, y up (FOOTPRINT_CHECK.txt's "
+          "'datum'). In the preview each should sit squarely on its pads."]
+    L += ["  %-7s %-10s (%+.3f, %+.3f)" % m for m in moved] or ["  none"]
+    L += ["", "Undrawn at JLCPCB (their engineer draws the part at review; the CPL carries KiCad's angle): "
+          + (", ".join(sorted(undrawn)) or "none"),
+          "", "Placed by the CPL, JLCPCB's drawing lands on our pads pin for pin: %d parts; %d do not%s"
+          % (len(sim_ok), len(sim_bad), (":\n  " + "\n  ".join(sim_bad)) if sim_bad else ".")]
     open(os.path.join(OUT, "PLACEMENT_CHECKS.txt"), "w").write("\n".join(L) + "\n")
     # the options to set on JLCPCB's order page, beside the files
     import shutil
@@ -121,7 +208,12 @@ def main():
     print("release: %s, %s (%d lines), %s; %d parts without an LCSC code%s; %d footprints to check in the preview" % (
         os.path.relpath(zpath, ROOT), os.path.relpath(bom, ROOT), len(rows), os.path.relpath(cpl, ROOT), len(missing),
         (" (" + " ".join(missing[:20]) + ")") if missing else "", len(by_fp)))
-    return 0
+    print("release: %d parts placed by the CPL land on their pads in JLCPCB's drawing; %d moved to JLCPCB's origin; "
+          "%d codes short of stock for %d boards%s" % (len(sim_ok), len(moved), len(low), RC.BOARDS,
+                                                      (" (" + "; ".join(low) + ")") if low else ""))
+    for f in failures:
+        print("FAIL: " + f)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

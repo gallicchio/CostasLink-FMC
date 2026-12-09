@@ -315,6 +315,26 @@ JLC_ROTATION_BY_PART = {
     "C186700": (270, "predicted", "LP5907MFX-2.8 on SOT-23-5 (U901): footprint_check's fit by pin number lays JLCPCB's "
                                   "TSOT-23-5 drawing on ours at 90 deg, 5 pads to 0.01 mm, so 270; the footprint's 180 does "
                                   "not apply to this part"),
+    # CostasLink-FMC rev B (2026-12-08), from mfg/release_checks.py's first run: PREDICTED, to be read in its preview.
+    # The TPS7A2018 is the C186700 case again: JLCPCB draws its TSOT-23-5 a quarter turn from KiCad's SOT-23-5, so
+    # the footprint's 180 put JLCPCB's pin 3 2.1 mm off ours in the simulated placement.
+    "C963430": (270, "predicted", "TPS7A2018 on SOT-23-5 (U310): footprint_check's fit by pin number lays JLCPCB's "
+                                  "TSOT-23-5 drawing on ours at 90 deg, 5 pads to 0.013 mm, so 270; the footprint's 180 "
+                                  "(the TPS7A2033's, C2862740, fits at 180) does not apply to this part"),
+    "C496549": (0, "predicted", "vertical SMA BWSMA-KE-Z001 on SMA_Vertical_THT_Universal (J670, J1000, J1050, "
+                                "J1100-J1130): JLCPCB numbers its pins unlike ours; by position their drawing lies on "
+                                "ours at 0 deg, the five holes to 0.014 mm, the centre pin on our centre pin; a square "
+                                "body, so any quarter turn seats it"),
+    "C728752": (270, "predicted", "68 ohm x4 convex array YC124 on R_Array_Convex_4x0402 (RN700, RN701, RN720, RN721, "
+                                  "bottom): JLCPCB numbers its pads unlike ours; by position their drawing lies on ours "
+                                  "at 90 deg (mirrored for the back), eight pads to 0.072 mm, so 270. Four equal "
+                                  "resistors: a half turn either way seats it the same"),
+    # by the polarity mark in JLCPCB's land drawing (its silkscreen lines read out of the EasyEDA record, the method
+    # checked on C2296, whose arrow points at the cathode pad rev A's preview confirmed)
+    "C125098": (0, "predicted", "LTST-C191KGKT yellow-green 0603 LED (D1211-D1217): JLCPCB's arrow points at the left "
+                                "pad, their pad 1, at 0 deg; ours has pad 1 (LED_K, the cathode) on the left"),
+    "C41411782": (0, "predicted", "SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, "
+                                  "their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on the left"),
     # two pads and no polarity, though the footprint is a diode's
     "C19626254": (0, "symmetric", "PESD0402V05 on D_0402_1005Metric: a bidirectional ESD diode (JLCPCB's listing says "
                                   "so), either way round"),
@@ -391,7 +411,10 @@ ROTATION_NA = ("R_0402_1005Metric", "R_0201_0603Metric", "C_0402_1005Metric",
                "L_0402_1005Metric",
                # DroneChirp-TXR's: the 5 V PTC, the 0805 and 2512 resistors (the heaters) and the LQH2MC choke: two
                # pads, no polarity
-               "Fuse_1206_3216Metric", "R_0805_2012Metric", "R_2512_6332Metric", "L_Murata_LQH2MCNxxxx02_2.0x1.6mm")
+               "Fuse_1206_3216Metric", "R_0805_2012Metric", "R_2512_6332Metric", "L_Murata_LQH2MCNxxxx02_2.0x1.6mm",
+               # CostasLink-FMC's: the bucks' FNR4020S inductors and the antenna feeds' 1008 chokes: two pads, no
+               # polarity
+               "L_Changjiang_FNR4020S", "L_1008_2520Metric")
 
 def correction(footprint, code=None):
     """(degrees, confidence, why) for one part: per part first, then per footprint."""

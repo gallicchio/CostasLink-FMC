@@ -2,6 +2,10 @@
 
 The release (`python3 mfg/make_release.py`, or `tools/final_checks.py` which runs it) writes the Gerbers and drill
 files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release/`, and copies this file there.
+Beside them, from JLCPCB's own records of each part (`mfg/release_checks.py`): `FOOTPRINT_CHECK.txt` (their land
+pattern against our footprint: a hole the board lacks stops the release) and `CODE_CHECK.txt` (each code's value,
+maker's number, package and stock). The CPL's rotations are simulated: JLCPCB's drawing of every part of three or
+more pads, placed as the CPL says, must land on our pads pin for pin, on both sides.
 What the order page asks, and what this board needs:
 
 ## The board
@@ -40,7 +44,10 @@ What the order page asks, and what this board needs:
 
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
-- The stock of the parts with few left. The ADL5380 (U850, LCSC C579152) above all: 3 at JLCPCB on 2026-12-02 (6 the
-  evening before, 18 in October), and nothing else fits its place; two boards need 2. Also short: the THS4541 (50),
-  the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py, 2026-12-02).
+- The stock of the parts with few left (`CODE_CHECK.txt` lists any short for two boards). The ADL5380 (U850, LCSC
+  C579152, ADL5380ACPZ-R7) above all: **none at JLCPCB on 2026-12-08** (3 on 2026-12-02, 18 in October), and nothing
+  else fits its place; two boards need 2. If it is still out at the order: JLCPCB's global sourcing for
+  ADL5380ACPZ-R7, or consigned parts (bought from a distributor and sent to JLCPCB before the order), as rev A did for
+  its ADI chips. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
+  2026-12-02).
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).
