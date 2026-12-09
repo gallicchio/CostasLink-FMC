@@ -1912,3 +1912,13 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   but C5; DRC clean.
 - A DRC report in build/drc from 2026-12-02 20:52 showing a short across U402 came from a trial board, not the
   shipped one: the committed board re-checked clean.
+- **Row 49:** the shield cans dropped, no room: no can, not even 8 x 8 mm, stands round either synthesizer without
+  its walls crossing parts (68b3648).
+- **Ground under the lines:** `tools/ref_plane.py`, a new gate: every chain line on the top has In1 under it off its
+  pads (ec937c5). The back's heights are within VITA 57.1's 4.7 mm; the 3D renders looked at.
+- **S5:** the loop filters see only their own quiet nodes. The analog loop's summing node is 77 mm by design; the
+  triggers beside it put about 50 uV on the VCXO's control per edge (f9309cf).
+- **S2:** 1020 mA from 12 V with every part at its maximum, against the FMC's 1 A (25b66d8).
+- **S6:** the attenuator's and the modulator's assumed reflection phases could move the chains by up to 1.2 and
+  1.8 dB, as much as C5's shortfall; their measured files are on TO_FETCH (d926bb0).
+- Open: S3, S4, L4, D5, G3; Jason's collaborators' answer on the trigger outputs and detector inputs.
