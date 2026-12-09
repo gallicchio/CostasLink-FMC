@@ -28,17 +28,24 @@ JACKS = {
     # antenna feeds' 0.5 A each, with room. It is needed only for the antenna feeds (Jason, Prompt 54)
     "J350": ("DC IN 11-15V 3A", "Antenna Bias-T DC"),    # Jason's words (Prompt 55)
     "J101": ("FMC LPC", "IN 12V, VADJ 1.8/2.5V"),
+    "J1400": ("FAN 12V", "1: GND"),                # a PC fan's plug, 3 or 4 pins (Prompt 63)
 }
+# Labels whose place is set by hand, (x, y, angle) of their centre in the generator's frame (Prompt 63: the fan header
+# took the gap under the DC jack where its label stood, and no clear patch of 13 x 3 mm is left within 12 mm of the
+# jack; the jack's eFuse moved 0.85 mm west so that its label stands on end in the strip between them, and the fan's
+# stands on end beside the header's pin 1)
+AT = {"J350": (107.93, 34.6, 90), "J1400": (106.85, 43.8, 90)}
 # what the generator wrote before these: removed from a routed board before relabelling
 OLD = {"TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
        "TRIG0", "TRIG1", "TRIG2", "TRIG3", "REF IN 10MHz", "12V 2.5A", "DC IN 10.5-15V", "FMC LPC, TO THE CARRIER", "DC IN", "DC IN +",
-       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS", "REF OUT"}
+       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS", "REF OUT", "FAN OUT 12V"}
 
 SIZE, THICK, GAP, EDGE = 0.9, 0.15, 0.2, 0.6        # mm: text height, stroke, clearance, board-edge margin
-SIZES = {}                 # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; now it may stand off)
+SIZES = {"J350": 0.75, "J1400": 0.75}    # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; since
+                                          # Prompt 63 0.75 mm, on end in a 2.7 mm strip beside the jack)
 
 
 def _overlap(r, R):
@@ -139,7 +146,14 @@ def place(board, pcbnew, outline):
         others = [anchor[j] for j in anchor if j != ref and side_of[j] == side]
         o_mine = [y for r, y in yards[side] if r == ref] + others            # no connector is covered
         best = None
-        for ang, (ww, hh) in ((0, (w, h)), (90, (h, w))):
+        if ref in AT:                                   # a place set by hand: its cost is reported, not searched
+            ax_, ay_, ang_ = AT[ref]
+            ww, hh = (w, h) if ang_ == 0 else (h, w)
+            c = (ax_ - ww / 2, ay_ - hh / 2, ax_ + ww / 2, ay_ + hh / 2)
+            cost = (100 * _overlap(c, o_pads) + 30 * _overlap(c, o_small) + 400 * _overlap(c, o_big)
+                    + 600 * _overlap(c, o_mine) + 600 * _overlap(c, o_placed) + 3 * _overlap(c, o_refs))
+            best = (cost, ax_, ay_, ang_, c)
+        for ang, (ww, hh) in (() if ref in AT else ((0, (w, h)), (90, (h, w)))):
             y = a[1] - R
             while y <= a[3] + R + 1e-9:
                 x = a[0] - R

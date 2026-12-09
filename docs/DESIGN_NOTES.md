@@ -480,7 +480,8 @@ short as the room allows; this table is the whole of each.
 | J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm. **A 3.3 V logic square wave from a 50 ohm source works as well** (a Leo Bodnar LBE-1420 or LBE-1421, Jason, Prompt 35: "3.3V CMOS square wave with 50Ω source impedance", +11 dBm at 10 MHz, by its maker's page): 1.65 V peak to peak at the jack, so 0.825 V either side of the bias, 0.10 V or more beyond both thresholds at every corner of the supply and the part (2.34 V against VT+ of 2.24 at 3.37 V; 2.28 against 2.17 at 3.23 V; 0.66 against VT- of 0.84). 10 or 25 MHz, as the synthesizer's registers are set. The same goes for the next module's REF OUT (about 1.7 V p-p into this 50 ohm) |
 | J670, REF OUT | REF OUT / 3.3V CMOS | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J680, 1 PPS in (edge) | 1PPS IN / 2.5-5V | in: 10 kohm to ground and 100 ohm into an SN74LVC1G17 on 3.3 V; the 49.9 ohm termination's place (R680) is left unfitted | **2.5 to 5 V at the jack**: VT+ is up to 2.24 V; the input takes 5.5 V (6.5 V absolute). Unterminated on purpose: a 3.3 V logic pulse from a 50 ohm source (an LBE-1421's 1 PPS output, most GPS receivers) would be 1.65 V into 50 ohm, under the threshold, and is the full 3.3 V into 10 kohm, with the source's own 50 ohm ending the cable. A 5 V driver with no resistance of its own on a long cable overshoots at an open end: fit R680 (49.9 ohm, an 0402 of 62.5 mW: pulses of up to 100 ms a second at 5 V) for such a source. (This row said 50 ohm until 2026-11-26; the model has had R680 unfitted since the block was drawn) |
-| J350, DC jack | DC IN + / 11-15V (0.8 mm text: the only clear patch; 11, not the true 10.5, so that a leading 1 clipped by C205's pad cannot read 0.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.37 A; pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 852 mA typical against the standard's 1 A; VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
@@ -1740,3 +1741,70 @@ what was changed for it:
   - B15 (installed, 2026-12-02): the reference nets laid in the early pass with the latency nets, held within 5 mm
     of their pins' box, and frozen; a via in the DAC's TRIM_IN pad. Every net whole; every release gate met but C5
     (the chains toward 5.0 GHz, unchanged: receive 1.8 dB short at 5.2 GHz); gate_selftest 6 of 6.
+
+### 19.5 The fan header (2026-12-08, Prompt 63)
+
+Jason, on the cooling options (S1 above: the card wants 2 m/s of air): "add a fan header that's appropriate for a
+60–80 mm 12 V fan. It would be good to turn this on and off under processor control, and good for the eventual case of
+sticking this in a box on the roof."
+
+- **The circuit** (`gen/blocks2.py` housekeeping; sheet hk). The 12 V bus through a TPS259470A (U1400), the mast
+  feeds' eFuse, limited to 0.37 A (9.09 k, a value already on the board): a quiet 60 to 80 mm fan draws 0.05 to
+  0.15 A running and about twice that starting, and the FMC's own eFuse (U200) trips at 1.25 A, 0.85 A of it the
+  module's. Its fault joins the others on FLT_N. A B5819W Schottky from OUT to ground and 1 uF at OUT for the cable's
+  inductance (tps25947.txt L3778, L3914). The header J1400 is a plain 1 x 4 pin header, 2.54 mm (JLCPCB C32713270):
+  1 ground, 2 +12 V, 3 the tachometer (10 k to 3V3_D, for a probe), 4 PWM left open, so a 4-pin fan runs at its own
+  full speed. Unkeyed: a plug put on the wrong way round finds no supply between its ground and +12 V pins.
+- **The control line.** Every FMC user pin (LA00 to LA33) and all sixteen expander lines were taken; the telemetry
+  ADC's one GPIO (ADS7953 GPIO0, pin 29) was not. GPIO0 is an input after power-up and after a reset (ads7953.txt
+  Table 11), so a 100 k pull-up on FAN_EN runs the fan from power-up until software turns it off: a module whose FPGA
+  is not loaded, or has hung, keeps its fan. The software that scans the telemetry turns it off by writing the GPIO
+  program register once (DI15-12 = 0100, DI00 = 1: GPIO0 an output) and then a mode-control frame with DI11 = 1 and
+  DI00 = 0 (Table 1: DI11 = 1 takes DI06-00 from that frame; DI11 = 0 keeps them, so the scan's own frames leave the
+  fan as set); DI00 = 1 turns it on again. No line is left for the tachometer or for PWM: the module's own
+  temperatures (the PA's and the demodulator's thermistors, on telemetry) say whether the fan is doing its work.
+- **The 12 V budget** (`sim/budget_max.py`): without a fan 853 mA typical and 1020 mA with every part at its
+  maximum; with an 80 mA fan 933 and 1120 mA, against the FMC's 1 A. A typical module and a quiet fan fit the
+  carrier's 12 V; at the extremes the DC jack, as before. With a supply in the jack the fan sees the jack's voltage
+  (up to the 15 V lockout), where a 12 V fan is usually rated to 13.8 V: the README asks for 12 V there.
+- **Where it went.** No 11 mm of the top was free on both faces. The one place is on the front edge between the DC
+  jack's body and the 1 pps jack's, 6.2 mm, where the jack's label stood: the header's row of four pins points at
+  the edge, pin 1 innermost (west), and a fan's plug (about 5 mm wide) stands between the two jacks' bodies with
+  about 0.6 mm each side. The jack's diode D350 stood under that gap on the back; it is on end now just west of the
+  header's pins (anode north to the jack's centre pin), its TVS D351 south-west of it, and U1400 on the back south
+  of them. `gen/board.py`'s wrench-room rule for jacks leaves J1400 out (a plug is pushed on).
+- **The labels.** The DC jack's label had stood in that gap; with the header there, no clear patch of 13 x 3 mm was
+  left within 12 mm of the jack (`gen/jack_labels.py`'s search put it over pads, and the RX and 1 pps labels moved
+  in turn). The jack's eFuse U350 went 0.85 mm west and its limit resistor and dV/dt capacitor (R352, C353) to the
+  back, so that the 2.7 mm between U350 and the jack carries Jason's two lines on end at 0.75 mm. The fan's label,
+  "FAN 12V / 1: GND", stands on end beside pin 1. Both places are set by hand (`jack_labels.AT`). The tachometer's
+  pull-up R1402 is on the back beside the enable's: the header's pins and the jack's leave 1.3 mm between them.
+- **The route.** Four resumes from the shipped board (`COSTASLINK_RESUME`, build/fanR1 to fanR4) each left a net or
+  two in pieces and, from fanR2 on, shorts far from the fan: the shipped board's supply buses are pours since
+  `tools/rail_pours.py`, so a resume from it has no bus tracks to keep, the planned stage lays the buses along new
+  paths, and vias of other nets kept from the file stand on them (the check of kept copper against the board missed
+  those). A resume wants a raw route as its source, not a post-processed board. Two changes to the resume came of it
+  and stay: only the tracks that no longer fit are taken out (a net with more than a quarter of its copper hit
+  whole, as before), and every bus stays as the planned stage lays it. The repair pass no longer takes up a 50 ohm
+  net (fanR3 laid the transmit tap TX_TAP again at 0.10 mm). The board was then routed from scratch (build/fanF1,
+  59 minutes at the lowest priority): one net in pieces, U790_TADJ (the TX detector's temperature trim: every place
+  for a via beside its pin was taken by TX_TAP on In5 and a 3V3_A track on In4), and two clearances short by 0.03 and
+  0.05 mm. `tools/hand_repair.py` mends the three by hand (its docstring has each edit: TXDET_V's pad 5 now joins
+  pad 4 round the paddle's south side, which gives U790_TADJ its track and via), and DRC finds nothing after it.
+- **Two post-route tools mended** (found by the release gates on that board):
+  - `tools/widen_heavy.py` never saw a neighbour. It took the track's bounding box inflated by 1.5 mm from the value
+    `BOX2I.Inflate` returns, which through KiCad's SWIG is a reference to a temporary and reads as garbage. Every
+    track over its current was therefore widened blind. That is where fanR3's shorts between 12V_BUS and the other
+    rails on In4 came from, and fanF1's 12V_BUS track 0.125 mm from OV_JACK's via. It now inflates the box in place,
+    and also keeps 0.21 mm from other nets' holes: on an inner layer a via may have no land.
+  - `tools/rail_pours.py` took a whole pour out for one piece of its fill that touched none of its rail's copper.
+    3P3VAUX lost its 220 mm2 along its 100 mm run to the EEPROM that way, and read 820 mOhm against the 250 limit.
+    Now only that piece is cut out of the outline, and the pours are refilled. A piece also counts as joined when it
+    overlaps a track's or a via's body, not only its centre. 3P3VAUX runs 0.4 mm from the board's top edge, and the
+    strip of pour beside it overlaps the track's side only: on the next run that strip was cut out as joined to
+    nothing, and the rail read 766 mOhm.
+  - The pours' priority puts the buses (12V_BUS, 5V5_SW, 3V8_SW) first, then the least copper first as before. By
+    copper alone, the restored 3P3VAUX pour outranked the 12 V bus's near the FMC connector and cut it off from its
+    vias. The bus's current was then judged through 0.4 mm tracks, over their 10 C limit.
+  - With both changes, the 12 V drop to U330 is 12 mV (it was 41 mV, over the 40 mV gate). No rail is over, and
+    only one track needs widening: the FMC's 12 V into U200 on the top, 0.15 to 0.35 mm.

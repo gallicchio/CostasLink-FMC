@@ -43,8 +43,8 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | antenna jacks' return loss | 23.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | 852 mA from the carrier's 12 V (the FMC allows 1 A), 10.2 W typical; or from its own DC jack | |
-| cooling | **air across the card, 2 m/s or more** (a 60 to 80 mm fan at low speed beside the card): in still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
+| power | 853 mA from the carrier's 12 V (the FMC allows 1 A), 10.2 W typical, about 0.93 A with a fan on its header; or from its own DC jack | |
+| cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
 | timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; 1 pps; REF OUT to the next module | |
 | detector inputs | 2, either polarity, each with thresholds from 12-bit DACs | |
 | trigger outputs | 4, each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
@@ -85,8 +85,9 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source, either one AC- or DC-coupled (the input has its own series capacitor and bias); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
 | 1 PPS IN | in, 10 kohm | 2.5 to 5 V; a 3.3 V pulse from a 50 ohm source arrives whole |
+| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.37 A; a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
 | DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed only to send DC up the antenna cables**; the radio runs from the FMC. Locked out above about 15.6 V; a reversed plug sees a diode |
-| FMC connector (back) | in from the carrier | 12 V (852 mA typical of the 1 A the standard asks a carrier for), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| FMC connector (back) | in from the carrier | 12 V (853 mA typical of the 1 A the standard asks a carrier for, about 0.93 A with a fan), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
 off with an arrow. Every part that fits its pads turned round has a pin-1 or cathode mark with nothing printed over
@@ -97,13 +98,13 @@ Seven LEDs on the long edge, left to right as the silkscreen names them: power, 
 synthesizers locked, the link (the carrier loop's state, set by the FPGA), and a three-step signal bar for pointing
 an antenna. One software switch turns them all off, for the optics lab.
 
-| the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC |
+| the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC, fan |
 |---|---|
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
 
 **When to plug in the DC jack.**
 - **Not for the radio.** It runs from the carrier's 12 V alone: 852 mA typical, 1.02 A with every part at its
-  maximum (`sim/budget_max.py`), against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
+  maximum; with a fan of 0.08 A on its header, 0.93 and 1.12 A (`sim/budget_max.py`), against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
   a figure of its own; the module's fuse trips at 1.25 A).
 - **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
   0.5 A, up its cable, for an amplifier at the dish. That DC comes from the jack alone: two such feeds are more than

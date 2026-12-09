@@ -12,8 +12,8 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.266,
-   "nearest_other": "GND",
+   "nearest_other_mm": 0.271,
+   "nearest_other": "IW2_P",
    "near_mm": 0.0,
    "gnd_via_mm": 0.75,
    "ok": true
@@ -102,8 +102,8 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.329,
-   "nearest_other": "GND",
+   "nearest_other_mm": 0.293,
+   "nearest_other": "CMP_EN",
    "near_mm": 0.0,
    "gnd_via_mm": 0.74,
    "ok": true
@@ -311,8 +311,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.275,
-   "nearest_other": "12V_BUS",
+   "nearest_other_mm": 0.298,
+   "nearest_other": "GND",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
@@ -345,8 +345,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 90,
-   "nearest_other_mm": 0.375,
-   "nearest_other": "3V8_SW",
+   "nearest_other_mm": 0.325,
+   "nearest_other": "VADJ",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "ok": true
@@ -401,8 +401,8 @@
    "coupled_pct": 94,
    "nearest_other_mm": 0.156,
    "nearest_other": "GND",
-   "near_mm": 0.9,
-   "gnd_via_mm": 1.03,
+   "near_mm": 1.2,
+   "gnd_via_mm": 1.39,
    "ok": true
   },
   {
@@ -419,7 +419,7 @@
    "coupled_pct": 94,
    "nearest_other_mm": 0.157,
    "nearest_other": "TH_QW2",
-   "near_mm": 0.66,
+   "near_mm": 0.55,
    "gnd_via_mm": 1.32,
    "ok": true
   }
@@ -487,11 +487,11 @@
   },
   {
    "pair": "ADC_B",
-   "inside_mm": 14.83,
-   "between_legs_mm": 0.0,
+   "inside_mm": 14.91,
+   "between_legs_mm": 0.17,
    "coupled_pct": 94,
-   "nearest_other_mm": 0.357,
-   "nearest_other": "DETA_HI_D",
+   "nearest_other_mm": 0.322,
+   "nearest_other": "GND",
    "near_mm": 0.0,
    "ok": true
   }

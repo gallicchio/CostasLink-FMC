@@ -35,6 +35,9 @@ def main():
     import build_model
     c = build_model.build()
     typ = c.tree(build_model.PENDING_LOADS)["12V_BUS"]["total"]
+    # without a fan on the header (J1400): its rail's estimate taken out (Prompt 63)
+    bare = {r: v for r, v in build_model.PENDING_LOADS.items() if r != "FAN_12V"}
+    typ0 = c.tree(bare)["12V_BUS"]["total"]
     seen = {}
     for inst in c.parts.values():
         t = inst.type
@@ -45,8 +48,10 @@ def main():
         for s in t.current:
             t.current[s] = t.current[s] * k if t.current[s] else t.current[s]
     pend = {r: [(w, ma * DEFAULT) for w, ma in v] for r, v in build_model.PENDING_LOADS.items()}
+    mx0 = c.tree({r: [(w, ma * DEFAULT) for w, ma in v] for r, v in bare.items()})["12V_BUS"]["total"]
     tree = c.tree(pend)
     mx = tree["12V_BUS"]["total"]
+    print("12 V, no fan: %.0f mA typical, %.0f mA with every part at its maximum" % (typ0, mx0))
     print("12 V: %.0f mA typical, %.0f mA with every part at its maximum (the FMC's limit %d mA)" % (typ, mx, LIMIT))
     for rail in ("8V0_PA", "5V5_SW", "3V8_SW", "5V0_RX", "5V0_TX", "3V3_PLL_RX", "3V3_PLL_TX", "3V3_CMP"):
         if rail in tree:

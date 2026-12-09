@@ -30,7 +30,20 @@ import pcbnew                                                           # noqa: 
 import board_info as BI                                                 # noqa: E402
 
 CLEAR = 0.11                    # mm to other nets' copper: the board's 0.10 and a margin
+HOLE_CLEAR = 0.21               # mm to other nets' holes, vias' and pins': the board's 0.20 (on an inner layer a
+                                # via may have no land, so its copper alone does not hold the track off its hole)
 STEP = 0.05
+
+
+def hits(o, L, sh):
+    """Whether another net's item comes within CLEAR of the track's shape sh on layer L, or its hole within HOLE_CLEAR."""
+    MM = pcbnew.FromMM
+    if o.GetEffectiveShape(L).Collide(sh, MM(CLEAR)):
+        return True
+    if o.GetClass() == "PCB_VIA" or (o.GetClass() == "PAD" and o.HasHole()):
+        hole = o.GetEffectiveHoleShape()
+        return bool(hole) and hole.Collide(sh, MM(HOLE_CLEAR))
+    return False
 
 
 def main():
@@ -62,15 +75,20 @@ def main():
             continue
         t = cand[0]
         L, w0 = t.GetLayer(), mm(t.GetWidth())
+        # the box inflated in place: the BOX2I that Inflate returns through SWIG is a reference to a temporary, and
+        # read as garbage (2026-12-09: no neighbour was ever found, so every track was widened blind, into the next
+        # rail on In4: the shorts of build/fanR3 and the 12V_BUS track on OV_JACK's via of build/fanF1)
+        box = t.GetBoundingBox()
+        box.Inflate(MM(1.5))
         near = [o for o in others if o.GetNetCode() != t.GetNetCode() and o.IsOnLayer(L) and
-                o.GetBoundingBox().Intersects(t.GetBoundingBox().Inflate(MM(1.5)))]
+                o.GetBoundingBox().Intersects(box)]
         want = math.ceil(1.25 * h["need"] / STEP) * STEP
         best = None
         w = want
         while w > w0 + 1e-6:
             t.SetWidth(MM(w))
             sh = t.GetEffectiveShape(L)
-            if not any(o.GetEffectiveShape(L).Collide(sh, MM(CLEAR)) for o in near):
+            if not any(hits(o, L, sh) for o in near):
                 best = w
                 break
             w = round(w - STEP, 3)

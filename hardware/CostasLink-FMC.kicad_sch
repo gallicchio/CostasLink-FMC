@@ -642,7 +642,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7")
-		(property "Sheetname" "expanders, telemetry, LEDs"
+		(property "Sheetname" "expanders, telemetry, LEDs, fan"
 			(at 25.4 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)

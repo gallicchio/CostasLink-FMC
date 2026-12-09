@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Housekeeping: the I2C bus from the carrier through a hot-swap buffer to two expanders (the module's slow control
-and status lines), the LEDs, and the 16-channel telemetry ADC."""
+and status lines), the LEDs, the 16-channel telemetry ADC, and the fan's switched 12 V."""
 from sch import *      # noqa: F401,F403
 import sch
 
 PAPER = "A2"
-TITLE = "expanders, telemetry, LEDs"
+TITLE = "expanders, telemetry, LEDs, fan"
 G = 2.54
 # the telemetry channels: (series resistor, its input, shunt resistor or None, capacitor, what it reads)
 TEL = [("R1220", "R1221", "C1220", "the VCXO's control voltage, halved"),
@@ -177,6 +177,9 @@ def telemetry(x, y):
         W(q, (q[0] + 4 * G, q[1]))
         port(q[0] + 4 * G, q[1], netof("U1220", pin), face="right", shape="output" if pin == "SDO" else "input",
              size=1.0)
+    q = xy(u, "GPIO0")
+    W(q, (q[0] + 4 * G, q[1]))
+    port(q[0] + 4 * G, q[1], "FAN_EN", face="right", shape="output", size=1.0)
     decouple(u, ["21", "32"], ["C1240"], side=-1, rise=5 * G)
     decouple(u, ["28"], ["C1241"], side=+1)
     grounds(u, ["1", "22", "27", "33"])
@@ -188,11 +191,60 @@ def telemetry(x, y):
              "the currents from the FMC and the jack, the two mast feeds' currents, the 12 V bus.\n"
              "- At bring-up: the PA's 8 V, 5V0_RX, 5V0_TX, 5V0_A, 3V3_CMP.\n"
              "- Not read: the switcher buses, the synthesizers' 3.3 V, 1V8_ADC, +/-2.5 V (probe them).\n"
-             "- The multiplexer's output feeds its own input through 470 pF.", cols=56, dy=4 * G)
+             "- The multiplexer's output feeds its own input through 470 pF.\n"
+             "- GPIO0 is the fan's enable (FAN_EN): an input after power-up or a reset, so the fan runs until "
+             "software makes it an output and drives it low.", cols=44, dx=56.0, dy=-46 * G)    # beside the chip
+
+
+def fan(tee):
+    """The fan's 12 V (Prompt 63): the eFuse U1400 from the 12 V bus to the point `tee`, the output's 1 uF and
+    Schottky hanging there, the header to the right with the tachometer's pull-up; the enable from the telemetry
+    ADC's GPIO0, pulled up; the programming parts under the eFuse, as the mast feeds have them."""
+    e = chip("U1400", tee[0] - 14 * G, tee[1], pin="OUT")
+    W(xy(e, "OUT"), tee)
+    down("C1403", tee[0] - 4 * G, tee[1])
+    down("D1400", tee[0], tee[1])
+    tag(tee[0] - 8 * G, tee[1], "FAN_12V")
+    j = chip("J1400", tee[0] + 10 * G, tee[1], pin="12V")
+    W(tee, xy(j, "12V"))
+    q = xy(j, "TACH")
+    n = (q[0] - 3 * G, q[1])
+    W(q, n)
+    r = ser("R1402", n[0], n[1], dx=-1, lead=0.0, text="below")
+    W(r, (r[0], r[1] - G))
+    flag("3V3_D", r[0], r[1] - G)
+    tag(q[0] - G, q[1], "FAN_TACH", up=False, size=0.8)
+    grounds(j, ["1"])
+    ei = xy(e, "IN")
+    xi = ei[0] - 6 * G
+    W(ei, (xi, ei[1]), (xi, ei[1] - 2 * G))
+    flag("12V_BUS", xi, ei[1] - 2 * G)
+    down("C1402", ei[0] - 4 * G, ei[1], text="left", drop=G)
+    q = xy(e, "EN/UVLO")
+    W(q, (q[0] - 12 * G, q[1]))
+    port(q[0] - 12 * G, q[1], "FAN_EN", face="left", shape="input")
+    up("R1400", q[0] - 8 * G, q[1], rise=0.0, text="left")
+    fl = xy(e, "FLT")
+    W(fl, (fl[0] + 3 * G, fl[1]), (fl[0] + 3 * G, fl[1] + 12 * G))
+    port(fl[0] + 3 * G, fl[1] + 12 * G, "FLT_N", face="down", shape="output", size=1.0)
+    for pin, part in (("DVDT", "C1400"), ("ILM", "R1401"), ("ITIMER", "C1401")):
+        q = xy(e, pin)
+        down(part, q[0], q[1], drop=G)
+        port(q[0], q[1] + 1.27, netof("U1400", pin), face="right", size=0.8)
+    finish(e)
+    finish(j)
+    about(e, "TPS259470A: the fan's 12 V (a 60 to 80 mm 12 V fan, for the bench or a box on the roof).\n"
+             "- From the 12 V bus, limited to 0.37 A (9.09k); its fault on FLT_N with the other eFuses'.\n"
+             "- FAN_EN is the telemetry ADC's GPIO0, pulled up: the fan runs from power-up until software "
+             "turns it off, so a module whose FPGA is not loaded keeps its fan.\n"
+             "- The cable's inductance: a Schottky from OUT to ground and 1 uF at OUT.\n"
+             "- J1400: a plain 1 x 4 pin header. A 3-pin fan plug on pins 1-3, a 4-pin on 1-4: 1 ground, 2 +12 V, "
+             "3 tachometer (pulled up for a probe; nothing reads it), 4 PWM, open (full speed).", cols=58,
+          dy=8 * G, dx=-30.0)
 
 
 def draw(c):
-    title(25.4, 27.94, "Housekeeping: the I2C expanders, the LEDs, the telemetry ADC")
+    title(25.4, 27.94, "Housekeeping: the I2C expanders, the LEDs, the telemetry ADC, the fan")
     b = i2c(76.2, 76.2)
     so, do = xy(b, "SCLOUT"), xy(b, "SDAOUT")
     e1 = expander("U1200", 228.6, 106.68, ["C1200", "C1201"], {},
@@ -242,3 +294,4 @@ def draw(c):
     finish(b)
     leds(76.2, 317.5)
     telemetry(431.8, 76.2)
+    fan((401.32, 304.8))

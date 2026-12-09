@@ -611,7 +611,7 @@ def housekeeping(c):
              ("8V0_PA", "30k", "10k"), ("ILM_20", "10k", None), ("ILM_35", "10k", None), ("ILM_MTX", "10k", None),
              ("ILM_MRX", "10k", None), ("NTC_PA", None, None), ("NTC_DEM", None, None), ("NTC_OSC", None, None)]
     conn = {"+VA": "3V3_A", "+VBD": "3V3_D", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
-            "REFM": "GND", "CS": "CS_TELEM_N", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO_M", "GPIO0": None,
+            "REFM": "GND", "CS": "CS_TELEM_N", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO_M", "GPIO0": "FAN_EN",
             "MXO": "TEL_MUX", "AINP": "TEL_MUX", "AINM": "GND"}
     for ch, (src, rtop, rbot) in enumerate(chans):
         node = "TEL%d" % ch
@@ -632,6 +632,30 @@ def housekeeping(c):
     c.two("R1260", R("10R"), "2V5", "TEL_REF")
     c.two("C1242", C("10u", "0603"), "TEL_REF", "GND")
     c.two("C1243", C("470p"), "TEL_MUX", "GND")
+
+    # The fan (Jason, Prompt 63: a 60 to 80 mm 12 V fan, on and off under the processor's control, for a box on the
+    # roof). The 12 V bus through a TPS259470A as the mast feeds have, limited to 0.37 A (9.09 k: a quiet fan of that
+    # size draws 0.05 to 0.15 A running, twice that starting, and the FMC's eFuse U200 trips at 1.25 A, 0.85 A of it
+    # the module's own). Its enable is the telemetry ADC's GPIO0, the one line left: every FMC user pin and both
+    # expanders' sixteen lines are taken. GPIO0 is an input at power-up and after a reset (ads7953.txt Table 11), so
+    # the pull-up runs the fan until software makes GPIO0 an output and drives it low: a module whose FPGA is not
+    # loaded or has hung keeps its fan. A fault joins the other eFuses' on FLT_N. The cable's inductance: a Schottky
+    # from OUT to ground and 1 uF at OUT (tps25947.txt L3778, L3914). The tachometer is pulled up for a probe; no
+    # line is left to read it.
+    ef = lib.ic("tps259470")
+    c.regulator("U1400", "OUT", "FAN_12V", 12.0, 0.05, "12V_BUS", kind="switch", dropout=0.05,
+                note="the fan's 12 V: on at power-up, off from software (the telemetry ADC's GPIO0); 0.37 A")
+    c.add("U1400", ef, IN="12V_BUS", OUT="FAN_12V", GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_FAN",
+          ILM="ILM_FAN", ITIMER="ITIMER_FAN", **{"EN/UVLO": "FAN_EN"})
+    c.two("R1400", R("100k"), "3V3_D", "FAN_EN")
+    c.two("R1401", R("9k09"), "ILM_FAN", "GND")
+    c.two("C1400", C("10n"), "DVDT_FAN", "GND")
+    c.two("C1401", C("2n2"), "ITIMER_FAN", "GND")
+    c.two("C1402", C("1u", "0603"), "12V_BUS", "GND")
+    c.two("C1403", C("1u", "0603"), "FAN_12V", "GND")
+    c.two("D1400", lib.D("B5819W", package="SOD-123", lcsc="C8598"), "FAN_12V", "GND")     # cathode on OUT
+    c.add("J1400", lib.fan_header(), GND="GND", PWM=None, **{"12V": "FAN_12V", "TACH": "FAN_TACH"})
+    c.two("R1402", R("10k"), "3V3_D", "FAN_TACH")
 
 
 # ---------------------------------------------------------------------------------------------------------------

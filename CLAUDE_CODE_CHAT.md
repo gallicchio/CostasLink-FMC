@@ -1948,3 +1948,38 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   the whole card. Answer given: a 60 to 80 mm fan at low speed beside the card, off it, on the bench. JLCPCB does not
   mount fans: LCSC lists Sunon fans, nearly all out of stock and wired, not soldered. A switched fan header on the
   card is offered, not added. The roof's box is the enclosure's design.
+
+## Prompt 63 (2026-12-08)
+
+> Yes, add a fan header that's appropriate for a 60–80 mm 12 V fan. It would be good to turn this on and off under
+> processor control, and good for the eventual case of sticking this in a box on the roof. You've got time to do the
+> re-route.
+
+### Response notes
+
+- The circuit: U1400, a TPS259470A from the 12 V bus at 0.37 A, into J1400, a plain 1 x 4 pin header (PC fan pin
+  order: ground, +12 V, tachometer, PWM open). Its enable is the telemetry ADC's GPIO0, the one control line left
+  (every FMC user pin and expander line is used), pulled up so that the fan runs from power-up until software turns
+  it off. DESIGN_NOTES 19.5 has the details and the register writes.
+- Where: the top of the front edge between the DC jack and the 1 pps jack, where the DC jack's label stood. The
+  jack's diode and TVS moved on the back. A planned-copper run (build/fanP1) placed it with 17 parts differing from
+  the shipped board (the 10 new ones, the two diodes, five small parts on the back).
+- The header took the gap under the DC jack where its label stood, and the label search then put that label over
+  pads (no clear 13 x 3 mm within 12 mm of the jack). The jack's eFuse U350 went 0.85 mm west and two of its parts to
+  the back, and the label stands on end in the 2.7 mm strip beside the jack, Jason's words unchanged (0.75 mm text);
+  the fan's label "FAN 12V / 1: GND" on end beside pin 1. Both places are set by hand in `gen/jack_labels.py` (AT).
+- A first resume (build/fanR1) left 3V3_D in pieces near the expanders: the resume re-routes a whole net when one of
+  its old tracks meets a moved part.
+- Resumes fanR2 to fanR4 ended with shorts far from the fan: the shipped board's buses are pours, so a resume from
+  it re-lays them along new paths under kept vias. The resume now takes out only the tracks that no longer fit and
+  keeps the planned buses, and the repair pass leaves 50 ohm nets alone; the board is routed from scratch
+  (build/fanF1).
+- fanF1 (59 minutes) left one net in pieces, U790_TADJ, boxed in by TX_TAP on In5 and a 3V3_A track on In4, and two
+  clearances short by 0.03 and 0.05 mm. `tools/hand_repair.py` mends all three on the routed board (TXDET_V's pad 5
+  goes to pad 4 round the paddle, U790_TADJ takes its old track and via and runs on In5 to R791); DRC then reports no
+  errors and nothing unconnected.
+- The release gates on that board found two post-route tools at fault:
+  - `tools/widen_heavy.py` widened every track blind. KiCad's SWIG `BOX2I.Inflate` return value is garbage, so it
+    found no neighbours. This also explains fanR3's shorts.
+  - `tools/rail_pours.py` dropped a whole pour for one stray piece of fill: 3P3VAUX read 820 mOhm.
+  - Both are fixed, and the pours now rank the buses first. Rails: 0 over; the 12 V drop to U330 is 12 mV.

@@ -328,7 +328,8 @@ def repair(R, rounds=2, most=6, depth=1, budget=1200.0):
         for cls, region in pockets:
             cnt = R.wall_counts(net, cls, region) if region and len(region) <= 60000 else {}
             ranked.append([n for n in sorted(cnt, key=lambda n: -cnt[n])
-                           if n in SPEC and n not in saved and n not in FROZEN and n not in BUSES])
+                           if n in SPEC and n not in saved and n not in FROZEN and n not in BUSES
+                           and n not in RF_NETS])     # (2026-12-08: a 50 ohm tap, TX_TAP, came back at 0.10 mm)
         walls = []
         while any(ranked) and len(walls) < most:
             for r in ranked:
@@ -1639,8 +1640,14 @@ def resume_from(R, path, nets, kind):
     removes unused vias and stubs and changes nothing else, so every track it left is one laid here or one to take.
 
     Then each net taken is checked against what stands on the board now: where the centre line of one of its tracks,
-    or a via, lies inside another net's clearance (a part that was moved, a pad that changed its net), the net's
-    routes are taken out and it is routed again. The buses are left as the file has them.
+    or a via, lies inside another net's clearance (a part that was moved, a pad that changed its net), those tracks
+    and vias are taken out and the router joins what is left (since 2026-12-08; a net with more than a quarter of its
+    copper hit, or every such net with COSTASLINK_RESUME_WHOLE=1, is taken out whole and routed again, as before). The
+    buses stay as the planned stage lays them here (since 2026-12-08; see moved_bus below).
+
+    The saved board must be a route as gen/board.py wrote it, not one tools/final_checks.py has been over:
+    tools/rail_pours.py and tools/widen_heavy.py change the supplies' copper on In4 after routing (2026-12-08, Prompt
+    63: four resumes from the shipped board, build/fanR1 to fanR4, each ended with nets in pieces or shorts).
 
     For the same placement. On a changed one it is no substitute for a route (build/resumeX5c, 57 parts moved: 126
     nets routed again on a full board, three left in pieces, and 22 shorts where a bus kept from the file met a
@@ -1685,7 +1692,12 @@ def resume_from(R, path, nets, kind):
     # vias planned round it; the saved board's bus runs to where the pad was. (2026-11-27, build/resumeY2c: a
     # regulator and its bead moved 2.5 mm, the saved 3.8 V bus was put back, and eight of the new ground vias stood
     # on it.) What was routed round the old bus and now meets the new one is found by the check below.
-    moved_bus = {n for n in BUSES if nchanged.get(n)}
+    # (2026-12-08, Prompt 63) Every bus now stays as the planned stage has just laid it, its pads moved or not: with
+    # parts moved near a bus whose own pads stayed, the planned stage lays it (and the fan-out and ground vias round
+    # it) a little differently, and the saved copy put back over that crossed the 3.8 V and 5.5 V buses on In4 and
+    # stood on other nets' vias (build/fanR2, build/fanR3: 30 shorts). On an unchanged placement the two copies are
+    # the same, so nothing is lost.
+    moved_bus = set(BUSES)
     todo = [n for n in todo if n not in moved_bus]
     have = {}
     for net in todo:
@@ -1742,13 +1754,14 @@ def resume_from(R, path, nets, kind):
     # what no longer fits the board as it now is
     g = R.g
     again = []
+    hits = {}
     for net in add:
         if net in BUSES:
             continue
         ids = [i for i in R.by_net.get(net, []) if R.items[i].routed and R.items[i].what != "dead"]
         R.lift(net)
         try:
-            hit = False
+            hit = []
             for i in ids:
                 it = R.items[i]
                 sh = it.shape
@@ -1762,14 +1775,24 @@ def resume_from(R, path, nets, kind):
                     cen = g.shape_cells(("disc", sh[1], sh[2], 0.0), 0.0)
                     lays = list(range(RR.NL))
                 if any(g.g[(L, cls)][k] for L in lays for k in cen):
-                    hit = True
-                    break
+                    hit.append(i)
         finally:
             R.drop(net)
         if hit:
             again.append(net)
+            hits[net] = (hit, len(ids))
+    # (2026-12-08, Prompt 63) Only the tracks and vias that no longer fit are taken out, and the router joins what is
+    # left; a net with more than a quarter of its copper hit is taken out whole, as before. Taking a whole net out for
+    # one track that a moved part now crosses had left 3V3_D in pieces: its every track went, and the pass that
+    # followed could not reach two expander pins in pockets the first route had threaded (build/fanR1).
+    whole = os.environ.get("COSTASLINK_RESUME_WHOLE") == "1"
     for net in again:
-        R.rip(net)
+        hit, n = hits[net]
+        if whole or 4 * len(hit) > n:
+            R.rip(net)
+        else:
+            for i in hit:
+                R._kill(i)
     redo = [n for n in todo if (n in fresh or n in again) and R.unrouted(n)]
     for net in sorted(redo, key=lambda n: (not is_fast(n), span(R, n))):
         widths, kw = SPEC[net]
@@ -2120,7 +2143,7 @@ def build(board, fps, data):
         rn, rc, ragain = resume_from(R, os.environ["COSTASLINK_RESUME"], nets, kind)
         left = sorted(n for n in nets if n != "GND" and R.unrouted(n))
         say("copper: the routes of %d nets (%d tracks and vias) taken from %s; %d no longer fitted the board and were "
-            "routed again%s; %d nets with most of their pads moved routed afresh%s, %d with a pad moved kept and left "
+            "routed again (only their tracks that no longer fit, but a net with more than a quarter of its copper hit)%s; %d nets with most of their pads moved routed afresh%s, %d with a pad moved kept and left "
             "to be joined; in pieces now: %s" % (
                 rn, rc, os.path.relpath(os.environ["COSTASLINK_RESUME"]), len(ragain),
                 (" (" + " ".join(ragain[:40]) + ")") if ragain else "", len(resume_from.fresh),

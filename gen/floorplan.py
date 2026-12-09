@@ -75,8 +75,9 @@ CONN_CLEAR_X = 13.9
 KEEP = [(3.2, 8.3, CONN_CLEAR_X, 60.3)] + [(x - 1.7, y - 1.7, x + 1.7, y + 1.7) for x, y in (std(8.9, 7.31), std(11.95, 61.69))]
 # two labels' places, kept from parts (Prompt 54: REF IN's had been under a chip, and the parts that left the space
 # under the DC jack for its label were replaced by others drifting in): REF IN's three lines beside its jack, where
-# the identity EEPROM stood before it went to the back; DC IN's two under its jack, where its diode stood
-KEEP += [(103.2, 9.0, 113.4, 13.7), (106.3, 39.45, 119.4, 43.4)]
+# the identity EEPROM stood before it went to the back. (DC IN's two under its jack, where its diode stood, went to the
+# fan's header in Prompt 63: the one place on the board's edge 6 mm wide between two jacks' bodies.)
+KEEP += [(103.2, 9.0, 113.4, 13.7)]
 # (the transmit bus's lane is added to it below, once the bus is defined)
 
 # The receive baseband, placed by hand and fixed (the latency path and the board's most sensitive nets).
@@ -325,7 +326,17 @@ A = {
     # ---- REF IN's squarer, REF OUT's buffer, 1 pps in ----
     "U650": (107.2, 19.5, 0, "F"), "U670": (79.5, 26.0, 0, "F"), "U680": (107.2, 48.5, 0, "F"),
     # ---- power over the carrier's edge ----
-    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (106.0, 34.0, 0, "F"), "D350": (110.0, 41.4, 0, "B"),
+    # (U350 0.85 mm west of where it stood until Prompt 63: the 2.7 mm between it and the jack carries the jack's
+    # label on end, its old place under the jack being the fan header's)
+    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (105.15, 34.0, 0, "F"),
+    # the jack's diode on the back, on end just west of the fan header's pins, its anode (12V_JACK) north toward the
+    # jack's centre pin (it lay east-west under the gap that is now the header's)
+    "D350": (106.1, 41.0, 270, "B"),
+    # the fan's header (Prompt 63) on the top, between the DC jack's body and the 1 pps jack's, its four pins along the
+    # edge, pin 1 (ground) west: a fan's plug stands in the 6.2 mm between the two bodies with 0.6 mm each side
+    "J1400": (110.0, 42.42, 90, "F"),
+    # its eFuse on the back just west of the jack's diode and TVS, beside the 12 V bus and the header
+    "U1400": (104.0, 46.6, 0, "B"),
     "U320": (96.0, 28.0, 0, "F"), "U330": (96.0, 42.0, 0, "F"),
 }
 for _r, _y in CMP_Y.items():
@@ -352,7 +363,7 @@ for _r, _y in DET_Y.items():
 #        gap), the placer dropped it 3.8 mm south into the trigger drivers' row, and a trigger line ran under its
 #        body between its two rows of pads; FMC_SCL and FMC_SDA failed on every board routed that way.
 FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
-         "J680",
+         "J680", "J1400", "U1400",
          # the receive end and its LO, placed part by part (an anchored passive is otherwise only a first guess, and the
          # legalizer moved these out of the chips' fan-out bands, stranding the 50 ohm lines: 2026-11-26)
          "U500", "U850", "T850", "C850", "C851", "C515", "C516", "L501", "L502", "U520", "C535", "C536", "L521", "L522", "U840", "C835",
@@ -511,13 +522,29 @@ CELLS = {"U320": _buck(2), "U330": _buck(3),
          "U840": {"C843": ("1", +1, 0, +4.15, -0.25, "B")},
          # the DC jack's input capacitor between its diode and its fuse, on the top (on the back under the jack it was
          # walled in by the jack's own slots)
-         "U350": {"C350": ("1", 0, +1, -1.0, +5.2)},
+         "U350": {"C350": ("1", 0, +1, -0.35, +5.2),
+                  # (Prompt 63) its limit resistor and dV/dt capacitor on the back east of it, under the strip
+                  # that carries the jack's label
+                  "R352": ("1", 0, -1, +3.25, -1.4, "B"), "C353": ("1", 0, +1, +3.25, +1.2, "B")},
          # the jack's TVS on the back, under and just south of the series diode, its cathode (JACK_IN) west toward
          # the diode's own JACK_IN pad and the eFuse
          # rev B, Prompt 54: the jack's diode and its TVS both on the back under the jack, so that the top below the
          # jack is clear for its label (11-15 V, 3 A, needed only for the antennas' DC); the TVS just south of the
          # diode, its cathode (JACK_IN) west as the diode's is
-         "D350": {"D351": ("1", +1, 0, +6.6, 0.0, "B")},
+         # (Prompt 63: south-west of the diode, which stands on end now west of the fan header's pins)
+         "D350": {"D351": ("1", -1, 0, -4.4, +2.4, "B")},
+         # the fan's eFuse (Prompt 63), all on the back with it: DVDT's, ILM's and ITIMER's parts in a column east of
+         # its east pins (7, 9, 10 north to south on the back), the enable's pull-up west at pin 1, and south of the
+         # IN and OUT bars their 1 uF and the Schottky, the OUT loop short as the sheet asks (tps25947.txt L3914).
+         # (Left to the placer, the small parts went to the top and the Schottky 9 mm away: build/fanP1.)
+         "U1400": {"C1400": ("1", +1, 0, +2.7, -1.25, "B"), "R1401": ("1", +1, 0, +2.7, 0.0, "B"),
+                   "C1401": ("1", +1, 0, +2.7, +1.25, "B"), "R1400": ("2", -1, 0, -2.7, +0.7, "B"),
+                   # the tachometer's pull-up south of the enable's, both from 3V3_D (no room by the header: its
+                   # pins' and the DC jack's leave 1.3 mm between them); west of pins 2 and 3 is the OVLO pin's
+                   # ground via (build/fanR3: with the pull-up there, the fills could not reach that pin)
+                   "R1402": ("2", -1, 0, -2.8, +2.0, "B"),
+                   "C1402": ("1", 0, +1, -0.8, +3.5, "B"), "C1403": ("1", 0, +1, +1.0, +3.5, "B"),
+                   "D1400": ("1", 0, +1, +3.2, +4.6, "B")},
          # the identity EEPROM on the back (Prompt 54) with its own four parts beside its pins, also on the back: 3P3VAUX's
          # 100 nF at pin 8, the write-protect pull-down at pin 7, the address resistors at pins 1 and 2
          # the self-test switch's V2 pull-down on the top just south-west of pin 3, where it stood on the clean boards

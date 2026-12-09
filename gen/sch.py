@@ -45,7 +45,7 @@ FOOT = {("R", "0402"): "Resistor_SMD:R_0402_1005Metric", ("R", "0603"): "Resisto
         ("FB", "0603"): "Inductor_SMD:L_0603_1608Metric", ("FB", "0402"): "Inductor_SMD:L_0402_1005Metric",
         ("L", "0402"): "Inductor_SMD:L_0402_1005Metric", ("L", "0603"): "Inductor_SMD:L_0603_1608Metric",
         ("L", "4020"): "Inductor_SMD:L_Changjiang_FNR4020S",       # a shielded 4 x 4 x 2 mm power inductor
-        ("D", "SMA"): "Diode_SMD:D_SMA", ("D", "SOD-123F"): "Diode_SMD:D_SOD-123F",
+        ("D", "SMA"): "Diode_SMD:D_SMA", ("D", "SOD-123F"): "Diode_SMD:D_SOD-123F", ("D", "SOD-123"): "Diode_SMD:D_SOD-123",
         ("L", "1008"): "Inductor_SMD:L_1008_2520Metric",
         ("R", "0805"): "Resistor_SMD:R_0805_2012Metric", ("R", "1206"): "Resistor_SMD:R_1206_3216Metric",
         ("LED", "0603"): "LED_SMD:LED_0603_1608Metric",

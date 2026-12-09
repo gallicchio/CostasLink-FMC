@@ -49,6 +49,21 @@ def dc_jack():
                     cite="OWLternatingCurrent gen/footprints.py (from the maker's drawing)", desc="auxiliary 12 V input")
 
 
+def fan_header():
+    """A 60 to 80 mm 12 V fan's plug (Jason, Prompt 63): a plain 1 x 4 pin header, 2.54 mm, vertical, on the top
+    (hanxia HX PZ2.54-1x4P ZZ, JLCPCB C32713270). A PC fan's 3-pin plug goes on pins 1 to 3 and a 4-pin plug on all
+    four: 1 ground, 2 +12 V, 3 the fan's tachometer (open collector), 4 PWM, left open, so that a 4-pin fan runs at
+    its own full speed. Unkeyed, where a PC board's fan header has a wall: a plug put on the wrong way round finds no
+    supply between its own ground and +12 V pins (only the tachometer's 10 k pull-up or nothing), so the fan does not
+    run; the silkscreen marks pin 1, ground."""
+    return PartType("FAN 12V", [Pin(1, "GND", GND), Pin(2, "12V", PWR), Pin(3, "TACH", ANA), Pin(4, "PWM", NC)],
+                    mpn="HX PZ2.54-1x4P ZZ", lcsc="C32713270",
+                    footprint="Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical", prefix="J",
+                    supplies={"12V": dict(vmin=None, vmax=None, absmax=1e9, cite="a connector")}, provisional=False,
+                    cite="JLCPCB C32713270; the PC fan's pin order (Intel's 4-wire fan specification)",
+                    desc="fan header, 12 V")
+
+
 # ---- the FMC connector ----
 # What the carrier's FPGA does on a user pin, for both I/O families in the lab (docs/research/FMC_FACTS.md
 # section 6): LVCMOS18 on a ZCU102, LVCMOS25 on a ZC706 or ZedBoard. 0.68 and 0.28 of VADJ cover both families'

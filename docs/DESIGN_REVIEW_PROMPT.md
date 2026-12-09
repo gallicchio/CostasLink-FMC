@@ -269,7 +269,8 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 
 ## Stage 6: power integrity, thermal and isolation
 
-- **The 12 V budget:** `docs/MODEL_CHECKS.md` puts the typical draw at 852 mA and 10.2 W from the FMC's 12P0V, against
+- **The 12 V budget:** `docs/MODEL_CHECKS.md` puts the typical draw from the FMC's 12P0V at 934 mA with an 80 mA fan
+  on the fan header J1400 (853 mA and 10.2 W without one; DESIGN_NOTES 19.5), against
   the connector's 1 A and the standard's 10 W for a module: over on typical figures before any maximum. Work out the
   maximum (each part's data-sheet maximum, the PA at full drive, the trigger drivers switching, the bucks' efficiency at
   their real loads), what each carrier actually supplies on 12P0V, and what would bring it inside (the 8 V PA LDO's

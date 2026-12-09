@@ -1,10 +1,10 @@
 {
  "board": "hardware/CostasLink-FMC.kicad_pcb",
  "covered_when_fitted": [],
- "dots": 35,
- "looked_at": 106,
- "marked": 88,
- "need": 88,
+ "dots": 37,
+ "looked_at": 109,
+ "marked": 91,
+ "need": 91,
  "none": [],
  "parts": {
   "D1000": {
@@ -79,6 +79,14 @@
    "side": "F",
    "verdict": "mark"
   },
+  "D1400": {
+   "footprint": "D_SOD-123",
+   "mark_mm2": 0.382,
+   "pin1": "1",
+   "seen_mm2": 0.382,
+   "side": "B",
+   "verdict": "mark"
+  },
   "D350": {
    "footprint": "D_SMA",
    "mark_mm2": 0.73,
@@ -102,6 +110,14 @@
    "seen_mm2": 0.0,
    "side": "B",
    "verdict": "its pads fit one way only"
+  },
+  "J1400": {
+   "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+   "mark_mm2": 0.98,
+   "pin1": "1",
+   "seen_mm2": 0.678,
+   "side": "F",
+   "verdict": "mark"
   },
   "J350": {
    "footprint": "BarrelJack_XKB_DC-005-5A-2.0_Horizontal",
@@ -325,6 +341,14 @@
    "pin1": "1",
    "seen_mm2": 0.26,
    "side": "F",
+   "verdict": "mark"
+  },
+  "U1400": {
+   "footprint": "Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm",
+   "mark_mm2": 0.26,
+   "pin1": "1",
+   "seen_mm2": 0.26,
+   "side": "B",
    "verdict": "mark"
   },
   "U200": {
@@ -857,6 +881,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 323,
+ "references_not_printed": 333,
  "references_printed": 375
 }

@@ -30,8 +30,8 @@ What the order page asks, and what this board needs:
 
 | option | set to | why |
 |---|---|---|
-| assembly side | both sides | 345 of the 683 parts are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 | the back carries 345 parts |
+| assembly side | both sides | 351 of the 694 parts are on the back, the FMC connector among them |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 | the back carries 351 parts |
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
@@ -39,6 +39,7 @@ What the order page asks, and what this board needs:
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
 | consigned parts | none | |
+| through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
 
 ## Before paying
 

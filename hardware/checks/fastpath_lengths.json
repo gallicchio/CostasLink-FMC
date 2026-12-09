@@ -70,9 +70,9 @@
   },
   {
    "net": "I_INP",
-   "mm": 3.8,
+   "mm": 4.2,
    "vias": 0,
-   "ps": 23
+   "ps": 26
   }
  ],
  "baseband amplifiers to their output resistors": [

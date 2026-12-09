@@ -16,7 +16,7 @@ checksum. It holds:
 | board information | Jason Gallicchio and Claude; CostasLink-FMC; the serial; CostasLink-FMC rev B; the date of manufacture |
 | DC load, P1 VADJ (output 0) | 1.80 V nominal, **1.71 to 2.62 V accepted**, up to 100 mA |
 | DC load, P1 3P3V (output 1) | not used: 0 mA |
-| DC load, P1 12P0V (output 2) | 12.0 V (11.4 to 12.6 V), up to 1 A (852 mA typical) |
+| DC load, P1 12P0V (output 2) | 12.0 V (11.4 to 12.6 V), up to 1 A (853 mA typical; about 0.93 A with a fan on J1400) |
 | VITA 57.1 FMC main definition | single width, LPC on P1, no P2, clocks from the module to the carrier, 68 bank A signals |
 
 From that range a ZCU102 (VADJ 1.2, 1.5 or 1.8 V) can only pick 1.8 V. The module's parts are checked at 1.8 and

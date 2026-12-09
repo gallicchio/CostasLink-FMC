@@ -1097,9 +1097,10 @@ def labels(board, parts):
 
 def verify_jacks(parts):
     """Room for a torque wrench (Jason, Prompt 12): every SMA's centre pin at least its pitch from every other jack's;
-    every vertical jack in a row of at most two, so each has an open side."""
+    every vertical jack in a row of at most two, so each has an open side. (The fan's pin header, J1400, is no jack:
+    its plug is pushed on, no wrench.)"""
     probs = []
-    jacks = [(r, p) for r, p in parts.items() if p.d["prefix"] == "J" and r != "J101"]
+    jacks = [(r, p) for r, p in parts.items() if p.d["prefix"] == "J" and r not in ("J101", "J1400")]
     for i, (a, pa) in enumerate(jacks):
         for b, pb in jacks[i + 1:]:
             vert = "Vertical" in pa.d["fp"] and "Vertical" in pb.d["fp"]

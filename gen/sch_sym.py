@@ -93,6 +93,9 @@ A["MAX2871"] = dict(
     right=[N, "13"] + gap(7) + ["12"] + gap(3) + ["14", "15"] + gap(4) + ["19", N, "23", N, "24"],
     top=["4", "6", "10", "28", "32", "17", "16", "26"], top_pitch=5.08,
     bottom=["8", "9", "27", "31", "21", "18", "11", "33"], bottom_pitch=3.81)
+# The fan header (gen/lib.py fan_header): +12 V on top, the tachometer below it with room for its pull-up, PWM
+# (open) under that, ground at the bottom
+A["FAN 12V"] = dict(w=12.7, left=["2", N, N, "3", N, "4"], bottom=["1"])
 # TPS259470A: an eFuse. The supply through it left to right, its three programming pins underneath.
 A["TPS259470A"] = dict(w=40.64, left=["5", N, N, "1"] + gap(5) + ["2"], right=["6", N, N, "4", N, N, N, N, "3"],
                        bottom=["7", "9", "10", "8"], bottom_pitch=10.16)
