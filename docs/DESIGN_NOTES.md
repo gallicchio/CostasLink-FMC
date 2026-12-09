@@ -1373,8 +1373,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] C3. The ADC's channels exchanged (I on B, Q on A) if that lets its two input pairs run without crossing;
   the pairs laid as pairs.
 - [x] C4. The detector jacks' 50 ohm terminations: 62.5 mW parts under a label that reads -2 to +5 V.
-- [ ] C5. The RF chains' shortfall toward 5.0 GHz (the one gate not met): match values searched for with the
-  as-laid model, on this machine's cores.
+- [x] C5. The RF chains' shortfall toward 5.0 GHz (the one gate not met): match values searched for with the
+  as-laid model, on this machine's cores. Done 2026-12-08 (`sim/aslaid/match_search.py`, every candidate a part
+  with its maker's measured file): no value helps without a cost at 5.8 GHz; the makers' values stay and the gate's
+  FAIL stands, explained below under "C5, searched".
 - [x] C6. The first LNA's supply: section 13 has the gain blocks on the 5.5 V switcher bus through beads, section 10
   on the receive LDO. What the model has, and whether it is right.
 - [x] C7. RX IN's limit is +16 dBm and the module's own TX OUT gives +20: a cable from one jack to the other.
@@ -1396,7 +1398,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [ ] L4. Section 17.10's "still to change before the next route from scratch".
 - [x] L5. The pair check also to measure each pair's distance to other copper and the ground via beside each
   signal via (18.3 rule 7).
-- [ ] L6. The reference's copper against the transmit baseband after the buffer and the switch moved (PLAN 3.7).
+- [x] L6. The reference's copper against the transmit baseband after the buffer and the switch moved (PLAN 3.7).
+  Met from B15 on: the reference nets are laid in the early frozen pass with a 0.55 mm halo from the baseband, and
+  `tools/ref_clear.py` gates 0.5 mm (rev A's REVB row 5).
 - [x] L7. A plain run of the generator makes the shipped board (18.8 open 4). Done 2026-12-02: build/routeB5, commit
   cc66ca3 run plain, 61 minutes, 0 nets in pieces, KiCad's DRC no error and nothing unconnected; it is the shipped board.
 - [-] The I nodes stay tapped at the bars' south ends (18.6: the north tap arrives no sooner and spreads the four
@@ -1474,6 +1478,24 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - C5: not done: re-tuning the match needs the makers' measured S-parameters for every candidate value, and the files
   are those of the parts fitted. `sim/aslaid/cascade.py` on the board of d482f7c: receive 1.7 dB short of the
   makers' circuits less the line at 5.2 GHz, transmit 2.9 dB at 5.1 GHz, both within 0.2 to 0.6 dB at 5.8 GHz.
+- C5, searched (2026-12-08, the board of 2b5f059). `sim/aslaid/match_search.py` varies each matching part over
+  Murata's measured GJM1555 and LQW15AN values (receive: the antenna choke, both gain blocks' input shunts, the
+  blocks, the balun's two capacitors; transmit: every block, the driver's input shunt, the PA's input shunt C774, its
+  output place C775), each alone and then by coordinate descent. Receive: no part moves the band's worst point by
+  more than 0.1 dB. Transmit: only C774 counts, and it trades one end for the other:
+
+  | C774 | 5.0 GHz | 5.2 | 5.5 | 5.8 | 6.0 | short of the floor, worst |
+  |---|---|---|---|---|---|---|
+  | 0.3 pF (the maker's) | 33.7 dB | 34.1 | 35.3 | **34.0** | 34.2 | 2.9 dB at 5.1 GHz |
+  | 0.1 pF | 34.6 | 34.8 | 35.2 | 33.3 | 33.2 | 2.0 at 5.1 |
+  | unfitted | 34.8 | 35.1 | 35.1 | 32.9 | 32.7 | 1.7 at 5.1 |
+
+  The shortfall is against the makers' circuits at the pins, which peak near 5.2 GHz (transmit 37.6 dB at 5.2 and
+  34.4 at 5.8, a 3.4 dB spread over 4.9 to 6.0 GHz). The same circuits with ideal 50 ohm lines of the board's path
+  lengths lose that peak to the stages' standing waves (transmit spread 1.6 dB; receive 36.0 dB at 5.0, 0.5 above as
+  laid). As laid both chains are flatter than the makers' at the pins: receive 34.9 to 36.1 dB over 4.9 to 6.0 GHz,
+  transmit 33.7 to 35.3. The makers' values keep the most gain at 5.8 GHz, the link's carrier, and the attenuator in
+  each chain sets its level, so the low end costs margin, not function. The chains' gate still prints FAIL on it.
 - S2, as an estimate only: the model carries typical currents (852 mA, 10.2 W from 12P0V). The part files do not yet
   carry each data sheet's maximum; at the usual 10 to 25 % of a maximum over a typical figure for the RF parts that
   draw most (the two synthesizers, the demodulator and modulator, the PA), the draw would be 0.95 to 1.05 A, at or

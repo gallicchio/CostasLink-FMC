@@ -141,8 +141,9 @@ Each chain is simulated whole on the routed copper: every passive and amplifier 
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, less the
 line the board needs between them; the target is within 1 dB. At 5.8 GHz the receiver is 0.2 dB under and the
 transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.8 dB, the transmitter by 2.9 dB at the
-worst): the amplifiers' gain peak near 5.2 GHz is not reproduced. An attenuator sets each chain's level, so this costs
-margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
+worst): the amplifiers' gain peak near 5.2 GHz is not reproduced, and as laid both chains are flatter than the makers'
+circuits. A search over the matching parts' values found none that lifts 5.0 GHz without losing gain at 5.8. An
+attenuator sets each chain's level, so this costs margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
 
 ## The antenna jack, by 3D field solve
 

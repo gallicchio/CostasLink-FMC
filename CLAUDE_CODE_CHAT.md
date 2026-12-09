@@ -1860,3 +1860,37 @@ B14 each failed on something different and new, found by looking at the routed c
 narrowed from several gates to one; B15 met every gate but C5. Tactic from here, if a route fails again: route four
 to six variants at once on this machine's 32 cores (the router uses one), and lay by hand in the planned copper any
 net that keeps failing in one place, as the LO and drive pairs are.
+
+## Prompt 58 (2026-12-08)
+
+> What does "row 49" refer to? How bad is the "5 GHz chain shortfall (C5)"?
+
+### Response notes
+
+Row 49 is rev A's finding that its transmit synthesizer reached its receiver; rev B has separate synthesizer rails
+and regulators, and the open part is the shield cans' clip footprints (Prompt 52: only where the routed board has
+room). C5, on build/routeB15's model: receive 1.7 dB short at 5.0 GHz, 1.8 at 5.2 (the worst), 0.2 at 5.8, better
+at 6.0; transmit 2.7 short at 5.0, 2.9 at 5.1, none from 5.5 up. Nothing at 5.8 GHz; at 5.0 GHz up to about 3 dB
+less transmit power if the transmit attenuator has no headroom. A model's figure, unchanged since the shipped
+board before; the plan was a search of the matching parts' values with the as-laid model.
+
+## Prompt 59 (2026-12-08)
+
+> Take all the machine time you need (within reason for the next few days). I'm still waiting to hear from
+> collaborators if the Pockels Driver outputs and single-photon detector inputs are exactly what they want,
+> electrically. But spend the next few days finalizing the RF layout and doing any reasonable set of checks to get
+> this ready to fabricate at JLCPCB if my collaborators give the go ahead.
+
+## Prompt 60 (2026-12-08, during Response 59)
+
+> Keep going until this round is done, but in the future, save cores for general use and the DroneChirp agent.
+
+## Prompt 61 (2026-12-08, during Response 59)
+
+> Also, run everything at the lowest priority in the future. And nice the current set of tasks.
+
+### Response notes
+
+The receive chain's sensitivity pass (31 processes) reniced to 19 with idle I/O, each process checked to be this
+project's before it was touched. sim/aslaid/match_search.py now sets its own nice to 19 and uses 6 processes; every
+long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
