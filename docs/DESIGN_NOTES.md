@@ -1478,7 +1478,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   shipped board, 2026-12-02: 6 of 6 caught their fault.) (17.10, 18.8: four gates
   have been found passing what they did not measure.)
 - [x] G2. The check scripts that `tools/final_checks.py` does not run: run, mended or removed.
-- [ ] G3. ~/OpticsPCBs/CLAUDE_PCB.md gone through rule by rule against this board.
+- [ ] G3. ~/OpticsPCBs/CLAUDE_PCB.md gone through rule by rule against this board. Gone through on 2026-12-01
+  (19.2) and again on 2026-12-09 for the lessons added since (DroneChirp-TXR's and this board's): rows 9, 12, 18 and
+  20 (a draft) closed that day, 6 measured, and 2, 7, 10, 14, 17 and 21 found done earlier and marked; two new gates (`tools/mask_dams.py`, `tools/pair_polarity.py`), launch_check's zero case (row 42). Still
+  open: rows 1, 5, 6 and 24 in part; 22 and 26 (Jason's); 25; and the low ones, 29 to 44. Row 20 as a draft.
 
 **Where each stands** (2026-12-01, as the rev B route ran):
 - C1 to C4: in the model (`gen/blocks.py`, `gen/blocks2.py`) and laid: CMP_EN gates the 2.5 V regulator and the
@@ -1680,35 +1683,35 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 
 | # | lesson | state |
 |---|---|---|
-| 1 | the RF layout gates measured on the routed board (fences, shunt vias, chokes, supply networks) | to do: `sim/aslaid/gates.py` and `pdn.py` are rev A's, never run here; port them and run them from final_checks |
-| 2 | width for current, vias for current | rail gate fails on a rail it cannot measure (done); a width-and-current gate to write and run on the route |
+| 1 | the RF layout gates measured on the routed board (fences, shunt vias, chokes, supply networks) | partly (2026-12-09): `tools/rf_width.py`, `tools/ref_plane.py` and pair_check's return vias (92, none without ground within 1.5 mm) gate the 50 ohm lines; the supply networks by circuit (S3); rev A's `sim/aslaid/gates.py` (fences, shunts, chokes) and the as-laid `pdn.py` not ported |
+| 2 | width for current, vias for current | done: `tools/rail_drop.py` judges every track and via at the summed current beyond it (IPC-2221), `tools/widen_heavy.py` widens what is over (2026-12-02; made to see its neighbours 2026-12-09) |
 | 3 | a TVS where a supply is plugged in on a cable | done: D351, an SMF20A (SOD-123FL, 20 V standoff) at JACK_IN |
 | 4 | an inverted arm is a mirror: re-derive every sign | done: 16.1, and INTERFACES.md (channel B = -I; the arms were said to be inverted and are not) |
-| 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
-| 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
-| 7 | in stock is not free to order | the ADL5380: 3 in stock on 2026-12-02 (6 the evening before, 18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
+| 5 | fit the maker's drawing to every footprint; fail on unread parts | partly: `mfg/footprint_check.py` (rev A's) fits JLCPCB's land pattern for each code to the board's footprint, and the release places it as the CPL says; the makers' own drawings are fitted by hand for the RF parts and the end launch (APPLICATION_FACTS_RF.md), not by a gate |
+| 6 | ground, never a supply, under accurate analog lines | measured 2026-12-09, not yet changed: the nets named (`gen/netclass.py` QUIET_PATTERNS, 67); on In5 (In6's ground 0.2 mm on one side, In4's supplies on the other) 295 mm of them run under supply copper, 199 mm of it the post-route pours, 95 mm the rails' own tracks (the ADC's inputs 52 mm, VCXO_VC 9 mm). Cutting the pours back 0.4 mm from them was tried and reverted: the cuts left pieces of pour that KiCad's island removal takes at the next refill (3P3VAUX's 213 mm2 along the edge, its EEPROM then 820 mOhm), and the pass's own fill does not see it. To do with the pour pass tested by a refill of its output |
+| 7 | in stock is not free to order | the ADL5380: 3 in stock on 2026-12-02 (6 the evening before, 18 in October), 0 on 2026-12-08, 2 needed; noted in ORDER_NOTES (Jason: his timing); the release now lists every code short on the day (done) |
 | 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded: dropped, no room (19.3, 2026-12-08); C8 done; S3 done (2026-12-09) |
-| 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
-| 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |
+| 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's rules run with all eight unfitted places fitted (C775, C860 to C862, C870 to C872, R680): nothing new in any power state (2026-12-09, done) |
+| 10 | prove every gate can fail | done: G1 (`tools/gate_selftest.py`, 6 of 6); each gate written since was tried on a case it must fail (mask_dams at 0.16 mm, 2026-12-09) |
 | 11 | each RF net's length against its shortest path | done: detour_check takes netclass.RF_NETS and no longer the diode's D_SMA (the committed board: 0 RF nets detoured) |
-| 12 | every pair's polarity, connector to chip, through series parts | to do |
+| 12 | every pair's polarity, connector to chip, through series parts | done 2026-12-09: `tools/pair_polarity.py` (in final_checks) follows each of the 23 pairs on J101 through its series parts and arrays: every leg as documented (the 13 comparators' P on OUT-, the signal being on IN-); fails 13 of 23 if that swap is not documented |
 | 13 | fiducials on each assembled side; panel rails | done: three on each side; ORDER_NOTES asks for rails on the long edges only |
-| 14 | the end-launch slot is a thickness requirement; impedance table | ORDER_NOTES: thickness note, stencil, nitrogen (done); an impedance table in the release to do |
+| 14 | the end-launch slot is a thickness requirement; impedance table | ORDER_NOTES: thickness note, stencil, nitrogen (done); impedance control on the stack JLC08161H-7628, the lines and their targets in this file and `gen/stack.py` (JLCPCB's form asks only for the stack; done) |
 | 15 | gate a part's supply and what drives its inputs | done (C10, the model's `_backpower`) |
 | 16 | every shunt's signal pad nearer its chip, checked after placing | done: the placer's model of the back mirrors y where KiCad mirrors x and turns, so back-side parts at 0 or 180 degrees stood reversed (58 of 132); `face_pins()` turns them on the written board, and cell_pads.py judges every shunt |
-| 17 | a ground via within about 1.5 mm of every layer change | the generator now places return vias for every fast and RF net (done); a gate for it to do |
-| 18 | a keep-out round a sensitive input | to do: the detector inputs against the trigger and switch nets |
+| 17 | a ground via within about 1.5 mm of every layer change | done: the generator places return vias for every fast and RF net, and `tools/pair_check.py` counts them (92 vias, 0 without a ground via within 1.5 mm for RF, 2.5 mm for fast) |
+| 18 | a keep-out round a sensitive input | measured 2026-12-09: no trigger or switching net runs beside a detector input on any layer; the nearest are DETA_IN's and DETB_IN's vias, 0.22 and 0.32 mm from a trigger line on In2 where each passes (no parallel run within 0.5 mm). No change |
 | 19 | test access (MMCX for monitors, rails at a glance) | decided (Prompts 52, 53): no jacks; the telemetry ADC's 16 channels ranked by use (11 for operation, 5 for bring-up); 5V0_A and 3V3_CMP took the two switcher buses' channels; 3V3_PLL_RX/TX, 1V8_ADC, 2V5, N2V5 and the buses are probed at their capacitors |
-| 20 | a bring-up plan, a connector test each, the experiment's gateware first | to do: docs/BRINGUP.md |
-| 21 | a gate fails on what a carrier enforces; budget in the worst state | to do: S1, S2 at maximum figures as an error |
+| 20 | a bring-up plan, a connector test each, the experiment's gateware first | done as a draft 2026-12-09: `docs/BRINGUP.md` (no shorts, the jack alone, the carrier and VADJ's rails, telemetry's 16 channels with their expected readings, each connector once), then the system's order in `docs/EXPERIMENT_SETUP.md` 2; to be corrected at the bench |
+| 21 | a gate fails on what a carrier enforces; budget in the worst state | done: S1, S2 (`sim/budget_max.py`: 1.02 A at maximum, over the FMC's 1 A, so the DC jack; 1.12 A with a fan) |
 | 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); the root sheet to decide |
 | 23 | the vendor's low-pass at the PA | decided (Prompt 52): a harmonic estimate recorded against the licence when it is known; no filter added |
-| 24 | extract and refit; vary the board as well as the parts | to do: the makers' S-parameter kits on TO_FETCH (C5) |
+| 24 | extract and refit; vary the board as well as the parts | partly: S6 varied the as-laid model's assumed device phases (up to 1.8 dB at 4.9 to 6.0 GHz); the makers' S-parameter kits on TO_FETCH (C5, item 20) |
 | 25 | one relation per row, enforced; labels against the model | to do |
 | 26 | an overhang hung from its connector needs a bracket | to do: a line, and a person item |
 | 27 | trace every path; stale tools; the review brief | done: D5 (2026-12-09) |
 | 28 | the makers' application circuits first | done: the gain blocks' NC pads grounded as on the makers' test boards |
-| 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use |
+| 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use; since: 33's date and identity on the silkscreen (Prompts 54, 55; `gen/board_info.py`) done; 36 measured 2026-12-09 (`hardware/pin_distance.json`): 26 of 74 chips have no bypass capacitor within 1 mm of the pin it serves, the farthest 4.2 mm (U640); the two bucks' 100 nF are 2.7 mm from VIN, behind the 10 uF (`gen/floorplan.py` `_buck`), where TI's layout puts them at the VIN and GND pins for EMI: a placement change, so a route from scratch, left for Jason to decide; 42 done 2026-12-09: `tools/launch_check.py` fails unless it measured both end launches (J1300, J1350), a through-hole SMA and a relieved pad (tried: an end launch the board lacks fails it) |
 
 ### 19.3 The module's transmitter in its own receiver: the budget (C8; rev A's REVB rows 10, 47, 49, 54, 57, 70)
 

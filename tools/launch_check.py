@@ -22,6 +22,8 @@ sys.path.insert(0, HERE)
 import board_info as BI
 from sexp import parse, kids, kid, val, num
 
+END_LAUNCHES = {"J1300", "J1350"}          # the antenna jacks (Amphenol RF 132322): every one must be measured
+
 
 def gerber(path):
     """(flashes [(x, y, aperture)], regions [[(x, y), ...]]) in mm."""
@@ -176,6 +178,16 @@ def main(argv):
             pts = [(x, y)] + [(x + sx * (w / 2 - 0.05), y + sy * (h / 2 - 0.05)) for sx in (-1, 1) for sy in (-1, 1)]
             if any(copper_at(parsed["In1_Cu"][1], px, py) for px, py in pts):
                 fails.append("%s.%s: In1 copper under the relieved pad" % (ref, num))
+    # a check that measured nothing fails (CLAUDE_PCB.md, "A check that measures nothing must fail"; DESIGN_NOTES.md
+    # 19.2 row 42): the two antenna jacks are end launches, the rest of the SMAs through-hole, and the chains' pads
+    # are relieved; a footprint renamed, or a layer missing from the gerbers, must not pass as "nothing wrong"
+    ends = {r["ref"] for r in rows if r["kind"] == "end launch"}
+    if ends != END_LAUNCHES:
+        fails.append("end launches measured: %s, the board's are %s" % (sorted(ends) or "none", sorted(END_LAUNCHES)))
+    if not any(r["kind"] == "through hole" for r in rows):
+        fails.append("no through-hole SMA's centre pin measured")
+    if nrel == 0:
+        fails.append("no relieved RF pad measured")
     out = os.path.join(BI.CHECKS, "launches.json")
     os.makedirs(BI.CHECKS, exist_ok=True)
     json.dump(dict(gerbers=os.path.relpath(gdir, ROOT), rows=rows, relieved=nrel, failures=fails), open(out, "w"), indent=1)

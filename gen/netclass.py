@@ -49,3 +49,18 @@ REF_FROM_TXBB = 0.5         # mm, copper edge to copper edge, on one layer or ac
 
 def is_txbb(net):
     return any(_re.match(p, net or "") for p in TXBB_PATTERNS)
+
+
+# The accurate analog nets: ground, never a supply, beside them (~/OpticsPCBs/CLAUDE_PCB.md, "Ground"; DESIGN_NOTES.md
+# 19.2 row 6). On In5 a line has In6's ground on one side and In4, the supplies' layer, on the other, each 0.2 mm away:
+# where In4 is a rail's pour, half the line's return current runs on the rail. Named for that measurement; keeping the
+# pours QUIET_BAND mm off them was tried in tools/rail_pours.py and reverted (the cuts left pieces KiCad's island
+# removal takes at the next refill: DESIGN_NOTES.md 19.2 row 6).
+QUIET_PATTERNS = [r"^ADC_[AB][PN]$", r"^ADC_(VREF|VCM)$", r"^VCXO_VC$", r"^VC_(ANA|DAC|SW)$", r"^VREF_VC$",
+                  r"^INT_(SUM|REF)$", r"^VMID(_DIV|_DRV)?$", r"^[IQ]_(IN[NP]|VOCM)$", r"^TH_\w+$",
+                  r"^DET[AB]_(JACK|DIV|IN)$", r"^DET[AB]_(LO|HI)_(D|DIV|TH|TH_F)$", r"^DAC_REF\d$", r"^TEL_(REF|MUX)$"]
+QUIET_BAND = 0.4
+
+
+def is_quiet(net):
+    return any(_re.match(p, net or "") for p in QUIET_PATTERNS)

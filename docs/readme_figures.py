@@ -605,6 +605,9 @@ def iq_setup(fc=5.8e9):
         S["txd"] = {ax: pick(r"^BB%s[PN]$" % ax) * 1e-3 for ax in "IQ"}
         S["pairs"] = {ax: [through["TX%s%d" % (ax, k)] * 1e-3 for k in range(4)] for ax in "IQ"}
     else:
+        # (until 2026-12-09 tools/fastpath_lengths.py wrote its file before these delays, and this ran silently)
+        print("iq_setup: hardware/checks/fastpath_lengths.json has no transmit pairs' delays through to the divider; "
+              "each pair's delay to its array and the longest node are used instead")
         S["txd"] = {ax: pick(r"^(BB%s[PN]|TX%s_J[PN])$" % (ax, ax)) * 1e-3 for ax in "IQ"}
         S["pairs"] = {ax: [np.mean([ps.get("TX%s%d_%s" % (ax, k, s_), 0) for s_ in "PN"]) * 1e-3 for k in range(4)]
                       for ax in "IQ"}

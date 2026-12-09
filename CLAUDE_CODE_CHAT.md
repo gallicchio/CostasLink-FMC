@@ -2058,3 +2058,27 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 
 > Feel free to look at the other boards in `~/pcbs`, but note that other agents may be changing things.
 
+### Response notes (to Prompts 65 to 68, continued)
+
+- D5: PLAN.md opens with the board's differences from it and settles its status lines; the design notes' stale
+  lines, the simulation plan's chains table and the review prompt's brief, gates and history brought to the board.
+  Commit 34e2700.
+- G3, CLAUDE_PCB.md against the board again (DESIGN_NOTES 19.2):
+  - row 6, ground beside the accurate analog lines: 295 mm of supply copper on In4 stands over the ADC's inputs,
+    the VCXO's control and the thresholds on In5, 199 mm of it the post-route pours. `gen/netclass.py` names those
+    nets (QUIET_PATTERNS). Cutting the pours back 0.4 mm from them passed on a test copy, but the release run
+    failed the rails: 3P3VAUX at 820 mOhm, because KiCad's island removal at the next refill took the pieces the
+    cuts left (213 mm2 to 2). Two further attempts (cuts only where every piece keeps an anchor; a double fill)
+    still disagreed with a refill. Reverted, and the release gates run again on the restored pass. Left open.
+  - row 9: the model's rules with all eight unfitted places fitted: nothing new.
+  - row 12: `tools/pair_polarity.py` (a new gate) follows all 23 pairs from J101 to their chips: as documented.
+  - row 18: no trigger or switching net runs beside a detector input; the nearest are two vias passing.
+  - row 20: `docs/BRINGUP.md`, a first-power-up checklist (a draft from the design files).
+  - row 42: `tools/launch_check.py` now fails if it measures no end launch, no through-hole SMA or no relieved pad.
+  - rows 2, 7, 10, 14, 17 and 21 were done earlier and are marked; rows 1, 5, 22, 24, 25, 26 and the low ones
+    stay open (G3 is not ticked).
+- `docs/readme_figures.py` now says when the trajectories fall back to each pair's delay to its array alone.
+- Lessons added to CLAUDE_PCB.md (not committed): supply pours over the accurate analog lines on the next layer
+  (decide it before routing); KiCad removes a pour's islands only on a fill made after the connectivity knows the
+  fill (test a pour pass by refilling its output); a consumer's fallback hides a producer's missing key.
+

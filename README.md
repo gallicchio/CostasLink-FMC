@@ -304,6 +304,7 @@ is [`sim/lock/carrier_loop.py`](sim/lock/carrier_loop.py).
 
 ## Setting up an experiment with it
 
+The first power-up of a board, rail by rail and connector by connector: [`docs/BRINGUP.md`](docs/BRINGUP.md). Then
 [`docs/EXPERIMENT_SETUP.md`](docs/EXPERIMENT_SETUP.md): where the time goes at a station (every metre of cable route
 costs more than this module), the bring-up order, where the boards go, synchronizing the verifiers without trusting
 the prover, what to calibrate, how to measure latency without fooling yourself, and what rev A's bench taught.

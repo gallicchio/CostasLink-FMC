@@ -97,6 +97,7 @@ def main():
     # every pair laid as a pair: one layer set, equal vias, legs within 0.10 mm, no crossing, most of it coupled
     # (tools/pair_skew.py, which allowed 30 and 40 ps between a pair's legs, is gone with the copper it measured)
     step("every differential pair laid as a pair", [sys.executable, "tools/pair_check.py", BI.PCB], tail=36)
+    step("every pair's legs on the right chip pins, connector to chip", [sys.executable, "tools/pair_polarity.py"], tail=3)
     step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
     step("a solder-mask dam JLCPCB can make between every two nets' pads", [sys.executable, "tools/mask_dams.py", BI.PCB], tail=6)
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
