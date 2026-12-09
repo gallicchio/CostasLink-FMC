@@ -1414,7 +1414,14 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [ ] S2. The 12 V budget at maximum figures against the FMC's 1 A.
 - [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
 - [ ] S4. The reference clock buffer's input edge with the buffer where it now is.
-- [ ] S5. The loop filters' pickup on the routed board.
+- [x] S5. The loop filters' pickup on the routed board. Done 2026-12-08 (`tools/loop_pickup.py`, a report): each
+  synthesizer's charge pump, loop filter and tuning node is 1 to 24 mm of copper, and what runs within 0.5 mm of
+  them is their own quiet nodes (the noise and bias filters, their 3.3 V); the most is CP_TX 0.8 mm beside BBQN at
+  0.40 mm on the back, about 0.016 pF into a node with 390 pF to ground. The analog VCXO loop's summing node,
+  INT_SUM, is 77 mm long by design: R635 sits in the Q amplifier's cell so that its 10 kohm keeps the 62 mm run off
+  Q_AMPP, the latency path's node. Along it, at 0.10 mm on In2, run TRIG2 (20.7 mm), FMC_SCL (13.9) and TRIG0 (9.6):
+  about 1.6 pF in all, so a 3.3 V edge puts some 5 pC on C636's 100 nF, 50 uV on the VCXO's control, which the
+  opposite edge takes back (a few hundredths of a hertz at 25 MHz, on the loop that is not the default). No change.
 - [ ] S6. The as-laid model's assumed device models: which could move a chain by a decibel.
 - [x] S7. The arms' amplifiers into their comparators through 22 ohm; the amplifier's input range from the
   demodulator's 3.2 to 3.8 V common mode; the 2.40 V mid-point's buffer into 1 uF. Calculated:
