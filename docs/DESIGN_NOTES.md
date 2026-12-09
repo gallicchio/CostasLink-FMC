@@ -1589,7 +1589,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 5 | fit the maker's drawing to every footprint; fail on unread parts | to do: port DroneChirp-ECP5's footprint and preview checks |
 | 6 | ground, never a supply, under accurate analog lines | to do: name the nets (ADC inputs on In5, VCXO_VC, DET inputs) and keep In4 ground over them |
 | 7 | in stock is not free to order | the ADL5380: 3 in stock on 2026-12-02 (6 the evening before, 18 in October), 2 needed; noted in ORDER_NOTES (Jason: his timing); a stock gate in the release to do |
-| 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded; C8 and S3 to do |
+| 8 | the isolation budget; supply networks are RF circuits; shield cans | decided (Jason agreed, Prompt 52): unfitted can-clip footprints if the routed board has room, otherwise dropped and recorded: dropped, no room (19.3, 2026-12-08); C8 done; S3 to do |
 | 9 | terminations a generator can burn; DNP parts checked fitted | R650 and R680 now 0.25 W 1206 (done); the model's fitted pass to do |
 | 10 | prove every gate can fail | to do: G1 (gate_selftest.py: more cases, run from final_checks) |
 | 11 | each RF net's length against its shortest path | done: detour_check takes netclass.RF_NETS and no longer the diode's D_SMA (the committed board: 0 RF nets detoured) |
@@ -1639,7 +1639,12 @@ filters are per link and external). The module's part is never to be the limit:
 - **What the board does for it:** separate 5 V regulators for the two chains and separate synthesizer rails, each
   gain block's supply behind its own bead, ground planes on In1, In3 and In6, a return via at every RF via, the two
   synthesizers' references kept off the transmit baseband's layers (rev A's row 5, `tools/ref_clear.py`). The
-  shield cans' clips: where the routed board has room (Prompt 52).
+  shield cans' clips (Prompt 52: where the routed board has room, otherwise dropped and recorded): **dropped**,
+  2026-12-08. A search of every position round each synthesizer, 0.25 mm apart, found no can whose walls miss the
+  parts: DroneChirp's Harwin S03-15100300 (15 x 10 mm) crosses three or four parts wherever it stands (a jack, the
+  modulator, the synthesizers' output inductors and loop-filter parts), and even an 8 x 8 mm can, which would hold
+  the chip alone and not its loop filter or output network, crosses R730 round the transmit synthesizer and L501
+  and L502 round the receive one. A can needs a placement planned for it.
 - **The 2.2 pF places stay unfitted.** 3 dB at 500 MHz for 0.3 ns on the latency path is the wrong trade; the remedy
   is the receive channel filter. They are there if the bench finds a beat near the decision margin.
 - **Not computed:** the leak through the board itself (radiation inside the module, the shared 12 V and ground) has

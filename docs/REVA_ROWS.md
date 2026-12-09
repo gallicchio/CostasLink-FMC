@@ -102,7 +102,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 45 | the carrier's clock for the verifiers | REF OUT, REF IN, 1 PPS in, the reference to the carrier's clock pins | done |
 | 46 | software on the carrier's Linux | software | software |
 | 47 | a second radio near the receiver | DESIGN_NOTES 19.3: 98 dB from TX ANT to RX ANT at 500 MHz apart, mostly the antennas' and an external channel filter's | budget done; system |
-| 49 | the TX synthesizer reaches the receiver | separate synthesizer rails; cans (Prompt 52: clips where room); 19.3's target | partly (cans) |
+| 49 | the TX synthesizer reaches the receiver | separate synthesizer rails; cans (Prompt 52: clips where room); 19.3's target | done; cans dropped, no room (DESIGN_NOTES 19.3) |
 | 50 | the antenna switch block's loss and leak | two antennas, no T/R switch | architecture |
 | 51 | TX ANT's match | end launches by 3D field solve (23 dB return loss); the as-laid chain | done |
 | 52 | the monitor couplers unmeasured | a resistive 1 k pick-off of known factor | done |
@@ -129,4 +129,5 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 
 ## Open, from this table
 
-- **Row 49:** the shield cans' clips, where the routed board has room (Prompt 52).
+- None. Row 49's shield cans were dropped on 2026-12-08: no can, not even 8 x 8 mm, stands round either
+  synthesizer without its walls crossing parts (DESIGN_NOTES 19.3).
