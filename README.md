@@ -44,7 +44,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | 852 mA from the carrier's 12 V (the FMC allows 1 A), 10.2 W typical; or from its own DC jack | |
-| cooling | **air across the card, 2 m/s or more** (a small fan): in still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
+| cooling | **air across the card, 2 m/s or more** (a 60 to 80 mm fan at low speed beside the card): in still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
 | timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; 1 pps; REF OUT to the next module | |
 | detector inputs | 2, either polarity, each with thresholds from 12-bit DACs | |
 | trigger outputs | 4, each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |

@@ -1535,6 +1535,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   too (it may run hotter). So: **a fan across the card, 2 m/s or more**, on the bench and in a box; the README says so.
   Other ways, for Jason to weigh: the PA's bias (R771 / R772 set Iadj at 1.79 V, the maker's 1.7 V; lower is less
   current and less output) or its supply (it runs from 5 to 8 V); a heat spreader over the RF section.
+  Swept 2026-12-08: the PA's lead reaches its 85 C at about 1.2 m/s (25 C room); 0.5 m/s leaves it at 93 C.
+  Turning the PA down does little for the rest of the board, which carries 8.5 of the 9.6 W: at 0.6 W (half its
+  typical) the board's mean falls 2 C, and in still air the PA's lead is still 88 C and the demodulator's board 85 C.
+  So the air is for the whole card: a large fan at low speed beside it does more than a small one over the PA.
   Found on the way: the PA's 1.45 mm paddle had no via (the generator's tab_vias() offered it 2 x 2 at +-0.45 mm
   and found the cells taken), the three gain blocks one each, where Mini-Circuits' layout (98-PL-706) has nine
   plugged vias in it. Without them the PA's lead would reach 116 C in still air and 95 C even at 2 m/s.

@@ -48,6 +48,9 @@ What the order page asks, and what this board needs:
   C579152, ADL5380ACPZ-R7) above all: **none at JLCPCB on 2026-12-08** (3 on 2026-12-02, 18 in October), and nothing
   else fits its place; two boards need 2. If it is still out at the order: JLCPCB's global sourcing for
   ADL5380ACPZ-R7, or consigned parts (bought from a distributor and sent to JLCPCB before the order), as rev A did for
-  its ADI chips. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
+  its ADI chips (Jason decides at the order). Alternatives searched at JLCPCB on 2026-12-08: the only part for 5 to
+  6 GHz in real stock is the HMC525ALC4TR passive I/Q mixer (100, $93), which needs an LO amplifier, about 15 dB more
+  gain and the receive section laid again; the LTC5594 (4 in stock) and LTC5586 (2) are as short as the ADL5380, and
+  nothing else in stock reaches 5.8 GHz. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
   2026-12-02).
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

@@ -1922,3 +1922,29 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 - **S6:** the attenuator's and the modulator's assumed reflection phases could move the chains by up to 1.2 and
   1.8 dB, as much as C5's shortfall; their measured files are on TO_FETCH (d926bb0).
 - Open: S3, S4, L4, D5, G3; Jason's collaborators' answer on the trigger outputs and detector inputs.
+
+## Prompt 62 (2026-12-08)
+
+> When the time comes to actually order, I'll reassess the ADL5380. and either consign the part or look into their
+> global sourcing. Is there no reasonable alternative that is in stock, even if it would mean reworking the board? If
+> this is the best reasonable alternative, I'll worry about this problem closer to ordering time.
+>
+> As for cooling, what are the typical solutions? I can imagine a small, loud, high-pitched fan fitted over the parts
+> that get particularly hot or a large, slower fan over most of the board. What are the options? Are there ones where
+> JLCPCB puts the fan on as part of the assembly? Or I order a relatively inexpensive fan on Amazon and just plug it
+> on and snap it on? Or do these all involve integration with some sort of case and mounting system, which we haven't
+> really delved into?
+
+### Response notes
+
+- **The demodulator's alternatives**, searched at JLCPCB (tools/jlc_api.py, 2026-12-08). In band and in real stock
+  there is only the HMC525ALC4TR passive I/Q mixer (100, $93). It needs an LO amplifier, about 15 dB more gain and
+  the receive section laid again, and it loses rev A's measured baseline. The LTC5594 (4 in stock) and the LTC5586
+  (2) are as short as the ADL5380; the TRF371135 (5, a 7 x 7 mm part with its own baseband filters) was not read
+  further. The ADL5380, consigned or globally
+  sourced, stays the choice; ORDER_NOTES says so.
+- **Cooling.** `sim/thermal.py` swept over air speed and the PA's power. The PA's lead reaches 85 C at about
+  1.2 m/s. At half the PA's power in still air it is still 88 C, and the demodulator's board 85 C. So the air is for
+  the whole card. Answer given: a 60 to 80 mm fan at low speed beside the card, off it, on the bench. JLCPCB does not
+  mount fans: LCSC lists Sunon fans, nearly all out of stock and wired, not soldered. A switched fan header on the
+  card is offered, not added. The roof's box is the enclosure's design.
