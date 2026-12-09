@@ -1894,3 +1894,21 @@ board before; the plan was a search of the matching parts' values with the as-la
 The receive chain's sensitivity pass (31 processes) reniced to 19 with idle I/O, each process checked to be this
 project's before it was touched. sim/aslaid/match_search.py now sets its own nice to 19 and uses 6 processes; every
 long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
+
+### Response notes (Prompt 59, continued, 2026-12-08)
+
+- **C5:** `sim/aslaid/match_search.py` searched every matching part over Murata's measured values. Receive: no part
+  moves the band's worst point by 0.1 dB. Transmit: only the PA's input shunt C774 counts, and lowering it trades
+  5.8 GHz gain for 5.0 GHz. As laid both chains are flatter than the makers' circuits at the pins. The makers'
+  values are kept (8169738).
+- **The release against JLCPCB's records** (rev A's checks, ported; 9dcece8): each part's land pattern, the
+  rotation it predicts, a simulated placement on both sides, and each code's value, maker's number and stock. They
+  found U310 (TPS7A2018, a TSOT-23-5) about to go on a quarter turn out under the footprint's 180. All 132 codes
+  match; 93 parts land on their pads. The ADL5380 is out of stock at JLCPCB (0 on 2026-12-08); the order notes give
+  global sourcing or consignment.
+- **S1, thermal** (`sim/thermal.py`; 59b11e6): 9.6 W on the board. In still air the PA's ground lead reaches about
+  99 C against its 85 C rating; 2 m/s across the card gives 78 C. The README now asks for a fan. The PA's paddle had
+  no via; `tools/paddle_vias.py` added 58 vias in paddles that had fewer than four, nine in the PA. Every gate met
+  but C5; DRC clean.
+- A DRC report in build/drc from 2026-12-02 20:52 showing a short across U402 came from a trial board, not the
+  shipped one: the committed board re-checked clean.
