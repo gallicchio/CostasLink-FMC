@@ -1423,7 +1423,13 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   Q_AMPP, the latency path's node. Along it, at 0.10 mm on In2, run TRIG2 (20.7 mm), FMC_SCL (13.9) and TRIG0 (9.6):
   about 1.6 pF in all, so a 3.3 V edge puts some 5 pC on C636's 100 nF, 50 uV on the VCXO's control, which the
   opposite edge takes back (a few hundredths of a hertz at 25 MHz, on the loop that is not the default). No change.
-- [ ] S6. The as-laid model's assumed device models: which could move a chain by a decibel.
+- [x] S6. The as-laid model's assumed device models: which could move a chain by a decibel. Done 2026-12-08, each
+  assumption varied on the as-laid model: the step attenuator's reflection phase (assumed 0 at 16 dB return loss)
+  moves the receive chain by up to 1.2 dB and the transmit by up to 1.7 dB at 4.9 to 6.0 GHz, and the modulator's
+  output phase (its 7.4 dB return loss at 5.8 GHz with an assumed capacitive phase) the transmit by up to 1.8 dB;
+  the attenuator's return loss at 10 dB 0.8 dB; its delay (60 to 180 ps), the demodulator's input (40 to 60 ohm,
+  0.15 to 0.4 pF a pin) 0.4 dB or less. So C5's shortfall is within what those two parts' unknown phases could
+  move; their measured files are on TO_FETCH (item 20).
 - [x] S7. The arms' amplifiers into their comparators through 22 ohm; the amplifier's input range from the
   demodulator's 3.2 to 3.8 V common mode; the 2.40 V mid-point's buffer into 1 uF. Calculated:
   - 22 ohm against the THS4541 sheet's figure 7-11 (17 ohm for 22 pF at a gain of 2); each leg carries five
