@@ -76,5 +76,175 @@
    "lvc_rout": 20.0,
    "lvc_edge_ns": 1.0
   }
- }
+ },
+ "as_laid": [
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "typical",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.096,
+   "rate_V_per_ns": 1.53,
+   "overshoot_pct": 0.1,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "slow",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.07,
+   "rate_V_per_ns": 0.97,
+   "overshoot_pct": 0.0,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "fast",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.117,
+   "rate_V_per_ns": 2.34,
+   "overshoot_pct": 0.2,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "typical",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.096,
+   "rate_V_per_ns": 1.49,
+   "overshoot_pct": 0.3,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "slow",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.07,
+   "rate_V_per_ns": 0.98,
+   "overshoot_pct": 0.1,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "fast",
+   "r_driver": 124.0,
+   "r_end": 68.1,
+   "swing_V": 1.117,
+   "rate_V_per_ns": 2.23,
+   "overshoot_pct": 0.9,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.07,
+    2.52
+   ]
+  },
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "typical",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.241,
+   "rate_V_per_ns": 1.75,
+   "overshoot_pct": 0.1,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  },
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "slow",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.208,
+   "rate_V_per_ns": 1.1,
+   "overshoot_pct": 0.0,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  },
+  {
+   "clock": "the transmit reference (U665, CLK0_LINE)",
+   "corner": "fast",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.269,
+   "rate_V_per_ns": 2.66,
+   "overshoot_pct": 0.1,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "typical",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.241,
+   "rate_V_per_ns": 1.7,
+   "overshoot_pct": 0.2,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "slow",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.208,
+   "rate_V_per_ns": 1.11,
+   "overshoot_pct": 0.1,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  },
+  {
+   "clock": "the VCXO (U615, CLK1_LINE)",
+   "corner": "fast",
+   "r_driver": 100.0,
+   "r_end": 68.1,
+   "swing_V": 1.269,
+   "rate_V_per_ns": 2.55,
+   "overshoot_pct": 0.6,
+   "dip_mV": 0.0,
+   "first_edge_V": [
+    -0.23,
+    2.68
+   ]
+  }
+ ]
 }

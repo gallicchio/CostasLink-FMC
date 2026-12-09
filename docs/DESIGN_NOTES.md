@@ -1396,7 +1396,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] L2. The rails on the supplies' layer: a rail leaves In4 only to reach a pad; `tools/rail_drop.py` fails a
   rail over a stated resistance.
 - [-] L3. The two row-D window pairs brought to the length of the other seven.
-- [ ] L4. Section 17.10's "still to change before the next route from scratch".
+- [x] L4. Section 17.10's "still to change before the next route from scratch". Made 2026-12-01 (562a33d,
+  `gen/copper.py` before the buses are laid: `lift_lanes(R, only=lambda n: n in BUSES)`, so a bus's pin no longer
+  counts its own escape lane as joined to it). Both routes from scratch since used it: build/routeB5 and build/fanF1,
+  whose log has the three buses whole ("0 in pieces") and whose DRC has nothing unconnected.
 - [x] L5. The pair check also to measure each pair's distance to other copper and the ground via beside each
   signal via (18.3 rule 7).
 - [x] L6. The reference's copper against the transmit baseband after the buffer and the switch moved (PLAN 3.7).
@@ -1415,7 +1418,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] S2. The 12 V budget at maximum figures against the FMC's 1 A. 1020 mA with every part at its maximum
   (`sim/budget_max.py`, 2026-12-08; "S2" below).
 - [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
-- [ ] S4. The reference clock buffer's input edge with the buffer where it now is.
+- [x] S4. The reference clock buffer's input edge with the buffer where it now is. Done 2026-12-09 ("S4,
+  calculated" below): as laid, with TI's IBIS model of the driver, 1.5 V/ns typical and 0.97 V/ns at the slow
+  corner, clean; above the sheet's 0.75 V/ns for the differential input it is driven as. No change.
 - [x] S5. The loop filters' pickup on the routed board. Done 2026-12-08 (`tools/loop_pickup.py`, a report): each
   synthesizer's charge pump, loop filter and tuning node is 1 to 24 mm of copper, and what runs within 0.5 mm of
   them is their own quiet nodes (the noise and bias filters, their 3.3 V); the most is CP_TX 0.8 mm beside BBQN at
@@ -1604,6 +1609,22 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   over. Not changed; to be measured at bring-up (12V_BUS and the FMC eFuse's current are telemetry channels 3 and 9).
   None of the three carriers' user guides gives its own 12 V figure; on the ZedBoard the 12 V input goes straight to
   the FMC pins.
+- S4, calculated (2026-12-09, the board of 665d382). `sim/clk_edge.py`, its "as laid" table: each clock line walked
+  pad to pad on the routed board (the transmit reference's 68.6 mm: 45 mm on the back and top at 72 to 75 ohm, 23 mm
+  of In5 stripline at 62 ohm, four vias; the VCXO's 67.6 mm, 66 mm of it stripline on In5 and In2), then the 10 nF and
+  the few millimetres to the pin, the 68.1 ohm 1.5 mm from it. The 74LVC1G17 from TI's own IBIS model (SCEM558, its
+  -Q1 part: 20 to 80 % in 0.40 ns typical, 0.60 ns slow, 0.27 ns fast; 13, 18 and 9 ohm out; 9.4 pF), not the 1.0 ns
+  and 20 ohm assumed on 2026-11-27, and the outer layers' lines from `sim/xsec.py` (0.10 mm beside the ground fill:
+  72 ohm on the back, 75 on the top). At the pin: 1.10 V of swing; **1.53 and 1.49 V/ns typical, 0.97 and
+  0.98 V/ns at the slow corner**, 2.3 V/ns fast; overshoot under 1 %, and no step back inside the 20 to 80 % span
+  (the end's 68.1 ohm matches the lines, so the 25 to 68 mm hardly matter: the edge is the driver's).
+  Judged against two of the sheet's rows: its LVCMOS row (1.5 V/ns) is for a 2.5 V swing with the threshold on the
+  other pin, met at typical and 65 % of it slow; its differential row (0.75 V/ns, 0.3 to 1.6 Vpp, common mode 1 V to
+  VCC - 0.3 V) describes this input as driven (a 1.1 V swing about VAC_REF, the - pin on VAC_REF), met at every corner.
+  What a slower edge costs is additive jitter, the sheet's 0.3 ps RMS at 0.75 V/ns, on a clock whose one load is the
+  FPGA's CLK0_M2C (its clock managers add tens of picoseconds). The slow corner's ramp is the model's at 3.0 V, applied
+  at 3.3 V, so it is pessimistic. Not changed: a smaller driver resistor buys little (100 ohm: 1.24 V, +14 % on the
+  edge) and takes the first edge after a rest to -0.23 V at the corners, past the pin's -0.2 V absolute limit.
 
 **Only a person or the bench** (docs/TO_FETCH.md): the carriers' revisions and clearances, the 1:1 print with the
 real jacks, JLCPCB's placement preview and its stack-up and via-filling pages, the stock of the parts with few

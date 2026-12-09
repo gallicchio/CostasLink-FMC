@@ -26,6 +26,11 @@ part's, an assumption), the buffer's 2.5 pF. Assumed: the oscillators' output re
 240 ohm if the output alone sets it); the 74LVC1G17's, 20 ohm, and its edge, 1.0 ns 10 to 90 % (its sheet gives
 neither; both are typical of the family at 3.3 V). Line lengths: the routed board's (build/trialX5), 25 mm from the
 transmit reference's switch and 60 mm from the VCXO. Not a field solve: the point is the factor between the two.
+
+Then "as laid" (2026-12-09, DESIGN_NOTES.md S4): the routed board's two lines segment by segment (LAID), each layer's
+impedance and delay, a via's capacitance at each change, the 10 nF, and the driver from TI's IBIS model of the
+74LVC1G17-Q1 (datasheets/ibis/sn74lvc1g17q1.ibs, from TI's SCEM558.zip; vendor files stay out of git) at its typical,
+slow and fast corners; judged also against the sheet's differential-input edge rate, 0.75 V/ns.
 """
 import json
 import os
@@ -110,9 +115,115 @@ def main():
         first.append(dict(r_driver=rd, r_end=re_, highest_V=round(hi, 2), lowest_V=round(lo, 2), allowed=[-0.2, 2.7]))
         print("the first edge after a rest, %.1f ohm at the driver and %.1f at the pin: %.2f V to %.2f V at the pin "
               "(allowed -0.2 to 2.7)%s" % (rd, re_, lo, hi, "" if (lo >= -0.2 and hi <= 2.7) else "   OUTSIDE"))
+    laid = as_laid()
     json.dump(dict(rows=rows, first_edge=first, model=dict(z0=Z0, ps_per_mm=PS_MM, c_pin_pf=C_PIN * 1e12, vdd=VDD, asked_V_per_ns=NEED,
-                                         assumed=dict(oscillator_rout=100.0, lvc_rout=20.0, lvc_edge_ns=1.0))),
+                                         assumed=dict(oscillator_rout=100.0, lvc_rout=20.0, lvc_edge_ns=1.0)),
+                   as_laid=laid),
               open(os.path.join(HERE, "clk_edge_result.json"), "w"), indent=1)
+
+
+# ---- S4 (2026-12-09): the routed board's lines and TI's own model of the driver --------------------------------------
+#
+# The lines as laid on hardware/CostasLink-FMC.kicad_pcb of 665d382 (the fan header's route), each from the driver's
+# 124 ohm to the 10 nF, in order (layer, width, mm), a via between each; then the few mm from the 10 nF to the pin,
+# with the 68.1 ohm within 1.5 mm of the pin. Measured by walking each net's copper from pad to pad.
+LAID = {
+    "the transmit reference (U665, CLK0_LINE)": dict(
+        line=[("B.Cu", 0.10, 34.7), ("F.Cu", 0.10, 3.7), ("B.Cu", 0.10, 6.4), ("In5.Cu", 0.10, 23.1), ("F.Cu", 0.10, 0.7)],
+        tail=[("B.Cu", 0.10, 1.6), ("F.Cu", 0.10, 2.8)]),
+    "the VCXO (U615, CLK1_LINE)": dict(
+        line=[("F.Cu", 0.15, 0.7), ("In5.Cu", 0.10, 13.7), ("In2.Cu", 0.10, 52.5), ("F.Cu", 0.15, 0.7)],
+        tail=[("B.Cu", 0.10, 3.5), ("F.Cu", 0.10, 1.8), ("In5.Cu", 0.10, 4.3)]),
+}
+# Each kind of line: Z0 (ohm) and delay (ps/mm). Outer layers from sim/xsec.py (0.2104 mm of 7628 to the plane, the
+# solder mask, the ground fill beside at the board's 0.20 mm on the back and 0.25 mm on the top); inner, the 0.10 mm
+# stripline above (0.2 mm of FR-4 to a plane each side).
+LINES = {("B.Cu", 0.10): (72.0, 6.01), ("F.Cu", 0.10): (74.8, 6.02), ("F.Cu", 0.15): (67.1, 6.03),
+         ("In2.Cu", 0.10): (Z0, PS_MM), ("In5.Cu", 0.10): (Z0, PS_MM)}
+C_VIA = 0.3e-12                   # each layer change, a through via in 1.6 mm (assumed; 0.2 to 0.5 pF is usual)
+C_COUPLE, L_COUPLE = 10e-9, 0.5e-9
+# The 74LVC1G17-Q1 from TI's IBIS model (SCEM558, sn74lvc1g17q1.ibs, model LVC1G17_OUT_33; kept in datasheets/ibis/,
+# not in git): its [Ramp] 20 to 80 % into 500 ohm, typical / slow / fast; its output resistance from the pull-up and
+# pull-down tables at 10 to 40 mA; C_comp at the pin. The slow corner's ramp was taken at 3.0 V and is applied here at
+# the rail's 3.3 V (pessimistic: the 3.3 V rails are LDOs).
+CORNERS = (("typical", 0.396, 13.0, 9.41e-12), ("slow", 0.596, 18.0, 12.6e-12), ("fast", 0.266, 9.0, 5.86e-12))
+NEED_DIFF = 0.75                  # V/ns: the sheet's edge rate for its differential input
+
+
+def tline(z, ps_mm, mm):
+    th = w * mm * ps_mm * 1e-12
+    return np.cos(th), 1j * z * np.sin(th), 1j * np.sin(th) / z, np.cos(th)
+
+
+def laid_edge(spec, corner, r_drv=R_DRV, r_end=R_END, vdd=VDD):
+    """The pin's waveform for one rising step of the driver: (swing V, 20-80 % V/ns, overshoot %, worst dip in the
+    20-80 % span in mV)."""
+    _, t2080, r_out, c_comp = corner
+    parts = [shunt_c(c_comp), series(r_drv)]
+    for k, (L, wd, mm) in enumerate(spec["line"]):
+        if k:
+            parts.append(shunt_c(C_VIA))
+        parts.append(tline(*LINES[(L, wd)], mm))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        zcap = np.where(w > 0, 1.0 / (1j * w * C_COUPLE + 1e-30) + 1j * w * L_COUPLE, 1e30)
+    parts.append(series(zcap))
+    for k, (L, wd, mm) in enumerate(spec["tail"]):
+        if k:
+            parts.append(shunt_c(C_VIA))
+        parts.append(tline(*LINES[(L, wd)], mm))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        zc = np.where(w > 0, 1.0 / (1j * w * C_PIN + 1e-30), 1e30)
+    zl = 1.0 / (1.0 / r_end + 1.0 / zc)
+    a, b, c, d = chain(series(r_out), *parts)
+    h = zl / (a * zl + b)
+    # the driver: a linear ramp with the model's 20 to 80 % time, behind its output resistance
+    t_full = t2080 * 1e-9 / 0.6
+    src = vdd * np.clip((t - T0) / t_full, 0.0, 1.0)
+    y = np.fft.irfft(np.fft.rfft(src) * h, N)
+    # judged from the level before the step (the transform is periodic, and through the coupling capacitor the
+    # waveform's mean is zero), over the first 30 ns (the capacitor's corner is under 300 kHz)
+    k0, k1 = int(T0 / DT), int((T0 + 30e-9) / DT)
+    seg = y[k0:k1] - y[k0 - 500:k0 - 50].mean()
+    top = float(seg[int(8e-9 / DT):int(20e-9 / DT)].mean())
+    k20 = int(np.argmax(seg >= 0.2 * top))
+    k80 = int(np.argmax(seg >= 0.8 * top))
+    rate = 0.6 * top / ((k80 - k20) * DT * 1e9)
+    run = np.maximum.accumulate(seg[k20:k80 + 1])
+    dip = float((run - seg[k20:k80 + 1]).max())
+    return top, rate, 100.0 * (float(seg.max()) / top - 1.0), dip * 1e3
+
+
+def shunt_c(cap):
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z = np.where(w > 0, 1.0 / (1j * w * cap + 1e-30), 1e30)
+    return shunt(z)
+
+
+def first_edge(r_drv, r_end, r_outs=(9.0, 18.0)):
+    """The pin's extremes on the first edge after a rest (VAC_REF 1.1 to 1.35 V, the rail +-5 %)."""
+    hi = max(vac + v * r_end / (r_end + r_drv + ro) for vac in (1.1, 1.35) for v in (3.135, 3.465) for ro in r_outs)
+    lo = min(vac - v * r_end / (r_end + r_drv + ro) for vac in (1.1, 1.35) for v in (3.135, 3.465) for ro in r_outs)
+    return lo, hi
+
+
+def as_laid():
+    print("\nAs laid (2026-12-09), the driver from TI's IBIS model; the sheet asks 1.5 V/ns of a 2.5 V LVCMOS input and "
+          "0.75 V/ns of a differential one")
+    out = []
+    for r_drv in (R_DRV, 100.0):
+        lo, hi = first_edge(r_drv, R_END)
+        print("  %.0f ohm at the driver, %.1f ohm at the pin; first edge after a rest %.2f to %.2f V (allowed -0.2 to 2.7)%s"
+              % (r_drv, R_END, lo, hi, "" if lo >= -0.2 and hi <= 2.7 else "   OUTSIDE"))
+        for name, spec in LAID.items():
+            for corner in CORNERS:
+                sw, rate, ov, dip = laid_edge(spec, corner, r_drv=r_drv)
+                print("    %-42s %-8s %.2f V  %.2f V/ns  overshoot %4.1f %%  dip %3.0f mV%s" % (
+                    name, corner[0], sw, rate, ov, dip,
+                    "" if rate >= NEED else "   (%.0f %% of 1.5)" % (100 * rate / NEED)))
+                out.append(dict(clock=name, corner=corner[0], r_driver=r_drv, r_end=R_END, swing_V=round(sw, 3),
+                                rate_V_per_ns=round(rate, 2), overshoot_pct=round(ov, 1), dip_mV=round(dip, 1),
+                                first_edge_V=[round(lo, 2), round(hi, 2)]))
+    return out
 
 
 if __name__ == "__main__":

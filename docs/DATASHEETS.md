@@ -29,6 +29,12 @@ and what it settled, so a fresh clone knows what to fetch again.
 | `datasheets/rf/sparams/passives/` | Murata SimSurfing S-parameters (LQW15AN, LQW18AN, LQG15HS, GJM, GCM) and Coilcraft 0402CS / 0603CS S-parameters with their SPICE notes (Document 158-1) | the as-laid simulation's passive models; Coilcraft's end just above each part's resonance |
 | `datasheets/rf/end_launch/` | End-launch SMA drawings and listings | Amphenol RF 132322 (C42394535) for J1300 and J1350 |
 
+## `datasheets/ibis/` (fetched 2026-12-09)
+
+| file | what it is | what it settled |
+|---|---|---|
+| `datasheets/ibis/sn74lvc1g17q1.ibs` | TI's IBIS model of the SN74LVC1G17-Q1 (SCEM558.zip from the part's product page; dated 2013-04-29) | the clock drivers' edge and output resistance in `sim/clk_edge.py` (S4): 0.40 ns 20 to 80 % typical at 3.3 V, 13 ohm |
+
 ## To fetch
 
 `docs/TO_FETCH.md`. For the ZCU102: AMD's answer record 70045 (the changes from revision 1.0 to 1.1) and the board's

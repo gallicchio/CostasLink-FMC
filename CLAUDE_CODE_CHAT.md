@@ -1983,3 +1983,27 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
     found no neighbours. This also explains fanR3's shorts.
   - `tools/rail_pours.py` dropped a whole pour for one stray piece of fill: 3P3VAUX read 820 mOhm.
   - Both are fixed, and the pours now rank the buses first. Rails: 0 over; the 12 V drop to U330 is 12 mV.
+
+## Prompt 64 (2026-12-09)
+
+> What are the earlier open items S3, S4, L4, D5 and G3, and what are options to close those?
+
+### Response notes
+
+- L4 (DESIGN_NOTES 17.10's bus-laying change) was made in gen/copper.py on 2026-12-01 (562a33d) and every route
+  from scratch since has used it; only the tick was missing.
+- S4: sim/clk_edge.py had found 0.89 and 0.94 V/ns at the clock buffer against its sheet's 1.5 V/ns, on an earlier
+  board's line lengths and an assumed driver edge. Options: re-run on the routed board with an IBIS driver; other
+  resistor values; the 74LVC1G17s on 2.5 V and DC coupled; or accept with a jitter estimate.
+- S3: not run. Options: calculate (the as-laid supply network, the regulators' rejection, the beads' curves);
+  damping by design; or measure at bring-up.
+- D5: of the eleven contradictions listed on 2026-12-01, one is fixed and most stand. Options: fix all four
+  documents, or mark PLAN.md as the November plan and fix the other three.
+- G3: section 19.2's first pass left rows open; options: work those rows and the lessons added since, or a fresh
+  full pass by read-only agents.
+- Suggested order: L4, S4, S3, D5, G3.
+
+## Prompt 65 (2026-12-09)
+
+> yes, start. Your defaults seem like good places to start. Do as much as you can.
+
