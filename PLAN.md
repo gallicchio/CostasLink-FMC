@@ -2,7 +2,26 @@
 
 One low-latency radio link on an FMC card, for quantum position verification: the successor to CostasLink-PYNQ-Z2
 rev A. Started 2026-11-25. This file is the design's specification. Every agent building it works from it, and every
-deviation is written back into it. Nothing has been drawn yet; this is the plan to draw from.
+deviation is written back into it.
+
+> **The board as built (2026-12-09).** This plan was written before the board was drawn (2026-11-25 to 12-01) and is
+> kept for its reasons. The board is drawn, routed and checked (rev B, `hardware/`), and where it differs from what
+> follows, `docs/DESIGN_NOTES.md` and the board govern. The differences, each with where it is decided:
+> - **No filter bank, no limiter** before the LNA (two SP3T switches would cost 1.8 dB of noise figure for filters
+>   not chosen; RX IN's limit is the LNA's own +16 dBm): DESIGN_NOTES 13, C7.
+> - **No couplers**: a 1 kohm pick-off at each chain's end feeds its log detector (AD8317): DESIGN_NOTES 13.
+> - **The self-test** is one absorptive switch that sends the transmit pick-off, 26 dB down, into a 1 kohm injection
+>   at the LNA's input; it does not terminate the jacks: DESIGN_NOTES 13.
+> - **The baseband low-pass (3.3) and the arms' narrow setting (3.4)** are unfitted places (2.2 pF across each
+>   demodulator pair, 0.5 pF across each amplifier's feedback), not fitted parts: DESIGN_NOTES 13.
+> - **No shield cans**: no room on the routed board (DESIGN_NOTES 19.3, Jason's agreement in Prompt 52).
+> - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
+> - **The back face over the carrier carries chips** (351 of the 694 parts are on the back, the clock buffer and the
+>   transmit reference's switch among them), not passives alone: DESIGN_NOTES 17.9, 18.5; `docs/ORDER_NOTES.md`.
+> - **Power** (3.8): 853 mA from 12 V typical, 10.2 W; 1.02 A with every part at its maximum (`sim/budget_max.py`).
+> - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
+> - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
+> - **The turnaround** is estimated at 8 to 9 ns (README), inside requirement 10's 15 ns.
 
 Where a number comes from: **measured** (rev A's `bringup/REVB.md` row or `BRINGUP_LOG.md` entry, in
 ~/pcbs/CostasLink-PYNQ-Z2), **map** (`docs/research/CARRIER_PIN_MAPS.md`, generated from the carriers' own files),
@@ -99,9 +118,10 @@ rules on all five sites and writes `docs/INTERFACES.md` and a constraint file fo
 
 The ADC's lines in the comparators' bank are inputs to the FPGA: they add no switching outputs to it.
 
-* The slow devices behind the serial bus: two synthesizers, the attenuator, three 8-channel DACs, the VCXO's DAC,
-  the fast ADC's configuration, the telemetry ADC, an I/O expander for the static settings (the integrator's reset
-  among them). Sensors and the identity EEPROM are on the FMC's own I2C.
+* The slow devices behind the serial bus: two synthesizers, the two step attenuators, three 8-channel DACs, the
+  VCXO's DAC, the fast ADC's configuration, the telemetry ADC. The I/O expanders for the static settings (the
+  integrator's reset among them) and the sensors are on the module's I2C segment, the identity EEPROM on the FMC's
+  own I2C (DESIGN_NOTES.md 4).
 * **One pin was in dispute and is settled**: on ZCU102 J4, LA18 lands on balls Y8 / Y7 by Analog Devices' table and
   AB9 / AC9 by Vivado's board file. The board's schematic (rev 1.0) and UG1182 (table 3-50) both say Y8 / Y7.
   AMD's note 68050 explains the other answer: it is where the pin was on **revision D** boards. So the constraint
@@ -274,13 +294,14 @@ rev A. Added for synchronization (`docs/SYNCHRONIZATION.md`):
 
 The reference's copper is kept away from the transmit baseband (measured, row 5: -38 dBc sidebands).
 
-### 3.8 Power (est; to be replaced by the budget script)
+### 3.8 Power
 
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
 an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 2.1 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
-own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **about 0.9 A at 12 V, 10.8 W**, against the
-FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
+own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **853 mA at 12 V, 10.2 W** (0.9 A and 10.8 W
+when this was written, before every part was chosen); 1.02 A with every part at its maximum (`sim/budget_max.py`);
+with a fan on J1400, 0.93 and 1.12 A; against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
 
 Rev A drew 1.37 A at 5 V with everything on (measured), 6.9 W.
 
@@ -383,7 +404,8 @@ The schematic of everything not gated (the FMC sheet, power, synthesizers, house
    done 2026-11-25).
 4. **The gated sheets** as their tests come in.
 5. **Outline, floorplan, placement; planned RF and baseband copper; the as-laid model; DRC.**
-6. **The author's review, then outside reviews** (`design_reviews/`).
+6. **The author's review, then outside reviews** (`docs/DESIGN_REVIEW_PROMPT.md`: the reports in `docs/review/`,
+   a reviewer's copy of the project in `design_reviews/`).
 7. **Release; two or three boards.**
 8. **Gateware on a simulated board in parallel from step 3.**
 
@@ -405,9 +427,10 @@ The schematic of everything not gated (the FMC sheet, power, synthesizers, house
 
 ## 10. Open
 
-* Which REVB rows are not applied, and why: to be listed here as each sheet is drawn.
-* **Ten ADL5380 demodulators in stock at JLCPCB** on 2026-11-25. Buy or source them before the design depends on a
-  date (PARTS_SURVEY.md section 1).
+* Which REVB rows are not applied, and why: listed in `docs/REVA_ROWS.md` (2026-12-02).
+* **Ten ADL5380 demodulators in stock at JLCPCB** on 2026-11-25; none on 2026-12-08. Buy or source them before the
+  design depends on a date (PARTS_SURVEY.md section 1; `docs/ORDER_NOTES.md`).
 * The PA: 54 PMA3-83MP+ in stock at JLCPCB on 2026-11-25. Buy before the design depends on a date.
-* The module's name on its silkscreen and in its EEPROM.
-* Whether the repository is the agent's alone to commit to (it is not under git yet).
+* The module's name on its silkscreen and in its EEPROM: CostasLink-FMC, rev B (settled; `docs/FRU_EEPROM.md`).
+* Whether the repository is the agent's alone to commit to: it is under git, github.com/gallicchio/CostasLink-FMC
+  (settled).

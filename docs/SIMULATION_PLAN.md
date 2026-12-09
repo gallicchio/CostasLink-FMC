@@ -27,7 +27,7 @@ return loss what its vendor assumed; every launch better than 15 dB return loss 
 | 12 | the transmit drive's lines: the resistors at the connector or at the modulator, and the legs' width | the FPGA maker's driver model (row 9's), the carrier's line (assumed 80 mm at 50 ohm), the routed lengths | `sim/tx_line.py` (results `sim/tx_line_result.json`) | **done, and it moved the resistors**: at the connector, with the joined node run 64 to 104 mm to the modulator, a step overshoots 36 % and takes 1.8 to 3.0 ns to stay within 5 %; at the modulator with each leg 0.20 mm wide (50 ohm) on In2, 10 % (22 % at 0.10 mm, 65 ohm). The 10 % is the driver's 40 ohm against the line's 50 (DESIGN_NOTES.md 6.7) |
 | 13 | each reference clock's edge at the clock buffer's input, against the 1.5 V/ns its sheet asks of an LVCMOS input | the oscillators' sheets (rise times), the routed lines' lengths | `sim/clk_edge.py` (the half circuit in the frequency domain, as row 12's) | **done, 2026-11-27**: 0.11 to 0.22 V/ns with a 1k/1k divider at each oscillator and the divided clock on the line; 0.9 to 1.0 V/ns with a 74LVC1G17 at each source, 124 ohm into the line and 68.1 ohm to VAC_REF at the pin (the driver's edge and output resistance assumed: 1.0 ns, 20 ohm); the resistors are sized by the first edge after a rest, which must stay inside the pin's -0.2 V to 2.7 V (-0.07 to 2.52 V at the corners; 68.1 and 100 ohm, 1.4 V/ns, would reach 3.3 V). The circuit was changed to this (DESIGN_NOTES.md 17.8). To measure on rev A: the edge at the buffer's pin, and the pin at power-up |
 
-## The chains whole (`sim/aslaid/cascade.py`, 2026-11-27, the routed board in `hardware/`)
+## The chains whole (`sim/aslaid/cascade.py`; the routed board in `hardware/`, the fan header's route of 2026-12-09)
 
 Each chain from jack to demodulator (receive) and modulator to jack (transmit), with the amplifiers' measured files
 less their test boards' shunt parts (`devices.two_port_y_bare`; the files include them, and the board's own would count
@@ -37,9 +37,9 @@ at 4.9-6.0 GHz.
 
 | chain | 5.0 GHz | 5.5 | 5.8 | 6.0 | 6.5 | gate |
 |---|---|---|---|---|---|---|
-| receive, as laid (dB) | 35.6 | 34.9 | 35.6 | 36.1 | 35.1 | **not met**: 1.7 dB short at 5.2 GHz |
+| receive, as laid (dB) | 35.6 | 35.0 | 35.6 | 36.1 | 35.0 | **not met**: 1.7 dB short at 5.15 GHz |
 | receive, at the pins less the line | 37.2 | 36.4 | 35.8 | 35.6 | 34.8 | |
-| transmit, as laid | 33.7 | 35.3 | 34.0 | 34.2 | 31.7 | **not met**: 2.9 dB short at 5.1 GHz |
+| transmit, as laid | 33.7 | 35.3 | 34.0 | 34.2 | 31.6 | **not met**: 2.9 dB short at 5.1 GHz |
 | transmit, at the pins less the line | 36.4 | 35.2 | 33.4 | 33.3 | 32.7 | |
 
 Both chains meet the gate from 5.5 GHz up and miss it toward 5.0 GHz, where the makers' circuits have the amplifiers'
@@ -67,5 +67,6 @@ The makers' reference chokes are Coilcraft's own data since 2026-11-26 (Jason fe
 SPICE notes: `datasheets/rf/sparams/passives/coilcraft`). Their lumped model gives the files exactly and ends just
 above each part's self-resonance (0402CS-39N 5.2 GHz, 0603CS-33N 3.7 GHz); above that it is extrapolated. At 5.8 GHz
 the 0603CS-33N is 472 ohm capacitive against this board's LQW18AN33N at 481, and the 0402CS-39N 2.3 kohm against the
-LQW15AN39N's 3.9 kohm: the substitutions change nothing that matters. The cascade with them: receive 35.2 dB, transmit
-33.2 dB at 5.8 GHz, both within 0.6 dB of the pins' circuit less the line.
+LQW15AN39N's 3.9 kohm: the substitutions change nothing that matters. The cascade with Coilcraft's parts in the reference (on the board of
+2026-11-26, not the table's): receive 35.2 dB, transmit 33.2 dB at 5.8 GHz, both within 0.6 dB of the pins' circuit
+less the line.

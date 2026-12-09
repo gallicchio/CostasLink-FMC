@@ -7,7 +7,7 @@ is the way it is.
 ## 1. Power
 
 **1.1 Every rail of the module comes from one 12 V bus.** The bus is the FMC's 12 V or the auxiliary jack, joined
-by two Schottky diodes so neither feeds the other. The carrier's 3.3 V is not used for power.
+through an eFuse each (TPS259470A) so neither feeds the other (two Schottky diodes until 2026-11-25: below). The carrier's 3.3 V is not used for power.
 
 * One source means no ordering between the carrier's rails and the module's: a board whose 3.3 V parts ran from the
   carrier and whose 5 V parts ran from its own regulators would have every interface between them as a
@@ -38,7 +38,7 @@ priority arrangement, its figure 8-10):
   logic rail as the data sheet draws it. An unpowered TPS259470 lets that pin sit as high as 1 V, and the other
   part reads anything over 1.08 V as "stay off": with the pull-up on the jack, an absent jack cannot lift the line
   at all.
-* **The jack's eFuse locks out above 15 V and lets go below 13.7 V.** The thresholds are 9 % apart, so a lockout
+* **The jack's eFuse locks out above 15.1 V and lets go below 13.7 V.** The thresholds are 9 % apart, so a lockout
   set just above a 12.6 V supply would never release. A 20 V laptop supply in the jack is therefore ignored, and
   the carrier goes on feeding the bus (a state the model checks).
 * **A series diode at the jack** (SS34). The eFuse stands a reversed input, but only to 21 V below the bus: with
@@ -251,7 +251,8 @@ a leg, 80 mm of the carrier's own 50 ohm line and a 0.3 ns edge:
 | resistors at the modulator, each leg 65 mm of 0.20 mm track (50 ohm) | **10 %** | 2.1 ns |
 
 So each of the eight pairs runs the board as a pair, 0.20 mm wide on In2 (about 50 ohm a leg, like the carrier's), and
-ends in its own two resistors beside the modulator's baseband pins (`gen/floorplan.py` HANG; `gen/copper.py` LINE50).
+ends in its own two resistors beside the modulator's baseband pins (as built since: 0.15 mm legs 0.15 mm apart, 100 ohm
+between them, on the back with no via, into four 68 ohm resistor arrays; 17.5, 18.3) (`gen/floorplan.py` HANG; `gen/copper.py` LINE50).
 The FPGA's driver is then the line's source termination, as its maker intends, and what is left is the driver's own
 mismatch: 10 % for 2 ns with a 40 ohm leg, none with the 50 ohm UG571 implies (6.5). A 100 ohm resistor across each
 pair at the modulator would remove that too and put every driver on its specified load, at the cost of half the level
@@ -323,7 +324,7 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 
 | rail | from | part | loads |
 |---|---|---|---|
-| 12 V bus | the FMC's 12 V or the jack | 2 x TPS259470A (not in the model yet) | everything |
+| 12 V bus | the FMC's 12 V or the jack | 2 x TPS259470A (U200, U350; 1.1a) | everything |
 | 8 V PA | the 12 V bus | TPS7A4700, set to 8.0 V by grounding two of its program pins | PMA3-83MP+ |
 | 5.5 V | the 12 V bus | TPS62933F at 2.1 MHz, 4.7 uH | the three 5 V rails |
 | 5 V receive | 5.5 V | TPS7A94 | LNA, gain, demodulator |
@@ -383,7 +384,8 @@ automated requests, so it is not used.
 
 ## 12. The synthesizers and the clocks: what is carried from rev A, and what is still to design
 
-Not in the model yet. Written down so the next step starts from facts, not memory.
+Written on 2026-11-25, before any of it was in the model, so the next step would start from facts, not memory. It
+is all in the model now, and section 13 settles what this section left to design.
 
 **Carried from rev A's generator** (`gen/sch_blocks.py`, `synthesizer()`, and `gen/levels.py` in the rev A
 repository; that circuit locked and was measured):
@@ -486,7 +488,7 @@ short as the room allows; this table is the whole of each.
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
-arrow points to its jack. Reference designators give way (28 hidden on the current board; the jacks' own among them),
+arrow points to its jack. Reference designators give way (36 hidden on the board of 2026-12-09, the fan header's route; the jacks' own among them),
 and the board's name and revision went to the back.
 
 
@@ -1312,7 +1314,7 @@ by pair, connector through array, node and divider to the modulator's pin: I 556
 
 `tools/final_checks.py build/resumeP2/CostasLink-FMC.kicad_pcb`: **one gate not met, the one that was not met
 before** (the RF chains as laid toward 5.0 GHz: receive 1.7 dB below the pins' circuit less the line at 5.2 GHz, as
-on the first board; transmit 2.9 dB below at 5.1 GHz, where the first board was 3.9). Everything else passes: the
+on the first board; transmit 2.9 dB below at 5.1 GHz, as on the first board too (17.11, 17.12)). Everything else passes: the
 model and its twelve fault tests, the schematic read back, DRC (no error, nothing unconnected), the release files,
 the launches, the pin distances (0 of 344 over), the cells (150 parts, none turned), the pairs (24 of 24, both
 LOs), the silkscreen (84 of 84 marks clear), the rails.
@@ -1460,8 +1462,12 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] D2. The board's sheet its own size, the board inside its margins, a title block.
 - [x] D3. A 3D model on every part that KiCad's viewer finds (`tools/models3d.py`).
 - [x] D4. README: "rev A" is the earlier board everywhere, this board is rev B; shorter.
-- [ ] D5. PLAN.md, this file's early sections, SIMULATION_PLAN.md and the review prompt brought up to the board
-  as built (the list of contradictions is in the record of this session).
+- [x] D5. PLAN.md, this file's early sections, SIMULATION_PLAN.md and the review prompt brought up to the board
+  as built (the list of contradictions is in the record of this session). Done 2026-12-09: PLAN.md keeps its text and
+  opens with the differences as built (no filter bank, limiter, couplers or cans; the self-test; the unfitted
+  low-pass and narrow setting; the back face; power; the fan; telemetry), its status lines settled; here, 1.1's
+  diodes, section 10's and 12's "not in the model yet", 1.1a's 15.1 V, 6.7's legs, 18.8's first board, 14's labels;
+  SIMULATION_PLAN's chains table at the current board; the review prompt's brief, gate list and board history.
 - [x] D6. The identity EEPROM's image and how it is written before first power-up (a ZCU102 gives no VADJ to a
   module whose EEPROM is blank).
 - [x] D7. The release's order notes: thickness, copper, impedance control, via filling, finish, the end launches.
@@ -1700,7 +1706,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 24 | extract and refit; vary the board as well as the parts | to do: the makers' S-parameter kits on TO_FETCH (C5) |
 | 25 | one relation per row, enforced; labels against the model | to do |
 | 26 | an overhang hung from its connector needs a bracket | to do: a line, and a person item |
-| 27 | trace every path; stale tools; the review brief | to do: D5 |
+| 27 | trace every path; stale tools; the review brief | done: D5 (2026-12-09) |
 | 28 | the makers' application circuits first | done: the gain blocks' NC pads grounded as on the makers' test boards |
 | 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use |
 

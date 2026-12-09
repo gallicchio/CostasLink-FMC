@@ -2,7 +2,8 @@
 
 For a top-to-bottom review of rev B (this board; rev A is its predecessor, CostasLink-PYNQ-Z2), from the system's
 purpose down to the 3D field solves, before the order is placed. First written 2026-11-26; brought up to rev B on
-2026-12-01 (`docs/DESIGN_NOTES.md` section 19 lists what rev B changed).
+2026-12-01 (`docs/DESIGN_NOTES.md` section 19 lists what rev B changed) and to the board of 2026-12-09 (the fan
+header's route, section 19.5).
 
 **How to run it.** Stages 1 to 6 are independent: run them in parallel, one agent each (stage 2 is four agents, one per
 block group). Give every agent the **common brief** below followed by its own stage. Each writes its report to
@@ -15,13 +16,13 @@ number it computed itself has not found anything yet.
 ## Common brief (prepend to every stage)
 
 You are reviewing **CostasLink-FMC**, an eight-layer FMC LPC mezzanine module (120 × 68.5 mm, JLCPCB JLC08161H-7628
-stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/stack.py`; about 680 parts, JLCPCB
+stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/stack.py`; 694 parts, 351 of them on the back, JLCPCB
 assembly) for a low-latency radio link used in quantum position-verification experiments: one
 5-6 GHz receiver and one transmitter per module, a MAX2871 synthesizer for each, an ADL5375 I/Q modulator and an
 ADL5380 I/Q demodulator, Mini-Circuits PMA3 amplifiers, PE43711 step attenuators, window comparators (TLV3801) on I and
 Q with DAC thresholds, a 12-bit 80 MS/s ADC, detector inputs and four Pockels-cell trigger outputs (LMG1025), a
-VCXO/TCXO clock section with REF IN, REF OUT and 1 pps, point-of-load LDOs after two bucks, and a carrier loop closed
-in the FPGA (an analog loop fitted as the fallback). It plugs into a ZCU102, ZC706 or ZedBoard. Its predecessor,
+VCXO/TCXO clock section with REF IN, REF OUT and 1 pps, point-of-load LDOs after two bucks, a 12 V fan header switched
+by software, and a carrier loop closed in the FPGA (an analog loop fitted as the fallback). It plugs into a ZCU102, ZC706 or ZedBoard. Its predecessor,
 CostasLink-PYNQ-Z2 rev A (`~/pcbs/CostasLink-PYNQ-Z2`), was built and measured; much of this design answers what that
 board taught (its `bringup/`, `docs/NEXT_BOARD_PLAN.md`, `sim/aslaid/REPORT.md`).
 
@@ -52,11 +53,13 @@ board taught (its `bringup/`, `docs/NEXT_BOARD_PLAN.md`, `sim/aslaid/REPORT.md`)
   by section, `cascade.py` the chains whole, `rf_board.py`, `pdn.py`, `gates.py`), `sim/tx_drive.py`, `sim/ibis.py`.
   The plan and results: `docs/SIMULATION_PLAN.md`.
 - The checks and tools: `tools/final_checks.py` (every release gate in one run, in order: the schematic and its PDF,
-  the post-route fix-ups, the rail pours, DRC, thin joins, schematic parity, detours, the release, the gerber launch
-  check, part-to-pin distances, the cells' orientation, the latency lengths, the pairs, vias in pads, the silkscreen's
-  marks, the rails' resistance, the chains whole, the 3D models, the page). Each gate's own script is in `tools/`:
+  the post-route fix-ups, the rail pours, the heavy-current widening, DRC, thin joins, schematic parity, detours, the
+  50 ohm lines' widths, the ground under them, the reference's clearance from the transmit baseband, the release, the
+  gerber launch check, part-to-pin distances, the cells' orientation, the latency lengths, the pairs, vias in pads,
+  the solder-mask dams, the silkscreen's marks, the rails' resistance, the chains whole, the 3D models, the page). Each gate's own script is in `tools/`:
   `drc.py`, `thin_joins.py`, `parity_check.py`, `detour_check.py`, `pin_distance.py`, `cell_pads.py`,
-  `fastpath_lengths.py`, `pair_check.py`, `via_in_pad.py`, `silk_marks.py`, `rail_drop.py`, `models3d.py`,
+  `fastpath_lengths.py`, `pair_check.py`, `via_in_pad.py`, `mask_dams.py`, `silk_marks.py`, `rail_drop.py`,
+  `rail_pours.py`, `widen_heavy.py`, `rf_width.py`, `ref_plane.py`, `ref_clear.py`, `models3d.py`,
   `page_fit.py`, `sch_text_check.py`; and outside the gates `tools/placement_spread.py`, `tools/path_walk.py`
   (walk the netlist from a pin), `tools/pin_walls.py`, `tools/fastpath_timing.py` (Vivado's pin-to-pin delays per
   carrier site).
@@ -183,9 +186,13 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   rails' resistances left out 27 pins and then stopped at a via's land; the DRC wrapper returned 0 whatever it found;
   a gate's limit was set where the board stood): are there others? Read `tools/fastpath_lengths.py`,
   `tools/rail_drop.py`, `tools/thin_joins.py` and `sim/aslaid/geom.py` for ways two pieces of copper can be joined
-  that they still do not see. The clock buffer's inputs (`sim/clk_edge.py`: is 1.06 Vpp at about 1 V/ns enough, and
-  is the first edge after a rest really inside the pin's limits?). The board in `hardware/` is one plain run of the
-  generator on rev B's placement: is anything left from a superseded state (stubs, unused vias)? The one gate not met
+  that they still do not see. The clock buffer's inputs (`sim/clk_edge.py`'s as-laid table, with TI's IBIS model of the driver: 1.10 V at
+  1.5 V/ns typical and 0.97 V/ns slow, judged against the sheet's differential-input row; is that the right row, and
+  is the first edge after a rest really inside the pin's limits?). The board in `hardware/` is one route of the
+  generator from scratch (build/fanF1, 2026-12-09) with three hand repairs (`tools/hand_repair.py`), then the
+  post-route tools, two of which were found blind on that board and mended (`tools/widen_heavy.py` never saw a
+  neighbour; `tools/rail_pours.py` dropped whole pours): is anything left from a superseded state (stubs, unused
+  vias), and are the mended tools now right? The one gate not met
   is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and what
   part values would fix it? The PA's output shunt capacitor is a place, on the as-laid model's word alone.
 - Rev B moved every regulator beside its load with its parts in a cell round it (`gen/floorplan.py` `_ldo94`,
