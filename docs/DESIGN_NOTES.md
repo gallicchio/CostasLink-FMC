@@ -1528,6 +1528,21 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   paddle that has fewer than four with 0.25 mm vias at 0.5 mm, where KiCad's shapes clear every other net on every
   layer: 58 vias on the shipped board, the PA nine, the first LNA seven. The driver (U760) and the second LNA (U830)
   have two each: FMC_GA1 on In2 and BIAS_U830 on In4 run under them (a re-route could clear them).
+- Checks for the order (2026-12-08), beyond the gates before:
+  - **JLCPCB's records** (`mfg/release_checks.py`, in the release): every land pattern fits, no part wants a hole
+    the board lacks, the CPL simulated onto our pads for 93 parts on both sides, all 132 codes' values, numbers and
+    packages read back. U310's rotation corrected; seven parts' rotations predicted from JLCPCB's drawings (by pin
+    number, or by the polarity mark for the LEDs and the TVS); `PLACEMENT_CHECKS.txt` lists them for the preview.
+  - **The back's heights** against VITA 57.1 at the 10 mm stack (4.7 mm on the face toward the carrier;
+    `docs/research/FMC_FACTS.md`): the tallest are the SS34 in its SMA package (about 2.4 mm), the SOIC-8 (1.75 mm)
+    and the through-hole jacks' legs.
+  - **Ground under the lines** (`tools/ref_plane.py`, now a gate): every receive and transmit chain line on the top
+    has In1 under it everywhere off its pads. Gaps elsewhere: the jacks' lines 0.5 to 1.4 mm at their legs, the
+    self-test line 4.2 mm beside the 1 pps jack's legs, the transmit detector's input 1.9 mm.
+  - **The renders** (`kicad-cli pcb render`, top and back) looked at: every jack, the connector on the back, the
+    LEDs on the long edge, no part off the board.
+  - **The DRC report** in build/drc dated 2026-12-02 20:52 (a short across U402) was a trial board's: the shipped
+    board re-checked clean, and does after the paddle vias.
 - S2, as an estimate only: the model carries typical currents (852 mA, 10.2 W from 12P0V). The part files do not yet
   carry each data sheet's maximum; at the usual 10 to 25 % of a maximum over a typical figure for the RF parts that
   draw most (the two synthesizers, the demodulator and modulator, the PA), the draw would be 0.95 to 1.05 A, at or
