@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""S1: the board's temperatures, from the circuit model's currents and the routed board's placement.
+
+    python3 sim/thermal.py [--jack 15] [--pa 1.4] [--list] [--pcb board.kicad_pcb]
+
+Each part's dissipation from gen/build_model.py (typical currents, as tools/rail_drop.py reads them): a load takes
+its rail's voltage times its current; a linear regulator its drop times what its rail carries; a buck or the
+inverter its output power times (1/efficiency - 1), a quarter of it in the inductor; the eFuses their drop. --jack
+runs the 12 V bus from the DC jack at that voltage (the 8 V regulator's drop grows); --pa sets the PA's dissipation.
+
+The board is a plate: 0.5 mm cells, its in-plane conductance the stack's copper (gen/stack.py's layers at the
+copper fractions below) and FR-4, losing heat from both faces to the air at a film coefficient (convection by the
+horizontal-plate correlations, iterated on the plate's own mean rise, and radiation at emissivity 0.9). Each hot
+part's junction sits above the plate under it by its maker's junction-to-board figure (psi_JB or R_theta_JB, from its
+data sheet; the RF amplifiers' from their thermal resistance to the paddle). Cases: still air on the bench (the card
+on its carrier, the bottom face 10 mm over the carrier's own board, which radiates back), and air moving at 1 and
+2 m/s across it. Ambient 25 C, and 40 C for a closed box.
+
+What it leaves out, each on the safe side: heat into the carrier through the FMC connector's 160 pins and the
+standoffs, into the jacks and cables, and the RF power that leaves through the antenna jack (up to 0.25 W).
+"""
+import argparse
+import collections
+import math
+import os
+import sys
+
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+sys.path.insert(0, os.path.join(ROOT, "mfg"))
+
+W, H = 120.0, 68.5                  # mm, the board (gen/stack.py's outline)
+CELL = 0.5
+K_CU, K_FR4 = 390.0, 0.30           # W/m/K
+T_PCB = 1.6e-3
+# copper per layer (thickness in m, the share of the layer that is copper): outer 1 oz, inner 0.5 oz; the shares
+# measured on the routed board of 2b5f059 (filled zones, tracks and pads over the outline's box, 2026-12-08)
+LAYERS = [(35e-6, 0.729), (17.5e-6, 0.941), (17.5e-6, 0.797), (17.5e-6, 0.947), (17.5e-6, 0.845), (17.5e-6, 0.818),
+          (17.5e-6, 0.947), (35e-6, 0.777)]
+SIGMA, EPS = 5.67e-8, 0.9
+GAP = 10e-3                         # m, the card's bottom face over the carrier's board (VITA 57.1's 10 mm stack)
+CARRIER_RISE = 10.0                 # C, the carrier's board over the room (it has its own FPGA and regulators)
+VIA_TO_PLANES = 25.0                # C/W, one 0.25 mm via from a paddle to the stack's planes (18 um plating, ~0.12 mm)
+NO_VIA = 17.0                       # C/W, a paddle with no via: spreading out through the top's 1 oz copper (0.7 to 3 mm)
+
+# junction (or channel) to board, C/W, from each maker's data sheet (datasheets/txt), and the limits: (theta, what
+# theta is, junction limit, board limit, part). A paddle's figure (theta_JC) adds its vias (VIA_TO_PLANES / n).
+# The board limit is where a sheet rates the part by its case or lead (the PA's ground lead 85 C) or by ambient
+# (the RF chips' -40 to +85 C, read here as the board round them).
+THETA = {
+    "U770": (46.3, "lead", 150, 85, "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)"),
+    "U760": (47.0, "lead", 150, 105, "PMA3-83LN+ driver"),
+    "U810": (47.0, "lead", 150, 105, "PMA3-83LN+ first LNA"),
+    "U830": (47.0, "lead", 150, 105, "PMA3-83LN+ second LNA"),
+    "U850": (2.5, "paddle", 150, 85, "ADL5380 demodulator (theta_JC)"),
+    "U740": (2.5, "paddle", 150, 85, "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)"),
+    "U500": (1.7, "paddle", 150, 85, "MAX2871 synthesizer, receive"),
+    "U520": (1.7, "paddle", 150, 85, "MAX2871 synthesizer, transmit"),
+    "U210": (11.9, "psi", 125, None, "TPS7A4700 8 V regulator (psi_JB)"),
+    "U220": (19.1, "psi", 125, None, "TPS7A9401 5 V receive (R_theta_JB)"),
+    "U230": (19.1, "psi", 125, None, "TPS7A9401 5 V transmit"),
+    "U240": (19.1, "psi", 125, None, "TPS7A9401 5 V analog"),
+    "U250": (19.1, "psi", 125, None, "TPS7A9401 2.5 V"),
+    "U320": (19.2, "psi", 150, None, "TPS62933F 5.5 V buck (psi_JB)"),
+    "U330": (19.2, "psi", 150, None, "TPS62933F 3.8 V buck"),
+    "U310": (54.1, "psi", 125, None, "TPS7A2018 1.8 V (psi_JB, SOT-23-5)"),
+}
+
+
+def volts(c, net):
+    """a net's voltage: its rail's nominal, or the rail behind it (beads, series resistors)"""
+    n = net
+    while n not in c.rails and n in c.derived:
+        n = c.derived[n][0]
+    r = c.rails.get(n)
+    return abs(r.nom) if r else None
+
+
+def dissipation(jack=None, pa=None):
+    """{ref: W} and notes"""
+    import build_model
+    c = build_model.build()
+    tree = c.tree(build_model.PENDING_LOADS)
+    made = {(g["ref"], g["pin"]) for g in c.regs.values()} | c.also_made
+    P = collections.defaultdict(float)
+    for inst in c.parts.values():
+        if inst.dnp:
+            continue
+        for sname, ma in inst.type.current.items():
+            if (inst.ref, sname) in made or not ma:
+                continue
+            net = inst.net[inst.type.by_name[sname][0].num]
+            v = volts(c, net)
+            if v:
+                P[inst.ref] += v * ma / 1000.0
+    vin = {}
+    for rail, g in c.regs.items():
+        vin[rail] = c.rails[g["parent"]].nom if g["parent"] in c.rails else None
+    if jack:
+        vin["12V_BUS"] = jack
+        for rail, g in c.regs.items():
+            if g["parent"] == "12V_BUS":
+                vin[rail] = jack
+    inductor = {"5V5_SW": "L320", "3V8_SW": "L330"}
+    for rail, g in c.regs.items():
+        i = tree.get(rail, {}).get("total", 0.0) / 1000.0
+        vo = abs(c.rails[rail].nom)
+        if g["kind"] == "ldo":
+            P[g["ref"]] += max(0.0, (vin[rail] or vo) - vo) * i
+        elif g["kind"] in ("buck", "inverter"):
+            loss = vo * i * (1.0 / g["eff"] - 1.0)
+            if rail in inductor:
+                P[g["ref"]] += 0.75 * loss
+                P[inductor[rail]] += 0.25 * loss
+            else:
+                P[g["ref"]] += loss
+        elif g["kind"] == "switch":
+            P[g["ref"]] += g["dropout"] * i
+    if pa is not None:
+        P["U770"] = pa
+    total_in = (jack or 12.0) * tree["12V_BUS"]["total"] / 1000.0
+    return dict(P), total_in, c
+
+
+def board_parts(pcb=None):
+    """{ref: (x0, x1, y0, y1) of its pads in mm from the board's top-left corner, the number of vias in its largest
+    pad (its paddle)}"""
+    import footprint_check as FC
+    B = FC.read_board_full(pcb or os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
+    xs = [x for e in B["edges"] for x, _ in e]
+    ys = [y for e in B["edges"] for _, y in e]
+    ox, oy = min(xs), min(ys)
+    out = {}
+    for f in B["fps"]:
+        pads = [p for p in f["pads"] if any(l.endswith(".Cu") for l in p["layers"])]
+        if not pads:
+            continue
+        pts = []
+        for p in pads:
+            for sx in (-0.5, 0.5):
+                for sy in (-0.5, 0.5):
+                    pts.append(FC.to_board(p["x"] + sx * p["w"], p["y"] + sy * p["h"], f["at"], f["layer"]))
+        big = max(pads, key=lambda p: p["w"] * p["h"])
+        a = math.radians(f["at"][2])
+        n = 0
+        for vx, vy, _, _ in B["vias"]:
+            dx, dy = vx - f["at"][0], vy - f["at"][1]
+            lx, ly = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
+            if abs(lx - big["x"]) <= big["w"] / 2 and abs(ly - big["y"]) <= big["h"] / 2:
+                n += 1
+        out[f["ref"]] = (min(x for x, _ in pts) - ox, max(x for x, _ in pts) - ox,
+                         min(y for _, y in pts) - oy, max(y for _, y in pts) - oy, n)
+    return out
+
+
+def air(case, tm, ta):
+    """(h_top, h_bottom) in W/m2/K at the plate's mean temperature tm, C: convection plus radiation"""
+    Tf = 273.15 + (tm + ta) / 2
+    k, nu, al, pr = 0.0263 + 7.6e-5 * (Tf - 300), 1.57e-5 + 9.6e-8 * (Tf - 300), 2.22e-5 + 1.35e-7 * (Tf - 300), 0.71
+    dT = max(tm - ta, 0.5)
+    L = (W * H) / (2 * (W + H)) * 1e-3                   # the plate's area over its perimeter
+    Ra = 9.81 / Tf * dT * L ** 3 / (nu * al)
+    top = 0.54 * k / L * Ra ** 0.25                       # hot face up (laminar)
+    tc = ta + CARRIER_RISE
+    bot = k / GAP                                         # the still layer between the card and the carrier
+    if case > 0:                                          # air at `case` m/s along the card's length, both faces
+        Lf = W * 1e-3
+        fz = 0.664 * k / Lf * (case * Lf / nu) ** 0.5 * pr ** (1 / 3.0)
+        top, bot = max(top, fz), max(bot, fz)
+    T, Ta, Tc = 273.15 + tm, 273.15 + ta, 273.15 + tc
+    rtop = EPS * SIGMA * (T ** 4 - Ta ** 4) / max(T - Ta, 0.5)
+    e2 = 1 / (1 / EPS + 1 / EPS - 1)
+    rbot = e2 * SIGMA * (T ** 4 - Tc ** 4) / max(T - Tc, 0.5)
+    return top + rtop, bot + rbot, tc
+
+
+def solve(P, parts, case, ta):
+    nx, ny = int(round(W / CELL)), int(round(H / CELL))
+    G = sum(K_CU * t * f for t, f in LAYERS) + K_FR4 * T_PCB      # W/K per square
+    A = (CELL * 1e-3) ** 2
+    q = np.zeros((ny, nx))
+    for ref, w in P.items():
+        if ref not in parts or w <= 0:
+            continue
+        x0, x1, y0, y1, _ = parts[ref]
+        i0, i1 = max(0, int(x0 / CELL)), min(nx - 1, int(x1 / CELL))
+        j0, j1 = max(0, int(y0 / CELL)), min(ny - 1, int(y1 / CELL))
+        q[j0:j1 + 1, i0:i1 + 1] += w / ((i1 - i0 + 1) * (j1 - j0 + 1))
+    idx = np.arange(nx * ny).reshape(ny, nx)
+    rows, cols, vals = [], [], []
+    for (a, b) in ((idx[:, :-1], idx[:, 1:]), (idx[:-1, :], idx[1:, :])):
+        a, b = a.ravel(), b.ravel()
+        rows += [a, b, a, b]
+        cols += [a, b, b, a]
+        vals += [np.full(a.size, G), np.full(a.size, G), np.full(a.size, -G), np.full(a.size, -G)]
+    Lap = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nx * ny, nx * ny))
+    tm = ta + 30.0
+    for _ in range(8):
+        ht, hb, tc = air(case, tm, ta)
+        M = Lap + sp.identity(nx * ny, format="csr") * ((ht + hb) * A)
+        T = spla.spsolve(M.tocsc(), q.ravel() + (ht * ta + hb * tc) * A).reshape(ny, nx)
+        if abs(T.mean() - tm) < 0.05:
+            break
+        tm = T.mean()
+    return T, (ht, hb)
+
+
+def junctions(T, P, parts):
+    out = []
+    for ref, (th, kind, tjmax, tbmax, what) in THETA.items():
+        if ref not in parts:
+            continue
+        x0, x1, y0, y1, nv = parts[ref]
+        tb = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1].mean()
+        w = P.get(ref, 0.0)
+        rp = VIA_TO_PLANES / nv if nv else NO_VIA            # the paddle (or ground lead) to the planes
+        if kind == "lead":                                    # the maker rates the lead: it sits above the plate
+            tb = tb + w * rp
+            tj = tb + w * th
+        elif kind == "paddle":
+            tj = tb + w * (th + rp)
+        else:
+            tj = tb + w * th
+        out.append((ref, what, w, nv, tb, tj, tjmax, tbmax))
+    return out
+
+
+CASES = [("still air, 25 C", 0, 25.0), ("still air, 40 C (a closed box)", 0, 40.0), ("1 m/s, 25 C", 1.0, 25.0),
+         ("2 m/s, 25 C", 2.0, 25.0), ("3 m/s, 25 C", 3.0, 25.0)]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jack", type=float)
+    ap.add_argument("--pa", type=float)
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--pcb", help="the board to read the placement and paddle vias from (default the project's)")
+    a = ap.parse_args()
+    P, total_in, c = dissipation(a.jack, a.pa)
+    tot = sum(P.values())
+    print("dissipated on the board: %.2f W of %.2f W in from 12 V" % (tot, total_in))
+    if a.list:
+        for ref, w in sorted(P.items(), key=lambda kv: -kv[1]):
+            if w >= 0.03:
+                print("  %-6s %-22s %.3f W" % (ref, c.parts[ref].value[:22] if ref in c.parts else "?", w))
+    parts = board_parts(a.pcb)
+    worst = []
+    for name, v, ta in CASES:
+        T, (ht, hb) = solve(P, parts, v, ta)
+        print("\n%s: the board %.1f C mean, %.1f C at its hottest (film %.1f / %.1f W/m2/K top / bottom)"
+              % (name, T.mean(), T.max(), ht, hb))
+        for ref, what, w, nv, tb, tj, tjmax, tbmax in junctions(T, P, parts):
+            bad = tj > tjmax - 10 or (tbmax is not None and tb > tbmax)
+            if bad:
+                worst.append((name, ref))
+            print("  %-5s %-58s %.2f W %2d vias  %s %5.1f C%s  junction %5.1f C (limit %d)%s"
+                  % (ref, what[:58], w, nv, "lead " if THETA[ref][1] == "lead" else "board", tb,
+                     (" (limit %d)" % tbmax) if tbmax else "           ",
+                     tj, tjmax, "  OVER" if bad else ""))
+    print("\nthermal: %s" % ("every part within its limits (a junction 10 C under its maximum) in every case"
+                             if not worst else "over in: " + "; ".join("%s %s" % w for w in worst)))
+
+
+if __name__ == "__main__":
+    main()

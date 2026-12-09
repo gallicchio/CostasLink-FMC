@@ -20,6 +20,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
     (tools/thin_joins.py: the router calls a track joined to a pad when they share a 0.1 mm cell);
 6d. each footprint's LCSC field, and each unconnected pin on the net name the schematic gives it, so that KiCad's
     schematic parity (tools/parity_check.py) compares like with like;
+6e. ground vias in each chip's paddle that has fewer than four, where they clear every other net (tools/paddle_vias.py);
 7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
@@ -169,6 +170,11 @@ def main():
           "in its netlist)" % (nfield, nunc, len(unc)))
     import pin_marks
     print("post_fixups: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(JL.JACKS)))
+    # 6e. ground vias in every chip's paddle that has fewer than four, where they clear every other net on every
+    # layer (S1, 2026-12-08: the PA's paddle had none; tools/paddle_vias.py)
+    import paddle_vias
+    print("post_fixups: %d ground vias added in paddles (tools/paddle_vias.py)"
+          % paddle_vias.add(board, log=lambda s: None))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(path)
     print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "

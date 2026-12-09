@@ -1408,8 +1408,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 
 **Simulations and calculations**
 
-- [ ] S1. Thermal: the PA at its 1.4 W limit, the 8 V regulator from 12 to 15 V, the demodulator's paddle with its
-  middle row of vias gone, the modulator, the synthesizers.
+- [x] S1. Thermal: the PA at its 1.4 W limit, the 8 V regulator from 12 to 15 V, the demodulator's paddle with its
+  middle row of vias gone, the modulator, the synthesizers. Done 2026-12-08 (`sim/thermal.py`; "S1, calculated"
+  below): the card needs air moving across it, 2 m/s or more; and the PA's paddle had no via (now nine).
 - [ ] S2. The 12 V budget at maximum figures against the FMC's 1 A.
 - [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
 - [ ] S4. The reference clock buffer's input edge with the buffer where it now is.
@@ -1496,6 +1497,37 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   laid). As laid both chains are flatter than the makers' at the pins: receive 34.9 to 36.1 dB over 4.9 to 6.0 GHz,
   transmit 33.7 to 35.3. The makers' values keep the most gain at 5.8 GHz, the link's carrier, and the attenuator in
   each chain sets its level, so the low end costs margin, not function. The chains' gate still prints FAIL on it.
+- S1, calculated (2026-12-08). `sim/thermal.py`: each part's dissipation from the model's typical currents (9.6 W of
+  the 10.2 W in: the demodulator 1.22 W, the PA 1.15, the modulator 0.97, the 8 V regulator 0.58, each synthesizer
+  0.40, the bucks 0.40 and 0.37, each gain block 0.33); the board a plate of 0.5 mm cells, its conductance the
+  stack's copper at each layer's measured share (0.73 to 0.95) and FR-4; heat to the air from both faces
+  (horizontal-plate convection iterated on the plate's rise, radiation at 0.9, the bottom face 10 mm over a carrier
+  10 C above the room); each part's junction above the plate by its maker's figure (psi_JB or theta_JC, and its
+  paddle's vias), the RF blocks' by Mini-Circuits' junction-to-ground-lead figure, whose lead is rated to 85 C (PA)
+  and 105 C (gain blocks).
+
+  | case | board, mean / hottest | PA ground lead (85 C) | PA junction (150 C) | demodulator's board (85 C) |
+  |---|---|---|---|---|
+  | still air, 25 C | 74 / 97 C | **99 C** | **153 C** | **87 C** |
+  | still air, 40 C (a closed box) | 87 / 109 C | **111 C** | **165 C** | **99 C** |
+  | air at 1 m/s, 25 C | 63 / 84 C | **86 C** | 140 C | 75 C |
+  | air at 2 m/s, 25 C | 56 / 76 C | 78 C | 132 C | 68 C |
+
+  The regulators keep 15 C or more under their junction limits in every case (the 8 V regulator 98 C in still air;
+  from a 15 V jack it takes 1.0 W and reaches 109 C). At the limits together (the PA at its rated 1.4 W, the bus
+  from a 15 V jack) 2 m/s leaves the PA's lead at 86 C and 3 m/s at 82 C, its junction at 146 C. What the model leaves out errs either way: heat into the carrier
+  through the FMC connector and into the cables (it would run cooler), and the same film figures put rev A
+  (5.3 W on 120 x 100 mm) at a mean of about 43 C where its thermistor read 48 to 56 C, on a PYNQ-Z2 that heats it
+  too (it may run hotter). So: **a fan across the card, 2 m/s or more**, on the bench and in a box; the README says so.
+  Other ways, for Jason to weigh: the PA's bias (R771 / R772 set Iadj at 1.79 V, the maker's 1.7 V; lower is less
+  current and less output) or its supply (it runs from 5 to 8 V); a heat spreader over the RF section.
+  Found on the way: the PA's 1.45 mm paddle had no via (the generator's tab_vias() offered it 2 x 2 at +-0.45 mm
+  and found the cells taken), the three gain blocks one each, where Mini-Circuits' layout (98-PL-706) has nine
+  plugged vias in it. Without them the PA's lead would reach 116 C in still air and 95 C even at 2 m/s.
+  `tools/paddle_vias.py` (in tools/post_fixups.py and at the end of gen/board.py) now fills every chip's ground
+  paddle that has fewer than four with 0.25 mm vias at 0.5 mm, where KiCad's shapes clear every other net on every
+  layer: 58 vias on the shipped board, the PA nine, the first LNA seven. The driver (U760) and the second LNA (U830)
+  have two each: FMC_GA1 on In2 and BIAS_U830 on In4 run under them (a re-route could clear them).
 - S2, as an estimate only: the model carries typical currents (852 mA, 10.2 W from 12P0V). The part files do not yet
   carry each data sheet's maximum; at the usual 10 to 25 % of a maximum over a typical figure for the RF parts that
   draw most (the two synthesizers, the demodulator and modulator, the PA), the draw would be 0.95 to 1.05 A, at or

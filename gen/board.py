@@ -1286,6 +1286,14 @@ def main():
         if ns:
             print("tidy: %d ground vias in fill islands that had a pad and no via" % ns)
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        # ground vias in every chip's paddle that has fewer than four, where they clear every other net (2026-12-08:
+        # the PA's paddle had none; tools/post_fixups.py does the same to a board routed before this)
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import paddle_vias
+        npv = paddle_vias.add(board, log=lambda s: None)
+        if npv:
+            print("tidy: %d ground vias added in paddles (tools/paddle_vias.py)" % npv)
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         board.Save(OUT_PCB)
     print("board: %d footprints -> %s (%.0f s)" % (len(parts), os.path.relpath(OUT_PCB, ROOT), time.time() - t0))
     return 0
