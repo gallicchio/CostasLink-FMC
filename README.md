@@ -102,8 +102,8 @@ an antenna. One software switch turns them all off, for the optics lab.
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
 
 **When to plug in the DC jack.**
-- **Not for the radio.** It runs from the carrier's 12 V alone: 852 mA typical, about 1.05 A at the parts' maximum
-  figures, against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
+- **Not for the radio.** It runs from the carrier's 12 V alone: 852 mA typical, 1.02 A with every part at its
+  maximum (`sim/budget_max.py`), against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
   a figure of its own; the module's fuse trips at 1.25 A).
 - **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
   0.5 A, up its cable, for an amplifier at the dish. That DC comes from the jack alone: two such feeds are more than

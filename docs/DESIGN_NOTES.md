@@ -1411,7 +1411,8 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [x] S1. Thermal: the PA at its 1.4 W limit, the 8 V regulator from 12 to 15 V, the demodulator's paddle with its
   middle row of vias gone, the modulator, the synthesizers. Done 2026-12-08 (`sim/thermal.py`; "S1, calculated"
   below): the card needs air moving across it, 2 m/s or more; and the PA's paddle had no via (now nine).
-- [ ] S2. The 12 V budget at maximum figures against the FMC's 1 A.
+- [x] S2. The 12 V budget at maximum figures against the FMC's 1 A. 1020 mA with every part at its maximum
+  (`sim/budget_max.py`, 2026-12-08; "S2" below).
 - [ ] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances.
 - [ ] S4. The reference clock buffer's input edge with the buffer where it now is.
 - [x] S5. The loop filters' pickup on the routed board. Done 2026-12-08 (`tools/loop_pickup.py`, a report): each
@@ -1554,8 +1555,12 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   carry each data sheet's maximum; at the usual 10 to 25 % of a maximum over a typical figure for the RF parts that
   draw most (the two synthesizers, the demodulator and modulator, the PA), the draw would be 0.95 to 1.05 A, at or
   just over the FMC's 1 A. So the carrier's 12 V is enough on the bench and marginal at the limit: the DC jack is the
-  supply for a hot roof (the README says so), and the 12P0V eFuse trips at 1.25 A, not at 1 A. Still to do: the
-  maximum currents transcribed and summed by the model.
+  supply for a hot roof (the README says so), and the 12P0V eFuse trips at 1.25 A, not at 1 A. Done 2026-12-08
+  (`sim/budget_max.py`): each part's current scaled by its own sheet's maximum over typical (the PA 175 / 144 mA,
+  the gain blocks 94 / 77, the synthesizers 200 / 165, the comparators 26.6 / 20 each, the modulator 203 / 194, the
+  clock buffer 58 / 40; the demodulator publishes no maximum, 10 % assumed; any other part and the pending loads
+  25 %) and summed up through the regulators by the model's tree: **1020 mA**, 20 mA over the FMC's 1 A, with every
+  part at its maximum at once. Unchanged: the carrier's 12 V on the bench, the DC jack at the limits.
 - S8, found while checking it, and changed (C10): with the carrier's VADJ off and the module powered (from the DC
   jack with the carrier off, or a ZCU102 whose EEPROM is blank, which gives VADJ 0 V), CMP_EN turns the
   comparators' 3.3 V off, as it should (no LVDS into an unpowered FPGA bank). But the baseband amplifiers (5V0_A,
