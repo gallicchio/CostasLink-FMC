@@ -57,8 +57,34 @@ the jack and locks out above about 15.6 V (DESIGN_NOTES.md 1.1a, 14).
 
 ## 2. On a carrier
 
-The ZedBoard or the ZC706 first (no EEPROM needed), VADJ at 1.8 or 2.5 V, the jack unplugged: the carrier's 12 V now
-feeds the bus through U200.
+**Mount it first, the far end on its own standoffs** (DESIGN_NOTES.md 19.2 row 26). The first 76.5 mm of the module
+stand on the carrier, on the FMC's four M2.5 standoffs. The other 43.5 mm reach past the carrier's edge and carry both
+antenna jacks, REF IN, REF OUT, 1 PPS IN, the DC jack and the fan header, and 131 ceramic capacitors. Held only at the
+connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
+
+- **One flat base plate under both** (acrylic, plywood or aluminium, larger than the carrier and the module together).
+  The carrier stands on it on its own feet or standoffs, screwed down through its mounting holes.
+- **Two M2.5 standoffs from the module's far holes to the plate.** The holes are H5 and H6, 3.5 mm in from the far
+  edge and 42.5 mm apart: H5 between TX OUT and REF IN, H6 between 1 PPS IN and RX IN. They are 2.7 mm, plated and
+  grounded, like the FMC's four, so the same screws and standoffs fit all six. Nothing stands within 3.2 mm of either
+  on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all six holes,
+  on both faces, no copper but ground within 3.2 mm of the centre (a DRC rule), so a standoff's corner, a screw's head
+  or a washer up to 6 mm bears on solder mask over ground or bare board, never over another net.
+- **The standoff's length is measured, not assumed**: the height of the module's underside above the plate at its far
+  end, with the module mated and its four FMC screws tight. It is the FMC's 10 mm stack, plus the carrier's thickness,
+  plus the carrier's height above the plate, so it differs from carrier to carrier. Build it from male-female M2.5 hex
+  standoffs, and washers to shim, so that it just touches the plate before its screw is tightened. A standoff too long
+  or too short bends the board as much as the cable it is there to stop.
+- **Screws**: M2.5 x 5 or 6 mm from the top, pan head (5.0 mm) or socket head (4.5 mm).
+- **Metal standoffs**: the holes are ground, and the standard grounds its standoffs. A metal plate then joins the
+  module's ground to the carrier's through the plate as well; a plastic or wooden plate adds no second path.
+- **Tighten each SMA with the jack's body held** (a second wrench, or a hand on the board's far end), so that the
+  torque stays out of the board.
+- **On the roof** the box's floor is the plate: the same two holes, the same standoffs (`docs/ROOF_AND_LAB.md`
+  section 5).
+
+Then power: the ZedBoard or the ZC706 first (no EEPROM needed), VADJ at 1.8 or 2.5 V, the jack unplugged: the
+carrier's 12 V now feeds the bus through U200.
 
 - **The rails that follow VADJ come up**: 2V5 2.44 to 2.51 V, N2V5 -2.60 to -2.40 V, 3V3_CMP 3.23 to 3.37 V.
 - **The 12 V current**: about 0.71 A with the PA off and no fan (the model's 853 mA less the PA's 144); 0.93 A with

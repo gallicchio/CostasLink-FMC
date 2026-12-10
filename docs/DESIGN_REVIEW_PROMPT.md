@@ -172,7 +172,8 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 ## Stage 4: placement, routing, DRC and the manufacturing package
 
 - The gates added on 2026-11-26/27 (DESIGN_NOTES.md 17.6, 17.7), each of which found a fault the others had passed:
-  `tools/pin_distance.py` (every bypass, feedback and switch-node part against the pin it serves),
+  `tools/pin_distance.py` (every bypass, feedback and switch-node part against the pin it serves, and each switcher's
+  100 nF input capacitor within 1.5 mm of both its VIN and GND pins),
   `tools/pair_check.py` (is every differential pair laid as a pair: one layer set, equal vias, its legs within
   0.10 mm, no crossing, 60 % or more of it at its gap, no other net's copper within 0.25 mm of it for more than
   5 mm, a ground via within 2.5 mm of each of its vias; the ADC's two input pairs on their inner layer; and the two

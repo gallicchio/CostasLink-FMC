@@ -2082,3 +2082,36 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   (decide it before routing); KiCad removes a pour's islands only on a fill made after the connectivity knows the
   fill (test a pour pass by refilling its output); a consumer's fallback hides a producer's missing key.
 
+
+## Prompt 69 (2026-12-09)
+
+> You should do the re-route to put the input capacitors where they need to be. I don't understand decisions 2 and 3. I need more information. For 3, I would guess that a block diagram would be the top sheet, where each block is another sheet.
+
+## Prompt 70 (2026-12-09, during Response 69)
+
+> For the overhang, make sure that the screw holes are in the right place and are the right size. Basically, do your recommendation.
+
+### Response notes (to Prompts 69 and 70)
+
+- Decisions 2 and 3 explained in the chat: 2 is row 26 (the overhang's bracket), 3 is row 22 (the top schematic
+  sheet as a block diagram: sheet pins, wires, buses; a few hours of generator work, no change to the board or the
+  netlist). Prompt 70 settles 2. **3 is still open:** asked whether to do it after the route, no answer yet.
+- The bucks' 100 nF at VIN and GND (TI's layout), the 10 uF behind, a ground track on the top to pin 4; J670 0.2 mm
+  west, U620 0.3 mm south. `tools/pin_distance.py`'s new "hot loop" gate (1.5 mm from both pins): the shipped board
+  fails it at 3.7 mm, this one has 1.2.
+- Row 26: H5 and H6 checked (2.7 mm plated, grounded, M2.5 like the standard's four; 3.5 mm from the far edge, each
+  between two jacks; no part within 3.2 mm). The line in `docs/BRINGUP.md` section 2, the hardware list in
+  `docs/ORDER_NOTES.md`, a row in `docs/ROOF_AND_LAB.md`, a pointer in the README and `docs/EXPERIMENT_SETUP.md`.
+- Found while checking the holes: other nets' copper 2.4 to 3.0 mm from the standard holes H3 and H4, under a
+  standoff's corners and a screw's head. Now kept 3.2 mm from all six holes' centres on both faces, by the router and
+  a DRC rule ("Standoff foot").
+- Found on the route: the identity EEPROM was 100 mm from its FMC pins on the overhang (3P3VAUX over the rails gate
+  unless a pour survived). Moved beside the connector on the back. The first place tried was crossed by the
+  transmit pairs (build/capF2). It now stands at (22.0, 4.4).
+- Routed from scratch three times (capF1, capF2, capF3). capF3 is shipped. `tools/hand_repair.py`: U790_TADJ on In4,
+  TX_TAP_B's via, and 3V3_A's run to U820 widened (it read 269 mOhm). `tools/rail_drop.py`'s T-junction test fixed.
+  Every release gate met but C5. DESIGN_NOTES.md 19.6.
+- Lessons added to CLAUDE_PCB.md (not committed): a switcher's input capacitor gets its own gate; placer boxes
+  include the courtyard's line, and a placement-only run goes before every long route; a mounting hole's foot is a
+  keep-out; a rail gate held only by a pour is luck; a free patch must be free of the frozen nets' copper too; a
+  T-junction test counts the copper's overlap.

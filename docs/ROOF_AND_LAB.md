@@ -142,6 +142,7 @@ where it loses less (`research/BANDS_AND_ANTENNAS.md`).
 | 6 | Each detector input takes a pulse that has come through 20 m of cable: threshold steps of a millivolt or less, either polarity | split A |
 | 7 | The module runs unattended from -20 to +60 C with every trim automatic | the roof stations; nobody trims a board on a roof |
 | 8 | The board reports its own temperatures, currents and lock, and has a hardware watchdog on the carrier | the roof stations |
+| 9 | The module's far end is held: two M2.5 standoffs from its far holes (H5, H6) to the box's floor (`docs/BRINGUP.md` section 2) | the 43.5 mm past the carrier carries the jacks; held only at the FMC connector, a cable's pull or a wrench bends the board there |
 
 Not needed on the module: a T/R switch.
 

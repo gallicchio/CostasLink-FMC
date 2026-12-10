@@ -165,7 +165,10 @@ def main():
             ln = math.hypot(x1 - x0, y1 - y0) * 1e-3
             link(key(L, x0, y0), key(L, x1, y1), RHO * ln / (w * 1e-3 * T.get(L, 35e-6)) if ln else 0.0,
                  ("track", w, L, ln * 1e3, x0, y0, x1, y1))
-        # T-junctions: an end on another segment's body
+        # T-junctions: an end on another segment's body, the two tracks' copper overlapping by 0.05 mm or more (as
+        # tools/thin_joins.py asks of a join). (Until 2026-12-09 the end itself had to lie within the other's half width:
+        # on build/capF3 a 0.2 mm 3V3_A track ended on the very edge of another, 0.1000 mm from its centre line, and
+        # the float's last digit left U1220.21 "unreached" behind 0.2 mm of overlapping copper.)
         for (x0, y0, x1, y1, w, L, n) in segs:
             for (px, py) in ((x0, y0), (x1, y1)):
                 for (u0, v0, u1, v1, w2, L2, n2) in segs:
@@ -176,7 +179,7 @@ def main():
                     if ll < 1e-9:
                         continue
                     t = ((px - u0) * dx + (py - v0) * dy) / ll
-                    if 0.02 < t < 0.98 and math.hypot(px - u0 - t * dx, py - v0 - t * dy) <= w2 / 2:
+                    if 0.02 < t < 0.98 and math.hypot(px - u0 - t * dx, py - v0 - t * dy) <= w2 / 2 + w / 2 - 0.05:
                         r = RHO * math.sqrt(ll) * 1e-3 / (w2 * 1e-3 * T.get(L2, 35e-6))
                         j = key(L2, u0 + t * dx, v0 + t * dy)
                         link(key(L2, u0, v0), j, r * t, ("track", w2, L2, math.sqrt(ll) * t, u0, v0, u1, v1))

@@ -15,6 +15,9 @@ Measured pad to pad, in the board's plane (a part on the back under its pin is n
            6 mm. The 50 ohm nets are left out (their parts are placed in the chains and judged by the cascade), and
            the telemetry's slow RC filters.
   switch   an inductor or capacitor on a switcher's switch or bootstrap node: 4 mm.
+  hot loop a switcher's high-frequency input capacitor (1 uF or less, its supply pad nearest that switcher's supply
+           pin): the worse of its supply pad to that pin and its ground pad to the switcher's ground pin, 1.5 mm.
+           Every switcher must have one.
 Parts that are far on purpose are listed in FAR with the reason; a part that only holds a static level (a pull-up, a
 bias resistor) is listed in STATIC, by reference, with its reason, and has 10 mm (by reference and not by value: a
 feedback divider's or a current-setting resistor is also "some kilohms to ground"). Exit status 1 if any part is over
@@ -46,7 +49,7 @@ import pcbnew                                                           # noqa: 
 import board_info as BI                                                 # noqa: E402
 import netclass as NCL                                                  # noqa: E402
 
-LIMIT = {"bypass": 5.0, "bulk": 8.0, "local": 6.0, "switch": 4.0, "node": 5.0}
+LIMIT = {"bypass": 5.0, "bulk": 8.0, "local": 6.0, "switch": 4.0, "node": 5.0, "hot loop": 1.5}
 # far on purpose: ref (or a pattern) -> why
 FAR = {
     r"^L13[05]1$": "the mast feed's choke stands on the antenna line, its switch at the DC jack's end",
@@ -126,14 +129,45 @@ def main():
                 best = (dd, "%s.%s" % (r, pin))
         return best
 
+    # the switchers (a chip with a pin on a switch node) and the supply each takes in: its supply pins other than
+    # ground (the TPS62933F's VIN)
+    bucks = {}
+    for n, pins in chip.items():
+        if re.match(r"^SW_", n):
+            for _, r, _ in pins:
+                bucks[r] = {m for m, pp in chip.items() if m in sup and m != "GND" and any(q[1] == r for q in pp)}
+
+    def pin_of(ref, net, xy):
+        """(distance, "ref.pin") from xy to `ref`'s nearest pin on `net`."""
+        got = [(math.hypot(cx - xy[0], cy - xy[1]), "%s.%s" % (r, pin)) for (cx, cy), r, pin in chip.get(net, ())
+               if r == ref]
+        return min(got) if got else None
+
     rows = []
+    looped = set()
     for r, pads in two.items():
         if len(pads) != 2:
             continue
         nets = [n for n, _ in pads]
         pre, val = P[r]["prefix"], P[r]["value"]
         kind = best = None
-        if any(re.match(r"^(SW|BST)_", n) for n in nets) and pre in ("L", "C"):
+        hot = None
+        if pre == "C" and farads(val) <= 1.0e-6 and "GND" in nets:
+            n, xy = next(((n, xy) for n, xy in pads if n != "GND"), pads[0])
+            near_pin = nearest(n, xy)
+            u = near_pin[1].split(".")[0] if near_pin else None
+            if u in bucks and n in bucks[u]:
+                hot = (u, n, xy, next(xy for m, xy in pads if m == "GND"))
+        if hot:
+            # a switcher's high-frequency input capacitor (TI, TPS62933 data sheet 12.1: "as close as possible to VIN
+            # and GND pins"): the worse of its supply pad to the switcher's supply pin and its ground pad to the
+            # switcher's ground pin (Prompt 69: the 100 nF stood 2.7 and 3.7 mm off, and the 5 mm bypass limit passed it)
+            u, n, sxy, gxy = hot
+            a, g = pin_of(u, n, sxy), pin_of(u, "GND", gxy)
+            kind, net = "hot loop", n
+            best = max(a, g) if a and g else (a or g)
+            looped.add(u)
+        elif any(re.match(r"^(SW|BST)_", n) for n in nets) and pre in ("L", "C"):
             n, xy = next((n, xy) for n, xy in pads if re.match(r"^(SW|BST)_", n))
             kind, best, net = "switch", nearest(n, xy), n
         elif pre == "C" and all(n in sup for n in nets):
@@ -171,11 +205,11 @@ def main():
                              pin="(no chip pin)", net=n, limit=LIMIT["node"], far_on_purpose=None, static_level=None))
     rows.sort(key=lambda t: -t["mm"])
     bad = [t for t in rows if t["mm"] > t["limit"] and not t["far_on_purpose"]]
-    for k in ("switch", "bypass", "bulk", "local", "node"):
+    for k in ("hot loop", "switch", "bypass", "bulk", "local", "node"):
         kk = [t for t in rows if t["kind"] == k]
         if kk:
             mm = sorted(t["mm"] for t in kk)
-            print("%-7s %3d parts: median %.1f mm, worst %.1f mm; %d over the %.0f mm limit" % (
+            print("%-7s %3d parts: median %.1f mm, worst %.1f mm; %d over the %g mm limit" % (
                 k, len(kk), mm[len(mm) // 2], mm[-1], sum(1 for t in kk if t in bad), LIMIT[k]))
     for t in (rows if "--all" in sys.argv else bad):
         print("   %-7s %-6s %-6s %5.1f mm from %-10s on %s%s" % (t["kind"], t["ref"], t["value"], t["mm"], t["pin"],
@@ -191,8 +225,13 @@ def main():
         len(spans), sum(1 for t in spans if t["line_by_design"]),
         ", ".join("%s %.0f mm" % (t["net"], t["mm"]) for t in spans if t["line_by_design"] and t["mm"] > LIMIT["node"]),
         max([t["mm"] for t in spans if not t["line_by_design"]] or [0.0]), LIMIT["node"]))
+    # a check that measured nothing fails: every switcher has its high-frequency input capacitor
+    unlooped = sorted(set(bucks) - looped)
+    for u in unlooped:
+        print("   FAIL hot loop: %s has no capacitor of 1 uF or less from its supply pin to ground nearer it than any "
+              "other chip" % u)
     print("pin_distance: %d of %d parts over their limit" % (len(bad), len(rows)))
-    return 1 if bad else 0
+    return 1 if bad or unlooped else 0
 
 
 if __name__ == "__main__":

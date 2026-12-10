@@ -32,7 +32,8 @@ possible, but **the module is not the largest term at any station**:
 
 Each step proves something the next one assumes. The order is `PLAN.md` section 6's:
 
-1. **One module answering itself** through its self-test path on the ZedBoard: power, the EEPROM and VADJ, the
+1. **One module answering itself** through its self-test path on the ZedBoard, mounted with its far end on its two
+   standoffs (`docs/BRINGUP.md` section 2): power, the EEPROM and VADJ, the
    synthesizers locking, the loop locking to its own carrier, a 1-of-8 symbol decoded. Nothing on the air.
 2. **Two modules as a link across the lab**, cabled first (attenuators, no antennas): a ZCU102 and the ZC706. This is
    where the latency numbers are taken (section 6) and the level range is mapped.

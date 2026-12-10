@@ -416,7 +416,7 @@ def _clear(R, net, near, pts, r, layers, need=0.155):
             continue
         # the stricter of the two nets' classes: a 50 ohm net asks 0.2 mm of everything (DRC of build/trialE7: ground
         # vias placed 0.13 mm from RF lines)
-        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0))
+        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0))
         for (x, y) in pts:
             if _d_shape(x, y, it.shape) < r + nd:
                 return False
@@ -431,7 +431,7 @@ def _blocker(R, net, near, pts, r, layers, need=0.155):
             continue
         if not any(L in it.cells for L in layers):
             continue
-        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0))
+        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0))
         for (x, y) in pts:
             if _d_shape(x, y, it.shape) < r + nd:
                 return "%s:%s@%s" % (it.net, it.what, "".join(str(L) for L in sorted(it.cells) if L in layers))
@@ -444,7 +444,8 @@ def _in_box(R, i, box):
     if not sh:
         return False
     b = R._bbox(it)
-    return b is not None and not (b[2] < box[0] or b[0] > box[2] or b[3] < box[1] or b[1] > box[3])
+    k = getattr(it, "keep_out", 0.0)               # a mounting hole's foot reaches past its pad (gen/routing.py)
+    return b is not None and not (b[2] + k < box[0] or b[0] - k > box[2] or b[3] + k < box[1] or b[1] - k > box[3])
 
 
 def _via_hole_ok(R, x, y, apart=0.5):
@@ -955,6 +956,63 @@ def tie_same_net_pins(R, board, kind, B, width=0.25):
                         R.track(net, 0, a, b, width)
                     made += 1
                     break
+    return made
+
+
+def buck_hot_loops(R, board, kind, B, width=0.3):
+    """A switcher's high-frequency input capacitor (gen/floorplan.py _buck: the 100 nF on end against VIN and GND)
+    gets its ground pad joined to the switcher's ground pin on the top, before any via: the loop the switch's edges
+    drive closes through the capacitor and that track, not through two vias and the ground plane (TI, TPS62933 data
+    sheet 12.1 and 12.2; Prompt 69). Its supply pad is joined to VIN by the pin's own fan-out on the top."""
+    def farads(v):
+        m = _re.match(r"^(\d+)([pnu])(\d*)$", v or "")
+        return float(m.group(1) + "." + (m.group(3) or "0")) * {"p": 1e-12, "n": 1e-9, "u": 1e-6}[m.group(2)] if m else 0.0
+    caps = []
+    for fp in board.GetFootprints():
+        pads = [p for p in fp.Pads() if p.GetNumber()]
+        if fp.GetReference().startswith("C") and len(pads) == 2 and fp.GetLayer() == pcbnew.F_Cu and \
+                0 < farads(fp.GetValue()) <= 1e-6 and "GND" in [p.GetNetname() for p in pads]:
+            caps.append(fp)
+    made = 0
+    for fp in board.GetFootprints():
+        pads = [p for p in fp.Pads() if p.GetNumber() and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+        if fp.GetLayer() != pcbnew.F_Cu or not any(p.GetNetname().startswith("SW_") for p in pads):
+            continue
+        best = None
+        for c in caps:
+            cp = {p.GetNetname(): p for p in c.Pads() if p.GetNumber()}
+            sup = next(n for n in cp if n != "GND")
+            for p in pads:
+                if p.GetNetname() == sup:
+                    d = math.hypot(*[a - b for a, b in zip(B(p.GetPosition()), B(cp[sup].GetPosition()))])
+                    if best is None or d < best[0]:
+                        best = (d, c, cp)
+        if best is None or best[0] > 2.0:
+            continue
+        _, c, cp = best
+        g = B(cp["GND"].GetPosition())
+        gp = min((p for p in pads if p.GetNetname() == "GND"),
+                 key=lambda p: math.hypot(B(p.GetPosition())[0] - g[0], B(p.GetPosition())[1] - g[1]), default=None)
+        if gp is None:
+            continue
+        a = B(gp.GetPosition())
+        for path in ([a, g], [a, (a[0], g[1]), g], [a, (g[0], a[1]), g]):
+            pts = []
+            for p0, p1 in zip(path, path[1:]):
+                n = max(2, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 0.04))
+                pts += [(p0[0] + (p1[0] - p0[0]) * t / n, p0[1] + (p1[1] - p0[1]) * t / n) for t in range(n + 1)]
+            box = (min(q[0] for q in pts) - 1, min(q[1] for q in pts) - 1, max(q[0] for q in pts) + 1,
+                   max(q[1] for q in pts) + 1)
+            near = [i for i in range(len(R.items)) if _in_box(R, i, box)]
+            if _clear(R, "GND", near, pts, width / 2, (0,), need=0.13):
+                for p0, p1 in zip(path, path[1:]):
+                    if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 0.01:
+                        R.track("GND", 0, p0, p1, width)
+                made += 1
+                break
+        else:
+            print("   hot loop: no clear track from %s.%s to %s's ground pad" % (fp.GetReference(), gp.GetNumber(),
+                                                                                c.GetReference()))
     return made
 
 
@@ -1887,6 +1945,7 @@ def build(board, fps, data):
         say("copper: %d chip pins given an escape lane %.1f mm long while the planned copper is laid" % (
             escape_lanes(R, board, kind, B), LANE))
     say("copper: %d pairs of a small chip's same-net pins tied before any via" % tie_same_net_pins(R, board, kind, B))
+    say("copper: %d switchers' input capacitors tied to their ground pins on the top" % buck_hot_loops(R, board, kind, B))
 
     rf = sorted([n for n in nets if kind[n] == "rf" and R.unrouted(n)], key=lambda n: span(R, n))
     bad = []

@@ -49,7 +49,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | detector inputs | 2, either polarity, each with thresholds from 12-bit DACs | |
 | trigger outputs | 4, each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
 | carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | 120 x 68.5 mm, 8 layers, about 690 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks | |
+| board | 120 x 68.5 mm, 8 layers, about 690 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks, held there by two M2.5 standoffs to a base plate ([docs/BRINGUP.md](docs/BRINGUP.md) section 2) | |
 | enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
 
 ## Range

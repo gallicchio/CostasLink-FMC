@@ -1708,10 +1708,10 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 23 | the vendor's low-pass at the PA | decided (Prompt 52): a harmonic estimate recorded against the licence when it is known; no filter added |
 | 24 | extract and refit; vary the board as well as the parts | partly: S6 varied the as-laid model's assumed device phases (up to 1.8 dB at 4.9 to 6.0 GHz); the makers' S-parameter kits on TO_FETCH (C5, item 20) |
 | 25 | one relation per row, enforced; labels against the model | to do |
-| 26 | an overhang hung from its connector needs a bracket | to do: a line, and a person item |
+| 26 | an overhang hung from its connector needs a bracket | done 2026-12-09 (Prompt 70): the far holes H5 and H6 checked on the board (2.7 mm plated and grounded like the standard's four, M2.5; 3.5 mm from the far edge, each midway between two jacks; no part within 3.2 mm on either face, so a 5 mm hex standoff fits). All six holes now keep every other net's copper 3.2 mm from their centres on both outer faces, under a standoff's corners and a screw's head or washer: the router stamps it and DRC checks it (rule "Standoff foot"; on the route before, the standard's H4 had 3V3_D and four control lines 2.4 to 3.0 mm from its centre and H3 a 2V5 via at 2.8: section 19.6); the line is `docs/BRINGUP.md` section 2 (one base plate under the carrier and the module, two standoffs of the measured length, SMAs tightened with the jack held), the person's item `docs/ORDER_NOTES.md`'s hardware list, and `docs/ROOF_AND_LAB.md` section 5 row 9 |
 | 27 | trace every path; stale tools; the review brief | done: D5 (2026-12-09) |
 | 28 | the makers' application circuits first | done: the gain blocks' NC pads grounded as on the makers' test boards |
-| 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use; since: 33's date and identity on the silkscreen (Prompts 54, 55; `gen/board_info.py`) done; 36 measured 2026-12-09 (`hardware/pin_distance.json`): 26 of 74 chips have no bypass capacitor within 1 mm of the pin it serves, the farthest 4.2 mm (U640); the two bucks' 100 nF are 2.7 mm from VIN, behind the 10 uF (`gen/floorplan.py` `_buck`), where TI's layout puts them at the VIN and GND pins for EMI: a placement change, so a route from scratch, left for Jason to decide; 42 done 2026-12-09: `tools/launch_check.py` fails unless it measured both end launches (J1300, J1350), a through-hole SMA and a relieved pad (tried: an end launch the board lacks fails it) |
+| 29-44 | the low ones (ERC as a gate, frame test, silk widths, one identity, heights, decoupling at 1 mm, stitching measured, clock list, a fresh clone, common-file headers, launch_check's zero case, DRC of the planned copper, THT thermals, and smaller) | to do, in that order of use; since: 33's date and identity on the silkscreen (Prompts 54, 55; `gen/board_info.py`) done; 36 measured 2026-12-09 (`hardware/pin_distance.json`): 26 of 74 chips have no bypass capacitor within 1 mm of the pin it serves, the farthest 4.2 mm (U640); the two bucks' 100 nF were 2.7 mm from VIN and 3.7 mm from GND, behind the 10 uF, where TI's layout puts them at the VIN and GND pins for EMI: moved to the pins and the board routed again (Prompt 69, section 19.6), and `tools/pin_distance.py` now holds every switcher's 100 nF to 1.5 mm of both pins; 42 done 2026-12-09: `tools/launch_check.py` fails unless it measured both end launches (J1300, J1350), a through-hole SMA and a relieved pad (tried: an end launch the board lacks fails it) |
 
 ### 19.3 The module's transmitter in its own receiver: the budget (C8; rev A's REVB rows 10, 47, 49, 54, 57, 70)
 
@@ -1871,3 +1871,73 @@ sticking this in a box on the roof."
     vias. The bus's current was then judged through 0.4 mm tracks, over their 10 C limit.
   - With both changes, the 12 V drop to U330 is 12 mV (it was 41 mV, over the 40 mV gate). No rail is over, and
     only one track needs widening: the FMC's 12 V into U200 on the top, 0.15 to 0.35 mm.
+
+### 19.6 The bucks' input capacitors at their pins, the mounting holes' foot, the EEPROM by its pins (2026-12-09, Prompts 69 and 70)
+
+Jason: "You should do the re-route to put the input capacitors where they need to be" (row 36 above), and on the
+overhang (row 26): "make sure that the screw holes are in the right place and are the right size. Basically, do your
+recommendation."
+
+- **The bucks' 100 nF.** U320 and U330 (TPS62933F, 2.1 MHz, SOT-583-8) switch their input current through the loop
+  VIN (pin 3), the small capacitor, GND (pin 4). TI's layout (`tps62933.pdf` 12.1, 12.2) puts the 0.1 uF on end
+  against those two pins, the 10 uF behind it, all on the top. On the shipped board C321 and C331 stood behind the
+  10 uF, 2.7 mm from VIN and 3.7 mm from GND, and passed the general 5 mm bypass gate. Now (`gen/floorplan.py`
+  `_buck`) each 100 nF stands on end against the chip's west side, its VIN pad level with pin 3 and its ground pad
+  beside pin 4. Each 10 uF stands on end west of it with its VIN pad level with pin 3 too; U330's is the other way up,
+  ground north, because the DAC U620 is south-west of it. To make room, J670 went 0.2 mm west and U620 0.3 mm south.
+  `gen/copper.py` `buck_hot_loops()` joins each small capacitor's ground pad to the chip's GND pin with a 0.3 mm track
+  on the top, so the loop closes on one layer and not only through two vias and the plane.
+- **Its gate.** `tools/pin_distance.py` has a class of its own, "hot loop". A switcher's capacitor of 1 uF or less,
+  whose supply pad lies at the switcher's supply pin, must be within 1.5 mm of that pin and of the GND pin. A switcher
+  with no such capacitor fails. The shipped board fails it (3.7 mm); this board has both at 1.2 mm.
+- **The mounting holes' foot.** Checking H5 and H6 for Prompt 70 (row 26) measured the standard's four too. On the
+  shipped board TX_INH, SCLK and JACK_GOOD ran 2.45 to 2.5 mm from H4's centre, and a 3V3_CMP via stood 2.79 mm from
+  H3's. On the first route with the capacitors moved (build/capF1) it was 3V3_D on the back at 2.40 mm, LE_ATT_TX's via,
+  LOOP_HOLD_M, JACK_GOOD and TRIM_QP at H4, and a 2V5 via at H3. A 5 mm hex standoff's corners reach 2.89 mm on the
+  back, and a screw's head (pan 5.0 mm, socket 4.5) or an M2.5 washer (6 mm) 2.25 to 3.0 mm on the top. Those tracks
+  lay under them, with only solder mask between them and a grounded metal part that turns as it is tightened.
+  - Now no other net's copper comes within STANDOFF_R = 3.2 mm of any hole's centre on the outer layers.
+  - `gen/routing.py` stamps each hole's pad with 0.9 mm on F.Cu and B.Cu, which covers tracks of every class and
+    vias.
+  - `gen/copper.py`'s exact-geometry test `_clear()` honours an item's own keep-out, not only the nets' classes. A
+    planned 3V3_D via had come out 3.12 mm from H4.
+  - `gen/project.py`'s DRC rule "Standoff foot" checks it: 0.9 mm from the pads of `H*`, outer layers, last so that
+    it wins. On capF1's copper the rule found 29 violations at H3 and H4 and none at the other four; on this board,
+    none.
+- **The identity EEPROM** (U101) stood on the overhang at (105.8, 13.2), 100 mm from its FMC pins (GA0, GA1, 3P3VAUX,
+  SCL and SDA at x 5.7 to 7, y 16 to 22).
+  - 3P3VAUX read 0.70 (capF1) and 0.82 ohm (fanF1) to pin 8 against `tools/rail_drop.py`'s 250 mOhm. It passed only
+    when the pour along its 100 mm track survived (fanF1's third release run).
+  - FMC_SCL and FMC_SDA crossed the transmit detector's corner to reach it. On capF1 an FMC_SCL via stood where the
+    U790_TADJ repair's track went.
+  - Its place came from floorplan shuffles (the regulators' row; the top beside REF IN kept for its label, Prompt 54),
+    not from a reason.
+  - First moved 12 mm east of the pins, to (19.8, 19.5). The eight transmit pairs (TXI0 to TXI3, TXQ0 to TXQ3) are
+    routed first and frozen; they run diagonally across the back there and passed between the SOIC's rows of pins.
+    That walled 3P3VAUX, FMC_SCL and EE_WC in (build/capF2, 55 minutes: four nets in pieces).
+  - Now it stands on the back at (22.0, 4.4), in the patch between the board's edge and the pairs' run, about 20 mm
+    from its pins. Its address resistors and 100 nF stand in a column west of it, the write-protect pull-down south.
+    The back toward the carrier allows 4.7 mm, and the SOIC is 1.75.
+  - Nine parts moved in all: U101's five, and four two-pin parts into the room it left (C450, C652, R652, R780).
+    3P3VAUX now runs mostly as 0.3 mm on In4, and has no pour to lose.
+- **The route** (build/capF3, from scratch, 54 minutes at the lowest priority). One net was in pieces: U790_TADJ, as
+  on every route since fanF1. `tools/hand_repair.py` mends it as before, but the run north now goes on In4 to a via at
+  (104.33, 21.13), because on this route ST_V2's via and track took the In5 path.
+  - The first release run then failed the rails gate on one pin: 3V3_A to U820.3 at 269 mOhm (13 mV at the rail's
+    current). The router had laid that feed from U280 as about 50 mm of 0.2 mm on In5 and In2. The hand repair widens
+    its 32 segments to 0.3 mm (two to 0.25) where KiCad's shapes keep every neighbour's clearance.
+  - That run also showed U1220.21 "unreached" in rail_drop's graph, though DRC joined it. A 3V3_A track on In5 ends
+    on the very edge of another (0.1000 mm from its centre line, a 0.2 mm track). The tool's T-junction test wanted the
+    end within the other's half width, and the float's last digit failed it. It now counts the two tracks' overlap
+    (0.05 mm or more, as `tools/thin_joins.py` asks).
+  - capF1 (79 minutes, the capacitors moved but neither of the other changes) also left only U790_TADJ in pieces, but
+    its repair shorted the FMC_SCL via above. Its gates showed the EEPROM's and the holes' troubles.
+- **The gates** (`tools/final_checks.py`, the third release run on capF3).
+  - All are met but C5, the receive chain 1.7 dB short at 5.15 GHz, as on the shipped board.
+  - DRC: no error, nothing unconnected, one dangling 0.03 mm stub (the shipped board had two).
+  - The hot loops are 1.2 mm.
+  - No rail is over. The highest pins are 3V3_D U1210.5 at 241 mOhm and 3V3_A U820.3 at 200; 3P3VAUX is no longer
+    among the highest, and 134 chips are judged, U1220 now among them.
+  - The latency path's copper is unchanged to within 3 ps on one net (the turnaround's copper is still 1.13 ns). The
+    receive chain as laid is within 0.015 dB of the shipped board's.
+  - The README's charts and renders are drawn again from this board, and its figures still read the same.

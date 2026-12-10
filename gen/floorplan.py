@@ -237,7 +237,7 @@ A = {
     "J1000": (JX0, JY0, 0, "F"), "J1050": (JX0 + JACK_PITCH, JY0, 0, "F"), "J1130": (JX0 + 2 * JACK_PITCH, JY0, 0, "F"),
     "J1100": (JX0, JY1, 0, "F"), "J1110": (JX0 + JACK_PITCH, JY1, 0, "F"),
     "J1120": (JX0 + 2 * JACK_PITCH, JY1, 0, "F"),
-    "J670": (86.5, 24.0, 0, "F"),
+    "J670": (86.3, 24.0, 0, "F"),   # (0.2 mm west of 86.5 since 2026-12-09: the 5.5 V switcher's 10 uF beside it)
     # the front edge, EDGE_PITCH apart: TX ANT, REF IN, the DC jack, 1 PPS IN, RX ANT
     "J650": (L - SMA_PIN_IN, 20.0, 0, "F"), "J680": (L - SMA_PIN_IN, 48.5, 0, "F"),
     # ---- the transmit chain (gen CHAINS below lays it from the jack back to the modulator) ----
@@ -293,7 +293,9 @@ A = {
     # the VCXO beside the synthesizer it is the reference of, and its control with it (the DAC, the two switches, the
     # fallback integrator and the mid-point buffer): the annealer had the VCXO 18 mm from its synthesizer and its
     # control line 70 mm long, across the logic. The telemetry ADC with them, in the middle of what it reads.
-    "Y610": (82.8, 46.8, 0, "F"), "U630": (81.0, 41.5, 0, "F"), "U620": (88.6, 44.7, 0, "F"),
+    # (U620, the DAC, 0.3 mm south of where it was until 2026-12-09: the 3.8 V switcher's 10 uF input capacitor now
+    # stands on end north-west of the switcher's 100 nF, beside the DAC's north-east corner; Prompt 69)
+    "Y610": (82.8, 46.8, 0, "F"), "U630": (81.0, 41.5, 0, "F"), "U620": (88.6, 45.0, 0, "F"),
     "U638": (86.5, 39.6, 0, "F"), "U635": (87.0, 33.2, 90, "F"), "U1220": (79.0, 35.0, 0, "F"),
     "U280": (92.5, 35.0, 0, "F"), "U220": (84.2, 54.9, 0, "F"),
     # ---- the slow lines' translators and decoder, the identity EEPROM, the expanders: the pin-40 end ----
@@ -304,7 +306,15 @@ A = {
     # U101 on the back (Prompt 54): the top beside REF IN is its label's. (Written first with this comment at the end
     # of the line, it took U1205's and U200's anchors with it: build/fp10 to routeB3 had U932 12.6 mm off its place
     # and MISO_M in pieces.)
-    "U101": (105.8, 13.2, 90, "B"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
+    # Since 2026-12-09 (the bucks' route, Prompt 69) it stands on the back about 20 mm from the FMC pins it hangs on
+    # (GA0, GA1 at y 16 to 17, 3P3VAUX at 19.6, SDA and SCL at 21 to 22), in the patch between the board's edge and the
+    # transmit pairs' diagonal run on the back. Out on the overhang at (105.8, 13.2) it was 100 mm from them: 3P3VAUX
+    # read 0.70 to 0.82 ohm to pin 8 on every route (the 250 mOhm gate held only while a pour beside the track
+    # survived), and FMC_SCL and FMC_SDA crossed the transmit detector's corner to reach it (build/capF1: an FMC_SCL via
+    # beside U790). First tried 12 mm east of the pins (19.8, 19.5): the eight transmit pairs, laid first, ran between
+    # its two rows of pins there and walled three of its nets in (build/capF2). The back toward the carrier allows
+    # 4.7 mm; the SOIC-8 is 1.75 (DESIGN_NOTES.md 19.2).
+    "U101": (22.0, 4.4, 270, "B"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
     "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (61.2, 15.8, 0, "F"),
     # the LEDs' switch on the back under the row's west end, making room on the top for seven LEDs (2026-12-02)
     "U1210": (52.8, 66.4, 0, "B"),
@@ -437,16 +447,31 @@ def _cmp(r_th, c_th, c_vcc, c_vee=None):
     return cell
 
 
-# A switcher (TPS62933F, RT / EN / VIN / GND down its west side, FB / SS / BST / SW down its east): the 10 uF input
-# capacitor against VIN and GND, the 100 nF above it; the bootstrap capacitor across BST and SW at the pins; the
+# A switcher (TPS62933F, RT / EN / VIN / GND down its west side, FB / SS / BST / SW down its east): the 100 nF input
+# capacitor at VIN and GND, the 10 uF west of it; the bootstrap capacitor across BST and SW at the pins; the
 # inductor 2 mm east of SW; the two output capacitors below the inductor, their ground pads back toward the chip's
 # ground pin; the feedback divider and the frequency resistor above the chip, the soft-start capacitor beside them.
 # (2026-11-26: placed by the generic rule, the inductor was 11 to 13 mm from the switch pin and the input capacitor
 # 7 to 10 mm from VIN on every board routed until then.)
-def _buck(n):
+# (U330's 10 uF stands the other way up, its ground pad north: the DAC U620 is south-west of it. Its supply pad is
+# still level with VIN.)
+# The 100 nF is TI's (data sheet 12.1 and 12.2: "as close as possible to VIN and GND pins, which is key to EMI
+# reduction"; their layout stands it on end against the chip's west side): on end, its supply pad level with VIN (pin
+# 3, 0.25 mm below the chip's centre), its ground pad below, past GND (pin 4), its courtyard against the chip's (0.50
+# mm of board between its pad and the pins' ends). The 10 uF on end west of it, its supply pad level with VIN, the
+# courtyards touching. (Until 2026-12-09 the 100 nF stood above the 10 uF, its supply pad 2.7 mm from VIN and its
+# ground pad 3.7 mm from GND, and the 10 uF stood where the 100 nF is now: Prompt 69.)
+# (the courtyards' boxes as the placer reads them, their outlines' width included: the chip's 1.365 mm, the 0402's
+# on end 0.505, the 1206's on end 1.195)
+BUCK_HF_X = -(1.365 + 0.505 + 0.01)
+BUCK_BULK_X = BUCK_HF_X - 0.505 - 1.195 - 0.01
+
+
+def _buck(n, bulk_up=False):
+    u = -1 if bulk_up else +1
     return {
-        "C3%d0" % n: ("1", 0, +1, -2.8, +1.3),           # 10 uF, VIN pad level with pin 3
-        "C3%d1" % n: ("1", -1, 0, -3.0, -1.75),          # 100 nF above it
+        "C3%d1" % n: ("1", 0, +1, BUCK_HF_X, +0.25 + 0.48),     # 100 nF on end: VIN pad level with pin 3, GND pad down
+        "C3%d0" % n: ("1", 0, u, BUCK_BULK_X, +0.25 + u * 1.475),  # 10 uF on end west of it, VIN pad level with pin 3
         "C3%d2" % n: ("1", 0, +1, +1.95, +0.28),         # bootstrap: BST pad up, SW pad down, both at their pins
         "L3%d0" % n: ("1", +1, 0, +4.9, +1.9),
         "C3%d3" % n: ("1", -1, 0, +4.9, +5.6),           # the output capacitors, rail pads east under the inductor's
@@ -458,7 +483,7 @@ def _buck(n):
     }
 
 
-CELLS = {"U320": _buck(2), "U330": _buck(3),
+CELLS = {"U320": _buck(2), "U330": _buck(3, bulk_up=True),
          # The transmit synthesizer (MAX2871, turned 180: NF, TUNE, RSET, BF and REG down its west side). Their parts in
          # one column just past its fan-out's vias, the tune line's capacitor and the loop filter's last resistor on
          # the top level with the TUNE pin (the high-impedance end stays 2.6 mm long; the charge pump's low-impedance
@@ -550,8 +575,12 @@ CELLS = {"U320": _buck(2), "U330": _buck(3),
          # the self-test switch's V2 pull-down on the top just south-west of pin 3, where it stood on the clean boards
          # (build/fp11: placed on the back, it took the RF fan-out via's room, 0.17 mm from it)
          "U780": {"R781": ("1", 0, +1, -1.5, +2.2)},
-         "U101": {"C101": ("1", 0, -1, +1.9, -5.0, "B"), "R104": ("1", 0, -1, +0.64, -5.0, "B"),
-                  "R102": ("2", 0, +1, +1.9, +5.0, "B"), "R103": ("2", 0, +1, +0.64, +5.0, "B")},
+         # (since 2026-12-09, by the board's edge: pins 5 to 8 south at +2.48, pin 8 at x -1.9, pin 7 at -0.64; pins 1 and
+         # 2 north at -1.9 and -0.64. No room north of the chip, so the address resistors and the 100 nF stand in a
+         # column west of it, each turned to face its pin, and the write-protect pull-down south of pin 7)
+         # (the SOIC-8's box is +-2.745 x +-3.745 turned, an 0402's +-0.955 x +-0.505: 0.05 mm between)
+         "U101": {"R102": ("2", -1, 0, -3.75, -2.5, "B"), "R103": ("2", -1, 0, -3.75, -1.1, "B"),
+                  "C101": ("1", -1, 0, -3.75, +2.1, "B"), "R104": ("1", +1, 0, +1.2, +4.3, "B")},
          # the demodulator's four 22 ohm, each 0.56 mm off its pair's axis and 1.7 mm past its pin
          "U850": {"R867": ("1", +1, 0, +3.38, +0.56), "R868": ("1", +1, 0, +3.38, -0.56),
                   "R877": ("1", -1, 0, -3.38, +0.56), "R878": ("1", -1, 0, -3.38, -0.56),

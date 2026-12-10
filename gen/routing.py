@@ -31,6 +31,12 @@ LIDX = {L: i for i, L in enumerate(LAYERS)}
 VIA = (0.45, 0.25)                 # pad, drill: JLCPCB's standard 4-layer via
 HOLE_CLEAR = 0.2                   # the board's hole clearance (gen/project.py, gen/board.py): drill to other copper
 VIA_KEEP = max(VIA[0] / 2 + R.CLEAR, VIA[1] / 2 + HOLE_CLEAR + 0.01)    # a via's centre from any other net's copper
+# A mounting hole's foot (2026-12-09, Prompt 70): the grounded M2.5 hex standoff on the back (5 mm across flats, its
+# corners 2.89 mm out) and the screw's head or an M2.5 washer on the top (6 mm, 3.0 mm out) bear on the board round the
+# hole, on the solder mask. No other net's copper on the outer layers within STANDOFF_R of the hole's centre, so that
+# no turning screw or standoff corner is all that stands between a track and ground (the shipped board of 2026-12-08 had
+# 3V3_D, SCLK and two control lines 2.45 to 2.5 mm from H4's centre). gen/project.py's rule "Standoff's foot" checks it.
+STANDOFF_R = 3.2
 TAB_MIN = 0.75                     # a chip's ground pad this wide or more is a paddle or tab (vias inside it)
 # Planes: a via or through-hole pad of the net, inside the polygon (board
 # mm; None = everywhere), is joined through that plane.  GND is In1.Cu, solid;
@@ -82,7 +88,8 @@ class Item:
     inside that a track ending there crosses the pad's edge at full width;
     any cell of a track, via or zone); obj, seg: a track's or via's pcbnew
     object and (layer, start, end, width) / ("via", x, y, drill); pour: a zone's pour number (plane_group)."""
-    __slots__ = ("net", "cells", "stamp", "plane", "what", "inner", "obj", "seg", "routed", "shape", "pour", "soft", "cls")
+    __slots__ = ("net", "cells", "stamp", "plane", "what", "inner", "obj", "seg", "routed", "shape", "pour", "soft", "cls",
+                 "keep_out")
 
     def __init__(self, net, cells, stamp, plane, what, inner=None):
         self.net, self.cells, self.stamp, self.plane, self.what = net, cells, stamp, plane, what
@@ -93,6 +100,7 @@ class Item:
         self.cls = "thin"
         self.shape = None                         # its copper (router.covers): None for a pour, whose fill backs off
         self.pour = None
+        self.keep_out = 0.0                       # other nets' copper this far from its shape at least (a mounting hole)
 
 
 class Router:
@@ -297,6 +305,18 @@ class Router:
                 if not layers:
                     continue
                 net = pad.GetNetname() or "<nc:%s.%s>" % (fp.GetReference(), pad.GetNumber())
+                ref = fp.GetReference()
+                if ref[:1] == "H" and ref[1:].isdigit() and shape[0] == "disc":
+                    # a mounting hole: on the outer layers its pad keeps every other net to STANDOFF_R from the centre
+                    # (tracks of every class, and vias, whose class is checked on every layer); inner layers as usual
+                    outer = [L for L in layers if L in (LIDX[pcbnew.F_Cu], LIDX[pcbnew.B_Cu])]
+                    it = self._item(net, shape, outer, plane=True, clear=STANDOFF_R - shape[3],
+                                    what="%s.%s" % (ref, pad.GetNumber()), inner=self._inner_cells(shape))
+                    it.keep_out = STANDOFF_R - shape[3]    # for gen/copper.py's exact tests (_clear), which take the
+                    # nets' classes and not an item's own clearance (build/capP3: a planned 3V3_D via 3.12 mm from H4)
+                    layers = [L for L in layers if L not in outer]
+                    if not layers:
+                        continue
                 self._item(net, shape, layers, plane=(att == pcbnew.PAD_ATTRIB_PTH),
                            what="%s.%s" % (fp.GetReference(), pad.GetNumber()), inner=self._inner_cells(shape))
                 sz = pad.GetSize(pcbnew.F_Cu)

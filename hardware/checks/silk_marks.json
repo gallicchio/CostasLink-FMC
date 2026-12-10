@@ -195,7 +195,7 @@
    "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
    "mark_mm2": 0.167,
    "pin1": "1",
-   "seen_mm2": 0.167,
+   "seen_mm2": 0.148,
    "side": "B",
    "verdict": "mark"
   },
@@ -881,6 +881,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 333,
- "references_printed": 375
+ "references_not_printed": 332,
+ "references_printed": 376
 }

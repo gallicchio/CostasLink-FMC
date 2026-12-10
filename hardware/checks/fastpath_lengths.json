@@ -70,9 +70,9 @@
   },
   {
    "net": "I_INP",
-   "mm": 4.2,
+   "mm": 3.8,
    "vias": 0,
-   "ps": 26
+   "ps": 23
   }
  ],
  "baseband amplifiers to their output resistors": [
@@ -408,9 +408,9 @@
   },
   {
    "net": "TRIG2_JACK",
-   "mm": 6.7,
+   "mm": 6.8,
    "vias": 0,
-   "ps": 41
+   "ps": 42
   },
   {
    "net": "TRIG1_JACK",

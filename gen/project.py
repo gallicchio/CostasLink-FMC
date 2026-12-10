@@ -74,6 +74,14 @@ DRU = '''(version 1)
     (constraint hole_clearance (min 1.35mm))
     (condition "A.Pad_Type == 'Through-hole' && A.NetClass == 'RF' && B.Type == 'Zone'")
     (layer "B.Cu"))
+# A mounting hole's foot: the grounded M2.5 standoff on the back (a 5 mm hex, its corners 2.89 mm out) and the screw's
+# head or a washer on the top (3.0 mm) bear on the solder mask round each hole (H1 to H6): no other net's copper on the
+# outer layers within 3.2 mm of the centre, 0.9 mm from the 4.6 mm pad (gen/routing.py STANDOFF_R). Last, so that it
+# wins over "Pad to pad"
+(rule "Standoff foot"
+    (constraint clearance (min 0.9mm))
+    (condition "A.memberOfFootprint('H*') && A.Type == 'Pad'")
+    (layer outer))
 '''
 
 

@@ -41,6 +41,18 @@ What the order page asks, and what this board needs:
 | consigned parts | none | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
 
+## Hardware not from JLCPCB
+
+To buy with the order, for each module (`docs/BRINGUP.md` section 2):
+
+| what | how many | for |
+|---|---|---|
+| M2.5 x 10 mm hex standoffs, female-female, 5 mm across flats at most | 4, if the carrier's FMC site has none | the FMC's four holes (the standard's 10 mm stack) |
+| M2.5 male-female hex standoffs in a few lengths (5, 6, 8, 10 mm), and M2.5 washers | enough to build two posts of the measured length | the module's two far holes (H5, H6) to the base plate: the length depends on the carrier |
+| M2.5 x 5 or 6 mm screws, pan or socket head | 12 | the six holes, top and bottom |
+| a flat base plate, larger than the carrier and the module | 1 per bench station | the carrier and the module's far end on one surface |
+| a 60 to 80 mm 12 V PC fan | 1 | J1400 (Prompt 63) |
+
 ## Before paying
 
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
