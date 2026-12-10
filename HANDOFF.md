@@ -1,4 +1,4 @@
-# Handoff: where rev B stands, for the next agent (2026-12-10, 08:00 Pacific)
+# Handoff: where rev B stands, for the next agent (2026-12-10, 07:40 Pacific)
 
 Written before a planned reboot of the build machine. Nothing was running when it was written; every change is
 committed and pushed. Start here, then read the files under "Read first".
