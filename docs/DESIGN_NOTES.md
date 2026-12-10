@@ -1488,7 +1488,8 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 - [ ] G3. ~/OpticsPCBs/CLAUDE_PCB.md gone through rule by rule against this board. Gone through on 2026-12-01
   (19.2) and again on 2026-12-09 for the lessons added since (DroneChirp-TXR's and this board's): rows 9, 12, 18 and
   20 (a draft) closed that day, 6 measured, and 2, 7, 10, 14, 17 and 21 found done earlier and marked; two new gates (`tools/mask_dams.py`, `tools/pair_polarity.py`), launch_check's zero case (row 42). Still
-  open: rows 1, 5, 6 and 24 in part; 22 and 26 (Jason's); 25; and the low ones, 29 to 44. Row 20 as a draft.
+  open: rows 1, 5, 6 and 24 in part; 25; and the low ones, 29 to 44. Row 20 as a draft. Rows 22 and 26, Jason's,
+  done on 2026-12-09 (Prompts 69 to 71: the root sheet a block diagram, the far holes checked; 19.2's table).
 
 **Where each stands** (2026-12-01, as the rev B route ran):
 - C1 to C4: in the model (`gen/blocks.py`, `gen/blocks2.py`) and laid: CMP_EN gates the 2.5 V regulator and the

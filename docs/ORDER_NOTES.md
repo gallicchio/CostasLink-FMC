@@ -58,12 +58,14 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
 - The stock of the parts with few left (`CODE_CHECK.txt` lists any short for two boards). The ADL5380 (U850, LCSC
-  C579152, ADL5380ACPZ-R7) above all: **none at JLCPCB on 2026-12-08** (3 on 2026-12-02, 18 in October), and nothing
+  C579152, ADL5380ACPZ-R7) above all: **none at JLCPCB on 2026-12-08, nor on 2026-12-10** (3 on 2026-12-02, 18 in
+  October), and nothing
   else fits its place; two boards need 2. If it is still out at the order: JLCPCB's global sourcing for
   ADL5380ACPZ-R7, or consigned parts (bought from a distributor and sent to JLCPCB before the order), as rev A did for
   its ADI chips (Jason decides at the order). Alternatives searched at JLCPCB on 2026-12-08: the only part for 5 to
   6 GHz in real stock is the HMC525ALC4TR passive I/Q mixer (100, $93), which needs an LO amplifier, about 15 dB more
   gain and the receive section laid again; the LTC5594 (4 in stock) and LTC5586 (2) are as short as the ADL5380, and
   nothing else in stock reaches 5.8 GHz. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
-  2026-12-02).
+  2026-12-02). On 2026-12-10 (`tools/jlc_api.py`): the PMA3-83MP+ (U770, C5445183) **13**, falling (33 the day
+  before; one a board); the THS4541 42 (two a board); the FMC connector 200.
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

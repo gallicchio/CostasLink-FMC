@@ -2152,3 +2152,22 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   diagram; one keep-apart rule for the planner and the router, covering pads; the sensitive net placed first and the
   aggressors classed by what they do; grep the simulations for a board's name; record a label's text in every
   direction.
+
+
+## Prompt 72 (2026-12-10, 07:35)
+
+> I'm going to reboot the computer called bell at around 10 am local time. Try to finish up what you can and write a handoff document .md file where the next agent can pick up.
+
+### Response notes (to Prompt 72)
+
+- Nothing was running; Prompt 71's work was already pushed (33514ee).
+- `HANDOFF.md` (new, at the top of the repository) covers:
+  - the state, with capF8 shipped and every gate met but C5;
+  - what to read first, and the working rules;
+  - the commands for the common jobs;
+  - what is open, in order;
+  - the checks before the order.
+- Stock at JLCPCB, queried again: the ADL5380 is still at 0, and the PA (PMA3-83MP+) is at 13, down from 33 the day
+  before. `docs/ORDER_NOTES.md` and `PLAN.md` section 10 carry it.
+- One stale line mended: DESIGN_NOTES 19.1's G3 still listed rows 22 and 26 as open, though both were done on
+  2026-12-09.

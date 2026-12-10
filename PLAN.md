@@ -429,8 +429,8 @@ The schematic of everything not gated (the FMC sheet, power, synthesizers, house
 
 * Which REVB rows are not applied, and why: listed in `docs/REVA_ROWS.md` (2026-12-02).
 * **Ten ADL5380 demodulators in stock at JLCPCB** on 2026-11-25; none on 2026-12-08. Buy or source them before the
-  design depends on a date (PARTS_SURVEY.md section 1; `docs/ORDER_NOTES.md`).
-* The PA: 54 PMA3-83MP+ in stock at JLCPCB on 2026-11-25. Buy before the design depends on a date.
+  design depends on a date (PARTS_SURVEY.md section 1; `docs/ORDER_NOTES.md`). Still none on 2026-12-10.
+* The PA: 54 PMA3-83MP+ in stock at JLCPCB on 2026-11-25, 13 on 2026-12-10. Buy before the design depends on a date.
 * The module's name on its silkscreen and in its EEPROM: CostasLink-FMC, rev B (settled; `docs/FRU_EEPROM.md`).
 * Whether the repository is the agent's alone to commit to: it is under git, github.com/gallicchio/CostasLink-FMC
   (settled).
