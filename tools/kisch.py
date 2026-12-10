@@ -454,8 +454,30 @@ class Sch:
             '\t\t(property "Intersheetrefs" "${INTERSHEET_REFS}" (at %s %s %d) %s))'
             % (q(name), shape, g(x), g(y), rot, _eff(size, justify=justify), q(self._u("gl", name, x, y)),
                g(x), g(y), rot, _eff(1.27, hide=True)))
-        self._note_text(x + (1.5 if rot == 0 else -1.5), y, name, rot, justify, size)
+        if not hasattr(self, "_glabels"):
+            self._glabels = []
+        self._glabels.append((len(self.body) - 1, x, y, name, shape, rot, size))
+        self._flag_text(x, y, name, rot, justify, size)
         return self
+
+    def glabel_names(self):
+        return {r[3] for r in getattr(self, "_glabels", [])}
+
+    def to_hier(self, names):
+        """This sheet's global labels of these nets, made hierarchical labels where they stand (the root then joins
+        each net to the other sheets by a wire: CostasLink-FMC's gen/sch_root.py). Returns {name: shape}. The new
+        labels' uuids are their own, so that nothing else on the sheet changes."""
+        shapes = {}
+        for i, x, y, name, shape, rot, size in getattr(self, "_glabels", []):
+            if name not in names:
+                continue
+            justify = "left" if rot in (0, 90) else "right"
+            self.body[i] = ('\t(hierarchical_label %s (shape %s) (at %s %s %d) %s (uuid %s))'
+                            % (q(name), shape, g(x), g(y), rot, _eff(size, justify=justify),
+                               q(uuid_for(self.filename, "hl-of-gl", name, x, y))))
+            self.labelpts.append((snap(x), snap(y), name, "hlabel"))
+            shapes.setdefault(name, shape)
+        return shapes
 
     def hlabel(self, x, y, name, shape="bidirectional", rot=0, size=1.27):
         """Hierarchical label: connects to the sheet pin of the same name in
@@ -468,8 +490,20 @@ class Sch:
         self.body.append('\t(hierarchical_label %s (shape %s) (at %s %s %d) %s (uuid %s))'
                          % (q(name), shape, g(x), g(y), rot, _eff(size, justify=justify),
                             q(self._u("hl", name, x, y))))
-        self._note_text(x + (1.5 if rot == 0 else -1.5), y, name, rot, justify, size)
+        self._flag_text(x, y, name, rot, justify, size)
         return self
+
+    def _flag_text(self, x, y, s, rot, justify, size):
+        """A global or hierarchical label's text, past its flag (about 1.5 mm) the way the flag points. A flag up or
+        down reads along the wire, centred on it. (2026-12-10: a flag pointing down was recorded above its point, so
+        the transmit sheet's note was placed across TX_INH's flag; a flag pointing up was recorded 1.5 mm to the
+        left, not above.)"""
+        if rot in (90, 270):
+            w, h = text_w(s, size), text_h(s, size)
+            y0 = y - 1.5 - w if rot == 90 else y + 1.5
+            self.texts.append((x - h / 2, y0, x + h / 2, y0 + w, s))
+            return
+        self._note_text(x + (1.5 if rot == 0 else -1.5), y, s, rot, justify, size)
 
     def _note_text(self, x, y, s, rot, justify, size):
         w, h = text_w(s, size), text_h(s, size)
@@ -679,8 +713,10 @@ class Sch:
             else:
                 px, py, rot = x + off, y + h, 270
             # the name reads INSIDE the box, as KiCad draws its own sheet pins (a left pin's text runs right):
-            # a net label on the wire outside then sits beside the pin, not on its name (Prompt 35)
-            just = "left" if side == "l" else "right"
+            # a net label on the wire outside then sits beside the pin, not on its name (Prompt 35). A bottom pin's
+            # name reads up from the edge, so it is justified as a left pin's is (with "right" KiCad drew it below
+            # the box, through whatever stands there: CostasLink-FMC's root, 2026-12-09)
+            just = "left" if side in ("l", "b") else "right"
             ptxt.append('\t\t(pin %s %s (at %s %s %d) %s (uuid %s))'
                         % (q(pname), shape, g(px), g(py), rot, _eff(1.27, justify=just), q(self._u("sp", filename, pname))))
             pos[pname] = (snap(px), snap(py))

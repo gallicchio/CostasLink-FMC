@@ -761,8 +761,14 @@ class Router:
     # transmit baseband: a layer cost alone moved them from beside it on In5 to beside it on the outer layers,
     # build/routeB7). Across In4 and In5, which have no plane between them, the halo is on both. Both ways: the
     # baseband's nets routed after a reference keep the same distance from it.
-    halo = {}                       # net -> (test(other net) -> bool, edge-to-edge mm)
+    halo = {}                       # net -> (test(other net) -> bool, edge-to-edge mm[, pads too]), or a list of them
     HALO_FACING = {}                # router layer -> the layers facing it with no plane between
+
+    @staticmethod
+    def halo_specs(spec):
+        """A halo's entries as (test, distance, pads) triples: pads true where the other nets' pads stand wider too."""
+        return [(s[0], s[1], s[2] if len(s) > 2 else False)
+                for s in (spec if isinstance(spec, list) else [spec] if spec else [])]
 
     def _halo(self, net, on):
         spec = self.halo.get(net)
@@ -772,23 +778,53 @@ class Router:
             self.g.sub(self._halo_stamp)
             self._halo_stamp = {}
             return
-        test, d = spec
         if not hasattr(self, "_halo_cache"):
             self._halo_cache = {}
         st = {}
-        for i, it in enumerate(self.items):
-            if it.what not in ("track", "via") or not test(it.net) or not getattr(it, "shape", None):
-                continue
-            key = (i, d)
-            if key not in self._halo_cache:
-                lays = set(it.cells)
-                for L in list(lays):
-                    lays |= set(self.HALO_FACING.get(L, ()))
-                self._halo_cache[key] = self.g.obstacle(it.shape, sorted(lays), d)
-            for k, v in self._halo_cache[key].items():
+        # a net may keep apart from two sets of nets at two distances (2026-12-09: the transmit baseband from the
+        # references, and every signal net from the synthesizers' loop filters); an item that both name takes the
+        # wider (each distance's stamp is added; the cells are only ever more blocked). With `pads`, the other nets'
+        # pads too (2026-12-09, build/capF5: HK_SCL ran 0.17 mm along the pads of CP_TX's two filter resistors, which
+        # had no track yet to keep it off; CP_TX, routed after it, found its pads walled in by HK_SCL's halo)
+        for test, d, pads in self.halo_specs(spec):
+            one = {}
+            for i, it in enumerate(self.items):
+                if not (it.what in ("track", "via") or (pads and "." in it.what)) or not test(it.net) \
+                        or not getattr(it, "shape", None):
+                    continue
+                key = (i, d)
+                if key not in self._halo_cache:
+                    lays = set(it.cells)
+                    for L in list(lays):
+                        lays |= set(self.HALO_FACING.get(L, ()))
+                    self._halo_cache[key] = self.g.obstacle(it.shape, sorted(lays), d)
+                for k, v in self._halo_cache[key].items():
+                    one.setdefault(k, []).extend(v)
+            if pads:
+                # ... and, where the halo stands over the net's own pads, it leaves HALO_OWN_PAD round them free: the
+                # net may always leave its own pad (2026-12-10, build/capF6: CP_TX's track passed 0.4 mm from
+                # TRIM_QP's resistor pad on the back, and TRIM_QP could not leave it)
+                own = self._own_pad_cells(net)
+                one = {(L, c): [k for k in v if k not in own[L]] if L in own else v for (L, c), v in one.items()}
+            for k, v in one.items():
                 st.setdefault(k, []).extend(v)
         self.g.add(st)
         self._halo_stamp = st
+
+    HALO_OWN_PAD = 0.5              # mm round a net's own pads that a pads-halo leaves free for it
+
+    def _own_pad_cells(self, net):
+        """{layer: cells within HALO_OWN_PAD of the net's pads} (pads do not move while routing)."""
+        cache = self.__dict__.setdefault("_own_pad_cache", {})
+        if net not in cache:
+            own = {}
+            for it in self.items:
+                if it.net == net and "." in it.what and getattr(it, "shape", None):
+                    near = self.g.shape_cells(it.shape, self.HALO_OWN_PAD)
+                    for L in it.cells:
+                        own.setdefault(L, set()).update(near)
+            cache[net] = own
+        return cache[net]
 
     def route_net(self, net, *a, **k):
         self._halo(net, True)

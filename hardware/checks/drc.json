@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-09T19:38:54",
+    "date": "2026-12-10T03:40:02",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -75,7 +75,67 @@
                         "x": 12.0,
                         "y": 13.8
                     },
-                    "uuid": "ce38b308-dff7-4060-8d07-3c3611b0c9e8"
+                    "uuid": "e2dd39a5-1ddb-4088-90c0-6ddac0ed8ac4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [ADC_D1] on B.Cu, length 0.0286 mm",
+                    "pos": {
+                        "x": 11.7,
+                        "y": 11.7
+                    },
+                    "uuid": "63d445e8-7fd9-482b-9b34-7dff540068fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [ADC_D2] on B.Cu, length 0.0333 mm",
+                    "pos": {
+                        "x": 10.4,
+                        "y": 14.3
+                    },
+                    "uuid": "e7ff7804-c787-4d5b-9315-2cca5acb52ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [ADC_D5] on B.Cu, length 0.0280 mm",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 38.2
+                    },
+                    "uuid": "dafe59a1-32ef-4638-b03e-a5bfc0834304"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [ADC_D10] on B.Cu, length 0.0280 mm",
+                    "pos": {
+                        "x": 5.6,
+                        "y": 37.9
+                    },
+                    "uuid": "09f34888-ca25-4c71-a2ee-afd7d6849e84"
                 }
             ],
             "severity": "warning",

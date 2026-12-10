@@ -488,7 +488,7 @@ short as the room allows; this table is the whole of each.
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
-arrow points to its jack. Reference designators give way (36 hidden on the board of 2026-12-09, the fan header's route; the jacks' own among them),
+arrow points to its jack. Reference designators give way (36 hidden on the board of 2026-12-10, build/capF8; the jacks' own among them),
 and the board's name and revision went to the back.
 
 
@@ -1026,7 +1026,8 @@ capacitor?). No: that capacitor's node is the one place in the filter where leng
 820 ohm are a series branch to ground; the track between them (`LF_RX`, 6 mm, 5.6 of them on the back, nothing
 within 0.35 mm of it) adds about 3 nH to 820 ohm and under 1 pF to 6.8 nF, and whatever couples into it meets the 6.8 nF first.
 `sim/loop_filter_pickup.py` (the filter, the VCO's 100 MHz/V and the loop closed; the coupling capacitances are
-assumed, a tenth of a line's own):
+assumed, a tenth of a line's own; since 2026-12-09 they are solved, read from the routed board and gated: section
+19.8):
 
 | node | its track as built | a 3.3 V edge on a track 6 mm alongside | 30 mV of ripple at 1.5 MHz on it |
 |---|---|---|---|
@@ -1425,7 +1426,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   note is the -2.5 V pump's own ripple at the detector comparators' VEE. No change.
 - [x] S4. The reference clock buffer's input edge with the buffer where it now is. Done 2026-12-09 ("S4,
   calculated" below): as laid, with TI's IBIS model of the driver, 1.5 V/ns typical and 0.97 V/ns at the slow
-  corner, clean; above the sheet's 0.75 V/ns for the differential input it is driven as. No change.
+  corner, clean; above the sheet's 0.75 V/ns for the differential input it is driven as. No change. Since
+  2026-12-10 the lines are read from the routed board, not typed in, and it is a release gate at 0.75 V/ns. On
+  build/capF8 the slow corner is 0.96 V/ns (section 19.8).
 - [x] S5. The loop filters' pickup on the routed board. Done 2026-12-08 (`tools/loop_pickup.py`, a report): each
   synthesizer's charge pump, loop filter and tuning node is 1 to 24 mm of copper, and what runs within 0.5 mm of
   them is their own quiet nodes (the noise and bias filters, their 3.3 V); the most is CP_TX 0.8 mm beside BBQN at
@@ -1434,6 +1437,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   Q_AMPP, the latency path's node. Along it, at 0.10 mm on In2, run TRIG2 (20.7 mm), FMC_SCL (13.9) and TRIG0 (9.6):
   about 1.6 pF in all, so a 3.3 V edge puts some 5 pC on C636's 100 nF, 50 uV on the VCXO's control, which the
   opposite edge takes back (a few hundredths of a hertz at 25 MHz, on the loop that is not the default). No change.
+  Since 2026-12-09 it is a release gate (section 19.8). It counts pads and vias as well as tracks: counting tracks
+  only it had missed HK_SCL along CP_TX's filter pads on build/capF5. Each neighbour is judged in
+  `sim/loop_filter_pickup.py`, and the router keeps logic 1 mm off the loop filters. On the board in `hardware/`
+  (build/capF8) no logic line is within 0.5 mm of them.
 - [x] S6. The as-laid model's assumed device models: which could move a chain by a decibel. Done 2026-12-08, each
   assumption varied on the as-laid model: the step attenuator's reflection phase (assumed 0 at 16 dB return loss)
   moves the receive chain by up to 1.2 dB and the transmit by up to 1.7 dB at 4.9 to 6.0 GHz, and the modulator's
@@ -1704,7 +1711,7 @@ vias out, and where the standard grid is blocked the makers' 0.635 mm pattern or
 | 19 | test access (MMCX for monitors, rails at a glance) | decided (Prompts 52, 53): no jacks; the telemetry ADC's 16 channels ranked by use (11 for operation, 5 for bring-up); 5V0_A and 3V3_CMP took the two switcher buses' channels; 3V3_PLL_RX/TX, 1V8_ADC, 2V5, N2V5 and the buses are probed at their capacitors |
 | 20 | a bring-up plan, a connector test each, the experiment's gateware first | done as a draft 2026-12-09: `docs/BRINGUP.md` (no shorts, the jack alone, the carrier and VADJ's rails, telemetry's 16 channels with their expected readings, each connector once), then the system's order in `docs/EXPERIMENT_SETUP.md` 2; to be corrected at the bench |
 | 21 | a gate fails on what a carrier enforces; budget in the worst state | done: S1, S2 (`sim/budget_max.py`: 1.02 A at maximum, over the FMC's 1 A, so the DC jack; 1.12 A with a fan) |
-| 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); the root sheet to decide |
+| 22 | no disappearing labels; the top sheet a block diagram | inter-sheet references tried and left off (570 overlapping words: "[]" at every name tag); done 2026-12-09 (Prompts 69, 71): the root sheet is a block diagram, every net two sheets share a wire on it between their sheet pins, in captioned bundles (section 19.7) |
 | 23 | the vendor's low-pass at the PA | decided (Prompt 52): a harmonic estimate recorded against the licence when it is known; no filter added |
 | 24 | extract and refit; vary the board as well as the parts | partly: S6 varied the as-laid model's assumed device phases (up to 1.8 dB at 4.9 to 6.0 GHz); the makers' S-parameter kits on TO_FETCH (C5, item 20) |
 | 25 | one relation per row, enforced; labels against the model | to do |
@@ -1941,3 +1948,169 @@ recommendation."
   - The latency path's copper is unchanged to within 3 ps on one net (the turnaround's copper is still 1.13 ns). The
     receive chain as laid is within 0.015 dB of the shipped board's.
   - The README's charts and renders are drawn again from this board, and its figures still read the same.
+- (capF3 was shipped until 2026-12-10. The board in `hardware/` is now build/capF8, routed with the logic kept off
+  the synthesizers' loop filters: section 19.8.)
+
+### 19.7 The root sheet as a block diagram (2026-12-09, Prompts 69 and 71)
+
+Row 22 of 19.2. Jason: "For 3, I would guess that a block diagram would be the top sheet, where each block is another
+sheet", then "Yes, do the few hours of work." The standard is CLAUDE_PCB.md section 4: the sheets in signal-flow
+order, every net between them one straight wire between facing pins, in captioned bundles.
+
+- **What changed.** The eleven sheets had joined their 132 shared nets by global labels, and the root sheet was a
+  grid of boxes with no pins. Now each sheet's labels of those nets are hierarchical labels where the global ones
+  stood (`tools/kisch.py` `to_hier()`, after every sheet is drawn), and the root (`gen/sch_root.py`) wires them.
+  - The 293 nets that stay on one sheet keep their global labels, as before.
+  - Supplies are power symbols on every sheet and are not drawn on the root.
+- **The layout.**
+  - The FMC connector's sheet is the hub, on the left, as tall as the column beside it.
+  - The other ten sheets stand in one column facing it. The order, searched: adc, io, clocks, power, hk, tx, trig,
+    det, dac, rx.
+  - 73 connector nets are straight wires to the sheet each one serves, in bundles: the fast path out, the fast path
+    in, the detectors, the triggers, the ADC's bits, the slow lines, REF_CLK, I2C. SPI_SCLK and SPI_MOSI go to both io
+    and adc and branch between them.
+  - 27 nets between neighbours in the column are straight wires from one box's bottom edge to the next one's top
+    edge (thresholds, detector thresholds, selects, status). Alternate gaps use two ranges of x, so a box's top and
+    bottom pin names never meet.
+  - The other 32 run on a channel of vertical rails to the right of the column, one rail a net, a dot where a sheet
+    joins it. That covers the SPI bus to six sheets, MISO, FLT_N, the Q arm to the ADC and the VCXO's loop, and the
+    selects, status and references that pass other sheets.
+- **The search.**
+  - Every order of the ten with io beside adc was ranked by the nets between neighbours. The best 1500 were then
+    ranked by the stubs that cross a rail once the rails' order and each side's bundle order were searched too: 146
+    for this order, 153 to 300 for the others.
+  - io's selects and SPI, and hk's status lines, reach every part of the column, so no single-column order does much
+    better.
+  - A two-column layout was considered and not tried: the sheets the connector does not serve (dac, power) talk to
+    the same sheets the others do.
+- **Names.** A net joined only by sheet pins would be named "/NAME" by KiCad, and the board's nets are named "NAME".
+  The root names each shared net once, with a small global label on a leader beside one of its wires; KiCad's ERC
+  ignores a global label that appears once (`single_global_label`). `gen/draw.py` now also checks that every net's
+  KiCad name is the model's.
+- **Checked.**
+  - KiCad's netlist is identical to the one before, compared as sets: 550 nets with the same names and pins, and the
+    same 714 parts.
+  - `gen/draw.py`: the drawing against the model, the same. ERC: the four pin-to-pin warnings it had before, nothing
+    else.
+  - `tools/sch_text_check.py`: 0 overlapping words in the PDF's 11310.
+  - Every caption, sheet name and label is measured against the room it has (`gen/sch_root.py` `draw()` reports
+    any that would run into a wire or a box).
+  - A bottom-edge sheet pin's name had been drawn outside the box, through the wires below it. `tools/kisch.py` now
+    justifies it as a left pin's.
+- **Paper.** A1.
+
+### 19.8 Everything brought up to the schematic, the board and the simulations (2026-12-09 and 10, Prompt 71)
+
+Jason: "make sure everything is up to date and all information is consistent with the latest schematic and PCB and
+simulations. If something is out of date or if a simulation needs to be rerun or something, do it."
+
+- **The simulations rerun on the board of 19.6 (build/capF3).** Twelve: `sim/xsec.py`, `sim/pair_xsec.py`,
+  `sim/aslaid/cascade.py`, `sim/tx_line.py`, `sim/tx_drive.py`, `sim/clk_edge.py`, `sim/supply_spurs.py`,
+  `sim/thermal.py`, `sim/budget_max.py`, `sim/rf_lines.py`, `sim/lock/carrier_loop.py` and
+  `sim/loop_filter_pickup.py`. Each one's output was compared with the committed one.
+  - Ten were identical. Two of those, the clock edges and the temperatures, were identical because they did not read
+    the board either (below).
+  - The carrier loop's (`sim/lock/out/lock.json`) moved in its last digits, because it runs through the chains as
+    laid. The README's three lock figures were redrawn from it; every number the README quotes from it still holds.
+  - The loop filters' pickup came out identical too, and that was the warning: it never read the board. Its coupling
+    table had been typed in from the board of 2026-11-27, four routes from scratch earlier.
+- **The loop filters' pickup, made to read the board, and gated.**
+  - `tools/loop_pickup.py` writes `hardware/checks/loop_pickup.json`: each charge-pump, filter and tuning node's
+    neighbours within 0.5 mm, with the length and the closest gap. `sim/loop_filter_pickup.py` reads it.
+  - The coupling per millimetre is now solved, not assumed: `sim/pair_xsec.py`'s 2D section of this stack, two 0.10 mm
+    tracks at gaps of 0.1 to 1.0 mm. Between In2's planes it falls exponentially (0.030 pF/mm at 0.1 mm, 0.00003 at
+    1.0); on the outer layers more slowly (0.033 and 0.0006). The assumed "a tenth of the line's own" had been half the
+    truth at 0.1 mm and five times it at 0.5.
+  - Each neighbour is classed by name: the synthesizer's own quiet nodes and rail, a quiet analog net
+    (`gen/netclass.py`'s list), a supply, a clock, or a logic line. The gate is on the logic lines: none may step
+    either LO by more than 0.5 degree at a 3.3 V edge (the 5 x 5 grid's corner moves 0.025 of a step). It runs in
+    `tools/final_checks.py`.
+  - On capF3 it failed: MISO_M ran 5.8 mm beside CP_TX at 0.30 mm on In2, about 0.033 pF, 2.2 degrees at each edge.
+- **The router keeps logic off the loop filters.** `gen/netclass.py`: CP, LF and TUNE of each synthesizer and every
+  signal net with edges keep LOOP_FROM_LOGIC = 1.0 mm apart, edge to edge, on one layer or across In4 and In5; the
+  synthesizer's own nodes and the quiet analog nets may stand nearer. At 1.0 mm a 6 mm run is 0.2 degree at most.
+  - It is a halo in `gen/routing.py`, both ways, like the references' from the transmit baseband.
+  - build/capF4 (73 minutes) left four nets in pieces. A chip's fan-out via of HK_SCL and a filter resistor's via of
+    CP_TX had been planned 0.6 mm apart before any routing, by `gen/copper.py`'s exact test, which knew the nets'
+    classes but not the halo; the router then found each walled in by the other. The test now asks what the two
+    nets' halos ask (`_halo_need()`).
+  - build/capF5 (73 minutes) left two: U790_TADJ, as always, and CP_TX. HK_SCL had run 0.17 mm along the pads of
+    CP_TX's two filter resistors, R524 and R525, which had no track yet for the halo to keep it off; CP_TX, routed
+    after it, found its pads walled in. A net with edges now keeps the halo from the loop nodes' pads too (not the
+    other way: a loop node may leave its own pin beside a chip's logic pin).
+  - The cause was placement. The expander U1201's east pins (two signal bars, HK_SCL) stood 1.25 mm from those pads,
+    so no escape from them could keep 1 mm. U1201 moved 1.5 mm west and 0.35 mm north (clear of J1050); the TCXO
+    Y600 1.4 mm west and its switch U660 0.6 mm west to make room. A planning-only run found the one courtyard
+    overlap (J1050) in minutes; on the second, 150 pins found no via in the pattern against capF5's 157, and the
+    planned HK_SCL via stands 1.85 mm from the filter's pads.
+  - `tools/loop_pickup.py` now counts pads and vias as well as tracks. On capF5's copper it found HK_SCL at 0.21 mm
+    from CP_TX's pads, 0.64 degree; counting tracks only, it had seen nothing.
+  - build/capF6 (73 minutes) left three: U790_TADJ, CP_TX and TRIM_QP.
+    - CP_TX's filter end found no place for a via. Nets are routed shortest first, and CP_TX spans 12 mm: before its
+      turn MISO_M had been laid on In5 right under the two filter resistors, and its halo covered every place a via
+      could stand. The loop-filter nodes are now routed straight after the rails, before the other signals, so that
+      it is the logic's halo that keeps off them and not theirs off the logic (`gen/copper.py` `negotiate()`).
+    - TRIM_QP was walled in at its resistor on the back: CP_TX's track had passed 0.4 mm from that pad. The trims
+      are a DAC's held levels (a code is 1.2 mV, and they move only when the DAC is written), not edges, and are now
+      classed with the quiet nets beside a loop node (`gen/netclass.py` `HELD_PATTERNS`, and the same class in the
+      pickup simulation). Their four 30 mm runs no longer have to cross the transmit synthesizer 1 mm clear.
+    - And where a halo that covers pads stands over a net's own pad, it leaves 0.5 mm round that pad free, so that
+      the net can always leave it (`gen/routing.py` `HALO_OWN_PAD`).
+  - build/capF7 (68 minutes) left four: U790_TADJ, CP_TX again, and two quiet nets that had routed on every board
+    before, VCXO_VC and VMID (the new order moved everything after the rails). CP_TX's walls were now only its own
+    filter's pads and ground vias, and a search of every place for a via beside its pads, by exact geometry on the
+    planned copper alone (build/capP7), found none: the reference clock REF_TX, laid and frozen with the latency nets
+    before any routing, ran on In2 straight under the filter, and the expander's fan-out vias of SIG_BAR3 and HK_SCL
+    stood within their halo of the rest. A reference clock under the charge pump's filter was wrong on its own
+    account as well (its spur). The loop node that must leave its filter now gets its via before any chip's fan-out
+    (`gen/copper.py` `loop_node_vias()`: at its passives' pad farthest from its chip pin, more than 4 mm). On the
+    planning-only run build/capP8 CP_TX's via took (63.90, 15.55), beside R524; REF_TX went round the filter's
+    north on the back; one pin more found no fan-out via (U1201.9, which the router reaches on the top).
+- **The route** (build/capF8, from scratch, 59 minutes at the lowest priority). One net was in pieces, U790_TADJ, as
+  on every route since fanF1; CP_TX, TRIM_QP, VCXO_VC and VMID all routed.
+  - `tools/hand_repair.py` was redone for this board. U790_TADJ's run on In4 and TX_TAP_B's via are as on capF3:
+    the copper round U790 came out the same to the micrometre. 3V3_A's feed to U820 and U840 is widened again, but the
+    router had laid it its own way, so the 24 segments (on In2 and In5, along the path the rails' tool takes) were
+    found by the same search again: 255 mOhm to U820.3 before, 203 after.
+  - The loop filters as routed (`hardware/checks/loop_pickup.json`). CP_TX is 35.7 mm with four vias: 19.2 mm on
+    In5, 12.5 on the back and 4.0 on the top, joining the pin, its via beside R524 and C531 on the back. On the
+    board of 2026-11-27 it was 23 mm with three. CP_RX is 14.8 mm, the filters' middle nodes under 1 mm, the
+    tuning nodes 3 mm.
+  - No logic line comes within 0.5 mm of any of them. What does: the synthesizers' own rails and nodes; 3V3_D's pour
+    on In4 over 5.0 mm of CP_TX on In5 (0.15 pF; the digital rail's ripple, 30 mV at 1.5 MHz, is -80 dBc, and a 30 mV
+    bounce at a logic edge would step the LO 0.09 degree); TRIM_QP, a held level, across In4 and In5 for 1.5 mm at
+    0.12 mm (0.035 pF); and the VCXO's control, VC_DAC (quiet), beside CP_RX and LF_RX.
+- **The gates** (`tools/final_checks.py`, the second release run on capF8).
+  - All are met but C5, the receive chain 1.7 dB short at 5.15 GHz, as before.
+  - The loop filters: no logic line beside them, so none over 0.5 degree.
+  - DRC: no error, nothing unconnected. There are five dangling stubs of 0.03 mm at the ends of ADC bits' tracks by
+    the FMC connector (capF3 had one).
+  - The hot loops are 1.2 mm.
+  - No rail is over. The highest pins are 3V3_A U820.3 at 203 mOhm, after the widening, and 2V5 D1000.2 at 193; 134
+    chips are judged.
+  - The latency path's copper is as before to within 1 ps on one 1 mm net, and the turnaround's is 1.13 ns: its nets
+    are laid and frozen before anything else is routed.
+  - The receive chain as laid is the same as on capF3, and the transmit chain is within 0.001 dB of it.
+  - The first release run found two more. One was the rails, before the widening. The other was the schematic's PDF:
+    one word over another (below).
+- **Other things found out of date and mended.**
+  - The silkscreen's date: `gen/board_info.py` DATE is the release date, and `tools/post_fixups.py` (step 2b) now
+    rewrites every date on the silkscreen to it.
+  - The schematic's PDF had one word over another, on the transmit sheet. TX_INH's flag hangs at a wire's end under
+    the modulator, pointing down, and it ran into the first line of the modulator's note. `tools/kisch.py` had
+    recorded a label's text pointing down as standing above its point, so the notes' placer saw nothing there; a
+    label pointing up it recorded 1.5 mm to the left. Both are now recorded past the flag, along the wire
+    (`_flag_text()`). One note moved, the modulator's, 17.8 mm left; the netlist is the same.
+  - The reference clocks' edges at the buffer (`sim/clk_edge.py`, S4). Its lines as laid had been typed in from the
+    fan header's route (665d382) and carried through two routes from scratch, like the loop filters' couplings. It
+    now walks each line through the routed board's copper, from the 124 ohm to the 10 nF and from the 10 nF to the
+    buffer's pin, and it is a release gate at 0.75 V/ns. On capF8 CLK0_LINE is 66.5 mm with five vias (the typed-in
+    line was 68.6 mm with four) and CLK1_LINE 65.9 mm. The slow corner is 0.96 V/ns (it was 0.97), typical 1.5.
+  - The board's copper per layer in `sim/thermal.py` had been measured on the board of 2026-12-08 (2b5f059). Measured
+    again on capF8, each layer is within 0.005 of it, and no temperature moves by more than 0.1 C.
+  - The carrier loop (`sim/lock/carrier_loop.py`), which runs through the chains as laid, was rerun on capF8. It
+    moved in the fourth digit; its three figures were drawn again, and the README's numbers from it hold.
+  - The README's charts, renders and schematic PDF are drawn again from this board. Every number it quotes still
+    holds: the latency nets are laid and frozen before anything else, and the chains moved by under 0.001 dB.
+  - `docs/DESIGN_REVIEW_PROMPT.md` names this board and asks about the loop filters' rules.
+    `docs/SIMULATION_PLAN.md` has the loop filters' pickup as row 14.

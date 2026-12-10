@@ -84,7 +84,7 @@
    "r_driver": 124.0,
    "r_end": 68.1,
    "swing_V": 1.096,
-   "rate_V_per_ns": 1.53,
+   "rate_V_per_ns": 1.51,
    "overshoot_pct": 0.1,
    "dip_mV": 0.0,
    "first_edge_V": [
@@ -98,7 +98,7 @@
    "r_driver": 124.0,
    "r_end": 68.1,
    "swing_V": 1.07,
-   "rate_V_per_ns": 0.97,
+   "rate_V_per_ns": 0.96,
    "overshoot_pct": 0.0,
    "dip_mV": 0.0,
    "first_edge_V": [
@@ -112,8 +112,8 @@
    "r_driver": 124.0,
    "r_end": 68.1,
    "swing_V": 1.117,
-   "rate_V_per_ns": 2.34,
-   "overshoot_pct": 0.2,
+   "rate_V_per_ns": 2.31,
+   "overshoot_pct": 0.3,
    "dip_mV": 0.0,
    "first_edge_V": [
     -0.07,
@@ -140,8 +140,8 @@
    "r_driver": 124.0,
    "r_end": 68.1,
    "swing_V": 1.07,
-   "rate_V_per_ns": 0.98,
-   "overshoot_pct": 0.1,
+   "rate_V_per_ns": 0.97,
+   "overshoot_pct": 0.0,
    "dip_mV": 0.0,
    "first_edge_V": [
     -0.07,
@@ -155,7 +155,7 @@
    "r_end": 68.1,
    "swing_V": 1.117,
    "rate_V_per_ns": 2.23,
-   "overshoot_pct": 0.9,
+   "overshoot_pct": 0.8,
    "dip_mV": 0.0,
    "first_edge_V": [
     -0.07,
@@ -168,7 +168,7 @@
    "r_driver": 100.0,
    "r_end": 68.1,
    "swing_V": 1.241,
-   "rate_V_per_ns": 1.75,
+   "rate_V_per_ns": 1.73,
    "overshoot_pct": 0.1,
    "dip_mV": 0.0,
    "first_edge_V": [
@@ -196,8 +196,8 @@
    "r_driver": 100.0,
    "r_end": 68.1,
    "swing_V": 1.269,
-   "rate_V_per_ns": 2.66,
-   "overshoot_pct": 0.1,
+   "rate_V_per_ns": 2.63,
+   "overshoot_pct": 0.2,
    "dip_mV": 0.0,
    "first_edge_V": [
     -0.23,
@@ -225,7 +225,7 @@
    "r_end": 68.1,
    "swing_V": 1.208,
    "rate_V_per_ns": 1.11,
-   "overshoot_pct": 0.1,
+   "overshoot_pct": 0.0,
    "dip_mV": 0.0,
    "first_edge_V": [
     -0.23,
@@ -238,7 +238,7 @@
    "r_driver": 100.0,
    "r_end": 68.1,
    "swing_V": 1.269,
-   "rate_V_per_ns": 2.55,
+   "rate_V_per_ns": 2.57,
    "overshoot_pct": 0.6,
    "dip_mV": 0.0,
    "first_edge_V": [
@@ -246,5 +246,122 @@
     2.68
    ]
   }
- ]
+ ],
+ "board": "hardware/CostasLink-FMC.kicad_pcb",
+ "lines_as_laid": {
+  "the transmit reference (U665, CLK0_LINE)": {
+   "line": [
+    [
+     "B.Cu",
+     0.1,
+     25.34,
+     false
+    ],
+    [
+     "F.Cu",
+     0.1,
+     3.54,
+     true
+    ],
+    [
+     "In2.Cu",
+     0.1,
+     8.13,
+     true
+    ],
+    [
+     "B.Cu",
+     0.1,
+     9.35,
+     true
+    ],
+    [
+     "In5.Cu",
+     0.1,
+     19.41,
+     true
+    ],
+    [
+     "F.Cu",
+     0.1,
+     0.71,
+     true
+    ]
+   ],
+   "tail": [
+    [
+     "F.Cu",
+     0.1,
+     2.85,
+     false
+    ],
+    [
+     "B.Cu",
+     0.1,
+     1.62,
+     true
+    ]
+   ],
+   "pads": [
+    "R6400.2",
+    "C6400.1",
+    "C6400.2",
+    "U640.6"
+   ]
+  },
+  "the VCXO (U615, CLK1_LINE)": {
+   "line": [
+    [
+     "F.Cu",
+     0.15,
+     0.7,
+     false
+    ],
+    [
+     "In5.Cu",
+     0.1,
+     17.02,
+     true
+    ],
+    [
+     "In2.Cu",
+     0.1,
+     47.53,
+     true
+    ],
+    [
+     "F.Cu",
+     0.15,
+     0.69,
+     true
+    ]
+   ],
+   "tail": [
+    [
+     "F.Cu",
+     0.1,
+     0.71,
+     false
+    ],
+    [
+     "In5.Cu",
+     0.1,
+     4.26,
+     true
+    ],
+    [
+     "B.Cu",
+     0.1,
+     3.55,
+     true
+    ]
+   ],
+   "pads": [
+    "R6410.2",
+    "C6410.1",
+    "C6410.2",
+    "U640.3"
+   ]
+  }
+ }
 }

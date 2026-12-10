@@ -6,6 +6,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 
 1. every through-hole SMA's centre pin without its rings on the inner layers (CLAUDE_PCB.md section 14);
 2. vias tented on both faces (a mask opening beside a pad is a bridge);
+2b. every date on the silkscreen made the design's date (gen/board_info.py DATE: Prompt 54's revision);
 3. a ground via with nothing but zones on it (a stitching via: no track ends in it) is removed from a fiducial's
    clear ring (1.6 mm, the mask opening's edge and a margin);
 4. the SMA jacks' labels (gen/jack_labels.py: name, direction, limit) in place of the names alone, and the board's
@@ -59,6 +60,17 @@ def main():
     ds = board.GetDesignSettings()
     ds.m_TentViasFront = True
     ds.m_TentViasBack = True
+    # 2b. the design's date on the silkscreen as gen/board_info.py has it now (Prompt 54: the date is the revision
+    # people read; a board routed before the date moved keeps its copper and takes the new date here)
+    import re as _re
+    dated = 0
+    for d in board.GetDrawings():
+        if d.GetClass() == "PCB_TEXT" and _re.search(r"\b20\d\d-\d\d-\d\d\b", d.GetText()):
+            new = _re.sub(r"\b20\d\d-\d\d-\d\d\b", BI.DATE, d.GetText())
+            if new != d.GetText():
+                d.SetText(new)
+                dated += 1
+    print("post_fixups: %d silkscreen texts dated %s" % (dated, BI.DATE))
     ends = []
     for t in board.GetTracks():
         if t.GetClass() == "PCB_TRACK":

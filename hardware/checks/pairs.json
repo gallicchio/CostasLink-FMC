@@ -102,8 +102,8 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 78,
-   "nearest_other_mm": 0.294,
-   "nearest_other": "SPI_SCLK",
+   "nearest_other_mm": 0.293,
+   "nearest_other": "ADC_D8",
    "near_mm": 0.0,
    "gnd_via_mm": 0.74,
    "ok": true
@@ -401,7 +401,7 @@
    "coupled_pct": 94,
    "nearest_other_mm": 0.156,
    "nearest_other": "GND",
-   "near_mm": 1.2,
+   "near_mm": 0.9,
    "gnd_via_mm": 1.03,
    "ok": true
   },
@@ -477,18 +477,18 @@
  "adc_inputs": [
   {
    "pair": "ADC_A",
-   "inside_mm": 15.26,
-   "between_legs_mm": 0.47,
-   "coupled_pct": 93,
-   "nearest_other_mm": 0.298,
-   "nearest_other": "ADC_D8",
+   "inside_mm": 15.41,
+   "between_legs_mm": 0.17,
+   "coupled_pct": 94,
+   "nearest_other_mm": 0.27,
+   "nearest_other": "TH_QW3",
    "near_mm": 0.0,
    "ok": true
   },
   {
    "pair": "ADC_B",
-   "inside_mm": 14.83,
-   "between_legs_mm": 0.0,
+   "inside_mm": 14.91,
+   "between_legs_mm": 0.17,
    "coupled_pct": 94,
    "nearest_other_mm": 0.322,
    "nearest_other": "GND",

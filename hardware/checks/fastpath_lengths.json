@@ -549,10 +549,10 @@
    "ps": 207
   },
   {
-   "net": "BBQP",
-   "mm": 1.0,
+   "net": "BBQN",
+   "mm": 0.8,
    "vias": 0,
-   "ps": 6
+   "ps": 5
   },
   {
    "net": "BBIN",
@@ -567,7 +567,7 @@
    "ps": 4
   },
   {
-   "net": "BBQN",
+   "net": "BBQP",
    "mm": 0.7,
    "vias": 0,
    "ps": 4

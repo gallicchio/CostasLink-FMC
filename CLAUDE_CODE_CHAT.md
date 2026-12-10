@@ -2115,3 +2115,40 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   include the courtyard's line, and a placement-only run goes before every long route; a mounting hole's foot is a
   keep-out; a rail gate held only by a pour is luck; a free patch must be free of the frozen nets' copper too; a
   T-junction test counts the copper's overlap.
+
+
+## Prompt 71 (2026-12-09)
+
+> Yes, do the few hours of work. Then make sure everything is up to date and all information is consistent with the latest schematic and PCB and simulations. If something is out of date or if a simulation needs to be rerun or something, do it. Keep going.
+
+### Response notes (to Prompt 71)
+
+- The few hours' work: the root sheet is a block diagram (`gen/sch_root.py`, DESIGN_NOTES.md 19.7). The eleven
+  sheets stand in one column facing the FMC connector's, and every net between them is a wire. The netlist is
+  unchanged.
+- The audit (DESIGN_NOTES.md 19.8). Twelve simulations were rerun and diffed. Three were found carrying numbers
+  measured on older boards: the loop filters' pickup and the reference clocks' edges (both typed in) and the
+  thermal model's copper shares. The first two now read the routed board and are release gates; the third was
+  measured again (no temperature moved more than 0.1 C).
+- The loop filters' pickup failed on capF3: MISO_M ran beside CP_TX, 2.2 degrees of the transmit LO at each edge,
+  against a gate of 0.5. The router now keeps logic 1 mm off the charge-pump, filter and tuning nodes:
+  - a halo the via planner obeys too, covering the nodes' pads;
+  - the nodes routed straight after the rails;
+  - CP_TX's via beside its filter planned before any chip's fan-out;
+  - the carrier trims classed as held levels.
+  U1201, Y600 and U660 moved west. It took five routes, capF4 to capF8.
+- capF8 is shipped. One net was in pieces (U790_TADJ, as always), and `tools/hand_repair.py` makes three repairs
+  (3V3_A's widening searched again: 255 to 203 mOhm). Every release gate is met but C5. No logic line is within
+  0.5 mm of either synthesizer's loop filter.
+- Also found and mended:
+  - `tools/kisch.py` recorded a down-pointing label's text above its point, so a note on the transmit sheet was
+    placed across TX_INH; the PDF check caught it.
+  - The silkscreen's date now follows `gen/board_info.py`'s DATE.
+  - KiCad's lock files are git-ignored.
+- README figures, the schematic PDF, the lock figures, SIMULATION_PLAN (row 14 added), DESIGN_REVIEW_PROMPT and
+  DESIGN_NOTES are all brought to capF8.
+- Lessons added to CLAUDE_PCB.md (not committed): a simulation fed a measurement by hand goes stale; solve the
+  coupling you would assume; rerun and diff every simulation, and read what each reads; the root sheet as a block
+  diagram; one keep-apart rule for the planner and the router, covering pads; the sensitive net placed first and the
+  aggressors classed by what they do; grep the simulations for a board's name; record a label's text in every
+  direction.

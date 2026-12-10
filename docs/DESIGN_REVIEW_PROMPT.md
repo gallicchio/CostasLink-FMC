@@ -2,8 +2,10 @@
 
 For a top-to-bottom review of rev B (this board; rev A is its predecessor, CostasLink-PYNQ-Z2), from the system's
 purpose down to the 3D field solves, before the order is placed. First written 2026-11-26; brought up to rev B on
-2026-12-01 (`docs/DESIGN_NOTES.md` section 19 lists what rev B changed) and to the board of 2026-12-09 (the fan
-header's route, section 19.5).
+2026-12-01 (`docs/DESIGN_NOTES.md` section 19 lists what rev B changed) and to the board of 2026-12-10 (build/capF8:
+the bucks' input capacitors at their pins, the mounting holes' keep-out, the identity EEPROM by its FMC pins, section
+19.6; the root sheet a block diagram, 19.7; the logic kept off the synthesizers' loop filters, and the simulations
+that read the board made to read it, 19.8).
 
 **How to run it.** Stages 1 to 6 are independent: run them in parallel, one agent each (stage 2 is four agents, one per
 block group). Give every agent the **common brief** below followed by its own stage. Each writes its report to
@@ -187,13 +189,18 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   rails' resistances left out 27 pins and then stopped at a via's land; the DRC wrapper returned 0 whatever it found;
   a gate's limit was set where the board stood): are there others? Read `tools/fastpath_lengths.py`,
   `tools/rail_drop.py`, `tools/thin_joins.py` and `sim/aslaid/geom.py` for ways two pieces of copper can be joined
-  that they still do not see. The clock buffer's inputs (`sim/clk_edge.py`'s as-laid table, with TI's IBIS model of the driver: 1.10 V at
-  1.5 V/ns typical and 0.97 V/ns slow, judged against the sheet's differential-input row; is that the right row, and
-  is the first edge after a rest really inside the pin's limits?). The board in `hardware/` is one route of the
-  generator from scratch (build/fanF1, 2026-12-09) with three hand repairs (`tools/hand_repair.py`), then the
-  post-route tools, two of which were found blind on that board and mended (`tools/widen_heavy.py` never saw a
-  neighbour; `tools/rail_pours.py` dropped whole pours): is anything left from a superseded state (stubs, unused
-  vias), and are the mended tools now right? The one gate not met
+  that they still do not see. The clock buffer's inputs (`sim/clk_edge.py`, the two lines read from the routed
+  board, with TI's IBIS model of the driver: 1.10 V at 1.5 V/ns typical and 0.96 V/ns slow, gated against the
+  sheet's differential-input row; is that the right row, and is the first edge after a rest really inside the pin's
+  limits?). The board in `hardware/` is one route of the generator from scratch (build/capF8, 2026-12-10: the logic
+  kept 1 mm off the synthesizers' loop filters, DESIGN_NOTES.md 19.8; the bucks' input capacitors at their pins, the
+  mounting holes' keep-out, the identity EEPROM by its FMC pins, 19.6) with three hand repairs
+  (`tools/hand_repair.py`: U790_TADJ's run on In4, TX_TAP_B's via, 3V3_A's run to U820 widened), then the
+  post-route tools. Three were found blind on these routes and mended (`tools/widen_heavy.py` never saw a neighbour;
+  `tools/rail_pours.py` dropped whole pours; `tools/rail_drop.py` missed a track ending on another's edge): is
+  anything left from a superseded state (stubs, unused vias), and are the mended tools now right? Is a hand repair
+  that widens 24 segments of one rail (32 on the route before; each route's are searched again) the right fix, or
+  should the router lay 3V3_A wider? The one gate not met
   is the as-laid chains toward 5.0 GHz (`docs/SIMULATION_PLAN.md`): is "recorded, not fixed" the right call, and what
   part values would fix it? The PA's output shunt capacitor is a place, on the as-laid model's word alone.
 - Rev B moved every regulator beside its load with its parts in a cell round it (`gen/floorplan.py` `_ldo94`,
@@ -231,6 +238,14 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
 - **Placement by function**: for each chip, its nearest neighbours and whether any is a source of what it is
   sensitive to (the two switchers and their inductors, the charge pump, the 80 MHz ADC clock and bus, the 25 MHz
   references against the comparators' inputs, the VCXO's control, the demodulator's outputs, the thresholds).
+- **What runs beside the synthesizers' loop filters** (DESIGN_NOTES.md 19.8). The router keeps every signal net with
+  edges 1.0 mm from each charge pump, filter and tuning node, edge to edge and from the nodes' pads
+  (`gen/netclass.py` LOOP_FROM_LOGIC). The quiet analog nets and the carrier trims (a DAC's held levels) may stand
+  nearer. CP_TX gets its via beside its filter before any chip's fan-out is planned (`gen/copper.py`
+  `loop_node_vias()`). `tools/loop_pickup.py` measures each node's neighbours (tracks, pads and vias), and
+  `sim/loop_filter_pickup.py` gates the LO's step at 0.5 degree for a 3.3 V edge. Is each neighbour's class right:
+  is anything classed quiet or held that has edges, and where are a supply's ripple and a clock judged? A via counts
+  as a point with no length: does that miss a via beside a via? Is 0.5 degree the right gate for a 5 x 5 grid?
 - **Every gate is run by the release**: read `tools/final_checks.py` and `build.py` and list any check script in
   `tools/`, `tests/` or `sim/` that neither runs (a fault test had failed for a day, unseen, for this reason), and any
   tool left over from rev A that no longer runs here (rev B removed four such: `label_check.py`, `net_check.py`,

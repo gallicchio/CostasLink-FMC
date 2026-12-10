@@ -44,16 +44,14 @@ import sheet_trig                                                       # noqa: 
 import sheet_hk                                                         # noqa: E402
 import sheet_power                                                      # noqa: E402
 import sheet_fmc                                                        # noqa: E402
+import sch_root                                                         # noqa: E402
 
 NAME = sch.NAME
 HW = os.path.join(ROOT, "hardware")
 kisch.POWER_LIB = NAME
 ETYPE, STOCK_FROM, STOCK, FOOT, foot, lib_id = sch.ETYPE, sch.STOCK_FROM, sch.STOCK, sch.FOOT, sch.foot, sch.lib_id
 PROJECT_FP = os.path.join(HW, "lib", NAME + ".pretty")   # footprints this board brings (rev A's, GPSDO's, drawn)
-# the root sheet as a block diagram: where each sheet's box stands (top-left, mm) and what it holds
-ROOT_AT = {"fmc": (25.4, 116.84), "io": (114.3, 53.34), "clocks": (203.2, 53.34), "power": (292.1, 53.34),
-           "tx": (114.3, 116.84), "rx": (203.2, 116.84), "adc": (292.1, 116.84),
-           "trig": (114.3, 180.34), "det": (203.2, 180.34), "dac": (292.1, 180.34), "hk": (25.4, 180.34)}
+# the root sheet, a block diagram (gen/sch_root.py lays it out): what each sheet holds, written above its box
 ROOT_SAYS = {"fmc": "The carrier's connector: every signal and supply, and the identity EEPROM.",
              "io": "The FPGA's slow lines into the module at 3.3 V; the SPI select decoder.",
              "clocks": "TCXO or REF IN for the transmitter; the VCXO the receiver's loop steers; REF_CLK; VMID; 1 pps.",
@@ -295,13 +293,6 @@ def main(only=None):
     for ref, pin in c.tristate:
         TRISTATE.add((c.parts[ref].type.value, pin))
     blocks = list(collections.OrderedDict((i.block, 1) for i in c.parts.values()))
-    root = kisch.Sch(NAME, NAME + ".kicad_sch", paper="A3", title=NAME + ": one low-latency radio link on an FMC card",
-                     rev="B", date=BI.DATE, company="Jason Gallicchio with Claude",
-                     comments=["Drawn by gen/draw.py from the model: a view, not the source", "CERN-OHL-P-2.0"])
-    root.text(25.4, 25.4, NAME + ": the circuit, one sheet per block (drawn from the model, gen/blocks.py)", size=2.5, bold=True)
-    root.text(25.4, 33.0, "The fast path runs along the middle row: the FPGA's drive lines into the transmitter, the "
-              "antenna into the receiver and its nine comparators, back to the FPGA. Each sheet reads left to right.",
-              size=1.5)
     pinmaps = {}
     problems = []
     drawn_new = {}
@@ -339,44 +330,51 @@ def main(only=None):
         return drawn_new, problems
     blocks = [b for b in blocks if b in drawn_new or any(i.block == b and i.ref not in sch.DRAWN for i in c.parts.values())]
     blocks = [b for b in NEW if b in blocks] + [b for b in blocks if b not in NEW]
-    for k, b in enumerate(blocks):
-        if b in drawn_new:
-            drawn_new[b].save(HW, is_root=False)
-            bx, by = ROOT_AT.get(b, (25.4 + (k % 5) * 76.2, 50.8 + (k // 5) * 63.5))
-            root.sheet(bx, by, 76.2, 30.48, TITLES.get(b, b), b + ".kicad_sch", k + 2)
-            if ROOT_SAYS.get(b):
-                root.note(bx + 1.27, by + 2.54, ROOT_SAYS[b], size=1.2, cols=48, w=73.66)
-            continue
-        d = Drawer(c, b)
-        s = d.run()
-        def home(r):                                     # the sheet a rail's mark goes on: its regulator's
-            g = c.regs.get(r)
-            return c.parts[g["ref"]].block if g and g["ref"] in c.parts else "power"
-        marks = carrier if b == "fmc" else [r for r in unmade if home(r) == b]
-        if marks:                                        # a "driven" mark for each rail that starts on this sheet
-            for j, r in enumerate(marks):
-                fx, fy = 40.64 + j * 30.48, 33.02
-                s.wire(fx, fy, fx + 7.62, fy)
-                s.power(r, fx, fy)
-                s.sym(flag(), fx + 7.62, fy, ref="#FLG%s%02d" % ("" if b == "fmc" else "P%d" % k, j + 1), value="PWR_FLAG")
-            if b == "fmc":
-                fx = 40.64 + len(marks) * 30.48
-                s.wire(fx, 33.02, fx + 7.62, 33.02)
-                s.sym(flag(), fx + 7.62, 33.02, ref="#FLG00", value="PWR_FLAG")
-                s.power("GND", fx, 33.02)
-            s.text(40.64, 20.32, "the carrier's supplies enter here (the marks tell KiCad's ERC they are driven)" if b == "fmc"
-                   else "rails that arrive from outside, are made through an inductor, or are fed by two parts at once: marked as driven", size=1.27)
-        # which of this sheet's resistors share a package on the board (floorplan.ARRAYS: the model and this drawing
-        # keep the four resistors; the board, the BOM and the placement list have the array)
-        import floorplan as _FP
-        packed = [(a, m) for a, m in sorted(getattr(_FP, "ARRAYS", {}).items()) if m[0] in c.parts and c.parts[m[0]].block == b]
-        if packed:
-            s.text(40.64, 12.7, "On the board these are fitted as 0402 x 4 arrays (%s, %s): %s" % (
-                _FP.ARRAY_PART["value"], _FP.ARRAY_PART["mpn"],
-                ";  ".join("%s = %s" % (a, " ".join(m)) for a, m in packed)), size=1.27)
-        s.save(HW, is_root=False)
-        pinmaps.update(d.pinmap)
-        root.sheet(25.4 + (k % 5) * 76.2, 50.8 + (k // 5) * 63.5, 63.5, 38.1, TITLES.get(b, b), b + ".kicad_sch", k + 2)
+    # (the first style of drawing, Drawer below, drew a block no hand-drawn sheet covered; every block has had its own
+    # sheet since rev B's redraw, and the root's block diagram needs every sheet's labels: a block without one stops here)
+    undrawn = [b for b in blocks if b not in drawn_new]
+    if undrawn:
+        raise SystemExit("gen/draw.py: blocks with no hand-drawn sheet: %s" % " ".join(undrawn))
+    # The root is a block diagram (gen/sch_root.py; DESIGN_NOTES.md 19.7): every net that two sheets share is joined
+    # on the root by a wire between their sheet pins, so each sheet's labels of such a net become hierarchical; the
+    # root names each net once with a global label, so that KiCad's name for it is the model's.
+    on = collections.defaultdict(set)
+    for b, s in drawn_new.items():
+        for n in s.glabel_names():
+            on[n].add(b)
+    cross = {n: ss for n, ss in on.items() if len(ss) > 1}
+    shapes = {}
+    for b, s in drawn_new.items():
+        for n, sh in s.to_hier({n for n, ss in cross.items() if b in ss}).items():
+            shapes[(b, n)] = sh
+    P = sch_root.plan(cross)
+    paper = next(p for p in ("A3", "A2", "A1", "A0")
+                 if kisch.PAPER[p][0] >= P["width"] + 25.4 and kisch.PAPER[p][1] >= P["height"] + 15)
+    root = kisch.Sch(NAME, NAME + ".kicad_sch", paper=paper, title=NAME + ": one low-latency radio link on an FMC card",
+                     rev="B", date=BI.DATE, company="Jason Gallicchio with Claude",
+                     comments=["Drawn by gen/draw.py and gen/sch_root.py from the model: a view, not the source",
+                               "CERN-OHL-P-2.0"])
+    root.text(25.4, 25.4, NAME + ": the block diagram. Each box is a sheet; every signal two sheets share is a wire "
+              "here.", size=2.5, bold=True)
+    for i, line in enumerate([
+            "The FMC connector's sheet on the left; its lines run straight across to the sheet each one serves, in "
+            "captioned bundles: the fast path out (16 drive lines into the transmitter), the fast path in (the "
+            "receiver's nine comparators), the detectors, the triggers, the ADC, the slow lines.",
+            "Two sheets that stand next to each other share straight wires between their facing edges (thresholds, "
+            "status, selects). The others meet in the channel on the right: one rail a net, a dot where a sheet joins "
+            "it; a line that crosses a rail without a dot does not join it.",
+            "Supplies (12V_BUS, 5V5_SW, 3V8_SW, the 5 V and 3.3 V rails, 2V5, N2V5, VADJ, 3P3VAUX) are power symbols "
+            "on every sheet, not drawn here. Each net's name stands once on the page, on a small flag beside one of "
+            "its wires."]):
+        root.text(25.4, 33.0 + i * 3.0, line, size=1.5)
+    pages = {b: k + 2 for k, b in enumerate(blocks)}
+    problems += sch_root.draw(root, P, shapes, TITLES, ROOT_SAYS, pages, pages[sch_root.HUB])
+    print("root: %d sheets, %d nets between them: %d straight from the connector, %d between neighbours, %d on %d "
+          "rails (%d stubs cross a rail); %s" % (len(blocks), len(cross), len(P["hubnets"]), len(P["vert"]),
+                                                 len(P["chan"]), P["ntracks"], len(P["crossings"]) + len(P["bcross"]),
+                                                 paper))
+    for b in blocks:
+        drawn_new[b].save(HW, is_root=False)
     root.save(HW, is_root=True)
     # the project's own library and tables: every symbol the sheets use, and where KiCad's footprints are
     os.makedirs(os.path.join(HW, "lib"), exist_ok=True)
@@ -434,6 +432,10 @@ def main(only=None):
             continue
         if solid:
             kn = names.pop()
+            if kn != mnet and not kn.startswith("unconnected-"):
+                # the board's nets carry the model's names; KiCad must give the drawn net the same one (the root's
+                # global labels see to it for the nets the sheets share: gen/sch_root.py)
+                bad.append("%s is named %r in KiCad's netlist" % (mnet, kn))
             extra = {n for n in group[kn] if len(c.parts[n[0]].type.pins) > 2} - solid
             if extra:
                 bad.append("%s is joined in the drawing to %s" % (mnet, sorted(extra)))

@@ -14,7 +14,10 @@ and every check read the same file. Then, in order:
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
      the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
      the rails' DC resistance and drop on the filled board (tools/rail_drop.py);
-  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py).
+  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); each reference
+     clock's edge at the buffer through its line as routed (sim/clk_edge.py: 0.75 V/ns at every corner).
+  5b. the synthesizers' loop filters' neighbours (tools/loop_pickup.py) and the LO's step at each logic edge beside
+      them (sim/loop_filter_pickup.py: 0.5 degree at most).
 Each step's last lines are printed; the run stops at nothing, so one report shows every gate.
 """
 import os
@@ -105,6 +108,14 @@ def main():
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
     step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
+    # the reference clocks' edges at the buffer through the lines as routed (2026-12-10: the lines had been typed in
+    # from the fan header's route and carried through two routes from scratch)
+    step("each reference clock's edge at the buffer", [EM, "sim/clk_edge.py"], tail=2)
+    # the synthesizers' loop filters against the logic lines beside them, measured on this board and simulated with
+    # the loop closed (2026-12-09: the simulation had carried the board of 2026-11-27's couplings by hand, and the
+    # route of that day had MISO_M beside CP_TX: 2.2 degrees of the transmit LO at each edge)
+    step("the loop filters' neighbours", [sys.executable, "tools/loop_pickup.py", BI.PCB], tail=1)
+    step("no logic edge moves a synthesizer's LO", [EM, "sim/loop_filter_pickup.py"], tail=3)
     # what KiCad's 3D viewer shows: a model for every part (KiCad's own of the same package, or this project's plain
     # body), then the board onto its page with its title block (the release above plotted against the board's own
     # origin, so its files do not change)

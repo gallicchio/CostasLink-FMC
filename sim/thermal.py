@@ -39,9 +39,10 @@ CELL = 0.5
 K_CU, K_FR4 = 390.0, 0.30           # W/m/K
 T_PCB = 1.6e-3
 # copper per layer (thickness in m, the share of the layer that is copper): outer 1 oz, inner 0.5 oz; the shares
-# measured on the routed board of 2b5f059 (filled zones, tracks and pads over the outline's box, 2026-12-08)
-LAYERS = [(35e-6, 0.729), (17.5e-6, 0.941), (17.5e-6, 0.797), (17.5e-6, 0.947), (17.5e-6, 0.845), (17.5e-6, 0.818),
-          (17.5e-6, 0.947), (35e-6, 0.777)]
+# measured on the routed board of build/capF8 (filled zones, tracks, vias and pads merged, over the outline's box,
+# 2026-12-10; on 2b5f059's, 2026-12-08, each was within 0.005 of these)
+LAYERS = [(35e-6, 0.733), (17.5e-6, 0.936), (17.5e-6, 0.798), (17.5e-6, 0.943), (17.5e-6, 0.843), (17.5e-6, 0.814),
+          (17.5e-6, 0.943), (35e-6, 0.776)]
 SIGMA, EPS = 5.67e-8, 0.9
 GAP = 10e-3                         # m, the card's bottom face over the carrier's board (VITA 57.1's 10 mm stack)
 CARRIER_RISE = 10.0                 # C, the carrier's board over the room (it has its own FPGA and regulators)

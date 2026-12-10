@@ -249,7 +249,8 @@ A = {
     "C536": (69.7, 8.4, 90, "F"), "C535": (70.84, 8.4, 90, "F"), "L522": (68.9, 10.2, 0, "F"), "L521": (72.0, 10.2, 180, "F"),
     # its reference: the TCXO, the switch that chooses it or REF IN, its regulator; the carrier's clock buffer with them,
     # so the long run to the connector is its LVDS pair and no single-ended clock crosses the board
-    "Y600": (55.4, 14.3, 0, "F"), "U660": (56.8, 16.3, 0, "B"), "U270": (79.1, 12.6, 90, "F"), "U640": (19.6, 64.4, 180, "B"),
+    # (2026-12-09: the TCXO 1.4 mm and its switch 0.6 mm west, for the expander U1201 beside them: below)
+    "Y600": (54.0, 14.3, 0, "F"), "U660": (56.2, 16.3, 0, "B"), "U270": (79.1, 12.6, 90, "F"), "U640": (19.6, 64.4, 180, "B"),
     # the two clock drivers (2026-11-27), each beside its source with its output toward the clock buffer: the
     # VCXO's below the VCXO; the transmit reference's on the back, west of its switch (under the TCXO's edge). On the
     # top below the switch, where it first stood, it was in the I2C expander's fan-out rows and four of that chip's
@@ -315,7 +316,11 @@ A = {
     # its two rows of pins there and walled three of its nets in (build/capF2). The back toward the carrier allows
     # 4.7 mm; the SOIC-8 is 1.75 (DESIGN_NOTES.md 19.2).
     "U101": (22.0, 4.4, 270, "B"), "U1205": (45.7, 39.6, 90, "F"), "U200": (15.7, 12.3, 0, "F"),
-    "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (61.2, 15.8, 0, "F"),
+    # U1201, the expander, 1.5 mm further west and 0.35 mm north, clear of J1050 (2026-12-09). At (61.2, 15.8) its
+    # east pins (two signal bars, HK_SCL) stood 1.25 mm from the transmit loop filter's charge-pump pads, and nothing
+    # of theirs could leave east and keep LOOP_FROM_LOGIC from them; on build/capF5 HK_SCL ran 0.17 mm along them
+    # and CP_TX was left in pieces.
+    "U290": (46.0, 22.5, 0, "F"), "U1200": (62.0, 21.4, 0, "F"), "U1201": (59.7, 15.45, 0, "F"),
     # the LEDs' switch on the back under the row's west end, making room on the top for seven LEDs (2026-12-02)
     "U1210": (52.8, 66.4, 0, "B"),
     # the four status LEDs in a row at the long edge, west of the mounting hole at (65.5, 63.25), whose courtyard

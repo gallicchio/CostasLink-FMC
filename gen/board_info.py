@@ -7,8 +7,9 @@ TITLE = "CostasLink-FMC"
 TAGLINE = "One low-latency 5 to 6 GHz radio link with detector inputs and trigger outputs, on an FMC card"
 REV = "B"          # rev A is the earlier board, CostasLink-PYNQ-Z2 (DESIGN_NOTES.md 19)
 # The design's date: on the silkscreen first, as the revision people can read (Jason, Prompt 54: the year and month
-# matter most, the day need not be exact); the schematic's title blocks take it too
-DATE = "2026-12-01"
+# matter most, the day need not be exact); the schematic's title blocks take it too. 2026-12-09: the board routed
+# again (DESIGN_NOTES.md 19.6), the root sheet a block diagram (19.7); tools/post_fixups.py dates the silkscreen
+DATE = "2026-12-09"
 AUTHORS = "Jason Gallicchio and Claude"
 DESIGNER = "Jason Gallicchio"
 URL = "github.com/gallicchio/CostasLink-FMC"

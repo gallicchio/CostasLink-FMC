@@ -25,17 +25,67 @@ as sim/lock/carrier_loop.py has it) pulls it back inside its bandwidth. Reported
   - a steady ripple of 30 mV at 1.5 MHz (a switcher's on a logic rail, taken large): the spur it makes, dBc;
   - a 3.3 V clock at 25 MHz: the spur, dBc.
 
-The couplings as the routed board has them (hardware/, 2026-11-27, read with the neighbours script of the session;
-lengths and gaps in DESIGN_NOTES.md 17.12). ASSUMED: the mutual capacitance of two 0.10 mm striplines 0.2 mm apart
-on In2 is 0.010 pF/mm and at 0.10 mm apart 0.015 pF/mm (a tenth of the line's own 0.12 pF/mm: an order of
-magnitude, not a field solve), and a via 0.2 to 0.3 mm from a track 0.005 pF.
+The couplings as the routed board has them: hardware/checks/loop_pickup.json, which tools/loop_pickup.py writes from
+the board in hardware/ (every other net's track within 0.5 mm of each node, its length and closest gap; the release
+run makes it). Until 2026-12-09 this script carried the board of 2026-11-27's couplings, typed in, through four routes
+from scratch. Two 0.10 mm tracks' mutual capacitance against their gap is SOLVED on this stack (sim/pair_xsec.py's
+section, 2026-12-09: CPERMM below; between In2's or In5's two planes it falls off exponentially, 0.030 pF/mm at 0.1 mm
+and 0.00003 at 1.0 mm; on the outer layers more slowly). Until then an assumed 0.010 pF/mm at 0.2 mm, 0.015 at 0.1 was
+used: half the truth at 0.1 mm, five times it at 0.5. Across In4 and In5 (no plane between) the outer layers' table is
+used, an approximation. Each neighbour is classed by its name: the synthesizer's own quiet nodes
+and rail, a quiet analog net (gen/netclass.py's; its steps are millivolts), a DAC's held level (the carrier trims:
+they move only when written), a supply (its ripple is what matters), a clock (its spur), or a logic line (its
+edges). Pads and vias are counted as well as tracks (tools/loop_pickup.py).
 """
 import json
 import os
+import re
+import sys
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import netclass as NC  # noqa: E402  (the router's classes: the quiet analog nets)
+
+
+# two 0.10 mm tracks' mutual capacitance, pF/mm, by gap (mm): sim/pair_xsec.py's _section, one track at 1 V
+CPERMM = {"inner": [(0.10, 0.02953), (0.20, 0.01251), (0.30, 0.00571), (0.40, 0.00264), (0.50, 0.00123), (0.70, 0.00026),
+                    (1.00, 0.00003)],
+          "outer": [(0.10, 0.03277), (0.20, 0.01603), (0.30, 0.00909), (0.40, 0.00547), (0.50, 0.00342), (0.70, 0.00149),
+                    (1.00, 0.00055)]}
+# the gate: no logic line may step either synthesizer's LO by more than this at each of its edges (the 5 x 5 grid's
+# corner is 2.8 steps out: 0.5 degree moves it 0.025 of a step)
+EDGE_LIMIT_DEG = 0.5
+
+
+def cpermm(gap, layer="In2.Cu"):
+    """Two 0.10 mm tracks' mutual capacitance, pF/mm, `gap` mm apart on this layer (log-interpolated in the table)."""
+    t = CPERMM["inner" if layer in ("In2.Cu", "In5.Cu") else "outer"]
+    g = min(max(gap, t[0][0]), t[-1][0])
+    for (g0, c0), (g1, c1) in zip(t, t[1:]):
+        if g0 <= g <= g1:
+            return float(np.exp(np.log(c0) + (np.log(c1) - np.log(c0)) * (g - g0) / (g1 - g0)))
+    return t[-1][1]
+
+
+def kind(net, side):
+    """What a neighbour of the TX or RX synthesizer's filter is, by its name."""
+    if re.match(r"^(NF|BF|CP|LF|TUNE|RSET|REG)_%s$" % side, net) or net == "3V3_PLL_" + side:
+        return "the synthesizer's own quiet node or rail"
+    if NC.is_quiet(net):
+        # (the VCXO's control from the DAC, the thresholds, the ADC's inputs: steps of millivolts, not 3.3 V edges;
+        # the router lets them stand near a loop node, gen/netclass.near_loop_ok)
+        return "a quiet analog net: millivolt steps"
+    if NC.is_held(net):
+        # (the modulator's carrier trims: a DAC's level, which moves only when the DAC is written, by its codes)
+        return "a DAC's held level: steps of its codes when written"
+    if re.match(r"^(\d+V\d|N\d+V|VADJ|12V|3P3V|5V|3V|2V|1V|8V)", net):
+        return "a supply: its ripple"
+    if re.match(r"^(REF_|REFIN|REFOUT|TCXO|VCXO_OUT|CLK|ADC_DCO|.*_CLK)", net):
+        return "a clock: its spur"
+    return "a logic or signal line: its edges"
 C1, C2, C3, R2, R3 = 390e-12, 6.8e-9, 160e-12, 820.0, 2000.0
 ICP, N = 2.5569e-3, 232
 KV = 100e6                                   # Hz/V
@@ -94,24 +144,39 @@ def main():
         A = np.array([[si * C1 + g2 + g3, -g2, -g3 + loop], [-g2, g2 + si * C2 + si * 0.06e-12, 0], [-g3, 0, g3 + si * C3]], dtype=complex)
         v = np.linalg.solve(A, np.array([0, si * 0.06e-12, 0], dtype=complex))[2]
         assert abs(v - h1[i]) <= 1e-6 * abs(v) + 1e-18, (i, v, h1[i])
-    rows = [
-        row("a track 6 mm alongside at 0.2 mm (what the 6.8 nF's node would see at its worst; as routed it has none)", "LF", 0.060e-12,
-            "LF_RX: 5.6 mm on the back, no neighbour within 0.35 mm"),
-        row("MAST_RX_EN, 6.5 mm alongside at 0.20 mm (a level that is set once)", "TUNE", 0.065e-12, "TUNE_RX: 15 mm on In2"),
-        row("INT_SUM and INT_REF, 5.3 mm alongside at 0.10 to 0.20 mm (the analog loop's integrator: slow)", "TUNE", 0.065e-12, "TUNE_RX"),
-        row("SCLK's via 0.26 mm from the track (SPI's clock)", "TUNE", 0.005e-12, "TUNE_RX"),
-        row("REF_TX, 1.0 mm alongside at 0.22 mm (the 10 or 25 MHz reference)", "CP", 0.010e-12, "CP_TX: 12 mm on In2, 7 mm on the back"),
-        row("a logic track 6 mm alongside at 0.2 mm, were one routed there", "CP", 0.060e-12, "either CP node"),
-    ]
+    meas = json.load(open(os.path.join(ROOT, "hardware", "checks", "loop_pickup.json")))
+    rows = []
+    for m in meas["rows"]:
+        node = re.match(r"^(CP|LF|TUNE)_(TX|RX)$", m["net"])
+        if not node:
+            continue                                        # the other quiet nodes are not this loop filter's
+        cc = m["mm"] * cpermm(m["closest_mm"], m["layer"]) * 1e-12
+        rows.append(row("%s, %.1f mm alongside at %.2f mm on %s (%s)" % (m["neighbour"], m["mm"], m["closest_mm"],
+                                                                        m["layer"], kind(m["neighbour"], node.group(2))),
+                        node.group(1), cc, "%s, as routed" % m["net"]))
+    # for scale: the worst a logic line could do, were one laid along a node
+    for nd in ("CP", "LF"):
+        rows.append(row("a logic track 6 mm alongside at 0.2 mm, were one routed there (for scale)", nd, 0.060e-12,
+                        "either synthesizer"))
     print("%-6s %-100s %8s %10s %12s %12s" % ("node", "neighbour", "Cc", "3.3 V edge", "30 mV ripple", "3.3 V clock"))
     print("%-6s %-100s %8s %10s %12s %12s" % ("", "", "pF", "phase", "at 1.5 MHz", "at 25 MHz"))
     for r in rows:
         print("%-6s %-100s %8.3f %8.2f deg %8.0f dBc %8.0f dBc" % (r["node"], r["neighbour"][:100], r["cc_pF"], r["edge_phase_deg"],
                                                                r["ripple_30mV_1p5MHz_dBc"], r["clock_3V3_25MHz_dBc"]))
+    # the gate: every logic line as routed (the rows for scale are not the board)
+    over = [r for r in rows if "its edges" in r["neighbour"] and "as routed" in r["note"]
+            and r["edge_phase_deg"] > EDGE_LIMIT_DEG]
+    for r in over:
+        print("OVER  %s at %s: %.2f deg at each edge, over %.1f" % (r["neighbour"].split(",")[0], r["note"].split(",")[0],
+                                                                  r["edge_phase_deg"], EDGE_LIMIT_DEG))
+    print("loop_filter_pickup: %d logic lines beside the synthesizers' loop filters as routed, %d over %.1f deg at an edge"
+          % (sum(1 for r in rows if "its edges" in r["neighbour"] and "as routed" in r["note"]), len(over), EDGE_LIMIT_DEG))
     json.dump(dict(rows=rows, filter=dict(C1=C1, C2=C2, C3=C3, R2=R2, R3=R3), icp=ICP, n=N, kvco_hz_per_v=KV,
-                   assumed="mutual capacitance 0.010 pF/mm at 0.2 mm, 0.015 pF/mm at 0.10 mm, a via 0.005 pF"),
+                   couplings="hardware/checks/loop_pickup.json (tools/loop_pickup.py)", cpermm_solved=CPERMM,
+                   edge_limit_deg=EDGE_LIMIT_DEG, over=[r["neighbour"] for r in over]),
               open(os.path.join(HERE, "loop_filter_pickup_result.json"), "w"), indent=1)
+    return 1 if over else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

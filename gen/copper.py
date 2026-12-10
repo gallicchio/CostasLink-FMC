@@ -27,6 +27,7 @@ import routing as RT
 import floorplan as F
 
 from netclass import RF_W, RF_GAP, RF_NETS, PULSE_NETS, REF_NETS, REF_FROM_TXBB, is_fast, is_txbb   # noqa: E402
+import netclass as NC                                                   # noqa: E402
 SIG_W = 0.10                # 2026-11-26: 0.10 mm signal tracks, 0.10 mm apart (gen/router.py CLEAR), where the router lays them
 PLAN_W = 0.15               # the planned stubs (fan-out, crowded pads, lanes) stay 0.15 mm: they start and end where the
                             # pads and vias are, off the 0.1 mm grid, and a track thinner than the grid's half diagonal
@@ -404,6 +405,31 @@ def _d_shape(px, py, sh):
     return math.hypot(ex, ey)
 
 
+def _halo_need(R, net, it):
+    """The distance two nets' halos ask between `net` and another net's track or via `it` (gen/routing.py _halo), or 0.
+    The planned copper keeps it as the router does (2026-12-09, build/capF4: a chip's fan-out via of HK_SCL and a
+    filter resistor's via of CP_TX, planned 0.6 mm apart before any routing, walled each other in for the router,
+    which keeps them 1.05 mm apart; both nets were left in pieces)."""
+    pad = "." in it.what
+    if not (pad or it.what in ("track", "via")) or not R.halo:
+        return 0.0
+    cache = R.__dict__.setdefault("_halo_pairs", {})
+    key = (net, it.net, pad)
+    if key not in cache:
+        d = 0.0
+        # this net's halo against the other's item (a pad only where the halo names pads); the other net's halo
+        # against this net's planned via or stub, which is a via or a track
+        for test, dd, pads in R.halo_specs(R.halo.get(net)):
+            if test(it.net) and (pads or not pad):
+                d = max(d, dd)
+        if not pad:
+            for test, dd, _ in R.halo_specs(R.halo.get(it.net)):
+                if test(net):
+                    d = max(d, dd)
+        cache[key] = d
+    return cache[key]
+
+
 def _clear(R, net, near, pts, r, layers, need=0.155):
     """Whether a run of points (a stub sampled finely) or a single point (a via), each a disc of radius r, keeps
     `need` from every other net's item on `layers`, by exact geometry (CLAUDE_PCB.md section 5: a grid judges a
@@ -415,8 +441,9 @@ def _clear(R, net, near, pts, r, layers, need=0.155):
         if not any(L in it.cells for L in layers):
             continue
         # the stricter of the two nets' classes: a 50 ohm net asks 0.2 mm of everything (DRC of build/trialE7: ground
-        # vias placed 0.13 mm from RF lines)
-        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0))
+        # vias placed 0.13 mm from RF lines); and the two nets' halos
+        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0),
+                 _halo_need(R, net, it))
         for (x, y) in pts:
             if _d_shape(x, y, it.shape) < r + nd:
                 return False
@@ -431,7 +458,8 @@ def _blocker(R, net, near, pts, r, layers, need=0.155):
             continue
         if not any(L in it.cells for L in layers):
             continue
-        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0))
+        nd = max(need, R.net_clear.get(it.net, 0.0), R.net_clear.get(net, 0.0), getattr(it, "keep_out", 0.0),
+                 _halo_need(R, net, it))
         for (x, y) in pts:
             if _d_shape(x, y, it.shape) < r + nd:
                 return "%s:%s@%s" % (it.net, it.what, "".join(str(L) for L in sorted(it.cells) if L in layers))
@@ -547,7 +575,8 @@ def plan_fan(R, board, kind, fp, pads, tally, only=None):
                 kk = R.g.k(vx, vy)
                 if R.g.novia[kk] and not _via_hole_ok(R, vx, vy):
                     continue
-                box = (min(px, vx) - 1.0, min(py, vy) - 1.0, max(px, vx) + 1.0, max(py, vy) + 1.0)
+                # (1.4 mm round: a halo asks up to 1.05 mm, edge to edge, of the via's 0.225 mm radius)
+                box = (min(px, vx) - 1.4, min(py, vy) - 1.4, max(px, vx) + 1.4, max(py, vy) + 1.4)
                 near = [i for i in range(len(R.items)) if _in_box(R, i, box)] if not hasattr(R, "_fan_near") else \
                     [i for i in R._fan_near if _in_box(R, i, box)]
                 n = max(2, int(math.hypot(vx - px, vy - py) / 0.04))
@@ -596,7 +625,7 @@ def plan_fan(R, board, kind, fp, pads, tally, only=None):
     return made
 
 
-def crowded_pad_vias(R, board, kind, B, crowd=2, near=1.3):
+def crowded_pad_vias(R, board, kind, B, crowd=2, near=1.3, skip=()):
     """DroneChirp-ECP5's crowded_pad_vias, checked by exact geometry: each pad of a two-pad passive with `crowd` or more
     other nets' pads within `near` mm on its layer gets a 0.15 mm stub and a via of its own, out along the part's axis,
     else to either side, so the router reaches it from every layer (a row of dividers walled its inner pads in)."""
@@ -614,7 +643,7 @@ def crowded_pad_vias(R, board, kind, B, crowd=2, near=1.3):
         if fp.GetPadCount() != 2 or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
             continue
         net = p.GetNetname()
-        if net == "GND" or kind.get(net) == "rf" or not R.unrouted(net):
+        if net == "GND" or kind.get(net) == "rf" or not R.unrouted(net) or net in skip:
             continue
         others = sum(1 for (q, m) in bylayer.get(L, []) if m != net and abs(q[0] - x) < near and abs(q[1] - y) < near)
         # ... and every supply pad, crowded or not: a rail goes down to its own layer in any case, and a pad left to
@@ -622,29 +651,58 @@ def crowded_pad_vias(R, board, kind, B, crowd=2, near=1.3):
         # detector comparators' input lines, was walled in by them once they were laid first and frozen)
         if others < crowd and kind.get(net) != "rail":
             continue
-        c = B(fp.GetPosition())
-        ax, ay = x - c[0], y - c[1]
-        dn = math.hypot(ax, ay) or 1.0
-        ux, uy = ax / dn, ay / dn
-        sz = p.GetSize(pcbnew.F_Cu)
-        hw = max(pcbnew.ToMM(sz.x), pcbnew.ToMM(sz.y)) / 2
-        r = RT.VIA[0] / 2
-        box = (x - 2.5, y - 2.5, x + 2.5, y + 2.5)
-        near_items = [i for i in range(len(R.items)) if _in_box(R, i, box)]
-        done = False
-        for dx, dy in ((ux, uy), (-uy, ux), (uy, -ux)):
-            for extra in (0.15, 0.3, 0.5, 0.75):
-                q = (x + dx * (hw + r + extra), y + dy * (hw + r + extra))
-                n = max(2, int(math.hypot(q[0] - x, q[1] - y) / 0.04))
-                stub = [(x + (q[0] - x) * t / n, y + (q[1] - y) * t / n) for t in range(n + 1)]
-                if _via_hole_ok(R, *q) and _clear(R, net, near_items, [q], r, range(RR.NL), need=0.13) and \
-                        _clear(R, net, near_items, stub, PLAN_W / 2, (L,), need=0.13) and 0.8 < q[0] < F.L - 0.8 and 0.8 < q[1] < F.W - 0.8:
-                    R.track(net, L, (x, y), q, PLAN_W)
-                    R.via(net, *q)
-                    made += 1
-                    done = True
-                    break
-            if done:
+        made += _pad_via(R, B, fp, p, L, net)
+    return made
+
+
+def _pad_via(R, B, fp, p, L, net):
+    """A 0.15 mm stub and a via for one pad of a two-pad passive, out along the part's axis, else to either side, at
+    the first place clear by exact geometry (the halos too). Returns 1 if made, else 0."""
+    x, y = B(p.GetPosition())
+    c = B(fp.GetPosition())
+    ax, ay = x - c[0], y - c[1]
+    dn = math.hypot(ax, ay) or 1.0
+    ux, uy = ax / dn, ay / dn
+    sz = p.GetSize(pcbnew.F_Cu)
+    hw = max(pcbnew.ToMM(sz.x), pcbnew.ToMM(sz.y)) / 2
+    r = RT.VIA[0] / 2
+    box = (x - 2.5, y - 2.5, x + 2.5, y + 2.5)
+    near_items = [i for i in range(len(R.items)) if _in_box(R, i, box)]
+    for dx, dy in ((ux, uy), (-uy, ux), (uy, -ux)):
+        for extra in (0.15, 0.3, 0.5, 0.75):
+            q = (x + dx * (hw + r + extra), y + dy * (hw + r + extra))
+            n = max(2, int(math.hypot(q[0] - x, q[1] - y) / 0.04))
+            stub = [(x + (q[0] - x) * t / n, y + (q[1] - y) * t / n) for t in range(n + 1)]
+            if _via_hole_ok(R, *q) and _clear(R, net, near_items, [q], r, range(RR.NL), need=0.13) and \
+                    _clear(R, net, near_items, stub, PLAN_W / 2, (L,), need=0.13) and 0.8 < q[0] < F.L - 0.8 and 0.8 < q[1] < F.W - 0.8:
+                R.track(net, L, (x, y), q, PLAN_W)
+                R.via(net, *q)
+                return 1
+    return 0
+
+
+def loop_node_vias(R, board, B, reach=4.0):
+    """A via of its own, before any chip's fan-out, for each loop-filter node (netclass.LOOP_NODE) that must leave its
+    filter: at the first of its passives' pads more than `reach` mm from its chip pin. Everything planned or routed
+    after it then keeps the loop halo from it. (2026-12-10, build/capF6 and capF7: the transmit charge pump runs round
+    its chip from the filter's column; by its turn the expander's fan-out vias and the reference clock, frozen first,
+    stood within their 1 mm halo of every place beside its filter pads, and it was left in pieces twice.) Returns
+    the nets given one."""
+    made = []
+    for net in sorted(n for n in R.by_net if NC.is_loop_node(n)):
+        pads = [(fp, p) for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetname() == net and p.GetNumber()]
+        pins = [B(p.GetPosition()) for fp, p in pads if fp.GetPadCount() > 2]
+        if not pins:
+            continue
+        away = {(fp.GetReference(), p.GetNumber()): min(math.hypot(B(p.GetPosition())[0] - q[0],
+                                                                  B(p.GetPosition())[1] - q[1]) for q in pins)
+                for fp, p in pads}
+        far = [(fp, p) for fp, p in pads if fp.GetPadCount() == 2 and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
+               and away[(fp.GetReference(), p.GetNumber())] > reach]
+        # the farthest first (the filter's column, not a capacitor by the pin)
+        for fp, p in sorted(far, key=lambda t: (-away[(t[0].GetReference(), t[1].GetNumber())], t[0].GetReference())):
+            if _pad_via(R, B, fp, p, 2 if fp.GetLayer() == pcbnew.B_Cu else 0, net):
+                made.append(net)
                 break
     return made
 
@@ -1606,8 +1664,12 @@ def negotiate(R, nets, kind, say, iters=None):
     R.g.nc_init()
     rails = sorted([n for n in nets if kind[n] == "rail" and R.unrouted(n)], key=lambda n: span(R, n))
     sigs = sorted([n for n in nets if kind[n] == "sig" and R.unrouted(n)], key=lambda n: span(R, n))
-    # the latency legs first, so that the direct paths are theirs (netclass.FAST_PATTERNS)
-    work = [n for n in sigs if is_fast(n)] + rails + [n for n in sigs if not is_fast(n)]
+    # the latency legs first, so that the direct paths are theirs (netclass.FAST_PATTERNS); the synthesizers' loop-filter
+    # nodes before the other signals, so that the logic lines' halo keeps off their copper and not they off the logic's
+    # (2026-12-10, build/capF6: CP_TX, a 12 mm span routed in span order, found MISO_M laid under its filter on In5 and
+    # no place within its halo for a via; it was left in pieces)
+    work = [n for n in sigs if is_fast(n)] + rails + [n for n in sigs if NC.is_loop_node(n) and not is_fast(n)] + \
+        [n for n in sigs if not is_fast(n) and not NC.is_loop_node(n)]
     for it in range(iters):
         t1 = time.time()
         for net in work:
@@ -1639,7 +1701,7 @@ def negotiate(R, nets, kind, say, iters=None):
         for net in bad:
             R.rip(net)
         R.g.pres *= 1.7
-        work = sorted(bad, key=lambda n: (not is_fast(n), span(R, n))) + \
+        work = sorted(bad, key=lambda n: (not is_fast(n), not NC.is_loop_node(n), span(R, n))) + \
             [n for n in rails + sigs if n not in bad and R.unrouted(n)]
     bad, _ = R.nc_conflicts()
     for net in bad:
@@ -1893,6 +1955,21 @@ def build(board, fps, data):
     # ... and the other way: a baseband net routed after a reference keeps the same distance from it (build/routeB11:
     # TRIM_IN, routed late, came 0.40 mm from REF_TX's copper on the back)
     R.halo.update({n: (lambda m: m in REF_NETS, REF_FROM_TXBB + 0.05) for n in kind0 if is_txbb(n)})
+    # the synthesizers' loop-filter nodes and every signal net with edges keep LOOP_FROM_LOGIC apart, both ways
+    # (gen/netclass.py; sim/loop_filter_pickup.py is the gate on the routed board)
+    loop_nodes = {n for n in kind0 if NC.is_loop_node(n)}
+    edged = {n for n, k in kind0.items() if k == "sig" and not NC.near_loop_ok(n)}
+    for n in loop_nodes:
+        R.halo[n] = [R.halo[n], (edged.__contains__, NC.LOOP_FROM_LOGIC + 0.05)] if n in R.halo else \
+            (edged.__contains__, NC.LOOP_FROM_LOGIC + 0.05)
+    # (a net with edges keeps off the loop nodes' pads too, which have no track of their own to keep it off until the
+    # loop node is routed; the other way not: a loop node's track may leave its own pad beside a chip's logic pin; and
+    # within routing.HALO_OWN_PAD of its own pads a net is free of it)
+    for n in edged:
+        spec = (loop_nodes.__contains__, NC.LOOP_FROM_LOGIC + 0.05, True)
+        R.halo[n] = ([R.halo[n], spec] if isinstance(R.halo[n], tuple) else R.halo[n] + [spec]) if n in R.halo else spec
+    print("copper: %d loop-filter nodes kept %.1f mm from %d signal nets with edges, both ways"
+          % (len(loop_nodes), NC.LOOP_FROM_LOGIC, len(edged)), flush=True)
     R.HALO_FACING = {ST.ROUTE.index("In4.Cu"): (ST.ROUTE.index("In5.Cu"),),
                      ST.ROUTE.index("In5.Cu"): (ST.ROUTE.index("In4.Cu"),)} if "In4.Cu" in ST.ROUTE else {}
     R.load_pads()
@@ -2041,6 +2118,8 @@ def build(board, fps, data):
     if resc:
         say("copper: paddles the grid left short, given vias by exact geometry: %s"
             % ", ".join("%s %d" % kv for kv in sorted(resc.items())))
+    lv = loop_node_vias(R, board, B)
+    say("copper: loop-filter nodes given a via beside their filter before the fan-out: %s" % (" ".join(lv) or "none"))
     nf = fan_chips(R, board, kind)
     # A pad the windows do not let a bus reach (a bead on the back in a cluster of chips whose bands join: the
     # comparators' column, the baseband corner): the two faces opened for what is left of that bus, the inner layers
@@ -2079,7 +2158,7 @@ def build(board, fps, data):
         R.freeze_vias()
         lift_lanes(R, only=is_fast)
         early_left = freeze_fast(R, nets, kind, say, when="after the chips' fan-out and before the pads' vias")
-    npv = crowded_pad_vias(R, board, kind, B)
+    npv = crowded_pad_vias(R, board, kind, B, skip=set(lv))
     say("copper: %d crowded passive pads given a via of their own" % npv)
     say("copper: %d chip ground pins tied in to their exposed pads" % ground_to_paddle(R, board, B))
     ng = ground_pad_vias(R, board, B) + R.fanout("GND", reach=2.0, skip_refs=R.ep_refs)

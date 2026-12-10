@@ -64,3 +64,36 @@ QUIET_BAND = 0.4
 
 def is_quiet(net):
     return any(_re.match(p, net or "") for p in QUIET_PATTERNS)
+
+
+# The synthesizers' loop-filter nodes (each MAX2871's charge pump, filter and tuning nets) and every signal net with
+# edges keep LOOP_FROM_LOGIC apart, edge to edge, on one layer or across In4 and In5 (the router's halo, both ways).
+# 2026-12-09, build/capF3: MISO_M ran 5.8 mm beside CP_TX at 0.30 mm on In2, about 0.033 pF by the stack's field
+# solve, and stepped the transmit LO 2.2 degrees at each of its edges (sim/loop_filter_pickup.py, now a release gate
+# at 0.5 degree). At 1.0 mm two tracks between In2's planes share 0.00003 pF/mm, on the top 0.0006: a 6 mm run 0.2
+# degree at most. The synthesizer's own quiet nodes and rail, the named quiet analog nets and a DAC's held levels
+# (below) may stand nearer.
+LOOP_NODE = _re.compile(r"^(CP|LF|TUNE)_(TX|RX)$")
+LOOP_OWN = _re.compile(r"^(NF|BF|CP|LF|TUNE|RSET|REG)_(TX|RX)$|^3V3_PLL_(TX|RX)$")
+LOOP_FROM_LOGIC = 1.0       # mm
+
+
+# A DAC's held levels: the modulator's carrier trims (DAC60508, a code 1.2 mV), which move only when the DAC is
+# written and then by the codes written, never with a bus's 3.3 V edges. Beside a loop node like the quiet nets
+# (2026-12-10, build/capF6: classed as edges, the trims' four 30 mm runs had to cross the transmit synthesizer's filter
+# 1 mm clear, and TRIM_QP was walled in at its resistor by CP_TX's track).
+HELD_PATTERNS = [r"^TRIM_[IQ][PN]$"]
+
+
+def is_held(net):
+    return any(_re.match(p, net or "") for p in HELD_PATTERNS)
+
+
+def is_loop_node(net):
+    return bool(LOOP_NODE.match(net or ""))
+
+
+def near_loop_ok(net):
+    """A signal net that may run beside a loop-filter node: the synthesizer's own, a quiet analog net or a DAC's held
+    level."""
+    return bool(LOOP_OWN.match(net or "")) or is_quiet(net) or is_held(net)
