@@ -80,7 +80,8 @@ committed and pushed. Start here, then read the files under "Read first".
 - After any route, check what the route report says is in pieces (`build/<name>/route_report.txt`). Then run the
   hand repairs, then `tools/final_checks.py` with the trial's board.
 - `tools/hand_repair.py` is written for one route's copper. Its 3V3_A widening list is searched again for each
-  route; DESIGN_NOTES 19.8 says how.
+  route; DESIGN_NOTES 19.8 says how. The scratch scripts that searched it on capF8 are kept on the build machine in
+  `build/capF8/widen_search/` (not in git; its `NOTES.txt` gives the steps).
 
 ## Open, in order
 
