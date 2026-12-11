@@ -2197,3 +2197,34 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   250 kB each. Nothing was worth deleting.
 - Lessons added to CLAUDE_PCB.md (not committed): a committed generated file comes out the same on every run; write
   the page the collaborators need while waiting on them.
+
+
+## Prompt 74 (2026-12-10, evening)
+
+> The renderings on README.md do not have the SMA connectors that come off the edge of the board (the important ones for the RF). Make or borrow a model of these. Even if they aren't for the exact part we chose, there must be a model for SMA connectors that come off the edge like this. Pick the most similar model and modify it to match the connectors we will use. Then update the renderings on README.md.
+
+### Response notes (to Prompt 74)
+
+- Why the edge jacks were missing: the renders are made from a copy of the board in `build/render/`. There,
+  `${KIPRJMOD}/lib/...` named a folder that does not exist, so every part with a model in the project's own library
+  was left out: the four edge jacks, the FMC connector on the back, the oscillator, the balun and two small ICs.
+  `docs/readme_figures.py` now writes the absolute path into the copy, and stops if one is left. Those models were
+  also only rough boxes and prisms.
+- `tools/sma_models.py` (new; gmsh's OpenCASCADE kernel in the em environment) makes both jacks from KiCad's
+  library models, changed to the makers' drawings:
+  - Amphenol 132322 (J1300, J1350), from KiCad's Samtec SMA-J-P-H-ST-EM1 edge mount. It was the closest of the
+    library's four edge-mount SMAs: the same 6.35 mm flange and four legs straddling the board, a 7.83 mm barrel
+    against Amphenol's 7.87. Its barrel is kept, scaled to 7.87 mm long and 6.30 mm across (the 1/4-36 thread; the
+    library's was 6.33, measured on the mesh). The flange (1.65 mm thick), legs (0.81 wide, 3.81 long, 1.02 and
+    1.07 thick, 1.73 apart) and pin (0.76 mm, axis 0.38 mm up) follow Amphenol's drawing 132322 rev D.
+  - Bat Wireless BWSMA-KWE-Z001 (J650, J680), from KiCad's Molex 73251-2200, the library's only right-angle
+    through-hole SMA. Its thread is kept, cut to 6.3 mm and scaled to 6.2 mm across. The 6 x 6 mm body, 9.5 mm high
+    with a rounded top, the barrel's axis 6.4 mm up and 8.5 mm long, the legs and the pin follow Bat Wireless'
+    drawing (rev A's data sheet, page 6). The maker's own model, converted from EasyEDA, stays out of the public
+    repository, as it did for rev A.
+  - Each is written as a `.wrl` (coloured like KiCad's vertical SMAs, with the PTFE face white) and a `.step` for
+    mechanical export. `hardware/lib/CostasLink-FMC.3dshapes/README.md` gives the source and the licence
+    (CC-BY-SA 4.0, as KiCad's library models).
+- The renders were made again: the top and bottom views at zoom 1.33 instead of 1.5, so the barrels, which reach
+  9.5 mm past the edge, stay in the frame. The two close-ups still meet 96 mm across the board.
+  `tools/models3d.py --check`: 702 parts with a model that resolves.

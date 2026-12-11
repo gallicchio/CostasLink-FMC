@@ -16,8 +16,9 @@ which file:
   readme_field.png      |E| at 5.8 GHz in the end launch (build/el_field, endlaunch.py --dump)
   readme_fastpath.png   the latency path and the 50 ohm lines in the routed copper (hardware/CostasLink-FMC.kicad_pcb)
   readme_sch_cmp.png    a piece of the receiver's sheet: the amplifiers and the window comparators
-  readme_render_*.png   KiCad's 3D renders. Parts with no maker's 3D model are drawn as plain bodies of their pads' size
-                        (an IC's package, a jack's flange and barrel), KiCad's Amphenol 132134 for the vertical SMAs.
+  readme_render_*.png   KiCad's 3D renders. The edge SMA jacks are KiCad's library models changed to the makers'
+                        drawings (tools/sma_models.py); a few parts with no model in KiCad's library are plain bodies
+                        of their pads' size (tools/models3d.py); KiCad's Amphenol 132134 for the vertical SMAs.
 """
 import json
 import math
@@ -137,6 +138,16 @@ def renders_inside():
     n_body = n_lib = 0
     for fp in board.GetFootprints():
         if _has_model(fp):
+            # the copy is saved in build/render, where ${KIPRJMOD} would name build/render/lib: the project's own
+            # models (the edge SMA jacks, the FMC connector, ...) were left out of every render until 2026-12-10
+            # (Models() hands out copies: the list is cleared and filled again, as tools/models3d.py does)
+            keep = [(m.m_Filename.replace("${KIPRJMOD}", os.path.join(ROOT, "hardware")), m.m_Scale, m.m_Rotation,
+                     m.m_Offset) for m in fp.Models()]
+            fp.Models().clear()
+            for fn, sc, ro, of in keep:
+                m = pcbnew.FP_3DMODEL()
+                m.m_Filename, m.m_Scale, m.m_Rotation, m.m_Offset = fn, sc, ro, of
+                fp.Add3DModel(m)
             continue
         name = fp.GetFPIDAsString().split(":")[-1]
         m = pcbnew.FP_3DMODEL()
@@ -153,11 +164,14 @@ def renders_inside():
             n_body += 1
         fp.Add3DModel(m)
     board.Save(dst)
+    if "${KIPRJMOD}" in open(dst).read():                       # it would resolve to build/render: the part not drawn
+        raise SystemExit("renders: a model in the copy still names ${KIPRJMOD}")
     print("renders: %d plain bodies, %d library stand-ins -> %s" % (n_body, n_lib, os.path.relpath(dst, ROOT)))
     views = {
         "angle": ["--rotate", "-48,0,-28", "--perspective", "--zoom", "1.05"],
-        "top": ["--side", "top", "--zoom", "1.5"],
-        "bottom": ["--side", "bottom", "--zoom", "1.5"],
+        # 1.33, not 1.5: the edge jacks' barrels stand 9.5 mm off the right edge and ran out of the frame
+        "top": ["--side", "top", "--zoom", "1.33"],
+        "bottom": ["--side", "bottom", "--zoom", "1.33"],
     }
     for name, extra in views.items():
         out = os.path.join(RENDER_DIR, "render_%s.png" % name)
@@ -186,7 +200,9 @@ def crop_renders():
         print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), im.width, im.height))
         if name == "top":                       # close-ups of the labelled connectors: the SMA grid, the right edge
             W, H = im.size
-            for tag, (a, b, c, d) in (("jacks_grid", (0.13, 0.14, 0.80, 0.84)), ("jacks_edge", (0.80, 0.0, 1.0, 1.0))):
+            # fractions of the cropped picture, which runs from the board's left edge past the jacks' barrels to
+            # the edge of their shadow: 0.72 is 96 mm across the board, where the two close-ups have always met
+            for tag, (a, b, c, d) in (("jacks_grid", (0.12, 0.14, 0.72, 0.84)), ("jacks_edge", (0.72, 0.0, 1.0, 1.0))):
                 crop = im.crop((int(a * W), int(b * H), int(c * W), int(d * H)))
                 out = os.path.join(IMG, "readme_render_%s.png" % tag)
                 crop.save(out, optimize=True)

@@ -16,6 +16,10 @@ The viewer then shows a bare pad pattern. For each footprint whose models do not
      project's own drawings, not the makers' models: boxes and cylinders of the right size and place.
 
 Mounting holes and fiducials have no body. docs/readme_figures.py renders the board as this leaves it.
+
+The two edge SMA jacks' files in that folder are not plain bodies: tools/sma_models.py writes them, from KiCad's
+library models changed to the makers' drawings. This script leaves a file that resolves alone, so it never
+overwrites them (hardware/lib/CostasLink-FMC.3dshapes/README.md).
 """
 import math
 import os
