@@ -318,6 +318,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
 | [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the field solves, the chains as laid, the carrier loop; what each found |
 | [`docs/INTERFACES.md`](docs/INTERFACES.md), [`gateware/`](gateware/) | every signal on the FMC connector; the constraints and timing for five carrier sites |
+| [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the detector inputs and trigger outputs, for whoever connects detectors and Pockels drivers; what a part swap changes |
 | [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md), [`docs/FRU_EEPROM.md`](docs/FRU_EEPROM.md) | the options to set on the JLCPCB order; the identity EEPROM to write before first power-up on a ZCU102 |
 | [`tools/final_checks.py`](tools/final_checks.py), [`mfg/make_release.py`](mfg/make_release.py) | every release gate in one run; the JLCPCB files |
 | [`docs/DESIGN_REVIEW_PROMPT.md`](docs/DESIGN_REVIEW_PROMPT.md) | a top-to-bottom design review, written for other AI agents to run |

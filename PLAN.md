@@ -265,16 +265,17 @@ path; DC feed and static drain.
 
 **Two detector inputs.** SMA; 50 ohm; DC coupled; clamped; -2 to +5 V at the jack through a divide-by-two that is
 also the termination, or -1 to +2.5 V with it bridged. Two TLV3801 on each, on +2.5 and -2.5 V so that a pulse
-below ground is inside their range, with thresholds from -1 to +2.5 V: the low one times the pulse, the high one
+below ground is inside their range, with thresholds from -1 to +2.0 V at their pins: the low one times the pulse, the high one
 qualifies it. The values wait for scope captures of the real detectors (`docs/TO_FETCH.md` item 5); the
 architecture is DESIGN_NOTES.md section 8.
 
 **Four trigger outputs.** SMA; each drives 50 ohm cable of 20 m and more to 3 V or more at the far end. Low at
 power-up and while the FPGA is unconfigured, by pulls that agree on both sides of the driver. The "on" and "off"
-lines of a cell are interlocked in hardware. The driver is chosen after the BME driver's own delay and edge
-requirement are measured (item 6). The LMG1025 (2.6 ns, 4.5 V into 50 ohm) is the candidate, but its input may
-need 2.6 V to read high, which no FPGA pin here gives: it needs a translator in front (more delay), and two
-faster ways are set out in DESIGN_NOTES.md section 9.
+lines of a cell are interlocked in the gateware (section 5), not in hardware. Fitted: an SN74AXC1T45 from VADJ to
+3.3 V, then an LMG1025 (2.6 ns, about 4.5 V into 50 ohm) through 2 ohm; the LMG1025's input may need 2.6 V to read
+high, which no FPGA pin here gives. The two faster ways in DESIGN_NOTES.md section 9 stay on paper until the BME
+driver's own delay and edge requirement are measured (item 6). For an input that does not terminate the cable,
+the 2 ohm becomes 47 ohm at assembly (`docs/OPTICS_IO.md`).
 
 ### 3.7 Clocks
 

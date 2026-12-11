@@ -86,8 +86,9 @@ committed and pushed. Start here, then read the files under "Read first".
 ## Open, in order
 
 1. **Jason's go-ahead for the order.** He is waiting to hear from collaborators whether the Pockels-driver trigger
-   outputs and the single-photon detector inputs are what they need electrically (Prompt 59). Nothing to do until
-   he answers. If they ask for changes, these sections describe the circuits: DESIGN_NOTES 8 (the detector inputs)
+   outputs and the single-photon detector inputs are what they need electrically (Prompt 59). On 2026-12-10
+   he had heard nothing. `docs/OPTICS_IO.md` is the page to send them: the circuits as fitted, the questions, and
+   which answers need only a part swap at assembly. If they ask for changes, these sections describe the circuits: DESIGN_NOTES 8 (the detector inputs)
    and 9 (the trigger outputs).
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
    2026-12-10. Two boards need 2.

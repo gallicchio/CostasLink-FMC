@@ -2171,3 +2171,29 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   before. `docs/ORDER_NOTES.md` and `PLAN.md` section 10 carry it.
 - One stale line mended: DESIGN_NOTES 19.1's G3 still listed rows 22 and 26 as open, though both were done on
   2026-12-09.
+
+
+## Prompt 73 (2026-12-10, afternoon, after the reboot)
+
+> You should continue working on CostasLink-FMC if there is more to do. There should probably be a staus document or handoff document for you. I have no particular information from my collaborators on the required inputs and outputs.
+
+### Response notes (to Prompt 73)
+
+- `docs/OPTICS_IO.md` (new): the detector inputs and trigger outputs as fitted, on one page for the collaborators.
+  It covers what each part swap changes without a new layout (bridging the divider, a high-impedance input, AC
+  coupling, 47 ohm source termination of the triggers for an input that does not terminate the cable) and the
+  questions whose answers decide the order.
+- Stale lines mended: PLAN.md 3.6 (the driver "to be chosen", the interlock "in hardware", the thresholds' top at
+  2.5 V), DESIGN_NOTES 8 (25 ohm, thresholds, "being read") and 14 (the detector terminations as 0402s).
+- After the reboot, `tools/final_checks.py` on capF8: every gate met but C5, as before. Its run rewrote the board and
+  the root sheet. The board's copper is unchanged. Three silk items moved (the DET A label and its arrow, C935's
+  reference), because the previous run's fix-ups had not settled; a second pass on a copy changes nothing, so the
+  settled board is committed. The root sheet was the same drawing in a new order each run (string hashing):
+  `gen/draw.py` now pins `PYTHONHASHSEED=0`, and two builds give the same file.
+- The DAC's resolution, the comparator's common-mode range and the driver's 7 A source were checked against the data
+  sheets for the new page. The driver's own resistance is then about 0.7 ohm, so 47 ohm in series makes the source
+  about 50 ohm.
+- `build/` (163 MB) was looked at: most of it is regenerated tool output, and the old trial directories are about
+  250 kB each. Nothing was worth deleting.
+- Lessons added to CLAUDE_PCB.md (not committed): a committed generated file comes out the same on every run; write
+  the page the collaborators need while waiting on them.

@@ -497,6 +497,10 @@ def preview(names):
 
 
 if __name__ == "__main__":
+    # The root sheet's plan walks sets of net names, so its wires came out in a new order on every run (the same
+    # drawing, 3000 lines of diff in git). The same seed as gen/board.py's route: the same file on every run.
+    if os.environ.get("PYTHONHASHSEED") != "0":
+        os.execve(sys.executable, [sys.executable] + sys.argv, dict(os.environ, PYTHONHASHSEED="0"))
     if "--only" in sys.argv:
         sys.exit(preview(sys.argv[sys.argv.index("--only") + 1:]))
     sys.exit(main())

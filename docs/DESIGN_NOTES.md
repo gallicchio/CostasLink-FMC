@@ -292,12 +292,13 @@ output: 0 to -0.8 V into 50 ohm). The inputs are DC coupled and put no voltage o
 
 * **Two TLV3801 on each input, on +2.5 V and -2.5 V**: the input range is then -1.0 to +2.5 V at the pins. The
   LVDS outputs are referred to ground and go straight to the FPGA.
-* **A divide-by-two at the jack, fitted by default**, as two 25 ohm resistors that are also the 50 ohm
-  termination: -2 to +5 V at the jack. For small pulses the divider is bridged.
+* **A divide-by-two at the jack, fitted by default**, as two 24.9 ohm resistors (0805, 0.4 W) that are also the
+  50 ohm termination: -2 to +5 V at the jack. For small pulses the divider is bridged at assembly (R1000 to 0 ohm,
+  R1001 to 49.9 ohm; `docs/OPTICS_IO.md`).
 * **Clamp diodes to both rails behind 100 ohm** at each comparator.
-* **Thresholds from -1 to +2.5 V**, from a DAC channel through an op-amp that scales and shifts.
-* **The -2.5 V rail** is an LM27761, a charge pump with its own regulator (12,566 at JLCPCB), from the 3.8 V bus.
-  Its data sheet is being read.
+* **Thresholds from -1.0 to +2.0 V** at the comparators (-2 to +4 V at the jack), from a DAC channel through a
+  divider to -2.5 V and an op-amp buffer.
+* **The -2.5 V rail** is an LM27761, a charge pump with its own regulator, from the 3.8 V bus (section 10).
 
 The values wait for captures of the real detectors' pulses (TO_FETCH item 5). The rails and the architecture do
 not.
@@ -477,7 +478,7 @@ short as the room allows; this table is the whole of each.
 |---|---|---|---|
 | J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
 | J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
-| J1000, J1050, detectors A and B | DET A IN / -2..+5V | in: 50 ohm (two 24.9 ohm, a divide-by-two), clamped, to two TLV3801 each | **-2 to +5 V at the jack** (PLAN.md 3.6; the clamps behind 100 ohm hold the comparators' inputs). The terminations are 0402s of 62.5 mW: pulses to +5 V, but held DC only to about ±2.5 V |
+| J1000, J1050, detectors A and B | DET A IN / -2..+5V | in: 50 ohm (two 24.9 ohm, a divide-by-two), clamped, to two TLV3801 each | **-2 to +5 V at the jack** (PLAN.md 3.6; the clamps behind 100 ohm hold the comparators' inputs). The terminations are 0805s of 0.4 W (rev B): +5 V may be held there |
 | J1100 to J1130, triggers 0 to 3 | TRIG0 / OUT 5V | out: an LMG1025 on 5 V through 2 ohm | about 4.5 V into 50 ohm (its data sheet), for 20 m of foam coax to a Pockels driver's trigger. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603 |
 | J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm. **A 3.3 V logic square wave from a 50 ohm source works as well** (a Leo Bodnar LBE-1420 or LBE-1421, Jason, Prompt 35: "3.3V CMOS square wave with 50Ω source impedance", +11 dBm at 10 MHz, by its maker's page): 1.65 V peak to peak at the jack, so 0.825 V either side of the bias, 0.10 V or more beyond both thresholds at every corner of the supply and the part (2.34 V against VT+ of 2.24 at 3.37 V; 2.28 against 2.17 at 3.23 V; 0.66 against VT- of 0.84). 10 or 25 MHz, as the synthesizer's registers are set. The same goes for the next module's REF OUT (about 1.7 V p-p into this 50 ohm) |
 | J670, REF OUT | REF OUT / 3.3V CMOS | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
