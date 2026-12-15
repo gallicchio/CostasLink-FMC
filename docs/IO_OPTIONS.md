@@ -47,8 +47,8 @@ That gives **10 whole pairs for I/O** on ZCU102 J5, the ZC706 and the ZedBoard:
 - four in LA00-16, the challenge leg's FPGA bank, where the trigger outputs belong;
 - six in LA17-33, the answer leg's bank, where the detector inputs belong.
 
-ZCU102 J4 has six of them, because it lacks LA30-33. Beyond 10 pairs, something in the radio has to give, or the
-I/O moves to a second card (the last section).
+ZCU102 J4 has six of them, because it lacks LA30-33. Beyond 10 pairs, something in the radio has to give. A
+second kind of card, for I/O alone, is for the Kria carrier only (the last section).
 
 ## Inputs: a comparator on every jack
 
@@ -189,35 +189,45 @@ Each uses 10 pairs on ZCU102 J5, the ZC706 and the ZedBoard, after both steps ab
 one comparator with the switchable termination. In B to E, REF IN's front end is a single-threshold input too, but
 its output stays in the clock tree (above): it adds a comparator and no FMC pair. REF OUT is unchanged.
 
-| | single-ended trigger outputs | dual-threshold detector inputs | single-threshold inputs (to the FMC) | LVDS outputs | FMC pairs | jacks | comparators |
-|---|---|---|---|---|---|---|---|
-| now | 4 | 2 | 0 (1 pps on a buffer) | 0 | 6.5 | 7 | 4 |
-| B: more of the same | 4 | 2 | 4 | 0 | 10 | 10 | 9 |
-| C: every input single-threshold | 4 | 0 | 8 (four switchable pairs) | 0 | 10 | 12 | 9 |
-| D: with LVDS out | 4 | 2 | 2 | 2 | 10 | 12 | 7 |
-| E: more trigger outputs | 8 | 2 | 2 | 0 | 10 | 12 | 7 |
+| | single-ended trigger outputs | dual-threshold detector inputs | single-threshold inputs (to the FMC) | LVDS outputs | FMC pairs | jacks | comparators | missing on ZCU102 J4 (LA30-33) |
+|---|---|---|---|---|---|---|---|---|
+| now | 4 | 2 | 0 (1 pps on a buffer) | 0 | 6.5 | 7 | 4 | the qualifying thresholds |
+| B: more of the same | 4 | 2 | 4 | 0 | 10 | 10 | 9 | the qualifying thresholds, 2 single-threshold inputs |
+| C: every input single-threshold | 4 | 0 | 8 (four switchable pairs) | 0 | 10 | 12 | 9 | 4 single-threshold inputs |
+| D: with LVDS out | 4 | 2 | 2 | 2 | 10 | 12 | 7 | the qualifying thresholds, the 2 LVDS outputs |
+| E: more trigger outputs | 8 | 2 | 2 | 0 | 10 | 12 | 7 | the qualifying thresholds, 2 single-threshold inputs (the 1 pps among them) |
 
 - Jacks are those of this table; REF IN and REF OUT are not counted. Comparators include REF IN's in B to E.
 - In B to E the 1 pps is one of the single-threshold inputs, because step 2 gives its pin to the strobe.
 - In C the detectors are single-threshold inputs and lose their qualifying threshold.
 - Every column stays within the 11 comparators the spare DAC channels allow.
 - In every column the trigger outputs stay in the challenge leg's bank and the detector inputs in the answer leg's.
-- On ZCU102 J4, the four pairs on LA30-33 are missing: put only extras there.
+- On ZCU102 J4 the four pairs on LA30-33 are missing, so they carry only extras (the last column). Everything a
+  card must have goes on the six pairs every site wires: LA06, LA10, LA15, LA16, LA17 and LA18.
 - Twelve vertical SMAs on the present 16 mm grid need twice the area the six now take. A denser layout means a
   10 mm pitch (room for the wrench), or MMCX or SMP jacks.
 
-## The other way: a second card
+## Two identical cards on one carrier
 
-An I/O-only FMC card on the carrier's other site would have 30 to 34 LA pairs for inputs and outputs alone, for
-example 16 single-threshold inputs, 8 single-ended trigger outputs and a few LVDS outputs. It could be four layers and cheap. This board's
-routed layout, which meets every release gate but C5, would not change. The radio module would keep its two
-dual-threshold detector inputs and four single-ended trigger outputs.
+Jason's plan (2026-12-15): two identical radio cards, one per radio link, on the ZCU102 and the ZC706. The ZedBoard
+has one FMC site. A second kind of card is something he would consider only on the Kria carrier. So all the I/O
+has to fit on the radio card, and:
 
-- **The cost:** a station uses two FMC sites. A verifier with two radio links would need three, as on the Kria
-  carrier.
-- **Latency:** on the ZCU102, J4's LA17-21 are in bank 66, J5's challenge-leg bank, and its LA26-29 are in bank 67,
-  J5's answer-leg bank. Signals there share the radio's banks. Elsewhere, a leg that crosses banks adds FPGA routing
-  delay, to be read from Vivado's timing report.
+- **The ZCU102's J4 card lacks LA30-33.** Since the cards are identical, those four pairs carry only extras (the
+  table's last column). On the ZC706 both cards have all ten pairs.
+- **A station has the I/O of both cards.** In configuration B on a ZCU102:
+  - the J5 card has 4 trigger outputs, 2 dual-threshold detector inputs and 4 single-threshold inputs;
+  - the J4 card has 4 trigger outputs, 2 detector inputs with the timing threshold only, and 2 single-threshold
+    inputs.
+- **The 1 pps is needed once per station.** The J4 card can lack it, as in E.
+- **Across cards:** a trigger output or detector input on the other card is in a different FPGA bank from this card's
+  radio. It is usable, but it adds the routing delay of crossing banks, to be read from Vivado's timing report.
+
+### On the Kria carrier only: a card for I/O alone
+
+An I/O-only FMC card would have 30 to 34 LA pairs for inputs and outputs alone, for example 16 single-threshold
+inputs, 8 single-ended trigger outputs and a few LVDS outputs. It could be four layers and cheap. The carrier would
+need a third FMC site for it beside two radio links.
 
 ## To ask the collaborators
 

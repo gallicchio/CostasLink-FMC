@@ -2272,3 +2272,15 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   clock corner. A +13 dBm sine is 1.41 V peak at the pins: inside the 1.5 V limit.
 - The configuration table was remade with the new names; the comparator counts include REF IN's (9, 9, 7, 7), all
   within the 11 that the spare DAC channels allow.
+
+## Prompt 77 (2026-12-15)
+
+> The Zedboard only has one FMC. The ZC706 and ZCU102 boards have two FMCs, but I was hoping to have two identical cards for two radio links. Probably only in the Kria custom carrier-board case would I think about having more than one type of board.
+
+### Response notes (to Prompt 77)
+
+- `docs/IO_OPTIONS.md`: the second-card option became "two identical cards on one carrier", with the I/O-only card
+  for the Kria carrier only. The configuration table has a new column: what a card on ZCU102 J4 lacks (LA30-33).
+  Everything a card must have goes on LA06, LA10, LA15, LA16, LA17 and LA18, the six pairs every site wires.
+- A station with two cards has the I/O of both. In B on a ZCU102: 8 trigger outputs, 4 detector inputs (2 of them
+  with both thresholds) and 6 single-threshold inputs. On the ZC706, both cards are complete.

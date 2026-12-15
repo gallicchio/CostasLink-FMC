@@ -96,6 +96,9 @@ committed and pushed. Start here, then read the files under "Read first".
    - Jason's names (Prompt 76): "single-threshold input" (one comparator, switchable termination; he is happy to
      move the 1 pps and other inputs to it), "dual-threshold detector input", "single-ended trigger output". REF IN's
      front end can be a single-threshold input whose output stays in the clock tree (IO_OPTIONS).
+   - Jason (Prompt 77): two identical radio cards per ZCU102 or ZC706, one per radio link; the ZedBoard has one
+     site. A second kind of card (for I/O alone) only on the Kria carrier. So the I/O stays on the radio card, and
+     what sits on LA30-33 is extra (absent on ZCU102 J4).
    - The same page records a limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its
      inputs, and a 5 V pulse with a low threshold exceeds it. DESIGN_NOTES 8 does not yet say so.
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
