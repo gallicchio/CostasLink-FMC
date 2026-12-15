@@ -284,10 +284,24 @@ The pins come from the two steps above: 20 pins on ZCU102 J5, the ZC706 and the 
 |---|---|---|---|---|---|---|---|---|---|
 | A: least change (step 1 only) | 6 | 5 | 17 | 15 | 7 | 2 in, 5 out | 1 output | 15 mm | 0.20 ns |
 | D: inputs ahead | 8 | 4 | 20 | 16 | 9 | 4 in, 4 out | 2 inputs | 19 mm | 0.25 ns |
+| D+2: D, one full-site input traded for two outputs | 7 | 6 | 20 | 17 | 8 | 4 in, 4 out | 2 inputs, 2 outputs | 22 mm | 0.29 ns |
+| D+4 | 6 | 8 | 20 | 18 | 7 | 4 in, 4 out | 2 inputs, 4 outputs | 26 mm | 0.35 ns |
+| D+6 | 5 | 10 | 20 | 19 | 6 | 4 in, 4 out | 2 inputs, 6 outputs | 30 mm | 0.40 ns |
+| D+8 | 4 | 12 | 20 | 20 | 5 | 4 in, 4 out | 2 inputs, 8 outputs | 33 mm | 0.44 ns |
 | B: nearly equal | 7 | 6 | 20 | 17 | 8 | 3 in, 6 out | 1 input | 22 mm | 0.29 ns |
 | C: outputs ahead | 6 | 8 | 20 | 18 | 7 | 2 in, 8 out | none | 26 mm | 0.35 ns |
 | E: most outputs | 5 | 10 | 20 | 19 | 6 | 2 in, 8 out | 2 outputs | 30 mm | 0.40 ns |
 
+- **The D family (Prompt 82)** gives every card at least 4 inputs and 4 outputs, a card on ZCU102 J4 included.
+  - J4 leaves 12 pins for I/O (LA06, LA10, LA15, LA16, LA17, LA18), and 4 inputs and 4 outputs use exactly 12.
+    So every option with at least that much on J4 is D on those six pairs.
+  - The four full-site pairs (LA30-33) then carry either one input or two outputs each. Those are the rows D to D+8.
+  - On a full site the added outputs sit in the answer leg's bank, so they suit outputs outside the latency path,
+    or else pay the FPGA's routing delay across banks.
+  - D's two inputs on LA15 and LA16 sit in the challenge leg's bank: give them the 1 pps and other slow inputs.
+  - Mark the full-site jacks on the silkscreen ("not on ZCU102 J4").
+  - One more output on every card, J4 included: the loop-hold line (LA20_N), which resets the analog fallback
+    loop's integrator, could move to the I2C expander if that reset can wait for an I2C write (about 0.1 ms).
 - **The first two columns** are a full card: ZCU102 J5, both ZC706 sites, the ZedBoard. **"On a ZCU102 J4
   card"** leaves out what sits on LA30-33, which J4 does not wire.
 - **On a Kria carrier,** a site is full only if the carrier wires all 34 pairs to it. The K26 has 116 HP pins

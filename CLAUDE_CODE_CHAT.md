@@ -2350,3 +2350,19 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   - ZU11: 512 pins, 7 sites, about $5.5-8.5k;
   - ZU17 or ZU19: 668 pins, likely above $10k;
   - Artix-7 200T in 1156 balls: 500 pins, about $400-600, with slower fabric.
+
+## Prompt 82 (2026-12-15)
+
+> Add some lines to "The options" table where there are at least 4 in, 4 out on a ZCU102 J4 card.  Does it make sense to start with D and add more single-ended outputs that are only available on  ZCU102 J5, the ZC706 or the ZedBoard?
+
+### Response notes (to Prompt 82)
+
+- **On ZCU102 J4,** 4 inputs and 4 outputs use all 12 of its I/O pins (LA06, LA10, LA15, LA16, LA17, LA18). So
+  every option with that much on J4 is D on those pairs.
+- **The rows added** trade each full-site pair (LA30-33) between one input and two outputs: D+2 (7/6), D+4 (6/8),
+  D+6 (5/10) and D+8 (4/12). On J4 they are all 4/4. The SMA counts run 17-20, growth 22-33 mm and latency
+  0.29-0.44 ns.
+- **Yes, starting from D makes sense.** The caveats: the added outputs are in the answer leg's bank on full sites,
+  D's LA15 and LA16 inputs are in the challenge leg's bank (give them the 1 pps and slow inputs), and the
+  full-site jacks need marking.
+- **Possible extra:** the loop-hold line could move to I2C, giving one more output on every card.
