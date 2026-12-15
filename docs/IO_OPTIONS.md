@@ -248,7 +248,15 @@ This is how a detector gets two thresholds without a dual-threshold input. Two w
     the source.
   - A source with a 50 ohm output (detector modules, pulse and delay generators) absorbs that reflection.
   - A source without one sends it back as an echo, one round trip of its cable later.
-  - A resistive splitter instead gives each input 1/2 and matches every port.
+  - Once the reflection has made its round trip, the source sees 25 ohm. It is 25 ohm for good at DC.
+    - **Pulses at low duty cycle** (detectors, triggers): harmless for nearly any source.
+    - **A logic level held high:** the source supplies a third more current if it has a 50 ohm output, twice as much
+      if its output is low impedance. Check its rating.
+    - **A low-impedance source** also sends the reflection back again. The inputs see 2/3 of the step first, then
+      8/9 after one round trip of the source's cable, then the rest. Keep the threshold below 2/3 of the amplitude,
+      or the crossing waits for an echo.
+  - A resistive splitter (three 16.7 ohm in a star) instead gives each input 1/2 and matches every port, so none of
+    the above applies. It must be resistive: a reactive (Wilkinson) splitter blocks DC and the flat tops of pulses.
   - The thresholds are set by firmware, so the smaller pulse only means a lower threshold.
 - **The first input unterminated, the second at 50 ohm a few centimetres on.** This needs a true high-impedance
   mode, which the AC-terminated mode is not: to a fast edge it still looks like 50 ohm.
@@ -280,6 +288,12 @@ The pins come from the two steps above: 20 pins on ZCU102 J5, the ZC706 and the 
 | C: outputs ahead | 6 | 8 | 20 | 18 | 7 | 2 in, 8 out | none | 26 mm | 0.35 ns |
 | E: most outputs | 5 | 10 | 20 | 19 | 6 | 2 in, 8 out | 2 outputs | 30 mm | 0.40 ns |
 
+- **The first two columns** are a full card: ZCU102 J5, both ZC706 sites, the ZedBoard. **"On a ZCU102 J4
+  card"** leaves out what sits on LA30-33, which J4 does not wire.
+- **On a Kria carrier,** a site is full only if the carrier wires all 34 pairs to it. The K26 has 116 HP pins
+  (1.8 V, where LVDS belongs) and 69 HD pins (AMD's product page): 185 in all, against 204 LA pins on three full
+  sites. So a three-site Kria carrier would leave some site short, as J4 is. Which signals the HD pins can take
+  (they do not drive LVDS) is for that carrier's design.
 - **"In the other bank":** put signals that are not in the latency path there, such as the 1 pps or a slow output.
   A signal in the latency path that crosses banks adds FPGA routing delay.
 - **Every option fits the parts on hand:** at most 9 comparators against the 11 that the spare DAC channels and

@@ -2313,3 +2313,21 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   - **Growth:** 3.7 mm of length per added jack at today's 16 mm grid, so 15 to 30 mm.
   - **Latency:** the copper floor applies to both boards, 2 x L x 6.7 ps/mm, so 0.20 to 0.40 ns.
   - **Outputs:** beyond four, they need a 5 V regulator of their own (90 mA each held high into 50 ohm).
+
+## Prompt 80 (2026-12-15)
+
+> If I leave both inputs at 50 Ω, when the pulse gets back to the source, wouldn't that look like 25 ohms rather than 50? How bad would that be for a source to see 25 ohms at DC? If this is a problem, I suppose I could live with a resistive splitter.
+>
+> Also, to be clear, "on a ZCU102 J4 card" is different from the numbers in first two columns because the inputs and outputs that attach to the "missing" FMC pins are not included. I would still get the full complement of column 1 and 2 on both ZC706 ports and the ZedBoard port and presumably on a custom Kira base board.
+
+### Response notes (to Prompt 80)
+
+- **The tee with both inputs at 50 ohm.** Yes, the source sees 25 ohm after the round trip, and for good at DC.
+  - It is harmless for low-duty-cycle pulses.
+  - A level held high draws a third more current from a 50 ohm source, twice as much from a low-impedance one.
+  - A low-impedance source makes a staircase (2/3, then 8/9 after a cable round trip, then the rest), so the
+    threshold must stay under 2/3.
+  - A resistive splitter avoids all of it. It must be resistive, because a Wilkinson blocks DC.
+- **J4.** Confirmed: the J4 column only leaves out LA30-33. Full counts on J5, both ZC706 sites and the ZedBoard.
+- **Kria.** The K26 has 116 HP and 69 HD pins (AMD's product page), 185 against 204 LA pins on three full sites,
+  so a three-site Kria carrier leaves some site short. Added to `docs/IO_OPTIONS.md`.
