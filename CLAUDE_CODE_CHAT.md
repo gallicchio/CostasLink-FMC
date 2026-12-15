@@ -2228,3 +2228,32 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 - The renders were made again: the top and bottom views at zoom 1.33 instead of 1.5, so the barrels, which reach
   9.5 mm past the edge, stay in the frame. The two close-ups still meet 96 mm across the board.
   `tools/models3d.py --check`: 702 parts with a model that resolves.
+
+## Prompt 75 (2026-12-15)
+
+> I'm having a conversation with my collaborator today about the non-RF inputs and outputs. These might lead to big design changes surrounding these and therefore potentially big layout changes. I have a few questions, some of which need you too look things up about the schematic, FMC, and FPGA:
+> * What would it take to make all non-RF inputs fast comparators instead of digital logic? Is the right move to use more of the fast comparators with LVDS outputs to the FMC? Or would we use different comparators? The comparators would need DACs to set their levels. Would it be possible for one of these comparators to function as a single-ended logic input? Does it make sense to always terminate with 50 ohms, to use a jumper, or to be able to switch the termination through I2C configuration? What about having a pair of these comparators to function as an LVDS inputs, in case my collaborator wants to use their existing LVDS signals on a pair of SMAs? Or would it be cheaper in terms of board area and FMC pins to have two different LVDS inputs on SMAs? If a pair of comparators can be used with LVDS inputs, the termination needs a 3rd setting of 100 ohms between the signal pins of SMAs rather than two 50 ohms to ground. Could this be firmware-configurable?
+> * For outputs, how difficult is it to switch between a pair of SMA outputs being configured for fast single-ended logic (with 50 ohm series termination) versus combining the pair of SMA outputs into a single LVDS pair (with its appropriate termination)? Can this change be done at the firmware level through I2C?
+> * How tight are we constrained when it comes to useable pins on the FMC connector? If we replaced all of our current non-digital SMAs with some combination of the above, what are some possible configurations that would max out the FMC connector pins?
+
+### Response notes (to Prompt 75)
+
+- Answered in chat. Written up as `docs/IO_OPTIONS.md`, a page to take into the conversation.
+- **The FMC is full.** The module has the low-pin-count connector and uses all 68 LA pins.
+  - None of the carriers on the shelf wires HA or HB: ZCU102 J5 has LA00-33 and J4 LA00-29 (UG1182, section 3);
+    ZC706 J37 has LA00-33 (UG954); the ZC706's J5 and the ZedBoard are low pin count.
+  - Up to 10 pairs can be freed for I/O: read the ADC at eight bits; move the serial bus's device-select address to
+    an I2C expander (the bus itself stays, because the FPGA's carrier loop writes the VCXO DAC over it); move the
+    1 pps onto a comparator. ZCU102 J4 gets six of them.
+- **Inputs:** the TLV3801 again.
+  - 7 spare DAC channels allow 11 comparators in all; the -2.5 V inverter allows about 12.
+  - Each comparator is a logic input of any family once its threshold is set.
+  - A termination set by firmware is cheap: each jack's 50 ohm returns to a node with capacitors to ground, and
+    small FETs choose only where the DC goes. That gives three modes: 50 ohm, AC terminated, LVDS 100 ohm across
+    a pair (split).
+  - Dedicated LVDS inputs, straight to the FPGA, cost fewer FMC pins but no less area, and they leave the FPGA
+    exposed.
+- **Outputs:** firmware cannot cleanly choose between single-ended and LVDS on the same jacks: the LMG1025 has no
+  off state, and the selector would carry the edge. Separate LVDS jacks are recommended.
+- **Found:** the TLV3801 recommends at most 1.5 V between its inputs (section 6.4). A 5 V pulse with a low
+  threshold is 1.8 V at the pins. DESIGN_NOTES 8 does not say so yet. Recorded in HANDOFF, open item 1.

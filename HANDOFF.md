@@ -90,6 +90,11 @@ committed and pushed. Start here, then read the files under "Read first".
    he had heard nothing. `docs/OPTICS_IO.md` is the page to send them: the circuits as fitted, the questions, and
    which answers need only a part swap at assembly. If they ask for changes, these sections describe the circuits: DESIGN_NOTES 8 (the detector inputs)
    and 9 (the trigger outputs).
+   - On 2026-12-15 Jason met them about the non-RF I/O. A larger change may follow. Before that meeting
+     `docs/IO_OPTIONS.md` was written: the FMC is full, the pins that can be freed (10 pairs at most), inputs
+     with comparators and a termination set by firmware, outputs, and configurations.
+   - The same page records a limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its
+     inputs, and a 5 V pulse with a low threshold exceeds it. DESIGN_NOTES 8 does not yet say so.
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
    2026-12-10. Two boards need 2.
    - Jason decides at the order between JLCPCB's global sourcing and consigned parts.

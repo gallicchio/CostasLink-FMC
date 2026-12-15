@@ -1,0 +1,205 @@
+# The non-RF inputs and outputs: what could change, and what it costs
+
+Written for a conversation with the optics collaborators (2026-12-15), before anything is redrawn. `OPTICS_IO.md`
+describes what is fitted now; `INTERFACES.md` gives every FMC pin.
+
+## Fitted now
+
+| jack | circuit | FMC |
+|---|---|---|
+| DET A, DET B | 50 ohm as two 24.9 ohm, which halve the pulse; two TLV3801 comparators per jack (timing and qualifying thresholds from DACs) | two LVDS pairs per jack |
+| TRIG 0-3 | LMG1025 on 5 V through 2 ohm: about 4.5 V into 50 ohm | one single-ended pin each |
+| 1PPS IN | high impedance, a 5 V tolerant Schmitt buffer (SN74LVC1G17); 50 ohm fitted on request | one single-ended pin |
+| REF IN | 50 ohm, AC coupled, Schmitt squarer, to the transmit synthesizer and the carrier's clock pair | the clock pair CLK0 |
+| REF OUT | the chosen reference | none |
+
+## The FMC connector is full
+
+The module carries the low-pin-count connector: 34 LA pairs (68 pins) and two clock pairs. **All 68 LA pins are
+used.** A high-pin-count connector would add the HA and HB pins, but none of the carriers on the shelf wires them:
+
+| site | LA pairs wired | HA, HB |
+|---|---|---|
+| ZCU102 J5 (HPC0) | LA00-33 | none (UG1182: "a subset of the full FMC HPC connectivity") |
+| ZCU102 J4 (HPC1) | LA00-29 | none |
+| ZC706 J37 (HPC) | LA00-33 | none (UG954) |
+| ZC706 J5, ZedBoard | LA00-33 (low pin count) | none |
+
+Only a carrier of our own (the Kria carrier) could use HA and HB. The 68 LA pins divide as follows:
+
+| use | pins |
+|---|---|
+| the radio: window comparators and sign (18), transmit pairs (16), ADC top eight bits (8), serial bus (7), loop hold and transmit enable (2) | 51 |
+| the I/O: detectors (8), triggers (4), 1 pps (1) | 13 |
+| the ADC's low four bits (LA32-33; a module on ZCU102 J4 already does without them) | 4 |
+
+The fast serial bus itself has to stay on the FMC, because the FPGA's carrier loop writes the VCXO's DAC over it.
+
+**How to free more pins, cheapest first:**
+
+1. **Read the ADC at eight bits.** This frees LA32 and LA33: two pairs.
+2. **Set the serial bus's device-select address over I2C.** The three address lines move to an I2C expander, and
+   the strobe stays on the FMC. That frees LA15. Moving the 1 pps onto a comparator pair and the strobe into the
+   1 pps pin's place frees LA16 as well: two pairs.
+
+That gives **10 whole pairs for I/O** on ZCU102 J5, the ZC706 and the ZedBoard:
+
+- four in LA00-16, the challenge leg's FPGA bank, where the triggers belong;
+- six in LA17-33, the answer leg's bank, where the detector inputs belong.
+
+ZCU102 J4 has six of them, because it lacks LA30-33. Beyond 10 pairs, something in the radio has to give, or the
+I/O moves to a second card (the last section).
+
+## Inputs: a comparator on every jack
+
+**Which comparator.** The TLV3801 again, already on the board 13 times:
+
+- 225 ps, and 5 ps of dispersion with overdrive;
+- LVDS outputs at 1.2 V common mode, in range on every carrier;
+- 2 mV of hysteresis.
+
+Faster or dual parts (CML, RSPECL or ECL outputs) need translating before the FPGA and cost more.
+
+**What each input needs:**
+
+- the comparator;
+- a DAC channel, through a divider and half an OPA2388;
+- two 24.9 ohm, 100 ohm and a clamp;
+- about twelve parts besides the jack.
+
+**What limits the count:**
+
+- **DAC channels:** the three DAC60508 have 7 spare channels (17 of 24 are used). That allows 11 detector-style
+  comparators in all without a fourth DAC.
+- **The -2.5 V rail:** its inverter (LM27761, 250 mA) carries about 12 comparators at 17 mA each.
+
+**As a logic input.** Any of these comparators is a logic input with its threshold at the logic family's midpoint:
+
+- about 1.4 V for TTL;
+- 1.65 V for 3.3 V CMOS;
+- 0.9 V for 1.8 V CMOS;
+- -0.4 V for NIM.
+
+One jack then takes any family, with 225 ps edges instead of a Schmitt buffer's few nanoseconds. Through the 50 ohm
+divider, the range at the jack is -2 to +5 V.
+
+**A limit found today.** The TLV3801's sheet recommends at most 1.5 V between its two inputs (recommended operating
+conditions; the absolute maximum ratings set no limit). After the halving that is 3 V at the jack between signal
+and threshold. A 5 V logic pulse with a 1.4 V threshold is 1.8 V at the pins. The input current stays far under the
+10 mA limit, so this is a question of how the part behaves, not of damage. It should be tried on the bench. If it
+misbehaves, divide by three instead of two.
+
+### Termination, switched by firmware
+
+**50 ohm, always,** is right for timing inputs (detectors, delay generators, time taggers). A weak CMOS driver still
+reads into 50 ohm with the threshold set low. But a 3.3 V output held high into 50 ohm sources 66 mA, more than
+most logic is rated for. Sources such as a GPS 1 pps or a microcontroller want no DC load.
+
+**Firmware can switch the termination cheaply, because the switches never carry the fast edge.** Each jack's 50 ohm
+returns to a node of its own with capacitors to ground. Small FETs, set from an I2C expander, choose only where the
+DC goes.
+
+| mode | jack A's FET to ground | jack B's FET to ground | FET joining the two nodes | what the source sees |
+|---|---|---|---|---|
+| 50 ohm | on | on | off | 50 ohm on each jack |
+| AC terminated | off | off | off | 50 ohm for an edge and no DC load (a series RC: the usual termination of a CMOS line) |
+| LVDS | off | off | on | 100 ohm across the pair, its centre at AC ground (split termination) |
+
+The two jacks can be set independently, except that LVDS takes both.
+
+**Cost per pair of jacks:**
+
+- three small FETs and two capacitors;
+- two expander lines, on a third expander: both TCA6408A addresses are taken, and a TCA9534 or TCA9555 has eight addresses.
+
+**The catches:**
+
+- Outside the 50 ohm mode, nothing halves the DC level. The range at the jack drops to -1 to +2.5 V, and the clamps
+  take anything beyond it.
+- In the LVDS mode each comparator sees its own leg against a threshold at the common mode: a pseudo-differential
+  receiver. Firmware sets the threshold. Alternatively, one more slow switch ties the threshold to the centre node,
+  which sits at the common mode by itself.
+  - The overdrive at the pins is 62 to 88 mV for LVDS's 250 to 350 mV, above the 50 mV the sheet's timing is
+    given at.
+  - Fast common-mode noise is not rejected. That is fine on short coax within one lab.
+- A true differential comparison (one comparator, one leg on each input) would need a fast switch at the threshold
+  input. It is not worth it.
+
+### Or dedicated LVDS inputs?
+
+| | a switchable pair of comparator inputs | a dedicated LVDS input (to the FPGA directly) |
+|---|---|---|
+| jacks | 2 | 2 |
+| FMC pairs | 2 (one carries the signal in LVDS mode) | 1 |
+| parts | about 25, plus 3 FETs | ESD protection; the 100 ohm is inside the FPGA (DIFF_TERM, set in the gateware) |
+| accepts | two single-ended inputs or one LVDS | LVDS only (0.3-1.425 V common mode, 100-600 mV, on ZCU102) |
+| if something wrong is plugged in | the comparator takes it | 3.3 or 5 V reaches a 1.8 V FPGA bank (ZCU102's HP banks) |
+
+A dedicated input costs fewer FMC pins. It saves no board area, because the area is mostly the jacks. If the
+collaborators need LVDS for certain, dedicated is better. If not, the switchable pairs keep the choice open.
+
+## Outputs
+
+Choosing by firmware between single-ended and LVDS on the same pair of jacks is **hard**, unlike the inputs. Here the
+edge itself must pass through whatever does the choosing:
+
+- the LMG1025 has no off state (it always pulls high or low);
+- a selector between two drivers would sit in a 650 ps, 90 mA path.
+
+The ways to get LVDS out:
+
+1. **Separate jacks for LVDS outputs (recommended).** An FPGA LVDS pair goes to two jacks through ESD protection.
+   The far end terminates it with 100 ohm; a 100 ohm footprint at our end helps on long cables. Each output costs one
+   FMC pair and no active parts.
+2. **An assembly option.** Each pair of jacks has footprints for both paths, chosen with 0402 links: no firmware
+   choice, and both footprints take room.
+3. **A DC-to-GHz relay or MEMS switch per jack.** Expensive and larger, with slower edges. Not recommended.
+
+The single-ended termination is a resistor choice:
+
+- 2 ohm (fitted) for a far end terminated in 50 ohm;
+- 47 ohm for an unterminated far end.
+
+A FET across a 47 ohm series resistor could switch it, but the FET's inductance would sit in the edge. Keep it a
+resistor swap.
+
+## Configurations that fill the connector
+
+Each uses 10 pairs on ZCU102 J5, the ZC706 and the ZedBoard, after both steps above. A "universal" input is one
+comparator with the switchable termination. REF IN and REF OUT are unchanged in all of them.
+
+| | triggers (single-ended) | detector inputs (two thresholds) | universal inputs | LVDS outputs | FMC pairs | jacks | comparators |
+|---|---|---|---|---|---|---|---|
+| now | 4 | 2 | 0 (1 pps on a buffer) | 0 | 6.5 | 7 | 4 |
+| B: more of the same | 4 | 2 | 4 | 0 | 10 | 10 | 8 |
+| C: every input universal | 4 | 0 | 8 (four switchable pairs) | 0 | 10 | 12 | 8 |
+| D: with LVDS out | 4 | 2 | 2 | 2 | 10 | 12 | 6 |
+| E: more triggers | 8 | 2 | 2 | 0 | 10 | 12 | 6 |
+
+- In B to E the 1 pps is one of the universal inputs, because step 2 gives its pin to the strobe.
+- In C the detectors lose their qualifying threshold.
+- In every column the triggers stay in the challenge leg's bank and the detector inputs in the answer leg's.
+- On ZCU102 J4, the four pairs on LA30-33 are missing: put only extras there.
+- Twelve vertical SMAs on the present 16 mm grid need twice the area the six now take. A denser layout means a
+  10 mm pitch (room for the wrench), or MMCX or SMP jacks.
+
+## The other way: a second card
+
+An I/O-only FMC card on the carrier's other site would have 30 to 34 LA pairs for inputs and outputs alone, for
+example 16 universal inputs, 8 triggers and a few LVDS outputs. It could be four layers and cheap. This board's
+routed layout, which meets every release gate but C5, would not change. The radio module would keep its two
+detector inputs and four triggers.
+
+- **The cost:** a station uses two FMC sites. A verifier with two radio links would need three, as on the Kria
+  carrier.
+- **Latency:** on the ZCU102, J4's LA17-21 are in bank 66, J5's challenge-leg bank, and its LA26-29 are in bank 67,
+  J5's answer-leg bank. Signals there share the radio's banks. Elsewhere, a leg that crosses banks adds FPGA routing
+  delay, to be read from Vivado's timing report.
+
+## To ask the collaborators
+
+- **Inputs:** how many of each kind (detectors, logic, LVDS); their levels and edges; whether each wants 50 ohm or
+  no DC load.
+- **Outputs:** how many triggers; any LVDS outputs; what each one drives.
+- **Latency:** which signals are in the latency path (they must sit in the right FPGA bank), and which only need
+  timestamps.
