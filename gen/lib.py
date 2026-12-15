@@ -273,6 +273,17 @@ def bav99():
                     cite="KiCad Diode:BAV99; JLCPCB C2500", desc="clamp diodes to both rails")
 
 
+def nmos():
+    """The inputs' termination and link switches (D+2): AO3400A, an N-channel MOSFET in SOT-23 (JLCPCB C20917, Basic):
+    pin 1 the gate, 2 the source, 3 the drain (KiCad's Transistor_FET:AO3400A, Q_NMOS_GSD, is the witness). 30 V,
+    5.7 A; VGS(th) 0.65 to 1.45 V at 250 uA; under 48 mohm at VGS = 2.5 V; gate +-12 V (datasheets/txt/ao3400a.txt
+    L73, L80, L37)."""
+    return PartType("AO3400A", [Pin(1, "G", ANA), Pin(2, "S", ANA), Pin(3, "D", ANA)], mpn="AO3400A", lcsc="C20917",
+                    footprint="Package_TO_SOT_SMD:SOT-23", prefix="Q", provisional=False,
+                    cite="datasheets/aos/ao3400a.pdf; KiCad Transistor_FET:AO3400A; JLCPCB C20917",
+                    desc="N-channel MOSFET, a termination switch")
+
+
 def balun():
     """Rev A's 1:1 balun at the demodulator's input (TDK HHM1907B1, 4.9 to 5.95 GHz): 1 unbalanced, 2 and 3
     balanced, 4 ground. Its balanced pins have a DC path to ground, so each takes a block (rev A, Prompt 31)."""

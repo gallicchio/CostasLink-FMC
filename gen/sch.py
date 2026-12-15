@@ -85,7 +85,7 @@ def lib_id(ptype):
 
 # nodes behind a ferrite that read as rails of their own and are drawn with a rail's flag (the others the model
 # calls "derived" are a chip's bias node or an amplifier's output: wires)
-FLAG_AS_RAIL = {"5V5_GB_RX", "5V5_GB_TX", "5V0_TRIG", "12V_PA", "JACK_IN"}
+FLAG_AS_RAIL = {"5V5_GB_RX", "5V5_GB_TX", "12V_PA", "JACK_IN"}
 
 
 def is_supply(net):
@@ -93,8 +93,14 @@ def is_supply(net):
 
 
 # ---- symbols ----------------------------------------------------------------------------------------------------------
+# Pins whose direction this design fixes: the eight-bit translator's DIR pins are strapped A to B, so its A side is
+# inputs (D+2 grounds three of them: bidirectional pins on ground were ERC warnings) and its B side outputs
+FIXED_DIR = {("SN74AXC8T245", "A%d" % k): "input" for k in range(1, 9)}
+FIXED_DIR.update({("SN74AXC8T245", "B%d" % k): "output" for k in range(1, 9)})
+
+
 def _etype(ptype, p, src):
-    et = "tri_state" if (ptype.value, p.name) in TRISTATE else ETYPE[p.kind]
+    et = "tri_state" if (ptype.value, p.name) in TRISTATE else FIXED_DIR.get((ptype.value, p.name), ETYPE[p.kind])
     if (ptype.value, p.name) in SOURCES:
         et = "passive" if p.name in src else "power_out"
         src.add(p.name)
@@ -327,6 +333,39 @@ def define_clamp(ptype):
     return lid
 
 
+def define_nmos(ptype):
+    """An N-channel MOSFET (D+2's termination and link switches): the gate on the left, the drain on top, the source
+    below, drawn as KiCad's Q_NMOS: gate plate, channel, the body arrow pointing into the channel."""
+    lid = lib_id(ptype)
+    if kisch.SYMS.has(lid):
+        return lid
+    name = lid.split(":", 1)[1]
+    by = {p.num: p for p in ptype.pins}
+    assert by["1"].name == "G" and by["2"].name == "S" and by["3"].name == "D", [(p.num, p.name) for p in ptype.pins]
+    out = _hdr(name, ptype.prefix, ptype.value, 5.08, keywords="N-channel MOSFET: 1 gate, 2 source, 3 drain")
+    out[1] = '(pin_numbers (hide yes)) (pin_names (offset 0.762) (hide yes))'
+    out.append('(symbol "%s_0_1"' % name)
+    out.append(_poly([(-2.54, 0), (-1.524, 0)]))
+    out.append(_poly([(-1.524, 1.905), (-1.524, -1.905)]))
+    for y0, y1 in ((1.27, 2.286), (-0.508, 0.508), (-2.286, -1.27)):      # the channel, three segments (enhancement)
+        out.append(_poly([(-0.762, y0), (-0.762, y1)]))
+    out.append(_poly([(-0.762, 1.778), (2.54, 1.778), (2.54, 2.54)]))
+    out.append(_poly([(-0.762, -1.778), (2.54, -1.778), (2.54, -2.54)]))
+    out.append(_poly([(-0.762, 0), (2.54, 0), (2.54, -1.778)]))
+    out.append(_poly([(-0.762, 0), (0.254, 0.508), (0.254, -0.508), (-0.762, 0)], fill="outline"))
+    out.append(')')
+    out.append('(symbol "%s_1_1"' % name)
+    out.append(_pin("1", "G", -5.08, 0, 0, 2.54, "passive"))
+    out.append(_pin("3", "D", 2.54, 5.08, 270, 2.54, "passive"))
+    out.append(_pin("2", "S", 2.54, -5.08, 90, 2.54, "passive"))
+    out.append(')')
+    out += ['(embedded_fonts no)', ')']
+    kisch.SYMS.define(lid, "\n".join(out))
+    SIDE_OF[lid] = {"1": "left", "3": "top", "2": "bottom"}
+    UNIT_OF[lid] = {"1": 1, "2": 1, "3": 1}
+    return lid
+
+
 def define_connector(ptype):
     """A connector with rows: one unit per row of the connector, pins in position order, all on the right."""
     lid = lib_id(ptype)
@@ -413,6 +452,8 @@ def chip(ref, x, y, pin=None, rot=0, mirror=None, unit=1, **kw):
         lid = define_dual_opamp(inst.type, DUAL[inst.type.value])
     elif inst.type.value == "BAV99":
         lid = define_clamp(inst.type)
+    elif inst.type.value == "AO3400A":
+        lid = define_nmos(inst.type)
     else:
         lid = define(inst.type)
     if pin is not None:

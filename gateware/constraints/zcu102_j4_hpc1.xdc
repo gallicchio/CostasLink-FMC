@@ -10,10 +10,10 @@ set_property -dict {PACKAGE_PIN AE3   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [g
 set_property -dict {PACKAGE_PIN AD4   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports qw3_p]   ;# Q window comparator 3 of 4, lowest threshold first, FMC H13; N on AE4 (FMC H14)
 set_property -dict {PACKAGE_PIN AE2   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports qw4_p]   ;# Q window comparator 4 of 4, lowest threshold first, FMC D14; N on AE1 (FMC D15)
 set_property -dict {PACKAGE_PIN AF2   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports sgn_i_p]   ;# sign of I, for bit streams, FMC H10; N on AF1 (FMC H11)
-set_property -dict {PACKAGE_PIN AH2   IOSTANDARD LVCMOS18} [get_ports trig0]   ;# trigger output 1 of 4, FMC C10, carrier to module
-set_property -dict {PACKAGE_PIN AJ2   IOSTANDARD LVCMOS18} [get_ports trig1]   ;# trigger output 2 of 4, FMC C11, carrier to module
-set_property -dict {PACKAGE_PIN AH4   IOSTANDARD LVCMOS18} [get_ports trig2]   ;# trigger output 3 of 4, FMC C14, carrier to module
-set_property -dict {PACKAGE_PIN AJ4   IOSTANDARD LVCMOS18} [get_ports trig3]   ;# trigger output 4 of 4, FMC C15, carrier to module
+set_property -dict {PACKAGE_PIN AH2   IOSTANDARD LVCMOS18} [get_ports out0]   ;# single-ended output 0, every site, FMC C10, carrier to module
+set_property -dict {PACKAGE_PIN AJ2   IOSTANDARD LVCMOS18} [get_ports out1]   ;# single-ended output 1, every site, FMC C11, carrier to module
+set_property -dict {PACKAGE_PIN AH4   IOSTANDARD LVCMOS18} [get_ports out2]   ;# single-ended output 2, every site, FMC C14, carrier to module
+set_property -dict {PACKAGE_PIN AJ4   IOSTANDARD LVCMOS18} [get_ports out3]   ;# single-ended output 3, every site, FMC C15, carrier to module
 set_property -dict {PACKAGE_PIN AE8   IOSTANDARD LVCMOS18} [get_ports adc_d4]   ;# ADC data bit 4; I and Q alternate on the bus, FMC H16, module to carrier
 set_property -dict {PACKAGE_PIN AF8   IOSTANDARD LVCMOS18} [get_ports adc_d5]   ;# ADC data bit 5; I and Q alternate on the bus, FMC H17, module to carrier
 set_property -dict {PACKAGE_PIN AD7   IOSTANDARD LVCMOS18} [get_ports adc_d6]   ;# ADC data bit 6; I and Q alternate on the bus, FMC G15, module to carrier
@@ -22,12 +22,10 @@ set_property -dict {PACKAGE_PIN AG8   IOSTANDARD LVCMOS18} [get_ports adc_d8]   
 set_property -dict {PACKAGE_PIN AH8   IOSTANDARD LVCMOS18} [get_ports adc_d9]   ;# ADC data bit 9; I and Q alternate on the bus, FMC D18, module to carrier
 set_property -dict {PACKAGE_PIN AH7   IOSTANDARD LVCMOS18} [get_ports adc_d10]   ;# ADC data bit 10; I and Q alternate on the bus, FMC C18, module to carrier
 set_property -dict {PACKAGE_PIN AH6   IOSTANDARD LVCMOS18} [get_ports adc_d11]   ;# ADC data bit 11; I and Q alternate on the bus, FMC C19, module to carrier
-set_property -dict {PACKAGE_PIN AD10  IOSTANDARD LVCMOS18} [get_ports spi_cs_a0]   ;# chip-select address bit 0 of 3 (static during a transfer), FMC H19, carrier to module
-set_property -dict {PACKAGE_PIN AE9   IOSTANDARD LVCMOS18} [get_ports spi_cs_a1]   ;# chip-select address bit 1, FMC H20, carrier to module
-set_property -dict {PACKAGE_PIN AG10  IOSTANDARD LVCMOS18} [get_ports spi_cs_a2]   ;# chip-select address bit 2, FMC G18, carrier to module
-set_property -dict {PACKAGE_PIN AG9   IOSTANDARD LVCMOS18} [get_ports spi_cs_strobe]   ;# chip-select strobe: the addressed select is asserted only while this is high, FMC G19, carrier to module
-set_property -dict {PACKAGE_PIN Y5    IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports det_a_p]   ;# detector A, timing threshold, FMC D20; N on AA5 (FMC D21)
-set_property -dict {PACKAGE_PIN Y8    IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports det_b_p]   ;# detector B, timing threshold, FMC C22; N on Y7 (FMC C23)
+set_property -dict {PACKAGE_PIN AD10  IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports in2_p]   ;# single-threshold input 2, every site: the 1 pps by convention, FMC H19; N on AE9 (FMC H20)
+set_property -dict {PACKAGE_PIN AG10  IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports in3_p]   ;# single-threshold input 3, every site; a slow input, FMC G18; N on AG9 (FMC G19)
+set_property -dict {PACKAGE_PIN Y5    IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports in0_p]   ;# single-threshold input 0, every site, FMC D20; N on AA5 (FMC D21)
+set_property -dict {PACKAGE_PIN Y8    IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports in1_p]   ;# single-threshold input 1, every site, FMC C22; N on Y7 (FMC C23)
 set_property -dict {PACKAGE_PIN AF11  IOSTANDARD LVDS} [get_ports txi0_p]   ;# transmit drive, I axis, pair 1 of 4, FMC G24; N on AG11 (FMC G25)
 set_property -dict {PACKAGE_PIN AE12  IOSTANDARD LVDS} [get_ports txi1_p]   ;# transmit drive, I axis, pair 2 of 4, FMC D23; N on AF12 (FMC D24)
 set_property -dict {PACKAGE_PIN AH12  IOSTANDARD LVDS} [get_ports txi2_p]   ;# transmit drive, I axis, pair 3 of 4, FMC H28; N on AH11 (FMC H29)
@@ -40,13 +38,12 @@ set_property -dict {PACKAGE_PIN AA11  IOSTANDARD LVCMOS18} [get_ports spi_sclk] 
 set_property -dict {PACKAGE_PIN AA10  IOSTANDARD LVCMOS18} [get_ports spi_mosi]   ;# serial data to the module, FMC H23, carrier to module
 set_property -dict {PACKAGE_PIN AB11  IOSTANDARD LVCMOS18} [get_ports spi_miso]   ;# serial data from the module, FMC G21, module to carrier
 set_property -dict {PACKAGE_PIN AB10  IOSTANDARD LVCMOS18} [get_ports loop_hold]   ;# hold the carrier loop, FMC G22, carrier to module
-set_property -dict {PACKAGE_PIN AC12  IOSTANDARD LVCMOS18} [get_ports tx_enable]   ;# transmitter and triggers allowed; low at power-up, FMC H25, carrier to module
-set_property -dict {PACKAGE_PIN AC11  IOSTANDARD LVCMOS18} [get_ports pps_in]   ;# the 1 pps jack, buffered (shares its pair with a static line), FMC H26, module to carrier
+set_property -dict {PACKAGE_PIN AC12  IOSTANDARD LVCMOS18} [get_ports tx_enable]   ;# transmitter and outputs allowed; low at power-up, FMC H25, carrier to module
+set_property -dict {PACKAGE_PIN AC11  IOSTANDARD LVCMOS18} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN AE7   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on AF7 (FMC H5)
 set_property -dict {PACKAGE_PIN P10   IOSTANDARD LVCMOS18} [get_ports adc_dco]   ;# the ADC's data clock (the N leg is held low on the module), FMC G2, module to carrier
-# DET_A_HI: LA30 is not connected on this site
-# DET_B_HI: LA31 is not connected on this site
-# ADC_D0: LA32_P is not connected on this site
-# ADC_D1: LA32_N is not connected on this site
-# ADC_D2: LA33_P is not connected on this site
-# ADC_D3: LA33_N is not connected on this site
+# IN4: LA30 is not connected on this site
+# IN5: LA31 is not connected on this site
+# IN6: LA32 is not connected on this site
+# OUT4: LA33_P is not connected on this site
+# OUT5: LA33_N is not connected on this site

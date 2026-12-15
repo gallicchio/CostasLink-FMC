@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The clocks: the transmit reference (the TCXO or REF IN) and REF OUT; the VCXO with its two steering paths (the
 16-bit DAC or the analog integrator of the Q arm); the clock buffer that gives the carrier its reference clock; the
-mid-supply reference VMID; the 1 pps input."""
+mid-supply reference VMID. (The 1 pps comes in on a single-threshold input since D+2: the inputs sheet.)"""
 from sch import *      # noqa: F401,F403
 import sch
+import sheet_inputs
 
 PAPER = "A1"
-TITLE = "references, the VCXO's loops, 1 pps"
+TITLE = "references, the VCXO's loops"
 G = 2.54
 
 
@@ -26,7 +27,7 @@ def buffer_line(buf, r_ser, c_ser, src, pin_end, net_line, cap):
 
 
 def draw(c):
-    title(25.4, 27.94, "References, the VCXO and its loops, the carrier's clock, VMID, 1 pps")
+    title(25.4, 27.94, "References, the VCXO and its loops, the carrier's clock, VMID")
 
     # ---- the transmit reference -----------------------------------------------------------------------------------
     y1 = 101.6
@@ -39,28 +40,22 @@ def draw(c):
     finish(tc)
     about(tc, "25 MHz TCXO (0.5 ppm): the transmit reference at rest. Its enable pin is tied high.", cols=40,
           dx=-30.0)
-    sq = chip("U650", b2[0] - 22 * G, b2[1], pin="Y")
-    W(xy(sq, "Y"), b2)
+    # REF IN (D+2, Prompt 83): the single-threshold input's circuit (sheet_inputs.tile), its LVDS into a receiver
+    rcv = chip("U651", b2[0] - 22 * G, b2[1], pin="R")
+    W(xy(rcv, "R"), b2)
     tag(b2[0] - 6 * G, b2[1], "REFIN_SQ")
-    decouple(sq, ["VCC"], ["C652"], side=+1)
-    ai = xy(sq, "A")
-    n_ac = (ai[0] - 6 * G, ai[1])
-    W(n_ac, ai)
-    up("R651", n_ac[0], n_ac[1], text="left")
-    down("R652", n_ac[0], n_ac[1], text="left")
-    tag(n_ac[0] + 2 * G, ai[1], "REFIN_AC", size=0.9)
-    k = ser("C650", n_ac[0], ai[1], dx=-1, lead=2 * G)
-    n_j = (k[0] - 6 * G, ai[1])
-    W(k, n_j)
-    down("R650", k[0] - 2 * G, ai[1], text="left")
-    pj = jack("J650", n_j[0] - 4 * G, ai[1], face="right")
-    W(pj, n_j)
-    tag(pj[0] + G, ai[1], "REFIN_JACK", up=False, size=0.9)
-    finish(sq)
-    about(sq, "REF IN: a 10 MHz to 50 MHz reference on SMA (+7 to +13 dBm, sine or square; a Leo Bodnar "
-              "LBE-1420/1421's logic output too).\n"
-              "- 49.9 ohm, AC coupled, biased at mid-rail (12k over 10k), squared by an SN74LVC1G17 Schmitt "
-              "buffer (its hysteresis keeps a slow sine from making extra edges).", cols=52)
+    decouple(rcv, ["VCC"], ["C656"], side=+1)
+    finish(rcv)
+    about(rcv, "SN65LVDT2, an LVDS receiver with its own 110 ohm: the comparator's pair to 3.3 V CMOS for the "
+               "switch (the synthesizer wants 0.7 V peak to peak or more; one LVDS leg is 0.35 V).", cols=44)
+    u = sheet_inputs.tile(650, "REFIN", 40.64, 190.5, "U652", 1)
+    sheet_inputs.spare_unit("U652", 40.64 + 30 * G, 190.5 + 33 * G)
+    sheet_inputs.amp_power("U652", ("C657", "C658"), 40.64 + 66 * G, 190.5 + 30 * G)
+    about(u, "REF IN: a 10 MHz to 50 MHz reference on SMA, through the same circuit as the seven single-threshold "
+             "inputs (the inputs sheet): 50 ohm (TERM_REFIN high, at rest) for a GPSDO's sine, threshold near 0 V; "
+             "AC terminated for a 3.3 V CMOS square from a source that wants no DC load, threshold at the middle "
+             "of its swing. A comparator with its threshold at the crossing takes weaker sines than rev B's Schmitt "
+             "squarer and any logic family.", cols=50, dy=2 * G)
     decouple(sw, ["VCC"], ["C660"], side=+1)
     s = xy(sw, "S")
     W(s, (s[0], s[1] + 4 * G))
@@ -125,8 +120,8 @@ def draw(c):
     sel = xy(cb, "IN_SEL")
     nsel = (sel[0], sel[1] + 3 * G)
     W(sel, nsel)
-    down("R656", nsel[0], nsel[1], drop=0.0)
-    e = ser("R655", nsel[0], nsel[1], dx=-1, lead=G, text="below")
+    down("R669", nsel[0], nsel[1], drop=0.0)
+    e = ser("R668", nsel[0], nsel[1], dx=-1, lead=G, text="below")
     W(e, (e[0] - 2 * G, e[1]))
     port(e[0] - 2 * G, e[1], "CLK_SEL", face="left", shape="input", size=1.0)
     port(nsel[0], nsel[1], "CLK_SEL_B", face="right", size=0.7)
@@ -284,25 +279,4 @@ def draw(c):
     finish(pw)
     about(pw, "U635 is one OPA2388 (a dual zero-drift op-amp, rail to rail): drawn as its two amplifiers, A the "
               "integrator above and B the VMID buffer beside this, and C, its supply.", cols=40, dy=2 * G)
-    # 1 pps
-    yp = y3 + 2 * G
-    pp_ = jack("J680", 400.0, yp, face="right")
-    n1 = (pp_[0] + 6 * G, yp)
-    W(pp_, n1)
-    down("R680", pp_[0] + 3 * G, yp)
-    e = ser("R681", n1[0], yp, lead=G)
-    n2 = (e[0] + 4 * G, yp)
-    W(e, n2)
-    down("R682", e[0] + 2 * G, yp)
-    tag(pp_[0] + G, yp, "PPS_JACK", size=0.8)
-    pu = chip("U680", n2[0] + 4 * G, yp, pin="A")
-    W(n2, xy(pu, "A"))
-    tag(e[0] + G, yp, "PPS_RAW", up=False, size=0.8)
-    decouple(pu, ["VCC"], ["C680"], side=+1)
-    q = xy(pu, "Y")
-    W(q, (q[0] + 4 * G, q[1]))
-    port(q[0] + 4 * G, q[1], "PPS_M", face="right", shape="output")
-    finish(pu)
-    about(pu, "1 pps in (a GPS receiver's pulse): high impedance (10 kohm; the 49.9 ohm termination is a place, "
-              "fit it for a source that wants one), 100 ohm into an SN74LVC1G17, whose input takes 5 V.", cols=44)
     finish(cb)

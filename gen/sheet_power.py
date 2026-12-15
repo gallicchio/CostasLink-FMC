@@ -101,29 +101,30 @@ def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss, text):
     return u, fb, xf
 
 
-def ldo94(n, x, y, en_port=None):
+def ldo94(n, x, y, en_port=None, bead=None):
     """A TPS7A94 cell: its ferrite from the switcher's rail, the input capacitor, the enable divider (or the enable
     line), the noise filter, the feedback divider, the output's two 10 uF."""
-    ref = "U2%d0" % n
+    n = ("2%d" % n) if isinstance(n, int) else n          # the references' stem: "2" and the rail's digit, or "116"
+    ref = "U%s0" % n
     u = chip(ref, x, y, pin="1")
     i1, i2 = xy(u, "1"), xy(u, "2")
     xi = i1[0] - 4 * G
     W(i1, (xi, i1[1]))
     W(i2, (i1[0] - G, i2[1]), (i1[0] - G, i1[1]))
     tee(i1[0] - G, i1[1])
-    bead = "FB2%d" % n
+    bead = bead or "FB%s" % n
     src_rail = far_net(bead, netof(ref, "1"))
     e = ser(bead, xi, i1[1], dx=-1, lead=4 * G, text="above")
     W(e, (e[0] - G, e[1]), (e[0] - G, e[1] - G))
     flag(src_rail, e[0] - G, e[1] - G)
-    down("C2%d0" % n, xi + 0.0 - 2 * G, i1[1], text="left")
+    down("C%s0" % n, xi + 0.0 - 2 * G, i1[1], text="left")
     tag(xi + G, i1[1], netof(ref, "1"), size=0.7)
     en = xy(u, "EN_UV")
     if en_port:
         W(en, (en[0] - G, en[1]))
         port(en[0] - G, en[1], en_port, face="left", shape="input", size=0.8)
     else:
-        t, b = V("R2%d1" % n, xi, i1[1] + 3.81, text="right")
+        t, b = V("R%s1" % n, xi, i1[1] + 3.81, text="right")
         W(b, (xi, en[1]), en)
         tag(xi + G, en[1], netof(ref, "EN_UV"), up=False, size=0.7)
     pg = xy(u, "PG")
@@ -136,27 +137,27 @@ def ldo94(n, x, y, en_port=None):
     W(sn, (xb, sn[1]), (xb, o1[1]))
     xf = o1[0] + 4 * G
     W((xb, o1[1]), (xf, o1[1]))
-    t, b = V("R2%d3" % n, xf, (o1[1] + fb[1]) / 2.0, text="right")
+    t, b = V("R%s3" % n, xf, (o1[1] + fb[1]) / 2.0, text="right")
     tee(xf, o1[1])
     if abs(t[1] - o1[1]) > 1e-6:
         W(t, (xf, o1[1]))
     W(fb, (xf, fb[1]))
     if abs(b[1] - fb[1]) > 1e-6:
         W(b, (xf, fb[1]))
-    down("R2%d4" % n, xf, fb[1], drop=G)
+    down("R%s4" % n, xf, fb[1], drop=G)
     tag(fb[0] + G, fb[1], netof(ref, "FB_PG"), up=False, size=0.7)
     xo = xf + 11 * G
     W((xf, o1[1]), (xo, o1[1]))
-    down("C2%d5" % n, xf + 3 * G, o1[1])
-    down("C2%d6" % n, xf + 7 * G, o1[1])
+    down("C%s5" % n, xf + 3 * G, o1[1])
+    down("C%s6" % n, xf + 7 * G, o1[1])
     W((xo, o1[1]), (xo, o1[1] - G))
     flag(netof(ref, "9"), xo, o1[1] - G)
     nr = xy(u, "NR/SS")
     nn = (nr[0], nr[1] + 2 * G)
     W(nr, nn)
     W(nn, (nn[0] - 3 * G, nn[1]))
-    down("R2%d2" % n, nn[0], nn[1], drop=0.0, text="right")
-    down("C2%d2" % n, nn[0] - 3 * G, nn[1], drop=0.0, text="left")
+    down("R%s2" % n, nn[0], nn[1], drop=0.0, text="right")
+    down("C%s2" % n, nn[0] - 3 * G, nn[1], drop=0.0, text="left")
     port(nr[0], nr[1] + 1.27, netof(ref, "NR/SS"), face="right", size=0.6)
     finish(u)
     return u
@@ -309,9 +310,9 @@ def draw(c):
         ldo94(n, xa, 88.9 + k * 34 * G)
     ldo94(5, xa, 88.9 + 3 * 34 * G, en_port="CMP_EN")
     u = sch.PLACED["U220"][0]
-    about(u, "TPS7A94, a 1 A ultra-low-noise regulator (0.46 uV rms), four of them: 5V0_RX (the receive chain), "
-             "5V0_TX (the modulator), 5V0_A (the baseband amplifiers, the DACs, the triggers) from 5.5 V; 2V5 (the "
-             "detectors, the clock buffer) from 3.8 V.\n"
+    about(u, "TPS7A94, a 1 A ultra-low-noise regulator (0.46 uV rms), four of them here: 5V0_RX (the receive chain), "
+             "5V0_TX (the modulator), 5V0_A (the baseband amplifiers, the DACs) from 5.5 V; 2V5 (the input "
+             "comparators, the clock buffer) from 3.8 V. A fifth, 5V0_OUT, is on the outputs sheet.\n"
              "- Each behind its own 600 ohm ferrite with 10 uF; EN from its input through 100k (the 2.5 V one from "
              "CMP_EN: off while the carrier's VADJ is); the output set by its divider from FB_PG (0.8 V); "
              "NR/SS's resistor and 4.7 uF set the soft start and the noise.\n"
@@ -363,8 +364,8 @@ def draw(c):
     supply("N2V5", xf + 6 * G, vo[1] + G, rot=180)
     tag(vf[0] + G, vf[1], "FB_N2V5", up=False, size=0.7)
     finish(cp)
-    about(cp, "LM27761, an inverting charge pump with a low-noise regulator: -2.5 V for the detector comparators "
-              "and their threshold buffers (105k over 100k). EN is CMP_EN: off while the carrier's VADJ is.",
+    about(cp, "LM27761, an inverting charge pump with a low-noise regulator: -2.5 V for the eight input comparators "
+              "(seven inputs and REF IN) and their threshold buffers (105k over 100k). EN is CMP_EN: off while the carrier's VADJ is.",
           cols=44, dy=2 * G)
     # RAILS_PG's pull-up; CMP_EN from VADJ
     xr, yr = xa - 30 * G, 88.9 + 4 * 34 * G + 10 * G

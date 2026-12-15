@@ -43,13 +43,15 @@ USED = ["sky13370", "tca4307", "adl5375", "adl5380", "max2871", "pe43711", "pma3
         "sn74axc8t245", "sn74axc1t45", "sn74lvc138a", "sn74lvc1g17", "sn74lvc1g3157", "ts5a3159", "cdclvd1204",
         "opa2388", "m24c02", "tps62933f", "tps7a94", "tps7a20", "tps7a47", "lm27761", "tps259470", "lmg1025",
         "sn74lvc1g06", "sn74lvc2g04",
-        "tcxo25", "vcxo25"]
+        "tcxo25", "vcxo25",
+        "tca9555", "sn65lvdt2"]       # rev B's I/O, D+2 (Prompt 83): the third expander, REF IN's LVDS receiver
 
 # A library symbol to use for a part when the names do not match by themselves: key -> list of symbol names
 ALSO = {"tcxo25": ["TCXO_3225"], "vcxo25": ["VCXO_3225"], "tps7a20": ["TPS7A20xxxDBV", "TPS7A20XXXDBV"],
         "sn74lvc1g17": ["74LVC1G17"], "sn74lvc1g3157": ["SN74LVC1G3157"], "ts5a3159": ["TS5A3159DBV", "TS5A3159ADBVR"],
         "tps62933f": ["TPS62933F", "TPS62933"], "lm27761": ["LM27761DSGR"], "tps7a94": ["TPS7A94"],
-        "m24c02": ["M24C02-WMN"], "dac8551": ["DAC8551IXDGK"], "sn74lvc138a": ["74LVC138", "74HC138"]}
+        "m24c02": ["M24C02-WMN"], "dac8551": ["DAC8551IXDGK"], "sn74lvc138a": ["74LVC138", "74HC138"],
+        "tca9555": ["TCA9555RTWR"], "sn65lvdt2": ["SN65LVDT2DBV"]}
 
 # Differences looked at on the data sheet: (key, witness, pin number) -> what was found
 SETTLED = {}

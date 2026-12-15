@@ -27,16 +27,14 @@ HUB = "fmc"
 # straight wires between facing edges (27 of 53 here, 30 at best); the best 1500 by the crossings left in the channel
 # once the rails' order and each side's bundle order are searched too: 146 here, 153 to 300 for the others. The
 # control sheets fan out to every other sheet (io's selects and SPI, hk's status lines), so no order does much better.)
-ORDER = ["adc", "io", "clocks", "power", "hk", "tx", "trig", "det", "dac", "rx"]
+ORDER = ["adc", "io", "clocks", "power", "hk", "tx", "outputs", "inputs", "dac", "rx"]
 
 # (sheet, sheet) -> [(caption, [nets])]; a pair's nets that no bundle lists go in a last bundle, "other"
 BUNDLES = {
-    ("fmc", "io"): [("the FPGA's slow lines: SPI select address and strobe, MISO back, TX enable, loop hold, 1 pps",
-                     ["SPI_CS_A0", "SPI_CS_A1", "SPI_CS_A2", "SPI_CS_STROBE", "SPI_MISO", "TX_ENABLE", "LOOP_HOLD",
-                      "PPS_IN"])],
-    ("fmc", "adc"): [("the ADC's twelve bits and its data clock, to the FPGA",
-                      ["ADC_D0", "ADC_D1", "ADC_D2", "ADC_D3", "ADC_D4", "ADC_D5", "ADC_D6", "ADC_D7", "ADC_D8",
-                       "ADC_D9", "ADC_D10", "ADC_D11", "ADC_DCO"])],
+    ("fmc", "io"): [("the FPGA's slow lines: SPI select strobe, MISO back, TX enable, loop hold",
+                     ["SPI_CS_STROBE", "SPI_MISO", "TX_ENABLE", "LOOP_HOLD"])],
+    ("fmc", "adc"): [("the ADC's top eight bits and its data clock, to the FPGA",
+                      ["ADC_D4", "ADC_D5", "ADC_D6", "ADC_D7", "ADC_D8", "ADC_D9", "ADC_D10", "ADC_D11", "ADC_DCO"])],
     ("fmc", "spi"): [("the FPGA's SPI clock and data: to the slow-line buffers and straight to the ADC",
                       ["SPI_SCLK", "SPI_MOSI"])],
     ("fmc", "clocks"): [("REF_CLK, the reference to the FPGA (LVDS)", ["REF_CLK_P", "REF_CLK_N"])],
@@ -47,21 +45,24 @@ BUNDLES = {
     ("fmc", "rx"): [("the fast path in: the eight window comparators and the sign comparator, to the FPGA (LVDS)",
                      ["IW1_P", "IW1_N", "IW2_P", "IW2_N", "IW3_P", "IW3_N", "IW4_P", "IW4_N",
                       "QW1_P", "QW1_N", "QW2_P", "QW2_N", "QW3_P", "QW3_N", "QW4_P", "QW4_N", "SGN_I_P", "SGN_I_N"])],
-    ("fmc", "det"): [("the detector inputs' comparators, low and high, to the FPGA (LVDS)",
-                      ["DET_A_P", "DET_A_N", "DET_A_HI_P", "DET_A_HI_N", "DET_B_P", "DET_B_N", "DET_B_HI_P",
-                       "DET_B_HI_N"])],
-    ("fmc", "trig"): [("the four trigger lines from the FPGA", ["TRIG0", "TRIG1", "TRIG2", "TRIG3"])],
+    ("fmc", "inputs"): [("the seven inputs' comparators, to the FPGA (LVDS)",
+                         ["IN%d_%s" % (k, l) for k in (0, 1, 4, 5, 6, 2, 3) for l in "PN"])],
+    ("fmc", "outputs"): [("the six output lines from the FPGA", ["OUT%d" % k for k in range(6)])],
     ("dac", "rx"): [("the comparators' thresholds", ["TH_IW1", "TH_IW2", "TH_IW3", "TH_IW4", "TH_QW1", "TH_QW2",
                                                       "TH_QW3", "TH_QW4", "TH_SGN_I"])],
-    ("dac", "det"): [("the detector thresholds", ["DETA_LO_D", "DETA_HI_D", "DETB_LO_D", "DETB_HI_D"])],
+    ("dac", "inputs"): [("the inputs' thresholds", ["IN%d_D" % k for k in range(7)])],
+    ("clocks", "dac"): [("REF IN's threshold", ["REFIN_D"])],
+    ("hk", "inputs"): [("the terminations and the links", ["TERM_IN%d" % k for k in range(7)] +
+                        ["LINK_IN01", "LINK_IN45", "LINK_IN23"])],
+    ("hk", "io"): [("the select address", ["CS_A0", "CS_A1", "CS_A2"]), ("the telemetry ADC's select", ["CS_TELEM_N"])],
     ("dac", "tx"): [("the modulator's carrier trims", ["TRIM_IP", "TRIM_IN", "TRIM_QP", "TRIM_QN"])],
     ("hk", "tx"): [("transmitter: lock, detector, self-test, mast feed", ["LD_TX", "TXDET_V", "ST_V1", "ST_V2",
                                                                            "MAST_TX_EN", "ILM_MTX"])],
     ("hk", "rx"): [("receiver: lock, detector, mast feed", ["LD_RX", "RXDET_V", "MAST_RX_EN", "ILM_MRX"])],
-    ("clocks", "hk"): [("reference and loop selects, the VCXO's control", ["REF_SEL", "CLK_SEL", "LOOP_SEL",
-                                                                          "VCXO_VC"])],
+    ("clocks", "hk"): [("selects, the VCXO's control, REF IN's switch",
+                        ["REF_SEL", "CLK_SEL", "LOOP_SEL", "VCXO_VC", "TERM_REFIN"])],
     ("hk", "power"): [("PA enable, the eFuses' currents", ["PA_EN", "ILM_20", "ILM_35"])],
-    ("clocks", "io"): [("the VCXO DAC's select, hold, 1 pps", ["CS_VCXO_N", "LOOP_HOLD_M", "PPS_M"])],
+    ("clocks", "io"): [("the VCXO DAC's select, hold", ["CS_VCXO_N", "LOOP_HOLD_M"])],
     ("io", "tx"): [("synthesizer select, attenuator latch, enable", ["CS_SYN_TX_N", "LE_ATT_TX", "TX_EN"])],
     ("io", "rx"): [("synthesizer select, attenuator latch", ["CS_SYN_RX_N", "LE_ATT_RX"])],
     ("clocks", "rx"): [("the receive reference, mid-supply", ["REF_RX", "VMID"])],
@@ -72,11 +73,10 @@ BUNDLES = {
     ("hk", "rx", "tx"): [("faults", ["FLT_N"])],
     ("adc", "io"): [("the ADC's select", ["CS_ADC_N"])],
     ("dac", "io"): [("the DACs' select", ["CS_DAC_N"])],
-    ("hk", "io"): [("the telemetry ADC's select", ["CS_TELEM_N"])],
     ("io", "power"): [("the rails' power-good", ["RAILS_PG"])],
     ("clocks", "tx"): [("the transmit reference", ["REF_TX"])],
     ("rx", "tx"): [("the self-test line", ["ST_LINE"])],
-    ("trig", "tx"): [("the transmit inhibit", ["TX_INH"])],
+    ("outputs", "tx"): [("the transmit inhibit", ["TX_INH"])],
 }
 # a pair's key is its sheets in alphabetical order (("fmc", "spi") excepted: the connector's SPI lines, drawn apart)
 BUNDLES = {(k if "spi" in k else tuple(sorted(k))): v for k, v in BUNDLES.items()}

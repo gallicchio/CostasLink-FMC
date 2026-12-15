@@ -2366,3 +2366,63 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   D's LA15 and LA16 inputs are in the challenge leg's bank (give them the 1 pps and slow inputs), and the
   full-site jacks need marking.
 - **Possible extra:** the loop-hold line could move to I2C, giving one more output on every card.
+
+## Prompt 83 (2026-12-15)
+
+> Go with D+2. I believe we now have the full specification for the card and you can proceed to finish up the schematic and layout. Check that there are no  new lessons or rules in `~/OpticsPCBs/CLAUDE_PCB.md` learned in the last few days by the DroneChirp effort. Then, make the necessary modifications to the board to lengthen it and add the extra inputs and outputs, making all inputs single-threshold inputs (including the 1pps) and all outputs single-ended logic.
+
+### Response notes (to Prompt 83, the schematic)
+
+- **CLAUDE_PCB.md, the DroneChirp lessons of the last few days:** none changes the circuit. Those that apply to the
+  layout:
+  - growing a board reorders routing and refuses planned rows;
+  - pours fill in pieces (gate on the filled polygons after a refill);
+  - DRC at 0 items of every severity;
+  - touching same-net vias;
+  - dangling vias on bridges;
+  - planned rows end on via centres;
+  - stitch-grid cavities;
+  - never pipe a background launcher or edit a running script.
+- **The circuit (D+2):**
+  - Seven single-threshold inputs. Each one:
+    - 50 ohm as two 24.9 ohm, the second ending on a foot node with 1 nF and a FET to ground. FET on: 50 ohm.
+      FET off: AC terminated.
+    - 100 ohm, a clamp, a TLV3801 on +-2.5 V, LVDS to the FPGA.
+    - A DAC threshold through an OPA2388 follower.
+  - Pairs IN0/IN1, IN4/IN5 and IN2/IN3 can be joined by a second pair of FETs into one LVDS input (100 ohm across).
+  - The 1 pps is IN2.
+  - REF IN uses the same front end into an SN65LVDT2 receiver.
+  - Six single-ended outputs (the old trigger circuit) on their own TPS7A94 5 V regulator.
+  - A TCA9555 at 0x22 drives the select address, the terminations and the links. That freed the FMC pins of the
+    three address lines, the 1 pps and the ADC's four low bits.
+- **The schematic:**
+  - New sheets "inputs" and "outputs" replace "det" and "trig".
+  - The clocks, I/O, housekeeping, ADC and DAC sheets are updated.
+  - KiCad's netlist matches the model pin for pin (2766 pins).
+  - The only ERC items are the six LMG1025 OUTH/OUTL joins, which are deliberate.
+  - The model's 12 V load is 974 mA, 11.7 W: over the FMC's 10 W, so a fully used card runs from its DC jack.
+- **The board grows to about 168 mm, not the 142 mm estimated in IO_OPTIONS.md.** The 16 mm jack rule allows two
+  jacks per 16 mm of length, and 13 vertical jacks need 7 columns. The plan is a 48 mm band inserted between the
+  jack columns, so the RF lines keep their length.
+
+## Prompt 84 (2026-12-15)
+
+> Is there appropriate hysteresis on the comparators? Is it settable in firmware or only on the PCB?
+
+### Response notes (to Prompt 84)
+
+- **Before this prompt:** only the TLV3801's internal 2 mV (typical), which is 4 mV at the jack in the 50 ohm mode.
+  It was fixed and could be set neither on the PCB nor in firmware.
+  - Fast edges are fine. A 10 MHz sine crosses at 22 mV/ns, faster than the comparator can respond.
+  - Slow or noisy inputs, and crosstalk, could chatter.
+- **Firmware cannot set analog hysteresis here.** The thresholds come from an SPI DAC filtered at 10 us. The variant
+  where firmware sets hysteresis was the dual-threshold input (two thresholds, Schmitt logic in the FPGA), left out
+  of version 1.
+- **Added:** PCB-set hysteresis on all eight comparators.
+  - 100 ohm between the threshold's 100 nF and IN+, and 3k3 from OUT+ back to IN+.
+  - That gives 10 mV at the pins (20 mV at the jack in the 50 ohm mode), within 0.2 ns.
+  - The comparator's bias current adds at most 1 mV of error.
+  - The threshold moves a fixed 2.9 % toward the outputs' 1.2 V; software inverts that.
+  - One resistor sets the amount: 6k8 gives 5 mV; not fitted, the internal 2 mV alone.
+- **Firmware:** the thresholds, and a hold-off in the gateware (ignore an input for N ns after an edge) to remove any
+  chatter that is left and keep the first edge's time.

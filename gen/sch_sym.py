@@ -148,6 +148,13 @@ A["TCA4307"] = dict(w=20.32, left=["3", N, N, "6", N, N, N, "1"], right=["2", N,
 A["TCA6408A"] = dict(w=20.32, left=["13", "12", N, N, "1", N, N, "16", N, N, "11"],
                      right=["2", N, N, "3", N, N, "4", N, N, "5", N, N, "7", N, N, "8", N, N, "9", N, N, "10"],
                      top=["14", "15"], top_x=[-2.54, 2.54], bottom=["6", "17"])
+# TCA9555, a 16-bit I2C expander (D+2): the bus, the address straps and the interrupt on the left; the sixteen
+# lines on the right, port 0 above port 1
+A["TCA9555"] = dict(w=20.32, left=["19", "20", N, N, "18", N, "23", N, "24", N, N, "22"],
+                    right=[str(n) for n in range(1, 9)] + [N] + [str(n) for n in range(10, 18)],
+                    top=["21"], bottom=["9", "25"], bottom_x=[-2.54, 2.54])
+# SN65LVDT2, an LVDS receiver with its own termination (D+2, REF IN): the pair on the left, the output on the right
+A["SN65LVDT2"] = dict(w=15.24, left=["3", N, "4"], right=[N, "5"], top=["1"], bottom=["2"])
 # ADS7953, a 16-channel 12-bit ADC: the channels on the left five rows apart (each with its divider and filter
 # hanging from its line), the multiplexer's output and input, the references and the serial port on the right
 A["ADS7953"] = dict(

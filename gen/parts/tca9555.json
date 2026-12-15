@@ -1,0 +1,389 @@
+{
+ "key": "tca9555",
+ "value": "TCA9555",
+ "mpn": "TCA9555RTWR",
+ "maker": "Texas Instruments",
+ "lcsc": "C140277",
+ "datasheet": {
+  "file": "datasheets/ti/tca9555.pdf",
+  "text": "datasheets/txt/tca9555.txt",
+  "doc": "SCPS200E",
+  "date": "2019-04",
+  "url": "https://www.ti.com/lit/ds/symlink/tca9555.pdf"
+ },
+ "package": {
+  "name": "RTW, WQFN-24, 4 x 4 mm, 0.5 mm pitch, exposed thermal pad 2.45 mm square",
+  "pins": 24,
+  "exposed_pad": "a secondary ground or left open: GND here",
+  "kicad_footprint": "Package_DFN_QFN:WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+  "cite": [
+   "L2155: TCA9555RTWR Active Production WQFN (RTW) | 24",
+   "L35: WQFN (24) RTW 4.00 mm x 4.00 mm",
+   "L2804: RTW0024B",
+   "L2835: 20X 0.5",
+   "L2842: 2.45±0.1",
+   "L176: 24-Pin WQFN, VQFN with Exposed Thermal Pad"
+  ],
+  "note": "pin numbers from the Pin Functions table's RTW, RGE column (L215)"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "P00",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L223: P00 4 1 I/O P-port I/O. Push-pull design structure. At power on, P00 is configured as an input"
+  },
+  {
+   "num": "2",
+   "name": "P01",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L224: P01 5 2 I/O P-port I/O. Push-pull design structure. At power on, P01 is configured as an input"
+  },
+  {
+   "num": "3",
+   "name": "P02",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L225: P02 6 3 I/O P-port I/O. Push-pull design structure. At power on, P02 is configured as an input"
+  },
+  {
+   "num": "4",
+   "name": "P03",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L226: P03 7 4 I/O P-port I/O. Push-pull design structure. At power on, P03 is configured as an input"
+  },
+  {
+   "num": "5",
+   "name": "P04",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L227: P04 8 5 I/O P-port I/O. Push-pull design structure. At power on, P04 is configured as an input"
+  },
+  {
+   "num": "6",
+   "name": "P05",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L228: P05 9 6 I/O P-port I/O. Push-pull design structure. At power on, P05 is configured as an input"
+  },
+  {
+   "num": "7",
+   "name": "P06",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L229: P06 10 7 I/O P-port I/O. Push-pull design structure. At power on, P06 is configured as an input"
+  },
+  {
+   "num": "8",
+   "name": "P07",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L230: P07 11 8 I/O P-port I/O. Push-pull design structure. At power on, P07 is configured as an input"
+  },
+  {
+   "num": "9",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L221: GND 12 9 GND Ground"
+  },
+  {
+   "num": "10",
+   "name": "P10",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L231: P10 13 10 I/O P-port I/O. Push-pull design structure. At power on, P10 is configured as an input"
+  },
+  {
+   "num": "11",
+   "name": "P11",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L232: P11 14 11 I/O P-port I/O. Push-pull design structure. At power on, P11 is configured as an input"
+  },
+  {
+   "num": "12",
+   "name": "P12",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L233: P12 15 12 I/O P-port I/O. Push-pull design structure. At power on, P12 is configured as an input"
+  },
+  {
+   "num": "13",
+   "name": "P13",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L234: P13 16 13 I/O P-port I/O. Push-pull design structure. At power on, P13 is configured as an input"
+  },
+  {
+   "num": "14",
+   "name": "P14",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L235: P14 17 14 I/O P-port I/O. Push-pull design structure. At power on, P14 is configured as an input"
+  },
+  {
+   "num": "15",
+   "name": "P15",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L236: P15 18 15 I/O P-port I/O. Push-pull design structure. At power on, P15 is configured as an input"
+  },
+  {
+   "num": "16",
+   "name": "P16",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L237: P16 19 16 I/O P-port I/O. Push-pull design structure. At power on, P16 is configured as an input"
+  },
+  {
+   "num": "17",
+   "name": "P17",
+   "kind": "io",
+   "domain": "VCC",
+   "cite": "L238: P17 20 17 I/O P-port I/O. Push-pull design structure. At power on, P17 is configured as an input"
+  },
+  {
+   "num": "18",
+   "name": "A0",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L218: A0 21 18 Input Address input 0. Connect directly to VCC or ground"
+  },
+  {
+   "num": "19",
+   "name": "SCL",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L239: SCL 22 19 Input Serial clock bus. Connect to VCC through a pull-up resistor"
+  },
+  {
+   "num": "20",
+   "name": "SDA",
+   "kind": "od",
+   "domain": "VCC",
+   "cite": "L240: SDA 23 20 Input Serial data bus. Connect to VCC through a pull-up resistor"
+  },
+  {
+   "num": "21",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L241: VCC 24 21 Supply Supply voltage"
+  },
+  {
+   "num": "22",
+   "name": "INT",
+   "kind": "od",
+   "domain": "VCC",
+   "cite": "L222: INT 1 22 Output Interrupt output. Connect to VCC through a pull-up resistor"
+  },
+  {
+   "num": "23",
+   "name": "A1",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L219: A1 2 23 Input Address input 1. Connect directly to VCC or ground"
+  },
+  {
+   "num": "24",
+   "name": "A2",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L220: A2 3 24 Input Address input 2. Connect directly to VCC or ground"
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "pas",
+   "domain": null,
+   "cite": [
+    "L206: The exposed thermal pad, if used, must be",
+    "L207: connected as a secondary ground or left",
+    "L209: electrically open."
+   ]
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.0,
+   "cite": [
+    "L287: VCC Supply voltage 1.65 5.5 V",
+    "L256: VCC Supply voltage –0.5 6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SCL",
+    "SDA"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 6.0,
+   "above_rail": null,
+   "off_state": "not stated; the recommended high level on SCL and SDA goes to VCC itself (L289)",
+   "clamp_ma": 20,
+   "cite": [
+    "L289: SCL, SDA 0.7 × VCC VCC",
+    "L292: SCL, SDA –0.5 0.3 × VCC",
+    "L258: VI Input voltage –0.5 6 V",
+    "L260: IIK Input clamp current VI < 0 –20 mA",
+    "L350: SDA VOL = 0.4 V 1.65 V to 5.5 V 3"
+   ]
+  },
+  {
+   "pins": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.0,
+   "above_rail": null,
+   "off_state": "not stated; tie each to VCC or GND, never floating (L1104)",
+   "clamp_ma": 20,
+   "cite": [
+    "L291: A2–A0, P07–P00, P17–P10 0.7 × VCC 5.5",
+    "L294: A2–A0, P07–P00, P17–P10 –0.5 0.3 × VCC",
+    "L258: VI Input voltage –0.5 6 V",
+    "L1104: GND and cannot be left floating."
+   ]
+  },
+  {
+   "pins": [
+    "P00",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": {
+    "below": 0.5
+   },
+   "vol": {
+    "v": 0.5
+   },
+   "abs_v": 6.0,
+   "above_rail": null,
+   "off_state": "not stated for VCC at 0 V; as an input the pin may go above VCC to 5.5 V (L1135); an input has an internal pull-up to VCC (L157), up to 100 uA at 0 V (IIL, L373)",
+   "clamp_ma": 20,
+   "cite": [
+    "L291: A2–A0, P07–P00, P17–P10 0.7 × VCC 5.5",
+    "L294: A2–A0, P07–P00, P17–P10 –0.5 0.3 × VCC",
+    "L342: 3V 2.6",
+    "L341: IOH = –8 mA",
+    "L351: VOL = 0.5 V 1.65 V to 5.5 V 8",
+    "L259: VO Output voltage (2) –0.5 6 V",
+    "L262: IIOK Input-output clamp current VO < 0 or VO > VCC ±20 mA",
+    "L1135: voltage may be raised above VCC to a maximum of 5.5 V."
+   ],
+   "voh_note": "VOH: 2.6 V minimum at -8 mA with VCC = 3 V (L341, L342), 0.4 V under 3.0; at this board's gate loads (under 1 mA) the pin is nearer its rail. VOL: 8 mA at 0.5 V (L354)"
+  },
+  {
+   "pins": [
+    "INT"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 6.0,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": 20,
+   "cite": [
+    "L354: INT VOL = 0.4 V 1.65 V to 5.5 V 3",
+    "L259: VO Output voltage (2) –0.5 6 V",
+    "L1118: INT has an open-drain structure and requires a pull-up resistor to VCC"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": 0.011,
+   "max_ma": 0.03,
+   "cond": "operating, I/Os inputs, 400 kHz, no load, VCC 3.6 V; each output's load comes on top",
+   "cite": [
+    "L384: IO = 0, 3.6 V 11 30",
+    "L383: 5.5 V 22 40",
+    "L385: Operating"
+   ]
+  }
+ },
+ "defaults": "after power-on every port is an input, held high by its internal pull-up: L223, L157",
+ "sequencing": "a single supply; the power-on reset releases above VPORR, 1.5 V at most (L336)",
+ "traps": [
+  "each port has an internal pull-up when an input (L156: identical to the TCA9535 except for the pull-up); a line that must rest low needs a pull-down that beats IIL, 100 uA at 0 V (L364): L364: IIL Input low leakage current P port VI = GND 1.65 V to 5.5 V –100 μA",
+  "address pins must not change or float: L1104: GND and cannot be left floating.",
+  "per-port current at most 25 mA, each octal 100 mA: L370: (2) Each I/O must be externally limited to a maximum of 25 mA, and each octal (P07–P00 and P17–P10) must be limited to a maximum"
+ ],
+ "figures": {
+  "IIL, P port pull-up current at 0 V": {
+   "value": -100,
+   "unit": "uA",
+   "cond": "VI = GND, max",
+   "cite": "L364: IIL Input low leakage current P port VI = GND 1.65 V to 5.5 V –100 μA"
+  },
+  "VPORR": {
+   "value": 1.5,
+   "unit": "V",
+   "cond": "max, VCC rising",
+   "cite": "L337: VPORR Power-on reset voltage, VCC rising VI = VCC or GND, IO = 0 1.65 V to 5.5 V 1.2 1.5 V"
+  },
+  "I2C addresses": {
+   "value": null,
+   "unit": "",
+   "cond": "0x20 to 0x27 by A2 A1 A0; 0x22 is A2 low, A1 high, A0 low",
+   "cite": [
+    "L1546: 0x22 (hexadecimal)",
+    "L1544: 0x20 (hexadecimal)"
+   ]
+  }
+ },
+ "notes": "16-bit I2C expander with pull-ups (TCA9535 plus pull-ups)"
+}

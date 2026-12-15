@@ -7,14 +7,14 @@ RF_NETS = {"TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_O
            "TX_TAP_B", "TXDET_SW", "TXDET_IN", "ST_SW", "ST_LINE", "RX_ANT", "RX_IN", "RX_L_OUT", "RX_A1", "RX_A2",
            "RX_G_IN", "RX_G_OUT", "RX_DEM", "RXDET_TAP", "RXDET_IN", "BAL_1", "BAL_2", "DEM_RFP", "DEM_RFN",
            "LO_TX_P", "LO_TX_N", "LO_RX_P", "LO_RX_N", "RFA_P_RX", "RFA_N_RX", "RFA_P_TX", "RFA_N_TX",
-           "U790_HI", "U840_HI", "REFIN_JACK", "REFOUT_JACK", "PPS_JACK", "DETA_JACK", "DETB_JACK", "DETA_DIV",
-           "DETB_DIV", "TRIG0_JACK", "TRIG1_JACK", "TRIG2_JACK", "TRIG3_JACK"}
+           "U790_HI", "U840_HI", "REFIN_JACK", "REFIN_TAP", "REFOUT_JACK"} | \
+          {"IN%d_%s" % (k, s) for k in range(7) for s in ("JACK", "TAP")} | {"OUT%d_JACK" % k for k in range(6)}
 
-# Of those, the lines that carry pulses and references, not 5 to 6 GHz: the jacks' 50 ohm lines for the detectors, the
-# triggers, the references and the 1 pps. They are laid as 50 ohm lines on the top like the rest but get no via fence
+# Of those, the lines that carry pulses and references, not 5 to 6 GHz: the jacks' 50 ohm lines for the inputs, the
+# outputs and the references (D+2, Prompt 83; the detectors, triggers and 1 pps before). They are laid as 50 ohm lines on the top like the rest but get no via fence
 # (gen/copper.fences): a fence every 1.2 mm is for 5.8 GHz, and across the board's middle it walls every layer.
-PULSE_NETS = {"REFIN_JACK", "REFOUT_JACK", "PPS_JACK", "DETA_JACK", "DETB_JACK", "DETA_DIV", "DETB_DIV",
-              "TRIG0_JACK", "TRIG1_JACK", "TRIG2_JACK", "TRIG3_JACK"}
+PULSE_NETS = {"REFIN_JACK", "REFIN_TAP", "REFOUT_JACK"} | {"IN%d_%s" % (k, s) for k in range(7) for s in ("JACK", "TAP")} | \
+             {"OUT%d_JACK" % k for k in range(6)}
 
 # The latency legs' nets (docs/research/LATENCY_ESTIMATE.md): the demodulator to the baseband amplifiers to the window
 # comparators to the FMC, the detectors to theirs, the FMC to the trigger drivers and jacks, the FMC's transmit pairs
@@ -25,8 +25,10 @@ FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT|AMP)[PN]$", r"^[IQ]W\d_[P
                  # (the detectors' inputs, not their thresholds: DETx_HI_D, _LO_D, _HI_DIV and _LO_DIV are a DAC's
                  # levels through 10k and 15k to an amplifier, DC, and were in this list until 2026-11-27: laid first
                  # and frozen with the latency nets, they walled in a divider resistor's -2.5 V pad)
-                 r"^DET_[AB](_HI)?_[PN]$", r"^DET[AB]_(IN|DIV|JACK)$",
-                 r"^TRIG\d(_3V3|_DRV|_JACK)?$", r"^TX[IQ]\d_[PN]$", r"^BB[IQ][PN]$", r"^TX[IQ]_J[PN]$"]
+                 # (D+2: the two inputs and four outputs on every site that are in the latency path, in the
+                 # leg's banks: IN0 and IN1 on LA17 and LA18, OUT0 to OUT3 on LA06 and LA10)
+                 r"^IN[01]_[PN]$", r"^IN[01]_(IN|TAP|JACK)$",
+                 r"^OUT[0-3](_3V3|_DRV|_JACK)?$", r"^TX[IQ]\d_[PN]$", r"^BB[IQ][PN]$", r"^TX[IQ]_J[PN]$"]
 
 
 def is_fast(net):

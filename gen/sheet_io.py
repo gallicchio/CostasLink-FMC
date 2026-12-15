@@ -34,16 +34,20 @@ def draw(c):
     # ---- eight lines from the FPGA: U400 ------------------------------------------------------------------------
     x0, y0 = 119.38, 73.66
     u = chip("U400", x0, y0, pin="A1")
-    for k in range(1, 8):                                  # A1..A7 come from the connector
+    for k in (1, 2, 6, 7):                                 # A1, A2, A6, A7 come from the connector
         a = xy(u, "A%d" % k)
         W(a, (a[0] - 4 * G, a[1]))
         port(a[0] - 4 * G, a[1], netof("U400", "A%d" % k), face="left", shape="input")
+    for k in (3, 4, 5):                                    # A3..A5: the select address's old lines (D+2: the expander's)
+        a = xy(u, "A%d" % k)
+        W(a, (a[0] - 2 * G, a[1]))
+        gnd(a[0] - 2 * G, a[1], rot=270)
     a8 = xy(u, "A8")                                       # the transmit enable: held low until the FPGA drives it
     W(a8, (a8[0] - 8 * G, a8[1]))
     port(a8[0] - 8 * G, a8[1], "TX_ENABLE", face="left", shape="input")
     down("R401", a8[0] - 4 * G, a8[1], text="left")
     note(a8[0] - 30 * G, a8[1] + 5 * G, "2.2 kohm to ground: stronger than the pull-up of an unconfigured FPGA "
-         "pin, so the transmitter and the triggers stay off until the FPGA drives this line.", cols=44)
+         "pin, so the transmitter and the outputs stay off until the FPGA drives this line.", cols=44)
     # direction and enable
     d1, d2, oe = xy(u, "DIR1"), xy(u, "DIR2"), xy(u, "OE")
     decouple(u, ["VCCA"], ["C400"], side=-1, first=6 * G)
@@ -71,17 +75,18 @@ def draw(c):
         b = xy(u, "B%d" % k)
         W(b, (b[0] + 4 * G, b[1]))
         port(b[0] + 4 * G, b[1], netof("U400", "B%d" % k), face="right", shape="output")
-    # the decoder: three address lines and the strobe
+    # the decoder: three address lines from the expander (D+2), the strobe from the FPGA
     b3 = xy(u, "B3")
     xd = b3[0] + 16 * G
     d = chip("U402", xd, b3[1], pin="A")
-    for k, pin in ((3, "A"), (4, "B"), (5, "C"), (6, "G1")):
-        W(xy(u, "B%d" % k), xy(d, pin))
+    for pin in ("A", "B", "C"):
+        q = xy(d, pin)
+        W(q, (q[0] - 5 * G, q[1]))
+        port(q[0] - 5 * G, q[1], netof("U402", pin), face="left", shape="input", size=1.0)
+    W(xy(u, "B6"), xy(d, "G1"))
     b6 = xy(u, "B6")
     down("R403", b6[0] + 3 * G, b6[1])
-    for k, dxk in ((3, 12), (4, 9), (5, 6), (6, 7)):       # each line's name, staggered so that the tags stand clear
-        q = xy(u, "B%d" % k)
-        tag(q[0] + dxk * G, q[1], netof("U400", "B%d" % k), up=(k != 6))
+    tag(b6[0] + 7 * G, b6[1], netof("U400", "B6"), up=False)
     for k in (7, 8):
         b = xy(u, "B%d" % k)
         net = netof("U400", "B%d" % k)
@@ -95,7 +100,8 @@ def draw(c):
              "- Direction: DIR1 high and DIR2 low make all eight lines run from A to B, FPGA to module.\n"
              "- What crosses here, all slow lines:\n"
              "- - the SPI clock and data;\n"
-             "- - the three select address lines and their strobe;\n"
+             "- - the select strobe (D+2: the three address lines come from the I2C expander on the housekeeping "
+             "sheet, set before each strobe; A3 to A5 are grounded);\n"
              "- - the loop hold and the transmit enable.\n"
              "- Nothing on the fast path passes through it: the fast lines are LVDS pairs straight to the "
              "connector.\n"
@@ -136,8 +142,8 @@ def draw(c):
                "- DIR low: B to A. R407 keeps the ADC deselected while the translator is off.", cols=56)
     finish(d)
     about(d, "SN74LVC138A, a 3-to-8 line decoder.\n"
-             "- What it is for: three address lines and one strobe from the FPGA select one of eight SPI parts, "
-             "instead of eight select lines through the connector.\n"
+             "- What it is for: three address lines (from the I2C expander, D+2) and one strobe from the FPGA select "
+             "one of eight SPI parts, instead of eight select lines through the connector.\n"
              "- The addressed output goes low while the strobe (G1) is high; all eight rest high.\n"
              "- Y0, Y1: the receive and transmit synthesizers.\n"
              "- Y2, Y3: the two attenuators (through U403).\n"
@@ -145,11 +151,8 @@ def draw(c):
              "- Y6: the fast ADC (through U407). Y7: the telemetry ADC.\n"
              "- R403 holds the strobe low while the translator is off: nothing is selected.", cols=58, dy=10 * G)
 
-    # ---- three lines to the FPGA --------------------------------------------------------------------------------
+    # ---- the lines to the FPGA --------------------------------------------------------------------------------
     one_line("U405", 119.38, 231.14, ("C450", "C451"), "fpga",
              "SN74AXC1T45, a one-bit level translator: the SPI data back to the FPGA.\n"
              "- DIR low: B (3.3 V) to A (VADJ).\n"
              "- MISO_M is shared by every SPI part that answers; each releases it when not selected.")
-    one_line("U406", 236.22, 231.14, ("C460", "C461"), "fpga",
-             "SN74AXC1T45: the one-pulse-per-second edge from the module's reference input to the FPGA.\n"
-             "- DIR low: B (3.3 V) to A (VADJ).")

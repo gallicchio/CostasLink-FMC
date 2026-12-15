@@ -237,13 +237,15 @@ def power3(c):
 def io(c):
     """Where the FPGA's slow lines cross into the module (docs/DESIGN_NOTES.md sections 2 and 3). References 4xx.
 
-    Eight lines from the FPGA through one SN74AXC8T245 (VADJ to the 3.3 V logic rail), enabled only while the
-    module's rails are good; three lines to the FPGA through single SN74AXC1T45; the select decoder; the two
-    attenuators' latch lines inverted."""
+    Five lines from the FPGA through one SN74AXC8T245 (VADJ to the 3.3 V logic rail), enabled only while the
+    module's rails are good; two lines to the FPGA through single SN74AXC1T45; the select decoder (its address from
+    the expander U1202 since D+2); the two attenuators' latch lines inverted."""
     c.block = "io"
     R, C = lib.R, lib.C
-    out = [("SPI_SCLK", "SCLK"), ("SPI_MOSI", "MOSI"), ("SPI_CS_A0", "CS_A0"), ("SPI_CS_A1", "CS_A1"),
-           ("SPI_CS_A2", "CS_A2"), ("SPI_CS_STROBE", "CS_STB"), ("LOOP_HOLD", "LOOP_HOLD_M"), ("TX_ENABLE", "TX_EN")]
+    # channels 3 to 5 carried the select address until D+2 (Prompt 83), which moved it to an I2C expander (U1202) to
+    # free LA15 and LA16 for inputs: their A inputs to ground now, their B outputs open
+    out = [("SPI_SCLK", "SCLK"), ("SPI_MOSI", "MOSI"), ("GND", None), ("GND", None),
+           ("GND", None), ("SPI_CS_STROBE", "CS_STB"), ("LOOP_HOLD", "LOOP_HOLD_M"), ("TX_ENABLE", "TX_EN")]
     conn = {"VCCA": "VADJ", "VCCB": "3V3_D", "GND": "GND", "DIR1": "VADJ", "DIR2": "GND", "OE": "XLT_OE_N"}
     for i, (a, b) in enumerate(out, 1):                  # DIR1 high, DIR2 low: all eight from A to B
         conn["A%d" % i], conn["B%d" % i] = a, b
@@ -275,7 +277,7 @@ def io(c):
 
     # to the FPGA: B (3.3 V) to A (VADJ), DIR low
     one = lib.ic("sn74axc1t45")
-    for n, (b, a) in enumerate((("MISO_M", "SPI_MISO"), ("PPS_M", "PPS_IN"), ("CS_ADC_M_N", "CS_ADC_N")), 5):
+    for n, (b, a) in ((5, ("MISO_M", "SPI_MISO")), (7, ("CS_ADC_M_N", "CS_ADC_N"))):      # (U406, the 1 pps's, gone)
         c.add("U40%d" % n, one, VCCA="VADJ", VCCB="3V3_D", GND="GND", DIR="GND", A=a, B=b)
         c.two("C4%d0" % n, C("100n"), "VADJ", "GND")
         c.two("C4%d1" % n, C("100n"), "3V3_D", "GND")

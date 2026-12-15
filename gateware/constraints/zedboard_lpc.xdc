@@ -10,10 +10,10 @@ set_property -dict {PACKAGE_PIN J21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_po
 set_property -dict {PACKAGE_PIN T16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw3_p]   ;# Q window comparator 3 of 4, lowest threshold first, FMC H13; N on T17 (FMC H14)
 set_property -dict {PACKAGE_PIN R20   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports qw4_p]   ;# Q window comparator 4 of 4, lowest threshold first, FMC D14; N on R21 (FMC D15)
 set_property -dict {PACKAGE_PIN M21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports sgn_i_p]   ;# sign of I, for bit streams, FMC H10; N on M22 (FMC H11)
-set_property -dict {PACKAGE_PIN L21   IOSTANDARD LVCMOS25} [get_ports trig0]   ;# trigger output 1 of 4, FMC C10, carrier to module
-set_property -dict {PACKAGE_PIN L22   IOSTANDARD LVCMOS25} [get_ports trig1]   ;# trigger output 2 of 4, FMC C11, carrier to module
-set_property -dict {PACKAGE_PIN R19   IOSTANDARD LVCMOS25} [get_ports trig2]   ;# trigger output 3 of 4, FMC C14, carrier to module
-set_property -dict {PACKAGE_PIN T19   IOSTANDARD LVCMOS25} [get_ports trig3]   ;# trigger output 4 of 4, FMC C15, carrier to module
+set_property -dict {PACKAGE_PIN L21   IOSTANDARD LVCMOS25} [get_ports out0]   ;# single-ended output 0, every site, FMC C10, carrier to module
+set_property -dict {PACKAGE_PIN L22   IOSTANDARD LVCMOS25} [get_ports out1]   ;# single-ended output 1, every site, FMC C11, carrier to module
+set_property -dict {PACKAGE_PIN R19   IOSTANDARD LVCMOS25} [get_ports out2]   ;# single-ended output 2, every site, FMC C14, carrier to module
+set_property -dict {PACKAGE_PIN T19   IOSTANDARD LVCMOS25} [get_ports out3]   ;# single-ended output 3, every site, FMC C15, carrier to module
 set_property -dict {PACKAGE_PIN N17   IOSTANDARD LVCMOS25} [get_ports adc_d4]   ;# ADC data bit 4; I and Q alternate on the bus, FMC H16, module to carrier
 set_property -dict {PACKAGE_PIN N18   IOSTANDARD LVCMOS25} [get_ports adc_d5]   ;# ADC data bit 5; I and Q alternate on the bus, FMC H17, module to carrier
 set_property -dict {PACKAGE_PIN P20   IOSTANDARD LVCMOS25} [get_ports adc_d6]   ;# ADC data bit 6; I and Q alternate on the bus, FMC G15, module to carrier
@@ -22,12 +22,10 @@ set_property -dict {PACKAGE_PIN L17   IOSTANDARD LVCMOS25} [get_ports adc_d8]   
 set_property -dict {PACKAGE_PIN M17   IOSTANDARD LVCMOS25} [get_ports adc_d9]   ;# ADC data bit 9; I and Q alternate on the bus, FMC D18, module to carrier
 set_property -dict {PACKAGE_PIN K19   IOSTANDARD LVCMOS25} [get_ports adc_d10]   ;# ADC data bit 10; I and Q alternate on the bus, FMC C18, module to carrier
 set_property -dict {PACKAGE_PIN K20   IOSTANDARD LVCMOS25} [get_ports adc_d11]   ;# ADC data bit 11; I and Q alternate on the bus, FMC C19, module to carrier
-set_property -dict {PACKAGE_PIN J16   IOSTANDARD LVCMOS25} [get_ports spi_cs_a0]   ;# chip-select address bit 0 of 3 (static during a transfer), FMC H19, carrier to module
-set_property -dict {PACKAGE_PIN J17   IOSTANDARD LVCMOS25} [get_ports spi_cs_a1]   ;# chip-select address bit 1, FMC H20, carrier to module
-set_property -dict {PACKAGE_PIN J20   IOSTANDARD LVCMOS25} [get_ports spi_cs_a2]   ;# chip-select address bit 2, FMC G18, carrier to module
-set_property -dict {PACKAGE_PIN K21   IOSTANDARD LVCMOS25} [get_ports spi_cs_strobe]   ;# chip-select strobe: the addressed select is asserted only while this is high, FMC G19, carrier to module
-set_property -dict {PACKAGE_PIN B19   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports det_a_p]   ;# detector A, timing threshold, FMC D20; N on B20 (FMC D21)
-set_property -dict {PACKAGE_PIN D20   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports det_b_p]   ;# detector B, timing threshold, FMC C22; N on C20 (FMC C23)
+set_property -dict {PACKAGE_PIN J16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in2_p]   ;# single-threshold input 2, every site: the 1 pps by convention, FMC H19; N on J17 (FMC H20)
+set_property -dict {PACKAGE_PIN J20   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in3_p]   ;# single-threshold input 3, every site; a slow input, FMC G18; N on K21 (FMC G19)
+set_property -dict {PACKAGE_PIN B19   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in0_p]   ;# single-threshold input 0, every site, FMC D20; N on B20 (FMC D21)
+set_property -dict {PACKAGE_PIN D20   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in1_p]   ;# single-threshold input 1, every site, FMC C22; N on C20 (FMC C23)
 set_property -dict {PACKAGE_PIN G19   IOSTANDARD LVDS_25} [get_ports txi0_p]   ;# transmit drive, I axis, pair 1 of 4, FMC G24; N on F19 (FMC G25)
 set_property -dict {PACKAGE_PIN E15   IOSTANDARD LVDS_25} [get_ports txi1_p]   ;# transmit drive, I axis, pair 2 of 4, FMC D23; N on D15 (FMC D24)
 set_property -dict {PACKAGE_PIN A18   IOSTANDARD LVDS_25} [get_ports txi2_p]   ;# transmit drive, I axis, pair 3 of 4, FMC H28; N on A19 (FMC H29)
@@ -40,13 +38,12 @@ set_property -dict {PACKAGE_PIN G15   IOSTANDARD LVCMOS25} [get_ports spi_sclk] 
 set_property -dict {PACKAGE_PIN G16   IOSTANDARD LVCMOS25} [get_ports spi_mosi]   ;# serial data to the module, FMC H23, carrier to module
 set_property -dict {PACKAGE_PIN G20   IOSTANDARD LVCMOS25} [get_ports spi_miso]   ;# serial data from the module, FMC G21, module to carrier
 set_property -dict {PACKAGE_PIN G21   IOSTANDARD LVCMOS25} [get_ports loop_hold]   ;# hold the carrier loop, FMC G22, carrier to module
-set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25} [get_ports tx_enable]   ;# transmitter and triggers allowed; low at power-up, FMC H25, carrier to module
-set_property -dict {PACKAGE_PIN E20   IOSTANDARD LVCMOS25} [get_ports pps_in]   ;# the 1 pps jack, buffered (shares its pair with a static line), FMC H26, module to carrier
+set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25} [get_ports tx_enable]   ;# transmitter and outputs allowed; low at power-up, FMC H25, carrier to module
+set_property -dict {PACKAGE_PIN E20   IOSTANDARD LVCMOS25} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN L18   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on L19 (FMC H5)
 set_property -dict {PACKAGE_PIN D18   IOSTANDARD LVCMOS25} [get_ports adc_dco]   ;# the ADC's data clock (the N leg is held low on the module), FMC G2, module to carrier
-set_property -dict {PACKAGE_PIN C15   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports det_a_hi_p]   ;# detector A, qualifying threshold, FMC H34; N on B15 (FMC H35)
-set_property -dict {PACKAGE_PIN B16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports det_b_hi_p]   ;# detector B, qualifying threshold, FMC G33; N on B17 (FMC G34)
-set_property -dict {PACKAGE_PIN A21   IOSTANDARD LVCMOS25} [get_ports adc_d0]   ;# ADC data bit 0, the low four of twelve, FMC H37, module to carrier
-set_property -dict {PACKAGE_PIN A22   IOSTANDARD LVCMOS25} [get_ports adc_d1]   ;# ADC data bit 1, the low four of twelve, FMC H38, module to carrier
-set_property -dict {PACKAGE_PIN B21   IOSTANDARD LVCMOS25} [get_ports adc_d2]   ;# ADC data bit 2, the low four of twelve, FMC G36, module to carrier
-set_property -dict {PACKAGE_PIN B22   IOSTANDARD LVCMOS25} [get_ports adc_d3]   ;# ADC data bit 3, the low four of twelve, FMC G37, module to carrier
+set_property -dict {PACKAGE_PIN C15   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in4_p]   ;# single-threshold input 4, not on ZCU102 J4, FMC H34; N on B15 (FMC H35)
+set_property -dict {PACKAGE_PIN B16   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in5_p]   ;# single-threshold input 5, not on ZCU102 J4, FMC G33; N on B17 (FMC G34)
+set_property -dict {PACKAGE_PIN A21   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in6_p]   ;# single-threshold input 6, not on ZCU102 J4, FMC H37; N on A22 (FMC H38)
+set_property -dict {PACKAGE_PIN B21   IOSTANDARD LVCMOS25} [get_ports out4]   ;# single-ended output 4, not on ZCU102 J4, FMC G36, carrier to module
+set_property -dict {PACKAGE_PIN B22   IOSTANDARD LVCMOS25} [get_ports out5]   ;# single-ended output 5, not on ZCU102 J4, FMC G37, carrier to module

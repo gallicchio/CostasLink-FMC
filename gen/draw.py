@@ -39,8 +39,8 @@ import sheet_tx                                                         # noqa: 
 import sheet_clocks                                                     # noqa: E402
 import sheet_adc                                                        # noqa: E402
 import sheet_dac                                                        # noqa: E402
-import sheet_det                                                        # noqa: E402
-import sheet_trig                                                       # noqa: E402
+import sheet_inputs                                                     # noqa: E402
+import sheet_outputs                                                    # noqa: E402
 import sheet_hk                                                         # noqa: E402
 import sheet_power                                                      # noqa: E402
 import sheet_fmc                                                        # noqa: E402
@@ -54,28 +54,28 @@ PROJECT_FP = os.path.join(HW, "lib", NAME + ".pretty")   # footprints this board
 # the root sheet, a block diagram (gen/sch_root.py lays it out): what each sheet holds, written above its box
 ROOT_SAYS = {"fmc": "The carrier's connector: every signal and supply, and the identity EEPROM.",
              "io": "The FPGA's slow lines into the module at 3.3 V; the SPI select decoder.",
-             "clocks": "TCXO or REF IN for the transmitter; the VCXO the receiver's loop steers; REF_CLK; VMID; 1 pps.",
+             "clocks": "TCXO or REF IN (through a comparator) for the transmitter; the VCXO the receiver's loop steers; REF_CLK; VMID.",
              "power": "12 V from the carrier or the jack; two switchers; a quiet regulator for every rail.",
              "tx": "16 FPGA lines through the resistor network into the modulator; LO; PA; antenna; self-test tap.",
              "rx": "Antenna, LNA, attenuator, demodulator and its LO, I/Q amplifiers, nine comparators to the FPGA.",
              "adc": "Both baseband arms sampled at 80 MS/s for the FPGA's slow loops and for looking.",
-             "trig": "Four trigger outputs: 3.3 V into 50 ohm in about a nanosecond.",
-             "det": "Two detector inputs, each against a low and a high threshold, LVDS to the FPGA.",
+             "outputs": "Six single-ended outputs: 5 V into 50 ohm in about a nanosecond, on their own regulator.",
+             "inputs": "Seven single-threshold inputs, 50 ohm or AC terminated, LVDS to the FPGA; three pairs join for LVDS.",
              "dac": "The comparators' thresholds and the modulator's carrier trims.",
-             "hk": "I2C expanders, LEDs, the 16-channel telemetry ADC."}
+             "hk": "I2C expanders (LEDs, selects, the inputs' switches), the 16-channel telemetry ADC."}
 # The sheets drawn by hand (gen/sheet_*.py with gen/sch.py's toolbox): name -> module. Whatever part of the model
 # none of them draws is drawn the first way, block by block, by Drawer below, until its sheet is written.
-NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("det", sheet_det), ("trig", sheet_trig), ("hk", sheet_hk)])
+NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("inputs", sheet_inputs), ("outputs", sheet_outputs), ("hk", sheet_hk)])
 
 
 TITLES = {"fmc": "the FMC connector and the identity EEPROM", "power": "power: every rail from the 12 V bus",
           "io": "where the FPGA's slow lines cross into the module", "synth": "the two synthesizers",
-          "clocks": "references, the VCXO's loops, 1 pps, the ADC's clock", "tx": "the transmitter",
+          "clocks": "references, the VCXO's loops, the ADC's clock", "tx": "the transmitter",
           "rx": "the receiver and its arms", "cmp": "the window and sign comparators", "adc": "the fast ADC",
-          "dac": "the threshold and trim DACs", "det": "the detector inputs", "trig": "the trigger outputs",
+          "dac": "the threshold and trim DACs", "inputs": "the single-threshold inputs", "outputs": "the single-ended outputs",
           "hk": "expanders, telemetry, LEDs", "ant": "the antenna jacks and their mast feeds"}
 PAPER = {"fmc": "A2", "power": "A0", "io": "A1", "synth": "A1", "clocks": "A0", "tx": "A0", "rx": "A0", "cmp": "A1",
-         "adc": "A1", "dac": "A2", "det": "A1", "trig": "A1", "hk": "A0", "ant": "A1"}
+         "adc": "A1", "dac": "A2", "inputs": "A1", "outputs": "A2", "hk": "A0", "ant": "A1"}
 ROWPITCH = {"fmc": 142.24}      # the height a row of cells takes; the connector's units are tall
 PITCH = 116.84
 STUB = 5.08
@@ -470,7 +470,7 @@ def main(only=None):
     open(os.path.join(ROOT, "docs", "SCHEMATIC_CHECKS.md"), "w").write("\n".join(L))
     print("drawn %d sheets; KiCad's netlist has %d pins; against the model: %s" % (
         len(blocks), len(got), "the same" if not bad else "%d DIFFERENCES" % len(bad)))
-    for b in bad[:12]:
+    for b in bad[:int(os.environ.get("DRAW_DIFFS", "12"))]:
         print("  DIFF  " + b)
     print("ERC: %d items, %d waiting labels, others: %s" % (len(items), len(waiting), dict(cnt)))
     return 1 if bad else 0

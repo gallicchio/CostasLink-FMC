@@ -88,6 +88,40 @@ def expander(ref, x, y, caps, pulls, text):
     return u
 
 
+def expander16(ref, x, y):
+    """The TCA9555 (D+2): the address straps (A1 high: 0x22), the interrupt unused, each line out to the right."""
+    u = chip(ref, x, y, pin="SDA")
+    decouple(u, ["VCC"], ["C1204", "C1205"], side=+1)
+    grounds(u, ["9", "25"])
+    for pin in ("A0", "A2"):
+        q = xy(u, pin)
+        W(q, (q[0] - 2 * G, q[1]))
+        gnd(q[0] - 2 * G, q[1], rot=270)
+    q = xy(u, "A1")
+    W(q, (q[0] - 5 * G, q[1]))
+    flag("3V3_D", q[0] - 5 * G, q[1], rot=90)
+    for pin in ["P0%d" % k for k in range(8)] + ["P1%d" % k for k in range(8)]:
+        q = xy(u, pin)
+        net = netof(ref, pin)
+        if net is None:
+            continue
+        W(q, (q[0] + 4 * G, q[1]))
+        port(q[0] + 4 * G, q[1], net, face="right", size=1.0)
+    for pin, net in (("SCL", "HK_SCL"), ("SDA", "HK_SDA")):
+        q = xy(u, pin)
+        W(q, (q[0] - 4 * G, q[1]))
+        tag(q[0] - 4 * G, q[1], net, up=(pin == "SCL"), size=0.8)
+    finish(u)
+    about(u, "TCA9555 at 0x22 (D+2): the select address, the inputs' terminations and links.\n"
+             "- P00 to P02: the SPI select address (CS_A0 to CS_A2), set before each strobe from the FPGA.\n"
+             "- P03: REF IN's termination. P04 to P07, P10 to P12: IN0 to IN6's.\n"
+             "- P13 to P15: the three links (IN0-IN1, IN4-IN5, IN2-IN3).\n"
+             "- At power-up every line is an input, pulled up inside (100 uA): the terminations come on (50 ohm), "
+             "and the links stay off (4.7 k to ground holds them at 0.47 V, below the FETs' 0.65 V).", cols=46,
+          dy=2 * G)
+    return u
+
+
 def leds(x, y):
     """Seven LEDs: the status line of the expander's own; then power, the two synthesizers' lock and the three steps
     of the signal bar (rev B, Prompt 56: rev A's U1), whose cathodes share a line the inverter switches off."""
@@ -266,6 +300,7 @@ def draw(c):
     up("R1209", so[0] + 4 * G, so[1], rise=0.0, text="right")
     tag(so[0] + 7 * G, so[1], "HK_SCL", size=0.8)
     tag(do[0] + 2 * G, do[1], "HK_SDA", up=False, size=0.8)
+    expander16("U1202", 299.72, 114.3)                  # (D+2) beside the other two: the bus by its names
     ys, yd = [], []
     for e in (e1, e2):
         s_, d_ = xy(e, "SCL"), xy(e, "SDA")

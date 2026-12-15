@@ -1,0 +1,167 @@
+{
+ "key": "sn65lvdt2",
+ "value": "SN65LVDT2",
+ "mpn": "SN65LVDT2DBVR",
+ "maker": "Texas Instruments",
+ "lcsc": "C130020",
+ "datasheet": {
+  "file": "datasheets/ti/sn65lvds2.pdf",
+  "text": "datasheets/txt/sn65lvdt2.txt",
+  "doc": "SLLS373M",
+  "date": "2024-03",
+  "url": "https://www.ti.com/lit/ds/symlink/sn65lvds2.pdf"
+ },
+ "package": {
+  "name": "DBV, SOT-23-5, 2.90 x 1.60 mm, no exposed pad",
+  "pins": 5,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "cite": [
+   "L1797: SN65LVDT2DBVR Active Production SOT-23 (DBV) | 5",
+   "L108: SN65LVDT2DBV",
+   "L113: SN65LVDS2 and SN65LVDT2",
+   "L43: SOT (5) 2.90 mm × 1.60 mm"
+  ],
+  "note": "the data sheet covers SN65LVDS1, SN65LVDS2 and SN65LVDT2; this is Table 5-2's DBV column"
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L168: VCC 1 8 -- Supply voltage"
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L169: GND 2 5 -- Ground"
+  },
+  {
+   "num": "3",
+   "name": "A",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": [
+    "L170: A 3 2 I",
+    "L117: VCC 1 5 R"
+   ]
+  },
+  {
+   "num": "4",
+   "name": "B",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L171: B 4 1 I"
+  },
+  {
+   "num": "5",
+   "name": "R",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "L172: R 5 7 O LVTTL output signal"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.4,
+   "vmax": 3.6,
+   "absmax": 4.0,
+   "cite": [
+    "L209: VCC Supply voltage 2.4 3.3 3.6 V",
+    "L180: Supply voltage range, VCC (2) –0.5 4 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "R"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.6
+   },
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "high impedance with VCC under 1.5 V (L27)",
+   "clamp_ma": null,
+   "cite": [
+    "L288: IOH = –8 mA, VCC = 3 V 2.4",
+    "L289: VOL Low-level output voltage IOL = 8 mA 0.25 0.4 V",
+    "L27: Receiver Output and Inputs are High-Impedance",
+    "L28: With VCC < 1.5V"
+   ]
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": 4.0,
+   "above_rail": null,
+   "off_state": "high impedance with VCC under 1.5 V (L27); 40 uA at most into an input at VCC = 0 V and 2.4 V in (L303)",
+   "clamp_ma": null,
+   "cite": [
+    "L181: (A or B) –0.5 4 V",
+    "L214: Input voltage (any combination of input or common-mode voltage) 0 VCC – 0.8 V",
+    "L213: |VID| Magnitude of differential input voltage 0.1 0.6 V",
+    "L185: SN65LVDT2 only 1 V",
+    "L306: LVDT2 VCC = 0 V, VIA = VIB = 2.4 V 40"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": 4,
+   "max_ma": 7,
+   "cond": "no load, steady state; 60 mW typical at 200 MHz (L20)",
+   "cite": [
+    "L290: ICC Supply current No load, Steady state 4 7 mA"
+   ]
+  }
+ },
+ "defaults": "open-circuit fail-safe: an open input reads high (L29, L826)",
+ "sequencing": "a single supply",
+ "traps": [
+  "the inputs, any combination of signal and common mode, from 0 to VCC - 0.8 V: 2.5 V on 3.3 V. L214: 0 VCC – 0.8 V",
+  "differential input at most 1 V (absolute, the LVDT2's terminated input): L185: SN65LVDT2 only 1 V",
+  "110 ohm across A and B inside (90 to 132 ohm): no external termination. L307: LVDT2 VIA = 2.4 V, VIB = 2.2 V 90 111 132"
+ ],
+ "figures": {
+  "RT, the internal termination": {
+   "value": 111,
+   "unit": "ohm",
+   "cond": "typ, 90 to 132",
+   "cite": "L307: 90 111 132"
+  },
+  "receiver thresholds": {
+   "value": 100,
+   "unit": "mV",
+   "cond": "VITH+ max, VITH- -100 mV min",
+   "cite": [
+    "L280: VITH+",
+    "L284: VITH–"
+   ]
+  },
+  "receiver delay": {
+   "value": 2.5,
+   "unit": "ns",
+   "cond": "typical, front page",
+   "cite": "L18: 2.5ns Typical Receiver"
+  }
+ },
+ "notes": "LVDS receiver with its own 110 ohm termination, LVTTL out"
+}

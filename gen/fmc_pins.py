@@ -28,8 +28,8 @@ M2C, C2M = "module to carrier", "carrier to module"
 # kinds: "lvds" = a differential pair; "se" = one single-ended line on one leg of a pair
 # (signal, FMC name, kind, direction, group, what it is)
 # Groups. The two latency paths each stay inside one FPGA bank on every carrier site:
-#   CHAL  the challenge leg: window comparators in, trigger lines out          (LA00-LA16)
-#   ANS   the answer leg: detectors' timing thresholds in, transmit pairs out   (LA17-LA29)
+#   CHAL  the challenge leg: window comparators in, outputs out                (LA00-LA16)
+#   ANS   the answer leg: two single-threshold inputs in, transmit pairs out   (LA17-LA29)
 # SLOW is everything else the module needs; OPTION is what a module on ZCU102 J4 does without (LA30-LA33).
 CHAL, ANS, SLOW, CLOCK, OPTION = "challenge", "answer", "slow", "clock", "option"
 FAST = (CHAL, ANS)
@@ -55,23 +55,27 @@ for sig, la in (("IW1", 0), ("IW2", 2), ("IW3", 1), ("IW4", 3)):
 for sig, la in (("QW1", 5), ("QW2", 8), ("QW3", 7), ("QW4", 9)):
     pair(sig, la, CHAL, "Q window comparator %s of 4, lowest threshold first" % sig[-1])
 pair("SGN_I", 4, CHAL, "sign of I, for bit streams")
+# the single-ended outputs (D+2, Prompt 83): OUT0 to OUT3 on every site, in the challenge leg's bank, where the
+# receiver's comparators come in (they were rev B's four triggers)
 for i in range(4):
-    line("TRIG%d" % i, (6, 10)[i // 2], "PN"[i % 2], C2M, CHAL, "trigger output %d of 4" % (i + 1))
-# the ADC's top eight bits (of the twelve wired): inputs to the FPGA, so they add no switching outputs to this bank
+    line("OUT%d" % i, (6, 10)[i // 2], "PN"[i % 2], C2M, CHAL, "single-ended output %d, every site" % i)
+# the ADC's top eight bits (of the twelve it makes): inputs to the FPGA, so they add no switching outputs to this bank
 for i in range(4, 12):
     line("ADC_D%d" % i, 11 + (i - 4) // 2, "PN"[i % 2], M2C, SLOW, "ADC data bit %d; I and Q alternate on the bus" % i)
-line("SPI_CS_A0", 15, "P", C2M, SLOW, "chip-select address bit 0 of 3 (static during a transfer)")
-line("SPI_CS_A1", 15, "N", C2M, SLOW, "chip-select address bit 1")
-line("SPI_CS_A2", 16, "P", C2M, SLOW, "chip-select address bit 2")
-line("SPI_CS_STROBE", 16, "N", C2M, SLOW, "chip-select strobe: the addressed select is asserted only while this is high")
+# Two single-threshold inputs on every site, in this bank, outside the latency path: the 1 pps and slow inputs. LA15
+# and LA16 carried the serial bus's select address and strobe until D+2: the address went to an I2C expander, the
+# strobe to LA21_N (the 1 pps's line, the 1 pps now being one of these).
+pair("IN2", 15, SLOW, "single-threshold input 2, every site: the 1 pps by convention")
+pair("IN3", 16, SLOW, "single-threshold input 3, every site; a slow input")
 # ---- LA17-LA29, one FPGA bank on every carrier site: the answer leg, and the serial bus ----
-pair("DET_A", 17, ANS, "detector A, timing threshold")
-pair("DET_B", 18, ANS, "detector B, timing threshold")
+# the two inputs in the latency path, in the bank that drives the transmitter (rev B's two detector inputs' places)
+pair("IN0", 17, ANS, "single-threshold input 0, every site")
+pair("IN1", 18, ANS, "single-threshold input 1, every site")
 # The transmit drive: four equal pairs an axis, each steering its current one way or the other into one summing
 # network on the module, so the five levels of an axis are -4, -2, 0, +2, +4 units and every pair is always on
 # (docs/DESIGN_NOTES.md section 6).
 # The ZCU102's second site (J4) puts LA17-LA21, LA22-LA25 and LA26-LA29 in three banks, so an axis's four pairs
-# are kept inside one of those runs: there, I is in one bank and Q in another, and the detectors in a third.
+# are kept inside one of those runs: there, I is in one bank and Q in another, and IN0 and IN1 in a third.
 for i in range(4):
     pair("TXI%d" % i, 22 + i, ANS, "transmit drive, I axis, pair %d of 4" % (i + 1), C2M)
 for i in range(4):
@@ -80,16 +84,17 @@ line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock")
 line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
 line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
 line("LOOP_HOLD", 20, "N", C2M, SLOW, "hold the carrier loop")
-line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and triggers allowed; low at power-up")
-line("PPS_IN", 21, "N", M2C, SLOW, "the 1 pps jack, buffered (shares its pair with a static line)")
+line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and outputs allowed; low at power-up")
+line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the expander's address names is asserted only while this is high")
 # ---- the two clock pairs: the only clocks ----
 T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))
 T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock (the N leg is held low on the module)"))
-# ---- LA30-LA33, absent on ZCU102 J4: a module there has an 8-bit ADC and no qualifying thresholds ----
-pair("DET_A_HI", 30, OPTION, "detector A, qualifying threshold")
-pair("DET_B_HI", 31, OPTION, "detector B, qualifying threshold")
-for i in range(4):
-    line("ADC_D%d" % i, 32 + i // 2, "PN"[i % 2], M2C, OPTION, "ADC data bit %d, the low four of twelve" % i)
+# ---- LA30-LA33, absent on ZCU102 J4: a module there has four inputs and four outputs ----
+pair("IN4", 30, OPTION, "single-threshold input 4, not on ZCU102 J4")
+pair("IN5", 31, OPTION, "single-threshold input 5, not on ZCU102 J4")
+pair("IN6", 32, OPTION, "single-threshold input 6, not on ZCU102 J4")
+line("OUT4", 33, "P", C2M, OPTION, "single-ended output 4, not on ZCU102 J4")
+line("OUT5", 33, "N", C2M, OPTION, "single-ended output 5, not on ZCU102 J4")
 
 # how each I/O family is constrained
 FAMILY = {
@@ -212,7 +217,8 @@ def main():
     L += ["", "The assignment within LA00-LA16 and within LA17-LA29 is the routed board's: each comparator pair reaches its",
           "pads without crossing another, and each axis's four transmit pairs lie side by side in the bus.", "",
           "## Polarity", "",
-          "A comparator pair is high (its _P above its _N) when its arm's leg is above its threshold. On the board the",
+          "A comparator pair is high (its _P above its _N) when its arm's leg, or its input jack's signal, is above its",
+          "threshold. On the board the",
           "comparators are wired with both pairs of pins exchanged (signal on IN-, threshold on IN+, OUT- to _P), which",
           "gives the same logic and lets every pair reach the connector without crossing itself. The baseband arms",
           "are not inverted: each amplifier takes the demodulator's HI on IN+, so its _P leg is 2 x (HI - LO) above the",
@@ -220,16 +226,17 @@ def main():
           "raises the modulator's + baseband pin of that axis.", "",
           "The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A is +Q; channel B is -I**: I's",
           "+ leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes",
-          "I as minus channel B. The twelve bits ADC_D0-D11 are channel A's bus in the interleaved mode: each clock",
+          "I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four",
+          "are not wired since D+2, Prompt 83): each clock",
           "period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3);",
           "which DCO edge latches which is to be set from that figure and confirmed on the bench (docs/BRINGUP.md).", "",
           "## Pins used", "",
           "| group | pins | where |", "|---|---|---|",
-          "| the challenge leg: window comparators in, triggers out | %d | LA00-LA16 |" % cnt(CHAL),
-          "| the answer leg: detectors' timing thresholds in, transmit pairs out | %d | LA17-LA29 |" % cnt(ANS),
-          "| slow: ADC (top eight bits), serial control, loop, 1 pps | %d | both halves |" % cnt(SLOW),
+          "| the challenge leg: window comparators in, outputs OUT0-OUT3 out | %d | LA00-LA16 |" % cnt(CHAL),
+          "| the answer leg: inputs IN0 and IN1 in, transmit pairs out | %d | LA17-LA29 |" % cnt(ANS),
+          "| slow: ADC (top eight bits), serial control, loop, inputs IN2 and IN3 (the 1 pps) | %d | both halves |" % cnt(SLOW),
           "| clocks | %d | CLK0_M2C, CLK1_M2C |" % cnt(CLOCK),
-          "| what a module on ZCU102 J4 does without: qualifying thresholds, the ADC's low four bits | %d | LA30-LA33 |"
+          "| what a module on ZCU102 J4 does without: inputs IN4-IN6, outputs OUT4 and OUT5 | %d | LA30-LA33 |"
           % cnt(OPTION), "",
           "## On each carrier site", "",
           "| site | I/O family | VADJ | bank of the challenge leg / the answer leg | needed pins connected | constraint file |",

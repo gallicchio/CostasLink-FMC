@@ -73,7 +73,7 @@ def draw(c):
     decouple(u, ["49", "50", "53", "54", "59", "60", "63", "64"], ["C950", "C951", "C952", "C953", "C958"], side=-1,
              rise=5 * G)
     decouple(u, ["10", "19", "28", "37"], ["C954", "C955", "C956", "C957"], side=+1, rise=5 * G)
-    for k in range(12):
+    for k in range(4, 12):                    # (D+2: the bottom four bits gave their FMC pins to the inputs)
         q = xy(u, "D%dA" % (k + 2))
         W(q, (q[0] + 3 * G, q[1]))
         port(q[0] + 3 * G, q[1], "ADC_D%d" % k, face="right", shape="output", size=1.0)
@@ -84,7 +84,8 @@ def draw(c):
     about(u, "AD9251-80, a dual 14-bit ADC at 80 MS/s: the two baseband arms, for the FPGA's acquisition, its "
              "slow loops and for looking at the constellation. Not on the fast path.\n"
              "- Both channels come out interleaved on port A (set over SPI: register 0x14, bit 5): A on one edge of "
-             "DCO, B on the other. The top 12 bits go to the FPGA; port B is unused.\n"
+             "DCO, B on the other. The top 8 bits go to the FPGA (D+2 took the next four's FMC pins for the inputs; 8 bits "
+             "is 48 dB, enough for acquisition and the constellation); port B is unused.\n"
              "- 1.8 V core; its output drivers (DRVDD) at VADJ, the carrier's bank voltage, so its data go "
              "straight to the FPGA with no translator. Its serial port is also at VADJ.\n"
              "- SENSE grounded: the internal 1.0 V reference (2 Vpp full scale).", cols=60, dy=4 * G)
