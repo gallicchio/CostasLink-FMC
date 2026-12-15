@@ -2257,3 +2257,18 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   off state, and the selector would carry the edge. Separate LVDS jacks are recommended.
 - **Found:** the TLV3801 recommends at most 1.5 V between its inputs (section 6.4). A 5 V pulse with a low
   threshold is 1.8 V at the pins. DESIGN_NOTES 8 does not say so yet. Recorded in HANDOFF, open item 1.
+
+## Prompt 76 (2026-12-15)
+
+> I'm happy moving the pps and other inputs to be a universal input, which you should call "single-threshold input".  Does it also make sense to move the 10 MHz intput to a universal input too? Call the detector inputs "dual-threshold detector inputs". Is a "single-ended trigger" an input? If so, call it "single-ended trigger input". If it it meant to be a trigger output (to a Pockels Cell, for example), call it "single-ended trigger output". With these changes, remake the relevant lines of the table.
+
+### Response notes (to Prompt 76)
+
+- `docs/IO_OPTIONS.md` now uses Jason's names: single-threshold input, dual-threshold detector input, single-ended
+  trigger output. The triggers in the earlier table were the Pockels outputs (TRIG 0-3).
+- REF IN: its front end can be a single-threshold input (termination, DAC threshold, TLV3801). Its output should
+  stay in the clock tree (transmit synthesizer, REF OUT, the carrier's CLK0), so it uses no LA pair. Because the
+  MAX2871 wants 0.7 V peak to peak, an LVDS-to-CMOS receiver replaces U650. The +-2.5 V rails must reach the
+  clock corner. A +13 dBm sine is 1.41 V peak at the pins: inside the 1.5 V limit.
+- The configuration table was remade with the new names; the comparator counts include REF IN's (9, 9, 7, 7), all
+  within the 11 that the spare DAC channels allow.

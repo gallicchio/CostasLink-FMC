@@ -7,8 +7,8 @@ describes what is fitted now; `INTERFACES.md` gives every FMC pin.
 
 | jack | circuit | FMC |
 |---|---|---|
-| DET A, DET B | 50 ohm as two 24.9 ohm, which halve the pulse; two TLV3801 comparators per jack (timing and qualifying thresholds from DACs) | two LVDS pairs per jack |
-| TRIG 0-3 | LMG1025 on 5 V through 2 ohm: about 4.5 V into 50 ohm | one single-ended pin each |
+| DET A, DET B (dual-threshold detector inputs) | 50 ohm as two 24.9 ohm, which halve the pulse; two TLV3801 comparators per jack (timing and qualifying thresholds from DACs) | two LVDS pairs per jack |
+| TRIG 0-3 (single-ended trigger outputs) | LMG1025 on 5 V through 2 ohm: about 4.5 V into 50 ohm | one single-ended pin each |
 | 1PPS IN | high impedance, a 5 V tolerant Schmitt buffer (SN74LVC1G17); 50 ohm fitted on request | one single-ended pin |
 | REF IN | 50 ohm, AC coupled, Schmitt squarer, to the transmit synthesizer and the carrier's clock pair | the clock pair CLK0 |
 | REF OUT | the chosen reference | none |
@@ -30,7 +30,7 @@ Only a carrier of our own (the Kria carrier) could use HA and HB. The 68 LA pins
 | use | pins |
 |---|---|
 | the radio: window comparators and sign (18), transmit pairs (16), ADC top eight bits (8), serial bus (7), loop hold and transmit enable (2) | 51 |
-| the I/O: detectors (8), triggers (4), 1 pps (1) | 13 |
+| the I/O: detector inputs (8), trigger outputs (4), 1 pps (1) | 13 |
 | the ADC's low four bits (LA32-33; a module on ZCU102 J4 already does without them) | 4 |
 
 The fast serial bus itself has to stay on the FMC, because the FPGA's carrier loop writes the VCXO's DAC over it.
@@ -44,7 +44,7 @@ The fast serial bus itself has to stay on the FMC, because the FPGA's carrier lo
 
 That gives **10 whole pairs for I/O** on ZCU102 J5, the ZC706 and the ZedBoard:
 
-- four in LA00-16, the challenge leg's FPGA bank, where the triggers belong;
+- four in LA00-16, the challenge leg's FPGA bank, where the trigger outputs belong;
 - six in LA17-33, the answer leg's bank, where the detector inputs belong.
 
 ZCU102 J4 has six of them, because it lacks LA30-33. Beyond 10 pairs, something in the radio has to give, or the
@@ -127,7 +127,7 @@ The two jacks can be set independently, except that LVDS takes both.
 
 ### Or dedicated LVDS inputs?
 
-| | a switchable pair of comparator inputs | a dedicated LVDS input (to the FPGA directly) |
+| | a switchable pair of single-threshold inputs | a dedicated LVDS input (to the FPGA directly) |
 |---|---|---|
 | jacks | 2 | 2 |
 | FMC pairs | 2 (one carries the signal in LVDS mode) | 1 |
@@ -137,6 +137,26 @@ The two jacks can be set independently, except that LVDS takes both.
 
 A dedicated input costs fewer FMC pins. It saves no board area, because the area is mostly the jacks. If the
 collaborators need LVDS for certain, dedicated is better. If not, the switchable pairs keep the choice open.
+
+### The 10 MHz reference
+
+REF IN's front end can become a single-threshold input. Its output should not go to the FMC.
+
+- **The front end, yes.** It gets the same termination: 50 ohm for a GPSDO's sine, AC terminated for a CMOS square
+  from a source that wants no DC load. One FET is enough, since it needs no LVDS mode. The threshold comes from a
+  DAC: 0 V for a sine, the middle of the swing for a square. Today's Schmitt squarer needs at least +7 dBm of sine;
+  a comparator with its threshold at the crossing takes weaker sines and any logic family.
+- **Its output, not to the FMC.** The reference is not an event for the FPGA. It feeds the transmit synthesizer
+  (through the switch that chooses between the TCXO and REF IN), REF OUT, and the clock buffer that sends it to the
+  carrier on CLK0. All of that stays. The change costs a comparator and a DAC channel, but no LA pair.
+- **One more part.** The synthesizer wants at least 0.7 V peak to peak (MAX2871 sheet), and one leg of an LVDS
+  output gives 0.35 V. An LVDS receiver with a 3.3 V CMOS output takes the place of today's Schmitt buffer, U650.
+- **Jitter.** A +7 dBm sine at 10 MHz crosses zero at 45 mV/ns, or 22 mV/ns after the halving. Each 10 uV of noise
+  on the threshold moves the edge 0.5 ps, and the threshold is filtered. A comparator is the usual way to square a
+  reference.
+- **The 1.5 V limit.** A +13 dBm sine is 1.41 V peak at the pins against a 0 V threshold: just inside.
+- **Layout.** The jack is at the front edge by the synthesizers. The +-2.5 V rails, which only the detector inputs
+  use now, would have to reach it.
 
 ## Outputs
 
@@ -165,20 +185,23 @@ resistor swap.
 
 ## Configurations that fill the connector
 
-Each uses 10 pairs on ZCU102 J5, the ZC706 and the ZedBoard, after both steps above. A "universal" input is one
-comparator with the switchable termination. REF IN and REF OUT are unchanged in all of them.
+Each uses 10 pairs on ZCU102 J5, the ZC706 and the ZedBoard, after both steps above. A single-threshold input is
+one comparator with the switchable termination. In B to E, REF IN's front end is a single-threshold input too, but
+its output stays in the clock tree (above): it adds a comparator and no FMC pair. REF OUT is unchanged.
 
-| | triggers (single-ended) | detector inputs (two thresholds) | universal inputs | LVDS outputs | FMC pairs | jacks | comparators |
+| | single-ended trigger outputs | dual-threshold detector inputs | single-threshold inputs (to the FMC) | LVDS outputs | FMC pairs | jacks | comparators |
 |---|---|---|---|---|---|---|---|
 | now | 4 | 2 | 0 (1 pps on a buffer) | 0 | 6.5 | 7 | 4 |
-| B: more of the same | 4 | 2 | 4 | 0 | 10 | 10 | 8 |
-| C: every input universal | 4 | 0 | 8 (four switchable pairs) | 0 | 10 | 12 | 8 |
-| D: with LVDS out | 4 | 2 | 2 | 2 | 10 | 12 | 6 |
-| E: more triggers | 8 | 2 | 2 | 0 | 10 | 12 | 6 |
+| B: more of the same | 4 | 2 | 4 | 0 | 10 | 10 | 9 |
+| C: every input single-threshold | 4 | 0 | 8 (four switchable pairs) | 0 | 10 | 12 | 9 |
+| D: with LVDS out | 4 | 2 | 2 | 2 | 10 | 12 | 7 |
+| E: more trigger outputs | 8 | 2 | 2 | 0 | 10 | 12 | 7 |
 
-- In B to E the 1 pps is one of the universal inputs, because step 2 gives its pin to the strobe.
-- In C the detectors lose their qualifying threshold.
-- In every column the triggers stay in the challenge leg's bank and the detector inputs in the answer leg's.
+- Jacks are those of this table; REF IN and REF OUT are not counted. Comparators include REF IN's in B to E.
+- In B to E the 1 pps is one of the single-threshold inputs, because step 2 gives its pin to the strobe.
+- In C the detectors are single-threshold inputs and lose their qualifying threshold.
+- Every column stays within the 11 comparators the spare DAC channels allow.
+- In every column the trigger outputs stay in the challenge leg's bank and the detector inputs in the answer leg's.
 - On ZCU102 J4, the four pairs on LA30-33 are missing: put only extras there.
 - Twelve vertical SMAs on the present 16 mm grid need twice the area the six now take. A denser layout means a
   10 mm pitch (room for the wrench), or MMCX or SMP jacks.
@@ -186,9 +209,9 @@ comparator with the switchable termination. REF IN and REF OUT are unchanged in 
 ## The other way: a second card
 
 An I/O-only FMC card on the carrier's other site would have 30 to 34 LA pairs for inputs and outputs alone, for
-example 16 universal inputs, 8 triggers and a few LVDS outputs. It could be four layers and cheap. This board's
+example 16 single-threshold inputs, 8 single-ended trigger outputs and a few LVDS outputs. It could be four layers and cheap. This board's
 routed layout, which meets every release gate but C5, would not change. The radio module would keep its two
-detector inputs and four triggers.
+dual-threshold detector inputs and four single-ended trigger outputs.
 
 - **The cost:** a station uses two FMC sites. A verifier with two radio links would need three, as on the Kria
   carrier.
@@ -200,6 +223,6 @@ detector inputs and four triggers.
 
 - **Inputs:** how many of each kind (detectors, logic, LVDS); their levels and edges; whether each wants 50 ohm or
   no DC load.
-- **Outputs:** how many triggers; any LVDS outputs; what each one drives.
+- **Outputs:** how many single-ended trigger outputs; any LVDS outputs; what each one drives.
 - **Latency:** which signals are in the latency path (they must sit in the right FPGA bank), and which only need
   timestamps.

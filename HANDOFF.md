@@ -93,6 +93,9 @@ committed and pushed. Start here, then read the files under "Read first".
    - On 2026-12-15 Jason met them about the non-RF I/O. A larger change may follow. Before that meeting
      `docs/IO_OPTIONS.md` was written: the FMC is full, the pins that can be freed (10 pairs at most), inputs
      with comparators and a termination set by firmware, outputs, and configurations.
+   - Jason's names (Prompt 76): "single-threshold input" (one comparator, switchable termination; he is happy to
+     move the 1 pps and other inputs to it), "dual-threshold detector input", "single-ended trigger output". REF IN's
+     front end can be a single-threshold input whose output stays in the clock tree (IO_OPTIONS).
    - The same page records a limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its
      inputs, and a 5 V pulse with a low threshold exceeds it. DESIGN_NOTES 8 does not yet say so.
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
