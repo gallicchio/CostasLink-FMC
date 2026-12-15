@@ -2295,3 +2295,21 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   the last four pairs, eight pins: LA30 at H34/H35, LA31 at G33/G34, LA32 at H37/H38, LA33 at G36/G37.
 - ZCU102 J4 leaves them unwired. On this card they carry DET_A_HI, DET_B_HI (the detectors' qualifying
   thresholds) and ADC_D0-D3 (the fast ADC's low four bits).
+
+## Prompt 79 (2026-12-15)
+
+> Can a single analog SMA input go into an SMA tee attached to one single-threshold input without a 50 ohm terminator, and then over a few centimeters to a second single-threshold input with the 50 ohm terminator turned on? If so, I'd prefer a scheme where there are nearly as many SMA single-ended outputs (some of which may be for a "trigger") as single-threshold inputs. I'm going to give up on the LVDS outputs and the dual-threshold detector inputs for the first version of the board. The 1pps can go into one of the single-threshold inputs that goes to the FMC. The 10 MHz input can go to another single-threshold input, but not directly to the FMC. Make a new table with a few options for this situation, with varying numbers of single-threshold inputs and single-ended trigger outputs. One column should be the total number of SMAs, including the 2 RF ones (TX and RX) and the 2 10 MHz ones (in and out). For this set of "maximal SMA jacks" set of options, how much do you estimate that it will grow the board? How much will it affect the latency of the path from single-threshold input, in to FMC, out of FPGA to RF TX, into a neighboring board's RF RX, to the FPGA, and then to a single-ended trigger output?
+
+### Response notes (to Prompt 79)
+
+- One signal into two inputs:
+  - **With both at 50 ohm (no board change).** A plain tee gives each input 2/3 and reflects 1/3 to the source, which
+    is fine for a source with a 50 ohm output. A resistive splitter gives each 1/2, matched.
+  - **With the first input unterminated.** That needs a true high-impedance mode, which the AC-terminated mode is
+    not. It would take a DC-to-GHz switch per input, and about 3 pF at the tap dips a 300 ps edge by roughly a
+    quarter. Not recommended for version 1.
+- `docs/IO_OPTIONS.md` "Version 1": options A to E (5 to 8 single-threshold inputs, 4 to 10 single-ended outputs,
+  15 to 19 SMAs). Each row gives the pins, the J4 card, signals in the other bank, growth and latency.
+  - **Growth:** 3.7 mm of length per added jack at today's 16 mm grid, so 15 to 30 mm.
+  - **Latency:** the copper floor applies to both boards, 2 x L x 6.7 ps/mm, so 0.20 to 0.40 ns.
+  - **Outputs:** beyond four, they need a 5 V regulator of their own (90 mA each held high into 50 ohm).

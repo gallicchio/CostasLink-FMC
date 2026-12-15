@@ -99,6 +99,10 @@ committed and pushed. Start here, then read the files under "Read first".
    - Jason (Prompt 77): two identical radio cards per ZCU102 or ZC706, one per radio link; the ZedBoard has one
      site. A second kind of card (for I/O alone) only on the Kria carrier. So the I/O stays on the radio card, and
      what sits on LA30-33 is extra (absent on ZCU102 J4).
+   - Jason (Prompt 79), for version 1: no LVDS outputs and no dual-threshold detector inputs. About as many
+     single-ended outputs as single-threshold inputs. The 1 pps on a single-threshold input to the FMC; the 10 MHz
+     on a single-threshold front end feeding the clock tree. Options A-E, with board growth (15-30 mm) and added
+     latency (0.20-0.40 ns), are in IO_OPTIONS "Version 1". He has not picked one yet.
    - The same page records a limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its
      inputs, and a 5 V pulse with a low threshold exceeds it. DESIGN_NOTES 8 does not yet say so.
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on

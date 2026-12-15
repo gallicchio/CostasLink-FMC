@@ -1,6 +1,7 @@
 # The non-RF inputs and outputs: what could change, and what it costs
 
-Written for a conversation with the optics collaborators (2026-12-15), before anything is redrawn. `OPTICS_IO.md`
+Written for a conversation with the optics collaborators (2026-12-15), before anything is redrawn. Jason's choices
+for version 1 are in "Version 1" near the end; the sections before it are the background. `OPTICS_IO.md`
 describes what is fitted now; `INTERFACES.md` gives every FMC pin.
 
 ## Fitted now
@@ -228,6 +229,90 @@ has to fit on the radio card, and:
 An I/O-only FMC card would have 30 to 34 LA pairs for inputs and outputs alone, for example 16 single-threshold
 inputs, 8 single-ended trigger outputs and a few LVDS outputs. It could be four layers and cheap. The carrier would
 need a third FMC site for it beside two radio links.
+
+## Version 1: single-threshold inputs and single-ended outputs
+
+Jason's choices (2026-12-15, Prompt 79):
+
+- no LVDS outputs and no dual-threshold detector inputs on the first version;
+- about as many single-ended outputs (some of them triggers) as single-threshold inputs;
+- the 1 pps on a single-threshold input to the FMC;
+- the 10 MHz on a single-threshold front end that feeds the clock tree, not the FMC.
+
+### One signal into two inputs
+
+This is how a detector gets two thresholds without a dual-threshold input. Two ways work:
+
+- **A plain tee, with both inputs at 50 ohm.** It needs no change to the board.
+  - The tee's junction sees 25 ohm, so both inputs get 2/3 of the incoming pulse, and a third is reflected toward
+    the source.
+  - A source with a 50 ohm output (detector modules, pulse and delay generators) absorbs that reflection.
+  - A source without one sends it back as an echo, one round trip of its cable later.
+  - A resistive splitter instead gives each input 1/2 and matches every port.
+  - The thresholds are set by firmware, so the smaller pulse only means a lower threshold.
+- **The first input unterminated, the second at 50 ohm a few centimetres on.** This needs a true high-impedance
+  mode, which the AC-terminated mode is not: to a fast edge it still looks like 50 ohm.
+  - The termination would have to be disconnected by a switch that has well under a picofarad when open and passes
+    DC to GHz, in the termination's ground path: an RF MEMS switch, an SOI switch rated to DC, or a small signal
+    relay (as oscilloscopes use for 50 ohm / 1 Mohm). That is one per input.
+  - The unterminated input sees the whole pulse rather than half, so its range at the jack is -1 to +2.5 V.
+  - The tap loads the line with about 3 pF (the comparator's 1 pF, the clamp, the switch, the pads). On a 300 ps
+    edge that reflects a dip of roughly a quarter of the step and slows the edge by about 75 ps; slower edges are
+    hurt less.
+
+Recommended: the plain tee or a splitter, and no high-impedance mode on version 1.
+
+### The options
+
+The pins come from the two steps above: 20 pins on ZCU102 J5, the ZC706 and the ZedBoard, and 12 on ZCU102 J4.
+
+- **Inputs** go on whole pairs, preferably in LA17-33: the answer leg's bank, which also drives the transmitter.
+- **Outputs** take one pin each, preferably in LA00-16: the challenge leg's bank, where the receiver's window
+  comparators come in.
+- **The SMA count** includes both antennas, REF IN and REF OUT. Today's board has 11.
+- **Comparators** include REF IN's.
+
+| option | single-threshold inputs to the FMC (with the 1 pps) | single-ended outputs | FMC pins | SMAs | comparators | on a ZCU102 J4 card | in the other bank | longer by about | added latency, input to trigger output |
+|---|---|---|---|---|---|---|---|---|---|
+| A: least change (step 1 only) | 6 | 5 | 17 | 15 | 7 | 2 in, 5 out | 1 output | 15 mm | 0.20 ns |
+| D: inputs ahead | 8 | 4 | 20 | 16 | 9 | 4 in, 4 out | 2 inputs | 19 mm | 0.25 ns |
+| B: nearly equal | 7 | 6 | 20 | 17 | 8 | 3 in, 6 out | 1 input | 22 mm | 0.29 ns |
+| C: outputs ahead | 6 | 8 | 20 | 18 | 7 | 2 in, 8 out | none | 26 mm | 0.35 ns |
+| E: most outputs | 5 | 10 | 20 | 19 | 6 | 2 in, 8 out | 2 outputs | 30 mm | 0.40 ns |
+
+- **"In the other bank":** put signals that are not in the latency path there, such as the 1 pps or a slow output.
+  A signal in the latency path that crosses banks adds FPGA routing delay.
+- **Every option fits the parts on hand:** at most 9 comparators against the 11 that the spare DAC channels and
+  the -2.5 V rail allow.
+- **Termination switches:** on the I2C chip-select step, one TCA9555 (16 lines) takes the termination FETs and the
+  three chip-select address lines.
+- **Outputs and the 5 V rail:** an output held high into 50 ohm draws 90 mA. Ten of them would take 0.9 A of the
+  analog 5 V regulator's 1 A, which it shares with the baseband and the DACs. Beyond four outputs, the drivers
+  get a 5 V regulator of their own.
+
+**How much the board grows.** The width is fixed at 68.5 mm, so all the growth is in length: the board is 120 mm
+long today.
+
+- Today the six vertical jacks stand on a 16 mm grid with their circuits beneath them: 256 mm² per jack. Across
+  68.5 mm that is about 3.7 mm of length per added jack, so 4 to 8 more jacks make the board about 15 to 30 mm
+  longer (135 to 150 mm), with 13 to 25 % more area and PCB cost.
+- A 12 to 13 mm pitch, still wide enough for a wrench, takes about a third off.
+- Surface-mount vertical SMAs, or MMCX jacks, would leave the layers beneath free and take off more.
+- These are estimates from today's layout, not a floorplan.
+
+**What it does to latency.** The path is a single-threshold input on one board, its transmitter, the air, the
+neighbouring board's receiver, and a single-ended trigger output there.
+
+- The input and output circuits are the ones fitted now: the same comparator and divider, and the same translator
+  and gate driver. The termination switches are off the signal path. So the circuits add nothing.
+- The cost is the copper. The radio's chain runs from the FMC connector to the antennas at the far end, so any added
+  length L lies in it on both boards: 2 x L x 6.7 ps/mm (DESIGN_NOTES section 17: "20 mm is 0.27 ns" for one board
+  there and back). That is 0.20 to 0.40 ns for the options above, about 2 to 3 % of the 12 to 16 ns of electronics
+  in the path (`research/LATENCY_ESTIMATE.md`).
+- That figure holds for an input and an output no farther from the connector than today's jacks. Jacks set in the
+  new length are up to L farther: give those to the 1 pps and to signals outside the latency path.
+- Putting the added length at the antenna end instead would keep the baseband short, but it lengthens the 5 GHz
+  lines, and the receive chain is already 1.7 dB short there (C5). So the length goes in the middle.
 
 ## To ask the collaborators
 
