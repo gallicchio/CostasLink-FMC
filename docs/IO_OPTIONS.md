@@ -328,6 +328,43 @@ neighbouring board's receiver, and a single-ended trigger output there.
 - Putting the added length at the antenna end instead would keep the baseband short, but it lengthens the 5 GHz
   lines, and the receive chain is already 1.7 dB short there (C5). So the length goes in the middle.
 
+## Carriers with more sites (2026-12-15, Prompt 81)
+
+**What a Kria carrier spends on other things.** Almost nothing from the 185 PL pins:
+
+- On the K26 itself: DDR4, boot flash, eMMC and TPM, all on dedicated PS pins.
+- To the carrier, also from the PS: MIO banks 501 and 502 (bank 500 serves the module itself) and four PS-GTR lanes
+  (DS987).
+  - Ethernet: RGMII on MIO, or SGMII on a PS-GTR lane.
+  - USB: 2.0 through a ULPI PHY on MIO, and 3.0 on a PS-GTR lane. A hub with GPS receivers or a Wi-Fi adapter
+    hangs off USB; a Wi-Fi card could also use PCIe on a PS-GTR lane.
+  - The SD card, the console UART and I2C, all on MIO.
+  - AMD's KR260 carrier runs two Ethernet ports and four USB ports this way. Only its third and fourth Ethernet
+    ports take PL pins.
+- **The carrier's own few PL lines:** the FMC sites' I2C, present and power-good can go through PS I2C and an
+  expander, as on the ZCU102. Fans and LEDs can use HD pins.
+- **The K26's four GTH transceivers** are on pins of their own, outside the 185. They could link two carriers.
+
+**Three sites on a K26.** A card cut to ZCU102 J4's set uses about 63 pins (LA00-29 and the clocks), 40 of them
+for LVDS. Three such cards need 189 pins, 120 of them for LVDS. The K26 has 185 and 116. So a three-site Kria
+carrier is just short: each card would need trimming by about two pairs. Otherwise the carrier has two full sites
+and one partial site.
+
+**Four or five sites.** A full card uses about 71 PL pins: four take 284, five take 355.
+
+| route | PL I/O | full sites | the FPGA's price, one | the catch |
+|---|---|---|---|---|
+| two Kria carriers per station | 185 each | 2 each | a few hundred dollars per K26 | a signal passing between radios on different carriers adds an FPGA-to-FPGA hop: a few ns |
+| ZU9EG (the ZCU102's chip), on a board of our own | 328 | 4 | not looked up | a board around a large BGA: DDR4, power, many layers; a third-party module avoids it, at a higher price |
+| ZU7EG or ZU7EV, 1517 balls | 464 | 6 | about $4,200-4,500 | the same |
+| ZU11EG | 512 | 7 | about $5,500-8,500 | the same |
+| ZU17EG, ZU19EG | 668 | 9 | not looked up; likely more | the same |
+| Artix-7 200T, 1156 balls, beside a K26 or a small computer for Ethernet and USB | 500 | 7 | about $400-600, 40 weeks' lead | 7-series fabric: rev A's Zynq-7020 measured 5.0-6.25 ns pin to pin, against an estimated 2.6-3.0 ns on the ZCU102 |
+
+- Prices are single units from distributors' listings (December 2026), not quotes.
+- The PL I/O figures are AMD's maximum for each device, in its largest package.
+- If a station's answer depends on challenges arriving over more than one link, those links belong on one FPGA.
+
 ## To ask the collaborators
 
 - **Inputs:** how many of each kind (detectors, logic, LVDS); their levels and edges; whether each wants 50 ohm or

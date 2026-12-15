@@ -2331,3 +2331,22 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 - **J4.** Confirmed: the J4 column only leaves out LA30-33. Full counts on J5, both ZC706 sites and the ZedBoard.
 - **Kria.** The K26 has 116 HP and 69 HD pins (AMD's product page), 185 against 204 LA pins on three full sites,
   so a three-site Kria carrier leaves some site short. Added to `docs/IO_OPTIONS.md`.
+
+## Prompt 81 (2026-12-15)
+
+> The K26 does not connect only to the 3 FMCs. It needs Ethernet and USB (to connect to a hub with GPS modules and possibly a WiFi card). It probably also needs other things that I'm not thinking of. Are most of those things on dedicated pins that are connected to the PS part of the UltraScale chip? Or do these things take pins away from the 3 FMCs? If I wanted to build something with 4 or 5 FMCs, are there even options for that or do the FPGAs run out of pins or become over $10k?
+
+### Response notes (to Prompt 81)
+
+- **On the K26, Ethernet, USB, the SD card, the UART and I2C are PS functions.** They use MIO banks 501 and 502 and
+  four PS-GTR lanes (DS987; the KR260 runs two Ethernet and four USB ports that way). DDR4 and boot flash are on the
+  module. None of it takes the 185 PL pins.
+- **Three cards at J4's level** need 189 pins (120 LVDS), against the K26's 185 (116 HP): just short.
+- **Four or five sites.** The table is in `docs/IO_OPTIONS.md` "Carriers with more sites", from AMD's maximum I/O
+  per device and distributor listings:
+  - two Kria carriers: 2 sites each, a few hundred dollars per K26;
+  - ZU9EG: 328 pins, 4 sites;
+  - ZU7: 464 pins, 6 sites, about $4.2-4.5k;
+  - ZU11: 512 pins, 7 sites, about $5.5-8.5k;
+  - ZU17 or ZU19: 668 pins, likely above $10k;
+  - Artix-7 200T in 1156 balls: 500 pins, about $400-600, with slower fabric.
