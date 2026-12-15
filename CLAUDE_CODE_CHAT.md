@@ -2284,3 +2284,14 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   Everything a card must have goes on LA06, LA10, LA15, LA16, LA17 and LA18, the six pairs every site wires.
 - A station with two cards has the I/O of both. In B on a ZCU102: 8 trigger outputs, 4 detector inputs (2 of them
   with both thresholds) and 6 single-threshold inputs. On the ZC706, both cards are complete.
+
+## Prompt 78 (2026-12-15)
+
+> When you say "That site doesn't connect LA30-33," what is LA30-33?
+
+### Response notes (to Prompt 78)
+
+- Explained: the FMC standard's general-purpose "LA" pins are 34 differential pairs, LA00 to LA33. "LA30-33" means
+  the last four pairs, eight pins: LA30 at H34/H35, LA31 at G33/G34, LA32 at H37/H38, LA33 at G36/G37.
+- ZCU102 J4 leaves them unwired. On this card they carry DET_A_HI, DET_B_HI (the detectors' qualifying
+  thresholds) and ADC_D0-D3 (the fast ADC's low four bits).
