@@ -292,6 +292,10 @@ The pins come from the two steps above: 20 pins on ZCU102 J5, the ZC706 and the 
 | C: outputs ahead | 6 | 8 | 20 | 18 | 7 | 2 in, 8 out | none | 26 mm | 0.35 ns |
 | E: most outputs | 5 | 10 | 20 | 19 | 6 | 2 in, 8 out | 2 outputs | 30 mm | 0.40 ns |
 
+**Chosen (Prompt 83): D+2.** Every input is a single-threshold input, the 1 pps too, and every output is
+single-ended. Laid out, it came to more than this table's estimate: the board is 168 mm long, 48 mm longer (not
+22), and a link's latency grows by about 0.68 ns (not 0.29). The two sections below say why.
+
 - **The D family (Prompt 82)** gives every card at least 4 inputs and 4 outputs, a card on ZCU102 J4 included.
   - J4 leaves 12 pins for I/O (LA06, LA10, LA15, LA16, LA17, LA18), and 4 inputs and 4 outputs use exactly 12.
     So every option with at least that much on J4 is D on those six pairs.
@@ -327,6 +331,12 @@ long today.
 - A 12 to 13 mm pitch, still wide enough for a wrench, takes about a third off.
 - Surface-mount vertical SMAs, or MMCX jacks, would leave the layers beneath free and take off more.
 - These are estimates from today's layout, not a floorplan.
+- **As laid out (D+2, 168 mm).** Thirteen vertical jacks in two rows at the 16 mm pitch take seven columns. The
+  edge jacks, the antenna end and the connector's strip keep their places. So a 48 mm band went in 64 mm from the
+  connector's rear edge, and everything east of it moved as one block, its RF lines unchanged. The estimate above
+  had counted area, but the jacks fill a grid.
+  - A 13 mm pitch would have made it about 156 mm; six inputs instead of seven, 152 mm. Both were offered, and
+    neither was taken.
 
 **What it does to latency.** The path is a single-threshold input on one board, its transmitter, the air, the
 neighbouring board's receiver, and a single-ended trigger output there.
@@ -341,6 +351,11 @@ neighbouring board's receiver, and a single-ended trigger output there.
   new length are up to L farther: give those to the 1 pps and to signals outside the latency path.
 - Putting the added length at the antenna end instead would keep the baseband short, but it lengthens the 5 GHz
   lines, and the receive chain is already 1.7 dB short there (C5). So the length goes in the middle.
+- **As laid out (D+2):** the transmit drive's eight pairs reach their dividers at 845 to 888 ps, against 506 to
+  526 ps on the 120 mm board. The demodulator's pairs reach the amplifiers at 681 and 701 ps, against 342 and
+  362. That is 0.34 ns more on each board, about 0.68 ns for a link (the planned copper of build/d2f1). The latency
+  path's jacks are nearest the connector: IN0 and IN1 the first two of the inputs' row, OUT0 to OUT3 the first four
+  of the outputs' row. Nothing on their paths grew.
 
 ## Carriers with more sites (2026-12-15, Prompt 81)
 

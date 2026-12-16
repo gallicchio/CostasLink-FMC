@@ -2426,3 +2426,28 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
   - One resistor sets the amount: 6k8 gives 5 mV; not fitted, the internal 2 mV alone.
 - **Firmware:** the thresholds, and a hold-off in the gateware (ignore an input for N ns after an edge) to remove any
   chatter that is left and keep the first edge's time.
+
+### Response notes (to Prompt 83, the layout)
+
+- **CLAUDE_PCB.md, the DroneChirp lessons of the last days:** read. None changes this board's circuit. The ones
+  applied to its layout: a longer board reorders the routing, so a full route follows; DRC at 0 items of every
+  severity; a gate's positions are in its own frame; don't edit a running route's generators.
+- **The floorplan (gen/floorplan.py):** 168 mm. A 48 mm band 64 mm from the connector's rear edge; everything east
+  of it moves as one block, so the RF lines keep their length. The FMC's standard holes stay put.
+  - Thirteen vertical jacks on the 16 mm grid: the inputs on the pin-40 row (IN0, IN1, IN4, IN5, IN6, IN2 at 38 to
+    118 mm; IN3 at REF OUT's old vertical place), the outputs on the pin-1 row (OUT0 to OUT5, 38 to 118 mm).
+    The latency path's jacks (IN0, IN1, OUT0 to OUT3) are nearest the connector.
+  - REF IN and REF OUT are edge jacks at the front end.
+  - Each comparator has a cell: its bypass capacitors, the threshold's 100 ohm and 100 nF and the hysteresis's
+    100 ohm on the back; the hysteresis's 3k3 on the top. Its clamp, termination FET and link FETs are anchored
+    by its jack, in the 6.4 mm gaps between jacks.
+- **Placement:** no overlaps, every passive within its distance limit, no cell part reversed. The placer can now
+  say what refused a part its anchor (COSTASLINK_WHY=ref): that found the edge jack's box ending 0.75 mm west of
+  its courtyard.
+- **The cost of the band in latency:** the transmit drive's pairs and the demodulator's pairs are each 48 mm longer,
+  0.34 ns each. That is 0.68 ns for a link and for the turnaround (RX jack to TX jack), against 0.29 ns estimated
+  for D+2 at 22 mm. Recorded in IO_OPTIONS.md.
+- **The fast-only run (build/d2f1):** all 35 latency nets laid, none in pieces. The full route is build/d2r1.
+- **Docs brought to D+2:** DESIGN_NOTES 8, 9, 10.2, 12, 13 and 14; PLAN.md 3.1, 3.2, 3.6, 3.7 and the latency
+  table; OPTICS_IO.md rewritten for the seven inputs and six outputs; IO_OPTIONS.md records the choice; the
+  README's I/O, power and size rows.

@@ -2,7 +2,8 @@
 
 Low Latency (8 to 9 ns) 5-6 GHz few-kilometer Radio Link for Quantum Position Verification. Your two 1-meter SMA cables going in and out? They add more latency than this board's RF-FPGA-RF round trip!
 
-**One low-latency 5–6 GHz radio link on an FMC card, with photon-detector inputs and Pockels-cell trigger outputs**,
+**One low-latency 5–6 GHz radio link on an FMC card, with seven fast inputs for photon detectors and six fast outputs
+for Pockels-cell triggers**,
 for quantum position verification. It is designed to answer a message in about 8 to 9 ns, receive jack to transmit
 jack: the delay of 1.6 to 1.8 m of RG58 cable.
 
@@ -33,8 +34,8 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | | simulated or estimated | measured |
 |---|---|---|
 | **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est.: 1.6 to 1.8 m of RG58 or RG174 (solid polyethylene, 5.05 ns/m). 1.1 ns of it is the board's copper as routed | |
-| RX jack to a trigger jack | about 7 to 11 ns, est. | |
-| detector jack to TX jack | about 4.5 to 5 ns, est. | |
+| RX jack to an output jack | about 7 to 11 ns, est. | |
+| input jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([below](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
@@ -43,13 +44,13 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | antenna jacks' return loss | 23.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | 853 mA from the carrier's 12 V (the FMC allows 1 A), 10.2 W typical, about 0.93 A with a fan on its header; or from its own DC jack | |
+| power | 974 mA from the carrier's 12 V (the FMC allows 1 A), 11.7 W typical: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
 | cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
-| timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; 1 pps; REF OUT to the next module | |
-| detector inputs | 2, either polarity, each with thresholds from 12-bit DACs | |
-| trigger outputs | 4, each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
+| timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; the 1 pps on IN2; REF OUT to the next module | |
+| inputs | 7 single-threshold inputs (4 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
+| outputs | 6 single-ended outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
 | carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | 120 x 68.5 mm, 8 layers, about 690 parts: 76.5 mm on the carrier, 43.5 mm beyond its edge for the jacks, held there by two M2.5 standoffs to a base plate ([docs/BRINGUP.md](docs/BRINGUP.md) section 2) | |
+| board | 168 x 68.5 mm, 8 layers, about 830 parts: 76.5 mm on the carrier, 91.5 mm beyond its edge for the jacks, held there by two M2.5 standoffs to a base plate ([docs/BRINGUP.md](docs/BRINGUP.md) section 2) | |
 | enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
 
 ## Range
@@ -80,14 +81,13 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 |---|---|---|
 | TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when its bias tee is switched on**: no instrument without a DC block then |
 | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
-| detector A, B | in, 50 ohm | -2 to +5 V pulses; about ±2.5 V held DC |
-| trigger 0 to 3 | out | about 4.5 V into 50 ohm; never driven from outside |
-| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source, either one AC- or DC-coupled (the input has its own series capacitor and bias); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
+| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside. OUT4 and OUT5 are not wired on ZCU102 J4 |
+| REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
-| 1 PPS IN | in, 10 kohm | 2.5 to 5 V; a 3.3 V pulse from a 50 ohm source arrives whole |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.37 A; a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
-| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed only to send DC up the antenna cables**; the radio runs from the FMC. Locked out above about 15.6 V; a reversed plug sees a diode |
-| FMC connector (back) | in from the carrier | 12 V (853 mA typical of the 1 A the standard asks a carrier for, about 0.93 A with a fan), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 15.6 V; a reversed plug sees a diode |
+| FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
 off with an arrow. Every part that fits its pads turned round has a pin-1 or cathode mark with nothing printed over
@@ -126,7 +126,7 @@ an antenna. One software switch turns them all off, for the optics lab.
 | transmitter | saturated, two-bit ladders | linear, five levels per axis |
 | loops (carrier, level, thresholds) | analog, trimmed by software over I2C | closed in the FPGA from a fast ADC on I and Q |
 | the board's view of itself | five comparators and an 860 S/s ADC | the ADC as a sampling scope: constellation and edges |
-| detectors and Pockels cells | none | two detector inputs with thresholds, four trigger outputs |
+| detectors and Pockels cells | none | seven single-threshold inputs, six outputs |
 
 ![Rev A's turnaround against this board's, leg by leg](docs/images/readme_latency.svg)
 
@@ -318,8 +318,8 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
 | [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the field solves, the chains as laid, the carrier loop; what each found |
 | [`docs/INTERFACES.md`](docs/INTERFACES.md), [`gateware/`](gateware/) | every signal on the FMC connector; the constraints and timing for five carrier sites |
-| [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the detector inputs and trigger outputs, for whoever connects detectors and Pockels drivers; what a part swap changes |
-| [`docs/IO_OPTIONS.md`](docs/IO_OPTIONS.md) | options for more or different non-RF inputs and outputs: the FMC's spare pins, a termination set by firmware, LVDS |
+| [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the inputs and outputs, for whoever connects detectors and Pockels drivers; what a part swap changes |
+| [`docs/IO_OPTIONS.md`](docs/IO_OPTIONS.md) | how the inputs and outputs were chosen: the FMC's spare pins, the options, what the chosen one cost in length and latency |
 | [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md), [`docs/FRU_EEPROM.md`](docs/FRU_EEPROM.md) | the options to set on the JLCPCB order; the identity EEPROM to write before first power-up on a ZCU102 |
 | [`tools/final_checks.py`](tools/final_checks.py), [`mfg/make_release.py`](mfg/make_release.py) | every release gate in one run; the JLCPCB files |
 | [`docs/DESIGN_REVIEW_PROMPT.md`](docs/DESIGN_REVIEW_PROMPT.md) | a top-to-bottom design review, written for other AI agents to run |

@@ -456,8 +456,9 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
 
 * **Synthesizers**: rev A's circuit (section 12); output B tied to VCC_RF as the MAX2871's sheet asks for an unused
   output; lock detect on an LED and an expander pin.
-* **References**: the TCXO or REF IN (squared by an SN74LVC1G17 biased at 1.5 V; +7 to +13 dBm of sine) through an
-  SN74LVC1G3157 to the transmit synthesizer and, buffered, to REF OUT; a CDCLVD1204 on 2.5 V sends that or the VCXO to
+* **References**: the TCXO or REF IN through an SN74LVC1G3157 to the transmit synthesizer (REF IN squared until D+2 by
+  an SN74LVC1G17 biased at 1.5 V, +7 to +13 dBm of sine; since D+2 by a single-threshold input's comparator, section
+  8, and an SN65LVDT2 receiver by the switch) and, buffered, to REF OUT; a CDCLVD1204 on 2.5 V sends that or the VCXO to
   the carrier's CLK0 as LVDS. Each of its two inputs is driven by an SN74LVC1G17 beside the source, through 124 ohm
   into the line and, at the buffer's pin, 10 nF and 68.1 ohm to VAC_REF, with the - input on VAC_REF (1.06 Vpp about
   VAC_REF; its pins' limit is VCC + 0.2 V, kept on the first edge after a rest too). Until 2026-11-27 each source

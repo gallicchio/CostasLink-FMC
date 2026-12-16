@@ -87,12 +87,13 @@ round-robin by the FPGA into registers (3.9).
 Three rules follow, and the pin plan obeys them:
 
 1. **Each latency path stays inside one FPGA bank.** Rev A lost 3.5 to 4 ns to a path that crossed the die between
-   banks (measured, REVB row 16). The challenge leg (window comparators in, triggers out) is on LA00-LA16; the
-   answer leg (detectors in, transmit pairs out) is on LA17-LA29. On the ZCU102's second site, which puts LA17-LA29
+   banks (measured, REVB row 16). The challenge leg (window comparators in, outputs OUT0-OUT3 out) is on LA00-LA16;
+   the answer leg (inputs IN0 and IN1 in, transmit pairs out) is on LA17-LA29. On the ZCU102's second site, which puts LA17-LA29
    in three banks, each axis's four transmit pairs are still in one bank. What the crossing costs where there is
    one is in `docs/research/FASTPATH_TIMING.md`.
 2. **Nothing the module needs is on LA30-LA33.** A module on the ZCU102's second site does without what is there:
-   the ADC's low four bits and the detectors' qualifying thresholds.
+   inputs IN4 to IN6 and outputs OUT4 and OUT5 (D+2, Prompt 83; until then the ADC's low four bits and the
+   detectors' qualifying thresholds).
 3. **Clocks go on the clock pairs**: the recovered reference on CLK0_M2C, the ADC's data clock on CLK1_M2C.
 
 **The pin plan** (60 of the 60 pins that every site has). The table itself is `gen/fmc_pins.py`, which checks these
@@ -102,19 +103,19 @@ rules on all five sites and writes `docs/INTERFACES.md` and a constraint file fo
 |---|---|---|---|
 | window comparators | IW1-IW4, QW1-QW4, LVDS, module to carrier | 16 | LA00-LA16 |
 | sign of I | SGN_I, LVDS | 2 | LA00-LA16 |
-| triggers | TRIG0-3, single-ended, carrier to module | 4 | LA00-LA16 |
-| ADC, top eight bits | D4-D11, both channels multiplexed on one bus | 8 | LA00-LA16 |
-| chip-select address and strobe | three address lines and a strobe | 4 | LA00-LA16 |
+| single-ended outputs | OUT0-OUT3, carrier to module | 4 | LA06, LA10 |
+| ADC, top eight bits | D4-D11, both channels multiplexed on one bus | 8 | LA11-LA14 |
+| single-threshold inputs (IN2 is the 1 pps) | IN2, IN3, LVDS | 4 | LA15, LA16 |
 | | | **34 = all of LA00-LA16** | |
-| detector timing comparators | DET_A, DET_B, LVDS | 4 | LA17-LA29 |
+| single-threshold inputs | IN0, IN1, LVDS | 4 | LA17, LA18 |
 | transmit drive | TXI0-3, TXQ0-3, **LVDS pairs**, carrier to module (3.4) | 16 | LA17-LA29 |
-| serial bus | SCLK, MOSI, MISO | 3 | LA17-LA29 |
-| loop, transmit and time | LOOP_HOLD, TX_ENABLE, PPS_IN | 3 | LA17-LA29 |
+| serial bus and chip-select strobe (the select's address comes from an I2C expander) | SCLK, MOSI, MISO, CS_STROBE | 4 | LA17-LA29 |
+| loop and transmit | LOOP_HOLD, TX_ENABLE | 2 | LA17-LA29 |
 | | | **26 = all of LA17-LA29** | |
 | the station's reference: REF IN, the TCXO or the recovered VCXO, chosen by software | LVDS | pair | CLK0_M2C |
 | ADC data clock | | pair (one leg used) | CLK1_M2C |
-| detector qualifying comparators | DET_A_HI, DET_B_HI, LVDS | 4 | LA30-LA33 |
-| ADC, low four bits | D0-D3 | 4 | LA30-LA33 |
+| single-threshold inputs | IN4-IN6, LVDS | 6 | LA30-LA32 |
+| single-ended outputs | OUT4, OUT5 | 2 | LA33 |
 
 The ADC's lines in the comparators' bank are inputs to the FPGA: they add no switching outputs to it.
 
@@ -191,9 +192,11 @@ The ADC's lines in the comparators' bank are inputs to the FPGA: they add no swi
   lines are solved again for this board (CLAUDE_PCB.md section 14: a new stack or connector means the launch study
   is run again).
 * **Cans** over the receive chain, each synthesizer and the detector front end, of the kind JLCPCB places.
-* **Jacks:** SMA for everything a cable reaches in service (two antennas, two detectors, four triggers, reference in
-  and out, 1 pps in): twelve. MMCX for the bench monitors. With 68.5 mm of width and nothing past the long edges,
-  where twelve SMAs go is the floorplan's first question.
+* **Jacks:** SMA for everything a cable reaches in service (two antennas, seven inputs with the 1 pps, six outputs,
+  reference in and out): seventeen. MMCX for the bench monitors. With 68.5 mm of width and nothing past the long
+  edges, where they go is the floorplan's first question. Since D+2 (Prompt 83) the thirteen inputs and outputs
+  stand vertical in two rows on a 16 mm grid, and the board is **168 mm long** (it was 120 mm):
+  `docs/IO_OPTIONS.md` "Version 1".
 
 ### 3.3 The radio
 
@@ -261,15 +264,19 @@ path; DC feed and static drain.
 * **Level:** the FPGA steps the attenuator from the ADC's idle level. A log detector after the LNA reads the antenna
   locked or not, and drives a signal bar.
 
-### 3.6 Detectors and triggers
+### 3.6 Inputs and outputs
 
-**Two detector inputs.** SMA; 50 ohm; DC coupled; clamped; -2 to +5 V at the jack through a divide-by-two that is
-also the termination, or -1 to +2.5 V with it bridged. Two TLV3801 on each, on +2.5 and -2.5 V so that a pulse
-below ground is inside their range, with thresholds from -1 to +2.0 V at their pins: the low one times the pulse, the high one
-qualifies it. The values wait for scope captures of the real detectors (`docs/TO_FETCH.md` item 5); the
-architecture is DESIGN_NOTES.md section 8.
+Version 1 is option D+2 of `docs/IO_OPTIONS.md` (Prompt 83): seven single-threshold inputs and six single-ended
+outputs. Four inputs and four outputs reach the FPGA on every site; IN4 to IN6, OUT4 and OUT5 not on ZCU102 J4.
 
-**Four trigger outputs.** SMA; each drives 50 ohm cable of 20 m and more to 3 V or more at the far end. Low at
+**Seven single-threshold inputs** (IN2 is the 1 pps by convention). SMA; DC coupled; clamped; -2 to +5 V at the
+jack. Two 24.9 ohm in series, a FET at their foot set by firmware: 50 ohm to ground, or a high impedance. One
+TLV3801 on each, on +2.5 and -2.5 V so that a pulse below ground is inside its range, its threshold from a DAC.
+Its hysteresis is set on the board, 10 mV at the pins (20 mV at the jack, terminated) as fitted; firmware adds a
+hold-off after each edge. Two inputs of a pair can be linked by a second pair of FETs. The values wait for scope
+captures of the real detectors (`docs/TO_FETCH.md` item 5); DESIGN_NOTES.md section 8.
+
+**Six single-ended outputs.** SMA; each drives 50 ohm cable of 20 m and more to 3 V or more at the far end. Low at
 power-up and while the FPGA is unconfigured, by pulls that agree on both sides of the driver. The "on" and "off"
 lines of a cell are interlocked in the gateware (section 5), not in hardware. Fitted: an SN74AXC1T45 from VADJ to
 3.3 V, then an LMG1025 (2.6 ns, about 4.5 V into 50 ohm) through 2 ohm; the LMG1025's input may need 2.6 V to read
@@ -283,13 +290,13 @@ A 25 MHz TCXO for the transmit synthesizer and a 25 MHz VCXO, steered by the loo
 rev A. Added for synchronization (`docs/SYNCHRONIZATION.md`):
 
 * **REF IN**, an SMA jack for a GPSDO's 10 MHz (or 25 MHz), squared up on the module: a sine of +7 to +13 dBm, or
-  3.3 V logic from a 50 ohm source such as a Leo Bodnar LBE-1420 or LBE-1421 (Jason, Prompt 35; the margins are in
-  DESIGN_NOTES.md section 14). From software it can replace
-  the TCXO as the transmit synthesizer's reference.
+  3.3 V logic from a 50 ohm source such as a Leo Bodnar LBE-1420 or LBE-1421 (Jason, Prompt 35). Since D+2 its
+  front end is a single-threshold input's (3.6) whose output stays on the module, in the clock tree. From software
+  it can replace the TCXO as the transmit synthesizer's reference.
 * **A multiplexer** sends REF IN, the TCXO or the recovered VCXO to the carrier's clock pair, so the FPGA and every
   time stamp can run on GPS frequency.
-* **PPS IN**, an SMA jack to an FPGA pin through a fast buffer: 10 kohm, so a 3.3 V pulse from a 50 ohm source
-  arrives whole; a place for a 50 ohm termination is left unfitted.
+* **The 1 pps** comes in on a single-threshold input, IN2 by convention (3.6; until D+2 it had a jack and a buffer of
+  its own).
 * **REF OUT**, an SMA jack with the chosen reference, for the next module and for other instruments. A pulse per
   second can leave on a trigger jack.
 
@@ -343,8 +350,8 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |
 | 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 9 to 10) | 20.4 to 25 ns at 1 of 4 |
-| 11 | receive jack to trigger jack, 1 of 8 | 12 ns or less (est 9 to 12, by the trigger driver) | no trigger outputs |
-| 12 | detector jack to transmit jack | 8 ns or less (est 5 to 6) | no detector inputs |
+| 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 9 to 12, by the output driver) | no outputs |
+| 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 5 to 6) | no inputs |
 | 13 | time stamp of any edge | 50 ps rms or better | 1.25 ns samples |
 | 14 | trigger at the far end of 20 m of foam coax into 50 ohm | 3 V or more, edge under 4 ns, no pulse at power-up | |
 | 15 | unattended, with every trim automatic | -20 to +60 C | trimmed at one temperature |
