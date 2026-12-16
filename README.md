@@ -322,7 +322,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | [`docs/IO_OPTIONS.md`](docs/IO_OPTIONS.md) | how the inputs and outputs were chosen: the FMC's spare pins, the options, what the chosen one cost in length and latency |
 | [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md), [`docs/FRU_EEPROM.md`](docs/FRU_EEPROM.md) | the options to set on the JLCPCB order; the identity EEPROM to write before first power-up on a ZCU102 |
 | [`tools/final_checks.py`](tools/final_checks.py), [`mfg/make_release.py`](mfg/make_release.py) | every release gate in one run; the JLCPCB files |
-| [`docs/DESIGN_REVIEW_PROMPT.md`](docs/DESIGN_REVIEW_PROMPT.md) | a top-to-bottom design review, written for other AI agents to run |
+| [`design-reviews/REVIEW_PROMPT.md`](design-reviews/REVIEW_PROMPT.md) | a top-to-bottom design review of the card, written for other AI models to run, each in its own folder there |
 
 ## Credits
 

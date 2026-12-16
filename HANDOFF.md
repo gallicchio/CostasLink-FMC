@@ -35,7 +35,7 @@ Start here, then read the files under "Read first".
    Prompts 83 to 86.
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
-   `docs/DESIGN_REVIEW_PROMPT.md` (the brief for a reviewing agent), `docs/TO_FETCH.md`.
+   `design-reviews/REVIEW_PROMPT.md` (the brief for a reviewing model; each works in its own folder there), `docs/TO_FETCH.md`.
 
 ## Working rules Jason has set (standing)
 

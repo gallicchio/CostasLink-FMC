@@ -2703,3 +2703,19 @@ Answer:
 ## Prompt 96 (2026-12-16, sent while Prompt 95 was being worked on)
 
 > When your current work concludes, write a design review prompt for other LLMs to do a design review on just the CostasLink-FMC board (not the carrier yet). Make a new directory called "design-reviews" for the prompt. Tell each of the LLMs to make a directory just for them, with their own name and own version number, and to only do work in that directory and only change files in that directory. Describe the tools on bell that they could use, like kicad or the other installed simulation packages.
+
+Answer to Prompt 96: `design-reviews/REVIEW_PROMPT.md`, one prompt for any model, for the card alone.
+- Each model makes `design-reviews/<name>-<version>/` (e.g. `claude-opus-5.5`; `-r2` for a second run), writes
+  RUN.md (model, harness, start, commit) and REPORT.md there, and changes nothing outside it. It runs the
+  project's scripts only in its own clone (`git clone --no-hardlinks` into its folder, the data sheets linked, a
+  `build/` and `gen/board.py --input` first): tested on 2026-12-16 in a scratch clone, where the pair check, DRC
+  and the as-laid cascade ran and the main tree was left untouched. The clones and large files are git-ignored.
+- The tools on bell: KiCad 10.0.7 (kicad-cli and pcbnew through the AppImage), the `em` environment (openEMS 0.37,
+  scikit-rf 2.2, NumPy, SciPy, shapely, gmsh), system Python 3.14, Vivado 2022.1, Icarus/Verilator/Yosys; and what
+  is not installed (no SPICE, Qucs, Elmer, FastHenry or commercial field solver). Install nothing; nice 19 on 6
+  cores; PIDs recorded; nothing of the project sent outside.
+- The areas: first what is new since the last look (the 168 mm overhang on each carrier, the D+2 inputs and
+  outputs, the hand repairs, the two corrected gates, the 5 % loop capacitors, the 12 V budget at 11.7 W against
+  10 W), then the old stages condensed (concept, data sheets, FMC side, layout and order package, RF and
+  simulations, power and thermal).
+- `docs/DESIGN_REVIEW_PROMPT.md` (the staged prompt) now points there; README, HANDOFF and PLAN link the new file.

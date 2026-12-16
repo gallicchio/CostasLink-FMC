@@ -412,8 +412,8 @@ The schematic of everything not gated (the FMC sheet, power, synthesizers, house
    done 2026-11-25).
 4. **The gated sheets** as their tests come in.
 5. **Outline, floorplan, placement; planned RF and baseband copper; the as-laid model; DRC.**
-6. **The author's review, then outside reviews** (`docs/DESIGN_REVIEW_PROMPT.md`: the reports in `docs/review/`,
-   a reviewer's copy of the project in `design_reviews/`).
+6. **The author's review, then outside reviews** (`design-reviews/REVIEW_PROMPT.md`: each
+   reviewer's report, scripts and copy of the project in its own folder under `design-reviews/`).
 7. **Release; two or three boards.**
 8. **Gateware on a simulated board in parallel from step 3.**
 
