@@ -58,14 +58,14 @@ the jack and locks out above about 15.6 V (DESIGN_NOTES.md 1.1a, 14).
 ## 2. On a carrier
 
 **Mount it first, the far end on its own standoffs** (DESIGN_NOTES.md 19.2 row 26). The first 76.5 mm of the module
-stand on the carrier, on the FMC's four M2.5 standoffs. The other 43.5 mm reach past the carrier's edge and carry both
-antenna jacks, REF IN, REF OUT, 1 PPS IN, the DC jack and the fan header, and 131 ceramic capacitors. Held only at the
-connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
+stand on the carrier, on the FMC's four M2.5 standoffs. The other 91.5 mm reach past the carrier's edge and carry the
+radio, both antenna jacks, REF IN, REF OUT, seven of the thirteen input and output jacks, the DC jack and the fan
+header. Held only at the connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
 
 - **One flat base plate under both** (acrylic, plywood or aluminium, larger than the carrier and the module together).
   The carrier stands on it on its own feet or standoffs, screwed down through its mounting holes.
 - **Two M2.5 standoffs from the module's far holes to the plate.** The holes are H5 and H6, 3.5 mm in from the far
-  edge and 42.5 mm apart: H5 between TX OUT and REF IN, H6 between 1 PPS IN and RX IN. They are 2.7 mm, plated and
+  edge and 42.5 mm apart: H5 between TX OUT and REF IN, H6 between REF OUT and RX IN. They are 2.7 mm, plated and
   grounded, like the FMC's four, so the same screws and standoffs fit all six. Nothing stands within 3.2 mm of either
   on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all six holes,
   on both faces, no copper but ground within 3.2 mm of the centre (a DRC rule), so a standoff's corner, a screw's head
@@ -116,13 +116,12 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 
 | connector | test |
 |---|---|
-| REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm: the transmit synthesizer locks to it with REF_SEL high |
+| REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm, its threshold set to the middle of each: the transmit synthesizer locks to it with REF_SEL high |
 | REF OUT | into 50 ohm on a scope: about 1.8 V p-p at the reference's frequency |
-| 1 PPS IN | a 3.3 V pulse from 50 ohm: the FPGA sees each edge |
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. Never above +16 dBm |
-| detector A, B | a pulse generator, -2 to +5 V: the comparators fire at the thresholds the DACs set |
-| trigger 0 to 3 | into 50 ohm (and then 20 m of cable): about 4.5 V into 50 ohm, an edge under 4 ns, low at power-up and while the FPGA is unconfigured |
+| IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
+| OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while the transmitter is inhibited |
 | DC jack and the mast feeds | a 12 V supply in the jack and a 50 ohm load on each antenna jack through a DC-pass tee: each feed switches on from software, and its eFuse limits at 0.5 A |
 | fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low |
 

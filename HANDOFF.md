@@ -1,30 +1,26 @@
-# Handoff: where rev B stands, for the next agent (2026-12-10, 07:40 Pacific)
+# Handoff: where rev B stands, for the next agent (2026-12-15)
 
-Written before a planned reboot of the build machine. Nothing was running when it was written; every change is
-committed and pushed. Start here, then read the files under "Read first".
+Start here, then read the files under "Read first".
 
 ## The state
 
 - **The board is CostasLink-FMC rev B**: an FMC module, one radio link (receive and transmit at 5 to 6 GHz),
-  eight layers (JLCPCB's JLC08161H-7628), 120 x 68.5 mm. "Rev A" means the earlier CostasLink-PYNQ-Z2 board only.
-- **The shipped board is `hardware/CostasLink-FMC.kicad_pcb`, the route called capF8** (routed from scratch on
-  2026-12-10, then `tools/hand_repair.py`). The schematic in `hardware/*.kicad_sch` is generated, and the release
-  gates read the board and the schematic against the same model.
-- **Every release gate is met but C5**, the one known shortfall: the receive chain as laid is 1.7 dB short of the
-  makers' circuits at 5.15 GHz (`docs/DESIGN_NOTES.md` 19.1 "C5, searched"). The last run is summarised in
-  DESIGN_NOTES 19.8 "The gates". DRC: no errors, nothing unconnected; five 0.03 mm dangling stubs on ADC bits by the
-  FMC connector, harmless and recorded.
-- **Gerbers, BOM and CPL** are made by `mfg/make_release.py` into `mfg/release/`, which is git-ignored (never
-  commit it). They are current for capF8.
-- **What was done last** (Prompt 71, DESIGN_NOTES 19.7 and 19.8):
-  - The root schematic sheet was turned into a block diagram.
-  - Every simulation was rerun and diffed against its committed output.
-  - Three simulations were found reading numbers from older boards. Two now read the routed board and are gates:
-    the loop filters' pickup (`tools/loop_pickup.py`, `sim/loop_filter_pickup.py`) and the reference clocks' edges
-    (`sim/clk_edge.py`).
-  - The router now keeps logic lines 1 mm from the synthesizers' charge-pump, filter and tuning nets. With some
-    parts moved, it took five routes (capF4 to capF8).
-- **The next step is the JLCPCB order, and it waits on Jason** (below).
+  eight layers (JLCPCB's JLC08161H-7628), 68.5 mm wide. "Rev A" means the earlier CostasLink-PYNQ-Z2 board only.
+- **Its I/O is being changed to D+2 (Prompt 83), and the board is being laid out again at 168 mm** (it was 120):
+  seven single-threshold inputs (IN0 to IN6; IN2 is the 1 pps), six single-ended outputs (OUT0 to OUT5), REF IN
+  through a single-threshold front end, PCB-set hysteresis on every comparator (Prompt 84). `docs/IO_OPTIONS.md`
+  says how D+2 was chosen and what it cost (48 mm, about 0.68 ns for the turnaround and for a link).
+  - Done: the schematic and model (commit 09dd42a); the floorplan, placement and planned copper (bb0e9b2); the docs
+    (f1276ac and after: DESIGN_NOTES 8, 9, 10.2, 12 to 14; PLAN.md; OPTICS_IO.md; BRINGUP.md; ORDER_NOTES.md).
+  - Running or next: the full route `build/d2r1` (its PID is in `build/trial_pids.txt`), then the hand repairs
+    (`tools/hand_repair.py` is written for capF8's copper: U790's three repairs sit 48 mm east now, and its
+    3V3_A list is searched again for each route), then `tools/final_checks.py` on the trial board, then the
+    renders, the README's copper and latency figures, the cost (`mfg/cost_estimate.py`) and the release.
+- **`hardware/CostasLink-FMC.kicad_pcb` is still capF8, the 120 mm board** with the old I/O: it no longer matches
+  the schematic. Until a D+2 route passes the gates, nothing in `mfg/release/` is current.
+- **On capF8 every release gate was met but C5**: the receive chain as laid is 1.7 dB short of the makers' circuits
+  at 5.15 GHz (`docs/DESIGN_NOTES.md` 19.1 "C5, searched"). The band leaves the RF lines as they were.
+- **The next step after the route is still the JLCPCB order, and it waits on Jason** (below).
 
 ## Read first
 
@@ -34,7 +30,7 @@ committed and pushed. Start here, then read the files under "Read first".
      it too.
    - It lives in another repository: **never commit it**.
 2. `CLAUDE_CODE_CHAT.md`: every one of Jason's prompts, verbatim, with notes on each response. The last entries are
-   Prompts 71 and 72.
+   Prompts 83 and 84.
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
    `docs/DESIGN_REVIEW_PROMPT.md` (the brief for a reviewing agent), `docs/TO_FETCH.md`.
@@ -85,8 +81,9 @@ committed and pushed. Start here, then read the files under "Read first".
 
 ## Open, in order
 
-1. **Jason's go-ahead for the order.** He is waiting to hear from collaborators whether the Pockels-driver trigger
-   outputs and the single-photon detector inputs are what they need electrically (Prompt 59). On 2026-12-10
+1. **Jason's go-ahead for the order.** He chose D+2 on 2026-12-15 (Prompt 83) without word from the collaborators on
+   their detectors and Pockels drivers; `docs/OPTICS_IO.md` (rewritten for D+2) is the page to send them, and most
+   answers change only part values. The history: On 2026-12-10
    he had heard nothing. `docs/OPTICS_IO.md` is the page to send them: the circuits as fitted, the questions, and
    which answers need only a part swap at assembly. If they ask for changes, these sections describe the circuits: DESIGN_NOTES 8 (the detector inputs)
    and 9 (the trigger outputs).
@@ -101,10 +98,13 @@ committed and pushed. Start here, then read the files under "Read first".
      what sits on LA30-33 is extra (absent on ZCU102 J4).
    - Jason (Prompt 79), for version 1: no LVDS outputs and no dual-threshold detector inputs. About as many
      single-ended outputs as single-threshold inputs. The 1 pps on a single-threshold input to the FMC; the 10 MHz
-     on a single-threshold front end feeding the clock tree. Options A-E, with board growth (15-30 mm) and added
-     latency (0.20-0.40 ns), are in IO_OPTIONS "Version 1". He has not picked one yet.
-   - The same page records a limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its
-     inputs, and a 5 V pulse with a low threshold exceeds it. DESIGN_NOTES 8 does not yet say so.
+     on a single-threshold front end feeding the clock tree. Options A-E and the D family are in IO_OPTIONS
+     "Version 1". He picked D+2 (Prompt 83) and asked about hysteresis (Prompt 84: now set on the board, 10 mV at
+     the pins; firmware adds a hold-off).
+   - A limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its inputs, and a 5 V pulse
+     with a low threshold exceeds it (DESIGN_NOTES 8).
+   - The overhang is now 91.5 mm, held only at the FMC's holes and the two far holes: whether it needs a third
+     standoff in the middle is open.
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
    2026-12-10. Two boards need 2.
    - Jason decides at the order between JLCPCB's global sourcing and consigned parts.

@@ -13,7 +13,7 @@ What the order page asks, and what this board needs:
 | option | set to | why |
 |---|---|---|
 | layers | 8 | `gen/stack.py`: F / GND / signals / GND / supplies / signals / GND / B |
-| dimensions | 120 x 68.5 mm | the Gerbers' outline |
+| dimensions | 168 x 68.5 mm (D+2; 120 mm before) | the Gerbers' outline |
 | thickness | 1.6 mm, and a note on the order: **"finished thickness 1.6 mm, not over 1.70 mm"** | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
 | impedance control | yes, stack-up **JLC08161H-7628** (the lines and their targets: `docs/DESIGN_NOTES.md` and `gen/stack.py`; JLCPCB's form asks only for the stack) | every line width was solved on this stack (`sim/pair_xsec.py`, `sim/xsec.py`); a different stack moves every 50 ohm line and every pair; `docs/TO_FETCH.md` item 16: compare JLCPCB's stack-up dialog with `docs/research/JLC_8LAYER_STACK.md` |
 | material | FR-4, TG155 or better | the PA's and the regulators' heat |

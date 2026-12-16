@@ -22,8 +22,8 @@ stack: F / ground / signals / ground / supplies / signals / ground / B, `gen/sta
 assembly) for a low-latency radio link used in quantum position-verification experiments: one
 5-6 GHz receiver and one transmitter per module, a MAX2871 synthesizer for each, an ADL5375 I/Q modulator and an
 ADL5380 I/Q demodulator, Mini-Circuits PMA3 amplifiers, PE43711 step attenuators, window comparators (TLV3801) on I and
-Q with DAC thresholds, a 12-bit 80 MS/s ADC, detector inputs and four Pockels-cell trigger outputs (LMG1025), a
-VCXO/TCXO clock section with REF IN, REF OUT and 1 pps, point-of-load LDOs after two bucks, a 12 V fan header switched
+Q with DAC thresholds, a 12-bit 80 MS/s ADC, seven single-threshold inputs for photon detectors and the 1 pps and six
+single-ended outputs for Pockels-cell triggers (LMG1025), a VCXO/TCXO clock section with REF IN and REF OUT, point-of-load LDOs after two bucks, a 12 V fan header switched
 by software, and a carrier loop closed in the FPGA (an analog loop fitted as the fallback). It plugs into a ZCU102, ZC706 or ZedBoard. Its predecessor,
 CostasLink-PYNQ-Z2 rev A (`~/pcbs/CostasLink-PYNQ-Z2`), was built and measured; much of this design answers what that
 board taught (its `bringup/`, `docs/NEXT_BOARD_PLAN.md`, `sim/aslaid/REPORT.md`).
@@ -151,10 +151,11 @@ filtering against the data sheet's layout guidance. Re-read `docs/research/PART_
   oscillator Y690; the interleaved output on port A, which only the SPI sets; **rev B wires I to channel B turned
   over**, I's + leg on VIN-B, so that neither input pair crosses: check that `docs/INTERFACES.md` and the gateware
   say "I = minus channel B"), the LVDS outputs to the FMC and their terminations.
-- **2c, detectors, triggers and clocks:** the detector inputs (rev B: the 50 Ω end as two 0.4 W 0805s at the
-  comparators, the clamp, the comparators on ±2.5 V that are off until the carrier's VADJ is up: CMP_EN), the LMG1025
-  trigger drivers on their own 5 V rail behind a ferrite and their output networks into 50 Ω, the TCXO, VCXO and its DAC/loop, the clock buffer to the FMC (CDCLVD), REF IN squaring,
-  REF OUT, 1 pps.
+- **2c, inputs, outputs and clocks:** the single-threshold inputs (D+2, DESIGN_NOTES 8: the 50 Ω end as two 0.4 W
+  0805s with a FET at their foot set from software, the links that join two inputs into one LVDS input, the clamp,
+  the hysteresis set by resistors, the comparators on ±2.5 V that are off until the carrier's VADJ is up: CMP_EN),
+  the LMG1025 output drivers on their own 5 V regulator and their output networks into 50 Ω, the TCXO, VCXO and its
+  DAC/loop, the clock buffer to the FMC (CDCLVD), REF IN's comparator and receiver, REF OUT.
 - **2d, power, protection, housekeeping and the FMC side:** the two bucks (switching frequency against the RF bands
   and the ADC's sampling), every LDO's dropout and noise at its real load (`docs/MODEL_CHECKS.md` power budget), the
   eFuses (TPS259470), the DC jack's protection, the charge pump for the negative rail, the I/O expanders, translators
