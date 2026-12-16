@@ -2750,3 +2750,46 @@ Answer:
 
 Answer: no GitHub release of the order files until the outside reviews (`design-reviews/`) are back and their
 findings dealt with. Recorded in HANDOFF's open items. The order package sent to Jason on 2026-12-16 stands as it is.
+
+## Prompt 99 (2026-12-16)
+
+> There is some guidelines on how to write the design review prompt in CLAUDE_PCB.md. Be sure that your prompt follows those guidelines. If you have even better ideas, write them there.
+
+Answer: the brief was rewritten to CLAUDE_PCB.md's rules for outside reviews, and renamed
+`design-reviews/DESIGN_REVIEW_PROMPT.md` (the name that file's template uses).
+- **Only files count**, in bold at the top. The reviewer writes `REPORT.md`'s skeleton first (headings, a provisional
+  verdict, an empty findings table) and fills it in as it goes.
+- **Each reviewer's directory** is `design-reviews/<YYYY-MM-DD>_<Model-Version>/`. The model's name comes from the
+  person who started it, and `RUN.md` records it with the program and the commit under review.
+- **What each command writes**, in a table, with its time. Scripts run only in the reviewer's `git clone
+  --no-hardlinks`, and `TMPDIR` points inside the reviewer's directory.
+- **The claim to break**, with the board's numbers.
+- **Four audits** that every reviewer must do from the data sheets, as tables:
+  - every IC's power pins by voltage;
+  - every pair's polarity, from the connector to the chip;
+  - the FMC connector against VITA 57.1, from the placed pads;
+  - the seven DNP trim capacitors, both fitted and not.
+- **"Checked by a script"**, with each script and its output, kept apart from **"only read"**.
+- **Already known or decided:** C5, the pulse lines' rule, the 12 V, the LO swap, the 5 % loop capacitors, the PA's
+  stock, the hand repairs, and the board's missing layer markers.
+- **The attack list is numbered A1 to G4**, the new items first.
+- **CLAUDE_PCB.md's rules restated as checks.**
+- **The report's sections**: the verdict, the likely causes of a board dead on arrival, findings with severity and
+  confidence, answers by number, the audits, coverage, publishing concerns, patches.
+- **No board or circuit change while a round runs.**
+
+Also:
+- New: `design-reviews/README.md`, with the layout, how to start a reviewer, how a round is reconciled (the author's
+  own review first, before reading the others) and an index of the rounds.
+- ORDER_NOTES now asks for "Remove Mark".
+- Better ideas went into CLAUDE_PCB.md, beside its review rules:
+  - clone rather than copy;
+  - test the setup recipe in a scratch clone;
+  - describe the machine and say "install nothing";
+  - `RUN.md` first;
+  - the report's skeleton first;
+  - order the attack by risk, the newest items first;
+  - independence for every reviewer;
+  - cite data sheets and never paste them;
+  - say what each "checked" script skips;
+  - a known gap that cannot wait goes on the "already known" list.

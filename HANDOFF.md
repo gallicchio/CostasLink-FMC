@@ -35,7 +35,7 @@ Start here, then read the files under "Read first".
    Prompts 83 to 86.
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
-   `design-reviews/REVIEW_PROMPT.md` (the brief for a reviewing model; each works in its own folder there), `docs/TO_FETCH.md`.
+   `design-reviews/DESIGN_REVIEW_PROMPT.md` (the brief for a reviewing model; each works in its own folder there), `docs/TO_FETCH.md`.
 
 ## Working rules Jason has set (standing)
 
@@ -86,9 +86,14 @@ Start here, then read the files under "Read first".
 ## Open, in order
 
 0. **No GitHub release of the order files until the outside design reviews are back and dealt with** (Jason,
-   2026-12-16, Prompt 98). The reviews run from `design-reviews/REVIEW_PROMPT.md`, each in its own folder there.
+   2026-12-16, Prompt 98). The reviews run from `design-reviews/DESIGN_REVIEW_PROMPT.md`, each in its own folder there.
    Jason has the order package of 2026-12-16 (commit d8edd77) for a collaborator who may order two boards before
    the PA (U770) runs out; a review finding after that order goes into the next revision or a rework note.
+   - **While round 1 runs, change no board or circuit file**: the reviewers hold clones of a stated commit
+     (`design-reviews/README.md`). The author's own review goes in `design-reviews/<date>_Claude-<version>/`,
+     written before any other report is read; fixes wait as patches there until the round is reconciled.
+   - Known before the round, to fix after it: no copper layer-number markers on the board (CLAUDE_PCB.md section
+     5, "Layer markers"); the brief lists it so that no reviewer spends time finding it.
 1. **Jason's go-ahead for the order.** He chose D+2 on 2026-12-15 (Prompt 83) without word from the collaborators on
    their detectors and Pockels drivers; `docs/OPTICS_IO.md` (rewritten for D+2) is the page to send them, and most
    answers change only part values. The history: On 2026-12-10

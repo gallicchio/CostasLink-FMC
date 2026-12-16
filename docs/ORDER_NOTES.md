@@ -24,6 +24,7 @@ What the order page asks, and what this board needs:
 | surface finish | ENIG | the QFNs' and the FMC connector's flat pads |
 | solder mask | green (any) | none of the board's figures depends on the colour |
 | board outline tolerance | standard | the end-launch SMAs' pads reach the routed edge by design (`gen/project.py`'s edge rule) |
+| order number on the board | **Remove Mark** | JLCPCB has added none by default since May 2026, and the board carries no "JLCJLCJLCJLC" text |
 | 4-wire Kelvin test | yes | 8 layers of filled vias: an open or a short inside is found before assembly |
 
 ## Assembly

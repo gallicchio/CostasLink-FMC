@@ -1,0 +1,39 @@
+# Design reviews of CostasLink-FMC
+
+Outside reviews of the card by other models, and the author's own. Each reviewer gets the brief, works only in a
+directory of its own here, and writes its report there. Nothing a reviewer writes touches the rest of the project.
+
+## Layout
+
+| path | what |
+|---|---|
+| `DESIGN_REVIEW_PROMPT.md` | round 1's brief: give it whole to each reviewer |
+| `DESIGN_REVIEW_PROMPT_2.md` | round 2's brief, if there is one: what changed since round 1, beside the first |
+| `<YYYY-MM-DD>_<Model-Version>/` | one reviewer's directory: `RUN.md` (who, what commit, when), `REPORT.md`, `work/`, `patches/`, and `project/`, its clone of the project (git-ignored, as is `work/big/`) |
+
+The date orders the rounds: a second round is a later date, not a suffix.
+
+## Starting a reviewer
+
+1. Start the model as an agent on bell, in `~/pcbs/CostasLink-FMC`, with a shell and file access.
+2. Tell it its own model name and version. Reviewers have signed with another model's name before, so a
+   directory is renamed by what was run, not by what the report says.
+3. Give it `DESIGN_REVIEW_PROMPT.md` whole.
+4. When it stops, check that `REPORT.md` exists and has a verdict. Before committing its directory:
+   - remove any data sheet text or page crops it gathered;
+   - shorten full paths to `~/...`.
+
+## Reconciling a round
+
+- The author writes an own review in `<date>_Claude-<version>/` before reading anyone else's.
+- Every finding is then weighed by its evidence (the data sheet's numbers, a re-run), not by how many reviewers
+  raised it. Each is fixed in the generator and rebuilt through `tools/final_checks.py`, or answered with its
+  reason.
+- While a round runs, no board or circuit file changes: the reviewers hold clones of a stated commit.
+- Jason (2026-12-16): no GitHub release of the order files until the reviews are back and dealt with.
+
+## Rounds
+
+| round | brief | the board's commit | reviewers, and their verdicts |
+|---|---|---|---|
+| 1 (2026-12-16) | `DESIGN_REVIEW_PROMPT.md` | d8edd77 (D+2, 168 mm; later commits change documents only) | none yet |

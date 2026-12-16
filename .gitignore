@@ -5,7 +5,7 @@
 /build/
 __pycache__/
 
-# reviewers' copies of the project, and their large files (design-reviews/REVIEW_PROMPT.md)
+# reviewers' copies of the project, and their large files (design-reviews/DESIGN_REVIEW_PROMPT.md)
 /design-reviews/*/project/
 /design-reviews/*/work/big/
 
