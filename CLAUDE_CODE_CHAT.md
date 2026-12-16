@@ -2743,3 +2743,10 @@ Answer:
 - ORDER_NOTES: the top's third fiducial at (156, 27) (it said the 120 mm board's (108, 27)); about 410 of 830 parts
   on the back; the stock line of 2026-12-16; three standoffs and seven holes in the hardware list (BRINGUP too).
 - The order files (`mfg/release/`, not in git) were sent to Jason to pass on.
+
+## Prompt 98 (2026-12-16)
+
+> Wait until after thr design reviews come back and are dealt with before making a release.
+
+Answer: no GitHub release of the order files until the outside reviews (`design-reviews/`) are back and their
+findings dealt with. Recorded in HANDOFF's open items. The order package sent to Jason on 2026-12-16 stands as it is.

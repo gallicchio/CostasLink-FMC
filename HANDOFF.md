@@ -85,6 +85,10 @@ Start here, then read the files under "Read first".
 
 ## Open, in order
 
+0. **No GitHub release of the order files until the outside design reviews are back and dealt with** (Jason,
+   2026-12-16, Prompt 98). The reviews run from `design-reviews/REVIEW_PROMPT.md`, each in its own folder there.
+   Jason has the order package of 2026-12-16 (commit d8edd77) for a collaborator who may order two boards before
+   the PA (U770) runs out; a review finding after that order goes into the next revision or a rework note.
 1. **Jason's go-ahead for the order.** He chose D+2 on 2026-12-15 (Prompt 83) without word from the collaborators on
    their detectors and Pockels drivers; `docs/OPTICS_IO.md` (rewritten for D+2) is the page to send them, and most
    answers change only part values. The history: On 2026-12-10
