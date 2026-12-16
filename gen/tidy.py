@@ -1,5 +1,8 @@
 # Vendored from ~/pcbs/DroneChirp-ECP5/gen/tidy.py on 2026-11-25 (itself from GPiBridge, ECP5-2ADC-2DAC and OWLternating
-# Current); unchanged but for this header. Its layer map (F, In2, B, In3 routed; In1 and In4 ground) is this board's.
+# Current); unchanged but for this header and _via_joint (2026-12-15: a via KiCad called dangling, because it
+# touched copper on one layer only, was the one joint between two items of its net there, and removing it split the
+# net: five comparators' REF nets on build/d2r2). Its layer map (F, In2, B, In3 routed; In1 and In4 ground) is this
+# board's.
 """The last copper pass (Response 14): KiCad's own connectivity, not the router's grid, decides what
 touches.  Every track end KiCad calls dangling is either a near miss (copper of the same net within
 REACH on the same layer: joined by a short segment to it) or a dead stub (removed when short); a via
@@ -97,6 +100,27 @@ def _nearest(board, item, p, layer, net, pads):
             if d <= REACH and (best is None or d < best[0]):
                 best = (d, q)
     return None if best is None else best[1]
+
+
+def _via_joint(board, v, pads):
+    """the items of a via's net that its copper touches: [(layer, item, point)], point the nearest place on the item
+    to the via's centre (a pad's centre). KiCad calls a via dangling when it reaches copper on one layer only, but it
+    may still be the one joint between two items there (a pin's fan-out via that a passive's pad overlaps)."""
+    net = v.GetNetCode()
+    c = _mm(v.GetPosition())
+    out = []
+    for pad in pads.get(net, []):
+        for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+            if pad.IsOnLayer(layer) and v.IsOnLayer(layer) and \
+                    pad.HitTest(v.GetPosition(), pcbnew.FromMM(pcbnew.ToMM(v.GetWidth(layer)) / 2.0)):
+                out.append((layer, pad, _mm(pad.GetPosition())))
+    for t in board.GetTracks():
+        if t.GetNetCode() != net or t.GetClass() == "PCB_VIA" or not v.IsOnLayer(t.GetLayer()):
+            continue
+        d, q = _seg_near(c, _mm(t.GetStart()), _mm(t.GetEnd()))
+        if d <= pcbnew.ToMM(t.GetWidth()) / 2.0 + pcbnew.ToMM(v.GetWidth(t.GetLayer())) / 2.0:
+            out.append((t.GetLayer(), t, q))
+    return out
 
 
 def _r(p):
@@ -509,7 +533,26 @@ def tidy(board, log=print):
         if stubs:
             continue                                           # vias only once no stub is left to settle
         for v in vias:
-            log("   tidy: removed a dangling via of %s at (%.2f, %.2f)" % ((v.GetNetname(),) + _mm(v.GetPosition())))
+            joint = _via_joint(board, v, pads)
+            if len(joint) >= 2:
+                # the one joint between them: a track from its centre to each item that does not reach the centre,
+                # as wide as the narrowest track there (0.15 mm if none), in the via's place
+                c = _mm(v.GetPosition())
+                ws = [t.GetWidth() for _, t, _ in joint if t.GetClass() != "PAD"]
+                w = min(ws) if ws else pcbnew.FromMM(0.15)
+                for layer, item, q in joint:
+                    if math.hypot(q[0] - c[0], q[1] - c[1]) > 1e-4:
+                        s = pcbnew.PCB_TRACK(board)
+                        s.SetStart(v.GetPosition())
+                        s.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1])))
+                        s.SetWidth(w)
+                        s.SetLayer(layer)
+                        s.SetNetCode(v.GetNetCode())
+                        board.Add(s)
+                log("   tidy: a via of %s at (%.2f, %.2f) on one layer, the joint of %d of its items there: a track "
+                    "in its place" % ((v.GetNetname(),) + c + (len(joint),)))
+            else:
+                log("   tidy: removed a dangling via of %s at (%.2f, %.2f)" % ((v.GetNetname(),) + _mm(v.GetPosition())))
             _remove(board, v)
             removed += 1
     return joined, removed

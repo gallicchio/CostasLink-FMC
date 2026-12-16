@@ -337,6 +337,10 @@ long today.
   had counted area, but the jacks fill a grid.
   - A 13 mm pitch would have made it about 156 mm; six inputs instead of seven, 152 mm. Both were offered, and
     neither was taken.
+  - IN2 and IN3 were first put east of the band, in the old end's gaps. There their parts crowded the telemetry
+    ADC, and the first route left ten nets in pieces. They now stand in a third row along the receive side's edge
+    (x 87 and 110), south of the demodulator's lines. Between those lines and the outputs' row, a jack would stand
+    under the wrench's 16 mm from an output's.
 
 **What it does to latency.** The path is a single-threshold input on one board, its transmitter, the air, the
 neighbouring board's receiver, and a single-ended trigger output there.

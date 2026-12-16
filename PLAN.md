@@ -195,8 +195,8 @@ The ADC's lines in the comparators' bank are inputs to the FPGA: they add no swi
 * **Jacks:** SMA for everything a cable reaches in service (two antennas, seven inputs with the 1 pps, six outputs,
   reference in and out): seventeen. MMCX for the bench monitors. With 68.5 mm of width and nothing past the long
   edges, where they go is the floorplan's first question. Since D+2 (Prompt 83) the thirteen inputs and outputs
-  stand vertical in two rows on a 16 mm grid, and the board is **168 mm long** (it was 120 mm):
-  `docs/IO_OPTIONS.md` "Version 1".
+  stand vertical, 16 mm apart at least: five inputs and the six outputs in two rows, and IN2 (the 1 pps) and IN3
+  along the receive side's edge. The board is **168 mm long** (it was 120 mm): `docs/IO_OPTIONS.md` "Version 1".
 
 ### 3.3 The radio
 

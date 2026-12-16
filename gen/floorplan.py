@@ -60,6 +60,9 @@ PAD_VIAS = [("U930", "14"), ("U1201", "2"), ("R661", "2"), ("U1201", "15"), ("C5
             ("U932", "3")]    # the DAC's TRIM_IN, walled in by its neighbours' planned fan-out (build/routeB13, B14)
 # pads of one net on opposite faces joined by one via between them (gen/fastpath.py ties()): the 1.8 V regulator's
 # output and its output capacitor on the back, whose escape lanes lay one over the other and were never joined
+# Pads of two-pad passives given a via of their own before the routing, crowded or not (gen/copper.py
+# crowded_pad_vias): each was walled in on its face by other nets' tracks in build/d2r2 and its net left in pieces
+OWN_VIA = [("C1005", "1"), ("R651", "2"), ("R781", "1"), ("R1235", "1"), ("R639", "2"), ("C637", "2")]
 PAD_PAIRS = []          # (U310.5 and C312.1 were the first; C312 now stands beside its pin on the top: CELLS)
 EDGE_KEEP = 0.6                                         # no courtyard nearer the edge than this (the jacks' barrels
                                                         # and the connector excepted)
@@ -714,8 +717,17 @@ if BAND:
 # LA10) and two inputs (IN0, IN1, LA17 and LA18, the detectors' places and fast paths) nearest the connector; the
 # 1 pps (IN2) and IN3 in the old third column's place and REF OUT's vertical place, east of the band.
 JX = [JX0 + k * JACK_PITCH for k in range(7)]                  # 38 ... 134
+# IN2 (the 1 pps) and IN3 in a third row, along the receive side's edge south of the demodulator's lines (build/d2r2,
+# the first full route of D+2: placed east of the band, in the old third column's place and in the 6.7 mm gap beside
+# it, their parts crowded the telemetry ADC U1220; three of their 24.9 ohm resistors were spilled 15 to 124 mm from
+# their pins, one of IN3's link FETs stood under U1220's north pins, and eight nets came out in pieces round them).
+# Between the outputs' row and the lines (In2, y 55.5 to 57.9) a jack is under 16 mm from an output's; here the
+# jacks' courtyards fit between the lines' lane (to y 58.5) and the edge, and each front end stands west of its jack,
+# the signal running east to west: the 24.9 ohm pair and the termination's FET by the jack, then the clamp, then the
+# comparator, whose pair leaves west for the connector.
+JX2, JY2 = [87.0, 110.0], 63.6
 JACK_AT = {"J1000": (JX[0], JY0), "J1010": (JX[1], JY0), "J1040": (JX[2], JY0), "J1050": (JX[3], JY0),
-           "J1060": (JX[4], JY0), "J1020": (JX[5], JY0), "J1030": (bx(86.3), 24.0),
+           "J1060": (JX[4], JY0), "J1020": (JX2[0], JY2), "J1030": (JX2[1], JY2),
            "J1100": (JX[0], JY1), "J1110": (JX[1], JY1), "J1120": (JX[2], JY1), "J1130": (JX[3], JY1),
            "J1140": (JX[4], JY1), "J1150": (JX[5], JY1)}
 for _r, (_x, _y) in JACK_AT.items():
@@ -751,29 +763,29 @@ for _k, _x in ((4, JX[2]), (5, JX[3]), (6, JX[4])):
     A["Q%d" % (1000 + 10 * _k)] = (_x + 7.8, 19.8, 0, "F")
 A["Q1041"] = (JX[2] + 7.8, 19.8, 0, "B")
 A["Q1042"] = (JX[2] + 7.8, 23.6, 0, "B")
-# IN2 south-east of its jack, in the row between the jacks' rows east of OUT5's drivers (north of it the transmit
-# synthesizer); IN3 in the 6.7 mm gap between the two jacks (the placer keeps 0.25 mm between courtyards: the
-# comparator and its clamp do not fit side by side there), one above the other down its middle with a link's FET
-# under them; on the back of the gap the two terminations' FETs and the other link's
-_g = (JX[5] + 4.8 + bx(86.3) - 4.8) / 2                          # the gap's middle, 126.15
-A["U1020"] = (JX[5] - 1.5, 30.45, 90, "F")         # (its 3k3 on the top, north of it, 0.28 mm clear of the jack)
-A["D1020"] = (JX[5] + 2.0, 30.45, 90, "F")
-A["U1030"] = (_g, 19.6, 90, "F")
-A["D1030"] = (_g, 23.6, 0, "F")
-A["Q1021"] = (_g, 27.6, 90, "F")
-A["Q1030"] = (_g, 23.6, 0, "B")
-A["Q1020"] = (_g, 27.35, 0, "B")
-A["Q1022"] = (_g, 31.1, 0, "B")
+# IN2 and IN3 (the third row): from the jack west, its 24.9 ohm to the TAP on the jack's line (the 50 ohm run
+# straight) with the termination's FET above it, then the clamp, then the comparator (its 3k3 above it and its
+# threshold's parts under it on the back); the links' two FETs on the back under IN2's FET and 24.9 ohm. West of
+# IN2's comparator is H3's keep-out (to x 68.47); east of IN3's jack the receive LO's parts begin at x 118.
+for _r, _xj in (("1020", JX2[0]), ("1030", JX2[1])):
+    A["U" + _r] = (_xj - 16.6, JY2, 90, "F")
+    A["D" + _r] = (_xj - 13.0, JY2, 90, "F")
+    A["Q" + _r] = (_xj - 7.1, JY2 - 3.1, 0, "F")
+    A["R" + _r] = (_xj - 6.8, JY2, 0, "F")
+A["Q1021"] = (JX2[0] - 7.1, JY2 - 3.1, 0, "B")
+A["Q1022"] = (JX2[0] - 7.1, JY2 + 0.8, 0, "B")
+# their thresholds' op-amp between the third expander and the outputs' regulator, north of the demodulator's lines
+A["U1021"] = (84.2, 47.0, 0, "F")
 # IN0's and IN1's feet: by their 24.9 ohm pairs (the cells of D1000 and D1010, below); the links' two in the gap
 # between their jacks, on the back
 A["Q1010"] = (28.25, 22.0, 0, "B")       # (on the top it stood in IN1's corridor from its jack: gen/board.py rf_corridors)
 A["Q1000"] = (34.5, 29.25, 0, "B")
 A["Q1001"] = (45.6, 18.2, 0, "B")
 A["Q1002"] = (46.4, 25.8, 0, "B")
-# the thresholds' op-amps in the band's strip between the transmit nodes' two lanes (their lines are levels)
+# the thresholds' op-amps of IN0, IN1 and IN4 to IN6 in the band's strip between the transmit nodes' two lanes (their
+# lines are levels; IN2's and IN3's, U1021, by their jacks: above)
 A["U1041"] = (JX[2] + 8.0, 7.0, 0, "F")
 A["U1061"] = (JX[4] - 8.0, 7.0, 0, "F")
-A["U1021"] = (JX[4] + 6.0, 7.0, 0, "F")
 # the third expander (the select address, the terminations, the links) in the band, toward the jacks' feet
 A["U1202"] = (76.5, 47.0, 0, "F")
 # REF IN: the comparator in its squarer's place (moved with the block, above), the clamp on its line west of it, the

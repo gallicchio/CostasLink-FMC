@@ -90,8 +90,10 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
     needs a pocket for each leg: 4 mm across and as deep as the legs come through (measure it; about 3 mm on a
     1.6 mm board), at the centre and at +-2.54 mm in x and y.
   - **Posts at H5, H6 and H7**, the same height as the bosses: the holder screws on with the board.
-  - **Other bare places on the back** past the carrier: a strip along each long edge, 1.0 mm wide at the narrowest
-    (x 124 to 148) and 3 to 10 mm elsewhere; and from the south edge up to y 45 between x 76 and 124.
+  - **Other bare places on the back** past the carrier: a strip along the north edge, 1.0 mm wide at the narrowest
+    (x 124 to 148) and 3 to 10 mm elsewhere; a band from y 50.6 to 58.7 between x 77 and 108 (the demodulator lines'
+    lane, which keeps parts off both faces); and x 100 to 108 from y 40 to 60. Along the south edge, IN2's and IN3's
+    front ends stand west of their jacks on both faces.
   - The six jacks over the carrier (x 38 to 70) cannot be reached from below: the FMC's standoffs at x 65.5 hold
     them.
 
@@ -100,8 +102,8 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
 
   | | x, mm | y, mm |
   |---|---|---|
-  | jacks past the carrier's edge: IN5 (J1050), IN6 (J1060), IN2 (J1020) | 86, 102, 118 | 22.5 |
-  | IN3 (J1030) | 134.3 | 24.0 |
+  | jacks past the carrier's edge: IN5 (J1050), IN6 (J1060) | 86, 102 | 22.5 |
+  | IN2 (J1020), IN3 (J1030), along the south edge | 87, 110 | 63.6 |
   | OUT3 (J1130), OUT4 (J1140), OUT5 (J1150) | 86, 102, 118 | 38.5 |
   | H7 | 104.5 | 50.5 |
   | H5, H6 | 164.5 | 13.0, 55.5 |

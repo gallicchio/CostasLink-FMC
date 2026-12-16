@@ -646,6 +646,8 @@ def crowded_pad_vias(R, board, kind, B, crowd=2, near=1.3, skip=()):
         if net == "GND" or kind.get(net) == "rf" or not R.unrouted(net) or net in skip:
             continue
         others = sum(1 for (q, m) in bylayer.get(L, []) if m != net and abs(q[0] - x) < near and abs(q[1] - y) < near)
+        if (fp.GetReference(), p.GetNumber()) in getattr(F, "OWN_VIA", ()):
+            others = crowd                                 # named in the floorplan: walled in on an earlier route
         # ... and every supply pad, crowded or not: a rail goes down to its own layer in any case, and a pad left to
         # the router has only its face to leave by (2026-11-27: a resistor's -2.5 V pad on the back, among the
         # detector comparators' input lines, was walled in by them once they were laid first and frozen)

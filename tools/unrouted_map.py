@@ -27,8 +27,10 @@ txt = open(pcb).read()
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(16, 9.5))
-ax.add_patch(plt.Rectangle((0, 0), 120, 68.5, fill=False, lw=1, ec="k"))
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import floorplan as F                       # the board's own length and width (120 mm until D+2, 168 since)
+fig, ax = plt.subplots(figsize=(16 * F.L / 120, 9.5))
+ax.add_patch(plt.Rectangle((0, 0), F.L, F.W, fill=False, lw=1, ec="k"))
 for net, (x0, y0), (x1, y1) in edges:
     ax.plot([x0, x1], [y0, y1], lw=0.9, color="#d22")
     ax.plot([x0, x1], [y0, y1], "o", ms=2, color="#d22")
@@ -37,7 +39,7 @@ if os.path.exists(place):
     for ref, v in json.load(open(place)).items():
         if ref.startswith(("U", "J", "T", "Y")):
             ax.text(v["x"], v["y"], ref, fontsize=5, color="#36c" if v["side"] == "F" else "#888", ha="center")
-ax.set_xlim(-1, 121); ax.set_ylim(69.5, -1); ax.set_aspect("equal")
+ax.set_xlim(-1, F.L + 1); ax.set_ylim(F.W + 1, -1); ax.set_aspect("equal")
 nets = sorted({e[0] for e in edges})
 ax.set_title("%d unrouted connections in %d nets" % (len(edges), len(nets)))
 out = args[1] if len(args) > 1 else os.path.join(ROOT, "build", "view", "unrouted.png")

@@ -2478,3 +2478,30 @@ standoffs; does it want a third standoff hole in the middle of that span?)
   - Other bare places past the carrier: a strip along each long edge (1.0 mm at the narrowest), and a large area by
     the south edge between x 76 and 124.
   - `docs/BRINGUP.md` section 2 gives the coordinates.
+
+### Continued after Prompt 86: the first full route of D+2, and IN2 and IN3 moved (2026-12-15, no new prompt)
+
+- **build/d2r2** (with H7) took 4 hours, against 1 hour for the 120 mm board. It left ten nets in pieces against
+  capF8's one, and KiCad counted fifteen. Four causes:
+  - **A bug in the tidy pass** (`gen/tidy.py`, vendored from DroneChirp). Each comparator's REF pin has a fan-out
+    via just off the pad, and the router joined the hysteresis 3k3's pad to it by overlap. KiCad calls a via
+    dangling when it reaches one layer only; tidy removed it, and five REF nets were split. Now a via that touches
+    two or more items of its net there is replaced by tracks to each.
+  - **Three of IN2's and IN3's 24.9 ohm resistors were spilled** 15, 26 and 124 mm from their pins (R1031 at x 2).
+    The pin-distance gate leaves 50 ohm nets out, so nothing caught it. `tools/pin_distance.py` now also judges every
+    part the placer put by a home pin (12 mm): it flags all seven on d2r2.
+  - **IN2 and IN3 had been fitted into gaps in the old, dense end**, beside the telemetry ADC U1220. One of IN3's
+    link FETs stood under U1220's north pins, and eight of the ten nets came out in pieces round them. IN2 and IN3
+    now stand in a third row along the receive side's edge, at x 87 and 110, y 63.6. That is south of the
+    demodulator's lines, because between them and the outputs' row a jack is under 16 mm from an output's. Each
+    front end runs west from its jack: the 24.9 ohm pair and the termination FET, the clamp, the comparator. Their
+    threshold op-amp U1021 moved to (84.2, 47) between the third expander and the outputs' regulator. All their
+    parts are within 10 mm of their jacks, and U1220's own parts drew in from 16 mm to 11.
+  - **Pads walled in on their face**: six two-pad passives are named in `floorplan.OWN_VIA` and get a via of their
+    own before routing. The thresholds' DAC U931 and the decoder U402 beside it were tried further apart, so that
+    U931's pin 10 (IN5_D) gets a via; moving them cost eight other pins theirs, so they were left where they were.
+- Placement on build/d2p3: no overlaps, every anchor within 1.8 mm, 0 of 612 parts over their pin-distance limits,
+  no cell part reversed. The full route is build/d2r3.
+- `~/OpticsPCBs/CLAUDE_PCB.md`: three lessons added before section 46 (the dangling via that is a joint; gate every
+  homed part's distance; put a grown board's new circuits in the new area). DroneChirp's lessons of the day were
+  read: building on the new placement before judging it, and judging decoupling by copper path.

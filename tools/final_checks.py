@@ -94,7 +94,7 @@ def main():
     step("the references clear of the transmit baseband", [sys.executable, "tools/ref_clear.py", BI.PCB], tail=4)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
-    step("every bypass, feedback and switch-node part at its pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
+    step("every bypass, feedback and switch-node part, and every part placed by its pin, at that pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
     step("every part of a hand-placed cell the way round its cell says", [sys.executable, "tools/cell_pads.py", BI.PCB], tail=6)
     step("the latency path's copper", [sys.executable, "tools/fastpath_lengths.py", BI.PCB], tail=12)
     # every pair laid as a pair: one layer set, equal vias, legs within 0.10 mm, no crossing, most of it coupled

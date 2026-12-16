@@ -18,6 +18,10 @@ Measured pad to pad, in the board's plane (a part on the back under its pin is n
   hot loop a switcher's high-frequency input capacitor (1 uF or less, its supply pad nearest that switcher's supply
            pin): the worse of its supply pad to that pin and its ground pad to the switcher's ground pin, 1.5 mm.
            Every switcher must have one.
+  home     every other part the placer placed by a home pin (placement.json beside the board, when there is one):
+           its nearest pad to that pin's pad (to the home part's nearest pad when it has no pin), 12 mm. (build/d2r2,
+           2026-12-15: three 24.9 ohm resistors of D+2's inputs, on 50 ohm nets that "local" leaves out, were
+           spilled by the legalizer 15, 26 and 124 mm from their pins, and no gate measured them.)
 Parts that are far on purpose are listed in FAR with the reason; a part that only holds a static level (a pull-up, a
 bias resistor) is listed in STATIC, by reference, with its reason, and has 10 mm (by reference and not by value: a
 feedback divider's or a current-setting resistor is also "some kilohms to ground"). Exit status 1 if any part is over
@@ -49,9 +53,10 @@ import pcbnew                                                           # noqa: 
 import board_info as BI                                                 # noqa: E402
 import netclass as NCL                                                  # noqa: E402
 
-LIMIT = {"bypass": 5.0, "bulk": 8.0, "local": 6.0, "switch": 4.0, "node": 5.0, "hot loop": 1.5}
+LIMIT = {"bypass": 5.0, "bulk": 8.0, "local": 6.0, "switch": 4.0, "node": 5.0, "hot loop": 1.5, "home": 12.0}
 # far on purpose: ref (or a pattern) -> why
 FAR = {
+    r"^R101$": "the unused leg of the ADC's clock pair held low through 1 k: a level, on the carrier's side",
     r"^L13[05]1$": "the mast feed's choke stands on the antenna line, its switch at the DC jack's end",
     r"^R13[05]0$": "the mast feed's bleed, at the choke",
     r"^C13[05]\d$": "the mast feed's capacitors, at the choke on the antenna line",
@@ -205,9 +210,36 @@ def main():
         if span > LIMIT["node"] and not why:
             rows.append(dict(ref="/".join(sorted({r for _, r in pp})[:4]), value="", kind="node", mm=round(span, 2),
                              pin="(no chip pin)", net=n, limit=LIMIT["node"], far_on_purpose=None, static_level=None))
+    # every other part the placer placed by its home pin (placement.json, written beside each trial board)
+    # (beside a trial's board; for the shipped board, the copy tools/final_checks.py makes in build/ of the placement
+    # of the trial it ships: only the homes are read from it, the places are the board's)
+    place = os.path.join(os.path.dirname(pcb), "placement.json")
+    if not os.path.exists(place):
+        place = os.path.join(ROOT, "build", "placement.json")
+    homed = 0
+    if os.path.exists(place):
+        fps = {fp.GetReference(): fp for fp in board.GetFootprints()}
+        judged = {t["ref"] for t in rows}
+        for r, v in sorted(json.load(open(place)).items()):
+            h = v.get("home")
+            if not h or r in judged or r not in fps or h[0] not in fps or P.get(r, {}).get("dnp"):
+                continue
+            hp = [q for q in fps[h[0]].Pads() if h[1] is None or q.GetNumber() == str(h[1])]
+            mine = [q for q in fps[r].Pads() if q.GetNumber()]
+            if not hp or not mine:
+                continue
+            dd, a, b = min((pcbnew.ToMM((x.GetPosition() - y.GetPosition()).EuclideanNorm()), x, y)
+                           for x in mine for y in hp)
+            homed += 1
+            why = next((w for pat, w in FAR.items() if re.match(pat, r)), None)
+            rows.append(dict(ref=r, value=P.get(r, {}).get("value", ""), kind="home", mm=round(dd, 2),
+                             pin="%s.%s" % (h[0], b.GetNumber()), net=a.GetNetname(), limit=LIMIT["home"],
+                             far_on_purpose=why, static_level=None))
+    else:
+        print("home: no placement.json beside the board or in build/: the placer's homes not judged")
     rows.sort(key=lambda t: -t["mm"])
     bad = [t for t in rows if t["mm"] > t["limit"] and not t["far_on_purpose"]]
-    for k in ("hot loop", "switch", "bypass", "bulk", "local", "node"):
+    for k in ("hot loop", "switch", "bypass", "bulk", "local", "node", "home"):
         kk = [t for t in rows if t["kind"] == k]
         if kk:
             mm = sorted(t["mm"] for t in kk)

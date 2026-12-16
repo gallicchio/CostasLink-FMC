@@ -12,7 +12,10 @@ Start here, then read the files under "Read first".
   says how D+2 was chosen and what it cost (48 mm, about 0.68 ns for the turnaround and for a link).
   - Done: the schematic and model (commit 09dd42a); the floorplan, placement and planned copper (bb0e9b2); the docs
     (f1276ac and after: DESIGN_NOTES 8, 9, 10.2, 12 to 14; PLAN.md; OPTICS_IO.md; BRINGUP.md; ORDER_NOTES.md).
-  - Running or next: the full route `build/d2r2` (with H7; d2r1 was stopped) (its PID is in `build/trial_pids.txt`), then the hand repairs
+  - The first full route, `build/d2r2`, left ten nets in pieces. The causes and fixes are in `CLAUDE_CODE_CHAT.md`
+    after Prompt 86: a tidy bug, three resistors spilled by the legalizer, and IN2 and IN3 crowded into the old end.
+    IN2 and IN3 now stand along the receive side's edge.
+  - Running or next: the full route `build/d2r3` (its PID is in `build/trial_pids.txt`, about 4 hours), then the hand repairs
     (`tools/hand_repair.py` is written for capF8's copper: U790's three repairs sit 48 mm east now, and its
     3V3_A list is searched again for each route), then `tools/final_checks.py` on the trial board, then the
     renders, the README's copper and latency figures, the cost (`mfg/cost_estimate.py`) and the release.
@@ -66,7 +69,7 @@ Start here, then read the files under "Read first".
 | every release gate on the shipped board, summarised at the end | `python3 tools/final_checks.py` | about 8 min |
 | the same on a trial board (copies it into `hardware/` first) | `python3 tools/final_checks.py build/<trial>/CostasLink-FMC.kicad_pcb` | about 8 min |
 | a planning-only board (placement and planned copper; run before every long route) | `COSTASLINK_PLANNED=1 COSTASLINK_OUT=build/<name> python3 gen/board.py` | minutes |
-| a full route from scratch | `COSTASLINK_OUT=build/<name> nice -n 19 ionice -c 3 python3 gen/board.py` | about 1 h |
+| a full route from scratch | `COSTASLINK_OUT=build/<name> nice -n 19 ionice -c 3 python3 gen/board.py` | about 4 h at 168 mm (1 h at 120) |
 | the hand repairs after a route (U790_TADJ always comes out in pieces) | `python3 tools/hand_repair.py build/<name>/CostasLink-FMC.kicad_pcb` | seconds |
 | the README's figures, renders and schematic PDF | `python3 docs/readme_figures.py` | minutes |
 | the carrier loop's simulation and its figures | `~/.local/micromamba/envs/em/bin/python sim/lock/carrier_loop.py` | minutes |
