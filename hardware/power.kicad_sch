@@ -3,7 +3,7 @@
 	(paper "A1")
 	(title_block
 		(title "CostasLink-FMC: power: every rail from the 12 V bus")
-		(date "2026-12-09")
+		(date "2026-12-16")
 		(rev "B")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_power.py from the model (gen/blocks.py): a view, not the source")

@@ -2719,3 +2719,27 @@ Answer to Prompt 96: `design-reviews/REVIEW_PROMPT.md`, one prompt for any model
   10 W), then the old stages condensed (concept, data sheets, FMC side, layout and order package, RF and
   simulations, power and thermal).
 - `docs/DESIGN_REVIEW_PROMPT.md` (the staged prompt) now points there; README, HANDOFF and PLAN link the new file.
+
+## Prompt 97 (2026-12-16)
+
+> Is the carrier design finished enough to have the design reviewers review that too? Is the carrier ready to be ordered? If both, add that to the design review and make renderings to go on the github README.md page. Make sure that the other renderings and images in the README.md are ready. I might try to get my collaborators to order one assembled pair today or tomorrow before that one part goes out of stock.
+
+Answer:
+- The carrier (CostasLink-Kria) is neither: it has its plan, research and a floorplan sketch, and no pin map, model,
+  schematic or board yet (its PLAN.md section 10, steps 2 to 4). So the review prompt stays the card's alone and
+  there are no carrier renders.
+- The card's README, checked image by image and line by line against the routed board:
+  - the design date moved to 2026-12-16 (`gen/board_info.py`): the silkscreen on both faces and the schematic's
+    title blocks, through `tools/final_checks.py` (gates as before: 1 not met, C5);
+  - every figure and render regenerated; the latency chart's copper bar 1.7 ns (it still drew 1 ns); the launch
+    figure's label off its curve;
+  - "The latency path in copper" rebuilt from `hardware/checks/fastpath_lengths.json` (it still listed the 120 mm
+    board's nets and 1.13 ns: now 1.83 ns, the antenna jacks 159 mm from the connector); the pairs table from
+    `hardware/checks/pairs.json` (the seven inputs' pairs, the demodulator's 96 and 99 mm);
+  - the decision times 4.0 to 4.1 and 4.0 to 4.6 ns, as the figure says;
+  - the DC jack: with the fan, 0.97 A typical and 1.17 A at every part's maximum (`sim/budget_max.py`), against the
+    FMC's 1 A, so the jack whenever the fan is on (the README had said "not for the radio" with the 120 mm board's
+    figures). PLAN.md, DESIGN_NOTES 10.2 and FRU_EEPROM.md brought to the same figures.
+- ORDER_NOTES: the top's third fiducial at (156, 27) (it said the 120 mm board's (108, 27)); about 410 of 830 parts
+  on the back; the stock line of 2026-12-16; three standoffs and seven holes in the hardware list (BRINGUP too).
+- The order files (`mfg/release/`, not in git) were sent to Jason to pass on.

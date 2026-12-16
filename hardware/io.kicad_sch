@@ -3,7 +3,7 @@
 	(paper "A3")
 	(title_block
 		(title "CostasLink-FMC: where the FPGA's slow lines cross into the module")
-		(date "2026-12-09")
+		(date "2026-12-16")
 		(rev "B")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_io.py from the model (gen/blocks.py): a view, not the source")

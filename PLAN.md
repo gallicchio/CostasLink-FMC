@@ -16,9 +16,10 @@ deviation is written back into it.
 >   demodulator pair, 0.5 pF across each amplifier's feedback), not fitted parts: DESIGN_NOTES 13.
 > - **No shield cans**: no room on the routed board (DESIGN_NOTES 19.3, Jason's agreement in Prompt 52).
 > - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
-> - **The back face over the carrier carries chips** (351 of the 694 parts are on the back, the clock buffer and the
+> - **The back face over the carrier carries chips** (about 410 of the 830 parts are on the back, the clock buffer and the
 >   transmit reference's switch among them), not passives alone: DESIGN_NOTES 17.9, 18.5; `docs/ORDER_NOTES.md`.
-> - **Power** (3.8): 853 mA from 12 V typical, 10.2 W; 1.02 A with every part at its maximum (`sim/budget_max.py`).
+> - **Power** (3.8): 893 mA from 12 V typical without the fan, 974 mA and 11.7 W with it; 1.07 and 1.17 A with every
+>   part at its maximum (`sim/budget_max.py`): a fully used card runs from its DC jack (DESIGN_NOTES 10.2).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
 > - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
 > - **The turnaround** is estimated at 9 to 10 ns (README; 8 to 9 before D+2 lengthened the board), inside requirement 10's 15 ns.
@@ -307,9 +308,9 @@ The reference's copper is kept away from the transmit baseband (measured, row 5:
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
 an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 2.1 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
-own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **853 mA at 12 V, 10.2 W** (0.9 A and 10.8 W
-when this was written, before every part was chosen); 1.02 A with every part at its maximum (`sim/budget_max.py`);
-with a fan on J1400, 0.93 and 1.12 A; against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
+own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **974 mA at 12 V, 11.7 W** with D+2's inputs
+and outputs and the fan on J1400 (893 mA without it; 853 mA and 10.2 W before D+2); 1.07 A with every part at its
+maximum, 1.17 A with the fan (`sim/budget_max.py`); against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
 
 Rev A drew 1.37 A at 5 V with everything on (measured), 6.9 W.
 

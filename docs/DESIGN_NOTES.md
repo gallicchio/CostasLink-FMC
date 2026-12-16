@@ -394,7 +394,8 @@ for a module's heat is 10 W, which D+2 is over.
 * The figure does not count the outputs' load. Six outputs held high into 50 ohm add 0.58 A at 5 V, about 0.3 A at
   12 V. As pulses, their average is small.
 
-* By typical figures it fits the 1 A with 15 % to spare; by maximum figures it will not. The FMC's eFuse is
+* By typical figures it fits the 1 A, with 11 % to spare without a fan and 3 % with one (893 and 973 mA,
+  `sim/budget_max.py`, D+2; 15 % before D+2); by maximum figures (1.07 and 1.17 A) it will not. The FMC's eFuse is
   therefore set to trip at about 1.25 A, as protection against a fault, not at 1.0 A, where it would trip in
   normal use. The carriers in the lab feed their FMC 12 V from their own 12 V input, so 1.1 A harms nothing; it
   is over what the standard promises, and the module says so in its status.

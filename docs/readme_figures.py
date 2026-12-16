@@ -338,7 +338,7 @@ LEGS = [  # (leg, rev A (lo, hi) ns, this board (lo, hi) ns): docs/research/LATE
     ("FPGA, pin to pin", (5.0, 6.25), (2.6, 3.0)),
     ("transmit drive into the modulator", (2.4, 2.4), (0.3, 0.3)),
     ("transmit RF, modulator to jack", (0.5, 0.5), (0.9, 0.9)),
-    ("traces and connector", (1.0, 1.5), (1.0, 1.0)),
+    ("traces and connector", (1.0, 1.5), (1.7, 1.7)),     # the 168 mm board: 1.83 ns of copper as routed (D+2)
 ]
 
 
@@ -435,8 +435,8 @@ def launch():
     worst = s11[band].max()
     ax.text(7.95, s11_th[np.argmin(abs(f - 7.95))] - 1.4, "through-hole SMA, as rev A:\nits stub, %.1f pF" % rep["C_pF"],
             fontsize=8.8, color=INK2, ha="right", va="top")
-    ax.text(5.45, -29.5, "end launch, six inner planes voided:\nworse than %.1f dB nowhere in 4.9-6.0 GHz" % worst,
-            fontsize=8.8, color=INK, ha="center", va="top")
+    ax.text(6.15, -25.0, "end launch, six inner planes voided:\n%.1f dB at worst in 4.9-6.0 GHz" % worst,
+            fontsize=8.8, color=INK, ha="left", va="top")
     ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="end launch (this board)"),
                        plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)), label="through-hole SMA (rev A's kind)")],
               loc="lower right", fontsize=9)

@@ -30,12 +30,12 @@ What the order page asks, and what this board needs:
 
 | option | set to | why |
 |---|---|---|
-| assembly side | both sides | 351 of the 694 parts are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 108, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 | the back carries 351 parts |
+| assembly side | both sides | about 410 of the 830 parts are on the back, the FMC connector among them |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 (`gen/floorplan.py` FIDUCIALS) | the back carries about 410 parts |
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
-| parts | every part is in JLCPCB's stock for two boards (2026-11-26); re-check the few with little stock at the order (`docs/TO_FETCH.md` item 18: the 68 ohm arrays) | |
+| parts | every part is in JLCPCB's stock for two boards (2026-12-16, `CODE_CHECK.txt`); re-check the few with little stock at the order, the PA (U770, PMA3-83MP+: 2 left) above all | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
 | consigned parts | none | |
@@ -48,8 +48,8 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 | what | how many | for |
 |---|---|---|
 | M2.5 x 10 mm hex standoffs, female-female, 5 mm across flats at most | 4, if the carrier's FMC site has none | the FMC's four holes (the standard's 10 mm stack) |
-| M2.5 male-female hex standoffs in a few lengths (5, 6, 8, 10 mm), and M2.5 washers | enough to build two posts of the measured length | the module's two far holes (H5, H6) to the base plate: the length depends on the carrier |
-| M2.5 x 5 or 6 mm screws, pan or socket head | 12 | the six holes, top and bottom |
+| M2.5 male-female hex standoffs in a few lengths (5, 6, 8, 10 mm), and M2.5 washers | enough to build three posts of the measured length | the overhang's three holes (H5, H6 at the far edge, H7 in the middle) to the base plate: the length depends on the carrier |
+| M2.5 x 5 or 6 mm screws, pan or socket head | 14 | the seven holes, top and bottom |
 | a flat base plate, larger than the carrier and the module | 1 per bench station | the carrier and the module's far end on one surface |
 | a 60 to 80 mm 12 V PC fan | 1 | J1400 (Prompt 63) |
 

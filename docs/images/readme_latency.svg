@@ -1280,8 +1280,8 @@ z
    </g>
    <g id="patch_20">
     <path d="M 172.781 325.906047 
-L 208.493 325.906047 
-L 208.493 313.280067 
+L 233.4914 325.906047 
+L 233.4914 313.280067 
 L 172.781 313.280067 
 z
 " clip-path="url(#p86071a09e9)" style="fill: #257de0"/>
@@ -2455,12 +2455,26 @@ z
     </g>
    </g>
    <g id="text_36">
-    <!-- 1 ns -->
-    <g style="fill: #666666" transform="translate(212.77844 321.827042) scale(0.086 -0.086)">
+    <!-- 1.7 ns -->
+    <g style="fill: #666666" transform="translate(237.77684 321.827042) scale(0.086 -0.086)">
+     <defs>
+      <path id="DejaVuSans-1a" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#DejaVuSans-14"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(63.625 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(95.40625 0)"/>
-     <use xlink:href="#DejaVuSans-56" transform="translate(158.78125 0)"/>
+     <use xlink:href="#DejaVuSans-11" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-1a" transform="translate(95.40625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(190.8125 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(254.1875 0)"/>
     </g>
    </g>
    <g id="legend_1">

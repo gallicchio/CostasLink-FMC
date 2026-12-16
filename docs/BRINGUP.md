@@ -67,8 +67,8 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
 - **Three M2.5 standoffs from the module's overhang to the plate.** H5 and H6 are 3.5 mm in from the far edge and
   42.5 mm apart: H5 between TX OUT and REF IN, H6 between REF OUT and RX IN. H7 is in the middle of the overhang
   (Prompt 85), at (104.5, 50.5) in the table below: south of OUT4's and OUT5's jacks, 39 mm past the FMC's holes. They are 2.7 mm, plated and
-  grounded, like the FMC's four, so the same screws and standoffs fit all six. Nothing stands within 3.2 mm of either
-  on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all six holes,
+  grounded, like the FMC's four, so the same screws and standoffs fit all seven. Nothing stands within 3.2 mm of either
+  on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all seven holes,
   on both faces, no copper but ground within 3.2 mm of the centre (a DRC rule), so a standoff's corner, a screw's head
   or a washer up to 6 mm bears on solder mask over ground or bare board, never over another net.
 - **The standoff's length is measured, not assumed**: the height of the module's underside above the plate at its far

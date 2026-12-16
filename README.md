@@ -103,9 +103,11 @@ an antenna. One software switch turns them all off, for the optics lab.
 | ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
 
 **When to plug in the DC jack.**
-- **Not for the radio.** It runs from the carrier's 12 V alone: 853 mA typical, 1.02 A with every part at its
-  maximum; with a fan of 0.08 A on its header, 0.93 and 1.12 A (`sim/budget_max.py`), against the 1 A the FMC standard asks every carrier to supply (none of the three carriers' guides gives
-  a figure of its own; the module's fuse trips at 1.25 A).
+- **For the radio, when the fan is on its header.** From the carrier's 12 V alone the card draws 893 mA typical
+  and 1.07 A with every part at its maximum; with the 0.08 A fan its cooling needs, 0.97 and 1.17 A
+  (`sim/budget_max.py`). The FMC standard asks every carrier for 1 A (none of the three carriers' guides gives a
+  figure of its own), and the module's fuse trips at 1.25 A. On the carrier alone it runs on typical figures, with
+  no margin once the fan is on; a supply in the jack takes the carrier's 12 V out of the question.
 - **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
   0.5 A, up its cable, for an amplifier at the dish. That DC comes from the jack alone: two such feeds are more than
   any FMC supplies. Without a supply in the jack the feeds stay off.
@@ -169,34 +171,36 @@ Each leg measured pin to pin through the routed copper, vias included
 | leg | its longest net | length | vias | delay |
 |---|---|---:|---:|---:|
 | demodulator to its 22 ohm back-termination | DEM_QLO_S | 1 mm | 0 | 0.01 ns |
-| 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 50 mm | 2 | 0.37 ns |
+| 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 98 mm | 2 | 0.71 ns |
 | amplifiers to their output resistors | Q_AMPP | 2 mm | 0 | 0.01 ns |
 | output resistors to the window comparators | I_OUTP | 8 mm | 0 | 0.05 ns |
-| comparators to the FMC (LVDS pairs) | QW3_P | 16 mm | 1 | 0.11 ns |
+| comparators to the FMC (LVDS pairs) | QW3_P | 18 mm | 1 | 0.12 ns |
 | FMC to the transmit drive's resistor arrays (pairs, on the back) | TXQ1_N | 62 mm | 0 | 0.38 ns |
-| arrays, joined node and divider into the modulator | TXI_JP | 33 mm | 2 | 0.25 ns |
-| **turnaround's copper, RX to TX** | | | | **1.13 ns** |
-| detector inputs to their comparators | DETB_JACK | 23 mm | 1 | 0.15 ns |
-| detector comparators to the FMC | DET_B_P | 20 mm | 1 | 0.13 ns |
-| FMC to the trigger drivers | TRIG2 | 61 mm | 3 | 0.46 ns |
-| trigger drivers to the jacks | TRIG3_JACK | 13 mm | 2 | 0.11 ns |
+| arrays, joined node and divider into the modulator | TXI_JP | 81 mm | 2 | 0.59 ns |
+| **turnaround's copper, RX to TX** (the receive leg, and the slowest transmit pair whole) | | | | **1.83 ns** |
+| input jacks to their comparators | IN1_JACK | 23 mm | 1 | 0.15 ns |
+| input comparators to the FMC (LVDS pairs) | IN3_N | 113 mm | 2 | 0.82 ns |
+| FMC to the output drivers, through their level translators | OUT5 | 113 mm | 5 | 0.81 ns |
+| output drivers to the jacks | OUT4_JACK | 8 mm | 0 | 0.05 ns |
 
-Taken pair by pair, the slowest transmit pair is 0.58 ns from the connector to the modulator's pin. The antenna jacks
-are 111 mm from the connector, and distance is most of what is left.
+The receive leg is 0.90 ns. Taken pair by pair, the slowest transmit pair is 0.93 ns from the connector to the
+modulator's pin. The antenna jacks are 159 mm from the connector, at the far end of the board from it, and distance
+is most of what is left: the board was lengthened by 48 mm for the inputs and outputs (`docs/IO_OPTIONS.md`).
 
 Every differential pair is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
 pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](sim/pair_xsec.py)):
 
 | pairs | where | each pair's two legs |
 |---|---|---|
-| the FPGA's 8 transmit pairs | one bus on the back, no via, 53 to 62 mm, into four 68 ohm resistor arrays beside the modulator | equal to 0.00 mm |
-| the 9 window and sign comparators' and the 4 detectors' | on the top over the connector, one via pair each, 11 to 20 mm | equal to 0.00 mm |
-| the demodulator's I and Q | between planes, back-terminated at the chip, 48 and 50 mm | equal to 0.00 mm |
+| the FPGA's 8 transmit pairs | one bus on the back, no via, 53 to 62 mm, into four 68 ohm resistor arrays; each axis's joined line then runs 75 to 81 mm to the modulator | equal to 0.00 mm |
+| the 9 window and sign comparators' | on the top over the connector, one via pair each, 11 to 18 mm | equal to 0.00 mm |
+| the 7 inputs' comparators' | to the connector, one or two via pairs each, 19 to 113 mm | within 0.013 mm |
+| the demodulator's I and Q | between planes, back-terminated at the chip, 96 and 99 mm | equal to 0.00 mm |
 | the reference clock to the carrier | on the back, no via, 16 mm | equal to 0.00 mm |
 | the two LOs, synthesizer to mixer | on the top through their series capacitors | within 0.03 mm (0.3 degrees at 5.8 GHz) |
 
 100 ohm between the legs either way: 0.15 mm tracks 0.15 mm apart outside, 0.12 mm 0.20 mm apart between planes; 68 to
-97 % of each pair runs at that gap ([`tools/pair_check.py`](tools/pair_check.py)). Each axis's four pairs join in a
+98 % of each pair runs at that gap ([`tools/pair_check.py`](tools/pair_check.py)). Each axis's four pairs join in a
 35 ohm line, the impedance of the four in parallel, so a step reaches the modulator once ([`sim/tx_line.py`](sim/tx_line.py)).
 
 ## What it costs to build
@@ -235,8 +239,8 @@ once I and Q settle inside its windows. Simulated through the board's own chains
   the 5 x 5 34). Sixteen noisy runs a message are drawn faintly round each path.
 
 Each axis's four transmit pairs reach its divider within 0.025 ns of each other (I about 0.03 ns after Q), so little
-of a path's shape is skew. The 3 x 3 grid's messages are decided 3.6 to 3.7 ns after the first pair switches, the
-5 x 5 grid's in 3.6 to 4.2 ns. Paths to off-axis points
+of a path's shape is skew. The 3 x 3 grid's messages are decided 4.0 to 4.1 ns after the first pair switches, the
+5 x 5 grid's in 4.0 to 4.6 ns. Paths to off-axis points
 cross other windows on the way, so the gateware decides when both axes have settled. Not modelled: quadrature errors,
 the loop's phase noise, the PA's compression (`docs/readme_figures.py`, `iq_trajectories`). Rev A's measured
 constellations are in [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
