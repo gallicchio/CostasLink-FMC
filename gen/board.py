@@ -1279,7 +1279,8 @@ def main():
         import copper
         import tidy
         copper.build(board, fps, data)
-        if os.environ.get("COSTASLINK_PLANNED") or os.environ.get("COSTASLINK_FASTONLY") == "1":
+        if os.environ.get("COSTASLINK_PLANNED") or os.environ.get("COSTASLINK_FASTONLY") == "1" \
+                or os.environ.get("COSTASLINK_STOP_AT"):
             board.Save(OUT_PCB)
             print("board: planned copper saved for tools/freeroute.py -> %s" % os.path.relpath(OUT_PCB, ROOT))
             return 0

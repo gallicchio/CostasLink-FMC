@@ -616,19 +616,59 @@
       },
       {
         "netclass": "RF",
-        "pattern": "DETA_DIV"
+        "pattern": "IN0_JACK"
       },
       {
         "netclass": "RF",
-        "pattern": "DETA_JACK"
+        "pattern": "IN0_TAP"
       },
       {
         "netclass": "RF",
-        "pattern": "DETB_DIV"
+        "pattern": "IN1_JACK"
       },
       {
         "netclass": "RF",
-        "pattern": "DETB_JACK"
+        "pattern": "IN1_TAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN2_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN2_TAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN3_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN3_TAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN4_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN4_TAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN5_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN5_TAP"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN6_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "IN6_TAP"
       },
       {
         "netclass": "RF",
@@ -648,11 +688,35 @@
       },
       {
         "netclass": "RF",
-        "pattern": "PPS_JACK"
+        "pattern": "OUT0_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "OUT1_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "OUT2_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "OUT3_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "OUT4_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "OUT5_JACK"
       },
       {
         "netclass": "RF",
         "pattern": "REFIN_JACK"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "REFIN_TAP"
       },
       {
         "netclass": "RF",
@@ -721,22 +785,6 @@
       {
         "netclass": "RF",
         "pattern": "ST_SW"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "TRIG0_JACK"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "TRIG1_JACK"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "TRIG2_JACK"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "TRIG3_JACK"
       },
       {
         "netclass": "RF",
@@ -816,35 +864,59 @@
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_A_HI_N"
+        "pattern": "IN0_N"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_A_HI_P"
+        "pattern": "IN0_P"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_A_N"
+        "pattern": "IN1_N"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_A_P"
+        "pattern": "IN1_P"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_B_HI_N"
+        "pattern": "IN2_N"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_B_HI_P"
+        "pattern": "IN2_P"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_B_N"
+        "pattern": "IN3_N"
       },
       {
         "netclass": "Pair",
-        "pattern": "DET_B_P"
+        "pattern": "IN3_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN4_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN4_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN5_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN5_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN6_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "IN6_P"
       },
       {
         "netclass": "Pair",

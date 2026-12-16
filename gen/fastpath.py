@@ -15,7 +15,9 @@ What is laid, in this order (build() in gen/copper.py calls lay() first of all):
 
 Each function returns its report lines; lengths() gives every laid pair's two legs for tools/pair_check.py.
 """
+import json
 import math
+import os
 
 import floorplan as F
 import router as RR
@@ -685,6 +687,70 @@ def adc(R, board, B):
                    "to the 1.5 pF" % (name, net_n, net_s, tot[net_n], abs(tot[net_n] - tot[net_s])))
     REPORT.extend(rep)
     return "the ADC's two inputs as pairs from east of the amplifiers to the converter", rep
+
+
+# ---- D+2's five slower inputs' pairs (IN2 to IN6) ----------------------------------------------------------------
+W_IN, G_IN = 0.12, 0.20             # inside: 100 ohm between the legs (sim/pair_xsec.py; tools/pair_check.py GAP_FOR)
+# the comparator's end: a pair of vias 0.70 mm apart, 1.0 mm west of the output pins (pins 1 and 8, 1.9 mm apart on
+# the chip's two rows), each pin's stub 0.4 mm west and then 45 degrees in to its via. (First drawn as the fan-out's
+# own stubs, 0.975 mm out from each pin: the vias then stood 3.85 mm apart, and at IN2 the legs had no room to close
+# before H3, at IN3 before IN2's jack's legs. 1.0 mm west the vias clear the -2.5 V capacitor under the chip's west
+# end, gen/floorplan.py _cmp2.)
+CMP_VIA_X, CMP_VIA_DY, CMP_STUB_X = 1.0, 0.35, 0.4
+INPUT_PAIRS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "input_pairs.json")
+
+
+def input_ends(board, B, k):
+    """IN<k>'s four vias: its comparator's P and N pin vias, and its two FMC pads' (P south of N at both ends)"""
+    ref, jp, jn = F.INPUT_PAIRS[k]
+    pin = {q.GetNumber(): (q.GetNetname(), B(q.GetPosition())) for q in board.FindFootprintByReference(ref).Pads()}
+    (np_, p1), (nn_, p8) = pin["1"], pin["8"]
+    assert np_ == "IN%d_P" % k and nn_ == "IN%d_N" % k, (ref, np_, nn_)
+    assert abs(p1[0] - p8[0]) < 1e-3 and p1[1] > p8[1], (ref, p1, p8)          # P (pin 1) south of N, the west end
+    cp = {q.GetNumber(): (q.GetNetname(), B(q.GetPosition())) for q in board.FindFootprintByReference("J101").Pads()}
+    assert cp[jp][0] == np_ and cp[jn][0] == nn_, (k, cp[jp], cp[jn])
+    xv, yc = p1[0] - CMP_VIA_X, (p1[1] + p8[1]) / 2
+    vp, vn = (xv, yc + CMP_VIA_DY), (xv, yc - CMP_VIA_DY)
+    stub = lambda p, v: [p, (p[0] - CMP_STUB_X, p[1]), v]                     # noqa: E731
+    assert abs((p1[0] - CMP_STUB_X - xv) - (p1[1] - vp[1])) < 1e-6           # 45 degrees
+    return dict(P=np_, N=nn_, p1=p1, p8=p8, vp=vp, vn=vn, sp=stub(p1, vp), sn=stub(p8, vn), jp=cp[jp][1], jn=cp[jn][1])
+
+
+def inputs(R, board, B, legs=True):
+    """D+2's five slower inputs' LVDS pairs, each from its comparator to the FMC as a pair (0.12 mm legs 0.20 mm apart)
+    on its layer (floorplan INPUT_PAIR_LAYER): the comparator's output pins (1 and 8, on opposite rows of the 2 x 2 mm chip) each by a stub on the top
+    to one of a pair of vias west of them (CMP_VIA_X), a via in each of its two FMC pads, and between them the two
+    legs, the planned centre line (gen/input_pairs.json) offset 0.16 mm each way. The legs close to the pair at 45
+    degrees from the comparator's vias, 0.70 mm apart, and open at 45 degrees to the pads' vias, 1.27 mm apart; the
+    centre line leaves the comparator and reaches the connector heading west, so P (south at both ends) keeps its
+    side. legs=False lays the vias and
+    stubs only: the board tools/one_pair.py plans the centre lines on (COSTASLINK_STOP_AT=input_pairs)."""
+    paths = {}
+    if legs and os.path.exists(INPUT_PAIRS_JSON):
+        paths = {int(k): v for k, v in json.load(open(INPUT_PAIRS_JSON))["centre"].items()}
+    h = (W_IN + G_IN) / 2
+    rep, n = [], 0
+    for k in sorted(F.INPUT_PAIRS):
+        e = input_ends(board, B, k)
+        for net, st, v, j in ((e["P"], e["sp"], e["vp"], e["jp"]), (e["N"], e["sn"], e["vn"], e["jn"])):
+            track(R, net, "F.Cu", st, W_OUT, guard=RR.CLEAR)
+            R.via(net, *v)
+            R.via(net, *j)
+        c = paths.get(k)
+        if not c:
+            rep.append("   IN%d: vias and pin stubs only (%s)" % (k, "no centre line planned" if legs else "for the plan"))
+            continue
+        c = [tuple(q) for q in c]
+        lp = [e["vp"]] + offset(c, +h) + [e["jp"]]
+        ln = [e["vn"]] + offset(c, -h) + [e["jn"]]
+        layer = F.INPUT_PAIR_LAYER[k]
+        track(R, e["P"], layer, lp, W_IN)
+        track(R, e["N"], layer, ln, W_IN)
+        n += 1
+        rep.append("   IN%d: %.2f and %.2f mm on %s (%.3f mm between the legs), %d corners"
+                   % (k, length(lp), length(ln), layer, abs(length(lp) - length(ln)), len(c) - 2))
+    REPORT.extend(rep)
+    return "%d of %d input pairs laid as pairs" % (n, len(F.INPUT_PAIRS)), rep
 
 
 def lay(R, board, B, say):

@@ -1,4 +1,4 @@
-# Handoff: where rev B stands, for the next agent (2026-12-15)
+# Handoff: where rev B stands, for the next agent (2026-12-16)
 
 Start here, then read the files under "Read first".
 
@@ -6,23 +6,22 @@ Start here, then read the files under "Read first".
 
 - **The board is CostasLink-FMC rev B**: an FMC module, one radio link (receive and transmit at 5 to 6 GHz),
   eight layers (JLCPCB's JLC08161H-7628), 68.5 mm wide. "Rev A" means the earlier CostasLink-PYNQ-Z2 board only.
-- **Its I/O is being changed to D+2 (Prompt 83), and the board is being laid out again at 168 mm** (it was 120):
+- **Its I/O is D+2 (Prompt 83), and the board has been laid out again at 168 mm** (it was 120):
   seven single-threshold inputs (IN0 to IN6; IN2 is the 1 pps), six single-ended outputs (OUT0 to OUT5), REF IN
   through a single-threshold front end, PCB-set hysteresis on every comparator (Prompt 84). `docs/IO_OPTIONS.md`
   says how D+2 was chosen and what it cost (48 mm, about 0.68 ns for the turnaround and for a link).
   - Done: the schematic and model (commit 09dd42a); the floorplan, placement and planned copper (bb0e9b2); the docs
     (f1276ac and after: DESIGN_NOTES 8, 9, 10.2, 12 to 14; PLAN.md; OPTICS_IO.md; BRINGUP.md; ORDER_NOTES.md).
-  - The first full route, `build/d2r2`, left ten nets in pieces. The causes and fixes are in `CLAUDE_CODE_CHAT.md`
-    after Prompt 86: a tidy bug, three resistors spilled by the legalizer, and IN2 and IN3 crowded into the old end.
-    IN2 and IN3 now stand along the receive side's edge.
-  - Running or next: the full route `build/d2r3` (its PID is in `build/trial_pids.txt`, about 4 hours), then the hand repairs
-    (`tools/hand_repair.py` is written for capF8's copper: U790's three repairs sit 48 mm east now, and its
-    3V3_A list is searched again for each route), then `tools/final_checks.py` on the trial board, then the
-    renders, the README's copper and latency figures, the cost (`mfg/cost_estimate.py`) and the release.
-- **`hardware/CostasLink-FMC.kicad_pcb` is still capF8, the 120 mm board** with the old I/O: it no longer matches
-  the schematic. Until a D+2 route passes the gates, nothing in `mfg/release/` is current.
-- **On capF8 every release gate was met but C5**: the receive chain as laid is 1.7 dB short of the makers' circuits
-  at 5.15 GHz (`docs/DESIGN_NOTES.md` 19.1 "C5, searched"). The band leaves the RF lines as they were.
+  - Routed: `build/d2r6` (2026-12-16, 2 h 46 min, with the analog rails' trunks on In4), repaired by
+    `tools/hand_repair.py` into `build/d2r6h`. **`hardware/CostasLink-FMC.kicad_pcb` is now that board**, the 168 mm
+    D+2 board, copied in by `tools/final_checks.py`; `mfg/release/` was written from it.
+  - The routes before it (d2r2, d2r3, d2r5) and what each taught are in DESIGN_NOTES 19.9 and `CLAUDE_CODE_CHAT.md`.
+- **On d2r6h every release gate is met but C5**: the receive chain as laid is 1.7 dB short of the makers' circuits
+  at 5.20 GHz (`docs/DESIGN_NOTES.md` 19.1 "C5, searched"), the same figures as on every board since capF8.
+  - Two gates were corrected on 2026-12-16 (DESIGN_NOTES 19.9): `tools/rail_drop.py` gives each island of a pour its
+    own node (it had joined all of a rail's pour on a layer; with each island apart, seven pins on N2V5, VADJ and 2V5
+    were over, on this board and so on the boards before it; four feeders and a widened link fixed them); `tools/pair_check.py` gives the jacks' pulse lines a fast net's 2.5 mm to a ground via.
+  - The turnaround's estimate is now about 9 to 10 ns: the latency path's copper is 1.83 ns on the 168 mm board.
 - **The next step after the route is still the JLCPCB order, and it waits on Jason** (below).
 
 ## Read first
@@ -69,8 +68,8 @@ Start here, then read the files under "Read first".
 | every release gate on the shipped board, summarised at the end | `python3 tools/final_checks.py` | about 8 min |
 | the same on a trial board (copies it into `hardware/` first) | `python3 tools/final_checks.py build/<trial>/CostasLink-FMC.kicad_pcb` | about 8 min |
 | a planning-only board (placement and planned copper; run before every long route) | `COSTASLINK_PLANNED=1 COSTASLINK_OUT=build/<name> python3 gen/board.py` | minutes |
-| a full route from scratch | `COSTASLINK_OUT=build/<name> nice -n 19 ionice -c 3 python3 gen/board.py` | about 4 h at 168 mm (1 h at 120) |
-| the hand repairs after a route (U790_TADJ always comes out in pieces) | `python3 tools/hand_repair.py build/<name>/CostasLink-FMC.kicad_pcb` | seconds |
+| a full route from scratch | `COSTASLINK_OUT=build/<name> nice -n 19 ionice -c 3 python3 gen/board.py` | about 3 h at 168 mm (1 h at 120) |
+| the hand repairs of build/d2r6 (written for its copper alone) | `python3 tools/hand_repair.py build/d2r6/CostasLink-FMC.kicad_pcb build/d2r6h/CostasLink-FMC.kicad_pcb` | seconds |
 | the README's figures, renders and schematic PDF | `python3 docs/readme_figures.py` | minutes |
 | the carrier loop's simulation and its figures | `~/.local/micromamba/envs/em/bin/python sim/lock/carrier_loop.py` | minutes |
 
@@ -78,9 +77,11 @@ Start here, then read the files under "Read first".
   `tools/final_checks.py` does.
 - After any route, check what the route report says is in pieces (`build/<name>/route_report.txt`). Then run the
   hand repairs, then `tools/final_checks.py` with the trial's board.
-- `tools/hand_repair.py` is written for one route's copper. Its 3V3_A widening list is searched again for each
-  route; DESIGN_NOTES 19.8 says how. The scratch scripts that searched it on capF8 are kept on the build machine in
-  `build/capF8/widen_search/` (not in git; its `NOTES.txt` gives the steps).
+- `tools/hand_repair.py` is written for one route's copper: build/d2r6's. A new route needs new repairs. They were found
+  with `tools/one_net.py` (one net on a 0.05 mm grid, on `tools/board_geometry.py`'s export; it reports which layer
+  refuses a via when there is no path). The scratch geometry, routes and helper scripts are on the build machine in
+  `build/d2r6/fix/` (not in git). Two habits that paid: route first the nets walled in at their pins; widen the
+  planned pairs' copper by 0.16 mm a side in the exported geometry, so that a repair keeps pair_check's 0.25 mm.
 
 ## Open, in order
 
@@ -108,13 +109,16 @@ Start here, then read the files under "Read first".
      with a low threshold exceeds it (DESIGN_NOTES 8).
    - The overhang is now 91.5 mm: a third standoff hole, H7, was added in its middle (Prompt 85), and BRINGUP.md
      section 2 says where a printed holder can push under the jacks (Prompt 86).
-2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
-   2026-12-10. Two boards need 2.
+2. **The ADL5380 demodulator (U850, LCSC C579152)**: none in stock at JLCPCB on 2026-12-08 and 2026-12-10; **10 on
+   2026-12-16**. Two boards need 2.
    - Jason decides at the order between JLCPCB's global sourcing and consigned parts.
    - The alternatives searched are in `docs/ORDER_NOTES.md` "Before paying": nothing in stock fits without laying
      out the receive section again.
-3. **The PA PMA3-83MP+ (U770, C5445183): 13 at JLCPCB on 2026-12-10**, down from 33 the day before (one a board).
-   Tell Jason if it keeps falling.
+3. **The PA PMA3-83MP+ (U770, C5445183): 2 at JLCPCB on 2026-12-16** (13 on 2026-12-10, 33 the day before; one a
+   board). Two boards take the last two. Jason was told on 2026-12-16.
+   - **Two loop-filter capacitors are short too** (2026-12-16): C512 and C532, 6n8 C0G 2 % (C3856821), 4 in stock;
+     C513 and C533, 160p C0G 1 % (C1864374), 6 in stock. JLCPCB's minimum buy is larger than the stock. A 5 % 160p
+     (C576706, 8347) is in stock; any looser part needs `sim/lock` run again. Or consign them.
 4. **C5**, the one gate not met. Retuning the match needs the makers' measured S-parameters for the PE43711 and the
    ADL5375-05 (`docs/TO_FETCH.md` item 20; DESIGN_NOTES S6). The search over the fitted parts' values found no
    receive part that helps by more than 0.1 dB.

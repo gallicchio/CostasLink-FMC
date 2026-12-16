@@ -120,10 +120,10 @@ Probe at least:
 - **The LO polarity swap** (`gen/blocks2.synth`): both LO pairs are wired + to − so they do not cross. That turns I and Q
   both over on receive and the carrier by 180° on transmit. Confirm nothing downstream depends on the absolute sign:
   the sign comparators (SGN_I), the window thresholds, the gateware's decision table, rev A's calibration data.
-- **The 8 to 9 ns estimate.** Add up the turnaround with the routed copper (`python3 tools/fastpath_lengths.py`, the longest
+- **The 9 to 10 ns estimate.** Add up the turnaround with the routed copper (`python3 tools/fastpath_lengths.py`, the longest
   pin-to-pin delay of each leg), the parts' data-sheet delays (group delays of the RF parts, the THS4541's, the
   TLV3801's at the real overdrive, the drive network's RC into the modulator) and Vivado's FPGA figures. Where does it
-  land against the README's 8 to 9 ns, and which single change would take the most off it?
+  land against the README's 9 to 10 ns, and which single change would take the most off it?
 - Requirements that are not numbers, and numbers with no bench test.
 - `docs/EXPERIMENT_SETUP.md`: is anything wrong, missing or unsafe in how the stations, synchronization, calibration
   and latency measurement are to be done?

@@ -323,7 +323,7 @@ def block():
     box(57, 28, 22, 6.5, "detectors in, triggers out", None)
     box(33, 28, 17, 6.5, "10 MHz, 1 pps in", None)
     box(116, 28, 15.5, 9, "self-test path", "TX into RX")
-    ax.text(85, 6.2, "The latency path in blue: about 8 to 9 ns from the RX jack to the TX jack (estimate; rev A measured "
+    ax.text(85, 6.2, "The latency path in blue: about 9 to 10 ns from the RX jack to the TX jack (estimate; rev A measured "
             "20.4 to 25). Loops, levels and thresholds run beside it, never in it.", ha="center", va="center",
             fontsize=8.6, color=INK2)
     _save(fig, "readme_block")
@@ -364,7 +364,7 @@ def latency():
     ax.set_xlim(0, 15); ax.set_xlabel("ns")
     ax.grid(axis="y", visible=False)
     ax.set_title("Where the turnaround goes: RX jack to TX jack, leg by leg")
-    _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 8 to 9 ns")
+    _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 9 to 10 ns")
     ax.text(11.6, y[1] + hb / 2 + 0.02, "rev A's edge was twice\nits model: the largest\nunknown, measured first",
             fontsize=8.2, color=INK2, ha="left", va="center")
     from matplotlib.patches import Patch

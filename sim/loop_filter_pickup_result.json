@@ -2,33 +2,13 @@
  "rows": [
   {
    "node": "CP",
-   "neighbour": "3V3_PLL_TX, 5.8 mm alongside at -0.18 mm on In5.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.173,
-   "note": "CP_TX, as routed",
-   "edge_phase_deg": 11.57,
-   "edge_tune_uV": 503.4,
-   "ripple_30mV_1p5MHz_dBc": -78.0,
-   "clock_3V3_25MHz_dBc": -89.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "3V3_D, 5.0 mm alongside at -0.20 mm on In5.Cu (a supply: its ripple)",
-   "cc_pF": 0.148,
-   "note": "CP_TX, as routed",
-   "edge_phase_deg": 9.92,
-   "edge_tune_uV": 432.0,
-   "ripple_30mV_1p5MHz_dBc": -80.0,
-   "clock_3V3_25MHz_dBc": -90.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "3V3_PLL_TX, 3.4 mm alongside at 0.18 mm on B.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.065,
-   "note": "CP_TX, as routed",
-   "edge_phase_deg": 4.37,
-   "edge_tune_uV": 190.2,
-   "ripple_30mV_1p5MHz_dBc": -87.0,
-   "clock_3V3_25MHz_dBc": -97.0
+   "neighbour": "3V3_PLL_RX, 3.9 mm alongside at 0.18 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.071,
+   "note": "CP_RX, as routed",
+   "edge_phase_deg": 4.78,
+   "edge_tune_uV": 207.9,
+   "ripple_30mV_1p5MHz_dBc": -86.0,
+   "clock_3V3_25MHz_dBc": -96.0
   },
   {
    "node": "TUNE",
@@ -62,33 +42,43 @@
   },
   {
    "node": "CP",
-   "neighbour": "3V3_PLL_RX, 2.4 mm alongside at 0.23 mm on F.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.033,
+   "neighbour": "TUNE_RX, 2.2 mm alongside at 0.15 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.05,
    "note": "CP_RX, as routed",
-   "edge_phase_deg": 2.2,
-   "edge_tune_uV": 95.8,
-   "ripple_30mV_1p5MHz_dBc": -93.0,
-   "clock_3V3_25MHz_dBc": -103.0
+   "edge_phase_deg": 3.35,
+   "edge_tune_uV": 145.6,
+   "ripple_30mV_1p5MHz_dBc": -89.0,
+   "clock_3V3_25MHz_dBc": -99.0
   },
   {
    "node": "CP",
-   "neighbour": "3V3_PLL_RX, 2.0 mm alongside at 0.17 mm on In2.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.03,
-   "note": "CP_RX, as routed",
-   "edge_phase_deg": 2.03,
-   "edge_tune_uV": 88.6,
-   "ripple_30mV_1p5MHz_dBc": -93.0,
-   "clock_3V3_25MHz_dBc": -104.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "BF_TX, 1.6 mm alongside at 0.22 mm on In5.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.017,
+   "neighbour": "3V3_PLL_TX, 2.1 mm alongside at -0.17 mm on In5.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.063,
    "note": "CP_TX, as routed",
-   "edge_phase_deg": 1.12,
-   "edge_tune_uV": 48.6,
-   "ripple_30mV_1p5MHz_dBc": -99.0,
-   "clock_3V3_25MHz_dBc": -109.0
+   "edge_phase_deg": 4.21,
+   "edge_tune_uV": 183.3,
+   "ripple_30mV_1p5MHz_dBc": -87.0,
+   "clock_3V3_25MHz_dBc": -97.0
+  },
+  {
+   "node": "CP",
+   "neighbour": "N2V5, 1.9 mm alongside at -0.17 mm on In5.Cu (a supply: its ripple)",
+   "cc_pF": 0.056,
+   "note": "CP_TX, as routed",
+   "edge_phase_deg": 3.78,
+   "edge_tune_uV": 164.4,
+   "ripple_30mV_1p5MHz_dBc": -88.0,
+   "clock_3V3_25MHz_dBc": -98.0
+  },
+  {
+   "node": "CP",
+   "neighbour": "NF_RX, 1.5 mm alongside at 0.15 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.034,
+   "note": "CP_RX, as routed",
+   "edge_phase_deg": 2.3,
+   "edge_tune_uV": 100.2,
+   "ripple_30mV_1p5MHz_dBc": -92.0,
+   "clock_3V3_25MHz_dBc": -103.0
   },
   {
    "node": "TUNE",
@@ -101,34 +91,14 @@
    "clock_3V3_25MHz_dBc": -64.0
   },
   {
-   "node": "CP",
-   "neighbour": "TRIM_QP, 1.5 mm alongside at 0.12 mm on In5.Cu (a DAC's held level: steps of its codes when written)",
-   "cc_pF": 0.035,
-   "note": "CP_TX, as routed",
-   "edge_phase_deg": 2.33,
-   "edge_tune_uV": 101.4,
-   "ripple_30mV_1p5MHz_dBc": -92.0,
-   "clock_3V3_25MHz_dBc": -103.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "3V3_D, 1.4 mm alongside at 0.13 mm on B.Cu (a supply: its ripple)",
-   "cc_pF": 0.038,
-   "note": "CP_TX, as routed",
-   "edge_phase_deg": 2.51,
-   "edge_tune_uV": 109.4,
-   "ripple_30mV_1p5MHz_dBc": -91.0,
-   "clock_3V3_25MHz_dBc": -102.0
-  },
-  {
-   "node": "LF",
-   "neighbour": "VC_DAC, 1.4 mm alongside at 0.15 mm on F.Cu (a quiet analog net: millivolt steps)",
-   "cc_pF": 0.032,
-   "note": "LF_RX, as routed",
-   "edge_phase_deg": 0.33,
-   "edge_tune_uV": 9.7,
-   "ripple_30mV_1p5MHz_dBc": -127.0,
-   "clock_3V3_25MHz_dBc": -162.0
+   "node": "TUNE",
+   "neighbour": "CP_RX, 1.3 mm alongside at 0.15 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.029,
+   "note": "TUNE_RX, as routed",
+   "edge_phase_deg": 6.75,
+   "edge_tune_uV": 613.7,
+   "ripple_30mV_1p5MHz_dBc": -76.0,
+   "clock_3V3_25MHz_dBc": -62.0
   },
   {
    "node": "LF",
@@ -141,24 +111,34 @@
    "clock_3V3_25MHz_dBc": -166.0
   },
   {
-   "node": "CP",
-   "neighbour": "TUNE_RX, 0.6 mm alongside at 0.48 mm on F.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.002,
-   "note": "CP_RX, as routed",
-   "edge_phase_deg": 0.16,
-   "edge_tune_uV": 7.0,
-   "ripple_30mV_1p5MHz_dBc": -115.0,
-   "clock_3V3_25MHz_dBc": -126.0
+   "node": "LF",
+   "neighbour": "REG_TX, 0.9 mm alongside at 0.15 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.02,
+   "note": "LF_TX, as routed",
+   "edge_phase_deg": 0.21,
+   "edge_tune_uV": 6.0,
+   "ripple_30mV_1p5MHz_dBc": -131.0,
+   "clock_3V3_25MHz_dBc": -166.0
   },
   {
-   "node": "TUNE",
-   "neighbour": "CP_RX, 0.6 mm alongside at 0.48 mm on F.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.002,
-   "note": "TUNE_RX, as routed",
-   "edge_phase_deg": 0.56,
-   "edge_tune_uV": 51.1,
-   "ripple_30mV_1p5MHz_dBc": -97.0,
-   "clock_3V3_25MHz_dBc": -84.0
+   "node": "CP",
+   "neighbour": "3V3_PLL_RX, 0.8 mm alongside at 0.33 mm on In2.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.004,
+   "note": "CP_RX, as routed",
+   "edge_phase_deg": 0.25,
+   "edge_tune_uV": 11.0,
+   "ripple_30mV_1p5MHz_dBc": -111.0,
+   "clock_3V3_25MHz_dBc": -122.0
+  },
+  {
+   "node": "CP",
+   "neighbour": "3V3_PLL_TX, 0.8 mm alongside at 0.38 mm on In2.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.003,
+   "note": "CP_TX, as routed",
+   "edge_phase_deg": 0.17,
+   "edge_tune_uV": 7.5,
+   "ripple_30mV_1p5MHz_dBc": -115.0,
+   "clock_3V3_25MHz_dBc": -125.0
   },
   {
    "node": "CP",
@@ -189,26 +169,6 @@
    "edge_tune_uV": 51.1,
    "ripple_30mV_1p5MHz_dBc": -97.0,
    "clock_3V3_25MHz_dBc": -84.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "VC_DAC, 0.6 mm alongside at 0.14 mm on F.Cu (a quiet analog net: millivolt steps)",
-   "cc_pF": 0.016,
-   "note": "CP_RX, as routed",
-   "edge_phase_deg": 1.07,
-   "edge_tune_uV": 46.6,
-   "ripple_30mV_1p5MHz_dBc": -99.0,
-   "clock_3V3_25MHz_dBc": -109.0
-  },
-  {
-   "node": "CP",
-   "neighbour": "VC_SW, 0.6 mm alongside at 0.31 mm on F.Cu (a quiet analog net: millivolt steps)",
-   "cc_pF": 0.006,
-   "note": "CP_RX, as routed",
-   "edge_phase_deg": 0.37,
-   "edge_tune_uV": 16.0,
-   "ripple_30mV_1p5MHz_dBc": -108.0,
-   "clock_3V3_25MHz_dBc": -119.0
   },
   {
    "node": "CP",
@@ -252,13 +212,13 @@
   },
   {
    "node": "LF",
-   "neighbour": "BF_TX, 0.6 mm alongside at 0.20 mm on F.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.011,
+   "neighbour": "BF_TX, 0.6 mm alongside at 0.23 mm on F.Cu (the synthesizer's own quiet node or rail)",
+   "cc_pF": 0.009,
    "note": "LF_TX, as routed",
-   "edge_phase_deg": 0.11,
-   "edge_tune_uV": 3.2,
-   "ripple_30mV_1p5MHz_dBc": -137.0,
-   "clock_3V3_25MHz_dBc": -172.0
+   "edge_phase_deg": 0.09,
+   "edge_tune_uV": 2.7,
+   "ripple_30mV_1p5MHz_dBc": -138.0,
+   "clock_3V3_25MHz_dBc": -173.0
   },
   {
    "node": "LF",
@@ -269,16 +229,6 @@
    "edge_tune_uV": 0.7,
    "ripple_30mV_1p5MHz_dBc": -150.0,
    "clock_3V3_25MHz_dBc": -185.0
-  },
-  {
-   "node": "LF",
-   "neighbour": "REG_TX, 0.6 mm alongside at 0.15 mm on F.Cu (the synthesizer's own quiet node or rail)",
-   "cc_pF": 0.014,
-   "note": "LF_TX, as routed",
-   "edge_phase_deg": 0.14,
-   "edge_tune_uV": 4.1,
-   "ripple_30mV_1p5MHz_dBc": -135.0,
-   "clock_3V3_25MHz_dBc": -169.0
   },
   {
    "node": "TUNE",

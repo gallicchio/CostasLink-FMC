@@ -68,4 +68,9 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
   nothing else in stock reaches 5.8 GHz. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
   2026-12-02). On 2026-12-10 (`tools/jlc_api.py`): the PMA3-83MP+ (U770, C5445183) **13**, falling (33 the day
   before; one a board); the THS4541 42 (two a board); the FMC connector 200.
+  On 2026-12-16 (mfg/cost_estimate.py --refresh, the D+2 board): the ADL5380 **10** again; the PMA3-83MP+ **2**,
+  the two boards' need exactly; the THS4541 27; the FMC connector 156. And two capacitors of the synthesizers' loop
+  filters are short: C512 and C532, 6n8 C0G 2 % (C3856821), 4 in stock; C513 and C533, 160p C0G 1 % (C1864374), 6
+  in stock, each under JLCPCB's minimum buy. No other C0G at those tolerances is in stock; a 5 % 160p (C576706) is.
+  A looser part needs the loop simulated again (`sim/lock`); consigning the Murata parts keeps the design as it is.
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

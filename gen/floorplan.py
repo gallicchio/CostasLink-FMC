@@ -110,6 +110,11 @@ KEEP += [(103.2, 9.0, 113.4, 13.7)]
 CMP_X = 19.5
 CMP_Y = {"U907": 34.55, "U906": 37.65, "U905": 40.75, "U904": 43.85,
          "U908": 46.95, "U903": 50.05, "U902": 53.15, "U901": 56.25, "U900": 59.35}
+# Each one's supply pin 7 down through a via in its pad (d2r3, 2026-12-16): 3.1 mm apart, the 1.2 mm between two
+# chips holds one's ground pins and the next one's supply pins, and no supply pin found a via. 3V3_CMP then ran chip
+# to chip on the top and round through four layers: 275 mOhm and 50 mV from the regulator to U907, over the rails
+# gate's 250 mOhm and 40 mV. Pin 7 stands 1.0 mm from the threshold's via in pin 5; pin 6, 0.5 mm from it, has no room.
+PAD_VIAS += [(_u, "7") for _u in sorted(CMP_Y)]
 DET_X = 24.5
 # D+2: IN0 and IN1 (LA17, LA18: the detectors' timing pairs, DET_A and DET_B, until Prompt 83) in the detectors' two
 # timing places, their fast paths as those were; the qualifying comparators' two places (22.3, 25.4) are free
@@ -772,10 +777,28 @@ for _r, _xj in (("1020", JX2[0]), ("1030", JX2[1])):
     A["D" + _r] = (_xj - 13.0, JY2, 90, "F")
     A["Q" + _r] = (_xj - 7.1, JY2 - 3.1, 0, "F")
     A["R" + _r] = (_xj - 6.8, JY2, 0, "F")
+# (IN2's comparator 0.3 mm east of the rule, 2026-12-16: its pair's two vias stand 1.0 mm west of its output pins
+# (gen/fastpath.py inputs()), and at the rule's place they fell in H3's standoff foot. At 0.5 mm the placer set the
+# chip back 0.2 mm, under the 0.3 mm it reports, while its cell kept the anchor, and the threshold's via in the chip's
+# pad met C1020's pad on the back.)
+A["U1020"] = (JX2[0] - 16.3, JY2, 90, "F")
 A["Q1021"] = (JX2[0] - 7.1, JY2 - 3.1, 0, "B")
 A["Q1022"] = (JX2[0] - 7.1, JY2 + 0.8, 0, "B")
 # their thresholds' op-amp between the third expander and the outputs' regulator, north of the demodulator's lines
 A["U1021"] = (84.2, 47.0, 0, "F")
+# IN2 to IN6's LVDS pairs, laid as pairs by gen/fastpath.py inputs() after the 50 ohm lines and before any fan-out
+# (2026-12-16: left to the router, their twenty legs ran apart, 0 % coupled and up to 9 mm different, one 31 mm beside
+# SCLK at 0.10 mm). Each from a pair of vias 1.0 mm west of its comparator's pins 1 and 8 to a via in each of its FMC
+# pads; the comparator, its FMC pads P and N. The centre lines are planned by tools/plan_input_pairs.py on the board as
+# it stands when they are laid (gen/input_pairs.json).
+INPUT_PAIRS = {2: ("U1020", "H19", "H20"), 3: ("U1030", "G18", "G19"), 4: ("U1040", "G33", "G34"),
+               5: ("U1050", "H34", "H35"), 6: ("U1060", "H37", "H38")}
+# Each on In2 (between ground planes In1 and In3) but IN5, on In5: the stack's mirror of In2 (the same 0.12 mm legs
+# 0.20 mm apart are 100 ohm there, between In4's supplies and ground In6). IN4, IN5 and IN6 must all pass x 60 mm,
+# where TXI_J comes down In2 from the north edge to y 12.3 and the I/O expander U1201 and the jacks stand below it: two
+# pairs fit on In2 there (IN6 under TXI_J, IN4 between U1201 and the jacks), and IN5, which must lie between them,
+# went 17 mm round. On In5 TXQ_J runs east at y 12, north of the comparators, and leaves the way free.
+INPUT_PAIR_LAYER = {2: "In2.Cu", 3: "In2.Cu", 4: "In2.Cu", 5: "In5.Cu", 6: "In2.Cu"}
 # IN0's and IN1's feet: by their 24.9 ohm pairs (the cells of D1000 and D1010, below); the links' two in the gap
 # between their jacks, on the back
 A["Q1010"] = (28.25, 22.0, 0, "B")       # (on the top it stood in IN1's corridor from its jack: gen/board.py rf_corridors)

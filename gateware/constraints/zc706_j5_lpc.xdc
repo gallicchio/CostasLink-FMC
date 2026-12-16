@@ -42,8 +42,8 @@ set_property -dict {PACKAGE_PIN AH28  IOSTANDARD LVCMOS25} [get_ports tx_enable]
 set_property -dict {PACKAGE_PIN AH29  IOSTANDARD LVCMOS25} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN AG17  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on AG16 (FMC H5)
 set_property -dict {PACKAGE_PIN AC28  IOSTANDARD LVCMOS25} [get_ports adc_dco]   ;# the ADC's data clock (the N leg is held low on the module), FMC G2, module to carrier
-set_property -dict {PACKAGE_PIN AB29  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in4_p]   ;# single-threshold input 4, not on ZCU102 J4, FMC H34; N on AB30 (FMC H35)
-set_property -dict {PACKAGE_PIN AC29  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in5_p]   ;# single-threshold input 5, not on ZCU102 J4, FMC G33; N on AD29 (FMC G34)
+set_property -dict {PACKAGE_PIN AB29  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in5_p]   ;# single-threshold input 5, not on ZCU102 J4, FMC H34; N on AB30 (FMC H35)
+set_property -dict {PACKAGE_PIN AC29  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in4_p]   ;# single-threshold input 4, not on ZCU102 J4, FMC G33; N on AD29 (FMC G34)
 set_property -dict {PACKAGE_PIN Y26   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in6_p]   ;# single-threshold input 6, not on ZCU102 J4, FMC H37; N on Y27 (FMC H38)
 set_property -dict {PACKAGE_PIN Y30   IOSTANDARD LVCMOS25} [get_ports out4]   ;# single-ended output 4, not on ZCU102 J4, FMC G36, carrier to module
 set_property -dict {PACKAGE_PIN AA30  IOSTANDARD LVCMOS25} [get_ports out5]   ;# single-ended output 5, not on ZCU102 J4, FMC G37, carrier to module

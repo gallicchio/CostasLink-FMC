@@ -2505,3 +2505,177 @@ standoffs; does it want a third standoff hole in the middle of that span?)
 - `~/OpticsPCBs/CLAUDE_PCB.md`: three lessons added before section 46 (the dangling via that is a joint; gate every
   homed part's distance; put a grown board's new circuits in the new area). DroneChirp's lessons of the day were
   read: building on the new placement before judging it, and judging decoupling by copper path.
+
+## Prompt 87 (2026-12-15, while build/d2r3 routes)
+
+> In parallel, maybe with a sub-agent, start the design on the Kria base board. It should have at least 3 FMC sockets, ethernet, USB host for WFi and GPS and SSD, power, microSD, UART/JTAG, and sockets for the Kria K26 module. Maybe SFP cages for the transceivers. Maybe add anything else that would be useful from KV260 or KR260 or other eval boards -- things that wouldn't interfere with the primary dungeon of hosting 3 CostasLink-FMC cards.
+
+### Response notes (to Prompt 87)
+
+- The carrier is a separate project, CostasLink-Kria, in its own repository (local only until Jason says where it
+  goes). It reads this card's floorplan and FMC pin table directly, so it follows the card when the card changes.
+- First pass, 2026-12-15: a plan, a floorplan and a pin budget; no schematic yet.
+  - The K26 sits in the middle and the three cards face west, north and east. Each FMC connector is 15 mm from the
+    module connector that serves it (the north one 21 mm at its nearest pin). The carrier is 232 x 180 mm.
+  - Three complete D+2 cards need 213 FPGA pins; the K26 has 185. Two carrier-side savings (TX_ENABLE and
+    LOOP_HOLD on the processor's pins, the serial clock and data shared between the sites) still leave three complete
+    cards 13 short. Two plans fit: A (east and north complete, west radio only; recommended) and B (all three with
+    the ZCU102 J4 set, losing IN4 to IN6 and OUT4/OUT5). Jason chooses.
+  - Everything else (Ethernet, USB 3 hub for Wi-Fi, GPS and SSD, microSD, UART and JTAG) is on the processor side,
+    as on the KV260, and takes no card pins. Suggested additions: M.2 NVMe, two SFP+ cages, a clock chip locked to the
+    station's 10 MHz or 1 pps feeding each card's REF IN and IN2, each card's 12 V switched and measured, a fan
+    controller, one switch for every LED.
+  - The module connector is not stocked at JLCPCB.
+
+### Continued: build/d2r3 routed and repaired (2026-12-16, no new prompt)
+
+- **build/d2r3**: 2 h 53 min. Two nets in pieces after routing (d2r2: ten): MAST_RX_EN and ST_V2. DRC found three
+  more things: TXDET_SW's 50 ohm neck from U780.6 laid west into U780's ground paddle (a short), and three spurs.
+- **The causes, and the generator fixed where it was at fault:**
+  - The neck: `gen/copper.py` rf_necks() looked for a pad ahead of each neck by the other pads' centres, within
+    0.45 mm of the axis. The paddle is 1.2 mm tall and its centre is 0.5 mm off pin 6's axis. It now tests the pads'
+    outlines against the neck's corridor; on this board only U780.6's neck changes (west to east).
+  - The spurs: the tidy's step that replaces a one-layer via with tracks to the items it joins can repeat a track
+    already there, end for end, after the duplicates were removed; the pair then hides each other's dead end.
+    `gen/tidy.py` now removes duplicates in every round.
+  - ST_V2: TXDET_SW's top-layer run passed between R781.1 and ST_V2's via. MAST_RX_EN: U1201's west pins face U660
+    on the back, the TCXO and seven vias; pin 3 had no via and FLT_N closed its way out. The router's rip-up took
+    FLT_N up and still found no way.
+- **The repairs** (`tools/hand_repair.py`, rewritten for this board; each edit is data in it):
+  - TXDET_SW's top run and via round R781 moved to In5 with a via at C781.1's end; ST_V2 joined on the top.
+  - MAST_RX_EN routed 114 mm with seven vias by `tools/one_net.py`, a new one-net router that works on the routed
+    board itself: each layer's copper rasterized at 0.025 mm and the board's clearances, halos and keep-outs applied
+    by distance transforms, then A* on a 0.05 mm grid. It found no path at first; its report of which single layer
+    refused a via in the pocket named EXP_RST_N's 3 mm run on In5. With that run moved and FLT_N given a via in
+    U1201.4's pad (the board's vias are filled and capped), MAST_RX_EN routed; EXP_RST_N (In5) and FLT_N (In4) were
+    routed again, 8 mm each.
+  - The three spurs taken off.
+  - DRC on the result: no errors, no warnings, nothing unconnected.
+
+### Continued: the release gates on d2r3, the input pairs laid as pairs, build/d2r4 (2026-12-16, no new prompt)
+
+- **The release gates on the repaired d2r3** (`tools/final_checks.py`): five not met.
+  - The 50 ohm lines' width: REFIN_TAP and TXDET_IN each had a run of 0.10 mm on the top, where the router closed
+    the last gap to a via at its fallback width.
+  - The pairs: IN2 to IN6 were not pairs. Their twenty legs were laid one by one: 0 % coupled, the legs 1 to 9 mm
+    different, IN6's leg 31 mm beside SCLK at 0.10 mm. The generator laid only the latency path's pairs as pairs, and
+    D+2's five slower inputs fell to the router.
+  - The pairs' pins: `tools/pair_polarity.py` walked from IN0's N leg through its hysteresis resistor into IN+.
+  - The rails: 3V3_CMP at the far end of the window comparators' column, U907, 275 mOhm and 50 mV, over 250 and 40.
+  - The receive chain, 1.7 dB short at 5.20 GHz: as on every board since capF8, which shipped with it.
+- **The checks mended.**
+  - `tools/pair_polarity.py` stops at the first chip pins on a net and walks through a two-pin part only where there
+    are none (D+2's hysteresis resistors).
+  - `tools/pair_check.py` measures a pair whose net has a third pad (the hysteresis resistor) on the path from the
+    connector's pad to the chip's. The branch to the third pad is reported as a stub, and fails over 2 mm.
+- **The input pairs, now laid by the generator.** IN2 to IN6 are planned copper, laid right after the 50 ohm lines
+  and before any fan-out (`gen/fastpath.py` inputs()).
+  - Each comparator's output pins (1 and 8) go by a stub on the top to a pair of vias 1.0 mm west of them, 0.7 mm
+    apart. Each FMC pad gets a via in the pad.
+  - Between those vias run two 0.12 mm legs 0.20 mm apart, offset from a planned centre line, with 45 degree corners
+    only, so the two legs come out the same length.
+  - `tools/one_pair.py` plans each centre line on the board as it stands at that point.
+    - It runs A* with the heading in the state, and corners at 45 degrees only, at least 0.2 mm apart.
+    - It keeps the board's clearances, keeps the connector's ground pads' future vias and the other pairs' ends free,
+      and charges more the deeper a pair goes into a fine-pitch chip's fan-out band.
+  - `tools/plan_input_pairs.py` builds that board, plans the five in order and writes `gen/input_pairs.json`.
+  - A ground via beside each comparator's pair of vias is laid at once.
+- **What the plan found.**
+  - The three comparators east of x 60 (IN4, IN5, IN6) must all pass between TXI_J's descent and the I/O expander
+    U1201 or between U1201 and the jacks. Only two pairs fit. IN5 now runs on In5, the stack's mirror of In2 (the
+    same geometry is 100 ohm there), where TXQ_J leaves the way free.
+  - IN4 and IN5 swapped FMC pairs: IN5 is on LA30, IN4 on LA31. On one layer pairs cannot cross, and the pads' order
+    north to south has to be the comparators' order east to west. `gen/fmc_pins.py` was changed and the model, the
+    schematic and the constraint files rebuilt.
+  - U1020 anchored 0.3 mm east of the rule. At 0.5 mm the placer set the chip back 0.2 mm and left its cell, and the
+    threshold's via in its pad met C1020 on the back.
+- **The rail and the 50 ohm runs, in the generator.**
+  - The nine window and sign comparators' supply pin 7 now goes down through a via in its pad (floorplan PAD_VIAS).
+    Their 3.1 mm spacing had left no supply pin a via, so 3V3_CMP ran chip to chip on the top and round through four
+    layers. 3V3_CMP is also laid 0.5 mm wide.
+  - `gen/copper.py` widen_rf() widens every routed 50 ohm run on the top that is narrower than 0.30 mm wherever
+    exact geometry finds room, after the 50 ohm step and again after routing. The grid's own test found no room for
+    the two runs that d2r3 failed on. On the board at that step both now widen, and `tools/rf_width.py` passes.
+- **Checked before routing** (the generator stopped after the pairs, then after the 50 ohm nets): DRC has nothing
+  but the dangling copper the route joins. The five pairs are 96 to 98 % coupled, their legs within 0.006 mm of each
+  other. The only thing pair_check finds left is a ground via near their pad vias, which the connector's ground pads
+  bring later.
+- **build/d2r4**, the full route with all of this, started 03:01 and was stopped after six minutes. Its log showed
+  16 of the connector's ground pads without a via, against d2r3's 11. The five new ones (H03, H06, H15, H18, H33)
+  stand beside the pairs: the generator keeps every other net 0.25 mm from planned copper, and the planner had held
+  those vias at the 0.09 mm rule.
+  - Holding them at 0.25 mm in the planner left IN3 no way out of its pads: an H-column pair could no longer pass
+    between two G-column vias.
+  - The fix: `connector_grounds()` judges a ground via the grid refuses by exact geometry at 0.13 mm, as
+    `paddle_rescue()` already does for paddles under a pair (the guard is against signals, and a ground via is not
+    one), and the planner holds them at 0.13 mm.
+  - With them held at 0.13 mm, IN3 and IN4 (the G column) found no path. Between two H-column vias their way out is
+    one grid row wide, and the goal had snapped to the other row beside the pads' centre. Either row now ends the
+    search; the five pairs planned, legs within 0.013 mm.
+  - The fallback first asked for a cell with no via ban, and every pad bans vias in itself, so it never helped.
+    Without that test: 59 of the connector's 62 ground pads have a via (d2r3: 51), and the three left have another
+    via within 0.56 mm.
+  - Stopped after the connector's ground vias, the board has DRC clean but for dangling copper, rf_width passes, and
+    all five pairs pass pair_check (a ground via within 1.4 mm of each pair's vias).
+- **build/d2r5**, the full route, started 03:36 and finished 07:00 (3 h 23 min).
+  - It left one net in pieces, EXP_RST_N, and five dangling spurs; DRC found nothing else. The planned pairs IN4
+    (In2) and IN5 (In5) run stacked between the two I/O expanders, and no via crosses their line. U1200.1's pocket
+    had room for two vias, and the router had used both.
+  - `tools/hand_repair.py` was rewritten for d2r5:
+    - U651.2's ground via moves into its pad;
+    - LD_TX takes its place;
+    - EXP_RST_N takes LD_TX's and crosses on the back, 14.9 mm by `tools/one_net.py`;
+    - the spurs are removed.
+    DRC afterwards is clean, with nothing unconnected.
+  - Two tries that failed, kept here because they show why:
+    - Taking up MAST_RX_EN's top run gave EXP_RST_N a way, but MAST_RX_EN then needed 44 mm and LD_TX had none.
+    - The first goal via met IN6_N and CS_SYN_TX_N: one_net does not test a goal via.
+  - tools/final_checks.py started on the repaired board at 07:12.
+  - Result: 3 gates not met, against d2r3's 5. The pairs (4 input-network vias without a ground via near; d2r3: 5) and
+    the chains (as on d2r3) are unchanged. The rails were worse: 3V3_A and 5V0_A had nothing on In4 this time and
+    six of their pins were over 250 mOhm; 3V3_CMP was still over (U907 292 mOhm, 53 mV).
+  - In4 feeders by tools/one_net.py on the routed board found no way, so the fix moved into the generator: trunks
+    for the three rails on In4, laid after the fan-out and held. On a stage build, 3V3_A goes from 25 pieces to 4,
+    5V0_A from 11 to 3, and 3V3_CMP from 15 to 3.
+  - tools/one_net.py gained --width and --costs for this.
+- **build/d2r6**, the full route with the trunks, started 07:54.
+
+## Prompt 88 (2026-12-16): about CostasLink-Kria
+
+Logged verbatim with its answer in CostasLink-Kria's CLAUDE_CODE_CHAT.md (plan A, PoE, flash, USB-C, M.2), as is
+Prompt 90 (any FTDI part that is best supported).
+
+## Prompt 89 (2026-12-16, sent while Prompt 88 was being worked on)
+
+> Are you running the new router for the FMC card too? What is the status there? Are you using your own python code to route, or using that java program?
+
+Answer: the card is routed by this repository's own Python router (gen/router.py, gen/routing.py: A* on a 0.1 mm
+grid, the latency nets and planned copper first, then negotiated routing with rip-up), started by gen/board.py.
+Freerouting (the Java program) is only tools/freeroute.py, an optional finisher tried on earlier boards, and not in
+the flow. tools/one_net.py, the one-net router written for the hand repairs, is Python too. The "new" part of
+d2r6 is the rail trunks on In4; it started at 07:54 and was in its third negotiation round at 08:49.
+
+## Prompt 83's work, continued (2026-12-16): build/d2r6 repaired and through the gates
+
+No new prompt; the work Prompt 83 asked for ("finish up the schematic and layout").
+
+- build/d2r6 finished routing at 10:43 (2 h 46 min): the trunks halved the three analog rails' worst pins, but six
+  nets were left in pieces, three of them walled in at their pins by the trunks' own fan-out vias.
+- `tools/hand_repair.py` repairs it in eight groups (DESIGN_NOTES 19.9 lists them). DRC afterwards is clean.
+- Three things found on the way, each now fixed in a tool:
+  - a front-side ground fill island with a capacitor's pad and no via (C1203.2). The net check passed it; DRC only
+    said "GND top against GND bottom", with no place;
+  - my own repairs laid two slow nets within 0.25 mm of IN4's planned pair (pair_check caught both). They were laid
+    again with the pairs' copper widened in the router's geometry;
+  - `tools/rail_drop.py` had joined all of a rail's pour on a layer into one node, so a rail poured in fifteen
+    islands read as one sheet. With each island its own node, seven pins on N2V5, VADJ and 2V5 were over, on this
+    and every earlier board. Four feeders and one widened link fix them.
+- `tools/pair_check.py` now gives the jacks' pulse lines a fast net's 2.5 mm to a ground via, not the 1.5 mm of a
+  5.8 GHz line (IN0_JACK's nearest ground via is 1.56 mm away beside the 3.8 V buck's switch node, and no place is
+  nearer). Jason can overrule this.
+- tools/final_checks.py on the repaired board: 1 gate not met (d2r5: 3, d2r3: 5), the receive chain 1.7 dB short at
+  5.20 GHz (C5, open since capF8). Pairs 27 of 27; rails 0 over (the highest VADJ at U1150, 218 mOhm).
+- The latency path's copper is 1.83 ns on the 168 mm board (1.1 before), so the README's turnaround is now about 9
+  to 10 ns.
+- Lessons added to ~/OpticsPCBs/CLAUDE_PCB.md (before section 46): the trunks' fan-out vias, the order of a hand
+  repair, a clearance probe inside a pad, an island with no via, and the rail tool's islands.

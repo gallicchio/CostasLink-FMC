@@ -191,6 +191,38 @@ def main():
                             if 0.004 < math.hypot(px - qx, py - qy) <= w2 / 2 + 0.005:
                                 link(key(L, px, py), key(L2, qx, qy), 0.0)
         zone_layers = {L for (L, n) in fills if n == net}
+
+        # each island of a pour its own node (2026-12-16: one node per layer joined a rail's 15 separate pieces on
+        # In4, and 3V3_D's far end read 35 mm of track short; an island is still taken as one point, a lower bound)
+        def zone_piece(L, x, y):
+            for i, P in enumerate(fills[(L, net)]):
+                if G.inside(G.np.array([[x, y]]), [P])[0]:
+                    return ("ZONE", L, i)
+            return None
+
+        # a track on a pour's layer that ends in one of its islands is joined to it (the fill flows into the track),
+        # and one that crosses an island without ending in it, at the point of it nearest the island's inside
+        for (x0, y0, x1, y1, w, L, n) in segs:
+            if L not in zone_layers:
+                continue
+            hit = False
+            for (ex, ey) in ((x0, y0), (x1, y1)):
+                piece = zone_piece(L, ex, ey)
+                if piece is not None:
+                    link(key(L, ex, ey), piece, 0.0005)
+                    hit = True
+            ll = math.hypot(x1 - x0, y1 - y0)
+            if not hit and ll > 0.4:
+                for k in range(1, int(ll / 0.2)):
+                    t = k * 0.2 / ll
+                    piece = zone_piece(L, x0 + t * (x1 - x0), y0 + t * (y1 - y0))
+                    if piece is not None:
+                        r = RHO * ll * 1e-3 / (w * 1e-3 * T.get(L, 35e-6))
+                        j = key(L, x0 + t * (x1 - x0), y0 + t * (y1 - y0))
+                        link(key(L, x0, y0), j, r * t, ("track", w, L, ll * t, x0, y0, x1, y1))
+                        link(j, key(L, x1, y1), r * (1 - t), ("track", w, L, ll * (1 - t), x0, y0, x1, y1))
+                        link(j, piece, 0.0005)
+                        break
         vias = [(v[0], v[1]) for v in B["via"] if v[4] == net]
         drill = {(v[0], v[1]): v[3] for v in B["via"] if v[4] == net}
         ends = collections.defaultdict(list)
@@ -200,8 +232,9 @@ def main():
             for i in range(len(LAYERS) - 1):
                 link(key(LAYERS[i], vx, vy), key(LAYERS[i + 1], vx, vy), 0.001, ("via", drill[(vx, vy)]))
             for L in zone_layers:
-                if G.inside(G.np.array([[vx, vy]]), fills[(L, net)])[0]:
-                    link(key(L, vx, vy), ("ZONE", L), 0.0005)
+                piece = zone_piece(L, vx, vy)
+                if piece is not None:
+                    link(key(L, vx, vy), piece, 0.0005)
             for L in LAYERS:                       # a track ending on the via's annulus is joined to it
                 for (ex, ey, w) in ends.get(L, []):
                     if 0 < math.hypot(ex - vx, ey - vy) <= 0.225 + w / 2:
@@ -247,8 +280,9 @@ def main():
                                         for a_ in range(12)]
                     if G.inside(G.np.array(pts), [P]).any():
                         link(pn, key(L, vx, vy), 0.0002)
-                if L in zone_layers and G.inside(G.np.array([[p["x"], p["y"]]]), fills[(L, net)])[0]:
-                    link(pn, ("ZONE", L), 0.0005)
+                piece = zone_piece(L, p["x"], p["y"]) if L in zone_layers else None
+                if piece is not None:
+                    link(pn, piece, 0.0005)
             # a track that runs through the pad without ending in it: the point of it nearest the pad's centre
             for L in lays:
                 pn = key(L, p["x"], p["y"])
@@ -378,6 +412,9 @@ def main():
                         steps.append(u)
                         u = prev[u]
                     print("   %s.%s: %.1f mOhm over %d nodes" % (ref, num, dist[nd] * 1e3, len(steps)))
+                    if os.environ.get("RAIL_DROP_STEPS") == "%s.%s" % (ref, num):
+                        for a_ in reversed(steps):                      # the source end first
+                            print("      %7.1f mOhm  %s" % (dist[a_] * 1e3, a_))
     worst_all.sort(reverse=True)
     print("highest: " + ", ".join("%s %s.%s %.0f mOhm" % (n, r, p, w * 1e3) for w, n, r, p in worst_all[:12]))
     # the drop, bounded: each rail's whole current (docs/MODEL_CHECKS.md's budget) through its worst pin's resistance

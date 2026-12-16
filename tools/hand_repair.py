@@ -1,35 +1,44 @@
 #!/usr/bin/env python3
-"""Hand repairs to the routed board of 2026-12-10 (build/capF8: the logic kept 1 mm off the synthesizers' loop
-filters, DESIGN_NOTES.md 19.8; the bucks' input capacitors at their pins, the mounting holes' keep-out and the
-identity EEPROM by the FMC connector, 19.6), applied to the router's output before tools/final_checks.py:
-
-    python3 tools/hand_repair.py build/capF8/CostasLink-FMC.kicad_pcb      in place; prints each change
-
-The router left one net in pieces and one clearance short, both round U790 as on every route since build/fanF1
-(Prompt 63; the parts there have not moved since), and one rail's feed too thin for the rails' gate. Each is a local
-edit, checked by DRC and the gates afterwards. (fanF1's third repair, U1121's paddle via, has no counterpart on these
-boards: see git history.)
-
-1. U790_TADJ (the TX detector's temperature trim, U790.6 to R791.1). Pad 6 lies between pad 7 (3V3_A) and pad 5
-   (TXDET_V), and every place for a via east of it is taken: TX_TAP's 50 ohm run on In5 and a 3V3_A supply track on
-   In4 pass 0.6 mm apart there. TXDET_V's pad 5 is instead joined to pad 4 (the same net) round the south of the
-   paddle on the top, which frees its track between C793's pads and its via (104.7, 25.4); U790_TADJ takes both,
-   runs north on In4 between the vias to a new via at (104.33, 21.13), beyond TXDET_IN, and on the top to R791.1.
-   (On fanF1 and capF1 the run was on In5, to a via at (104.4, 21.05); since capF3 ST_V2's via and track have stood
-   on that path. In4, the supplies' layer, is clear there before tools/rail_pours.py, whose pours keep off the
-   track; on capF8 its nearest In4 copper is 5V5_GB_TX's track, 0.9 mm off. The new via keeps 0.22 mm from TXDET_IN
-   on the top, the RF class's 0.2.) TXDET_V's In2 run back to the west, now joining nothing, is taken up, and so is
-   the ground via at (102.0, 26.5) with its track to the paddle, which stood in the new run's way (the paddle keeps
-   its own two vias); that via becomes the new one. capF3 and capF8 laid the copper round U790 alike, to the
-   micrometre.
-2. TX_TAP_B's via at (105.3, 25.1) was 0.117 mm from C792's pad on the back (the RF vias' rule is 0.15 mm): moved
-   0.05 mm south with its two tracks.
-3. 3V3_A from its regulator U280 to U820 and U840. The router lays it as some 50 mm of 0.2 mm track on In5 and In2,
-   where no pour widens it, and tools/rail_drop.py read 255 mOhm to U820.3 against its 250 (269 on capF3). Each
-   segment of the run on In2 and In5, along the path rail_drop takes to U820.3 and to U840.7, is widened to 0.3 mm,
-   or 0.25 where 0.3 would come nearer another net than 0.1 mm (0.2 for an RF net) or a via's hole than 0.2 mm
-   (KiCad's own shapes, each segment tried alone; DRC afterwards): 203 mOhm. The list is that search's output; each
-   route lays the run its own way, so it is searched again for each.
+"""Hand repairs to the routed board of 2026-12-16 (build/d2r6: D+2, 168 mm, the input pairs laid as pairs, the three
+analog rails' trunks on In4), applied to the router's output before tools/final_checks.py:
+    python3 tools/hand_repair.py build/d2r6/CostasLink-FMC.kicad_pcb [out.kicad_pcb]     in place, or to out
+The route left six nets in pieces. Every edit is listed below as data, in the order applied; each new run was found
+by tools/one_net.py on tools/board_geometry.py's export with the edits before it applied (build/d2r6/fix/), its ends
+joined here to the pad and via centres. (d2r3's repair is in git history; d2r5's was not committed.)
+1. U790_TADJ, U790.6 to R791.1 (3.7 mm): walled in by the trunk stage's fan-out; out by a via to the back.
+2. CLK_SEL_B and VAC_REF at U640 (the back): the 3V3_CMP trunk runs under U640's pins 1-4 on In4, so no via fits by
+   pin 2, and CLKIN1_P's run out of pin 3 closed pin 2's way north on the back. CLKIN1_P (single-ended; VAC_REF is
+   its other input) is laid again 0.2 mm further out, CLK_SEL_B then reaches R668.2 on the back, and VAC_REF leaves
+   pin 4 by a via in its pad (the vias are filled and capped, docs/ORDER_NOTES.md) for In5 and back to pin 7.
+3. The knot between U1200 (front) and U1201 (front), U651 (back) under U1200: EXP_RST_N, LD_TX and MAST_RX_EN in
+   pieces. The planned pairs IN4 (In2) and IN5 (In5) run stacked along y 18.15 between the expanders, so every net
+   between them crosses on an outer layer, and the two via places beside U1200.1 at x 59.2 held U651.2's ground via
+   and U651.1's 3V3_A fan-out via from the trunk stage. U1200.1 (front) lies over U651.1 (back), so neither pad can
+   take the other's via. So:
+   - U651.2's ground via into its own pad (as d2r5);
+   - U651.1's fan-out via and the trunk's last leg to it taken up; the trunk joined to C656's via at (60.7, 22.7),
+     and U651.1 fed by a via in its own pad at (59.65, 20.65) and 0.3 mm on In4 to that via;
+   - 5V0_A's feed from its trunk via (49.65, 16.75) laid again at 0.3 mm (was 0.2) without its layer-change via at
+     (56.6, 15.1), the via MAST_RX_EN left U1201.3 by in d2r5;
+   - C1203.2 (U1201's decoupling) given a ground via in its pad: the route left it and its fill island on the front
+     with no via (the tidy found no room);
+   - MAST_RX_EN (U1201's static enable for the mast feed, U1351) 174 mm round the west and south to its piece at
+     x 137: every way east is taken once that via is in (tools/detour_check.py fails RF nets only). Its In2 run
+     beside IN4 (x 37.8 to 47.35) is kept 0.28 mm from the pair, IN4_D's run north of it moved 0.08 mm to make room
+     (tools/pair_check.py allows 5 mm of a pair within 0.25 mm of other copper);
+   - EXP_RST_N, 58 mm round the east end to a new via north of R1200 (57.9, 11.7), as d2r5's, and its stub; its
+     In2 run leaves IN4's side at once (it ran 8 mm beside the pair at 0.13 mm);
+   - LD_RX (U1201.5) taken up to its via (60.3, 43.4), LD_TX (U1201.7) laid through its old place, LD_RX laid again
+     beside it.
+4. C1000.2's ground pad (the back) had no connection: MOSI threads between C1000's pads and down between C1000 and
+   C1002, SPI_MOSI and an N2V5 via close the rest, and U1000.9 (N2V5, 1.6 x 0.9 mm on the front) lies over the pad,
+   so no via fits in it. MOSI's back-side run from (22.5, 28.1) to (28.3, 46.4) is laid again on the inner layers
+   between vias at those points (25.6 mm, a slow serial line), and C1000.2 joins C1002.2's ground on the back.
+5. Five of the trunk stage's 3V3_CMP fan-out stubs at the window comparators, laid 0.3 mm wide 0.075 mm from the
+   threshold vias (TH_*_F): narrowed to 0.2 mm.
+6. The spurs the tidy left, as d2r5's: ADC_D4, D5 and D7 at the FMC connector, SIG_BAR3 east of U1201.10.
+7. A ground via beside IN0_IN's, IN1_IN's and REFIN_TAP's vias, which had none within reach (tools/pair_check.py).
+8. Feeders for N2V5 (two), VADJ and 2V5, whose far chips were over the rails' gate (tools/rail_drop.py).
 """
 import os
 import sys
@@ -44,119 +53,322 @@ if "--inside" not in sys.argv:
 
 import pcbnew  # noqa: E402
 
-path = [a for a in sys.argv[1:] if a != "--inside"][0]
-b = pcbnew.LoadBoard(path)
+args = [a for a in sys.argv[1:] if a != "--inside"]
+src = args[0]
+dst = args[1] if len(args) > 1 else src
+b = pcbnew.LoadBoard(src)
 mm, FM = pcbnew.ToMM, pcbnew.FromMM
 EPS = 2e-3
+
+# 1. U790_TADJ
+TADJ = [
+    # out of U790.6 by a via to the back
+    ('track', 'U790_TADJ', 'F.Cu', [(150.3936, 25.35), (150.8, 25.45), (151.2, 25.85)], 0.1),
+    ('track', 'U790_TADJ', 'B.Cu', [(151.2, 25.85), (151.2, 28.5), (150.95, 28.75), (150.7457, 29.0252)], 0.1),
+    ('via', 'U790_TADJ', (151.2, 25.85)),
+]
+# 2. U640: CLKIN1_P laid again, CLK_SEL_B, VAC_REF
+U640 = [
+    # CLKIN1_P's run out of U640.3, taken up
+    ('rm_seg', 'CLKIN1_P', 'B.Cu', (22.2, 64.6), (22.3, 64.6)),
+    ('rm_seg', 'CLKIN1_P', 'B.Cu', (22.3, 64.6), (22.5, 64.4)),
+    ('rm_seg', 'CLKIN1_P', 'B.Cu', (22.5, 64.4), (22.5, 63.9)),
+    ('rm_seg', 'CLKIN1_P', 'B.Cu', (22.5, 63.9), (22.7, 63.7)),
+    ('rm_seg', 'CLKIN1_P', 'B.Cu', (22.7, 63.7), (23.6, 63.7)),
+    # and laid again
+    ('track', 'CLKIN1_P', 'B.Cu', [(21.8625, 64.65), (22.25, 64.55), (22.7, 64.55), (23.55, 63.7), (23.6, 63.7)], 0.1),
+    # CLK_SEL_B
+    ('track', 'CLK_SEL_B', 'B.Cu', [(21.8625, 64.15), (22.25, 64.05), (23.05, 63.25), (23.3641, 63.0522)], 0.1),
+    # VAC_REF
+    ('track', 'VAC_REF', 'In5.Cu', [(21.75, 65.25), (20.25, 66.75), (20.25, 67.7)], 0.1),
+    ('track', 'VAC_REF', 'B.Cu', [(20.25, 67.7), (20.25, 66.25), (20.15, 65.8625)], 0.1),
+    ('via', 'VAC_REF', (21.75, 65.25)),
+    ('via', 'VAC_REF', (20.25, 67.7)),
+]
+# 3. the knot between U1200 and U1201
+KNOT = [
+    # U651.2's ground via into its pad; U651.1's fan-out via and the trunk's last leg taken up
+    ('rm_seg', 'GND', 'B.Cu', (60.2, 19.7), (59.6, 19.7)),
+    ('rm_seg', 'GND', 'B.Cu', (59.6, 19.7), (59.2, 20.1)),
+    ('rm_via', 'GND', (59.2, 20.1)),
+    ('via', 'GND', (60.45, 19.7)),
+    ('rm_seg', '3V3_A', 'B.Cu', (60.2, 20.7), (59.6, 20.7)),
+    ('rm_seg', '3V3_A', 'B.Cu', (59.6, 20.7), (59.2, 20.7)),
+    ('rm_via', '3V3_A', (59.2, 20.7)),
+    ('rm_seg', '3V3_A', 'In4.Cu', (59.4, 20.8), (59.2, 20.7)),
+    ('rm_seg', '3V3_A', 'In4.Cu', (59.4, 20.8), (61.7, 23.1)),
+    ('track', '3V3_A', 'In4.Cu', [(61.7, 23.1), (61.1, 22.5), (60.9, 22.5)], 0.3),
+    # U651.1 fed by a via in its pad and In4 to C656's via
+    ('track', '3V3_A', 'In4.Cu', [(59.65, 20.65), (60.65, 21.65), (60.65, 22.65), (60.7, 22.7)], 0.3),
+    ('via', '3V3_A', (59.65, 20.65)),
+    # 5V0_A's feed, taken up
+    ('rm_seg', '5V0_A', 'In5.Cu', (55.5, 11.6), (55.5, 11.8)),
+    ('rm_seg', '5V0_A', 'In5.Cu', (55.5, 11.8), (56.8, 13.1)),
+    ('rm_seg', '5V0_A', 'In5.Cu', (56.8, 13.1), (56.8, 14.3)),
+    ('rm_seg', '5V0_A', 'In5.Cu', (56.8, 14.3), (56.6, 14.5)),
+    ('rm_seg', '5V0_A', 'In5.Cu', (56.6, 14.5), (56.6, 15.1)),
+    ('rm_via', '5V0_A', (56.6, 15.1)),
+    ('rm_seg', '5V0_A', 'In2.Cu', (56.6, 15.1), (52.6, 15.1)),
+    ('rm_seg', '5V0_A', 'In2.Cu', (52.6, 15.1), (51.6, 16.1)),
+    ('rm_seg', '5V0_A', 'In2.Cu', (51.6, 16.1), (50.3, 16.1)),
+    ('rm_seg', '5V0_A', 'In2.Cu', (50.3, 16.1), (49.8, 16.6)),
+    ('rm_seg', '5V0_A', 'In2.Cu', (49.8, 16.6), (49.65, 16.75)),
+    # and laid again at 0.3 mm
+    ('track', '5V0_A', 'In2.Cu', [(49.65, 16.75), (49.7, 16.75), (49.8, 16.75), (51.2, 15.35), (51.8, 15.35)], 0.3),
+    ('track', '5V0_A', 'In5.Cu', [(51.8, 15.35), (55.5, 11.65), (55.5, 11.6)], 0.3),
+    ('via', '5V0_A', (51.8, 15.35)),
+    # C1203.2's ground (U1201's decoupling): its pad and its fill island on the front had no via (the route's tidy
+    # found no room); a via in the pad, which MAST_RX_EN's run had to leave free
+    ('via', 'GND', (60.05, 13.0)),
+    # IN4_D's In2 run 0.08 mm north, so that MAST_RX_EN's run beside IN4 (from x 37.8 to 47.35) keeps 0.28 mm from the
+    # pair: tools/pair_check.py allows 5 mm of a pair within 0.25 mm of other copper
+    ('rm_seg', 'IN4_D', 'In2.Cu', (38.3, 16.2), (38.8, 16.7)),
+    ('rm_seg', 'IN4_D', 'In2.Cu', (38.8, 16.7), (43.6, 16.7)),
+    ('rm_seg', 'IN4_D', 'In2.Cu', (43.6, 16.7), (43.9, 16.4)),
+    ('track', 'IN4_D', 'In2.Cu', [(38.3, 16.2), (38.72, 16.62), (43.68, 16.62), (43.9, 16.4)], 0.1),
+    # MAST_RX_EN, 174 mm round the west and south (no way east once that via is in)
+    ('track', 'MAST_RX_EN', 'F.Cu', [(58.2625, 15.7), (57.85, 15.6), (57.15, 15.6), (56.65, 15.1)], 0.1),
+    ('track', 'MAST_RX_EN', 'In2.Cu', [(56.65, 15.1), (52.8, 15.1), (51.8, 14.1), (50.1, 14.1), (47.35, 16.85), (37.8, 16.85), (34.65, 13.7), (31.8, 13.7), (31.35, 13.25)], 0.1),
+    ('track', 'MAST_RX_EN', 'B.Cu', [(31.35, 13.25), (31.05, 13.25), (27.45, 16.85), (27.45, 18.85), (27.8, 19.2)], 0.1),
+    ('track', 'MAST_RX_EN', 'In5.Cu', [(27.8, 19.2), (27.8, 24.15)], 0.1),
+    ('track', 'MAST_RX_EN', 'In2.Cu', [(27.8, 24.15), (27.8, 24.6), (31.3, 28.1), (31.65, 28.1)], 0.1),
+    ('track', 'MAST_RX_EN', 'In5.Cu', [(31.65, 28.1), (32.0, 28.45), (32.8, 28.45), (37.2, 32.85), (38.95, 32.85)], 0.1),
+    ('track', 'MAST_RX_EN', 'In2.Cu', [(38.95, 32.85), (39.5, 32.85), (39.8, 33.15), (40.15, 33.15), (41.25, 32.05), (43.35, 32.05), (44.75, 33.45), (57.6, 33.45), (66.75, 42.6), (68.05, 42.6), (68.1, 42.55), (72.15, 42.55), (72.2, 42.6), (73.2, 42.6), (74.55, 41.25), (74.55, 40.05), (74.85, 39.75), (78.35, 39.75), (82.5, 43.9), (82.5, 44.2)], 0.1),
+    ('track', 'MAST_RX_EN', 'In5.Cu', [(82.5, 44.2), (86.15, 47.85), (88.15, 47.85), (90.75, 50.45), (90.75, 50.75), (93.05, 53.05), (94.4, 53.05)], 0.1),
+    ('track', 'MAST_RX_EN', 'In2.Cu', [(94.4, 53.05), (96.45, 53.05), (103.75, 45.75), (110.2, 45.75), (110.25, 45.8), (117.3, 45.8), (117.55, 45.55), (126.75, 45.55), (128.4, 47.2), (130.5, 47.2), (130.65, 47.05), (131.15, 47.05), (132.65, 48.55)], 0.1),
+    ('track', 'MAST_RX_EN', 'B.Cu', [(132.65, 48.55), (134.1, 48.55), (135.85, 50.3), (136.85, 50.3), (137.1, 50.05), (137.3582, 49.793)], 0.1),
+    ('via', 'MAST_RX_EN', (56.65, 15.1)),
+    ('via', 'MAST_RX_EN', (31.35, 13.25)),
+    ('via', 'MAST_RX_EN', (27.8, 19.2)),
+    ('via', 'MAST_RX_EN', (27.8, 24.15)),
+    ('via', 'MAST_RX_EN', (31.65, 28.1)),
+    ('via', 'MAST_RX_EN', (38.95, 32.85)),
+    ('via', 'MAST_RX_EN', (82.5, 44.2)),
+    ('via', 'MAST_RX_EN', (94.4, 53.05)),
+    ('via', 'MAST_RX_EN', (132.65, 48.55)),
+    # EXP_RST_N
+    ('track', 'EXP_RST_N', 'F.Cu', [(60.5625, 20.65), (60.15, 20.55), (59.8, 20.2), (59.25, 20.2)], 0.1),
+    # (the In2 run kept 0.25 mm from IN4's planned pair, as tools/pair_check.py asks: routed with the pairs' copper
+    # widened by 0.16 mm a side)
+    ('track', 'EXP_RST_N', 'In2.Cu', [(59.25, 20.2), (61.25, 20.2), (64.15, 17.3), (67.6, 17.3), (68.25, 16.65), (70.55, 16.65), (71.1, 17.2)], 0.1),
+    ('track', 'EXP_RST_N', 'In5.Cu', [(71.1, 17.2), (71.55, 16.75), (71.75, 16.75), (74.15, 14.35), (81.15, 14.35), (81.3, 14.5)], 0.1),
+    ('track', 'EXP_RST_N', 'F.Cu', [(81.3, 14.5), (81.1, 14.5), (79.95, 13.35), (79.95, 11.2)], 0.1),
+    ('track', 'EXP_RST_N', 'In5.Cu', [(79.95, 11.2), (77.9, 11.2), (74.35, 7.65), (73.6, 7.65), (73.55, 7.6)], 0.1),
+    ('track', 'EXP_RST_N', 'In2.Cu', [(73.55, 7.6), (73.2, 7.6), (72.05, 8.75), (69.15, 8.75), (68.75, 8.35)], 0.1),
+    ('track', 'EXP_RST_N', 'B.Cu', [(68.75, 8.35), (68.75, 8.85), (64.5, 13.1), (61.9, 13.1), (61.7, 13.3), (61.7, 14.25)], 0.1),
+    ('track', 'EXP_RST_N', 'In5.Cu', [(61.7, 14.25), (61.5, 14.05), (60.2, 14.05), (57.9, 11.75), (57.9, 11.7)], 0.1),
+    ('via', 'EXP_RST_N', (59.25, 20.2)),
+    ('via', 'EXP_RST_N', (71.1, 17.2)),
+    ('via', 'EXP_RST_N', (81.3, 14.5)),
+    ('via', 'EXP_RST_N', (79.95, 11.2)),
+    ('via', 'EXP_RST_N', (73.55, 7.6)),
+    ('via', 'EXP_RST_N', (68.75, 8.35)),
+    ('via', 'EXP_RST_N', (61.7, 14.25)),
+    ('via', 'EXP_RST_N', (57.9, 11.7)),
+    ('track', 'EXP_RST_N', 'F.Cu', [(57.9, 11.7), (57.91, 12.444)], 0.15),
+    # LD_RX's run taken up
+    ('rm_seg', 'LD_RX', 'F.Cu', (58.95, 16.887), (58.95, 19.5)),
+    ('rm_via', 'LD_RX', (58.95, 19.5)),
+    ('rm_seg', 'LD_RX', 'In5.Cu', (59.1, 19.6), (58.95, 19.5)),
+    ('rm_seg', 'LD_RX', 'In5.Cu', (59.4, 19.6), (59.1, 19.6)),
+    ('rm_seg', 'LD_RX', 'In5.Cu', (60.3, 20.5), (59.4, 19.6)),
+    ('rm_seg', 'LD_RX', 'In5.Cu', (60.3, 43.4), (60.3, 20.5)),
+    # LD_TX
+    ('track', 'LD_TX', 'F.Cu', [(59.95, 16.8875), (59.85, 17.3), (59.85, 18.85), (59.15, 19.55)], 0.1),
+    ('track', 'LD_TX', 'In5.Cu', [(59.15, 19.55), (59.35, 19.75), (59.4, 19.75), (60.25, 20.6), (60.25, 32.45)], 0.1),
+    ('track', 'LD_TX', 'In2.Cu', [(60.25, 32.45), (60.9, 33.1), (66.7, 33.1), (67.15, 33.55), (69.7, 33.55), (70.85, 32.4), (78.6, 32.4), (78.85, 32.15), (79.35, 32.15), (79.55, 32.35)], 0.1),
+    ('track', 'LD_TX', 'In5.Cu', [(79.55, 32.35), (79.55, 34.55), (78.9, 35.2), (78.9, 38.15), (78.9, 38.2)], 0.1),
+    ('via', 'LD_TX', (59.15, 19.55)),
+    ('via', 'LD_TX', (60.25, 32.45)),
+    ('via', 'LD_TX', (79.55, 32.35)),
+    # LD_RX laid again
+    ('track', 'LD_RX', 'F.Cu', [(58.95, 16.8875), (58.95, 17.3), (58.95, 19.15), (58.7, 19.4), (58.7, 20.4)], 0.1),
+    ('track', 'LD_RX', 'In5.Cu', [(58.7, 20.4), (58.7, 20.55), (58.15, 21.1), (58.15, 31.3), (60.3, 33.45), (60.3, 43.35), (60.3, 43.4)], 0.1),
+    ('via', 'LD_RX', (58.7, 20.4)),
+]
+# 4. C1000.2's ground
+C1000 = [
+    ('rm_seg', 'MOSI', 'B.Cu', (22.5, 23.0), (22.5, 28.8)),
+    ('track', 'MOSI', 'B.Cu', [(22.5, 23.0), (22.5, 28.1)], 0.1),
+    ('via', 'MOSI', (22.5, 28.1)),
+    ('rm_seg', 'MOSI', 'B.Cu', (22.5, 28.8), (24.0, 30.3)),
+    ('rm_seg', 'MOSI', 'B.Cu', (24.0, 30.3), (24.0, 31.1)),
+    ('rm_seg', 'MOSI', 'B.Cu', (24.0, 31.1), (24.9, 31.1)),
+    ('rm_seg', 'MOSI', 'B.Cu', (24.9, 31.1), (25.4, 31.6)),
+    ('rm_seg', 'MOSI', 'B.Cu', (25.4, 31.6), (25.4, 33.4)),
+    ('rm_seg', 'MOSI', 'B.Cu', (25.4, 33.4), (25.9, 33.9)),
+    ('rm_seg', 'MOSI', 'B.Cu', (25.9, 33.9), (25.9, 37.4)),
+    ('rm_seg', 'MOSI', 'B.Cu', (25.9, 37.4), (27.0, 38.5)),
+    ('rm_seg', 'MOSI', 'B.Cu', (27.0, 38.5), (27.0, 41.8)),
+    ('rm_seg', 'MOSI', 'B.Cu', (27.0, 41.8), (26.9, 41.8)),
+    ('rm_seg', 'MOSI', 'B.Cu', (26.9, 41.8), (26.6, 42.1)),
+    ('rm_seg', 'MOSI', 'B.Cu', (26.6, 42.1), (26.6, 42.8)),
+    ('rm_seg', 'MOSI', 'B.Cu', (26.6, 42.8), (28.3, 44.5)),
+    ('rm_seg', 'MOSI', 'B.Cu', (28.3, 44.5), (28.3, 46.4)),
+    # C1000.2 to C1002.2 on the back
+    ('track', 'GND', 'B.Cu', [(24.5, 31.63), (24.8, 31.45), (25.75, 31.45), (26.02, 31.55)], 0.25),
+    # MOSI between the two vias
+    ('track', 'MOSI', 'F.Cu', [(22.5, 28.1), (22.45, 28.1), (20.6, 29.95)], 0.1),
+    ('track', 'MOSI', 'In5.Cu', [(20.6, 29.95), (17.5, 33.05), (17.35, 33.05), (16.95, 33.45), (16.95, 34.0)], 0.1),
+    ('track', 'MOSI', 'In2.Cu', [(16.95, 34.0), (19.05, 36.1), (19.05, 36.85), (22.45, 40.25), (23.0, 40.25), (28.25, 45.5), (28.25, 46.35), (28.3, 46.4)], 0.1),
+    ('via', 'MOSI', (20.6, 29.95)),
+    ('via', 'MOSI', (16.95, 34.0)),
+]
+# 5. the trunk stage's 3V3_CMP fan-out stubs at the window comparators, 0.3 mm: 0.075 mm from the TH_ vias
+STUBS = [
+    ('widen', '3V3_CMP', 'F.Cu', (19.8, 33.6), (19.6, 33.6), 0.20),
+    ('widen', '3V3_CMP', 'F.Cu', (19.8, 42.9), (19.6, 42.9), 0.20),
+    ('widen', '3V3_CMP', 'F.Cu', (19.8, 49.1), (19.6, 49.1), 0.20),
+    ('widen', '3V3_CMP', 'F.Cu', (19.8, 52.2), (19.6, 52.2), 0.20),
+    ('widen', '3V3_CMP', 'F.Cu', (19.8, 58.4), (19.6, 58.4), 0.20),
+]
+# 6. the spurs the tidy left (as d2r5, but for ADC_D10's)
+SPURS = [
+    ("rm_seg", "ADC_D4", "B.Cu", (11.5875, 39.475), (11.6, 39.5)),
+    ("rm_seg", "ADC_D4", "B.Cu", (11.6, 39.5), (11.9, 39.8)),
+    ("rm_seg", "ADC_D5", "B.Cu", (11.975, 38.1875), (12.0, 38.2)),
+    ("rm_seg", "ADC_D5", "B.Cu", (12.0, 38.2), (12.0, 38.5)),
+    ("rm_seg", "ADC_D7", "B.Cu", (10.3667, 39.7), (10.4, 39.7)),
+    ("rm_seg", "ADC_D7", "B.Cu", (10.4, 39.7), (10.6, 39.9)),
+    ("rm_seg", "SIG_BAR3", "F.Cu", (61.75, 15.7), (61.1375, 15.7)),
+]
 
 
 def P(x, y):
     return pcbnew.VECTOR2I(FM(x), FM(y))
 
 
-def near(v, x, y):
-    return abs(mm(v.x) - x) < EPS and abs(mm(v.y) - y) < EPS
-
-
-def track(net, layer, a, e):
-    """The one track of this net on this layer from a to e (either way round)."""
-    L = b.GetLayerID(layer)
-    hits = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == net and t.GetLayer() == L
-            and ((near(t.GetStart(), *a) and near(t.GetEnd(), *e)) or (near(t.GetStart(), *e) and near(t.GetEnd(), *a)))]
-    assert len(hits) == 1, (net, layer, a, e, len(hits))
-    return hits[0]
-
-
-def via(net, x, y):
-    hits = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == net and near(t.GetPosition(), x, y)]
-    assert len(hits) == 1, (net, x, y, len(hits))
-    return hits[0]
-
-
-def add(net, layer, pts, w=0.10):
-    n = b.FindNet(net)
-    for a, e in zip(pts, pts[1:]):
-        t = pcbnew.PCB_TRACK(b)
-        t.SetStart(P(*a))
-        t.SetEnd(P(*e))
-        t.SetWidth(FM(w))
-        t.SetLayer(b.GetLayerID(layer))
-        t.SetNet(n)
-        b.Add(t)
-    print("   added %s on %s: %s" % (net, layer, " ".join("(%.2f, %.2f)" % p for p in pts)))
+def near(v, p):
+    return abs(mm(v.x) - p[0]) < EPS and abs(mm(v.y) - p[1]) < EPS
 
 
 GONE = []
 
 
-def drop(item, what):
-    """Taken off the board at the end: removing items while the board's tracks are still being searched breaks
-    KiCad's iterator."""
-    GONE.append(item)
-    print("   removed %s" % what)
+def segs(net, layer, p, q):
+    L = b.GetLayerID(layer)
+    return [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == net and t.GetLayer() == L
+            and t not in GONE
+            and ((near(t.GetStart(), p) and near(t.GetEnd(), q)) or (near(t.GetStart(), q) and near(t.GetEnd(), p)))]
 
 
-# 1. U790_TADJ
-print("1. U790_TADJ")
-for a, e in (((102.7, 25.8), (102.8, 25.7)), ((102.8, 25.7), (103.1, 25.7)), ((103.1, 25.7), (103.5, 25.3))):
-    drop(track("TXDET_V", "F.Cu", a, e), "TXDET_V F.Cu %s-%s" % (a, e))
-for a, e in (((104.7, 25.4), (101.1, 25.4)), ((101.1, 25.4), (100.7, 25.8)), ((100.7, 25.8), (99.6, 25.8)),
-             ((99.6, 25.8), (99.404, 25.85))):
-    drop(track("TXDET_V", "In2.Cu", a, e), "TXDET_V In2.Cu %s-%s" % (a, e))
-tadj = b.FindNet("U790_TADJ")
-for a, e in (((103.5, 25.3), (104.6, 25.3)), ((104.6, 25.3), (104.7, 25.4))):
-    track("TXDET_V", "F.Cu", a, e).SetNet(tadj)
-via("TXDET_V", 104.7, 25.4).SetNet(tadj)
-print("   TXDET_V's track (103.5, 25.3) to its via (104.7, 25.4) given to U790_TADJ")
-drop(track("GND", "F.Cu", (101.5, 25.1), (101.7, 26.2)), "GND F.Cu paddle to (101.7, 26.2)")
-drop(track("GND", "F.Cu", (101.7, 26.2), (102.0, 26.5)), "GND F.Cu (101.7, 26.2) to its via")
-v = via("GND", 102.0, 26.5)
-v.SetPosition(P(104.33, 21.13))
-v.SetNet(tadj)
-print("   GND via (102.0, 26.5) moved to (104.33, 21.13) as U790_TADJ's")
-# pad 5 round the paddle's south side to pad 4
-add("TXDET_V", "F.Cu", [(102.05, 25.85), (102.05, 26.35), (101.95, 26.45), (100.65, 26.45), (100.5, 26.3), (100.5, 25.85)])
-add("U790_TADJ", "F.Cu", [(102.6, 25.3), (103.5, 25.3)])
-# west of the 3V3_A via (104.69, 24.82), between the 3V3_A via (103.5, 24.85) and ST_V2's (104.4, 24.2), then between
-# the ground vias (103.8, 22.68) and (104.55, 23.1): 0.39 mm or more from each centre (the hole clearance's 0.375 where
-# a via has no land on In4)
-add("U790_TADJ", "In4.Cu", [(104.7, 25.4), (104.0, 24.95), (103.98, 23.6), (104.2, 22.9), (104.33, 21.13)])
-add("U790_TADJ", "F.Cu", [(104.33, 21.13), (103.4, 21.15)])
+def rm_seg(net, layer, p, q):
+    hits = segs(net, layer, p, q)
+    assert len(hits) == 1, (net, layer, p, q, len(hits))
+    GONE.extend(hits)
 
-# 2. TX_TAP_B's via
-print("2. TX_TAP_B")
-v = via("TX_TAP_B", 105.3, 25.1)
-t1 = track("TX_TAP_B", "F.Cu", (105.3, 25.1), (105.3, 27.0))
-t2 = track("TX_TAP_B", "In5.Cu", (105.3, 23.1), (105.3, 25.1))
-v.SetPosition(P(105.3, 25.15))
-for t in (t1, t2):
-    if near(t.GetStart(), 105.3, 25.1):
-        t.SetStart(P(105.3, 25.15))
-    else:
-        t.SetEnd(P(105.3, 25.15))
-print("   via (105.3, 25.1) and its tracks' ends to (105.3, 25.15)")
 
-# 3. 3V3_A's run to U820 and U840 widened
-print("3. 3V3_A to U820, U840")
-WIDEN_3V3A = [
-    ("In2.Cu", (89.2, 39.6), (88.975, 39.6), 0.30), ("In2.Cu", (81.6, 63.9), (92.9, 63.9), 0.30),
-    ("In2.Cu", (101.1, 65), (101.6, 64.5), 0.30), ("In2.Cu", (89.6, 39.2), (89.2, 39.6), 0.30),
-    ("In2.Cu", (101.4, 64.2), (101.385, 64), 0.30), ("In2.Cu", (94, 65), (101.1, 65), 0.25),
-    ("In2.Cu", (80.4, 65.6), (80.3, 65.75), 0.30), ("In2.Cu", (90.2, 39.2), (89.6, 39.2), 0.30),
-    ("In2.Cu", (92.9, 63.9), (94, 65), 0.30), ("In2.Cu", (80.7, 64.8), (81.6, 63.9), 0.30),
-    ("In2.Cu", (101.4, 64.2), (101.6, 64.4), 0.30), ("In2.Cu", (80.7, 65.3), (80.7, 64.8), 0.30),
-    ("In2.Cu", (80.4, 65.6), (80.7, 65.3), 0.30), ("In5.Cu", (88, 54.1), (87.1, 53.2), 0.30),
-    ("In5.Cu", (87.4, 63.9), (87.4, 57.6), 0.30), ("In5.Cu", (88.1, 43.9), (87.975, 44.025), 0.30),
-    ("In5.Cu", (88.4, 39.9), (88.427, 39.711), 0.30), ("In5.Cu", (86.3, 45.6), (87.8, 44.1), 0.30),
-    ("In5.Cu", (87.8, 44.1), (87.975, 44.025), 0.30), ("In5.Cu", (87.4, 57.6), (88, 57), 0.30),
-    ("In5.Cu", (88.4, 43.6), (88.1, 43.9), 0.30), ("In5.Cu", (86.3, 46.6), (86.3, 45.6), 0.30),
-    ("In5.Cu", (88.4, 39.9), (88.4, 43.6), 0.30), ("In5.Cu", (88, 57), (88, 54.1), 0.30),
+def rm_all(net, layer, p, q):
+    """a spur laid there and back: every track of the net on that layer between those ends"""
+    hits = segs(net, layer, p, q)
+    assert hits, (net, layer, p, q)
+    GONE.extend(hits)
+
+
+def rm_via(net, p):
+    hits = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == net and near(t.GetPosition(), p)]
+    assert len(hits) == 1, (net, p, len(hits))
+    GONE.extend(hits)
+
+
+def widen(net, layer, p, q, w):
+    hits = segs(net, layer, p, q)
+    assert len(hits) == 1, (net, layer, p, q, len(hits))
+    hits[0].SetWidth(FM(w))
+
+
+def track(net, layer, pts, w):
+    n = b.FindNet(net)
+    assert n, net
+    for p, q in zip(pts, pts[1:]):
+        t = pcbnew.PCB_TRACK(b)
+        t.SetStart(P(*p))
+        t.SetEnd(P(*q))
+        t.SetWidth(FM(w))
+        t.SetLayer(b.GetLayerID(layer))
+        t.SetNet(n)
+        b.Add(t)
+
+
+def via(net, p):
+    v = pcbnew.PCB_VIA(b)
+    v.SetPosition(P(*p))
+    v.SetWidth(FM(0.45))
+    v.SetDrill(FM(0.25))
+    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+    v.SetRemoveUnconnected(True)           # as the router's vias: no land on an inner layer it does not join
+    v.SetKeepStartEnd(True)
+    v.SetNet(b.FindNet(net))
+    b.Add(v)
+
+
+# 7. A ground via beside three vias of the input networks that had none within reach (tools/pair_check.py: 1.5 mm for
+# an RF net's via, 2.5 mm for a fast net's or a pulse line's). The inner ground planes join them when the zones are
+# filled. (IN0_JACK's, 1.56 mm from ground, has no place nearer: the 3.8 V buck's switch node and IN1_JACK hem it in.)
+RETURN = [
+    ('via', 'GND', (27.7, 32.6)),       # IN0_IN at (28.4, 33.0): 0.81 mm (was 3.52)
+    ('via', 'GND', (28.15, 27.3)),      # IN1_IN at (28.4, 27.8): 0.56 mm (was 4.22)
+    ('via', 'GND', (158.85, 26.5)),     # REFIN_TAP at (159.5, 26.6): 0.66 mm (was 1.51), 0.21 mm from its via
 ]
-for layer, a, e, w in WIDEN_3V3A:
-    track("3V3_A", layer, a, e).SetWidth(FM(w))
-print("   %d segments on In2 and In5 widened to 0.25 or 0.3 mm" % len(WIDEN_3V3A))
 
+
+# 8. Feeders for the three rails that tools/rail_drop.py (each island of a pour its own node, 2026-12-16) found over its
+# 250 mOhm and 40 mV: each from a part of the rail near its source to its far chips, 0.5 mm (2V5's 0.8) and mostly on
+# the outer layers' 1 oz, routed by tools/one_net.py one after another.
+FEEDERS = [
+    # N2V5 from U340's side to the south edge's west end (U1001: 323 mOhm)
+    ('track', 'N2V5', 'In5.Cu', [(28.05, 31.65), (26.7, 31.6), (24.75, 33.55)], 0.5),
+    ('track', 'N2V5', 'B.Cu', [(24.75, 33.55), (24.75, 35.65), (24.5, 35.9), (24.5, 36.65), (25.05, 37.2), (25.05, 39.45), (24.65, 39.85), (24.65, 41.6), (28.95, 45.9), (28.95, 47.4), (27.55, 48.8), (26.6, 48.8), (25.0, 50.4), (25.0, 51.6)], 0.5),
+    ('track', 'N2V5', 'In2.Cu', [(25.0, 51.6), (25.7, 52.3), (25.7, 52.85)], 0.5),
+    ('track', 'N2V5', 'B.Cu', [(25.7, 52.85), (26.5, 52.85)], 0.45),   # (the via's width: 0.09 mm from TH_IW2)
+    ('track', 'N2V5', 'B.Cu', [(26.5, 52.85), (28.65, 55.0), (29.85, 55.0), (32.25, 57.4), (32.25, 57.9)], 0.5),
+    ('track', 'N2V5', 'F.Cu', [(32.25, 57.9), (33.0, 57.9), (41.65, 66.55), (43.85, 66.55), (44.1, 66.8)], 0.5),
+    ('via', 'N2V5', (24.75, 33.55)),
+    ('via', 'N2V5', (25.0, 51.6)),
+    ('via', 'N2V5', (25.7, 52.85)),
+    ('via', 'N2V5', (32.25, 57.9)),
+    # N2V5 from the middle to the south edge's east end (U1030, D1030: 297 and 299 mOhm)
+    ('track', 'N2V5', 'B.Cu', [(80.2, 34.8), (80.2, 40.1)], 0.5),
+    ('track', 'N2V5', 'F.Cu', [(80.2, 40.1), (80.2, 41.1), (82.7, 43.6), (82.8, 43.6), (83.8, 44.6), (83.8, 49.65), (84.55, 50.4)], 0.5),
+    ('track', 'N2V5', 'B.Cu', [(84.55, 50.4), (86.55, 52.4), (86.55, 54.25), (91.15, 58.85), (91.15, 60.3), (92.7, 61.85), (92.75, 63.57)], 0.5),
+    ('via', 'N2V5', (80.2, 40.1)),
+    ('via', 'N2V5', (84.55, 50.4)),
+    # 2V5, 0.8 mm, from near U250 (x 89) to the reference chips at the north-east corner (U650, U652, D650: 52 mV at
+    # the rail's 230 mA)
+    ('track', '2V5', 'B.Cu', [(88.6, 51.5), (98.3, 51.5), (105.65, 44.15), (106.9, 44.15), (107.45, 43.6), (107.45, 40.45), (107.0, 40.0), (107.0, 35.95), (110.35, 32.6), (110.35, 30.4), (108.9, 28.95), (108.9, 27.4), (112.3, 24.0)], 0.8),
+    ('track', '2V5', 'F.Cu', [(112.3, 24.0), (121.2, 24.0), (122.35, 22.85), (126.45, 22.85)], 0.8),
+    ('track', '2V5', 'B.Cu', [(126.45, 22.85), (127.3, 22.0), (131.3, 22.0), (135.6, 17.7), (140.0, 17.7)], 0.8),
+    ('track', '2V5', 'In5.Cu', [(140.0, 17.7), (140.8, 18.5), (142.45, 18.5), (143.45, 17.5)], 0.8),
+    ('track', '2V5', 'In2.Cu', [(143.45, 17.5), (146.75, 17.5)], 0.8),
+    ('track', '2V5', 'B.Cu', [(146.75, 17.5), (150.15, 17.5)], 0.8),
+    ('track', '2V5', 'In2.Cu', [(150.15, 17.5), (150.35, 17.5), (151.6, 16.3)], 0.8),
+    ('via', '2V5', (112.3, 24.0)),
+    ('via', '2V5', (126.45, 22.85)),
+    ('via', '2V5', (140.0, 17.7)),
+    ('via', '2V5', (143.45, 17.5)),
+    ('via', '2V5', (146.75, 17.5)),
+    ('via', '2V5', (150.15, 17.5)),
+    # VADJ's one link between its two pour islands by the FMC connector, 0.15 mm and 5.1 mm on In4 (33 mOhm, paid by
+    # every chip on the south branch; U1150: 252 mOhm): widened to 0.38 mm, as far as a ground via at (10.45, 15.45)
+    # allows (0.2 mm from its hole). (A 34 mm shortcut on the back beside the In4 link from (43.1, 41.1) to (60.9, 34.8) was tried first: it
+    # saved 1 mOhm, and is not laid.)
+    ('widen', 'VADJ', 'In4.Cu', (10.7, 15.2), (7.1, 18.8), 0.38),
+]
+
+
+OPS = {"rm_seg": rm_seg, "rm_all": rm_all, "rm_via": rm_via, "track": track, "via": via, "widen": widen}
+for name, ops in (("1. U790_TADJ", TADJ), ("2. U640: CLKIN1_P laid again, CLK_SEL_B, VAC_REF", U640),
+                  ("3. the knot between U1200 and U1201", KNOT), ("4. C1000.2's ground", C1000),
+                  ("5. five 3V3_CMP stubs narrowed", STUBS), ("6. spurs", SPURS),
+                  ("7. return vias", RETURN), ("8. rail feeders", FEEDERS)):
+    n_rm = len(GONE)
+    n_add = sum(len(op[3]) - 1 if op[0] == "track" else 1 for op in ops if op[0] in ("track", "via"))
+    for op in ops:
+        OPS[op[0]](*op[1:])
+    n_w = sum(1 for op in ops if op[0] == "widen")
+    print("%s: %d items taken up, %d tracks and vias laid%s" % (name, len(GONE) - n_rm, n_add,
+                                                               ", %d widened" % n_w if n_w else ""))
 for item in GONE:
     b.Delete(item)      # Delete, not Remove: a removed item's wrapper, once collected, corrupts the board (post_fixups.py)
-pcbnew.SaveBoard(path, b)
-print("saved %s" % path)
+pcbnew.SaveBoard(dst, b)
+print("saved %s" % dst)

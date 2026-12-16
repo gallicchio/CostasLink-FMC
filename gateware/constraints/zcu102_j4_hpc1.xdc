@@ -42,8 +42,8 @@ set_property -dict {PACKAGE_PIN AC12  IOSTANDARD LVCMOS18} [get_ports tx_enable]
 set_property -dict {PACKAGE_PIN AC11  IOSTANDARD LVCMOS18} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN AE7   IOSTANDARD LVDS DIFF_TERM_ADV TERM_100} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on AF7 (FMC H5)
 set_property -dict {PACKAGE_PIN P10   IOSTANDARD LVCMOS18} [get_ports adc_dco]   ;# the ADC's data clock (the N leg is held low on the module), FMC G2, module to carrier
-# IN4: LA30 is not connected on this site
-# IN5: LA31 is not connected on this site
+# IN5: LA30 is not connected on this site
+# IN4: LA31 is not connected on this site
 # IN6: LA32 is not connected on this site
 # OUT4: LA33_P is not connected on this site
 # OUT5: LA33_N is not connected on this site

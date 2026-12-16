@@ -46,8 +46,8 @@ Receive jack to transmit jack with no optics (requirement 10): what rev A measur
 | FPGA, pin to pin | 5.0 to 6.25 ns, measured | 2.6 to 3.0 ns (Vivado's 4.2 to 4.5 ns, scaled; this path crosses banks) |
 | transmit drive into the modulator | about 2.4 ns (the 200 ohm again) | about 0.3 ns |
 | transmit RF | about 0.5 ns | about 0.9 ns |
-| traces and connector not counted above | 1 to 1.5 ns | about 1 ns |
-| **total** | **20.4 to 25 ns, measured** | **about 8 to 9 ns** |
+| traces and connector not counted above | 1 to 1.5 ns | about 1.7 ns: the 168 mm board of D+2 (2026-12-16) has 1.83 ns of copper on the two legs as routed, 0.73 ns more than the 122 mm board's 1.1 (`tools/fastpath_lengths.py`) |
+| **total** | **20.4 to 25 ns, measured** | **about 9 to 10 ns** (8 to 9 before D+2) |
 
 The figure given to Jason on 2026-11-25 was 9 to 10 ns, with the TLV3604 comparator (0.8 ns); the TLV3801 chosen
 since takes 0.6 ns off.

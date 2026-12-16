@@ -7,6 +7,10 @@ pairs"; DESIGN_NOTES.md 18.)
 For each pair (the model's own list in build/board_input.json, and the demodulator's I and Q), from the board's
 tracks and vias:
 
+  - each leg is its copper from the connector's pad to the chip's pin: a branch off that path to another part (D+2:
+    each input comparator's hysteresis resistor, from OUT+ to IN+, 1 mm off the N leg) is not the line, and is
+    reported as a stub (over STUB_MAX_MM fails). Until 2026-12-16 every track of the net was the leg, and the
+    hysteresis resistors' stubs failed all seven input pairs as "not on the same layers";
   - both legs on the same layers, the same length on each (within 0.3 mm a layer), with the same number of vias;
   - the legs' lengths within 0.10 mm of each other (the gate), and what that is in picoseconds;
   - how much of the pair runs coupled: the part of each leg that has its partner beside it on its own layer at
@@ -58,6 +62,8 @@ COUPLED_MIN = 0.60
 NEAR_MM = 0.25
 NEAR_MAX_MM = 5.0
 GNDVIA_MM = 2.5
+STUB_MAX_MM = 2.0                    # a branch off a leg (a hysteresis resistor's): 12 ps there and back, under a
+                                     # tenth of the comparators' 225 ps edge
 # fast nets whose vias stand rightly a little further from ground than GNDVIA_MM, each with its reason (never past 3 mm)
 RETURN_BY_DESIGN = {"TXI_JN": "the transmit I axis's joined node at the modulator: its two vias' nearest ground via is "
                               "2.5 and 2.8 mm away, the modulator's pocket having no room within 2.4 mm (the generator "
@@ -91,6 +97,118 @@ def _cross(a, b, c, d):
     def o(p, q, r):
         return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
     return o(a, b, c) * o(a, b, d) < -1e-12 and o(c, d, a) * o(c, d, b) < -1e-12
+
+
+def board_pads(s):
+    """{net: [(ref, num, x, y, reach, layers)]} from the board's text: each pad's centre in the board's frame and the
+    half of its larger side (a track's end within that of the centre is on the pad)"""
+    out = {}
+    for blk in s.split("\n\t(footprint ")[1:]:
+        m = re.search(r'\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)', blk)
+        X, Y, rot = float(m.group(1)), float(m.group(2)), float(m.group(3) or 0)
+        ref = re.search(r'\(property "Reference" "([^"]+)"', blk).group(1)
+        c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        for pb in blk.split("(pad ")[1:]:
+            mm = re.match(r'"([^"]*)"[\s\S]*?\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s+\(size ([\d.]+) ([\d.]+)\)\s+'
+                          r'\(layers ([^)]*)\)', pb)
+            nm = re.search(r'\(net "([^"]*)"\)', pb)
+            if not mm or not nm:
+                continue
+            px_, py_ = float(mm.group(2)), float(mm.group(3))
+            x, y = X + px_ * c + py_ * sn, Y - px_ * sn + py_ * c
+            lays = re.findall(r'"([^"]+)"', mm.group(6))
+            if any(l.startswith("*.Cu") for l in lays):
+                lays = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"]
+            out.setdefault(nm.group(1), []).append((ref, mm.group(1), x, y, max(float(mm.group(4)), float(mm.group(5))) / 2,
+                                                    [l for l in lays if l.endswith(".Cu")]))
+    return out
+
+
+def leg_path(segs_, vias_, pads_, a_ref, b_pred):
+    """The segments on the leg's path from the pad of part a_ref to the first pad b_pred accepts, and the rest (the
+    branches): (path, rest), or None when the copper does not join them. Segments are split where another's end meets
+    them part way; a via joins every layer at its centre; a pad joins the track ends on it."""
+    sg = [list(t) for t in segs_]
+    for _ in range(3):
+        cut = False
+        for i in range(len(sg)):
+            for e in (sg[i][1], sg[i][2]):
+                for j in range(len(sg)):
+                    if j == i or sg[j][0] != sg[i][0]:
+                        continue
+                    a, b = sg[j][1], sg[j][2]
+                    vx, vy = b[0] - a[0], b[1] - a[1]
+                    L2 = vx * vx + vy * vy
+                    if L2 < 1e-6:
+                        continue
+                    u = ((e[0] - a[0]) * vx + (e[1] - a[1]) * vy) / L2
+                    if 0.02 < u < 0.98 and d_pt_seg(e, a, b) < sg[j][3] / 2:
+                        q = (a[0] + u * vx, a[1] + u * vy)
+                        sg.append([sg[j][0], q, b, sg[j][3]])
+                        sg[j][2] = q
+                        cut = True
+        if not cut:
+            break
+    adj = {}
+
+    def key(lay, p):
+        return (lay, round(p[0], 3), round(p[1], 3))
+
+    def link(u, v, w, k):
+        adj.setdefault(u, []).append((v, w, k))
+        adj.setdefault(v, []).append((u, w, k))
+    ends = []
+    for k, (lay, a, b, w) in enumerate(sg):
+        link(key(lay, a), key(lay, b), math.hypot(b[0] - a[0], b[1] - a[1]), k)
+        ends += [(lay, a), (lay, b)]
+    for (vx_, vy_) in vias_:
+        for lay, e in ends:
+            if math.hypot(e[0] - vx_, e[1] - vy_) < 0.23:
+                link(("V", vx_, vy_), key(lay, e), 0.0, -1)
+    src, dst = None, set()
+    for ref, num, x, y, r, lays in pads_:
+        node = ("P", ref, num)
+        if ref == a_ref:
+            src = node
+        elif b_pred(ref):
+            dst.add(node)
+        # the track ends on the pad: those at its centre if any (a track into a pad usually ends there, and an end at
+        # the pad's edge is then that track's start, part of the line), else any within it
+        on_pad = [(lay, e) for lay, e in ends if lay in lays and math.hypot(e[0] - x, e[1] - y) <= r + 0.01]
+        mid = [(lay, e) for lay, e in on_pad if math.hypot(e[0] - x, e[1] - y) <= 0.05]
+        for lay, e in (mid or on_pad):
+            link(node, key(lay, e), 0.0, -1)
+        for (vx_, vy_) in vias_:
+            if math.hypot(vx_ - x, vy_ - y) <= r:
+                link(node, ("V", vx_, vy_), 0.0, -1)
+    if src is None or not dst:
+        return None
+    import heapq
+    dist, came, q = {src: 0.0}, {}, [(0.0, 0, src)]
+    cnt, hit = 1, None
+    while q:
+        d, _, u = heapq.heappop(q)
+        if d > dist.get(u, 1e18):
+            continue
+        if u in dst:
+            hit = u
+            break
+        for v, w, k in adj.get(u, ()):
+            if d + w < dist.get(v, 1e18):
+                dist[v], came[v] = d + w, (u, k)
+                heapq.heappush(q, (d + w, cnt, v))
+                cnt += 1
+    if hit is None:
+        return None
+    on = set()
+    u = hit
+    while u in came:
+        u, k = came[u]
+        if k >= 0:
+            on.add(k)
+    path = [tuple(sg[k]) for k in sorted(on)]
+    rest = [tuple(t) for k, t in enumerate(sg) if k not in on]
+    return path, rest
 
 
 def main():
@@ -159,11 +277,27 @@ def main():
     model = json.load(open(os.path.join(ROOT, "build", "board_input.json")))
     pairs = [(n, p, q) for n, p, q in model["pairs"]] + [("DEM_I", "DEM_IHI", "DEM_ILO"), ("DEM_Q", "DEM_QHI", "DEM_QLO")]
     rows, bad = [], []
+    pads_by_net = board_pads(s)
     for name, pn, nn in pairs:
         sp, sn = segs.get(pn, []), segs.get(nn, [])
         if not sp or not sn:
             bad.append("%s: a leg has no copper" % name)
             continue
+        # a leg from the connector: its path to the chip's pin, any branch off it set aside as a stub
+        stubs = {}
+        for leg, net_ in (("P", pn), ("N", nn)):
+            pads_ = pads_by_net.get(net_, [])
+            if len(pads_) < 3 or not any(r == "J101" for r, *_ in pads_):
+                continue
+            got = leg_path(segs[net_], via_at.get(net_, []), pads_, "J101", lambda r: r.startswith("U"))
+            if got is None:
+                continue
+            path, rest = got
+            stubs[leg] = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for _, a, b, _ in rest)
+            if leg == "P":
+                sp = path
+            else:
+                sn = path
         info = {}
         for leg, mine, other in (("P", sp, sn), ("N", sn, sp)):
             by, coupled, total = {}, 0.0, 0.0
@@ -214,6 +348,9 @@ def main():
         gv = gnd_via_far((pn, nn))
         if gv > GNDVIA_MM:
             why.append("a via of it is %.1f mm from the nearest ground via" % gv)
+        for leg, mm_ in sorted(stubs.items()):
+            if mm_ > STUB_MAX_MM:
+                why.append("a %.1f mm branch off its %s leg" % (mm_, leg))
         if why:
             bad.append("%s: %s" % (name, "; ".join(why)))
         rows.append(dict(pair=name, mm=round((P["mm"] + N["mm"]) / 2, 2), between_legs_mm=round(d, 3),
@@ -221,16 +358,19 @@ def main():
                          layers={k.replace(".Cu", ""): round(v, 1) for k, v in sorted(P["by"].items(), key=lambda t: -t[1])},
                          vias_a_leg=P["vias"], coupled_pct=round(100 * frac),
                          nearest_other_mm=round(nb[0], 3), nearest_other=nb[1], near_mm=round(nb[4] / 2, 2),
-                         gnd_via_mm=round(gv, 2), ok=not why))
+                         gnd_via_mm=round(gv, 2), stub_mm={k: round(v, 2) for k, v in stubs.items() if v > 0.005},
+                         ok=not why))
     print("%-9s %8s %10s %9s %8s %5s  %s" % ("pair", "length", "leg to leg", "", "delay", "vias",
                                             "layers (mm), coupled; nearest other copper, mm of the pair with it within "
                                             "%.2f mm; its vias' farthest ground via" % NEAR_MM))
     for r in rows:
-        print("%-9s %6.2f mm %7.3f mm %6.2f ps %6.0f ps %4d   %s, %d %%; %.2f mm (%s), %.1f mm; %s%s" % (
+        print("%-9s %6.2f mm %7.3f mm %6.2f ps %6.0f ps %4d   %s, %d %%; %.2f mm (%s), %.1f mm; %s%s%s" % (
             r["pair"], r["mm"], r["between_legs_mm"], r["between_legs_ps"], r["ps"], r["vias_a_leg"],
             " + ".join("%s %.1f" % kv for kv in r["layers"].items()), r["coupled_pct"],
             r["nearest_other_mm"], r["nearest_other"] or "none within 1 mm", r["near_mm"],
-            ("%.1f mm" % r["gnd_via_mm"]) if r["vias_a_leg"] else "no via", "" if r["ok"] else "   NOT A PAIR"))
+            ("%.1f mm" % r["gnd_via_mm"]) if r["vias_a_leg"] else "no via",
+            "".join("; a %.1f mm stub off %s" % (v, k) for k, v in sorted(r["stub_mm"].items())),
+            "" if r["ok"] else "   NOT A PAIR"))
     # the ADC's inputs: pairs on their inside layer only
     adc_rows = []
     # the run laid by hand as a pair (gen/fastpath.py adc()): In5 between the pair's west end and its vias at the
@@ -306,13 +446,16 @@ def main():
             bad.append("%s: %.2f mm between its legs" % (name, d))
     # every via of every RF and fast net, pairs or not: a ground via within RETURN_MM (CLAUDE_PCB.md: a layer change
     # gets a ground via within about 1.5 mm; rev B's audit found 34 of 79 such vias without one on the first route)
-    from netclass import RF_NETS, is_fast
+    from netclass import RF_NETS, PULSE_NETS, is_fast
     far_vias = []
     n_checked = 0
     for n, pts in sorted(via_at.items()):
         if n == "GND" or not (n in RF_NETS or is_fast(n)):
             continue
-        lim = RETURN_MM if n in RF_NETS else GNDVIA_MM
+        # the jacks' 50 ohm lines for pulses and references (netclass.PULSE_NETS) carry edges, not 5 to 6 GHz: a fast
+        # net's distance, as they get no 5.8 GHz via fence (D+2, 2026-12-16: IN0_JACK changes layer beside the
+        # 3.8 V buck's switch node, with its ground via 1.56 mm away and no place nearer)
+        lim = RETURN_MM if n in RF_NETS and n not in PULSE_NETS else GNDVIA_MM
         for (x, y) in pts:
             n_checked += 1
             d = min([math.hypot(x - gx, y - gy) for gx, gy in gnd_vias] or [99.0])
@@ -320,7 +463,7 @@ def main():
                 far_vias.append("%s at (%.2f, %.2f): %.2f mm" % (n, x, y, d))
             elif d > lim:
                 print("   %s at (%.2f, %.2f): %.2f mm from ground: by design, %s" % (n, x, y, d, RETURN_BY_DESIGN[n]))
-    print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm (RF) or %.1f mm (fast)%s"
+    print("return vias: %d vias of RF and fast nets, %d without a ground via within %.1f mm (RF) or %.1f mm (fast, pulse lines)%s"
           % (n_checked, len(far_vias), RETURN_MM, GNDVIA_MM, (": " + "; ".join(far_vias[:12])) if far_vias else ""))
     if far_vias:
         bad.append("%d RF or fast vias without a ground via near enough" % len(far_vias))

@@ -17,16 +17,11 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 sys.path.insert(0, HERE)
 import board_info as BI                                                 # noqa: E402
-from netclass import RF_NETS, RF_W                                      # noqa: E402
+from netclass import RF_NETS, RF_W, RF_PAIRED as PAIRED, RF_NARROW as BY_DESIGN    # noqa: E402
 from sexp import parse, kids, kid, val, num                             # noqa: E402
 
 NECK = 0.6
-# laid as coupled pairs, at the pair's geometry (tools/pair_check.py judges them): the LOs, the balun's legs, the
-# demodulator's inputs, the synthesizers' outputs
-PAIRED = re.compile(r"(_[PN]$|^DEM_RF[PN]$|^BAL_\d$|^RFA_[PN]_)")
-# by design narrower: a detector's input behind its pick-off (1 kohm) or its 47 nF; the detector reads a level, and
-# the line's match is not in the chain's
-BY_DESIGN = {"RXDET_IN", "TX_TAP_B", "U790_HI", "U840_HI"}
+# (the pairs and the detectors' inputs, narrower by design: gen/netclass.py RF_PAIRED and RF_NARROW)
 
 
 def main():

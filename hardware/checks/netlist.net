@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-15T15:41:22")
+		(date "2026-12-16T13:39:40")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -63347,7 +63347,7 @@
 		(net
 			(code "156")
 			(name "IN0_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1000")
 				(pin "1")
@@ -63363,7 +63363,7 @@
 		(net
 			(code "157")
 			(name "IN0_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "D21")
@@ -63385,7 +63385,7 @@
 		(net
 			(code "158")
 			(name "IN0_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "D20")
@@ -63423,7 +63423,7 @@
 		(net
 			(code "160")
 			(name "IN0_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1000")
 				(pin "2")
@@ -63576,7 +63576,7 @@
 		(net
 			(code "167")
 			(name "IN1_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1010")
 				(pin "1")
@@ -63592,7 +63592,7 @@
 		(net
 			(code "168")
 			(name "IN1_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "C23")
@@ -63614,7 +63614,7 @@
 		(net
 			(code "169")
 			(name "IN1_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "C22")
@@ -63652,7 +63652,7 @@
 		(net
 			(code "171")
 			(name "IN1_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1010")
 				(pin "2")
@@ -63805,7 +63805,7 @@
 		(net
 			(code "178")
 			(name "IN2_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1020")
 				(pin "1")
@@ -63821,7 +63821,7 @@
 		(net
 			(code "179")
 			(name "IN2_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "H20")
@@ -63843,7 +63843,7 @@
 		(net
 			(code "180")
 			(name "IN2_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "H19")
@@ -63881,7 +63881,7 @@
 		(net
 			(code "182")
 			(name "IN2_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1020")
 				(pin "2")
@@ -64034,7 +64034,7 @@
 		(net
 			(code "189")
 			(name "IN3_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1030")
 				(pin "1")
@@ -64050,7 +64050,7 @@
 		(net
 			(code "190")
 			(name "IN3_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "G19")
@@ -64072,7 +64072,7 @@
 		(net
 			(code "191")
 			(name "IN3_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "G18")
@@ -64110,7 +64110,7 @@
 		(net
 			(code "193")
 			(name "IN3_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1030")
 				(pin "2")
@@ -64263,7 +64263,7 @@
 		(net
 			(code "200")
 			(name "IN4_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1040")
 				(pin "1")
@@ -64279,11 +64279,11 @@
 		(net
 			(code "201")
 			(name "IN4_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
-				(pin "H35")
-				(pinfunction "LA30_N_H35")
+				(pin "G34")
+				(pinfunction "LA31_N_G34")
 				(pintype "passive")
 			)
 			(node
@@ -64301,11 +64301,11 @@
 		(net
 			(code "202")
 			(name "IN4_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
-				(pin "H34")
-				(pinfunction "LA30_P_H34")
+				(pin "G33")
+				(pinfunction "LA31_P_G33")
 				(pintype "passive")
 			)
 			(node
@@ -64339,7 +64339,7 @@
 		(net
 			(code "204")
 			(name "IN4_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1040")
 				(pin "2")
@@ -64492,7 +64492,7 @@
 		(net
 			(code "211")
 			(name "IN5_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1050")
 				(pin "1")
@@ -64508,11 +64508,11 @@
 		(net
 			(code "212")
 			(name "IN5_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
-				(pin "G34")
-				(pinfunction "LA31_N_G34")
+				(pin "H35")
+				(pinfunction "LA30_N_H35")
 				(pintype "passive")
 			)
 			(node
@@ -64530,11 +64530,11 @@
 		(net
 			(code "213")
 			(name "IN5_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
-				(pin "G33")
-				(pinfunction "LA31_P_G33")
+				(pin "H34")
+				(pinfunction "LA30_P_H34")
 				(pintype "passive")
 			)
 			(node
@@ -64568,7 +64568,7 @@
 		(net
 			(code "215")
 			(name "IN5_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1050")
 				(pin "2")
@@ -64721,7 +64721,7 @@
 		(net
 			(code "222")
 			(name "IN6_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1060")
 				(pin "1")
@@ -64737,7 +64737,7 @@
 		(net
 			(code "223")
 			(name "IN6_N")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "H38")
@@ -64759,7 +64759,7 @@
 		(net
 			(code "224")
 			(name "IN6_P")
-			(class "Default")
+			(class "Pair")
 			(node
 				(ref "J101")
 				(pin "H37")
@@ -64797,7 +64797,7 @@
 		(net
 			(code "226")
 			(name "IN6_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R1060")
 				(pin "2")
@@ -66767,7 +66767,7 @@
 		(net
 			(code "305")
 			(name "OUT0_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1100")
 				(pin "1")
@@ -66849,7 +66849,7 @@
 		(net
 			(code "309")
 			(name "OUT1_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1110")
 				(pin "1")
@@ -66931,7 +66931,7 @@
 		(net
 			(code "313")
 			(name "OUT2_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1120")
 				(pin "1")
@@ -67013,7 +67013,7 @@
 		(net
 			(code "317")
 			(name "OUT3_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1130")
 				(pin "1")
@@ -67095,7 +67095,7 @@
 		(net
 			(code "321")
 			(name "OUT4_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1140")
 				(pin "1")
@@ -67177,7 +67177,7 @@
 		(net
 			(code "325")
 			(name "OUT5_JACK")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "J1150")
 				(pin "1")
@@ -67807,7 +67807,7 @@
 		(net
 			(code "355")
 			(name "REFIN_TAP")
-			(class "Default")
+			(class "RF")
 			(node
 				(ref "R650")
 				(pin "2")

@@ -457,6 +457,10 @@ def tidy(board, log=print):
     # (20 rounds, not 8: a round that joins or trims anything ends there, and vias go only in a round with no stub left,
     # so a planned stub whose unused via went in the eighth round stayed, dangling: nine such on build/trialX5)
     for _ in range(20):
+        # again each round: a via's joint replaced by tracks (below) can repeat a track already there, end for end,
+        # and the pair then hides each other's dead end (2026-12-16, build/d2r3: three spurs at IN2_P, ADC_D5 and
+        # SIG_BAR3 survived to DRC)
+        removed += dedupe(board, log)
         board.BuildConnectivity()
         conn = board.GetConnectivity()
         pads, zones = {}, {}

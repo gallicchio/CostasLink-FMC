@@ -90,8 +90,13 @@ line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the ex
 T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))
 T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock (the N leg is held low on the module)"))
 # ---- LA30-LA33, absent on ZCU102 J4: a module there has four inputs and four outputs ----
-pair("IN4", 30, OPTION, "single-threshold input 4, not on ZCU102 J4")
-pair("IN5", 31, OPTION, "single-threshold input 5, not on ZCU102 J4")
+# (IN4 on LA31 and IN5 on LA30, 2026-12-16: the three comparators stand west to east IN4, IN5, IN6 north of their
+# jacks, and their pairs run west on In2 to the connector (gen/fastpath.py inputs()); on one layer a pair cannot cross
+# another, so their pads run north to south IN6, IN5, IN4 as their comparators run east to west. With IN4 on LA30,
+# north of LA31, IN5's pair had to pass IN4's comparator on the south, and its jack left no room: 25 mm round, between
+# the jacks' rows.)
+pair("IN5", 30, OPTION, "single-threshold input 5, not on ZCU102 J4")
+pair("IN4", 31, OPTION, "single-threshold input 4, not on ZCU102 J4")
 pair("IN6", 32, OPTION, "single-threshold input 6, not on ZCU102 J4")
 line("OUT4", 33, "P", C2M, OPTION, "single-ended output 4, not on ZCU102 J4")
 line("OUT5", 33, "N", C2M, OPTION, "single-ended output 5, not on ZCU102 J4")

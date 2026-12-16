@@ -1,11 +1,11 @@
 # CostasLink-FMC
 
-Low Latency (8 to 9 ns) 5-6 GHz few-kilometer Radio Link for Quantum Position Verification. Your two 1-meter SMA cables going in and out? They add more latency than this board's RF-FPGA-RF round trip!
+Low Latency (9 to 10 ns) 5-6 GHz few-kilometer Radio Link for Quantum Position Verification. Your two 1-meter SMA cables going in and out? They add more latency than this board's RF-FPGA-RF round trip!
 
 **One low-latency 5–6 GHz radio link on an FMC card, with seven fast inputs for photon detectors and six fast outputs
 for Pockels-cell triggers**,
-for quantum position verification. It is designed to answer a message in about 8 to 9 ns, receive jack to transmit
-jack: the delay of 1.6 to 1.8 m of RG58 cable.
+for quantum position verification. It is designed to answer a message in about 9 to 10 ns, receive jack to transmit
+jack: the delay of 1.8 to 2.0 m of RG58 cable.
 
 ![The module, rendered by KiCad](docs/images/readme_render_angle.png)
 
@@ -33,7 +33,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 
 | | simulated or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 8 to 9 ns**, est.: 1.6 to 1.8 m of RG58 or RG174 (solid polyethylene, 5.05 ns/m). 1.1 ns of it is the board's copper as routed | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 9 to 10 ns**, est.: 1.8 to 2.0 m of RG58 or RG174 (solid polyethylene, 5.05 ns/m). 1.8 ns of it is the board's copper as routed | |
 | RX jack to an output jack | about 7 to 11 ns, est. | |
 | input jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
@@ -118,7 +118,7 @@ an antenna. One software switch turns them all off, for the optics lab.
 
 | | rev A (CostasLink-PYNQ-Z2), measured | rev B (this board), on paper |
 |---|---|---|
-| turnaround, RX jack to TX jack | 20.4 to 25 ns | about 8 to 9 ns |
+| turnaround, RX jack to TX jack | 20.4 to 25 ns | about 9 to 10 ns |
 | received edge at the comparators, 10 to 90 % | 11.5 to 15.8 ns | 4 ns or less, required |
 | carrier loop | two lock points, a false lock, 2 s to lock by software | one lock point, 0.8 to 1.5 ms |
 | host | a PYNQ-Z2, through its 40-pin header | any FMC carrier at 1.8 or 2.5 V |
@@ -202,22 +202,22 @@ pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](
 ## What it costs to build
 
 Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-08):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-16):
 
 | | low | high |
 |---|---:|---:|
-| bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $89 | $188 |
-| components for 2 boards (134 lines, with JLCPCB's attrition and minimum buys) | $869 | $869 |
-| loading the 95 Extended part codes ($2.70 each) | $257 | $257 |
-| assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $107 | $107 |
-| consigned parts: the ADL5380, out of JLCPCB's stock on 2026-12-08, bought elsewhere and sent to them | $50 | $150 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $480 | $550 |
+| bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
+| components for 2 boards (137 lines, with JLCPCB's attrition and minimum buys) | $882 | $882 |
+| loading the 96 Extended part codes ($2.70 each) | $259 | $259 |
+| assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $110 | $110 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $475 | $506 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,876** | **$2,160** |
-| per assembled board | $938 | $1,080 |
+| **total, delivered** | **$1,858** | **$1,991** |
+| per assembled board | $929 | $996 |
 
-Most of it is silicon: thirteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
-assembled board adds about $590 with duty.
+Most of it is silicon: seventeen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
+assembled board adds about $640 to $770 with duty. Two capacitors of the synthesizers' loop filters are short at
+JLCPCB on the day (`docs/ORDER_NOTES.md`), and the power amplifier is down to the two boards' need.
 
 ## The received trajectories
 

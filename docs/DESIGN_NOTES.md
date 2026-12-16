@@ -334,7 +334,9 @@ put no voltage on the cable.
 * **Placement on the FMC:**
   * IN0/IN1 on LA17/LA18 (the answer leg's bank) and IN2/IN3 on LA15/LA16 (the challenge leg's bank): every site.
     IN2 is the 1 pps by convention.
-  * IN4 to IN6 on LA30 to LA32: absent on ZCU102 J4.
+  * IN5, IN4 and IN6 on LA30, LA31 and LA32: absent on ZCU102 J4. (IN5 on LA30 and IN4 on LA31: their pairs
+    reach the pads in the order their comparators stand, section 19.9.)
+  * Each output pair is laid as a pair from the comparator to the FMC: on In2, IN5's on In5 (section 19.9).
 
 ## 9. The single-ended outputs (D+2; rev B's four triggers)
 
@@ -2155,3 +2157,189 @@ simulations. If something is out of date or if a simulation needs to be rerun or
     holds: the latency nets are laid and frozen before anything else, and the chains moved by under 0.001 dB.
   - `docs/DESIGN_REVIEW_PROMPT.md` names this board and asks about the loop filters' rules.
     `docs/SIMULATION_PLAN.md` has the loop filters' pickup as row 14.
+
+### 19.9 D+2 routed: the routes, what they found, and the input pairs laid as pairs (2026-12-15 and 16, Prompts 83 to 86)
+
+The 168 mm board of D+2 (section 8, 9; `CLAUDE_CODE_CHAT.md` has each step) was routed from scratch four times.
+
+- **build/d2r2** (4 h, with the middle standoff H7) left ten nets in pieces. Four causes, each fixed in the generator:
+  - the tidy pass removed vias that were joints;
+  - three of IN2's and IN3's 24.9 ohm resistors were spilled far from their pins;
+  - IN2's and IN3's front ends had been fitted into the old, dense end;
+  - six two-pad passives were walled in on their face.
+- **build/d2r3** (2 h 53 min) left two nets in pieces, and DRC found a short and three spurs.
+  - The short: a 50 ohm neck from U780.6 was laid into U780's ground paddle. `rf_necks()` judged "a pad ahead" by
+    the other pads' centres. It now uses their outlines.
+  - The spurs: the tidy can lay a track that repeats one already there, end for end. It now removes duplicates in
+    every round.
+  - The two nets, ST_V2 and MAST_RX_EN, were repaired by `tools/hand_repair.py`. MAST_RX_EN needed
+    `tools/one_net.py`, a one-net router that works on the finished board's own geometry (0.025 mm raster, the
+    board's clearances by distance transform, A* at 0.05 mm). When it finds no path it reports which layer refuses a
+    via.
+- **The release gates on d2r3: five not met.**
+
+| gate | on d2r3 | the cause | now |
+|---|---|---|---|
+| 50 ohm lines at width | REFIN_TAP, TXDET_IN: runs of 0.10 mm on the top | the router's fallback width at a via | widened after the 50 ohm step and after routing (below) |
+| pairs as pairs | IN2 to IN6: 0 % coupled, legs 1 to 9 mm apart | the five were routed leg by leg | laid as pairs by the generator (below) |
+| pairs' pins | IN0's N leg "on IN+" | the check walked through the hysteresis resistor | the check stops at chip pins |
+| rails | 3V3_CMP at U907: 275 mOhm, 50 mV | no supply pin in the comparators' column had a via | a via in each supply pad (below) |
+| chains whole | the receive chain 1.7 dB short at 5.20 GHz | as on every board since capF8 | open |
+
+- **The input pairs IN2 to IN6** (`gen/fastpath.py` inputs(), laid after the 50 ohm lines and before any fan-out).
+  - Each comparator's outputs (pins 1 and 8, on opposite sides of the 2 x 2 mm chip) go by a stub on the top to a
+    pair of vias 1.0 mm west of the pins, 0.7 mm apart. A ground via is laid beside them at once.
+  - At the connector, each FMC pad gets a via in the pad. The connector's ground pads each get one too, later
+    (`connector_grounds()`), and the planner holds those places at 0.13 mm.
+    - Where the grid refuses a ground via, exact geometry at 0.13 mm now decides, as `paddle_rescue()` does for
+      paddles. The grid applies a planned pair's 0.25 mm guard, meant against signals, to ground vias too.
+    - On the first full route with the pairs (build/d2r4, stopped after six minutes) the grid refused five ground
+      pads beside IN3's pair, which runs between the connector's G and H columns.
+    - The first fallback had also asked for a cell with no via ban. Every pad bans vias in itself, this one too, so
+      it never helped. Without that test, 59 of the connector's 62 ground pads have a via (d2r3: 51). The three left
+      have another via within 0.56 mm.
+  - Either grid row beside a connector pair's centre ends the search. Between two H-column vias the way for a
+    G-column pair is one row wide, and it was not the row the centre snapped to.
+  - Between those vias the two legs are 0.12 mm wide and 0.20 mm apart: 100 ohm on In2 between ground planes
+    (`sim/pair_xsec.py`). They are offsets of one planned centre line whose corners are all 45 degrees. The line
+    leaves and arrives heading west, so the legs come out the same length; laid, they are within 0.006 mm.
+  - `tools/one_pair.py` plans each centre line on the board as it stands at that step. It searches with A*, with
+    the heading in the state, and makes each turn one move of 45 degrees and 0.2 mm straight on. It keeps every
+    clearance, halo and keep-out, the connector's future ground vias and the other pairs' ends. Its cost rises with
+    depth into a fine-pitch chip's fan-out band: 1x at the edge, 10x 0.6 mm in.
+  - `tools/plan_input_pairs.py` builds the board up to that step (COSTASLINK_STOP_AT=input_pairs), plans the five
+    in order and writes `gen/input_pairs.json`. Run it again whenever the placement, or anything laid before the
+    pairs, changes.
+  - IN4, IN5 and IN6 all pass x 60 mm. There TXI_J comes down In2 from the north edge to y 12.3, and the I/O
+    expander U1201 and the jacks stand below it. Two pairs fit: IN6 under TXI_J, and IN4 between U1201 and the
+    jacks. IN5, which must lie between them, had to go 17 mm round.
+    - IN5 runs on In5 instead, the stack's mirror of In2: the same geometry is 100 ohm there, between In4's
+      supplies and ground In6. TXQ_J leaves In5 free north of the comparators.
+  - On one layer pairs cannot cross, so the pads must run in the comparators' order. IN5 is on LA30 and IN4 on LA31
+    (`gen/fmc_pins.py`; the model, schematic and constraint files rebuilt).
+  - IN2's comparator U1020 stands 0.3 mm east of the rule, so that its vias clear H3's standoff foot.
+
+| pair | layer | each leg | coupled | corners |
+|---|---|---|---|---|
+| IN2 | In2 | 80.3 mm | 97 % | 13 |
+| IN3 | In2 | 111.9 mm | 98 % | 15 |
+| IN4 | In2 | 60.2 mm | 96 % | 9 |
+| IN5 | In5 | 74.4 mm | 97 % | 11 |
+| IN6 | In2 | 93.6 mm | 98 % | 11 |
+
+The legs are within 0.013 mm of each other, and each pair has a ground via within 1.4 mm of its vias (build/d2cg,
+the generator stopped after the connector's ground vias).
+
+- **3V3_CMP.** The nine window and sign comparators stand 3.1 mm apart in a column. The 1.2 mm between two chips
+  holds one chip's ground pins and the next chip's supply pins, and no supply pin got a via. The rail ran chip to
+  chip on the top and round through four layers.
+  - Each chip's supply pin 7 now has a via in its pad (`floorplan.PAD_VIAS`). Pin 7 is 1.0 mm from the threshold's
+    via in pin 5; pin 6, 0.5 mm from it, has no room.
+  - 3V3_CMP is laid 0.5 mm wide (`gen/copper.py` HEAVY).
+- **The 50 ohm runs.** `gen/copper.py` widen_rf() widens each routed run of a 50 ohm net on the top that is
+  narrower than 0.30 mm, wherever exact geometry finds room. It runs after the 50 ohm step and again after routing.
+  The router's grid test (Router.fatten) had found no room for the two runs that failed: at 0.1 mm cells it is up
+  to half a cell pessimistic, at a 0.2 mm clearance.
+  - On the board after the 50 ohm step it widened seven runs, and `tools/rf_width.py` passes there. The pairs and
+    the detectors' inputs, narrower by design, are left as they are (`gen/netclass.py` RF_PAIRED, RF_NARROW, which
+    the gate reads too).
+- **Checked before the full route.** The generator was stopped after the input pairs and after the 50 ohm nets.
+  - DRC finds nothing but the dangling copper the route will join.
+  - On pair_check, the five pairs fail only for a ground via near their FMC pads' vias, which the connector's
+    ground pads bring.
+- **build/d2r5**: the full route with all of the above, 3 h 23 min.
+  - The router left one net in pieces, EXP_RST_N, and five dangling spurs. DRC found nothing else.
+  - The cause was the planned pairs themselves. IN4 on In2 and IN5 on In5 run stacked, west along y 18.15, between
+    the two I/O expanders: U1200 lies south of that line and U1201 north. No via fits on the line from x 52 to 62,
+    so every net between the chips crosses it on the top or the back.
+  - U1200.1's pocket on the top was closed by three such crossings (LD_RX, MAST_RX_EN, LD_TX) and by ST_V1, and U651
+    lies under it on the back. The pocket has room for two vias, and the router had given them to U651.2's ground
+    and to LD_TX.
+  - `tools/hand_repair.py` (rewritten for this board) makes the repair:
+    - U651.2's ground via goes into its own pad;
+    - LD_TX takes the ground via's place;
+    - EXP_RST_N takes LD_TX's, crosses the line on the back, and runs 14.9 mm on In2 and In5 to a new via north of
+      R1200 (`tools/one_net.py`);
+    - the spurs are taken up.
+  - Afterwards DRC shows no errors, no warnings and nothing unconnected.
+  - For a later route: plan stacked pairs away from the gap between two chips that talk to each other, or offset
+    them so that a line of vias stays open.
+  - The release gates on the repaired board (tools/final_checks.py): 3 not met, against d2r3's 5.
+    - pair_check: every pair laid as a pair (27 of 27, legs within 0.013 mm). Four vias of the input networks have
+      no ground via within reach (IN0_IN, IN0_JACK, IN1_IN, REFIN_TAP); d2r3 had five.
+    - The receive and transmit chains are as on d2r3 (receive 1.7 dB short at 5.20 GHz): nothing here touched them.
+    - The rails were worse: 10 pins over, against d2r3's 4. In the negotiation 3V3_A and 5V0_A came out with
+      nothing on In4 (d2r3: 194 and 150 mm there), at 0.2 mm on In2 and In5 instead: U651 at 470 mOhm, U931 at 448.
+      3V3_CMP's 0.5 mm found no room along the comparators' column on the top: U907 at 292 mOhm, 53 mV.
+  - A feeder on In4 laid after routing found no way. The other rails' pours fill the layer, and the buses wall in
+    3V3_A's and 5V0_A's regulators. So the rails' trunks moved into the generator.
+- **The analog rails' trunks** (`gen/copper.py`, `TRUNKS`): 3V3_A, 5V0_A and 3V3_CMP are laid on In4 at 0.5 mm after
+  the fan-out and before the general routing, and held like planned copper.
+  - Each chip pin of the rail gets a via first. A SOT-23 or SOT-89 is not fine-pitch, so the fan-out gives it
+    none, and without one the trunk reached neither regulator.
+  - The pieces that reach In4 are joined nearest first, at 0.5 mm or else 0.3. Where a bus is in the way (In4
+    alone cannot cross one), the join may hop to another layer at the rails' layer costs.
+  - On the stage board (build/d2tk): 3V3_A 25 pieces to 4 (228 mm), 5V0_A 11 to 3 (103 mm), 3V3_CMP 15 to 3
+    (89 mm). The general route joins the rest.
+- **build/d2r6**: the full route with the trunks, 2 h 46 min of routing (8811 tracks, 3091 vias).
+  - The trunks did their work: the three rails' worst pins came down by half (3V3_A's U651 from 470 to 296 mOhm,
+    5V0_A's U931 from 448 to 151, 3V3_CMP's U907 from 292 to 145).
+  - But six nets were left in pieces, against d2r5's one: CLK_SEL_B, EXP_RST_N, LD_TX, MAST_RX_EN, U790_TADJ and
+    VAC_REF. The trunks' fan-out vias took the only via places by U790.6, U640.2 and U651.1, and the 3V3_CMP trunk
+    runs on In4 under U640's pins 1 to 4, where no via then fits.
+  - `tools/hand_repair.py` (rewritten for d2r6) makes eight groups of repairs, each new run found by
+    `tools/one_net.py`:
+    1. U790_TADJ out by a via to the back;
+    2. at U640, CLKIN1_P laid 0.2 mm further out, so that CLK_SEL_B reaches R668 on the back, and VAC_REF by a via in
+       its pad;
+    3. the knot between U1200 and U1201 (as on d2r5, worse): U651's two vias into its own pads, 5V0_A's feed laid
+       again, a ground via in C1203.2's pad (its fill island on the top had none: DRC reported it only as "GND top
+       against GND bottom"), then MAST_RX_EN (174 mm round the west and south, a static enable), EXP_RST_N, LD_TX
+       and LD_RX, in the one order that leaves each a way out;
+    4. C1000.2's ground, which had no connection, joined to C1002.2's on the back, MOSI laid again on the inner
+       layers to make room;
+    5. five 0.3 mm 3V3_CMP fan-out stubs 0.075 mm from the threshold vias narrowed to 0.2;
+    6. the tidy's spurs taken up;
+    7. a ground via beside IN0_IN's, IN1_IN's and REFIN_TAP's vias;
+    8. feeders for the rails below.
+  - The repairs keep the pairs' guard: MAST_RX_EN's and EXP_RST_N's runs beside IN4 were laid again 0.25 mm or more
+    from it, and IN4_D's run moved 0.08 mm to make room.
+  - DRC afterwards: no errors, no warnings, nothing unconnected.
+- **Two gates corrected on the way.**
+  - `tools/rail_drop.py` joined every via and pad inside any of a rail's pour on a layer to one node. A rail poured
+    in pieces then read as one sheet. 3V3_D's pour on In4 is fifteen islands, and its far end showed a 35 mm jump for
+    12 mOhm. Each island is now its own node, and the tracks that end in or cross one are joined to it. Seven pins on
+    three rails then came out over the gate, on this board and so on every board before it: N2V5 at U1001 (323
+    mOhm), U1030 and D1030; VADJ at U1150 (252); 2V5 at U650, U652 and D650 (53 mV at the rail's 230 mA).
+  - `tools/pair_check.py` gives the jacks' 50 ohm lines for pulses and references (`netclass.PULSE_NETS`) a fast
+    net's 2.5 mm to a ground via, not the 1.5 mm of a 5.8 GHz line: they carry edges, and get no via fence for the
+    same reason. IN0_JACK's via changes layer beside the 3.8 V buck's switch node and IN1_JACK, with its ground via
+    1.56 mm away and no place nearer.
+- **The rails' feeders** (repair 8, on the outer layers' 1 oz where they could go):
+
+| rail | feeder | worst pin before | after |
+|---|---|---|---|
+| N2V5 | 52.5 mm at 0.5 mm from U340's side to the south edge's west end | U1001, 323 mOhm | under 205 |
+| N2V5 | 33.9 mm at 0.5 mm from the middle to the south edge's east end | U1030, 297 mOhm | under 205 |
+| 2V5 | 88.4 mm at 0.8 mm from near U250 to the reference chips | D650, 231 mOhm (53 mV) | under 174 (40 mV) |
+| VADJ | its one 5.1 mm In4 link between two pour islands by the FMC connector widened from 0.15 to 0.38 mm | U1150, 252 mOhm | 218 |
+
+  A 34 mm VADJ shortcut on the back and a 76 mm one from the connector's end were tried and saved 1 mOhm or none
+  (`rail_drop` follows the least-resistance path; a parallel run helps only if it is shorter).
+- **The release gates on the repaired board** (`tools/final_checks.py`, build/d2r6h): 1 not met, against d2r5's 3
+  and d2r3's 5.
+
+| gate | d2r3 | d2r5 | d2r6, repaired |
+|---|---|---|---|
+| DRC, every net whole | met | met | met |
+| pairs as pairs, and every RF or fast via's ground via | IN2 to IN6 not pairs; 5 vias | 4 vias | met: 27 of 27, legs within 0.013 mm |
+| rails (each pour island its own node since d2r6) | 4 pins over | 10 over | met: 0 over, the highest VADJ's U1150 at 218 mOhm |
+| chains whole | receive 1.7 dB short at 5.20 GHz | the same | the same |
+
+  The receive chain's shortfall is C5 (above, and "C5, searched"): toward 5.0 GHz both chains as laid are flatter
+  than the makers' circuits, whose amplifiers peak near 5.2 GHz, and no matching values lift 5.0 GHz without losing
+  gain at 5.8. It costs margin at the band's low end, not function. Open, with the same figures as d2r3's: nothing
+  routed here touches the chains.
+- **The latency path's copper** grew with the board: 901 ps on the receive leg and 925 ps on the transmit leg, 1.83
+  ns against the 122 mm board's 1.1. The turnaround estimate is now about 9 to 10 ns (README,
+  `docs/research/LATENCY_ESTIMATE.md`).

@@ -21,7 +21,7 @@ deviation is written back into it.
 > - **Power** (3.8): 853 mA from 12 V typical, 10.2 W; 1.02 A with every part at its maximum (`sim/budget_max.py`).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
 > - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
-> - **The turnaround** is estimated at 8 to 9 ns (README), inside requirement 10's 15 ns.
+> - **The turnaround** is estimated at 9 to 10 ns (README; 8 to 9 before D+2 lengthened the board), inside requirement 10's 15 ns.
 
 Where a number comes from: **measured** (rev A's `bringup/REVB.md` row or `BRINGUP_LOG.md` entry, in
 ~/pcbs/CostasLink-PYNQ-Z2), **map** (`docs/research/CARRIER_PIN_MAPS.md`, generated from the carriers' own files),

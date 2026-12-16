@@ -21,6 +21,12 @@ PULSE_NETS = {"REFIN_JACK", "REFIN_TAP", "REFOUT_JACK"} | {"IN%d_%s" % (k, s) fo
 # through the drive network into the modulator. Placed close (gen/chip_place.py weighs them like the 50 ohm nets) and
 # routed first (gen/copper.py), because every millimetre is 6-7 ps of the turnaround (tools/fastpath_lengths.py).
 import re as _re
+# 50 ohm nets whose top runs are not RF_W (tools/rf_width.py, the gate; gen/copper.py widen_rf): those laid as coupled
+# pairs at the pair's geometry (tools/pair_check.py judges them: the LOs, the balun's legs, the demodulator's inputs,
+# the synthesizers' outputs), and by design narrower: a detector's input behind its pick-off (1 kohm) or its 47 nF;
+# the detector reads a level, and the line's match is not in the chain's
+RF_PAIRED = _re.compile(r"(_[PN]$|^DEM_RF[PN]$|^BAL_\d$|^RFA_[PN]_)")
+RF_NARROW = {"RXDET_IN", "TX_TAP_B", "U790_HI", "U840_HI"}
 FAST_PATTERNS = [r"^DEM_[IQ](HI|LO)$", r"^[IQ]_(IN|OUT|AMP)[PN]$", r"^[IQ]W\d_[PN]$", r"^SGN_I_[PN]$",
                  # (the detectors' inputs, not their thresholds: DETx_HI_D, _LO_D, _HI_DIV and _LO_DIV are a DAC's
                  # levels through 10k and 15k to an amplifier, DC, and were in this list until 2026-11-27: laid first

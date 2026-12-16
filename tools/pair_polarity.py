@@ -39,19 +39,27 @@ def main():
             where[(r, str(p))] = n
 
     def walk(net, seen):
-        out = []
+        """the chip pins a leg reaches: those on its own net if any, else through its series parts. A net that reaches
+        a chip pin ends the walk there: past it, a two-pin part is not in series but in feedback (D+2's hysteresis
+        resistors, OUT+ to IN+ at each input comparator, Prompt 84, which led the walk to the comparator's input and
+        its threshold amplifier: 2026-12-16)"""
+        out, series = [], []
         for ref, pin in c.nets.get(net, []):
             if ref == CONNECTOR:
                 continue
             pins = c.parts[ref].type.pins
             if ref.startswith("RN") or len(pins) == 2:
-                q = str(9 - int(pin)) if ref.startswith("RN") else next(p.num for p in pins if p.num != str(pin))
-                nn = where.get((ref, q))
-                if nn and nn not in seen and nn != "GND" and nn not in c.rails:
-                    seen.add(nn)
-                    out += walk(nn, seen)
+                series.append((ref, pin, pins))
             else:
                 out.append((ref, pname(ref, pin), getattr(c.parts[ref].type, "value", "")))
+        if out:
+            return out
+        for ref, pin, pins in series:
+            q = str(9 - int(pin)) if ref.startswith("RN") else next(p.num for p in pins if p.num != str(pin))
+            nn = where.get((ref, q))
+            if nn and nn not in seen and nn != "GND" and nn not in c.rails:
+                seen.add(nn)
+                out += walk(nn, seen)
         return out
 
     def sign(name):
