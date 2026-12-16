@@ -729,6 +729,11 @@ OUT_AT = {0: (35.6, 39.6, 30.7), 1: (44.5, 48.4, 30.5), 2: (66.4, 70.3, 30.5), 3
 for _k, (_xt, _xd, _y) in OUT_AT.items():
     A["U%d" % (1100 + 10 * _k)] = (_xt, _y, 0, "F")
     A["U%d" % (1101 + 10 * _k)] = (_xd, _y, 0, "F")
+# A third standoff for the overhang (Prompt 85: 91.5 mm of board past the carrier's edge was held only at the far
+# end). H7, in the one place on the placed and planned board (build/d2f1) where its keep-out fits with no part to
+# move and no planned line within 3.2 mm: south of OUT4's and OUT5's jacks, 39 mm east of the FMC's holes and 60 mm
+# west of the far pair. Its free patch was x 102.75 to 106.0, y 48.5 to 52.5; the hole is at its middle.
+HOLES_OVER.append((104.5, 50.5))
 # the outputs' 5 V regulator in the band's open strip on the receive side
 A["U1160"] = (92.0, 47.0, 0, "F")
 # IN0 and IN1: the comparators in DET_Y's places (above); their clamps by them, rev B's U406 gone from (28.6, 34)

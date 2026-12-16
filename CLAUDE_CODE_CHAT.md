@@ -2451,3 +2451,30 @@ long job from here starts under `nice -n 19 ionice -c 3` on a few cores.
 - **Docs brought to D+2:** DESIGN_NOTES 8, 9, 10.2, 12, 13 and 14; PLAN.md 3.1, 3.2, 3.6, 3.7 and the latency
   table; OPTICS_IO.md rewritten for the seven inputs and six outputs; IO_OPTIONS.md records the choice; the
   README's I/O, power and size rows.
+
+## Prompt 85 (2026-12-15)
+
+> If there is room, yes.
+
+(The answer to: the board now overhangs the carrier by 91.5 mm, held only at the FMC holes and the two far
+standoffs; does it want a third standoff hole in the middle of that span?)
+
+## Prompt 86 (2026-12-15, sent while the answer to Prompt 85 was being worked on)
+
+> If not, I guess we'll be careful to not flex the board. If there is room around the edges or somewhere else, a 3D printed holder underneath can provide some support as the huge number of SMAs are screwed in.
+
+### Response notes (to Prompts 85 and 86)
+
+- **There was room: H7**, a seventh 2.7 mm grounded hole, at (104.5, 50.5), south of OUT4's and OUT5's jacks. It is
+  39 mm past the FMC's holes and 60 mm short of the far pair (H5, H6).
+  - It stands in the one patch of the placed and planned board where its keep-out fits with no part to move and no
+    planned line within 3.2 mm. That patch was x 102.75 to 106.0, y 48.5 to 52.5, and the hole is at its middle.
+  - Placed again: no overlaps, every passive within its limit, no pad within 4 mm of its centre.
+  - The route then running (build/d2r1) was stopped, and the board is routed again with H7 (build/d2r2).
+- **For a printed holder (Prompt 86):** on the back, each vertical jack's 9.6 mm square holds nothing but its own
+  five legs, because the placer keeps a through-hole part's courtyard clear on both faces. So a boss can push up
+  directly under each of the seven jacks past the carrier's edge, with pockets for the legs, and posts can stand at
+  H5, H6 and H7.
+  - Other bare places past the carrier: a strip along each long edge (1.0 mm at the narrowest), and a large area by
+    the south edge between x 76 and 124.
+  - `docs/BRINGUP.md` section 2 gives the coordinates.

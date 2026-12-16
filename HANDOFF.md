@@ -12,7 +12,7 @@ Start here, then read the files under "Read first".
   says how D+2 was chosen and what it cost (48 mm, about 0.68 ns for the turnaround and for a link).
   - Done: the schematic and model (commit 09dd42a); the floorplan, placement and planned copper (bb0e9b2); the docs
     (f1276ac and after: DESIGN_NOTES 8, 9, 10.2, 12 to 14; PLAN.md; OPTICS_IO.md; BRINGUP.md; ORDER_NOTES.md).
-  - Running or next: the full route `build/d2r1` (its PID is in `build/trial_pids.txt`), then the hand repairs
+  - Running or next: the full route `build/d2r2` (with H7; d2r1 was stopped) (its PID is in `build/trial_pids.txt`), then the hand repairs
     (`tools/hand_repair.py` is written for capF8's copper: U790's three repairs sit 48 mm east now, and its
     3V3_A list is searched again for each route), then `tools/final_checks.py` on the trial board, then the
     renders, the README's copper and latency figures, the cost (`mfg/cost_estimate.py`) and the release.
@@ -30,7 +30,7 @@ Start here, then read the files under "Read first".
      it too.
    - It lives in another repository: **never commit it**.
 2. `CLAUDE_CODE_CHAT.md`: every one of Jason's prompts, verbatim, with notes on each response. The last entries are
-   Prompts 83 and 84.
+   Prompts 83 to 86.
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
    `docs/DESIGN_REVIEW_PROMPT.md` (the brief for a reviewing agent), `docs/TO_FETCH.md`.
@@ -103,8 +103,8 @@ Start here, then read the files under "Read first".
      the pins; firmware adds a hold-off).
    - A limit not yet checked on the bench: the TLV3801 recommends at most 1.5 V between its inputs, and a 5 V pulse
      with a low threshold exceeds it (DESIGN_NOTES 8).
-   - The overhang is now 91.5 mm, held only at the FMC's holes and the two far holes: whether it needs a third
-     standoff in the middle is open.
+   - The overhang is now 91.5 mm: a third standoff hole, H7, was added in its middle (Prompt 85), and BRINGUP.md
+     section 2 says where a printed holder can push under the jacks (Prompt 86).
 2. **The ADL5380 demodulator (U850, LCSC C579152): none in stock at JLCPCB** on 2026-12-08 and still none on
    2026-12-10. Two boards need 2.
    - Jason decides at the order between JLCPCB's global sourcing and consigned parts.

@@ -64,8 +64,9 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
 
 - **One flat base plate under both** (acrylic, plywood or aluminium, larger than the carrier and the module together).
   The carrier stands on it on its own feet or standoffs, screwed down through its mounting holes.
-- **Two M2.5 standoffs from the module's far holes to the plate.** The holes are H5 and H6, 3.5 mm in from the far
-  edge and 42.5 mm apart: H5 between TX OUT and REF IN, H6 between REF OUT and RX IN. They are 2.7 mm, plated and
+- **Three M2.5 standoffs from the module's overhang to the plate.** H5 and H6 are 3.5 mm in from the far edge and
+  42.5 mm apart: H5 between TX OUT and REF IN, H6 between REF OUT and RX IN. H7 is in the middle of the overhang
+  (Prompt 85), at (104.5, 50.5) in the table below: south of OUT4's and OUT5's jacks, 39 mm past the FMC's holes. They are 2.7 mm, plated and
   grounded, like the FMC's four, so the same screws and standoffs fit all six. Nothing stands within 3.2 mm of either
   on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all six holes,
   on both faces, no copper but ground within 3.2 mm of the centre (a DRC rule), so a standoff's corner, a screw's head
@@ -80,15 +81,40 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
   module's ground to the carrier's through the plate as well; a plastic or wooden plate adds no second path.
 - **Tighten each SMA with the jack's body held** (a second wrench, or a hand on the board's far end), so that the
   torque stays out of the board.
-- **On the roof** the box's floor is the plate: the same two holes, the same standoffs (`docs/ROOF_AND_LAB.md`
+- **On the roof** the box's floor is the plate: the same three holes, the same standoffs (`docs/ROOF_AND_LAB.md`
   section 5).
+- **A printed holder under the jacks** (Prompt 86) can take the push of a wrench where it goes in. On the back, each
+  vertical jack's 9.6 mm square holds nothing but its own five legs: the placer keeps every part off it on both
+  faces. The routed board's vias there are filled and capped, so they are flat under the mask.
+  - **A boss under each jack past the carrier's edge**, about 9 mm square, standing on the board between the legs. It
+    needs a pocket for each leg: 4 mm across and as deep as the legs come through (measure it; about 3 mm on a
+    1.6 mm board), at the centre and at +-2.54 mm in x and y.
+  - **Posts at H5, H6 and H7**, the same height as the bosses: the holder screws on with the board.
+  - **Other bare places on the back** past the carrier: a strip along each long edge, 1.0 mm wide at the narrowest
+    (x 124 to 148) and 3 to 10 mm elsewhere; and from the south edge up to y 45 between x 76 and 124.
+  - The six jacks over the carrier (x 38 to 70) cannot be reached from below: the FMC's standoffs at x 65.5 hold
+    them.
+
+  Viewed from the top, x from the board's FMC end and y from the long edge on the transmit antenna's side (TX OUT
+  is at y 6, RX IN at y 62.5). The holder sees them mirrored.
+
+  | | x, mm | y, mm |
+  |---|---|---|
+  | jacks past the carrier's edge: IN5 (J1050), IN6 (J1060), IN2 (J1020) | 86, 102, 118 | 22.5 |
+  | IN3 (J1030) | 134.3 | 24.0 |
+  | OUT3 (J1130), OUT4 (J1140), OUT5 (J1150) | 86, 102, 118 | 38.5 |
+  | H7 | 104.5 | 50.5 |
+  | H5, H6 | 164.5 | 13.0, 55.5 |
+  | the FMC's two holes nearest the overhang | 65.5 | 6.7, 63.25 |
+  | the carrier's edge, the board's far end | 76.5, 168.0 | |
 
 Then power: the ZedBoard or the ZC706 first (no EEPROM needed), VADJ at 1.8 or 2.5 V, the jack unplugged: the
 carrier's 12 V now feeds the bus through U200.
 
 - **The rails that follow VADJ come up**: 2V5 2.44 to 2.51 V, N2V5 -2.60 to -2.40 V, 3V3_CMP 3.23 to 3.37 V.
-- **The 12 V current**: about 0.71 A with the PA off and no fan (the model's 853 mA less the PA's 144); 0.93 A with
-  the PA on and an 80 mA fan (the FMC allows 1 A; U200 trips at 1.25 A). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
+- **The 12 V current**: about 0.83 A with the PA off and no fan (the model's 974 mA less the PA's 144); 0.97 A with
+  the PA on, 1.05 A with an 80 mA fan as well, over the FMC's 1 A: run a fully used card from its DC jack (U200
+  trips at 1.25 A). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.
 - **Telemetry**: the ADS7953 (U1220) reads 0 to 2.475 V, its reference the 2.5 V rail through 10 ohm. **It reads
   nothing until VADJ is up**, because its reference is a VADJ rail. Expected, by its dividers (`gen/blocks2.py`

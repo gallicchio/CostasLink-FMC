@@ -1052,7 +1052,7 @@ def marks(board):
 
 
 def holes(board, netinfo):
-    """The FMC's four mounting holes and the overhang's two, plated and grounded (rule 3.23)."""
+    """The FMC's four mounting holes and the overhang's three, plated and grounded (rule 3.23)."""
     out = []
     for k, (x, y) in enumerate(F.HOLES_STD + F.HOLES_OVER):
         fp = load_fp(BI.NAME + ":MountingHole_2.7mm_Pad4.6")
