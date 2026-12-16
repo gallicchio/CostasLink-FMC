@@ -285,38 +285,71 @@ data sheet gives no thermal-pad row for the single part (the dual's says VEE): t
 ground for the windows and -2.5 V for the detectors, and is confirmed against TI's footprint drawing before layout. Test 1 can still change the
 arms' amplifier; it no longer chooses the comparator.
 
-## 8. The detector inputs
+## 8. The single-threshold inputs (D+2, Prompt 83; rev B had two detector inputs with two thresholds each)
 
-A detector's pulse may be positive (a TTL output from an APD module, an amplified SNSPD pulse) or negative (a NIM
-output: 0 to -0.8 V into 50 ohm). The inputs are DC coupled and put no voltage on the detector's cable.
+Seven inputs (IN0 to IN6) and REF IN share one circuit, `front_end` in `gen/blocks2.py`. The pulses may be positive
+(TTL, an APD module's output, a 1 pps) or negative (NIM: 0 to -0.8 V into 50 ohm). The inputs are DC coupled and
+put no voltage on the cable.
 
-* **Two TLV3801 on each input, on +2.5 V and -2.5 V**: the input range is then -1.0 to +2.5 V at the pins. The
-  LVDS outputs are referred to ground and go straight to the FPGA.
-* **A divide-by-two at the jack, fitted by default**, as two 24.9 ohm resistors (0805, 0.4 W) that are also the
-  50 ohm termination: -2 to +5 V at the jack. For small pulses the divider is bridged at assembly (R1000 to 0 ohm,
-  R1001 to 49.9 ohm; `docs/OPTICS_IO.md`).
-* **Clamp diodes to both rails behind 100 ohm** at each comparator.
-* **Thresholds from -1.0 to +2.0 V** at the comparators (-2 to +4 V at the jack), from a DAC channel through a
-  divider to -2.5 V and an op-amp buffer.
-* **The -2.5 V rail** is an LM27761, a charge pump with its own regulator, from the 3.8 V bus (section 10).
+* **50 ohm as two 24.9 ohm** (0805, 0.4 W: 5 V held at the jack puts 0.25 W in each). The first runs from the jack
+  to the tap; the second runs from the tap to a foot node of its own.
+  * The foot has 1 nF to ground and an AO3400A to ground, switched from the I2C expander (U1202, TERM_n).
+  * **FET on, 50 ohm** (the default: on at power-up, the expander's port pulled up inside). The tap is half the
+    jack: **-2 to +5 V at the jack**.
+  * **FET off, AC terminated.** An edge still sees 50 ohm (the 1 nF, 50 ns). A level sees no load, and the tap
+    then follows the jack: -1 to +2.5 V for levels. The body diode holds the foot above -0.6 V.
+* **LVDS pairs.** IN0/IN1, IN4/IN5 and IN2/IN3 can be joined into one LVDS input (100 ohm across the pair).
+  * A second pair of AO3400A, back to back so that no body diode joins the feet while they are off, joins the
+    two feet (LINK_INab). Both termination FETs are then off.
+  * The pair's middle is at AC ground on the two 1 nF, and the DC common mode passes to the taps.
+  * Each comparator compares its own leg with a threshold set at the common mode.
+  * The link is off at power-up: 4.7 k to ground against the expander's 100 uA pull-up gives 0.47 V, under the
+    FET's 0.65 V.
+* **The input stage:** 100 ohm and a BAV99 clamp to +-2.5 V, then a TLV3801 on +2.5 V and -2.5 V.
+  * The signal goes to IN-, with both pin pairs swapped as on the window comparators.
+  * The input range at the pins is -1.0 to +2.5 V (VEE + 1.5 V to VCC).
+  * The LVDS outputs are referred to ground and go straight to the FPGA.
+* **The threshold:** a DAC60508 channel (0 to 5 V), divided to -2.5 V by 10k over 15k (-1.0 to +2.0 V at the pin,
+  -2 to +4 V at the jack in the 50 ohm mode). An OPA2388 half buffers it, then 100 ohm and 100 nF.
+  * Keep the signal within 1.5 V of the threshold at the pins: the TLV3801's recommended limit between its inputs.
+* **Hysteresis (Prompt 84).** The TLV3801 has 2 mV of its own (its data sheet L316). That is enough for fast
+  edges: a 10 MHz sine of +7 dBm crosses at 22 mV/ns and is through 2 mV before the comparator can respond. It is
+  not enough for slow or noisy inputs. So:
+  * **Circuit:** 100 ohm (R x7) between the threshold's 100 nF and IN+, and 3k3 (R x8) from OUT+ back to IN+. OUT+
+    falls as the signal rises past the threshold, so this is positive feedback.
+  * **Amount:** 350 mV x 100/3.4k = **10 mV at the pins**, 20 mV at the jack in the 50 ohm mode. It takes effect
+    within 0.2 ns.
+  * **Bias error:** the input's bias current (10 uA at most) puts 1 mV on the 100 ohm.
+  * **Threshold shift:** the feedback pulls the threshold 2.9 % of the way toward the outputs' 1.2 V common
+    mode. It is a fixed linear map, which the software inverts when it sets the DAC.
+  * **Load on the LVDS leg:** at most 0.66 mA.
+  * **Changing the amount:** 6k8 gives 5 mV. Not fitted gives the internal 2 mV alone. 330 ohm in place of the
+    100 ohm gives 32 mV, at the cost of 3 mV of bias error.
+  * **Firmware cannot set the analog hysteresis.** The DAC is too slow (SPI, then 10 us of filter) to move a
+    threshold after an edge. The gateware should instead hold an input off for a settable time after each edge:
+    that keeps the first edge's time and removes any chatter that is left. Firmware-set hysteresis needs two
+    thresholds per input, which is the dual-threshold detector input left out of version 1.
+* **The +-2.5 V rails** are off until CMP_EN (the carrier's VADJ) is up, so the comparators drive nothing into an
+  unpowered bank. The -2.5 V rail is an LM27761 from the 3.8 V bus (section 10).
+* **Placement on the FMC:**
+  * IN0/IN1 on LA17/LA18 (the answer leg's bank) and IN2/IN3 on LA15/LA16 (the challenge leg's bank): every site.
+    IN2 is the 1 pps by convention.
+  * IN4 to IN6 on LA30 to LA32: absent on ZCU102 J4.
 
-The values wait for captures of the real detectors' pulses (TO_FETCH item 5). The rails and the architecture do
-not.
+## 9. The single-ended outputs (D+2; rev B's four triggers)
 
-## 9. The trigger outputs
+Six outputs, OUT0 to OUT5.
 
-The requirement is 3 V or more into 50 ohm at the far end of 20 m. The LMG1025 can do that (4.5 V into 50 ohm
-through 2 ohm, 2.6 ns) but its input may need 2.6 V to read high, which no FPGA pin at 1.8 or 2.5 V gives.
-
-| way | added delay | note |
-|---|---|---|
-| a single-gate translator (SN74AXC1T45) from VADJ to 3.3 V, then the LMG1025 | its delay, to read from its sheet, plus 2.6 ns | the baseline: every part is characterized for it |
-| eight outputs of an SN74AXC8T245 in parallel at 3.3 V, no driver | the translator's alone | about 2.6 to 3 V at the far end: enough only if the Pockels driver triggers on a TTL level |
-| a fast current-feedback amplifier with a gain of 2.5 from the FPGA's pin | about 1 ns | the level follows VADJ; needs the 8 V and -2.5 V rails; 0.6 W for four |
-
-Which one is chosen when the Pockels driver's trigger threshold and its own delay are measured (TO_FETCH item 6).
-All three rest low with the FPGA unconfigured, by a pull-down at the input, and all are gated by the transmit
-enable.
+* **Each output:** the FPGA's line (VADJ), an SN74AXC1T45 up to 3.3 V, then an LMG1025 (7 A, 1.25 ns edges) on 5 V
+  with its two outputs joined, 2 ohm, and the jack.
+  * About 4.8 V into a 50 ohm load at the end of the cable, 5 V into an open.
+  * 10 k on each side of the translator holds the line low while the FPGA or the translator is unpowered.
+  * The driver's IN- is TX_INH: while the transmitter is inhibited, every output is held low.
+* **Their own regulator**, 5V0_OUT: a TPS7A94 (U1160, 4.98 V) behind its own ferrite from the 5.5 V bus.
+  * An output held high into 50 ohm draws 96 mA, so six draw 0.58 A.
+  * Rev B's four shared 5V0_A with the arms and the DACs, whose noise matters.
+* **Placement on the FMC:** OUT0 to OUT3 on LA06 and LA10 (the challenge leg's bank, every site). OUT4 and OUT5 on
+  LA33 (absent on ZCU102 J4).
 
 ## 10. The power tree
 
@@ -330,7 +363,8 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 | 5.5 V | the 12 V bus | TPS62933F at 2.1 MHz, 4.7 uH | the three 5 V rails |
 | 5 V receive | 5.5 V | TPS7A94 | LNA, gain, demodulator |
 | 5 V transmit | 5.5 V | TPS7A94 | modulator, driver |
-| 5 V analog | 5.5 V | TPS7A94 | arms, DACs, trigger drivers, log detectors |
+| 5 V analog | 5.5 V | TPS7A94 | arms, DACs, log detectors |
+| 5 V outputs | 5.5 V | TPS7A94 (U1160) | the six LMG1025 output drivers (D+2) |
 | 3.8 V | the 12 V bus | TPS62933F at 2.1 MHz, 4.7 uH | the rails below |
 | 3.3 V receive synthesizer | 3.8 V | TPS7A2033 | MAX2871, VCXO |
 | 3.3 V transmit synthesizer | 3.8 V | TPS7A2033 | MAX2871, TCXO |
@@ -338,8 +372,8 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 | 3.3 V analog | 3.8 V | TPS7A2033 | telemetry ADC, switches, op-amps |
 | 3.3 V logic | 3.8 V | TPS7A2033 | translators, expanders, decoder, LEDs |
 | 1.8 V ADC | 3.8 V | TPS7A2018 | AD9251 |
-| +2.5 V | 3.8 V | TPS7A94 | four TLV3801, the reference's buffer |
-| -2.5 V | 3.8 V | LM27761, 105 k and 100 k | four TLV3801, the threshold op-amps |
+| +2.5 V | 3.8 V | TPS7A94 | eight TLV3801 (the seven inputs, REF IN), their four OPA2388, the clock buffer |
+| -2.5 V | 3.8 V | LM27761, 105 k and 100 k | the same eight TLV3801 and four OPA2388 |
 
 **10.1 The TPS7A94 is a 5.7 V part.** I had it down, from memory, as an 18 V part and gave it the PA's 8 V rail
 from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. So:
@@ -350,9 +384,13 @@ from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. 
   it; the model's headroom rule holds it.
 * Its quiescent current is 15 mA (41 mA at 1 A), which the tree counts.
 
-**10.2 The module draws about 0.85 A from 12 V: 10.2 W** by typical figures (`docs/MODEL_CHECKS.md`, 852 mA with the
-loads not yet modelled counted at their estimates; 0.9 A and 10.8 W before the parts were all chosen). The FMC allows
-1 A, and the standard's allowance for a module's heat is 10 W.
+**10.2 The module draws about 0.97 A from 12 V: 11.7 W** by typical figures (`docs/MODEL_CHECKS.md`, 974 mA, D+2;
+852 mA and 10.2 W with rev B's two detector inputs and four triggers). The FMC allows 1 A. The standard's allowance
+for a module's heat is 10 W, which D+2 is over.
+
+* **A fully used D+2 card therefore runs from its DC jack.** The carrier's 12 V then carries nothing.
+* The figure does not count the outputs' load. Six outputs held high into 50 ohm add 0.58 A at 5 V, about 0.3 A at
+  12 V. As pulses, their average is small.
 
 * By typical figures it fits the 1 A with 15 % to spare; by maximum figures it will not. The FMC's eFuse is
   therefore set to trip at about 1.25 A, as protection against a fault, not at 1.0 A, where it would trip in
@@ -407,7 +445,8 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   Takers: the transmit synthesizer (TCXO or REF IN), the FPGA's clock pair (any of the three, as LVDS), the REF OUT
   jack. One leg of an LVDS pair is about 0.35 V peak to peak, under the synthesizer's 0.7 V: the synthesizers take
   their references in CMOS, before any LVDS buffer;
-* REF IN's squarer (a 10 MHz sine of +7 to +13 dBm into a logic level; section 14 for the bias that guarantees +7);
+* REF IN's squarer. Since D+2 it is the inputs' front end (section 8) into an SN65LVDT2 receiver for 3.3 V CMOS:
+  a sine at its zero crossing, or a logic square at its middle, of any family;
 * the VCXO's control: the FPGA's loop through the DAC8551, or the analog integrator, chosen by an analog switch;
 * what the second RF output of each synthesizer does: off, or the self-test path's LO.
 
@@ -478,14 +517,13 @@ short as the room allows; this table is the whole of each.
 |---|---|---|---|
 | J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
 | J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
-| J1000, J1050, detectors A and B | DET A IN / -2..+5V | in: 50 ohm (two 24.9 ohm, a divide-by-two), clamped, to two TLV3801 each | **-2 to +5 V at the jack** (PLAN.md 3.6; the clamps behind 100 ohm hold the comparators' inputs). The terminations are 0805s of 0.4 W (rev B): +5 V may be held there |
-| J1100 to J1130, triggers 0 to 3 | TRIG0 / OUT 5V | out: an LMG1025 on 5 V through 2 ohm | about 4.5 V into 50 ohm (its data sheet), for 20 m of foam coax to a Pockels driver's trigger. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603 |
-| J650, REF IN (edge) | REF IN 10MHz / +7..+13dBm | in: 10 MHz sine, 49.9 ohm to ground, AC coupled into an SN74LVC1G17 | **+7 to +13 dBm of sine.** The squarer's Schmitt window at 3.23-3.37 V runs from VT- as low as 0.84 V to VT+ as high as 2.24 V (its sheet's 3 V and 4.5 V rows, L221-L230, interpolated); biased at 1.47-1.53 V by 12k over 10k (R651, R652), a sine of 0.71 V peak (+7.0 dBm) crosses both in the worst part. At half the rail, as first drawn, it took +8.1 dBm. Above +13 dBm the input clamps; the 0402 termination's 62.5 mW is +18 dBm. **A 3.3 V logic square wave from a 50 ohm source works as well** (a Leo Bodnar LBE-1420 or LBE-1421, Jason, Prompt 35: "3.3V CMOS square wave with 50Ω source impedance", +11 dBm at 10 MHz, by its maker's page): 1.65 V peak to peak at the jack, so 0.825 V either side of the bias, 0.10 V or more beyond both thresholds at every corner of the supply and the part (2.34 V against VT+ of 2.24 at 3.37 V; 2.28 against 2.17 at 3.23 V; 0.66 against VT- of 0.84). 10 or 25 MHz, as the synthesizer's registers are set. The same goes for the next module's REF OUT (about 1.7 V p-p into this 50 ohm) |
-| J670, REF OUT | REF OUT / 3.3V CMOS | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
-| J680, 1 PPS in (edge) | 1PPS IN / 2.5-5V | in: 10 kohm to ground and 100 ohm into an SN74LVC1G17 on 3.3 V; the 49.9 ohm termination's place (R680) is left unfitted | **2.5 to 5 V at the jack**: VT+ is up to 2.24 V; the input takes 5.5 V (6.5 V absolute). Unterminated on purpose: a 3.3 V logic pulse from a 50 ohm source (an LBE-1421's 1 PPS output, most GPS receivers) would be 1.65 V into 50 ohm, under the threshold, and is the full 3.3 V into 10 kohm, with the source's own 50 ohm ending the cable. A 5 V driver with no resistance of its own on a long cable overshoots at an open end: fit R680 (49.9 ohm, an 0402 of 62.5 mW: pulses of up to 100 ms a second at 5 V) for such a source. (This row said 50 ohm until 2026-11-26; the model has had R680 unfitted since the block was drawn) |
+| J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
+| J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
+| J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
+| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.37 A; pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
-| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 852 mA typical against the standard's 1 A; VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
+| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 974 mA typical against the standard's 1 A (a fully used D+2 card runs from its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk

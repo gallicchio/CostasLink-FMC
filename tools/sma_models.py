@@ -14,7 +14,7 @@ coloured, which the footprints name and the renders use).
   (datasheets/rf/end_launch/amphenol_132322_C42394535.pdf): flange 6.35 square and 1.65 thick, its back face the
   board's edge; pin 0.76 on the board's top face, axis 0.38 up; four legs 0.81 wide and 3.81 long at +-2.77, the
   top pair 1.02 thick on the top face, the bottom pair 1.07 thick, 1.73 below it.
-* SMA_BWSMA-KWE-Z001 (J650 REF IN, J680 1PPS IN). Started from KiCad's SMA_Molex_73251-2200_Horizontal.step,
+* SMA_BWSMA-KWE-Z001 (J650 REF IN, J670 REF OUT). Started from KiCad's SMA_Molex_73251-2200_Horizontal.step,
   the library's one right-angle through-hole SMA. Its threaded barrel is kept, cut to length and scaled to
   6.2 mm. The body, neck, legs and pin are drawn again to Bat Wireless' drawing (CostasLink-PYNQ-Z2
   datasheets/BWSMA-KWE-Z001_C496551.pdf, page 6): a 6 x 6 body 9.5 high on the board, the barrel's axis 6.4 up,

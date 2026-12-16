@@ -486,7 +486,7 @@ def arms(R, board, B):
                 pins.setdefault(p.GetNetname(), []).append((y, x, ref))
             elif p.GetNumber() == "5":
                 R.via(p.GetNetname(), x, y)                    # the threshold comes up from the back in the pad
-    for ref in F.DET_Y:
+    for ref in F.CMP2:                     # the inputs' comparators: IN+ is the hysteresis's node, its 100 ohm on the back
         fp = board.FindFootprintByReference(ref)
         for p in fp.Pads():
             if p.GetNumber() == "5":
@@ -526,7 +526,7 @@ def arms(R, board, B):
                    % (net, res[0], len(ps), (xr - xt) + abs(y_near - yr) + (xt - ps[0][1]), far, amp_net, xp - xa))
     REPORT.extend(rep)
     return ("the amplifiers' 4 outputs: each pin straight to its 22 ohm, the 22 ohm to the comparators' signal pins; "
-            "13 thresholds up through a via in the pad"), rep
+            "%d thresholds up through a via in the pad" % (len(F.CMP_Y) + len(F.CMP2))), rep
 
 
 def lo(R, board, B):
@@ -574,14 +574,14 @@ def ties(R, board, B):
     board (build/routeP3, 2026-11-27) left each of them walled in by other nets' copper, though each could be routed
     alone:
 
-      - a detector comparator's -2.5 V: its paddle is on that rail (not on ground, as the window comparators' are), so
-        it gets no ground via, and its bypass capacitor is on the back. A via at the paddle's west end, 0.45 mm from
-        the capacitor's pad, and pin 3 run into the paddle on the top;
+      - an input comparator's -2.5 V (F.CMP2): its paddle is on that rail (not on ground, as the window comparators'
+        are), so it gets no ground via, and its bypass capacitor is on the back. A via at the paddle's west end, 0.45
+        mm from the capacitor's pad, and pin 3 run into the paddle on the top;
       - the charge pump's enable (pin 6, between the feedback pin and a flying-capacitor pin, with their parts 1 mm
         out): a via in its pad;
       - the reference switch's select, on the back from its pin straight to its pull-down, 1.5 mm east."""
     n = 0
-    for u in F.DET_Y:
+    for u in F.CMP2:
         cx, cy = pad_xy(board, B, u, "9")
         cap = [ref for ref, spec in F.CELLS[u].items() if abs(spec[3] + 1.1) < 1e-6 and len(spec) > 5]
         assert len(cap) == 1, (u, cap)
@@ -612,8 +612,8 @@ def ties(R, board, B):
     assert 0.7 < xr - xa < 1.4 and 1.0 < ya - yr < 2.0, (xa, ya, xr, yr)
     track(R, "REF_TX_SRC", "B.Cu", [(xa, ya), (xr + 0.25, ya), (xr + 0.5, ya - 0.25), (xr + 0.5, yr + 0.5), (xr, yr)], 0.15,
           guard=RR.CLEAR)
-    # the -2.5 V end of a detector threshold's divider, in a pocket of other nets' pads on the back: a via in its pad
-    R.via("N2V5", *pad_xy(board, B, "R1008", "2"))
+    # (Until D+2 a via in R1008's pad 2 here: the -2.5 V end of a detector threshold's divider, walled in on the back.
+    # R1008 is IN0's hysteresis resistor now, and its pad 2 IN+.)
     # pins that ended whole routes in pieces, each boxed in by its neighbours' fan-out (build/routeB4, 2026-12-02): a
     # via in the pad gives each its way down (the board's vias are filled and capped)
     # (a through via: the other face's parts are under it too. build/resumeB4c: the via in R661's pad, on the back,
@@ -646,7 +646,7 @@ def ties(R, board, B):
         if spot != (px, py):
             track(R, net, face, [(px, py), spot], 0.15, guard=RR.CLEAR)
         R.via(net, *spot)
-    rep = ["   -2.5 V: a via in each of %d detector comparators' paddles and in R1008's pad; a via in the charge pump's "
+    rep = ["   -2.5 V: a via in each of %d input comparators' paddles; a via in the charge pump's "
            "enable pin; the reference select to its pull-down; the reference switch's output to its resistor; a via "
            "in the pads of %s" % (n, ", ".join("%s.%s" % rp for rp in F.PAD_VIAS))]
     REPORT.extend(rep)

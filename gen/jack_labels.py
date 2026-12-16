@@ -15,15 +15,22 @@ is fine; the connectors' labels matter most). A connector on the back (the FMC's
 JACKS = {
     "J1300": ("TX OUT +20dBm", "DC OUT 10-15V"),
     "J1350": ("RX IN +16dBm MAX", "DC OUT 10-15V"),
-    "J1000": ("DET A IN", "-2..+5V"),
-    "J1050": ("DET B IN", "-2..+5V"),
-    "J1100": ("TRIG0", "OUT 5V"),
-    "J1110": ("TRIG1", "OUT 5V"),
-    "J1120": ("TRIG2", "OUT 5V"),
-    "J1130": ("TRIG3", "OUT 5V"),
-    "J650": ("REF IN 10MHz", "+7..13dBm", "OR 3.3V"),  # the frequency and the level first (Jason, Prompt 54)
+    # D+2 (Prompt 83): seven single-threshold inputs, six single-ended outputs; those not on ZCU102 J4 say so
+    "J1000": ("IN0", "-2..+5V"),
+    "J1010": ("IN1", "-2..+5V"),
+    "J1020": ("IN2 1PPS", "-2..+5V"),
+    "J1030": ("IN3", "-2..+5V"),
+    "J1040": ("IN4", "-2..+5V", "NOT ZCU102 J4"),
+    "J1050": ("IN5", "-2..+5V", "NOT ZCU102 J4"),
+    "J1060": ("IN6", "-2..+5V", "NOT ZCU102 J4"),
+    "J1100": ("OUT0", "5V"),
+    "J1110": ("OUT1", "5V"),
+    "J1120": ("OUT2", "5V"),
+    "J1130": ("OUT3", "5V"),
+    "J1140": ("OUT4", "5V", "NOT ZCU102 J4"),
+    "J1150": ("OUT5", "5V", "NOT ZCU102 J4"),
+    "J650": ("REF IN 10MHz", "-2..+5V"),  # the frequency and the level first (Jason, Prompt 54)
     "J670": ("REF OUT", "3.3V"),       # the level, not the family (Jason, Prompt 54)
-    "J680": ("1PPS IN", "2.5-5V"),
     # 10.5 V is the true floor; a clipped leading "1" must not read "0.5". 3 A: the radio's 1.05 A at most and the two
     # antenna feeds' 0.5 A each, with room. It is needed only for the antenna feeds (Jason, Prompt 54)
     "J350": ("DC IN 11-15V 3A", "Antenna Bias-T DC"),    # Jason's words (Prompt 55)
@@ -34,14 +41,17 @@ JACKS = {
 # took the gap under the DC jack where its label stood, and no clear patch of 13 x 3 mm is left within 12 mm of the
 # jack; the jack's eFuse moved 0.85 mm west so that its label stands on end in the strip between them, and the fan's
 # stands on end beside the header's pin 1)
-AT = {"J350": (107.93, 34.6, 90), "J1400": (106.85, 43.8, 90)}
+import floorplan as _F      # (D+2: the two hand places moved with the block east of the band)
+AT = {"J350": (_F.bx(107.93), 34.6, 90), "J1400": (_F.bx(106.85), 43.8, 90)}
 # what the generator wrote before these: removed from a routed board before relabelling
 OLD = {"TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
        "TRIG0", "TRIG1", "TRIG2", "TRIG3", "REF IN 10MHz", "12V 2.5A", "DC IN 10.5-15V", "FMC LPC, TO THE CARRIER", "DC IN", "DC IN +",
-       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS", "REF OUT", "FAN OUT 12V"}
+       "DC IN + 11-15V 3A", "DC IN 11-15V 3A", "REF OUT 3.3V CMOS", "REF OUT", "FAN OUT 12V", "TRIG0 OUT 5V",
+       "TRIG1 OUT 5V", "TRIG2 OUT 5V", "TRIG3 OUT 5V", "DET A IN -2..+5V", "DET B IN -2..+5V", "1PPS IN 2.5-5V",
+       "REF IN 10MHz +7..13dBm OR 3.3V", "+7..13dBm", "OR 3.3V", "1PPS IN", "2.5-5V", "OUT 5V"}
 
 SIZE, THICK, GAP, EDGE = 0.9, 0.15, 0.2, 0.6        # mm: text height, stroke, clearance, board-edge margin
 SIZES = {"J350": 0.75, "J1400": 0.75}    # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; since

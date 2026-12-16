@@ -74,7 +74,8 @@ ADC_LEGS_MM = 1.0              # an ADC input's legs: 1 mm is 6 ps, nothing at 8
 GROUPS = [("the transmit pairs, connector to resistor array", r"^TX[IQ]\d$"),
           ("the window comparators' pairs", r"^[IQ]W\d$"),
           ("the sign comparator's pair", r"^SGN_I$"),
-          ("the detectors' pairs", r"^DET_[AB](_HI)?$"),
+          ("the inputs' pairs", r"^IN\d$"),
+          ("REF IN's pair, its comparator to its receiver", r"^REFIN$"),
           ("the demodulator's I and Q", r"^DEM_[IQ]$"),
           ("the reference clock to the carrier", r"^REF_CLK$")]
 

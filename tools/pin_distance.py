@@ -56,6 +56,8 @@ FAR = {
     r"^R13[05]0$": "the mast feed's bleed, at the choke",
     r"^C13[05]\d$": "the mast feed's capacitors, at the choke on the antenna line",
     r"^R7[02][0-7]$": "the transmit drive's 68.1 ohm, at the modulator's end of the FPGA's line (DESIGN_NOTES.md 6.7)",
+    r"^R10[0-6]3$|^R653$": "a threshold's 100 ohm, at its comparator with the 100 nF it feeds (gen/floorplan.py _cmp2); "
+                         "the line to it from the op-amp, which serves two inputs, carries a level",
     r"^D121[1-4]$|^R121\d$": "the LEDs and their resistors, at the board's edge",
     r"^R1402$": "the fan's tachometer pull-up, for a probe (nothing on the module reads it): beside the fan eFuse's "
                 "enable pull-up, the header's pins and the DC jack's leaving no room within 6 mm (Prompt 63)",

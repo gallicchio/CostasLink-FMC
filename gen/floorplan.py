@@ -14,8 +14,21 @@ and the jacks of the far end in the part that overhangs the carrier (X beyond 76
 import os
 import launch_geom as LG
 L0 = 120.0                  # the length the anchors below were drawn for
-L = float(os.environ.get("COSTASLINK_L", "120"))   # the board's length: 76.5 of the standard and 43.5 over the carrier's edge (provisional:
-                            # TO_FETCH 1, the ZCU102's clearances)
+L = float(os.environ.get("COSTASLINK_L", "168"))   # the board's length: 76.5 of the standard and the rest over the carrier's
+                            # edge (D+2, Prompt 83: 168; rev B was 120)
+# D+2 (Prompt 83): the board grows by a band BAND mm wide inserted at x = CUT. Everything drawn below at x >= CUT for
+# the 120 mm board (the synthesizers, the modulator and demodulator, the RF chains, the power stage, the front edge)
+# moves east by BAND as one block, so that no RF line changes; what is west of the cut (the connector, the comparators,
+# the receive baseband, the transmit bus's arrays) stays. The baseband between the two (the transmit pairs' joined
+# nodes, the demodulator's I and Q) is BAND longer: 2 x 0.32 ns of latency for 48 mm (DESIGN_NOTES.md 8).
+# The anchors below are written for the 120 mm board (L0); the block at the end of the anchors moves them.
+BAND = L - L0
+CUT = 64.0
+
+
+def bx(x):
+    """An x of the 120 mm board on this one."""
+    return x + BAND if x >= CUT else x
 W = 68.5
 V0 = 0.25                   # the standard's v of this board's Y = 0 edge... measured from the other side: Y = 69 - v - V0
 
@@ -95,7 +108,9 @@ CMP_X = 19.5
 CMP_Y = {"U907": 34.55, "U906": 37.65, "U905": 40.75, "U904": 43.85,
          "U908": 46.95, "U903": 50.05, "U902": 53.15, "U901": 56.25, "U900": 59.35}
 DET_X = 24.5
-DET_Y = {"U1001": 22.3, "U1051": 25.4, "U1050": 28.5, "U1000": 31.6}
+# D+2: IN0 and IN1 (LA17, LA18: the detectors' timing pairs, DET_A and DET_B, until Prompt 83) in the detectors' two
+# timing places, their fast paths as those were; the qualifying comparators' two places (22.3, 25.4) are free
+DET_Y = {"U1010": 27.0, "U1000": 31.6}      # (4.6 mm apart, not 3.1: each has its 3k3 on the top north of it)
 ARM_X = 27.9                # the amplifiers east of the column, outputs toward it. Each stands level with the gap
                             # between the signal pins (IN-, the south-east corner) of the comparators on its + output
                             # and of those on its - output (Q: 38.6 and 41.7; I: 54.1 and 57.2), so the + output's
@@ -143,16 +158,16 @@ TXBUS = dict(
 # connector's empty columns (between rows D and G) and on the back to its pads. A pair whose pads are in row G or H
 # has its vias where its whole length equals the longest row-D pair's (a row-D pair's length does not depend on
 # where its vias are).
-LVDS = dict(x_turn=17.3, x_via=(7.75, 10.1), x_via_d={"QW4": 8.6, "QW1": 9.4, "IW3": 9.4, "DET_A": 8.6, "DET_B": 8.3},
+LVDS = dict(x_turn=17.3, x_via=(7.75, 10.1), x_via_d={"QW4": 8.6, "QW1": 9.4, "IW3": 9.4, "IN0": 8.6, "IN1": 8.3},
             via_pitch=0.70,
             # the detectors' qualifying pairs go north-west over the transmit bus (which is on the back) to pads
             # north of it: where each turns, and where its vias are
-            x_turn_of={"DET_A_HI": 21.5, "DET_B_HI": 22.3, "DET_A": 17.6, "DET_B": 17.6},
+            x_turn_of={"IN0": 17.6, "IN1": 17.6},
             # (rev B) the sign comparator's pair is not padded out to the window pairs' length: its vias as far
             # east as the pads let them stand, which makes it the shortest of the nine
-            x_via_of={"DET_A_HI": 13.35, "DET_B_HI": 9.55, "SGN_I": 10.1})
+            x_via_of={"SGN_I": 10.1})
 CMP_PAIR = {"U907": "QW4", "U906": "QW3", "U905": "QW2", "U904": "QW1", "U908": "SGN_I", "U903": "IW4", "U902": "IW3",
-            "U901": "IW2", "U900": "IW1", "U1001": "DET_A_HI", "U1051": "DET_B_HI", "U1050": "DET_B", "U1000": "DET_A"}
+            "U901": "IW2", "U900": "IW1", "U1010": "IN1", "U1000": "IN0"}
 
 # the bus's lane: no part on either face (a part's vias would stand in it)
 _S0, _S1 = TXBUS["S0"] - 0.8, TXBUS["S0"] + 7 * TXBUS["pitch"] * 2 ** 0.5 + 0.8
@@ -221,25 +236,9 @@ A = {
     # the comparators' and the amplifiers' regulators beside them
     "U930": (36.8, 49.8, 0, "F"), "U300": (21.9, 65.9, 0, "F"), "U240": (30.6, 65.6, 0, "F"),
     # ---- the detectors: their comparators continue the column; clamps and dividers east of them, toward the jacks ----
-    "D1000": (30.4, 23.4, 0, "F"), "D1050": (30.4, 29.6, 0, "F"), "U931": (36.5, 14.0, 0, "F"),
-    "U1002": (47.4, 64.2, 0, "F"), "U1052": (39.5, 64.2, 0, "F"),
+    "U931": (36.5, 14.0, 0, "F"),
     "U250": (56.2, 62.0, 0, "F"), "U340": (30.4, 18.2, 0, "F"),      # +2.5 V and the -2.5 V charge pump: by the detectors,
                                                                     # 40 mm from the demodulator the annealer had put it beside
-    # ---- the triggers: each translator and driver by its own jack (the long run is the FPGA's line, on any layer;
-    # a 50 ohm line to a far jack would be 40 mm of top copper across the board's middle) ----
-    "U1100": (35.6, 30.7, 0, "F"), "U1101": (39.6, 30.7, 0, "F"),
-    "U1110": (44.5, 30.5, 0, "F"), "U1111": (48.4, 30.5, 0, "F"),
-    "U1130": (53.0, 30.5, 0, "F"), "U1131": (56.9, 30.5, 0, "F"),
-    "U1120": (61.0, 30.5, 0, "F"), "U1121": (64.9, 30.5, 0, "F"),
-    # The vertical jacks, JACK_PITCH apart so that a torque wrench fits between two cables, in two rows so that every
-    # one has an open side and can be reached without taking a neighbour off (Jason, Prompt 12). REF OUT beyond them.
-    # REF IN and 1 PPS are on the front edge (Prompt 10: they have no latency to save).
-    "J1000": (JX0, JY0, 0, "F"), "J1050": (JX0 + JACK_PITCH, JY0, 0, "F"), "J1130": (JX0 + 2 * JACK_PITCH, JY0, 0, "F"),
-    "J1100": (JX0, JY1, 0, "F"), "J1110": (JX0 + JACK_PITCH, JY1, 0, "F"),
-    "J1120": (JX0 + 2 * JACK_PITCH, JY1, 0, "F"),
-    "J670": (86.3, 24.0, 0, "F"),   # (0.2 mm west of 86.5 since 2026-12-09: the 5.5 V switcher's 10 uF beside it)
-    # the front edge, EDGE_PITCH apart: TX ANT, REF IN, the DC jack, 1 PPS IN, RX ANT
-    "J650": (L - SMA_PIN_IN, 20.0, 0, "F"), "J680": (L - SMA_PIN_IN, 48.5, 0, "F"),
     # ---- the transmit chain (gen CHAINS below lays it from the jack back to the modulator) ----
     "U740": (23.0, 16.0, 0, "F"), "U750": (34.0, 16.0, 0, "F"), "U760": (44.0, 16.0, 0, "F"),
     "U770": (96.0, 6.0, 0, "F"),
@@ -260,9 +259,9 @@ A = {
     "U230": (85.65, 13.3, 0, "F"), "U932": (48.4, 14.2, 0, "F"), "U795": (66.5, 2.45, 0, "F"),
     "U210": (97.2, 13.8, 0, "F"),
     "U780": (107.5, 23.2, 0, "F"), "U790": (101.8, 24.9, 0, "F"),
-    "J1300": (L, 6.0, 0, "F"), "U1301": (L - 26.0, 19.6, 0, "F"),
+    "J1300": (L0, 6.0, 0, "F"), "U1301": (L0 - 26.0, 19.6, 0, "F"),
     # ---- the receive chain, from the far end back to the demodulator ----
-    "J1350": (L, 62.5, 0, "F"), "U1351": (L - 27.0, 49.5, 0, "F"),
+    "J1350": (L0, 62.5, 0, "F"), "U1351": (L0 - 27.0, 49.5, 0, "F"),
     "U810": (104.0, 58.0, 180, "F"), "U820": (97.0, 58.0, 180, "F"), "U830": (90.0, 58.0, 180, "F"),
     # the demodulator where the RF chain ends, and the balun and its two blocks in the chain's line (2026-11-26: with
     # them at x 46-52 the 25 mm of RX_DEM could not be laid on the top and the fallback took it 30 mm round at 67 ohm,
@@ -301,7 +300,7 @@ A = {
     "U280": (92.5, 35.0, 0, "F"), "U220": (84.2, 54.9, 0, "F"),
     # ---- the slow lines' translators and decoder, the identity EEPROM, the expanders: the pin-40 end ----
     "U400": (21.5, 6.0, 0, "F"), "U402": (42.3, 13.9, 0, "F"), "U403": (47.8, 26.5, 0, "F"), "U401": (31.5, 1.9, 0, "F"),
-    "U405": (27.6, 2.8, 0, "F"), "U406": (28.6, 34.0, 0, "F"),
+    "U405": (27.6, 2.8, 0, "F"),
     # the identity EEPROM stood up on end east of the PA's regulator (rev B: the regulators' row took its old place;
     # left unanchored the placer put it on a trigger translator's place and four chips were pushed off theirs)
     # U101 on the back (Prompt 54): the top beside REF IN is its label's. (Written first with this comment at the end
@@ -338,12 +337,13 @@ A = {
     # placer they gathered at the expander's crowded back, and one LED's anode was walled in there)
     "R1212": (59.2, 56.5, 90, "B"), "R1213": (60.35, 56.5, 90, "B"), "R1215": (61.5, 56.5, 90, "B"),
     "R1216": (62.65, 56.5, 90, "B"), "R1217": (63.8, 56.5, 90, "B"),
-    # ---- REF IN's squarer, REF OUT's buffer, 1 pps in ----
-    "U650": (107.2, 19.5, 0, "F"), "U670": (79.5, 26.0, 0, "F"), "U680": (107.2, 48.5, 0, "F"),
+    # ---- REF IN's comparator (D+2: where its squarer stood), REF OUT's buffer (where the 1 pps's stood, by its
+    # jack's new place) ----
+    "U650": (107.2, 19.5, 90, "F"), "U670": (107.2, 48.5, 0, "F"),
     # ---- power over the carrier's edge ----
     # (U350 0.85 mm west of where it stood until Prompt 63: the 2.7 mm between it and the jack carries the jack's
     # label on end, its old place under the jack being the fan header's)
-    "J350": (L - 6.5, 34.25, 180, "F"), "U350": (105.15, 34.0, 0, "F"),
+    "J350": (L0 - 6.5, 34.25, 180, "F"), "U350": (105.15, 34.0, 0, "F"),
     # the jack's diode on the back, on end just west of the fan header's pins, its anode (12V_JACK) north toward the
     # jack's centre pin (it lay east-west under the gap that is now the header's)
     "D350": (106.1, 41.0, 270, "B"),
@@ -377,15 +377,17 @@ for _r, _y in DET_Y.items():
 #        and the Q demodulator lines (y 44): its anchor between two jacks never fitted (5.9 mm of pads in a 6.4 mm
 #        gap), the placer dropped it 3.8 mm south into the trigger drivers' row, and a trigger line ran under its
 #        body between its two rows of pads; FMC_SCL and FMC_SDA failed on every board routed that way.
-FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J1000", "J1050", "J1100", "J1110", "J1120", "J1130", "J650", "J670",
-         "J680", "J1400", "U1400",
+FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J650", "J670", "J1400", "U1400",
+         # D+2's thirteen vertical jacks
+         "J1000", "J1010", "J1020", "J1030", "J1040", "J1050", "J1060",
+         "J1100", "J1110", "J1120", "J1130", "J1140", "J1150",
          # the receive end and its LO, placed part by part (an anchored passive is otherwise only a first guess, and the
          # legalizer moved these out of the chips' fan-out bands, stranding the 50 ohm lines: 2026-11-26)
          "U500", "U850", "T850", "C850", "C851", "C515", "C516", "L501", "L502", "U520", "C535", "C536", "L521", "L522", "U840", "C835",
          # the receive baseband, with its DAC and regulators
          "U860", "U870", "U910", "U930", "U300", "U240",
          # the detectors' clamps on their lines; the carrier's clock buffer away from the comparators' inputs
-         "D1000", "D1050", "D350", "U615",
+         "D1000", "D1010", "D350", "U615",
          # the VCXO and its control: away from the two switchers, where the annealer put the integrator's switch
          "Y610", "U630", "U620", "U638", "U635",
          # the input protection and the two switchers on their hand anchors (the annealer does not move them, and must
@@ -600,10 +602,23 @@ CELLS = {"U320": _buck(2), "U330": _buck(3, bulk_up=True),
          "U870": _arm(870, ["R955", "R635"], ["R957", "R636"])}
 for _i in range(9):
     CELLS["U%d" % (900 + _i)] = _cmp("R%d" % (900 + 2 * _i), "C%d" % (900 + 2 * _i), "C%d" % (901 + 2 * _i))
-for _b in (1000, 1050):
-    for _k in (0, 1):
-        CELLS["U%d" % (_b + _k)] = _cmp("R%d" % (_b + 3 + 3 * _k), "C%d" % (_b + 4 * _k + 2), "C%d" % (_b + 4 * _k),
-                                        "C%d" % (_b + 4 * _k + 1))
+# D+2's comparators (gen/blocks2.py front_end, refs from b), turned 90 as the window comparators: OUT- and OUT+ at
+# the west end (pins 1 and 8), IN- and IN+ at the east end (4 and 5), the supply pins 6 and 7 between OUT+ and IN+ on
+# the north side. On the back as _cmp: the two bypass capacitors; then a column just east of the chip, from IN+'s
+# via south: the hysteresis's 100 ohm (b+7, IN+ at its west pad), the threshold's 100 nF (b+2) and its 100 ohm
+# (b+3), their three threshold pads together at the column's east side. On the top just north of the chip, the
+# hysteresis's 3k3 (b+8) from OUT+ (its west pad) to IN+ (its east pad).
+def _cmp2(b):
+    return {"C%d" % b: ("1", 0, +1, 0.0, -0.45, "B"), "C%d" % (b + 1): ("1", 0, +1, -1.1, +0.45, "B"),
+            "R%d" % (b + 7): ("2", +1, 0, +2.0, -1.1, "B"),
+            "C%d" % (b + 2): ("1", -1, 0, +2.0, -0.05, "B"),
+            "R%d" % (b + 3): ("2", -1, 0, +2.0, +1.0, "B"),
+            "R%d" % (b + 8): ("2", -1, 0, 0.0, -2.35, "F")}      # (0.29 mm clear of the chip's courtyard)
+
+
+CMP2 = ["U%d" % _b for _b in [1000 + 10 * _k for _k in range(7)] + [650]]       # (gen/fastpath.py arms(), ties())
+for _u in CMP2:
+    CELLS[_u] = _cmp2(int(_u[1:]))
 
 # Two-pin parts that stand at a named chip pin whatever the model's order says (gen/board.py place_two):
 # ref -> (chip, pin, the part's pad that faces the chip).
@@ -612,12 +627,10 @@ for _b in (1000, 1050):
 #    few millimetres long. At the connector, as first placed, the joined nodes ran 64 to 104 mm from a 27 ohm source
 #    into the divider's 300 ohm: an unterminated line that rings (sim/tx_line.py).
 HANG = {}
-# (rev B) each trigger driver's 2 ohm at its output pins (left to the placer two of the four stood at their jacks,
-# 14 mm of thin track from the driver); the drivers' rail's bead and 10 uF at the first driver's supply pin
-for _k in range(4):
+# (rev B) each output driver's 2 ohm at its output pins (left to the placer two of the four stood at their jacks,
+# 14 mm of thin track from the driver). (D+2: six; their rail has its own regulator, U1160, and its parts)
+for _k in range(6):
     HANG["R%d" % (1102 + 10 * _k)] = ("U%d" % (1101 + 10 * _k), "5", "1", 0.0)
-HANG["C1104"] = ("U1101", "3", "1", 0.0)
-HANG["FB1100"] = ("U1101", "3", "2", 0.0)
 # (Nothing hangs now: the modulator's 28 resistors are all placed by hand, in CELLS["U740"].)
 
 # The sixteen 68.1 ohm of the transmit drive, in CELLS["U740"]: each FPGA pair's + leg's resistor on the top and its
@@ -647,7 +660,7 @@ HANG["FB1100"] = ("U1101", "3", "2", 0.0)
 #   ("p", ref, pin_on_line, side)  a shunt at the node: standing off the line, its pad at the line, side +1 = +Y
 #   ("g", mm)                      a gap of line before the next item
 CHAINS = {
-    "rx": dict(start=(L - (LG.PAD_LEN + LG.TAPER + LG.STUB) - 0.3, 62.5), dir=-1, items=[
+    "rx": dict(start=(L0 - (LG.PAD_LEN + LG.TAPER + LG.STUB) - 0.3, 62.5), dir=-1, items=[
         ("p", "L1350", "1", -1), ("s", "C1350", "1", "2"), ("p", "R801", "2", -1), ("p", "L811", "1", -1),
         ("g", 0.4), ("s", "U810", "2", "8"), ("p", "L810", "1", -1),
         ("c", "C810", "1", "L810", "2"), ("g", 0.3), ("s", "C813", "1", "2"), ("g", 0.4),
@@ -657,7 +670,7 @@ CHAINS = {
     # one transmit chain, from the jack back to the modulator (2026-11-26: it had been two, the modulator by the
     # connector and the power amplifier by the jack, 45 mm of 5.8 GHz line between them, 2.3 dB in
     # sim/aslaid/chains.py); the baseband runs the distance instead
-    "tx": dict(start=(L - (LG.PAD_LEN + LG.TAPER + LG.STUB) - 0.3, 6.0), dir=-1, items=[
+    "tx": dict(start=(L0 - (LG.PAD_LEN + LG.TAPER + LG.STUB) - 0.3, 6.0), dir=-1, items=[
         ("p", "L1300", "1", -1), ("s", "C1300", "2", "1"), ("g", 0.6), ("p", "R775", "1", +1),
         ("s", "C773", "2", "1"), ("g", 0.3), ("p", "L770", "1", -1), ("c", "C770", "1", "L770", "2"),
         ("p", "C775", "1", +1), ("s", "U770", "RF-OUT & VDD", "RF-IN"), ("p", "C774", "1", +1), ("g", 0.3),
@@ -667,22 +680,107 @@ CHAINS = {
 }
 
 
-# A longer board (COSTASLINK_L): everything east of the connector strip stretches in proportion; what is placed from
-# the front edge (the jacks at L - ...) moves with L already
-STRETCH_FROM = 28.0
-if L != L0:
-    k = (L - STRETCH_FROM - 15.0) / (L0 - STRETCH_FROM - 15.0)
+# ---- D+2 (Prompt 83): the band. Everything above east of CUT moves east by BAND as one block ----
+def _box(r):
+    x0, y0, x1, y1 = r
+    if x0 >= CUT:
+        return (x0 + BAND, y0, x1 + BAND, y1)
+    if x1 >= CUT:                                       # a lane across the cut stretches with the board
+        return (x0, y0, x1 + BAND, y1)
+    return r
 
-    def _sx(x):
-        if x <= STRETCH_FROM or x >= L - 15.0:
-            return x
-        return STRETCH_FROM + (x - STRETCH_FROM) * k
+
+if BAND:
     for _r, (_x, _y, _rot, _side) in list(A.items()):
-        if _x < L0 - 15.0:
-            A[_r] = (_sx(_x), _y, _rot, _side)
+        A[_r] = (bx(_x), _y, _rot, _side)
     for _ch in CHAINS.values():
-        if _ch.get("start") and _ch["start"][0] < L0 - 15.0:
-            _ch["start"] = (_sx(_ch["start"][0]), _ch["start"][1])
+        _ch["start"] = (bx(_ch["start"][0]), _ch["start"][1])
+    KEEP[:] = [_box(_k) for _k in KEEP]
+    TX_LANE[:] = [_box(_k) for _k in TX_LANE]
+    DEM_LANE[:] = [_box(_k) for _k in DEM_LANE]
+    FIDUCIALS_B[:] = [(bx(_x), _y) for _x, _y in FIDUCIALS_B]
+    for _n, _pts in TXBUS["node_path"].items():
+        TXBUS["node_path"][_n] = [(bx(_x), _y) for _x, _y in _pts]
+    DEM["x_via"] = {_k: bx(_v) for _k, _v in DEM["x_via"].items()}
+    DEM["x_jog"] = tuple(bx(_v) for _v in DEM["x_jog"])
+    LO_TX["x_turn"] = bx(LO_TX["x_turn"])
+    # the transmit nodes' lines run the band's length on In2 and In5, 1.5 to 2.4 mm and 11.8 to 12.35 mm from the
+    # edge: no part's via there (the arrays' lane, TX_LANE, ended at the cut)
+    KEEP += [(62.7, 0.9, CUT + BAND + 12.0, 2.9), (62.7, 11.2, CUT + BAND + 10.0, 12.9)]
+
+# ---- D+2's jacks and circuits (final coordinates) ----
+# Thirteen vertical jacks, JACK_PITCH apart in the two rows (Prompt 12's torque wrench; DESIGN_NOTES.md 8, 9):
+# the inputs on the pin-40 row, the outputs on the pin-1 row. The latency path's four outputs (OUT0 to OUT3, LA06 and
+# LA10) and two inputs (IN0, IN1, LA17 and LA18, the detectors' places and fast paths) nearest the connector; the
+# 1 pps (IN2) and IN3 in the old third column's place and REF OUT's vertical place, east of the band.
+JX = [JX0 + k * JACK_PITCH for k in range(7)]                  # 38 ... 134
+JACK_AT = {"J1000": (JX[0], JY0), "J1010": (JX[1], JY0), "J1040": (JX[2], JY0), "J1050": (JX[3], JY0),
+           "J1060": (JX[4], JY0), "J1020": (JX[5], JY0), "J1030": (bx(86.3), 24.0),
+           "J1100": (JX[0], JY1), "J1110": (JX[1], JY1), "J1120": (JX[2], JY1), "J1130": (JX[3], JY1),
+           "J1140": (JX[4], JY1), "J1150": (JX[5], JY1)}
+for _r, (_x, _y) in JACK_AT.items():
+    A[_r] = (_x, _y, 0, "F")
+A["J650"] = (L - SMA_PIN_IN, 20.0, 0, "F")
+A["J670"] = (L - SMA_PIN_IN, 48.5, 0, "F")
+# each output's translator and driver in the row between the jacks' rows (rev B's places for OUT0 and OUT1; the old
+# third column's, moved with the block, for OUT5; under their jacks for OUT2 to OUT4, in the band)
+OUT_AT = {0: (35.6, 39.6, 30.7), 1: (44.5, 48.4, 30.5), 2: (66.4, 70.3, 30.5), 3: (82.4, 86.3, 30.5),
+          4: (98.4, 102.3, 30.5), 5: (61.0 + BAND, 64.9 + BAND, 30.5)}
+for _k, (_xt, _xd, _y) in OUT_AT.items():
+    A["U%d" % (1100 + 10 * _k)] = (_xt, _y, 0, "F")
+    A["U%d" % (1101 + 10 * _k)] = (_xd, _y, 0, "F")
+# the outputs' 5 V regulator in the band's open strip on the receive side
+A["U1160"] = (92.0, 47.0, 0, "F")
+# IN0 and IN1: the comparators in DET_Y's places (above); their clamps by them, rev B's U406 gone from (28.6, 34)
+A["D1000"] = (30.4, 32.6, 0, "F")
+A["D1010"] = (30.4, 27.4, 0, "F")
+A["U1001"] = (47.4, 64.2, 0, "F")                     # their thresholds' op-amp, where detector A's stood
+# IN2 to IN6: each comparator near its own jack; the 50 ohm line is the short run, the LVDS pair the long one
+# Each tile (gen/blocks2.py front_end) north of its jack (a jack's courtyard is 9.6 mm square: the gaps between
+# them are 6.4 mm): the comparator turned so that its pair leaves west toward the connector and its inputs face east;
+# the clamp at IN-, east of it; the termination's FET in the gap east of the jack, at the second 24.9 ohm's foot; the
+# links' two FETs on the back of the gap between the pair's jacks.
+for _k, _x in ((4, JX[2]), (5, JX[3]), (6, JX[4])):
+    A["U%d" % (1000 + 10 * _k)] = (_x, 15.6, 90, "F")
+    A["D%d" % (1000 + 10 * _k)] = (_x + 3.6, 15.6, 90, "F")
+    A["Q%d" % (1000 + 10 * _k)] = (_x + 7.8, 19.8, 0, "F")
+A["Q1041"] = (JX[2] + 7.8, 19.8, 0, "B")
+A["Q1042"] = (JX[2] + 7.8, 23.6, 0, "B")
+# IN2 south-east of its jack, in the row between the jacks' rows east of OUT5's drivers (north of it the transmit
+# synthesizer); IN3 in the 6.7 mm gap between the two jacks (the placer keeps 0.25 mm between courtyards: the
+# comparator and its clamp do not fit side by side there), one above the other down its middle with a link's FET
+# under them; on the back of the gap the two terminations' FETs and the other link's
+_g = (JX[5] + 4.8 + bx(86.3) - 4.8) / 2                          # the gap's middle, 126.15
+A["U1020"] = (JX[5] - 1.5, 30.45, 90, "F")         # (its 3k3 on the top, north of it, 0.28 mm clear of the jack)
+A["D1020"] = (JX[5] + 2.0, 30.45, 90, "F")
+A["U1030"] = (_g, 19.6, 90, "F")
+A["D1030"] = (_g, 23.6, 0, "F")
+A["Q1021"] = (_g, 27.6, 90, "F")
+A["Q1030"] = (_g, 23.6, 0, "B")
+A["Q1020"] = (_g, 27.35, 0, "B")
+A["Q1022"] = (_g, 31.1, 0, "B")
+# IN0's and IN1's feet: by their 24.9 ohm pairs (the cells of D1000 and D1010, below); the links' two in the gap
+# between their jacks, on the back
+A["Q1010"] = (28.25, 22.0, 0, "B")       # (on the top it stood in IN1's corridor from its jack: gen/board.py rf_corridors)
+A["Q1000"] = (34.5, 29.25, 0, "B")
+A["Q1001"] = (45.6, 18.2, 0, "B")
+A["Q1002"] = (46.4, 25.8, 0, "B")
+# the thresholds' op-amps in the band's strip between the transmit nodes' two lanes (their lines are levels)
+A["U1041"] = (JX[2] + 8.0, 7.0, 0, "F")
+A["U1061"] = (JX[4] - 8.0, 7.0, 0, "F")
+A["U1021"] = (JX[4] + 6.0, 7.0, 0, "F")
+# the third expander (the select address, the terminations, the links) in the band, toward the jacks' feet
+A["U1202"] = (76.5, 47.0, 0, "F")
+# REF IN: the comparator in its squarer's place (moved with the block, above), the clamp on its line west of it, the
+# termination's FET and the threshold's op-amp on the back under it; the receiver on the back by the reference
+# switch it feeds (the long run is the LVDS pair)
+# (3.3 mm west of the squarer's place: the placer's box of the edge jack begins at 157.25, and the clamp and the
+# comparator stand west of it with 0.25 mm between courtyards)
+A["U650"] = (bx(103.9), 19.5, 90, "F")
+A["D650"] = (bx(107.2), 19.5, 90, "F")
+A["Q650"] = (bx(108.0), 24.0, 0, "B")
+A["U652"] = (bx(99.4), 16.0, 0, "B")
+A["U651"] = (61.0, 19.5, 0, "B")
 
 # The clock buffer (CDCLVD1204, turned half round on 2026-11-27: its two inputs then face the free strip along the
 # board's edge and the corner beside it, its outputs the connector, and nothing of it faces the 2.5 V regulator, under
@@ -788,7 +886,7 @@ CELLS["U210"] = {"C212": ("1", 0, +1, -4.75, -0.4), "C213": ("1", -1, 0, -2.6, -
 # placer the first 24.9 ohm stood at the jack and the divider's node ran 13 to 19 mm unterminated to the rest.)
 #   the two 24.9 ohm side by side under the diode, the jack's pad of the first and the ground pad of the second
 #   north, their divider pads south; the 100 ohm to the comparators just south of those, its other pad west.
-for _d, _b in (("D1000", 1000), ("D1050", 1050)):
+for _d, _b in (("D1000", 1000), ("D1010", 1010)):
     CELLS[_d] = {"R%d" % _b: ("1", 0, +1, +1.05, -1.4, "B"), "R%d" % (_b + 1): ("1", 0, -1, -1.05, -1.4, "B"),
                  "R%d" % (_b + 2): ("1", -1, 0, 0.0, +1.05, "B")}
 # The reference switch's output resistor (on the back with it), its switch-side pad toward the switch: the switch's

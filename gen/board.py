@@ -682,13 +682,20 @@ class Placer:
                     for lb in lanes.get(c, ()):
                         if overlap(b, lb, 0.0):
                             return False
+            why = p.ref == os.environ.get("COSTASLINK_WHY") and not getattr(p, "_told", False)
             for kb in self.keep:
                 if overlap(b, kb, 0.1):
+                    if why:             # (COSTASLINK_WHY=ref: what refused the part its first place)
+                        p._told = True
+                        print("   WHY %s: the keep-out %s" % (p.ref, ["%.2f" % v for v in kb]))
                     return False
             for face in p.faces():
                 for c in cells(b):
                     for ob in occ[face].get(c, ()):
                         if overlap(b, ob):
+                            if why:
+                                p._told = True
+                                print("   WHY %s: a part's courtyard %s on %s" % (p.ref, ["%.2f" % v for v in ob], face))
                             return False
             return True
 
@@ -1077,7 +1084,7 @@ def labels(board, parts):
         if layer == pcbnew.B_SilkS:
             t.SetMirrored(True)
         board.Add(t)
-    text("%s  rev %s  %s" % (BI.NAME, BI.REV, BI.DATE), 92.0, 66.8, 1.0, layer=pcbnew.B_SilkS)
+    text("%s  rev %s  %s" % (BI.NAME, BI.REV, BI.DATE), F.bx(92.0), 66.8, 1.0, layer=pcbnew.B_SilkS)
     # The board's identity on the top, over the FMC connector, read along it: where there is room, the name first and
     # largest, then the designer, the date, the repository (Jason, Prompt 55; the date comes first only where room is
     # short, as on the back). That field holds no part, only the connector's vias, which may show through the ink;
