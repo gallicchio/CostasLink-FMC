@@ -116,9 +116,10 @@ Start here, then read the files under "Read first".
      out the receive section again.
 3. **The PA PMA3-83MP+ (U770, C5445183): 2 at JLCPCB on 2026-12-16** (13 on 2026-12-10, 33 the day before; one a
    board). Two boards take the last two. Jason was told on 2026-12-16.
-   - **Two loop-filter capacitors are short too** (2026-12-16): C512 and C532, 6n8 C0G 2 % (C3856821), 4 in stock;
-     C513 and C533, 160p C0G 1 % (C1864374), 6 in stock. JLCPCB's minimum buy is larger than the stock. A 5 % 160p
-     (C576706, 8347) is in stock; any looser part needs `sim/lock` run again. Or consign them.
+   - Two loop-filter capacitors were short on 2026-12-16 (6n8 C0G 2 %, 160p C0G 1 %). Jason asked for parts in
+     stock rather than consigning (a collaborator is to buy the first boards): they are C0G 5 % now, checked by
+     `sim/loop_tolerance.py` (DESIGN_NOTES 19.10). The release has no part short for two boards.
+     If the PA runs out, ORDER_NOTES' "If a part runs out" says how JLCPCB buys it (pre-order or global sourcing).
 4. **C5**, the one gate not met. Retuning the match needs the makers' measured S-parameters for the PE43711 and the
    ADL5375-05 (`docs/TO_FETCH.md` item 20; DESIGN_NOTES S6). The search over the fitted parts' values found no
    receive part that helps by more than 0.1 dB.

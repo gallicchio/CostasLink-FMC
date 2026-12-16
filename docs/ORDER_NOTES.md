@@ -69,8 +69,15 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
   2026-12-02). On 2026-12-10 (`tools/jlc_api.py`): the PMA3-83MP+ (U770, C5445183) **13**, falling (33 the day
   before; one a board); the THS4541 42 (two a board); the FMC connector 200.
   On 2026-12-16 (mfg/cost_estimate.py --refresh, the D+2 board): the ADL5380 **10** again; the PMA3-83MP+ **2**,
-  the two boards' need exactly; the THS4541 27; the FMC connector 156. And two capacitors of the synthesizers' loop
-  filters are short: C512 and C532, 6n8 C0G 2 % (C3856821), 4 in stock; C513 and C533, 160p C0G 1 % (C1864374), 6
-  in stock, each under JLCPCB's minimum buy. No other C0G at those tolerances is in stock; a 5 % 160p (C576706) is.
-  A looser part needs the loop simulated again (`sim/lock`); consigning the Murata parts keeps the design as it is.
+  the two boards' need exactly; the THS4541 27; the FMC connector 156. Two capacitors of the synthesizers' loop
+  filters were short that day (6n8 C0G 2 %, 160p C0G 1 %); they are now C0G 5 % parts in stock (C1518206, 14 638;
+  C576706, 8 347), which keep the loops within their margins (DESIGN_NOTES 19.10).
+- **If a part runs out before the order.** JLCPCB will not buy a short part inside the assembly order. Each short
+  line is bought first, in a parts order of its own from the Parts Manager (Order Parts), and the assembly is
+  ordered once it is in their warehouse: a **pre-order** for a part in their library (quoted within 48 hours, bought
+  if the supplier can deliver within 18 days), or **global sourcing** by the maker's part number for a part they do
+  not list (1 to 3 business days of review, then 9 to 20 business days; a $20 inspection fee a part, and some
+  parts pay 3 to 30 % duty). Neither can be cancelled once paid, and leftovers stay with JLCPCB (stored free after a
+  pre-order). One part number cannot come from two sources in one order. The PA (U770) is the one likely to need
+  this: Mini-Circuits sells the PMA3-83MP+ directly and through distributors.
 - The identity EEPROM's image ready for first power-up (`docs/FRU_EEPROM.md`).

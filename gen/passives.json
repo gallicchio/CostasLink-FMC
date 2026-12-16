@@ -328,12 +328,12 @@
   "why": "1% thick film, exact value; no Basic/Preferred part at 820Ω, most stock among Extended"
  },
  "C 6n8 0402": {
-  "lcsc": "C3856821",
-  "mpn": "GRM1555C1H682GE01D",
+  "lcsc": "C1518206",
+  "mpn": "GRM1555C1H682JE01D",
   "library": "Extended",
-  "stock": 1159,
-  "spec": "50V 6.8nF C0G ±2% 0402",
-  "why": "C0G as required; 50V (>= 10 V floor; 5.5 V across it); no Basic/Preferred C0G at this value, most stock"
+  "stock": 14638,
+  "spec": "50V 6.8nF C0G ±5% 0402",
+  "why": "C0G as required; 50V (>= 10 V floor; 5.5 V across it). The ±2 % Murata (C3856821) was down to 4 on 2026-12-16; at ±5 % the loop's worst corner is 46.7 degrees against 47.6 (40 to 80 MHz/V; DESIGN_NOTES 19.10)"
  },
  "R 2k 0402": {
   "lcsc": "C4109",
@@ -344,12 +344,12 @@
   "why": "Basic; 1% thick film, exact value"
  },
  "C 160p 0402": {
-  "lcsc": "C1864374",
-  "mpn": "GCM1555C1H161FA16D",
+  "lcsc": "C576706",
+  "mpn": "CC0402JRNPO9BN161",
   "library": "Extended",
-  "stock": 3136,
-  "spec": "160pF 50V C0G ±1% 0402",
-  "why": "C0G ±1%, tightest tolerance in stock, Murata GCM; 50V (>= 10 V floor; 5.5 V across it)"
+  "stock": 8347,
+  "spec": "160pF 50V NP0 ±5% 0402",
+  "why": "C0G; 50V (>= 10 V floor; 5.5 V across it). The ±1 % Murata GCM (C1864374) was down to 6 on 2026-12-16; ±5 % moves the loop's crossover by 1.3 % at most (DESIGN_NOTES 19.10)"
  },
  "L 27n 0402": {
   "lcsc": "C2041663",

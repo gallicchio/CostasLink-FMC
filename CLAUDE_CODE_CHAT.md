@@ -2679,3 +2679,27 @@ No new prompt; the work Prompt 83 asked for ("finish up the schematic and layout
   to 10 ns.
 - Lessons added to ~/OpticsPCBs/CLAUDE_PCB.md (before section 46): the trunks' fan-out vias, the order of a hand
   repair, a clearance probe inside a pad, an island with no via, and the rail tool's islands.
+
+## Prompt 95 (2026-12-16)
+
+> The one rule that you loosened is fine. Check that looser in-stock parts keep the synthesizers’ loops within spec. I am trying to get a collaborator to buy the first pair of boards, and it would be a lot simpler if they didn't need to consign parts of do a special order.
+>
+> Actually, if I upload a board for assembly and they don't have the particular part, how difficult would it be for the collaborator to effectively check a box that says, "just order what you need to order and we'll pay a bit more to not hassle with it."?
+
+Answer:
+- The pair_check change stands (the jacks' pulse lines at a fast net's 2.5 mm).
+- The loops: `sim/loop_tolerance.py` (new) takes every tolerance corner at 40, 60 and 80 MHz/V. With the 6.8 nF and
+  the 160 pF at C0G 5 %, the worst phase margin is 46.7 degrees against 47.6 at the first tolerances, and the
+  crossover moves 1.3 % at most; the VCO's own spread moves it from 58 to 103 kHz. So they are now Murata
+  GRM1555C1H682JE01D (C1518206, 14 638 in stock) and Yageo CC0402JRNPO9BN161 (C576706, 8 347), both C0G, the same
+  0402 footprints (DESIGN_NOTES 19.10). The release has no part short for two boards; the estimate is $1,834 to
+  $1,967 delivered.
+- The checkbox: JLCPCB has none (its help pages, updated 2026-09-09). A short part is bought before the assembly
+  order, one part at a time, in a parts order from the Parts Manager: a pre-order for a library part (quoted within
+  48 hours, bought if the supplier can deliver within 18 days), or global sourcing by the maker's part number (1 to 3
+  business days of review, 9 to 20 business days to arrive, $20 inspection a part, some duty). Neither can be
+  cancelled once paid. Written into ORDER_NOTES' "Before paying". The PA (2 left for 2 boards) is the one at risk.
+
+## Prompt 96 (2026-12-16, sent while Prompt 95 was being worked on)
+
+> When your current work concludes, write a design review prompt for other LLMs to do a design review on just the CostasLink-FMC board (not the carrier yet). Make a new directory called "design-reviews" for the prompt. Tell each of the LLMs to make a directory just for them, with their own name and own version number, and to only do work in that directory and only change files in that directory. Describe the tools on bell that they could use, like kicad or the other installed simulation packages.

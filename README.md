@@ -207,17 +207,17 @@ fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
-| components for 2 boards (137 lines, with JLCPCB's attrition and minimum buys) | $882 | $882 |
+| components for 2 boards (137 lines, with JLCPCB's attrition and minimum buys) | $865 | $865 |
 | loading the 96 Extended part codes ($2.70 each) | $259 | $259 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $110 | $110 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $475 | $506 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $469 | $500 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,858** | **$1,991** |
-| per assembled board | $929 | $996 |
+| **total, delivered** | **$1,834** | **$1,967** |
+| per assembled board | $917 | $984 |
 
 Most of it is silicon: seventeen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
-assembled board adds about $640 to $770 with duty. Two capacitors of the synthesizers' loop filters are short at
-JLCPCB on the day (`docs/ORDER_NOTES.md`), and the power amplifier is down to the two boards' need.
+assembled board adds about $640 to $770 with duty. Every part is in JLCPCB's stock on the day, the power amplifier
+only just: two left for two boards (`docs/ORDER_NOTES.md` says what to do if it runs out).
 
 ## The received trajectories
 

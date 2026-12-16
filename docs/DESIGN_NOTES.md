@@ -435,7 +435,8 @@ repository; that circuit locked and was measured):
   RFOUT_EN (pin 26) pulled up through 10 k; SW (pin 5) open; RSET (pin 22) 5.1 k; 1 uF on each of pins 19, 23, 24.
 * Reference into pin 29 through 100 nF. It needs 0.7 V peak to peak or more, 10 to 210 MHz.
 * Loop filter, 80 kHz at a 25 MHz phase detector: CP_OUT (pin 7) to 390 pF, and to 820 ohm in series with 6.8 nF
-  (C0G); then 2 k to TUNE (pin 20), with 160 pF there.
+  (C0G); then 2 k to TUNE (pin 20), with 160 pF there. The 6.8 nF and 160 pF are C0G at ±5 % since 2026-12-16
+  (section 19.10).
 * Each RF output pin: 27 nH to the rail and a 1.5 pF block. Output A to the modulator or demodulator's LO.
 
 **Changed from rev A** (PLAN.md 3.3): each pull-up at its pin, never on a stub (REVB rows 12, 49); the two
@@ -550,6 +551,8 @@ each line kept or changed for a stated reason (`gen/passives.json`'s "why" for e
 | 2.2 nF 0402 (4, the eFuses' ITIMER) | C0G | Preferred C1531, X7R | their sheet asks a 4 V rating only (L353); the 2 ms overload blanking becomes about 1.6 to 2.4 ms |
 | 52.3 ohm (2, the log detectors' match) | Extended | 51 ohm, Preferred C25125 | with the AD8317's own input, 48.9 ohm: under 0.1 dB, which calibration takes out |
 | 390 pF 0402 (2, the synthesizers' loop filters) | Murata C0G ±1%, short at JLCPCB | Yageo C541474, C0G ±1% (still Extended) | the same part class; the Murata line had 446 in stock against a 645-piece feeder minimum |
+| 6.8 nF 0402 (2, the loop filters; 2026-12-16) | Murata C0G ±2% (C3856821), 4 in stock | Murata C1518206, C0G ±5% (Extended) | the loop's worst phase margin 46.7 degrees against 47.6 (section 19.10) |
+| 160 pF 0402 (2, the loop filters; 2026-12-16) | Murata GCM C0G ±1% (C1864374), 6 in stock | Yageo C576706, C0G ±5% (Extended) | the crossover moves 1.3 % at most (section 19.10) |
 
 Kept Extended, each because a Basic part would change what the circuit does: the RF chain's high-Q capacitors and
 wire-wound inductors (their makers' measured files are in the cascade) and its 100 pF DC blocks; the regulators',
@@ -2343,3 +2346,22 @@ the generator stopped after the connector's ground vias).
 - **The latency path's copper** grew with the board: 901 ps on the receive leg and 925 ps on the transmit leg, 1.83
   ns against the 122 mm board's 1.1. The turnaround estimate is now about 9 to 10 ns (README,
   `docs/research/LATENCY_ESTIMATE.md`).
+
+### 19.10 The loop filters' 6.8 nF and 160 pF at ±5 % (2026-12-16, Prompt 95)
+
+On 2026-12-16 JLCPCB had 4 of the 6.8 nF C0G ±2 % (C512, C532) and 6 of the 160 pF C0G ±1 % (C513, C533), each
+under its minimum buy. Jason asked whether looser parts in stock keep the loops within specification, so that the
+first boards need no consigned parts. They do. `sim/loop_tolerance.py` takes every corner of the five parts'
+tolerances (the 390 pF and the resistors at 1 %) at the VCO gains the MAX2871 promises:
+
+| VCO gain | as first chosen (C2 2 %, C3 1 %) | C2 and C3 at 5 % |
+|---|---|---|
+| 40 MHz/V | 57.5 to 58.6 kHz, 47.9 to 49.5 degrees, peaking 3.2 dB at most | 57.2 to 58.8 kHz, 46.9 to 50.5 degrees, 3.3 dB |
+| 60 MHz/V (the design point: 81 kHz, 49.7 degrees) | 80.3 to 81.8 kHz, 49.1 to 50.4 degrees | 80.1 to 82.1 kHz, 48.1 to 51.3 degrees |
+| 80 MHz/V | 102.2 to 104.1 kHz, 47.6 to 48.9 degrees | 101.9 to 104.5 kHz, 46.7 to 49.9 degrees |
+
+The VCO's own spread moves the crossover from 58 to 103 kHz; the capacitors at 5 % move it by 1.3 % more, and the
+phase margin by about a degree. The reference spur's filtering at 25 MHz changes by 0.6 dB. Both parts stay C0G, the
+reason the loop asked for (no voltage coefficient, no piezoelectric pickup): Murata's GRM1555C1H682JE01D (C1518206,
+14 638 in stock), the same part as before at the looser grade, and Yageo's CC0402JRNPO9BN161 (C576706, 8 347). The
+footprints are 0402 as before, so the board does not change.
