@@ -1,0 +1,429 @@
+=== 1. CONNECTOR COURTYARDS / DRAWINGS IN KICAD PCB + EASYEDA LAND PATTERNS ===
+
+--- J1000 (SMA_Vertical_THT_Universal) at=[63.0, 47.5, 0.0] layer=F.Cu ---
+  fp_rect F.SilkS: X=[58.400..67.600] Y=[42.900..52.100]
+  fp_rect F.CrtYd: X=[58.250..67.750] Y=[42.750..52.250]
+  fp_rect F.Fab: X=[58.250..67.750] Y=[42.750..52.250]
+
+--- J350 (BarrelJack_XKB_DC-005-5A-2.0_Horizontal) at=[186.5, 59.25, 180.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[182.750..182.750] Y=[54.750..63.750]
+  fp_line F.SilkS: X=[182.750..197.150] Y=[54.750..54.750]
+  fp_line F.SilkS: X=[182.750..197.150] Y=[63.750..63.750]
+  fp_rect F.CrtYd: X=[182.250..197.400] Y=[54.250..64.250]
+  fp_rect F.Fab: X=[182.750..197.150] Y=[54.750..63.750]
+
+--- J1400 (PinHeader_1x04_P2.54mm_Vertical) at=[183.0, 67.42, 90.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[181.620..181.620] Y=[67.420..68.800]
+  fp_line F.SilkS: X=[181.620..183.000] Y=[68.800..68.800]
+  fp_line F.SilkS: X=[184.270..192.000] Y=[66.040..66.040]
+  fp_line F.SilkS: X=[184.270..184.270] Y=[66.040..68.800]
+  fp_line F.SilkS: X=[184.270..192.000] Y=[68.800..68.800]
+  fp_line F.SilkS: X=[192.000..192.000] Y=[66.040..68.800]
+  fp_circle F.SilkS: X=[182.750..183.250] Y=[65.570..66.070]
+  fp_rect F.CrtYd: X=[181.230..192.390] Y=[65.650..69.190]
+  fp_line F.Fab: X=[181.730..191.890] Y=[66.150..66.150]
+  fp_line F.Fab: X=[181.730..181.730] Y=[66.150..68.055]
+  fp_line F.Fab: X=[181.730..182.365] Y=[68.055..68.690]
+  fp_line F.Fab: X=[191.890..191.890] Y=[66.150..68.690]
+  fp_line F.Fab: X=[182.365..191.890] Y=[68.690..68.690]
+  fp_text F.Fab: ['user', '${REFERENCE}']
+
+--- J670 (SMA_BWSMA-KWE-Z001) at=[186.0, 73.5, 0.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[182.950..182.950] Y=[72.180..74.820]
+  fp_line F.SilkS: X=[184.680..187.320] Y=[76.550..76.550]
+  fp_line F.SilkS: X=[184.680..187.320] Y=[70.450..70.450]
+  fp_line F.SilkS: X=[189.050..189.050] Y=[72.180..74.820]
+  fp_line F.SilkS: X=[189.780..197.600] Y=[70.450..70.450]
+  fp_line F.SilkS: X=[189.780..197.630] Y=[76.550..76.550]
+  fp_line F.SilkS: X=[193.750..193.750] Y=[70.830..76.130]
+  fp_line F.SilkS: X=[193.750..194.560] Y=[70.830..76.130]
+  fp_line F.SilkS: X=[194.560..194.570] Y=[70.830..76.130]
+  fp_line F.SilkS: X=[194.640..195.450] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[195.450..195.460] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[195.520..196.340] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[196.340..196.340] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[196.410..197.230] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[197.230..197.230] Y=[70.870..76.170]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[70.450..70.820]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[70.820..76.120]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[76.120..76.500]
+  fp_circle F.SilkS: X=[182.970..183.030] Y=[76.490..76.550]
+  fp_line F.CrtYd: X=[183.060..183.070] Y=[70.500..76.040]
+  fp_line F.CrtYd: X=[183.060..183.060] Y=[76.040..76.520]
+  fp_line F.CrtYd: X=[183.070..197.590] Y=[70.500..70.500]
+  fp_line F.CrtYd: X=[197.590..197.590] Y=[70.500..76.520]
+  fp_line F.CrtYd: X=[183.060..197.590] Y=[76.520..76.520]
+  fp_circle F.Fab: X=[185.780..186.220] Y=[73.280..73.720]
+  fp_text F.Fab: ['user', '${REFERENCE}']
+
+--- J650 (SMA_BWSMA-KWE-Z001) at=[186.0, 45.0, 0.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[182.950..182.950] Y=[43.680..46.320]
+  fp_line F.SilkS: X=[184.680..187.320] Y=[48.050..48.050]
+  fp_line F.SilkS: X=[184.680..187.320] Y=[41.950..41.950]
+  fp_line F.SilkS: X=[189.050..189.050] Y=[43.680..46.320]
+  fp_line F.SilkS: X=[189.780..197.600] Y=[41.950..41.950]
+  fp_line F.SilkS: X=[189.780..197.630] Y=[48.050..48.050]
+  fp_line F.SilkS: X=[193.750..193.750] Y=[42.330..47.630]
+  fp_line F.SilkS: X=[193.750..194.560] Y=[42.330..47.630]
+  fp_line F.SilkS: X=[194.560..194.570] Y=[42.330..47.630]
+  fp_line F.SilkS: X=[194.640..195.450] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[195.450..195.460] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[195.520..196.340] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[196.340..196.340] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[196.410..197.230] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[197.230..197.230] Y=[42.370..47.670]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[41.950..42.320]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[42.320..47.620]
+  fp_line F.SilkS: X=[197.630..197.630] Y=[47.620..48.000]
+  fp_circle F.SilkS: X=[182.970..183.030] Y=[47.990..48.050]
+  fp_line F.CrtYd: X=[183.060..183.070] Y=[42.000..47.540]
+  fp_line F.CrtYd: X=[183.060..183.060] Y=[47.540..48.020]
+  fp_line F.CrtYd: X=[183.070..197.590] Y=[42.000..42.000]
+  fp_line F.CrtYd: X=[197.590..197.590] Y=[42.000..48.020]
+  fp_line F.CrtYd: X=[183.060..197.590] Y=[48.020..48.020]
+  fp_circle F.Fab: X=[185.780..186.220] Y=[44.780..45.220]
+  fp_text F.Fab: ['user', '${REFERENCE}']
+
+--- J1020 (SMA_Vertical_THT_Universal) at=[112.0, 88.6, 0.0] layer=F.Cu ---
+  fp_rect F.SilkS: X=[107.400..116.600] Y=[84.000..93.200]
+  fp_rect F.CrtYd: X=[107.250..116.750] Y=[83.850..93.350]
+  fp_rect F.Fab: X=[107.250..116.750] Y=[83.850..93.350]
+
+--- J1300 (SMA_EndLaunch_Amphenol_132322) at=[193.0, 31.0, 0.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[188.450..188.450] Y=[27.425..34.575]
+  fp_line B.CrtYd: X=[188.450..202.770] Y=[27.575..27.575]
+  fp_line B.CrtYd: X=[188.450..188.450] Y=[27.575..34.425]
+  fp_line B.CrtYd: X=[202.770..202.770] Y=[27.575..34.425]
+  fp_line B.CrtYd: X=[188.450..202.770] Y=[34.425..34.425]
+  fp_line F.CrtYd: X=[188.450..202.770] Y=[27.575..27.575]
+  fp_line F.CrtYd: X=[188.450..188.450] Y=[27.575..34.425]
+  fp_line F.CrtYd: X=[202.770..202.770] Y=[27.575..34.425]
+  fp_line F.CrtYd: X=[188.450..202.770] Y=[34.425..34.425]
+  fp_line F.Fab: X=[189.190..193.000] Y=[30.620..30.620]
+  fp_line F.Fab: X=[189.190..189.190] Y=[30.620..31.380]
+  fp_line F.Fab: X=[193.000..202.520] Y=[27.825..27.825]
+  fp_line F.Fab: X=[193.000..193.000] Y=[30.620..31.380]
+  fp_line F.Fab: X=[189.190..193.000] Y=[31.380..31.380]
+  fp_line F.Fab: X=[193.000..193.000] Y=[27.825..34.175]
+  fp_line F.Fab: X=[202.520..202.520] Y=[27.825..34.175]
+  fp_line F.Fab: X=[193.000..202.520] Y=[34.175..34.175]
+
+--- J1350 (SMA_EndLaunch_Amphenol_132322) at=[193.0, 87.5, 0.0] layer=F.Cu ---
+  fp_line F.SilkS: X=[188.450..188.450] Y=[83.925..91.075]
+  fp_line B.CrtYd: X=[188.450..202.770] Y=[84.075..84.075]
+  fp_line B.CrtYd: X=[188.450..188.450] Y=[84.075..90.925]
+  fp_line B.CrtYd: X=[202.770..202.770] Y=[84.075..90.925]
+  fp_line B.CrtYd: X=[188.450..202.770] Y=[90.925..90.925]
+  fp_line F.CrtYd: X=[188.450..202.770] Y=[84.075..84.075]
+  fp_line F.CrtYd: X=[188.450..188.450] Y=[84.075..90.925]
+  fp_line F.CrtYd: X=[202.770..202.770] Y=[84.075..90.925]
+  fp_line F.CrtYd: X=[188.450..202.770] Y=[90.925..90.925]
+  fp_line F.Fab: X=[189.190..193.000] Y=[87.120..87.120]
+  fp_line F.Fab: X=[189.190..189.190] Y=[87.120..87.880]
+  fp_line F.Fab: X=[193.000..202.520] Y=[84.325..84.325]
+  fp_line F.Fab: X=[193.000..193.000] Y=[87.120..87.880]
+  fp_line F.Fab: X=[189.190..193.000] Y=[87.880..87.880]
+  fp_line F.Fab: X=[193.000..193.000] Y=[84.325..90.675]
+  fp_line F.Fab: X=[202.520..202.520] Y=[84.325..90.675]
+  fp_line F.Fab: X=[193.000..202.520] Y=[90.675..90.675]
+
+--- J101 (Samtec_FMC_ASP-134604-01_4x40_Vertical) at=[33.9, 59.25, 0.0] layer=B.Cu ---
+  fp_line B.SilkS: X=[26.160..26.160] Y=[86.250..88.150]
+  fp_line B.SilkS: X=[26.450..26.450] Y=[30.640..87.860]
+  fp_line B.SilkS: X=[26.450..41.350] Y=[87.860..87.860]
+  fp_line B.SilkS: X=[26.160..28.060] Y=[88.150..88.150]
+  fp_line B.SilkS: X=[26.450..41.350] Y=[30.640..30.640]
+  fp_line B.SilkS: X=[41.350..41.350] Y=[30.640..87.860]
+  fp_rect B.CrtYd: X=[26.310..41.490] Y=[30.500..88.000]
+  fp_line B.Fab: X=[26.560..26.560] Y=[30.750..86.250]
+  fp_line B.Fab: X=[26.560..41.240] Y=[30.750..30.750]
+  fp_line B.Fab: X=[26.560..28.060] Y=[86.250..87.750]
+  fp_line B.Fab: X=[28.060..41.240] Y=[87.750..87.750]
+  fp_line B.Fab: X=[41.240..41.240] Y=[30.750..87.750]
+  fp_text B.Fab: ['user', '${REFERENCE}']
+
+=== 2. EASYEDA CACHE FOR CONNECTORS ===
+
+Code C2830435: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+  EasyEDA pkg=FPC_SMD_ASP-134604-01 origin=(522.5, 395.0) holes=[{'x': -27.190700000000003, 'y': 3.0505399999999976, 'd': 1.27}, {'x': 27.19069999999999, 'y': 0.0, 'd': 1.27}]
+    pad 'C02': pos=(23.495,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G01': pos=(24.765,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G02': pos=(23.495,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H01': pos=(24.765,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H02': pos=(23.495,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G07': pos=(17.145,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H07': pos=(17.145,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H08': pos=(15.875,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G08': pos=(15.875,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G10': pos=(13.335,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H10': pos=(13.335,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H09': pos=(14.605,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G09': pos=(14.605,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G05': pos=(19.685,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H05': pos=(19.685,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H06': pos=(18.415,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G06': pos=(18.415,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G04': pos=(20.955,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H04': pos=(20.955,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H03': pos=(22.225,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G03': pos=(22.225,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G19': pos=(1.905,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H19': pos=(1.905,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H20': pos=(0.635,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G20': pos=(0.635,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G21': pos=(-0.635,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H21': pos=(-0.660,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G24': pos=(-4.445,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H24': pos=(-4.445,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H25': pos=(-5.715,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G25': pos=(-5.715,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G23': pos=(-3.175,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H23': pos=(-3.175,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H22': pos=(-1.905,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G22': pos=(-1.905,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G15': pos=(6.985,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H15': pos=(6.985,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H16': pos=(5.715,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G16': pos=(5.715,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G18': pos=(3.175,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H18': pos=(3.175,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H17': pos=(4.445,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G17': pos=(4.445,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G13': pos=(9.525,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H13': pos=(9.525,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H14': pos=(8.255,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G14': pos=(8.255,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G12': pos=(10.795,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H12': pos=(10.795,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H11': pos=(12.065,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G11': pos=(12.065,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G29': pos=(-10.795,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H29': pos=(-10.795,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H30': pos=(-12.065,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G30': pos=(-12.065,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G32': pos=(-14.605,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H32': pos=(-14.605,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H31': pos=(-13.335,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G31': pos=(-13.335,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H28': pos=(-9.525,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G28': pos=(-9.525,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G27': pos=(-8.255,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H27': pos=(-8.255,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H26': pos=(-6.985,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G26': pos=(-6.985,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G35': pos=(-18.451,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H35': pos=(-18.451,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H36': pos=(-19.685,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G36': pos=(-19.685,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G37': pos=(-20.955,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H37': pos=(-20.955,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G40': pos=(-24.765,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H40': pos=(-24.765,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G39': pos=(-23.495,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H39': pos=(-23.495,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H38': pos=(-22.225,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G38': pos=(-22.225,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G34': pos=(-17.145,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H34': pos=(-17.145,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'H33': pos=(-15.875,3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'G33': pos=(-15.875,1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C33': pos=(-15.875,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D33': pos=(-15.875,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D34': pos=(-17.145,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C34': pos=(-17.145,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C38': pos=(-22.225,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D38': pos=(-22.225,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D39': pos=(-23.495,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C39': pos=(-23.495,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D40': pos=(-24.765,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C40': pos=(-24.765,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D37': pos=(-20.955,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C37': pos=(-20.955,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C36': pos=(-19.685,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D36': pos=(-19.685,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D35': pos=(-18.451,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C35': pos=(-18.451,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C26': pos=(-6.985,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D26': pos=(-6.985,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D27': pos=(-8.255,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C27': pos=(-8.255,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C28': pos=(-9.525,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D28': pos=(-9.525,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C31': pos=(-13.335,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D31': pos=(-13.335,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D32': pos=(-14.605,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C32': pos=(-14.605,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C30': pos=(-12.065,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D30': pos=(-12.065,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D29': pos=(-10.795,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C29': pos=(-10.795,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C11': pos=(12.065,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D11': pos=(12.065,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D12': pos=(10.795,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C12': pos=(10.795,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C14': pos=(8.255,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D14': pos=(8.255,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D13': pos=(9.525,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C13': pos=(9.525,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C17': pos=(4.445,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D17': pos=(4.445,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D18': pos=(3.175,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C18': pos=(3.175,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C16': pos=(5.715,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D16': pos=(5.715,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D15': pos=(6.985,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C15': pos=(6.985,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C22': pos=(-1.905,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D22': pos=(-1.905,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D23': pos=(-3.175,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C23': pos=(-3.175,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C25': pos=(-5.715,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D25': pos=(-5.715,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D24': pos=(-4.445,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C24': pos=(-4.445,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D21': pos=(-0.660,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C21': pos=(-0.635,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C20': pos=(0.635,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D20': pos=(0.635,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D19': pos=(1.905,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C19': pos=(1.905,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C03': pos=(22.225,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D03': pos=(22.225,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D04': pos=(20.955,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C04': pos=(20.955,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C06': pos=(18.415,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D06': pos=(18.415,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D05': pos=(19.685,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C05': pos=(19.685,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C09': pos=(14.605,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D09': pos=(14.605,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D10': pos=(13.335,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C10': pos=(13.335,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C08': pos=(15.875,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D08': pos=(15.875,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D07': pos=(17.145,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C07': pos=(17.145,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D02': pos=(23.495,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'D01': pos=(24.765,-1.905) size=(0.635x0.635) drill=0.000 layer=1
+    pad 'C01': pos=(24.765,-3.175) size=(0.635x0.635) drill=0.000 layer=1
+
+Code C381116: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+  EasyEDA pkg=DC-IN-TH_DC-005-5A-2.0 origin=(4018.189, 3004.2585) holes=[]
+    pad '1': pos=(3.000,-2.352) size=(4.200x1.800) drill=0.000 layer=11
+    pad '2': pos=(-2.999,-2.352) size=(4.000x1.800) drill=0.000 layer=11
+    pad '3': pos=(0.000,2.352) size=(4.000x1.800) drill=0.000 layer=11
+
+Code C496551: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+  EasyEDA pkg=SMA-TH_BWSMA-KWE-Z001 origin=(3995.0005, 3001.0005) holes=[]
+    pad '5': pos=(-0.000,-0.000) size=(2.000x2.000) drill=1.300 layer=11
+    pad '4': pos=(2.550,2.550) size=(2.200x2.200) drill=1.400 layer=11
+    pad '3': pos=(2.550,-2.550) size=(2.200x2.200) drill=1.400 layer=11
+    pad '2': pos=(-2.550,-2.550) size=(2.200x2.200) drill=1.400 layer=11
+    pad '1': pos=(-2.550,2.550) size=(2.200x2.200) drill=1.400 layer=11
+
+Code C496549: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+  EasyEDA pkg=SMA-TH_BWSMA-KE-Z001 origin=(3984.0395, 2996.9605) holes=[]
+    pad '1': pos=(-2.550,2.550) size=(2.200x2.200) drill=1.500 layer=11
+    pad '2': pos=(-2.550,-2.550) size=(2.200x2.200) drill=1.500 layer=11
+    pad '3': pos=(2.550,-2.550) size=(2.200x2.200) drill=1.500 layer=11
+    pad '4': pos=(2.550,2.550) size=(2.200x2.200) drill=1.500 layer=11
+    pad '5': pos=(0.000,-0.000) size=(2.000x2.000) drill=1.350 layer=11
+
+Code C42394535: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+
+Code C32713270: MPN=None Mfr=None Pkg=None Stock=None Price=None
+  keys=[]
+  EasyEDA pkg=HDR-TH_4P-P2.54-V-M origin=(3985.0, 3000.0) holes=[]
+    pad '1': pos=(-3.810,0.000) size=(1.700x1.700) drill=1.100 layer=11
+    pad '2': pos=(-1.270,0.000) size=(1.700x1.700) drill=1.100 layer=11
+    pad '3': pos=(1.270,0.000) size=(1.700x1.700) drill=1.100 layer=11
+    pad '4': pos=(3.810,0.000) size=(1.700x1.700) drill=1.100 layer=11
+
+=== 3. B.Cu PARTS INSIDE CARRIER ZONE (u <= 80 mm, i.e., X <= 105 mm) ===
+  J101   (ASP-134604-01   ) Samtec_FMC_ASP-134604-01_4x40_Vertical        X= 33.90 Y= 59.25 (u= 8.90, v=34.50)
+  U640   (CDCLVD1204      ) VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm        X= 45.40 Y= 89.40 (u=20.40, v= 4.35)
+  U101   (M24C02-W        ) SOIC-8_3.9x4.9mm_P1.27mm                      X= 47.00 Y= 29.40 (u=22.00, v=64.35)
+  C302   (2u2             ) C_0603_1608Metric                             X= 48.73 Y= 90.67 (u=23.73, v= 3.08)
+  C920   (10u             ) C_0603_1608Metric                             X= 49.28 Y= 71.80 (u=24.28, v=21.95)
+  FB24   (600R            ) L_0603_1608Metric                             X= 51.85 Y= 89.20 (u=26.85, v= 4.55)
+  Q1010  (AO3400A         ) SOT-23                                        X= 53.25 Y= 47.00 (u=28.25, v=46.75)
+  R1001  (24R9            ) R_0805_2012Metric                             X= 54.35 Y= 56.20 (u=29.35, v=37.55)
+  R1011  (24R9            ) R_0805_2012Metric                             X= 54.35 Y= 51.00 (u=29.35, v=42.75)
+  C343   (2u2             ) C_0603_1608Metric                             X= 54.50 Y= 44.20 (u=29.50, v=49.55)
+  C340   (4u7             ) C_0603_1608Metric                             X= 55.20 Y= 42.45 (u=30.20, v=51.30)
+  R1000  (24R9            ) R_0805_2012Metric                             X= 56.45 Y= 56.20 (u=31.45, v=37.55)
+  R1010  (24R9            ) R_0805_2012Metric                             X= 56.45 Y= 51.00 (u=31.45, v=42.75)
+  C246   (10u             ) C_0805_2012Metric                             X= 58.90 Y= 89.00 (u=33.90, v= 4.75)
+  Q1000  (AO3400A         ) SOT-23                                        X= 59.85 Y= 54.45 (u=34.85, v=39.30)
+  C1103  (1u              ) C_0603_1608Metric                             X= 67.31 Y= 56.55 (u=42.31, v=37.20)
+  C290   (1u              ) C_0805_2012Metric                             X= 69.40 Y= 47.00 (u=44.40, v=46.75)
+  Q1001  (AO3400A         ) SOT-23                                        X= 70.60 Y= 43.20 (u=45.60, v=50.55)
+  Q1002  (AO3400A         ) SOT-23                                        X= 71.40 Y= 50.80 (u=46.40, v=42.95)
+  C291   (2u2             ) C_0603_1608Metric                             X= 72.20 Y= 47.10 (u=47.20, v=46.65)
+  C1113  (1u              ) C_0603_1608Metric                             X= 72.66 Y= 58.55 (u=47.66, v=35.20)
+  Y690   (80 MHz 1.8 V    ) Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm     X= 74.80 Y= 78.45 (u=49.80, v=15.30)
+  FB25   (600R            ) L_0603_1608Metric                             X= 77.45 Y= 85.60 (u=52.45, v= 8.15)
+  U1210  (SN74LVC1G06     ) SOT-353_SC-70-5                               X= 77.80 Y= 91.40 (u=52.80, v= 2.35)
+  U665   (SN74LVC1G17-Q1  ) SOT-353_SC-70-5                               X= 77.95 Y= 40.40 (u=52.95, v=53.35)
+  U660   (SN74LVC1G3157   ) SOT-363_SC-70-6                               X= 81.20 Y= 41.30 (u=56.20, v=52.45)
+  RN700  (68R x4          ) R_Array_Convex_4x0402                         X= 83.00 Y= 30.20 (u=58.00, v=63.55)
+  RN721  (68R x4          ) R_Array_Convex_4x0402                         X= 83.00 Y= 32.80 (u=58.00, v=60.95)
+  RN701  (68R x4          ) R_Array_Convex_4x0402                         X= 83.00 Y= 35.40 (u=58.00, v=58.35)
+  RN720  (68R x4          ) R_Array_Convex_4x0402                         X= 83.00 Y= 27.60 (u=58.00, v=66.15)
+  C256   (10u             ) C_0805_2012Metric                             X= 84.50 Y= 85.40 (u=59.50, v= 8.35)
+  U651   (SN65LVDT2       ) SOT-23-5                                      X= 86.35 Y= 44.70 (u=61.35, v=49.05)
+  C1123  (1u              ) C_0603_1608Metric                             X= 92.36 Y= 57.39 (u=67.36, v=36.36)
+  Q1042  (AO3400A         ) SOT-23                                        X=102.80 Y= 48.60 (u=77.80, v=45.15)
+  Q1041  (AO3400A         ) SOT-23                                        X=102.80 Y= 44.80 (u=77.80, v=48.95)
+  Q1022  (AO3400A         ) SOT-23                                        X=104.90 Y= 89.40 (u=79.90, v= 4.35)
+  Q1021  (AO3400A         ) SOT-23                                        X=104.90 Y= 85.50 (u=79.90, v= 8.25)
+
+=== 4. THT PARTS INSIDE CARRIER ZONE (X <= 105 mm) PROTRUDING THROUGH B.Cu ===
+  H1     (2.7 mm, grounded) MountingHole_2.7mm_Pad4.6                     X= 35.90 Y= 90.75 (u=10.90, v= 3.00)
+  H2     (2.7 mm, grounded) MountingHole_2.7mm_Pad4.6                     X= 35.90 Y= 27.75 (u=10.90, v=66.00)
+  J1100  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 63.00 Y= 63.50 (u=38.00, v=30.25)
+  J1000  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 63.00 Y= 47.50 (u=38.00, v=46.25)
+  J1010  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 79.00 Y= 47.50 (u=54.00, v=46.25)
+  J1110  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 79.00 Y= 63.50 (u=54.00, v=30.25)
+  H3     (2.7 mm, grounded) MountingHole_2.7mm_Pad4.6                     X= 90.50 Y= 88.25 (u=65.50, v= 5.50)
+  H4     (2.7 mm, grounded) MountingHole_2.7mm_Pad4.6                     X= 90.50 Y= 31.70 (u=65.50, v=62.05)
+  J1120  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 95.00 Y= 63.50 (u=70.00, v=30.25)
+  J1040  (SMA vertical    ) SMA_Vertical_THT_Universal                    X= 95.00 Y= 47.50 (u=70.00, v=46.25)
+
+=== 5. PDFTOTEXT ON END-LAUNCH & SMA DATASHEETS ===
+
+--- datasheets/rf/end_launch/amphenol_132322_C42394535.pdf (exit=0) ---
+
+--- datasheets/rf/end_launch/batwireless_bwsma-ke-p001_C496550.pdf (exit=0) ---
+                                                BAT WIRELESS
+      Datasheet
+  SMA Antenna Connector
+  Model No:
+  BWSMA-KE-P001
+  Description:
+  SMA PCB-end Straight & Offset-pin Connector
+  Features：
+  0-6000MHz
+  With External Thread and Internal Pin
+  PCB-end connection
+  Size:13.5mm x 6.5mm x 6.5mm
+  RoHS & REACH Complaint
+  www.batwireless.com                                1/9
+                                                 www.batwireless.com
+          BAT WIRELESS
+                    CONTENTS
+                    1.   Product Description     3
+                    2.   Product Specification   4
+                                                 5
+                    3.   Product Picture
+                                                 6
+                    4.   Mechanical Drawing
+                                                 7-8
+                    5.   Test Equipment
+  July-2-2025-A01                                            2/9
+                                                                                                                www.batwireless.com

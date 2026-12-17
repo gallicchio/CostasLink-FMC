@@ -1,0 +1,35 @@
+diff --git a/mfg/make_release.py b/mfg/make_release.py
+index a91b09b..f312051 100644
+--- a/mfg/make_release.py
++++ b/mfg/make_release.py
+@@ -92,7 +92,7 @@ def main():
+         w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
+         for (value, fp, lcsc), refs in rows.items():
+             w.writerow([value, ",".join(refs), fp, lcsc])
+-    failures = []
++    failures = ["fitted parts without an LCSC code: " + ", ".join(missing)] if missing else []
+     # each code's record at JLCPCB against the model
+     problems, low, clines = RC.code_check([(v, fp, c, refs) for (v, fp, c), refs in rows.items()], P)
+     failures += problems
+@@ -102,6 +102,8 @@ def main():
+                                                                               % RC.BOARDS] + (low or ["none"])) + "\n")
+     # does every ordered part fit its copper (JLCPCB's land pattern against our footprint)?
+     nbad, fp_lines = FC.report(bom, pcb=BI.PCB, bom_label=os.path.relpath(bom, ROOT))
++    if nbad:
++        failures.append("footprint check has %d hard failure(s); see FOOTPRINT_CHECK.txt" % nbad)
+     open(os.path.join(OUT, "FOOTPRINT_CHECK.txt"), "w").write("\n".join(fp_lines) + "\n")
+     undrawn, code = set(), ""
+     for ln in fp_lines:
+diff --git a/tools/final_checks.py b/tools/final_checks.py
+index d948489..ceec841 100644
+--- a/tools/final_checks.py
++++ b/tools/final_checks.py
+@@ -68,7 +68,7 @@ def main():
+     step("the model, its rules, the fault tests, the schematic read back", [sys.executable, "build.py"], tail=10)
+     # the PDF Jason reads: no two words on one another (CLAUDE_PCB.md section 4)
+     step("the schematic's PDF: no word over another", [sys.executable, "tools/sch_text_check.py"], tail=6)
+-    subprocess.run([sys.executable, os.path.join(ROOT, "gen", "project.py")], cwd=ROOT, capture_output=True)
++    step("the project's design rules", [sys.executable, "gen/project.py"], tail=2)
+     # the model's parts, values and what is fitted, as the release and the extraction read them (2026-11-27: a
+     # capacitor made a place after the routing was still in the BOM and in the chains' model: this file is written
+     # when a board is generated, and none had been since)

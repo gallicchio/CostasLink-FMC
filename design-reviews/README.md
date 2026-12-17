@@ -49,4 +49,4 @@ By hand, in any other agent:
 
 | round | brief | the board's commit | reviewers, and their verdicts |
 |---|---|---|---|
-| 1 (2026-12-16) | `DESIGN_REVIEW_PROMPT.md` | d8edd77 (D+2, 168 mm; later commits change documents only) | none yet |
+| 1 (2026-12-16) | `DESIGN_REVIEW_PROMPT.md` | d8edd77 (D+2, 168 mm); the reviewers cloned f66d640, which changes documents only | GPT-6.3 Astra: do not order unmodified (cut short by the quota after section 5); Kimi K3.1 Pro: do not order; Grok 4.7: order after fixes; Gemini 4 Carbon: nothing delivered (quota); the author: order as is. Graded in `EVALUATION.md` |

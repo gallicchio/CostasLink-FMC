@@ -1,0 +1,4 @@
+PASS: 36 D1 pair/group rows cover all 46 FMC signals
+PASS: all 25 declared LVDS P/N net names appear
+PASS: all non-FMC and pseudo-differential path rows appear
+PASS: no placeholders, absolute home paths, or /tmp paths in report

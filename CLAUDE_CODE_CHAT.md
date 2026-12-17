@@ -2859,7 +2859,7 @@ Answer, so far:
 
 > I have logged in. Do the smoke test. If that works, do the rest.
 
-Answer, so far:
+Answer:
 - **The smoke test** used Claude Haiku 5.5, for 0.74 and 0.19 AI credits. It found two things to change:
   - The sandbox's network cannot start here (AppArmor's `apparmor_restrict_unprivileged_userns=1` stops
     `unshare --user --net`), so the network is off. Reviewers read the web through Copilot's own tool.
@@ -2874,3 +2874,19 @@ Answer, so far:
 - **The author's own review** was written while they ran and committed at 16:44 (9edf033), before any of theirs was
   read. It found no blocker, one note (the arms' gain is 1.81, not 2), and the order's own risks.
 - **`design-reviews/EVALUATION.md`:** the grading criteria, fixed before reading any report.
+- **Finished, 17:03 to 17:41.** Grok 4.7 finished on its own (29 min, 2,275 AI credits). Kimi K3.1 Pro finished
+  (52 min, 8,544). GPT-6.3 Astra (4,554) and Gemini 4 Carbon (1,593) were both stopped at 17:41 by "You have
+  exceeded your monthly quota": 16,966 credits in all. Astra had written its findings as it went, to section 5;
+  Carbon's report was still the empty skeleton. No reviewer wrote outside its own directory.
+- **The fault that matters, found by Kimi and Astra, missed by Grok and the author:** the PA's 1.45 mm paddle has 2
+  vias, not the nine of 12-08, because a 0.5 mm 8V0_PA track on In4 now runs through it; and `sim/thermal.py` still
+  models a 120 mm board, so 9 of its 16 parts (the PA among them) come out NaN, which never reads OVER. Corrected,
+  the PA's lead is 93 C at 2 m/s (rated 85). A fix tested on a scratch copy only: the track moved east of the
+  paddle (0.2 mm), `tools/paddle_vias.py` then adds 5 (7 in all), DRC clean, the lead 82 C at 2 m/s and 78 C at
+  3 m/s (`design-reviews/2026-12-16_Claude-Opus-5.5/work/pa_paddle_fix.py`).
+- **Astra's power-good lockout, true at the tolerance corner:** each TPS7A94's PG trips at 94.7 % of its output;
+  at the sheet's limits it can sit above the output, and one low PG holds the SPI translator off. Three resistor
+  values fix it.
+- **The grading:** `design-reviews/EVALUATION.md`. Next time: Astra first; Kimi second if the budget allows; Grok
+  as the cheap third; Carbon not until tested alone. The brief now says to write each finding at once.
+- No board file has changed. The proposed fixes wait for Jason.

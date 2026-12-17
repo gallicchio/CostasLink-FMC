@@ -1,0 +1,19 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -81,11 +81,11 @@
+ |---|---|---|
+ | TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when its bias tee is switched on**: no instrument without a DC block then |
+ | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
+-| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+-| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside. OUT4 and OUT5 are not wired on ZCU102 J4 |
+-| REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
++| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | 50 ohm mode: jack pulses of -2 to +5 V (the pin sees half). Do not hold +5 V with termination off: after about 50 ns the pin is not halved, and the current into the comparator exceeds its 10 mA absolute maximum. Keep the threshold at or above VEE+1.5, and |signal - threshold| under 1.5 V. Held DC about ±2.5 V in 50 ohm mode only. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
++| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside. A short, or a scope ground on the centre pin while the output is high, destroys the 2 ohm resistor and sags the shared 5 V output rail. OUT4 and OUT5 are not wired on ZCU102 J4 |
++| REF IN | in, 50 ohm | 10 or 25 MHz. A sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source, is inside the pin's range. Do not take the jack to -2 V at the negative-rail corner: the pin then sits below VEE+1.5. A Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
+ | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
+-| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.37 A; a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
++| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus. The 9.09 kohm ILM resistor is outside the eFuse's 549-6650 ohm window, so 0.37 A is not a specified limit; the generator patch uses 6.65 kohm (0.5 A). A quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
+ | DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 15.6 V; a reversed plug sees a diode |
+ | FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+ 

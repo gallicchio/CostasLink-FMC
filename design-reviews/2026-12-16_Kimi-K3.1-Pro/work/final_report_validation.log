@@ -1,0 +1,4 @@
+PASS: 64 unique findings, all with full entries
+PASS: 18 referenced patch files exist; 18 total patch files
+PASS: sections 1-9, A1-G4 and audits 5.1-5.4 are complete
+PASS: no provisional paths/placeholders; verdict is within ten content lines

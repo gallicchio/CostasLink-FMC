@@ -1,0 +1,6 @@
+Narrow end (122.8, 51.3) wide diagonal (122.8, 51.5) (123.1, 51.2) nearest end 0.20000000000000284
+Distance to centerline and copper overlap depth mm 0.1414213562373115 0.05857864376268851
+LO RX: synthesizer + to demodulator LO- S21 5.8 GHz dB -0.21278684620333524
+LO RX: synthesizer - to demodulator LO+ S21 5.8 GHz dB -300.0
+LO TX: synthesizer + to modulator LO- S21 5.8 GHz dB -0.26825531573894956
+LO TX: synthesizer - to modulator LO+ S21 5.8 GHz dB -0.2724454882704687

@@ -1,0 +1,28 @@
+paddle_vias: U770   PMA3-83MP+     paddle 1.45 x 1.45: had 2, would add 0 of 9; kept out by 8V0_PA on In4.Cu x5, drill x4
+paddle_vias: U904   TLV3801        paddle 0.90 x 1.60: had 0, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, ADC_D7 on In2.Cu x2
+paddle_vias: U930   DAC60508Z      paddle 0.80 x 0.80: had 1, would add 0 of 1; kept out by drill x1
+paddle_vias: U908   TLV3801        paddle 0.90 x 1.60: had 2, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, drill x2
+paddle_vias: U830   PMA3-83LN+     paddle 1.45 x 1.45: had 2, would add 0 of 9; kept out by BIAS_U830 on In4.Cu x5, drill x4
+paddle_vias: U790   AD8317         paddle 0.61 x 2.20: had 2, would add 0 of 4; kept out by JACK_IN on In5.Cu x1, TERM_REFIN on B.Cu x1, drill x2
+paddle_vias: U1111  LMG1025-Q1     paddle 1.00 x 1.60: had 2, would add 0 of 6; kept out by OUT3 on In2.Cu x2, drill x4
+paddle_vias: U1141  LMG1025-Q1     paddle 1.00 x 1.60: had 1, would add 0 of 6; kept out by TERM_IN6 on In2.Cu x4, VADJ on In4.Cu x1, drill x1
+paddle_vias: U932   DAC60508Z      paddle 0.80 x 0.80: had 1, would add 0 of 1; kept out by TRIM_IN on In5.Cu x1
+paddle_vias: U780   SKY13370-374LF paddle 0.70 x 1.20: had 1, would add 0 of 2; kept out by REFIN_X on B.Cu x1, drill x1
+paddle_vias: U901   TLV3801        paddle 0.90 x 1.60: had 2, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, drill x2
+paddle_vias: U1121  LMG1025-Q1     paddle 1.00 x 1.60: had 0, would add 0 of 6; kept out by HK_SCL on In5.Cu x3, HK_SDA on In5.Cu x1, VMID on In2.Cu x2
+paddle_vias: U1131  LMG1025-Q1     paddle 1.00 x 1.60: had 1, would add 0 of 6; kept out by LD_TX on In5.Cu x1, VADJ on In4.Cu x2, VMID on In2.Cu x2, drill x1
+paddle_vias: U902   TLV3801        paddle 0.90 x 1.60: had 2, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, drill x2
+paddle_vias: U1151  LMG1025-Q1     paddle 1.00 x 1.60: had 0, would add 0 of 6; kept out by 3V3_A on In4.Cu x5, 5V0_OUT on B.Cu x1
+paddle_vias: U900   TLV3801        paddle 0.90 x 1.60: had 1, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x2, drill x1
+paddle_vias: U931   DAC60508Z      paddle 0.80 x 0.80: had 0, would add 0 of 1; kept out by CS_STB on In2.Cu x1
+paddle_vias: U906   TLV3801        paddle 0.90 x 1.60: had 0, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, MOSI on In2.Cu x2
+paddle_vias: U340   LM27761        paddle 0.90 x 1.60: had 1, would add 0 of 3; kept out by FMC_SDA on B.Cu x2, drill x1
+paddle_vias: U840   AD8317         paddle 0.61 x 2.20: had 3, would add 0 of 4; kept out by RXDET_V on In2.Cu x1, drill x3
+paddle_vias: U905   TLV3801        paddle 0.90 x 1.60: had 0, would add 0 of 3; kept out by ADC_D9 on In2.Cu x3
+paddle_vias: U1200  TCA6408A       paddle 1.45 x 1.45: had 1, would add 0 of 9; kept out by 3V3_A on B.Cu x1, HK_SDA on In2.Cu x3, REFIN_SQ on B.Cu x1, REF_SEL on In5.Cu x3, drill x1
+paddle_vias: U1101  LMG1025-Q1     paddle 1.00 x 1.60: had 0, would add 0 of 6; kept out by 5V0_OUT on In4.Cu x3, OUT3 on In2.Cu x1, VADJ on In4.Cu x1, drill x1
+paddle_vias: U907   TLV3801        paddle 0.90 x 1.60: had 1, would add 0 of 3; kept out by OUT0 on In5.Cu x2, drill x1
+paddle_vias: U1201  TCA6408A       paddle 1.45 x 1.45: had 2, would add 0 of 9; kept out by FLT_N on In2.Cu x2, REF_TX_SRC on In2.Cu x3, drill x4
+paddle_vias: U903   TLV3801        paddle 0.90 x 1.60: had 2, would add 0 of 3; kept out by 3V3_CMP on In4.Cu x1, drill x2
+paddle_vias: U640   CDCLVD1204     paddle 1.68 x 1.68: had 2, would add 0 of 9; kept out by 3V8_IN_CMP on F.Cu x3, drill x6
+paddle_vias: 0 vias would be added (dry run)

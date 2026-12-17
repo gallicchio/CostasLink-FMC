@@ -1,0 +1,307 @@
+=== 1. BOARD OUTLINE (Edge.Cuts) ===
+  X: 24.950 .. 193.050 mm (width = 168.100 mm)
+  Y: 24.950 .. 93.550 mm (height = 68.600 mm)
+    seg/shape: (24.950, 24.950) .. (193.050, 25.050) Line
+    seg/shape: (24.950, 24.950) .. (25.050, 93.550) Line
+    seg/shape: (192.950, 24.950) .. (193.050, 93.550) Line
+    seg/shape: (24.950, 93.450) .. (193.050, 93.550) Line
+
+=== 2. MOUNTING HOLES & MECHANICAL FEATURES ===
+  H1       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(35.900, 90.750) rot=0.0
+  H2       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(35.900, 27.750) rot=0.0
+  H3       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(90.500, 88.250) rot=0.0
+  H4       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(90.500, 31.700) rot=0.0
+  H5       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(189.500, 38.000) rot=0.0
+  H6       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(189.500, 80.500) rot=0.0
+  H7       (2.7 mm, grounded      ) lib=MountingHole_2.7mm_Pad4.6                     side=F.Cu pos=(129.500, 75.500) rot=0.0
+  J1000    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(63.000, 47.500) rot=0.0
+  J101     (ASP-134604-01         ) lib=Samtec_FMC_ASP-134604-01_4x40_Vertical        side=B.Cu pos=(33.900, 59.250) rot=0.0
+  J1010    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(79.000, 47.500) rot=0.0
+  J1020    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(112.000, 88.600) rot=0.0
+  J1030    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(135.000, 88.600) rot=0.0
+  J1040    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(95.000, 47.500) rot=0.0
+  J1050    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(111.000, 47.500) rot=0.0
+  J1060    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(127.000, 47.500) rot=0.0
+  J1100    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(63.000, 63.500) rot=0.0
+  J1110    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(79.000, 63.500) rot=0.0
+  J1120    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(95.000, 63.500) rot=0.0
+  J1130    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(111.000, 63.500) rot=0.0
+  J1140    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(127.000, 63.500) rot=0.0
+  J1150    (SMA vertical          ) lib=SMA_Vertical_THT_Universal                    side=F.Cu pos=(143.000, 63.500) rot=0.0
+  J1300    (SMA end launch        ) lib=SMA_EndLaunch_Amphenol_132322                 side=F.Cu pos=(193.000, 31.000) rot=0.0
+  J1350    (SMA end launch        ) lib=SMA_EndLaunch_Amphenol_132322                 side=F.Cu pos=(193.000, 87.500) rot=0.0
+  J1400    (FAN 12V               ) lib=PinHeader_1x04_P2.54mm_Vertical               side=F.Cu pos=(183.000, 67.420) rot=90.0
+  J350     (DC-005-5A-2.0         ) lib=BarrelJack_XKB_DC-005-5A-2.0_Horizontal       side=F.Cu pos=(186.500, 59.250) rot=180.0
+  J650     (SMA edge              ) lib=SMA_BWSMA-KWE-Z001                            side=F.Cu pos=(186.000, 45.000) rot=0.0
+  J670     (SMA edge              ) lib=SMA_BWSMA-KWE-Z001                            side=F.Cu pos=(186.000, 73.500) rot=0.0
+
+=== 3. DETAILED CONNECTOR PAD / HOLE / PASTE / EDGE AUDIT ===
+
+--- J1000 (SMA vertical) side=F.Cu pos=(63.000, 47.500) rot=0.0 ---
+    Pad '1': pos=(63.000, 47.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN0_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(60.460, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(60.460, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(65.540, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(65.540, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J101 (ASP-134604-01) side=B.Cu pos=(33.900, 59.250) rot=0.0 ---
+  Total pads: 162, pad numbers sample: ['', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11']
+  Pads with Paste: 160
+    Pad C01 : pos=(30.725, 84.015) rel_edge=(5.775, 59.065) size=(0.640x0.640) net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad C40 : pos=(30.725, 34.485) rel_edge=(5.775, 9.535) size=(0.640x0.640) net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad D01 : pos=(31.995, 84.015) rel_edge=(7.045, 59.065) size=(0.640x0.640) net=unconnected-(J101-PG_C2M-PadD01) layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad D40 : pos=(31.995, 34.485) rel_edge=(7.045, 9.535) size=(0.640x0.640) net=3P3V layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad G01 : pos=(35.805, 84.015) rel_edge=(10.855, 59.065) size=(0.640x0.640) net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad G02 : pos=(35.805, 82.745) rel_edge=(10.855, 57.795) size=(0.640x0.640) net=ADC_DCO layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad G03 : pos=(35.805, 81.475) rel_edge=(10.855, 56.525) size=(0.640x0.640) net=ADC_DCO_N layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad G39 : pos=(35.805, 35.755) rel_edge=(10.855, 10.805) size=(0.640x0.640) net=VADJ layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad G40 : pos=(35.805, 34.485) rel_edge=(10.855, 9.535) size=(0.640x0.640) net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad H01 : pos=(37.075, 84.015) rel_edge=(12.125, 59.065) size=(0.640x0.640) net=unconnected-(J101-VREF_A_M2C-PadH01) layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad H04 : pos=(37.075, 80.205) rel_edge=(12.125, 55.255) size=(0.640x0.640) net=REF_CLK_P layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad H05 : pos=(37.075, 78.935) rel_edge=(12.125, 53.985) size=(0.640x0.640) net=REF_CLK_N layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad H40 : pos=(37.075, 34.485) rel_edge=(12.125, 9.535) size=(0.640x0.640) net=VADJ layers=['B.Cu', 'B.Mask', 'B.Paste']
+    NPTH/TH '': pos=(33.900, 86.440) drill=(1.270x1.270)
+    NPTH/TH '': pos=(36.950, 32.060) drill=(1.270x1.270)
+  C1->C2 dx=0.0000 dy=-1.2700
+  C1->D1 dx=1.2700 dy=0.0000
+  C1->H1 dx=6.3500 dy=0.0000
+
+--- J1010 (SMA vertical) side=F.Cu pos=(79.000, 47.500) rot=0.0 ---
+    Pad '1': pos=(79.000, 47.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN1_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(76.460, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(76.460, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(81.540, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(81.540, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1020 (SMA vertical) side=F.Cu pos=(112.000, 88.600) rot=0.0 ---
+    Pad '1': pos=(112.000, 88.600) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN2_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(109.460, 86.060) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(109.460, 91.140) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(114.540, 86.060) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(114.540, 91.140) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1030 (SMA vertical) side=F.Cu pos=(135.000, 88.600) rot=0.0 ---
+    Pad '1': pos=(135.000, 88.600) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN3_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(132.460, 86.060) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(132.460, 91.140) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(137.540, 86.060) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(137.540, 91.140) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1040 (SMA vertical) side=F.Cu pos=(95.000, 47.500) rot=0.0 ---
+    Pad '1': pos=(95.000, 47.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN4_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(92.460, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(92.460, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(97.540, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(97.540, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1050 (SMA vertical) side=F.Cu pos=(111.000, 47.500) rot=0.0 ---
+    Pad '1': pos=(111.000, 47.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN5_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(108.460, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(108.460, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(113.540, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(113.540, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1060 (SMA vertical) side=F.Cu pos=(127.000, 47.500) rot=0.0 ---
+    Pad '1': pos=(127.000, 47.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=IN6_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(124.460, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(124.460, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(129.540, 44.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(129.540, 50.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1100 (SMA vertical) side=F.Cu pos=(63.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(63.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT0_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(60.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(60.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(65.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(65.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1110 (SMA vertical) side=F.Cu pos=(79.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(79.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT1_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(76.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(76.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(81.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(81.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1120 (SMA vertical) side=F.Cu pos=(95.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(95.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT2_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(92.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(92.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(97.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(97.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1130 (SMA vertical) side=F.Cu pos=(111.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(111.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT3_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(108.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(108.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(113.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(113.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1140 (SMA vertical) side=F.Cu pos=(127.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(127.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT4_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(124.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(124.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(129.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(129.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1150 (SMA vertical) side=F.Cu pos=(143.000, 63.500) rot=0.0 ---
+    Pad '1': pos=(143.000, 63.500) size=(2.600x2.600) drill=(1.500x1.500) attr=0 net=OUT5_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(140.460, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(140.460, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(145.540, 60.960) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(145.540, 66.040) size=(2.800x2.800) drill=(1.700x1.700) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J1300 (SMA end launch) side=F.Cu pos=(193.000, 31.000) rot=0.0 ---
+    Pad '1': pos=(190.875, 31.000) size=(4.250x1.500) drill=(0.000x0.000) attr=1 net=TX_ANT layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 28.230) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 28.230) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad '2': pos=(190.725, 33.770) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 33.770) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+
+--- J1350 (SMA end launch) side=F.Cu pos=(193.000, 87.500) rot=0.0 ---
+    Pad '1': pos=(190.875, 87.500) size=(4.250x1.500) drill=(0.000x0.000) attr=1 net=RX_ANT layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 84.730) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 84.730) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+    Pad '2': pos=(190.725, 90.270) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['F.Cu', 'F.Mask', 'F.Paste']
+    Pad '2': pos=(190.725, 90.270) size=(3.950x1.500) drill=(0.000x0.000) attr=1 net=GND layers=['B.Cu', 'B.Mask', 'B.Paste']
+
+--- J1400 (FAN 12V) side=F.Cu pos=(183.000, 67.420) rot=90.0 ---
+    Pad '1': pos=(183.000, 67.420) size=(1.700x1.700) drill=(1.000x1.000) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(185.540, 67.420) size=(1.700x1.700) drill=(1.000x1.000) attr=0 net=FAN_12V layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '3': pos=(188.080, 67.420) size=(1.700x1.700) drill=(1.000x1.000) attr=0 net=FAN_TACH layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '4': pos=(190.620, 67.420) size=(1.700x1.700) drill=(1.000x1.000) attr=0 net=unconnected-(J1400-PWM-Pad4) layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J350 (DC-005-5A-2.0) side=F.Cu pos=(186.500, 59.250) rot=180.0 ---
+    Pad '1': pos=(183.550, 61.600) size=(1.900x4.400) drill=(1.000x3.500) attr=0 net=12V_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(189.450, 61.600) size=(1.900x4.400) drill=(1.000x3.500) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '3': pos=(186.500, 56.900) size=(4.400x1.900) drill=(3.500x1.000) attr=0 net=unconnected-(J350-SWITCH-Pad3) layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J650 (SMA edge) side=F.Cu pos=(186.000, 45.000) rot=0.0 ---
+    Pad '1': pos=(186.000, 45.000) size=(2.000x2.000) drill=(1.300x1.300) attr=0 net=REFIN_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(183.450, 42.450) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(183.450, 47.550) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(188.550, 42.450) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(188.550, 47.550) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+--- J670 (SMA edge) side=F.Cu pos=(186.000, 73.500) rot=0.0 ---
+    Pad '1': pos=(186.000, 73.500) size=(2.000x2.000) drill=(1.300x1.300) attr=0 net=REFOUT_JACK layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(183.450, 70.950) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(183.450, 76.050) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(188.550, 70.950) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+    Pad '2': pos=(188.550, 76.050) size=(2.200x2.200) drill=(1.600x1.600) attr=0 net=GND layers=['F.Cu', 'F.Mask', 'B.Cu', 'B.Mask', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'In5.Cu', 'In6.Cu', 'In7.Cu', 'In8.Cu', 'In9.Cu', 'In10.Cu', 'In11.Cu', 'In12.Cu', 'In13.Cu', 'In14.Cu', 'In15.Cu', 'In16.Cu', 'In17.Cu', 'In18.Cu', 'In19.Cu', 'In20.Cu', 'In21.Cu', 'In22.Cu', 'In23.Cu', 'In24.Cu', 'In25.Cu', 'In26.Cu', 'In27.Cu', 'In28.Cu', 'In29.Cu', 'In30.Cu']
+
+=== 4. SMA-TO-SMA CENTER-TO-CENTER SPACING (WRENCH CLEARANCE) ===
+  J1000  (63.00,47.50) <-> J1100  (63.00,63.50) : dist = 16.000 mm (dx=0.00, dy=16.00)
+  J1000  (63.00,47.50) <-> J1010  (79.00,47.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1100  (63.00,63.50) <-> J1110  (79.00,63.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1010  (79.00,47.50) <-> J1110  (79.00,63.50) : dist = 16.000 mm (dx=0.00, dy=16.00)
+  J1010  (79.00,47.50) <-> J1040  (95.00,47.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1110  (79.00,63.50) <-> J1120  (95.00,63.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1040  (95.00,47.50) <-> J1120  (95.00,63.50) : dist = 16.000 mm (dx=0.00, dy=16.00)
+  J1040  (95.00,47.50) <-> J1050  (111.00,47.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1120  (95.00,63.50) <-> J1130  (111.00,63.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1050  (111.00,47.50) <-> J1130  (111.00,63.50) : dist = 16.000 mm (dx=0.00, dy=16.00)
+  J1050  (111.00,47.50) <-> J1060  (127.00,47.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1130  (111.00,63.50) <-> J1140  (127.00,63.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J1060  (127.00,47.50) <-> J1140  (127.00,63.50) : dist = 16.000 mm (dx=0.00, dy=16.00)
+  J1140  (127.00,63.50) <-> J1150  (143.00,63.50) : dist = 16.000 mm (dx=16.00, dy=0.00)
+  J650   (186.00,45.00) <-> J1300  (193.00,31.00) : dist = 15.652 mm (dx=7.00, dy=14.00)
+  J670   (186.00,73.50) <-> J1350  (193.00,87.50) : dist = 15.652 mm (dx=7.00, dy=14.00)
+
+=== 5. ALL COMPONENTS ON B.Cu (CARRIER-FACING SIDE IN VITA 57.1!) ===
+  Total footprints on B.Cu: 410
+  C_0402_1005Metric                                      : 196 parts, e.g. [('C1204', '100n', 101.248001, 66.699763), ('C1023', '100n', 108.346743, 71.854009), ('C1042', '100n', 97.0, 40.549999), ('C522', '100n', 145.9, 36.0), ('C1021', '100n', 94.6, 89.05)]
+  C_0603_1608Metric                                      :  28 parts, e.g. [('C772', '10u', 169.805541, 26.909137), ('C812', '4u7', 184.895781, 90.831369), ('C281', '2u2', 166.7, 59.6), ('C507', '10u', 155.175111, 71.650571), ('C1402', '1u', 176.2, 75.1)]
+  C_0805_2012Metric                                      :  11 parts, e.g. [('C1391', '10u', 170.935729, 72.972035), ('C226', '10u', 160.5, 78.3), ('C290', '1u', 69.4, 47.0), ('C256', '10u', 84.5, 85.4), ('C236', '10u', 161.95, 36.7)]
+  C_1206_3216Metric                                      :   2 parts, e.g. [('C205', '22u', 175.774712, 64.616748), ('C206', '22u', 172.646257, 56.197421)]
+  D_SMA                                                  :   1 parts, e.g. [('D350', 'SS34', 179.1, 66.0)]
+  D_SOD-123                                              :   1 parts, e.g. [('D1400', 'B5819W', 180.2, 76.2)]
+  D_SOD-123F                                             :   1 parts, e.g. [('D351', 'SMF20A', 174.7, 68.4)]
+  L_0603_1608Metric                                      :   7 parts, e.g. [('FB24', '600R', 51.85, 89.199999), ('FB22', '600R', 153.449999, 78.5), ('FB1390', '600R', 178.175, 54.9), ('FB23', '600R', 154.9, 36.9), ('FB28', '600R', 166.587456, 57.037645)]
+  Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm              :   1 parts, e.g. [('Y690', '80 MHz 1.8 V', 74.8, 78.45)]
+  R_0402_1005Metric                                      : 135 parts, e.g. [('R1240', '10k', 150.448093, 65.824069), ('R879', '10k', 53.549999, 67.65), ('R1237', '10k', 146.411382, 55.191869), ('R1400', '100k', 174.3, 72.3), ('R733', '909R', 145.554999, 34.1)]
+  R_0603_1608Metric                                      :   1 parts, e.g. [('R770', '0R', 163.795541, 33.919137)]
+  R_0805_2012Metric                                      :   4 parts, e.g. [('R1000', '24R9', 56.45, 56.2), ('R1010', '24R9', 56.45, 51.0), ('R1001', '24R9', 54.349999, 56.2), ('R1011', '24R9', 54.349999, 51.0)]
+  R_Array_Convex_4x0402                                  :   4 parts, e.g. [('RN700', '68R x4', 83.0, 30.2), ('RN721', '68R x4', 83.0, 32.8), ('RN701', '68R x4', 83.0, 35.4), ('RN720', '68R x4', 83.0, 27.6)]
+  SOIC-8_3.9x4.9mm_P1.27mm                               :   2 parts, e.g. [('U652', 'OPA2388', 172.2, 41.0), ('U101', 'M24C02-W', 47.0, 29.4)]
+  SOT-23                                                 :   9 parts, e.g. [('Q650', 'AO3400A', 179.906525, 48.505718), ('Q1010', 'AO3400A', 53.25, 47.0), ('Q1022', 'AO3400A', 104.9, 89.4), ('Q1001', 'AO3400A', 70.6, 43.2), ('Q1021', 'AO3400A', 104.9, 85.5)]
+  SOT-23-5                                               :   1 parts, e.g. [('U651', 'SN65LVDT2', 86.34641, 44.7)]
+  SOT-353_SC-70-5                                        :   2 parts, e.g. [('U665', 'SN74LVC1G17-Q1', 77.94641, 40.399999), ('U1210', 'SN74LVC1G06', 77.8, 91.4)]
+  SOT-363_SC-70-6                                        :   1 parts, e.g. [('U660', 'SN74LVC1G3157', 81.2, 41.3)]
+  Samtec_FMC_ASP-134604-01_4x40_Vertical                 :   1 parts, e.g. [('J101', 'ASP-134604-01', 33.9, 59.25)]
+  Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm                :   1 parts, e.g. [('U1400', 'TPS259470A', 177.0, 71.6)]
+  VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm                 :   1 parts, e.g. [('U640', 'CDCLVD1204', 45.4, 89.4)]
+
+=== 6. ALL DNP COMPONENTS IN MODEL, PCB, BOM, AND CPL ===
+  Model DNP parts (7): ['C775', 'C860', 'C861', 'C862', 'C870', 'C871', 'C872']
+  C775   val=0p3      side=F.Cu pos=(178.115,32.405) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'TX_P_OUT', 178.115, 31.925), ('2', 'GND', 178.115, 32.885)]
+  C860   val=0p5      side=F.Cu pos=(52.900,76.500) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'I_INN', 53.38, 76.5), ('2', 'I_AMPP', 52.42, 76.5)]
+  C861   val=0p5      side=F.Cu pos=(52.900,84.800) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'I_INP', 53.38, 84.8), ('2', 'I_AMPN', 52.42, 84.8)]
+  C862   val=2p2      side=B.Cu pos=(57.300,80.650) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'DEM_IHI', 57.3, 81.13), ('2', 'DEM_ILO', 57.3, 80.17)]
+  C870   val=0p5      side=F.Cu pos=(52.900,61.000) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'Q_INN', 53.38, 61.0), ('2', 'Q_AMPP', 52.42, 61.0)]
+  C871   val=0p5      side=F.Cu pos=(52.900,69.300) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'Q_INP', 53.38, 69.3), ('2', 'Q_AMPN', 52.42, 69.3)]
+  C872   val=2p2      side=B.Cu pos=(57.300,65.150) in_BOM=False in_CPL=False dnp_attr=True pads=[('1', 'DEM_QHI', 57.3, 65.63), ('2', 'DEM_QLO', 57.3, 64.67)]
+
+=== 7. FRU EEPROM BINARY AUDIT (hardware/fru/CostasLink-FMC_fru.bin) ===
+  Size: 256 bytes
+  Common Header: ['0x1', '0x0', '0x0', '0x1', '0x0', '0xe', '0x0', '0xf0'] sum_mod256=0
+  Board Area: offset=8, len=104, sum_mod256=0
+  MultiRecord #0: type=0x02 ver=2 eol=False len=13 hdr_sum=0 data_sum=0
+    DC Load output #0: nom=1800 mV, min=1710 mV, max=2620 mV, ripple=0 mV, min_I=0 mA, max_I=1000 mA
+  MultiRecord #1: type=0x02 ver=2 eol=False len=13 hdr_sum=0 data_sum=0
+    DC Load output #1: nom=3300 mV, min=3130 mV, max=3460 mV, ripple=0 mV, min_I=0 mA, max_I=0 mA
+  MultiRecord #2: type=0x02 ver=2 eol=False len=13 hdr_sum=0 data_sum=0
+    DC Load output #2: nom=12000 mV, min=11400 mV, max=12600 mV, ripple=0 mV, min_I=0 mA, max_I=10000 mA
+  MultiRecord #3: type=0xFA ver=2 eol=True len=11 hdr_sum=0 data_sum=0
+    OEM mfg_id=0x0012A2 (expect 0x0012A2 VITA) subtype=0 ver=0 bytes=['0xc', '0x44', '0x0', '0x0', '0x0', '0x0', '0x0']
+
+=== 8. CARRIER CLOCK & BANK AUDIT (fmc_carriers.json + XDCs) ===
+
+  Site: ZCU102 HPC0 (J5) (family=HP, 1.8 V at most, vadj=None)
+    CLK0_M2C_P  : {'fmc': 'H4', 'ball': 'AA7', 'func': 'IO_L12P_T1U_N10_GC_66', 'bank': 66, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC0_CLK0_M2C_P', 'other': 'AA7'}
+    CLK0_M2C_N  : {'fmc': 'H5', 'ball': 'AA6', 'func': 'IO_L12N_T1U_N11_GC_66', 'bank': 66, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC0_CLK0_M2C_N', 'other': 'AA6'}
+    CLK1_M2C_P  : {'fmc': 'G2', 'ball': 'T8', 'func': 'IO_L12P_T1U_N10_GC_67', 'bank': 67, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC0_CLK1_M2C_P', 'other': 'T8'}
+    CLK1_M2C_N  : {'fmc': 'G3', 'ball': 'R8', 'func': 'IO_L12N_T1U_N11_GC_67', 'bank': 67, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC0_CLK1_M2C_N', 'other': 'R8'}
+    LA00_P      : {'fmc': 'G6', 'ball': 'Y4', 'func': 'IO_L13P_T2L_N0_GC_QBC_66', 'bank': 66, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC0_LA00_CC_P', 'other': 'Y4'}
+    LA01_P      : {'fmc': 'D8', 'ball': 'AB4', 'func': 'IO_L16P_T2U_N6_QBC_AD3P_66', 'bank': 66, 'clock': False, 'fpga_pn': 'P', 'raw': 'FMC0_LA01_CC_P', 'other': 'AB4'}
+    LA17_P      : {'fmc': 'D20', 'ball': 'P11', 'func': 'IO_L13P_T2L_N0_GC_QBC_67', 'bank': 67, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC0_LA17_CC_P', 'other': 'P11'}
+    LA18_P      : {'fmc': 'C22', 'ball': 'N9', 'func': 'IO_L16P_T2U_N6_QBC_AD3P_67', 'bank': 67, 'clock': False, 'fpga_pn': 'P', 'raw': 'FMC0_LA18_CC_P', 'other': 'N9'}
+
+  Site: ZCU102 HPC1 (J4) (family=HP, 1.8 V at most, vadj=None)
+    CLK0_M2C_P  : {'fmc': 'H4', 'ball': 'AE7', 'func': 'IO_L12P_T1U_N10_GC_65', 'bank': 65, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC1_CLK0_M2C_P', 'other': 'AE7'}
+    CLK0_M2C_N  : {'fmc': 'H5', 'ball': 'AF7', 'func': 'IO_L12N_T1U_N11_GC_65', 'bank': 65, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC1_CLK0_M2C_N', 'other': 'AF7'}
+    CLK1_M2C_P  : {'fmc': 'G2', 'ball': 'P10', 'func': 'IO_L14P_T2L_N2_GC_67', 'bank': 67, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC1_CLK1_M2C_P', 'other': 'P10'}
+    CLK1_M2C_N  : {'fmc': 'G3', 'ball': 'P9', 'func': 'IO_L14N_T2L_N3_GC_67', 'bank': 67, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC1_CLK1_M2C_N', 'other': 'P9'}
+    LA00_P      : {'fmc': 'G6', 'ball': 'AE5', 'func': 'IO_L13P_T2L_N0_GC_QBC_65', 'bank': 65, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC1_LA00_CC_P', 'other': 'AE5'}
+    LA01_P      : {'fmc': 'D8', 'ball': 'AJ6', 'func': 'IO_L16P_T2U_N6_QBC_AD3P_65', 'bank': 65, 'clock': False, 'fpga_pn': 'P', 'raw': 'FMC1_LA01_CC_P', 'other': 'AJ6'}
+    LA17_P      : {'fmc': 'D20', 'ball': 'Y5', 'func': 'IO_L14P_T2L_N2_GC_66', 'bank': 66, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC1_LA17_CC_P', 'other': 'Y5'}
+    LA18_P      : {'fmc': 'C22', 'ball': 'Y8', 'func': 'IO_L11P_T1U_N8_GC_66', 'bank': 66, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC1_LA18_CC_P', 'other': 'AB9'}
+
+  Site: ZC706 HPC (J37) (family=HR, vadj=None)
+    CLK0_M2C_P  : {'fmc': 'H4', 'ball': 'AE22', 'func': 'IO_L12P_T1_MRCC_11', 'bank': 11, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK0_M2C_P', 'other': 'AE22'}
+    CLK0_M2C_N  : {'fmc': 'H5', 'ball': 'AF22', 'func': 'IO_L12N_T1_MRCC_11', 'bank': 11, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK0_M2C_N', 'other': 'AF22'}
+    CLK1_M2C_P  : {'fmc': 'G2', 'ball': 'U26', 'func': 'IO_L12P_T1_MRCC_13', 'bank': 13, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK1_M2C_P', 'other': 'U26'}
+    CLK1_M2C_N  : {'fmc': 'G3', 'ball': 'U27', 'func': 'IO_L12N_T1_MRCC_13', 'bank': 13, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK1_M2C_N', 'other': 'U27'}
+    LA00_P      : {'fmc': 'G6', 'ball': 'AF20', 'func': 'IO_L14P_T2_SRCC_11', 'bank': 11, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA00_CC_P', 'other': 'AF20'}
+    LA01_P      : {'fmc': 'D8', 'ball': 'AG21', 'func': 'IO_L13P_T2_MRCC_11', 'bank': 11, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA01_CC_P', 'other': 'AG21'}
+    LA17_P      : {'fmc': 'D20', 'ball': 'V23', 'func': 'IO_L24P_T3_13', 'bank': 13, 'clock': False, 'fpga_pn': 'P', 'raw': 'FMC_LA17_CC_P', 'other': 'V23'}
+    LA18_P      : {'fmc': 'C22', 'ball': 'W25', 'func': 'IO_L10P_T1_13', 'bank': 13, 'clock': False, 'fpga_pn': 'P', 'raw': 'FMC_LA18_CC_P', 'other': 'W25'}
+
+  Site: ZC706 LPC (J5) (family=HR, vadj=None)
+    CLK0_M2C_P  : {'fmc': 'H4', 'ball': 'AG17', 'func': 'IO_L13P_T2_MRCC_10', 'bank': 10, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK0_M2C_P', 'other': 'AG17'}
+    CLK0_M2C_N  : {'fmc': 'H5', 'ball': 'AG16', 'func': 'IO_L13N_T2_MRCC_10', 'bank': 10, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK0_M2C_N', 'other': 'AG16'}
+    CLK1_M2C_P  : {'fmc': 'G2', 'ball': 'AC28', 'func': 'IO_L12P_T1_MRCC_12', 'bank': 12, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK1_M2C_P', 'other': 'AC28'}
+    CLK1_M2C_N  : {'fmc': 'G3', 'ball': 'AD28', 'func': 'IO_L12N_T1_MRCC_12', 'bank': 12, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK1_M2C_N', 'other': 'AD28'}
+    LA00_P      : {'fmc': 'G6', 'ball': 'AE13', 'func': 'IO_L11P_T1_SRCC_10', 'bank': 10, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA00_CC_P', 'other': 'AE13'}
+    LA01_P      : {'fmc': 'D8', 'ball': 'AF15', 'func': 'IO_L14P_T2_SRCC_10', 'bank': 10, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA01_CC_P', 'other': 'AF15'}
+    LA17_P      : {'fmc': 'D20', 'ball': 'AB27', 'func': 'IO_L11P_T1_SRCC_12', 'bank': 12, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA17_CC_P', 'other': 'AB27'}
+    LA18_P      : {'fmc': 'C22', 'ball': 'AE27', 'func': 'IO_L14P_T2_SRCC_12', 'bank': 12, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA18_CC_P', 'other': 'AE27'}
+
+  Site: ZedBoard LPC (family=HR, vadj=None)
+    CLK0_M2C_P  : {'fmc': 'H4', 'ball': 'L18', 'func': 'IO_L12P_T1_MRCC_34', 'bank': 34, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK0_M2C_P', 'other': 'L18'}
+    CLK0_M2C_N  : {'fmc': 'H5', 'ball': 'L19', 'func': 'IO_L12N_T1_MRCC_34', 'bank': 34, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK0_M2C_N', 'other': 'L19'}
+    CLK1_M2C_P  : {'fmc': 'G2', 'ball': 'D18', 'func': 'IO_L12P_T1_MRCC_35', 'bank': 35, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_CLK1_M2C_P', 'other': 'D18'}
+    CLK1_M2C_N  : {'fmc': 'G3', 'ball': 'C19', 'func': 'IO_L12N_T1_MRCC_35', 'bank': 35, 'clock': True, 'fpga_pn': 'N', 'raw': 'FMC_CLK1_M2C_N', 'other': 'C19'}
+    LA00_P      : {'fmc': 'G6', 'ball': 'M19', 'func': 'IO_L13P_T2_MRCC_34', 'bank': 34, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA00_CC_P', 'other': 'M19'}
+    LA01_P      : {'fmc': 'D8', 'ball': 'N19', 'func': 'IO_L14P_T2_SRCC_34', 'bank': 34, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA01_CC_P', 'other': 'N19'}
+    LA17_P      : {'fmc': 'D20', 'ball': 'B19', 'func': 'IO_L13P_T2_MRCC_35', 'bank': 35, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA17_CC_P', 'other': 'B19'}
+    LA18_P      : {'fmc': 'C22', 'ball': 'D20', 'func': 'IO_L14P_T2_AD4P_SRCC_35', 'bank': 35, 'clock': True, 'fpga_pn': 'P', 'raw': 'FMC_LA18_CC_P', 'other': 'D20'}

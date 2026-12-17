@@ -1,0 +1,3 @@
+release: mfg/release/CostasLink-FMC_revB_gerbers.zip, mfg/release/CostasLink-FMC_revB_bom.csv (137 lines), mfg/release/CostasLink-FMC_revB_cpl.csv; 0 parts without an LCSC code; 43 footprints to check in the preview
+release: 126 parts placed by the CPL land on their pads in JLCPCB's drawing; 1 moved to JLCPCB's origin; 0 codes short of stock for 2 boards
+FAIL: no rotation for C42394535 SMA_EndLaunch_Amphenol_132322 (J1300 J1350): no fit by pin number (JLCPCB numbers its pads unlike ours, or has no drawing). Read the body's direction off JLCPCB's drawing and put it in mfg/jlc_rotation.py as 'predicted'

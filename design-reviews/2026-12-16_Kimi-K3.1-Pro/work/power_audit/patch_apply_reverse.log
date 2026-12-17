@@ -1,0 +1,4 @@
+P10-ads7953-supply: apply/check + semantic checks + reverse/check + exact baseline restore PASS
+P3-mast-ovlo: apply/check + semantic checks + reverse/check + exact baseline restore PASS
+P9-jack-uvlo-doc-model: apply/check + semantic checks + reverse/check + exact baseline restore PASS
+P6-startup-out-off: apply/check + semantic checks + reverse/check + exact baseline restore PASS

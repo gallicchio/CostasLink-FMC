@@ -1,0 +1,41 @@
+{
+ "dnp_refs": [
+  "C775",
+  "C860",
+  "C861",
+  "C862",
+  "C870",
+  "C871",
+  "C872"
+ ],
+ "board_pads": 2820,
+ "changed_fitted_pads": [],
+ "before": {
+  "F": {
+   "flashes": 1850,
+   "components": 404
+  },
+  "B": {
+   "flashes": 1068,
+   "components": 412
+  }
+ },
+ "after": {
+  "F": {
+   "flashes": 1840,
+   "components": 399
+  },
+  "B": {
+   "flashes": 1064,
+   "components": 410
+  }
+ },
+ "dnp_absent_after": true,
+ "fitted_component_blocks_identical": true,
+ "total": {
+  "before": 2918,
+  "after": 2904,
+  "expected_fitted_flashes_preserved": 2904
+ },
+ "status": "PASS"
+}

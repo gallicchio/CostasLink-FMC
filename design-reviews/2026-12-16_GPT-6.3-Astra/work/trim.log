@@ -1,0 +1,55 @@
+population () 8 states, errors []
+population ('C775',) 8 states, errors []
+population ('C860',) 8 states, errors []
+population ('C861',) 8 states, errors []
+population ('C862',) 8 states, errors []
+population ('C870',) 8 states, errors []
+population ('C871',) 8 states, errors []
+population ('C872',) 8 states, errors []
+population ('C775', 'C860', 'C861', 'C862', 'C870', 'C871', 'C872') 8 states, errors []
+I [] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.6275 0.000 0.00 0.000
+400 1.6275 0.000 0.00 0.000
+I ['C860'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5931 -0.186 -8.86 0.191
+400 1.5439 -0.458 -13.73 0.295
+I ['C861'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5931 -0.186 -8.86 0.191
+400 1.5439 -0.458 -13.73 0.295
+I ['C862'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5740 -0.291 -14.74 0.000
+400 1.5001 -0.708 -22.82 0.000
+I ['C860', 'C861'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5520 -0.413 -17.52 0.000
+400 1.4527 -0.987 -26.80 0.000
+I ['C860', 'C861', 'C862'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5010 -0.703 -32.26 0.000
+400 1.3390 -1.695 -49.63 0.000
+Q [] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.6275 0.000 0.00 0.000
+400 1.6275 0.000 0.00 0.000
+Q ['C870'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5931 -0.186 -8.86 0.191
+400 1.5439 -0.458 -13.73 0.295
+Q ['C871'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5931 -0.186 -8.86 0.191
+400 1.5439 -0.458 -13.73 0.295
+Q ['C872'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5740 -0.291 -14.74 0.000
+400 1.5001 -0.708 -22.82 0.000
+Q ['C870', 'C871'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5520 -0.413 -17.52 0.000
+400 1.4527 -0.987 -26.80 0.000
+Q ['C870', 'C871', 'C872'] f/MHz, diff gain, relative dB, degrees, common->diff V/V (mag)
+250 1.5010 -0.703 -32.26 0.000
+400 1.3390 -1.695 -49.63 0.000
+launch el_In1In2In3In4In5In6_w3.0_l4.25_t0.2.npz (worst S11 -23.1 dB at 4.9-6.0 GHz)
+tx {} 4.9-6.0 min/max, vs floor, where/GHz, wide, gain at 5/5.2/5.5/5.8/6 33.711 35.282 -2.86 5.1 -4.307 33.711 34.077 35.282 34.025 34.198
+max dB difference vs checked-in cascade 0.07217967704484707
+tx {'C775': ('0p3', 'GJM1555C1HR30WB01D')} 4.9-6.0 min/max, vs floor, where/GHz, wide, gain at 5/5.2/5.5/5.8/6 32.717 34.848 -3.897 5.1 -5.401 32.722 33.052 34.848 33.404 33.496
+rx {} 4.9-6.0 min/max, vs floor, where/GHz, wide, gain at 5/5.2/5.5/5.8/6 34.892 36.04 -1.771 5.2 -1.771 35.543 35.224 34.892 35.541 36.04
+max dB difference vs checked-in cascade 0.04919845954615454
+RX looking into whole card, small signal RL min dB, GHz, at 5.8 7.66 5.7 7.85
+TX looking into whole card, small signal RL min dB, GHz, at 5.8 6.8 4.9 10.62
+tx DSA phase sensitivity (5.2,5.8 GHz), nominal/min/max dB [34.08 34.03] [34.08 33.74] [35.65 35.5 ]
+rx DSA phase sensitivity (5.2,5.8 GHz), nominal/min/max dB [35.22 35.54] [35.21 35.21] [36.25 36.29]

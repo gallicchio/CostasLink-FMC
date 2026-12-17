@@ -1,0 +1,15 @@
+diff --git a/sim/aslaid/extract.py b/sim/aslaid/extract.py
+index dd0d8b8..1b9411a 100644
+--- a/sim/aslaid/extract.py
++++ b/sim/aslaid/extract.py
+@@ -238,7 +238,9 @@ def extract(c, nets, skip_parts=(), supply_node=None, log=None, sample=0.1, idea
+                     t = ((px - x0) * (x1 - x0) + (py - y0) * (y1 - y0)) / L ** 2
+                     if 0.02 < t * L < L - 0.02:
+                         qx, qy = x0 + t * (x1 - x0), y0 + t * (y1 - y0)
+-                        if math.dist((qx, qy), (px, py)) < min(w, s[4]) / 2:
++                        # An end cap can meet the side of a wider track off its centreline.
++                        # Use the same overlap test as for two ends below.
++                        if math.dist((qx, qy), (px, py)) < (w + s[4]) / 2 - 1e-3:
+                             segs[i] = [x0, y0, qx, qy, s[4], s[5], s[6]]
+                             segs.append([qx, qy, x1, y1, s[4], s[5], s[6]])
+                             changed = True

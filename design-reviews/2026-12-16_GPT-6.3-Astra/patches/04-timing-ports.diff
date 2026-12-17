@@ -1,0 +1,40 @@
+diff --git a/tools/fastpath_timing.py b/tools/fastpath_timing.py
+index 121fa50..ee7362e 100644
+--- a/tools/fastpath_timing.py
++++ b/tools/fastpath_timing.py
+@@ -18,6 +18,24 @@ PART = {"zcu102_j5_hpc0": "xczu9eg-ffvb1156-2-e", "zcu102_j4_hpc1": "xczu9eg-ffv
+         "zc706_j37_hpc": "xc7z045ffg900-2", "zc706_j5_lpc": "xc7z045ffg900-2", "zedboard_lpc": "xc7z020clg484-1"}
+ 
+ 
++def timing_xdc(lines, ports):
++    # D+2 renamed the physical I/O. The timing-only HDL and both Tcl scripts use the earlier names.
++    aliases = {"in0_p": "det_a_p", "in1_p": "det_b_p", **{"out%d" % i: "trig%d" % i for i in range(4)}}
++    needed = {p for p in ports if not p.endswith("_n")}    # Vivado infers each complementary ball
++    keep = []
++    for line in lines:
++        m = re.search(r"\[get_ports (\w+)\]", line)
++        if not m:
++            continue
++        port = aliases.get(m[1], m[1])
++        if port in needed:
++            keep.append(line[:m.start(1)] + port + line[m.end(1):])
++            needed.remove(port)
++    if needed:
++        raise ValueError("unconstrained fastpath ports: " + ", ".join(sorted(needed)))
++    return keep
++
++
+ def main():
+     sites = sys.argv[1:] or list(PART) + ["k26"]
+     out = os.path.join(HERE, "build", "fastpath")
+@@ -31,8 +49,8 @@ def main():
+             cmd = [VIVADO, "-mode", "batch", "-nojournal", "-log", d + ".log", "-source",
+                    os.path.join(HERE, "gateware", "fastpath", "run_k26.tcl"), "-tclargs", d, "66", "65"]
+         else:
+-            keep = [l for l in open(os.path.join(HERE, "gateware", "constraints", site + ".xdc"))
+-                    if (re.search(r"get_ports (\S+?)\]", l) or [None, None])[1] in ports]
++            with open(os.path.join(HERE, "gateware", "constraints", site + ".xdc")) as source:
++                keep = timing_xdc(source, ports)
+             xdc = os.path.join(out, site + ".xdc")
+             open(xdc, "w").write("".join(keep))
+             cmd = [VIVADO, "-mode", "batch", "-nojournal", "-log", d + ".log", "-source",

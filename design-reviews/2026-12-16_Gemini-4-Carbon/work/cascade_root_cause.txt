@@ -1,0 +1,70 @@
+=== BASELINE CASCADE SHORTFALL ===
+RX worst core (4.9-6.0 GHz): 5.20 GHz: as_laid=35.22 dB, at_pins=38.08 dB, line_loss=1.08 dB (35.1 mm), floor=36.99 dB, short=+1.77 dB, ref_with_lines=36.19 dB (ref_with_lines vs floor = +0.80 dB!)
+TX worst core (4.9-6.0 GHz): 5.10 GHz: as_laid=33.79 dB, at_pins=37.52 dB, line_loss=0.86 dB (28.4 mm), floor=36.65 dB, short=+2.86 dB, ref_with_lines=36.12 dB (ref_with_lines vs floor = +0.53 dB!)
+
+=== IDEAL VENDOR REFERENCE WITH MATCHED LINES (`r`) VS `floor` ===
+  RX ref_with_lines: max (floor - ref_with_lines) in 4.9-6.0 GHz = +1.23 dB at 5.00 GHz
+  TX ref_with_lines: max (floor - ref_with_lines) in 4.9-6.0 GHz = +0.53 dB at 5.10 GHz
+
+=== PASSIVES ON RX_NETS ===
+  C1350 : ['100p', 'C1350', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C782  : ['47p', 'C782', 'Capacitor_SMD:C_0402_1005Metric', 'C1567', '0402CG470J500NT']
+  C813  : ['100p', 'C813', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C822  : ['100p', 'C822', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C833  : ['100p', 'C833', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C835  : ['100p', 'C835', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C840  : ['47n', 'C840', 'Capacitor_SMD:C_0402_1005Metric', 'C880605', 'TCC0402X7R473K500AT']
+  C850  : ['1p5', 'C850', 'Capacitor_SMD:C_0402_1005Metric', 'C76901', 'GJM1555C1H1R5WB01D']
+  C851  : ['1p5', 'C851', 'Capacitor_SMD:C_0402_1005Metric', 'C76901', 'GJM1555C1H1R5WB01D']
+  L1350 : ['6n8', 'L1350', 'Inductor_SMD:L_0402_1005Metric', 'C882467', 'LQW15AN6N8G80D']
+  L810  : ['39n', 'L810', 'Inductor_SMD:L_0402_1005Metric', 'C2044129', 'LQW15AN39NG8ZD']
+  L811  : ['18n', 'L811', 'Inductor_SMD:L_0402_1005Metric', 'C91622', 'LQW15AN18NG00D']
+  L830  : ['39n', 'L830', 'Inductor_SMD:L_0402_1005Metric', 'C2044129', 'LQW15AN39NG8ZD']
+  L831  : ['18n', 'L831', 'Inductor_SMD:L_0402_1005Metric', 'C91622', 'LQW15AN18NG00D']
+  R801  : ['1k', 'R801', 'Resistor_SMD:R_0402_1005Metric', 'C11702', '0402WGF1001TCE']
+  R835  : ['1k', 'R835', 'Resistor_SMD:R_0402_1005Metric', 'C11702', '0402WGF1001TCE']
+  R840  : ['51R', 'R840', 'Resistor_SMD:R_0402_1005Metric', 'C25125', '0402WGF510JTCE']
+  T850  : ['HHM1907B1', 'T850', 'CostasLink-FMC:Balun_TDK_HHM1907B1', 'C531388', 'HHM1907B1']
+  U780  : ['SKY13370-374LF', 'U780', 'CostasLink-FMC:Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm', 'C105628', 'SKY13370-374LF']
+  U810  : ['PMA3-83LN+', 'U810', 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'C879858', 'PMA3-83LN+']
+  U820  : ['PE43711', 'U820', 'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'C470929', 'PE43711B-Z']
+  U830  : ['PMA3-83LN+', 'U830', 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'C879858', 'PMA3-83LN+']
+  U840  : ['AD8317', 'U840', 'Package_DFN_QFN:DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm', 'C578693', 'AD8317ACPZ-R7']
+  U850  : ['ADL5380', 'U850', 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm', 'C579152', 'ADL5380ACPZ-R7']
+
+=== PASSIVES ON TX_NETS ===
+  C1300 : ['100p', 'C1300', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C745  : ['100p', 'C745', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C752  : ['100p', 'C752', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C763  : ['100p', 'C763', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C773  : ['100p', 'C773', 'Capacitor_SMD:C_0402_1005Metric', 'C2941926', 'GCM1555C1H101FA16D']
+  C774  : ['0p3', 'C774', 'Capacitor_SMD:C_0402_1005Metric', 'C76909', 'GJM1555C1HR30WB01D']
+  C775  : (not in BOM / DNP)
+  C776  : ['47p', 'C776', 'Capacitor_SMD:C_0402_1005Metric', 'C1567', '0402CG470J500NT']
+  L1300 : ['6n8', 'L1300', 'Inductor_SMD:L_0402_1005Metric', 'C882467', 'LQW15AN6N8G80D']
+  L760  : ['39n', 'L760', 'Inductor_SMD:L_0402_1005Metric', 'C2044129', 'LQW15AN39NG8ZD']
+  L761  : ['18n', 'L761', 'Inductor_SMD:L_0402_1005Metric', 'C91622', 'LQW15AN18NG00D']
+  L770  : ['33n', 'L770', 'Inductor_SMD:L_0603_1608Metric', 'C98073', 'LQW18AN33NG00D']
+  R775  : ['1k', 'R775', 'Resistor_SMD:R_0402_1005Metric', 'C11702', '0402WGF1001TCE']
+  U740  : ['ADL5375-05', 'U740', 'Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm', 'C579150', 'ADL5375-05ACPZ-R7']
+  U750  : ['PE43711', 'U750', 'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'C470929', 'PE43711B-Z']
+  U760  : ['PMA3-83LN+', 'U760', 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'C879858', 'PMA3-83LN+']
+  U770  : ['PMA3-83MP+', 'U770', 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'C5445183', 'PMA3-83MP+']
+  U780  : ['SKY13370-374LF', 'U780', 'CostasLink-FMC:Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm', 'C105628', 'SKY13370-374LF']
+RX [baseline as_laid                     ]: @5.20G=35.22 dB (delta=+0.00 dB), worst core short=+1.77 dB @ 5.20 GHz
+RX [without bias-tee + both taps         ]: @5.20G=35.82 dB (delta=+0.60 dB), worst core short=+1.17 dB @ 5.20 GHz
+RX [no_padcap=True                       ]: @5.20G=36.28 dB (delta=+1.06 dB), worst core short=+0.72 dB @ 5.15 GHz
+RX [ideal 0-ohm plane/via gnd            ]: @5.20G=35.22 dB (delta=-0.01 dB), worst core short=+1.78 dB @ 5.20 GHz
+RX [no_padcap + ideal gnd + no taps/biasT]: @5.20G=36.91 dB (delta=+1.68 dB), worst core short=+0.13 dB @ 4.90 GHz
+TX [baseline as_laid (C775 DNP)          ]: @5.10G=33.79 dB (delta=+0.00 dB), worst core short=+2.86 dB @ 5.10 GHz
+TX [without L1300 + TX tap               ]: @5.10G=34.23 dB (delta=+0.43 dB), worst core short=+2.42 dB @ 5.10 GHz
+TX [no_padcap=True                       ]: @5.10G=35.59 dB (delta=+1.79 dB), worst core short=+1.42 dB @ 5.25 GHz
+TX [ideal 0-ohm plane/via gnd            ]: @5.10G=33.85 dB (delta=+0.06 dB), worst core short=+2.80 dB @ 5.10 GHz
+TX [no_padcap + ideal gnd                ]: @5.10G=35.65 dB (delta=+1.85 dB), worst core short=+1.37 dB @ 5.25 GHz
+TX [no_padcap + ideal gnd + no L1300/tap ]: @5.10G=36.01 dB (delta=+2.22 dB), worst core short=+1.00 dB @ 5.25 GHz
+
+=== STAGE RETURN LOSSES AT 5.15 GHz ===
+  PMA3-83LN+ bare   : |S11|=-18.99 dB (ang  -45.7 deg), |S22|=-18.95 dB (ang -134.6 deg), |S21|=+21.08 dB
+  PE43711 0dB       : |S11|=-16.00 dB (ang   -0.0 deg), |S22|=-16.00 dB (ang   -0.0 deg), |S21|= -2.41 dB
+  PMA3-83MP+ bare   : |S11|=-13.94 dB (ang  -70.7 deg), |S22|=-14.32 dB (ang  +56.1 deg), |S21|=+19.49 dB
+  ADL5375 Zout      : Z=30.6-11.4j ohm -> |Gamma|=-11.16 dB

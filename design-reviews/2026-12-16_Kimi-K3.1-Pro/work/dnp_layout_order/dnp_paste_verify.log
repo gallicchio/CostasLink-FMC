@@ -1,0 +1,6 @@
+PASS: all 14 DNP pads have no paste after patched remove_paste(); copper/mask unchanged.
+PASS: every non-DNP pad's paste/copper/mask layer set is unchanged.
+F paste: 1850 -> 1840 flashes; all fitted component blocks byte-identical.
+B paste: 1068 -> 1064 flashes; all fitted component blocks byte-identical.
+Total: 2918 -> 2904 flashes; exactly 14 removed, no fitted pad loses paste.
+Paste-only exports: dnp_before_export/, dnp_after_export/.

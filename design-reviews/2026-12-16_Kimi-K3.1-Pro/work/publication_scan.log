@@ -1,0 +1,8 @@
+Home paths replaced with '~' in:
+work/patch_validation.log
+work/final_checks.log
+work/mechanical_connectors/board_geometry.json
+work/system_budget/thermal_guard_tests.txt
+work/pair_polarity/trace_pairs.log
+work/dnp_layout_order/patch_apply_validation.log
+PASS: REPORT.md and RUN.md contain no absolute home or /tmp paths.

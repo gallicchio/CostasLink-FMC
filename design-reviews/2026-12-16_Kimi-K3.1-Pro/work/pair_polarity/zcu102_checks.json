@@ -1,0 +1,15 @@
+{
+ "summary": {
+  "ZCU102 HPC0 (J5)": {
+   "unique_guide_pins": 72,
+   "used_pins_compared": 71,
+   "clipped_cells_resolved_by_schematic": 0
+  },
+  "ZCU102 HPC1 (J4)": {
+   "unique_guide_pins": 70,
+   "used_pins_compared": 63,
+   "clipped_cells_resolved_by_schematic": 2
+  }
+ },
+ "errors": []
+}

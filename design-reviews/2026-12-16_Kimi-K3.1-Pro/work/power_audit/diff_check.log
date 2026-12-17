@@ -1,0 +1,10 @@
+P10-ads7953-supply: git diff --check -- gen/blocks2.py
+PASS
+P3-mast-ovlo: git diff --check -- gen/blocks2.py gen/model.py
+PASS
+P9-jack-uvlo-doc-model: git diff --check -- gen/blocks.py docs/DESIGN_NOTES.md
+PASS
+P6-startup-out-off: git diff --check -- gen/build_model.py
+PASS
+GLOBAL: git diff --check
+PASS

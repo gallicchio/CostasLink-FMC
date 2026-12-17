@@ -1,0 +1,1 @@
+Copied author-cached build/fmc_carriers.json and build/fmc_pinout.json solely to unblock downstream gates; not independent pin-map evidence.

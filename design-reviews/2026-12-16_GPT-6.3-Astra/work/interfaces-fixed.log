@@ -1,0 +1,51 @@
+Control, LO, PA bias, mast, detector, ADC and diode net assertions passed
+LD: load mA at VOH(min) with Vf=2, sink 0.1, 1k 0.7505000000000003 TCA VIH worst 2.3446499999999997
+ADC nominal max+50ppm MHz 80.004 period ns 12.499375031248436
+I2C passive max pF for 300ns 30-70% 75.33335113684012
+Analog integrator linear slope V/s per mV -1.0
+Detector load (ideal blocks) (34.70481992229693-2.2034573398256594j)
+MUX sharing for FS step: fraction, initial codes 0.046256556986170726 189.4668574153553
+  Rs, us to 0.5 LSB 1000 62.25323317682469
+  Rs, us to 0.5 LSB 8360.65573770492 520.4778511505016
+  Rs, us to 0.5 LSB 10000 622.5323317682469
+  Rs, us to 0.5 LSB 16650 1036.516332394131
+FRU load #, 10mV nom/min/max, ripple mV, min/max mA (0, 180, 171, 262, 0, 0, 100)
+FRU load #, 10mV nom/min/max, ripple mV, min/max mA (1, 330, 313, 346, 0, 0, 0)
+FRU load #, 10mV nom/min/max, ripple mV, min/max mA (2, 1200, 1140, 1260, 0, 0, 1000)
+FMC record type, connector field, LA count 250 12 68
+Vertical sockets 13 nearest center distances
+J1000 (16.0, 'J1010') nearest mounting hole (31.716, 'H4')
+J1010 (16.0, 'J1000') nearest mounting hole (19.542, 'H4')
+J1020 (23.0, 'J1030') nearest mounting hole (21.503, 'H3')
+J1030 (23.0, 'J1020') nearest mounting hole (14.208, 'H7')
+J1040 (16.0, 'J1010') nearest mounting hole (16.428, 'H4')
+J1050 (16.0, 'J1040') nearest mounting hole (25.882, 'H4')
+J1060 (16.0, 'J1050') nearest mounting hole (28.111, 'H7')
+J1100 (16.0, 'J1000') nearest mounting hole (36.997, 'H3')
+J1110 (16.0, 'J1010') nearest mounting hole (27.291, 'H3')
+J1120 (16.0, 'J1040') nearest mounting hole (25.156, 'H3')
+J1130 (16.0, 'J1050') nearest mounting hole (22.051, 'H7')
+J1140 (16.0, 'J1060') nearest mounting hole (12.258, 'H7')
+J1150 (16.0, 'J1140') nearest mounting hole (18.062, 'H7')
+Edge hardware y pitch
+J1300 J650 14.0
+J650 J350 14.25
+J350 J1400 8.17
+J1400 J670 6.08
+J670 J1350 14.0
+RX 50 ohm sources 50 ohm diff load 4.9 GHz -0.659 dB imbalance dB/deg -0.273 -8.806
+RX 50 ohm sources 50 ohm diff load 5.2 GHz -0.646 dB imbalance dB/deg -0.303 -9.266
+RX 50 ohm sources 50 ohm diff load 5.8 GHz -0.636 dB imbalance dB/deg -0.367 -10.145
+RX 50 ohm sources 50 ohm diff load 6 GHz -0.636 dB imbalance dB/deg -0.389 -10.425
+RX 50 ohm sources 100 ohm diff load 4.9 GHz -0.256 dB imbalance dB/deg -0.007 -4.8
+RX 50 ohm sources 100 ohm diff load 5.2 GHz -0.245 dB imbalance dB/deg -0.008 -5.102
+RX 50 ohm sources 100 ohm diff load 5.8 GHz -0.232 dB imbalance dB/deg -0.01 -5.709
+RX 50 ohm sources 100 ohm diff load 6 GHz -0.229 dB imbalance dB/deg -0.011 -5.912
+TX 50 ohm sources 50 ohm diff load 4.9 GHz -0.615 dB imbalance dB/deg 0.077 2.186
+TX 50 ohm sources 50 ohm diff load 5.2 GHz -0.677 dB imbalance dB/deg 0.084 2.241
+TX 50 ohm sources 50 ohm diff load 5.8 GHz -0.814 dB imbalance dB/deg 0.089 2.329
+TX 50 ohm sources 50 ohm diff load 6 GHz -0.862 dB imbalance dB/deg 0.088 2.355
+TX 50 ohm sources 100 ohm diff load 4.9 GHz -0.247 dB imbalance dB/deg -0.003 1.347
+TX 50 ohm sources 100 ohm diff load 5.2 GHz -0.252 dB imbalance dB/deg -0.003 1.449
+TX 50 ohm sources 100 ohm diff load 5.8 GHz -0.271 dB imbalance dB/deg -0.004 1.658
+TX 50 ohm sources 100 ohm diff load 6 GHz -0.279 dB imbalance dB/deg -0.004 1.729

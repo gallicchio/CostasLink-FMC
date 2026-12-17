@@ -1,0 +1,75 @@
+{
+  "pad_count": 160,
+  "net_mismatches": [],
+  "geometry_mismatches": [],
+  "pg_c2m_net": "unconnected-(J101-PG_C2M-PadD01)",
+  "sites": {
+    "ZCU102 HPC0 (J5)": {
+      "required_missing": [],
+      "pn_mismatches": [],
+      "non_clock_capable": [],
+      "xdc_mismatches": [],
+      "challenge_banks": [
+        66
+      ],
+      "answer_banks": [
+        67
+      ],
+      "xdc_assignment_count": 46
+    },
+    "ZCU102 HPC1 (J4)": {
+      "required_missing": [],
+      "pn_mismatches": [],
+      "non_clock_capable": [],
+      "xdc_mismatches": [],
+      "challenge_banks": [
+        65
+      ],
+      "answer_banks": [
+        65,
+        66,
+        67
+      ],
+      "xdc_assignment_count": 41
+    },
+    "ZC706 HPC (J37)": {
+      "required_missing": [],
+      "pn_mismatches": [],
+      "non_clock_capable": [],
+      "xdc_mismatches": [],
+      "challenge_banks": [
+        11
+      ],
+      "answer_banks": [
+        13
+      ],
+      "xdc_assignment_count": 46
+    },
+    "ZC706 LPC (J5)": {
+      "required_missing": [],
+      "pn_mismatches": [],
+      "non_clock_capable": [],
+      "xdc_mismatches": [],
+      "challenge_banks": [
+        10
+      ],
+      "answer_banks": [
+        12
+      ],
+      "xdc_assignment_count": 46
+    },
+    "ZedBoard LPC": {
+      "required_missing": [],
+      "pn_mismatches": [],
+      "non_clock_capable": [],
+      "xdc_mismatches": [],
+      "challenge_banks": [
+        34
+      ],
+      "answer_banks": [
+        35
+      ],
+      "xdc_assignment_count": 46
+    }
+  }
+}

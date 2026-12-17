@@ -1,0 +1,433 @@
+
+U500 | MAX2871 | Package_DFN_QFN:TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm | LCSC=C7458627, Sheetname=the receiver: antenna to comparators
+     1 CLK_1                    SCLK
+     2 DATA_2                   MOSI
+     3 LE_3                     CS_SYN_RX_N
+     4 CE_4                     CE_RX
+     5 SW_5                     unconnected-(U500-SW-Pad5)
+     6 VCC_CP_6                 3V3_PLL_RX
+     7 CP_OUT_7                 CP_RX
+     8 GND_CP_8                 GND
+     9 GND_PLL_9                GND
+    10 VCC_PLL_10               3V3_PLL_RX
+    11 GND_RF_11                GND
+    12 RFOUTA_P_12              RFA_P_RX
+    13 RFOUTA_N_13              RFA_N_RX
+    14 RFOUTB_P_14              3V3_PLL_RX
+    15 RFOUTB_N_15              3V3_PLL_RX
+    16 VCC_RF_16                3V3_PLL_RX
+    17 VCC_VCO_17               3V3_PLL_RX
+    18 GND_VCO_18               GND
+    19 NOISE_FILT_19            NF_RX
+    20 TUNE_20                  TUNE_RX
+    21 GND_TUNE_21              GND
+    22 RSET_22                  RSET_RX
+    23 BIAS_FILT_23             BF_RX
+    24 REG_24                   REG_RX
+    25 LD_25                    LD_RX
+    26 RFOUT_EN_26              RFEN_RX
+    27 GND_DIG_27               GND
+    28 VCC_DIG_28               3V3_PLL_RX
+    29 REF_IN_29                REFIN_RX
+    30 MUX_30                   unconnected-(U500-MUX-Pad30)
+    31 GND_SD_31                GND
+    32 VCC_SD_32                3V3_PLL_RX
+    33 EP_33                    GND
+
+U520 | MAX2871 | Package_DFN_QFN:TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm | LCSC=C7458627, Sheetname=the transmitter: FPGA to antenna
+     1 CLK_1                    SCLK
+     2 DATA_2                   MOSI
+     3 LE_3                     CS_SYN_TX_N
+     4 CE_4                     CE_TX
+     5 SW_5                     unconnected-(U520-SW-Pad5)
+     6 VCC_CP_6                 3V3_PLL_TX
+     7 CP_OUT_7                 CP_TX
+     8 GND_CP_8                 GND
+     9 GND_PLL_9                GND
+    10 VCC_PLL_10               3V3_PLL_TX
+    11 GND_RF_11                GND
+    12 RFOUTA_P_12              RFA_P_TX
+    13 RFOUTA_N_13              RFA_N_TX
+    14 RFOUTB_P_14              3V3_PLL_TX
+    15 RFOUTB_N_15              3V3_PLL_TX
+    16 VCC_RF_16                3V3_PLL_TX
+    17 VCC_VCO_17               3V3_PLL_TX
+    18 GND_VCO_18               GND
+    19 NOISE_FILT_19            NF_TX
+    20 TUNE_20                  TUNE_TX
+    21 GND_TUNE_21              GND
+    22 RSET_22                  RSET_TX
+    23 BIAS_FILT_23             BF_TX
+    24 REG_24                   REG_TX
+    25 LD_25                    LD_TX
+    26 RFOUT_EN_26              RFEN_TX
+    27 GND_DIG_27               GND
+    28 VCC_DIG_28               3V3_PLL_TX
+    29 REF_IN_29                REFIN_TX
+    30 MUX_30                   unconnected-(U520-MUX-Pad30)
+    31 GND_SD_31                GND
+    32 VCC_SD_32                3V3_PLL_TX
+    33 EP_33                    GND
+
+U740 | ADL5375-05 | Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm | LCSC=C579150, Sheetname=the transmitter: FPGA to antenna
+     1 DSOP_1                   TX_INH
+     2 COMM_2                   GND
+     3 LOIP_3                   LO_TX_P
+     4 LOIN_4                   LO_TX_N
+     5 COMM_5                   GND
+     6 NC_6                     unconnected-(U740-NC-Pad6)
+     7 NC_7                     unconnected-(U740-NC-Pad7)
+     8 COMM_8                   GND
+     9 QBBN_9                   BBQN
+    10 QBBP_10                  BBQP
+    11 COMM_11                  GND
+    12 COMM_12                  GND
+    13 NC_13                    unconnected-(U740-NC-Pad13)
+    14 COMM_14                  GND
+    15 NC_15                    unconnected-(U740-NC-Pad15)
+    16 RFOUT_16                 TX_MOD
+    17 COMM_17                  GND
+    18 VPS1_18                  5V0_TX
+    19 COMM_19                  GND
+    20 COMM_20                  GND
+    21 IBBP_21                  BBIP
+    22 IBBN_22                  BBIN
+    23 COMM_23                  GND
+    24 VPS2_24                  5V0_TX
+    25 EP_25                    GND
+
+U750 | PE43711 | Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm | LCSC=C470929, Sheetname=the transmitter: FPGA to antenna
+     1 C0.25_1                  GND
+     2 VDD_2                    3V3_PLL_TX
+     3 P/S_3                    3V3_PLL_TX
+     4 GND_4                    GND
+     5 RF1_5                    TX_A1
+     6 GND_6                    GND
+     7 GND_7                    GND
+     8 GND_8                    GND
+     9 GND_9                    GND
+    10 GND_10                   GND
+    11 GND_11                   GND
+    12 GND_12                   GND
+    13 GND_13                   GND
+    14 RF2_14                   TX_A2
+    15 GND_15                   GND
+    16 LE_16                    LE_ATT_TX
+    17 CLK_17                   SCLK
+    18 SI_18                    MOSI
+    19 C16_19                   GND
+    20 C8_20                    GND
+    21 C4_21                    GND
+    22 C2_22                    GND
+    23 C1_23                    GND
+    24 C0.5_24                  GND
+    25 GND_25                   GND
+
+U760 | PMA3-83LN+ | Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm | LCSC=C879858, Sheetname=the transmitter: FPGA to antenna
+     1 NC_1                     GND
+     2 RF-IN_2                  TX_D_IN
+     3 NC_3                     GND
+     4 NC_4                     GND
+     5 NC_5                     GND
+     6 NC_6                     GND
+     7 NC_7                     GND
+     8 RF-OUT_&_DC-IN_8         TX_D_OUT
+     9 NC_9                     GND
+    10 NC_10                    GND
+    11 NC_11                    unconnected-(U760-NC-Pad11)
+    12 NC_12                    unconnected-(U760-NC-Pad12)
+    13 Ground_13                GND
+
+U770 | PMA3-83MP+ | Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm | LCSC=C5445183, Sheetname=the transmitter: FPGA to antenna
+     1 NC_1                     GND
+     2 RF-IN_2                  TX_P_IN
+     3 NC_3                     GND
+     4 NC_4                     GND
+     5 NC_5                     GND
+     6 NC_6                     GND
+     7 NC_7                     GND
+     8 RF-OUT_&_VDD_8           TX_P_OUT
+     9 NC_9                     GND
+    10 NC_10                    GND
+    11 NC_11                    GND
+    12 Iadj_12                  PA_IADJ
+    13 Ground_13                GND
+
+U780 | SKY13370-374LF | CostasLink-FMC:Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm | LCSC=C105628, Sheetname=the transmitter: FPGA to antenna
+     1 V1_1                     ST_V1
+     2 RFC_2                    TX_TAP_B
+     3 V2_3                     ST_V2
+     4 RF2_4                    ST_SW
+     5 GND_5                    GND
+     6 RF1_6                    TXDET_SW
+     7 GND_7                    GND
+
+U790 | AD8317 | Package_DFN_QFN:DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm | LCSC=C578693, Sheetname=the transmitter: FPGA to antenna
+     1 INHI_1                   U790_HI
+     2 COMM_2                   GND
+     3 CLPF_3                   unconnected-(U790-CLPF-Pad3)
+     4 VSET_4                   TXDET_V
+     5 VOUT_5                   TXDET_V
+     6 TADJ_6                   U790_TADJ
+     7 VPOS_7                   3V3_A
+     8 INLO_8                   U790_LO
+     9 EPAD_9                   GND
+
+U810 | PMA3-83LN+ | Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm | LCSC=C879858, Sheetname=the receiver: antenna to comparators
+     1 NC_1                     GND
+     2 RF-IN_2                  RX_IN
+     3 NC_3                     GND
+     4 NC_4                     GND
+     5 NC_5                     GND
+     6 NC_6                     GND
+     7 NC_7                     GND
+     8 RF-OUT_&_DC-IN_8         RX_L_OUT
+     9 NC_9                     GND
+    10 NC_10                    GND
+    11 NC_11                    unconnected-(U810-NC-Pad11)
+    12 NC_12                    unconnected-(U810-NC-Pad12)
+    13 Ground_13                GND
+
+U820 | PE43711 | Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm | LCSC=C470929, Sheetname=the receiver: antenna to comparators
+     1 C0.25_1                  GND
+     2 VDD_2                    3V3_A
+     3 P/S_3                    3V3_A
+     4 GND_4                    GND
+     5 RF1_5                    RX_A1
+     6 GND_6                    GND
+     7 GND_7                    GND
+     8 GND_8                    GND
+     9 GND_9                    GND
+    10 GND_10                   GND
+    11 GND_11                   GND
+    12 GND_12                   GND
+    13 GND_13                   GND
+    14 RF2_14                   RX_A2
+    15 GND_15                   GND
+    16 LE_16                    LE_ATT_RX
+    17 CLK_17                   SCLK
+    18 SI_18                    MOSI
+    19 C16_19                   GND
+    20 C8_20                    GND
+    21 C4_21                    GND
+    22 C2_22                    GND
+    23 C1_23                    GND
+    24 C0.5_24                  GND
+    25 GND_25                   GND
+
+U830 | PMA3-83LN+ | Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm | LCSC=C879858, Sheetname=the receiver: antenna to comparators
+     1 NC_1                     GND
+     2 RF-IN_2                  RX_G_IN
+     3 NC_3                     GND
+     4 NC_4                     GND
+     5 NC_5                     GND
+     6 NC_6                     GND
+     7 NC_7                     GND
+     8 RF-OUT_&_DC-IN_8         RX_G_OUT
+     9 NC_9                     GND
+    10 NC_10                    GND
+    11 NC_11                    unconnected-(U830-NC-Pad11)
+    12 NC_12                    unconnected-(U830-NC-Pad12)
+    13 Ground_13                GND
+
+U840 | AD8317 | Package_DFN_QFN:DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm | LCSC=C578693, Sheetname=the receiver: antenna to comparators
+     1 INHI_1                   U840_HI
+     2 COMM_2                   GND
+     3 CLPF_3                   unconnected-(U840-CLPF-Pad3)
+     4 VSET_4                   RXDET_V
+     5 VOUT_5                   RXDET_V
+     6 TADJ_6                   U840_TADJ
+     7 VPOS_7                   3V3_A
+     8 INLO_8                   U840_LO
+     9 EPAD_9                   GND
+
+U850 | ADL5380 | Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm | LCSC=C579152, Sheetname=the receiver: antenna to comparators
+     1 GND3_1                   GND
+     2 GND1_2                   GND
+     3 IHI_3                    DEM_IHI_S
+     4 ILO_4                    DEM_ILO_S
+     5 GND1_5                   GND
+     6 VCC1_6                   5V0_RX
+     7 ENBL_7                   GND
+     8 GND4_8                   GND
+     9 LOIP_9                   LO_RX_P
+    10 LOIN_10                  LO_RX_N
+    11 GND4_11                  GND
+    12 NC_12                    unconnected-(U850-NC-Pad12)
+    13 VCC2_13                  5V0_RX
+    14 GND2_14                  GND
+    15 QLO_15                   DEM_QLO_S
+    16 QHI_16                   DEM_QHI_S
+    17 GND2_17                  GND
+    18 GND3_18                  GND
+    19 ADJ_19                   unconnected-(U850-ADJ-Pad19)
+    20 GND3_20                  GND
+    21 RFIN_21                  DEM_RFN
+    22 RFIP_22                  DEM_RFP
+    23 GND3_23                  GND
+    24 VCC3_24                  5V0_RX
+    25 EP_25                    GND
+
+U860 | THS4541 | Package_DFN_QFN:Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm | LCSC=C2057378, Sheetname=the receiver: antenna to comparators
+     1 OUT-_1                   I_AMPN
+     2 NC_2                     unconnected-(U860-NC-Pad2)
+     3 PD_3                     I_PD
+     4 IN+_4                    I_INP
+     5 Vs-_5                    GND
+     6 IN-_6                    I_INN
+     7 Vocm_7                   I_VOCM
+     8 NC_8                     unconnected-(U860-NC-Pad8)
+     9 OUT+_9                   I_AMPP
+    10 Vs+_10                   5V0_A
+
+U870 | THS4541 | Package_DFN_QFN:Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm | LCSC=C2057378, Sheetname=the receiver: antenna to comparators
+     1 OUT-_1                   Q_AMPN
+     2 NC_2                     unconnected-(U870-NC-Pad2)
+     3 PD_3                     Q_PD
+     4 IN+_4                    Q_INP
+     5 Vs-_5                    GND
+     6 IN-_6                    Q_INN
+     7 Vocm_7                   Q_VOCM
+     8 NC_8                     unconnected-(U870-NC-Pad8)
+     9 OUT+_9                   Q_AMPP
+    10 Vs+_10                   5V0_A
+
+Y600 | 25 MHz TCXO, TC32H4 | Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm | LCSC=C5119013, Sheetname=references, the VCXO's loops
+     1 E/D_NC_1                 3V3_PLL_TX
+     2 GND_2                    GND
+     3 OUT_3                    TCXO_OUT
+     4 VCC_4                    3V3_PLL_TX
+
+Y610 | 25 MHz VCXO, SX3V | Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm | LCSC=C5179998, Sheetname=references, the VCXO's loops
+     1 VC_1                     VCXO_VC
+     2 GND_2                    GND
+     3 OUT_3                    VCXO_OUT
+     4 VDD_4                    3V3_PLL_RX
+
+U615 | SN74LVC1G17-Q1 | Package_TO_SOT_SMD:SOT-353_SC-70-5 | LCSC=C205900, Sheetname=references, the VCXO's loops
+     1 NC_1                     unconnected-(U615-NC-Pad1)
+     2 A_2                      VCXO_OUT
+     3 GND_3                    GND
+     4 Y_4                      CLK1_DRV
+     5 VCC_5                    3V3_PLL_RX
+
+U620 | DAC8551 | Package_SO:VSSOP-8_3x3mm_P0.65mm | LCSC=C477934, Sheetname=references, the VCXO's loops
+     1 VDD_1                    3V3_A
+     2 VREF_2                   VREF_VC
+     3 VFB_3                    VC_DAC
+     4 VOUT_4                   VC_DAC
+     5 SYNC_5                   CS_VCXO_N
+     6 SCLK_6                   SCLK
+     7 DIN_7                    MOSI
+     8 GND_8                    GND
+
+U630 | TS5A3159A | Package_TO_SOT_SMD:SOT-23-6 | LCSC=C128405, Sheetname=references, the VCXO's loops
+     1 NO_1                     VC_ANA
+     2 GND_2                    GND
+     3 NC_3                     VC_DAC
+     4 COM_4                    VC_SW
+     5 V+_5                     3V3_A
+     6 IN_6                     LOOP_SEL
+
+U635 | OPA2388 | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | LCSC=C1517414, Sheetname=references, the VCXO's loops
+     1 OUT_A_1                  VC_ANA
+     2 -IN_A_2                  INT_SUM
+     3 +IN_A_3                  INT_REF
+     4 V-_4                     GND
+     5 +IN_B_5                  VMID_DIV
+     6 -IN_B_6                  VMID_DRV
+     7 OUT_B_7                  VMID_DRV
+     8 V+_8                     3V3_A
+
+U638 | TS5A3159A | Package_TO_SOT_SMD:SOT-23-6 | LCSC=C128405, Sheetname=references, the VCXO's loops
+     1 NO_1                     VC_ANA
+     2 GND_2                    GND
+     3 NC_3                     unconnected-(U638-NC-Pad3)
+     4 COM_4                    INT_SUM
+     5 V+_5                     3V3_A
+     6 IN_6                     LOOP_HOLD_M
+
+U640 | CDCLVD1204 | Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm | LCSC=C485561, Sheetname=references, the VCXO's loops
+     1 GND_1                    GND
+     2 IN_SEL_2                 CLK_SEL_B
+     3 INP1_3                   CLKIN1_P
+     4 INN1_4                   VAC_REF
+     5 VCC_5                    2V5
+     6 INP0_6                   CLKIN0_P
+     7 INN0_7                   VAC_REF
+     8 VAC_REF_8                VAC_REF
+     9 OUTP0_9                  REF_CLK_P
+    10 OUTN0_10                 REF_CLK_N
+    11 OUTP1_11                 unconnected-(U640-OUTP1-Pad11)
+    12 OUTN1_12                 unconnected-(U640-OUTN1-Pad12)
+    13 OUTP2_13                 unconnected-(U640-OUTP2-Pad13)
+    14 OUTN2_14                 unconnected-(U640-OUTN2-Pad14)
+    15 OUTP3_15                 unconnected-(U640-OUTP3-Pad15)
+    16 OUTN3_16                 unconnected-(U640-OUTN3-Pad16)
+    17 EP_17                    GND
+
+U650 | TLV3801 | Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm | LCSC=C3658765, Sheetname=references, the VCXO's loops
+     1 OUT-_1                   REFIN_P
+     2 GND_2                    GND
+     3 VEE_3                    N2V5
+     4 IN-_4                    REFIN_IN
+     5 IN+_5                    REFIN_REF
+     6 VCC_6                    2V5
+     7 VCC_7                    2V5
+     8 OUT+_8                   REFIN_N
+     9 Thermal_Pad_9            N2V5
+
+U651 | SN65LVDT2 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C130020, Sheetname=references, the VCXO's loops
+     1 VCC_1                    3V3_A
+     2 GND_2                    GND
+     3 A_3                      REFIN_P
+     4 B_4                      REFIN_N
+     5 R_5                      REFIN_SQ
+
+U652 | OPA2388 | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm | LCSC=C1517414, Sheetname=references, the VCXO's loops
+     1 OUT_A_1                  REFIN_TH
+     2 -IN_A_2                  REFIN_TH
+     3 +IN_A_3                  REFIN_TDIV
+     4 V-_4                     N2V5
+     5 +IN_B_5                  GND
+     6 -IN_B_6                  U652_SPARE
+     7 OUT_B_7                  U652_SPARE
+     8 V+_8                     2V5
+
+U660 | SN74LVC1G3157 | Package_TO_SOT_SMD:SOT-363_SC-70-6 | LCSC=C38663, Sheetname=references, the VCXO's loops
+     1 B2_1                     REFIN_SQ
+     2 GND_2                    GND
+     3 B1_3                     TCXO_OUT
+     4 A_4                      REF_TX_SRC
+     5 VCC_5                    3V3_PLL_TX
+     6 S_6                      REF_SEL
+
+U665 | SN74LVC1G17-Q1 | Package_TO_SOT_SMD:SOT-353_SC-70-5 | LCSC=C205900, Sheetname=references, the VCXO's loops
+     1 NC_1                     unconnected-(U665-NC-Pad1)
+     2 A_2                      REF_TX_SRC
+     3 GND_3                    GND
+     4 Y_4                      CLK0_DRV
+     5 VCC_5                    3V3_PLL_TX
+
+U670 | SN74LVC1G17-Q1 | Package_TO_SOT_SMD:SOT-353_SC-70-5 | LCSC=C205900, Sheetname=references, the VCXO's loops
+     1 NC_1                     unconnected-(U670-NC-Pad1)
+     2 A_2                      REF_TX_SRC
+     3 GND_3                    GND
+     4 Y_4                      REFOUT_DRV
+     5 VCC_5                    3V3_A
+
+J650 | SMA edge | CostasLink-FMC:SMA_BWSMA-KWE-Z001 | LCSC=C496551, Sheetname=references, the VCXO's loops
+     1 In_1                     REFIN_JACK
+     2 Ext_2                    GND
+
+J670 | SMA edge | CostasLink-FMC:SMA_BWSMA-KWE-Z001 | LCSC=C496551, Sheetname=references, the VCXO's loops
+     1 In_1                     REFOUT_JACK
+     2 Ext_2                    GND
+
+J1300 | SMA end launch | CostasLink-FMC:SMA_EndLaunch_Amphenol_132322 | LCSC=C42394535, Sheetname=the transmitter: FPGA to antenna
+     1 In_1                     TX_ANT
+     2 Ext_2                    GND
+
+J1350 | SMA end launch | CostasLink-FMC:SMA_EndLaunch_Amphenol_132322 | LCSC=C42394535, Sheetname=the receiver: antenna to comparators
+     1 In_1                     RX_ANT
+     2 Ext_2                    GND

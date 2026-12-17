@@ -1,0 +1,38 @@
+# Commands are run from the review directory unless noted. TMPDIR is set to work/big/tmp for every project command.
+
+git -C ~/pcbs/CostasLink-FMC log -1 --format='%h %ci %s'
+git clone -q --no-hardlinks ~/pcbs/CostasLink-FMC project
+ln -s ~/pcbs/CostasLink-FMC/datasheets project/datasheets
+mkdir -p project/build work/big/tmp patches
+(cd project && python3 gen/board.py --input) > work/board_input.log 2>&1
+(cd project && nice -n 19 ionice -c 3 env OMP_NUM_THREADS=6 COSTASLINK_THREADS=6 python3 tools/final_checks.py) > work/final_checks.log 2>&1
+# final_checks could not regenerate carrier maps: external ADI source files were absent.
+cp ~/pcbs/CostasLink-FMC/build/fmc_carriers.json project/build/fmc_carriers.json
+cp ~/pcbs/CostasLink-FMC/build/fmc_pinout.json project/build/fmc_pinout.json
+# Cached files unblock downstream checks only; they are not independent verification.
+(cd project && python3 tools/compare_parts.py) > work/compare_parts.log 2>&1
+(cd project && python3 tools/pair_polarity.py) > work/pair_polarity_gate.log 2>&1
+(cd project && python3 sim/budget_max.py) > work/budget_max.log 2>&1
+(cd project && nice -n 19 ionice -c 3 python3 sim/loop_tolerance.py) > work/loop_tolerance.log 2>&1
+(cd project && python3 tests/test_model.py) > work/test_model.log 2>&1
+python3 work/test_final_checks_status.py > work/test_final_checks_status.log 2>&1
+(cd project && git diff --check -- tools/final_checks.py && git diff -- tools/final_checks.py) > patches/E6-final-checks-exit-status.patch
+# Specialist audits ran in parallel; exact commands are in each specialist's work/*.md reproduction section.
+(cd project && python3 tests/test_model.py) > work/test_model_patched.log 2>&1
+python3 - <<'PY' > work/python_syntax_check.log
+import ast, pathlib, subprocess
+root = pathlib.Path('project')
+paths = subprocess.check_output(['git', '-C', str(root), 'diff', '--name-only', '--', '*.py'], text=True).splitlines()
+for rel in paths:
+    ast.parse((root / rel).read_text(), filename=rel)
+print(f'AST parse passed for {len(paths)} changed Python files')
+PY
+python3 work/assemble_review.py
+python3 work/validate_all_patches.py
+# RF01 and IO touch one sentence: RF01 is applied first and the IO hunk was rebased onto it.
+# RF08 was regenerated after IO/PP02 with:
+python3 work/rebase_rf08.py
+# After RF patch completion and rebasing:
+python3 work/validate_all_patches.py
+python3 work/finalize_report.py
+python3 work/sanitize_artifacts.py

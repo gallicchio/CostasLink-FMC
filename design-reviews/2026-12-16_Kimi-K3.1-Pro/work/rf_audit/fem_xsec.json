@@ -1,0 +1,34 @@
+{
+  "method": "linear triangular FEM, Galerkin energy",
+  "rows": [
+    {
+      "gap_mm": 0.2,
+      "project_width_mm": 0.282,
+      "fem_z0_ohm": 49.29538835028603,
+      "fem_eps_eff": 3.2720149119492086,
+      "cap_f_per_m": 1.22399781309138e-10,
+      "air_cap_f_per_m": 3.740807563625126e-11
+    },
+    {
+      "gap_mm": 0.25,
+      "project_width_mm": 0.3,
+      "fem_z0_ohm": 49.57582726769079,
+      "fem_eps_eff": 3.303301870371344,
+      "cap_f_per_m": 1.222878920112365e-10,
+      "air_cap_f_per_m": 3.7019896094900154e-11
+    },
+    {
+      "gap_mm": 0.3,
+      "project_width_mm": 0.318,
+      "fem_z0_ohm": 49.1994064438485,
+      "fem_eps_eff": 3.3346209721640254,
+      "cap_f_per_m": 1.2380627936317358e-10,
+      "air_cap_f_per_m": 3.712754174961859e-11
+    }
+  ],
+  "solved": {
+    "gap_mm": 0.25,
+    "width_for_50_ohm_mm": 0.29452085316602605,
+    "residual_ohm": -2.1316282072803006e-12
+  }
+}

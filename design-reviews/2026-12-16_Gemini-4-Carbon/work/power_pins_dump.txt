@@ -1,0 +1,2028 @@
+=== NETLIST vs PCB PAD MISMATCHES (U/Y/T/Q/D/J) ===
+  MISMATCH: ('D1000', '1', 'N2V5', [''])
+  MISMATCH: ('D1000', '2', '2V5', [''])
+  MISMATCH: ('D1000', '3', 'IN0_IN', [''])
+  MISMATCH: ('D1010', '1', 'N2V5', [''])
+  MISMATCH: ('D1010', '2', '2V5', [''])
+  MISMATCH: ('D1010', '3', 'IN1_IN', [''])
+  MISMATCH: ('D1020', '1', 'N2V5', [''])
+  MISMATCH: ('D1020', '2', '2V5', [''])
+  MISMATCH: ('D1020', '3', 'IN2_IN', [''])
+  MISMATCH: ('D1030', '1', 'N2V5', [''])
+  MISMATCH: ('D1030', '2', '2V5', [''])
+  MISMATCH: ('D1030', '3', 'IN3_IN', [''])
+  MISMATCH: ('D1040', '1', 'N2V5', [''])
+  MISMATCH: ('D1040', '2', '2V5', [''])
+  MISMATCH: ('D1040', '3', 'IN4_IN', [''])
+  MISMATCH: ('D1050', '1', 'N2V5', [''])
+  MISMATCH: ('D1050', '2', '2V5', [''])
+  MISMATCH: ('D1050', '3', 'IN5_IN', [''])
+  MISMATCH: ('D1060', '1', 'N2V5', [''])
+  MISMATCH: ('D1060', '2', '2V5', [''])
+  MISMATCH: ('D1060', '3', 'IN6_IN', [''])
+  MISMATCH: ('D1211', '1', 'LED_K', [''])
+  MISMATCH: ('D1211', '2', 'LED0_A', [''])
+  MISMATCH: ('D1212', '1', 'LED_K', [''])
+  MISMATCH: ('D1212', '2', 'LED1_A', [''])
+  MISMATCH: ('D1213', '1', 'LED_K', [''])
+  MISMATCH: ('D1213', '2', 'LED2_A', [''])
+  MISMATCH: ('D1214', '1', 'LED_STAT_K', [''])
+  MISMATCH: ('D1214', '2', 'LED3_A', [''])
+  MISMATCH: ('D1215', '1', 'LED_K', [''])
+  MISMATCH: ('D1215', '2', 'LED4_A', [''])
+  MISMATCH: ('D1216', '1', 'LED_K', [''])
+  MISMATCH: ('D1216', '2', 'LED5_A', [''])
+  MISMATCH: ('D1217', '1', 'LED_K', [''])
+  MISMATCH: ('D1217', '2', 'LED6_A', [''])
+  MISMATCH: ('D1400', '1', 'FAN_12V', [''])
+  MISMATCH: ('D1400', '2', 'GND', [''])
+  MISMATCH: ('D350', '1', 'JACK_IN', [''])
+  MISMATCH: ('D350', '2', '12V_JACK', [''])
+  MISMATCH: ('D351', '1', 'JACK_IN', [''])
+  MISMATCH: ('D351', '2', 'GND', [''])
+  MISMATCH: ('D650', '1', 'N2V5', [''])
+  MISMATCH: ('D650', '2', '2V5', [''])
+  MISMATCH: ('D650', '3', 'REFIN_IN', [''])
+  MISMATCH: ('J1000', '1', 'IN0_JACK', [''])
+  MISMATCH: ('J1000', '2', 'GND', [''])
+  MISMATCH: ('J101', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('J101', 'C01', 'GND', [''])
+  MISMATCH: ('J101', 'C04', 'GND', [''])
+  MISMATCH: ('J101', 'C05', 'GND', [''])
+  MISMATCH: ('J101', 'C08', 'GND', [''])
+  MISMATCH: ('J101', 'C09', 'GND', [''])
+  MISMATCH: ('J101', 'C10', 'OUT0', [''])
+  MISMATCH: ('J101', 'C11', 'OUT1', [''])
+  MISMATCH: ('J101', 'C12', 'GND', [''])
+  MISMATCH: ('J101', 'C13', 'GND', [''])
+  MISMATCH: ('J101', 'C14', 'OUT2', [''])
+  MISMATCH: ('J101', 'C15', 'OUT3', [''])
+  MISMATCH: ('J101', 'C16', 'GND', [''])
+  MISMATCH: ('J101', 'C17', 'GND', [''])
+  MISMATCH: ('J101', 'C18', 'ADC_D10', [''])
+  MISMATCH: ('J101', 'C19', 'ADC_D11', [''])
+  MISMATCH: ('J101', 'C20', 'GND', [''])
+  MISMATCH: ('J101', 'C21', 'GND', [''])
+  MISMATCH: ('J101', 'C22', 'IN1_P', [''])
+  MISMATCH: ('J101', 'C23', 'IN1_N', [''])
+  MISMATCH: ('J101', 'C24', 'GND', [''])
+  MISMATCH: ('J101', 'C25', 'GND', [''])
+  MISMATCH: ('J101', 'C26', 'TXQ1_P', [''])
+  MISMATCH: ('J101', 'C27', 'TXQ1_N', [''])
+  MISMATCH: ('J101', 'C28', 'GND', [''])
+  MISMATCH: ('J101', 'C29', 'GND', [''])
+  MISMATCH: ('J101', 'C30', 'FMC_SCL', [''])
+  MISMATCH: ('J101', 'C31', 'FMC_SDA', [''])
+  MISMATCH: ('J101', 'C32', 'GND', [''])
+  MISMATCH: ('J101', 'C33', 'GND', [''])
+  MISMATCH: ('J101', 'C34', 'FMC_GA0', [''])
+  MISMATCH: ('J101', 'C35', '12P0V', [''])
+  MISMATCH: ('J101', 'C36', 'GND', [''])
+  MISMATCH: ('J101', 'C37', '12P0V', [''])
+  MISMATCH: ('J101', 'C38', 'GND', [''])
+  MISMATCH: ('J101', 'C39', '3P3V', [''])
+  MISMATCH: ('J101', 'C40', 'GND', [''])
+  MISMATCH: ('J101', 'D02', 'GND', [''])
+  MISMATCH: ('J101', 'D03', 'GND', [''])
+  MISMATCH: ('J101', 'D06', 'GND', [''])
+  MISMATCH: ('J101', 'D07', 'GND', [''])
+  MISMATCH: ('J101', 'D08', 'IW3_P', [''])
+  MISMATCH: ('J101', 'D09', 'IW3_N', [''])
+  MISMATCH: ('J101', 'D10', 'GND', [''])
+  MISMATCH: ('J101', 'D11', 'QW1_P', [''])
+  MISMATCH: ('J101', 'D12', 'QW1_N', [''])
+  MISMATCH: ('J101', 'D13', 'GND', [''])
+  MISMATCH: ('J101', 'D14', 'QW4_P', [''])
+  MISMATCH: ('J101', 'D15', 'QW4_N', [''])
+  MISMATCH: ('J101', 'D16', 'GND', [''])
+  MISMATCH: ('J101', 'D17', 'ADC_D8', [''])
+  MISMATCH: ('J101', 'D18', 'ADC_D9', [''])
+  MISMATCH: ('J101', 'D19', 'GND', [''])
+  MISMATCH: ('J101', 'D20', 'IN0_P', [''])
+  MISMATCH: ('J101', 'D21', 'IN0_N', [''])
+  MISMATCH: ('J101', 'D22', 'GND', [''])
+  MISMATCH: ('J101', 'D23', 'TXI1_P', [''])
+  MISMATCH: ('J101', 'D24', 'TXI1_N', [''])
+  MISMATCH: ('J101', 'D25', 'GND', [''])
+  MISMATCH: ('J101', 'D26', 'TXQ0_P', [''])
+  MISMATCH: ('J101', 'D27', 'TXQ0_N', [''])
+  MISMATCH: ('J101', 'D28', 'GND', [''])
+  MISMATCH: ('J101', 'D30', 'JTAG_LOOP', [''])
+  MISMATCH: ('J101', 'D31', 'JTAG_LOOP', [''])
+  MISMATCH: ('J101', 'D32', '3P3VAUX', [''])
+  MISMATCH: ('J101', 'D35', 'FMC_GA1', [''])
+  MISMATCH: ('J101', 'D36', '3P3V', [''])
+  MISMATCH: ('J101', 'D37', 'GND', [''])
+  MISMATCH: ('J101', 'D38', '3P3V', [''])
+  MISMATCH: ('J101', 'D39', 'GND', [''])
+  MISMATCH: ('J101', 'D40', '3P3V', [''])
+  MISMATCH: ('J101', 'G01', 'GND', [''])
+  MISMATCH: ('J101', 'G02', 'ADC_DCO', [''])
+  MISMATCH: ('J101', 'G03', 'ADC_DCO_N', [''])
+  MISMATCH: ('J101', 'G04', 'GND', [''])
+  MISMATCH: ('J101', 'G05', 'GND', [''])
+  MISMATCH: ('J101', 'G06', 'IW1_P', [''])
+  MISMATCH: ('J101', 'G07', 'IW1_N', [''])
+  MISMATCH: ('J101', 'G08', 'GND', [''])
+  MISMATCH: ('J101', 'G09', 'IW4_P', [''])
+  MISMATCH: ('J101', 'G10', 'IW4_N', [''])
+  MISMATCH: ('J101', 'G11', 'GND', [''])
+  MISMATCH: ('J101', 'G12', 'QW2_P', [''])
+  MISMATCH: ('J101', 'G13', 'QW2_N', [''])
+  MISMATCH: ('J101', 'G14', 'GND', [''])
+  MISMATCH: ('J101', 'G15', 'ADC_D6', [''])
+  MISMATCH: ('J101', 'G16', 'ADC_D7', [''])
+  MISMATCH: ('J101', 'G17', 'GND', [''])
+  MISMATCH: ('J101', 'G18', 'IN3_P', [''])
+  MISMATCH: ('J101', 'G19', 'IN3_N', [''])
+  MISMATCH: ('J101', 'G20', 'GND', [''])
+  MISMATCH: ('J101', 'G21', 'SPI_MISO', [''])
+  MISMATCH: ('J101', 'G22', 'LOOP_HOLD', [''])
+  MISMATCH: ('J101', 'G23', 'GND', [''])
+  MISMATCH: ('J101', 'G24', 'TXI0_P', [''])
+  MISMATCH: ('J101', 'G25', 'TXI0_N', [''])
+  MISMATCH: ('J101', 'G26', 'GND', [''])
+  MISMATCH: ('J101', 'G27', 'TXI3_P', [''])
+  MISMATCH: ('J101', 'G28', 'TXI3_N', [''])
+  MISMATCH: ('J101', 'G29', 'GND', [''])
+  MISMATCH: ('J101', 'G30', 'TXQ3_P', [''])
+  MISMATCH: ('J101', 'G31', 'TXQ3_N', [''])
+  MISMATCH: ('J101', 'G32', 'GND', [''])
+  MISMATCH: ('J101', 'G33', 'IN4_P', [''])
+  MISMATCH: ('J101', 'G34', 'IN4_N', [''])
+  MISMATCH: ('J101', 'G35', 'GND', [''])
+  MISMATCH: ('J101', 'G36', 'OUT4', [''])
+  MISMATCH: ('J101', 'G37', 'OUT5', [''])
+  MISMATCH: ('J101', 'G38', 'GND', [''])
+  MISMATCH: ('J101', 'G39', 'VADJ', [''])
+  MISMATCH: ('J101', 'G40', 'GND', [''])
+  MISMATCH: ('J101', 'H02', 'GND', [''])
+  MISMATCH: ('J101', 'H03', 'GND', [''])
+  MISMATCH: ('J101', 'H04', 'REF_CLK_P', [''])
+  MISMATCH: ('J101', 'H05', 'REF_CLK_N', [''])
+  MISMATCH: ('J101', 'H06', 'GND', [''])
+  MISMATCH: ('J101', 'H07', 'IW2_P', [''])
+  MISMATCH: ('J101', 'H08', 'IW2_N', [''])
+  MISMATCH: ('J101', 'H09', 'GND', [''])
+  MISMATCH: ('J101', 'H10', 'SGN_I_P', [''])
+  MISMATCH: ('J101', 'H11', 'SGN_I_N', [''])
+  MISMATCH: ('J101', 'H12', 'GND', [''])
+  MISMATCH: ('J101', 'H13', 'QW3_P', [''])
+  MISMATCH: ('J101', 'H14', 'QW3_N', [''])
+  MISMATCH: ('J101', 'H15', 'GND', [''])
+  MISMATCH: ('J101', 'H16', 'ADC_D4', [''])
+  MISMATCH: ('J101', 'H17', 'ADC_D5', [''])
+  MISMATCH: ('J101', 'H18', 'GND', [''])
+  MISMATCH: ('J101', 'H19', 'IN2_P', [''])
+  MISMATCH: ('J101', 'H20', 'IN2_N', [''])
+  MISMATCH: ('J101', 'H21', 'GND', [''])
+  MISMATCH: ('J101', 'H22', 'SPI_SCLK', [''])
+  MISMATCH: ('J101', 'H23', 'SPI_MOSI', [''])
+  MISMATCH: ('J101', 'H24', 'GND', [''])
+  MISMATCH: ('J101', 'H25', 'TX_ENABLE', [''])
+  MISMATCH: ('J101', 'H26', 'SPI_CS_STROBE', [''])
+  MISMATCH: ('J101', 'H27', 'GND', [''])
+  MISMATCH: ('J101', 'H28', 'TXI2_P', [''])
+  MISMATCH: ('J101', 'H29', 'TXI2_N', [''])
+  MISMATCH: ('J101', 'H30', 'GND', [''])
+  MISMATCH: ('J101', 'H31', 'TXQ2_P', [''])
+  MISMATCH: ('J101', 'H32', 'TXQ2_N', [''])
+  MISMATCH: ('J101', 'H33', 'GND', [''])
+  MISMATCH: ('J101', 'H34', 'IN5_P', [''])
+  MISMATCH: ('J101', 'H35', 'IN5_N', [''])
+  MISMATCH: ('J101', 'H36', 'GND', [''])
+  MISMATCH: ('J101', 'H37', 'IN6_P', [''])
+  MISMATCH: ('J101', 'H38', 'IN6_N', [''])
+  MISMATCH: ('J101', 'H39', 'GND', [''])
+  MISMATCH: ('J101', 'H40', 'VADJ', [''])
+  MISMATCH: ('J1010', '1', 'IN1_JACK', [''])
+  MISMATCH: ('J1010', '2', 'GND', [''])
+  MISMATCH: ('J1020', '1', 'IN2_JACK', [''])
+  MISMATCH: ('J1020', '2', 'GND', [''])
+  MISMATCH: ('J1030', '1', 'IN3_JACK', [''])
+  MISMATCH: ('J1030', '2', 'GND', [''])
+  MISMATCH: ('J1040', '1', 'IN4_JACK', [''])
+  MISMATCH: ('J1040', '2', 'GND', [''])
+  MISMATCH: ('J1050', '1', 'IN5_JACK', [''])
+  MISMATCH: ('J1050', '2', 'GND', [''])
+  MISMATCH: ('J1060', '1', 'IN6_JACK', [''])
+  MISMATCH: ('J1060', '2', 'GND', [''])
+  MISMATCH: ('J1100', '1', 'OUT0_JACK', [''])
+  MISMATCH: ('J1100', '2', 'GND', [''])
+  MISMATCH: ('J1110', '1', 'OUT1_JACK', [''])
+  MISMATCH: ('J1110', '2', 'GND', [''])
+  MISMATCH: ('J1120', '1', 'OUT2_JACK', [''])
+  MISMATCH: ('J1120', '2', 'GND', [''])
+  MISMATCH: ('J1130', '1', 'OUT3_JACK', [''])
+  MISMATCH: ('J1130', '2', 'GND', [''])
+  MISMATCH: ('J1140', '1', 'OUT4_JACK', [''])
+  MISMATCH: ('J1140', '2', 'GND', [''])
+  MISMATCH: ('J1150', '1', 'OUT5_JACK', [''])
+  MISMATCH: ('J1150', '2', 'GND', [''])
+  MISMATCH: ('J1300', '1', 'TX_ANT', [''])
+  MISMATCH: ('J1300', '2', 'GND', [''])
+  MISMATCH: ('J1350', '1', 'RX_ANT', [''])
+  MISMATCH: ('J1350', '2', 'GND', [''])
+  MISMATCH: ('J1400', '1', 'GND', [''])
+  MISMATCH: ('J1400', '2', 'FAN_12V', [''])
+  MISMATCH: ('J1400', '3', 'FAN_TACH', [''])
+  MISMATCH: ('J350', '1', '12V_JACK', [''])
+  MISMATCH: ('J350', '2', 'GND', [''])
+  MISMATCH: ('J650', '1', 'REFIN_JACK', [''])
+  MISMATCH: ('J650', '2', 'GND', [''])
+  MISMATCH: ('J670', '1', 'REFOUT_JACK', [''])
+  MISMATCH: ('J670', '2', 'GND', [''])
+  MISMATCH: ('Q1000', '1', 'TERM_IN0', [''])
+  MISMATCH: ('Q1000', '2', 'GND', [''])
+  MISMATCH: ('Q1000', '3', 'IN0_X', [''])
+  MISMATCH: ('Q1001', '1', 'LINK_IN01', [''])
+  MISMATCH: ('Q1001', '2', 'LINK_IN01_S', [''])
+  MISMATCH: ('Q1001', '3', 'IN0_X', [''])
+  MISMATCH: ('Q1002', '1', 'LINK_IN01', [''])
+  MISMATCH: ('Q1002', '2', 'LINK_IN01_S', [''])
+  MISMATCH: ('Q1002', '3', 'IN1_X', [''])
+  MISMATCH: ('Q1010', '1', 'TERM_IN1', [''])
+  MISMATCH: ('Q1010', '2', 'GND', [''])
+  MISMATCH: ('Q1010', '3', 'IN1_X', [''])
+  MISMATCH: ('Q1020', '1', 'TERM_IN2', [''])
+  MISMATCH: ('Q1020', '2', 'GND', [''])
+  MISMATCH: ('Q1020', '3', 'IN2_X', [''])
+  MISMATCH: ('Q1021', '1', 'LINK_IN23', [''])
+  MISMATCH: ('Q1021', '2', 'LINK_IN23_S', [''])
+  MISMATCH: ('Q1021', '3', 'IN2_X', [''])
+  MISMATCH: ('Q1022', '1', 'LINK_IN23', [''])
+  MISMATCH: ('Q1022', '2', 'LINK_IN23_S', [''])
+  MISMATCH: ('Q1022', '3', 'IN3_X', [''])
+  MISMATCH: ('Q1030', '1', 'TERM_IN3', [''])
+  MISMATCH: ('Q1030', '2', 'GND', [''])
+  MISMATCH: ('Q1030', '3', 'IN3_X', [''])
+  MISMATCH: ('Q1040', '1', 'TERM_IN4', [''])
+  MISMATCH: ('Q1040', '2', 'GND', [''])
+  MISMATCH: ('Q1040', '3', 'IN4_X', [''])
+  MISMATCH: ('Q1041', '1', 'LINK_IN45', [''])
+  MISMATCH: ('Q1041', '2', 'LINK_IN45_S', [''])
+  MISMATCH: ('Q1041', '3', 'IN4_X', [''])
+  MISMATCH: ('Q1042', '1', 'LINK_IN45', [''])
+  MISMATCH: ('Q1042', '2', 'LINK_IN45_S', [''])
+  MISMATCH: ('Q1042', '3', 'IN5_X', [''])
+  MISMATCH: ('Q1050', '1', 'TERM_IN5', [''])
+  MISMATCH: ('Q1050', '2', 'GND', [''])
+  MISMATCH: ('Q1050', '3', 'IN5_X', [''])
+  MISMATCH: ('Q1060', '1', 'TERM_IN6', [''])
+  MISMATCH: ('Q1060', '2', 'GND', [''])
+  MISMATCH: ('Q1060', '3', 'IN6_X', [''])
+  MISMATCH: ('Q650', '1', 'TERM_REFIN', [''])
+  MISMATCH: ('Q650', '2', 'GND', [''])
+  MISMATCH: ('Q650', '3', 'REFIN_X', [''])
+  MISMATCH: ('T850', '1', 'RX_DEM', [''])
+  MISMATCH: ('T850', '2', 'BAL_1', [''])
+  MISMATCH: ('T850', '3', 'BAL_2', [''])
+  MISMATCH: ('T850', '4', 'GND', [''])
+  MISMATCH: ('U1000', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1000', '1', 'IN0_P', [''])
+  MISMATCH: ('U1000', '2', 'GND', [''])
+  MISMATCH: ('U1000', '3', 'N2V5', [''])
+  MISMATCH: ('U1000', '4', 'IN0_IN', [''])
+  MISMATCH: ('U1000', '5', 'IN0_REF', [''])
+  MISMATCH: ('U1000', '6', '2V5', [''])
+  MISMATCH: ('U1000', '7', '2V5', [''])
+  MISMATCH: ('U1000', '8', 'IN0_N', [''])
+  MISMATCH: ('U1000', '9', 'N2V5', [''])
+  MISMATCH: ('U1001', '1', 'IN0_TH', [''])
+  MISMATCH: ('U1001', '2', 'IN0_TH', [''])
+  MISMATCH: ('U1001', '3', 'IN0_TDIV', [''])
+  MISMATCH: ('U1001', '4', 'N2V5', [''])
+  MISMATCH: ('U1001', '5', 'IN1_TDIV', [''])
+  MISMATCH: ('U1001', '6', 'IN1_TH', [''])
+  MISMATCH: ('U1001', '7', 'IN1_TH', [''])
+  MISMATCH: ('U1001', '8', '2V5', [''])
+  MISMATCH: ('U101', '1', 'EE_E0', [''])
+  MISMATCH: ('U101', '2', 'EE_E1', [''])
+  MISMATCH: ('U101', '3', 'GND', [''])
+  MISMATCH: ('U101', '4', 'GND', [''])
+  MISMATCH: ('U101', '5', 'FMC_SDA', [''])
+  MISMATCH: ('U101', '6', 'FMC_SCL', [''])
+  MISMATCH: ('U101', '7', 'EE_WC', [''])
+  MISMATCH: ('U101', '8', '3P3VAUX', [''])
+  MISMATCH: ('U1010', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1010', '1', 'IN1_P', [''])
+  MISMATCH: ('U1010', '2', 'GND', [''])
+  MISMATCH: ('U1010', '3', 'N2V5', [''])
+  MISMATCH: ('U1010', '4', 'IN1_IN', [''])
+  MISMATCH: ('U1010', '5', 'IN1_REF', [''])
+  MISMATCH: ('U1010', '6', '2V5', [''])
+  MISMATCH: ('U1010', '7', '2V5', [''])
+  MISMATCH: ('U1010', '8', 'IN1_N', [''])
+  MISMATCH: ('U1010', '9', 'N2V5', [''])
+  MISMATCH: ('U1020', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1020', '1', 'IN2_P', [''])
+  MISMATCH: ('U1020', '2', 'GND', [''])
+  MISMATCH: ('U1020', '3', 'N2V5', [''])
+  MISMATCH: ('U1020', '4', 'IN2_IN', [''])
+  MISMATCH: ('U1020', '5', 'IN2_REF', [''])
+  MISMATCH: ('U1020', '6', '2V5', [''])
+  MISMATCH: ('U1020', '7', '2V5', [''])
+  MISMATCH: ('U1020', '8', 'IN2_N', [''])
+  MISMATCH: ('U1020', '9', 'N2V5', [''])
+  MISMATCH: ('U1021', '1', 'IN2_TH', [''])
+  MISMATCH: ('U1021', '2', 'IN2_TH', [''])
+  MISMATCH: ('U1021', '3', 'IN2_TDIV', [''])
+  MISMATCH: ('U1021', '4', 'N2V5', [''])
+  MISMATCH: ('U1021', '5', 'IN3_TDIV', [''])
+  MISMATCH: ('U1021', '6', 'IN3_TH', [''])
+  MISMATCH: ('U1021', '7', 'IN3_TH', [''])
+  MISMATCH: ('U1021', '8', '2V5', [''])
+  MISMATCH: ('U1030', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1030', '1', 'IN3_P', [''])
+  MISMATCH: ('U1030', '2', 'GND', [''])
+  MISMATCH: ('U1030', '3', 'N2V5', [''])
+  MISMATCH: ('U1030', '4', 'IN3_IN', [''])
+  MISMATCH: ('U1030', '5', 'IN3_REF', [''])
+  MISMATCH: ('U1030', '6', '2V5', [''])
+  MISMATCH: ('U1030', '7', '2V5', [''])
+  MISMATCH: ('U1030', '8', 'IN3_N', [''])
+  MISMATCH: ('U1030', '9', 'N2V5', [''])
+  MISMATCH: ('U1040', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1040', '1', 'IN4_P', [''])
+  MISMATCH: ('U1040', '2', 'GND', [''])
+  MISMATCH: ('U1040', '3', 'N2V5', [''])
+  MISMATCH: ('U1040', '4', 'IN4_IN', [''])
+  MISMATCH: ('U1040', '5', 'IN4_REF', [''])
+  MISMATCH: ('U1040', '6', '2V5', [''])
+  MISMATCH: ('U1040', '7', '2V5', [''])
+  MISMATCH: ('U1040', '8', 'IN4_N', [''])
+  MISMATCH: ('U1040', '9', 'N2V5', [''])
+  MISMATCH: ('U1041', '1', 'IN4_TH', [''])
+  MISMATCH: ('U1041', '2', 'IN4_TH', [''])
+  MISMATCH: ('U1041', '3', 'IN4_TDIV', [''])
+  MISMATCH: ('U1041', '4', 'N2V5', [''])
+  MISMATCH: ('U1041', '5', 'IN5_TDIV', [''])
+  MISMATCH: ('U1041', '6', 'IN5_TH', [''])
+  MISMATCH: ('U1041', '7', 'IN5_TH', [''])
+  MISMATCH: ('U1041', '8', '2V5', [''])
+  MISMATCH: ('U1050', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1050', '1', 'IN5_P', [''])
+  MISMATCH: ('U1050', '2', 'GND', [''])
+  MISMATCH: ('U1050', '3', 'N2V5', [''])
+  MISMATCH: ('U1050', '4', 'IN5_IN', [''])
+  MISMATCH: ('U1050', '5', 'IN5_REF', [''])
+  MISMATCH: ('U1050', '6', '2V5', [''])
+  MISMATCH: ('U1050', '7', '2V5', [''])
+  MISMATCH: ('U1050', '8', 'IN5_N', [''])
+  MISMATCH: ('U1050', '9', 'N2V5', [''])
+  MISMATCH: ('U1060', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1060', '1', 'IN6_P', [''])
+  MISMATCH: ('U1060', '2', 'GND', [''])
+  MISMATCH: ('U1060', '3', 'N2V5', [''])
+  MISMATCH: ('U1060', '4', 'IN6_IN', [''])
+  MISMATCH: ('U1060', '5', 'IN6_REF', [''])
+  MISMATCH: ('U1060', '6', '2V5', [''])
+  MISMATCH: ('U1060', '7', '2V5', [''])
+  MISMATCH: ('U1060', '8', 'IN6_N', [''])
+  MISMATCH: ('U1060', '9', 'N2V5', [''])
+  MISMATCH: ('U1061', '1', 'IN6_TH', [''])
+  MISMATCH: ('U1061', '2', 'IN6_TH', [''])
+  MISMATCH: ('U1061', '3', 'IN6_TDIV', [''])
+  MISMATCH: ('U1061', '4', 'N2V5', [''])
+  MISMATCH: ('U1061', '5', 'GND', [''])
+  MISMATCH: ('U1061', '6', 'U1061_SPARE', [''])
+  MISMATCH: ('U1061', '7', 'U1061_SPARE', [''])
+  MISMATCH: ('U1061', '8', '2V5', [''])
+  MISMATCH: ('U1100', '1', 'VADJ', [''])
+  MISMATCH: ('U1100', '2', 'GND', [''])
+  MISMATCH: ('U1100', '3', 'OUT0', [''])
+  MISMATCH: ('U1100', '4', 'OUT0_3V3', [''])
+  MISMATCH: ('U1100', '5', 'VADJ', [''])
+  MISMATCH: ('U1100', '6', '3V3_D', [''])
+  MISMATCH: ('U1101', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1101', '1', 'OUT0_3V3', [''])
+  MISMATCH: ('U1101', '2', 'GND', [''])
+  MISMATCH: ('U1101', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1101', '4', 'OUT0_DRV', [''])
+  MISMATCH: ('U1101', '5', 'OUT0_DRV', [''])
+  MISMATCH: ('U1101', '6', 'TX_INH', [''])
+  MISMATCH: ('U1101', '7', 'GND', [''])
+  MISMATCH: ('U1110', '1', 'VADJ', [''])
+  MISMATCH: ('U1110', '2', 'GND', [''])
+  MISMATCH: ('U1110', '3', 'OUT1', [''])
+  MISMATCH: ('U1110', '4', 'OUT1_3V3', [''])
+  MISMATCH: ('U1110', '5', 'VADJ', [''])
+  MISMATCH: ('U1110', '6', '3V3_D', [''])
+  MISMATCH: ('U1111', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1111', '1', 'OUT1_3V3', [''])
+  MISMATCH: ('U1111', '2', 'GND', [''])
+  MISMATCH: ('U1111', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1111', '4', 'OUT1_DRV', [''])
+  MISMATCH: ('U1111', '5', 'OUT1_DRV', [''])
+  MISMATCH: ('U1111', '6', 'TX_INH', [''])
+  MISMATCH: ('U1111', '7', 'GND', [''])
+  MISMATCH: ('U1120', '1', 'VADJ', [''])
+  MISMATCH: ('U1120', '2', 'GND', [''])
+  MISMATCH: ('U1120', '3', 'OUT2', [''])
+  MISMATCH: ('U1120', '4', 'OUT2_3V3', [''])
+  MISMATCH: ('U1120', '5', 'VADJ', [''])
+  MISMATCH: ('U1120', '6', '3V3_D', [''])
+  MISMATCH: ('U1121', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1121', '1', 'OUT2_3V3', [''])
+  MISMATCH: ('U1121', '2', 'GND', [''])
+  MISMATCH: ('U1121', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1121', '4', 'OUT2_DRV', [''])
+  MISMATCH: ('U1121', '5', 'OUT2_DRV', [''])
+  MISMATCH: ('U1121', '6', 'TX_INH', [''])
+  MISMATCH: ('U1121', '7', 'GND', [''])
+  MISMATCH: ('U1130', '1', 'VADJ', [''])
+  MISMATCH: ('U1130', '2', 'GND', [''])
+  MISMATCH: ('U1130', '3', 'OUT3', [''])
+  MISMATCH: ('U1130', '4', 'OUT3_3V3', [''])
+  MISMATCH: ('U1130', '5', 'VADJ', [''])
+  MISMATCH: ('U1130', '6', '3V3_D', [''])
+  MISMATCH: ('U1131', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1131', '1', 'OUT3_3V3', [''])
+  MISMATCH: ('U1131', '2', 'GND', [''])
+  MISMATCH: ('U1131', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1131', '4', 'OUT3_DRV', [''])
+  MISMATCH: ('U1131', '5', 'OUT3_DRV', [''])
+  MISMATCH: ('U1131', '6', 'TX_INH', [''])
+  MISMATCH: ('U1131', '7', 'GND', [''])
+  MISMATCH: ('U1140', '1', 'VADJ', [''])
+  MISMATCH: ('U1140', '2', 'GND', [''])
+  MISMATCH: ('U1140', '3', 'OUT4', [''])
+  MISMATCH: ('U1140', '4', 'OUT4_3V3', [''])
+  MISMATCH: ('U1140', '5', 'VADJ', [''])
+  MISMATCH: ('U1140', '6', '3V3_D', [''])
+  MISMATCH: ('U1141', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1141', '1', 'OUT4_3V3', [''])
+  MISMATCH: ('U1141', '2', 'GND', [''])
+  MISMATCH: ('U1141', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1141', '4', 'OUT4_DRV', [''])
+  MISMATCH: ('U1141', '5', 'OUT4_DRV', [''])
+  MISMATCH: ('U1141', '6', 'TX_INH', [''])
+  MISMATCH: ('U1141', '7', 'GND', [''])
+  MISMATCH: ('U1150', '1', 'VADJ', [''])
+  MISMATCH: ('U1150', '2', 'GND', [''])
+  MISMATCH: ('U1150', '3', 'OUT5', [''])
+  MISMATCH: ('U1150', '4', 'OUT5_3V3', [''])
+  MISMATCH: ('U1150', '5', 'VADJ', [''])
+  MISMATCH: ('U1150', '6', '3V3_D', [''])
+  MISMATCH: ('U1151', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1151', '1', 'OUT5_3V3', [''])
+  MISMATCH: ('U1151', '2', 'GND', [''])
+  MISMATCH: ('U1151', '3', '5V0_OUT', [''])
+  MISMATCH: ('U1151', '4', 'OUT5_DRV', [''])
+  MISMATCH: ('U1151', '5', 'OUT5_DRV', [''])
+  MISMATCH: ('U1151', '6', 'TX_INH', [''])
+  MISMATCH: ('U1151', '7', 'GND', [''])
+  MISMATCH: ('U1160', '1', '5V5_IN_OUT', [''])
+  MISMATCH: ('U1160', '2', '5V5_IN_OUT', [''])
+  MISMATCH: ('U1160', '3', 'EN_5V0_OUT', [''])
+  MISMATCH: ('U1160', '4', 'RAILS_PG', [''])
+  MISMATCH: ('U1160', '5', 'FB_5V0_OUT', [''])
+  MISMATCH: ('U1160', '6', 'GND', [''])
+  MISMATCH: ('U1160', '7', 'NR_5V0_OUT', [''])
+  MISMATCH: ('U1160', '8', '5V0_OUT', [''])
+  MISMATCH: ('U1160', '9', '5V0_OUT', [''])
+  MISMATCH: ('U1160', '10', '5V0_OUT', [''])
+  MISMATCH: ('U1160', '11', 'GND', [''])
+  MISMATCH: ('U1200', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1200', '1', 'EXP_RST_N', [''])
+  MISMATCH: ('U1200', '2', 'ST_V1', [''])
+  MISMATCH: ('U1200', '3', 'ST_V2', [''])
+  MISMATCH: ('U1200', '4', 'LOOP_SEL', [''])
+  MISMATCH: ('U1200', '5', 'PA_EN', [''])
+  MISMATCH: ('U1200', '6', 'GND', [''])
+  MISMATCH: ('U1200', '7', 'LED_EN', [''])
+  MISMATCH: ('U1200', '8', 'REF_SEL', [''])
+  MISMATCH: ('U1200', '9', 'CLK_SEL', [''])
+  MISMATCH: ('U1200', '10', 'LED_STAT_K', [''])
+  MISMATCH: ('U1200', '12', 'HK_SCL', [''])
+  MISMATCH: ('U1200', '13', 'HK_SDA', [''])
+  MISMATCH: ('U1200', '14', '3V3_D', [''])
+  MISMATCH: ('U1200', '15', '3V3_D', [''])
+  MISMATCH: ('U1200', '16', 'GND', [''])
+  MISMATCH: ('U1200', '17', 'GND', [''])
+  MISMATCH: ('U1201', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1201', '1', 'EXP_RST_N', [''])
+  MISMATCH: ('U1201', '2', 'MAST_TX_EN', [''])
+  MISMATCH: ('U1201', '3', 'MAST_RX_EN', [''])
+  MISMATCH: ('U1201', '4', 'FLT_N', [''])
+  MISMATCH: ('U1201', '5', 'LD_RX', [''])
+  MISMATCH: ('U1201', '6', 'GND', [''])
+  MISMATCH: ('U1201', '7', 'LD_TX', [''])
+  MISMATCH: ('U1201', '8', 'SIG_BAR1', [''])
+  MISMATCH: ('U1201', '9', 'SIG_BAR2', [''])
+  MISMATCH: ('U1201', '10', 'SIG_BAR3', [''])
+  MISMATCH: ('U1201', '12', 'HK_SCL', [''])
+  MISMATCH: ('U1201', '13', 'HK_SDA', [''])
+  MISMATCH: ('U1201', '14', '3V3_D', [''])
+  MISMATCH: ('U1201', '15', '3V3_D', [''])
+  MISMATCH: ('U1201', '16', '3V3_D', [''])
+  MISMATCH: ('U1201', '17', 'GND', [''])
+  MISMATCH: ('U1202', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1202', '1', 'CS_A0', [''])
+  MISMATCH: ('U1202', '2', 'CS_A1', [''])
+  MISMATCH: ('U1202', '3', 'CS_A2', [''])
+  MISMATCH: ('U1202', '4', 'TERM_REFIN', [''])
+  MISMATCH: ('U1202', '5', 'TERM_IN0', [''])
+  MISMATCH: ('U1202', '6', 'TERM_IN1', [''])
+  MISMATCH: ('U1202', '7', 'TERM_IN2', [''])
+  MISMATCH: ('U1202', '8', 'TERM_IN3', [''])
+  MISMATCH: ('U1202', '9', 'GND', [''])
+  MISMATCH: ('U1202', '10', 'TERM_IN4', [''])
+  MISMATCH: ('U1202', '11', 'TERM_IN5', [''])
+  MISMATCH: ('U1202', '12', 'TERM_IN6', [''])
+  MISMATCH: ('U1202', '13', 'LINK_IN01', [''])
+  MISMATCH: ('U1202', '14', 'LINK_IN45', [''])
+  MISMATCH: ('U1202', '15', 'LINK_IN23', [''])
+  MISMATCH: ('U1202', '18', 'GND', [''])
+  MISMATCH: ('U1202', '19', 'HK_SCL', [''])
+  MISMATCH: ('U1202', '20', 'HK_SDA', [''])
+  MISMATCH: ('U1202', '21', '3V3_D', [''])
+  MISMATCH: ('U1202', '23', '3V3_D', [''])
+  MISMATCH: ('U1202', '24', 'GND', [''])
+  MISMATCH: ('U1202', '25', 'GND', [''])
+  MISMATCH: ('U1205', '1', 'I2C_EN', [''])
+  MISMATCH: ('U1205', '2', 'HK_SCL', [''])
+  MISMATCH: ('U1205', '3', 'FMC_SCL', [''])
+  MISMATCH: ('U1205', '4', 'GND', [''])
+  MISMATCH: ('U1205', '5', 'I2C_READY', [''])
+  MISMATCH: ('U1205', '6', 'FMC_SDA', [''])
+  MISMATCH: ('U1205', '7', 'HK_SDA', [''])
+  MISMATCH: ('U1205', '8', '3P3VAUX', [''])
+  MISMATCH: ('U1210', '2', 'LED_EN', [''])
+  MISMATCH: ('U1210', '3', 'GND', [''])
+  MISMATCH: ('U1210', '4', 'LED_K', [''])
+  MISMATCH: ('U1210', '5', '3V3_D', [''])
+  MISMATCH: ('U1220', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U1220', '1', 'GND', [''])
+  MISMATCH: ('U1220', '2', 'TEL_MUX', [''])
+  MISMATCH: ('U1220', '3', 'TEL_MUX', [''])
+  MISMATCH: ('U1220', '4', 'GND', [''])
+  MISMATCH: ('U1220', '5', 'TEL15', [''])
+  MISMATCH: ('U1220', '6', 'TEL14', [''])
+  MISMATCH: ('U1220', '7', 'TEL13', [''])
+  MISMATCH: ('U1220', '8', 'TEL12', [''])
+  MISMATCH: ('U1220', '9', 'TEL11', [''])
+  MISMATCH: ('U1220', '10', 'TEL10', [''])
+  MISMATCH: ('U1220', '11', 'TEL9', [''])
+  MISMATCH: ('U1220', '12', 'TEL8', [''])
+  MISMATCH: ('U1220', '13', 'TEL7', [''])
+  MISMATCH: ('U1220', '14', 'TEL6', [''])
+  MISMATCH: ('U1220', '15', 'TEL5', [''])
+  MISMATCH: ('U1220', '16', 'TEL4', [''])
+  MISMATCH: ('U1220', '17', 'TEL3', [''])
+  MISMATCH: ('U1220', '18', 'TEL2', [''])
+  MISMATCH: ('U1220', '19', 'TEL1', [''])
+  MISMATCH: ('U1220', '20', 'TEL0', [''])
+  MISMATCH: ('U1220', '21', '3V3_A', [''])
+  MISMATCH: ('U1220', '22', 'GND', [''])
+  MISMATCH: ('U1220', '23', 'CS_TELEM_N', [''])
+  MISMATCH: ('U1220', '24', 'SCLK', [''])
+  MISMATCH: ('U1220', '25', 'MOSI', [''])
+  MISMATCH: ('U1220', '26', 'MISO_M', [''])
+  MISMATCH: ('U1220', '27', 'GND', [''])
+  MISMATCH: ('U1220', '28', '3V3_D', [''])
+  MISMATCH: ('U1220', '29', 'FAN_EN', [''])
+  MISMATCH: ('U1220', '30', 'GND', [''])
+  MISMATCH: ('U1220', '31', 'TEL_REF', [''])
+  MISMATCH: ('U1220', '32', '3V3_A', [''])
+  MISMATCH: ('U1220', '33', 'GND', [''])
+  MISMATCH: ('U1301', '1', 'MAST_TX_EN', [''])
+  MISMATCH: ('U1301', '2', 'GND', [''])
+  MISMATCH: ('U1301', '4', 'FLT_N', [''])
+  MISMATCH: ('U1301', '5', 'JACK_IN', [''])
+  MISMATCH: ('U1301', '6', 'MTX_FEED', [''])
+  MISMATCH: ('U1301', '7', 'DVDT_MTX', [''])
+  MISMATCH: ('U1301', '8', 'GND', [''])
+  MISMATCH: ('U1301', '9', 'ILM_MTX', [''])
+  MISMATCH: ('U1301', '10', 'ITIMER_MTX', [''])
+  MISMATCH: ('U1351', '1', 'MAST_RX_EN', [''])
+  MISMATCH: ('U1351', '2', 'GND', [''])
+  MISMATCH: ('U1351', '4', 'FLT_N', [''])
+  MISMATCH: ('U1351', '5', 'JACK_IN', [''])
+  MISMATCH: ('U1351', '6', 'MRX_FEED', [''])
+  MISMATCH: ('U1351', '7', 'DVDT_MRX', [''])
+  MISMATCH: ('U1351', '8', 'GND', [''])
+  MISMATCH: ('U1351', '9', 'ILM_MRX', [''])
+  MISMATCH: ('U1351', '10', 'ITIMER_MRX', [''])
+  MISMATCH: ('U1400', '1', 'FAN_EN', [''])
+  MISMATCH: ('U1400', '2', 'GND', [''])
+  MISMATCH: ('U1400', '4', 'FLT_N', [''])
+  MISMATCH: ('U1400', '5', '12V_BUS', [''])
+  MISMATCH: ('U1400', '6', 'FAN_12V', [''])
+  MISMATCH: ('U1400', '7', 'DVDT_FAN', [''])
+  MISMATCH: ('U1400', '8', 'GND', [''])
+  MISMATCH: ('U1400', '9', 'ILM_FAN', [''])
+  MISMATCH: ('U1400', '10', 'ITIMER_FAN', [''])
+  MISMATCH: ('U200', '1', 'UV_20', [''])
+  MISMATCH: ('U200', '2', 'JACK_GOOD', [''])
+  MISMATCH: ('U200', '4', 'FLT_20_N', [''])
+  MISMATCH: ('U200', '5', '12P0V', [''])
+  MISMATCH: ('U200', '6', '12V_BUS', [''])
+  MISMATCH: ('U200', '7', 'DVDT_20', [''])
+  MISMATCH: ('U200', '8', 'GND', [''])
+  MISMATCH: ('U200', '9', 'ILM_20', [''])
+  MISMATCH: ('U200', '10', 'ITIMER_20', [''])
+  MISMATCH: ('U210', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U210', '1', '8V0_PA', [''])
+  MISMATCH: ('U210', '3', '8V0_PA', [''])
+  MISMATCH: ('U210', '5', 'GND', [''])
+  MISMATCH: ('U210', '7', 'GND', [''])
+  MISMATCH: ('U210', '11', 'GND', [''])
+  MISMATCH: ('U210', '13', 'PA_EN', [''])
+  MISMATCH: ('U210', '14', 'PA_NR', [''])
+  MISMATCH: ('U210', '15', '12V_PA', [''])
+  MISMATCH: ('U210', '16', '12V_PA', [''])
+  MISMATCH: ('U210', '20', '8V0_PA', [''])
+  MISMATCH: ('U210', '21', 'GND', [''])
+  MISMATCH: ('U220', '1', '5V5_IN_RX', [''])
+  MISMATCH: ('U220', '2', '5V5_IN_RX', [''])
+  MISMATCH: ('U220', '3', 'EN_5V0_RX', [''])
+  MISMATCH: ('U220', '4', 'RAILS_PG', [''])
+  MISMATCH: ('U220', '5', 'FB_5V0_RX', [''])
+  MISMATCH: ('U220', '6', 'GND', [''])
+  MISMATCH: ('U220', '7', 'NR_5V0_RX', [''])
+  MISMATCH: ('U220', '8', '5V0_RX', [''])
+  MISMATCH: ('U220', '9', '5V0_RX', [''])
+  MISMATCH: ('U220', '10', '5V0_RX', [''])
+  MISMATCH: ('U220', '11', 'GND', [''])
+  MISMATCH: ('U230', '1', '5V5_IN_TX', [''])
+  MISMATCH: ('U230', '2', '5V5_IN_TX', [''])
+  MISMATCH: ('U230', '3', 'EN_5V0_TX', [''])
+  MISMATCH: ('U230', '4', 'RAILS_PG', [''])
+  MISMATCH: ('U230', '5', 'FB_5V0_TX', [''])
+  MISMATCH: ('U230', '6', 'GND', [''])
+  MISMATCH: ('U230', '7', 'NR_5V0_TX', [''])
+  MISMATCH: ('U230', '8', '5V0_TX', [''])
+  MISMATCH: ('U230', '9', '5V0_TX', [''])
+  MISMATCH: ('U230', '10', '5V0_TX', [''])
+  MISMATCH: ('U230', '11', 'GND', [''])
+  MISMATCH: ('U240', '1', '5V5_IN_A', [''])
+  MISMATCH: ('U240', '2', '5V5_IN_A', [''])
+  MISMATCH: ('U240', '3', 'EN_5V0_A', [''])
+  MISMATCH: ('U240', '4', 'RAILS_PG', [''])
+  MISMATCH: ('U240', '5', 'FB_5V0_A', [''])
+  MISMATCH: ('U240', '6', 'GND', [''])
+  MISMATCH: ('U240', '7', 'NR_5V0_A', [''])
+  MISMATCH: ('U240', '8', '5V0_A', [''])
+  MISMATCH: ('U240', '9', '5V0_A', [''])
+  MISMATCH: ('U240', '10', '5V0_A', [''])
+  MISMATCH: ('U240', '11', 'GND', [''])
+  MISMATCH: ('U250', '1', '3V8_IN_2V5', [''])
+  MISMATCH: ('U250', '2', '3V8_IN_2V5', [''])
+  MISMATCH: ('U250', '3', 'CMP_EN', [''])
+  MISMATCH: ('U250', '4', 'RAILS_PG', [''])
+  MISMATCH: ('U250', '5', 'FB_2V5', [''])
+  MISMATCH: ('U250', '6', 'GND', [''])
+  MISMATCH: ('U250', '7', 'NR_2V5', [''])
+  MISMATCH: ('U250', '8', '2V5', [''])
+  MISMATCH: ('U250', '9', '2V5', [''])
+  MISMATCH: ('U250', '10', '2V5', [''])
+  MISMATCH: ('U250', '11', 'GND', [''])
+  MISMATCH: ('U260', '1', '3V8_IN_PLL_RX', [''])
+  MISMATCH: ('U260', '2', 'GND', [''])
+  MISMATCH: ('U260', '3', '3V8_IN_PLL_RX', [''])
+  MISMATCH: ('U260', '5', '3V3_PLL_RX', [''])
+  MISMATCH: ('U270', '1', '3V8_IN_PLL_TX', [''])
+  MISMATCH: ('U270', '2', 'GND', [''])
+  MISMATCH: ('U270', '3', '3V8_IN_PLL_TX', [''])
+  MISMATCH: ('U270', '5', '3V3_PLL_TX', [''])
+  MISMATCH: ('U280', '1', '3V8_IN_A', [''])
+  MISMATCH: ('U280', '2', 'GND', [''])
+  MISMATCH: ('U280', '3', '3V8_IN_A', [''])
+  MISMATCH: ('U280', '5', '3V3_A', [''])
+  MISMATCH: ('U290', '1', '3V8_IN_D', [''])
+  MISMATCH: ('U290', '2', 'GND', [''])
+  MISMATCH: ('U290', '3', '3V8_IN_D', [''])
+  MISMATCH: ('U290', '5', '3V3_D', [''])
+  MISMATCH: ('U300', '1', '3V8_IN_CMP', [''])
+  MISMATCH: ('U300', '2', 'GND', [''])
+  MISMATCH: ('U300', '3', 'CMP_EN', [''])
+  MISMATCH: ('U300', '5', '3V3_CMP', [''])
+  MISMATCH: ('U310', '1', '3V8_IN_ADC', [''])
+  MISMATCH: ('U310', '2', 'GND', [''])
+  MISMATCH: ('U310', '3', '3V8_IN_ADC', [''])
+  MISMATCH: ('U310', '5', '1V8_ADC', [''])
+  MISMATCH: ('U320', '1', 'RT_5V5', [''])
+  MISMATCH: ('U320', '2', 'EN_5V5', [''])
+  MISMATCH: ('U320', '3', '12V_BUS', [''])
+  MISMATCH: ('U320', '4', 'GND', [''])
+  MISMATCH: ('U320', '5', 'SW_5V5', [''])
+  MISMATCH: ('U320', '6', 'BST_5V5', [''])
+  MISMATCH: ('U320', '7', 'SS_5V5', [''])
+  MISMATCH: ('U320', '8', 'FB_5V5', [''])
+  MISMATCH: ('U330', '1', 'RT_3V8', [''])
+  MISMATCH: ('U330', '2', 'EN_3V8', [''])
+  MISMATCH: ('U330', '3', '12V_BUS', [''])
+  MISMATCH: ('U330', '4', 'GND', [''])
+  MISMATCH: ('U330', '5', 'SW_3V8', [''])
+  MISMATCH: ('U330', '6', 'BST_3V8', [''])
+  MISMATCH: ('U330', '7', 'SS_3V8', [''])
+  MISMATCH: ('U330', '8', 'FB_3V8', [''])
+  MISMATCH: ('U340', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U340', '1', '3V8_IN_NEG', [''])
+  MISMATCH: ('U340', '2', 'GND', [''])
+  MISMATCH: ('U340', '3', 'CP_NEG', [''])
+  MISMATCH: ('U340', '4', 'N2V5', [''])
+  MISMATCH: ('U340', '5', 'FB_N2V5', [''])
+  MISMATCH: ('U340', '6', 'CMP_EN', [''])
+  MISMATCH: ('U340', '7', 'CP_C1N', [''])
+  MISMATCH: ('U340', '8', 'CP_C1P', [''])
+  MISMATCH: ('U340', '9', 'GND', [''])
+  MISMATCH: ('U350', '1', 'UV_35', [''])
+  MISMATCH: ('U350', '2', 'OV_JACK', [''])
+  MISMATCH: ('U350', '3', 'JACK_GOOD', [''])
+  MISMATCH: ('U350', '4', 'FLT_35_N', [''])
+  MISMATCH: ('U350', '5', 'JACK_IN', [''])
+  MISMATCH: ('U350', '6', '12V_BUS', [''])
+  MISMATCH: ('U350', '7', 'DVDT_35', [''])
+  MISMATCH: ('U350', '8', 'GND', [''])
+  MISMATCH: ('U350', '9', 'ILM_35', [''])
+  MISMATCH: ('U350', '10', 'ITIMER_35', [''])
+  MISMATCH: ('U400', '1', 'VADJ', [''])
+  MISMATCH: ('U400', '2', 'VADJ', [''])
+  MISMATCH: ('U400', '3', 'SPI_SCLK', [''])
+  MISMATCH: ('U400', '4', 'SPI_MOSI', [''])
+  MISMATCH: ('U400', '5', 'GND', [''])
+  MISMATCH: ('U400', '6', 'GND', [''])
+  MISMATCH: ('U400', '7', 'GND', [''])
+  MISMATCH: ('U400', '8', 'SPI_CS_STROBE', [''])
+  MISMATCH: ('U400', '9', 'LOOP_HOLD', [''])
+  MISMATCH: ('U400', '10', 'TX_ENABLE', [''])
+  MISMATCH: ('U400', '11', 'GND', [''])
+  MISMATCH: ('U400', '12', 'GND', [''])
+  MISMATCH: ('U400', '13', 'GND', [''])
+  MISMATCH: ('U400', '14', 'TX_EN', [''])
+  MISMATCH: ('U400', '15', 'LOOP_HOLD_M', [''])
+  MISMATCH: ('U400', '16', 'CS_STB', [''])
+  MISMATCH: ('U400', '20', 'MOSI', [''])
+  MISMATCH: ('U400', '21', 'SCLK', [''])
+  MISMATCH: ('U400', '22', 'XLT_OE_N', [''])
+  MISMATCH: ('U400', '23', '3V3_D', [''])
+  MISMATCH: ('U400', '24', '3V3_D', [''])
+  MISMATCH: ('U401', '2', 'RAILS_PG', [''])
+  MISMATCH: ('U401', '3', 'GND', [''])
+  MISMATCH: ('U401', '4', 'XLT_OE_N', [''])
+  MISMATCH: ('U401', '5', '3V3_D', [''])
+  MISMATCH: ('U402', '1', 'CS_A0', [''])
+  MISMATCH: ('U402', '2', 'CS_A1', [''])
+  MISMATCH: ('U402', '3', 'CS_A2', [''])
+  MISMATCH: ('U402', '4', 'GND', [''])
+  MISMATCH: ('U402', '5', 'GND', [''])
+  MISMATCH: ('U402', '6', 'CS_STB', [''])
+  MISMATCH: ('U402', '7', 'CS_TELEM_N', [''])
+  MISMATCH: ('U402', '8', 'GND', [''])
+  MISMATCH: ('U402', '9', 'CS_ADC_M_N', [''])
+  MISMATCH: ('U402', '10', 'CS_VCXO_N', [''])
+  MISMATCH: ('U402', '11', 'CS_DAC_N', [''])
+  MISMATCH: ('U402', '12', 'SEL_ATT_TX_N', [''])
+  MISMATCH: ('U402', '13', 'SEL_ATT_RX_N', [''])
+  MISMATCH: ('U402', '14', 'CS_SYN_TX_N', [''])
+  MISMATCH: ('U402', '15', 'CS_SYN_RX_N', [''])
+  MISMATCH: ('U402', '16', '3V3_D', [''])
+  MISMATCH: ('U403', '1', 'SEL_ATT_RX_N', [''])
+  MISMATCH: ('U403', '2', 'GND', [''])
+  MISMATCH: ('U403', '3', 'SEL_ATT_TX_N', [''])
+  MISMATCH: ('U403', '4', 'LE_ATT_TX', [''])
+  MISMATCH: ('U403', '5', '3V3_D', [''])
+  MISMATCH: ('U403', '6', 'LE_ATT_RX', [''])
+  MISMATCH: ('U405', '1', 'VADJ', [''])
+  MISMATCH: ('U405', '2', 'GND', [''])
+  MISMATCH: ('U405', '3', 'SPI_MISO', [''])
+  MISMATCH: ('U405', '4', 'MISO_M', [''])
+  MISMATCH: ('U405', '5', 'GND', [''])
+  MISMATCH: ('U405', '6', '3V3_D', [''])
+  MISMATCH: ('U407', '1', 'VADJ', [''])
+  MISMATCH: ('U407', '2', 'GND', [''])
+  MISMATCH: ('U407', '3', 'CS_ADC_N', [''])
+  MISMATCH: ('U407', '4', 'CS_ADC_M_N', [''])
+  MISMATCH: ('U407', '5', 'GND', [''])
+  MISMATCH: ('U407', '6', '3V3_D', [''])
+  MISMATCH: ('U500', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U500', '1', 'SCLK', [''])
+  MISMATCH: ('U500', '2', 'MOSI', [''])
+  MISMATCH: ('U500', '3', 'CS_SYN_RX_N', [''])
+  MISMATCH: ('U500', '4', 'CE_RX', [''])
+  MISMATCH: ('U500', '6', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '7', 'CP_RX', [''])
+  MISMATCH: ('U500', '8', 'GND', [''])
+  MISMATCH: ('U500', '9', 'GND', [''])
+  MISMATCH: ('U500', '10', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '11', 'GND', [''])
+  MISMATCH: ('U500', '12', 'RFA_P_RX', [''])
+  MISMATCH: ('U500', '13', 'RFA_N_RX', [''])
+  MISMATCH: ('U500', '14', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '15', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '16', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '17', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '18', 'GND', [''])
+  MISMATCH: ('U500', '19', 'NF_RX', [''])
+  MISMATCH: ('U500', '20', 'TUNE_RX', [''])
+  MISMATCH: ('U500', '21', 'GND', [''])
+  MISMATCH: ('U500', '22', 'RSET_RX', [''])
+  MISMATCH: ('U500', '23', 'BF_RX', [''])
+  MISMATCH: ('U500', '24', 'REG_RX', [''])
+  MISMATCH: ('U500', '25', 'LD_RX', [''])
+  MISMATCH: ('U500', '26', 'RFEN_RX', [''])
+  MISMATCH: ('U500', '27', 'GND', [''])
+  MISMATCH: ('U500', '28', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '29', 'REFIN_RX', [''])
+  MISMATCH: ('U500', '31', 'GND', [''])
+  MISMATCH: ('U500', '32', '3V3_PLL_RX', [''])
+  MISMATCH: ('U500', '33', 'GND', [''])
+  MISMATCH: ('U520', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U520', '1', 'SCLK', [''])
+  MISMATCH: ('U520', '2', 'MOSI', [''])
+  MISMATCH: ('U520', '3', 'CS_SYN_TX_N', [''])
+  MISMATCH: ('U520', '4', 'CE_TX', [''])
+  MISMATCH: ('U520', '6', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '7', 'CP_TX', [''])
+  MISMATCH: ('U520', '8', 'GND', [''])
+  MISMATCH: ('U520', '9', 'GND', [''])
+  MISMATCH: ('U520', '10', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '11', 'GND', [''])
+  MISMATCH: ('U520', '12', 'RFA_P_TX', [''])
+  MISMATCH: ('U520', '13', 'RFA_N_TX', [''])
+  MISMATCH: ('U520', '14', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '15', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '16', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '17', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '18', 'GND', [''])
+  MISMATCH: ('U520', '19', 'NF_TX', [''])
+  MISMATCH: ('U520', '20', 'TUNE_TX', [''])
+  MISMATCH: ('U520', '21', 'GND', [''])
+  MISMATCH: ('U520', '22', 'RSET_TX', [''])
+  MISMATCH: ('U520', '23', 'BF_TX', [''])
+  MISMATCH: ('U520', '24', 'REG_TX', [''])
+  MISMATCH: ('U520', '25', 'LD_TX', [''])
+  MISMATCH: ('U520', '26', 'RFEN_TX', [''])
+  MISMATCH: ('U520', '27', 'GND', [''])
+  MISMATCH: ('U520', '28', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '29', 'REFIN_TX', [''])
+  MISMATCH: ('U520', '31', 'GND', [''])
+  MISMATCH: ('U520', '32', '3V3_PLL_TX', [''])
+  MISMATCH: ('U520', '33', 'GND', [''])
+  MISMATCH: ('U615', '2', 'VCXO_OUT', [''])
+  MISMATCH: ('U615', '3', 'GND', [''])
+  MISMATCH: ('U615', '4', 'CLK1_DRV', [''])
+  MISMATCH: ('U615', '5', '3V3_PLL_RX', [''])
+  MISMATCH: ('U620', '1', '3V3_A', [''])
+  MISMATCH: ('U620', '2', 'VREF_VC', [''])
+  MISMATCH: ('U620', '3', 'VC_DAC', [''])
+  MISMATCH: ('U620', '4', 'VC_DAC', [''])
+  MISMATCH: ('U620', '5', 'CS_VCXO_N', [''])
+  MISMATCH: ('U620', '6', 'SCLK', [''])
+  MISMATCH: ('U620', '7', 'MOSI', [''])
+  MISMATCH: ('U620', '8', 'GND', [''])
+  MISMATCH: ('U630', '1', 'VC_ANA', [''])
+  MISMATCH: ('U630', '2', 'GND', [''])
+  MISMATCH: ('U630', '3', 'VC_DAC', [''])
+  MISMATCH: ('U630', '4', 'VC_SW', [''])
+  MISMATCH: ('U630', '5', '3V3_A', [''])
+  MISMATCH: ('U630', '6', 'LOOP_SEL', [''])
+  MISMATCH: ('U635', '1', 'VC_ANA', [''])
+  MISMATCH: ('U635', '2', 'INT_SUM', [''])
+  MISMATCH: ('U635', '3', 'INT_REF', [''])
+  MISMATCH: ('U635', '4', 'GND', [''])
+  MISMATCH: ('U635', '5', 'VMID_DIV', [''])
+  MISMATCH: ('U635', '6', 'VMID_DRV', [''])
+  MISMATCH: ('U635', '7', 'VMID_DRV', [''])
+  MISMATCH: ('U635', '8', '3V3_A', [''])
+  MISMATCH: ('U638', '1', 'VC_ANA', [''])
+  MISMATCH: ('U638', '2', 'GND', [''])
+  MISMATCH: ('U638', '4', 'INT_SUM', [''])
+  MISMATCH: ('U638', '5', '3V3_A', [''])
+  MISMATCH: ('U638', '6', 'LOOP_HOLD_M', [''])
+  MISMATCH: ('U640', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U640', '1', 'GND', [''])
+  MISMATCH: ('U640', '2', 'CLK_SEL_B', [''])
+  MISMATCH: ('U640', '3', 'CLKIN1_P', [''])
+  MISMATCH: ('U640', '4', 'VAC_REF', [''])
+  MISMATCH: ('U640', '5', '2V5', [''])
+  MISMATCH: ('U640', '6', 'CLKIN0_P', [''])
+  MISMATCH: ('U640', '7', 'VAC_REF', [''])
+  MISMATCH: ('U640', '8', 'VAC_REF', [''])
+  MISMATCH: ('U640', '9', 'REF_CLK_P', [''])
+  MISMATCH: ('U640', '10', 'REF_CLK_N', [''])
+  MISMATCH: ('U640', '17', 'GND', [''])
+  MISMATCH: ('U650', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U650', '1', 'REFIN_P', [''])
+  MISMATCH: ('U650', '2', 'GND', [''])
+  MISMATCH: ('U650', '3', 'N2V5', [''])
+  MISMATCH: ('U650', '4', 'REFIN_IN', [''])
+  MISMATCH: ('U650', '5', 'REFIN_REF', [''])
+  MISMATCH: ('U650', '6', '2V5', [''])
+  MISMATCH: ('U650', '7', '2V5', [''])
+  MISMATCH: ('U650', '8', 'REFIN_N', [''])
+  MISMATCH: ('U650', '9', 'N2V5', [''])
+  MISMATCH: ('U651', '1', '3V3_A', [''])
+  MISMATCH: ('U651', '2', 'GND', [''])
+  MISMATCH: ('U651', '3', 'REFIN_P', [''])
+  MISMATCH: ('U651', '4', 'REFIN_N', [''])
+  MISMATCH: ('U651', '5', 'REFIN_SQ', [''])
+  MISMATCH: ('U652', '1', 'REFIN_TH', [''])
+  MISMATCH: ('U652', '2', 'REFIN_TH', [''])
+  MISMATCH: ('U652', '3', 'REFIN_TDIV', [''])
+  MISMATCH: ('U652', '4', 'N2V5', [''])
+  MISMATCH: ('U652', '5', 'GND', [''])
+  MISMATCH: ('U652', '6', 'U652_SPARE', [''])
+  MISMATCH: ('U652', '7', 'U652_SPARE', [''])
+  MISMATCH: ('U652', '8', '2V5', [''])
+  MISMATCH: ('U660', '1', 'REFIN_SQ', [''])
+  MISMATCH: ('U660', '2', 'GND', [''])
+  MISMATCH: ('U660', '3', 'TCXO_OUT', [''])
+  MISMATCH: ('U660', '4', 'REF_TX_SRC', [''])
+  MISMATCH: ('U660', '5', '3V3_PLL_TX', [''])
+  MISMATCH: ('U660', '6', 'REF_SEL', [''])
+  MISMATCH: ('U665', '2', 'REF_TX_SRC', [''])
+  MISMATCH: ('U665', '3', 'GND', [''])
+  MISMATCH: ('U665', '4', 'CLK0_DRV', [''])
+  MISMATCH: ('U665', '5', '3V3_PLL_TX', [''])
+  MISMATCH: ('U670', '2', 'REF_TX_SRC', [''])
+  MISMATCH: ('U670', '3', 'GND', [''])
+  MISMATCH: ('U670', '4', 'REFOUT_DRV', [''])
+  MISMATCH: ('U670', '5', '3V3_A', [''])
+  MISMATCH: ('U740', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U740', '1', 'TX_INH', [''])
+  MISMATCH: ('U740', '2', 'GND', [''])
+  MISMATCH: ('U740', '3', 'LO_TX_P', [''])
+  MISMATCH: ('U740', '4', 'LO_TX_N', [''])
+  MISMATCH: ('U740', '5', 'GND', [''])
+  MISMATCH: ('U740', '8', 'GND', [''])
+  MISMATCH: ('U740', '9', 'BBQN', [''])
+  MISMATCH: ('U740', '10', 'BBQP', [''])
+  MISMATCH: ('U740', '11', 'GND', [''])
+  MISMATCH: ('U740', '12', 'GND', [''])
+  MISMATCH: ('U740', '14', 'GND', [''])
+  MISMATCH: ('U740', '16', 'TX_MOD', [''])
+  MISMATCH: ('U740', '17', 'GND', [''])
+  MISMATCH: ('U740', '18', '5V0_TX', [''])
+  MISMATCH: ('U740', '19', 'GND', [''])
+  MISMATCH: ('U740', '20', 'GND', [''])
+  MISMATCH: ('U740', '21', 'BBIP', [''])
+  MISMATCH: ('U740', '22', 'BBIN', [''])
+  MISMATCH: ('U740', '23', 'GND', [''])
+  MISMATCH: ('U740', '24', '5V0_TX', [''])
+  MISMATCH: ('U740', '25', 'GND', [''])
+  MISMATCH: ('U750', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U750', '1', 'GND', [''])
+  MISMATCH: ('U750', '2', '3V3_PLL_TX', [''])
+  MISMATCH: ('U750', '3', '3V3_PLL_TX', [''])
+  MISMATCH: ('U750', '4', 'GND', [''])
+  MISMATCH: ('U750', '5', 'TX_A1', [''])
+  MISMATCH: ('U750', '6', 'GND', [''])
+  MISMATCH: ('U750', '7', 'GND', [''])
+  MISMATCH: ('U750', '8', 'GND', [''])
+  MISMATCH: ('U750', '9', 'GND', [''])
+  MISMATCH: ('U750', '10', 'GND', [''])
+  MISMATCH: ('U750', '11', 'GND', [''])
+  MISMATCH: ('U750', '12', 'GND', [''])
+  MISMATCH: ('U750', '13', 'GND', [''])
+  MISMATCH: ('U750', '14', 'TX_A2', [''])
+  MISMATCH: ('U750', '15', 'GND', [''])
+  MISMATCH: ('U750', '16', 'LE_ATT_TX', [''])
+  MISMATCH: ('U750', '17', 'SCLK', [''])
+  MISMATCH: ('U750', '18', 'MOSI', [''])
+  MISMATCH: ('U750', '19', 'GND', [''])
+  MISMATCH: ('U750', '20', 'GND', [''])
+  MISMATCH: ('U750', '21', 'GND', [''])
+  MISMATCH: ('U750', '22', 'GND', [''])
+  MISMATCH: ('U750', '23', 'GND', [''])
+  MISMATCH: ('U750', '24', 'GND', [''])
+  MISMATCH: ('U750', '25', 'GND', [''])
+  MISMATCH: ('U760', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U760', '1', 'GND', [''])
+  MISMATCH: ('U760', '2', 'TX_D_IN', [''])
+  MISMATCH: ('U760', '3', 'GND', [''])
+  MISMATCH: ('U760', '4', 'GND', [''])
+  MISMATCH: ('U760', '5', 'GND', [''])
+  MISMATCH: ('U760', '6', 'GND', [''])
+  MISMATCH: ('U760', '7', 'GND', [''])
+  MISMATCH: ('U760', '8', 'TX_D_OUT', [''])
+  MISMATCH: ('U760', '9', 'GND', [''])
+  MISMATCH: ('U760', '10', 'GND', [''])
+  MISMATCH: ('U760', '13', 'GND', [''])
+  MISMATCH: ('U770', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U770', '1', 'GND', [''])
+  MISMATCH: ('U770', '2', 'TX_P_IN', [''])
+  MISMATCH: ('U770', '3', 'GND', [''])
+  MISMATCH: ('U770', '4', 'GND', [''])
+  MISMATCH: ('U770', '5', 'GND', [''])
+  MISMATCH: ('U770', '6', 'GND', [''])
+  MISMATCH: ('U770', '7', 'GND', [''])
+  MISMATCH: ('U770', '8', 'TX_P_OUT', [''])
+  MISMATCH: ('U770', '9', 'GND', [''])
+  MISMATCH: ('U770', '10', 'GND', [''])
+  MISMATCH: ('U770', '11', 'GND', [''])
+  MISMATCH: ('U770', '12', 'PA_IADJ', [''])
+  MISMATCH: ('U770', '13', 'GND', [''])
+  MISMATCH: ('U780', '1', 'ST_V1', [''])
+  MISMATCH: ('U780', '2', 'TX_TAP_B', [''])
+  MISMATCH: ('U780', '3', 'ST_V2', [''])
+  MISMATCH: ('U780', '4', 'ST_SW', [''])
+  MISMATCH: ('U780', '5', 'GND', [''])
+  MISMATCH: ('U780', '6', 'TXDET_SW', [''])
+  MISMATCH: ('U780', '7', 'GND', [''])
+  MISMATCH: ('U790', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U790', '1', 'U790_HI', [''])
+  MISMATCH: ('U790', '2', 'GND', [''])
+  MISMATCH: ('U790', '4', 'TXDET_V', [''])
+  MISMATCH: ('U790', '5', 'TXDET_V', [''])
+  MISMATCH: ('U790', '6', 'U790_TADJ', [''])
+  MISMATCH: ('U790', '7', '3V3_A', [''])
+  MISMATCH: ('U790', '8', 'U790_LO', [''])
+  MISMATCH: ('U790', '9', 'GND', [''])
+  MISMATCH: ('U795', '2', 'TX_EN', [''])
+  MISMATCH: ('U795', '3', 'GND', [''])
+  MISMATCH: ('U795', '4', 'TX_INH', [''])
+  MISMATCH: ('U795', '5', '3V3_D', [''])
+  MISMATCH: ('U810', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U810', '1', 'GND', [''])
+  MISMATCH: ('U810', '2', 'RX_IN', [''])
+  MISMATCH: ('U810', '3', 'GND', [''])
+  MISMATCH: ('U810', '4', 'GND', [''])
+  MISMATCH: ('U810', '5', 'GND', [''])
+  MISMATCH: ('U810', '6', 'GND', [''])
+  MISMATCH: ('U810', '7', 'GND', [''])
+  MISMATCH: ('U810', '8', 'RX_L_OUT', [''])
+  MISMATCH: ('U810', '9', 'GND', [''])
+  MISMATCH: ('U810', '10', 'GND', [''])
+  MISMATCH: ('U810', '13', 'GND', [''])
+  MISMATCH: ('U820', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U820', '1', 'GND', [''])
+  MISMATCH: ('U820', '2', '3V3_A', [''])
+  MISMATCH: ('U820', '3', '3V3_A', [''])
+  MISMATCH: ('U820', '4', 'GND', [''])
+  MISMATCH: ('U820', '5', 'RX_A1', [''])
+  MISMATCH: ('U820', '6', 'GND', [''])
+  MISMATCH: ('U820', '7', 'GND', [''])
+  MISMATCH: ('U820', '8', 'GND', [''])
+  MISMATCH: ('U820', '9', 'GND', [''])
+  MISMATCH: ('U820', '10', 'GND', [''])
+  MISMATCH: ('U820', '11', 'GND', [''])
+  MISMATCH: ('U820', '12', 'GND', [''])
+  MISMATCH: ('U820', '13', 'GND', [''])
+  MISMATCH: ('U820', '14', 'RX_A2', [''])
+  MISMATCH: ('U820', '15', 'GND', [''])
+  MISMATCH: ('U820', '16', 'LE_ATT_RX', [''])
+  MISMATCH: ('U820', '17', 'SCLK', [''])
+  MISMATCH: ('U820', '18', 'MOSI', [''])
+  MISMATCH: ('U820', '19', 'GND', [''])
+  MISMATCH: ('U820', '20', 'GND', [''])
+  MISMATCH: ('U820', '21', 'GND', [''])
+  MISMATCH: ('U820', '22', 'GND', [''])
+  MISMATCH: ('U820', '23', 'GND', [''])
+  MISMATCH: ('U820', '24', 'GND', [''])
+  MISMATCH: ('U820', '25', 'GND', [''])
+  MISMATCH: ('U830', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U830', '1', 'GND', [''])
+  MISMATCH: ('U830', '2', 'RX_G_IN', [''])
+  MISMATCH: ('U830', '3', 'GND', [''])
+  MISMATCH: ('U830', '4', 'GND', [''])
+  MISMATCH: ('U830', '5', 'GND', [''])
+  MISMATCH: ('U830', '6', 'GND', [''])
+  MISMATCH: ('U830', '7', 'GND', [''])
+  MISMATCH: ('U830', '8', 'RX_G_OUT', [''])
+  MISMATCH: ('U830', '9', 'GND', [''])
+  MISMATCH: ('U830', '10', 'GND', [''])
+  MISMATCH: ('U830', '13', 'GND', [''])
+  MISMATCH: ('U840', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U840', '1', 'U840_HI', [''])
+  MISMATCH: ('U840', '2', 'GND', [''])
+  MISMATCH: ('U840', '4', 'RXDET_V', [''])
+  MISMATCH: ('U840', '5', 'RXDET_V', [''])
+  MISMATCH: ('U840', '6', 'U840_TADJ', [''])
+  MISMATCH: ('U840', '7', '3V3_A', [''])
+  MISMATCH: ('U840', '8', 'U840_LO', [''])
+  MISMATCH: ('U840', '9', 'GND', [''])
+  MISMATCH: ('U850', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U850', '1', 'GND', [''])
+  MISMATCH: ('U850', '2', 'GND', [''])
+  MISMATCH: ('U850', '3', 'DEM_IHI_S', [''])
+  MISMATCH: ('U850', '4', 'DEM_ILO_S', [''])
+  MISMATCH: ('U850', '5', 'GND', [''])
+  MISMATCH: ('U850', '6', '5V0_RX', [''])
+  MISMATCH: ('U850', '7', 'GND', [''])
+  MISMATCH: ('U850', '8', 'GND', [''])
+  MISMATCH: ('U850', '9', 'LO_RX_P', [''])
+  MISMATCH: ('U850', '10', 'LO_RX_N', [''])
+  MISMATCH: ('U850', '11', 'GND', [''])
+  MISMATCH: ('U850', '13', '5V0_RX', [''])
+  MISMATCH: ('U850', '14', 'GND', [''])
+  MISMATCH: ('U850', '15', 'DEM_QLO_S', [''])
+  MISMATCH: ('U850', '16', 'DEM_QHI_S', [''])
+  MISMATCH: ('U850', '17', 'GND', [''])
+  MISMATCH: ('U850', '18', 'GND', [''])
+  MISMATCH: ('U850', '20', 'GND', [''])
+  MISMATCH: ('U850', '21', 'DEM_RFN', [''])
+  MISMATCH: ('U850', '22', 'DEM_RFP', [''])
+  MISMATCH: ('U850', '23', 'GND', [''])
+  MISMATCH: ('U850', '24', '5V0_RX', [''])
+  MISMATCH: ('U850', '25', 'GND', [''])
+  MISMATCH: ('U860', '1', 'I_AMPN', [''])
+  MISMATCH: ('U860', '3', 'I_PD', [''])
+  MISMATCH: ('U860', '4', 'I_INP', [''])
+  MISMATCH: ('U860', '5', 'GND', [''])
+  MISMATCH: ('U860', '6', 'I_INN', [''])
+  MISMATCH: ('U860', '7', 'I_VOCM', [''])
+  MISMATCH: ('U860', '9', 'I_AMPP', [''])
+  MISMATCH: ('U860', '10', '5V0_A', [''])
+  MISMATCH: ('U870', '1', 'Q_AMPN', [''])
+  MISMATCH: ('U870', '3', 'Q_PD', [''])
+  MISMATCH: ('U870', '4', 'Q_INP', [''])
+  MISMATCH: ('U870', '5', 'GND', [''])
+  MISMATCH: ('U870', '6', 'Q_INN', [''])
+  MISMATCH: ('U870', '7', 'Q_VOCM', [''])
+  MISMATCH: ('U870', '9', 'Q_AMPP', [''])
+  MISMATCH: ('U870', '10', '5V0_A', [''])
+  MISMATCH: ('U900', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U900', '1', 'IW1_P', [''])
+  MISMATCH: ('U900', '2', 'GND', [''])
+  MISMATCH: ('U900', '3', 'GND', [''])
+  MISMATCH: ('U900', '4', 'I_OUTN', [''])
+  MISMATCH: ('U900', '5', 'TH_IW1_F', [''])
+  MISMATCH: ('U900', '6', '3V3_CMP', [''])
+  MISMATCH: ('U900', '7', '3V3_CMP', [''])
+  MISMATCH: ('U900', '8', 'IW1_N', [''])
+  MISMATCH: ('U900', '9', 'GND', [''])
+  MISMATCH: ('U901', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U901', '1', 'IW2_P', [''])
+  MISMATCH: ('U901', '2', 'GND', [''])
+  MISMATCH: ('U901', '3', 'GND', [''])
+  MISMATCH: ('U901', '4', 'I_OUTN', [''])
+  MISMATCH: ('U901', '5', 'TH_IW2_F', [''])
+  MISMATCH: ('U901', '6', '3V3_CMP', [''])
+  MISMATCH: ('U901', '7', '3V3_CMP', [''])
+  MISMATCH: ('U901', '8', 'IW2_N', [''])
+  MISMATCH: ('U901', '9', 'GND', [''])
+  MISMATCH: ('U902', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U902', '1', 'IW3_P', [''])
+  MISMATCH: ('U902', '2', 'GND', [''])
+  MISMATCH: ('U902', '3', 'GND', [''])
+  MISMATCH: ('U902', '4', 'I_OUTP', [''])
+  MISMATCH: ('U902', '5', 'TH_IW3_F', [''])
+  MISMATCH: ('U902', '6', '3V3_CMP', [''])
+  MISMATCH: ('U902', '7', '3V3_CMP', [''])
+  MISMATCH: ('U902', '8', 'IW3_N', [''])
+  MISMATCH: ('U902', '9', 'GND', [''])
+  MISMATCH: ('U903', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U903', '1', 'IW4_P', [''])
+  MISMATCH: ('U903', '2', 'GND', [''])
+  MISMATCH: ('U903', '3', 'GND', [''])
+  MISMATCH: ('U903', '4', 'I_OUTP', [''])
+  MISMATCH: ('U903', '5', 'TH_IW4_F', [''])
+  MISMATCH: ('U903', '6', '3V3_CMP', [''])
+  MISMATCH: ('U903', '7', '3V3_CMP', [''])
+  MISMATCH: ('U903', '8', 'IW4_N', [''])
+  MISMATCH: ('U903', '9', 'GND', [''])
+  MISMATCH: ('U904', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U904', '1', 'QW1_P', [''])
+  MISMATCH: ('U904', '2', 'GND', [''])
+  MISMATCH: ('U904', '3', 'GND', [''])
+  MISMATCH: ('U904', '4', 'Q_OUTN', [''])
+  MISMATCH: ('U904', '5', 'TH_QW1_F', [''])
+  MISMATCH: ('U904', '6', '3V3_CMP', [''])
+  MISMATCH: ('U904', '7', '3V3_CMP', [''])
+  MISMATCH: ('U904', '8', 'QW1_N', [''])
+  MISMATCH: ('U904', '9', 'GND', [''])
+  MISMATCH: ('U905', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U905', '1', 'QW2_P', [''])
+  MISMATCH: ('U905', '2', 'GND', [''])
+  MISMATCH: ('U905', '3', 'GND', [''])
+  MISMATCH: ('U905', '4', 'Q_OUTN', [''])
+  MISMATCH: ('U905', '5', 'TH_QW2_F', [''])
+  MISMATCH: ('U905', '6', '3V3_CMP', [''])
+  MISMATCH: ('U905', '7', '3V3_CMP', [''])
+  MISMATCH: ('U905', '8', 'QW2_N', [''])
+  MISMATCH: ('U905', '9', 'GND', [''])
+  MISMATCH: ('U906', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U906', '1', 'QW3_P', [''])
+  MISMATCH: ('U906', '2', 'GND', [''])
+  MISMATCH: ('U906', '3', 'GND', [''])
+  MISMATCH: ('U906', '4', 'Q_OUTP', [''])
+  MISMATCH: ('U906', '5', 'TH_QW3_F', [''])
+  MISMATCH: ('U906', '6', '3V3_CMP', [''])
+  MISMATCH: ('U906', '7', '3V3_CMP', [''])
+  MISMATCH: ('U906', '8', 'QW3_N', [''])
+  MISMATCH: ('U906', '9', 'GND', [''])
+  MISMATCH: ('U907', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U907', '1', 'QW4_P', [''])
+  MISMATCH: ('U907', '2', 'GND', [''])
+  MISMATCH: ('U907', '3', 'GND', [''])
+  MISMATCH: ('U907', '4', 'Q_OUTP', [''])
+  MISMATCH: ('U907', '5', 'TH_QW4_F', [''])
+  MISMATCH: ('U907', '6', '3V3_CMP', [''])
+  MISMATCH: ('U907', '7', '3V3_CMP', [''])
+  MISMATCH: ('U907', '8', 'QW4_N', [''])
+  MISMATCH: ('U907', '9', 'GND', [''])
+  MISMATCH: ('U908', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U908', '1', 'SGN_I_P', [''])
+  MISMATCH: ('U908', '2', 'GND', [''])
+  MISMATCH: ('U908', '3', 'GND', [''])
+  MISMATCH: ('U908', '4', 'I_OUTP', [''])
+  MISMATCH: ('U908', '5', 'TH_SGN_I_F', [''])
+  MISMATCH: ('U908', '6', '3V3_CMP', [''])
+  MISMATCH: ('U908', '7', '3V3_CMP', [''])
+  MISMATCH: ('U908', '8', 'SGN_I_N', [''])
+  MISMATCH: ('U908', '9', 'GND', [''])
+  MISMATCH: ('U910', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U910', '1', 'ADC_CLKP', [''])
+  MISMATCH: ('U910', '2', 'ADC_CLKN', [''])
+  MISMATCH: ('U910', '3', 'GND', [''])
+  MISMATCH: ('U910', '10', 'VADJ', [''])
+  MISMATCH: ('U910', '19', 'VADJ', [''])
+  MISMATCH: ('U910', '24', 'ADC_DCO', [''])
+  MISMATCH: ('U910', '28', 'VADJ', [''])
+  MISMATCH: ('U910', '34', 'ADC_D4', [''])
+  MISMATCH: ('U910', '35', 'ADC_D5', [''])
+  MISMATCH: ('U910', '36', 'ADC_D6', [''])
+  MISMATCH: ('U910', '37', 'VADJ', [''])
+  MISMATCH: ('U910', '38', 'ADC_D7', [''])
+  MISMATCH: ('U910', '39', 'ADC_D8', [''])
+  MISMATCH: ('U910', '40', 'ADC_D9', [''])
+  MISMATCH: ('U910', '41', 'ADC_D10', [''])
+  MISMATCH: ('U910', '42', 'ADC_D11', [''])
+  MISMATCH: ('U910', '44', 'SPI_MOSI', [''])
+  MISMATCH: ('U910', '45', 'SPI_SCLK', [''])
+  MISMATCH: ('U910', '46', 'CS_ADC_N', [''])
+  MISMATCH: ('U910', '47', 'GND', [''])
+  MISMATCH: ('U910', '48', 'GND', [''])
+  MISMATCH: ('U910', '49', '1V8_ADC', [''])
+  MISMATCH: ('U910', '50', '1V8_ADC', [''])
+  MISMATCH: ('U910', '51', 'ADC_AP', [''])
+  MISMATCH: ('U910', '52', 'ADC_AN', [''])
+  MISMATCH: ('U910', '53', '1V8_ADC', [''])
+  MISMATCH: ('U910', '54', '1V8_ADC', [''])
+  MISMATCH: ('U910', '55', 'ADC_VREF', [''])
+  MISMATCH: ('U910', '56', 'GND', [''])
+  MISMATCH: ('U910', '57', 'ADC_VCM', [''])
+  MISMATCH: ('U910', '58', 'ADC_RBIAS', [''])
+  MISMATCH: ('U910', '59', '1V8_ADC', [''])
+  MISMATCH: ('U910', '60', '1V8_ADC', [''])
+  MISMATCH: ('U910', '61', 'ADC_BN', [''])
+  MISMATCH: ('U910', '62', 'ADC_BP', [''])
+  MISMATCH: ('U910', '63', '1V8_ADC', [''])
+  MISMATCH: ('U910', '64', '1V8_ADC', [''])
+  MISMATCH: ('U910', '65', 'GND', [''])
+  MISMATCH: ('U930', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U930', '1', 'DAC_REF0', [''])
+  MISMATCH: ('U930', '2', 'TH_IW1', [''])
+  MISMATCH: ('U930', '3', 'TH_IW2', [''])
+  MISMATCH: ('U930', '4', 'TH_IW3', [''])
+  MISMATCH: ('U930', '5', 'TH_IW4', [''])
+  MISMATCH: ('U930', '6', 'GND', [''])
+  MISMATCH: ('U930', '7', '5V0_A', [''])
+  MISMATCH: ('U930', '8', 'TH_QW1', [''])
+  MISMATCH: ('U930', '9', 'TH_QW2', [''])
+  MISMATCH: ('U930', '10', 'TH_QW3', [''])
+  MISMATCH: ('U930', '11', 'TH_QW4', [''])
+  MISMATCH: ('U930', '12', 'CS_DAC_N', [''])
+  MISMATCH: ('U930', '13', 'SCLK', [''])
+  MISMATCH: ('U930', '14', 'MOSI', [''])
+  MISMATCH: ('U930', '15', 'DAC_SDO1', [''])
+  MISMATCH: ('U930', '16', '3V3_D', [''])
+  MISMATCH: ('U930', '17', 'GND', [''])
+  MISMATCH: ('U931', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U931', '1', 'DAC_REF1', [''])
+  MISMATCH: ('U931', '2', 'TH_SGN_I', [''])
+  MISMATCH: ('U931', '3', 'IN0_D', [''])
+  MISMATCH: ('U931', '4', 'IN1_D', [''])
+  MISMATCH: ('U931', '5', 'IN2_D', [''])
+  MISMATCH: ('U931', '6', 'GND', [''])
+  MISMATCH: ('U931', '7', '5V0_A', [''])
+  MISMATCH: ('U931', '8', 'IN3_D', [''])
+  MISMATCH: ('U931', '9', 'IN4_D', [''])
+  MISMATCH: ('U931', '10', 'IN5_D', [''])
+  MISMATCH: ('U931', '11', 'IN6_D', [''])
+  MISMATCH: ('U931', '12', 'CS_DAC_N', [''])
+  MISMATCH: ('U931', '13', 'SCLK', [''])
+  MISMATCH: ('U931', '14', 'DAC_SDO1', [''])
+  MISMATCH: ('U931', '15', 'DAC_SDO2', [''])
+  MISMATCH: ('U931', '16', '3V3_D', [''])
+  MISMATCH: ('U931', '17', 'GND', [''])
+  MISMATCH: ('U932', '', '<NOT_IN_NETLIST>', [''])
+  MISMATCH: ('U932', '1', 'DAC_REF2', [''])
+  MISMATCH: ('U932', '2', 'TRIM_IP', [''])
+  MISMATCH: ('U932', '3', 'TRIM_IN', [''])
+  MISMATCH: ('U932', '4', 'TRIM_QP', [''])
+  MISMATCH: ('U932', '5', 'TRIM_QN', [''])
+  MISMATCH: ('U932', '6', 'GND', [''])
+  MISMATCH: ('U932', '7', '5V0_A', [''])
+  MISMATCH: ('U932', '8', 'REFIN_D', [''])
+  MISMATCH: ('U932', '12', 'CS_DAC_N', [''])
+  MISMATCH: ('U932', '13', 'SCLK', [''])
+  MISMATCH: ('U932', '14', 'DAC_SDO2', [''])
+  MISMATCH: ('U932', '15', 'MISO_M', [''])
+  MISMATCH: ('U932', '16', '3V3_D', [''])
+  MISMATCH: ('U932', '17', 'GND', [''])
+  MISMATCH: ('Y600', '1', '3V3_PLL_TX', [''])
+  MISMATCH: ('Y600', '2', 'GND', [''])
+  MISMATCH: ('Y600', '3', 'TCXO_OUT', [''])
+  MISMATCH: ('Y600', '4', '3V3_PLL_TX', [''])
+  MISMATCH: ('Y610', '1', 'VCXO_VC', [''])
+  MISMATCH: ('Y610', '2', 'GND', [''])
+  MISMATCH: ('Y610', '3', 'VCXO_OUT', [''])
+  MISMATCH: ('Y610', '4', '3V3_PLL_RX', [''])
+  MISMATCH: ('Y690', '1', '1V8_ADC', [''])
+  MISMATCH: ('Y690', '2', 'GND', [''])
+  MISMATCH: ('Y690', '3', 'ADC_OSC', [''])
+  MISMATCH: ('Y690', '4', '1V8_ADC', [''])
+
+=== ALL ACTIVE / OSCILLATOR / BALUN / DIODE / FET GROUPS ===
+
+--- SS34 | LCSC=C8678 | FP= | count=1: D350 ---
+  pin   1 (K_1                / passive     ): ALL -> JACK_IN
+  pin   2 (A_2                / passive     ): ALL -> 12V_JACK
+
+--- SMF20A | LCSC=C41411782 | FP= | count=1: D351 ---
+  pin   1 (K_1                / passive     ): ALL -> JACK_IN
+  pin   2 (A_2                / passive     ): ALL -> GND
+
+--- BAV99 | LCSC=C2500 | FP= | count=8: D650 D1000 D1010 D1020 D1030 D1040 D1050 D1060 ---
+  pin   1 (A_1                / passive     ): ALL -> N2V5
+  pin   2 (K_2                / passive     ): ALL -> 2V5
+  pin   3 (K/A_3              / passive     ): 8 distinct (D650:REFIN_IN, D1000:IN0_IN, D1010:IN1_IN, D1020:IN2_IN ... D1050:IN5_IN, D1060:IN6_IN)
+
+--- yellow-green | LCSC= | FP= | count=7: D1211 D1212 D1213 D1214 D1215 D1216 D1217 ---
+  pin   1 (K_1                / passive     ): 2 distinct (D1211:LED_K, D1212:LED_K, D1213:LED_K, D1214:LED_STAT_K ... D1216:LED_K, D1217:LED_K)
+  pin   2 (A_2                / passive     ): 7 distinct (D1211:LED0_A, D1212:LED1_A, D1213:LED2_A, D1214:LED3_A ... D1216:LED5_A, D1217:LED6_A)
+
+--- B5819W | LCSC=C8598 | FP= | count=1: D1400 ---
+  pin   1 (K_1                / passive     ): ALL -> FAN_12V
+  pin   2 (A_2                / passive     ): ALL -> GND
+
+--- AO3400A | LCSC=C20917 | FP= | count=14: Q650 Q1000 Q1001 Q1002 Q1010 Q1020 Q1021 Q1022 Q1030 Q1040 Q1041 Q1042 Q1050 Q1060 ---
+  pin   1 (G_1                / passive     ): 11 distinct (Q650:TERM_REFIN, Q1000:TERM_IN0, Q1001:LINK_IN01, Q1002:LINK_IN01 ... Q1050:TERM_IN5, Q1060:TERM_IN6)
+  pin   2 (S_2                / passive     ): 4 distinct (Q650:GND, Q1000:GND, Q1001:LINK_IN01_S, Q1002:LINK_IN01_S ... Q1050:GND, Q1060:GND)
+  pin   3 (D_3                / passive     ): 8 distinct (Q650:REFIN_X, Q1000:IN0_X, Q1001:IN0_X, Q1002:IN1_X ... Q1050:IN5_X, Q1060:IN6_X)
+
+--- HHM1907B1 | LCSC=C531388 | FP= | count=1: T850 ---
+  pin   1 (UNBAL_1            / passive     ): ALL -> RX_DEM
+  pin   2 (BAL1_2             / passive     ): ALL -> BAL_1
+  pin   3 (BAL2_3             / passive     ): ALL -> BAL_2
+  pin   4 (GND_4              / power_in    ): ALL -> GND
+
+--- M24C02-W | LCSC=C7562 | FP= | count=1: U101 ---
+  pin   1 (E0_1               / input       ): ALL -> EE_E0
+  pin   2 (E1_2               / input       ): ALL -> EE_E1
+  pin   3 (E2_3               / input       ): ALL -> GND
+  pin   4 (VSS_4              / power_in    ): ALL -> GND
+  pin   5 (SDA_5              / open_collector): ALL -> FMC_SDA
+  pin   6 (SCL_6              / input       ): ALL -> FMC_SCL
+  pin   7 (WC_7               / input       ): ALL -> EE_WC
+  pin   8 (VCC_8              / power_in    ): ALL -> 3P3VAUX
+
+--- TPS259470A | LCSC=C3662799 | FP= | count=5: U200 U350 U1301 U1351 U1400 ---
+  pin   1 (EN/UVLO_1          / input       ): U200:UV_20, U350:UV_35, U1301:MAST_TX_EN, U1351:MAST_RX_EN, U1400:FAN_EN
+  pin   2 (OVLO_2             / input       ): U200:JACK_GOOD, U350:OV_JACK, U1301:GND, U1351:GND, U1400:GND
+  pin   3 (AUXOFF_3           / open_collector+no_connect): U200:unconnected-(U200-AUXOFF-Pad3), U350:JACK_GOOD, U1301:unconnected-(U1301-AUXOFF-Pad3), U1351:unconnected-(U1351-AUXOFF-Pad3), U1400:unconnected-(U1400-AUXOFF-Pad3)
+  pin   4 (FLT_4              / open_collector): U200:FLT_20_N, U350:FLT_35_N, U1301:FLT_N, U1351:FLT_N, U1400:FLT_N
+  pin   5 (IN_5               / power_in    ): U200:12P0V, U350:JACK_IN, U1301:JACK_IN, U1351:JACK_IN, U1400:12V_BUS
+  pin   6 (OUT_6              / power_in    ): U200:12V_BUS, U350:12V_BUS, U1301:MTX_FEED, U1351:MRX_FEED, U1400:FAN_12V
+  pin   7 (DVDT_7             / passive     ): U200:DVDT_20, U350:DVDT_35, U1301:DVDT_MTX, U1351:DVDT_MRX, U1400:DVDT_FAN
+  pin   8 (GND_8              / power_in    ): ALL -> GND
+  pin   9 (ILM_9              / passive     ): U200:ILM_20, U350:ILM_35, U1301:ILM_MTX, U1351:ILM_MRX, U1400:ILM_FAN
+  pin  10 (ITIMER_10          / passive     ): U200:ITIMER_20, U350:ITIMER_35, U1301:ITIMER_MTX, U1351:ITIMER_MRX, U1400:ITIMER_FAN
+
+--- TPS7A4700 | LCSC=C114839 | FP= | count=1: U210 ---
+  pin   1 (OUT_1              / power_out   ): ALL -> 8V0_PA
+  pin   2 (NC_2               / no_connect  ): ALL -> unconnected-(U210-NC-Pad2)
+  pin   3 (SENSE_3            / passive     ): ALL -> 8V0_PA
+  pin   4 (6P4V2_4            / passive+no_connect): ALL -> unconnected-(U210-6P4V2-Pad4)
+  pin   5 (6P4V1_5            / passive     ): ALL -> GND
+  pin   6 (3P2V_6             / passive+no_connect): ALL -> unconnected-(U210-3P2V-Pad6)
+  pin   7 (GND_7              / power_in    ): ALL -> GND
+  pin   8 (1P6V_8             / passive+no_connect): ALL -> unconnected-(U210-1P6V-Pad8)
+  pin   9 (0P8V_9             / passive+no_connect): ALL -> unconnected-(U210-0P8V-Pad9)
+  pin  10 (0P4V_10            / passive+no_connect): ALL -> unconnected-(U210-0P4V-Pad10)
+  pin  11 (0P2V_11            / passive     ): ALL -> GND
+  pin  12 (0P1V_12            / passive+no_connect): ALL -> unconnected-(U210-0P1V-Pad12)
+  pin  13 (EN_13              / input       ): ALL -> PA_EN
+  pin  14 (NR_14              / passive     ): ALL -> PA_NR
+  pin  15 (IN_15              / power_in    ): ALL -> 12V_PA
+  pin  16 (IN_16              / power_in    ): ALL -> 12V_PA
+  pin  17 (NC_17              / no_connect  ): ALL -> unconnected-(U210-NC-Pad17)
+  pin  18 (NC_18              / no_connect  ): ALL -> unconnected-(U210-NC-Pad18)
+  pin  19 (NC_19              / no_connect  ): ALL -> unconnected-(U210-NC-Pad19)
+  pin  20 (OUT_20             / passive     ): ALL -> 8V0_PA
+  pin  21 (EP_21              / power_in    ): ALL -> GND
+
+--- TPS7A9401 | LCSC=C5220127 | FP= | count=5: U220 U230 U240 U250 U1160 ---
+  pin   1 (IN_1               / power_in    ): U220:5V5_IN_RX, U230:5V5_IN_TX, U240:5V5_IN_A, U250:3V8_IN_2V5, U1160:5V5_IN_OUT
+  pin   2 (IN_2               / power_in    ): U220:5V5_IN_RX, U230:5V5_IN_TX, U240:5V5_IN_A, U250:3V8_IN_2V5, U1160:5V5_IN_OUT
+  pin   3 (EN_UV_3            / input       ): U220:EN_5V0_RX, U230:EN_5V0_TX, U240:EN_5V0_A, U250:CMP_EN, U1160:EN_5V0_OUT
+  pin   4 (PG_4               / open_collector): ALL -> RAILS_PG
+  pin   5 (FB_PG_5            / passive     ): U220:FB_5V0_RX, U230:FB_5V0_TX, U240:FB_5V0_A, U250:FB_2V5, U1160:FB_5V0_OUT
+  pin   6 (GND_6              / power_in    ): ALL -> GND
+  pin   7 (NR/SS_7            / passive     ): U220:NR_5V0_RX, U230:NR_5V0_TX, U240:NR_5V0_A, U250:NR_2V5, U1160:NR_5V0_OUT
+  pin   8 (SNS_8              / passive     ): U220:5V0_RX, U230:5V0_TX, U240:5V0_A, U250:2V5, U1160:5V0_OUT
+  pin   9 (OUT_9              / power_out   ): U220:5V0_RX, U230:5V0_TX, U240:5V0_A, U250:2V5, U1160:5V0_OUT
+  pin  10 (OUT_10             / passive     ): U220:5V0_RX, U230:5V0_TX, U240:5V0_A, U250:2V5, U1160:5V0_OUT
+  pin  11 (EP_11              / power_in    ): ALL -> GND
+
+--- TPS7A2033 | LCSC=C2862740 | FP= | count=5: U260 U270 U280 U290 U300 ---
+  pin   1 (IN_1               / power_in    ): U260:3V8_IN_PLL_RX, U270:3V8_IN_PLL_TX, U280:3V8_IN_A, U290:3V8_IN_D, U300:3V8_IN_CMP
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (EN_3               / input       ): U260:3V8_IN_PLL_RX, U270:3V8_IN_PLL_TX, U280:3V8_IN_A, U290:3V8_IN_D, U300:CMP_EN
+  pin   4 (N/C_4              / no_connect  ): U260:unconnected-(U260-N{slash}C-Pad4), U270:unconnected-(U270-N{slash}C-Pad4), U280:unconnected-(U280-N{slash}C-Pad4), U290:unconnected-(U290-N{slash}C-Pad4), U300:unconnected-(U300-N{slash}C-Pad4)
+  pin   5 (OUT_5              / power_out   ): U260:3V3_PLL_RX, U270:3V3_PLL_TX, U280:3V3_A, U290:3V3_D, U300:3V3_CMP
+
+--- TPS7A2018 | LCSC=C963430 | FP= | count=1: U310 ---
+  pin   1 (IN_1               / power_in    ): ALL -> 3V8_IN_ADC
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (EN_3               / input       ): ALL -> 3V8_IN_ADC
+  pin   4 (N/C_4              / no_connect  ): ALL -> unconnected-(U310-N{slash}C-Pad4)
+  pin   5 (OUT_5              / power_out   ): ALL -> 1V8_ADC
+
+--- TPS62933F | LCSC=C5219272 | FP= | count=2: U320 U330 ---
+  pin   1 (RT_1               / passive     ): U320:RT_5V5, U330:RT_3V8
+  pin   2 (EN_2               / input       ): U320:EN_5V5, U330:EN_3V8
+  pin   3 (VIN_3              / power_in    ): ALL -> 12V_BUS
+  pin   4 (GND_4              / power_in    ): ALL -> GND
+  pin   5 (SW_5               / power_out   ): U320:SW_5V5, U330:SW_3V8
+  pin   6 (BST_6              / passive     ): U320:BST_5V5, U330:BST_3V8
+  pin   7 (SS_7               / passive     ): U320:SS_5V5, U330:SS_3V8
+  pin   8 (FB_8               / passive     ): U320:FB_5V5, U330:FB_3V8
+
+--- LM27761 | LCSC=C129351 | FP= | count=1: U340 ---
+  pin   1 (VIN_1              / power_in    ): ALL -> 3V8_IN_NEG
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (CPOUT_3            / passive     ): ALL -> CP_NEG
+  pin   4 (VOUT_4             / power_out   ): ALL -> N2V5
+  pin   5 (VFB_5              / passive     ): ALL -> FB_N2V5
+  pin   6 (EN_6               / input       ): ALL -> CMP_EN
+  pin   7 (C1-_7              / passive     ): ALL -> CP_C1N
+  pin   8 (C1+_8              / passive     ): ALL -> CP_C1P
+  pin   9 (EP_9               / power_in    ): ALL -> GND
+
+--- SN74AXC8T245 | LCSC=C882718 | FP= | count=1: U400 ---
+  pin   1 (VCCA_1             / power_in    ): ALL -> VADJ
+  pin   2 (DIR1_2             / input       ): ALL -> VADJ
+  pin   3 (A1_3               / input       ): ALL -> SPI_SCLK
+  pin   4 (A2_4               / input       ): ALL -> SPI_MOSI
+  pin   5 (A3_5               / input       ): ALL -> GND
+  pin   6 (A4_6               / input       ): ALL -> GND
+  pin   7 (A5_7               / input       ): ALL -> GND
+  pin   8 (A6_8               / input       ): ALL -> SPI_CS_STROBE
+  pin   9 (A7_9               / input       ): ALL -> LOOP_HOLD
+  pin  10 (A8_10              / input       ): ALL -> TX_ENABLE
+  pin  11 (DIR2_11            / input       ): ALL -> GND
+  pin  12 (GND_12             / power_in    ): ALL -> GND
+  pin  13 (GND_13             / power_in    ): ALL -> GND
+  pin  14 (B8_14              / output      ): ALL -> TX_EN
+  pin  15 (B7_15              / output      ): ALL -> LOOP_HOLD_M
+  pin  16 (B6_16              / output      ): ALL -> CS_STB
+  pin  17 (B5_17              / output+no_connect): ALL -> unconnected-(U400-B5-Pad17)
+  pin  18 (B4_18              / output+no_connect): ALL -> unconnected-(U400-B4-Pad18)
+  pin  19 (B3_19              / output+no_connect): ALL -> unconnected-(U400-B3-Pad19)
+  pin  20 (B2_20              / output      ): ALL -> MOSI
+  pin  21 (B1_21              / output      ): ALL -> SCLK
+  pin  22 (OE_22              / input       ): ALL -> XLT_OE_N
+  pin  23 (VCCB_23            / power_in    ): ALL -> 3V3_D
+  pin  24 (VCCB_24            / power_in    ): ALL -> 3V3_D
+
+--- SN74LVC1G06 | LCSC=C7828 | FP= | count=3: U401 U795 U1210 ---
+  pin   1 (NC_1               / no_connect  ): U401:unconnected-(U401-NC-Pad1), U795:unconnected-(U795-NC-Pad1), U1210:unconnected-(U1210-NC-Pad1)
+  pin   2 (A_2                / input       ): U401:RAILS_PG, U795:TX_EN, U1210:LED_EN
+  pin   3 (GND_3              / power_in    ): ALL -> GND
+  pin   4 (Y_4                / open_collector): U401:XLT_OE_N, U795:TX_INH, U1210:LED_K
+  pin   5 (VCC_5              / power_in    ): ALL -> 3V3_D
+
+--- SN74LVC138A | LCSC=C485077 | FP= | count=1: U402 ---
+  pin   1 (A_1                / input       ): ALL -> CS_A0
+  pin   2 (B_2                / input       ): ALL -> CS_A1
+  pin   3 (C_3                / input       ): ALL -> CS_A2
+  pin   4 (G2A_4              / input       ): ALL -> GND
+  pin   5 (G2B_5              / input       ): ALL -> GND
+  pin   6 (G1_6               / input       ): ALL -> CS_STB
+  pin   7 (Y7_7               / output      ): ALL -> CS_TELEM_N
+  pin   8 (GND_8              / power_in    ): ALL -> GND
+  pin   9 (Y6_9               / output      ): ALL -> CS_ADC_M_N
+  pin  10 (Y5_10              / output      ): ALL -> CS_VCXO_N
+  pin  11 (Y4_11              / output      ): ALL -> CS_DAC_N
+  pin  12 (Y3_12              / output      ): ALL -> SEL_ATT_TX_N
+  pin  13 (Y2_13              / output      ): ALL -> SEL_ATT_RX_N
+  pin  14 (Y1_14              / output      ): ALL -> CS_SYN_TX_N
+  pin  15 (Y0_15              / output      ): ALL -> CS_SYN_RX_N
+  pin  16 (VCC_16             / power_in    ): ALL -> 3V3_D
+
+--- SN74LVC2G04 | LCSC=C105251 | FP= | count=1: U403 ---
+  pin   1 (1A_1               / input       ): ALL -> SEL_ATT_RX_N
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (2A_3               / input       ): ALL -> SEL_ATT_TX_N
+  pin   4 (2Y_4               / output      ): ALL -> LE_ATT_TX
+  pin   5 (VCC_5              / power_in    ): ALL -> 3V3_D
+  pin   6 (1Y_6               / output      ): ALL -> LE_ATT_RX
+
+--- SN74AXC1T45 | LCSC=C2677376 | FP= | count=8: U405 U407 U1100 U1110 U1120 U1130 U1140 U1150 ---
+  pin   1 (VCCA_1             / power_in    ): ALL -> VADJ
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (A_3                / bidirectional): 8 distinct (U405:SPI_MISO, U407:CS_ADC_N, U1100:OUT0, U1110:OUT1 ... U1140:OUT4, U1150:OUT5)
+  pin   4 (B_4                / bidirectional): 8 distinct (U405:MISO_M, U407:CS_ADC_M_N, U1100:OUT0_3V3, U1110:OUT1_3V3 ... U1140:OUT4_3V3, U1150:OUT5_3V3)
+  pin   5 (DIR_5              / input       ): 2 distinct (U405:GND, U407:GND, U1100:VADJ, U1110:VADJ ... U1140:VADJ, U1150:VADJ)
+  pin   6 (VCCB_6             / power_in    ): ALL -> 3V3_D
+
+--- MAX2871 | LCSC=C7458627 | FP= | count=2: U500 U520 ---
+  pin   1 (CLK_1              / input       ): ALL -> SCLK
+  pin   2 (DATA_2             / input       ): ALL -> MOSI
+  pin   3 (LE_3               / input       ): U500:CS_SYN_RX_N, U520:CS_SYN_TX_N
+  pin   4 (CE_4               / input       ): U500:CE_RX, U520:CE_TX
+  pin   5 (SW_5               / passive+no_connect): U500:unconnected-(U500-SW-Pad5), U520:unconnected-(U520-SW-Pad5)
+  pin   6 (VCC_CP_6           / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin   7 (CP_OUT_7           / passive     ): U500:CP_RX, U520:CP_TX
+  pin   8 (GND_CP_8           / power_in    ): ALL -> GND
+  pin   9 (GND_PLL_9          / power_in    ): ALL -> GND
+  pin  10 (VCC_PLL_10         / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  11 (GND_RF_11          / power_in    ): ALL -> GND
+  pin  12 (RFOUTA_P_12        / passive     ): U500:RFA_P_RX, U520:RFA_P_TX
+  pin  13 (RFOUTA_N_13        / passive     ): U500:RFA_N_RX, U520:RFA_N_TX
+  pin  14 (RFOUTB_P_14        / passive     ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  15 (RFOUTB_N_15        / passive     ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  16 (VCC_RF_16          / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  17 (VCC_VCO_17         / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  18 (GND_VCO_18         / power_in    ): ALL -> GND
+  pin  19 (NOISE_FILT_19      / passive     ): U500:NF_RX, U520:NF_TX
+  pin  20 (TUNE_20            / passive     ): U500:TUNE_RX, U520:TUNE_TX
+  pin  21 (GND_TUNE_21        / power_in    ): ALL -> GND
+  pin  22 (RSET_22            / passive     ): U500:RSET_RX, U520:RSET_TX
+  pin  23 (BIAS_FILT_23       / passive     ): U500:BF_RX, U520:BF_TX
+  pin  24 (REG_24             / passive     ): U500:REG_RX, U520:REG_TX
+  pin  25 (LD_25              / output      ): U500:LD_RX, U520:LD_TX
+  pin  26 (RFOUT_EN_26        / input       ): U500:RFEN_RX, U520:RFEN_TX
+  pin  27 (GND_DIG_27         / power_in    ): ALL -> GND
+  pin  28 (VCC_DIG_28         / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  29 (REF_IN_29          / passive     ): U500:REFIN_RX, U520:REFIN_TX
+  pin  30 (MUX_30             / bidirectional+no_connect): U500:unconnected-(U500-MUX-Pad30), U520:unconnected-(U520-MUX-Pad30)
+  pin  31 (GND_SD_31          / power_in    ): ALL -> GND
+  pin  32 (VCC_SD_32          / power_in    ): U500:3V3_PLL_RX, U520:3V3_PLL_TX
+  pin  33 (EP_33              / power_in    ): ALL -> GND
+
+--- SN74LVC1G17-Q1 | LCSC=C205900 | FP= | count=3: U615 U665 U670 ---
+  pin   1 (NC_1               / no_connect  ): U615:unconnected-(U615-NC-Pad1), U665:unconnected-(U665-NC-Pad1), U670:unconnected-(U670-NC-Pad1)
+  pin   2 (A_2                / input       ): U615:VCXO_OUT, U665:REF_TX_SRC, U670:REF_TX_SRC
+  pin   3 (GND_3              / power_in    ): ALL -> GND
+  pin   4 (Y_4                / output      ): U615:CLK1_DRV, U665:CLK0_DRV, U670:REFOUT_DRV
+  pin   5 (VCC_5              / power_in    ): U615:3V3_PLL_RX, U665:3V3_PLL_TX, U670:3V3_A
+
+--- DAC8551 | LCSC=C477934 | FP= | count=1: U620 ---
+  pin   1 (VDD_1              / power_in    ): ALL -> 3V3_A
+  pin   2 (VREF_2             / passive     ): ALL -> VREF_VC
+  pin   3 (VFB_3              / passive     ): ALL -> VC_DAC
+  pin   4 (VOUT_4             / passive     ): ALL -> VC_DAC
+  pin   5 (SYNC_5             / input       ): ALL -> CS_VCXO_N
+  pin   6 (SCLK_6             / input       ): ALL -> SCLK
+  pin   7 (DIN_7              / input       ): ALL -> MOSI
+  pin   8 (GND_8              / power_in    ): ALL -> GND
+
+--- TS5A3159A | LCSC=C128405 | FP= | count=2: U630 U638 ---
+  pin   1 (NO_1               / passive     ): ALL -> VC_ANA
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (NC_3               / passive     ): U630:VC_DAC, U638:unconnected-(U638-NC-Pad3)
+  pin   4 (COM_4              / passive     ): U630:VC_SW, U638:INT_SUM
+  pin   5 (V+_5               / power_in    ): ALL -> 3V3_A
+  pin   6 (IN_6               / input       ): U630:LOOP_SEL, U638:LOOP_HOLD_M
+
+--- OPA2388 | LCSC=C1517414 | FP= | count=6: U635 U652 U1001 U1021 U1041 U1061 ---
+  pin   1 (OUT_A_1            / passive     ): U635:VC_ANA, U652:REFIN_TH, U1001:IN0_TH, U1021:IN2_TH, U1041:IN4_TH, U1061:IN6_TH
+  pin   2 (-IN_A_2            / passive     ): U635:INT_SUM, U652:REFIN_TH, U1001:IN0_TH, U1021:IN2_TH, U1041:IN4_TH, U1061:IN6_TH
+  pin   3 (+IN_A_3            / passive     ): U635:INT_REF, U652:REFIN_TDIV, U1001:IN0_TDIV, U1021:IN2_TDIV, U1041:IN4_TDIV, U1061:IN6_TDIV
+  pin   4 (V-_4               / power_in    ): U635:GND, U652:N2V5, U1001:N2V5, U1021:N2V5, U1041:N2V5, U1061:N2V5
+  pin   5 (+IN_B_5            / passive     ): U635:VMID_DIV, U652:GND, U1001:IN1_TDIV, U1021:IN3_TDIV, U1041:IN5_TDIV, U1061:GND
+  pin   6 (-IN_B_6            / passive     ): U635:VMID_DRV, U652:U652_SPARE, U1001:IN1_TH, U1021:IN3_TH, U1041:IN5_TH, U1061:U1061_SPARE
+  pin   7 (OUT_B_7            / passive     ): U635:VMID_DRV, U652:U652_SPARE, U1001:IN1_TH, U1021:IN3_TH, U1041:IN5_TH, U1061:U1061_SPARE
+  pin   8 (V+_8               / power_in    ): U635:3V3_A, U652:2V5, U1001:2V5, U1021:2V5, U1041:2V5, U1061:2V5
+
+--- CDCLVD1204 | LCSC=C485561 | FP= | count=1: U640 ---
+  pin   1 (GND_1              / power_in    ): ALL -> GND
+  pin   2 (IN_SEL_2           / input       ): ALL -> CLK_SEL_B
+  pin   3 (INP1_3             / input       ): ALL -> CLKIN1_P
+  pin   4 (INN1_4             / input       ): ALL -> VAC_REF
+  pin   5 (VCC_5              / power_in    ): ALL -> 2V5
+  pin   6 (INP0_6             / input       ): ALL -> CLKIN0_P
+  pin   7 (INN0_7             / input       ): ALL -> VAC_REF
+  pin   8 (VAC_REF_8          / passive     ): ALL -> VAC_REF
+  pin   9 (OUTP0_9            / output      ): ALL -> REF_CLK_P
+  pin  10 (OUTN0_10           / output      ): ALL -> REF_CLK_N
+  pin  11 (OUTP1_11           / output+no_connect): ALL -> unconnected-(U640-OUTP1-Pad11)
+  pin  12 (OUTN1_12           / output+no_connect): ALL -> unconnected-(U640-OUTN1-Pad12)
+  pin  13 (OUTP2_13           / output+no_connect): ALL -> unconnected-(U640-OUTP2-Pad13)
+  pin  14 (OUTN2_14           / output+no_connect): ALL -> unconnected-(U640-OUTN2-Pad14)
+  pin  15 (OUTP3_15           / output+no_connect): ALL -> unconnected-(U640-OUTP3-Pad15)
+  pin  16 (OUTN3_16           / output+no_connect): ALL -> unconnected-(U640-OUTN3-Pad16)
+  pin  17 (EP_17              / power_in    ): ALL -> GND
+
+--- TLV3801 | LCSC=C3658765 | FP= | count=17: U650 U900 U901 U902 U903 U904 U905 U906 U907 U908 U1000 U1010 U1020 U1030 U1040 U1050 U1060 ---
+  pin   1 (OUT-_1             / output      ): 17 distinct (U650:REFIN_P, U900:IW1_P, U901:IW2_P, U902:IW3_P ... U1050:IN5_P, U1060:IN6_P)
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (VEE_3              / power_in    ): 2 distinct (U650:N2V5, U900:GND, U901:GND, U902:GND ... U1050:N2V5, U1060:N2V5)
+  pin   4 (IN-_4              / passive     ): 12 distinct (U650:REFIN_IN, U900:I_OUTN, U901:I_OUTN, U902:I_OUTP ... U1050:IN5_IN, U1060:IN6_IN)
+  pin   5 (IN+_5              / passive     ): 17 distinct (U650:REFIN_REF, U900:TH_IW1_F, U901:TH_IW2_F, U902:TH_IW3_F ... U1050:IN5_REF, U1060:IN6_REF)
+  pin   6 (VCC_6              / power_in    ): 2 distinct (U650:2V5, U900:3V3_CMP, U901:3V3_CMP, U902:3V3_CMP ... U1050:2V5, U1060:2V5)
+  pin   7 (VCC_7              / power_in    ): 2 distinct (U650:2V5, U900:3V3_CMP, U901:3V3_CMP, U902:3V3_CMP ... U1050:2V5, U1060:2V5)
+  pin   8 (OUT+_8             / output      ): 17 distinct (U650:REFIN_N, U900:IW1_N, U901:IW2_N, U902:IW3_N ... U1050:IN5_N, U1060:IN6_N)
+  pin   9 (Thermal_Pad_9      / passive     ): 2 distinct (U650:N2V5, U900:GND, U901:GND, U902:GND ... U1050:N2V5, U1060:N2V5)
+
+--- SN65LVDT2 | LCSC=C130020 | FP= | count=1: U651 ---
+  pin   1 (VCC_1              / power_in    ): ALL -> 3V3_A
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (A_3                / input       ): ALL -> REFIN_P
+  pin   4 (B_4                / input       ): ALL -> REFIN_N
+  pin   5 (R_5                / output      ): ALL -> REFIN_SQ
+
+--- SN74LVC1G3157 | LCSC=C38663 | FP= | count=1: U660 ---
+  pin   1 (B2_1               / passive     ): ALL -> REFIN_SQ
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (B1_3               / passive     ): ALL -> TCXO_OUT
+  pin   4 (A_4                / passive     ): ALL -> REF_TX_SRC
+  pin   5 (VCC_5              / power_in    ): ALL -> 3V3_PLL_TX
+  pin   6 (S_6                / input       ): ALL -> REF_SEL
+
+--- ADL5375-05 | LCSC=C579150 | FP= | count=1: U740 ---
+  pin   1 (DSOP_1             / input       ): ALL -> TX_INH
+  pin   2 (COMM_2             / power_in    ): ALL -> GND
+  pin   3 (LOIP_3             / passive     ): ALL -> LO_TX_P
+  pin   4 (LOIN_4             / passive     ): ALL -> LO_TX_N
+  pin   5 (COMM_5             / power_in    ): ALL -> GND
+  pin   6 (NC_6               / no_connect  ): ALL -> unconnected-(U740-NC-Pad6)
+  pin   7 (NC_7               / no_connect  ): ALL -> unconnected-(U740-NC-Pad7)
+  pin   8 (COMM_8             / power_in    ): ALL -> GND
+  pin   9 (QBBN_9             / passive     ): ALL -> BBQN
+  pin  10 (QBBP_10            / passive     ): ALL -> BBQP
+  pin  11 (COMM_11            / power_in    ): ALL -> GND
+  pin  12 (COMM_12            / power_in    ): ALL -> GND
+  pin  13 (NC_13              / no_connect  ): ALL -> unconnected-(U740-NC-Pad13)
+  pin  14 (COMM_14            / power_in    ): ALL -> GND
+  pin  15 (NC_15              / no_connect  ): ALL -> unconnected-(U740-NC-Pad15)
+  pin  16 (RFOUT_16           / passive     ): ALL -> TX_MOD
+  pin  17 (COMM_17            / power_in    ): ALL -> GND
+  pin  18 (VPS1_18            / power_in    ): ALL -> 5V0_TX
+  pin  19 (COMM_19            / power_in    ): ALL -> GND
+  pin  20 (COMM_20            / power_in    ): ALL -> GND
+  pin  21 (IBBP_21            / passive     ): ALL -> BBIP
+  pin  22 (IBBN_22            / passive     ): ALL -> BBIN
+  pin  23 (COMM_23            / power_in    ): ALL -> GND
+  pin  24 (VPS2_24            / power_in    ): ALL -> 5V0_TX
+  pin  25 (EP_25              / power_in    ): ALL -> GND
+
+--- PE43711 | LCSC=C470929 | FP= | count=2: U750 U820 ---
+  pin   1 (C0.25_1            / input       ): ALL -> GND
+  pin   2 (VDD_2              / power_in    ): U750:3V3_PLL_TX, U820:3V3_A
+  pin   3 (P/S_3              / input       ): U750:3V3_PLL_TX, U820:3V3_A
+  pin   4 (GND_4              / power_in    ): ALL -> GND
+  pin   5 (RF1_5              / passive     ): U750:TX_A1, U820:RX_A1
+  pin   6 (GND_6              / power_in    ): ALL -> GND
+  pin   7 (GND_7              / power_in    ): ALL -> GND
+  pin   8 (GND_8              / power_in    ): ALL -> GND
+  pin   9 (GND_9              / power_in    ): ALL -> GND
+  pin  10 (GND_10             / power_in    ): ALL -> GND
+  pin  11 (GND_11             / power_in    ): ALL -> GND
+  pin  12 (GND_12             / power_in    ): ALL -> GND
+  pin  13 (GND_13             / power_in    ): ALL -> GND
+  pin  14 (RF2_14             / passive     ): U750:TX_A2, U820:RX_A2
+  pin  15 (GND_15             / power_in    ): ALL -> GND
+  pin  16 (LE_16              / input       ): U750:LE_ATT_TX, U820:LE_ATT_RX
+  pin  17 (CLK_17             / input       ): ALL -> SCLK
+  pin  18 (SI_18              / input       ): ALL -> MOSI
+  pin  19 (C16_19             / input       ): ALL -> GND
+  pin  20 (C8_20              / input       ): ALL -> GND
+  pin  21 (C4_21              / input       ): ALL -> GND
+  pin  22 (C2_22              / input       ): ALL -> GND
+  pin  23 (C1_23              / input       ): ALL -> GND
+  pin  24 (C0.5_24            / input       ): ALL -> GND
+  pin  25 (GND_25             / power_in    ): ALL -> GND
+
+--- PMA3-83LN+ | LCSC=C879858 | FP= | count=3: U760 U810 U830 ---
+  pin   1 (NC_1               / passive     ): ALL -> GND
+  pin   2 (RF-IN_2            / passive     ): U760:TX_D_IN, U810:RX_IN, U830:RX_G_IN
+  pin   3 (NC_3               / passive     ): ALL -> GND
+  pin   4 (NC_4               / passive     ): ALL -> GND
+  pin   5 (NC_5               / passive     ): ALL -> GND
+  pin   6 (NC_6               / passive     ): ALL -> GND
+  pin   7 (NC_7               / passive     ): ALL -> GND
+  pin   8 (RF-OUT_&_DC-IN_8   / power_in    ): U760:TX_D_OUT, U810:RX_L_OUT, U830:RX_G_OUT
+  pin   9 (NC_9               / passive     ): ALL -> GND
+  pin  10 (NC_10              / passive     ): ALL -> GND
+  pin  11 (NC_11              / no_connect  ): U760:unconnected-(U760-NC-Pad11), U810:unconnected-(U810-NC-Pad11), U830:unconnected-(U830-NC-Pad11)
+  pin  12 (NC_12              / no_connect  ): U760:unconnected-(U760-NC-Pad12), U810:unconnected-(U810-NC-Pad12), U830:unconnected-(U830-NC-Pad12)
+  pin  13 (Ground_13          / power_in    ): ALL -> GND
+
+--- PMA3-83MP+ | LCSC=C5445183 | FP= | count=1: U770 ---
+  pin   1 (NC_1               / passive     ): ALL -> GND
+  pin   2 (RF-IN_2            / passive     ): ALL -> TX_P_IN
+  pin   3 (NC_3               / passive     ): ALL -> GND
+  pin   4 (NC_4               / passive     ): ALL -> GND
+  pin   5 (NC_5               / passive     ): ALL -> GND
+  pin   6 (NC_6               / passive     ): ALL -> GND
+  pin   7 (NC_7               / passive     ): ALL -> GND
+  pin   8 (RF-OUT_&_VDD_8     / power_in    ): ALL -> TX_P_OUT
+  pin   9 (NC_9               / passive     ): ALL -> GND
+  pin  10 (NC_10              / passive     ): ALL -> GND
+  pin  11 (NC_11              / passive     ): ALL -> GND
+  pin  12 (Iadj_12            / passive     ): ALL -> PA_IADJ
+  pin  13 (Ground_13          / power_in    ): ALL -> GND
+
+--- SKY13370-374LF | LCSC=C105628 | FP= | count=1: U780 ---
+  pin   1 (V1_1               / input       ): ALL -> ST_V1
+  pin   2 (RFC_2              / passive     ): ALL -> TX_TAP_B
+  pin   3 (V2_3               / input       ): ALL -> ST_V2
+  pin   4 (RF2_4              / passive     ): ALL -> ST_SW
+  pin   5 (GND_5              / power_in    ): ALL -> GND
+  pin   6 (RF1_6              / passive     ): ALL -> TXDET_SW
+  pin   7 (GND_7              / power_in    ): ALL -> GND
+
+--- AD8317 | LCSC=C578693 | FP= | count=2: U790 U840 ---
+  pin   1 (INHI_1             / passive     ): U790:U790_HI, U840:U840_HI
+  pin   2 (COMM_2             / power_in    ): ALL -> GND
+  pin   3 (CLPF_3             / passive+no_connect): U790:unconnected-(U790-CLPF-Pad3), U840:unconnected-(U840-CLPF-Pad3)
+  pin   4 (VSET_4             / passive     ): U790:TXDET_V, U840:RXDET_V
+  pin   5 (VOUT_5             / passive     ): U790:TXDET_V, U840:RXDET_V
+  pin   6 (TADJ_6             / passive     ): U790:U790_TADJ, U840:U840_TADJ
+  pin   7 (VPOS_7             / power_in    ): ALL -> 3V3_A
+  pin   8 (INLO_8             / passive     ): U790:U790_LO, U840:U840_LO
+  pin   9 (EPAD_9             / power_in    ): ALL -> GND
+
+--- ADL5380 | LCSC=C579152 | FP= | count=1: U850 ---
+  pin   1 (GND3_1             / power_in    ): ALL -> GND
+  pin   2 (GND1_2             / power_in    ): ALL -> GND
+  pin   3 (IHI_3              / passive     ): ALL -> DEM_IHI_S
+  pin   4 (ILO_4              / passive     ): ALL -> DEM_ILO_S
+  pin   5 (GND1_5             / power_in    ): ALL -> GND
+  pin   6 (VCC1_6             / power_in    ): ALL -> 5V0_RX
+  pin   7 (ENBL_7             / input       ): ALL -> GND
+  pin   8 (GND4_8             / power_in    ): ALL -> GND
+  pin   9 (LOIP_9             / passive     ): ALL -> LO_RX_P
+  pin  10 (LOIN_10            / passive     ): ALL -> LO_RX_N
+  pin  11 (GND4_11            / power_in    ): ALL -> GND
+  pin  12 (NC_12              / no_connect  ): ALL -> unconnected-(U850-NC-Pad12)
+  pin  13 (VCC2_13            / power_in    ): ALL -> 5V0_RX
+  pin  14 (GND2_14            / power_in    ): ALL -> GND
+  pin  15 (QLO_15             / passive     ): ALL -> DEM_QLO_S
+  pin  16 (QHI_16             / passive     ): ALL -> DEM_QHI_S
+  pin  17 (GND2_17            / power_in    ): ALL -> GND
+  pin  18 (GND3_18            / power_in    ): ALL -> GND
+  pin  19 (ADJ_19             / passive+no_connect): ALL -> unconnected-(U850-ADJ-Pad19)
+  pin  20 (GND3_20            / power_in    ): ALL -> GND
+  pin  21 (RFIN_21            / passive     ): ALL -> DEM_RFN
+  pin  22 (RFIP_22            / passive     ): ALL -> DEM_RFP
+  pin  23 (GND3_23            / power_in    ): ALL -> GND
+  pin  24 (VCC3_24            / power_in    ): ALL -> 5V0_RX
+  pin  25 (EP_25              / power_in    ): ALL -> GND
+
+--- THS4541 | LCSC=C2057378 | FP= | count=2: U860 U870 ---
+  pin   1 (OUT-_1             / passive     ): U860:I_AMPN, U870:Q_AMPN
+  pin   2 (NC_2               / no_connect  ): U860:unconnected-(U860-NC-Pad2), U870:unconnected-(U870-NC-Pad2)
+  pin   3 (PD_3               / input       ): U860:I_PD, U870:Q_PD
+  pin   4 (IN+_4              / passive     ): U860:I_INP, U870:Q_INP
+  pin   5 (Vs-_5              / power_in    ): ALL -> GND
+  pin   6 (IN-_6              / passive     ): U860:I_INN, U870:Q_INN
+  pin   7 (Vocm_7             / passive     ): U860:I_VOCM, U870:Q_VOCM
+  pin   8 (NC_8               / no_connect  ): U860:unconnected-(U860-NC-Pad8), U870:unconnected-(U870-NC-Pad8)
+  pin   9 (OUT+_9             / passive     ): U860:I_AMPP, U870:Q_AMPP
+  pin  10 (Vs+_10             / power_in    ): ALL -> 5V0_A
+
+--- AD9251-80 | LCSC=C653380 | FP= | count=1: U910 ---
+  pin   1 (CLK+_1             / input       ): ALL -> ADC_CLKP
+  pin   2 (CLK-_2             / input       ): ALL -> ADC_CLKN
+  pin   3 (SYNC_3             / input       ): ALL -> GND
+  pin   4 (NC_4               / no_connect  ): ALL -> unconnected-(U910-NC-Pad4)
+  pin   5 (NC_5               / no_connect  ): ALL -> unconnected-(U910-NC-Pad5)
+  pin   6 (D0B_6              / output+no_connect): ALL -> unconnected-(U910-D0B-Pad6)
+  pin   7 (D1B_7              / output+no_connect): ALL -> unconnected-(U910-D1B-Pad7)
+  pin   8 (D2B_8              / output+no_connect): ALL -> unconnected-(U910-D2B-Pad8)
+  pin   9 (D3B_9              / output+no_connect): ALL -> unconnected-(U910-D3B-Pad9)
+  pin  10 (DRVDD_10           / power_in    ): ALL -> VADJ
+  pin  11 (D4B_11             / output+no_connect): ALL -> unconnected-(U910-D4B-Pad11)
+  pin  12 (D5B_12             / output+no_connect): ALL -> unconnected-(U910-D5B-Pad12)
+  pin  13 (D6B_13             / output+no_connect): ALL -> unconnected-(U910-D6B-Pad13)
+  pin  14 (D7B_14             / output+no_connect): ALL -> unconnected-(U910-D7B-Pad14)
+  pin  15 (D8B_15             / output+no_connect): ALL -> unconnected-(U910-D8B-Pad15)
+  pin  16 (D9B_16             / output+no_connect): ALL -> unconnected-(U910-D9B-Pad16)
+  pin  17 (D10B_17            / output+no_connect): ALL -> unconnected-(U910-D10B-Pad17)
+  pin  18 (D11B_18            / output+no_connect): ALL -> unconnected-(U910-D11B-Pad18)
+  pin  19 (DRVDD_19           / power_in    ): ALL -> VADJ
+  pin  20 (D12B_20            / output+no_connect): ALL -> unconnected-(U910-D12B-Pad20)
+  pin  21 (D13B_21            / output+no_connect): ALL -> unconnected-(U910-D13B-Pad21)
+  pin  22 (ORB_22             / output+no_connect): ALL -> unconnected-(U910-ORB-Pad22)
+  pin  23 (DCOB_23            / output+no_connect): ALL -> unconnected-(U910-DCOB-Pad23)
+  pin  24 (DCOA_24            / output      ): ALL -> ADC_DCO
+  pin  25 (NC_25              / no_connect  ): ALL -> unconnected-(U910-NC-Pad25)
+  pin  26 (NC_26              / no_connect  ): ALL -> unconnected-(U910-NC-Pad26)
+  pin  27 (D0A_27             / output+no_connect): ALL -> unconnected-(U910-D0A-Pad27)
+  pin  28 (DRVDD_28           / power_in    ): ALL -> VADJ
+  pin  29 (D1A_29             / output+no_connect): ALL -> unconnected-(U910-D1A-Pad29)
+  pin  30 (D2A_30             / output+no_connect): ALL -> unconnected-(U910-D2A-Pad30)
+  pin  31 (D3A_31             / output+no_connect): ALL -> unconnected-(U910-D3A-Pad31)
+  pin  32 (D4A_32             / output+no_connect): ALL -> unconnected-(U910-D4A-Pad32)
+  pin  33 (D5A_33             / output+no_connect): ALL -> unconnected-(U910-D5A-Pad33)
+  pin  34 (D6A_34             / output      ): ALL -> ADC_D4
+  pin  35 (D7A_35             / output      ): ALL -> ADC_D5
+  pin  36 (D8A_36             / output      ): ALL -> ADC_D6
+  pin  37 (DRVDD_37           / power_in    ): ALL -> VADJ
+  pin  38 (D9A_38             / output      ): ALL -> ADC_D7
+  pin  39 (D10A_39            / output      ): ALL -> ADC_D8
+  pin  40 (D11A_40            / output      ): ALL -> ADC_D9
+  pin  41 (D12A_41            / output      ): ALL -> ADC_D10
+  pin  42 (D13A_42            / output      ): ALL -> ADC_D11
+  pin  43 (ORA_43             / output+no_connect): ALL -> unconnected-(U910-ORA-Pad43)
+  pin  44 (SDIO/DCS_44        / bidirectional): ALL -> SPI_MOSI
+  pin  45 (SCLK/DFS_45        / input       ): ALL -> SPI_SCLK
+  pin  46 (CSB_46             / input       ): ALL -> CS_ADC_N
+  pin  47 (OEB_47             / input       ): ALL -> GND
+  pin  48 (PDWN_48            / input       ): ALL -> GND
+  pin  49 (AVDD_49            / power_in    ): ALL -> 1V8_ADC
+  pin  50 (AVDD_50            / power_in    ): ALL -> 1V8_ADC
+  pin  51 (VIN+A_51           / passive     ): ALL -> ADC_AP
+  pin  52 (VIN-A_52           / passive     ): ALL -> ADC_AN
+  pin  53 (AVDD_53            / power_in    ): ALL -> 1V8_ADC
+  pin  54 (AVDD_54            / power_in    ): ALL -> 1V8_ADC
+  pin  55 (VREF_55            / passive     ): ALL -> ADC_VREF
+  pin  56 (SENSE_56           / passive     ): ALL -> GND
+  pin  57 (VCM_57             / passive     ): ALL -> ADC_VCM
+  pin  58 (RBIAS_58           / passive     ): ALL -> ADC_RBIAS
+  pin  59 (AVDD_59            / power_in    ): ALL -> 1V8_ADC
+  pin  60 (AVDD_60            / power_in    ): ALL -> 1V8_ADC
+  pin  61 (VIN-B_61           / passive     ): ALL -> ADC_BN
+  pin  62 (VIN+B_62           / passive     ): ALL -> ADC_BP
+  pin  63 (AVDD_63            / power_in    ): ALL -> 1V8_ADC
+  pin  64 (AVDD_64            / power_in    ): ALL -> 1V8_ADC
+  pin  65 (GND_65             / power_in    ): ALL -> GND
+
+--- DAC60508Z | LCSC=C2679476 | FP= | count=3: U930 U931 U932 ---
+  pin   1 (REF_1              / passive     ): U930:DAC_REF0, U931:DAC_REF1, U932:DAC_REF2
+  pin   2 (OUT0_2             / passive     ): U930:TH_IW1, U931:TH_SGN_I, U932:TRIM_IP
+  pin   3 (OUT1_3             / passive     ): U930:TH_IW2, U931:IN0_D, U932:TRIM_IN
+  pin   4 (OUT2_4             / passive     ): U930:TH_IW3, U931:IN1_D, U932:TRIM_QP
+  pin   5 (OUT3_5             / passive     ): U930:TH_IW4, U931:IN2_D, U932:TRIM_QN
+  pin   6 (GND_6              / power_in    ): ALL -> GND
+  pin   7 (VDD_7              / power_in    ): ALL -> 5V0_A
+  pin   8 (OUT4_8             / passive     ): U930:TH_QW1, U931:IN3_D, U932:REFIN_D
+  pin   9 (OUT5_9             / passive     ): U930:TH_QW2, U931:IN4_D, U932:unconnected-(U932-OUT5-Pad9)
+  pin  10 (OUT6_10            / passive     ): U930:TH_QW3, U931:IN5_D, U932:unconnected-(U932-OUT6-Pad10)
+  pin  11 (OUT7_11            / passive     ): U930:TH_QW4, U931:IN6_D, U932:unconnected-(U932-OUT7-Pad11)
+  pin  12 (CS_12              / input       ): ALL -> CS_DAC_N
+  pin  13 (SCLK_13            / input       ): ALL -> SCLK
+  pin  14 (SDI_14             / input       ): U930:MOSI, U931:DAC_SDO1, U932:DAC_SDO2
+  pin  15 (SDO/ALARM_15       / tri_state   ): U930:DAC_SDO1, U931:DAC_SDO2, U932:MISO_M
+  pin  16 (VIO_16             / power_in    ): ALL -> 3V3_D
+  pin  17 (EP_17              / power_in    ): ALL -> GND
+
+--- LMG1025-Q1 | LCSC=C1858371 | FP= | count=6: U1101 U1111 U1121 U1131 U1141 U1151 ---
+  pin   1 (IN+_1              / input       ): U1101:OUT0_3V3, U1111:OUT1_3V3, U1121:OUT2_3V3, U1131:OUT3_3V3, U1141:OUT4_3V3, U1151:OUT5_3V3
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (VDD_3              / power_in    ): ALL -> 5V0_OUT
+  pin   4 (OUTH_4             / tri_state   ): U1101:OUT0_DRV, U1111:OUT1_DRV, U1121:OUT2_DRV, U1131:OUT3_DRV, U1141:OUT4_DRV, U1151:OUT5_DRV
+  pin   5 (OUTL_5             / open_collector): U1101:OUT0_DRV, U1111:OUT1_DRV, U1121:OUT2_DRV, U1131:OUT3_DRV, U1141:OUT4_DRV, U1151:OUT5_DRV
+  pin   6 (IN-_6              / input       ): ALL -> TX_INH
+  pin   7 (Thermal_Pad_7      / power_in    ): ALL -> GND
+
+--- TCA6408A | LCSC=C181499 | FP= | count=2: U1200 U1201 ---
+  pin   1 (RESET_1            / input       ): ALL -> EXP_RST_N
+  pin   2 (P0_2               / bidirectional): U1200:ST_V1, U1201:MAST_TX_EN
+  pin   3 (P1_3               / bidirectional): U1200:ST_V2, U1201:MAST_RX_EN
+  pin   4 (P2_4               / bidirectional): U1200:LOOP_SEL, U1201:FLT_N
+  pin   5 (P3_5               / bidirectional): U1200:PA_EN, U1201:LD_RX
+  pin   6 (GND_6              / power_in    ): ALL -> GND
+  pin   7 (P4_7               / bidirectional): U1200:LED_EN, U1201:LD_TX
+  pin   8 (P5_8               / bidirectional): U1200:REF_SEL, U1201:SIG_BAR1
+  pin   9 (P6_9               / bidirectional): U1200:CLK_SEL, U1201:SIG_BAR2
+  pin  10 (P7_10              / bidirectional): U1200:LED_STAT_K, U1201:SIG_BAR3
+  pin  11 (INT_11             / open_collector+no_connect): U1200:unconnected-(U1200-INT-Pad11), U1201:unconnected-(U1201-INT-Pad11)
+  pin  12 (SCL_12             / input       ): ALL -> HK_SCL
+  pin  13 (SDA_13             / open_collector): ALL -> HK_SDA
+  pin  14 (VCCP_14            / power_in    ): ALL -> 3V3_D
+  pin  15 (VCCI_15            / power_in    ): ALL -> 3V3_D
+  pin  16 (ADDR_16            / input       ): U1200:GND, U1201:3V3_D
+  pin  17 (EP_17              / passive     ): ALL -> GND
+
+--- TCA9555 | LCSC=C140277 | FP= | count=1: U1202 ---
+  pin   1 (P00_1              / bidirectional): ALL -> CS_A0
+  pin   2 (P01_2              / bidirectional): ALL -> CS_A1
+  pin   3 (P02_3              / bidirectional): ALL -> CS_A2
+  pin   4 (P03_4              / bidirectional): ALL -> TERM_REFIN
+  pin   5 (P04_5              / bidirectional): ALL -> TERM_IN0
+  pin   6 (P05_6              / bidirectional): ALL -> TERM_IN1
+  pin   7 (P06_7              / bidirectional): ALL -> TERM_IN2
+  pin   8 (P07_8              / bidirectional): ALL -> TERM_IN3
+  pin   9 (GND_9              / power_in    ): ALL -> GND
+  pin  10 (P10_10             / bidirectional): ALL -> TERM_IN4
+  pin  11 (P11_11             / bidirectional): ALL -> TERM_IN5
+  pin  12 (P12_12             / bidirectional): ALL -> TERM_IN6
+  pin  13 (P13_13             / bidirectional): ALL -> LINK_IN01
+  pin  14 (P14_14             / bidirectional): ALL -> LINK_IN45
+  pin  15 (P15_15             / bidirectional): ALL -> LINK_IN23
+  pin  16 (P16_16             / bidirectional+no_connect): ALL -> unconnected-(U1202-P16-Pad16)
+  pin  17 (P17_17             / bidirectional+no_connect): ALL -> unconnected-(U1202-P17-Pad17)
+  pin  18 (A0_18              / input       ): ALL -> GND
+  pin  19 (SCL_19             / input       ): ALL -> HK_SCL
+  pin  20 (SDA_20             / open_collector): ALL -> HK_SDA
+  pin  21 (VCC_21             / power_in    ): ALL -> 3V3_D
+  pin  22 (INT_22             / open_collector+no_connect): ALL -> unconnected-(U1202-INT-Pad22)
+  pin  23 (A1_23              / input       ): ALL -> 3V3_D
+  pin  24 (A2_24              / input       ): ALL -> GND
+  pin  25 (EP_25              / passive     ): ALL -> GND
+
+--- TCA4307 | LCSC=C880333 | FP= | count=1: U1205 ---
+  pin   1 (EN_1               / input       ): ALL -> I2C_EN
+  pin   2 (SCLOUT_2           / bidirectional): ALL -> HK_SCL
+  pin   3 (SCLIN_3            / bidirectional): ALL -> FMC_SCL
+  pin   4 (GND_4              / power_in    ): ALL -> GND
+  pin   5 (READY_5            / open_collector): ALL -> I2C_READY
+  pin   6 (SDAIN_6            / bidirectional): ALL -> FMC_SDA
+  pin   7 (SDAOUT_7           / bidirectional): ALL -> HK_SDA
+  pin   8 (VCC_8              / power_in    ): ALL -> 3P3VAUX
+
+--- ADS7953 | LCSC=C2670383 | FP= | count=1: U1220 ---
+  pin   1 (AGND_1             / power_in    ): ALL -> GND
+  pin   2 (MXO_2              / passive     ): ALL -> TEL_MUX
+  pin   3 (AINP_3             / passive     ): ALL -> TEL_MUX
+  pin   4 (AINM_4             / passive     ): ALL -> GND
+  pin   5 (Ch15_5             / passive     ): ALL -> TEL15
+  pin   6 (Ch14_6             / passive     ): ALL -> TEL14
+  pin   7 (Ch13_7             / passive     ): ALL -> TEL13
+  pin   8 (Ch12_8             / passive     ): ALL -> TEL12
+  pin   9 (Ch11_9             / passive     ): ALL -> TEL11
+  pin  10 (Ch10_10            / passive     ): ALL -> TEL10
+  pin  11 (Ch9_11             / passive     ): ALL -> TEL9
+  pin  12 (Ch8_12             / passive     ): ALL -> TEL8
+  pin  13 (Ch7_13             / passive     ): ALL -> TEL7
+  pin  14 (Ch6_14             / passive     ): ALL -> TEL6
+  pin  15 (Ch5_15             / passive     ): ALL -> TEL5
+  pin  16 (Ch4_16             / passive     ): ALL -> TEL4
+  pin  17 (Ch3_17             / passive     ): ALL -> TEL3
+  pin  18 (Ch2_18             / passive     ): ALL -> TEL2
+  pin  19 (Ch1_19             / passive     ): ALL -> TEL1
+  pin  20 (Ch0_20             / passive     ): ALL -> TEL0
+  pin  21 (+VA_21             / power_in    ): ALL -> 3V3_A
+  pin  22 (AGND_22            / power_in    ): ALL -> GND
+  pin  23 (CS_23              / input       ): ALL -> CS_TELEM_N
+  pin  24 (SCLK_24            / input       ): ALL -> SCLK
+  pin  25 (SDI_25             / input       ): ALL -> MOSI
+  pin  26 (SDO_26             / tri_state   ): ALL -> MISO_M
+  pin  27 (BDGND_27           / power_in    ): ALL -> GND
+  pin  28 (+VBD_28            / power_in    ): ALL -> 3V3_D
+  pin  29 (GPIO0_29           / bidirectional): ALL -> FAN_EN
+  pin  30 (REFM_30            / passive     ): ALL -> GND
+  pin  31 (REFP_31            / passive     ): ALL -> TEL_REF
+  pin  32 (+VA_32             / power_in    ): ALL -> 3V3_A
+  pin  33 (EP_33              / power_in    ): ALL -> GND
+
+--- 25 MHz TCXO, TC32H4 | LCSC=C5119013 | FP= | count=1: Y600 ---
+  pin   1 (E/D_NC_1           / input       ): ALL -> 3V3_PLL_TX
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (OUT_3              / output      ): ALL -> TCXO_OUT
+  pin   4 (VCC_4              / power_in    ): ALL -> 3V3_PLL_TX
+
+--- 25 MHz VCXO, SX3V | LCSC=C5179998 | FP= | count=1: Y610 ---
+  pin   1 (VC_1               / passive     ): ALL -> VCXO_VC
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (OUT_3              / output      ): ALL -> VCXO_OUT
+  pin   4 (VDD_4              / power_in    ): ALL -> 3V3_PLL_RX
+
+--- 80 MHz 1.8 V | LCSC=C5203597 | FP= | count=1: Y690 ---
+  pin   1 (OE_1               / input       ): ALL -> 1V8_ADC
+  pin   2 (GND_2              / power_in    ): ALL -> GND
+  pin   3 (OUT_3              / output      ): ALL -> ADC_OSC
+  pin   4 (VDD_4              / power_in    ): ALL -> 1V8_ADC
+
+=== GEN/PARTS/*.JSON SUMMARY ===
+  ad8317.json           : part=AD8317ACPZ-R7 pkg={'name': 'CP-8-23, 8-lead LFCSP, 2 mm x 3 mm body, 0.75 mm high, 0.50 mm pitch', 'pins': 8, 'exposed_pad': 'ground, by a low impedance path (it is internally connected to COMM)', 'kicad_footprint': 'Package_DFN_QFN:DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm', 'kicad_note': "the drawing (figure 40) gives a 3.00 x 2.00 mm body, 0.50 mm pitch and an exposed pad of 1.74 x 0.45 mm (1.59 to 1.89 by 0.30 to 0.60); the library's only 3 x 2 mm LFCSP-8, Package_DFN_QFN:LFCSP-8-1EP_3x2mm_P0.5mm_EP1.6x1.65mm, has a 1.6 x 1.65 mm pad, which is not this package's | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L1304: AD8317ACPZ-R7 −40°C to +85°C 8-Lead LFCSP, 7” Tape and Reel CP-8-23 Q1', 'L1297: Figure 40. 8-Lead Lead Frame Chip Scale Package [LFCSP]', 'L1298: 2 mm × 3 mm Body and 0.75 mm Package Height', 'L1278: 0.50 BSC IN D IC AT O R AR E A OP T IO N S', 'L279: EPAD Exposed Pad. Exposed pad must be connected to ground via a low impedance path.']} pins=9 vdd=None iq=None/None
+  ad9251.json           : part=AD9251BCPZ-80 pkg={'name': 'CP-64-17, 64-lead LFCSP, 9 x 9 mm body, 0.75 mm high, 0.50 mm pitch, exposed pad 6.20 mm square', 'pins': 64, 'exposed_pad': 'the only ground connection of the chip (pin 0); must be soldered to the AGND plane', 'kicad_footprint': 'Package_DFN_QFN:QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm', 'kicad_note': "No footprint in the installed KiCad 10 library has this pad: the drawing gives the exposed pad as 6.10 / 6.20 / 6.30 mm square, the library's 64-lead 9 x 9 mm 0.5 mm footprints have 6.0 mm (Package_DFN_QFN:QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm, the nearest) or 5.21 mm (Package_CSP:LFCSP-64-1EP_9x9mm_P0.5mm_EP5.21x5.21mm). Leads 0.18 to 0.30 wide, 0.35 to 0.45 long. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L2378: AD9251BCPZ-80 –40°C to +85°C 64-Lead Lead Frame Chip Scale Package [LFCSP] CP-64-17', 'L2369: Figure 59. 64-Lead Lead Frame Chip Scale Package [LFCSP]', 'L2370: 9 mm × 9 mm Body and 0.75 mm Package Height', 'L2330: 9.00 SQ', 'L2342: 0.50', 'L2343: 6.20 SQ', 'L456: Parameter Rating The exposed paddle is the only ground connection for the chip.', 'L457: AVDD to AGND −0.3 V to +2.0 V The exposed paddle must be soldered to the AGND plane of the']} pins=65 vdd=None iq=None/None
+  adl5375.json          : part=ADL5375-05ACPZ-R7 pkg={'name': 'CP-24-7, 24-lead LFCSP_WQ, 4 x 4 mm body, 0.5 mm pitch, exposed pad 2.50 mm square', 'pins': 24, 'exposed_pad': "ground plane, through a low impedance path (nine vias under it on the maker's board)", 'kicad_footprint': 'Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm', 'kicad_note': 'exists in the installed KiCad 10 library; body 4.00, pitch 0.50, pad 2.50 as the drawing (pad 2.45 to 2.65)', 'cite': ['L2901: ADL5375-05ACPZ-R7 −40°C to +85°C 24-Lead LFCSP_WQ, 7” Tape and Reel CP-24-7 1,500', 'L2894: Figure 81. 24-Lead Lead Frame Chip Scale Package [LFCSP_WQ]', 'L2895: 4 mm × 4 mm Body, Very Very Thin Quad', 'L2863: 4.00 SQ', 'L2868: BSC', 'L2871: 2.50 SQ', 'L1800: on the circuit board, they should be stitched together with nine']} pins=25 vdd=None iq=None/None
+  adl5380.json          : part=ADL5380ACPZ-R7 pkg={'name': 'CP-24-8, 24-lead LFCSP, 4 mm x 4 mm with exposed pad; pitch and pad size are not in this revision of the data sheet', 'pins': 24, 'exposed_pad': "a low impedance thermal and electrical ground plane (nine vias under it on the maker's board)", 'kicad_footprint': 'Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm', 'kicad_note': "Rev. C carries no outline drawing: it names package option CP-24-8 and points to ADI's package index (analog.com returned 404 for the drawing at the three URLs tried). Rev. B named CP-24-7 with a drawing (4.00 mm body, 0.50 mm pitch, pad 2.50 mm square), which Package_CSP:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm matches; whether CP-24-8 has the same pad is not established here. Figure 104 (image, page 34) shows the evaluation board's land pattern: pad pitch 19.7 mil, lands 12 x 23 mil, paddle land 82 mil square, nine 12 mil vias on a 25 mil grid. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L1059: ADL5380ACPZ-R7 -40°C to +85°C 24-Lead LFCSP (4mm x 4mm w/ EP) REEL, 1500 CP-24-8', 'L1051: CP-24-8 LFCSP 24-Lead Lead Frame Chip Scale Package', 'L1053: For the latest package outline information and land patterns (footprints), go to Package Index.', 'L1038: Figure 104. Dimensions for Evaluation Board Layout for the ADL5380', 'L1034: Notice the use of nine via holes on the exposed paddle. These']} pins=25 vdd=None iq=None/None
+  ads7953.json          : part=ADS7953SRHBR pkg={'name': 'RHB, VQFN-32, 5 x 5 mm, 0.5 mm pitch, exposed pad 3.15 mm square (3.05 to 3.25)', 'pins': 32, 'exposed_pad': 'AGND by the layout section only: the pin table has no row for the pad; the drawing says to solder it, and the layout guidelines put a ground fill under the device (labelled AGND under the VQFN in Figure 70) | L5080: The package thermal pad must be soldered to the printed circuit board for optimal thermal and mechanical performance. | L3790: A copper fill area underneath the device ties the AGND, BDGND, AINM, and REFM pins together. This copper fill area must also be connected to the analog ground plane of the PCB using at least four vias.', 'kicad_footprint': 'Package_DFN_QFN:VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm', 'cite': ['L4183: ADS7953SRHBR Active Production VQFN (RHB) | 32', 'L282: RHB Package', 'L283: 32-Pin VQFN', 'L314: ADS7953/', 'L72: VQFN (32) 5.00 mm × 5.00 mm', 'L5006: 5 x 5, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD', 'L5021: RHB0032D', 'L5048: 28X 0.5', 'L5045: 3.25', 'L5046: 3.05']} pins=33 vdd=None iq=None/None
+  cdclvd1204.json       : part=CDCLVD1204RGTR pkg={'name': 'RGT, VQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 1.68 mm square, 1 mm max height', 'pins': 16, 'exposed_pad': 'ground plane, through thermal vias; it must be soldered | L853: (PCB). To maximize the heat dissipation from the package, a thermal landing pattern including multiple vias to a ground plane must be incorporated into the PCB within the footprint of the package. The thermal pad must be soldered down to ensure adequate heat conduction to of the package. | L1241: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.', 'kicad_footprint': 'Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm', 'cite': ['L996: CDCLVD1204RGTR Active Production VQFN (RGT) | 16', 'L141: Figure 4-1. RGT Package 16-Pin VQFN Top View', 'L36: CDCLVD1204 VQFN (16) 3.00mm × 3.00mm', 'L1173: RGT0016C', 'L1213: 12X 0.5', 'L1209: 1.68 0.07', 'L1174: VQFN - 1 mm max height']} pins=17 vdd=None iq=None/None
+  dac60508.json         : part=DAC60508ZRTER pkg={'name': 'RTE, WQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 0.8 mm square, 0.8 mm max height', 'pins': 16, 'exposed_pad': "any internal PCB ground plane, through multiple vias ('should be connected'); it must be soldered | L348: should be connected to any internal PCB ground plane using multiple vias for good thermal performance. | L3229: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.", 'kicad_footprint': 'Package_DFN_QFN:Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm', 'cite': ['L2820: DAC60508ZRTER Active Production WQFN (RTE) | 16', 'L259: RTE Package', 'L260: 16-Pin WQFN', 'L50: WQFN (16) 3.00 mm × 3.00 mm', 'L3162: RTE0016D', 'L3163: WQFN - 0.8 mm max height', 'L3208: 12X 0.5', 'L3205: 0.8 0.1', 'L3144: 3 x 3, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD']} pins=17 vdd=None iq=None/None
+  dac8551.json          : part=DAC8551IDGKR pkg={'name': 'DGK, VSSOP-8, 3 x 3 mm body, 0.65 mm pitch, 4.75 to 5.05 mm over the leads, 1.1 mm max height, no exposed pad', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:VSSOP-8_3x3mm_P0.65mm', 'cite': ['L1701: DAC8551IDGKR Active Production VSSOP (DGK) | 8', 'L148: DGK Package', 'L149: 8-Pin VSSOP', 'L39: DAC8551 VSSOP (8) 3.00 mm × 3.00 mm', 'L1764: DGK0008A', 'L1779: 6X 0.65', 'L1765: VSSOP - 1.1 mm max height', 'L1838: 5. Reference JEDEC registration MO-187.']} pins=8 vdd=None iq=None/None
+  ina3221.json          : part=INA3221AIRGVR pkg={'name': 'RGV, VQFN-16, 4 x 4 mm, 0.65 mm pitch, exposed pad 2.16 mm square', 'pins': 16, 'exposed_pad': 'GND, or left floating | L173: Thermal - - This pad must be connected to ground or left floating.', 'kicad_footprint': 'Package_DFN_QFN:Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm', 'cite': ['L2406: INA3221AIRGVR Active Production VQFN (RGV) | 16', 'L143: Figure 5-1. RGV Package 16-Pin VQFN Top View', 'L27: INA3221 RGV (VQFN, 16) 4.00mm × 4.00mm', 'L2551: 4 x 4, 0.65 mm pitch PLASTIC QUAD FLATPACK - NO LEAD', 'L2566: RGV0016A', 'L2613: 12X 0.65', 'L2598: 2.16 0.1']} pins=17 vdd=None iq=None/None
+  lm27761.json          : part=LM27761DSGR pkg={'name': 'DSG, WSON-8, 2 x 2 mm, 0.5 mm pitch, 0.8 mm high, exposed pad 0.9 x 1.6 mm', 'pins': 8, 'exposed_pad': "GND: 'Ground. DO NOT leave unconnected.'; the grounds of the output capacitor and of R2 return to it | L114: — Thermal Pad G Ground. DO NOT leave unconnected. | L852: best performance the ground connection for COUT must connect back to the GND connection at the thermal | L1195: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.", 'kicad_footprint': 'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm', 'cite': ['L968: LM27761DSGR Active Production WSON (DSG) | 8', 'L98: Figure 4-1. DSG Package 8-Pin WSON With Thermal Pad Top View', 'L24: LM27761 DSG (WSON, 8) 2.00mm × 2.00mm', 'L1105: 2 x 2, 0.5 mm pitch', 'L1123: DSG0008A', 'L1124: WSON - 0.8 mm max height', 'L1163: 0.9 0.1', 'L1172: 1.6 0.1', 'L1168: 6X 0.5']} pins=9 vdd=None iq=None/None
+  lmg1025.json          : part=LMG1025QDEERQ1 pkg={'name': 'DEE (DEE0006A), WSON-6, 2 x 2 mm, 0.65 mm pitch, 0.8 mm max height, wettable flanks, exposed pad 0.9 x 1.6 mm', 'pins': 6, 'exposed_pad': 'internally connected to GND through the substrate; connect to a large copper area, generally a ground plane', 'kicad_footprint': 'Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm', 'kicad_note': "The DEE drawing (page 27, read from the rendered page): body 1.9 to 2.1 mm square, 4X 0.65 pitch, leads 0.25 to 0.35 wide by 0.35 to 0.45 long, exposed pad 0.9 +/-0.1 by 1.6 +/-0.1. The nearest footprint in the installed KiCad 10 library is Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm, whose pad is 1.0 x 1.6 mm (the DRV package's size), 0.1 mm wider than the DEE's nominal: within the DEE's tolerance but not its nominal, so it is not entered as the footprint. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L33: LMG1025QDEERQ1 DEE (WSON 6) 2mm x 2mm', 'L1264: DEE0006A', 'L1321: 4X 0.65', 'L1315: 1.6 0.1', 'L1306: 0.9 0.1', 'L124: Internally connected to GND through substrate. Connect this pad to large copper area,']} pins=7 vdd=None iq=None/None
+  m24c02.json           : part=M24C02-WMN6TP pkg={'name': 'MN, SO8N (8-lead plastic small outline, 150 mil body width), body 4.9 x 3.9 mm, 6.0 mm across the leads, 1.27 mm pitch, 1.75 mm maximum height', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'cite': ['L1765: MN = SO8N (150 mil width)', 'L1752: Example: M24 C02 -W MC 6 T P', 'L12: SO8N (MN)', 'L113: Figure 2. 8-pin package connections, top view', 'L1512: This SO8N is an 8-lead, 4.9 x 6 mm, plastic small outline, 150 mils body width, package.', 'L1556: D(2) 4.800 4.900 5.000', 'L1560: E1(3) 3.800 3.900 4.000', 'L1558: E 5.800 6.000 6.200', 'L1562: e - 1.270 -', 'L1550: A - - 1.750']} pins=8 vdd=None iq=None/None
+  max2871.json          : part=MAX2871ETJ+T pkg={'name': '32 TQFN-EP, 5 mm x 5 mm, package code T3255+5 (outline 21-0140, land pattern 90-0013); 0.5 mm pitch and 3.10 mm exposed pad per the outline document', 'pins': 32, 'exposed_pad': 'board ground (the GND_ pins go to the ground plane separately, not to the paddle)', 'kicad_footprint': 'Package_DFN_QFN:TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm', 'kicad_note': 'the data sheet gives only the package code and the outline number. Maxim outline 21-0140 rev AM (fetched from pdfserv.maximintegrated.com/package_dwgs/21-0140.PDF, saved as datasheets/rf/max2871_outline_21-0140.pdf; its tables are drawings, read from rendered pages 2 and 3) gives for 32L 5x5: D = E = 5.00 BSC, e = 0.50 BSC, b 0.20/0.25/0.30, L 0.30/0.40/0.50, and for T3255+5: D2 = E2 = 3.00/3.10/3.20. The named footprint exists in the installed KiCad 10 library and matches those.', 'cite': ['L1733: MAX2871ETJ+ -40°C to +85°C 32 TQFN-EP*', 'L1750: 32 TQFN-EP T3255+5 21-0140 90-0013', 'L30: in a lead-free, RoHS-compliant, 5mm x 5mm, 32-pin TQFN']} pins=33 vdd=None iq=None/None
+  opa2388.json          : part=OPA2388IDR pkg={'name': 'D, SOIC-8, 4.90 x 3.90 mm body, 1.27 mm pitch, no exposed pad', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'cite': ['L1850: OPA2388IDR Active Production SOIC (D) | 8', 'L225: Figure 5-3. OPA2388 8-Pin SOIC (D) Package and', 'L35: SOIC (8) 4.90 mm × 3.90 mm', 'L36: OPA2388', 'L2645: D0008A', 'L2658: 6X .050', 'L2659: [1.27]', 'L2667: [4.81-5.00]', 'L2678: [3.81-3.98]']} pins=8 vdd=None iq=None/None
+  pca9306.json          : part=PCA9306DCTR pkg={'name': "DCT (DCT0008A), SSOP-8, body 2.9 to 3.1 mm by 2.9 to 3.1 mm, 3.95 to 4.25 mm across the leads, 0.65 mm pitch, 1.3 mm maximum height (front page: 'SSOP (8) 2.95 mm x 4 mm', pins included)", 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:SSOP-8_2.95x2.8mm_P0.65mm', 'cite': ['L1211: PCA9306DCTR Active Production SSOP (DCT) | 8', 'L177: Figure 5-1. DCT Package 8-Pin SSOP (Top View)', 'L38: SSOP (8) 2.95 mm x 4 mm', 'L46: (2) The package size (length × width) is a nominal value and', 'L1378: DCT0008A SCALE 3.500', 'L1379: SSOP - 1.3 mm max height', 'L1392: 6X 0.65', 'L1386: 4.25', 'L1388: 3.95', 'L1398: 3.1 2X', 'L1399: 2.9 1.95', 'L1409: 3.1 0.13 C A B 1.3', 'L1411: 2.9 1.0', 'L1458: 8X (1.1)', 'L1464: 8X (0.4)', 'L1473: (3.8)']} pins=8 vdd=None iq=None/None
+  pe43711.json          : part=PE43711B-Z pkg={'name': '24-lead QFN, 4 x 4 x 0.85 mm, 0.5 mm pitch, exposed pad 2.70 mm square', 'pins': 24, 'exposed_pad': "ground ('Ground for proper operation')", 'kicad_footprint': 'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm', 'kicad_note': "exists in the installed KiCad 10 library. The drawing (Figure 36, an image on page 25) reads: body 4.00 x 4.00, pitch 0.50, exposed pad 2.70 +/- 0.05 square, terminals 0.25 x 0.40; the maker's recommended land pattern has 0.30 x 0.60 pads, a 2.75 pad land and 4.40 over the pads", 'cite': ['L884: PE43711B-Z PE43711 digital step attenuator Green 24-lead 4 × 4 × 0.85 mm QFN 3000 units/T&R', 'L843: Figure 36. Package mechanical drawing for the 24-lead 4 × 4 × 0.85 mm QFN package', 'L17: Packaging: 24-lead 4 × 4 × 0.85 mm QFN']} pins=25 vdd=None iq=None/None
+  pma3_83ln.json        : part=PMA3-83LN+ pkg={'name': 'Mini-Circuits case style DQ1225: 12-lead QFN-style, 3 x 3 mm, 0.51 mm pitch (0.020 in), exposed paddle 1.45 x 1.45 mm, 0.89 mm high', 'pins': 12, 'exposed_pad': 'ground (the only ground connection of the part)', 'kicad_footprint': 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'kicad_note': "that footprint's own description names the DQ1225 drawing; its body 3 x 3 mm, pitch 0.51 mm, 12 pads and 1.45 mm paddle agree with the case style drawing (which is a separate Mini-Circuits document, not part of the data sheet: pitch and paddle size are from it). The paddle is pad 13 in that footprint.", 'cite': ['L14: CASE STYLE: DQ1225', 'L32: 3x3 mm 12-Lead QFN-Style package, accommodating', 'L248: Case Style DQ1225 Plastic package, exposed paddle, lead finish: Matte-Tin']} pins=13 vdd=None iq=None/None
+  pma3_83mp.json        : part=PMA3-83MP+ pkg={'name': 'Mini-Circuits case style DQ1225: 12-lead MCLP (QFN-style), 3 x 3 mm, 0.51 mm pitch (0.020 in), exposed paddle 1.45 x 1.45 mm, 0.89 mm high', 'pins': 12, 'exposed_pad': 'ground (the only ground connection of the part, and its heat path)', 'kicad_footprint': 'Package_DFN_QFN:QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm', 'kicad_note': "that footprint's own description names the DQ1225 drawing; body 3 x 3 mm, pitch 0.51 mm, 12 pads and the 1.45 mm paddle agree with the case style drawing (a separate Mini-Circuits document: pitch and paddle size are from it, not from the data sheet). The paddle is pad 13 in that footprint.", 'cite': ['L14: y Patent Pending CASE STYLE: DQ1225', 'L31: (3 x 3 mm-12 lead),', 'L266: Case Style DQ1225 Plastic package, exposed paddle, lead finish: Matt Tin']} pins=13 vdd=None iq=None/None
+  sky13317.json         : part=SKY13317-373LF pkg={'name': 'MLP (micro leadframe), 8 pin, 1.5 x 1.5 mm, 0.4 mm pitch, exposed pad 0.70 x 1.20 mm, 0.40 to 0.50 mm high', 'pins': 8, 'exposed_pad': "ground: 'Exposed paddle must be grounded' (a note inside the figure 8 schematic, which is a picture and not in the text file). No pin is a ground: the paddle is the only one", 'kicad_footprint': 'Package_DFN_QFN:DFN-8-1EP_1.5x1.5mm_P0.4mm_EP0.7x1.2mm', 'kicad_note': "body 1.5 x 1.5 mm, pitch 0.4 mm (figure 12 detail D), 8 pins and the 0.70 x 1.20 mm exposed pad agree with figure 12 (read from the image); that footprint's lands were not compared with the maker's figure 10. The paddle is pad 9.", 'cite': ['L15: • Miniature, ultra-thin MLP (8-pin, 1.5 x 1.5 mm) package (MSL1,', 'L32: 1.5 mm, 8-pin Micro Leadframe (MLP) package. A functional', 'L38: Figure 2. SKY13317-373LF Pinout – 8-Pin MLP', 'L238: Figure 12. SKY13317-373LF 8-Pin MLP Package Dimensions', 'L202: Figure 8. SKY13317-373LF Evaluation Board Schematic']} pins=9 vdd=None iq=None/None
+  sky13370.json         : part=SKY13370-374LF pkg={'name': 'DFN, 6 pin, 1.5 x 1.5 mm, 0.5 mm pitch, exposed pad 0.70 x 1.20 mm, 0.45 mm high', 'pins': 6, 'exposed_pad': "ground: 'Exposed ground paddle should be grounded for best performance'", 'kicad_footprint': 'CostasLink-FMC:Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm', 'kicad_note': "no footprint in the installed library has this body with a paddle: Package_SON:WSON-6_1.5x1.5mm_P0.5mm has the body and pitch but no exposed pad. The maker's figure 9 (a picture) gives six lands 0.25 wide by 0.55 long at 0.50 pitch and a 0.60 x 1.20 mm centre land ('7X exposed solder area'); figure 11 gives the package: 1.5 x 1.5, pad 0.70 x 1.20, terminals 0.25 x 0.2 min | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L18: Small DFN (6-pin, 1.5 x 1.5 mm) package RFC', 'L29: The switch is manufactured in a compact, 1.5 x 1.5 mm, 6-pin', 'L30: Dual Flat No-Lead (DFN) package.', 'L42: Figure 2. SKY13370-374LF Pinout', 'L402: Figure 11. SKY13370-374LF 6-Pin DFN Package Dimensions', 'L371: Figure 9. SKY13370-374LF PCB Layout Footprint', 'L302: Exposed ground paddle should be grounded', 'L303: for best performance. 201408-007']} pins=7 vdd=None iq=None/None
+  sn65lvdt2.json        : part=SN65LVDT2DBVR pkg={'name': 'DBV, SOT-23-5, 2.90 x 1.60 mm, no exposed pad', 'pins': 5, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-23-5', 'cite': ['L1797: SN65LVDT2DBVR Active Production SOT-23 (DBV) | 5', 'L108: SN65LVDT2DBV', 'L113: SN65LVDS2 and SN65LVDT2', 'L43: SOT (5) 2.90 mm × 1.60 mm'], 'note': "the data sheet covers SN65LVDS1, SN65LVDS2 and SN65LVDT2; this is Table 5-2's DBV column"} pins=5 vdd=None iq=None/None
+  sn74axc1t45.json      : part=SN74AXC1T45DBVR pkg={'name': 'DBV, SOT-23-6, body 2.9 x 1.6 mm, 0.95 mm pitch, no exposed pad', 'pins': 6, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-23-6', 'cite': ['L1438: SN74AXC1T45DBVR Active Production SOT-23 (DBV) | 6', 'L108: Figure 4-1. DBV Package', 'L109: 6-Pin SOT-23', 'L38: DBV (SOT-23, 6) 2.9mm × 2.8mm', 'L2167: DBV0006A', 'L2186: 2X 0.95', 'L2187: 3.05', 'L2188: 2.75', 'L2176: 1.75', 'L2178: 1.45']} pins=6 vdd=None iq=None/None
+  sn74axc8t245.json     : part=SN74AXC8T245PWR pkg={'name': 'PW, TSSOP-24, body 7.8 x 4.4 mm, 0.65 mm pitch, no exposed pad', 'pins': 24, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm', 'cite': ['L1452: SN74AXC8T245PWR Active Production TSSOP (PW) | 24', 'L140: Figure 4-1. PW Package, 24-Pin TSSOP (Top View)', 'L45: PW (TSSOP, 24) 7.8mm × 6.4mm', 'L1608: PW0024A', 'L1622: 22X 0.65', 'L1630: 7.9', 'L1631: 7.7', 'L1641: 4.5', 'L1643: 4.3']} pins=24 vdd=None iq=None/None
+  sn74lvc138a.json      : part=SN74LVC138APWR pkg={'name': 'PW, TSSOP-16, body 5.0 x 4.4 mm, 0.65 mm pitch, no exposed pad', 'pins': 16, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:TSSOP-16_4.4x5mm_P0.65mm', 'cite': ['L939: SN74LVC138APWR Active Production TSSOP (PW) | 16', 'L160: SN74LVC138A . . . D, DB, DGV, NS,', 'L161: OR PW PACKAGE', 'L41: TSSOP (16) 5.00 mm × 4.40 mm', 'L1481: PW0016A', 'L1495: 14X 0.65', 'L1503: 5.1', 'L1504: 4.9', 'L1513: 4.5', 'L1515: 4.3']} pins=16 vdd=None iq=None/None
+  sn74lvc1g06.json      : part=SN74LVC1G06DCKR pkg={'name': 'DCK, SC70 (SC-70-5), 5 pins, body 2.0 x 1.25 mm, 0.65 mm pitch, no exposed pad', 'pins': 5, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'cite': ['L799: SN74LVC1G06DCKR Active Production SC70 (DCK) | 5', 'L129: Figure 4-3. DCK Package 5-Pin SC70 Top View', 'L31: DCK (SC70, 5) 2.00mm × 1.25mm', 'L30: 2.00mm ×', 'L32: 2.10mm', 'L146: DBV, DCK, DRY, I/O DESCRIPTION', 'L148: DRL, DPW DSF', 'L1496: DCK0005A', 'L1497: SOT - 1.1 max height', 'L1514: 2X 0.65', 'L1516: 2.15', 'L1518: 1.85', 'L1506: 1.4', 'L1508: 1.1', 'L1559: 3. Refernce JEDEC MO-203.']} pins=5 vdd=None iq=None/None
+  sn74lvc1g17.json      : part=SN74LVC1G17QDCKRQ1 pkg={'name': 'DCK, SC-70-5 (SOT-353), body 2.0 x 1.25 mm, 0.65 mm pitch, no exposed pad', 'pins': 5, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-353_SC-70-5', 'cite': ['L637: SN74LVC1G17QDCKRQ1 Active Production SC70 (DCK) | 5', 'L93: Figure 4-2. DCK Package 5-Pin SC-70 Top View', 'L28: SN74LVC1G17- DCK (SC-70, 2.0mm × 2.0mm ×', 'L30: Q1 5) 2.1mm 1.25mm', 'L979: DCK0005A', 'L997: 2X 0.65', 'L999: 2.15', 'L1001: 1.85', 'L989: 1.4', 'L991: 1.1']} pins=5 vdd=None iq=None/None
+  sn74lvc1g3157.json    : part=SN74LVC1G3157DCKR pkg={'name': 'DCK (DCK0006A), SC70-6 (SOT, JEDEC MO-203 variation AB), 2.00 x 1.25 mm body, 0.65 mm pitch, 1.1 mm maximum height', 'pins': 6, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'cite': ['L1301: SN74LVC1G3157DCKR Active Production SC70 (DCK) | 6', 'L106: Figure 4-2. DCK Package, 6-Pin SC70 (Top View)', 'L22: SC70 (DCK) (6) 2.00mm × 1.25mm', 'L2085: DCK0006A SCALE 5.600', 'L2104: 4X 0.65', 'L2086: SOT - 1.1 max height', 'L2151: 4. Falls within JEDEC MO-203 variation AB.']} pins=6 vdd=None iq=None/None
+  sn74lvc2g04.json      : part=SN74LVC2G04DCKR pkg={'name': 'DCK, SC70 (SC-70-6), 6 pins, body 2.0 x 1.25 mm, 0.65 mm pitch, no exposed pad', 'pins': 6, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'cite': ['L848: SN74LVC2G04DCKR Active Production SC70 (DCK) | 6', 'L95: Figure 4-1. DBV, DCK Package, DRL Package, 6-', 'L96: Pin SOT-23, SOT-SC70, SOT (Top View)', 'L17: DCK (SC70, 6) 2mm × 2.1mm 2mm × 1.25mm', 'L204: DCK (SOT-SC70, 6) 6 254.1 191.3 158.1 92.5 158.0 - °C/W', 'L1639: DCK0006A', 'L1640: SOT - 1.1 max height', 'L1658: 4X 0.65', 'L1659: 2.15', 'L1661: 1.85', 'L1649: 1.4', 'L1651: 1.1', 'L1705: 4. Falls within JEDEC MO-203 variation AB.']} pins=6 vdd=None iq=None/None
+  tca4307.json          : part=TCA4307DGKR pkg={'name': 'DGK, VSSOP-8, 3 x 3 mm body (4.9 mm over the leads), 0.65 mm pitch, no exposed pad', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:VSSOP-8_3x3mm_P0.65mm', 'cite': ['L44: VSSOP (DGK, 8) 3 mm × 4.9 mm', 'L115: Figure 4-1. 8-Pin VSSOP, DGK Package', 'L1149: DGK0008A']} pins=8 vdd=None iq=None/None
+  tca6408a.json         : part=TCA6408ARGTR pkg={'name': 'RGT, VQFN-16, 3 x 3 mm, 0.5 mm pitch, exposed pad 1.45 mm square', 'pins': 16, 'exposed_pad': 'net not stated; it must be soldered | L2241: The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.', 'kicad_footprint': 'Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm', 'cite': ['L2023: TCA6408ARGTR Active Production VQFN (RGT) | 16', 'L191: Figure 5-2. RGT Package, 16-Pin VQFN', 'L44: TCA6408A VQFN (16) 3.00 mm × 3.00 mm', 'L2212: 12X 0.5', 'L2207: 1.45 0.1']} pins=17 vdd=None iq=None/None
+  tca9555.json          : part=TCA9555RTWR pkg={'name': 'RTW, WQFN-24, 4 x 4 mm, 0.5 mm pitch, exposed thermal pad 2.45 mm square', 'pins': 24, 'exposed_pad': 'a secondary ground or left open: GND here', 'kicad_footprint': 'Package_DFN_QFN:WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm', 'cite': ['L2155: TCA9555RTWR Active Production WQFN (RTW) | 24', 'L35: WQFN (24) RTW 4.00 mm x 4.00 mm', 'L2804: RTW0024B', 'L2835: 20X 0.5', 'L2842: 2.45±0.1', 'L176: 24-Pin WQFN, VQFN with Exposed Thermal Pad'], 'note': "pin numbers from the Pin Functions table's RTW, RGE column (L215)"} pins=25 vdd=None iq=None/None
+  tcxo25.json           : part=TC32H4-25.000-33GNDTNL pkg={'name': 'SMD 3.2 x 2.5 mm ceramic seam-seal, 4 pads (body 3.2 +/-0.15 by 2.5 +/-0.15 by 0.95 +/-0.15 mm; pads 0.9 x 0.65 mm, read from the drawing)', 'pins': 4, 'exposed_pad': None, 'kicad_footprint': 'Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'kicad_note': "The sheet's land pattern (image): four pads 1.3 x 1.1 mm with 0.7 mm between the two rows. The nearest in the installed KiCad 10 library is Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm (pads 1.3 x 1.1 mm, but 0.55 mm between the rows and 0.8 mm between the columns), same pad numbering (1 bottom left, 2 bottom right, 3 top right, 4 top left, seen from above). Not identical, so not entered. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L5: TCXO UNIT WITH HCMOS OUTPUT IN SMD 3.2X2.5MM CERAMIC SEAM SEAL PACKAGE.', 'L8: \uf0b7 Small dimensions 3.2x2.5x1.1 with 4 solder pads.']} pins=4 vdd=None iq=None/None
+  ths4541.json          : part=THS4541IRUNR pkg={'name': 'RUN (RUN0010A), 10-pin WQFN, 2 x 2 mm, 0.5 mm pitch, 0.8 mm maximum height, no exposed pad', 'pins': 10, 'exposed_pad': None, 'kicad_footprint': 'Package_DFN_QFN:Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm', 'kicad_note': 'the footprint is named for the same TI drawing, RUN0010A, and has ten pads and no centre pad, as the outline on PDF page 63 (four pads on each of two sides, pins 5 and 10 alone on the other two). The exposed-thermal-pad note under the pin table is about the 16-pin RGT only.', 'cite': ['L3728: THS4541IRUNR Active Production QFN (RUN) | 10', 'L148: Figure 5-2. RUN Package', 'L149: 10-Pin WQFN', 'L4084: RUN 10 WQFN - 0.8 mm max height', 'L4085: 2 X 2, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD', 'L4103: RUN0010A SCALE 5.000'], 'pin_table_used': "Figure 5-2 (the drawing of the RUN package). Table 5-1 prints pin numbers for the 16-pin RGT only, and they are not the RUN's."} pins=10 vdd=None iq=None/None
+  tlv3801.json          : part=TLV3801DSGR pkg={'name': 'DSG, WSON-8, 2 x 2 mm, 0.5 mm pitch, 0.8 mm maximum height, exposed thermal pad 0.9 x 1.6 mm', 'pins': 8, 'exposed_pad': "not stated for the TLV3801: Table 5-1 has no thermal-pad row (the TLV3802's Table 5-2 says 'Connect directly to VEE'); the package drawing says the pad must be soldered to the board", 'kicad_footprint': 'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm', 'kicad_note': "the installed footprint is named for drawing DSG0008A; the data sheet's drawing is DSG0008B. Body 2 x 2 mm, 8 pins, 0.5 mm pitch and a 0.9 x 1.6 mm pad agree by the name; the pad shapes were not compared", 'note': 'the data sheet covers three parts: this is the TLV3801 column of Table 5-1 (the TLV3811 is a 6-ball DSBGA without a VEE pin, the TLV3802 a 12-pin WSON)', 'cite': ['L141: Figure 5-1. WSON Package', 'L142: 8-Pin DSG', 'L44: TLV3801 WSON (8) 2.00 mm × 2.00 mm', 'L1313: TLV3801DSGR Active Production WSON (DSG) | 8', 'L1668: DSG0008B SCALE 5.500', 'L1721: 6X 0.5', 'L1716: THERMAL PAD 0.9 0.1 (0.2) TYP', 'L1725: 1.6 0.1', 'L1747: 3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.', 'L217: Thermal Pad – – Connect directly to VEE']} pins=9 vdd=None iq=None/None
+  tmp1075.json          : part=TMP1075DGKR pkg={'name': 'DGK, VSSOP-8, 3 x 3 mm body (4.9 mm across the leads), 0.65 mm pitch, no exposed pad', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_SO:VSSOP-8_3x3mm_P0.65mm', 'cite': ['L1900: TMP1075DGKR Active Production VSSOP (DGK) | 8', 'L184: Figure 5-2. DGK Package 8-Pin VSSOP Top View', 'L22: VSSOP (DGK, 8) 3.00mm × 4.90mm', 'L147: Body Size 4.90 mm × 3.91 mm 3.00 mm × 3.00 mm', 'L2640: DGK0008A', 'L2655: 6X 0.65', 'L2648: 5.05', 'L2650: 4.75', 'L2661: 3.1', 'L2663: 2.9']} pins=8 vdd=None iq=None/None
+  tps259470.json        : part=TPS259470ARPWR pkg={'name': 'RPW, VQFN-HR-10 (HotRod QFN), 2 x 2 mm, 0.45 mm pitch, no exposed pad', 'pins': 10, 'exposed_pad': 'none: the RPW0010A drawing has ten terminals and no thermal pad. Pins 5 (IN) and 6 (OUT) are two long pads down the middle of the package and carry the heat | L3896: • The IN and OUT pins are used for heat dissipation. Connect to as much copper area on top and bottom | L3897: PCB layers using as possible with thermal vias. The vias under the device also help to minimize the voltage', 'kicad_footprint': 'CostasLink-FMC:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm', 'kicad_note': "No stock footprint: KiCad 10's Package_DFN_QFN has Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm, a different TI drawing, and nothing named RPW0010A. The footprint has to be drawn from the land pattern on PDF page 73 (drawing 4225183/A): pins 1 to 4 down one side and 10 to 7 down the other, pads 0.6 x 0.25 mm on centres 1.8 mm apart across the package, rows spaced 0.475 / 0.45 / 0.475 mm (not a uniform pitch), the four corner pads (1, 4, 7, 10) L-shaped with a 0.25 x 0.65 mm tab; pins 5 and 6 are two strips 0.3 x 2.4 mm, 0.25 mm either side of the centre line. These dimensions were read off the drawing for this note and must be taken again from the page when the footprint is drawn | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L4087: TPS259470ARPWR Active Production VQFN-HR (RPW) | 10 3000 | LARGE T&R Yes SN Level-2-260C-1 YEAR -40 to 125 2A9H', 'L63: TPS25947xxRPW RPW (QFN, 10) 2mm × 2mm', 'L195: Figure 5-1. TPS25947xx RPW Package 10-Pin QFN Top View', 'L4249: RPW0010A VQFN-HR - 1 mm max height', 'L48: • Small footprint: QFN 2mm × 2mm, 0.45mm pitch', 'L4287: 2X 1.9 2X 0.45 PKG', 'L4282: 4X 0.475 4X 0.35', 'L4315: RPW0010A VQFN-HR - 1 mm max height', 'L4347: PKG 8X (0.6)', 'L4428: PADS 1, 4,7 & 10: 93%; PADS 5 & 6: 82%']} pins=10 vdd=None iq=None/None
+  tps62933f.json        : part=TPS62933FDRLR pkg={'name': 'DRL, SOT-583 (SOT-5X3), 8 pins, body 1.6 x 2.1 mm, 0.5 mm pitch, 0.6 mm high, no exposed pad', 'pins': 8, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-583-8', 'cite': ['L2554: TPS62933FDRLR Active Production SOT-5X3 (DRL) | 8', 'L152: Figure 7-1. TPS62932, TPS62933, and TPS62933F', 'L153: 8-Pin SOT583 DRL Package (Top View)', 'L25: TPS6293x SOT583 (8) 1.60 mm × 2.10 mm', 'L130: The TPS6293x is in a small SOT583 (1.6 mm × 2.1 mm) package with 0.5-mm pin pitch, and has an optimized', 'L2712: 6X 0.5', 'L2696: SOT-5X3 - 0.6 mm max height']} pins=8 vdd=None iq=None/None
+  tps7a20.json          : part=TPS7A2033PDBVR pkg={'name': 'DBV, SOT-23-5, body 2.9 x 1.6 mm (2.9 x 2.8 mm with leads), 0.95 mm pitch, no exposed pad', 'pins': 5, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-23-5', 'cite': ['L2895: TPS7A2033PDBVR Active Production SOT-23 (DBV) | 5', 'L158: Figure 4-4. DBV Package, 5-Pin SOT-23 (Top View)', 'L43: DBV (SOT-23, 5) 2.9mm × 2.8mm', 'L3416: DBV0005A', 'L3417: SOT-23 - 1.45 mm max height', 'L3434: 2X 0.95', 'L3435: 3.05', 'L3436: 2.75', 'L3425: 1.75', 'L3427: 1.45', 'L3423: 3.0', 'L3424: 2.6']} pins=5 vdd=None iq=None/None
+  tps7a47.json          : part=TPS7A4700RGWR pkg={'name': 'RGW, VQFN-20, 5 x 5 mm, 0.65 mm pitch, exposed pad 3.15 mm square', 'pins': 20, 'exposed_pad': 'GND: internally connected to GND; connect it to a large-area ground plane | L196: Connect the thermal pad to a large-area ground plane. The thermal pad is internally | L198: connected to GND. | L1119: thermal pad must be soldered to a copper pad area under the device. Thermal vias are recommended to', 'kicad_footprint': 'Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm', 'cite': ['L1404: TPS7A4700RGWR Active Production VQFN (RGW) | 20', 'L123: Figure 4-1. RGW Package 5-mm × 5-mm VQFN-20 (Top View)', 'L43: TPS7A470x VQFN (20) 5 mm × 5 mm', 'L1562: 5 x 5, 0.65 mm pitch', 'L1580: RGW0020A', 'L1601: 3.15±0.1', 'L1607: 16X 0.65']} pins=21 vdd=None iq=None/None
+  tps7a94.json          : part=TPS7A9401DSCR pkg={'name': 'DSC, WSON-10, 3 x 3 mm, 0.5 mm pitch, 0.8 mm high, exposed pad 1.65 x 2.4 mm', 'pins': 10, 'exposed_pad': 'GND: electrically connected to the GND pin; solder it to a large-area ground plane with thermal vias | L168: The thermal pad is electrically connected to the GND pin; see the Board Layout section for | L2502: For good thermal performance, connect the thermal pad to a large-area GND plane. | L2514: Connect the GND pin to the device thermal pad and connect both this pin and the thermal pad to the ground on | L2165: Solder the thermal pad', 'kicad_footprint': 'Package_SON:Texas_DSC0010J', 'cite': ['L2895: TPS7A9401DSCR Active Production WSON (DSC) | 10', 'L140: Figure 5-1. DSC Package, 10-Pin WSON (Top View)', 'L31: TPS7A94 DSC (WSON, 10) 3.00 mm × 3.00 mm', 'L26: Package: 3.00-mm × 3.00-mm, 10-pin WSON:', 'L2665: DSC0010J', 'L2666: WSON - 0.8 mm max height', 'L2691: 1.65±0.1', 'L2705: 2.4±0.1', 'L2712: 8X 0.5']} pins=11 vdd=None iq=None/None
+  ts5a3159.json         : part=TS5A3159ADBVR pkg={'name': 'DBV (DBV0006A), SOT-23-6 (JEDEC MO-178), 2.90 x 1.60 mm body, 0.95 mm pitch, 1.45 mm maximum height', 'pins': 6, 'exposed_pad': None, 'kicad_footprint': 'Package_TO_SOT_SMD:SOT-23-6', 'cite': ['L1536: TS5A3159ADBVR Active Production SOT-23 (DBV) | 6', 'L28: TS5A3159ADBVR SOT-23 (6) 2.90 mm × 1.60 mm', 'L131: DBV or DCK Packages', 'L132: 6-Pin SOT-23 or SC-70', 'L1860: DBV0006A SCALE 4.000', 'L1861: SOT-23 - 1.45 mm max height', 'L1879: 2X 0.95', 'L1926: 5. Refernce JEDEC MO-178.']} pins=6 vdd=None iq=None/None
+  vcxo25.json           : part=SX3V25.000B20100F30TNN pkg={'name': 'SMD3225, 4 pads (body 3.2 +/-0.1 by 2.5 +/-0.1 by 1.0 +/-0.1 mm; pads 0.9 x 0.65 mm, read from the drawing)', 'pins': 4, 'exposed_pad': None, 'kicad_footprint': 'Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'kicad_note': "The sheet's land pattern (image, page 4): pads 1.20 x 0.95 mm on 2.20 x 1.75 mm centres. Nearest in the installed KiCad 10 library: Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm (pads 1.3 x 1.1 mm on 2.1 x 1.65 mm centres), same pad numbering. Not identical, so not entered. | 2026-11-25: footprint chosen against the package drawing, docs/research/APPLICATION_FACTS_BB.md, Footprints part 1", 'cite': ['L74: SMD3225', 'L17: SMD3225 25.000MHz/3.3V', 'L155: DIMENSIONS']} pins=4 vdd=None iq=None/None

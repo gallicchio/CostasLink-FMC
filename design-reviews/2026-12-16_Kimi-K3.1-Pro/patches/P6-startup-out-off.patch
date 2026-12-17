@@ -1,0 +1,12 @@
+diff --git a/gen/build_model.py b/gen/build_model.py
+--- a/gen/build_model.py
++++ b/gen/build_model.py
+@@ -33,7 +33,7 @@
+     # that are not up yet. The FPGA is not configured that early (it takes hundreds of ms after the carrier's power):
+     # its pins float, and the nets that must rest low do (the rest-low rule proves it in every state)
+     dict(name="power-up, the 5 V regulators still rising", set={"VADJ": (1.71, 1.89)},
+-         off=("12V_JACK", "5V0_A", "5V0_RX", "5V0_TX"), configured=False),
++         off=("12V_JACK", "5V0_A", "5V0_RX", "5V0_TX", "5V0_OUT"), configured=False),
+ ]
+ 
+ 

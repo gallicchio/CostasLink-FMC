@@ -1,0 +1,12 @@
+== as first chosen: C2 2 %, C3 1 %
+  Kvco 40 MHz/V: nominal  58.0 kHz 48.7 deg | corners:  57.5- 58.6 kHz, PM 47.9-49.5 deg, peaking 2.98-3.20 dB, 25 MHz spur -0.26/+0.26 dB
+  Kvco 60 MHz/V: nominal  81.1 kHz 49.7 deg | corners:  80.3- 81.8 kHz, PM 49.1-50.4 deg, peaking 2.46-2.66 dB, 25 MHz spur -0.26/+0.26 dB
+  Kvco 80 MHz/V: nominal 103.2 kHz 48.3 deg | corners: 102.2-104.1 kHz, PM 47.6-48.9 deg, peaking 2.26-2.45 dB, 25 MHz spur -0.26/+0.26 dB
+== as ordered since 2026-12-16: C2 and C3 at 5 %
+  Kvco 40 MHz/V: nominal  58.0 kHz 48.7 deg | corners:  57.2- 58.8 kHz, PM 46.9-50.5 deg, peaking 2.87-3.33 dB, 25 MHz spur -0.60/+0.62 dB
+  Kvco 60 MHz/V: nominal  81.1 kHz 49.7 deg | corners:  80.1- 82.1 kHz, PM 48.1-51.3 deg, peaking 2.36-2.78 dB, 25 MHz spur -0.60/+0.62 dB
+  Kvco 80 MHz/V: nominal 103.2 kHz 48.3 deg | corners: 101.9-104.5 kHz, PM 46.7-49.9 deg, peaking 2.15-2.58 dB, 25 MHz spur -0.60/+0.62 dB
+== every C at 5 %
+  Kvco 40 MHz/V: nominal  58.0 kHz 48.7 deg | corners:  57.1- 59.0 kHz, PM 46.6-50.7 deg, peaking 2.85-3.35 dB, 25 MHz spur -0.93/+0.98 dB
+  Kvco 60 MHz/V: nominal  81.1 kHz 49.7 deg | corners:  79.9- 82.4 kHz, PM 47.8-51.6 deg, peaking 2.34-2.81 dB, 25 MHz spur -0.93/+0.98 dB
+  Kvco 80 MHz/V: nominal 103.2 kHz 48.3 deg | corners: 101.6-104.8 kHz, PM 46.3-50.2 deg, peaking 2.12-2.61 dB, 25 MHz spur -0.93/+0.98 dB

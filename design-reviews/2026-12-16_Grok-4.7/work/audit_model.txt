@@ -1,0 +1,1006 @@
+=== RAILS ===
+12P0V            nom=12.0 lo=11.399999999999999 hi=12.600000000000001 parent=None src=the carrier, FMC C35 and C37; 1 A at most
+3P3V             nom=3.3 lo=3.135 hi=3.465 parent=None src=the carrier, FMC C39, D36, D38, D40; 3 A at most
+3P3VAUX          nom=3.3 lo=3.135 hi=3.465 parent=None src=the carrier, FMC D32; 20 mA at most
+VADJ             nom=1.8 lo=1.71 hi=1.8900000000000001 parent=None src=the carrier, FMC G39 and H40: 1.8 V on a ZCU102, 2.5 V on a ZC706 or ZedBoard, 0 V on a ZCU102 until the EEPROM is written
+12V_BUS          nom=12.0 lo=11.299999999999999 hi=12.600000000000001 parent=12P0V src=U200, from 12P0V
+12V_JACK         nom=12.0 lo=10.0 hi=15.0 parent=None src=the auxiliary DC jack: a 12 V supply of 3 A; locked out above 15 V
+5V5_SW           nom=5.52 lo=5.382 hi=5.6579999999999995 parent=12V_BUS src=U320, from 12V_BUS
+3V8_SW           nom=3.79 lo=3.69525 hi=3.8847499999999995 parent=12V_BUS src=U330, from 12V_BUS
+8V0_PA           nom=8.0 lo=7.84 hi=8.16 parent=12V_BUS src=U210, from 12V_BUS
+5V0_RX           nom=4.98 lo=4.9053 hi=5.0546999999999995 parent=5V5_SW src=U220, from 5V5_SW
+5V0_TX           nom=4.98 lo=4.9053 hi=5.0546999999999995 parent=5V5_SW src=U230, from 5V5_SW
+5V0_A            nom=5.1 lo=5.023499999999999 hi=5.176499999999999 parent=5V5_SW src=U240, from 5V5_SW
+2V5              nom=2.475 lo=2.437875 hi=2.5121249999999997 parent=3V8_SW src=U250, from 3V8_SW
+3V3_PLL_RX       nom=3.3 lo=3.234 hi=3.3659999999999997 parent=3V8_SW src=U260, from 3V8_SW
+3V3_PLL_TX       nom=3.3 lo=3.234 hi=3.3659999999999997 parent=3V8_SW src=U270, from 3V8_SW
+3V3_A            nom=3.3 lo=3.234 hi=3.3659999999999997 parent=3V8_SW src=U280, from 3V8_SW
+3V3_D            nom=3.3 lo=3.234 hi=3.3659999999999997 parent=3V8_SW src=U290, from 3V8_SW
+3V3_CMP          nom=3.3 lo=3.234 hi=3.3659999999999997 parent=3V8_SW src=U300, from 3V8_SW
+1V8_ADC          nom=1.8 lo=1.764 hi=1.836 parent=3V8_SW src=U310, from 3V8_SW
+N2V5             nom=-2.5 lo=-2.6 hi=-2.4 parent=3V8_SW src=U340, from 3V8_SW
+5V0_OUT          nom=4.98 lo=4.9053 hi=5.0546999999999995 parent=5V5_SW src=U1160, from 5V5_SW
+FAN_12V          nom=12.0 lo=11.249999999999998 hi=12.600000000000001 parent=12V_BUS src=U1400, from 12V_BUS
+MTX_FEED         nom=12.0 lo=9.35 hi=15.0 parent=12V_JACK src=U1301, from 12V_JACK
+MRX_FEED         nom=12.0 lo=9.35 hi=15.0 parent=12V_JACK src=U1351, from 12V_JACK
+
+=== IC POWER-ISH PINS ===
+
+J101  ASP-134604-01  mpn=ASP-134604-01  pins=160
+  pin C01  GND              kind=gnd      net=GND
+  pin C04  GND              kind=gnd      net=GND
+  pin C05  GND              kind=gnd      net=GND
+  pin C08  GND              kind=gnd      net=GND
+  pin C09  GND              kind=gnd      net=GND
+  pin C12  GND              kind=gnd      net=GND
+  pin C13  GND              kind=gnd      net=GND
+  pin C16  GND              kind=gnd      net=GND
+  pin C17  GND              kind=gnd      net=GND
+  pin C20  GND              kind=gnd      net=GND
+  pin C21  GND              kind=gnd      net=GND
+  pin C24  GND              kind=gnd      net=GND
+  pin C25  GND              kind=gnd      net=GND
+  pin C28  GND              kind=gnd      net=GND
+  pin C29  GND              kind=gnd      net=GND
+  pin C32  GND              kind=gnd      net=GND
+  pin C33  GND              kind=gnd      net=GND
+  pin C35  12P0V            kind=pwr      net=12P0V rail 11.400..12.600 nom 12.000
+  pin C36  GND              kind=gnd      net=GND
+  pin C37  12P0V            kind=pwr      net=12P0V rail 11.400..12.600 nom 12.000
+  pin C38  GND              kind=gnd      net=GND
+  pin C39  3P3V             kind=pwr      net=3P3V rail 3.135..3.465 nom 3.300
+  pin C40  GND              kind=gnd      net=GND
+  pin D02  GND              kind=gnd      net=GND
+  pin D03  GND              kind=gnd      net=GND
+  pin D06  GND              kind=gnd      net=GND
+  pin D07  GND              kind=gnd      net=GND
+  pin D10  GND              kind=gnd      net=GND
+  pin D13  GND              kind=gnd      net=GND
+  pin D16  GND              kind=gnd      net=GND
+  pin D19  GND              kind=gnd      net=GND
+  pin D22  GND              kind=gnd      net=GND
+  pin D25  GND              kind=gnd      net=GND
+  pin D28  GND              kind=gnd      net=GND
+  pin D32  3P3VAUX          kind=pwr      net=3P3VAUX rail 3.135..3.465 nom 3.300
+  pin D36  3P3V             kind=pwr      net=3P3V rail 3.135..3.465 nom 3.300
+  pin D37  GND              kind=gnd      net=GND
+  pin D38  3P3V             kind=pwr      net=3P3V rail 3.135..3.465 nom 3.300
+  pin D39  GND              kind=gnd      net=GND
+  pin D40  3P3V             kind=pwr      net=3P3V rail 3.135..3.465 nom 3.300
+  pin G01  GND              kind=gnd      net=GND
+  pin G04  GND              kind=gnd      net=GND
+  pin G05  GND              kind=gnd      net=GND
+  pin G08  GND              kind=gnd      net=GND
+  pin G11  GND              kind=gnd      net=GND
+  pin G14  GND              kind=gnd      net=GND
+  pin G17  GND              kind=gnd      net=GND
+  pin G20  GND              kind=gnd      net=GND
+  pin G23  GND              kind=gnd      net=GND
+  pin G26  GND              kind=gnd      net=GND
+  pin G29  GND              kind=gnd      net=GND
+  pin G32  GND              kind=gnd      net=GND
+  pin G35  GND              kind=gnd      net=GND
+  pin G38  GND              kind=gnd      net=GND
+  pin G39  VADJ             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin G40  GND              kind=gnd      net=GND
+  pin H01  VREF_A_M2C       kind=nc       net=None
+  pin H03  GND              kind=gnd      net=GND
+  pin H06  GND              kind=gnd      net=GND
+  pin H09  GND              kind=gnd      net=GND
+  pin H12  GND              kind=gnd      net=GND
+  pin H15  GND              kind=gnd      net=GND
+  pin H18  GND              kind=gnd      net=GND
+  pin H21  GND              kind=gnd      net=GND
+  pin H24  GND              kind=gnd      net=GND
+  pin H27  GND              kind=gnd      net=GND
+  pin H30  GND              kind=gnd      net=GND
+  pin H33  GND              kind=gnd      net=GND
+  pin H36  GND              kind=gnd      net=GND
+  pin H39  GND              kind=gnd      net=GND
+  pin H40  VADJ             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+
+J350  DC-005-5A-2.0  mpn=DC-005-5A-2.0  pins=3
+  pin 1    TIP              kind=pwr      net=12V_JACK rail 10.000..15.000 nom 12.000
+  pin 2    SLEEVE           kind=gnd      net=GND
+
+U101  M24C02-W  mpn=M24C02-WMN6TP  pins=8
+  pin 4    VSS              kind=gnd      net=GND
+  pin 8    VCC              kind=pwr      net=3P3VAUX rail 3.135..3.465 nom 3.300
+
+U200  TPS259470A  mpn=TPS259470ARPWR  pins=10
+  pin 5    IN               kind=pwr      net=12P0V rail 11.400..12.600 nom 12.000
+  pin 6    OUT              kind=pwr      net=12V_BUS rail 11.300..12.600 nom 12.000
+  pin 8    GND              kind=gnd      net=GND
+
+U210  TPS7A4700  mpn=TPS7A4700RGWR  pins=21
+  pin 1    OUT              kind=pwr      net=8V0_PA rail 7.840..8.160 nom 8.000
+  pin 7    GND              kind=gnd      net=GND
+  pin 15   IN               kind=pwr      net=12V_PA
+  pin 16   IN               kind=pwr      net=12V_PA
+  pin 20   OUT              kind=pwr      net=8V0_PA rail 7.840..8.160 nom 8.000
+  pin 21   EP               kind=gnd      net=GND
+
+U220  TPS7A9401  mpn=TPS7A9401DSCR  pins=11
+  pin 1    IN               kind=pwr      net=5V5_IN_RX
+  pin 2    IN               kind=pwr      net=5V5_IN_RX
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    NR/SS            kind=ana      net=NR_5V0_RX
+  pin 9    OUT              kind=pwr      net=5V0_RX rail 4.905..5.055 nom 4.980
+  pin 10   OUT              kind=pwr      net=5V0_RX rail 4.905..5.055 nom 4.980
+  pin 11   EP               kind=gnd      net=GND
+
+U230  TPS7A9401  mpn=TPS7A9401DSCR  pins=11
+  pin 1    IN               kind=pwr      net=5V5_IN_TX
+  pin 2    IN               kind=pwr      net=5V5_IN_TX
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    NR/SS            kind=ana      net=NR_5V0_TX
+  pin 9    OUT              kind=pwr      net=5V0_TX rail 4.905..5.055 nom 4.980
+  pin 10   OUT              kind=pwr      net=5V0_TX rail 4.905..5.055 nom 4.980
+  pin 11   EP               kind=gnd      net=GND
+
+U240  TPS7A9401  mpn=TPS7A9401DSCR  pins=11
+  pin 1    IN               kind=pwr      net=5V5_IN_A
+  pin 2    IN               kind=pwr      net=5V5_IN_A
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    NR/SS            kind=ana      net=NR_5V0_A
+  pin 9    OUT              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+  pin 10   OUT              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+  pin 11   EP               kind=gnd      net=GND
+
+U250  TPS7A9401  mpn=TPS7A9401DSCR  pins=11
+  pin 1    IN               kind=pwr      net=3V8_IN_2V5
+  pin 2    IN               kind=pwr      net=3V8_IN_2V5
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    NR/SS            kind=ana      net=NR_2V5
+  pin 9    OUT              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 10   OUT              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 11   EP               kind=gnd      net=GND
+
+U260  TPS7A2033  mpn=TPS7A2033PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_PLL_RX
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+
+U270  TPS7A2033  mpn=TPS7A2033PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_PLL_TX
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+
+U280  TPS7A2033  mpn=TPS7A2033PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_A
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+
+U290  TPS7A2033  mpn=TPS7A2033PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_D
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U300  TPS7A2033  mpn=TPS7A2033PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_CMP
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+
+U310  TPS7A2018  mpn=TPS7A2018PDBVR  pins=5
+  pin 1    IN               kind=pwr      net=3V8_IN_ADC
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    OUT              kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+
+U320  TPS62933F  mpn=TPS62933FDRLR  pins=8
+  pin 3    VIN              kind=pwr      net=12V_BUS rail 11.300..12.600 nom 12.000
+  pin 4    GND              kind=gnd      net=GND
+
+U330  TPS62933F  mpn=TPS62933FDRLR  pins=8
+  pin 3    VIN              kind=pwr      net=12V_BUS rail 11.300..12.600 nom 12.000
+  pin 4    GND              kind=gnd      net=GND
+
+U340  LM27761  mpn=LM27761DSGR  pins=9
+  pin 1    VIN              kind=pwr      net=3V8_IN_NEG
+  pin 2    GND              kind=gnd      net=GND
+  pin 4    VOUT             kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 9    EP               kind=gnd      net=GND
+
+U350  TPS259470A  mpn=TPS259470ARPWR  pins=10
+  pin 5    IN               kind=pwr      net=JACK_IN
+  pin 6    OUT              kind=pwr      net=12V_BUS rail 11.300..12.600 nom 12.000
+  pin 8    GND              kind=gnd      net=GND
+
+U400  SN74AXC8T245  mpn=SN74AXC8T245PWR  pins=24
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 12   GND              kind=gnd      net=GND
+  pin 13   GND              kind=gnd      net=GND
+  pin 23   VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 24   VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U401  SN74LVC1G06  mpn=SN74LVC1G06DCKR  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U402  SN74LVC138A  mpn=SN74LVC138APWR  pins=16
+  pin 8    GND              kind=gnd      net=GND
+  pin 16   VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U403  SN74LVC2G04  mpn=SN74LVC2G04DCKR  pins=6
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U405  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U407  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U500  MAX2871  mpn=MAX2871ETJ+T  pins=33
+  pin 6    VCC_CP           kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 8    GND_CP           kind=gnd      net=GND
+  pin 9    GND_PLL          kind=gnd      net=GND
+  pin 10   VCC_PLL          kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 11   GND_RF           kind=gnd      net=GND
+  pin 16   VCC_RF           kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 17   VCC_VCO          kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 18   GND_VCO          kind=gnd      net=GND
+  pin 21   GND_TUNE         kind=gnd      net=GND
+  pin 23   BIAS_FILT        kind=ana      net=BF_RX
+  pin 27   GND_DIG          kind=gnd      net=GND
+  pin 28   VCC_DIG          kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 31   GND_SD           kind=gnd      net=GND
+  pin 32   VCC_SD           kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+  pin 33   EP               kind=gnd      net=GND
+
+U520  MAX2871  mpn=MAX2871ETJ+T  pins=33
+  pin 6    VCC_CP           kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 8    GND_CP           kind=gnd      net=GND
+  pin 9    GND_PLL          kind=gnd      net=GND
+  pin 10   VCC_PLL          kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 11   GND_RF           kind=gnd      net=GND
+  pin 16   VCC_RF           kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 17   VCC_VCO          kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 18   GND_VCO          kind=gnd      net=GND
+  pin 21   GND_TUNE         kind=gnd      net=GND
+  pin 23   BIAS_FILT        kind=ana      net=BF_TX
+  pin 27   GND_DIG          kind=gnd      net=GND
+  pin 28   VCC_DIG          kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 31   GND_SD           kind=gnd      net=GND
+  pin 32   VCC_SD           kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 33   EP               kind=gnd      net=GND
+
+U615  SN74LVC1G17-Q1  mpn=SN74LVC1G17QDCKRQ1  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_PLL_RX rail 3.234..3.366 nom 3.300
+
+U620  DAC8551  mpn=DAC8551IDGKR  pins=8
+  pin 1    VDD              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 2    VREF             kind=ana      net=VREF_VC
+  pin 4    VOUT             kind=ana      net=VC_DAC
+  pin 8    GND              kind=gnd      net=GND
+
+U630  TS5A3159A  mpn=TS5A3159ADBVR  pins=6
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    V+               kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+
+U635  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=GND
+  pin 8    V+               kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+
+U638  TS5A3159A  mpn=TS5A3159ADBVR  pins=6
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    V+               kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+
+U640  CDCLVD1204  mpn=CDCLVD1204RGTR  pins=17
+  pin 1    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 17   EP               kind=gnd      net=GND
+
+U650  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U651  SN65LVDT2  mpn=SN65LVDT2DBVR  pins=5
+  pin 1    VCC              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 2    GND              kind=gnd      net=GND
+
+U652  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 8    V+               kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+
+U660  SN74LVC1G3157  mpn=SN74LVC1G3157DCKR  pins=6
+  pin 2    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+
+U665  SN74LVC1G17-Q1  mpn=SN74LVC1G17QDCKRQ1  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+
+U670  SN74LVC1G17-Q1  mpn=SN74LVC1G17QDCKRQ1  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+
+U740  ADL5375-05  mpn=ADL5375-05ACPZ-R7  pins=25
+  pin 2    COMM             kind=gnd      net=GND
+  pin 5    COMM             kind=gnd      net=GND
+  pin 8    COMM             kind=gnd      net=GND
+  pin 11   COMM             kind=gnd      net=GND
+  pin 12   COMM             kind=gnd      net=GND
+  pin 14   COMM             kind=gnd      net=GND
+  pin 17   COMM             kind=gnd      net=GND
+  pin 18   VPS1             kind=pwr      net=5V0_TX rail 4.905..5.055 nom 4.980
+  pin 19   COMM             kind=gnd      net=GND
+  pin 20   COMM             kind=gnd      net=GND
+  pin 23   COMM             kind=gnd      net=GND
+  pin 24   VPS2             kind=pwr      net=5V0_TX rail 4.905..5.055 nom 4.980
+  pin 25   EP               kind=gnd      net=GND
+
+U750  PE43711  mpn=PE43711B-Z  pins=25
+  pin 2    VDD              kind=pwr      net=3V3_PLL_TX rail 3.234..3.366 nom 3.300
+  pin 4    GND              kind=gnd      net=GND
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    GND              kind=gnd      net=GND
+  pin 8    GND              kind=gnd      net=GND
+  pin 9    GND              kind=gnd      net=GND
+  pin 10   GND              kind=gnd      net=GND
+  pin 11   GND              kind=gnd      net=GND
+  pin 12   GND              kind=gnd      net=GND
+  pin 13   GND              kind=gnd      net=GND
+  pin 15   GND              kind=gnd      net=GND
+  pin 25   GND              kind=gnd      net=GND
+
+U760  PMA3-83LN+  mpn=PMA3-83LN+  pins=13
+  pin 8    RF-OUT & DC-IN   kind=pwr      net=TX_D_OUT
+  pin 13   Ground           kind=gnd      net=GND
+
+U770  PMA3-83MP+  mpn=PMA3-83MP+  pins=13
+  pin 8    RF-OUT & VDD     kind=pwr      net=TX_P_OUT
+  pin 13   Ground           kind=gnd      net=GND
+
+U780  SKY13370-374LF  mpn=SKY13370-374LF  pins=7
+  pin 5    GND              kind=gnd      net=GND
+  pin 7    GND              kind=gnd      net=GND
+
+U790  AD8317  mpn=AD8317ACPZ-R7  pins=9
+  pin 2    COMM             kind=gnd      net=GND
+  pin 5    VOUT             kind=ana      net=TXDET_V
+  pin 7    VPOS             kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 9    EPAD             kind=gnd      net=GND
+
+U795  SN74LVC1G06  mpn=SN74LVC1G06DCKR  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U810  PMA3-83LN+  mpn=PMA3-83LN+  pins=13
+  pin 8    RF-OUT & DC-IN   kind=pwr      net=RX_L_OUT
+  pin 13   Ground           kind=gnd      net=GND
+
+U820  PE43711  mpn=PE43711B-Z  pins=25
+  pin 2    VDD              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 4    GND              kind=gnd      net=GND
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    GND              kind=gnd      net=GND
+  pin 8    GND              kind=gnd      net=GND
+  pin 9    GND              kind=gnd      net=GND
+  pin 10   GND              kind=gnd      net=GND
+  pin 11   GND              kind=gnd      net=GND
+  pin 12   GND              kind=gnd      net=GND
+  pin 13   GND              kind=gnd      net=GND
+  pin 15   GND              kind=gnd      net=GND
+  pin 25   GND              kind=gnd      net=GND
+
+U830  PMA3-83LN+  mpn=PMA3-83LN+  pins=13
+  pin 8    RF-OUT & DC-IN   kind=pwr      net=RX_G_OUT
+  pin 13   Ground           kind=gnd      net=GND
+
+U840  AD8317  mpn=AD8317ACPZ-R7  pins=9
+  pin 2    COMM             kind=gnd      net=GND
+  pin 5    VOUT             kind=ana      net=RXDET_V
+  pin 7    VPOS             kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 9    EPAD             kind=gnd      net=GND
+
+U850  ADL5380  mpn=ADL5380ACPZ-R7  pins=25
+  pin 1    GND3             kind=gnd      net=GND
+  pin 2    GND1             kind=gnd      net=GND
+  pin 5    GND1             kind=gnd      net=GND
+  pin 6    VCC1             kind=pwr      net=5V0_RX rail 4.905..5.055 nom 4.980
+  pin 8    GND4             kind=gnd      net=GND
+  pin 11   GND4             kind=gnd      net=GND
+  pin 13   VCC2             kind=pwr      net=5V0_RX rail 4.905..5.055 nom 4.980
+  pin 14   GND2             kind=gnd      net=GND
+  pin 17   GND2             kind=gnd      net=GND
+  pin 18   GND3             kind=gnd      net=GND
+  pin 20   GND3             kind=gnd      net=GND
+  pin 23   GND3             kind=gnd      net=GND
+  pin 24   VCC3             kind=pwr      net=5V0_RX rail 4.905..5.055 nom 4.980
+  pin 25   EP               kind=gnd      net=GND
+
+U860  THS4541  mpn=THS4541IRUNR  pins=10
+  pin 5    Vs-              kind=pwr      net=GND
+  pin 10   Vs+              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+
+U870  THS4541  mpn=THS4541IRUNR  pins=10
+  pin 5    Vs-              kind=pwr      net=GND
+  pin 10   Vs+              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+
+U900  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U901  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U902  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U903  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U904  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U905  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U906  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U907  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U908  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=GND
+  pin 6    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 7    VCC              kind=pwr      net=3V3_CMP rail 3.234..3.366 nom 3.300
+  pin 9    Thermal Pad      kind=pas      net=GND
+
+U910  AD9251-80  mpn=AD9251BCPZ-80  pins=65
+  pin 10   DRVDD            kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 19   DRVDD            kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 28   DRVDD            kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 37   DRVDD            kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 49   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 50   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 51   VIN+A            kind=ana      net=ADC_AP
+  pin 52   VIN-A            kind=ana      net=ADC_AN
+  pin 53   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 54   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 55   VREF             kind=ana      net=ADC_VREF
+  pin 58   RBIAS            kind=ana      net=ADC_RBIAS
+  pin 59   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 60   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 61   VIN-B            kind=ana      net=ADC_BN
+  pin 62   VIN+B            kind=ana      net=ADC_BP
+  pin 63   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 64   AVDD             kind=pwr      net=1V8_ADC rail 1.764..1.836 nom 1.800
+  pin 65   GND              kind=gnd      net=GND
+
+U930  DAC60508Z  mpn=DAC60508ZRTER  pins=17
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    VDD              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+  pin 16   VIO              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 17   EP               kind=gnd      net=GND
+
+U931  DAC60508Z  mpn=DAC60508ZRTER  pins=17
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    VDD              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+  pin 16   VIO              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 17   EP               kind=gnd      net=GND
+
+U932  DAC60508Z  mpn=DAC60508ZRTER  pins=17
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    VDD              kind=pwr      net=5V0_A rail 5.023..5.176 nom 5.100
+  pin 16   VIO              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 17   EP               kind=gnd      net=GND
+
+J1400  FAN 12V  mpn=HX PZ2.54-1x4P ZZ  pins=4
+  pin 1    GND              kind=gnd      net=GND
+  pin 2    12V              kind=pwr      net=FAN_12V rail 11.250..12.600 nom 12.000
+
+U1000  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1001  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 8    V+               kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+
+U1010  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1020  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1021  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 8    V+               kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+
+U1030  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1040  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1041  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 8    V+               kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+
+U1050  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1060  TLV3801  mpn=TLV3801DSGR  pins=9
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VEE              kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 6    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 7    VCC              kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+  pin 9    Thermal Pad      kind=pas      net=N2V5 rail -2.600..-2.400 nom -2.500
+
+U1061  OPA2388  mpn=OPA2388IDR  pins=8
+  pin 4    V-               kind=pwr      net=N2V5 rail -2.600..-2.400 nom -2.500
+  pin 8    V+               kind=pwr      net=2V5 rail 2.438..2.512 nom 2.475
+
+U1100  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1101  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1110  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1111  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1120  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1121  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1130  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1131  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1140  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1141  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1150  SN74AXC1T45  mpn=SN74AXC1T45DBVR  pins=6
+  pin 1    VCCA             kind=pwr      net=VADJ rail 1.710..1.890 nom 1.800
+  pin 2    GND              kind=gnd      net=GND
+  pin 6    VCCB             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1151  LMG1025-Q1  mpn=LMG1025QDEERQ1  pins=7
+  pin 2    GND              kind=gnd      net=GND
+  pin 3    VDD              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 7    Thermal Pad      kind=gnd      net=GND
+
+U1160  TPS7A9401  mpn=TPS7A9401DSCR  pins=11
+  pin 1    IN               kind=pwr      net=5V5_IN_OUT
+  pin 2    IN               kind=pwr      net=5V5_IN_OUT
+  pin 6    GND              kind=gnd      net=GND
+  pin 7    NR/SS            kind=ana      net=NR_5V0_OUT
+  pin 9    OUT              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 10   OUT              kind=pwr      net=5V0_OUT rail 4.905..5.055 nom 4.980
+  pin 11   EP               kind=gnd      net=GND
+
+U1200  TCA6408A  mpn=TCA6408ARGTR  pins=17
+  pin 6    GND              kind=gnd      net=GND
+  pin 14   VCCP             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 15   VCCI             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 17   EP               kind=pas      net=GND
+
+U1201  TCA6408A  mpn=TCA6408ARGTR  pins=17
+  pin 6    GND              kind=gnd      net=GND
+  pin 14   VCCP             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 15   VCCI             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 17   EP               kind=pas      net=GND
+
+U1202  TCA9555  mpn=TCA9555RTWR  pins=25
+  pin 9    GND              kind=gnd      net=GND
+  pin 21   VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 25   EP               kind=pas      net=GND
+
+U1205  TCA4307  mpn=TCA4307DGKR  pins=8
+  pin 4    GND              kind=gnd      net=GND
+  pin 8    VCC              kind=pwr      net=3P3VAUX rail 3.135..3.465 nom 3.300
+
+U1210  SN74LVC1G06  mpn=SN74LVC1G06DCKR  pins=5
+  pin 3    GND              kind=gnd      net=GND
+  pin 5    VCC              kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+
+U1220  ADS7953  mpn=ADS7953SRHBR  pins=33
+  pin 1    AGND             kind=gnd      net=GND
+  pin 21   +VA              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 22   AGND             kind=gnd      net=GND
+  pin 27   BDGND            kind=gnd      net=GND
+  pin 28   +VBD             kind=pwr      net=3V3_D rail 3.234..3.366 nom 3.300
+  pin 32   +VA              kind=pwr      net=3V3_A rail 3.234..3.366 nom 3.300
+  pin 33   EP               kind=gnd      net=GND
+
+U1301  TPS259470A  mpn=TPS259470ARPWR  pins=10
+  pin 5    IN               kind=pwr      net=JACK_IN
+  pin 6    OUT              kind=pwr      net=MTX_FEED rail 9.350..15.000 nom 12.000
+  pin 8    GND              kind=gnd      net=GND
+
+U1351  TPS259470A  mpn=TPS259470ARPWR  pins=10
+  pin 5    IN               kind=pwr      net=JACK_IN
+  pin 6    OUT              kind=pwr      net=MRX_FEED rail 9.350..15.000 nom 12.000
+  pin 8    GND              kind=gnd      net=GND
+
+U1400  TPS259470A  mpn=TPS259470ARPWR  pins=10
+  pin 5    IN               kind=pwr      net=12V_BUS rail 11.300..12.600 nom 12.000
+  pin 6    OUT              kind=pwr      net=FAN_12V rail 11.250..12.600 nom 12.000
+  pin 8    GND              kind=gnd      net=GND
+
+=== NAME LOOKS LIKE SUPPLY BUT KIND IS NOT pwr/gnd ===
+  ('U220', '7', 'NR/SS', 'ana', 'NR_5V0_RX')
+  ('U230', '7', 'NR/SS', 'ana', 'NR_5V0_TX')
+  ('U240', '7', 'NR/SS', 'ana', 'NR_5V0_A')
+  ('U250', '7', 'NR/SS', 'ana', 'NR_2V5')
+  ('U500', '23', 'BIAS_FILT', 'ana', 'BF_RX')
+  ('U520', '23', 'BIAS_FILT', 'ana', 'BF_TX')
+  ('U620', '2', 'VREF', 'ana', 'VREF_VC')
+  ('U650', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U900', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U901', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U902', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U903', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U904', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U905', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U906', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U907', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U908', '9', 'Thermal Pad', 'pas', 'GND')
+  ('U910', '51', 'VIN+A', 'ana', 'ADC_AP')
+  ('U910', '52', 'VIN-A', 'ana', 'ADC_AN')
+  ('U910', '55', 'VREF', 'ana', 'ADC_VREF')
+  ('U910', '58', 'RBIAS', 'ana', 'ADC_RBIAS')
+  ('U910', '61', 'VIN-B', 'ana', 'ADC_BN')
+  ('U910', '62', 'VIN+B', 'ana', 'ADC_BP')
+  ('U1000', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1010', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1020', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1030', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1040', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1050', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1060', '9', 'Thermal Pad', 'pas', 'N2V5')
+  ('U1160', '7', 'NR/SS', 'ana', 'NR_5V0_OUT')
+  ('U1200', '17', 'EP', 'pas', 'GND')
+  ('U1201', '17', 'EP', 'pas', 'GND')
+  ('U1202', '25', 'EP', 'pas', 'GND')
+
+=== JACKS ===
+J1000 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN0_JACK
+  pin 2 GND -> GND
+J101 ASP-134604-01 mpn=ASP-134604-01
+  pin C01 GND -> GND
+  pin C02 DP0_C2M_P -> None
+  pin C03 DP0_C2M_N -> None
+  pin C04 GND -> GND
+  pin C05 GND -> GND
+  pin C06 DP0_M2C_P -> None
+  pin C07 DP0_M2C_N -> None
+  pin C08 GND -> GND
+  pin C09 GND -> GND
+  pin C10 LA06_P -> OUT0
+  pin C11 LA06_N -> OUT1
+  pin C12 GND -> GND
+  pin C13 GND -> GND
+  pin C14 LA10_P -> OUT2
+  pin C15 LA10_N -> OUT3
+  pin C16 GND -> GND
+  pin C17 GND -> GND
+  pin C18 LA14_P -> ADC_D10
+  pin C19 LA14_N -> ADC_D11
+  pin C20 GND -> GND
+  pin C21 GND -> GND
+  pin C22 LA18_P -> IN1_P
+  pin C23 LA18_N -> IN1_N
+  pin C24 GND -> GND
+  pin C25 GND -> GND
+  pin C26 LA27_P -> TXQ1_P
+  pin C27 LA27_N -> TXQ1_N
+  pin C28 GND -> GND
+  pin C29 GND -> GND
+  pin C30 SCL -> FMC_SCL
+  pin C31 SDA -> FMC_SDA
+  pin C32 GND -> GND
+  pin C33 GND -> GND
+  pin C34 GA0 -> FMC_GA0
+  pin C35 12P0V -> 12P0V
+  pin C36 GND -> GND
+  pin C37 12P0V -> 12P0V
+  pin C38 GND -> GND
+  pin C39 3P3V -> 3P3V
+  pin C40 GND -> GND
+  pin D01 PG_C2M -> None
+  pin D02 GND -> GND
+  pin D03 GND -> GND
+  pin D04 GBTCLK0_M2C_P -> None
+  pin D05 GBTCLK0_M2C_N -> None
+  pin D06 GND -> GND
+  pin D07 GND -> GND
+  pin D08 LA01_P -> IW3_P
+  pin D09 LA01_N -> IW3_N
+  pin D10 GND -> GND
+  pin D11 LA05_P -> QW1_P
+  pin D12 LA05_N -> QW1_N
+  pin D13 GND -> GND
+  pin D14 LA09_P -> QW4_P
+  pin D15 LA09_N -> QW4_N
+  pin D16 GND -> GND
+  pin D17 LA13_P -> ADC_D8
+  pin D18 LA13_N -> ADC_D9
+  pin D19 GND -> GND
+  pin D20 LA17_P -> IN0_P
+  pin D21 LA17_N -> IN0_N
+  pin D22 GND -> GND
+  pin D23 LA23_P -> TXI1_P
+  pin D24 LA23_N -> TXI1_N
+  pin D25 GND -> GND
+  pin D26 LA26_P -> TXQ0_P
+  pin D27 LA26_N -> TXQ0_N
+  pin D28 GND -> GND
+  pin D29 TCK -> None
+  pin D30 TDI -> JTAG_LOOP
+  pin D31 TDO -> JTAG_LOOP
+  pin D32 3P3VAUX -> 3P3VAUX
+  pin D33 TMS -> None
+  pin D34 TRST_L -> None
+  pin D35 GA1 -> FMC_GA1
+  pin D36 3P3V -> 3P3V
+  pin D37 GND -> GND
+  pin D38 3P3V -> 3P3V
+  pin D39 GND -> GND
+  pin D40 3P3V -> 3P3V
+  pin G01 GND -> GND
+  pin G02 CLK1_M2C_P -> ADC_DCO
+  pin G03 CLK1_M2C_N -> ADC_DCO_N
+  pin G04 GND -> GND
+  pin G05 GND -> GND
+  pin G06 LA00_P -> IW1_P
+  pin G07 LA00_N -> IW1_N
+  pin G08 GND -> GND
+  pin G09 LA03_P -> IW4_P
+  pin G10 LA03_N -> IW4_N
+  pin G11 GND -> GND
+  pin G12 LA08_P -> QW2_P
+  pin G13 LA08_N -> QW2_N
+  pin G14 GND -> GND
+  pin G15 LA12_P -> ADC_D6
+  pin G16 LA12_N -> ADC_D7
+  pin G17 GND -> GND
+  pin G18 LA16_P -> IN3_P
+  pin G19 LA16_N -> IN3_N
+  pin G20 GND -> GND
+  pin G21 LA20_P -> SPI_MISO
+  pin G22 LA20_N -> LOOP_HOLD
+  pin G23 GND -> GND
+  pin G24 LA22_P -> TXI0_P
+  pin G25 LA22_N -> TXI0_N
+  pin G26 GND -> GND
+  pin G27 LA25_P -> TXI3_P
+  pin G28 LA25_N -> TXI3_N
+  pin G29 GND -> GND
+  pin G30 LA29_P -> TXQ3_P
+  pin G31 LA29_N -> TXQ3_N
+  pin G32 GND -> GND
+  pin G33 LA31_P -> IN4_P
+  pin G34 LA31_N -> IN4_N
+  pin G35 GND -> GND
+  pin G36 LA33_P -> OUT4
+  pin G37 LA33_N -> OUT5
+  pin G38 GND -> GND
+  pin G39 VADJ -> VADJ
+  pin G40 GND -> GND
+  pin H01 VREF_A_M2C -> None
+  pin H02 PRSNT_M2C_L -> GND
+  pin H03 GND -> GND
+  pin H04 CLK0_M2C_P -> REF_CLK_P
+  pin H05 CLK0_M2C_N -> REF_CLK_N
+  pin H06 GND -> GND
+  pin H07 LA02_P -> IW2_P
+  pin H08 LA02_N -> IW2_N
+  pin H09 GND -> GND
+  pin H10 LA04_P -> SGN_I_P
+  pin H11 LA04_N -> SGN_I_N
+  pin H12 GND -> GND
+  pin H13 LA07_P -> QW3_P
+  pin H14 LA07_N -> QW3_N
+  pin H15 GND -> GND
+  pin H16 LA11_P -> ADC_D4
+  pin H17 LA11_N -> ADC_D5
+  pin H18 GND -> GND
+  pin H19 LA15_P -> IN2_P
+  pin H20 LA15_N -> IN2_N
+  pin H21 GND -> GND
+  pin H22 LA19_P -> SPI_SCLK
+  pin H23 LA19_N -> SPI_MOSI
+  pin H24 GND -> GND
+  pin H25 LA21_P -> TX_ENABLE
+  pin H26 LA21_N -> SPI_CS_STROBE
+  pin H27 GND -> GND
+  pin H28 LA24_P -> TXI2_P
+  pin H29 LA24_N -> TXI2_N
+  pin H30 GND -> GND
+  pin H31 LA28_P -> TXQ2_P
+  pin H32 LA28_N -> TXQ2_N
+  pin H33 GND -> GND
+  pin H34 LA30_P -> IN5_P
+  pin H35 LA30_N -> IN5_N
+  pin H36 GND -> GND
+  pin H37 LA32_P -> IN6_P
+  pin H38 LA32_N -> IN6_N
+  pin H39 GND -> GND
+  pin H40 VADJ -> VADJ
+J1010 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN1_JACK
+  pin 2 GND -> GND
+J1020 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN2_JACK
+  pin 2 GND -> GND
+J1030 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN3_JACK
+  pin 2 GND -> GND
+J1040 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN4_JACK
+  pin 2 GND -> GND
+J1050 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN5_JACK
+  pin 2 GND -> GND
+J1060 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> IN6_JACK
+  pin 2 GND -> GND
+J1100 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT0_JACK
+  pin 2 GND -> GND
+J1110 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT1_JACK
+  pin 2 GND -> GND
+J1120 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT2_JACK
+  pin 2 GND -> GND
+J1130 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT3_JACK
+  pin 2 GND -> GND
+J1140 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT4_JACK
+  pin 2 GND -> GND
+J1150 SMA vertical mpn=BWSMA-KE-Z001
+  pin 1 SIG -> OUT5_JACK
+  pin 2 GND -> GND
+J1300 SMA end launch mpn=132322
+  pin 1 SIG -> TX_ANT
+  pin 2 GND -> GND
+J1350 SMA end launch mpn=132322
+  pin 1 SIG -> RX_ANT
+  pin 2 GND -> GND
+J1400 FAN 12V mpn=HX PZ2.54-1x4P ZZ
+  pin 1 GND -> GND
+  pin 2 12V -> FAN_12V
+  pin 3 TACH -> FAN_TACH
+  pin 4 PWM -> None
+J350 DC-005-5A-2.0 mpn=DC-005-5A-2.0
+  pin 1 TIP -> 12V_JACK
+  pin 2 SLEEVE -> GND
+  pin 3 SWITCH -> None
+J650 SMA edge mpn=BWSMA-KWE-Z001
+  pin 1 SIG -> REFIN_JACK
+  pin 2 GND -> GND
+J670 SMA edge mpn=BWSMA-KWE-Z001
+  pin 1 SIG -> REFOUT_JACK
+  pin 2 GND -> GND
+
+=== DNP TWO-PIN PARTS ===
+C775 fitted=? dnp=True [('1', '1', 'TX_P_OUT'), ('2', '2', 'GND')]
+C860 fitted=? dnp=True [('1', '1', 'I_INN'), ('2', '2', 'I_AMPP')]
+C861 fitted=? dnp=True [('1', '1', 'I_INP'), ('2', '2', 'I_AMPN')]
+C862 fitted=? dnp=True [('1', '1', 'DEM_IHI'), ('2', '2', 'DEM_ILO')]
+C870 fitted=? dnp=True [('1', '1', 'Q_INN'), ('2', '2', 'Q_AMPP')]
+C871 fitted=? dnp=True [('1', '1', 'Q_INP'), ('2', '2', 'Q_AMPN')]
+C872 fitted=? dnp=True [('1', '1', 'DEM_QHI'), ('2', '2', 'DEM_QLO')]
+
+=== NAMED DNP REFS ===
+C775 value=0p3 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> TX_P_OUT
+  pin 2 -> GND
+C860 value=0p5 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> I_INN
+  pin 2 -> I_AMPP
+C861 value=0p5 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> I_INP
+  pin 2 -> I_AMPN
+C862 value=2p2 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> DEM_IHI
+  pin 2 -> DEM_ILO
+C870 value=0p5 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> Q_INN
+  pin 2 -> Q_AMPP
+C871 value=0p5 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> Q_INP
+  pin 2 -> Q_AMPN
+C872 value=2p2 attrs=['block', 'dnp', 'net', 'ref', 'type', 'value']
+  pin 1 -> DEM_QHI
+  pin 2 -> DEM_QLO

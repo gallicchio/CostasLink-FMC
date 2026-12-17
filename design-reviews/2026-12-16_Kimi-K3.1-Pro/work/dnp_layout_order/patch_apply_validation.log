@@ -1,0 +1,17 @@
+PASS independent apply: ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/DNP-remove-paste.patch
+PASS independent apply: ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E4-stack-metadata.patch
+PASS independent apply: ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E5-fiducial-doc.patch
+PASS independent apply: ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-release-failure-gates.patch
+PASS combined apply, including unchanged E6-final-checks-exit-status.patch
+PASS current-tree apply --check: DNP-remove-paste.patch
+PASS current-tree apply --check: E4-stack-metadata.patch
+PASS current-tree apply --check: E6-release-failure-gates.patch
+PASS current-tree apply --check: E5-fiducial-doc.patch
+PASS applied files byte-match all tested patch sources
+71:    step("the project's design rules", [sys.executable, "gen/project.py"], tail=2)
+128:    return 1 if NOT_MET else 0
+132:    sys.exit(main())
+PASS: E5 changes only ORDER_NOTES; actual B.Cu/B.Mask fiducial is (159.5,12); generator untouched because it would move it on regeneration.
+PASS: combined modified Python files compile
+PASS final DNP, stack, and E6 verification suite
+PASS: temporary apply clones and prototype files removed; verification logs retained

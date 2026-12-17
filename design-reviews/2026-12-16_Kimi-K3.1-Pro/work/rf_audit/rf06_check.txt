@@ -1,0 +1,6 @@
+AD8317 Table 1 frequency rows (GHz): [0.9, 1.9, 2.2, 3.6, 5.8, 8.0]
+Rows inside cascade 3.9-7.2 GHz: [5.8]
+51 || 110 ohm: 34.84472049689441
+51 || 1000 ohm: 48.52521408182683
+Tap-level optimism (dB): 2.7625356942121106
+RF06 patch omitted: only one in-band point; no wideband interpolation is justified.

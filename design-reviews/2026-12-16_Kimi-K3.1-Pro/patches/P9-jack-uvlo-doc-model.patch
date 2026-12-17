@@ -1,0 +1,24 @@
+diff --git a/gen/blocks.py b/gen/blocks.py
+--- a/gen/blocks.py
++++ b/gen/blocks.py
+@@ -66,7 +66,7 @@
+     ef = lib.ic("tps259470")
+     c.regulator("U200", "OUT", "12V_BUS", 12.0, 0.05, "12P0V", kind="switch", dropout=0.1,
+                 note="the FMC's 12 V through U200 (1.25 A limit), or the jack through U350 (2.5 A), the jack first")
+-    c.rail("12V_JACK", 12.0, lo=10.0, hi=15.0, source="the auxiliary DC jack: a 12 V supply of 3 A; locked out above 15 V")
++    c.rail("12V_JACK", 12.0, lo=11.0, hi=15.0, source="the auxiliary DC jack: an 11 to 15 V supply of 3 A; locked out above 15 V")
+     c.filtered("JACK_IN", "12V_JACK", drop=0.55)                      # behind the reverse-polarity diode
+     c.add("J350", lib.dc_jack(), TIP="12V_JACK", SLEEVE="GND")
+     c.two("D350", lib.D("SS34", lcsc="C8678"), "JACK_IN", "12V_JACK")   # cathode to the eFuse: a reversed plug sees a diode
+diff --git a/docs/DESIGN_NOTES.md b/docs/DESIGN_NOTES.md
+--- a/docs/DESIGN_NOTES.md
++++ b/docs/DESIGN_NOTES.md
+@@ -527,7 +527,7 @@
+ | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
+ | J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
+ | J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
+-| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
++| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+ | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.37 A; pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
+ | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 974 mA typical against the standard's 1 A (a fully used D+2 card runs from its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
+ 

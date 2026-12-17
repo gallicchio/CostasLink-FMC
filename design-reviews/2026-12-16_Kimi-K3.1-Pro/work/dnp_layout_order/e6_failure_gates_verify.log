@@ -1,0 +1,5 @@
+PASS: valid mocked release returns 0.
+PASS: missing fitted LCSC code returns 1 even with no other failure.
+PASS: footprint-check nbad=1 returns 1 even with no other failure.
+PASS: gen/project.py is called by monitored step; concurrent NOT_MET exit-status patch preserved.
+PASS: monitored step records an injected nonzero exit in NOT_MET.

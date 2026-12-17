@@ -1,0 +1,17 @@
+3.3 V logic into a 1.8 V FPGA pin                          caught: [ZCU102, VADJ 1.8 V] UT00 Y -> J101 LA20_P on SPI_MISO: up to 3.46 V into a pin limite
+the same pin with VADJ off                                 caught: [ZCU102 with a blank EEPROM: VADJ off] UT00 Y -> J101 LA20_P on SPI_MISO: up to 3.46 V
+a 1.8 V output into a 3.3 V CMOS input                     caught: [ZCU102, VADJ 1.8 V] J101 LA20_N -> UT00 A on LOOP_HOLD: high is at least 1.61 V, the 
+a 2.5 V part on a 1.8 V rail                               caught: [ZCU102, VADJ 1.8 V] UT01 VCC wants 2.50 to 5.50 V and VADJ gives 1.71 to 1.89 V
+an LVDS pair crossed                                       caught: IW1: UT02 pin 2 OUT_N is on the P leg (IW1_P)
+two push-pull outputs on one net                           caught: X903 is driven by UT03 pin 2, UT04 pin 2
+a line that must rest low, with no pull-down               caught: [ZCU102, VADJ 1.8 V] XT08 has no resistor to ground (a line that must rest low and has
+a trigger line whose pull-up beats its pull-down           caught: [ZCU102, VADJ 1.8 V] TRIG0 rests at 3.15 V, not low (a Pockels driver must not fire at
+a supply pin on a signal                                   caught: UT07 pin 3 VCC is on PG_C2M, which is not a supply
+an LDO whose input can sag under its output plus dropout   caught: [ZCU102, VADJ 1.8 V] UT01 makes RAIL5 (up to 5.10 V) and needs 5.40 V in; BUS5 can be 
+a regulator loaded past its rating                         caught: UT01 gives RAIL5 400 mA and is rated for 300 mA
+a 6 V enable pulled up to 12 V                             caught: [ZCU102, VADJ 1.8 V] UT03 pin 1 EN sits at 12.60 V on its resistors (EN_X), and is lim
+an amplifier left on into a comparator that is off         caught: [ZCU102 with a blank EEPROM: VADJ off] UT09 OUT pushes up to 5.18 V through 22 ohm int
+
+13 of 13 faults caught
+
+exit=0

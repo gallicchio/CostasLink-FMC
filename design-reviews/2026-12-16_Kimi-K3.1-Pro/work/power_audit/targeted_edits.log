@@ -1,0 +1,15 @@
+P10: U1220 +VA pins 21/32 and +VBD pin 28, plus C1241, all on 3V3_A
+P10: +VBD == +VA in every state
+P3: both mast OVLO pins use OV_JACK; fan OVLO remains GND
+P3: OV_JACK=1.593 V at 20 V input, above the 1.223 V maximum trip threshold
+P3: enabled MTX_FEED in 20 V state = (19.35, 20.0); no longer capped at 15 V
+P3: enabled MRX_FEED in 20 V state = (19.35, 20.0); no longer capped at 15 V
+P3 note: OV_JACK trip behavior itself is not a circuit-model rule; threshold checked above
+P9: 12V_JACK=11..15 V; derived JACK_IN=10.45..15 V and mast feed=10.35..15 V
+P3 propagation consequence: FAN_12V follows overridden 12V_BUS, 9.35..15 V in jack states
+P9: R350/R351 unchanged at 402k/54k9
+P9: DESIGN_NOTES matches the 11 V documented minimum
+P6: startup state has all four specified 5 V rails off, including 5V0_OUT
+P6: PG network and resistor values untouched
+Combined model check: 0 errors across 8 states
+ALL TARGETED EDIT CHECKS PASS

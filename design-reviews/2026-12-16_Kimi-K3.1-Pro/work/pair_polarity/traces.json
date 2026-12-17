@@ -1,0 +1,3119 @@
+{
+ "commit": "f66d640b4baf992861307cdad44cf1e63ec03880",
+ "declared_fmc_pairs": [
+  "IW1",
+  "IW2",
+  "IW3",
+  "IW4",
+  "QW1",
+  "QW2",
+  "QW3",
+  "QW4",
+  "SGN_I",
+  "IN2",
+  "IN3",
+  "IN0",
+  "IN1",
+  "TXI0",
+  "TXI1",
+  "TXI2",
+  "TXI3",
+  "TXQ0",
+  "TXQ1",
+  "TXQ2",
+  "TXQ3",
+  "REF_CLK",
+  "IN5",
+  "IN4",
+  "IN6"
+ ],
+ "declared_fmc_pair_count": 25,
+ "additional_paths": [
+  "REFIN",
+  "LO_RX",
+  "LO_TX",
+  "DEM_I",
+  "DEM_Q",
+  "ADC_A",
+  "ADC_B",
+  "ADC_CLK",
+  "ADC_DCO",
+  "DEM_RF",
+  "Q_INT"
+ ],
+ "expected_board_pad_count": 2766,
+ "head_board_pad_count": 2773,
+ "board_input_vs_head_mismatches": [],
+ "head_vs_working_pad_net_differences": [],
+ "array_rows": [
+  {
+   "array": "RN700",
+   "member": "R706",
+   "pins": [
+    "1",
+    "8"
+   ],
+   "nets": [
+    "TXI3_P",
+    "TXI_JP"
+   ],
+   "head_nets": [
+    "TXI3_P",
+    "TXI_JP"
+   ]
+  },
+  {
+   "array": "RN700",
+   "member": "R707",
+   "pins": [
+    "2",
+    "7"
+   ],
+   "nets": [
+    "TXI3_N",
+    "TXI_JN"
+   ],
+   "head_nets": [
+    "TXI3_N",
+    "TXI_JN"
+   ]
+  },
+  {
+   "array": "RN700",
+   "member": "R704",
+   "pins": [
+    "3",
+    "6"
+   ],
+   "nets": [
+    "TXI2_P",
+    "TXI_JP"
+   ],
+   "head_nets": [
+    "TXI2_P",
+    "TXI_JP"
+   ]
+  },
+  {
+   "array": "RN700",
+   "member": "R705",
+   "pins": [
+    "4",
+    "5"
+   ],
+   "nets": [
+    "TXI2_N",
+    "TXI_JN"
+   ],
+   "head_nets": [
+    "TXI2_N",
+    "TXI_JN"
+   ]
+  },
+  {
+   "array": "RN701",
+   "member": "R702",
+   "pins": [
+    "1",
+    "8"
+   ],
+   "nets": [
+    "TXI1_P",
+    "TXI_JP"
+   ],
+   "head_nets": [
+    "TXI1_P",
+    "TXI_JP"
+   ]
+  },
+  {
+   "array": "RN701",
+   "member": "R703",
+   "pins": [
+    "2",
+    "7"
+   ],
+   "nets": [
+    "TXI1_N",
+    "TXI_JN"
+   ],
+   "head_nets": [
+    "TXI1_N",
+    "TXI_JN"
+   ]
+  },
+  {
+   "array": "RN701",
+   "member": "R700",
+   "pins": [
+    "3",
+    "6"
+   ],
+   "nets": [
+    "TXI0_P",
+    "TXI_JP"
+   ],
+   "head_nets": [
+    "TXI0_P",
+    "TXI_JP"
+   ]
+  },
+  {
+   "array": "RN701",
+   "member": "R701",
+   "pins": [
+    "4",
+    "5"
+   ],
+   "nets": [
+    "TXI0_N",
+    "TXI_JN"
+   ],
+   "head_nets": [
+    "TXI0_N",
+    "TXI_JN"
+   ]
+  },
+  {
+   "array": "RN720",
+   "member": "R726",
+   "pins": [
+    "1",
+    "8"
+   ],
+   "nets": [
+    "TXQ3_P",
+    "TXQ_JP"
+   ],
+   "head_nets": [
+    "TXQ3_P",
+    "TXQ_JP"
+   ]
+  },
+  {
+   "array": "RN720",
+   "member": "R727",
+   "pins": [
+    "2",
+    "7"
+   ],
+   "nets": [
+    "TXQ3_N",
+    "TXQ_JN"
+   ],
+   "head_nets": [
+    "TXQ3_N",
+    "TXQ_JN"
+   ]
+  },
+  {
+   "array": "RN720",
+   "member": "R724",
+   "pins": [
+    "3",
+    "6"
+   ],
+   "nets": [
+    "TXQ2_P",
+    "TXQ_JP"
+   ],
+   "head_nets": [
+    "TXQ2_P",
+    "TXQ_JP"
+   ]
+  },
+  {
+   "array": "RN720",
+   "member": "R725",
+   "pins": [
+    "4",
+    "5"
+   ],
+   "nets": [
+    "TXQ2_N",
+    "TXQ_JN"
+   ],
+   "head_nets": [
+    "TXQ2_N",
+    "TXQ_JN"
+   ]
+  },
+  {
+   "array": "RN721",
+   "member": "R722",
+   "pins": [
+    "1",
+    "8"
+   ],
+   "nets": [
+    "TXQ1_P",
+    "TXQ_JP"
+   ],
+   "head_nets": [
+    "TXQ1_P",
+    "TXQ_JP"
+   ]
+  },
+  {
+   "array": "RN721",
+   "member": "R723",
+   "pins": [
+    "2",
+    "7"
+   ],
+   "nets": [
+    "TXQ1_N",
+    "TXQ_JN"
+   ],
+   "head_nets": [
+    "TXQ1_N",
+    "TXQ_JN"
+   ]
+  },
+  {
+   "array": "RN721",
+   "member": "R720",
+   "pins": [
+    "3",
+    "6"
+   ],
+   "nets": [
+    "TXQ0_P",
+    "TXQ_JP"
+   ],
+   "head_nets": [
+    "TXQ0_P",
+    "TXQ_JP"
+   ]
+  },
+  {
+   "array": "RN721",
+   "member": "R721",
+   "pins": [
+    "4",
+    "5"
+   ],
+   "nets": [
+    "TXQ0_N",
+    "TXQ_JN"
+   ],
+   "head_nets": [
+    "TXQ0_N",
+    "TXQ_JN"
+   ]
+  }
+ ],
+ "carrier_errors": [],
+ "carrier_rows": [
+  {
+   "signal": "IW1",
+   "fmc": "LA00",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "Y4",
+    "Y3"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW1",
+   "fmc": "LA00",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE5",
+    "AF5"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW1",
+   "fmc": "LA00",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AF20",
+    "AG20"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW1",
+   "fmc": "LA00",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE13",
+    "AF13"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW1",
+   "fmc": "LA00",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "M19",
+    "M20"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW2",
+   "fmc": "LA02",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "V2",
+    "V1"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW2",
+   "fmc": "LA02",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AD2",
+    "AD1"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW2",
+   "fmc": "LA02",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AK17",
+    "AK18"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW2",
+   "fmc": "LA02",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE12",
+    "AF12"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW2",
+   "fmc": "LA02",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "P17",
+    "P18"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW3",
+   "fmc": "LA01",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "AB4",
+    "AC4"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW3",
+   "fmc": "LA01",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AJ6",
+    "AJ5"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW3",
+   "fmc": "LA01",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AG21",
+    "AH21"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW3",
+   "fmc": "LA01",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AF15",
+    "AG15"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW3",
+   "fmc": "LA01",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "N19",
+    "N20"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW4",
+   "fmc": "LA03",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "Y2",
+    "Y1"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW4",
+   "fmc": "LA03",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AH1",
+    "AJ1"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IW4",
+   "fmc": "LA03",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AH19",
+    "AJ19"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW4",
+   "fmc": "LA03",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AG12",
+    "AH12"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IW4",
+   "fmc": "LA03",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "N22",
+    "P22"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW1",
+   "fmc": "LA05",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "AB3",
+    "AC3"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW1",
+   "fmc": "LA05",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AG3",
+    "AH3"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW1",
+   "fmc": "LA05",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AH23",
+    "AH24"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW1",
+   "fmc": "LA05",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE16",
+    "AE15"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW1",
+   "fmc": "LA05",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "J18",
+    "K18"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW2",
+   "fmc": "LA08",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "V4",
+    "V3"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW2",
+   "fmc": "LA08",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE3",
+    "AF3"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW2",
+   "fmc": "LA08",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AF19",
+    "AG19"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW2",
+   "fmc": "LA08",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AD14",
+    "AD13"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW2",
+   "fmc": "LA08",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "J21",
+    "J22"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW3",
+   "fmc": "LA07",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "U5",
+    "U4"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW3",
+   "fmc": "LA07",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AD4",
+    "AE4"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW3",
+   "fmc": "LA07",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AJ23",
+    "AJ24"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW3",
+   "fmc": "LA07",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AA15",
+    "AA14"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW3",
+   "fmc": "LA07",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "T16",
+    "T17"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW4",
+   "fmc": "LA09",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "W2",
+    "W1"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW4",
+   "fmc": "LA09",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE2",
+    "AE1"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "QW4",
+   "fmc": "LA09",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AD21",
+    "AE21"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW4",
+   "fmc": "LA09",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AH14",
+    "AH13"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "QW4",
+   "fmc": "LA09",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "R20",
+    "R21"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "SGN_I",
+   "fmc": "LA04",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "AA2",
+    "AA1"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "SGN_I",
+   "fmc": "LA04",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AF2",
+    "AF1"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "SGN_I",
+   "fmc": "LA04",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AJ20",
+    "AK20"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "SGN_I",
+   "fmc": "LA04",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AJ15",
+    "AK15"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "SGN_I",
+   "fmc": "LA04",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "M21",
+    "M22"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN2",
+   "fmc": "LA15",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "Y10",
+    "Y9"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN2",
+   "fmc": "LA15",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AD10",
+    "AE9"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN2",
+   "fmc": "LA15",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "Y22",
+    "Y23"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN2",
+   "fmc": "LA15",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AB15",
+    "AB14"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN2",
+   "fmc": "LA15",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "J16",
+    "J17"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN3",
+   "fmc": "LA16",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "Y12",
+    "AA12"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN3",
+   "fmc": "LA16",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AG10",
+    "AG9"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN3",
+   "fmc": "LA16",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AA24",
+    "AB24"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN3",
+   "fmc": "LA16",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE18",
+    "AE17"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN3",
+   "fmc": "LA16",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "J20",
+    "K21"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN0",
+   "fmc": "LA17",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "P11",
+    "N11"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN0",
+   "fmc": "LA17",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "Y5",
+    "AA5"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN0",
+   "fmc": "LA17",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "V23",
+    "W24"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN0",
+   "fmc": "LA17",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AB27",
+    "AC27"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN0",
+   "fmc": "LA17",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "B19",
+    "B20"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN1",
+   "fmc": "LA18",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "N9",
+    "N8"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN1",
+   "fmc": "LA18",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "Y8",
+    "Y7"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN1",
+   "fmc": "LA18",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "W25",
+    "W26"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN1",
+   "fmc": "LA18",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE27",
+    "AF27"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN1",
+   "fmc": "LA18",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "D20",
+    "C20"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI0",
+   "fmc": "LA22",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "M15",
+    "M14"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI0",
+   "fmc": "LA22",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AF11",
+    "AG11"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI0",
+   "fmc": "LA22",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "V27",
+    "W28"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI0",
+   "fmc": "LA22",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AK27",
+    "AK28"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI0",
+   "fmc": "LA22",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "G19",
+    "F19"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI1",
+   "fmc": "LA23",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "L16",
+    "K16"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI1",
+   "fmc": "LA23",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE12",
+    "AF12"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI1",
+   "fmc": "LA23",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "P25",
+    "P26"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI1",
+   "fmc": "LA23",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AJ26",
+    "AK26"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI1",
+   "fmc": "LA23",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "E15",
+    "D15"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI2",
+   "fmc": "LA24",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "L12",
+    "K12"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI2",
+   "fmc": "LA24",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AH12",
+    "AH11"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI2",
+   "fmc": "LA24",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "T30",
+    "U30"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI2",
+   "fmc": "LA24",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AF30",
+    "AG30"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI2",
+   "fmc": "LA24",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "A18",
+    "A19"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI3",
+   "fmc": "LA25",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "M11",
+    "L11"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI3",
+   "fmc": "LA25",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE10",
+    "AF10"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXI3",
+   "fmc": "LA25",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "T29",
+    "U29"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI3",
+   "fmc": "LA25",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AF29",
+    "AG29"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXI3",
+   "fmc": "LA25",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "D22",
+    "C22"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ0",
+   "fmc": "LA26",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "L15",
+    "K15"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ0",
+   "fmc": "LA26",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "T12",
+    "R12"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ0",
+   "fmc": "LA26",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "R28",
+    "T28"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ0",
+   "fmc": "LA26",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AJ30",
+    "AK30"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ0",
+   "fmc": "LA26",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "F18",
+    "E18"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ1",
+   "fmc": "LA27",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "M10",
+    "L10"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ1",
+   "fmc": "LA27",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "U10",
+    "T10"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ1",
+   "fmc": "LA27",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "V28",
+    "V29"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ1",
+   "fmc": "LA27",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AJ28",
+    "AJ29"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ1",
+   "fmc": "LA27",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "E21",
+    "D21"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ2",
+   "fmc": "LA28",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "T7",
+    "T6"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ2",
+   "fmc": "LA28",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "T13",
+    "R13"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ2",
+   "fmc": "LA28",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "P30",
+    "R30"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ2",
+   "fmc": "LA28",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AD25",
+    "AE26"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ2",
+   "fmc": "LA28",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "A16",
+    "A17"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ3",
+   "fmc": "LA29",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "U9",
+    "U8"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ3",
+   "fmc": "LA29",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "W12",
+    "W11"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "TXQ3",
+   "fmc": "LA29",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "R25",
+    "R26"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ3",
+   "fmc": "LA29",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AE25",
+    "AF25"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "TXQ3",
+   "fmc": "LA29",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "C17",
+    "C18"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "REF_CLK",
+   "fmc": "CLK0_M2C",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "AA7",
+    "AA6"
+   ],
+   "banks": [
+    66,
+    66
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "REF_CLK",
+   "fmc": "CLK0_M2C",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    "AE7",
+    "AF7"
+   ],
+   "banks": [
+    65,
+    65
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "REF_CLK",
+   "fmc": "CLK0_M2C",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "AE22",
+    "AF22"
+   ],
+   "banks": [
+    11,
+    11
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "REF_CLK",
+   "fmc": "CLK0_M2C",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AG17",
+    "AG16"
+   ],
+   "banks": [
+    10,
+    10
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "REF_CLK",
+   "fmc": "CLK0_M2C",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "L18",
+    "L19"
+   ],
+   "banks": [
+    34,
+    34
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    true,
+    true
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN5",
+   "fmc": "LA30",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "V6",
+    "U6"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN5",
+   "fmc": "LA30",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    null,
+    null
+   ],
+   "banks": [
+    null,
+    null
+   ],
+   "fpga_pn": [
+    null,
+    null
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN5",
+   "fmc": "LA30",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "P23",
+    "P24"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN5",
+   "fmc": "LA30",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AB29",
+    "AB30"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN5",
+   "fmc": "LA30",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "C15",
+    "B15"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN4",
+   "fmc": "LA31",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "V8",
+    "V7"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN4",
+   "fmc": "LA31",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    null,
+    null
+   ],
+   "banks": [
+    null,
+    null
+   ],
+   "fpga_pn": [
+    null,
+    null
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN4",
+   "fmc": "LA31",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "N29",
+    "P29"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN4",
+   "fmc": "LA31",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "AC29",
+    "AD29"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN4",
+   "fmc": "LA31",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "B16",
+    "B17"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN6",
+   "fmc": "LA32",
+   "site": "ZCU102 HPC0 (J5)",
+   "balls": [
+    "U11",
+    "T11"
+   ],
+   "banks": [
+    67,
+    67
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN6",
+   "fmc": "LA32",
+   "site": "ZCU102 HPC1 (J4)",
+   "balls": [
+    null,
+    null
+   ],
+   "banks": [
+    null,
+    null
+   ],
+   "fpga_pn": [
+    null,
+    null
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HP, 1.8 V at most"
+  },
+  {
+   "signal": "IN6",
+   "fmc": "LA32",
+   "site": "ZC706 HPC (J37)",
+   "balls": [
+    "P21",
+    "R21"
+   ],
+   "banks": [
+    13,
+    13
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN6",
+   "fmc": "LA32",
+   "site": "ZC706 LPC (J5)",
+   "balls": [
+    "Y26",
+    "Y27"
+   ],
+   "banks": [
+    12,
+    12
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  },
+  {
+   "signal": "IN6",
+   "fmc": "LA32",
+   "site": "ZedBoard LPC",
+   "balls": [
+    "A21",
+    "A22"
+   ],
+   "banks": [
+    35,
+    35
+   ],
+   "fpga_pn": [
+    "P",
+    "N"
+   ],
+   "clock": [
+    false,
+    false
+   ],
+   "family": "HR"
+  }
+ ],
+ "model_nodes": {
+  "RFA_P_RX": "U500.12 L501.2 C515.1",
+  "RFA_N_RX": "U500.13 L502.2 C516.1",
+  "LO_RX_P": "C516.2 U850.9",
+  "LO_RX_N": "C515.2 U850.10",
+  "RFA_P_TX": "U520.12 L521.2 C535.1",
+  "RFA_N_TX": "U520.13 L522.2 C536.1",
+  "LO_TX_P": "C536.2 U740.3",
+  "LO_TX_N": "C535.2 U740.4",
+  "DEM_IHI_S": "U850.3 R867.1",
+  "DEM_IHI": "R867.2 R861.1 C862.1",
+  "DEM_ILO_S": "U850.4 R868.1",
+  "DEM_ILO": "R868.2 R860.1 C862.2",
+  "DEM_QHI_S": "U850.16 R877.1",
+  "DEM_QHI": "R877.2 R871.1 C872.1",
+  "DEM_QLO_S": "U850.15 R878.1",
+  "DEM_QLO": "R878.2 R870.1 C872.2",
+  "I_INP": "U860.4 R861.2 R863.1 C861.1",
+  "I_INN": "U860.6 R860.2 R862.1 C860.1",
+  "Q_INP": "U870.4 R871.2 R873.1 C871.1",
+  "Q_INN": "U870.6 R870.2 R872.1 C870.1",
+  "I_AMPP": "U860.9 R862.2 R865.1 C860.2 R951.1",
+  "I_AMPN": "U860.1 R863.2 R866.1 C861.2 R953.1",
+  "Q_AMPP": "R635.1 U870.9 R872.2 R875.1 C870.2 R955.1",
+  "Q_AMPN": "R636.1 U870.1 R873.2 R876.1 C871.2 R957.1",
+  "I_OUTP": "R865.2 U902.4 U903.4 U908.4",
+  "I_OUTN": "R866.2 U900.4 U901.4",
+  "Q_OUTP": "R875.2 U906.4 U907.4",
+  "Q_OUTN": "R876.2 U904.4 U905.4",
+  "ADC_AP": "U910.51 R955.2 R956.1 C963.1",
+  "ADC_AN": "U910.52 R957.2 R958.1 C963.2",
+  "ADC_BP": "U910.62 R953.2 R954.1 C964.1",
+  "ADC_BN": "U910.61 R951.2 R952.1 C964.2",
+  "ADC_CLKP": "C691.2 U910.1",
+  "ADC_CLKN": "C692.1 U910.2",
+  "ADC_DCO": "J101.G02 U910.24",
+  "ADC_DCO_N": "J101.G03 R101.1",
+  "REFIN_P": "U650.1 U651.3",
+  "REFIN_N": "U650.8 R658.1 U651.4",
+  "REFIN_SQ": "U651.5 U660.1",
+  "REF_TX_SRC": "U660.4 R661.1 U670.2 U665.2",
+  "CLKIN0_P": "U640.6 C6400.2 R6402.2",
+  "CLKIN1_P": "U640.3 C6410.2 R6412.2",
+  "VAC_REF": "U640.8 U640.7 U640.4 C642.1 R6402.1 R6412.1",
+  "BAL_1": "T850.2 C850.1",
+  "BAL_2": "T850.3 C851.1",
+  "DEM_RFP": "C850.2 U850.22",
+  "DEM_RFN": "C851.2 U850.21",
+  "INT_SUM": "U635.2 R635.2 C636.1 U638.4",
+  "INT_REF": "U635.3 R636.2 C637.1",
+  "VC_ANA": "U630.1 U635.1 C636.2 U638.1"
+ },
+ "connector_meta_head": {
+  "at": "33.9 59.25",
+  "layer": "B.Cu"
+ },
+ "connector_meta_working": {
+  "at": "8.9 34.25",
+  "layer": "B.Cu"
+ }
+}

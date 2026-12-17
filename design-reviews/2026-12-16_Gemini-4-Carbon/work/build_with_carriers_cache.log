@@ -1,0 +1,280 @@
+Traceback (most recent call last):
+  File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 272, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 134, in main
+    pins = read_adi(os.path.join(a.adi, adi_file))
+  File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 71, in read_adi
+    for line in open(path):
+                ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/xilinx_projects/analogdevicesinc/hdl/projects/common/zcu102/zcu102_fmc0_hpc.txt'
+46 signals on 71 FMC pins: challenge leg 22, answer leg 20, slow 18, clocks 3, options 8
+  ZCU102 HPC0 (J5)   HP 1.8 V  legs in banks 66 / 67  needed pins 60/60
+  ZCU102 HPC1 (J4)   HP 1.8 V  legs in banks 65 / 65+66+67  needed pins 60/60
+  ZC706 HPC (J37)    HR 2.5 V  legs in banks 11 / 13  needed pins 60/60
+  ZC706 LPC (J5)     HR 2.5 V  legs in banks 10 / 12  needed pins 60/60
+  ZedBoard LPC       HR 2.5 V  legs in banks 34 / 35  needed pins 60/60
+| corner | pairs driving + | node P, V | node N, V | pin P, V | pin N, V | differential at the modulator, mV | off the straight line, % of range | most current in a leg, mA |
+|---|---|---|---|---|---|---|---|---|
+| typical | 0 | 0.824 | 1.385 | 0.343 | 0.576 | -233.4 | +0.00 | 1.2 |
+|  | 1 | 0.965 | 1.247 | 0.402 | 0.519 | -117.2 | -0.12 | 5.0 |
+|  | 2 | 1.107 | 1.107 | 0.461 | 0.461 | +0.0 | +0.00 | 3.7 |
+|  | 3 | 1.247 | 0.965 | 0.519 | 0.402 | +117.2 | +0.12 | 5.0 |
+|  | 4 | 1.385 | 0.824 | 0.576 | 0.343 | +233.4 | +0.00 | 1.2 |
+Typical corner: one level is 117 mV at the modulator, the full range 467 mV, the common mode at the pins 0.461 V; a joined node looks like 27.6 ohm.
+| minimum | 0 | 0.799 | 1.386 | 0.332 | 0.577 | -244.3 | +0.00 | 1.2 |
+|  | 1 | 0.948 | 1.246 | 0.394 | 0.518 | -124.0 | -0.38 | 4.9 |
+|  | 2 | 1.097 | 1.097 | 0.457 | 0.457 | +0.0 | +0.00 | 3.7 |
+|  | 3 | 1.246 | 0.948 | 0.518 | 0.394 | +124.0 | +0.38 | 4.9 |
+|  | 4 | 1.386 | 0.799 | 0.577 | 0.332 | +244.3 | +0.00 | 1.2 |
+Minimum corner: one level is 122 mV at the modulator, the full range 489 mV, the common mode at the pins 0.457 V; a joined node looks like 29.9 ohm.
+| maximum | 0 | 0.840 | 1.376 | 0.350 | 0.573 | -223.2 | +0.00 | 1.2 |
+|  | 1 | 0.974 | 1.243 | 0.405 | 0.517 | -111.7 | -0.02 | 5.0 |
+|  | 2 | 1.108 | 1.108 | 0.461 | 0.461 | +0.0 | +0.00 | 3.7 |
+|  | 3 | 1.243 | 0.974 | 0.517 | 0.405 | +111.7 | +0.02 | 5.0 |
+|  | 4 | 1.376 | 0.840 | 0.573 | 0.350 | +223.2 | +0.00 | 1.2 |
+Maximum corner: one level is 112 mV at the modulator, the full range 446 mV, the common mode at the pins 0.461 V; a joined node looks like 26.1 ohm.
+| corner | pairs driving + | node P, V | node N, V | pin P, V | pin N, V | differential at the modulator, mV | off the straight line, % of range | most current in a leg, mA |
+|---|---|---|---|---|---|---|---|---|
+| typical | 0 | 0.887 | 1.578 | 0.369 | 0.657 | -287.5 | +0.00 | 1.3 |
+|  | 1 | 1.063 | 1.410 | 0.442 | 0.587 | -144.3 | -0.09 | 6.3 |
+|  | 2 | 1.238 | 1.238 | 0.515 | 0.515 | +0.0 | +0.00 | 4.6 |
+|  | 3 | 1.410 | 1.063 | 0.587 | 0.442 | +144.3 | +0.09 | 6.3 |
+|  | 4 | 1.578 | 0.887 | 0.657 | 0.369 | +287.5 | +0.00 | 1.3 |
+Typical corner: one level is 144 mV at the modulator, the full range 575 mV, the common mode at the pins 0.515 V; a joined node looks like 26.4 ohm.
+| minimum | 0 | 0.914 | 1.565 | 0.380 | 0.651 | -271.1 | +0.00 | 1.3 |
+|  | 1 | 1.085 | 1.412 | 0.451 | 0.587 | -136.0 | -0.09 | 5.7 |
+|  | 2 | 1.251 | 1.251 | 0.521 | 0.521 | +0.0 | +0.00 | 4.2 |
+|  | 3 | 1.412 | 1.085 | 0.587 | 0.451 | +136.0 | +0.09 | 5.7 |
+|  | 4 | 1.565 | 0.914 | 0.651 | 0.380 | +271.1 | +0.00 | 1.3 |
+Minimum corner: one level is 136 mV at the modulator, the full range 542 mV, the common mode at the pins 0.521 V; a joined node looks like 28.4 ohm.
+| maximum | 0 | 0.839 | 1.577 | 0.349 | 0.656 | -307.1 | +0.00 | 1.3 |
+|  | 1 | 1.025 | 1.395 | 0.426 | 0.580 | -153.9 | -0.06 | 7.1 |
+|  | 2 | 1.210 | 1.210 | 0.504 | 0.504 | +0.0 | +0.00 | 5.1 |
+|  | 3 | 1.395 | 1.025 | 0.580 | 0.426 | +153.9 | +0.06 | 7.1 |
+|  | 4 | 1.577 | 0.839 | 0.656 | 0.349 | +307.1 | +0.00 | 1.3 |
+Maximum corner: one level is 154 mV at the modulator, the full range 614 mV, the common mode at the pins 0.504 V; a joined node looks like 24.3 ohm.
+**Every requirement met.**
+gen/parts/a/ad8317.json                      ok  (73 of 73 citations confirmed)
+gen/parts/a/ad9251.json                      ok  (294 of 294 citations confirmed)
+gen/parts/a/ada4927.json                     ok  (115 of 115 citations confirmed)
+gen/parts/a/adl5375.json                     ok  (127 of 127 citations confirmed)
+gen/parts/a/adl5380.json                     ok  (161 of 161 citations confirmed)
+gen/parts/a/ads7953.json                     ok  (278 of 278 citations confirmed)
+gen/parts/a/cdclvd1204.json                  ok  (241 of 241 citations confirmed)
+gen/parts/a/dac60508.json                    ok  (343 of 343 citations confirmed)
+gen/parts/a/dac8551.json                     ok  (183 of 183 citations confirmed)
+gen/parts/a/ina3221.json                     ok  (174 of 174 citations confirmed)
+gen/parts/a/lm27761.json                     ok  (154 of 154 citations confirmed)
+gen/parts/a/lmg1025.json                     ok  (88 of 88 citations confirmed)
+gen/parts/a/lmh2110.json                     ok  (80 of 80 citations confirmed)
+gen/parts/a/lmh6554.json                     ok  (112 of 112 citations confirmed)
+gen/parts/a/lmh7322.json                     ok  (297 of 297 citations confirmed)
+gen/parts/a/lmr33630.json                    ok  (171 of 171 citations confirmed)
+gen/parts/a/lt3045.json                      ok  (280 of 280 citations confirmed)
+gen/parts/a/m24c02.json                      ok  (143 of 143 citations confirmed)
+gen/parts/a/max2871.json                     ok  (185 of 185 citations confirmed)
+gen/parts/a/opa2388.json                     ok  (185 of 185 citations confirmed)
+gen/parts/a/pca9306.json                     ok  (156 of 156 citations confirmed)
+gen/parts/a/pe43711.json                     ok  (110 of 110 citations confirmed)
+gen/parts/a/pma3_83ln.json                   ok  (130 of 130 citations confirmed)
+gen/parts/a/pma3_83mp.json                   ok  (120 of 120 citations confirmed)
+gen/parts/a/qpl9547.json                     ok  (131 of 131 citations confirmed)
+gen/parts/a/sky13317.json                    ok  (78 of 78 citations confirmed)
+gen/parts/a/sky13351.json                    ok  (82 of 82 citations confirmed)
+gen/parts/a/sky13370.json                    ok  (74 of 74 citations confirmed)
+gen/parts/a/sky65017.json                    ok  (86 of 86 citations confirmed)
+gen/parts/a/sn65lvdt2.json                   ok  (26 of 26 citations confirmed)
+gen/parts/a/sn74axc1t45.json                 ok  (236 of 236 citations confirmed)
+gen/parts/a/sn74axc8t245.json                ok  (252 of 252 citations confirmed)
+gen/parts/a/sn74lvc138a.json                 ok  (145 of 145 citations confirmed)
+gen/parts/a/sn74lvc1g06.json                 ok  (178 of 178 citations confirmed)
+gen/parts/a/sn74lvc1g17.json                 ok  (170 of 170 citations confirmed)
+gen/parts/a/sn74lvc1g3157.json               ok  (199 of 199 citations confirmed)
+gen/parts/a/sn74lvc2g04.json                 ok  (207 of 207 citations confirmed)
+gen/parts/a/ss34.json                        ok  (61 of 61 citations confirmed)
+gen/parts/a/tca4307.json                     ok  (29 of 29 citations confirmed)
+gen/parts/a/tca6408a.json                    ok  (129 of 129 citations confirmed)
+gen/parts/a/tca9555.json                     ok  (62 of 62 citations confirmed)
+gen/parts/a/tcxo25.json                      ok  (26 of 26 citations confirmed)
+gen/parts/a/ths4541.json                     ok  (137 of 137 citations confirmed)
+gen/parts/a/tlv3604.json                     ok  (98 of 98 citations confirmed)
+gen/parts/a/tlv3801.json                     ok  (169 of 169 citations confirmed)
+gen/parts/a/tmp1075.json                     ok  (160 of 160 citations confirmed)
+gen/parts/a/tps25947.json                    ok  (223 of 223 citations confirmed)
+gen/parts/a/tps259470.json                   ok  (672 of 672 citations confirmed)
+gen/parts/a/tps2595.json                     ok  (176 of 176 citations confirmed)
+gen/parts/a/tps259540.json                   ok  (313 of 313 citations confirmed)
+gen/parts/a/tps62933.json                    ok  (139 of 139 citations confirmed)
+gen/parts/a/tps62933f.json                   ok  (235 of 235 citations confirmed)
+gen/parts/a/tps7a20.json                     ok  (209 of 209 citations confirmed)
+gen/parts/a/tps7a47.json                     ok  (272 of 272 citations confirmed)
+gen/parts/a/tps7a52.json                     ok  (288 of 288 citations confirmed)
+gen/parts/a/tps7a94.json                     ok  (339 of 339 citations confirmed)
+gen/parts/a/ts5a3159.json                    ok  (251 of 251 citations confirmed)
+gen/parts/a/vcxo25.json                      ok  (57 of 57 citations confirmed)
+gen/parts/ad8317.json                        ok  (73 of 73 citations confirmed)
+gen/parts/ad9251.json                        ok  (294 of 294 citations confirmed)
+gen/parts/adl5375.json                       ok  (127 of 127 citations confirmed)
+gen/parts/adl5380.json                       ok  (161 of 161 citations confirmed)
+gen/parts/ads7953.json                       ok  (278 of 278 citations confirmed)
+gen/parts/cdclvd1204.json                    ok  (241 of 241 citations confirmed)
+gen/parts/dac60508.json                      ok  (343 of 343 citations confirmed)
+gen/parts/dac8551.json                       ok  (183 of 183 citations confirmed)
+gen/parts/ina3221.json                       ok  (174 of 174 citations confirmed)
+gen/parts/lm27761.json                       ok  (154 of 154 citations confirmed)
+gen/parts/lmg1025.json                       ok  (88 of 88 citations confirmed)
+gen/parts/m24c02.json                        ok  (143 of 143 citations confirmed)
+gen/parts/max2871.json                       ok  (185 of 185 citations confirmed)
+gen/parts/opa2388.json                       ok  (185 of 185 citations confirmed)
+gen/parts/pca9306.json                       ok  (156 of 156 citations confirmed)
+gen/parts/pe43711.json                       ok  (110 of 110 citations confirmed)
+gen/parts/pma3_83ln.json                     ok  (130 of 130 citations confirmed)
+gen/parts/pma3_83mp.json                     ok  (120 of 120 citations confirmed)
+gen/parts/sky13317.json                      ok  (78 of 78 citations confirmed)
+gen/parts/sky13370.json                      ok  (74 of 74 citations confirmed)
+gen/parts/sn65lvdt2.json                     ok  (26 of 26 citations confirmed)
+gen/parts/sn74axc1t45.json                   ok  (236 of 236 citations confirmed)
+gen/parts/sn74axc8t245.json                  ok  (252 of 252 citations confirmed)
+gen/parts/sn74lvc138a.json                   ok  (145 of 145 citations confirmed)
+gen/parts/sn74lvc1g06.json                   ok  (178 of 178 citations confirmed)
+gen/parts/sn74lvc1g17.json                   ok  (170 of 170 citations confirmed)
+gen/parts/sn74lvc1g3157.json                 ok  (199 of 199 citations confirmed)
+gen/parts/sn74lvc2g04.json                   ok  (207 of 207 citations confirmed)
+gen/parts/tca4307.json                       ok  (29 of 29 citations confirmed)
+gen/parts/tca6408a.json                      ok  (129 of 129 citations confirmed)
+gen/parts/tca9555.json                       ok  (62 of 62 citations confirmed)
+gen/parts/tcxo25.json                        ok  (26 of 26 citations confirmed)
+gen/parts/ths4541.json                       ok  (137 of 137 citations confirmed)
+gen/parts/tlv3801.json                       ok  (169 of 169 citations confirmed)
+gen/parts/tmp1075.json                       ok  (160 of 160 citations confirmed)
+gen/parts/tps259470.json                     ok  (672 of 672 citations confirmed)
+gen/parts/tps62933f.json                     ok  (235 of 235 citations confirmed)
+gen/parts/tps7a20.json                       ok  (209 of 209 citations confirmed)
+gen/parts/tps7a47.json                       ok  (272 of 272 citations confirmed)
+gen/parts/tps7a94.json                       ok  (339 of 339 citations confirmed)
+gen/parts/ts5a3159.json                      ok  (251 of 251 citations confirmed)
+gen/parts/vcxo25.json                        ok  (57 of 57 citations confirmed)
+ad8317         yes a second reading of the data sheet                         same 9   alike 0   diff 0      agree
+ad9251         yes a second reading of the data sheet                         same 65  alike 0   diff 0      agree
+ada4927        no  **none**                                                   same     alike     diff        
+adl5375        yes a second reading of the data sheet                         same 25  alike 0   diff 0      agree
+adl5375        yes rev A's library, symbol ADL5375                            same 25  alike 0   diff 0      
+adl5375        yes an earlier board's library (3), symbol ADL5375             same 14  alike 11  diff 0      
+adl5380        yes a second reading of the data sheet                         same 25  alike 0   diff 0      agree
+adl5380        yes rev A's library, symbol ADL5380                            same 16  alike 9   diff 0      
+adl5380        yes an earlier board's library (3), symbol ADL5380             same 11  alike 14  diff 0      
+ads7953        yes a second reading of the data sheet                         same 33  alike 0   diff 0      agree
+cdclvd1204     yes a second reading of the data sheet                         same 17  alike 0   diff 0      agree
+dac60508       yes a second reading of the data sheet                         same 17  alike 0   diff 0      agree
+dac8551        yes a second reading of the data sheet                         same 8   alike 0   diff 0      agree
+ina3221        yes a second reading of the data sheet                         same 17  alike 0   diff 0      agree
+ina3221        yes KiCad's library, symbol INA3221                            same 17  alike 0   diff 0      
+ina3221        yes an earlier board's library (2), symbol INA3221             same 17  alike 0   diff 0      
+lm27761        yes KiCad's library, symbol LM27761                            same 7   alike 2   diff 0      
+lm27761        yes an earlier board's library (4), from JLCPCB's symbols, sym same 9   alike 0   diff 0      
+lmg1025        yes a second reading of the data sheet                         same 7   alike 0   diff 0      agree
+lmh2110        no  **none**                                                   same     alike     diff        
+lmh6554        no  **none**                                                   same     alike     diff        
+lmh7322        no  **none**                                                   same     alike     diff        
+lmr33630       no  KiCad's library, symbol LMR33630ADDA                       same 8   alike 1   diff 0      
+lt3045         no  **none**                                                   same     alike     diff        
+m24c02         yes KiCad's library, symbol M24C02-WMN                         same 8   alike 0   diff 0      
+max2871        yes a second reading of the data sheet                         same 33  alike 0   diff 0      agree
+max2871        yes rev A's library, symbol MAX2871                            same 33  alike 0   diff 0      
+max2871        yes an earlier board's library (3), symbol MAX2871             same 22  alike 11  diff 0      
+opa2388        yes a second reading of the data sheet                         same 8   alike 0   diff 0      agree
+pca9306        yes KiCad's library, symbol PCA9306                            same 8   alike 0   diff 0      
+pca9306        yes KiCad's library, symbol PCA9306D                           same 8   alike 0   diff 0      
+pca9306        yes KiCad's library, symbol PCA9306DC                          same 8   alike 0   diff 0      
+pe43711        yes a second reading of the data sheet                         same 18  alike 7   diff 0      agree
+pe43711        yes rev A's library, symbol PE43711                            same 17  alike 8   diff 0      
+pe43711        yes an earlier board's library (2), symbol PE43711             same 24  alike 1   diff 0      
+pe43711        yes an earlier board's library (3), symbol PE43711             same 25  alike 0   diff 0      
+pma3_83ln      yes a second reading of the data sheet                         same 13  alike 0   diff 0      agree
+pma3_83mp      yes a second reading of the data sheet                         same 13  alike 0   diff 0      agree
+qpl9547        no  KiCad's library, symbol QPL9547                            same 0   alike 2   diff **5**  
+qpl9547        no  an earlier board's library (3), symbol QPL9547             same 7   alike 1   diff **1**  
+sky13317       yes a second reading of the data sheet                         same 8   alike 1   diff 0      agree
+sky13351       no  KiCad's library, symbol SKY13351-378LF                     same 6   alike 0   diff 0      
+sky13370       yes a second reading of the data sheet                         same 6   alike 1   diff 0      agree
+sky13370       yes an earlier board's library (3), symbol SKY13370            same 6   alike 1   diff 0      
+sky65017       no  **none**                                                   same     alike     diff        
+sn65lvdt2      yes KiCad's library, symbol SN65LVDT2DBV                       same 5   alike 0   diff 0      
+sn74axc1t45    yes a second reading of the data sheet                         same 6   alike 0   diff 0      agree
+sn74axc8t245   yes a second reading of the data sheet                         same 24  alike 0   diff 0      agree
+sn74lvc138a    yes a second reading of the data sheet                         same 16  alike 0   diff 0      agree
+sn74lvc138a    yes KiCad's library, symbol 74HC138                            same 10  alike 6   diff 0      
+sn74lvc1g06    yes a second reading of the data sheet                         same 5   alike 0   diff 0      agree
+sn74lvc1g17    yes KiCad's library, symbol 74LVC1G17                          same 3   alike 0   diff 0      
+sn74lvc1g17    yes rev A's library, symbol 74LVC1G17                          same 3   alike 0   diff 0      
+sn74lvc1g17    yes an earlier board's library (2), symbol 74LVC1G17           same 3   alike 0   diff 0      
+sn74lvc1g3157  yes rev A's library, symbol SN74LVC1G3157                      same 6   alike 0   diff 0      
+sn74lvc2g04    yes a second reading of the data sheet                         same 6   alike 0   diff 0      agree
+ss34           no  **none**                                                   same     alike     diff        
+tca4307        yes a second reading of the data sheet                         same 8   alike 0   diff 0      agree
+tca4307        yes an earlier board's library (2), symbol TCA4307             same 8   alike 0   diff 0      
+tca6408a       yes a second reading of the data sheet                         same 17  alike 0   diff 0      agree
+tca6408a       yes KiCad's library, symbol TCA6408ARGT                        same 17  alike 0   diff 0      
+tca9555        yes KiCad's library, symbol TCA9555RTWR                        same 25  alike 0   diff 0      
+tcxo25         yes rev A's library, symbol TCXO_3225                          same 2   alike 2   diff 0      
+tcxo25         yes an earlier board's library (3), symbol TCXO_3225           same 3   alike 1   diff 0      
+ths4541        yes a second reading of the data sheet                         same 10  alike 0   diff 0      agree
+tlv3604        no  **none**                                                   same     alike     diff        
+tlv3801        yes a second reading of the data sheet                         same 9   alike 0   diff 0      agree
+tmp1075        yes an earlier board's library (2), symbol TMP1075             same 8   alike 0   diff 0      
+tmp1075        yes KiCad's library, symbol TMP1075D                           same 8   alike 0   diff 0      
+tmp1075        yes KiCad's library, symbol TMP1075DGK                         same 8   alike 0   diff 0      
+tps25947       no  a second reading of the data sheet                         same 10  alike 0   diff 0      **IN vmax: 13.2 against 23**
+tps259470      yes a second reading of the data sheet                         same 10  alike 0   diff 0      agree
+tps2595        no  a second reading of the data sheet                         same 8   alike 1   diff 0      **IN vmax: 3.65 against 18**
+tps259540      no  a second reading of the data sheet                         same 8   alike 1   diff 0      **IN vmax: 13.3 against 18**
+tps62933       no  KiCad's library, symbol TPS62933                           same 8   alike 0   diff 0      
+tps62933f      yes KiCad's library, symbol TPS62933                           same 8   alike 0   diff 0      
+tps62933f      yes KiCad's library, symbol TPS62933F                          same 8   alike 0   diff 0      
+tps7a20        yes an earlier board's library (4), from JLCPCB's symbols, sym same 5   alike 0   diff 0      
+tps7a20        yes KiCad's library, symbol TPS7A20xxxDBV                      same 5   alike 0   diff 0      
+tps7a20        yes rev A's library, symbol TPS7A20xxxDBV                      same 5   alike 0   diff 0      
+tps7a47        yes a second reading of the data sheet                         same 20  alike 0   diff 0      agree
+tps7a52        no  **none**                                                   same     alike     diff        
+tps7a94        yes an earlier board's library (2), symbol TPS7A94             same 11  alike 0   diff 0      
+ts5a3159       yes a second reading of the data sheet                         same 6   alike 0   diff 0      agree
+vcxo25         yes rev A's library, symbol VCXO_3225                          same 4   alike 0   diff 0      
+* **qpl9547 pin 3**: `NC` here, `GND` in KiCad's library, symbol QPL9547.
+* **qpl9547 pin 4**: `NC` here, `GND` in KiCad's library, symbol QPL9547.
+* **qpl9547 pin 5**: `NC` here, `GND` in KiCad's library, symbol QPL9547.
+* **qpl9547 pin 6**: `Shut Down` here, `~{EN}` in KiCad's library, symbol QPL9547.
+* **qpl9547 pin 8**: `NC` here, `GND` in KiCad's library, symbol QPL9547.
+* **qpl9547 pin 6**: `Shut Down` here, `SD` in an earlier board's library (3), symbol QPL9547.
+promoted: 42; blocking: 0
+12 V: 974 mA, 11.7 W
+843 parts, 521 nets; 0 errors, 0 waiting for their sheets, 0 notes
+3.3 V logic into a 1.8 V FPGA pin                          caught: [ZCU102, VADJ 1.8 V] UT00 Y -> J101 LA20_P on SPI_MISO: up to 3.46 V into a pin limite
+the same pin with VADJ off                                 caught: [ZCU102 with a blank EEPROM: VADJ off] UT00 Y -> J101 LA20_P on SPI_MISO: up to 3.46 V
+a 1.8 V output into a 3.3 V CMOS input                     caught: [ZCU102, VADJ 1.8 V] J101 LA20_N -> UT00 A on LOOP_HOLD: high is at least 1.61 V, the 
+a 2.5 V part on a 1.8 V rail                               caught: [ZCU102, VADJ 1.8 V] UT01 VCC wants 2.50 to 5.50 V and VADJ gives 1.71 to 1.89 V
+an LVDS pair crossed                                       caught: IW1: UT02 pin 2 OUT_N is on the P leg (IW1_P)
+two push-pull outputs on one net                           caught: X903 is driven by UT03 pin 2, UT04 pin 2
+a line that must rest low, with no pull-down               caught: [ZCU102, VADJ 1.8 V] XT08 has no resistor to ground (a line that must rest low and has
+a trigger line whose pull-up beats its pull-down           caught: [ZCU102, VADJ 1.8 V] TRIG0 rests at 3.15 V, not low (a Pockels driver must not fire at
+a supply pin on a signal                                   caught: UT07 pin 3 VCC is on PG_C2M, which is not a supply
+an LDO whose input can sag under its output plus dropout   caught: [ZCU102, VADJ 1.8 V] UT01 makes RAIL5 (up to 5.10 V) and needs 5.40 V in; BUS5 can be 
+a regulator loaded past its rating                         caught: UT01 gives RAIL5 400 mA and is rated for 300 mA
+a 6 V enable pulled up to 12 V                             caught: [ZCU102, VADJ 1.8 V] UT03 pin 1 EN sits at 12.60 V on its resistors (EN_X), and is lim
+an amplifier left on into a comparator that is off         caught: [ZCU102 with a blank EEPROM: VADJ off] UT09 OUT pushes up to 5.18 V through 22 ohm int
+
+13 of 13 faults caught
+rx: RX_DEM node x 439.4, demodulator outputs end x 581.7, amplifiers x 693.4
+rx: RX_DEM node x 439.4, demodulator outputs end x 581.7, amplifiers x 693.4
+root: 11 sheets, 149 nets between them: 73 straight from the connector, 29 between neighbours, 47 on 47 rails (426 stubs cross a rail); A0
+drawn 11 sheets; KiCad's netlist has 2766 pins; against the model: the same
+ERC: 6 items, 0 waiting labels, others: {('warning', 'pin_to_pin'): 6}
+== where the FMC pins land on each carrier
+   FAILED: tools/fmc_carriers.py
+== the module's interface, its checks and constraint files
+== the transmit drive's five levels, from the FPGA maker's driver models
+== the part definitions and their citations
+== each used part's pins and limits against a second witness
+== the circuit model and its rules, in every power state
+== the rules themselves, against twelve wired faults
+== the drawn schematic, read back through KiCad and compared with the model

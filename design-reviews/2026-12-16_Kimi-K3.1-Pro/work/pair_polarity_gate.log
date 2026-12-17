@@ -1,0 +1,29 @@
+     ADC_DCO   single-ended: only its N pin has a net (ADC_DCO_N), held at the module (docs/INTERFACES.md)
+     IN0       P -> U1000.OUT-                     N -> U1000.OUT+                    
+     IN1       P -> U1010.OUT-                     N -> U1010.OUT+                    
+     IN2       P -> U1020.OUT-                     N -> U1020.OUT+                    
+     IN3       P -> U1030.OUT-                     N -> U1030.OUT+                    
+     IN4       P -> U1040.OUT-                     N -> U1040.OUT+                    
+     IN5       P -> U1050.OUT-                     N -> U1050.OUT+                    
+     IN6       P -> U1060.OUT-                     N -> U1060.OUT+                    
+     IW1       P -> U900.OUT-                      N -> U900.OUT+                     
+     IW2       P -> U901.OUT-                      N -> U901.OUT+                     
+     IW3       P -> U902.OUT-                      N -> U902.OUT+                     
+     IW4       P -> U903.OUT-                      N -> U903.OUT+                     
+     QW1       P -> U904.OUT-                      N -> U904.OUT+                     
+     QW2       P -> U905.OUT-                      N -> U905.OUT+                     
+     QW3       P -> U906.OUT-                      N -> U906.OUT+                     
+     QW4       P -> U907.OUT-                      N -> U907.OUT+                     
+     REF_CLK   P -> U640.OUTP0                     N -> U640.OUTN0                    
+     SGN_I     P -> U908.OUT-                      N -> U908.OUT+                     
+     TXI0      P -> U740.IBBP                      N -> U740.IBBN                     
+     TXI1      P -> U740.IBBP                      N -> U740.IBBN                     
+     TXI2      P -> U740.IBBP                      N -> U740.IBBN                     
+     TXI3      P -> U740.IBBP                      N -> U740.IBBN                     
+     TXQ0      P -> U740.QBBP                      N -> U740.QBBN                     
+     TXQ1      P -> U740.QBBP                      N -> U740.QBBN                     
+     TXQ2      P -> U740.QBBP                      N -> U740.QBBN                     
+     TXQ3      P -> U740.QBBP                      N -> U740.QBBN                     
+pair_polarity: 26 pairs on J101 followed to their chips; 0 with a leg on the wrong pin
+
+exit=0

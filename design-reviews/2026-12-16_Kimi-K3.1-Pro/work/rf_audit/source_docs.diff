@@ -1,0 +1,60 @@
+diff --git a/docs/BRINGUP.md b/docs/BRINGUP.md
+index b3f9b5b..aaf87c4 100644
+--- a/docs/BRINGUP.md
++++ b/docs/BRINGUP.md
+@@ -136,6 +136,13 @@ carrier's 12 V now feeds the bus through U200.
+ | 11, 12 | the mast feeds' currents (ILM, 6.65 k) | none | 0 with the feeds off (their rest) |
+ | 13 to 15 | the PA's, the demodulator's and the oscillators' thermistors (10 k NTC under 10 k to the reference) | | about 1.24 V at 25 C, falling as they warm |
+ 
++- **VCXO control and rails**: the SPI driver must clamp the requested DAC8551 control voltage to **0.3 to 3.0 V,
++  inclusive**, before converting it to a code; the 3.3 V full-scale output is not a licence to use the ends of that
++  range. This is a driver requirement, not a claim that the firmware exists. Test the minimum and maximum settings
++  with a meter on VCXO_VC (telemetry channel 0 reads half), including attempts below 0.3 V and above 3.0 V, and
++  repeat with 3V3_A and 3V3_PLL_RX at their low and high rail limits. Confirm the TS5A3159 selection in both loop
++  modes. With the oscillators powered, the control must stay inside 0.3 to 3.0 V; power-up, shutdown and loop hold
++  must not overshoot 3.0 V or back-drive an off rail.
+ - **The fan** (J1400): on from power-up; writing GPIO0 low turns it off (DESIGN_NOTES.md 19.5).
+ 
+ ## 3. Each connector once
+diff --git a/docs/DESIGN_NOTES.md b/docs/DESIGN_NOTES.md
+index ae0ac96..613be87 100644
+--- a/docs/DESIGN_NOTES.md
++++ b/docs/DESIGN_NOTES.md
+@@ -209,12 +209,15 @@ opposing the other three would carry 12 to 21 mA for as long as the level is hel
+ 
+ **6.3 The divider and the trims.** From each joined node 174 ohm to the modulator's pin and 124 ohm from the pin to
+ ground. A DAC channel through about 900 ohm into each of the four pins adds the offset that puts the idle on +I and
+-trims the carrier leak on both axes: 46 uV a step. The corner of the 5 x 5 grid is then about -3 dBm at the
+-modulator's output, 8 dB under its compression (est, from its data sheet's -1.36 dBm at 1 V peak to peak).
++trims the carrier leak on both axes: 46 uV a step. Across the IBIS corners in 6.2, the 0.446 to 0.614 Vpp
++full differential swing puts the corner of the 5 x 5 grid at **-8.37 to -5.60 dBm at 5.8 GHz**, from the data
++sheet's -1.36 dBm at 1 Vpp differential and the as-laid 34.0 dB of gain after the modulator. These are static
++model levels, not a measured output-power guarantee.
+ 
+ **6.4 The gain after the modulator**: a step attenuator (the same PE43711 as the receiver's, which powers up at its
+-greatest attenuation), the PMA3-83LN+ as driver (20 dB), the PMA3-83MP+ (18 dB). +20 dBm at the jack needs about
+-13 dB set on the attenuator, and transmit power becomes a setting in 0.25 dB steps.
++greatest attenuation), the PMA3-83LN+ as driver (20 dB), the PMA3-83MP+ (18 dB). The same corners put +20 dBm at
++the jack with about **5.6 to 8.4 dB** set on the attenuator, not 13 dB. Start there and calibrate on each carrier
++with the self-test path; transmit power becomes a setting in 0.25 dB steps, never an assumed FPGA swing.
+ 
+ **6.5 What is known from the maker's guides, what is not, and the fallbacks on the same copper**
+ (`docs/research/PART_QUESTIONS_2.md` section 1).
+@@ -224,7 +227,7 @@ greatest attenuation), the PMA3-83LN+ as driver (20 dB), the PMA3-83MP+ (18 dB).
+   p. 132). A current source across its own 100 ohm is the model's source of about 86 ohm between the legs. For the
+   7 series the guide does not say, and the IBIS model is the only evidence.
+ * Because every pair is the same linear source, the five levels are equally spaced whatever that resistance is;
+-  what could differ on a real FPGA is the size of a level, and the transmit attenuator has 13 dB in hand for that.
++  what could differ on a real FPGA is the size of a level, and the transmit attenuator has several dB in hand for that.
+ * Nothing in the data sheets or guides speaks of several LVDS outputs joined, or of a common-mode load: "not
+   stated". An LVDS output's swing is specified only into 100 ohm across the pair (247 to 454 mV on UltraScale+,
+   to 600 mV on the 7 series). The first measurement on a carrier is five voltages with a meter.
+@@ -256,7 +259,7 @@ between them, on the back with no via, into four 68 ohm resistor arrays; 17.5, 1
+ The FPGA's driver is then the line's source termination, as its maker intends, and what is left is the driver's own
+ mismatch: 10 % for 2 ns with a 40 ohm leg, none with the 50 ohm UG571 implies (6.5). A 100 ohm resistor across each
+ pair at the modulator would remove that too and put every driver on its specified load, at the cost of half the level
+-(5 of the transmit attenuator's 13 dB in hand) and eight parts where there is no room: not fitted, and the first
++(about 6 dB of the transmit attenuator's range) and eight parts where there is no room: not fitted, and the first
+ thing to try if the measured steps overshoot. The legs and the network are alike and linear, so one pair switching
+ alone has the same shape as four.
+ 

@@ -1,0 +1,18 @@
+================ zcu102_j5_hpc0 (xczu9eg-ffvb1156-2-e) ================
+================ zcu102_j4_hpc1 (xczu9eg-ffvb1156-2-e) ================
+================ zc706_j37_hpc (xc7z045ffg900-2) ================
+================ zc706_j5_lpc (xc7z045ffg900-2) ================
+================ zedboard_lpc (xc7z020clg484-1) ================
+site zedboard_lpc part xc7z020clg484-1
+comparators to out0..3           slow corner 8.166 to 8.314 ns over 4 paths; fast corner 2.578 to 2.710 ns
+comparators to transmit pairs    slow corner 8.177 to 8.810 ns over 8 paths; fast corner 2.387 to 2.902 ns
+in0..1 to transmit pairs         slow corner 6.095 to 7.879 ns over 8 paths; fast corner 1.957 to 2.757 ns
+in0..1 to I pairs                slow corner 6.095 to 7.879 ns over 4 paths; fast corner 1.957 to 2.757 ns
+in0..1 to Q pairs                slow corner 6.298 to 7.625 ns over 4 paths; fast corner 2.066 to 2.701 ns
+
+  [fp_bit_drc.rpt]              Violations found: 1
+  [fp_bit_drc.rpt] | ZPS7-1 | Warning  | PS7 block required | 1          |
+  [fp_bit_drc.rpt] ZPS7-1#1 Warning
+  [full_io_drc.rpt]              Violations found: 1
+  [full_io_drc.rpt] | ZPS7-1 | Warning  | PS7 block required | 1          |
+  [full_io_drc.rpt] ZPS7-1#1 Warning

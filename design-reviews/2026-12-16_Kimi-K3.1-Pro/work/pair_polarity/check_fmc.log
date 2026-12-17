@@ -1,0 +1,8 @@
+UG1182 Figure A-1 positions 400 transcription disagreements 0
+VITA-transcription positions 160 used positions 71 pinout/model errors 0
+constraint errors 0
+{'site': 'ZCU102 HPC0 (J5)', 'family': 'HP, 1.8 V at most', 'vadj': '1.8 V', 'challenge_banks': [66], 'IN0_IN1_banks': [67], 'TXI_banks': [67], 'TXQ_banks': [67], 'xdc_entries': 46}
+{'site': 'ZCU102 HPC1 (J4)', 'family': 'HP, 1.8 V at most', 'vadj': '1.8 V', 'challenge_banks': [65], 'IN0_IN1_banks': [66], 'TXI_banks': [65], 'TXQ_banks': [67], 'xdc_entries': 41}
+{'site': 'ZC706 HPC (J37)', 'family': 'HR', 'vadj': '2.5 V', 'challenge_banks': [11], 'IN0_IN1_banks': [13], 'TXI_banks': [13], 'TXQ_banks': [13], 'xdc_entries': 46}
+{'site': 'ZC706 LPC (J5)', 'family': 'HR', 'vadj': '2.5 V', 'challenge_banks': [10], 'IN0_IN1_banks': [12], 'TXI_banks': [12], 'TXQ_banks': [12], 'xdc_entries': 46}
+{'site': 'ZedBoard LPC', 'family': 'HR', 'vadj': '2.5 V', 'challenge_banks': [34], 'IN0_IN1_banks': [35], 'TXI_banks': [35], 'TXQ_banks': [35], 'xdc_entries': 46}

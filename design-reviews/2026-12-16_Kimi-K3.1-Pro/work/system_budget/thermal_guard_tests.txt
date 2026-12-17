@@ -1,0 +1,180 @@
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/m24c02.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tps259470.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tps62933f.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tps7a47.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tps7a94.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_SON.pretty/Texas_DSC0010J.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tps7a20.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/lm27761.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_SON.pretty/Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74axc8t245.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74lvc1g06.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74lvc138a.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74lvc2g04.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74axc1t45.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/max2871.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tcxo25.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/vcxo25.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tlv3801.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/opa2388.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn65lvdt2.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74lvc1g3157.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sn74lvc1g17.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/cdclvd1204.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/dac8551.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/ts5a3159.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/adl5375.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_CSP.pretty/LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/pe43711.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/pma3_83ln.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/pma3_83mp.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/sky13370.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/hardware/lib/CostasLink-FMC.pretty/Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/ad8317.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/adl5380.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/ths4541.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/ad9251.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/dac60508.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/lmg1025.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_SON.pretty/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tca6408a.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tca4307.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/tca9555.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/parts/ads7953.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(path))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project/gen/lib.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='~/.local/kicad10/AppDir/share/kicad/footprints/Package_DFN_QFN.pretty/VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm.kicad_mod' mode='r' encoding='UTF-8'>
+  nums = {n for n in re.findall(r'\(pad "([^"]+)" ', open(f).read())}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_former_120mm_board_case_is_rejected (__main__.ThermalGuardTests.test_former_120mm_board_case_is_rejected) ... ok
+test_missing_heat_source_is_an_error (__main__.ThermalGuardTests.test_missing_heat_source_is_an_error) ... ok
+test_nonfinite_junction_is_an_error (__main__.ThermalGuardTests.test_nonfinite_junction_is_an_error) ... ok
+test_nonfinite_power_is_an_error (__main__.ThermalGuardTests.test_nonfinite_power_is_an_error) ... ok
+test_nonfinite_solution_is_an_error (__main__.ThermalGuardTests.test_nonfinite_solution_is_an_error) ... ok
+test_outside_case_exits_nonzero (__main__.ThermalGuardTests.test_outside_case_exits_nonzero) ... ok
+test_outside_heat_source_is_an_error (__main__.ThermalGuardTests.test_outside_heat_source_is_an_error) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.085s
+
+OK
+dissipated on the board: 1.00 W of 12.00 W in from 12 V
+
+still air, 25 C: the board 30.0 C mean, 30.0 C at its hottest (film 10.0 / 10.0 W/m2/K top / bottom)

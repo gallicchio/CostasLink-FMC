@@ -1,0 +1,249 @@
+
+NET REFIN_RX
+  C514.2                          100n
+  U500.29 REF_IN_29                MAX2871
+
+NET REFIN_TX
+  C534.2                          100n
+  U520.29 REF_IN_29                MAX2871
+
+NET RFA_P_RX
+  C515.1                          1p5
+  L501.2 2_2                      27n
+  U500.12 RFOUTA_P_12              MAX2871
+
+NET RFA_N_RX
+  C516.1                          1p5
+  L502.2 2_2                      27n
+  U500.13 RFOUTA_N_13              MAX2871
+
+NET RFA_P_TX
+  C535.1                          1p5
+  L521.2 2_2                      27n
+  U520.12 RFOUTA_P_12              MAX2871
+
+NET RFA_N_TX
+  C536.1                          1p5
+  L522.2 2_2                      27n
+  U520.13 RFOUTA_N_13              MAX2871
+
+NET NF_RX
+  C508.1                          1u
+  U500.19 NOISE_FILT_19            MAX2871
+
+NET BF_RX
+  C509.1                          1u
+  U500.23 BIAS_FILT_23             MAX2871
+
+NET REG_RX
+  C510.1                          1u
+  U500.24 REG_24                   MAX2871
+
+NET RSET_RX
+  R503.1                          5k1
+  U500.22 RSET_22                  MAX2871
+
+NET NF_TX
+  C528.1                          1u
+  U520.19 NOISE_FILT_19            MAX2871
+
+NET BF_TX
+  C529.1                          1u
+  U520.23 BIAS_FILT_23             MAX2871
+
+NET REG_TX
+  C530.1                          1u
+  U520.24 REG_24                   MAX2871
+
+NET RSET_TX
+  R523.1                          5k1
+  U520.22 RSET_22                  MAX2871
+
+NET RX_ANT
+  C1350.1                          100p
+  J1350.1 In_1                     SMA end launch
+  L1350.1 1_1                      6n8
+
+NET RX_IN
+  C1350.2                          100p
+  L811.1 1_1                      18n
+  R801.2                          1k
+  U810.2 RF-IN_2                  PMA3-83LN+
+
+NET RX_L_OUT
+  C813.1                          100p
+  L810.1 1_1                      39n
+  U810.8 RF-OUT_&_DC-IN_8         PMA3-83LN+
+
+NET RX_A1
+  C813.2                          100p
+  U820.5 RF1_5                    PE43711
+
+NET RX_A2
+  C822.1                          100p
+  U820.14 RF2_14                   PE43711
+
+NET RX_G_IN
+  C822.2                          100p
+  L831.1 1_1                      18n
+  U830.2 RF-IN_2                  PMA3-83LN+
+
+NET RX_G_OUT
+  C833.1                          100p
+  L830.1 1_1                      39n
+  U830.8 RF-OUT_&_DC-IN_8         PMA3-83LN+
+
+NET RX_DEM
+  C833.2                          100p
+  R835.1                          1k
+  T850.1 UNBAL_1                  HHM1907B1
+
+NET DEM_RFP
+  C850.2                          1p5
+  U850.22 RFIP_22                  ADL5380
+
+NET DEM_RFN
+  C851.2                          1p5
+  U850.21 RFIN_21                  ADL5380
+
+NET TX_MOD
+  C745.1                          100p
+  U740.16 RFOUT_16                 ADL5375-05
+
+NET TX_A1
+  C745.2                          100p
+  U750.5 RF1_5                    PE43711
+
+NET TX_A2
+  C752.1                          100p
+  U750.14 RF2_14                   PE43711
+
+NET TX_D_IN
+  C752.2                          100p
+  L761.1 1_1                      18n
+  U760.2 RF-IN_2                  PMA3-83LN+
+
+NET TX_D_OUT
+  C763.1                          100p
+  L760.1 1_1                      39n
+  U760.8 RF-OUT_&_DC-IN_8         PMA3-83LN+
+
+NET TX_P_IN
+  C763.2                          100p
+  C774.1                          0p3
+  U770.2 RF-IN_2                  PMA3-83MP+
+
+NET TX_P_OUT
+  C773.1                          100p
+  C775.1                          0p3 DNP
+  L770.1 1_1                      33n
+  U770.8 RF-OUT_&_VDD_8           PMA3-83MP+
+
+NET TX_ANT
+  C1300.2                          100p
+  J1300.1 In_1                     SMA end launch
+  L1300.1 1_1                      6n8
+
+NET PA_IADJ
+  R771.2                          3k48
+  R772.1                          1k
+  U770.12 Iadj_12                  PMA3-83MP+
+
+NET 5V5_GB_RX
+  C1391.1                          10u
+  C812.1                          4u7
+  C832.1                          4u7
+  FB1391.2                          600R
+  R810.1                          0R
+  R830.1                          0R
+
+NET 5V5_GB_TX
+  C1390.1                          10u
+  C762.1                          4u7
+  FB1390.2                          600R
+  R760.1                          0R
+
+NET 8V0_PA
+  C212.1                          22u
+  C213.1                          22u
+  R1236.1                          30k
+  R770.1                          0R
+  R771.1                          3k48
+  U210.1 OUT_1                    TPS7A4700
+  U210.20 OUT_20                   TPS7A4700
+  U210.3 SENSE_3                  TPS7A4700
+
+NET TCXO_OUT
+  U660.3 B1_3                     SN74LVC1G3157
+  Y600.3 OUT_3                    25 MHz TCXO, TC32H4
+
+NET VCXO_OUT
+  R611.1                          33R
+  U615.2 A_2                      SN74LVC1G17-Q1
+  Y610.3 OUT_3                    25 MHz VCXO, SX3V
+
+NET VCXO_VC
+  C611.1                          10n
+  R1220.1                          10k
+  R631.2                          100R
+  Y610.1 VC_1                     25 MHz VCXO, SX3V
+
+NET VC_DAC
+  U620.3 VFB_3                    DAC8551
+  U620.4 VOUT_4                   DAC8551
+  U630.3 NC_3                     TS5A3159A
+
+NET VREF_VC
+  C621.1                          1u
+  R620.2                          100R
+  U620.2 VREF_2                   DAC8551
+
+NET CLK0_DRV
+  R6400.1                          124R
+  U665.4 Y_4                      SN74LVC1G17-Q1
+
+NET CLK1_DRV
+  R6410.1                          124R
+  U615.4 Y_4                      SN74LVC1G17-Q1
+
+NET CLKIN0_P
+  C6400.2                          10n
+  R6402.2                          68R1
+  U640.6 INP0_6                   CDCLVD1204
+
+NET CLKIN1_P
+  C6410.2                          10n
+  R6412.2                          68R1
+  U640.3 INP1_3                   CDCLVD1204
+
+NET VAC_REF
+  C642.1                          100n
+  R6402.1                          68R1
+  R6412.1                          68R1
+  U640.4 INN1_4                   CDCLVD1204
+  U640.7 INN0_7                   CDCLVD1204
+  U640.8 VAC_REF_8                CDCLVD1204
+
+NET REF_CLK_P
+  J101.H04 CLK0_M2C_P_H04           ASP-134604-01
+  U640.9 OUTP0_9                  CDCLVD1204
+
+NET REF_CLK_N
+  J101.H05 CLK0_M2C_N_H05           ASP-134604-01
+  U640.10 OUTN0_10                 CDCLVD1204
+
+NET REFOUT_DRV
+  R670.1                          33R
+  U670.4 Y_4                      SN74LVC1G17-Q1
+
+NET REFOUT_JACK
+  J670.1 In_1                     SMA edge
+  R670.2                          33R
+
+NET REFIN_JACK
+  J650.1 In_1                     SMA edge
+  R650.1                          24R9
+
+NET REFIN_SQ
+  U651.5 R_5                      SN65LVDT2
+  U660.1 B2_1                     SN74LVC1G3157

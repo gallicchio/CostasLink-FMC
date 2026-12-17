@@ -1,0 +1,202 @@
+
+U200 | TPS259470A | CostasLink-FMC:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm | LCSC=C3662799, Sheetname=power: every rail from the 12 V bus
+     1 EN/UVLO_1                UV_20
+     2 OVLO_2                   JACK_GOOD
+     3 AUXOFF_3                 unconnected-(U200-AUXOFF-Pad3)
+     4 FLT_4                    FLT_20_N
+     5 IN_5                     12P0V
+     6 OUT_6                    12V_BUS
+     7 DVDT_7                   DVDT_20
+     8 GND_8                    GND
+     9 ILM_9                    ILM_20
+    10 ITIMER_10                ITIMER_20
+
+U300 | TPS7A2033 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C2862740, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_CMP
+     2 GND_2                    GND
+     3 EN_3                     CMP_EN
+     4 N/C_4                    unconnected-(U300-N{slash}C-Pad4)
+     5 OUT_5                    3V3_CMP
+
+FB1390 | 600R | Inductor_SMD:L_0603_1608Metric | Sheetname=the transmitter: FPGA to antenna
+     1                          5V5_SW
+     2                          5V5_GB_TX
+
+FB1391 | 600R | Inductor_SMD:L_0603_1608Metric | Sheetname=the receiver: antenna to comparators
+     1                          5V5_SW
+     2                          5V5_GB_RX
+
+U210 | TPS7A4700 | Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm | LCSC=C114839, Sheetname=power: every rail from the 12 V bus
+     1 OUT_1                    8V0_PA
+     2 NC_2                     unconnected-(U210-NC-Pad2)
+     3 SENSE_3                  8V0_PA
+     4 6P4V2_4                  unconnected-(U210-6P4V2-Pad4)
+     5 6P4V1_5                  GND
+     6 3P2V_6                   unconnected-(U210-3P2V-Pad6)
+     7 GND_7                    GND
+     8 1P6V_8                   unconnected-(U210-1P6V-Pad8)
+     9 0P8V_9                   unconnected-(U210-0P8V-Pad9)
+    10 0P4V_10                  unconnected-(U210-0P4V-Pad10)
+    11 0P2V_11                  GND
+    12 0P1V_12                  unconnected-(U210-0P1V-Pad12)
+    13 EN_13                    PA_EN
+    14 NR_14                    PA_NR
+    15 IN_15                    12V_PA
+    16 IN_16                    12V_PA
+    17 NC_17                    unconnected-(U210-NC-Pad17)
+    18 NC_18                    unconnected-(U210-NC-Pad18)
+    19 NC_19                    unconnected-(U210-NC-Pad19)
+    20 OUT_20                   8V0_PA
+    21 EP_21                    GND
+
+U220 | TPS7A9401 | Package_SON:Texas_DSC0010J | LCSC=C5220127, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     5V5_IN_RX
+     2 IN_2                     5V5_IN_RX
+     3 EN_UV_3                  EN_5V0_RX
+     4 PG_4                     RAILS_PG
+     5 FB_PG_5                  FB_5V0_RX
+     6 GND_6                    GND
+     7 NR/SS_7                  NR_5V0_RX
+     8 SNS_8                    5V0_RX
+     9 OUT_9                    5V0_RX
+    10 OUT_10                   5V0_RX
+    11 EP_11                    GND
+
+U230 | TPS7A9401 | Package_SON:Texas_DSC0010J | LCSC=C5220127, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     5V5_IN_TX
+     2 IN_2                     5V5_IN_TX
+     3 EN_UV_3                  EN_5V0_TX
+     4 PG_4                     RAILS_PG
+     5 FB_PG_5                  FB_5V0_TX
+     6 GND_6                    GND
+     7 NR/SS_7                  NR_5V0_TX
+     8 SNS_8                    5V0_TX
+     9 OUT_9                    5V0_TX
+    10 OUT_10                   5V0_TX
+    11 EP_11                    GND
+
+U240 | TPS7A9401 | Package_SON:Texas_DSC0010J | LCSC=C5220127, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     5V5_IN_A
+     2 IN_2                     5V5_IN_A
+     3 EN_UV_3                  EN_5V0_A
+     4 PG_4                     RAILS_PG
+     5 FB_PG_5                  FB_5V0_A
+     6 GND_6                    GND
+     7 NR/SS_7                  NR_5V0_A
+     8 SNS_8                    5V0_A
+     9 OUT_9                    5V0_A
+    10 OUT_10                   5V0_A
+    11 EP_11                    GND
+
+U250 | TPS7A9401 | Package_SON:Texas_DSC0010J | LCSC=C5220127, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_2V5
+     2 IN_2                     3V8_IN_2V5
+     3 EN_UV_3                  CMP_EN
+     4 PG_4                     RAILS_PG
+     5 FB_PG_5                  FB_2V5
+     6 GND_6                    GND
+     7 NR/SS_7                  NR_2V5
+     8 SNS_8                    2V5
+     9 OUT_9                    2V5
+    10 OUT_10                   2V5
+    11 EP_11                    GND
+
+U260 | TPS7A2033 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C2862740, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_PLL_RX
+     2 GND_2                    GND
+     3 EN_3                     3V8_IN_PLL_RX
+     4 N/C_4                    unconnected-(U260-N{slash}C-Pad4)
+     5 OUT_5                    3V3_PLL_RX
+
+U270 | TPS7A2033 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C2862740, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_PLL_TX
+     2 GND_2                    GND
+     3 EN_3                     3V8_IN_PLL_TX
+     4 N/C_4                    unconnected-(U270-N{slash}C-Pad4)
+     5 OUT_5                    3V3_PLL_TX
+
+U280 | TPS7A2033 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C2862740, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_A
+     2 GND_2                    GND
+     3 EN_3                     3V8_IN_A
+     4 N/C_4                    unconnected-(U280-N{slash}C-Pad4)
+     5 OUT_5                    3V3_A
+
+U290 | TPS7A2033 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C2862740, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_D
+     2 GND_2                    GND
+     3 EN_3                     3V8_IN_D
+     4 N/C_4                    unconnected-(U290-N{slash}C-Pad4)
+     5 OUT_5                    3V3_D
+
+U310 | TPS7A2018 | Package_TO_SOT_SMD:SOT-23-5 | LCSC=C963430, Sheetname=power: every rail from the 12 V bus
+     1 IN_1                     3V8_IN_ADC
+     2 GND_2                    GND
+     3 EN_3                     3V8_IN_ADC
+     4 N/C_4                    unconnected-(U310-N{slash}C-Pad4)
+     5 OUT_5                    1V8_ADC
+
+NET 5V5_SW
+  C323.1                          22u
+  C324.1                          22u
+  FB1160.1                          600R
+  FB1390.1                          600R
+  FB1391.1                          600R
+  FB22.1                          600R
+  FB23.1                          600R
+  FB24.1                          600R
+  L320.2 2_2                      4u7
+  R320.1                          59k0
+
+NET 3V8_SW
+  C333.1                          22u
+  C334.1                          22u
+  FB25.1                          600R
+  FB26.1                          600R
+  FB27.1                          600R
+  FB28.1                          600R
+  FB29.1                          600R
+  FB300.1                          600R
+  FB310.1                          600R
+  FB340.1                          600R
+  L330.2 2_2                      4u7
+  R330.1                          37k4
+
+NET 5V5_GB_TX
+  C1390.1                          10u
+  C762.1                          4u7
+  FB1390.2                          600R
+  R760.1                          0R
+
+NET 5V5_GB_RX
+  C1391.1                          10u
+  C812.1                          4u7
+  C832.1                          4u7
+  FB1391.2                          600R
+  R810.1                          0R
+  R830.1                          0R
+
+NET BIAS_U770
+  C770.1                          10p
+  C771.1                          1u
+  C772.1                          10u
+  L770.2 2_2                      33n
+  R770.2                          0R
+
+NET BIAS_U760
+  C760.1                          10p
+  C761.1                          10n
+  L760.2 2_2                      39n
+  R760.2                          0R
+
+NET BIAS_U810
+  C810.1                          10p
+  C811.1                          10n
+  L810.2 2_2                      39n
+  R810.2                          0R
+
+NET BIAS_U830
+  C830.1                          10p
+  C831.1                          10n
+  L830.2 2_2                      39n
+  R830.2                          0R

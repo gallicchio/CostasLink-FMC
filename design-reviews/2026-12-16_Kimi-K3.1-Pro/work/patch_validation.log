@@ -1,0 +1,180 @@
+$ git clone -q --no-hardlinks ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/project ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/work/big/tmp/validate-qhob2tty/project
+$ git rev-parse HEAD
+f66d640b4baf992861307cdad44cf1e63ec03880
+
+== RF01-tx-attenuation-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF01-tx-attenuation-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF01-tx-attenuation-doc.patch
+ docs/DESIGN_NOTES.md |   15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF01-tx-attenuation-doc.patch
+
+== IO-documentation-init-trim.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/IO-documentation-init-trim.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/IO-documentation-init-trim.patch
+ docs/BRINGUP.md                 |    4 ++++
+ docs/DESIGN_NOTES.md            |    7 ++++---
+ docs/INTERFACES.md              |    6 ++++--
+ docs/REVA_ROWS.md               |    2 +-
+ docs/research/PART_WITNESSES.md |    2 +-
+ gen/blocks2.py                  |   12 ++++++------
+ gen/fmc_pins.py                 |    6 ++++--
+ gen/sch_blocks.py               |    2 +-
+ gen/sheet_adc.py                |    3 ++-
+ gen/sheet_dac.py                |    3 ++-
+ tools/compare_parts.py          |    3 ++-
+ 11 files changed, 31 insertions(+), 19 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/IO-documentation-init-trim.patch
+
+== B4-pockels-safety-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-pockels-safety-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-pockels-safety-doc.patch
+ docs/EXPERIMENT_SETUP.md |   24 ++++++++++++++++++++++++
+ docs/OPTICS_IO.md        |    9 +++++++++
+ 2 files changed, 33 insertions(+)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-pockels-safety-doc.patch
+
+== B4-sync-equation-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-sync-equation-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-sync-equation-doc.patch
+ docs/EXPERIMENT_SETUP.md |    4 ++--
+ docs/SYNCHRONIZATION.md  |    8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/B4-sync-equation-doc.patch
+
+== DNP-remove-paste.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/DNP-remove-paste.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/DNP-remove-paste.patch
+ gen/board.py |    9 +++++++++
+ 1 file changed, 9 insertions(+)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/DNP-remove-paste.patch
+
+== E4-stack-metadata.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E4-stack-metadata.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E4-stack-metadata.patch
+ gen/board.py |   11 ++++++++---
+ gen/stack.py |   57 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 65 insertions(+), 3 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E4-stack-metadata.patch
+
+== E5-fiducial-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E5-fiducial-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E5-fiducial-doc.patch
+ docs/ORDER_NOTES.md |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E5-fiducial-doc.patch
+
+== E6-final-checks-exit-status.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-final-checks-exit-status.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-final-checks-exit-status.patch
+ tools/final_checks.py |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-final-checks-exit-status.patch
+
+== E6-release-failure-gates.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-release-failure-gates.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-release-failure-gates.patch
+ mfg/make_release.py   |    4 +++-
+ tools/final_checks.py |    2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/E6-release-failure-gates.patch
+
+== G1-rail-drop-comment.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G1-rail-drop-comment.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G1-rail-drop-comment.patch
+ tools/rail_drop.py |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G1-rail-drop-comment.patch
+
+== G3-thermal-finite-guard.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G3-thermal-finite-guard.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G3-thermal-finite-guard.patch
+ sim/thermal.py |   19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/G3-thermal-finite-guard.patch
+
+== MC-assembly-pg-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/MC-assembly-pg-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/MC-assembly-pg-doc.patch
+ PLAN.md             |    4 ++--
+ docs/ORDER_NOTES.md |    1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/MC-assembly-pg-doc.patch
+
+== P10-ads7953-supply.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P10-ads7953-supply.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P10-ads7953-supply.patch
+ gen/blocks2.py |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P10-ads7953-supply.patch
+
+== P3-mast-ovlo.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P3-mast-ovlo.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P3-mast-ovlo.patch
+ gen/blocks2.py |    2 +-
+ gen/model.py   |    4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P3-mast-ovlo.patch
+
+== P6-startup-out-off.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P6-startup-out-off.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P6-startup-out-off.patch
+ gen/build_model.py |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P6-startup-out-off.patch
+
+== P9-jack-uvlo-doc-model.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P9-jack-uvlo-doc-model.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P9-jack-uvlo-doc-model.patch
+ gen/blocks.py        |    2 +-
+ docs/DESIGN_NOTES.md |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/P9-jack-uvlo-doc-model.patch
+
+== PP02-zedboard-vadj-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/PP02-zedboard-vadj-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/PP02-zedboard-vadj-doc.patch
+ README.md                  |    2 +-
+ docs/BRINGUP.md            |    6 ++++--
+ docs/research/FMC_FACTS.md |    4 ++++
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/PP02-zedboard-vadj-doc.patch
+
+== RF08-vcxo-clamp-doc.patch ==
+$ git apply --check ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF08-vcxo-clamp-doc.patch
+$ git apply --stat ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF08-vcxo-clamp-doc.patch
+ docs/BRINGUP.md |    7 +++++++
+ 1 file changed, 7 insertions(+)
+$ git apply ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Kimi-K3.1-Pro/patches/RF08-vcxo-clamp-doc.patch
+$ git diff --check
+$ git diff --name-only
+PLAN.md
+README.md
+docs/BRINGUP.md
+docs/DESIGN_NOTES.md
+docs/EXPERIMENT_SETUP.md
+docs/INTERFACES.md
+docs/OPTICS_IO.md
+docs/ORDER_NOTES.md
+docs/REVA_ROWS.md
+docs/SYNCHRONIZATION.md
+docs/research/FMC_FACTS.md
+docs/research/PART_WITNESSES.md
+gen/blocks.py
+gen/blocks2.py
+gen/board.py
+gen/build_model.py
+gen/fmc_pins.py
+gen/model.py
+gen/sch_blocks.py
+gen/sheet_adc.py
+gen/sheet_dac.py
+gen/stack.py
+mfg/make_release.py
+sim/thermal.py
+tools/compare_parts.py
+tools/final_checks.py
+tools/rail_drop.py
+PASS: rebased documentation contains both TX corrections and all initialization/VADJ/VCXO instructions.
+
+PASS: 18 patches applied to f66d640; 27 changed files; AST parsed 15 Python files; diff check passed.

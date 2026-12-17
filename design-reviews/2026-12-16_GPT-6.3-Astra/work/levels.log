@@ -1,0 +1,59 @@
+Including 41 uA sourcing per modulator input and 909 ohm to ideal trim
+ZCU102 and Kria K26 (UltraScale+ HP bank, 1.8 V, LVDS)
+col 1 Vtrim 0.0 Vpin 0.3192/0.4277/0.5345, diff step 107.63 mV Imax 5.04 mA, pilot trim 1.410
+col 1 Vtrim 0.5 Vpin 0.3581/0.4666/0.5734, diff step 107.61 mV Imax 5.00 mA, pilot trim 1.410
+col 1 Vtrim 2.5 Vpin 0.5139/0.6224/0.7290, diff step 107.54 mV Imax 4.80 mA, pilot trim 1.409
+col 1 Vtrim 5.0 Vpin 0.7086/0.8171/0.9235, diff step 107.45 mV Imax 4.56 mA, pilot trim 1.408
+1V mean trims, delta 1.408 V; idle common 0.5056 V
+ 3x3 peak V 0.2430, idealized modulator -7.63 dBm, needed attenuation for 20 dBm 6.40
+ 5x5 peak V 0.3896, idealized modulator -3.53 dBm, needed attenuation for 20 dBm 10.50
+col 2 Vtrim 0.0 Vpin 0.3094/0.4239/0.5347, diff step 112.66 mV Imax 4.96 mA, pilot trim 1.470
+col 2 Vtrim 0.5 Vpin 0.3484/0.4630/0.5736, diff step 112.61 mV Imax 4.91 mA, pilot trim 1.470
+col 2 Vtrim 2.5 Vpin 0.5048/0.6193/0.7294, diff step 112.33 mV Imax 4.72 mA, pilot trim 1.466
+col 2 Vtrim 5.0 Vpin 0.7002/0.8147/0.9240, diff step 111.90 mV Imax 4.48 mA, pilot trim 1.460
+1V mean trims, delta 1.460 V; idle common 0.5020 V
+ 3x3 peak V 0.2553, idealized modulator -7.20 dBm, needed attenuation for 20 dBm 6.83
+ 5x5 peak V 0.4070, idealized modulator -3.15 dBm, needed attenuation for 20 dBm 10.88
+col 3 Vtrim 0.0 Vpin 0.3254/0.4283/0.5312, diff step 102.92 mV Imax 5.06 mA, pilot trim 1.352
+col 3 Vtrim 0.5 Vpin 0.3642/0.4672/0.5701, diff step 102.93 mV Imax 5.01 mA, pilot trim 1.352
+col 3 Vtrim 2.5 Vpin 0.5195/0.6225/0.7254, diff step 102.93 mV Imax 4.81 mA, pilot trim 1.352
+col 3 Vtrim 5.0 Vpin 0.7137/0.8167/0.9195, diff step 102.92 mV Imax 4.57 mA, pilot trim 1.352
+1V mean trims, delta 1.352 V; idle common 0.5060 V
+ 3x3 peak V 0.2321, idealized modulator -8.02 dBm, needed attenuation for 20 dBm 6.01
+ 5x5 peak V 0.3728, idealized modulator -3.91 dBm, needed attenuation for 20 dBm 10.12
+ZC706 and ZedBoard (7 series HR bank, 2.5 V, LVDS_25)
+col 1 Vtrim 0.0 Vpin 0.3435/0.4779/0.6088, diff step 132.65 mV Imax 6.33 mA, pilot trim 1.742
+col 1 Vtrim 0.5 Vpin 0.3823/0.5168/0.6476, diff step 132.61 mV Imax 6.29 mA, pilot trim 1.741
+col 1 Vtrim 2.5 Vpin 0.5378/0.6722/0.8027, diff step 132.46 mV Imax 6.09 mA, pilot trim 1.739
+col 1 Vtrim 5.0 Vpin 0.7322/0.8665/0.9967, diff step 132.26 mV Imax 5.85 mA, pilot trim 1.736
+1V mean trims, delta 1.736 V; idle common 0.5556 V
+ 3x3 peak V 0.2992, idealized modulator -5.82 dBm, needed attenuation for 20 dBm 8.21
+ 5x5 peak V 0.4799, idealized modulator -1.72 dBm, needed attenuation for 20 dBm 12.31
+col 2 Vtrim 0.0 Vpin 0.3534/0.4830/0.6036, diff step 125.08 mV Imax 5.77 mA, pilot trim 1.637
+col 2 Vtrim 0.5 Vpin 0.3925/0.5220/0.6425, diff step 124.99 mV Imax 5.72 mA, pilot trim 1.636
+col 2 Vtrim 2.5 Vpin 0.5487/0.6779/0.7980, diff step 124.67 mV Imax 5.51 mA, pilot trim 1.632
+col 2 Vtrim 5.0 Vpin 0.7440/0.8728/0.9925, diff step 124.26 mV Imax 5.26 mA, pilot trim 1.626
+1V mean trims, delta 1.626 V; idle common 0.5610 V
+ 3x3 peak V 0.2816, idealized modulator -6.35 dBm, needed attenuation for 20 dBm 7.68
+ 5x5 peak V 0.4519, idealized modulator -2.24 dBm, needed attenuation for 20 dBm 11.79
+col 3 Vtrim 0.0 Vpin 0.3249/0.4676/0.6083, diff step 141.71 mV Imax 7.10 mA, pilot trim 1.868
+col 3 Vtrim 0.5 Vpin 0.3636/0.5063/0.6470, diff step 141.69 mV Imax 7.05 mA, pilot trim 1.867
+col 3 Vtrim 2.5 Vpin 0.5185/0.6612/0.8017, diff step 141.62 mV Imax 6.85 mA, pilot trim 1.867
+col 3 Vtrim 5.0 Vpin 0.7121/0.8547/0.9952, diff step 141.54 mV Imax 6.61 mA, pilot trim 1.865
+1V mean trims, delta 1.865 V; idle common 0.5450 V
+ 3x3 peak V 0.3197, idealized modulator -5.24 dBm, needed attenuation for 20 dBm 8.79
+ 5x5 peak V 0.5131, idealized modulator -1.14 dBm, needed attenuation for 20 dBm 12.89
+Approx aligned CW or peak vector. No DSA attenuation, gain referenced to 450 ohm output load
+dBm -75 dem input dBm -39.43 extrapolating even above compression: single-leg peak mV 5.95, ADC differential mV 4.56 top-8 steps 0.58
+dBm -65 dem input dBm -29.43 extrapolating even above compression: single-leg peak mV 18.82, ADC differential mV 14.41 top-8 steps 1.84
+dBm -55 dem input dBm -19.43 extrapolating even above compression: single-leg peak mV 59.51, ADC differential mV 45.55 top-8 steps 5.83
+dBm -50 dem input dBm -14.43 extrapolating even above compression: single-leg peak mV 105.83, ADC differential mV 81.01 top-8 steps 10.37
+dBm -40 dem input dBm -4.43 extrapolating even above compression: single-leg peak mV 334.66, ADC differential mV 256.16 top-8 steps 32.79
+dBm -35 dem input dBm 0.57 extrapolating even above compression: single-leg peak mV 595.12, ADC differential mV 455.53 top-8 steps 58.31
+dBm -30 dem input dBm 5.57 extrapolating even above compression: single-leg peak mV 1058.29, ADC differential mV 810.05 top-8 steps 103.69
+dBm -15 dem input dBm 20.57 extrapolating even above compression: single-leg peak mV 5951.23, ADC differential mV 4555.26 top-8 steps 583.07
+Rice two-pole Gaussian upcrossings at four boundaries. ENBW, f_rms, one/h z: 257605929.55178714 332219806.754504 7.641503891500917
+grid 3 SNR single-axis reference dB 30.744565291587843 w/ENBW 31.843823888517683 raw crossings/h if posted is actual arm SNR 99.47568265843309
+ranges km, subtracting ENBW increment from 45 dB 2.103 0.455 0.755 4.708 6.65
+grid 5 SNR single-axis reference dB 34.864463452996944 w/ENBW 35.96372204992679 raw crossings/h if posted is actual arm SNR 194.35215415946132
+ranges km, subtracting ENBW increment from 45 dB 1.309 0.283 0.47 2.93 4.138

@@ -1,0 +1,59 @@
+rx GHz, gain dB, group delay ns [[ 5.    35.576  0.847]
+ [ 5.2   35.265  0.837]
+ [ 5.5   34.941  0.81 ]
+ [ 5.8   35.567  0.865]
+ [ 6.    36.05   0.914]]
+tx GHz, gain dB, group delay ns [[ 5.    33.686  0.968]
+ [ 5.2   34.07   0.99 ]
+ [ 5.5   35.278  1.17 ]
+ [ 5.8   34.029  1.029]
+ [ 6.    34.214  1.101]]
+joined section 24 mm 35.1 ohms, pin {'overshoot_pct': 10.1, 'settles_ns': 2.02} RF {'overshoot_pct': 10.1, 'settles_ns': 2.07}
+joined section 24 mm 50.5 ohms, pin {'overshoot_pct': 14.1, 'settles_ns': 1.99} RF {'overshoot_pct': 10.1, 'settles_ns': 2.02}
+joined section 75 mm 35.1 ohms, pin {'overshoot_pct': 17.9, 'settles_ns': 2.0} RF {'overshoot_pct': 15.6, 'settles_ns': 2.06}
+joined section 75 mm 50.5 ohms, pin {'overshoot_pct': 30.1, 'settles_ns': 1.88} RF {'overshoot_pct': 27.4, 'settles_ns': 1.86}
+joined section 81 mm 35.1 ohms, pin {'overshoot_pct': 18.0, 'settles_ns': 2.0} RF {'overshoot_pct': 16.2, 'settles_ns': 2.05}
+joined section 81 mm 50.5 ohms, pin {'overshoot_pct': 30.2, 'settles_ns': 1.88} RF {'overshoot_pct': 28.2, 'settles_ns': 1.87}
+carrier mm per leg 40 subtotal excluding FPGA 6.117000000000001 ZCU scaled 8.637 9.199000000000002 slow 10.717
+carrier mm per leg 80 subtotal excluding FPGA 6.6850000000000005 ZCU scaled 9.205 9.767 slow 11.285
+FSPL 107.71634309314211 RF in dBm -39.716343093142115 arm noise 200 MHz -87.98970004336019 two-pole equivalent MHz 257.6059295517871 noise increment dB 1.0992585969298398
+4 tails, 400 M comparisons/s, sigma for one/h 7.274687916867618
+3 levels: peak/step dB 7.060388605993414 halfstep/rms at posted limit 7.0137547209763955 false/h 6.681772340293741 dB for 1/hour 30.3172758569282 if per axis noise -3 dB 27.30697590028839
+  cable/boost dB 0.7 0 posted/corrected (same scalar convention, ENBW adjusted) km 2.6 2.209
+  cable/boost dB 14 0 posted/corrected (same scalar convention, ENBW adjusted) km 0.562 0.478
+  cable/boost dB 9.6 0 posted/corrected (same scalar convention, ENBW adjusted) km 0.933 0.793
+  cable/boost dB 0.7 7 posted/corrected (same scalar convention, ENBW adjusted) km 5.821 4.945
+  cable/boost dB 0.7 10 posted/corrected (same scalar convention, ENBW adjusted) km 8.222 6.985
+5 levels: peak/step dB 11.180286767402514 halfstep/rms at posted limit 6.917603504214019 false/h 13.229215507045453 dB for 1/hour 34.437174018337295 if per axis noise -3 dB 31.426874061697486
+  cable/boost dB 0.7 0 posted/corrected (same scalar convention, ENBW adjusted) km 1.641 1.375
+  cable/boost dB 14 0 posted/corrected (same scalar convention, ENBW adjusted) km 0.355 0.297
+  cable/boost dB 9.6 0 posted/corrected (same scalar convention, ENBW adjusted) km 0.589 0.493
+  cable/boost dB 0.7 7 posted/corrected (same scalar convention, ENBW adjusted) km 3.673 3.077
+  cable/boost dB 0.7 10 posted/corrected (same scalar convention, ENBW adjusted) km 5.188 4.347
+TX port -> matched U780.2, matched U780.4 -> equivalent RX port.
+GHz / pickoff dB / injection dB / sum dB / +20 dBm -> RX-equiv dBm assuming 24 or 18 dB isolation
+Last two columns only extrapolations >5.85 GHz; no switch re-reflections modelled.
+[[  4.9  -23.94 -23.93 -47.87 -51.87 -45.87]
+ [  4.95 -23.91 -23.89 -47.81 -51.81 -45.81]
+ [  5.   -23.89 -23.86 -47.75 -51.75 -45.75]
+ [  5.05 -23.88 -23.84 -47.71 -51.71 -45.71]
+ [  5.1  -23.87 -23.82 -47.69 -51.69 -45.69]
+ [  5.15 -23.87 -23.8  -47.67 -51.67 -45.67]
+ [  5.2  -23.88 -23.79 -47.67 -51.67 -45.67]
+ [  5.25 -23.9  -23.78 -47.68 -51.68 -45.68]
+ [  5.3  -23.92 -23.77 -47.69 -51.69 -45.69]
+ [  5.35 -23.95 -23.77 -47.72 -51.72 -45.72]
+ [  5.4  -23.98 -23.77 -47.75 -51.75 -45.75]
+ [  5.45 -24.02 -23.77 -47.79 -51.79 -45.79]
+ [  5.5  -24.06 -23.77 -47.83 -51.83 -45.83]
+ [  5.55 -24.1  -23.78 -47.87 -51.87 -45.87]
+ [  5.6  -24.14 -23.78 -47.92 -51.92 -45.92]
+ [  5.65 -24.19 -23.78 -47.96 -51.96 -45.96]
+ [  5.7  -24.23 -23.78 -48.01 -52.01 -46.01]
+ [  5.75 -24.27 -23.77 -48.04 -52.04 -46.04]
+ [  5.8  -24.32 -23.76 -48.08 -52.08 -46.08]
+ [  5.85 -24.36 -23.75 -48.11 -52.11 -46.11]
+ [  5.9  -24.39 -23.73 -48.13 -52.13 -46.13]
+ [  5.95 -24.43 -23.71 -48.14 -52.14 -46.14]
+ [  6.   -24.46 -23.68 -48.14 -52.14 -46.14]]
+Estimate of arm rejection at 500 MHz -10.372630399932635

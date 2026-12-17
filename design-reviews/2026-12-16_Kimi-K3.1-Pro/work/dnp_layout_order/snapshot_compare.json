@@ -1,0 +1,13 @@
+{
+ "committed_sha256": "d93a02b63b81f76737931898810298eafd4a6c6cf2bacb9d190beb5178eb600d",
+ "snapshot_sha256": "3eb66445dcc9043207c8e6c1c8b812d928828f516996e931e74f83cdf07e9dc0",
+ "translation_removed_mm": [25.0, 25.0],
+ "segment_count_each": 9995,
+ "via_count_each": 2973,
+ "pad_count_each": 3080,
+ "residual_segments": 3,
+ "residual_vias": 2,
+ "residual_pads": 4,
+ "residual_max_coordinate_difference_mm": 0.0001,
+ "note": "Residuals are KiCad serialization rounding, not design changes."
+}

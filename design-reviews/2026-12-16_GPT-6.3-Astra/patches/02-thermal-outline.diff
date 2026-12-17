@@ -1,0 +1,96 @@
+diff --git a/sim/thermal.py b/sim/thermal.py
+index 887b2c4..b970178 100644
+--- a/sim/thermal.py
++++ b/sim/thermal.py
+@@ -34,7 +34,6 @@ ROOT = os.path.dirname(HERE)
+ sys.path.insert(0, os.path.join(ROOT, "gen"))
+ sys.path.insert(0, os.path.join(ROOT, "mfg"))
+ 
+-W, H = 120.0, 68.5                  # mm, the board (gen/stack.py's outline)
+ CELL = 0.5
+ K_CU, K_FR4 = 390.0, 0.30           # W/m/K
+ T_PCB = 1.6e-3
+@@ -129,8 +128,7 @@ def dissipation(jack=None, pa=None):
+ 
+ 
+ def board_parts(pcb=None):
+-    """{ref: (x0, x1, y0, y1) of its pads in mm from the board's top-left corner, the number of vias in its largest
+-    pad (its paddle)}"""
++    """Plate dimensions and {ref: (x0, x1, y0, y1, vias in largest pad)}, in mm from the board's top left."""
+     import footprint_check as FC
+     B = FC.read_board_full(pcb or os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
+     xs = [x for e in B["edges"] for x, _ in e]
+@@ -156,11 +154,12 @@ def board_parts(pcb=None):
+                 n += 1
+         out[f["ref"]] = (min(x for x, _ in pts) - ox, max(x for x, _ in pts) - ox,
+                          min(y for _, y in pts) - oy, max(y for _, y in pts) - oy, n)
+-    return out
++    return (max(xs) - ox, max(ys) - oy), out
+ 
+ 
+-def air(case, tm, ta):
++def air(case, tm, ta, size):
+     """(h_top, h_bottom) in W/m2/K at the plate's mean temperature tm, C: convection plus radiation"""
++    W, H = size
+     Tf = 273.15 + (tm + ta) / 2
+     k, nu, al, pr = 0.0263 + 7.6e-5 * (Tf - 300), 1.57e-5 + 9.6e-8 * (Tf - 300), 2.22e-5 + 1.35e-7 * (Tf - 300), 0.71
+     dT = max(tm - ta, 0.5)
+@@ -180,17 +179,20 @@ def air(case, tm, ta):
+     return top + rtop, bot + rbot, tc
+ 
+ 
+-def solve(P, parts, case, ta):
++def solve(P, parts, case, ta, size):
++    W, H = size
+     nx, ny = int(round(W / CELL)), int(round(H / CELL))
+     G = sum(K_CU * t * f for t, f in LAYERS) + K_FR4 * T_PCB      # W/K per square
+     A = (CELL * 1e-3) ** 2
+     q = np.zeros((ny, nx))
+     for ref, w in P.items():
+-        if ref not in parts or w <= 0:
++        if w <= 0:
+             continue
+         x0, x1, y0, y1, _ = parts[ref]
+         i0, i1 = max(0, int(x0 / CELL)), min(nx - 1, int(x1 / CELL))
+         j0, j1 = max(0, int(y0 / CELL)), min(ny - 1, int(y1 / CELL))
++        if i0 > i1 or j0 > j1:
++            raise ValueError("%s outside %.1f x %.1f mm thermal plate" % (ref, W, H))
+         q[j0:j1 + 1, i0:i1 + 1] += w / ((i1 - i0 + 1) * (j1 - j0 + 1))
+     idx = np.arange(nx * ny).reshape(ny, nx)
+     rows, cols, vals = [], [], []
+@@ -202,7 +204,7 @@ def solve(P, parts, case, ta):
+     Lap = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nx * ny, nx * ny))
+     tm = ta + 30.0
+     for _ in range(8):
+-        ht, hb, tc = air(case, tm, ta)
++        ht, hb, tc = air(case, tm, ta, size)
+         M = Lap + sp.identity(nx * ny, format="csr") * ((ht + hb) * A)
+         T = spla.spsolve(M.tocsc(), q.ravel() + (ht * ta + hb * tc) * A).reshape(ny, nx)
+         if abs(T.mean() - tm) < 0.05:
+@@ -214,10 +216,10 @@ def solve(P, parts, case, ta):
+ def junctions(T, P, parts):
+     out = []
+     for ref, (th, kind, tjmax, tbmax, what) in THETA.items():
+-        if ref not in parts:
+-            continue
+         x0, x1, y0, y1, nv = parts[ref]
+         tb = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1].mean()
++        if not np.isfinite(tb):
++            raise ValueError("no finite board temperature at %s" % ref)
+         w = P.get(ref, 0.0)
+         rp = VIA_TO_PLANES / nv if nv else NO_VIA            # the paddle (or ground lead) to the planes
+         if kind == "lead":                                    # the maker rates the lead: it sits above the plate
+@@ -249,10 +251,11 @@ def main():
+         for ref, w in sorted(P.items(), key=lambda kv: -kv[1]):
+             if w >= 0.03:
+                 print("  %-6s %-22s %.3f W" % (ref, c.parts[ref].value[:22] if ref in c.parts else "?", w))
+-    parts = board_parts(a.pcb)
++    size, parts = board_parts(a.pcb)
++    print("thermal plate: %.1f x %.1f mm" % size)
+     worst = []
+     for name, v, ta in CASES:
+-        T, (ht, hb) = solve(P, parts, v, ta)
++        T, (ht, hb) = solve(P, parts, v, ta, size)
+         print("\n%s: the board %.1f C mean, %.1f C at its hottest (film %.1f / %.1f W/m2/K top / bottom)"
+               % (name, T.mean(), T.max(), ht, hb))
+         for ref, what, w, nv, tb, tj, tjmax, tbmax in junctions(T, P, parts):

@@ -1,0 +1,4 @@
+ZIP members match plot directory: 18
+{'ProjectId': {'Name': 'CostasLink-FMC', 'GUID': '436f7374-6173-44c6-996e-6b2d464d432e', 'Revision': 'B'}, 'Size': {'X': 168.1, 'Y': 68.6}, 'LayerNumber': 8, 'BoardThickness': 1.6, 'Finish': 'None'}
+stack [('F.Cu', 0.035), ('F.Cu/In1.Cu', 0.1857), ('In1.Cu', 0.035), ('In1.Cu/In2.Cu', 0.1857), ('In2.Cu', 0.035), ('In2.Cu/In3.Cu', 0.1857), ('In3.Cu', 0.035), ('In3.Cu/In4.Cu', 0.1857), ('In4.Cu', 0.035), ('In4.Cu/In5.Cu', 0.1857), ('In5.Cu', 0.035), ('In5.Cu/In6.Cu', 0.1857), ('In6.Cu', 0.035), ('In6.Cu/B.Cu', 0.1857), ('B.Cu', 0.035)]
+profile [(0.0, 68.5, 168.0, 68.5, 0.1), (0.0, 0.0, 0.0, 68.5, 0.1), (168.0, 68.5, 168.0, 0.0, 0.1), (168.0, 0.0, 0.0, 0.0, 0.1)]

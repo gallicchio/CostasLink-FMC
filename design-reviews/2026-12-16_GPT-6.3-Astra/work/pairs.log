@@ -1,0 +1,41 @@
+pair        length leg to leg              delay  vias  layers (mm), coupled; nearest other copper, mm of the pair with it within 0.25 mm; its vias' farthest ground via
+IW1        17.79 mm   0.000 mm   0.00 ps    106 ps    1   F 14.4 + B 3.3, 81 %; 0.28 mm (IW2_P), 0.0 mm; 0.8 mm
+IW2        18.34 mm   0.000 mm   0.00 ps    109 ps    1   F 13.7 + B 4.6, 80 %; 0.18 mm (GND), 0.2 mm; 1.2 mm
+IW3        13.97 mm   0.000 mm   0.00 ps     83 ps    1   F 11.3 + B 2.7, 75 %; 0.19 mm (GND), 0.8 mm; 1.7 mm
+IW4        15.51 mm   0.000 mm   0.00 ps     92 ps    1   F 12.2 + B 3.3, 78 %; 0.17 mm (SGN_I_P), 0.5 mm; 1.2 mm
+QW1        13.21 mm   0.000 mm   0.00 ps     78 ps    1   F 10.5 + B 2.7, 74 %; 0.18 mm (GND), 0.9 mm; 1.2 mm
+QW2        16.27 mm   0.000 mm   0.00 ps     97 ps    1   F 12.9 + B 3.3, 79 %; 0.19 mm (GND), 0.2 mm; 1.2 mm
+QW3        18.34 mm   0.000 mm   0.00 ps    109 ps    1   F 13.7 + B 4.7, 80 %; 0.19 mm (GND), 0.3 mm; 1.2 mm
+QW4        15.48 mm   0.000 mm   0.00 ps     92 ps    1   F 13.6 + B 1.9, 78 %; 0.19 mm (GND), 0.8 mm; 1.2 mm
+SGN_I      11.36 mm   0.000 mm   0.00 ps     68 ps    1   F 9.1 + B 2.3, 68 %; 0.19 mm (GND), 0.4 mm; 1.1 mm
+IN2        81.55 mm   0.006 mm   0.04 ps    575 ps    2   In2 80.3 + F 1.2, 97 %; 0.12 mm (N2V5), 0.7 mm; 1.3 mm; a 1.1 mm stub off N
+IN3       113.13 mm   0.011 mm   0.08 ps    798 ps    2   In2 111.9 + F 1.2, 98 %; 0.13 mm (GND), 2.2 mm; 1.4 mm; a 1.1 mm stub off N
+IN0        18.55 mm   0.000 mm   0.00 ps    110 ps    1   F 16.7 + B 1.9, 81 %; 0.18 mm (GND), 1.2 mm; 1.3 mm; a 1.1 mm stub off N
+IN1        20.72 mm   0.000 mm   0.00 ps    123 ps    1   F 17.8 + B 2.9, 83 %; 0.19 mm (GND), 0.2 mm; 1.2 mm; a 1.1 mm stub off N
+TXI0       56.21 mm   0.000 mm   0.00 ps    334 ps    0   B 56.2, 96 %; 0.26 mm (GND), 0.0 mm; no via
+TXI1       60.33 mm   0.000 mm   0.00 ps    358 ps    0   B 60.3, 96 %; 0.13 mm (MAST_RX_EN), 2.9 mm; no via
+TXI2       53.70 mm   0.000 mm   0.00 ps    319 ps    0   B 53.7, 97 %; 0.30 mm (TXI3_N), 0.0 mm; no via
+TXI3       55.10 mm   0.000 mm   0.00 ps    327 ps    0   B 55.1, 96 %; 0.26 mm (GND), 0.0 mm; no via
+TXQ0       59.13 mm   0.000 mm   0.00 ps    351 ps    0   B 59.1, 96 %; 0.20 mm (GND), 0.2 mm; no via
+TXQ1       61.81 mm   0.000 mm   0.00 ps    367 ps    0   B 61.8, 91 %; 0.26 mm (TX_ENABLE), 0.0 mm; no via
+TXQ2       53.20 mm   0.000 mm   0.00 ps    316 ps    0   B 53.2, 97 %; 0.29 mm (MOSI), 0.0 mm; no via
+TXQ3       54.60 mm   0.000 mm   0.00 ps    324 ps    0   B 54.6, 96 %; 0.26 mm (GND), 0.0 mm; no via
+REF_CLK    15.97 mm   0.000 mm   0.00 ps     95 ps    0   B 16.0, 90 %; 0.45 mm (CLK0_LINE), 0.0 mm; no via
+IN5        75.63 mm   0.006 mm   0.04 ps    533 ps    2   In5 74.4 + F 1.2, 97 %; 0.20 mm (IN3_D), 0.7 mm; 1.3 mm; a 1.1 mm stub off N
+IN4        61.42 mm   0.012 mm   0.08 ps    433 ps    2   In2 60.2 + F 1.2, 96 %; 0.13 mm (3V3_D), 2.4 mm; 1.3 mm; a 1.1 mm stub off N
+IN6        94.83 mm   0.013 mm   0.09 ps    669 ps    2   In2 93.6 + F 1.2, 98 %; 0.14 mm (3V3_PLL_TX), 1.2 mm; 1.3 mm; a 1.1 mm stub off N
+DEM_I      98.45 mm   0.000 mm   0.00 ps    694 ps    2   In2 96.2 + F 2.2, 97 %; 0.26 mm (IN2_N), 0.0 mm; 1.1 mm
+DEM_Q      95.64 mm   0.000 mm   0.00 ps    674 ps    2   In2 93.4 + F 2.2, 97 %; 0.16 mm (TH_QW2), 0.6 mm; 1.3 mm
+ADC_A     inside: 15.12 mm, 0.401 mm between the legs, 93 % coupled; nearest other copper 0.32 mm (GND), 0.0 mm of the pair with it within 0.25 mm
+ADC_B     inside: 14.91 mm, 0.170 mm between the legs, 93 % coupled; nearest other copper 0.32 mm (GND), 0.0 mm of the pair with it within 0.25 mm
+the transmit pairs, connector to resistor array: 8 pairs, 316 to 367 ps (51 ps between the first and the last); legs within 0.000 mm
+the window comparators' pairs: 8 pairs, 78 to 109 ps (30 ps between the first and the last); legs within 0.000 mm
+the sign comparator's pair: 1 pairs, 68 to 68 ps (0 ps between the first and the last); legs within 0.000 mm
+the inputs' pairs: 7 pairs, 110 to 798 ps (688 ps between the first and the last); legs within 0.013 mm
+the demodulator's I and Q: 2 pairs, 674 to 694 ps (20 ps between the first and the last); legs within 0.000 mm
+the reference clock to the carrier: 1 pairs, 95 to 95 ps (0 ps between the first and the last); legs within 0.000 mm
+LO_TX     its two legs, synthesizer pin to mixer pin: 7.12 and 7.15 mm of copper, 0.024 mm between them (0.1 ps, 0.3 degrees of 5.8 GHz)
+LO_RX     its two legs, synthesizer pin to mixer pin: 4.32 and 4.31 mm of copper, 0.017 mm between them (0.1 ps, 0.2 degrees of 5.8 GHz)
+   TXI_JN at (85.55, 34.65): 2.51 mm from ground: by design, the transmit I axis's joined node at the modulator: its two vias' nearest ground via is 2.5 and 2.8 mm away, the modulator's pocket having no room within 2.4 mm (the generator looks that far); at the modulator's 750 MHz the extra return is under a twentieth of a wavelength (rev B, build/routeB5)
+return vias: 88 vias of RF and fast nets, 0 without a ground via within 1.5 mm (RF) or 2.5 mm (fast, pulse lines)
+27 pairs, 27 laid as pairs (one layer set, equal vias, legs within 0.10 mm, 60 % or more coupled); 2 LOs, 2 with equal legs

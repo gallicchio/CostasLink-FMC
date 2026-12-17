@@ -1,0 +1,334 @@
+{
+  "holes": [
+    {
+      "reference": "H7",
+      "board_mm": [
+        104.5,
+        50.5
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 5.575,
+          "reference": "C260",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 5.887022,
+          "reference": "C1165",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 6.105,
+          "reference": "U260",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 6.607118,
+          "reference": "C1162",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 6.696903,
+          "reference": "FB26",
+          "side": "F.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H1",
+      "board_mm": [
+        10.9,
+        65.75
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 2.705,
+          "reference": "J101",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 3.320257,
+          "reference": "R101",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.378023,
+          "reference": "FB300",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 4.416487,
+          "reference": "C642",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 6.629171,
+          "reference": "R281",
+          "side": "B.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H5",
+      "board_mm": [
+        164.5,
+        13.0
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 3.53,
+          "reference": "J1300",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 3.53,
+          "reference": "J1300",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.955,
+          "reference": "J650",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 7.084767,
+          "reference": "C1300",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 7.200806,
+          "reference": "R775",
+          "side": "F.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H3",
+      "board_mm": [
+        65.5,
+        63.25
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 3.310023,
+          "reference": "D1217",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.595,
+          "reference": "C1021",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 3.775,
+          "reference": "C252",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.905,
+          "reference": "U1020",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 4.478376,
+          "reference": "R1028",
+          "side": "F.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H2",
+      "board_mm": [
+        10.9,
+        2.75
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 2.705,
+          "reference": "J101",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 3.784562,
+          "reference": "R401",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 4.114819,
+          "reference": "C400",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 5.55205,
+          "reference": "R200",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 6.375096,
+          "reference": "R103",
+          "side": "B.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H4",
+      "board_mm": [
+        65.5,
+        6.7
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 6.384301,
+          "reference": "R1203",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 6.455,
+          "reference": "RN721",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 6.458254,
+          "reference": "RN700",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 6.608193,
+          "reference": "C1202",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 6.661306,
+          "reference": "C1043",
+          "side": "F.Cu"
+        }
+      ]
+    },
+    {
+      "reference": "H6",
+      "board_mm": [
+        164.5,
+        55.5
+      ],
+      "pads": [
+        {
+          "drill_mm": [
+            2.7,
+            2.7
+          ],
+          "size_mm": [
+            4.6,
+            4.6
+          ],
+          "net": "GND"
+        }
+      ],
+      "nearest_courtyard_bboxes": [
+        {
+          "distance_mm": 3.215128,
+          "reference": "L1351",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.53,
+          "reference": "J1350",
+          "side": "B.Cu"
+        },
+        {
+          "distance_mm": 3.53,
+          "reference": "J1350",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.58583,
+          "reference": "C1351",
+          "side": "F.Cu"
+        },
+        {
+          "distance_mm": 3.935,
+          "reference": "J670",
+          "side": "F.Cu"
+        }
+      ]
+    }
+  ],
+  "long_edge_courtyard_crossings": []
+}

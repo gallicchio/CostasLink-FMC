@@ -1,0 +1,27 @@
+diff --git a/gen/board.py b/gen/board.py
+index 95b2655..0b250be 100644
+--- a/gen/board.py
++++ b/gen/board.py
+@@ -1137,6 +1137,14 @@ def verify_connector(fps):
+     return probs
+ 
+ 
++def remove_paste(fp):
++    for pad in fp.Pads():
++        layers = pad.GetLayerSet()
++        layers.RemoveLayer(pcbnew.F_Paste)
++        layers.RemoveLayer(pcbnew.B_Paste)
++        pad.SetLayerSet(layers)
++
++
+ def main():
+     t0 = time.time()
+     args = sys.argv[1:]
+@@ -1163,6 +1171,7 @@ def main():
+             fp.SetDNP(True)
+             fp.SetExcludedFromPosFiles(True)
+             fp.SetExcludedFromBOM(True)
++            remove_paste(fp)                        # an unpopulated place gets no stencil paste
+         parts[ref] = Part(ref, d, fp)
+         fps[ref] = fp
+     pl = Placer(data, parts)

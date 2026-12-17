@@ -1,0 +1,27 @@
+diff --git a/tools/launch_check.py b/tools/launch_check.py
+index be40615..a15a3cf 100644
+--- a/tools/launch_check.py
++++ b/tools/launch_check.py
+@@ -87,7 +87,10 @@ def board_pads(pcb):
+     bottom edge: the release plots with the drill origin at the bottom-left corner, gen/board.setup)."""
+     sys.path.insert(0, os.path.join(ROOT, "sim", "aslaid"))
+     import geom as G
+-    import floorplan as F
++    sys.path.insert(0, os.path.join(ROOT, "mfg"))
++    import footprint_check as FC
++    from release_checks import to_cpl
++    aux = FC.read_board_full(pcb)["aux"]
+     B = G.load(pcb)
+     out = []
+     for p in B["pad"]:
+@@ -95,8 +98,8 @@ def board_pads(pcb):
+         # the pad's extent on the board: its size turned by its own absolute angle (until rev B the angle relative to
+         # its footprint, right for the near-square 0402 pads and wrong for the 1206 terminations at 270 degrees)
+         w, h = (p["sx"], p["sy"]) if abs(round(p["ang"] / 90)) % 2 == 0 else (p["sy"], p["sx"])
+-        out.append((p["ref"], p["num"], p["x"], F.W - p["y"], w, h, p["net"], p["layers"], p["drill"], str(fpid),
+-                    fx, F.W - fy, rot))
++        out.append((p["ref"], p["num"], *to_cpl(p["x"], p["y"], aux), w, h, p["net"], p["layers"], p["drill"], str(fpid),
++                    *to_cpl(fx, fy, aux), rot))
+     return out
+ 
+ 

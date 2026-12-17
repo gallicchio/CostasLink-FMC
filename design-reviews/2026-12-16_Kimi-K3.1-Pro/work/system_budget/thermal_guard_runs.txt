@@ -1,0 +1,141 @@
+dissipated on the board: 10.14 W of 11.68 W in from 12 V
+  U850   ADL5380                1.220 W
+  U770   PMA3-83MP+             1.152 W
+  U740   ADL5375-05             0.966 W
+  U210   TPS7A4700              0.583 W
+  U320   TPS62933F              0.410 W
+  U500   MAX2871                0.403 W
+  U520   MAX2871                0.403 W
+  U330   TPS62933F              0.401 W
+  U250   TPS7A9401              0.359 W
+  U760   PMA3-83LN+             0.331 W
+  U810   PMA3-83LN+             0.331 W
+  U830   PMA3-83LN+             0.331 W
+  U220   TPS7A9401              0.215 W
+  U310   TPS7A2018              0.210 W
+  U230   TPS7A9401              0.188 W
+  U910   AD9251-80              0.163 W
+  U640   CDCLVD1204             0.148 W
+  L320   4u7                    0.136 W
+  L330   4u7                    0.133 W
+  U200   TPS259470A             0.102 W
+  U240   TPS7A9401              0.102 W
+  U300   TPS7A2033              0.088 W
+  U270   TPS7A2033              0.084 W
+  U260   TPS7A2033              0.084 W
+  U1160  TPS7A9401              0.083 W
+  U790   AD8317                 0.073 W
+  U840   AD8317                 0.073 W
+  U900   TLV3801                0.066 W
+  U901   TLV3801                0.066 W
+  U902   TLV3801                0.066 W
+  U903   TLV3801                0.066 W
+  U904   TLV3801                0.066 W
+  U905   TLV3801                0.066 W
+  U906   TLV3801                0.066 W
+  U907   TLV3801                0.066 W
+  U908   TLV3801                0.066 W
+  U860   THS4541                0.052 W
+  U870   THS4541                0.052 W
+  U650   TLV3801                0.050 W
+  U1000  TLV3801                0.050 W
+  U1010  TLV3801                0.050 W
+  U1020  TLV3801                0.050 W
+  U1030  TLV3801                0.050 W
+  U1040  TLV3801                0.050 W
+  U1050  TLV3801                0.050 W
+  U1060  TLV3801                0.050 W
+  Y690   80 MHz 1.8 V           0.045 W
+  U340   LM27761                0.030 W
+
+still air, 25 C: the board 64.8 C mean, 96.5 C at its hottest (film 15.3 / 9.0 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead  110.1 C (limit 85)  junction 163.4 C (limit 150)  OVER
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead   93.0 C (limit 105)  junction 108.5 C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead   82.0 C (limit 105)  junction  97.5 C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead   86.0 C (limit 105)  junction 101.6 C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  82.6 C (limit 85)  junction  90.7 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board  85.6 C (limit 85)  junction  90.2 C (limit 150)  OVER
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  78.6 C (limit 85)  junction  80.0 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  79.2 C (limit 85)  junction  81.0 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board  90.6 C             junction  97.6 C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board  81.5 C             junction  85.6 C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board  86.3 C             junction  89.9 C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  55.7 C             junction  57.6 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  58.6 C             junction  65.5 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board  85.9 C             junction  93.7 C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board  83.1 C             junction  90.8 C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  58.2 C             junction  69.5 C (limit 125)
+
+still air, 40 C (a closed box): the board 77.7 C mean, 108.7 C at its hottest (film 16.0 / 10.0 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead  122.2 C (limit 85)  junction 175.6 C (limit 150)  OVER
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead  105.2 C (limit 105)  junction 120.7 C (limit 150)  OVER
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead   94.2 C (limit 105)  junction 109.7 C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead   98.3 C (limit 105)  junction 113.9 C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  95.1 C (limit 85)  junction 103.2 C (limit 150)  OVER
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board  98.0 C (limit 85)  junction 102.6 C (limit 150)  OVER
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  91.1 C (limit 85)  junction  92.4 C (limit 150)  OVER
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  91.6 C (limit 85)  junction  93.4 C (limit 150)  OVER
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board 102.8 C             junction 109.8 C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board  93.8 C             junction  97.9 C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board  98.6 C             junction 102.2 C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  69.0 C             junction  71.0 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  71.8 C             junction  78.6 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board  98.1 C             junction 106.0 C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board  95.4 C             junction 103.1 C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  71.3 C             junction  82.6 C (limit 125)
+
+1 m/s, 25 C: the board 57.8 C mean, 86.8 C at its hottest (film 15.9 / 15.6 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead  100.3 C (limit 85)  junction 153.7 C (limit 150)  OVER
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead   83.4 C (limit 105)  junction  99.0 C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead   72.6 C (limit 105)  junction  88.1 C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead   76.9 C (limit 105)  junction  92.5 C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  74.0 C (limit 85)  junction  82.2 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board  76.8 C (limit 85)  junction  81.4 C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  70.1 C (limit 85)  junction  71.4 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  70.6 C (limit 85)  junction  72.4 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board  81.0 C             junction  88.0 C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board  72.5 C             junction  76.6 C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board  77.1 C             junction  80.7 C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  50.5 C             junction  52.5 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  52.9 C             junction  59.7 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board  76.4 C             junction  84.3 C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board  73.8 C             junction  81.5 C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  52.2 C             junction  63.6 C (limit 125)
+
+2 m/s, 25 C: the board 52.4 C mean, 79.1 C at its hottest (film 19.8 / 19.5 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead   92.7 C (limit 85)  junction 146.0 C (limit 150)  OVER
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead   76.0 C (limit 105)  junction  91.5 C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead   65.3 C (limit 105)  junction  80.8 C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead   69.9 C (limit 105)  junction  85.5 C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  67.4 C (limit 85)  junction  75.5 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board  69.9 C (limit 85)  junction  74.5 C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  63.4 C (limit 85)  junction  64.8 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  64.0 C (limit 85)  junction  65.8 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board  73.5 C             junction  80.5 C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board  65.6 C             junction  69.7 C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board  69.9 C             junction  73.4 C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  46.5 C             junction  48.4 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  48.5 C             junction  55.3 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board  69.1 C             junction  76.9 C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board  66.6 C             junction  74.3 C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  47.7 C             junction  59.0 C (limit 125)
+
+3 m/s, 25 C: the board 49.5 C mean, 74.8 C at its hottest (film 22.7 / 22.4 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead   88.3 C (limit 85)  junction 141.7 C (limit 150)  OVER
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead   71.7 C (limit 105)  junction  87.3 C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead   61.2 C (limit 105)  junction  76.7 C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead   65.9 C (limit 105)  junction  81.5 C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  63.6 C (limit 85)  junction  71.8 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board  66.0 C (limit 85)  junction  70.7 C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  59.7 C (limit 85)  junction  61.0 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  60.3 C (limit 85)  junction  62.1 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board  69.2 C             junction  76.2 C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board  61.7 C             junction  65.8 C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board  65.8 C             junction  69.3 C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  44.4 C             junction  46.3 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  46.1 C             junction  53.0 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board  64.9 C             junction  72.8 C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board  62.5 C             junction  70.2 C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  45.3 C             junction  56.6 C (limit 125)
+
+thermal: over in: still air, 25 C U770; still air, 25 C U740; still air, 40 C (a closed box) U770; still air, 40 C (a closed box) U760; still air, 40 C (a closed box) U850; still air, 40 C (a closed box) U740; still air, 40 C (a closed box) U500; still air, 40 C (a closed box) U520; 1 m/s, 25 C U770; 2 m/s, 25 C U770; 3 m/s, 25 C U770

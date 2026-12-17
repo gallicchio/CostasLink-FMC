@@ -1,0 +1,54 @@
+[
+ {
+  "net": "TXQ_JN",
+  "mm": 74.5,
+  "z0": 35.1,
+  "at_the_pin": {
+   "overshoot_pct": 17.8,
+   "settles_ns": 2.0
+  },
+  "after_750_MHz": {
+   "overshoot_pct": 15.5,
+   "settles_ns": 2.06
+  }
+ },
+ {
+  "net": "TXQ_JP",
+  "mm": 75.9,
+  "z0": 35.1,
+  "at_the_pin": {
+   "overshoot_pct": 17.9,
+   "settles_ns": 2.0
+  },
+  "after_750_MHz": {
+   "overshoot_pct": 15.7,
+   "settles_ns": 2.06
+  }
+ },
+ {
+  "net": "TXI_JN",
+  "mm": 80.5,
+  "z0": 35.1,
+  "at_the_pin": {
+   "overshoot_pct": 18.0,
+   "settles_ns": 2.0
+  },
+  "after_750_MHz": {
+   "overshoot_pct": 16.2,
+   "settles_ns": 2.06
+  }
+ },
+ {
+  "net": "TXI_JP",
+  "mm": 81.0,
+  "z0": 35.1,
+  "at_the_pin": {
+   "overshoot_pct": 18.0,
+   "settles_ns": 2.0
+  },
+  "after_750_MHz": {
+   "overshoot_pct": 16.2,
+   "settles_ns": 2.05
+  }
+ }
+]

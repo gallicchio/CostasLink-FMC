@@ -1,0 +1,55 @@
+diff --git a/sim/thermal.py b/sim/thermal.py
+index 887b2c4..4b6da80 100644
+--- a/sim/thermal.py
++++ b/sim/thermal.py
+@@ -34,7 +34,7 @@ ROOT = os.path.dirname(HERE)
+ sys.path.insert(0, os.path.join(ROOT, "gen"))
+ sys.path.insert(0, os.path.join(ROOT, "mfg"))
+ 
+-W, H = 120.0, 68.5                  # mm, the board (gen/stack.py's outline)
++W, H = 168.0, 68.5                  # mm, the board (gen/stack.py's outline)
+ CELL = 0.5
+ K_CU, K_FR4 = 390.0, 0.30           # W/m/K
+ T_PCB = 1.6e-3
+@@ -186,11 +186,22 @@ def solve(P, parts, case, ta):
+     A = (CELL * 1e-3) ** 2
+     q = np.zeros((ny, nx))
+     for ref, w in P.items():
+-        if ref not in parts or w <= 0:
++        if not math.isfinite(w):
++            raise ValueError("thermal: heat source %s has non-finite power %r" % (ref, w))
++        if w <= 0:
+             continue
++        if ref not in parts:
++            raise ValueError("thermal: heat source %s has no placed pads" % ref)
+         x0, x1, y0, y1, _ = parts[ref]
++        if not all(math.isfinite(v) for v in (x0, x1, y0, y1)):
++            raise ValueError("thermal: heat source %s has non-finite bounds" % ref)
++        if x0 < 0 or y0 < 0 or x1 > W or y1 > H or x1 < x0 or y1 < y0:
++            raise ValueError("thermal: heat source %s outside the %.1f x %.1f mm board: %s" %
++                             (ref, W, H, (x0, x1, y0, y1)))
+         i0, i1 = max(0, int(x0 / CELL)), min(nx - 1, int(x1 / CELL))
+         j0, j1 = max(0, int(y0 / CELL)), min(ny - 1, int(y1 / CELL))
++        if i0 > i1 or j0 > j1:
++            raise ValueError("thermal: heat source %s covers no board cells" % ref)
+         q[j0:j1 + 1, i0:i1 + 1] += w / ((i1 - i0 + 1) * (j1 - j0 + 1))
+     idx = np.arange(nx * ny).reshape(ny, nx)
+     rows, cols, vals = [], [], []
+@@ -205,6 +216,8 @@ def solve(P, parts, case, ta):
+         ht, hb, tc = air(case, tm, ta)
+         M = Lap + sp.identity(nx * ny, format="csr") * ((ht + hb) * A)
+         T = spla.spsolve(M.tocsc(), q.ravel() + (ht * ta + hb * tc) * A).reshape(ny, nx)
++        if not np.isfinite(T).all():
++            raise FloatingPointError("thermal: non-finite board temperature at %.1f C ambient" % ta)
+         if abs(T.mean() - tm) < 0.05:
+             break
+         tm = T.mean()
+@@ -256,6 +269,8 @@ def main():
+         print("\n%s: the board %.1f C mean, %.1f C at its hottest (film %.1f / %.1f W/m2/K top / bottom)"
+               % (name, T.mean(), T.max(), ht, hb))
+         for ref, what, w, nv, tb, tj, tjmax, tbmax in junctions(T, P, parts):
++            if not all(math.isfinite(x) for x in (w, tb, tj)):
++                raise FloatingPointError("thermal: non-finite result for %s" % ref)
+             bad = tj > tjmax - 10 or (tbmax is not None and tb > tbmax)
+             if bad:
+                 worst.append((name, ref))

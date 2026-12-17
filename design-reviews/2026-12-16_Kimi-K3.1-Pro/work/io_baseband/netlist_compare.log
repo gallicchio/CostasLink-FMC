@@ -1,0 +1,2 @@
+Compared 843 model components and 2766 exported pin nodes
+PASS: every model component value and every model pin matches the exported netlist

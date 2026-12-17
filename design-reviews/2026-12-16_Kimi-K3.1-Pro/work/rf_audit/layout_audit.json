@@ -1,0 +1,3319 @@
+{
+  "lambda20_mm": 1.4173166494467062,
+  "rf_net_count": 39,
+  "matching_to_ic": [
+    {
+      "part": "L811",
+      "pad": "1",
+      "net": "RX_IN",
+      "target": "U810.2",
+      "fitted": true,
+      "track_mm": 2.2906464880670456,
+      "centre_distance_mm": 2.0328817304508946
+    },
+    {
+      "part": "L831",
+      "pad": "1",
+      "net": "RX_G_IN",
+      "target": "U830.2",
+      "fitted": true,
+      "track_mm": 2.270687551679514,
+      "centre_distance_mm": 2.0328817304508693
+    },
+    {
+      "part": "L761",
+      "pad": "1",
+      "net": "TX_D_IN",
+      "target": "U760.2",
+      "fitted": true,
+      "track_mm": 2.350531113006063,
+      "centre_distance_mm": 1.730131859136765
+    },
+    {
+      "part": "C774",
+      "pad": "1",
+      "net": "TX_P_IN",
+      "target": "U770.2",
+      "fitted": true,
+      "track_mm": 2.350531113006063,
+      "centre_distance_mm": 1.7136018353164741
+    },
+    {
+      "part": "C775",
+      "pad": "1",
+      "net": "TX_P_OUT",
+      "target": "U770.8",
+      "fitted": false,
+      "track_mm": 1.8817396519542764,
+      "centre_distance_mm": 1.6717300170781273
+    },
+    {
+      "part": "L810",
+      "pad": "1",
+      "net": "RX_L_OUT",
+      "target": "U810.8",
+      "fitted": true,
+      "track_mm": 2.340550593550827,
+      "centre_distance_mm": 1.7301332419793407
+    },
+    {
+      "part": "L830",
+      "pad": "1",
+      "net": "RX_G_OUT",
+      "target": "U830.8",
+      "fitted": true,
+      "track_mm": 2.3605128530068695,
+      "centre_distance_mm": 1.7301324024481577
+    },
+    {
+      "part": "L760",
+      "pad": "1",
+      "net": "TX_D_OUT",
+      "target": "U760.8",
+      "fitted": true,
+      "track_mm": 1.8817396519542764,
+      "centre_distance_mm": 1.6883738478192596
+    },
+    {
+      "part": "L770",
+      "pad": "1",
+      "net": "TX_P_OUT",
+      "target": "U770.8",
+      "fitted": true,
+      "track_mm": 3.2970342957508483,
+      "centre_distance_mm": 3.108281277490828
+    },
+    {
+      "part": "C1350",
+      "pad": "2",
+      "net": "RX_IN",
+      "target": "U810.2",
+      "fitted": true,
+      "track_mm": 4.227543338533534,
+      "centre_distance_mm": 4.222500000000025
+    },
+    {
+      "part": "C813",
+      "pad": "2",
+      "net": "RX_A1",
+      "target": "U820.5",
+      "fitted": true,
+      "track_mm": 1.7375000000000114,
+      "centre_distance_mm": 1.737499999999983
+    },
+    {
+      "part": "C822",
+      "pad": "2",
+      "net": "RX_G_IN",
+      "target": "U830.2",
+      "fitted": true,
+      "track_mm": 2.9991910168489304,
+      "centre_distance_mm": 2.992500000000007
+    },
+    {
+      "part": "C833",
+      "pad": "2",
+      "net": "RX_DEM",
+      "target": "T850.1",
+      "fitted": true,
+      "track_mm": 8.934216650849576,
+      "centre_distance_mm": 8.92999900000001
+    },
+    {
+      "part": "C850",
+      "pad": "2",
+      "net": "DEM_RFP",
+      "target": "U850.22",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6390412593952464
+    },
+    {
+      "part": "C851",
+      "pad": "2",
+      "net": "DEM_RFN",
+      "target": "U850.21",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6390412593952464
+    },
+    {
+      "part": "C515",
+      "pad": "2",
+      "net": "LO_RX_N",
+      "target": "U850.10",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6390412593952464
+    },
+    {
+      "part": "C516",
+      "pad": "2",
+      "net": "LO_RX_P",
+      "target": "U850.9",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6390412593952464
+    },
+    {
+      "part": "C535",
+      "pad": "2",
+      "net": "LO_TX_N",
+      "target": "U740.4",
+      "fitted": true,
+      "track_mm": 4.463078935296622,
+      "centre_distance_mm": 2.838256742262921
+    },
+    {
+      "part": "C536",
+      "pad": "2",
+      "net": "LO_TX_P",
+      "target": "U740.3",
+      "fitted": true,
+      "track_mm": 4.3430834122715645,
+      "centre_distance_mm": 4.077793405139721
+    },
+    {
+      "part": "L501",
+      "pad": "2",
+      "net": "RFA_P_RX",
+      "target": "U500.12",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6902311232491238
+    },
+    {
+      "part": "L502",
+      "pad": "2",
+      "net": "RFA_N_RX",
+      "target": "U500.13",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6902311232491238
+    },
+    {
+      "part": "L521",
+      "pad": "2",
+      "net": "RFA_P_TX",
+      "target": "U520.12",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.5625719983411872
+    },
+    {
+      "part": "L522",
+      "pad": "2",
+      "net": "RFA_N_TX",
+      "target": "U520.13",
+      "fitted": true,
+      "track_mm": null,
+      "centre_distance_mm": 1.6138870003813646
+    }
+  ],
+  "rf_shunt_grounds": [
+    {
+      "part": "C774",
+      "rf_net": "TX_P_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        172.404999,
+        32.885
+      ],
+      "centre_mm": 0.7945116676304957,
+      "edge_mm": 0.48451166763049575,
+      "return_nH": 0.1591832563405323,
+      "return_model": "pour to vias 0.79/1.40/1.55 mm off (centre)"
+    },
+    {
+      "part": "C775",
+      "rf_net": "TX_P_OUT",
+      "fitted": false,
+      "ground_pad_xy": [
+        178.114999,
+        32.885
+      ],
+      "centre_mm": 0.6350000000000051,
+      "edge_mm": 0.3250000000000051,
+      "return_nH": 0.10996554354493637,
+      "return_model": "pour to vias 0.64/0.78/1.32 mm off (centre)"
+    },
+    {
+      "part": "L761",
+      "rf_net": "TX_D_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        162.794999,
+        32.91
+      ],
+      "centre_mm": 0.7707942721641122,
+      "edge_mm": 0.4507942721641122,
+      "return_nH": 0.1429518722635743,
+      "return_model": "pour to vias 0.77/1.34/1.41 mm off (centre)"
+    },
+    {
+      "part": "L811",
+      "rf_net": "RX_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        182.815,
+        85.589999
+      ],
+      "centre_mm": 0.6450010000000077,
+      "edge_mm": 0.3250010000000077,
+      "return_nH": 0.10722786941390242,
+      "return_model": "pour to vias 0.65/0.78/1.42 mm off (centre)"
+    },
+    {
+      "part": "L831",
+      "rf_net": "RX_G_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        164.734999,
+        85.589999
+      ],
+      "centre_mm": 0.6450010000000077,
+      "edge_mm": 0.3250010000000077,
+      "return_nH": 0.10658439425435909,
+      "return_model": "pour to vias 0.65/0.80/1.34 mm off (centre)"
+    },
+    {
+      "part": "R790",
+      "rf_net": "TXDET_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        188.838716,
+        49.49
+      ],
+      "centre_mm": 0.6450000000000031,
+      "edge_mm": 0.3250000000000031,
+      "return_nH": 0.09437695973729178,
+      "return_model": "pour to vias 0.65/0.66/0.90 mm off (centre)"
+    },
+    {
+      "part": "R840",
+      "rf_net": "RXDET_IN",
+      "fitted": true,
+      "ground_pad_xy": [
+        143.74,
+        90.65
+      ],
+      "centre_mm": 0.6450000000000102,
+      "edge_mm": 0.3250000000000102,
+      "return_nH": 0.11431960416617919,
+      "return_model": "pour to vias 0.65/0.77/1.49 mm off (centre)"
+    }
+  ],
+  "choke_cold_ends": [
+    {
+      "part": "L1300",
+      "rf_net": "TX_ANT",
+      "cold_net": "MTX_RF",
+      "cold_xy": [
+        187.335,
+        29.09
+      ],
+      "nearest_caps_mm": [
+        [
+          1.3081540243125,
+          "C1301"
+        ]
+      ],
+      "cold_via_mm": null
+    },
+    {
+      "part": "L1301",
+      "rf_net": "MTX_RF",
+      "cold_net": "MTX_FEED",
+      "cold_xy": [
+        182.91361600000002,
+        27.246426
+      ],
+      "nearest_caps_mm": [
+        [
+          21.70991451187744,
+          "C1302"
+        ]
+      ],
+      "cold_via_mm": 1.4750000000000227
+    },
+    {
+      "part": "L1350",
+      "rf_net": "RX_ANT",
+      "cold_net": "MRX_RF",
+      "cold_xy": [
+        187.335,
+        85.589999
+      ],
+      "nearest_caps_mm": [
+        [
+          1.3081530583872873,
+          "C1351"
+        ]
+      ],
+      "cold_via_mm": null
+    },
+    {
+      "part": "L1351",
+      "rf_net": "MRX_RF",
+      "cold_net": "MRX_FEED",
+      "cold_xy": [
+        183.22500000000002,
+        82.15
+      ],
+      "nearest_caps_mm": [
+        [
+          14.889746848055776,
+          "C1352"
+        ]
+      ],
+      "cold_via_mm": 1.6087650543196086
+    },
+    {
+      "part": "L501",
+      "rf_net": "RFA_P_RX",
+      "cold_net": "3V3_PLL_RX",
+      "cold_xy": [
+        144.71499999999997,
+        76.0
+      ],
+      "nearest_caps_mm": [
+        [
+          1.7476683452794832,
+          "C502"
+        ],
+        [
+          4.776829650393628,
+          "C501"
+        ],
+        [
+          5.655065477046599,
+          "C505"
+        ],
+        [
+          6.443201843804032,
+          "C261"
+        ]
+      ],
+      "cold_via_mm": 0.6949999999999648
+    },
+    {
+      "part": "L502",
+      "rf_net": "RFA_N_RX",
+      "cold_net": "3V3_PLL_RX",
+      "cold_xy": [
+        149.28500000000003,
+        76.0
+      ],
+      "nearest_caps_mm": [
+        [
+          1.754055058908907,
+          "C505"
+        ],
+        [
+          3.181785013033562,
+          "C506"
+        ],
+        [
+          3.4008418075529443,
+          "C504"
+        ],
+        [
+          4.145265371481055,
+          "C503"
+        ]
+      ],
+      "cold_via_mm": 0.6949999999999932
+    },
+    {
+      "part": "L521",
+      "rf_net": "RFA_P_TX",
+      "cold_net": "3V3_PLL_TX",
+      "cold_xy": [
+        145.485,
+        35.2
+      ],
+      "nearest_caps_mm": [
+        [
+          0.5240467536393996,
+          "C522"
+        ],
+        [
+          3.800161180792207,
+          "C525"
+        ],
+        [
+          5.570779938213382,
+          "C271"
+        ],
+        [
+          6.539976711792171,
+          "C521"
+        ]
+      ],
+      "cold_via_mm": 0.6949999999999932
+    },
+    {
+      "part": "L522",
+      "rf_net": "RFA_N_TX",
+      "cold_net": "3V3_PLL_TX",
+      "cold_xy": [
+        141.415,
+        35.2
+      ],
+      "nearest_caps_mm": [
+        [
+          0.8752285415821449,
+          "C525"
+        ],
+        [
+          3.2701108543901087,
+          "C526"
+        ],
+        [
+          3.5884850563991524,
+          "C524"
+        ],
+        [
+          4.312739848402642,
+          "C523"
+        ]
+      ],
+      "cold_via_mm": 0.6949999999999932
+    },
+    {
+      "part": "L760",
+      "rf_net": "TX_D_OUT",
+      "cold_net": "BIAS_U760",
+      "cold_xy": [
+        168.524999,
+        29.09
+      ],
+      "nearest_caps_mm": [
+        [
+          1.0150000000000006,
+          "C760"
+        ],
+        [
+          8.281987065242253,
+          "C761"
+        ]
+      ],
+      "cold_via_mm": 0.6950010000000013
+    },
+    {
+      "part": "L770",
+      "rf_net": "TX_P_OUT",
+      "cold_net": "BIAS_U770",
+      "cold_xy": [
+        179.594999,
+        28.237499999999997
+      ],
+      "nearest_caps_mm": [
+        [
+          1.2624999999999957,
+          "C770"
+        ],
+        [
+          9.686117592064313,
+          "C771"
+        ],
+        [
+          10.647643922179828,
+          "C772"
+        ]
+      ],
+      "cold_via_mm": 1.5136483244135681
+    },
+    {
+      "part": "L810",
+      "rf_net": "RX_L_OUT",
+      "cold_net": "BIAS_U810",
+      "cold_xy": [
+        176.684999,
+        85.589999
+      ],
+      "nearest_caps_mm": [
+        [
+          1.014999000000003,
+          "C810"
+        ],
+        [
+          8.963242649004474,
+          "C811"
+        ]
+      ],
+      "cold_via_mm": 0.17999900000000935
+    },
+    {
+      "part": "L830",
+      "rf_net": "RX_G_OUT",
+      "cold_net": "BIAS_U830",
+      "cold_xy": [
+        158.604999,
+        85.589999
+      ],
+      "nearest_caps_mm": [
+        [
+          1.014999000000003,
+          "C830"
+        ],
+        [
+          9.55311209831948,
+          "C831"
+        ]
+      ],
+      "cold_via_mm": 0.17999900000278715
+    }
+  ],
+  "rf_lines": [
+    {
+      "net": "TX_P_IN",
+      "layer": "F.Cu",
+      "xy": [
+        172.2,
+        31.8,
+        172.2,
+        31.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999993,
+      "under_mm": {
+        "GND": 0.6999999999999993
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.33497728709850627,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "TX_P_IN",
+      "layer": "F.Cu",
+      "xy": [
+        170.974999,
+        31.0,
+        173.847499,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.8725000000000023,
+      "under_mm": {
+        "GND": 2.8725000000000027
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.3926987511425405,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.1999999999999886
+    },
+    {
+      "net": "TX_P_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        177.9,
+        31.8,
+        177.9,
+        31.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999993,
+      "under_mm": {
+        "GND": 0.6999999999999993
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.33497728709853036,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "TX_P_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        176.722499,
+        31.0,
+        181.345,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 4.622501,
+      "under_mm": {
+        "GND": 4.622501000000001
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.3940164334195234,
+      "fence_count": 7,
+      "max_stitch_gap_mm": 1.1999999999999886
+    },
+    {
+      "net": "TX_P_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        179.2,
+        30.1,
+        179.2,
+        30.9
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7999999999999972,
+      "under_mm": {
+        "GND": 0.7999999999999972
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3262233144129154,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "RFA_N_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.25,
+        36.5625,
+        143.25,
+        35.75
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.8125,
+      "under_mm": {
+        "GND": 0.8125
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.7243918071602208,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.8125
+    },
+    {
+      "net": "RFA_N_TX",
+      "layer": "F.Cu",
+      "xy": [
+        142.5,
+        35.0,
+        142.5,
+        34.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.0,
+      "under_mm": {
+        "GND": 1.0
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.39612813785869105,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.0
+    },
+    {
+      "net": "RFA_N_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.2,
+        35.7,
+        142.6,
+        35.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.848528137423854,
+      "under_mm": {
+        "GND": 0.848528137423854
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.26751747745712273,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5126524163602357
+    },
+    {
+      "net": "RX_L_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        176.5,
+        86.7,
+        176.5,
+        87.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3342905586426852,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5750000000000028
+    },
+    {
+      "net": "RX_L_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        175.244999,
+        87.5,
+        178.1375,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.8925009999999816,
+      "under_mm": {
+        "GND": 2.8925009999999824
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.39225055540029596,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.200000000000017
+    },
+    {
+      "net": "RX_A1",
+      "layer": "F.Cu",
+      "xy": [
+        172.547499,
+        87.5,
+        174.284999,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.7375000000000114,
+      "under_mm": {
+        "GND": 1.7375000000000114
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3896267927601039,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 1.1999990000000196
+    },
+    {
+      "net": "TX_A2",
+      "layer": "F.Cu",
+      "xy": [
+        158.557499,
+        31.0,
+        160.294999,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.737499999999983,
+      "under_mm": {
+        "GND": 1.737499999999983
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3889319793865865,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.1999999999999886
+    },
+    {
+      "net": "TX_D_IN",
+      "layer": "F.Cu",
+      "xy": [
+        161.254999,
+        31.0,
+        164.247499,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.992500000000007,
+      "under_mm": {
+        "GND": 2.9925000000000073
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.3900097111411851,
+      "fence_count": 6,
+      "max_stitch_gap_mm": 1.200000000000017
+    },
+    {
+      "net": "TX_D_IN",
+      "layer": "F.Cu",
+      "xy": [
+        162.6,
+        31.8,
+        162.6,
+        31.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999993,
+      "under_mm": {
+        "GND": 0.6999999999999993
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.33497728709850627,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "RX_DEM",
+      "layer": "F.Cu",
+      "xy": [
+        154.8,
+        88.3,
+        154.8,
+        87.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.33497728709853036,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5750000000000028
+    },
+    {
+      "net": "RX_DEM",
+      "layer": "F.Cu",
+      "xy": [
+        147.275,
+        87.5,
+        156.204998,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 8.929997999999983,
+      "under_mm": {
+        "GND": 8.929997999999982
+      },
+      "ground_fraction": 0.9999999999999998,
+      "coplanar_gap_max_mm": 0.3933958356360747,
+      "fence_count": 22,
+      "max_stitch_gap_mm": 1.200000000000017
+    },
+    {
+      "net": "BAL_1",
+      "layer": "F.Cu",
+      "xy": [
+        147.275,
+        87.0,
+        147.275,
+        86.45
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.5499999999999972,
+      "under_mm": {
+        "GND": 0.5499999999999972
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2909210050189187,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.375
+    },
+    {
+      "net": "BAL_1",
+      "layer": "F.Cu",
+      "xy": [
+        147.3,
+        86.4,
+        147.8,
+        85.9
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.29328118626022315,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5303300858899005
+    },
+    {
+      "net": "BAL_2",
+      "layer": "F.Cu",
+      "xy": [
+        146.725,
+        87.0,
+        146.725,
+        86.45
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.5499999999999972,
+      "under_mm": {
+        "GND": 0.5499999999999972
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2909210050189187,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5499999999999972
+    },
+    {
+      "net": "BAL_2",
+      "layer": "F.Cu",
+      "xy": [
+        146.7,
+        86.4,
+        146.2,
+        85.9
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2938371415741637,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7071067811865476
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        174.6,
+        52.5,
+        177.5,
+        52.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.9000000000000057,
+      "under_mm": {
+        "GND": 2.9000000000000066
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.2816848989359142,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.1999990000000196
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        177.6,
+        51.4,
+        177.6,
+        52.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.0,
+      "under_mm": {
+        "GND": 1.0
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.342789611037005,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5149990000000031
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        171.7,
+        51.6,
+        173.7,
+        51.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.0,
+      "under_mm": {
+        "None": 0.4,
+        "GND": 1.5999999999999999
+      },
+      "ground_fraction": 0.7999999999999999,
+      "coplanar_gap_max_mm": 0.26731161621143595,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.8000009999999804
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        177.5,
+        52.5,
+        178.1,
+        53.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.848528137423854,
+      "under_mm": {
+        "GND": 0.848528137423854
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.39296425160595105,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.7247844507162053
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        188.6,
+        50.7,
+        187.9,
+        50.7
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999886,
+      "under_mm": {
+        "GND": 0.46666666666665907,
+        "None": 0.23333333333332953
+      },
+      "ground_fraction": 0.6666666666666666,
+      "coplanar_gap_max_mm": 0.3298991780319882,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        169.5,
+        48.9,
+        169.2,
+        49.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871193956,
+      "under_mm": {
+        "GND": 0.21213203435596978,
+        "None": 0.21213203435596978
+      },
+      "ground_fraction": 0.5,
+      "coplanar_gap_max_mm": 0.2516449157216073,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.42426406871193956
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        178.1,
+        53.1,
+        178.5,
+        53.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.4000000000000057,
+      "under_mm": {
+        "GND": 0.4000000000000057
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2975330646477399,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.22691000000000372
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        177.8,
+        50.7,
+        177.8,
+        51.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.5,
+      "under_mm": {
+        "None": 0.25,
+        "GND": 0.25
+      },
+      "ground_fraction": 0.5,
+      "coplanar_gap_max_mm": 0.26098812029670415,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        173.7,
+        51.6,
+        174.6,
+        52.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.2727922061357886,
+      "under_mm": {
+        "GND": 1.2727922061357886
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050033111663095,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.1999998056533323
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "In2.Cu",
+      "xy": [
+        169.1,
+        49.2,
+        171.5,
+        51.6
+      ],
+      "width_mm": 0.15,
+      "length_mm": 3.394112549695431,
+      "under_mm": {
+        "None": 0.6363961030678933,
+        "GND": 2.7577164466275375
+      },
+      "ground_fraction": 0.8124999999999999,
+      "coplanar_gap_max_mm": 0.2690123606296814,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.2020815280171389
+    },
+    {
+      "net": "TXDET_IN",
+      "layer": "In2.Cu",
+      "xy": [
+        187.9,
+        50.7,
+        177.8,
+        50.7
+      ],
+      "width_mm": 0.1,
+      "length_mm": 10.099999999999994,
+      "under_mm": {
+        "None": 0.8079999999999995,
+        "GND": 9.291999999999996
+      },
+      "ground_fraction": 0.9200000000000002,
+      "coplanar_gap_max_mm": 0.2827304848807817,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 5.549999999999983
+    },
+    {
+      "net": "U790_HI",
+      "layer": "F.Cu",
+      "xy": [
+        172.6,
+        49.3,
+        171.2,
+        49.3
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.4000000000000057,
+      "under_mm": {
+        "GND": 1.4000000000000057
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050000000000094,
+      "fence_count": 5,
+      "max_stitch_gap_mm": 0.799999999999983
+    },
+    {
+      "net": "U790_HI",
+      "layer": "F.Cu",
+      "xy": [
+        171.2,
+        49.3,
+        170.8,
+        48.9
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.5656854249492209,
+      "under_mm": {
+        "GND": 0.5656854249492209
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2528660589190833,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.3358757210636126
+    },
+    {
+      "net": "U790_HI",
+      "layer": "F.Cu",
+      "xy": [
+        173.513589,
+        49.349999,
+        172.678589,
+        49.349999
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.835000000000008,
+      "under_mm": {
+        "GND": 0.835000000000008
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.27549988262552216,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.835000000000008
+    },
+    {
+      "net": "RX_G_IN",
+      "layer": "F.Cu",
+      "xy": [
+        164.5,
+        86.7,
+        164.5,
+        87.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3342905586426852,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5750000000000028
+    },
+    {
+      "net": "RX_G_IN",
+      "layer": "F.Cu",
+      "xy": [
+        162.932499,
+        87.5,
+        165.924999,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.992500000000007,
+      "under_mm": {
+        "GND": 2.9925000000000073
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.3900097084001599,
+      "fence_count": 5,
+      "max_stitch_gap_mm": 1.200000000000017
+    },
+    {
+      "net": "RX_A2",
+      "layer": "F.Cu",
+      "xy": [
+        166.884999,
+        87.5,
+        168.622499,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.7375000000000114,
+      "under_mm": {
+        "GND": 1.7375000000000114
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3889319793866072,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 1.1999990000000196
+    },
+    {
+      "net": "RFA_P_RX",
+      "layer": "F.Cu",
+      "xy": [
+        146.75,
+        74.6875,
+        146.75,
+        75.5
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.8125,
+      "under_mm": {
+        "GND": 0.8125
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2754999999999882,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.8125
+    },
+    {
+      "net": "RFA_P_RX",
+      "layer": "F.Cu",
+      "xy": [
+        146.2,
+        77.1,
+        146.2,
+        76.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.5999999999999943,
+      "under_mm": {
+        "GND": 0.5999999999999943
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2553946872819006,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5999999999999943
+    },
+    {
+      "net": "RFA_P_RX",
+      "layer": "F.Cu",
+      "xy": [
+        146.7,
+        75.5,
+        146.0,
+        76.2
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.9899494936611605,
+      "under_mm": {
+        "GND": 0.9899494936611605
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.36301125757174274,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5270809302303456
+    },
+    {
+      "net": "RFA_P_RX",
+      "layer": "F.Cu",
+      "xy": [
+        146.2,
+        76.5,
+        145.9,
+        76.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871191447,
+      "under_mm": {
+        "GND": 0.42426406871191447
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.26564830113570914,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.3712310601229528
+    },
+    {
+      "net": "TX_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        182.305,
+        31.0,
+        185.235,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.930000000000007,
+      "under_mm": {
+        "GND": 2.9300000000000077
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.39141025280853114,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.200000000000017
+    },
+    {
+      "net": "TX_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        183.2,
+        31.8,
+        183.2,
+        31.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999993,
+      "under_mm": {
+        "GND": 0.6999999999999993
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.39785788972333436,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "LO_RX_P",
+      "layer": "F.Cu",
+      "xy": [
+        147.4,
+        78.3,
+        147.4,
+        78.9
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.6000000000000085,
+      "under_mm": {
+        "GND": 0.6000000000000085
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.43215295739525106,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6000000000000085
+    },
+    {
+      "net": "LO_RX_P",
+      "layer": "F.Cu",
+      "xy": [
+        147.25,
+        79.7875,
+        147.25,
+        79.05
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.7374999999999972,
+      "under_mm": {
+        "GND": 0.7374999999999972
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3254992877823245,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.6624999999999943
+    },
+    {
+      "net": "LO_RX_N",
+      "layer": "F.Cu",
+      "xy": [
+        146.6,
+        78.3,
+        146.6,
+        78.9
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.6000000000000085,
+      "under_mm": {
+        "GND": 0.6000000000000085
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.4287042231065089,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6000000000000085
+    },
+    {
+      "net": "LO_RX_N",
+      "layer": "F.Cu",
+      "xy": [
+        146.75,
+        79.7875,
+        146.75,
+        79.05
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.7374999999999972,
+      "under_mm": {
+        "GND": 0.7374999999999972
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3815457872301635,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.6624999999999943
+    },
+    {
+      "net": "DEM_RFN",
+      "layer": "F.Cu",
+      "xy": [
+        146.6,
+        84.7,
+        146.6,
+        84.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.6000000000000085,
+      "under_mm": {
+        "GND": 0.6000000000000085
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.4321537050630068,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6000000000000085
+    },
+    {
+      "net": "DEM_RFN",
+      "layer": "F.Cu",
+      "xy": [
+        146.75,
+        83.2125,
+        146.75,
+        83.949999
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.7374989999999997,
+      "under_mm": {
+        "GND": 0.7374989999999997
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3815630887550002,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7374989999999997
+    },
+    {
+      "net": "DEM_RFP",
+      "layer": "F.Cu",
+      "xy": [
+        147.4,
+        84.7,
+        147.4,
+        84.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.6000000000000085,
+      "under_mm": {
+        "GND": 0.6000000000000085
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 1.0026762490381516,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6000000000000085
+    },
+    {
+      "net": "DEM_RFP",
+      "layer": "F.Cu",
+      "xy": [
+        147.25,
+        83.2125,
+        147.25,
+        83.949999
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.7374989999999997,
+      "under_mm": {
+        "GND": 0.7374989999999997
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.7505049971283346,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7374989999999997
+    },
+    {
+      "net": "RFA_N_RX",
+      "layer": "F.Cu",
+      "xy": [
+        147.3,
+        75.8,
+        147.8,
+        76.3
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.29051332877763514,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7071067811865476
+    },
+    {
+      "net": "RFA_N_RX",
+      "layer": "F.Cu",
+      "xy": [
+        147.8,
+        77.1,
+        147.8,
+        76.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.5999999999999943,
+      "under_mm": {
+        "GND": 0.5999999999999943
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2561077258868557,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.5999999999999943
+    },
+    {
+      "net": "RFA_N_RX",
+      "layer": "F.Cu",
+      "xy": [
+        147.25,
+        74.6875,
+        147.25,
+        75.5
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.8125,
+      "under_mm": {
+        "GND": 0.8125
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.7708613449173528,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.8125
+    },
+    {
+      "net": "RFA_N_RX",
+      "layer": "F.Cu",
+      "xy": [
+        147.8,
+        76.5,
+        148.1,
+        76.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871191447,
+      "under_mm": {
+        "GND": 0.42426406871191447
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2621588660710723,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.3712310601229528
+    },
+    {
+      "net": "RX_G_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        157.164999,
+        87.5,
+        160.057499,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.8925000000000125,
+      "under_mm": {
+        "GND": 2.8925000000000125
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3922505778089811,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.200000999999986
+    },
+    {
+      "net": "RX_G_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        158.4,
+        86.7,
+        158.4,
+        87.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3342905586426852,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5750000000000028
+    },
+    {
+      "net": "RX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        187.5,
+        86.7,
+        188.2,
+        87.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.9899494936611605,
+      "under_mm": {
+        "GND": 0.9899494936611605
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.26010666418994155,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.8485281374238676
+    },
+    {
+      "net": "RX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        186.4,
+        87.3,
+        187.1,
+        86.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.9899494936611605,
+      "under_mm": {
+        "GND": 0.9899494936611605
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050174533015457,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.636396103067886
+    },
+    {
+      "net": "RX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        188.55,
+        87.5,
+        188.2,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.35000000000002274,
+      "under_mm": {
+        "GND": 0.35000000000002274
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2905825793764495,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.35000000000002274
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        181.9,
+        59.1,
+        181.9,
+        55.7
+      ],
+      "width_mm": 0.3,
+      "length_mm": 3.3999999999999986,
+      "under_mm": {
+        "GND": 3.3999999999999986
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25049999999999384,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.2000000000000028
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        183.8,
+        85.4,
+        183.8,
+        85.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.30000000000001137,
+      "under_mm": {
+        "GND": 0.30000000000001137
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.26965485624737184,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.30000000000001137
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        186.9,
+        75.0,
+        187.7,
+        74.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.131370849898462,
+      "under_mm": {
+        "None": 1.131370849898462
+      },
+      "ground_fraction": 0.0,
+      "coplanar_gap_max_mm": 0.2607617811834413,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 1.131370849898462
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        187.7,
+        74.2,
+        187.7,
+        72.8
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.4000000000000057,
+      "under_mm": {
+        "None": 1.4000000000000057
+      },
+      "ground_fraction": 0.0,
+      "coplanar_gap_max_mm": 0.25050000000002226,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 1.2000000000000028
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        187.7,
+        72.8,
+        183.7,
+        68.8
+      ],
+      "width_mm": 0.3,
+      "length_mm": 5.656854249492381,
+      "under_mm": {
+        "None": 1.8182745801939795,
+        "GND": 3.8385796692984027
+      },
+      "ground_fraction": 0.6785714285714288,
+      "coplanar_gap_max_mm": 0.25050033111660586,
+      "fence_count": 7,
+      "max_stitch_gap_mm": 1.2000005127601092
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        183.8,
+        85.1,
+        182.5,
+        83.8
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.8384776310850295,
+      "under_mm": {
+        "GND": 1.8384776310850295
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2629856032300919,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 0.806102437659461
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        181.6,
+        59.4,
+        181.9,
+        59.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871193456,
+      "under_mm": {
+        "GND": 0.42426406871193456
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2505006059268763,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.42426406871193456
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        186.9,
+        76.2,
+        186.9,
+        75.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.2000000000000028,
+      "under_mm": {
+        "GND": 1.0000000000000024,
+        "None": 0.20000000000000048
+      },
+      "ground_fraction": 0.8333333333333334,
+      "coplanar_gap_max_mm": 0.26731161621142907,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 1.2000000000000028
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        181.6,
+        68.6,
+        181.6,
+        59.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 9.199999999999996,
+      "under_mm": {
+        "GND": 9.199999999999998
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.2666926804771913,
+      "fence_count": 14,
+      "max_stitch_gap_mm": 1.2000000000000028
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        181.9,
+        55.7,
+        181.6,
+        55.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871193956,
+      "under_mm": {
+        "GND": 0.42426406871193956
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2656483011357056,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.42426406871193956
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        182.1,
+        80.7,
+        184.3,
+        78.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 3.111269837220823,
+      "under_mm": {
+        "GND": 3.1112698372208243
+      },
+      "ground_fraction": 1.0000000000000004,
+      "coplanar_gap_max_mm": 0.25143719499888506,
+      "fence_count": 6,
+      "max_stitch_gap_mm": 1.2000005127600895
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        183.7,
+        68.8,
+        181.8,
+        68.8
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.8999999999999773,
+      "under_mm": {
+        "GND": 1.8999999999999773
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050000000000805,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 0.6999999999999886
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        184.6,
+        78.5,
+        186.9,
+        76.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 3.2526911934581246,
+      "under_mm": {
+        "GND": 3.252691193458126
+      },
+      "ground_fraction": 1.0000000000000004,
+      "coplanar_gap_max_mm": 0.25050033111660586,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.2000005127601094
+    },
+    {
+      "net": "ST_LINE",
+      "layer": "F.Cu",
+      "xy": [
+        182.1,
+        83.6,
+        182.1,
+        80.7
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.8999999999999915,
+      "under_mm": {
+        "GND": 2.8999999999999915
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25049999999999384,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.2000000000000028
+    },
+    {
+      "net": "RX_IN",
+      "layer": "F.Cu",
+      "xy": [
+        181.0125,
+        87.5,
+        185.235,
+        87.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 4.222500000000025,
+      "under_mm": {
+        "GND": 4.222500000000024
+      },
+      "ground_fraction": 0.9999999999999998,
+      "coplanar_gap_max_mm": 0.39398721857080454,
+      "fence_count": 6,
+      "max_stitch_gap_mm": 1.200000999999986
+    },
+    {
+      "net": "RX_IN",
+      "layer": "F.Cu",
+      "xy": [
+        182.815,
+        86.572499,
+        184.045,
+        86.572499
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.2299999999999898,
+      "under_mm": {
+        "GND": 1.2299999999999898
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.42077070584429144,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 1.2299999999999898
+    },
+    {
+      "net": "RX_IN",
+      "layer": "F.Cu",
+      "xy": [
+        182.6,
+        86.7,
+        182.6,
+        87.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3342905586426852,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5750000000000028
+    },
+    {
+      "net": "RFA_P_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.9,
+        34.0,
+        143.9,
+        34.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6000000000000014,
+      "under_mm": {
+        "GND": 0.6000000000000014
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.30180567595593755,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6000000000000014
+    },
+    {
+      "net": "RFA_P_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.8,
+        35.7,
+        144.3,
+        35.2
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3279355830392643,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.6540737725975545
+    },
+    {
+      "net": "RFA_P_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.9,
+        34.6,
+        144.3,
+        35.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.565685424949241,
+      "under_mm": {
+        "GND": 0.565685424949241
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.251891229360621,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.565685424949241
+    },
+    {
+      "net": "RFA_P_TX",
+      "layer": "F.Cu",
+      "xy": [
+        143.75,
+        36.5625,
+        143.75,
+        35.75
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.8125,
+      "under_mm": {
+        "GND": 0.8125
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.27549936867222424,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.8125
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        146.1,
+        89.6,
+        145.0,
+        90.7
+      ],
+      "width_mm": 0.1,
+      "length_mm": 1.5556349186104066,
+      "under_mm": {
+        "GND": 1.5556349186104066
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2557497697828016,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 0.6363961030678951
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        154.1,
+        90.1,
+        153.6,
+        89.6
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.7459156625216143,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7071067811865476
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        144.9,
+        90.8,
+        144.9,
+        91.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7000000000000028,
+      "under_mm": {
+        "GND": 0.7000000000000028
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25049999999999384,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.47417500000000246
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        144.9,
+        91.5,
+        145.5,
+        92.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.848528137423849,
+      "under_mm": {
+        "GND": 0.848528137423849
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2608983883066298,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.4740493358549379
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        153.6,
+        89.6,
+        146.1,
+        89.6
+      ],
+      "width_mm": 0.1,
+      "length_mm": 7.5,
+      "under_mm": {
+        "GND": 7.499999999999998
+      },
+      "ground_fraction": 0.9999999999999998,
+      "coplanar_gap_max_mm": 0.25049999999999956,
+      "fence_count": 20,
+      "max_stitch_gap_mm": 0.8750009999999975
+    },
+    {
+      "net": "RXDET_IN",
+      "layer": "F.Cu",
+      "xy": [
+        154.1,
+        90.4,
+        154.1,
+        90.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.30000000000001137,
+      "under_mm": {
+        "GND": 0.30000000000001137
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 1.0629870931978562,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.30000000000001137
+    },
+    {
+      "net": "U840_HI",
+      "layer": "F.Cu",
+      "xy": [
+        146.6,
+        91.4,
+        146.6,
+        92.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999886,
+      "under_mm": {
+        "GND": 0.6999999999999886
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.29421591601096186,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.6999999999999886
+    },
+    {
+      "net": "U840_HI",
+      "layer": "F.Cu",
+      "xy": [
+        148.7,
+        90.3,
+        147.7,
+        90.3
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.0,
+      "under_mm": {
+        "GND": 1.0
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.26344961018847635,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5
+    },
+    {
+      "net": "U840_HI",
+      "layer": "F.Cu",
+      "xy": [
+        147.7,
+        90.3,
+        146.6,
+        91.4
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.5556349186104066,
+      "under_mm": {
+        "GND": 1.5556349186104066
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2510933509509654,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 0.5656854249492248
+    },
+    {
+      "net": "U840_HI",
+      "layer": "F.Cu",
+      "xy": [
+        149.56,
+        90.25,
+        148.725,
+        90.25
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.835000000000008,
+      "under_mm": {
+        "GND": 0.835000000000008
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2869704471015849,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.7599999999999909
+    },
+    {
+      "net": "TX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        188.55,
+        31.0,
+        188.2,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.35000000000002274,
+      "under_mm": {
+        "GND": 0.35000000000002274
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.29058257937644605,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.35000000000002274
+    },
+    {
+      "net": "TX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        186.4,
+        30.8,
+        187.1,
+        30.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.989949493661158,
+      "under_mm": {
+        "GND": 0.989949493661158
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050174533014957,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.989949493661158
+    },
+    {
+      "net": "TX_ANT",
+      "layer": "F.Cu",
+      "xy": [
+        187.5,
+        30.2,
+        188.2,
+        30.9
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.989949493661158,
+      "under_mm": {
+        "GND": 0.989949493661158
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2601069201379145,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.989949493661158
+    },
+    {
+      "net": "TX_D_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        168.3,
+        30.2,
+        168.3,
+        30.9
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.6999999999999993,
+      "under_mm": {
+        "GND": 0.6999999999999993
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.334290558642687,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.5749999999999993
+    },
+    {
+      "net": "TX_D_OUT",
+      "layer": "F.Cu",
+      "xy": [
+        167.122499,
+        31.0,
+        170.014999,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.892499999999984,
+      "under_mm": {
+        "GND": 2.8924999999999836
+      },
+      "ground_fraction": 0.9999999999999999,
+      "coplanar_gap_max_mm": 0.3922505592005099,
+      "fence_count": 4,
+      "max_stitch_gap_mm": 1.6924999999999955
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        179.633578,
+        48.058578,
+        179.058577,
+        48.058578
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.5750009999999861,
+      "under_mm": {
+        "GND": 0.5750009999999861
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.40533491817467104,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5750009999999861
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        177.9,
+        40.4,
+        178.5,
+        41.0
+      ],
+      "width_mm": 0.1,
+      "length_mm": 0.848528137423854,
+      "under_mm": {
+        "GND": 0.848528137423854
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2656580549091146,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.848528137423854
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        175.7,
+        47.9,
+        175.7,
+        39.3
+      ],
+      "width_mm": 0.1,
+      "length_mm": 8.600000000000001,
+      "under_mm": {
+        "GND": 8.600000000000003
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.47707777554420233,
+      "fence_count": 10,
+      "max_stitch_gap_mm": 4.722701999999998
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        175.9,
+        39.1,
+        176.9,
+        39.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 1.0,
+      "under_mm": {
+        "GND": 1.0
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25049999999999956,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 0.5149999999999864
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        176.9,
+        39.1,
+        177.9,
+        40.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 1.4142135623730951,
+      "under_mm": {
+        "GND": 1.4142135623730951
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25967408408647885,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.8308504678941965
+    },
+    {
+      "net": "TX_TAP_B",
+      "layer": "F.Cu",
+      "xy": [
+        179.0,
+        48.1,
+        175.9,
+        48.1
+      ],
+      "width_mm": 0.1,
+      "length_mm": 3.0999999999999943,
+      "under_mm": {
+        "GND": 3.0999999999999934
+      },
+      "ground_fraction": 0.9999999999999997,
+      "coplanar_gap_max_mm": 0.27142144833449583,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 2.0
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        184.3,
+        54.1,
+        181.6,
+        54.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.700000000000017,
+      "under_mm": {
+        "GND": 2.7000000000000175
+      },
+      "ground_fraction": 1.0000000000000002,
+      "coplanar_gap_max_mm": 0.25050000000000094,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.5
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        181.6,
+        49.6,
+        184.7,
+        49.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 3.0999999999999943,
+      "under_mm": {
+        "GND": 3.0999999999999934
+      },
+      "ground_fraction": 0.9999999999999997,
+      "coplanar_gap_max_mm": 0.2663870414575601,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.1999990000000196
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        181.083578,
+        48.558578,
+        181.083578,
+        49.083578
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.5250000000000057,
+      "under_mm": {
+        "GND": 0.5250000000000057
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.29225626419598816,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5250000000000057
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        185.1,
+        50.0,
+        185.1,
+        53.3
+      ],
+      "width_mm": 0.3,
+      "length_mm": 3.299999999999997,
+      "under_mm": {
+        "GND": 3.299999999999997
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.4320892092059532,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 1.5
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        184.7,
+        49.6,
+        185.1,
+        50.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.565685424949241,
+      "under_mm": {
+        "GND": 0.565685424949241
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050033111660086,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.565685424949241
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        181.1,
+        49.1,
+        181.6,
+        49.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.7071067811865476,
+      "under_mm": {
+        "GND": 0.7071067811865476
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25989494915026157,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.7071067811865476
+    },
+    {
+      "net": "ST_SW",
+      "layer": "F.Cu",
+      "xy": [
+        185.1,
+        53.3,
+        184.3,
+        54.1
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.131370849898467,
+      "under_mm": {
+        "GND": 1.131370849898467
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050033111660086,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.131370849898453
+    },
+    {
+      "net": "TXDET_SW",
+      "layer": "F.Cu",
+      "xy": [
+        178.4,
+        51.5,
+        178.4,
+        51.9
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.3999999999999986,
+      "under_mm": {
+        "None": 0.3999999999999986
+      },
+      "ground_fraction": 0.0,
+      "coplanar_gap_max_mm": 0.3382967798145907,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.3999999999999986
+    },
+    {
+      "net": "TXDET_SW",
+      "layer": "F.Cu",
+      "xy": [
+        181.083578,
+        47.558578,
+        181.658578,
+        47.558578
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.575000000000017,
+      "under_mm": {
+        "GND": 0.2875000000000085,
+        "None": 0.2875000000000085
+      },
+      "ground_fraction": 0.5,
+      "coplanar_gap_max_mm": 0.29982624962600957,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.575000000000017
+    },
+    {
+      "net": "TXDET_SW",
+      "layer": "In5.Cu",
+      "xy": [
+        178.4,
+        51.0,
+        178.4,
+        51.5
+      ],
+      "width_mm": 0.15,
+      "length_mm": 0.5,
+      "under_mm": {
+        "GND": 0.25,
+        "None": 0.25
+      },
+      "ground_fraction": 0.5,
+      "coplanar_gap_max_mm": 0.2610334344629974,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 0.3999999999999986
+    },
+    {
+      "net": "TXDET_SW",
+      "layer": "In5.Cu",
+      "xy": [
+        181.7,
+        47.7,
+        178.4,
+        51.0
+      ],
+      "width_mm": 0.15,
+      "length_mm": 4.6669047558312,
+      "under_mm": {
+        "None": 0.40581780485488694,
+        "GND": 4.261086950976312
+      },
+      "ground_fraction": 0.9130434782608693,
+      "coplanar_gap_max_mm": 0.27020415780442086,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 3.1466251762801285
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        145.45,
+        33.199999,
+        145.45,
+        31.8
+      ],
+      "width_mm": 0.2,
+      "length_mm": 1.3999989999999976,
+      "under_mm": {
+        "GND": 1.3999989999999976
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.38658270831245845,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 1.1999999999999993
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        145.45,
+        31.8,
+        145.75,
+        31.5
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.42426406871193706,
+      "under_mm": {
+        "GND": 0.42426406871193706
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2692690768883734,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.42426406871193706
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        145.009,
+        33.641,
+        145.45,
+        33.199999
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.6236688881137187,
+      "under_mm": {
+        "GND": 0.6236688881137187
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050013389485803,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.6236688881137187
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        144.561,
+        33.641,
+        145.009,
+        33.641
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.4479999999999791,
+      "under_mm": {
+        "GND": 0.4479999999999791
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050000000000383,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.4479999999999791
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        143.84,
+        32.92,
+        144.561,
+        33.641
+      ],
+      "width_mm": 0.2,
+      "length_mm": 1.0196479784710017,
+      "under_mm": {
+        "GND": 1.0196479784710017
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.6325653359011804,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.0090420838599787
+    },
+    {
+      "net": "LO_TX_N",
+      "layer": "F.Cu",
+      "xy": [
+        145.75,
+        31.5,
+        146.297499,
+        31.5
+      ],
+      "width_mm": 0.2,
+      "length_mm": 0.5474989999999877,
+      "under_mm": {
+        "GND": 0.5474989999999877
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2773788311644729,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5474989999999877
+    },
+    {
+      "net": "TX_A1",
+      "layer": "F.Cu",
+      "xy": [
+        152.894999,
+        31.0,
+        154.632499,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.737499999999983,
+      "under_mm": {
+        "GND": 1.737499999999983
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3889319793865865,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.1999999999999886
+    },
+    {
+      "net": "TX_TAP",
+      "layer": "F.Cu",
+      "xy": [
+        178.8,
+        37.5,
+        178.8,
+        39.7
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.200000000000003,
+      "under_mm": {
+        "GND": 2.2000000000000024
+      },
+      "ground_fraction": 0.9999999999999998,
+      "coplanar_gap_max_mm": 0.26673273995952584,
+      "fence_count": 6,
+      "max_stitch_gap_mm": 1.0
+    },
+    {
+      "net": "TX_TAP",
+      "layer": "F.Cu",
+      "xy": [
+        183.2,
+        33.1,
+        178.8,
+        37.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 6.2225396744416015,
+      "under_mm": {
+        "GND": 6.222539674441604
+      },
+      "ground_fraction": 1.0000000000000004,
+      "coplanar_gap_max_mm": 0.2506466097030592,
+      "fence_count": 15,
+      "max_stitch_gap_mm": 1.1999998056533099
+    },
+    {
+      "net": "LO_TX_P",
+      "layer": "F.Cu",
+      "xy": [
+        144.5,
+        31.0,
+        146.297499,
+        31.0
+      ],
+      "width_mm": 0.2,
+      "length_mm": 1.7974989999999877,
+      "under_mm": {
+        "GND": 1.7974989999999877
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.28760989287479444,
+      "fence_count": 1,
+      "max_stitch_gap_mm": 1.522498999999982
+    },
+    {
+      "net": "LO_TX_P",
+      "layer": "F.Cu",
+      "xy": [
+        142.7,
+        32.8,
+        144.5,
+        31.0
+      ],
+      "width_mm": 0.2,
+      "length_mm": 2.545584412271577,
+      "under_mm": {
+        "GND": 2.545584412271577
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.2856998051399986,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 1.2000005127601092
+    },
+    {
+      "net": "TX_MOD",
+      "layer": "F.Cu",
+      "xy": [
+        150.172499,
+        31.0,
+        151.934999,
+        31.0
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.762500000000017,
+      "under_mm": {
+        "GND": 1.762500000000017
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.42631173560500835,
+      "fence_count": 2,
+      "max_stitch_gap_mm": 0.762500000000017
+    },
+    {
+      "net": "RXDET_TAP",
+      "layer": "F.Cu",
+      "xy": [
+        154.9,
+        91.5,
+        155.2,
+        91.2
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.42426406871191447,
+      "under_mm": {
+        "GND": 0.42426406871191447
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.3035375590058732,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.42426406871191447
+    },
+    {
+      "net": "RXDET_TAP",
+      "layer": "F.Cu",
+      "xy": [
+        155.2,
+        91.2,
+        155.2,
+        89.6
+      ],
+      "width_mm": 0.3,
+      "length_mm": 1.6000000000000085,
+      "under_mm": {
+        "GND": 1.6000000000000085
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.25050000000002226,
+      "fence_count": 3,
+      "max_stitch_gap_mm": 0.75
+    },
+    {
+      "net": "RXDET_TAP",
+      "layer": "F.Cu",
+      "xy": [
+        154.4,
+        91.5,
+        154.9,
+        91.5
+      ],
+      "width_mm": 0.3,
+      "length_mm": 0.5,
+      "under_mm": {
+        "GND": 0.5
+      },
+      "ground_fraction": 1.0,
+      "coplanar_gap_max_mm": 0.300980035114636,
+      "fence_count": 0,
+      "max_stitch_gap_mm": 0.5
+    }
+  ],
+  "rf_signal_vias": [
+    {
+      "net": "TXDET_IN",
+      "xy": [
+        169.1,
+        49.2
+      ],
+      "nearest_gnd_via_mm": 0.7382411530116757
+    },
+    {
+      "net": "TXDET_IN",
+      "xy": [
+        171.7,
+        51.6
+      ],
+      "nearest_gnd_via_mm": 1.3768161097260023
+    },
+    {
+      "net": "TXDET_IN",
+      "xy": [
+        187.9,
+        50.7
+      ],
+      "nearest_gnd_via_mm": 0.7280109889280515
+    },
+    {
+      "net": "TXDET_IN",
+      "xy": [
+        177.8,
+        50.7
+      ],
+      "nearest_gnd_via_mm": 0.7071067811865476
+    },
+    {
+      "net": "TXDET_SW",
+      "xy": [
+        178.4,
+        51.5
+      ],
+      "nearest_gnd_via_mm": 1.3038404810405264
+    },
+    {
+      "net": "TXDET_SW",
+      "xy": [
+        181.7,
+        47.7
+      ],
+      "nearest_gnd_via_mm": 0.7280109889280593
+    }
+  ],
+  "launches": {
+    "J1300": {
+      "fp_xy_rot": [
+        193.0,
+        31.0,
+        0.0
+      ],
+      "pads": [
+        {
+          "num": "1",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.875,
+            31.0
+          ],
+          "size": [
+            4.25,
+            1.5
+          ],
+          "net": "TX_ANT"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.725,
+            28.23
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "xy": [
+            190.725,
+            28.23
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.725,
+            33.77
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "xy": [
+            190.725,
+            33.77
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        }
+      ],
+      "signal_reference": [
+        1.6,
+        "GND"
+      ],
+      "nearby_segments": [
+        [
+          188.55,
+          31.0,
+          188.2,
+          31.0,
+          0.3,
+          "F.Cu",
+          "TX_ANT"
+        ],
+        [
+          186.4,
+          30.8,
+          187.1,
+          30.1,
+          0.3,
+          "F.Cu",
+          "TX_ANT"
+        ],
+        [
+          187.5,
+          30.2,
+          188.2,
+          30.9,
+          0.3,
+          "F.Cu",
+          "TX_ANT"
+        ]
+      ]
+    },
+    "J1350": {
+      "fp_xy_rot": [
+        193.0,
+        87.5,
+        0.0
+      ],
+      "pads": [
+        {
+          "num": "1",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.875,
+            87.5
+          ],
+          "size": [
+            4.25,
+            1.5
+          ],
+          "net": "RX_ANT"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.725,
+            84.73
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "xy": [
+            190.725,
+            84.73
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "F.Cu",
+            "F.Mask",
+            "F.Paste"
+          ],
+          "xy": [
+            190.725,
+            90.27
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        },
+        {
+          "num": "2",
+          "layers": [
+            "B.Cu",
+            "B.Mask",
+            "B.Paste"
+          ],
+          "xy": [
+            190.725,
+            90.27
+          ],
+          "size": [
+            3.95,
+            1.5
+          ],
+          "net": "GND"
+        }
+      ],
+      "signal_reference": [
+        1.6,
+        "GND"
+      ],
+      "nearby_segments": [
+        [
+          187.5,
+          86.7,
+          188.2,
+          87.4,
+          0.3,
+          "F.Cu",
+          "RX_ANT"
+        ],
+        [
+          186.4,
+          87.3,
+          187.1,
+          86.6,
+          0.3,
+          "F.Cu",
+          "RX_ANT"
+        ],
+        [
+          188.55,
+          87.5,
+          188.2,
+          87.5,
+          0.3,
+          "F.Cu",
+          "RX_ANT"
+        ]
+      ]
+    }
+  }
+}

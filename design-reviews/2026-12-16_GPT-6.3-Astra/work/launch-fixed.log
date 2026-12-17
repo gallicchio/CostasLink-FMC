@@ -1,0 +1,18 @@
+  ref J1300  kind end launch  void_layers_clear True  gap_clear True
+  ref J1350  kind end launch  void_layers_clear True  gap_clear True
+  ref J1100  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1060  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1140  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1010  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1120  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1030  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1000  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1150  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J670  kind through hole  In1_Cu 2.05  In2_Cu 2.05  In3_Cu 2.05  In4_Cu 2.05  In5_Cu 2.05  In6_Cu 2.05  B_Cu 2.05
+  ref J1130  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J650  kind through hole  In1_Cu 2.05  In2_Cu 2.05  In3_Cu 2.05  In4_Cu 2.05  In5_Cu 2.05  In6_Cu 2.05  B_Cu 2.05
+  ref J1110  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1040  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1020  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+  ref J1050  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+launch_check: 17 launches and 96 relieved pads as designed in the gerbers -> hardware/checks/launches.json

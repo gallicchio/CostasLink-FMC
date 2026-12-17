@@ -1,0 +1,14 @@
+RX selected: PASS (35.1 mm of path)
+    5.0 GHz  as laid  36.41 dB; at the pins  38.26, less the line  37.20 (short by +0.79); with lines  35.97
+    5.5 GHz  as laid  36.13 dB; at the pins  37.51, less the line  36.38 (short by +0.24); with lines  37.04
+    5.8 GHz  as laid  35.92 dB; at the pins  36.94, less the line  35.76 (short by -0.16); with lines  36.48
+    6.0 GHz  as laid  35.61 dB; at the pins  36.78, less the line  35.57 (short by -0.04); with lines  35.83
+    6.5 GHz  as laid  33.15 dB; at the pins  36.07, less the line  34.79 (short by +1.64); with lines  33.78
+RX selected []
+TX selected: FAIL: 2.7 dB below it at 6.95 GHz (28.4 mm of path)
+    5.0 GHz  as laid  35.66 dB; at the pins  37.20, less the line  36.35 (short by +0.68); with lines  35.87
+    5.5 GHz  as laid  35.61 dB; at the pins  36.13, less the line  35.22 (short by -0.40); with lines  35.07
+    5.8 GHz  as laid  34.10 dB; at the pins  34.36, less the line  33.41 (short by -0.69); with lines  34.79
+    6.0 GHz  as laid  33.79 dB; at the pins  34.23, less the line  33.25 (short by -0.54); with lines  35.19
+    6.5 GHz  as laid  33.00 dB; at the pins  33.78, less the line  32.74 (short by -0.27); with lines  32.81
+TX selected ['2.7 dB below it at 6.95 GHz']

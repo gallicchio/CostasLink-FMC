@@ -1,0 +1,137 @@
+supplied plate: 120.0 x 68.5 mm; parts outside it: 339
+key parts outside: U770, U760, U810, U830, U850, U740, U500, U520, U210, U220, U230, U320, U330
+TYPICAL typical_still_25: mean 64.8 C max 96.5 C; input 973 mA
+  U770   P=1.152 W board/lead=110.1 C Tj=163.4 C
+  U760   P=0.331 W board/lead=93.0 C Tj=108.5 C
+  U830   P=0.331 W board/lead=86.0 C Tj=101.6 C
+  U210   P=0.583 W board/lead=90.6 C Tj=97.6 C
+  U810   P=0.331 W board/lead=82.0 C Tj=97.5 C
+  U320   P=0.410 W board/lead=85.9 C Tj=93.7 C
+  U330   P=0.401 W board/lead=83.1 C Tj=90.8 C
+  U850   P=1.220 W board/lead=82.6 C Tj=90.7 C
+TYPICAL typical_still_40: mean 77.7 C max 108.7 C; input 973 mA
+  U770   P=1.152 W board/lead=122.2 C Tj=175.6 C
+  U760   P=0.331 W board/lead=105.2 C Tj=120.7 C
+  U830   P=0.331 W board/lead=98.3 C Tj=113.9 C
+  U210   P=0.583 W board/lead=102.8 C Tj=109.8 C
+  U810   P=0.331 W board/lead=94.2 C Tj=109.7 C
+  U320   P=0.410 W board/lead=98.1 C Tj=106.0 C
+  U850   P=1.220 W board/lead=95.1 C Tj=103.2 C
+  U330   P=0.401 W board/lead=95.4 C Tj=103.1 C
+TYPICAL typical_2ms_25: mean 52.4 C max 79.1 C; input 973 mA
+  U770   P=1.152 W board/lead=92.7 C Tj=146.0 C
+  U760   P=0.331 W board/lead=76.0 C Tj=91.5 C
+  U830   P=0.331 W board/lead=69.9 C Tj=85.5 C
+  U810   P=0.331 W board/lead=65.3 C Tj=80.8 C
+  U210   P=0.583 W board/lead=73.5 C Tj=80.5 C
+  U320   P=0.410 W board/lead=69.1 C Tj=76.9 C
+  U850   P=1.220 W board/lead=67.4 C Tj=75.5 C
+  U740   P=0.966 W board/lead=69.9 C Tj=74.5 C
+TYPICAL typical_2ms_40: mean 66.5 C max 92.7 C; input 973 mA
+  U770   P=1.152 W board/lead=106.3 C Tj=159.6 C
+  U760   P=0.331 W board/lead=89.6 C Tj=105.2 C
+  U830   P=0.331 W board/lead=83.6 C Tj=99.2 C
+  U810   P=0.331 W board/lead=78.9 C Tj=94.5 C
+  U210   P=0.583 W board/lead=87.1 C Tj=94.1 C
+  U320   P=0.410 W board/lead=82.7 C Tj=90.6 C
+  U850   P=1.220 W board/lead=81.2 C Tj=89.3 C
+  U740   P=0.966 W board/lead=83.7 C Tj=88.3 C
+STRESS stress_still_25: mean 78.9 C max 120.0 C; input 1486 mA
+  U770   P=1.400 W board/lead=136.5 C Tj=201.3 C
+  U760   P=0.404 W board/lead=115.4 C Tj=134.4 C
+  U210   P=1.290 W board/lead=114.5 C Tj=129.8 C
+  U320   P=0.795 W board/lead=108.1 C Tj=123.4 C
+  U830   P=0.404 W board/lead=103.0 C Tj=122.0 C
+  U810   P=0.404 W board/lead=98.2 C Tj=117.2 C
+  U330   P=0.506 W board/lead=101.3 C Tj=111.0 C
+  U230   P=0.213 W board/lead=106.4 C Tj=110.5 C
+STRESS stress_still_40: mean 91.0 C max 131.3 C; input 1486 mA
+  U770   P=1.400 W board/lead=147.8 C Tj=212.6 C
+  U760   P=0.404 W board/lead=126.7 C Tj=145.7 C
+  U210   P=1.290 W board/lead=125.8 C Tj=141.1 C
+  U320   P=0.795 W board/lead=119.5 C Tj=134.7 C
+  U830   P=0.404 W board/lead=114.5 C Tj=133.5 C
+  U810   P=0.404 W board/lead=109.6 C Tj=128.6 C
+  U330   P=0.506 W board/lead=112.7 C Tj=122.4 C
+  U230   P=0.213 W board/lead=117.9 C Tj=121.9 C
+STRESS stress_still_60: mean 107.3 C max 146.4 C; input 1486 mA
+  U770   P=1.400 W board/lead=162.9 C Tj=227.7 C
+  U760   P=0.404 W board/lead=141.9 C Tj=160.9 C
+  U210   P=1.290 W board/lead=140.9 C Tj=156.3 C
+  U320   P=0.795 W board/lead=134.7 C Tj=149.9 C
+  U830   P=0.404 W board/lead=130.0 C Tj=149.0 C
+  U810   P=0.404 W board/lead=124.9 C Tj=143.9 C
+  U330   P=0.506 W board/lead=128.0 C Tj=137.7 C
+  U230   P=0.213 W board/lead=133.2 C Tj=137.2 C
+STRESS stress_2ms_25: mean 62.7 C max 98.0 C; input 1486 mA
+  U770   P=1.400 W board/lead=114.4 C Tj=179.3 C
+  U760   P=0.404 W board/lead=93.8 C Tj=112.8 C
+  U210   P=1.290 W board/lead=92.7 C Tj=108.1 C
+  U320   P=0.795 W board/lead=86.8 C Tj=102.0 C
+  U830   P=0.404 W board/lead=82.7 C Tj=101.7 C
+  U810   P=0.404 W board/lead=77.3 C Tj=96.3 C
+  U330   P=0.506 W board/lead=80.4 C Tj=90.1 C
+  U230   P=0.213 W board/lead=85.5 C Tj=89.5 C
+STRESS stress_2ms_40: mean 76.3 C max 111.0 C; input 1486 mA
+  U770   P=1.400 W board/lead=127.4 C Tj=192.2 C
+  U760   P=0.404 W board/lead=106.8 C Tj=125.8 C
+  U210   P=1.290 W board/lead=105.8 C Tj=121.1 C
+  U320   P=0.795 W board/lead=99.9 C Tj=115.1 C
+  U830   P=0.404 W board/lead=95.9 C Tj=114.9 C
+  U810   P=0.404 W board/lead=90.4 C Tj=109.4 C
+  U330   P=0.506 W board/lead=93.5 C Tj=103.2 C
+  U230   P=0.213 W board/lead=98.6 C Tj=102.6 C
+STRESS stress_2ms_60: mean 94.4 C max 128.2 C; input 1486 mA
+  U770   P=1.400 W board/lead=144.7 C Tj=209.5 C
+  U760   P=0.404 W board/lead=124.2 C Tj=143.2 C
+  U210   P=1.290 W board/lead=123.1 C Tj=138.4 C
+  U320   P=0.795 W board/lead=117.2 C Tj=132.5 C
+  U830   P=0.404 W board/lead=113.4 C Tj=132.4 C
+  U810   P=0.404 W board/lead=107.8 C Tj=126.8 C
+  U330   P=0.506 W board/lead=110.9 C Tj=120.6 C
+  U230   P=0.213 W board/lead=116.0 C Tj=120.1 C
+STRESS stress_3ms_25: mean 58.5 C max 92.0 C; input 1486 mA
+  U770   P=1.400 W board/lead=108.4 C Tj=173.3 C
+  U760   P=0.404 W board/lead=87.9 C Tj=106.9 C
+  U210   P=1.290 W board/lead=86.8 C Tj=102.2 C
+  U320   P=0.795 W board/lead=81.1 C Tj=96.3 C
+  U830   P=0.404 W board/lead=77.3 C Tj=96.3 C
+  U810   P=0.404 W board/lead=71.7 C Tj=90.7 C
+  U330   P=0.506 W board/lead=74.8 C Tj=84.5 C
+  U230   P=0.213 W board/lead=79.8 C Tj=83.9 C
+STRESS stress_4ms_25: mean 55.7 C max 87.8 C; input 1486 mA
+  U770   P=1.400 W board/lead=104.3 C Tj=169.1 C
+  U760   P=0.404 W board/lead=83.9 C Tj=102.9 C
+  U210   P=1.290 W board/lead=82.8 C Tj=98.1 C
+  U830   P=0.404 W board/lead=73.6 C Tj=92.6 C
+  U320   P=0.795 W board/lead=77.1 C Tj=92.4 C
+  U810   P=0.404 W board/lead=67.9 C Tj=86.9 C
+  U330   P=0.506 W board/lead=71.0 C Tj=80.7 C
+  U230   P=0.213 W board/lead=75.9 C Tj=80.0 C
+STRESS stress_6ms_25: mean 52.1 C max 82.2 C; input 1486 mA
+  U770   P=1.400 W board/lead=98.7 C Tj=163.5 C
+  U760   P=0.404 W board/lead=78.5 C Tj=97.5 C
+  U210   P=1.290 W board/lead=77.3 C Tj=92.7 C
+  U830   P=0.404 W board/lead=68.7 C Tj=87.7 C
+  U320   P=0.795 W board/lead=71.9 C Tj=87.1 C
+  U810   P=0.404 W board/lead=62.9 C Tj=81.9 C
+  U330   P=0.506 W board/lead=65.9 C Tj=75.6 C
+  U850   P=1.342 W board/lead=66.1 C Tj=75.0 C
+STRESS stress_4ms_40: mean 69.9 C max 101.5 C; input 1486 mA
+  U770   P=1.400 W board/lead=118.0 C Tj=182.8 C
+  U760   P=0.404 W board/lead=97.6 C Tj=116.6 C
+  U210   P=1.290 W board/lead=96.5 C Tj=111.8 C
+  U830   P=0.404 W board/lead=87.5 C Tj=106.5 C
+  U320   P=0.795 W board/lead=90.9 C Tj=106.1 C
+  U810   P=0.404 W board/lead=81.7 C Tj=100.7 C
+  U330   P=0.506 W board/lead=84.7 C Tj=94.5 C
+  U230   P=0.213 W board/lead=89.7 C Tj=93.8 C
+STRESS stress_6ms_40: mean 66.4 C max 96.2 C; input 1486 mA
+  U770   P=1.400 W board/lead=112.7 C Tj=177.5 C
+  U760   P=0.404 W board/lead=92.5 C Tj=111.5 C
+  U210   P=1.290 W board/lead=91.3 C Tj=106.7 C
+  U830   P=0.404 W board/lead=82.9 C Tj=101.9 C
+  U320   P=0.795 W board/lead=85.9 C Tj=101.2 C
+  U810   P=0.404 W board/lead=77.0 C Tj=96.0 C
+  U330   P=0.506 W board/lead=80.0 C Tj=89.7 C
+  U850   P=1.342 W board/lead=80.3 C Tj=89.2 C

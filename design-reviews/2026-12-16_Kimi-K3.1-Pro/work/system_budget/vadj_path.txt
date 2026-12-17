@@ -1,0 +1,195 @@
+12P0V         2 sources; worst pin per chip, mOhm: J101 0, U200 12
+12V_BUS       3 sources; worst pin per chip, mOhm: U1400 12, U200 0, U320 12, U330 13, U350 0
+12V_JACK      2 sources; worst pin per chip, mOhm: J350 0
+12V_PA        1 sources; worst pin per chip, mOhm: U210 15
+1V8_ADC       1 sources; worst pin per chip, mOhm: U310 0, U910 20, Y690 12
+2V5           2 sources; worst pin per chip, mOhm: D1000 101, D1010 99, D1020 30, D1030 48, D1040 141, D1050 128, D1060 146, D650 128, U1000 94, U1001 37, U1010 94, U1020 21, U1021 55, U1030 42, U1040 140, U1041 156, U1050 141, U1060 140, U1061 156, U250 6, U640 96, U650 124, U652 122
+3P3V          4 sources; worst pin per chip, mOhm: J101 0
+3P3VAUX       1 sources; worst pin per chip, mOhm: J101 0, U101 23, U1205 22
+3V3_A         1 sources; worst pin per chip, mOhm: U1220 12, U280 0, U620 30, U630 11, U635 12, U638 11, U651 52, U670 44, U790 45, U820 38, U840 44
+3V3_CMP       1 sources; worst pin per chip, mOhm: U300 0, U900 10, U901 10, U902 10, U903 10, U904 10, U905 10, U906 10, U907 10, U908 10
+3V3_D         1 sources; worst pin per chip, mOhm: U1100 16, U1110 18, U1120 41, U1130 74, U1140 72, U1150 98, U1200 47, U1201 45, U1202 77, U1210 178, U1220 190, U290 0, U400 65, U401 45, U402 62, U403 45, U405 55, U407 95, U795 184, U930 123, U931 97, U932 53
+3V3_PLL_RX    1 sources; worst pin per chip, mOhm: U260 0, U500 17, U615 14, Y610 10
+3V3_PLL_TX    1 sources; worst pin per chip, mOhm: U270 0, U520 19, U660 9, U665 23, U750 37, Y600 16
+3V8_IN_2V5    1 sources; worst pin per chip, mOhm: U250 12
+3V8_IN_A      1 sources; worst pin per chip, mOhm: U280 26
+3V8_IN_ADC    1 sources; worst pin per chip, mOhm: U310 20
+3V8_IN_CMP    1 sources; worst pin per chip, mOhm: U300 19
+3V8_IN_D      1 sources; worst pin per chip, mOhm: U290 33
+3V8_IN_NEG    1 sources; worst pin per chip, mOhm: U340 15
+3V8_IN_PLL_RX  1 sources; worst pin per chip, mOhm: U260 29
+3V8_IN_PLL_TX  1 sources; worst pin per chip, mOhm: U270 14
+3V8_SW        9 sources; worst pin per chip, mOhm: -
+5V0_A         2 sources; worst pin per chip, mOhm: U240 1, U860 13, U870 13, U930 11, U931 32, U932 34
+5V0_OUT       2 sources; worst pin per chip, mOhm: U1101 45, U1111 45, U1121 45, U1131 45, U1141 45, U1151 73, U1160 14
+5V0_RX        2 sources; worst pin per chip, mOhm: U220 6, U850 13
+5V0_TX        2 sources; worst pin per chip, mOhm: U230 6, U740 13
+5V5_GB_RX     3 sources; worst pin per chip, mOhm: -
+5V5_GB_TX     2 sources; worst pin per chip, mOhm: -
+5V5_IN_A      1 sources; worst pin per chip, mOhm: U240 12
+5V5_IN_OUT    1 sources; worst pin per chip, mOhm: U1160 17
+5V5_IN_RX     1 sources; worst pin per chip, mOhm: U220 12
+5V5_IN_TX     1 sources; worst pin per chip, mOhm: U230 13
+5V5_SW        7 sources; worst pin per chip, mOhm: -
+8V0_PA        3 sources; worst pin per chip, mOhm: U210 19
+BIAS_U760     2 sources; worst pin per chip, mOhm: -
+BIAS_U770     2 sources; worst pin per chip, mOhm: -
+BIAS_U810     2 sources; worst pin per chip, mOhm: -
+BIAS_U830     2 sources; worst pin per chip, mOhm: -
+FAN_12V       1 sources; worst pin per chip, mOhm: J1400 14, U1400 0
+JACK_IN       1 sources; worst pin per chip, mOhm: U1301 153, U1351 75, U350 19
+MRX_FEED      2 sources; worst pin per chip, mOhm: U1351 0
+MTX_FEED      2 sources; worst pin per chip, mOhm: U1301 0
+N2V5          1 sources; worst pin per chip, mOhm: D1000 58, D1010 32, D1020 205, D1030 166, D1040 80, D1050 81, D1060 81, D650 89, U1000 51, U1001 127, U1010 58, U1020 200, U1021 139, U1030 162, U1040 59, U1041 33, U1050 65, U1060 80, U1061 33, U340 0, U650 67, U652 73
+RX_G_OUT      1 sources; worst pin per chip, mOhm: U830 4
+RX_L_OUT      1 sources; worst pin per chip, mOhm: U810 4
+TX_D_OUT      1 sources; worst pin per chip, mOhm: U760 3
+TX_P_OUT      1 sources; worst pin per chip, mOhm: U770 6
+VADJ          2 sources; worst pin per chip, mOhm: J101 0, U1100 142, U1110 136, U1120 175, U1130 189, U1140 203, U1150 218, U400 16, U405 9, U407 86, U910 138
+   U407.1: 85.5 mOhm over 31 nodes
+   C400.1: 11.1 mOhm over 13 nodes
+   U1120.1: 164.6 mOhm over 60 nodes
+   U1120.5: 174.6 mOhm over 65 nodes
+   U400.1: 13.5 mOhm over 13 nodes
+   U400.2: 15.9 mOhm over 13 nodes
+   U405.1: 9.1 mOhm over 13 nodes
+   U1100.1: 142.5 mOhm over 63 nodes
+   U1100.5: 131.9 mOhm over 60 nodes
+   R400.1: 11.1 mOhm over 13 nodes
+   U1150.1: 207.4 mOhm over 104 nodes
+   U1150.5: 218.0 mOhm over 107 nodes
+          0.2 mOhm  ('B.Cu', 36.9, 34.6)
+          0.7 mOhm  ('B.Cu', 36.7, 34.8)
+          0.9 mOhm  ('B.Cu', 36.5, 34.8)
+          1.9 mOhm  ('In6.Cu', 36.5, 34.8)
+          2.9 mOhm  ('In5.Cu', 36.5, 34.8)
+          3.9 mOhm  ('In4.Cu', 36.5, 34.8)
+          4.4 mOhm  ('ZONE', 'In4.Cu', 0)
+          4.9 mOhm  ('In4.Cu', 51.3, 93.0)
+         25.2 mOhm  ('In4.Cu', 57.5, 93.0)
+         25.7 mOhm  ('ZONE', 'In4.Cu', 1)
+         26.2 mOhm  ('In4.Cu', 59.4, 91.6)
+         47.5 mOhm  ('In4.Cu', 64.0, 87.0)
+         48.5 mOhm  ('In3.Cu', 64.0, 87.0)
+         49.5 mOhm  ('In2.Cu', 64.0, 87.0)
+         50.5 mOhm  ('In1.Cu', 64.0, 87.0)
+         51.5 mOhm  ('F.Cu', 64.0, 87.0)
+         55.4 mOhm  ('F.Cu', 64.0, 84.6)
+         56.4 mOhm  ('In1.Cu', 64.0, 84.6)
+         57.4 mOhm  ('In2.Cu', 64.0, 84.6)
+         58.4 mOhm  ('In3.Cu', 64.0, 84.6)
+         59.4 mOhm  ('In4.Cu', 64.0, 84.6)
+         59.9 mOhm  ('ZONE', 'In4.Cu', 3)
+         60.4 mOhm  ('In4.Cu', 63.7, 73.9)
+         60.4 mOhm  ('In4.Cu', 63.6, 73.9)
+         74.5 mOhm  ('In4.Cu', 63.6, 69.6)
+         74.7 mOhm  ('In4.Cu', 63.5, 69.42)
+         75.7 mOhm  ('In3.Cu', 63.5, 69.42)
+         76.7 mOhm  ('In2.Cu', 63.5, 69.42)
+         77.7 mOhm  ('In1.Cu', 63.5, 69.42)
+         78.7 mOhm  ('F.Cu', 63.5, 69.42)
+         85.5 mOhm  ('F.Cu', 65.58, 69.42)
+         85.7 mOhm  ('F.Cu', 65.7, 69.2)
+         86.2 mOhm  ('F.Cu', 65.7, 68.9)
+         86.4 mOhm  ('F.Cu', 65.69, 68.7)
+         87.4 mOhm  ('In1.Cu', 65.69, 68.7)
+         88.4 mOhm  ('In2.Cu', 65.69, 68.7)
+         89.4 mOhm  ('In3.Cu', 65.69, 68.7)
+         90.4 mOhm  ('In4.Cu', 65.69, 68.7)
+         90.6 mOhm  ('In4.Cu', 65.7, 68.5)
+        101.8 mOhm  ('In4.Cu', 68.1, 66.1)
+        102.3 mOhm  ('ZONE', 'In4.Cu', 6)
+        102.8 mOhm  ('In4.Cu', 85.9, 68.5)
+        131.3 mOhm  ('In4.Cu', 85.9, 59.8)
+        132.3 mOhm  ('In3.Cu', 85.9, 59.8)
+        133.3 mOhm  ('In2.Cu', 85.9, 59.8)
+        134.3 mOhm  ('In1.Cu', 85.9, 59.8)
+        135.3 mOhm  ('F.Cu', 85.9, 59.8)
+        139.0 mOhm  ('F.Cu', 85.9, 57.5)
+        140.0 mOhm  ('In1.Cu', 85.9, 57.5)
+        141.0 mOhm  ('In2.Cu', 85.9, 57.5)
+        142.0 mOhm  ('In3.Cu', 85.9, 57.5)
+        143.0 mOhm  ('In4.Cu', 85.9, 57.5)
+        143.0 mOhm  ('In4.Cu', 86.0, 57.5)
+        156.0 mOhm  ('In4.Cu', 88.8, 54.7)
+        156.2 mOhm  ('In4.Cu', 88.92, 54.55)
+        157.2 mOhm  ('In3.Cu', 88.92, 54.55)
+        158.2 mOhm  ('In2.Cu', 88.92, 54.55)
+        159.2 mOhm  ('In1.Cu', 88.92, 54.55)
+        160.2 mOhm  ('F.Cu', 88.92, 54.55)
+        164.6 mOhm  ('F.Cu', 90.26, 54.55)
+        164.8 mOhm  ('F.Cu', 90.5, 54.4)
+        165.3 mOhm  ('F.Cu', 90.5, 54.1)
+        165.5 mOhm  ('F.Cu', 90.37, 53.98)
+        166.5 mOhm  ('In1.Cu', 90.37, 53.98)
+        167.5 mOhm  ('In2.Cu', 90.37, 53.98)
+        168.5 mOhm  ('In3.Cu', 90.37, 53.98)
+        169.5 mOhm  ('In4.Cu', 90.37, 53.98)
+        170.0 mOhm  ('ZONE', 'In4.Cu', 10)
+        170.5 mOhm  ('In4.Cu', 104.92, 54.55)
+        171.5 mOhm  ('In3.Cu', 104.92, 54.55)
+        172.5 mOhm  ('In2.Cu', 104.92, 54.55)
+        173.5 mOhm  ('In1.Cu', 104.92, 54.55)
+        174.5 mOhm  ('F.Cu', 104.92, 54.55)
+        178.9 mOhm  ('F.Cu', 106.26, 54.55)
+        179.1 mOhm  ('F.Cu', 106.5, 54.4)
+        179.5 mOhm  ('F.Cu', 106.5, 54.1)
+        179.7 mOhm  ('F.Cu', 106.37, 53.98)
+        180.7 mOhm  ('In1.Cu', 106.37, 53.98)
+        181.7 mOhm  ('In2.Cu', 106.37, 53.98)
+        182.7 mOhm  ('In3.Cu', 106.37, 53.98)
+        183.7 mOhm  ('In4.Cu', 106.37, 53.98)
+        184.2 mOhm  ('ZONE', 'In4.Cu', 9)
+        184.7 mOhm  ('In4.Cu', 120.92, 54.55)
+        185.7 mOhm  ('In3.Cu', 120.92, 54.55)
+        186.7 mOhm  ('In2.Cu', 120.92, 54.55)
+        187.7 mOhm  ('In1.Cu', 120.92, 54.55)
+        188.7 mOhm  ('F.Cu', 120.92, 54.55)
+        193.1 mOhm  ('F.Cu', 122.26, 54.55)
+        193.3 mOhm  ('F.Cu', 122.5, 54.4)
+        193.8 mOhm  ('F.Cu', 122.5, 54.1)
+        194.0 mOhm  ('F.Cu', 122.37, 53.98)
+        195.0 mOhm  ('In1.Cu', 122.37, 53.98)
+        196.0 mOhm  ('In2.Cu', 122.37, 53.98)
+        197.0 mOhm  ('In3.Cu', 122.37, 53.98)
+        198.0 mOhm  ('In4.Cu', 122.37, 53.98)
+        198.5 mOhm  ('ZONE', 'In4.Cu', 8)
+        199.0 mOhm  ('In4.Cu', 131.53, 54.55)
+        200.0 mOhm  ('In3.Cu', 131.53, 54.55)
+        201.0 mOhm  ('In2.Cu', 131.53, 54.55)
+        202.0 mOhm  ('In1.Cu', 131.53, 54.55)
+        203.0 mOhm  ('F.Cu', 131.53, 54.55)
+        207.2 mOhm  ('F.Cu', 132.8, 54.55)
+        207.2 mOhm  ('F.Cu', 132.8, 54.4)
+        207.4 mOhm  ('F.Cu', 132.86, 54.55)
+        211.1 mOhm  ('F.Cu', 134.0, 54.55)
+        214.2 mOhm  ('F.Cu', 134.0, 55.5)
+        218.0 mOhm  ('F.Cu', 135.14, 55.5)
+   U1110.1: 125.2 mOhm over 58 nodes
+   U1110.5: 135.8 mOhm over 61 nodes
+   U1140.1: 193.1 mOhm over 88 nodes
+   U1140.5: 203.1 mOhm over 93 nodes
+   U910.10: 129.0 mOhm over 65 nodes
+   U910.19: 127.8 mOhm over 69 nodes
+   U910.28: 137.7 mOhm over 71 nodes
+   U910.37: 110.4 mOhm over 47 nodes
+   U1130.1: 178.9 mOhm over 74 nodes
+   U1130.5: 188.8 mOhm over 79 nodes
+   R281.1: 24.3 mOhm over 15 nodes
+   C957.1: 122.1 mOhm over 60 nodes
+   C1140.1: 203.3 mOhm over 99 nodes
+   R407.1: 69.2 mOhm over 30 nodes
+   C1100.1: 130.1 mOhm over 60 nodes
+   C1150.1: 217.1 mOhm over 113 nodes
+   C470.1: 96.2 mOhm over 42 nodes
+   C450.1: 10.1 mOhm over 12 nodes
+   C956.1: 128.2 mOhm over 66 nodes
+   C954.1: 126.6 mOhm over 64 nodes
+   C955.1: 126.6 mOhm over 64 nodes
+   C1130.1: 189.0 mOhm over 85 nodes
+   C1120.1: 174.7 mOhm over 71 nodes
+   C1110.1: 126.3 mOhm over 57 nodes
+highest: VADJ U1150.5 218 mOhm, N2V5 D1020.1 205 mOhm, VADJ U1140.5 203 mOhm, N2V5 U1020.3 200 mOhm, 3V3_D U1220.28 190 mOhm, VADJ U1130.5 189 mOhm, 3V3_D U795.5 184 mOhm, 3V3_D U1210.5 178 mOhm, VADJ U1120.5 175 mOhm, N2V5 D1030.1 166 mOhm, N2V5 U1030.3 162 mOhm, 2V5 U1061.8 156 mOhm
+drop at the rail's whole current through its worst pin (an upper bound): 2V5 U1061.8 36 mV, 2V5 U1041.8 36 mV, 2V5 D1060.2 34 mV, 2V5 U1050.6 32 mV, 2V5 D1040.2 32 mV, 2V5 U1060.7 32 mV, 2V5 U1040.7 32 mV, 2V5 D1050.2 29 mV, 2V5 D650.2 29 mV, 2V5 U650.7 29 mV, 2V5 U652.8 28 mV, 2V5 D1000.2 23 mV
+current: 992 tracks and vias judged at the summed currents of the parts beyond them; the most loaded: 12P0V 0.40 mm on F.Cu 974 mA of 1231, 12V_BUS 0.40 mm on F.Cu 973 mA of 1231, 12V_BUS 0.40 mm on F.Cu 973 mA of 1231, 12P0V via 0.25 974 mA of 1239, 12P0V via 0.25 974 mA of 1239, 12P0V via 0.25 974 mA of 1239
+rail_drop: 166 chips' worst supply pins judged against 250 mOhm and 40 mV, 0 over

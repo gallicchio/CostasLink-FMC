@@ -1,0 +1,259 @@
+A6 {
+ "rset_ohm": 5100.0,
+ "cp_code": 7,
+ "icp_a": 0.002556862745098039,
+ "icp_1pct_a": [
+  0.002531547272374296,
+  0.0025826896415131707
+ ],
+ "pfd_hz": 25000000.0,
+ "n": 232,
+ "rf_hz": 5800000000.0,
+ "components": {
+  "C1": 3.9e-10,
+  "C2": 6.8e-09,
+  "C3": 1.6e-10,
+  "R2": 820.0,
+  "R3": 2000.0
+ },
+ "tolerances": {
+  "C1": 0.01,
+  "C2": 0.05,
+  "C3": 0.05,
+  "R2": 0.01,
+  "R3": 0.01,
+  "RSET": 0.01
+ },
+ "corners": {
+  "40": {
+   "fc_khz": [
+    56.75631659039398,
+    59.30595653178223
+   ],
+   "pm_deg": [
+    46.78337111021517,
+    50.53837831980766
+   ],
+   "peak_db": 3.3437427927347754
+  },
+  "60": {
+   "fc_khz": [
+    79.39168516758217,
+    82.8152028630385
+   ],
+   "pm_deg": [
+    48.03985454439544,
+    51.32903654702389
+   ],
+   "peak_db": 2.791097945328848
+  },
+  "80": {
+   "fc_khz": [
+    101.03057523601477,
+    105.36692166032108
+   ],
+   "pm_deg": [
+    46.59872366624606,
+    49.92906488848669
+   ],
+   "peak_db": 2.57873975449935
+  },
+  "100": {
+   "fc_khz": [
+    121.2996756661649,
+    126.84986621052242
+   ],
+   "pm_deg": [
+    44.15028414475836,
+    47.64548024796841
+   ],
+   "peak_db": 2.6711791748514564
+  },
+  "130": {
+   "fc_khz": [
+    149.29773588981305,
+    156.57952696319674
+   ],
+   "pm_deg": [
+    40.05629960761229,
+    43.68502521526031
+   ],
+   "peak_db": 3.303039037724523
+  }
+ },
+ "pfd_transimpedance_db_ohm": -9.775830558026648,
+ "pfd_filter_relative_corner_db": [
+  -0.596318050831881,
+  0.6197468056846596
+ ],
+ "slowest_corner": {
+  "fc_hz": 56756.31659039398,
+  "pm_deg": 48.93070172184528,
+  "one_pct_frequency_step_settling_s": 2.7889999999999996e-05
+ }
+}
+A7 {
+ "datasheet_30MHz_typ": {
+  "internal_ma": 40.0,
+  "load_duty": 0.5,
+  "per_driver_ma": 87.41051028179741,
+  "output_rail_ma": 524.4630616907845,
+  "added_12v_ma": 274.15114588381914,
+  "total_12v_ma": 1454.151145883819,
+  "total_12v_w": 17.449813750605827,
+  "total_without_legacy_double_count_ma": 1447.617054974728,
+  "with_two_mast_feeds_a": 2.454151145883819
+ },
+ "25pct_scaling": {
+  "internal_ma": 50.0,
+  "load_duty": 0.5,
+  "per_driver_ma": 97.41051028179741,
+  "output_rail_ma": 584.4630616907845,
+  "added_12v_ma": 305.51478224745546,
+  "total_12v_ma": 1485.5147822474555,
+  "total_12v_w": 17.826177386969466,
+  "total_without_legacy_double_count_ma": 1478.9806913383645,
+  "with_two_mast_feeds_a": 2.4855147822474555
+ },
+ "dc_high": {
+  "internal_ma": 0.075,
+  "load_duty": 1.0,
+  "per_driver_ma": 94.89602056359483,
+  "output_rail_ma": 569.376123381569,
+  "added_12v_ma": 297.62842813127463,
+  "total_12v_ma": 1477.6284281312746,
+  "total_12v_w": 17.731541137575295,
+  "total_without_legacy_double_count_ma": 1471.0943372221836,
+  "with_two_mast_feeds_a": 2.4776284281312746
+ }
+}
+B1 {
+ "rx_copper_ps": 899,
+ "tx_copper_ps": 925,
+ "copper_ps": 1824,
+ "non_fpga_ns": 5.5489999999999995,
+ "typical_scaled_fpga_ns": [
+  2.6,
+  3.0
+ ],
+ "typical_total_ns": [
+  8.149,
+  8.549
+ ],
+ "zcu102_j5_slow_total_ns": [
+  9.748999999999999,
+  9.949
+ ],
+ "zcu102_j4_slow_total_ns": [
+  9.748999999999999,
+  10.149
+ ],
+ "zedboard_slow_total_ns": [
+  13.748999999999999,
+  14.349
+ ],
+ "carrier_choice_reduction_ns": 4.4
+}
+B2 {
+ "fspl_1km_db": 107.71634309314211,
+ "noise_dbm": -87.98970004336019,
+ "rx_peak_ideal_dbm": -39.716343093142115,
+ "ideal_peak_snr_db": 48.27335695021807,
+ "table_peak_snr_db": 45.0,
+ "idle_snr_db": 34.0,
+ "ranges": {
+  "module_at_dish": {
+   "3x3": {
+    "published_formula_km": 2.600159563165271,
+    "idle_referenced_km": 0.7328245331389038
+   },
+   "5x5": {
+    "published_formula_km": 1.6405897731995387,
+    "idle_referenced_km": 0.4623810213992602
+   }
+  },
+  "lab_20m_LMR400": {
+   "3x3": {
+    "published_formula_km": 0.5623413251903491,
+    "idle_referenced_km": 0.15848931924611134
+   },
+   "5x5": {
+    "published_formula_km": 0.35481338923357547,
+    "idle_referenced_km": 0.1
+   }
+  },
+  "lab_20m_LMR600": {
+   "3x3": {
+    "published_formula_km": 0.9332543007969909,
+    "idle_referenced_km": 0.26302679918953814
+   },
+   "5x5": {
+    "published_formula_km": 0.5888436553555889,
+    "idle_referenced_km": 0.16595869074375605
+   }
+  },
+  "mast_20dBm": {
+   "3x3": {
+    "published_formula_km": 2.600159563165271,
+    "idle_referenced_km": 0.7328245331389038
+   },
+   "5x5": {
+    "published_formula_km": 1.6405897731995387,
+    "idle_referenced_km": 0.4623810213992602
+   }
+  },
+  "mast_27dBm": {
+   "3x3": {
+    "published_formula_km": 5.821032177708712,
+    "idle_referenced_km": 1.6405897731995387
+   },
+   "5x5": {
+    "published_formula_km": 3.6728230049808452,
+    "idle_referenced_km": 1.0351421666793434
+   }
+  },
+  "mast_30dBm": {
+   "3x3": {
+    "published_formula_km": 8.222426499470707,
+    "idle_referenced_km": 2.317394649968478
+   },
+   "5x5": {
+    "published_formula_km": 5.188000389289609,
+    "idle_referenced_km": 1.4621771744567178
+   }
+  }
+ },
+ "gaussian_slot_model": {
+  "3x3": {
+   "messages": 8,
+   "q_target": 1.736111111111111e-11,
+   "q_argument": 6.625011029985411,
+   "required_idle_snr_db": 23.719069109692136,
+   "at_30db_q": 9.665653973088871e-43,
+   "at_34db_q": 3.8747865366030284e-104
+  },
+  "5x5": {
+   "messages": 24,
+   "q_target": 5.787037037037037e-12,
+   "q_argument": 6.785430635267559,
+   "required_idle_snr_db": 23.926885301081242,
+   "at_30db_q": 9.665653973088871e-43,
+   "at_34db_q": 3.8747865366030284e-104
+  }
+ },
+ "margins_at_3km": {
+  "20": {
+   "idle_snr_db": 23.75757490560675,
+   "margin_to_3x3_plus_reserve_db": -12.242425094393251
+  },
+  "27": {
+   "idle_snr_db": 30.75757490560675,
+   "margin_to_3x3_plus_reserve_db": -5.242425094393251
+  },
+  "30": {
+   "idle_snr_db": 33.757574905606745,
+   "margin_to_3x3_plus_reserve_db": -2.242425094393255
+  }
+ },
+ "enbw_hz": 257605929.55178714
+}

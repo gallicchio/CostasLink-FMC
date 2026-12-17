@@ -1,0 +1,22 @@
+160 J101 positions match. Opens: [('D01', 'PG_C2M'), ('H01', 'VREF_A_M2C'), ('C02', 'DP0_C2M_P'), ('C03', 'DP0_C2M_N'), ('D04', 'GBTCLK0_M2C_P'), ('D05', 'GBTCLK0_M2C_N'), ('C06', 'DP0_M2C_P'), ('C07', 'DP0_M2C_N'), ('D29', 'TCK'), ('D33', 'TMS'), ('D34', 'TRST_L')]
+Supply pads: {'3P3V': 4, '3P3VAUX': 1, '12P0V': 2, 'GND': 62, 'VADJ': 2}
+ZCU102 HPC0 (J5) pin entries 72 Vivado overlaps 72 differences {} guide agreements 72
+ XDC directives 46 physical signals 71 DCO/data banks {'67'} {'66'}
+ HEAD timing filter keeps 17 of 23 missing ['det_a_p', 'det_b_p', 'trig0', 'trig1', 'trig2', 'trig3']
+ corrected: 23 of 23 and removing in0_p fails closed
+ZCU102 HPC1 (J4) pin entries 64 Vivado overlaps 64 differences {'LA18_P': ('Y8', 'AB9'), 'LA18_N': ('Y7', 'AC9')} guide agreements 62
+ XDC directives 41 physical signals 63 DCO/data banks {'67'} {'65'}
+ HEAD timing filter keeps 17 of 23 missing ['det_a_p', 'det_b_p', 'trig0', 'trig1', 'trig2', 'trig3']
+ corrected: 23 of 23 and removing in0_p fails closed
+ZC706 HPC (J37) pin entries 72 Vivado overlaps 72 differences {} guide agreements 0
+ XDC directives 46 physical signals 71 DCO/data banks {'13'} {'11'}
+ HEAD timing filter keeps 17 of 23 missing ['det_a_p', 'det_b_p', 'trig0', 'trig1', 'trig2', 'trig3']
+ corrected: 23 of 23 and removing in0_p fails closed
+ZC706 LPC (J5) pin entries 72 Vivado overlaps 72 differences {} guide agreements 0
+ XDC directives 46 physical signals 71 DCO/data banks {'12'} {'10'}
+ HEAD timing filter keeps 17 of 23 missing ['det_a_p', 'det_b_p', 'trig0', 'trig1', 'trig2', 'trig3']
+ corrected: 23 of 23 and removing in0_p fails closed
+ZedBoard LPC pin entries 72 Vivado overlaps 0 differences {} guide agreements 0
+ XDC directives 46 physical signals 71 DCO/data banks {'35'} {'34'}
+ HEAD timing filter keeps 17 of 23 missing ['det_a_p', 'det_b_p', 'trig0', 'trig1', 'trig2', 'trig3']
+ corrected: 23 of 23 and removing in0_p fails closed

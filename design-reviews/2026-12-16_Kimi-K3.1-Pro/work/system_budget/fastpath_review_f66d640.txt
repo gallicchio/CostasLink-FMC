@@ -1,0 +1,14 @@
+demodulator's pins to their 22 ohm            4 nets; longest pin-to-pin DEM_QLO_S      1.3 mm, 0 vias,    8 ps
+demodulator to baseband amplifiers            8 nets; longest pin-to-pin DEM_IHI       97.8 mm, 2 vias,  712 ps
+baseband amplifiers to their output resistors  4 nets; longest pin-to-pin Q_AMPP         1.6 mm, 0 vias,   10 ps
+output resistors to the comparators           4 nets; longest pin-to-pin I_OUTP         8.1 mm, 0 vias,   49 ps
+window comparators to the FMC (LVDS)         18 nets; longest pin-to-pin QW3_P         18.0 mm, 1 vias,  120 ps
+input jacks to their comparators             21 nets; longest pin-to-pin IN1_JACK      23.2 mm, 1 vias,  151 ps
+input comparators to the FMC (LVDS)          14 nets; longest pin-to-pin IN3_N        112.9 mm, 2 vias,  820 ps
+FMC to the output drivers                    18 nets; longest pin-to-pin OUT5         112.6 mm, 5 vias,  809 ps
+output drivers to the jacks                   6 nets; longest pin-to-pin OUT4_JACK      8.1 mm, 0 vias,   50 ps
+FMC transmit pairs into the drive network    16 nets; longest pin-to-pin TXQ1_N        61.8 mm, 0 vias,  377 ps
+drive network into the modulator              8 nets; longest pin-to-pin TXI_JP        81.0 mm, 2 vias,  593 ps
+   TXI, connector to divider, pair by pair: 897 to 920 ps
+   TXQ, connector to divider, pair by pair: 877 to 886 ps
+the turnaround's copper, each leg's longest net: receive 899 ps + transmit 925 ps = 1.82 ns

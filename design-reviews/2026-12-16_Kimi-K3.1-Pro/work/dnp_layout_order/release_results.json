@@ -1,0 +1,264 @@
+{
+ "zip": {
+  "files": [
+   "CostasLink-FMC-B_Cu.gbl",
+   "CostasLink-FMC-B_Mask.gbs",
+   "CostasLink-FMC-B_Paste.gbp",
+   "CostasLink-FMC-B_Silkscreen.gbo",
+   "CostasLink-FMC-Edge_Cuts.gm1",
+   "CostasLink-FMC-F_Cu.gtl",
+   "CostasLink-FMC-F_Mask.gts",
+   "CostasLink-FMC-F_Paste.gtp",
+   "CostasLink-FMC-F_Silkscreen.gto",
+   "CostasLink-FMC-In1_Cu.g1",
+   "CostasLink-FMC-In2_Cu.g2",
+   "CostasLink-FMC-In3_Cu.g3",
+   "CostasLink-FMC-In4_Cu.g4",
+   "CostasLink-FMC-In5_Cu.g5",
+   "CostasLink-FMC-In6_Cu.g6",
+   "CostasLink-FMC-NPTH.drl",
+   "CostasLink-FMC-PTH.drl",
+   "CostasLink-FMC-job.gbrjob"
+  ],
+  "count": 18,
+  "bad_crc": null
+ },
+ "job": {
+  "size": {
+   "X": 168.1,
+   "Y": 68.6
+  },
+  "layers": 8,
+  "thickness": 1.6,
+  "copper": [
+   0.035
+  ],
+  "dielectrics": [
+   0.1857
+  ]
+ },
+ "dnp_paste": {
+  "C775": {
+   "side": "F",
+   "block": "%TO.C,C775*%\nX153114999Y61575000D03*\nX153114999Y60615000D03*\n%TD*%",
+   "flashes": [
+    [
+     "153114999",
+     "61575000"
+    ],
+    [
+     "153114999",
+     "60615000"
+    ]
+   ]
+  },
+  "C860": {
+   "side": "F",
+   "block": "%TO.C,C860*%\nX28380000Y17000000D03*\nX27420000Y17000000D03*\n%TD*%",
+   "flashes": [
+    [
+     "28380000",
+     "17000000"
+    ],
+    [
+     "27420000",
+     "17000000"
+    ]
+   ]
+  },
+  "C861": {
+   "side": "F",
+   "block": "%TO.C,C861*%\nX28380000Y8700000D03*\nX27420000Y8700000D03*\n%TD*%",
+   "flashes": [
+    [
+     "28380000",
+     "8700000"
+    ],
+    [
+     "27420000",
+     "8700000"
+    ]
+   ]
+  },
+  "C870": {
+   "side": "F",
+   "block": "%TO.C,C870*%\nX28380000Y32500000D03*\nX27420000Y32500000D03*\n%TD*%",
+   "flashes": [
+    [
+     "28380000",
+     "32500000"
+    ],
+    [
+     "27420000",
+     "32500000"
+    ]
+   ]
+  },
+  "C871": {
+   "side": "F",
+   "block": "%TO.C,C871*%\nX28380000Y24200000D03*\nX27420000Y24200000D03*\n%TD*%",
+   "flashes": [
+    [
+     "28380000",
+     "24200000"
+    ],
+    [
+     "27420000",
+     "24200000"
+    ]
+   ]
+  },
+  "C862": {
+   "side": "B",
+   "block": "%TO.C,C862*%\nX32299999Y12370000D03*\nX32299999Y13330000D03*\n%TD*%",
+   "flashes": [
+    [
+     "32299999",
+     "12370000"
+    ],
+    [
+     "32299999",
+     "13330000"
+    ]
+   ]
+  },
+  "C872": {
+   "side": "B",
+   "block": "%TO.C,C872*%\nX32299999Y27870000D03*\nX32299999Y28830000D03*\n%TD*%",
+   "flashes": [
+    [
+     "32299999",
+     "27870000"
+    ],
+    [
+     "32299999",
+     "28830000"
+    ]
+   ]
+  }
+ },
+ "drills": {
+  "CostasLink-FMC-PTH.drl": {
+   "tools": {
+    "1": 0.25,
+    "2": 1.0,
+    "3": 1.3,
+    "4": 1.5,
+    "5": 1.6,
+    "6": 1.7,
+    "7": 2.7
+   },
+   "counts": {
+    "1": 2973,
+    "2": 4,
+    "3": 2,
+    "4": 13,
+    "5": 8,
+    "6": 52,
+    "7": 7
+   },
+   "total": 3059
+  },
+  "CostasLink-FMC-NPTH.drl": {
+   "tools": {
+    "1": 1.27
+   },
+   "counts": {
+    "1": 2
+   },
+   "total": 2
+  }
+ },
+ "fiducial_shapes": [
+  {
+   "side": "F",
+   "kind": "Cu",
+   "x": 3.0,
+   "y": 3.0,
+   "diameter": 1.0
+  },
+  {
+   "side": "F",
+   "kind": "Cu",
+   "x": 3.0,
+   "y": 65.5,
+   "diameter": 1.0
+  },
+  {
+   "side": "F",
+   "kind": "Cu",
+   "x": 156.0,
+   "y": 27.0,
+   "diameter": 1.0
+  },
+  {
+   "side": "F",
+   "kind": "Mask",
+   "x": 3.0,
+   "y": 3.0,
+   "diameter": 3.0
+  },
+  {
+   "side": "F",
+   "kind": "Mask",
+   "x": 3.0,
+   "y": 65.5,
+   "diameter": 3.0
+  },
+  {
+   "side": "F",
+   "kind": "Mask",
+   "x": 156.0,
+   "y": 27.0,
+   "diameter": 3.0
+  },
+  {
+   "side": "B",
+   "kind": "Cu",
+   "x": 3.0,
+   "y": 3.0,
+   "diameter": 1.0
+  },
+  {
+   "side": "B",
+   "kind": "Cu",
+   "x": 3.0,
+   "y": 65.5,
+   "diameter": 1.0
+  },
+  {
+   "side": "B",
+   "kind": "Cu",
+   "x": 159.5,
+   "y": 12.0,
+   "diameter": 1.0
+  },
+  {
+   "side": "B",
+   "kind": "Mask",
+   "x": 3.0,
+   "y": 3.0,
+   "diameter": 3.0
+  },
+  {
+   "side": "B",
+   "kind": "Mask",
+   "x": 3.0,
+   "y": 65.5,
+   "diameter": 3.0
+  },
+  {
+   "side": "B",
+   "kind": "Mask",
+   "x": 159.5,
+   "y": 12.0,
+   "diameter": 3.0
+  }
+ ],
+ "bom": {
+  "lines": 137,
+  "refs": 824,
+  "duplicates": [],
+  "dnp_present": []
+ }
+}

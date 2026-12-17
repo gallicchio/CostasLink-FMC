@@ -1,0 +1,108 @@
+diff --git a/gen/board.py b/gen/board.py
+index 95b2655..f653029 100644
+--- a/gen/board.py
++++ b/gen/board.py
+@@ -985,6 +985,11 @@ def setup(board):
+         pass
+ 
+ 
++def save(board):
++    board.Save(OUT_PCB)
++    ST.write_physical_stack(OUT_PCB)
++
++
+ def outline(board):
+     r = 1.0
+     pts = [(0, 0), (F.L, 0), (F.L, F.W), (0, F.W)]
+@@ -1269,7 +1274,7 @@ def main():
+     for pr in probs:
+         print("   PLACEMENT: " + pr)
+     os.makedirs(os.path.dirname(OUT_PCB), exist_ok=True)
+-    board.Save(OUT_PCB)
++    save(board)
+     if probs:
+         raise SystemExit("board: the connector or a jack is not where it must be")
+     json.dump({r: dict(x=p.x, y=p.y, rot=p.rot, side=p.side, home=p.home) for r, p in parts.items()},
+@@ -1281,7 +1286,7 @@ def main():
+         copper.build(board, fps, data)
+         if os.environ.get("COSTASLINK_PLANNED") or os.environ.get("COSTASLINK_FASTONLY") == "1" \
+                 or os.environ.get("COSTASLINK_STOP_AT"):
+-            board.Save(OUT_PCB)
++            save(board)
+             print("board: planned copper saved for tools/freeroute.py -> %s" % os.path.relpath(OUT_PCB, ROOT))
+             return 0
+         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+@@ -1303,7 +1308,7 @@ def main():
+         if npv:
+             print("tidy: %d ground vias added in paddles (tools/paddle_vias.py)" % npv)
+             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+-        board.Save(OUT_PCB)
++        save(board)
+     print("board: %d footprints -> %s (%.0f s)" % (len(parts), os.path.relpath(OUT_PCB, ROOT), time.time() - t0))
+     return 0
+ 
+diff --git a/gen/stack.py b/gen/stack.py
+index 0b1f9be..ab65ea5 100644
+--- a/gen/stack.py
++++ b/gen/stack.py
+@@ -58,3 +58,60 @@ else:
+     BUS = {0: 4.0, 1: 2.5, 2: 3.0, 3: 1.0}
+ INNER = ["In%d.Cu" % k for k in range(1, N - 1)]                 # every inner layer, top down
+ COPPER = ["F.Cu"] + INNER + ["B.Cu"]
++
++
++def _physical_layers():
++    if N != 8:
++        return []
++    return [
++        ("F.SilkS", "Top Silk Screen", None, None, None, None),
++        ("F.Paste", "Top Solder Paste", None, None, None, None),
++        ("F.Mask", "Top Solder Mask", 0.01, None, None, None),
++        ("F.Cu", "copper", 0.035, None, None, None),
++        ("dielectric 1", "prepreg", 0.2104, "FR4", 4.4, 0.02),
++        ("In1.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 2", "core", 0.2, "FR4", 4.6, 0.02),
++        ("In2.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 3", "prepreg", 0.2104, "FR4", 4.4, 0.02),
++        ("In3.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 4", "core", 0.2, "FR4", 4.6, 0.02),
++        ("In4.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 5", "prepreg", 0.2104, "FR4", 4.4, 0.02),
++        ("In5.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 6", "core", 0.2, "FR4", 4.6, 0.02),
++        ("In6.Cu", "copper", 0.0152, None, None, None),
++        ("dielectric 7", "prepreg", 0.2104, "FR4", 4.4, 0.02),
++        ("B.Cu", "copper", 0.035, None, None, None),
++        ("B.Mask", "Bottom Solder Mask", 0.01, None, None, None),
++        ("B.Paste", "Bottom Solder Paste", None, None, None, None),
++        ("B.SilkS", "Bottom Silk Screen", None, None, None, None),
++    ]
++
++
++def _stackup_text():
++    lines = ["\t(stackup"]
++    for name, kind, thick, material, epsilon, loss in _physical_layers():
++        fields = ['(type "%s")' % kind]
++        if thick is not None:
++            fields.append("(thickness %s)" % ("%.4f" % thick).rstrip("0").rstrip("."))
++        if material is not None:
++            fields.append('(material "%s")' % material)
++        if epsilon is not None:
++            fields.append("(epsilon_r %s)" % epsilon)
++        if loss is not None:
++            fields.append("(loss_tangent %s)" % loss)
++        lines.append('\t\t(layer "%s" %s)' % (name, " ".join(fields)))
++    lines += ['\t\t(copper_finish "None")', "\t\t(dielectric_constraints no)", "\t)"]
++    return "\n".join(lines) + "\n"
++
++
++def write_physical_stack(path):
++    """Write JLC08161H-7628's physical stack so the Gerber job cannot silently default to another one."""
++    if N != 8:
++        return
++    text = open(path).read()
++    assert "(stackup" not in text, "board already has a physical stack; do not overwrite it blindly"
++    needle = "(setup\n"
++    assert text.count(needle) == 1
++    with open(path, "w") as f:
++        f.write(text.replace(needle, needle + _stackup_text(), 1))

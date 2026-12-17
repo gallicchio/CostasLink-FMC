@@ -1,0 +1,101 @@
+Bus ripple (the converter's output capacitors, peak at each harmonic):
+  5V5_SW: 0.30 A p-p in the inductor; 2.1 MHz 194 uV, 4.2 MHz 49 uV, 6.3 MHz 138 uV, 8.4 MHz 56 uV, 10.5 MHz 76 uV
+  3V8_SW: 0.26 A p-p in the inductor; 2.1 MHz 164 uV, 4.2 MHz 180 uV, 6.3 MHz 24 uV, 8.4 MHz 85 uV, 10.5 MHz 92 uV
+  N2V5 (LM27761): 2 mV p-p at about 2 MHz (its sheet's figure 5-1)
+
+Spurs at the comparators' inputs (the worst of the first ten harmonics):
+  the bead as a wire          1.456 uV at  6.3 MHz (-39.5 dB from the source)  1.2e-03 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)
+  the bead as a wire          0.000 uV at 21.0 MHz (-100.0 dB from the source)  3.8e-07 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)
+  the bead as a wire          0.000 uV at  2.1 MHz (-132.1 dB from the source)  4.0e-08 of the window LSB   5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold
+  the bead as a wire          1.456 uV at  6.3 MHz (-39.5 dB from the source)  1.2e-03 of the window LSB   5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)
+  the bead as a wire          1.609 uV at  2.1 MHz (-40.1 dB from the source)  1.3e-03 of the window LSB   3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input
+  the bead as a wire          0.000 uV at  2.1 MHz (-225.7 dB from the source)  7.0e-13 of the window LSB   3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs
+  the bead as a wire          1.695 uV at 10.5 MHz (-34.6 dB from the source)  2.3e-03 of the detector LSB   3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input
+  the bead as a wire         10.000 uV at  2.0 MHz (-40.0 dB from the source)  1.4e-02 of the detector LSB   N2V5 (LM27761 ripple) > a detector comparator's VEE, referred to its input
+  the bead as a wire       1000.000 uV at  2.0 MHz (  0.0 dB from the source)  1.4e+00 of the detector LSB   N2V5 > the same, with no rejection at all (bound)
+  the bead as a wire          0.000 uV at  2.0 MHz (-127.5 dB from the source)  5.8e-07 of the detector LSB   N2V5 > divider node (10k / 15k, 100 nF) > OPA2388 > 100 ohm / 100 nF > a detector threshold
+  the bead as a wire          7.957 uV at  2.0 MHz (-42.0 dB from the source)  1.1e-02 of the detector LSB   N2V5 > OPA2388's own supply > 100 ohm / 100 nF > a detector threshold
+  the bead as a wire          2.111 uV at  2.0 MHz (-53.5 dB from the source)  2.9e-03 of the detector LSB   N2V5 > BAV99's 1.5 pF > DET_IN (112 ohm to the jack's 12.45)
+  bead L 0.5 uH               0.001 uV at 21.0 MHz (-90.2 dB from the source)  1.2e-06 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)
+  bead L 0.5 uH               0.000 uV at 21.0 MHz (-160.2 dB from the source)  3.7e-10 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)
+  bead L 0.5 uH               0.000 uV at  2.1 MHz (-190.6 dB from the source)  4.7e-11 of the window LSB   5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold
+  bead L 0.5 uH               0.001 uV at 21.0 MHz (-90.2 dB from the source)  1.2e-06 of the window LSB   5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)
+  bead L 0.5 uH               0.022 uV at  2.1 MHz (-77.3 dB from the source)  1.8e-05 of the window LSB   3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input
+  bead L 0.5 uH               0.000 uV at  2.1 MHz (-262.8 dB from the source)  9.6e-15 of the window LSB   3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs
+  bead L 0.5 uH               0.002 uV at 16.8 MHz (-91.5 dB from the source)  2.2e-06 of the detector LSB   3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input
+  bead L 1.0 uH               0.001 uV at 21.0 MHz (-96.2 dB from the source)  5.8e-07 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)
+  bead L 1.0 uH               0.000 uV at 21.0 MHz (-166.2 dB from the source)  1.8e-10 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)
+  bead L 1.0 uH               0.000 uV at  2.1 MHz (-196.6 dB from the source)  2.4e-11 of the window LSB   5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold
+  bead L 1.0 uH               0.001 uV at 21.0 MHz (-96.2 dB from the source)  5.8e-07 of the window LSB   5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)
+  bead L 1.0 uH               0.011 uV at  2.1 MHz (-83.4 dB from the source)  9.1e-06 of the window LSB   3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input
+  bead L 1.0 uH               0.000 uV at  2.1 MHz (-268.9 dB from the source)  4.8e-15 of the window LSB   3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs
+  bead L 1.0 uH               0.001 uV at 16.8 MHz (-97.5 dB from the source)  1.1e-06 of the detector LSB   3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input
+  bead L 2.0 uH               0.000 uV at 21.0 MHz (-101.7 dB from the source)  3.1e-07 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)
+  bead L 2.0 uH               0.000 uV at 21.0 MHz (-171.7 dB from the source)  9.8e-11 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)
+  bead L 2.0 uH               0.000 uV at  2.1 MHz (-202.6 dB from the source)  1.2e-11 of the window LSB   5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold
+  bead L 2.0 uH               0.000 uV at 21.0 MHz (-101.7 dB from the source)  3.1e-07 of the window LSB   5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)
+  bead L 2.0 uH               0.006 uV at  2.1 MHz (-89.5 dB from the source)  4.5e-06 of the window LSB   3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input
+  bead L 2.0 uH               0.000 uV at  2.1 MHz (-275.0 dB from the source)  2.4e-15 of the window LSB   3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs
+  bead L 2.0 uH               0.000 uV at 16.8 MHz (-103.2 dB from the source)  5.7e-07 of the detector LSB   3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input
+  bead L 3.0 uH               0.000 uV at 21.0 MHz (-104.4 dB from the source)  2.3e-07 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)
+  bead L 3.0 uH               0.000 uV at 21.0 MHz (-174.4 dB from the source)  7.1e-11 of the window LSB   5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)
+  bead L 3.0 uH               0.000 uV at  2.1 MHz (-206.1 dB from the source)  7.9e-12 of the window LSB   5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold
+  bead L 3.0 uH               0.000 uV at 21.0 MHz (-104.4 dB from the source)  2.3e-07 of the window LSB   5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)
+  bead L 3.0 uH               0.004 uV at  2.1 MHz (-93.0 dB from the source)  3.0e-06 of the window LSB   3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input
+  bead L 3.0 uH               0.000 uV at  2.1 MHz (-278.5 dB from the source)  1.6e-15 of the window LSB   3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs
+  bead L 3.0 uH               0.000 uV at 16.8 MHz (-106.2 dB from the source)  4.0e-07 of the detector LSB   3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input
+
+The largest: 1000.00 uV, 1.4e+00 of a threshold step: N2V5 > the same, with no rejection at all (bound) (the bead as a wire)
+
+The beads' resonances (bus to the node behind the bead):
+  FB21           12V_BUS  10u0805   TPS7A47 (8V0_PA)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB22           5V5_SW   10u0805   TPS7A94 (5V0_RX)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB23           5V5_SW   10u0805   TPS7A94 (5V0_TX)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB24           5V5_SW   10u0805   TPS7A94 (5V0_A)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB25           3V8_SW   10u0805   TPS7A94 (2V5)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB26..FB29     3V8_SW   1u        TPS7A20 (3V3_PLL_RX/TX, 3V3_A, 3V3_D)
+      L 0.5 uH: corner  252 kHz, Q  4.9, peak +13.9 dB; at 2.1 MHz  -37.2 dB
+      L 1.0 uH: corner  178 kHz, Q  7.0, peak +16.9 dB; at 2.1 MHz  -43.3 dB
+      L 2.0 uH: corner  126 kHz, Q  9.9, peak +19.7 dB; at 2.1 MHz  -49.3 dB
+      L 3.0 uH: corner  103 kHz, Q 12.1, peak +21.3 dB; at 2.1 MHz  -52.8 dB
+  FB300, FB310   3V8_SW   1u        TPS7A20 (3V3_CMP, 1V8_ADC)
+      L 0.5 uH: corner  252 kHz, Q  4.9, peak +13.9 dB; at 2.1 MHz  -37.2 dB
+      L 1.0 uH: corner  178 kHz, Q  7.0, peak +16.9 dB; at 2.1 MHz  -43.3 dB
+      L 2.0 uH: corner  126 kHz, Q  9.9, peak +19.7 dB; at 2.1 MHz  -49.3 dB
+      L 3.0 uH: corner  103 kHz, Q 12.1, peak +21.3 dB; at 2.1 MHz  -52.8 dB
+  FB340          3V8_SW   4u7_0603  LM27761 (N2V5)
+      L 0.5 uH: corner  134 kHz, Q  2.7, peak  +8.7 dB; at 2.1 MHz  -49.4 dB
+      L 1.0 uH: corner   95 kHz, Q  3.8, peak +11.6 dB; at 2.1 MHz  -55.4 dB
+      L 2.0 uH: corner   67 kHz, Q  5.3, peak +14.5 dB; at 2.1 MHz  -61.4 dB
+      L 3.0 uH: corner   55 kHz, Q  6.5, peak +16.2 dB; at 2.1 MHz  -64.9 dB
+  FB1390, FB1391 5V5_SW   10u0805   the gain blocks directly (5V5_GB_TX/RX)
+      L 0.5 uH: corner   92 kHz, Q  1.9, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   65 kHz, Q  2.6, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   46 kHz, Q  3.7, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   38 kHz, Q  4.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  FB1100         5V0_A    10u0805   the trigger drivers directly (5V0_TRIG; 10 uF + 4 x 1.1 uF)
+      L 0.5 uH: corner   73 kHz, Q  1.5, peak  +5.7 dB; at 2.1 MHz  -58.5 dB
+      L 1.0 uH: corner   52 kHz, Q  2.1, peak  +8.6 dB; at 2.1 MHz  -64.5 dB
+      L 2.0 uH: corner   36 kHz, Q  3.0, peak +11.5 dB; at 2.1 MHz  -70.5 dB
+      L 3.0 uH: corner   30 kHz, Q  3.6, peak +13.2 dB; at 2.1 MHz  -74.1 dB
+  The regulators' rejection at those corners (30 to 300 kHz): TPS7A94 75 dB or more at 100 kHz (fig. 6-4), TPS7A20 about 60 dB (fig. 5-61, 5-63)

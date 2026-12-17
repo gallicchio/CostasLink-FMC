@@ -1,0 +1,97 @@
+U200 12P0V => 12V_BUS ILM 2670.0 Eq.7 A (extrapolation if R>6650) 1.249 V/A 0.48594000000000004 FLT FLT_20_N
+  UV/rise 9.6341..10.4
+U350 JACK_IN => 12V_BUS ILM 1330.0 Eq.7 A (extrapolation if R>6650) 2.507 V/A 0.24206 FLT FLT_35_N
+  UV/rise 9.6341..10.4
+U1301 JACK_IN => MTX_FEED ILM 6650.0 Eq.7 A (extrapolation if R>6650) 0.501 V/A 1.2103 FLT FLT_N
+U1351 JACK_IN => MRX_FEED ILM 6650.0 Eq.7 A (extrapolation if R>6650) 0.501 V/A 1.2103 FLT FLT_N
+U1400 12V_BUS => FAN_12V ILM 9090.0 Eq.7 A (extrapolation if R>6650) 0.367 V/A 1.65438 FLT FLT_N
+jack OV/rise 14.538..15.677 fall 13.22..14.309
+JACK_GOOD at 10.2 worst sink (-3.1uA) 1.0776 nom/no leakage 1.2511
+JACK_GOOD at 11.45 worst sink (-3.1uA) 1.2282 nom/no leakage 1.4044
+JACK_GOOD at 14.6 worst sink (-3.1uA) 1.6079 nom/no leakage 1.7907
+12V_BUS direct C uF 65.2 90us coast, 1A V 1.3803680981595092
+5V5 nom 5.5200000000000005 25C 5.3723..5.6715 0-85 5.3451..5.6996 full 5.318..5.7277 with 150nA 5.3092..5.7366 0.1% divider with 150nA 5.3915..5.6489 A pp @12V 0.302
+  EN e.g. 9.371292517006802 worst high, no pull 10.163391740534598
+3V8 nom 3.7920000000000003 25C 3.6954..3.891 0-85 3.6768..3.9102 full 3.6581..3.9295 with 150nA 3.6525..3.9352 0.1% divider with 150nA 3.7047..3.8796 A pp @12V 0.263
+  EN e.g. 9.371292517006802 worst high, no pull 10.163391740534598
+5V0_RX DC 4.8789..5.0821 PG 4.3676..5.076 fall high (typ hyst) 4.9318 PG high if changed 4.8501 tau/ms 156.0
+  PG divider parallel kOhm, high 11.992886456908344 PG at Vout low, min FB w/o leak 0.2029760192221665
+5V0_TX DC 4.8789..5.0821 PG 4.3676..5.076 fall high (typ hyst) 4.9318 PG high if changed 4.8501 tau/ms 156.0
+  PG divider parallel kOhm, high 11.992886456908344 PG at Vout low, min FB w/o leak 0.2029760192221665
+5V0_A DC 4.9965..5.2045 PG 4.4721..5.1977 fall high (typ hyst) 5.05 PG high if changed 4.9717 tau/ms 159.8
+  PG divider parallel kOhm, high 12.005303941215766 PG at Vout low, min FB w/o leak 0.2030050265765557
+5V0_A t to 5.01 from 93%, nominal/ms 220.19259260961022
+2V5 DC 2.4237..2.5267 PG 2.1744..2.5214 fall high (typ hyst) 2.4497 PG high if changed 2.4171 tau/ms 77.5
+  PG divider parallel kOhm, high 11.455928473177442 PG at Vout low, min FB w/o leak 0.20295161391757496
+5V0_OUT DC 4.8789..5.0821 PG 4.3676..5.076 fall high (typ hyst) 4.9318 PG high if changed 4.8501 tau/ms 156.0
+  PG divider parallel kOhm, high 11.992886456908344 PG at Vout low, min FB w/o leak 0.2029760192221665
+negative magnitude 2.4391..2.5642
+CMP_EN, 1.71V with 500k EN pulldown 1.5267857142857142
+Gated rails inquiry [('R281', '2'), ('R282', '1'), ('U250', '3'), ('U300', '3'), ('U340', '6')]
+U640 input 6 edge to VAC_REF Vpp, if driver 20 ohm 1.0595473833097593 tau us 2.121 peak hypothetical clamp mA at .2V 7.13258688203622
+U640 input 3 edge to VAC_REF Vpp, if driver 20 ohm 1.0595473833097593 tau us 2.121 peak hypothetical clamp mA at .2V 7.13258688203622
+MISO_M [('U1220', '26'), ('U405', '4'), ('U932', '15')]
+SCLK [('U1220', '24'), ('U400', '21'), ('U500', '1'), ('U520', '1'), ('U620', '6'), ('U750', '17'), ('U820', '17'), ('U930', '13'), ('U931', '13'), ('U932', '13')]
+MOSI [('U1220', '25'), ('U400', '20'), ('U500', '2'), ('U520', '2'), ('U620', '7'), ('U750', '18'), ('U820', '18'), ('U930', '14')]
+SPI_CS_STROBE [('J101', 'H26'), ('U400', '8')]
+SPI_SCLK [('J101', 'H22'), ('U400', '3'), ('U910', '45')]
+SPI_MOSI [('J101', 'H23'), ('U400', '4'), ('U910', '44')]
+LOOP_HOLD [('J101', 'G22'), ('U400', '9')]
+TX_ENABLE [('J101', 'H25'), ('R401', '1'), ('U400', '10')]
+TX_INH [('R795', '2'), ('U1101', '6'), ('U1111', '6'), ('U1121', '6'), ('U1131', '6'), ('U1141', '6'), ('U1151', '6'), ('U740', '1'), ('U795', '4')]
+CLK_SEL_B [('R668', '2'), ('R669', '1'), ('U640', '2')]
+FLT_N [('R1204', '2'), ('U1201', '4'), ('U1301', '4'), ('U1351', '4'), ('U1400', '4')]
+mid 2.4017467248908297 range 2.3408..2.4631
+I FDA gain (from tap/ideal internal) 2.01 1.6275303643724697 CM @summing node 3.255456765867542 at ADC 0.9191870181680953 mA/leg 7.412798533613672
+PD Hi-Z conditional output 1.258705035971223 Rth including 22 238.11099691675233 current at 0.3V (mA) 4.026294662511546 feedback pole MHz 791.8156372731112 shunt pole w/400 Ohm diff MHz 950.4659319075954
+ADC differential filter (external only) MHz 693.0941070130926
+Q FDA gain (from tap/ideal internal) 2.01 1.6275303643724697 CM @summing node 3.255456765867542 at ADC 0.9191870181680953 mA/leg 7.412798533613672
+PD Hi-Z conditional output 1.258705035971223 Rth including 22 238.11099691675233 current at 0.3V (mA) 4.026294662511546 feedback pole MHz 791.8156372731112 shunt pole w/400 Ohm diff MHz 950.4659319075954
+ADC differential filter (external only) MHz 693.0941070130926
+Window threshold: tau 0.001 s; V at pins if DAC=0 and signal=2.40 0.876 (2 comparators, Eq.1 DC)
+AC time constants ns, Zsrc 0/50 49.800000000000004 99.80000000000001 power per resistor, 5V 0.2510040160642571
+TH_DAC filter ms 0.6 TH_F us 9.714285714285715
+fast feedback 0.029411764705882353 hyst V (fast swing min/typ/max) 0.00735 0.01029 0.01324 midpoint min/max (V) -0.93529 1.97647
+slow feedback 0.05714285714285714 hyst V (fast swing min/typ/max) 0.01429 0.02 0.02571 midpoint min/max (V) -0.87429 1.95429
+LMG 50R high A/V, open first V, R power W 0.09482102056359483 4.741051028179742 9.482102056359484 0.017982051881443348
+LMG 10000000.0 0.5 driver W 0.06873766674458764 six rail A 0.3644630616907845 12V total, replacing pending typical/max 1.158 1.356
+smaller supply 11.4V bus, max-estimate, 88% incl 175mA PA 1.4123662380914206
+LMG 30000000.0 0.5 driver W 0.20153766674458765 six rail A 0.5244630616907845 12V total, replacing pending typical/max 1.242 1.44
+smaller supply 11.4V bus, max-estimate, 88% incl 175mA PA 1.5004045156033823
+LMG 0 1 driver W 0.004675333489175271 six rail A 0.568926123381569 12V total, replacing pending typical/max 1.265 1.463
+smaller supply 11.4V bus, max-estimate, 88% incl 175mA PA 1.5248698366294118
+TEL 0 VCXO_VC gain 0.5 us 50.0
+TEL 1 RXDET_V gain 1.0 us 10.0
+TEL 2 TXDET_V gain 1.0 us 10.0
+TEL 3 12V_BUS gain 0.1639 us 83.61
+TEL 4 5V0_A gain 0.3333 us 66.67
+TEL 5 3V3_CMP gain 0.5 us 50.0
+TEL 6 5V0_RX gain 0.3333 us 66.67
+TEL 7 5V0_TX gain 0.3333 us 66.67
+TEL 8 8V0_PA gain 0.25 us 75.0
+TEL 9 ILM_20 gain 1.0 us 100.0
+TEL 10 ILM_35 gain 1.0 us 100.0
+TEL 11 ILM_MTX gain 1.0 us 100.0
+TEL 12 ILM_MRX gain 1.0 us 100.0
+LED at 2.0V Vf, 0.1V sink: mA 1.1999999999999997
+Icp/code7 mA 2.556862745098039
+PFD/RF/CP/K 25 5800 7 40 kHz 56.8-59.3, PM 46.78-50.54, peak 3.34 dB
+PFD/RF/CP/K 25 5800 7 60 kHz 79.4-82.8, PM 48.04-51.33, peak 2.79 dB
+PFD/RF/CP/K 25 5800 7 80 kHz 101.0-105.4, PM 46.60-49.93, peak 2.58 dB
+PFD/RF/CP/K 25 5800 7 100 kHz 121.3-126.8, PM 44.15-47.65, peak 2.67 dB
+PFD/RF/CP/K 25 4900 7 40 kHz 65.2-68.0, PM 47.70-51.26, peak 3.09 dB
+PFD/RF/CP/K 25 4900 7 60 kHz 91.5-95.4, PM 47.47-50.70, peak 2.64 dB
+PFD/RF/CP/K 25 4900 7 80 kHz 116.1-121.3, PM 44.84-48.30, peak 2.61 dB
+PFD/RF/CP/K 25 4900 7 100 kHz 138.8-145.4, PM 41.65-45.24, peak 3.02 dB
+PFD/RF/CP/K 10 5800 7 40 kHz 28.7-30.2, PM 36.28-40.06, peak 5.30 dB
+PFD/RF/CP/K 10 5800 7 60 kHz 38.2-40.1, PM 41.63-45.61, peak 4.32 dB
+PFD/RF/CP/K 10 5800 7 80 kHz 47.5-49.7, PM 44.89-48.81, peak 3.74 dB
+PFD/RF/CP/K 10 5800 7 100 kHz 56.8-59.3, PM 46.78-50.54, peak 3.34 dB
+PFD/RF/CP/K 20 5800 7 40 kHz 47.5-49.7, PM 44.89-48.81, peak 3.74 dB
+PFD/RF/CP/K 20 5800 7 60 kHz 65.9-68.8, PM 47.75-51.30, peak 3.07 dB
+PFD/RF/CP/K 20 5800 7 80 kHz 83.8-87.4, PM 47.90-51.15, peak 2.73 dB
+PFD/RF/CP/K 20 5800 7 100 kHz 101.0-105.4, PM 46.60-49.93, peak 2.58 dB
+PFD/RF/CP/K 25 4900 5 40 kHz 51.6-53.9, PM 45.86-49.72, peak 3.55 dB
+PFD/RF/CP/K 25 4900 5 60 kHz 71.9-75.0, PM 48.03-51.42, peak 2.93 dB
+PFD/RF/CP/K 25 4900 5 80 kHz 91.5-95.4, PM 47.47-50.70, peak 2.64 dB
+PFD/RF/CP/K 25 4900 5 100 kHz 110.1-115.0, PM 45.59-49.00, peak 2.57 dB

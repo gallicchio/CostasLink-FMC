@@ -1,0 +1,23 @@
+Total git-tracked files: 430
+License files tracked: ['LICENSE', 'LICENSE-HARDWARE.txt']
+Tracked revA files (1):
+  ~/pcbs/CostasLink-FMC/docs/REVA_ROWS.md
+Tracked files under datasheets/ (0):
+
+Git history: 75 commits across 1 distinct author identity string(s).
+  Author identity: full_name=True, non_noreply_email=True
+Traceback (most recent call last):
+  File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/work/audit_publishing.py", line 74, in <module>
+    rx_b = re.compile(rx.pattern.encode("utf-8"), rx.flags)
+  File "/usr/lib/python3.14/re/__init__.py", line 289, in compile
+    return _compile(pattern, flags)
+  File "/usr/lib/python3.14/re/__init__.py", line 350, in _compile
+    p = _compiler.compile(pattern, flags)
+  File "/usr/lib/python3.14/re/_compiler.py", line 762, in compile
+    p = _parser.parse(p, flags)
+  File "/usr/lib/python3.14/re/_parser.py", line 974, in parse
+    p.state.flags = fix_flags(str, p.state.flags)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/re/_parser.py", line 958, in fix_flags
+    raise ValueError("cannot use UNICODE flag with a bytes pattern")
+ValueError: cannot use UNICODE flag with a bytes pattern

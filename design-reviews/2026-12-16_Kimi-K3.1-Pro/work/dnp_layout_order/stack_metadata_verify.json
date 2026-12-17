@@ -1,0 +1,70 @@
+{
+ "status": "PASS",
+ "copper": [
+  [
+   "F.Cu",
+   0.035
+  ],
+  [
+   "In1.Cu",
+   0.0152
+  ],
+  [
+   "In2.Cu",
+   0.0152
+  ],
+  [
+   "In3.Cu",
+   0.0152
+  ],
+  [
+   "In4.Cu",
+   0.0152
+  ],
+  [
+   "In5.Cu",
+   0.0152
+  ],
+  [
+   "In6.Cu",
+   0.0152
+  ],
+  [
+   "B.Cu",
+   0.035
+  ]
+ ],
+ "dielectric": [
+  [
+   "F.Cu/In1.Cu",
+   0.2104
+  ],
+  [
+   "In1.Cu/In2.Cu",
+   0.2
+  ],
+  [
+   "In2.Cu/In3.Cu",
+   0.2104
+  ],
+  [
+   "In3.Cu/In4.Cu",
+   0.2
+  ],
+  [
+   "In4.Cu/In5.Cu",
+   0.2104
+  ],
+  [
+   "In5.Cu/In6.Cu",
+   0.2
+  ],
+  [
+   "In6.Cu/B.Cu",
+   0.2104
+  ]
+ ],
+ "generator_save_wrapper_calls": 3,
+ "subsequent_kicad_save_preserved": true,
+ "job": "stack_patched_export/board_stack_patched-job.gbrjob"
+}

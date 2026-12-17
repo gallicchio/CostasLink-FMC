@@ -1,0 +1,26 @@
+diff --git a/gen/blocks2.py b/gen/blocks2.py
+--- a/gen/blocks2.py
++++ b/gen/blocks2.py
+@@ -735,7 +735,7 @@
+         u = "U%d" % (b + 1)
+         c.regulator(u, "OUT", feed, 12.0, 0.05, "12V_JACK", kind="switch", dropout=0.65,
+                     note="the mast feed, from the jack only; 0.5 A")
+-        c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
++        c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="OV_JACK", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
+               ILM="ILM_M" + k, ITIMER="ITIMER_M" + k, **{"EN/UVLO": "MAST_%s_EN" % k})
+         c.two("R%d" % (b + 1), R("100k"), "MAST_%s_EN" % k, "GND")
+         c.two("R%d" % (b + 2), R("6k65"), "ILM_M" + k, "GND")
+diff --git a/gen/model.py b/gen/model.py
+--- a/gen/model.py
++++ b/gen/model.py
+@@ -219,6 +219,10 @@
+             up = self.rails[up].parent if up in self.rails else None
+         r = self.rails[net]
+         lo, hi = state.get("set", {}).get(net, (r.lo, r.hi))
++        g = self.regs.get(net)
++        if g and g["kind"] == "switch" and g["parent"] in state.get("set", {}):
++            lo, hi = self.rail_range(g["parent"], state)
++            lo -= g["dropout"]
+         return (lo - drop, hi)
+ 
+     def supply_of(self, inst, pin, state):

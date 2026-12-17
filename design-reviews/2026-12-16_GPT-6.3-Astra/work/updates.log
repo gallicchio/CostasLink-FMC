@@ -1,0 +1,25 @@
+Bit time ns, example time between 24th edges (23 periods + first half cycle + t9) ns
+50 1275.0
+100 2450.0
+125 3037.5
+Inspect model only: same analog chain and TU-scaled two-frame compute/queue delay,
+preserve jump wait and minimum clean tracking duration, NOT EMA and watch time constants.
+No DAC slew, SPI pauses, clipping or extra ADC quantization/noise.
+TU us 1 SPU 80 unity Hz 3042 margin deg 60.28
+-365 kHz; lock us 1160 last 500us phase rms deg 0.024 events fft,jump,fft,handoff,track
+-250 kHz; lock us 1067 last 500us phase rms deg 0.019 events fft,jump,fft,handoff,track
+0 kHz; lock us 838 last 500us phase rms deg 0.028 events fft,handoff,track
+250 kHz; lock us 1159 last 500us phase rms deg 0.017 events fft,jump,fft,handoff,track
+365 kHz; lock us 1174 last 500us phase rms deg 0.014 events fft,jump,fft,handoff,track
+TU us 3 SPU 240 unity Hz 3042 margin deg 53.71
+-365 kHz; lock us 813 last 500us phase rms deg 0.021 events fft,jump,fft,handoff,track
+-250 kHz; lock us 1014 last 500us phase rms deg 0.022 events fft,jump,fft,handoff,track
+0 kHz; lock us 759 last 500us phase rms deg 0.021 events fft,handoff,track
+250 kHz; lock us 1086 last 500us phase rms deg 0.024 events fft,jump,fft,handoff,track
+365 kHz; lock us 909 last 500us phase rms deg 0.033 events fft,jump,fft,handoff,track
+TU us 4 SPU 320 unity Hz 3042 margin deg 50.43
+-365 kHz; lock us 1072 last 500us phase rms deg 0.038 events fft,jump,fft,handoff,track
+-250 kHz; lock us 1004 last 500us phase rms deg 0.038 events fft,jump,fft,handoff,track
+0 kHz; lock us 720 last 500us phase rms deg 0.023 events fft,handoff,track
+250 kHz; lock us 948 last 500us phase rms deg 0.029 events fft,jump,fft,handoff,track
+365 kHz; lock us 932 last 500us phase rms deg 0.036 events fft,jump,fft,handoff,track

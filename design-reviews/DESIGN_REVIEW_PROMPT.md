@@ -7,7 +7,10 @@ Your report is `~/pcbs/CostasLink-FMC/design-reviews/<your directory>/REPORT.md`
 directory).
 - Write the report's skeleton first: the headings of section 9, a provisional verdict and an empty findings
   table.
-- Then fill it in as you go, so that a review cut short still leaves something.
+- Then fill it in as you go, so that a review cut short still leaves something. **Write each finding into the
+  table and section 3 the moment it is verified, before starting the next check.** A run can end at any moment
+  (round 1: two of four reviewers were stopped by the account's quota; one had written every finding as it went
+  and kept them, the other had written none and left nothing).
 
 This brief is for one model working as an agent on the machine **bell**, with a shell and file access, started in
 `~/pcbs/CostasLink-FMC`. It covers the **FMC card only**: not the carrier (CostasLink-Kria, which has no board yet),

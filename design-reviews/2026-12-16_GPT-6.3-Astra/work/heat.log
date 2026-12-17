@@ -1,0 +1,40 @@
+Size (168.0, 68.5) W on board 10.136105535907198
+Old plate: wholly outside [('U320', 0.41), ('U330', 0.401), ('U210', 0.583), ('U220', 0.215), ('U230', 0.188), ('U270', 0.084), ('U280', 0.026), ('U650', 0.05), ('U740', 0.966), ('U760', 0.331), ('U770', 1.152), ('U790', 0.073), ('U810', 0.331), ('U830', 0.331), ('U840', 0.073), ('U1220', 0.011), ('L320', 0.136), ('L330', 0.133)]
+Dropped power W 5.530289766136364
+Boundary straddlers ['U500', 'U520', 'U850']
+Paddle count {'U770': 2, 'U760': 6, 'U810': 6, 'U830': 2, 'U850': 6, 'U740': 11, 'U500': 15, 'U520': 9, 'U210': 6, 'U220': 10, 'U230': 5, 'U240': 7, 'U250': 6, 'U320': 0, 'U330': 0, 'U310': 0, 'U1101': 0, 'U1111': 2, 'U1121': 0, 'U1131': 1, 'U1141': 1, 'U1151': 0}
+typ PA 1.152W bus 12.00V 0MHz air 0/25C: 10.14W mean 64.8 hot 96.5 PA lead 110.1 tj 163.4 lead-if-nine 98.9 U850 bd 82.6 U210 tj 97.6 U320 93.7 U330 90.8 U1160 64.1 LMG 71.1
+typ PA 1.152W bus 12.00V 0MHz air 2/25C: 10.14W mean 52.4 hot 79.1 PA lead 92.7 tj 146.0 lead-if-nine 81.5 U850 bd 67.4 U210 tj 80.5 U320 76.9 U330 74.3 U1160 51.6 LMG 56.6
+typ PA 1.152W bus 12.00V 0MHz air 2/40C: 10.14W mean 66.5 hot 92.7 PA lead 106.3 tj 159.6 lead-if-nine 95.1 U850 bd 81.2 U210 tj 94.1 U320 90.6 U330 87.9 U1160 65.6 LMG 70.5
+typ PA 1.152W bus 12.00V 0MHz air 3/40C: 10.14W mean 63.8 hot 88.7 PA lead 102.2 tj 155.6 lead-if-nine 91.0 U850 bd 77.7 U210 tj 90.1 U320 86.7 U330 84.1 U1160 62.9 LMG 67.2
+typ PA 1.152W bus 12.00V 0MHz air 2/60C: 10.14W mean 85.1 hot 110.8 PA lead 124.3 tj 177.7 lead-if-nine 113.1 U850 bd 99.5 U210 tj 112.2 U320 108.7 U330 106.1 U1160 84.3 LMG 88.9
+typ PA 1.152W bus 12.00V 0MHz air 3/60C: 10.14W mean 82.7 hot 107.1 PA lead 120.7 tj 174.0 lead-if-nine 109.5 U850 bd 96.4 U210 tj 108.6 U320 105.3 U330 102.7 U1160 81.9 LMG 86.0
+typ PA 1.152W bus 12.00V 0MHz air 0/60C: 10.14W mean 94.9 hot 125.0 PA lead 138.5 tj 191.9 lead-if-nine 127.3 U850 bd 111.7 U210 tj 126.1 U320 122.4 U330 119.5 U1160 94.2 LMG 100.5
+PA high PA 1.400W bus 12.00V 0MHz air 0/25C: 10.38W mean 65.6 hot 101.0 PA lead 117.5 tj 182.3 lead-if-nine 103.9 U850 bd 83.5 U210 tj 100.3 U320 95.5 U330 92.2 U1160 64.7 LMG 72.0
+PA high PA 1.400W bus 12.00V 0MHz air 2/25C: 10.38W mean 53.0 hot 83.1 PA lead 99.6 tj 164.4 lead-if-nine 86.0 U850 bd 67.9 U210 tj 82.7 U320 78.3 U330 75.2 U1160 51.9 LMG 57.2
+PA high PA 1.400W bus 12.00V 0MHz air 2/40C: 10.38W mean 67.0 hot 96.6 PA lead 113.1 tj 177.9 lead-if-nine 99.5 U850 bd 81.7 U210 tj 96.3 U320 91.9 U330 88.8 U1160 65.9 LMG 71.1
+PA high PA 1.400W bus 12.00V 0MHz air 3/40C: 10.38W mean 64.2 hot 92.4 PA lead 108.9 tj 173.7 lead-if-nine 95.3 U850 bd 78.1 U210 tj 92.2 U320 87.9 U330 84.9 U1160 63.2 LMG 67.8
+PA high PA 1.400W bus 12.00V 0MHz air 2/60C: 10.38W mean 85.6 hot 114.6 PA lead 131.1 tj 195.9 lead-if-nine 117.5 U850 bd 100.0 U210 tj 114.3 U320 110.0 U330 107.0 U1160 84.6 LMG 89.5
+PA high PA 1.400W bus 12.00V 0MHz air 3/60C: 10.38W mean 83.2 hot 110.8 PA lead 127.3 tj 192.1 lead-if-nine 113.7 U850 bd 96.8 U210 tj 110.6 U320 106.4 U330 103.4 U1160 82.1 LMG 86.5
+PA high PA 1.400W bus 12.00V 0MHz air 0/60C: 10.38W mean 95.6 hot 129.2 PA lead 145.7 tj 210.5 lead-if-nine 132.1 U850 bd 112.5 U210 tj 128.6 U320 124.0 U330 120.7 U1160 94.6 LMG 101.3
+loaded PA 1.400W bus 11.45V 10MHz air 0/25C: 12.17W mean 70.9 hot 109.1 PA lead 125.6 tj 190.4 lead-if-nine 112.0 U850 bd 90.3 U210 tj 109.0 U320 110.5 U330 102.6 U1160 74.8 LMG 81.4
+loaded PA 1.400W bus 11.45V 10MHz air 2/25C: 12.17W mean 56.8 hot 89.0 PA lead 105.5 tj 170.3 lead-if-nine 91.9 U850 bd 72.8 U210 tj 89.2 U320 91.0 U330 83.4 U1160 60.5 LMG 64.8
+loaded PA 1.400W bus 11.45V 10MHz air 2/40C: 12.17W mean 70.6 hot 102.3 PA lead 118.8 tj 183.6 lead-if-nine 105.2 U850 bd 86.3 U210 tj 102.5 U320 104.3 U330 96.8 U1160 74.3 LMG 78.4
+loaded PA 1.400W bus 11.45V 10MHz air 3/40C: 12.17W mean 67.4 hot 97.4 PA lead 113.9 tj 178.7 lead-if-nine 100.3 U850 bd 82.2 U210 tj 97.8 U320 99.7 U330 92.2 U1160 71.1 LMG 74.6
+loaded PA 1.400W bus 11.45V 10MHz air 2/60C: 12.17W mean 89.0 hot 119.9 PA lead 136.4 tj 201.2 lead-if-nine 122.8 U850 bd 104.3 U210 tj 120.2 U320 122.1 U330 114.6 U1160 92.8 LMG 96.5
+loaded PA 1.400W bus 11.45V 10MHz air 3/60C: 12.17W mean 86.2 hot 115.5 PA lead 132.0 tj 196.8 lead-if-nine 118.4 U850 bd 100.6 U210 tj 115.9 U320 117.9 U330 110.4 U1160 89.9 LMG 93.1
+loaded PA 1.400W bus 11.45V 10MHz air 0/60C: 12.17W mean 100.2 hot 136.4 PA lead 152.9 tj 217.7 lead-if-nine 139.3 U850 bd 118.4 U210 tj 136.4 U320 138.0 U330 130.2 U1160 104.0 LMG 109.9
+loaded PA 1.400W bus 11.45V 30MHz air 0/25C: 13.17W mean 73.7 hot 111.4 PA lead 127.9 tj 192.7 lead-if-nine 114.3 U850 bd 92.9 U210 tj 111.4 U320 115.4 U330 105.0 U1160 80.4 LMG 90.5
+loaded PA 1.400W bus 11.45V 30MHz air 2/25C: 13.17W mean 58.9 hot 90.7 PA lead 107.2 tj 172.0 lead-if-nine 93.6 U850 bd 74.7 U210 tj 91.0 U320 95.3 U330 85.2 U1160 65.3 LMG 73.2
+loaded PA 1.400W bus 11.45V 30MHz air 2/40C: 13.17W mean 72.6 hot 103.8 PA lead 120.4 tj 185.2 lead-if-nine 106.7 U850 bd 88.1 U210 tj 104.3 U320 108.5 U330 98.5 U1160 79.0 LMG 86.7
+loaded PA 1.400W bus 11.45V 30MHz air 3/40C: 13.17W mean 69.2 hot 98.8 PA lead 115.3 tj 180.1 lead-if-nine 101.7 U850 bd 83.8 U210 tj 99.3 U320 103.6 U330 93.7 U1160 75.5 LMG 82.6
+loaded PA 1.400W bus 11.45V 30MHz air 2/60C: 13.17W mean 90.9 hot 121.4 PA lead 137.9 tj 202.7 lead-if-nine 124.3 U850 bd 106.0 U210 tj 121.8 U320 126.1 U330 116.1 U1160 97.3 LMG 104.7
+loaded PA 1.400W bus 11.45V 30MHz air 3/60C: 13.17W mean 87.9 hot 116.8 PA lead 133.3 tj 198.1 lead-if-nine 119.7 U850 bd 102.1 U210 tj 117.3 U320 121.7 U330 111.8 U1160 94.2 LMG 101.0
+loaded PA 1.400W bus 11.45V 30MHz air 0/60C: 13.17W mean 102.7 hot 138.4 PA lead 154.9 tj 219.7 lead-if-nine 141.3 U850 bd 120.7 U210 tj 138.5 U320 142.5 U330 132.3 U1160 109.3 LMG 118.6
+hot bus PA 1.400W bus 14.50V 30MHz air 0/25C: 13.70W mean 75.3 hot 117.1 PA lead 133.6 tj 198.5 lead-if-nine 120.0 U850 bd 94.7 U210 tj 124.6 U320 119.3 U330 107.9 U1160 81.5 LMG 92.5
+hot bus PA 1.400W bus 14.50V 30MHz air 2/25C: 13.70W mean 60.0 hot 95.5 PA lead 112.0 tj 176.8 lead-if-nine 98.4 U850 bd 75.9 U210 tj 103.3 U320 98.4 U330 87.3 U1160 66.0 LMG 74.6
+hot bus PA 1.400W bus 14.50V 30MHz air 2/40C: 13.70W mean 73.7 hot 108.5 PA lead 125.1 tj 189.9 lead-if-nine 111.4 U850 bd 89.3 U210 tj 116.5 U320 111.6 U330 100.5 U1160 79.7 LMG 88.0
+hot bus PA 1.400W bus 14.50V 30MHz air 3/40C: 13.70W mean 70.1 hot 103.2 PA lead 119.7 tj 184.5 lead-if-nine 106.1 U850 bd 84.8 U210 tj 111.2 U320 106.5 U330 95.5 U1160 76.1 LMG 83.8
+hot bus PA 1.400W bus 14.50V 30MHz air 2/60C: 13.70W mean 91.9 hot 125.9 PA lead 142.4 tj 207.2 lead-if-nine 128.8 U850 bd 107.1 U210 tj 133.9 U320 129.1 U330 118.0 U1160 97.9 LMG 105.9
+hot bus PA 1.400W bus 14.50V 30MHz air 3/60C: 13.70W mean 88.8 hot 121.1 PA lead 137.6 tj 202.4 lead-if-nine 124.0 U850 bd 103.1 U210 tj 129.1 U320 124.5 U330 113.5 U1160 94.7 LMG 102.1
+hot bus PA 1.400W bus 14.50V 30MHz air 0/60C: 13.70W mean 104.1 hot 143.7 PA lead 160.2 tj 225.1 lead-if-nine 146.6 U850 bd 122.3 U210 tj 151.4 U320 146.2 U330 134.8 U1160 110.2 LMG 120.4

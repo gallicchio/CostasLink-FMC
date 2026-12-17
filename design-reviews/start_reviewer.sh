@@ -37,7 +37,7 @@ write: your shell commands run in a sandbox that makes everything else read-only
 (tools/jlc_api.py cannot reach JLCPCB; Vivado may fail if it cannot write its settings), but your web tool can \
 read public pages. Read $HERE/DESIGN_REVIEW_PROMPT.md in full now, then do the whole review it \
 describes. Nobody will answer questions while you work: make reasonable choices and record them in REPORT.md. Keep \
-going until REPORT.md is complete, with every section filled."
+going until REPORT.md is complete, with every section filled. Write each finding into REPORT.md as soon as it is verified: the run can be stopped at any moment, and only what is in the file counts."
 
 cd "$D"
 TMPDIR=$D/work/big/tmp MPLCONFIGDIR=$D/work/big/mpl OMP_NUM_THREADS=6 \

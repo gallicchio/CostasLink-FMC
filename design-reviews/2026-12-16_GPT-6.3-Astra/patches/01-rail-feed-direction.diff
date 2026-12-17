@@ -1,0 +1,96 @@
+diff --git a/tools/rail_drop.py b/tools/rail_drop.py
+index ba3e4ae..47a6561 100644
+--- a/tools/rail_drop.py
++++ b/tools/rail_drop.py
+@@ -4,12 +4,10 @@
+ 
+     python3 tools/rail_drop.py [board.kicad_pcb] [--path RAIL]
+ 
+-The copper: tracks (35 um outer, 17.5 um inner: the stack-up's 1 oz / 0.5 oz, gen/stack.py), 1 mOhm a via, a zone of the rail
+-as a node every via and through-hole pad inside it joins. A rail's sources are the pads on it of a regulator's output
+-pin (its model pin name OUT, VOUT, VO or the like), of a bead or a switcher's inductor, of the FMC connector or the
+-DC jack. Each chip's worst pin is printed with the drop at the chip's share of the rail's current if the model gives
+-one, else the resistance alone. Dijkstra on resistance: a lower bound where the copper branches (parallel paths
+-lower it further), which is the right side to err on for a check.
++The copper: tracks (35 um outer, 17.5 um inner), 1 mOhm per layer change in a via, each pour island one node.
++Sources are regulator outputs, connectors, switcher inductors and the downstream pad of each derived rail's feed.
++Judge the upstream pads of those feeds as loads too. Shortest-path resistance ignores both parallel paths and
++spreading resistance in pours; the whole-rail-current drop is a screening metric, not a bound on actual drop.
+ 
+ The current (rev A's REVB R1, 2026-12-02): each part's typical current from the circuit model (its supply pins, a
+ regulator's input, a bead's whole node) carried from its farthest pin back to the source along those paths, summed
+@@ -71,7 +69,7 @@ def desc(what):
+ 
+ 
+ def model_loads():
+-    """{net: {ref: mA}}: the typical current each part draws from each supply net's copper, from the circuit model:
++    """{net: {ref: mA}} and the part sourcing each derived rail, from the circuit model:
+     its own supply pins, a regulator's input (what the rail it makes takes from its parent, through its
+     efficiency), and a bead's or series resistor's (all of the node behind it)."""
+     sys.path.insert(0, os.path.join(ROOT, "gen"))
+@@ -107,13 +105,16 @@ def model_loads():
+         while n in c.derived:
+             n, k = c.derived[n][0], k + 1
+         return k
++    feeders = {}
+     for node in sorted(c.derived, key=depth, reverse=True):
+         parent = c.derived[node][0]
+         via = [r for r, inst in c.parts.items() if not inst.dnp and len(inst.net) == 2
+                and set(inst.net.values()) == {node, parent}]
+-        if via:
+-            out[parent][via[0]] += sum(out[node].values())
+-    return out
++        if len(via) != 1:
++            raise ValueError("expected one feed from %s to %s, found %s" % (parent, node, via))
++        feeders[node] = via[0]
++        out[parent][via[0]] += sum(out[node].values())
++    return out, feeders
+ 
+ 
+ def dijkstra(adj, sources):
+@@ -144,9 +145,8 @@ def main():
+     B = G.load(pcb)
+     bi = json.load(open(os.path.join(ROOT, "build", "board_input.json")))
+     parts, rails = bi["parts"], [r for r in bi["supplies"] if r not in SKIP]
+-    supplies = set(bi["supplies"])
+     no_source = []
+-    amps_at = model_loads()
++    amps_at, feeders = model_loads()
+     judged = []
+     fills = B["fill"]
+     worst_all = []
+@@ -310,13 +310,9 @@ def main():
+         for (ref, num), nd in pad_nodes.items():
+             d = parts.get(ref, {})
+             name = (d.get("names") or {}).get(num, "")
+-            if (d.get("npins", 0) > 2 and name.upper() in OUT_PINS) or ref.startswith(("FB", "J101", "J350")) or \
+-                    (ref.startswith("L") and d.get("pkg") not in ("0402", "0603")):
+-                src.append(nd)
+-            # a rail fed through a two-pin part from another rail (the jack's diode, a bias resistor from a rail,
+-            # a gain block's RF choke from its bias node): its pad on this net is where the current comes in
+-            elif d.get("npins", 0) == 2 and d.get("prefix") in ("D", "R", "L") and \
+-                    any(n2 in supplies and n2 not in (net, "GND") for k2, n2 in (d.get("pins") or {}).items() if k2 != num):
++            # The input side of a bead, diode or bias feed is a load, not another voltage source.
++            if (d.get("npins", 0) > 2 and name.upper() in OUT_PINS) or ref in ("J101", "J350", feeders.get(net)) or \
++                    (ref.startswith("L") and net.endswith("_SW") and num == "2"):
+                 src.append(nd)
+         if not src:
+             # (until rev B this printed and went on: JACK_IN and the PA's bias nets were never measured, the audit
+@@ -339,7 +335,7 @@ def main():
+                     heapq.heappush(pq, (nd, v))
+         per = collections.defaultdict(list)
+         for (ref, num), nd in pad_nodes.items():
+-            if parts.get(ref, {}).get("npins", 0) > 2:
++            if parts.get(ref, {}).get("npins", 0) > 2 or ref in amps_at.get(net, {}):
+                 per[ref].append((dist.get(nd, float("inf")), num))
+         line = []
+         unreached = []
+@@ -427,7 +423,7 @@ def main():
+             except ValueError:
+                 pass
+     rows = sorted(((w * amps.get(n, 0.0), n, r, p, w) for w, n, r, p in worst_all if n in amps), reverse=True)
+-    print("drop at the rail's whole current through its worst pin (an upper bound): " +
++    print("drop at the rail's whole current through its worst pin (screen): " +
+           ", ".join("%s %s.%s %.0f mV" % (n, r, p, v * 1e3) for v, n, r, p, w in rows[:12]))
+     over = []
+     for w, n, r, p in worst_all:

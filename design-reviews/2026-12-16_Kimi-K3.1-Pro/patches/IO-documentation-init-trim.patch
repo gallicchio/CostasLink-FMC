@@ -1,0 +1,196 @@
+diff --git a/docs/BRINGUP.md b/docs/BRINGUP.md
+index b3f9b5b..b9c2b21 100644
+--- a/docs/BRINGUP.md
++++ b/docs/BRINGUP.md
+@@ -137,6 +137,10 @@ carrier's 12 V now feeds the bus through U200.
+ | 13 to 15 | the PA's, the demodulator's and the oscillators' thermistors (10 k NTC under 10 k to the reference) | | about 1.24 V at 25 C, falling as they warm |
+ 
+ - **The fan** (J1400): on from power-up; writing GPIO0 low turns it off (DESIGN_NOTES.md 19.5).
++- **Threshold and trim DACs**: for each of U930, U931 and U932, write its GAIN register (address 0x04) to 0x00FF:
++  REF-DIV = 0 and every BUFF-GAIN = 2, selecting the intended 0 to 5 V span. Do not rely on the reset value.
++- **Fast ADC**: write register 0x14 to 0xA0 at 1.8 V VADJ (1.8 V CMOS and interleave) or 0x20 at 2.5 V, then write
++  0x01 to register 0xFF to commit the shadowed registers. Confirm the A/B order and DCO edge with a test pattern.
+ 
+ ## 3. Each connector once
+ 
+diff --git a/docs/DESIGN_NOTES.md b/docs/DESIGN_NOTES.md
+index 613be87..6f15a5b 100644
+--- a/docs/DESIGN_NOTES.md
++++ b/docs/DESIGN_NOTES.md
+@@ -209,9 +209,10 @@ opposing the other three would carry 12 to 21 mA for as long as the level is hel
+ 
+ **6.3 The divider and the trims.** From each joined node 174 ohm to the modulator's pin and 124 ohm from the pin to
+ ground. A DAC channel through about 900 ohm into each of the four pins adds the offset that puts the idle on +I and
+-trims the carrier leak on both axes: 46 uV a step. Across the IBIS corners in 6.2, the 0.446 to 0.614 Vpp
++trims the carrier leak on both axes: about 103 uV a step at each pin, about 206 uV differential, with the intended
++0 to 5 V DAC span. Across the IBIS corners in 6.2, the 0.446 to 0.614 Vpp
+ full differential swing puts the corner of the 5 x 5 grid at **-8.37 to -5.60 dBm at 5.8 GHz**, from the data
+ sheet's -1.36 dBm at 1 Vpp differential and the as-laid 34.0 dB of gain after the modulator. These are static
+ model levels, not a measured output-power guarantee.
+ 
+ **6.4 The gain after the modulator**: a step attenuator (the same PE43711 as the receiver's, which powers up at its
+@@ -325,8 +326,8 @@ put no voltage on the cable.
+   * **Load on the LVDS leg:** at most 0.66 mA.
+   * **Changing the amount:** 6k8 gives 5 mV. Not fitted gives the internal 2 mV alone. 330 ohm in place of the
+     100 ohm gives 32 mV, at the cost of 3 mV of bias error.
+-  * **Firmware cannot set the analog hysteresis.** The DAC is too slow (SPI, then 10 us of filter) to move a
+-    threshold after an edge. The gateware should instead hold an input off for a settable time after each edge:
++  * **Firmware cannot set the analog hysteresis.** The DAC is too slow (SPI, then the divider's 600 us and the buffer
++    output's 10 us filters) to move a threshold after an edge. The gateware should instead hold an input off for a settable time after each edge:
+     that keeps the first edge's time and removes any chatter that is left. Firmware-set hysteresis needs two
+     thresholds per input, which is the dual-threshold detector input left out of version 1.
+ * **The +-2.5 V rails** are off until CMP_EN (the carrier's VADJ) is up, so the comparators drive nothing into an
+diff --git a/docs/INTERFACES.md b/docs/INTERFACES.md
+index f9651e0..ada2c31 100644
+--- a/docs/INTERFACES.md
++++ b/docs/INTERFACES.md
+@@ -70,8 +70,10 @@ The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A
+ + leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes
+ I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four
+ are not wired since D+2, Prompt 83): each clock
+-period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3);
+-which DCO edge latches which is to be set from that figure and confirmed on the bench (docs/BRINGUP.md).
++period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3).
++Initialize over SPI: register 0x14 = 0xA0 at 1.8 V VADJ or 0x20 at 2.5 V, then 0xFF = 0x01 to commit the
++shadowed registers; which DCO edge latches which is to be set from that figure and confirmed on the bench
++(docs/BRINGUP.md).
+ 
+ ## Pins used
+ 
+diff --git a/docs/REVA_ROWS.md b/docs/REVA_ROWS.md
+index 4e2b0fb..1d82906 100644
+--- a/docs/REVA_ROWS.md
++++ b/docs/REVA_ROWS.md
+@@ -97,7 +97,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) ·
+ | 40 | QPSK's latency tail (chattering windows) | RC at the thresholds | done |
+ | 41 | two lock points with different levels | one lock point (the idle on +I) | architecture |
+ | 42 | 1 of 8 wanted | eight window comparators, five TX levels per axis | done |
+-| 43 | no selectivity after the LNA | cross-polarized dishes and a frequency plan 500 MHz apart; a place for a 400 MHz low-pass across each demodulator pair (C862, C872) | partly; channel filters declined (external, per link) |
++| 43 | no selectivity after the LNA | cross-polarized dishes and a frequency plan 500 MHz apart; a place for a differential low-pass across each demodulator pair (C862, C872; 954 MHz at 2.2 pF with 94 || 400 = 75.8 ohm) | partly; channel filters declined (external, per link) |
+ | 44 | +20 dBm needed | the PA; RX IN's +16 dBm limit on its label (C7) | done |
+ | 45 | the carrier's clock for the verifiers | REF OUT, REF IN, 1 PPS in, the reference to the carrier's clock pins | done |
+ | 46 | software on the carrier's Linux | software | software |
+diff --git a/docs/research/PART_WITNESSES.md b/docs/research/PART_WITNESSES.md
+index 67a4034..0c0a4d7 100644
+--- a/docs/research/PART_WITNESSES.md
++++ b/docs/research/PART_WITNESSES.md
+@@ -119,4 +119,4 @@ Generated by `tools/compare_parts.py`; do not edit. What is compared and why: `d
+ 
+ 42 definitions have a witness and nothing unsettled, and are no longer provisional in the model: ad8317, ad9251, adl5375, adl5380, ads7953, cdclvd1204, dac60508, dac8551, ina3221, lm27761, lmg1025, m24c02, max2871, opa2388, pca9306, pe43711, pma3_83ln, pma3_83mp, sky13317, sky13370, sn65lvdt2, sn74axc1t45, sn74axc8t245, sn74lvc138a, sn74lvc1g06, sn74lvc1g17, sn74lvc1g3157, sn74lvc2g04, tca4307, tca6408a, tca9555, tcxo25, ths4541, tlv3801, tmp1075, tps259470, tps62933f, tps7a20, tps7a47, tps7a94, ts5a3159, vcxo25.
+ 
+-**Nothing blocks the build.**
++**These pin definitions are closed; functional and fault-state reviews are separate.**
+diff --git a/gen/blocks2.py b/gen/blocks2.py
+index ed1d669..3605d9d 100644
+--- a/gen/blocks2.py
++++ b/gen/blocks2.py
+@@ -361,7 +361,7 @@ def rx(c):
+         c.two("R%d" % (b + 6), R("22R"), "%s_AMPN" % ax, "%s_OUTN" % ax)
+         c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_AMPP" % ax, dnp=True)   # the narrow setting's place
+         c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_AMPN" % ax, dnp=True)
+-        c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
++        c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for a differential low-pass: 954 MHz with 94 || 400 = 75.8 ohm
+         # 1 kohm (rev B; 100 ohm before): for the 11 ms 5V0_A takes to rise, VMID (on 3V3_A, up in a millisecond)
+         # pushes into Vocm's clamp on an unpowered amplifier: (2.4 - 0.5) V / 1 kohm is 2 mA, not 19 mA. Vocm's
+         # 0.7 uA at most costs 0.7 mV of common mode; with the 100 nF the filter is 1.6 kHz.
+@@ -441,8 +441,8 @@ def adc(c):
+ 
+ def dacs(c):
+     """Three DAC60508 in a chain on one select (DESIGN_NOTES.md 3): the window thresholds; the sign threshold and the
+-    seven inputs' thresholds; the transmit trims and REF IN's threshold. 5 V, internal reference at a gain of two (provisional: the data sheet's
+-    reference capacitor)."""
++    seven inputs' thresholds; the transmit trims and REF IN's threshold. 5 V, internal reference. Initialize each chip's
++    GAIN register (address 0x04) to 0x00FF (REF-DIV = 0 and every BUFF-GAIN = 2) for a 0 to 5 V span."""
+     c.block = "dac"
+     d = lib.ic("dac60508")
+     outs = {"U930": ["TH_IW1", "TH_IW2", "TH_IW3", "TH_IW4", "TH_QW1", "TH_QW2", "TH_QW3", "TH_QW4"],
+@@ -592,9 +592,9 @@ def outputs(c):
+ 
+ # ---------------------------------------------------------------------------------------------------------------
+ def housekeeping(c):
+-    """Two TCA6408A expanders and a TCA9555 on the carrier's I2C (their bus side on the auxiliary 3.3 V, the port side on the
+-    module's logic rail: no buffer is needed and nothing is back-powered), the telemetry ADC, and the LEDs, all of
+-    which one open-drain switch can turn off."""
++    """Two TCA6408A expanders and a TCA9555 on the carrier's I2C through a TCA4307 hot-swap buffer (both expander
++    supply domains on the module's 3V3_D), the telemetry ADC, and the LEDs, all of which one open-drain switch can
++    turn off."""
+     c.block = "hk"
+     ex = lib.ic("tca6408a")
+     ports = {"U1200": ["ST_V1", "ST_V2", "LOOP_SEL", "PA_EN", "LED_EN", "REF_SEL", "CLK_SEL", "LED_STAT_K"],
+diff --git a/gen/fmc_pins.py b/gen/fmc_pins.py
+index 1b85401..e183b69 100644
+--- a/gen/fmc_pins.py
++++ b/gen/fmc_pins.py
+@@ -233,8 +233,10 @@ def main():
+           "+ leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes",
+           "I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four",
+           "are not wired since D+2, Prompt 83): each clock",
+-          "period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3);",
+-          "which DCO edge latches which is to be set from that figure and confirmed on the bench (docs/BRINGUP.md).", "",
++          "period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3).",
++          "Initialize over SPI: register 0x14 = 0xA0 at 1.8 V VADJ or 0x20 at 2.5 V, then 0xFF = 0x01 to commit the",
++          "shadowed registers; which DCO edge latches which is to be set from that figure and confirmed on the bench",
++          "(docs/BRINGUP.md).", "",
+           "## Pins used", "",
+           "| group | pins | where |", "|---|---|---|",
+           "| the challenge leg: window comparators in, outputs OUT0-OUT3 out | %d | LA00-LA16 |" % cnt(CHAL),
+diff --git a/gen/sch_blocks.py b/gen/sch_blocks.py
+index 79cfa5d..2404551 100644
+--- a/gen/sch_blocks.py
++++ b/gen/sch_blocks.py
+@@ -45,7 +45,7 @@ def gain_block(ref, src, lead, choke, feed, c_node, c_rail, text, skip=()):
+ 
+ def comparator(ref, x, y, r_th, c_th, c_vcc, src, shape_out="output"):
+     """One TLV3801 with its IN- pin at (x, y), wired from the point `src` on its arm's trunk (same y). The threshold
+-    comes in below it, through its 100 ohm and past its 1 uF, to IN+; the supply's capacitor stands at the supply
++    comes in below it, through its 1 kohm and past its 1 uF, to IN+; the supply's capacitor stands at the supply
+     pins; the LVDS pair leaves to the right as two ports. Returns the handle."""
+     u = chip(ref, x, y, pin="IN-")
+     W(src, (x, y))
+diff --git a/gen/sheet_adc.py b/gen/sheet_adc.py
+index 1aa7501..1215852 100644
+--- a/gen/sheet_adc.py
++++ b/gen/sheet_adc.py
+@@ -83,7 +83,8 @@ def draw(c):
+     finish(u)
+     about(u, "AD9251-80, a dual 14-bit ADC at 80 MS/s: the two baseband arms, for the FPGA's acquisition, its "
+              "slow loops and for looking at the constellation. Not on the fast path.\n"
+-             "- Both channels come out interleaved on port A (set over SPI: register 0x14, bit 5): A on one edge of "
++             "- Both channels come out interleaved on port A: write register 0x14 to 0xA0 at 1.8 V VADJ (1.8 V CMOS, "
++             "interleave) or 0x20 at 2.5 V, then write 0x01 to 0xFF to commit the shadowed registers. A on one edge of "
+              "DCO, B on the other. The top 8 bits go to the FPGA (D+2 took the next four's FMC pins for the inputs; 8 bits "
+              "is 48 dB, enough for acquisition and the constellation); port B is unused.\n"
+              "- 1.8 V core; its output drivers (DRVDD) at VADJ, the carrier's bank voltage, so its data go "
+diff --git a/gen/sheet_dac.py b/gen/sheet_dac.py
+index c9b12e8..11e8b51 100644
+--- a/gen/sheet_dac.py
++++ b/gen/sheet_dac.py
+@@ -7,7 +7,7 @@ PAPER = "A2"
+ TITLE = "the threshold and trim DACs"
+ G = 2.54
+ DACS = [("U930", "C930", "C931", "C932",
+-         "the eight window thresholds (TH_IW1..4, TH_QW1..4): each window comparator's IN+, through its 100 ohm "
++         "the eight window thresholds (TH_IW1..4, TH_QW1..4): each window comparator's IN+, through its 1 kohm "
+          "and 1 uF at the comparator"),
+         ("U931", "C933", "C934", "C935",
+          "the sign comparator's threshold and the seven inputs' thresholds (each divided down to -1.0 V..+2.0 V "
+@@ -64,4 +64,5 @@ def draw(c):
+          "the 5 V rail. Z: every output starts at zero.\n"
+          "- One select (CS_DAC_N from the decoder) for all three: a 72-bit word clocked through the chain, SDO of "
+          "each into SDI of the next, the last one's SDO back to the FPGA (MISO_M).\n"
++         "- Initialize each chip's GAIN register (address 0x04) to 0x00FF: REF-DIV = 0 and every BUFF-GAIN = 2.\n"
+          "- Each REF pin's 150 nF: the internal reference's capacitor.", cols=60)
+diff --git a/tools/compare_parts.py b/tools/compare_parts.py
+index 5597464..c98d165 100644
+--- a/tools/compare_parts.py
++++ b/tools/compare_parts.py
+@@ -278,7 +278,8 @@ def main():
+         L += ["", "## Settled", ""] + ["* **%s pin %s** (%s): %s" % (k[0], k[2], k[1], v) for k, v in sorted(SETTLED.items())]
+     L += ["", "## Result", "", "%d definitions have a witness and nothing unsettled, and are no longer provisional in the "
+           "model: %s." % (len(promoted), ", ".join(promoted) or "none"), "",
+-          ("**Nothing blocks the build.**" if not bad else "**%d things block the build:**\n\n" % len(bad) + "\n".join("* " + b for b in bad)), ""]
++          ("**These pin definitions are closed; functional and fault-state reviews are separate.**" if not bad else
++           "**%d things block the build:**\n\n" % len(bad) + "\n".join("* " + b for b in bad)), ""]
+     open(os.path.join(HERE, "docs", "research", "PART_WITNESSES.md"), "w").write("\n".join(L))
+     for l in L:
+         if l.startswith("| ") and not l.startswith("| part"):

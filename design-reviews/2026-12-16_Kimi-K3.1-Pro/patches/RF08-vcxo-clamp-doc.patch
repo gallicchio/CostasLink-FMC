@@ -1,0 +1,19 @@
+RF08: VCXO SPI-driver clamp and rail-test requirement
+
+Documentation only. Require the actual SPI driver to clamp DAC8551 control requests to 0.3 to 3.0 V inclusive and test those limits at both rails and in both loop modes. No firmware implementation is claimed and no hardware definitions change. Apply after IO-documentation-init-trim.patch and PP02-zedboard-vadj-doc.patch.
+--- a/docs/BRINGUP.md
++++ b/docs/BRINGUP.md
+@@ -138,6 +138,13 @@
+ | 11, 12 | the mast feeds' currents (ILM, 6.65 k) | none | 0 with the feeds off (their rest) |
+ | 13 to 15 | the PA's, the demodulator's and the oscillators' thermistors (10 k NTC under 10 k to the reference) | | about 1.24 V at 25 C, falling as they warm |
+ 
++- **VCXO control and rails**: the SPI driver must clamp the requested DAC8551 control voltage to **0.3 to 3.0 V,
++  inclusive**, before converting it to a code; the 3.3 V full-scale output is not a licence to use the ends of that
++  range. This is a driver requirement, not a claim that the firmware exists. Test the minimum and maximum settings
++  with a meter on VCXO_VC (telemetry channel 0 reads half), including attempts below 0.3 V and above 3.0 V, and
++  repeat with 3V3_A and 3V3_PLL_RX at their low and high rail limits. Confirm the TS5A3159 selection in both loop
++  modes. With the oscillators powered, the control must stay inside 0.3 to 3.0 V; power-up, shutdown and loop hold
++  must not overshoot 3.0 V or back-drive an off rail.
+ - **The fan** (J1400): on from power-up; writing GPIO0 low turns it off (DESIGN_NOTES.md 19.5).
+ - **Threshold and trim DACs**: for each of U930, U931 and U932, write its GAIN register (address 0x04) to 0x00FF:
+   REF-DIV = 0 and every BUFF-GAIN = 2, selecting the intended 0 to 5 V span. Do not rely on the reset value.

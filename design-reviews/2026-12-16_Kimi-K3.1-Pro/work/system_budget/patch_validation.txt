@@ -1,0 +1,44 @@
+=== B4-pockels-safety-doc ===
+git read-tree f66d640
+git apply --cached patches/B4-pockels-safety-doc.patch
+changed files:
+docs/EXPERIMENT_SETUP.md
+docs/OPTICS_IO.md
+git diff --cached --check
+PASS
+=== B4-sync-equation-doc ===
+git read-tree f66d640
+git apply --cached patches/B4-sync-equation-doc.patch
+changed files:
+docs/EXPERIMENT_SETUP.md
+docs/SYNCHRONIZATION.md
+git diff --cached --check
+PASS
+=== G3-thermal-finite-guard ===
+git read-tree f66d640
+git apply --cached patches/G3-thermal-finite-guard.patch
+changed files:
+sim/thermal.py
+git diff --cached --check
+PASS
+=== G1-rail-drop-comment ===
+git read-tree f66d640
+git apply --cached patches/G1-rail-drop-comment.patch
+changed files:
+tools/rail_drop.py
+git diff --cached --check
+PASS
+=== B4 combined ===
+docs/EXPERIMENT_SETUP.md
+docs/OPTICS_IO.md
+docs/SYNCHRONIZATION.md
+PASS
+=== literal git diff --check per patch ===
+B4-pockels-safety-doc.patch
+PASS
+B4-sync-equation-doc.patch
+PASS
+G3-thermal-finite-guard.patch
+PASS
+G1-rail-drop-comment.patch
+PASS

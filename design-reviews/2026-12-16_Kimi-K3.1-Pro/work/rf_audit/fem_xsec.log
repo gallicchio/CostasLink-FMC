@@ -1,0 +1,4 @@
+gap 0.20 mm, w 0.282 mm: Z0 49.295 ohm, eps_eff 3.2720
+gap 0.25 mm, w 0.300 mm: Z0 49.576 ohm, eps_eff 3.3033
+gap 0.30 mm, w 0.318 mm: Z0 49.199 ohm, eps_eff 3.3346
+{"gap_mm": 0.25, "width_for_50_ohm_mm": 0.29452085316602605, "residual_ohm": -2.1316282072803006e-12}

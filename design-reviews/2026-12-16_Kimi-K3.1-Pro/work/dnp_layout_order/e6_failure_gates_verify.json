@@ -1,0 +1,38 @@
+{
+ "status": "PASS",
+ "results": [
+  {
+   "case": "baseline_valid",
+   "returncode": 0,
+   "release_dir": "e6_mock/baseline_valid/release"
+  },
+  {
+   "case": "missing_lcsc",
+   "returncode": 1,
+   "release_dir": "e6_mock/missing_lcsc/release"
+  },
+  {
+   "case": "footprint_nbad",
+   "returncode": 1,
+   "release_dir": "e6_mock/footprint_nbad/release"
+  },
+  {
+   "case": "monitored gen/project.py",
+   "calls": [
+    "the board in the generator's frame",
+    "the model, its rules, the fault tests, the schematic read back",
+    "the schematic's PDF: no word over another",
+    "the project's design rules"
+   ],
+   "not_met_exit_patch_preserved": true
+  },
+  {
+   "case": "step records nonzero exit",
+   "returncode": 1,
+   "not_met": [
+    "injected failure",
+    "exit 1"
+   ]
+  }
+ ]
+}

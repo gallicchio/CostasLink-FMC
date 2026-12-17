@@ -1,0 +1,571 @@
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/sim/thermal.py:220: RuntimeWarning: Mean of empty slice.
+  tb = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1].mean()
+/usr/lib/python3/dist-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/sim/thermal.py:220: RuntimeWarning: Mean of empty slice.
+  tb = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1].mean()
+/usr/lib/python3/dist-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+=================================================================
+1. POWER TREE & REGULATOR BUDGET (TYPICAL + WORST-CASE ANALYSIS)
+=================================================================
+Total rails=24, regulators=19
+  12P0V        nom=+12.00V  src=INPUT RAIL                         I_typ=  973.7 mA
+  12V_BUS      nom=+12.00V  src=U200  (switch   from 12P0V   ) I_typ=  973.3 mA  I_max_reg=  None mA (  n/a )
+  12V_JACK     nom=+12.00V  src=INPUT RAIL                         I_typ=    1.3 mA
+  1V8_ADC      nom= +1.80V  src=U310  (ldo      from 3V8_SW  ) I_typ=  105.5 mA  I_max_reg=   300 mA ( 35.2%)
+  2V5          nom= +2.48V  src=U250  (ldo      from 3V8_SW  ) I_typ=  229.5 mA  I_max_reg=  1000 mA ( 22.9%)
+  3P3V         nom= +3.30V  src=INPUT RAIL                         I_typ=    0.0 mA
+  3P3VAUX      nom= +3.30V  src=INPUT RAIL                         I_typ=    2.5 mA
+  3V3_A        nom= +3.30V  src=U280  (ldo      from 3V8_SW  ) I_typ=   52.5 mA  I_max_reg=   300 mA ( 17.5%)
+  3V3_CMP      nom= +3.30V  src=U300  (ldo      from 3V8_SW  ) I_typ=  180.0 mA  I_max_reg=   300 mA ( 60.0%)
+  3V3_D        nom= +3.30V  src=U290  (ldo      from 3V8_SW  ) I_typ=   10.0 mA  I_max_reg=   300 mA (  3.3%)
+  3V3_PLL_RX   nom= +3.30V  src=U260  (ldo      from 3V8_SW  ) I_typ=  172.0 mA  I_max_reg=   300 mA ( 57.3%)
+  3V3_PLL_TX   nom= +3.30V  src=U270  (ldo      from 3V8_SW  ) I_typ=  172.2 mA  I_max_reg=   300 mA ( 57.4%)
+  3V8_SW       nom= +3.79V  src=U330  (buck     from 12V_BUS ) I_typ= 1029.5 mA  I_max_reg=  3000 mA ( 34.3%)
+  5V0_A        nom= +5.10V  src=U240  (ldo      from 5V5_SW  ) I_typ=   45.2 mA  I_max_reg=  1000 mA (  4.5%)
+  5V0_OUT      nom= +4.98V  src=U1160 (ldo      from 5V5_SW  ) I_typ=    0.0 mA  I_max_reg=  1000 mA (  0.0%)
+  5V0_RX       nom= +4.98V  src=U220  (ldo      from 5V5_SW  ) I_typ=  245.0 mA  I_max_reg=  1000 mA ( 24.5%)
+  5V0_TX       nom= +4.98V  src=U230  (ldo      from 5V5_SW  ) I_typ=  194.0 mA  I_max_reg=  1000 mA ( 19.4%)
+  5V5_SW       nom= +5.52V  src=U320  (buck     from 12V_BUS ) I_typ=  724.2 mA  I_max_reg=  3000 mA ( 24.1%)
+  8V0_PA       nom= +8.00V  src=U210  (ldo      from 12V_BUS ) I_typ=  144.0 mA  I_max_reg=  1000 mA ( 14.4%)
+  FAN_12V      nom=+12.00V  src=U1400 (switch   from 12V_BUS ) I_typ=   80.0 mA  I_max_reg=  None mA (  n/a )
+  MRX_FEED     nom=+12.00V  src=U1351 (switch   from 12V_JACK) I_typ=    0.0 mA  I_max_reg=  None mA (  n/a )
+  MTX_FEED     nom=+12.00V  src=U1301 (switch   from 12V_JACK) I_typ=    0.0 mA  I_max_reg=  None mA (  n/a )
+  N2V5         nom= -2.50V  src=U340  (inverter from 3V8_SW  ) I_typ=   84.0 mA  I_max_reg=   250 mA ( 33.6%)
+  VADJ         nom= +1.80V  src=INPUT RAIL                         I_typ=   10.3 mA
+
+=================================================================
+2. DECOUPLING CAPACITOR DISTANCE & LAYER AUDIT (ALL ACTIVE ICS)
+=================================================================
+Supply pins with nearest bypass cap > 3.5 mm: 39
+  U830  .8   (PMA3-83LN+     on F.Cu) net=RX_G_OUT     -> nearest NONE () on NONE at 999.00 mm
+  U810  .8   (PMA3-83LN+     on F.Cu) net=RX_L_OUT     -> nearest NONE () on NONE at 999.00 mm
+  U770  .8   (PMA3-83MP+     on F.Cu) net=TX_P_OUT     -> nearest NONE () on NONE at 999.00 mm
+  U760  .8   (PMA3-83LN+     on F.Cu) net=TX_D_OUT     -> nearest NONE () on NONE at 999.00 mm
+  U200  .5   (TPS259470A     on F.Cu) net=12P0V        -> nearest NONE () on NONE at 999.00 mm
+  U200  .6   (TPS259470A     on F.Cu) net=12V_BUS      -> nearest C320 (10u) on F.Cu at 125.48 mm
+  U1220 .32  (ADS7953        on F.Cu) net=3V3_A        -> nearest C1240 (100n) on B.Cu at 7.54 mm
+  U500  .32  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> nearest C501 (100n) on B.Cu at 5.79 mm
+  U520  .28  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> nearest C523 (100n) on B.Cu at 5.54 mm
+  U500  .28  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> nearest C503 (100n) on B.Cu at 5.54 mm
+  U350  .6   (TPS259470A     on F.Cu) net=12V_BUS      -> nearest C205 (22u) on B.Cu at 4.90 mm
+  U1160 .2   (TPS7A9401      on F.Cu) net=5V5_IN_OUT   -> nearest C1160 (10u) on B.Cu at 4.59 mm
+  U1160 .2   (TPS7A9401      on F.Cu) net=5V5_IN_OUT   -> nearest C1160 (10u) on B.Cu at 4.47 mm
+  U660  .5   (SN74LVC1G3157  on B.Cu) net=3V3_PLL_TX   -> nearest C600 (100n) on B.Cu at 4.43 mm
+  U910  .64  (AD9251-80      on F.Cu) net=1V8_ADC      -> nearest C953 (100n) on B.Cu at 4.38 mm
+  U400  .1   (SN74AXC8T245   on F.Cu) net=VADJ         -> nearest C400 (100n) on F.Cu at 4.27 mm
+  U640  .5   (CDCLVD1204     on B.Cu) net=2V5          -> nearest C641 (10n) on B.Cu at 4.20 mm
+  U931  .16  (DAC60508Z      on F.Cu) net=3V3_D        -> nearest C934 (100n) on B.Cu at 4.18 mm
+  U400  .24  (SN74AXC8T245   on F.Cu) net=3V3_D        -> nearest C401 (100n) on B.Cu at 4.16 mm
+  U1160 .1   (TPS7A9401      on F.Cu) net=5V5_IN_OUT   -> nearest C1160 (10u) on B.Cu at 4.15 mm
+  U931  .7   (DAC60508Z      on F.Cu) net=5V0_A        -> nearest C933 (100n) on B.Cu at 4.13 mm
+  U620  .1   (DAC8551        on F.Cu) net=3V3_A        -> nearest C620 (100n) on B.Cu at 4.08 mm
+  U400  .23  (SN74AXC8T245   on F.Cu) net=3V3_D        -> nearest C401 (100n) on B.Cu at 4.08 mm
+  U1351 .5   (TPS259470A     on F.Cu) net=JACK_IN      -> nearest C1355 (1u) on B.Cu at 4.05 mm
+  U910  .63  (AD9251-80      on F.Cu) net=1V8_ADC      -> nearest C953 (100n) on B.Cu at 4.02 mm
+  U1160 .1   (TPS7A9401      on F.Cu) net=5V5_IN_OUT   -> nearest C1160 (10u) on B.Cu at 4.02 mm
+  U400  .2   (SN74AXC8T245   on F.Cu) net=VADJ         -> nearest C400 (100n) on F.Cu at 3.88 mm
+  U500  .6   (MAX2871        on F.Cu) net=3V3_PLL_RX   -> nearest C501 (100n) on B.Cu at 3.88 mm
+  U1301 .5   (TPS259470A     on F.Cu) net=JACK_IN      -> nearest C1305 (1u) on B.Cu at 3.84 mm
+  U1351 .6   (TPS259470A     on F.Cu) net=MRX_FEED     -> nearest C1352 (1u) on B.Cu at 3.84 mm
+  U1301 .6   (TPS259470A     on F.Cu) net=MTX_FEED     -> nearest C1302 (1u) on B.Cu at 3.84 mm
+  U1200 .15  (TCA6408A       on F.Cu) net=3V3_D        -> nearest C1200 (100n) on B.Cu at 3.82 mm
+  U350  .5   (TPS259470A     on F.Cu) net=JACK_IN      -> nearest C350 (10u) on F.Cu at 3.73 mm
+  U500  .14  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> nearest C505 (100n) on B.Cu at 3.72 mm
+  U850  .6   (ADL5380        on F.Cu) net=5V0_RX       -> nearest C852 (100p) on B.Cu at 3.67 mm
+  U520  .32  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> nearest C521 (100n) on B.Cu at 3.62 mm
+  U1200 .14  (TCA6408A       on F.Cu) net=3V3_D        -> nearest C1200 (100n) on B.Cu at 3.52 mm
+  U930  .16  (DAC60508Z      on F.Cu) net=3V3_D        -> nearest C931 (100n) on B.Cu at 3.52 mm
+  U932  .16  (DAC60508Z      on F.Cu) net=3V3_D        -> nearest C937 (100n) on B.Cu at 3.52 mm
+
+Supply pins whose local bypass cap is on opposite PCB side (same-side > 4.0 mm): 150
+  U500  .15  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> C505 (100n) on B.Cu at 3.42 mm (nearest F.Cu: 999.0 mm)
+  U500  .10  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> C502 (100n) on B.Cu at 3.37 mm (nearest F.Cu: 999.0 mm)
+  U1205 .8   (TCA4307        on F.Cu) net=3P3VAUX      -> C1206 (100n) on B.Cu at 3.32 mm (nearest F.Cu: 999.0 mm)
+  U1160 .8   (TPS7A9401      on F.Cu) net=5V0_OUT      -> C1165 (10u) on B.Cu at 3.29 mm (nearest F.Cu: 4.6 mm)
+  U1160 .9   (TPS7A9401      on F.Cu) net=5V0_OUT      -> C1165 (10u) on B.Cu at 3.25 mm (nearest F.Cu: 4.2 mm)
+  U500  .16  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> C505 (100n) on B.Cu at 3.16 mm (nearest F.Cu: 999.0 mm)
+  U740  .18  (ADL5375-05     on F.Cu) net=5V0_TX       -> C740 (100p) on B.Cu at 3.16 mm (nearest F.Cu: 14.0 mm)
+  U932  .7   (DAC60508Z      on F.Cu) net=5V0_A        -> C936 (100n) on B.Cu at 3.16 mm (nearest F.Cu: 51.8 mm)
+  U910  .60  (AD9251-80      on F.Cu) net=1V8_ADC      -> C953 (100n) on B.Cu at 3.16 mm (nearest F.Cu: 7.5 mm)
+  U820  .3   (PE43711        on F.Cu) net=3V3_A        -> C820 (100p) on B.Cu at 3.03 mm (nearest F.Cu: 18.6 mm)
+  U750  .3   (PE43711        on F.Cu) net=3V3_PLL_TX   -> C750 (100p) on B.Cu at 3.03 mm (nearest F.Cu: 12.0 mm)
+  U1160 .8   (TPS7A9401      on F.Cu) net=5V0_OUT      -> C1165 (10u) on B.Cu at 3.01 mm (nearest F.Cu: 4.6 mm)
+  U910  .59  (AD9251-80      on F.Cu) net=1V8_ADC      -> C953 (100n) on B.Cu at 2.98 mm (nearest F.Cu: 7.1 mm)
+  U1160 .9   (TPS7A9401      on F.Cu) net=5V0_OUT      -> C1165 (10u) on B.Cu at 2.96 mm (nearest F.Cu: 4.1 mm)
+  U1220 .28  (ADS7953        on F.Cu) net=3V3_D        -> C1241 (100n) on B.Cu at 2.93 mm (nearest F.Cu: 71.1 mm)
+  U1202 .21  (TCA9555        on F.Cu) net=3V3_D        -> C1204 (100n) on B.Cu at 2.93 mm (nearest F.Cu: 36.9 mm)
+  U930  .7   (DAC60508Z      on F.Cu) net=5V0_A        -> C930 (100n) on B.Cu at 2.93 mm (nearest F.Cu: 14.1 mm)
+  U1202 .23  (TCA9555        on F.Cu) net=3V3_D        -> C1204 (100n) on B.Cu at 2.93 mm (nearest F.Cu: 36.4 mm)
+  U820  .2   (PE43711        on F.Cu) net=3V3_A        -> C820 (100p) on B.Cu at 2.92 mm (nearest F.Cu: 19.0 mm)
+  U750  .2   (PE43711        on F.Cu) net=3V3_PLL_TX   -> C750 (100p) on B.Cu at 2.92 mm (nearest F.Cu: 12.5 mm)
+  U1220 .21  (ADS7953        on F.Cu) net=3V3_A        -> C1240 (100n) on B.Cu at 2.92 mm (nearest F.Cu: 24.7 mm)
+  U520  .6   (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C522 (100n) on B.Cu at 2.73 mm (nearest F.Cu: 4.2 mm)
+  U840  .7   (AD8317         on F.Cu) net=3V3_A        -> C843 (100p) on B.Cu at 2.73 mm (nearest F.Cu: 34.6 mm)
+  U1110 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1110 (100n) on B.Cu at 2.60 mm (nearest F.Cu: 39.8 mm)
+  U500  .17  (MAX2871        on F.Cu) net=3V3_PLL_RX   -> C504 (100n) on B.Cu at 2.49 mm (nearest F.Cu: 999.0 mm)
+  U310  .3   (TPS7A2018      on F.Cu) net=3V8_IN_ADC   -> C311 (1u) on B.Cu at 2.45 mm (nearest F.Cu: 999.0 mm)
+  U280  .3   (TPS7A2033      on F.Cu) net=3V8_IN_A     -> C280 (1u) on B.Cu at 2.44 mm (nearest F.Cu: 999.0 mm)
+  U260  .3   (TPS7A2033      on F.Cu) net=3V8_IN_PLL_RX -> C260 (1u) on B.Cu at 2.44 mm (nearest F.Cu: 999.0 mm)
+  U290  .3   (TPS7A2033      on F.Cu) net=3V8_IN_D     -> C290 (1u) on B.Cu at 2.44 mm (nearest F.Cu: 999.0 mm)
+  U270  .3   (TPS7A2033      on F.Cu) net=3V8_IN_PLL_TX -> C270 (1u) on B.Cu at 2.44 mm (nearest F.Cu: 999.0 mm)
+  U1100 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1100 (100n) on B.Cu at 2.34 mm (nearest F.Cu: 31.5 mm)
+  U1140 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1140 (100n) on B.Cu at 2.33 mm (nearest F.Cu: 88.2 mm)
+  U1130 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1130 (100n) on B.Cu at 2.33 mm (nearest F.Cu: 73.0 mm)
+  U1120 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1120 (100n) on B.Cu at 2.33 mm (nearest F.Cu: 58.3 mm)
+  U1150 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1150 (100n) on B.Cu at 2.33 mm (nearest F.Cu: 98.4 mm)
+  Y600  .1   (25 MHz TCXO, TC32H4 on F.Cu) net=3V3_PLL_TX   -> C600 (100n) on B.Cu at 2.23 mm (nearest F.Cu: 71.3 mm)
+  U1100 .5   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1100 (100n) on B.Cu at 1.98 mm (nearest F.Cu: 33.7 mm)
+  U910  .54  (AD9251-80      on F.Cu) net=1V8_ADC      -> C951 (100n) on B.Cu at 1.97 mm (nearest F.Cu: 5.0 mm)
+  U403  .5   (SN74LVC2G04    on F.Cu) net=3V3_D        -> C404 (100n) on B.Cu at 1.87 mm (nearest F.Cu: 17.6 mm)
+  U910  .53  (AD9251-80      on F.Cu) net=1V8_ADC      -> C951 (100n) on B.Cu at 1.82 mm (nearest F.Cu: 4.6 mm)
+  U1030 .3   (TLV3801        on F.Cu) net=N2V5         -> C1031 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1020 .3   (TLV3801        on F.Cu) net=N2V5         -> C1021 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1000 .3   (TLV3801        on F.Cu) net=N2V5         -> C1001 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1010 .3   (TLV3801        on F.Cu) net=N2V5         -> C1011 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1060 .3   (TLV3801        on F.Cu) net=N2V5         -> C1061 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1050 .3   (TLV3801        on F.Cu) net=N2V5         -> C1051 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U1040 .3   (TLV3801        on F.Cu) net=N2V5         -> C1041 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U650  .3   (TLV3801        on F.Cu) net=N2V5         -> C651 (100n) on B.Cu at 1.67 mm (nearest F.Cu: 999.0 mm)
+  U520  .10  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C522 (100n) on B.Cu at 1.55 mm (nearest F.Cu: 6.2 mm)
+  U520  .17  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C525 (100n) on B.Cu at 1.44 mm (nearest F.Cu: 8.9 mm)
+  U405  .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C401 (100n) on B.Cu at 1.19 mm (nearest F.Cu: 32.1 mm)
+  U520  .14  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C525 (100n) on B.Cu at 1.13 mm (nearest F.Cu: 7.7 mm)
+  U1030 .9   (TLV3801        on F.Cu) net=N2V5         -> C1031 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1020 .9   (TLV3801        on F.Cu) net=N2V5         -> C1021 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1010 .9   (TLV3801        on F.Cu) net=N2V5         -> C1011 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1000 .9   (TLV3801        on F.Cu) net=N2V5         -> C1001 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U650  .9   (TLV3801        on F.Cu) net=N2V5         -> C651 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1060 .9   (TLV3801        on F.Cu) net=N2V5         -> C1061 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1050 .9   (TLV3801        on F.Cu) net=N2V5         -> C1051 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U1040 .9   (TLV3801        on F.Cu) net=N2V5         -> C1041 (100n) on B.Cu at 1.10 mm (nearest F.Cu: 999.0 mm)
+  U910  .19  (AD9251-80      on F.Cu) net=VADJ         -> C955 (100n) on B.Cu at 0.97 mm (nearest F.Cu: 66.1 mm)
+  U910  .28  (AD9251-80      on F.Cu) net=VADJ         -> C956 (100n) on B.Cu at 0.97 mm (nearest F.Cu: 62.9 mm)
+  U910  .10  (AD9251-80      on F.Cu) net=VADJ         -> C954 (100n) on B.Cu at 0.97 mm (nearest F.Cu: 64.9 mm)
+  U910  .37  (AD9251-80      on F.Cu) net=VADJ         -> C957 (100n) on B.Cu at 0.97 mm (nearest F.Cu: 59.1 mm)
+  Y600  .4   (25 MHz TCXO, TC32H4 on F.Cu) net=3V3_PLL_TX   -> C600 (100n) on B.Cu at 0.95 mm (nearest F.Cu: 71.3 mm)
+  Y610  .4   (25 MHz VCXO, SX3V on F.Cu) net=3V3_PLL_RX   -> C610 (100n) on B.Cu at 0.93 mm (nearest F.Cu: 999.0 mm)
+  U1100 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1101 (100n) on B.Cu at 0.92 mm (nearest F.Cu: 28.0 mm)
+  U402  .16  (SN74LVC138A    on F.Cu) net=3V3_D        -> C403 (100n) on B.Cu at 0.83 mm (nearest F.Cu: 13.3 mm)
+  U340  .4   (LM27761        on F.Cu) net=N2V5         -> C343 (2u2) on B.Cu at 0.77 mm (nearest F.Cu: 999.0 mm)
+  U520  .15  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C525 (100n) on B.Cu at 0.74 mm (nearest F.Cu: 8.2 mm)
+  U300  .5   (TPS7A2033      on F.Cu) net=3V3_CMP      -> C302 (2u2) on B.Cu at 0.69 mm (nearest F.Cu: 999.0 mm)
+  U280  .1   (TPS7A2033      on F.Cu) net=3V8_IN_A     -> C280 (1u) on B.Cu at 0.68 mm (nearest F.Cu: 999.0 mm)
+  U260  .1   (TPS7A2033      on F.Cu) net=3V8_IN_PLL_RX -> C260 (1u) on B.Cu at 0.68 mm (nearest F.Cu: 999.0 mm)
+  U270  .1   (TPS7A2033      on F.Cu) net=3V8_IN_PLL_TX -> C270 (1u) on B.Cu at 0.68 mm (nearest F.Cu: 999.0 mm)
+  U290  .1   (TPS7A2033      on F.Cu) net=3V8_IN_D     -> C290 (1u) on B.Cu at 0.68 mm (nearest F.Cu: 999.0 mm)
+  U740  .24  (ADL5375-05     on F.Cu) net=5V0_TX       -> C742 (100p) on B.Cu at 0.60 mm (nearest F.Cu: 17.1 mm)
+  U520  .16  (MAX2871        on F.Cu) net=3V3_PLL_TX   -> C525 (100n) on B.Cu at 0.56 mm (nearest F.Cu: 8.6 mm)
+  U1150 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1151 (100n) on B.Cu at 0.56 mm (nearest F.Cu: 53.9 mm)
+  U1140 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1141 (100n) on B.Cu at 0.56 mm (nearest F.Cu: 43.9 mm)
+  U310  .1   (TPS7A2018      on F.Cu) net=3V8_IN_ADC   -> C311 (1u) on B.Cu at 0.56 mm (nearest F.Cu: 999.0 mm)
+  U870  .10  (THS4541        on F.Cu) net=5V0_A        -> C874 (100n) on B.Cu at 0.44 mm (nearest F.Cu: 25.7 mm)
+  U860  .10  (THS4541        on F.Cu) net=5V0_A        -> C864 (100n) on B.Cu at 0.44 mm (nearest F.Cu: 11.6 mm)
+  U405  .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C450 (100n) on B.Cu at 0.39 mm (nearest F.Cu: 11.7 mm)
+  U615  .5   (SN74LVC1G17-Q1 on F.Cu) net=3V3_PLL_RX   -> C615 (100n) on B.Cu at 0.39 mm (nearest F.Cu: 999.0 mm)
+  U795  .5   (SN74LVC1G06    on F.Cu) net=3V3_D        -> C795 (100n) on B.Cu at 0.39 mm (nearest F.Cu: 57.7 mm)
+  U401  .5   (SN74LVC1G06    on F.Cu) net=3V3_D        -> C402 (100n) on B.Cu at 0.39 mm (nearest F.Cu: 29.0 mm)
+  U1101 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1102 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 56.5 mm)
+  U1111 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1112 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 47.9 mm)
+  U1121 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1122 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 27.1 mm)
+  U1131 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1132 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 14.2 mm)
+  U1141 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1142 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 13.4 mm)
+  U1151 .3   (LMG1025-Q1     on F.Cu) net=5V0_OUT      -> C1152 (100n) on B.Cu at 0.36 mm (nearest F.Cu: 21.2 mm)
+  U904  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C909 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U904  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C909 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U900  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C901 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U900  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C901 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U1050 .6   (TLV3801        on F.Cu) net=2V5          -> C1050 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 53.8 mm)
+  U1050 .7   (TLV3801        on F.Cu) net=2V5          -> C1050 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 53.6 mm)
+  U1060 .7   (TLV3801        on F.Cu) net=2V5          -> C1060 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 49.7 mm)
+  U1060 .6   (TLV3801        on F.Cu) net=2V5          -> C1060 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 49.2 mm)
+  U1040 .6   (TLV3801        on F.Cu) net=2V5          -> C1040 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 47.9 mm)
+  U1040 .7   (TLV3801        on F.Cu) net=2V5          -> C1040 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 47.8 mm)
+  U1010 .6   (TLV3801        on F.Cu) net=2V5          -> C1010 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 37.0 mm)
+  U1010 .7   (TLV3801        on F.Cu) net=2V5          -> C1010 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 37.0 mm)
+  U1000 .6   (TLV3801        on F.Cu) net=2V5          -> C1000 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 32.4 mm)
+  U1000 .7   (TLV3801        on F.Cu) net=2V5          -> C1000 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 32.4 mm)
+  U908  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C917 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U908  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C917 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U905  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C911 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U905  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C911 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U901  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C903 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U901  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C903 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U907  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C915 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U907  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C915 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U906  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C913 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U906  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C913 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U903  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C907 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U903  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C907 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U902  .7   (TLV3801        on F.Cu) net=3V3_CMP      -> C905 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U902  .6   (TLV3801        on F.Cu) net=3V3_CMP      -> C905 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 999.0 mm)
+  U1030 .6   (TLV3801        on F.Cu) net=2V5          -> C1030 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 34.2 mm)
+  U1030 .7   (TLV3801        on F.Cu) net=2V5          -> C1030 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 33.7 mm)
+  U1020 .6   (TLV3801        on F.Cu) net=2V5          -> C1020 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 11.5 mm)
+  U1020 .7   (TLV3801        on F.Cu) net=2V5          -> C1020 (100n) on B.Cu at 0.25 mm (nearest F.Cu: 11.0 mm)
+  U270  .5   (TPS7A2033      on F.Cu) net=3V3_PLL_TX   -> C271 (2u2) on B.Cu at 0.23 mm (nearest F.Cu: 4.7 mm)
+  U260  .5   (TPS7A2033      on F.Cu) net=3V3_PLL_RX   -> C261 (2u2) on B.Cu at 0.23 mm (nearest F.Cu: 999.0 mm)
+  U290  .5   (TPS7A2033      on F.Cu) net=3V3_D        -> C291 (2u2) on B.Cu at 0.23 mm (nearest F.Cu: 14.7 mm)
+  U280  .5   (TPS7A2033      on F.Cu) net=3V3_A        -> C281 (2u2) on B.Cu at 0.23 mm (nearest F.Cu: 13.9 mm)
+  U1130 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1131 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 29.8 mm)
+  U1110 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1111 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 21.4 mm)
+  U1120 .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C1121 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 18.9 mm)
+  U1110 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1110 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 37.5 mm)
+  U1001 .8   (OPA2388        on F.Cu) net=2V5          -> C1006 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 9.9 mm)
+  U1001 .4   (OPA2388        on F.Cu) net=N2V5         -> C1007 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 999.0 mm)
+  U407  .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C470 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 47.0 mm)
+  U407  .6   (SN74AXC1T45    on F.Cu) net=3V3_D        -> C471 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 35.5 mm)
+  U630  .5   (TS5A3159A      on F.Cu) net=3V3_A        -> C630 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 25.6 mm)
+  U638  .5   (TS5A3159A      on F.Cu) net=3V3_A        -> C638 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 20.8 mm)
+  U1041 .8   (OPA2388        on F.Cu) net=2V5          -> C1046 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 60.0 mm)
+  U1061 .8   (OPA2388        on F.Cu) net=2V5          -> C1066 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 55.9 mm)
+  U1021 .8   (OPA2388        on F.Cu) net=2V5          -> C1026 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 31.7 mm)
+  U1150 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1150 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 95.9 mm)
+  U1140 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1140 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 85.7 mm)
+  U1130 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1130 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 70.5 mm)
+  U1120 .1   (SN74AXC1T45    on F.Cu) net=VADJ         -> C1120 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 55.8 mm)
+  U1061 .4   (OPA2388        on F.Cu) net=N2V5         -> C1067 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 999.0 mm)
+  U1041 .4   (OPA2388        on F.Cu) net=N2V5         -> C1047 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 999.0 mm)
+  U1021 .4   (OPA2388        on F.Cu) net=N2V5         -> C1027 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 999.0 mm)
+  U635  .8   (OPA2388        on F.Cu) net=3V3_A        -> C635 (100n) on B.Cu at 0.15 mm (nearest F.Cu: 19.8 mm)
+  U340  .1   (LM27761        on F.Cu) net=3V8_IN_NEG   -> C340 (4u7) on B.Cu at 0.02 mm (nearest F.Cu: 999.0 mm)
+
+=================================================================
+3. 8-LAYER STACKUP, SIGNAL LAYERS, IN5/IN4 SPLITS & RETURN VIAS
+=================================================================
+Total routed track length by layer (mm):
+  F.Cu    : total=  3997.6 mm | RF= 375.3 mm | fast/LVDS/clk/ADC=  782.2 mm
+  In1.Cu  : total=     0.0 mm | RF=   0.0 mm | fast/LVDS/clk/ADC=    0.0 mm
+  In2.Cu  : total=  5249.4 mm | RF=  14.9 mm | fast/LVDS/clk/ADC= 1100.8 mm
+  In3.Cu  : total=     0.0 mm | RF=   0.0 mm | fast/LVDS/clk/ADC=    0.0 mm
+  In4.Cu  : total=  3065.7 mm | RF=   0.0 mm | fast/LVDS/clk/ADC=    0.0 mm
+  In5.Cu  : total=  3096.1 mm | RF=   5.2 mm | fast/LVDS/clk/ADC=  464.2 mm
+  In6.Cu  : total=     0.0 mm | RF=   0.0 mm | fast/LVDS/clk/ADC=    0.0 mm
+  B.Cu    : total=  3329.2 mm | RF=   9.8 mm | fast/LVDS/clk/ADC= 1093.4 mm
+
+Non-supply signal nets routed on In4.Cu (power layer): 5
+  CS_A2           : 16.45 mm on In4.Cu
+  IN6_D           : 14.30 mm on In4.Cu
+  FLT_N           : 10.07 mm on In4.Cu
+  CS_A1           : 8.97 mm on In4.Cu
+  CS_DAC_N        : 7.79 mm on In4.Cu
+
+Fast / LVDS / clock / ADC nets routed on In5.Cu (adjacent to In4.Cu power splits!): 17
+  TXQ_JP          : 75.15 mm on In5.Cu
+  TXQ_JN          : 73.13 mm on In5.Cu
+  ADC_D10         : 66.15 mm on In5.Cu
+  ADC_D9          : 44.31 mm on In5.Cu
+  OUT0            : 32.23 mm on In5.Cu
+  ADC_AP          : 27.79 mm on In5.Cu
+  ADC_BP          : 24.77 mm on In5.Cu
+  ADC_D11         : 24.08 mm on In5.Cu
+  ADC_BN          : 24.00 mm on In5.Cu
+  ADC_AN          : 23.40 mm on In5.Cu
+  OUT1            : 22.47 mm on In5.Cu
+  ADC_DCO         : 19.33 mm on In5.Cu
+  OUT0_3V3        : 2.72 mm on In5.Cu
+  Q_INN           : 1.29 mm on In5.Cu
+  I_INN           : 1.29 mm on In5.Cu
+  OUT2_3V3        : 1.02 mm on In5.Cu
+  OUT3_3V3        : 1.02 mm on In5.Cu
+
+In5.Cu fast-signal upper-reference (In4.Cu) breakdown across 464.2 mm:
+  Over In4.Cu GND fill   :    56.2 mm (12.1%)
+  Over In4.Cu supply rail:   356.2 mm (76.7%)
+  Over In4.Cu void / gap :    51.8 mm (11.2%)
+
+RF_NETS track segments whose midpoint has NO In1.Cu GND beneath: 37
+  IN4_TAP      (F.Cu, w=0.30mm, L=0.28mm) at (103.10, 39.80)
+  IN3_JACK     (F.Cu, w=0.30mm, L=0.42mm) at (127.85, 87.85)
+  IN3_TAP      (F.Cu, w=0.30mm, L=0.42mm) at (128.55, 89.35)
+  IN3_TAP      (F.Cu, w=0.30mm, L=0.40mm) at (122.70, 84.90)
+  BAL_1        (F.Cu, w=0.10mm, L=0.71mm) at (147.55, 86.15)
+  BAL_2        (F.Cu, w=0.10mm, L=0.71mm) at (146.45, 86.15)
+  TXDET_IN     (F.Cu, w=0.30mm, L=0.42mm) at (169.35, 49.05)
+  TXDET_IN     (F.Cu, w=0.30mm, L=0.40mm) at (178.30, 53.10)
+  TXDET_IN     (F.Cu, w=0.30mm, L=0.10mm) at (169.15, 49.20)
+  TXDET_IN     (F.Cu, w=0.30mm, L=0.50mm) at (177.80, 50.95)
+  TXDET_IN     (In2.Cu, w=0.15mm, L=0.20mm) at (171.60, 51.60)
+  U790_HI      (F.Cu, w=0.30mm, L=0.57mm) at (171.00, 49.10)
+  IN5_TAP      (F.Cu, w=0.30mm, L=0.28mm) at (119.10, 39.80)
+  RFA_P_RX     (F.Cu, w=0.30mm, L=0.42mm) at (146.05, 76.35)
+  RFA_N_RX     (F.Cu, w=0.30mm, L=0.42mm) at (147.95, 76.35)
+  IN1_JACK     (F.Cu, w=0.30mm, L=0.57mm) at (59.40, 51.80)
+  ST_LINE      (F.Cu, w=0.30mm, L=0.30mm) at (183.80, 85.25)
+  ST_LINE      (F.Cu, w=0.30mm, L=1.13mm) at (187.30, 74.60)
+  ST_LINE      (F.Cu, w=0.30mm, L=1.40mm) at (187.70, 73.50)
+  ST_LINE      (F.Cu, w=0.30mm, L=0.42mm) at (181.75, 55.55)
+  WARNING: RF net TXDET_IN has a signal via at (169.10, 49.20)!
+  WARNING: RF net TXDET_IN has a signal via at (171.70, 51.60)!
+  WARNING: RF net TXDET_IN has a signal via at (187.90, 50.70)!
+  WARNING: RF net TXDET_IN has a signal via at (177.80, 50.70)!
+  WARNING: RF net IN1_JACK has a signal via at (59.20, 51.60)!
+  WARNING: RF net TXDET_SW has a signal via at (178.40, 51.50)!
+  WARNING: RF net TXDET_SW has a signal via at (181.70, 47.70)!
+  WARNING: RF net IN0_JACK has a signal via at (58.40, 52.10)!
+  WARNING: RF net REFIN_TAP has a signal via at (185.70, 51.60)!
+  WARNING: RF net REFIN_TAP has a signal via at (184.50, 51.60)!
+
+Total vias: 2973 (GND vias=1590, non-GND vias=1383, fast/LVDS/clk/ADC vias=133)
+All signal/rail vias -> nearest GND via: median=1.44 mm, p95=3.00 mm, max=5.09 mm
+Fast/LVDS/clk/ADC vias -> nearest GND via: median=1.24 mm, p95=2.48 mm, max=3.02 mm
+  farthest fast via: ADC_D10          at ( 80.75, 69.75) -> nearest GND via 3.02 mm
+  farthest fast via: ADC_D9           at ( 81.25, 69.00) -> nearest GND via 2.97 mm
+  farthest fast via: ADC_D7           at ( 61.40, 69.00) -> nearest GND via 2.91 mm
+  farthest fast via: ADC_D6           at ( 60.80, 68.90) -> nearest GND via 2.88 mm
+  farthest fast via: ADC_AN           at ( 51.30, 69.11) -> nearest GND via 2.73 mm
+  farthest fast via: ADC_D5           at ( 62.00, 69.60) -> nearest GND via 2.71 mm
+  farthest fast via: TXI_JN           at ( 85.55, 34.65) -> nearest GND via 2.51 mm
+  farthest fast via: Q_AMPN           at ( 51.99, 67.39) -> nearest GND via 2.46 mm
+  farthest fast via: TXI_JN           at ( 85.55, 35.65) -> nearest GND via 2.40 mm
+  farthest fast via: ADC_D6           at ( 38.60, 68.20) -> nearest GND via 2.39 mm
+  farthest fast via: ADC_D8           at ( 60.90, 63.70) -> nearest GND via 2.38 mm
+  farthest fast via: REF_TX_SRC       at (176.60, 70.00) -> nearest GND via 2.28 mm
+  farthest fast via: ADC_AP           at ( 51.30, 61.20) -> nearest GND via 2.24 mm
+  farthest fast via: ADC_D7           at ( 50.50, 69.60) -> nearest GND via 2.23 mm
+  farthest fast via: I_INN            at ( 54.06, 76.50) -> nearest GND via 2.13 mm
+
+=================================================================
+4. THERMAL SIMULATION & TESTABILITY (TP*) AUDIT
+=================================================================
+--- sim/thermal.py --list (12V default) ---
+dissipated on the board: 10.14 W of 11.68 W in from 12 V
+  U850   ADL5380                1.220 W
+  U770   PMA3-83MP+             1.152 W
+  U740   ADL5375-05             0.966 W
+  U210   TPS7A4700              0.583 W
+  U320   TPS62933F              0.410 W
+  U500   MAX2871                0.403 W
+  U520   MAX2871                0.403 W
+  U330   TPS62933F              0.401 W
+  U250   TPS7A9401              0.359 W
+  U760   PMA3-83LN+             0.331 W
+  U810   PMA3-83LN+             0.331 W
+  U830   PMA3-83LN+             0.331 W
+  U220   TPS7A9401              0.215 W
+  U310   TPS7A2018              0.210 W
+  U230   TPS7A9401              0.188 W
+  U910   AD9251-80              0.163 W
+  U640   CDCLVD1204             0.148 W
+  L320   4u7                    0.136 W
+  L330   4u7                    0.133 W
+  U200   TPS259470A             0.102 W
+  U240   TPS7A9401              0.102 W
+  U300   TPS7A2033              0.088 W
+  U270   TPS7A2033              0.084 W
+  U260   TPS7A2033              0.084 W
+  U1160  TPS7A9401              0.083 W
+  U790   AD8317                 0.073 W
+  U840   AD8317                 0.073 W
+  U900   TLV3801                0.066 W
+  U901   TLV3801                0.066 W
+  U902   TLV3801                0.066 W
+  U903   TLV3801                0.066 W
+  U904   TLV3801                0.066 W
+  U905   TLV3801                0.066 W
+  U906   TLV3801                0.066 W
+  U907   TLV3801                0.066 W
+  U908   TLV3801                0.066 W
+  U860   THS4541                0.052 W
+  U870   THS4541                0.052 W
+  U650   TLV3801                0.050 W
+  U1000  TLV3801                0.050 W
+  U1010  TLV3801                0.050 W
+  U1020  TLV3801                0.050 W
+  U1030  TLV3801                0.050 W
+  U1040  TLV3801                0.050 W
+  U1050  TLV3801                0.050 W
+  U1060  TLV3801                0.050 W
+  Y690   80 MHz 1.8 V           0.045 W
+  U340   LM27761                0.030 W
+
+still air, 25 C: the board 52.9 C mean, 83.5 C at its hottest (film 14.5 / 8.6 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  82.3 C (limit 85)  junction  90.5 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  71.0 C (limit 85)  junction  72.4 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  58.4 C (limit 85)  junction  60.2 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  54.0 C             junction  56.0 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  56.0 C             junction  62.8 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  55.0 C             junction  66.3 C (limit 125)
+
+still air, 40 C (a closed box): the board 66.5 C mean, 96.8 C at its hottest (film 15.2 / 9.6 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  95.7 C (limit 85)  junction 103.8 C (limit 150)  OVER
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  84.4 C (limit 85)  junction  85.7 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  71.8 C (limit 85)  junction  73.6 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  67.6 C             junction  69.6 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  69.5 C             junction  76.3 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  68.5 C             junction  79.9 C (limit 125)
+
+1 m/s, 25 C: the board 46.2 C mean, 75.5 C at its hottest (film 17.4 / 17.1 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  74.3 C (limit 85)  junction  82.5 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  63.2 C (limit 85)  junction  64.5 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  51.1 C (limit 85)  junction  52.9 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  47.6 C             junction  49.5 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  49.2 C             junction  56.0 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  48.1 C             junction  59.5 C (limit 125)
+
+2 m/s, 25 C: the board 42.8 C mean, 71.2 C at its hottest (film 22.0 / 21.7 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  70.0 C (limit 85)  junction  78.2 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  59.0 C (limit 85)  junction  60.3 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  47.3 C (limit 85)  junction  49.1 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  44.2 C             junction  46.2 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  45.7 C             junction  52.6 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  44.6 C             junction  56.0 C (limit 125)
+
+3 m/s, 25 C: the board 41.0 C mean, 68.8 C at its hottest (film 25.5 / 25.2 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  67.6 C (limit 85)  junction  75.8 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  56.7 C (limit 85)  junction  58.0 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  45.3 C (limit 85)  junction  47.1 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           0.58 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  42.5 C             junction  44.5 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  43.9 C             junction  50.7 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  42.8 C             junction  54.1 C (limit 125)
+
+thermal: over in: still air, 40 C (a closed box) U850
+
+--- sim/thermal.py --jack 15 ---
+dissipated on the board: 10.57 W of 14.60 W in from 12 V
+
+still air, 25 C: the board 52.9 C mean, 83.5 C at its hottest (film 14.5 / 8.6 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  82.3 C (limit 85)  junction  90.5 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  71.0 C (limit 85)  junction  72.4 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  58.4 C (limit 85)  junction  60.2 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           1.01 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  54.0 C             junction  56.0 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  56.0 C             junction  62.8 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  55.0 C             junction  66.3 C (limit 125)
+
+still air, 40 C (a closed box): the board 66.5 C mean, 96.8 C at its hottest (film 15.2 / 9.6 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  95.7 C (limit 85)  junction 103.8 C (limit 150)  OVER
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  84.4 C (limit 85)  junction  85.7 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  71.8 C (limit 85)  junction  73.6 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           1.01 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  67.6 C             junction  69.6 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  69.5 C             junction  76.3 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  68.5 C             junction  79.9 C (limit 125)
+
+1 m/s, 25 C: the board 46.2 C mean, 75.5 C at its hottest (film 17.4 / 17.1 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  74.3 C (limit 85)  junction  82.5 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  63.2 C (limit 85)  junction  64.5 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  51.1 C (limit 85)  junction  52.9 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           1.01 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  47.6 C             junction  49.5 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  49.2 C             junction  56.0 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  48.1 C             junction  59.5 C (limit 125)
+
+2 m/s, 25 C: the board 42.8 C mean, 71.2 C at its hottest (film 22.0 / 21.7 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  70.0 C (limit 85)  junction  78.2 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  59.0 C (limit 85)  junction  60.3 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  47.3 C (limit 85)  junction  49.1 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           1.01 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  44.2 C             junction  46.2 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  45.7 C             junction  52.6 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  44.6 C             junction  56.0 C (limit 125)
+
+3 m/s, 25 C: the board 41.0 C mean, 68.8 C at its hottest (film 25.5 / 25.2 W/m2/K top / bottom)
+  U770  PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C) 1.15 W  2 vias  lead    nan C (limit 85)  junction   nan C (limit 150)
+  U760  PMA3-83LN+ driver                                          0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U810  PMA3-83LN+ first LNA                                       0.33 W  6 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U830  PMA3-83LN+ second LNA                                      0.33 W  2 vias  lead    nan C (limit 105)  junction   nan C (limit 150)
+  U850  ADL5380 demodulator (theta_JC)                             1.22 W  6 vias  board  67.6 C (limit 85)  junction  75.8 C (limit 150)
+  U740  ADL5375 modulator (theta_JC as the ADL5380's: the sheet gi 0.97 W 11 vias  board   nan C (limit 85)  junction   nan C (limit 150)
+  U500  MAX2871 synthesizer, receive                               0.40 W 15 vias  board  56.7 C (limit 85)  junction  58.0 C (limit 150)
+  U520  MAX2871 synthesizer, transmit                              0.40 W  9 vias  board  45.3 C (limit 85)  junction  47.1 C (limit 150)
+  U210  TPS7A4700 8 V regulator (psi_JB)                           1.01 W  6 vias  board   nan C             junction   nan C (limit 125)
+  U220  TPS7A9401 5 V receive (R_theta_JB)                         0.22 W 10 vias  board   nan C             junction   nan C (limit 125)
+  U230  TPS7A9401 5 V transmit                                     0.19 W  5 vias  board   nan C             junction   nan C (limit 125)
+  U240  TPS7A9401 5 V analog                                       0.10 W  7 vias  board  42.5 C             junction  44.5 C (limit 125)
+  U250  TPS7A9401 2.5 V                                            0.36 W  6 vias  board  43.9 C             junction  50.7 C (limit 125)
+  U320  TPS62933F 5.5 V buck (psi_JB)                              0.41 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U330  TPS62933F 3.8 V buck                                       0.40 W  0 vias  board   nan C             junction   nan C (limit 150)
+  U310  TPS7A2018 1.8 V (psi_JB, SOT-23-5)                         0.21 W  0 vias  board  42.8 C             junction  54.1 C (limit 125)
+
+thermal: over in: still air, 40 C (a closed box) U850
+
+Total TP* test points on PCB: 0
+Power rails WITHOUT a dedicated TP* pad: ['12P0V', '12V_BUS', '12V_JACK', '1V8_ADC', '2V5', '3P3V', '3P3VAUX', '3V3_A', '3V3_CMP', '3V3_D', '3V3_PLL_RX', '3V3_PLL_TX', '3V8_SW', '5V0_A', '5V0_OUT', '5V0_RX', '5V0_TX', '5V5_SW', '8V0_PA', 'FAN_12V', 'MRX_FEED', 'MTX_FEED', 'N2V5', 'VADJ']

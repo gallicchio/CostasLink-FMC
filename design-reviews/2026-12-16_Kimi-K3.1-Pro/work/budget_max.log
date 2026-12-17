@@ -1,0 +1,13 @@
+12 V, no fan: 893 mA typical, 1072 mA with every part at its maximum
+12 V: 973 mA typical, 1172 mA with every part at its maximum (the FMC's limit 1000 mA)
+   8V0_PA         175 mA
+   5V5_SW         820 mA
+   3V8_SW        1301 mA
+   5V0_RX         270 mA
+   5V0_TX         203 mA
+   3V3_PLL_RX     210 mA
+   3V3_PLL_TX     211 mA
+   3V3_CMP        239 mA
+budget_max: OVER the FMC's 1 A by 172 mA: the DC jack
+
+exit=0

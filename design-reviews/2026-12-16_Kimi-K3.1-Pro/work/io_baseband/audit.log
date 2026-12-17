@@ -1,0 +1,104 @@
+MODEL ASSERTIONS
+Selected values and nets: PASS
+
+A2 TERMINATION, THRESHOLD, HYSTERESIS, FAULTS
+50-ohm mode Rtotal=49.800 ohm; ideal 5 V held at jack: I=100.402 mA, each 24.9 P=0.251004 W
+AC termination tau=49.800 ns; high-pass corner=3.195882 MHz
+Threshold before feedback: Vtd=0.6*Vdac-1.0; 0..5 V -> -1.0..2.0 V; 12-bit step at pin=0.732422 mV
+VOD=250 mV -> external hysteresis=7.352941 mV at pin, 14.705882 mV at jack
+VOD=350 mV -> external hysteresis=10.294118 mV at pin, 20.588235 mV at jack
+VOD=450 mV -> external hysteresis=13.235294 mV at pin, 26.470588 mV at jack
+Vtd=-1.0: OUT+ low/high threshold states=-0.940441/-0.930147 V; delta=10.294118 mV
+Vtd=+2.0: OUT+ low/high threshold states=+1.971324/+1.981618 V; delta=10.294118 mV
+Feedback Thevenin resistance=97.058824 ohm; bias error at 10 uA=0.970588 mV
+Maximum typical-range OUT+ current bound using VOCM=1.29 and VOD=0.45, Vtd=-1: 0.762121 mA
+Power-off +5 V, termination on: tap=2.295176 V, clamp total=16.451756 mA, R100 P=0.027066 W
+  Rjack P=0.293818 W; Rfoot P=0.211559 W
+Power-off +5 V, termination off: clamp total=34.827862 mA, R100 P=0.121298 W
+AC mode with body diode at -0.6 V, Vjack=-0.8: tap=-0.700 V, foot current=-4.016 mA
+AC mode with body diode at -0.6 V, Vjack=-1.0: tap=-0.800 V, foot current=-8.032 mA
+AC mode with body diode at -0.6 V, Vjack=-2.0: tap=-1.300 V, foot current=-28.112 mA
+20 m cable at 100 pF/m charged to 5 V:
+  C=2.000 nF, energy=25.000 nJ; input each ideal series resistor gets ~12.500 nJ
+
+A3 OUTPUT LEVELS, REFLECTIONS, SHORTS, REPETITION
+VDD=4.75: I50=90.442 mA, V50=4.522087 V, driver high-side P=0.004253 W, R2 P=0.016359 W, load P=0.408985 W
+VDD=4.98: I50=94.821 mA, V50=4.741051 V, driver high-side P=0.004675 W, R2 P=0.017982 W, load P=0.449551 W
+VDD=5.25: I50=99.962 mA, V50=4.998096 V, driver high-side P=0.005196 W, R2 P=0.019985 W, load P=0.499619 W
+Source reflection coefficient (2+0.52 ohm)=-0.904037; open and short load coefficients=+1,-1
+Open far-end first arrival ~9.482102 V; reflections settle to the 4.98 V source voltage
+Steady short before regulator limiting: I=1.976190 A, R2 P=7.810658 W (stocked R2 rating=0.1 W)
+At 30 MHz no-load operating point: internal supply power~0.200 W; at 30 MHz/100 pF total supply power~0.255 W
+At 1 MHz/100 pF using 1.7 mA graph slope: supply power~0.008 W; add 4.7 mW high-side conduction times duty
+
+C2 FDA, ADC, CLOCK
+THS local differential gain=2.010000 V/V (6.063921 dB)
+Demod common mode=3.200 V -> ideal FDA summing-junction common mode=2.935282 V
+Demod common mode=3.800 V -> ideal FDA summing-junction common mode=3.335947 V
+Loaded demod-to-FDA-junction attenuation=0.809717; local FDA gain times attenuation=1.627530 V/V
+Extra attenuation from adding 22 ohm each=0.810289 dB
+ADC divider=0.382716049; Vcm=0.919743 V; each leg DC=7.417284 mA
+Arm differential swing for ADC 2 Vpp full scale=5.225806 Vpp
+ADC per-leg Thevenin=76.543210 ohm; external Cdiff alone fc=693.094107 MHz
+Including ADC 6 pF/pin plus 3 pF/pin equivalent Cdiff: fc=231.031369 MHz
+ADC clock coupling with internal 10 k: tau=1.000 ms, fc=159.155 Hz; 1.8 V CMOS around 0.9 V -> 0..1.8 V
+Window threshold filter tau=1.000 ms, fc=159.155 Hz
+input DAC divider: tau=600.000 us, fc=265.258 Hz
+input buffer output: tau=10.000 us, fc=15915.494 Hz
+THS Vocm: tau=100.000 us, fc=1591.549 Hz
+VMID output: tau=22.000 us, fc=7234.316 Hz
+VMID divider=2.401747 V
+
+C6 TX DRIVE, PICKOFFS, RAILS, LEDS
+TX divider=0.416107383
+TX trim with joined-source 27.6 ohm: Rpin=76.678295 ohm, 0..5 V DAC step at pin=102.971875 uV, differential=205.943749 uV
+  46 uV/step needs series R=2034.8 ohm; full-scale trim contribution=0.421773 V
+TX trim with joined-source 26.4 ohm: Rpin=76.504054 ohm, 0..5 V DAC step at pin=102.737885 uV, differential=205.475770 uV
+  46 uV/step needs series R=2030.2 ohm; full-scale trim contribution=0.420814 V
+Detector pickoff voltage ratio=0.048525214 (-26.280651 dB); nominal main-line loading=0.204191 dB
+5V5 divider ratio=0.144927536
+3V8 divider ratio=0.210970464
+VMID divider ratio=0.727802038
+CLK_SEL divider ratio=0.680272109
+TEL12 divider ratio=0.163934426
+TEL5 divider ratio=0.333333333
+TEL3V3 divider ratio=0.500000000
+TEL8 divider ratio=0.250000000
+Buck targets: 5.520000 V and 3.792000 V
+N2V5 target=-2.501000 V
+TPS7A94 4.98/5.10/2.475 set voltages=4.980000/5.100000/2.475000 V
+TPS7A94 4.98 soft start=10.402667 ms; NR/SS fc=1.019962 Hz
+PA Iadj including 115 uA load=1.696384 V; divider supply current=1.811384 mA
+PA Iadj without pin load=1.785714 V
+LED nominal current=1.300000 mA; at 3.23..3.37 V=1.230..1.370 mA before switch drop
+Clock edge typical divider=1.059547 V; worst cited corner=1.167573 V
+Loop-filter component time constants: 820*6.8n=5.576000 us; 2000*160p=0.320000 us
+
+UNCONNECTED PIN SCAN (part JSON types; analog pins need manual classification)
+U400 pin 19 B3 kind=io net=None
+U400 pin 18 B4 kind=io net=None
+U400 pin 17 B5 kind=io net=None
+U500 pin 30 MUX kind=io net=None
+U520 pin 30 MUX kind=io net=None
+U1202 pin 16 P16 kind=io net=None
+U1202 pin 17 P17 kind=io net=None
+
+DIODE CONNECTIONS
+D350 SS34 {'1': 'JACK_IN', '2': '12V_JACK'}
+D351 SMF20A {'1': 'JACK_IN', '2': 'GND'}
+D650 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'REFIN_IN'}
+D1000 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN0_IN'}
+D1010 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN1_IN'}
+D1020 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN2_IN'}
+D1030 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN3_IN'}
+D1040 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN4_IN'}
+D1050 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN5_IN'}
+D1060 BAV99 {'1': 'N2V5', '2': '2V5', '3': 'IN6_IN'}
+D1211 yellow-green {'1': 'LED_K', '2': 'LED0_A'}
+D1212 yellow-green {'1': 'LED_K', '2': 'LED1_A'}
+D1213 yellow-green {'1': 'LED_K', '2': 'LED2_A'}
+D1214 yellow-green {'1': 'LED_STAT_K', '2': 'LED3_A'}
+D1215 yellow-green {'1': 'LED_K', '2': 'LED4_A'}
+D1216 yellow-green {'1': 'LED_K', '2': 'LED5_A'}
+D1217 yellow-green {'1': 'LED_K', '2': 'LED6_A'}
+D1400 B5819W {'1': 'FAN_12V', '2': 'GND'}

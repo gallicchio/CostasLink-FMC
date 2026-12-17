@@ -1,0 +1,219 @@
+== the board in the generator's frame: /usr/bin/python3 tools/page_fit.py --undo hardware/CostasLink-FMC.kicad_pcb
+   page_fit: moved back by (-25.00, -25.00) mm to the generator's frame
+   (exit 0)
+== the model, its rules, the fault tests, the schematic read back: /usr/bin/python3 build.py
+     File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 272, in <module>
+       sys.exit(main())
+                ~~~~^^
+     File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 134, in main
+       pins = read_adi(os.path.join(a.adi, adi_file))
+     File "~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/tools/fmc_carriers.py", line 71, in read_adi
+       for line in open(path):
+                   ~~~~^^^^^^
+   FileNotFoundError: [Errno 2] No such file or directory: '~/xilinx_projects/analogdevicesinc/hdl/projects/common/zcu102/zcu102_fmc0_hpc.txt'
+   run tools/fmc_carriers.py first: ~/pcbs/CostasLink-FMC/design-reviews/2026-12-16_Gemini-4-Carbon/project/build/fmc_carriers.json is missing
+   (exit 1)
+== the schematic's PDF: no word over another: /usr/bin/python3 tools/sch_text_check.py
+   sch_text_check: 12440 words on the PDF's pages, 0 overlapping pairs
+   (exit 0)
+== the model's parts for the release: /usr/bin/python3 gen/board.py --input
+   board: wrote build/board_input.json (831 parts)
+   (exit 0)
+== fix-ups that need no routing: /usr/bin/python3 tools/post_fixups.py hardware/CostasLink-FMC.kicad_pcb
+   post_fixups: silkscreen: 103 parts fit their pads turned round; 43 dots added at pin 1 (0 with no room); 510 references printed beside their parts, 301 not printed (no place clear of pads, marks and other text)
+   post_fixups: 0 ground vias added in paddles (tools/paddle_vias.py)
+   post_fixups: 15 SMA centre pins without inner rings; vias tented; 0 stitching vias out of the fiducials' rings; zones refilled -> hardware/CostasLink-FMC.kicad_pcb
+   (exit 0)
+== the supplies widened into pours on their own layer: /usr/bin/python3 tools/rail_pours.py hardware/CostasLink-FMC.kicad_pcb
+   rail_pours: 97 pours for 36 rails on In4.Cu (1.0 mm either side of each track and via); 9 pieces of fill joined to nothing cut out; 15 taken out again, with no fill or such a piece left
+   (exit 0)
+== narrow tracks under heavy current widened: /usr/bin/python3 tools/widen_heavy.py hardware/CostasLink-FMC.kicad_pcb
+   widen_heavy: no track over its current
+   (exit 0)
+== DRC: /usr/bin/python3 tools/drc.py hardware/CostasLink-FMC.kicad_pcb
+   unconnected: 0
+   (exit 0)
+== no net held together by two shapes' edges: /usr/bin/python3 tools/thin_joins.py hardware/CostasLink-FMC.kicad_pcb
+   thin_joins: 0 nets depend on a join shallower than 0.05 mm
+   (exit 0)
+== the board carries what the schematic draws: /usr/bin/python3 tools/parity_check.py hardware/CostasLink-FMC.kicad_pcb
+   parity_check: 27 items between the schematic and the board; 27 by design (the resistor arrays, the holes and fiducials), 0 not
+   (exit 0)
+== no RF net detoured: /usr/bin/python3 tools/detour_check.py hardware/CostasLink-FMC.kicad_pcb
+      2.2     16.4      7.3     2  TX_TAP_B
+      2.7     16.0      5.9     2  IN1_D
+   0 RF net(s) detoured
+   (exit 0)
+== every 50 ohm line at its width on the top: /usr/bin/python3 tools/rf_width.py hardware/CostasLink-FMC.kicad_pcb
+        U790_HI      0.8 mm on F.Cu narrower than 0.30 mm (0.8 mm at 0.20)  [a detector's input, by design]
+        U840_HI      0.8 mm on F.Cu narrower than 0.30 mm (0.8 mm at 0.20)  [a detector's input, by design]
+   rf_width: 0 single-ended 50 ohm nets with runs on the top narrower than their 0.30 mm (16 pairs and detector inputs narrower by design)
+   (exit 0)
+== ground under every chain line: /usr/bin/python3 tools/ref_plane.py hardware/CostasLink-FMC.kicad_pcb
+        TXDET_SW       1.4 mm of line: 0.2 mm with no ground under it, 0.0 mm with none beside it (first at 156.7, 22.6)
+        TX_TAP_B      16.4 mm of line: 0.0 mm with no ground under it, 1.5 mm with none beside it (first at 150.7, 21.6)
+   ref_plane: 62 RF nets' outer-layer lines, 385 mm; 0 chain nets with no ground under them somewhere
+   (exit 0)
+== the references clear of the transmit baseband: /usr/bin/python3 tools/ref_clear.py hardware/CostasLink-FMC.kicad_pcb
+   ref_clear: 10 reference nets' copper, 0 stretches within 0.50 mm of the transmit baseband, 0 over 0.3 mm
+   (exit 0)
+== release: /usr/bin/python3 mfg/make_release.py
+   release: mfg/release/CostasLink-FMC_revB_gerbers.zip, mfg/release/CostasLink-FMC_revB_bom.csv (137 lines), mfg/release/CostasLink-FMC_revB_cpl.csv; 0 parts without an LCSC code; 43 footprints to check in the preview
+   release: 126 parts placed by the CPL land on their pads in JLCPCB's drawing; 1 moved to JLCPCB's origin; 0 codes short of stock for 2 boards
+   FAIL: no rotation for C42394535 SMA_EndLaunch_Amphenol_132322 (J1300 J1350): no fit by pin number (JLCPCB numbers its pads unlike ours, or has no drawing). Read the body's direction off JLCPCB's drawing and put it in mfg/jlc_rotat
+   (exit 1)
+== launches in the gerbers: ~/.local/micromamba/envs/em/bin/python tools/launch_check.py
+     ref J1120  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1030  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1000  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1150  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J670  kind through hole  In1_Cu 2.05  In2_Cu 2.05  In3_Cu 2.05  In4_Cu 2.05  In5_Cu 2.05  In6_Cu 2.05  B_Cu 2.05
+     ref J1130  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J650  kind through hole  In1_Cu 2.05  In2_Cu 2.05  In3_Cu 2.05  In4_Cu 2.05  In5_Cu 2.05  In6_Cu 2.05  B_Cu 2.05
+     ref J1110  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1040  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1020  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+     ref J1050  kind through hole  In1_Cu 2.15  In2_Cu 2.15  In3_Cu 2.15  In4_Cu 2.15  In5_Cu 2.15  In6_Cu 2.15  B_Cu 2.15
+   launch_check: 17 launches and 96 relieved pads as designed in the gerbers -> hardware/checks/launches.json
+   (exit 0)
+== every bypass, feedback and switch-node part, and every part placed by its pin, at that pin: /usr/bin/python3 tools/pin_distance.py hardware/CostasLink-FMC.kicad_pcb
+   home: no placement.json beside the board or in build/: the placer's homes not judged
+   hot loop   2 parts: median 1.2 mm, worst 1.2 mm; 0 over the 1.5 mm limit
+   switch    4 parts: median 2.9 mm, worst 2.9 mm; 0 over the 4 mm limit
+   bypass  154 parts: median 1.2 mm, worst 5.0 mm; 0 over the 5 mm limit
+   bulk     37 parts: median 2.0 mm, worst 5.1 mm; 0 over the 8 mm limit
+   local   206 parts: median 1.9 mm, worst 46.1 mm; 0 over the 6 mm limit
+   nets with no chip pin: 28; 17 of them lines by design (CLK0_LINE 60 mm, CLK1_LINE 107 mm, DEM_IHI 95 mm, DEM_ILO 95 mm, DEM_QHI 88 mm, DEM_QLO 88 mm, LED1_A 11 mm, LED2_A 11 mm, LED4_A 10 mm, LED5_A 10 mm, LED6_A 10 mm, REF_RX 11 
+   pin_distance: 0 of 403 parts over their limit
+   (exit 0)
+== every part of a hand-placed cell the way round its cell says: /usr/bin/python3 tools/cell_pads.py hardware/CostasLink-FMC.kicad_pcb
+   C522 in U520's cell: pad 1 (3V3_PLL_TX) 1.55 mm from pin 10, its other pad 1.15 mm: by design, its supply pad is at the via that feeds pin 10 and the two output chokes (0.4 mm from it, on the back); its ground pad is toward the ch
+      C742 in U740's cell: pad 1 (5V0_TX) 0.60 mm from pin 24, its other pad 0.39 mm: by design, its supply pad is at pin 24's via, in the pocket at the modulator's north-west corner; the pin itself is over the middle of the capacito
+   cell_pads: 244 parts placed by hand judged, 0 the wrong way round; 35 not judged (their named pad's net is not on their chip)
+   cell_pads: 189 shunts to ground placed by the placer judged (back 0 of 142 wrong, top 0 of 47 wrong), 0 the wrong way round
+   (exit 0)
+== the latency path's copper: /usr/bin/python3 tools/fastpath_lengths.py hardware/CostasLink-FMC.kicad_pcb
+   baseband amplifiers to their output resistors  4 nets; longest pin-to-pin Q_AMPP         1.6 mm, 0 vias,   10 ps
+   output resistors to the comparators           4 nets; longest pin-to-pin I_OUTP         8.1 mm, 0 vias,   49 ps
+   window comparators to the FMC (LVDS)         18 nets; longest pin-to-pin QW3_P         18.3 mm, 1 vias,  122 ps
+   input jacks to their comparators             21 nets; longest pin-to-pin IN1_JACK      23.2 mm, 1 vias,  151 ps
+   input comparators to the FMC (LVDS)          14 nets; longest pin-to-pin IN3_N        112.9 mm, 2 vias,  820 ps
+   FMC to the output drivers                    18 nets; longest pin-to-pin OUT5         112.6 mm, 5 vias,  809 ps
+   output drivers to the jacks                   6 nets; longest pin-to-pin OUT4_JACK      8.1 mm, 0 vias,   50 ps
+   FMC transmit pairs into the drive network    16 nets; longest pin-to-pin TXQ1_N        61.8 mm, 0 vias,  377 ps
+   drive network into the modulator              8 nets; longest pin-to-pin TXI_JP        81.0 mm, 2 vias,  593 ps
+      TXI, connector to divider, pair by pair: 897 to 920 ps
+      TXQ, connector to divider, pair by pair: 877 to 886 ps
+   the turnaround's copper, each leg's longest net: receive 901 ps + transmit 925 ps = 1.83 ns
+   (exit 0)
+== every differential pair laid as a pair: /usr/bin/python3 tools/pair_check.py hardware/CostasLink-FMC.kicad_pcb
+   QW1        13.21 mm   0.000 mm   0.00 ps     78 ps    1   F 10.5 + B 2.7, 74 %; 0.18 mm (GND), 0.9 mm; 1.2 mm
+   QW2        16.27 mm   0.000 mm   0.00 ps     97 ps    1   F 12.9 + B 3.3, 79 %; 0.19 mm (GND), 0.2 mm; 1.2 mm
+   QW3        18.34 mm   0.000 mm   0.00 ps    109 ps    1   F 13.7 + B 4.7, 80 %; 0.19 mm (GND), 0.3 mm; 1.2 mm
+   QW4        15.48 mm   0.000 mm   0.00 ps     92 ps    1   F 13.6 + B 1.9, 78 %; 0.19 mm (GND), 0.8 mm; 1.2 mm
+   SGN_I      11.36 mm   0.000 mm   0.00 ps     68 ps    1   F 9.1 + B 2.3, 68 %; 0.19 mm (GND), 0.4 mm; 1.1 mm
+   IN2        81.55 mm   0.006 mm   0.04 ps    575 ps    2   In2 80.3 + F 1.2, 97 %; 0.12 mm (N2V5), 0.7 mm; 1.3 mm; a 1.1 mm stub off N
+   IN3       113.13 mm   0.011 mm   0.08 ps    798 ps    2   In2 111.9 + F 1.2, 98 %; 0.13 mm (GND), 2.2 mm; 1.4 mm; a 1.1 mm stub off N
+   IN0        18.55 mm   0.000 mm   0.00 ps    110 ps    1   F 16.7 + B 1.9, 81 %; 0.18 mm (GND), 1.2 mm; 1.3 mm; a 1.1 mm stub off N
+   IN1        20.72 mm   0.000 mm   0.00 ps    123 ps    1   F 17.8 + B 2.9, 83 %; 0.19 mm (GND), 0.2 mm; 1.2 mm; a 1.1 mm stub off N
+   TXI0       56.21 mm   0.000 mm   0.00 ps    334 ps    0   B 56.2, 96 %; 0.26 mm (GND), 0.0 mm; no via
+   TXI1       60.33 mm   0.000 mm   0.00 ps    358 ps    0   B 60.3, 96 %; 0.13 mm (MAST_RX_EN), 2.9 mm; no via
+   TXI2       53.70 mm   0.000 mm   0.00 ps    319 ps    0   B 53.7, 97 %; 0.30 mm (TXI3_N), 0.0 mm; no via
+   TXI3       55.10 mm   0.000 mm   0.00 ps    327 ps    0   B 55.1, 96 %; 0.26 mm (GND), 0.0 mm; no via
+   TXQ0       59.13 mm   0.000 mm   0.00 ps    351 ps    0   B 59.1, 96 %; 0.20 mm (GND), 0.2 mm; no via
+   TXQ1       61.81 mm   0.000 mm   0.00 ps    367 ps    0   B 61.8, 91 %; 0.26 mm (TX_ENABLE), 0.0 mm; no via
+   TXQ2       53.20 mm   0.000 mm   0.00 ps    316 ps    0   B 53.2, 97 %; 0.29 mm (MOSI), 0.0 mm; no via
+   TXQ3       54.60 mm   0.000 mm   0.00 ps    324 ps    0   B 54.6, 96 %; 0.26 mm (GND), 0.0 mm; no via
+   REF_CLK    15.97 mm   0.000 mm   0.00 ps     95 ps    0   B 16.0, 90 %; 0.45 mm (CLK0_LINE), 0.0 mm; no via
+   IN5        75.63 mm   0.006 mm   0.04 ps    533 ps    2   In5 74.4 + F 1.2, 97 %; 0.20 mm (IN3_D), 0.7 mm; 1.3 mm; a 1.1 mm stub off N
+   IN4        61.42 mm   0.012 mm   0.08 ps    433 ps    2   In2 60.2 + F 1.2, 96 %; 0.13 mm (3V3_D), 2.4 mm; 1.3 mm; a 1.1 mm stub off N
+   IN6        94.83 mm   0.013 mm   0.09 ps    669 ps    2   In2 93.6 + F 1.2, 98 %; 0.14 mm (3V3_PLL_TX), 1.2 mm; 1.3 mm; a 1.1 mm stub off N
+   DEM_I      98.45 mm   0.000 mm   0.00 ps    694 ps    2   In2 96.2 + F 2.2, 97 %; 0.26 mm (IN2_N), 0.0 mm; 1.1 mm
+   DEM_Q      95.64 mm   0.000 mm   0.00 ps    674 ps    2   In2 93.4 + F 2.2, 97 %; 0.16 mm (TH_QW2), 0.6 mm; 1.3 mm
+   ADC_A     inside: 15.12 mm, 0.401 mm between the legs, 93 % coupled; nearest other copper 0.32 mm (GND), 0.0 mm of the pair with it within 0.25 mm
+   ADC_B     inside: 14.91 mm, 0.170 mm between the legs, 93 % coupled; nearest other copper 0.32 mm (GND), 0.0 mm of the pair with it within 0.25 mm
+   the transmit pairs, connector to resistor array: 8 pairs, 316 to 367 ps (51 ps between the first and the last); legs within 0.000 mm
+   the window comparators' pairs: 8 pairs, 78 to 109 ps (30 ps between the first and the last); legs within 0.000 mm
+   the sign comparator's pair: 1 pairs, 68 to 68 ps (0 ps between the first and the last); legs within 0.000 mm
+   the inputs' pairs: 7 pairs, 110 to 798 ps (688 ps between the first and the last); legs within 0.013 mm
+   the demodulator's I and Q: 2 pairs, 674 to 694 ps (20 ps between the first and the last); legs within 0.000 mm
+   the reference clock to the carrier: 1 pairs, 95 to 95 ps (0 ps between the first and the last); legs within 0.000 mm
+   LO_TX     its two legs, synthesizer pin to mixer pin: 7.12 and 7.15 mm of copper, 0.024 mm between them (0.1 ps, 0.3 degrees of 5.8 GHz)
+   LO_RX     its two legs, synthesizer pin to mixer pin: 4.32 and 4.31 mm of copper, 0.017 mm between them (0.1 ps, 0.2 degrees of 5.8 GHz)
+      TXI_JN at (60.55, 9.65): 2.51 mm from ground: by design, the transmit I axis's joined node at the modulator: its two vias' nearest ground via is 2.5 and 2.8 mm away, the modulator's pocket having no room within 2.4 mm (the gene
+   return vias: 88 vias of RF and fast nets, 0 without a ground via within 1.5 mm (RF) or 2.5 mm (fast, pulse lines)
+   27 pairs, 27 laid as pairs (one layer set, equal vias, legs within 0.10 mm, 60 % or more coupled); 2 LOs, 2 with equal legs
+   (exit 0)
+== every pair's legs on the right chip pins, connector to chip: /usr/bin/python3 tools/pair_polarity.py
+        TXQ2      P -> U740.QBBP                      N -> U740.QBBN                     
+        TXQ3      P -> U740.QBBP                      N -> U740.QBBN                     
+   pair_polarity: 26 pairs on J101 followed to their chips; 0 with a leg on the wrong pin
+   (exit 0)
+== vias standing in pads (for the order's via covering): /usr/bin/python3 tools/via_in_pad.py hardware/CostasLink-FMC.kicad_pcb
+   via_in_pad: 105 vias with their hole in a two-pad part's pad, 208 in a chip's or a jack's pin; order the board with its vias filled and capped
+   (exit 0)
+== a solder-mask dam JLCPCB can make between every two nets' pads: /usr/bin/python3 tools/mask_dams.py hardware/CostasLink-FMC.kicad_pcb
+   mask_dams: 1127 pairs of pads of different nets within 0.3 mm; 0 dams under 0.125 mm (listed), 0 under 0.10 mm; the narrowest 0.150 mm (U1205.1 to U1205.2)
+   (exit 0)
+== which way round each part goes, on the silkscreen: /usr/bin/python3 tools/silk_marks.py hardware/CostasLink-FMC.kicad_pcb
+      VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm                 1  mark      seen when fitted  mark 0.14 to 0.14 mm2   U640
+      VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm                 1  mark      seen when fitted  mark 0.14 to 0.14 mm2   U1220
+      VSSOP-8_3x3mm_P0.65mm                                  2  mark      seen when fitted  mark 0.17 to 0.17 mm2   U1205 U620
+      WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm                 1  mark      seen when fitted  mark 0.14 to 0.14 mm2   U1202
+      WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm                     6  mark      seen when fitted  mark 0.26 to 0.26 mm2   U1101 U1111 U1121 U1131 U1141 U1151
+   140 parts looked at: 37 fit their pads one way only, 0 are wired the same either way, 103 need a mark
+   of those 103: 103 have a mark on the silkscreen at pin 1 (43 of them dots this tool added), 0 of them covered once the parts are fitted; 0 have NONE or one elsewhere
+   references: 510 printed, 328 not
+   (exit 0)
+== rails: ~/.local/micromamba/envs/em/bin/python tools/rail_drop.py build/drc/CostasLink-FMC.kicad_pcb
+   RX_L_OUT      1 sources; worst pin per chip, mOhm: U810 4
+   TX_D_OUT      1 sources; worst pin per chip, mOhm: U760 3
+   TX_P_OUT      1 sources; worst pin per chip, mOhm: U770 6
+   VADJ          2 sources; worst pin per chip, mOhm: J101 0, U1100 142, U1110 136, U1120 175, U1130 189, U1140 203, U1150 218, U400 16, U405 9, U407 86, U910 138
+   highest: VADJ U1150.5 218 mOhm, N2V5 D1020.1 205 mOhm, VADJ U1140.5 203 mOhm, N2V5 U1020.3 200 mOhm, 3V3_D U1220.28 190 mOhm, VADJ U1130.5 189 mOhm, 3V3_D U795.5 184 mOhm, 3V3_D U1210.5 178 mOhm, VADJ U1120.5 175 mOhm, N2V5 D1030.
+   drop at the rail's whole current through its worst pin (an upper bound): 2V5 U1061.8 36 mV, 2V5 U1041.8 36 mV, 2V5 D1060.2 34 mV, 2V5 U1050.6 32 mV, 2V5 D1040.2 32 mV, 2V5 U1060.7 32 mV, 2V5 U1040.7 32 mV, 2V5 D1050.2 29 mV, 2V5 D
+   current: 992 tracks and vias judged at the summed currents of the parts beyond them; the most loaded: 12P0V 0.40 mm on F.Cu 974 mA of 1231, 12V_BUS 0.40 mm on F.Cu 973 mA of 1231, 12V_BUS 0.40 mm on F.Cu 973 mA of 1231, 12P0V via 
+   rail_drop: 166 chips' worst supply pins judged against 250 mOhm and 40 mV, 0 over
+   (exit 0)
+== chains whole: ~/.local/micromamba/envs/em/bin/python sim/aslaid/cascade.py
+   launch: el_In1In2In3In4In5In6_w3.0_l4.25_t0.2.npz (worst S11 -23.1 dB at 4.9-6.0 GHz)
+   receive path: 7.2+5.6+5.7+12.8+3.8 mm of line between the stages
+   receive chain: FAIL: 1.7 dB below the pins' circuit less the line at 5.20 GHz (35.1 mm of path)
+       5.0 GHz  as laid  35.58 dB; at the pins  38.26, less the line  37.20 (short by +1.63); with lines  35.97
+       5.5 GHz  as laid  34.94 dB; at the pins  37.51, less the line  36.38 (short by +1.44); with lines  37.04
+       5.8 GHz  as laid  35.57 dB; at the pins  36.94, less the line  35.76 (short by +0.20); with lines  36.48
+       6.0 GHz  as laid  36.05 dB; at the pins  36.78, less the line  35.57 (short by -0.48); with lines  35.83
+       6.5 GHz  as laid  35.03 dB; at the pins  36.07, less the line  34.79 (short by -0.24); with lines  33.78
+   transmit path: 4.5+5.7+6.7+11.5 mm of line between the stages
+   transmit chain: FAIL: 2.9 dB below the pins' circuit less the line at 5.10 GHz; 4.3 dB below it at 7.15 GHz (28.4 mm of path)
+       5.0 GHz  as laid  33.69 dB; at the pins  37.20, less the line  36.35 (short by +2.66); with lines  35.87
+       5.5 GHz  as laid  35.28 dB; at the pins  36.13, less the line  35.22 (short by -0.06); with lines  35.07
+       5.8 GHz  as laid  34.03 dB; at the pins  34.36, less the line  33.41 (short by -0.62); with lines  34.79
+       6.0 GHz  as laid  34.21 dB; at the pins  34.23, less the line  33.25 (short by -0.96); with lines  35.19
+       6.5 GHz  as laid  31.61 dB; at the pins  33.78, less the line  32.74 (short by +1.13); with lines  32.81
+   (exit 0)
+== each reference clock's edge at the buffer: ~/.local/micromamba/envs/em/bin/python sim/clk_edge.py
+       the VCXO (U615, CLK1_LINE)                 fast     1.27 V  2.55 V/ns  overshoot  2.8 %  dip   0 mV
+   clk_edge: 2 lines as laid; the slowest edge 0.97 V/ns against the 0.75 the differential input asks, met
+   (exit 0)
+== the loop filters' neighbours: /usr/bin/python3 tools/loop_pickup.py hardware/CostasLink-FMC.kicad_pcb
+   wrote hardware/checks/loop_pickup.json
+   (exit 0)
+== no logic edge moves a synthesizer's LO: ~/.local/micromamba/envs/em/bin/python sim/loop_filter_pickup.py
+   CP     a logic track 6 mm alongside at 0.2 mm, were one routed there (for scale)                               0.060     4.02 deg      -87 dBc      -98 dBc
+   LF     a logic track 6 mm alongside at 0.2 mm, were one routed there (for scale)                               0.060     0.62 deg     -122 dBc     -157 dBc
+   loop_filter_pickup: 0 logic lines beside the synthesizers' loop filters as routed, 0 over 0.5 deg at an edge
+   (exit 0)
+== a 3D model for every part: /usr/bin/python3 tools/models3d.py hardware/CostasLink-FMC.kicad_pcb
+   models3d: 831 parts kept their model, 0 given the same package's from KiCad's library, 0 a plain body (0 footprints drawn in hardware/lib/CostasLink-FMC.3dshapes), 7 holes and fiducials without one
+   (exit 0)
+== every 3D model resolves: /usr/bin/python3 tools/models3d.py --check hardware/CostasLink-FMC.kicad_pcb
+   models3d: 831 parts with a model that resolves, 0 with none:
+   (exit 0)
+== the board on its page: /usr/bin/python3 tools/page_fit.py hardware/CostasLink-FMC.kicad_pcb
+   page_fit: the 168.0 x 68.5 mm board at (25, 25) on a 218.0 x 143.5 mm page; the origins at its lower-left corner
+   (exit 0)
+== final_checks: 3 gates not met:
+   the model, its rules, the fault tests, the schematic read back: FAILED: tools/fmc_carriers.py
+   release: FAIL: no rotation for C42394535 SMA_EndLaunch_Amphenol_132322 (J1300 J1350): no fit by pin number (JLCPCB numbers its pads unlike ours, or has no drawing). Read the body's direction off JLCPCB's drawi
+   chains whole: receive chain: FAIL: 1.7 dB below the pins' circuit less the line at 5.20 GHz (35.1 mm of path)

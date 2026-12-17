@@ -1,0 +1,84 @@
+RF nets 39; lambda/20 = 1.417 mm at 5.8 GHz
+
+Matching/bias part to IC (track; >0.5 mm shunt, >1 mm bias flagged):
+ FLAG L811  -> U810.2   RX_IN        2.2906464880670456 mm
+ FLAG L831  -> U830.2   RX_G_IN      2.270687551679514 mm
+ FLAG L761  -> U760.2   TX_D_IN      2.350531113006063 mm
+ FLAG C774  -> U770.2   TX_P_IN      2.350531113006063 mm
+ FLAG C775  -> U770.8   TX_P_OUT     1.8817396519542764 mm
+ FLAG L810  -> U810.8   RX_L_OUT     2.340550593550827 mm
+ FLAG L830  -> U830.8   RX_G_OUT     2.3605128530068695 mm
+ FLAG L760  -> U760.8   TX_D_OUT     1.8817396519542764 mm
+ FLAG L770  -> U770.8   TX_P_OUT     3.2970342957508483 mm
+ FLAG C1350 -> U810.2   RX_IN        4.227543338533534 mm
+ FLAG C813  -> U820.5   RX_A1        1.7375000000000114 mm
+ FLAG C822  -> U830.2   RX_G_IN      2.9991910168489304 mm
+ FLAG C833  -> T850.1   RX_DEM       8.934216650849576 mm
+ FLAG C850  -> U850.22  DEM_RFP      open mm
+ FLAG C851  -> U850.21  DEM_RFN      open mm
+ FLAG C515  -> U850.10  LO_RX_N      open mm
+ FLAG C516  -> U850.9   LO_RX_P      open mm
+ FLAG C535  -> U740.4   LO_TX_N      4.463078935296622 mm
+ FLAG C536  -> U740.3   LO_TX_P      4.3430834122715645 mm
+ FLAG L501  -> U500.12  RFA_P_RX     open mm
+ FLAG L502  -> U500.13  RFA_N_RX     open mm
+ FLAG L521  -> U520.12  RFA_P_TX     open mm
+ FLAG L522  -> U520.13  RFA_N_TX     open mm
+
+Shunt ground returns (>0.3 mm from pad edge flagged):
+ FLAG C774  TX_P_IN      edge 0.485 mm; model 0.159 nH
+ FLAG C775  TX_P_OUT     edge 0.325 mm; model 0.110 nH
+ FLAG L761  TX_D_IN      edge 0.451 mm; model 0.143 nH
+ FLAG L811  RX_IN        edge 0.325 mm; model 0.107 nH
+ FLAG L831  RX_G_IN      edge 0.325 mm; model 0.107 nH
+ FLAG R790  TXDET_IN     edge 0.325 mm; model 0.094 nH
+ FLAG R840  RXDET_IN     edge 0.325 mm; model 0.114 nH
+
+Choke cold ends:
+ L1300 TX_ANT     -> MTX_RF         caps [(1.3081540243125, 'C1301')] via None
+ L1301 MTX_RF     -> MTX_FEED       caps [(21.70991451187744, 'C1302')] via 1.4750000000000227
+ L1350 RX_ANT     -> MRX_RF         caps [(1.3081530583872873, 'C1351')] via None
+ L1351 MRX_RF     -> MRX_FEED       caps [(14.889746848055776, 'C1352')] via 1.6087650543196086
+ L501  RFA_P_RX   -> 3V3_PLL_RX     caps [(1.7476683452794832, 'C502'), (4.776829650393628, 'C501')] via 0.6949999999999648
+ L502  RFA_N_RX   -> 3V3_PLL_RX     caps [(1.754055058908907, 'C505'), (3.181785013033562, 'C506')] via 0.6949999999999932
+ L521  RFA_P_TX   -> 3V3_PLL_TX     caps [(0.5240467536393996, 'C522'), (3.800161180792207, 'C525')] via 0.6949999999999932
+ L522  RFA_N_TX   -> 3V3_PLL_TX     caps [(0.8752285415821449, 'C525'), (3.2701108543901087, 'C526')] via 0.6949999999999932
+ L760  TX_D_OUT   -> BIAS_U760      caps [(1.0150000000000006, 'C760'), (8.281987065242253, 'C761')] via 0.6950010000000013
+ L770  TX_P_OUT   -> BIAS_U770      caps [(1.2624999999999957, 'C770'), (9.686117592064313, 'C771')] via 1.5136483244135681
+ L810  RX_L_OUT   -> BIAS_U810      caps [(1.014999000000003, 'C810'), (8.963242649004474, 'C811')] via 0.17999900000000935
+ L830  RX_G_OUT   -> BIAS_U830      caps [(1.014999000000003, 'C830'), (9.55311209831948, 'C831')] via 0.17999900000278715
+
+RF lines without >=90% GND reference, with non-GND reference, or stitching gap > lambda/20 + 0.2 mm:
+ TXDET_IN     F.Cu   2.00 mm GND 0.80 nonGND {} stitch 0.80 fence 2 xy [171.7, 51.6, 173.7, 51.6]
+ TXDET_IN     F.Cu   0.70 mm GND 0.67 nonGND {} stitch 0.50 fence 1 xy [188.6, 50.7, 187.9, 50.7]
+ TXDET_IN     F.Cu   0.42 mm GND 0.50 nonGND {} stitch 0.42 fence 0 xy [169.5, 48.9, 169.2, 49.2]
+ TXDET_IN     F.Cu   0.50 mm GND 0.50 nonGND {} stitch 0.50 fence 0 xy [177.8, 50.7, 177.8, 51.2]
+ TXDET_IN     In2.Cu  3.39 mm GND 0.81 nonGND {} stitch 1.20 fence 4 xy [169.1, 49.2, 171.5, 51.6]
+ TXDET_IN     In2.Cu 10.10 mm GND 0.92 nonGND {} stitch 5.55 fence 2 xy [187.9, 50.7, 177.8, 50.7]
+ ST_LINE      F.Cu   1.13 mm GND 0.00 nonGND {} stitch 1.13 fence 0 xy [186.9, 75.0, 187.7, 74.2]
+ ST_LINE      F.Cu   1.40 mm GND 0.00 nonGND {} stitch 1.20 fence 2 xy [187.7, 74.2, 187.7, 72.8]
+ ST_LINE      F.Cu   5.66 mm GND 0.68 nonGND {} stitch 1.20 fence 7 xy [187.7, 72.8, 183.7, 68.8]
+ ST_LINE      F.Cu   1.20 mm GND 0.83 nonGND {} stitch 1.20 fence 0 xy [186.9, 76.2, 186.9, 75.0]
+ TX_D_OUT     F.Cu   2.89 mm GND 1.00 nonGND {} stitch 1.69 fence 4 xy [167.122499, 31.0, 170.014999, 31.0]
+ TX_TAP_B     F.Cu   8.60 mm GND 1.00 nonGND {} stitch 4.72 fence 10 xy [175.7, 47.9, 175.7, 39.3]
+ TX_TAP_B     F.Cu   3.10 mm GND 1.00 nonGND {} stitch 2.00 fence 2 xy [179.0, 48.1, 175.9, 48.1]
+ TXDET_SW     F.Cu   0.40 mm GND 0.00 nonGND {} stitch 0.40 fence 0 xy [178.4, 51.5, 178.4, 51.9]
+ TXDET_SW     F.Cu   0.58 mm GND 0.50 nonGND {} stitch 0.58 fence 0 xy [181.083578, 47.558578, 181.658578, 47.558578]
+ TXDET_SW     In5.Cu  0.50 mm GND 0.50 nonGND {} stitch 0.40 fence 1 xy [178.4, 51.0, 178.4, 51.5]
+ TXDET_SW     In5.Cu  4.67 mm GND 0.91 nonGND {} stitch 3.15 fence 3 xy [181.7, 47.7, 178.4, 51.0]
+
+RF signal vias whose nearest ground via exceeds lambda/20:
+
+Launch references and pads:
+J1300 reference [1.6, 'GND'] fp (193.0, 31.0, 0.0)
+  {'num': '1', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.875, 31.0], 'size': [4.25, 1.5], 'net': 'TX_ANT'}
+  {'num': '2', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.725, 28.23], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('B.Cu', 'B.Mask', 'B.Paste'), 'xy': [190.725, 28.23], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.725, 33.77], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('B.Cu', 'B.Mask', 'B.Paste'), 'xy': [190.725, 33.77], 'size': [3.95, 1.5], 'net': 'GND'}
+J1350 reference [1.6, 'GND'] fp (193.0, 87.5, 0.0)
+  {'num': '1', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.875, 87.5], 'size': [4.25, 1.5], 'net': 'RX_ANT'}
+  {'num': '2', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.725, 84.73], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('B.Cu', 'B.Mask', 'B.Paste'), 'xy': [190.725, 84.73], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('F.Cu', 'F.Mask', 'F.Paste'), 'xy': [190.725, 90.27], 'size': [3.95, 1.5], 'net': 'GND'}
+  {'num': '2', 'layers': ('B.Cu', 'B.Mask', 'B.Paste'), 'xy': [190.725, 90.27], 'size': [3.95, 1.5], 'net': 'GND'}

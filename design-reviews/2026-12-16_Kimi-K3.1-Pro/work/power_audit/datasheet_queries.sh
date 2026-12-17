@@ -1,0 +1,46 @@
+#!/bin/sh
+# Exact read-only maker-text query set used/consolidated for this audit. No output files are written.
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+q() { python3 work/power_audit/ds_lookup.py "$1" "$2" -C 3 --max 45; }
+q m24c02 'VCC.*Supply voltage|Absolute Maximum|Operating voltage|Table 5|Table 4'
+q tps25947 'AUXOFF|OVLO|RILM|ITIMER|dVdT|Recommended Operating|Absolute Maximum'
+q tps62933 'RT = 9.09|FCCM|VIN|SW|BST|VEN_RISE|Recommended Operating|Absolute Maximum'
+q tps7a47 'IN pin to GND|OUT pin to GND|VI.*3.0|VO.*1.4|VNR|Dropout voltage|Output noise'
+q tps7a94 'IN, PG|VIN.*5.7|VOUT.*5.5|Dropout voltage|Output noise|VFB_PG|RPULLDOWN'
+q tps7a20 'VIN.*1.6|VIN.*6.0|VIN.*6.5|VOUT.*6.5|Dropout voltage|Output noise|VOUT < 1.85'
+q lm27761 'CPOUT|C1\+|C1-|VOUT|VIN|frequency|dropout|Output noise|Recommended Operating|Absolute Maximum'
+q sn74axc8t245 'VCCA|VCCB|Ioff|VCC isolation|Recommended Operating|Absolute Maximum'
+q sn74lvc1g06 'VCC.*6.5|Operating.*1.65|VCC.*Power pin|Ioff'
+q sn74lvc138a 'VCC.*6.5|Operating.*1.65|VCC.*3.6|Pin Functions'
+q sn74lvc2g04 'VCC.*6.5|Operating.*1.65|Pin Functions'
+q sn74axc1t45 'VCCA|VCCB|Ioff|VCC isolation|Recommended Operating|Absolute Maximum'
+q max2871 'NOISE_FILT|BIAS_FILT|REG |RSET|VCC_|Absolute Maximum|Supply Voltage'
+q tcxo25 'SUPPLY VOLTAGE|Supply current|3.3V|VCC'
+q vcxo25 'Operating voltage|Supply voltage|VDD|3.3V|pad'
+q tlv3801 'VCC|VEE|Absolute Maximum|Recommended Operating|Single supply|Split supply|Current into input'
+q opa2388 'Single.supply|Dual.supply|V\+|V–|Absolute Maximum|Recommended Operating'
+q sn65lvdt2 'Supply voltage range|VCC.*2.4|VCC.*3.6|VCC.*Power|Table 5-2'
+q sn74lvc1g3157 'VCC.*6 V|VCC.*1.65|VCC.*5.5|VCC.*Power|Ioff'
+q sn74lvc1g17 'VCC.*6.5|Operating.*1.65|Ioff|power.off'
+q cdclvd1204 'VAC_REF|VCC|power.off|Ioff|Absolute Maximum|Recommended Operating'
+q dac8551 'VDD|VREF|Absolute Maximum|Recommended Operating|Supply voltage'
+q ts5a3159 'V\+.*Supply voltage|V\+.*6.5|V\+.*1.65|V\+.*5.5|Power-Down'
+q adl5375 'DSOP|VPS1|VPS2|Absolute Maximum|POWER SUPPLIES'
+q pe43711 'VDD|Absolute Maximum|Supply voltage|2.3|5.5'
+q pma3_83ln 'Operating Voltage|DC Voltage|RF-OUT|DC-IN|Absolute Maximum'
+q pma3_83mp 'Operating Voltage|DC voltage|Iadj|RF-OUT|VDD|Absolute Maximum'
+q sky13370 'Control voltage|V1|V2|Absolute Maximum|1.8|5.0'
+q ad8317 'VPOS|TADJ|Absolute Maximum|Supply Voltage|3.0|5.5'
+q adl5380 'VCC1|VCC2|VCC3|ADJ|Absolute Maximum|Supply Voltage|4.75|5.25'
+q ths4541 'Vs\+|Vs-|Vocm|Absolute Maximum|Recommended Operating|Power Down'
+q ad9251 'AVDD|DRVDD|VREF|VCM|RBIAS|SENSE|Table 6|Table 8|Table 10'
+q dac60508 'REF pin|VREF|reference alarm|VDD|VIO|supply sequencing|Absolute Maximum|Recommended Operating'
+q lmg1025 'VDD|IN\+|IN-|RIN-|Absolute Maximum|Recommended Operating|Quiescent Current|Operating Current'
+q tca4307 'VCC.*Supply voltage|Absolute Maximum|Recommended Operating|powered.off|high.impedance'
+q tca6408a 'VCCI|VCCP|Absolute Maximum|Recommended Operating|Ramping up|power.up'
+q tca9555 'VCC.*Supply voltage|Absolute Maximum|Recommended Operating|power.up|pull.up'
+q ads7953 '\+VA|\+VBD|REFP|REFM|Absolute Maximum|Recommended Operating|greater than|reference voltage'
+# Y690 was queried directly from its PDF, not through a second transcription:
+pdfinfo project/datasheets/rf/osc80/txc_7x_series_cmos_xo_revA_2023-11-27_C5203597.pdf
+pdftotext -layout project/datasheets/rf/osc80/txc_7x_series_cmos_xo_revA_2023-11-27_C5203597.pdf - | head -150

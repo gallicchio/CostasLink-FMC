@@ -1,0 +1,18 @@
+patches/P10-ads7953-supply.patch
+reverse-check PASS (not applied)
+ gen/blocks2.py |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+patches/P3-mast-ovlo.patch
+reverse-check PASS (not applied)
+ gen/blocks2.py |    2 +-
+ gen/model.py   |    4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+patches/P9-jack-uvlo-doc-model.patch
+reverse-check PASS (not applied)
+ gen/blocks.py        |    2 +-
+ docs/DESIGN_NOTES.md |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+patches/P6-startup-out-off.patch
+reverse-check PASS (not applied)
+ gen/build_model.py |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

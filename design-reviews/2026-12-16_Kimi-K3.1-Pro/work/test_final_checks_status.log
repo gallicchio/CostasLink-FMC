@@ -1,0 +1,2 @@
+all gates mocked as passing: main() -> 0
+one gate mocked as failing: main() -> 1

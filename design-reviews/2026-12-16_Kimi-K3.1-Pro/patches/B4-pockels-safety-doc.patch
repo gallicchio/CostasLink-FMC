@@ -1,0 +1,55 @@
+diff --git a/docs/EXPERIMENT_SETUP.md b/docs/EXPERIMENT_SETUP.md
+index ef473cc..dd46a6e 100644
+--- a/docs/EXPERIMENT_SETUP.md
++++ b/docs/EXPERIMENT_SETUP.md
+@@ -154,6 +154,30 @@ trigger jack; detector jack to transmit jack). How to take them:
+   is connected. The trigger driver only switches the driver's input; the high voltage is the driver's.
+ - **Every LED off from software** (requirement 17): the optics lab needs dark.
+ 
++### Do not connect Pockels high voltage until it is interlocked
++
++**The required hardware interlock is not implemented in this revision.** The gateware is not written and the board
++holds its trigger outputs low at power-up and under `TX_INH`; low triggers are not a safe reason to apply or leave on
++high voltage. Do not connect the driver's high-voltage supply until an independent, hardware-backed interlock and the
++following sequence have been implemented and tested. The scope checks above are only preliminary low-voltage checks,
++not an interlock.
++
++The local BME manuals are `datasheets/from_uiuc/PCD-bpp_Manual-2025 Revision.pdf` (trigger requirements on PDF page 4,
++startup/shutdown on page 5) and `datasheets/from_uiuc/BME PCD-dpp_Manual.pdf` (PDF pages 3–5). Their conservative
++operating requirements are:
++
++- **Dead time:** keep each push-pull pair's On and Off triggers at least **50 ns apart**. Never issue them together or
++  shorten the interval without the manufacturer's explicit approval.
++- **Paired channels:** operate both push-pull pairs in their defined states. Never run only pair A while leaving pair B
++  untriggered, or vice versa.
++- **Refresh:** retrigger every switch pair at an interval safely below **100 ms**. A stopped clock, unconfigured FPGA,
++  or asserted `TX_INH` must not leave high voltage connected while the driver's internal state expires.
++- **Startup:** with the high-voltage control at zero and HV OFF, start valid paired triggers and verify their dead time
++  and refresh on a scope. Only then enable HV and raise it from zero to the required voltage.
++- **Shutdown:** first reduce high voltage to zero, then switch HV OFF while the valid triggers are still running. Only
++  after HV is off may the triggers stop. The independent interlock must force this safe state on a trigger or power
++  fault; it must not depend on software recovering first.
++
+ ## 9. The module as built: what to expect from it
+ 
+ Filled in from the released board's checks (`tools/final_checks.py`):
+diff --git a/docs/OPTICS_IO.md b/docs/OPTICS_IO.md
+index fd1784c..e331a54 100644
+--- a/docs/OPTICS_IO.md
++++ b/docs/OPTICS_IO.md
+@@ -58,6 +58,15 @@ Input n's parts are numbered from 1000 + 10n: IN0's are R1000 and R1001, IN6's R
+ | pairing | the plan is for the gateware (not yet written) to treat two outputs as one cell's "on" and "off" lines and never let both be high at once. That gives three cells with separate on and off lines, or six cells with one line each. The board has no interlock in hardware |
+ | not allowed | a 50 ohm load only, and never driven from outside. Held high into a short, 2.5 A flows through the 2 ohm part |
+ 
++**Do not connect Pockels high voltage until it is interlocked.** The planned gateware and the required hardware
++interlock are not implemented. Low outputs at power-up or under `TX_INH` do not make it safe to apply or leave on HV.
++Before connecting HV, implement and test an independent interlock and the BME sequence in `EXPERIMENT_SETUP.md`
++section 8: at least 50 ns between each pair's On and Off triggers, both push-pull pairs driven together, refresh safely
++below 100 ms, valid triggers before HV is enabled, and HV returned to zero and switched off before triggers stop.
++These are requirements for a future implementation, not a claim that this board provides them. Local citations:
++`datasheets/from_uiuc/PCD-bpp_Manual-2025 Revision.pdf`, PDF pages 4–5, and
++`datasheets/from_uiuc/BME PCD-dpp_Manual.pdf`, PDF pages 3–5.
++
+ ### What can change by fitting different parts (no new layout)
+ 
+ | the Pockels driver's trigger input is | change | then |

@@ -1,0 +1,26 @@
+diff --git a/gen/blocks2.py b/gen/blocks2.py
+--- a/gen/blocks2.py
++++ b/gen/blocks2.py
+@@ -665,7 +665,7 @@
+              ("5V0_A", "20k", "10k"), ("3V3_CMP", "10k", "10k"), ("5V0_RX", "20k", "10k"), ("5V0_TX", "20k", "10k"),
+              ("8V0_PA", "30k", "10k"), ("ILM_20", "10k", None), ("ILM_35", "10k", None), ("ILM_MTX", "10k", None),
+              ("ILM_MRX", "10k", None), ("NTC_PA", None, None), ("NTC_DEM", None, None), ("NTC_OSC", None, None)]
+-    conn = {"+VA": "3V3_A", "+VBD": "3V3_D", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
++    conn = {"+VA": "3V3_A", "+VBD": "3V3_A", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
+             "REFM": "GND", "CS": "CS_TELEM_N", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO_M", "GPIO0": "FAN_EN",
+             "MXO": "TEL_MUX", "AINP": "TEL_MUX", "AINM": "GND"}
+     for ch, (src, rtop, rbot) in enumerate(chans):
+@@ -699,11 +699,11 @@
+     # line is left to read it.
+     ef = lib.ic("tps259470")
+     c.regulator("U1400", "OUT", "FAN_12V", 12.0, 0.05, "12V_BUS", kind="switch", dropout=0.05,
+-                note="the fan's 12 V: on at power-up, off from software (the telemetry ADC's GPIO0); 0.37 A")
++                note="the fan's 12 V: on at power-up, off from software (the telemetry ADC's GPIO0); 0.5 A, ILM at the 6650 ohm window top")
+     c.add("U1400", ef, IN="12V_BUS", OUT="FAN_12V", GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_FAN",
+           ILM="ILM_FAN", ITIMER="ITIMER_FAN", **{"EN/UVLO": "FAN_EN"})
+     c.two("R1400", R("100k"), "3V3_D", "FAN_EN")
+-    c.two("R1401", R("9k09"), "ILM_FAN", "GND")
++    c.two("R1401", R("6k65"), "ILM_FAN", "GND")
+     c.two("C1400", C("10n"), "DVDT_FAN", "GND")
+     c.two("C1401", C("2n2"), "ITIMER_FAN", "GND")
+     c.two("C1402", C("1u", "0603"), "12V_BUS", "GND")

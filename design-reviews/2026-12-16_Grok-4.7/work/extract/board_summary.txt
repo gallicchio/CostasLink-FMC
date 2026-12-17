@@ -1,0 +1,215 @@
+n_fp 838 thickness None outline_bb [24.95, 24.95, 193.05, 93.55]
+n_edges 4
+  edge {'shape': '0', 'start': [25.0, 25.0], 'end': [193.0, 25.0]}
+  edge {'shape': '0', 'start': [25.0, 93.5], 'end': [25.0, 25.0]}
+  edge {'shape': '0', 'start': [193.0, 25.0], 'end': [193.0, 93.5]}
+  edge {'shape': '0', 'start': [193.0, 93.5], 'end': [25.0, 93.5]}
+edge endpoints x 25.0000..193.0000 y 25.0000..93.5000
+span x 168.0000 y 68.5000
+
+=== HOLES AND CONNECTORS ===
+D350     SS34                         bottom=True ki( 179.100,  66.000) bd( 154.100,  41.000) rot=-90.0 fp=D_SMA
+         cyF=[0.0, 0.0, 0.0, 0.0] cyB=[177.305, 62.455, 180.895, 69.545]
+         models ['${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step']
+         props {'Description': '', 'LCSC': 'C8678'}
+H1       2.7 mm, grounded             bottom=False ki(  35.900,  90.750) bd(  10.900,  65.750) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[32.907, 87.753, 38.895, 93.747] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H2       2.7 mm, grounded             bottom=False ki(  35.900,  27.750) bd(  10.900,   2.750) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[32.907, 24.753, 38.895, 30.747] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H3       2.7 mm, grounded             bottom=False ki(  90.500,  88.250) bd(  65.500,  63.250) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[87.507, 85.253, 93.495, 91.247] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H4       2.7 mm, grounded             bottom=False ki(  90.500,  31.700) bd(  65.500,   6.700) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[87.507, 28.703, 93.495, 34.697] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H7       2.7 mm, grounded             bottom=False ki( 129.500,  75.500) bd( 104.500,  50.500) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[126.507, 72.503, 132.495, 78.497] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H5       2.7 mm, grounded             bottom=False ki( 189.500,  38.000) bd( 164.500,  13.000) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[186.507, 35.003, 192.495, 40.997] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+H6       2.7 mm, grounded             bottom=False ki( 189.500,  80.500) bd( 164.500,  55.500) rot=0.0 fp=MountingHole_2.7mm_Pad4.6
+         drills ['1:[2.7, 2.7]/[4.6, 4.6]']
+         cyF=[186.507, 77.503, 192.495, 83.497] cyB=[0.0, 0.0, 0.0, 0.0]
+         props {'Description': '', 'KiLib_Generator': 'mounting_hardware/mounting_hole'}
+J1100    SMA vertical                 bottom=False ki(  63.000,  63.500) bd(  38.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[58.205, 58.705, 67.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1000    SMA vertical                 bottom=False ki(  63.000,  47.500) bd(  38.000,  22.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[58.205, 42.705, 67.795, 52.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1010    SMA vertical                 bottom=False ki(  79.000,  47.500) bd(  54.000,  22.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[74.205, 42.705, 83.795, 52.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1110    SMA vertical                 bottom=False ki(  79.000,  63.500) bd(  54.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[74.205, 58.705, 83.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1120    SMA vertical                 bottom=False ki(  95.000,  63.500) bd(  70.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[90.205, 58.705, 99.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1040    SMA vertical                 bottom=False ki(  95.000,  47.500) bd(  70.000,  22.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[90.205, 42.705, 99.795, 52.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1130    SMA vertical                 bottom=False ki( 111.000,  63.500) bd(  86.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[106.205, 58.705, 115.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1050    SMA vertical                 bottom=False ki( 111.000,  47.500) bd(  86.000,  22.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[106.205, 42.705, 115.795, 52.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1020    SMA vertical                 bottom=False ki( 112.000,  88.600) bd(  87.000,  63.600) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[107.205, 83.805, 116.795, 93.395] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1060    SMA vertical                 bottom=False ki( 127.000,  47.500) bd( 102.000,  22.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[122.205, 42.705, 131.795, 52.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1140    SMA vertical                 bottom=False ki( 127.000,  63.500) bd( 102.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[122.205, 58.705, 131.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1030    SMA vertical                 bottom=False ki( 135.000,  88.600) bd( 110.000,  63.600) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[130.205, 83.805, 139.795, 93.395] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1150    SMA vertical                 bottom=False ki( 143.000,  63.500) bd( 118.000,  38.500) rot=0.0 fp=SMA_Vertical_THT_Universal
+         drills ['1:[1.5, 1.5]/[2.6, 2.6]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]', '2:[1.7, 1.7]/[2.8, 2.8]']
+         cyF=[138.205, 58.705, 147.795, 68.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-10_Vertical.step']
+         props {'Description': '', 'LCSC': 'C496549'}
+J1400    FAN 12V                      bottom=False ki( 183.000,  67.420) bd( 158.000,  42.420) rot=90.0 fp=PinHeader_1x04_P2.54mm_Vertical
+         drills ['1:[1.0, 1.0]/[1.7, 1.7]', '2:[1.0, 1.0]/[1.7, 1.7]', '3:[1.0, 1.0]/[1.7, 1.7]', '4:[1.0, 1.0]/[1.7, 1.7]']
+         cyF=[181.185, 65.605, 192.435, 69.235] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step']
+         props {'Description': '', 'KiLib_Generator': 'connector/pin_header_socket', 'LCSC': 'C32713270'}
+J670     SMA edge                     bottom=False ki( 186.000,  73.500) bd( 161.000,  48.500) rot=0.0 fp=SMA_BWSMA-KWE-Z001
+         drills ['1:[1.3, 1.3]/[2.0, 2.0]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]']
+         cyF=[183.015, 70.455, 197.635, 76.565] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KIPRJMOD}/lib/CostasLink-FMC.3dshapes/SMA_BWSMA-KWE-Z001.wrl']
+         props {'Description': '', 'LCSC Part': 'C496551', 'LCSC': 'C496551'}
+J650     SMA edge                     bottom=False ki( 186.000,  45.000) bd( 161.000,  20.000) rot=0.0 fp=SMA_BWSMA-KWE-Z001
+         drills ['1:[1.3, 1.3]/[2.0, 2.0]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]', '2:[1.6, 1.6]/[2.2, 2.2]']
+         cyF=[183.015, 41.955, 197.635, 48.065] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KIPRJMOD}/lib/CostasLink-FMC.3dshapes/SMA_BWSMA-KWE-Z001.wrl']
+         props {'Description': '', 'LCSC Part': 'C496551', 'LCSC': 'C496551'}
+J350     DC-005-5A-2.0                bottom=False ki( 186.500,  59.250) bd( 161.500,  34.250) rot=180.0 fp=BarrelJack_XKB_DC-005-5A-2.0_Horizontal
+         drills ['1:[1.0, 3.5]/[1.9, 4.4]', '2:[1.0, 3.5]/[1.9, 4.4]', '3:[3.5, 1.0]/[4.4, 1.9]']
+         cyF=[182.205, 54.205, 197.445, 64.295] cyB=[0.0, 0.0, 0.0, 0.0]
+         models ['${KICAD10_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_Horizontal.step']
+         props {'Description': '', 'LCSC': 'C381116'}
+J1300    SMA end launch               bottom=False ki( 193.000,  31.000) bd( 168.000,   6.000) rot=0.0 fp=SMA_EndLaunch_Amphenol_132322
+         cyF=[188.405, 27.53, 202.815, 34.47] cyB=[188.405, 27.53, 202.815, 34.47]
+         models ['${KIPRJMOD}/lib/CostasLink-FMC.3dshapes/SMA_EndLaunch_Amphenol_132322.wrl']
+         props {'Description': '', 'LCSC': 'C42394535'}
+J1350    SMA end launch               bottom=False ki( 193.000,  87.500) bd( 168.000,  62.500) rot=0.0 fp=SMA_EndLaunch_Amphenol_132322
+         cyF=[188.405, 84.03, 202.815, 90.97] cyB=[188.405, 84.03, 202.815, 90.97]
+         models ['${KIPRJMOD}/lib/CostasLink-FMC.3dshapes/SMA_EndLaunch_Amphenol_132322.wrl']
+         props {'Description': '', 'LCSC': 'C42394535'}
+
+=== BOTTOM PARTS with gbox height-ish or large ===
+bottom count 410 top 428
+
+=== 40 largest graphical bboxes ===
+J101     B bd(   8.90,  34.25) box=(1.1, 5.48, 16.52, 63.21) ASP-134604-01 Samtec_FMC_ASP-134604-01_4x40_Vertical
+J350     F bd( 161.50,  34.25) box=(157.22, 29.23, 172.43, 39.28) DC-005-5A-2.0 BarrelJack_XKB_DC-005-5A-2.0_Horizontal
+J670     F bd( 161.00,  48.50) box=(157.35, 44.85, 172.75, 52.15) SMA edge SMA_BWSMA-KWE-Z001
+J650     F bd( 161.00,  20.00) box=(157.35, 16.35, 172.75, 23.65) SMA edge SMA_BWSMA-KWE-Z001
+U910     F bd(  56.00,  50.30) box=(50.84, 45.14, 61.16, 55.45) AD9251-80 QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm
+J1350    F bd( 168.00,  62.50) box=(163.39, 58.86, 177.79, 66.14) SMA end launch SMA_EndLaunch_Amphenol_132322
+J1300    F bd( 168.00,   6.00) box=(163.39, 2.36, 177.79, 9.63) SMA end launch SMA_EndLaunch_Amphenol_132322
+J1030    F bd( 110.00,  63.60) box=(105.2, 58.8, 114.8, 68.4) SMA vertical SMA_Vertical_THT_Universal
+J1150    F bd( 118.00,  38.50) box=(113.2, 33.7, 122.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1060    F bd( 102.00,  22.50) box=(97.2, 17.7, 106.8, 27.3) SMA vertical SMA_Vertical_THT_Universal
+J1140    F bd( 102.00,  38.50) box=(97.2, 33.7, 106.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1020    F bd(  87.00,  63.60) box=(82.2, 58.8, 91.8, 68.4) SMA vertical SMA_Vertical_THT_Universal
+J1100    F bd(  38.00,  38.50) box=(33.2, 33.7, 42.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1010    F bd(  54.00,  22.50) box=(49.2, 17.7, 58.8, 27.3) SMA vertical SMA_Vertical_THT_Universal
+J1120    F bd(  70.00,  38.50) box=(65.2, 33.7, 74.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1000    F bd(  38.00,  22.50) box=(33.2, 17.7, 42.8, 27.3) SMA vertical SMA_Vertical_THT_Universal
+J1130    F bd(  86.00,  38.50) box=(81.2, 33.7, 90.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1110    F bd(  54.00,  38.50) box=(49.2, 33.7, 58.8, 43.3) SMA vertical SMA_Vertical_THT_Universal
+J1040    F bd(  70.00,  22.50) box=(65.2, 17.7, 74.8, 27.3) SMA vertical SMA_Vertical_THT_Universal
+J1050    F bd(  86.00,  22.50) box=(81.2, 17.7, 90.8, 27.3) SMA vertical SMA_Vertical_THT_Universal
+U400     F bd(  21.30,   5.65) box=(17.05, 1.48, 25.17, 9.83) SN74AXC8T245 TSSOP-24_4.4x7.8mm_P0.65mm
+U402     F bd(  42.90,  13.90) box=(38.65, 11.1, 46.78, 16.7) SN74LVC138A TSSOP-16_4.4x5mm_P0.65mm
+U652     B bd( 147.20,  16.00) box=(143.47, 13.27, 150.93, 18.86) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+U635     F bd( 135.00,  33.20) box=(132.14, 29.48, 137.72, 36.92) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+U101     B bd(  22.00,   4.40) box=(19.14, 0.68, 24.73, 8.12) M24C02-W SOIC-8_3.9x4.9mm_P1.27mm
+U1001    F bd(  47.20,  64.20) box=(43.47, 61.34, 50.92, 66.92) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+U1021    F bd(  84.20,  47.00) box=(80.47, 44.14, 87.92, 49.72) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+U1041    F bd(  78.00,   7.00) box=(74.28, 4.14, 81.72, 9.73) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+U1061    F bd(  94.00,   7.00) box=(90.28, 4.14, 97.72, 9.73) OPA2388 SOIC-8_3.9x4.9mm_P1.27mm
+J1400    F bd( 158.00,  42.42) box=(156.21, 40.56, 167.41, 44.22) FAN 12V PinHeader_1x04_P2.54mm_Vertical
+U1220    F bd( 127.00,  35.00) box=(123.84, 31.84, 130.16, 38.16) ADS7953 VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm
+U210     F bd( 145.20,  13.80) box=(142.04, 10.65, 148.35, 16.95) TPS7A4700 Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm
+U500     F bd( 122.00,  47.25) box=(118.88, 44.12, 125.12, 50.38) MAX2871 TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm
+U520     F bd( 118.50,  14.00) box=(115.38, 10.88, 121.62, 17.12) MAX2871 TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm
+H2       F bd(  10.90,   2.75) box=(7.92, -0.23, 13.88, 5.73) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+H1       F bd(  10.90,  65.75) box=(7.92, 62.78, 13.88, 68.72) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+H5       F bd( 164.50,  13.00) box=(161.53, 10.02, 167.47, 15.98) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+H4       F bd(  65.50,   6.70) box=(62.53, 3.73, 68.47, 9.67) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+H7       F bd( 104.50,  50.50) box=(101.53, 47.53, 107.47, 53.47) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+H3       F bd(  65.50,  63.25) box=(62.53, 60.28, 68.47, 66.22) 2.7 mm, grounded MountingHole_2.7mm_Pad4.6
+
+=== bottom parts with board-x < 80 whose gbox exceeds 3 mm ===
+FB24     bd(  26.85,  64.20) 1.51x3.01 box=(26.09, 62.69, 27.6, 65.7) 600R L_0603_1608Metric
+R1000    bd(  31.45,  31.20) 1.95x3.41 box=(30.48, 29.49, 32.42, 32.91) 24R9 R_0805_2012Metric
+Q1010    bd(  28.25,  22.00) 3.91x3.45 box=(26.3, 20.27, 30.2, 23.73) AO3400A SOT-23
+C1123    bd(  67.36,  32.39) 3.01x1.51 box=(65.86, 31.64, 68.86, 33.15) 1u C_0603_1608Metric
+Q1022    bd(  79.90,  64.40) 3.91x3.45 box=(77.94, 62.67, 81.86, 66.12) AO3400A SOT-23
+Q1001    bd(  45.60,  18.20) 3.91x3.45 box=(43.64, 16.48, 47.56, 19.92) AO3400A SOT-23
+C290     bd(  44.40,  22.00) 2.01x3.45 box=(43.39, 20.27, 45.41, 23.73) 1u C_0805_2012Metric
+C256     bd(  59.50,  60.40) 2.01x3.45 box=(58.5, 58.67, 60.5, 62.12) 10u C_0805_2012Metric
+C302     bd(  23.73,  65.67) 1.51x3.01 box=(22.97, 64.17, 24.48, 67.18) 2u2 C_0603_1608Metric
+Q1021    bd(  79.90,  60.50) 3.91x3.45 box=(77.94, 58.78, 81.86, 62.22) AO3400A SOT-23
+J101     bd(   8.90,  34.25) 15.41x57.73 box=(1.1, 5.48, 16.52, 63.21) ASP-134604-01 Samtec_FMC_ASP-134604-01_4x40_Vertical
+U640     bd(  20.40,  64.40) 4.31x4.31 box=(18.24, 62.25, 22.55, 66.56) CDCLVD1204 VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm
+Q1002    bd(  46.40,  25.80) 3.91x3.45 box=(44.44, 24.08, 48.36, 27.52) AO3400A SOT-23
+Y690     bd(  49.80,  53.45) 4.25x3.55 box=(47.67, 51.67, 51.92, 55.22) 80 MHz 1.8 V Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm
+C246     bd(  33.90,  64.00) 2.01x3.45 box=(32.9, 62.28, 34.91, 65.72) 10u C_0805_2012Metric
+Q1042    bd(  77.80,  23.60) 3.91x3.45 box=(75.84, 21.88, 79.75, 25.33) AO3400A SOT-23
+R1010    bd(  31.45,  26.00) 1.95x3.41 box=(30.48, 24.3, 32.42, 27.7) 24R9 R_0805_2012Metric
+R1001    bd(  29.35,  31.20) 1.95x3.41 box=(28.38, 29.49, 30.33, 32.91) 24R9 R_0805_2012Metric
+C920     bd(  24.28,  46.80) 3.01x1.51 box=(22.77, 46.04, 25.78, 47.55) 10u C_0603_1608Metric
+U101     bd(  22.00,   4.40) 5.59x7.45 box=(19.14, 0.68, 24.73, 8.12) M24C02-W SOIC-8_3.9x4.9mm_P1.27mm
+Q1041    bd(  77.80,  19.80) 3.91x3.45 box=(75.84, 18.08, 79.75, 21.52) AO3400A SOT-23
+C343     bd(  29.50,  19.20) 3.01x1.51 box=(27.99, 18.45, 31.01, 19.95) 2u2 C_0603_1608Metric
+R1011    bd(  29.35,  26.00) 1.95x3.41 box=(28.38, 24.3, 30.33, 27.7) 24R9 R_0805_2012Metric
+C1103    bd(  42.31,  31.55) 3.01x1.51 box=(40.8, 30.8, 43.81, 32.3) 1u C_0603_1608Metric
+C340     bd(  30.20,  17.45) 3.01x1.51 box=(28.7, 16.7, 31.7, 18.2) 4u7 C_0603_1608Metric
+FB25     bd(  52.45,  60.60) 1.51x3.01 box=(51.69, 59.09, 53.2, 62.11) 600R L_0603_1608Metric
+Q1000    bd(  34.85,  29.45) 3.91x3.45 box=(32.89, 27.73, 36.8, 31.17) AO3400A SOT-23
+C1113    bd(  47.66,  33.55) 1.51x3.01 box=(46.91, 32.04, 48.42, 35.05) 1u C_0603_1608Metric
+C291     bd(  47.20,  22.10) 1.51x3.01 box=(46.44, 20.59, 47.95, 23.6) 2u2 C_0603_1608Metric
+U651     bd(  61.35,  19.70) 4.15x3.62 box=(59.27, 17.98, 63.42, 21.6) SN65LVDT2 SOT-23-5
+
+=== ref prefix counts ===
+Counter({'C': 352, 'R': 291, 'U': 97, 'J': 20, 'D': 18, 'L': 17, 'F': 15, 'Q': 14, 'H': 7, 'T': 4, 'Y': 3})

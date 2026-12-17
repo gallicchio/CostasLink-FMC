@@ -1,0 +1,338 @@
+[
+ {
+  "value": "100n",
+  "package": "C_0402_1005Metric",
+  "code": "C307331",
+  "rating_V": 50.0,
+  "max_direct_V": 15.0,
+  "worst": [
+   "C321",
+   15.0,
+   "on the jack, no carrier"
+  ],
+  "refs": 153,
+  "spec": "100nF 50V X7R \u00b110% 0402"
+ },
+ {
+  "value": "10n",
+  "package": "C_0402_1005Metric",
+  "code": "C15195",
+  "rating_V": 50.0,
+  "max_direct_V": 5.6579999999999995,
+  "worst": [
+   "C761",
+   5.6579999999999995,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 32,
+  "spec": "10nF 50V X7R \u00b110% 0402"
+ },
+ {
+  "value": "2n2",
+  "package": "C_0402_1005Metric",
+  "code": "C1531",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C204",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 5,
+  "spec": "2.2nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ {
+  "value": "22u",
+  "package": "C_1206_3216Metric",
+  "code": "C342620",
+  "rating_V": 35.0,
+  "max_direct_V": 15.0,
+  "worst": [
+   "C205",
+   15.0,
+   "on the jack, no carrier"
+  ],
+  "refs": 8,
+  "spec": "22uF 35V X5R \u00b120% 1206"
+ },
+ {
+  "value": "10u",
+  "package": "C_0805_2012Metric",
+  "code": "C440198",
+  "rating_V": 50.0,
+  "max_direct_V": 15.0,
+  "worst": [
+   "C210",
+   15.0,
+   "on the jack, no carrier"
+  ],
+  "refs": 18,
+  "spec": "10uF 50V X5R \u00b110% 0805"
+ },
+ {
+  "value": "1u",
+  "package": "C_0402_1005Metric",
+  "code": "C52923",
+  "rating_V": 25.0,
+  "max_direct_V": 8.16,
+  "worst": [
+   "C771",
+   8.16,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 26,
+  "spec": "1uF 25V X5R \u00b110% 0402"
+ },
+ {
+  "value": "4u7",
+  "package": "C_0603_1608Metric",
+  "code": "C19666",
+  "rating_V": 16.0,
+  "max_direct_V": 5.6579999999999995,
+  "worst": [
+   "C762",
+   5.6579999999999995,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 10,
+  "spec": "16V 4.7uF X5R \u00b110% 0603"
+ },
+ {
+  "value": "1u",
+  "package": "C_0805_2012Metric",
+  "code": "C28323",
+  "rating_V": 50.0,
+  "max_direct_V": 3.8847499999999995,
+  "worst": [
+   "C260",
+   3.8847499999999995,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 4,
+  "spec": "1uF 50V X7R \u00b110% 0805"
+ },
+ {
+  "value": "2u2",
+  "package": "C_0603_1608Metric",
+  "code": "C23630",
+  "rating_V": 16.0,
+  "max_direct_V": 3.3659999999999997,
+  "worst": [
+   "C261",
+   3.3659999999999997,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 7,
+  "spec": "16V 2.2uF X5R \u00b110% 0603"
+ },
+ {
+  "value": "10u",
+  "package": "C_1206_3216Metric",
+  "code": "C13585",
+  "rating_V": 50.0,
+  "max_direct_V": 20.0,
+  "worst": [
+   "C350",
+   20.0,
+   "a 20 V laptop supply in the jack"
+  ],
+  "refs": 3,
+  "spec": "10uF 50V X5R \u00b110% 1206"
+ },
+ {
+  "value": "10u",
+  "package": "C_0603_1608Metric",
+  "code": "C96446",
+  "rating_V": 25.0,
+  "max_direct_V": 8.16,
+  "worst": [
+   "C772",
+   8.16,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 8,
+  "spec": "10uF 25V X5R \u00b120% 0603"
+ },
+ {
+  "value": "390p",
+  "package": "C_0402_1005Metric",
+  "code": "C541474",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C511",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 2,
+  "spec": "390pF 50V NP0 \u00b11% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ {
+  "value": "6n8",
+  "package": "C_0402_1005Metric",
+  "code": "C1518206",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C512",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 2,
+  "spec": "50V 6.8nF C0G \u00b15% 0402"
+ },
+ {
+  "value": "160p",
+  "package": "C_0402_1005Metric",
+  "code": "C576706",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C513",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 2,
+  "spec": "160pF 50V NP0 \u00b15% 0402"
+ },
+ {
+  "value": "1p5",
+  "package": "C_0402_1005Metric",
+  "code": "C76901",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C515",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 8,
+  "spec": "1.5pF 50V C0G 0402"
+ },
+ {
+  "value": "1n",
+  "package": "C_0402_1005Metric",
+  "code": "C1523",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C655",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 8,
+  "spec": "1nF 50V X7R \u00b110% 0402"
+ },
+ {
+  "value": "100p",
+  "package": "C_0402_1005Metric",
+  "code": "C2941926",
+  "rating_V": 50.0,
+  "max_direct_V": 5.0546999999999995,
+  "worst": [
+   "C740",
+   5.0546999999999995,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 21,
+  "spec": "100pF 50V C0G \u00b11% 0402"
+ },
+ {
+  "value": "10p",
+  "package": "C_0402_1005Metric",
+  "code": "C32949",
+  "rating_V": 50.0,
+  "max_direct_V": 8.16,
+  "worst": [
+   "C770",
+   8.16,
+   "ZCU102, VADJ 1.8 V"
+  ],
+  "refs": 4,
+  "spec": "10pF 50V C0G \u00b15% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ {
+  "value": "0p3",
+  "package": "C_0402_1005Metric",
+  "code": "C76909",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C774",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 1,
+  "spec": "0.3pF 50V C0G 0402"
+ },
+ {
+  "value": "47p",
+  "package": "C_0402_1005Metric",
+  "code": "C1567",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C776",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 3,
+  "spec": "47pF 50V C0G \u00b15% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ {
+  "value": "47n",
+  "package": "C_0402_1005Metric",
+  "code": "C880605",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C790",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 4,
+  "spec": "47nF 50V X7R \u00b110% 0402"
+ },
+ {
+  "value": "150n",
+  "package": "C_0402_1005Metric",
+  "code": "C7393865",
+  "rating_V": 16.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C932",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 3,
+  "spec": "150nF 16V X7R \u00b110% 0402"
+ },
+ {
+  "value": "1u",
+  "package": "C_0603_1608Metric",
+  "code": "C15849",
+  "rating_V": 50.0,
+  "max_direct_V": 20.0,
+  "worst": [
+   "C1305",
+   20.0,
+   "a 20 V laptop supply in the jack"
+  ],
+  "refs": 12,
+  "spec": "1uF 50V X5R \u00b110% 0603"
+ },
+ {
+  "value": "470p",
+  "package": "C_0402_1005Metric",
+  "code": "C1537",
+  "rating_V": 50.0,
+  "max_direct_V": 0,
+  "worst": [
+   "C1243",
+   0,
+   "off in all states + signal states"
+  ],
+  "refs": 1,
+  "spec": "470pF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ }
+]

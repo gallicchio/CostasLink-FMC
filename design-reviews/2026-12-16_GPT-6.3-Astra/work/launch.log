@@ -1,0 +1,58 @@
+  ref J1300  kind end launch  void_layers_clear True  gap_clear True
+  ref J1350  kind end launch  void_layers_clear True  gap_clear True
+  ref J1100  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+  ref J1060  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.50
+  ref J1140  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+  ref J1010  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.55
+  ref J1120  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+  ref J1030  kind through hole  In1_Cu None  In2_Cu None  In3_Cu None  In4_Cu None  In5_Cu None  In6_Cu None  B_Cu None
+  ref J1000  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.60  In6_Cu 0.30  B_Cu 0.30
+  ref J1150  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+  ref J670  kind through hole  In1_Cu None  In2_Cu None  In3_Cu None  In4_Cu None  In5_Cu None  In6_Cu None  B_Cu None
+  ref J1130  kind through hole  In1_Cu 1.10  In2_Cu 1.10  In3_Cu 1.10  In4_Cu 1.10  In5_Cu 1.10  In6_Cu 1.10  B_Cu 1.10
+  ref J650  kind through hole  In1_Cu None  In2_Cu None  In3_Cu None  In4_Cu None  In5_Cu None  In6_Cu None  B_Cu None
+  ref J1110  kind through hole  In1_Cu 0.35  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.50
+  ref J1040  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+  ref J1020  kind through hole  In1_Cu None  In2_Cu None  In3_Cu None  In4_Cu None  In5_Cu None  In6_Cu None  B_Cu None
+  ref J1050  kind through hole  In1_Cu 0.30  In2_Cu 0.30  In3_Cu 0.30  In4_Cu 0.30  In5_Cu 0.30  In6_Cu 0.30  B_Cu 0.30
+launch_check: 103 failure(s)
+  - J1100 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: In5_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: In6_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1100 centre pin: B_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In5_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: In6_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1060 centre pin: B_Cu copper 0.50 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In5_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: In6_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1140 centre pin: B_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In5_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: In6_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1010 centre pin: B_Cu copper 0.55 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In5_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: In6_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1120 centre pin: B_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1000 centre pin: In1_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1000 centre pin: In2_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1000 centre pin: In3_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1000 centre pin: In4_Cu copper 0.30 mm from the pin, the launch wants 2.00
+  - J1000 centre pin: In5_Cu copper 0.60 mm from the pin, the launch wants 2.00

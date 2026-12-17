@@ -1,0 +1,4279 @@
+{
+ "operations": 164,
+ "mismatches": 0,
+ "by_group": {
+  "TADJ": {
+   "track": 2,
+   "via": 1
+  },
+  "U640": {
+   "rm_seg": 5,
+   "track": 4,
+   "via": 2
+  },
+  "KNOT": {
+   "rm_seg": 24,
+   "rm_via": 4,
+   "via": 25,
+   "track": 30
+  },
+  "C1000": {
+   "rm_seg": 15,
+   "track": 5,
+   "via": 3
+  },
+  "STUBS": {
+   "widen": 5
+  },
+  "SPURS": {
+   "rm_seg": 7
+  },
+  "RETURN": {
+   "via": 3
+  },
+  "FEEDERS": {
+   "track": 16,
+   "via": 12,
+   "widen": 1
+  }
+ },
+ "results": [
+  {
+   "id": "TADJ.1",
+   "group": "TADJ",
+   "op": [
+    "track",
+    "U790_TADJ",
+    "F.Cu",
+    [
+     [
+      150.3936,
+      25.35
+     ],
+     [
+      150.8,
+      25.45
+     ],
+     [
+      151.2,
+      25.85
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "TADJ.2",
+   "group": "TADJ",
+   "op": [
+    "track",
+    "U790_TADJ",
+    "B.Cu",
+    [
+     [
+      151.2,
+      25.85
+     ],
+     [
+      151.2,
+      28.5
+     ],
+     [
+      150.95,
+      28.75
+     ],
+     [
+      150.7457,
+      29.0252
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "TADJ.3",
+   "group": "TADJ",
+   "op": [
+    "via",
+    "U790_TADJ",
+    [
+     151.2,
+     25.85
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.1",
+   "group": "U640",
+   "op": [
+    "rm_seg",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     22.2,
+     64.6
+    ],
+    [
+     22.3,
+     64.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.2",
+   "group": "U640",
+   "op": [
+    "rm_seg",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     22.3,
+     64.6
+    ],
+    [
+     22.5,
+     64.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.3",
+   "group": "U640",
+   "op": [
+    "rm_seg",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     22.5,
+     64.4
+    ],
+    [
+     22.5,
+     63.9
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.4",
+   "group": "U640",
+   "op": [
+    "rm_seg",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     22.5,
+     63.9
+    ],
+    [
+     22.7,
+     63.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.5",
+   "group": "U640",
+   "op": [
+    "rm_seg",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     22.7,
+     63.7
+    ],
+    [
+     23.6,
+     63.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.6",
+   "group": "U640",
+   "op": [
+    "track",
+    "CLKIN1_P",
+    "B.Cu",
+    [
+     [
+      21.8625,
+      64.65
+     ],
+     [
+      22.25,
+      64.55
+     ],
+     [
+      22.7,
+      64.55
+     ],
+     [
+      23.55,
+      63.7
+     ],
+     [
+      23.6,
+      63.7
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "U640.7",
+   "group": "U640",
+   "op": [
+    "track",
+    "CLK_SEL_B",
+    "B.Cu",
+    [
+     [
+      21.8625,
+      64.15
+     ],
+     [
+      22.25,
+      64.05
+     ],
+     [
+      23.05,
+      63.25
+     ],
+     [
+      23.3641,
+      63.0522
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "U640.8",
+   "group": "U640",
+   "op": [
+    "track",
+    "VAC_REF",
+    "In5.Cu",
+    [
+     [
+      21.75,
+      65.25
+     ],
+     [
+      20.25,
+      66.75
+     ],
+     [
+      20.25,
+      67.7
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "U640.9",
+   "group": "U640",
+   "op": [
+    "track",
+    "VAC_REF",
+    "B.Cu",
+    [
+     [
+      20.25,
+      67.7
+     ],
+     [
+      20.25,
+      66.25
+     ],
+     [
+      20.15,
+      65.8625
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "U640.10",
+   "group": "U640",
+   "op": [
+    "via",
+    "VAC_REF",
+    [
+     21.75,
+     65.25
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "U640.11",
+   "group": "U640",
+   "op": [
+    "via",
+    "VAC_REF",
+    [
+     20.25,
+     67.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.1",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "GND",
+    "B.Cu",
+    [
+     60.2,
+     19.7
+    ],
+    [
+     59.6,
+     19.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.2",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "GND",
+    "B.Cu",
+    [
+     59.6,
+     19.7
+    ],
+    [
+     59.2,
+     20.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.3",
+   "group": "KNOT",
+   "op": [
+    "rm_via",
+    "GND",
+    [
+     59.2,
+     20.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.4",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "GND",
+    [
+     60.45,
+     19.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.5",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "3V3_A",
+    "B.Cu",
+    [
+     60.2,
+     20.7
+    ],
+    [
+     59.6,
+     20.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.6",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "3V3_A",
+    "B.Cu",
+    [
+     59.6,
+     20.7
+    ],
+    [
+     59.2,
+     20.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.7",
+   "group": "KNOT",
+   "op": [
+    "rm_via",
+    "3V3_A",
+    [
+     59.2,
+     20.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.8",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "3V3_A",
+    "In4.Cu",
+    [
+     59.4,
+     20.8
+    ],
+    [
+     59.2,
+     20.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.9",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "3V3_A",
+    "In4.Cu",
+    [
+     59.4,
+     20.8
+    ],
+    [
+     61.7,
+     23.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.10",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "3V3_A",
+    "In4.Cu",
+    [
+     [
+      61.7,
+      23.1
+     ],
+     [
+      61.1,
+      22.5
+     ],
+     [
+      60.9,
+      22.5
+     ]
+    ],
+    0.3
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.3
+   ]
+  },
+  {
+   "id": "KNOT.11",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "3V3_A",
+    "In4.Cu",
+    [
+     [
+      59.65,
+      20.65
+     ],
+     [
+      60.65,
+      21.65
+     ],
+     [
+      60.65,
+      22.65
+     ],
+     [
+      60.7,
+      22.7
+     ]
+    ],
+    0.3
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.3
+   ]
+  },
+  {
+   "id": "KNOT.12",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "3V3_A",
+    [
+     59.65,
+     20.65
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.13",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In5.Cu",
+    [
+     55.5,
+     11.6
+    ],
+    [
+     55.5,
+     11.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.14",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In5.Cu",
+    [
+     55.5,
+     11.8
+    ],
+    [
+     56.8,
+     13.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.15",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In5.Cu",
+    [
+     56.8,
+     13.1
+    ],
+    [
+     56.8,
+     14.3
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.16",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In5.Cu",
+    [
+     56.8,
+     14.3
+    ],
+    [
+     56.6,
+     14.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.17",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In5.Cu",
+    [
+     56.6,
+     14.5
+    ],
+    [
+     56.6,
+     15.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.18",
+   "group": "KNOT",
+   "op": [
+    "rm_via",
+    "5V0_A",
+    [
+     56.6,
+     15.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.19",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In2.Cu",
+    [
+     56.6,
+     15.1
+    ],
+    [
+     52.6,
+     15.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.20",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In2.Cu",
+    [
+     52.6,
+     15.1
+    ],
+    [
+     51.6,
+     16.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.21",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In2.Cu",
+    [
+     51.6,
+     16.1
+    ],
+    [
+     50.3,
+     16.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.22",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In2.Cu",
+    [
+     50.3,
+     16.1
+    ],
+    [
+     49.8,
+     16.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.23",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "5V0_A",
+    "In2.Cu",
+    [
+     49.8,
+     16.6
+    ],
+    [
+     49.65,
+     16.75
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.24",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "5V0_A",
+    "In2.Cu",
+    [
+     [
+      49.65,
+      16.75
+     ],
+     [
+      49.7,
+      16.75
+     ],
+     [
+      49.8,
+      16.75
+     ],
+     [
+      51.2,
+      15.35
+     ],
+     [
+      51.8,
+      15.35
+     ]
+    ],
+    0.3
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.3
+   ]
+  },
+  {
+   "id": "KNOT.25",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "5V0_A",
+    "In5.Cu",
+    [
+     [
+      51.8,
+      15.35
+     ],
+     [
+      55.5,
+      11.65
+     ],
+     [
+      55.5,
+      11.6
+     ]
+    ],
+    0.3
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.3
+   ]
+  },
+  {
+   "id": "KNOT.26",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "5V0_A",
+    [
+     51.8,
+     15.35
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.27",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "GND",
+    [
+     60.05,
+     13.0
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.28",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "IN4_D",
+    "In2.Cu",
+    [
+     38.3,
+     16.2
+    ],
+    [
+     38.8,
+     16.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.29",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "IN4_D",
+    "In2.Cu",
+    [
+     38.8,
+     16.7
+    ],
+    [
+     43.6,
+     16.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.30",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "IN4_D",
+    "In2.Cu",
+    [
+     43.6,
+     16.7
+    ],
+    [
+     43.9,
+     16.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.31",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "IN4_D",
+    "In2.Cu",
+    [
+     [
+      38.3,
+      16.2
+     ],
+     [
+      38.72,
+      16.62
+     ],
+     [
+      43.68,
+      16.62
+     ],
+     [
+      43.9,
+      16.4
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.32",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "F.Cu",
+    [
+     [
+      58.2625,
+      15.7
+     ],
+     [
+      57.85,
+      15.6
+     ],
+     [
+      57.15,
+      15.6
+     ],
+     [
+      56.65,
+      15.1
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.33",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In2.Cu",
+    [
+     [
+      56.65,
+      15.1
+     ],
+     [
+      52.8,
+      15.1
+     ],
+     [
+      51.8,
+      14.1
+     ],
+     [
+      50.1,
+      14.1
+     ],
+     [
+      47.35,
+      16.85
+     ],
+     [
+      37.8,
+      16.85
+     ],
+     [
+      34.65,
+      13.7
+     ],
+     [
+      31.8,
+      13.7
+     ],
+     [
+      31.35,
+      13.25
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 8,
+   "ok": true,
+   "actual_pieces": 8,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.34",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "B.Cu",
+    [
+     [
+      31.35,
+      13.25
+     ],
+     [
+      31.05,
+      13.25
+     ],
+     [
+      27.45,
+      16.85
+     ],
+     [
+      27.45,
+      18.85
+     ],
+     [
+      27.8,
+      19.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.35",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In5.Cu",
+    [
+     [
+      27.8,
+      19.2
+     ],
+     [
+      27.8,
+      24.15
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.36",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In2.Cu",
+    [
+     [
+      27.8,
+      24.15
+     ],
+     [
+      27.8,
+      24.6
+     ],
+     [
+      31.3,
+      28.1
+     ],
+     [
+      31.65,
+      28.1
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.37",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In5.Cu",
+    [
+     [
+      31.65,
+      28.1
+     ],
+     [
+      32.0,
+      28.45
+     ],
+     [
+      32.8,
+      28.45
+     ],
+     [
+      37.2,
+      32.85
+     ],
+     [
+      38.95,
+      32.85
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.38",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In2.Cu",
+    [
+     [
+      38.95,
+      32.85
+     ],
+     [
+      39.5,
+      32.85
+     ],
+     [
+      39.8,
+      33.15
+     ],
+     [
+      40.15,
+      33.15
+     ],
+     [
+      41.25,
+      32.05
+     ],
+     [
+      43.35,
+      32.05
+     ],
+     [
+      44.75,
+      33.45
+     ],
+     [
+      57.6,
+      33.45
+     ],
+     [
+      66.75,
+      42.6
+     ],
+     [
+      68.05,
+      42.6
+     ],
+     [
+      68.1,
+      42.55
+     ],
+     [
+      72.15,
+      42.55
+     ],
+     [
+      72.2,
+      42.6
+     ],
+     [
+      73.2,
+      42.6
+     ],
+     [
+      74.55,
+      41.25
+     ],
+     [
+      74.55,
+      40.05
+     ],
+     [
+      74.85,
+      39.75
+     ],
+     [
+      78.35,
+      39.75
+     ],
+     [
+      82.5,
+      43.9
+     ],
+     [
+      82.5,
+      44.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 19,
+   "ok": true,
+   "actual_pieces": 19,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.39",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In5.Cu",
+    [
+     [
+      82.5,
+      44.2
+     ],
+     [
+      86.15,
+      47.85
+     ],
+     [
+      88.15,
+      47.85
+     ],
+     [
+      90.75,
+      50.45
+     ],
+     [
+      90.75,
+      50.75
+     ],
+     [
+      93.05,
+      53.05
+     ],
+     [
+      94.4,
+      53.05
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 6,
+   "ok": true,
+   "actual_pieces": 6,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.40",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "In2.Cu",
+    [
+     [
+      94.4,
+      53.05
+     ],
+     [
+      96.45,
+      53.05
+     ],
+     [
+      103.75,
+      45.75
+     ],
+     [
+      110.2,
+      45.75
+     ],
+     [
+      110.25,
+      45.8
+     ],
+     [
+      117.3,
+      45.8
+     ],
+     [
+      117.55,
+      45.55
+     ],
+     [
+      126.75,
+      45.55
+     ],
+     [
+      128.4,
+      47.2
+     ],
+     [
+      130.5,
+      47.2
+     ],
+     [
+      130.65,
+      47.05
+     ],
+     [
+      131.15,
+      47.05
+     ],
+     [
+      132.65,
+      48.55
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 12,
+   "ok": true,
+   "actual_pieces": 12,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.41",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "MAST_RX_EN",
+    "B.Cu",
+    [
+     [
+      132.65,
+      48.55
+     ],
+     [
+      134.1,
+      48.55
+     ],
+     [
+      135.85,
+      50.3
+     ],
+     [
+      136.85,
+      50.3
+     ],
+     [
+      137.1,
+      50.05
+     ],
+     [
+      137.3582,
+      49.793
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 5,
+   "ok": true,
+   "actual_pieces": 5,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.42",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     56.65,
+     15.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.43",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     31.35,
+     13.25
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.44",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     27.8,
+     19.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.45",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     27.8,
+     24.15
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.46",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     31.65,
+     28.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.47",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     38.95,
+     32.85
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.48",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     82.5,
+     44.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.49",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     94.4,
+     53.05
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.50",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "MAST_RX_EN",
+    [
+     132.65,
+     48.55
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.51",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "F.Cu",
+    [
+     [
+      60.5625,
+      20.65
+     ],
+     [
+      60.15,
+      20.55
+     ],
+     [
+      59.8,
+      20.2
+     ],
+     [
+      59.25,
+      20.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.52",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "In2.Cu",
+    [
+     [
+      59.25,
+      20.2
+     ],
+     [
+      61.25,
+      20.2
+     ],
+     [
+      64.15,
+      17.3
+     ],
+     [
+      67.6,
+      17.3
+     ],
+     [
+      68.25,
+      16.65
+     ],
+     [
+      70.55,
+      16.65
+     ],
+     [
+      71.1,
+      17.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 6,
+   "ok": true,
+   "actual_pieces": 6,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.53",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "In5.Cu",
+    [
+     [
+      71.1,
+      17.2
+     ],
+     [
+      71.55,
+      16.75
+     ],
+     [
+      71.75,
+      16.75
+     ],
+     [
+      74.15,
+      14.35
+     ],
+     [
+      81.15,
+      14.35
+     ],
+     [
+      81.3,
+      14.5
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 5,
+   "ok": true,
+   "actual_pieces": 5,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.54",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "F.Cu",
+    [
+     [
+      81.3,
+      14.5
+     ],
+     [
+      81.1,
+      14.5
+     ],
+     [
+      79.95,
+      13.35
+     ],
+     [
+      79.95,
+      11.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.55",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "In5.Cu",
+    [
+     [
+      79.95,
+      11.2
+     ],
+     [
+      77.9,
+      11.2
+     ],
+     [
+      74.35,
+      7.65
+     ],
+     [
+      73.6,
+      7.65
+     ],
+     [
+      73.55,
+      7.6
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.56",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "In2.Cu",
+    [
+     [
+      73.55,
+      7.6
+     ],
+     [
+      73.2,
+      7.6
+     ],
+     [
+      72.05,
+      8.75
+     ],
+     [
+      69.15,
+      8.75
+     ],
+     [
+      68.75,
+      8.35
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.57",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "B.Cu",
+    [
+     [
+      68.75,
+      8.35
+     ],
+     [
+      68.75,
+      8.85
+     ],
+     [
+      64.5,
+      13.1
+     ],
+     [
+      61.9,
+      13.1
+     ],
+     [
+      61.7,
+      13.3
+     ],
+     [
+      61.7,
+      14.25
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 5,
+   "ok": true,
+   "actual_pieces": 5,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.58",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "In5.Cu",
+    [
+     [
+      61.7,
+      14.25
+     ],
+     [
+      61.5,
+      14.05
+     ],
+     [
+      60.2,
+      14.05
+     ],
+     [
+      57.9,
+      11.75
+     ],
+     [
+      57.9,
+      11.7
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.59",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     59.25,
+     20.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.60",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     71.1,
+     17.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.61",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     81.3,
+     14.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.62",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     79.95,
+     11.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.63",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     73.55,
+     7.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.64",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     68.75,
+     8.35
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.65",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     61.7,
+     14.25
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.66",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "EXP_RST_N",
+    [
+     57.9,
+     11.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.67",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "EXP_RST_N",
+    "F.Cu",
+    [
+     [
+      57.9,
+      11.7
+     ],
+     [
+      57.91,
+      12.444
+     ]
+    ],
+    0.15
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.15
+   ]
+  },
+  {
+   "id": "KNOT.68",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "LD_RX",
+    "F.Cu",
+    [
+     58.95,
+     16.887
+    ],
+    [
+     58.95,
+     19.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.69",
+   "group": "KNOT",
+   "op": [
+    "rm_via",
+    "LD_RX",
+    [
+     58.95,
+     19.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.70",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "LD_RX",
+    "In5.Cu",
+    [
+     59.1,
+     19.6
+    ],
+    [
+     58.95,
+     19.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.71",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "LD_RX",
+    "In5.Cu",
+    [
+     59.4,
+     19.6
+    ],
+    [
+     59.1,
+     19.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.72",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "LD_RX",
+    "In5.Cu",
+    [
+     60.3,
+     20.5
+    ],
+    [
+     59.4,
+     19.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.73",
+   "group": "KNOT",
+   "op": [
+    "rm_seg",
+    "LD_RX",
+    "In5.Cu",
+    [
+     60.3,
+     43.4
+    ],
+    [
+     60.3,
+     20.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.74",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_TX",
+    "F.Cu",
+    [
+     [
+      59.95,
+      16.8875
+     ],
+     [
+      59.85,
+      17.3
+     ],
+     [
+      59.85,
+      18.85
+     ],
+     [
+      59.15,
+      19.55
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.75",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_TX",
+    "In5.Cu",
+    [
+     [
+      59.15,
+      19.55
+     ],
+     [
+      59.35,
+      19.75
+     ],
+     [
+      59.4,
+      19.75
+     ],
+     [
+      60.25,
+      20.6
+     ],
+     [
+      60.25,
+      32.45
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.76",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_TX",
+    "In2.Cu",
+    [
+     [
+      60.25,
+      32.45
+     ],
+     [
+      60.9,
+      33.1
+     ],
+     [
+      66.7,
+      33.1
+     ],
+     [
+      67.15,
+      33.55
+     ],
+     [
+      69.7,
+      33.55
+     ],
+     [
+      70.85,
+      32.4
+     ],
+     [
+      78.6,
+      32.4
+     ],
+     [
+      78.85,
+      32.15
+     ],
+     [
+      79.35,
+      32.15
+     ],
+     [
+      79.55,
+      32.35
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 9,
+   "ok": true,
+   "actual_pieces": 9,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.77",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_TX",
+    "In5.Cu",
+    [
+     [
+      79.55,
+      32.35
+     ],
+     [
+      79.55,
+      34.55
+     ],
+     [
+      78.9,
+      35.2
+     ],
+     [
+      78.9,
+      38.15
+     ],
+     [
+      78.9,
+      38.2
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.78",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "LD_TX",
+    [
+     59.15,
+     19.55
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.79",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "LD_TX",
+    [
+     60.25,
+     32.45
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.80",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "LD_TX",
+    [
+     79.55,
+     32.35
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "KNOT.81",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_RX",
+    "F.Cu",
+    [
+     [
+      58.95,
+      16.8875
+     ],
+     [
+      58.95,
+      17.3
+     ],
+     [
+      58.95,
+      19.15
+     ],
+     [
+      58.7,
+      19.4
+     ],
+     [
+      58.7,
+      20.4
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.82",
+   "group": "KNOT",
+   "op": [
+    "track",
+    "LD_RX",
+    "In5.Cu",
+    [
+     [
+      58.7,
+      20.4
+     ],
+     [
+      58.7,
+      20.55
+     ],
+     [
+      58.15,
+      21.1
+     ],
+     [
+      58.15,
+      31.3
+     ],
+     [
+      60.3,
+      33.45
+     ],
+     [
+      60.3,
+      43.35
+     ],
+     [
+      60.3,
+      43.4
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 6,
+   "ok": true,
+   "actual_pieces": 6,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "KNOT.83",
+   "group": "KNOT",
+   "op": [
+    "via",
+    "LD_RX",
+    [
+     58.7,
+     20.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.1",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     22.5,
+     23.0
+    ],
+    [
+     22.5,
+     28.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.2",
+   "group": "C1000",
+   "op": [
+    "track",
+    "MOSI",
+    "B.Cu",
+    [
+     [
+      22.5,
+      23.0
+     ],
+     [
+      22.5,
+      28.1
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "C1000.3",
+   "group": "C1000",
+   "op": [
+    "via",
+    "MOSI",
+    [
+     22.5,
+     28.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.4",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     22.5,
+     28.8
+    ],
+    [
+     24.0,
+     30.3
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.5",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     24.0,
+     30.3
+    ],
+    [
+     24.0,
+     31.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.6",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     24.0,
+     31.1
+    ],
+    [
+     24.9,
+     31.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.7",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     24.9,
+     31.1
+    ],
+    [
+     25.4,
+     31.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.8",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     25.4,
+     31.6
+    ],
+    [
+     25.4,
+     33.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.9",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     25.4,
+     33.4
+    ],
+    [
+     25.9,
+     33.9
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.10",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     25.9,
+     33.9
+    ],
+    [
+     25.9,
+     37.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.11",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     25.9,
+     37.4
+    ],
+    [
+     27.0,
+     38.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.12",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     27.0,
+     38.5
+    ],
+    [
+     27.0,
+     41.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.13",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     27.0,
+     41.8
+    ],
+    [
+     26.9,
+     41.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.14",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     26.9,
+     41.8
+    ],
+    [
+     26.6,
+     42.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.15",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     26.6,
+     42.1
+    ],
+    [
+     26.6,
+     42.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.16",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     26.6,
+     42.8
+    ],
+    [
+     28.3,
+     44.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.17",
+   "group": "C1000",
+   "op": [
+    "rm_seg",
+    "MOSI",
+    "B.Cu",
+    [
+     28.3,
+     44.5
+    ],
+    [
+     28.3,
+     46.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.18",
+   "group": "C1000",
+   "op": [
+    "track",
+    "GND",
+    "B.Cu",
+    [
+     [
+      24.5,
+      31.63
+     ],
+     [
+      24.8,
+      31.45
+     ],
+     [
+      25.75,
+      31.45
+     ],
+     [
+      26.02,
+      31.55
+     ]
+    ],
+    0.25
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.25
+   ]
+  },
+  {
+   "id": "C1000.19",
+   "group": "C1000",
+   "op": [
+    "track",
+    "MOSI",
+    "F.Cu",
+    [
+     [
+      22.5,
+      28.1
+     ],
+     [
+      22.45,
+      28.1
+     ],
+     [
+      20.6,
+      29.95
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "C1000.20",
+   "group": "C1000",
+   "op": [
+    "track",
+    "MOSI",
+    "In5.Cu",
+    [
+     [
+      20.6,
+      29.95
+     ],
+     [
+      17.5,
+      33.05
+     ],
+     [
+      17.35,
+      33.05
+     ],
+     [
+      16.95,
+      33.45
+     ],
+     [
+      16.95,
+      34.0
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "C1000.21",
+   "group": "C1000",
+   "op": [
+    "track",
+    "MOSI",
+    "In2.Cu",
+    [
+     [
+      16.95,
+      34.0
+     ],
+     [
+      19.05,
+      36.1
+     ],
+     [
+      19.05,
+      36.85
+     ],
+     [
+      22.45,
+      40.25
+     ],
+     [
+      23.0,
+      40.25
+     ],
+     [
+      28.25,
+      45.5
+     ],
+     [
+      28.25,
+      46.35
+     ],
+     [
+      28.3,
+      46.4
+     ]
+    ],
+    0.1
+   ],
+   "expected_pieces": 7,
+   "ok": true,
+   "actual_pieces": 7,
+   "actual_widths": [
+    0.1
+   ]
+  },
+  {
+   "id": "C1000.22",
+   "group": "C1000",
+   "op": [
+    "via",
+    "MOSI",
+    [
+     20.6,
+     29.95
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "C1000.23",
+   "group": "C1000",
+   "op": [
+    "via",
+    "MOSI",
+    [
+     16.95,
+     34.0
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "STUBS.1",
+   "group": "STUBS",
+   "op": [
+    "widen",
+    "3V3_CMP",
+    "F.Cu",
+    [
+     19.8,
+     33.6
+    ],
+    [
+     19.6,
+     33.6
+    ],
+    0.2
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.2
+   ]
+  },
+  {
+   "id": "STUBS.2",
+   "group": "STUBS",
+   "op": [
+    "widen",
+    "3V3_CMP",
+    "F.Cu",
+    [
+     19.8,
+     42.9
+    ],
+    [
+     19.6,
+     42.9
+    ],
+    0.2
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.2
+   ]
+  },
+  {
+   "id": "STUBS.3",
+   "group": "STUBS",
+   "op": [
+    "widen",
+    "3V3_CMP",
+    "F.Cu",
+    [
+     19.8,
+     49.1
+    ],
+    [
+     19.6,
+     49.1
+    ],
+    0.2
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.2
+   ]
+  },
+  {
+   "id": "STUBS.4",
+   "group": "STUBS",
+   "op": [
+    "widen",
+    "3V3_CMP",
+    "F.Cu",
+    [
+     19.8,
+     52.2
+    ],
+    [
+     19.6,
+     52.2
+    ],
+    0.2
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.2
+   ]
+  },
+  {
+   "id": "STUBS.5",
+   "group": "STUBS",
+   "op": [
+    "widen",
+    "3V3_CMP",
+    "F.Cu",
+    [
+     19.8,
+     58.4
+    ],
+    [
+     19.6,
+     58.4
+    ],
+    0.2
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.2
+   ]
+  },
+  {
+   "id": "SPURS.1",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D4",
+    "B.Cu",
+    [
+     11.5875,
+     39.475
+    ],
+    [
+     11.6,
+     39.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.2",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D4",
+    "B.Cu",
+    [
+     11.6,
+     39.5
+    ],
+    [
+     11.9,
+     39.8
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.3",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D5",
+    "B.Cu",
+    [
+     11.975,
+     38.1875
+    ],
+    [
+     12.0,
+     38.2
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.4",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D5",
+    "B.Cu",
+    [
+     12.0,
+     38.2
+    ],
+    [
+     12.0,
+     38.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.5",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D7",
+    "B.Cu",
+    [
+     10.3667,
+     39.7
+    ],
+    [
+     10.4,
+     39.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.6",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "ADC_D7",
+    "B.Cu",
+    [
+     10.4,
+     39.7
+    ],
+    [
+     10.6,
+     39.9
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "SPURS.7",
+   "group": "SPURS",
+   "op": [
+    "rm_seg",
+    "SIG_BAR3",
+    "F.Cu",
+    [
+     61.75,
+     15.7
+    ],
+    [
+     61.1375,
+     15.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 0,
+   "actual_widths": []
+  },
+  {
+   "id": "RETURN.1",
+   "group": "RETURN",
+   "op": [
+    "via",
+    "GND",
+    [
+     27.7,
+     32.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "RETURN.2",
+   "group": "RETURN",
+   "op": [
+    "via",
+    "GND",
+    [
+     28.15,
+     27.3
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "RETURN.3",
+   "group": "RETURN",
+   "op": [
+    "via",
+    "GND",
+    [
+     158.85,
+     26.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.1",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "In5.Cu",
+    [
+     [
+      28.05,
+      31.65
+     ],
+     [
+      26.7,
+      31.6
+     ],
+     [
+      24.75,
+      33.55
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.2",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "B.Cu",
+    [
+     [
+      24.75,
+      33.55
+     ],
+     [
+      24.75,
+      35.65
+     ],
+     [
+      24.5,
+      35.9
+     ],
+     [
+      24.5,
+      36.65
+     ],
+     [
+      25.05,
+      37.2
+     ],
+     [
+      25.05,
+      39.45
+     ],
+     [
+      24.65,
+      39.85
+     ],
+     [
+      24.65,
+      41.6
+     ],
+     [
+      28.95,
+      45.9
+     ],
+     [
+      28.95,
+      47.4
+     ],
+     [
+      27.55,
+      48.8
+     ],
+     [
+      26.6,
+      48.8
+     ],
+     [
+      25.0,
+      50.4
+     ],
+     [
+      25.0,
+      51.6
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 13,
+   "ok": true,
+   "actual_pieces": 13,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.3",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "In2.Cu",
+    [
+     [
+      25.0,
+      51.6
+     ],
+     [
+      25.7,
+      52.3
+     ],
+     [
+      25.7,
+      52.85
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.4",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "B.Cu",
+    [
+     [
+      25.7,
+      52.85
+     ],
+     [
+      26.5,
+      52.85
+     ]
+    ],
+    0.45
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.45
+   ]
+  },
+  {
+   "id": "FEEDERS.5",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "B.Cu",
+    [
+     [
+      26.5,
+      52.85
+     ],
+     [
+      28.65,
+      55.0
+     ],
+     [
+      29.85,
+      55.0
+     ],
+     [
+      32.25,
+      57.4
+     ],
+     [
+      32.25,
+      57.9
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.6",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "F.Cu",
+    [
+     [
+      32.25,
+      57.9
+     ],
+     [
+      33.0,
+      57.9
+     ],
+     [
+      41.65,
+      66.55
+     ],
+     [
+      43.85,
+      66.55
+     ],
+     [
+      44.1,
+      66.8
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.7",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     24.75,
+     33.55
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.8",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     25.0,
+     51.6
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.9",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     25.7,
+     52.85
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.10",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     32.25,
+     57.9
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.11",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "B.Cu",
+    [
+     [
+      80.2,
+      34.8
+     ],
+     [
+      80.2,
+      40.1
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.12",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "F.Cu",
+    [
+     [
+      80.2,
+      40.1
+     ],
+     [
+      80.2,
+      41.1
+     ],
+     [
+      82.7,
+      43.6
+     ],
+     [
+      82.8,
+      43.6
+     ],
+     [
+      83.8,
+      44.6
+     ],
+     [
+      83.8,
+      49.65
+     ],
+     [
+      84.55,
+      50.4
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 6,
+   "ok": true,
+   "actual_pieces": 6,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.13",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "N2V5",
+    "B.Cu",
+    [
+     [
+      84.55,
+      50.4
+     ],
+     [
+      86.55,
+      52.4
+     ],
+     [
+      86.55,
+      54.25
+     ],
+     [
+      91.15,
+      58.85
+     ],
+     [
+      91.15,
+      60.3
+     ],
+     [
+      92.7,
+      61.85
+     ],
+     [
+      92.75,
+      63.57
+     ]
+    ],
+    0.5
+   ],
+   "expected_pieces": 6,
+   "ok": true,
+   "actual_pieces": 6,
+   "actual_widths": [
+    0.5
+   ]
+  },
+  {
+   "id": "FEEDERS.14",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     80.2,
+     40.1
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.15",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "N2V5",
+    [
+     84.55,
+     50.4
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.16",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "B.Cu",
+    [
+     [
+      88.6,
+      51.5
+     ],
+     [
+      98.3,
+      51.5
+     ],
+     [
+      105.65,
+      44.15
+     ],
+     [
+      106.9,
+      44.15
+     ],
+     [
+      107.45,
+      43.6
+     ],
+     [
+      107.45,
+      40.45
+     ],
+     [
+      107.0,
+      40.0
+     ],
+     [
+      107.0,
+      35.95
+     ],
+     [
+      110.35,
+      32.6
+     ],
+     [
+      110.35,
+      30.4
+     ],
+     [
+      108.9,
+      28.95
+     ],
+     [
+      108.9,
+      27.4
+     ],
+     [
+      112.3,
+      24.0
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 12,
+   "ok": true,
+   "actual_pieces": 12,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.17",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "F.Cu",
+    [
+     [
+      112.3,
+      24.0
+     ],
+     [
+      121.2,
+      24.0
+     ],
+     [
+      122.35,
+      22.85
+     ],
+     [
+      126.45,
+      22.85
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.18",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "B.Cu",
+    [
+     [
+      126.45,
+      22.85
+     ],
+     [
+      127.3,
+      22.0
+     ],
+     [
+      131.3,
+      22.0
+     ],
+     [
+      135.6,
+      17.7
+     ],
+     [
+      140.0,
+      17.7
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 4,
+   "ok": true,
+   "actual_pieces": 4,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.19",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "In5.Cu",
+    [
+     [
+      140.0,
+      17.7
+     ],
+     [
+      140.8,
+      18.5
+     ],
+     [
+      142.45,
+      18.5
+     ],
+     [
+      143.45,
+      17.5
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 3,
+   "ok": true,
+   "actual_pieces": 3,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.20",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "In2.Cu",
+    [
+     [
+      143.45,
+      17.5
+     ],
+     [
+      146.75,
+      17.5
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.21",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "B.Cu",
+    [
+     [
+      146.75,
+      17.5
+     ],
+     [
+      150.15,
+      17.5
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.22",
+   "group": "FEEDERS",
+   "op": [
+    "track",
+    "2V5",
+    "In2.Cu",
+    [
+     [
+      150.15,
+      17.5
+     ],
+     [
+      150.35,
+      17.5
+     ],
+     [
+      151.6,
+      16.3
+     ]
+    ],
+    0.8
+   ],
+   "expected_pieces": 2,
+   "ok": true,
+   "actual_pieces": 2,
+   "actual_widths": [
+    0.8
+   ]
+  },
+  {
+   "id": "FEEDERS.23",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     112.3,
+     24.0
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.24",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     126.45,
+     22.85
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.25",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     140.0,
+     17.7
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.26",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     143.45,
+     17.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.27",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     146.75,
+     17.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.28",
+   "group": "FEEDERS",
+   "op": [
+    "via",
+    "2V5",
+    [
+     150.15,
+     17.5
+    ]
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": []
+  },
+  {
+   "id": "FEEDERS.29",
+   "group": "FEEDERS",
+   "op": [
+    "widen",
+    "VADJ",
+    "In4.Cu",
+    [
+     10.7,
+     15.2
+    ],
+    [
+     7.1,
+     18.8
+    ],
+    0.38
+   ],
+   "expected_pieces": 1,
+   "ok": true,
+   "actual_pieces": 1,
+   "actual_widths": [
+    0.38
+   ]
+  }
+ ]
+}

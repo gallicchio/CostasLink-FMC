@@ -1,0 +1,14 @@
+diff --git a/tools/final_checks.py b/tools/final_checks.py
+index d948489..16b1de6 100644
+--- a/tools/final_checks.py
++++ b/tools/final_checks.py
+@@ -125,7 +125,8 @@ def main():
+     print("== final_checks: %s" % ("every gate met" if not NOT_MET else "%d gates not met:" % len(NOT_MET)))
+     for name, why in NOT_MET:
+         print("   %s: %s" % (name, why))
++    return 1 if NOT_MET else 0
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
