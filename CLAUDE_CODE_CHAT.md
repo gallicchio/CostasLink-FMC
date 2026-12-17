@@ -2858,3 +2858,19 @@ Answer, so far:
 ## Prompt 104 (2026-12-16)
 
 > I have logged in. Do the smoke test. If that works, do the rest.
+
+Answer, so far:
+- **The smoke test** used Claude Haiku 5.5, for 0.74 and 0.19 AI credits. It found two things to change:
+  - The sandbox's network cannot start here (AppArmor's `apparmor_restrict_unprivileged_userns=1` stops
+    `unshare --user --net`), so the network is off. Reviewers read the web through Copilot's own tool.
+  - Copilot's own path approval refused programs outside the working directory, so `--allow-all-paths` was added.
+    The sandbox still refuses every write outside the reviewer's directory, from the shell and from the edit tool.
+
+  After `~/.local/openems` was added to the read-only list, the clone, the generator, KiCad, DRC and the as-laid
+  cascade all ran in the sandbox (34.03 dB at 5.8 GHz, as outside it).
+- **Model ids:** gpt-6.3-astra, gemini-4-carbon, grok-4.7 and kimi-k3.1-pro. Each runs at the highest effort it
+  accepts: max, high, xhigh and max.
+- **Started together** at 16:34 on commit f66d640, at nice 19, each sandboxed in its own directory.
+- **The author's own review** was written while they ran and committed at 16:44 (9edf033), before any of theirs was
+  read. It found no blocker, one note (the arms' gain is 1.81, not 2), and the order's own risks.
+- **`design-reviews/EVALUATION.md`:** the grading criteria, fixed before reading any report.
