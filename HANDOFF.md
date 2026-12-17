@@ -92,8 +92,11 @@ Start here, then read the files under "Read first".
    - **While round 1 runs, change no board or circuit file**: the reviewers hold clones of a stated commit
      (`design-reviews/README.md`). The author's own review goes in `design-reviews/<date>_Claude-<version>/`,
      written before any other report is read; fixes wait as patches there until the round is reconciled.
-   - Known before the round, to fix after it: no copper layer-number markers on the board (CLAUDE_PCB.md section
-     5, "Layer markers"); the brief lists it so that no reviewer spends time finding it.
+   - Known before the round: no copper layer-number markers on the board (CLAUDE_PCB.md section 5, "Layer
+     markers"). Searched on 2026-12-16 (Prompt 100): the routed board has no 10 x 2.2 mm spot clear of tracks, pads
+     and vias on all eight layers, even with In4's pours ignored, so they cannot go in without moving copper, and
+     Jason asked for no change to the circuit. The next route reserves their spot in `gen/floorplan.py` before
+     placing, as the fiducials are; the brief lists the gap so that no reviewer spends time finding it.
 1. **Jason's go-ahead for the order.** He chose D+2 on 2026-12-15 (Prompt 83) without word from the collaborators on
    their detectors and Pockels drivers; `docs/OPTICS_IO.md` (rewritten for D+2) is the page to send them, and most
    answers change only part values. The history: On 2026-12-10

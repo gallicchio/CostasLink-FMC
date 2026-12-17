@@ -259,8 +259,8 @@ A claim of "checked" names its script and its output. Re-run what matters to you
   (`docs/INTERFACES.md`).
 - **The loop filters' 6.8 nF and 160 pF are C0G at 5 %**, for stock (DESIGN_NOTES 19.10).
 - **The PA (U770) is nearly out of stock**: JLCPCB had 2 on 2026-12-16.
-- **The copper layers carry no layer-number markers** (CLAUDE_PCB.md asks for them). They are to be added before
-  the next order.
+- **The copper layers carry no layer-number markers** (CLAUDE_PCB.md asks for them). The routed board has no spot
+  clear on all eight layers, so they wait for the next route, which reserves one before placing.
 - **The hand repairs** are in `tools/hand_repair.py`, eight groups, written for one route.
 - Other choices with their reasons: `PLAN.md`, `docs/DESIGN_NOTES.md`, `CLAUDE_CODE_CHAT.md`. Challenge one only with
   evidence that its reason is wrong or its cost too high.

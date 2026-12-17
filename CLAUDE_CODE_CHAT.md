@@ -2793,3 +2793,49 @@ Also:
   - cite data sheets and never paste them;
   - say what each "checked" script skips;
   - a known gap that cannot wait goes on the "already known" list.
+
+## Prompt 100 (2026-12-16)
+
+> Add the copper layer-number markers if you have room. Make the release again.
+
+## Prompt 101 (2026-12-16, while Prompt 100 ran)
+
+> This item is low priority, so don't work too hard or make any changes that impact the circuit.
+
+Answer to both:
+- **There is no room on the routed board.** A scan of the board found no 10 x 2.2 mm spot that was clear of tracks,
+  pads and vias on all eight layers. That was true even with In4's supply pours ignored: ground stitching vias fill
+  every gap. The markers would mean moving copper, so they wait for the next route, which reserves their spot in
+  `gen/floorplan.py` before placing (HANDOFF; the brief's "already known" list; a lesson in CLAUDE_PCB.md).
+- **The release was rebuilt** from the unchanged board (`mfg/make_release.py`):
+  - 0 parts without a code;
+  - 0 codes short for two boards;
+  - the BOM and CPL are byte for byte this morning's;
+  - `ORDER_NOTES.md` now says "Remove Mark";
+  - the PA (PMA3-83MP+) showed 2 in stock (13:36).
+
+  The package was sent to Jason again. There is no GitHub release (Prompt 98).
+
+## Prompt 102 (2026-12-16, while Prompt 100 ran)
+
+> I am paying for LLMs through copilot, which I have only used through vscode. Attached is the list of ones I can currently use. Can you call these directly through my copilot account, or do I need to open a bnuch of vscode instances and launch them directly through the chat interface? Either way, what are your top picks, ranked, or non-Claude models that would be useful for this design review?
+
+(The attachment listed Copilot Fusion, MAI Code 2, MAI Code 2 Flash, Claude Fable 5.2, Haiku 5.5, Opus 5.5, Sonnet 5.5,
+Gemini 4 Carbon, Hydrogen and Neon, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, Grok 4.7, Kimi K3.1 Pro
+and Kimi K3, retiring.)
+
+Answer:
+- **Neither way needs a VS Code window per model.** GitHub's Copilot CLI (`copilot`) runs one agent session from the
+  terminal, non-interactively with `-p` and a model chosen by `--model`, on the same subscription. It is not
+  installed on bell, so installing it (npm) and logging in would need Jason's go-ahead.
+- **Top picks, ranked,** by independence from the author (another lab) and each lab's strongest model:
+  1. GPT-6.3 Astra;
+  2. Gemini 4 Carbon;
+  3. optionally, a third lab (Grok 4.7 or Kimi K3.1 Pro).
+
+  Skip:
+  - Fusion: it mixes models, so the report could not be attributed;
+  - the Flash and small models;
+  - the older GPT-6 models;
+  - Neon: Carbon's lab again;
+  - the Claude models: the author's lab.
