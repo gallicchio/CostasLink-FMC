@@ -3106,3 +3106,32 @@ Answer: `docs/TIME_TRANSFER.md` section 13 rewritten around 25 MHz.
   - full scale is 0.71 V p-p, so pad REF OUT by 10 dB and 3.3 V logic by 14 dB.
 - **Step 1 now needs no CostasLink gateware.** Rev A's REF OUTs go straight to the referee at 25 MHz: the LBE's
   OUT2 is teed to A's REF IN and channel 1, B transponds through a tee, and A's REF OUT is the round trip.
+
+## Prompt 113 (2026-12-17)
+
+> What is state of the art for wireless time transfer like this... wireless White Rabbit? What are a few of the best commercial products, research results, and open source projects? How good are they compared to a tweaked version a pair of CostasLink-FMC boad, each on a ZCU102 or custom Kria carrier?
+
+Answer: `docs/TIME_TRANSFER.md` section 14, from a web search the same day.
+- **Best results by radio:**
+  - Merlo, Mghabghab and Nanzer (2023): 2.26 ps precision at 5.8 GHz over 90 cm on USRP X310s, TDD, frequency
+    over the air. A slow bias of up to about 100 ps over days limits the accuracy.
+  - The same group with six nodes (2024): under 13 ps accuracy, under 3 ps precision, frequency by cable.
+  - WR over E-band radios (Gilligan et al. 2020): 500 m outdoors, under 2 ps precision, ADEV 7.1e-12 at 1 s,
+    sub-ns accuracy. This is the published "wireless White Rabbit".
+  - Prager et al. (2020): 11.3 ps outdoors at 1 GHz.
+- **Optical two-way with combs** (NIST, USTC) is fs to as: a different class.
+- **Commercial:** nothing wireless at ps.
+  - Locata TimeLoc: 51 ps and under 200 ps in USNO's trials, by Locata's reports.
+  - TWSTFT modems: ns.
+  - UWB: ns.
+  - WR products are fibre.
+  - Xairos is in development.
+- **Open source:** White Rabbit itself (wireless WR is WR plus radios), and oscimp/amaranth_twstft with gr-satre.
+  The SDR papers' code was not found released.
+- **The tweaked pair** (section 10's improvements, TDD, marks plus carrier phase, temperature corrected; est.):
+  - 1.9 ps in 1 ms and 0.06 ps in 1 s;
+  - ADEV about 2e-13 at 1 s, about 30 times better than WR over E-band;
+  - 5 to 15 ps accuracy, in line with the best measured.
+
+  It is unmeasured, and analog drift (Merlo et al.'s 100 ps) is the risk. ZCU102 or Kria: the same Zynq
+  UltraScale+, so the same numbers. The carrier sets the number of links and how well temperature can be held.

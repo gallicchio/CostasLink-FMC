@@ -9,6 +9,8 @@ time transfer tasks, talk about those too." Then (Prompt 111): "Mark these as po
 revision. Because the revA board that plugs into the PYNQ has the transmit/receive switch and its REF OUT is able to
 carry the recovered VCXO, how much better is the revA board at these synchronization tasks? Did we do any tests?
 What would be a good measurement to set up? Should I use my GPSDO comparison board?" Sections 10, 12 and 13.
+And (Prompt 113): "What is state of the art for wireless time transfer like this... wireless White Rabbit?" Section
+14 compares the pair with the best published results, products and open projects.
 
 Nothing here is measured. The simulations run on the board's own chains as laid (`sim/twtt/`). Numbers marked
 **est.** come from typical parts, not from this board, and are for the bench to replace. This document extends
@@ -531,3 +533,107 @@ their HMC536 blocks. Rev A's T/R sequencer (`seq_gate.v`: TR_A, LOOP_HOLD, TX_DI
   - Each of section 6's disturbances, done on purpose: a cable lengthened, a fade, a dropout, a heat gun, a person.
 
   Then set B's 1 pps against A's once on a scope, to name the cycle and the output's constant.
+
+## 14. Against the state of the art (Prompt 113)
+
+Jason, 2026-12-17: "What is state of the art for wireless time transfer like this... wireless White Rabbit? What are
+a few of the best commercial products, research results, and open source projects? How good are they compared to a
+tweaked version a pair of CostasLink-FMC boad, each on a ZCU102 or custom Kria carrier?"
+
+Found by web search on 2026-12-17. The others' numbers are their authors' own and measured unless marked. Here
+**precision** is a standard deviation, as the exchange reports it, and **accuracy** is an offset against a
+reference outside the link.
+
+**"A tweaked pair" means:**
+- section 10's improvements: REF OUT on the recovered VCXO, a T/R switch on the board, REF IN's comparator, the
+  OUT jacks apart from TX_INH;
+- TDD on one antenna each, with marks and the two-way carrier phase (2.4). The marks name the carrier cycle (172 ps
+  at 5.8 GHz; they resolve 1.9 ps in 1 ms), and the carrier phase gives the time within it;
+- temperature corrected from the three NTCs, or held.
+
+**A ZCU102 or the Kria carrier changes none of the numbers.** Both are Zynq UltraScale+, so both have the same TDC
+(6 ps a stamp, est.) and the same fine MMCM steps. What the carrier changes:
+- **the links a station has:** two FMC sites on a ZCU102, three on the Kria carrier;
+- **how well the modules' temperature can be held:** a closed box of our own, against an evaluation board on a
+  bench.
+
+### 14.1 The results to compare against
+
+| | how | carrier, distance | precision | stability | accuracy |
+|---|---|---|---|---|---|
+| **optical two-way with frequency combs** (NIST: [Giorgetta 2013](https://arxiv.org/abs/1211.4902), [Caldwell 2023](https://www.nature.com/articles/s41586-023-06032-5); USTC: [Shen 2022](https://arxiv.org/abs/2203.11272)) | comb pulses both ways through telescopes | 1.5 um light; 2 km, 113 km, 300 km | femtoseconds | below 1e-18 at 1000 s (2 km) | 320 attoseconds over 300 km |
+| **White Rabbit over E-band radios** ([Gilligan et al. 2020](https://doi.org/10.1109/TUFFC.2020.2989667)) | standard WR through off-the-shelf Ethernet radios | 71 to 76 GHz, 1.6 GHz wide; 500 m outdoors, 30 dB margin | under 2 ps | ADEV 7.1e-12 at 1 s; TDEV under 10 ps at 10,000 s | sub-ns |
+| **two-tone two-way on SDRs** ([Merlo, Mghabghab, Nanzer 2023](https://arxiv.org/abs/2206.08457)) | 40 MHz two-tone pulses, TDD through switches; frequency locked over the air on a second carrier at 4.3 GHz | 5.8 GHz; 90 cm in a lab; USRP X310s | 2.26 ps at 36 dB, 3.94 at 30 | | checked on a 20 GSa/s scope; a slow bias, under about 100 ps over hours to days, limits it |
+| the same, six nodes by consensus ([Shandi, Merlo, Nanzer 2024](https://arxiv.org/abs/2410.17356)) | no master; frequency by cable | 2 GHz; nodes 45 cm apart | under 3 ps | | under 13 ps |
+| the same, in real time ([Merlo et al. 2025](https://arxiv.org/abs/2506.07267)) | processed on the radios as it runs | over cables | about 60 ps time, 70 ps phase | | |
+| LFM two-way ([Prager, Haynes, Moghaddam 2020](https://doi.org/10.1109/TMTT.2020.3014876)) | 50 MHz chirps on USRPs, three nodes | 1 GHz; outdoors | 11.3 ps at 31 dB | | sub-ns |
+| **Locata TimeLoc** (commercial; [USNO trials](https://www.locata.com/usno-timing), Locata's [report](https://tam.atis.org/wp-content/uploads/2018/10/6_04_Locata_Benshoof_Precise-T-and-F-using-TimeLoc-Technique.pdf)) | ground transmitters synchronize by listening to each other | 2.4 GHz; km | 51 ps | | under 200 ps |
+| **TWSTFT** (the TimeTech SATRE modem, commercial; [NIST](https://tf.nist.gov/general/pdf/2865.pdf), [SDR receivers](https://webtai.bipm.org/ftp/pub/tai/publication/time-calibration/Current/0517-2020_TWSDR_OP_v1-0.pdf)) | two-way through a geostationary satellite | Ku band; between continents | about 0.5 ns | daily swings up to 2 ns, cut 2 to 3 times by SDR receivers | ns, calibrated |
+| **ACES's microwave link** (ESA, on the ISS since 2025; [design](https://arxiv.org/abs/1709.06491)) | two-way, Ku up, Ku and S down, the ionosphere removed | ISS to ground | | 0.3 ps at 300 s in common view (**target**); commissioning, first results due in 2026 | |
+| UWB, Wi-Fi (from the table in Merlo 2023) | packet time stamps | 3.5 to 6.5 GHz; 2.4 GHz | 477 ps (RFClock); about 650 ps (802.11n) | | ns |
+| **a tweaked CostasLink-FMC pair (est.)** | marks and carrier phase both ways in TDD; clocks locked to the carrier; all in the FPGA | 5.8 GHz; a room, or dishes to about 1.5 km | 17 ps a mark at 38 dB; 1.9 ps in 1 ms; 0.06 ps in 1 s | ADEV about 2e-13 at 1 s; a few ps over hours | 5 to 15 ps in TDD, calibrated |
+
+### 14.2 Where the pair stands
+
+**Among radio links it would be at the top, on paper.**
+- **Precision.** Pulse for pulse, Merlo et al.'s 2.26 ps beats a mark's 17 ps. The pair sends 1e5 marks a second,
+  though, so it reaches 1.9 ps in a millisecond and 0.06 ps in a second, and the carrier phase is finer still.
+- **Stability at 1 s.** About 30 times better than WR over E-band (2e-13 against 7.1e-12). The pair's clocks are
+  locked to a 5.8 GHz carrier; WR recovers its clock from the 1.25 Gb/s data.
+- **Accuracy.** 5 to 15 ps in TDD is in line with Shandi et al.'s under 13 ps, which was done with the frequency
+  on a cable. It is well inside the slow bias of up to about 100 ps that Merlo et al. measured over days.
+
+**Optical links are a thousand times better.** They are a different class: frequency combs, telescopes, pointing.
+
+**The caveat: the pair's numbers are estimates.** Merlo et al.'s slow bias is the warning. It is the drift of
+analog chains, which no two-way exchange sees. This budget's 1 to 3 ps/°C a module has to be measured (section 11)
+and then held or corrected.
+
+**What sets the pair apart:**
+- **It runs continuously, in the FPGA.** It exchanges every millisecond and steers B at 20 Hz, with no host in the
+  loop. The SDR results above process pulses on a host; their real-time version reports about 60 ps.
+- **The clock is the carrier.** Frequency transfer costs no second carrier (Merlo et al. used 4.3 GHz for it) and no
+  data clock.
+- **One antenna each in TDD cancels reflections exactly.** Merlo et al. switched TDD too; WR over E-band uses two
+  directions of a radio, which the calibration must take as constant.
+- **Its seven inputs make a distributed time tagger,** with latency the board was built for. None of the others
+  has inputs.
+
+**Where the others are ahead:**
+- **Range and weather.** WR over E-band ran 500 m outdoors and carried Ethernet; Locata covers km, and TWSTFT
+  continents.
+- **Networks.** Nanzer's group runs six nodes by consensus, with no master. The pair is point to point; a Kria
+  carrier with three cards gives a station three links.
+- **They are measured.**
+
+**What would push the pair further:**
+1. **Hold the modules' temperature** rather than only correct it. A closed box at ±0.1 °C would take the 1 to 3 ps/°C
+   term under 1 ps (est.). This is the largest lever after TDD.
+2. **Calibrate the pair's constant more often.** Do it side by side, or with a cable swapped in for the air (2.5).
+
+### 14.3 Commercial products
+
+**No product sells wireless time transfer at picoseconds, as far as this search found.** What is sold:
+- **Wireless, at about 0.05 to 1 ns:**
+  - Locata TimeLoc: 51 ps and under 200 ps in USNO's trials, by Locata's reports;
+  - UWB chips (Qorvo's DW3000: 15.65 ps time stamp ticks, ns synchronization);
+  - TWSTFT modems: ns, between continents.
+- **Picoseconds, by fibre:** White Rabbit products, Safran's (formerly Seven Solutions') among them.
+- **In development:** Xairos's satellite quantum time transfer, an ESA project in its second phase since
+  [October 2025](https://www.businesswire.com/news/home/20251031745477/en/).
+
+**The nearest thing to buy is Gilligan et al.'s:** WR equipment through off-the-shelf E-band radios. It is sub-ns,
+with an ADEV of 7e-12 at 1 s.
+
+### 14.4 Open-source projects
+
+- **White Rabbit itself** ([the project](https://en.wikipedia.org/wiki/White_Rabbit_Project), CERN's Open Hardware
+  Repository): the WR PTP core, switch and cards are open. Wireless WR is this, plus radios.
+- **[oscimp/amaranth_twstft](https://github.com/oscimp/amaranth_twstft)** and gr-satre (FEMTO-ST with SYRTE): a
+  TWSTFT transmitter and receiver in Amaranth, on Ettus B210 and X310 radios, written to replace the SATRE modem.
+- **WR over free-space optics** has been shown over about 1 km ([2025](https://www.mdpi.com/2304-6732/13/11/992)).
+- **The SDR results above** run on GNU Radio and USRPs. Their code was not found released, and Prager et al.'s
+  method is patented (US 2022/0239541).
+
+None of the open projects is in the pair's estimated class over the air. This repository is public. If the pair
+measures as estimated, it would be the open one.
