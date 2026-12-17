@@ -238,4 +238,7 @@ JACK_IN and the feeds), and the router to lay `copper.HEAVY`'s widths; ADS7953 V
 the mast feeds' OVLO (Kimi P3); REF OUT's short (Kimi IO-06); the comparators' rail with VADJ off (Astra P3); a
 TVS at the input jacks; the transmit legs' overshoot (E2-1); the bead pads as sources in rail_drop (Astra P8); the
 extraction to fail on unreferenced copper (RF-05) and its LO topology (V3); the timing runs after the renames (V2);
-the maximum budget's loads (A7-1); the copper layer-number markers (already known).
+the maximum budget's loads (A7-1); the copper layer-number markers (already known). From the time-transfer study
+(Prompts 110 and 111, `docs/TIME_TRANSFER.md` section 10), possible improvements: REF OUT able to carry the
+recovered VCXO, as rev A's did; a T/R switch on the board, on its own jacks as on rev A; REF IN's comparator on
+the jack's full voltage; the OUT jacks enabled apart from TX_INH (low priority).

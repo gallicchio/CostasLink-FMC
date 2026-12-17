@@ -3034,3 +3034,40 @@ Answer: written up in `docs/TIME_TRANSFER.md`, from five new simulations in `sim
   recovered VCXO (U1202 P16 or P17 spare), REF IN's comparator at the jack's full voltage, and the OUT jacks
   separate from TX_INH.
 - `SYNCHRONIZATION.md` section 3 (100 to 200 ps) now points to the new document.
+
+## Prompt 111 (2026-12-17)
+
+> Mark these as possible improvements for the next revision. Because the revA board that plugs into the PYNQ has the transmit/receive switch and its REF OUT is able to carry the recovered VCXO, how much better is the revA board at these synchronization tasks? Did we do any tests? What would be a good measurement to set up? Should I use my GPSDO comparison board in $HOME/pcbs/ ?
+
+Answer: `docs/TIME_TRANSFER.md` sections 10, 12 and 13; `design-reviews/EVALUATION.md` "Left for the next revision".
+- **Marked as possible improvements for the next revision, most useful first:**
+  1. REF OUT able to carry the recovered VCXO.
+  2. A T/R switch on the board, on its own jacks as on rev A. Choose 40 dB or more of isolation; rev A's HMC536
+     measured 25.
+  3. REF IN's comparator on the jack's full voltage.
+  4. The OUT jacks apart from TX_INH, low priority: rev A showed that switching the modulator's disable pushes the
+     reference by 7 to 16 ppb (BRINGUP_LOG 3.9i), so mute with the attenuator anyway.
+- **Rev A is not better at these jobs.** Its switch and REF OUT are conveniences; what limits accuracy is its
+  decision path:
+  - 94 MHz arms against 320;
+  - a TLV3603 whose delay moves 1 ns per halving of the level, measured (REVB 65), against the TLV3801's 5 ps;
+  - 0.26 to 0.34 ns rms per event, measured over the dishes (4.69);
+  - a 1.25 ns sampler, with no TDC built.
+
+  With marks, rev A gives about 20 to 50 ps against rev B's 5 to 15 (est.). Rev A does do one job well:
+  carrier-phase transfer with B as a coherent transponder (REF OUT to REF IN), where the comparators are not in the
+  path. That gives a few ps (est.).
+- **Tests:** no time transfer was ever run. BRINGUP stage 4 step 8 and QPV_TIMING_REVIEW item 17 were left for
+  later. What was measured: REF OUT's level and edges, REF IN locking to a generator, the one-way event timing and
+  its walk with level, the T/R switch and the mutes, and the hold.
+- **The measurement, with the GPSDO-PYNQ-Z2 board as an out-of-loop referee** (yes, use it: a DDMTD, 0.2 to 0.3 ps
+  at 1 s; 10 MHz only, so each FPGA makes 10 MHz with an MMCM; its rev A board will do while rev B is on the
+  roof, if one helper group is used):
+  - step 0: the referee's floor;
+  - step 1: rev A FDD, A on an LBE-1421 at 25 MHz, B transponding. Read B's offset as one way less half the round
+    trip on the referee, through lengthened cables (it must not move), then over the air, a heat gun, and
+    overnight;
+  - step 2: rev A TDD on one dish each, through the HMC536 with the existing T/R sequencer. The person-walking
+    excursions should vanish;
+  - step 3: rev B with marks, the 10 MHz into REF IN and the 1 pps into IN2, and B's OUT1 against the
+    reference.

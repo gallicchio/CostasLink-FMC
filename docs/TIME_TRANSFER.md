@@ -5,7 +5,10 @@ the 5.8 GHz link. If i put a 10 MHz and 1pps into one side, how accurate will th
 that limit? How much and how fast can the link conditions change while maintaining accuracy levels degraded by known
 amounts? Are there any smaller tweaks to the board that would make this application much better?" And: "Treat the
 10 MHz and 1pps as just one example. If a pair of these board across the room on different FPGAs is better at other
-time transfer tasks, talk about those too."
+time transfer tasks, talk about those too." Then (Prompt 111): "Mark these as possible improvements for the next
+revision. Because the revA board that plugs into the PYNQ has the transmit/receive switch and its REF OUT is able to
+carry the recovered VCXO, how much better is the revA board at these synchronization tasks? Did we do any tests?
+What would be a good measurement to set up? Should I use my GPSDO comparison board?" Sections 10, 12 and 13.
 
 Nothing here is measured. The simulations run on the board's own chains as laid (`sim/twtt/`). Numbers marked
 **est.** come from typical parts, not from this board, and are for the bench to replace. This document extends
@@ -54,8 +57,8 @@ whatever delays the two directions differently, which the exchange cannot see:
 - **One-sided changes pass straight through, halved.** These are temperature, reflections and antennas moving
   apart.
 
-**Tweaks.** None is needed, and none is advised before this order (section 10). The large improvements are in how
-the pair is used:
+**Tweaks.** None is needed, and none is advised before this order. Section 10 lists the possible improvements for
+the next revision. The large improvements are in how the pair is used:
 - **One antenna per station, both directions on one carrier in turn.** Reflections then cancel exactly (sections 2
   and 4).
 - **A square-wave 10 MHz, or a sine near +13 dBm, into REF IN.** A +7 dBm sine adds about 5° rms of phase noise
@@ -166,6 +169,7 @@ reach REF OUT on this board (section 10).
 | the received level 0.5 dB off and the threshold not moved | each edge 125 to 140 ps; the centre 4 ps. The gateware sets the threshold from the ADC's measured idle and step; within 0.03 step of the middle, the centre is within 0.5 ps |
 | noise, one mark's centre, at the idle's S/N in 200 MHz | 39 ps rms at 30 dB (the 3 x 3 grid's floor), 17 at 38 (across the lab), 7.5 at 45, 4 at 50. At 20 dB the falling edge breaks up (450 ps) |
 | a small bias at low S/N | +2.6 ps at 30 dB, +4.4 at 25: keep the two directions' S/N alike, or correct from the table |
+| the comparator's own delay against overdrive (not simulated) | the TLV3801's sheet gives 5 ps of dispersion. It delays both edges alike, so the centre does not cancel it; with the level held it is a constant. Rev A's slower comparator measured 1 ns per halving of the level (section 12) |
 | the carrier | the centre's delay changes 200 ps across 5.0 to 6.0 GHz; 5.8 GHz is 54 ps later than 5.3. In FDD that is part of the pair's constant; in TDD it cancels |
 | a time stamp's own spread (est.) | 6 ps on a Zynq UltraScale+ (ZCU102), 12 on a Zynq-7000 (ZC706, ZedBoard): carry-chain TDCs after code-density calibration |
 | precision, 1e5 marks a second each way | at 38 dB: 0.06 ps in 1 s, 1.9 ps in 1 ms |
@@ -336,9 +340,9 @@ Every line below is an estimate, to be measured at calibration (2.5).
 with one antenna each, nothing in the room enters. Regenerating 10 MHz and 1 pps works too, but it adds the one
 part of the path the exchange cannot measure, the output.
 
-## 10. Tweaks to the board
+## 10. Possible improvements for the next revision
 
-**None is needed, and none is advised before this order.**
+**None is needed for this order, and none is advised before it.**
 - **Everything above runs on the board as routed.** What it needs is gateware, settings, a T/R switch per station,
   and cables.
 - **The board already has what the gateware needs:**
@@ -346,13 +350,15 @@ part of the path the exchange cannot measure, the output.
   - three NTCs on the telemetry ADC (PA, demodulator, oscillators);
   - the FPGA's clock selectable between the reference and the recovered VCXO.
 
-For the next revision:
+Possible improvements for the next revision (Prompt 111), most useful first. They are also listed in
+`design-reviews/EVALUATION.md`, "Left for the next revision".
 
-| tweak | what it buys | today |
-|---|---|---|
-| REF OUT able to carry the recovered VCXO (a second switch before U670, one expander line: P16 or P17 of U1202 is spare) | B's recovered reference on a jack without the FPGA; a relay station's second module on it; rev A's REF OUT did this, and SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° |
-| REF IN's comparator on the jack's full voltage, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm |
-| the OUT jacks enabled apart from TX_INH | TDD could take TX_ENABLE low (the modulator's own disable) and keep its outputs | the transmit attenuator and a zero baseband silence the transmitter instead |
+| possible improvement | what it buys | today | from rev A |
+|---|---|---|---|
+| **REF OUT able to carry the recovered VCXO**: a second switch before U670, on one expander line (P16 or P17 of U1202 is spare) | a coherent transponder with one lead (REF OUT to REF IN), as rev A; a relay station's second module on it; SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° | rev A's REF OUT was the VCXO, measured at 1.63 V p-p into 50 ohm, 2.35 ns edges |
+| **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where reflections cancel exactly (section 4), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
+| **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm | |
+| the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | the attenuator and a zero baseband mute a TDD slot, which is better anyway | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
 
 ## 11. Open, for the bench
 
@@ -363,3 +369,107 @@ For the next revision:
 - **The TDC's single-shot spread and nonlinearity** on the ZCU102 and a Zynq-7000.
 - **One pair in TDD across a room.** First with cables in place of the air, then with antennas and a person walking
   past. This checks section 4's zero.
+
+## 12. Rev A (CostasLink-PYNQ-Z2) at these tasks
+
+**Rev A is not better at them.** Its two features, the T/R switch and REF OUT carrying the recovered VCXO, are
+conveniences. On rev B they cost an external switch and an FPGA-forwarded clock on a cable; they do not change what
+limits accuracy. What does limit it is rev A's slow decision path:
+- **its arms are 94 MHz** where rev B's are 320 MHz;
+- **its comparators** move their delay with the level;
+- **its time stamps** are on a 1.25 ns sampler.
+
+| | rev A, on a PYNQ-Z2 | rev B, on an FMC carrier |
+|---|---|---|
+| one antenna, TDD | **on the board**: the HMC536 block (SW TX, SW RX, ANT jacks), 30 ns, 25 dB measured either way (BRINGUP_LOG 4.54) | an external switch |
+| the recovered VCXO on a jack | **REF OUT** (an MMCX): a coherent transponder with one lead to REF IN | an OUT jack, forwarded by the FPGA |
+| the FPGA on the recovered clock | a lead from REF OUT to TRIG IN, then a Schmitt buffer and the PYNQ-Z2's 200 ohm to a clock-capable pin. TRIG IN is busy, and a tee is needed to transpond at the same time | on the board: CLK_SEL, the CDCLVD1204, an LVDS clock pin |
+| the carrier | measured 4.4 to 5.5 GHz; the receive gain falls above 4.5 GHz | 5.0 to 6.0 GHz (simulated) |
+| the arms | 94 MHz (THS4541) | 320 MHz |
+| the comparators | TLV3603, 2.5 ns. **Measured: the delay moves 1 ns per halving of the level** (to 40 mV; 7 ns at 25 mV), and **falling edges are 3.4 ns later than rising** (REVB 65) | TLV3801, 225 ps; 5 ps of dispersion (its sheet) |
+| one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 17 ps at 38 dB (simulated) |
+| time stamps | the 1.25 ns sampler (0.36 ns rms); a carry-chain TDC proposed (docs/HOSTS.md), not built | a carry-chain TDC (to build) on LVDS inputs |
+| muting a TDD slot | DSOP, 72 to 85 ns off and 112 to 126 ns on. **Measured: it pushes the reference by 7 to 16 ppb** (3.9i), and held gaps of 10 ms or more come back at a random 180° | the attenuator and a zero baseband; no load step |
+| the level | the DSA; thresholds set for one level, within about 6 dB | an ADC on I and Q, which sets the thresholds and reads the level |
+| a reference in | REF IN at 25 MHz, high impedance (tested from a generator, 2.4); no 1 pps input | REF IN at 10 or 25 MHz, squared; the 1 pps on IN2 |
+| **two-way time transfer with marks** (est.) | **20 to 50 ps**: at 1 ns per halving, holding each direction's level to 0.2 dB still leaves 30 ps; a table of delay against level helps | **5 to 15 ps** |
+| **carrier-phase two-way with a transponder** (est.) | **a few ps**: the comparators are not in the path at all | the same, with the VCXO forwarded by the FPGA |
+
+**The one job rev A does well is carrier-phase transfer.** B transponds through REF OUT to REF IN, and A's VCXO
+then carries the round trip. The precision comes from the carrier, not from rev A's slow comparators. The answer is
+ambiguous by half a carrier period, 96 ps at 5.2 GHz, but a continuous record tracks through that. This is what
+section 13 measures first.
+
+**What rev A has measured, and what it has not.** No time transfer has been run.
+- **The time-transfer test itself was never run.** BRINGUP.md stage 4, step 8 (the FPGA on the link's clock and
+  the two-way exchange) and QPV_TIMING_REVIEW item 17 were left for later: the gateware for the fabric clock from
+  REF OUT was never built.
+- **What was measured** (`bringup/BRINGUP_LOG.md`):
+  - REF OUT: 25 MHz, 1.63 V p-p into 50 ohm, 2.35 ns edges. It also served to measure the VCXO's pull: 78.8
+    ppm/V.
+  - REF IN: the transmit synthesizer locked to a generator at 25 MHz (2.4).
+  - One-way timing over the dishes: 139.6 and 143.0 ns from B's mark to A's comparator, 0.26 to 0.34 ns rms
+    (4.69), and the walk with level (REVB 65). Every one of 5000 events fell within 1.25 ns of A's sampler
+    (4.68).
+  - The T/R switch and the ways to mute (4.54).
+  - The hold: the held phasor walks 0.01 to 2.5 Hz (3.9e), and the modulator's disable pushes the reference
+    (3.9i).
+
+## 13. A measurement to set up
+
+**The referee: the GPSDO comparison board (`~/pcbs/GPSDO-PYNQ-Z2`). Yes, use it.**
+- **It is a DDMTD.** It reads the phase of 10 MHz inputs against each other, with a floor of 0.2 to 0.3 ps at 1 s
+  and about 0.1 ps from 30 to 1000 s (rev B). That is far below everything here.
+- **It is outside the loop.** It reads B's physical output against A's reference, the one thing the exchange
+  cannot see.
+
+Its limits:
+- **10 MHz only.** A 25 MHz input does not make a slow beat against its 10.0012 MHz helper. Each station's FPGA
+  makes its 10 MHz with an MMCM.
+- **Its 1 pps counter is 10 ns.** It names the cycle; the 10 MHz phase gives the picoseconds.
+- **Cables from both stations must reach it.** That suits across a room; bundle the cables so they warm together.
+- **Its inputs take at most 4.1 V p-p** (its HANDBOOK). The rev B module's OUT jacks need a 10 dB pad.
+- **Rev B of the GPSDO board is on the roof campaign.** Its rev A will do if every channel used is in one helper
+  group (its README: "channels differ by group").
+
+**Step 0: the referee's own floor.** One 10 MHz split to every channel to be used, through the cables to be used,
+for an hour.
+
+**Step 1: rev A, carrier phase, FDD as rev A runs today.** It needs one small bitstream: an MMCM from TRIG IN's
+25 MHz to 10 MHz on a free PMOD pin.
+- **Station A.** One LBE-1421 output at 25 MHz goes to A's REF IN (JP201 to REF IN), and its other output, at
+  10 MHz, is referee channel 1 (OUT1 is programmable: `GPSDO_UNITS.md`). A's REF OUT is cabled to A's TRIG IN,
+  and A's 10 MHz goes to channel 3: the round trip.
+- **Station B transponds.** B's REF OUT goes through a tee to its REF IN (JP201 to REF IN) and its TRIG IN. B's
+  10 MHz goes to channel 2: one way.
+- **What to compute.** B's offset is (ch2 - ch1) - (ch3 - ch1)/2: the one way less half the round trip. Watch for
+  steps of 96 ps, half a carrier period at 5.2 GHz, at any re-lock.
+- **Through cables and pads first.** Lengthen the path by 1, 3 and 10 m. Channel 2 moves 5 ns/m and channel 3 10
+  ns/m, but **B's offset must not move.** That is the scheme working.
+- **Then over the air across the room.** Move one station 10 cm and 1 m, have someone walk through the beam, and
+  aim the dishes off and back. B's offset moves by the non-reciprocal part only. Section 4 predicts a few ps with
+  FDD's two carriers.
+- **Heat one board** with a heat gun to 10 °C over its neighbour's temperature: the module's coefficient.
+- **Overnight:** the time deviation of B's offset.
+
+**Step 2: rev A, carrier phase, TDD on one antenna.** Both stations take one carrier and one dish each, behind
+their HMC536 blocks. Rev A's T/R sequencer (`seq_gate.v`: TR_A, LOOP_HOLD, TX_DIS) alternates slots of 10 to 100
+µs, and B's carrier still comes from its VCXO.
+- **What it shows:** whether the walking person's excursions of step 1 vanish, as section 4 predicts.
+- **The risks, all measured on rev A:**
+  - DSOP's push on the reference at every slot (3.9i);
+  - the analog hold's switching at the slot rate;
+  - the 180° ambiguity after long holds (3.9e).
+
+  Short slots keep all three small. Watch for 96 ps steps.
+
+**Step 3: rev B, when built: everything at once.**
+- **Inputs.** The GPSDO's 10 MHz is split to A's REF IN and referee channel 1; its 1 pps goes to A's IN2.
+- **Outputs.** B's OUT1 (the steered 10 MHz) goes through a 10 dB pad to channel 2, and A's OUT1 to channel 3.
+- **What it tests.**
+  - The marks, both ways in TDD through an external switch, at sections 3 and 6's rates.
+  - The exchange's own offset, against the referee's.
+  - Each of section 6's disturbances, done on purpose: a cable lengthened, a fade, a dropout, a heat gun, a person.
+
+  Then set B's 1 pps against A's once on a scope, to name the cycle and the output's constant.
+
