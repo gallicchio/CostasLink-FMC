@@ -732,7 +732,10 @@ def antennas(c):
             c.two("C%d" % b, C(DCB), ant, line)
         c.two("L%d" % b, L(CHOKE, "0402"), ant, rf)
         c.two("C%d" % (b + 1), C("100p"), rf, "GND")
-        c.two("L%d" % (b + 1), L("1u", "1008"), rf, feed)
+        # The transmit feed's 1 uH is not fitted (Jason, Prompt 108, 2026-12-16): through it the transmitter's
+        # +20 dBm reached the feeds' copper at about -31 dB, and the two feeds join through their eFuses, a second
+        # path into the receiver (DESIGN_NOTES 19.11, sim/bias_tee_leak.py). Fit a 1 uH 1008 to use that feed.
+        c.two("L%d" % (b + 1), L("1u", "1008"), rf, feed, dnp=(k == "TX"))
         c.two("C%d" % (b + 2), C("1u", "0603"), feed, "GND")
         c.two("R%d" % b, R("10k"), feed, "GND")
         u = "U%d" % (b + 1)

@@ -2963,3 +2963,13 @@ the feeds are for, what each choke does at DC and at 5.8 GHz, the leak path they
 the costs of leaving them off (no DC up the coax until one is soldered on, a part to buy, the feeds' bring-up test
 deferred, documents), and a third option: leave off only the transmit choke L1301. That removes the strong source
 (the transmitter's +20 dBm) and keeps the receive feed for a masthead LNA. Jason decides.
+
+## Prompt 108 (2026-12-16)
+
+> I'll accept your recommendation.
+
+Answer: L1301, the transmit feed's 1 uH, is not fitted (`gen/blocks2.py` antennas(), `dnp` for the TX side). The
+receive feed's L1351 stays. The schematic's note under U1301 says so; the README's TX antenna row and the bias tee
+paragraph, ORDER_NOTES (spare 1 uH 1008 inductors to buy), BRINGUP (the transmit eFuse tested at C1302), DESIGN_NOTES
+19.11, EVALUATION and HANDOFF are updated. All gates met but C5: DRC clean, parity holds, paste off L1301's pads, the
+BOM and CPL without L1301. No release until Jason says the order is placed.

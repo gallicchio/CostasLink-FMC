@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-16T19:23:06")
+		(date "2026-12-16T21:14:32")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -13262,7 +13262,7 @@
 		)
 		(comp
 			(ref "L1301")
-			(value "1u")
+			(value "1u DNP")
 			(footprint "Inductor_SMD:L_1008_2520Metric")
 			(fields
 				(field
@@ -13286,6 +13286,9 @@
 			(property
 				(name "Sheetfile")
 				(value "tx.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")

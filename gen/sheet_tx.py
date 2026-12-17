@@ -201,7 +201,8 @@ def draw(c):
     mast_feed("U1301", tee, ("C1302", "R1300", "C1305", "R1301", "C1303", "R1302", "C1304"), "MAST_TX_EN",
               "TPS259470A, an eFuse: the DC that goes up the transmit coax to a masthead amplifier, as on the "
               "receive side.\n"
-              "- MAST_TX_EN high closes it; it rests off (100 kohm). FLT_N is shared with the receive feed.")
+              "- MAST_TX_EN high closes it; it rests off (100 kohm). FLT_N is shared with the receive feed.\n"
+              "- L1301 is not fitted: fit a 1 uH 1008 to use this feed (DESIGN_NOTES 19.11).")
     pj = jack("J1300", n_ant[0] + 8 * G, y, face="left")
     W(n_ant, pj)
     # the tap, above the line: 1 kohm off the output, a DC block, the switch

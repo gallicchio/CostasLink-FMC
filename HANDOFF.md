@@ -110,11 +110,11 @@ Start here, then read the files under "Read first".
    - **The order package d8edd77 predates these fixes; Jason has not given it to anyone** (Prompt 106). The order,
      possibly on the morning of 2026-12-17, uses the files of the commit in force then; Jason says when (no GitHub
      release before he does).
-   - **Open for Jason before that order: fit the two 1 uH chokes (L1301, L1351) or not.** Fitted, the antenna
-     feeds work, and the feeds' copper is a second path from TX OUT to RX IN of about -85 dB (median), -55 at worst
-     (DESIGN_NOTES 19.11, `sim/bias_tee_leak.py`). Not fitted, the path is gone and the feeds put no DC on the
-     cables until a 1008 inductor is soldered on. The change is `dnp=True` on the 1 uH in `gen/blocks2.py`
-     antennas() and `tools/final_checks.py`; the model and its rules accept it (tried 2026-12-16).
+   - **Decided (Jason, Prompt 108): L1301, the transmit feed's 1 uH, is not fitted.** Through it the transmitter's
+     +20 dBm reached the feeds' copper at about -31 dB, and the two feeds join through their eFuses: a second path
+     into the receiver (DESIGN_NOTES 19.11, `sim/bias_tee_leak.py`). The receive feed (L1351) stays fitted for a
+     masthead LNA. To use the transmit feed, solder a 1 uH 1008 at L1301 (ORDER_NOTES lists spares to buy) and
+     measure the leak again.
    - Known before the round: no copper layer-number markers on the board (CLAUDE_PCB.md section 5, "Layer
      markers"). Searched on 2026-12-16 (Prompt 100): the routed board has no 10 x 2.2 mm spot clear of tracks, pads
      and vias on all eight layers, even with In4's pours ignored, so they cannot go in without moving copper, and

@@ -79,7 +79,7 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 
 | connector | direction | keep it within |
 |---|---|---|
-| TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when its bias tee is switched on**: no instrument without a DC block then |
+| TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
 | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
 | IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off** (its termination is off then, and the input's clamp takes the current). A pulse more than 3 V past the threshold (50 ohm mode) nudges the threshold for its length (DESIGN_NOTES 8). IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high (2.5 A through its 2 ohm resistor). OUT4 and OUT5 are not wired on ZCU102 J4 |
@@ -109,7 +109,8 @@ an antenna. One software switch turns them all off, for the optics lab.
   figure of its own), and the module's fuse trips at 1.25 A. On the carrier alone it runs on typical figures, with
   no margin once the fan is on; a supply in the jack takes the carrier's 12 V out of the question.
 - **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
-  0.5 A, up its cable, for an amplifier at the dish. That DC comes from the jack alone: two such feeds are more than
+  0.5 A, up its cable, for an amplifier at the dish (the transmit jack's only once L1301, a 1 uH 1008, is soldered
+  on: it is left off, because through it the transmitter's carrier reached the receive side; DESIGN_NOTES 19.11). That DC comes from the jack alone: two such feeds are more than
   any FMC supplies. Without a supply in the jack the feeds stay off.
 - **When a supply is in the jack, it powers everything** and the carrier's 12 V carries nothing. Use 11 to 15 V
   rated for 3 A.

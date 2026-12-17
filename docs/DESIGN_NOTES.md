@@ -2467,5 +2467,9 @@ revision" has every item):
   short copper and a second capacitor with its own via) gains 7 dB in the median; there is no room for that
   second capacitor without moving the 6.8 nH. What removes the path is not fitting the 1 uH (L1301, L1351). The
   feeds then put no DC on the cables until a 1008 inductor is soldered on. The model and its rules accept it
-  (checked 2026-12-16). Jason decides for this order. The bench measures it either way (BRINGUP.md). Next
-  revision: node A's capacitor at the 6.8 nH's pad on wide copper, two in parallel, checked in EM.
+  (checked 2026-12-16). **Decided (Jason, Prompt 108): L1301, the transmit side's, not fitted.** That takes the
+  transmitter's +20 dBm off the feeds' copper, the strong source, and keeps the receive feed for a masthead LNA.
+  The receive feed's copper can still bring other RF on the board into the receive input at the same -31 dB,
+  nothing as strong, not modelled. To use the transmit feed, fit a 1 uH 1008 at L1301 and measure the leak again
+  (BRINGUP.md). Next revision: node A's capacitor at the 6.8 nH's pad on wide copper, two in parallel, checked
+  in EM.

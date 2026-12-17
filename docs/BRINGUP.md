@@ -161,15 +161,14 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. Never above +16 dBm |
 | IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
 | OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while the transmitter is inhibited |
-| DC jack and the mast feeds | a 12 V supply in the jack and a 50 ohm load on each antenna jack through a DC-pass tee: each feed switches on from software, and its eFuse limits at 0.5 A. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and a 24 ohm load on each feed (0.5 A), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
+| DC jack and the mast feeds | a 12 V supply in the jack and a 50 ohm load on the RX antenna jack through a DC-pass tee: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and a 24 ohm load on each feed (0.5 A; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
 | fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low |
 
 - **The self-test path's leak** (DESIGN_NOTES 19.3 and 19.11): the transmitter at full power into a load on TX
   OUT, RX IN terminated, the receiver tuned 500 MHz away, the self-test switch in its detector state. The beat in
   both arms, from the FPGA's FFT, against the noise. The estimate is -51 to -66 dBm at RX IN; 19.3 allows -78. If
   the beat is near the decision margin, again with R801 lifted (on one board): the difference is the self-test
-  path's share. R801 goes back for the self-test below. Then, if L1301 and L1351 are fitted, again with L1351
-  lifted: the mast feeds' share (DESIGN_NOTES 19.11, the bias tees). A board whose feeds are not used can keep
-  them off.
+  path's share. R801 goes back for the self-test below. L1301 is not fitted, which takes the transmitter off the feeds'
+  copper (DESIGN_NOTES 19.11, the bias tees); if it is fitted later for a masthead device, measure again.
 
 Then `docs/EXPERIMENT_SETUP.md` section 2: one module answering itself through its self-test path.
