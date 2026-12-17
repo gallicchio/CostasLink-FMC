@@ -417,31 +417,88 @@ section 13 measures first.
 
 ## 13. A measurement to set up
 
-**The referee: the GPSDO comparison board (`~/pcbs/GPSDO-PYNQ-Z2`). Yes, use it.**
-- **It is a DDMTD.** It reads the phase of 10 MHz inputs against each other, with a floor of 0.2 to 0.3 ps at 1 s
-  and about 0.1 ps from 30 to 1000 s (rev B). That is far below everything here.
-- **It is outside the loop.** It reads B's physical output against A's reference, the one thing the exchange
-  cannot see.
+**The referee: an instrument outside the link that reads B's physical clock against A's reference.** That is the
+one thing the exchange cannot see. Everything in this measurement can run at **25 MHz**:
+- the LBE-1421 makes it;
+- rev A's REF IN wants it;
+- both boards' VCXOs run at it, and rev A's REF OUT carries B's directly;
+- rev B's REF IN takes it.
 
-Its limits:
-- **10 MHz only.** A 25 MHz input does not make a slow beat against its 10.0012 MHz helper. Each station's FPGA
-  makes its 10 MHz with an MMCM.
-- **Its 1 pps counter is 10 ns.** It names the cycle; the 10 MHz phase gives the picoseconds.
-- **Cables from both stations must reach it.** That suits across a room; bundle the cables so they warm together.
-- **Its inputs take at most 4.1 V p-p** (its HANDBOOK). The rev B module's OUT jacks need a 10 dB pad.
-- **Rev B of the GPSDO board is on the roof campaign.** Its rev A will do if every channel used is in one helper
-  group (its README: "channels differ by group").
+**The RFSoC 4x2 (DroneSDR `GPSDO-comparison`) is the better referee here (Prompt 112, Jason's suggestion).**
+- **25 MHz is a run-time change.** The ADCs sample directly and a DDC reads each tone's phase. The NCO frequency
+  is set at run time (`RFSoC-MTS-GPSDO.md` section 8, "Which of these can you change without rebuilding?"), so
+  25 MHz needs no rebuild.
+- **25 MHz suits its inputs better than 10 MHz did.** The baluns (MABA-011118) are rated from 10 MHz, where the
+  10 MHz runs sat on the corner. At 25 MHz the tone is 2.5 times above it, and a given phase noise is 2.5 times
+  less time.
+- **It is quiet at the time scales of the link's changes.** At the 10 MHz fundamental it measured a time deviation
+  of 0.06 ps at 10 ms, 0.24 at 0.1 s and 0.32 at 1 s, outdoors (`GPSDO-PYNQ-Z2/analysis/floor_compare/`). The
+  DDMTD measured 1.5, 0.5 and 0.18 ps. Sways, walkers, re-locks and the exchange's 1 ms updates all happen between
+  10 ms and 1 s.
+- **It runs continuously,** at 1 kHz of phase per channel: 16 h with no gap is demonstrated (`GPSDO-comparison`
+  README 10.6). At 1 s its best measured floor is an Allan deviation of 1.6e-13, at the 9th harmonic, indoors.
+- **Its four channels are enough:**
+  - A's reference;
+  - B's clock, one way;
+  - A's VCXO, the round trip;
+  - one spare.
+- **Levels: its full scale is 0.71 V p-p at the SMA**, and 3.3 V logic straight in sits at its absolute maximum.
+  Pad rev A's REF OUT (1.63 V p-p into 50 ohm) by 10 dB, and the LBE-1421's 3.3 V output by 14 dB.
+- **Its own clock cancels between channels,** but its LMK04828 needs a square-wave reference on CLK IN: any
+  GPSDO's 10 MHz.
+- **The tile matters.** Put the pair that matters most on one ADC tile (A with B, or C with D). How much the
+  tile-to-tile clock adds is GPSDO-PYNQ-Z2's open item F6.
 
-**Step 0: the referee's own floor.** One 10 MHz split to every channel to be used, through the cables to be used,
-for an hour.
+**The GPSDO comparison board (DDMTD) at 25 MHz is a firmware change, not a hardware one.** Nothing in a channel is
+tuned to 10 MHz:
+- the 51 ohm termination with 2k2;
+- the 10 nF coupling;
+- the BAV99 clamp and the 330 ohm;
+- the 74LVC2GU04 squarer with its replica bias;
+- the two 74LVC1G80 flip-flops.
 
-**Step 1: rev A, carrier phase, FDD as rev A runs today.** It needs one small bitstream: an MMCM from TRIG IN's
-25 MHz to 10 MHz on a free PMOD pin.
-- **Station A.** One LBE-1421 output at 25 MHz goes to A's REF IN (JP201 to REF IN), and its other output, at
-  10 MHz, is referee channel 1 (OUT1 is programmable: `GPSDO_UNITS.md`). A's REF OUT is cabled to A's TRIG IN,
-  and A's 10 MHz goes to channel 3: the round trip.
-- **Station B transponds.** B's REF OUT goes through a tee to its REF IN (JP201 to REF IN) and its TRIG IN. B's
-  10 MHz goes to channel 2: one way.
+All of these work at 25 MHz. The 10 MHz lives in four places:
+1. **The Si5351C's settings.** The driver's `Si5351Config(f_helper=25_001_234.4, f_null=25e6, div=32, rev='B')`
+   passes its own checks: PLLA at 800.04 MHz, a 32 + fraction ratio; PLLB at 800 MHz, the null at 25 MHz on an
+   even integer.
+2. **`gen/design.py`'s F_SIGNAL and F_HELPER,** from which the driver's constants are generated. At the same
+   1234.4 Hz beat, one count becomes 1.98 ps instead of 12.34, and the phase wraps at 40 ns.
+3. **The helper clock's constraint** (`create_clock -period 39.998` in `gateware/xdc/pins.xdc`) and the RTL's
+   FREQ_HZ attribute. The logic in the helper's domain is counters and a FIFO, so a rebuild should meet 40 ns
+   easily; it is for a clean timing report.
+4. **The analysis's unwrap,** from the generated WRAP_PS.
+
+The risk is crosstalk. The board's own TCXO, and the null source made from it, are both at 25 MHz. At 25 MHz they
+become co-frequency with the inputs, offset only by the TCXO's error (up to about 62 Hz). Coupling of -60 dB would
+then make a wobble of ±6 ps at that offset. Measure the floor at 25 MHz first, two channels from one source, and
+look for a line at the TCXO's offset; the null channel against any input gives that offset.
+
+The DDMTD keeps its strengths:
+- thirteen channels;
+- a time deviation of 0.05 ps from 10 to 100 s, below the RFSoC's 0.3 ps outdoors.
+
+Its rev B is on the roof campaign, and its rev A will do within one helper group.
+
+**The LBE-1421 does 25 MHz on either output.** By the retailers' specification:
+- OUT1 is programmable from 1 Hz to 800 MHz, or gives 1 pps;
+- OUT2 is programmable from 1 Hz to 1.4 GHz;
+- both are 3.3 V into 50 ohm;
+- it ships set to 10 MHz.
+
+Whether its two outputs hold a fixed phase to each other is not stated. So take everything that must share a phase
+from one output, through a tee.
+
+**Step 0: the referee's own floor.** Split one 25 MHz to every channel to be used, through the cables and pads to be
+used, for an hour.
+
+**Step 1: rev A, carrier phase, FDD as rev A runs today.** No CostasLink gateware is needed: the clocks go straight
+from the jacks to the referee.
+- **The reference.** The LBE-1421's OUT2 is set to 25 MHz and goes through a tee: one side to A's REF IN (JP201 to
+  REF IN, high impedance), the other padded into the referee as channel 1. OUT1 at 10 MHz goes to the RFSoC's CLK
+  IN.
+- **Station A:** its REF OUT, padded, is channel 3: the round trip.
+- **Station B transponds.** Its REF OUT goes through a tee to its own REF IN (JP201 to REF IN) and, padded, to
+  channel 2: one way.
 - **What to compute.** B's offset is (ch2 - ch1) - (ch3 - ch1)/2: the one way less half the round trip. Watch for
   steps of 96 ps, half a carrier period at 5.2 GHz, at any re-lock.
 - **Through cables and pads first.** Lengthen the path by 1, 3 and 10 m. Channel 2 moves 5 ns/m and channel 3 10
@@ -464,12 +521,13 @@ their HMC536 blocks. Rev A's T/R sequencer (`seq_gate.v`: TR_A, LOOP_HOLD, TX_DI
   Short slots keep all three small. Watch for 96 ps steps.
 
 **Step 3: rev B, when built: everything at once.**
-- **Inputs.** The GPSDO's 10 MHz is split to A's REF IN and referee channel 1; its 1 pps goes to A's IN2.
-- **Outputs.** B's OUT1 (the steered 10 MHz) goes through a 10 dB pad to channel 2, and A's OUT1 to channel 3.
+- **Inputs.** The LBE-1421's OUT2 at 25 MHz is teed to A's REF IN and referee channel 1. As a square wave it is
+  the cleanest reference (section 5), and the transmit synthesizer runs at 25 MHz, as on the TCXO. OUT1 gives the
+  1 pps into A's IN2, and the RFSoC's CLK IN takes another GPSDO's 10 MHz.
+- **Outputs.** B's steered 25 MHz leaves on an OUT jack, padded, to channel 2; A's goes to channel 3.
 - **What it tests.**
   - The marks, both ways in TDD through an external switch, at sections 3 and 6's rates.
   - The exchange's own offset, against the referee's.
   - Each of section 6's disturbances, done on purpose: a cable lengthened, a fade, a dropout, a heat gun, a person.
 
   Then set B's 1 pps against A's once on a scope, to name the cycle and the output's constant.
-

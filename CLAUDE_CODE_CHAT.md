@@ -3071,3 +3071,38 @@ Answer: `docs/TIME_TRANSFER.md` sections 10, 12 and 13; `design-reviews/EVALUATI
     excursions should vanish;
   - step 3: rev B with marks, the 10 MHz into REF IN and the 1 pps into IN2, and B's OUT1 against the
     reference.
+
+## Prompt 112 (2026-12-17)
+
+> Your day,  "It takes only 10 MHz". Check if this is a hardware limitation or if a firmware change could do 25 MHz also.  The LBE-1421 units should be able to do 25 MHz, but check that
+
+> Sorry, I meant to say that you say....
+
+> Certainly the RFSoC 4x2 method of GPSDO compassion would work, and probably work even better at 25 MHz. Maybe that's the way to go.
+
+> Check $HOME/DroneSDR/GPSDO something
+
+Answer: `docs/TIME_TRANSFER.md` section 13 rewritten around 25 MHz.
+- **"10 MHz only" was wrong as a hardware statement.** The GPSDO-PYNQ-Z2 board's channel has nothing tuned to 10
+  MHz (51R and 2k2, 10 nF, BAV99, 330R, 74LVC2GU04 with replica bias, 74LVC1G80s). 10 MHz lives in four places:
+  - the Si5351C's settings (`Si5351Config(f_helper=25_001_234.4, f_null=25e6, div=32, rev='B')` passes the
+    driver's checks);
+  - `gen/design.py`'s F_SIGNAL and F_HELPER, and the constants generated from them (1.98 ps a count, a 40 ns
+    wrap);
+  - the helper's XDC period and the RTL's FREQ_HZ;
+  - the analysis's unwrap.
+
+  The risk is crosstalk: the board's own 25 MHz TCXO and the null become co-frequency with the inputs. Measure the
+  floor at 25 MHz first.
+- **The LBE-1421 does 25 MHz on either output.** By the retailers' specification, OUT1 goes from 1 Hz to 800 MHz
+  or gives 1 pps, and OUT2 from 1 Hz to 1.4 GHz. It ships at 10 MHz.
+- **The RFSoC 4x2 is the better referee for this job, as Jason suggested.** From `~/DroneSDR/GPSDO-comparison`:
+  - the NCO is set at run time, so 25 MHz needs no rebuild;
+  - 25 MHz is 2.5 times above the baluns' 10 MHz corner;
+  - its time deviation is 0.06 to 0.32 ps from 10 ms to 1 s, against the DDMTD's 1.5 to 0.18, and the link's
+    changes happen in that range;
+  - it runs continuously at 1 kHz;
+  - its four channels are enough;
+  - full scale is 0.71 V p-p, so pad REF OUT by 10 dB and 3.3 V logic by 14 dB.
+- **Step 1 now needs no CostasLink gateware.** Rev A's REF OUTs go straight to the referee at 25 MHz: the LBE's
+  OUT2 is teed to A's REF IN and channel 1, B transponds through a tee, and A's REF OUT is the round trip.
