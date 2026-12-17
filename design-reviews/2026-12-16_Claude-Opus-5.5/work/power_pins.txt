@@ -1,0 +1,339 @@
+AD8317  [U790]
+    VPOS_7         power_in   3V3_A
+    COMM_2         power_in   GND
+    EPAD_9         power_in   GND
+    VOUT_5         passive    TXDET_V
+    VSET_4         passive    TXDET_V
+AD8317  [U840]
+    VPOS_7         power_in   3V3_A
+    COMM_2         power_in   GND
+    EPAD_9         power_in   GND
+    VOUT_5         passive    RXDET_V
+    VSET_4         passive    RXDET_V
+AD9251-80  [U910]
+    AVDD_49        power_in   1V8_ADC
+    AVDD_50        power_in   1V8_ADC
+    AVDD_53        power_in   1V8_ADC
+    AVDD_54        power_in   1V8_ADC
+    AVDD_59        power_in   1V8_ADC
+    AVDD_60        power_in   1V8_ADC
+    AVDD_63        power_in   1V8_ADC
+    AVDD_64        power_in   1V8_ADC
+    VIN-A_52       passive    ADC_AN
+    VIN+A_51       passive    ADC_AP
+    VIN-B_61       passive    ADC_BN
+    VIN+B_62       passive    ADC_BP
+    RBIAS_58       passive    ADC_RBIAS
+    VCM_57         passive    ADC_VCM
+    VREF_55        passive    ADC_VREF
+    GND_65         power_in   GND
+    DRVDD_10       power_in   VADJ
+    DRVDD_19       power_in   VADJ
+    DRVDD_28       power_in   VADJ
+    DRVDD_37       power_in   VADJ
+ADL5375-05  [U740]
+    VPS1_18        power_in   5V0_TX
+    VPS2_24        power_in   5V0_TX
+    COMM_11        power_in   GND
+    COMM_12        power_in   GND
+    COMM_14        power_in   GND
+    COMM_17        power_in   GND
+    COMM_19        power_in   GND
+    COMM_2         power_in   GND
+    COMM_20        power_in   GND
+    COMM_23        power_in   GND
+    COMM_5         power_in   GND
+    COMM_8         power_in   GND
+    EP_25          power_in   GND
+ADL5380  [U850]
+    VCC1_6         power_in   5V0_RX
+    VCC2_13        power_in   5V0_RX
+    VCC3_24        power_in   5V0_RX
+    EP_25          power_in   GND
+    GND1_2         power_in   GND
+    GND1_5         power_in   GND
+    GND2_14        power_in   GND
+    GND2_17        power_in   GND
+    GND3_1         power_in   GND
+    GND3_18        power_in   GND
+    GND3_20        power_in   GND
+    GND3_23        power_in   GND
+    GND4_11        power_in   GND
+    GND4_8         power_in   GND
+ADS7953  [U1220]
+    +VA_21         power_in   3V3_A
+    +VA_32         power_in   3V3_A
+    +VBD_28        power_in   3V3_D
+    AGND_1         power_in   GND
+    AGND_22        power_in   GND
+    BDGND_27       power_in   GND
+    EP_33          power_in   GND
+AO3400A  [Q650 Q1000 Q1001 Q1002 Q1010 Q1020 Q1021 Q1022 Q1030 Q1040 Q1041 Q1042 Q1050 Q1060]
+CDCLVD1204  [U640]
+    VCC_5          power_in   2V5
+    EP_17          power_in   GND
+    GND_1          power_in   GND
+    VAC_REF_8      passive    VAC_REF
+DAC60508Z  [U930 U931 U932]
+    VIO_16         power_in   3V3_D
+    VDD_7          power_in   5V0_A
+    EP_17          power_in   GND
+    GND_6          power_in   GND
+DAC8551  [U620]
+    VDD_1          power_in   3V3_A
+    GND_8          power_in   GND
+    VFB_3          passive    VC_DAC
+    VOUT_4         passive    VC_DAC
+    VREF_2         passive    VREF_VC
+LM27761  [U340]
+    VIN_1          power_in   3V8_IN_NEG
+    VFB_5          passive    FB_N2V5
+    EP_9           power_in   GND
+    GND_2          power_in   GND
+    VOUT_4         power_out  N2V5
+LMG1025-Q1  [U1101 U1111 U1121 U1131 U1141 U1151]
+    VDD_3          power_in   5V0_OUT
+    GND_2          power_in   GND
+    Thermal_Pad_7  power_in   GND
+M24C02-W  [U101]
+    VCC_8          power_in   3P3VAUX
+    VSS_4          power_in   GND
+MAX2871  [U500]
+    VCC_CP_6       power_in   3V3_PLL_RX
+    VCC_DIG_28     power_in   3V3_PLL_RX
+    VCC_PLL_10     power_in   3V3_PLL_RX
+    VCC_RF_16      power_in   3V3_PLL_RX
+    VCC_SD_32      power_in   3V3_PLL_RX
+    VCC_VCO_17     power_in   3V3_PLL_RX
+    BIAS_FILT_23   passive    BF_RX
+    EP_33          power_in   GND
+    GND_CP_8       power_in   GND
+    GND_DIG_27     power_in   GND
+    GND_PLL_9      power_in   GND
+    GND_RF_11      power_in   GND
+    GND_SD_31      power_in   GND
+    GND_TUNE_21    power_in   GND
+    GND_VCO_18     power_in   GND
+MAX2871  [U520]
+    VCC_CP_6       power_in   3V3_PLL_TX
+    VCC_DIG_28     power_in   3V3_PLL_TX
+    VCC_PLL_10     power_in   3V3_PLL_TX
+    VCC_RF_16      power_in   3V3_PLL_TX
+    VCC_SD_32      power_in   3V3_PLL_TX
+    VCC_VCO_17     power_in   3V3_PLL_TX
+    BIAS_FILT_23   passive    BF_TX
+    EP_33          power_in   GND
+    GND_CP_8       power_in   GND
+    GND_DIG_27     power_in   GND
+    GND_PLL_9      power_in   GND
+    GND_RF_11      power_in   GND
+    GND_SD_31      power_in   GND
+    GND_TUNE_21    power_in   GND
+    GND_VCO_18     power_in   GND
+OPA2388  [U635]
+    V+_8           power_in   3V3_A
+    V-_4           power_in   GND
+OPA2388  [U652 U1001 U1021 U1041 U1061]
+    V+_8           power_in   2V5
+    V-_4           power_in   N2V5
+PE43711  [U750]
+    VDD_2          power_in   3V3_PLL_TX
+    GND_10         power_in   GND
+    GND_11         power_in   GND
+    GND_12         power_in   GND
+    GND_13         power_in   GND
+    GND_15         power_in   GND
+    GND_25         power_in   GND
+    GND_4          power_in   GND
+    GND_6          power_in   GND
+    GND_7          power_in   GND
+    GND_8          power_in   GND
+    GND_9          power_in   GND
+PE43711  [U820]
+    VDD_2          power_in   3V3_A
+    GND_10         power_in   GND
+    GND_11         power_in   GND
+    GND_12         power_in   GND
+    GND_13         power_in   GND
+    GND_15         power_in   GND
+    GND_25         power_in   GND
+    GND_4          power_in   GND
+    GND_6          power_in   GND
+    GND_7          power_in   GND
+    GND_8          power_in   GND
+    GND_9          power_in   GND
+PMA3-83LN+  [U760]
+    Ground_13      power_in   GND
+    RF-OUT_&_DC-IN_8 power_in   TX_D_OUT
+PMA3-83LN+  [U810]
+    Ground_13      power_in   GND
+    RF-OUT_&_DC-IN_8 power_in   RX_L_OUT
+PMA3-83LN+  [U830]
+    Ground_13      power_in   GND
+    RF-OUT_&_DC-IN_8 power_in   RX_G_OUT
+PMA3-83MP+  [U770]
+    Ground_13      power_in   GND
+    RF-OUT_&_VDD_8 power_in   TX_P_OUT
+SKY13370-374LF  [U780]
+    GND_5          power_in   GND
+    GND_7          power_in   GND
+    V1_1           input      ST_V1
+    V2_3           input      ST_V2
+SN65LVDT2  [U651]
+    VCC_1          power_in   3V3_A
+    GND_2          power_in   GND
+SN74AXC1T45  [U405 U407 U1100 U1110 U1120 U1130 U1140 U1150]
+    VCCB_6         power_in   3V3_D
+    GND_2          power_in   GND
+    VCCA_1         power_in   VADJ
+SN74AXC8T245  [U400]
+    VCCB_23        power_in   3V3_D
+    VCCB_24        power_in   3V3_D
+    GND_12         power_in   GND
+    GND_13         power_in   GND
+    VCCA_1         power_in   VADJ
+SN74LVC138A  [U402]
+    VCC_16         power_in   3V3_D
+    GND_8          power_in   GND
+SN74LVC1G06  [U401 U795 U1210]
+    VCC_5          power_in   3V3_D
+    GND_3          power_in   GND
+SN74LVC1G17-Q1  [U615]
+    VCC_5          power_in   3V3_PLL_RX
+    GND_3          power_in   GND
+SN74LVC1G17-Q1  [U665]
+    VCC_5          power_in   3V3_PLL_TX
+    GND_3          power_in   GND
+SN74LVC1G17-Q1  [U670]
+    VCC_5          power_in   3V3_A
+    GND_3          power_in   GND
+SN74LVC1G3157  [U660]
+    VCC_5          power_in   3V3_PLL_TX
+    GND_2          power_in   GND
+SN74LVC2G04  [U403]
+    VCC_5          power_in   3V3_D
+    GND_2          power_in   GND
+TCA4307  [U1205]
+    VCC_8          power_in   3P3VAUX
+    GND_4          power_in   GND
+TCA6408A  [U1200 U1201]
+    VCCI_15        power_in   3V3_D
+    VCCP_14        power_in   3V3_D
+    GND_6          power_in   GND
+TCA9555  [U1202]
+    VCC_21         power_in   3V3_D
+    GND_9          power_in   GND
+THS4541  [U860]
+    Vs+_10         power_in   5V0_A
+    Vs-_5          power_in   GND
+    Vocm_7         passive    I_VOCM
+THS4541  [U870]
+    Vs+_10         power_in   5V0_A
+    Vs-_5          power_in   GND
+    Vocm_7         passive    Q_VOCM
+TLV3801  [U650 U1000 U1010 U1020 U1030 U1040 U1050 U1060]
+    VCC_6          power_in   2V5
+    VCC_7          power_in   2V5
+    GND_2          power_in   GND
+    VEE_3          power_in   N2V5
+TLV3801  [U900 U901 U902 U903 U904 U905 U906 U907 U908]
+    VCC_6          power_in   3V3_CMP
+    VCC_7          power_in   3V3_CMP
+    GND_2          power_in   GND
+    VEE_3          power_in   GND
+TPS259470A  [U200]
+    IN_5           power_in   12P0V
+    OUT_6          power_in   12V_BUS
+    DVDT_7         passive    DVDT_20
+    GND_8          power_in   GND
+TPS259470A  [U350]
+    OUT_6          power_in   12V_BUS
+    DVDT_7         passive    DVDT_35
+    GND_8          power_in   GND
+    IN_5           power_in   JACK_IN
+TPS259470A  [U1301]
+    DVDT_7         passive    DVDT_MTX
+    GND_8          power_in   GND
+    IN_5           power_in   JACK_IN
+    OUT_6          power_in   MTX_FEED
+TPS259470A  [U1351]
+    DVDT_7         passive    DVDT_MRX
+    GND_8          power_in   GND
+    IN_5           power_in   JACK_IN
+    OUT_6          power_in   MRX_FEED
+TPS259470A  [U1400]
+    IN_5           power_in   12V_BUS
+    DVDT_7         passive    DVDT_FAN
+    OUT_6          power_in   FAN_12V
+    GND_8          power_in   GND
+TPS62933F  [U320]
+    VIN_3          power_in   12V_BUS
+    GND_4          power_in   GND
+    SW_5           power_out  SW_5V5
+TPS62933F  [U330]
+    VIN_3          power_in   12V_BUS
+    GND_4          power_in   GND
+    SW_5           power_out  SW_3V8
+TPS7A2018  [U310]
+    OUT_5          power_out  1V8_ADC
+    IN_1           power_in   3V8_IN_ADC
+    GND_2          power_in   GND
+TPS7A2033  [U260]
+    OUT_5          power_out  3V3_PLL_RX
+    IN_1           power_in   3V8_IN_PLL_RX
+    GND_2          power_in   GND
+TPS7A2033  [U270]
+    OUT_5          power_out  3V3_PLL_TX
+    IN_1           power_in   3V8_IN_PLL_TX
+    GND_2          power_in   GND
+TPS7A2033  [U280]
+    OUT_5          power_out  3V3_A
+    IN_1           power_in   3V8_IN_A
+    GND_2          power_in   GND
+TPS7A2033  [U290]
+    OUT_5          power_out  3V3_D
+    IN_1           power_in   3V8_IN_D
+    GND_2          power_in   GND
+TPS7A2033  [U300]
+    OUT_5          power_out  3V3_CMP
+    IN_1           power_in   3V8_IN_CMP
+    GND_2          power_in   GND
+TPS7A4700  [U210]
+    IN_15          power_in   12V_PA
+    IN_16          power_in   12V_PA
+    OUT_1          power_out  8V0_PA
+    EP_21          power_in   GND
+    GND_7          power_in   GND
+TPS7A9401  [U220]
+    OUT_9          power_out  5V0_RX
+    IN_1           power_in   5V5_IN_RX
+    IN_2           power_in   5V5_IN_RX
+    EP_11          power_in   GND
+    GND_6          power_in   GND
+TPS7A9401  [U230]
+    OUT_9          power_out  5V0_TX
+    IN_1           power_in   5V5_IN_TX
+    IN_2           power_in   5V5_IN_TX
+    EP_11          power_in   GND
+    GND_6          power_in   GND
+TPS7A9401  [U240]
+    OUT_9          power_out  5V0_A
+    IN_1           power_in   5V5_IN_A
+    IN_2           power_in   5V5_IN_A
+    EP_11          power_in   GND
+    GND_6          power_in   GND
+TPS7A9401  [U250]
+    OUT_9          power_out  2V5
+    IN_1           power_in   3V8_IN_2V5
+    IN_2           power_in   3V8_IN_2V5
+    EP_11          power_in   GND
+    GND_6          power_in   GND
+TPS7A9401  [U1160]
+    OUT_9          power_out  5V0_OUT
+    IN_1           power_in   5V5_IN_OUT
+    IN_2           power_in   5V5_IN_OUT
+    EP_11          power_in   GND
+    GND_6          power_in   GND
+TS5A3159A  [U630 U638]
+    V+_5           power_in   3V3_A
+    GND_2          power_in   GND
