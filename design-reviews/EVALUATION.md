@@ -16,8 +16,12 @@ commit f66d640, at the highest reasoning effort the model accepts:
 | Kimi K3.1 Pro | kimi-k3.1-pro | max | 16:34 | 17:26 | 52 min (200 min of model time, in parallel helpers) | 8544 | 1 | 342.6 M (338.7 M cached) / 0.99 M |
 | Claude Opus 5.5 (the author) | in its own session | | 16:34 | 16:44 | 10 min | (the Claude Code session) | | |
 
-The four outside runs used 16,966 AI credits together, and the account's monthly quota ran out at 17:41 with
-two of them still working.
+The four outside runs used 16,966 AI credits together, about $170 at GitHub's $0.01 a credit. The plan's 7,000
+included credits ran out first, then the account's additional-usage budget, at 17:41, with two runs still working
+("You have exceeded your monthly quota"). GitHub's usage page for December agrees with the usage files within 1 %
+for each model: Kimi 8,549, Astra 4,555, Grok 2,282, Carbon 1,580. Astra's context summaries ran on GPT-6 Luna
+(31 credits), listed under Luna there. On that page the column "Included usage" is each model's whole use in
+dollars, included and additional together; it sums to the $170.
 
 ## The criteria
 
@@ -159,8 +163,10 @@ One board and one round: weak evidence, but the spread is wide.
   did, but at 8,544 credits and with severities that need re-grading.
 - **Grok 4.7 as the cheap third.** Accurate and well calibrated, but it missed both major faults.
 - **Gemini 4 Carbon: not again until it is tested alone**, with the rule below, on a smaller job.
-- **Budget the quota.** The four in parallel spent 16,966 credits in 67 minutes and exhausted the month. Run two
-  at a time, Astra first, and check the account's remaining credits before starting.
+- **Budget the credits.** The four in parallel spent 16,966 credits (about $170) in 67 minutes: the plan's month
+  and the additional budget. A month of the plan, 7,000 credits, holds one Astra run (about 4,600, $46) or Astra
+  and Grok (about 6,900); Kimi alone (about 8,500, $85) goes past it. Run two at a time, Astra first, and check the
+  account's remaining credits before starting.
 - **The brief now says it louder:** write each verified finding into REPORT.md at once; a run can end at any moment.
 - **The author's own review is not a substitute.** It trusted the gates' summaries; run the gates and read
   their numbers, and check that every gate rejects NaN and parts outside its model.

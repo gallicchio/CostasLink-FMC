@@ -2973,3 +2973,21 @@ receive feed's L1351 stays. The schematic's note under U1301 says so; the README
 paragraph, ORDER_NOTES (spare 1 uH 1008 inductors to buy), BRINGUP (the transmit eFuse tested at C1302), DESIGN_NOTES
 19.11, EVALUATION and HANDOFF are updated. All gates met but C5: DRC clean, parity holds, paste off L1301's pads, the
 BOM and CPL without L1301. No release until Jason says the order is placed.
+
+## Prompt 109 (2026-12-16)
+
+> The cost for the other models run in the design review was $170 "Gross amount" and $100 billed. I'm not sure
+> what's going on there. I've attached a screenshot of the AI usage, which was all from the design review today.
+
+(The screenshot: GitHub's AI usage page for December 2026, Copilot Pro Plus, 7,000 of 7,000 included credits and
+$100.00 of a $100 additional-usage budget used, with a table by model.)
+
+> The text on the bottom, which got cut off, says "Each GitHub AI credit costs $0.01."
+
+Answer: the bill adds up. The runs used 17,000 credits on GitHub's count (16,966 in the usage files), $170 at
+$0.01. The first 7,000 ($70) are the plan's monthly allowance; the other 10,000 ($100) are additional usage, which
+stopped at the $100 budget and ended Astra's and Carbon's runs at 17:41. The page's column "Included usage" is
+each model's whole use in dollars and sums to the $170: Kimi $85.49, Astra $45.55 (plus $0.31 for its context
+summaries on GPT-6 Luna), Grok $22.82, Carbon $15.80, the smoke tests $0.03. Nothing more can run on Copilot
+until the reset on 2027-01-01 unless the budget is raised. EVALUATION.md and CLAUDE_PCB.md now give the cost in
+dollars and how the plan and the budget are spent.
