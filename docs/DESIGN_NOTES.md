@@ -2453,7 +2453,19 @@ revision" has every item):
   in its detector state, then again with R801 lifted). If the beat nears the decision margin, R801 comes off for link
   runs and goes back for calibration. Software sets the switch's state whenever the transmitter is on: "00" is
   undefined (sky13370.txt L262). Next revision: a switched, terminated injection at the receive end.
-- **The 1 uH chokes' cold ends** (L1301.2, L1351.2; Kimi RF-04): the 100 pF at the 6.8 nH's cold end is the feed's
-  RF bypass. The 1 uH's own cold end has only the eFuse's 1 uF, 22 and 15 mm of copper away, beside the supply
-  pours on In5 and In2. The leak is not computed and is smaller than the self-test path's. Bench: a 10 pF 0402 from the
-  choke's cold pad to the ground pour (mask scraped), rev A's rework. Next revision: that capacitor placed.
+- **The bias tees and the mast feeds' copper** (Kimi RF-04; Prompt 106, `sim/bias_tee_leak.py`). Round 1 noted
+  that the 1 uH chokes' cold ends (L1301.2, L1351.2) have no RF bypass, and this section first proposed a 10 pF
+  there. That would not help. The 1 uH is a molded power inductor: in the band, far above its self-resonance, it
+  is a lossy capacitor of about 0.3 to 1.5 pF and isolates almost nothing. A capacitor at its cold end, with the
+  0.6 to 1.4 nH its pads and via add, resonates with it: the model puts the change at 0.5 dB better in the median
+  and worse in about a third of the cases, by up to 16 dB. The tee's isolation is the 6.8 nH against the 100 pF
+  at node A (C1301, C1351). That capacitor hangs on the node by 1.2 mm of 0.10 to 0.15 mm track, about 1.0 to
+  1.3 nH with its own ESL: about j40 ohm in the band. As routed, the line's carrier reaches the feed's copper at
+  -15 to -48 dB (median -31) across the parts' unknowns. The feeds join through the two eFuses and JACK_IN, which
+  are only partly opaque at 5.8 GHz, so this is a second path from TX OUT to RX IN: about -85 dB at the median,
+  and -55 with both tees at their worst, the same order as the self-test path's. Halving node A's inductance (wide,
+  short copper and a second capacitor with its own via) gains 7 dB in the median; there is no room for that
+  second capacitor without moving the 6.8 nH. What removes the path is not fitting the 1 uH (L1301, L1351). The
+  feeds then put no DC on the cables until a 1008 inductor is soldered on. The model and its rules accept it
+  (checked 2026-12-16). Jason decides for this order. The bench measures it either way (BRINGUP.md). Next
+  revision: node A's capacitor at the 6.8 nH's pad on wide copper, two in parallel, checked in EM.

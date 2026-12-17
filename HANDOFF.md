@@ -107,11 +107,14 @@ Start here, then read the files under "Read first".
      The rest is noted for the next revision in `design-reviews/EVALUATION.md` "Left for the next revision" and
      DESIGN_NOTES 19.11; the largest is the self-test path's isolation (62 to 86 dB against 100), measured at
      bring-up.
-   - **The package Jason gave the collaborator (d8edd77) predates these fixes.** If that order is not placed, send
-     the new one. If it is, the resistor values can be changed by hand at bring-up (R223, R233, R243, R253, R1163,
-     R1401, all 0402). The PA's vias cannot be added: on that board its lead is 93 C at 2 m/s and 88 C at 3 m/s
-     (rated 85 C), so run it with the fan at full speed close by, watch its thermistor, and consider its bias (R771 /
-     R772, DESIGN_NOTES S1). Its jack diode has bare pads: keep the mast feeds light and feel D350.
+   - **The order package d8edd77 predates these fixes; Jason has not given it to anyone** (Prompt 106). The order,
+     possibly on the morning of 2026-12-17, uses the files of the commit in force then; Jason says when (no GitHub
+     release before he does).
+   - **Open for Jason before that order: fit the two 1 uH chokes (L1301, L1351) or not.** Fitted, the antenna
+     feeds work, and the feeds' copper is a second path from TX OUT to RX IN of about -85 dB (median), -55 at worst
+     (DESIGN_NOTES 19.11, `sim/bias_tee_leak.py`). Not fitted, the path is gone and the feeds put no DC on the
+     cables until a 1008 inductor is soldered on. The change is `dnp=True` on the 1 uH in `gen/blocks2.py`
+     antennas() and `tools/final_checks.py`; the model and its rules accept it (tried 2026-12-16).
    - Known before the round: no copper layer-number markers on the board (CLAUDE_PCB.md section 5, "Layer
      markers"). Searched on 2026-12-16 (Prompt 100): the routed board has no 10 x 2.2 mm spot clear of tracks, pads
      and vias on all eight layers, even with In4's pours ignored, so they cannot go in without moving copper, and

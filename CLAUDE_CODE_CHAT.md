@@ -2928,3 +2928,28 @@ Answer:
 - All gates pass but C5, as before. The package Jason gave the collaborator (d8edd77) predates these fixes:
   HANDOFF item 0 says what to do if that order was placed. No GitHub release until Jason says so.
 - The Copilot quota for the month is spent.
+
+## Prompt 106 (2026-12-16)
+
+> What are the implications for leaving the The antenna feeds' 1 µH chokes with no RF bypass at their cold ends? We couldn't order until tomorrow morning anyway, so if it can be fixed by then and checked, do it. I didn't give the collaboration anything yet. That might happen tomorrow morning. No need to make a release until we order the board. I'll let you know.
+
+Answer:
+
+- **The capacitor I proposed at the 1 uH's cold end would not help, and is not added.** `sim/bias_tee_leak.py`
+  models the tee over the parts' unknowns (72 cases). In the band the molded 1 uH is a lossy capacitor of under
+  2 pF and isolates almost nothing; a capacitor behind it, with its pads' and via's 0.6 to 1.4 nH, resonates with it.
+  The median was unchanged, and a third of the cases were worse, by up to 16 dB. Earlier answers listed it as a
+  fix; DESIGN_NOTES 19.11 and EVALUATION.md are corrected.
+- **The implication of the tee as laid:** its isolation is the 6.8 nH against the 100 pF at node A, which hangs on
+  1.2 mm of 0.10 mm track (about j40 ohm in the band). The transmit carrier reaches the feed's copper at -15 to
+  -48 dB of the line's power (median -31). The two feeds are joined through their eFuses and JACK_IN, so this is a
+  second path from TX OUT to RX IN: about -85 dB at the median, -55 with both tees at their worst. That is the same
+  order as the self-test path, against the board's 100 dB. It does not change the chains' gain (the 6.8 nH is
+  500 to 2000 ohm in the band).
+- **What would help:** halving node A's inductance gains 7 dB in the median, but there is no room for a second
+  capacitor without moving the 6.8 nH, and the gain is small. What removes the path is not fitting the two 1 uH
+  chokes (L1301, L1351). The feeds then put no DC on the cables until a 1008 inductor is soldered on. That is a
+  feature decision, so it is asked rather than done. The model and its rules accept it (build.py, tried and put
+  back). HANDOFF item 0 says how to make the change.
+- **Bench:** BRINGUP's leak measurement now separates the feeds' share (L1351 lifted).
+- **The collaborator and the release:** HANDOFF corrected (nothing given yet; no release until Jason says).

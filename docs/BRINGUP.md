@@ -168,6 +168,8 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
   OUT, RX IN terminated, the receiver tuned 500 MHz away, the self-test switch in its detector state. The beat in
   both arms, from the FPGA's FFT, against the noise. The estimate is -51 to -66 dBm at RX IN; 19.3 allows -78. If
   the beat is near the decision margin, again with R801 lifted (on one board): the difference is the self-test
-  path's share. R801 goes back for the self-test below.
+  path's share. R801 goes back for the self-test below. Then, if L1301 and L1351 are fitted, again with L1351
+  lifted: the mast feeds' share (DESIGN_NOTES 19.11, the bias tees). A board whose feeds are not used can keep
+  them off.
 
 Then `docs/EXPERIMENT_SETUP.md` section 2: one module answering itself through its self-test path.

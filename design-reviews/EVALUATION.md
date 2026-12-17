@@ -175,7 +175,7 @@ order" items on the board and in the netlist. "Done" means changed in this commi
 |---|---|---|
 | **(new) the DC jack's diode D350** | **true, major**: found while checking Kimi's G1-1. Bare SMA pads with 0.2 mm tracks (`copper.HEAVY` asks 1.2 and 1.0 mm). 2.5 A through the jack (the card and both mast feeds) is 1.25 W, against the sheet's 70 C/W on 5 x 5 mm pads and its 125 C junction. No gate saw it: the model gives the jack's path no current | **done**: pours of JACK_IN and 12V_JACK on B.Cu at its pads (`tools/hand_repair.py` 10); bring-up measures it with both feeds loaded |
 | Astra R1, Kimi B3-1 (with B3-2) | **true, major**: the self-test branch (R775, U780 off, ST_LINE, R801) gives 62 to 86 dB from TX OUT to RX IN against the board's 100 dB (DESIGN_NOTES 19.3), behind the external filter | noted (DESIGN_NOTES 19.11): the path is the calibration method; bench measurement; R801 lifted for link runs if needed; software defines the switch's state; next revision a switched, terminated injection |
-| Kimi RF-04 | partly true: the matching parts' 1.6 mm stubs cost 0.01 to 0.25 dB; the 1 uH chokes' cold ends have no RF bypass for 22 and 15 mm | noted: bench bodge (10 pF 0402); next revision places it |
+| Kimi RF-04 | partly true: the matching parts' 1.6 mm stubs cost 0.01 to 0.25 dB. The 1 uH chokes' cold ends have no bypass, but the remedy proposed (a capacitor there) would not help: in the band the molded 1 uH is a lossy sub-pF capacitor, and a capacitor at its cold end resonates with it (`sim/bias_tee_leak.py`, Prompt 106). The real weakness is node A's 100 pF on 1.2 mm of 0.10 mm track: the feed's copper gets the carrier at -15 to -48 dB, a second TX-to-RX path of about -85 dB median | the 1 uH not fitted removes the path (Jason's decision for this order); bench measurement; next revision: node A's capacitor on wide copper, two in parallel |
 | Kimi RF-05 | true as a tool fault (the extraction does not fail on unreferenced copper); effect under 0.08 dB | next revision (tool) |
 | Kimi RF-01 | **false**: compared the 4-step span with the 1 Vpp reference | none |
 | Kimi RF-02, RF-03 | known (C5; S6 and TO_FETCH 20) | none |
@@ -225,8 +225,9 @@ Fixed (DESIGN_NOTES 19.11 has the details): the PA's paddle vias and the thermal
 power-good thresholds; the fan's ILM; no paste on DNP parts; `final_checks.py`'s exit status and the release's code
 check; the documents above.
 
-Left for the next revision: the self-test path's isolation (a switched, terminated injection); a 10 pF at each 1
-uH choke's cold end; the model to carry the jack's current (so that rail_drop and widen_heavy judge 12V_JACK,
+Left for the next revision: the self-test path's isolation (a switched, terminated injection); the bias tees'
+node A (the 100 pF on wide copper at the 6.8 nH's pad, two in parallel, checked in EM; meanwhile the 1 uH can be
+left off where a feed is not used); the model to carry the jack's current (so that rail_drop and widen_heavy judge 12V_JACK,
 JACK_IN and the feeds), and the router to lay `copper.HEAVY`'s widths; ADS7953 VBD and VA sequencing (Grok F3);
 the mast feeds' OVLO (Kimi P3); REF OUT's short (Kimi IO-06); the comparators' rail with VADJ off (Astra P3); a
 TVS at the input jacks; the transmit legs' overshoot (E2-1); the bead pads as sources in rail_drop (Astra P8); the
