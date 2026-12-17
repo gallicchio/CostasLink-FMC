@@ -15,6 +15,19 @@ The date orders the rounds: a second round is a later date, not a suffix.
 
 ## Starting a reviewer
 
+With GitHub's Copilot CLI (installed on bell, logged in once with `copilot login`):
+
+```
+design-reviews/start_reviewer.sh <Copilot model id> <Model-Version> [reasoning effort]
+```
+
+The script:
+- makes the directory and tells the model its name;
+- runs it detached, at nice 19, in Copilot's sandbox, which lets its shell commands write only in that directory;
+- keeps its transcript and usage (premium requests, tokens) in `_runs/`, which is git-ignored.
+
+By hand, in any other agent:
+
 1. Start the model as an agent on bell, in `~/pcbs/CostasLink-FMC`, with a shell and file access.
 2. Tell it its own model name and version. Reviewers have signed with another model's name before, so a
    directory is renamed by what was run, not by what the report says.

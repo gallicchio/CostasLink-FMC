@@ -23,7 +23,10 @@ reviews. `design-reviews/README.md` indexes the rounds.
    - letters, digits, dots, hyphens and underscores only;
    - use the name and version that the person who started you gave you. If you were not told, write what you
      believe you are, and say in `RUN.md` that it was not confirmed;
-   - if the directory exists already, add `_r2`, `_r3` and so on. Never write into a directory you did not make.
+   - if the directory exists already, add `_r2`, `_r3` and so on. Never write into a directory you did not make,
+     unless the person who started you made it for you and named it in your instructions: then it is yours, and you
+     skip this step (`design-reviews/start_reviewer.sh` does that, and runs you in a sandbox in which it is the only
+     place you can write).
 2. **Write `RUN.md` first:**
    - your model's name and version, and how you know them;
    - the program that runs you, and any setting you know, such as the reasoning effort;

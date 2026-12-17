@@ -2839,3 +2839,18 @@ Answer:
   - the older GPT-6 models;
   - Neon: Carbon's lab again;
   - the Claude models: the author's lab.
+
+## Prompt 103 (2026-12-16)
+
+> Yes, install GitHub's Copilot CLI on bell with npm. Let me know how to log in to my account through an ssh terminal. Then I'll have to start the review as you suggested with GPT-6.3 Astra, Gemini 4 Carbon, Grok 4.7, and Kimi K3.1 Pro. I'd rather spend tokens to get a working board. I'll want you to evaluate the quality of each review so that for other boards, maybe I'll only have fewer other LLMs do the review.
+
+Answer, so far:
+- **Installed:** GitHub Copilot CLI 1.0.128 (`npm install -g @github/copilot`, linked into `~/.local/bin`).
+- **The launcher:** `design-reviews/start_reviewer.sh`. It makes each reviewer's directory, tells the model its name,
+  and runs it detached at nice 19 in Copilot's sandbox (bubblewrap). The sandbox's policy is in `~/.copilot/settings.json`
+  and applies only to runs with `--sandbox`. In it the project, rev A, OpticsPCBs and the tools are read-only, the
+  reviewer's own directory is the only place it can write, and the network goes through slirp4netns, which Jason
+  installed.
+- **The transcripts and usage** go to the git-ignored `design-reviews/_runs/`, for judging each review's quality and
+  cost.
+- **To log in over SSH:** `copilot login`, which uses GitHub's device-code flow.
