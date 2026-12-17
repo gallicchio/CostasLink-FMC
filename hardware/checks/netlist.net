@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-16T14:38:24")
+		(date "2026-12-16T19:23:06")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -5800,7 +5800,7 @@
 		)
 		(comp
 			(ref "R223")
-			(value "280k")
+			(value "255k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -6016,7 +6016,7 @@
 		)
 		(comp
 			(ref "R233")
-			(value "280k")
+			(value "255k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -6232,7 +6232,7 @@
 		)
 		(comp
 			(ref "R243")
-			(value "287k")
+			(value "261k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -6394,7 +6394,7 @@
 		)
 		(comp
 			(ref "R253")
-			(value "133k")
+			(value "121k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -42868,7 +42868,7 @@
 		)
 		(comp
 			(ref "R1163")
-			(value "280k")
+			(value "255k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -48387,7 +48387,7 @@
 		)
 		(comp
 			(ref "R1401")
-			(value "9k09")
+			(value "6k65")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field

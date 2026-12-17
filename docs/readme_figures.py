@@ -571,7 +571,7 @@ def iq_chain(fc=5.8e9):
         H_rf(fc + f), normalised at the carrier (the loop takes out its phase, the level loop its gain). An RF response
         not symmetric about the carrier turns part of I into Q and back: the curvature of the paths;
       ADL5380's baseband, 390 MHz (its sheet, ADJ open, as fitted);
-      the arms, THS4541 at a gain of 2 (402 / 200 ohm): 850 MHz / noise gain 3 = 283 MHz (GBW over noise gain, rev A's
+      the arms, THS4541 at a gain of 1.81 (402 / (22 + 200) ohm): 850 MHz / noise gain 1 + 402/247 = 2.63 (the demodulator's 25 ohm a leg is part of the 247) = 320 MHz (GBW over noise gain, rev A's
         convention; the narrow setting's 0.5 pF and the 400 MHz filter's 2.2 pF are not fitted);
       each axis's receive copper as routed (fastpath_lengths.json)."""
     import numpy as np
@@ -633,8 +633,8 @@ def iq_setup(fc=5.8e9):
     f = S["f"] = np.fft.fftfreq(S["N"], S["dt"] * 1e-9)  # Hz
     S["tx_pole"] = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
     S["h_rf"] = rf(fc + f) / rf0
-    S["rx_pole"] = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 283e6)
-    S["enbw"] = np.pi / 2 * 390e6 * 283e6 / (390e6 + 283e6)
+    S["rx_pole"] = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 320e6)
+    S["enbw"] = np.pi / 2 * 390e6 * 320e6 / (390e6 + 320e6)
     S["A"] = 1.0 / 0.98                                  # the idle, in steps
     S["T0"] = 1.0                                        # the first pair switches at 1 ns
     S["d0"] = min(min(S["pairs"]["I"]) + S["txd"]["I"], min(S["pairs"]["Q"]) + S["txd"]["Q"])

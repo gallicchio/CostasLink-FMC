@@ -22,7 +22,7 @@ it says otherwise.
 | jack | SMA, vertical |
 | input | DC coupled; nothing is driven back into the cable |
 | termination, set from software | **50 ohm** (the default at power-up): two 24.9 ohm 0805s in series to ground through a switch; their midpoint halves the pulse. **Or AC terminated:** an edge still sees 50 ohm, a level sees no load |
-| range at the jack | -2 to +5 V without damage or misreading (50 ohm). Two diodes behind 100 ohm clamp the comparator to +-2.5 V |
+| range at the jack | -2 to +5 V without damage or misreading (50 ohm). Two diodes behind 100 ohm clamp the comparator to +-2.5 V. **While the module is off, +-1.5 V at most**: its termination is off then, and a 5 V source would put 30 to 50 mA through the 100 ohm and the clamp (design review round 1, Kimi K3.1 Pro's IO-02) |
 | polarity | either: a positive TTL-like pulse, or a negative NIM pulse (0 to -0.8 V into 50 ohm) |
 | comparator | one TLV3801 per input, with an LVDS output straight to the FPGA |
 | threshold | set from software, -2 to +4 V at the jack (50 ohm), in steps of 1.5 mV (a 12-bit DAC) |

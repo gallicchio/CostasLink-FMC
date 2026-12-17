@@ -93,6 +93,16 @@ def main():
         for (value, fp, lcsc), refs in rows.items():
             w.writerow([value, ",".join(refs), fp, lcsc])
     failures = []
+    # a fitted part with no code is left off by JLCPCB without a word (design review round 1: Kimi K3.1 Pro's E6-2)
+    if missing:
+        failures.append("%d fitted parts without an LCSC code: %s" % (len(missing), " ".join(missing[:20])))
+    # no paste on a part that is not fitted (tools/post_fixups.py 6f; design review round 1: Kimi K3.1 Pro's DNP-1)
+    for f in sorted(os.listdir(gdir)):
+        if "Paste" in f:
+            text = open(os.path.join(gdir, f), errors="replace").read()
+            pasted = [r for r in sorted(P) if P[r]["dnp"] and ("%%TO.C,%s*%%" % r) in text]
+            if pasted:
+                failures.append("paste on parts not fitted, in %s: %s" % (f, " ".join(pasted)))
     # each code's record at JLCPCB against the model
     problems, low, clines = RC.code_check([(v, fp, c, refs) for (v, fp, c), refs in rows.items()], P)
     failures += problems

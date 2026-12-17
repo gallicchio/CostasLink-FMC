@@ -1965,7 +1965,7 @@
 	(symbol (lib_id "CostasLink-FMC:R") (at 116.8400 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f691b679-da76-2e3a-ec63-e02b215b1e15")
 		(property "Reference" "R1163" (at 118.1100 81.2800 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
-		(property "Value" "280k" (at 118.1100 81.2800 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Value" "255k" (at 118.1100 81.2800 0) (effects (font (size 1.00 1.00)) (justify left top)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 116.8400 81.2800 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
 		(property "Datasheet" "~" (at 116.8400 81.2800 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
 		(property "Description" "" (at 116.8400 81.2800 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))

@@ -39,8 +39,8 @@ errors that remain are systematic.
 **It does not trust the prover**: the link runs between two verifiers.
 
 **It does not trust the path either, within a bound.** Nobody can make a signal arrive early, but someone could
-delay one direction and shift the offset by half the delay. The same delay appears in full in the path delay, and
-the path between two fixed dishes is known from a survey and from the first calibration. So the stations **check the
+delay one direction and shift the offset by half the delay. Half of it appears in the path delay too (the path is
+the mean of the two directions' times), the same amount the offset moves, and the path between two fixed dishes is known from a survey and from the first calibration. So the stations **check the
 measured path delay against its known value every second**, and an unexplained change is an alarm, not a clock
 correction.
 
@@ -78,7 +78,7 @@ whichever verifier is the hub.
 
 | # | on the module | why |
 |---|---|---|
-| 1 | **REF IN**, SMA: 10 MHz (or 25 MHz), sine or square, AC coupled, squared up on the module | the station's GPSDO |
+| 1 | **REF IN**, SMA: 10 MHz (or 25 MHz), sine or square, DC coupled, squared up on the module | the station's GPSDO |
 | 2 | a multiplexer, set from software, that sends **REF IN, the TCXO, or the recovered VCXO** to the carrier's clock pair (CLK0_M2C) | the FPGA's clock, and so every time stamp, on GPS frequency at a verifier; on the recovered carrier where that is wanted |
 | 3 | REF IN can replace the TCXO as the transmit synthesizer's reference | the far receiver then finds the carrier within a hertz or so of where it expects it, instead of several kilohertz off: no search |
 | 4 | **PPS IN**, SMA, to an FPGA pin through a fast buffer with a threshold | time-stamped like any other edge |

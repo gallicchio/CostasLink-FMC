@@ -32,7 +32,7 @@ What the order page asks, and what this board needs:
 | option | set to | why |
 |---|---|---|
 | assembly side | both sides | about 410 of the 830 parts are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 111.5, 12 (`gen/floorplan.py` FIDUCIALS) | the back carries about 410 parts |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries about 410 parts |
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
@@ -41,6 +41,8 @@ What the order page asks, and what this board needs:
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
 | consigned parts | none | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
+| order remark for the end-launch SMAs (J1300, J1350) | "J1300 and J1350 are edge-mount SMAs that clamp the board's front edge (x = 168 mm): centre pin and both top legs soldered on the top, both bottom legs on the bottom. Do not join panel boards or rails at that edge." | the end launches straddle the edge (design review round 1, Kimi K3.1 Pro's MC-05) |
+| the end launches in the preview | J1300 (TX, 6.0 mm from the top edge) at (168, 62.5) and J1350 (RX) at (168, 6.0) in the CPL, whose origin is the lower-left corner; top side, rotation 0: the body off the board past x = 168, the flange on the edge, the centre pin on the TX_ANT / RX_ANT pad | JLCPCB has no drawing of C42394535, so the CPL carries KiCad's 0 as for rev A's edge SMA (`PLACEMENT_CHECKS.txt`; GPT-6.3 Astra's M1) |
 
 ## Hardware not from JLCPCB
 

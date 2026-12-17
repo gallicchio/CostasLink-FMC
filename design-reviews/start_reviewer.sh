@@ -1,8 +1,11 @@
 #!/bin/sh
 # Start one outside reviewer with GitHub's Copilot CLI, held to its own directory.
 #
-#   design-reviews/start_reviewer.sh <Copilot model id> <Model-Version> [reasoning effort, default high]
-#   e.g. design-reviews/start_reviewer.sh gpt-6.3-astra GPT-6.3-Astra
+#   design-reviews/start_reviewer.sh <Copilot model id> <Model-Version> [reasoning effort, default high] [max AI credits]
+#   e.g. design-reviews/start_reviewer.sh gpt-6.3-astra GPT-6.3-Astra max 6000
+#
+# Round 1 (2026-12-16) spent the month's plan in 67 minutes with four at once: run two at a time, Astra first,
+# check the plan's remaining credits first (/usage in an interactive copilot session), and cap each run.
 #
 # - Makes design-reviews/<date>_<Model-Version>/, the model's working directory, and tells the model its name and
 #   that directory.
@@ -23,6 +26,7 @@ ROOT=$(dirname "$HERE")
 MODEL=$1
 NAME=$2
 EFFORT=${3:-high}
+MAXCRED=${4:-}
 DATE=$(date +%F)
 D=$HERE/${DATE}_$NAME
 RUNS=$HERE/_runs
@@ -42,7 +46,7 @@ going until REPORT.md is complete, with every section filled. Write each finding
 cd "$D"
 TMPDIR=$D/work/big/tmp MPLCONFIGDIR=$D/work/big/mpl OMP_NUM_THREADS=6 \
 nohup nice -n 19 ionice -c 3 setsid copilot -p "$PROMPT" \
-    --model "$MODEL" --reasoning-effort "$EFFORT" \
+    --model "$MODEL" --reasoning-effort "$EFFORT" ${MAXCRED:+--max-ai-credits "$MAXCRED"} \
     --sandbox --allow-all-tools --allow-all-paths --allow-all-urls --no-ask-user \
     --add-dir "$ROOT" --add-dir "$ROOT/../CostasLink-PYNQ-Z2" --add-dir "$HOME/OpticsPCBs" \
     --share "$LOG.session.md" --usage-output-file "$LOG.usage.json" --log-dir "$LOG.logs" \

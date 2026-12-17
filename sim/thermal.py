@@ -13,8 +13,15 @@ copper fractions below) and FR-4, losing heat from both faces to the air at a fi
 horizontal-plate correlations, iterated on the plate's own mean rise, and radiation at emissivity 0.9). Each hot
 part's junction sits above the plate under it by its maker's junction-to-board figure (psi_JB or R_theta_JB, from its
 data sheet; the RF amplifiers' from their thermal resistance to the paddle). Cases: still air on the bench (the card
-on its carrier, the bottom face 10 mm over the carrier's own board, which radiates back), and air moving at 1 and
-2 m/s across it. Ambient 25 C, and 40 C for a closed box.
+on its carrier, the bottom face 10 mm over the carrier's own board, which radiates back), and air moving at 1, 2 and
+3 m/s across it. Ambient 25 C, and 40 C for a closed box.
+
+The gate (tools/final_checks.py): the README asks for air at 2 m/s or more across the card (a fan on its header), so
+every part must be within its limits at 2 and 3 m/s; the still-air cases are printed for the record. The plate is the
+board's own outline, read from its Edge.Cuts; a part that falls outside it, or a temperature that is not a number, is
+an error. (Until 2026-12-16 the plate was a constant 120 mm, left from before the board grew to 168 mm: nine of the
+parts were off it, their temperatures NaN, and NaN is never over a limit. Design review round 1: Kimi K3.1 Pro's
+G3-1, GPT-6.3 Astra's T1.)
 
 What it leaves out, each on the safe side: heat into the carrier through the FMC connector's 160 pins and the
 standoffs, into the jacks and cables, and the RF power that leaves through the antenna jack (up to 0.25 W).
@@ -34,7 +41,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 sys.path.insert(0, os.path.join(ROOT, "mfg"))
 
-W, H = 120.0, 68.5                  # mm, the board (gen/stack.py's outline)
+W, H = None, None                   # mm, the plate: set from the board's Edge.Cuts by board_parts()
 CELL = 0.5
 K_CU, K_FR4 = 390.0, 0.30           # W/m/K
 T_PCB = 1.6e-3
@@ -136,6 +143,8 @@ def board_parts(pcb=None):
     xs = [x for e in B["edges"] for x, _ in e]
     ys = [y for e in B["edges"] for _, y in e]
     ox, oy = min(xs), min(ys)
+    global W, H
+    W, H = max(xs) - ox, max(ys) - oy
     out = {}
     for f in B["fps"]:
         pads = [p for p in f["pads"] if any(l.endswith(".Cu") for l in p["layers"])]
@@ -186,9 +195,16 @@ def solve(P, parts, case, ta):
     A = (CELL * 1e-3) ** 2
     q = np.zeros((ny, nx))
     for ref, w in P.items():
-        if ref not in parts or w <= 0:
+        if w <= 0:
+            continue
+        if ref not in parts:
+            if w >= 0.03:
+                raise SystemExit("thermal: FAIL: %s dissipates %.2f W and is not on the board" % (ref, w))
             continue
         x0, x1, y0, y1, _ = parts[ref]
+        if x0 < -0.5 or y0 < -0.5 or x1 > W + 0.5 or y1 > H + 0.5:
+            raise SystemExit("thermal: FAIL: %s at x %.1f-%.1f, y %.1f-%.1f is off the %.1f x %.1f mm plate"
+                             % (ref, x0, x1, y0, y1, W, H))
         i0, i1 = max(0, int(x0 / CELL)), min(nx - 1, int(x1 / CELL))
         j0, j1 = max(0, int(y0 / CELL)), min(ny - 1, int(y1 / CELL))
         q[j0:j1 + 1, i0:i1 + 1] += w / ((i1 - i0 + 1) * (j1 - j0 + 1))
@@ -217,7 +233,10 @@ def junctions(T, P, parts):
         if ref not in parts:
             continue
         x0, x1, y0, y1, nv = parts[ref]
-        tb = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1].mean()
+        cells = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1]
+        if cells.size == 0 or not np.all(np.isfinite(cells)):
+            raise SystemExit("thermal: FAIL: no board temperature under %s (off the plate, or not a number)" % ref)
+        tb = cells.mean()
         w = P.get(ref, 0.0)
         rp = VIA_TO_PLANES / nv if nv else NO_VIA            # the paddle (or ground lead) to the planes
         if kind == "lead":                                    # the maker rates the lead: it sits above the plate
@@ -233,6 +252,7 @@ def junctions(T, P, parts):
 
 CASES = [("still air, 25 C", 0, 25.0), ("still air, 40 C (a closed box)", 0, 40.0), ("1 m/s, 25 C", 1.0, 25.0),
          ("2 m/s, 25 C", 2.0, 25.0), ("3 m/s, 25 C", 3.0, 25.0)]
+REQUIRED = 2.0                      # m/s: the README's fan; slower cases are printed, not gated
 
 
 def main():
@@ -250,22 +270,30 @@ def main():
             if w >= 0.03:
                 print("  %-6s %-22s %.3f W" % (ref, c.parts[ref].value[:22] if ref in c.parts else "?", w))
     parts = board_parts(a.pcb)
-    worst = []
+    print("the plate: %.1f x %.1f mm (the board's Edge.Cuts); %d hot parts on it" % (W, H, sum(1 for r in THETA if r in parts)))
+    missing = [r for r in THETA if r not in parts]
+    if missing:
+        raise SystemExit("thermal: FAIL: not on the board: %s" % " ".join(missing))
+    worst, info = [], []
     for name, v, ta in CASES:
         T, (ht, hb) = solve(P, parts, v, ta)
         print("\n%s: the board %.1f C mean, %.1f C at its hottest (film %.1f / %.1f W/m2/K top / bottom)"
               % (name, T.mean(), T.max(), ht, hb))
         for ref, what, w, nv, tb, tj, tjmax, tbmax in junctions(T, P, parts):
             bad = tj > tjmax - 10 or (tbmax is not None and tb > tbmax)
+            gated = v >= REQUIRED
             if bad:
-                worst.append((name, ref))
+                (worst if gated else info).append((name, ref))
             print("  %-5s %-58s %.2f W %2d vias  %s %5.1f C%s  junction %5.1f C (limit %d)%s"
                   % (ref, what[:58], w, nv, "lead " if THETA[ref][1] == "lead" else "board", tb,
                      (" (limit %d)" % tbmax) if tbmax else "           ",
-                     tj, tjmax, "  OVER" if bad else ""))
-    print("\nthermal: %s" % ("every part within its limits (a junction 10 C under its maximum) in every case"
-                             if not worst else "over in: " + "; ".join("%s %s" % w for w in worst)))
+                     tj, tjmax, ("  OVER " if gated else "  over without the fan") if bad else ""))
+    print("\nthermal: without the fan (not gated), over in: %s" % ("; ".join("%s %s" % w for w in info) or "none"))
+    print("thermal: %s" % ("every part within its limits (a junction 10 C under its maximum) at %g m/s and more"
+                           % REQUIRED if not worst else "FAIL at %g m/s and more: " % REQUIRED
+                           + "; ".join("%s %s" % w for w in worst)))
+    return 1 if worst else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

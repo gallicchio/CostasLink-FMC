@@ -55,7 +55,7 @@ fix), **false**, or **unverified** (needs hardware or a tool not here).
 | F3 ADS7953 +VBD may exceed +VA by 0.13 V | major | **true, minor**: the conditions say VBD 1.7 V to +VA (ads7953.txt L158); no absolute limit between the two; a telemetry ADC; the fix needs a reroute | ads7953.txt |
 | F4 fan eFuse ILM 9.09k outside 549 to 6650 ohm | major | **true, minor**; a value-only fix (6.65k, 0.5 A), no copper | tps25947.txt L354, L451 |
 | F5 the overhang is not held; H3/H4 may miss on the ZCU102 | major | **partly true**: the base plate is BRINGUP's own step; H3/H4 on the ZCU102 unverified (a photograph) | BRINGUP 60-69 |
-| F6 threshold map 5.7 % not 2.9 % | minor | not checked yet | |
+| F6 threshold map 5.7 % not 2.9 % | minor | **true, note** (as Astra's I1): the buffer's 100 ohm and the 100 ohm before IN+, 200 over 3.5 k; DESIGN_NOTES 8 corrected | gen/blocks2.py front_end |
 | F7 LMG1025 IN- pulled to another 5 V rail | minor | plausible, harmless (140 mV) | |
 | F8 FMC eFuse OVLO | minor | accepted by Grok itself | |
 | F9 loop margin at the table's 100 MHz/V | note | **true**: max2871.txt L152 gives 100 MHz/V typical, no range; the "40 to 80 MHz/V the data sheet promises" in `sim/loop_tolerance.py` has no source here. Margin still 44 to 47.5 degrees | max2871.txt L152 |
@@ -94,8 +94,7 @@ Checked by the author, most important first:
 | RF-08 VCXO control above 3.0 V | minor | Grok's F10 | |
 | PP-01 ADC capture gateware absent | major | out of scope (gateware) | |
 
-Not checked yet (analysis to redo, not a quick look): B2-1, B3-1, B3-2, B4-2, A7-1, the RF findings RF-01 to
-RF-05 and RF-09, E6-2, IO-02, IO-04, IO-05, MC-03 to MC-05, and the minors and notes.
+The rest were checked afterwards (Prompt 105): "The rest of Kimi's and Astra's findings" below.
 
 The brief: mostly followed; RUN.md first, the four audits, a patch, nothing written outside its directory. But
 the severities are far too high (three blockers, none a blocker; 32 majors) and the verdict, "do not order", does
@@ -120,8 +119,8 @@ finding into REPORT.md as it went, so the findings survived.
 | I3 the VCXO starts outside its control range | major | likely true, minor (Grok's F10) | |
 | L1 40 to 80 MHz/V is not the MAX2871's guarantee | major | true, note (Grok's F9) | |
 | P1 both references drive U640 while 2V5 is off | blocker | partly true, note (Kimi's P2): AC-coupled | |
-| S1 the synchronization procedure's factor of two | major | overlaps Kimi's B4-2; not checked | |
-| P3, P4, P8, M1, I1, R1, R2, V2, I4, V3, V1 | major to minor | not checked yet. V3 and V2 are faults in the project's own tools (the as-laid extraction, the timing runs) and worth a look before the next route | |
+| S1 the synchronization procedure's factor of two | major | true, note (with Kimi's B4-2): below | |
+| P3, P4, P8, M1, I1, R1, R2, V2, I4, V3, V1 | major to minor | checked afterwards: below (R1, the self-test path's isolation, is true and major). V3 and V2 are faults in the project's own tools (the as-laid extraction, the timing runs) and worth a look before the next route | |
 
 The brief: followed until the quota ran out. RUN.md first, the four audits done (5.1 to 5.4 complete), five
 patches. Severities a step or two high. Nothing written outside its directory.
@@ -144,8 +143,8 @@ threshold, the fan's current limit, the DNP paste and the ADS7953's supply order
 
 | reviewer | true majors | unique true findings | false (of those checked) | severity | audits (of 4) | report complete | credits | minutes |
 |---|---|---|---|---|---|---|---|---|
-| GPT-6.3 Astra | 2: the PA's vias and thermal gate (with the cause), the PG lockout | PG lockout, DAC rate, LD loading, two tool faults | 0 | a step or two high | 4 | to section 5 (quota) | 4554 | 67 |
-| Kimi K3.1 Pro | 1: the PA's vias and thermal gate | DNP paste, final_checks' exit status, mast OVLO, the .gbrjob stack | 0 (3 blockers overstated) | far too high | 4 | yes | 8544 | 52 |
+| GPT-6.3 Astra | 3: the PA's vias and thermal gate (with the cause), the PG lockout, the self-test path's isolation (R1) | PG lockout, DAC rate, LD loading, the threshold's pull, the 3V8_SW bead drops, two tool faults | 0 | a step or two high | 4 | to section 5 (quota) | 4554 | 67 |
+| Kimi K3.1 Pro | 2: the PA's vias and thermal gate, the self-test path's isolation (B3-1, with Astra) | DNP paste, final_checks' exit status, mast OVLO, the .gbrjob stack, the back fiducial's place, the inputs while unpowered, the chokes' cold ends; its G1-1 led to the jack's diode | 1 of 60 (RF-01; 3 blockers overstated, RF-06 2.76 dB that is 0.45) | far too high | 4 | yes | 8544 | 52 |
 | Grok 4.7 | 0 | TLV3801's input diodes into the threshold, the TPS7A20 part file | 0 | a step high | 4 | yes | 2275 | 29 |
 | Gemini 4 Carbon | 0 | none delivered | | | 0 in the report | no (quota) | 1593 | 67 |
 | Claude Opus 5.5 (author) | 0 | the arms' gain | 0 | too low ("order as is") | 4 | yes | | 10 |
@@ -165,3 +164,71 @@ One board and one round: weak evidence, but the spread is wide.
 - **The brief now says it louder:** write each verified finding into REPORT.md at once; a run can end at any moment.
 - **The author's own review is not a substitute.** It trusted the gates' summaries; run the gates and read
   their numbers, and check that every gate rejects NaN and parts outside its model.
+
+## The rest of Kimi's and Astra's findings (checked 2026-12-16, Prompt 105)
+
+Jason asked for the remaining findings to be checked for any real problem. Two agents checked them read-only
+against the reviewed tree (f66d640), each with file and line evidence. The author confirmed both "fix before the
+order" items on the board and in the netlist. "Done" means changed in this commit.
+
+| id | verdict | action |
+|---|---|---|
+| **(new) the DC jack's diode D350** | **true, major**: found while checking Kimi's G1-1. Bare SMA pads with 0.2 mm tracks (`copper.HEAVY` asks 1.2 and 1.0 mm). 2.5 A through the jack (the card and both mast feeds) is 1.25 W, against the sheet's 70 C/W on 5 x 5 mm pads and its 125 C junction. No gate saw it: the model gives the jack's path no current | **done**: pours of JACK_IN and 12V_JACK on B.Cu at its pads (`tools/hand_repair.py` 10); bring-up measures it with both feeds loaded |
+| Astra R1, Kimi B3-1 (with B3-2) | **true, major**: the self-test branch (R775, U780 off, ST_LINE, R801) gives 62 to 86 dB from TX OUT to RX IN against the board's 100 dB (DESIGN_NOTES 19.3), behind the external filter | noted (DESIGN_NOTES 19.11): the path is the calibration method; bench measurement; R801 lifted for link runs if needed; software defines the switch's state; next revision a switched, terminated injection |
+| Kimi RF-04 | partly true: the matching parts' 1.6 mm stubs cost 0.01 to 0.25 dB; the 1 uH chokes' cold ends have no RF bypass for 22 and 15 mm | noted: bench bodge (10 pF 0402); next revision places it |
+| Kimi RF-05 | true as a tool fault (the extraction does not fail on unreferenced copper); effect under 0.08 dB | next revision (tool) |
+| Kimi RF-01 | **false**: compared the 4-step span with the 1 Vpp reference | none |
+| Kimi RF-02, RF-03 | known (C5; S6 and TO_FETCH 20) | none |
+| Kimi RF-06 | partly true: 0.45 dB, not 2.76 (the model's own 0.5 pF was dropped) | bench calibration |
+| Kimi RF-07 | unverified (needs a finer openEMS mesh) | none |
+| Kimi RF-09, P11 | true, known (19.3 "not computed"; the spur model stops at ten harmonics) | bench |
+| Kimi RF-10 | true (a pass) | none |
+| Kimi E2-1 | true: the transmit legs are 75 to 81 mm as routed, 18 % overshoot at the pin by `sim/tx_line.py`'s own model, not 10 %; settling unchanged at 2.0 ns | next revision (notes and model) |
+| Kimi E2-2 | geometry true; no overstress, no false edge | software (drive and slew settings); scope OUT5 at bring-up |
+| Kimi IO-02 | partly true: unpowered, a stiff 5 V puts 30 to 50 mA through the 100 ohm 0402 and the clamp | **done**: README and OPTICS_IO, +-1.5 V while off |
+| Kimi IO-04 | known (OPTICS_IO), apart from ESD | next revision: a TVS at the input jacks |
+| Kimi IO-05 | partly true: only on a fault; 13 to 15 mA within the THS4541's 20 mA | none |
+| Kimi IO-07 | partly true: 94.9 uV a step, not 103 | software: bound the trim codes |
+| Kimi IO-08 | true: the unfitted 2.2 pF gives a pole near 950 MHz, about 1 dB at 500 MHz, not 3 | **done**: DESIGN_NOTES 19.3 |
+| Kimi IO-09, PP-04 | true | software |
+| Kimi IO-10 | true: `gen/sheet_dac.py` says 100 ohm and 1 uF for the thresholds; they are 1 k since C10 | **done** (schematic text) |
+| Kimi B2-1, Astra R2 | partly true: the range table is consistently peak-referenced; a figure mixes peak and idle; requirement 6's -75 dBm at 13 dB | next revision (documents) |
+| Kimi B3-2 | partly true (the system): ROOF_AND_LAB and EXPERIMENT_SETUP cited a module band filter rev B does not have | **done**: an external channel filter ahead of RX ANT |
+| Kimi B4-2, Astra S1 | true: a one-way delay moves the path by half, not in full; REF IN was called AC coupled | **done**: SYNCHRONIZATION |
+| Kimi A7-1, A7-2, Astra P7 | true, known: the maximum budget omits the outputs' loads; the README sends a full system to the jack | next revision (model) |
+| Kimi P3 | true: the mast feeds' OVLO is tied to ground | next revision |
+| Kimi P4, P5, P7, MC-08, PP-05 | true, trivial or no effect | none |
+| Kimi P6 | as Astra's P2 | **done** (power-good at 87 %) |
+| Kimi P8 | true (the model) | next revision |
+| Kimi P9 | true: turn-on 10.3 to 10.7 V at the jack; the 11 V label is safe | none |
+| Kimi G1-1 | arithmetic true, physically negligible (short necks between pours) | led to the jack's diode, above |
+| Kimi G1-2 | true: `tools/rail_drop.py` called its one-path figure a lower bound; it is an upper bound | **done** (docstring) |
+| Kimi B1-1 | true, already "est." in the README | none |
+| Kimi E5-1 | true: ORDER_NOTES gave the third back fiducial at 111.5 mm; it is at 159.5 | **done** |
+| Kimi E6-2, E6-3 | true in the code, no effect on this release (every fitted part has a code; the rule file regenerates byte-identical) | the release now fails on a fitted part without a code |
+| Kimi MC-03, MC-04, MC-07, PP-03 | true gaps, known or tooling | next revision |
+| Kimi MC-05 | partly true: the end launches clamp the edge | **done**: an order remark (ORDER_NOTES) |
+| Kimi MC-06 | true: PLAN said the module reads PG_C2M; it is open | **done**: PLAN |
+| Kimi PP-02 | true: BRINGUP allowed VADJ 1.8 V; the ZedBoard's constraints are LVDS_25 | **done**: BRINGUP |
+| Astra P3 | true mechanism, no damage: with VADJ off and 12 V on, the comparator rail rises to 0.5 to 0.7 V; the FDAs' PD pins follow it, and the THS4541 is guaranteed off only below 0.7 V | bring-up: measure the rail, both PD pins and 5V0_A's current with VADJ held off; next revision |
+| Astra P4 | partly true: 5V0_A under 5.0 V needs every tolerance at its limit at once | bring-up reads the DAC's REF-ALM (BRINGUP); next revision: 0.1 % resistors |
+| Astra P8 | true as a gate fault: the bead pads count as sources, so 3V8_SW and 5V5_SW were never measured; worst, U300 has 224 mV of headroom against 87 mV of dropout | next revision (tool) |
+| Astra M1 | partly true: an open check, not a wrong CPL (JLCPCB has no drawing; rotation 0 as rev A's edge SMA) | **done**: the preview check in ORDER_NOTES |
+| Astra I1 | true (and Grok's F6): the threshold's pull is 5.7 %; thresholds -1.75 to +3.91 V at the jack | **done**: DESIGN_NOTES 8; gateware calibrates |
+| Astra I4 | likely true | gateware (dwell, discard stale samples) |
+| Astra V1 | true; `final_checks.py` undoes the page fit first | none |
+| Astra V2, V3 | true tool faults (17 of 23 timing ports after the renames; -300 dB on one LO section by an extraction topology error) | next revision (tools); no number the order relies on |
+
+## Fixed before the order, and left for the next revision
+
+Fixed (DESIGN_NOTES 19.11 has the details): the PA's paddle vias and the thermal gate; the jack diode's copper; the
+power-good thresholds; the fan's ILM; no paste on DNP parts; `final_checks.py`'s exit status and the release's code
+check; the documents above.
+
+Left for the next revision: the self-test path's isolation (a switched, terminated injection); a 10 pF at each 1
+uH choke's cold end; the model to carry the jack's current (so that rail_drop and widen_heavy judge 12V_JACK,
+JACK_IN and the feeds), and the router to lay `copper.HEAVY`'s widths; ADS7953 VBD and VA sequencing (Grok F3);
+the mast feeds' OVLO (Kimi P3); REF OUT's short (Kimi IO-06); the comparators' rail with VADJ off (Astra P3); a
+TVS at the input jacks; the transmit legs' overshoot (E2-1); the bead pads as sources in rail_drop (Astra P8); the
+extraction to fail on unreferenced copper (RF-05) and its LO topology (V3); the timing runs after the renames (V2);
+the maximum budget's loads (A7-1); the copper layer-number markers (already known).

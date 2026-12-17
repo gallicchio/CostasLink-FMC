@@ -45,7 +45,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | 974 mA from the carrier's 12 V (the FMC allows 1 A), 11.7 W typical: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
-| cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 99 C against its 85 C rating; at 2 m/s about 78 C (est., `sim/thermal.py`) | |
+| cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 100 C against its 85 C rating; at 2 m/s about 82 C, at 3 m/s about 78 C (est., `sim/thermal.py`, a release gate at 2 m/s). Put the fan close, at full speed | |
 | timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; the 1 pps on IN2; REF OUT to the next module | |
 | inputs | 7 single-threshold inputs (4 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
@@ -81,11 +81,11 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 |---|---|---|
 | TX antenna | out | +20 dBm peak; **10 to 15 V DC on it when its bias tee is switched on**: no instrument without a DC block then |
 | RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
-| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
-| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside. OUT4 and OUT5 are not wired on ZCU102 J4 |
+| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off** (its termination is off then, and the input's clamp takes the current). A pulse more than 3 V past the threshold (50 ohm mode) nudges the threshold for its length (DESIGN_NOTES 8). IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high (2.5 A through its 2 ohm resistor). OUT4 and OUT5 are not wired on ZCU102 J4 |
 | REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
-| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.37 A; a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
+| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.5 A (0.43 to 0.58 A); a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
 | DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 15.6 V; a reversed plug sees a diode |
 | FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
@@ -233,7 +233,7 @@ once I and Q settle inside its windows. Simulated through the board's own chains
 - each axis's four LVDS pairs, delayed as routed;
 - the drive network and the modulator's 750 MHz;
 - the TX and RX chains as laid, complex, from the routed copper (1.9 ns of group delay between them);
-- the demodulator's 390 MHz and the arms' 283 MHz, and each axis's receive copper;
+- the demodulator's 390 MHz and the arms' 320 MHz, and each axis's receive copper;
 - the noise of a demonstration across the lab as rev A's was: 10 m of foam coax to a dish at each end, about 16 m
   of air, 59 dB jack to jack. The idle arrives at -50 dBm, 38 dB above the noise in 200 MHz (the 3 x 3 grid needs 30,
   the 5 x 5 34). Sixteen noisy runs a message are drawn faintly round each path.

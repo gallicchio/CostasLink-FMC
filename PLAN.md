@@ -153,8 +153,9 @@ The ADC's lines in the comparators' bank are inputs to the FPGA: they add no swi
 * 12 V feeds every rail of the module, through two buck converters and an LDO for each rail; the carrier's 3.3 V
   is not used for power (`docs/DESIGN_NOTES.md` section 1). **The regulators do not wait for the carrier's
   power-good line.** On a ZCU102 that line is the VADJ regulator's, and it stays low for a
-  card whose EEPROM is blank. The module reads it as a status bit and keeps its transmitter and triggers off until
-  it is high.
+  card whose EEPROM is blank. The module does not read it (PG_C2M is left open, `gen/blocks.py`; this line said it
+  did until 2026-12-16, Kimi K3.1 Pro's MC-06): the rails that need the carrier follow VADJ itself (CMP_EN, R281 /
+  R282), and the transmitter and triggers rest off until software enables them (DESIGN_NOTES 2.4).
 * **A blank EEPROM gives 0 V of VADJ on a ZCU102.** JLCPCB fits the EEPROM blank, so the first power-up of every
   module is in that state, and the module must be writable in it:
   - the EEPROM is a 24C02 on the auxiliary 3.3 V alone, address pins from GA1 and GA0 (GA1 to A0, GA0 to A1),

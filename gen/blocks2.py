@@ -287,7 +287,7 @@ def log_detector(c, u, rf, vout, b):
 def rx(c):
     """The receiver after its jack (PLAN.md 3.3): the self-test injection, PMA3-83LN+ as LNA, PE43711, PMA3-83LN+
     as gain, a 1 k pick-off to a log detector, rev A's balun into the ADL5380, and its I and Q outputs DC coupled
-    into one THS4541 each at a gain of 2 on 5 V, outputs about the 2.40 V mid-point. No filter bank on these first
+    into one THS4541 each at a gain of 1.81 from the demodulator's pins (402 / (22 + 200) ohm) on 5 V, outputs about the 2.40 V mid-point. No filter bank on these first
     boards: the band is the antennas' until the frequencies are chosen (PLAN.md 3.3)."""
     c.block = "rx"
     c.two("R801", R("1k"), "ST_LINE", "RX_IN")                     # self-test in: -26 dB, off the line by 0.21 dB
@@ -326,7 +326,8 @@ def rx(c):
     decouple(c, "C854", "5V0_RX", ("100p", "100n"))
     decouple(c, "C856", "5V0_RX", ("100p", "100n", "10u"))
 
-    # the arms: gain 2 (402 / 200 ohm), Vocm from the mid-point; the demodulator's 3.2 to 3.8 V common mode puts
+    # the arms: gain 1.81 from the demodulator's pins (402 / (22 + 200) ohm; 1.63 from its internal source, which adds
+    # 25 ohm a leg, adl5380.txt L606), Vocm from the mid-point; the demodulator's 3.2 to 3.8 V common mode puts
     # the amplifier's inputs near 3.1 V (provisional: the THS4541's input range on 5 V is being read).
     # Each output drives its comparators through 22 ohm (2026-11-26, the top-to-bottom review): the THS4541's sheet
     # says a capacitive load straight on its output "can lead to an unstable response" and asks for series Ro, with
@@ -349,7 +350,7 @@ def rx(c):
         # (2026-11-27, Prompt 41) LO into IN- and HI into IN+, which they were not: at the demodulator each pair's
         # HI pin is the southern one and at the amplifier IN- is the northern, and a pair laid as a pair does not
         # cross itself. So the arms are NOT inverted: with its feedback from OUT+ to IN-, the THS4541 gives
-        # OUT+ - OUT- = (402/200) x (what drives IN+'s resistor - what drives IN-'s) = 2 (HI - LO). (Until rev B this
+        # OUT+ - OUT- = (402/222) x (what drives IN+'s 22 + 200 ohm - what drives IN-'s) = 1.81 (HI - LO). (Until rev B this
         # comment said both arms were inverted, as they had been before Prompt 41 put HI on IN-; re-derived for
         # the CLAUDE_PCB.md audit's lesson on signs. Either way both axes alike: a half turn at most, which the
         # carrier loop takes out; the one mirror is the ADC's channel B, below.)
@@ -426,7 +427,7 @@ def adc(c):
     c.two("R950", R("10k"), "ADC_RBIAS", "GND")
     # 200 over 124 ohm: 77 ohm a leg into the converter with 1.5 pF across, about 200 MHz, so the samples see the same
     # edge the comparators do (2026-11-26: 1 k over 604 with 4.7 pF was 29 MHz, where PLAN.md 3.5 asks for the edge and
-    # sim/lock samples the arms' own 283 MHz). The arm's 2.40 V becomes 0.92 V; each leg takes 7.4 mA from its arm.
+    # sim/lock samples the arms' own 320 MHz). The arm's 2.40 V becomes 0.92 V; each leg takes 7.4 mA from its arm.
     # Q on channel A, as drawn; I on channel B and turned over (I's + leg on VIN-B): the Q arm is the northern one
     # on the board and channel A's pins the northern, and at each arm the + leg's tap is north of the - leg's while
     # channel B's pins have - north of +. So neither pair crosses the other or itself (rev B; until then I was on A
@@ -567,7 +568,7 @@ def outputs(c):
     c.two("R1161", R("100k"), node, "EN_5V0_OUT")
     c.two("R1162", R("33k2"), "NR_5V0_OUT", "GND")
     c.two("C1162", C("4u7", "0603"), "NR_5V0_OUT", "GND")
-    c.two("R1163", R("280k"), "5V0_OUT", "FB_5V0_OUT")
+    c.two("R1163", R("255k"), "5V0_OUT", "FB_5V0_OUT")      # PG at 87 %, as gen/blocks.py a94()
     c.two("R1164", R("12k4"), "FB_5V0_OUT", "GND")
     c.two("C1165", C("10u", "0805"), "5V0_OUT", "GND")
     c.two("C1166", C("10u", "0805"), "5V0_OUT", "GND")
@@ -689,7 +690,7 @@ def housekeeping(c):
     c.two("C1243", C("470p"), "TEL_MUX", "GND")
 
     # The fan (Jason, Prompt 63: a 60 to 80 mm 12 V fan, on and off under the processor's control, for a box on the
-    # roof). The 12 V bus through a TPS259470A as the mast feeds have, limited to 0.37 A (9.09 k: a quiet fan of that
+    # roof). The 12 V bus through a TPS259470A as the mast feeds have, limited to 0.5 A (6.65 k; 9.09 k for 0.37 A until 2026-12-16: a quiet fan of that
     # size draws 0.05 to 0.15 A running, twice that starting, and the FMC's eFuse U200 trips at 1.25 A, 0.85 A of it
     # the module's own). Its enable is the telemetry ADC's GPIO0, the one line left: every FMC user pin and both
     # expanders' sixteen lines are taken. GPIO0 is an input at power-up and after a reset (ads7953.txt Table 11), so
@@ -699,11 +700,13 @@ def housekeeping(c):
     # line is left to read it.
     ef = lib.ic("tps259470")
     c.regulator("U1400", "OUT", "FAN_12V", 12.0, 0.05, "12V_BUS", kind="switch", dropout=0.05,
-                note="the fan's 12 V: on at power-up, off from software (the telemetry ADC's GPIO0); 0.37 A")
+                note="the fan's 12 V: on at power-up, off from software (the telemetry ADC's GPIO0); 0.5 A")
     c.add("U1400", ef, IN="12V_BUS", OUT="FAN_12V", GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_FAN",
           ILM="ILM_FAN", ITIMER="ITIMER_FAN", **{"EN/UVLO": "FAN_EN"})
     c.two("R1400", R("100k"), "3V3_D", "FAN_EN")
-    c.two("R1401", R("9k09"), "ILM_FAN", "GND")
+    # ILM 6.65 k: 0.425 to 0.575 A (tps25947.txt L451). The sheet allows 549 to 6650 ohm (L354); the 9.09 k here until
+    # 2026-12-16 (0.37 A by the formula) was outside it (design review round 1: Grok 4.7 F4, GPT-6.3 Astra P6).
+    c.two("R1401", R("6k65"), "ILM_FAN", "GND")
     c.two("C1400", C("10n"), "DVDT_FAN", "GND")
     c.two("C1401", C("2n2"), "ITIMER_FAN", "GND")
     c.two("C1402", C("1u", "0603"), "12V_BUS", "GND")

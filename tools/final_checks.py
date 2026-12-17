@@ -17,7 +17,9 @@ and every check read the same file. Then, in order:
   5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); each reference
      clock's edge at the buffer through its line as routed (sim/clk_edge.py: 0.75 V/ns at every corner).
   5b. the synthesizers' loop filters' neighbours (tools/loop_pickup.py) and the LO's step at each logic edge beside
-      them (sim/loop_filter_pickup.py: 0.5 degree at most).
+      them (sim/loop_filter_pickup.py: 0.5 degree at most);
+  6. the parts' temperatures at 2 m/s and more (sim/thermal.py, the README's fan).
+It exits 1 when any gate is not met.
 Each step's last lines are printed; the run stops at nothing, so one report shows every gate.
 """
 import os
@@ -107,6 +109,9 @@ def main():
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
+    # the temperatures with the fan the README asks for (2 m/s and more), on the board's own outline (design review
+    # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)
+    step("temperatures at 2 m/s and more", [EM, "sim/thermal.py", "--pcb", BI.PCB], tail=4)
     step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
     # the reference clocks' edges at the buffer through the lines as routed (2026-12-10: the lines had been typed in
     # from the fan header's route and carried through two routes from scratch)
@@ -125,7 +130,10 @@ def main():
     print("== final_checks: %s" % ("every gate met" if not NOT_MET else "%d gates not met:" % len(NOT_MET)))
     for name, why in NOT_MET:
         print("   %s: %s" % (name, why))
+    # a non-zero exit when any gate is not met, so that a script or a person reading only the status sees it (design
+    # review round 1: Kimi K3.1 Pro's E6-1). C5 is knowingly not met (docs/DESIGN_NOTES.md 19.1), so this is 1 today.
+    return 1 if NOT_MET else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

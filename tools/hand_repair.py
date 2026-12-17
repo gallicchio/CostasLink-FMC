@@ -39,6 +39,9 @@ joined here to the pad and via centres. (d2r3's repair is in git history; d2r5's
 6. The spurs the tidy left, as d2r5's: ADC_D4, D5 and D7 at the FMC connector, SIG_BAR3 east of U1201.10.
 7. A ground via beside IN0_IN's, IN1_IN's and REFIN_TAP's vias, which had none within reach (tools/pair_check.py).
 8. Feeders for N2V5 (two), VADJ and 2V5, whose far chips were over the rails' gate (tools/rail_drop.py).
+9. The PA's paddle: the 8V0_PA trunk on In4 moved east of it, so that its ground vias fit (design review round 1).
+10. The DC jack's diode D350 (SS34, B.Cu): pours of JACK_IN and 12V_JACK on B.Cu round its two pads, over the ground
+   pour there, and six stitching vias out of their way (design review round 1).
 """
 import os
 import sys
@@ -356,13 +359,68 @@ FEEDERS = [
 ]
 
 
-OPS = {"rm_seg": rm_seg, "rm_all": rm_all, "rm_via": rm_via, "track": track, "via": via, "widen": widen}
+# 9. The PA's paddle (U770.13, 1.45 mm at (150.285, 6.0)): the route's 8V0_PA trunk on In4 (0.5 mm) ran through it, so
+# tools/paddle_vias.py found room for 2 of the nine ground vias Mini-Circuits' layout puts there (S1 had nine, on the
+# board of 2026-12-08). Found by Kimi K3.1 Pro and GPT-6.3 Astra, design review round 1 (2026-12-16). The trunk is
+# laid again east of the paddle at 0.2 mm (the PA's 175 mA at most; IPC-2221 inner allows 0.22 A for 10 C), between
+# the paddle's grid (its vias reach x 151.01) and the output line's ground fence (x 151.722); the post-fixups then put
+# 5 more vias in the paddle (7 in all). The PA's ground lead at 2 m/s: 93 C before, 82 C after (sim/thermal.py).
+PA_PADDLE = [
+    ("rm_seg", "8V0_PA", "In4.Cu", (153.2, 2.6), (150.6, 5.2)),
+    ("rm_seg", "8V0_PA", "In4.Cu", (150.6, 5.2), (150.6, 6.9)),
+    ("rm_seg", "8V0_PA", "In4.Cu", (150.6, 6.9), (150.1, 7.4)),
+    ("rm_seg", "8V0_PA", "In4.Cu", (150.1, 7.4), (149.4, 7.4)),
+    ("track", "8V0_PA", "In4.Cu", [(153.2, 2.6), (151.25, 4.55), (151.25, 7.4), (149.4, 7.4)], 0.2),
+]
+
+# 10. The DC jack's diode (D350, SS34 on B.Cu at (154.1, 41.0); JACK_IN its pad 1 at y 39.0, 12V_JACK its pad 2 at
+# y 43.0). Its pads were bare, joined by 0.2 mm tracks: the route laid 12V_JACK and JACK_IN, which copper.HEAVY gives
+# 1.2 and 1.0 mm, at 0.2, and no gate saw it, because the model feeds 12V_BUS from U200 alone and gives the jack's
+# path no current (design review round 1: found while checking Kimi K3.1 Pro's G1-1). The jack carries the card
+# (about 1 A) and both mast feeds (0.5 A each): 2.5 A is 1.25 W in the diode, whose 70 C/W is for 5 x 5 mm pads
+# (ss34.txt L79) and whose junction is rated to 125 C (L80). B.Cu here is the ground pour's outer layer (In6 is the
+# plane under it), so a supply pour costs no line its reference. JACK_IN from the diode to the vias that feed U350
+# and C350; 12V_JACK from the diode to J350.1. The six ground vias at x 155.925 and 157.275 are stitching (no track
+# ends in them) and would cut the 12V_JACK pour into 0.35 mm necks.
+JACK_DIODE = [
+    ("rm_via", "GND", (155.925, 41.2)), ("rm_via", "GND", (155.925, 42.4)), ("rm_via", "GND", (155.925, 43.6)),
+    ("rm_via", "GND", (157.275, 38.8)), ("rm_via", "GND", (157.275, 40.0)), ("rm_via", "GND", (157.275, 41.2)),
+    ("pour", "JACK_IN", "B.Cu", [(151.9, 35.4), (155.6, 35.4), (155.6, 40.7), (151.9, 40.7)], 3),
+    ("pour", "12V_JACK", "B.Cu", [(152.9, 44.7), (152.9, 41.2), (156.1, 41.2), (156.1, 39.0), (157.0, 38.0),
+                                  (157.0, 36.6), (157.2, 34.2), (159.8, 34.2), (159.8, 39.4), (157.2, 42.0),
+                                  (155.6, 44.7)], 2),
+]
+
+
+def pour(net, layer, pts, prio):
+    """a zone of the net over the layer's ground pour: full to SMD pads, spokes to a hole's pad"""
+    z = pcbnew.ZONE(b)
+    z.SetLayer(b.GetLayerID(layer))
+    z.SetNet(b.FindNet(net))
+    z.SetZoneName("hand pour %s" % net)
+    z.SetAssignedPriority(prio)
+    z.SetLocalClearance(FM(0.2))
+    z.SetMinThickness(FM(0.2))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
+    z.SetThermalReliefGap(FM(0.3))
+    z.SetThermalReliefSpokeWidth(FM(0.5))
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    ol = z.Outline()
+    ol.NewOutline()
+    for p in pts:
+        ol.Append(FM(p[0]), FM(p[1]))
+    b.Add(z)
+
+
+OPS = {"rm_seg": rm_seg, "rm_all": rm_all, "rm_via": rm_via, "track": track, "via": via, "widen": widen, "pour": pour}
 for name, ops in (("1. U790_TADJ", TADJ), ("2. U640: CLKIN1_P laid again, CLK_SEL_B, VAC_REF", U640),
                   ("3. the knot between U1200 and U1201", KNOT), ("4. C1000.2's ground", C1000),
                   ("5. five 3V3_CMP stubs narrowed", STUBS), ("6. spurs", SPURS),
-                  ("7. return vias", RETURN), ("8. rail feeders", FEEDERS)):
+                  ("7. return vias", RETURN), ("8. rail feeders", FEEDERS),
+                  ("9. the PA's paddle cleared of the 8V0_PA trunk", PA_PADDLE),
+                  ("10. the DC jack's diode given copper", JACK_DIODE)):
     n_rm = len(GONE)
-    n_add = sum(len(op[3]) - 1 if op[0] == "track" else 1 for op in ops if op[0] in ("track", "via"))
+    n_add = sum(len(op[3]) - 1 if op[0] == "track" else 1 for op in ops if op[0] in ("track", "via", "pour"))
     for op in ops:
         OPS[op[0]](*op[1:])
     n_w = sum(1 for op in ops if op[0] == "widen")

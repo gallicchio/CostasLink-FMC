@@ -141,7 +141,12 @@ def power(c):
     c.two("R211", R("100k"), "PA_EN", "GND")
     c.must_rest_low("PA_EN", "the PA has no supply until the transmit enable is given")
 
-    # ---- TPS7A94: 150 uA into a resistor at NR/SS sets the output; FB_PG's divider sets power-good at 95 % ----
+    # ---- TPS7A94: 150 uA into a resistor at NR/SS sets the output; FB_PG's divider sets power-good at 87 % ----
+    # (Until 2026-12-16 at 95 %: with the sheet's limits, FB_PG 0.19 to 0.21 V and 100 nA (tps7a94.txt L374, L380),
+    # the set current's 1 % (L283) and 1 % resistors, the trip could sit above the output, and one PG low holds the
+    # SPI translator off through RAILS_PG: design review round 1, GPT-6.3 Astra's P2. At 87 % the worst trip is
+    # 5 % under the worst output; the divider's 11.8 kohm keeps the full current limit (under 12.5 k, L1528). The
+    # fast start ends at PG, so the last 13 % comes on NR/SS's own time constant, about 0.4 s to within 1 %.)
     def a94(n, bus, rail, volts, rset, rtop, imax=1000, dropout=0.24, en=None):
         ref = "U2%d0" % n
         node = bead("2%d" % n, bus, "%s_IN_%s" % (bus.split("_")[0], rail.split("_", 1)[-1]))
@@ -156,19 +161,19 @@ def power(c):
         c.two("R2%d4" % n, R("12k4"), "FB_" + rail, "GND")
         c.two("C2%d5" % n, C("10u", "0805"), rail, "GND")
         c.two("C2%d6" % n, C("10u", "0805"), rail, "GND")
-    a94(2, "5V5_SW", "5V0_RX", 4.98, "33k2", "280k")
-    a94(3, "5V5_SW", "5V0_TX", 4.98, "33k2", "280k")
+    a94(2, "5V5_SW", "5V0_RX", 4.98, "33k2", "255k")
+    a94(3, "5V5_SW", "5V0_TX", 4.98, "33k2", "255k")
     # 5V0_A at 5.10 V: the DAC60508s' gain of two on their internal 2.5 V reference needs VDD of 5.0 V or more, or
     # they raise a reference alarm and drive every output to 0 V (APPLICATION_FACTS_BB.md, dac60508.txt L398, L1678).
     # Its load is about 50 mA, where the regulator's dropout is some 12 mV (0.24 ohm, from 0.24 V at 1 A).
-    a94(4, "5V5_SW", "5V0_A", 5.10, "34k0", "287k", dropout=0.05)
+    a94(4, "5V5_SW", "5V0_A", 5.10, "34k0", "261k", dropout=0.05)
     # +2.5 V (and -2.5 V, power3) only while the carrier gives VADJ, as the comparators' 3.3 V is: the four detector
     # comparators and the reference clock's buffer are on these rails and drive LVDS into the carrier's bank, and
     # until rev B nothing held them off while that bank was unpowered (the module on its DC jack with the carrier
     # off, or a ZCU102 before its controller has raised VADJ). CMP_EN is VADJ x 100/110: 1.56 V at the least VADJ
     # (1.71 V) against this regulator's 1.25 V turn-on at most and the charge pump's 1.2 V (tps7a94.txt L368,
     # lm27761.txt L202).
-    a94(5, "3V8_SW", "2V5", 2.475, "16k5", "133k", en="CMP_EN")
+    a94(5, "3V8_SW", "2V5", 2.475, "16k5", "121k", en="CMP_EN")
     c.gate("2V5", "VADJ")
     # every TPS7A94's power-good is open drain: joined, and pulled up to the logic rail, they are "rails good"
     c.two("R209", R("47k"), "3V3_D", "RAILS_PG")

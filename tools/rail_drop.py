@@ -8,8 +8,8 @@ The copper: tracks (35 um outer, 17.5 um inner: the stack-up's 1 oz / 0.5 oz, ge
 as a node every via and through-hole pad inside it joins. A rail's sources are the pads on it of a regulator's output
 pin (its model pin name OUT, VOUT, VO or the like), of a bead or a switcher's inductor, of the FMC connector or the
 DC jack. Each chip's worst pin is printed with the drop at the chip's share of the rail's current if the model gives
-one, else the resistance alone. Dijkstra on resistance: a lower bound where the copper branches (parallel paths
-lower it further), which is the right side to err on for a check.
+one, else the resistance alone. Dijkstra on resistance: one path's, so an upper bound where the copper branches (parallel paths
+lower the true figure), which is the right side to err on for a check.
 
 The current (rev A's REVB R1, 2026-12-02): each part's typical current from the circuit model (its supply pins, a
 regulator's input, a bead's whole node) carried from its farthest pin back to the source along those paths, summed

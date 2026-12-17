@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """loop_tolerance.py: each synthesizer's loop (MAX2871, rev A's filter: gen/blocks2.py synth) at every corner of its
-parts' tolerances, at the VCO gains the data sheet promises (40 to 80 MHz/V; the filter was computed at 60).
+parts' tolerances, at VCO gains of 40 to 130 MHz/V (the filter was computed at 60). The MAX2871's electrical table
+gives only "VCO Sensitivity 100 MHz/V typical" and no range (max2871.txt L152); 40 to 80 is rev A's reading of the
+sheet's typical curves across the band (CostasLink-PYNQ-Z2 sim/budget.py), and rev A's loop check ran 40 to 130.
+Design review round 1 (Grok 4.7 F9, GPT-6.3 Astra L1, 2026-12-16) asked for 100: so 100 and 130 are swept too.
 
     python3 sim/loop_tolerance.py
 
@@ -44,7 +47,7 @@ CASES = {
 s0 = spur(NOM)
 for name, tol in CASES.items():
     print("==", name)
-    for kv in (40e6, 60e6, 80e6):
+    for kv in (40e6, 60e6, 80e6, 100e6, 130e6):
         rows = []
         for signs in itertools.product((-1, 1), repeat=5):
             p = {k: NOM[k] * (1 + sg * tol[k]) for k, sg in zip(NOM, signs)}

@@ -750,5 +750,29 @@
   "stock": 3572514,
   "spec": "1nF 50V X7R ±10% 0402",
   "why": "X7R 50V >= 2 x 5 V; Basic. The inputs' AC termination (D+2): 1.6 ohm at 100 MHz, a 50 ns tail; no Basic C0G, and X7R's loss at 5 V does not matter there (added 2026-12-16)"
+ },
+ "R 255k 0402": {
+  "lcsc": "C270623",
+  "mpn": "0402WGF2553TCE",
+  "library": "Extended",
+  "stock": 17305,
+  "spec": "255kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic part at this E96 value (TPS7A94 power-good at 87 %, design review round 1, 2026-12-16)"
+ },
+ "R 261k 0402": {
+  "lcsc": "C27003",
+  "mpn": "0402WGF2613TCE",
+  "library": "Extended",
+  "stock": 33657,
+  "spec": "261kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic part at this E96 value (TPS7A94 power-good at 87 %, design review round 1, 2026-12-16)"
+ },
+ "R 121k 0402": {
+  "lcsc": "C11693",
+  "mpn": "0402WGF1213TCE",
+  "library": "Extended",
+  "stock": 87744,
+  "spec": "121kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic part at this E96 value (TPS7A94 power-good at 87 %, design review round 1, 2026-12-16)"
  }
 }

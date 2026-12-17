@@ -137,7 +137,7 @@ trigger jack; detector jack to transmit jack). How to take them:
 
 - **The lab's WiFi made rev A's daytime errors**: a carrier 1 dB stronger than the wanted one anywhere within 40 MHz
   dragged the loop (measured). Choose the channels against a survey of the band at each station (the window comparators
-  and their counters measure the amplitude distribution, `PLAN.md` 3.4), and keep the module's band filter in.
+  and their counters measure the amplitude distribution, `PLAN.md` 3.4), and keep a channel filter ahead of RX ANT (outside the module: rev B has none of its own).
 - **Gate the receiver** to when an event can come, where the protocol allows it: free immunity.
 - **Licensing**: the university's radio or compliance office decides the band (`TO_FETCH.md` item 8); the 5.8 GHz
   choice is a technical one only with an experimental licence.

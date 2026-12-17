@@ -89,9 +89,29 @@ Start here, then read the files under "Read first".
    2026-12-16, Prompt 98). The reviews run from `design-reviews/DESIGN_REVIEW_PROMPT.md`, each in its own folder there.
    Jason has the order package of 2026-12-16 (commit d8edd77) for a collaborator who may order two boards before
    the PA (U770) runs out; a review finding after that order goes into the next revision or a rework note.
-   - **While round 1 runs, change no board or circuit file**: the reviewers hold clones of a stated commit
-     (`design-reviews/README.md`). The author's own review goes in `design-reviews/<date>_Claude-<version>/`,
-     written before any other report is read; fixes wait as patches there until the round is reconciled.
+   - **Round 1 ran on 2026-12-16 and is reconciled** (`design-reviews/EVALUATION.md`; Prompts 104 and 105). Fixed
+     before the order, on Jason's word (Prompt 105):
+     - the PA's paddle: the 8V0_PA trunk on In4 moved east of it (`tools/hand_repair.py` 9), 7 ground vias in it
+       instead of 2; the lead 82 C at 2 m/s instead of 93 (its rating 85 C);
+     - `sim/thermal.py`: the plate is the board's own outline (it was a constant 120 mm, and nine parts were off it
+       as NaN), parts off it and NaN are errors, and it is a release gate at 2 m/s and more;
+     - the DC jack's diode D350: pours of its two nets on B.Cu at its pads (`tools/hand_repair.py` 10); it had bare
+       pads and 0.2 mm tracks for up to 2.5 A;
+     - the TPS7A94s' power-good at 87 % (255 k, 261 k, 121 k over 12.4 k), so that no corner of the sheet's limits
+       holds the translators off;
+     - the fan eFuse's ILM 6.65 k (0.5 A), inside the sheet's range;
+     - no paste on the seven DNP parts (`tools/post_fixups.py` 6f, and a release check);
+     - `tools/final_checks.py` exits 1 when a gate is not met; the release fails on a fitted part without a code;
+     - documents: the arms' gain (1.81), the VCO gain's source and 100 and 130 MHz/V swept, the fan's limit, the
+       cooling figures, the outputs' short, the start-up wait for the DACs.
+     The rest is noted for the next revision in `design-reviews/EVALUATION.md` "Left for the next revision" and
+     DESIGN_NOTES 19.11; the largest is the self-test path's isolation (62 to 86 dB against 100), measured at
+     bring-up.
+   - **The package Jason gave the collaborator (d8edd77) predates these fixes.** If that order is not placed, send
+     the new one. If it is, the resistor values can be changed by hand at bring-up (R223, R233, R243, R253, R1163,
+     R1401, all 0402). The PA's vias cannot be added: on that board its lead is 93 C at 2 m/s and 88 C at 3 m/s
+     (rated 85 C), so run it with the fan at full speed close by, watch its thermistor, and consider its bias (R771 /
+     R772, DESIGN_NOTES S1). Its jack diode has bare pads: keep the mast feeds light and feel D350.
    - Known before the round: no copper layer-number markers on the board (CLAUDE_PCB.md section 5, "Layer
      markers"). Searched on 2026-12-16 (Prompt 100): the routed board has no 10 x 2.2 mm spot clear of tracks, pads
      and vias on all eight layers, even with In4's pours ignored, so they cannot go in without moving copper, and

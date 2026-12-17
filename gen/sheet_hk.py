@@ -268,7 +268,7 @@ def fan(tee):
     finish(e)
     finish(j)
     about(e, "TPS259470A: the fan's 12 V (a 60 to 80 mm 12 V fan, for the bench or a box on the roof).\n"
-             "- From the 12 V bus, limited to 0.37 A (9.09k); its fault on FLT_N with the other eFuses'.\n"
+             "- From the 12 V bus, limited to 0.5 A (6.65k); its fault on FLT_N with the other eFuses'.\n"
              "- FAN_EN is the telemetry ADC's GPIO0, pulled up: the fan runs from power-up until software "
              "turns it off, so a module whose FPGA is not loaded keeps its fan.\n"
              "- The cable's inductance: a Schottky from OUT to ground and 1 uF at OUT.\n"

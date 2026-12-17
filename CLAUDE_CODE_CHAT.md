@@ -2890,3 +2890,41 @@ Answer:
 - **The grading:** `design-reviews/EVALUATION.md`. Next time: Astra first; Kimi second if the budget allows; Grok
   as the cheap third; Carbon not until tested alone. The brief now says to write each finding at once.
 - No board file has changed. The proposed fixes wait for Jason.
+
+## Prompt 105 (2026-12-16)
+
+> In CLAUDE_PCB.md, put instructions on how you ran the reviews with copilot CLI. Also, put your recommendation about how to run reviewers: For other boards: run Astra first, and add Kimi or Grok if the budget allows. Run two at a time, and check your remaining credits before starting. The brief now tells each reviewer to write every finding into its report as soon as it's verified.
+>
+> Check the remaining 30 of Kimi's and Astra's findings if they might uncover a real problem.
+>
+> Fix the stuff that should be fixed before ordering and note the rest.
+
+Answer:
+
+- **CLAUDE_PCB.md** (not committed: it lives in ~/OpticsPCBs): how round 1 was run with GitHub Copilot CLI
+  (install, login, sandbox, `design-reviews/start_reviewer.sh`, the model ids, the smoke test, watching, cost and
+  `/usage`, what to commit), Jason's recommendation on which reviewers and how, and the round's lessons (NaN and
+  parts off a model, via counts recounted at release, PG thresholds at the corners, a current path the model does
+  not carry, checking the leftover findings). `start_reviewer.sh` takes a fourth argument, a credit cap
+  (`--max-ai-credits`).
+- **The remaining findings** (61 of Kimi's and Astra's, not 30) were checked by two agents against the reviewed
+  tree, with file and line evidence; the author confirmed the two that matter on the board. Every verdict is in
+  `design-reviews/EVALUATION.md` "The rest of Kimi's and Astra's findings". One false (Kimi RF-01). Two real
+  problems:
+  - **The DC jack's diode D350** (found while checking Kimi's G1-1; no reviewer named it): bare pads and 0.2 mm
+    tracks for up to 2.5 A. Fixed: pours of its two nets on B.Cu (`tools/hand_repair.py` 10).
+  - **The self-test path** (Astra R1, Kimi B3-1): 62 to 86 dB from TX OUT to RX IN against the board's own 100 dB.
+    Not changed: the path is how a module measures its own delays, and no part value lowers the leak without
+    lowering the self-test equally. Measured at bring-up; R801 can be lifted for link runs; next revision a
+    switched, terminated injection.
+- **Fixed before the order** (DESIGN_NOTES 19.11): the PA's paddle (7 vias, the In4 trunk moved) and the thermal
+  model as a release gate at 2 m/s; the jack's diode; the TPS7A94s' power-good at 87 % (255 k, 261 k, 121 k); the
+  fan's ILM 6.65 k (0.5 A); no paste on DNP parts; `final_checks.py` exits 1 on an unmet gate; the release fails
+  on a missing code or a DNP part's paste. Documents: the arms' gain 1.81 and 320 MHz, the VCO gain's source and
+  100 and 130 MHz/V swept, cooling figures, the DACs' start-up wait, the inputs' limits and threshold pull, the
+  back fiducial (159.5, not 111.5), the end launches' order remark, the synchronization's factor of two, the
+  external receive filter, VADJ 2.5 V on the ZedBoard, the 2.2 pF's 1 dB, PLAN's PG_C2M.
+- **Noted for the next revision**: EVALUATION.md "Fixed before the order, and left for the next revision".
+- All gates pass but C5, as before. The package Jason gave the collaborator (d8edd77) predates these fixes:
+  HANDOFF item 0 says what to do if that order was placed. No GitHub release until Jason says so.
+- The Copilot quota for the month is spent.

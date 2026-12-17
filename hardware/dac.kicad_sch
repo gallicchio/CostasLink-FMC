@@ -1241,7 +1241,7 @@
 	(no_connect (at 472.4400 114.3000) (uuid "c827bd1c-72c6-10cd-5cca-1a9c09c373d2"))
 	(no_connect (at 472.4400 116.8400) (uuid "b5a7f16c-9c7d-43dd-520e-9932f358c5d6"))
 	(no_connect (at 472.4400 119.3800) (uuid "d50256ff-f903-280a-06bf-6f046a6268b5"))
-	(text_box "DAC60508 (U930): the eight window thresholds\n(TH_IW1..4, TH_QW1..4): each window\ncomparator's IN+, through its 100 ohm and 1\nuF at the comparator." (exclude_from_sim no) (at 100.3300 162.5600 0) (size 41.9100 10.1600)
+	(text_box "DAC60508 (U930): the eight window thresholds\n(TH_IW1..4, TH_QW1..4): each window\ncomparator's IN+, through its 1 k and 1 uF\nat the comparator." (exclude_from_sim no) (at 100.3300 162.5600 0) (size 41.9100 10.1600)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.00 1.00)) (justify left top)) (uuid "ed03a1a9-4573-71b2-3014-eaf19872058a"))
 	(text_box "DAC60508 (U931): the sign comparator's\nthreshold and the seven inputs' thresholds\n(each divided down to -1.0 V..+2.0 V and\nbuffered on the inputs sheet)." (exclude_from_sim no) (at 267.9700 162.5600 0) (size 38.1000 10.1600)

@@ -75,7 +75,8 @@ station receives while it transmits. A switch cannot do that; rev A's passed its
 25 dB down in either state (measured, REVB row 55). The alternatives:
 
 * **one dual-polarized dish per link**, transmit on one polarization and receive on the other, on carriers 500 MHz
-  or more apart, with the module's band filter ahead of its LNA. The 5 to 7 GHz dishes with two ports are built for
+  or more apart, with a channel filter ahead of RX ANT (outside the module: rev B has no band filter of its own,
+  DESIGN_NOTES 19.3). The 5 to 7 GHz dishes with two ports are built for
   this (`research/BANDS_AND_ANTENNAS.md`). Three dishes at the prover;
 * or two dishes per link, as rev A's demonstration used. Six at the prover.
 

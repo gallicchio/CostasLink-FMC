@@ -22,6 +22,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 6d. each footprint's LCSC field, and each unconnected pin on the net name the schematic gives it, so that KiCad's
     schematic parity (tools/parity_check.py) compares like with like;
 6e. ground vias in each chip's paddle that has fewer than four, where they clear every other net (tools/paddle_vias.py);
+6f. no paste on the pads of a part that is not fitted (design review round 1);
 7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
@@ -187,6 +188,20 @@ def main():
     import paddle_vias
     print("post_fixups: %d ground vias added in paddles (tools/paddle_vias.py)"
           % paddle_vias.add(board, log=lambda s: None))
+    # 6f. no solder paste on a part that is not fitted: the stencil would print it on the bare pads and the reflow leave
+    # domes there (C775 on the PA's output among them). Design review round 1, 2026-12-16 (Kimi K3.1 Pro's DNP-1): all
+    # seven DNP parts' pads were in the paste gerbers. A part fitted later is soldered by hand.
+    nopaste = 0
+    for fp in board.GetFootprints():
+        if fp.IsDNP():
+            for pad in fp.Pads():
+                ls = pad.GetLayerSet()
+                if ls.Contains(pcbnew.F_Paste) or ls.Contains(pcbnew.B_Paste):
+                    ls.RemoveLayer(pcbnew.F_Paste)
+                    ls.RemoveLayer(pcbnew.B_Paste)
+                    pad.SetLayerSet(ls)
+                    nopaste += 1
+    print("post_fixups: paste taken off %d pads of parts not fitted" % nopaste)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(path)
     print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "

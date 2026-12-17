@@ -101,6 +101,15 @@ and no pin may be driven above its limit in any of them.
 **2.3 One "rails good" signal enables the translators.** Until every module rail is up, nothing from the FPGA
 reaches a chip. This closes rev A's fault of serial words written into unpowered synthesizers at every cold start
 (rev A's pin audit).
+- **The threshold, since 2026-12-16 at 87 % of each rail** (255 k, 261 k and 121 k over 12.4 k; it was 95 %). At 95 %,
+  with the TPS7A94's limits (FB_PG 0.19 to 0.21 V rising, 100 nA, tps7a94.txt L374 and L380), the set current's 1 %
+  (L283) and 1 % resistors, a rail's trip could sit above the rail itself, and one low PG holds every translator
+  off: the card could not be programmed (design review round 1, GPT-6.3 Astra's P2). At 87 % the worst trip is 5 %
+  under the worst output, and the divider stays under the 12.5 k that keeps the full current limit (L1528).
+- **The cost: a slower last stretch.** The regulator's fast start ends at its PG threshold; the rest comes on NR/SS's
+  own time constant (33.2 k x 4.7 uF, 0.16 s), about 0.4 s from 87 % to within 1 %. So "rails good" can come while
+  5V0_A is still under the 5.0 V the DAC60508s' gain of two needs. Software waits 0.5 s after "rails good" before it
+  sets the DACs' gain, or reads their alarm and clears it (docs/BRINGUP.md).
 
 **2.4 Outputs that act on the world rest off.** The transmit enable and the four trigger lines have pull-downs on
 the module's side that beat any pull-up an unconfigured FPGA applies; the trigger drivers and the PA also need the
@@ -310,8 +319,13 @@ put no voltage on the cable.
   * The input range at the pins is -1.0 to +2.5 V (VEE + 1.5 V to VCC).
   * The LVDS outputs are referred to ground and go straight to the FPGA.
 * **The threshold:** a DAC60508 channel (0 to 5 V), divided to -2.5 V by 10k over 15k (-1.0 to +2.0 V at the pin,
-  -2 to +4 V at the jack in the 50 ohm mode). An OPA2388 half buffers it, then 100 ohm and 100 nF.
+  -2 to +4 V at the jack in the 50 ohm mode; with the hysteresis network's pull below, -0.87 to +1.96 V at the pin and
+  -1.75 to +3.91 V at the jack: GPT-6.3 Astra's I1, 2026-12-16). An OPA2388 half buffers it, then 100 ohm and 100 nF.
   * Keep the signal within 1.5 V of the threshold at the pins: the TLV3801's recommended limit between its inputs.
+    Past about 1.4 V its input diodes (back to back, 2 x 50 ohm, tlv3801.txt L884-918) conduct into the threshold's
+    100 nF: a 5 V pulse in the 50 ohm mode (2.5 V at the tap) against a threshold near 0 V puts about 3.7 mA in,
+    which moves the threshold about 4 mV for each 100 ns of the pulse, restored by the buffer in about 10 us
+    (Grok 4.7's F2, design review round 1). Under the pin's 10 mA; a cost to fast trains of long pulses.
 * **Hysteresis (Prompt 84).** The TLV3801 has 2 mV of its own (its data sheet L316). That is enough for fast
   edges: a 10 MHz sine of +7 dBm crosses at 22 mV/ns and is through 2 mV before the comparator can respond. It is
   not enough for slow or noisy inputs. So:
@@ -320,8 +334,9 @@ put no voltage on the cable.
   * **Amount:** 350 mV x 100/3.4k = **10 mV at the pins**, 20 mV at the jack in the 50 ohm mode. It takes effect
     within 0.2 ns.
   * **Bias error:** the input's bias current (10 uA at most) puts 1 mV on the 100 ohm.
-  * **Threshold shift:** the feedback pulls the threshold 2.9 % of the way toward the outputs' 1.2 V common
-    mode. It is a fixed linear map, which the software inverts when it sets the DAC.
+  * **Threshold shift:** the feedback pulls the threshold 5.7 % of the way toward the outputs' 1.2 V common
+    mode at DC: the buffer's 100 ohm and the 100 ohm before IN+ together, 200 over 3.5 k (2.9 % until 2026-12-16,
+    which counted one; the hysteresis likewise grows from 10 mV at an edge to 20 mV after the 100 nF settles). It is a fixed linear map, which the software inverts when it sets the DAC.
   * **Load on the LVDS leg:** at most 0.66 mA.
   * **Changing the amount:** 6k8 gives 5 mV. Not fitted gives the internal 2 mV alone. 330 ohm in place of the
     100 ohm gives 32 mV, at the cost of 3 mV of bias error.
@@ -479,7 +494,7 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   that can send it, 26 dB down, to a 1 k injection at the LNA's input instead (self-test). **No filter bank** on these
   boards: two SP3T switches before the LNA would cost 1.8 dB of noise figure for filters not chosen, and JLCPCB
   stocks no 5 to 6 GHz filter.
-* **Arms**: THS4541 at a gain of 2 (402/200 ohm) on 5.10 V, Vocm from the mid-point, DC coupled from the
+* **Arms**: THS4541 at a gain of 1.81 from the demodulator's pins (402 over 22 + 200 ohm; 1.63 from its internal source, 25 ohm a leg; until 2026-12-16 written as 2: design review round 1) on 5.10 V, Vocm from the mid-point, DC coupled from the
   demodulator. Places for a feedback capacitor and an input capacitor are left unfitted. **Each output reaches its
   comparators through 22 ohm, with the feedback taken at the amplifier's pin** (2026-11-26, section 17): the data
   sheet says a capacitive load straight on the output "can lead to an unstable response" and asks for series
@@ -491,7 +506,7 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   that take the arms' 2.40 V to its 0.9 V: **200 over 124 ohm with 1.5 pF across the pair** since 2026-11-26 (0.92 V;
   77 ohm a leg, about 200 MHz into the converter), tapped at the amplifiers' own pins. They had been 1 k over 604
   with 4.7 pF: 29 MHz, a 12 ns edge, where PLAN.md 3.5 asks the ADC to show the received edge and the carrier loop's
-  simulation samples the arms' own 283 MHz. Each leg takes 7.4 mA from its amplifier (30 mA in all on 5V0_A, 13 mA at
+  simulation samples the arms' own 320 MHz (283 MHz until 2026-12-16, at a gain of 2). Each leg takes 7.4 mA from its amplifier (30 mA in all on 5V0_A, 13 mA at
   12 V, which the model's budget does not count). **5V0_A is 5.10 V**: the DAC60508's gain of two needs VDD of 5.0 V or more.
 * **Detectors and triggers**: sections 8 and 9's baseline (translator and LMG1025, 2 ohm into the cable). TX_INH,
   an open-drain inverter of the transmit enable pulled up to 5 V, holds the modulator's DSOP and every driver's IN-.
@@ -527,7 +542,7 @@ short as the room allows; this table is the whole of each.
 | J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
 | J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
-| J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.37 A; pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
+| J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 974 mA typical against the standard's 1 A (a fully used D+2 card runs from its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
@@ -1463,7 +1478,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
 
 - [x] S1. Thermal: the PA at its 1.4 W limit, the 8 V regulator from 12 to 15 V, the demodulator's paddle with its
   middle row of vias gone, the modulator, the synthesizers. Done 2026-12-08 (`sim/thermal.py`; "S1, calculated"
-  below): the card needs air moving across it, 2 m/s or more; and the PA's paddle had no via (now nine).
+  below): the card needs air moving across it, 2 m/s or more; and the PA's paddle had no via (nine on that board).
+  **Re-opened and closed again 2026-12-16** (design review round 1): on the 168 mm board the paddle had two, and
+  the model had not seen it ("S1, again at 168 mm" below).
 - [x] S2. The 12 V budget at maximum figures against the FMC's 1 A. 1020 mA with every part at its maximum
   (`sim/budget_max.py`, 2026-12-08; "S2" below).
 - [x] S3. Supply spurs at the comparators' inputs (the regulators' rejection curves); the beads' resonances. Done
@@ -1618,6 +1635,28 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   paddle that has fewer than four with 0.25 mm vias at 0.5 mm, where KiCad's shapes clear every other net on every
   layer: 58 vias on the shipped board, the PA nine, the first LNA seven. The driver (U760) and the second LNA (U830)
   have two each: FMC_GA1 on In2 and BIAS_U830 on In4 run under them (a re-route could clear them).
+- **S1, again at 168 mm (2026-12-16, design review round 1: Kimi K3.1 Pro's G3-1 and G3-2, GPT-6.3 Astra's T1).**
+  Two faults hid each other. The board grew from 120 to 168 mm, the route of 2026-12-16 laid the 8V0_PA trunk on
+  In4 through the PA's paddle (two vias fitted, not nine), and `sim/thermal.py` still drew a 120 mm plate: nine of
+  its sixteen parts (the PA, the driver, both LNAs, the modulator, the 8 V and two 5 V regulators, both bucks) were
+  off it, their temperatures NaN, which no comparison calls over; and no gate ran the model. With the board's own
+  outline, the PA's lead was 93 C at 2 m/s and 88 C at 3 m/s. Now: the trunk moved east of the paddle at 0.2 mm
+  (`tools/hand_repair.py` 9), seven vias in the paddle; the plate read from Edge.Cuts, a part off it or a NaN an
+  error, and the model a release gate at 2 m/s and more (`tools/final_checks.py`).
+
+  | case (typical currents, 10.1 W on the board) | PA ground lead (85 C) | PA junction (150 C) | modulator's board (85 C) | demodulator's board (85 C) |
+  |---|---|---|---|---|
+  | still air, 25 C | **100 C** | **153 C** | **86 C** | 83 C |
+  | still air, 40 C (a closed box) | **112 C** | **165 C** | **98 C** | **95 C** |
+  | air at 1 m/s, 25 C | **90 C** | 143 C | 77 C | 74 C |
+  | air at 2 m/s, 25 C | 82 C | 136 C | 70 C | 67 C |
+  | air at 3 m/s, 25 C | 78 C | 131 C | 66 C | 64 C |
+
+  At the limits together (the PA at its rated 1.4 W, the bus from a 15 V jack) the PA's lead is 91 C at 2 m/s and
+  86 C at 3 m/s, its junction 156 and 151 C: a PA drawing its maximum current needs more than the fan. So at
+  bring-up the PA's thermistor (telemetry channel 13) is read in the first minutes with PA_EN high (BRINGUP.md), and
+  if it runs hot: more air on the RF end, its bias lower (R771 / R772), or a heat sink on the back under its vias
+  (the back's ground there is under mask; a mask opening is a copper-free change for the next order).
 - Checks for the order (2026-12-08), beyond the gates before:
   - **JLCPCB's records** (`mfg/release_checks.py`, in the release): every land pattern fits, no part wants a hole
     the board lacks, the CPL simulated onto our pads for 93 parts on both sides, all 132 codes' values, numbers and
@@ -1777,7 +1816,7 @@ in its own receive channel. The numbers (est., from README "Range" and this boar
 | the receiver's noise, referred to RX ANT | -88 dBm | a 200 MHz arm, 3 dB noise figure |
 | the transmitter's carrier at TX ANT | +20 dBm | the PA |
 | what reaches the arms | a 500 MHz beat in both I and Q | the demodulator mixes it down like the wanted carrier |
-| the arms' rejection at 500 MHz against their passband | about 10 dB | the demodulator's baseband, the amplifiers at a noise gain of 3; the unfitted 2.2 pF across each demodulator pair adds about 3 dB (with the pair's 2 x (50 + 22) ohm, a pole near 500 MHz, 0.3 ns of time constant) |
+| the arms' rejection at 500 MHz against their passband | about 10 dB | the demodulator's baseband, the amplifiers at a noise gain of 3; the unfitted 2.2 pF across each demodulator pair adds about 1 dB (the demodulator's 25 ohm a leg and the 22 ohm against the amplifier's input, 76 ohm: a pole near 950 MHz, 0.17 ns; written as 3 dB and 500 MHz until 2026-12-16, Kimi K3.1 Pro's IO-08) |
 | so the carrier allowed at RX ANT | -78 dBm | -88 + 10 |
 | so the isolation needed, TX ANT to RX ANT | **98 dB** | the antennas' coupling, any filter and the board's own leak together |
 
@@ -1800,7 +1839,7 @@ filters are per link and external). The module's part is never to be the limit:
   modulator, the synthesizers' output inductors and loop-filter parts), and even an 8 x 8 mm can, which would hold
   the chip alone and not its loop filter or output network, crosses R730 round the transmit synthesizer and L501
   and L502 round the receive one. A can needs a placement planned for it.
-- **The 2.2 pF places stay unfitted.** 3 dB at 500 MHz for 0.3 ns on the latency path is the wrong trade; the remedy
+- **The 2.2 pF places stay unfitted.** About 1 dB at 500 MHz for 0.17 ns on the latency path is the wrong trade; the remedy
   is the receive channel filter. They are there if the bench finds a beat near the decision margin.
 - **Not computed:** the leak through the board itself (radiation inside the module, the shared 12 V and ground) has
   no model here; rev A's bench (row 10) is the only figure: about -53 dBm at RX MON with its transmitter at +4 dBm.
@@ -1866,7 +1905,7 @@ Jason, on the cooling options (S1 above: the card wants 2 m/s of air): "add a fa
 sticking this in a box on the roof."
 
 - **The circuit** (`gen/blocks2.py` housekeeping; sheet hk). The 12 V bus through a TPS259470A (U1400), the mast
-  feeds' eFuse, limited to 0.37 A (9.09 k, a value already on the board): a quiet 60 to 80 mm fan draws 0.05 to
+  feeds' eFuse, limited to 0.37 A (9.09 k, a value already on the board; since 2026-12-16 0.5 A with 6.65 k, because 9.09 k is outside the 549 to 6650 ohm the sheet allows, tps25947.txt L354: design review round 1; 0.5 A is the part's least limit. A shorted fan on the carrier's 12 V can now trip the FMC's eFuse too, 0.85 + 0.5 A against its 1.25 A, so the whole module goes off rather than the fan alone; from the DC jack it does not): a quiet 60 to 80 mm fan draws 0.05 to
   0.15 A running and about twice that starting, and the FMC's own eFuse (U200) trips at 1.25 A, 0.85 A of it the
   module's. Its fault joins the others on FLT_N. A B5819W Schottky from OUT to ground and 1 uF at OUT for the cable's
   inductance (tps25947.txt L3778, L3914). The header J1400 is a plain 1 x 4 pin header, 2.54 mm (JLCPCB C32713270):
@@ -2353,16 +2392,68 @@ the generator stopped after the connector's ground vias).
 On 2026-12-16 JLCPCB had 4 of the 6.8 nF C0G ±2 % (C512, C532) and 6 of the 160 pF C0G ±1 % (C513, C533), each
 under its minimum buy. Jason asked whether looser parts in stock keep the loops within specification, so that the
 first boards need no consigned parts. They do. `sim/loop_tolerance.py` takes every corner of the five parts'
-tolerances (the 390 pF and the resistors at 1 %) at the VCO gains the MAX2871 promises:
+tolerances (the 390 pF and the resistors at 1 %) at VCO gains of 40 to 130 MHz/V:
 
 | VCO gain | as first chosen (C2 2 %, C3 1 %) | C2 and C3 at 5 % |
 |---|---|---|
 | 40 MHz/V | 57.5 to 58.6 kHz, 47.9 to 49.5 degrees, peaking 3.2 dB at most | 57.2 to 58.8 kHz, 46.9 to 50.5 degrees, 3.3 dB |
 | 60 MHz/V (the design point: 81 kHz, 49.7 degrees) | 80.3 to 81.8 kHz, 49.1 to 50.4 degrees | 80.1 to 82.1 kHz, 48.1 to 51.3 degrees |
 | 80 MHz/V | 102.2 to 104.1 kHz, 47.6 to 48.9 degrees | 101.9 to 104.5 kHz, 46.7 to 49.9 degrees |
+| 100 MHz/V (the sheet's one figure) | 122.8 to 125.2 kHz, 45.2 to 46.6 degrees | 122.3 to 125.8 kHz, 44.3 to 47.5 degrees |
+| 130 MHz/V | 151.4 to 154.4 kHz, 41.1 to 42.7 degrees | 150.5 to 155.4 kHz, 40.2 to 43.5 degrees |
+
+**Which VCO gain is real** (design review round 1, Grok 4.7's F9 and GPT-6.3 Astra's L1, 2026-12-16): the MAX2871's
+electrical table gives only "VCO Sensitivity 100 MHz/V typical" and no range (max2871.txt L152). The 40 to 80 MHz/V
+this note first said the sheet "promises" is rev A's reading of its typical curves across the band
+(CostasLink-PYNQ-Z2 `sim/budget.py`). So 100 and 130 are swept too: 40 degrees or more at every corner. If bring-up
+measures the loop at a band's top too fast, the charge pump's code (CP, 7 here) comes down in software: the loop
+gain is Icp x Kvco.
 
 The VCO's own spread moves the crossover from 58 to 103 kHz; the capacitors at 5 % move it by 1.3 % more, and the
 phase margin by about a degree. The reference spur's filtering at 25 MHz changes by 0.6 dB. Both parts stay C0G, the
 reason the loop asked for (no voltage coefficient, no piezoelectric pickup): Murata's GRM1555C1H682JE01D (C1518206,
 14 638 in stock), the same part as before at the looser grade, and Yageo's CC0402JRNPO9BN161 (C576706, 8 347). The
 footprints are 0402 as before, so the board does not change.
+
+### 19.11 Design review round 1: what changed before the order (2026-12-16, Prompts 104 and 105)
+
+Four outside reviewers and the author's own review read commit f66d640 (`design-reviews/`; the grading and every
+finding's verdict in `design-reviews/EVALUATION.md`). Jason's word (Prompt 105): fix what should be fixed before the
+order and note the rest. Changed:
+
+- **The PA's paddle** (Kimi K3.1 Pro G3-1 and G3-2, GPT-6.3 Astra T1, the author's own review): seven ground vias,
+  the 8V0_PA trunk on In4 moved east of it (`tools/hand_repair.py` 9); `sim/thermal.py` on the board's own outline,
+  with parts off it and NaN as errors, and a release gate at 2 m/s and more. S1 above, "S1, again at 168 mm".
+- **The DC jack's diode** (found while checking Kimi's G1-1): D350 (SS34, B.Cu) sat on bare pads with 0.2 mm tracks,
+  though `gen/copper.py` HEAVY asks 1.2 and 1.0 mm for 12V_JACK and JACK_IN. The jack carries the card when it runs
+  from the jack (about 1 A) and both mast feeds (0.5 A each): 2.5 A is about 1.25 W in the diode. Its 70 C/W is
+  for 5 x 5 mm pads (ss34.txt L79) and its junction is rated to 125 C (L80). Now each pad has a pour of its own
+  net on B.Cu, 19 and 20 mm2 besides the pad (`tools/hand_repair.py` 10; six stitching vias moved out of the way).
+  By the sheet's figure that is about 30 C over the board at 1 A and 90 C at 2.5 A. **Measured at bring-up** with
+  both feeds loaded (BRINGUP.md); if its case passes 100 C, keep the feeds under 0.25 A each. No gate saw it:
+  the model feeds 12V_BUS from U200 alone and gives the jack's path no current (left for the next revision).
+- **Power-good at 87 %** (Astra P2, Kimi P6): 2.3 above.
+- **The fan's eFuse at 0.5 A** (Grok 4.7 F4, Astra P6): 6.65 k, inside the sheet's 549 to 6650 ohm (19.5).
+- **No paste on the seven parts not fitted** (Kimi): `tools/post_fixups.py` 6f; the release fails on a DNP
+  part's pad in a paste layer, and on a fitted part without an LCSC code.
+- **`tools/final_checks.py` exits 1** when a gate is not met (C5 still is).
+- **Documents:** the arms' gain (1.81), the VCO gain's source with 100 and 130 MHz/V swept (19.10), the cooling
+  figures, the start-up wait for the DACs (2.3), the inputs' threshold range and pull (8), the inputs' limit while
+  the module is off, the outputs' short, the back fiducial's place and the end launches' remark (ORDER_NOTES).
+
+Left for the next revision, with what the bench does meanwhile (`design-reviews/EVALUATION.md` "Left for the next
+revision" has every item):
+
+- **The self-test path caps the isolation from TX OUT to RX IN** (Astra R1, Kimi B3-1). Through R775, the switch
+  U780 off (18 to 24 dB, sky13370.txt L121), ST_LINE and R801 into the LNA's input: about 71 to 86 dB with ideal
+  1 k resistors, 62 to 71 dB with an 0402's 0.06 pF across each, against 19.3's 100 dB. It enters behind the external
+  channel filter. At +20 dBm out that is -51 to -66 dBm at RX IN against 19.3's -78 dBm. The path stays fitted: it is
+  how a module measures its own delays and its cables (EXPERIMENT_SETUP 2, SYNCHRONIZATION row 7), and no part
+  value lowers the leak without lowering the self-test by as much. The bench measures it (19.3's procedure, the switch
+  in its detector state, then again with R801 lifted). If the beat nears the decision margin, R801 comes off for link
+  runs and goes back for calibration. Software sets the switch's state whenever the transmitter is on: "00" is
+  undefined (sky13370.txt L262). Next revision: a switched, terminated injection at the receive end.
+- **The 1 uH chokes' cold ends** (L1301.2, L1351.2; Kimi RF-04): the 100 pF at the 6.8 nH's cold end is the feed's
+  RF bypass. The 1 uH's own cold end has only the eFuse's 1 uF, 22 and 15 mm of copper away, beside the supply
+  pours on In5 and In2. The leak is not computed and is smaller than the self-test path's. Bench: a 10 pF 0402 from the
+  choke's cold pad to the ground pour (mask scraped), rev A's rework. Next revision: that capacitor placed.

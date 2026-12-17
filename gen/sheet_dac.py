@@ -7,7 +7,7 @@ PAPER = "A2"
 TITLE = "the threshold and trim DACs"
 G = 2.54
 DACS = [("U930", "C930", "C931", "C932",
-         "the eight window thresholds (TH_IW1..4, TH_QW1..4): each window comparator's IN+, through its 100 ohm "
+         "the eight window thresholds (TH_IW1..4, TH_QW1..4): each window comparator's IN+, through its 1 k "
          "and 1 uF at the comparator"),
         ("U931", "C933", "C934", "C935",
          "the sign comparator's threshold and the seven inputs' thresholds (each divided down to -1.0 V..+2.0 V "

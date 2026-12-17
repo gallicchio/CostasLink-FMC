@@ -62,7 +62,7 @@ A comparator pair is high (its _P above its _N) when its arm's leg, or its input
 threshold. On the board the
 comparators are wired with both pairs of pins exchanged (signal on IN-, threshold on IN+, OUT- to _P), which
 gives the same logic and lets every pair reach the connector without crossing itself. The baseband arms
-are not inverted: each amplifier takes the demodulator's HI on IN+, so its _P leg is 2 x (HI - LO) above the
+are not inverted: each amplifier takes the demodulator's HI on IN+, so its _P leg is 1.81 x (HI - LO) above the
 middle (docs/DESIGN_NOTES.md 16.1, the signs end to end). The sign of a transmit pair is as drawn: _P high
 raises the modulator's + baseband pin of that axis.
 
