@@ -50,6 +50,10 @@ layer's error. If they do not, the round is not trusted.
 
 ## 3. What limits the fine layer (est)
 
+Superseded by `TIME_TRANSFER.md` (Prompt 110), simulated on the board's chains: 5 to 15 ps across a room with one
+antenna a station and both directions on one carrier in turn, 50 to 200 ps as the link is built (two antennas, two
+carriers), the difference being reflections. The table below is the first estimate, kept for its list of terms.
+
 | term | size | what is done about it |
 |---|---|---|
 | the time stamp | 21 ps a code | averaged |

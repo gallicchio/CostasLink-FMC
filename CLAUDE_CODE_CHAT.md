@@ -2991,3 +2991,46 @@ each model's whole use in dollars and sums to the $170: Kimi $85.49, Astra $45.5
 summaries on GPT-6 Luna), Grok $22.82, Carbon $15.80, the smoke tests $0.03. Nothing more can run on Copilot
 until the reset on 2027-01-01 unless the budget is raised. EVALUATION.md and CLAUDE_PCB.md now give the cost in
 dollars and how the plan and the budget are spent.
+
+## Prompt 110 (2026-12-17)
+
+> Using a pair of these boards, come up with a scheme to do 2 way time transfer over the 5.8 GHz link. If i put a 10 MHz and 1pps into one side, how accurate will these be on the other side? What sets that limit? How much and how fast can the link conditions change while maintaining accuracy levels degraded by known amounts? Are there any smaller tweaks to the board that would make this application much better? Take your time and simulate whatever needs simulation overnight.
+
+> Treat the 10 MHz and 1pps as just one example. If a pair of these board across the room on different FPGAs is better at other time transfer tasks, talk about those too. Write up your findings in a .md file and also say them here in the chat.
+
+Answer: written up in `docs/TIME_TRANSFER.md`, from five new simulations in `sim/twtt/` (four figures).
+- **The scheme.**
+  - Frequency comes from the carrier: B's VCXO locks to A's carrier, and B's FPGA runs on it.
+  - Time comes from marks sent both ways, 1e5 a second. Each mark is the idle to +1 on I for 20 ns and back. Its
+    two edges are time-stamped, and their mean (the centre) cancels walk to first order.
+  - B steers its timescale with a 20 Hz loop.
+- **Accuracy at B** (est.):
+  - Noise is under 1 ps. B's clock follows A's frequency to 0.1 to 0.4 ps rms.
+  - The offset is good to 5 to 15 ps across a room with one antenna a station, both directions on one carrier in
+    turn (TDD), after side-by-side calibration.
+  - As built (FDD, two antennas, two carriers), reflections add 5 to 15 ps with dishes indoors, 50 to 200 ps with
+    horns, and up to about 200 ps outdoors over the ground. With TDD and one antenna they cancel exactly.
+  - B's physical outputs add their drivers' drift, about 5 to 10 ps/°C, unless looped back into an input.
+- **What limits it:** non-reciprocal delays (reflections, each module's transmit-less-receive drift with
+  temperature, B's output drivers), not noise.
+- **How fast the link can change:**
+  - Anything both directions share is followed. 1 cm of mast sway at 0.5 Hz leaves 0.7 ps rms. A 10 ps sway at 1,
+    5 and 20 Hz leaves 0.35, 1.7 and 5.2 ps, and everything is measured every ms.
+  - Fades to 25 dB leave 0.85 ps rms. Dropouts of 10 ms cost nothing; 1 s costs about 1 ns until re-lock (est.).
+  - One-sided changes pass through halved.
+- **New finding for the link itself:** a +7 dBm sine into REF IN may add about 5 to 6° rms to the carrier's phase
+  noise, if the TLV3801's unspecified noise is 0.3 mV (est.). That puts about 2 % of the 3 x 3 grid's I = 2
+  messages, and 11 % of the 5 x 5 grid's I = 3 messages, outside their windows from phase noise alone.
+  - Fixes: a square wave or +13 dBm. Lowering the charge pump to about 0.6 to 1 mA helps a little (4.6°).
+  - README and BRINGUP now say so; the bench measures the squarer's jitter.
+- **Other jobs, best first:**
+  - one timescale in two FPGAs, and the 7 inputs of each as one time tagger;
+  - a clock comparator (0.1 ps at 1 s);
+  - frequency only (no calibration);
+  - path monitoring;
+  - outputs at agreed times.
+- **Board tweaks:** none needed and none advised before the order. The attenuator mutes a TDD slot without
+  TX_INH, the NTCs are there, and the FPGA can forward the VCXO. For the next revision: REF OUT able to carry the
+  recovered VCXO (U1202 P16 or P17 spare), REF IN's comparator at the jack's full voltage, and the OUT jacks
+  separate from TX_INH.
+- `SYNCHRONIZATION.md` section 3 (100 to 200 ps) now points to the new document.

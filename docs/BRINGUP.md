@@ -155,7 +155,7 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 
 | connector | test |
 |---|---|
-| REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm, its threshold set to the middle of each: the transmit synthesizer locks to it with REF_SEL high |
+| REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm, its threshold set to the middle of each: the transmit synthesizer locks to it with REF_SEL high. On a scope, the squared output's jitter on the +7 and +13 dBm sines against the logic: about 14, 7 and 1 ps rms are expected if the comparator's noise is 0.3 mV (est., `docs/TIME_TRANSFER.md` section 5) |
 | REF OUT | into 50 ohm on a scope: about 1.8 V p-p at the reference's frequency |
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. Never above +16 dBm |

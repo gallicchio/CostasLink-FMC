@@ -1,0 +1,365 @@
+# Two-way time transfer with a pair of modules
+
+Jason, 2026-12-17 (Prompt 110): "Using a pair of these boards, come up with a scheme to do 2 way time transfer over
+the 5.8 GHz link. If i put a 10 MHz and 1pps into one side, how accurate will these be on the other side? What sets
+that limit? How much and how fast can the link conditions change while maintaining accuracy levels degraded by known
+amounts? Are there any smaller tweaks to the board that would make this application much better?" And: "Treat the
+10 MHz and 1pps as just one example. If a pair of these board across the room on different FPGAs is better at other
+time transfer tasks, talk about those too."
+
+Nothing here is measured. The simulations run on the board's own chains as laid (`sim/twtt/`). Numbers marked
+**est.** come from typical parts, not from this board, and are for the bench to replace. This document extends
+`SYNCHRONIZATION.md`, which planned the same layers before any of this was simulated and estimated 100 to 200 ps
+for the fine layer. Where the two differ, this one is newer. For position verification, 10 ps between two verifiers
+is 1.5 mm.
+
+## 1. The answers
+
+**The scheme.** Station A takes the reference: 10 MHz into REF IN and 1 pps into IN2. Station B follows it.
+- **Frequency comes from the carrier.** B's carrier loop locks B's VCXO to A's carrier, and B's FPGA runs on that
+  VCXO.
+- **Time comes from marks sent both ways.** Each station sends marks: one message each, a 20 ns step on I. Each
+  station time-stamps the other's marks in its FPGA, and the two-way difference gives B's offset every
+  millisecond.
+- **B steers its own timescale.** B shifts its time stamps, its 1 pps and its 10 MHz by that offset.
+
+The board needs no change for any of this; it is gateware, settings and, for the best results, two external parts
+(section 2).
+
+**What B's 1 pps and 10 MHz come out as** (est.: the simulations, with typical parts where this board has no
+figure):
+
+| | across a room, one antenna each, both directions on one carrier in turn (TDD), calibrated side by side | the link as built: two antennas each, carriers 500 MHz apart (FDD) |
+|---|---|---|
+| frequency | A's, exactly on average: B's clock is phase-locked to A's carrier, so it never drifts or slips while the link holds | the same |
+| B's clock's noise against A's | 0.1 to 0.4 ps rms from the carrier loop (1 Hz to 3 kHz), 0.2 to 0.9 ps from steering | the same |
+| the time offset, B's FPGA clock against A's | **5 to 15 ps**: calibration, and temperature at about 1 to 3 ps/°C a module | **add reflections**: 5 to 15 ps with dishes indoors, 50 to 200 ps with horns, up to about 200 ps outdoors over the ground |
+| B's physical 1 pps and 10 MHz edges | add B's output drivers: about 5 to 10 ps/°C unless an output is cabled back into an input and measured | the same |
+| a single edge's jitter at B's output | 5 to 10 ps rms (the FPGA's clocking and the drivers); placed in steps of 12 to 18 ps on a Zynq-7000, a few ps on a Zynq UltraScale+ | the same |
+
+**What sets the limit.** Noise does not: averaged over a second, it is well under a picosecond. The limit is
+whatever delays the two directions differently, which the exchange cannot see:
+1. **Reflections.** These matter when the two directions use different antennas or different carriers, as the link
+   is built.
+2. **Temperature.** Each module's transmit path and receive path drift differently.
+3. **B's output drivers.** These count only when the answer has to leave on a cable.
+
+**How fast the link can change** (section 6):
+- **Anything the two directions share is followed.** Air, sway and vibration: with a 20 Hz steering loop, 1 cm
+  of mast sway at 0.5 Hz leaves 0.7 ps rms.
+- **Faster changes are still measured.** The exchange sees them every millisecond, so they can be removed from
+  time stamps afterwards.
+- **Dropouts under about 10 ms cost nothing.** A 1 s dropout costs about 1 ns while B coasts on its VCXO, and is
+  recovered within milliseconds of re-locking.
+- **One-sided changes pass straight through, halved.** These are temperature, reflections and antennas moving
+  apart.
+
+**Tweaks.** None is needed, and none is advised before this order (section 10). The large improvements are in how
+the pair is used:
+- **One antenna per station, both directions on one carrier in turn.** Reflections then cancel exactly (sections 2
+  and 4).
+- **A square-wave 10 MHz, or a sine near +13 dBm, into REF IN.** A +7 dBm sine adds about 5° rms of phase noise
+  to the carrier (est.). That is a link problem, not only a timing one: from phase noise alone, about 2 % of the
+  3 x 3 grid's messages at I = 2, and 11 % of the 5 x 5 grid's at I = 3, would land outside their windows
+  (section 5).
+- **Outputs that matter cabled back into an input.**
+- **Temperature corrected** from the three NTCs already on the board.
+
+**Better jobs for a pair across a room than regenerating 10 MHz and 1 pps** (section 9):
+- **One timescale in two FPGAs.** The 7 inputs on each module become one distributed time tagger, 5 to 15 ps
+  between the stations.
+- **A clock comparator.** It compares two references to about 0.1 ps at 1 s, and to a few ps over hours.
+- **Frequency distribution.** It needs no calibration.
+- **Path monitoring.** It measures to a fraction of a millimetre.
+
+The less a task needs B's output drivers and FDD's two carriers, the better the pair does it.
+
+## 2. The scheme
+
+### 2.1 Settings
+
+| | station A (reference) | station B (follower) |
+|---|---|---|
+| REF IN | the 10 MHz: a CMOS square from 50 ohm, or a sine near +13 dBm (section 5) | nothing, or its own FPGA's forwarded clock (2.4) |
+| REF_SEL (transmit reference) | REF IN, with the synthesizer's reference doubler on: 20 MHz at its detector, N 290, charge pump 3.2 mA, the same 80 kHz loop as on the TCXO. The phase noise is the same as without the doubler; the detector's spur is 12 dB lower (section 5) | the TCXO, or REF IN (2.4) |
+| CLK_SEL (the FPGA's clock) | the transmit reference: A's FPGA runs on the 10 MHz (the least an MMCM takes) | the VCXO: B's FPGA runs on A's frequency, recovered |
+| IN2 | the 1 pps, time-stamped every second | its own 1 pps looped back from OUT0 (2.5), if B's 1 pps matters |
+| OUT jacks | | OUT0 the 1 pps, OUT1 the 10 MHz, both from the steered timescale |
+
+The receive synthesizers stay on their VCXOs as built. A's carrier is 290 times its doubled 10 MHz, and B's receiver
+multiplies its 25 MHz VCXO by 232. So B's VCXO runs at exactly 2.5 times A's reference. Both synthesizers are in
+integer mode, so the ratio is exact and there is nothing to count.
+
+### 2.2 Marks, time stamps, the exchange
+
+- **A mark** is one message: the idle to +1 step on I, held 20 ns, and back. The I window comparator between the
+  idle and +1 fires on the way out and on the way back. The FPGA time-stamps both edges with a carry-chain TDC, and
+  the mark's time is their mean, its centre. The centre does not move when the threshold is off the step's middle,
+  to first order (section 3). That removes the walk that rev A measured on one edge: 1 ns for each halving of the
+  level (`SYNCHRONIZATION.md` section 3).
+- **Marks are sent from the FPGA's clock at known times.** At 1e5 a second each way they take 0.2 % of the link.
+  They can share the link with other messages, and the carrier loop is undisturbed: the marks move only I, so the
+  mean stays on +I.
+- **Every millisecond, each station has the other's marks' times in its own timescale.** The stamps travel over the
+  link itself, or over Ethernet, and B computes its offset as ((t2 - t1) - (t4 - t3))/2 and the path delay as
+  ((t2 - t1) + (t4 - t3))/2.
+- **B steers its timescale** with an integrating loop (20 Hz is a good choice, section 6), by moving its MMCM's
+  phase. A jump of more than 6 sigma (a carrier cycle slip, a re-lock) is applied at once.
+
+### 2.3 FDD or TDD
+
+The link is built for **FDD**. Each module has a TX jack and an RX jack, normally to two antennas, and the two
+directions run at once on carriers 500 MHz apart. Two-way transfer cancels only what both directions share, and
+reflections are shared only on **the same antenna at the same frequency** (reciprocity). So for time transfer, run
+**TDD**:
+- **One antenna per station.** The TX and RX jacks join at an SPDT T/R switch (absorptive, 5 to 6 GHz, TTL
+  control, 40 dB or more isolation), switched from a spare OUT jack.
+- **One carrier both ways.** Program B's transmit synthesizer and A's receive synthesizer to A's carrier.
+- **Take turns, in short slots.** Order them A, B, B, A, so a steady change cancels. The channel changes slowly: a
+  person walking changes it over about 25 ms (λ/2 at 1 m/s). The slots' length is set by the carrier loops instead,
+  which now see their carrier only half the time. Slots of 10 to 20 µs give a frame rate of 12 to 25 kHz, four to
+  eight times the loops' 3.1 kHz. Each slot also needs a guard for the flight time: 27 ns across a room, 3.3 µs
+  over 1 km. Over long links, narrow the carrier loops instead.
+- **The listening station silences its transmitter in a microsecond.** It drives its baseband to zero (I and Q both
+  0, the carrier suppressed to the trimmed LO leak) and sets its transmit attenuator (PE43711) to 31.75 dB.
+  **TX_ENABLE stays high.** Taking it low would also hold every OUT jack low (TX_INH reaches the LMG1025s'
+  IN-), and B's 10 MHz and 1 pps would stop.
+- **Each carrier loop holds while its own station transmits.** The VCXO coasts for 20 µs, which costs well under
+  0.1 ps (section 6's coasting).
+- A circulator instead of the switch needs no control. But it lets about 20 dB less than the switch through from the
+  transmitter, which leaves a static error of the order of a picosecond that moves with temperature.
+
+TDD halves each direction's mark rate. That costs a factor of √2 in noise, which is negligible here. A slot of 20
+µs still carries a hundred marks.
+
+### 2.4 B's transmitter on A's frequency (optional)
+
+B's transmitter can stay on its TCXO: the marks' timing comes from B's FPGA, not from its carrier. To put B's carrier
+on A's frequency as well, the FPGA forwards the VCXO clock out of an OUT jack (an ODDR, no MMCM), and a cable takes it
+to B's REF IN (REF_SEL high). This is needed to:
+- relay the frequency onward to a third station;
+- measure the two-way carrier phase.
+
+B's carrier then has 1.9° rms of phase noise instead of the TCXO's 0.9° (section 5). The recovered VCXO cannot
+reach REF OUT on this board (section 10).
+
+### 2.5 Calibration, once a pair
+
+- **Put the two stations side by side on one reference.** The 10 MHz goes to both REF INs from one splitter, the
+  1 pps to both IN2s. Measure the splitter's cables with a scope.
+- **Join the two antenna ports** (the T/R switches' common ports) by a cable and an attenuator.
+- **Run the exchange.** The offset it reports should be zero. What it does report is the pair's constant, the
+  difference of the two stations' (transmit less receive) delays, and it is subtracted in the field.
+- **Do it at two or three temperatures,** with a heat gun or a chamber, reading the NTCs at the PA, the demodulator
+  and the oscillators. That gives each module's temperature coefficient (section 7).
+- **The two FPGAs may differ** (a ZCU102 and a ZedBoard). Their TDCs and I/O delays differ, so the constant
+  belongs to the pair of carriers too.
+
+## 3. A mark's timing (`sim/twtt/edge_timing.py`)
+
+![A mark at the comparator; walk; noise](images/twtt_edges.svg)
+
+| | result |
+|---|---|
+| a mark's centre | 14.0 ns after the first transmit pair switches (the rising edge at 4.0 ns, as the README's decision time) |
+| threshold off the step's middle by 0.1 step | each edge moves 150 ps; the centre 5.7 ps (second order: 24 ps at 0.2) |
+| the received level 0.5 dB off and the threshold not moved | each edge 125 to 140 ps; the centre 4 ps. The gateware sets the threshold from the ADC's measured idle and step; within 0.03 step of the middle, the centre is within 0.5 ps |
+| noise, one mark's centre, at the idle's S/N in 200 MHz | 39 ps rms at 30 dB (the 3 x 3 grid's floor), 17 at 38 (across the lab), 7.5 at 45, 4 at 50. At 20 dB the falling edge breaks up (450 ps) |
+| a small bias at low S/N | +2.6 ps at 30 dB, +4.4 at 25: keep the two directions' S/N alike, or correct from the table |
+| the carrier | the centre's delay changes 200 ps across 5.0 to 6.0 GHz; 5.8 GHz is 54 ps later than 5.3. In FDD that is part of the pair's constant; in TDD it cancels |
+| a time stamp's own spread (est.) | 6 ps on a Zynq UltraScale+ (ZCU102), 12 on a Zynq-7000 (ZC706, ZedBoard): carry-chain TDCs after code-density calibration |
+| precision, 1e5 marks a second each way | at 38 dB: 0.06 ps in 1 s, 1.9 ps in 1 ms |
+
+The TDC's nonlinearity needs care. B's clock is locked to A's, so a mark arrives at the same phase of the TDC's
+clock every time and its error never averages out. The launch times are therefore dithered over the TDC's clock
+period, from the OSERDES's 1 ns steps, an ODELAY or an MMCM phase step, and the TDC is calibrated by code density
+against an unrelated clock.
+
+## 4. Reflections (`sim/twtt/multipath.py`)
+
+![Reflections outdoors, across a room, and a person crossing](images/twtt_multipath.svg)
+
+Each direction's copies are found by the image method: the ground, or a room's walls, floor and ceiling, once and
+twice. Each copy is weighted by both antennas' patterns. Each direction then goes through the board's chain, with
+the carrier loop locked to the sum and the level loop normalising it. The clock offset's error is half the
+difference of the two directions.
+
+| geometry | FDD, two antennas (as built) | TDD, one antenna each |
+|---|---|---|
+| across a room, 8 m, 15 dBi horns, 200 random rooms | marks: 65 ps median, 171 at the 90th percentile; carrier phase: 2.3 and 5.9 | 0 |
+| the same with 24 dBi dishes | marks: 5.5 and 14; carrier phase: 0.6 and 1.5 | 0 |
+| outdoors over the ground, dishes 10 m high, 0.3 to 1.5 km | marks: 84 ps median, 202 at worst; carrier phase: 3.8 and 8.2 | 0 |
+| a person crossing the 8 m link (horns) | marks: ±55 ps as they cross, ±1.3 ps averaged over 1 s; carrier phase ±4 | 0 |
+
+Measured on the carrier's phase instead of the marks, the error is 10 to 30 times smaller. A copy of relative
+amplitude a and extra delay τ moves the marks' edges by about a·τ, but the carrier's phase by at most a radians: a
+times 27 ps at 5.8 GHz. A room's reflections arrive nanoseconds late, so the carrier's phase wins. A carrier-phase exchange needs B's carrier coherent with B's clock (2.4) and A's FPGA
+to compare its VCXO with its reference, so it is the second step. TDD with one antenna is simpler and better: it
+removes reflections whatever the method.
+
+## 5. The reference and the carrier (`sim/twtt/ref_noise.py`)
+
+![A's carrier's phase noise by reference, and what B's demodulator sees](images/twtt_ref_noise.svg)
+
+REF IN squares its input with a TLV3801 at half the jack's voltage. On a 10 MHz sine the slope at the crossing is
+slow, so the comparator's input noise becomes jitter: 13.6 ps rms per edge at +7 dBm. The TLV3801's sheet gives no
+input noise; 0.3 mV is taken (est.). The transmit synthesizer's 80 kHz loop multiplies that jitter to the carrier,
+and B's 3.1 kHz carrier loop cannot follow it.
+
+| the transmit synthesizer's reference | the squarer's jitter | the carrier, 100 Hz to 20 MHz | the far demodulator, after its carrier loop | the far station's clock against the reference, 1 Hz to 3 kHz |
+|---|---|---|---|---|
+| the TCXO (as built, no REF IN) | | 0.9° rms | 1.2° | 0.12 ps |
+| GPSDO sine, +7 dBm | 13.6 ps | 5.8° | 6.0° | 0.39 ps |
+| GPSDO sine, +13 dBm | 6.9 ps | 3.0° | 3.2° | 0.22 ps |
+| 10 MHz CMOS square from 50 ohm | 0.7 ps | 2.1° | 2.2° | 0.12 ps |
+| B's VCXO forwarded by its FPGA into its own REF IN (2.4) | 3.0 ps | 1.9° | 1.5° | 0.13 ps |
+
+- **For time transfer this does not matter.** B's recovered clock follows A's reference to within 0.1 to 0.4 ps
+  rms.
+- **For the link it does.** The grid is centred on the idle, one step out on I. A phase error φ moves a message at
+  I = k by k·φ in Q, against windows ±0.5 step wide. From phase noise alone (est.; Gaussian):
+
+  | the far demodulator's phase noise | 3 x 3, the three messages at I = 2 | 5 x 5, the five at I = 3 |
+  |---|---|---|
+  | 1.2° (the TCXO) | none | 1e-16 |
+  | 2.3° (a 10 MHz square) | 2e-10 | 2e-5 |
+  | 3.2° (a +13 dBm sine) | 9e-6 | 0.3 % |
+  | 4.6° (+7 dBm, charge pump 0.6 to 1 mA) | 0.2 % | 4 % |
+  | 6.0° (+7 dBm, as planned) | 1.7 % | 11 % |
+
+- **The range is wide.** If the comparator's noise is 0.15 or 0.6 mV instead of 0.3, the 6° becomes 3° or 12°.
+- **The charge pump helps a little.** Lowering the transmit synthesizer's charge pump from 3.2 mA to 0.6 to 1 mA
+  narrows its loop from 81 to 25 to 32 kHz. On a +7 dBm sine that gives 4.6° instead of 6.0°, at 34 to 40° of phase
+  margin. Below that the VCO's own noise takes over.
+- **So drive REF IN with a square wave, or a sine near +13 dBm,** whenever the link carries messages, and the 5 x
+  5 grid only from a square wave. The README's "+7 to +13 dBm" stands, with that caution.
+
+None of the oscillators' phase noise had been modelled before (the README's lock section says so). These figures
+use typical parts (est.) and the MAX2871's own sheet. The detector's spur at 20 MHz passes the loop filter 3.9 dB
+less attenuated than at 25 MHz, and at 10 MHz 15.9 dB less, which is one more reason to use the doubler.
+
+## 6. Steering B, and how fast the link can change (`sim/twtt/servo.py`)
+
+![What B's steering follows, its noise, four disturbances](images/twtt_servo.svg)
+
+The model:
+- **B's raw clock** is its VCXO: A's frequency, delayed by the one-way path, with 0.2 ps rms of its own noise.
+- **Every millisecond** the exchange measures B's offset, plus half of whatever differs between the directions, plus
+  the marks' noise (section 3).
+- **B steers** with an integrating loop.
+- **During a dropout B coasts** on its VCXO with its control held. Its frequency drifts 1.7e-9 a second (est.: 1
+  ppm/°C at 0.1 °C/min), plus a random walk. When the link returns, B re-locks to the carrier cycle nearest where it
+  coasted to.
+
+| a change | how much, how fast | what it leaves in B's clock (20 Hz steering, 38 dB) | seen by the exchange? |
+|---|---|---|---|
+| none | | 0.40 ps rms | |
+| the path, both ways: air, sway, vibration | any amount; 300 ps of humidity over 10 min | 0.40 ps rms | yes |
+| | 1 cm of sway at 0.5 Hz (33 ps) | 0.71 ps rms | yes |
+| | 10 ps at 1, 5, 20 Hz | 0.35, 1.7, 5.2 ps rms (100 Hz steering: 0.07, 0.35, 1.4 with 0.9 ps of noise) | yes: every ms, so time stamps can be corrected afterwards |
+| the level | S/N down to 25 dB for 20 s | 0.85 ps rms; under about 20 dB the marks break up | yes |
+| | the threshold more than 0.03 step from the middle | the centre's walk, 0.5 ps at 0.03 step, 5.7 at 0.1 | from the ADC's levels |
+| the link lost | 10 ms | nothing measurable | yes: flagged |
+| | 1 s | up to 0.8 to 1.4 ns while coasting (est.), gone within ms of re-lock | yes: flagged |
+| a carrier cycle slip | | 172 ps (a carrier cycle) for one update, then removed | yes |
+| B's module warming 10 °C (2 ps/°C, est.) | any rate | -10 ps by the end, uncorrected | **no**: only from the NTCs and the calibration's coefficient |
+| reflections changing (a person crossing; FDD, horns) | | ±53 ps at the moment, ±1.3 ps averaged over 1 s | **no** (FDD); 0 in TDD with one antenna |
+| one station's TX and RX antennas moving apart | 1 mm | 1.7 ps | **no**; 0 with one antenna |
+
+**The noise against the steering bandwidth** is 0.2 to 0.4 ps at 0.5 to 5 Hz and 0.9 ps at 100 Hz, at 38 dB. At 25
+dB it is 0.3 to 3.5 ps. Twenty hertz follows anything a mast or a building does. Something faster is recorded
+rather than followed.
+
+## 7. Temperature, and what else the exchange cannot see (est.)
+
+Each module's transmit delay and receive delay drift apart with temperature. The offset moves by half the difference
+between the two stations' drifts. No part of this board specifies delay against temperature except the comparator.
+Every line below is an estimate, to be measured at calibration (2.5).
+
+| part of the path | path | delay | against temperature (est.) |
+|---|---|---|---|
+| the FPGA's serializer and LVDS output | TX | ~2 ns | 1 to 3 ps/°C (CMOS, about 0.1 %/°C) |
+| the FPGA's LVDS input and the route to its TDC | RX | ~1 to 2 ns | 1 to 3 ps/°C |
+| the drive network, the modulator's baseband | TX | ~0.3 ns | < 0.1 ps/°C |
+| the modulator, driver, PA, launch | TX | ~1 ns | 0.2 to 0.5 ps/°C |
+| the LNA, attenuator, demodulator | RX | ~1 ns | 0.2 to 0.5 ps/°C |
+| the demodulator's baseband and the arms (390 and 320 MHz) | RX | ~0.9 ns | 0.3 to 1 ps/°C (bandwidth about -0.1 %/°C) |
+| the TLV3801 | RX | 0.225 ns | ±0.2 ps/°C (its sheet) |
+| the board's copper | both | 1.8 ns | < 0.1 ps/°C |
+| **one module, transmit less receive** | | | **about 1 to 3 ps/°C**: the FPGA's input and output buffers partly cancel |
+| B's output: the FPGA's LVCMOS, the SN74AXC1T45, the LMG1025 | out | ~6 ns | **about 5 to 10 ps/°C** |
+| the station's cables, TX and RX separately (FDD) | both | ns | 0.1 ps/°C differential if run together |
+
+- **In a lab held to ±1 °C** this is a few ps.
+- **On a roof** it is tens of ps a day, unless corrected from the NTCs at the PA, the demodulator and the
+  oscillators.
+- **B's output drivers are the largest term,** and the easiest to remove: cable OUT0 (the 1 pps) back into IN2 and
+  time-stamp it. The input's path is the comparator (±0.2 ps/°C) and the FPGA's input, so the change in the sum is
+  mostly the output's.
+- **The self-test path (LOOP_SEL) measures a module's transmit plus receive delay.** It shows whether a module's
+  delays are moving, but not the difference that matters, so it flags drift rather than removing it.
+
+## 8. 10 MHz and 1 pps at B: the example in full
+
+**B's 10 MHz.**
+- **How it is made.** B's FPGA makes it from the 25 MHz VCXO with an MMCM (1 GHz inside, divided by 100). It
+  leaves on OUT1 through the SN74AXC1T45 and LMG1025, at about 4.8 V into 50 ohm, so a 6 dB pad suits most
+  instruments' reference inputs.
+- **Its frequency is A's,** with no long-term difference: B's VCXO is phase-locked to A's carrier, and that carrier
+  is A's 10 MHz times 580. Over a day the difference is the drift of the delays, tens of ps, about 1e-15.
+- **Its jitter is the FPGA's** (MMCM and output, 5 to 10 ps rms broadband, est.). It is fine as an instrument's
+  reference. For a low-noise synthesis reference, the VCXO's own 25 MHz forwarded without an MMCM is cleaner.
+
+**B's 1 pps.**
+- **Its edge** is placed on the steered timescale. On a Zynq-7000 it moves in the MMCM's phase steps, 1/56 of its
+  VCO's period: 12 to 18 ps. A Zynq UltraScale+ adds an ODELAY's few-ps taps.
+- **Against A's 1 pps** (as A's IN2 saw it), after calibration and with OUT0 looped into IN2:
+  - **10 to 20 ps** across a room in TDD with one antenna each, at lab temperature;
+  - **add reflections** in FDD (section 4);
+  - **add the temperature terms** outdoors (section 7).
+- **The reference's 1 pps itself.** A's GPSDO's 1 pps is related to its 10 MHz by the GPSDO. The pair transfers
+  whatever A's FPGA time-stamps at IN2. A's 1 pps time stamps are averaged over many seconds against its 10 MHz
+  clock, so their own 6 to 12 ps spread drops out.
+
+## 9. Other time-transfer jobs, two modules across a room on two FPGAs
+
+| job | what it needs | how well (est.) | why it suits the pair |
+|---|---|---|---|
+| **one timescale in two FPGAs** (a wireless White Rabbit) | 2.1 to 2.3; nothing leaves on a cable | 5 to 15 ps between the two FPGAs' time stamps; under 1 ps of noise | no output drivers in the path; the exchange is the time stamps' own |
+| **a distributed time tagger** | the same, with detectors on the 7 inputs of each module | coincidences across the room to a time stamp's own 6 to 12 ps rms a hit, plus the timescale's 5 to 15 | the inputs were built for photon detectors; it is position verification's own measurement |
+| **a clock comparator**: two references, each in its own REF IN and IN2 | both stations on their own references (CLK_SEL to REF IN at both), the exchange running | 0.1 ps at 1 s (an Allan deviation of about 2e-13), a few ps over hours in a lab (5e-16 at 1 h); limited by the modules' temperature | no steering and no outputs: the offset is the measurement. GPS common view gives ns |
+| **frequency only** | B's carrier loop, nothing else | B's clock on A's frequency to 0.1 to 0.4 ps rms, no calibration, reflections averaging out | the carrier does it alone |
+| **the path itself** | the exchange's path delay | changes of 0.1 ps (0.03 mm) in a second; over 1 km, the air's refractivity to 0.03 N-units. Over hours, the modules' temperature (a few ps/°C) unless corrected | the same exchange, read for the sum instead of the difference |
+| **outputs at agreed times** (Pockels cells at both stations) | the common timescale and an OUT jack | as B's 1 pps: the edge steps and the drivers' drift, 10 to 20 ps with loopback | the outputs are the board's trigger channel |
+
+**Across a room the pair does best at the first three jobs.** None of them needs B's output drivers, and in TDD
+with one antenna each, nothing in the room enters. Regenerating 10 MHz and 1 pps works too, but it adds the one
+part of the path the exchange cannot measure, the output.
+
+## 10. Tweaks to the board
+
+**None is needed, and none is advised before this order.**
+- **Everything above runs on the board as routed.** What it needs is gateware, settings, a T/R switch per station,
+  and cables.
+- **The board already has what the gateware needs:**
+  - the transmit attenuator, to silence a TDD slot without taking TX_ENABLE low;
+  - three NTCs on the telemetry ADC (PA, demodulator, oscillators);
+  - the FPGA's clock selectable between the reference and the recovered VCXO.
+
+For the next revision:
+
+| tweak | what it buys | today |
+|---|---|---|
+| REF OUT able to carry the recovered VCXO (a second switch before U670, one expander line: P16 or P17 of U1202 is spare) | B's recovered reference on a jack without the FPGA; a relay station's second module on it; rev A's REF OUT did this, and SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° |
+| REF IN's comparator on the jack's full voltage, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm |
+| the OUT jacks enabled apart from TX_INH | TDD could take TX_ENABLE low (the modulator's own disable) and keep its outputs | the transmit attenuator and a zero baseband silence the transmitter instead |
+
+## 11. Open, for the bench
+
+- **The comparator's input noise.** Measure the jitter of REF IN's squarer on a 10 MHz sine at +7 and +13 dBm,
+  against a square wave. That replaces section 5's 0.3 mV, and with it the grid's error estimates.
+- **The oscillators' phase noise:** the VCXO, the TCXO, and the carrier on each reference.
+- **The pair's constant and each module's temperature coefficient,** side by side (2.5).
+- **The TDC's single-shot spread and nonlinearity** on the ZCU102 and a Zynq-7000.
+- **One pair in TDD across a room.** First with cables in place of the air, then with antennas and a person walking
+  past. This checks section 4's zero.
