@@ -2854,3 +2854,7 @@ Answer, so far:
 - **The transcripts and usage** go to the git-ignored `design-reviews/_runs/`, for judging each review's quality and
   cost.
 - **To log in over SSH:** `copilot login`, which uses GitHub's device-code flow.
+
+## Prompt 104 (2026-12-16)
+
+> I have logged in. Do the smoke test. If that works, do the rest.

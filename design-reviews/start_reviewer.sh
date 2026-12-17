@@ -7,8 +7,11 @@
 # - Makes design-reviews/<date>_<Model-Version>/, the model's working directory, and tells the model its name and
 #   that directory.
 # - With --sandbox, its shell commands can write only there and in the temp directory. Everything else is read-only
-#   (the paths it may read are in Copilot's settings: `copilot config sandbox`). Its network goes through slirp4netns.
-#   Copilot's own web tool reads public pages too.
+#   (the paths it may read are in Copilot's settings: `copilot config sandbox`). The sandbox has no network: on
+#   Ubuntu, AppArmor's restriction on unprivileged user namespaces stops its private network from starting. Copilot's
+#   own web tool, outside the sandbox, still reads public pages. --allow-all-paths turns off Copilot's own approval
+#   of paths outside the working directory (nobody is there to approve); the sandbox still refuses every write
+#   outside it, from the shell and from the file-edit tool alike (tested 2026-12-16, design-reviews/_runs/smoke).
 # - Runs at nice 19 and ionice class 3, detached, so it outlives the shell that started it.
 # - Its transcript, usage statistics (premium requests and tokens) and output go to design-reviews/_runs/
 #   (git-ignored): the transcript can hold data sheet text and full paths.
@@ -30,7 +33,9 @@ mkdir -p "$D/work/big/tmp" "$RUNS"
 PROMPT="You are $NAME (Copilot model id $MODEL), run through $(copilot --version | head -1) at reasoning effort \
 $EFFORT, started $(date '+%F %H:%M %Z') by Claude Opus 5.5 for Jason, to do an outside design review. Your directory \
 was made for you: design-reviews/${DATE}_$NAME/ ($D). It is your working directory and the only place you can \
-write: your shell commands run in a sandbox that makes everything else read-only. Read $HERE/DESIGN_REVIEW_PROMPT.md in full now, then do the whole review it \
+write: your shell commands run in a sandbox that makes everything else read-only, and they have no network \
+(tools/jlc_api.py cannot reach JLCPCB; Vivado may fail if it cannot write its settings), but your web tool can \
+read public pages. Read $HERE/DESIGN_REVIEW_PROMPT.md in full now, then do the whole review it \
 describes. Nobody will answer questions while you work: make reasonable choices and record them in REPORT.md. Keep \
 going until REPORT.md is complete, with every section filled."
 
@@ -38,7 +43,7 @@ cd "$D"
 TMPDIR=$D/work/big/tmp MPLCONFIGDIR=$D/work/big/mpl OMP_NUM_THREADS=6 \
 nohup nice -n 19 ionice -c 3 setsid copilot -p "$PROMPT" \
     --model "$MODEL" --reasoning-effort "$EFFORT" \
-    --sandbox --allow-all-tools --allow-all-urls --no-ask-user \
+    --sandbox --allow-all-tools --allow-all-paths --allow-all-urls --no-ask-user \
     --add-dir "$ROOT" --add-dir "$ROOT/../CostasLink-PYNQ-Z2" --add-dir "$HOME/OpticsPCBs" \
     --share "$LOG.session.md" --usage-output-file "$LOG.usage.json" --log-dir "$LOG.logs" \
     > "$LOG.out" 2>&1 < /dev/null &
