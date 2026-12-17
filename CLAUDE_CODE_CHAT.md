@@ -2953,3 +2953,13 @@ Answer:
   back). HANDOFF item 0 says how to make the change.
 - **Bench:** BRINGUP's leak measurement now separates the feeds' share (L1351 lifted).
 - **The collaborator and the release:** HANDOFF corrected (nothing given yet; no release until Jason says).
+
+## Prompt 107 (2026-12-16)
+
+> Explain the benefits and costs more to me.
+
+Answer: the choice about the mast feeds' 1 uH chokes (L1301 transmit, L1351 receive), explained in the reply: what
+the feeds are for, what each choke does at DC and at 5.8 GHz, the leak path they make and how sure the numbers are,
+the costs of leaving them off (no DC up the coax until one is soldered on, a part to buy, the feeds' bring-up test
+deferred, documents), and a third option: leave off only the transmit choke L1301. That removes the strong source
+(the transmitter's +20 dBm) and keeps the receive feed for a masthead LNA. Jason decides.
