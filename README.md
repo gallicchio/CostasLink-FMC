@@ -47,6 +47,14 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | power | 974 mA from the carrier's 12 V (the FMC allows 1 A), 11.7 W typical: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
 | cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 100 C against its 85 C rating; at 2 m/s about 82 C, at 3 m/s about 78 C (est., `sim/thermal.py`, a release gate at 2 m/s). Put the fan close, at full speed | |
 | timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; the 1 pps on IN2; REF OUT to the next module | |
+| **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; under 1 ps of noise averaged over 1 s (est., [docs/TIME_TRANSFER.md](docs/TIME_TRANSFER.md)). What limits it: calibration, and each module's temperature, 1 to 3 ps/°C | |
+| the same, as the link is built (two antennas, carriers 500 MHz apart) | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps with horns or outdoors over the ground (simulated) | |
+| a timing mark, one way | 17 ps rms at 38 dB of signal to noise; 1.9 ps averaged over 1 ms and 0.06 ps over 1 s, at 1e5 marks a second (simulated) | |
+| frequency transfer | B's clock phase-locked to A's carrier: 0.1 to 0.4 ps rms (1 Hz to 3 kHz), with no drift or slip while the link holds (simulated) | |
+| clock comparison | two references, one at each module, compared to 0.1 ps at 1 s (an Allan deviation of about 2e-13), and to a few ps over hours (est.) | |
+| a dropout | under 10 ms costs nothing; 1 s costs up to about 1 ns while B coasts, gone within milliseconds of re-lock (simulated) | |
+| 1 pps and 10 MHz made at B | add B's output drivers, 5 to 10 ps/°C, unless the output is cabled back into an input (est.) | |
+| a time stamp on an input | 6 ps rms with a carry-chain TDC on a ZCU102, 12 on a Zynq-7000 (est.) | |
 | inputs | 7 single-threshold inputs (4 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
 | carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |

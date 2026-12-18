@@ -3135,3 +3135,33 @@ Answer: `docs/TIME_TRANSFER.md` section 14, from a web search the same day.
 
   It is unmeasured, and analog drift (Merlo et al.'s 100 ps) is the risk. ZCU102 or Kria: the same Zynq
   UltraScale+, so the same numbers. The carrier sets the number of links and how well temperature can be held.
+
+## Prompt 114 (2026-12-18)
+
+> Take the time transfer estimates and applications from this chat and CostasLink-FMC and write them as "predicted" or "simulated" table for refA in the README.md of ~/pcbs/CostasLink-PYNQ-Z2 before the "What is here" section. This would be similar to your "How much better is rev A?" table, but more appropriate for ~/pcbs/CostasLink-PYNQ-Z2/README.md.
+>
+> Also, write the relevant time-related numbers for the CostasLink-FMC in its "What it does, so far on paper" table.
+> Are you still working on that? What it's done, check both in and push both.
+
+Answer: Prompt 113 had been finished and pushed (36ffc04) before this prompt.
+- **Rev A's README** (CostasLink-PYNQ-Z2) has a new section, "Time transfer, predicted", before "What is here". It
+  says no time transfer was run on rev A, and has one row a job:
+  - frequency: B locked to A's carrier, on REF OUT at 25 MHz;
+  - carrier phase with B transponding: a few ps (est.);
+  - marks: 20 to 50 ps (est.), limited by the comparators' walk with level (measured);
+  - one antenna with the directions in turn: reflections cancel (simulated), with short slots because of DSOP's
+    push and the 180° after long holds (measured);
+  - time tags: 0.36 ns rms on the sampler, about 12 ps with a TDC (est.);
+  - the path's length.
+
+  Each row carries the rev A measurement it rests on. It then gives the first test (no new gateware, the RFSoC 4x2
+  at 25 MHz) and rev B's 5 to 15 ps, linking TIME_TRANSFER.md sections 12 and 13.
+- **This README's "What it does, so far on paper"** has eight new rows after the timing inputs:
+  - two-module time transfer in TDD (5 to 15 ps; under 1 ps of noise in 1 s);
+  - FDD's reflections;
+  - a mark (17 ps; 1.9 ps in 1 ms; 0.06 ps in 1 s);
+  - frequency transfer (0.1 to 0.4 ps rms);
+  - clock comparison (0.1 ps at 1 s, about 2e-13);
+  - a dropout;
+  - B's 1 pps and 10 MHz (output drivers, 5 to 10 ps/°C);
+  - a time stamp (6 ps on a ZCU102, 12 on a Zynq-7000).
