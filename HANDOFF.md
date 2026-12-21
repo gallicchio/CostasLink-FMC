@@ -25,10 +25,10 @@ Start here, then read the files under "Read first".
   - Both READMEs carry the predictions: here, eight rows of "What it does, so far on paper"; in rev A's README, a new
     "Time transfer, predicted" section.
   - None of it needs a board change before the order. What is open for the bench is in section 11.
-- **The Kria carrier** (`~/pcbs/CostasLink-Kria`) is committed locally and has no GitHub repository. Ask Jason
-  before creating one. Its state is in its own `PLAN.md`.
-- **`~/OpticsPCBs/CLAUDE_PCB.md` has lessons that are not committed,** from several sessions including this one. By
-  the rule below, they are not committed from here.
+- **The Kria carrier** (`~/pcbs/CostasLink-Kria`) went to GitHub on 2026-12-20, public, at
+  github.com/gallicchio/CostasLink-Kria (Prompt 116). Its state is in its own `PLAN.md`.
+- **`~/OpticsPCBs/CLAUDE_PCB.md`'s lessons were committed and pushed on 2026-12-20** (54efb14), on Jason's word for
+  that once (Prompt 116). The standing rule below still holds: don't commit it without his say.
 
 ## The state
 

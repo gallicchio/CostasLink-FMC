@@ -3183,3 +3183,16 @@ Answer:
     ordered; the time-transfer work of Prompts 110 to 114; the Kria and lessons-file state;
   - its stale lines were fixed: the last prompts, and the build folders to keep (d2r6, d2r6h);
   - the memory index points a session opened in the rev A folder to this HANDOFF.md.
+
+## Prompt 116 (2026-12-20)
+
+> Yes, commit the lessons and start a GitHub repo for CostasLink-Kria just like the other pcbs
+
+Answer:
+- **`~/OpticsPCBs/CLAUDE_PCB.md`** was committed and pushed to its group repository, QuantumQuasars/OpticsPCBs
+  (private), as 54efb14. It holds 454 lines of lessons from the CostasLink-FMC sessions of 2026-12-09 to 17.
+- **github.com/gallicchio/CostasLink-Kria** was created public, like this repository and CostasLink-PYNQ-Z2. It has
+  the same licence and a description in the same style. Its history (5 commits, 15 files) was checked before the
+  push: there were no vendor documents, private details or home-directory paths. The prompt is also logged in that
+  repository's chat log.
+- HANDOFF.md's pick-up section and the memory notes say so.
