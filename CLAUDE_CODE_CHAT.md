@@ -3165,3 +3165,21 @@ Answer: Prompt 113 had been finished and pushed (36ffc04) before this prompt.
   - a dropout;
   - B's 1 pps and 10 MHz (output drivers, 5 to 10 ps/°C);
   - a time stamp (6 ps on a ZCU102, 12 on a Zynq-7000).
+
+## Prompt 115 (2026-12-20)
+
+> This computer needs to go off for a power outage for a few days. Shut down any agent or process running, commit anything worth committing, and push to github. I'll pick up with a new claude instance in a few days, so make sure that instance will have context and know where to pick things back up again.
+
+Answer:
+- **Processes:** this session had no agent or job running; `build/trial_pids.txt` lists none live. Other Claude
+  sessions' processes were left alone, since the power-off stops them anyway.
+- **Commits:**
+  - this repository is pushed;
+  - CostasLink-PYNQ-Z2 was already pushed (014109b);
+  - CostasLink-Kria is committed locally and has no remote: ask before creating one;
+  - `~/OpticsPCBs/CLAUDE_PCB.md` has uncommitted lessons from several sessions, left by the never-commit rule.
+- **For the next instance:**
+  - `HANDOFF.md` has a new first section, "Where to pick up (paused 2026-12-20)": ask whether the board was
+    ordered; the time-transfer work of Prompts 110 to 114; the Kria and lessons-file state;
+  - its stale lines were fixed: the last prompts, and the build folders to keep (d2r6, d2r6h);
+  - the memory index points a session opened in the rev A folder to this HANDOFF.md.

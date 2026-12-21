@@ -1,6 +1,34 @@
-# Handoff: where rev B stands, for the next agent (2026-12-16)
+# Handoff: where rev B stands, for the next agent (2026-12-20)
 
 Start here, then read the files under "Read first".
+
+## Where to pick up (paused 2026-12-20)
+
+- **Work paused on 2026-12-20 for a power outage of a few days.**
+  - Nothing was left running.
+  - Both CostasLink repositories were committed and pushed: this one, and CostasLink-PYNQ-Z2 (rev A) at 014109b.
+  - `build/` is git-ignored and stays on the build machine's disk.
+- **First, ask Jason whether the board was ordered.** The order was possible from the morning of 2026-12-17
+  (Prompt 106), but no prompt since says that it went in.
+  - If it went in: the GitHub release of the order files still waits on his word (Open, item 0).
+  - If not: "Before the order" below still applies, including the release gates run again on the day.
+- **The last work, Prompts 110 to 114 (2026-12-17 and 18): two-way time transfer with a pair, on paper only.**
+  - `docs/TIME_TRANSFER.md`:
+    - the scheme: the carrier lock carries frequency, marks sent both ways carry time, and B is steered at 20 Hz;
+    - the simulations, in `sim/twtt/`;
+    - the limits: reflections, temperature, and the output drivers;
+    - possible improvements for the next revision (section 10, also in `design-reviews/EVALUATION.md`);
+    - rev A compared (section 12);
+    - a bench measurement (section 13): rev A pairs first, an LBE-1421 GPSDO at 25 MHz, and as the referee the
+      RFSoC 4x2 set-up of DroneSDR's `GPSDO-comparison`;
+    - the state of the art (section 14).
+  - Both READMEs carry the predictions: here, eight rows of "What it does, so far on paper"; in rev A's README, a new
+    "Time transfer, predicted" section.
+  - None of it needs a board change before the order. What is open for the bench is in section 11.
+- **The Kria carrier** (`~/pcbs/CostasLink-Kria`) is committed locally and has no GitHub repository. Ask Jason
+  before creating one. Its state is in its own `PLAN.md`.
+- **`~/OpticsPCBs/CLAUDE_PCB.md` has lessons that are not committed,** from several sessions including this one. By
+  the rule below, they are not committed from here.
 
 ## The state
 
@@ -32,7 +60,7 @@ Start here, then read the files under "Read first".
      it too.
    - It lives in another repository: **never commit it**.
 2. `CLAUDE_CODE_CHAT.md`: every one of Jason's prompts, verbatim, with notes on each response. The last entries are
-   Prompts 83 to 86.
+   Prompts 110 to 114 (time transfer).
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
    `docs/TIME_TRANSFER.md` (two-way time transfer with a pair, simulated: Prompt 110),
@@ -167,8 +195,9 @@ Start here, then read the files under "Read first".
      pass has to be tested by refilling its output.
 6. **TDK's MPZ1608 bead curves** are not on disk. `sim/supply_spurs.py` (S3) uses TDK's simple model and the
    bead-as-a-wire bound, and passes either way, so this is low priority.
-7. `build/` (163 MB) still holds many old trial, diagnostic and route directories. `build/capF8` is the shipped
-   route's source: keep it. The rest can go once you have looked at what they are.
+7. `build/` (659 MB on 2026-12-20) still holds many old trial, diagnostic and route directories. `build/d2r6`
+   (the shipped route, which `tools/hand_repair.py` is written for) and `build/d2r6h` (the board in `hardware/`)
+   must stay. The rest can go once you have looked at what they are.
 
 ## Before the order (from `docs/ORDER_NOTES.md`)
 
