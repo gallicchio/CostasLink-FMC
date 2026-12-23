@@ -28,7 +28,7 @@ Start here, then read the files under "Read first".
 - **The Kria carrier** (`~/pcbs/CostasLink-Kria`) went to GitHub on 2026-12-20, public, at
   github.com/gallicchio/CostasLink-Kria (Prompt 116). Its state is in its own `PLAN.md`.
 - **`~/OpticsPCBs/CLAUDE_PCB.md`'s lessons were committed and pushed on 2026-12-20** (54efb14), on Jason's word for
-  that once (Prompt 116). The standing rule below still holds: don't commit it without his say.
+  that once (Prompt 116). On 2026-12-22 that file became the public ai-pcb-design (item 1 below).
 
 ## The state
 
@@ -54,11 +54,10 @@ Start here, then read the files under "Read first".
 
 ## Read first
 
-1. `~/OpticsPCBs/CLAUDE_PCB.md`: the rules and lessons for every board.
-   - Read it before any board work.
-   - New lessons go just before its "## 46." heading. Re-read the file before each edit, because other agents edit
-     it too.
-   - It lives in another repository: **never commit it**.
+1. [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design) (`../ai-pcb-design`): the rules and lessons for every board.
+   - Start at its `AGENTS.md`, and read the topics for the stage you are at before any board work.
+   - It replaced `~/OpticsPCBs/CLAUDE_PCB.md` on 2026-12-22. Its `LEGACY.md` says where each old section went.
+   - New lessons go into it, as its `MAINTAINING.md` says. It is public.
 2. `CLAUDE_CODE_CHAT.md`: every one of Jason's prompts, verbatim, with notes on each response. The last entries are
    Prompts 110 to 114 (time transfer).
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),

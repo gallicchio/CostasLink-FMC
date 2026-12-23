@@ -45,7 +45,7 @@ multi-level symbols, the carrier comparison, ten tests to run first). It is not 
 | roof and lab | "some of these boards can go on the roof, right next to the antennas. For stations where there is quantum optics ... there needs to be a viable plan to get signals between the lab and the roof, which may be 10 or 20 meters ... latency needs to be minimized, so probably no transceivers and fiber optic connection": `docs/ROOF_AND_LAB.md` |
 | synchronization | "Is there a way to get a 10 MHz GPSDO and 1pps in somewhere ... the network of verifiers needs to synchronize itself to the required QPV accuracy without trusting the prover": REF IN and PPS IN on every module; GPS for frequency and coarse time, two-way time transfer over verifier-to-verifier links for fine time (`docs/SYNCHRONIZATION.md`) |
 | LEDs | "it would be good to be able to turn the LEDs off": one software switch for all of them (3.9) |
-| rules | ~/OpticsPCBs/CLAUDE_PCB.md, with new lessons written into it as they are learned |
+| rules | [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design) (until 2026-12-22, ~/OpticsPCBs/CLAUDE_PCB.md), with new lessons written into it as they are learned |
 
 ## 2. What is reused, and from where
 

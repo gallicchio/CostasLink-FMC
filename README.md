@@ -337,6 +337,13 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | [`tools/final_checks.py`](tools/final_checks.py), [`mfg/make_release.py`](mfg/make_release.py) | every release gate in one run; the JLCPCB files |
 | [`design-reviews/DESIGN_REVIEW_PROMPT.md`](design-reviews/DESIGN_REVIEW_PROMPT.md) | a top-to-bottom design review of the card, written for other AI models to run, each in its own folder there |
 
+## Design rules
+
+The documents and code here cite `CLAUDE_PCB.md` by section number. That file is now
+[ai-pcb-design](https://github.com/gallicchio/ai-pcb-design), a public guide to the lessons of
+these boards; its [LEGACY.md](https://github.com/gallicchio/ai-pcb-design/blob/main/LEGACY.md)
+says where each old section went.
+
 ## Credits
 
 Designed by Jason Gallicchio with Claude (Anthropic's Fable 5.2 and Opus 5.5, in Claude Code), starting 2026-11-25.
