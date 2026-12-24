@@ -59,6 +59,7 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 ## Before paying
 
+- **The antenna jacks' launch is to be mended first** (2026-12-23): `HANDOFF.md`, its first section.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
 - The stock of the parts with few left (`CODE_CHECK.txt` lists any short for two boards). The ADL5380 (U850, LCSC

@@ -24,6 +24,7 @@ import stack as _ST
 # 0.5 mm -19.2 dB, 0.25 mm -23.1 dB (and -18.7 dB over 3.9 to 7.2 GHz). The six-layer board keeps the 1.0 mm it was
 # solved with (-15.1 dB).
 TAPER = 0.25 if _ST.N == 8 else 1.0
+# TO FIX (HANDOFF.md, first section): In1's void should leave a strip of ground at the board's edge, and the dB above are too good: 2026-12-23
 VOID_LAYERS = tuple(_ST.INNER)                          # every inner layer voided under the pad: its reference is then B.Cu's pour
 # (sim/launch/el_*.log, S11 at 5.8 GHz / worst at 4.9-6.0 GHz: In1-In2 -12.6 / -12.3 dB; In1-In3 -15.3 / -14.8;
 # all four -15.6 / -15.1, the only one through 15 dB; In1-In3 with a 4 mm void -15.5 / -14.9)

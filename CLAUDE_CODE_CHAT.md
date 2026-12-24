@@ -3196,3 +3196,14 @@ Answer:
   push: there were no vendor documents, private details or home-directory paths. The prompt is also logged in that
   repository's chat log.
 - HANDOFF.md's pick-up section and the memory notes say so.
+
+## Prompt 117 (2026-12-23, given in the BenchRF session)
+
+> If CostasLink-FMC probably has the same fault, write something about it in it's files so that when an agent starts there, it'll know to fix this.
+
+Answer (Claude Opus 5.6, in `~/pcbs/BenchRF`):
+- **The fault:** the end-launch SMA reflects more than its solve said. BenchRF took its launch from here, and found it there.
+- **Checked here:** both antenna jacks have the same geometry in the filled planes. This board's launch was not solved again.
+- **Written:** the first section of `HANDOFF.md` (what is known, what is not, five steps), a line in its "Before the order" and in `docs/ORDER_NOTES.md`, and a
+  comment at the constant in `gen/launch_geom.py`.
+- **Not changed:** the design, the board file and the figures that quote 23.1 dB.

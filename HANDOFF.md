@@ -2,6 +2,38 @@
 
 Start here, then read the files under "Read first".
 
+## To fix before the order: the antenna jacks' launch (written 2026-12-23 from BenchRF, on Jason's word)
+
+**J1300 and J1350 very probably reflect about twice what this repository says: near 17 to 19 dB of return loss at 5 to 6 GHz, not 23.1.** This was
+found on another board of Jason's, BenchRF (`~/pcbs/BenchRF`), which has the same jack and took its launch from here. Nothing in this design has
+been changed yet, and this board's own launch has not been solved again.
+
+- **What is known of this board:** its launch has the same geometry. Read off the filled planes of `hardware/CostasLink-FMC.kicad_pcb`: at both jacks In1
+  to In6 are open from the edge to 4.25 mm, and all planes stop 0.30 mm short of the edge. The 23.1 dB is from `sim/launch/endlaunch.py`, the script whose
+  copy gave BenchRF 22.5 dB.
+- **What went wrong there:** on that script's mesh the line came out at 53 to 55 ohm, and this error hid part of the launch's own reflection. Against a true
+  50 ohm the same launch gave 18.7 dB at 5 GHz and 16.7 at 6 (17.0 on a finer mesh).
+- **The cause:** the planes reach the jack's flange only through its legs, about 0.35 nH in series at the edge.
+- **The cure there:** a strip of In1's ground left across the void at the edge, 0.30 to 0.55 mm from it. With it, 28 dB or better from 1 to 6 GHz on two
+  meshes. All of this is computed, not measured. The strip's width matters: to 0.75 mm it is 20 dB.
+- **What is not known:** the right width here. In1 lies as deep (0.21 mm of 7628), but the board has eight layers and a 0.30 mm line where BenchRF
+  has six and 0.32. So solve it before setting it.
+- **How bad it is:** it does not stop the board from working. 17 dB is 2 % of the power, 0.1 dB, and still inside the solve's own 15 dB mark. But the time
+  transfer's error is made of reflections, and the cure moves no track.
+
+What to do:
+
+1. **Ask Jason whether the board was ordered** (below). If it was: tell him, measure both jacks' return loss at bring-up, and keep the cure for the next revision.
+2. **Solve this launch, as it is and with the strip,** at two mesh densities, with the line's impedance read off the model and the result in 50 ohm. BenchRF's
+   `sim/field/` does it (`proof.py`, `launch(strip="1", strip_to=0.55)`; `NOTES.md`, finding 1); it needs this board's stack and line.
+3. **Set it:** in `end_launch()` of `gen/copper.py` let In1's rule area begin at the solved distance from the edge and the other layers' at the edge, as BenchRF does
+   with `STRIP_TO` in its `gen/launch_geom.py`. No track or via moves, so change the two rule areas in the routed board and fill the zones again: a new route is not needed.
+4. **Read the strip's width back** from the filled In1 at both jacks, then run `tools/final_checks.py`.
+5. **Correct the 23.1 dB** in `README.md`, `docs/DESIGN_NOTES.md`, `docs/readme_figures.py`, `gen/launch_geom.py` and `design-reviews/DESIGN_REVIEW_PROMPT.md`, and give
+   `sim/aslaid/cascade.py` the new solve.
+
+The rule is in ai-pcb-design, `guide/rf/lines-launches-and-layout.md`. Take this section out when it is done.
+
 ## Where to pick up (paused 2026-12-20)
 
 - **Work paused on 2026-12-20 for a power outage of a few days.**
@@ -200,6 +232,7 @@ Start here, then read the files under "Read first".
 
 ## Before the order (from `docs/ORDER_NOTES.md`)
 
+- First the antenna jacks' launch: the section at the top of this file.
 - Run `tools/final_checks.py` once more on the day. It also refreshes the release's stock check, in
   `mfg/release/CODE_CHECK.txt`.
 - Open the Gerbers in a viewer and look at them layer by layer. Check `PLACEMENT_CHECKS.txt` against JLCPCB's
