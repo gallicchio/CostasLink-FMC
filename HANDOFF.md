@@ -18,17 +18,20 @@ been changed yet, and this board's own launch has not been solved again.
   meshes. All of this is computed, not measured. The strip's width matters: to 0.75 mm it is 20 dB.
 - **What is not known:** the right width here. In1 lies as deep (0.21 mm of 7628), but the board has eight layers and a 0.30 mm line where BenchRF
   has six and 0.32. So solve it before setting it.
+- **The strip is good only below about 9 GHz, and this board transmits at 5 to 6: its second harmonic is at 10 to 12.** On BenchRF's stack the launch with the
+  strip gives 21 dB at 8 GHz, 16 at 9 and 12 at 10, where without it there are 14 to 15, 14 and 14. On another board of Jason's a like strip was nearly a short at 12 GHz: it resonates
+  between the ground vias at its ends. So decide whether it matters here what the jack does to the transmitter's harmonics.
 - **How bad it is:** it does not stop the board from working. 17 dB is 2 % of the power, 0.1 dB, and still inside the solve's own 15 dB mark. But the time
   transfer's error is made of reflections, and the cure moves no track.
 
 What to do:
 
 1. **Ask Jason whether the board was ordered** (below). If it was: tell him, measure both jacks' return loss at bring-up, and keep the cure for the next revision.
-2. **Solve this launch, as it is and with the strip,** at two mesh densities, with the line's impedance read off the model and the result in 50 ohm. BenchRF's
+2. **Solve this launch, as it is and with the strip,** at two mesh densities, with the line's impedance read off the model and the result in 50 ohm, up to 12 GHz. BenchRF's
    `sim/field/` does it (`proof.py`, `launch(strip="1", strip_to=0.55)`; `NOTES.md`, finding 1); it needs this board's stack and line.
 3. **Set it:** in `end_launch()` of `gen/copper.py` let In1's rule area begin at the solved distance from the edge and the other layers' at the edge, as BenchRF does
    with `STRIP_TO` in its `gen/launch_geom.py`. No track or via moves, so change the two rule areas in the routed board and fill the zones again: a new route is not needed.
-4. **Read the strip's width back** from the filled In1 at both jacks, then run `tools/final_checks.py`.
+4. **Read the strip's width back** from the filled In1 at both jacks (a strip under the zone's least width is left out without a word), then run `tools/final_checks.py`.
 5. **Correct the 23.1 dB** in `README.md`, `docs/DESIGN_NOTES.md`, `docs/readme_figures.py`, `gen/launch_geom.py` and `design-reviews/DESIGN_REVIEW_PROMPT.md`, and give
    `sim/aslaid/cascade.py` the new solve.
 
