@@ -304,6 +304,11 @@ struct Board {
         for (auto &p : value) if (p.second.rfind("THS4541", 0) == 0) { int o = P(p.first, "OUT+"), vs = P(p.first, "Vs+"), pd = P(p.first, "PD"); diffs.push_back({o, vs, pd}); }
         for (int k = 0; k < 2; k++) { n_rfa[k][0] = P(k ? "U520" : "U500", "RFOUTA_P"); n_rfa[k][1] = P(k ? "U520" : "U500", "RFOUTA_N"); }
         n_im = across(P("U635", "-IN_A"), 49.9e3); n_ip = across(P("U635", "+IN_A"), 49.9e3); n_vcana = P("U635", "OUT_A"); n_com = P("U630", "COM"); n_no = P("U630", "NO"); st_loss = 20 * std::log10(1100 / (100 + between(net("ST_LINE"), net("RX_IN"))));
+        if (value.count("R836")) {                            // the branch with the pad before the demodulator: a pi of R837, R836, R838 between 50 ohm
+            double sh = between(net("RX_DEM"), net("GND")), a = 1 / (1 / 50.0 + 1 / sh), in = between(net("RX_G_PAD"), net("RX_DEM")) + a, b = 1 / (1 / in + 1 / sh);
+            pad_loss = -20 * std::log10(2 * b / (b + 50) * a / in);
+        }
+
         r_int = between(n_im, P("U635", "-IN_A")); r_zero = between(net("INT_Z"), n_vcana); n_nc = P("U630", "NC"); n_vrefvc = net("VMID");
         jack_nets();
         n_33d = net("3V3_D"); n_pg = net("RAILS_PG"); n_5rx = net("5V0_RX"); n_vcsw = P("U630", "COM");
@@ -582,7 +587,7 @@ struct Board {
         if (v1 && v2) note("both ways of the self-test switch are on");
         double st_lvl = st_path ? tx_dbm - 63 + st_loss : -200;      // the tap and R801 into the receiver's input: -62 to -66 dB, est.
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 38 + g_rx - (arx ? arx->db : 0) : -100;
-        amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) + 8) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
+        amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss + 8) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
         // an open IN- is held high by the chip's own 150 k, and the output stays low (LMG1025, 6.3.1)
         for (auto &q : pulses) { double w = V(q.vdd); out(q.o, w < 4 ? Z : (v_at(q.ip) > 2.6 && !at[(size_t)q.im].empty() && v_at(q.im) < 1.0) ? HIGH : LOW, w); }
         moved = false;
@@ -618,7 +623,7 @@ struct Board {
         noise = std::min(noise, 0.2);
         iamp = z.real() + 0.003 + noise * bell(dice); qamp = z.imag() - 0.002 + noise * bell(dice);     // the arms' offsets, for the program to find
     }
-    std::map<std::string, int> amps; std::vector<std::array<int, 3>> diffs; double st_loss = 0, r_int = 49.9e3, r_zero = 1200; int n_rfa[2][2] = {{0}}, n_im = 0, n_ip = 0, n_vcana = 0, n_com = 0, n_no = 0, n_nc = 0, n_vrefvc = 0;
+    std::map<std::string, int> amps; std::vector<std::array<int, 3>> diffs; double st_loss = 0, pad_loss = 0, r_int = 49.9e3, r_zero = 1200; int n_rfa[2][2] = {{0}}, n_im = 0, n_ip = 0, n_vcana = 0, n_com = 0, n_no = 0, n_nc = 0, n_vrefvc = 0;
     bool pa_bias() { double v = v_at(P("U770", "Iadj")); return v > 1.4 && v <= 2.05; }           // PMA3-83MP+: drawn for 1.7 V there, 2.0 V at most
     double gain(const char *r) { return level(amps[r]) > 4 ? 0 : -30; }                          // dB lost when an amplifier's supply does not come through its choke
     double carrier(int k) { int n = 0; for (int j = 0; j < 2; j++) n += level(n_rfa[k][j]) > 3; return n == 2 ? 0 : n ? -6 : -60; }      // a synthesizer's output legs, pulled up by their coils

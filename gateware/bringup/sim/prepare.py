@@ -73,6 +73,8 @@ def maps(rows):
     res = [(a, b, x + 40.0 * any(n.startswith("TX") and n in src for n in (a, b))) for a, b, x in res]
     # beads and coils carry DC
     res += [(part[r]["1"], part[r]["2"], 0.05) for r in val if re.match(r"(FB|L)\d+$", r) and len(part[r]) == 2]
+    # the THS4541's 3 x 3 mm package brings each output out twice: FB+ is OUT+ again, joined inside the chip
+    res += [(by_name[r]["FB" + q], by_name[r]["OUT" + q], 0.01) for r, v in val.items() if v.startswith("THS4541") for q in "+-" if "FB" + q in by_name[r]]
     res += [(p["1"], p["2"], 10e3) for r, p in part.items() if re.match(r"TH\d+$", r)]      # the thermistors at 25 C
     amps = []
     for r, v in val.items():

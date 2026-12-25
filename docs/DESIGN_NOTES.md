@@ -2593,7 +2593,7 @@ What the round changed for the bench: a missing R323 or R333 puts 12 V on an ena
 
 - 16 resistors of 68.1 ohm at the transmit modulator, of twice the value: the limits of 0.12 let them through (0.08 might not; not tried);
 - 21 neighbours exchanged in the wiring, most at a regulator's enable, "good" and output-setting pins: mistakes of a schematic, which a reader checked there, and not of an assembly;
-- the 50 ohm terminations of REF IN (Q650, R651, P03 of U1202) and of the seven trigger inputs (24.9 ohm of twice the value): no run measures them;
+- the 50 ohm termination of REF IN (Q650, R651, P03 of U1202), which no run tries; the seven trigger inputs' are tried on and off, and one 24.9 ohm of twice the value passes;
 - the coils to ground on three radio lines; the direction pins of U405 and U407 open, which may work or not from day to day.
 
 Read, not run: none of the 75 looks able to destroy a part.
@@ -2654,7 +2654,8 @@ What differs from the board in `hardware/`:
 | the jacks | 47 tracks and vias of eleven nets taken out from under thirteen jacks' metal bodies and routed again; ST_LINE and REFIN_TAP stay, being 50 ohm lines | ink and mask are no rated insulator (19.15) |
 
 What the pad costs: 3.0 dB of the receive gain, computed on the copper (`sim/aslaid/chains.py`). By hand: 0.02 dB of noise figure with U820 at 0 dB, about 0.8 dB with it at 20 dB. The bring-up program's limits
-for the receive levels were not moved.
+for the receive levels were not moved, and need not be: **the simulated board built from the branch's netlist passes the whole acceptance run** and the carrier's short one, with the pad's loss counted from its
+three resistors. (The first try stopped at the comparators. That was the model: this package brings each output out twice, joined inside the chip, and the simulator did not know it.)
 
 Two things of the list for the next route are not on the copy. **47 uF beside C350:** no can fits there without moving other parts, and "plug in first, switch on second" costs nothing. **100 ohm at U402 and
 U403:** no room without a wide re-route. Nor are the three vias under C745 (19.15) moved.
