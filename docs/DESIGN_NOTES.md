@@ -214,12 +214,14 @@ when low, not a current source. Solved from those tables at their typical, minim
 | common mode at the modulator's pins | 0.46 V | 0.50 to 0.52 V |
 | most current in one leg | 5.0 mA | 7.1 mA |
 
-The modulator wants 0.5 V of bias and gets it from the divider with no trim. Without the 68 ohm in each leg, a leg
+The modulator wants 0.5 V of bias and gets it from the divider with no trim (but see 6.3: a trim converter at 0 V pulls). Without the 68 ohm in each leg, a leg
 opposing the other three would carry 12 to 21 mA for as long as the level is held: that is why they are there.
 
 **6.3 The divider and the trims.** From each joined node 174 ohm to the modulator's pin and 124 ohm from the pin to
 ground. A DAC channel through about 900 ohm into each of the four pins adds the offset that puts the idle on +I and
-trims the carrier leak on both axes: 46 uV a step. The corner of the 5 x 5 grid is then about -3 dBm at the
+trims the carrier leak on both axes: 46 uV a step. **The table above leaves the four 909 ohm out** (found 2026-12-24, by the simulated board of
+`gateware/bringup/`): the converters wake at 0 V and pull the bias to 0.47 V (2.5 V banks) or 0.42 V (1.8 V banks), and each level is 8 % (0.7 dB) smaller than in
+the table whatever they are set to. The program sets them to 0.5 V, which leaves the bias alone. The modulator takes 0 to 1 V at these pins, so nothing on the board changes. The corner of the 5 x 5 grid is then about -3 dBm at the
 modulator's output, 8 dB under its compression (est, from its data sheet's -1.36 dBm at 1 V peak to peak).
 
 **6.4 The gain after the modulator**: a step attenuator (the same PE43711 as the receiver's, which powers up at its
@@ -2552,3 +2554,32 @@ What was looked at and left as it is:
   MTX_RF, since L1301 is not fitted. The first can creep to the amplifier's 8 V at most, 0.8 nC in C1300, on 50 V parts. The second is
   the antenna's own centre: on the roof use an antenna whose feed is a short at DC, or fit L1301 (R1300, 10 kohm, is behind it).
   Next revision: 100 kohm from MTX_RF to ground.
+
+### 19.13 The board simulated from its own netlist, with a bring-up program (2026-12-24)
+
+`gateware/bringup/` holds gateware for a first evening on a ZedBoard, a program for the PC, and a simulated board that is wired from KiCad's netlist
+([README](../gateware/bringup/README.md)). The program and the gateware of the bitstream run against that board from power-up to a closed carrier loop and
+through every connector. **It found no fault in the board's wiring.** All of this is simulation, and the chips' models have the program's author.
+
+What it settled or corrected:
+
+- **The modulator's bias with the trims in** (6.2): their converters wake at 0 V and take 0.04 V off it. The program sets them to 0.5 V.
+- **An input's threshold is at the tap** between the two 24.9 ohm resistors: with the 50 ohm on, half of the jack's voltage.
+- **Signs, from the netlist:** the converter's channel A is +Q and its channel B is -I; IW1, IW2, QW1 and QW2 watch the arms' negative legs; a higher DAC code raises the
+  VCXO and lowers the beat. The analog loop closes with the sign it has (U635, the arms, the VCXO) and holds Q at zero.
+- **The expanders wake with every output high**, PA_EN among them, while their pins are still inputs. The program writes the values first and the directions after.
+- **Eight of the converter's fourteen bits reach the connector.** A beat that stands still sits on one code and its size reads in coarse steps, so the program
+  measures levels with a moving beat.
+- **What the first runs caught in the program and not in the board:** the pair links' bits taken from the wrong port pins; the analog loop let go by the command
+  that switches the transmitter; the comparators' lines expected as if all of them watched positive legs. And from the first build: constraints that Vivado dropped with
+  no more than a warning.
+
+**The sweep of planted faults** (`tb/test_faults.py`: each pin the models use open, neighbours exchanged, connector lines held, resistors doubled and missing): of 1565 faults the
+acceptance run stops on 1134 and names the place; 20 more break a rule that only the simulated board sees; **411 pass unnoticed**. The first run, with the self-test alone,
+had stopped on 732 of 1449. The trims' test came after this count. What passes unnoticed is mostly:
+
+- one of several supply pins of a chip, and pull-ups or pull-downs of twice the value: the board works;
+- the "good" output of a supply, which shows only when that supply fails;
+- a regulator's own dividers: the simulated supplies have fixed voltages, so telemetry would see on the real board what the model does not;
+- the radio's matching coils and one leg of a synthesizer's output: a few dB that the wide limits of a first test let through;
+- LEDs, which an eye has to see.

@@ -1,0 +1,778 @@
+#!/usr/bin/env python3
+"""clfmc.py - brings one CostasLink-FMC module up, from a PC. It talks to clfmc_io on the carrier over ssh, or to the simulator (sim/bsim.cpp), which answers the same.
+
+    clfmc.py --host root@zedboard check            the receive side and everything slow: nothing is transmitted
+    clfmc.py --host root@zedboard selftest --load  the module hears itself: TX OUT must stand in a 50 ohm load, which --load confirms
+    clfmc.py --host root@zedboard telemetry | fan on|off | feed rx|tx on|off | thresholds | cable OUT0 IN2 | refin 10
+    clfmc.py --host root@zedboard acceptance --load      a new board: the self-test, then every connector in turn; it says what to plug in
+    clfmc.py --sim build/bsim check                the same against the simulated board
+
+Every step prints what it read, what it should be, and on a fault the parts to look at. docs/BRINGUP.md is the procedure on the bench; its numbers are the ones here.
+The program never leaves the transmitter on: clfmc_io withdraws TX_ENABLE and PA_EN when this ends, and the gateware's watchdog does so if clfmc_io dies.
+"""
+import argparse
+import math
+import os
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import max2871                                                                    # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# the expanders' pins (gen/blocks2.py; the netlist is compared with this by tb/test_board.py)
+E0, E1, E2, EEPROM = 0x20, 0x21, 0x22, 0x50
+ST_V1, ST_V2, LOOP_SEL, PA_EN, LED_EN, REF_SEL, CLK_SEL, LED_STAT = (1 << k for k in range(8))
+MAST_TX, MAST_RX, FLT_N, LD_RX, LD_TX = (1 << k for k in range(5))
+SEL = {"rx_synth": 0, "tx_synth": 1, "rx_att": 2, "tx_att": 3, "thresholds": 4, "vcxo": 5, "adc": 6, "telemetry": 7}
+LINES = ["IW1", "IW2", "IW3", "IW4", "QW1", "QW2", "QW3", "QW4", "SGN_I"] + ["IN%d" % k for k in range(7)]
+DAC = {n: divmod(k, 8) for k, n in enumerate(LINES)}                              # line -> chip in the chain, output: U930 0 to 7, U931 0 to 7
+DAC["REFIN"] = (2, 4)
+LINKS = {"IN01": 3, "IN45": 4, "IN23": 5}                                         # U1202, port 1
+VMID = 2.402                                                                      # V, the arms' rest: 3V3_A x 0.7278
+# telemetry: channel -> name, volts per volt at the converter, lowest, highest (docs/BRINGUP.md section 2)
+RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.5), 4: ("5V0_A", 3.0, 5.00, 5.20), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
+VREF = 2.475
+TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
+BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
+
+
+class Fault(Exception):
+    """A step that did not come out as it should; the text says what to look at."""
+
+
+class Link:
+    def __init__(self, cmd):
+        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        hello = self.p.stdout.readline()
+        if not hello.startswith("clfmc_io 1"):
+            raise Fault("the carrier's program did not start: %r. Is the bitstream loaded? (it checks register 0)" % hello.strip())
+
+    def ask(self, line):
+        try:
+            self.p.stdin.write(line + "\n")
+            self.p.stdin.flush()
+            a = self.p.stdout.readline()
+        except OSError:
+            a = ""
+        if not a:
+            raise Fault("the carrier's program is gone; the watchdog has turned the transmitter off")
+        return a.strip()
+
+    def close(self):
+        try:
+            self.p.stdin.close()
+            self.p.wait(10)
+        except (OSError, subprocess.TimeoutExpired):
+            self.p.terminate()
+
+
+class Volts(dict):
+    def __missing__(self, k):
+        raise Fault("U1220 never answered for its channel %d. Look at: its serial lines, the translators U400 and U401 and their direction pins" % k)
+
+
+class Module:
+    def __init__(self, link, say=print, vadj=2.5):
+        self.l, self.say, self.vadj = link, say, vadj
+        self.out = {E0: 0, E1: 0}
+        self.port = [7, 0]                                                        # U1202: the select, REF IN's and IN0-3's terminations; IN4-6's and the pairs'
+        self.fan = 1
+        self.offset = 0
+        self.att_rx = 31.75                                                       # as U820 wakes
+        self.side = 1                                                             # the beat is the transmitter less the receiver's own carrier
+        self.kv_sign = 1                                                          # the VCXO Y610 goes up with its control
+        self.gate = self.khz = None
+
+    # ---- registers, I2C, the serial bus
+    def rd(self, off, n=1):
+        a = [int(x, 16) for x in self.l.ask("r %x %d" % (off, n)).split()]
+        return a[0] if n == 1 else a
+
+    def wr(self, off, v):
+        self.ok("w %x %x" % (off, v & 0xFFFFFFFF))
+
+    def ok(self, line):
+        a = self.l.ask(line)
+        if a != "ok":
+            raise Fault("%r was answered with %r" % (line, a))
+
+    def wait(self, ms):
+        self.ok("s %d" % round(ms * 1000))
+
+    def i2c(self, addr, data=(), n=0):
+        a = self.l.ask("i %x %d %s" % (addr, n, " ".join("%x" % b for b in data)))
+        if a == "nak":
+            return None
+        return [int(x, 16) for x in a.split()[1:]]
+
+    def expander(self, addr, value):                                              # TCA6408A: the output register, read back
+        self.out[addr] = value
+        if self.i2c(addr, [1, value]) is None or self.i2c(addr, [1], 1) != [value]:
+            raise Fault("the expander at 0x%x does not keep its output register" % addr)
+
+    def pins(self, addr):
+        a = self.i2c(addr, [0], 1)
+        if a is None:
+            raise Fault("the expander at 0x%x stopped answering" % addr)
+        return a[0]
+
+    def bits(self, addr, on=0, off=0):
+        self.expander(addr, (self.out[addr] | on) & ~off)
+
+    def select(self, name):
+        if self.port[0] & 7 != SEL[name]:
+            self.port[0] = self.port[0] & ~7 | SEL[name]
+            if self.i2c(E2, [2, self.port[0]]) is None:
+                raise Fault("U1202 (0x22) does not take the select address")
+
+    def spi(self, part, bits, value, falling=False, frame=True, read=0):
+        """One frame, most significant bit first; returns what came back, `bits` long. read: so many last bits are the part's, on the data line."""
+        self.select(part)
+        if bits > 64:
+            self.wr(0x28, value >> 64)
+        if bits > 32:
+            self.wr(0x24, value >> 32)
+        self.wr(0x20, value)
+        self.wr(0x2C, bits | falling << 8 | frame << 9 | read << 16 | 10 << 24)
+        a = self.l.ask("p").split()
+        if len(a) != 3:
+            raise Fault("the serial engine does not finish a frame")
+        return (int(a[0], 16) << 64 | int(a[1], 16) << 32 | int(a[2], 16)) & ((1 << bits) - 1)
+
+    # ---- the parts
+    def thresholds_raw(self, w):                                                  # three words: U930, U931, U932. The first one sent goes the farthest
+        b = self.spi("thresholds", 72, w[2] << 48 | w[1] << 24 | w[0], falling=True)
+        return [b & 0xFFFFFF, b >> 24 & 0xFFFFFF, b >> 48]
+
+    def dac_reg(self, reg):
+        self.thresholds_raw([(0x80 | reg) << 16] * 3)
+        return [x & 0xFFFF for x in self.thresholds_raw([0, 0, 0])]
+
+    def dac_volts(self, chip, out, v):
+        w = [0, 0, 0]
+        w[chip] = (8 + out) << 16 | min(4095, max(0, round(v / 5 * 4096))) << 4
+        self.thresholds_raw(w)
+
+    def trim(self, leg, v):
+        self.dac_volts(2, TRIMS[leg], v)
+
+    def threshold(self, line, v):
+        """The threshold of one input, in volts where its comparator sits: an arm's leg, or a jack's tap (0.6 x DAC - 1 V). With the 50 ohm on, the tap has half the jack's volts."""
+        self.dac_volts(*DAC[line], v if line[1] in "WG" else (v + 1.0) / 0.6)
+
+    def attenuator(self, which, db):
+        code = round(db * 4)
+        if not 0 <= code <= 127:
+            raise ValueError("0 to 31.75 dB")
+        if which == "rx" and db < min(20.0, self.att_rx):                         # the last amplifier can give the demodulator more than it stands (docs/DESIGN_NOTES.md 19.12)
+            there = 15 - self.telemetry([1])[1] / 0.022 + self.att_rx - db
+            if there > 10:
+                raise Fault("the receive attenuator stays at %g dB: with %g the demodulator would get about %+.0f dBm" % (self.att_rx, db, there))
+        self.spi(which + "_att", 8, int("{:08b}".format(code)[::-1], 2), frame=False)
+        if which == "rx":
+            self.att_rx = db
+
+    def mute(self, which):
+        """Both outputs of a synthesizer off: before its reference changes under it."""
+        self.spi(which + "_synth", 32, max2871.regs(5800.0)[0][1] & ~max2871.OUTPUTS)
+
+    def synth(self, which, mhz, ref=25.0):
+        words, got = max2871.regs(mhz, ref)
+        first, rest = max2871.start(words)
+        for w in first:
+            self.spi(which + "_synth", 32, w)
+        self.wait(21)
+        for w in rest:
+            self.spi(which + "_synth", 32, w)
+        self.wait(2)
+        return got
+
+    def vcxo(self, code):
+        self.spi("vcxo", 24, int(min(65535, max(0, code))), falling=True)
+
+    def adc_w(self, reg, v):
+        self.spi("adc", 24, reg << 8 | v)
+
+    def adc_r(self, reg):
+        return self.spi("adc", 24, 0x8000 << 8 | reg << 8, read=8) & 255
+
+    def telemetry(self, channels=range(16)):
+        """Volts at the converter's pins. The answer to a frame's channel comes two frames later."""
+        ch, got = list(channels), Volts()
+        for k in ch + [ch[-1]] * 3:
+            w = self.spi("telemetry", 16, 0x1800 | k << 7 | self.fan)
+            got[w >> 12] = (w & 4095) / 4096 * VREF
+        return got
+
+    # ---- clocks
+    def count(self, off):
+        """MHz at a clock counter, from a gate that began after this call."""
+        n = self.rd(0xC4)
+        for _ in range(4000):
+            if (self.rd(0xC4) - n) & 0xFFFFFFFF >= 3:
+                return self.rd(off) * self.khz / self.gate / 1000
+            self.wait(1)
+        raise Fault("the gateware's clock gate stands still")
+
+    # ---- captures
+    def capture(self, log2=3, n=4096, then=None):
+        """n means of 2^log2 samples, I + jQ, full scale 1. then() runs between the last sample and the reading, which takes longer than the capture."""
+        import numpy as np
+        self.wr(0x90, log2)
+        self.wr(0x94, 1)
+        for _ in range(400):
+            if self.rd(0x0C) & 16:
+                break
+            self.wait(1)
+        else:
+            raise Fault("the capture does not end: no data clock from the converter (U910, its oscillator Y690, 1V8_ADC)")
+        if then:
+            then()
+        a = np.array([int(x, 16) for x in self.l.ask("R 98 %d" % n).split()], dtype=np.uint32)
+        return (a >> 16).astype(np.uint16).astype(np.int16) / 32768 + 1j * (a & 0xFFFF).astype(np.uint16).astype(np.int16) / 32768
+
+    def beat(self, log2=3):
+        """(Hz, amplitude, mean) of the strongest line in I + jQ, less the arms' offsets."""
+        import numpy as np
+        z = self.capture(log2)
+        m, n = z.mean(), len(z)
+        s = np.fft.fft((z - self.offset) * np.hanning(n)) * 2 / n                 # two oscillators that agree put the beat at zero, where the arms' offsets are
+        k = int(np.argmax(abs(s)))
+        a, b, c = (abs(s[(k + j) % n]) for j in (-1, 0, 1))
+        d = (c - a) / (2 * b - a - c) / 2 if 2 * b > a + c else 0.0
+        return (((k + n // 2) % n - n // 2) + d) * 80e6 / 2 ** log2 / n, float(b), m
+
+    # ---- the steps
+    def step(self, name, got, want, ok, look):
+        self.say("  %-46s %-24s %s" % (name, got, "ok" if ok else "FAULT: should be %s" % want))
+        if not ok:
+            raise Fault("%s: %s, should be %s. Look at: %s" % (name, got, want, look))
+
+    def start(self):
+        self.say("the gateware")
+        a = self.rd(0, 2)
+        self.step("register 0", "%08x" % a[0], "434c464d", a[0] == 0x434C464D, "the bitstream")
+        self.wr(8, 0xA5C35A3C)
+        self.step("scratch register", "%08x" % self.rd(8), "a5c35a3c", self.rd(8) == 0xA5C35A3C, "the register bus")
+        self.wr(0x14, 2)                                                          # nothing asked for; LOOP_HOLD high, the analog loop rests
+        g = self.rd(0x48)
+        self.gate, self.khz = 1 << (g & 255), g >> 8
+        self.say("the I2C bus (it works from the carrier's 3.3 V and the module's 3V3_D)")
+        s = self.rd(0x1C)
+        self.step("the two lines at rest", "SCL %d, SDA %d" % (s & 1, s >> 1), "both 1", s == 3, "the carrier's pull-ups, 3P3VAUX, a line on ground")
+        for a, what, look in ((EEPROM, "U101, the identity EEPROM", "3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U405 of the I2C bus (TCA4307), RAILS_PG"),
+                              (E1, "U1201", "U1201 and its ADDR pin"), (E2, "U1202", "U1202 and its address pins")):
+            got = self.i2c(a, [0], 1)
+            self.step("%s at 0x%x" % (what, a), "answers" if got is not None else "silent", "answers", got is not None, look)
+        # the values before the directions, so that no pin moves the wrong way for a moment
+        self.expander(E0, LED_EN | LED_STAT)
+        self.expander(E1, 0)
+        self.i2c(E2, [2, 7, 0])
+        for a, d in ((E0, [3, 0x00]), (E1, [3, FLT_N | LD_RX | LD_TX]), (E2, [6, 0x00, 0xC0])):
+            if self.i2c(a, d) is None:
+                raise Fault("the expander at 0x%x does not take its directions" % a)
+        self.port = [7, 0]
+        self.step("U1200's pins follow its register", "%02x" % self.pins(E0), "90", self.pins(E0) == 0x90, "a pin of U1200 held by something else")
+        p = self.pins(E1)
+        self.step("U1201: outputs low, FLT_N", "%02x" % p, "FLT_N high, bits 0, 1, 5 to 7 low", p & 0xE7 == FLT_N, "an eFuse's fault output (FLT_N low), or a pin of U1201 held")
+        w = self.i2c(E2, [0], 2)
+        self.step("U1202's pins follow its registers", "%02x %02x" % tuple(w), "07 c0 or 07 00", w[0] == 7 and w[1] & 0x3F == 0, "a pin of U1202 held by something else")
+
+    def supplies(self):
+        self.say("the supplies, by telemetry (U1220 needs VADJ, for its reference, and \"rails good\", for the serial bus)")
+        self.wait(500)                                                            # the regulators' last 13 % take their time (docs/BRINGUP.md section 2)
+        for _ in range(2):
+            self.spi("telemetry", 16, 0x400F)                                     # GPIO0 to 3 are outputs
+        t = self.telemetry()
+        if set(t) != set(range(16)):
+            self.step("U1220 names its channels", "%d of 16" % len(t), "16", False, "RAILS_PG at R209 (about 3.3 V when every supply is good), the translators U400 and U405, U402's selects, U1220")
+        for ch, (n, k, lo, hi) in RAILS.items():
+            v = t[ch] * k
+            self.step(n, "%.2f V" % v, "%.2f to %.2f V" % (lo, hi), lo <= v <= hi, "that supply and its divider at channel %d" % ch)
+        self.step("8V0_PA (off)", "%.2f V" % (t[8] * 4), "under 1 V", t[8] * 4 < 1.0, "PA_EN, U210")
+        i = max(t[9] / 0.48, t[10] / 0.24)
+        self.step("current from 12 V", "%.2f A" % i, "0.3 to 1.0 A", 0.3 <= i <= 1.0, "a short, or a supply that did not start")
+        self.step("the mast feeds (off)", "%.2f, %.2f V" % (t[11], t[12]), "0", max(t[11], t[12]) < 0.05, "MAST_TX_EN and MAST_RX_EN, U1301, U1351")
+        for ch, n in ((13, "the PA's"), (14, "the demodulator's"), (15, "the oscillators'")):
+            c = self.celsius(t[ch])
+            self.step("temperature, " + n, "%.0f C" % c, "5 to 70 C", 5 < c < 70, "the fan; the thermistor's divider")
+        return t
+
+    @staticmethod
+    def celsius(v, beta=3380.0):
+        v = min(max(v, 1e-3), VREF - 1e-3)
+        return 1 / (1 / 298.15 + math.log(v / (VREF - v)) / beta) - 273.15
+
+    def converter(self):
+        self.say("the converter U910")
+        a = self.adc_r(1)
+        self.step("its chip number", "%02x" % a, "23", a == 0x23, "U407 (its select), 1V8_ADC, SPI_SCLK and SPI_MOSI at the connector")
+        mode = 0xA0 if self.vadj < 2.1 else 0x20                                  # both channels on A's pins, offset binary; the 1.8 V drivers, or the 3.3 V ones for a VADJ of 2.5 V
+        for reg, v in ((0x05, 3), (0x14, mode), (0x0D, 0), (0xFF, 1)):
+            self.adc_w(reg, v)
+        self.step("interleaved output", "%02x" % self.adc_r(0x14), "%02x" % mode, self.adc_r(0x14) == mode, "U910's transfer register")
+        f = self.count(0x44)
+        self.step("its data clock", "%.2f MHz" % f, "80 MHz", abs(f - 80) < 0.2, "Y690, 1V8_ADC, ADC_DCO at G2")
+        # which edge carries which channel, and every data line, from the converter's own patterns: A full, B empty
+        self.adc_w(5, 1), self.adc_w(0x0D, 2), self.adc_w(5, 2), self.adc_w(0x0D, 3), self.adc_w(5, 3), self.adc_w(0xFF, 1)
+        z = self.capture(0, 64)[8:]
+        if (z.real < -0.9).all() and (z.imag < -0.9).all():
+            self.wr(0x14, 10)
+            z = self.capture(0, 64)[8:]
+            self.say("  the edges are the other way round: exchanged in the gateware")
+        # A = +Q at full scale gives Q = +1; B = -I at zero gives I = +1
+        good = (z.real > 0.98).all() and (z.imag > 0.98).all()
+        self.step("pattern: channel A full, channel B empty", "I %+.3f, Q %+.3f" % (z.real.mean(), z.imag.mean()), "+1.000, +0.992", good, "a data line of ADC_D4 to D11 that is stuck or exchanged")
+        self.adc_w(5, 3), self.adc_w(0x0D, 4), self.adc_w(0xFF, 1)
+        z = self.capture(0, 64)[8:]
+        seen = sorted({round(x * 128) for x in z.imag})
+        self.step("pattern: checkerboard", "%s" % seen, "[-43, 42]", seen == [-43, 42], "two data lines joined or exchanged")
+        self.adc_w(0x0D, 0), self.adc_w(5, 3), self.adc_w(0xFF, 1)
+
+    def dacs(self):
+        self.say("the thresholds' converters U930, U931, U932")
+        d = self.dac_reg(1)
+        self.step("their numbers", " ".join("%04x" % x for x in d), "2816 three times", all(x & 0xFFFC == 0x2814 for x in d),
+                  "the chain U930, U931, U932 in this order; CS_THR_N; MISO's way back (U405)")
+        self.thresholds_raw([4 << 16 | 0xFF] * 3)                                 # a gain of two everywhere: 0 to 5 V
+        for p in (0x5A3, 0xA5C):                                                  # a chain is tried with a pattern and its inverse, different in each chip; every output is set again below
+            w = [p, p ^ 0xFFF, p]
+            self.thresholds_raw([0xF << 16 | x << 4 for x in w])
+            got = [x >> 4 for x in self.dac_reg(0xF)]
+            self.step("a pattern through the chain", " ".join("%03x" % x for x in got), " ".join("%03x" % x for x in w), got == w, "U930, U931, U932 and the lines between them")
+        for n in LINES + ["REFIN"]:
+            self.threshold(n, VMID if n[1] in "WG" else 0.5)
+        for n in TRIMS:
+            self.trim(n, BIAS)
+        a = self.dac_reg(7)
+        self.step("reference alarms", " ".join("%d" % (x & 1) for x in a), "0 0 0", not any(x & 1 for x in a), "5V0_A under 5.0 V: they need it for their gain of two")
+        self.say("every comparator and its threshold, one at a time")
+        self.wr(0x50, 100)
+        rest = {}
+        for n in LINES:
+            self.threshold(n, VMID + 0.15 if n[1] in "WG" else 0.4)
+        self.wait(1)
+        rest = self.rd(0x60)
+        self.step("all sixteen lines with the thresholds above", "%04x" % rest, "0000", rest == 0, "a signal at a jack, or a comparator's line that is stuck: bit 0 is IW1, bit 9 IN0")
+        for k, n in enumerate(LINES):
+            mid = VMID if n[1] in "WG" else 0.0
+            self.threshold(n, mid - (0.15 if n[1] in "WG" else 0.4))
+            self.wait(0.2)
+            got = self.rd(0x60)
+            self.threshold(n, mid + (0.15 if n[1] in "WG" else 0.4))
+            self.step("%s alone rises under its input" % n, "%04x" % got, "%04x" % (1 << k), got == 1 << k, "the comparator of %s, its DAC output, its pair at the connector" % n)
+
+    def clocks(self):
+        self.say("the two oscillators and the reference's switches")
+        shift = {}
+        for sel, n, look in ((0, "the TCXO", "Y600, U660, U665, U640"), (CLK_SEL, "the VCXO", "Y610, U640")):
+            self.bits(E0, sel, CLK_SEL & ~sel)
+            f = []
+            for code in (6000, 59500):
+                self.vcxo(code)
+                self.wait(5)
+                f.append(self.count(0x40))
+            shift[n] = (f[1] - f[0]) / 25 * 1e6 * self.kv_sign
+            self.step("REF_CLK from " + n, "%.2f MHz" % f[0], "25 MHz", abs(f[0] - 25) < 0.1, look)
+        res = 1e6 / (25e3 * self.gate / self.khz)                                 # ppm a count
+        self.step("the DAC moves the VCXO alone", "%.0f and %.0f ppm" % (shift["the TCXO"], shift["the VCXO"]), "0, and 130 to 300 ppm",
+                  abs(shift["the TCXO"]) <= 1.01 * res and 130 - res < shift["the VCXO"] < 300 + res, "CLK_SEL and U640's select; U620, U630, the VCXO's control pin")
+        self.bits(E0, 0, CLK_SEL)
+
+    def receiver(self, mhz=5800.0):
+        self.say("the receiver at %.1f MHz" % mhz)
+        self.attenuator("rx", 31.75)
+        self.vcxo(32768)
+        self.synth("rx", mhz)
+        ld = self.pins(E1) & LD_RX
+        self.step("its synthesizer locks", "LD %d" % bool(ld), "1", bool(ld), "U500: 3V3_PLL_RX, the VCXO at its reference, its loop filter")
+        self.vcxo(8192)
+        self.wait(5)
+        a = self.telemetry([0])[0] * 2.01
+        self.bits(E0, LOOP_SEL)
+        self.wait(5)
+        b = self.telemetry([0])[0] * 2.01
+        self.bits(E0, 0, LOOP_SEL)
+        self.step("the VCXO's control: DAC, analog loop at rest", "%.2f, %.2f V" % (a, b), "0.41, 2.4 V", abs(a - 0.41) < 0.05 and abs(b - 2.4) < 0.15, "U630 and LOOP_SEL; U635; LOOP_HOLD and U638")
+        self.vcxo(32768)
+        self.wait(5)
+        v = self.telemetry([0])[0] * 2.01
+        self.step("the VCXO's control at half range", "%.2f V" % v, "1.55 to 1.75 V", 1.55 < v < 1.75, "U620, U630 (LOOP_SEL low), VREF_VC")
+        z = self.capture(6, 4096).mean()
+        self.offset = z
+        self.step("the arms' offsets, no signal", "%+.3f, %+.3f" % (z.real, z.imag), "within 0.1 of full scale", abs(z) < 0.1, "the arms' amplifiers U860 and U870, VMID")
+
+    def check(self):
+        self.ok("a 500")
+        self.start()
+        self.supplies()
+        self.converter()
+        self.dacs()
+        self.clocks()
+        self.receiver()
+        self.say("everything that needs no transmitter answers as it should")
+
+    # ---- the transmitter, into a load
+    def transmit(self, on):
+        self.wr(0x14, self.rd(0x14) & 10 | bool(on))
+        if on and not self.rd(0x0C) & 2:
+            raise Fault("the gateware does not raise TX_ENABLE: its watchdog is not fed")
+
+    def selftest(self, mhz=5800.0):
+        """The transmitter's tap goes to the receiver. Finds the beat, measures the VCXO's gain, closes the loop in the gateware and leaves it closed."""
+        import numpy as np
+        self.check()
+        self.say("the transmitter, into the load at TX OUT")
+        self.attenuator("tx", 31.75)
+        self.wr(0x70, 0x3F)                                                       # +I and no Q
+        self.synth("tx", mhz)
+        ld = self.pins(E1) & LD_TX
+        self.step("its synthesizer locks", "LD %d" % bool(ld), "1", bool(ld), "U520: 3V3_PLL_TX, REF_TX, its loop filter")
+        self.bits(E0, ST_V1 | PA_EN, ST_V2)                                       # the tap to the detector; the PA's 8 V while everything is still
+        self.wait(100)
+        t = self.telemetry([2, 8, 9, 10])
+        self.step("8V0_PA", "%.2f V" % (t[8] * 4), "7.6 to 8.4 V", 7.6 < t[8] * 4 < 8.4, "U210, PA_EN")
+        quiet = 15 - t[2] / 0.022
+        self.transmit(True)
+        self.wait(2)
+        lv = []
+        for db in (30.0, 20.0, 10.0, 5.0):
+            self.attenuator("tx", db)
+            self.wait(2)
+            lv.append(15 - self.telemetry([2])[2] / 0.022)
+        d = np.diff(lv)
+        self.step("the detector against the attenuator", " ".join("%.1f" % x for x in lv) + " dBm", "steps of 10, 10 and 5 dB, over %.0f" % quiet, abs(d - [10, 10, 5]).max() < 2.5 and lv[0] > quiet + 3,
+                  "U750 (its latch LE_ATT_TX), the PA U770, the detector U790, the switch U780")
+        self.transmit(False)
+        self.wait(2)
+        off = 15 - self.telemetry([2])[2] / 0.022
+        self.step("TX_ENABLE low silences it", "%.1f dBm" % off, "under %.0f" % (lv[0] - 3), off < lv[0] - 3, "TX_INH, U795: the modulator's disable")
+        self.attenuator("tx", 5.0)
+        self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
+        self.transmit(True)
+        self.say("the receiver hears it")
+        for db in (20.0, 10.0, 0.0):
+            self.attenuator("rx", db)
+            self.wait(1)
+            f0, a0, _ = self.beat()
+            if a0 > 0.2:
+                break
+        look = "the self-test path (U780, R801 to R803), the receiver's amplifiers and their chokes, the attenuator U820, the demodulator U850, the synthesizers' output coils"
+        self.step("the beat", "%.1f kHz, %.2f of full scale" % (f0 / 1e3, a0), "under 700 kHz, over 0.1", abs(f0) < 700e3 and a0 > 0.1, look)
+        # Eight of the converter's fourteen bits reach the connector: a beat that stands still sits on one code. So the transmitter goes 100 kHz further away for this.
+        self.synth("tx", mhz + math.copysign(0.1, f0) * self.side)
+        self.wait(5)
+        f1, a1, _ = self.beat()
+        self.step("the transmitter 0.1 MHz further away", "%.1f kHz" % (f1 / 1e3), "%.1f kHz" % ((f0 + math.copysign(1e5, f0)) / 1e3), abs(abs(f1 - f0) - 1e5) < 3e3, "the synthesizers U500 and U520: their serial words")
+        v0 = self.telemetry([1])[1]
+        lv = []
+        for more in (0.25, 1.0, 4.0, 10.0):
+            self.attenuator("rx", db + more)
+            self.wait(1)
+            lv.append(20 * math.log10(a1 / max(self.beat()[1], 1e-6)))
+        v1 = self.telemetry([1])[1]
+        self.attenuator("rx", db)
+        self.step("the receive attenuator: 0.25, 1, 4, 10 dB", " ".join("%.2f" % x for x in lv), "those", all(abs(x - y) < 0.15 + 0.08 * y for x, y in zip(lv, (0.25, 1, 4, 10))), "U820: LE_ATT_RX, SCLK, MOSI at its pins")
+        self.step("the receive detector follows", "%.0f mV" % ((v1 - v0) * 1e3), "150 to 300 mV", 0.15 < v1 - v0 < 0.30, "RXDET_V, telemetry channel 1")
+        self.synth("tx", mhz)
+        self.wait(5)
+        r = self.lock(self.beat()[0])
+        self.points()
+        self.trims()
+        return r
+
+    def point(self, i, q):
+        """The mean of I + jQ with a pattern on the transmit pairs, the loop holding still meanwhile."""
+        self.wr(0xA0, 3)
+        self.wr(0x70, q << 4 | i)
+        lines = []
+
+        def then():
+            lines.append(self.rd(0x60))
+            self.wr(0x70, 0x3F)
+            self.wr(0xA0, 1)
+        z = self.capture(0, 1024, then)[256:].mean() - self.offset                # 13 us in all
+        self.wait(25)
+        return z, lines[0]
+
+    def quiet_bus(self, work):
+        """Something for the serial bus while the loop is closed: the loop lets go of it for that moment and goes on from the code it had."""
+        self.wr(0xA0, 3)
+        code = self.rd(0xB4)
+        self.wr(0xA0, 0)
+        work()
+        self.select("vcxo")
+        self.wr(0xAC, code), self.wr(0xA0, 1)
+        self.wait(100)
+
+    def leak(self):
+        """Where the carrier's zero lies, in units of a full I: half the sum of two opposite points over half their difference, which no rotation of the loop's changes."""
+        a, b = self.point(0xF, 3)[0], self.point(0x0, 3)[0]
+        return (a + b) / (a - b)
+
+    def trims(self):
+        """Each trim converter moves the point along its own axis and in its own sense. That is also how the carrier's leak is nulled."""
+        rest = self.leak()
+        for leg, want in (("IP", 1), ("IN", -1), ("QP", 1j), ("QN", -1j)):
+            self.quiet_bus(lambda: self.trim(leg, BIAS + 1.5))
+            d = (self.leak() - rest) / want
+            self.quiet_bus(lambda: self.trim(leg, BIAS))
+            self.step("trim %s, 1.5 V up" % leg, "%+.2f%+.2fj of a full I, its way" % (d.real, d.imag), "+0.35 to +0.62, and nothing across", 0.35 < d.real < 0.62 and abs(d.imag) < 0.06,
+                      "U932's output %d, its 909 ohm, TRIM_%s" % (TRIMS[leg], leg))
+        self.say("  the carrier's leak: %.1f %% of a full I" % (abs(rest) * 100))
+
+    def points(self):
+        """Every transmit pair moves the point by its quarter; the comparators agree with the converter about both signs. IW1, IW2, QW1 and QW2 watch the negative legs."""
+        self.quiet_bus(lambda: [self.threshold(n, VMID) for n in LINES[:9]])
+        one, _ = self.point(0xF, 0x3)
+        bad = []
+        for ax in "IQ":
+            for k in range(4):
+                i, q = (0xF ^ 1 << k, 3) if ax == "I" else (0xF, 3 ^ 1 << k)
+                want = 0.5 if ax == "I" else 1 + (0.5j if k > 1 else -0.5j)
+                got = self.point(i, q)[0] / one
+                if abs(got - want) > 0.12:
+                    bad.append("TX%s%d: %.2f%+.2fj, not %s" % (ax, k, got.real, got.imag, want))
+        self.step("each of the eight transmit pairs", "; ".join(bad) or "a quarter each", "a quarter each", not bad, "that pair at the connector, its two 68 ohm (RN700 to RN721)")
+        for (i, q), want, bits in (((0xF, 0xF), 1 + 1j, 0x1CC), ((0x0, 0x0), -1 - 1j, 0x033), ((0xF, 0x0), 1 - 1j, 0x13C), ((0x0, 0xF), -1 + 1j, 0x0C3)):
+            z, ln = self.point(i, q)
+            z /= one
+            self.step("corner %+d%+dj: converter, comparators" % (want.real, want.imag), "%.2f%+.2fj, %03x" % (z.real, z.imag, ln & 0x1FF), "%s, %03x" % (want, bits), abs(z - want) < 0.25 and ln & 0x1FF == bits,
+                      "an exchanged pair between demodulator, amplifiers, comparators and converter")
+
+    def analog_loop(self, r):
+        """Rev A's way: U635 integrates Q and holds the VCXO. It starts from 2.4 V, so the transmitter is moved to where the VCXO then is."""
+        self.loop_off()
+        df = -(r["gain"] * (2.4 / 3.3 * 65536 - r["code"])) / 1e6                 # MHz by which the LO is higher there
+        got = self.synth("tx", 5800.0 + df)
+        self.bits(E0, LOOP_SEL)
+        self.wait(20)
+        f, _, _ = self.beat(5)
+        self.step("the analog loop at rest: the beat", "%.1f kHz" % (f / 1e3), "under 12 kHz", abs(f) < 12e3, "VC_ANA, U630")
+        self.wr(0x14, self.rd(0x14) & ~2)
+        self.wait(1000)
+        import numpy as np
+        z = self.capture(5, 4096) - self.offset
+        ph = np.angle(z)
+        self.step("released, it holds Q at zero", "Q %.2f of the level, %.1f deg rms" % (abs(z.imag.mean()) / abs(z).mean(), math.degrees(np.unwrap(ph).std())), "under 0.15, under 5",
+                  abs(z.imag.mean()) < 0.15 * abs(z).mean() and np.unwrap(ph).std() < 0.09, "U635 and its parts R632 to R636, C636, C637; the sign of Q at its inputs; U638")
+        self.wr(0x14, self.rd(0x14) | 2)
+        self.bits(E0, 0, LOOP_SEL)
+        self.say("  (the transmitter was at %.4f MHz for this)" % got)
+
+    def lock(self, f0, wc=2 * math.pi * 3000, wz=2 * math.pi * 750):
+        import numpy as np
+        c0, dc = 32768, 6000
+        self.vcxo(c0 + dc)
+        self.wait(5)
+        f1, a1, _ = self.beat()
+        k = (f1 - f0) / dc                                                        # Hz of beat a code
+        self.step("the VCXO's gain", "%.1f Hz a code" % k, "-15 to -32", 15 < -k * self.kv_sign < 32, "U620, U630, the VCXO Y610; the MAX2871 U500; a plus: I or Q is upside down, or they are exchanged")
+        c = c0 - f0 / k
+        self.step("the code for no beat", "%.0f" % c, "6000 to 59500", 6000 < c < 59500, "an oscillator far off its frequency")
+        self.vcxo(c)
+        self.wait(5)
+        f2, a2, _ = self.beat(5)
+        c -= f2 / k
+        self.vcxo(c)
+        self.wait(5)
+        f2, a2, _ = self.beat(6)
+        self.step("the beat after the jump", "%.0f Hz" % f2, "under 3000 Hz", abs(f2) < 3000, "the VCXO's control")
+        kp = -wc * 16 / k
+        ki = wz * kp * 4096 * 0.8e-6
+        self.select("vcxo")
+        self.wr(0xA4, round(kp)), self.wr(0xA8, round(ki)), self.wr(0xB0, 59577 << 16 | 5958), self.wr(0xAC, round(c)), self.wr(0xA0, 1)
+        self.wait(200)
+        z = self.capture(6, 4096) - self.offset
+        ph = np.angle(z[256:])
+        self.step("the loop holds: phase", "%+.1f deg, %.2f rms" % (math.degrees(ph.mean()), math.degrees(ph.std())), "within 5 deg, under 3 rms", abs(ph.mean()) < 0.09 and ph.std() < 0.052,
+                  "the loop's signs; the DAC U620; a serial frame that is cut short")
+        n0, code = self.rd(0xC0), self.rd(0xB4)
+        self.step("the DAC's code in the loop", "%d" % code, "within 1500 of %.0f" % c, abs(code - c) < 1500, "the loop runs to its limit")
+        self.wait(20)
+        self.step("writes go on", "%d" % (self.rd(0xC0) - n0), "over 20", self.rd(0xC0) - n0 > 20, "the converter's clock, the serial engine")
+        lvl = float(abs(z[256:].mean()))
+        self.say("  locked: %.2f of full scale on +I" % lvl)
+        return dict(gain=k, code=code, level=lvl, rms_deg=math.degrees(ph.std()), first_beat=f0)
+
+    def loop_off(self):
+        self.wr(0xA0, 0)
+        self.wait(1)
+
+    # ---- connector tests
+    def pulses(self, o, lines, volts):
+        """A hundred 2 us pulses out of `o`; how many each of `lines` counted, its threshold at so many volts at its tap."""
+        for i in lines:
+            self.threshold(i, volts)
+        self.wait(1)
+        self.transmit(True)
+        self.wr(0x60, 1), self.wr(0x80, 200), self.wr(0x84, 1000), self.wr(0x88, 100), self.wr(0x8C, 1 << int(o[3:]))
+        self.wait(100)
+        got = []
+        for i in lines:
+            self.wr(0x54, LINES.index(i))
+            got.append(self.rd(0x5C))
+        self.transmit(False)
+        for i in lines:
+            self.threshold(i, 0.5)
+        return got
+
+    def cable(self, o, i):
+        self.terminate(i, True)
+        r = self.pulses(o, [i], 1.5)[0]
+        self.step("%s to %s: a hundred pulses" % (o, i), "%d" % r, "100", r == 100, "the driver of %s, the cable, %s's comparator; TX_ENABLE also holds the outputs" % (o, i))
+        self.terminate(i, False)
+
+    def pad(self, o, i):
+        """With 10 dB in the cable the termination shows: 0.7 V at the tap with it, 2.9 V without."""
+        r = [0, 0]
+        for k in (0, 1):
+            self.terminate(i, bool(k))
+            r[k] = self.pulses(o, [i], 1.4)[0]
+        self.terminate(i, True)
+        low = self.pulses(o, [i], 0.4)[0]
+        self.terminate(i, False)
+        self.step("%s's 50 ohm" % i, "over 1.4 V: %d without, %d with; over 0.4 V: %d" % (r[0], r[1], low), "100, 0, 100", r == [100, 0] and low == 100, "TERM_%s at U1202, its transistor and the two 24.9 ohm" % i)
+
+    def link(self, o, i, other):
+        """The pair's 100 ohm: a pulse into one jack shows at its neighbour, and only while the link is on."""
+        k = LINKS["IN" + "".join(sorted(i[2:] + other[2:]))]
+        r = []
+        for on in (0, 1):
+            self.port[1] = self.port[1] & ~(1 << k) | on << k
+            if self.i2c(E2, [2] + self.port) is None:
+                raise Fault("U1202 does not answer")
+            r.append(self.pulses(o, [other], 1.4)[0])
+        self.port[1] &= ~(1 << k)
+        self.i2c(E2, [2] + self.port)
+        self.step("%s and %s as a pair" % (i, other), "%d apart, %d joined" % tuple(r), "0, 100", r == [0, 100], "LINK_%s at U1202, its two transistors" % ("IN" + "".join(sorted(i[2:] + other[2:]))))
+
+    def lamps(self, plug):
+        """The LEDs, one group at a time: only an eye can judge these, so a fault here is the person's to see."""
+        for text, e0, e1 in (("all LEDs dark", LED_STAT, 0), ("the status LED D1214 alone", 0, 0), ("D1211 (power), and D1212 and D1213 for each synthesizer that is locked", LED_EN | LED_STAT, 0),
+                             ("those and level bar D1215", LED_EN | LED_STAT, 1 << 5), ("those and level bar D1216", LED_EN | LED_STAT, 1 << 6), ("those and level bar D1217", LED_EN | LED_STAT, 1 << 7)):
+            self.bits(E0, e0, (LED_EN | LED_STAT) & ~e0)
+            self.bits(E1, e1, 0xE0 & ~e1)
+            plug("look: " + text)
+        self.bits(E1, 0, 0xE0)
+
+    def acceptance(self, plug, power="carrier"):
+        """Everything on a new board. plug(text) tells the person what to connect and waits; the simulator's test connects it by itself."""
+        self.analog_loop(self.selftest())
+        self.transmit(False)
+        self.mute("tx")
+        for k in range(6):
+            plug("cable OUT%d IN%d" % (k, k))
+            self.cable("OUT%d" % k, "IN%d" % k)
+            if k in (0, 2, 4):
+                self.link("OUT%d" % k, "IN%d" % k, "IN%d" % (k + 1))
+            plug("cable OUT%d IN%d 10" % (k, k))
+            self.pad("OUT%d" % k, "IN%d" % k)
+            plug("cable none IN%d" % k)
+        plug("cable OUT0 IN6"), self.cable("OUT0", "IN6"), plug("cable OUT0 IN6 10"), self.pad("OUT0", "IN6"), plug("cable none IN6")
+        plug("set ref_in 10000000")
+        self.refin(10.0)
+        plug("set ref_in 0")
+        if power == "jack":
+            for s, ch in (("rx", 12), ("tx", 11)):
+                plug("set feed_%s 0.25" % s)
+                self.feed(s, True, 0.25)
+                self.feed(s, False)
+                plug("set feed_%s 0" % s)
+        self.lamps(plug)
+        plug("look at the fan")
+        for on in (0, 1):
+            self.fan = on
+            self.telemetry([9])
+            self.wait(100)
+            i = self.telemetry([9, 10])
+            r = max(i[9] / 0.48, i[10] / 0.24)
+            if not on:
+                low = r
+        self.step("the fan's current", "%.0f mA" % ((r - low) * 1e3), "30 to 300 mA", 0.03 < r - low < 0.3, "FAN_EN (U1220's GPIO0), U1400, J1400")
+        self.say("every connector answers")
+
+    def terminate(self, i, on):
+        k = 3 if i == "REFIN" else 4 + int(i[2:])
+        if on:
+            self.port[k // 8] |= 1 << (k % 8)
+        else:
+            self.port[k // 8] &= ~(1 << (k % 8))
+        if self.i2c(E2, [2] + self.port) is None:
+            raise Fault("U1202 does not answer")
+
+    def refin(self, mhz=10.0):
+        """REF IN to REF_CLK. The transmit synthesizer hangs on the same switch: it is muted, and needs synth("tx", ...) afterwards."""
+        self.mute("tx")
+        self.terminate("REFIN", True)
+        self.threshold("REFIN", 0.0)
+        self.bits(E0, REF_SEL, CLK_SEL)
+        f = self.count(0x40)
+        self.bits(E0, 0, REF_SEL)
+        self.terminate("REFIN", False)
+        self.step("REF IN through to REF_CLK", "%.2f MHz" % f, "%.2f MHz" % mhz, abs(f - mhz) < 0.15, "the source, U650, U651, U660, REF_SEL")
+
+    def feed(self, side, on, load=None):
+        """A mast feed (from the DC jack alone). load: the amperes that hang on it, if they are known."""
+        b, ch = (MAST_RX, 12) if side == "rx" else (MAST_TX, 11)
+        self.bits(E1, b if on else 0, 0 if on else b)
+        self.wait(50)
+        a = self.telemetry([ch])[ch] / 1.2
+        p = self.pins(E1)
+        lo, hi = (load * 0.7, load * 1.3) if on and load else (0, 0.55 if on else 0.02)
+        self.step("the %s mast feed %s" % (side, "on" if on else "off"), "%.2f A, FLT_N %d" % (a, bool(p & FLT_N)), "%.2f to %.2f A, no fault" % (lo, hi), lo <= a <= hi and bool(p & FLT_N),
+                  "MAST_%s_EN, U1301 or U1351, the DC jack; a short on the mast's cable" % side.upper())
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--host"), ap.add_argument("--base", default="43C00000"), ap.add_argument("--bus", default="pins", help="pins, or mux:ADDR:CHANNEL")
+    ap.add_argument("--vadj", type=float, default=2.5), ap.add_argument("--jack", action="store_true", help="12 V comes from the DC jack")
+    ap.add_argument("--sim", metavar="FOLDER"), ap.add_argument("--load", action="store_true", help="TX OUT stands in a 50 ohm load")
+    ap.add_argument("what", choices=("check", "selftest", "acceptance", "telemetry", "fan", "feed", "cable", "refin")), ap.add_argument("arg", nargs="*")
+    a = ap.parse_args()
+    if a.what in ("selftest", "acceptance", "cable") and not a.load:
+        ap.error("%s raises TX_ENABLE. Put 50 ohm on TX OUT, no antenna, and say --load" % a.what)
+    cmd = [os.path.join(a.sim, "bsim"), a.sim] if a.sim else ["ssh", a.host, "sudo ./clfmc_io %s %s" % (a.base, a.bus.replace(":", " "))]
+    t0, link = time.time(), Link(cmd)
+    m = Module(link, vadj=a.vadj)
+    try:
+        if a.sim:
+            for s in ("jack 12" if a.jack else "v12 12", "vaux 3.3", "v33 3.3", "vadj %g" % a.vadj):
+                link.ask("! set " + s)
+            link.ask("! run 100000")
+        if a.what in ("check", "selftest"):
+            getattr(m, a.what)()
+        elif a.what == "acceptance":
+            m.acceptance((lambda s: link.ask("! " + s)) if a.sim else (lambda s: input("    %s, then Enter " % s)), "jack" if a.jack else "carrier")
+        else:
+            m.check()
+            if a.what == "telemetry":
+                for k, v in sorted(m.telemetry().items()):
+                    print("  channel %2d  %.3f V" % (k, v))
+            elif a.what == "fan":
+                m.fan = int(a.arg[0] == "on")
+                m.telemetry([9])
+            elif a.what == "feed":
+                m.feed(a.arg[0], a.arg[1] == "on")
+                input("Enter turns it off again ")
+                m.feed(a.arg[0], False)
+            elif a.what == "cable":
+                m.cable(*a.arg)
+            elif a.what == "refin":
+                m.refin(float(a.arg[0]))
+        print("done in %.1f s" % (time.time() - t0))
+    except Fault as e:
+        print("STOPPED: %s" % e)
+        return 1
+    finally:
+        if a.sim:
+            print("the simulated board's own complaints: " + link.ask("! log"))
+        link.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -332,6 +332,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
 | [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the field solves, the chains as laid, the carrier loop; what each found |
 | [`docs/INTERFACES.md`](docs/INTERFACES.md), [`gateware/`](gateware/) | every signal on the FMC connector; the constraints and timing for five carrier sites |
+| [`gateware/bringup/`](gateware/bringup/README.md) | gateware and a PC program for a first power-up on a ZedBoard, and a board simulated from the netlist to run them against; no real board has seen them |
 | [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the inputs and outputs, for whoever connects detectors and Pockels drivers; what a part swap changes |
 | [`docs/IO_OPTIONS.md`](docs/IO_OPTIONS.md) | how the inputs and outputs were chosen: the FMC's spare pins, the options, what the chosen one cost in length and latency |
 | [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md), [`docs/FRU_EEPROM.md`](docs/FRU_EEPROM.md) | the options to set on the JLCPCB order; the identity EEPROM to write before first power-up on a ZCU102 |

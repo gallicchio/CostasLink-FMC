@@ -3223,3 +3223,5 @@ Answer (Claude Opus 5.6), first part:
 - **Six small parts added to the routed board**, two coils and four resistors changed, no new route.
 - **The order:** stopped by one part, the THS4541. The release now asks for stock within the hour, writes `FABRICATION_NOTES.txt` in the order form's own order, and fails without either.
 - **Details:** DESIGN_NOTES 19.12 and the first section of `HANDOFF.md`.
+- **Later the same evening: bring-up gateware, a PC program and a board simulated from the netlist** (`gateware/bringup/`). No fault in the wiring found. The ZedBoard's bitstream builds in
+  time. The acceptance run stops on 1134 of 1565 planted faults; DESIGN_NOTES 19.13 has the rest.

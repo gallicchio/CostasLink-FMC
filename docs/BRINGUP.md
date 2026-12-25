@@ -150,6 +150,18 @@ carrier's 12 V now feeds the bus through U200.
 
 - **The fan** (J1400): on from power-up; writing GPIO0 low turns it off (DESIGN_NOTES.md 19.5).
 
+**By program** (since 2026-12-24; run against a simulated board only, `gateware/bringup/README.md`). On a ZedBoard with the bitstream of `gateware/bringup/zedboard/`:
+
+- `clfmc.py --host root@zedboard check` does the telemetry above, the expanders, the EEPROM, the converter's patterns, the threshold converters, all sixteen comparators,
+  both oscillators and the receive synthesizer. It transmits nothing. It stops at the first fault and names the parts to look at.
+- `clfmc.py --host root@zedboard selftest --load`, with **a 50 ohm load on TX OUT**: the transmitter, the self-test path, both attenuators, the VCXO's gain, the carrier
+  loop in the FPGA, every transmit pair, and the analog loop.
+- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in.
+- **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
+- **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
+- **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
+- **What the program does not see:** the LEDs, REF OUT, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
+
 ## 3. Each connector once
 
 The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.

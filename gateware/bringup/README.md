@@ -1,0 +1,59 @@
+# The bring-up gateware, its PC program, and a simulated board to run them against
+
+For the first evening with a CostasLink-FMC rev B on a ZedBoard. No board exists yet: **everything here has run against a simulated board only.** The gateware is the
+one the bitstream is built from; the PC program is the one that will be used at the bench.
+
+| folder | what |
+|---|---|
+| `rtl/` | the gateware: registers, one serial engine for the module's eight selects, counters and pulses for the jacks, clock counters, the converter's captures, the carrier loop. The register map is at the head of `clfmc_core.v` |
+| `sw/clfmc.py` | the PC's program: steps with what was read, what it should be, and on a fault the parts to look at |
+| `sw/clfmc_io.c` | the small program on the carrier's Linux that the PC's starts over ssh. The simulator is compiled from the same file |
+| `zedboard/` | the build for the ZedBoard (Vivado 2024.1, a free licence is enough) |
+| `sim/` | the simulated board (`board.h`), wired from KiCad's netlist by `prepare.py` |
+| `tb/` | `test_board.py`: does it work, also at the corners. `test_faults.py`: is a wrong board noticed |
+
+## At the bench
+
+```
+clfmc.py --host root@zedboard check                    the receive side and everything slow; nothing is transmitted
+clfmc.py --host root@zedboard selftest --load          the module hears itself. A 50 ohm load must stand on TX OUT: --load says that it does
+clfmc.py --host root@zedboard acceptance --load        a new board: the self-test, then every connector in turn. It says what to plug in
+```
+
+- `--jack` when 12 V comes from the DC jack (only then do the mast feeds work); `--vadj 1.8` for a carrier with 1.8 V.
+- The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
+- An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
+- The four trim converters wake at 0 V and pull the modulator's bias down by 0.04 V. The program sets them to 0.5 V.
+- The attenuators, the synthesizers and the VCXO's converter cannot say what they were set to. The program judges them by their effect.
+- Loading the FPGA again is no power cycle: the chips keep their settings. `check` sets all of them.
+
+## Building
+
+```
+gcc -O2 -Wall -o clfmc_io clfmc_io.c                   on the carrier, in the folder with sw/clfmc_io.c
+gateware/bringup/sim/build.sh                          the simulator, into build/bsim (Verilator and g++)
+python3 gateware/bringup/tb/test_board.py              about a minute
+python3 gateware/bringup/tb/test_faults.py -j 5        about 15 minutes; not together with a build
+vivado -mode batch -source gateware/bringup/zedboard/build.tcl          the bitstream, into build/out
+```
+
+The build stops at any critical warning. Vivado drops a constraint that it does not understand (here a `foreach`) with such a warning and builds on.
+
+## How the simulated board works
+
+- `prepare.py` reads KiCad's netlist and nothing else about the wiring. Resistors, op-amps and differential amplifiers become linear maps, solved per net.
+- `board.h` has a model of each chip with pins on those nets: serial words and their framing, two outputs on one line, floating inputs, power-down pins, supplies with
+  their own rise, the levels along the two radio chains, the two oscillators, the analog loop, cables and terminations at the jacks. It keeps a list of
+  complaints; a clean run ends with none.
+- Slow things (supplies, the fan, waits) go 50 times faster than on the board. The loop, the serial bus and the converters run at their real speed.
+- The registers are used by a bus master that keeps to the AXI standard and is otherwise as awkward as it can be: random order, random delays.
+
+## What it cannot show
+
+- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1134 of 1565 planted faults (2026-12-24, docs/DESIGN_NOTES.md 19.13, with what the
+  others are). `test_faults.py` ends with an error while a missed fault has no written reason; most have none yet.
+- **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
+- No noise in the converter, no phase noise, no quadrature error, no harmonics, no reflections. The radio levels are the data sheets' typical gains.
+- The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).
+- Vivado's timing says nothing about the board: FMC pins and placement are checked, a module on the connector is not.
+- Nothing about heat, about a supply's ripple or stability, or about a solder joint that is only poor.

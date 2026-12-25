@@ -8,7 +8,7 @@ sides, through-hole parts fitted by JLCPCB), which the model reproduced to the c
 ~/pcbs/ECP5-2ADC-2DAC/mfg/release/FABRICATION_NOTES.txt). That board is 158 x 119 mm; the lines JLCPCB prices by
 area or per board are scaled by this board's area, low, or kept, high, until this board's own cart gives the number.
 Components come from JLCPCB's parts API (tools/jlc_api.py, cached with the time asked): each line's need for the
-assembled boards plus its attrition (lossNumber), at least a feeder's minimum, at that quantity's price break, x 1.0066
+assembled boards (the first choice, or its stand-in of mfg/stand_ins.json when it ran out) plus its attrition (lossNumber), at least a feeder's minimum, at that quantity's price break, x 1.0066
 (the cart's measured markup). Pads and through-hole joints are counted on the board. Duty: JLCPCB's DDP table, 35 % on
 PCBs and assembly (tariff FAQ, September 2026). Writes build/COST_ESTIMATE.md.
 """
@@ -87,6 +87,9 @@ def main():
     a = ap.parse_args()
     import make_release
     parts = make_release.parts()
+    _, used, _ = make_release.supply(parts)              # asked within the hour, and a stand-in in the place of a part that ran out: the lines the order would have
+    for u in used:
+        print("stand-in: " + u)
     counts = board_counts(a.pcb)
     lines = collections.OrderedDict()
     smd = tht = 0
@@ -115,7 +118,7 @@ def main():
         comp += buy * unit
         lib = jlc_api.library_type(part)
         extended += lib == "Extended"
-        stock = int(part.get("stockCount") or 0)
+        stock = jlc_api.free(part)                       # less what other orders hold
         if stock < buy:
             short.append((code, part.get("componentModelEn"), ln["refs"], stock, buy))
         detail.append((buy * unit, code, part.get("componentModelEn") or "", ln["value"], len(ln["refs"]), buy, unit, lib,

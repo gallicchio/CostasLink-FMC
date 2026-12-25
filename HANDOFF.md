@@ -27,13 +27,18 @@ What waits for Jason:
    34 needed. For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
 2. **Four Amphenol 132322 jacks**, bought elsewhere and soldered by hand; JLCPCB has one. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
 3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`): the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
+   The order's estimate with both stand-ins: $1,880 to $2,150 delivered for five boards, two of them assembled (`mfg/cost_estimate.py`, asked 2026-12-24; scaled from another
+   board's cart, not a quotation).
 4. **The licence for the band**, and Vivado's for a ZC706 or ZCU102 (the ZedBoard's part is in the free edition).
 
 For the next revision (a new route): 100 ohm at each output of U402 and U403; 100 kohm from MTX_RF to ground; a 3 dB pad between C833 and T850; 47 uF of electrolytic beside C350; no
 track of another net under the vertical jacks on their face; the THS4541 in its 3 x 3 mm package, of which JLCPCB has thousands.
 
-**The largest open piece:** there is no bring-up gateware, no program for the PC and no simulated board wired from KiCad's netlist. RabbitEars and ECP5-white-rabbit have them; the rows FW, BRG and
-part of SIM and VER of the rule table say what is asked. One trap already known: the TCA6408A and TCA9555 wake with every output high, so the value is written before the direction, or PA_EN rises.
+**The bring-up gateware, the PC program and a board simulated from KiCad's netlist exist since the evening of 2026-12-24:** `gateware/bringup/README.md` (how to run them, what they cannot show).
+The ZedBoard's bitstream builds with its timing met. `tb/test_board.py` is the test that it works, `tb/test_faults.py` the one that a wrong board is noticed. Run both after any change of
+the netlist, of `rtl/`, `sw/` or `sim/`; never build the simulator while the sweep runs.
+Of 1565 planted faults the acceptance run stops on 1134 (DESIGN_NOTES 19.13). Next there: compute the simulated regulators' voltages from their dividers; write the reasons for what cannot be
+seen into `KNOWN` of `tb/test_faults.py`; tighten the limits of the radio's levels; noise and a random phase in the simulated board; the pins of the other four carriers in Vivado.
 
 ## Where to pick up (paused 2026-12-20)
 
