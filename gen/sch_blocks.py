@@ -76,8 +76,8 @@ def fda(ref, x, y, r_in, r_fb, c_fb, r_out, r_vocm, c_vocm, caps, xin):
     im, ip = xy(u, "IN-"), xy(u, "IN+")
     op, om = xy(u, "OUT+"), xy(u, "OUT-")
     out = {}
-    for (pin_i, pin_o, rin, rfb, cfb, rout, sgn, key) in ((im, op, r_in[0], r_fb[0], c_fb[0], r_out[0], -1, "p"),
-                                                         (ip, om, r_in[1], r_fb[1], c_fb[1], r_out[1], +1, "n")):
+    for (pin_i, pin_o, pin_f, rin, rfb, cfb, rout, sgn, key) in ((im, op, xy(u, "FB+"), r_in[0], r_fb[0], c_fb[0], r_out[0], -1, "p"),
+                                                                (ip, om, xy(u, "FB-"), r_in[1], r_fb[1], c_fb[1], r_out[1], +1, "n")):
         ni = (pin_i[0] - 3 * G, pin_i[1])                 # the summing node
         W(pin_i, ni)
         a, b = H(rin, ni[0] - 2 * G - 3.81, ni[1], text="above" if sgn < 0 else "below")
@@ -86,26 +86,29 @@ def fda(ref, x, y, r_in, r_fb, c_fb, r_out, r_vocm, c_vocm, caps, xin):
         out["in" + ("n" if sgn < 0 else "p")] = (xin, a[1])
         no = (pin_o[0] + 4 * G, pin_o[1])                 # the output node
         W(pin_o, no)
+        nf = (pin_f[0] + 2 * G, pin_f[1])                 # the feedback pin's own node: the same output inside the chip
+        W(pin_f, nf)
+        out["fb" + key] = nf
         yr = y + sgn * 8 * G                              # the feedback resistor's arc
         yc = y + sgn * 12 * G                             # the unfitted capacitor's, outside it
         xm = x + 4 * G                                    # right of the supply pins' risers, which cross these arcs
         ra, rb = H(rfb, xm, yr, text="above" if sgn < 0 else "below")
         W(ni, (ni[0], yr), ra)
-        W(rb, (no[0], yr), no)
+        W(rb, (nf[0], yr), nf)
         ca, cb = H(cfb, xm, yc, text="above" if sgn < 0 else "below")
         W((ni[0], yr), (ni[0], yc), ca)
-        W(cb, (no[0], yc), (no[0], yr))
+        W(cb, (nf[0], yc), (nf[0], yr))
         e = ser(rout, no[0], no[1], lead=3 * G, text="above" if sgn < 0 else "below")
         out["out" + key] = no
         out["arm" + key] = e
     # the supply: Vs+ up through the feedback's arcs to the rail and its capacitors; PD beside it to its own rail
     # (the comparators': the amplifier is on when they are)
-    vs, pd = xy(u, "Vs+"), xy(u, "PD")
+    vs, pd = xy(u, "5"), xy(u, "PD")
     yb = y - 20 * G                                       # above the arcs: the capacitors hang clear of them
     W(vs, (vs[0], yb))
     W((vs[0], yb), (vs[0], yb - G))
-    flag(netof(ref, "Vs+"), vs[0], yb - G)
-    if netof(ref, "PD") == netof(ref, "Vs+"):
+    flag(netof(ref, "5"), vs[0], yb - G)
+    if netof(ref, "PD") == netof(ref, "5"):
         W(pd, (pd[0], yb), (vs[0], yb))
     else:                                                 # through its resistor, up to the comparators' rail
         net = netof(ref, "PD")
@@ -126,7 +129,7 @@ def fda(ref, x, y, r_in, r_fb, c_fb, r_out, r_vocm, c_vocm, caps, xin):
         xe = xc
         down(c, xc, yb, text="left")
     # Vs- to ground; the common-mode pin from the mid-supply reference
-    g = xy(u, "Vs-")
+    g = xy(u, "13")
     yg = y + 16 * G
     W(g, (g[0], yg))
     gnd(g[0], yg)

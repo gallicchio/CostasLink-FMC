@@ -232,7 +232,7 @@ A = {
     "RN720": (TXBUS["x_arr"], 2.6, 0, "B"), "RN700": (TXBUS["x_arr"], 5.2, 0, "B"),
     "RN721": (TXBUS["x_arr"], 7.8, 0, "B"), "RN701": (TXBUS["x_arr"], 10.4, 0, "B"),
     # ---- the receive baseband ----
-    "U870": (ARM_X, 40.15, 90, "F"), "U860": (ARM_X, 55.65, 90, "F"),
+    "U870": (ARM_X, 40.15, 180, "F"), "U860": (ARM_X, 55.65, 180, "F"),
     # the ADC beside the amplifiers and south of the line from the demodulator to them (at 57.5 the I pair ran under
     # it), turned so that its analog pins face that line and its data pins face the board's edge and the far side:
     # its divider is on the amplifiers' own pins, and its twelve lines run 40 to 60 mm along the edge, not 70 to 130
@@ -416,24 +416,26 @@ FIXED = {"U310", "U101", "L1351", "J101", "J1350", "J1300", "J350", "J650", "J67
 # along each long side with its unfitted capacitor's place beyond it, the taps beside the output pins; on the back,
 # under the chip, the two bypass capacitors at the supply pin's via and the common-mode pin's 100 ohm and 100 nF.
 def _arm(b, taps_n, taps_s):
+    # The 3 x 3 mm THS4541 (2026-12-24), turned round so that its outputs look at the comparators: its feedback pins stand beside its inputs, so each feedback
+    # resistor and its capacitor stand above and below the chip's input side, and the supply's two capacitors at the supply pins on the top.
     cell = {
-        "R%d" % (b + 5): ("1", -1, 0, -2.85, -1.0),      # OUT+ through 22 ohm, toward the comparators
-        "R%d" % (b + 6): ("1", -1, 0, -2.85, +1.0),      # OUT-
-        "R%d" % b: ("2", +1, 0, +2.85, -1.0),            # the demodulator's + leg into IN-
-        "R%d" % (b + 1): ("2", +1, 0, +2.85, +1.0),      # its - leg into IN+
-        "R%d" % (b + 2): ("2", +1, 0, 0.0, -2.9),        # feedback, OUT+ (west) to IN- (east)
-        "R%d" % (b + 3): ("2", +1, 0, 0.0, +2.9),        # feedback, OUT- to IN+
-        "C%d" % b: ("2", +1, 0, 0.0, -4.15),             # the narrow setting's places, unfitted
-        "C%d" % (b + 1): ("2", +1, 0, 0.0, +4.15),
-        "C%d" % (b + 4): ("1", +1, 0, -0.85, 0.0, "B"),  # 100 nF at Vs+ (pin 10, the west end; its via 1.9 mm west)
-        "C%d" % (b + 5): ("1", +1, 0, -0.85, +1.15, "B"),  # 10 nF beside it
-        "C%d" % (b + 3): ("1", +1, 0, +1.45, -1.875, "B"),  # 100 nF at Vocm (pin 7; its via 1.9 mm north of the row)
-        "R%d" % (b + 4): ("2", 0, -1, -0.05, -3.35, "B"),  # 1 kohm from the mid-point into Vocm
+        "R%d" % (b + 5): ("1", -1, 0, -3.1, -1.0),       # OUT+ through 22 ohm, toward the comparators
+        "R%d" % (b + 6): ("1", -1, 0, -3.1, +1.0),       # OUT-
+        "R%d" % b: ("2", +1, 0, +3.1, -1.0),             # the demodulator's + leg into IN-
+        "R%d" % (b + 1): ("2", +1, 0, +3.1, +1.0),       # its - leg into IN+
+        "R%d" % (b + 2): ("2", +1, 0, +2.1, -2.25),      # feedback: this pad at the chip's FB+ (OUT+ inside), the other over IN-'s resistor
+        "R%d" % (b + 3): ("2", +1, 0, +2.1, +2.25),      # feedback, FB- to IN+
+        "C%d" % b: ("2", +1, 0, +2.1, -3.22),            # the narrow setting's places, unfitted
+        "C%d" % (b + 1): ("2", +1, 0, +2.1, +3.22),
+        "C%d" % (b + 4): ("1", +1, 0, 0.0, -2.62),       # 100 nF at the Vs+ pins
+        "C%d" % (b + 5): ("1", +1, 0, 0.0, -3.58),       # 10 nF beside it
+        "C%d" % (b + 3): ("1", +1, 0, -0.85, 0.0, "B"),  # 100 nF at Vocm
+        "R%d" % (b + 4): ("2", +1, 0, -0.85, +1.15, "B"),  # 1 kohm from the mid-point into Vocm
     }
     # the unfitted capacitor across the demodulator's pair (a place for a low-pass): on the back, its two pads on the
     # pair's two vias 4.4 mm east of the chip (DEM["x_amp_via"]), its HI pad south
     cell["C%d" % (b + 2)] = ("1", 0, -1, +4.4, 0.0, "B")
-    # PD (pin 3, the middle of the south row) through 10 kohm from the comparators' rail: on the back under the row
+    # PD through 10 kohm from the comparators' rail: on the back under the row
     cell["R%d" % (b + 9)] = ("1", 0, -1, +0.65, +2.5, "B")
     for k, ref in enumerate(taps_n):
         cell[ref] = ("1", 0, -1, -1.6 - 1.15 * k, -2.75)

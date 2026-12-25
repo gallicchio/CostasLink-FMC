@@ -74,7 +74,7 @@ SECTIONS = {
         ["RX_A2", "RX_G_IN"], ["U820.14", "U830.2"],
         lambda: [("series", vz("C_BLOCK")), ("shunt", vz("L_LN_IN"))], []),
     "RX4 gain stage to balun (and detector tap)": (
-        ["RX_G_OUT", "RX_DEM", "RXDET_TAP", "RXDET_IN", "U840_HI"], ["U830.8", "T850.1"],
+        ["RX_G_OUT", "RX_G_PAD", "RX_DEM", "RXDET_TAP", "RXDET_IN", "U840_HI"], ["U830.8", "T850.1"],
         lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))], [("U840.1", AD8317_IN)]),
     "TX1 modulator to attenuator": (
         ["TX_MOD", "TX_A1"], ["U740.16", "U750.5"],

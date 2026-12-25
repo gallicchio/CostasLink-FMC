@@ -308,8 +308,12 @@ def rx(c):
     decouple(c, "C820", "3V3_A", ("100p", "100n"))
     c.two("C822", C(DCB), "RX_A2", "RX_G_IN")
     gain_block("U830", "RX_G_IN", "RX_G_OUT", "5V5_GB_RX", 830)
-    c.two("C833", C(DCB), "RX_G_OUT", "RX_DEM")
-    c.two("R835", R("1k"), "RX_DEM", "RXDET_TAP")
+    c.two("C833", C(DCB), "RX_G_OUT", "RX_G_PAD")
+    # 3 dB before the balun: with no attenuation set, the gain block's 1 dB point would drive the demodulator past its +15 dBm
+    c.two("R836", R("18R"), "RX_G_PAD", "RX_DEM")
+    c.two("R837", R("300R"), "RX_G_PAD", "GND")
+    c.two("R838", R("300R"), "RX_DEM", "GND")
+    c.two("R835", R("1k"), "RX_G_PAD", "RXDET_TAP")
     c.two("C835", C(DCB), "RXDET_TAP", "RXDET_IN")
     log_detector(c, "U840", "RXDET_IN", "RXDET_V", 840)
 
@@ -344,7 +348,8 @@ def rx(c):
     ths = lib.ic("ths4541")
     for ax, u, b, hi, lo in (("I", "U860", 860, "DEM_IHI", "DEM_ILO"), ("Q", "U870", 870, "DEM_QHI", "DEM_QLO")):
         c.add(u, ths, **{"IN+": "%s_INP" % ax, "IN-": "%s_INN" % ax, "OUT+": "%s_AMPP" % ax, "OUT-": "%s_AMPN" % ax,
-                         "Vs+": "5V0_A", "Vs-": "GND", "Vocm": "%s_VOCM" % ax, "PD": "%s_PD" % ax, "NC": None})
+                         "Vs+": "5V0_A", "Vs-": "GND", "EP": "GND", "Vocm": "%s_VOCM" % ax, "PD": "%s_PD" % ax,
+                         "FB+": "%s_FBP" % ax, "FB-": "%s_FBN" % ax})        # the outputs again, on the inputs' side: joined inside the chip
         # PD on the comparators' own rail (rev B, 2026-12-01): the arms are on exactly when the comparators are.
         # With the carrier's VADJ off, CMP_EN turns 3V3_CMP off (no LVDS into an unpowered FPGA bank); an amplifier
         # left on would hold its arm at 2.4 V and drive its comparators' inputs through 22 ohm into their clamps,
@@ -363,12 +368,12 @@ def rx(c):
         # carrier loop takes out; the one mirror is the ADC's channel B, below.)
         c.two("R%d" % b, R("200R"), lo, "%s_INN" % ax)
         c.two("R%d" % (b + 1), R("200R"), hi, "%s_INP" % ax)
-        c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_AMPP" % ax)
-        c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_AMPN" % ax)
+        c.two("R%d" % (b + 2), R("402R"), "%s_INN" % ax, "%s_FBP" % ax)
+        c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_FBN" % ax)
         c.two("R%d" % (b + 5), R("22R"), "%s_AMPP" % ax, "%s_OUTP" % ax)
         c.two("R%d" % (b + 6), R("22R"), "%s_AMPN" % ax, "%s_OUTN" % ax)
-        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_AMPP" % ax, dnp=True)   # the narrow setting's place
-        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_AMPN" % ax, dnp=True)
+        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_FBP" % ax, dnp=True)   # the narrow setting's place
+        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_FBN" % ax, dnp=True)
         c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
         # 1 kohm (rev B; 100 ohm before): for the 11 ms 5V0_A takes to rise, VMID (on 3V3_A, up in a millisecond)
         # pushes into Vocm's clamp on an unpowered amplifier: (2.4 - 0.5) V / 1 kohm is 2 mA, not 19 mA. Vocm's
@@ -740,6 +745,8 @@ def antennas(c):
             c.two("C%d" % b, C(DCB), ant, line)
         c.two("L%d" % b, L(CHOKE, "0402"), ant, rf)
         c.two("C%d" % (b + 1), C("100p"), rf, "GND")
+        if k == "TX":
+            c.two("R1306", R("100k"), rf, "GND")                       # the transmit antenna's centre: with L1301 off nothing else drains its charge
         # The transmit feed's 1 uH is not fitted (Jason, Prompt 108, 2026-12-16): through it the transmitter's
         # +20 dBm reached the feeds' copper at about -31 dB, and the two feeds join through their eFuses, a second
         # path into the receiver (DESIGN_NOTES 19.11, sim/bias_tee_leak.py). Fit a 1 uH 1008 to use that feed.

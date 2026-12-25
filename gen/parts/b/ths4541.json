@@ -1,72 +1,114 @@
 {
  "key": "ths4541",
- "mpn": "THS4541IRUNR",
+ "mpn": "THS4541QRGTRQ1",
  "package": {
-  "name": "RUN Package 10-Pin WQFN (RUN (WQFN, 10), 2mm × 2mm)",
-  "pins": 10,
-  "exposed_pad": null,
-  "cite": "L3728: THS4541IRUNR Active Production QFN (RUN) | 10 3000 | LARGE T&R"
+  "name": "RGT Package 16-Pin VQFN With Exposed Thermal Pad",
+  "pins": 16,
+  "exposed_pad": "isolated from the die, to a power or ground plane",
+  "cite": "L150: Figure 5-1. RGT Package"
  },
  "pins": [
   {
-   "num": "1",
-   "name": "OUT–",
    "kind": "ana",
-   "cite": "L138: OUT– 1 9 OUT+"
+   "num": "1",
+   "name": "FB–",
+   "cite": "L159: FB– 1 Output Inverted (negative) output feedback"
   },
   {
    "num": "2",
-   "name": "NC",
-   "kind": "nc",
-   "cite": "L140: NC 2 8 NC"
+   "name": "IN+",
+   "kind": "ana",
+   "cite": "L160: IN+ 2 Input Noninverting (positive) amplifier input"
   },
   {
    "num": "3",
-   "name": "PD",
-   "kind": "in",
-   "cite": "L142: PD 3 7 Vocm"
+   "name": "IN–",
+   "kind": "ana",
+   "cite": "L161: IN– 3 Input Inverting (negative) amplifier input"
   },
   {
-   "num": "4",
-   "name": "IN+",
    "kind": "ana",
-   "cite": "L144: IN+ 4 6 IN–"
+   "num": "4",
+   "name": "FB+",
+   "cite": "L158: FB+ 4 Output Noninverted (positive) output feedback"
   },
   {
    "num": "5",
-   "name": "Vs–",
+   "name": "Vs+",
    "kind": "pwr",
-   "cite": "L147: Vs–"
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
   },
   {
    "num": "6",
-   "name": "IN–",
-   "kind": "ana",
-   "cite": "L144: IN+ 4 6 IN–"
+   "name": "Vs+",
+   "kind": "pwr",
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
   },
   {
    "num": "7",
-   "name": "Vocm",
-   "kind": "ana",
-   "cite": "L142: PD 3 7 Vocm"
+   "name": "Vs+",
+   "kind": "pwr",
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
   },
   {
    "num": "8",
-   "name": "NC",
-   "kind": "nc",
-   "cite": "L140: NC 2 8 NC"
+   "name": "Vs+",
+   "kind": "pwr",
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
   },
   {
    "num": "9",
-   "name": "OUT+",
+   "name": "Vocm",
    "kind": "ana",
-   "cite": "L138: OUT– 1 9 OUT+"
+   "cite": "L166: Vocm 9 Input Common-mode voltage input"
   },
   {
    "num": "10",
-   "name": "Vs+",
+   "name": "OUT+",
+   "kind": "ana",
+   "cite": "L163: OUT+ 10 Output Noninverted (positive) amplifier output"
+  },
+  {
+   "num": "11",
+   "name": "OUT–",
+   "kind": "ana",
+   "cite": "L164: OUT– 11 Output Inverted (negative) amplifier output"
+  },
+  {
+   "num": "12",
+   "name": "PD",
+   "kind": "in",
+   "cite": "L165: PD 12 Input Power down"
+  },
+  {
+   "num": "13",
+   "name": "Vs–",
    "kind": "pwr",
-   "cite": "L134: Vs+"
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "14",
+   "name": "Vs–",
+   "kind": "pwr",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "15",
+   "name": "Vs–",
+   "kind": "pwr",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "16",
+   "name": "Vs–",
+   "kind": "pwr",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "cite": "L170: Solder the exposed thermal pad"
   }
  ],
  "supplies": {

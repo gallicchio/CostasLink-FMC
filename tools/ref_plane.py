@@ -28,7 +28,7 @@ import board_info as BI                                                 # noqa: 
 import netclass as NCL                                                  # noqa: E402
 
 STEP, BESIDE, AT_PAD = 0.1, 0.2, 0.35
-CHAIN = {"RX_ANT", "RX_IN", "RX_L_OUT", "RX_A1", "RX_A2", "RX_G_IN", "RX_G_OUT", "RX_DEM", "BAL_1", "BAL_2", "DEM_RFP",
+CHAIN = {"RX_ANT", "RX_IN", "RX_L_OUT", "RX_A1", "RX_A2", "RX_G_IN", "RX_G_OUT", "RX_G_PAD", "RX_DEM", "BAL_1", "BAL_2", "DEM_RFP",
          "DEM_RFN", "TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_OUT", "TX_OUT", "TX_ANT"}
 UNDER = {"F.Cu": "In1.Cu", "B.Cu": "In6.Cu"}
 

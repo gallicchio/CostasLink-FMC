@@ -259,6 +259,7 @@ JLC_ROTATION_BY_PART = {
     "C17271830": (270, "read", "HMC536 MSOP-8-1EP (U401): " + REVA_READ),
     "C19270534": (0, "read", "100 uF polymer CP_Elec_5x5.9 (C320): the stripe; " + REVA_READ),
     "C2058382": (270, "read", "THS4541 VQFN-16-1EP 3x3 (U105, U106, U501, U502): " + REVA_READ),
+    "C2868716": (0, "predicted", "THS4541-Q1 on VQFN-16-1EP 3x3 (U860, U870): JLCPCB's drawing has pin 1 where KiCad's has it; their C2058382, the same body, is drawn a quarter turn from it"),
     "C2059281": (270, "read", "OPA2187 VSSOP-8 3x3 (U112, U508): " + REVA_READ),
     "C210262": (0, "read", "SKY65404-31 QFN-6 1.5x1.5 (U101): " + REVA_READ),
     "C2286": (0, "read", "0603 LED (D301, D302): the cathode at pad 1; " + REVA_READ),

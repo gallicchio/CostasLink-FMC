@@ -28,77 +28,77 @@
  "demodulator to baseband amplifiers": [
   {
    "net": "DEM_IHI",
-   "mm": 97.8,
+   "mm": 97.2,
    "vias": 2,
-   "ps": 712
+   "ps": 709
   },
   {
    "net": "DEM_ILO",
-   "mm": 97.8,
+   "mm": 97.2,
    "vias": 2,
-   "ps": 712
+   "ps": 709
   },
   {
    "net": "DEM_QHI",
-   "mm": 94.9,
+   "mm": 94.4,
    "vias": 2,
-   "ps": 692
+   "ps": 689
   },
   {
    "net": "DEM_QLO",
-   "mm": 94.9,
+   "mm": 94.4,
    "vias": 2,
-   "ps": 692
-  },
-  {
-   "net": "Q_INN",
-   "mm": 5.2,
-   "vias": 2,
-   "ps": 52
-  },
-  {
-   "net": "I_INN",
-   "mm": 5.2,
-   "vias": 2,
-   "ps": 52
+   "ps": 689
   },
   {
    "net": "Q_INP",
-   "mm": 4.2,
+   "mm": 4.0,
    "vias": 0,
-   "ps": 26
+   "ps": 24
+  },
+  {
+   "net": "Q_INN",
+   "mm": 4.0,
+   "vias": 0,
+   "ps": 24
   },
   {
    "net": "I_INP",
-   "mm": 4.2,
+   "mm": 4.0,
    "vias": 0,
-   "ps": 26
+   "ps": 24
+  },
+  {
+   "net": "I_INN",
+   "mm": 4.0,
+   "vias": 0,
+   "ps": 24
   }
  ],
  "baseband amplifiers to their output resistors": [
   {
    "net": "Q_AMPP",
-   "mm": 1.6,
+   "mm": 1.7,
    "vias": 0,
-   "ps": 10
+   "ps": 11
   },
   {
    "net": "Q_AMPN",
-   "mm": 1.6,
+   "mm": 1.7,
    "vias": 0,
-   "ps": 10
+   "ps": 11
   },
   {
    "net": "I_AMPP",
-   "mm": 1.6,
+   "mm": 1.7,
    "vias": 0,
-   "ps": 10
+   "ps": 11
   },
   {
    "net": "I_AMPN",
-   "mm": 1.6,
+   "mm": 1.7,
    "vias": 0,
-   "ps": 10
+   "ps": 11
   }
  ],
  "output resistors to the comparators": [

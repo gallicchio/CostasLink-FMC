@@ -45,7 +45,7 @@ LN = lambda f: D.two_port_y_bare("pma3_83ln", f)                        # noqa: 
 MP = lambda f: D.two_port_y_bare("pma3_83mp", f)                        # noqa: E731
 DSA = lambda f: D.pe43711_y(f, 0.0)                                     # noqa: E731
 
-RX_NETS = ["RX_ANT", "RX_IN", "ST_LINE", "ST_SW", "RX_L_OUT", "RX_A1", "RX_A2", "RX_G_IN", "RX_G_OUT", "RX_DEM",
+RX_NETS = ["RX_ANT", "RX_IN", "ST_LINE", "ST_SW", "RX_L_OUT", "RX_A1", "RX_A2", "RX_G_IN", "RX_G_OUT", "RX_G_PAD", "RX_DEM",
            "RXDET_TAP", "RXDET_IN", "U840_HI", "BAL_1", "BAL_2", "DEM_RFP", "DEM_RFN"]
 TX_NETS = ["TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_OUT", "TX_OUT", "TX_ANT", "TX_TAP",
            "TX_TAP_B"]
