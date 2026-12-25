@@ -2735,16 +2735,16 @@ Jason's decision: "Switch the CostasLink-FMC to the alternate." The branch `ampl
 in `mfg/release/` any more.
 
 **What the 3 dB pad does not do.** The first notes took the last receive amplifier (U830, PMA3-83LN+) for +18 dBm in saturation, and with that the pad alone would have kept the demodulator under its +15 dBm. The maker's
-table says more: +19.7 dBm at 1 dB of compression at 5.8 GHz and 5.0 V, +20.8 at 6.0 V, so about +20 at the 5.4 V it has here, and some more when driven harder. With 0.4 dB of line and about 0.8 dB of balun (est.):
+table says more: +19.7 dBm at 1 dB of compression at 5.8 GHz and 5.0 V, +20.8 at 6.0 V, so about +20 at the 5.4 V it has here, and some more when driven harder. With 0.4 dB of line and about 0.8 dB of balun (est.), and for the first line the gain as laid at 5.8 GHz (32.0 dB with the pad):
 
 | at the demodulator, U820 at 0 dB | without the pad | with it |
 |---|---|---|
-| -20 dBm at the jack | +17 dBm | **+14 dBm** |
+| -20 dBm at the jack | +15.6 dBm | **+12 dBm** |
 | U830 at 1 dB of compression | +19 dBm | +16 dBm |
 | its maximum (ADL5380) | +15 dBm | +15 dBm |
 
-So the README's -20 dBm at 0 dB is right now, with 1 dB in hand, and was 2 dB too high before. **The rule of 19.12 stays: at least 20 dB of attenuation before anything over -20 dBm reaches the receive jack.** U820 wakes at
-31.75 dB. The program counts the pad: it refuses to go under 20 dB when the demodulator would get more than +10 dBm (over about -25 dBm at the jack; the detector is good to 2 or 3 dB).
+So the README's -20 dBm at 0 dB is right now, with 3 dB in hand; before, it was just over. **The rule of 19.12 stays: at least 20 dB of attenuation before anything over -20 dBm reaches the receive jack.** U820 wakes at
+31.75 dB. The program counts the pad: it refuses to go under 20 dB when the demodulator would get more than +10 dBm (over about -23 dBm at the jack; the detector is good to 2 or 3 dB).
 
 *If the rule is ever to go:* a pad of 6 dB, 36 ohm for R836 and 150 ohm for R837 and R838, on the same pads. It leaves +13 dBm with U830 at 1 dB of compression and +14 a decibel above that, for 3 dB more of the receive gain. Not taken: it is a
 change of the parts list that nobody asked for.

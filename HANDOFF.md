@@ -4,18 +4,15 @@ Start here, then read the files under "Read first".
 
 ## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 
-**The board in `hardware/` cannot be ordered today, for one reason: the THS4541IRUNR (U860, U870) is out of stock at JLCPCB (0 free, 4 needed).** Every gate of
-`tools/final_checks.py` is met but that line of the release and C5 (accepted long ago). That the board had not been ordered was assumed: nothing here says it was.
+**The board in `hardware/` can be ordered, once Jason has bought four scarce parts** (`docs/ORDER_NOTES.md`, "What to buy first"). It is the version with the THS4541 in its 3 x 3 mm package. Jason, 2026-12-24, 22:12:
+"Switch the CostasLink-FMC to the alternate." On the merged tree every gate of `tools/final_checks.py` is met but C5 (accepted long ago; 3.0 of its 4.9 dB are the new pad), the release is short of no part, and the
+simulated board passes its 29 tests and 24 starting phases. That no board had been ordered was assumed: nothing here says one was.
 
-**Two ways out, for Jason to choose:**
+- **The first version** (THS4541IRUNR, 2 x 2 mm, out of stock until January) is the branch `amplifier-irun`. What differs: DESIGN_NOTES 19.16.
+- **The attenuation rule stays:** at least 20 dB set at U820 before anything over -20 dBm reaches the receive jack. The new 3 dB pad helps and does not replace it (DESIGN_NOTES 19.19).
+- `build/` holds the first version's order files (`irun_release/`) and rev A's (`release_revA/`). `mfg/release/` holds this board alone.
 
-- **(a) Wait for the part.** Digi-Key expects 250 of the IRUNT on 2027-01-11 and 3000 of the IRUNR on 2027-02-01; then a consignment to JLCPCB. No parts before the middle of January (`docs/ORDER_NOTES.md`).
-- **(b) The branch `amplifier-3x3`:** the same chip in its 3 x 3 mm package, 3216 in stock, and with it a 3 dB pad before the demodulator, a bleeder for the transmit antenna, and no foreign tracks under the
-  jacks. Routed, and every gate of `tools/final_checks.py` met but C5: the release writes its files with no part short. What it is, what it costs and what is not on it: DESIGN_NOTES 19.16.
-  To take it: `git merge amplifier-3x3`, then `python3 mfg/make_release.py` on the day of the order. It is checked out in `build/wt`; `build/var` is where its gates ran, with the order files of
-  2026-12-24 in `mfg/release/` there.
-
-**What changed on 2026-12-24** is in `docs/DESIGN_NOTES.md` sections 19.12 to 19.18, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
+**What changed on 2026-12-24** is in `docs/DESIGN_NOTES.md` sections 19.12 to 19.19, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
 to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
 
 - the antenna jacks' launch solved again and mended: 17 dB before, 29 with a strip of In1 at the edge;
@@ -34,19 +31,19 @@ to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
 strip in the Gerbers. Not a gate, needs Vivado: `tools/pins_vivado.py`, the module's lines on all five carrier slots, all passing.
 
 **Try a change on a copy:** `python3 tools/trial_checks.py` runs every gate in `build/trial`; `--install` brings that board and release into `hardware/` and `mfg/release/`
-when nothing but the known two is unmet. Do not stop `final_checks.py` in the middle: it works in the generator's frame and moves the board back to its page at the end.
+when nothing but C5 (or a part to buy) is unmet. Do not stop `final_checks.py` in the middle: it works in the generator's frame and moves the board back to its page at the end.
 
 What waits for Jason:
 
-1. **(a) or (b)** above. Either way buy the ADL5380, the balun HHM1907B1 and the TLV3801 at once: 3, 6 and 35 are left for the 2, 5 and
-   34 needed. For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
-2. **Four Amphenol 132322 jacks**, bought elsewhere and soldered by hand; JLCPCB has one. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
-3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`): the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
-   The order's estimate with both stand-ins: $1,880 to $2,150 delivered for five boards, two of them assembled (`mfg/cost_estimate.py`, asked 2026-12-24; scaled from another
+1. **Buy the ADL5380, the balun HHM1907B1, the TLV3801 and the resistor array YC124-FR-0768RL at once:** 3, 6, 35 and 31 are left for the 2, 5, 34 and 20 this order takes, and other boards want the first three too.
+   For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
+2. **Six Amphenol 132322 jacks** from Digi-Key (four and two spare), soldered by hand. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
+3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`), his to confirm at the order: the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
+   The order's estimate with both stand-ins: $1,790 to $1,920 delivered for five boards, two of them assembled (`mfg/cost_estimate.py`, asked 2026-12-24; scaled from another
    board's cart, not a quotation).
 4. **The licence for the band.** (Vivado's is there since 2026-12-24: 2022.1 on `bell`, for software up to 2024.05, builds for the ZC706's and the ZCU102's parts.)
 
-For the next revision (a new route), beyond what (b) has: 100 ohm at each output of U402 and U403; 47 uF of electrolytic beside C350; a divider at the OVLO pins of the mast switches U1301 and U1351, which a
+For the next revision (a new route): 100 ohm at each output of U402 and U403; 47 uF of electrolytic beside C350; a divider at the OVLO pins of the mast switches U1301 and U1351, which a
 20 V supply passes today (`clfmc.py` refuses the feeds then); U651 beside U650, so that REF IN's pair is a pair; the three vias under C745 each 0.5 mm outward.
 
 **The bring-up gateware, the PC program and a board simulated from KiCad's netlist** are in `gateware/bringup/` (its README: how to run them, what they cannot show).

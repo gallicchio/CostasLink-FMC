@@ -43,8 +43,8 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with a PRBS on; 0.05° rms tracking ([below](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 35.0 to 36.1 dB across 5.0 to 6.0 GHz (35.6 at 5.8), as laid | |
-| transmit gain, modulator to TX jack | 33.7 to 35.3 dB across 5.0 to 6.0 GHz (34.0 at 5.8), as laid | |
+| receive gain, RX jack to the demodulator | 31.7 to 32.6 dB across 5.0 to 6.0 GHz (32.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
+| transmit gain, modulator to TX jack | 33.5 to 35.2 dB across 5.0 to 6.0 GHz (33.8 at 5.8), as laid | |
 | antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
@@ -92,7 +92,7 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | connector | direction | keep it within |
 |---|---|---|
 | TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
-| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum), and that only with the receive attenuator at 20 dB or more, as it is after power-up (31.75 dB); at 0 dB of attenuation **-20 dBm**, which puts +14 dBm on the demodulator; it takes +15, and the amplifier before it can give more, even through the 3 dB pad (est.); works from -75 to -15 dBm; a bias tee as on TX |
+| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum), and that only with the receive attenuator at 20 dB or more, as it is after power-up (31.75 dB); at 0 dB of attenuation **-20 dBm**, which puts +12 dBm on the demodulator; it takes +15, and the amplifier before it can give more, even through the 3 dB pad (est.); works from -75 to -15 dBm; a bias tee as on TX |
 | IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off** (its termination is off then, and the input's clamp takes the current). A pulse more than 3 V past the threshold (50 ohm mode) nudges the threshold for its length (DESIGN_NOTES 8). IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high (2.5 A through its 2 ohm resistor). OUT4 and OUT5 are not wired on ZCU102 J4 |
 | REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT. Logic or +13 dBm keeps the carrier's phase noise lowest: a +7 dBm sine may add 5° rms (est., `docs/TIME_TRANSFER.md` section 5) |
@@ -156,9 +156,10 @@ its model, so the first bench test is to find out why
 
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, less the
-line the board needs between them; the target is within 1 dB. At 5.8 GHz the receiver is 0.2 dB under and the
-transmitter 0.6 dB over. Toward 5.0 GHz both fall short (the receiver by 1.7 dB, the transmitter by 2.9 dB at the
-worst): the amplifiers' gain peak near 5.2 GHz is not reproduced, and as laid both chains are flatter than the makers'
+line the board needs between them; the target is within 1 dB. The receiver carries a 3 dB pad before the demodulator
+that the reference does not have: at 5.8 GHz it is 3.7 dB under, 0.7 dB without the pad, and the transmitter is
+0.4 dB over. Toward 5.0 GHz both fall short (the receiver by 4.9 dB, 1.9 without the pad, the transmitter by 3.2 dB at
+the worst): the amplifiers' gain peak near 5.2 GHz is not reproduced, and as laid both chains are flatter than the makers'
 circuits. A search over the matching parts' values found none that lifts 5.0 GHz without losing gain at 5.8. An
 attenuator sets each chain's level, so this costs margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
 
@@ -225,18 +226,18 @@ fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
-| components for 2 boards (139 lines, with JLCPCB's attrition and minimum buys) | $852 | $852 |
-| loading the 95 Extended part codes ($2.70 each) | $257 | $257 |
-| the THS4541, bought elsewhere and sent to JLCPCB | $50 | $150 |
+| components for 2 boards (141 lines, with JLCPCB's attrition and minimum buys) | $830 | $830 |
+| loading the 96 Extended part codes ($2.70 each) | $259 | $259 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $110 | $110 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $481 | $547 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $457 | $488 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,880** | **$2,149** |
-| per assembled board | $940 | $1,074 |
+| **total, delivered** | **$1,788** | **$1,921** |
+| per assembled board | $894 | $961 |
 
 Most of it is silicon: seventeen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
 assembled board adds about $640 to $770 with duty. On 2026-12-24 every part was in
-JLCPCB's stock but one, the THS4541 amplifier (four needed; `docs/ORDER_NOTES.md` says how to get them).
+JLCPCB's stock, four of them barely (`docs/ORDER_NOTES.md` says what to buy first). The two antenna jacks of a board
+come from Digi-Key, about $10 each, and are soldered by hand; they are not in the table.
 
 ## The received trajectories
 

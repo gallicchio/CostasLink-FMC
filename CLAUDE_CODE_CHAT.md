@@ -3263,3 +3263,17 @@ Answer (Claude Opus 5.6):
   50 ohm; it is 0.3 to 0.5 mm now. 12V_PA (0.20 A) and the two FEED nets (judged before) stay.
 - **The gate is complete by construction** (`tools/neck_check.py`, DESIGN_NOTES 19.18). Its first run found what the list by hand had missed: the mast feeds behind their first coil, where the net is called
   MTX_RF and MRX_RF, at 0.10 mm for 0.575 A; and the charge pump's flying capacitor at 0.10 mm. Widened, copper only.
+
+## Prompt 122 (2026-12-24, about 22:12, Jason's words, passed on by the session that plans his projects)
+
+> Switch the CostasLink-FMC to the alternate.
+
+(That session asked with it: merge the branch and keep the first version findable; every gate on the merged tree; the order files from it alone; every sentence that still named the old part or the attenuation
+rule; a shopping list with the stock asked again; the two stand-ins left as his to confirm. A little later: a second source for the three parts that other boards want too.)
+
+Answer (Claude Opus 5.6):
+- **Merged.** The board to order carries the THS4541 in its 3 x 3 mm package; the first version is the branch `amplifier-irun`. On the merged tree every gate but C5 is met and no part is short.
+- **The attenuation rule could not go.** This session had written that the 3 dB pad makes it needless. The maker's table of the last receive amplifier says about +20 dBm where the notes had +18, so the demodulator
+  can still get more than its +15 dBm. README, BRINGUP and the program keep the rule and count the pad (DESIGN_NOTES 19.19).
+- **What to buy first** is a section of `docs/ORDER_NOTES.md`: four parts at JLCPCB for $192, six antenna jacks at Digi-Key for $63, and Digi-Key as the second source for the scarce ones.
+- **The README** has the receive gain with the pad, and its pictures and the schematic's PDF are the new board's.

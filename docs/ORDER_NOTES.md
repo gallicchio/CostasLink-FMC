@@ -41,10 +41,10 @@ What the order page asks, and what this board needs:
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB). The form's "Special stencil" stays at No: it means a stencil shipped to the buyer. The form has no line for the thickness, and the 200 characters of the assembly remark are full: JLCPCB chooses it |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
-| parts | **THS4541IRUNR (U860, U870) is short** on 2026-12-24: 0 free, 4 needed; buy it first (below). Two others are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1 | |
+| parts | all in stock on 2026-12-24, four of them barely: bought first (**What to buy first**, below). Two are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1. **Jason confirms both at the order** | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
-| consigned parts | none, unless the THS4541 comes that way | |
+| consigned parts | none, unless one of the four scarce parts has to come from outside | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
 | the end-launch SMAs J1300 and J1350 | **not in the order**: JLCPCB has one, four are needed for two boards. Buy six Amphenol RF 132322 elsewhere (two spare) and solder them by hand (`mfg/release/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
 | the end launches in the preview | they are not there: the right short edge has two empty places | |
@@ -62,23 +62,45 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 | a 60 to 80 mm 12 V PC fan | 1 | J1400 (Prompt 63) |
 | 1 uH 1008 inductors, 0.6 A or more (FTC252012S1R0MBCA, LCSC C5832370, as L1351) | 2 or 3 spare | L1301, the transmit feed's choke, is not fitted (Prompt 108): solder one on to put DC up the transmit coax (DESIGN_NOTES 19.11) |
 
+## What to buy first
+
+Asked on 2026-12-24: JLCPCB at 22:16, Digi-Key at 22:19. "Free" is what an order can still take, the smaller of `stockCount` and `canPresaleNumber`.
+
+**1. Into the JLCPCB library** (Parts Manager, Order Parts), **as early as possible.** Without the first three the board cannot be built, and nothing else fits their places.
+
+| code | part | where | placed on two boards | buy | free | each | sum |
+|---|---|---|---:|---:|---:|---:|---:|
+| C3658765 | TLV3801DSGR | the 17 comparators of a board | 34 | **34** | 35 | $4.25 | $144.53 |
+| C579152 | ADL5380ACPZ-R7 | U850 | 2 | **2** | 3 | $23.31 | $46.62 |
+| C531388 | HHM1907B1 | T850 | 2 | **5** | 6 | $0.14 | $0.72 |
+| C728752 | YC124-FR-0768RL | RN700, RN701, RN720, RN721 | 8 | **20** | 31 | $0.0075 | $0.15 |
+
+Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
+
+**2. From Digi-Key: six Amphenol RF 132322** (ACX1652-ND), the antenna jacks that are soldered by hand: four for two boards and two spare. 2,918 in stock, $10.49 each, $62.94. Ten cost $89.18.
+
+**3. A second source for the scarce ones,** should JLCPCB's be gone, or for another board that wants the same parts:
+
+| part | Digi-Key's stock | price | for this order |
+|---|---:|---|---|
+| [TLV3801DSGR](https://www.digikey.com/en/products/detail/texas-instruments/TLV3801DSGR/15904201) | 6,948 | $5.20; from 10, $3.96; from 25, $3.66 | 34 for $124.28 |
+| [ADL5380ACPZ-R7](https://www.digikey.com/en/products/detail/analog-devices-inc/ADL5380ACPZ-R7/2107486) | 4,097 | $17.96; from 10, $14.27 | 2 for $35.92 |
+| [HHM1907B1](https://www.digikey.com/en/products/detail/tdk/HHM1907B1/2342075) | 9,435 | $0.32; from 10, $0.22 | 10 for $2.23 |
+| [132322](https://www.digikey.com/en/products/detail/amphenol-rf/132322/2181040) | 2,918 | $10.49; from 10, $8.92 | 6 for $62.94 |
+
+- One part number cannot come from two sources in one order: all 34 comparators from JLCPCB, or all 34 sent in.
+- *Sent in to JLCPCB (consigned; their help page):* they look at the request within two working days; the parts go to their Hong Kong warehouse; the handling is 2 % of the value and at least $10 a shipment, with
+  import duty and a refundable 13 % VAT deposit on top. How long until a part can be used is not stated.
+- **What this order leaves at JLCPCB:** 1 ADL5380, 1 HHM1907B1, 1 TLV3801. Whoever comes second buys at Digi-Key and sends in.
+- *No other comparator fits the TLV3801's pads:* only the same chip under two more numbers, TLV3801DSGT (C3658966, 0 free) and the automotive TLV3801QDSGRQ1 (C6285513, 1 listed; its sheet was not read). In TI's
+  data sheet the TLV3811 is a 6-ball package and the TLV3802 a double. Other makers were not searched.
+
 ## Before paying
 
 - **The release is written again on the day of the order** (`python3 mfg/make_release.py`, a few minutes): stock changes by the hour, and it stops when a part ran short.
-- **Three files are uploaded, all with `_revB_` in the name.** The `_revA_` files beside them in `mfg/release/` are an older, shorter board (120 mm). Do not upload them.
-- **The THS4541IRUNR (C2057378) first.** 0 free on 2026-12-24 (1 in the listing), 4 needed. On the same pads: only THS4541IRUNT (C2876395), the same chip on a small reel, 2 free: enough for one board.
-  Everything else in stock has another package: the THS4541QRGTRQ1 (3203 free, 3 x 3 mm) would need both arms laid again. So: JLCPCB's pre-order or global sourcing
-  for four THS4541IRUNR or IRUNT, or four from a distributor sent to JLCPCB as consigned parts, and the boards ordered when they lie there.
-  - *Elsewhere, asked 2026-12-24.* Digi-Key: IRUNR 0, 3000 expected 2027-02-01, $8.12 each; IRUNT 0, 250 expected 2027-01-11, $9.58 each; the factory's lead time 26 weeks. TI's
-    own store and Mouser could not be read. So four parts are in hand in the middle of January at the earliest, if TI's store has none.
-  - *Consigned to JLCPCB* (their help page): they look at the request within two working days, the parts go to their Hong Kong warehouse, the handling is 2 % of the
-    value and at least $10 a shipment, import duty and a refundable 13 % VAT deposit on top. How long from there until a part can be used is not stated; customs is cleared two
-    or three times a week.
-  - *JLCPCB's pre-order*: paid in advance, up to 18 days without asking, not to be cancelled after the quotation.
-  - **With IRUNT the BOM's line must say so**: its code C2876395 in the place of C2057378, by an entry in `mfg/stand_ins.json` before the release is written. Otherwise JLCPCB looks for the other reel.
-  - **The third way needs no waiting:** the branch `amplifier-3x3` carries the same chip in its 3 x 3 mm package, which is in stock (DESIGN_NOTES 19.16). Its release is written, with no part short.
-- **Thin on 2026-12-24, 17:28** (free / needed for two boards): ADL5380 3 / 2, balun HHM1907B1 6 / 5, TLV3801 35 / 34, YC124-FR-0768RL 31 / 20. Buying these first with the THS4541 is
-  cheap insurance: the board cannot be built without the first three.
+- **Three files are uploaded, all with `_revB_` in the name.** Nothing of another board lies beside them in `mfg/release/` any more (until 2026-12-24 the shorter rev A's files did).
+- **The four scarce parts are bought first** (the next section).
+- **The amplifier U860, U870 is the THS4541QRGTRQ1 (C2868716), 3 x 3 mm,** since 2026-12-24 (DESIGN_NOTES 19.16, 19.19): 4 needed, 3199 free. The 2 x 2 mm THS4541IRUNR of the first version does not fit this board.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
 - **How the stock went before 2026-12-24**, older figures, kept for the trend (that day: ADL5380 3, PMA3-83MP+ 108):
@@ -90,7 +112,7 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
   its ADI chips (Jason decides at the order). Alternatives searched at JLCPCB on 2026-12-08: the only part for 5 to
   6 GHz in real stock is the HMC525ALC4TR passive I/Q mixer (100, $93), which needs an LO amplifier, about 15 dB more
   gain and the receive section laid again; the LTC5594 (4 in stock) and LTC5586 (2) are as short as the ADL5380, and
-  nothing else in stock reaches 5.8 GHz. Also short: the THS4541 (50), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
+  nothing else in stock reaches 5.8 GHz. Also short: the THS4541IRUNR (50; the first version's amplifier), the FMC connector (42), the PMA3-83MP+ (45) (mfg/cost_estimate.py,
   2026-12-02). On 2026-12-10 (`tools/jlc_api.py`): the PMA3-83MP+ (U770, C5445183) **13**, falling (33 the day
   before; one a board); the THS4541 42 (two a board); the FMC connector 200.
   On 2026-12-16 (mfg/cost_estimate.py --refresh, the D+2 board): the ADL5380 **10** again; the PMA3-83MP+ **2**,

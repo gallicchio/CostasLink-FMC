@@ -399,7 +399,7 @@ def chains():
         if key == "rx":
             ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="as laid, routed copper"),
                                plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)),
-                                          label="makers' circuits at the pins, less the line")],
+                                          label="makers' circuits at the pins, less the line\n(without the 3 dB pad before the demodulator)")],
                       loc="lower left", fontsize=8.6)
         g58 = float(np.interp(5.8, f, r["aslaid"]))
         _subtitle(ax, "as laid %.1f dB at 5.8 GHz; band 4.9-6.0 GHz shaded" % g58)
