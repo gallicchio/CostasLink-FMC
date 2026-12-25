@@ -48,8 +48,8 @@ For the next revision (a new route): 100 ohm at each output of U402 and U403; 47
 
 **The bring-up gateware, the PC program and a board simulated from KiCad's netlist** are in `gateware/bringup/` (its README: how to run them, what they cannot show).
 Bitstreams build in time for the ZedBoard and, since tonight, the ZCU102 (J5). `tb/test_board.py` is the test that it works, `tb/test_faults.py` the one that a wrong board is noticed. Run both after any
-change of the netlist, of `rtl/`, `sw/` or `sim/`; never build the simulator while the sweep runs. The acceptance run stops on 1223 of 1596 planted
-faults, 278 have a written reason, 75 have none yet (listed by kind in DESIGN_NOTES 19.13): the sweep ends with an error until they do.
+change of the netlist, of `rtl/`, `sw/` or `sim/`; never build the simulator while the sweep runs. The acceptance run stops on 1218 of 1598 planted
+faults, 286 have a written reason, 74 have none yet (listed by kind in DESIGN_NOTES 19.13): the sweep ends with an error until they do.
 
 ## Where to pick up (paused 2026-12-20)
 

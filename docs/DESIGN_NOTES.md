@@ -2748,3 +2748,7 @@ So the README's -20 dBm at 0 dB is right now, with 3 dB in hand; before, it was 
 
 *If the rule is ever to go:* a pad of 6 dB, 36 ohm for R836 and 150 ohm for R837 and R838, on the same pads. It leaves +13 dBm with U830 at 1 dB of compression and +14 a decibel above that, for 3 dB more of the receive gain. Not taken: it is a
 change of the parts list that nobody asked for.
+
+**The bring-up on this board, simulated:** the board from the merged netlist passes its 29 tests and 24 starting phases. The sweep of 19.13 ran again for what is new here and for what had passed unnoticed: of 1598 faults the run
+stops on 1218, 286 have a written reason, 20 only the simulated board sees, and 74 pass unnoticed without a reason. The other 1502 results are those of the first version, whose wiring there is the same.
+The pad's three resistors are not among the planted faults.

@@ -33,6 +33,8 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged .*\(unconnected.*, unconnected  ->  two pins that nothing uses
 ^exchanged U1220\.Ch1[45] and Ch1[34]  ->  three thermistors at one temperature; they part when the PA warms
 ^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
+^open U8[67]0\.Vs\+/  ->  one of the four pins of one supply, which the other three carry
+^R1306 (missing|of twice)  ->  drains the charge of the transmit antenna's centre: no level shows it
 ^open L13(00|50|51)\.  ->  the mast feeds' way past their eFuse: measured by hand at the antenna jack with a load (docs/BRINGUP.md, the row on the DC jack); the transmit side's L1301 is not fitted
 ^(R201|R351) (missing|of twice)  ->  the lowest voltage at which an eFuse switches on; without it the pin hangs on 402 k to the supply, and TI allows 350 k and more
 ^open U1220\.\+VA/  ->  the other +VA pin carries the current
