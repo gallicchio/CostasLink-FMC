@@ -13,7 +13,7 @@
  * gateware: it does the first of these by itself if this program dies).
  *
  *   clfmc_io BASE pins            I2C on the gateware's pins (the ZedBoard: its FMC's I2C goes to the programmable logic)
- *   clfmc_io BASE mux ADDR CH     I2C through a multiplexer that the kernel drives (ZC706, ZCU102)
+ *   clfmc_io BASE mux ADDR CH     I2C through a multiplexer that the kernel drives (ZC706: 74; ZCU102: 1-0075, as bus 0 has another at 0x75)
  * The same file is compiled into the simulator (sim/bsim.cpp), which supplies the four functions of the platform. From RabbitEars' rabbit_io.c, by the same author.
  */
 #include <stdint.h>
@@ -173,10 +173,17 @@ int i2c_dev(int addr, const uint8_t *w, int nw, uint8_t *r, int nr) {
 }
 static int open_bus(const char *addr, const char *ch) { /* /sys/bus/i2c/devices/<bus>-00<addr>/channel-<ch> is a link to i2c-<n> */
     char pat[128], real[256];
-    glob_t g;
+    glob_t g = {0};
     int fd = -1, len;
-    snprintf(pat, sizeof pat, "/sys/bus/i2c/devices/*-00%s/channel-%s", addr, ch);
-    if (glob(pat, 0, 0, &g) == 0 && (len = (int)readlink(g.gl_pathv[0], real, sizeof real - 1)) > 0) {
+    /* "75" is any bus's multiplexer at that address, "1-0075" the one on bus 1. A ZCU102 has two at 0x75, and channel 0 of the other holds its supplies' monitors:
+       with two that fit, none is taken */
+    if (strchr(addr, '-')) snprintf(pat, sizeof pat, "/sys/bus/i2c/devices/%s/channel-%s", addr, ch);
+    else snprintf(pat, sizeof pat, "/sys/bus/i2c/devices/*-00%s/channel-%s", addr, ch);
+    if (glob(pat, 0, 0, &g) == 0 && g.gl_pathc > 1) {
+        size_t k;
+        for (k = 0; k < g.gl_pathc; k++) fprintf(stderr, "a multiplexer that fits: %s\n", g.gl_pathv[k]);
+        fprintf(stderr, "say which, with its bus: mux 1-0075 0\n");
+    } else if (g.gl_pathc == 1 && (len = (int)readlink(g.gl_pathv[0], real, sizeof real - 1)) > 0) {
         char dev[64], *p;
         real[len] = 0;
         p = strstr(real, "i2c-");

@@ -4,7 +4,7 @@ to catch; a gate that passes the spoiled board is broken. (DESIGN_NOTES.md 17.10
 gates were found passing what they did not measure: the latency lengths left out every net on In5, the rails'
 resistances left out 27 pins, the DRC wrapper returned 0 whatever it found, a limit sat where the board stood.)
 
-    python3 tools/gate_selftest.py [board.kicad_pcb]      default hardware/CostasLink-FMC.kicad_pcb (not changed)
+    python3 tools/gate_selftest.py [board.kicad_pcb] [--only=GATE ...]      default hardware/CostasLink-FMC.kicad_pcb (not changed)
 
 Each case: a copy in build/selftest/<case>/, one change made with KiCad's Python, the gate run on it; the case
 passes when the gate exits non-zero (and, first, the same gate passes the unspoiled copy, so that a gate failing on
@@ -112,10 +112,15 @@ def run(gate, pcb):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    only = [a[7:] for a in sys.argv[1:] if a.startswith("--only=")]
+    if any(a.startswith("-") and not a.startswith("--only=") for a in sys.argv[1:]) or set(only) - set(SPOIL):
+        raise SystemExit("usage: gate_selftest.py [board.kicad_pcb] [--only=GATE ...]      it takes half an hour whole; the gates: " + " ".join(SPOIL))
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
     good = os.path.abspath(args[0]) if args else BI.PCB
     rows, missed = [], []
     for gate, code in SPOIL.items():
+        if only and gate not in only:
+            continue
         clean = copy_project(os.path.join(OUT, gate, "clean"), good)
         bad_clean, last_c = run(gate, clean)
         spoiled = copy_project(os.path.join(OUT, gate, "spoiled"), good)

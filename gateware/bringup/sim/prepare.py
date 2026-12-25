@@ -122,6 +122,10 @@ def maps(rows):
     return {n: {s: X[ix[n], k] for k, s in enumerate(S) if abs(X[ix[n], k]) > 1e-6} for n in sorted(want) if n in ix}
 
 
+# signal pins that a missing resistor can lift over their absolute maximum: the bucks' enable (R323, R333), the PA's bias (R772)
+SIGNAL_LIMITS = [("TPS62933", "EN", "6"), ("PMA3-83MP", "Iadj", "2")]
+
+
 def limits(rows):
     """[(volts, part, pin's name, net, the net it is measured from)]: every supply pin's absolute maximum, from the transcribed data sheets in gen/parts."""
     import glob
@@ -134,6 +138,9 @@ def limits(rows):
     out, of = [], collections.defaultdict(dict)
     for r, v, p, f, n in rows:
         of[r, v][p] = n
+        for part, name, volts in SIGNAL_LIMITS:
+            if v.startswith(part) and f == name:
+                out.append((volts, r, f, n, "GND"))
     for (r, v), pins_ in sorted(of.items()):
         d = sheets.get(v) or next((sheets[k] for k in sorted(sheets, key=len, reverse=True) if len(k) > 4 and v.startswith(k)), None)
         if not d or not re.match(r"U\d", r):

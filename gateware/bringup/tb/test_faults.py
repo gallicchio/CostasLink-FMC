@@ -33,6 +33,26 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged .*\(unconnected.*, unconnected  ->  two pins that nothing uses
 ^exchanged U1220\.Ch1[45] and Ch1[34]  ->  three thermistors at one temperature; they part when the PA warms
 ^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
+^open U1220\.\+VA/  ->  the other +VA pin carries the current
+^(R404|R630|R401|R400|R407|R211|R1006|R1026|R1046|R1301|R1351|R11[0-5][01]|R1400) (missing|of twice)  ->  a pull that counts only while nobody drives the net: from power-on to the program's first word. The two that hold the transmitter off meanwhile, R401 and R211, are measured by hand (docs/BRINGUP.md section 0)
+^(R205|R355|R1208|R1402) (missing|of twice)  ->  a pull-up on a net that nothing reads
+^R(224|234|244|254|1164) (missing|of twice)  ->  with it the supply says "good" too early; the program reads the supply's volts themselves
+^R(221|231|241|1161|281) of twice  ->  a pull-up into an enable pin: twice the value enables as well
+^R282 (missing|of twice)  ->  holds the comparators' supply off while VADJ is absent; every run has VADJ
+^R(323|333) of twice  ->  the converter starts at a lower input than it should; at 12 V it runs as well
+^R356 (missing|of twice)  ->  the lockout over 17 V: tried by hand once (docs/BRINGUP.md section 1)
+^exchanged U5[02]0\.RFOUTA_P and  ->  the oscillator's two legs exchanged turn the constellation by half a turn, which every run measures and takes out
+^(open U101\.(E[012]|WC)/|exchanged U101\.E|R10[234] )  ->  the EEPROM reads an open address or write-control pin as low, and all four are low on the five carrier slots
+^R(9(0[02468]|1[0246])) of twice  ->  a filter in front of a comparator that draws 2 uA (10 at most): 2 mV more on the threshold
+^R(10[0-6]2|652|865|866|875|876) of twice  ->  in front of a comparator's input, which draws microamperes: a little slower
+^R(10[0-6]7|657) of twice  ->  a filter's resistor in the threshold's way to a comparator: slower to settle
+^R(10[0-6]8|658) (missing|of twice)  ->  the hysteresis: a slow edge may chatter without it, and the run's edges are fast
+^R11[0-5]2 of twice  ->  2 ohm more in front of a 50 ohm load: 4 % less at the jack, inside the limits
+^R(867|868|877|878) of twice  ->  22 ohm more beside a gain resistor of 200: 0.8 dB on one leg, inside the limits
+^(R620|R1260) of twice  ->  a filter in front of a reference input that draws under 0.5 mA: under 5 mV
+^R(1222|1224|1238|1240|1242|1244) of twice  ->  in front of the converter's input with its 10 nF: slower to settle, the same volts
+^R(1300|1350) (missing|of twice)  ->  empties the mast feed's capacitors after it is switched off; the program does not wait for that
+^R631 of twice  ->  a filter's resistor, its corner (80 kHz then) far over the loop's band
 (U1210\.|SIG_BAR|LED\d?_|R121[1-7] )  ->  LEDs: the acceptance run lights them in turn, and an eye has to see it
 ^(R1208|R869|R879|R1200|R1204|R1205|R1206|R1209|R1210|R205|R355|R209|R501|R502|R521|R522|R795|R407|R403|R104|R1207|R660|R780|R781|R630|R404|R402|R401|R400|R1400) of twice  ->  a pull-up or pull-down of twice the value holds its line as well
 """.strip().splitlines()]
@@ -76,7 +96,8 @@ def faults(rows):
         if re.match(r"R\d+$", r) and n in nets and n not in ("GND",) and r not in seen:
             seen.add(r)
             if not rows[by[r]["1"][0]][4] == rows[by[r]["2"][0]][4]:
-                out.append(("%s of twice %s (%s, %s)" % (r, v, rows[by[r]["1"][0]][4], rows[by[r]["2"][0]][4]), {}, {r: "%g" % (2 * prepare.ohms(v))}, None))
+                if prepare.ohms(v):                                                # twice nothing is nothing
+                    out.append(("%s of twice %s (%s, %s)" % (r, v, rows[by[r]["1"][0]][4], rows[by[r]["2"][0]][4]), {}, {r: "%g" % (2 * prepare.ohms(v))}, None))
                 out.append(("%s missing (%s, %s)" % (r, rows[by[r]["1"][0]][4], rows[by[r]["2"][0]][4]), {}, {r: None}, None))
     return out
 
@@ -115,15 +136,17 @@ def run(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-j", type=int, default=5), ap.add_argument("--only", default="")
-    ap.add_argument("--again", metavar="FILE", help="only the faults that this earlier faults.txt has as not caught; the others keep their line")
+    ap.add_argument("--again", metavar="FILE", help="only the faults that this earlier faults.txt has as not caught and KNOWN has no reason for, and new ones; the others keep their line")
     a = ap.parse_args()
     rows = prepare.pins(os.path.join(ROOT, "hardware", "checks", "netlist.net"))
     fs = [f for f in faults(rows) if a.only in f[0]]
     kept = []
     if a.again:
         old = {ln[25:95].strip() if len(ln[25:]) > 70 and ln[95] == " " else ln[25:].split("  ")[0].strip(): ln.rstrip("\n") for ln in open(a.again)}
-        kept = [old[f[0]] for f in fs if f[0] in old and not old[f[0]].lower().startswith("not caught")]
-        fs = [f for f in fs if f[0] not in old or old[f[0]].lower().startswith("not caught")]
+        reason = lambda x: next((w for t, w in KNOWN if re.search(t, x)), None)                            # noqa: E731
+        kept = [old[f[0]] if not old[f[0]].lower().startswith("not caught") else "%-24s %-70s %s" % ("not caught, known", f[0], reason(f[0]))
+                for f in fs if f[0] in old and (not old[f[0]].lower().startswith("not caught") or reason(f[0]))]
+        fs = [f for f in fs if f[0] not in old or (old[f[0]].lower().startswith("not caught") and not reason(f[0]))]
         print("%d faults again, %d kept from %s" % (len(fs), len(kept), a.again))
     base = run((0, ("no fault", {}, {}, None), rows))
     print("without a fault: %s" % (base[1] if base[1] != "NOT CAUGHT" else "passes"))

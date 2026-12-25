@@ -32,7 +32,8 @@ DAC["REFIN"] = (2, 4)
 LINKS = {"IN01": 3, "IN45": 4, "IN23": 5}                                         # U1202, port 1
 VMID = 2.402                                                                      # V, the arms' rest: 3V3_A x 0.7278
 # telemetry: channel -> name, volts per volt at the converter, lowest, highest (docs/BRINGUP.md section 2)
-RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.5), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
+# channel 3 reads 15.1 V at the converter's end: more than that is a broken divider (R1226, R1227), not a voltage
+RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.05), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
 VREF = 2.475
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
@@ -298,6 +299,8 @@ class Module:
         for ch, n in ((13, "the PA's"), (14, "the demodulator's"), (15, "the oscillators'")):
             c = self.celsius(t[ch])
             self.step("temperature, " + n, "%.0f C" % c, "5 to 70 C", 5 < c < 70, "the fan; the thermistor's divider")
+        c = [self.celsius(t[ch]) for ch in (13, 14, 15)]
+        self.step("the three thermistors together", "%.0f K apart" % (max(c) - min(c)), "under 14 K", max(c) - min(c) < 14, "R1246, R1248, R1250 (10 k each): twice the value reads 20 K wrong")
         return t
 
     @staticmethod
