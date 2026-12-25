@@ -3277,3 +3277,18 @@ Answer (Claude Opus 5.6):
   can still get more than its +15 dBm. README, BRINGUP and the program keep the rule and count the pad (DESIGN_NOTES 19.19).
 - **What to buy first** is a section of `docs/ORDER_NOTES.md`: four parts at JLCPCB for $192, six antenna jacks at Digi-Key for $63, and Digi-Key as the second source for the scarce ones.
 - **The README** has the receive gain with the pad, and its pictures and the schematic's PDF are the new board's.
+
+## Prompt 123 (2026-12-24, about 22:46, from the session that plans Jason's projects, not his words)
+
+> A fresh reader went through mfg/release and found nothing of rank A or B. The zip, BOM and CPL stay as they are. Three small things for the order notes only, please. **C1:** the assembly remark names only J350
+> past the right edge; J650 and J670 pass it too, by 4.6 mm. The assertion in `order_form.py` misses them: mend it so that it finds every part that passes an edge. **C2:** copper comes to 0.30 mm of the long
+> edges, and the reader read that JLCPCB asks 0.4 mm for a V-cut. So rails by tabs, not V-cut. [...] **C3:** put the "buy first" list into FABRICATION_NOTES.txt as well, so that it is seen before the upload.
+> Change nothing in copper.
+
+Answer (Claude Opus 5.6):
+- **C1:** the program looked at a part's outline on the Fab layer only, and the threads of J650 and J670 are drawn on the silkscreen. It takes both now, and a courtyard beyond its usual 0.25 mm, with arcs and
+  circles. It finds J1300, J1350, J350, J650 and J670, and nothing past another edge. The remark takes its names from there, so no list is kept by hand; a part past a long edge or a remark over 200 characters stops the release.
+- **C2:** measured on the board file: the ground pours stand 0.30 mm from both long edges on all eight layers, the nearest tracks 0.35. JLCPCB's page on V-cuts says 0.4 mm at the least. The remark is the reader's, 194
+  characters. How far J350 stands out (4.2 mm) moved from the remark to step 5 of the notes, with the other two.
+- **C3:** "BUY FIRST" is at the top of FABRICATION_NOTES.txt, written from the stock of the hour. Asked at 22:48: the same figures as at 22:16.
+- The release was made again: BOM and CPL the same byte for byte, the zip's 19 files the same but for their dates.

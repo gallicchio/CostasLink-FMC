@@ -64,15 +64,32 @@ class Board:
                 if val(p, 2) == "thru_hole" and kid(p, "drill"):
                     d = [float(q[1]) for q in kid(p, "drill")[1:] if isinstance(q, tuple) and re.match(r"[\d.]+$", q[1])]
                     holes[max(d)] += 1
-            pts = [xy(q) for t in ("fp_line", "fp_rect", "fp_poly") for g in kids(f, t) if val(kid(g, "layer"), 1)[2:] == "Fab"
-                   for q in [kid(g, k) for k in ("start", "end") if kid(g, k)] + (kids(kid(g, "pts"), "xy") if kid(g, "pts") else [])]
-            if pts:
-                xs = [X + x * math.cos(a) - y * math.sin(a) - x0 for x, y in pts]
-                ys = [Y + x * math.sin(a) + y * math.cos(a) - y0 for x, y in pts]
-                for e, mm in (("left", -min(xs)), ("top", -min(ys)), ("right", max(xs) - self.w), ("bottom", max(ys) - self.h)):
-                    if mm > 0.05:
-                        self.out.setdefault(e, []).append((ref, round(mm, 1)))
+            # What of the part passes an edge: its outline on Fab and its silkscreen. The Fab outline alone missed J650 and J670,
+            # whose thread is drawn on the silkscreen only. A courtyard counts beyond its usual margin of 0.25 mm.
+            past = collections.defaultdict(float)
+            for t in ("fp_line", "fp_rect", "fp_poly", "fp_arc", "fp_circle"):
+                for g in kids(f, t):
+                    margin = {"Fab": 0.0, "SilkS": 0.0, "CrtYd": 0.25}.get(val(kid(g, "layer"), 1)[2:])
+                    if margin is None:
+                        continue
+                    pts = [xy(kid(g, k)) for k in ("start", "mid", "end", "center") if kid(g, k)]
+                    r = -margin
+                    if t == "fp_circle":                                # (end, center): the centre alone, and the radius
+                        r, pts = r + math.dist(*pts), pts[1:]
+                    pts += [xy(q) for q in kids(kid(g, "pts"), "xy")] if kid(g, "pts") else []
+                    xs = [X + x * math.cos(a) - y * math.sin(a) - x0 for x, y in pts]
+                    ys = [Y + x * math.sin(a) + y * math.cos(a) - y0 for x, y in pts]
+                    for e, mm in (("left", r - min(xs)), ("top", r - min(ys)), ("right", max(xs) + r - self.w), ("bottom", max(ys) + r - self.h)):
+                        if mm > 0.05:
+                            past[e] = max(past[e], mm)
+            for e, mm in past.items():
+                self.out.setdefault(e, []).append((ref, round(mm, 1)))
         self.jacks.sort()
+        # copper to the nearer long edge, where the rails go: pours, tracks and vias (the pads there stand further in)
+        ys = [(xy(q)[1], 0.0) for z in kids(doc, "zone") for p in kids(z, "filled_polygon") for q in kids(kid(p, "pts"), "xy")]
+        ys += [(xy(kid(s, k))[1], float(val(kid(s, "width"), 1)) / 2) for s in kids(doc, "segment") for k in ("start", "end")]
+        ys += [(xy(kid(v, "at"))[1], float(val(kid(v, "size"), 1)) / 2) for v in kids(doc, "via")]
+        self.copper_in = round(min(min(y - r - y0, y0 + self.h - y - r) for y, r in ys), 2)
         self.pad_holes = holes                                          # plated holes of parts, by their longest size
         small = [d for d in holes if d <= 0.5]
         assert len(self.vias) == 1 and not small, (self.vias, small)    # the remark names one via size and no thermal holes
@@ -118,16 +135,17 @@ def impedance_table(B):
 
 def remarks(B):
     n, d = sum(B.vias.values()), min(B.vias)[1]
-    right = dict(B.out.get("right", []))
-    assert set(B.out) <= {"right"} and set(right) == set(B.jacks) | {"J350"}, B.out     # rails: the long edges stay clear
+    past = sorted((r for r, mm in B.out.get("right", []) if r not in B.jacks), key=lambda r: int(r[1:]))     # each is named
+    assert set(B.out) == {"right"} and past and set(B.jacks) < set(dict(B.out["right"])), B.out     # the long edges stay clear
+    rails = "rails ONLY on the 2 LONG edges, by tabs, no V-cut (copper %.1f mm in). X-ray J101 (bottom)." % B.copper_in
     pcb = ("Fill and cap ALL %d vias of %g mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the "
            "right short edge on purpose. Finished thickness there %.2f-%.2f mm." % (n, d, THICK[0], THICK[1]))
     if by_hand():
-        asm = ("J1300, J1350 (right short edge): fit nothing, no solder on their pads. J350 stands %.1f mm past that edge: rails "
-               "and tabs ONLY on the 2 LONG edges. X-ray J101 (bottom)." % right["J350"])
+        asm = "%s (right short edge): fit nothing, no solder on their pads. %s pass that edge: %s" % (
+            ", ".join(B.jacks), ", ".join(past), rails)
     else:
-        asm = ("J1300, J1350: edge SMAs on the right short edge, solder top AND bottom. They and J350 stand past it: rails and "
-               "tabs ONLY on the 2 LONG edges. X-ray J101 (bottom).")
+        asm = "%s: SMAs on the right short edge, solder top AND bottom. %s pass it too: %s" % (", ".join(B.jacks), ", ".join(past), rails)
+    assert max(len(pcb), len(asm)) <= 200, (len(pcb), len(asm))
     return pcb, asm
 
 
@@ -227,8 +245,10 @@ def after(B, codes, assembled, top):
     strip = "".join(", with a strip of copper %.2f to %.2f mm in from the edge left across the open window of layer %d there" % (
         LG.EDGE_CLEAR, to, ST.COPPER.index(k) + 1) for k, to in LG.STRIP_TO.items())
     t += wrap("5. The production file, before confirming it. Stop unless: all %d holes of %g mm are among the filled ones; the pads of %s "
-              "still reach the edge%s; rails and tabs are on the two long edges only; the 50 ohm lines on the top are still %g mm wide." % (
+              "still reach the edge%s; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are still %g mm wide." % (
                   sum(B.vias.values()), min(B.vias)[1], " and ".join(B.jacks), strip, NC.RF_W))
+    t += wrap("   For the rails, if they ask: past the right short edge stand %s. Copper stands %.2f mm in from the long edges." % (
+        ", ".join("%s by %.1f mm" % q for q in sorted(B.out["right"], key=lambda q: int(q[0][1:])) if q[0] not in B.jacks), B.copper_in))
     n = sum(B.vias.values()) + sum(B.pad_holes.values())
     t += wrap("6. The cart: %d drilled holes, %.0f thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there." % (
         n, n / (B.w * B.h * 1e-6) / 1000))

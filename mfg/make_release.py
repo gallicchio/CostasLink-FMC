@@ -120,6 +120,13 @@ def notes(B, P, rows, supplied, gerbers, zpath):
         N += ["STOP. JLCPCB cannot fill this order for %d boards:" % RC.BOARDS] + ["  " + t for t in short]
         N += OF.wrap("  Each is bought first, in a parts order of its own (Parts Manager, Order Parts: pre-order or global sourcing), and the boards "
                      "are ordered when it lies in their warehouse. docs/ORDER_NOTES.md, 'If a part runs out before the order'.") + [""]
+    if thin:
+        N += OF.wrap("BUY FIRST, before the upload: %d parts of which JLCPCB has less than three times what this order takes. One other buyer can stop "
+                     "the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, "
+                     "'What to buy first'." % len(thin))
+        for t in thin:
+            N += OF.wrap("  " + t)
+        N += [""]
     if used:
         N += ["STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):"]
         for t in used:
@@ -132,9 +139,9 @@ def notes(B, P, rows, supplied, gerbers, zpath):
     if old:
         N += ["NOT these, which are another revision's and stay here as a record: " + ", ".join(old) + "."]
     N += [""] + OF.lines(B, 5, RC.BOARDS) + OF.after(B, len({k[2] for k in rows}), RC.BOARDS, top)
-    N += ["STOCK for %d boards, asked within the hour: %s. Thin (less than three times what this order buys):" % (
-        RC.BOARDS, "%d SHORT, see the top" % len(short) if short else "enough of every part")]
-    N += ["  " + t for t in thin] or ["  none"]
+    N += ["STOCK for %d boards, asked within the hour: %s%s." % (
+        RC.BOARDS, "%d SHORT, see the top" % len(short) if short else "enough of every part",
+        "; %d of them barely: BUY FIRST, at the top" % len(thin) if thin else "")]
     N += ["", "Files in the zip: " + ", ".join(gerbers) + "."]
     bad, unsure = check_order_notes.check("\n".join(N), zipfile.ZipFile(zpath).namelist())
     open(os.path.join(OUT, "FABRICATION_NOTES.txt"), "w", encoding="utf-8").write("\n".join(N) + "\n")
