@@ -2543,7 +2543,7 @@ What was looked at and left as it is:
 - **The receive attenuator guards the demodulator.** The ADL5380 takes +15 dBm; the PMA3-83LN+ before it (U830) gives about +18 dBm in saturation, about +17 after the
   balun. With U820 at 0 dB a jack level over about -20 dBm gets there. After power-up U820 stands at 31.75 dB (its data sheet), and from 20 dB up no
   level the first amplifier survives can do it. The program that sets U820 has to keep to this: never under 20 dB while the detector (RXDET_V) reads over +10 dBm
-  at the demodulator. Next revision: a 3 dB pad between C833 and T850.
+  at the demodulator. Next revision: a 3 dB pad between C833 and T850. (The pad is on the board since the 24th; the rule stays: 19.19.)
 - **A 15 V supply plugged in live rings.** Into C350 with D351 across it the eFuse's input reaches 20 to 24 V over an ordinary cable (0.5 to 1 uH, 0.15 ohm)
   and 27 to 31 V over a stiff one (0.05 ohm), against 28 V absolute (a sum in Python, not SPICE). Plug the supply in first, then switch
   it on; or use 12 V, which stays under 26 V in every case tried. Next revision: 47 uF of electrolytic beside C350.
@@ -2640,6 +2640,8 @@ A reviewer that had only the files looked at the board, the schematic and both a
 
 ### 19.16 The amplifier in the package that is in stock: a copy of the board, routed (2026-12-24)
 
+*Since 22:12 of the same day this is the board in `hardware/` and the one to order: Jason chose it (19.19). The text below was written before; "`hardware/`" in it is the first version, now the branch `amplifier-irun`.*
+
 The THS4541IRUNR (2 x 2 mm) is out of stock and four are needed; of the same chip as THS4541QRGTRQ1 (3 x 3 mm, C2868716, $5.54 where the other is $11.68) JLCPCB lists 3216. **A copy of the board carries that
 part and passes the release's own stock check.** It is the branch `amplifier-3x3` of this repository, and nothing of it is in `hardware/` here: a new package and a pad in the receive chain are
 Jason's to accept. `tools/variant_3x3.py` and `tools/variant_more.py` on that branch are the steps, with the finishing router between them.
@@ -2649,7 +2651,7 @@ What differs from the board in `hardware/`:
 | | what | why |
 |---|---|---|
 | U860, U870 | the 3 x 3 mm package, turned so that the outputs look at the comparators; the twelve parts round each laid again by hand | the stock. The inputs' copper is now 4.0 mm without a via on all four legs (before: 4.5 mm, and 5.6 mm with two vias); amplifier to comparator as before |
-| R836, R837, R838 | 18, 300 and 300 ohm between C833 and T850: a 3 dB pad | the demodulator takes +15 dBm at the most, the amplifier before it gives up to +18 (19.12). The rule "never under 20 dB of attenuation with a strong signal" is no longer the only guard |
+| R836, R837, R838 | 18, 300 and 300 ohm between C833 and T850: a 3 dB pad | the demodulator takes +15 dBm at the most, the amplifier before it gives up to +18 (19.12). It takes 3 dB off that. The rule "never under 20 dB of attenuation with a strong signal" stays (19.19) |
 | R1306 | 100 kohm from MTX_RF to ground | the transmit antenna's centre had no way to lose a charge |
 | the jacks | 47 tracks and vias of eleven nets taken out from under thirteen jacks' metal bodies and routed again; ST_LINE and REFIN_TAP stay, being 50 ohm lines | ink and mask are no rated insulator (19.15) |
 
@@ -2726,3 +2728,23 @@ less); 12V_PA 0.20 A. They stay. Three were too thin and are wider now, copper o
 
 Every gate ran again on a copy (`tools/trial_checks.py`) and only the two known ones are unmet: the THS4541IRUNR's stock and C5. The self-test plants two faults for this gate, a switch node back at 0.10 mm and a
 ferrite on a net that nobody knows; both are caught.
+
+### 19.19 The board to order carries the 3 x 3 mm amplifier (2026-12-24, 22:12)
+
+Jason's decision: "Switch the CostasLink-FMC to the alternate." The branch `amplifier-3x3` is merged. The board before it, with the THS4541IRUNR, stays as the branch `amplifier-irun` (288d253); its order files are not
+in `mfg/release/` any more.
+
+**What the 3 dB pad does not do.** The first notes took the last receive amplifier (U830, PMA3-83LN+) for +18 dBm in saturation, and with that the pad alone would have kept the demodulator under its +15 dBm. The maker's
+table says more: +19.7 dBm at 1 dB of compression at 5.8 GHz and 5.0 V, +20.8 at 6.0 V, so about +20 at the 5.4 V it has here, and some more when driven harder. With 0.4 dB of line and about 0.8 dB of balun (est.):
+
+| at the demodulator, U820 at 0 dB | without the pad | with it |
+|---|---|---|
+| -20 dBm at the jack | +17 dBm | **+14 dBm** |
+| U830 at 1 dB of compression | +19 dBm | +16 dBm |
+| its maximum (ADL5380) | +15 dBm | +15 dBm |
+
+So the README's -20 dBm at 0 dB is right now, with 1 dB in hand, and was 2 dB too high before. **The rule of 19.12 stays: at least 20 dB of attenuation before anything over -20 dBm reaches the receive jack.** U820 wakes at
+31.75 dB. The program counts the pad: it refuses to go under 20 dB when the demodulator would get more than +10 dBm (over about -25 dBm at the jack; the detector is good to 2 or 3 dB).
+
+*If the rule is ever to go:* a pad of 6 dB, 36 ohm for R836 and 150 ohm for R837 and R838, on the same pads. It leaves +13 dBm with U830 at 1 dB of compression and +14 a decibel above that, for 3 dB more of the receive gain. Not taken: it is a
+change of the parts list that nobody asked for.

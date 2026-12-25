@@ -35,6 +35,7 @@ VMID = 2.402                                                                    
 # channel 3 reads 15.1 V at the converter's end: more than that is a broken divider (R1226, R1227), not a voltage
 RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.05), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
 VREF = 2.475
+PAD_DB = 3.0                                                                      # R836 to R838, between the detector's tap and the demodulator
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
 
@@ -167,8 +168,8 @@ class Module:
         code = round(db * 4)
         if not 0 <= code <= 127:
             raise ValueError("0 to 31.75 dB")
-        if which == "rx" and db < min(20.0, self.att_rx):                         # the last amplifier can give the demodulator more than it stands (docs/DESIGN_NOTES.md 19.12)
-            there = 15 - self.telemetry([1])[1] / 0.022 + self.att_rx - db
+        if which == "rx" and db < min(20.0, self.att_rx):                         # the last amplifier can give the demodulator more than it stands (docs/DESIGN_NOTES.md 19.19)
+            there = 15 - self.telemetry([1])[1] / 0.022 + self.att_rx - db - PAD_DB          # the detector's tap stands before the 3 dB pad, the demodulator after it
             if there > 10:
                 raise Fault("the receive attenuator stays at %g dB: with %g the demodulator would get about %+.0f dBm" % (self.att_rx, db, there))
         self.spi(which + "_att", 8, int("{:08b}".format(code)[::-1], 2), frame=False)

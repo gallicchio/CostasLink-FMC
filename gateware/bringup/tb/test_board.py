@@ -315,9 +315,13 @@ def t_eeprom():
 
 
 def t_strong_signal():
-    """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the demodulator."""
+    """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the demodulator. At -27 dBm it opens it."""
     b = Bench()
     b.m.check()
+    b.m.attenuator("rx", 31.75)
+    b.sim("set far_hz 5800037000"), b.sim("set far_dbm -27"), b.m.wait(5)
+    b.m.attenuator("rx", 0)
+    near(b.get("att_rx"), 0, 1e-6)
     b.m.attenuator("rx", 31.75)
     b.sim("set far_hz 5800037000"), b.sim("set far_dbm -15"), b.m.wait(5)
     try:
