@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""test_faults.py - does the bring-up program notice when the board is wrong? One fault at a time goes into the netlist, and sw/clfmc.py's acceptance run (the self-test and every connector) goes against it.
+"""test_faults.py - does the bring-up program notice when the board is wrong? One fault at a time goes into the netlist, and sw/clfmc.py's acceptance run
+(the self-test and every connector, on 12 V from the DC jack) goes against it, and then its check on the carrier's 12 V.
 
     python3 gateware/bringup/tb/test_faults.py [-j 5] [--only TEXT]        writes build/bsim/faults.txt
 
@@ -23,8 +24,18 @@ sys.path.insert(0, os.path.join(UP, "sim"))
 sys.path.insert(0, os.path.join(UP, "sw"))
 import prepare                                                                    # noqa: E402
 
-KNOWN = [ln.split("|") for ln in """\
-""".splitlines()]
+# Not caught, and why no program can: "pattern  ->  reason". Anything else that is not caught is work to do.
+KNOWN = [ln.split("  ->  ") for ln in r"""
+^open U(1160|2[1-5]0)\.(IN|OUT)/  ->  the supply's neighbouring pin of the same name carries the current
+^open U(9\d\d|10\d0|650)\.(VCC|DRVDD|AVDD)/  ->  another supply pin of the same name carries the current
+^open U\d+\.PG/  ->  the "good" output of one supply: it shows only when that supply fails
+^open U400\.A[345]/  ->  an unused input, grounded; open it floats, and nothing reads it
+^exchanged .*\(unconnected.*, unconnected  ->  two pins that nothing uses
+^exchanged U1220\.Ch1[45] and Ch1[34]  ->  three thermistors at one temperature; they part when the PA warms
+^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
+(U1210\.|SIG_BAR|LED\d?_|R121[1-7] )  ->  LEDs: the acceptance run lights them in turn, and an eye has to see it
+^(R1208|R869|R879|R1200|R1204|R1205|R1206|R1209|R1210|R205|R355|R209|R501|R502|R521|R522|R795|R407|R403|R104|R1207|R660|R780|R781|R630|R404|R402|R401|R400|R1400) of twice  ->  a pull-up or pull-down of twice the value holds its line as well
+""".strip().splitlines()]
 
 
 def ask(folder, lines):
@@ -81,8 +92,11 @@ def run(job):
         for b in ("bsim",):
             if not os.path.exists(os.path.join(d, b)):
                 os.symlink(os.path.join(OUT, b), os.path.join(d, b))
-        p = subprocess.run([sys.executable, os.path.join(UP, "sw", "clfmc.py"), "--sim", d, "--jack", "--load", "acceptance"], capture_output=True, text=True, timeout=100)
-        t = p.stdout
+        for how in (["--jack", "--load", "acceptance"], ["check"]):                  # once from the DC jack with everything, then the short run on the carrier's 12 V
+            p = subprocess.run([sys.executable, os.path.join(UP, "sw", "clfmc.py"), "--sim", d] + how, capture_output=True, text=True, timeout=100)
+            t = p.stdout
+            if p.returncode or "own complaints: none" not in t:
+                break
     except subprocess.TimeoutExpired:
         return name, "TIME", ""
     except Exception as e:                                                        # a netlist that cannot be solved is not a result
