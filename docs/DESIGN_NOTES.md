@@ -2583,3 +2583,18 @@ had stopped on 732 of 1449. The trims' test came after this count. What passes u
 - a regulator's own dividers: the simulated supplies have fixed voltages, so telemetry would see on the real board what the model does not;
 - the radio's matching coils and one leg of a synthesizer's output: a few dB that the wide limits of a first test let through;
 - LEDs, which an eye has to see.
+
+### 19.14 Five doubts of the netlist's reader, settled (2026-12-24)
+
+| doubt | read | verdict |
+|---|---|---|
+| **T850's pin order** (HHM1907B1) | TDK's sheet of 2015-04-21, page 2, top view: 1 lower left (unbalanced), 2 lower right, 3 upper right (balanced), 4 upper left (ground), land 0.30 x 0.35 mm, 0.80 x 0.90 mm over all. The footprint and the board file have the same four places and nets RX_DEM, BAL_1, BAL_2, GND | **right.** JLCPCB's rotation 0 is the one rev A was built with, and JLCPCB asked about it before that production |
+| **J350's pin order** (DC-005-5A-2.0) | XKB's drawing: 1 the centre pin at the back, 2 the spring that takes the sleeve, 3 its break contact; the table of materials gives phosphor bronze, a spring's metal, to 2 alone. Holes 7.7, 10.6 and 13.6 mm from the face, rows 4.7 mm apart: the footprint within 0.05 mm, so is JLCPCB's drawing by its pin numbers | **right:** 1 = 12 V, 2 = ground, 3 open. A supply with its centre negative meets D350 |
+| **The AD9251 with CSB high** | "When CSB is tied high ... this mode turns on any SPI pin secondary functions": SCLK is then the data format and SDIO the duty-cycle stabilizer, and both lines carry other chips' words here | **no harm to the board; a rule for the program:** write registers 0x14 (offset binary) and 0x09 over the serial port before believing a sample. `clfmc.py` does so first. The sheet does not say whether the pins stay out of it once CSB has been low; at the bench a format that flips while the loop writes would show as a jump of half the scale |
+| **FB1160's current** | MPZ1608S601A: 1 A, 0.15 ohm. Its load is the six trigger drivers alone: six outputs held high into 50 ohm take 0.58 A, pulses far less. The others carry 0.26 A at most | **enough.** At 0.58 A it drops 0.09 V, and U1160 keeps 0.24 V of headroom |
+| **C4309448's power** | RCS0805, 24.9 ohm, 0.4 W to 70 C, falling to nothing at 155 C. 5 V held on a terminated input puts 0.25 W into each of the two | **enough** up to a board of 100 C there. 6.3 V held is its limit at 70 C |
+
+**The 12 V budget.** 974 mA is the typical sum with the PA (144 mA) and an 80 mA fan running all the time. By source: the 5.5 V converter 379, the 3.8 V converter 369, the PA 144,
+the fan 80. Nothing of it is a duty cycle but the PA and the fan; the outputs' load comes on top, 0.3 A x duty. With every part at its maximum it is 1172 mA (`sim/budget_max.py`), which can meet
+U200's lowest limit of 1.1 A: the bus would sag, not break. So **the carrier's 12 V is for the bring-up, the DC jack for full use.** Start-up asks for no more than running (estimated by hand): U200
+raises the 66 uF of the bus at 0.2 V/ms, 13 mA; the converters start at 9.4 V and charge about 120 uF each in 1.5 ms, 0.3 and 0.13 A at the bus, while the 5 V loads come 10 ms later.

@@ -126,9 +126,8 @@ carrier's 12 V now feeds the bus through U200.
 - **The fan runs before the PA is enabled.** The PA's ground lead is rated to 85 C; at 2 m/s across the card it
   reaches about 82 C, at 3 m/s about 78 C, in still air about 100 C (est., `sim/thermal.py`). Put the fan close, at
   full speed, and watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
-- **The 12 V current**: about 0.83 A with the PA off and no fan (the model's 974 mA less the PA's 144); 0.97 A with
-  the PA on, 1.05 A with an 80 mA fan as well, over the FMC's 1 A: run a fully used card from its DC jack (U200
-  trips at 1.25 A). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
+- **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md`): 0.75 A with the PA off and no fan, 0.89 A with the PA on, 0.97 A with an 80 mA fan as well; with every
+  part at its maximum 1.17 A, over the FMC's 1 A. Six outputs held high add 0.3 A more. Run a fully used card from its DC jack (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.
 - **Telemetry**: the ADS7953 (U1220) reads 0 to 2.475 V, its reference the 2.5 V rail through 10 ohm. **It reads
   nothing until VADJ is up**, because its reference is a VADJ rail. Expected, by its dividers (`gen/blocks2.py`

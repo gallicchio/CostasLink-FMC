@@ -17,6 +17,10 @@ jack: the delay of 1.8 to 2.0 m of RG58 cable.
 a different board on a PYNQ-Z2's header, which was built and measured. Rev B is designed, routed and checked for
 JLCPCB and has not been ordered: every number below is a simulation or an estimate.
 
+> **Powering it.** 11 to 15 V at the DC jack, centre positive. **Plug it in first, then switch the supply on**: a live 15 V plug can ring past
+> what the input's fuse chip survives. The carrier's own 12 V is enough for a first test; for transmitting at full power use the DC jack.
+> First power-up: [docs/BRINGUP.md](docs/BRINGUP.md).
+
 ## Why
 
 In quantum position verification, verifiers send a prover challenges by radio and time its answers. A prover that

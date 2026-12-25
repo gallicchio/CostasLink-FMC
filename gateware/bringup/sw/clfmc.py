@@ -310,7 +310,7 @@ class Module:
         a = self.adc_r(1)
         self.step("its chip number", "%02x" % a, "23", a == 0x23, "U407 (its select), 1V8_ADC, SPI_SCLK and SPI_MOSI at the connector")
         mode = 0xA0 if self.vadj < 2.1 else 0x20                                  # both channels on A's pins, offset binary; the 1.8 V drivers, or the 3.3 V ones for a VADJ of 2.5 V
-        for reg, v in ((0x05, 3), (0x14, mode), (0x0D, 0), (0xFF, 1)):
+        for reg, v in ((0x05, 3), (0x14, mode), (0x09, 1), (0x0D, 0), (0xFF, 1)):
             self.adc_w(reg, v)
         self.step("interleaved output", "%02x" % self.adc_r(0x14), "%02x" % mode, self.adc_r(0x14) == mode, "U910's transfer register")
         f = self.count(0x44)
