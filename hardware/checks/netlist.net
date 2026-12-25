@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-24T20:32:00")
+		(date "2026-12-24T21:33:56")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")

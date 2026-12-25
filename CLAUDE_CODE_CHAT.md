@@ -3241,3 +3241,25 @@ Answer (Claude Opus 5.6):
 - **BRINGUP, README and the order notes** rewritten where the cold reader stumbled: the plug-in rule first, what to measure before the board is mated, the antenna jacks' place in the order of work, the
   level at RX IN, how to start the ZedBoard.
 - **The rest** (the 3 x 3 mm amplifier on a copy, the sweep) is in 19.16, 19.13 and the first section of `HANDOFF.md`.
+
+## Prompt 120 (2026-12-24, 20:45, the same author, not Jason's words)
+
+> The Vivado licence works again on `bell`, so builds for the ZCU102 are possible tonight. [...] The pin and bank check on xczu9eg failed for want of a licence in the December review, so it can be run for real
+> now: every FMC pin's bank, voltage, clock-capable pins and I/O standard on the ZCU102, and on the ZC706 if the licence allows it. Then the bring-up gateware built for the ZCU102, if it has a target there.
+
+Answer (Claude Opus 5.6):
+- **All five carrier slots pass** (`tools/pins_vivado.py`, DESIGN_NOTES 19.17): every line placed, routed and through the bitstream's rule check, no change of the board. The licence covers the ZC706's part too.
+- **The bring-up gateware has a ZCU102 target now** (`gateware/bringup/zcu102/`, J5): built, timing met with 0.50 ns, run on nothing.
+- The carrier's program took the first I2C multiplexer at the address given; a ZCU102 has two at 0x75. It refuses to guess now.
+
+## Prompt 121 (2026-12-24, 21:26, the same author, not Jason's words)
+
+> Please check the width of the regulators' input lines with their currents. DroneChirp-ECP5 has just found supply nets that no current check held and that would have burnt (3 A through 0.13 mm), because its
+> rail list was kept by hand. [...] On your `hardware/` board these stand at 0.15 mm between ferrite and regulator: [twelve nets]; also 12V_PA and MTX_FEED and MRX_FEED [...]. What I ask: each of them against
+> its real current. [...] Your new gate for heavy nets: make it complete rather than a list by hand. [...] A net in neither place fails.
+
+Answer (Claude Opus 5.6):
+- **Eleven of the twelve input lines stay at 0.15 mm:** 0.02 to 0.46 A at 1.75 times the typical current, 5 K and less. The twelfth, 5V5_IN_OUT, can carry 0.66 A with all six trigger outputs held high into
+  50 ohm; it is 0.3 to 0.5 mm now. 12V_PA (0.20 A) and the two FEED nets (judged before) stay.
+- **The gate is complete by construction** (`tools/neck_check.py`, DESIGN_NOTES 19.18). Its first run found what the list by hand had missed: the mast feeds behind their first coil, where the net is called
+  MTX_RF and MRX_RF, at 0.10 mm for 0.575 A; and the charge pump's flying capacitor at 0.10 mm. Widened, copper only.

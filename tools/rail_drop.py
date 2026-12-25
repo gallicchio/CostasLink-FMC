@@ -113,7 +113,13 @@ def model_loads():
                and set(inst.net.values()) == {node, parent}]
         if via:
             out[parent][via[0]] += sum(out[node].values())
+            model_loads.source[node] = via[0]
+    for net, g in c.regs.items():
+        model_loads.source[net] = g["ref"]
     return out
+
+
+model_loads.source = {}                          # {net: the part that feeds it}, filled by model_loads()
 
 
 def dijkstra(adj, sources):
@@ -138,6 +144,11 @@ def key(L, x, y):
 
 
 def main():
+    if "--loads" in sys.argv:                    # for tools/neck_check.py: {net: [the part that feeds it, {part: mA}]}
+        loads = model_loads()
+        with open(os.path.join(ROOT, "build", "net_loads.json"), "w") as f:
+            json.dump({n: [model_loads.source.get(n), dict(d)] for n, d in loads.items()}, f, indent=1)
+        return 0
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     pcb = args[0] if args else os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb")
     want_path = sys.argv[sys.argv.index("--path") + 1] if "--path" in sys.argv else None

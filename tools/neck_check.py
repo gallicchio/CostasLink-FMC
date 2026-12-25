@@ -3,6 +3,7 @@
 through, held against the width gen/copper.py's HEAVY plans for the net and against that load's largest current.
 
     python3 tools/neck_check.py [board.kicad_pcb]            exits 1 where a way is too narrow
+    python3 tools/neck_check.py --list [board.kicad_pcb]     prints every way on the nets that HEAVY does not plan
     python3 tools/neck_check.py --fix [board.kicad_pcb]      first lays HAND's copper, if it is not there yet, and widens a failing way's tracks as far
                                                              as the copper round them allows, WIDE at most
 
@@ -11,10 +12,14 @@ HEAVY asks 0.8 mm for them, but the stage that joins near pads had laid them fir
 supplies, and of those only tracks over 0.5 mm long.
 
 How: on each layer the net's copper (tracks, pads, filled zones) is joined and shrunk by half a width; what still hangs together, with the vias as joints between
-layers, carries a strip of that width. Two rules. A way whose narrowest tracks are together longer than RUN_MM warms by at most RISE at the load's largest current
+layers, carries a strip of that width. Two rules. A way whose narrowest tracks are together longer than RUN_MM warms by at most RISE (COOL on the nets that HEAVY does not plan) at the load's largest current
 (IPC-2221's outer curve, on the thinner copper if any of them is inside the board). A shorter neck is cooled by what it joins, and one nick in the etching
-opens it: it is at least NECK wide and PER_AMP for each ampere. A pin's thermal spokes count as whole copper: KiCad's rules ask for two or more of them, 0.5 mm wide.
+opens it: it is at least NECK wide (from 0.1 A up) and PER_AMP for each ampere. A pin's thermal spokes count as whole copper: KiCad's rules ask for two or more of them, 0.5 mm wide.
 The current of single vias is tools/rail_drop.py's.
+
+**No net is left out by a list kept by hand** (2026-12-24, after another board's supply net of 3 A stood at 0.13 mm because its list did not have it). Every net that touches an
+inductor, a ferrite, a fuse, a power switch, a regulator, an eFuse, a supply jack, or that the circuit model calls a supply is in one of three places: its current is known (WAYS; MORE; or the
+circuit model's typical currents times MARGIN, from tools/rail_drop.py --loads) and it passes; or it is in NO_POWER with the reason; or this check fails and names it.
 """
 import os
 import subprocess
@@ -26,24 +31,45 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 if __name__ == "__main__" and "--inside" not in sys.argv:
     import kienv
+    em = os.path.expanduser("~/.local/micromamba/envs/em/bin/python")    # numpy, for the tool that asks the circuit model
+    if subprocess.call([em, os.path.join(HERE, "rail_drop.py"), "--loads"], cwd=ROOT, stdout=subprocess.DEVNULL):
+        sys.exit("neck_check: the circuit model's currents could not be had   FAIL")
     sys.exit(subprocess.call(kienv.python() + [os.path.abspath(__file__), "--inside"] + sys.argv[1:], cwd=ROOT))
 
+import json                                                             # noqa: E402
 import re                                                               # noqa: E402
 import pcbnew                                                           # noqa: E402
 import board_info as BI                                                 # noqa: E402
 
-NECK, PER_AMP, RUN_MM, RISE, WIDE = 0.14, 0.19, 1.0, 20.0, 0.5      # PER_AMP: 0.25 mm for a converter's 1.3 A, about its pins' 0.30
+NECK, PER_AMP, RUN_MM, RISE, COOL, WIDE = 0.14, 0.19, 1.0, 20.0, 10.0, 0.5      # PER_AMP: 0.25 mm for a converter's 1.3 A, about its pins' 0.30
 # net: (its sources, {its loads: the most amperes each takes for longer than a moment}): the eFuses' limits at their highest, sim/budget_max.py for the converters.
 # The beads and regulators behind the 5.5 and 3.8 V buses take under 0.45 A each.
 WAYS = {"12V_JACK": ("J350", {"D350": 2.55}), "JACK_IN": ("D350", {"U350": 1.4, "U1301": 0.575, "U1351": 0.575}), "12P0V": ("J101", {"U200": 1.4}),
         "12V_BUS": ("U200 U350", {"U320": 0.65, "U330": 0.5, "FB21": 0.2, "U1400": 0.58}), "SW_5V5": ("U320", {"L320": 1.1}), "SW_3V8": ("U330", {"L330": 1.3}),
         "5V5_SW": ("L320", {"FB*": 0.45}), "3V8_SW": ("L330", {"FB*": 0.45}), "MTX_FEED": ("U1301", {"L1301": 0.575}), "MRX_FEED": ("U1351", {"L1351": 0.575}),
         "12V_PA": ("FB21", {"U210": 0.2}), "8V0_PA": ("U210", {"R770": 0.2}), "3V3_CMP": ("U300", {"U*": 0.1})}
+MARGIN = 1.75                                                           # largest over typical: sim/budget_max.py has 1.1 to 1.72 for the supplies
+# what the circuit model has no current for. A mast feed goes through its bias tee to the jack: the eFuse's limit. The six trigger drivers hold 5 V on 50 ohm loads. An input with its 50 ohm
+# on and 6.3 V held on it, the most its resistors bear: 0.13 A. The charge pump makes -2.5 V for the comparators' emitters: what it takes it gives.
+MORE = {"MTX_RF": ("L1301", {"L1300": 0.575}), "TX_ANT": ("L1300", {"J1300": 0.575}), "MRX_RF": ("L1351", {"L1350": 0.575}), "RX_ANT": ("L1350", {"J1350": 0.575}),
+        "FAN_12V": ("U1400", {"J1400": 0.58}), "5V5_IN_OUT": ("FB1160", {"U1160": 0.66}), "5V0_OUT": ("U1160", {"U11*": 0.11}),
+        "N2V5": ("U340", {"U*": 0.025, "D*": 0.0}), "CP_NEG": ("U340", {"C342": 0.17}), "CP_C1P": ("U340", {"C341": 0.17}), "CP_C1N": ("U340", {"C341": 0.17}),
+        "RFA_P_RX": ("L501", {"U500": 0.03}), "RFA_N_RX": ("L502", {"U500": 0.03}), "RFA_P_TX": ("L521", {"U520": 0.03}), "RFA_N_TX": ("L522", {"U520": 0.03}),
+        "REFIN_X": ("R651", {"Q650": 0.13}), "LINK_IN01_S": ("Q1001", {"Q1002": 0.13}), "LINK_IN23_S": ("Q1021", {"Q1022": 0.13}), "LINK_IN45_S": ("Q1041", {"Q1042": 0.13})}
+MORE.update({"IN%d_X" % k: ("R10%d1" % k, {"Q*": 0.13}) for k in range(7)})
+FEEDS = {"12P0V": "J101", "VADJ": "J101", "3P3VAUX": "J101", "12V_BUS": "U200 U350"}      # where the model names no one part
+NO_POWER = [(r"(EN|UV|OV|FB|PG|NR|SS|RT|DVDT|ILM|ITIMER|FLT)_.*|PA_NR|PA_EN|CMP_EN|FAN_EN|RAILS_PG|JACK_GOOD|MAST_[RT]X_EN|LINK_IN\d\d|TERM_\w+", "a control, setting or sense pin: under 1 mA"),
+            (r"BST_\w+", "a converter's bootstrap: the charge of one gate each cycle, some mA in the mean"),
+            (r"RX_IN|RX_G_IN|TX_D_IN", "a coil from an RF line to ground, no direct current"),
+            (r"FAN_TACH", "the fan's tachometer: a pull-up of 10 k"), (r"3P3V", "the carrier's 3.3 V: four connector pins and nothing else")]
 # The DC jack's eFuse U350 (design review by eye, 2026-12-24): its input, 1.4 A, came up one 0.25 mm via and 0.45 mm of 0.15 mm track, and its output leaves by one via. The output's
 # stays alone: 3V3_A on the back and 5V5_GB_TX on In4 leave no place for a second (13 K at 1.4 A, IPC-2221).
 # In the generator's frame: (what, net, layer, points).
 HAND = [("pour", "JACK_IN", "F.Cu", [(152.62, 35.05), (153.1, 35.05), (153.1, 35.36), (154.15, 35.36), (154.15, 37.9), (152.62, 37.9)]),
-        ("via", "JACK_IN", None, [(153.85, 36.0)]), ("via", "JACK_IN", None, [(153.85, 36.6)])]
+        ("via", "JACK_IN", None, [(153.85, 36.0)]), ("via", "JACK_IN", None, [(153.85, 36.6)]),
+        # the transmit feed between its two coils, 0.10 mm for the eFuse's 0.575 A, and the charge pump's flying capacitor past a ground via
+        ("track 0.3", "MTX_RF", "F.Cu", [(160.55, 3.25), (160.85, 3.5), (162.5, 3.5), (162.6, 3.0)]), ("track 0.3", "MTX_RF", "F.Cu", [(162.335, 3.5), (162.335, 4.0)]),
+        ("track 0.2", "CP_C1P", "F.Cu", [(31.4, 17.47), (32.35, 17.47)])]
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
 
 
@@ -60,9 +86,10 @@ def copper(board, net):
     pads = [p for f in board.GetFootprints() for p in f.Pads() if p.GetNetname() == net]
     items = [t for t in board.GetTracks() if t.GetNetname() == net]
     vias, tracks = [t for t in items if t.GetClass() == "PCB_VIA"], [t for t in items if t.GetClass() != "PCB_VIA"]
+    drawn = [d for d in board.GetDrawings() if d.GetClass() == "PCB_SHAPE" and d.IsOnCopperLayer() and d.GetNetname() == net]      # the antenna jacks' tapers
     for layer in board.GetEnabledLayers().CuStack():
         s = pcbnew.SHAPE_POLY_SET()
-        for o in tracks + pads + vias:
+        for o in tracks + pads + vias + drawn:
             if o.IsOnLayer(layer):
                 o.TransformShapeToPolygon(s, layer, 0, MM(0.005), pcbnew.ERROR_INSIDE)
         for z in board.Zones():
@@ -117,10 +144,33 @@ def senses(p):
     return bool(re.match(r"(EN|OVLO|PG|SENSE|SNS|FB|ADJ|FLT|ILM|IN\+|IN-)", p.GetPinFunction() or ""))
 
 
-def ways(board, net):
+def touches(p, supplies):
+    """Is this the pad of something that carries power, or on a net the circuit model calls a supply?"""
+    return p.GetNetname() in supplies or bool(re.match(r"(L|FB|F|Q)\d|J350$|J1400$|D350$|D351$", ref(p))) or p.GetParentFootprint().GetValue().startswith(("TPS", "LM27761"))
+
+
+def everything(board):
+    """({net: (its sources, {load: amperes})} for every net of power that WAYS does not have, [nets that nobody accounts for], how many NO_POWER excuses)."""
+    supplies = set(json.load(open(os.path.join(ROOT, "build", "board_input.json")))["supplies"])
+    model = json.load(open(os.path.join(ROOT, "build", "net_loads.json")))
+    nets = {p.GetNetname() for f in board.GetFootprints() for p in f.Pads() if p.GetNetname() and not p.GetNetname().startswith("unconnected") and touches(p, supplies)} - {"GND"}
+    out, lost, excused = {}, [], 0
+    for n in sorted(nets - set(WAYS)):
+        if n in MORE:
+            out[n] = MORE[n]
+        elif n in model and (FEEDS.get(n) or model[n][0]):
+            out[n] = (FEEDS.get(n) or model[n][0], {r: MARGIN * ma / 1000 for r, ma in model[n][1].items()})
+        elif any(re.fullmatch(t, n) for t, _ in NO_POWER):
+            excused += 1
+        else:
+            lost.append(n)
+    return out, lost, excused
+
+
+def ways(board, net, plan):
     """[(load pad's name, amperes, widest strip in mm)]"""
     cu, pads, vias, tracks = copper(board, net)
-    src, loads = WAYS[net]
+    src, loads = plan
     source = {k for k, p in enumerate(pads) if ref(p) in src.split() and not senses(p)}
     want = {}
     for k, p in enumerate(pads):
@@ -162,27 +212,27 @@ def slim(cu, tracks, w, ends):
     return out
 
 
-def judge(board, net, w, amps, thin):
+def judge(board, net, loads, w, amps, thin):
     """(ok, words)"""
-    if len(WAYS[net][1]) == 1 and "*" not in "".join(WAYS[net][1]):      # one load: every track is on the way, so the long runs wider than the neck count too
+    if len(loads) == 1 and "*" not in "".join(loads):      # one load: every track is on the way, so the long runs wider than the neck count too
         mine = sorted((t for t in board.GetTracks() if t.GetNetname() == net and t.GetClass() == "PCB_TRACK" and mm(t.GetWidth()) >= w - 0.04), key=lambda t: t.GetWidth())
         k = next((k for k in range(1, len(mine) + 1) if sum(mm(t.GetLength()) for t in mine[:k]) > RUN_MM), None)
         if k and mm(mine[k - 1].GetWidth()) > w + 0.02 and sum(mm(t.GetLength()) for t in thin) <= RUN_MM:
             wide = mm(mine[k - 1].GetWidth())
             ok, words = warm(board, wide, amps, [t for t in mine if mm(t.GetWidth()) <= wide + 0.001])
-            return ok and w >= max(NECK, PER_AMP * amps) - 1e-6, words + " at %.2f mm" % wide
+            return ok and w >= max(NECK if amps >= 0.1 else 0.095, PER_AMP * amps) - 1e-6, words + " at %.2f mm" % wide
     return warm(board, w, amps, thin)
 
 
 def warm(board, w, amps, thin):
     run = sum(mm(t.GetLength()) for t in thin)
     if run <= RUN_MM:
-        need = max(NECK, PER_AMP * amps)
+        need = max(NECK if amps >= 0.1 else 0.095, PER_AMP * amps)
         return w >= need - 1e-6, "a neck" + ("" if w >= need - 1e-6 else ", %.2f needed" % need)
     inside = any(not board.GetLayerName(t.GetLayer()).startswith(("F.", "B.")) for t in thin)
     mil2 = max(w, 0.02) * (0.0175 if inside else 0.035) / 0.0254 ** 2
     dt = (amps / (0.048 * mil2 ** 0.725)) ** (1 / 0.44)
-    return dt <= RISE, "%.0f mm of it%s, %s K warmer" % (run, " inside" if inside else "", "under 1" if dt < 1 else "%.0f" % dt)
+    return dt <= (RISE if thin[0].GetNetname() in WAYS else COOL), "%.0f mm of it%s, %s K warmer" % (run, " inside" if inside else "", "under 1" if dt < 1 else "%.0f" % dt)
 
 
 def fix(board, thin):
@@ -230,6 +280,13 @@ def hand(board):
             for p in pts:
                 z.Outline().Append(at(p))
             board.Add(z)
+        elif what.startswith("track"):
+            if any(t.GetNetname() == net and t.GetStart() == at(pts[0]) and t.GetEnd() == at(pts[1]) for t in board.GetTracks()):
+                continue
+            for p, q in zip(pts, pts[1:]):
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(at(p)); t.SetEnd(at(q)); t.SetWidth(MM(float(what.split()[1]))); t.SetLayer(board.GetLayerID(layer)); t.SetNet(code)
+                board.Add(t)
         else:
             if any(t.GetClass() == "PCB_VIA" and t.GetNetname() == net and t.GetPosition() == at(pts[0]) for t in board.GetTracks()):
                 continue
@@ -246,6 +303,8 @@ def hand(board):
 
 
 def main():
+    if any(a.startswith("-") and a not in ("--fix", "--list", "--inside") for a in sys.argv[1:]):
+        sys.exit("usage: neck_check.py [board.kicad_pcb] [--fix] [--list: every way, the most loaded first]")
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     path = args[0] if args else BI.PCB
     board = pcbnew.LoadBoard(path)
@@ -255,12 +314,15 @@ def main():
     for net in sorted(set(plans) - set(WAYS)):
         print("  %-9s is in HEAVY and has no way here   FAIL" % net)
         bad += 1
-    for net, plan in plans.items():
-        if net not in WAYS:
-            continue
+    rest, lost, excused = everything(board)
+    for net in lost:
+        print("  %-9s touches a part that carries power, and neither its current nor a reason is known here   FAIL" % net)
+        bad += 1
+    small, seen = 0, []
+    for net, (plan, way) in list({n: (plans[n], WAYS[n]) for n in plans if n in WAYS}.items()) + [(n, (0.0, w)) for n, w in rest.items()]:
         for _ in range(4):
-            found, source = ways(board, net)
-            rows = [(nm, a, w) + judge(board, net, w, a, thin) for nm, a, w, thin in found]
+            found, source = ways(board, net, way)
+            rows = [(nm, a, w) + judge(board, net, way[1], w, a, thin) for nm, a, w, thin in found]
             more = 0
             if "--fix" in sys.argv:
                 more = sum(fix(board, q[3]) for q, z in zip(found, rows) if not z[3])
@@ -273,16 +335,22 @@ def main():
         # the pads of one pin may each hang on their own: the widest counts
         for nm in sorted({q[0] for q in rows}):
             q = max((q for q in rows if q[0] == nm), key=lambda q: (q[3], q[2]))
-            n += 1
+            n, small = n + bool(plan), small + (not plan)
             bad += not q[3]
-            under += q[2] < plan - 0.03
+            under += bool(plan) and q[2] < plan - 0.03
+            if not plan:
+                seen.append((q[1] / max(q[2], 0.01), "%s to %s %.2f A on %.2f mm, %s" % (net, nm, q[1], q[2], q[4])))
             if not q[3] or q[2] < plan - 0.03:
-                print("  %-9s to %-8s %.2f mm of %.1f planned, %.2f A: %s%s" % (net, nm, q[2], plan, q[1], q[4], "" if q[3] else "   FAIL"))
+                print("  %-9s to %-8s %.2f mm of %s, %.2f A: %s%s" % (net, nm, q[2], "%.1f planned" % plan if plan else "copper", q[1], q[4], "" if q[3] else "   FAIL"))
+    if "--list" in sys.argv:
+        print("".join("    %s\n" % t for _, t in sorted(seen, reverse=True)), end="")
+    print("  the other %d nets of power: %d ways; the most loaded: %s. %d nets of control pins and the like are excused by NO_POWER" % (
+        len(rest), small, "; ".join(t for _, t in sorted(seen, reverse=True)[:6]), excused))
     if done or laid:
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         pcbnew.SaveBoard(path, board)
-    print("neck_check: %d ways on %d heavy nets, %d narrower than planned, %d too narrow%s: %s" % (
-        n, len(plans), under, bad, "; %d tracks widened, %d pieces laid" % (done, laid) if done or laid else "", "FAIL" if bad else "ok"))
+    print("neck_check: %d ways on %d heavy nets (%d narrower than planned) and %d on %d others, %d too narrow or unknown%s: %s" % (
+        n, len(plans), under, small, len(rest), bad, "; %d tracks widened, %d pieces laid" % (done, laid) if done or laid else "", "FAIL" if bad else "ok"))
     return 1 if bad else 0
 
 

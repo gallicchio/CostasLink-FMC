@@ -70,6 +70,12 @@ for t in b.GetTracks():
     if t.GetNetname() == "SW_3V8" and t.GetClass() == "PCB_TRACK":
         t.SetWidth(pcbnew.FromMM(0.10))
 ''',
+    # a ferrite's far end on a net that no list knows: the same gate must refuse to pass over it
+    "neck_check_unknown": '''
+n = pcbnew.NETINFO_ITEM(b, "NEW_POWER")
+b.Add(n)
+b.FindFootprintByReference("FB1160").FindPadByNumber("1").SetNet(b.FindNet("NEW_POWER"))
+''',
     # a part the schematic draws, taken off the board
     "parity_check": '''
 b.Remove(b.FindFootprintByReference("C403"))
@@ -82,6 +88,7 @@ GATES = {
     "drc": [sys.executable, "tools/drc.py"],
     "rail_drop": [EM, "tools/rail_drop.py"],
     "neck_check": [sys.executable, "tools/neck_check.py"],
+    "neck_check_unknown": [sys.executable, "tools/neck_check.py"],
     "parity_check": [sys.executable, "tools/parity_check.py"],
 }
 

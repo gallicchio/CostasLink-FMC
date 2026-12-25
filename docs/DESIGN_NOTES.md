@@ -2624,3 +2624,91 @@ A reviewer that had only the files looked at the board, the schematic and both a
 - **For the next revision:** three vias under C745 cut a 2.45 mm slot into the ground below the transmit line (at (152.1, 31.8), (152.2, 30.2) and (152.8, 30.0) on the page; about -18 dB, the reviewer's
   estimate): move each 0.5 mm outward. REF IN's LVDS pair (U650 to U651, 103 and 95 mm) is not laid as a pair: put U651 beside U650.
 - **Notes on the schematic that were wrong** and are mended: the converters' 2.1 MHz, how the TPS7A94's output is set, what FLT_N gathers, the length of the demodulator's pairs.
+
+### 19.16 The amplifier in the package that is in stock: a copy of the board, routed (2026-12-24)
+
+The THS4541IRUNR (2 x 2 mm) is out of stock and four are needed; of the same chip as THS4541QRGTRQ1 (3 x 3 mm, C2868716, $5.54 where the other is $11.68) JLCPCB lists 3216. **A copy of the board carries that
+part and passes the release's own stock check.** It is the branch `amplifier-3x3` of this repository, and nothing of it is in `hardware/` here: a new package and a pad in the receive chain are
+Jason's to accept. `tools/variant_3x3.py` and `tools/variant_more.py` on that branch are the steps, with the finishing router between them.
+
+What differs from the board in `hardware/`:
+
+| | what | why |
+|---|---|---|
+| U860, U870 | the 3 x 3 mm package, turned so that the outputs look at the comparators; the twelve parts round each laid again by hand | the stock. The inputs' copper is now 4.0 mm without a via on all four legs (before: 4.5 mm, and 5.6 mm with two vias); amplifier to comparator as before |
+| R836, R837, R838 | 18, 300 and 300 ohm between C833 and T850: a 3 dB pad | the demodulator takes +15 dBm at the most, the amplifier before it gives up to +18 (19.12). The rule "never under 20 dB of attenuation with a strong signal" is no longer the only guard |
+| R1306 | 100 kohm from MTX_RF to ground | the transmit antenna's centre had no way to lose a charge |
+| the jacks | 47 tracks and vias of eleven nets taken out from under thirteen jacks' metal bodies and routed again; ST_LINE and REFIN_TAP stay, being 50 ohm lines | ink and mask are no rated insulator (19.15) |
+
+What the pad costs: 3.0 dB of the receive gain, computed on the copper (`sim/aslaid/chains.py`). By hand: 0.02 dB of noise figure with U820 at 0 dB, about 0.8 dB with it at 20 dB. The bring-up program's limits
+for the receive levels were not moved.
+
+Two things of the list for the next route are not on the copy. **47 uF beside C350:** no can fits there without moving other parts, and "plug in first, switch on second" costs nothing. **100 ohm at U402 and
+U403:** no room without a wide re-route. Nor are the three vias under C745 (19.15) moved.
+
+**The gates side by side** (`tools/final_checks.py`, both runs on 2026-12-24, 45 steps each):
+
+| gate | `hardware/` | the branch |
+|---|---|---|
+| KiCad's rule check | 0 errors, 0 open links | 0 errors, 0 open links |
+| the release | **refused: THS4541IRUNR, 0 free, 4 needed** | passes: 0 codes short for two boards, 126 parts land on JLCPCB's drawings |
+| the chains whole (C5) | receive 1.9 dB short of the maker's circuits at 5.25 GHz, transmit 3.2 dB at 5.1 GHz: accepted long ago | receive 4.9 dB, of which 3.0 dB are the pad; transmit the same |
+| heavy nets (`neck_check`) | 48 ways, 0 too narrow | the same |
+| supplies (`rail_drop`) | 166 chips, 0 over 250 mOhm or 40 mV | the same |
+| antenna and other launches | 17 launches, 96 windows in the ground as designed | 17 and 100 |
+| the turnaround's copper | 1.83 ns | 1.82 ns |
+| etching 0.04 mm off every edge | 631 nets, 0 faults | 632 nets, 0 faults |
+| temperatures at 2 m/s | within limits | within limits |
+| every other gate | met | met |
+
+**The amplifier's stability, for both boards** (402 ohm of feedback, 247 ohm of source with the demodulator's 25), from the data sheet's curves of open-loop gain and phase and not from TI's SPICE model,
+which leaves out a plateau of 7 dB near 700 MHz (found on another board the same day): 46 to 49 degrees of margin at about 300 MHz with 0.5 to 0.9 pF of board on each input, and
+5 to 7 dB below oscillation where the phase turns over. Computed; the curves are read by eye to about 1 dB. The unfitted 0.5 pF across the feedback would make it 62 degrees.
+
+*What the work on it found:*
+
+- JLCPCB draws the two packages a quarter turn apart. The rotation written down by analogy was wrong, and the release's check, their drawing laid on our pads, refused it.
+- The chain's model left out both of the pad's resistors to ground and said nothing: each stands in the middle of a track, and the model joins copper only at a track's ends. The pad looked like 1.4 dB. The
+  line ends at each pad now, and the model gives 3.0 dB. On the board in `hardware/` every part of the chains was then taken out of the model in turn: each one changes the result.
+- A router's loose ends are to be cut back to the last joint, not deleted: other tracks join in their middle.
+
+### 19.17 The module's lines in Vivado, on all five carrier slots (2026-12-24)
+
+Until now only the ZedBoard's pins had been through the FPGA maker's program. With a licence for the ZC706's and the ZCU102's parts, `tools/pins_vivado.py` tries them all: from each file in
+`gateware/constraints/` it writes a small design that uses every line as the module does (pairs through differential buffers, the converter's lines through double-rate registers on the converter's own clock,
+both clocks through global buffers), places and routes it, and runs the bitstream's rule check. Then it holds Vivado's pin report against the constraint file.
+
+| slot | FPGA | ports | banks | REF_CLK | the converter's clock | result |
+|---|---|---|---|---|---|---|
+| ZedBoard | xc7z020clg484-1 | 71 | 34, 35 | L18, clock-capable (MRCC) | D18, MRCC | passes |
+| ZCU102 J5 (HPC0) | xczu9eg-ffvb1156-2 | 71 | 66, 67 | AA7, GC | T8, GC | passes |
+| ZCU102 J4 (HPC1) | xczu9eg-ffvb1156-2 | 63 | 65, 66, 67 | AE7, GC | P10, GC | passes; the lines this slot does not have are missing, as known |
+| ZC706 J37 (HPC) | xc7z045ffg900-2 | 71 | 11, 13 | AE22, MRCC | U26, MRCC | passes |
+| ZC706 J5 (LPC) | xc7z045ffg900-2 | 71 | 10, 12 | AG17, MRCC | AC28, MRCC | passes |
+
+Every pin, partner, bank and standard is the constraint file's; every standard asks for that carrier's VADJ (2.5 V; the ZCU102 1.8 V). The rule check has no errors. The one warning on the Zynq-7000s is that
+the test design leaves out the processor. **Nothing asks for a change of the board.** What Vivado cannot say is whether the constraint file has the right ball for a connector pin: that rests on
+`tools/fmc_carriers.py` and its two or three sources for each carrier.
+
+**The bring-up gateware builds for the ZCU102 too** (`gateware/bringup/zcu102/`, J5, Vivado 2022.1): timing met with 0.50 ns, the converter's bus with 0.50 ns of setup and 2.5 ns of hold. It has run on nothing, not
+even on the simulated board, which is the ZedBoard's; the core is the same. One trap was found on the way: a ZCU102 has two I2C multiplexers at address 0x75, on two buses, and channel 0 of the other one leads to the
+carrier's supply monitors. `clfmc_io` took the first that fits. It refuses now when two fit, and takes the bus's number.
+
+### 19.18 Every net of power against its current, none left out (2026-12-24)
+
+On another board a supply of 3 A stood at 0.13 mm, and no check held it: its list of rails was kept by hand. `tools/neck_check.py` here had such a list too, the thirteen nets of `gen/copper.py`'s HEAVY.
+Now every net that touches a coil, a ferrite, a power switch, a regulator, an eFuse, a supply jack, or that the circuit model calls a supply has a current and passes, or a written reason, or the gate
+fails and names it. The currents are the circuit model's typical ones times 1.75 (`sim/budget_max.py` has 1.1 to 1.7 between typical and largest), and for what the model does not know a table with its grounds. The nets
+that HEAVY does not plan may warm by 10 K.
+
+71 nets with 232 ways are judged, 70 nets of control pins are excused by their kind. **The regulators' inputs behind the ferrites are 0.15 mm wide and carry little:** at 1.75 times the typical current
+5V5_IN_RX 0.46 A (5 K), 3V8_IN_2V5 0.43 (5 K), 5V5_IN_TX 0.37 (3 K), 3V8_IN_CMP 0.32, the two synthesizers' 0.30, 3V8_IN_ADC 0.18, 3V8_IN_NEG 0.16, 5V5_IN_A 0.11, 3V8_IN_A 0.09, 3V8_IN_D 0.02 (2 K and
+less); 12V_PA 0.20 A. They stay. Three were too thin and are wider now, copper only, no net moved:
+
+- **5V5_IN_OUT**, the six trigger drivers' supply: 0.66 A if all six hold 5 V on 50 ohm loads, 12 K on 0.15 mm. 0.3 to 0.5 mm, but for less than 1 mm at the chip's pins.
+- **MTX_RF and MRX_RF**, the mast feeds between their two coils: 0.10 mm for the eFuses' 0.575 A, 17 K. The feeds were in the old list under their first name only. 0.3 to 0.5 mm; one piece of 2 mm on MRX_RF is
+  0.15 mm beside wider copper.
+- **CP_C1P and CP_C1N**, the charge pump's flying capacitor, 0.17 A in the mean: 0.10 mm. 0.20 and 0.25 mm.
+
+Every gate ran again on a copy (`tools/trial_checks.py`) and only the two known ones are unmet: the THS4541IRUNR's stock and C5. The self-test plants two faults for this gate, a switch node back at 0.10 mm and a
+ferrite on a net that nobody knows; both are caught.

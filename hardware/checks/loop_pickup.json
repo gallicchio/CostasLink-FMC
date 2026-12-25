@@ -5,7 +5,7 @@
   "BF_RX": 2.14,
   "BF_TX": 2.14,
   "CP_C1N": 0.8,
-  "CP_C1P": 0.8,
+  "CP_C1P": 1.75,
   "CP_NEG": 4.39,
   "CP_RX": 16.87,
   "CP_TX": 26.85,
@@ -134,6 +134,14 @@
    "closest_mm": -0.165
   },
   {
+   "net": "CP_C1P",
+   "layer": "F.Cu",
+   "neighbour": "CP_C1N",
+   "neighbour_layer": "F.Cu",
+   "mm": 2.97,
+   "closest_mm": 0.25
+  },
+  {
    "net": "INT_SUM",
    "layer": "F.Cu",
    "neighbour": "LOOP_HOLD_M",
@@ -222,6 +230,14 @@
    "closest_mm": 0.25
   },
   {
+   "net": "CP_C1N",
+   "layer": "F.Cu",
+   "neighbour": "CP_C1P",
+   "neighbour_layer": "F.Cu",
+   "mm": 2.02,
+   "closest_mm": 0.25
+  },
+  {
    "net": "INT_SUM",
    "layer": "In2.Cu",
    "neighbour": "3V8_SW",
@@ -300,22 +316,6 @@
    "neighbour_layer": "In4.Cu",
    "mm": 1.81,
    "closest_mm": -0.273
-  },
-  {
-   "net": "CP_C1P",
-   "layer": "F.Cu",
-   "neighbour": "CP_C1N",
-   "neighbour_layer": "F.Cu",
-   "mm": 1.79,
-   "closest_mm": 0.25
-  },
-  {
-   "net": "CP_C1N",
-   "layer": "F.Cu",
-   "neighbour": "CP_C1P",
-   "neighbour_layer": "F.Cu",
-   "mm": 1.79,
-   "closest_mm": 0.25
   },
   {
    "net": "VC_ANA",
@@ -499,7 +499,7 @@
    "neighbour": "CMP_EN",
    "neighbour_layer": "F.Cu",
    "mm": 1.17,
-   "closest_mm": 0.15
+   "closest_mm": 0.145
   },
   {
    "net": "BF_RX",
