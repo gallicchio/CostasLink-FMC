@@ -5,7 +5,7 @@ RF_GAP = 0.25
 # the 50 ohm nets: the two chains, their taps, the LOs, the balun's legs (the mast feeds' chokes start on the line)
 RF_NETS = {"TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_OUT", "TX_OUT", "TX_ANT", "TX_TAP",
            "TX_TAP_B", "TXDET_SW", "TXDET_IN", "ST_SW", "ST_LINE", "RX_ANT", "RX_IN", "RX_L_OUT", "RX_A1", "RX_A2",
-           "RX_G_IN", "RX_G_OUT", "RX_DEM", "RXDET_TAP", "RXDET_IN", "BAL_1", "BAL_2", "DEM_RFP", "DEM_RFN",
+           "RX_G_IN", "RX_G_OUT", "RX_G_PAD", "RX_DEM", "RXDET_TAP", "RXDET_IN", "BAL_1", "BAL_2", "DEM_RFP", "DEM_RFN",
            "LO_TX_P", "LO_TX_N", "LO_RX_P", "LO_RX_N", "RFA_P_RX", "RFA_N_RX", "RFA_P_TX", "RFA_N_TX",
            "U790_HI", "U840_HI", "REFIN_JACK", "REFIN_TAP", "REFOUT_JACK"} | \
           {"IN%d_%s" % (k, s) for k in range(7) for s in ("JACK", "TAP")} | {"OUT%d_JACK" % k for k in range(6)}

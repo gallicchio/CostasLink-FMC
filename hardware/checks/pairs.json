@@ -185,7 +185,7 @@
    "coupled_pct": 97,
    "nearest_other_mm": 0.121,
    "nearest_other": "N2V5",
-   "near_mm": 0.66,
+   "near_mm": 0.46,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1
@@ -431,7 +431,7 @@
    "coupled_pct": 97,
    "nearest_other_mm": 0.205,
    "nearest_other": "IN3_D",
-   "near_mm": 0.65,
+   "near_mm": 0.9,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1
@@ -452,7 +452,7 @@
    "coupled_pct": 96,
    "nearest_other_mm": 0.131,
    "nearest_other": "3V3_D",
-   "near_mm": 2.35,
+   "near_mm": 2.6,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1

@@ -9,7 +9,7 @@
   "CP_NEG": 4.39,
   "CP_RX": 16.87,
   "CP_TX": 26.85,
-  "INT_SUM": 136.48,
+  "INT_SUM": 138.56,
   "LF_RX": 0.98,
   "LF_TX": 0.98,
   "NF_RX": 2.94,
@@ -27,6 +27,14 @@
    "neighbour": "ILM_20",
    "neighbour_layer": "In2.Cu",
    "mm": 25.99,
+   "closest_mm": 0.1
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "B.Cu",
+   "neighbour": "IN1_TH",
+   "neighbour_layer": "B.Cu",
+   "mm": 6.81,
    "closest_mm": 0.1
   },
   {
@@ -143,6 +151,14 @@
   },
   {
    "net": "INT_SUM",
+   "layer": "B.Cu",
+   "neighbour": "RAILS_PG",
+   "neighbour_layer": "B.Cu",
+   "mm": 2.93,
+   "closest_mm": 0.126
+  },
+  {
+   "net": "INT_SUM",
    "layer": "F.Cu",
    "neighbour": "LOOP_HOLD_M",
    "neighbour_layer": "F.Cu",
@@ -255,22 +271,6 @@
   },
   {
    "net": "INT_SUM",
-   "layer": "In2.Cu",
-   "neighbour": "TH_QW3",
-   "neighbour_layer": "In2.Cu",
-   "mm": 1.99,
-   "closest_mm": 0.112
-  },
-  {
-   "net": "INT_SUM",
-   "layer": "In5.Cu",
-   "neighbour": "2V5",
-   "neighbour_layer": "In4.Cu",
-   "mm": 1.96,
-   "closest_mm": -0.182
-  },
-  {
-   "net": "INT_SUM",
    "layer": "In5.Cu",
    "neighbour": "12V_BUS",
    "neighbour_layer": "In4.Cu",
@@ -308,14 +308,6 @@
    "neighbour_layer": "In2.Cu",
    "mm": 1.86,
    "closest_mm": 0.128
-  },
-  {
-   "net": "INT_SUM",
-   "layer": "In5.Cu",
-   "neighbour": "5V0_A",
-   "neighbour_layer": "In4.Cu",
-   "mm": 1.81,
-   "closest_mm": -0.273
   },
   {
    "net": "VC_ANA",
@@ -364,6 +356,14 @@
    "neighbour_layer": "F.Cu",
    "mm": 1.64,
    "closest_mm": 0.125
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "B.Cu",
+   "neighbour": "DEM_QLO",
+   "neighbour_layer": "B.Cu",
+   "mm": 1.61,
+   "closest_mm": 0.23
   },
   {
    "net": "VC_ANA",
@@ -444,6 +444,14 @@
    "neighbour_layer": "F.Cu",
    "mm": 1.33,
    "closest_mm": 0.35
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "F.Cu",
+   "neighbour": "ADC_AP",
+   "neighbour_layer": "F.Cu",
+   "mm": 1.32,
+   "closest_mm": 0.12
   },
   {
    "net": "INT_SUM",
@@ -543,11 +551,11 @@
   },
   {
    "net": "INT_SUM",
-   "layer": "In5.Cu",
-   "neighbour": "Q_PD",
-   "neighbour_layer": "In4.Cu",
-   "mm": 1.11,
-   "closest_mm": 0.256
+   "layer": "In2.Cu",
+   "neighbour": "MOSI",
+   "neighbour_layer": "In2.Cu",
+   "mm": 1.12,
+   "closest_mm": 0.325
   },
   {
    "net": "VC_DAC",
@@ -556,6 +564,14 @@
    "neighbour_layer": "In2.Cu",
    "mm": 1.04,
    "closest_mm": 0.183
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "B.Cu",
+   "neighbour": "DEM_QHI",
+   "neighbour_layer": "B.Cu",
+   "mm": 1.01,
+   "closest_mm": 0.34
   },
   {
    "net": "INT_SUM",
@@ -596,22 +612,6 @@
    "neighbour_layer": "In4.Cu",
    "mm": 0.92,
    "closest_mm": 0.358
-  },
-  {
-   "net": "INT_SUM",
-   "layer": "In5.Cu",
-   "neighbour": "ADC_AP",
-   "neighbour_layer": "In5.Cu",
-   "mm": 0.91,
-   "closest_mm": 0.4
-  },
-  {
-   "net": "INT_SUM",
-   "layer": "In5.Cu",
-   "neighbour": "VMID",
-   "neighbour_layer": "In4.Cu",
-   "mm": 0.9,
-   "closest_mm": 0.227
   },
   {
    "net": "LF_RX",
@@ -668,6 +668,22 @@
    "neighbour_layer": "In4.Cu",
    "mm": 0.74,
    "closest_mm": 0.324
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "F.Cu",
+   "neighbour": "5V0_A",
+   "neighbour_layer": "F.Cu",
+   "mm": 0.71,
+   "closest_mm": 0.41
+  },
+  {
+   "net": "INT_SUM",
+   "layer": "B.Cu",
+   "neighbour": "ADC_D11",
+   "neighbour_layer": "B.Cu",
+   "mm": 0.7,
+   "closest_mm": 0.397
   },
   {
    "net": "INT_SUM",
@@ -894,14 +910,6 @@
    "closest_mm": 0.331
   },
   {
-   "net": "INT_SUM",
-   "layer": "In2.Cu",
-   "neighbour": "VMID",
-   "neighbour_layer": "In2.Cu",
-   "mm": 0.35,
-   "closest_mm": 0.34
-  },
-  {
    "net": "VC_ANA",
    "layer": "F.Cu",
    "neighbour": "LOOP_HOLD_M",
@@ -916,14 +924,6 @@
    "neighbour_layer": "In2.Cu",
    "mm": 0.32,
    "closest_mm": 0.338
-  },
-  {
-   "net": "INT_SUM",
-   "layer": "In2.Cu",
-   "neighbour": "MOSI",
-   "neighbour_layer": "In2.Cu",
-   "mm": 0.31,
-   "closest_mm": 0.361
   },
   {
    "net": "VC_SW",

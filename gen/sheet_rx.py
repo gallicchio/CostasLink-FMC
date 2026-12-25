@@ -90,8 +90,16 @@ def rf_chain(y):
     tag(o2[0] + 3 * G, y, "RX_G_OUT", up=False)
     nd = (d[0] + 6 * G, y)
     W(d, nd)
-    tag(d[0] + 2 * G, y, "RX_DEM")
-    return nd
+    tag(d[0] + 2 * G, y, "RX_G_PAD")
+    # the detector's tap stays before the 3 dB pad, whose far side goes on to the balun
+    down("R837", nd[0] + 2 * G, y)
+    p = ser("R836", nd[0] + 4 * G, y, lead=G)
+    W(nd, (nd[0] + 4 * G, y))
+    np = (p[0] + 6 * G, y)
+    W(p, np)
+    down("R838", p[0] + 2 * G, y)
+    tag(p[0] + 4 * G, y, "RX_DEM")
+    return nd, np
 
 
 def detector(nd, y):
@@ -156,8 +164,8 @@ def demodulator(nd, y):
 def draw(c):
     title(25.4, 27.94, "The receiver: from the antenna jack to the pins of the FMC connector")
     y = 228.6
-    nd = rf_chain(y)
-    detector(nd, y)
+    tap, nd = rf_chain(y)
+    detector(tap, y)
     dem, o = demodulator(nd, y)
     # ---- the LO: the receive synthesizer under the demodulator ----------------------------------------------------------
     loip, loin = xy(dem, "LOIP"), xy(dem, "LOIN")
@@ -213,6 +221,8 @@ def draw(c):
         tag(ip[0] - 2 * G, ip[1], "%s_INP" % ax, up=False, size=0.8)
         tag(a["outp"][0] + G, a["outp"][1], "%s_AMPP" % ax, size=0.8)
         tag(a["outn"][0] + G, a["outn"][1], "%s_AMPN" % ax, up=False, size=0.8)
+        tag(a["fbp"][0] - G, a["fbp"][1], "%s_FBP" % ax, size=0.8)
+        tag(a["fbn"][0] - G, a["fbn"][1], "%s_FBN" % ax, up=False, size=0.8)
         port(a["vocm"][0], a["vocm"][1], "VMID", face="right", shape="input", size=1.0)
         port(xy(u, "Vocm")[0], xy(u, "Vocm")[1] + 12 * G, "%s_VOCM" % ax, face="left", size=0.7)
     about(amps["I"]["u"], "THS4541, a fully differential amplifier (850 MHz), one for I and one for Q.\n"

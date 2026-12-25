@@ -243,6 +243,10 @@ def _define_amp(ptype, a, by, lid, name):
     for x, n in zip(a.get("top_x", []), a.get("top", [])):
         out.append(_pin(n, by[n].name, x, yend, 270, yend - edge(x), _etype(ptype, by[n], src)))
         side_of[n] = "top"
+        for m in a.get("stack", {}).get(n, []):           # as at the bottom, below
+            out.append('(pin passive line (at %.2f %.2f 270) (length %.2f) (hide yes) (name "%s" %s) (number "%s" %s))'
+                       % (x, yend, yend - edge(x), by[m].name, kisch._eff(1.02), m, kisch._eff(1.02)))
+            side_of[m] = "top"
     for x, n in zip(a.get("bottom_x", []), a.get("bottom", [])):
         out.append(_pin(n, by[n].name, x, -yend, 90, yend - edge(x), _etype(ptype, by[n], src)))
         side_of[n] = "bottom"

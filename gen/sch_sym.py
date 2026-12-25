@@ -56,8 +56,8 @@ A["ADL5380"] = dict(
 # THS4541: a fully differential amplifier. IN- above OUT+ and IN+ below OUT-, so that each feedback resistor draws
 # as an arc from an output back to the input beside it.
 A["THS4541"] = dict(
-    shape="amp", w=15.24, hh=7.62, hr=5.08, left=["6", "4"], left_y=[5.08, -5.08], right=["9", "1"], right_y=[2.54, -2.54],
-    top=["10", "3"], top_x=[-2.54, 2.54], bottom=["5", "7"], bottom_x=[-2.54, 2.54], hide=["2", "8"],
+    shape="amp", w=15.24, hh=7.62, hr=6.35, left=["3", "2"], left_y=[5.08, -5.08], right=["4", "10", "11", "1"], right_y=[5.08, 2.54, -2.54, -5.08],
+    top=["5", "12"], top_x=[-2.54, 2.54], bottom=["13", "9"], bottom_x=[-2.54, 2.54], stack={"5": ["6", "7", "8"], "13": ["14", "15", "16", "17"]},
     texts=[(-6.1, 5.08, "-", 1.6), (-6.1, -5.08, "+", 1.6), (6.3, 2.54, "+", 1.2), (6.3, -2.54, "-", 1.2),
            (4.4, 5.4, "PD", 0.8), (4.8, -5.4, "Vocm", 0.8)])
 # TLV3801: a comparator with an LVDS output pair

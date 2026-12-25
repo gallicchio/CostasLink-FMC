@@ -192,8 +192,9 @@ def draw(c):
     t = down("L1300", n_ant[0], y, drop=2 * G, end=False, text="left")
     m = (t[0], t[1] + 2 * G)
     W(t, m)
-    W(m, (m[0] + 4 * G, m[1]))
+    W(m, (m[0] + 12 * G, m[1]))
     down("C1301", m[0] + 4 * G, m[1])
+    down("R1306", m[0] + 12 * G, m[1])                      # bleeds the antenna's centre: with L1301 off nothing else does
     tag(m[0] + 2 * G, m[1], "MTX_RF")
     f = down("L1301", m[0], m[1], end=False, text="left")
     tee = (f[0], f[1] + 3 * G)

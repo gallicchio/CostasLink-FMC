@@ -807,5 +807,21 @@
   "stock": 143573,
   "spec": "30.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "1% thick film, exact value; no Basic part at 30.1kΩ"
+ },
+ "R 18R 0402": {
+  "lcsc": "C25084",
+  "mpn": "0402WGF180JTCE",
+  "library": "Extended",
+  "stock": 104958,
+  "spec": "18Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402",
+  "why": "the 3 dB pad's series arm"
+ },
+ "R 300R 0402": {
+  "lcsc": "C25102",
+  "mpn": "0402WGF3000TCE",
+  "library": "Preferred",
+  "stock": 496904,
+  "spec": "300Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "Preferred; the 3 dB pad's shunt arms"
  }
 }

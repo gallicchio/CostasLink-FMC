@@ -984,18 +984,18 @@
    "verdict": "mark"
   },
   "U860": {
-   "footprint": "Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm",
-   "mark_mm2": 0.249,
+   "footprint": "VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+   "mark_mm2": 0.248,
    "pin1": "1",
-   "seen_mm2": 0.249,
+   "seen_mm2": 0.196,
    "side": "F",
    "verdict": "mark"
   },
   "U870": {
-   "footprint": "Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm",
-   "mark_mm2": 0.249,
+   "footprint": "VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+   "mark_mm2": 0.248,
    "pin1": "1",
-   "seen_mm2": 0.249,
+   "seen_mm2": 0.196,
    "side": "F",
    "verdict": "mark"
   },
@@ -1129,6 +1129,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 332,
- "references_printed": 512
+ "references_not_printed": 338,
+ "references_printed": 510
 }

@@ -1,9 +1,9 @@
 {
  "key": "ths4541",
  "value": "THS4541",
- "mpn": "THS4541IRUNR",
+ "mpn": "THS4541QRGTRQ1",
  "maker": "Texas Instruments",
- "lcsc": "C2057378",
+ "lcsc": "C2868716",
  "datasheet": {
   "file": "datasheets/rf/ths4541.pdf",
   "text": "datasheets/txt/ths4541.txt",
@@ -13,120 +13,145 @@
   "cite": [
    "L2: SLOS375B – AUGUST 2014 – REVISED FEBRUARY 2024",
    "L3680: Changes from Revision A (September 2014) to Revision B (February 2024) Page"
-  ]
+  ],
+  "note": "the 16-pin part to be bought is the automotive grade; its own sheet, SLOS930C (October 2024), has the same Figure 5-1 and Table 5-1, compared pin by pin 2026-12-24"
  },
  "package": {
-  "name": "RUN (RUN0010A), 10-pin WQFN, 2 x 2 mm, 0.5 mm pitch, 0.8 mm maximum height, no exposed pad",
-  "pins": 10,
-  "exposed_pad": null,
-  "kicad_footprint": "Package_DFN_QFN:Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm",
-  "kicad_note": "the footprint is named for the same TI drawing, RUN0010A, and has ten pads and no centre pad, as the outline on PDF page 63 (four pads on each of two sides, pins 5 and 10 alone on the other two). The exposed-thermal-pad note under the pin table is about the 16-pin RGT only.",
+  "name": "RGT (RGT0016A), 16-pin VQFN, 3 x 3 mm, 0.5 mm pitch, exposed pad 1.45 mm square, 1 mm maximum height",
+  "pins": 16,
+  "exposed_pad": "any supply or ground plane: isolated from the die, not to be floated",
+  "kicad_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+  "kicad_note": "the footprint rev A's boards were built with, for the same outline: 1.68 mm of land under a 1.45 mm pad",
   "cite": [
-   "L3728: THS4541IRUNR Active Production QFN (RUN) | 10",
-   "L148: Figure 5-2. RUN Package",
-   "L149: 10-Pin WQFN",
-   "L4084: RUN 10 WQFN - 0.8 mm max height",
-   "L4085: 2 X 2, 0.5 mm pitch PLASTIC QUAD FLATPACK - NO LEAD",
-   "L4103: RUN0010A SCALE 5.000"
+   "L150: Figure 5-1. RGT Package",
+   "L151: 16-Pin VQFN With Exposed Thermal Pad"
   ],
-  "pin_table_used": "Figure 5-2 (the drawing of the RUN package). Table 5-1 prints pin numbers for the 16-pin RGT only, and they are not the RUN's."
+  "pin_table_used": "Table 5-1, whose numbers are the RGT's"
  },
  "pins": [
   {
-   "num": "1",
-   "name": "OUT-",
    "kind": "ana",
    "domain": null,
-   "cite": "L138: OUT– 1"
+   "num": "1",
+   "name": "FB-",
+   "cite": "L159: FB– 1 Output Inverted (negative) output feedback"
   },
   {
    "num": "2",
-   "name": "NC",
-   "kind": "nc",
+   "name": "IN+",
+   "kind": "ana",
    "domain": null,
-   "cite": [
-    "L140: NC 2 8 NC",
-    "L162: NC — — No internal connection"
-   ]
+   "cite": "L160: IN+ 2 Input Noninverting (positive) amplifier input"
   },
   {
    "num": "3",
+   "name": "IN-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L161: IN– 3 Input Inverting (negative) amplifier input"
+  },
+  {
+   "kind": "ana",
+   "domain": null,
+   "num": "4",
+   "name": "FB+",
+   "cite": "L158: FB+ 4 Output Noninverted (positive) output feedback"
+  },
+  {
+   "num": "5",
+   "name": "Vs+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
+  },
+  {
+   "num": "6",
+   "name": "Vs+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
+  },
+  {
+   "num": "7",
+   "name": "Vs+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
+  },
+  {
+   "num": "8",
+   "name": "Vs+",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L167: Vs+ 5, 6, 7, 8 Input Positive power-supply input"
+  },
+  {
+   "num": "9",
+   "name": "Vocm",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L166: Vocm 9 Input Common-mode voltage input"
+  },
+  {
+   "num": "10",
+   "name": "OUT+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L163: OUT+ 10 Output Noninverted (positive) amplifier output"
+  },
+  {
+   "num": "11",
+   "name": "OUT-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L164: OUT– 11 Output Inverted (negative) amplifier output"
+  },
+  {
+   "num": "12",
    "name": "PD",
    "kind": "in",
    "domain": "Vs+",
    "note": "active low power-down: low = off, high = normal operation; threshold referred to Vs-",
-   "cite": [
-    "L142: PD 3 7 Vocm",
-    "L165: PD 12 Input Power down. PD = logic low = power off mode; PD = logic high = normal operation."
-   ]
+   "cite": "L165: PD 12 Input Power down"
   },
   {
-   "num": "4",
-   "name": "IN+",
-   "kind": "ana",
-   "domain": null,
-   "cite": [
-    "L144: IN+ 4 6 IN–",
-    "L160: IN+ 2 Input Noninverting (positive) amplifier input"
-   ]
-  },
-  {
-   "num": "5",
+   "num": "13",
    "name": "Vs-",
    "kind": "pwr",
    "domain": null,
    "note": "negative supply; ground in single-supply use",
-   "cite": [
-    "L146: 5",
-    "L147: Vs–"
-   ]
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
   },
   {
-   "num": "6",
-   "name": "IN-",
-   "kind": "ana",
-   "domain": null,
-   "cite": [
-    "L144: 6 IN–",
-    "L161: IN– 3 Input Inverting (negative) amplifier input"
-   ]
-  },
-  {
-   "num": "7",
-   "name": "Vocm",
-   "kind": "ana",
-   "domain": null,
-   "cite": [
-    "L142: 7 Vocm",
-    "L166: Vocm 9 Input Common-mode voltage input"
-   ]
-  },
-  {
-   "num": "8",
-   "name": "NC",
-   "kind": "nc",
-   "domain": null,
-   "cite": "L140: 8 NC"
-  },
-  {
-   "num": "9",
-   "name": "OUT+",
-   "kind": "ana",
-   "domain": null,
-   "cite": [
-    "L138: 9 OUT+",
-    "L163: OUT+ 10 Output Noninverted (positive) amplifier output"
-   ]
-  },
-  {
-   "num": "10",
-   "name": "Vs+",
+   "num": "14",
+   "name": "Vs-",
    "kind": "pwr",
    "domain": null,
-   "cite": [
-    "L136: 10",
-    "L134: Vs+"
-   ]
+   "note": "negative supply; ground in single-supply use",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "15",
+   "name": "Vs-",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; ground in single-supply use",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "num": "16",
+   "name": "Vs-",
+   "kind": "pwr",
+   "domain": null,
+   "note": "negative supply; ground in single-supply use",
+   "cite": "L168: Vs– 13, 14, 15, 16 Input Negative power-supply input"
+  },
+  {
+   "kind": "gnd",
+   "domain": null,
+   "num": "EP",
+   "name": "EP",
+   "cite": "L170: Solder the exposed thermal pad"
   }
  ],
  "supplies": {
