@@ -17,6 +17,7 @@
 #include <fstream>
 #include <functional>
 #include <map>
+#include <random>
 #include <set>
 #include <sstream>
 #include <string>
@@ -67,6 +68,7 @@ struct Board {
             std::stringstream s(l); std::string r, v, p, fn, n;
             if (!(s >> r >> v >> p >> fn >> n)) continue;
             if (r == "STUCK") { stuck[net(n)] = atof(v.c_str()); continue; }     // a fault put in by tb/test_faults.py: a net held at so many volts
+            if (r == "LIMIT") { std::string lo; s >> lo; limits.push_back({p, fn, net(n), net(lo.empty() ? "GND" : lo), atof(v.c_str())}); continue; }      // a supply pin's absolute maximum
             value[r] = v; pin[r][p] = n;
             if (fn != "-") pin[r][fn] = n;
         }
@@ -84,6 +86,7 @@ struct Board {
             if (k == 'L' || p.first.rfind("FB", 0) == 0) add(net(q["1"]), net(q["2"]), 0.05);
         }
         rail[(size_t)net("GND")] = 0;
+        throw_dice();
         wire();
     }
     std::map<int, double> stuck;
@@ -140,23 +143,54 @@ struct Board {
     struct Reg { std::string ref, kind; int in, out, en, pg, fb; double v, v0 = 0; };
     std::vector<Reg> regs;
     bool rail_ok(int n, double min) { double v = rail[(size_t)n]; return !std::isnan(v) && v >= min; }
+    struct Limit { std::string ref, pin; int hi, lo; double v; };
+    std::vector<Limit> limits;
+    std::set<std::string> dead;                              // parts a supply has gone over their absolute maximum: a regulator gives nothing any more, any other part shorts its rail
+    double between(int a, int b) { double g = 0; for (int k : at[(size_t)a]) { const Res &q = res[(size_t)k]; if ((q.a == a ? q.b : q.a) == b) g += 1 / q.r; } return g > 0 ? 1 / g : INFINITY; }
+    // volts a regulator is set to by the parts round it, from its maker's formula; 99 where nothing holds it back
+    double divider(double fb, int out, int n) {              // the output that puts fb volts on the feedback pin n
+        double top = between(out, n), bottom = between(n, net("GND"));
+        if (std::isinf(top)) return std::isinf(bottom) && out == n ? fb : 99;
+        return std::isinf(bottom) ? fb : fb * (1 + top / bottom);
+    }
     void regulators() {
-        static const std::map<std::string, double> V = {{"5V5_SW", 5.52}, {"3V8_SW", 3.79}, {"8V0_PA", 8.0}, {"5V0_RX", 4.98}, {"5V0_TX", 4.98}, {"5V0_A", 5.10}, {"2V5", 2.475},
-            {"5V0_OUT", 4.98}, {"3V3_PLL_RX", 3.3}, {"3V3_PLL_TX", 3.3}, {"3V3_A", 3.3}, {"3V3_D", 3.3}, {"3V3_CMP", 3.3}, {"1V8_ADC", 1.8}, {"N2V5", -2.5}};
         for (auto &p : value) {
             const std::string &v = p.second, &r = p.first; Reg q{r, "", -1, -1, -1, -1, -1, 0};
             if (v.rfind("TPS259470", 0) == 0) { q.kind = "fuse"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN/UVLO"); }
             else if (v.rfind("TPS62933", 0) == 0) {
                 q.kind = "buck"; q.in = P(r, "VIN"); q.en = P(r, "EN"); int sw = P(r, "SW");
                 for (auto &l : value) if (l.first[0] == 'L' && pin[l.first].count("2") && (P(l.first, "1") == sw || P(l.first, "2") == sw)) q.out = P(l.first, "1") == sw ? P(l.first, "2") : P(l.first, "1");
+                if (q.out >= 0) q.v = divider(0.8, q.out, P(r, "FB"));
             }
-            else if (v.rfind("TPS7A94", 0) == 0) { q.kind = "ldo"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN_UV"); q.pg = P(r, "PG"); q.fb = P(r, "FB_PG"); }
-            else if (v.rfind("TPS7A20", 0) == 0 || v.rfind("TPS7A47", 0) == 0) { q.kind = "ldo"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN"); }
-            else if (v.rfind("LM27761", 0) == 0) { q.kind = "neg"; q.in = P(r, "VIN"); q.out = P(r, "VOUT"); q.en = P(r, "EN"); }
+            else if (v.rfind("TPS7A94", 0) == 0) { q.kind = "ldo"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN_UV"); q.pg = P(r, "PG"); q.fb = P(r, "FB_PG"); q.v = std::min(99.0, 150e-6 * between(P(r, "NR/SS"), net("GND"))); }
+            else if (v.rfind("TPS7A20", 0) == 0) { q.kind = "ldo"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN"); q.v = atoi(v.substr(7, 2).c_str()) / 10.0; }      // its number says its volts
+            else if (v.rfind("TPS7A47", 0) == 0) {           // 1.4 V and what its grounded pins add
+                q.kind = "ldo"; q.in = P(r, "IN"); q.out = P(r, "OUT"); q.en = P(r, "EN"); q.v = 1.4;
+                for (auto &w : std::map<std::string, double>{{"0P1V", 0.1}, {"0P2V", 0.2}, {"0P4V", 0.4}, {"0P8V", 0.8}, {"1P6V", 1.6}, {"3P2V", 3.2}, {"6P4V1", 6.4}, {"6P4V2", 6.4}}) if (P(r, w.first) == net("GND")) q.v += w.second;
+            }
+            else if (v.rfind("LM27761", 0) == 0) { q.kind = "neg"; q.in = P(r, "VIN"); q.out = P(r, "VOUT"); q.en = P(r, "EN"); if (q.out >= 0) q.v = -divider(1.22, q.out, P(r, "VFB")); }
             else continue;
             if (q.out < 0) { note("no output found for " + r); continue; }
-            if (q.kind != "fuse") { auto i = V.find(name[(size_t)q.out]); if (i == V.end()) { note("a supply this model does not know: " + name[(size_t)q.out]); continue; } q.v = i->second; }
             regs.push_back(q);
+        }
+    }
+    // Over an absolute maximum a part is taken as destroyed. The real one might live; the board is not to depend on it.
+    bool feeds(int from, int to, int depth = 0) {            // joined by coils, beads or a few ohms
+        if (from == to) return true;
+        if (depth > 3) return false;
+        for (int k : at[(size_t)from]) { const Res &q = res[(size_t)k]; if (q.r < 0.2 && feeds(q.a == from ? q.b : q.a, to, depth + 1)) return true; }
+        return false;
+    }
+    void strain() {
+        for (auto &l : limits) {
+            if (dead.count(l.ref)) continue;
+            double u = v_at(l.hi) - v_at(l.lo);
+            if (u <= l.v) continue;
+            char b[160]; snprintf(b, sizeof b, "%s destroyed: %.1f V at its pin %s, which bears %.1f V", l.ref.c_str(), u, l.pin.c_str(), l.v);
+            note(b); dead.insert(l.ref);
+            bool own = false;
+            for (auto &q : regs) own |= q.ref == l.ref;
+            if (!own) for (auto &q : regs) if (q.kind != "fuse" && feeds(q.out, l.hi)) dead.insert(q.ref);
         }
     }
     static double go(double v, double to, double dt, double tau) { return to + (v - to) * std::exp(-dt / tau); }
@@ -172,14 +206,18 @@ struct Board {
                 // on over 1.2 V at EN, off over 1.2 V at OVLO; OUT follows IN. OVLO on ground: no lockout
                 bool on = vi > 2.8 && en > 1.2 && v_at(P(r.ref, "OVLO")) < 1.2;
                 to = on ? vi - 0.04 : 0; tau = 8e-3;
-            } else if (r.kind == "buck") to = vi > 3.8 && en > 1.21 ? r.v : 0;
-            else if (r.kind == "neg") to = vi > 2.7 && en > 1.2 ? r.v : 0;
-            else { to = vi > std::fabs(r.v) + 0.12 && en > 1.0 ? r.v : 0; if (r.pg >= 0) tau = r.v0 < 0.87 * r.v ? 3e-3 : 0.16; }
+                // AUXOFF: an open drain, let go once the output has risen, pulled again when the input leaves its range (section 7.3.10)
+                if (vi > 1.5 && pin[r.ref].count("AUXOFF")) out(P(r.ref, "AUXOFF"), on && r.v0 > 0.9 * vi ? Z : LOW, 0);
+            } else if (r.kind == "buck") to = vi > 3.8 && en > 1.21 ? std::min(r.v, 0.97 * vi) : 0;       // at its longest pulse it follows the input
+            else if (r.kind == "neg") to = vi > 2.7 && en > 1.2 ? std::max(r.v, -vi) : 0;
+            else { to = vi > 1.6 && en > 1.0 ? std::min(r.v, vi - 0.12) : 0; if (r.pg >= 0) tau = r.v0 < 0.87 * r.v ? 3e-3 : 0.16; }
+            if (dead.count(r.ref)) to = 0;
             r.v0 = go(r.v0, to, dt, to == 0 ? 1e-3 : tau);
             auto s = sum.find(r.out);
             if (s == sum.end() || std::fabs(r.v0) > std::fabs(s->second)) sum[r.out] = r.v0;
         }
         for (auto &s : sum) rail[(size_t)s.first] = s.second;
+        strain();
         // power good: open drain, low until the divider gives 0.2 V. An unpowered part does not pull
         std::map<int, bool> bad;
         for (auto &r : regs) if (r.pg >= 0) { if (!bad.count(r.pg)) bad[r.pg] = false; if (v_at(r.in) > 1.5 && v_at(r.fb) < 0.2) bad[r.pg] = true; }
@@ -255,7 +293,7 @@ struct Board {
             } else if (v.rfind("M24C02", 0) == 0) { ee.there = true; ee.vcc = P(r, "VCC"); ee.scl = P(r, "SCL"); ee.sda = P(r, "SDA"); ee.wc = P(r, "WC"); ee.e[0] = P(r, "E0"); ee.e[1] = P(r, "E1"); ee.e[2] = P(r, "E2"); }
             else if (v.rfind("TCA4307", 0) == 0) { buf.there = true; buf.vcc = P(r, "VCC"); buf.en = P(r, "EN"); buf.scl[0] = P(r, "SCLIN"); buf.scl[1] = P(r, "SCLOUT"); buf.sda[0] = P(r, "SDAIN"); buf.sda[1] = P(r, "SDAOUT"); }
             else if (v.rfind("TLV3801", 0) == 0) { Cmp c; c.ref = r; c.vcc = P(r, "VCC"); if (!pin[r].count("VCC")) c.vcc = P(r, "6"); c.p = P(r, "IN+"); c.n = P(r, "IN-"); c.op = P(r, "OUT+"); c.on = P(r, "OUT-"); cmps.push_back(c); }
-            else if (v.rfind("LMG1025", 0) == 0) { Pulse q; q.ref = r; q.vdd = P(r, "VDD"); q.ip = P(r, "IN+"); q.im = P(r, "IN-"); q.o = P(r, "OUTH"); pulses.push_back(q); }
+            else if (v.rfind("LMG1025", 0) == 0) { Pulse q; q.ref = r; q.vdd = P(r, "VDD"); q.ip = P(r, "IN+"); q.im = P(r, "IN-"); q.o = P(r, "OUTH"); add(q.ip, net("GND"), 150e3); add(q.im, q.vdd, 150e3); pulses.push_back(q); }
         }
         memset(ee.m, 255, sizeof ee.m);
         n_inh = net("TX_INH"); n_lsel = P("U630", "IN"); n_clksel = P("U640", "IN_SEL"); n_refsel = P("U660", "S"); n_dsop = P("U740", "DSOP"); n_v1 = P("U780", "V1"); n_v2 = P("U780", "V2");
@@ -549,6 +587,15 @@ struct Board {
     }
     // the baseband at this moment: volts at the arms' legs
     double th = 0; double iamp = 0, qamp = 0;
+    // What no two boards and no two evenings share: the path's phase, the oscillators' offsets, the noise. From BSIM_SEED, 1 without it, so that a run can be repeated.
+    std::mt19937 dice{getenv("BSIM_SEED") ? (unsigned)atoi(getenv("BSIM_SEED")) : 1u};
+    std::normal_distribution<double> bell{0.0, 1.0};
+    void throw_dice() {
+        auto u = [&](double a, double b) { return std::uniform_real_distribution<double>(a, b)(dice); };
+        sim_phase = u(-M_PI, M_PI); th = u(-M_PI, M_PI); ppm_vcxo = u(-10, 10); ppm_tcxo = u(-2.5, 2.5);
+    }
+    // thermal noise of the receiver at its jack, dBm: kT, 4.5 dB of noise figure, twice the 400 MHz the arms pass
+    static constexpr double NOISE_DBM = -174 + 4.5 + 89.0;
     bool carrier_seen = false;
     void baseband(double dt) {
         // the analog loop: U635 integrates Q's difference (49.9 k, 100 nF) and adds it through its zero (1.2 k); LOOP_HOLD's switch empties the capacitor
@@ -565,7 +612,9 @@ struct Board {
         th = std::remainder(th + 2 * M_PI * (carrier_seen ? car - lo : 0) * dt, 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
         std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
-        iamp = z.real() + 0.003; qamp = z.imag() - 0.002;     // the arms' offsets, for the program to find
+        double noise = f_lo > 0 ? amp * std::pow(10, (NOISE_DBM - rx_dbm) / 20) * std::sqrt(0.5) : 0;      // on each axis, as the chain's gain makes it
+        noise = std::min(noise, 0.2);
+        iamp = z.real() + 0.003 + noise * bell(dice); qamp = z.imag() - 0.002 + noise * bell(dice);     // the arms' offsets, for the program to find
     }
     std::map<std::string, int> amps; std::vector<std::array<int, 3>> diffs; int n_rfa[2][2] = {{0}}, n_im = 0, n_ip = 0, n_vcana = 0, n_com = 0, n_no = 0, n_nc = 0, n_vrefvc = 0;
     double gain(const char *r) { return level(amps[r]) > 4 ? 0 : -30; }                          // dB lost when an amplifier's supply does not come through its choke

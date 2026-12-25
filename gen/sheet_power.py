@@ -264,13 +264,13 @@ def draw(c):
                         ("R320", "R321"), "R324", "C325",
                         "TPS62933F, a 3 A buck converter: 12 V to 5.5 V (59k over 10k from 0.8 V) for the 5 V "
                         "regulators and the gain blocks.\n"
-                        "- 9.09k on RT: 1.2 MHz. EN divider (100k over 14.7k): it starts above 6.2 V.\n"
+                        "- 9.09k on RT: 2.1 MHz. EN divider (100k over 14.7k): it starts above 6.2 V.\n"
                         "- The F version: forced PWM, a fixed frequency at every load (no bursts to land in "
                         "the baseband).")
     b2, fb2, xf2 = buck("U330", 317.5, 101.6 + 50 * G, ["C330", "C331"], ("R332", "R333"), "C332", "L330",
                         ["C333", "C334"], ("R330", "R331"), "R334", "C335",
                         "TPS62933F: 12 V to 3.8 V (37.4k over 10k) for the 3.3 V, 2.5 V and 1.8 V regulators "
-                        "and the -2.5 V charge pump. 1.2 MHz, forced PWM.")
+                        "and the -2.5 V charge pump. 2.1 MHz, forced PWM.")
     for fb_, xf_, rlo in ((fb1, xf1, "R321"), (fb2, xf2, "R331")):
         down(rlo, xf_, fb_[1], drop=G, text="right")
     pa = chip("U210", 317.5, 101.6 + 100 * G, pin="15")
@@ -320,8 +320,8 @@ def draw(c):
              "5V0_TX (the modulator), 5V0_A (the baseband amplifiers, the DACs) from 5.5 V; 2V5 (the input "
              "comparators, the clock buffer) from 3.8 V. A fifth, 5V0_OUT, is on the outputs sheet.\n"
              "- Each behind its own 600 ohm ferrite with 10 uF; EN from its input through 100k (the 2.5 V one from "
-             "CMP_EN: off while the carrier's VADJ is); the output set by its divider from FB_PG (0.8 V); "
-             "NR/SS's resistor and 4.7 uF set the soft start and the noise.\n"
+             "CMP_EN: off while the carrier's VADJ is); the output is 150 uA through NR/SS's "
+             "resistor, whose 4.7 uF sets the soft start and the noise; FB_PG's divider only says power good (0.2 V).\n"
              "- PG: every regulator's power-good, joined (open drain) as RAILS_PG, pulled up to 3.3 V: the slow "
              "lines' translator turns on only when all are good.", cols=60, dy=2 * G, dx=60.0)
     xc = 723.9

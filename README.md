@@ -98,7 +98,7 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT. Logic or +13 dBm keeps the carrier's phase noise lowest: a +7 dBm sine may add 5° rms (est., `docs/TIME_TRANSFER.md` section 5) |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.5 A (0.43 to 0.58 A); a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
-| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 17.5 V; a reversed plug sees a diode |
+| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). The module locks out above about 17.5 V, but the two feeds up the antenna cables do not: never a laptop's 20 V. A reversed plug sees a diode. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second** |
 | FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
@@ -125,7 +125,7 @@ an antenna. One software switch turns them all off, for the optics lab.
   on: it is left off, because through it the transmitter's carrier reached the receive side; DESIGN_NOTES 19.11). That DC comes from the jack alone: two such feeds are more than
   any FMC supplies. Without a supply in the jack the feeds stay off.
 - **When a supply is in the jack, it powers everything** and the carrier's 12 V carries nothing. Use 11 to 15 V
-  rated for 3 A.
+  rated for 3 A. Its plug goes in first, and the supply is switched on second: a live plug rings.
 - The carrier must be on either way: its VADJ drives the lines to the FPGA, and its auxiliary 3.3 V the identity
   EEPROM.
 
@@ -220,22 +220,23 @@ pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](
 ## What it costs to build
 
 Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-16):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-24):
 
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
-| components for 2 boards (137 lines, with JLCPCB's attrition and minimum buys) | $865 | $865 |
-| loading the 96 Extended part codes ($2.70 each) | $259 | $259 |
+| components for 2 boards (139 lines, with JLCPCB's attrition and minimum buys) | $852 | $852 |
+| loading the 95 Extended part codes ($2.70 each) | $257 | $257 |
+| the THS4541, bought elsewhere and sent to JLCPCB | $50 | $150 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $110 | $110 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $469 | $500 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $481 | $547 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,834** | **$1,967** |
-| per assembled board | $917 | $984 |
+| **total, delivered** | **$1,880** | **$2,149** |
+| per assembled board | $940 | $1,074 |
 
 Most of it is silicon: seventeen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
-assembled board adds about $640 to $770 with duty. Every part is in JLCPCB's stock on the day, the power amplifier
-only just: two left for two boards (`docs/ORDER_NOTES.md` says what to do if it runs out).
+assembled board adds about $640 to $770 with duty. On 2026-12-24 every part was in
+JLCPCB's stock but one, the THS4541 amplifier (four needed; `docs/ORDER_NOTES.md` says how to get them).
 
 ## The received trajectories
 

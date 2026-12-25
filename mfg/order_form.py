@@ -57,7 +57,7 @@ class Board:
             at = kid(f, "at")
             (X, Y), a = xy(at), math.radians(-float(val(at, 3)) if len(at) > 3 else 0)
             ref = next(val(p, 2) for p in kids(f, "property") if val(p, 1) == "Reference")
-            self.sides[val(kid(f, "layer"), 1)[0]] += 1
+            self.sides[val(kid(f, "layer"), 1)[0]] += "EndLaunch" not in val(f, 1) and not any(q in str(kid(f, "attr") or "") for q in ("exclude_from_pos_files", "dnp"))      # what the CPL places
             if "EndLaunch" in val(f, 1):
                 self.jacks.append(ref)
             for p in kids(f, "pad"):

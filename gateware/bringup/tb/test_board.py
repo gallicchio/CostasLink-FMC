@@ -140,6 +140,7 @@ def t_other_way():
 def t_drift():
     """The loop follows a VCXO that moves by 5 ppm while it is locked."""
     b = Bench()
+    b.sim("set ppm_vcxo 3")
     b.m.selftest()
     c0 = b.m.rd(0xB4)
     for k in range(50):
@@ -261,6 +262,25 @@ def t_feeds():
     b.clean()
 
 
+def t_feeds_refused():
+    """A 20 V supply in the jack: the module's eFuse locks it out and the carrier goes on feeding the module. The mast switches would pass the 20 V on, so the program refuses."""
+    b = Bench()
+    b.sim("set jack 20")
+    b.m.check()
+    near(b.volts("12V_BUS"), 12.0, 0.4)
+    for side in ("rx", "tx"):
+        try:
+            b.m.feed(side, True)
+        except clfmc.Fault as e:
+            assert "DC jack" in str(e), e
+        else:
+            assert False, "the feed went on"
+    assert max(b.volts("MRX_FEED"), b.volts("MTX_FEED")) < 0.5
+    b.m.bits(clfmc.E1, clfmc.MAST_RX, 0)                                                  # and that it matters: the same by hand
+    b.m.wait(50)
+    near(b.volts("MRX_FEED"), 19.6, 0.4)
+
+
 def t_fan():
     b = Bench()
     b.m.check()
@@ -349,6 +369,7 @@ def t_attenuators():
 
 def t_synth():
     b = Bench()
+    b.sim("set ppm_vcxo 3"), b.sim("set ppm_tcxo -1.5")
     b.m.check()
     b.m.wr(0x70, 0x3F)
     for f in (5150.0, 5803.7, 5925.0):

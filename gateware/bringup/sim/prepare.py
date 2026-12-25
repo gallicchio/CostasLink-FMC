@@ -122,10 +122,39 @@ def maps(rows):
     return {n: {s: X[ix[n], k] for k, s in enumerate(S) if abs(X[ix[n], k]) > 1e-6} for n in sorted(want) if n in ix}
 
 
+def limits(rows):
+    """[(volts, part, pin's name, net, the net it is measured from)]: every supply pin's absolute maximum, from the transcribed data sheets in gen/parts."""
+    import glob
+    import json
+    sheets = {}
+    for p in glob.glob(os.path.join(ROOT, "gen", "parts", "*.json")):
+        d = json.load(open(p, encoding="utf-8"))
+        if isinstance(d, dict) and "supplies" in d:
+            sheets[d["value"].replace(" ", "_")] = d
+    out, of = [], collections.defaultdict(dict)
+    for r, v, p, f, n in rows:
+        of[r, v][p] = n
+    for (r, v), pins_ in sorted(of.items()):
+        d = sheets.get(v) or next((sheets[k] for k in sorted(sheets, key=len, reverse=True) if len(k) > 4 and v.startswith(k)), None)
+        if not d or not re.match(r"U\d", r):
+            continue
+        num = collections.defaultdict(list)
+        for q in d["pins"]:
+            num[q["name"]].append(str(q["num"]))
+        for name, s in d["supplies"].items():
+            if not s.get("absmax") or name.startswith("OUT") or name == "VOUT":
+                continue
+            low = {pins_.get(k) for k in num.get(s.get("relative_to") or "", [])} - {None}
+            for n in sorted({pins_.get(k) for k in num.get(name, [])} - {None}):
+                out.append(("%g" % s["absmax"], r, name.replace(" ", "_"), n, low.pop() if len(low) == 1 else "GND"))
+    return out
+
+
 def write(rows, out):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "nets.txt"), "w") as f:
         f.writelines(" ".join(r) + "\n" for r in rows)
+        f.writelines("LIMIT %s %s %s %s %s\n" % l for l in limits(rows))
     with open(os.path.join(out, "maps.txt"), "w") as f:
         f.writelines(n + "".join(" %s %.6g" % (s, w) for s, w in m.items()) + "\n" for n, m in maps(rows).items())
     with open(os.path.join(out, "fmc.txt"), "w") as f:

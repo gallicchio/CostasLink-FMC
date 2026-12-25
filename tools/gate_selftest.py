@@ -64,6 +64,12 @@ for z in list(b.Zones()):
     if z.GetNetname() == "3V3_PLL_TX":
         b.Remove(z)
 ''',
+    # a converter's switch node back at the 0.10 mm it was first laid with
+    "neck_check": '''
+for t in b.GetTracks():
+    if t.GetNetname() == "SW_3V8" and t.GetClass() == "PCB_TRACK":
+        t.SetWidth(pcbnew.FromMM(0.10))
+''',
     # a part the schematic draws, taken off the board
     "parity_check": '''
 b.Remove(b.FindFootprintByReference("C403"))
@@ -75,6 +81,7 @@ GATES = {
     "pin_distance": [sys.executable, "tools/pin_distance.py"],
     "drc": [sys.executable, "tools/drc.py"],
     "rail_drop": [EM, "tools/rail_drop.py"],
+    "neck_check": [sys.executable, "tools/neck_check.py"],
     "parity_check": [sys.executable, "tools/parity_check.py"],
 }
 

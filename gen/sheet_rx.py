@@ -147,8 +147,8 @@ def demodulator(nd, y):
              "baseband, DC to 390 MHz, each as a differential pair on a common level.\n"
              "- The receiver is direct conversion: with the LO on the carrier, a BPSK signal's data is the sign of I, "
              "and Q is the loop's phase error.\n"
-             "- 22 ohm at each output pin: the pairs to the amplifiers are 24 mm long on the board, and the "
-             "resistors with the 200 ohm at the far end keep an edge from ringing.\n"
+             "- 22 ohm at each output pin: the pairs to the amplifiers are 98 mm (I) and 96 mm (Q) long on the board, and "
+             "the resistors make each leg's source its line's impedance, so that an edge does not ring.\n"
              "- ENBL grounded: always on. ADJ open: the default bias.", cols=58, dy=6 * G)
     return u, out
 

@@ -162,7 +162,7 @@ def leds(x, y):
     port(n[0], n[1], "LED_EN", face="up", shape="input", size=0.8)
     decouple(inv, ["VCC"], ["C1210"], side=+1)
     finish(inv)
-    about(inv, "The LEDs, yellow-green (AlGaInP, 2.0 V: rev A's row 7), about 1.3 mA each.\n"
+    about(inv, "The LEDs, yellow-green (AlGaInP, 2.0 V: rev A's row 7), about 1.3 mA each (the two lock LEDs 0.4 mA).\n"
                "- Status (the expander's own line): the carrier loop's state, from the FPGA: on locked, slow "
                "blink searching, fast blink interference, off no carrier.\n"
                "- The signal bar, three steps from the expander's spare lines: the received level the FPGA "
@@ -290,7 +290,7 @@ def draw(c):
     e2 = expander("U1201", 228.6, 106.68 + 48 * G, ["C1202", "C1203"],
                   {"FLT_N": "R1204", "SIG_BAR1": "R1201", "SIG_BAR2": "R1202", "SIG_BAR3": "R1203"},
                   "TCA6408A at 0x21: the mast feeds and the status inputs.\n"
-                  "- P0, P1: the two mast feeds' enables. P2: FLT_N, every eFuse's fault (open drain, pulled up). "
+                  "- P0, P1: the two mast feeds' enables. P2: FLT_N, the mast feeds' and the fan's eFuses' fault (open drain, pulled up). "
                   "P3, P4: the two synthesizers' lock detect (also the LEDs). P5 to P7: the signal bar's three "
                   "LEDs, pulled down (off until software sets them).")
     # the module's bus: SCL and SDA to both expanders, pulled up at the buffer

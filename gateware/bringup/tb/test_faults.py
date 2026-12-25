@@ -115,9 +115,16 @@ def run(job):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-j", type=int, default=5), ap.add_argument("--only", default="")
+    ap.add_argument("--again", metavar="FILE", help="only the faults that this earlier faults.txt has as not caught; the others keep their line")
     a = ap.parse_args()
     rows = prepare.pins(os.path.join(ROOT, "hardware", "checks", "netlist.net"))
     fs = [f for f in faults(rows) if a.only in f[0]]
+    kept = []
+    if a.again:
+        old = {ln[25:95].strip() if len(ln[25:]) > 70 and ln[95] == " " else ln[25:].split("  ")[0].strip(): ln.rstrip("\n") for ln in open(a.again)}
+        kept = [old[f[0]] for f in fs if f[0] in old and not old[f[0]].lower().startswith("not caught")]
+        fs = [f for f in fs if f[0] not in old or old[f[0]].lower().startswith("not caught")]
+        print("%d faults again, %d kept from %s" % (len(fs), len(kept), a.again))
     base = run((0, ("no fault", {}, {}, None), rows))
     print("without a fault: %s" % (base[1] if base[1] != "NOT CAUGHT" else "passes"))
     if base[1] != "NOT CAUGHT":
@@ -125,8 +132,8 @@ def main():
         return 1
     with concurrent.futures.ThreadPoolExecutor(a.j) as ex:
         res = list(ex.map(run, [(k + 1, f, rows) for k, f in enumerate(fs)]))
-    n = collections.Counter()
-    bad, lines = [], []
+    n = collections.Counter(ln[:24].strip() for ln in kept)
+    bad, lines = [], list(kept)
     for name, how, what in res:
         why = next((w for t, w in KNOWN if re.search(t, name)), None) if how in ("NOT CAUGHT", "seen by the model only") else None
         if how == "NOT CAUGHT" and why:
@@ -139,7 +146,7 @@ def main():
     with open(os.path.join(OUT, "faults.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(bad))
-    print("test_faults: %d faults: %s" % (len(res), ", ".join("%d %s" % (v, k) for k, v in n.most_common())))
+    print("test_faults: %d faults: %s" % (len(res) + len(kept), ", ".join("%d %s" % (v, k) for k, v in n.most_common())))
     return bool(bad)
 
 

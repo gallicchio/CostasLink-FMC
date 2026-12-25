@@ -32,7 +32,7 @@ DAC["REFIN"] = (2, 4)
 LINKS = {"IN01": 3, "IN45": 4, "IN23": 5}                                         # U1202, port 1
 VMID = 2.402                                                                      # V, the arms' rest: 3V3_A x 0.7278
 # telemetry: channel -> name, volts per volt at the converter, lowest, highest (docs/BRINGUP.md section 2)
-RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.5), 4: ("5V0_A", 3.0, 5.00, 5.20), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
+RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.5), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
 VREF = 2.475
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
@@ -262,7 +262,7 @@ class Module:
         self.say("the I2C bus (it works from the carrier's 3.3 V and the module's 3V3_D)")
         s = self.rd(0x1C)
         self.step("the two lines at rest", "SCL %d, SDA %d" % (s & 1, s >> 1), "both 1", s == 3, "the carrier's pull-ups, 3P3VAUX, a line on ground")
-        for a, what, look in ((EEPROM, "U101, the identity EEPROM", "3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U405 of the I2C bus (TCA4307), RAILS_PG"),
+        for a, what, look in ((EEPROM, "U101, the identity EEPROM", "3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U1205 of the I2C bus (TCA4307 or TCA9511A)"),
                               (E1, "U1201", "U1201 and its ADDR pin"), (E2, "U1202", "U1202 and its address pins")):
             got = self.i2c(a, [0], 1)
             self.step("%s at 0x%x" % (what, a), "answers" if got is not None else "silent", "answers", got is not None, look)
@@ -717,6 +717,13 @@ class Module:
     def feed(self, side, on, load=None):
         """A mast feed (from the DC jack alone). load: the amperes that hang on it, if they are known."""
         b, ch = (MAST_RX, 12) if side == "rx" else (MAST_TX, 11)
+        if on:
+            # The switches hang on the jack before its lockout (17 V), with none of their own. Nothing measures the jack's voltage. But its eFuse carries the
+            # module's current only while that voltage is in range, and then the carrier's eFuse carries none.
+            t = self.telemetry([9, 10])
+            fmc, jack = t[9] / 0.48, t[10] / 0.24
+            self.step("the module runs from the DC jack", "%.2f A from it, %.2f A from the carrier" % (jack, fmc), "over 0.2 A, under 0.1 A", jack > 0.2 and fmc < 0.1,
+                      "no supply in the jack, or one outside 11 to 15 V: over 17 V would go straight to the antenna's cable")
         self.bits(E1, b if on else 0, 0 if on else b)
         self.wait(50)
         a = self.telemetry([ch])[ch] / 1.2

@@ -3225,3 +3225,19 @@ Answer (Claude Opus 5.6), first part:
 - **Details:** DESIGN_NOTES 19.12 and the first section of `HANDOFF.md`.
 - **Later the same evening: bring-up gateware, a PC program and a board simulated from the netlist** (`gateware/bringup/`). No fault in the wiring found. The ZedBoard's bitstream builds in
   time. The acceptance run stops on 1134 of 1565 planted faults; DESIGN_NOTES 19.13 has the rest.
+
+## Prompt 119 (2026-12-24, given to the same sub-agent by the session that plans Jason's projects; its words, not Jason's)
+
+> CostasLink-FMC, second round, until 23:15. [...] Settle the five things your reader left open, first of all the pin order of T850 and J350. [...] Two ways to an orderable board, side by side [...]
+> The fault sweep [...] The simulator's gaps [...] BRINGUP and the order files read by your second sub-agent, cold, as somebody at the bench with a 15 V supply.
+
+Later the same evening, the same author: at most three processor cores; and the findings of a reviewer who read the board by eye (thin switch nodes first, then the jack's vias, a wrong 20 V supply, ink as an
+insulator).
+
+Answer (Claude Opus 5.6):
+- **The five doubts:** all settled, no fault in the board (DESIGN_NOTES 19.14).
+- **The review by eye:** the switch nodes and the jack's eFuse mended in `hardware/`; a new gate, `tools/neck_check.py`, holds every heavy net against its plan (19.15). The program refuses the mast
+  feeds unless the module runs from the jack.
+- **BRINGUP, README and the order notes** rewritten where the cold reader stumbled: the plug-in rule first, what to measure before the board is mated, the antenna jacks' place in the order of work, the
+  level at RX IN, how to start the ZedBoard.
+- **The rest** (the 3 x 3 mm amplifier on a copy, the sweep) is in 19.16, 19.13 and the first section of `HANDOFF.md`.

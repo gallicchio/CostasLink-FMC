@@ -41,7 +41,8 @@ priority arrangement, its figure 8-10):
 * **The jack's eFuse locks out above 17.2 V and lets go below 15.7 V** (typical, at the eFuse; 15.1 and 13.7 V until
   2026-12-24: section 19.12). The thresholds are 9 % apart, and a supply rings past the upper one as it is plugged in,
   so the lower one must lie above the highest supply the label allows. A 20 V laptop supply in the jack is therefore ignored, and
-  the carrier goes on feeding the bus (a state the model checks).
+  the carrier goes on feeding the bus (a state the model checks). **The two mast switches are not behind this lockout** (section 19.15): their inputs hang on
+  the jack itself, and their own OVLO pins are grounded.
 * **A series diode at the jack** (SS34). The eFuse stands a reversed input, but only to 21 V below the bus: with
   the bus at 12.6 V from the carrier, a reversed 12 V plug would be 24.6 V below it.
 * **Limits**: 1.25 A from the carrier (2.67 k on ILM), 2.5 A from the jack (1.33 k). The same pin gives 0.18 mA
@@ -2510,7 +2511,7 @@ each against this board. What it changed, each with a check that failed first. E
   range); it never held it, as `docs/INTERFACES.md` used to say.
 - **A 15 V supply in the DC jack could stay locked out.** The overvoltage lockout let go below 13.3 to 14.3 V at the eFuse, a supply
   rings past the trip as it is plugged in, and the label says 11 to 15 V. R357 is 30.1 kohm (34.8 before): out above 16.7 to 17.9 V,
-  back below 15.2 to 16.3 V (`tools/jack_range.py`). The mast feeds' switches stand 18 V.
+  back below 15.2 to 16.3 V (`tools/jack_range.py`). The mast feeds' switches have no lockout: section 19.15.
 - **The FMC's eFuse (U200) had no capacitor at its IN or OUT pin**; the bus's two 22 uF stand 130 mm away beside the other eFuse. C208 (100 nF)
   and C207 (1 uF) are at its pins, as its data sheet asks.
 - **The synthesizers' lock pins drove their LEDs through 1 kohm**, 1.4 mA from a logic output whose data sheet gives no drive at all, on the same wire the expander
@@ -2534,7 +2535,7 @@ each against this board. What it changed, each with a check that failed first. E
   40 ns: the bus runs at 5 MHz at most, and the carrier loop writes its DAC every 6 us (section 16 has what that costs: 11° of phase margin). The FPGA's side of it leaves with DRIVE 4 and SLEW SLOW. The select and latch lines still overshoot for a nanosecond
   or two; nothing counts their edges. The next route: 100 ohm at each output of U402 and U403.
 - **Tracks ran under the grounded metal bodies of the vertical jacks** with solder mask alone between: 54 tracks and vias of 13 nets, PA_EN,
-  SPI_SCLK and MOSI among them. A square of silkscreen ink lies under each body now, a second coat (`tools/shell_ink.py`). The next route is to keep these squares
+  SPI_SCLK and MOSI among them. A square of silkscreen ink lies under each body now, a second coat (`tools/shell_ink.py`), which nobody rates as an insulator: the mask is the insulator (19.15). The next route is to keep these squares
   free of other nets on the jack's face.
 
 What was looked at and left as it is:
@@ -2598,3 +2599,28 @@ had stopped on 732 of 1449. The trims' test came after this count. What passes u
 the fan 80. Nothing of it is a duty cycle but the PA and the fan; the outputs' load comes on top, 0.3 A x duty. With every part at its maximum it is 1172 mA (`sim/budget_max.py`), which can meet
 U200's lowest limit of 1.1 A: the bus would sag, not break. So **the carrier's 12 V is for the bring-up, the DC jack for full use.** Start-up asks for no more than running (estimated by hand): U200
 raises the 66 uF of the bus at 0.2 V/ms, 13 mA; the converters start at 9.4 V and charge about 120 uF each in 1.5 ms, 0.3 and 0.13 A at the bus, while the 5 V loads come 10 ms later.
+
+### 19.15 A review by eye, and why no gate had seen the thin switch nodes (2026-12-24)
+
+A reviewer that had only the files looked at the board, the schematic and both assembly sides: nothing that stops the board, six findings worse than they should be.
+
+- **The switch nodes were 0.10 mm wide where `gen/copper.py` (HEAVY) plans 0.8.** U320.5 and U330.5 reach their coils over the bootstrap capacitor's pad in two pieces of track, 0.6 mm
+  of each free of the pads, with 0.75 and 1.05 A. They are 0.35 mm at the chip and 0.5 mm at the coil now, as wide as the copper round them allows (the pin itself is 0.30 mm).
+  - *How it came about:* the stage that joins near pads laid them first, at its own width, before the stage that knows HEAVY; that stage then found the net joined.
+  - *Why nothing said so:* `tools/rail_drop.py` judges the nets that the model calls supplies, and a switch node is none. It also leaves out tracks under 0.5 mm. The model gave the jack's path no
+    current. So the rule had a table and no check of the finished board against the table.
+  - **`tools/neck_check.py`** is that check: for each net in HEAVY, from its source to each load, the widest strip of copper that gets through (all layers, zones and vias), against the
+    planned width and the load's largest current. On the board as reviewed it found these two and the jack's eFuse. It is a gate of `final_checks.py` with a planted fault in `gate_selftest.py`.
+- **The DC jack's eFuse U350** had one 0.25 mm via and 0.45 mm of 0.15 mm track at its input (1.4 A at most for the module). A pour on the top and two more vias are there now. Its output still leaves by
+  one via: 3V3_A and 5V5_GB_TX leave no place for a second (13 K at 1.4 A by IPC-2221).
+- **The mast feeds are 0.20 mm wide over 28 and 33 mm, where HEAVY plans 0.5.** The eFuses let 0.575 A through at the most: 17 K by IPC-2221's outer curve on 17.5 um of copper, and
+  about 2 K by a hand sum with the ground planes 0.2 mm away. 85 mV of the 12 V is lost. They stay.
+- **A 20 V supply in the DC jack reaches the mast switches.** From the netlist: U1301 and U1351 take JACK_IN, and their OVLO pins are on ground. The module itself locks out and the carrier feeds
+  it, so software could put 19.6 V on RX IN's cable (TX OUT's L1301 is not fitted). Nothing on the board is hurt (28 V parts, 50 V capacitors). An amplifier at the mast would be.
+  `clfmc.py` now refuses a feed unless the module runs from the jack, which is so only from 10 to 17.9 V; simulated both ways (`test_board.py`, feeds_refused). Another program must do the same. Next
+  revision: a divider at each OVLO pin.
+- **Ink is not an insulator anybody rates.** Neither JLCPCB nor the maker of the jacks says anything about it. The solder mask insulates the tracks under the jacks, and BRINGUP
+  section 0 has an ohmmeter check of the thirteen nets.
+- **For the next revision:** three vias under C745 cut a 2.45 mm slot into the ground below the transmit line (at (152.1, 31.8), (152.2, 30.2) and (152.8, 30.0) on the page; about -18 dB, the reviewer's
+  estimate): move each 0.5 mm outward. REF IN's LVDS pair (U650 to U651, 103 and 95 mm) is not laid as a pair: put U651 beside U650.
+- **Notes on the schematic that were wrong** and are mended: the converters' 2.1 MHz, how the TPS7A94's output is set, what FLT_N gathers, the length of the demodulator's pairs.

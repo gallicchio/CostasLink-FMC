@@ -14,7 +14,7 @@ and every check read the same file. Then, in order:
   3. the launches and relief windows in the plotted gerbers (tools/launch_check.py);
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
      the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
-     the rails' DC resistance and drop on the filled board (tools/rail_drop.py);
+     the rails' DC resistance and drop on the filled board (tools/rail_drop.py), and the narrowest place of each heavy net's way (tools/neck_check.py);
   5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); each reference
      clock's edge at the buffer through its line as routed (sim/clk_edge.py: 0.75 V/ns at every corner).
   5b. the synthesizers' loop filters' neighbours (tools/loop_pickup.py) and the LO's step at each logic edge beside
@@ -84,6 +84,8 @@ def main():
     step("the supplies widened into pours on their own layer", [sys.executable, "tools/rail_pours.py", BI.PCB], tail=3)
     # rev A's REVB R1: a track carrying more than its width allows is widened where there is room (rail_drop judges)
     step("narrow tracks under heavy current widened", [sys.executable, "tools/widen_heavy.py", BI.PCB], tail=4)
+    # the switch nodes and the DC jack's path: nets rail_drop does not judge, or judges only at their long tracks (2026-12-24)
+    step("each ampere's way widened where it is too narrow", [sys.executable, "tools/neck_check.py", "--fix", BI.PCB], tail=1)
     # the stack-up, finish, revision and date in the board file, so that the Gerber job file says what is ordered
     step("ink between the jacks' metal bodies and the tracks under them", [sys.executable, "tools/shell_ink.py", BI.PCB], tail=1)
     step("the board file says what is ordered", [sys.executable, "tools/board_facts.py", BI.PCB], tail=1)
@@ -95,6 +97,7 @@ def main():
         if os.path.exists(rep):
             shutil.copy(rep, os.path.join(BI.CHECKS, "drc.json"))        # and its report beside the other checks
     step("no net held together by two shapes' edges", [sys.executable, "tools/thin_joins.py", BI.PCB], tail=8)
+    step("no neck in a way that carries an ampere", [sys.executable, "tools/neck_check.py", BI.PCB], tail=1)
     # the board against the redrawn schematic, part for part and pad for pad (KiCad's own parity)
     step("the board carries what the schematic draws", [sys.executable, "tools/parity_check.py", BI.PCB], tail=12)
     step("no RF net detoured", [sys.executable, "tools/detour_check.py", BI.PCB], tail=3)

@@ -91,7 +91,8 @@ def power(c):
         c.two("R%s5" % k, R("100k"), "3V3_D", "FLT_%s_N" % k)
     c.second_source("U350", "OUT")
     # Locked out above 16.7 to 17.9 V, back below 15.2 to 16.3 V at JACK_IN, which is the jack less D350's 0.25 V or more:
-    # a 15 V supply comes back after the ring of its own plug-in, and the mast switches (18 V) never see more. Until
+    # a 15 V supply comes back after the ring of its own plug-in. The mast switches U1301 and U1351 hang on JACK_IN itself with OVLO grounded: with a wrong
+    # 20 V supply, and the carrier feeding the module, software could put 19.6 V on RX IN's cable (the parts stand it, 28 V). clfmc.py refuses. Until
     # 2026-12-24 this was 34.8 k: out above 14.6 V, back below 13.3 V in the worst case, so that a supply over 13.5 V
     # could stay locked out from the moment it was plugged in, where the label at the jack says 11 to 15 V
     # (tools/jack_range.py, a gate).
