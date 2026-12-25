@@ -12,6 +12,8 @@ Start here, then read the files under "Read first".
 - **(a) Wait for the part.** Digi-Key expects 250 of the IRUNT on 2027-01-11 and 3000 of the IRUNR on 2027-02-01; then a consignment to JLCPCB. No parts before the middle of January (`docs/ORDER_NOTES.md`).
 - **(b) The branch `amplifier-3x3`:** the same chip in its 3 x 3 mm package, 3216 in stock, and with it a 3 dB pad before the demodulator, a bleeder for the transmit antenna, and no foreign tracks under the
   jacks. Routed, and every gate of `tools/final_checks.py` met but C5: the release writes its files with no part short. What it is, what it costs and what is not on it: DESIGN_NOTES 19.16.
+  To take it: `git merge amplifier-3x3`, then `python3 mfg/make_release.py` on the day of the order. It is checked out in `build/wt`; `build/var` is where its gates ran, with the order files of
+  2026-12-24 in `mfg/release/` there.
 
 **What changed on 2026-12-24** is in `docs/DESIGN_NOTES.md` sections 19.12 to 19.18, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
 to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
