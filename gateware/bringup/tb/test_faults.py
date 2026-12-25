@@ -33,6 +33,8 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged .*\(unconnected.*, unconnected  ->  two pins that nothing uses
 ^exchanged U1220\.Ch1[45] and Ch1[34]  ->  three thermistors at one temperature; they part when the PA warms
 ^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
+^open L13(00|50|51)\.  ->  the mast feeds' way past their eFuse: measured by hand at the antenna jack with a load (docs/BRINGUP.md, the row on the DC jack); the transmit side's L1301 is not fitted
+^(R201|R351) (missing|of twice)  ->  the lowest voltage at which an eFuse switches on; without it the pin hangs on 402 k to the supply, and TI allows 350 k and more
 ^open U1220\.\+VA/  ->  the other +VA pin carries the current
 ^(R404|R630|R401|R400|R407|R211|R1006|R1026|R1046|R1301|R1351|R11[0-5][01]|R1400) (missing|of twice)  ->  a pull that counts only while nobody drives the net: from power-on to the program's first word. The two that hold the transmitter off meanwhile, R401 and R211, are measured by hand (docs/BRINGUP.md section 0)
 ^(R205|R355|R1208|R1402) (missing|of twice)  ->  a pull-up on a net that nothing reads

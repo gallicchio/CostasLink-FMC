@@ -9,6 +9,7 @@ one the bitstream is built from; the PC program is the one that will be used at 
 | `sw/clfmc.py` | the PC's program: steps with what was read, what it should be, and on a fault the parts to look at |
 | `sw/clfmc_io.c` | the small program on the carrier's Linux that the PC's starts over ssh. The simulator is compiled from the same file |
 | `zedboard/` | the build for the ZedBoard (Vivado 2024.1, a free licence is enough) |
+| `zcu102/` | the build for the ZCU102, connector J5 (HPC0), VADJ 1.8 V (Vivado 2022.1, with a licence for the xczu9eg) |
 | `sim/` | the simulated board (`board.h`), wired from KiCad's netlist by `prepare.py` |
 | `tb/` | `test_board.py`: does it work, also at the corners. `test_faults.py`: is a wrong board noticed |
 
@@ -27,6 +28,9 @@ clfmc.py --host root@zedboard selftest --load          the module hears itself. 
 clfmc.py --host root@zedboard acceptance --load        a new board: the self-test, then every connector in turn. It says what to plug in
 ```
 
+- **On a ZCU102:** the module on J5, its identity EEPROM written before (`docs/FRU_EEPROM.md`: a blank one gets no VADJ), `build/out/clfmc_zcu102.bit`, and
+  `clfmc.py --host root@zcu102 --base A0000000 --bus mux:1-0075:0 --vadj 1.8 check`. The carrier's Linux reaches the module's I2C through channel 0 of the multiplexer
+  at 0x75 **of I2C bus 1** (UG1182, table 3-24; bus 0 has another at the same address, and its channel 0 holds the carrier's supply monitors). The bitstream is built and in time; it has run on nothing.
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
@@ -41,7 +45,9 @@ gcc -O2 -Wall -o clfmc_io clfmc_io.c                   on the carrier, in the fo
 gateware/bringup/sim/build.sh                          the simulator, into build/bsim (Verilator and g++)
 python3 gateware/bringup/tb/test_board.py              about a minute
 python3 gateware/bringup/tb/test_faults.py -j 5        about 15 minutes; not together with a build. --again FILE runs only what an earlier faults.txt has as not caught
-vivado -mode batch -source gateware/bringup/zedboard/build.tcl          the bitstream, into build/out
+vivado -mode batch -source gateware/bringup/zedboard/build.tcl          the ZedBoard's bitstream, into build/out
+vivado -mode batch -source gateware/bringup/zcu102/build.tcl            the ZCU102's
+python3 tools/pins_vivado.py                                            every line of the module on all five carrier slots, placed, routed and checked: ten minutes
 ```
 
 The build stops at any critical warning. Vivado drops a constraint that it does not understand (here a `foreach`) with such a warning and builds on.
@@ -57,8 +63,8 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 
 ## What it cannot show
 
-- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1134 of 1565 planted faults (2026-12-24, docs/DESIGN_NOTES.md 19.13, with what the
-  others are). `test_faults.py` ends with an error while a missed fault has no written reason; most have none yet.
+- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1223 of 1596 planted faults (2026-12-24, docs/DESIGN_NOTES.md 19.13, with what the
+  others are). 278 of the others have a written reason in `test_faults.py`, which ends with an error while one has none; 75 have none.
 - **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
 - The receiver has thermal noise, and the oscillators a random starting phase and error (`BSIM_SEED=n`; 24 seeds passed). No phase noise, no quadrature error, no harmonics, no reflections. The radio levels are the data sheets' typical gains.
 - The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).

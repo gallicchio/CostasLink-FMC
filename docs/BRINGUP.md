@@ -47,9 +47,14 @@ spectrum analyser and a signal generator.
 - **The five resistors that set the voltages for everything behind them stand there, and are soldered**: R320 and R321 (143.7 and 144.8, 25.5), R330 and R331
   (143.7 and 144.8, 39.5), R340 (back, 32, 19.2) with R341 (32.5, 19.7). A missing R321, or R320 with a wrong value, puts up to 12 V on the 5.5 V rail and
   destroys what hangs on it before any program can see it (simulated, DESIGN_NOTES.md 19.13).
+  Look also at R323 (143.6, 31.9) and R333 (back, 139.9, 41.3), 14.7 k each: they divide the supply for the enable pins of U320 and U330. With one missing, the pin gets
+  the whole 12 V through 100 k; it bears 6 V. The rails come up as usual, so no program sees it.
+- **Three more to look at or measure**, for the transmitter: R772, 1 k (146.5, 1.6), holds the power amplifier's bias pin at 1.8 V, and without it the pin goes over its
+  2.0 V. R211 (149.5, 14.2) reads 100 k to ground and R401 (back, 15.2, 4.1) 2.2 k: they keep the amplifier's supply and the modulator off until the gateware
+  speaks, and no program can see them missing.
 - **The tracks under the jacks.** Thirteen of the vertical jacks are flat, grounded metal squares that stand on the board, and signals pass below some of them. The
   solder mask insulates them. The ink printed over it is a second coat that nobody rates, neither JLCPCB nor the jack's maker (searched 2026-12-24). So measure each
-  to ground at the pin named, power off: none may read under 10 ohm, and the two boards must agree. MOSI U620.7, SPI_SCLK U910.45, PA_EN R211.1 (149.0, 14.2), LE_ATT_TX
+  to ground at the pin named, power off: none may read under 10 ohm, and the two boards must agree. MOSI U620.7, SPI_SCLK U910.45, PA_EN R211.1 (149.0, 14.2; it reads R211's 100 k), LE_ATT_TX
   U750.16, LOOP_HOLD_M U638.6, CS_SYN_RX_N U402.15, TRIM_QP U932.4, IN0_TDIV U1001.3, IN2_TDIV U1021.3, ADC_D8 U910.39, ADC_D11 U910.42, and under the two
   right-angle jacks ST_LINE R801.1 (159.0, 60.6) and REFIN_TAP R650.2. A scratch there stops a function and damages nothing: all are logic or small signals.
 - **The identity EEPROM** before the board first goes on a ZCU102: a blank one gets 0 V of VADJ there

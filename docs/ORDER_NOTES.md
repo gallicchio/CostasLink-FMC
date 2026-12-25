@@ -76,7 +76,7 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
     or three times a week.
   - *JLCPCB's pre-order*: paid in advance, up to 18 days without asking, not to be cancelled after the quotation.
   - **With IRUNT the BOM's line must say so**: its code C2876395 in the place of C2057378, by an entry in `mfg/stand_ins.json` before the release is written. Otherwise JLCPCB looks for the other reel.
-  - The third way, the 3 x 3 mm package on a changed layout, is DESIGN_NOTES 19.16.
+  - **The third way needs no waiting:** the branch `amplifier-3x3` carries the same chip in its 3 x 3 mm package, which is in stock (DESIGN_NOTES 19.16). Its release is written, with no part short.
 - **Thin on 2026-12-24, 17:28** (free / needed for two boards): ADL5380 3 / 2, balun HHM1907B1 6 / 5, TLV3801 35 / 34, YC124-FR-0768RL 31 / 20. Buying these first with the THS4541 is
   cheap insurance: the board cannot be built without the first three.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.

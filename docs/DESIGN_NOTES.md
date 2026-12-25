@@ -2585,6 +2585,19 @@ had stopped on 732 of 1449. The trims' test came after this count. What passes u
 - the radio's matching coils and one leg of a synthesizer's output: a few dB that the wide limits of a first test let through;
 - LEDs, which an eye has to see.
 
+**The same evening, a second round.** The simulated supplies now follow their dividers, the loops their own resistors, the self-test's path R801 and the power amplifier's bias its two resistors; the acceptance
+run got tests for the trims, the lamps and the thermistors, and nineteen more kinds of miss have a written reason, each true for that fault. **Of 1596 faults the run stops on 1223; 278 have a reason; 20 only the simulated board
+sees; 75 pass unnoticed without one.** The count joins runs: a fault that an earlier program had caught was not tried again on the last one. The simulated board's own 29 tests and 24 starting phases pass on the last one.
+
+What the round changed for the bench: a missing R323 or R333 puts 12 V on an enable pin that bears 6 V, and no program notices; BRINGUP now has both among the parts to look at before power. The 75:
+
+- 16 resistors of 68.1 ohm at the transmit modulator, of twice the value: the limits of 0.12 let them through (0.08 might not; not tried);
+- 21 neighbours exchanged in the wiring, most at a regulator's enable, "good" and output-setting pins: mistakes of a schematic, which a reader checked there, and not of an assembly;
+- the 50 ohm terminations of REF IN (Q650, R651, P03 of U1202) and of the seven trigger inputs (24.9 ohm of twice the value): no run measures them;
+- the coils to ground on three radio lines; the direction pins of U405 and U407 open, which may work or not from day to day.
+
+Read, not run: none of the 75 looks able to destroy a part.
+
 ### 19.14 Five doubts of the netlist's reader, settled (2026-12-24)
 
 | doubt | read | verdict |
@@ -2653,7 +2666,7 @@ U403:** no room without a wide re-route. Nor are the three vias under C745 (19.1
 | KiCad's rule check | 0 errors, 0 open links | 0 errors, 0 open links |
 | the release | **refused: THS4541IRUNR, 0 free, 4 needed** | passes: 0 codes short for two boards, 126 parts land on JLCPCB's drawings |
 | the chains whole (C5) | receive 1.9 dB short of the maker's circuits at 5.25 GHz, transmit 3.2 dB at 5.1 GHz: accepted long ago | receive 4.9 dB, of which 3.0 dB are the pad; transmit the same |
-| heavy nets (`neck_check`) | 48 ways, 0 too narrow | the same |
+| every net of power (`neck_check`, 19.18) | 48 ways of the 13 heavy nets and 184 of 58 others, 0 too narrow | 48 and 190, 0 too narrow |
 | supplies (`rail_drop`) | 166 chips, 0 over 250 mOhm or 40 mV | the same |
 | antenna and other launches | 17 launches, 96 windows in the ground as designed | 17 and 100 |
 | the turnaround's copper | 1.83 ns | 1.82 ns |

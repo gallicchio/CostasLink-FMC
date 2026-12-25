@@ -2,43 +2,55 @@
 
 Start here, then read the files under "Read first".
 
-## The state on 2026-12-24 (a sub-agent of the big-plans session, for Jason)
+## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 
-**The board cannot be ordered today, for one reason: the THS4541IRUNR (U860, U870) is out of stock at JLCPCB (0 free, 4 needed).** Every gate of
+**The board in `hardware/` cannot be ordered today, for one reason: the THS4541IRUNR (U860, U870) is out of stock at JLCPCB (0 free, 4 needed).** Every gate of
 `tools/final_checks.py` is met but that line of the release and C5 (accepted long ago). That the board had not been ordered was assumed: nothing here says it was.
 
-- **What changed** is in `docs/DESIGN_NOTES.md` section 19.12, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
-  to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
-  - the antenna jacks' launch solved again and mended: 17 dB before, 29 with a strip of In1 at the edge;
-  - the analog fallback loop could not lock (no zero): R632, R633, R635, R636;
-  - the serial clock could be counted twice: R405, R406;
-  - a 15 V supply could stay locked out: R357; the FMC eFuse had no capacitors: C207, C208;
-  - the converters' coils saturated below the chips' limit: L320, L330;
-  - three thin joints in supplies; tracks under the jacks' metal bodies; paste on hand-soldered lands; a job file with a wrong stack-up and no finish.
-- **Six parts were added to the routed board by `tools/add_parts.py`**, no new route. The gates run it first; on this board it finds its parts there and does nothing.
-- **New gates:** `sim/lock/analog_loop.py`, `tools/jack_range.py`, `tools/coil_limit.py`, `sim/slow_lines.py`, `tools/shell_ink.py`, `tools/board_facts.py`, `tools/ground_check.py`,
-  `tools/etch_check.py`, `tools/check_order_notes.py` (inside the release). `tools/launch_check.py` reads the strip in the Gerbers.
-- **Try a change on a copy:** `python3 tools/trial_checks.py` runs every gate in `build/trial`; `--install` brings that board and release into `hardware/` and `mfg/release/`
-  when nothing but the known two is unmet.
+**Two ways out, for Jason to choose:**
+
+- **(a) Wait for the part.** Digi-Key expects 250 of the IRUNT on 2027-01-11 and 3000 of the IRUNR on 2027-02-01; then a consignment to JLCPCB. No parts before the middle of January (`docs/ORDER_NOTES.md`).
+- **(b) The branch `amplifier-3x3`:** the same chip in its 3 x 3 mm package, 3216 in stock, and with it a 3 dB pad before the demodulator, a bleeder for the transmit antenna, and no foreign tracks under the
+  jacks. Routed, and every gate of `tools/final_checks.py` met but C5: the release writes its files with no part short. What it is, what it costs and what is not on it: DESIGN_NOTES 19.16.
+
+**What changed on 2026-12-24** is in `docs/DESIGN_NOTES.md` sections 19.12 to 19.18, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
+to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
+
+- the antenna jacks' launch solved again and mended: 17 dB before, 29 with a strip of In1 at the edge;
+- the analog fallback loop could not lock (no zero): R632, R633, R635, R636;
+- the serial clock could be counted twice: R405, R406;
+- a 15 V supply could stay locked out: R357; the FMC eFuse had no capacitors: C207, C208;
+- the converters' coils saturated below the chips' limit: L320, L330;
+- the converters' switch nodes were 0.10 mm wide for 1 A, the jack's eFuse hung on one via: widened (19.15);
+- the mast feeds between their two coils (0.10 mm for 0.575 A), the trigger drivers' supply and the charge pump's capacitor: widened (19.18);
+- three thin joints in supplies; tracks under the jacks' metal bodies; paste on hand-soldered lands; a job file with a wrong stack-up and no finish.
+
+**Six parts were added to the routed board by `tools/add_parts.py`**, no new route. The gates run it first; on this board it finds its parts there and does nothing.
+
+**New gates:** `sim/lock/analog_loop.py`, `tools/jack_range.py`, `tools/coil_limit.py`, `sim/slow_lines.py`, `tools/shell_ink.py`, `tools/board_facts.py`, `tools/ground_check.py`,
+`tools/etch_check.py`, `tools/check_order_notes.py` (inside the release), `tools/neck_check.py` (every net that touches a power part, against its current; a net without a current or a written reason fails). `tools/launch_check.py` reads the
+strip in the Gerbers. Not a gate, needs Vivado: `tools/pins_vivado.py`, the module's lines on all five carrier slots, all passing.
+
+**Try a change on a copy:** `python3 tools/trial_checks.py` runs every gate in `build/trial`; `--install` brings that board and release into `hardware/` and `mfg/release/`
+when nothing but the known two is unmet. Do not stop `final_checks.py` in the middle: it works in the generator's frame and moves the board back to its page at the end.
 
 What waits for Jason:
 
-1. **The THS4541:** a pre-order or global sourcing at JLCPCB, or consigned parts (`docs/ORDER_NOTES.md`). Buy the ADL5380, the balun HHM1907B1 and the TLV3801 with it: 3, 6 and 35 are left for the 2, 5 and
+1. **(a) or (b)** above. Either way buy the ADL5380, the balun HHM1907B1 and the TLV3801 at once: 3, 6 and 35 are left for the 2, 5 and
    34 needed. For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
 2. **Four Amphenol 132322 jacks**, bought elsewhere and soldered by hand; JLCPCB has one. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
 3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`): the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
    The order's estimate with both stand-ins: $1,880 to $2,150 delivered for five boards, two of them assembled (`mfg/cost_estimate.py`, asked 2026-12-24; scaled from another
    board's cart, not a quotation).
-4. **The licence for the band**, and Vivado's for a ZC706 or ZCU102 (the ZedBoard's part is in the free edition).
+4. **The licence for the band.** (Vivado's is there since 2026-12-24: 2022.1 on `bell`, for software up to 2024.05, builds for the ZC706's and the ZCU102's parts.)
 
-For the next revision (a new route): 100 ohm at each output of U402 and U403; 100 kohm from MTX_RF to ground; a 3 dB pad between C833 and T850; 47 uF of electrolytic beside C350; no
-track of another net under the vertical jacks on their face; the THS4541 in its 3 x 3 mm package, of which JLCPCB has thousands.
+For the next revision (a new route), beyond what (b) has: 100 ohm at each output of U402 and U403; 47 uF of electrolytic beside C350; a divider at the OVLO pins of the mast switches U1301 and U1351, which a
+20 V supply passes today (`clfmc.py` refuses the feeds then); U651 beside U650, so that REF IN's pair is a pair; the three vias under C745 each 0.5 mm outward.
 
-**The bring-up gateware, the PC program and a board simulated from KiCad's netlist exist since the evening of 2026-12-24:** `gateware/bringup/README.md` (how to run them, what they cannot show).
-The ZedBoard's bitstream builds with its timing met. `tb/test_board.py` is the test that it works, `tb/test_faults.py` the one that a wrong board is noticed. Run both after any change of
-the netlist, of `rtl/`, `sw/` or `sim/`; never build the simulator while the sweep runs.
-Of 1565 planted faults the acceptance run stops on 1134 (DESIGN_NOTES 19.13). Next there: compute the simulated regulators' voltages from their dividers; write the reasons for what cannot be
-seen into `KNOWN` of `tb/test_faults.py`; tighten the limits of the radio's levels; noise and a random phase in the simulated board; the pins of the other four carriers in Vivado.
+**The bring-up gateware, the PC program and a board simulated from KiCad's netlist** are in `gateware/bringup/` (its README: how to run them, what they cannot show).
+Bitstreams build in time for the ZedBoard and, since tonight, the ZCU102 (J5). `tb/test_board.py` is the test that it works, `tb/test_faults.py` the one that a wrong board is noticed. Run both after any
+change of the netlist, of `rtl/`, `sw/` or `sim/`; never build the simulator while the sweep runs. The acceptance run stops on 1223 of 1596 planted
+faults, 278 have a written reason, 75 have none yet (listed by kind in DESIGN_NOTES 19.13): the sweep ends with an error until they do.
 
 ## Where to pick up (paused 2026-12-20)
 
