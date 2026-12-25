@@ -1662,9 +1662,8 @@ def end_launch(R, board, B, fp):
     ref = fp.GetReference()
     clear = [(0.0, -hw0), (x_pad, -hw0), (x_tap, -hw1), (x_tap, hw1), (x_pad, hw0), (0.0, hw0)]
     rule_area([pcbnew.F_Cu], clear, "launch clearance " + ref)
-    lay = RT._ID
     void = [(0.0, -LG.VOID_W / 2), (-LG.VOID_LEN, -LG.VOID_W / 2), (-LG.VOID_LEN, LG.VOID_W / 2), (0.0, LG.VOID_W / 2)]
-    rule_area([lay[l] for l in LG.VOID_LAYERS], void, "launch void " + ref, tracks=True, vias=True)
+    launch_voids(board, fp)
     # the router: other nets off the clearance on the top, off the void on the router's inner layers, no via in it
     xs = [T(*q)[0] for q in clear + void]
     ys = [T(*q)[1] for q in clear + void]
@@ -1682,6 +1681,38 @@ def end_launch(R, board, B, fp):
         for gx in LG.GND_VIAS_X:
             R.via("GND", *T(-gx, sy * LG.PITCH))
     return 1
+
+
+def launch_voids(board, fp):
+    """The planes' void under an end launch's centre pad: one rule area on every layer whose void begins at the board's
+    edge, and one on each layer that keeps a strip of ground there (LG.STRIP_TO). Shared with tools/post_fixups.py,
+    which draws them again on a routed board. Returns how many areas it drew."""
+    import launch_geom as LG
+    o, th = fp.GetPosition(), math.radians(fp.GetOrientationDegrees())
+    starts = {}
+    for layer in LG.VOID_LAYERS:
+        starts.setdefault(LG.STRIP_TO.get(layer, 0.0), []).append(layer)
+    for x0, layers in sorted(starts.items()):
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowZoneFills(True)
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowFootprints(False)
+        ls = pcbnew.LSET()
+        for layer in layers:
+            ls.AddLayer(board.GetLayerID(layer))
+        z.SetLayerSet(ls)
+        ol = z.Outline()
+        ol.NewOutline()
+        for lx, ly in [(-x0, -LG.VOID_W / 2), (-LG.VOID_LEN, -LG.VOID_W / 2), (-LG.VOID_LEN, LG.VOID_W / 2),
+                       (-x0, LG.VOID_W / 2)]:
+            ol.Append(o.x + pcbnew.FromMM(lx * math.cos(th) + ly * math.sin(th)),
+                      o.y + pcbnew.FromMM(ly * math.cos(th) - lx * math.sin(th)))
+        z.SetZoneName("launch void %s%s" % (fp.GetReference(), "" if not x0 else " from %.2f" % x0))
+        board.Add(z)
+    return len(starts)
 
 
 def taper_copper(board, net, pts):

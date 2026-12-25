@@ -1,41 +1,39 @@
-# Handoff: where rev B stands, for the next agent (2026-12-20)
+# Handoff: where rev B stands, for the next agent (2026-12-24)
 
 Start here, then read the files under "Read first".
 
-## To fix before the order: the antenna jacks' launch (written 2026-12-23 from BenchRF, on Jason's word)
+## The state on 2026-12-24 (a sub-agent of the big-plans session, for Jason)
 
-**J1300 and J1350 very probably reflect about twice what this repository says: near 17 to 19 dB of return loss at 5 to 6 GHz, not 23.1.** This was
-found on another board of Jason's, BenchRF (`~/pcbs/BenchRF`), which has the same jack and took its launch from here. Nothing in this design has
-been changed yet, and this board's own launch has not been solved again.
+**The board cannot be ordered today, for one reason: the THS4541IRUNR (U860, U870) is out of stock at JLCPCB (0 free, 4 needed).** Every gate of
+`tools/final_checks.py` is met but that line of the release and C5 (accepted long ago). That the board had not been ordered was assumed: nothing here says it was.
 
-- **What is known of this board:** its launch has the same geometry. Read off the filled planes of `hardware/CostasLink-FMC.kicad_pcb`: at both jacks In1
-  to In6 are open from the edge to 4.25 mm, and all planes stop 0.30 mm short of the edge. The 23.1 dB is from `sim/launch/endlaunch.py`, the script whose
-  copy gave BenchRF 22.5 dB.
-- **What went wrong there:** on that script's mesh the line came out at 53 to 55 ohm, and this error hid part of the launch's own reflection. Against a true
-  50 ohm the same launch gave 18.7 dB at 5 GHz and 16.7 at 6 (17.0 on a finer mesh).
-- **The cause:** the planes reach the jack's flange only through its legs, about 0.35 nH in series at the edge.
-- **The cure there:** a strip of In1's ground left across the void at the edge, 0.30 to 0.55 mm from it. With it, 28 dB or better from 1 to 6 GHz on two
-  meshes. All of this is computed, not measured. The strip's width matters: to 0.75 mm it is 20 dB.
-- **What is not known:** the right width here. In1 lies as deep (0.21 mm of 7628), but the board has eight layers and a 0.30 mm line where BenchRF
-  has six and 0.32. So solve it before setting it.
-- **The strip is good only below about 9 GHz, and this board transmits at 5 to 6: its second harmonic is at 10 to 12.** On BenchRF's stack the launch with the
-  strip gives 21 dB at 8 GHz, 16 at 9 and 12 at 10, where without it there are 14 to 15, 14 and 14. On another board of Jason's a like strip was nearly a short at 12 GHz: it resonates
-  between the ground vias at its ends. So decide whether it matters here what the jack does to the transmitter's harmonics.
-- **How bad it is:** it does not stop the board from working. 17 dB is 2 % of the power, 0.1 dB, and still inside the solve's own 15 dB mark. But the time
-  transfer's error is made of reflections, and the cure moves no track.
+- **What changed** is in `docs/DESIGN_NOTES.md` section 19.12, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
+  to ai-pcb-design since 2026-12-22 against this board (509 rows). In short:
+  - the antenna jacks' launch solved again and mended: 17 dB before, 29 with a strip of In1 at the edge;
+  - the analog fallback loop could not lock (no zero): R632, R633, R635, R636;
+  - the serial clock could be counted twice: R405, R406;
+  - a 15 V supply could stay locked out: R357; the FMC eFuse had no capacitors: C207, C208;
+  - the converters' coils saturated below the chips' limit: L320, L330;
+  - three thin joints in supplies; tracks under the jacks' metal bodies; paste on hand-soldered lands; a job file with a wrong stack-up and no finish.
+- **Six parts were added to the routed board by `tools/add_parts.py`**, no new route. The gates run it first; on this board it finds its parts there and does nothing.
+- **New gates:** `sim/lock/analog_loop.py`, `tools/jack_range.py`, `tools/coil_limit.py`, `sim/slow_lines.py`, `tools/shell_ink.py`, `tools/board_facts.py`, `tools/ground_check.py`,
+  `tools/etch_check.py`, `tools/check_order_notes.py` (inside the release). `tools/launch_check.py` reads the strip in the Gerbers.
+- **Try a change on a copy:** `python3 tools/trial_checks.py` runs every gate in `build/trial`; `--install` brings that board and release into `hardware/` and `mfg/release/`
+  when nothing but the known two is unmet.
 
-What to do:
+What waits for Jason:
 
-1. **Ask Jason whether the board was ordered** (below). If it was: tell him, measure both jacks' return loss at bring-up, and keep the cure for the next revision.
-2. **Solve this launch, as it is and with the strip,** at two mesh densities, with the line's impedance read off the model and the result in 50 ohm, up to 12 GHz. BenchRF's
-   `sim/field/` does it (`proof.py`, `launch(strip="1", strip_to=0.55)`; `NOTES.md`, finding 1); it needs this board's stack and line.
-3. **Set it:** in `end_launch()` of `gen/copper.py` let In1's rule area begin at the solved distance from the edge and the other layers' at the edge, as BenchRF does
-   with `STRIP_TO` in its `gen/launch_geom.py`. No track or via moves, so change the two rule areas in the routed board and fill the zones again: a new route is not needed.
-4. **Read the strip's width back** from the filled In1 at both jacks (a strip under the zone's least width is left out without a word), then run `tools/final_checks.py`.
-5. **Correct the 23.1 dB** in `README.md`, `docs/DESIGN_NOTES.md`, `docs/readme_figures.py`, `gen/launch_geom.py` and `design-reviews/DESIGN_REVIEW_PROMPT.md`, and give
-   `sim/aslaid/cascade.py` the new solve.
+1. **The THS4541:** a pre-order or global sourcing at JLCPCB, or consigned parts (`docs/ORDER_NOTES.md`). Buy the ADL5380, the balun HHM1907B1 and the TLV3801 with it: 3, 6 and 35 are left for the 2, 5 and
+   34 needed. For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
+2. **Four Amphenol 132322 jacks**, bought elsewhere and soldered by hand; JLCPCB has one. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
+3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`): the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
+4. **The licence for the band**, and Vivado's for a ZC706 or ZCU102 (the ZedBoard's part is in the free edition).
 
-The rule is in ai-pcb-design, `guide/rf/lines-launches-and-layout.md`. Take this section out when it is done.
+For the next revision (a new route): 100 ohm at each output of U402 and U403; 100 kohm from MTX_RF to ground; a 3 dB pad between C833 and T850; 47 uF of electrolytic beside C350; no
+track of another net under the vertical jacks on their face; the THS4541 in its 3 x 3 mm package, of which JLCPCB has thousands.
+
+**The largest open piece:** there is no bring-up gateware, no program for the PC and no simulated board wired from KiCad's netlist. RabbitEars and ECP5-white-rabbit have them; the rows FW, BRG and
+part of SIM and VER of the rule table say what is asked. One trap already known: the TCA6408A and TCA9555 wake with every output high, so the value is written before the direction, or PA_EN rises.
 
 ## Where to pick up (paused 2026-12-20)
 
@@ -94,7 +92,7 @@ The rule is in ai-pcb-design, `guide/rf/lines-launches-and-layout.md`. Take this
    - It replaced `~/OpticsPCBs/CLAUDE_PCB.md` on 2026-12-22. Its `LEGACY.md` says where each old section went.
    - New lessons go into it, as its `MAINTAINING.md` says. It is public.
 2. `CLAUDE_CODE_CHAT.md`: every one of Jason's prompts, verbatim, with notes on each response. The last entries are
-   Prompts 110 to 114 (time transfer).
+   Prompts 110 to 118.
 3. `PLAN.md` (the specification), `docs/DESIGN_NOTES.md` section 19 (rev B; 19.6 to 19.8 are the latest),
    `docs/SIMULATION_PLAN.md`, `docs/ORDER_NOTES.md` (the order's options and what to check before paying),
    `docs/TIME_TRANSFER.md` (two-way time transfer with a pair, simulated: Prompt 110),
@@ -128,7 +126,8 @@ The rule is in ai-pcb-design, `guide/rf/lines-launches-and-layout.md`. Take this
 | job | command | time |
 |---|---|---|
 | the model, its rules, the fault tests, the schematic drawn and read back | `python3 build.py` | minutes |
-| every release gate on the shipped board, summarised at the end | `python3 tools/final_checks.py` | about 8 min |
+| every release gate on a copy, then into place | `python3 tools/trial_checks.py`, then the same with `--install` | about 10 min |
+| every release gate on the shipped board, in place | `python3 tools/final_checks.py` | about 8 min |
 | the same on a trial board (copies it into `hardware/` first) | `python3 tools/final_checks.py build/<trial>/CostasLink-FMC.kicad_pcb` | about 8 min |
 | a planning-only board (placement and planned copper; run before every long route) | `COSTASLINK_PLANNED=1 COSTASLINK_OUT=build/<name> python3 gen/board.py` | minutes |
 | a full route from scratch | `COSTASLINK_OUT=build/<name> nice -n 19 ionice -c 3 python3 gen/board.py` | about 3 h at 168 mm (1 h at 120) |
@@ -235,7 +234,7 @@ The rule is in ai-pcb-design, `guide/rf/lines-launches-and-layout.md`. Take this
 
 ## Before the order (from `docs/ORDER_NOTES.md`)
 
-- First the antenna jacks' launch: the section at the top of this file.
+- First the parts that are short: the section at the top of this file.
 - Run `tools/final_checks.py` once more on the day. It also refreshes the release's stock check, in
   `mfg/release/CODE_CHECK.txt`.
 - Open the Gerbers in a viewer and look at them layer by layer. Check `PLACEMENT_CHECKS.txt` against JLCPCB's

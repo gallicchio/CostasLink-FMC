@@ -11,7 +11,7 @@ antenna jack, through the PE43711, the PMA3-83LN+ driver, the PMA3-83MP+ and the
 
 The amplifiers' files were measured on the makers' test boards, chokes and blocks fitted, so both the as-laid chain
 and the reference count the chokes twice; the difference between the two is the board's. The jack's launch is one
-block in both (sim/launch/endlaunch.py's solve when it is there, else rev A's lumped launch), so it cancels in the
+block in both (sim/field/launch.py's solve; the older sim/launch/endlaunch.py's, or rev A's lumped launch, without it), so it cancels in the
 difference and is reported on its own.
 
 The reference has, before each stage, a matched 50 ohm line as long as the board's pin-to-pin run (0.034 dB/mm at
@@ -56,8 +56,15 @@ _EL = None
 
 
 def launch_block():
-    """(Y(f) of the 2-port coax -> line, a description). The best of sim/launch/el_*.npz by worst |S11| 4.9-6.0 GHz."""
+    """(Y(f) of the 2-port coax -> line, a description). The launch as it is on the board, In1's strip at the edge
+    included, on the finer mesh and in true 50 ohm (sim/field/launch.py keep, 2026-12-24); without that file the best of
+    the older sim/launch/el_*.npz by worst |S11| 4.9-6.0 GHz, whose dB are too good."""
     global _EL
+    kept = os.path.join(ROOT, "sim", "field", "launch_solved.npz")
+    if _EL is None and os.path.exists(kept) and LG.STRIP_TO:
+        d = np.load(kept)
+        core = (d["f"] >= 4.9e9) & (d["f"] <= 6.0e9)
+        _EL = (float(20 * np.log10(np.abs(d["strip_s11"][core])).max()), kept, d["f"], d["strip_s11"], d["strip_s21"])
     if _EL is None:
         best = None
         for path in glob.glob(os.path.join(ROOT, "sim", "launch", "el_*.npz")):

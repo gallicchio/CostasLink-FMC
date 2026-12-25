@@ -3,8 +3,14 @@
 
     python3 mfg/make_release.py
 
-Writes mfg/release/CostasLink-FMC_revB_{gerbers.zip, bom.csv, cpl.csv}, PLACEMENT_CHECKS.txt and a copy of
-docs/ORDER_NOTES.md (the options to set on the order page).
+Writes mfg/release/CostasLink-FMC_revB_{gerbers.zip, bom.csv, cpl.csv}, FABRICATION_NOTES.txt (what to select on JLCPCB's
+order page, line by line in its own order: mfg/order_form.py), IMPEDANCE_TABLE.txt (also in the zip),
+PLACEMENT_CHECKS.txt, JACKS_BY_HAND.txt and a copy of docs/ORDER_NOTES.md (why each option is set so).
+
+**It fails** (exit 1, the files written for a look) when JLCPCB is short of a part for two boards, asked within the hour:
+a part with a stand-in (mfg/stand_ins.json) is then ordered as the stand-in, and only a part without one is a failure.
+Also when FABRICATION_NOTES.txt does not follow the form or a remark is over 200 characters (tools/check_order_notes.py),
+and when the Gerber job file's stack-up, finish or revision is not the order's (tools/board_facts.py).
 Each part's LCSC code: a chip's from its definition (gen/parts/*.json), a passive's from gen/passives.json (chosen by
 JLCPCB's stock and the voltage it sees, build/passives_needed.json). The CPL's rotations go through mfg/jlc_rotation.py
 (vendored from DroneChirp-ECP5: corrections read off JLCPCB's own placement preview on earlier boards); every part
@@ -18,6 +24,7 @@ stock for two boards (CODE_CHECK.txt). A failure prints FAIL and the release exi
 """
 import collections
 import csv
+import datetime
 import json
 import os
 import re
@@ -34,6 +41,10 @@ import board_info as BI                                                 # noqa: 
 import jlc_rotation                                                     # noqa: E402
 import footprint_check as FC                                            # noqa: E402
 import release_checks as RC                                             # noqa: E402
+import jlc_api                                                          # noqa: E402
+import board_facts                                                      # noqa: E402
+import check_order_notes                                                # noqa: E402
+import order_form as OF                                                 # noqa: E402
 
 OUT = os.path.join(ROOT, "mfg", "release")
 import stack as ST                                                      # noqa: E402
@@ -57,8 +68,77 @@ def parts():
                 if key in pas:
                     lcsc, mpn = pas[key]["lcsc"], pas[key]["mpn"]
                     break
-        out[ref] = dict(value=p["value"], fp=p["fp"], lcsc=lcsc, mpn=mpn, dnp=p["dnp"])
+        hand = BI.JACKS_BY_HAND and "EndLaunch" in p["fp"]
+        # by hand: in the design and on nobody's list here, like a part not fitted
+        out[ref] = dict(value=p["value"], fp=p["fp"], lcsc=lcsc, mpn=mpn, dnp=p["dnp"] or hand, hand=hand and not p["dnp"])
     return out
+
+
+def supply(P):
+    """Asks JLCPCB for every code of this hour, puts a stand-in (mfg/stand_ins.json) in the place of a first choice that
+    is short for RC.BOARDS boards, and returns (short, stand-ins used, thin), each a list of lines."""
+    twins = {k: v for k, v in json.load(open(os.path.join(HERE, "stand_ins.json"), encoding="utf-8")).items() if k != "_"}
+    fitted = {r: p for r, p in P.items() if not p["dnp"] and p["lcsc"]}
+    jlc_api.fresh({p["lcsc"] for p in fitted.values()} | {t["code"] for t in twins.values()})
+
+    def look(code, n):
+        part, ts = jlc_api.by_code(code)
+        if part is None:
+            return 0, RC.BOARDS * n, "", ""
+        return jlc_api.free(part), jlc_api.order_qty(part, RC.BOARDS * n), part.get("componentModelEn") or "", ts[:16].replace("T", " ")
+    short, used, thin = [], [], []
+    for code, n in sorted(collections.Counter(p["lcsc"] for p in fitted.values()).items()):
+        refs = [r for r in sorted(fitted, key=lambda r: (len(r), r)) if fitted[r]["lcsc"] == code]
+        free, buy, name, ts = look(code, n)
+        where = "%s%s" % (", ".join(refs[:6]), " ..." if len(refs) > 6 else "")
+        t = twins.get(code)
+        if free < buy and t:
+            tfree, tbuy, tname, tts = look(t["code"], n)
+            if tfree >= tbuy:
+                for r in refs:
+                    P[r].update(lcsc=t["code"], mpn=t["mpn"], value=t["value"])
+                used.append("%s %s in the place of %s %s (%d free, %d to buy) on %s: %d free, %d to buy. Not the same: %s" % (
+                    t["code"], t["mpn"], code, name, free, buy, where, tfree, tbuy, t["differs"]))
+                continue
+        line = "%s %s (%s): %d free, %d to buy (asked %s)" % (code, name, where, free, buy, ts)
+        if free < buy:
+            short.append(line)
+        elif free < 3 * buy:
+            thin.append(line + (": a stand-in is ready, %s %s" % (t["code"], t["mpn"]) if t else ""))
+    return short, used, thin
+
+
+def notes(B, P, rows, supplied, gerbers, zpath):
+    """FABRICATION_NOTES.txt: what is wrong first, then the order page line by line, then what the order buys."""
+    short, used, thin = supplied
+    old = sorted(f for f in os.listdir(OUT) if BI.NAME in f and TAG not in f)
+    n = collections.Counter(p["lcsc"] for p in P.values() if not p["dnp"])
+    top = [(c, w, n[c] * RC.BOARDS) for c, w in (("C5445183", "the power amplifier"), ("C579152", "the demodulator"),
+                                                ("C3658765", "the comparator")) if n[c]]
+    N = ["%s rev %s: the order at JLCPCB (written %s; design date %s)" % (BI.NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), ""]
+    if short:
+        N += ["STOP. JLCPCB cannot fill this order for %d boards:" % RC.BOARDS] + ["  " + t for t in short]
+        N += OF.wrap("  Each is bought first, in a parts order of its own (Parts Manager, Order Parts: pre-order or global sourcing), and the boards "
+                     "are ordered when it lies in their warehouse. docs/ORDER_NOTES.md, 'If a part runs out before the order'.") + [""]
+    if used:
+        N += ["STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):"]
+        for t in used:
+            N += OF.wrap("  " + t)
+        N += [""]
+    if BI.JACKS_BY_HAND:
+        N += OF.wrap("%s ARE NOT IN THIS ORDER: Amphenol RF 132322, %d for %d boards, bought elsewhere and soldered by hand (JACKS_BY_HAND.txt). "
+                     "JLCPCB leaves them off." % (" and ".join(B.jacks), len(B.jacks) * RC.BOARDS, RC.BOARDS)) + [""]
+    N += ["Upload these three and nothing else: %s_gerbers.zip, %s_bom.csv, %s_cpl.csv." % (TAG, TAG, TAG)]
+    if old:
+        N += ["NOT these, which are another revision's and stay here as a record: " + ", ".join(old) + "."]
+    N += [""] + OF.lines(B, 5, RC.BOARDS) + OF.after(B, len({k[2] for k in rows}), RC.BOARDS, top)
+    N += ["STOCK for %d boards, asked within the hour: %s. Thin (less than three times what this order buys):" % (
+        RC.BOARDS, "%d SHORT, see the top" % len(short) if short else "enough of every part")]
+    N += ["  " + t for t in thin] or ["  none"]
+    N += ["", "Files in the zip: " + ", ".join(gerbers) + "."]
+    bad, unsure = check_order_notes.check("\n".join(N), zipfile.ZipFile(zpath).namelist())
+    open(os.path.join(OUT, "FABRICATION_NOTES.txt"), "w", encoding="utf-8").write("\n".join(N) + "\n")
+    return ["FABRICATION_NOTES.txt does not follow JLCPCB's form: " + x for x in bad + unsure]
 
 
 def main():
@@ -70,11 +150,17 @@ def main():
     kienv.run_cli(["pcb", "export", "gerbers", "--layers", LAYERS, "--use-drill-file-origin", "-o", gdir + "/", BI.PCB])
     kienv.run_cli(["pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--drill-origin", "plot",
                    "--excellon-units", "mm", "-o", gdir + "/", BI.PCB])
+    B0 = OF.Board()
+    with open(os.path.join(OUT, OF.TABLE), "w", encoding="utf-8") as f:
+        f.write(OF.impedance_table(B0))
     zpath = os.path.join(OUT, TAG + "_gerbers.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(gdir)):
             z.write(os.path.join(gdir, f), f)
+        z.write(os.path.join(OUT, OF.TABLE), OF.TABLE)
+    zipped = zipfile.ZipFile(zpath).namelist()
     P = parts()
+    supplied = supply(P)
     # the BOM, one row per orderable part
     rows = collections.OrderedDict()
     missing = []
@@ -92,7 +178,8 @@ def main():
         w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])
         for (value, fp, lcsc), refs in rows.items():
             w.writerow([value, ",".join(refs), fp, lcsc])
-    failures = []
+    failures = board_facts.job_faults(gdir)
+    failures += ["JLCPCB is short: " + t for t in supplied[0]]
     # a fitted part with no code is left off by JLCPCB without a word (design review round 1: Kimi K3.1 Pro's E6-2)
     if missing:
         failures.append("%d fitted parts without an LCSC code: %s" % (len(missing), " ".join(missing[:20])))
@@ -215,13 +302,19 @@ def main():
     # the options to set on JLCPCB's order page, beside the files
     import shutil
     shutil.copy(os.path.join(ROOT, "docs", "ORDER_NOTES.md"), os.path.join(OUT, "ORDER_NOTES.md"))
+    failures += notes(B0, P, rows, supplied, zipped, zpath)
+    hand = os.path.join(OUT, "JACKS_BY_HAND.txt")
+    if BI.JACKS_BY_HAND:
+        open(hand, "w", encoding="utf-8").write(OF.jacks_by_hand(B0, RC.BOARDS))
+    elif os.path.exists(hand):
+        os.remove(hand)
     print("release: %s, %s (%d lines), %s; %d parts without an LCSC code%s; %d footprints to check in the preview" % (
         os.path.relpath(zpath, ROOT), os.path.relpath(bom, ROOT), len(rows), os.path.relpath(cpl, ROOT), len(missing),
         (" (" + " ".join(missing[:20]) + ")") if missing else "", len(by_fp)))
     print("release: %d parts placed by the CPL land on their pads in JLCPCB's drawing; %d moved to JLCPCB's origin; "
-          "%d codes short of stock for %d boards%s" % (len(sim_ok), len(moved), len(low), RC.BOARDS,
-                                                      (" (" + "; ".join(low) + ")") if low else ""))
-    for f in failures:
+          "%d codes short of stock for %d boards; %d stand-ins" % (len(sim_ok), len(moved), len(supplied[0]), RC.BOARDS, len(supplied[1])))
+    # a short part last: tools/trial_checks.py lets a release pass whose first failure is one
+    for f in sorted(failures, key=lambda f: f.startswith("JLCPCB is short")):
         print("FAIL: " + f)
     return 1 if failures else 0
 

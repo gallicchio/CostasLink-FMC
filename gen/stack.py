@@ -58,3 +58,15 @@ else:
     BUS = {0: 4.0, 1: 2.5, 2: 3.0, 3: 1.0}
 INNER = ["In%d.Cu" % k for k in range(1, N - 1)]                 # every inner layer, top down
 COPPER = ["F.Cu"] + INNER + ["B.Cu"]
+# The stack-up as JLCPCB presses it, top to bottom: (KiCad's name, kind, mm); docs/research/JLC_8LAYER_STACK.md for eight
+# layers, and for six JLCPCB's impedance page. tools/board_facts.py writes it into the board file, so that the Gerber
+# job file says the same as the order (until 2026-12-24 it said eight equal dielectrics of 0.186 mm and no finish).
+_IN, _OUT = 0.0152, 0.035
+_D = ([("prepreg", 0.2104), ("core", 0.2)] * 4)[:7] if N == 8 else [
+    ("prepreg", 0.2104), ("core", 0.4), ("prepreg", 0.2028), ("core", 0.4), ("prepreg", 0.2104)]
+STACKUP = [(COPPER[0], "copper", _OUT)]
+for _k, (_kind, _t) in enumerate(_D):
+    STACKUP += [("dielectric %d" % (_k + 1), _kind, _t), (COPPER[_k + 1], "copper", _OUT if _k == len(_D) - 1 else _IN)]
+THICKNESS = round(sum(t for _, _, t in STACKUP), 4)              # without the mask: 1.6028 mm on eight layers
+ER = {"prepreg": 4.4, "core": 4.6}                               # JLCPCB's impedance page, 7628
+FINISH = "ENIG"

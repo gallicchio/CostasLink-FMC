@@ -1,0 +1,15 @@
+{
+ "_": "Parts that fit another part's pads and circuit, read against both data sheets. mfg/make_release.py orders a stand-in only when JLCPCB is short of the first choice that day, and says so at the top of FABRICATION_NOTES.txt. Key: the first choice's LCSC code.",
+ "C880333": {
+  "code": "C1855780", "mpn": "TCA9511ADGKR", "value": "TCA9511A", "for": "TCA4307DGKR",
+  "same": "the same maker, package (VSSOP-8) and pins; 2.3 to 5.5 V; EN high at 0.7 VCC; pins of high impedance without supply; 1 V precharge; the same rise-time accelerators, offset and timing",
+  "differs": "it does not let go of a bus that is stuck low for 40 ms by itself: software drops I2C_EN's rail or cycles the card",
+  "read": "SCPS272C (January 2021) against SCPS270B (November 2023), 2026-12-24"
+ },
+ "C1858371": {
+  "code": "C5341121", "mpn": "MX1025D", "value": "MX1025D", "for": "LMG1025QDEERQ1",
+  "same": "the same six pins, pad and 0.65 mm pitch in 2 x 2 mm; the same truth table; 4.75 to 5.25 V, 5.75 V at most; inputs high at 2.5 V (2.6), low at 1.1 V; 7 A up, 5 A down; delays 1.5 to 4.1 and 1.8 to 4.4 ns",
+  "differs": "another maker (Wuxi Maxin Micro), its data sheet marked preliminary; nobody here has measured one. It drives the six trigger outputs and nothing else",
+  "read": "MX1025D V10 against SNOSD74C (December 2024), 2026-12-24"
+ }
+}

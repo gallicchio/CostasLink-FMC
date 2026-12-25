@@ -155,16 +155,21 @@ def draw(c):
     W(a2, (a2[0] - 2 * G, a2[1]))
     port(a2[0] - 2 * G, a2[1], "Q_AMPN", face="left", shape="input")
     bt = down("C637", n_r[0], n_r[1], end=False, text="right")
+    port(bt[0], bt[1] + 1.27, "INT_ZR", face="left", size=0.7)
+    bt = down("R633", bt[0], bt[1], end=False, text="right")
     port(bt[0], bt[1], "VMID", face="down", shape="input", size=1.0)
     port(n_r[0], n_r[1] + 1.27, "INT_REF", face="left", size=0.7)
     n_o = (o_[0] + 3 * G, o_[1])
     W(o_, n_o)
     yf = m_[1] - 6 * G
     W(n_s, (n_s[0], yf))
-    ca, cb_ = H("C636", (n_s[0] + n_o[0]) / 2.0, yf, text="above")
+    ca, cb_ = H("C636", n_s[0] + 7.62, yf, text="above")
+    ra, rb_ = H("R632", n_o[0] - 7.62, yf, text="above")
     W((n_s[0], yf), ca)
-    W(cb_, (n_o[0], yf), n_o)
-    # the reset switch across the capacitor
+    W(cb_, ra)
+    tag(cb_[0] + 1.27, yf, "INT_Z", up=False, size=0.7)
+    W(rb_, (n_o[0], yf), n_o)
+    # the reset switch across the capacitor and its resistor
     rs = chip("U638", n_s[0] + 6 * G, yf - 16 * G, pin="COM", mirror="y")
     com, no = xy(rs, "COM"), xy(rs, "NO")
     W((n_s[0], yf), (n_s[0], com[1]), com)
@@ -176,9 +181,11 @@ def draw(c):
     finish(rs)
     port(n_s[0], m_[1] - 3 * G, "INT_SUM", face="left", size=0.7)
     note(xi - 40.0, y2 + 18 * G,
-         "The analog loop (rev A's, kept): the Q arm integrated. Q is the loop's phase error; 10 kohm and 100 nF "
-         "make a 1 ms integrator about VMID, and its output (VC_ANA) steers the VCXO through the switch.\n"
-         "- LOOP_HOLD_M high closes U638 across the capacitor: the integrator is reset and holds the VCXO at "
+         "The analog loop (rev A's, kept): the Q arm integrated. Q is the loop's phase error; 49.9 kohm and 100 nF "
+         "make a 5 ms integrator about VMID, and its output (VC_ANA) steers the VCXO through the switch.\n"
+         "- 1.2 kohm in series with each 100 nF is the loop's zero, 1.3 kHz: without it the loop cannot lock "
+         "(sim/lock/analog_loop.py).\n"
+         "- LOOP_HOLD_M high closes U638 across the two: the integrator is reset and holds the VCXO at "
          "VMID's level while the loop is not wanted.", cols=52)
     # the steering switch: the integrator (NO) or the DAC (NC, at rest)
     st = chip("U630", n_o[0] + 22 * G, n_o[1], pin="NO")

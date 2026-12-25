@@ -473,7 +473,7 @@
    "coupled_pct": 98,
    "nearest_other_mm": 0.137,
    "nearest_other": "3V3_PLL_TX",
-   "near_mm": 1.25,
+   "near_mm": 1.56,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1

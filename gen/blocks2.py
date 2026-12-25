@@ -163,10 +163,17 @@ def clocks(c):
                                         "OUT A": "VC_ANA", "+IN B": "VMID_DIV", "-IN B": "VMID_DRV", "OUT B": "VMID_DRV"})
     c.two("R639", R("22R"), "VMID_DRV", "VMID")          # its capacitive-load curve stops at 1 nF: 22 ohm before 1 uF
     c.two("C635", C("100n"), "3V3_A", "GND")
-    c.two("R635", R("10k"), "Q_AMPP", "INT_SUM")
-    c.two("R636", R("10k"), "Q_AMPN", "INT_REF")
-    c.two("C636", C("100n"), "INT_SUM", "VC_ANA")
-    c.two("C637", C("100n"), "INT_REF", "VMID")
+    # R632 and R633 are the loop's zero (100 nF x 1.2 k = 120 us, 1.3 kHz). Without them the integrator and the VCXO are two
+    # integrators in a row: the phase margin is below zero at every level and the loop swings, it does not lock. They were
+    # lost between rev A (75 us) and rev B, found 2026-12-24. With 49.9 k (it was 10 k) the margin is 45 degrees or more
+    # for an idle of 0.15 to 0.9 V between the arm's outputs (sim/lock/analog_loop.py, a gate). Inside U638's loop they
+    # also hold the current of its closing on a charged C636 to 3 mA, where the switch alone let amperes through.
+    c.two("R635", R("49k9"), "Q_AMPP", "INT_SUM")
+    c.two("R636", R("49k9"), "Q_AMPN", "INT_REF")
+    c.two("C636", C("100n"), "INT_SUM", "INT_Z")
+    c.two("R632", R("1k2"), "INT_Z", "VC_ANA")
+    c.two("C637", C("100n"), "INT_REF", "INT_ZR")
+    c.two("R633", R("1k2"), "INT_ZR", "VMID")
     c.add("U638", lib.ic("ts5a3159"), COM="INT_SUM", NO="VC_ANA", NC=None, IN="LOOP_HOLD_M", **{"V+": "3V3_A"},
           GND="GND")
     c.two("C638", C("100n"), "3V3_A", "GND")
@@ -641,7 +648,8 @@ def housekeeping(c):
     c.add("U1210", lib.ic("sn74lvc1g06"), A="LED_EN", Y="LED_K", VCC="3V3_D", GND="GND", NC=None)
     c.two("C1210", C("100n"), "3V3_D", "GND")
     for k, (src, what) in enumerate((("3V3_D", "power"), ("LD_RX", "RX locked"), ("LD_TX", "TX locked"))):
-        c.two("R%d" % (1211 + k), R("1k"), src, "LED%d_A" % k)
+        # the synthesizers' LD pins drive theirs: 3.3 k, 0.4 mA, so that the level still reads as a high on U1201
+        c.two("R%d" % (1211 + k), R("3k3" if k else "1k"), src, "LED%d_A" % k)
         c.add("D%d" % (1211 + k), lib.led(), **{"1": "LED_K", "2": "LED%d_A" % k})
     c.two("R1214", R("1k"), "3V3_D", "LED3_A")
     c.add("D1214", lib.led(), **{"1": "LED_STAT_K", "2": "LED3_A"})

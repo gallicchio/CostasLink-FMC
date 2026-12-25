@@ -68,7 +68,7 @@
 },
 {
 "ref": "R1213",
-"value": "1k",
+"value": "3k3",
 "kind": "local",
 "mm": 40.12,
 "pin": "U1201.7",
@@ -79,7 +79,7 @@
 },
 {
 "ref": "R1212",
-"value": "1k",
+"value": "3k3",
 "kind": "local",
 "mm": 40.12,
 "pin": "U1201.5",
@@ -1064,6 +1064,17 @@
 "pin": "U1351.8",
 "net": "GND",
 "limit": 12.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R406",
+"value": "330R",
+"kind": "local",
+"mm": 4.12,
+"pin": "U400.20",
+"net": "MOSI_D",
+"limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -2223,6 +2234,17 @@
 "static_level": null
 },
 {
+"ref": "C208",
+"value": "100n",
+"kind": "bypass",
+"mm": 2.91,
+"pin": "U200.5",
+"net": "12P0V",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R356",
 "value": "402k",
 "kind": "local",
@@ -2367,7 +2389,7 @@
 },
 {
 "ref": "R357",
-"value": "34k8",
+"value": "30k1",
 "kind": "local",
 "mm": 2.89,
 "pin": "U350.2",
@@ -2883,6 +2905,17 @@
 "static_level": null
 },
 {
+"ref": "C207",
+"value": "1u",
+"kind": "bypass",
+"mm": 2.45,
+"pin": "U200.6",
+"net": "12V_BUS",
+"limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R352",
 "value": "1k33",
 "kind": "local",
@@ -2895,7 +2928,7 @@
 },
 {
 "ref": "R636",
-"value": "10k",
+"value": "49k9",
 "kind": "local",
 "mm": 2.41,
 "pin": "U870.1",
@@ -2917,7 +2950,7 @@
 },
 {
 "ref": "R635",
-"value": "10k",
+"value": "49k9",
 "kind": "home",
 "mm": 2.41,
 "pin": "U870.9",
@@ -3021,6 +3054,17 @@
 "mm": 2.17,
 "pin": "U1110.3",
 "net": "OUT1",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "R405",
+"value": "330R",
+"kind": "local",
+"mm": 2.14,
+"pin": "U400.21",
+"net": "SCLK_D",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null

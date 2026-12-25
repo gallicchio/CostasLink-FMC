@@ -6,7 +6,7 @@
 	(paper "A0")
 	(title_block
 		(title "CostasLink-FMC: one low-latency radio link on an FMC card")
-		(date "2026-12-16")
+		(date "2026-12-24")
 		(rev "B")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/draw.py and gen/sch_root.py from the model: a view, not the source")

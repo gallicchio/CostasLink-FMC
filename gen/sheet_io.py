@@ -73,8 +73,10 @@ def draw(c):
     # ---- the module's side of U400 -------------------------------------------------------------------------------
     for k in (1, 2):                                       # the SPI clock and data go to every SPI part
         b = xy(u, "B%d" % k)
-        W(b, (b[0] + 4 * G, b[1]))
-        port(b[0] + 4 * G, b[1], netof("U400", "B%d" % k), face="right", shape="output")
+        r = "R40%d" % (4 + k)
+        far = ser(r, b[0], b[1], text="above" if k == 1 else "below", lead=6 * G)
+        tag(b[0] + G, b[1], netof("U400", "B%d" % k), up=k == 1)
+        port(far[0], far[1], netof(r, "2"), face="right", shape="output")
     # the decoder: three address lines from the expander (D+2), the strobe from the FPGA
     b3 = xy(u, "B3")
     xd = b3[0] + 16 * G
@@ -99,7 +101,8 @@ def draw(c):
              "logic is at 3.3 V. Each A pin's level is repeated on its B pin at the other supply.\n"
              "- Direction: DIR1 high and DIR2 low make all eight lines run from A to B, FPGA to module.\n"
              "- What crosses here, all slow lines:\n"
-             "- - the SPI clock and data;\n"
+             "- - the SPI clock and data, each through 330 ohm: the clock runs 283 mm to nine chips, and the edge as it "
+             "leaves the chip would ring back through their thresholds (sim/slow_lines.py). At most 5 MHz;\n"
              "- - the select strobe (D+2: the three address lines come from the I2C expander on the housekeeping "
              "sheet, set before each strobe; A3 to A5 are grounded);\n"
              "- - the loop hold and the transmit enable.\n"

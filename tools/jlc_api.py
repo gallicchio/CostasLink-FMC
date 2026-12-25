@@ -93,6 +93,29 @@ def search(keyword, page_size=20, refresh=False):
     return lst, _cache[key]["fetched"]
 
 
+def fresh(codes, hours=1.0):
+    """Asks again, four at a time, for every code whose answer is older than this; returns how many were asked. A stock
+    of yesterday is no stock: 337 of the antenna jacks were there on 2026-12-23 at 16:57, and 1 at 22:57."""
+    from concurrent.futures import ThreadPoolExecutor
+    key = lambda c: "s:5:%s" % c                                        # noqa: E731
+    old = [c for c in sorted(set(codes))
+           if (time.time() - (_cache.get(key(c)) or {}).get("fetched_epoch", 0)) / 3600.0 > hours]
+    with ThreadPoolExecutor(4) as pool:
+        for c, got in zip(old, pool.map(lambda c: _post(c, 5), old)):
+            now = datetime.datetime.now().astimezone()
+            _cache[key(c)] = {"list": got, "fetched": now.isoformat(timespec="seconds"), "fetched_epoch": time.time()}
+    if old:
+        _save(_cache)
+    return len(old)
+
+
+def free(part):
+    """What an order can still take: the stock, less what other orders have reserved (canPresaleNumber, which goes
+    negative: on 2026-12-24 a part showed 1309 in stock and -372 free)."""
+    pre = part.get("canPresaleNumber")
+    return max(0, min(int(part.get("stockCount") or 0), int(pre) if pre is not None else 10 ** 9))
+
+
 def by_code(code, refresh=False):
     """Look one LCSC code up exactly.  Returns (part_dict_or_None, timestamp)."""
     lst, ts = search(code, page_size=5, refresh=refresh)
@@ -221,13 +244,13 @@ def order_qty(part, need):
     """How many JLCPCB will actually charge for.
 
     They add `lossNumber` attrition pieces per distinct part and enforce a
-    minimum purchase, so the invoice quantity is not simply the placement
+    minimum purchase and a feeder's least number (`leastPatchNumber`), so the invoice quantity is not simply the placement
     count.  Getting this right is the difference between an estimate and a
     number you can check against the quote.
     """
     loss = int(part.get("lossNumber") or 0)
     minp = int(part.get("minPurchaseNum") or 1)
-    return max(need + loss, minp, 1)
+    return max(need + loss, minp, int(part.get("leastPatchNumber") or 0), 1)
 
 
 if __name__ == "__main__":

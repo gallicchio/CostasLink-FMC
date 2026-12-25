@@ -30,8 +30,9 @@ from a board. Each expected figure names where it comes from; correct it here wh
 
 ## 1. From the DC jack alone, no carrier
 
-A 12 V bench supply into J350 (centre positive), its current limit at 1 A. The eFuse turns on above about 10.5 V at
-the jack and locks out above about 15.6 V (DESIGN_NOTES.md 1.1a, 14).
+A 12 V bench supply into J350 (centre positive), its current limit at 1 A, plugged in first and switched on second (a live plug
+rings: DESIGN_NOTES.md 19.12). The eFuse turns on above about 10.5 V at
+the jack and locks out above about 17.5 V (DESIGN_NOTES.md 1.1a, 14, 19.12).
 
 - **Expected current: about 0.55 to 0.65 A** (est.: the model's 933 mA from 12 V, `docs/MODEL_CHECKS.md`, less the
   PA's 144 mA, as PA_EN rests low, and about 150 mA for the three rails that wait for VADJ; less again while the

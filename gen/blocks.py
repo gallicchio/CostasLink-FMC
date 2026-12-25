@@ -66,14 +66,14 @@ def power(c):
     ef = lib.ic("tps259470")
     c.regulator("U200", "OUT", "12V_BUS", 12.0, 0.05, "12P0V", kind="switch", dropout=0.1,
                 note="the FMC's 12 V through U200 (1.25 A limit), or the jack through U350 (2.5 A), the jack first")
-    c.rail("12V_JACK", 12.0, lo=10.0, hi=15.0, source="the auxiliary DC jack: a 12 V supply of 3 A; locked out above 15 V")
+    c.rail("12V_JACK", 12.0, lo=10.0, hi=15.75, source="the auxiliary DC jack: a supply of 11 to 15 V and 3 A; locked out above 17 V")
     c.filtered("JACK_IN", "12V_JACK", drop=0.55)                      # behind the reverse-polarity diode
     c.add("J350", lib.dc_jack(), TIP="12V_JACK", SLEEVE="GND")
     c.two("D350", lib.D("SS34", lcsc="C8678"), "JACK_IN", "12V_JACK")   # cathode to the eFuse: a reversed plug sees a diode
     c.two("C350", C("10u", "1206"), "JACK_IN", "GND")
     # A TVS across the eFuse's input (rev B; the audit of CLAUDE_PCB.md's lessons, 2026-12-01). A supply plugged in
     # rings to about twice its voltage on a ceramic input, and the series diode holds the peak on C350: 24 V from a
-    # 12 V supply, 30 V from the 15 V the jack's lockout allows, where the TPS259470A's IN is rated 28 V (its sheet
+    # 12 V supply, 30 V from the 15 V the jack's label allows, where the TPS259470A's IN is rated 28 V (its sheet
     # 6.1, and its section on transients asks for a TVS). 20 V standoff, so the 20 V supply of the states below leaves
     # it off; it breaks down from 22.2 V. SMF20A in SOD-123FL, 200 W (JLCPCB's Preferred, no extended fee): the ring
     # of a plug-in is little energy, and the SMA package's SMAJ20A did not fit under the jack with the diode
@@ -90,13 +90,22 @@ def power(c):
         c.two("C%s4" % k, C("2n2"), "ITIMER_" + k, "GND")              # an overload of under 2 ms is let pass
         c.two("R%s5" % k, R("100k"), "3V3_D", "FLT_%s_N" % k)
     c.second_source("U350", "OUT")
-    c.two("R356", R("402k"), "JACK_IN", "OV_JACK")                      # locked out above 15.1 V, back below 13.7 V
-    c.two("R357", R("34k8"), "OV_JACK", "GND")
+    # Locked out above 16.7 to 17.9 V, back below 15.2 to 16.3 V at JACK_IN, which is the jack less D350's 0.25 V or more:
+    # a 15 V supply comes back after the ring of its own plug-in, and the mast switches (18 V) never see more. Until
+    # 2026-12-24 this was 34.8 k: out above 14.6 V, back below 13.3 V in the worst case, so that a supply over 13.5 V
+    # could stay locked out from the moment it was plugged in, where the label at the jack says 11 to 15 V
+    # (tools/jack_range.py, a gate).
+    c.two("R356", R("402k"), "JACK_IN", "OV_JACK")
+    c.two("R357", R("30k1"), "OV_JACK", "GND")
     c.two("R358", R("402k"), "JACK_IN", "JACK_GOOD")                    # 1.3 to 1.8 V while the jack is good: the
     c.two("R359", R("56k2"), "JACK_GOOD", "GND")                        # FMC's eFuse reads that as "stay off"
     # holds the bus through a changeover: two 22 uF 25 V (no 1206 of 100 uF is rated for the 12.6 V bus)
     c.two("C205", C("22u", "1206"), "12V_BUS", "GND")
     c.two("C206", C("22u", "1206"), "12V_BUS", "GND")
+    # the FMC's eFuse is 130 mm from those: its own capacitors at its IN and OUT pins, as its sheet asks (section 9.4 and
+    # the layout guide: 0.1 uF or more at IN, 1 uF or more at OUT). Missing until 2026-12-24.
+    c.two("C208", C("100n"), "12P0V", "GND")
+    c.two("C207", C("1u", "0603"), "12V_BUS", "GND")
 
     # ---- the two buck converters: TPS62933F, forced continuous, 2.1 MHz (RT = 9.09 k), no spread spectrum ----
     # 0.8 V at FB; 4.7 uH gives 0.26 to 0.30 A of ripple; the enable divider starts them when the bus passes 9.4 V
@@ -249,12 +258,17 @@ def io(c):
     R, C = lib.R, lib.C
     # channels 3 to 5 carried the select address until D+2 (Prompt 83), which moved it to an I2C expander (U1202) to
     # free LA15 and LA16 for inputs: their A inputs to ground now, their B outputs open
-    out = [("SPI_SCLK", "SCLK"), ("SPI_MOSI", "MOSI"), ("GND", None), ("GND", None),
+    out = [("SPI_SCLK", "SCLK_D"), ("SPI_MOSI", "MOSI_D"), ("GND", None), ("GND", None),
            ("GND", None), ("SPI_CS_STROBE", "CS_STB"), ("LOOP_HOLD", "LOOP_HOLD_M"), ("TX_ENABLE", "TX_EN")]
     conn = {"VCCA": "VADJ", "VCCB": "3V3_D", "GND": "GND", "DIR1": "VADJ", "DIR2": "GND", "OE": "XLT_OE_N"}
     for i, (a, b) in enumerate(out, 1):                  # DIR1 high, DIR2 low: all eight from A to B
         conn["A%d" % i], conn["B%d" % i] = a, b
     c.add("U400", lib.ic("sn74axc8t245"), **conn)
+    # The clock's 283 mm go to nine chips and the translator's edge takes under a nanosecond: unloaded by a resistor it
+    # rang 1.2 V back through the chips' thresholds (sim/slow_lines.py, 2026-12-24). 330 ohm: 0.13 V. The data the same, so
+    # that both are late together. The bus runs at 5 MHz at most.
+    c.two("R405", R("330R"), "SCLK_D", "SCLK")
+    c.two("R406", R("330R"), "MOSI_D", "MOSI")
     c.two("C400", C("100n"), "VADJ", "GND")
     c.two("C401", C("100n"), "3V3_D", "GND")
     # the enable: off (high, by R400) until "rails good" lets the open-drain inverter pull it low

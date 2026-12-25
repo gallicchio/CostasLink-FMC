@@ -21,8 +21,10 @@ to the LO. As simulated here (the gateware is not written; this is its design):
 The parts: the VCXO is rev A's (SX3V25, C5179998), measured there at 410 kHz/V at 5.2 GHz (LOCK.md 1), so 457 kHz/V
 at 5.8 GHz; its modulation bandwidth the data sheet's minimum, 15 kHz; R631 and C611 (1 us); the MAX2871's loop with
 rev A's filter and charge pump (design_review/Claude_Prompt31/pll.py there), at a VCO gain of 60 MHz/V; the DAC8551's
-16 bits from 3.3 V (23 Hz a code at the LO), one write a microsecond, two microseconds from samples to the new code
-(the ADC's 9-clock pipeline, the arithmetic, the SPI frame). The signal: the README's trajectories (iq_steps), the idle
+16 bits from 3.3 V (23 Hz a code at the LO), one write every six microseconds, seven from the samples to the new code
+(the ADC's 9-clock pipeline, the arithmetic, and 24 bits at the serial bus's 5 MHz: sim/slow_lines.py says why not faster.
+Until 2026-12-24 this said one write a microsecond and two of delay, which would have needed a 30 MHz clock on a bus
+of 283 mm and nine chips). The signal: the README's trajectories (iq_steps), the idle
 on +I at 1/0.98 steps, a PRBS of messages each held 300 ns of a 500 ns slot (rev A's demo, DEMO_COURTYARD 12), and the
 receiver's noise across the lab (readme_figures.lab_snr_db, 38 dB in 200 MHz). Not modelled: the VCXO's and TCXO's
 phase noise (neither data sheet gives any), interferers, the level loop (the idle's level is taken as known).
@@ -62,7 +64,8 @@ FS = 80e6
 TU = 1e-6
 NSUB = 4
 SPU = int(round(FS * TU))
-DELAY = 2
+DELAY = 7                          # us from the samples to the new code at the DAC
+WRITE = 6                          # us between two writes: 24 bits at 5 MHz, the select's two edges and a pause
 ICP, N_SYN = 2.5569e-3, 232
 C1, C2, C3, R2, R3 = 390e-12, 6.8e-9, 160e-12, 820.0, 2000.0
 KVCO = 2 * math.pi * 60e6
@@ -124,7 +127,7 @@ def response(f, delay=True):
     ki = kp * 2 * np.pi * BW / 4                # Hz/rad/s
     L = 2 * np.pi * (kp + ki / s) / s * h
     if delay:
-        L = L * np.exp(-s * (DELAY * TU + TU / 2 + TU / 2)) * np.sinc(f * TU)
+        L = L * np.exp(-s * (DELAY * TU + WRITE * TU / 2 + WRITE * TU / 2)) * np.sinc(f * WRITE * TU) ** 2
     return L, h
 
 
@@ -244,6 +247,7 @@ def simulate(off0, g=1, mode="gated", t_end=3e-3, seed=1, gain=1.0, acquire=True
     prev = None
     acc = float(code)
     good = 0
+    since = []
     ema = watch = 0.0
     hann = np.hanning(NFFT)
     rec_th = np.zeros(nU)
@@ -319,8 +323,11 @@ def simulate(off0, g=1, mode="gated", t_end=3e-3, seed=1, gain=1.0, acquire=True
                 kp = bw / khat
                 ki = kp * 2 * np.pi * bw / 4 * TU
                 acc += ki * e
-                code = int(np.clip(round(acc + kp * e), CODE_LO, CODE_HI))
-        queue.append(code)
+                since.append(e)
+                if u % WRITE == 0:                    # the proportional part from the mean since the last write
+                    code = int(np.clip(round(acc + kp * sum(since) / len(since)), CODE_LO, CODE_HI))
+                    since.clear()
+        queue.append(code if u % WRITE == 0 else queue[-1])
     bad = np.where((np.abs(rec_th) > math.radians(5)) | (np.abs(rec_off) > 500))[0]
     t_lock = None if len(bad) and bad[-1] == nU - 1 else ((bad[-1] + 1) * TU if len(bad) else 0.0)
     return dict(th=rec_th, off=rec_off, sub_th0=sub_th0, sub_off=sub_off, events=events, t_lock=t_lock, msgs=msgs,

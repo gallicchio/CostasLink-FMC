@@ -80,10 +80,10 @@ for i in range(4):
     pair("TXI%d" % i, 22 + i, ANS, "transmit drive, I axis, pair %d of 4" % (i + 1), C2M)
 for i in range(4):
     pair("TXQ%d" % i, 26 + i, ANS, "transmit drive, Q axis, pair %d of 4" % (i + 1), C2M)
-line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock")
+line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock, 5 MHz at most")
 line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
 line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
-line("LOOP_HOLD", 20, "N", C2M, SLOW, "hold the carrier loop")
+line("LOOP_HOLD", 20, "N", C2M, SLOW, "high resets the analog fallback loop's integrator")
 line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and outputs allowed; low at power-up")
 line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the expander's address names is asserted only while this is high")
 # ---- the two clock pairs: the only clocks ----
@@ -101,6 +101,8 @@ pair("IN6", 32, OPTION, "single-threshold input 6, not on ZCU102 J4")
 line("OUT4", 33, "P", C2M, OPTION, "single-ended output 4, not on ZCU102 J4")
 line("OUT5", 33, "N", C2M, OPTION, "single-ended output 5, not on ZCU102 J4")
 
+# the serial bus and the slow controls leave the FPGA with its gentlest edge: the clock forks to the translator and the ADC
+GENTLE = ("SPI_SCLK", "SPI_MOSI", "SPI_CS_STROBE", "LOOP_HOLD", "TX_ENABLE")
 # how each I/O family is constrained
 FAMILY = {
     "HP": dict(lvds="IOSTANDARD LVDS DIFF_TERM_ADV TERM_100", lvds_out="IOSTANDARD LVDS", se="IOSTANDARD LVCMOS18",
@@ -197,7 +199,7 @@ def main():
                     X.append("# %s: %s is not connected on this site" % (sig, fmc))
                     continue
                 X.append("set_property -dict {PACKAGE_PIN %-5s %s} [get_ports %s]   ;# %s, FMC %s, %s"
-                         % (d["ball"], FAMILY[fam]["se"], port, what, d["fmc"], direction))
+                         % (d["ball"], FAMILY[fam]["se"] + (" DRIVE 4 SLEW SLOW" if sig in GENTLE else ""), port, what, d["fmc"], direction))
         os.makedirs(os.path.join(HERE, "gateware", "constraints"), exist_ok=True)
         open(os.path.join(HERE, "gateware", "constraints", FILE[site] + ".xdc"), "w").write("\n".join(X) + "\n")
 

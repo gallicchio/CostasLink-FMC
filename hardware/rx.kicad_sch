@@ -3,7 +3,7 @@
 	(paper "A0")
 	(title_block
 		(title "CostasLink-FMC: the receiver: antenna to comparators")
-		(date "2026-12-16")
+		(date "2026-12-24")
 		(rev "B")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_rx.py from the model (gen/blocks.py): a view, not the source")

@@ -128,12 +128,13 @@
   "why": "X5R 35V >= 2 x 12.6 V; no Basic/Preferred part meets the rating, most stock"
  },
  "L 4u7 4020": {
-  "lcsc": "C167828",
-  "mpn": "FNR4020S4R7MT",
+  "lcsc": "C19192533",
+  "mpn": "SLO0420T4R7MTT",
   "library": "Extended",
-  "stock": 58843,
-  "spec": "2.5A 2A 4.7uH 98mΩ Magnetic Shielded Inductor ±20% SMD,4x4mm",
-  "why": "4x4x2.0 mm, listed as magnetically shielded, Isat 2.5 >= 2 A, Irms 2A, DCR 98mΩ; most stock of the 4020s JLCPCB lists as shielded"
+  "stock": 2270,
+  "spec": "4.7uH 58mΩ 5A 6.3A Molded Inductor ±20% SMD,4x4mm",
+  "isat": 6.3,
+  "why": "4x4x2.0 mm, moulded, its maker calls it magnetically shielded; saturates at 6.3 A (30 % less inductance), over the TPS62933F's 5.8 A limit (tools/coil_limit.py); 5 A heating, 58 mΩ; terminals 1.2 mm at the two edges, as the FNR4020S4R7MT's (2.5 A) that stood here until 2026-12-24"
  },
  "R 59k0 0402": {
   "lcsc": "C3013182",
@@ -774,5 +775,37 @@
   "stock": 87744,
   "spec": "121kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "1% thick film, exact value; no Basic part at this E96 value (TPS7A94 power-good at 87 %, design review round 1, 2026-12-16)"
+ },
+ "R 49k9 0402": {
+  "lcsc": "C25897",
+  "mpn": "0402WGF4992TCE",
+  "library": "Preferred",
+  "stock": 534595,
+  "spec": "49.9kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; Preferred"
+ },
+ "R 330R 0402": {
+  "lcsc": "C25104",
+  "mpn": "0402WGF3300TCE",
+  "library": "Basic",
+  "stock": 1769536,
+  "spec": "330Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; Basic"
+ },
+ "R 1k2 0402": {
+  "lcsc": "C25862",
+  "mpn": "0402WGF1201TCE",
+  "library": "Preferred",
+  "stock": 478815,
+  "spec": "1.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; Preferred"
+ },
+ "R 30k1 0402": {
+  "lcsc": "C29402",
+  "mpn": "0402WGF3012TCE",
+  "library": "Extended",
+  "stock": 143573,
+  "spec": "30.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "1% thick film, exact value; no Basic part at 30.1kΩ"
  }
 }

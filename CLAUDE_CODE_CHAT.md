@@ -3207,3 +3207,19 @@ Answer (Claude Opus 5.6, in `~/pcbs/BenchRF`):
 - **Written:** the first section of `HANDOFF.md` (what is known, what is not, five steps), a line in its "Before the order" and in `docs/ORDER_NOTES.md`, and a
   comment at the constant in `gen/launch_geom.py`.
 - **Not changed:** the design, the board file and the figures that quote 23.1 dB.
+
+## Prompt 118 (2026-12-24, given to a sub-agent by the session that plans Jason's projects; its words, not Jason's)
+
+> You bring the board CostasLink-FMC up to date with everything Jason's other boards taught in the last two days, and then keep working through its own open items.
+
+(The task went on for some pages: a table of every new rule, each decided by looking at the board; for every fault first a check that fails, then the fix; copper only on a copy, installed when every gate that passed
+still passes; the antenna jacks' launch first; nothing ordered, nothing pushed.)
+
+Answer (Claude Opus 5.6), first part:
+- **The table:** `docs/RULES_2026-12-24.md`, 509 rows.
+- **The launch:** solved on two meshes to 12 GHz: 17 dB as it was, 29 with a strip of In1 from 0.30 to 0.55 mm.
+- **Two faults that a reader of the netlist found** (a second agent, given the data sheets and no conclusions): the analog loop without its zero, and the DC jack's lockout.
+- **A fault that the table's row on slow lines found:** the serial clock's edge.
+- **Six small parts added to the routed board**, two coils and four resistors changed, no new route.
+- **The order:** stopped by one part, the THS4541. The release now asks for stock within the hour, writes `FABRICATION_NOTES.txt` in the order form's own order, and fails without either.
+- **Details:** DESIGN_NOTES 19.12 and the first section of `HANDOFF.md`.

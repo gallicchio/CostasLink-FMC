@@ -37,11 +37,11 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | RX jack to an output jack | about 7 to 11 ns, est. | |
 | input jack to TX jack | about 4.5 to 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
-| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.8 to 1.5 ms with a PRBS on; 0.02° rms tracking ([below](#locking-to-the-carrier)) | |
+| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with a PRBS on; 0.05° rms tracking ([below](#locking-to-the-carrier)) | |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 35.0 to 36.1 dB across 5.0 to 6.0 GHz (35.6 at 5.8), as laid | |
 | transmit gain, modulator to TX jack | 33.7 to 35.3 dB across 5.0 to 6.0 GHz (34.0 at 5.8), as laid | |
-| antenna jacks' return loss | 23.1 dB or better across 4.9 to 6.0 GHz, 3D field solve | |
+| antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | 974 mA from the carrier's 12 V (the FMC allows 1 A), 11.7 W typical: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
@@ -88,13 +88,13 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | connector | direction | keep it within |
 |---|---|---|
 | TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
-| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum); works from -75 to -15 dBm; a bias tee as on TX |
+| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum), and that only with the receive attenuator at 20 dB or more, as it is after power-up (31.75 dB); at 0 dB of attenuation **-20 dBm**, because the second amplifier then drives the demodulator past its +15 dBm (est.); works from -75 to -15 dBm; a bias tee as on TX |
 | IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off** (its termination is off then, and the input's clamp takes the current). A pulse more than 3 V past the threshold (50 ohm mode) nudges the threshold for its length (DESIGN_NOTES 8). IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high (2.5 A through its 2 ohm resistor). OUT4 and OUT5 are not wired on ZCU102 J4 |
 | REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT. Logic or +13 dBm keeps the carrier's phase noise lowest: a +7 dBm sine may add 5° rms (est., `docs/TIME_TRANSFER.md` section 5) |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.5 A (0.43 to 0.58 A); a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
-| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 15.6 V; a reversed plug sees a diode |
+| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). Locked out above about 17.5 V; a reversed plug sees a diode |
 | FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
@@ -131,7 +131,7 @@ an antenna. One software switch turns them all off, for the optics lab.
 |---|---|---|
 | turnaround, RX jack to TX jack | 20.4 to 25 ns | about 9 to 10 ns |
 | received edge at the comparators, 10 to 90 % | 11.5 to 15.8 ns | 4 ns or less, required |
-| carrier loop | two lock points, a false lock, 2 s to lock by software | one lock point, 0.8 to 1.5 ms |
+| carrier loop | two lock points, a false lock, 2 s to lock by software | one lock point, 0.6 to 1.5 ms |
 | host | a PYNQ-Z2, through its 40-pin header | any FMC carrier at 1.8 or 2.5 V |
 | messages | idle and 1 of 4; 1 of 8 over cables | idle and 1 of 8, then 1 of 16 or 24 |
 | transmitter | saturated, two-bit ladders | linear, five levels per axis |
@@ -166,9 +166,10 @@ attenuator sets each chain's level, so this costs margin at the low end of the b
 
 Rev A's kind of through-hole SMA, solved on a stack of this thickness, reflects half its power at 5.8 GHz: its
 centre pin's barrel and stub are about 1 pF to ground. This board's antenna jacks are end launches with every inner
-plane cut away under the pad. Solved in openEMS with the connector, pad, taper, vias and the eight-layer stack, they
-return 23 dB or better across the band ([`sim/launch/endlaunch.py`](sim/launch/endlaunch.py)). In the side cut the
-field under the pad reaches the bottom pour, which keeps the wide pad near 50 ohm.
+plane cut away under the pad, but for a strip of layer 2's ground 0.25 mm wide along the board's edge. Solved in openEMS
+with the connector, pad, taper, vias and the eight-layer stack, they return 29 dB or better across the band
+([`sim/field/launch.py`](sim/field/launch.py)); without that strip it would be 17. In the side cut (drawn without the
+strip) the field under the pad reaches the bottom pour, which keeps the wide pad near 50 ohm.
 
 ## The latency path in copper
 
@@ -261,7 +262,7 @@ inside the next:
 
 | | what it does | bandwidth |
 |---|---|---|
-| the carrier loop, in the FPGA | reads I and Q from the ADC at 80 MS/s; writes the 16-bit DAC (23 Hz a step at the LO) once a microsecond | 3.1 kHz, 60° of margin with 2 us from sample to DAC |
+| the carrier loop, in the FPGA | reads I and Q from the ADC at 80 MS/s; writes the 16-bit DAC (23 Hz a step at the LO) every 6 us, over the serial bus's 5 MHz | 3.1 kHz, 49° of margin with 7 us from sample to DAC |
 | the VCXO's control | the DAC through 100 ohm into 10 nF, then the VCXO's modulation input | 15 kHz or more |
 | the receive synthesizer (MAX2871) | multiplies the VCXO's 25 MHz by 232 to the LO; rev A's loop filter | 58 to 151 kHz across its VCO's gain, 42 to 50° of margin |
 
@@ -284,7 +285,7 @@ points, 0° and 180°, that nothing could tell apart. This board locks to the li
 **Pull-in.** The two ends can start ±63 ppm apart (±365 kHz at 5.8 GHz). Rev A's analog loop, from its measured
 drift: from above the carrier it locked in up to 0.17 s; from 15 to 125 kHz below it parked in a false lock 43 to
 49 kHz below; further down it ran to its rail, and software found it again in about 2 s. This board's loop locks from
-anywhere in that range in 0.8 to 1.5 ms with a PRBS on; the one miss, -550 kHz, was beyond what that VCXO can reach.
+anywhere in that range in 0.6 to 1.5 ms with a PRBS on; the one miss, -550 kHz, was beyond what that VCXO can reach.
 
 On the right of that figure: the angle of the mean has one lock point; the two detectors that track well (the idle's
 samples alone, and decision-directed) have eight false ones each. So they are given the loop only near the lock, and
@@ -292,24 +293,24 @@ watched while they hold it.
 
 ![The receiver's I and Q as a scope's persistence while the loop locks with a 3 x 3 PRBS on, and the frequency and phase against time](docs/images/readme_lock_prbs.png)
 
-**Locking with a PRBS on**, as a scope would show it: the grid spinning at +250 kHz; after one jump, 36.5 kHz left;
-the phase loop taking over at 41°; locked at 0.03° rms. 1.13 ms in all.
+**Locking with a PRBS on**, as a scope would show it: the grid spinning at +250 kHz; after one jump, 35.4 kHz left;
+the phase loop taking over at 0.89 ms; locked at 0.06° rms.
 
 ![A 5 x 5 PRBS locked three ways, as a scope's persistence, and the phase error against the loop's bandwidth](docs/images/readme_lock_quality.png)
 
-**Locking quality.** Tracking every sample's mean reads each message's Q as phase: 6.5° rms with a 5 x 5 PRBS and a
-3 kHz loop, enough to move the corner points 0.41 of a step. Holding through symbols, or deciding each sample against
-its nearest point, leaves 0.02 to 0.03° rms: the DAC's 23 Hz steps and the receiver's noise.
+**Locking quality.** Tracking every sample's mean reads each message's Q as phase: 7.2° rms with a 5 x 5 PRBS and a
+3 kHz loop, enough to move the corner points 0.46 of a step. Holding through symbols, or deciding each sample against
+its nearest point, leaves 0.05° rms: the DAC's 23 Hz steps and the receiver's noise.
 
 | | rev A: an analog Costas loop, measured | rev B: in the FPGA, simulated |
 |---|---|---|
 | detector | sign(I) x Q: a comparator switching the Q arm | the angle of the ADC's samples: their mean to pull in, the idle's alone to track |
 | lock points | two, 0° and 180° | one: the idle on +I |
-| pull-in | from above, in up to 0.17 s; from 15 to 125 kHz below, a false lock; further below, a rail | from anywhere the VCXO reaches, in 0.8 to 1.5 ms |
+| pull-in | from above, in up to 0.17 s; from 15 to 125 kHz below, a false lock; further below, a rail | from anywhere the VCXO reaches, in 0.6 to 1.5 ms |
 | recovery | about 2 s, by software | the gateware's own: about 1 ms |
 | false locks | 43 to 49 kHz below the carrier; an interferer drags it to a rail | none while pulling in; the trackers' false zeros are fenced off by the watch |
 | bandwidth | 2.8 to 4.5 kHz, damping 0.4 to 0.9, both moving with the level | 3.1 kHz at any level: an angle, and a gain the FFT measured |
-| phase error with data on | not measured | 0.02° rms tracking the idle, a 5 x 5 PRBS across the lab |
+| phase error with data on | not measured | 0.05° rms tracking the idle, a 5 x 5 PRBS across the lab |
 | offsets | the Q arm's mid-point 4 to 10 mV from its integrator's reference | read with the carrier off, and subtracted |
 
 Not modelled: the oscillators' phase noise (neither data sheet gives any), interferers, the level loop. The simulation

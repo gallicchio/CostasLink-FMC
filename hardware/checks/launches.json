@@ -5,13 +5,19 @@
    "ref": "J1300",
    "kind": "end launch",
    "void_layers_clear": true,
-   "gap_clear": true
+   "gap_clear": true,
+   "strip": {
+    "In1_Cu": "0.32 to 0.54"
+   }
   },
   {
    "ref": "J1350",
    "kind": "end launch",
    "void_layers_clear": true,
-   "gap_clear": true
+   "gap_clear": true,
+   "strip": {
+    "In1_Cu": "0.32 to 0.54"
+   }
   },
   {
    "ref": "J1100",

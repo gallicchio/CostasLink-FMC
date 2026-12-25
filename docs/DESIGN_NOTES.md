@@ -38,8 +38,9 @@ priority arrangement, its figure 8-10):
   logic rail as the data sheet draws it. An unpowered TPS259470 lets that pin sit as high as 1 V, and the other
   part reads anything over 1.08 V as "stay off": with the pull-up on the jack, an absent jack cannot lift the line
   at all.
-* **The jack's eFuse locks out above 15.1 V and lets go below 13.7 V.** The thresholds are 9 % apart, so a lockout
-  set just above a 12.6 V supply would never release. A 20 V laptop supply in the jack is therefore ignored, and
+* **The jack's eFuse locks out above 17.2 V and lets go below 15.7 V** (typical, at the eFuse; 15.1 and 13.7 V until
+  2026-12-24: section 19.12). The thresholds are 9 % apart, and a supply rings past the upper one as it is plugged in,
+  so the lower one must lie above the highest supply the label allows. A 20 V laptop supply in the jack is therefore ignored, and
   the carrier goes on feeding the bus (a state the model checks).
 * **A series diode at the jack** (SS34). The eFuse stands a reversed input, but only to 21 V below the bus: with
   the bus at 12.6 V from the carrier, a reversed 12 V plug would be 24.6 V below it.
@@ -541,7 +542,7 @@ short as the room allows; this table is the whole of each.
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
 | J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
-| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **10.5 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 15.1 V there (402k over 34.8k, VOV 1.20 V), about 0.5 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 974 mA typical against the standard's 1 A (a fully used D+2 card runs from its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
@@ -591,16 +592,17 @@ figures. No hardware changes came of it: the DAC8551, the VCXO, the ADC and rev 
   readings and the jump give the gain (the data sheet gives the pull range, not the slope or its sign); repeat until
   the beat is under 2 kHz. Three FFTs from anywhere within +-550 kHz with the gain 0.8 to 1.2 of nominal.
 - **Pull in.** A PI loop on atan2 of each microsecond's mean of the samples: crossover 3 kHz, zero at 750 Hz, its gain
-  divided by the measured VCXO gain so the bandwidth does not depend on the part. One write to the DAC a microsecond;
-  2 us from the samples to the new code.
+  divided by the measured VCXO gain so the bandwidth does not depend on the part. One write to the DAC every 6 us,
+  its proportional part from the mean of the errors since the last one; 7 us from the samples to the new code. (Until 2026-12-24 one write a microsecond and 2 us: that
+  needed a 30 MHz clock, which this bus of 283 mm and nine chips cannot carry: 19.12. The slower writes cost 11° of the phase margin, 49° now.)
 - **Track.** On the idle's own samples: each sample within +-0.5 step of the idle on both axes with both neighbours
   there too. The loop holds through every symbol by itself. Decision-directed (each sample against its nearest point)
   works as well when locked. Either takes over only once it has read under 0.2 rad for 50 us and the mean's phase over
   ~128 us is under 0.15 rad: both trackers have eight false zeros (36 to 135° away), the mean has none.
 - **Watch.** While tracking, the mean's phase over ~0.5 ms; past 0.35 rad, back to pulling in. This is the false-lock
   check PLAN.md 3.5 asks for, done by the gateware in a millisecond instead of rev A's 2 s by software.
-- **What not to do.** Track on every sample's mean with the 5 x 5 grid: its messages' Q becomes phase, 6.5° rms at a
-  3 kHz loop (2.4° at 300 Hz), moving the corner points 0.41 step rms against +-0.5 step windows.
+- **What not to do.** Track on every sample's mean with the 5 x 5 grid: its messages' Q becomes phase, 7.2° rms at a
+  3 kHz loop (2.5° at 300 Hz), moving the corner points 0.46 step rms against +-0.5 step windows.
 - **Still open.** The VCXO's and the TCXO's phase noise (neither data sheet gives any) sets how narrow the loop may be;
   measure it on the first board with the loop held. Interferers: the FFT takes the strongest line within +-2 MHz,
   so a CW stronger than the carrier there would be acquired; the lock watch does not see that. Check the far end's
@@ -619,7 +621,7 @@ half turn, which the loop takes out. From the demodulator to what the FPGA sees,
 | window comparators | IW3, IW4 on I_OUTP (high as +I passes their thresholds); IW1, IW2 on I_OUTN (high as -I does) | QW1 to QW4 the same | comparators(): _P high when the leg is above its threshold |
 | sign comparator | SGN_I high when I_OUTP is above TH_SGN_I (set at the middle): I > 0 | none | U908 |
 | fast ADC | channel B = **-I** (I_AMPP's divider on VIN-B) | channel A = +Q | adc(); docs/INTERFACES.md |
-| analog fallback | none | integrates Q: VC_ANA falls while Q > 0 (Q_AMPP into the inverting input) | R635, R636, C636 |
+| analog fallback | none | integrates Q: VC_ANA falls while Q > 0 (Q_AMPP into the inverting input) | R635, R636, C636, R632 |
 | VCXO | unknown: its data sheet gives the pull range, not the sign | | measured at start-up (above) |
 
 So the one mirror in the receive path is the ADC's channel B, which the gateware undoes (I = -B). Until rev B a
@@ -772,7 +774,7 @@ distance measured by the build"); it was done for the 50 ohm chains and for noth
   | 1.0 mm | 4.0 mm | -14.5 dB |
   | 1.0 mm | 2.6 mm | -14.5 dB |
   | 0.5 mm | 3.0 mm | -19.2 dB |
-  | **0.25 mm** | **3.0 mm** | **-23.1 dB** (-24.0 at 5.8 GHz; -18.7 over 3.9 to 7.2 GHz) |
+  | **0.25 mm** | **3.0 mm** | **-23.1 dB** (-24.0 at 5.8 GHz; -18.7 over 3.9 to 7.2 GHz); solved again on 2026-12-24 it is **-17.2 dB**: section 19.12 |
 
   The taper lies beyond the voids, over In1 0.21 mm below, and is wider than the line there: a shunt capacitance,
   smaller the shorter it is. The eight-layer board has 0.25 mm (`gen/launch_geom.py`), 8 dB inside the line.
@@ -1102,7 +1104,7 @@ by the charge pump's pin and the tuning node runs under the chip to the far side
 pin. The transmit synthesizer has the cell that keeps it short (`floorplan.CELLS["U520"]`, 2.6 mm). As routed,
 `TUNE_RX` is a stripline between two ground planes and its neighbours are quiet: the enable is a level, the
 integrator's nodes do not swing, and the SPI clock's via (it runs whenever the carrier loop writes the VCXO's DAC,
-once a microsecond) is estimated at -78 dBc at the clock's frequency. **Left as it is; for the next layout: the
+every 6 us) is estimated at -78 dBc at the clock's frequency. **Left as it is; for the next layout: the
 receive synthesizer gets the transmit one's cell, and the VCXO moves 3 mm east to make room** (about twenty parts
 and the routes from scratch, which is why it is not done now).
 
@@ -1922,7 +1924,7 @@ sticking this in a box on the roof."
 - **The 12 V budget** (`sim/budget_max.py`): without a fan 853 mA typical and 1020 mA with every part at its
   maximum; with an 80 mA fan 933 and 1120 mA, against the FMC's 1 A. A typical module and a quiet fan fit the
   carrier's 12 V; at the extremes the DC jack, as before. With a supply in the jack the fan sees the jack's voltage
-  (up to the 15 V lockout), where a 12 V fan is usually rated to 13.8 V: the README asks for 12 V there.
+  (15 V, and 17.9 V at the most before the lockout), where a 12 V fan is usually rated to 13.8 V: the README asks for 12 V there.
 - **Where it went.** No 11 mm of the top was free on both faces. The one place is on the front edge between the DC
   jack's body and the 1 pps jack's, 6.2 mm, where the jack's label stood: the header's row of four pins points at
   the edge, pin 1 innermost (west), and a fan's plug (about 5 mm wide) stands between the two jacks' bodies with
@@ -2473,3 +2475,80 @@ revision" has every item):
   nothing as strong, not modelled. To use the transmit feed, fit a 1 uH 1008 at L1301 and measure the leak again
   (BRINGUP.md). Next revision: node A's capacitor at the 6.8 nH's pad on wide copper, two in parallel, checked
   in EM.
+
+### 19.12 What the later boards taught, applied here (2026-12-24)
+
+Between 2026-12-22 and 24 Jason's other boards added some four hundred rules to ai-pcb-design. `docs/RULES_2026-12-24.md` holds
+each against this board. What it changed, each with a check that failed first. Everything here is computed; no board exists.
+
+- **The antenna jacks' launch: 29 dB, not 23.1, and it was 17.** The old solve (`sim/launch/endlaunch.py`) took the line's
+  impedance from a two-dimensional figure, and its mesh drew the line higher than that, which hid part of the launch's own
+  reflection. `sim/field/launch.py` solves the jack, the pad, the taper, the vias, all eight layers and the bends of the ground
+  beside them, reads the line's impedance off the model (51.3 ohm on both meshes, 50.6 by `sim/xsec.py`) and states S11 in 50 ohm.
+  Worst return loss, dB:
+
+  | In1's ground at the edge | 0.3 to 6 GHz | 5 to 6 GHz | 10 GHz | 11 | 12 | S21 at 10 / 12 GHz |
+  |---|---|---|---|---|---|---|
+  | none (as routed) | 17.2 (fine mesh 17.3) | 17.2 | 12.9 | 13.2 | 14.4 | -0.48 / -0.59 dB |
+  | 0.30 to 0.45 mm | 30.3 | 32.2 | 16.9 | 11.8 | 7.6 | -0.29 / -1.15 |
+  | 0.30 to 0.50 mm | 30.2 (29.8) | 32.3 (31.6) | 14.0 | 9.3 | 5.6 | -0.38 / -1.93 |
+  | **0.30 to 0.55 mm** | **30.2 (29.0)** | **30.9 (29.0)** | 13.2 | 8.7 | 5.1 | -0.41 / -2.05 |
+  | 0.30 to 0.65 mm | 26.0 | 26.0 | 10.5 | 6.6 | 3.6 | -0.59 / -3.04 |
+
+  0.55 mm is the middle of what works: a strip 0.1 mm wider or narrower, by the layers' registration, still gives 26 dB. With
+  the dielectric constants at JLCPCB's 4.4 (prepreg) and 4.6 (cores) it is 28.3 dB. The strip resonates above the band. At the
+  transmitter's second harmonic, 10 to 12 GHz, it reflects more than the bare void did and passes 0.1 dB more at 10 GHz and 1.5 dB less at 12. What is
+  reflected goes back into the power amplifier's output and not to the antenna, so this costs nothing that matters here.
+  The strip lies in the filled planes of the board at both jacks (`tools/ground_check.py`) and in the plotted Gerbers
+  (`tools/launch_check.py`). No track or via moved.
+- **The analog fallback loop could not lock.** Its integrator had lost rev A's zero: two integrators in a row, the VCXO and
+  U635, and a phase margin of -14 to -30 degrees. R632 and R633, 1.2 kohm in series with C636 and C637, put it back, and R635 and R636 are 49.9 kohm
+  (they were 10): 48 to 55 degrees for an idle of 0.15 to 0.9 V between the arm's outputs (`sim/lock/analog_loop.py`). The normal
+  path, the FPGA's loop through the DAC, was not affected. LOOP_HOLD resets this integrator (the VCXO goes to the middle of its
+  range); it never held it, as `docs/INTERFACES.md` used to say.
+- **A 15 V supply in the DC jack could stay locked out.** The overvoltage lockout let go below 13.3 to 14.3 V at the eFuse, a supply
+  rings past the trip as it is plugged in, and the label says 11 to 15 V. R357 is 30.1 kohm (34.8 before): out above 16.7 to 17.9 V,
+  back below 15.2 to 16.3 V (`tools/jack_range.py`). The mast feeds' switches stand 18 V.
+- **The FMC's eFuse (U200) had no capacitor at its IN or OUT pin**; the bus's two 22 uF stand 130 mm away beside the other eFuse. C208 (100 nF)
+  and C207 (1 uF) are at its pins, as its data sheet asks.
+- **The synthesizers' lock pins drove their LEDs through 1 kohm**, 1.4 mA from a logic output whose data sheet gives no drive at all, on the same wire the expander
+  reads. R1212 and R1213 are 3.3 kohm.
+- **Three regulators' input vias met their capacitor's pad by 0.075 mm of copper** (`tools/etch_check.py`: 3V8_IN_A, 3V8_IN_D, 3V8_IN_PLL_RX). A
+  track lies across each now.
+- **Paste on the antenna jacks' ten lands.** They are soldered by hand; paste reflowed without the part leaves domes that keep its legs
+  off the pads. None is printed now.
+- **The Gerber job file described another board:** seven equal dielectrics, no finish, revision "rev?". `tools/board_facts.py` writes the
+  ordered stack-up, the finish, the revision and the date into the board file, and the release stops when the plotted files say anything else.
+- **The order.** `mfg/release/FABRICATION_NOTES.txt` follows JLCPCB's form line by line, both remarks are under 200 characters, the
+  impedance table is in the Gerber zip, and the release fails when a part is short for two boards, asked within the hour, or when the notes do not
+  follow the form. Two parts that ran out have a stand-in on the same pads (`mfg/stand_ins.json`).
+- **The six new parts and their copper** were put onto the routed board by `tools/add_parts.py`; a new route takes them from the model.
+
+- **The two converters' coils saturated at 2.5 A**, under the chip's own limit of 4.2 to 5.8 A: in an overload nothing would have slowed the current. L320 and
+  L330 are SLO0420T4R7MTT now, the same size and land, 6.3 A (`tools/coil_limit.py`).
+- **The serial clock could be counted twice.** SCLK runs 283 mm in a tree to nine chips from an SN74AXC8T245 whose edge takes under a nanosecond, with no resistor: solved
+  as laid, its edge steps back up to 1.2 V between a DAC60508's thresholds (0.3 V with a typical driver at another), so a chip could see a clock twice and take
+  a wrong word. R405 and R406, 330 ohm, stand in the clock and the data at the translator now: 0.12 V at the worst (`sim/slow_lines.py`, a gate; 33 ohm would leave 0.9 V). The price is an edge of
+  40 ns: the bus runs at 5 MHz at most, and the carrier loop writes its DAC every 6 us (section 16 has what that costs: 11° of phase margin). The FPGA's side of it leaves with DRIVE 4 and SLEW SLOW. The select and latch lines still overshoot for a nanosecond
+  or two; nothing counts their edges. The next route: 100 ohm at each output of U402 and U403.
+- **Tracks ran under the grounded metal bodies of the vertical jacks** with solder mask alone between: 54 tracks and vias of 13 nets, PA_EN,
+  SPI_SCLK and MOSI among them. A square of silkscreen ink lies under each body now, a second coat (`tools/shell_ink.py`). The next route is to keep these squares
+  free of other nets on the jack's face.
+
+What was looked at and left as it is:
+
+- **The receive attenuator guards the demodulator.** The ADL5380 takes +15 dBm; the PMA3-83LN+ before it (U830) gives about +18 dBm in saturation, about +17 after the
+  balun. With U820 at 0 dB a jack level over about -20 dBm gets there. After power-up U820 stands at 31.75 dB (its data sheet), and from 20 dB up no
+  level the first amplifier survives can do it. The program that sets U820 has to keep to this: never under 20 dB while the detector (RXDET_V) reads over +10 dBm
+  at the demodulator. Next revision: a 3 dB pad between C833 and T850.
+- **A 15 V supply plugged in live rings.** Into C350 with D351 across it the eFuse's input reaches 20 to 24 V over an ordinary cable (0.5 to 1 uH, 0.15 ohm)
+  and 27 to 31 V over a stiff one (0.05 ohm), against 28 V absolute (a sum in Python, not SPICE). Plug the supply in first, then switch
+  it on; or use 12 V, which stays under 26 V in every case tried. Next revision: 47 uF of electrolytic beside C350.
+- **TX_INH's pull-up goes to 5V0_TX.** Should that regulator alone die, the outputs' drivers would see a floating inhibit. From 5V0_OUT the pull-up
+  would push 0.5 mA into an unpowered ADL5375 in the opposite case. Neither is better.
+- **IN0 to IN6 with the termination off and 5 V held on them** put the comparator's input a diode's drop above its supply, over its
+  rating. The README's limit for the jacks, about 2.5 V held, covers it.
+- **Two nets of the transmitter have no path to ground at DC:** TX_OUT with TX_TAP, between C773, C776 and C1300; and TX_ANT with
+  MTX_RF, since L1301 is not fitted. The first can creep to the amplifier's 8 V at most, 0.8 nC in C1300, on 50 V parts. The second is
+  the antenna's own centre: on the roof use an antenna whose feed is a short at DC, or fit L1301 (R1300, 10 kohm, is behind it).
+  Next revision: 100 kohm from MTX_RF to ground.

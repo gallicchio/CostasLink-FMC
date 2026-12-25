@@ -11,7 +11,7 @@ which file:
   readme_latency.svg    rev A's turnaround against this board's, leg by leg (the same file's comparison table)
   readme_chains.svg     the receive and transmit chains as laid against the makers' circuits at the pins
                         (sim/aslaid/out/cascade.json, written by sim/aslaid/cascade.py on the routed copper)
-  readme_launch.svg     the antenna jack's launch by 3D field solve (sim/launch/el_*.npz, endlaunch.py) against the
+  readme_launch.svg     the antenna jack's launch by 3D field solve (sim/field/launch_solved.npz, launch.py) against the
                         through-hole SMA's (sim/launch/antipad_2.6.log: its fitted 1.0 pF shunt)
   readme_field.png      |E| at 5.8 GHz in the end launch (build/el_field, endlaunch.py --dump)
   readme_fastpath.png   the latency path and the 50 ohm lines in the routed copper (hardware/CostasLink-FMC.kicad_pcb)
@@ -414,11 +414,11 @@ def chains():
 def launch():
     plt = _plt()
     import numpy as np
-    # the eight-layer board's launch: all six inner planes voided 3.0 mm wide under the pad, the taper 0.25 mm
-    # (the solver's file name rounds the taper to one decimal)
-    z = np.load(os.path.join(ROOT, "sim", "launch", "el_In1In2In3In4In5In6_w3.0_l4.25_t0.2.npz"))
+    # the eight-layer board's launch: all six inner planes voided 3.0 mm wide under the pad, the taper 0.25 mm, In1's
+    # strip of ground across the void at the board's edge; and the same without the strip, as it was until 2026-12-24
+    z = np.load(os.path.join(ROOT, "sim", "field", "launch_solved.npz"))
     f = z["f"] / 1e9
-    s11 = 20 * np.log10(np.abs(z["s11"]))
+    s11, bare = (20 * np.log10(np.abs(z[k])) for k in ("strip_s11", "bare_s11"))
     log = open(os.path.join(ROOT, "sim", "launch", "antipad_2.6.log")).read()
     rep = json.loads(log[log.rindex("\n{") + 1:])                  # the run's closing report
     C = rep["C_pF"] * 1e-12
@@ -430,21 +430,24 @@ def launch():
     ax.axhline(-15, color=AXIS, lw=1.0, ls=(0, (3, 3)), zorder=1)
     ax.text(3.05, -14.4, "15 dB return loss", fontsize=8.4, color=INK2)
     ax.plot(f[m], s11_th[m], color=ORANGE, lw=1.8, ls=(0, (5, 2)), zorder=3)
+    ax.plot(f[m], bare[m], color=BLUE, lw=1.4, ls=(0, (1, 1.5)), zorder=3)
     ax.plot(f[m], s11[m], color=BLUE, lw=2.2, zorder=4)
     band = (f >= 4.9) & (f <= 6.0)
     worst = s11[band].max()
     ax.text(7.95, s11_th[np.argmin(abs(f - 7.95))] - 1.4, "through-hole SMA, as rev A:\nits stub, %.1f pF" % rep["C_pF"],
             fontsize=8.8, color=INK2, ha="right", va="top")
-    ax.text(6.15, -25.0, "end launch, six inner planes voided:\n%.1f dB at worst in 4.9-6.0 GHz" % worst,
+    ax.text(6.15, -30.0, "end launch, this board:\n%.1f dB at worst in 4.9-6.0 GHz" % worst,
             fontsize=8.8, color=INK, ha="left", va="top")
     ax.legend(handles=[plt.Line2D([], [], color=BLUE, lw=2.2, label="end launch (this board)"),
+                       plt.Line2D([], [], color=BLUE, lw=1.4, ls=(0, (1, 1.5)),
+                                  label="without layer 2's strip at the edge (%.1f dB)" % bare[band].max()),
                        plt.Line2D([], [], color=ORANGE, lw=1.8, ls=(0, (5, 2)), label="through-hole SMA (rev A's kind)")],
               loc="lower right", fontsize=9)
     ax.set_xlim(3, 8); ax.set_ylim(-40, 0)
     ax.set_xlabel("GHz"); ax.set_ylabel("S11, dB")
     ax.set_title("The antenna jack's launch, by 3D field solve")
     _subtitle(ax, "openEMS: the connector, the pad, the eight-layer stack and its vias; band shaded")
-    _source(fig, "sim/launch/endlaunch.py (the end launch, solved); sim/launch/launch_fmc.py (the through-hole jack, "
+    _source(fig, "sim/field/launch.py (the end launch, solved); sim/launch/launch_fmc.py (the through-hole jack, "
                  "solved on the six-layer stack at -3.1 dB at 5.8 GHz and fitted by the shunt drawn)")
     _save(fig, "readme_launch")
 
@@ -555,7 +558,7 @@ def field():
              color=INK, ha="left")
     fig.text(0.08, 0.925, "openEMS: the SMA, the pad, the taper, the vias and the eight-layer stack; metal grey",
              fontsize=9, color=INK2, ha="left")
-    _source(fig, "sim/launch/endlaunch.py --dump (build/el_field8); the same solve gives S11 -23.1 dB worst in 4.9-6.0 GHz",
+    _source(fig, "sim/launch/endlaunch.py --dump (build/el_field8); drawn without layer 2's strip at the edge",
             y=0.045)
     _save(fig, "readme_field", png=True, dpi=150)
 

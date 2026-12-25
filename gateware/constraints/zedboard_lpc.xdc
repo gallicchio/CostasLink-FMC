@@ -34,12 +34,12 @@ set_property -dict {PACKAGE_PIN F18   IOSTANDARD LVDS_25} [get_ports txq0_p]   ;
 set_property -dict {PACKAGE_PIN E21   IOSTANDARD LVDS_25} [get_ports txq1_p]   ;# transmit drive, Q axis, pair 2 of 4, FMC C26; N on D21 (FMC C27)
 set_property -dict {PACKAGE_PIN A16   IOSTANDARD LVDS_25} [get_ports txq2_p]   ;# transmit drive, Q axis, pair 3 of 4, FMC H31; N on A17 (FMC H32)
 set_property -dict {PACKAGE_PIN C17   IOSTANDARD LVDS_25} [get_ports txq3_p]   ;# transmit drive, Q axis, pair 4 of 4, FMC G30; N on C18 (FMC G31)
-set_property -dict {PACKAGE_PIN G15   IOSTANDARD LVCMOS25} [get_ports spi_sclk]   ;# serial clock, FMC H22, carrier to module
-set_property -dict {PACKAGE_PIN G16   IOSTANDARD LVCMOS25} [get_ports spi_mosi]   ;# serial data to the module, FMC H23, carrier to module
+set_property -dict {PACKAGE_PIN G15   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_sclk]   ;# serial clock, 5 MHz at most, FMC H22, carrier to module
+set_property -dict {PACKAGE_PIN G16   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_mosi]   ;# serial data to the module, FMC H23, carrier to module
 set_property -dict {PACKAGE_PIN G20   IOSTANDARD LVCMOS25} [get_ports spi_miso]   ;# serial data from the module, FMC G21, module to carrier
-set_property -dict {PACKAGE_PIN G21   IOSTANDARD LVCMOS25} [get_ports loop_hold]   ;# hold the carrier loop, FMC G22, carrier to module
-set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25} [get_ports tx_enable]   ;# transmitter and outputs allowed; low at power-up, FMC H25, carrier to module
-set_property -dict {PACKAGE_PIN E20   IOSTANDARD LVCMOS25} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
+set_property -dict {PACKAGE_PIN G21   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports loop_hold]   ;# high resets the analog fallback loop's integrator, FMC G22, carrier to module
+set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports tx_enable]   ;# transmitter and outputs allowed; low at power-up, FMC H25, carrier to module
+set_property -dict {PACKAGE_PIN E20   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN L18   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on L19 (FMC H5)
 set_property -dict {PACKAGE_PIN D18   IOSTANDARD LVCMOS25} [get_ports adc_dco]   ;# the ADC's data clock (the N leg is held low on the module), FMC G2, module to carrier
 set_property -dict {PACKAGE_PIN C15   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in5_p]   ;# single-threshold input 5, not on ZCU102 J4, FMC H34; N on B15 (FMC H35)

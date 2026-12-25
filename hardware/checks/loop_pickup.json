@@ -16,7 +16,7 @@
   "NF_TX": 2.62,
   "TUNE_RX": 3.06,
   "TUNE_TX": 3.0,
-  "VC_ANA": 10.56,
+  "VC_ANA": 11.32,
   "VC_DAC": 11.68,
   "VC_SW": 3.62
  },
@@ -318,6 +318,14 @@
    "closest_mm": 0.25
   },
   {
+   "net": "VC_ANA",
+   "layer": "B.Cu",
+   "neighbour": "INT_Z",
+   "neighbour_layer": "B.Cu",
+   "mm": 1.77,
+   "closest_mm": 0.319
+  },
+  {
    "net": "INT_SUM",
    "layer": "In2.Cu",
    "neighbour": "ADC_AP",
@@ -356,6 +364,14 @@
    "neighbour_layer": "F.Cu",
    "mm": 1.64,
    "closest_mm": 0.125
+  },
+  {
+   "net": "VC_ANA",
+   "layer": "B.Cu",
+   "neighbour": "3V3_A",
+   "neighbour_layer": "B.Cu",
+   "mm": 1.57,
+   "closest_mm": 0.356
   },
   {
    "net": "VC_ANA",
@@ -792,15 +808,7 @@
   {
    "net": "INT_SUM",
    "layer": "B.Cu",
-   "neighbour": "VC_ANA",
-   "neighbour_layer": "B.Cu",
-   "mm": 0.62,
-   "closest_mm": 0.4
-  },
-  {
-   "net": "VC_ANA",
-   "layer": "B.Cu",
-   "neighbour": "INT_SUM",
+   "neighbour": "INT_Z",
    "neighbour_layer": "B.Cu",
    "mm": 0.62,
    "closest_mm": 0.4

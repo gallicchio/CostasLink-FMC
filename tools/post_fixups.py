@@ -7,6 +7,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 1. every through-hole SMA's centre pin without its rings on the inner layers (CLAUDE_PCB.md section 14);
 2. vias tented on both faces (a mask opening beside a pad is a bridge);
 2b. every date on the silkscreen made the design's date (gen/board_info.py DATE: Prompt 54's revision);
+3b. the planes' voids under the end launches with In1's strip of ground at the edge (gen/launch_geom.py STRIP_TO);
 3. a ground via with nothing but zones on it (a stitching via: no track ends in it) is removed from a fiducial's
    clear ring (1.6 mm, the mask opening's edge and a margin);
 4. the SMA jacks' labels (gen/jack_labels.py: name, direction, limit) in place of the names alone, and the board's
@@ -22,7 +23,8 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 6d. each footprint's LCSC field, and each unconnected pin on the net name the schematic gives it, so that KiCad's
     schematic parity (tools/parity_check.py) compares like with like;
 6e. ground vias in each chip's paddle that has fewer than four, where they clear every other net (tools/paddle_vias.py);
-6f. no paste on the pads of a part that is not fitted (design review round 1);
+6f. no paste on the pads of a part that is not fitted (design review round 1), nor on an end-launch jack's (2026-12-24:
+    it is soldered by hand, by JLCPCB or by us, and paste reflowed without it leaves domes under its legs);
 7. the zones refilled, the board saved. Prints what it changed.
 """
 import json
@@ -99,6 +101,22 @@ def main():
             board.Delete(z)
             tapers += 1
     print("post_fixups: %d end-launch tapers as copper polygons (their zones could not fill)" % tapers)
+    # 3b. the voids under the end launches' pads, with the strip of ground that In1 keeps at the board's edge
+    # (gen/launch_geom.py STRIP_TO, 2026-12-24). Drawn again only where they are not as the generator draws them now.
+    import copper
+    import launch_geom as LG
+    want = {"" if not LG.STRIP_TO.get(l) else " from %.2f" % LG.STRIP_TO[l] for l in LG.VOID_LAYERS}
+    voids = 0
+    for fp in board.GetFootprints():
+        if "EndLaunch" not in fp.GetFPIDAsString():
+            continue
+        stem = "launch void " + fp.GetReference()
+        have = [z for z in board.Zones() if z.GetZoneName().startswith(stem)]
+        if {z.GetZoneName()[len(stem):] for z in have} != want:
+            for z in have:
+                board.Delete(z)
+            voids += copper.launch_voids(board, fp)
+    print("post_fixups: %d rule areas drawn under the end launches (In1's strip at the edge)" % voids)
     import jack_labels as JL
     old = JL.remove_old(board, pcbnew)
     back = JL.name_to_back(board, pcbnew, BI.NAME + " rev")
@@ -193,7 +211,7 @@ def main():
     # seven DNP parts' pads were in the paste gerbers. A part fitted later is soldered by hand.
     nopaste = 0
     for fp in board.GetFootprints():
-        if fp.IsDNP():
+        if fp.IsDNP() or "EndLaunch" in fp.GetFPIDAsString():
             for pad in fp.Pads():
                 ls = pad.GetLayerSet()
                 if ls.Contains(pcbnew.F_Paste) or ls.Contains(pcbnew.B_Paste):
@@ -201,7 +219,7 @@ def main():
                     ls.RemoveLayer(pcbnew.B_Paste)
                     pad.SetLayerSet(ls)
                     nopaste += 1
-    print("post_fixups: paste taken off %d pads of parts not fitted" % nopaste)
+    print("post_fixups: paste taken off %d pads of parts not fitted and of the end-launch jacks" % nopaste)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(path)
     print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "

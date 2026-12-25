@@ -22,10 +22,10 @@ STATES = [
     dict(name="ZC706 or ZedBoard, VADJ 2.5 V", set={"VADJ": (2.375, 2.625)}, off=("12V_JACK",)),
     dict(name="ZCU102 with a blank EEPROM: VADJ off", off=("VADJ", "12V_JACK")),
     dict(name="the auxiliary 3.3 V alone", off=("VADJ", "12P0V", "3P3V", "12V_JACK")),
-    # the jack may bring anything up to its lockout, 15 V; the bus is then the jack less its diode
+    # the jack may bring 15 V and 5 % more; the bus is then the jack less its diode
     dict(name="on the jack, no carrier", off=("VADJ", "12P0V", "3P3V", "3P3VAUX"), on=("12V_BUS",),
-         set={"12V_BUS": (9.4, 15.0)}),
-    dict(name="ZCU102 with the jack powered too", set={"VADJ": (1.71, 1.89), "12V_BUS": (9.4, 15.0)}),
+         set={"12V_BUS": (9.4, 15.75)}),
+    dict(name="ZCU102 with the jack powered too", set={"VADJ": (1.71, 1.89), "12V_BUS": (9.4, 15.75)}),
     # the wrong supply in the jack: its eFuse stays off, and the carrier feeds the bus
     dict(name="a 20 V laptop supply in the jack", set={"VADJ": (1.71, 1.89), "12V_JACK": (20.0, 20.0)}),
     # power-up: the TPS7A20s' 3.3 and 1.8 V are up in about a millisecond, the TPS7A94s' 5 V rails take some 11 ms

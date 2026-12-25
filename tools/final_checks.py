@@ -9,7 +9,8 @@ and every check read the same file. Then, in order:
      their wired faults, the schematic read back through KiCad);
   1. DRC with the zones refilled (tools/drc.py; the filled board is saved beside the report); every net whole by
      real copper at every join (tools/thin_joins.py);
-  2. the release: gerbers, drill, BOM, CPL, placement checks (mfg/make_release.py);
+  2. the release: gerbers, drill, BOM, CPL, placement checks, the order page line by line, every part's stock of this
+     hour (mfg/make_release.py);
   3. the launches and relief windows in the plotted gerbers (tools/launch_check.py);
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
      the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
@@ -75,10 +76,17 @@ def main():
     # capacitor made a place after the routing was still in the BOM and in the chains' model: this file is written
     # when a board is generated, and none had been since)
     step("the model's parts for the release", [sys.executable, "gen/board.py", "--input"], tail=2)
+    step("the loop's zero is there, and the loop is stable", [sys.executable, "sim/lock/analog_loop.py"], tail=1)
+    step("the DC jack works over its label's range", [sys.executable, "tools/jack_range.py"], tail=2)
+    step("each converter's coil holds the converter's current limit", [sys.executable, "tools/coil_limit.py"], tail=3)
+    step("the parts added after the routing", [sys.executable, "tools/add_parts.py", BI.PCB], tail=2)
     step("fix-ups that need no routing", [sys.executable, "tools/post_fixups.py", BI.PCB], tail=3)
     step("the supplies widened into pours on their own layer", [sys.executable, "tools/rail_pours.py", BI.PCB], tail=3)
     # rev A's REVB R1: a track carrying more than its width allows is widened where there is room (rail_drop judges)
     step("narrow tracks under heavy current widened", [sys.executable, "tools/widen_heavy.py", BI.PCB], tail=4)
+    # the stack-up, finish, revision and date in the board file, so that the Gerber job file says what is ordered
+    step("ink between the jacks' metal bodies and the tracks under them", [sys.executable, "tools/shell_ink.py", BI.PCB], tail=1)
+    step("the board file says what is ordered", [sys.executable, "tools/board_facts.py", BI.PCB], tail=1)
     step("DRC", [sys.executable, "tools/drc.py", BI.PCB], tail=24)
     filled = os.path.join(ROOT, "build", "drc", BI.NAME + ".kicad_pcb")
     if os.path.exists(filled):
@@ -94,6 +102,9 @@ def main():
     step("ground under every chain line", [sys.executable, "tools/ref_plane.py", BI.PCB], tail=3)
     # rev A's REVB row 5: the reference clocks kept 0.5 mm from the transmit baseband
     step("the references clear of the transmit baseband", [sys.executable, "tools/ref_clear.py", BI.PCB], tail=4)
+    step("the ground's own copper: joined, beside the lines, at the antenna jacks", [EM, "tools/ground_check.py", BI.PCB], tail=8)
+    step("no joint that holds by a touch, no two nets that do", [EM, "tools/etch_check.py", BI.PCB], tail=8)
+    step("the serial clock's edge passes each chip's threshold once", [EM, "sim/slow_lines.py", BI.PCB], tail=2)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part, and every part placed by its pin, at that pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)

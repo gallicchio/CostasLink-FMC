@@ -24,8 +24,14 @@ import stack as _ST
 # 0.5 mm -19.2 dB, 0.25 mm -23.1 dB (and -18.7 dB over 3.9 to 7.2 GHz). The six-layer board keeps the 1.0 mm it was
 # solved with (-15.1 dB).
 TAPER = 0.25 if _ST.N == 8 else 1.0
-# TO FIX (HANDOFF.md, first section): In1's void should leave a strip of ground at the board's edge, and the dB above are too good: 2026-12-23
+# (Those dB are too good: that model took its line's impedance from KiCad, not off the model. sim/field/launch.py, on this
+# board's stack at two mesh densities with the impedance read off it, is what counts since 2026-12-24.)
 VOID_LAYERS = tuple(_ST.INNER)                          # every inner layer voided under the pad: its reference is then B.Cu's pour
+# A strip of In1's ground across the void, at the board's edge: In1's void begins this far in, the other layers' at the
+# edge. The copper itself begins 0.30 mm in (the edge's clearance), so the strip is 0.25 mm wide. It is the capacitance
+# that the long pad over a void lacks at the connector's end (sim/field/launch.py; docs/DESIGN_NOTES.md 19.12).
+STRIP_TO = {"In1.Cu": 0.55} if _ST.N == 8 else {}
+EDGE_CLEAR = 0.30                      # copper to the board's edge (gen/project.py)
 # (sim/launch/el_*.log, S11 at 5.8 GHz / worst at 4.9-6.0 GHz: In1-In2 -12.6 / -12.3 dB; In1-In3 -15.3 / -14.8;
 # all four -15.6 / -15.1, the only one through 15 dB; In1-In3 with a 4 mm void -15.5 / -14.9)
 VOID_W, VOID_LEN = 3.0, PAD_LEN

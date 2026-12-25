@@ -6,6 +6,11 @@ Beside them, from JLCPCB's own records of each part (`mfg/release_checks.py`): `
 pattern against our footprint: a hole the board lacks stops the release) and `CODE_CHECK.txt` (each code's value,
 maker's number, package and stock). The CPL's rotations are simulated: JLCPCB's drawing of every part of three or
 more pads, placed as the CPL says, must land on our pads pin for pin, on both sides.
+
+**At the order, follow `mfg/release/FABRICATION_NOTES.txt`** (since 2026-12-24): JLCPCB's form line by line, both remarks ready to paste, the three files to
+upload, the parts that are short or thin that hour. The release writes it from the board file and fails without it, or when it does not
+follow the form (`mfg/order_form.py`). This page gives the reasons.
+
 What the order page asks, and what this board needs:
 
 ## The board
@@ -14,7 +19,7 @@ What the order page asks, and what this board needs:
 |---|---|---|
 | layers | 8 | `gen/stack.py`: F / GND / signals / GND / supplies / signals / GND / B |
 | dimensions | 168 x 68.5 mm (D+2; 120 mm before) | the Gerbers' outline |
-| thickness | 1.6 mm, and a note on the order: **"finished thickness 1.6 mm, not over 1.70 mm"** | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
+| thickness | 1.6 mm; the PCB remark asks for 1.45 to 1.70 mm finished at the right edge | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
 | impedance control | yes, stack-up **JLC08161H-7628** (the lines and their targets: `docs/DESIGN_NOTES.md` and `gen/stack.py`; JLCPCB's form asks only for the stack) | every line width was solved on this stack (`sim/pair_xsec.py`, `sim/xsec.py`); a different stack moves every 50 ohm line and every pair; `docs/TO_FETCH.md` item 16: compare JLCPCB's stack-up dialog with `docs/research/JLC_8LAYER_STACK.md` |
 | material | FR-4, TG155 or better | the PA's and the regulators' heat |
 | outer / inner copper | 1 oz / 0.5 oz | the stack-up's own; the rails' resistance and the lines' widths assume it |
@@ -36,13 +41,13 @@ What the order page asks, and what this board needs:
 | panel and edge rails | JLCPCB's choice is fine, but **rails on the two long edges only**, not the front edge | the jacks overhang the front edge by up to 9.7 mm, and the end launches' pads reach it |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB) |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
-| parts | every part is in JLCPCB's stock for two boards (2026-12-16, `CODE_CHECK.txt`); re-check the few with little stock at the order, the PA (U770, PMA3-83MP+: 2 left) above all | |
+| parts | **THS4541IRUNR (U860, U870) is short** on 2026-12-24: 0 free, 4 needed; buy it first (below). Two others are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1 | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
-| consigned parts | none | |
+| consigned parts | none, unless the THS4541 comes that way | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
-| order remark for the end-launch SMAs (J1300, J1350) | "J1300 and J1350 are edge-mount SMAs that clamp the board's front edge (x = 168 mm): centre pin and both top legs soldered on the top, both bottom legs on the bottom. Do not join panel boards or rails at that edge." | the end launches straddle the edge (design review round 1, Kimi K3.1 Pro's MC-05) |
-| the end launches in the preview | J1300 (TX, 6.0 mm from the top edge) at (168, 62.5) and J1350 (RX) at (168, 6.0) in the CPL, whose origin is the lower-left corner; top side, rotation 0: the body off the board past x = 168, the flange on the edge, the centre pin on the TX_ANT / RX_ANT pad | JLCPCB has no drawing of C42394535, so the CPL carries KiCad's 0 as for rev A's edge SMA (`PLACEMENT_CHECKS.txt`; GPT-6.3 Astra's M1) |
+| the end-launch SMAs J1300 and J1350 | **not in the order**: JLCPCB has one, four are needed. Buy four Amphenol RF 132322 elsewhere and solder them by hand (`mfg/release/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
+| the end launches in the preview | they are not there: the right short edge has two empty places | |
 
 ## Hardware not from JLCPCB
 
@@ -59,10 +64,15 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 ## Before paying
 
-- **The antenna jacks' launch is to be mended first** (2026-12-23): `HANDOFF.md`, its first section.
+- **The THS4541IRUNR (C2057378) first.** 0 free on 2026-12-24 (1 in the listing), 4 needed. On the same pads: only THS4541IRUNT (C2876395), the same chip on a small reel, 2 free: enough for one board.
+  Everything else in stock has another package: the THS4541QRGTRQ1 (3203 free, 3 x 3 mm) would need both arms laid again. So: JLCPCB's pre-order or global sourcing
+  for four THS4541IRUNR or IRUNT, or four from a distributor sent to JLCPCB as consigned parts, and the boards ordered when they lie there.
+- **Thin on 2026-12-24, 17:28** (free / needed for two boards): ADL5380 3 / 2, balun HHM1907B1 6 / 5, TLV3801 35 / 34, YC124-FR-0768RL 31 / 20. Buying these first with the THS4541 is
+  cheap insurance: the board cannot be built without the first three.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.
-- The stock of the parts with few left (`CODE_CHECK.txt` lists any short for two boards). The ADL5380 (U850, LCSC
+- **How the stock went before** (the ADL5380 above all: nothing else fits its place):
+  The stock of the parts with few left (`CODE_CHECK.txt` lists any short for two boards). The ADL5380 (U850, LCSC
   C579152, ADL5380ACPZ-R7) above all: **none at JLCPCB on 2026-12-08, nor on 2026-12-10** (3 on 2026-12-02, 18 in
   October), and nothing
   else fits its place; two boards need 2. If it is still out at the order: JLCPCB's global sourcing for

@@ -184,13 +184,13 @@ def code_check(rows, P):
         if m and m.group(1) not in desc:
             bad.append("footprint %s, JLCPCB's package %r" % (fpn, part.get("componentSpecificationEn")))
         need = BOARDS * len(refs)
-        stock = int(part.get("stockCount") or 0)
+        stock = jlc_api.free(part)
         order = jlc_api.order_qty(part, need)
         if stock < order:
-            low.append("%s %s (%s): %d in stock, %d to order for %d boards" % (code, value, ",".join(refs[:3]), stock,
+            low.append("%s %s (%s): %d free, %d to order for %d boards" % (code, value, ",".join(refs[:3]), stock,
                                                                               order, BOARDS))
         for b in bad:
             problems.append("%s on %s: %s" % (code, ",".join(refs[:4]) + (" ..." if len(refs) > 4 else ""), b))
-        lines.append("%-11s %-22s %-6s %4d placed  stock %7d (%s)  %s" % (code, value[:22], jlc_api.library_type(part)[:6],
+        lines.append("%-11s %-22s %-6s %4d placed  free  %7d (%s)  %s" % (code, value[:22], jlc_api.library_type(part)[:6],
                                                                        len(refs), stock, ts[:16], "; ".join(bad) or "ok"))
     return problems, low, lines

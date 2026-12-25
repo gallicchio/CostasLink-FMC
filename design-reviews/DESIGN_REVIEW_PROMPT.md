@@ -179,9 +179,9 @@ clone's commit, assembled by JLCPCB. The claim is that:
    right way round.
 3. They meet the README's numbers:
    - receive gain 35.6 dB and transmit gain 34.0 dB at 5.8 GHz, as laid;
-   - the antenna jacks' return loss 23.1 dB or better from 4.9 to 6.0 GHz;
+   - the antenna jacks' return loss 29 dB or better from 4.9 to 6.0 GHz;
    - the turnaround from RX jack to TX jack about 9 to 10 ns, 1.83 ns of it the routed copper;
-   - the carrier locked in 0.8 to 1.5 ms;
+   - the carrier locked in 0.6 to 1.5 ms;
    - 974 mA typical from the carrier's 12 V with the fan.
 4. The inputs and outputs work as `docs/OPTICS_IO.md` says.
 5. Nothing blocks the order.

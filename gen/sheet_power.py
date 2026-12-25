@@ -201,6 +201,12 @@ def draw(c):
                "also read by the telemetry ADC).\n"
                "- OVLO is the jack's good line (JACK_GOOD): while a supply at the DC jack is good, this input is off and "
                "the jack feeds the bus (no two supplies fight).")
+    # its own capacitors: the bus's 22 uF stand 130 mm away
+    q = xy(fe, "IN")
+    down("C208", q[0] - 10 * G, q[1], text="left")
+    o = xy(fe, "OUT")
+    W((o[0] + 6 * G, o[1]), (o[0] + 9 * G, o[1]))
+    down("C207", o[0] + 9 * G, o[1])
     q = xy(fe, "OVLO")
     W(q, (q[0] - 4 * G, q[1]))
     port(q[0] - 4 * G, q[1], "JACK_GOOD", face="left", size=1.0)
@@ -215,7 +221,7 @@ def draw(c):
     fj = efuse("U350", 127.0, yj, None, ("R350", "R351"), None, "R355", "R352", "C353", "C354",
                "TPS259470A, the DC jack's eFuse (a 12 V supply on the barrel jack, center positive).\n"
                "- SS34 in series: reverse polarity is blocked.\n"
-               "- UVLO 10.3 V; OVLO 15.6 V (402k over 34.8k); current limit 2.5 A (1.33k).\n"
+               "- UVLO 10.3 V; OVLO 17.2 V, back at 15.6 V (402k over 30.1k); current limit 2.5 A (1.33k).\n"
                "- AUXOFF (JACK_GOOD) is the divided jack voltage, read by the other eFuse's OVLO.\n"
                "- D351, an SMF20A TVS: a supply plugged in rings to twice its voltage, and the diode holds the "
                "peak; the TVS keeps it under the eFuse's 28 V.")

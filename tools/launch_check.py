@@ -8,13 +8,15 @@ SMA antipads at 1.8 mm while the design said 4 mm.
 
 CostasLink-FMC (rewritten 2026-11-26 from rev A's, which read rev A's gen/routes):
 - every end-launch jack (gen/launch_geom.py): no copper on any of LG.VOID_LAYERS inside the void under its centre pad,
-  and no top pour inside the 1.27 mm gap beside the pad;
+  no top pour inside the 1.27 mm gap beside the pad, and the strip of ground that In1 keeps across the void at the
+  board's edge there, whole and as wide as it was solved (LG.STRIP_TO);
 - every through-hole SMA: no pad flash at the centre pin on the inner layers, and no plane copper within
   copper.LAUNCH_R - 0.05 mm of the pin on every inner layer and B.Cu;
 - every relieved pad (a two-pad part's pad on a 50 ohm net, gen/copper.rf_relief): no In1 copper under it.
 Exit 1 with the list of what fails; writes hardware/checks/launches.json.
 """
 import os, re, sys, math, json, glob
+import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "gen"))
@@ -59,14 +61,26 @@ def gerber(path):
     return flashes, regions
 
 
+_ARR = {}
+
+
+def _arrays(poly):
+    """The polygon's edges as arrays, and its box, once for each polygon."""
+    a = _ARR.get(id(poly))
+    if a is None:
+        q = np.asarray(poly, float)
+        x1, y1 = q[:, 0], q[:, 1]
+        a = _ARR[id(poly)] = (x1, y1, np.roll(x1, -1), np.roll(y1, -1), x1.min(), x1.max(), y1.min(), y1.max(), poly)
+    return a
+
+
 def inside(px, py, poly):
-    ok, n = False, len(poly)
-    for i in range(n):
-        x1, y1 = poly[i]
-        x2, y2 = poly[(i + 1) % n]
-        if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
-            ok = not ok
-    return ok
+    """Is the point in the polygon? The crossings of a ray to the right, counted."""
+    x1, y1, x2, y2, xa, xb, ya, yb, _ = _arrays(poly)
+    if px < xa or px > xb or py < ya or py > yb:
+        return False
+    k = (y1 > py) != (y2 > py)
+    return bool(np.count_nonzero(px < x1[k] + (py - y1[k]) * (x2[k] - x1[k]) / (y2[k] - y1[k])) % 2)
 
 
 def nearest_copper(px, py, regions, rmax=4.0):
@@ -123,6 +137,7 @@ def main(argv):
     pads = board_pads(BI.PCB)
     fails, rows = [], []
     void_layers = [l.replace(".", "_") for l in LG.VOID_LAYERS]
+    strips = {l.replace(".", "_"): v for l, v in LG.STRIP_TO.items()}
     # the end launches
     for (ref, num, x, y, w, h, net, lays, drill, fpid, fx, fy, rot) in pads:
         if "EndLaunch" not in fpid or num != "1":
@@ -134,10 +149,24 @@ def main(argv):
             for ly in [-(LG.VOID_W / 2 - 0.1) + k * 0.2 for k in range(int((LG.VOID_W - 0.2) / 0.2) + 1)]:
                 px, py = T(lx, ly)
                 for k in void_layers:
-                    if copper_at(parsed[k][1], px, py):
+                    if -lx > strips.get(k, 0.0) and copper_at(parsed[k][1], px, py):
                         bad.setdefault(k, (lx, ly))
-        for k, (lx, ly) in bad.items():
-            fails.append("%s: %s copper inside the launch's void (%.2f, %.2f mm in the jack's frame)" % (ref, k, lx, ly))
+        # the strip of ground that a layer keeps across the void at the board's edge, read off the plotted copper: whole
+        # from one ground pad to the other, from the edge's clearance to LG.STRIP_TO (within 0.03 mm)
+        strip = {}
+        for k, to in strips.items():
+            # five points across the strip's two edges and its middle, at seven places from one ground pad to the other
+            lo, hi = LG.EDGE_CLEAR, to
+            wrong = [(lx, round(ly, 2)) for ly in [i * (LG.VOID_W / 2 - 0.05) / 3 for i in range(-3, 4)]
+                     for lx, there in ((lo - 0.03, 0), (lo + 0.03, 1), ((lo + hi) / 2, 1), (hi - 0.03, 1), (hi + 0.03, 0))
+                     if copper_at(parsed[k][1], *T(-lx, ly)) != bool(there)]
+            on = [0.01 * i for i in range(20, 90, 2) if copper_at(parsed[k][1], *T(-0.01 * i, 0.0))]
+            strip[k] = (on[0], on[-1]) if on else None
+            if wrong:
+                fails.append("%s: %s's strip of ground at the edge (%.2f to %.2f mm in) is wrong at %d of 35 points, the first "
+                             "%.2f mm in, %.2f mm from the middle; along the middle it is %s" % (
+                                 ref, k, lo, hi, len(wrong), wrong[0][0], wrong[0][1],
+                                 "%.2f to %.2f" % strip[k] if strip[k] else "not there"))
         gap = 0
         for lx in [-0.5 - k * 0.25 for k in range(int((LG.PAD_LEN - 0.7) / 0.25) + 1)]:
             for sy in (-1, 1):
@@ -146,7 +175,8 @@ def main(argv):
                     gap += 1
         if gap:
             fails.append("%s: the top pour is inside the 1.27 mm gap beside the centre pad at %d points" % (ref, gap))
-        rows.append(dict(ref=ref, kind="end launch", void_layers_clear=not bad, gap_clear=not gap))
+        rows.append(dict(ref=ref, kind="end launch", void_layers_clear=not bad, gap_clear=not gap,
+                         strip={k: v and "%.2f to %.2f" % v for k, v in strip.items()}))
     # the through-hole SMAs' centre pins
     for (ref, num, x, y, w, h, net, lays, drill, fpid, fx, fy, rot) in pads:
         if "SMA" not in fpid or "EndLaunch" in fpid or num != "1" or not drill:
