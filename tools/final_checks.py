@@ -122,6 +122,9 @@ def main():
     step("every pair's legs on the right chip pins, connector to chip", [sys.executable, "tools/pair_polarity.py"], tail=3)
     step("vias standing in pads (for the order's via covering)", [sys.executable, "tools/via_in_pad.py", BI.PCB], tail=4)
     step("a solder-mask dam JLCPCB can make between every two nets' pads", [sys.executable, "tools/mask_dams.py", BI.PCB], tail=6)
+    zipped = os.path.join(BI.RELEASE, "%s_rev%s_gerbers.zip" % (BI.NAME, BI.REV))
+    step("the plotted mask: webs of 0.10 mm, 0.09 mm from an opening to other copper", [sys.executable, "tools/mask_plotted.py", zipped], tail=8)
+    step("the plotted mask's check finds six planted faults", [sys.executable, "tools/mask_plotted.py", zipped, "--planted"], tail=7)
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
