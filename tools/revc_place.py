@@ -62,6 +62,7 @@ CHIPS = {
     # north pocket, between the TX and ANT lines: the mixer, its LO pins to the south. South pocket: the tone's switch
     "U1720": (T - 6.2, 27.0, (180,), "F", 1.0), "U1683": (T - 5.6, 39.6, ANY, "F", 1.5),
     "U1721": (T - 12.5, 24.5, ANY, "B", 4), "U1693": (T - 14.5, 34.3, ANY, "B", 3), "U1692": (172.6, 39.5, ANY, "FB", 5),
+    "R1528": (182.65, 33.9, (90, 270), "F", 0),                     # across the buffer's unused output, level with its pins
     "C1687": (T - 9.9, 38.9, (0, 180), "F", 1.5),                  # beside the switch's pin, lying: standing, it shut in the pin next to it
     # the tone's gate and its supply, back
     "U1670": (T - 9.0, 40.5, ANY, "B", 3), "U1660": (T - 17.0, 42.0, ANY, "B", 5),
@@ -338,6 +339,8 @@ def air(ref):
     """Room kept round a part's courtyard, for tracks and vias: a chip that may move, and a small part that is not a bypass and serves no pin."""
     if ref in CHIPS:
         return 0.25 if CHIPS[ref][4] else -0.03
+    if re.match(r"R41\d$|R1501$|R1505$|R1661$|R1665$", ref):             # levels and selects, tied to a pin only to be near it
+        return 0.3
     return 0.3 if ref not in SERVES and ref not in NEAR and ref not in SAME_FACE else -0.03
 
 

@@ -120,8 +120,8 @@ def prep(geo, out, pairs):
         if i["l"] in LAY:
             by.setdefault(i["n"], []).append(i)
     for x, y, r, n, what in g["holes"]:
-        if what != "via":
-            L.append("item 0 1 5 %d 3 %.4f %.4f %.4f" % (nid(n), x - OX, y - OY, r))
+        # a via's hole too: the board draws no ring on a layer where nothing joins it, and until 2026-12-26 13:00 the inner tracks went through such vias
+        L.append("item 0 1 5 %d 3 %.4f %.4f %.4f" % (nid(n), x - OX, y - OY, r))
         L.append("own %.4f %.4f %.4f" % (x - OX, y - OY, r))
     for r in g["rules"]:
         anti = r["name"].startswith("antipad ")
@@ -234,7 +234,10 @@ def read(geo, res, out):
             T.append({"net": net, "layer": NAME[l], "a": [round(a[0] * S, 3), round(a[1] * S, 3)], "b": [round(b[0] * S, 3), round(b[1] * S, 3)], "w": wd})
         if gnd:
             vi.append(c[-1][1:])
-        V += [{"net": net, "at": [round(x * S, 3), round(y * S, 3)]} for x, y in vi]
+        for x, y in vi:                                                  # two ways of a net may use one via
+            v = {"net": net, "at": [round(x * S, 3), round(y * S, 3)]}
+            if v not in V:
+                V.append(v)
     json.dump({"tracks": T, "vias": V}, open(out, "w"))
     print("read: %d tracks, %.0f mm, %d vias; not whole: %s" % (len(T), sum(math.dist(t["a"], t["b"]) for t in T), len(V), ", ".join(bad) or "none"))
 
@@ -300,11 +303,16 @@ def read_pair(geo, res, out):
     T, V = [], []
     geo, ends = json.load(open(geo)), {}
     for name, vx, px, pad in (("GBTCLK_N", 178.95, 178.79, (6.995, 53.935)), ("GBTCLK_P", 179.65, 179.81, (6.995, 55.205))):
+        if abs(pts[1][1] - pts[0][1]) < 0.5 * abs(pts[1][0] - pts[0][0]):   # the way leaves sideways: each leg straight down from its via first,
+            legs[name][0] = (vx, legs[name][0][1])                       # or the outer leg cuts the inner one's corner (2026-12-26, a short)
         ends[name] = ([(vx, 39.10)] + legs[name] + [pad], vx, px, pad)
     size = {n: sum(math.dist(a, b) for a, b in zip(v[0], v[0][1:])) for n, v in ends.items()}
     a, b = sorted(size, key=size.get)
     if size[b] - size[a] > 0.05:
         ends[a] = (longer(ends[a][0], size[b] - size[a], 1 if a == "GBTCLK_N" else -1, geo, layer, ends[b][0]),) + ends[a][1:]
+    gap = LineString(ends["GBTCLK_N"][0]).distance(LineString(ends["GBTCLK_P"][0])) - 0.12
+    if gap < 0.15:
+        sys.exit("the pair's legs come %.3f mm near each other" % gap)
     for name, (line, vx, px, pad) in ends.items():
         T += [{"net": name, "layer": layer, "a": a, "b": b, "w": 0.12} for a, b in zip(line, line[1:])]
         T.append({"net": name, "layer": "F.Cu", "a": (px, 38.30), "b": (vx, 39.10), "w": 0.12})

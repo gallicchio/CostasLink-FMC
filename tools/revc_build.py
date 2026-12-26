@@ -3,7 +3,7 @@
 
     python3 tools/revc_build.py place              rev B's board stripped, every new part placed          -> s1, s2.kicad_pcb
     python3 tools/revc_build.py pair               launches, antipads, pours; the FPGA's second clock pair -> s3, s4
-    python3 tools/revc_build.py route [PASSES]     everything else (default 30 passes), then KiCad's DRC   -> s5
+    python3 tools/revc_build.py route [PASSES [FORMER]]  everything else (default 30 passes; FORMER: an out.txt to start from), then KiCad's DRC   -> s5
     python3 tools/revc_build.py all
 
 The router and KiCad's checks run under a memory limit of 16 GB where systemd-run is there: on 2026-12-26 the router
@@ -61,11 +61,11 @@ def pair():
     py("tools/revc_eco.py", "lay", b("s3.kicad_pcb"), b("layp.json"), b("s4.kicad_pcb"))
 
 
-def route(passes="30"):
+def route(passes="30", *former):
     router()
     py("tools/board_geometry.py", b("s4.kicad_pcb"), b("g4.json"))
     run(EM, "tools/revc_route.py", "prep", b("g4.json"), b("in.txt"))
-    run(b("multi_route"), b("in.txt"), b("out.txt"), passes, ok=(0, 3))   # 3: some nets still share room; `read` names them
+    run(b("multi_route"), b("in.txt"), b("out.txt"), passes, *former, ok=(0, 3))   # 3: some nets still share room; `read` names them
     run(EM, "tools/revc_route.py", "read", b("g4.json"), b("out.txt"), b("lay.json"))
     py("tools/revc_eco.py", "lay", b("s4.kicad_pcb"), b("lay.json"), b("s5.kicad_pcb"))
     py("tools/drc.py", b("s5.kicad_pcb"), ok=(0, 1))

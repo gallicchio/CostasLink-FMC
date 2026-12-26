@@ -9,6 +9,10 @@
      pad was "reached" from its neighbour and the neighbour from the pad: the path had no end and filled the computer's
      memory (82 GB) before the kernel stopped it.
   2b. A ground pad of many cells with room for a via on each: the via goes on the pad, without a track.
+  2c. A via that stands already, with no ring on the inner layers (the board leaves out rings that join nothing): an inner
+     track goes round its hole, 0.2 mm off. Until 2026-12-26 the input named only the hole, for other vias, and tracks ran
+     through it: 90 shorts on a board the router called done.
+  2d. One net with three pads in a row: its own vias stand 0.25 mm hole to hole, or are one via.
   3. Two nets that must cross: both are joined, with a via, and share no room.
 
 The router runs under a limit of 2 GB of address space, so that a path without an end stops this test and nothing else.
@@ -81,6 +85,13 @@ def main():
         pad = " ".join("0 %.2f %.2f" % (2.75 + S * a, 2.75 + S * b) for a in range(11) for b in range(11))
         r, n = route(exe, d, BOX + "net 1 2 0 1 1 GND@0 1 121 %s\n" % pad, 1)
         ok("wide pad: the via goes straight on it", n is not None and len(n["GND@0"]["paths"][0]) == 1, "%s cells" % (n and len(n["GND@0"]["paths"][0])))
+        r, n = route(exe, d, BOX + "item 0 1 5 7 3 3.0 3.0 0.125\nown 3.0 3.0 0.125\nnet 2 0 0 0 2 A 2 1 1 1.00 3.00 1 1 5.00 3.00\n", 1)
+        near = min(math.dist((c[1] * S, c[2] * S), (3, 3)) for c in n["A"]["paths"][0]) if n else 0
+        ok("a standing via's hole: the inner track goes round", 0.375 <= near < 0.5, "%.3f mm" % near)
+        r, n = route(exe, d, BOX + "item 0 0 0 1 5 0.6 3 5.4 3 0.1\nnet 2 0 0 0 27 A 4 1 0 2.60 2.70 1 0 3.40 2.70 1 0 2.70 3.30 1 0 3.30 3.30\n", 10)
+        vs = {q[i][1:] for q in n["A"]["paths"] for i in range(1, len(q)) if q[i][0] != q[i - 1][0]}
+        gap = min([math.dist(a, b) * S for a in vs for b in vs if a != b] or [9])
+        ok("one net's vias keep their distance", not n["A"]["fails"] and gap >= 0.5, "%d vias, %.2f mm" % (len(vs), gap))
         # net A left to right on the top, net B top to bottom, its pads on the top too
         r, n = route(exe, d, BOX + "item 0 0 0 1 5 0.6 3 5.4 3 0.1\nnet 2 0 0 0 27 B 2 1 0 3.00 1.00 1 0 3.00 5.00\n"
                      "net 3 0 0 0 27 C 2 1 0 1.00 2.00 1 0 5.00 2.00\n", 30)
