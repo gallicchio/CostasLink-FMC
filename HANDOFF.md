@@ -2,6 +2,12 @@
 
 Start here, then read the files under "Read first".
 
+## Since 2026-12-26
+
+Jason: "I'd rather mark the current version as a potential release", and then make these boards good at time transfer too (Prompt 127). Rev B's order files are frozen in `mfg/revB-potential-release-2026-12-26/` (tag of the same name): **never
+change them in place.** The next board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`. The options are in `docs/TIME_TRANSFER_OPTIONS.md`; **he has not chosen yet: change no schematic, board or
+gateware for them before he has.**
+
 ## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 
 **The board in `hardware/` can be ordered, once Jason has bought four scarce parts** (`docs/ORDER_NOTES.md`, "What to buy first"). It is the version with the THS4541 in its 3 x 3 mm package. Jason, 2026-12-24, 22:12:

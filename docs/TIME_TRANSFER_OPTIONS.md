@@ -1,0 +1,172 @@
+# Better time transfer on this card: the options
+
+A draft of 2026-12-26 (Prompt 127), for Jason to choose from. **Nothing here is decided, and nothing on the board, in the gateware or in the firmware has been changed for it.** Rev B stays a potential release
+(`mfg/revB-potential-release-2026-12-26/`). The scheme and the simulations behind the numbers are in [`TIME_TRANSFER.md`](TIME_TRANSFER.md), called TT below.
+
+Every number is marked: **M** measured, **S** simulated, **C** computed, **D** a fact of the design (netlist, data sheet, pin map), **G** a guess. No card of rev B exists, so nothing marked M was measured on one.
+Other repositories: RabbitEars, ECP5-white-rabbit ("the node") and ECP5-2ADC-2DAC.
+
+## 1. In short
+
+- **Rev B can do two-way time transfer as it is, once the gateware is written.** None of that gateware exists yet: no time stamps, no exchange, no 10 MHz, 1 pps or IRIG-B.
+- **What the two-way link itself can reach is set by antennas and temperature, not by the converters:** two carriers on two antennas leave reflections, 65 to 84 ps in the middle and 171 to 202 ps at the bad end (S, TT 4) with horns
+  or outdoors; one carrier on one antenna in turn leaves none of them.
+- **What the board itself lacks is in its clock tree:** the FPGA sees one clock at a time, the recovered clock reaches neither REF OUT nor the transmitter, and no output edge is remade by a clean clock.
+- **The order advised:** write the time stamper and the outputs first and try them on a bare ZCU102; run rev A's carrier-phase test; measure on two rev B cards; then build option D, the board with a clean steered clock. Section 7.
+
+## 2. What rev B can and cannot do for time
+
+| | rev B | mark, where |
+|---|---|---|
+| time stamps on the seven inputs | the comparators and the pins are there. Expected with a carry-chain time stamper: 6 ps rms a stamp on a ZCU102, 12 on a Zynq-7000. **None is written** | G, TT 3; 21.1 ps a code was measured on an ECP5 (M, ECP5-2ADC-2DAC) |
+| timed edges on the six outputs | today whole cycles of the register clock, 8 or 10 ns. With a serializer 1 ns, with the delay taps of a ZCU102 a few ps, on a Zynq-7000 12 to 18 ps by phase steps | D, `clfmc_core.v`; G, TT 8 |
+| ... and their drift | 5 to 10 ps/°C, the largest term. A cable from OUT0 to IN2 measures it | G, TT 7 |
+| 10 MHz out | from an OUT jack through the FPGA, 5 to 10 ps rms | G, TT 8 |
+| 125 MHz out | **no.** The output driver draws 40 mA at 30 MHz with no load; scaled to 125 MHz that is 0.8 W, some 60 °C over the room. REF OUT passes only REF IN or the TCXO | C from the LMG1025's sheet; D |
+| 125 MHz in | **not as it is.** The way to the FPGA passes an SN74LVC1G17, good to 100 MHz by its sheet. 10 and 25 MHz are the design's | D |
+| 1 pps in, out | IN2, any OUT jack | D |
+| IRIG-B in, out | the DC form fits an input's threshold and an output's 5 V; gateware only. The node has it written and simulated (its `gateware/g6/irig.py`) | D; S there |
+| the received carrier's phase as a number | an angle every 0.8 us against the receiver's own oscillator, which the loop holds at zero. **Against the local reference: not available,** because the FPGA gets the reference or the VCXO, never both | D, `gen/blocks2.py` U640 |
+| ... the way round it | a cable from REF OUT to IN3 gives the FPGA the second clock | D |
+| the carrier from the station's clock | the transmitter: a whole number times the TCXO or REF IN, so its phase is the reference's. The receiver: a whole number times the VCXO. The transmitter on the VCXO needs a cable from an OUT jack to REF IN | D, TT 2.4 |
+| one antenna | an external switch, driven by an OUT jack | D |
+| temperature | three thermistors on the converter behind the same serial bus as the VCXO's. Reading one means stopping the carrier loop for some 0.2 ms | D; C |
+
+**A correction to TT 2.3, found while writing this.** TT silences the listening station's transmitter with its attenuator in every slot of 10 to 20 us. **That cannot be done while the carrier loop runs:** the loop
+writes 4.8 us of every 6.4 us on the one serial bus, and the select address comes from an expander on I2C, 72 us for one change at 400 kHz (C, from `gen/blocks2.py` U1202 and `carrier_loop.v`). What is left on rev B is the baseband at zero.
+The modulator's leak is then 18 dB under full power as it comes, and about 70 dB when nulled at the same temperature; the null fades to 23 to 29 dB at -40 and +85 °C (D, its sheet, read off a figure). What gets back into the own receiver, at the
+same carrier, bends the phase it measures. In the clock, in ps (C; a part that stands still is calibrated out):
+
+| the path | leak nulled to 40 dB, a switch of 40 dB | nulled to 40, a switch of 60 | not nulled (18 dB), a switch of 40 |
+|---|---|---|---|
+| a room, 8 m, 15 dBi horns | 0.08 | 0.01 | 1.1 |
+| 300 m, 24 dBi dishes | 0.4 | 0.04 | 5 |
+| 1 km, 24 dBi dishes | 1.3 | 0.13 | 17 |
+
+So: null the leak at the working temperature, and take a switch of 60 dB for anything beyond a room. With slots of a millisecond or more the attenuator can follow, where the logic reaches the card's I2C itself (the ZedBoard; on a ZCU102 the way leads over the
+processor's bus). The oscillators coast that long at no cost that shows (S, TT 6).
+
+**FDD cannot name the carrier cycle outdoors.** The carrier's phase alone leaves steps of 86 ps (half a cycle at 5.8 GHz). The marks have to pick the right one, within 43 ps, and in FDD outdoors they are wrong by 84 ps in the middle case.
+In TDD on one antenna they are not (S, TT 4).
+
+## 3. What the other boards taught
+
+| lesson | from | here |
+|---|---|---|
+| one carrier, one antenna, in turn: 0.3 ps rms and 1.3 worst in the clock of a moving link; two carriers 500 MHz apart on two antennas: 3.9 and 19 (S, with corrections from attitude) | the drone study | options B2, C, D |
+| two hosts over cables hold their flight time to 0.30 ps for 43 minutes; four links in a ring close to 1.4 ps rms from one program start to the next, and to 17.6 ps when everything is reset (M, no radio yet) | RabbitEars | an FPGA's transceivers and logic are good enough. **A calibration holds until the next reset:** build the self-check in |
+| what sending and the receiver's oscillator share does not cancel: 6 ps of drift there is 5.9 ps of clock error (C) | RabbitEars | the reference's way to both synthesizers must be short, common and warm-stable |
+| the loop that follows the other clock runs on the board, not on a PC: 0 of 71 silences lose the link, 21 of 54 the old way (M) | RabbitEars | the exchange and the steering go into gateware or the carrier's own processor |
+| 10 and 125 MHz are patterns remade by a flip-flop on a clean 250 MHz oscillator, never a divided clock: a divider's phase is new at each start. 0.23 ps at the 10 MHz jack for the oscillator alone (C) | the node | option D |
+| every output jack is watched by an input of the FPGA | the node | options C, D: it takes out the 5 to 10 ps/°C |
+| White Rabbit over a cable between two ZCU102: locked in 36 s, 0.5 ps rms by its own reckoning, the round trip back within 16 ps over six loads (M; no instrument was on a pulse) | the node | option A |
+| a clock that breaks can change block memories for good (M) | DroneChirp-TXR | memories shut while CLK_SEL or a transceiver's clock changes |
+
+## 4. The options
+
+Prices are for two assembled boards of five made, delivered, from `mfg/cost_estimate.py` on 2026-12-26 08:04: **rev B $1,742 to $1,876** and $63 of jacks. A new board is ordered *instead of* rev B, or after it. Agent hours are hours of a session by the
+clock, with the router and Vivado in them, guessed from this repository's own history: the D+2 change took 28 hours from its first sketch to a routed board with every gate met, the ZCU102 bench design 1.5 hours. Lab sessions are of 1 to 2 hours, and
+begin when there is a board.
+
+| | what changes | new board? | the clock between two stations | jacks | order | agent hours (G) | lab sessions (G) |
+|---|---|---|---|---|---|---|---|
+| **A** beside the card | White Rabbit or a RabbitEars module in the ZCU102's own cages, joined to this card's gateware; or the node on REF IN and IN2 | no | WR: some 10 ps after a load (M, round trip). RabbitEars: 5 ps rms aimed at (G); hosts alone 1.4 to 17.6 (M) | from the card as in B; from the node all of them | $0; the node: $1,198 and its sent-in parts | 8 to 15 | 2 to 3 |
+| **B1** gateware on rev B, FDD | time stamps, timed outputs, marks, exchange, steering, 10 MHz, 1 pps, IRIG-B | no | 0.06 ps of noise in 1 s (S). Error: 5 to 15 ps with dishes indoors, 65 to 200 with horns or outdoors (S). Moving: 3.9 rms, 19 worst (S) | 10 MHz, 1 pps, IRIG-B, 7 stamps, 6 timed edges | $0 | 10 to 20 | 4 to 6 |
+| **B2** B1 and an external switch, TDD | a switch and four cables a station; the TX and RX on one carrier; the carrier's phase both ways | no: cables, and two resistors at REF IN if wanted | 5 to 15 ps still (G); moving 0.3 rms, 1.3 worst (S) | as B1, less one OUT for the switch and one for the VCXO, less IN3 | $150 to 400 of connectorised parts for the pair (G) | 6 to 10 more | 3 more |
+| **C** small new board | the clock switches, the T/R switch, REF IN, a loop at the outputs | yes | as B2 with no cables; the drift of 1 pps out measured in service | as B1; the recovered clock on REF OUT | about +$100: **$1,840 to $1,975** (C, the switch's price a guess) | 15 to 25 | as B2 |
+| **D** clean steered clock | C and one Si549, retiming flip-flops, a clock for the carrier's transceivers | yes; the new part can be left unfitted | 2 to 5 ps within a run, 5 to 15 with a calibration carried over (G) | 10 and 125 MHz and 1 pps remade; the rest as B1 | about +$450: **$2,190 to $2,320** (C), with the Si549 sent in | 30 to 50 | 6 to 8 |
+| **E** major | D and an FPGA on the card that owns the loops, the slots and the clocks | yes, a new floorplan | as D, better in upkeep than in ps (G) | as D | **$2,900 to $3,600** (G); FPGA and Si549 sent in | 80 to 150 | 10 or more |
+
+**The range** between two stations comes out of the same exchange. On a moving link its error is 3.2 to 5.7 ps rms (1.0 to 1.7 mm), 12 to 18 worst, whichever option (S, the drone study): reflections add there and do not cancel. On a fixed link changes of 0.1 ps show
+in a second (G, TT 9).
+
+### A. Beside the card
+
+- The ZCU102 has four cages of its own. White Rabbit has run in one, over a cable; RabbitEars' gateware in all four, over cables and in loopback (M). No RabbitEars module exists yet. Joined with this card's core in one FPGA, the card's inputs are stamped in that time. The card needs nothing new.
+- **It is also the referee:** a second, independent tie between two stations tells how good the card's own link is.
+- Four RabbitEars modules are ordered. Their carrier, 5812.5 MHz, lies in this card's band, so the position-verification link moves away from 5.8 GHz. How far is not known: +17 dBm from the module (C, its budget) beside this receiver has to be tried.
+- White Rabbit over fibre is the surest way to picoseconds wherever a fibre can lie. It needs no licence and has no reflections.
+- A ZedBoard has no cages.
+
+### B1 and B2. Rev B as it is
+
+- **B1's parts, in the order to write them:** the time stamper with its calibration; timed edges; 10 MHz, 1 pps, IRIG-B; marks and their stamps; the exchange over the link; steering; the log. The first three need no radio and no card: a bare ZCU102 shows them.
+- **B2's cables, a station:** TX OUT and RX IN to the switch, its control from an OUT jack, REF OUT to IN3 (the second clock), and at the follower an OUT jack to REF IN (the transmitter on the recovered clock).
+- **Two resistors at REF IN** (the two 24.9 ohm: 0 and 49.9) give its comparator the whole voltage: a +7 dBm sine then adds about 3° to the carrier and not 6 (S, TT 10). The jack then takes about half the voltage it does now.
+- **Position verification and TDD do not run at once:** the answer leaves while the challenge still arrives. A pair changes between them by software, or runs a short TDD burst now and then that measures what FDD's reflections add. Relocking takes about 1 ms (S).
+
+### C. The small new board
+
+1. **The transmitter's reference and REF OUT each from the TCXO, REF IN or the VCXO.** Two more analog switches; the follower's cable goes.
+2. **Both clocks to the FPGA at once.** The second one goes on GBTCLK0_M2C, which this card leaves open (`gen/lib.py`). It ends on a transceiver's reference pins on the ZCU102 and the ZC706 (D, `build/fmc_carriers.json`), from where the logic can have it
+   (from memory of AMD's guide: to check). It costs no pin of the LA rows: **all 68 of them are used.** Not on a ZedBoard.
+3. **A T/R switch with three jacks of its own,** so that the fast link's path does not pass it. Its control line takes the place of LOOP_HOLD, if the analog fallback loop is given up.
+4. **A fast mute:** a second switch before the driver on the same line.
+5. **OUT0 back into IN2 through 510 ohm,** switched: the 1 pps is measured without a cable.
+6. **Two thermometers on I2C** at the transmit and the receive chain: read while the loop runs.
+7. REF IN on its full voltage; the outputs apart from the transmitter's inhibit; and the list "for the next revision" in `HANDOFF.md`.
+
+### D. The clean steered clock
+
+- **One Si549 at 250 MHz is the station's time.** The two-way result steers it. It feeds the transmit synthesizer, the FPGA, the flip-flops that remake the 10 or 125 MHz and the 1 pps, and by GBTCLK0 the carrier's transceivers. So White Rabbit or a RabbitEars in the
+  carrier's cages can run on the card's own clock (the ZCU102's cages are the transceiver group next to that pin: 230 beside 229, D; that they may share it is from memory).
+- **The carriers then sit on multiples of 250 MHz: 5.25 and 5.75 GHz.** The synthesizers take 210 MHz at most (D), so the 250 is divided, and a divider starts in any of its phases. One period of 250 MHz is 21 or 23 whole cycles of those carriers, so
+  the carrier's phase is the same whichever it is (C). At 5.8 GHz each start could be off by a fifth of a cycle, 34 ps. The phase detectors stay at 25 MHz and the loop filters as they are.
+- **The VCXO stays** for the fast link: its loop, its synthesizer and the 9 to 10 ns path are not touched. For TDD the receiver's synthesizer can be switched to the Si549. The received carrier's angle against the station's time is then what the ADC reads, every 0.8 us.
+- **The pins are the difficulty.** The Si549's bus takes two and the flip-flops' data at least two. Candidates: the lowest two of the ADC's eight bits, IN3, or the free transceiver pair DP0, which could carry both patterns to the flip-flops. To settle before the schematic.
+- **Room is the other one.** No shield cans fitted for want of it (DESIGN_NOTES 19.3). The board may grow only beside the fast path: 48 mm put into the middle cost 0.34 ns a board (C, IO_OPTIONS).
+- **A variant by parts:** without the Si549 and the flip-flops the same board is option C.
+
+### E. The major redesign
+
+- A block diagram: the fast path as it is; beside it an FPGA of the card's own (the node's ECP5), its two Si549 and phase detector, both synthesizers on switchable references, one antenna jack with the switch and a coupler that feeds a tone at the antenna's plane into the receiver, watched outputs, and
+  one fast pair to the host.
+- It frees the ADC's eight LA pins and most of the serial bus's six, works the same on a ZedBoard, and lives through a reload of the host's FPGA.
+- **Not advised.** The node is this half already, designed and routed. Beside a rev B it costs $1,198 and its sent-in parts for two, and it leaves the fast path alone.
+
+## 5. What it does to position verification
+
+- A, B1, B2: nothing. The comparators, the FPGA's fast path and the transmit network stay as they are. In B1 the marks take 0.2 % of the link (C).
+- C, D: nothing if the clock parts stand outside the path from the connector to the antennas and to IN0, IN1 and OUT0 to OUT3. That has to be a gate: no longer than rev B's, net for net.
+- E: 0.3 ns or more a board if the middle grows (C, by the D+2 change).
+- **Every new board stacks its risk on a rev B that nobody has built.** A fault of the receive chain would show only on the board that also has the new clocks.
+
+## 6. Against the published results
+
+From TT 14, the authors' own measurements against estimates of ours:
+
+| | precision | accuracy |
+|---|---|---|
+| two-tone on SDRs, 5.8 GHz (Merlo, Mghabghab, Nanzer 2023) | 2.26 ps | a slow bias, under about 100 ps over days |
+| the same with six nodes (Shandi, Merlo, Nanzer 2024) | under 3 ps | under 13 ps, frequency by cable |
+| the same in real time, over cables (Merlo et al. 2025) | about 60 ps | |
+| White Rabbit over E-band radios (Gilligan et al. 2020) | under 2 ps; 7.1e-12 at 1 s | sub-ns |
+| Locata TimeLoc, commercial | 51 ps | under 200 ps |
+| **B2, C** | 0.06 ps in 1 s (S); about 2e-13 at 1 s (G) | 5 to 15 ps (G) |
+| **D** | the same | 5 to 15 ps, **at a jack** (G) |
+
+So D would stand level with the best published accuracy over the air, some 30 times steadier than White Rabbit over E-band at 1 s, and 4 to 12 times better than the real-time result. All of that is on paper. Optical links are a thousand times better and out of reach.
+
+## 7. By gain for the effort
+
+1. **The time stamper, timed edges, 10 MHz, 1 pps and IRIG-B on a bare ZCU102** (the first part of B1). No order, no radio; everything else uses it.
+2. **Rev A's carrier-phase test** (TT 13, step 1). Two boards that exist, cables, and the RFSoC as referee. It was planned and never run. It tells whether the scheme holds at picoseconds before a board is drawn for it.
+3. **A: White Rabbit in the ZCU102's cage, joined to this core.** A distributed time stamper as soon as there is one card at each end, and the referee for all that follows.
+4. **B1 and B2 on two rev B cards.** The marks, the leak, the switch and the temperature coefficient are measured on them.
+5. **D, drawn with what those cards showed.** Rather than C: either needs a new route and every gate again, which is most of the work, and D adds the jacks that were asked for. If it must be cheap, D with the clock parts left off is C.
+6. E: no.
+
+**The choice for Jason** is between 4 and 5: two rev B cards first, for about $1,800 to $1,940 with their jacks, or straight to D and one order less. Cards first is the safer way.
+
+## 8. Not known, and what would settle it
+
+| not known | what settles it |
+|---|---|
+| does the carrier-phase scheme hold at picoseconds on these parts | rev A, two boards, TT 13 step 1; then step 2 for one carrier on one antenna |
+| two synthesizers of one card on the same frequency: do they pull each other | the same step 2; on rev B, TDD into a cable and an attenuator |
+| a module's temperature coefficient, 1 to 3 ps/°C (G) | two cards side by side on one reference, a heat gun on one, the thermistors logged |
+| the time stamper's real spread and nonlinearity | a bare ZCU102: a code-density run and one pulse on two inputs |
+| REF IN's jitter on a sine: 0.3 mV of comparator noise is taken (G) | the carrier's phase noise with +7 and +13 dBm and with a square wave |
+| the output driver's drift, also the MX1025D's that stands in for it | OUT0 to IN2 by a cable, warm and cold |
+| the Si549's noise while it is written to all the time | the node, once it is built |
+| RabbitEars beside this receiver | one module sending in a cage, the card's error count against its own carrier |

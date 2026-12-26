@@ -3344,3 +3344,12 @@ Answer (Claude Opus 5.6), the first part:
   `mfg/revB-potential-release-2026-12-26/`, with their sums (`sha256sum -c SHA256SUMS` there). They are the files made on 2026-12-24 at 22:49; `hardware/`, `gen/` and `mfg/` have not changed since that commit
   (a8b2ff8). Only the paragraph at the top of ORDER_NOTES.md is new. The loose Gerbers are left out: they are the zip's, byte for byte.
 - **The next revision's board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`.** `main` keeps rev B's board. Gateware for rev B may go on in `main`: it is no part of the order.
+
+The second part, the options, is a draft for him: `docs/TIME_TRANSFER_OPTIONS.md`. In short:
+- **Rev B can do two-way time transfer as it is**, but none of its gateware is written. What is missing on the board is in the clock tree: the FPGA sees one clock at a time, the recovered one reaches neither REF OUT nor the
+  transmitter, and no output edge is remade by a clean clock. 125 MHz can neither go in nor out as it is.
+- **Five options,** from timing beside the card (White Rabbit or RabbitEars in the ZCU102's cages) to an FPGA on the card. Advised: time stamps and timed outputs on a bare ZCU102 first, rev A's carrier-phase test, two rev B cards,
+  then a board with one steered Si549 and flip-flops at the outputs.
+- **A fault found in TIME_TRANSFER.md 2.3 and mended:** the transmit attenuator cannot silence a slot of 10 to 20 us, because it hangs on the carrier loop's bus and its select address on I2C.
+- `mfg/cost_estimate.py` asked JLCPCB again at 08:04: $1,742 to $1,876. The TLV3801 is back (1,035 free, 35 two days before), the ADL5380 has 17 free (3 before); the balun HHM1907B1 still 6, the resistor array YC124 31.
+  `docs/ORDER_NOTES.md` keeps the figures of 2026-12-24; the release asks again on the day of the order.

@@ -127,6 +127,9 @@ reflections are shared only on **the same antenna at the same frequency** (recip
   over 1 km. Over long links, narrow the carrier loops instead.
 - **The listening station silences its transmitter in a microsecond.** It drives its baseband to zero (I and Q both
   0, the carrier suppressed to the trimmed LO leak) and sets its transmit attenuator (PE43711) to 31.75 dB.
+  **Corrected 2026-12-26: the attenuator cannot follow the slots on this board** while the carrier loop runs: they share one serial bus,
+  and its select address changes over I2C in some 70 µs. The zero baseband and the switch have to do it alone; what that costs is in
+  [`TIME_TRANSFER_OPTIONS.md`](TIME_TRANSFER_OPTIONS.md), section 2.
   **TX_ENABLE stays high.** Taking it low would also hold every OUT jack low (TX_INH reaches the LMG1025s'
   IN-), and B's 10 MHz and 1 pps would stop.
 - **Each carrier loop holds while its own station transmits.** The VCXO coasts for 20 µs, which costs well under
@@ -348,7 +351,7 @@ part of the path the exchange cannot measure, the output.
 - **Everything above runs on the board as routed.** What it needs is gateware, settings, a T/R switch per station,
   and cables.
 - **The board already has what the gateware needs:**
-  - the transmit attenuator, to silence a TDD slot without taking TX_ENABLE low;
+  - the transmit attenuator, to silence a TDD slot without taking TX_ENABLE low (not slot by slot: corrected in section 2.3);
   - three NTCs on the telemetry ADC (PA, demodulator, oscillators);
   - the FPGA's clock selectable between the reference and the recovered VCXO.
 
@@ -360,7 +363,7 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
 | **REF OUT able to carry the recovered VCXO**: a second switch before U670, on one expander line (P16 or P17 of U1202 is spare) | a coherent transponder with one lead (REF OUT to REF IN), as rev A; a relay station's second module on it; SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° | rev A's REF OUT was the VCXO, measured at 1.63 V p-p into 50 ohm, 2.35 ns edges |
 | **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where reflections cancel exactly (section 4), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
 | **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm | |
-| the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | the attenuator and a zero baseband mute a TDD slot, which is better anyway | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
+| the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | a zero baseband mutes a TDD slot (section 2.3) | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
 
 ## 11. Open, for the bench
 
@@ -391,7 +394,7 @@ limits accuracy. What does limit it is rev A's slow decision path:
 | the comparators | TLV3603, 2.5 ns. **Measured: the delay moves 1 ns per halving of the level** (to 40 mV; 7 ns at 25 mV), and **falling edges are 3.4 ns later than rising** (REVB 65) | TLV3801, 225 ps; 5 ps of dispersion (its sheet) |
 | one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 17 ps at 38 dB (simulated) |
 | time stamps | the 1.25 ns sampler (0.36 ns rms); a carry-chain TDC proposed (docs/HOSTS.md), not built | a carry-chain TDC (to build) on LVDS inputs |
-| muting a TDD slot | DSOP, 72 to 85 ns off and 112 to 126 ns on. **Measured: it pushes the reference by 7 to 16 ppb** (3.9i), and held gaps of 10 ms or more come back at a random 180° | the attenuator and a zero baseband; no load step |
+| muting a TDD slot | DSOP, 72 to 85 ns off and 112 to 126 ns on. **Measured: it pushes the reference by 7 to 16 ppb** (3.9i), and held gaps of 10 ms or more come back at a random 180° | a zero baseband (section 2.3); no load step |
 | the level | the DSA; thresholds set for one level, within about 6 dB | an ADC on I and Q, which sets the thresholds and reads the level |
 | a reference in | REF IN at 25 MHz, high impedance (tested from a generator, 2.4); no 1 pps input | REF IN at 10 or 25 MHz, squared; the 1 pps on IN2 |
 | **two-way time transfer with marks** (est.) | **20 to 50 ps**: at 1 ns per halving, holding each direction's level to 0.2 dB still leaves 30 ps; a table of delay against level helps | **5 to 15 ps** |
