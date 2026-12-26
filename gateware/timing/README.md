@@ -12,6 +12,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `rtl/out_chan.v` | an output: a square wave (10 MHz, 1 pps), 125 or 250 MHz, IRIG-B, or single edges from a queue of 16, to 1 ns and a fine step |
 | `rtl/irig_tx.v`, `irig_rx.v` | IRIG-B out, with its calendar, and in; the DC form, format B |
 | `rtl/bus_cross.v`, `axil_split.v` | the processor's bus on a clock that never stops, the registers on the station's, which may; two cores on one bus |
+| `rtl/card_rev.v` | which revision of the card is there, and so which lines may be driven (`docs/TIME_TRANSFER_OPTIONS.md` 10.5). Simulated alone (`tb/tb_rev.v`); in no build yet |
 | `rtl/ser_usp.v`, `in_mux.v` | the pads of the UltraScale+: 1 ns steps, then 512 fine ones; the choice of an input's source |
 | `sw/timing.py`, `timing_io.c` | the program, and its small helper on the board |
 | `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, thirteen tests; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
