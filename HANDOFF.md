@@ -1,4 +1,17 @@
-# Handoff: where rev B stands, for the next agent (2026-12-24)
+# Handoff: rev C on the branch `revC` (2026-12-26), then rev B as it stood (2026-12-24)
+
+## Rev C, 2026-12-26
+
+**There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
+
+- **The board is made from rev B's**, not generated anew: `python3 tools/revc_build.py place`, `pair`, `route 25 FORMER`. Every change to rev B's copper is in `tools/revc_eco.py`, every new part's place in `tools/revc_place.py`. Each stage starts itself under a limit of
+  16 GB. Then `build/revC/s7.kicad_pcb` goes to `hardware/`, and `tools/trial_checks.py`, then `--install`.
+- **The router** (`tools/multi_route.cpp`) needs 1.7 GB and about a minute a pass; from a former answer it is whole in 5 to 10 passes. `tests/test_router.py` holds the faults it once had.
+- **Before the order:** the Si549 (Y1510) is bought and sent to JLCPCB; three scarce parts are bought first; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
+- **Not simulated as laid:** the three 5.8 GHz lines of the transmit/receive switch.
+- After any change: `python3 tools/trial_checks.py`. C5, "chains whole", is the one gate that may stay unmet, as on rev B.
+
+# Rev B, for the next agent (2026-12-24)
 
 Start here, then read the files under "Read first".
 

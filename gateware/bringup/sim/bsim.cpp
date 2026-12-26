@@ -4,6 +4,7 @@
 //   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), ref_in (Hz at REF IN),
 //                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, tr_cable (1: TX OUT on the T/R switch's TX jack), tx_path (the transmitter's phase against the comb, rad), kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
+//   ! cable REFOUT REFIN  the same between those two ("cable none REFIN": pulled)
 //   ! v NET              a net's voltage                                  ! run US              time passes and nobody feeds the watchdog
 //   ! get NAME           tx_hz tx_dbm lo_hz vcxo_hz beat_hz att_tx att_rx code writes time theta tx_on pa tr (1: the T/R switch at transmit) tone_ant (1: the tone goes to the ANT jack) cal (volts at CAL_ON) ref_tx ref_rx ref_out st_hz gbt tone_hz
 //   ! log                what the board, the bus or the gateware did against a rule since the last time, "none" if nothing      ! leave
@@ -53,7 +54,8 @@ static void lines(bool force = false) {                                 // the c
         uint32_t d = force ? ~0u : w ^ seen; seen = w;
         drive(sclk, v->spi_sclk); drive(strobe, v->cs_strobe); drive(txon, v->tx_on); drive(txen, v->tx_enable);
         if (v->cal_oe) drive(cal, v->cal_on); else b.out(cal.p, Board::Z, 0);
-        for (int k = 0; k < 2; k++) b.out((k ? std_ : stc).p, v->st_low >> k & 1 ? Board::LOW : Board::Z, 0);
+        { int p = b.station_bus(!(v->st_low & 1), !(v->st_low & 2), stc.p, std_.p);
+          for (int k = 0; k < 2; k++) b.out((k ? std_ : stc).p, (v->st_low >> k & 1) || (k && p) ? Board::LOW : Board::Z, 0); }
         b.host_drives_mosi = v->spi_mosi_oe;
         if (v->spi_mosi_oe) drive(mosi, v->spi_mosi); else if (!b.adc.answering) b.out(mosi.p, Board::Z, 0);
         if (d >> 6) { for (int k = 0; k < 6; k++) drive(out_pin[k], v->out >> k & 1); for (int k = 0; k < 4; k++) { drive(tx_pin[k], v->txi >> k & 1); drive(tx_pin[4 + k], v->txq >> k & 1); } }
@@ -67,7 +69,7 @@ static void lines(bool force = false) {                                 // the c
     int i = v->i2c_low;
     if (force || i != seen_i2c) { seen_i2c = i; b.i2c(!(i & 1), !(i & 2)); if (b.moved) { b.slow_parts(); b.settle(); } }
     v->i2c_in = (uint8_t)(b.l_scl | b.l_sda << 1);
-    v->st_in = (uint8_t)((b.v_at(stc.p) > 0.5 * b.aadj && b.aadj > 1) | (b.v_at(std_.p) > 0.5 * b.aadj && b.aadj > 1) << 1);      // the strap, and the bus's lines: no chip is modelled on it
+    v->st_in = (uint8_t)((b.v_at(stc.p) > 0.5 * b.aadj && b.aadj > 1) | (b.v_at(std_.p) > 0.5 * b.aadj && b.aadj > 1) << 1);      // the strap, and the bus's lines
     uint16_t l = 0;
     for (int k = 0; k < 16; k++) if (line_pin[k].p >= 0) l |= (uint16_t)(b.pair_in(line_pin[k].p, line_pin[k].n) << k);
     v->line = l;
@@ -184,6 +186,7 @@ int main(int argc, char **argv) {
             if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }
+        else if (op == "cable" && (n == "REFOUT" || x == "REFIN")) { b.ref_loop = n == "REFOUT"; printf("ok\n"); }
         else if (op == "cable") { { int k = atoi(x.c_str() + 2); double d = 0; s >> d; pad_[k] = d; jack_v[k] = NAN; cable_[k] = n == "none" ? -1 : atoi(n.c_str() + 3); } printf("ok\n"); }
         else if (op == "v") printf("%.6g\n", b.volts(b.net(n)));
         else if (op == "run") { pass(atof(n.c_str()), false); printf("ok\n"); }

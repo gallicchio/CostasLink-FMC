@@ -311,6 +311,35 @@ class Module:
         """Both outputs of a synthesizer off: before its reference changes under it."""
         self.spi(which + "_synth", 32, max2871.regs(5800.0)[0][1] & ~max2871.OUTPUTS)
 
+    def sleep(self, which):
+        """A synthesizer in power-down, before another frequency comes to its reference pin; synth() wakes it."""
+        self.mute(which)
+        self.spi(which + "_synth", 32, max2871.regs(5800.0)[0][3] | 1 << 5)
+
+    def oscillator(self, reg, n=1):
+        """n registers of the station oscillator Y1510 (Si549, 0x55), over the two lines that the FPGA has for it alone. None: it does not answer. The gateware has only the bare lines yet:
+        steering it at a rate worth the name is the timing gateware's work."""
+        out = []
+
+        def lines(c, d):
+            out.extend(("w 18 %x" % ((not c) * 4 | (not d) * 8), "s 2"))
+
+        def byte(v, ack=1):                                                       # v's bits, then the ninth; the lines are looked at while the clock is high
+            for d in [v >> k & 1 for k in range(7, -1, -1)] + [ack]:
+                lines(0, d), lines(1, d)
+                out.append("r 1c 1")
+                lines(0, d)
+        lines(1, 1), lines(1, 0)
+        byte(0xAA), byte(reg)
+        lines(0, 1), lines(1, 1), lines(1, 0)                                     # a second start
+        byte(0xAB)
+        for k in range(n):
+            byte(255, k == n - 1)
+        lines(0, 0), lines(1, 0), lines(1, 1)
+        s = [int(a, 16) >> 3 & 1 for q, a in zip(out, self.l.asks(out)) if q[0] == "r"]
+        b = [s[9 * k:9 * k + 9] for k in range(len(s) // 9)]
+        return None if any(x[8] for x in b[:3]) else [int("".join(map(str, x[:8])), 2) for x in b[3:]]
+
     def synth(self, which, mhz, ref=25.0):
         # The phase detector stays at 25 MHz from the station's 125 MHz too: the band select clock can be no higher, and at a whole multiple of 125 MHz the
         # start of a divider by five moves the carrier by whole periods
@@ -611,6 +640,14 @@ class Module:
         self.wait(2)
         off = 15 - self.telemetry([2])[2] / 0.022
         self.step("TX_ENABLE low silences it", "%.1f dBm" % off, "under %.0f" % (lv[0] - 3), off < lv[0] - 3, "TX_MUTE, U1611, U1612: the modulator's disable")
+        alone = []
+        for bit in (TX_ENABLE, TX_ON):                                            # with TR_ARM up: it takes both of the FPGA's lines to transmit
+            self.bits16(E3, TR_ARM)
+            self.wr(0x14, self.rd(0x14) & (EDGES | CAL_ON | CARD_C) | bit)
+            self.wait(2)
+            alone.append(15 - self.telemetry([2])[2] / 0.022)
+        self.transmit(False)
+        self.step("TX_ENABLE alone, TX_ON alone", "%.1f, %.1f dBm" % tuple(alone), "both under %.0f" % (lv[0] - 3), max(alone) < lv[0] - 3, "TX_ON at the connector's pin, U400, U1610, U1611: one of the two lines does nothing")
         self.attenuator("tx", 5.0)
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
@@ -830,6 +867,14 @@ class Module:
                 self.link("OUT%d" % o, "IN%d" % k, "IN%d" % (k + 1))
             plug("cable OUT%d IN%d 10" % (o, k))
             self.pad("OUT%d" % o, "IN%d" % k)
+            en = {0: OUT_EN, 4: OUT4_EN, 5: OUT5_EN}.get(o)
+            if en:
+                self.terminate("IN%d" % k, True)
+                self.bits16(E3, 0, en)
+                n = self.pulses("OUT%d" % o, ["IN%d" % k], 0.4)[0]
+                self.bits16(E3, en)
+                self.terminate("IN%d" % k, False)
+                self.step("OUT%d with its enable low" % o, "%d" % n, "0", n == 0, "OUT_EN, OUT4_EN and OUT5_EN at U1203; U1620, U1621 and their pull-ups")
             plug("cable none IN%d" % k)
         plug("set ref_in 10000000")
         self.refin(10.0)
@@ -840,6 +885,7 @@ class Module:
                 self.feed(s, True, 0.25)
                 self.feed(s, False)
                 plug("set feed_%s 0" % s)
+        self.station(plug)
         self.lamps(plug)
         plug("look at the fan")
         for on in (0, 1):
@@ -852,6 +898,132 @@ class Module:
                 low = r
         self.step("the fan's current", "%.0f mA" % ((r - low) * 1e3), "30 to 300 mA", 0.03 < r - low < 0.3, "FAN_EN (U1220's GPIO0), U1400, J1400")
         self.say("every connector answers")
+
+    # ---- rev C's own: the station clock, its references, the T/R switch, the tone and the transmit monitor
+    def station(self, plug):
+        self.say("the station clock")
+        self.sleep("tx")
+        self.transmit(False)
+        self.attenuator("tx", 31.75)
+        self.bits(E0, 0, ST_V1 | ST_V2)
+        self.wide = {E3: OUTPUTS, E4: LOOP0_EN_N | VCXO_B_EN_N}
+        self.bits16(E3), self.bits16(E4)
+        self.wait(100)
+        rest = self.pins16(E4) & (PG_ST | PG_TONE)
+        self.bits16(E3, ST_EN)
+        self.wait(600)
+        on = self.pins16(E4) & (PG_ST | PG_TONE)
+        self.step("its supplies, off and on", "good %d, %d" % (bool(rest & PG_ST), bool(on & PG_ST)), "0, 1; the tone's 0", rest == 0 and on == PG_ST, "ST_EN at U1203, U1500 (3V3_ST), U1590 (3V3_DRV), PG_ST; U1660")
+        a = self.oscillator(0)
+        self.step("the oscillator on its own bus", "silent" if a is None else "device type %d" % a[0], "49", a == [49], "Y1510, the shifter U1501, R1510 to R1514, the connector's G3 and H16")
+
+        # A pulse passes a flip-flop only while the 250 MHz, or the VCXO in its place, runs. IN4 sees the jacks over switches on the card; no cable is wanted.
+        look = "the buffer U1520, the flip-flop U%d, U%d in front of it and U%d behind, the switch U%d; ST_SEL"
+        for o, jack, oe, watch, parts in (("OUT4", "CLK", CLK_OE, W_CLK_EN, (1540, 1541, 1545, 1630)), ("OUT5", "PPS", PPS_OE, W_PPS_EN, (1550, 1551, 1555, 1631))):
+            self.terminate("IN4", True)
+            got = []
+            for e3, e4 in ((0, watch), (oe, 0), (oe, watch), (oe | ST_SEL, watch | VCXO_B_EN_N), (oe | ST_SEL, watch)):
+                self.bits16(E3, e3, (CLK_OE | PPS_OE | ST_SEL) & ~e3)
+                self.bits16(E4, e4 & ~LOOP0_EN_N | (0 if e3 & ST_SEL else VCXO_B_EN_N), (W_CLK_EN | W_PPS_EN | VCXO_B_EN_N) & ~e4 if e3 & ST_SEL else (W_CLK_EN | W_PPS_EN) & ~e4)
+                self.wait(1)
+                got.append(self.pulses(o, ["IN4"], 0.15)[0])
+            self.threshold("IN4", 0.15)                                           # and the way up: between the pulses the jack is low
+            self.wait(1)
+            got.append(self.rd(0x60) >> LINE["IN4"] & 1)
+            self.threshold("IN4", 0.5)
+            self.bits16(E3, 0, oe | ST_SEL), self.bits16(E4, VCXO_B_EN_N, watch)
+            self.terminate("IN4", False)
+            self.step("%s through the clean %s jack to IN4" % (o, jack), "%d %d %d %d %d, then %d" % tuple(got), "0 0 100 0 100, then 0", got == [0, 0, 100, 0, 100, 0], look % parts)
+        self.terminate("IN2", True)
+        got = []
+        for on in (0, 1):
+            self.bits16(E4, 0 if on else LOOP0_EN_N, LOOP0_EN_N if on else 0)
+            got.append(self.pulses("OUT0", ["IN2"], 0.08)[0])
+        self.bits16(E4, LOOP0_EN_N)
+        self.terminate("IN2", False)
+        self.step("OUT0 back to IN2 without a cable", "%d %d" % tuple(got), "0 100", got == [0, 100], "U1640, U1641, R1640, R1643")
+
+        # REF_CLK counts what the transmit synthesizer gets. The VCXO and the 125 MHz have a gate each, so a source shut there and still counted is another one.
+        def counts(rows, cable):
+            got = []
+            for tcxo_or_ref, e3, vcxo in rows:
+                self.bits(E0, REF_SEL if tcxo_or_ref else 0, CLK_SEL | (0 if tcxo_or_ref else REF_SEL))
+                self.bits16(E3, e3, (TX_ST | TX_GRP | RO_SEL | RO_ST | RO_GRP | DIV125_OE) & ~e3)
+                self.bits16(E4, 0 if vcxo else VCXO_B_EN_N, VCXO_B_EN_N if vcxo else 0)
+                self.wait(1)
+                got.append(self.count(0x40))
+            self.step("%s: TCXO, VCXO off, on, 125 MHz off, on" % cable, " ".join("%.0f" % f for f in got), "25 0 25 0 125", all(abs(f - w) < 0.15 for f, w in zip(got, (25, 0, 25, 0, 125))),
+                      "DIV125_OE, VCXO_B_EN_N, U1530, U1535, U1600 and " + ("U1601 to U1603" if cable[0] == "t" else "U1604 to U1606, U670"))
+        counts([(0, 0, 0), (0, TX_GRP, 0), (0, TX_GRP, 1), (0, TX_GRP | TX_ST, 1), (0, TX_GRP | TX_ST | DIV125_OE, 0)], "the transmitter's reference")
+        plug("cable REFOUT REFIN")
+        self.terminate("REFIN", True)
+        self.threshold("REFIN", 0.4)                                              # REF OUT is a logic level: 0 and 1.6 V at the jack, half of it at the tap
+        counts([(1, 0, 0), (1, RO_GRP, 0), (1, RO_GRP, 1), (1, RO_GRP | RO_ST, 1), (1, RO_GRP | RO_ST | DIV125_OE, 0)], "REF OUT")
+        self.terminate("REFIN", False)
+        plug("cable none REFIN")
+        self.bits(E0, 0, REF_SEL), self.bits16(E3, 0, RO_GRP | RO_ST)
+
+        # Both synthesizers from the 125 MHz: the beat is then exact, whatever the oscillators' errors.
+        self.sleep("rx")
+        self.bits16(E3, TX_ST | TX_GRP | RXREF_SEL | DIV125_OE)
+        self.wr(0x70, 0x3F)
+        want = (self.synth("tx", 5750.2, 125.0) - self.synth("rx", 5750.0, 125.0)) * 1e6
+        ld = self.pins(E1) & (LD_RX | LD_TX)
+        self.step("both synthesizers lock to the 125 MHz", "RX %d, TX %d" % (bool(ld & LD_RX), bool(ld & LD_TX)), "1, 1", ld == LD_RX | LD_TX, "RXREF_SEL and U1607; TX_ST, TX_GRP; R1580 to R1582")
+        self.attenuator("tx", 5.0)
+        self.bits(E0, ST_V2)
+        self.transmit(True)
+        for db in (20.0, 10.0, 0.0):
+            self.attenuator("rx", db)
+            self.wait(5)
+            f, a, _ = self.beat(5)
+            if a > 0.2:
+                break
+        self.step("one clock for both: the beat", "%.2f kHz, %.2f of full scale" % (abs(f) / 1e3, a), "%.2f kHz within 0.1, over 0.1" % (want / 1e3), abs(abs(f) - want) < 100 and a > 0.1, "U1607, U1603: a synthesizer still on its own oscillator is off by its error")
+        self.transmit(False)
+        self.bits(E0, 0, ST_V2)
+
+        self.say("the tone and the transmit monitor")
+        want = (5750.0 - self.synth("rx", 5749.8, 125.0)) * 1e6
+        self.attenuator("rx", 0)
+        got = []
+        for what in ("off", "on", "gated", "antenna", "off"):
+            if what in ("on", "antenna"):
+                self.tone(True, "rx" if what == "on" else "ant")
+            elif what == "gated":
+                self.cal(False)
+            else:
+                self.tone(False)
+            self.wait(5)
+            f, a, _ = self.beat(5)
+            got.append(a if abs(abs(f) - want) < 300 else 0.0)
+            if what == "on":
+                good = self.pins16(E4) & PG_TONE
+        self.say("  (the tone's line: %s of full scale)" % " ".join("%.4f" % a for a in got))
+        self.step("the tone at the receiver: off, on, CAL_ON low, armed for ANT", " ".join("%d" % (a > 1e-3) for a in got) + ", 3V3_TONE %s" % ("good" if good else "bad"), "0 1 0 0 0, good", [a > 1e-3 for a in got] == [0, 1, 0, 0, 0] and bool(good),
+                  "U1660, the gate U1670, the switches U1683 and U1680, the gates U1681, U1682, U1684, CAL_ON at the connector's G19, CAL_RX_ARM")
+        plug("set tr_cable 1")
+        self.synth("tx", 5750.0, 125.0)
+        self.attenuator("tx", 0)
+        self.bits(E0, PA_EN)
+        self.wait(100)
+        self.transmit(True)
+        got = []
+        for on in (0, 1):
+            if on:
+                self.tone(True, "ant")
+                self.wait(5)
+            got.append(self.monitor()[1])
+        self.step("the monitor's mixer: without the comb, with it", "%.2f, %.2f mV" % tuple(1e3 * x for x in got), "under 0.5, over 2", got[0] < 0.5e-3 and got[1] > 2e-3, "U1720 and its supply, U1721, U1615 (TR_ARM), CAL_ANT_ARM, the short cable")
+        self.tone(False)
+        self.transmit(False)
+        self.attenuator("tx", 31.75), self.attenuator("rx", 31.75)
+        plug("set tr_cable 0")
+        self.sleep("tx"), self.sleep("rx")
+        self.wide = {E3: OUTPUTS, E4: LOOP0_EN_N | VCXO_B_EN_N}
+        self.bits16(E3), self.bits16(E4)
+        self.wait(5)
+        self.synth("rx", 5800.0), self.synth("tx", 5800.0)
 
     def terminate(self, i, on):
         k = 3 if i == "REFIN" else 4 + int(i[2:])

@@ -1,6 +1,6 @@
 # The bring-up gateware, its PC program, and a simulated board to run them against
 
-For the first evening with a CostasLink-FMC rev B on a ZedBoard. No board exists yet: **everything here has run against a simulated board only.** The gateware is the
+For the first evening with a CostasLink-FMC rev C on a ZedBoard. No board exists yet: **everything here has run against a simulated board only.** The gateware is the
 one the bitstream is built from; the PC program is the one that will be used at the bench.
 
 | folder | what |
@@ -28,6 +28,8 @@ one the bitstream is built from; the PC program is the one that will be used at 
    `read -rs CLFMC_SUDO && export CLFMC_SUDO`. It goes to the carrier through ssh's standard input.
 5. `acceptance` prints commands that the simulator understands, such as `cable OUT0 IN0 10`. At the bench that means: a cable from OUT0 to IN0 with a 10 dB pad in it. `none` means take it off;
    `set ref_in 10000000` a 10 MHz sine of about +7 dBm round 0 V; `set feed_rx 0.25` a load of 0.25 A (47 ohm, 5 W at 12 V) from the feed to ground. The transmit feed's load goes to C1302, as L1301 is not fitted.
+   For rev C's tongue: `cable REFOUT REFIN` a cable from REF OUT to REF IN. `set tr_cable 1` moves the load from TX OUT to the T/R switch's ANT jack and joins TX OUT to its TX jack by a short cable
+   (the jacks' names are on the card); up to +20 dBm goes that way. `set tr_cable 0` puts the load back on TX OUT.
 
 ```
 clfmc.py --host root@zedboard check                    the receive side and everything slow; nothing is transmitted

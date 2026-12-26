@@ -58,6 +58,22 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^R(1300|1350) (missing|of twice)  ->  empties the mast feed's capacitors after it is switched off; the program does not wait for that
 ^R631 of twice  ->  a filter's resistor, its corner (80 kHz then) far over the loop's band
 (U1210\.|SIG_BAR|LED\d?_|R121[1-7] )  ->  LEDs: the acceptance run lights them in turn, and an eye has to see it
+^exchanged U(1610|1611|1682|1684)\.A and B  ->  the two inputs of one AND gate
+^R(1501|1529|1538|1568|1573|160[3-8]|1610|162[13]|163[01]|1661|1682|1684|106|408|409) (missing|of twice)  ->  a pull-down that counts only until the expander or the FPGA drives the net: from power-on to the program's first word
+^R(1600|1642) (missing|of twice)  ->  a pull-up that counts only until the expander drives the net
+^R(1505|1665) (missing|of twice)  ->  the expander's own 100 kohm holds the line as well
+^open U1(500|590|660)\.(IN|OUT)/  ->  the supply's neighbouring pin of the same name carries the current
+^open U(1670\.VCC|1545\.Vdd|1555\.Vdd)/  ->  another supply pin of the same name carries the current
+^R1(504|594|664) (missing|of twice)  ->  with it the supply says "good" too early, and its current limit moves
+^(R1662 (missing|of twice)|open U1660\.NR/SS)  ->  the tone's supply is not at 3.3 V: measured by hand (docs/BRINGUP.md section 3)
+^R15(24|26|3[12]|4[012]|5[012]) (missing|of twice)  ->  the levels of a differential clock, which nothing on the card measures; the jacks' edges are looked at on a scope (docs/BRINGUP.md section 3)
+^(open U1555\.CLKout|R157[678] )  ->  one of three outputs in parallel: 1.9 instead of 2.4 V into 50 ohm, seen on a scope
+^R(1507|1510|1511|1512|101|105|1611|1620|1622|1641) of twice  ->  a pull-up or a series resistor of twice the value: slower, the same levels
+^R(1543|1553|1640|1643|1727|1728|1730) of twice  ->  in series with an input that draws microamperes, or with a level that has room
+^(open U1721\.AIN[23]/|exchanged U1721\.AIN2|R1729 )  ->  the monitor mixer's own thermometer, which the program does not read
+^exchanged U17(20\.OUT-|21\.AIN0) and  ->  the monitor's phase turns by half a turn: a constant, and only changes count
+^open U169\d\.A[012]/  ->  an address pin on ground: open it floats, and the model reads it low
+^open U1203\.P10/  ->  RO_SEL, REF IN to REF OUT: by hand (docs/BRINGUP.md section 3)
 ^(R1208|R869|R879|R1200|R1204|R1205|R1206|R1209|R1210|R205|R355|R209|R501|R502|R521|R522|R795|R407|R403|R104|R1207|R660|R780|R781|R630|R404|R402|R401|R400|R1400) of twice  ->  a pull-up or pull-down of twice the value holds its line as well
 """.strip().splitlines()]
 

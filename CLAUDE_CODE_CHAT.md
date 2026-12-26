@@ -3419,3 +3419,10 @@ each proved with planted faults. The same two measurements on the frozen rev B r
 
 Answer (Claude Opus 5.6): `tools/mask_plotted.py` reads the Gerbers in the zip (both faces, vias and pours included); 6 of 6 planted faults found; it and its planted faults are steps of `tools/final_checks.py`. The frozen rev B release passes:
 narrowest web 0.150 mm (U1205.1 to U1205.2 on the top, RN720.1 to RN720.2 on the bottom), nearest other copper 0.0901 mm (C1030.2 to N2V5, bottom), against 0.09: nothing to spare there. Rev C's result comes with its release candidate.
+
+## Prompt 136 (2026-12-26, about 15:57, Jason's words, passed on by the session that plans his projects)
+
+> Merge into main. Tell the other bell agents that they should merge into main. Any other branch will almost certainly go unnoticed and ignored and will diverge from main, which is the only branch I look at.
+
+Answer (Claude Opus 5.6): rev C is merged into `main` from here on, and `main` moves with each whole step. Rev B's order files stay as they were in `mfg/revB-potential-release-2026-12-26/`, and its board under the tag of the same name. The top of `HANDOFF.md`
+and of `README.md` says which folder is which and what rev C still lacks. Nothing is pushed.

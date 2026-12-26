@@ -203,7 +203,7 @@ carrier's 12 V now feeds the bus through U200.
 - **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
 - **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
-- **What the program does not see:** the LEDs, REF OUT, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
+- **What the program does not see:** the LEDs, REF OUT's level and REF IN passed on to REF OUT, the FPGA's second clock GBTCLK0 (the bring-up gateware has no transceiver), the edges of the clean CLK and PPS, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
 
 ## 3. Each connector once
 
@@ -223,6 +223,11 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
 | OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while the transmitter is inhibited |
 | DC jack and the mast feeds | a **12 V** supply in the jack (plugged in, then switched on) and a 33 ohm, 10 W resistor on the RX antenna jack through a DC-pass tee, 0.36 A: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and 33 ohm, 10 W on each feed (0.36 A at 12 V; the limit may trip from 0.425 A on; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
+| CLK, PPS (rev C's tongue) | into 50 ohm on a scope, OUT4 and OUT5 driven by the FPGA: a logic level of 2.4 V or more, each edge on the station clock's; nothing while ST_EN is off. The acceptance run counts their pulses, but sees no edge |
+| T/R switch: ANT, TX, RX | a carrier of 0 dBm at 5.8 GHz: ANT to RX at rest, ANT to TX while transmitting, the open way 30 dB down or more. **+24 dBm at most**, the switch's own limit while it is thrown with power on (HMC8038's data sheet, 105 C) |
+| the station's three supplies | with a meter, the program holding ST_EN and TONE_EN up: 3V3_ST at FB1510, 3V3_DRV at C1565, 3V3_TONE at C1665, each 3.2 to 3.4 V. The program sees only that they call themselves good |
+| REF IN to REF OUT | 10 MHz into REF IN with RO_SEL high: the same 10 MHz at REF OUT |
+| GBTCLK0 | 250 MHz at the FPGA's transceiver clock pin, with a bitstream that has one (`gateware/timing/zcu102`) |
 | fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low |
 
 - **The self-test path's leak** (DESIGN_NOTES 19.3 and 19.11): the transmitter at full power into a load on TX

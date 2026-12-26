@@ -488,7 +488,7 @@ struct Board {
     bool host_drives_mosi = true;
 
     // ---- I2C
-    struct Exp { std::string ref; bool wide; int vcc, scl, sda, rst, p[16], a[3]; uint8_t o[2] = {255, 255}, c[2] = {255, 255}, inv[2] = {0, 0}; int cmd = 0; bool up = false;
+    struct Exp { std::string ref; bool wide; int vcc, scl, sda, rst, p[16], a[3]; uint8_t o[2] = {255, 255}, c[2] = {255, 255}, inv[2] = {0, 0}; int cmd = 0; bool up = false, free[16] = {false};
         void reset() { o[0] = o[1] = c[0] = c[1] = 255; inv[0] = inv[1] = 0; cmd = 0; } };
     std::vector<Exp> exps;
     struct { bool there = false; int vcc, scl, sda, wc, e[3]; uint8_t m[256]; int ptr = 0; double busy = -1; } ee;
@@ -498,7 +498,10 @@ struct Board {
         if (u < 1.65) { e.up = false; e.reset(); for (int k = 0; k < n; k++) out(e.p[k], Z, 0); return; }
         if (e.rst >= 0 && !in(e.rst, u)) e.reset();
         e.up = true;
-        for (int k = 0; k < n; k++) out(e.p[k], e.c[k / 8] >> (k % 8) & 1 ? Z : e.o[k / 8] >> (k % 8) & 1 ? HIGH : LOW, u);
+        for (int k = 0; k < n; k++) {                         // a pin that is an input lets go once; after that the net is another chip's (a supply's "good")
+            bool z = e.c[k / 8] >> (k % 8) & 1; if (z && e.free[k]) continue;
+            e.free[k] = z; out(e.p[k], z ? Z : e.o[k / 8] >> (k % 8) & 1 ? HIGH : LOW, u);
+        }
     }
     int exp_addr(Exp &e) { double u = V(e.vcc); return e.wide ? 0x20 | in(e.a[0], u) | in(e.a[1], u) << 1 | in(e.a[2], u) << 2 : 0x20 | in(e.a[0], u); }
     bool reach(int net_, bool clock) {                        // does this pin hang on the connector's line, directly or through the buffer?
@@ -576,6 +579,27 @@ struct Board {
         l_scl = scl; l_sda = sda && !pull;
         return pull;
     }
+    // The station oscillator's own bus: the Si549 at 0x55 behind the shifter U1501. Its registers are kept and read back; 0 says 49, what the maker calls "device type"
+    struct { int st = 0, n = 0, sh = 0, rw = 0, ptr = 0, place = 0, pull = 0, c = 1, d = 1; uint8_t m[256] = {49}; } si;
+    int station_bus(int c, int d, int n_c, int n_d) {         // the lines as the host leaves them, and their nets; returns whether the oscillator pulls SDA
+        if (!has("Y1510") || !has("U1501")) return 0;
+        auto to = [&](int host, const char *a, const char *b, const char *pin_) { return !stuck.count(host) && near_(host, P("U1501", a)) && near_(P("U1501", b), P("Y1510", pin_)) && !std::isnan(level(P("U1501", b))); };
+        bool there = v_at(P("Y1510", "VDD")) > 3 && v_at(P("U1501", "VREF1")) > 1 && v_at(P("U1501", "EN")) > 1.5 && P("U1501", "GND") == net("GND") && to(n_c, "SCL1", "SCL2", "SCL") && to(n_d, "SDA1", "SDA2", "SDA");
+        if (!there) { si.st = si.pull = 0; si.c = c; si.d = d; return 0; }
+        if (c && si.c && si.d && !d) { si.st = 1; si.n = si.sh = si.pull = 0; }
+        else if (c && si.c && !si.d && d) si.st = si.pull = 0;
+        else if (si.st && c && !si.c) { if (si.n < 8 && !(si.st == 2 && si.rw)) si.sh = si.sh << 1 | d; if (si.n == 8 && si.st == 2 && si.rw && d) si.st = 0; si.n++; }
+        else if (si.st && !c && si.c) {
+            si.pull = 0;
+            if (si.n == 8) {
+                if (si.st == 1) { si.rw = si.sh & 1; si.place = 0; if (si.sh >> 1 == 0x55) si.pull = 1; else si.st = 0; }
+                else if (!si.rw) { if (si.place++) si.m[si.ptr++ & 255] = (uint8_t)si.sh; else si.ptr = si.sh; si.m[0] = 49; si.pull = 1; }
+            } else if (si.n == 9) { si.n = si.sh = 0; si.st = 2; if (si.rw) { si.sh = si.m[si.ptr++ & 255]; si.pull = !(si.sh >> 7 & 1); } }
+            else if (si.st == 2 && si.rw && si.n < 8) si.pull = !(si.sh >> (7 - si.n) & 1);
+        }
+        si.c = c; si.d = d && !si.pull;
+        return si.pull;
+    }
     bool moved = true;
 
     // ---- the jacks' and the radio's analog side
@@ -584,7 +608,7 @@ struct Board {
     struct Pulse { std::string ref; int vdd, ip, im, o; };
     std::vector<Pulse> pulses;
     double temp_pa = 25;
-    double ref_in = 0;                                        // Hz at REF IN
+    double ref_in = 0; bool ref_loop = false;                 // Hz at REF IN; a cable from REF OUT to REF IN
     double level_dbm(double lin) { return lin > 1e-12 ? 20 * std::log10(lin) : -100; }
     // the transmitter: the pattern on the pairs gives I and Q in -1..1; a full axis is +17 dBm, both +20, at 0 dB of attenuation
     std::complex<double> tx_iq = 0; bool tx_on = false, st_path = false; double tx_dbm = -100, rx_dbm = -100, far_dbm = -200, far_hz = 0, sim_phase = 0.7;
@@ -641,8 +665,8 @@ struct Board {
             auto on = [&](const char *q) { return clk(P(r, q), depth + 1); };
             if (r == "Y600" && is("OUT")) return up("VCC") ? 25e6 * (1 + ppm_tcxo * 1e-6) : 0;
             if (r == "Y610" && is("OUT")) return up("VDD") ? f_vcxo : 0;
-            if (r == "Y1510" && (is("CLK+") || is("CLK-"))) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as set to 250 MHz: its own bus is not modelled
-            if (v.rfind("SN65LVDT2", 0) == 0 && is("R")) return ref_in > 0 && refin_runs(0.7) ? ref_in : 0;
+            if (r == "Y1510" && (is("CLK+") || is("CLK-"))) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as ordered: 250 MHz without a word on its bus
+            if (v.rfind("SN65LVDT2", 0) == 0 && is("R")) { double f = ref_loop ? clk(net("REFOUT_JACK"), depth + 1) : ref_in; return f > 0 && refin_runs(0.7) ? f : 0; }
             if (v.rfind("SN74LVC1G34", 0) == 0 && is("Y")) return up("VCC") ? on("A") : 0;
             if (v.rfind("SN74LVC1G125", 0) == 0 && is("Y")) return up("VCC") && !hi("OE") ? on("A") : 0;
             if (v.rfind("SN74LVC2G157", 0) == 0 && is("Y")) return up("VCC") && !hi("G") ? on(hi("A/B") ? "B" : "A") : 0;
@@ -693,7 +717,7 @@ struct Board {
         moved = false;
     }
     // the baseband at this moment: volts at the arms' legs
-    double th = 0; double iamp = 0, qamp = 0;
+    double th = 0, th_tone = 0; double iamp = 0, qamp = 0;
     // What no two boards and no two evenings share: the path's phase, the oscillators' offsets, the noise. From BSIM_SEED, 1 without it, so that a run can be repeated.
     std::mt19937 dice{getenv("BSIM_SEED") ? (unsigned)atoi(getenv("BSIM_SEED")) : 1u};
     std::normal_distribution<double> bell{0.0, 1.0};
@@ -717,8 +741,11 @@ struct Board {
         double n = rx && rx->f > 0 ? rx->f / std::max(1.0, fref_rx) : 0; double lo = n * (rx_vcxo ? f_vcxo : fref_rx), car = st_path ? f_tx : far_hz;
         carrier_seen = f_lo > 0 && car > 0 && std::fabs(car - lo) < 300e6;
         th = std::remainder(th + 2 * M_PI * (carrier_seen ? car - lo : 0) * dt, 2 * M_PI);
+        // the calibration tone: the comb's line nearest to the LO, -80 dBm at the receiver's input (computed, docs/REVC_PLAN.md)
+        double comb_f = tone_hz > 0 && f_lo > 0 ? std::round(lo / tone_hz) * tone_hz - lo : 1e12;
+        th_tone = std::remainder(th_tone + (std::fabs(comb_f) < 300e6 ? 2 * M_PI * comb_f * dt : 0), 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
-        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
+        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-80 - rx_dbm) / 20) * std::polar(1.0, th_tone); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
         double noise = f_lo > 0 ? amp * std::pow(10, (NOISE_DBM - rx_dbm) / 20) * std::sqrt(0.5) : 0;      // on each axis, as the chain's gain makes it
         noise = std::min(noise, 0.2);
         iamp = z.real() + 0.003 + noise * bell(dice); qamp = z.imag() - 0.002 + noise * bell(dice);     // the arms' offsets, for the program to find
@@ -771,8 +798,8 @@ struct Board {
         }
     }
     bool refin_runs(double amp_) {                            // REF IN's way: its comparator must follow a sine of amp_ volts, and its receiver and switch must hang on it
-        Jack &q = pairs_[4]; int s[2]; q.rs[0] = 50;
-        for (int k = 0; k < 2; k++) { q.v[0] = k ? -2 * amp_ : 2 * amp_; solve_jacks(); s[k] = volts(P("U650", "IN+")) - volts(P("U650", "IN-")) > 0; }
+        Jack &q = pairs_[4]; int s[2]; q.rs[0] = 50;           // or, from REF OUT, a logic level behind its 33 ohm and the gate
+        for (int k = 0; k < 2; k++) { q.v[0] = ref_loop ? (k ? 0 : 3.3) : k ? -2 * amp_ : 2 * amp_; solve_jacks(); s[k] = volts(P("U650", "IN+")) - volts(P("U650", "IN-")) > 0; }
         q.v[0] = 0; q.rs[0] = 1e9; solve_jacks();
         return s[0] != s[1] && V(P("U650", "VCC")) > 2.2 && !stuck.count(P("U650", "OUT+")) && P("U650", "OUT-") == P("U651", "A") && P("U650", "OUT+") == P("U651", "B") && V(P("U651", "VCC")) > 3 && std::isnan(rail[(size_t)P("U651", "R")]);
     }
