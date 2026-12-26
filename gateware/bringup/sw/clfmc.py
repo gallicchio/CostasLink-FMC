@@ -52,15 +52,19 @@ class Link:
             raise Fault("the carrier's program did not start: %r. Is the bitstream loaded? (it checks register 0)" % hello.strip())
 
     def ask(self, line):
+        return self.asks([line])[0]
+
+    def asks(self, lines):
+        """Several lines sent in one piece. The carrier's program does them within microseconds of one another; their answers come after the last."""
         try:
-            self.p.stdin.write(line + "\n")
+            self.p.stdin.write("\n".join(lines) + "\n")
             self.p.stdin.flush()
-            a = self.p.stdout.readline()
+            a = [self.p.stdout.readline() for _ in lines]
         except OSError:
-            a = ""
-        if not a:
+            a = [""]
+        if not all(a):
             raise Fault("the carrier's program is gone; the watchdog has turned the transmitter off")
-        return a.strip()
+        return [x.strip() for x in a]
 
     def close(self):
         try:
@@ -219,19 +223,21 @@ class Module:
         raise Fault("the gateware's clock gate stands still")
 
     # ---- captures
-    def capture(self, log2=3, n=4096, then=None):
-        """n means of 2^log2 samples, I + jQ, full scale 1. then() runs between the last sample and the reading, which takes longer than the capture."""
-        import numpy as np
+    def capture(self, log2=3, n=4096):
+        """n means of 2^log2 samples, I + jQ, full scale 1."""
         self.wr(0x90, log2)
         self.wr(0x94, 1)
+        return self.captured(n)
+
+    def captured(self, n):
+        """The first n words of the capture that was started, once all its 4096 are in."""
+        import numpy as np
         for _ in range(400):
             if self.rd(0x0C) & 16:
                 break
             self.wait(1)
         else:
             raise Fault("the capture does not end: no data clock from the converter (U910, its oscillator Y690, 1V8_ADC)")
-        if then:
-            then()
         a = np.array([int(x, 16) for x in self.l.ask("R 98 %d" % n).split()], dtype=np.uint32)
         return (a >> 16).astype(np.uint16).astype(np.int16) / 32768 + 1j * (a & 0xFFFF).astype(np.uint16).astype(np.int16) / 32768
 
@@ -488,18 +494,16 @@ class Module:
         return r
 
     def point(self, i, q):
-        """The mean of I + jQ with a pattern on the transmit pairs, the loop holding still meanwhile."""
-        self.wr(0xA0, 3)
-        self.wr(0x70, q << 4 | i)
-        lines = []
-
-        def then():
-            lines.append(self.rd(0x60))
-            self.wr(0x70, 0x3F)
-            self.wr(0xA0, 1)
-        z = self.capture(0, 1024, then)[256:].mean() - self.offset                # 13 us in all
+        """The mean of I + jQ with a pattern on the transmit pairs, the loop holding still meanwhile; and the comparators' lines.
+        A held loop leaves the VCXO on one code, up to 23 Hz from the carrier, and the point turns by 8 deg in each ms (measured on a ZCU102 without the card, 2026-12-25).
+        So everything from the hold to its end goes to the carrier in one piece, about 0.1 ms: no answer is waited for in between."""
+        a = self.l.asks(["w a0 3", "w 70 %x" % (q << 4 | i), "s 50", "w 90 0", "w 94 1", "s 20",      # 50 us to settle; the 1024 samples used take 13 us
+                         "r 60 1", "w 70 3f", "w a0 1"])
+        if a[:6] + a[7:] != ["ok"] * 8:
+            raise Fault("a point's nine lines were answered with %r" % a)
+        z = self.captured(1024)[256:].mean() - self.offset
         self.wait(25)
-        return z, lines[0]
+        return z, int(a[6], 16)
 
     def quiet_bus(self, work):
         """Something for the serial bus while the loop is closed: the loop lets go of it for that moment and goes on from the code it had."""

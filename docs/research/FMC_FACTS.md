@@ -101,7 +101,7 @@ no mismatch.
 
 | carrier | how VADJ is chosen | with a blank EEPROM |
 |---|---|---|
-| ZCU102 | its system controller reads the EEPROM "to find a VADJ voltage supported by both"; 1.2, 1.5 or 1.8 V. Its SCUI program can force a value | **"the VADJ_FMC rail is set to 0.0V"** [UG1182] |
+| ZCU102 | its system controller reads the EEPROM "to find a VADJ voltage supported by both"; 1.2, 1.5 or 1.8 V, or none. **With no card in either connector it sets 1.8 V.** With two cards, the lowest value that suits both. This happens "at power on". Its SCUI program can force a value | **a card with nothing valid in its EEPROM: "the VADJ_FMC rail is set to 0.0V"** [UG1182 p. 106] |
 | ZC706 | fixed at 2.5 V; 1.8 or 3.3 V only by reprogramming its power controller. Jumper J18 enables the rail | stays 2.5 V; the EEPROM is not read [UG954] |
 | ZedBoard | jumper J18: 1.8 or 2.5 V | not read [OPS-DB]. Its guide gives both 1.8 and 2.5 V as the default [ZED-UG] |
 
@@ -227,7 +227,8 @@ FPGA [UG1182][UG954].
 
 * The 2010 and 2019 texts of the standard.
 * The ZCU102's pitch between J4 and J5, its distance from connector to board edge, and why the FMCOMMS5 collides.
-* The factory setting of the ZCU102's boot-up VADJ, and whether its controller reads EEPROMs with two-byte
+* The factory setting of the ZCU102's boot-up VADJ (UG1182's table of the banks: "shipped with VADJ_FMC set to 1.8V"; its page on the SCUI: on first use, set the
+  boot-up to "USE FMC EEPROM Voltage"), so whether a board reads the EEPROM at all before somebody has chosen that; and whether its controller reads EEPROMs with two-byte
   addresses.
 * That the outer-face height includes the board's thickness.
 * Whether JLCPCB reflows under nitrogen, and what stencil thickness it offers for this board.

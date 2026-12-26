@@ -10,6 +10,7 @@ one the bitstream is built from; the PC program is the one that will be used at 
 | `sw/clfmc_io.c` | the small program on the carrier's Linux that the PC's starts over ssh. The simulator is compiled from the same file |
 | `zedboard/` | the build for the ZedBoard (Vivado 2024.1, a free licence is enough) |
 | `zcu102/` | the build for the ZCU102, connector J5 (HPC0), VADJ 1.8 V (Vivado 2022.1, with a licence for the xczu9eg) |
+| `nocard/` | the same core on a ZCU102 without the card, against a stand-in inside the FPGA; what it showed on the board |
 | `sim/` | the simulated board (`board.h`), wired from KiCad's netlist by `prepare.py` |
 | `tb/` | `test_board.py`: does it work, also at the corners. `test_faults.py`: is a wrong board noticed |
 
@@ -29,8 +30,10 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
 ```
 
 - **On a ZCU102:** the module on J5, its identity EEPROM written before (`docs/FRU_EEPROM.md`: a blank one gets no VADJ), `build/out/clfmc_zcu102.bit`, and
-  `clfmc.py --host root@zcu102 --base A0000000 --bus mux:1-0075:0 --vadj 1.8 check`. The carrier's Linux reaches the module's I2C through channel 0 of the multiplexer
-  at 0x75 **of I2C bus 1** (UG1182, table 3-24; bus 0 has another at the same address, and its channel 0 holds the carrier's supply monitors). The bitstream is built and in time; it has run on nothing.
+  `clfmc.py --host root@zcu102 --base 80000000 --bus mux:1-0075:0 --vadj 1.8 check`. The carrier's Linux reaches the module's I2C through channel 0 of the multiplexer
+  at 0x75 **of I2C bus 1** (UG1182, table 3-24; bus 0 has another at the same address, and its channel 0 holds the carrier's supply monitors). The registers and the port run on the board's own
+  125 MHz oscillator, because Linux may switch the processor's PL0 clock off, and a read then hangs the processor. **A bitstream built before 2026-12-25 has that fault: build it anew.**
+  This one is built and in time, and has run on nothing; the same core, port and clocks have run on a ZCU102 without the card (`nocard/`).
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
@@ -58,13 +61,13 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 - `board.h` has a model of each chip with pins on those nets: serial words and their framing, two outputs on one line, floating inputs, power-down pins, supplies with
   their own rise and set-points computed from the resistors round them (one over a part's absolute maximum destroys it), the levels along the two radio chains, the two oscillators, the analog loop, cables and terminations at the jacks. It keeps a list of
   complaints; a clean run ends with none.
-- Slow things (supplies, the fan, waits) go 50 times faster than on the board. The loop, the serial bus and the converters run at their real speed.
+- Slow things (supplies, the fan, waits) go 50 times faster than on the board. A wait of 10 us to 1 ms passes in full: it is one for the gateware. The loop, the serial bus and the converters run at their real speed.
 - The registers are used by a bus master that keeps to the AXI standard and is otherwise as awkward as it can be: random order, random delays.
 
 ## What it cannot show
 
-- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1218 of 1598 planted faults (2026-12-24, docs/DESIGN_NOTES.md 19.13, with what the
-  others are). 286 of the others have a written reason in `test_faults.py`, which ends with an error while one has none; 74 have none.
+- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1217 of 1598 planted faults (2026-12-25; docs/DESIGN_NOTES.md 19.13 has the 1218 of the day before, with what the
+  others are). 286 of the others have a written reason in `test_faults.py`, which ends with an error while one has none; 75 have none. The new one is R795 missing, TX_INH's pull-up.
 - **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
 - The receiver has thermal noise, and the oscillators a random starting phase and error (`BSIM_SEED=n`; 24 seeds passed). No phase noise, no quadrature error, no harmonics, no reflections. The radio levels are the data sheets' typical gains.
 - The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).

@@ -10,11 +10,19 @@ module zcu_top (
     output wire out0, out1, out2, out3, out4, out5,
     input  wire adc_d4, adc_d5, adc_d6, adc_d7, adc_d8, adc_d9, adc_d10, adc_d11, adc_dco,
     output wire spi_sclk, spi_cs_strobe, loop_hold, tx_enable, inout wire spi_mosi, input wire spi_miso,
+    input  wire clk125_p, clk125_n, output wire [3:0] sfp_en,
     output wire [7:0] led
 );
-    wire clk, rstn;
-    wire [39:0] awaddr, araddr; wire [31:0] wdata, rdata; wire awvalid, awready, wvalid, wready, bvalid, bready, arvalid, arready, rvalid, rready; wire [1:0] bresp, rresp;
-    ps_wrapper u_ps (.clk(clk), .aresetn(rstn),
+    // The registers and the processor's port run on the board's own 125 MHz oscillator, not on the processor's PL0 clock: Linux may switch PL0 off, and a read then never ends
+    // and hangs the processor. The transmitters of the four SFP cages stay off (the board inverts sfp_en).
+    wire c125_i, c125, fb1, m100, lock1, clk, rstn;
+    IBUFDS u_c125 (.I(clk125_p), .IB(clk125_n), .O(c125_i)); BUFG u_c125g (.I(c125_i), .O(c125));
+    MMCME4_BASE #(.CLKIN1_PERIOD(8.0), .DIVCLK_DIVIDE(1), .CLKFBOUT_MULT_F(8.0), .CLKOUT0_DIVIDE_F(10.0)) u_mm1 (.CLKIN1(c125), .CLKFBIN(fb1), .CLKFBOUT(fb1), .CLKOUT0(m100), .LOCKED(lock1),
+        .PWRDWN(1'b0), .RST(1'b0));
+    BUFG u_clk (.I(m100), .O(clk));
+    assign sfp_en = 4'b0000;
+    wire [31:0] awaddr, araddr; wire [31:0] wdata, rdata; wire awvalid, awready, wvalid, wready, bvalid, bready, arvalid, arready, rvalid, rready; wire [1:0] bresp, rresp;
+    ps_wrapper u_ps (.axi_clk(clk), .clk_ok(lock1), .aresetn(rstn),
         .M_AXI_REG_awaddr(awaddr), .M_AXI_REG_awprot(), .M_AXI_REG_awvalid(awvalid), .M_AXI_REG_awready(awready), .M_AXI_REG_wdata(wdata), .M_AXI_REG_wstrb(), .M_AXI_REG_wvalid(wvalid),
         .M_AXI_REG_wready(wready), .M_AXI_REG_bresp(bresp), .M_AXI_REG_bvalid(bvalid), .M_AXI_REG_bready(bready), .M_AXI_REG_araddr(araddr), .M_AXI_REG_arprot(), .M_AXI_REG_arvalid(arvalid),
         .M_AXI_REG_arready(arready), .M_AXI_REG_rdata(rdata), .M_AXI_REG_rresp(rresp), .M_AXI_REG_rvalid(rvalid), .M_AXI_REG_rready(rready));

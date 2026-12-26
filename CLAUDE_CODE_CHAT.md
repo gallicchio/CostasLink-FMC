@@ -3292,3 +3292,26 @@ Answer (Claude Opus 5.6):
   characters. How far J350 stands out (4.2 mm) moved from the remark to step 5 of the notes, with the other two.
 - **C3:** "BUY FIRST" is at the top of FABRICATION_NOTES.txt, written from the stock of the hour. Asked at 22:48: the same figures as at 22:16.
 - The release was made again: BOM and CPL the same byte for byte, the zip's 19 files the same but for their dates.
+
+## Prompt 124 (2026-12-25, about 16:53, from the session that plans Jason's projects, not his words)
+
+> New task for CostasLink-FMC: find out what its ZCU102 gateware can prove on a real ZCU102 WITHOUT the FMC card, and prepare that run. [...]
+
+Answer (Claude Opus 5.6):
+- **`gateware/bringup/nocard/`:** the core as it is, on the real processor bus and clocks, against a stand-in for the card inside the FPGA. No FMC pin and no transceiver is used.
+- **A fault in the ZCU102 build found on the way:** its registers ran on the processor's PL0 clock, which Linux may switch off (a read then hangs the processor), and its port was one that is 128 bits wide on that
+  carrier. The shipped bitstream must not be loaded.
+
+## Prompt 125 (2026-12-25, about 17:20, the same author, not Jason's words)
+
+> Your bench build runs [...]. Everything has passed so far except two steps. [...] 1. "a walking phase": 5.09 deg on the board, 5.06 in your simulator, limit 4.38 +-15 %. The formula ignores the loop's delay. [...]
+> 2. "each of the eight transmit pairs": TXQ1 0.93-0.62j. [...] My hypothesis, to be tested and not assumed: Module.point() holds the loop, then sends 0x70, 0x90 and 0x94 as separate round trips over ssh, about
+> 0.9 ms. The code is frozen at one of two neighbours, 23 Hz apart [...]. If it holds, mend it in sw/clfmc.py [...]. Finish [the real card's] build with registers on that oscillator and the port width right [...].
+
+Answer (Claude Opus 5.6):
+- **The hypothesis holds:** over 150 points the turn is 0.998 x 360 deg x beat x time held, 0.2 deg rms left over. `point()` sends everything from the hold to its end in one piece now, as the card's own run will.
+- **The limit of the walking phase** is computed from the loop with its delay: 4.98 deg. The board: 4.98 to 5.05 in four runs.
+- **Every step passes on the board**, also held for 600 s; the watchdog acts when the carrier's program is killed and when the connection falls silent. The numbers are in `nocard/README.md`.
+- **The card's simulator squeezed every wait 50 times,** also the 20 us in which the samples come, and the testbench fell to 18 of 29 with the mended `point()`. Waits of 10 us to 1 ms pass in full now: 29 of 29.
+  The fault sweep stops on 1217 of 1598, one fewer than on 2026-12-24 (R795 missing); the program before this change misses it too.
+- **The ZCU102 build for the card is mended** (125 MHz oscillator, the low-power port at 0x80000000): in time, its 46 ports on the pins of the netlist. It has run on nothing.

@@ -7,28 +7,31 @@ set root [file dirname [file dirname $up]]
 set bdir [expr {[llength $argv] > 0 ? [file normalize [lindex $argv 0]] : "$root/build/zcu102"}]
 set_param general.maxThreads 2
 create_project clfmc_zcu102 $bdir -part xczu9eg-ffvb1156-2-e -force
-# ---- the processor: one AXI4-Lite port at 0xA000_0000 on its own 100 MHz. The board's preset, if Vivado has the board's files; the gateware uses only
-# this port and this clock, and a running Linux keeps its own settings for memory and pins.
+# ---- the processor: its low-power AXI port, 32 bits wide, at 0x8000_0000, on the gateware's clock. A running Linux keeps the port widths of its boot image: this port is 32 bits wide
+# there, the full-power ports are 128 (AMD's psu_init for the ZCU102).
 create_bd_design ps
 set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e ps]
-set_property -dict [list CONFIG.PSU__USE__M_AXI_GP0 1 CONFIG.PSU__USE__M_AXI_GP1 0 CONFIG.PSU__USE__M_AXI_GP2 0 CONFIG.PSU__MAXIGP0__DATA_WIDTH 32 \
+set_property -dict [list CONFIG.PSU__USE__M_AXI_GP0 0 CONFIG.PSU__USE__M_AXI_GP1 0 CONFIG.PSU__USE__M_AXI_GP2 1 CONFIG.PSU__MAXIGP2__DATA_WIDTH 32 \
     CONFIG.PSU__FPGA_PL0_ENABLE 1 CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ 100 CONFIG.PSU__USE__IRQ0 0] $ps
 set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst]
 set ic  [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect ic]
 set_property CONFIG.NUM_MI 1 $ic
-create_bd_port -dir O -type clk clk
+create_bd_port -dir I -type clk axi_clk
+set_property CONFIG.FREQ_HZ 100000000 [get_bd_ports axi_clk]
+create_bd_port -dir I clk_ok
 create_bd_port -dir O -type rst aresetn
 create_bd_intf_port -mode Master -vlnv xilinx.com:interface:aximm_rtl:1.0 M_AXI_REG
-set_property -dict [list CONFIG.PROTOCOL AXI4LITE CONFIG.ADDR_WIDTH 40 CONFIG.DATA_WIDTH 32] [get_bd_intf_ports M_AXI_REG]
-connect_bd_net [get_bd_pins ps/pl_clk0] [get_bd_ports clk] [get_bd_pins ps/maxihpm0_fpd_aclk] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins ic/ACLK] [get_bd_pins ic/S00_ACLK] [get_bd_pins ic/M00_ACLK]
+set_property -dict [list CONFIG.PROTOCOL AXI4LITE CONFIG.ADDR_WIDTH 32 CONFIG.DATA_WIDTH 32] [get_bd_intf_ports M_AXI_REG]
+connect_bd_net [get_bd_ports clk_ok] [get_bd_pins rst/dcm_locked]
+connect_bd_net [get_bd_ports axi_clk] [get_bd_pins ps/maxihpm0_lpd_aclk] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins ic/ACLK] [get_bd_pins ic/S00_ACLK] [get_bd_pins ic/M00_ACLK]
 connect_bd_net [get_bd_pins ps/pl_resetn0] [get_bd_pins rst/ext_reset_in]
 connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins ic/ARESETN]
 connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_ports aresetn] [get_bd_pins ic/S00_ARESETN] [get_bd_pins ic/M00_ARESETN]
-connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_FPD] [get_bd_intf_pins ic/S00_AXI]
+connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_HPM0_LPD] [get_bd_intf_pins ic/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins ic/M00_AXI] [get_bd_intf_ports M_AXI_REG]
-set_property CONFIG.ASSOCIATED_BUSIF M_AXI_REG [get_bd_ports clk]
-set_property CONFIG.ASSOCIATED_RESET aresetn [get_bd_ports clk]
-assign_bd_address -offset 0xA0000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces ps/Data] [get_bd_addr_segs M_AXI_REG/Reg]
+set_property CONFIG.ASSOCIATED_BUSIF M_AXI_REG [get_bd_ports axi_clk]
+set_property CONFIG.ASSOCIATED_RESET aresetn [get_bd_ports axi_clk]
+assign_bd_address -offset 0x80000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces ps/Data] [get_bd_addr_segs M_AXI_REG/Reg]
 validate_bd_design
 save_bd_design
 generate_target all [get_files ps.bd]

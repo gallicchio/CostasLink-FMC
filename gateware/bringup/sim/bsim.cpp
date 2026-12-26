@@ -142,7 +142,8 @@ static void pass(double us, bool feed) {                                // board
     long n = (long)std::ceil(us * 100 / SLOW), next = 2000L * 50;
     for (long k = 1; k <= n; k++) { tick(); if (feed && k % next == 0) io_feed(&io); }
 }
-void wait_us(unsigned us) { pass(us, true); }
+// A wait of 10 us to 1 ms is one for the gateware and the converter, whose clocks are not squeezed: point() in sw/clfmc.py waits so for its samples. It passes in full.
+void wait_us(unsigned us) { pass(us >= 10 && us < 1000 ? us * (double)SLOW : us, true); }
 int i2c_dev(int, const uint8_t *, int, uint8_t *, int) { return -2; }
 
 int main(int argc, char **argv) {

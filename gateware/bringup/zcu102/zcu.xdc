@@ -9,6 +9,13 @@ set_property -dict {PACKAGE_PIN AH13 IOSTANDARD LVCMOS33} [get_ports {led[5]}]
 set_property -dict {PACKAGE_PIN AH14 IOSTANDARD LVCMOS33} [get_ports {led[6]}]
 set_property -dict {PACKAGE_PIN AL12 IOSTANDARD LVCMOS33} [get_ports {led[7]}]
 
+set_property -dict {PACKAGE_PIN G21 IOSTANDARD LVDS_25} [get_ports clk125_p]
+set_property -dict {PACKAGE_PIN F21 IOSTANDARD LVDS_25} [get_ports clk125_n]
+create_clock -name clk125 -period 8.000 [get_ports clk125_p]
+set_property -dict {PACKAGE_PIN A12 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[0]}]
+set_property -dict {PACKAGE_PIN A13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[1]}]
+set_property -dict {PACKAGE_PIN B13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[2]}]
+set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[3]}]
 create_clock -name adc_dco -period 12.500 [get_ports adc_dco]
 create_clock -name ref_clk -period 20.000 [get_ports ref_clk_p]
 
@@ -19,5 +26,5 @@ set_input_delay -clock adc_dco -min 5.65 [get_ports {adc_d4 adc_d5 adc_d6 adc_d7
 set_input_delay -clock adc_dco -max 6.85 -clock_fall -add_delay [get_ports {adc_d4 adc_d5 adc_d6 adc_d7 adc_d8 adc_d9 adc_d10 adc_d11}]
 set_input_delay -clock adc_dco -min 5.65 -clock_fall -add_delay [get_ports {adc_d4 adc_d5 adc_d6 adc_d7 adc_d8 adc_d9 adc_d10 adc_d11}]
 # the slow lines: registers at the pins are enough, the serial engine leaves 100 ns around every edge
-set_false_path -to   [get_ports {spi_* loop_hold tx_enable led[*] out* txi*_p txi*_n txq*_p txq*_n}]
+set_false_path -to   [get_ports {spi_* loop_hold tx_enable led[*] sfp_en[*] out* txi*_p txi*_n txq*_p txq*_n}]
 set_false_path -from [get_ports {spi_mosi spi_miso iw*_p qw*_p sgn_i_p in*_p}]
