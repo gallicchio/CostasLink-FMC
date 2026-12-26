@@ -10,7 +10,7 @@
     run_timing.py --host petalinux@BOARD back [FILE on the board]         loads the keeper's own bitstream again (default /tmp/rabbit.bit), if it is the file that preflight saw
     run_timing.py --host petalinux@BOARD clean                  removes /tmp/clfmc_timing and nothing else
 
-The whole test in order, with every pin it touches: BOARD_TEST.md. The password for sudo on the board comes from the environment, ZCU_SUDO; it goes on standard input and stands in no command line. Every number is also written to build/zcu102_timing/run_<time>.json.
+The whole test in order, with every pin it touches: BOARD_TEST.md. The password for sudo on the board comes from the environment, ZCU_SUDO; it goes on standard input and stands in no command line. ZCU_KEY: the file of the key for the login, if ssh does not know it. Every number is also written to build/zcu102_timing/run_<time>.json.
 """
 import argparse
 import json
@@ -29,6 +29,8 @@ sys.path[:0] = [os.path.join(HERE, "..", "sw"), os.path.join(ROOT, "gateware", "
 from run_nocard import LIMIT, SSH, preflight, ssh                                 # noqa: E402
 from timing import Fault, Link, Stamps, Timing, irig_edge                         # noqa: E402
 
+KEY = ["-i", os.environ["ZCU_KEY"], "-o", "IdentitiesOnly=yes"] if os.environ.get("ZCU_KEY") else []
+SSH += KEY                                                                         # the same list that run_nocard's ssh() uses
 BASE, DIR = "80000000", "/tmp/clfmc_timing"
 PER = 2000.0 / 168                                                                # ps, one step of the stepped clock: 1/56 of a period of 1500 MHz
 
@@ -42,7 +44,7 @@ def put(host, name):
     """One bitstream and the helper onto the board, checked, and loaded over Linux."""
     files = [os.path.join(OUT, name), os.path.join(OUT, "timing_io")]
     ssh(host, "mkdir -p " + DIR)
-    subprocess.run(["scp", "-q", "-o", "BatchMode=yes"] + files + [host + ":" + DIR + "/"], check=True)
+    subprocess.run(["scp", "-q", "-o", "BatchMode=yes"] + KEY + files + [host + ":" + DIR + "/"], check=True)
     want = [subprocess.run(["md5sum", f], capture_output=True, text=True).stdout.split()[0] for f in files]
     got = [x.split()[0] for x in ssh(host, "md5sum %s/%s %s/timing_io" % (DIR, name, DIR)).splitlines()]
     if want != got:
@@ -368,12 +370,14 @@ class Run:
         if self.sim:
             return self.say("the simulator of long seconds cannot", "see test_timing.py")
         self.source(2, 3, 2, 3), m.out(0, "irig"), m.out(1, "wave", period=1_000_000_000, high=10_000_000), m.wr(0x818, m.rd(0x818) | 3), m.inputs(1), m.wr(0x340, 0)
+        old = m.irig_read()                                                        # the reader counts from the load on, and the end of an earlier run's code is one error
         s = m.now()[0] + 3
         m.irig_send(s, 2026, 365, 23, 59, 55, 3)
         time.sleep(6)
         m.flush()
         time.sleep(6)
         x = m.irig_read()
+        x["frames"], x["errors"] = (x["frames"] - old["frames"]) & 0xFFFF, (x["errors"] - old["errors"]) & 0xFFF
         st = Stamps([int(v, 16) for v in m.l.ask("f 4000").split()])
         i = irig_edge(st, x)
         k = 55 + x["sec"] - s

@@ -1,12 +1,12 @@
 # The test on a bare ZCU102, step by step
 
-What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **It has not been run yet.** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
+What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **Run on 2026-12-26, twice; the results are at the end.** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
 
 The rules for this board: Linux on it stays running. No power switching, no JTAG, no console, no flash, no change to the SD card's boot files. If Linux stops answering: stop, tell the coordinating session, touch nothing more.
 
 ## What is loaded, and how
 
-Three designs, one after the other, over Linux (`fpgautil`, which hands the file to the kernel's FPGA manager). They live in the FPGA's volatile configuration: the next load or a power cycle removes them. `fpgautil` puts the file into the board's `/lib/firmware` while it loads and takes it away again (from memory of its source); `preflight` and `back` compare that folder before and after.
+Three designs, one after the other, over Linux (`fpgautil`, which hands the file to the kernel's FPGA manager). They live in the FPGA's volatile configuration: the next load or a power cycle removes them. `fpgautil` puts the file into the board's `/lib/firmware` (on this board that is the SD card's system partition) while it loads and takes it away again: the commands stand in the program itself; `preflight` and `back` compare that folder before and after.
 
 | file in `build/zcu102_timing/` | what it does |
 |---|---|
@@ -49,9 +49,11 @@ They are driven only with `run --fmc`, which refuses unless `listen` has passed 
 
 Loading replaces the keeper's design, so any link through the SFP cages ends.
 
+**No register hangs on the processor's clock PL0, which this Linux keeps off.** Checked in the source and in the routed designs before the first load: the bus clock of the processor block (MAXIGP2ACLK) comes from the 125 MHz oscillator through the design's own MMCM, 100 MHz; PL0 to PL3 are connected to nothing.
+
 ## The steps
 
-`ZCU_SUDO` holds the board's sudo password; `BOARD` stands for its login. All commands run from the repository's root, with `R="python3 gateware/timing/nocard/run_timing.py --host $BOARD"`.
+`ZCU_SUDO` holds the board's sudo password, `ZCU_KEY` the login's key file if ssh does not know it; `BOARD` stands for its login. All commands run from the repository's root, with `R="python3 gateware/timing/nocard/run_timing.py --host $BOARD"`.
 
 | | command | result that lets the test go on | about |
 |---|---|---|---|
@@ -63,7 +65,7 @@ Loading replaces the keeper's design, so any link through the SFP cages ends.
 | 5 | `$R back` | the keeper's own file, the same by its md5 as in step 1, is loaded again; `/tmp/clfmc_timing` is gone; same boot, same `/lib/firmware`. Ends with `the board is as it was found` | 1 min |
 | 6 | `bench_claims.py release ZCU102@2 --by CostasLink-FMC`, and tell the coordinating session. The keeper's program makes its own checks of the receivers' tables after a load | | 1 min |
 
-The times are estimates. **Ask for 45 minutes:** 17 for the steps, the rest for one repeat and for reading a surprise. If anything stops half way, steps 5 and 6 are still done, unless Linux is gone.
+The times were estimates made before; the whole test with one repeat took 5 minutes on 2026-12-26, `run` alone 2. If anything stops half way, steps 5 and 6 are still done, unless Linux is gone.
 
 ## What `run` measures, and what passes
 
@@ -83,3 +85,26 @@ The times are estimates. **Ask for 45 minutes:** 17 for the steps, the rest for 
 The limits are guesses made before any measurement, wide enough for a delay line of this kind. A number outside a limit is reported as it is, and the limit is not moved.
 
 **What this test cannot show:** the card's comparators, drivers and jacks; another maker's 1 pps or IRIG-B; the clock of the card; an edge measured by an instrument outside the FPGA. The stamper and the outputs share one clock here, so that clock's own jitter partly falls out.
+
+## Results, 2026-12-26, 11:53 to 11:57 (measured)
+
+Look at the pins: with pull-ups all four read 1 and never 0, with pull-downs 0 and never 1. The board was given back as found.
+
+| step | first run | repeat, without a new load |
+|---|---|---|
+| 1 | 2000 words, 0 wrong; locked | the same |
+| 2 | 257 to 264 counts in 2 ns, 7.6 to 7.8 ps in the mean, the widest 58 to 60; 4.8 to 5.0 ps rms within a count; tables made again agree to 0.16 ps rms, 0.64 at most | 0.14, 0.52 |
+| 3 | two inputs, one edge: 6.8 to 7.6 ps rms, 55 at most. One stamp's own share: 4.6 to 5.3 ps | 6.8 to 7.7, 56; 4.6 to 5.4 |
+| 4 | 7.95 ps rms about a line, both clocks in it | 7.96 |
+| 5 | 4.7 to 5.1 ps rms, 19.8 at most | 4.7 to 5.1, 21.0. The two runs' curves agree to 0.6 ps rms |
+| 6, DDR4 pads | fine delay 3.45 to 3.47 ps a step, 1749 to 1754 ps in all; 1 ns steps: 25.7 ps at most | 26.6 |
+| 6, FMC pads LA06_P, LA06_N | 3.54 and 3.50 ps a step, 1785 and 1777 ps in all; 1 ns steps: 37.8 and 52.4 ps at most | 37.7, 52.1 |
+| 7 | 1 pps 9.83 ns after the second, 4.7 ps rms (5 pulses); 10 MHz 5.5 ps rms; 125 MHz 5.3 ps rms | 9.83 ns, 0.0; 5.5; 5.3 |
+| 8 | 320 edges, none late, 12.3 ps rms, 38 at most | 11.5, 32 |
+| 9 | right time over the year's end, 8 frames, 0 errors | right time, 16 frames, **1 error: not passed** |
+
+- **The one failure is the runner's.** The reader counts from the load on: the 8 frames and the end of the first run's code (one error) were still in it. The same happens in the simulator when the step runs twice, and no longer since the runner takes the difference. The mended runner has not been on the board.
+- **The errors of steps 5 and 6 repeat** from run to run to better than 1 ps rms, so a table could take most of them out.
+- **An rms at a pad here is not the edge's jitter.** The edge and the stamper share a clock, so an edge often stands within one count: some places read 0.0 ps. The jitter needs an instrument outside, or an unrelated clock.
+- The fine delay has one or two places in each pad's 127 steps where the mean did not move, none where it went back.
+- The delays of the four inputs differ by up to 402 ps, by their routing. That is fixed in one bitstream, and must be taken off.

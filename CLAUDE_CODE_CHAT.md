@@ -3394,3 +3394,13 @@ Answer (Claude Opus 5.6), no hardware touched:
 - **The test is written down:** `gateware/timing/nocard/BOARD_TEST.md`, with every pin. Two pins of J5 are driven at 1.8 V, LA06_P and LA06_N, and only after a look with the weak pulls.
 - **The runner is stricter:** it refuses to drive an FMC pin unless the look has passed since the board's start, and reads both pins at rest once more; it goes on after a load only if the loader says that it worked (the manager's state could still be the last design's);
   `preflight` writes down how the board was found, and `back` loads the keeper's own file again and compares. The step that loads the board's processor fully is off unless asked for. Tried against stand-ins for ssh and the board, which are not in the repository.
+
+## Prompt 134 (2026-12-26, about 11:52, from the session that plans Jason's projects, not his words)
+
+> Phase 2: ZCU102 2 is yours. [...] Point 3, the drift step that loads the processor, stays OFF. [...] Find out which clock every register the processor can reach is on in all three of your designs [...]. If any part of your designs depends on PL0, do not load anything [...].
+
+Answer (Claude Opus 5.6): `gateware/timing/nocard/BOARD_TEST.md` has the numbers.
+- **The clocks first:** nothing in the three routed designs hangs on PL0; the bus runs on the board's 125 MHz oscillator.
+- **The first run passed every step.** One stamp 4.6 to 5.3 ps rms, the stamper's error by a second ruler 5 ps rms, 1 ns steps within 52 ps, edges at random times 12 ps rms, IRIG-B right over the year's end.
+- **The repeat passed all but IRIG-B's error count,** a fault of the runner: the count goes on from the run before. Seen again in the simulator, mended, not run on the board since.
+- The board was given back as it was found, its keeper's design loaded again. J5's LA06 was driven only after the look with the weak pulls.

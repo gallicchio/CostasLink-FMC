@@ -1,6 +1,6 @@
 # The station's time: stamps, timed edges, 10 MHz, 1 pps, IRIG-B
 
-For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. **Simulated and built; on no board yet.**
+For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. **The core has run on a bare ZCU102 on 2026-12-26 (`nocard/BOARD_TEST.md` has the numbers): one stamp is good to about 5 ps rms, an edge placed at a random time to 12 ps rms. The card's build has run on nothing.**
 
 | file | what |
 |---|---|
