@@ -60,16 +60,19 @@ def t_names():
             assert getattr(clfmc, n) == 1 << k
     for n, k in clfmc.LINKS.items():
         assert net["U1202", "P1%d" % k] == "LINK_" + n
-    for k in range(7):
+    for k in (0, 1, 2, 4, 5, 6):
         assert net["U1202", "P%d%d" % divmod(4 + k, 8)] == "TERM_IN%d" % k
     assert net["U1202", "P03"] == "TERM_REFIN"
     assert net["U1202", "P17"] == "LOOP_HOLD_M"
     for ref, names in (("U1203", ["ST_EN", "TONE_EN", "ST_SEL", "DIV125_OE", "CLK_OE", "PPS_OE", "TX_ST", "TX_GRP", "RO_SEL", "RO_ST", "RO_GRP", "RXREF_SEL", "TR_ARM", "OUT_EN", "OUT4_EN", "OUT5_EN"]),
-                       ("U1204", ["INJ_V1", "INJ_V2", "W_CLK_EN", "W_PPS_EN", "LOOP0_EN_N", "VCXO_B_EN_N", "PG_ST", "PG_TONE"])):
+                       ("U1204", ["CAL_ANT_ARM", "CAL_RX_ARM", "W_CLK_EN", "W_PPS_EN", "LOOP0_EN_N", "VCXO_B_EN_N", "PG_ST", "PG_TONE"])):
         for k, n in enumerate(names):
             assert net[ref, "P%d%d" % divmod(k, 8)] == n and getattr(clfmc, n) == 1 << k, (ref, n)
     for n, k in clfmc.TRIMS.items():
         assert net["U932", "OUT%d" % k] == "TRIM_" + n
+    at = {"000": 0x48, "100": 0x49, "001": 0x4C, "101": 0x4D}                    # TMP1075: A0, A1, A2
+    assert sorted(at["".join("01"[net[u, a] == "3V3_D"] for a in ("A0", "A1", "A2"))] for u in ("U1690", "U1691", "U1692", "U1693")) == sorted(clfmc.TEMPS.values())
+    assert net["U1721", "ADDR"] == net["U1721", "SCL"] and clfmc.MONITOR == 0x4B
     for n, (chip, out) in clfmc.DAC.items():
         got = net["U%d" % (930 + chip), "OUT%d" % out]
         assert got in ("TH_" + n, n + "_D"), (n, got)
@@ -213,7 +216,7 @@ def t_cables():
     b = Bench()
     b.m.check()
     for o in range(6):
-        for i in ((o, 6) if o < 5 else (5,)):
+        for i in ((o if o != 3 else 2, 6) if o < 5 else (5,)):
             b.sim("cable OUT%d IN%d" % (o, i))
             b.m.cable("OUT%d" % o, "IN%d" % i)
             b.sim("volts IN%d none" % i)
@@ -223,7 +226,7 @@ def t_cables():
 def t_wrong_cable():
     b = Bench()
     b.m.check()
-    b.sim("cable OUT1 IN3")
+    b.sim("cable OUT1 IN4")
     try:
         b.m.cable("OUT1", "IN2")
     except clfmc.Fault:
@@ -235,7 +238,7 @@ def t_thresholds():
     """A voltage at each input jack against its threshold, 50 mV either side, -1.5 to +3 V."""
     b = Bench()
     b.m.check()
-    for k in range(7):
+    for k in (0, 1, 2, 4, 5, 6):
         for v in (-0.9, 0.0, 1.5, 1.9):
             b.m.threshold("IN%d" % k, v)
             for d, want in ((-0.05, 0), (0.05, 1)):
@@ -342,7 +345,7 @@ def t_revision():
             assert good, part
         except clfmc.Fault as e:
             assert not good and "revision" in str(e), (part, str(e))
-            assert b.m.rd(0x14) & 3 == 0 and b.volts("TX_GO") < 0.5
+            assert b.m.rd(0x14) == 0 and b.volts("TX_GO") < 0.5
     fru_image.PART = keep
 
 
@@ -431,14 +434,14 @@ def t_station_carriers():
 
 
 def t_clean_clocks():
-    """OUT4 and OUT5 through the station's flip-flops to the CLK and PPS jacks, each seen by IN3 through its switch; and OUT0 at IN2 without a cable."""
+    """OUT4 and OUT5 through the station's flip-flops to the CLK and PPS jacks, each seen by IN4 through its switch; and OUT0 at IN2 without a cable."""
     F, b = clfmc, Bench()
     b.m.check()
     station(b)
     b.m.bits16(F.E3, F.CLK_OE | F.PPS_OE)
     b.m.wait(1)
 
-    def levels(k, bit, jack):
+    def levels(k, bit, jack):                                                     # bit: the input's number
         out = []
         b.m.transmit(True)                                                        # the gateware makes pulses only then
         for v in (1, 0, 1, 0):
@@ -447,11 +450,11 @@ def t_clean_clocks():
             out.append((b.m.rd(0x60) >> (9 + bit) & 1, b.volts(jack) if jack else None))
         return out
     for k, jack, en in ((4, "CLK_JACK", F.W_CLK_EN), (5, "PPS_JACK", F.W_PPS_EN)):
-        b.m.threshold("IN3", 0.15), b.m.terminate("IN3", True)
-        got = levels(k, 3, jack)
+        b.m.threshold("IN4", 0.15), b.m.terminate("IN4", True)
+        got = levels(k, 4, jack)
         assert [g[0] for g in got] == [0, 0, 0, 0] and [g[1] > 2.5 for g in got] == [1, 0, 1, 0], (jack, got)
         b.m.bits16(F.E4, en)
-        got = levels(k, 3, jack)
+        got = levels(k, 4, jack)
         assert [g[0] for g in got] == [1, 0, 1, 0], (jack, got)
         b.m.bits16(F.E4, 0, en)
     b.m.transmit(False)
@@ -468,8 +471,60 @@ def t_tone():
     b.m.check()
     b.m.tone(True)
     near(b.get("tone_hz") / 250e6, 1, 1e-5)
+    b.m.cal(False)                                                                # the FPGA's fast switch alone
+    assert b.get("tone_hz") == 0 and b.get("tone_ant") == 0 and b.volts("CAL_RX") < 0.2
+    b.m.cal(True)
+    near(b.get("tone_hz") / 250e6, 1, 1e-5)
+    b.m.tone(True, "ant")
+    assert b.get("tone_ant") == 1 and b.get("tone_hz") == 0
     b.m.tone(False)
-    assert b.get("tone_hz") == 0 and b.volts("INJ_V2") < 0.2
+    assert b.get("tone_hz") == 0 and b.get("tone_ant") == 0 and b.volts("CAL_ANT") < 0.2
+    b.clean()
+
+
+def t_cal_undriven():
+    """CAL_ON and the station oscillator's bus stay undriven until the program has read "rev C": on a rev B card a comparator drives those pins. And without an arming line the tone goes nowhere."""
+    b = Bench()
+    b.m.wr(0x14, clfmc.CAL_ON), b.m.wr(0x18, 12)
+    assert b.volts("CAL_ON") < 0.1 and b.volts("ST_SCL") > 2.3 and b.volts("ST_SDA") > 2.3 and b.m.rd(0x1C) >> 2 == 3
+    b.m.wr(0x14, clfmc.CAL_ON | clfmc.CARD_C)
+    b.m.wait(1)
+    assert b.volts("CAL_ON") > 2.3 and b.volts("ST_SCL") < 0.1 and b.volts("ST_SDA") < 0.1 and b.m.rd(0x1C) >> 2 == 0
+    assert b.volts("CAL_RX") < 0.1 and b.volts("CAL_ANT") < 0.1
+    b.m.wr(0x18, 0)
+    b.clean()
+
+
+def t_cal_vadj_18():
+    """The tone's gates take a 1.8 V carrier's levels."""
+    b = Bench(vadj=1.8)
+    b.m.check()
+    b.m.tone(True)
+    near(b.get("tone_hz") / 250e6, 1, 1e-5)
+    b.m.tone(False)
+    b.clean()
+
+
+def t_monitor():
+    """The transmit monitor: pilots in four directions give the transmitter's phase against the comb, offset gone; the size falls to nothing without the cable to the T/R switch."""
+    b = Bench()
+    b.m.selftest()
+    b.m.wr(0xA0, 0)
+    b.m.tone(True, "ant")
+    b.m.attenuator("tx", 0)
+    b.sim("set tr_cable 1")
+    b.m.wait(5)
+    assert b.get("tx_dbm") > 16.5, b.get("tx_dbm")
+    got = []
+    for p in (0.4, 0.5, -2.0):
+        b.sim("set tx_path %g" % p)
+        a, size = b.m.monitor()
+        near(size, 8e-3, 2e-3, "the mark")
+        got.append(a)
+    near(got[1] - got[0], 0.1, 0.02, "a tenth of a radian")
+    near(math.remainder(got[2] - got[0] + 2.4, 2 * math.pi), 0, 0.03, "a jump")
+    b.sim("set tr_cable 0")
+    assert b.m.monitor()[1] < 1e-4
     b.clean()
 
 

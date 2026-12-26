@@ -263,9 +263,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.132,
-   "nearest_other": "MAST_RX_EN",
-   "near_mm": 2.9,
+   "nearest_other_mm": 0.125,
+   "nearest_other": "CS_DAC_N",
+   "near_mm": 4.56,
    "gnd_via_mm": 0.0,
    "stub_mm": {},
    "ok": true
@@ -353,9 +353,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.291,
-   "nearest_other": "MOSI",
-   "near_mm": 0.0,
+   "nearest_other_mm": 0.125,
+   "nearest_other": "TX_ON_M",
+   "near_mm": 0.35,
    "gnd_via_mm": 0.0,
    "stub_mm": {},
    "ok": true
@@ -371,9 +371,9 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.26,
-   "nearest_other": "GND",
-   "near_mm": 0.0,
+   "nearest_other_mm": 0.161,
+   "nearest_other": "CS_SYN_TX_N",
+   "near_mm": 0.22,
    "gnd_via_mm": 0.0,
    "stub_mm": {},
    "ok": true
@@ -389,8 +389,8 @@
    },
    "vias_a_leg": 0,
    "coupled_pct": 90,
-   "nearest_other_mm": 0.451,
-   "nearest_other": "CLK0_LINE",
+   "nearest_other_mm": 0.25,
+   "nearest_other": "VADJ",
    "near_mm": 0.0,
    "gnd_via_mm": 0.0,
    "stub_mm": {},
@@ -408,9 +408,9 @@
    },
    "vias_a_leg": 2,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.205,
-   "nearest_other": "IN3_D",
-   "near_mm": 0.9,
+   "nearest_other_mm": 0.105,
+   "nearest_other": "REF_SEL",
+   "near_mm": 1.61,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1
@@ -429,9 +429,9 @@
    },
    "vias_a_leg": 2,
    "coupled_pct": 96,
-   "nearest_other_mm": 0.131,
-   "nearest_other": "3V3_D",
-   "near_mm": 2.6,
+   "nearest_other_mm": 0.105,
+   "nearest_other": "REF_SEL",
+   "near_mm": 2.95,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1
@@ -450,13 +450,216 @@
    },
    "vias_a_leg": 2,
    "coupled_pct": 98,
-   "nearest_other_mm": 0.137,
-   "nearest_other": "3V3_PLL_TX",
-   "near_mm": 1.56,
+   "nearest_other_mm": 0.13,
+   "nearest_other": "CS_ADC_M_N",
+   "near_mm": 1.71,
    "gnd_via_mm": 1.27,
    "stub_mm": {
     "N": 1.1
    },
+   "ok": true
+  },
+  {
+   "pair": "GBTCLK",
+   "mm": 192.56,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 1360.5,
+   "layers": {
+    "In2": 191.7,
+    "F": 0.8
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 96,
+   "nearest_other_mm": 0.116,
+   "nearest_other": "PPS_OE",
+   "near_mm": 3.24,
+   "gnd_via_mm": 1.64,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "SI",
+   "mm": 1.71,
+   "between_legs_mm": 0.062,
+   "between_legs_ps": 0.37,
+   "ps": 10.1,
+   "layers": {
+    "F": 1.7
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 18,
+   "nearest_other_mm": 0.455,
+   "nearest_other": "3V3_ST",
+   "near_mm": 0.0,
+   "gnd_via_mm": 0.0,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "STX",
+   "mm": 0.87,
+   "between_legs_mm": 0.145,
+   "between_legs_ps": 0.86,
+   "ps": 5.2,
+   "layers": {
+    "F": 0.8
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 0,
+   "nearest_other_mm": 0.35,
+   "nearest_other": "STT_N",
+   "near_mm": 0.0,
+   "gnd_via_mm": 0.0,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "GBT",
+   "mm": 0.6,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 3.6,
+   "layers": {
+    "F": 0.6
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 0,
+   "nearest_other_mm": 0.352,
+   "nearest_other": "STF_P",
+   "near_mm": 0.0,
+   "gnd_via_mm": 0.0,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "STF",
+   "mm": 1.07,
+   "between_legs_mm": 0.45,
+   "between_legs_ps": 2.67,
+   "ps": 6.4,
+   "layers": {
+    "F": 0.8
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 41,
+   "nearest_other_mm": 0.376,
+   "nearest_other": "ECK_P",
+   "near_mm": 0.0,
+   "gnd_via_mm": 0.0,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "STT",
+   "mm": 20.66,
+   "between_legs_mm": 0.95,
+   "between_legs_ps": 6.51,
+   "ps": 142.6,
+   "layers": {
+    "In2": 18.0,
+    "F": 3.1
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 87,
+   "nearest_other_mm": 0.124,
+   "nearest_other": "CAL_ANT_N",
+   "near_mm": 4.78,
+   "gnd_via_mm": 2.36,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "ECK",
+   "mm": 10.67,
+   "between_legs_mm": 3.077,
+   "between_legs_ps": 29.87,
+   "ps": 69.2,
+   "layers": {
+    "B": 8.7,
+    "F": 0.4
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 3,
+   "nearest_other_mm": 0.124,
+   "nearest_other": "ECK_VB",
+   "near_mm": 0.88,
+   "gnd_via_mm": 1.58,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "DIV",
+   "mm": 9.88,
+   "between_legs_mm": 0.788,
+   "between_legs_ps": 7.08,
+   "ps": 59.9,
+   "layers": {
+    "B": 9.5
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 52,
+   "nearest_other_mm": 0.26,
+   "nearest_other": "GND",
+   "near_mm": 0.0,
+   "gnd_via_mm": 2.02,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "CLKQ",
+   "mm": 3.52,
+   "between_legs_mm": 1.308,
+   "between_legs_ps": 7.77,
+   "ps": 20.9,
+   "layers": {
+    "F": 2.6,
+    "B": 0.3
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 0,
+   "nearest_other_mm": 0.344,
+   "nearest_other": "3V3_DRV",
+   "near_mm": 0.0,
+   "gnd_via_mm": 1.41,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "PPSQ",
+   "mm": 6.54,
+   "between_legs_mm": 2.541,
+   "between_legs_ps": 15.09,
+   "ps": 38.8,
+   "layers": {
+    "F": 2.7,
+    "B": 2.6
+   },
+   "vias_a_leg": 2,
+   "coupled_pct": 19,
+   "nearest_other_mm": 0.152,
+   "nearest_other": "3V3_DRV",
+   "near_mm": 0.27,
+   "gnd_via_mm": 1.96,
+   "stub_mm": {},
+   "ok": true
+  },
+  {
+   "pair": "TON",
+   "mm": 0.85,
+   "between_legs_mm": 0.0,
+   "between_legs_ps": 0.0,
+   "ps": 5.0,
+   "layers": {
+    "B": 0.8
+   },
+   "vias_a_leg": 0,
+   "coupled_pct": 0,
+   "nearest_other_mm": 0.352,
+   "nearest_other": "CAL_ANT",
+   "near_mm": 0.0,
+   "gnd_via_mm": 0.0,
+   "stub_mm": {},
    "ok": true
   },
   {
@@ -471,9 +674,9 @@
    },
    "vias_a_leg": 2,
    "coupled_pct": 97,
-   "nearest_other_mm": 0.26,
-   "nearest_other": "IN2_N",
-   "near_mm": 0.0,
+   "nearest_other_mm": 0.13,
+   "nearest_other": "CAL_ON",
+   "near_mm": 0.75,
    "gnd_via_mm": 1.05,
    "stub_mm": {},
    "ok": true
@@ -590,17 +793,5 @@
    "ok": true
   }
  ],
- "failures": [
-  "GBTCLK: a leg has no copper",
-  "SI: a leg has no copper",
-  "STX: a leg has no copper",
-  "GBT: a leg has no copper",
-  "STF: a leg has no copper",
-  "STT: a leg has no copper",
-  "ECK: a leg has no copper",
-  "DIV: a leg has no copper",
-  "CLKQ: a leg has no copper",
-  "PPSQ: a leg has no copper",
-  "TON: a leg has no copper"
- ]
+ "failures": []
 }

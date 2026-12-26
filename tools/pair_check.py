@@ -118,7 +118,7 @@ def board_pads(s):
         ref = re.search(r'\(property "Reference" "([^"]+)"', blk).group(1)
         c, sn = math.cos(math.radians(rot)), math.sin(math.radians(rot))
         for pb in blk.split("(pad ")[1:]:
-            mm = re.match(r'"([^"]*)"[\s\S]*?\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s+\(size ([\d.]+) ([\d.]+)\)\s+'
+            mm = re.match(r'"([^"]*)"[\s\S]*?\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s+\(size ([\d.]+) ([\d.]+)\)\s+(?:\(drill [^)]*\)\s+)?'
                           r'\(layers ([^)]*)\)', pb)
             nm = re.search(r'\(net "([^"]*)"\)', pb)
             if not mm or not nm:
@@ -250,7 +250,8 @@ def main():
     for net, vv in via_at.items():
         for (x, y) in vv:
             vcells.setdefault((int(math.floor(x)), int(math.floor(y))), []).append((net, x, y))
-    gnd_vias = via_at.get("GND", [])
+    # a plated ground pin (a jack's leg, a post's hole) joins every plane as a via does
+    gnd_vias = via_at.get("GND", []) + [(q[2], q[3]) for q in board_pads(s).get("GND", []) if len(q[5]) == 8]
 
     def beside(mine, own, clock=False):
         """(nearest other copper mm, net, x, y, mm of these tracks with other copper nearer than NEAR_MM)"""

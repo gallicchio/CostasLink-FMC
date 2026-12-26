@@ -5,11 +5,11 @@
 `default_nettype none
 module zcu_top (
     input  wire iw1_p, iw1_n, iw2_p, iw2_n, iw3_p, iw3_n, iw4_p, iw4_n, qw1_p, qw1_n, qw2_p, qw2_n, qw3_p, qw3_n, qw4_p, qw4_n, sgn_i_p, sgn_i_n,
-    input  wire in0_p, in0_n, in1_p, in1_n, in2_p, in2_n, in3_p, in3_n, in4_p, in4_n, in5_p, in5_n, in6_p, in6_n, ref_clk_p, ref_clk_n,
+    input  wire in0_p, in0_n, in1_p, in1_n, in2_p, in2_n, in4_p, in4_n, in5_p, in5_n, in6_p, in6_n, ref_clk_p, ref_clk_n,
     output wire txi0_p, txi0_n, txi1_p, txi1_n, txi2_p, txi2_n, txi3_p, txi3_n, txq0_p, txq0_n, txq1_p, txq1_n, txq2_p, txq2_n, txq3_p, txq3_n,
     output wire out0, out1, out2, out3, out4, out5,
-    input  wire adc_d5, adc_d6, adc_d7, adc_d8, adc_d9, adc_d10, adc_d11, adc_dco,
-    output wire spi_sclk, spi_cs_strobe, tx_on, tx_enable, inout wire spi_mosi, input wire spi_miso, inout wire st_scl, st_sda,
+    input  wire adc_d4, adc_d5, adc_d6, adc_d7, adc_d8, adc_d9, adc_d10, adc_d11, adc_dco,
+    output wire spi_sclk, spi_cs_strobe, tx_on, tx_enable, inout wire spi_mosi, input wire spi_miso, inout wire st_scl, st_sda, output wire cal_on,
     input  wire clk125_p, clk125_n, output wire [3:0] sfp_en,
     output wire [7:0] led
 );
@@ -32,24 +32,26 @@ module zcu_top (
         .s_axi_rvalid(rvalid), .s_axi_rready(rready), .wr_en(wr_en), .wr_addr(wr_addr), .wr_data(wr_data), .rd_en(rd_en), .rd_addr(rd_addr), .rd_data(rd_data), .rd_done(rd_done));
     // ---- pairs in, pairs out
     wire [15:0] line;
-    wire [15:0] lp = {in6_p, in5_p, in4_p, in3_p, in2_p, in1_p, in0_p, sgn_i_p, qw4_p, qw3_p, qw2_p, qw1_p, iw4_p, iw3_p, iw2_p, iw1_p};
-    wire [15:0] ln = {in6_n, in5_n, in4_n, in3_n, in2_n, in1_n, in0_n, sgn_i_n, qw4_n, qw3_n, qw2_n, qw1_n, iw4_n, iw3_n, iw2_n, iw1_n};
-    IBUFDS u_line [15:0] (.I(lp), .IB(ln), .O(line));
+    wire [15:0] lp = {in6_p, in5_p, in4_p, 1'b0, in2_p, in1_p, in0_p, sgn_i_p, qw4_p, qw3_p, qw2_p, qw1_p, iw4_p, iw3_p, iw2_p, iw1_p};
+    wire [15:0] ln = {in6_n, in5_n, in4_n, 1'b1, in2_n, in1_n, in0_n, sgn_i_n, qw4_n, qw3_n, qw2_n, qw1_n, iw4_n, iw3_n, iw2_n, iw1_n};
+    IBUFDS u_line [14:0] (.I({lp[15:13], lp[11:0]}), .IB({ln[15:13], ln[11:0]}), .O({line[15:13], line[11:0]}));
+    assign line[12] = 1'b0;                                  // IN3: rev C gave its pins to ST_SDA and CAL_ON
     wire [3:0] txi, txq;
     OBUFDS u_tx [7:0] (.I({txq, txi}), .O({txq3_p, txq2_p, txq1_p, txq0_p, txi3_p, txi2_p, txi1_p, txi0_p}), .OB({txq3_n, txq2_n, txq1_n, txq0_n, txi3_n, txi2_n, txi1_n, txi0_n}));
     wire ref_i, ref_clk, dco_i, dco;
     IBUFDS u_ref (.I(ref_clk_p), .IB(ref_clk_n), .O(ref_i)); BUFG u_refg (.I(ref_i), .O(ref_clk));
     IBUF u_dco (.I(adc_dco), .O(dco_i)); BUFG u_dcog (.I(dco_i), .O(dco));
-    wire [6:0] ad, ad_r, ad_f; wire [7:0] adc_r = {ad_r, 1'b0}, adc_f = {ad_f, 1'b0};
-    IBUF u_ad [6:0] (.I({adc_d11, adc_d10, adc_d9, adc_d8, adc_d7, adc_d6, adc_d5}), .O(ad));      // rev C: the converter's top seven bits
-    IDDRE1 #(.DDR_CLK_EDGE("SAME_EDGE_PIPELINED"), .IS_CB_INVERTED(1'b1)) u_iddr [6:0] (.C(dco), .CB(dco), .D(ad), .R(1'b0), .Q1(ad_r), .Q2(ad_f));
+    wire [7:0] ad, adc_r, adc_f;
+    IBUF u_ad [7:0] (.I({adc_d11, adc_d10, adc_d9, adc_d8, adc_d7, adc_d6, adc_d5, adc_d4}), .O(ad));
+    IDDRE1 #(.DDR_CLK_EDGE("SAME_EDGE_PIPELINED"), .IS_CB_INVERTED(1'b1)) u_iddr [7:0] (.C(dco), .CB(dco), .D(ad), .R(1'b0), .Q1(adc_r), .Q2(adc_f));
     wire [1:0] st_low, st_in; IOBUF u_st [1:0] (.IO({st_sda, st_scl}), .I(2'b00), .T(~st_low), .O(st_in));      // the station oscillator's bus (rev C)
+    wire cal, cal_oe; OBUFT u_cal (.I(cal), .T(~cal_oe), .O(cal_on));
     wire mosi_o, mosi_oe, mosi_i; wire [1:0] i2c_low, i2c_in;
     IOBUF u_mosi (.IO(spi_mosi), .I(mosi_o), .T(~mosi_oe), .O(mosi_i));
     assign i2c_in = 2'b11;                                   // clfmc_io speaks to the bus through the kernel: "mux 1-0075 0"
     clfmc_core #(.CLK_KHZ(100000), .MIN_HALF(10)) u_core (.clk(clk), .rstn(rstn), .wr_en(wr_en), .rd_en(rd_en), .rd_done(rd_done), .wr_addr(wr_addr), .rd_addr(rd_addr), .wr_data(wr_data),
         .rd_data(rd_data), .spi_sclk(spi_sclk), .spi_mosi(mosi_o), .spi_mosi_oe(mosi_oe), .cs_strobe(spi_cs_strobe), .spi_mosi_in(mosi_i), .spi_miso(spi_miso), .loop_hold(tx_on),
-        .tx_enable(tx_enable), .i2c_low(i2c_low), .i2c_in(i2c_in), .st_low(st_low), .st_in(st_in), .line(line), .out({out5, out4, out3, out2, out1, out0}), .txi(txi), .txq(txq), .ref_clk(ref_clk), .adc_dco(dco),
+        .tx_enable(tx_enable), .i2c_low(i2c_low), .i2c_in(i2c_in), .st_low(st_low), .st_in(st_in), .cal_on(cal), .cal_oe(cal_oe), .line(line), .out({out5, out4, out3, out2, out1, out0}), .txi(txi), .txq(txq), .ref_clk(ref_clk), .adc_dco(dco),
         .adc_r(adc_r), .adc_f(adc_f));
     reg [26:0] beat = 27'd0; always @(posedge clk) beat <= beat + 27'd1;
     assign led = {beat[26], 5'd0, tx_on, tx_enable};

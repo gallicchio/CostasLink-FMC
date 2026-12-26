@@ -91,7 +91,7 @@ def steps(m, sim, secs):
 
     m.say("1. the register bus")
     a = m.rd(0, 2) + [m.rd(0x1000)]
-    step("the three names", " ".join("%x" % x for x in a), "434c464d 20261224 454d554c", a == [0x434C464D, 0x20261224, 0x454D554C])
+    step("the three names", " ".join("%x" % x for x in a), "434c464d 20261226 454d554c", a == [0x434C464D, 0x20261226, 0x454D554C])
     rng, n, wrong, t = random.Random(1), 200 if sim else 2000, 0, time.time()
     regs = (0x08, 0x20, 0x24, 0x84, 0x1008, 0x100C)                    # neighbours on every one of the four places of a 128 bit port, had the width been wrong
     for _ in range(n):

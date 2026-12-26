@@ -9,14 +9,16 @@
 //   008 rw  scratch                                  00C r   status: 0 spi busy, 1 tx_enable as it leaves, 2 the watchdog ran out (sticky), 3 watchdog alive,
 //                                                            4 capture done, 5 level window done, 6 loop on, 7 pulses running
 //   010 rw  watchdog, ms from now (20000 at most); reads what is left
-//   014 rw  control: 0 ask for TX_ENABLE, 1 the pin loop_hold (rev B: LOOP_HOLD; rev C: TX_ON), 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged
-//   018 rw  I2C lines pulled low: 0 SCL, 1 SDA       01C r   I2C lines as they are: 0 SCL, 1 SDA
+//   014 rw  control: 0 ask for TX_ENABLE, 1 the pin loop_hold (rev B: LOOP_HOLD; rev C: TX_ON), 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged,
+//                                                            4 CAL_ON, the calibration tone's switch, 5 the card is a rev C: only then are CAL_ON and the station oscillator's bus driven
+//                                                            (on a rev B card a comparator drives those pins, so the program sets 5 after it has read the revision)
+//   018 rw  I2C lines pulled low: 0 SCL, 1 SDA, 2 and 3 the station oscillator's SCL and SDA      01C r   the four lines as they are. While nobody pulls, 2 is the strap: 1 on a rev C
 //   020 rw  SPI frame bits 31..0    024 rw 63..32    028 rw 79..64
 //   02C rw  SPI: 6..0 bits, 8 part takes the clock's fall, 9 strobe over the frame (else pulsed after it), 22..16 bits read on the data line, 31..24 half period
 //   030 w   go (ignored while busy or while the loop has the bus)      030 r  frames sent
 //   034 r   what came back 31..0    038 r 63..32     03C r   79..64
 //   040 r   reference clock: cycles in 2^GATE_LOG2 of clk              044 r   ADC data clock, the same       048 r   GATE_LOG2 and clk in kHz (31..8)
-//   050 rw  level window in cycles of clk; a write starts it           054 rw  which line to read below: 0..3 IW1..4, 4..7 QW1..4, 8 SGN_I, 9..15 IN0..6
+//   050 rw  level window in cycles of clk; a write starts it           054 rw  which line to read below: 0..3 IW1..4, 4..7 QW1..4, 8 SGN_I, 9..15 IN0..6 (rev C has no IN3: 0)
 //   058 r   cycles that line was high in the window  05C r   its rises since the last clear                    060 w   clear all rises;  060 r  all sixteen lines now
 //   070 rw  transmit pattern: 3..0 TXI, 7..4 TXQ, 11..8 and 15..12 the second pattern, 16 alternate between the two
 //   074 rw  cycles of clk each pattern stands (alternating)
@@ -41,8 +43,9 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     output wire        loop_hold, tx_enable,
     output reg  [1:0]  i2c_low = 2'b00,
     input  wire [1:0]  i2c_in,
-    output reg  [1:0]  st_low = 2'b00,       // rev C: the station oscillator's bus, 0 SCL, 1 SDA, high pulls low
+    output wire [1:0]  st_low,               // rev C: the station oscillator's bus, 0 SCL, 1 SDA, high pulls low
     input  wire [1:0]  st_in,
+    output wire        cal_on, cal_oe,       // rev C: lets the calibration tone through; undriven until the program has read "rev C"
     // the fast ones
     input  wire [15:0] line,                // IN6..IN0, SGN_I, QW4..1, IW4..1
     output wire [5:0]  out,
@@ -50,7 +53,7 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     input  wire        ref_clk, adc_dco,
     input  wire [7:0]  adc_r, adc_f         // the ADC's bus as taken on DCO's rise and on its fall, both in adc_dco's domain
 );
-    localparam [31:0] VERSION = 32'h2026_1224;
+    localparam [31:0] VERSION = 32'h2026_1226;
     // ---- the watchdog and what hangs on it
     reg [31:0] ms_cnt = 32'd0; reg ms_tick = 1'b0;
     always @(posedge clk) begin
@@ -58,11 +61,12 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         ms_cnt <= (ms_cnt == MS - 1) ? 32'd0 : ms_cnt + 32'd1;
     end
     reg [14:0] dog = 15'd0; reg bitten = 1'b0;
-    reg want_tx = 1'b0, hold = 1'b0, swap = 1'b0;
+    reg want_tx = 1'b0, hold = 1'b0, swap = 1'b0, cal = 1'b0, card_c = 1'b0; reg [1:0] st_pull = 2'b00;
     wire alive = (dog != 15'd0);
     reg  tx_q = 1'b0;
     always @(posedge clk) tx_q <= rstn & want_tx & alive;
     assign tx_enable = tx_q, loop_hold = hold;
+    assign cal_oe = card_c, cal_on = card_c & cal, st_low = card_c ? st_pull : 2'b00;
     wire w = wr_en;
     wire [15:0] wa = wr_addr;
     always @(posedge clk) begin
@@ -70,11 +74,11 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         else if (ms_tick && alive) dog <= dog - 15'd1;
         if (w && wa == 16'h014) begin
             want_tx <= wr_data[0] & alive;          // asked for without a fed watchdog, it is not remembered either
-            hold <= wr_data[1]; swap <= wr_data[3];
+            hold <= wr_data[1]; swap <= wr_data[3]; cal <= wr_data[4]; card_c <= wr_data[5];
             if (wr_data[2]) bitten <= 1'b0;
         end
         if (want_tx && !alive) begin want_tx <= 1'b0; bitten <= 1'b1; end
-        if (!rstn) begin dog <= 15'd0; want_tx <= 1'b0; hold <= 1'b0; bitten <= 1'b0; swap <= 1'b0; end
+        if (!rstn) begin dog <= 15'd0; want_tx <= 1'b0; hold <= 1'b0; bitten <= 1'b0; swap <= 1'b0; cal <= 1'b0; card_c <= 1'b0; end
     end
     // ---- the serial bus: the program's frames, or the loop's
     reg [79:0] sd = 80'd0; reg [31:0] scfg = 32'd0; reg sgo = 1'b0; reg [31:0] frames = 32'd0;
@@ -193,8 +197,8 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         .bus_free(!sbusy), .on(lp_on), .go(lp_go), .code(lp_code), .err(lp_err), .mean(lp_mean), .writes(lp_writes), .ctl(lp_ctl), .kp(lp_kp), .ki(lp_ki), .lim(lp_lim), .start_code(lp_start));
     // ---- I2C pins
     always @(posedge clk) begin
-        if (w && wa == 16'h018) {st_low, i2c_low} <= wr_data[3:0];
-        if (!rstn) {st_low, i2c_low} <= 4'b0000;
+        if (w && wa == 16'h018) {st_pull, i2c_low} <= wr_data[3:0];
+        if (!rstn) {st_pull, i2c_low} <= 4'b0000;
     end
     wire [3:0] i2c_s; cdc_sync #(.W(4)) u_i2 (.clk(clk), .d({st_in, i2c_in}), .q(i2c_s));
     reg [31:0] scratch = 32'd0;
@@ -209,8 +213,8 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
             16'h008: r0 <= scratch;
             16'h00C: r0 <= {24'd0, pleft != 32'd0, lp_on, wdone, cdone, alive, bitten, tx_q, sbusy | sgo};
             16'h010: r0 <= {17'd0, dog};
-            16'h014: r0 <= {28'd0, swap, 1'b0, hold, want_tx};
-            16'h018: r0 <= {28'd0, st_low, i2c_low};
+            16'h014: r0 <= {26'd0, card_c, cal, swap, 1'b0, hold, want_tx};
+            16'h018: r0 <= {28'd0, st_pull, i2c_low};
             16'h01C: r0 <= {28'd0, i2c_s};
             16'h020: r0 <= sd[31:0];
             16'h024: r0 <= sd[63:32];

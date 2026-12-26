@@ -274,6 +274,11 @@ struct Board {
                 int vc = P(r, "VCC"), A = P(r, "A"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); out(Y, u < 1.6 ? Z : in(A, u) ? LOW : Z, u); });
             } else if (v.rfind("SN74LVC1G08", 0) == 0) {
                 int vc = P(r, "VCC"), A = P(r, "A"), B = P(r, "B"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); bool a = u >= 1.6 && in(A, u), b_ = u >= 1.6 && in(B, u); out(Y, u < 1.6 ? Z : a && b_ ? HIGH : LOW, u); });
+            } else if (v.rfind("SN74LV1T08", 0) == 0) {              // takes 1.8 V levels: over 1.37 V high, under 0.65 V low (its sheet, at 3.0 to 3.6 V)
+                int vc = P(r, "VCC"), A = P(r, "A"), B = P(r, "B"), Y = P(r, "Y"); gates.push_back([=, this] {
+                    double u = V(vc); if (u < 1.6) { out(Y, Z, u); return; }
+                    bool h[2]; int i = 0; for (int n : {A, B}) { double x = v_at(n); if (V(n_33d) > 3 && v_at(n_pg) > 2 && (std::isnan(level(n)) || (x > 0.65 && x < 1.37))) note("undefined level at " + name[(size_t)n]); h[i++] = x > 1.0; }
+                    out(Y, h[0] && h[1] ? HIGH : LOW, u); });
             } else if (v.rfind("SN74LVC1G34", 0) == 0 && r.rfind("U15", 0) == 0) {       // the guards of the station's enables and the two flip-flops' data; the other 1G34 carry clocks (clk())
                 int vc = P(r, "VCC"), A = P(r, "A"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); out(Y, u < 1.6 ? Z : in(A, u) ? HIGH : LOW, u); });
             } else if (v.rfind("MC100EP52", 0) == 0 && P(r, "D+") != P(r, "Q-")) {         // a flip-flop with data. Its clock is 4 ns, shorter than anything here: the output is the data while there is a clock
@@ -289,6 +294,8 @@ struct Board {
                 gates.push_back([=, this] { double u = V(vc); bool on = u > 3 && v_at(oe) > 1.6; if (u > 3 && v_at(oe) > 0.4 && v_at(oe) < 1.6) note(r + ": its enable is at no level"); bool h = on && level(i) - level(j) > 0.1; for (int k : y) out(k, on ? h ? HIGH : LOW : Z, u); });
             } else if (v.rfind("TMP1075", 0) == 0) {
                 Tmp e; e.vcc = P(r, "V+"); e.scl = P(r, "SCL"); e.sda = P(r, "SDA"); for (int k = 0; k < 3; k++) e.a[k] = P(r, "A" + std::to_string(k)); tmps.push_back(e);
+            } else if (v.rfind("ADS1115", 0) == 0) {
+                Tmp e; e.adc = true; e.vcc = P(r, "VDD"); e.scl = P(r, "SCL"); e.sda = P(r, "SDA"); e.a[0] = P(r, "ADDR"); for (int k = 0; k < 4; k++) e.ain[k] = P(r, "AIN" + std::to_string(k)); tmps.push_back(e);
             } else if (v.rfind("PE43711", 0) == 0) {
                 Att a; a.ref = r; a.vdd = P(r, "VDD"); a.le = P(r, "LE"); a.clk = P(r, "CLK"); a.si = P(r, "SI"); a.ps = P(r, "P/S"); atts.push_back(a);
             } else if (v.rfind("MAX2871", 0) == 0) {
@@ -499,12 +506,25 @@ struct Board {
         if (net_ == host) return true;
         return buf.joined && ((q[0] == host && q[1] == net_) || (q[1] == host && q[0] == net_));
     }
-    struct Tmp { int vcc, scl, sda, a[3], ptr = 0, lo = 0; double c = 31; };
+    // a TMP1075, or the ADS1115 beside the transmit monitor's mixer: single conversions, 860 a second at most
+    struct Tmp { int vcc, scl, sda, a[3], ptr = 0, lo = 0; double c = 31; bool adc = false; int ain[4] = {0}; uint16_t cfg = 0x8583, res = 0; double due = -1; int in = 0; };
+    int tmp_addr(Tmp &e) { return e.adc ? 0x48 | (e.a[0] == e.scl ? 3 : e.a[0] == e.sda ? 2 : v_at(e.a[0]) > 1.5) : 0x48 | (v_at(e.a[0]) > 1.5) | (v_at(e.a[1]) > 1.5) << 1 | (v_at(e.a[2]) > 1.5) << 2; }
+    void convert(Tmp &e) {                                    // the inputs as the configuration picks them; a leg outside the supply is a fault
+        static const double fs[8] = {6.144, 4.096, 2.048, 1.024, 0.512, 0.256, 0.256, 0.256}; static const int d[4][2] = {{0, 1}, {0, 3}, {1, 3}, {2, 3}};
+        int m = e.cfg >> 12 & 7, p = m < 4 ? d[m][0] : m - 4; double vp = volts(e.ain[p]), vn = m < 4 ? volts(e.ain[d[m][1]]) : 0;
+        if (std::max(vp, vn) > V(e.vcc) + 0.3) note("the monitor's converter has an input over its supply");
+        e.res = (uint16_t)(int16_t)std::lround(std::max(-32768.0, std::min(32767.0, (vp - vn) / fs[e.cfg >> 9 & 7] * 32768)));
+    }
     std::vector<Tmp> tmps; Tmp *dtmp = nullptr;
     int l_scl = 1, l_sda = 1, st = 0, nbit = 0, sh = 0, rw = 0, pull = 0, place = 0; Exp *dev = nullptr; bool dee = false;
     int i2c_starts = 0, i2c_naks = 0;
     bool dev_write(int k, uint8_t v) {
         if (dee) { if (k == 0) { ee.ptr = v; return true; } if (level(ee.wc) > 0.7 * V(ee.vcc)) return false; ee.m[ee.ptr] = v; ee.ptr = (ee.ptr & ~15) | ((ee.ptr + 1) & 15); ee.busy = t + 5e-3; return true; }
+        if (dtmp && dtmp->adc) {
+            Tmp &e = *dtmp; if (k == 0) { e.ptr = v & 3; e.lo = 0; return true; }
+            e.in = e.in << 8 | v; if (k == 2 && e.ptr == 1) { e.cfg = (uint16_t)e.in; static const int sps[8] = {8, 16, 32, 64, 128, 250, 475, 860}; if (e.cfg >> 15) e.due = t + 1.0 / sps[e.cfg >> 5 & 7]; }
+            return true;
+        }
         if (dtmp) { if (k == 0) { dtmp->ptr = v & 15; dtmp->lo = 0; } return true; }
         Exp &e = *dev;
         if (k == 0) { e.cmd = v & 7; if (!e.wide) e.cmd = v & 3; if (v > (e.wide ? 7 : 3)) note(e.ref + ": no register " + std::to_string(v)); return true; }
@@ -515,6 +535,7 @@ struct Board {
     }
     uint8_t dev_read() {
         if (dee) { uint8_t v = ee.m[ee.ptr]; ee.ptr = (ee.ptr + 1) & 255; return v; }
+        if (dtmp && dtmp->adc) { Tmp &e = *dtmp; if (e.due >= 0 && t >= e.due) { convert(e); e.due = -1; } int w = e.ptr == 0 ? e.res : e.ptr == 1 ? (e.cfg & 0x7FFF) | (e.due < 0) << 15 : 0; e.lo ^= 1; return (uint8_t)(e.lo ? w >> 8 : w); }
         if (dtmp) { int w = dtmp->ptr == 0 ? (int)std::lround(dtmp->c * 16) << 4 : dtmp->ptr == 15 ? 0x7500 : 0; dtmp->lo ^= 1; return (uint8_t)(dtmp->lo ? w >> 8 : w); }
         Exp &e = *dev; int r = e.wide ? e.cmd >> 1 : e.cmd, b = e.wide ? e.cmd & 1 : 0; uint8_t v = 0;
         if (r == 0) { for (int k = 0; k < 8; k++) { double x = level(e.p[8 * b + k]); v |= (uint8_t)((std::isnan(x) ? e.wide : x > 0.5 * V(e.vcc)) << k);   // the TCA9555 has 100 kohm to its supply on every pin, the TCA6408A nothing
@@ -542,7 +563,7 @@ struct Board {
                     int a = sh >> 1; rw = sh & 1; place = 0; int who = 0;
                     if (ee.there && V(ee.vcc) > 1.8 && reach(ee.scl, true) && reach(ee.sda, false) && t >= ee.busy && a == (0x50 | (v_at(ee.e[0]) > 1.5) | (v_at(ee.e[1]) > 1.5) << 1 | (v_at(ee.e[2]) > 1.5) << 2)) { dee = true; who++; }
                     for (auto &e : exps) if (e.up && reach(e.scl, true) && reach(e.sda, false) && a == exp_addr(e)) { dev = &e; dee = false; who++; }
-                    for (auto &e : tmps) if (V(e.vcc) > 1.7 && reach(e.scl, true) && reach(e.sda, false) && a == (0x48 | (v_at(e.a[0]) > 1.5) | (v_at(e.a[1]) > 1.5) << 1)) { dtmp = &e; if (rw) e.lo = 0; who++; }
+                    for (auto &e : tmps) if (V(e.vcc) > 1.7 && reach(e.scl, true) && reach(e.sda, false) && a == tmp_addr(e)) { dtmp = &e; if (rw) e.lo = 0; who++; }
                     if (who > 1) note("two chips at one I2C address");
                     if (!who) { st = 0; i2c_naks++; } else pull = 1;
                 } else if (st == 2 && !rw) { pull = dev_write(place++, (uint8_t)sh); moved = true; }
@@ -576,7 +597,23 @@ struct Board {
         rail[(size_t)net("ILM_20")] = from_jack ? 0 : load * 0.48; rail[(size_t)net("ILM_35")] = from_jack ? load * 0.24 : 0; rail[(size_t)net("ILM_MTX")] = V(net("MTX_FEED")) > 5 ? feed_a[1] * 1.2 : 0; rail[(size_t)net("ILM_MRX")] = V(net("MRX_FEED")) > 5 ? feed_a[0] * 1.2 : 0;
         moved = true;
     }
-    double tone_hz = 0; int tr_tx = -1;
+    double tone_hz = 0, tr_cable = 0, tx_path = 0.4; int tr_tx = -1; bool tone_ant = false;
+    bool near_(int a, int b, int from = -1, int depth = 0) {  // joined by series capacitors and resistors, no supply on the way
+        if (a == b) return true;
+        if (depth > 5 || (depth && !std::isnan(rail[(size_t)a]))) return false;
+        for (int k : at[(size_t)a]) { const Res &q = res[(size_t)k]; int m = q.a == a ? q.b : q.a; if (m != from && near_(m, b, a, depth + 1)) return true; }
+        for (int m : caps[a]) if (m != from && near_(m, b, a, depth + 1)) return true;
+        return false;
+    }
+    // the transmit monitor: the comb's line at the carrier times what leaves the ANT jack. 8 mV at the full mark, 2 mV of offset (docs/REVC_PLAN.md section 0: a guess).
+    // Each output rests at its supply less 32 mA in its own resistor
+    void monitor() {
+        if (!has("U1720")) return;
+        double u = V(P("U1720", "VCC1")); bool on = u > 3 && V(P("U1720", "VCC2")) > 3 && v_at(P("U1720", "EN")) > 1.8 && P("U1720", "TP") == net("GND");
+        bool lo = tx_on && tr_tx == 1 && tr_cable > 0 && tx_dbm > 16.5 && near_(P("U1720", "LO+"), net("TR_ANT_JACK")), rf = V(P("U1670", "VCC")) > 3 && clk(P("U1670", "IN+")) > 0 && near_(P("U1720", "IN+"), P("U1670", "Q1+"));
+        double x = lo && rf ? 8e-3 * std::real(tx_iq / std::max(1e-9, std::abs(tx_iq)) * std::polar(1.0, tx_path)) : 0; x += on ? 2e-3 : 0;
+        for (int k = 0; k < 2; k++) { int o = P("U1720", k ? "OUT-" : "OUT+"); double r = between(o, P("U1720", "VCC1")); rail[(size_t)o] = on && !std::isinf(r) ? std::max(0.0, u - 0.032 * r) + (k ? -x / 2 : x / 2) : u; }
+    }
     double feed_a[2] = {0, 0}, tx_det = -100, rx_det = -100;
     bool regs_on(const char *r) { for (auto &q : regs) if (q.ref == r) return q.v0 > 5; return false; }
 
@@ -637,10 +674,17 @@ struct Board {
         tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
         tx_det = v1 && !v2 ? tx_dbm - 20 : -100; st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");
-        bool j1 = v_at(P("U1680", "V1")) > 1.6, j2 = v_at(P("U1680", "V2")) > 1.6; if (j1 && j2) note("both ways of the injection switch are on");
-        if (!j1 && !j2 && std::max(v_at(P("U1680", "V1")), v_at(P("U1680", "V2"))) > 0.2) note("the injection switch's rest is over 0.2 V");
-        st_path = st_path && j1; tone_hz = j2 && V(P("U1670", "VCC")) > 3 ? clk(P("U1670", "IN+")) : 0;
+        bool j[2][2]; int nj = 0;                             // U1680 before R801: the self-test line or the tone; U1683 behind the tone's pad: to U1680 or to the ANT jack
+        for (const char *r : {"U1680", "U1683"}) {
+            double a1 = v_at(P(r, "V1")), a2 = v_at(P(r, "V2")); j[nj][0] = a1 > 1.8; j[nj][1] = a2 > 1.8;
+            if (V(n_33d) > 3.1 && v_at(n_pg) > 2 && (j[nj][0] == j[nj][1] || std::min(a1, a2) > 0.2)) note(std::string(r) + ": its two controls are not one high and one low");
+            nj++;
+        }
+        double comb = V(P("U1670", "VCC")) > 3 && near_(P("U1670", "Q0+"), P("U1683", "RFC")) ? clk(P("U1670", "IN+")) : 0;
+        tone_ant = comb > 0 && j[1][1] && near_(P("U1683", "RF2"), net("TR_ANT_JACK"));
+        st_path = st_path && j[0][0]; tone_hz = j[0][1] && j[1][0] && near_(P("U1683", "RF1"), P("U1680", "RF2")) ? comb : 0;
         bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1; if (tx_on && !go) note("the modulator is on while the T/R switch stands at receive");
+        monitor();
         double st_lvl = st_path ? tx_dbm - 63 + st_loss : -200;      // the tap and R801 into the receiver's input: -62 to -66 dB, est.
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 38 + g_rx - (arx ? arx->db : 0) : -100;
         amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss + 8) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
@@ -690,7 +734,7 @@ struct Board {
     void jack_nets() {
         auto side = [&](const std::string &j, int *a) { a[0] = net(j + "_JACK"); a[1] = net(j + "_TAP"); a[2] = net(j + "_X"); };
         for (int k = 0; k < 5; k++) {
-            Jack q; std::string a = k < 4 ? "IN" + std::to_string(2 * k) : "REFIN", b = k < 3 ? "IN" + std::to_string(2 * k + 1) : "";
+            Jack q; std::string a = k < 4 ? "IN" + std::to_string(2 * k) : "REFIN", b = k == 0 || k == 2 ? "IN" + std::to_string(2 * k + 1) : "";      // rev C has no IN3
             side(a, q.node); q.node[3] = b.empty() ? -1 : net("LINK_IN" + std::to_string(2 * k) + std::to_string(2 * k + 1) + "_S");
             if (!b.empty()) { int s[3]; side(b, s); q.node[4] = s[2]; q.node[5] = s[1]; q.node[6] = s[0]; } else q.node[4] = q.node[5] = q.node[6] = -1;
             auto in = [&](int n) { for (int i = 0; i < 7; i++) if (q.node[i] == n) return i; return -1; };
