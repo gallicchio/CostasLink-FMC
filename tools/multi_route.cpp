@@ -1,0 +1,227 @@
+// Many nets at once on a finished board, by negotiated congestion (McMurchie and Ebeling's PathFinder), with
+// tools/one_net.py's rules. tools/revc_route.py writes its input and reads its output; see there for how to run it.
+//   g++ -O2 -std=c++17 -o build/revC/multi_route tools/multi_route.cpp;  multi_route in.txt out.txt [iterations]
+// Grid 0.05 mm. Layers 0 F.Cu, 1 In2, 2 In4 (supplies: goals and wide feeders only), 3 In5, 4 B.Cu. A via takes all of them.
+// Fixed copper is stamped as "which net may stand here" for each track width and for vias; the routes laid here are
+// counted, and a net that shares room with another is laid again with a rising price until none does.
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <queue>
+#include <string>
+#include <vector>
+using namespace std;
+const int NL = 5, NK = 3;
+const double S = 0.05, WD[NK] = {0.10, 0.15, 0.30}, VR = 0.225, HR = 0.125, MG = 0.012;
+int W, H; size_t N;
+vector<int32_t> own[NK][NL], ownv;
+vector<uint8_t> cnt[NK][NL], cntv;
+vector<float> hist[NL], histv;
+double CX[NL] = {2.0, 1.0, 2.5, 1.3, 2.4}, CY[NL] = {2.0, 1.3, 2.5, 1.0, 2.0}, VIAC = 2.5, TURN = 0.12;
+struct Item { int l, t, n, c; vector<double> p; };       // t 0 segment, 1 circle, 2 polygon; c 0 plain, 1 RF, 2 foot, 3 loop node, 4 pour, 5 hole
+struct Clus { vector<pair<int, int32_t>> cells; };       // (layer, cell)
+struct Path { int k; vector<pair<int, int32_t>> c; };    // cells in order; a layer change is a via
+struct Net { int id, k; bool gnd, in4; vector<Clus> cl; vector<Path> path; vector<int32_t> stamp[NK][NL], stampv; string name; int fails = 0; };
+vector<Net> nets;
+
+double segd(double x, double y, const double *q) {
+    double dx = q[2] - q[0], dy = q[3] - q[1], L = dx * dx + dy * dy, u = L > 0 ? ((x - q[0]) * dx + (y - q[1]) * dy) / L : 0;
+    u = max(0.0, min(1.0, u)); return hypot(x - q[0] - u * dx, y - q[1] - u * dy);
+}
+double dist(const Item &it, double x, double y) {
+    if (it.t == 0) return segd(x, y, it.p.data()) - it.p[4] / 2;
+    if (it.t == 1) return hypot(x - it.p[0], y - it.p[1]) - it.p[2];
+    bool in = false; double d = 1e9; size_t n = it.p.size() / 2;
+    for (size_t i = 0, j = n - 1; i < n; j = i++) {
+        double q[4] = {it.p[2 * j], it.p[2 * j + 1], it.p[2 * i], it.p[2 * i + 1]};
+        if ((q[1] > y) != (q[3] > y) && x < (q[2] - q[0]) * (y - q[1]) / (q[3] - q[1]) + q[0]) in = !in;
+        d = min(d, segd(x, y, q));
+    }
+    return in ? -d : d;
+}
+void bbox(const Item &it, double &a, double &b, double &c, double &d) {
+    a = b = 1e9; c = d = -1e9;
+    if (it.t == 0) { double r = it.p[4] / 2; a = min(it.p[0], it.p[2]) - r; c = max(it.p[0], it.p[2]) + r; b = min(it.p[1], it.p[3]) - r; d = max(it.p[1], it.p[3]) + r; }
+    else if (it.t == 1) { a = it.p[0] - it.p[2]; c = it.p[0] + it.p[2]; b = it.p[1] - it.p[2]; d = it.p[1] + it.p[2]; }
+    else for (size_t i = 0; i < it.p.size(); i += 2) { a = min(a, it.p[i]); c = max(c, it.p[i]); b = min(b, it.p[i + 1]); d = max(d, it.p[i + 1]); }
+}
+void mark(int32_t &o, int n) { if (o == 0) o = n; else if (o != n) o = -1; }
+// every cell within r[i] of the item gets the net into a[i]
+void stamp(const Item &it, vector<pair<vector<int32_t> *, double>> tg, int n) {
+    double rm = -1; for (auto &q : tg) rm = max(rm, q.second); if (rm < 0) return;
+    double a, b, c, d; bbox(it, a, b, c, d);
+    int x0 = max(0, (int)ceil((a - rm) / S)), x1 = min(W - 1, (int)floor((c + rm) / S)), y0 = max(0, (int)ceil((b - rm) / S)), y1 = min(H - 1, (int)floor((d + rm) / S));
+    for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
+        double q = dist(it, x * S, y * S);
+        if (q < rm) for (auto &g : tg) if (q < g.second - 1e-6) mark((*g.first)[(size_t)y * W + x], n);
+    }
+}
+vector<float> best[NL]; vector<int32_t> came[NL]; vector<uint8_t> cl[NL], cd[NL]; vector<uint32_t> seen[NL], goal[NL]; uint32_t tick = 0, gtick = 0;
+const int DX[8] = {1, -1, 0, 0, 1, 1, -1, -1}, DY[8] = {0, 0, 1, -1, 1, -1, 1, -1};
+vector<float> hc; const int CG = 8; int cw, ch_;        // the heuristic: distance to the goal on a 0.4 mm grid
+struct Q { float f, g; int l; int32_t c; bool operator<(const Q &o) const { return f > o.f; } };
+double pres = 0.5;
+
+void coarse(const vector<pair<int, int32_t>> &g) {
+    hc.assign((size_t)cw * ch_, 1e9); priority_queue<pair<float, int>, vector<pair<float, int>>, greater<pair<float, int>>> q;
+    for (auto &c : g) { int i = (c.second / W / CG) * cw + c.second % W / CG; if (hc[i] > 0) { hc[i] = 0; q.push({0, i}); } }
+    while (!q.empty()) { auto [d, i] = q.top(); q.pop(); if (d > hc[i]) continue;
+        for (int k = 0; k < 8; k++) { int x = i % cw + DX[k], y = i / cw + DY[k]; if (x < 0 || y < 0 || x >= cw || y >= ch_) continue;
+            float e = d + (k < 4 ? 1.0f : 1.41421f) * CG * S; if (e < hc[y * cw + x] - 1e-6) { hc[y * cw + x] = e; q.push({e, y * cw + x}); } } }
+}
+// from the cells `from` to any goal cell (or, for ground, to any place a via may stand); false when there is no way
+bool search(Net &n, int k, const vector<pair<int, int32_t>> &from, const vector<pair<int, int32_t>> &to, bool viaend, Path &out, size_t cap) {
+    tick++; gtick++;
+    for (auto &c : to) goal[c.first][c.second] = gtick;
+    if (!viaend) coarse(to);
+    auto h = [&](int32_t c) -> float { if (viaend) return 0; float d = hc[(c / W / CG) * cw + c % W / CG]; return max(0.0f, d - 1.2f * CG * (float)S); };
+    priority_queue<Q> q; size_t pops = 0;
+    for (auto &c : from) { int l = c.first; if (l == 2 && !n.in4) continue; seen[l][c.second] = tick; best[l][c.second] = 0; came[l][c.second] = -1; cl[l][c.second] = l; cd[l][c.second] = 9; q.push({h(c.second), 0, l, c.second}); }
+    while (!q.empty()) {
+        Q u = q.top(); q.pop(); int l = u.l; int32_t c = u.c;
+        if (u.g > best[l][c] + 1e-6) continue;
+        if (++pops > cap) return false;
+        auto done = [&](int L, int32_t C) {
+            out.k = k; out.c.clear();
+            while (true) { out.c.push_back({L, C}); int32_t p = came[L][C]; if (p < 0) break; int pl = cl[L][C]; L = pl; C = p; }
+            reverse(out.c.begin(), out.c.end()); };
+        if (goal[l][c] == gtick && !viaend) { done(l, c); return true; }
+        bool viaok = (ownv[c] == 0 || ownv[c] == n.id);
+        double vc = VIAC + histv[c] + pres * 6 * cntv[c];
+        if (viaend && viaok) {
+            if (goal[l][c] == gtick) { done(l, c); return true; }                    // a second visit: the via has been paid for
+            float g = u.g + 0.3 * vc; 
+            if (cntv[c] == 0 || pres > 0) { goal[l][c] = gtick; best[l][c] = g + 1e-3; q.push({g, g, l, c}); }
+        }
+        int x = c % W, y = c / W;
+        for (int d = 0; d < 8; d++) {
+            int xx = x + DX[d], yy = y + DY[d]; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+            int32_t e = yy * W + xx; int32_t o = own[k][l][e];
+            if (o != 0 && o != n.id) continue;
+            double m = d < 2 ? CX[l] : d < 4 ? CY[l] : hypot(CX[l], CY[l]);
+            double g = u.g + m * S * (1 + hist[l][e] + pres * 4 * cnt[k][l][e]) + (cd[l][c] != 9 && cd[l][c] != d ? TURN * ((DX[cd[l][c] & 7] * DX[d] + DY[cd[l][c] & 7] * DY[d]) > 0 ? 1 : 6) : 0);
+            if (seen[l][e] != tick || g < best[l][e] - 1e-6) { seen[l][e] = tick; best[l][e] = g; came[l][e] = c; cl[l][e] = l; cd[l][e] = d; q.push({(float)g + h(e), (float)g, l, e}); }
+        }
+        if (viaok && !viaend) for (int L = 0; L < NL; L++) {
+            if (L == l || (L == 2 && !n.in4 && goal[2][c] != gtick)) continue;
+            int32_t o = own[k][L][c]; if (o != 0 && o != n.id) continue;
+            double g = u.g + vc;
+            if (seen[L][c] != tick || g < best[L][c] - 1e-6) { seen[L][c] = tick; best[L][c] = g; came[L][c] = c; cl[L][c] = l; cd[L][c] = 9; q.push({(float)g + h(c), (float)g, L, c}); }
+        }
+    }
+    return false;
+}
+vector<uint32_t> tmp; uint32_t ttick = 0;
+void discs(const vector<int32_t> &cs, double r, vector<int32_t> &out) {
+    ttick++; int R = (int)floor(r / S); static vector<pair<int, int>> o; o.clear();
+    for (int y = -R; y <= R; y++) for (int x = -R; x <= R; x++) if (hypot(x, y) * S < r - 1e-6) o.push_back({x, y});
+    for (int32_t c : cs) { int x = c % W, y = c / W; for (auto &q : o) { int xx = x + q.first, yy = y + q.second; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; int32_t e = yy * W + xx; if (tmp[e] != ttick) { tmp[e] = ttick; out.push_back(e); } } }
+}
+void commit(Net &n) {
+    vector<int32_t> vias, tr[NK][NL];
+    for (auto &p : n.path) for (size_t i = 0; i < p.c.size(); i++) {
+        tr[p.k][p.c[i].first].push_back(p.c[i].second);
+        if (i && p.c[i].first != p.c[i - 1].first) vias.push_back(p.c[i].second);
+        if (n.gnd && i + 1 == p.c.size()) vias.push_back(p.c[i].second);
+    }
+    for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) {
+        vector<int32_t> all;
+        for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + WD[k] / 2 + MG, all);
+        if (!vias.empty()) discs(vias, VR + 0.09 + WD[k] / 2 + MG, all);
+        sort(all.begin(), all.end()); all.erase(unique(all.begin(), all.end()), all.end());
+        for (int32_t c : all) cnt[k][l][c]++;
+        n.stamp[k][l] = all;
+    }
+    vector<int32_t> av;
+    for (int l = 0; l < NL; l++) for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + VR + MG, av);
+    if (!vias.empty()) discs(vias, 2 * VR + 0.09 + MG, av);
+    sort(av.begin(), av.end()); av.erase(unique(av.begin(), av.end()), av.end());
+    for (int32_t c : av) cntv[c]++;
+    n.stampv = av;
+}
+void rip(Net &n) {
+    for (int k = 0; k < NK; k++) for (int l = 0; l < NL; l++) { for (int32_t c : n.stamp[k][l]) cnt[k][l][c]--; n.stamp[k][l].clear(); }
+    for (int32_t c : n.stampv) cntv[c]--; n.stampv.clear(); n.path.clear();
+}
+int route(Net &n) {
+    n.fails = 0;
+    if (n.gnd) {
+        for (auto &c : n.cl) { Path p; bool ok = false; for (int k = n.k; k >= 0 && !ok; k--) ok = search(n, k, c.cells, {}, true, p, 400000); if (ok) n.path.push_back(p); else n.fails++; }
+    } else {
+        vector<pair<int, int32_t>> tree = n.cl[0].cells; vector<int> left; for (size_t i = 1; i < n.cl.size(); i++) left.push_back(i);
+        while (!left.empty()) {
+            // the cluster nearest the tree next
+            coarse(tree); int bi = 0; float bd = 1e18;
+            for (size_t i = 0; i < left.size(); i++) { float d = 1e18; for (auto &c : n.cl[left[i]].cells) d = min(d, hc[(c.second / W / CG) * cw + c.second % W / CG]); if (d < bd) bd = d, bi = i; }
+            auto &c = n.cl[left[bi]]; Path p; bool ok = false;
+            for (int k = n.k; k >= 0 && !ok; k--) ok = search(n, k, c.cells, tree, false, p, 60000000);
+            if (ok) { n.path.push_back(p); for (auto &q : p.c) tree.push_back(q); for (auto &q : c.cells) tree.push_back(q); } else n.fails++;
+            left.erase(left.begin() + bi);
+        }
+    }
+    commit(n); return n.fails;
+}
+bool clash(Net &n) {            // does the net stand where another's count is (its own counted once)
+    for (auto &p : n.path) for (size_t i = 0; i < p.c.size(); i++) {
+        if (cnt[p.k][p.c[i].first][p.c[i].second] > 1) return true;
+        bool v = (i && p.c[i].first != p.c[i - 1].first) || (n.gnd && i + 1 == p.c.size());
+        if (v && cntv[p.c[i].second] > 1) return true;
+    }
+    return false;
+}
+int main(int ac, char **av) {
+    FILE *f = fopen(av[1], "r"); double w, h; char s[256]; int iters = ac > 3 ? atoi(av[3]) : 40;
+    if (!f || fscanf(f, "size %lf %lf\n", &w, &h) != 2) return 1;
+    W = (int)round(w / S) + 1; H = (int)round(h / S) + 1; N = (size_t)W * H; cw = W / CG + 1; ch_ = H / CG + 1;
+    for (int l = 0; l < NL; l++) { for (int k = 0; k < NK; k++) own[k][l].assign(N, 0), cnt[k][l].assign(N, 0); hist[l].assign(N, 0); best[l].assign(N, 0); came[l].assign(N, 0); cl[l].assign(N, 0); cd[l].assign(N, 0); seen[l].assign(N, 0); goal[l].assign(N, 0); }
+    ownv.assign(N, 0); cntv.assign(N, 0); histv.assign(N, 0); tmp.assign(N, 0);
+    while (fscanf(f, "%255s", s) == 1) {
+        if (!strcmp(s, "item")) {               // item layer(-1: a layer only vias see) type class net n v...
+            Item it; int m; if (fscanf(f, "%d %d %d %d %d", &it.l, &it.t, &it.c, &it.n, &m) != 5) return 2; it.p.resize(m); for (auto &v : it.p) if (fscanf(f, "%lf", &v) != 1) return 2;
+            double cl0 = it.c == 1 ? 0.2 : it.c == 2 ? 0.9 : it.c == 5 ? 0.2 : 0.09;
+            vector<pair<vector<int32_t> *, double>> tg;
+            if (it.c == 5) { for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) tg.push_back({&own[k][l], cl0 + WD[k] / 2 + MG}); tg.push_back({&ownv, max(cl0 + VR, 0.25 + HR) + MG}); }
+            else {
+                if (it.l >= 0) for (int k = 0; k < NK; k++) tg.push_back({&own[k][it.l], (it.c == 3 ? 1.05 : cl0) + WD[k] / 2 + MG});
+                if (it.c != 4) tg.push_back({&ownv, (it.c == 3 ? 1.05 : cl0) + VR + MG});
+            }
+            stamp(it, tg, it.n);
+        } else if (!strcmp(s, "own")) {         // a hole of any net: no other via's hole within 0.25
+            Item it; it.t = 1; it.p.resize(3); if (fscanf(f, "%lf %lf %lf", &it.p[0], &it.p[1], &it.p[2]) != 3) return 2; stamp(it, {{&ownv, 0.25 + HR + MG}}, -1);
+        } else if (!strcmp(s, "keep")) {        // keep layer(-1: vias) n v...: a polygon where nothing may go
+            Item it; int l, m; it.t = 2; if (fscanf(f, "%d %d", &l, &m) != 2) return 2; it.p.resize(m); for (auto &v : it.p) if (fscanf(f, "%lf", &v) != 1) return 2;
+            if (l < 0) stamp(it, {{&ownv, VR + MG}}, -1); else { vector<pair<vector<int32_t> *, double>> tg; for (int k = 0; k < NK; k++) tg.push_back({&own[k][l], WD[k] / 2 + MG}); stamp(it, tg, -1); }
+        } else if (!strcmp(s, "outline")) {     // everything nearer than 0.3 mm to the edge, or outside it
+            Item it; int m; it.t = 2; if (fscanf(f, "%d", &m) != 1) return 2; it.p.resize(m); for (auto &v : it.p) if (fscanf(f, "%lf", &v) != 1) return 2;
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { double d = -dist(it, x * S, y * S); size_t c = (size_t)y * W + x; for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) if (d < 0.3 + WD[k] / 2 + MG) own[k][l][c] = -1; if (d < 0.3 + VR + MG) ownv[c] = -1; }
+        } else if (!strcmp(s, "net")) {         // net id width gnd in4 name clusters { m then m times: layer x y }
+            Net n; int g, i4, c; char nm[128]; if (fscanf(f, "%d %d %d %d %127s %d", &n.id, &n.k, &g, &i4, nm, &c) != 6) return 2; n.gnd = g; n.in4 = i4; n.name = nm; n.cl.resize(c);
+            for (auto &q : n.cl) { int m; if (fscanf(f, "%d", &m) != 1) return 2; for (int i = 0; i < m; i++) { int l; double x, y; if (fscanf(f, "%d %lf %lf", &l, &x, &y) != 3) return 2; q.cells.push_back({l, (int32_t)(lround(y / S) * W + lround(x / S))}); } }
+            nets.push_back(n);
+        }
+    }
+    fclose(f);
+    printf("grid %d x %d, %zu nets\n", W, H, nets.size()); fflush(stdout);
+    vector<int> ord; for (size_t i = 0; i < nets.size(); i++) ord.push_back(i);
+    int bad = 0;
+    for (int it = 0; it < iters; it++) {
+        int nr = 0; bad = 0; pres = it == 0 ? 0.3 : min(60.0, 0.5 * pow(1.45, it));
+        for (int i : ord) if (it == 0 || clash(nets[i]) || nets[i].fails) { rip(nets[i]); route(nets[i]); nr++; }
+        int cf = 0, fl = 0; string nm;
+        for (auto &n : nets) { if (n.fails) fl += n.fails; if (clash(n)) { cf++; if (cf < 9) nm += " " + n.name; } }
+        for (int l = 0; l < NL; l++) for (size_t c = 0; c < N; c++) if (cnt[0][l][c] > 1) hist[l][c] += 0.4f * (cnt[0][l][c] - 1);
+        for (size_t c = 0; c < N; c++) if (cntv[c] > 1) histv[c] += 0.2f;
+        printf("%2d: %d laid, %d share room, %d joins not found:%s\n", it, nr, cf, fl, nm.c_str()); fflush(stdout);
+        bad = cf;
+        if (!cf) break;
+    }
+    FILE *o = fopen(av[2], "w");
+    for (auto &n : nets) {
+        fprintf(o, "net %s %d %d\n", n.name.c_str(), n.fails, (int)clash(n));
+        for (auto &p : n.path) { fprintf(o, "path %.2f %zu %d", WD[p.k], p.c.size(), (int)n.gnd); for (auto &c : p.c) fprintf(o, " %d %d %d", c.first, c.second % W, c.second / W); fprintf(o, "\n"); }
+    }
+    fclose(o); return bad ? 3 : 0;
+}

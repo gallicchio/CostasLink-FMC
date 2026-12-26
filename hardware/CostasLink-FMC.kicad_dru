@@ -22,7 +22,7 @@
 (rule "End-launch pad at the edge"
     (severity ignore)
     (constraint edge_clearance (min 0mm))
-    (condition "A.memberOfFootprint('J1300') || A.memberOfFootprint('J1350') || B.memberOfFootprint('J1300') || B.memberOfFootprint('J1350')"))
+    (condition "A.memberOfFootprint('J1300') || A.memberOfFootprint('J1350') || A.memberOfFootprint('J1615') || A.memberOfFootprint('J1616') || A.memberOfFootprint('J1617') || B.memberOfFootprint('J1300') || B.memberOfFootprint('J1350') || B.memberOfFootprint('J1615') || B.memberOfFootprint('J1616') || B.memberOfFootprint('J1617')"))
 # Pad to pad, the land patterns' own spacing: the ADL5380's 0.5 mm pitch leaves 0.15 mm between its RF pins and their
 # neighbours, under the RF class's 0.2 mm (which is for lines and the pour)
 (rule "Pad to pad"

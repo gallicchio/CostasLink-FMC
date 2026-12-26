@@ -266,11 +266,12 @@ def sma_end_launch():
                     desc="SMA jack, end launch")
 
 
-def sma_vertical():
+def sma_vertical(slim=False):
     """A vertical through-hole SMA on the top face (BWSMA-KE-Z001), on GPSDO-PYNQ-Z2's footprint (built twice).
-    Its legs against the footprint's holes are checked on the 1:1 print (docs/TO_FETCH.md)."""
+    Its legs against the footprint's holes are checked on the 1:1 print (docs/TO_FETCH.md).
+    slim: the same holes in 2.2 mm pads, where rev B's copper passes between the legs."""
     return PartType("SMA vertical", [Pin(1, "SIG", ANA), Pin(2, "GND", GND)], mpn="BWSMA-KE-Z001", lcsc="C496549",
-                    footprint="CostasLink-FMC:SMA_Vertical_THT_Universal", prefix="J", provisional=False,
+                    footprint="CostasLink-FMC:SMA_Vertical_THT_" + ("Slim" if slim else "Universal"), prefix="J", provisional=False,
                     cite="GPSDO-PYNQ-Z2 library SMA_Vertical_THT_Universal; JLCPCB C496549", desc="SMA jack, vertical")
 
 

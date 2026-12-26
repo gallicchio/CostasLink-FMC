@@ -516,87 +516,83 @@
   "net_settings": {
     "classes": [
       {
-        "bus_width": 12,
+        "name": "Default",
+        "track_width": 0.1,
         "clearance": 0.09,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.1,
         "diff_pair_gap": 0.1,
         "diff_pair_via_gap": 0.1,
-        "diff_pair_width": 0.1,
+        "bus_width": 12,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Default",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
-        "wire_width": 6
+        "wire_width": 6,
+        "priority": 2147483647
       },
       {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.2,
-        "diff_pair_width": 0.12,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Pair",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.12,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.2,
-        "diff_pair_width": 0.4,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
+        "name": "RF",
+        "track_width": 0.3,
         "clearance": 0.2,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.3,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.3,
+        "bus_width": 12,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "RF",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "tuning_profile": "",
+        "wire_width": 6,
+        "priority": 0
+      },
+      {
+        "name": "Power",
+        "track_width": 0.15,
+        "clearance": 0.09,
         "via_diameter": 0.45,
         "via_drill": 0.25,
-        "wire_width": 6
+        "diff_pair_width": 0.4,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 0
+      },
+      {
+        "name": "Pair",
+        "track_width": 0.12,
+        "clearance": 0.09,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 0
       }
     ],
     "meta": {
-      "version": 5
+      "version": 4
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "RF",
@@ -852,6 +848,14 @@
       },
       {
         "netclass": "Pair",
+        "pattern": "CLKQ_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CLKQ_P"
+      },
+      {
+        "netclass": "Pair",
         "pattern": "DEM_IHI"
       },
       {
@@ -865,6 +869,38 @@
       {
         "netclass": "Pair",
         "pattern": "DEM_QLO"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DIV_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "DIV_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "ECK_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "ECK_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "GBTCLK_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "GBTCLK_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "GBT_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "GBT_P"
       },
       {
         "netclass": "Pair",
@@ -956,6 +992,14 @@
       },
       {
         "netclass": "Pair",
+        "pattern": "PPSQ_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "PPSQ_P"
+      },
+      {
+        "netclass": "Pair",
         "pattern": "QW1_N"
       },
       {
@@ -1001,6 +1045,46 @@
       {
         "netclass": "Pair",
         "pattern": "SGN_I_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "SI_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "SI_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STF_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STF_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STT_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STT_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STX_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "STX_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TON_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "TON_P"
       },
       {
         "netclass": "Pair",

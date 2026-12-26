@@ -91,7 +91,7 @@ def clocks(c):
     # 110 ohm and a 3.3 V output, which takes the place of rev B's Schmitt squarer: the synthesizer's reference input
     # wants 0.7 V peak to peak or more, one LVDS leg gives 0.35 V. Its output goes where the squarer's went (the
     # transmit reference's switch, so REF OUT and the carrier's clock too), not to the FMC.
-    front_end(c, "REFIN", lib.sma_vertical(), 650, full=True)
+    front_end(c, "REFIN", lib.sma_vertical(slim=True), 650, full=True)
     threshold_buffer(c, "U652", ("C657", "C658"), "REFIN")
     c.add("U651", lib.ic("sn65lvdt2"), VCC="3V3_A", GND="GND", A="REFIN_P", B="REFIN_N", R="REFIN_SQ")
     c.two("C656", C("100n"), "3V3_A", "GND")
@@ -103,7 +103,7 @@ def clocks(c):
     c.add("U670", lib.ic("sn74lvc1g34"), A="REFOUT_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
     c.two("C670", C("100n"), "3V3_A", "GND")
     c.two("R670", R("33R"), "REFOUT_DRV", "REFOUT_JACK")
-    c.add("J670", lib.sma_vertical(), SIG="REFOUT_JACK", GND="GND")
+    c.add("J670", lib.sma_vertical(slim=True), SIG="REFOUT_JACK", GND="GND")
 
     # The carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO.
     #

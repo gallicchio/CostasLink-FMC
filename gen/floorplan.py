@@ -941,3 +941,18 @@ CELLS["U660"] = {"R661": ("1", 0, -1, +1.85, -2.61, "B"),
 # the chip-select decoder's bypass capacitor on the back just north of its supply pin (16, the east column's top): the
 # place under the pin is the transmit regulator's input capacitor's, and left to the placer it went 6 mm away
 CELLS["U402"] = {"C403": ("1", 0, -1, +3.1, -3.5, "B")}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Rev C (docs/REVC_PLAN.md section 7): rev B's board is kept, and a tongue grows from its front edge between the two
+# antenna jacks. tools/revc_eco.py and tools/revc_place.py read what follows; gen/board.py does not.
+TONGUE_X = L + 30.0                                     # the tongue's end
+TONGUE_Y = (13.5, 55.0)                                 # clear of a torque wrench (7.5 mm) at J1300, y 6, and J1350, y 62.5
+OUTLINE = [(0.0, 0.0), (L, 0.0), (L, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[1]), (L, TONGUE_Y[1]),
+           (L, W), (0.0, W)]
+HOLES_TONGUE = [(TONGUE_X - 4.5, 27.25), (TONGUE_X - 4.5, 41.25)]     # for two feet: a cable's pull stays off the FMC connector
+REVC_RIP = {"TX_INH", "ADC_D4", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
+REVC_INJ_CUT = (156.0, 30.0, 157.5, 37.6)               # ST_LINE's copper where the injection switch goes
+# where the transmit/receive switch's 50 ohm lines run on the tongue's top: no part there but their own
+REVC_KEEP = [(TONGUE_X - 13.2, 19.3, TONGUE_X - 4.0, 21.2), (TONGUE_X - 13.2, 47.3, TONGUE_X - 4.0, 49.2),
+             (TONGUE_X - 13.2, 19.3, TONGUE_X - 11.3, 49.2)]

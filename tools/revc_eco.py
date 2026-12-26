@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""Rev C's board from rev B's: the copper that did not have to change stays where it is, to the nanometre.
+
+    python3 tools/revc_eco.py strip  OUT.kicad_pcb     rev B's board with rev C's outline and nets, before any new part
+    python3 tools/revc_eco.py shapes OUT.json          every new part's courtyard and pads, for tools/revc_place.py
+    python3 tools/revc_eco.py parts  IN.kicad_pcb PLACE.json OUT.kicad_pcb     the new parts at their places
+    python3 tools/revc_eco.py lay    IN.kicad_pcb ROUTES.json OUT.kicad_pcb    the new tracks and vias, zones filled
+
+rev B's board is read from its tag's file (hardware/CostasLink-FMC.kicad_pcb of revB-potential-release-2026-12-26), page
+offset and all. `strip` does the following, and prints what it did:
+  - the outline becomes a T: the board to x = L as before, and a tongue (gen/floorplan.py TONGUE) at its front edge;
+  - U660, C660 go; the DC jack and REF IN's and REF OUT's jacks are taken out, to come back as vertical ones;
+  - a net whose pads all have one new name is renamed, copper and all;
+  - where only some of a net's pads change, each changed pad's copper is taken up back to the first join or other pad
+    (branch by branch), and the rest keeps the name most of its pads have; a net that no longer exists loses its copper;
+  - the ground planes and pours take the new outline.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+if "--inside" not in sys.argv:
+    import kienv
+    r = subprocess.run(kienv.python() + [os.path.abspath(__file__), "--inside"] + sys.argv[1:], cwd=ROOT, text=True,
+                       capture_output=True)
+    sys.stdout.write("\n".join(ln for ln in r.stdout.splitlines() if ln.strip() and "Font '" not in ln) + "\n")
+    if r.returncode:
+        sys.stderr.write(r.stderr[-3000:])
+    sys.exit(r.returncode)
+
+import pcbnew                                                           # noqa: E402
+import board_info as BI                                                 # noqa: E402
+import floorplan as F                                                   # noqa: E402
+
+TAG = "revB-potential-release-2026-12-26"
+MODEL = json.load(open(os.path.join(ROOT, "build", "board_input.json")))["parts"]
+OX = OY = 25.0                                  # rev B's board on its page (tools/page_fit.py)
+mm, nm = pcbnew.ToMM, pcbnew.FromMM
+SWAP = ("J350", "J650", "J670")                 # the same reference, another footprint
+
+
+def P(x, y):
+    return pcbnew.VECTOR2I(nm(x + OX), nm(y + OY))
+
+
+def load_fp(name):
+    import kienv
+    lib, fn = name.split(":")
+    d = os.path.join(BI.HW, "lib", BI.NAME + ".pretty") if lib == BI.NAME else \
+        os.path.join(kienv.share(), "footprints", lib + ".pretty")
+    fp = pcbnew.FootprintLoad(d, fn)
+    if fp is None:
+        raise SystemExit("no footprint " + name)
+    return fp
+
+
+def rev_b():
+    p = os.path.join(ROOT, "build", "revC", "revB.kicad_pcb")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "wb").write(subprocess.check_output(["git", "show", TAG + ":hardware/CostasLink-FMC.kicad_pcb"], cwd=ROOT))
+    return pcbnew.LoadBoard(p)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def new_net(ref, num):
+    d = MODEL.get(ref)
+    return (d["pins"].get(num) or "") if d else ""
+
+
+def layers_of(it):
+    if it.GetClass() == "PCB_VIA":
+        return None
+    return it.GetLayer()
+
+
+def graph(items, pads):
+    """Which copper of one net touches which: item index -> set of indexes (tracks and vias first, then pads)."""
+    n = len(items) + len(pads)
+    nb = [set() for _ in range(n)]
+    ends = []
+    for it in items:
+        if it.GetClass() == "PCB_VIA":
+            ends.append([(it.GetPosition(), None)])
+        else:
+            ends.append([(it.GetStart(), it.GetLayer()), (it.GetEnd(), it.GetLayer())])
+    shapes = {}
+    for i, it in enumerate(items):
+        for q, lay in ends[i]:
+            for j, o in enumerate(items):
+                if i == j:
+                    continue
+                if lay is not None and o.GetClass() != "PCB_VIA" and o.GetLayer() != lay:
+                    continue
+                if o.HitTest(q, nm(0.02)):
+                    nb[i].add(j)
+                    nb[j].add(i)
+            for k, p in enumerate(pads):
+                if lay is not None and not p.IsOnLayer(lay):
+                    continue
+                if p.HitTest(q):
+                    nb[i].add(len(items) + k)
+                    nb[len(items) + k].add(i)
+    # a pad reached by a track's side or a thicker track's round end
+    for k, p in enumerate(pads):
+        if not nb[len(items) + k]:
+            for i, it in enumerate(items):
+                if it.GetClass() != "PCB_VIA" and p.IsOnLayer(it.GetLayer()) and \
+                        it.GetEffectiveShape().Collide(p.GetEffectiveShape(it.GetLayer()), 0):
+                    nb[i].add(len(items) + k)
+                    nb[len(items) + k].add(i)
+    return nb
+
+
+def strip(out):
+    b = rev_b()
+    outline(b)
+    gone = [f for f in b.GetFootprints() if f.GetReference() not in MODEL and not f.GetReference().startswith("H")]
+    print("parts gone: " + " ".join(sorted(f.GetReference() for f in gone)))
+    by_net = {}
+    for t in b.GetTracks():
+        by_net.setdefault(t.GetNetname(), []).append(t)
+    pads_of = {}
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            if p.GetNetname():
+                pads_of.setdefault(p.GetNetname(), []).append((f.GetReference(), p))
+    names = {n for d in MODEL.values() for n in d["pins"].values() if n}
+    have = {str(n) for n in b.GetNetsByName().keys()}
+    for n in sorted(names - have):
+        b.Add(pcbnew.NETINFO_ITEM(b, n))
+    code = lambda n: b.FindNet(n)
+    removed = 0
+    for net in sorted(pads_of):
+        if net == "GND" or net.startswith("unconnected"):
+            continue
+        pp = pads_of[net]
+        want = [("" if (r == "J350" or r not in MODEL) else new_net(r, p.GetNumber())) for r, p in pp]
+        if all(w == net for w in want):
+            continue
+        items = by_net.get(net, [])
+        left = [w for w in want if w]
+        keep = max(set(left), key=lambda w: (left.count(w), w == net)) if left else (net if net in names else "")
+        if net == "ST_LINE":
+            for t in items:                      # the long line to R801; its first 7 mm become the switch's place
+                t.SetNet(code("INJ_LINE"))
+            print("   ST_LINE        -> INJ_LINE, cut below")
+            continue
+        if net in names and any(w == net for w in want):
+            keep = net
+        if not keep or net in F.REVC_RIP:
+            for t in items:
+                b.Delete(t)
+            removed += len(items)
+            by_net[net] = []
+            print("   %-14s copper taken up (%d pieces)" % (net, len(items)))
+        else:
+            pads = [p for _, p in pp]
+            nb = graph(items, pads)
+            dead = set()
+            for k, w in enumerate(want):
+                if w == keep:
+                    continue
+                front = [i for i in nb[len(items) + k] if i not in dead]
+                while front:
+                    i = front.pop()
+                    if i in dead or i >= len(items):
+                        continue
+                    # what else hangs on this piece, away from where we came
+                    on = [j for j in nb[i] if j not in dead and j != len(items) + k]
+                    dead.add(i)
+                    if len(on) == 1 and on[0] < len(items):
+                        rest = [j for j in nb[on[0]] if j not in dead]
+                        if len(rest) <= 1:
+                            front.append(on[0])
+            for i in dead:
+                b.Delete(items[i])
+            removed += len(dead)
+            kept = [t for i, t in enumerate(items) if i not in dead]
+            for t in kept:
+                t.SetNet(code(keep))
+            by_net[net] = kept
+            if keep != net:
+                for z in b.Zones():
+                    if not z.GetIsRuleArea() and z.GetNetname() == net:
+                        z.SetNet(code(keep))
+            print("   %-14s -> %-14s %d of %d pieces taken up" % (net, keep, len(dead), len(items)))
+    # a pad that was grounded and is no more: the ground copper on it, out to its own via
+    for f in b.GetFootprints():
+        r = f.GetReference()
+        if r not in MODEL or r in SWAP or r.startswith("RN"):
+            continue
+        for p in f.Pads():
+            if p.GetNetname() == "GND" and p.GetNumber() and p.GetNumber() in MODEL[r]["pins"] and new_net(r, p.GetNumber()) != "GND":
+                gone_v = 0
+                for t in [t for t in by_net["GND"] if t.GetClass() != "PCB_VIA" and p.IsOnLayer(t.GetLayer()) and
+                          (p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()))]:
+                    for q in (t.GetStart(), t.GetEnd()):
+                        for v in [v for v in by_net["GND"] if v.GetClass() == "PCB_VIA" and v.HitTest(q)]:
+                            b.Delete(v)
+                            by_net["GND"].remove(v)
+                            gone_v += 1
+                    by_net["GND"].remove(t)
+                    b.Delete(t)
+                for v in [v for v in by_net["GND"] if v.GetClass() == "PCB_VIA" and p.HitTest(v.GetPosition())]:
+                    b.Delete(v)
+                    by_net["GND"].remove(v)
+                    gone_v += 1
+                print("   %s.%s was ground: its copper and %d vias taken up" % (r, p.GetNumber(), gone_v))
+    for f in gone + [f for f in b.GetFootprints() if f.GetReference() in SWAP]:
+        b.Delete(f)
+    # the ST_LINE copper under the injection switch's place
+    x0, y0, x1, y1 = F.REVC_INJ_CUT
+    for t in list(b.GetTracks()):
+        if t.GetNetname() == "INJ_LINE" and t.GetClass() != "PCB_VIA":
+            s, e = t.GetStart(), t.GetEnd()
+            pts = [(mm(q.x) - OX, mm(q.y) - OY) for q in (s, e)]
+            ins = [x0 <= x <= x1 and y0 <= y <= y1 for x, y in pts]
+            if all(ins):
+                b.Delete(t)
+            elif any(ins):                       # the straight piece down x = 156.6: cut at the box's edge
+                far = pts[ins.index(False)]
+                t.SetStart(P(far[0], y1))
+                t.SetEnd(P(*far))
+    for f in b.GetFootprints():
+        r = f.GetReference()
+        if r in MODEL:
+            for p in f.Pads():
+                if p.GetNumber():
+                    n = new_net(r, p.GetNumber())
+                    p.SetNet(code(n) if n else code(""))
+            f.SetValue(MODEL[r]["value"])
+    print("tracks and vias taken up: %d" % removed)
+    b.Save(out)
+
+
+def outline(b):
+    for d in list(b.GetDrawings()):
+        if d.GetLayer() == pcbnew.Edge_Cuts:
+            b.Delete(d)
+    pts = F.OUTLINE
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        s = pcbnew.PCB_SHAPE(b)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(P(x0, y0))
+        s.SetEnd(P(x1, y1))
+        s.SetLayer(pcbnew.Edge_Cuts)
+        s.SetWidth(nm(0.1))
+        b.Add(s)
+    n = 0
+    for z in b.Zones():
+        if not z.GetIsRuleArea() and z.GetNetname() == "GND" and mm(z.Outline().BBox().GetWidth()) > 100:
+            ol = z.Outline()
+            ol.RemoveAllContours()
+            ol.NewOutline()
+            for x, y in pts:
+                ol.Append(nm(x + OX), nm(y + OY))
+            n += 1
+    print("outline: %d corners; %d ground zones take it" % (len(pts), n))
+
+
+def shapes(out):
+    b = rev_b()
+    have = {f.GetReference() for f in b.GetFootprints()} - set(SWAP)
+    res = {}
+    for ref, d in MODEL.items():
+        if ref in have:
+            continue
+        o = {"pins": d["pins"], "value": d["value"], "fp": d["fp"], "geo": {}}
+        for side in "FB":
+            for rot in (0, 90, 180, 270):
+                fp = load_fp(d["fp"])
+                b.Add(fp)
+                fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+                if side == "B":
+                    fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+                fp.SetOrientationDegrees(rot)
+                c = fp.GetCourtyard(pcbnew.B_CrtYd if side == "B" else pcbnew.F_CrtYd).BBox()
+                pads = []
+                for p in fp.Pads():
+                    if not p.GetNumber():        # a paste aperture of a paddle: no copper
+                        continue
+                    q = p.GetBoundingBox()
+                    pads.append([p.GetNumber(), mm(p.GetPosition().x), mm(p.GetPosition().y), mm(q.GetLeft()), mm(q.GetTop()),
+                                 mm(q.GetRight()), mm(q.GetBottom()), int(p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH))])
+                o["geo"][side + str(rot)] = {"box": [mm(c.GetLeft()), mm(c.GetTop()), mm(c.GetRight()), mm(c.GetBottom())], "pads": pads}
+                b.Delete(fp)
+        res[ref] = o
+    json.dump(res, open(out, "w"))
+    print("shapes: %d new parts" % len(res))
+
+
+def parts(src, place, out):
+    b = pcbnew.LoadBoard(src)
+    d_ = json.load(open(place))
+    pl = d_["place"]
+    have = {str(n) for n in b.GetNetsByName().keys()}
+    for n in sorted({n for d in MODEL.values() for n in d["pins"].values() if n} - have):
+        b.Add(pcbnew.NETINFO_ITEM(b, n))         # KiCad drops a net that nothing uses when it saves
+    kill = {(round(x, 3), round(y, 3)) for x, y in d_["kill"]}
+    for t in list(b.GetTracks()):
+        if t.GetClass() == "PCB_VIA" and t.GetNetname() == "GND" and \
+                (round(mm(t.GetPosition().x) - OX, 3), round(mm(t.GetPosition().y) - OY, 3)) in kill:
+            b.Delete(t)
+    # the tongue's mounting holes
+    n = max(int(f.GetReference()[1:]) for f in b.GetFootprints() if f.GetReference().startswith("H") and f.GetReference()[1:].isdigit())
+    for k, (x, y) in enumerate(F.HOLES_TONGUE):
+        fp = load_fp(BI.NAME + ":MountingHole_2.7mm_Pad4.6")
+        fp.SetReference("H%d" % (n + 1 + k))
+        fp.SetValue("2.7 mm, grounded")
+        fp.SetPosition(P(x, y))
+        fp.SetExcludedFromBOM(True)
+        fp.SetExcludedFromPosFiles(True)
+        for p in fp.Pads():
+            p.SetNet(b.FindNet("GND"))
+        b.Add(fp)
+    for ref, q in sorted(pl.items()):
+        d = MODEL[ref]
+        fp = load_fp(d["fp"])
+        fp.SetReference(ref)
+        fp.SetValue(d["value"])
+        if d["dnp"]:
+            fp.SetDNP(True)
+            fp.SetExcludedFromPosFiles(True)
+            fp.SetExcludedFromBOM(True)
+        b.Add(fp)
+        fp.SetPosition(P(q["x"], q["y"]))
+        if q["side"] == "B":
+            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(q["rot"])
+        for p in fp.Pads():
+            if p.GetNumber():
+                w = d["pins"].get(p.GetNumber())
+                if p.GetNumber() not in d["pins"]:
+                    print("   %s has a pad %s and the model no such pin" % (ref, p.GetNumber()))
+                if w:
+                    p.SetNet(b.FindNet(w))
+        if "SMA_Vertical" in d["fp"]:
+            for p in fp.Pads():
+                if p.GetNumber() == "1":
+                    p.Padstack().SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_REMOVE_EXCEPT_START_AND_END)
+    b.Save(out)
+    print("parts: %d placed, %d holes" % (len(pl), len(F.HOLES_TONGUE)))
+
+
+def courts(src, out):
+    b = pcbnew.LoadBoard(src)
+    res = []
+    for f in b.GetFootprints():
+        s = "B" if f.GetLayer() == pcbnew.B_Cu else "F"
+        c = f.GetCourtyard(pcbnew.B_CrtYd if s == "B" else pcbnew.F_CrtYd)
+        bb = c.BBox() if c.OutlineCount() else f.GetBoundingBox(False)
+        th = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in f.Pads())
+        q = [p.GetBoundingBox() for p in f.Pads()]
+        res.append({"ref": f.GetReference(), "s": s, "th": th,
+                    "pads": [[mm(a.GetLeft()) - OX, mm(a.GetTop()) - OY, mm(a.GetRight()) - OX, mm(a.GetBottom()) - OY] for a in q], "box": [mm(bb.GetLeft()) - OX, mm(bb.GetTop()) - OY,
+                                                                      mm(bb.GetRight()) - OX, mm(bb.GetBottom()) - OY]})
+    json.dump(res, open(out, "w"))
+
+
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if x != "--inside"]
+    {"strip": strip, "shapes": shapes, "parts": parts, "courts": courts}[a[0]](*a[1:])
