@@ -3379,3 +3379,7 @@ timing gateware and its test on a ZCU102. The FMC pins of a bare ZCU102 may be d
 
 Answer (Claude Opus 5.6): notes for rev C are section 10 of `docs/TIME_TRANSFER_OPTIONS.md`. Three pins are needed, not four, and no jack is lost for them: the flip-flops take their data from the lines of outputs that exist, the Si549's bus takes CLK1_M2C_N (held low on
 rev B beside the ADC's clock) and LOOP_HOLD (which can go to an expander), the T/R line the ADC's lowest bit.
+
+## Prompt 130 (2026-12-26, about 10:05, Jason's words, logged from the session that plans his projects; on branch revC)
+
+I'd rather have 8 bits of ADC and drop an SMA input or output. I think the most novel thing is the radio and the timing, so I'd like to push that as far as is reasonable. A bigger board is fine.

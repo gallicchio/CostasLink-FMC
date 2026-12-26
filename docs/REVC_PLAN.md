@@ -2,6 +2,39 @@
 
 2026-12-26. Nothing here is drawn or tried. *Computed*, *data sheet* and *guess* are marked. The reasons behind option D are in `TIME_TRANSFER_OPTIONS.md`, sections 3, 4 and 10. Rev B stays frozen in `mfg/revB-potential-release-2026-12-26/`.
 
+## 0. The owner's answer of 2026-12-26, and what it changes
+
+Eight bits of ADC, one jack fewer; the radio and the timing pushed as far as is reasonable; a bigger board is fine. This section overrules the ones below until they are rewritten from the new netlist.
+
+**The jack that goes is IN3** (LA16, G18 and G19).
+- **Why not IN4, IN5, IN6, OUT4 or OUT5:** they sit on LA30 to LA33, which connector J4 of the ZCU102 does not have. The station clock could then not be steered on J4, and two cards on one ZCU102 is the natural bench test of a time link. LA15 and LA16 are on every site.
+- **Why not IN2:** it is the 1 PPS by convention, and OUT0's loop-back ends there.
+- **What is lost:** a slow single-threshold input, and joining IN2 and IN3 into one LVDS input. J4 keeps IN0, IN1 and IN2; the other sites keep six inputs.
+- **LA11_P** is ADC_D4 again, as on rev B.
+- **LA16_P (G18)** is ST_SDA, open drain, with the 4.7 kohm to VADJ that says rev C.
+- **LA16_N (G19)** is CAL_ON, from the FPGA: the tone reaches the receiver only while it is high *and* an expander line, CAL_ARM, is set. The tone can then be put into guard times of the link in under a microsecond, where I2C takes some 72 us.
+- **On a rev B card both pins are outputs of IN3's comparator.** The gateware must leave CAL_ON undriven until the program has read "rev C". Rev B's gateware puts 100 ohm across the pair on a rev C card; CAL_ARM rests low, so nothing comes of it.
+- **The watch of CLK and PPS moves to IN4.** IN4 is absent on J4, but so are CLK and PPS.
+
+**What was weighed for the timing.** Gains are for a card's own delay. (C) computed, (S) data sheet, (G) guess.
+
+| item | gain | parts, area | risk | verdict |
+|---|---|---|---|---|
+| **Transmit delay watched while the link runs**: a mixer at the ANT jack multiplies a sample of the signal sent with the station's comb line; a 16-bit converter on I2C reads it | the transmitter's 1 to 3 ps/°C falls to the mixer's and gate's own, some 0.3 (G) | LTC5510 (C688646, 23 in stock, $10.4), ADS1115 (C37593, $1.2), 12 passives; 80 mm² | data averages to zero, so the gateware must send pilots pointing at +I, +Q, -I, -Q in turn. New circuit, not simulated | **draw** |
+| **The same in turns on one carrier, without new parts**: the self-test path stays closed while the station sends; its receiver is free then | the loop less the tone gives the transmitter | none | the receiver sees -30 dBm or so, another gain setting than the link's (G) | **a mode of the program**; the first check of the mixer |
+| **Tone fed in at the ANT jack** | takes in the T/R switch, two cables and the 9 mm: some 0.05 ps/°C (G), and all of a changed cable | a 1 kohm, a block, one more SKY13370; 10 mm² | none seen; R801's feed stays for use without the switch | **draw** |
+| CML tone gate, NB7L1008MM | its phase depends less on the edge | the same land, other load | 3 in stock at $25 (asked 10:21 Pacific) | **no**; the lands allow it later |
+| **Shield can on the station clock** | still air, less pick-up (G) | a ring of bare grounded copper on the tongue | JLCPCB has no frame in stock: soldered by hand, or left off | **draw the ring** |
+| Shield cans on the transmit and receive chains | isolation, not measured (G) | a 1 mm ring all round each | the ring's place is taken by rev B's parts: **the fast path would move** | **no**, unless the owner gives up "the same as rev B" |
+| **T/R isolation of 60 dB** | 51 dB of the switch (S) and 84 dB of the mute (S): over 100 dB for the signal (C) | T/R lines on the tongue, between rows of ground vias, away from both chains | what leaks on the board is unknown until measured | **layout only** |
+| DDMTD helper, a second Si549 | finer steps than the time stamper; the drift of the input's comparator and the FPGA stays (G) | an Si549, two flip-flops, their supply: some 150 mA | a second free-running clock beside the first | **no**: the FPGA has both clocks at once and can make the helper's clock itself |
+| **References measured against the station clock** | none new | none | - | **has it**: TCXO or REF IN on CLK0, the VCXO through the ADC's clock, the station on GBTCLK0 |
+| **Outputs watched** | - | none new | CLK and PPS share IN4 | **has it** |
+| **Two more thermometers**: at the station clock and at the T/R switch | a slope can be taken out (G) | two TMP1075; 30 mm² | none | **draw** |
+| **A regulator for the CLK and PPS drivers** | their 125 MHz current stays out of the flip-flops' supply | a TPS7A94 and 10 passives; 60 mm² | more power | **draw** |
+
+The tongue grows from 30 to about 45 mm for this.
+
 ## 1. Pins: three lines change their use, none is added
 
 | FMC line | rev B | rev C | cost |
