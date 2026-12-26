@@ -3397,3 +3397,11 @@ those of Prompt 130, and today's:
 > I'll leave the shield cans off for now.
 
 Answer (Claude Opus 5.6): no can and no ring over the transmit and receive chains; the fast path stays where it is; the holes for one light cover and the bare ring round the station clock stay. `docs/REVC_PLAN.md` section 0 says what a later can would need.
+
+## Prompt 133 (2026-12-26, late morning, asked of every board's holder; Jason's words as another session relayed them; on branch revC)
+
+> If there is another agent working on these, that agent should do this check.
+
+The check: every footprint on the board is compared with its part, the terminals taken from the maker's outline drawing and not from the land pattern (ai-pcb-design's `tools/lands/check_lands.py`). For rev C it covers every footprint, those carried
+over from rev B included, and the release candidate does not pass without it. Known beforehand: nothing has compared SMA_EndLaunch_Amphenol_132322 (J1300, J1350) or R_0805 for C4309448, and the mounting holes' pads are bare.
+A wrong land that rev B shares is reported to the coordinating session; the frozen rev B release is not touched.
