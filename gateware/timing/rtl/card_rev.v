@@ -1,12 +1,13 @@
 // card_rev.v - which revision of the card is plugged in, and so what may be driven on the three lines whose use changed from rev B to rev C. docs/TIME_TRANSFER_OPTIONS.md 10.5 has the reasons.
 //
 //   line        rev B                               rev C                                      no card
-//   G3          1 kohm to ground (R101)             the Si549's bus clock, pulled up to VADJ   the FPGA pad's own weak pull-down
-//   LA11_P      the converter's bit 4, driven       the Si549's bus data, pulled up            nothing
+//   G3          1 kohm to ground (R101)             ST_SCL, the Si549's bus, pulled up to VADJ  the FPGA pad's own weak pull-down
+//   LA16_P      IN3's comparator, driven            ST_SDA, the bus's data, pulled up          nothing
+//   LA16_N      IN3's comparator, driven            CAL_ON, the calibration tone               nothing
 //   LA20_N      LOOP_HOLD                           TX_ON: high transmits                      nothing
 //
 // So G3 is the strap: high only on rev C. It is read while this side leaves it alone: after reset, and then the answer is kept, as the bus itself moves the line later. The program reads the card's EEPROM
-// and writes the letter it found into `key`. Until the two agree nothing is driven on any of the three lines and `ok` is low, which must also hold TX_ENABLE low.
+// and writes the letter it found into `key`. Until the two agree nothing is driven on any of the four lines and `ok` is low, which must also hold TX_ENABLE low.
 `default_nettype none
 module card_rev #(parameter SETTLE = 20) (                                         // 2^SETTLE cycles without a change: 8 ms at 125 MHz
     input  wire clk, rst, g3, again,                                               // `again`: forget the answer and look anew; taken only while the bus is at rest and the transmitter off (the program's duty)

@@ -239,7 +239,7 @@ From the work on sections 2, 4 and 9 and on `gateware/timing/`. Computed or read
 | IN3 (LA16, a pair) | 2 | one jack, the slow one |
 | ADC_D5 with D4 | 1 more | 6 bits: 0.9 ps the same way |
 
-- So: the bus on CLK1_M2C_N and LA20_N, T/R on LA11_P. **Not the pins of LA30 to LA33:** J4 has none of them.
+- **What was chosen (2026-12-26):** Jason would rather keep eight bits of ADC and drop a jack. IN3 goes. CLK1_M2C_N is the bus's clock (ST_SCL), LA16_P its data (ST_SDA), LA16_N the tone's fast switch (CAL_ON), LA20_N is TX_ON; LA11_P stays ADC_D4. The table is what it was chosen from.
 - P16 is what section 9.1 wanted for the tone's gate. With LOOP_HOLD on P17 both fit.
 
 ### 10.2 What the timing gateware asks of the board
@@ -286,8 +286,17 @@ Free of parts and their courtyards, in the board's own coordinates (mm, the boar
 
 ### 10.5 Which revision is it: how gateware and program learn it, and what they do when they cannot
 
-Rev C changes three lines (`docs/REVC_PLAN.md` on its branch): CLK1_M2C_N becomes the Si549's bus clock, LA11_P its data, LA20_N becomes TX_ON. LA20_N low is rest on both cards, but **rev B's program holds it high most of the time** (LOOP_HOLD high rests the fallback loop, `clfmc.py`), and that is "transmit" on rev C.
-LA11_P is driven by the converter on rev B: a bus master that pulls it low there works against an output.
+Rev C changes four lines (`docs/REVC_PLAN.md` section 0 on its branch). LA20_N low is rest on both cards, but **rev B's program holds it high most of the time** (LOOP_HOLD high rests the fallback loop, `clfmc.py`), and that is TX_ON on rev C.
+
+| line | rev B | rev C |
+|---|---|---|
+| CLK1_M2C_N (G3) | 1 kohm to ground | ST_SCL, the Si549's bus clock |
+| LA16_P (G18) | **an output of IN3's comparator** | ST_SDA, the bus's data, open drain |
+| LA16_N (G19) | **the same comparator's other output** | CAL_ON: lets the calibration tone into the receiver; counts only while CAL_ARM is set on an expander |
+| LA20_N (G22) | LOOP_HOLD | TX_ON; counts only while TR_ARM is set |
+
+On a rev B card a bus master or a CAL_ON driven here would work against the comparator. The other way round, a rev B bitstream on a rev C card ends the pair with 100 ohm, which joins ST_SDA and CAL_ON: nothing comes of it, as CAL_ARM rests low.
+**A bitstream is for one revision:** LA16 is a pair with an end in one and two single lines in the other, and that is fixed when it is built. `card_rev.v` therefore does not choose between two uses; it holds the lines back when the card is not the one the bitstream was built for.
 
 **Four witnesses, none of which needs a new part:**
 
@@ -298,14 +307,25 @@ LA11_P is driven by the converter on rev B: a bus master that pulls it low there
 | **0x23 on the card's I2C** (added when rev C's plan put its new expander U1203 there) | silent | answers | silent | the program |
 | **U1202 P17**, only while it is an input: an expander keeps its state when the FPGA alone is loaded anew | high: nothing on it but the expander's own pull-up (100 uA at most, its sheet) | low: LOOP_HOLD_M with its 10 kohm to ground (R404) | does not answer | the program, before it makes P17 an output |
 
-**The gateware** (`gateware/timing/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all three lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
-Only when both agree does it drive: LOOP_HOLD for "B", TX_ON and the bus for "C". **Until then it drives none of the three and holds TX_ENABLE low.** A loose card or a VADJ that comes late looks like "B or none", which then disagrees with the letter: the program asks for a second look.
+**The gateware** (`gateware/timing/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all four lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
+Only when both agree does it drive: LOOP_HOLD for "B", TX_ON and the bus for "C". **Until then it drives none of the four and holds TX_ENABLE low.** A loose card or a VADJ that comes late looks like "B or none", which then disagrees with the letter: the program asks for a second look.
 
-**The program:** clears rev C's TR_ARM first (U1203: the value, then the direction), then reads the EEPROM, the strap, 0x23 and P17.
+**The program:** clears rev C's TR_ARM and CAL_ARM first (U1203: the value, then the direction), then reads the EEPROM, the strap, 0x23 and P17.
 - All agree: it writes the letter and goes on.
 - The EEPROM is blank or unreadable: it says so and offers the reading steps only. `--card-rev C` by hand lets the receiver, the clocks and the bus run, if the strap agrees; **it does not transmit before the EEPROM is written.**
 - Two disagree: it stops, names both, drives nothing. There is no switch to overrule the strap.
 
-**What this asks of rev C:** the pull-up on G3's FMC side, to VADJ itself and not to a rail that comes up later; the same on LA11_P; "rev C" in the EEPROM's image; LOOP_HOLD_M's 10 kohm kept; a pull-down on TX_ON at the card.
-**Rev C's plan adds TR_ARM** (U1203, low at rest): TX_ON counts only while TR_ARM is high, so no bitstream of rev B's can transmit on a rev C card or turn its switch.
+**What this asks of rev C:** the pull-up on G3's FMC side, to VADJ itself and not to a rail that comes up later; the same on LA16_P; "rev C" in the EEPROM's image; LOOP_HOLD_M's 10 kohm kept; a pull-down on TX_ON at the card.
+**Rev C's plan adds TR_ARM and CAL_ARM** (U1203, low at rest): TX_ON counts only while TR_ARM is high, so no bitstream of rev B's can transmit on a rev C card or turn its switch.
 **Rev B's program** (`gateware/bringup/sw/clfmc.py`) reads EEPROM, 0x23 and P17 since 2026-12-26 before it drives anything, and stops at a rev C card (`tb/test_board.py`, `t_revision`; the EEPROM's part of it alone, as the simulated board is a rev B). A copy from before that day does not look.
+
+### 10.6 What rev C's clocks and its transmit monitor ask of the gateware
+
+- **The 250 MHz on GBTCLK0 arrives inverted,** 2 ns. It is always the same, so it is a number in the gateware and no search. The flip-flops' data window is found by looking anyway (10.2).
+- **The ADC's clock is not the VCXO.** It is an oscillator of its own, 80 MHz (Y690), locked to nothing. So the VCXO reaches the FPGA only through U640's second input, on CLK0, in the place of the TCXO or REF IN. The ADC's own clock is measured against the station's by the stamper: ADC_DCO, divided, on an input of it.
+  For a phase that stands still that clock hardly matters; for the marks it does, as the samples' times come from it.
+- **The transmit monitor** (a mixer at the ANT jack against the comb's line, read by an ADS1115 over I2C) needs pilots at +I, +Q, -I and -Q. `TXI` and `TXQ` can hold any of the four today (register 070). What the slow converter asks for: **the pilot must be the same through a whole conversion,** 1.2 ms at its fastest. Either the pilot stands that long,
+  or short pilots of one direction come evenly among the data all through it. The gateware keeps count of which direction it is in and the program reads the converter in its step. The start of a conversion goes over the processor's I2C and wanders by a millisecond or so, so each direction stands for 10 ms or more: 25 rounds a second at the most, enough for heat.
+  The phase is atan2 of the two differences (+Q less -Q, +I less -I), so the mixer's offset drops out, and so does the pilots' share of the time as long as it is the same for all four.
+- **The transmit delay in turns on one carrier, with no new part:** the receiver's angle is taken in the station's own slot too. Gateware only.
+- **CAL_ON** goes on and off with the slots, from the same list of times as TX_ON.
