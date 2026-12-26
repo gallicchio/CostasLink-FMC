@@ -289,21 +289,23 @@ Free of parts and their courtyards, in the board's own coordinates (mm, the boar
 Rev C changes three lines (`docs/REVC_PLAN.md` on its branch): CLK1_M2C_N becomes the Si549's bus clock, LA11_P its data, LA20_N becomes TX_ON. LA20_N low is rest on both cards, but **rev B's program holds it high most of the time** (LOOP_HOLD high rests the fallback loop, `clfmc.py`), and that is "transmit" on rev C.
 LA11_P is driven by the converter on rev B: a bus master that pulls it low there works against an output.
 
-**Three witnesses, none of which needs a new part:**
+**Four witnesses, none of which needs a new part:**
 
 | witness | rev B | rev C | no card | who reads it |
 |---|---|---|---|---|
 | **G3, the strap** | low: 1 kohm to ground (R101) | high, **if rev C pulls the bus clock up to VADJ on the FMC's side of its shifter** (4.7 kohm; the FPGA pad's own pull-down is some ten times weaker) | low: the pad's own pull-down | the gateware, before it drives anything |
 | **the EEPROM's part number** | "CostasLink-FMC rev B" | must say "rev C" (`tools/fru_image.py`) | does not answer | the program, over the carrier's I2C. On a ZCU102 it is always written: with a blank one the carrier leaves VADJ off |
-| **U1202 P17** | high: nothing on it but the expander's own pull-up | low: LOOP_HOLD_M with its 10 kohm to ground (R404) | does not answer | the program, before it makes P17 an output |
+| **0x23 on the card's I2C** (added when rev C's plan put its new expander U1203 there) | silent | answers | silent | the program |
+| **U1202 P17**, only while it is an input: an expander keeps its state when the FPGA alone is loaded anew | high: nothing on it but the expander's own pull-up (100 uA at most, its sheet) | low: LOOP_HOLD_M with its 10 kohm to ground (R404) | does not answer | the program, before it makes P17 an output |
 
 **The gateware** (`gateware/timing/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all three lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
 Only when both agree does it drive: LOOP_HOLD for "B", TX_ON and the bus for "C". **Until then it drives none of the three and holds TX_ENABLE low.** A loose card or a VADJ that comes late looks like "B or none", which then disagrees with the letter: the program asks for a second look.
 
-**The program:** reads the EEPROM first, then the strap, then P17.
+**The program:** clears rev C's TR_ARM first (U1203: the value, then the direction), then reads the EEPROM, the strap, 0x23 and P17.
 - All agree: it writes the letter and goes on.
 - The EEPROM is blank or unreadable: it says so and offers the reading steps only. `--card-rev C` by hand lets the receiver, the clocks and the bus run, if the strap agrees; **it does not transmit before the EEPROM is written.**
 - Two disagree: it stops, names both, drives nothing. There is no switch to overrule the strap.
 
 **What this asks of rev C:** the pull-up on G3's FMC side, to VADJ itself and not to a rail that comes up later; the same on LA11_P; "rev C" in the EEPROM's image; LOOP_HOLD_M's 10 kohm kept; a pull-down on TX_ON at the card.
-**And of rev B's gateware and program:** neither knows of rev C. The bitstreams made until today must not be used with a rev C card. TX_ENABLE would still keep the transmitter off, but the switch would stand on transmit. The program's look at the EEPROM must go into `clfmc.py` before the first rev C card exists. Not done yet.
+**Rev C's plan adds TR_ARM** (U1203, low at rest): TX_ON counts only while TR_ARM is high, so no bitstream of rev B's can transmit on a rev C card or turn its switch.
+**Rev B's program** (`gateware/bringup/sw/clfmc.py`) reads EEPROM, 0x23 and P17 since 2026-12-26 before it drives anything, and stops at a rev C card (`tb/test_board.py`, `t_revision`; the EEPROM's part of it alone, as the simulated board is a rev B). A copy from before that day does not look.

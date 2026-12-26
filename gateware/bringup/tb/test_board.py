@@ -315,6 +315,30 @@ def t_eeprom():
     assert b.m.i2c(0x50, [0x20], 3) == [0x43, 0x4C, 0xFF]
 
 
+def t_revision():
+    """The program goes on with a blank EEPROM and with rev B's image, and stops at a rev C before it drives LOOP_HOLD, which there is TX_ON."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import datetime
+    import fru_image
+    b = Bench()
+    keep = fru_image.PART
+    for part, good in ((keep, True), ("CostasLink-FMC rev C", False), ("CostasLink-FMC rev B", True), ("something else", False)):
+        fru_image.PART = part
+        img = fru_image.image("T-001", datetime.datetime(2027, 1, 15))
+        for k in range(0, 256, 16):
+            assert b.m.i2c(0x50, [k] + list(img[k:k + 16])) is not None
+            b.m.wait(6)
+        assert b.m.part_number() == part
+        b.m.wr(0x14, 0)
+        try:
+            b.m.start()
+            assert good, part
+        except clfmc.Fault as e:
+            assert not good and "revision" in str(e), (part, str(e))
+            assert b.m.rd(0x14) & 2 == 0, "LOOP_HOLD was driven high"
+    fru_image.PART = keep
+
+
 def t_strong_signal():
     """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the demodulator. At -27 dBm it opens it."""
     b = Bench()
