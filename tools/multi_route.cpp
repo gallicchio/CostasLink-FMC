@@ -74,7 +74,7 @@ void stamp(const Item &it, vector<pair<vector<int32_t> *, double>> tg, int n) {
 vector<float> best[NL]; vector<int32_t> came[NL]; vector<uint8_t> cl[NL], cd[NL]; vector<uint32_t> seen[NL], goal[NL]; uint32_t tick = 0, gtick = 0;
 const int DX[8] = {1, -1, 0, 0, 1, 1, -1, -1}, DY[8] = {0, 0, 1, -1, 1, -1, 1, -1};
 vector<float> hc; const int CG = 8; int cw, ch_;        // the heuristic: distance to the goal on a 0.4 mm grid
-struct Q { float f, g; int l; int32_t c; bool operator<(const Q &o) const { return f > o.f; } };
+struct Q { float f, g; int l; int32_t c; bool paid = false; bool operator<(const Q &o) const { return f > o.f; } };
 double pres = 0.5;
 
 void coarse(const vector<pair<int, int32_t>> &g) {
@@ -94,20 +94,21 @@ bool search(Net &n, int k, const vector<pair<int, int32_t>> &from, const vector<
     for (auto &c : from) { int l = c.first; if (!(n.mask >> l & 1)) continue; seen[l][c.second] = tick; best[l][c.second] = 0; came[l][c.second] = -1; cl[l][c.second] = l; cd[l][c.second] = 9; q.push({h(c.second), 0, l, c.second}); }
     while (!q.empty()) {
         Q u = q.top(); q.pop(); int l = u.l; int32_t c = u.c;
-        if (u.g > best[l][c] + 1e-6) continue;
+        if (!u.paid && u.g > best[l][c] + 1e-6) continue;
         if (++pops > cap) return false;
         auto done = [&](int L, int32_t C) {
             out.k = k; out.c.clear();
-            while (true) { out.c.push_back({L, C}); int32_t p = came[L][C]; if (p < 0) break; int pl = cl[L][C]; L = pl; C = p; }
+            while (true) {
+                if (out.c.size() > 100000 || out.c.size() > N * NL) { fprintf(stderr, "net %s: the way back to its start does not end: a fault in search()\n", n.name.c_str()); exit(4); }
+                out.c.push_back({L, C}); int32_t p = came[L][C]; if (p < 0) break; int pl = cl[L][C]; L = pl; C = p;
+            }
             reverse(out.c.begin(), out.c.end()); };
         if (goal[l][c] == gtick && !viaend) { done(l, c); return true; }
         bool viaok = (ownv[c] == 0 || ownv[c] == n.id);
         double vc = VIAC + histv[c] + pres * 6 * cntv[c];
-        if (viaend && viaok) {
-            if (goal[l][c] == gtick) { done(l, c); return true; }                    // a second visit: the via has been paid for
-            float g = u.g + 0.3 * vc; 
-            if (cntv[c] == 0 || pres > 0) { goal[l][c] = gtick; best[l][c] = g + 1e-3; q.push({g, g, l, c}); }
-        }
+        if (u.paid) { done(l, c); return true; }                                     // a second visit: the via has been paid for
+        // the cell comes back at the price of its via; best and came stay the cell's own, or a step away and back would undercut them
+        if (viaend && viaok) { float g = u.g + 0.3 * vc; q.push({g, g, l, c, true}); }
         int x = c % W, y = c / W;
         for (int d = 0; d < 8; d++) {
             int xx = x + DX[d], yy = y + DY[d]; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;

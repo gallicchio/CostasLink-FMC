@@ -1,5 +1,5 @@
 # vendor documents: copyrighted, kept on disk only (docs/DATASHEETS.md lists them)
-/datasheets/
+/datasheets
 
 # generated
 /build/

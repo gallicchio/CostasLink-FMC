@@ -27,7 +27,7 @@ Eight bits of ADC, one jack fewer; the radio and the timing pushed as far as is 
 | **Tone fed in at the ANT jack** | takes in the T/R switch, two cables and the 9 mm: some 0.05 ps/°C (G), and all of a changed cable | a 1 kohm, a block, one more SKY13370; 10 mm² | none seen; R801's feed stays for use without the switch | **draw** |
 | CML tone gate, NB7L1008MM | its phase depends less on the edge | the same land, other load | 3 in stock at $25 (asked 10:21 Pacific) | **no**; the lands allow it later |
 | **Shield can on the station clock** | still air, less pick-up (G) | a ring of bare grounded copper on the tongue | JLCPCB has no frame in stock: soldered by hand, or left off | **draw the ring** |
-| Shield cans on the transmit and receive chains | isolation, not measured (G) | a 1 mm ring all round each | the ring's place is taken by rev B's parts: **the fast path would move** | **no**, unless the owner gives up "the same as rev B" |
+| Shield cans on the transmit and receive chains | isolation, not measured (G) | a 1 mm ring all round each | the ring's place is taken by rev B's parts: **the fast path would move** | **no.** Jason, 2026-12-26, about 11:06: "I'll leave the shield cans off for now." No can and no ring; see below for a later one |
 | **T/R isolation of 60 dB** | 51 dB of the switch (S) and 84 dB of the mute (S): over 100 dB for the signal (C) | T/R lines on the tongue, between rows of ground vias, away from both chains | what leaks on the board is unknown until measured | **layout only** |
 | DDMTD helper, a second Si549 | finer steps than the time stamper; the drift of the input's comparator and the FPGA stays (G) | an Si549, two flip-flops, their supply: some 150 mA | a second free-running clock beside the first | **no**: the FPGA has both clocks at once and can make the helper's clock itself |
 | **References measured against the station clock** | none new | none | - | **one at a time**: the station on GBTCLK0, and TCXO, REF IN or VCXO on CLK0 through U640. See below for two at once |
@@ -59,6 +59,15 @@ The tongue grows from 30 to about 45 mm for this.
 - **The gateware must balance the data** (scramble, or count and correct) and send as much in each direction as in the others.
 - No cheap way to make it fast was found: the serial bus belongs to the carrier loop, and no FMC pin is free.
 - **It works above some +17 dBm at the TX jack:** the mixer wants -6 dBm or more at its LO (S) and gets the transmitter less some 23 dB. With the attenuator turned down it does not count.
+
+**What a can over the transmit or the receive chain would need later** ("for now" leaves the question open):
+- a ring of bare grounded copper, about 1 mm wide, all round each chain on the top, with ground vias along it. Rev B's parts stand where it would run, so they and the copper between them move;
+- a way through the wall for each line that enters or leaves: a notch in the can, or the line on an inner layer under the ring;
+- the fast path drawn, simulated and measured for length again: `tools/fastpath_same.py` compares it with rev B's and would fail, as it should;
+- the lines under the lid looked at again, because a lid close above a microstrip changes its impedance and a closed box can resonate in the band (not computed);
+- a can: JLCPCB has no frame in stock, so it is soldered by hand.
+
+The ring on the tongue, for a hand-soldered can over the station clock, is another matter and stays.
 
 **A cover against draughts, in place of the two shield cans.** The holes at (65.5, 5.5), (65.5, 62.05), (104.5, 50.5), (164.5, 13), (164.5, 55.5) and the two at the tongue's end go right through and are grounded. Longer screws through the feet's holes carry a flat lid, bent sheet or printed, over everything from the FMC connector to the tongue's end.
 - It stands 12 mm above the board, over the tallest part but the vertical jacks; those pass through holes in it.

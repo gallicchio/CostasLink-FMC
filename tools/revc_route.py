@@ -256,6 +256,8 @@ def read_pair(res, out):
     layer = NAME[tr[0][0]]
     pts = [tr[0][1]] + [b for _, _, b in tr]
     pts = [(x * S, y * S) for x, y in pts]
+    if pts[0][0] < pts[-1][0]:
+        pts.reverse()                                                    # from the buffer to the connector
     legs = {}
     for name, side in (("GBTCLK_N", 1), ("GBTCLK_P", -1)):               # 1: on the right hand going from the buffer to the connector
         h = 0.16 * side

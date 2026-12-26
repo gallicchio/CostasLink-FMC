@@ -18,6 +18,7 @@ STEPS = [("where the FMC pins land on each carrier", ["tools/fmc_carriers.py"]),
          ("each used part's pins and limits against a second witness", ["tools/compare_parts.py"]),
          ("the circuit model and its rules, in every power state", ["gen/build_model.py"]),
          ("the rules themselves, against twelve wired faults", ["tests/test_model.py"]),
+         ("the router, on boards small enough to know the answer", ["tests/test_router.py"]),
          ("the drawn schematic, read back through KiCad and compared with the model", ["gen/draw.py"])]
 if "--survey" in sys.argv:
     STEPS.append(("JLCPCB's stock and prices for the candidate parts", ["tools/parts_survey.py"]))

@@ -3383,3 +3383,17 @@ rev B beside the ADC's clock) and LOOP_HOLD (which can go to an expander), the T
 ## Prompt 130 (2026-12-26, about 10:05, Jason's words, logged from the session that plans his projects; on branch revC)
 
 I'd rather have 8 bits of ADC and drop an SMA input or output. I think the most novel thing is the radio and the timing, so I'd like to push that as far as is reasonable. A bigger board is fine.
+
+## Prompt 131 (2026-12-26, about 10:55, from the session that plans Jason's projects; on branch revC)
+
+The agent that drew rev C was killed at 10:36, when its router ran the computer out of memory. A new agent takes over: mend the router, route rev C, bring the simulated board, the bring-up program and the gateware to the new pins,
+run every check, and only then make a release candidate. Every heavy command runs under a limit of 16 GB of memory. The coordinating session quoted Jason's words, "Do your Costas plan, including Draw rev C as option D. I love option D.",
+those of Prompt 130, and today's:
+
+> Be careful about using up all of the memory and having the system kill you.
+
+## Prompt 132 (2026-12-26, about 11:06, Jason's words, passed on by the session that plans his projects; on branch revC)
+
+> I'll leave the shield cans off for now.
+
+Answer (Claude Opus 5.6): no can and no ring over the transmit and receive chains; the fast path stays where it is; the holes for one light cover and the bare ring round the station clock stay. `docs/REVC_PLAN.md` section 0 says what a later can would need.
