@@ -12,7 +12,39 @@
 
 - GBTCLK0_M2C (D4, D5) was open and carries the second clock. The ZCU102 has capacitors of its own there. This card has them too, because not every carrier must have them.
 - The notes put TX_ON on LA11_P and the bus data on LA20_N. Exchanged here: LA20_N already goes through a channel of U400 to 3.3 V, which is what TX_ON needs.
-- TX_ON at rest is low, so a card whose FPGA is not loaded does not transmit. **Gateware written for rev B must hold it high.** On a rev B card the same line is LOOP_HOLD and must be low: gateware has to know the revision.
+- LA20_N at rest is low (2.2 kohm to ground on the FMC's side, 10 kohm behind the translator).
+
+**What rev B's gateware really does with LA20_N** (read 2026-12-26 in `gateware/bringup`): low from configuration until the program starts (`clfmc_core.v`, `hold` resets to 0); **high while the program runs** (`clfmc.py` writes 2 to register 14); low again for the test of the analog loop. So a rev B bitstream shows both levels, and no polarity of one line
+can mean "receive, muted" for all of them.
+
+**The choice: TX_ON counts only after rev C's program has armed it.** A line of the new expander U1203, TR_ARM, is joined with TX_ON in a gate. TR_ARM rests low by a resistor, at an I2C address that rev B's program does not know. The result, for the T/R switch and the mute alike:
+
+| LA20_N | TR_ARM | state |
+|---|---|---|
+| nothing drives it (low) | low | receive, muted |
+| rev B's bitstream at rest (low) | low | receive, muted |
+| rev B's bitstream running (high) | low | receive, muted |
+| rev C, high | high | transmit, if TX_ENABLE is high too |
+
+- The polarity stays active high, as `gateware/timing/rtl/card_rev.v` has it. Rev B's gateware cannot transmit on a rev C card at all.
+- **One gap:** the expander keeps its state when only the FPGA is loaded anew. Rev C's program must clear TR_ARM when it ends. If it was killed, a rev B program that asks to transmit then does transmit.
+
+**How the revision is read** (`TIME_TRANSFER_OPTIONS.md` 10.5). G3 is the strap: 1 kohm to ground on rev B, 4.7 kohm to VADJ on rev C, on the FMC's side of the shifter, fitted in every variant. LA11_P has the same pull-up. The EEPROM's part number says "rev C". U1202 P17 is low on rev C through R404, which stays 10 kohm. The TCA9555's
+sheet gives its pull-up as at most 100 uA at 0 V, so P17 is then at 0.8 V or less, under the 1.0 V of a low (computed).
+
+**Lines looked at for the Si549's data line instead of ADC_D4:**
+
+| line | why not |
+|---|---|
+| SPI_SCLK, SPI_MOSI, SPI_MISO, SPI_CS_STROBE | the carrier loop writes the VCXO's DAC over them all the time |
+| TX_ENABLE | its watchdog must work with no bus alive |
+| ADC_DCO | the ADC's clock |
+| IN2, IN3 (LA15, LA16) | each is a jack; IN2 is the 1 pps by convention |
+| OUT4, OUT5, IN4 to IN6 (LA30 to LA33) | jacks, and absent on ZCU102 J4 |
+| the comparators, the transmit pairs, IN0, IN1, OUT0 to OUT3 | the fast path |
+| the card's own I2C (C30, C31) | goes through the processor: too slow and uneven to steer by |
+
+No slow line is left that an expander could take: rev B already moved the select address there. LOOP_HOLD was the last.
 - The clean CLK and PPS outputs take their data from OUT4 and OUT5 (LA33). OUT0 to OUT3 would also reach connector J4 of the ZCU102, which has no LA33, but a tap on them is a change to the fast path. **So the two clean jacks do not work on J4**, and each shares its pattern with its 5 V jack.
 
 ## 2. The clock tree
@@ -55,11 +87,17 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 | MC100EP52DG | C603229 | 3 | 52 (33) | $9.86 |
 | LMK00105SQX | C962537 | 3 | 451 (438) | $5.08 |
 | NB7L1008MNTXG, the tone gate | C899920 | 1 | 33 (33) | $10.71 |
-| PE42423B-Z, T/R switch | C2654718 | 1 | 3963 (3946) | $6.48 |
-| 74LVC1G157GW, 2:1 | C135822 | 7 | 6626 (6469) | $0.22 (at 20) |
+| HMC8038LP4CETR, T/R switch | C208270 | 1 | 156 (133) | $7.42 (at 20) |
+| DC-012-5A-2.0, vertical DC jack | C381117 | 1 | 4899 | $0.23 (at 20) |
+| SN74LVC2G157DCUR, 2:1 | C473347 | 7 | 735 (718) | $0.61 |
 | SN74LVC1G34, SN74LVC1G00, PCA9306, TMP1075, TCA9555 | | | over 10,000 each but TCA9555 (not asked today) | under $0.40 |
 
-- **T/R switch:** the PE42423 has 41 dB at 5.8 GHz and settles in 0.5 us (data sheet, typical). The HMC8038 has about 60 dB, but its maker's site did not answer and no data sheet was read. The transmitter is muted in receive as well, so 41 dB is enough.
+- **T/R switch:** the HMC8038 isolates 51 dB from 4 to 6 GHz, 40 dB at least, and settles in 170 ns (its sheet, from JLCPCB's part page). The 60 dB of its title is below 4 GHz. The PE42423 has 41 dB and 500 ns; it is the second choice, with other pins.
+- **What reaches 60 dB is the switch and the mute together.** With the modulator's DSOP high the signal is 84 dB down and the carrier that still leaks is about 53 dB under the modulator's 0 dBm (its sheet, typical, at 2.15 GHz). With the switch that is some 100 dB (computed; the 5 GHz value of the leak is a guess). The 0.04 ps at 300 m
+  and 0.13 ps at 1 km for a 60 dB path then hold. What leaks on the board itself, past the switch, is not known and must be measured.
+- **Shared, scarce parts:** ECP5-white-rabbit's two boards take 6 of the 33 free MC100EP52, rev C's two take 6 more. Same pins: MC10EP52 (0 in stock) and the MC100EP52DR2G on reel (C603230, 10). MC100EP51 has a reset where this has D's inverse: not a stand-in. **There is no real second source at JLCPCB;** both boards' parts should be bought
+  in one go.
+- **NB7L1008M:** no part with the same pins was found. The NB7L14M (C891910, 8 in stock, $22.85) does the same with four outputs in a 16-pin package: a change of the board.
 - **Tone gate:** 45 ps edges (data sheet, typical), 265 mA. It is switched off by its supply.
 
 ## 5. What each fitting does
