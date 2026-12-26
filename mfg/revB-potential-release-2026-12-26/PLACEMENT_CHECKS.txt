@@ -1,0 +1,97 @@
+CostasLink-FMC rev B: PLACEMENT CHECKS for JLCPCB's preview
+
+Every footprint below has no rotation reading from an earlier board's preview (mfg/jlc_rotation.py). Look
+at each in JLCPCB's 'Confirm parts placement' view, pin 1 against the board's pin-1 mark, before paying.
+Back-side footprints are stored mirrored top-bottom (read from Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm).
+
+D_SMA                                                      C8678        1: D350
+      correction 0, predicted: SS34 SMA (ECP5-2ADC-2DAC build 32), by the mark: the band and the '-' on the left pad at 0 deg in JLCPCB's land drawing; KiCad's D_SMA has pad 1 (cath
+D_SOD-123F                                                 C41411782    1: D351
+      correction 0, predicted: SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on
+D_SOD-123                                                  C8598        1: D1400
+      correction 0, predicted: B5819W SOD-123: '-' and the cathode bar on the left (ECP5 read the same mark)
+Samtec_FMC_ASP-134604-01_4x40_Vertical                     C2830435     1: J101
+      correction 90, predicted: JLCPCB's drawing turned 270 to lie on ours (bottom side, 160 pads by number, worst 0.03 mm)
+SOT-23                                                     C20917      14: Q650 Q1000 Q1001 Q1002 Q1010 Q1021 Q1022 Q1041 Q1042 Q1020 Q1030 Q1040 ...
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 3 pads by number, worst 0.08 mm); the other side's fit agrees
+R_Array_Convex_4x0402                                      C728752      4: RN700 RN701 RN720 RN721
+      correction 270, predicted: 68 ohm x4 convex array YC124 on R_Array_Convex_4x0402 (RN700, RN701, RN720, RN721, bottom): JLCPCB numbers its pads unlike ours; by position their dra
+SOIC-8_3.9x4.9mm_P1.27mm                                   C7562        1: U101
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (bottom side, 8 pads by number, worst 0.13 mm)
+VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm                     C485561      1: U640
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (bottom side, 17 pads by number, worst 0.01 mm)
+SOIC-8_3.9x4.9mm_P1.27mm                                   C1517414     6: U652 U635 U1001 U1021 U1041 U1061
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 8 pads by number, worst 0.23 mm); the other side's fit agrees
+SOT-353_SC-70-5                                            C205900      3: U665 U615 U670
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 5 pads by number, worst 0.01 mm); the other side's fit agrees
+SOT-353_SC-70-5                                            C7828        3: U1210 U401 U795
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 5 pads by number, worst 0.25 mm); the other side's fit agrees
+Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm                    C3662799     5: U1400 U200 U350 U1301 U1351
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 10 pads by number, worst 0.20 mm); the other side's fit agrees
+Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm                  C5203597     1: Y690
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (bottom side, 4 pads by number, worst 0.07 mm)
+SOT-23                                                     C2500        8: D650 D1000 D1010 D1020 D1030 D1040 D1050 D1060
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 3 pads by number, worst 0.40 mm)
+LED_0603_1608Metric                                        C125098      7: D1211 D1212 D1213 D1214 D1215 D1216 D1217
+      correction 0, predicted: LTST-C191KGKT yellow-green 0603 LED (D1211-D1217): JLCPCB's arrow points at the left pad, their pad 1, at 0 deg; ours has pad 1 (LED_K, the cathode) o
+BarrelJack_XKB_DC-005-5A-2.0_Horizontal                    C381116      1: J350
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 3 pads by number, worst 0.05 mm)
+SMA_Vertical_THT_Universal                                 C496549     13: J1000 J1010 J1020 J1030 J1040 J1050 J1060 J1100 J1110 J1120 J1130 J1140 ...
+      correction 0, predicted: vertical SMA BWSMA-KE-Z001 on SMA_Vertical_THT_Universal (J670, J1000, J1050, J1100-J1130): JLCPCB numbers its pins unlike ours; by position their dra
+PinHeader_1x04_P2.54mm_Vertical                            C32713270    1: J1400
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 4 pads by number, worst 0.00 mm)
+Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm     C114839      1: U210
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 21 pads by number, worst 0.11 mm)
+Texas_DSC0010J                                             C5220127     5: U220 U230 U240 U250 U1160
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 11 pads by number, worst 0.08 mm)
+SOT-23-5                                                   C963430      1: U310
+      correction 270, predicted: TPS7A2018 on SOT-23-5 (U310): footprint_check's fit by pin number lays JLCPCB's TSOT-23-5 drawing on ours at 90 deg, 5 pads to 0.013 mm, so 270; the f
+SOT-583-8                                                  C5219272     2: U320 U330
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 8 pads by number, worst 0.10 mm)
+Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm         C129351      1: U340
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 9 pads by number, worst 0.02 mm)
+TSSOP-24_4.4x7.8mm_P0.65mm                                 C882718      1: U400
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 24 pads by number, worst 0.16 mm)
+TSSOP-16_4.4x5mm_P0.65mm                                   C485077      1: U402
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 16 pads by number, worst 0.00 mm)
+SOT-363_SC-70-6                                            C105251      1: U403
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 6 pads by number, worst 0.06 mm)
+SOT-23-6                                                   C2677376     8: U405 U407 U1100 U1110 U1120 U1130 U1140 U1150
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 6 pads by number, worst 0.06 mm)
+VSSOP-8_3x3mm_P0.65mm                                      C477934      1: U620
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 8 pads by number, worst 0.03 mm)
+SOT-23-6                                                   C128405      2: U630 U638
+      correction 180, predicted: JLCPCB's drawing turned 180 to lie on ours (top side, 6 pads by number, worst 0.21 mm)
+Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm         C3658765    17: U650 U900 U901 U902 U903 U904 U905 U906 U907 U908 U1000 U1010 ...
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 9 pads by number, worst 0.00 mm)
+QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm                     C879858      3: U760 U810 U830
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 13 pads by number, worst 0.03 mm)
+QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm                     C5445183     1: U770
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 13 pads by number, worst 0.08 mm)
+Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm            C105628      1: U780
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 7 pads by number, worst 0.02 mm)
+DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm                        C578693      2: U790 U840
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 9 pads by number, worst 0.04 mm)
+VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm                     C2868716     2: U860 U870
+      correction 0, predicted: THS4541-Q1 on VQFN-16-1EP 3x3 (U860, U870): JLCPCB's drawing has pin 1 where KiCad's has it; their C2058382, the same body, is drawn a quarter turn fr
+QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm                            C653380      1: U910
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 65 pads by number, worst 0.06 mm)
+Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm        C2679476     3: U930 U931 U932
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.03 mm)
+WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm                         C5341121     6: U1101 U1111 U1121 U1131 U1141 U1151
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 7 pads by number, worst 0.14 mm)
+VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm                     C181499      2: U1200 U1201
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.01 mm)
+WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm                     C140277      1: U1202
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 25 pads by number, worst 0.06 mm)
+VSSOP-8_3x3mm_P0.65mm                                      C1855780     1: U1205
+      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 8 pads by number, worst 0.09 mm)
+VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm                     C2670383     1: U1220
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 33 pads by number, worst 0.06 mm)
+
+JLCPCB's origin is not ours for these: the CPL point is moved by (dx, dy) mm, y up (FOOTPRINT_CHECK.txt's 'datum'). In the preview each should sit squarely on its pads.
+  J1400   C32713270  (+3.810, -0.000)
+
+Undrawn at JLCPCB (their engineer draws the part at review; the CPL carries KiCad's angle): C2974005, C4309448, C5126204
+
+Placed by the CPL, JLCPCB's drawing lands on our pads pin for pin: 126 parts; 0 do not.

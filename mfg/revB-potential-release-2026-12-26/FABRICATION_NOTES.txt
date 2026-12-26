@@ -1,0 +1,117 @@
+CostasLink-FMC rev B: the order at JLCPCB (written 2026-12-24; design date 2026-12-24)
+
+BUY FIRST, before the upload: 4 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
+   the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
+   buy first'.
+  C3658765 TLV3801DSGR (U650, U900, U901, U902, U903, U904 ...): 35 free, 34 to buy (asked 2026-12-24 22:48)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-24 22:48)
+  C579152 ADL5380ACPZ-R7 (U850): 3 free, 2 to buy (asked 2026-12-24 22:48)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-24 22:48)
+
+STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
+  C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13871
+   free, 12 to buy. Not the same: another maker (Wuxi Maxin Micro), its data sheet marked preliminary; nobody here has measured
+   one. It drives the six trigger outputs and nothing else
+  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2605 free, 2 to buy. Not the same: it
+   does not let go of a bus that is stuck low for 40 ms by itself: software drops I2C_EN's rail or cycles the card
+
+J1300 and J1350 ARE NOT IN THIS ORDER: Amphenol RF 132322, 4 for 2 boards, bought elsewhere and soldered by hand
+   (JACKS_BY_HAND.txt). JLCPCB leaves them off.
+
+Upload these three and nothing else: CostasLink-FMC_revB_gerbers.zip, CostasLink-FMC_revB_bom.csv, CostasLink-FMC_revB_cpl.csv.
+
+1. Upload CostasLink-FMC_revB_gerbers.zip with Add gerber file (or Re-Upload).
+2. Set the form from top to bottom. A line marked >> is NOT the form's default: it must be changed.
+   Finish all of it, both remarks too, before NEXT: going back to the tab PCB from a later page clears the whole form.
+
+  PCB
+     Base Material ................................. FR-4
+  >> Layers ........................................ 8                               NOT 2. in the row High Precision PCB
+     Dimensions .................................... 168 x 68.5 mm                   read from the zip. Another size: stop
+     PCB Qty ....................................... 5
+     Product Type .................................. Industrial/Consumer electronics
+
+  PCB Specifications
+     Different Design .............................. 1
+     Delivery Format ............................... Single PCB
+     PCB Thickness ................................. 1.6mm                           no thicker: the FMC's height, and the edge jacks' slot of 1.73 mm
+     PCB Color ..................................... Green
+     Silkscreen .................................... White
+     Material Type ................................. FR4 TG155                       or better; the form may select it by itself
+  >> Surface Finish ................................ ENIG                            NOT OSP.
+     Gold Thickness ................................ 1 U"
+
+  High-spec Options
+     Outer Copper Weight ........................... 1 oz
+     Inner Copper Weight ........................... 0.5 oz
+     Specify Layer Sequence ........................ No
+  >> Specify Stackup ............................... Yes                             NOT No.
+  >> Layer Stackup ................................. JLC08161H-7628                  NOT No requirement. prepreg 0.2104, cores 0.2: compare the dialog
+  >> Impedance Control ............................. +-10%                           NOT No requirement. IMPEDANCE_TABLE.txt, which it asks for, is in the zip
+     Impedance Test Report ......................... No
+     Via Covering .................................. Epoxy Filled & Capped           vias stand in pads. If the form shows another: set this
+     Via Plating Method (only if the form shows it)  Not Specified
+  >> Min via hole size/diameter .................... 0.25mm/(0.35/0.4mm)             NOT 0.3mm/(0.4/0.45mm). ours are 0.25 mm in 0.45 mm
+     Board Outline Tolerance ....................... +-0.2mm (Regular)
+  >> Confirm Production file ....................... Yes                             NOT No. step 5 says what to look for
+     Mark on PCB ................................... Remove Mark
+  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 2978 filled vias on eight layers
+     Gold Fingers .................................. No
+     Castellated Holes ............................. No
+     Press-Fit Hole ................................ No
+     Edge Plating .................................. No
+     Blind Slots ................................... No
+     UL Marking .................................... No
+     Backdrill ..................................... No
+     Humidity Indicator Card ....................... No
+  >> PCB Remark .................................... "Fill and cap ALL 2978 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edge on purpose. Finished thickness there 1.45-1.70 mm."
+                                                     NOT empty. 184 of 200 characters: paste what stands between the quotes
+
+  PCB Assembly
+  >> PCB Assembly .................................. On                              NOT Off.
+  >> PCBA Type ..................................... Standard                        NOT Economic.
+  >> Assembly Side ................................. Both Sides                      NOT Top Side. 423 parts on the top, 408 on the bottom
+  >> PCBA Qty ...................................... 2                               NOT 5.
+     Edge Rails/Fiducials .......................... Added by JLCPCB                 68.5 mm is under the 70 mm of Standard. The remark says which edges
+  >> Confirm Parts Placement ....................... Yes                             NOT No. step 4
+     Stencil Storage ............................... No
+     Fixture Storage ............................... No
+     Parts Selection ............................... By Customer (Self-Service)
+
+  Advanced Options, row by row, left then right
+     Bake Components ............................... No
+     Photo Confirmation ............................ No
+     Board Cleaning ................................ No
+     Conformal Coating ............................. No
+     Packaging ..................................... Antistatic bubble film
+     Special stencil ............................... No
+  >> Depanel boards & edge rail before delivery .... Yes                             NOT No.
+     Solder Paste .................................. High temp.                      lead-free
+     Flying Probe Test ............................. No
+  >> Nitrogen reflow soldering ..................... Yes                             NOT No. Samtec strongly recommends it for the FMC connector
+     Function test ................................. No
+  >> Assembly remark ............................... "J1300, J1350 (right short edge): fit nothing, no solder on their pads. J350, J650, J670 pass that edge: rails ONLY on the 2 LONG edges, by tabs, no V-cut (copper 0.3 mm in). X-ray J101 (bottom)."
+                                                     NOT No. 194 of 200 characters: paste what stands between the quotes
+
+  Stencil
+     Stencil ....................................... Off                             the assembly makes its own
+
+  NEXT: the page Bill of Materials
+     BOM ........................................... CostasLink-FMC_revB_bom.csv
+     CPL ........................................... CostasLink-FMC_revB_cpl.csv
+
+3. The parts page must say 141 parts detected, all confirmed, no shortage. Quantities for 2 boards: C5445183 (the power amplifier)
+   2, C579152 (the demodulator) 2, C3658765 (the comparator) 34.
+4. The page Component Placements: hold every part in PLACEMENT_CHECKS.txt against the preview, pin 1 on the board's pin-1 mark,
+   both sides. Stop if a part stands off its pads or anything is turned.
+5. The production file, before confirming it. Stop unless: all 2978 holes of 0.25 mm are among the filled ones; the pads of J1300
+   and J1350 still reach the edge, with a strip of copper 0.30 to 0.55 mm in from the edge left across the open window of layer 2
+   there; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are still 0.3 mm
+   wide.
+   For the rails, if they ask: past the right short edge stand J350 by 4.2 mm, J650 by 4.6 mm, J670 by 4.6 mm. Copper stands 0.30
+   mm in from the long edges.
+6. The cart: 3067 drilled holes, 267 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
+
+STOCK for 2 boards, asked within the hour: enough of every part; 4 of them barely: BUY FIRST, at the top.
+
+Files in the zip: CostasLink-FMC-B_Cu.gbl, CostasLink-FMC-B_Mask.gbs, CostasLink-FMC-B_Paste.gbp, CostasLink-FMC-B_Silkscreen.gbo, CostasLink-FMC-Edge_Cuts.gm1, CostasLink-FMC-F_Cu.gtl, CostasLink-FMC-F_Mask.gts, CostasLink-FMC-F_Paste.gtp, CostasLink-FMC-F_Silkscreen.gto, CostasLink-FMC-In1_Cu.g1, CostasLink-FMC-In2_Cu.g2, CostasLink-FMC-In3_Cu.g3, CostasLink-FMC-In4_Cu.g4, CostasLink-FMC-In5_Cu.g5, CostasLink-FMC-In6_Cu.g6, CostasLink-FMC-NPTH.drl, CostasLink-FMC-PTH.drl, CostasLink-FMC-job.gbrjob, IMPEDANCE_TABLE.txt.

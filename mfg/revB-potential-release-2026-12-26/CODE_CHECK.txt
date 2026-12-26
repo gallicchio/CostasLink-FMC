@@ -1,0 +1,149 @@
+CostasLink-FMC rev B: each LCSC code's JLCPCB record against the model (mfg/release_checks.py)
+
+C307331     100n                   Basic   154 placed  free  15184680 (2026-12-24T22:16)  ok
+C15195      10n                    Basic    32 placed  free  3046802 (2026-12-24T22:16)  ok
+C1531       2n2                    Prefer    5 placed  free   274632 (2026-12-24T22:17)  ok
+C342620     22u                    Extend    8 placed  free   103464 (2026-12-24T22:17)  ok
+C15849      1u                     Basic    13 placed  free  9162098 (2026-12-24T22:16)  ok
+C440198     10u                    Basic    18 placed  free  1206129 (2026-12-24T22:16)  ok
+C52923      1u                     Basic    26 placed  free  9404221 (2026-12-24T22:16)  ok
+C19666      4u7                    Basic    10 placed  free  2191766 (2026-12-24T22:16)  ok
+C28323      1u                     Basic     4 placed  free  3309705 (2026-12-24T22:17)  ok
+C23630      2u2                    Basic     7 placed  free  1779274 (2026-12-24T22:17)  ok
+C13585      10u                    Basic     3 placed  free  1491622 (2026-12-24T22:17)  ok
+C96446      10u                    Basic     8 placed  free  3126665 (2026-12-24T22:16)  ok
+C541474     390p                   Extend    2 placed  free     5588 (2026-12-24T22:17)  ok
+C1518206    6n8                    Extend    2 placed  free    61429 (2026-12-24T22:17)  ok
+C576706     160p                   Extend    2 placed  free    17679 (2026-12-24T22:17)  ok
+C76901      1p5                    Extend    8 placed  free    37429 (2026-12-24T22:17)  ok
+C1523       1n                     Basic     8 placed  free  3411798 (2026-12-24T22:16)  ok
+C2941926    100p                   Extend   21 placed  free    54969 (2026-12-24T22:17)  ok
+C32949      10p                    Basic     4 placed  free   736729 (2026-12-24T22:17)  ok
+C76909      0p3                    Extend    1 placed  free   104793 (2026-12-24T22:17)  ok
+C1567       47p                    Basic     3 placed  free   575045 (2026-12-24T22:17)  ok
+C880605     47n                    Extend    4 placed  free   557269 (2026-12-24T22:17)  ok
+C7393865    150n                   Extend    3 placed  free   165852 (2026-12-24T22:17)  ok
+C1537       470p                   Prefer    1 placed  free   497957 (2026-12-24T22:17)  ok
+C8678       SS34                   Basic     1 placed  free  3259111 (2026-12-24T22:18)  ok
+C41411782   SMF20A                 Prefer    1 placed  free     1453 (2026-12-24T22:18)  ok
+C2500       BAV99                  Basic     8 placed  free  6924116 (2026-12-24T22:17)  ok
+C125098     yellow-green           Extend    7 placed  free   306562 (2026-12-24T22:18)  ok
+C8598       B5819W                 Basic     1 placed  free  1282642 (2026-12-24T22:18)  ok
+C107335     600R                   Extend   15 placed  free   750091 (2026-12-24T22:18)  ok
+C2830435    ASP-134604-01          Extend    1 placed  free      388 (2026-12-24T22:18)  ok
+C381116     DC-005-5A-2.0          Extend    1 placed  free    34786 (2026-12-24T22:18)  ok
+C496551     SMA edge               Extend    2 placed  free   138902 (2026-12-24T22:18)  ok
+C496549     SMA vertical           Extend   13 placed  free   150554 (2026-12-24T22:18)  ok
+C32713270   FAN 12V                Extend    1 placed  free    82162 (2026-12-24T22:18)  ok
+C19192533   4u7                    Extend    2 placed  free     2270 (2026-12-24T22:18)  ok
+C2041663    27n                    Extend    4 placed  free    19817 (2026-12-24T22:18)  ok
+C2044129    39n                    Extend    3 placed  free     8262 (2026-12-24T22:18)  ok
+C91622      18n                    Extend    3 placed  free    45055 (2026-12-24T22:18)  ok
+C98073      33n                    Extend    1 placed  free    26822 (2026-12-24T22:18)  ok
+C882467     6n8                    Extend    2 placed  free     4568 (2026-12-24T22:18)  ok
+C5832370    1u                     Extend    1 placed  free   167804 (2026-12-24T22:18)  ok
+C20917      AO3400A                Basic    14 placed  free  1052824 (2026-12-24T22:19)  ok
+C11702      1k                     Basic    24 placed  free  16187448 (2026-12-24T22:19)  ok
+C25076      100R                   Basic    28 placed  free  6418932 (2026-12-24T22:19)  ok
+C25744      10k                    Basic    65 placed  free  30878171 (2026-12-24T22:19)  ok
+C25785      402k                   Extend    4 placed  free   106532 (2026-12-24T22:20)  ok
+C11626      54k9                   Extend    2 placed  free   493794 (2026-12-24T22:20)  ok
+C5126204    2k67                   Extend    1 placed  free    75607 (2026-12-24T22:20)  ok
+C25741      100k                   Basic    20 placed  free  12484718 (2026-12-24T22:19)  ok
+C25792      47k                    Basic     1 placed  free  3185367 (2026-12-24T22:20)  ok
+C122548     33k2                   Extend    3 placed  free   503808 (2026-12-24T22:19)  ok
+C270623     255k                   Extend    3 placed  free    11363 (2026-12-24T22:19)  ok
+C2929935    12k4                   Extend    5 placed  free   427129 (2026-12-24T22:19)  ok
+C2933089    34k0                   Extend    1 placed  free   112082 (2026-12-24T22:20)  ok
+C27003      261k                   Extend    1 placed  free    32474 (2026-12-24T22:20)  ok
+C3013155    16k5                   Extend    1 placed  free   343010 (2026-12-24T22:20)  ok
+C11693      121k                   Extend    1 placed  free    79017 (2026-12-24T22:20)  ok
+C3013182    59k0                   Extend    1 placed  free   126484 (2026-12-24T22:20)  ok
+C138055     14k7                   Extend    2 placed  free    94405 (2026-12-24T22:20)  ok
+C11549      9k09                   Extend    2 placed  free    25294 (2026-12-24T22:20)  ok
+C2998134    37k4                   Extend    1 placed  free    53643 (2026-12-24T22:20)  ok
+C2933067    105k                   Extend    1 placed  free   365499 (2026-12-24T22:20)  ok
+C2974006    1k33                   Extend    1 placed  free    17115 (2026-12-24T22:20)  ok
+C29402      30k1                   Extend    1 placed  free   143003 (2026-12-24T22:20)  ok
+C54968      56k2                   Extend    1 placed  free   111984 (2026-12-24T22:21)  ok
+C25879      2k2                    Basic     1 placed  free  4301506 (2026-12-24T22:21)  ok
+C25104      330R                   Basic     2 placed  free  1764741 (2026-12-24T22:21)  ok
+C25905      5k1                    Basic     2 placed  free  7615840 (2026-12-24T22:21)  ok
+C2909387    820R                   Extend    2 placed  free   930029 (2026-12-24T22:21)  ok
+C4109       2k                     Basic     2 placed  free  7347897 (2026-12-24T22:21)  ok
+C25105      33R                    Basic     3 placed  free  2893132 (2026-12-24T22:21)  ok
+C25862      1k2                    Prefer    2 placed  free   477797 (2026-12-24T22:21)  ok
+C25897      49k9                   Prefer    2 placed  free   531923 (2026-12-24T22:21)  ok
+C15172      3k74                   Extend    1 placed  free   110162 (2026-12-24T22:21)  ok
+C25092      22R                    Basic     9 placed  free  5117274 (2026-12-24T22:21)  ok
+C4309448    24R9                   Extend   16 placed  free     2358 (2026-12-24T22:19)  ok
+C25756      15k                    Basic     8 placed  free   986897 (2026-12-24T22:19)  ok
+C25890      3k3                    Basic    10 placed  free  1429067 (2026-12-24T22:19)  ok
+C25900      4k7                    Basic     6 placed  free  11105968 (2026-12-24T22:19)  ok
+C5121513    174R                   Extend    4 placed  free    39105 (2026-12-24T22:21)  ok
+C2974005    124R                   Extend   10 placed  free     2608 (2026-12-24T22:21)  ok
+C103182     909R                   Extend    4 placed  free    13504 (2026-12-24T22:21)  ok
+C21189      0R                     Basic     4 placed  free  16157881 (2026-12-24T22:22)  ok
+C49654038   3k48                   Extend    1 placed  free     9636 (2026-12-24T22:22)  ok
+C25125      51R                    Prefer    2 placed  free   933603 (2026-12-24T22:22)  ok
+C2960788    499R                   Extend    2 placed  free   745960 (2026-12-24T22:22)  ok
+C25084      18R                    Extend    1 placed  free    97395 (2026-12-24T22:23)  ok
+C25102      300R                   Prefer    2 placed  free   394834 (2026-12-24T22:23)  ok
+C25087      200R                   Basic     8 placed  free  1316645 (2026-12-24T22:22)  ok
+C2933096    402R                   Extend    4 placed  free   148313 (2026-12-24T22:22)  ok
+C22977      2R                     Basic     6 placed  free   583729 (2026-12-24T22:19)  ok
+C25794      51k                    Basic     1 placed  free  1443748 (2026-12-24T22:19)  ok
+C25765      20k                    Basic     3 placed  free  3442581 (2026-12-24T22:19)  ok
+C25776      30k                    Extend    1 placed  free  4749414 (2026-12-24T22:19)  ok
+C25077      10R                    Basic     1 placed  free  1455110 (2026-12-24T22:20)  ok
+C2998056    6k65                   Extend    3 placed  free    67109 (2026-12-24T22:20)  ok
+C227191     68R1                   Extend    2 placed  free    12482 (2026-12-24T22:21)  ok
+C728752     68R x4                 Extend    4 placed  free       31 (2026-12-24T22:48)  ok
+C531388     HHM1907B1              Extend    1 placed  free        6 (2026-12-24T22:48)  ok
+C77131      10k NTC                Extend    3 placed  free  1480602 (2026-12-24T22:22)  ok
+C7562       M24C02-W               Prefer    1 placed  free   205126 (2026-12-24T22:22)  ok
+C3662799    TPS259470A             Extend    5 placed  free    14265 (2026-12-24T22:14)  ok
+C114839     TPS7A4700              Extend    1 placed  free     4990 (2026-12-24T22:14)  ok
+C5220127    TPS7A9401              Extend    5 placed  free     5860 (2026-12-24T22:23)  ok
+C2862740    TPS7A2033              Extend    5 placed  free    44137 (2026-12-24T22:14)  ok
+C963430     TPS7A2018              Extend    1 placed  free    28635 (2026-12-24T22:14)  ok
+C5219272    TPS62933F              Extend    2 placed  free     3528 (2026-12-24T22:14)  ok
+C129351     LM27761                Extend    1 placed  free    32353 (2026-12-24T22:14)  ok
+C882718     SN74AXC8T245           Extend    1 placed  free     9107 (2026-12-24T22:14)  ok
+C7828       SN74LVC1G06            Extend    3 placed  free     4302 (2026-12-24T22:14)  ok
+C485077     SN74LVC138A            Extend    1 placed  free     7837 (2026-12-24T22:14)  ok
+C105251     SN74LVC2G04            Extend    1 placed  free    37714 (2026-12-24T22:14)  ok
+C2677376    SN74AXC1T45            Extend    8 placed  free     4472 (2026-12-24T22:22)  ok
+C7458627    MAX2871                Extend    2 placed  free     5799 (2026-12-24T22:14)  ok
+C205900     SN74LVC1G17-Q1         Extend    3 placed  free    26791 (2026-12-24T22:14)  ok
+C477934     DAC8551                Extend    1 placed  free     4336 (2026-12-24T22:14)  ok
+C128405     TS5A3159A              Extend    2 placed  free     8420 (2026-12-24T22:14)  ok
+C1517414    OPA2388                Extend    6 placed  free     9429 (2026-12-24T22:22)  ok
+C485561     CDCLVD1204             Extend    1 placed  free      700 (2026-12-24T22:14)  ok
+C3658765    TLV3801                Extend   17 placed  free       35 (2026-12-24T22:48)  ok
+C130020     SN65LVDT2              Extend    1 placed  free      974 (2026-12-24T22:14)  ok
+C38663      SN74LVC1G3157          Extend    1 placed  free    44597 (2026-12-24T22:14)  ok
+C579150     ADL5375-05             Extend    1 placed  free      619 (2026-12-24T22:14)  ok
+C470929     PE43711                Extend    2 placed  free     1002 (2026-12-24T22:14)  ok
+C879858     PMA3-83LN+             Extend    3 placed  free     1816 (2026-12-24T22:14)  ok
+C5445183    PMA3-83MP+             Extend    1 placed  free      108 (2026-12-24T22:48)  ok
+C105628     SKY13370-374LF         Extend    1 placed  free     9940 (2026-12-24T22:14)  ok
+C578693     AD8317                 Extend    2 placed  free     2404 (2026-12-24T22:14)  ok
+C579152     ADL5380                Extend    1 placed  free        3 (2026-12-24T22:48)  ok
+C2868716    THS4541                Extend    2 placed  free     3199 (2026-12-24T22:23)  ok
+C653380     AD9251-80              Extend    1 placed  free      165 (2026-12-24T22:14)  ok
+C2679476    DAC60508Z              Extend    3 placed  free      936 (2026-12-24T22:14)  ok
+C5341121    MX1025D                Extend    6 placed  free    13871 (2026-12-24T22:48)  ok
+C181499     TCA6408A               Extend    2 placed  free    13914 (2026-12-24T22:23)  ok
+C140277     TCA9555                Extend    1 placed  free     7029 (2026-12-24T22:23)  ok
+C1855780    TCA9511A               Extend    1 placed  free     2605 (2026-12-24T22:48)  ok
+C2670383    ADS7953                Extend    1 placed  free     5193 (2026-12-24T22:14)  ok
+C5119013    25 MHz TCXO, TC32H4    Extend    1 placed  free     8336 (2026-12-24T22:14)  ok
+C5179998    25 MHz VCXO, SX3V      Extend    1 placed  free     2867 (2026-12-24T22:14)  ok
+C5203597    80 MHz 1.8 V           Extend    1 placed  free     1848 (2026-12-24T22:14)  ok
+
+problems:
+none
+
+short of stock for 2 boards:
+none

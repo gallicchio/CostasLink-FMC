@@ -1,0 +1,15 @@
+CostasLink-FMC rev B: IMPEDANCE TABLE
+
+Stack-up JLC08161H-7628 (1.6028 mm). Impedance control +-10%. All sizes in mm. For a pair, the gap is between its two lines.
+
+layer          kind                       width   gap    reference                          target    length
+1 (F.Cu)       pair                       0.15    0.15   layer 2 (In1.Cu)                   100 ohm   152, in 16 nets
+1 (F.Cu)       single, ground beside it   0.3     0.25   layer 2 (In1.Cu)                   50 ohm    317, in 48 nets
+3 (In2.Cu)     pair                       0.12    0.2    layers 2 and 4 (In1.Cu, In3.Cu)    100 ohm   346, in 4 nets
+6 (In5.Cu)     pair                       0.12    0.2    layers 5 and 7 (In4.Cu, In6.Cu)    100 ohm   74, in 1 nets
+8 (B.Cu)       pair                       0.15    0.15   layer 7 (In6.Cu)                   100 ohm   461, in 16 nets
+8 (B.Cu)       single, ground beside it   0.3     0.25   layer 7 (In6.Cu)                   50 ohm    10, in 4 nets
+
+Only the nets counted here are controlled; other lines of the same widths are not.
+If your calculation asks for another width or gap, please ask before you change it: the lines were solved as drawn.
+The pads of J1300 and J1350 and the open windows in the inner planes under them are solved too: please leave them as drawn.

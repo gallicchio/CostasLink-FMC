@@ -1,0 +1,27 @@
+CostasLink-FMC rev B: THE 2 ANTENNA JACKS OF A BOARD (J1300 and J1350), BOUGHT AND SOLDERED BY HAND
+
+BUY
+- Amphenol RF 132322: SMA end-launch jack, 0.250 inch square flange, for a 0.062 inch board, gold on brass. The number
+   is complete as it stands. Nothing else fits for certain: the pads and the planes under them were solved for this
+   one.
+- 4 for 2 boards, and 2 more for accidents: 6.
+
+BEFORE THE FIRST ONE
+- Bring the board up first (docs/BRINGUP.md sections 0 and 1). A board that does not start needs no jacks yet. PA_EN
+   stays low until TX OUT has its jack and a load.
+- Look along the edge: no burr where a jack goes. The jack's slot is 1.73 mm and the board 1.45 to 1.70: it slides on
+   without force.
+
+EACH JACK: five joints
+1. No power. Push the jack on until its flange stands flat against the board's edge, the pin in the middle of the
+   centre pad. A gap there is a longer ground path and costs match at 6 GHz.
+2. Tack one ground leg on the top. Look again: flush, square, the pin on its pad. Then the second leg on the top and
+   both on the bottom.
+3. The ground pads run straight into the planes, so they draw much heat: a broad tip, 350 to 380 C (an estimate),
+   flux, and better still a board warmed from below to 100 C. Solder must flow along the leg and wet the pad, not sit
+   on it as a ball.
+4. The centre pin last, with little solder: a thin fillet along the pin. A blob there is capacitance; the gap to the
+   ground beside it is 1.27 mm.
+
+AFTER
+- An ohmmeter from the pin to the shell: no short at either jack. All five joints whole under a magnifier.

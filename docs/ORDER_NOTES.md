@@ -1,5 +1,7 @@
 # Ordering rev B from JLCPCB: the options to set
 
+**Rev B is a potential release since 2026-12-26: kept as a release that can be ordered as it is; further work on time transfer goes on beside it and must not change these files in place.** Its order files are frozen in `mfg/revB-potential-release-2026-12-26/`, and the git tag `revB-potential-release-2026-12-26` marks the commit that has them with the board, the schematic and the gateware they belong to. `main` keeps rev B's `hardware/`, `gen/` and `mfg/`, so on the day of the order `python3 mfg/make_release.py` writes `mfg/release/` again from the same board, with that day's stock. The next revision's board is made on a branch of its own, `revC`, in its own work tree, and its order files go to `mfg/release_revC/`.
+
 The release (`python3 mfg/make_release.py`, or `tools/final_checks.py` which runs it) writes the Gerbers and drill
 files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release/`, and copies this file there.
 Beside them, from JLCPCB's own records of each part (`mfg/release_checks.py`): `FOOTPRINT_CHECK.txt` (their land

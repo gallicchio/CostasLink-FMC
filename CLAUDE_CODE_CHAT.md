@@ -3329,3 +3329,18 @@ Answer (Claude Opus 5.6):
 - **A second fault, found on the way:** the `.bin` had Vivado's byte order, which the kernel's loader for the Zynq-7000 refuses. `build.tcl` turns the bytes round now; the file equals the one of AMD's bootgen
   but for one empty word at its end.
 - **sudo with a password:** the variable CLFMC_SUDO. `test_board.py` has a thirtieth test for it, against stand-ins for ssh and sudo.
+
+## Prompt 127 (2026-12-26, morning, Jason's words, logged from the session that plans his projects)
+
+> Think about doing better time transfer on the Costas FMC board. I thought that I'd order these quickly, but it doesn't look like I will. I'd rather mark the current version as a potential release, but then make whatever
+> changes are necessary in the schematic and PCB and gateware and firmware to turn these into not only amazing QPV boards, but state of the art wireless two-way time transfer boards too, for 10 MHz, 125 MHz, 1 PPS, IRIG-B,
+> distributed time stamping, distributed timed outputs, etc. Take advantage of everything you've learned in the last few days and week working on the other timing-specific boards (RabbitEars, ECP5-white-rabbit, DroneChirp) to
+> design improvements into this Costas FMC board. Give me options for everything from small tweaks to major redesign: how much work, how expensive to order, what it would gain.
+
+That session's brief for this round: facts and options only; the schematic, the board, the gateware and the firmware stay as they are until he has chosen.
+
+Answer (Claude Opus 5.6), the first part:
+- **Rev B is a potential release:** the tag `revB-potential-release-2026-12-26`. `mfg/release/` is not in git, so a tag alone would not have kept the order files: they are frozen in
+  `mfg/revB-potential-release-2026-12-26/`, with their sums (`sha256sum -c SHA256SUMS` there). They are the files made on 2026-12-24 at 22:49; `hardware/`, `gen/` and `mfg/` have not changed since that commit
+  (a8b2ff8). Only the paragraph at the top of ORDER_NOTES.md is new. The loose Gerbers are left out: they are the zip's, byte for byte.
+- **The next revision's board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`.** `main` keeps rev B's board. Gateware for rev B may go on in `main`: it is no part of the order.
