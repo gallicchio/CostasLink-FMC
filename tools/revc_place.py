@@ -43,7 +43,7 @@ CHIPS = {
     "U1615": (T - 10.8, 34.575, (180,), "F", 0), "C1616": (T - 7.13, 34.25, (180, 0), "F", 0),
     "C1617": (T - 8.0, 20.25, (180, 0), "F", 0), "C1618": (T - 8.0, 48.25, (180, 0), "F", 0),
     # the station clock, front: the oscillator and its buffer
-    "Y1510": (172.6, 34.3, ANY, "F", 0.6), "U1520": (179.8, 34.7, (270,), "F", 0),
+    "Y1510": (173.0, 33.9, (0,), "F", 0), "U1520": (179.8, 34.7, (270,), "F", 0),
     "C351": (199.5, 18.5, ANY, "B", 5),
     "U1500": (170.6, 24.6, ANY, "F", 3), "U1501": (171.0, 42.5, ANY, "F", 3),
     # the buffer's two pairs of blocks side by side under their pins, so that each pair leaves as a pair
@@ -62,6 +62,7 @@ CHIPS = {
     # north pocket, between the TX and ANT lines: the mixer, its LO pins to the south. South pocket: the tone's switch
     "U1720": (T - 6.2, 27.0, (180,), "F", 1.0), "U1683": (T - 5.6, 39.6, ANY, "F", 1.5),
     "U1721": (T - 12.5, 24.5, ANY, "B", 4), "U1693": (T - 14.5, 34.3, ANY, "B", 3), "U1692": (172.6, 39.5, ANY, "FB", 5),
+    "C1687": (T - 9.9, 38.9, (0, 180), "F", 1.5),                  # beside the switch's pin, lying: standing, it shut in the pin next to it
     # the tone's gate and its supply, back
     "U1670": (T - 9.0, 40.5, ANY, "B", 3), "U1660": (T - 17.0, 42.0, ANY, "B", 5),
     "U1682": (T - 16.0, 33.0, ANY, "FB", 9), "U1684": (T - 16.0, 36.0, ANY, "FB", 9), "U1681": (T - 16.0, 39.0, ANY, "FB", 9),
@@ -78,7 +79,7 @@ CHIPS = {
     # OUT0 back to IN2
     "R1640": (41.6, 37.0, ANY, "FB", 5), "U1640": (43.0, 36.5, ANY, "FB", 7), "U1641": (45.0, 38.0, ANY, "FB", 9),
     # control
-    "U1203": (150.0, 26.0, ANY, "FB", 40), "U1204": (145.0, 26.0, ANY, "FB", 40),
+    "U1203": (150.0, 26.0, ANY, "FB", 40), "U1204": (178.0, 50.5, ANY, "FB", 9),
     "U1690": (153.0, 7.0, ANY, "B", 5), "U1691": (147.0, 62.0, ANY, "B", 5),
 }
 # a bypass capacitor's chip pin(s), nearest first
@@ -98,7 +99,7 @@ SERVES = {"C1500": ["U1500.1"], "C1505": ["U1500.9"], "C1506": ["U1500.10"], "C1
 for _k in range(1600, 1608):
     SERVES["C%d" % _k] = ["U%d.%s" % (_k, "5" if _k == 1600 else "8")]
 # a part on a line between far ends: the pad that must be near, and what may be far (weight)
-NEAR = {"C1721": ["U1720.15"], "C1722": ["U1720.14"], "C1723": ["U1720.2"], "C1724": ["U1720.3"], "R1722": ["U1670.29"], "R1723": ["U1670.28"],
+NEAR = {"R1530": ["U1530.7"], "R1531": ["U1530.6"], "R1532": ["U1535.21"], "C1721": ["U1720.15"], "C1722": ["U1720.14"], "C1723": ["U1720.2"], "C1724": ["U1720.3"], "R1722": ["U1670.29"], "R1723": ["U1670.28"],
         "R1725": ["U1720.11"], "R1726": ["U1720.10"], "C1728": ["U1720.11"], "C1729": ["U1720.10"], "R1724": ["U1720.8"], "R1730": ["U1720.5"],
         "R1729": ["U1720.1"], "C1730": ["U1721.4"], "C1731": ["U1721.5"], "C1687": ["U1683.2"], "C1720": ["R1720.2"], "FB1590": ["C1590.1"], "R106": ["U1682.1"],
         "C1670": ["U1670.3"], "C1671": ["U1670.6"], "FB1510": ["C1510.1"], "R1515": ["U1520.6"], "R1507": ["U1501.7"], "C1507": ["U1501.7"], "C1672": ["U1670.4"], "R1671": ["U1670.30"], "R1670": ["U1670.31"],
@@ -333,13 +334,21 @@ def shut(ref, side, rot, x, y):
 place = {}
 
 
+def air(ref):
+    """Room kept round a part's courtyard, for tracks and vias: a chip that may move, and a small part that is not a bypass and serves no pin."""
+    if ref in CHIPS:
+        return 0.25 if CHIPS[ref][4] else -0.03
+    return 0.3 if ref not in SERVES and ref not in NEAR and ref not in SAME_FACE else -0.03
+
+
 def fits(ref, side, rot, x, y, ignore_keep=False):
     g = shp[ref]["geo"][side + str(rot)]
     th = any(p[7] for p in g["pads"])
     a, b, c, d = g["box"]
+    e0 = air(ref)
     if x + c > T + 0.01 and "EndLaunch" not in shp[ref]["fp"]:
         return False
-    if not ignore_keep and crt[side][rect(x + a + .03, y + b + .03, x + c - .03, y + d - .03)].any():
+    if not ignore_keep and crt[side][rect(x + a - e0, y + b - e0, x + c + e0, y + d + e0)].any():
         return False
     for num, px, py, a, b, c, d, t in g["pads"]:
         n = nid(shp[ref]["pins"].get(num) or "nc:%s.%s" % (ref, num))

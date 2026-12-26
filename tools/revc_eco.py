@@ -235,6 +235,13 @@ def strip(out):
                     n = new_net(r, p.GetNumber())
                     p.SetNet(code(n) if n else code(""))
             f.SetValue(MODEL[r]["value"])
+    x0, y0, x1, y1 = F.REVC_GND_CUT
+    for t in list(b.GetTracks()):
+        if t.GetNetname() == "GND" and t.GetLayer() in (pcbnew.B_Cu, pcbnew.F_Cu):
+            c = t.GetPosition() if t.GetClass() == "PCB_VIA" else t.GetBoundingBox().GetCenter()
+            if x0 <= mm(c.x) - OX <= x1 and y0 <= mm(c.y) - OY <= y1 and (t.GetClass() == "PCB_VIA" or t.GetLayer() == pcbnew.B_Cu):
+                b.Delete(t)
+                removed += 1
     print("tracks and vias taken up: %d" % removed)
     b.Save(out)
 

@@ -222,5 +222,8 @@ Made while he was away (Prompt 134). Each can be turned round; the last column s
 |---|---|---|
 | The pair to GBTCLK0 runs on In2, not In5 | both layers have a way without a via between the ends; the router's shorter one is on In2 | a new route |
 | Its two legs change names at C1524 and C1525, so the carrier sees 250 MHz inverted | no crossing, so no four more vias; 2 ns, the same at every start | four vias in a 191 mm pair |
+| SI_P and SI_N change names at the buffer's input | the oscillator's pins stand mirrored to the buffer's, and a crossing would cost four vias. Every clock of the board comes out of that buffer, so no edge moves against another | four vias in a 3 mm pair |
+| The two small expanders stand away from the clock parts, and the transmit reference's three multiplexers about 13 mm south of where they were first wanted | over the transmit bus their lines could not cross | a new placement and route |
+| Two ground stitching vias beside R611 are gone | its two pads need a way out each | R611 elsewhere |
 | The net REF_RX of rev B is laid again | its old track enclosed R611's pad, which now joins the new multiplexer U1607. It is a synthesizer's reference, not in the QPV fast path | R611 or U1607 placed elsewhere, and a new route |
 | CAL_ON and the Si549's bus stay undriven until the program has read "rev C" | on a rev B card a comparator drives those pins | none sensible: two outputs could fight |

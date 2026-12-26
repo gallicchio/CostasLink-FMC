@@ -31,7 +31,8 @@ import floorplan as F                                                   # noqa: 
 
 
 # parts whose named pad is rightly the farther one from the pin, with the reason
-BY_DESIGN = {"C742": "its supply pad is at pin 24's via, in the pocket at the modulator's north-west corner; the pin itself "
+BY_DESIGN = {"R1604": "a select line's pull-down: a level",
+             "C742": "its supply pad is at pin 24's via, in the pocket at the modulator's north-west corner; the pin itself "
                      "is over the middle of the capacitor",
              "C522": "its supply pad is at the via that feeds pin 10 and the two output chokes (0.4 mm from it, on the back); "
                      "its ground pad is toward the chip's paddle"}
@@ -97,7 +98,7 @@ def main():
     sides = {}
     for fp in board.GetFootprints():
         ref = fp.GetReference()
-        if ref in in_cells or ref[:1] not in "CR" or len([p for p in fp.Pads() if p.GetNumber()]) != 2 or fp.IsDNP():
+        if ref in in_cells or ref in BY_DESIGN or ref[:1] not in "CR" or len([p for p in fp.Pads() if p.GetNumber()]) != 2 or fp.IsDNP():
             continue
         pp = pads(ref)
         gnd = [q for q in pp if q[1] == "GND"]

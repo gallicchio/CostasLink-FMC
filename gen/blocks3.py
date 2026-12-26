@@ -88,8 +88,9 @@ def station_clock(c):
     c.add("Y1510", lib.ic("si549"), VDD="3V3_SI", GND="GND", OE="3V3_SI", SCL="SI_SCL", SDA="SI_SDA", **{"CLK+": "SI_P", "CLK-": "SI_N"})
     c.pair("SI", "SI_P", "SI_N")
     c.two("R1515", R("100R"), "SI_P", "SI_N")
-    # the buffer. Input 1 takes the VCXO, terminated and biased as at U640 (blocks2.clocks)
-    c.add("U1520", lib.ic("lmk1d1204"), VDD="3V3_ST", GND="GND", IN_SEL="ST_SEL_B", IN0_P="SI_P", IN0_N="SI_N", IN1_P="ST_IN1",
+    # the buffer. The oscillator's legs change names here: its pin order is the mirror of the buffer's, and a crossing would cost four vias. Every
+    # clock of the board comes out of this buffer, so nothing on it can tell. Input 1 takes the VCXO, terminated and biased as at U640 (blocks2.clocks)
+    c.add("U1520", lib.ic("lmk1d1204"), VDD="3V3_ST", GND="GND", IN_SEL="ST_SEL_B", IN0_P="SI_N", IN0_N="SI_P", IN1_P="ST_IN1",
           IN1_N="ST_VREF", VAC_REF="ST_VREF", OUT0_P="GBT_P", OUT0_N="GBT_N", OUT1_P="STF_P", OUT1_N="STF_N", OUT2_P="STT_P", OUT2_N="STT_N",
           OUT3_P="STX_P", OUT3_N="STX_N")
     c.pair("STX", "STX_P", "STX_N")

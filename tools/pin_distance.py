@@ -66,6 +66,14 @@ FAR = {
     r"^D121[1-4]$|^R121\d$": "the LEDs and their resistors, at the board's edge",
     r"^R1402$": "the fan's tachometer pull-up, for a probe (nothing on the module reads it): beside the fan eFuse's "
                 "enable pull-up, the header's pins and the DC jack's leaving no room within 6 mm (Prompt 63)",
+    r"^C351$": "rev C's 47 uF against ringing at the DC jack: the first free place for its 9.5 x 7 mm is on the tongue; its own "
+               "0.3 ohm does the damping (docs/REVC_PLAN.md section 7)",
+    r"^R1632$": "the 330 ohm that lets the CLK and PPS jacks into IN4 stands at IN4, so that the input's line has no branch",
+    r"^R404$": "rev C: LOOP_HOLD's pull-down, 4.7 kohm at the loop's switch: a level",
+    r"^R660$": "a select line's 100 kohm to ground: a level",
+    r"^R611$": "the 33 ohm of the receive reference: rev C's multiplexer U1607 found its first free place 10 mm from it, 0.06 ns of line "
+               "against an edge of about 1 ns",
+    r"^R41[0-9]$": "100 ohm in a chip select's line, which is quiet but for its two edges",
 }
 
 
@@ -84,6 +92,8 @@ STATIC = {
 # node was the one net of build/trialY2 no rip-up could join. It is in its synthesizer's cell now.) One net is over
 # and is named in LINES with what is to be done about it, not covered by the limit.
 LINES = {
+    r"^INJ_LINE$": "the calibration tone's 50 ohm line from its switch to the 1 kohm at the receiver's input",
+    r"^TONE_PAD$": "the 51 ohm node between the tone's pad and its switch: 5 to 6 mm of a 50 ohm line",
     r"^CLK[01]_LINE$": "a reference clock's line from its driver's 68.1 ohm to the clock buffer's 10 nF",
     r"^REF_[RT]X$": "a reference's line from its 33 ohm at the oscillator to the synthesizer's capacitor",
     r"^LED\d_A$": "an LED and its resistor, the resistor at the pin that drives it",
