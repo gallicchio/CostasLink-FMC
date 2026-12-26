@@ -3,7 +3,7 @@
 // Pads 0, 1: two address lines of the board's own DDR4 chip on the PL side, which stays in reset, deselected, its clock enable low. Pads 2, 3: two pins of the EMPTY connector J5, those of the card's
 // OUT0 and OUT1. All four rest until register 818 switches them on. Never load this with anything in J5. No SFP pin is here.
 `default_nettype none
-module nocard_top (input wire clk125_p, clk125_n, si570_p, si570_n, inout wire [3:0] pad, output wire mem_cs_n, mem_cke, output wire [7:0] led);
+module nocard_top #(parameter PER = 4) (input wire clk125_p, clk125_n, si570_p, si570_n, inout wire [3:0] pad, output wire mem_cs_n, mem_cke, output wire [7:0] led);
     wire c125_i, c125, fb1, m500, m100, lock1, clk5, clk, bclk, rstn;
     IBUFDS u_c125 (.I(clk125_p), .IB(clk125_n), .O(c125_i)); BUFG u_c125g (.I(c125_i), .O(c125));
     MMCME4_BASE #(.CLKIN1_PERIOD(8.0), .DIVCLK_DIVIDE(1), .CLKFBOUT_MULT_F(12.0), .CLKOUT0_DIVIDE_F(3.0), .CLKOUT1_DIVIDE(15), .BANDWIDTH("HIGH")) u_mm1 (.CLKIN1(c125), .CLKFBIN(fb1), .CLKFBOUT(fb1),
@@ -21,7 +21,7 @@ module nocard_top (input wire clk125_p, clk125_n, si570_p, si570_n, inout wire [
         .M_AXI_REG_wready(wready), .M_AXI_REG_bresp(bresp), .M_AXI_REG_bvalid(bvalid), .M_AXI_REG_bready(bready), .M_AXI_REG_araddr(araddr), .M_AXI_REG_arprot(), .M_AXI_REG_arvalid(arvalid),
         .M_AXI_REG_arready(arready), .M_AXI_REG_rdata(rdata), .M_AXI_REG_rresp(rresp), .M_AXI_REG_rvalid(rvalid), .M_AXI_REG_rready(rready));
     wire [3:0] back, pads_on; wire [31:0] bits; wire [35:0] tap; wire second_s;
-    nocard_core u_all (.bclk(bclk), .rstn(rstn), .awaddr(awaddr[15:0]), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
+    nocard_core #(.PER(PER)) u_all (.bclk(bclk), .rstn(rstn), .awaddr(awaddr[15:0]), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
         .bready(bready), .araddr(araddr[15:0]), .arvalid(arvalid), .arready(arready), .rdata(rdata), .rresp(rresp), .rvalid(rvalid), .rready(rready), .clk5(clk5), .clk(clk), .free_clk(free_clk),
         .step_clk(step_clk), .locked({1'b1, lock2, lock1}), .pad_in(back), .bits(bits), .tap(tap), .pads_on(pads_on), .ps_go(ps_go), .ps_up(ps_up), .ps_done(ps_done), .second_s(second_s),
         .free_ev(), .step_ev());

@@ -1,5 +1,5 @@
 # build.tcl - the station's time on a ZCU102 without a card. Vivado 2022.1, with a licence for the xczu9eg:
-#   vivado -mode batch -source gateware/timing/nocard/build.tcl -tclargs [build folder, default build/zcu102_timing/vivado]
+#   vivado -mode batch -source gateware/timing/nocard/build.tcl -tclargs [build folder, default build/zcu102_timing/vivado] [taps looked at in a CARRY8: 4, or 8 for clfmc_zcu102_timing_per8.bit]
 # Everything stays in the build folder's parent, build/zcu102_timing: nothing goes to build/out.
 set here [file dirname [file normalize [info script]]]
 set up   [file dirname $here]
@@ -37,12 +37,14 @@ save_bd_design
 generate_target all [get_files ps.bd]
 add_files -norecurse [make_wrapper -files [get_files ps.bd] -top]
 # ---- ours
-set rtl [concat [glob $up/rtl/*.v] $up/../bringup/rtl/cdc.v $here/nocard_core.v $here/ser_usp.v]
+set rtl [concat [glob $up/rtl/*.v] $up/../bringup/rtl/cdc.v $here/nocard_core.v]
 add_files -norecurse [concat $rtl $here/nocard_top.v]
 set_property file_type SystemVerilog [get_files $rtl]
 add_files -fileset constrs_1 -norecurse [list $here/nocard.xdc $here/nocard_late.tcl]
 set_property used_in_synthesis false [get_files nocard_late.tcl]
 set_property top nocard_top [current_fileset]
+set per [expr {[llength $argv] > 1 ? [lindex $argv 1] : 4}]
+set_property generic PER=$per [current_fileset]
 update_compile_order -fileset sources_1
 launch_runs synth_1 -jobs 4
 wait_on_run synth_1
@@ -52,7 +54,7 @@ launch_runs impl_1 -to_step write_bitstream -jobs 4
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] != "100%"} { error "implementation failed" }
 open_run impl_1
-set out [file dirname $bdir]/clfmc_zcu102_timing
+set out [file dirname $bdir]/clfmc_zcu102_timing[expr {$per == 4 ? "" : "_per$per"}]
 report_timing_summary -file $out.timing.rpt
 report_utilization -hierarchical -file $out.use.rpt
 report_cdc -details -file $out.cdc.rpt

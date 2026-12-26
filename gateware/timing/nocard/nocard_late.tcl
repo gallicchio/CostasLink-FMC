@@ -12,6 +12,7 @@ set_false_path -from $fre -to $st
 set_false_path -from $stp -to $st
 set_false_path -to [get_pins -hierarchical -filter {NAME =~ *sy_reg[0]/D || NAME =~ *u_pl/s1_reg*/D}]
 # One column of slices a line; a carry's four registers in its own slice (the letters B, D, F, H carry CO[1], [3], [5], [7]). It crosses one border of clock regions, not two
+set per [expr {[llength $lines] / 448}]
 set y0 124
 set k 0
 foreach x {80 84 88 92} {
@@ -19,7 +20,10 @@ foreach x {80 84 88 92} {
     for {set g 0} {$g < 112} {incr g} {
         set s SLICE_X${x}Y[expr {$y0 + $g}]
         set_property LOC $s [get_cells "$c/c\[$g\].u"]
-        foreach b {0 1 2 3} l {BFF DFF FFF HFF} { set f [get_cells "$c/c\[$g\].t\[$b\].r_reg\[[expr {4 * $g + $b}]\]"]; set_property BEL $l $f; set_property LOC $s $f }
+        for {set b 0} {$b < $per} {incr b} {
+            set f [get_cells "$c/c\[$g\].t\[$b\].r_reg\[[expr {$per * $g + $b}]\]"]
+            set_property BEL [lindex {AFF BFF CFF DFF EFF FFF GFF HFF} [expr {($b + 1) * 8 / $per - 1}]] $f; set_property LOC $s $f
+        }
     }
     incr k
 }

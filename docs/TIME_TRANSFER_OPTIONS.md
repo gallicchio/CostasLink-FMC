@@ -226,7 +226,7 @@ From the work on sections 2, 4 and 9 and on `gateware/timing/`. Computed or read
   - The same change parts the outputs from the transmitter's inhibit, which rev C wants anyway: a clock output must not stop because the transmitter is off.
   - Take them from OUT0 to OUT3. OUT4 and OUT5 are not there on connector J4 of a ZCU102.
 - **The second clock needs none:** GBTCLK0 (D4, D5) is open on this card. It ends on a transceiver's clock pins on both ZCU102 connectors (J5: 229; J4: 130) and both ZC706 ones, and nowhere on a ZedBoard (D, `build/fmc_carriers.json`). The ZCU102's nets there are named with a second `_C`: a
-  capacitor on the carrier, so check who has it before adding one. How the FPGA's logic gets it: the pins' own buffer and a transceiver's clock buffer, no transceiver needed (from memory of AMD's guide).
+  capacitor on the carrier, so check who has it before adding one. How the FPGA's logic gets it: the pins' own buffer and a transceiver's clock buffer, no transceiver needed (built in Vivado for J5 on 2026-12-26, also with the MMCM that makes the timing core's 500 MHz fed from it: no rule broken, timing met; not run, and what jitter that way adds is not known).
   Which clock goes where: the steered 250 MHz on GBTCLK0 serves White Rabbit in the cages. The logic then has its clean clock through that pin too, and H4/H5 can keep the VCXO. The other way round the timing core has the plain way in. **Advised: the 250 MHz on both** (the clock buffer U640 has three outputs
   unused), and the VCXO only where the fast link needs it, or on U640's second input as now.
 - **The three that are needed:** the Si549's two bus lines, straight from the FPGA (the card's own I2C runs through the processor and is too slow to steer by, and the serial bus is full while the carrier loop runs), and the line that turns transmit and receive.
@@ -283,3 +283,27 @@ Free of parts and their courtyards, in the board's own coordinates (mm, the boar
 - **The simulated board** (`gateware/bringup/sim/`) reads KiCad's netlist, but its chips are models: a new chip needs one, or it does nothing there (the 3 x 3 mm amplifier's doubled output pins stopped the first run). Run `tb/test_board.py` after the schematic is drawn: it finds a crossed select line before the order.
 - **The list for this route:** HANDOFF.md, "For the next revision", and the same phrase in DESIGN_NOTES.md. Still open of it: 100 ohm at each output of U402 and U403, 47 uF of electrolytic beside C350, a divider at the OVLO pins of U1301 and U1351, U651 beside U650, the three vias under C745, a switched and
   terminated injection at the receive end (section 9.1 wants the same place), node A's capacitor at the 6.8 nH's pad.
+
+### 10.5 Which revision is it: how gateware and program learn it, and what they do when they cannot
+
+Rev C changes three lines (`docs/REVC_PLAN.md` on its branch): CLK1_M2C_N becomes the Si549's bus clock, LA11_P its data, LA20_N becomes TX_ON. LA20_N low is rest on both cards, but **rev B's program holds it high most of the time** (LOOP_HOLD high rests the fallback loop, `clfmc.py`), and that is "transmit" on rev C.
+LA11_P is driven by the converter on rev B: a bus master that pulls it low there works against an output.
+
+**Three witnesses, none of which needs a new part:**
+
+| witness | rev B | rev C | no card | who reads it |
+|---|---|---|---|---|
+| **G3, the strap** | low: 1 kohm to ground (R101) | high, **if rev C pulls the bus clock up to VADJ on the FMC's side of its shifter** (4.7 kohm; the FPGA pad's own pull-down is some ten times weaker) | low: the pad's own pull-down | the gateware, before it drives anything |
+| **the EEPROM's part number** | "CostasLink-FMC rev B" | must say "rev C" (`tools/fru_image.py`) | does not answer | the program, over the carrier's I2C. On a ZCU102 it is always written: with a blank one the carrier leaves VADJ off |
+| **U1202 P17** | high: nothing on it but the expander's own pull-up | low: LOOP_HOLD_M with its 10 kohm to ground (R404) | does not answer | the program, before it makes P17 an output |
+
+**The gateware** (`gateware/timing/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all three lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
+Only when both agree does it drive: LOOP_HOLD for "B", TX_ON and the bus for "C". **Until then it drives none of the three and holds TX_ENABLE low.** A loose card or a VADJ that comes late looks like "B or none", which then disagrees with the letter: the program asks for a second look.
+
+**The program:** reads the EEPROM first, then the strap, then P17.
+- All agree: it writes the letter and goes on.
+- The EEPROM is blank or unreadable: it says so and offers the reading steps only. `--card-rev C` by hand lets the receiver, the clocks and the bus run, if the strap agrees; **it does not transmit before the EEPROM is written.**
+- Two disagree: it stops, names both, drives nothing. There is no switch to overrule the strap.
+
+**What this asks of rev C:** the pull-up on G3's FMC side, to VADJ itself and not to a rail that comes up later; the same on LA11_P; "rev C" in the EEPROM's image; LOOP_HOLD_M's 10 kohm kept; a pull-down on TX_ON at the card.
+**And of rev B's gateware and program:** neither knows of rev C. The bitstreams made until today must not be used with a rev C card. TX_ENABLE would still keep the transmitter off, but the switch would stand on transmit. The program's look at the EEPROM must go into `clfmc.py` before the first rev C card exists. Not done yet.

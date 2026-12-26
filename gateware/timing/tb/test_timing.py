@@ -146,6 +146,19 @@ def t_seconds_border():
         assert s.ps.max() < 1e9 and s.ps.min() >= 0
         near += int((s.ps < 1e6).sum() + (s.ps > 0.999e9).sum())
     assert near > 20 and s.sec.max() > s0, near
+    # and one edge a second, walked over the border by 3 ns at a time
+    pads(m, 1)
+    m.wr(0x800, 2)
+    shift = None
+    for ns in range(-120, 60, 3):
+        m.out(0, "wave", period=1_000_000, high=100, start=ns % 1_000_000), m.wait(1000)
+        m.wait((125_000 + 62_500 - m.now()[1]) % 125_000 // 125)                       # the middle of a second
+        truth(m, 2), m.flush(), m.wait(1000)
+        s, e = Stamps([int(v, 16) for v in m.l.ask("f 10").split()]), truth(m, 2)
+        assert len(s) == 1 and len(e[0]) == 1, (ns, len(s), len(e[0]))
+        d = (s.sec[0] - e[0][0]) * 1e9 + s.ps[0] - e[1][0]
+        shift = round(d / 1e9) if shift is None else shift
+        assert abs(d - shift * 1e9) < 60, (ns, s.sec[0], s.ps[0], e)
 
 
 def t_stepped_clock():
@@ -178,6 +191,19 @@ def t_memory():
     assert m.rd(0x64) > 0
     m.wr(0x804, 97), m.wait(5), m.flush()
     assert len(m.stamps(100, 50)) == 100 and m.rd(0x64) == 0
+
+
+def t_fast():
+    """Edges every 4 ns, twice as many as the stamper takes: what it gives is still right (the memory takes one in 56 ns)."""
+    m = bench()
+    m.inputs(1), m.wr(0x804, 97), m.calibrate(1, 13, 200)
+    m.out(0, "same", same=0x33), m.wr(0x818, 1), m.wr(0x800, 2), m.wait(5)
+    s = m.stamps(300, 20)
+    p = s.ps % 4000
+    assert np.ptp((p - p[0] + 2000) % 4000) < 1, np.ptp((p - p[0] + 2000) % 4000)
+    m.out(0, "same", same=0x0F), m.wait(5)
+    s = m.stamps(300, 20)
+    assert np.ptp((s.ps % 8000 - s.ps[0] % 8000 + 4000) % 8000) < 1 and np.diff(s.tick).max() < 9, np.diff(s.tick)[:10]
 
 
 def pads(m, on=15):
@@ -254,9 +280,11 @@ def t_edges():
         d = got - w
         d -= round(d.mean() / 1e9) * 1e9                                          # whole seconds: see `off`
         assert np.abs(d).max() < 0.2, d
+    m.wait((125_000 + 30_000 - m.now()[1]) % 125_000 // 125)                        # well inside a second: a late one of the same second must go at once, not when the second is over
     s, _ = m.now()
     m.edge(0, s - 1, 0, 1), m.edge(0, s, 10, 1), m.wait(3)
-    assert m.edges_done(0)["late"] >= 1 and m.edges_done(0)["sent"] == 16
+    x = m.edges_done(0)
+    assert m.now()[0] == s and x == {"sent": 16, "late": 2, "waiting": 0}, x
 
 
 FRAME = 100
@@ -334,6 +362,15 @@ def t_irig_loop():
     m.wr(0x340, 0), m.wait(3500)
     x = m.irig_read()
     assert x["locked"] and x["frames"] > e0
+    # nothing but marks: no frame is taken from that
+    m.wr(0x300, 0), m.out(0, "wave", period=10_000, high=8_000), m.wait(2500)
+    n, e = m.irig_read()["frames"], m.irig_read()["errors"]
+    m.wait(4000)
+    y = m.irig_read()
+    assert y["frames"] == n and not y["locked"] and y["errors"] > e + 100, (n, e, y)
+    m.out(0, "irig"), m.irig_send(m.now()[0] + 2, 2027, 45, 7, 8, 9, 5), m.wait(5500)
+    x = m.irig_read()
+    assert x["locked"] and x["frames"] > n and (x["yy"], x["ddd"], x["hh"], x["mm"]) == (27, 45, 7, 8), x
     # the code stops: no lock, and the count of errors says so
     m.wr(0x300, 0), m.wait(300)
     y = m.irig_read()
