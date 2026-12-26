@@ -3354,7 +3354,7 @@ The second part, the options, is a draft for him: `docs/TIME_TRANSFER_OPTIONS.md
 - `mfg/cost_estimate.py` asked JLCPCB again at 08:04: $1,742 to $1,876. The TLV3801 is back (1,035 free, 35 two days before), the ADL5380 has 17 free (3 before); the balun HHM1907B1 still 6, the resistor array YC124 31.
   `docs/ORDER_NOTES.md` keeps the figures of 2026-12-24; the release asks again on the day of the order.
 
-## Prompt 128 (2026-12-26, morning, from the session that plans Jason's projects; it says he has not chosen among the options yet)
+## Prompt 128 (2026-12-26, morning, from the session that plans Jason's projects; he had not chosen among the options yet)
 
 > Start your ranking's item 1, which every option needs and no order depends on: the time stamper with its calibration, timed edges on the outputs, 10 MHz, 1 PPS, and IRIG-B in and out, for the ZCU102 first. [...] Simulate and
 > test each block before any hardware; say for each what the testbench shows and what it cannot. Then try it on a bare ZCU102 when one is free [...] Measure what the options table only guesses: a stamp's spread and linearity
@@ -3370,3 +3370,12 @@ Answer (Claude Opus 5.6), the second part first: `docs/TIME_TRANSFER_OPTIONS.md`
   and fits in D. 2 to 5 ps from day to day (G), not 1 to 3: the transmitter still needs the loopback.
 - **The steps hold,** on rev B too, 0.3 to 0.5 ms each. Two carriers show no bend; the marks are still needed, but only to half a nanosecond.
 
+## Prompt 129 (2026-12-26, about 08:57, Jason's words, logged from the session that plans his projects)
+
+> Do your Costas plan, including Draw rev C as option D. I love option D. Nothing is plugged into any FMC connector. They are all empty.
+
+What that session made of it: rev C is drawn as option D by a second agent, on the branch `revC` in its own work tree, order files in `mfg/release_revC/`. The calibration tone of section 9.1 goes in as parts that can be left off. This `main` goes on with the
+timing gateware and its test on a ZCU102. The FMC pins of a bare ZCU102 may be driven; the look with the weak pulls stays.
+
+Answer (Claude Opus 5.6): notes for rev C are section 10 of `docs/TIME_TRANSFER_OPTIONS.md`. Three pins are needed, not four, and no jack is lost for them: the flip-flops take their data from the lines of outputs that exist, the Si549's bus takes CLK1_M2C_N (held low on
+rev B beside the ADC's clock) and LOOP_HOLD (which can go to an expander), the T/R line the ADC's lowest bit.

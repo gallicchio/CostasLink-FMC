@@ -1,6 +1,6 @@
 # Better time transfer on this card: the options
 
-A draft of 2026-12-26 (Prompt 127), for Jason to choose from. **Nothing here is decided, and nothing on the board has been changed for it.** The gateware that every option needs is being written since (`gateware/timing/`). Rev B stays a potential release
+A draft of 2026-12-26 (Prompt 127), for Jason to choose from. **He chose option D the same day (Prompt 129): it is drawn as rev C on the branch `revC`; notes for it are in section 10.** Rev B's board is not changed for it. The gateware that every option needs is being written since (`gateware/timing/`). Rev B stays a potential release
 (`mfg/revB-potential-release-2026-12-26/`). The scheme and the simulations behind the numbers are in [`TIME_TRANSFER.md`](TIME_TRANSFER.md), called TT below.
 
 Every number is marked: **M** measured, **S** simulated, **C** computed, **D** a fact of the design (netlist, data sheet, pin map), **G** a guess. No card of rev B exists, so nothing marked M was measured on one.
@@ -214,3 +214,72 @@ the feed point against the station's clock: the receiver's delay and its oscilla
 - **To see a reflection, step over more carriers.** Two points make a line. All 21 multiples of 25 MHz from 5.25 to 5.75 GHz give the echo's place to 2 ns (0.6 m) without doubt up to 40 ns, in about 10 ms of steps (C). On rev B each of them comes back to its phase, the divider being 1.
 - **Not looked at:** whether the antennas and the radio rules allow each of these carriers. 5.25 to 5.725 GHz has other rules than 5.725 to 5.875.
 - **First test, without a radio:** rev A or B with a cable and an attenuator: step a thousand times, and look at how the angle repeats on each carrier.
+
+## 10. Notes for rev C (option D)
+
+From the work on sections 2, 4 and 9 and on `gateware/timing/`. Computed or read from the netlist and the pin map unless marked. Nothing here has been drawn or tried.
+
+### 10.1 Pins: three are needed, and three can be had without losing a jack
+
+- **The flip-flops need none.** Their data can be the lines of outputs that exist: the FPGA already puts any pattern on them (10, 125 MHz, 1 pps; `out_chan.v`). The line goes to the 5 V driver as today, and to the flip-flop's D.
+  - **A trap:** the 5 V driver must then be switched off by itself. At 125 MHz it would lose some 0.8 W. Today all six drivers hang on `TX_INH` together (`gen/blocks2.py`, IN- of each LMG1025). Give each of these lines a switch of its own, off at rest.
+  - The same change parts the outputs from the transmitter's inhibit, which rev C wants anyway: a clock output must not stop because the transmitter is off.
+  - Take them from OUT0 to OUT3. OUT4 and OUT5 are not there on connector J4 of a ZCU102.
+- **The second clock needs none:** GBTCLK0 (D4, D5) is open on this card. It ends on a transceiver's clock pins on both ZCU102 connectors (J5: 229; J4: 130) and both ZC706 ones, and nowhere on a ZedBoard (D, `build/fmc_carriers.json`). The ZCU102's nets there are named with a second `_C`: a
+  capacitor on the carrier, so check who has it before adding one. How the FPGA's logic gets it: the pins' own buffer and a transceiver's clock buffer, no transceiver needed (from memory of AMD's guide).
+  Which clock goes where: the steered 250 MHz on GBTCLK0 serves White Rabbit in the cages. The logic then has its clean clock through that pin too, and H4/H5 can keep the VCXO. The other way round the timing core has the plain way in. **Advised: the 250 MHz on both** (the clock buffer U640 has three outputs
+  unused), and the VCXO only where the fast link needs it, or on U640's second input as now.
+- **The three that are needed:** the Si549's two bus lines, straight from the FPGA (the card's own I2C runs through the processor and is too slow to steer by, and the serial bus is full while the carrier loop runs), and the line that turns transmit and receive.
+
+| free it, best first | how many | what it costs |
+|---|---|---|
+| **CLK1_M2C_N** (G3; ZCU102 J5 ball R8, J4 P9; ZC706 U27, AD28; ZedBoard C19) | 1 | nothing: the card holds it low beside the ADC's clock on the P leg. Every carrier has it on an ordinary pin. It is the ADC clock's partner on the carrier, so only a slow edge may go there: the bus's clock with a series resistor, not the T/R line. By the FMC's convention the pin is an input of the carrier |
+| **LOOP_HOLD** (LA20_N) | 1 | nothing: the fallback loop's integrator may be reset from the expander. U1202 has P16 and P17 free. The fallback loop stays |
+| **ADC_D4** (LA11_P), the lowest bit | 1 | 7 bits of 8. For a phase that stands still with no noise at half of full scale: 0.4 ps at the worst place instead of 0.2 (C). Noise spreads it |
+| IN3 (LA16, a pair) | 2 | one jack, the slow one |
+| ADC_D5 with D4 | 1 more | 6 bits: 0.9 ps the same way |
+
+- So: the bus on CLK1_M2C_N and LA20_N, T/R on LA11_P. **Not the pins of LA30 to LA33:** J4 has none of them.
+- P16 is what section 9.1 wanted for the tone's gate. With LOOP_HOLD on P17 both fit.
+
+### 10.2 What the timing gateware asks of the board
+
+- **The pin map is free.** Any LA pin will do for an input or an output on a ZCU102: all are in its fast banks, with the serializer and the fine delay. The delay lines sit in the middle of the chip whatever the pin. A new map is a new constraint file (`gen/fmc_pins.py` writes it) and one line per name in
+  `gateware/timing/zcu102/zcu_time_top.v`.
+- **250 MHz as the station's clock is a parameter there:** `REF_NS` 4.0, `REF_MULT` 4, `REF_DIV` 2. Better than today's 25 MHz times 60.
+- **No length matching for the flip-flops' data.** The gateware moves the edge in steps of 1 ns and of a few ps, and finds the middle of the 4 ns by looking where the flip-flop's output jumps. **For that the flip-flop's output must come back to an input of the FPGA**, on the card, once at least.
+- **Put the watching tap behind the last driver, at the jack** (section 4, C.5), and make it switchable, off at rest. A tap from each remade output into IN2 through a small switch would watch them all in turn.
+- **After every new lock the FPGA's 125 MHz stands on either of two edges of the 250.** That is harmless while a remade output is watched: a stamp of it says which. It is another reason for the tap.
+- **D is 1.8 V, single-ended.** A CML or ECL flip-flop needs its other data input at the middle of that (0.9 V) and its D within its own range: pad or shift it, and give D and the threshold the same supply so that they move together.
+- **Clear the flip-flops' power-up:** what the clean outputs do before the FPGA is loaded should be "low" by pull-downs, as `must_rest_low` checks for the other lines.
+- **The Si549 at 3.3 V has a 3.3 V bus**, the FMC 1.8 V: two shifted lines. The node uses the part with 3.3 V and LVDS out, 110 mA at most; its library has the footprint and the symbol (ECP5-white-rabbit, `gen/lib.py`, `gen/library.py`, `docs/PARTS.md`).
+- **The tone's gate and both flip-flops want the same 250 MHz with the fewest parts between.** What they share drops out, what they do not is drift. One fan-out beside the oscillator, then a pair to each.
+
+### 10.3 Room, on rev B's board
+
+Free of parts and their courtyards, in the board's own coordinates (mm, the board spans 24.9 to 193.1 by 24.9 to 93.5). **Tracks, planes and the shield's places were not looked at.**
+
+| where | front | back | good for |
+|---|---|---|---|
+| x 60 to 84, y 26 to 36, at the top edge above the TCXO (79, 39.5) and the reference switch U660 (81, 41; back) | 24 x 10 | 12 x 10 at (62, 32) | **the Si549 (7 x 5), its regulator and the fan-out.** The TCXO's and REF IN's lines end here already |
+| x 123 to 135, y 26 to 36, beside the transmit synthesizer U520 (143.5, 39) | 12 x 10 | the same | the divider for the synthesizers; a clean output's flip-flop and driver |
+| x 26 to 40, y 32 to 78, over the FMC connector | 14 x 46 | the connector | slow parts only: every LA line passes below. An expander, shifters |
+| near the receive jack: (174, 84) on the back, a circle of 4.8 mm at (184, 92.5) on the front | small | 12 x 10 | the tone's gate and pad, beside R801 (184, 86.1) |
+| (95, 73) and (119, 78) | - | 12 x 10 each | regulators |
+
+- **New jacks are the real question:** the two rows of vertical SMAs (x 63 to 143, y 47.5 and 63.5) are full, and so are the right edge's launches (y 31, 45, 73.5, 87.5). T/R wants three jacks, the clean outputs two or three.
+  The first candidate for a clean output is the top edge between x 60 and 84.
+- Growing the board in the middle costs the fast path 0.34 ns for 48 mm (C). At the right-hand end behind the launches it costs nothing there.
+
+### 10.4 Traps in the scripts
+
+- **`mfg/make_release.py` writes to `mfg/release/`** (OUT, line 49), and `tools/final_checks.py`, `tools/trial_checks.py`, `tools/check_order_notes.py` and `mfg/cost_estimate.py` know that folder too. For rev C it must be `mfg/release_revC/`: change it in one place that they all read, first of all. `BI.REV` in
+  `gen/board_info.py` is in every file name.
+- **A new work tree has no `build/`:** it is not in git. `build/fmc_carriers.json` (the carriers' pins, which the pin map reads), `build/board_input.json` and `build/net_loads.json` must be made or copied. Copy, do not link: a script run in one tree would write into the other.
+- **`tools/hand_repair.py` belongs to the copper of `build/d2r6` alone,** and `tools/variant_3x3.py` and `variant_more.py` to that board after it. After a new route none of them may run. The 3 x 3 mm amplifier, the 3 dB pad (R836 to R838) and R1306 are in the model and the floorplan since commit 3c69f5c.
+  **The amplifiers' hand-laid copper and the keep-outs under the jacks' bodies are only in those two scripts:** carry them over as planned copper and as keep-outs before the route. Compare rev C's netlist with rev B's, part by part, before the first route.
+- **`gen/floorplan.py` CELLS are placed by hand** and hold absolute places. A part added in one is not moved out of the way by anything.
+- **A route takes about 3 hours** at this size. Run the planning-only board first (`COSTASLINK_PLANNED=1`, HANDOFF "Rebuild").
+- **The simulated board** (`gateware/bringup/sim/`) reads KiCad's netlist, but its chips are models: a new chip needs one, or it does nothing there (the 3 x 3 mm amplifier's doubled output pins stopped the first run). Run `tb/test_board.py` after the schematic is drawn: it finds a crossed select line before the order.
+- **The list for this route:** HANDOFF.md, "For the next revision", and the same phrase in DESIGN_NOTES.md. Still open of it: 100 ohm at each output of U402 and U403, 47 uF of electrolytic beside C350, a divider at the OVLO pins of U1301 and U1351, U651 beside U650, the three vias under C745, a switched and
+  terminated injection at the receive end (section 9.1 wants the same place), node A's capacitor at the 6.8 nH's pad.
