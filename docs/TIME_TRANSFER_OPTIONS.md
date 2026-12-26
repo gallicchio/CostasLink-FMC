@@ -1,6 +1,6 @@
 # Better time transfer on this card: the options
 
-A draft of 2026-12-26 (Prompt 127), for Jason to choose from. **Nothing here is decided, and nothing on the board, in the gateware or in the firmware has been changed for it.** Rev B stays a potential release
+A draft of 2026-12-26 (Prompt 127), for Jason to choose from. **Nothing here is decided, and nothing on the board has been changed for it.** The gateware that every option needs is being written since (`gateware/timing/`). Rev B stays a potential release
 (`mfg/revB-potential-release-2026-12-26/`). The scheme and the simulations behind the numbers are in [`TIME_TRANSFER.md`](TIME_TRANSFER.md), called TT below.
 
 Every number is marked: **M** measured, **S** simulated, **C** computed, **D** a fact of the design (netlist, data sheet, pin map), **G** a guess. No card of rev B exists, so nothing marked M was measured on one.
@@ -115,6 +115,7 @@ in a second (G, TT 9).
 - **The VCXO stays** for the fast link: its loop, its synthesizer and the 9 to 10 ns path are not touched. For TDD the receiver's synthesizer can be switched to the Si549. The received carrier's angle against the station's time is then what the ADC reads, every 0.8 us.
 - **The pins are the difficulty.** The Si549's bus takes two and the flip-flops' data at least two. Candidates: the lowest two of the ADC's eight bits, IN3, or the free transceiver pair DP0, which could carry both patterns to the flip-flops. To settle before the schematic.
 - **Room is the other one.** No shield cans fitted for want of it (DESIGN_NOTES 19.3). The board may grow only beside the fast path: 48 mm put into the middle cost 0.34 ns a board (C, IO_OPTIONS).
+- **A calibration tone** for the receiver fits here: section 9.1.
 - **A variant by parts:** without the Si549 and the flip-flops the same board is option C.
 
 ### E. The major redesign
@@ -170,3 +171,46 @@ So D would stand level with the best published accuracy over the air, some 30 ti
 | the output driver's drift, also the MX1025D's that stands in for it | OUT0 to IN2 by a cable, warm and cold |
 | the Si549's noise while it is written to all the time | the node, once it is built |
 | RabbitEars beside this receiver | one module sending in a cage, the card's error count against its own carrier |
+
+## 9. Two additions, checked against the netlist, the floorplan and the data sheets (2026-12-26)
+
+### 9.1 A calibration tone into the receiver, as radio telescopes have it
+
+**The idea.** A comb made from the station's 250 MHz has lines at 5.25 and 5.75 GHz, the carriers of option D. Fed in at the antenna, a line passes the whole receiver beside the other station's signal. The difference of the two phases is then the arrival at
+the feed point against the station's clock: the receiver's delay and its oscillator's phase are in both, and drop out.
+
+**Verdict: it holds, for D and E, and rev B already has the place to feed it in. The gain is smaller than hoped: 2 to 5 ps carried over from day to day (G), not 1 to 3.** Within a run it takes away the receiver's half of a module's 1 to 3 ps/°C.
+
+- **One flip-flop does not make these lines.** Clocked at 250 MHz it toggles at 125 MHz, a square wave with odd multiples only: 5.25 GHz is its 42nd and 5.75 its 46th, both nothing. What does: the 250 MHz itself, square, through a fast gate. The carriers
+  are its 21st and 23rd multiples, both odd (C).
+- **The gate must be fast.** The lines for one side into 50 ohm (C, edges taken as Gaussian): CML with 35 ps edges and 0.4 V, -30 and -32 dBm. ECL with 110 to 150 ps and 0.8 V, -42 to -60 and -47 to -68 dBm, and there the line's phase hangs on the edge's shape. So a 35 ps part.
+- **The feed point exists.** R801, 1 kohm, joins the self-test line to the receiver's input, -26 dB. It sits 9 mm from the jack, behind the DC block. The stretch between is left out of the calibration: some 50 ps of passive line, about 0.01 ps/°C (G). A coupler at the jack
+  itself would gain nothing more.
+- **The level.** -30 dBm less 26 is -56 at the LNA and about -24 at the mixer (32 dB from jack to demodulator). That is more than needed, and would push the decision points of a weak link. With another 25 dB of pad: -81 dBm at the LNA, -49 at the mixer. The noise is then under 0.001 ps in a
+  second (C); the noise of the receiver in its 200 MHz is -88 dBm.
+- **It falls on the mixer's zero.** The two stations run at the same rate, so the line stands still in the I/Q plane, on top of the converter's and mixer's offsets. Switch it on and off some times a second and take the difference (gateware). The offsets drop out.
+- **Off:** the gate stands still, so there is no line but what couples round it: 40 dB down or better (G), -121 dBm at the LNA, 33 dB under the noise. It is off during position verification. Its state is the program's to set and the log's to keep.
+- **The pin:** P16 of the expander U1202 is free (`gen/blocks2.py`). A change takes some 72 us on the I2C bus: enough for this gate.
+- **The room:** beside R801 a circle of 4.8 mm radius holds no pad on the front, and one of 11 mm radius near the jack none on the back (C, from the board file; tracks not looked at). The gate and its pad fit. The 250 MHz must come from the middle of the board, 14 cm: 0.05 to 0.1 ps/°C (G).
+- **What it moves and does not remove.** The clock's way to the gate and the gate's own delay (about 0.5 ps/°C for ECL, G) take the receiver's place. The transmitter's delay is still found only by the loopback: the tap R775, the switch U780, R801. In two bands that needs the
+  receiver tuned to the transmitter's carrier for a moment, so a pause of the link; in turns on one carrier the pause is there. That path is also the leak that caps the isolation (DESIGN_NOTES, "The self-test path caps the isolation").
+- **It is section E's coupler.** E had "a coupler that feeds a tone at the antenna's plane into the receiver". This says how the tone is made and gated, and that R801 is the coupler. It moves from E into D for about a gate, a pad, a regulator and a line: some $5 to $10 a card (G).
+- **Rev B cannot have it:** no 250 MHz on the card. A wire from outside onto R801 would try the idea: a signal generator locked to the station at 5.8 GHz and -30 dBm does the same as one line of the comb.
+
+### 9.2 Both stations step together between carriers
+
+**The idea.** On one carrier at a time, each way in turn, both stations step from 5.25 to 5.75 GHz and back. The difference of the two carriers' phases is a delay over 500 MHz of span.
+
+**Verdict: it holds, in gateware and program only, on rev B too. Two corrections: two carriers do not show a bend, and the marks are still needed, but only to half a nanosecond.**
+
+- **The phase comes back.** 5.25 and 5.75 GHz are 210 and 230 times the 25 MHz at the phase detector: whole-number settings, and the reference divider is 1 on rev B. Each edge of the reference is a whole number of carrier cycles, so a lock always ends on the same phase (C). Two things move it a little: the
+  charge pump's offset, which goes with the tuning voltage, and heat. So the program must name the oscillator's band itself (`VAS_SHDN` = 1), or the chip may pick another band each time, with another voltage. How well it comes back is not measured (G: a few ps).
+- **In option D the reference is divided** (250 MHz by 2 and by 5). The dividers run on through a step, so a run is consistent. After a new start only carriers on multiples of 250 MHz are safe; the ones between can be off by tenths of a cycle.
+- **A step takes 0.3 to 0.5 ms** (C): two or three words on the serial bus to each synthesizer with the select over I2C, 0.1 to 0.2 ms; the chip's choice of its band, 10 periods of 50 kHz, 0.2 ms, which the program saves by naming the band; the loop, 80 kHz wide, 50 to 60 us to a thousandth of a radian.
+  The receive loop stands still meanwhile; the VCXO need not move, as the receiver's carrier is a multiple of it too. Driven by the program as it is, with each word over the kernel's I2C, a few ms (G). Ten steps a second cost little of the link's time.
+- **What it names.** In the two-way difference 500 MHz of span repeats every 1 ns, and a degree of error is 2.8 ps (C). A half cycle of the carrier is 87 to 95 ps. So the cycle is named if the phase between the two carriers is known to 15 degrees. The marks have to say only which nanosecond: 65 to
+  200 ps are good enough for that. The filters' and amplifiers' own delay between the carriers is in it, and must be calibrated once per module by a cable.
+- **What it is for.** On one carrier in turns the marks already came out right in simulation, as the path is the same both ways (S). So this is a second witness there, not a need. In two bands at once it would help more, and there it cannot be done: each way has its own carrier.
+- **To see a reflection, step over more carriers.** Two points make a line. All 21 multiples of 25 MHz from 5.25 to 5.75 GHz give the echo's place to 2 ns (0.6 m) without doubt up to 40 ns, in about 10 ms of steps (C). On rev B each of them comes back to its phase, the divider being 1.
+- **Not looked at:** whether the antennas and the radio rules allow each of these carriers. 5.25 to 5.725 GHz has other rules than 5.725 to 5.875.
+- **First test, without a radio:** rev A or B with a cable and an attenuator: step a thousand times, and look at how the angle repeats on each carrier.

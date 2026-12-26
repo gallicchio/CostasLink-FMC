@@ -1,0 +1,64 @@
+/* timing_io.c - the small program on the board, for the timing core's registers. One command a line on standard input, one line back. Addresses and values hexadecimal, counts decimal.
+ *   r OFF [N]   read N registers from OFF on      R OFF N   the same register N times      w OFF VAL   write      s US   wait
+ *   f N         up to N stamps from the memory, three words each (oldest first; it ends where the memory is empty)
+ *   h K N       K = {input, table or histogram}: N entries of the calibration's memory
+ *   timing_io BASE       It ends when its input ends, and rests the pads (register 818) then. The simulator (tb/tsim.cpp) compiles the commands in. */
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+uint32_t rd(uint32_t off);
+void wr(uint32_t off, uint32_t val);
+void wait_us(unsigned us);
+
+void io_line(char *line, FILE *out) {
+    char *save = 0, *op = strtok_r(line, " \r\n", &save), *t;
+    unsigned long a, n, k, have;
+    if (!op) { fprintf(out, "ok\n"); return; }
+#define HEX ((t = strtok_r(0, " \r\n", &save)) ? strtoul(t, 0, 16) : 0)
+#define DEC(d) ((t = strtok_r(0, " \r\n", &save)) ? strtoul(t, 0, 10) : (d))
+    switch (op[0]) {
+    case 'r': case 'R':
+        a = HEX; n = DEC(1);
+        for (k = 0; k < n; k++) fprintf(out, k ? " %x" : "%x", rd((uint32_t)(a + (op[0] == 'r' ? 4 * k : 0))));
+        break;
+    case 'w': a = HEX; n = HEX; wr((uint32_t)a, (uint32_t)n); fprintf(out, "ok"); break;
+    case 's': wait_us((unsigned)DEC(0)); fprintf(out, "ok"); break;
+    case 'f':
+        n = DEC(1); have = rd(0x60);
+        if (n > have) n = have;
+        for (k = 0; k < n; k++) { uint32_t x = rd(0x68), y = rd(0x6C), z = rd(0x70); fprintf(out, "%x %x %x ", x, y, z); }
+        break;
+    case 'h':
+        a = HEX; n = DEC(1);
+        for (k = 0; k < n; k++) { wr(0x4C, (uint32_t)(a << 10 | k)); (void)rd(0x50); fprintf(out, "%x ", rd(0x50)); }
+        break;
+    default: fprintf(out, "bad");
+    }
+    fprintf(out, "\n");
+}
+
+#ifndef SIMULATED
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
+static volatile uint32_t *regs;
+uint32_t rd(uint32_t off) { return regs[(off & 0xFFFF) >> 2]; }
+void wr(uint32_t off, uint32_t val) { regs[(off & 0xFFFF) >> 2] = val; __sync_synchronize(); }
+void wait_us(unsigned us) { struct timespec a; a.tv_sec = us / 1000000; a.tv_nsec = (long)(us % 1000000) * 1000; nanosleep(&a, 0); }
+int main(int argc, char **argv) {
+    static char buf[1 << 16];
+    int fd;
+    if (argc < 2) { fprintf(stderr, "usage: timing_io BASE\n"); return 2; }
+    fd = open("/dev/mem", O_RDWR | O_SYNC);
+    if (fd < 0) { perror("/dev/mem"); return 1; }
+    regs = mmap(0, 0x10000, PROT_READ | PROT_WRITE, MAP_SHARED, fd, (off_t)strtoul(argv[1], 0, 16));
+    if (regs == MAP_FAILED) { perror("mmap"); return 1; }
+    if (rd(0) != 0x54494D45u) { fprintf(stderr, "register 0 is %08x: this is not the timing bitstream\n", rd(0)); return 1; }
+    printf("timing_io 1\n"); fflush(stdout);
+    while (fgets(buf, sizeof buf, stdin)) { io_line(buf, stdout); fflush(stdout); }
+    wr(0x818, 0);
+    return 0;
+}
+#endif

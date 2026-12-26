@@ -3353,3 +3353,20 @@ The second part, the options, is a draft for him: `docs/TIME_TRANSFER_OPTIONS.md
 - **A fault found in TIME_TRANSFER.md 2.3 and mended:** the transmit attenuator cannot silence a slot of 10 to 20 us, because it hangs on the carrier loop's bus and its select address on I2C.
 - `mfg/cost_estimate.py` asked JLCPCB again at 08:04: $1,742 to $1,876. The TLV3801 is back (1,035 free, 35 two days before), the ADL5380 has 17 free (3 before); the balun HHM1907B1 still 6, the resistor array YC124 31.
   `docs/ORDER_NOTES.md` keeps the figures of 2026-12-24; the release asks again on the day of the order.
+
+## Prompt 128 (2026-12-26, morning, from the session that plans Jason's projects; it says he has not chosen among the options yet)
+
+> Start your ranking's item 1, which every option needs and no order depends on: the time stamper with its calibration, timed edges on the outputs, 10 MHz, 1 PPS, and IRIG-B in and out, for the ZCU102 first. [...] Simulate and
+> test each block before any hardware; say for each what the testbench shows and what it cannot. Then try it on a bare ZCU102 when one is free [...] Measure what the options table only guesses: a stamp's spread and linearity
+> (code density, one pulse on two inputs), the timed edges' step and jitter as far as the bare board allows. Say what stays unmeasured without the card.
+
+> Check two additions of mine against the netlist and the floorplan [...] a. A calibration tone at the antenna jack, as radio telescopes inject for VLBI [...] b. In the one-carrier mode, both stations step together between two
+> carriers (5.25 and 5.75 GHz), each carrier going both ways. [...]
+
+Its rules for this round: no schematic or board change; the frozen release and its tag untouched; no push; on the board only volatile designs, no SFP line, FMC pins only after a look with the weak pull-ups and pull-downs.
+
+Answer (Claude Opus 5.6), the second part first: `docs/TIME_TRANSFER_OPTIONS.md` section 9.
+- **The tone holds,** with a correction: a flip-flop clocked by 250 MHz toggles at 125 MHz and has no line on either carrier; the 250 MHz itself through a fast gate has. R801 of rev B already is the coupler. It is section E's coupler,
+  and fits in D. 2 to 5 ps from day to day (G), not 1 to 3: the transmitter still needs the loopback.
+- **The steps hold,** on rev B too, 0.3 to 0.5 ms each. Two carriers show no bend; the marks are still needed, but only to half a nanosecond.
+

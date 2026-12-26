@@ -5,8 +5,8 @@ Start here, then read the files under "Read first".
 ## Since 2026-12-26
 
 Jason: "I'd rather mark the current version as a potential release", and then make these boards good at time transfer too (Prompt 127). Rev B's order files are frozen in `mfg/revB-potential-release-2026-12-26/` (tag of the same name): **never
-change them in place.** The next board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`. The options are in `docs/TIME_TRANSFER_OPTIONS.md`; **he has not chosen yet: change no schematic, board or
-gateware for them before he has.**
+change them in place.** The next board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`. The options are in `docs/TIME_TRANSFER_OPTIONS.md`; **he has not chosen yet: change no schematic and no
+board for them before he has.** The gateware that every option needs has been begun (Prompt 128): the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B, in `gateware/timing/` (its README says what is tested and what is not).
 
 ## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 
