@@ -3405,3 +3405,9 @@ Answer (Claude Opus 5.6): no can and no ring over the transmit and receive chain
 The check: every footprint on the board is compared with its part, the terminals taken from the maker's outline drawing and not from the land pattern (ai-pcb-design's `tools/lands/check_lands.py`). For rev C it covers every footprint, those carried
 over from rev B included, and the release candidate does not pass without it. Known beforehand: nothing has compared SMA_EndLaunch_Amphenol_132322 (J1300, J1350) or R_0805 for C4309448, and the mounting holes' pads are bare.
 A wrong land that rev B shares is reported to the coordinating session; the frozen rev B release is not touched.
+
+## Prompt 134 (2026-12-26, about 11:26, Jason's words, passed on by the session that plans his projects; on branch revC)
+
+> I'll be away for a few hours. All Claude sessions will need to use their best judgements to keep making progress. Tell this to the other agents too.
+
+Answer (Claude Opus 5.6): choices that are reasonable to make are made, and written in `docs/REVC_PLAN.md`, "Decisions Jason can reverse", each with what the other way would cost. The limits stay: no push, no order, no hardware, no cans over the two chains.

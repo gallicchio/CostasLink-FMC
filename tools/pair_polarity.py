@@ -13,6 +13,8 @@ row 12.)
 The documented swaps:
   - the comparators (TLV3801): the signal is on IN- and the threshold on IN+, so OUT- is high when the signal is above
     the threshold, and OUT- goes to the pair's P pin (gen/blocks2.py comparators(), Prompt 41; DESIGN_NOTES.md 18.3).
+  - GBTCLK (rev C): the legs change names at C1524 and C1525, because the buffer's pin order is the mirror of the connector's and
+    a crossing would cost four vias. The carrier sees the 250 MHz inverted, 2 ns, a constant (docs/REVC_PLAN.md section 7).
 """
 import os
 import re
@@ -25,6 +27,7 @@ import build_model as BM                                                # noqa: 
 CONNECTOR = "J101"
 # chip type -> the pin a pair's P leg is meant to reach, where it is not the chip's positive pin
 SWAPS = {"TLV3801": ("OUT-", "OUT+")}
+TURNED = {"GBTCLK"}                      # pairs whose two legs both land on the other pin, on purpose
 
 
 def main():
@@ -86,7 +89,7 @@ def main():
                 ok = name == (sw[0] if want > 0 else sw[1])
             else:
                 s_ = sign(name)
-                ok = s_ == 0 or s_ == want
+                ok = s_ == 0 or s_ == (-want if b in TURNED else want)
             if not ok:
                 wrong.append("%s.%s" % (r, name))
         bad += bool(wrong)

@@ -141,7 +141,7 @@ def strip(out):
             continue
         pp = pads_of[net]
         want = [("" if (r == "J350" or r not in MODEL) else new_net(r, p.GetNumber())) for r, p in pp]
-        if all(w == net for w in want):
+        if all(w == net for w in want) and net not in F.REVC_RIP:
             continue
         items = by_net.get(net, [])
         left = [w for w in want if w]

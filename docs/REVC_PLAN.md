@@ -212,4 +212,15 @@ Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` an
 
 **Things moved for it.** C351, the 47 uF against ringing at the DC jack, stands on the tongue's back, about 25 mm from C350: the first free place for a part of 9.5 x 7 mm. Its own 0.3 ohm does the damping and swamps the track.
 
-**The FPGA's second clock** runs 190 mm to GBTCLK0 on In5 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.
+**The FPGA's second clock** runs 191 mm to GBTCLK0 on In2 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.
+
+## Decisions Jason can reverse
+
+Made while he was away (Prompt 134). Each can be turned round; the last column says what that costs.
+
+| decision | why | the other way |
+|---|---|---|
+| The pair to GBTCLK0 runs on In2, not In5 | both layers have a way without a via between the ends; the router's shorter one is on In2 | a new route |
+| Its two legs change names at C1524 and C1525, so the carrier sees 250 MHz inverted | no crossing, so no four more vias; 2 ns, the same at every start | four vias in a 191 mm pair |
+| The net REF_RX of rev B is laid again | its old track enclosed R611's pad, which now joins the new multiplexer U1607. It is a synthesizer's reference, not in the QPV fast path | R611 or U1607 placed elsewhere, and a new route |
+| CAL_ON and the Si549's bus stay undriven until the program has read "rev C" | on a rev B card a comparator drives those pins | none sensible: two outputs could fight |

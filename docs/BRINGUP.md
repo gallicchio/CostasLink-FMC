@@ -98,17 +98,17 @@ the jack and locks out above about 17.5 V (DESIGN_NOTES.md 1.1a, 14, 19.12).
 ## 2. On a carrier
 
 **Mount it first, the far end on its own standoffs** (DESIGN_NOTES.md 19.2 row 26). The first 76.5 mm of the module
-stand on the carrier, on the FMC's four M2.5 standoffs. The other 91.5 mm reach past the carrier's edge and carry the
-radio, both antenna jacks, REF IN, REF OUT, seven of the thirteen input and output jacks, the DC jack and the fan
-header. Held only at the connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
+stand on the carrier, on the FMC's four M2.5 standoffs. The other 136.5 mm reach past the carrier's edge and carry the
+radio, both antenna jacks, REF IN, REF OUT, six of the twelve input and output jacks, the DC jack and the fan
+header, and beyond x 168 rev C's tongue, 45 mm long, with the station clock, its two jacks and the T/R switch's three. Held only at the connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
 
 - **One flat base plate under both** (acrylic, plywood or aluminium, larger than the carrier and the module together).
   The carrier stands on it on its own feet or standoffs, screwed down through its mounting holes.
-- **Three M2.5 standoffs from the module's overhang to the plate.** H5 and H6 are 3.5 mm in from the far edge and
+- **Five M2.5 standoffs from the module's overhang to the plate.** Rev C's two are H8 and H9 on the tongue, 20 mm from its end. H5 and H6 are 3.5 mm in from the far edge and
   42.5 mm apart: H5 between TX OUT and REF IN, H6 between REF OUT and RX IN. H7 is in the middle of the overhang
   (Prompt 85), at (104.5, 50.5) in the table below: south of OUT4's and OUT5's jacks, 39 mm past the FMC's holes. They are 2.7 mm, plated and
-  grounded, like the FMC's four, so the same screws and standoffs fit all seven. Nothing stands within 3.2 mm of either
-  on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all seven holes,
+  grounded, like the FMC's four, so the same screws and standoffs fit all nine. Nothing stands within 3.2 mm of either
+  on either face, so a hex standoff of up to 5 mm across flats fits (its corners reach 2.9 mm). Round all nine holes,
   on both faces, no copper but ground within 3.2 mm of the centre (a DRC rule), so a standoff's corner, a screw's head
   or a washer up to 6 mm bears on solder mask over ground or bare board, never over another net.
 - **The standoff's length is measured, not assumed**: the height of the module's underside above the plate at its far
@@ -121,7 +121,7 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
   module's ground to the carrier's through the plate as well; a plastic or wooden plate adds no second path.
 - **Tighten each SMA with the jack's body held** (a second wrench, or a hand on the board's far end), so that the
   torque stays out of the board.
-- **On the roof** the box's floor is the plate: the same three holes, the same standoffs (`docs/ROOF_AND_LAB.md`
+- **On the roof** the box's floor is the plate: the same five holes, the same standoffs (`docs/ROOF_AND_LAB.md`
   section 5).
 - **A printed holder under the jacks** (Prompt 86) can take the push of a wrench where it goes in. On the back, each
   vertical jack's 9.6 mm square holds nothing but its own five legs: the placer keeps every part off it on both
@@ -129,11 +129,11 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
   - **A boss under each jack past the carrier's edge**, about 9 mm square, standing on the board between the legs. It
     needs a pocket for each leg: 4 mm across and as deep as the legs come through (measure it; about 3 mm on a
     1.6 mm board), at the centre and at +-2.54 mm in x and y.
-  - **Posts at H5, H6 and H7**, the same height as the bosses: the holder screws on with the board.
+  - **Posts at H5 to H9**, the same height as the bosses: the holder screws on with the board.
   - **Other bare places on the back** past the carrier: a strip along the north edge, 1.0 mm wide at the narrowest
     (x 124 to 148) and 3 to 10 mm elsewhere; a band from y 50.6 to 58.7 between x 77 and 108 (the demodulator lines'
-    lane, which keeps parts off both faces); and x 100 to 108 from y 40 to 60. Along the south edge, IN2's and IN3's
-    front ends stand west of their jacks on both faces.
+    lane, which keeps parts off both faces); and x 100 to 108 from y 40 to 60. Along the south edge, IN2's
+    front end stands west of its jack on both faces.
   - The six jacks over the carrier (x 38 to 70) cannot be reached from below: the FMC's standoffs at x 65.5 hold
     them.
 
@@ -143,12 +143,14 @@ header. Held only at the connector end, a cable's pull or a wrench on a jack ben
   | | x, mm | y, mm |
   |---|---|---|
   | jacks past the carrier's edge: IN5 (J1050), IN6 (J1060) | 86, 102 | 22.5 |
-  | IN2 (J1020), IN3 (J1030), along the south edge | 87, 110 | 63.6 |
+  | IN2 (J1020), along the south edge (rev C has no IN3) | 87 | 63.6 |
+  | rev C's CLK (J1540), PPS (J1550), on the tongue | 177.5 | 20.2, 48.3 |
   | OUT3 (J1130), OUT4 (J1140), OUT5 (J1150) | 86, 102, 118 | 38.5 |
   | H7 | 104.5 | 50.5 |
   | H5, H6 | 164.5 | 13.0, 55.5 |
+  | H8, H9, on the tongue | 193 | 17.0, 51.5 |
   | the FMC's two holes nearest the overhang | 65.5 | 6.7, 63.25 |
-  | the carrier's edge, the board's far end | 76.5, 168.0 | |
+  | the carrier's edge, the main board's edge, the tongue's end | 76.5, 168.0, 213.0 | |
 
 Then power: the ZedBoard or the ZC706 first (no EEPROM needed), VADJ at 2.5 V (the ZedBoard's constraints use LVDS_25; 1.8 V only on a carrier whose constraints are written for
 it. On a ZedBoard this is the jumper VADJ SELECT, J18: look at it, and measure VADJ at C400 before anything else), the jack unplugged: the
@@ -193,7 +195,7 @@ carrier's 12 V now feeds the bus through U200.
 
 **By program** (since 2026-12-24; run against a simulated board only, `gateware/bringup/README.md`). On a ZedBoard with the bitstream of `gateware/bringup/zedboard/`:
 
-- `clfmc.py --host root@zedboard check` does the telemetry above, the expanders, the EEPROM, the converter's patterns, the threshold converters, all sixteen comparators,
+- `clfmc.py --host root@zedboard check` does the telemetry above, the expanders, the EEPROM, the converter's patterns, the threshold converters, all fifteen comparators,
   both oscillators and the receive synthesizer. It transmits nothing. It stops at the first fault and names the parts to look at.
 - `clfmc.py --host root@zedboard selftest --load`, with **a 50 ohm load on TX OUT**: the transmitter, the self-test path, both attenuators, the VCXO's gain, the carrier
   loop in the FPGA, every transmit pair, and the analog loop.

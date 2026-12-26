@@ -239,7 +239,28 @@ def read(geo, res, out):
     print("read: %d tracks, %.0f mm, %d vias; not whole: %s" % (len(T), sum(math.dist(t["a"], t["b"]) for t in T), len(V), ", ".join(bad) or "none"))
 
 
-def read_pair(res, out):
+def longer(line, more, out_, geo, layer, other):
+    """The leg with one trapezoid of 45 degree sides on its outer hand, `more` mm longer, where the layer is clear (0.2 mm); the pair's other leg is on the inner hand."""
+    h, top = more / (2 * (math.sqrt(2) - 1)), 1.0
+    near = [shape(i) for i in geo["items"] if i["l"] == layer and i["n"] not in PAIR and not i.get("zone")]
+    near += [Point(x - OX, y - OY).buffer(r) for x, y, r, n, what in geo["holes"]]
+    t = STRtree(near)
+    for k in sorted(range(1, len(line) - 2), key=lambda k: -math.dist(line[k], line[k + 1])):
+        (x0, y0), (x1, y1) = line[k], line[k + 1]
+        q = math.dist(line[k], line[k + 1])
+        ux, uy = (x1 - x0) / q, (y1 - y0) / q
+        nx, ny = -uy * out_, ux * out_
+        s_ = 1.0
+        while s_ + top + 2 * h + 1.0 < q:
+            new = [(x0 + ux * a + nx * b, y0 + uy * a + ny * b) for a, b in ((s_, 0), (s_ + h, h), (s_ + h + top, h), (s_ + 2 * h + top, 0))]
+            z = LineString(new).buffer(0.06 + 0.2)
+            if not len(t.query(z, predicate="intersects")):
+                return line[:k + 1] + new + line[k + 1:]
+            s_ += 0.5
+    sys.exit("no room to match the pair's legs")
+
+
+def read_pair(geo, res, out):
     """The centre line found, as two 0.12 mm legs 0.20 mm apart, with the breakouts at both ends."""
     best = None
     w = None
@@ -277,8 +298,14 @@ def read_pair(res, out):
             off.append((pts[k][0] + nx * m, pts[k][1] + ny * m))
         legs[name] = off
     T, V = [], []
+    geo, ends = json.load(open(geo)), {}
     for name, vx, px, pad in (("GBTCLK_N", 178.95, 178.79, (6.995, 53.935)), ("GBTCLK_P", 179.65, 179.81, (6.995, 55.205))):
-        line = [(vx, 39.10)] + legs[name] + [pad]
+        ends[name] = ([(vx, 39.10)] + legs[name] + [pad], vx, px, pad)
+    size = {n: sum(math.dist(a, b) for a, b in zip(v[0], v[0][1:])) for n, v in ends.items()}
+    a, b = sorted(size, key=size.get)
+    if size[b] - size[a] > 0.05:
+        ends[a] = (longer(ends[a][0], size[b] - size[a], 1 if a == "GBTCLK_N" else -1, geo, layer, ends[b][0]),) + ends[a][1:]
+    for name, (line, vx, px, pad) in ends.items():
         T += [{"net": name, "layer": layer, "a": a, "b": b, "w": 0.12} for a, b in zip(line, line[1:])]
         T.append({"net": name, "layer": "F.Cu", "a": (px, 38.30), "b": (vx, 39.10), "w": 0.12})
         V += [{"net": name, "at": (vx, 39.10)}, {"net": name, "at": pad}]
@@ -292,6 +319,6 @@ if __name__ == "__main__":
     if a[0] == "prep":
         prep(a[1], a[2], "--pairs" in sys.argv)
     elif "--pairs" in sys.argv:
-        read_pair(a[2], a[3])
+        read_pair(a[1], a[2], a[3])
     else:
         read(*a[1:4])

@@ -2,7 +2,7 @@
 
 This page is for collaborators who will connect single-photon detectors, Pockels-cell drivers and other instruments
 to a CostasLink-FMC module. It describes the circuits of version 1 (option D+2 of `docs/IO_OPTIONS.md`, chosen in
-Prompt 83): seven single-threshold inputs and six single-ended outputs, on a board 168 mm long. Most of the likely
+Prompt 83) as rev C has them: six single-threshold inputs (rev B had a seventh, IN3) and six single-ended outputs, on a board 213 mm long. Most of the likely
 answers to the questions at the end only change a part's value at assembly, with no new layout.
 
 Sources: the circuit is `gen/blocks2.py` (`front_end()`, `outputs()`). The reasons are in `docs/DESIGN_NOTES.md`
@@ -11,11 +11,11 @@ it says otherwise.
 
 | | inputs | outputs |
 |---|---|---|
-| on every carrier site | IN0, IN1, IN2 (the 1 pps by convention), IN3 | OUT0 to OUT3 |
+| on every carrier site | IN0, IN1, IN2 (the 1 pps by convention) | OUT0 to OUT3 |
 | not on ZCU102 J4 (its silkscreen says so) | IN4, IN5, IN6 | OUT4, OUT5 |
 | in the fast path (nearest the connector) | IN0, IN1 | OUT0 to OUT3 |
 
-## Seven single-threshold inputs (IN0 to IN6)
+## Six single-threshold inputs (IN0 to IN2, IN4 to IN6)
 
 | | as fitted |
 |---|---|
@@ -29,7 +29,7 @@ it says otherwise.
 | hysteresis | 20 mV at the jack (50 ohm), set by a resistor. The gateware can also ignore an input for a set time after each edge |
 | delay, comparator alone | 225 ps; 5 ps of change with overdrive from 20 to 100 mV |
 | narrowest pulse seen | 240 ps at the comparator; the board's input filtering is not yet measured |
-| a differential source | IN0 and IN1, IN4 and IN5, or IN2 and IN3 can be joined from software into one input with 100 ohm across the pair |
+| a differential source | IN0 and IN1, or IN4 and IN5, can be joined from software into one input with 100 ohm across the pair |
 
 ### What can change by fitting different parts (no new layout)
 

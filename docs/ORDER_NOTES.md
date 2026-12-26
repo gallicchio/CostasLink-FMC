@@ -58,8 +58,8 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 | what | how many | for |
 |---|---|---|
 | M2.5 x 10 mm hex standoffs, female-female, 5 mm across flats at most | 4, if the carrier's FMC site has none | the FMC's four holes (the standard's 10 mm stack) |
-| M2.5 male-female hex standoffs in a few lengths (5, 6, 8, 10 mm), and M2.5 washers | enough to build three posts of the measured length | the overhang's three holes (H5, H6 at the far edge, H7 in the middle) to the base plate: the length depends on the carrier |
-| M2.5 x 5 or 6 mm screws, pan or socket head | 14 | the seven holes, top and bottom |
+| M2.5 male-female hex standoffs in a few lengths (5, 6, 8, 10 mm), and M2.5 washers | enough to build five posts of the measured length | the overhang's five holes (H5, H6 at the main board's edge, H7 in the middle, H8, H9 on the tongue) to the base plate: the length depends on the carrier |
+| M2.5 x 5 or 6 mm screws, pan or socket head | 18 | the nine holes, top and bottom |
 | a flat base plate, larger than the carrier and the module | 1 per bench station | the carrier and the module's far end on one surface |
 | a 60 to 80 mm 12 V PC fan | 1 | J1400 (Prompt 63) |
 | 1 uH 1008 inductors, 0.6 A or more (FTC252012S1R0MBCA, LCSC C5832370, as L1351) | 2 or 3 spare | L1301, the transmit feed's choke, is not fitted (Prompt 108): solder one on to put DC up the transmit coax (DESIGN_NOTES 19.11) |
