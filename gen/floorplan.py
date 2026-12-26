@@ -952,7 +952,8 @@ OUTLINE = [(0.0, 0.0), (L, 0.0), (L, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[0]), (TON
            (L, W), (0.0, W)]
 VOIDS = [(L, 0.0, TONGUE_X, TONGUE_Y[0]), (L, TONGUE_Y[1], TONGUE_X, W)]      # inside the outline's box, but no board
 HOLES_TONGUE = [(TONGUE_X - 20.0, 17.0), (TONGUE_X - 20.0, 51.5)]     # for two feet: a cable's pull stays off the FMC connector
-REVC_RIP = {"TX_INH", "REF_RX", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
+REVC_RIP = {"TX_INH", "REF_RX", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL",
+             "CS_SYN_RX_N", "CS_SYN_TX_N", "CS_VCXO_N", "CS_DAC_N", "MISO_M", "CS_A0", "CMP_EN"}      # slow lines whose old vias shut in the select decoder's pins; CMP_EN runs under the clock pair's end                                   # nets laid again whole
 REVC_GND_CUT = (132.4, 44.9, 133.7, 47.7)               # two stitching vias beside R611, whose pads both need a way out now; C1224 and C1225 keep their own via
 REVC_INJ_CUT = (156.0, 30.0, 157.5, 37.6)               # ST_LINE's copper where the injection switch goes
 # where the transmit/receive switch's 50 ohm lines run on the tongue's top: no part there but their own

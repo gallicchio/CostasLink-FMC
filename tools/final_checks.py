@@ -115,6 +115,7 @@ def main():
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part, and every part placed by its pin, at that pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
     step("every part of a hand-placed cell the way round its cell says", [sys.executable, "tools/cell_pads.py", BI.PCB], tail=6)
+    step("the fast path is rev B's, copper and parts", [sys.executable, "tools/fastpath_same.py", BI.PCB], tail=6)
     step("the latency path's copper", [sys.executable, "tools/fastpath_lengths.py", BI.PCB], tail=12)
     # every pair laid as a pair: one layer set, equal vias, legs within 0.10 mm, no crossing, most of it coupled
     # (tools/pair_skew.py, which allowed 30 and 40 ps between a pair's legs, is gone with the copper it measured)

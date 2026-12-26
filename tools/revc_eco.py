@@ -444,6 +444,61 @@ def pre(src, out):
     print("pre: launches, antipads, %d pours" % len(F.REVC_POURS))
 
 
+def trim(pcb, report):
+    """Take up the tracks and vias that hang loose by KiCad's own report on this board: what the taken-up copper and the new route left. A spare pin's
+    via for a probe stays. (CONNECTIVITY_DATA's own test calls a track loose that ends on another's side, and cut two good joins.)"""
+    b, d = pcbnew.LoadBoard(pcb), json.load(open(report))
+    ids = {i["uuid"] for v in d["violations"] if v["type"] in ("via_dangling", "track_dangling") for i in v["items"] if "_SPARE" not in i["description"]}
+    hit = [t for t in b.GetTracks() if t.m_Uuid.AsString() in ids]
+    ends = {}
+    for t in b.GetTracks():
+        if t.GetClass() != "PCB_VIA":
+            ends.setdefault(t.GetNetname(), []).append(t)
+    for v in [t for t in hit if t.GetClass() == "PCB_VIA"]:              # tracks of one layer that met on the via's ring meet in its middle from now on
+        c = v.GetPosition()
+        for t in ends.get(v.GetNetname(), []):
+            if v.HitTest(t.GetStart()):
+                t.SetStart(c)
+            if v.HitTest(t.GetEnd()):
+                t.SetEnd(c)
+    hit += [t for q in ends.values() for t in q if t.GetStart() == t.GetEnd() and t not in hit]
+    # a track loose at one end that another joins part way keeps the part up to that join (2026-12-26: LE_ATT_RX was cut in two)
+    pads = {}
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            pads.setdefault(p.GetNetname(), []).append(p)
+    kept = 0
+    for t in list(hit):
+        if t.GetClass() == "PCB_VIA" or t.GetStart() == t.GetEnd():
+            continue
+        a, z, L = t.GetStart(), t.GetEnd(), t.GetLayer()
+        d = z - a
+        n2 = float(d.x) ** 2 + float(d.y) ** 2
+        us = []
+        spots = [q for o in ends.get(t.GetNetname(), []) if o.m_Uuid != t.m_Uuid and o.GetLayer() == L for q in (o.GetStart(), o.GetEnd())]
+        spots += [v.GetPosition() for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetname() == t.GetNetname()]
+        spots += [p.GetPosition() for p in pads.get(t.GetNetname(), []) if p.IsOnLayer(L)]
+        for q in spots:
+            if t.HitTest(q):
+                us.append(min(1.0, max(0.0, (float(q.x - a.x) * d.x + float(q.y - a.y) * d.y) / n2)))
+        for o in ends.get(t.GetNetname(), []):                           # and where this one's own end lies on another
+            if o.m_Uuid != t.m_Uuid and o.GetLayer() == L:
+                us += [u for u, q in ((0.0, a), (1.0, z)) if o.HitTest(q)]
+        if us and (max(us) - min(us)) ** 2 * n2 > float(nm(0.05)) ** 2 and max(us) - min(us) < 0.999:
+            lo, hi = min(us), max(us)
+            t.SetStart(pcbnew.VECTOR2I(int(a.x + lo * d.x), int(a.y + lo * d.y)))
+            t.SetEnd(pcbnew.VECTOR2I(int(a.x + hi * d.x), int(a.y + hi * d.y)))
+            hit.remove(t)
+            kept += 1
+    for t in hit:
+        b.Delete(t)
+    if hit or kept:
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        b.Save(pcb)
+    print("trim: %d loose ends taken up, %d shortened to their last join" % (len(hit), kept))
+    return 0 if hit or kept else 3
+
+
 def lay(src, routes, out):
     b = pcbnew.LoadBoard(src)
     d = json.load(open(routes))
@@ -453,6 +508,19 @@ def lay(src, routes, out):
         n += 1
     for v in d["vias"]:
         via(b, v["net"], v["at"][0] + OX, v["at"][1] + OY)
+    # an end inside a via's ring goes on to its middle: KiCad does not count a ring that a layer leaves out as joined by less
+    at = {}
+    for v in b.GetTracks():
+        if v.GetClass() == "PCB_VIA":
+            at.setdefault(v.GetNetname(), []).append((mm(v.GetPosition().x), mm(v.GetPosition().y)))
+    seen = set()
+    for t in d["tracks"]:
+        for q in (t["a"], t["b"]):
+            x, y = q[0] + OX, q[1] + OY
+            for vx, vy in at.get(t["net"], []):
+                if 0.002 < math.hypot(vx - x, vy - y) < 0.22 and (t["net"], t["layer"], x, y, vx) not in seen:
+                    seen.add((t["net"], t["layer"], x, y, vx))
+                    track(b, t["net"], b.GetLayerID(t["layer"]), (x, y), (vx, vy), t["w"])
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(out)
     print("lay: %d tracks, %d vias" % (n, len(d["vias"])))
@@ -475,4 +543,4 @@ def courts(src, out):
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if x != "--inside"]
-    {"strip": strip, "shapes": shapes, "parts": parts, "courts": courts, "pre": pre, "lay": lay}[a[0]](*a[1:])
+    sys.exit({"strip": strip, "shapes": shapes, "parts": parts, "courts": courts, "pre": pre, "lay": lay, "trim": trim}[a[0]](*a[1:]) or 0)

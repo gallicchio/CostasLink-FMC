@@ -51,6 +51,15 @@ PS = {"F.Cu": 5.94, "B.Cu": 5.94}
 PS_IN = 7.07
 GAP_FOR = {0.15: 0.15, 0.12: 0.20, 0.10: 0.10}
 LIMIT_MM = 0.10
+# Rev C's station clock: pairs of 1 to 25 mm between chips on one board, that no connector and no input sees, some with several receivers. What
+# counts is the skew at each receiver's two pins, from the driver (or its coupling capacitors): the length of each leg's own path, and 11 ps for
+# each change of layer (1.6 mm of hole at 7 ps/mm, the most it can be). The clock's crossing moves by half the skew, the same at every edge.
+# Allowed: 30 ps, a fifth of the fastest edge there (150 ps: MC100EP52, LMK1D1204). Over 8 mm the legs run together for 40 % at least, but for
+# ECK, whose three receivers stand within 13 mm.
+STATION = {"SI", "STX", "GBT", "STF", "STT", "ECK", "DIV", "CLKQ", "PPSQ", "TON"}
+STATION_PS, STATION_VIA_PS, STATION_LONG, STATION_COUPLED = 30.0, 11.0, 8.0, 0.40
+STATION_FROM = {"SI": "Y1510", "STX": "U1520", "GBT": "U1520", "STF": "U1520", "STT": "U1520", "DIV": "U1530", "CLKQ": "U1540", "PPSQ": "U1550",
+                "ECK": ("C1526", "C1527"), "TON": ("C1670", "C1671")}
 # The two LOs: each leg is the synthesizer's pin, its pull-up's pad, a series capacitor and the mixer's pin. Not coupled
 # lines (the capacitors stand 1.14 mm apart): what is asked is that the two legs' copper is the same length.
 LO_LEGS = [("LO_TX", ("RFA_N_TX", "LO_TX_P"), ("RFA_P_TX", "LO_TX_N")), ("LO_RX", ("RFA_N_RX", "LO_RX_P"), ("RFA_P_RX", "LO_RX_N"))]
@@ -125,8 +134,13 @@ def board_pads(s):
 
 
 def leg_path(segs_, vias_, pads_, a_ref, b_pred):
+    got = leg_walk(segs_, vias_, pads_, a_ref, b_pred)
+    return got and got[:2]
+
+
+def leg_walk(segs_, vias_, pads_, a_ref, b_pred):
     """The segments on the leg's path from the pad of part a_ref to the first pad b_pred accepts, and the rest (the
-    branches): (path, rest), or None when the copper does not join them. Segments are split where another's end meets
+    branches), and how many times the path changes layer: (path, rest, changes); leg_path gives the first two. None when the copper does not join them. Segments are split where another's end meets
     them part way; a via joins every layer at its centre; a pad joins the track ends on it."""
     sg = [list(t) for t in segs_]
     for _ in range(3):
@@ -200,15 +214,17 @@ def leg_path(segs_, vias_, pads_, a_ref, b_pred):
                 cnt += 1
     if hit is None:
         return None
-    on = set()
+    on, lays = set(), []
     u = hit
     while u in came:
         u, k = came[u]
         if k >= 0:
             on.add(k)
+            if not lays or lays[-1] != sg[k][0]:
+                lays.append(sg[k][0])
     path = [tuple(sg[k]) for k in sorted(on)]
     rest = [tuple(t) for k, t in enumerate(sg) if k not in on]
-    return path, rest
+    return path, rest, len(lays) - 1
 
 
 def main():
@@ -333,13 +349,31 @@ def main():
         why = []
         if crossings:
             why.append("the legs cross each other %d times" % crossings)
-        if not layers_same:
+        own = name in STATION
+        if not layers_same and not own:
             why.append("the legs are not on the same layers")
-        if P["vias"] != N["vias"]:
+        if own:
+            longest, src = 0.0, STATION_FROM[name]
+            src = src if isinstance(src, tuple) else (src, src)
+            legs = [[q[:4] + (q[4] * (1.3 if q[0] == "Y1510" else 1.0), q[5]) for q in map(tuple, pads_by_net.get(n_, []))] for n_ in (pn, nn)]   # an oblong pad's corner
+            ends = [{r for r, *_ in q if r[0] in "UC"} - set(src) or {r for r, *_ in q} - set(src) for q in legs]
+            for to in sorted(ends[0] & ends[1]) or [None]:              # None: each leg ends at its own capacitor
+                t = []
+                for n_, q, e, a_ in zip((pn, nn), legs, ends, src):
+                    got = leg_walk(segs.get(n_, []), via_at.get(n_, []), q, a_, (lambda r: r == to) if to else (lambda r: r in e))
+                    t.append(got and sum(math.dist(a, b) * PS.get(lay, PS_IN) for lay, a, b, _ in got[0]) + got[2] * STATION_VIA_PS)
+                if None in t:
+                    why.append("no path from %s to %s" % ("/".join(src), to))
+                    continue
+                print("   %s, %s to %s: %.0f and %.0f ps, %.0f ps apart" % (name, "/".join(sorted(set(src))), to or "/".join(sorted(ends[0] | ends[1])), t[0], t[1], abs(t[0] - t[1])))
+                longest = max(longest, *t)
+                if abs(t[0] - t[1]) > STATION_PS:
+                    why.append("%.0f ps between the legs at %s" % (abs(t[0] - t[1]), to or "their capacitors"))
+        if P["vias"] != N["vias"] and not own:
             why.append("%d and %d vias" % (P["vias"], N["vias"]))
-        if d > LIMIT_MM:
+        if d > LIMIT_MM and not own:
             why.append("%.2f mm between the legs" % d)
-        if frac < COUPLED_MIN:
+        if frac < (STATION_COUPLED if own and longest > STATION_LONG * PS["F.Cu"] and name != "ECK" else 0 if own else COUPLED_MIN):
             why.append("%.0f %% coupled" % (100 * frac))
         nb = beside(sp + sn, (pn, nn))
         if nb[4] / 2 > NEAR_MAX_MM:

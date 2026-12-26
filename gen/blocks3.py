@@ -33,15 +33,16 @@ def regulator_33(c, ref, b, rail, en, pg, first=True):
     c.two("C%d" % (b + 6), C("10u", "0805"), rail, "GND")
 
 
-def flipflop(c, u, b, clk, d_p, d_n, q):
+def flipflop(c, u, b, clk, d_p, d_n, q, turned=False):
     """An MC100EP52 with its clock from a pair already terminated; the outputs as LVPECL, 150 ohm to ground and 100 ohm
     across at the receiver."""
     c.add(u, lib.ic("mc100ep52"), VCC="3V3_ST", VEE="GND",
-          **{"D+": d_p, "D-": d_n, "CLK+": clk + "_P", "CLK-": clk + "_N", "Q+": q + "_P", "Q-": q + "_N"})
+          **{"D+": d_p, "D-": d_n, "CLK+": clk + "_P", "CLK-": clk + "_N", "Q+": q + ("_N" if turned else "_P"), "Q-": q + ("_P" if turned else "_N")})
     c.pair(q, q + "_P", q + "_N")
-    c.two("R%d" % b, R("150R"), q + "_P", "GND")
-    c.two("R%d" % (b + 1), R("150R"), q + "_N", "GND")
-    c.two("R%d" % (b + 2), R("100R"), q + "_P", q + "_N")
+    a, z = (q + "_N", q + "_P") if turned else (q + "_P", q + "_N")                     # Q+'s net and Q-'s
+    c.two("R%d" % b, R("150R"), a, "GND")
+    c.two("R%d" % (b + 1), R("150R"), z, "GND")
+    c.two("R%d" % (b + 2), R("100R"), a, z)
     c.two("C%d" % b, C("100n"), "3V3_ST", "GND")
 
 
@@ -93,6 +94,7 @@ def station_clock(c):
     c.add("U1520", lib.ic("lmk1d1204"), VDD="3V3_ST", GND="GND", IN_SEL="ST_SEL_B", IN0_P="SI_N", IN0_N="SI_P", IN1_P="ST_IN1",
           IN1_N="ST_VREF", VAC_REF="ST_VREF", OUT0_P="GBT_P", OUT0_N="GBT_N", OUT1_P="STF_P", OUT1_N="STF_N", OUT2_P="STT_P", OUT2_N="STT_N",
           OUT3_P="STX_P", OUT3_N="STX_N")
+    c.turned_pair("U1520", "SI", "every clock of the board comes out of this buffer")
     c.pair("STX", "STX_P", "STX_N")
     c.two("R1528", R("100R"), "STX_P", "STX_N")                    # the output not used, as its sheet prefers
     for i, (v, n) in enumerate((("100n", "3V3_ST"), ("10n", "3V3_ST"), ("100n", "ST_VREF"))):
@@ -118,8 +120,10 @@ def station_clock(c):
     c.two("R1527", R("1k"), "ECK_VB", "GND")
     c.two("C1528", C("100n"), "ECK_VB", "GND")
     # 125 MHz: divided by two. Which of its two phases it starts in does not matter at 5.25 and 5.75 GHz (REVC_PLAN.md 2)
-    flipflop(c, "U1530", 1530, "ECK", "DIV_N", "DIV_P", "DIV")
+    # its outputs change names, so that they leave in the order in which U1535 takes them: 125 MHz inverted, one of the two phases it may start in anyway
+    flipflop(c, "U1530", 1530, "ECK", "DIV_P", "DIV_N", "DIV", turned=True)
     c.divider("U1530")
+    c.turned_pair("U1530", "DIV", "125 MHz inverted: one of the two phases it may start in")
     to_logic(c, "U1535", 1535, "DIV", "DIV125_OE", {0: "ST125_TX", 1: "ST125_RO", 2: "ST125_RX"})
     for i, n in enumerate(("ST125_TX", "ST125_RO", "ST125_RX")):
         c.two("R%d" % (1580 + i), R("10k"), n, "GND")              # a defined level at the multiplexers while the rail is off
@@ -136,7 +140,9 @@ def station_clock(c):
         c.two("R%d" % (b + 4), R("499R"), n + "_DB", n + "_D")
         c.two("R%d" % (b + 5), R("200R"), "3V3_ST", n + "_D")
         c.two("R%d" % (b + 6), R("499R"), n + "_D", "GND")
-        flipflop(c, "U%d" % b, b, "ECK", n + "_D", "FF_VB", n + "Q")
+        # data on D-, and the outputs change names: the same sense, and the outputs leave in the order in which the buffer takes them
+        flipflop(c, "U%d" % b, b, "ECK", "FF_VB", n + "_D", n + "Q", turned=True)
+        c.turned_pair("U%d" % b, n + "Q", "the data is on D-: Q- is the data, and is the P leg")
     to_logic(c, "U1545", 1565, "CLKQ", "CLK_OE", {0: "CLK_JACK"}, "3V3_DRV")
     # the two jacks' drivers on a regulator of their own: 125 MHz into 50 ohm stays out of the flip-flops' supply
     regulator_33(c, "U1590", 1590, "3V3_DRV", "ST_EN", "PG_ST", first=False)

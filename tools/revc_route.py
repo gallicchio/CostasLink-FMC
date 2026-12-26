@@ -33,6 +33,8 @@ TOP_ONLY = {"ANT_CAL", "MON_TAP", "MON_LO", "MON_INN", "MON_LON", "TONE_ANT", "I
             "REFIN_JACK", "REFOUT_JACK"}
 WIDE = re.compile(r"^(CLK_JACK|PPS_JACK|TONE_\w+|INJ_TONE|MON_IN|MON_OUT\w|JACK_IN|12V_JACK|3V8_IN_\w+|3V3_SI)$")
 PAIR = ("GBTCLK_P", "GBTCLK_N")
+STATION = ("SI", "STX", "GBT", "STF", "STT", "ECK", "DIV", "CLKQ", "PPSQ", "TON")      # the station clock's own pairs: the router lays the second leg beside the first
+WHOLE = {"RX_ANT", "TX_ANT"}                                            # joined on rev B by a touch the grouping here does not see
 SUP = set(json.load(open(os.path.join(ROOT, "build", "board_input.json")))["supplies"])
 
 
@@ -134,6 +136,15 @@ def prep(geo, out, pairs):
                     L.append("keep %d %d %s" % (LAY[l], 2 * len(poly), v))
             if r["name"].startswith("relief "):
                 L.append("keep 1 %d %s" % (2 * len(poly), v))
+    # the pairs that stay (rev B's and the second clock's): a new track costs more within 0.25 mm of a leg (tools/pair_check.py allows 5 mm of it)
+    legs = {n for p in json.load(open(os.path.join(ROOT, "build", "board_input.json")))["pairs"] for n in p[1:3]}
+    old = legs | {"DEM_IHI", "DEM_ILO", "DEM_QHI", "DEM_QLO"} | {n for n in by if re.match(r"DEM_[IQ]|ADC_[AB][PN]$", n)}
+    for i in g["items"]:
+        if i["t"] == "seg" and i["n"] in old and i["l"] in LAY:
+            p = i["p"]
+            L.append("beside %d %.4f %.4f %.4f %.4f %.4f" % (LAY[i["l"]], p[0] - OX, p[1] - OY, p[2] - OX, p[3] - OY, p[4]))
+    if not pairs:
+        L += ["pair %s_P %s_N" % (q, q) for q in STATION]
     L.append("outline %d %s" % (2 * len(F.OUTLINE), " ".join("%.3f %.3f" % q for q in F.OUTLINE)))
     n_net = n_join = 0
     if pairs:
@@ -142,7 +153,7 @@ def prep(geo, out, pairs):
             L.append("net %d 4 4 0 %d GBTCLK_%s 2 1 %d %.2f %.2f 1 %d %.2f %.2f" % (nid("pair%d" % ln), 1 << ln, NAME[ln][:3], ln, xa, ya, ln, xb, yb))
         n_net = 2
     for net, its in sorted(by.items()) if not pairs else []:
-        if not net or net.startswith("unconnected"):
+        if not net or net.startswith("unconnected") or net in WHOLE:
             continue
         rows = [(i["l"], shape(i), i) for i in its]
         gg = groups(rows)
@@ -184,6 +195,12 @@ def prep(geo, out, pairs):
             kmin, mask = 0, 17
         if net == "OUT0_JACK":                                            # the look-back's 510 ohm stands under the jack's pin, on the back
             kw, kmin, mask = 3, 0, 16
+        if net in RF:                                                     # its vias keep 0.15 mm (gen/project.py, "RF vias")
+            mask |= 32
+            if kw == 0:
+                kw = kmin = 5
+        if net[:-2] in STATION and net[-2:] in ("_P", "_N"):
+            kw = kmin = 1
         L.append("net %d %d %d 0 %d %s %d %s" % (nid(net), kw, kmin, mask, net, len(cl), " ".join(
             "%d %s" % (len(c), " ".join("%d %.2f %.2f" % q for q in c)) for c in cl)))
         n_net += 1

@@ -96,6 +96,7 @@ class Circuit:
         self.pairs = []                                 # (name, P net, N net)
         self.swapped = {}                               # ref -> (the pin the signal is on, the signal's net): a chip
         self.dividers = set()
+        self.turned = set()                             # (ref, pair): both legs on the other pin at this part, on purpose
                                                         # wired with its outputs AND its inputs exchanged on purpose
         self.rest_low = []                              # (net, why)
         self.tristate = {}                              # (ref, pin name) -> the select net that enables that output
@@ -191,6 +192,11 @@ class Circuit:
         """Flip-flop `ref` divides by two: its data is its own inverse output, so the pair's legs cross at D+ and D- on
         purpose. The pair rule then asks for exactly that."""
         self.dividers.add(ref)
+
+    def turned_pair(self, ref, pair, why):
+        """Both legs of `pair` land on the opposite pins of `ref`, on purpose (`why`: a crossing saved, the inversion harmless). The pair
+        rule then asks for exactly that, of both legs."""
+        self.turned.add((ref, pair))
 
     def tristate_out(self, ref, pin_name, select):
         """Part `ref`'s output `pin_name` drives only while `select` is active and is released otherwise (a serial
@@ -572,12 +578,13 @@ class Circuit:
 
     def _pairs(self):
         for name, pn, nn in self.pairs:
-            for net, want in ((pn, "P"), (nn, "N")):
+            for net, leg in ((pn, "P"), (nn, "N")):
                 for ref, num in self.nets.get(net, []):
                     p = self.pin(ref, num)
                     if p.kind not in (LVDS_OUT, LVDS_IN):
                         continue
                     pol = polarity(p.name)
+                    want = dict(P="N", N="P")[leg] if (ref, name) in self.turned else leg
                     if ref in self.dividers and p.name in ("D+", "D-"):
                         if pol == want:
                             self.say("error", "pair polarity", "%s: %s divides by two and its %s is not crossed" % (name, ref, p.name))
@@ -597,7 +604,7 @@ class Circuit:
                         continue
                     if pol and pol != want:
                         self.say("error", "pair polarity", "%s: %s pin %s %s is on the %s leg (%s)"
-                                 % (name, ref, num, p.name, want, net))
+                                 % (name, ref, num, p.name, leg, net))
             if not self.nets.get(pn) or not self.nets.get(nn):
                 self.say("error", "pair", "%s: a leg has no pins (%s, %s)" % (name, pn, nn))
 

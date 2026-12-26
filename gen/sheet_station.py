@@ -115,9 +115,9 @@ def draw(c):
     guard("U1529", 881.38, 330.2)
 
     # ---- the three flip-flops ----------------------------------------------------------------------------------------------------
-    rows = (("U1530", 1530, 431.8, "divide by two: 125 MHz for the synthesizers. Its data is its own inverse output."),
-            ("U1540", 1540, 558.8, "the clean clock (10 MHz, 125 MHz or any pattern): the FPGA's OUT4 taken over by the 250 MHz."),
-            ("U1550", 1550, 685.8, "the clean 1 PPS: the FPGA's OUT5 taken over by the 250 MHz."))
+    rows = (("U1530", 1530, 431.8, "divide by two: 125 MHz for the synthesizers. Its data is its own inverse output; the outputs' names are turned."),
+            ("U1540", 1540, 558.8, "the clean clock (10 MHz, 125 MHz or any pattern): the FPGA's OUT4 taken over by the 250 MHz. Data on D-, so Q- is the P leg: the pins then face the buffer's in order."),
+            ("U1550", 1550, 685.8, "the clean 1 PPS: the FPGA's OUT5 taken over by the 250 MHz. Data on D-, as above."))
     for ref, b, y, txt in rows:
         u = chip(ref, 508.0, y)
         decouple(u, ["VCC"], ["C%d" % b], side=+1)
