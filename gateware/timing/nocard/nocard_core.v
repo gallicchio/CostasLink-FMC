@@ -60,13 +60,4 @@ module nocard_core #(parameter NCH = 4, NC = 112, PER = 4, TICKS = 125_000_000, 
         in_mux u_m (.s(src2[2*g+1:2*g]), .x({pad_in[(g & 2) + 1], pad_in[g & 2], se, fe}), .y(in[g]));
     end endgenerate
 endmodule
-
-// one lookup table before the chain: which source
-module in_mux (input wire [1:0] s, input wire [3:0] x, output wire y);
-`ifdef SYNTHESIS
-    (* DONT_TOUCH = "TRUE" *) LUT6 #(.INIT(64'hFF00F0F0CCCCAAAA)) u (.O(y), .I0(x[0]), .I1(x[1]), .I2(x[2]), .I3(x[3]), .I4(s[0]), .I5(s[1]));
-`else
-    assign y = x[s];
-`endif
-endmodule
 `default_nettype wire
