@@ -30,7 +30,7 @@ LAY = {"F.Cu": 0, "In2.Cu": 1, "In4.Cu": 2, "In5.Cu": 3, "B.Cu": 4}
 NAME = {v: k for k, v in LAY.items()}
 RF = NC.RF_NETS | {"INJ_LINE", "INJ_ST", "INJ_C", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK"}
 TOP_ONLY = {"ANT_CAL", "MON_TAP", "MON_LO", "MON_INN", "MON_LON", "TONE_ANT", "INJ_LINE", "INJ_ST", "INJ_C", "ST_LINE", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK",
-            "REFIN_JACK", "REFOUT_JACK", "OUT0_JACK"}
+            "REFIN_JACK", "REFOUT_JACK"}
 WIDE = re.compile(r"^(CLK_JACK|PPS_JACK|TONE_\w+|INJ_TONE|MON_IN|MON_OUT\w|JACK_IN|12V_JACK|3V8_IN_\w+|3V3_SI)$")
 PAIR = ("GBTCLK_P", "GBTCLK_N")
 SUP = set(json.load(open(os.path.join(ROOT, "build", "board_input.json")))["supplies"])
@@ -182,6 +182,8 @@ def prep(geo, out, pairs):
         kw, kmin, mask = (3, 3, 1) if top else (2, 0, 31) if sup or WIDE.match(net) else (0, 0, 27)
         if net in ("CLK_JACK", "PPS_JACK"):
             kmin, mask = 0, 17
+        if net == "OUT0_JACK":                                            # the look-back's 510 ohm stands under the jack's pin, on the back
+            kw, kmin, mask = 3, 0, 16
         L.append("net %d %d %d 0 %d %s %d %s" % (nid(net), kw, kmin, mask, net, len(cl), " ".join(
             "%d %s" % (len(c), " ".join("%d %.2f %.2f" % q for q in c)) for c in cl)))
         n_net += 1

@@ -951,7 +951,7 @@ TONGUE_Y = (13.5, 55.0)                                 # clear of a torque wren
 OUTLINE = [(0.0, 0.0), (L, 0.0), (L, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[1]), (L, TONGUE_Y[1]),
            (L, W), (0.0, W)]
 HOLES_TONGUE = [(TONGUE_X - 20.0, 17.0), (TONGUE_X - 20.0, 51.5)]     # for two feet: a cable's pull stays off the FMC connector
-REVC_RIP = {"TX_INH", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
+REVC_RIP = {"TX_INH", "REF_RX", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
 REVC_INJ_CUT = (156.0, 30.0, 157.5, 37.6)               # ST_LINE's copper where the injection switch goes
 # where the transmit/receive switch's 50 ohm lines run on the tongue's top: no part there but their own
 REVC_KEEP = [(TONGUE_X - 14.7, 19.3, TONGUE_X - 4.0, 21.2), (TONGUE_X - 14.7, 47.3, TONGUE_X - 4.0, 49.2),

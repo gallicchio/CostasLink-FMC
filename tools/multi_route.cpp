@@ -185,6 +185,22 @@ bool clash(Net &n) {            // does the net stand where another's count is (
     }
     return false;
 }
+// How far a narrow track gets from each end of a join that was not found, other new nets left out of account: what walls it in
+void reach(Net &n) {
+    for (auto &cl_ : n.cl) {
+        tick++; vector<pair<int, int32_t>> q; int vias = 0, x0 = W, x1 = 0, y0 = H, y1 = 0;
+        for (auto &c : cl_.cells) if (seen[c.first][c.second] != tick) { seen[c.first][c.second] = tick; q.push_back(c); }
+        size_t own_ = q.size();
+        for (size_t i = 0; i < q.size(); i++) {
+            int l = q[i].first; int32_t c = q[i].second; int x = c % W, y = c / W; x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y);
+            auto go = [&](int L, int32_t e) { int32_t o = own[n.kmin][L][e]; if (seen[L][e] != tick && (n.mask >> L & 1) && (o == 0 || o == n.id)) { seen[L][e] = tick; q.push_back({L, e}); } };
+            for (int d = 0; d < 8; d++) { int xx = x + DX[d], yy = y + DY[d]; if (xx >= 0 && yy >= 0 && xx < W && yy < H) go(l, yy * W + xx); }
+            if (ownv[c] == 0 || ownv[c] == n.id) { vias++; for (int L = 0; L < NL; L++) go(L, c); }
+        }
+        printf("   %s from layer %d at %.2f %.2f: %zu cells of its own, reaches %zu, %d of them good for a via, x %.2f to %.2f, y %.2f to %.2f\n", n.name.c_str(), cl_.cells[0].first,
+               cl_.cells[0].second % W * S, cl_.cells[0].second / W * S, own_, q.size(), vias, x0 * S, x1 * S, y0 * S, y1 * S);
+    }
+}
 int main(int ac, char **av) {
     FILE *f = fopen(av[1], "r"); double w, h; char s[256]; int iters = ac > 3 ? atoi(av[3]) : 40;
     if (!f || fscanf(f, "size %lf %lf\n", &w, &h) != 2) return 1;
@@ -231,6 +247,7 @@ int main(int ac, char **av) {
         bad = cf;
         if (!cf) break;
     }
+    for (auto &n : nets) if (n.fails) reach(n);
     FILE *o = fopen(av[2], "w");
     for (auto &n : nets) {
         fprintf(o, "net %s %d %d\n", n.name.c_str(), n.fails, (int)clash(n));

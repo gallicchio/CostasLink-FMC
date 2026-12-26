@@ -233,6 +233,93 @@ for (x, y) in F.HOLES_TONGUE:
 for a, b, c, d in F.REVC_KEEP:                                          # the switch's 50 ohm lines
     crt["F"][rect(a, b, c, d)] = True
 
+# May a pad be reached? The router's own rule (tools/multi_route.cpp): a track 0.10 wide on the face, and a via
+# where no layer has another net. `nopass` and `novia` hold the copper that stays; the new parts' pads are looked up.
+MG = 0.012
+nopass = {s: np.zeros((H, W), np.int32) for s in "FB"}
+own.update(TF=nopass["F"], TB=nopass["B"], V=np.zeros((H, W), np.int32))
+for it in geo["items"]:
+    e = 0.11 if (it["n"] in NC.RF_NETS or it["n"] == "INJ_LINE") else 0.0
+    if it.get("zone"):
+        continue                                                        # a pour gives way
+    if it["l"] in ("F.Cu", "B.Cu"):
+        stamp_item("T" + it["l"][0], nid(it["n"]), it, 0.05 + 0.10 + MG + e)
+    if it["l"] in ("F.Cu", "In2.Cu", "In4.Cu", "In5.Cu", "B.Cu"):
+        stamp_item("V", nid(it["n"]), it, 0.225 + 0.10 + MG + e)
+for h in geo["holes"]:
+    for s in ("TF", "TB") if h[4] != "via" else ():
+        stamp_item(s, nid(h[3] or "?"), {"t": "circ", "p": [h[0], h[1], h[2]]}, 0.05 + 0.2 + MG)
+    stamp_item("V", nid(h[3] or "?"), {"t": "circ", "p": [h[0], h[1], h[2]]}, 0.225 + 0.2 + MG)
+VIA_CELLS = 40                                                          # 0.1 mm2 of places for a via: a few to choose among
+newpads = {}                                                            # ref -> [(face or "FB", x0, y0, x1, y1, net number)]
+
+
+def pads_at(ref, side, rot, x, y):
+    return [("FB" if t else side, x + a, y + b, x + c, y + d, nid(shp[ref]["pins"].get(num) or "nc:%s.%s" % (ref, num)))
+            for num, px, py, a, b, c, d, t in shp[ref]["geo"][side + str(rot)]["pads"]]
+
+
+def reached(n, face, box, others, r=3.5):
+    """From the pad `box` of net n on `face`: does a track get to the net's own copper, out of the window, or to VIA_CELLS places for a via?"""
+    from scipy.ndimage import label
+    x0, y0, x1, y1 = box
+    sl = rect(x0 - r, y0 - r, x1 + r, y1 + r)
+    t, v = own["T" + face][sl], own["V"][sl]
+    free, via = (t == 0) | (t == n), (v == 0) | (v == n)
+    oy, ox = sl[0].start, sl[1].start
+    for f, a, b, c, d, m in others:
+        if m == n or c < x0 - r - 1 or a > x1 + r + 1 or d < y0 - r - 1 or b > y1 + r + 1:
+            continue
+        for grid, g in ((free, 0.162), (via, 0.337)) if face in f else ((via, 0.337),):
+            grid[max(0, int(math.ceil((b - g) / RES)) - oy):max(0, int((d + g) / RES) + 1 - oy),
+                 max(0, int(math.ceil((a - g) / RES)) - ox):max(0, int((c + g) / RES) + 1 - ox)] = False
+    lab, _ = label(free, np.ones((3, 3)))
+    q = lab[max(0, int(math.ceil((y0 + .05) / RES)) - oy):int((y1 - .05) / RES) + 1 - oy, max(0, int(math.ceil((x0 + .05) / RES)) - ox):int((x1 - .05) / RES) + 1 - ox]
+    ks = [k for k in np.unique(q) if k]
+    if not ks:
+        return False
+    m = np.isin(lab, ks)
+    own_ = (t == n) & m
+    own_[max(0, int((y0 - .3) / RES) - oy):int((y1 + .3) / RES) + 1 - oy, max(0, int((x0 - .3) / RES) - ox):int((x1 + .3) / RES) + 1 - ox] = False
+    return bool(own_.any() or m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any() or (m & via).sum() >= VIA_CELLS)
+
+
+def others(but=None):
+    return [q for r, v in newpads.items() if r != but for q in v]
+
+
+NEEDS = {n for q in shp.values() for n in q["pins"].values() if n and n != "GND"}
+oldpads = [(i["ref"], i["n"], i["l"][0], (min(q[0] for q in i["p"]) - OX, min(q[1] for q in i["p"]) - OY, max(q[0] for q in i["p"]) - OX, max(q[1] for q in i["p"]) - OY))
+           for i in geo["items"] if "ref" in i and i["t"] == "poly" and i["l"] in ("F.Cu", "B.Cu") and i["n"] in NEEDS]
+_lone = {}
+for q in oldpads:
+    _lone.setdefault(q[1], []).append(q)
+oldpads = [q for q in oldpads if not ((own["T" + q[2]] == nid(q[1])).sum() > 40 * (q[3][2] - q[3][0] + .4) * (q[3][3] - q[3][1] + .4) / RES ** 2)]
+hopeless = [q for q in oldpads if not reached(nid(q[1]), q[2], q[3], [])]
+if hopeless:
+    print("rev B's own copper walls in: " + " ".join("%s (%s)" % q[:2] for q in hopeless))
+oldpads = [q for q in oldpads if q not in hopeless]
+
+
+def shut(ref, side, rot, x, y):
+    """Does this place wall in one of the part's own pads, or one near it?"""
+    me = pads_at(ref, side, rot, x, y)
+    ot = others(ref)
+    al = ot + me
+    for f, a, b, c, d, n in me:
+        if n != GND and not any(reached(n, s, (a, b, c, d), al) for s in f):
+            return True
+    bx = (min(q[1] for q in me) - 1.2, min(q[2] for q in me) - 1.2, max(q[3] for q in me) + 1.2, max(q[4] for q in me) + 1.2)
+    near = lambda a, b, c, d: a < bx[2] and c > bx[0] and b < bx[3] and d > bx[1]
+    for f, a, b, c, d, n in ot:
+        if n != GND and near(a, b, c, d) and any(reached(n, s, (a, b, c, d), ot) for s in f) and not any(reached(n, s, (a, b, c, d), al) for s in f):
+            return True
+    for r, n, s, q in oldpads:
+        if near(*q) and reached(nid(n), s, q, ot) and not reached(nid(n), s, q, al):
+            return True
+    return False
+
+
 place = {}
 
 
@@ -264,12 +351,13 @@ def put(ref, side, rot, x, y, sign=1):
         for num, px, py, a, b, c, d, t in g["pads"]:
             crt["B" if side == "F" else "F"][rect(x + a - r, y + b - r, x + c + r, y + d + r)] = sign > 0
     if sign > 0:
+        newpads[ref] = pads_at(ref, side, rot, x, y)
         place[ref] = dict(x=round(x, 3), y=round(y, 3), rot=rot, side=side)
         for num, px, py, *_ in g["pads"]:
             pinpos[ref + "." + num] = (x + px, y + py)
             padpos.setdefault(shp[ref]["pins"].get(num) or "", []).append((x + px, y + py, ref + "." + num))
     else:
-        del place[ref]
+        del place[ref], newpads[ref]
         for num, px, py, *_ in g["pads"]:
             n = shp[ref]["pins"].get(num) or ""
             padpos[n] = [q for q in padpos[n] if not q[2].startswith(ref + ".")]
@@ -331,7 +419,7 @@ def search(ref, x0, y0, rots, sides, r, step=0.25, tie=0.02):
                                      pin_face(SERVES[ref][0]) == "B" else 0), s, rot, x, y))
     cand.sort()
     for c, s, rot, x, y in cand:
-        if fits(ref, s, rot, x, y):
+        if fits(ref, s, rot, x, y) and not (ref not in CHIPS and shut(ref, s, rot, x, y)):
             return c, s, rot, x, y
     return None
 
@@ -407,6 +495,9 @@ for ref in two:
                 if d > 3.5:
                     far.append((round(d, 1), ref, k))
 print("placed %d of %d; without a place: %s" % (len(place), len(shp), " ".join(bad) or "none"))
+al = others()
+print("walled in: " + (" ".join(["%s.%s" % (r, F_) for r, v in newpads.items() for F_, a, b, c, d, n in v if n != GND and r not in CHIPS and not any(reached(n, s, (a, b, c, d), al) for s in F_)] +
+                                ["%s (%s)" % (r, n) for r, n, s, q in oldpads if not reached(nid(n), s, q, al)]) or "none"))
 print("over 3.5 mm from what they serve: " + " ".join("%s.%s %.1f" % (r, k, d) for d, r, k in sorted(far, reverse=True)))
 for ref in loose:
     q = place.get(ref)
