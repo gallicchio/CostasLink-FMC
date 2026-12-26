@@ -114,8 +114,8 @@ def expander16(ref, x, y):
     finish(u)
     about(u, "TCA9555 at 0x22 (D+2): the select address, the inputs' terminations and links.\n"
              "- P00 to P02: the SPI select address (CS_A0 to CS_A2), set before each strobe from the FPGA.\n"
-             "- P03: REF IN's termination. P04 to P07, P10 to P12: IN0 to IN6's.\n"
-             "- P13 to P15: the three links (IN0-IN1, IN4-IN5, IN2-IN3).\n"
+             "- P03: REF IN's termination. P04 to P06, P10 to P12: IN0 to IN2's, IN4 to IN6's.\n"
+             "- P13, P14: the two links (IN0-IN1, IN4-IN5). P07 and P15 were IN3's.\n"
              "- At power-up every line is an input, pulled up inside (100 uA): the terminations come on (50 ohm), "
              "and the links stay off (4.7 k to ground holds them at 0.47 V, below the FETs' 0.65 V).", cols=46,
           dy=2 * G)

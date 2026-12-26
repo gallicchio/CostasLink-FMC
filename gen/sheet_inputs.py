@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""The single-threshold inputs (D+2, Prompt 83): seven SMA jacks, each 50 ohm or AC terminated by a switch, into one
-comparator with an LVDS output to the FPGA; three neighbouring pairs that a second switch joins into one LVDS input.
-Seven identical tiles. REF IN's tile, the same circuit, is on the clocks sheet (tile() below draws both)."""
+"""The single-threshold inputs (D+2, Prompt 83): six SMA jacks (IN3 gave its pins to the station clock in rev C), each 50 ohm or AC terminated by a switch, into one
+comparator with an LVDS output to the FPGA; two neighbouring pairs that a second switch joins into one LVDS input.
+Six identical tiles. REF IN's tile, the same circuit, is on the clocks sheet (tile() below draws both)."""
 from sch import *      # noqa: F401,F403
 import sch
 
 PAPER = "A1"
 TITLE = "the single-threshold inputs"
 G = 2.54
-PAIRS = [(0, 1), (4, 5), (2, 3)]          # gen/blocks2.py IN_PAIRS
+PAIRS = [(0, 1), (4, 5)]          # gen/blocks2.py IN_PAIRS
 
 
 def comparator_pm(ref, x, y, c_vcc, c_vee):
@@ -175,13 +175,13 @@ def link(a, b, x, y):
 
 
 def draw(c):
-    title(25.4, 27.94, "The single-threshold inputs: seven jacks, each 50 ohm or AC terminated, one comparator, LVDS to the FPGA")
-    # a column for each pair that a link joins (its two tiles, its link under them), IN6 and the supplies in the fourth
-    amp_of = {0: ("U1001", 1), 1: ("U1001", 2), 4: ("U1041", 1), 5: ("U1041", 2), 2: ("U1021", 1), 3: ("U1021", 2),
+    title(25.4, 27.94, "The single-threshold inputs: six jacks, each 50 ohm or AC terminated, one comparator, LVDS to the FPGA")
+    # a column for each pair that a link joins (its two tiles, its link under them), IN2 in the third, IN6 and the supplies in the fourth
+    amp_of = {0: ("U1001", 1), 1: ("U1001", 2), 4: ("U1041", 1), 5: ("U1041", 2), 2: ("U1021", 1),
               6: ("U1061", 1)}
     says = {2: ", the 1 pps by convention", 4: ", not on ZCU102 J4", 5: ", not on ZCU102 J4", 6: ", not on ZCU102 J4"}
     X0, DX, Y0, DY = 45.72, 198.12, 96.52, 33 * G
-    for col, ks in enumerate(PAIRS + [(6,)]):
+    for col, ks in enumerate(PAIRS + [(2,), (6,)]):
         for row, k in enumerate(ks):
             x0, ym = X0 + col * DX, Y0 + row * DY
             amp, unit = amp_of[k]
@@ -191,6 +191,8 @@ def draw(c):
             y = Y0 + 2 * DY + 8 * G
             link(ks[0], ks[1], X0 + col * DX + 30 * G, y)
             heading(X0 + col * DX - 15.0, y - 10 * G, "Link IN%d and IN%d into one LVDS input" % ks)
+    heading(X0 + 2 * DX - 15.0, Y0 + DY - G, "IN2's threshold buffer's spare half")
+    spare_unit("U1021", X0 + 2 * DX + 22 * G, Y0 + DY + 6 * G)
     # IN6's op-amp's spare half, the four op-amps' supplies
     xs, ys = X0 + 3 * DX, Y0 + DY
     heading(xs - 15.0, ys - G, "The threshold buffers' spare half and supplies")

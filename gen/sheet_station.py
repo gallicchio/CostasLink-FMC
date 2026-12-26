@@ -142,6 +142,9 @@ def draw(c):
                  "of the other data leg.", cols=44, dy=3 * G)
     orphans(["R1560", "R1561", "C1560"], 81.28, 749.3, pitch=20 * G)
 
+    u = sheet_power.ldo94("159", 787.4, 76.2, en_port="ST_EN", bead="FB1590")
+    about(u, "TPS7A94, 3.30 V: the two jacks' drivers alone, so that 125 MHz into 50 ohm stays out of the flip-flops' supply. On with the station "
+             "clock's; its power-good joins that one's.", cols=50, dy=4 * G)
     # ---- their buffers, the jacks -----------------------------------------------------------------------------------------------------
     b = [("CLKin", "", {}), ("CLKin*", "", {})]
     u = logic_buffer(c, "U1535", 787.4, 431.8, ["C1535", "C1536", "C1537"],

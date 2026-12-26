@@ -49,7 +49,7 @@ def draw(c):
     title(25.4, 27.94, "The FMC connector (VITA 57.1, low pin count) and the identity EEPROM")
     for k, unit in enumerate((1, 2, 3, 4)):
         row(unit, 76.2 + k * 150.0, 152.4)
-    orphans(["R101", "R105"], 300.0, 480.0, pitch=26 * G)
+    orphans(["R101", "R105", "R106"], 300.0, 480.0, pitch=26 * G)
     note(300.0, 490.0, "These two pull-ups to VADJ are always fitted. On ST_SCL (G3) this is the strap that tells the FPGA the card: high on rev C, "
                        "where rev B holds the pin low with 1 kohm.", cols=50)
     note(40.0, 210.0 + 280.0, "The carrier's supplies: 12P0V (12 V, up to 1 A by the standard), 3P3V, 3P3VAUX "

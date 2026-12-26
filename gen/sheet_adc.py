@@ -73,7 +73,7 @@ def draw(c):
     decouple(u, ["49", "50", "53", "54", "59", "60", "63", "64"], ["C950", "C951", "C952", "C953", "C958"], side=-1,
              rise=5 * G)
     decouple(u, ["10", "19", "28", "37"], ["C954", "C955", "C956", "C957"], side=+1, rise=5 * G)
-    for k in range(5, 12):                    # (D+2: the bottom four bits gave their FMC pins to the inputs)
+    for k in range(4, 12):                    # (D+2: the bottom four bits gave their FMC pins to the inputs)
         q = xy(u, "D%dA" % (k + 2))
         W(q, (q[0] + 3 * G, q[1]))
         port(q[0] + 3 * G, q[1], "ADC_D%d" % k, face="right", shape="output", size=1.0)
