@@ -1,0 +1,214 @@
+{
+ "key": "ltc5510",
+ "value": "LTC5510",
+ "mpn": "LTC5510IUF#TRPBF",
+ "maker": "Analog Devices",
+ "lcsc": "C688646",
+ "datasheet": {
+  "file": "datasheets/revC/5510fa.pdf",
+  "text": "datasheets/txt/ltc5510.txt",
+  "doc": "5510fa",
+  "date": "",
+  "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/5510fa.pdf"
+ },
+ "package": {
+  "name": "UF, QFN-16, 4 x 4 mm, 0.65 mm pitch",
+  "pins": 16,
+  "exposed_pad": "GND",
+  "kicad_footprint": "Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.15x2.15mm",
+  "cite": [
+   "L116: LTC5510IUF#PBF LTC5510IUF#TRPBF",
+   "L2288: 0.65 BSC"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "TEMP",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1254: TEMP (Pin 1): Temperature Monitor"
+  },
+  {
+   "num": "2",
+   "name": "IN+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1258: IN+, IN– (Pins 2, 3): Differential Signal Input"
+  },
+  {
+   "num": "3",
+   "name": "IN-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1258: IN+, IN– (Pins 2, 3): Differential Signal Input"
+  },
+  {
+   "num": "4",
+   "name": "LGND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1266: LGND (Pin 4): DC Ground Return"
+  },
+  {
+   "num": "5",
+   "name": "EN",
+   "kind": "in",
+   "domain": "VCC1",
+   "cite": "L1271: EN (Pin 5): Enable Pin"
+  },
+  {
+   "num": "6",
+   "name": "VCC1",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L1273: Power Supply Pins for the Bias"
+  },
+  {
+   "num": "7",
+   "name": "VCC2",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L1273: Power Supply Pins for the Bias"
+  },
+  {
+   "num": "8",
+   "name": "IADJ",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1254: IADJ (Pin 8): Bias Adjust Pin"
+  },
+  {
+   "num": "9",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1258: GND (Pins 9, 12, 13, Exposed Pad (Pin 17)): Ground"
+  },
+  {
+   "num": "10",
+   "name": "OUT-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1264: OUT–, OUT+ (Pins 10, 11,): Differential Output"
+  },
+  {
+   "num": "11",
+   "name": "OUT+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1264: OUT–, OUT+ (Pins 10, 11,): Differential Output"
+  },
+  {
+   "num": "12",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1258: GND (Pins 9, 12, 13, Exposed Pad (Pin 17)): Ground"
+  },
+  {
+   "num": "13",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1258: GND (Pins 9, 12, 13, Exposed Pad (Pin 17)): Ground"
+  },
+  {
+   "num": "14",
+   "name": "LO-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1268: LO–, LO+ (Pins 14, 15)"
+  },
+  {
+   "num": "15",
+   "name": "LO+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L1268: LO–, LO+ (Pins 14, 15)"
+  },
+  {
+   "num": "16",
+   "name": "TP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1274: TP (Pin 16): Test Pin"
+  },
+  {
+   "num": "EP",
+   "name": "EP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L1258: GND (Pins 9, 12, 13, Exposed Pad (Pin 17)): Ground"
+  }
+ ],
+ "supplies": {
+  "VCC1": {
+   "vmin": 3.1,
+   "vmax": 5.3,
+   "absmax": 6.0,
+   "cite": [
+    "L294: 3.3V Supply l 3.1 3.3 3.5",
+    "L91: Supply Voltage (VCC1, VCC2, OUT+, OUT–). ...............6.0V"
+   ]
+  },
+  "VCC2": {
+   "vmin": 3.1,
+   "vmax": 5.3,
+   "absmax": 6.0,
+   "cite": [
+    "L294: 3.3V Supply l 3.1 3.3 3.5",
+    "L91: Supply Voltage (VCC1, VCC2, OUT+, OUT–). ...............6.0V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "EN"
+   ],
+   "domain": "VCC1",
+   "vih": {
+    "v": 1.8
+   },
+   "vil": {
+    "v": 0.5
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not to exceed VCC by more than 0.3 V",
+   "clamp_ma": null,
+   "cite": [
+    "L301: EN Input High Voltage (On) l 1.8",
+    "L302: EN Input Low Voltage (Off) l 0.5",
+    "L93: Enable Voltage (EN)..........................–0.3V to VCC + 0.3V"
+   ]
+  }
+ ],
+ "current": {
+  "VCC1": {
+   "typ_ma": 94,
+   "max_ma": null,
+   "cond": "3.3 V, 1.8 kohm at IADJ, all four supply pins together; 32 mA into each output",
+   "cite": "L298: 3.3V, R1 = 1.8k 94"
+  }
+ },
+ "defaults": null,
+ "sequencing": "the supply must take more than 1 ms to rise (L1842 on)",
+ "traps": [
+  "TP must be grounded: L1275: purposes only and must be connected to ground",
+  "a supply that rises in under 1 ms can start a current surge: L1844: ramp-up time of the supply voltage should be greater than",
+  "the LO power row ends at 5 GHz, used here at 5.25 and 5.75: L133: fLO = 1MHz to 5GHz"
+ ],
+ "figures": {
+  "LO power, least": {
+   "value": -6,
+   "unit": "dBm",
+   "cond": "1 MHz to 5 GHz",
+   "cite": "L133: fLO = 1MHz to 5GHz –6 0 6"
+  }
+ },
+ "notes": "the outputs draw 32 mA each from outside; DC is read there"
+}

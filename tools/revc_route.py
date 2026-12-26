@@ -29,9 +29,9 @@ S = 0.05
 LAY = {"F.Cu": 0, "In2.Cu": 1, "In4.Cu": 2, "In5.Cu": 3, "B.Cu": 4}
 NAME = {v: k for k, v in LAY.items()}
 RF = NC.RF_NETS | {"INJ_LINE", "INJ_ST", "INJ_C", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK"}
-TOP_ONLY = {"INJ_LINE", "INJ_ST", "INJ_C", "ST_LINE", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK",
+TOP_ONLY = {"ANT_CAL", "MON_TAP", "MON_LO", "MON_INN", "MON_LON", "TONE_ANT", "INJ_LINE", "INJ_ST", "INJ_C", "ST_LINE", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK",
             "REFIN_JACK", "REFOUT_JACK", "OUT0_JACK"}
-WIDE = re.compile(r"^(CLK_JACK|PPS_JACK|TONE_\w+|INJ_TONE|JACK_IN|12V_JACK|3V8_IN_\w+|3V3_SI)$")
+WIDE = re.compile(r"^(CLK_JACK|PPS_JACK|TONE_\w+|INJ_TONE|MON_IN|MON_OUT\w|JACK_IN|12V_JACK|3V8_IN_\w+|3V3_SI)$")
 PAIR = ("GBTCLK_P", "GBTCLK_N")
 SUP = set(json.load(open(os.path.join(ROOT, "build", "board_input.json")))["supplies"])
 

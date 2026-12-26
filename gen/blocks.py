@@ -44,6 +44,8 @@ def fmc(c):
     # To VADJ itself, on the FMC's side of the shifter U1501, and fitted in every variant.
     c.two("R101", lib.R("4k7"), "ST_SCL", "VADJ")
     c.two("R105", lib.R("4k7"), "ST_SDA", "VADJ")
+    c.two("R106", lib.R("10k"), "CAL_ON", "GND")
+    c.must_rest_low("CAL_ON", "no tone until the FPGA says so")
 
     # the identity EEPROM: on the auxiliary supply alone, so a carrier that gives no VADJ can still read and
     # write it (PLAN.md 3.1). Address pins from the carrier's GA pins: GA1 to E0, GA0 to E1 (FMC_FACTS.md 3).

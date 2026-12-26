@@ -426,7 +426,7 @@ def adc(c):
             "VREF": "ADC_VREF", "SENSE": "GND", "VCM": "ADC_VCM", "RBIAS": "ADC_RBIAS", "DCOA": "ADC_DCO",
             "DCOB": None, "ORA": None, "ORB": None, "D0A": None, "D1A": None}
     for i in range(12):                     # the low four not wired since D+2 (Prompt 83): their pins went to I/O
-        conn["D%dA" % (i + 2)] = "ADC_D%d" % i if i >= 5 else None     # bit 4's pin went to the Si549's bus (rev C)
+        conn["D%dA" % (i + 2)] = "ADC_D%d" % i if i >= 4 else None
     for i in range(14):
         conn["D%dB" % i] = None
     c.add("U910", lib.ic("ad9251"), **conn)
@@ -460,7 +460,7 @@ def dacs(c):
     c.block = "dac"
     d = lib.ic("dac60508")
     outs = {"U930": ["TH_IW1", "TH_IW2", "TH_IW3", "TH_IW4", "TH_QW1", "TH_QW2", "TH_QW3", "TH_QW4"],
-            "U931": ["TH_SGN_I", "IN0_D", "IN1_D", "IN2_D", "IN3_D", "IN4_D", "IN5_D", "IN6_D"],
+            "U931": ["TH_SGN_I", "IN0_D", "IN1_D", "IN2_D", None, "IN4_D", "IN5_D", "IN6_D"],
             "U932": ["TRIM_IP", "TRIM_IN", "TRIM_QP", "TRIM_QN", "REFIN_D", None, None, None]}
     chain = ["MOSI", "DAC_SDO1", "DAC_SDO2", "MISO_M"]
     for i, (u, o) in enumerate(outs.items()):
@@ -533,22 +533,24 @@ def threshold_buffer(c, u, caps, a, b=None):
     c.two(caps[1], C("100n"), "N2V5", "GND")
 
 
-# The seven inputs (D+2, Jason, Prompt 83): IN0 and IN1 on LA17 and LA18 (the answer leg's bank, every site), IN2 and
+# The inputs, seven on rev B (D+2, Jason, Prompt 83): IN0 and IN1 on LA17 and LA18 (the answer leg's bank, every site), IN2 and
 # IN3 on LA15 and LA16 (the challenge leg's bank, every site: the 1 pps and slow inputs), IN4 to IN6 on LA30 to LA32
 # (absent on ZCU102 J4). In jack order along the row: IN0, IN1, IN4, IN5, IN6, IN2, IN3.
-IN_PAIRS = [(0, 1), (4, 5), (2, 3)]          # neighbours in the row, joined into one LVDS input by a link
+INPUTS = (0, 1, 2, 4, 5, 6)               # IN3 gave its pins to the station clock (rev C, docs/REVC_PLAN.md section 0)
+IN_PAIRS = [(0, 1), (4, 5)]          # neighbours in the row, joined into one LVDS input by a link
 
 
 def inputs(c):
-    """Seven single-threshold inputs (docs/IO_OPTIONS.md, D+2; DESIGN_NOTES.md 8): each a 50 ohm or AC-terminated
-    jack into one TLV3801, LVDS to the FPGA; three neighbouring pairs can be joined into one LVDS input."""
+    """Six single-threshold inputs (docs/IO_OPTIONS.md, D+2; DESIGN_NOTES.md 8): each a 50 ohm or AC-terminated
+    jack into one TLV3801, LVDS to the FPGA; two neighbouring pairs can be joined into one LVDS input."""
     c.block = "inputs"
-    for k in range(7):
+    for k in INPUTS:
         x0 = 1000 + 10 * k
         front_end(c, "IN%d" % k, lib.sma_vertical(), x0)
     for a, b in IN_PAIRS:
         threshold_buffer(c, "U%d" % (1001 + 10 * a), ("C%d" % (1006 + 10 * a), "C%d" % (1007 + 10 * a)),
                          "IN%d" % a, "IN%d" % b)
+    threshold_buffer(c, "U1021", ("C1026", "C1027"), "IN2")
     threshold_buffer(c, "U1061", ("C1066", "C1067"), "IN6")
     # LVDS mode: the two feet joined, both FETs to ground off: 100 ohm across the pair, its middle at AC ground on
     # the two 1 nF. Two FETs back to back (sources joined), so that neither body diode joins the feet while the link
@@ -640,9 +642,9 @@ def housekeeping(c):
     # LA16, and the inputs' termination and link switches. Its ports are inputs at power-up, pulled up inside: the
     # select address rests at 7 with the strobe low (nothing selected), every input at 50 ohm, every link off (its
     # 4.7 k). Two ports spare.
-    term = {"P03": "TERM_REFIN", "P04": "TERM_IN0", "P05": "TERM_IN1", "P06": "TERM_IN2", "P07": "TERM_IN3",
+    term = {"P03": "TERM_REFIN", "P04": "TERM_IN0", "P05": "TERM_IN1", "P06": "TERM_IN2", "P07": None,
             "P10": "TERM_IN4", "P11": "TERM_IN5", "P12": "TERM_IN6", "P13": "LINK_IN01", "P14": "LINK_IN45",
-            "P15": "LINK_IN23", "P16": None, "P17": "LOOP_HOLD_M"}
+            "P15": None, "P16": None, "P17": "LOOP_HOLD_M"}
     c.add("U1202", lib.ic("tca9555"), VCC="3V3_D", GND="GND", EP="GND", SCL="HK_SCL", SDA="HK_SDA", INT=None,
           A0="GND", A1="3V3_D", A2="GND", P00="CS_A0", P01="CS_A1", P02="CS_A2", **term)
     c.two("C1204", C("100n"), "3V3_D", "GND")

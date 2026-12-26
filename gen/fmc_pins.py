@@ -59,16 +59,16 @@ pair("SGN_I", 4, CHAL, "sign of I, for bit streams")
 # receiver's comparators come in (they were rev B's four triggers)
 for i in range(4):
     line("OUT%d" % i, (6, 10)[i // 2], "PN"[i % 2], C2M, CHAL, "single-ended output %d, every site" % i)
-# the ADC's top seven bits (of the twelve it makes): inputs to the FPGA, so they add no switching outputs to this bank.
-# Rev C: bit 4's pin, LA11_P, carries the station oscillator's bus data (docs/REVC_PLAN.md section 1).
-line("ST_SDA", 11, "P", BOTH, SLOW, "the station oscillator's I2C data (rev B: ADC data bit 4)")
-for i in range(5, 12):
+# the ADC's top eight bits (of the twelve it makes): inputs to the FPGA, so they add no switching outputs to this bank
+for i in range(4, 12):
     line("ADC_D%d" % i, 11 + (i - 4) // 2, "PN"[i % 2], M2C, SLOW, "ADC data bit %d; I and Q alternate on the bus" % i)
 # Two single-threshold inputs on every site, in this bank, outside the latency path: the 1 pps and slow inputs. LA15
 # and LA16 carried the serial bus's select address and strobe until D+2: the address went to an I2C expander, the
 # strobe to LA21_N (the 1 pps's line, the 1 pps now being one of these).
 pair("IN2", 15, SLOW, "single-threshold input 2, every site: the 1 pps by convention")
-pair("IN3", 16, SLOW, "single-threshold input 3, every site; a slow input")
+# LA16 was input 3 on rev B. Rev C (docs/REVC_PLAN.md section 0): the station oscillator's data and the tone's gate, which every site must have
+line("ST_SDA", 16, "P", BOTH, SLOW, "the station oscillator's I2C data; 4.7 kohm to VADJ (rev B: input 3's + leg, driven by the module)")
+line("CAL_ON", 16, "N", C2M, SLOW, "high lets the calibration tone into the receiver, if the expander armed it (rev B: input 3's - leg, driven by the module: leave undriven there)")
 # ---- LA17-LA29, one FPGA bank on every carrier site: the answer leg, and the serial bus ----
 # the two inputs in the latency path, in the bank that drives the transmitter (rev B's two detector inputs' places)
 pair("IN0", 17, ANS, "single-threshold input 0, every site")
@@ -105,7 +105,7 @@ line("OUT4", 33, "P", C2M, OPTION, "single-ended output 4, not on ZCU102 J4")
 line("OUT5", 33, "N", C2M, OPTION, "single-ended output 5, not on ZCU102 J4")
 
 # the serial bus and the slow controls leave the FPGA with its gentlest edge: the clock forks to the translator and the ADC
-GENTLE = ("SPI_SCLK", "SPI_MOSI", "SPI_CS_STROBE", "TX_ON", "TX_ENABLE", "ST_SDA", "ST_SCL")
+GENTLE = ("SPI_SCLK", "SPI_MOSI", "SPI_CS_STROBE", "TX_ON", "TX_ENABLE", "ST_SDA", "ST_SCL", "CAL_ON")
 # how each I/O family is constrained
 FAMILY = {
     "HP": dict(lvds="IOSTANDARD LVDS DIFF_TERM_ADV TERM_100", lvds_out="IOSTANDARD LVDS", se="IOSTANDARD LVCMOS18",
@@ -236,15 +236,15 @@ def main():
           "raises the modulator's + baseband pin of that axis.", "",
           "The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A is +Q; channel B is -I**: I's",
           "+ leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes",
-          "I as minus channel B. The seven bits ADC_D5-D11 are the top of channel A's bus in the interleaved mode (the low five",
-          "are not wired; rev B had bit 4 too): each clock",
+          "I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four",
+          "are not wired): each clock",
           "period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3);",
           "which DCO edge latches which is to be set from that figure and confirmed on the bench (docs/BRINGUP.md).", "",
           "## Pins used", "",
           "| group | pins | where |", "|---|---|---|",
           "| the challenge leg: window comparators in, outputs OUT0-OUT3 out | %d | LA00-LA16 |" % cnt(CHAL),
           "| the answer leg: inputs IN0 and IN1 in, transmit pairs out | %d | LA17-LA29 |" % cnt(ANS),
-          "| slow: ADC (top seven bits), serial control, TX_ON, the station oscillator's bus, inputs IN2 and IN3 (the 1 pps) | %d | both halves |" % cnt(SLOW),
+          "| slow: ADC (top eight bits), serial control, TX_ON, CAL_ON, the station oscillator's bus, input IN2 (the 1 pps) | %d | both halves |" % cnt(SLOW),
           "| clocks | %d | CLK0_M2C, CLK1_M2C |" % cnt(CLOCK),
           "| what a module on ZCU102 J4 does without: inputs IN4-IN6, outputs OUT4 and OUT5 | %d | LA30-LA33 |"
           % cnt(OPTION), "",

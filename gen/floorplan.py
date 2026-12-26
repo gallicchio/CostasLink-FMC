@@ -946,19 +946,20 @@ CELLS["U402"] = {"C403": ("1", 0, -1, +3.1, -3.5, "B")}
 # ---------------------------------------------------------------------------------------------------------------
 # Rev C (docs/REVC_PLAN.md section 7): rev B's board is kept, and a tongue grows from its front edge between the two
 # antenna jacks. tools/revc_eco.py and tools/revc_place.py read what follows; gen/board.py does not.
-TONGUE_X = L + 30.0                                     # the tongue's end
+TONGUE_X = L + 45.0                                     # the tongue's end
 TONGUE_Y = (13.5, 55.0)                                 # clear of a torque wrench (7.5 mm) at J1300, y 6, and J1350, y 62.5
 OUTLINE = [(0.0, 0.0), (L, 0.0), (L, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[0]), (TONGUE_X, TONGUE_Y[1]), (L, TONGUE_Y[1]),
            (L, W), (0.0, W)]
-HOLES_TONGUE = [(TONGUE_X - 4.5, 27.25), (TONGUE_X - 4.5, 41.25)]     # for two feet: a cable's pull stays off the FMC connector
-REVC_RIP = {"TX_INH", "ADC_D4", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
+HOLES_TONGUE = [(TONGUE_X - 20.0, 17.0), (TONGUE_X - 20.0, 51.5)]     # for two feet: a cable's pull stays off the FMC connector
+REVC_RIP = {"TX_INH", "ADC_DCO_N", "REF_TX_SRC", "TCXO_OUT", "REFIN_SQ", "REF_SEL"}                                   # nets laid again whole
 REVC_INJ_CUT = (156.0, 30.0, 157.5, 37.6)               # ST_LINE's copper where the injection switch goes
 # where the transmit/receive switch's 50 ohm lines run on the tongue's top: no part there but their own
-REVC_KEEP = [(TONGUE_X - 13.2, 19.3, TONGUE_X - 4.0, 21.2), (TONGUE_X - 13.2, 47.3, TONGUE_X - 4.0, 49.2),
-             (TONGUE_X - 13.2, 19.3, TONGUE_X - 11.3, 49.2)]
+REVC_KEEP = [(TONGUE_X - 14.7, 19.3, TONGUE_X - 4.0, 21.2), (TONGUE_X - 14.7, 47.3, TONGUE_X - 4.0, 49.2),
+             (TONGUE_X - 14.7, 19.3, TONGUE_X - 12.8, 49.2)]
 # the station rail's pour under the tongue, on the supplies' layer
 REVC_POURS = [("rail pour 3V3_ST", "3V3_ST", "In4.Cu", [(168.6, 29.6), (174.6, 29.6), (174.6, 25.2), (183.5, 25.2), (183.5, 20.6),
                (193.0, 20.6), (193.0, 32.0), (186.0, 32.0), (186.0, 37.0), (193.0, 37.0), (193.0, 54.0), (183.0, 54.0), (183.0, 43.0),
-               (168.6, 43.0)], 1600)]
+               (168.6, 43.0)], 1600),
+              ("rail pour 3V3_TONE", "3V3_TONE", "In4.Cu", [(195.0, 22.0), (211.5, 22.0), (211.5, 47.0), (195.0, 47.0)], 1601)]
 # the long pair to GBTCLK0: where its centre line begins under the blocks C1524, C1525 and ends beside the connector's D04, D05
 REVC_PAIR_ENDS = ((179.3, 40.3), (8.4, 54.55))

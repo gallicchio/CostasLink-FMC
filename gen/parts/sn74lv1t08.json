@@ -1,0 +1,144 @@
+{
+ "key": "sn74lv1t08",
+ "value": "SN74LV1T08",
+ "mpn": "SN74LV1T08DCKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C130199",
+ "datasheet": {
+  "file": "datasheets/revC/sn74lv1t08.pdf",
+  "text": "datasheets/txt/sn74lv1t08.txt",
+  "doc": "SCLS739F",
+  "date": "2025-10",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lv1t08.pdf"
+ },
+ "package": {
+  "name": "DCK, SC70-5",
+  "pins": 5,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+  "cite": [
+   "L731: SN74LV1T08DCKR Active Production SC70 (DCK) | 5"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L137: A 1 I Input A"
+  },
+  {
+   "num": "2",
+   "name": "B",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L138: B 2 I Input B"
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L139: GND 3 G Ground"
+  },
+  {
+   "num": "4",
+   "name": "Y",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "L140: Y 4 O Output Y"
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L141: VCC 5 P Positive supply"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.6,
+   "vmax": 5.5,
+   "absmax": 7.0,
+   "cite": [
+    "L190: VCC Supply voltage 1.6 5.5 V",
+    "L159: VCC Supply voltage range –0.5 7.0"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "v": 1.37
+   },
+   "vil": {
+    "v": 0.65
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 7.0,
+   "above_rail": null,
+   "off_state": "not looked up: used from the rail that is always up",
+   "clamp_ma": null,
+   "cite": [
+    "L238: VCC = 3V to 3.3V 1.35 1.37",
+    "L246: VCC = 3V to 3.6V 0.8 0.65"
+   ]
+  },
+  {
+   "pins": [
+    "Y"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.5
+   },
+   "vol": {
+    "v": 0.252
+   },
+   "abs_v": null,
+   "above_rail": 0.5,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L260: IOH = –5.5mA 3.3V 2.9 2.8",
+    "L273: IOL = 5.5mA 0.2 0.252"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": 0.001,
+   "max_ma": 0.01,
+   "cond": "static, 3.3 V",
+   "cite": "L282: 3.3V 1 10"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [],
+ "figures": {
+  "VOH min, IOH = -100 uA (below VCC)": {
+   "value": 0.1,
+   "unit": "V",
+   "cond": "the sheet's row is 20 uA",
+   "cite": "L248: IOH = –20µA 1.65V to 5.5V VCC – 0.1"
+  },
+  "VOL max, IOL = 100 uA": {
+   "value": 0.1,
+   "unit": "V",
+   "cond": "the sheet's row is 20 uA",
+   "cite": "L265: IOL = 20µA 1.65V to 5.5V 0.1"
+  }
+ },
+ "notes": "an AND gate that reads 1.8 V logic on a 3.3 V supply; levels are the sheet's for 3.0 to 3.3 V"
+}

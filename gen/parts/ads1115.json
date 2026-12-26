@@ -1,0 +1,159 @@
+{
+ "key": "ads1115",
+ "value": "ADS1115",
+ "mpn": "ADS1115IDGSR",
+ "maker": "Texas Instruments",
+ "lcsc": "C37593",
+ "datasheet": {
+  "file": "datasheets/revC/ads1115.pdf",
+  "text": "datasheets/txt/ads1115.txt",
+  "doc": "SBAS444",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf"
+ },
+ "package": {
+  "name": "DGS, VSSOP-10, 3 x 3 mm, 0.5 mm pitch",
+  "pins": 10,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
+  "cite": [
+   "L2613: ADS1115IDGSR Active Production VSSOP (DGS) | 10"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "ADDR",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L149: ADDR 1 1 1"
+  },
+  {
+   "num": "2",
+   "name": "ALERT/RDY",
+   "kind": "od",
+   "domain": "VDD",
+   "cite": "L155: ALERT/RDY — 2 2"
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L157: GND 3 3 3"
+  },
+  {
+   "num": "4",
+   "name": "AIN0",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L150: AIN0 4 4 4"
+  },
+  {
+   "num": "5",
+   "name": "AIN1",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L151: AIN1 5 5 5"
+  },
+  {
+   "num": "6",
+   "name": "AIN2",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L152: AIN2 — — 6"
+  },
+  {
+   "num": "7",
+   "name": "AIN3",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L153: AIN3 — — 7"
+  },
+  {
+   "num": "8",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L161: VDD 8 8 8"
+  },
+  {
+   "num": "9",
+   "name": "SDA",
+   "kind": "od",
+   "domain": "VDD",
+   "cite": "L160: SDA 9 9 9"
+  },
+  {
+   "num": "10",
+   "name": "SCL",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L159: SCL 10 10 10"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 2.0,
+   "vmax": 5.5,
+   "absmax": 7.0,
+   "cite": [
+    "L203: Power supply (VDD to GND) 2 5.5 V",
+    "L177: VDD to GND –0.3 7"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "SCL",
+    "SDA",
+    "ADDR",
+    "ALERT/RDY"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": {
+    "v": 0.4
+   },
+   "abs_v": 5.5,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": 10,
+   "cite": [
+    "L288: VIH High-level input voltage 0.7 VDD",
+    "L289: VIL Low-level input voltage GND 0.3 VDD",
+    "L290: VOL Low-level output voltage IOL = 3mA GND 0.15 0.4",
+    "L179: Digital input voltage SDA, SCL, ADDR, ALERT/RDY GND – 0.3 5.5"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 0.15,
+   "max_ma": 0.3,
+   "cond": "operating",
+   "cite": "L310: TA = 25°C 150 200"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "an analog input more than 0.3 V above VDD: L178: Analog input voltage AIN0, AIN1, AIN2, AIN3 GND – 0.3 VDD + 0.3"
+ ],
+ "figures": {
+  "data rate": {
+   "value": 860,
+   "unit": "SPS",
+   "cond": "at most",
+   "cite": "L259: 8, 16, 32, 64, 128, 250, 475, 860"
+  }
+ },
+ "notes": "ADDR on SCL: address 0x4B"
+}
