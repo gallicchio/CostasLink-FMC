@@ -45,9 +45,9 @@ JACKS = {
 # Labels whose place is set by hand, (x, y, angle) of their centre in the generator's frame (Prompt 63: the fan header
 # took the gap under the DC jack where its label stood, and no clear patch of 13 x 3 mm is left within 12 mm of the
 # jack; the jack's eFuse moved 0.85 mm west so that its label stands on end in the strip between them, and the fan's
-# stands on end beside the header's pin 1)
+# stands on end beside the header's pin 1. Rev C: the DC jack stands up elsewhere and has room for its label again)
 import floorplan as _F      # (D+2: the two hand places moved with the block east of the band)
-AT = {"J350": (_F.bx(107.93), 34.6, 90), "J1400": (_F.bx(106.85), 43.8, 90)}
+AT = {"J1400": (_F.bx(106.85), 43.8, 90)}
 # what the generator wrote before these: removed from a routed board before relabelling
 OLD = {"IN3", "TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",

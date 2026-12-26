@@ -132,6 +132,10 @@ def notes(B, P, rows, supplied, gerbers, zpath):
         for t in used:
             N += OF.wrap("  " + t)
         N += [""]
+    for ref, (mpn, what) in sorted(BI.CONSIGNED.items()):
+        N += OF.wrap("%s IS SENT IN FIRST: %s (%s). JLCPCB does not sell it. Send %d for %d boards and one spare (Parts Manager, Consigned Parts), and order the "
+                     "boards when it is booked in: on the BOM page, give its line the number that JLCPCB gave the parcel. Without that number JLCPCB leaves "
+                     "it off without a word." % (ref, mpn, what, RC.BOARDS + 1, RC.BOARDS)) + [""]
     if BI.JACKS_BY_HAND:
         N += OF.wrap("%s ARE NOT IN THIS ORDER: Amphenol RF 132322, %d for %d boards, bought elsewhere and soldered by hand (JACKS_BY_HAND.txt). "
                      "JLCPCB leaves them off." % (" and ".join(B.jacks), len(B.jacks) * RC.BOARDS, RC.BOARDS)) + [""]
@@ -175,9 +179,9 @@ def main():
         p = P[ref]
         if p["dnp"]:
             continue
-        if not p["lcsc"]:
+        if not p["lcsc"] and ref not in BI.CONSIGNED:
             missing.append(ref)
-        key = (p["value"], p["fp"].split(":")[1], p["lcsc"])
+        key = ("%s, CONSIGNED" % BI.CONSIGNED[ref][0] if ref in BI.CONSIGNED else p["value"], p["fp"].split(":")[1], p["lcsc"])
         rows.setdefault(key, []).append(ref)
     bom = os.path.join(OUT, TAG + "_bom.csv")
     with open(bom, "w", newline="") as fh:

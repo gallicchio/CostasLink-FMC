@@ -322,6 +322,10 @@ JLC_ROTATION_BY_PART = {
     "C963430": (270, "predicted", "TPS7A2018 on SOT-23-5 (U310): footprint_check's fit by pin number lays JLCPCB's "
                                   "TSOT-23-5 drawing on ours at 90 deg, 5 pads to 0.013 mm, so 270; the footprint's 180 "
                                   "(the TPS7A2033's, C2862740, fits at 180) does not apply to this part"),
+    # rev C (2026-12-26), the same case twice: footprint_check's fit lays JLCPCB's drawing on ours at 90 deg, and the simulated placement misses at the
+    # footprint's own angle
+    "C23654": (270, "predicted", "SN74LVC1G125DBVR on SOT-23-5 (U1600): JLCPCB draws this one a quarter turn from KiCad's"),
+    "C473347": (270, "predicted", "SN74LVC2G157DCUR on VSSOP-8 2.3x2 (U1601-U1607): JLCPCB draws this one a quarter turn from KiCad's"),
     "C496549": (0, "predicted", "vertical SMA BWSMA-KE-Z001 on SMA_Vertical_THT_Universal (J670, J1000, J1050, "
                                 "J1100-J1130): JLCPCB numbers its pins unlike ours; by position their drawing lies on "
                                 "ours at 0 deg, the five holes to 0.014 mm, the centre pin on our centre pin; a square "

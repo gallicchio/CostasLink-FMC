@@ -424,9 +424,30 @@ def jack_pour(b):
     return n
 
 
+def relief(b):
+    """No ground on In1 under C1681's pad on the line to the pulse stamper's switch, as under every two-pad part's on a 50 ohm net (gen/copper.py rf_relief)."""
+    if any(z.GetZoneName() == "relief C1681.1" for z in b.Zones()):
+        return
+    p = b.FindFootprintByReference("C1681").FindPadByNumber("1").GetBoundingBox()
+    z = pcbnew.ZONE(b)
+    z.SetIsRuleArea(True)
+    z.SetDoNotAllowZoneFills(True)
+    for fn in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints):
+        fn(False)
+    z.SetLayer(pcbnew.In1_Cu)
+    ol = z.Outline()
+    ol.NewOutline()
+    e = nm(0.1)
+    for x, y in ((p.GetLeft() - e, p.GetTop() - e), (p.GetRight() + e, p.GetTop() - e), (p.GetRight() + e, p.GetBottom() + e), (p.GetLeft() - e, p.GetBottom() + e)):
+        ol.Append(x, y)
+    z.SetZoneName("relief C1681.1")
+    b.Add(z)
+
+
 def jack(src, out):
     b = pcbnew.LoadBoard(src)
     n = jack_pour(b)
+    relief(b)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(out)
     print("jack: %d pour over the jack's pin" % n)
@@ -460,6 +481,7 @@ def pre(src, out):
             z.SetZoneName("antipad " + f.GetReference())
             b.Add(z)
     jack_pour(b)
+    relief(b)
     for name, net, layer, pts, prio in F.REVC_POURS:
         pour(b, name, net, b.GetLayerID(layer), pts, prio)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())

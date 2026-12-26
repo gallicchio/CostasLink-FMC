@@ -274,6 +274,12 @@ class Survey:
         if r["mark"] < A_MIN:
             r["verdict"] = "NONE"
             return
+        # a dot of ours is the mark, however large another piece of the drawing is (C351: the square corners at its other end)
+        for g in fp.GraphicalItems():
+            if is_dot(g, pcbnew):
+                where = (mm(g.GetCenter().x), mm(g.GetCenter().y))
+                piece = pcbnew.SHAPE_POLY_SET()
+                g.TransformShapeToPolygon(piece, g.GetLayer(), 0, pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
         # is it at pin 1 (the cathode), not at one of pin 1's images?
         px, py = r["p1"]
         d1 = math.hypot(where[0] - px, where[1] - py)
@@ -332,6 +338,12 @@ class Survey:
         body = _rect(pcbnew, fab) if fab else None
         edge = _box(self.b.GetBoardEdgesBoundingBox(), mm)
         near = [q for q in self.marked[side] if abs(q[0] - px) < REACH + 3 and abs(q[1] - py) < REACH + 3]
+        ink = pcbnew.SHAPE_POLY_SET()                              # the neighbours' drawings: a dot on one of them is no mark
+        for (bb, rf, poly) in self.yards[side]:
+            if rf != ref and _hit(bb, box, 0.6):
+                ink.BooleanAdd(self.silk(self.fps[rf][0], side))
+        if not ink.IsEmpty():
+            _inflate(ink, pcbnew, 0.1)
         best = None
         n = int(REACH / 0.1)
         for i in range(-n, n + 1):
@@ -354,6 +366,10 @@ class Survey:
                 dot = _disc(pcbnew, x, y, DOT_R)
                 t = pcbnew.SHAPE_POLY_SET(dot)
                 t.BooleanIntersection(op)
+                if not t.IsEmpty():
+                    continue
+                t = pcbnew.SHAPE_POLY_SET(dot)
+                t.BooleanIntersection(ink)
                 if not t.IsEmpty():
                     continue
                 tier = 0
@@ -400,7 +416,7 @@ def add(board, pcbnew, also_hidden=True):
     for ref, r in sorted(sv.rows.items()):
         if not r["needs"]:
             continue
-        missing = r["verdict"] != "mark" or any(w.startswith("the board") for w, t in r.get("over", ()))
+        missing = r["verdict"] != "mark" or any(w.startswith("the board") for w, t in r.get("over", ())) or bool(r.get("crossed"))
         hidden = r["verdict"] == "mark" and r["seen"] < A_SMALL
         if not (missing or (also_hidden and hidden)):
             continue

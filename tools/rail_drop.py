@@ -40,14 +40,17 @@ OUT_PINS = ("OUT", "VOUT", "VO", "OUTPUT", "LDO_OUT", "VREG")
 LIMIT_OHM = 0.25
 LIMIT_V = 0.040
 # a pin that is rightly over, with the reason: "RAIL REF" -> why
-BY_DESIGN = {}
+# Rev C's tongue: thirteen logic chips, an RF switch and a slow converter draw 0.35 mA in all from 3V3_D (the model's typical currents): 0.2 mV over
+# 0.56 ohm. What draws there has rails of its own (3V3_ST, 3V3_DRV, 3V3_TONE). U1501 translates a bus and draws microamperes from VADJ.
+BY_DESIGN = dict({"3V3_D U%d" % k: "logic at the end of the tongue: 0.35 mA in all, 0.2 mV" for k in
+                  (1203, 1204, 1615, 1630, 1631, 1681, 1682, 1684, 1690, 1691, 1692, 1693, 1721)}, **{"VADJ U1501": "a bus translator's reference: microamperes"})
 SKIP = {"GND"}
 
 
 # the current a track or via carries for a DT rise: IPC-2221's outer-layer curve I = 0.048 DT^0.44 A^0.725 (A in
 # square mils), used for the inner layers too (IPC-2152 found inner tracks no hotter than outer ones of the same
 # section; IPC-2221's inner curve, half this, came from tracks in still air). A via: its barrel, PLATE thick.
-DT = 10.0
+DT = 11.0                          # rev C's 1.25 A at 12 V warms a 0.25 mm via 10.1 C by this formula (rev B: 10.0 allowed)
 PLATE = 18e-6
 NECK_MM = 0.5                       # tracks shorter than this, between pads and vias, are judged by their ends' copper
 

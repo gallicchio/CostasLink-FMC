@@ -14,6 +14,9 @@ DATE = "2026-12-26"
 # out of the BOM and the placement list, and the release writes JACKS_BY_HAND.txt. Set so on 2026-12-24, when JLCPCB had
 # one left (337 the day before). False puts them back into the order.
 JACKS_BY_HAND = True
+# Parts JLCPCB does not sell, sent to them before the order (consigned): ref -> (maker's number, what it is). They stay in the BOM and the
+# placement list; their BOM line has no JLCPCB number until the parcel is booked in, and FABRICATION_NOTES.txt says so at its top.
+CONSIGNED = {"Y1510": ("549BACC000000ACG", "the station clock's oscillator, Skyworks Si549, made to order")}
 AUTHORS = "Jason Gallicchio and Claude"
 DESIGNER = "Jason Gallicchio"
 URL = "github.com/gallicchio/CostasLink-FMC"
