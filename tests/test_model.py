@@ -55,8 +55,8 @@ def main():
     ok.append(case("an LVDS pair crossed",
                    lambda c: c.add("UT02", CMP, OUT_P="IW1_N", OUT_N="IW1_P", VCC="3P3V", GND="GND"),
                    "pair polarity"))
-    # a pair declared turned at a part where only one leg is (here: none), which would be a short of the declaration's sense
-    ok.append(case("a pair declared turned at a chip where it is not", lambda c: c.turned_pair("U1535", "DIV", "planted"), "pair polarity"))
+    # a turn declared at a chip whose pins are the usual way round
+    ok.append(case("a pair declared turned at a chip where it is not", lambda c: c.turned_pair("U1540", "ECK", "planted"), "pair polarity"))
     # two outputs on one net
     def two(c):
         c.add("UT03", BUF, A="GND", Y="X903", VCC="3P3V", GND="GND")

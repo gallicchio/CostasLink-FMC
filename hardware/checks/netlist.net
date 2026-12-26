@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-26T10:35:33")
+		(date "2026-12-26T13:57:58")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -64681,10 +64681,10 @@
 							(num "3")
 						)
 						(pin
-							(num "2")
+							(num "9")
 						)
 						(pin
-							(num "9")
+							(num "2")
 						)
 					)
 				)
@@ -75415,19 +75415,19 @@
 			(name "CLKQ_N")
 			(class "Pair")
 			(node
-				(ref "R1541")
+				(ref "R1540")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R1542")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1540")
-				(pin "6")
-				(pinfunction "Q-_6")
+				(pin "7")
+				(pinfunction "Q+_7")
 				(pintype "output")
 			)
 			(node
@@ -75442,19 +75442,19 @@
 			(name "CLKQ_P")
 			(class "Pair")
 			(node
-				(ref "R1540")
+				(ref "R1541")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R1542")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1540")
-				(pin "7")
-				(pinfunction "Q+_7")
+				(pin "6")
+				(pinfunction "Q-_6")
 				(pintype "output")
 			)
 			(node
@@ -75485,8 +75485,8 @@
 			)
 			(node
 				(ref "U1540")
-				(pin "1")
-				(pinfunction "D+_1")
+				(pin "2")
+				(pinfunction "D-_2")
 				(pintype "input")
 			)
 		)
@@ -76355,39 +76355,6 @@
 			(name "DIV_N")
 			(class "Pair")
 			(node
-				(ref "R1531")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R1532")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1530")
-				(pin "1")
-				(pinfunction "D+_1")
-				(pintype "input")
-			)
-			(node
-				(ref "U1530")
-				(pin "6")
-				(pinfunction "Q-_6")
-				(pintype "output")
-			)
-			(node
-				(ref "U1535")
-				(pin "20")
-				(pinfunction "CLKin*_20")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "142")
-			(name "DIV_P")
-			(class "Pair")
-			(node
 				(ref "R1530")
 				(pin "1")
 				(pintype "passive")
@@ -76407,6 +76374,39 @@
 				(ref "U1530")
 				(pin "7")
 				(pinfunction "Q+_7")
+				(pintype "output")
+			)
+			(node
+				(ref "U1535")
+				(pin "20")
+				(pinfunction "CLKin*_20")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "142")
+			(name "DIV_P")
+			(class "Pair")
+			(node
+				(ref "R1531")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1532")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1530")
+				(pin "1")
+				(pinfunction "D+_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U1530")
+				(pin "6")
+				(pinfunction "Q-_6")
 				(pintype "output")
 			)
 			(node
@@ -77086,14 +77086,14 @@
 			)
 			(node
 				(ref "U1540")
-				(pin "2")
-				(pinfunction "D-_2")
+				(pin "1")
+				(pinfunction "D+_1")
 				(pintype "input")
 			)
 			(node
 				(ref "U1550")
-				(pin "2")
-				(pinfunction "D-_2")
+				(pin "1")
+				(pinfunction "D+_1")
 				(pintype "input")
 			)
 		)
@@ -87677,19 +87677,19 @@
 			(name "PPSQ_N")
 			(class "Pair")
 			(node
-				(ref "R1551")
+				(ref "R1550")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R1552")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1550")
-				(pin "6")
-				(pinfunction "Q-_6")
+				(pin "7")
+				(pinfunction "Q+_7")
 				(pintype "output")
 			)
 			(node
@@ -87704,19 +87704,19 @@
 			(name "PPSQ_P")
 			(class "Pair")
 			(node
-				(ref "R1550")
+				(ref "R1551")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R1552")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "U1550")
-				(pin "7")
-				(pinfunction "Q+_7")
+				(pin "6")
+				(pinfunction "Q-_6")
 				(pintype "output")
 			)
 			(node
@@ -87747,8 +87747,8 @@
 			)
 			(node
 				(ref "U1550")
-				(pin "1")
-				(pinfunction "D+_1")
+				(pin "2")
+				(pinfunction "D-_2")
 				(pintype "input")
 			)
 		)
@@ -89603,8 +89603,8 @@
 			)
 			(node
 				(ref "U1520")
-				(pin "7")
-				(pinfunction "IN0_N_7")
+				(pin "6")
+				(pinfunction "IN0_P_6")
 				(pintype "input")
 			)
 			(node
@@ -89625,8 +89625,8 @@
 			)
 			(node
 				(ref "U1520")
-				(pin "6")
-				(pinfunction "IN0_P_6")
+				(pin "7")
+				(pinfunction "IN0_N_7")
 				(pintype "input")
 			)
 			(node

@@ -410,6 +410,28 @@ def pour(b, name, net, layer, pts, prio, clear=0.2):
     b.Add(z)
 
 
+def jack_pour(b):
+    """The DC jack's pour on the back goes on over the vertical jack's pin: 2.55 A went through 0.5 mm of a 0.30 mm track (tools/neck_check.py, 2026-12-26)."""
+    n = 0
+    for z in b.Zones():
+        if z.GetNetname() == "12V_JACK" and z.IsOnLayer(pcbnew.B_Cu) and not z.GetIsRuleArea():
+            r = pcbnew.SHAPE_POLY_SET()
+            r.NewOutline()
+            for x, y in ((159.0, 31.2), (162.3, 31.2), (162.3, 36.0), (159.0, 36.0)):
+                r.Append(P(x, y))
+            z.Outline().BooleanAdd(r)
+            n += 1
+    return n
+
+
+def jack(src, out):
+    b = pcbnew.LoadBoard(src)
+    n = jack_pour(b)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    b.Save(out)
+    print("jack: %d pour over the jack's pin" % n)
+
+
 def pre(src, out):
     """The copper with a drawing of its own: the three end launches (gen/copper.py), the vertical jacks' antipads, the
     pours of gen/floorplan.py REVC_POURS."""
@@ -437,6 +459,7 @@ def pre(src, out):
                 ol.Append(nm(x + 2.0 * math.cos(a)), nm(y + 2.0 * math.sin(a)))
             z.SetZoneName("antipad " + f.GetReference())
             b.Add(z)
+    jack_pour(b)
     for name, net, layer, pts, prio in F.REVC_POURS:
         pour(b, name, net, b.GetLayerID(layer), pts, prio)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
@@ -543,4 +566,4 @@ def courts(src, out):
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if x != "--inside"]
-    sys.exit({"strip": strip, "shapes": shapes, "parts": parts, "courts": courts, "pre": pre, "lay": lay, "trim": trim}[a[0]](*a[1:]) or 0)
+    sys.exit({"strip": strip, "shapes": shapes, "parts": parts, "courts": courts, "pre": pre, "lay": lay, "trim": trim, "jack": jack}[a[0]](*a[1:]) or 0)

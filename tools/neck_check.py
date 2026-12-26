@@ -58,7 +58,7 @@ MORE = {"MTX_RF": ("L1301", {"L1300": 0.575}), "TX_ANT": ("L1300", {"J1300": 0.5
         "REFIN_X": ("R651", {"Q650": 0.13}), "LINK_IN01_S": ("Q1001", {"Q1002": 0.13}), "LINK_IN23_S": ("Q1021", {"Q1022": 0.13}), "LINK_IN45_S": ("Q1041", {"Q1042": 0.13})}
 MORE.update({"IN%d_X" % k: ("R10%d1" % k, {"Q*": 0.13}) for k in range(7)})
 FEEDS = {"12P0V": "J101", "VADJ": "J101", "3P3VAUX": "J101", "12V_BUS": "U200 U350"}      # where the model names no one part
-NO_POWER = [(r"(EN|UV|OV|FB|PG|NR|SS|RT|DVDT|ILM|ITIMER|FLT)_.*|PA_NR|PA_EN|CMP_EN|FAN_EN|RAILS_PG|JACK_GOOD|MAST_[RT]X_EN|LINK_IN\d\d|TERM_\w+", "a control, setting or sense pin: under 1 mA"),
+NO_POWER = [(r"(EN|UV|OV|FB|PG|NR|SS|RT|DVDT|ILM|ITIMER|FLT)_.*|PA_NR|PA_EN|ST_EN|TONE_EN|CMP_EN|FAN_EN|RAILS_PG|JACK_GOOD|MAST_[RT]X_EN|LINK_IN\d\d|TERM_\w+", "a control, setting or sense pin: under 1 mA"),
             (r"BST_\w+", "a converter's bootstrap: the charge of one gate each cycle, some mA in the mean"),
             (r"RX_IN|RX_G_IN|TX_D_IN", "a coil from an RF line to ground, no direct current"),
             (r"FAN_TACH", "the fan's tachometer: a pull-up of 10 k"), (r"3P3V", "the carrier's 3.3 V: four connector pins and nothing else")]

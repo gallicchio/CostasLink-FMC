@@ -199,4 +199,6 @@ A["Si549"] = dict(w=20.32, left=["8", N, "7", N, "2"], right=["4", N, "5", N, "1
 A["PCA9306"] = dict(w=20.32, left=["3"] + gap(4) + ["4"] + gap(4) + ["2"], right=["6"] + gap(4) + ["5"] + gap(4) + ["7", "8"], bottom=["1"])
 A["HMC8038"] = dict(w=22.86, left=["3"] + gap(3) + ["2", N, "5"], right=["9"] + gap(8) + ["12"], top=["1"],
                     bottom=["10", "11", "17"], bottom_x=[-5.08, 0.0, 5.08], hide="nc", stack={"10": ["4", "6", "7", "8", "13", "14", "15", "16"]})
+# ADS1115: the pin nobody uses at the bottom, or its name runs into VDD's
+A["ADS1115"] = dict(w=20.32, left=["1", "4", "5", "6", "7", "10"], right=["9", N, "2"], top=["8"], bottom=["3"])
 A["TMP1075"] = dict(w=17.78, left=["1", "2"], right=["3", N, "7", "6", "5"], top=["8"], bottom=["4"])

@@ -185,24 +185,6 @@
 				(pin open_collector line
 					(at 15.24 6.35 180)
 					(length 5.08)
-					(name "ALERT/RDY"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 15.24 3.81 180)
-					(length 5.08)
 					(name "SDA"
 						(effects
 							(font
@@ -211,6 +193,24 @@
 						)
 					)
 					(number "9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 15.24 1.27 180)
+					(length 5.08)
+					(name "ALERT/RDY"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -7987,8 +7987,8 @@
 		(pin "6" (uuid "079e8c0e-e76f-a678-c00c-67a2b6821837"))
 		(pin "7" (uuid "574ac153-516d-4fd3-52e6-9289778aa89f"))
 		(pin "10" (uuid "03f9fae6-6f28-7876-59eb-4380070a1e29"))
-		(pin "2" (uuid "f0495537-3e20-bb9e-697d-abd15614653c"))
-		(pin "9" (uuid "1575e949-f287-837b-23dc-7fd03dc68b51"))
+		(pin "9" (uuid "6738035f-57fe-e798-5376-e36439941283"))
+		(pin "2" (uuid "1198d8fd-259f-7813-ef29-1a040cc22812"))
 		(pin "8" (uuid "49bf4460-b898-dd91-343b-ec50d663f069"))
 		(pin "3" (uuid "575cc2e2-fda9-42af-57db-25beee2d0264"))
 		(instances (project "CostasLink-FMC" (path "/cf6a3362-ea98-0a1a-ecee-06533f2103fb" (reference "U1721") (unit 1)))))
@@ -8022,14 +8022,14 @@
 		(instances (project "CostasLink-FMC" (path "/cf6a3362-ea98-0a1a-ecee-06533f2103fb" (reference "#PWR") (unit 1)))))
 	(hierarchical_label "HK_SCL" (shape passive) (at 1064.2600 476.2500 180) (effects (font (size 1.00 1.00)) (justify right)) (uuid "2f191546-91e8-0742-34d9-5680f43685ba"))
 	(hierarchical_label "HK_SCL" (shape passive) (at 1079.5000 488.9500 180) (effects (font (size 1.00 1.00)) (justify right)) (uuid "10e0b637-e197-f058-7c06-a9abb23565d0"))
-	(hierarchical_label "HK_SDA" (shape passive) (at 1130.3000 478.7900 0) (effects (font (size 1.00 1.00)) (justify left)) (uuid "a320d262-233d-dded-3d29-d7eed440667d"))
+	(hierarchical_label "HK_SDA" (shape passive) (at 1130.3000 476.2500 0) (effects (font (size 1.00 1.00)) (justify left)) (uuid "e5bb1a07-1df3-0b5e-20de-3051fed5b7be"))
 	(global_label "MON_AP" (shape passive) (at 1089.6600 478.7900 180) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "706b4a69-b6ee-af21-f669-dfad275be690")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 1089.6600 478.7900 180) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "MON_AN" (shape passive) (at 1089.6600 481.3300 180) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "11ad1182-3c8c-e0b1-5529-bd4ba433d580")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 1089.6600 481.3300 180) (effects (font (size 1.27 1.27)) (hide yes))))
 	(global_label "MON_TEMP" (shape passive) (at 1089.6600 483.8700 180) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "845e877c-797a-10d9-73d6-5a6f43f1ded3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 1089.6600 483.8700 180) (effects (font (size 1.27 1.27)) (hide yes))))
-	(no_connect (at 1125.2200 476.2500) (uuid "687ab11a-907c-181a-8ecb-555981b2afc4"))
+	(no_connect (at 1125.2200 481.3300) (uuid "d22eb99a-1d92-f2d1-68e8-1ec5fc957912"))
 	(symbol (lib_id "CostasLink-FMC:PWR_GND") (at 1109.9800 501.6500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "29f7f7d1-ea36-2d87-b180-2cbaca86b9d9")
 		(property "Reference" "#PWR" (at 1109.9800 501.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9972,7 +9972,7 @@
 	(wire (pts (xy 1094.7400 488.9500) (xy 1089.6600 488.9500)) (stroke (width 0) (type default)) (uuid "e1fb7e7e-64bd-0c2c-1400-0bc16d86809a"))
 	(wire (pts (xy 1089.6600 488.9500) (xy 1084.5800 488.9500)) (stroke (width 0) (type default)) (uuid "c52a50d9-95e1-87ed-f207-fa4fe87fd39e"))
 	(wire (pts (xy 1084.5800 488.9500) (xy 1079.5000 488.9500)) (stroke (width 0) (type default)) (uuid "e39881fb-9042-98fa-485e-2878c4afdc20"))
-	(wire (pts (xy 1125.2200 478.7900) (xy 1130.3000 478.7900)) (stroke (width 0) (type default)) (uuid "6460aff7-311f-f778-2c66-c9d011228b93"))
+	(wire (pts (xy 1125.2200 476.2500) (xy 1130.3000 476.2500)) (stroke (width 0) (type default)) (uuid "75b91dcd-55c9-9823-b600-5d6c232bcf89"))
 	(wire (pts (xy 1094.7400 478.7900) (xy 1089.6600 478.7900)) (stroke (width 0) (type default)) (uuid "6b253157-fb79-70a8-cda1-5f1188a2dcaa"))
 	(wire (pts (xy 1094.7400 481.3300) (xy 1089.6600 481.3300)) (stroke (width 0) (type default)) (uuid "869da7fd-0a0a-ac4b-87e0-eaa276d7c304"))
 	(wire (pts (xy 1094.7400 483.8700) (xy 1089.6600 483.8700)) (stroke (width 0) (type default)) (uuid "fce8d66d-b23d-e626-2732-9f373f84d12c"))
