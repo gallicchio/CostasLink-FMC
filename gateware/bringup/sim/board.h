@@ -632,7 +632,7 @@ struct Board {
     double st_hz = 0, ppm_si = 0.4; bool rx_vcxo = true;
     double clk(int n, int depth = 0) {
         if (depth > 14 || stuck.count(n)) return 0;
-        if (clocked.empty()) for (auto &p : value) if (p.first[0] == 'U' || p.first[0] == 'Y') for (const char *q : {"OUT", "CLK+", "R", "Y", "OUT0_P", "OUT1_P", "OUT2_P", "CLKout0", "CLKout1", "CLKout2", "CLKout3", "CLKout4", "Q+"}) if (pin[p.first].count(q)) clocked[net(pin[p.first][q])].push_back(p.first);
+        if (clocked.empty()) for (auto &p : value) if (p.first[0] == 'U' || p.first[0] == 'Y') for (const char *q : {"OUT", "CLK+", "R", "Y", "OUT0_P", "OUT1_P", "OUT2_P", "CLK-", "OUT0_N", "OUT1_N", "OUT2_N", "Q-", "CLKout0", "CLKout1", "CLKout2", "CLKout3", "CLKout4", "Q+"}) if (pin[p.first].count(q)) clocked[net(pin[p.first][q])].push_back(p.first);
         auto here = clocked.find(n);
         if (here != clocked.end()) for (auto &r : here->second) {
             const std::string &v = value[r];
@@ -641,14 +641,14 @@ struct Board {
             auto on = [&](const char *q) { return clk(P(r, q), depth + 1); };
             if (r == "Y600" && is("OUT")) return up("VCC") ? 25e6 * (1 + ppm_tcxo * 1e-6) : 0;
             if (r == "Y610" && is("OUT")) return up("VDD") ? f_vcxo : 0;
-            if (r == "Y1510" && is("CLK+")) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as set to 250 MHz: its own bus is not modelled
+            if (r == "Y1510" && (is("CLK+") || is("CLK-"))) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as set to 250 MHz: its own bus is not modelled
             if (v.rfind("SN65LVDT2", 0) == 0 && is("R")) return ref_in > 0 && refin_runs(0.7) ? ref_in : 0;
             if (v.rfind("SN74LVC1G34", 0) == 0 && is("Y")) return up("VCC") ? on("A") : 0;
             if (v.rfind("SN74LVC1G125", 0) == 0 && is("Y")) return up("VCC") && !hi("OE") ? on("A") : 0;
             if (v.rfind("SN74LVC2G157", 0) == 0 && is("Y")) return up("VCC") && !hi("G") ? on(hi("A/B") ? "B" : "A") : 0;
-            if (v.rfind("LMK1D1204", 0) == 0) for (const char *q : {"OUT0_P", "OUT1_P", "OUT2_P"}) if (is(q)) return up("VDD") ? on(v_at(P(r, "IN_SEL")) > 1.6 ? "IN1_P" : "IN0_P") : 0;
+            if (v.rfind("LMK1D1204", 0) == 0) for (const char *q : {"OUT0_P", "OUT1_P", "OUT2_P", "OUT0_N", "OUT1_N", "OUT2_N"}) if (is(q)) return up("VDD") ? on(v_at(P(r, "IN_SEL")) > 1.6 ? "IN1_P" : "IN0_P") : 0;
             if (v.rfind("LMK00105", 0) == 0) for (int k = 0; k < 5; k++) if (is(("CLKout" + std::to_string(k)).c_str())) return up("Vdd") && v_at(P(r, "OE")) > 1.6 ? on("CLKin") : 0;
-            if (v.rfind("MC100EP52", 0) == 0 && is("Q+") && P(r, "D+") == P(r, "Q-")) return up("VCC") ? on("CLK+") / 2 : 0;
+            if (v.rfind("MC100EP52", 0) == 0 && (is("Q+") || is("Q-")) && P(r, "D+") == P(r, "Q-")) return up("VCC") ? on("CLK+") / 2 : 0;
         }
         for (int k : at[(size_t)n]) { const Res &q = res[(size_t)k]; int m = q.a == n ? q.b : q.a; if (q.r < 200 && !(q.r > 45 && q.r < 80) && std::isnan(rail[(size_t)m]) && m != from_) { int f0 = from_; from_ = n; double f = clk(m, depth + 1); from_ = f0; if (f > 0) return f; } }
         for (int m : caps[n]) if (m != from_) { int f0 = from_; from_ = n; double f = clk(m, depth + 1); from_ = f0; if (f > 0) return f; }
@@ -657,7 +657,7 @@ struct Board {
     int from_ = -1; std::map<int, std::vector<std::string>> clocked;                      // a net: the parts with a clock's output on it
     void slow_parts() {                                       // what follows from the expanders and the supplies
         for (auto &e : exps) expander(e);
-        for (auto &g : gates) g();
+        for (int k = 0; k < 2; k++) for (auto &g : gates) g();    // twice: a gate behind another settles in nanoseconds, not at the next step
         st_hz = clk(P("U1520", "OUT1_P"));
         fref_tx = V(net("3V3_PLL_TX")) < 3 ? 0 : clk(P("U520", "REF_IN"));
         fref_rx = V(net("3V3_PLL_RX")) < 3 ? 0 : clk(P("U500", "REF_IN")); rx_vcxo = std::fabs(fref_rx - f_vcxo) < 1;
