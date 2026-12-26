@@ -3404,3 +3404,13 @@ Answer (Claude Opus 5.6): `gateware/timing/nocard/BOARD_TEST.md` has the numbers
 - **The first run passed every step.** One stamp 4.6 to 5.3 ps rms, the stamper's error by a second ruler 5 ps rms, 1 ns steps within 52 ps, edges at random times 12 ps rms, IRIG-B right over the year's end.
 - **The repeat passed all but IRIG-B's error count,** a fault of the runner: the count goes on from the run before. Seen again in the simulator, mended, not run on the board since.
 - The board was given back as it was found, its keeper's design loaded again. J5's LA06 was driven only after the look with the weak pulls.
+
+## Prompt 135 (2026-12-26, about noon, from the session that plans Jason's projects, not his words)
+
+> A bounded follow-up, with NO further board time today [...]: 1. From the two runs' recorded data, test your own surmise with numbers: build the correction from run 1 only and apply it to run 2 [...]. 2. If the correction holds, put it where it belongs [...] and write the calibration of the four inputs' offsets [...]. 3. Extend the test page with
+> a short "next time on the board" list [...]. 4. Update `gateware/timing/README.md` and `HANDOFF.md` [...].
+
+Answer (Claude Opus 5.6): the numbers are in `gateware/timing/nocard/BOARD_TEST.md`.
+- **Half of the surmise was wrong.** The stamper's error by the second ruler goes from 5 to 0.6 ps rms with the first run's table, but most of it is the ruler's own. The stamps get no correction.
+- **The other half holds:** the first run's table of pad 0's 1 ns steps takes edges at random times, which had no part in it, from 11.5 to 8.4 ps rms. Pads 2 and 3 on J5 behave otherwise, and why is open.
+- **Written and simulated only:** the outputs' table, the inputs' delays, and the steps of the runner for both. 15 of 15 tests pass.

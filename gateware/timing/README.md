@@ -1,6 +1,11 @@
 # The station's time: stamps, timed edges, 10 MHz, 1 pps, IRIG-B
 
-For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. **The core has run on a bare ZCU102 on 2026-12-26 (`nocard/BOARD_TEST.md` has the numbers): one stamp is good to about 5 ps rms, an edge placed at a random time to 12 ps rms. The card's build has run on nothing.**
+For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. Three states, 2026-12-26:
+
+- **Ran on a real chip** (a bare ZCU102, two runs of one load; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 12 ps rms, 8.4 with a table of the output's own errors, worked out afterwards from the recorded data;
+  the 1 ns steps to 52 ps at the most; 1 pps leaves 9.8 ns after the second.
+- **Simulated only:** the program that applies that table and takes the inputs' delays off (`learned()`, `edge_ps()`, `less()`); the runner's mended IRIG-B step; `card_rev.v`; the card's build in `zcu102/`, which is built and has run on nothing.
+- **Open:** the jitter of the output edges (needs a fast oscilloscope), a new load, another day and temperature, why pads on J5 move by 40 ps, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
 
 | file | what |
 |---|---|
@@ -15,8 +20,8 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `rtl/card_rev.v` | which revision of the card is there, and so which lines may be driven (`docs/TIME_TRANSFER_OPTIONS.md` 10.5). Simulated alone (`tb/tb_rev.v`); in no build yet |
 | `rtl/ser_usp.v`, `in_mux.v` | the pads of the UltraScale+: 1 ns steps, then 512 fine ones; the choice of an input's source |
 | `sw/timing.py`, `timing_io.c` | the program, and its small helper on the board |
-| `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, thirteen tests; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
-| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches** |
+| `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, fifteen tests; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
+| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches, its results and what comes next**; `compare_runs.py`, two runs against each other |
 | `zcu102/` | the card's build: both cores; the stamper on the seven jacks, the edges on the six; the station's time from the card's 25 MHz |
 
     gateware/timing/tb/build.sh; python3 gateware/timing/tb/test_timing.py
@@ -28,11 +33,11 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 |---|---|---|
 | stamper | every stamp against its edge's true time, over all four pictures in a tick and over the seconds' borders; the four lines agree; taps out of order do no harm | the taps' real widths and places, noise, a register that cannot decide |
 | calibration | the histogram holds every edge, the table is its running sum, stamps go on meanwhile | how well a free oscillator covers the line on a board; temperature |
-| outputs | each mode's edges against the time asked for, to 0.01 ps of the model; all modes leave at the same time; late edges are dropped and counted | the serializer and the fine delay (models), the pads, jitter |
+| outputs | each mode's edges against the time asked for, to 0.01 ps of the model; all modes leave at the same time; late edges are dropped and counted | the pads' jitter; the serializer and the fine delay are models here, the board has shown them |
 | IRIG-B | the pad's pulses, one by one, against a frame written from the format's table, over midnight, a plain and a leap year; back in through the reader; the edge's stamp found | another maker's IRIG-B; a cable; the card's comparators and drivers |
 | bus | a stopped clock gives DEAD and the bus lives | the processor |
 
-The model of the line, the serializer and the pads is by the same author as the gateware. **The tests are tested:** `test_faults.py` plants 23 faults, and each is seen by at least one test (2026-12-26: 18 of 23 at first; two tests made sharper and one new, then all; run again the same day by another agent: 13 of 13 tests pass, 23 of 23 faults are seen).
+The model of the line, the serializer and the pads is by the same author as the gateware. **The tests are tested:** `test_faults.py` plants 23 faults, and each is seen by at least one test (2026-12-26: 18 of 23 at first; two tests made sharper and one new, then all; run again the same day by another agent: 13 of 13 tests pass, 23 of 23 faults are seen). Two tests came later for the program's tables (`t_place`, `t_offsets`): 15 of 15 pass, and four faults planted in the program by hand are seen by them.
 
 **A changed pin map** costs a constraint file (`gen/fmc_pins.py` writes it) and one line per name in the top file. The delay lines are placed in the middle of the chip, whatever the pin. The station's clock into `zcu102/zcu_time_top.v` is three parameters: 25 MHz now, 250 MHz for rev C.
 

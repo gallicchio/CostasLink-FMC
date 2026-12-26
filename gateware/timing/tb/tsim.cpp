@@ -1,7 +1,7 @@
 // tsim.cpp - nocard_core.v (Verilator) with the clocks, the pads and the program's side of the bus. It answers commands on its standard input as sw/timing_io.c does on a board, being compiled with it, so the same Python runs
 // against both. Time is in femtoseconds. What it knows and the gateware does not: when each edge truly came. "! edges K" gives the last rises at source K (0 free, 1 stepped, 2.. pads 0..3; 8.. the pads' falls)
 // as second and femtoseconds after the clock edge at which the stamps' second began: a stamp must say the same.
-//   ! set NAME VALUE    jitter (ps rms on every source's edge), free_ppm, tapfs (one fine step, fs), padfs (the way through a pad and back, fs), stop (1: the station's clock stands still), pull (level of a resting pad)
+//   ! set NAME VALUE    jitter (ps rms on every source's edge), free_ppm, tapfs (one fine step, fs), padfs (the way through a pad and back, fs), stop (1: the station's clock stands still), pull (level of a resting pad), odd (the odd ns of a tick leave so many ps late, as a clock with unequal halves makes them)
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -20,7 +20,7 @@ extern "C" {
 #endif
 typedef long long fs_t;
 static VerilatedContext ctx; static std::unique_ptr<Vnocard_core> v; static std::mt19937_64 rng(5); static std::normal_distribution<double> gauss(0, 1);
-static double jitter = 0, free_ppm = 7.3, tapfs = 4300, padfs = 1500000; static bool stopclk = false; static int pull = 0; static bool dead = false;
+static double jitter = 0, free_ppm = 7.3, tapfs = 4300, padfs = 1500000, odd = 0; static bool stopclk = false; static int pull = 0; static bool dead = false;
 static fs_t now = 0, tstation = 0, tbus = 5000, tfree = 1234567, tstep = 0; static int n5 = 0;
 static fs_t steps = 0; static int psbusy = 0;                    // the stepped clock: this many steps of 2 ps * 1000 / 168 (1/56 of 666.7 ps = 11.905 ps)
 struct Ed { fs_t t; int which, lev; };
@@ -46,7 +46,7 @@ static void station_edge() {                                      // clk5, and c
         for (int k = 0; k < 4; k++) {                             // the eight bits now standing leave from here on: one tick for the serializer
             unsigned b = (v->bits >> (8 * k)) & 255; int tp = (int)((v->tap >> (9 * k)) & 511);
             for (int i = 0; i < 8; i++) { int l = (b >> i) & 1; if (l != last_bit[k]) { last_bit[k] = l;
-                fs_t t = now + 8000000 + 1000000LL * i + (fs_t)(tp * tapfs) + (fs_t)padfs + (fs_t)(1000 * jitter * gauss(rng)); due.insert({t, Ed{t, 2 + k, l}}); } }
+                fs_t t = now + 8000000 + 1000000LL * i + (i & 1 ? (fs_t)(1000 * odd) : 0) + (fs_t)(tp * tapfs) + (fs_t)padfs + (fs_t)(1000 * jitter * gauss(rng)); due.insert({t, Ed{t, 2 + k, l}}); } }
         }
     }
     n5 = (n5 + 1) % 4;
@@ -99,7 +99,7 @@ static void talk(char *l, FILE *o) {
     if (sscanf(l, "! edges %d", &k) == 1 && k >= 0 && k < 12) { for (auto &e : rises[k]) fprintf(o, "%lld:%lld ", e.first, e.second); fprintf(o, "\n"); rises[k].clear(); return; }
     if (sscanf(l, "! set %31s %lf", n, &x) == 2) {
         std::string s = n;
-        if (s == "jitter") jitter = x; else if (s == "free_ppm") free_ppm = x; else if (s == "tapfs") tapfs = x; else if (s == "padfs") padfs = x;
+        if (s == "jitter") jitter = x; else if (s == "free_ppm") free_ppm = x; else if (s == "tapfs") tapfs = x; else if (s == "padfs") padfs = x; else if (s == "odd") odd = x;
         else if (s == "stop") { if (stopclk && !x) tstation = now + 1000000; stopclk = x != 0; } else if (s == "pull") { pull = x != 0; apply(); } else { fprintf(o, "bad\n"); return; }
         fprintf(o, "ok\n"); return;
     }

@@ -7,6 +7,7 @@
     run_timing.py --host petalinux@BOARD load [FILE.bin]        copies and loads the timing design (default clfmc_zcu102_timing.bin of build/zcu102_timing)
     run_timing.py --host petalinux@BOARD run [--only 1,2,...] [--fmc]     the steps; --fmc: also with pads 2 and 3, the two FMC pins: refused unless `listen` found them free since the board's start
                                                                 --secs N: step 10 too, N seconds at rest and N with the board's processor at full load; without it the processor is left alone
+                                                                --old FILE: the numbers of an earlier run (run_<time>.json): its table is used too, and the inputs' delays are compared
     run_timing.py --host petalinux@BOARD back [FILE on the board]         loads the keeper's own bitstream again (default /tmp/rabbit.bit), if it is the file that preflight saw
     run_timing.py --host petalinux@BOARD clean                  removes /tmp/clfmc_timing and nothing else
 
@@ -113,7 +114,8 @@ def unwrap(x, period):
 
 
 class Run:
-    def __init__(self, m, sim, fmc, host=None, secs=0):
+    def __init__(self, m, sim, fmc, host=None, secs=0, old=None):
+        self.old = old
         self.m, self.sim, self.fmc, self.bad, self.data, self.host, self.secs = m, sim, fmc, [], {}, host, secs
 
     def say(self, name, got, ok=None, want=""):
@@ -252,11 +254,14 @@ class Run:
             r = p - np.arange(n) * by * PER
             r -= r.mean()
             fold = np.array([r[i::168 // by].mean() for i in range(168 // by)])   # the clock's steps come round after 2000 ps, as the line does: what repeats is the line's or the steps' own
-            self.keep("step%d" % k, r), self.keep("step_rms%d" % k, g[:, 1])
+            self.keep("step%d" % k, r), self.keep("step_rms%d" % k, g[:, 1]), self.keep("step_at%d" % k, p)
             self.say("input %d, %d places %.1f ps apart, over %.0f ps: error, largest" % (k, n, by * PER, n * by * PER), "%.2f ps rms, %.1f ps; one stamp %.2f rms" % (r.std(), np.abs(r).max(), np.sqrt((g[:, 1] ** 2).mean())),
                      r.std() < 15, "under 15 ps rms")
             self.say("   the part that repeats every 2000 ps", "%.2f ps rms" % fold.std())
         c = np.corrcoef([self.data["step%d" % k] for k in range(4)])
+        w = np.mean([self.data["step%d" % k] for k in range(4)], 0)
+        h = 2 * np.abs(np.fft.rfft(w) / n) ** 2
+        self.say("   of what they share, the part at the ruler's own 666.7 ps (one in three by chance)", "%.0f %%" % (100 * h[3 * n * by // 168::3 * n * by // 168].sum() / h[1:].sum()))
         self.say("   the four inputs' errors go together: correlation", "%.2f to %.2f" % (c[np.triu_indices(4, 1)].min(), c[np.triu_indices(4, 1)].max()))
 
     def pads(self):
@@ -296,12 +301,22 @@ class Run:
             self.say("   an edge at the pad and back, one stamp: rms, from fine 0 to 508", "%.2f to %.2f ps" % (far[:, 1].min(), far[:, 1].max()))
             m.fine(p, 0)
             x0 = place(500)[0]
-            e = []
-            for j in range(1, 17):
-                m.out(p, "wave", period=1000, start=j), self.second()
-                e.append((place(200 if self.sim else 2000)[0] - x0 - 1000 * j + 5e5) % 1e6 - 5e5)
-            self.keep("ns%d" % p, e)
+
+            def nanos():
+                e = []
+                for j in list(range(1, 17)) + [0]:                                 # 0 again at the end: what moved meanwhile
+                    m.out(p, "wave", period=1000, start=j), self.second()
+                    e.append((place(200 if self.sim else 2000)[0] - x0 - 1000 * j + 5e5) % 1e6 - 5e5)
+                return np.array(e)
+            *e, end = nanos()
+            self.keep("ns%d" % p, e), self.keep("ns_end%d" % p, end)
             self.say("   sixteen steps of 1 ns: rms error, largest", "%.1f ps, %.1f ps" % (np.std(e), np.abs(e).max()), np.abs(e).max() < 100, "under 100")
+            if len(self.pads()) > 1:                                               # the other pads let go: does a neighbour's edge at the same time move this one?
+                m.wr(0x818, 1 << p), self.second()
+                x0 = place(500)[0]
+                *a, end = nanos()
+                m.wr(0x818, on), self.keep("ns_alone%d" % p, a)
+                self.say("   the same with the other pads at rest: largest; most that a place differs", "%.1f ps, %.1f ps" % (np.abs(a).max(), np.abs(np.array(a) - e).max()))
         m.inputs(15)
 
     def s7(self):
@@ -337,10 +352,22 @@ class Run:
         if "tap0" not in self.data:
             return self.say("needs step 6", "left out")
         self.source(2, 3, 2, 3), m.inputs(0)
-        table = np.array(self.data["tap0"])
+        self.edges("", None)
+        ns = np.array(self.data["ns0"])
+        self.edges(", this run's table", (ns[7:15] + np.r_[ns[15], ns[:7]]) / 2)
+        if self.old:
+            ns = np.array(self.old["ns0"])
+            self.edges(", the table of " + self.old["name"], (ns[7:15] + np.r_[ns[15], ns[:7]]) / 2, self.old["tap0"])
+
+    def edges(self, name, ns8, fine=None):
+        """ns8: how late each ns of a tick leaves; None: as if all left in time."""
+        m = self.m
+        table = np.array(fine or self.data["tap0"])
         taps = np.arange(0, 512, 512 // len(table))
         m.out(0, "low"), m.out(0, "edges"), m.wr(0x818, m.rd(0x818) | 1), m.wait(100)
         rng, err, late = np.random.default_rng(4), [], 0
+        if ns8 is not None:
+            m.learned(0, ns8, taps, table)
         for _ in range(2 if self.sim else 40):
             m.inputs(1), m.flush()
             sec, tick = m.now()
@@ -351,6 +378,10 @@ class Run:
                 f = int(np.interp(ps, table, taps)) if table[-1] > 1000 else int(ps / 1000 * 511)
                 ns = int(t0) + i * 2000 + int(rng.integers(0, 900))
                 s, n = sec + ns // 1_000_000_000, ns % 1_000_000_000
+                if ns8 is not None:
+                    left = m.edge_ps(0, s, n * 1000.0 + ps, 1)
+                    m.edge(0, s, n + 500 if n + 500 < 1e9 else n, 0, 0), want.append((s, n * 1000.0 + ps + left))
+                    continue
                 m.edge(0, s, n, 1, f), m.edge(0, s, n + 500 if n + 500 < 1e9 else n, 0, f)
                 want.append((s, n * 1000.0 + float(np.interp(f, taps, table))))
             m.wait(100 if self.sim else 120_000)
@@ -360,9 +391,36 @@ class Run:
                 err += [(a - b[0]) * 1e12 + c - b[1] for a, c, b in zip(g.sec, g.ps, want)]
             m.wr(0x12C, 0)
         err = np.array(err)
-        self.keep("edges", err)
-        self.say("%d edges at random times: late; the way out; rms about it, largest" % len(err), "%d; %.0f ps; %.1f ps, %.0f ps" % (late, err.mean(), err.std(), np.abs(err - err.mean()).max()) if len(err) else "none", len(err) > 0 and err.std() < 30, "under 30 ps rms")
+        self.keep("edges" + name, err)
+        self.say("%d edges at random times" % len(err) + name + ": late; the way out; rms about it, largest", "%d; %.0f ps; %.1f ps, %.0f ps" % (late, err.mean(), err.std(), np.abs(err - err.mean()).max()) if len(err) else "none", len(err) > 0 and err.std() < 30, "under 30 ps rms")
         m.out(0, "low"), m.inputs(15)
+
+    def s11(self):
+        """the inputs' own delays: one edge on all of them, against input 0; then taken off"""
+        m = self.m
+        m.inputs(15)
+
+        def apart(src, off):
+            self.source(src, src, src, src)
+            d = [[] for _ in range(m.nch)]
+            for _ in range(1 if self.sim else 5):
+                s = m.stamps(4000, 200 if self.sim else 1000).less(off)
+                for k in range(m.nch):
+                    d[k].append(self.pairs(s, k, 0)[0])
+            return np.array([np.concatenate(x).mean() for x in d])
+        m.wr(0x804, 97), m.wr(0x810, 125 if not self.sim else 25)
+        off = apart(0, np.zeros(m.nch))
+        self.keep("offsets", off)
+        self.say("against input 0, by the free oscillator's edge", " ".join("%.1f" % x for x in off) + " ps")
+        left = apart(0, off)
+        self.say("   taken off, measured anew", " ".join("%.2f" % x for x in left) + " ps", np.abs(left).max() < 2, "under 2")
+        step = apart(1, np.zeros(m.nch))
+        self.keep("offsets_step", step)
+        self.say("   by the stepped clock's edge, which has other ways inside the chip", " ".join("%.1f" % x for x in step) + " ps")
+        if self.old and "offsets" in self.old:
+            self.say("   change since " + self.old["name"], " ".join("%.2f" % x for x in off - np.array(self.old["offsets"])) + " ps")
+        elif self.old:
+            self.say("   change since %s, from its step 3" % self.old["name"], " ".join("%.2f" % (off[k] + self.old["pair0%d" % k][1]) for k in range(1, m.nch)) + " ps")
 
     def s9(self):
         """IRIG-B out at a pad and in again"""
@@ -434,7 +492,7 @@ class Run:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--only", default=""), ap.add_argument("--fmc", action="store_true"), ap.add_argument("--secs", type=int, default=0)
+    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--only", default=""), ap.add_argument("--fmc", action="store_true"), ap.add_argument("--secs", type=int, default=0), ap.add_argument("--old")
     ap.add_argument("what", nargs="?", default="run", choices=("preflight", "listen", "load", "run", "back", "clean")), ap.add_argument("file", nargs="?")
     a = ap.parse_args()
     if a.what == "preflight":
@@ -459,16 +517,16 @@ def main():
     t0, link = time.time(), Link([os.path.join(a.sim, "true")]) if a.sim else Board(a.host)
     r = None
     try:
-        r = Run(Timing(link), bool(a.sim), a.fmc, a.host, a.secs)
+        r = Run(Timing(link), bool(a.sim), a.fmc, a.host, a.secs, dict(json.load(open(a.old)), name=os.path.basename(a.old)) if a.old else None)
         if a.sim:
-            link.ask("! set jitter 4")
+            link.ask("! set jitter 4"), link.ask("! set odd -20")                  # the odd ns leave 20 ps early, about as pads 0 and 1 did on 2026-12-26
         else:
             r.m.wr(0x818, 0), r.m.wait(1000)
             rest = r.m.rd(0x81C) >> 2
             r.say("the two FMC pins at rest, on their weak pull-downs", "%x" % rest, rest == 0, "0")
             if a.fmc and rest:
                 raise SystemExit("STOP: an FMC pin is held high from outside. Nothing was driven")
-        for n in ([int(x) for x in a.only.split(",")] if a.only else range(1, 11)):
+        for n in ([int(x) for x in a.only.split(",")] if a.only else range(1, 12)):
             f = getattr(r, "s%d" % n)
             print("%d. %s" % (n, f.__doc__))
             f()
