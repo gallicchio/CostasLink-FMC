@@ -109,6 +109,9 @@ def main():
     step("no joint that holds by a touch, no two nets that do", [EM, "tools/etch_check.py", BI.PCB], tail=8)
     step("the serial clock's edge passes each chip's threshold once", [EM, "sim/slow_lines.py", BI.PCB], tail=2)
     step("release", [sys.executable, "mfg/make_release.py"], tail=6)
+    # the owner's pass criterion of 2026-12-26 (Prompt 133): the maker's outline where JLCPCB has drawn nothing
+    step("every footprint compared with its part", [sys.executable, "tools/check_lands.py", BI.PCB, "gen/lands.json", "--report", os.path.join(BI.RELEASE, "FOOTPRINT_CHECK.txt")], tail=4)
+    step("every edge jack at the board's edge, its legs on their own faces", [sys.executable, "tools/jack_lands.py", BI.PCB], tail=4)
     step("launches in the gerbers", [EM, "tools/launch_check.py"], tail=12)
     step("every bypass, feedback and switch-node part, and every part placed by its pin, at that pin", [sys.executable, "tools/pin_distance.py", BI.PCB], tail=12)
     step("every part of a hand-placed cell the way round its cell says", [sys.executable, "tools/cell_pads.py", BI.PCB], tail=6)
