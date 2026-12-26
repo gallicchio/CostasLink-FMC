@@ -63,8 +63,8 @@ CHIPS = {
     "U1720": (T - 6.2, 27.0, (180,), "F", 1.0), "U1683": (T - 5.6, 39.6, ANY, "F", 1.5),
     "U1721": (T - 12.5, 24.5, ANY, "B", 4), "U1693": (T - 14.5, 34.3, ANY, "B", 3), "U1692": (172.6, 39.5, ANY, "FB", 5),
     "R1528": (182.65, 33.9, (90, 270), "F", 0),                     # across the buffer's unused output, level with its pins
-    "R1674": (T - 10.3, 37.9, (90, 270), "F", 0.4),                # upright, its ground end away from the line into the switch
     "C1687": (T - 9.9, 38.9, (0, 180), "F", 1.5),                  # beside the switch's pin, lying: standing, it shut in the pin next to it
+    "R1674": (T - 10.3, 37.9, (90, 270), "F", 1.6),                # upright, its ground end away from the line into the switch
     # the tone's gate and its supply, back
     "C1671": (T - 13.3, 39.75, (0, 180), "B", 0), "C1670": (T - 13.3, 41.25, (0, 180), "B", 0),      # one beside the other, before the gate's two inputs
     "U1670": (T - 9.0, 40.5, (0,), "B", 0), "U1660": (T - 17.0, 42.0, ANY, "B", 5),
@@ -519,6 +519,7 @@ for ref in two:
                 if d > 3.5:
                     far.append((round(d, 1), ref, k))
 print("placed %d of %d; without a place: %s" % (len(place), len(shp), " ".join(bad) or "none"))
+LEFT_OUT = sorted(set(shp) - set(place))
 al = others()
 print("walled in: " + (" ".join(["%s.%s" % (r, F_) for r, v in newpads.items() for F_, a, b, c, d, n in v if n != GND and r not in CHIPS and not any(reached(n, s, (a, b, c, d), al) for s in F_)] +
                                 ["%s (%s)" % (r, n) for r, n, s, q in oldpads if not reached(nid(n), s, q, al)]) or "none"))
@@ -542,3 +543,5 @@ for vx, vy in freed:
         kill.append((vx, vy))
 json.dump({"place": place, "kill": kill}, open(sys.argv[3], "w"), indent=0)
 print("stitching vias to take up: %d" % len(kill))
+if LEFT_OUT:
+    sys.exit("no place for " + " ".join(LEFT_OUT))

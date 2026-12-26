@@ -879,5 +879,13 @@
   "stock": 3372631,
   "spec": "-55℃~+155℃ 100mW 510Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
   "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 1k8 0402": {
+  "lcsc": "C25871",
+  "mpn": "0402WGF1801TCE",
+  "library": "Extended",
+  "stock": 246937,
+  "spec": "1.8kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact value, 1% thick film, the family of the others"
  }
 }

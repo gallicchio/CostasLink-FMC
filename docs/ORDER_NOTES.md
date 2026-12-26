@@ -1,15 +1,15 @@
-# Ordering rev B from JLCPCB: the options to set
+# Ordering rev C from JLCPCB: the options to set
 
-**Rev B is a potential release since 2026-12-26: kept as a release that can be ordered as it is; further work on time transfer goes on beside it and must not change these files in place.** Its order files are frozen in `mfg/revB-potential-release-2026-12-26/`, and the git tag `revB-potential-release-2026-12-26` marks the commit that has them with the board, the schematic and the gateware they belong to. `main` keeps rev B's `hardware/`, `gen/` and `mfg/`, so on the day of the order `python3 mfg/make_release.py` writes `mfg/release/` again from the same board, with that day's stock. The next revision's board is made on a branch of its own, `revC`, in its own work tree, and its order files go to `mfg/release_revC/`.
+**This is rev C, on its own branch.** Rev B is a potential release since 2026-12-26 and stays as it is: its order files are in `mfg/revB-potential-release-2026-12-26/`, with its own copy of these notes, and the git tag `revB-potential-release-2026-12-26` marks the commit they belong to. Rev C's order files are in `mfg/release_revC/`. The stock and prices below were asked for rev B on 2026-12-24; `CODE_CHECK.txt` and the top of `FABRICATION_NOTES.txt` have rev C's own, of the day they were written.
 
 The release (`python3 mfg/make_release.py`, or `tools/final_checks.py` which runs it) writes the Gerbers and drill
-files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release/`, and copies this file there.
+files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release_revC/`, and copies this file there.
 Beside them, from JLCPCB's own records of each part (`mfg/release_checks.py`): `FOOTPRINT_CHECK.txt` (their land
 pattern against our footprint: a hole the board lacks stops the release) and `CODE_CHECK.txt` (each code's value,
 maker's number, package and stock). The CPL's rotations are simulated: JLCPCB's drawing of every part of three or
 more pads, placed as the CPL says, must land on our pads pin for pin, on both sides.
 
-**At the order, follow `mfg/release/FABRICATION_NOTES.txt`** (since 2026-12-24): JLCPCB's form line by line, both remarks ready to paste, the three files to
+**At the order, follow `mfg/release_revC/FABRICATION_NOTES.txt`** (since 2026-12-24): JLCPCB's form line by line, both remarks ready to paste, the three files to
 upload, the parts that are short or thin that hour. The release writes it from the board file and fails without it, or when it does not
 follow the form (`mfg/order_form.py`). This page gives the reasons.
 
@@ -40,16 +40,16 @@ What the order page asks, and what this board needs:
 |---|---|---|
 | assembly side | both sides | about 410 of the 830 parts are on the back, the FMC connector among them |
 | fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries about 410 parts |
-| panel and edge rails | added by JLCPCB, **on the two long edges only, held by tabs, no V-cut** | three jacks stand past the right short edge: J350 by 4.2 mm, J650 and J670 by 4.6. The pads of J1300 and J1350 reach it, and those jacks would pass it by 9.5 mm (not in this order). Copper stands 0.30 mm in from the long edges on all eight layers (the pours; the nearest tracks 0.35), and [JLCPCB asks 0.4 mm](https://jlcpcb.com/blog/v-cut-panelization-standards) between copper and the middle of a V-cut |
+| panel and edge rails | added by JLCPCB, **on the two long edges only, held by tabs, no V-cut** | the outline is a T, 213 x 68.5 mm: a tongue, 45 mm long, stands out of the right short edge at y 13.5 to 55. The pads of the five end-launch jacks reach the edges at x 168 (J1300, J1350) and x 213 (J1615, J1616, J1617). Copper stands 0.30 mm in from the long edges on all eight layers, and [JLCPCB asks 0.4 mm](https://jlcpcb.com/blog/v-cut-panelization-standards) between copper and the middle of a V-cut |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB). The form's "Special stencil" stays at No: it means a stencil shipped to the buyer. The form has no line for the thickness, and the 200 characters of the assembly remark are full: JLCPCB chooses it |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
 | parts | all in stock on 2026-12-24, four of them barely: bought first (**What to buy first**, below). Two are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1. **Jason confirms both at the order** | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
-| consigned parts | none, unless one of the four scarce parts has to come from outside | |
+| consigned parts | **one: Y1510, the station clock's Si549** (an oscillator made to order), sent to JLCPCB before the order; two for two boards and one spare. The board is not ordered before it has arrived there. | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
-| the end-launch SMAs J1300 and J1350 | **not in the order**: JLCPCB has one, four are needed for two boards. Buy six Amphenol RF 132322 elsewhere (two spare) and solder them by hand (`mfg/release/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
-| the end launches in the preview | they are not there: the right short edge has two empty places | |
+| the five end-launch SMAs | **not in the order**: JLCPCB had one on 2026-12-24, ten are needed for two boards. Buy twelve Amphenol RF 132322 elsewhere (two spare) and solder them by hand (`mfg/release_revC/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
+| the end launches in the preview | they are not there: two empty places at the short edge, three at the tongue's end | |
 
 ## Hardware not from JLCPCB
 
@@ -72,14 +72,14 @@ Asked on 2026-12-24: JLCPCB at 22:16, Digi-Key at 22:19. "Free" is what an order
 
 | code | part | where | placed on two boards | buy | free | each | sum |
 |---|---|---|---:|---:|---:|---:|---:|
-| C3658765 | TLV3801DSGR | the 17 comparators of a board | 34 | **34** | 35 | $4.25 | $144.53 |
+| C3658765 | TLV3801DSGR | the 16 comparators of a board | 32 | **32** | 35 | $4.25 | $136.00 |
 | C579152 | ADL5380ACPZ-R7 | U850 | 2 | **2** | 3 | $23.31 | $46.62 |
 | C531388 | HHM1907B1 | T850 | 2 | **5** | 6 | $0.14 | $0.72 |
 | C728752 | YC124-FR-0768RL | RN700, RN701, RN720, RN721 | 8 | **20** | 31 | $0.0075 | $0.15 |
 
 Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
 
-**2. From Digi-Key: six Amphenol RF 132322** (ACX1652-ND), the antenna jacks that are soldered by hand: four for two boards and two spare. 2,918 in stock, $10.49 each, $62.94. Ten cost $89.18.
+**2. From Digi-Key: twelve Amphenol RF 132322** (ACX1652-ND), the jacks that are soldered by hand: ten for two boards and two spare. 2,918 in stock on 2026-12-24; ten cost $89.18, singles $10.49.
 
 **3. A second source for the scarce ones,** should JLCPCB's be gone, or for another board that wants the same parts:
 
@@ -100,7 +100,7 @@ Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the 
 ## Before paying
 
 - **The release is written again on the day of the order** (`python3 mfg/make_release.py`, a few minutes): stock changes by the hour, and it stops when a part ran short.
-- **Three files are uploaded, all with `_revB_` in the name.** Nothing of another board lies beside them in `mfg/release/` any more (until 2026-12-24 the shorter rev A's files did).
+- **Three files are uploaded, all with `_revB_` in the name.** Nothing of another board lies beside them in `mfg/release_revC/` any more (until 2026-12-24 the shorter rev A's files did).
 - **The four scarce parts are bought first** (the next section).
 - **The amplifier U860, U870 is the THS4541QRGTRQ1 (C2868716), 3 x 3 mm,** since 2026-12-24 (DESIGN_NOTES 19.16, 19.19): 4 needed, 3199 free. The 2 x 2 mm THS4541IRUNR of the first version does not fit this board.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.

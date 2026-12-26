@@ -196,23 +196,23 @@ Rev B's worst case is 974 mA of the FMC's 1000 mA at 12 V (computed). The statio
 
 Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` and `tools/revc_place.py` do it, and `tools/fastpath_same.py` compares the fast path with rev B's, piece for piece.
 
-**The outline is a T.** Rev B's 168 x 68.5 mm board keeps its antenna jacks at the front edge. Between them a tongue grows, 30 mm long and 41.5 mm wide (y 13.5 to 55.0). It carries the station clock, the CLK and PPS jacks and the transmit/receive switch with its three jacks. The width leaves a torque wrench its 7.5 mm at each antenna jack.
+**The outline is a T.** Rev B's 168 x 68.5 mm board keeps its antenna jacks at the front edge. Between them a tongue grows, 45 mm long and 41.5 mm wide (x 168 to 213, y 13.5 to 55.0). It carries the station clock, the CLK and PPS jacks and the transmit/receive switch with its three jacks. The width leaves a torque wrench its 7.5 mm at each antenna jack.
 
-**How it is held.** Rev B already overhangs the carrier by 91.5 mm and stands there on H5 and H6, at x 164.5. The tongue adds two grounded holes, H8 and H9, at (193.5, 27.25) and (193.5, 41.25), for two more standoffs of the same height.
+**How it is held.** Rev B already overhangs the carrier by 91.5 mm and stands there on H5 and H6, at x 164.5. The tongue adds two grounded holes, H8 and H9, at (193.0, 17.0) and (193.0, 51.5), for two more standoffs of the same height.
 - With the feet, a cable's pull at the new jacks goes into the bench, not into the FMC connector.
-- Without them, the tongue's end is 30 mm past H5 and H6: 1 N there is 0.03 N m about them (computed). If no standoff is fitted at all, the lever on the connector grows from 168 to 198 mm, 18 % (computed). **Fit the feet.**
+- Without them, the tongue's end is 48.5 mm past H5 and H6: 1 N there is 0.05 N m about them (computed). If no standoff is fitted at all, the lever on the connector grows from 168 to 213 mm, 27 % (computed). **Fit the feet.**
 
-**What the outline costs.** JLCPCB prices the enclosing rectangle: 198 x 68.5 mm, 136 cm², where rev B is 115 cm². By `mfg/cost_estimate.py`'s scaling this is about $11 more for five boards, $15 with duty (computed; no quote asked).
+**What the outline costs.** JLCPCB prices the enclosing rectangle: 213 x 68.5 mm, 146 cm², where rev B is 115 cm². By `mfg/cost_estimate.py`'s scaling this is about $16 more for five boards, $22 with duty (computed; no quote asked).
 
 **The vertical jacks.** REF IN, REF OUT and DC IN stand up where they lay flat, because the tongue is in front of them. They stand past x 157 mm, some 80 mm beyond the FMC's front edge, so nothing of the ZCU102, ZC706 or ZedBoard is above or beside them (from the FMC outline, not tried on a carrier). REF IN and REF OUT use the old jacks' holes. A right-angle plug fits DC IN; try a real jack on a 1:1 print first.
 
 **The alternatives.**
 - *No growth: the top edge at x 60 to 84, y 26 to 36, or the back.* The back has room for the small parts. There is none for two vertical jacks 16 mm apart and three jacks at 5.8 GHz. Jacks on the long edge would point into a neighbouring card, and a vertical through-hole jack is poor at 5.8 GHz.
-- *A shorter tongue.* At 26 mm the parts would fill about 70 % of both faces (estimated), too tight to route. 30 mm is the least I would draw.
+- *A shorter tongue.* 30 mm was the first plan. Placing and routing the parts for real took 45 mm.
 
 **Things moved for it.** C351, the 47 uF against ringing at the DC jack, stands on the tongue's back, about 25 mm from C350: the first free place for a part of 9.5 x 7 mm. Its own 0.3 ohm does the damping and swamps the track.
 
-**The FPGA's second clock** runs 191 mm to GBTCLK0 on In2 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.
+**The FPGA's second clock** runs 191.7 mm to GBTCLK0 on In2 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.
 
 ## Decisions Jason can reverse
 
@@ -223,6 +223,10 @@ Made while he was away (Prompt 134). Each can be turned round; the last column s
 | The pair to GBTCLK0 runs on In2, not In5 | both layers have a way without a via between the ends; the router's shorter one is on In2 | a new route |
 | Its two legs change names at C1524 and C1525, so the carrier sees 250 MHz inverted | no crossing, so no four more vias; 2 ns, the same at every start | four vias in a 191 mm pair |
 | SI_P and SI_N change names at the buffer's input | the oscillator's pins stand mirrored to the buffer's, and a crossing would cost four vias. Every clock of the board comes out of that buffer, so no edge moves against another | four vias in a 3 mm pair |
+| The two outputs of the flip-flops U1530, U1540 and U1550 change names, and U1540 and U1550 take their data on D- | the outputs then leave in the order in which the buffers take them, so short pairs do not cross. The retimed CLK and PPS keep their sense; the 125 MHz starts in either phase anyway | a crossing with vias in each of three pairs |
+| A pair of the station clock is judged by the skew at each receiver, 30 ps at most, not by rev B's 0.10 mm between the legs | the pairs are 1 to 25 mm long and one feeds three chips. The skew is constant, and 30 ps is a fifth of the fastest edge there. `tools/pair_check.py` prints each one | rev B's rule, with longer legs and more vias |
+| Seven slow lines (chip selects, MISO_M, CMP_EN) are laid again | rev B's tracks closed the way for new nets. None is in the fast path | another place for the new parts |
+| The ring for the can is openings in the mask over the ground that is there, in pieces, not a closed band | a closed band would push parts and lines off the tongue. The can is soldered by hand at those places, and needs a notch where a track crosses | a longer tongue |
 | The two small expanders stand away from the clock parts, and the transmit reference's three multiplexers about 13 mm south of where they were first wanted | over the transmit bus their lines could not cross | a new placement and route |
 | Two ground stitching vias beside R611 are gone | its two pads need a way out each | R611 elsewhere |
 | The net REF_RX of rev B is laid again | its old track enclosed R611's pad, which now joins the new multiplexer U1607. It is a synthesizer's reference, not in the QPV fast path | R611 or U1607 placed elsewhere, and a new route |
