@@ -20,6 +20,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `zcu102/` | the card's build: both cores; the stamper on the seven jacks, the edges on the six; the station's time from the card's 25 MHz |
 
     gateware/timing/tb/build.sh; python3 gateware/timing/tb/test_timing.py
+    PER=8 SIM_OUT=$PWD/build/timing_sim8 gateware/timing/tb/build.sh      the variant that looks at all eight taps of a CARRY8; run_timing.py --sim takes the folder
 
 ## What the tests show, and what they cannot
 
