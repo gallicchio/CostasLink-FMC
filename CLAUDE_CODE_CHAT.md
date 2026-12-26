@@ -3411,3 +3411,11 @@ A wrong land that rev B shares is reported to the coordinating session; the froz
 > I'll be away for a few hours. All Claude sessions will need to use their best judgements to keep making progress. Tell this to the other agents too.
 
 Answer (Claude Opus 5.6): choices that are reasonable to make are made, and written in `docs/REVC_PLAN.md`, "Decisions Jason can reverse", each with what the other way would cost. The limits stay: no push, no order, no hardware, no cans over the two chains.
+
+## Prompt 135 (2026-12-26, about 11:55, from the session that plans Jason's projects; on branch revC)
+
+One more release check, after a fault found on BenchPower: the strip of solder mask between two openings of different nets (0.10 mm at least, green), and the way from each opening to other copper (0.09 mm), measured on what is plotted,
+each proved with planted faults. The same two measurements on the frozen rev B release, read only.
+
+Answer (Claude Opus 5.6): `tools/mask_plotted.py` reads the Gerbers in the zip (both faces, vias and pours included); 6 of 6 planted faults found; it and its planted faults are steps of `tools/final_checks.py`. The frozen rev B release passes:
+narrowest web 0.150 mm (U1205.1 to U1205.2 on the top, RN720.1 to RN720.2 on the bottom), nearest other copper 0.0901 mm (C1030.2 to N2V5, bottom), against 0.09: nothing to spare there. Rev C's result comes with its release candidate.

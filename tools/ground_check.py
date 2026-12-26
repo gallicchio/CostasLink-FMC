@@ -93,10 +93,10 @@ def beside(B):
 
 
 def jacks(B):
-    """{ref: (x of the board's edge, y of the axis)} of the two end launches; their footprint's origin is on the edge."""
+    """{ref: (x of the board's edge, y of the axis)} of the five end launches; their footprint's origin is on the edge."""
     out = {}
     for p in B.items["pads"]:
-        if p[0] in ("J1300", "J1350") and p[1] == "1":
+        if p[0] in ("J1300", "J1350", "J1615", "J1616", "J1617") and p[1] == "1":
             x0, y0, x1, y1 = p[4].bounds
             out[p[0]] = (x1, (y0 + y1) / 2)
     return out

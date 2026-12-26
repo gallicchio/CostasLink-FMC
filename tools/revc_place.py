@@ -69,7 +69,7 @@ CHIPS = {
     "U1680": (157.1, 34.2, (90,), "F", 0), "C1681": (156.62, 31.75, (90, 270), "F", 0), "C1680": (157.1, 36.35, (90, 270), "F", 0),
     "C1682": (158.75, 32.5, (0, 180), "F", 0),
     # the reference multiplexers
-    "U1603": (56.2, 16.3, ANY, "FB", 8), "U1601": (55.0, 19.5, ANY, "FB", 12), "U1602": (52.5, 16.5, ANY, "FB", 12),
+    "U1603": (56.2, 16.3, ANY, "FB", 16), "U1601": (55.0, 19.5, ANY, "FB", 14), "U1602": (52.5, 16.5, ANY, "FB", 14),
     "U1606": (152.5, 50.5, ANY, "FB", 6), "U1604": (153.0, 53.0, ANY, "FB", 9), "U1605": (149.0, 53.0, ANY, "FB", 9),
     "U1600": (136.5, 50.0, ANY, "FB", 7), "U1607": (136.0, 45.5, ANY, "FB", 7),
     # transmit gates
@@ -259,8 +259,15 @@ def pads_at(ref, side, rot, x, y):
             for num, px, py, a, b, c, d, t in shp[ref]["geo"][side + str(rot)]["pads"]]
 
 
-def reached(n, face, box, others, r=3.5):
-    """From the pad `box` of net n on `face`: does a track get to the net's own copper, out of the window, or to VIA_CELLS places for a via?"""
+# lines that stay on the top, or go to the part beside them: no via asked for
+NOVIA = set(NC.RF_NETS) | {"INJ_LINE", "INJ_ST", "INJ_C", "ANT_CAL", "MON_TAP", "MON_LO", "MON_INN", "MON_LON", "TONE_ANT", "TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK"}
+EASY = {nid(q) for q in NOVIA}
+
+
+def reached(n, face, box, others, r=3.5, strict=False):
+    """From the pad `box` of net n on `face`: does a track get to the net's own copper, out of the window, or to VIA_CELLS places for a via?
+    strict: only a via or the net's own copper counts. Over the transmit bus, which fills the back, a track leaves the window and is still on one layer
+    (2026-12-26: two multiplexers stood there and their lines could not cross)."""
     from scipy.ndimage import label
     x0, y0, x1, y1 = box
     sl = rect(x0 - r, y0 - r, x1 + r, y1 + r)
@@ -281,7 +288,9 @@ def reached(n, face, box, others, r=3.5):
     m = np.isin(lab, ks)
     own_ = (t == n) & m
     own_[max(0, int((y0 - .3) / RES) - oy):int((y1 + .3) / RES) + 1 - oy, max(0, int((x0 - .3) / RES) - ox):int((x1 + .3) / RES) + 1 - ox] = False
-    return bool(own_.any() or m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any() or (m & via).sum() >= VIA_CELLS)
+    if own_.any() or (m & via).sum() >= VIA_CELLS:
+        return True
+    return not strict and bool(m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any())
 
 
 def others(but=None):
@@ -305,9 +314,10 @@ def shut(ref, side, rot, x, y):
     """Does this place wall in one of the part's own pads, or one near it?"""
     me = pads_at(ref, side, rot, x, y)
     ot = others(ref)
+    nc = {nid("nc:%s.%s" % (ref, num)) for num in {p[0] for p in shp[ref]["geo"][side + str(rot)]["pads"]} if not shp[ref]["pins"].get(num)}
     al = ot + me
     for f, a, b, c, d, n in me:
-        if n != GND and not any(reached(n, s, (a, b, c, d), al) for s in f):
+        if n != GND and n not in EASY and n not in nc and len(f) == 1 and not reached(n, f, (a, b, c, d), al, 2.0, True):
             return True
     bx = (min(q[1] for q in me) - 1.2, min(q[2] for q in me) - 1.2, max(q[3] for q in me) + 1.2, max(q[4] for q in me) + 1.2)
     near = lambda a, b, c, d: a < bx[2] and c > bx[0] and b < bx[3] and d > bx[1]
@@ -419,7 +429,7 @@ def search(ref, x0, y0, rots, sides, r, step=0.25, tie=0.02):
                                      pin_face(SERVES[ref][0]) == "B" else 0), s, rot, x, y))
     cand.sort()
     for c, s, rot, x, y in cand:
-        if fits(ref, s, rot, x, y) and not (ref not in CHIPS and shut(ref, s, rot, x, y)):
+        if fits(ref, s, rot, x, y) and not ((ref not in CHIPS or CHIPS[ref][4]) and shut(ref, s, rot, x, y)):
             return c, s, rot, x, y
     return None
 

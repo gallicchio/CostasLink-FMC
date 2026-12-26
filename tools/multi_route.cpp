@@ -1,17 +1,20 @@
 // Many nets at once on a finished board, by negotiated congestion (McMurchie and Ebeling's PathFinder), with
 // tools/one_net.py's rules. tools/revc_route.py writes its input and reads its output; see there for how to run it.
-//   g++ -O2 -std=c++17 -o build/revC/multi_route tools/multi_route.cpp;  multi_route in.txt out.txt [iterations]
+//   g++ -O2 -std=c++17 -o build/revC/multi_route tools/multi_route.cpp;  multi_route in.txt out.txt [iterations [a former out.txt to start from]]
 // Widths: 0.10, 0.15, 0.30, 0.30 with the 50 ohm lines' 0.2 mm clearance, and 0.44 for a pair's centre line.
 // Grid 0.05 mm. Layers 0 F.Cu, 1 In2, 2 In4 (supplies: goals and wide feeders only), 3 In5, 4 B.Cu. A via takes all of them.
 // Fixed copper is stamped as "which net may stand here" for each track width and for vias; the routes laid here are
 // counted, and a net that shares room with another is laid again with a rising price until none does.
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <queue>
+#include <sstream>
 #include <string>
 #include <vector>
 using namespace std;
@@ -201,6 +204,46 @@ void reach(Net &n) {
                cl_.cells[0].second % W * S, cl_.cells[0].second / W * S, own_, q.size(), vias, x0 * S, x1 * S, y0 * S, y1 * S);
     }
 }
+// Where nets still stand in each other's room: one line a place of 1 mm, with the nets that meet there
+void places() {
+    struct P { string nm; int l, n = 0; }; vector<pair<array<int, 3>, P>> v;
+    for (auto &n : nets) for (auto &p : n.path) for (size_t i = 0; i < p.c.size(); i++) {
+        auto [l, c] = p.c[i]; bool via = (i && l != p.c[i - 1].first) || (n.gnd && i + 1 == p.c.size());
+        if (cnt[p.k][l][c] <= 1 && !(via && cntv[c] > 1)) continue;
+        array<int, 3> key = {(int)(c % W * S), (int)(c / W * S), l}; bool f = false;
+        for (auto &q : v) if (q.first == key) { f = true; q.second.n++; if ((" " + q.second.nm + " ").find(" " + n.name + " ") == string::npos) q.second.nm += " " + n.name; }
+        if (!f) { P q; q.nm = n.name; q.l = l; q.n = 1; v.push_back({key, q}); }
+    }
+    sort(v.begin(), v.end(), [](auto &a, auto &b) { return a.first < b.first; });
+    for (auto &q : v) printf("   shared at x %d y %d layer %d:%s%s\n", q.first[0], q.first[1], q.second.l, " ", q.second.nm.c_str());
+    fflush(stdout);
+}
+void save(const char *path) {
+    FILE *o = fopen(path, "w");
+    for (auto &n : nets) {
+        fprintf(o, "net %s %d %d\n", n.name.c_str(), n.fails, (int)clash(n));
+        for (auto &p : n.path) { fprintf(o, "path %.2f %zu %d", WD[p.k], p.c.size(), (int)n.gnd); for (auto &c : p.c) fprintf(o, " %d %d %d", c.first, c.second % W, c.second / W); fprintf(o, "\n"); }
+    }
+    fclose(o);
+}
+// A former answer: each net whose way is still free of fixed copper and still ends in every one of its groups is taken over
+int again(const char *path) {
+    ifstream f(path); string ln; vector<pair<string, vector<Path>>> was; int kept = 0;
+    while (getline(f, ln)) {
+        istringstream q(ln); string w; q >> w;
+        if (w == "net") { q >> w; was.push_back({w, {}}); }
+        else { double wd; size_t m; int g; q >> wd >> m >> g; Path p; p.k = 0; for (int k = 0; k < NK; k++) if (fabs(WD[k] - wd) < 1e-6) { p.k = k; break; } for (size_t i = 0; i < m; i++) { int l, x, y; q >> l >> x >> y; p.c.push_back({l, y * W + x}); } was.back().second.push_back(p); }
+    }
+    for (auto &n : nets) for (auto &o : was) {
+        if (o.first != n.name || o.second.size() != (n.gnd ? n.cl.size() : n.cl.size() - 1)) continue;
+        bool ok = true; for (auto &p : o.second) if (p.k == 2 && n.kmin == 3) p.k = 3;
+        for (auto &p : o.second) for (size_t i = 0; i < p.c.size() && ok; i++) { auto [l, c] = p.c[i]; int32_t a = own[p.k][l][c]; ok = a == 0 || a == n.id; if (i && l != p.c[i - 1].first) ok = ok && (ownv[c] == 0 || ownv[c] == n.id); if (n.gnd && i + 1 == p.c.size()) ok = ok && (ownv[c] == 0 || ownv[c] == n.id); }
+        for (auto &g : n.cl) { gtick++; for (auto &c : g.cells) goal[c.first][c.second] = gtick; bool hit = false; for (auto &p : o.second) hit = hit || goal[p.c.front().first][p.c.front().second] == gtick || goal[p.c.back().first][p.c.back().second] == gtick; ok = ok && hit; }
+        if (ok) { n.path = o.second; commit(n); kept++; }
+        break;
+    }
+    return kept;
+}
 int main(int ac, char **av) {
     FILE *f = fopen(av[1], "r"); double w, h; char s[256]; int iters = ac > 3 ? atoi(av[3]) : 40;
     if (!f || fscanf(f, "size %lf %lf\n", &w, &h) != 2) return 1;
@@ -235,23 +278,19 @@ int main(int ac, char **av) {
     fclose(f);
     printf("grid %d x %d, %zu nets\n", W, H, nets.size()); fflush(stdout);
     vector<int> ord; for (size_t i = 0; i < nets.size(); i++) ord.push_back(i);
-    int bad = 0;
+    int bad = 0, warm = ac > 4 ? again(av[4]) : 0; if (warm) printf("%d nets taken over\n", warm);
     for (int it = 0; it < iters; it++) {
-        int nr = 0; bad = 0; pres = it == 0 ? 0.3 : min(60.0, 0.5 * pow(1.45, it));
-        for (int i : ord) if (it == 0 || clash(nets[i]) || nets[i].fails) { rip(nets[i]); route(nets[i]); nr++; }
+        int nr = 0; bad = 0; pres = it == 0 && !warm ? 0.3 : min(60.0, 0.5 * pow(1.45, warm ? it + 4 : it));
+        for (int i : ord) if (nets[i].path.empty() || clash(nets[i]) || nets[i].fails) { rip(nets[i]); route(nets[i]); nr++; }
         int cf = 0, fl = 0; string nm;
         for (auto &n : nets) { if (n.fails) fl += n.fails; if (clash(n)) { cf++; if (cf < 9) nm += " " + n.name; } }
         for (int l = 0; l < NL; l++) for (size_t c = 0; c < N; c++) if (cnt[0][l][c] > 1) hist[l][c] += 0.4f * (cnt[0][l][c] - 1);
+        for (auto &n : nets) for (auto &p : n.path) if (p.k) for (auto &[l, c] : p.c) if (cnt[p.k][l][c] > 1 && cnt[0][l][c] <= 1) hist[l][c] += 0.4f;        // a wide track meets others sooner than a narrow one
         for (size_t c = 0; c < N; c++) if (cntv[c] > 1) histv[c] += 0.2f;
         printf("%2d: %d laid, %d share room, %d joins not found:%s\n", it, nr, cf, fl, nm.c_str()); fflush(stdout);
-        bad = cf;
+        bad = cf; if (cf < 60 && (it % 5 == 4 || it + 1 == iters)) places(); if (cf < 60) save(av[2]);
         if (!cf) break;
     }
     for (auto &n : nets) if (n.fails) reach(n);
-    FILE *o = fopen(av[2], "w");
-    for (auto &n : nets) {
-        fprintf(o, "net %s %d %d\n", n.name.c_str(), n.fails, (int)clash(n));
-        for (auto &p : n.path) { fprintf(o, "path %.2f %zu %d", WD[p.k], p.c.size(), (int)n.gnd); for (auto &c : p.c) fprintf(o, " %d %d %d", c.first, c.second % W, c.second / W); fprintf(o, "\n"); }
-    }
-    fclose(o); return bad ? 3 : 0;
+    save(av[2]); return bad ? 3 : 0;
 }
