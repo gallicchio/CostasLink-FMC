@@ -694,6 +694,46 @@ def check(code, insts, board_drills, refresh=False, verbose=False):
     return out, lp, ts
 
 
+def _si549():
+    """The terminals of the 7 x 5 mm Si549 seen from above, (number, x, y, w, h): Skyworks 206617A, figure 6.1 and table 6.1,
+    nominal. The outline drawing stands upright, as our footprint does; the land pattern's, figure 7.1, lies on its side."""
+    d, e_, e, b, b1, ln, l1, l2, l3 = 5.0, 7.0, 2.54, 1.40, 0.60, 1.17, 1.10, 0.10, 0.20
+    x, y = d / 2 - l2 - ln / 2, e_ / 2 - l3 - l1 / 2
+    return [("1", -x, -e, ln, b), ("2", -x, 0, ln, b), ("3", -x, e, ln, b), ("4", x, e, ln, b), ("5", x, 0, ln, b),
+            ("6", x, -e, ln, b), ("7", 0, -y, b1, l1), ("8", 0, y, b1, l1)]
+
+
+# a part JLCPCB does not list has no pattern of theirs to compare with: its maker's outline drawing is laid on our copper
+TERMINALS = {"Si549_7.0x5.0mm": _si549}
+
+
+def uncovered(terminals, pads):
+    """The terminals that do not lie on our pad of the same number: [(number, share covered)], below 97 %."""
+    out = []
+    for n, x, y, w, h in terminals:
+        best = max([max(0, min(x + w / 2, p["x"] + p["w"] / 2) - max(x - w / 2, p["x"] - p["w"] / 2))
+                    * max(0, min(y + h / 2, p["y"] + p["h"] / 2) - max(y - h / 2, p["y"] - p["h"] / 2))
+                    for p in pads if p["number"] == n], default=0)
+        if best < 0.97 * w * h:
+            out.append((n, best / w / h))
+    return out
+
+
+def maker_lands(fps, in_bom):
+    """The parts the BOM's codes do not cover: [(hard, line)]. A part with no code is never passed over in silence (the
+    Si549's pads stood turned by 90 degrees until 2026-12-26 because one was)."""
+    L = []
+    for f in sorted(fps, key=lambda f: f["ref"]):
+        if f["short"] in TERMINALS:
+            u = uncovered(TERMINALS[f["short"]](), f["pads"])
+            L.append((bool(u), "%-11s %-44s %s" % (f["ref"], f["short"][:44], "the maker's terminals are off our pads: " +
+                      ", ".join("%s %.0f %%" % (n, 100 * k) for n, k in u) if u else
+                      "every terminal of the maker's outline drawing lies on our pad")))
+        elif f["ref"] not in in_bom and not re.match(r"H\d+$", f["ref"]):
+            L.append((False, "%-11s %-44s not in the BOM: no drawing was compared" % (f["ref"], f["short"][:44])))
+    return L
+
+
 def report(bom, refresh=False, verbose=False, pcb=None, bom_label=None):
     """The whole check, as (hard_failure_count, lines).
 
@@ -720,10 +760,14 @@ def report(bom, refresh=False, verbose=False, pcb=None, bom_label=None):
          % (len(fps), len(drills)), ""]
 
     bad = collections.Counter()
+    in_bom = set()
     for row in csv.DictReader(open(bom, encoding="utf-8")):
         code = (row.get("LCSC") or row.get("LCSC Part #") or row.get("JLCPCB Part #") or "").strip()      # JLCPCB BOM column name as this board writes it
         refs = [r.strip() for r in row["Designator"].split(",") if r.strip()]
+        in_bom.update(refs)
         insts = [by_ref[r] for r in refs if r in by_ref]
+        if insts and all(i["short"] in TERMINALS for i in insts):       # judged below, on its maker's drawing
+            continue
         if not insts:
             L.append("  ?  %-11s %s: no such reference on the board"
                      % (code, ",".join(refs)))
@@ -749,7 +793,10 @@ def report(bom, refresh=False, verbose=False, pcb=None, bom_label=None):
                 bad[tag] += 1
                 L.append("       %-5s %s" % (tag, msg))
 
-    hard = {k: v for k, v in bad.items() if k.isupper()}
+    for wrong, line in maker_lands(fps, in_bom):
+        bad["LAND"] += wrong
+        L.append(("  !! " if wrong else "  -- " if "not in the BOM" in line else "  ok ") + line)
+    hard = {k: v for k, v in bad.items() if k.isupper() and v}
     soft = {k: v for k, v in bad.items() if not k.isupper()}
     L.append("")
     if soft:
