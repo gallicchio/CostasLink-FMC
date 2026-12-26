@@ -87,6 +87,8 @@ void discs(const vector<int32_t> &cs, double r, vector<int32_t> &out) {
 }
 double pres = 0.5;
 vector<uint8_t> prox[NL];                               // beside a differential pair of the board that stays: a track there costs PROX times as much
+vector<uint8_t> proxv;                                 // and a via there costs VPROX mm more
+const double VPROX = 8;
 const double PROX = 6, PULL = 0.3;
 vector<uint32_t> pull[NL]; uint32_t pullt = 0; bool pulled = false;   // beside the other leg of the pair being laid, at the pair's own distance: cheap
 vector<uint32_t> nov; uint32_t novt = 0;                 // where a via would stand on or beside one the net has already: hole to hole 0.25
@@ -119,7 +121,7 @@ bool search(Net &n, int k, const vector<pair<int, int32_t>> &from, const vector<
             reverse(out.c.begin(), out.c.end()); };
         if (goal[l][c] == gtick && !viaend) { done(l, c); return true; }
         const vector<int32_t> &ov = n.rf ? ownr : ownv; bool viaok = (ov[c] == 0 || ov[c] == n.id) && nov[c] != novt;
-        double vc = VIAC + histv[c] + pres * 6 * cntv[c];
+        double vc = VIAC + (proxv[c] ? VPROX : 0) + histv[c] + pres * 6 * cntv[c];
         if (u.paid) { done(l, c); return true; }                                     // a second visit: the via has been paid for
         // the cell comes back at the price of its via; best and came stay the cell's own, or a step away and back would undercut them
         if (viaend && viaok) { float g = u.g + 0.3 * vc; q.push({g, g, l, c, true}); }
@@ -257,7 +259,7 @@ int again(const char *path) {
         const vector<int32_t> &ov = n.rf ? ownr : ownv; vector<int32_t> vs;          // and its vias: free, and 0.25 mm hole to hole
         for (auto &p : o.second) for (size_t i = 1; i < p.c.size(); i++) if (p.c[i].first != p.c[i - 1].first) vs.push_back(p.c[i].second);
         for (int32_t a : vs) { ok = ok && (ov[a] == 0 || ov[a] == n.id); for (int32_t b : vs) if (a != b && hypot(a % W - b % W, a / W - b / W) * S < 0.25 + 2 * HR) ok = false; }
-        int beside = 0; for (auto &p : o.second) for (auto &q : p.c) beside += prox[q.first][q.second]; if (beside * S > 1.0 || n.mate >= 0) ok = false;   // over 1 mm beside a pair: laid again
+        int beside = 0; for (auto &p : o.second) for (auto &q : p.c) beside += prox[q.first][q.second]; for (int32_t a : vs) beside += proxv[a] ? (int)(0.7 / S) : 0; if (beside * S > 1.0 || n.mate >= 0) ok = false;   // over 1 mm beside a pair: laid again
         if (ok) { n.path = o.second; commit(n); kept++; }
         break;
     }
@@ -268,7 +270,7 @@ int main(int ac, char **av) {
     if (!f || fscanf(f, "size %lf %lf\n", &w, &h) != 2) return 1;
     W = (int)round(w / S) + 1; H = (int)round(h / S) + 1; N = (size_t)W * H; cw = W / CG + 1; ch_ = H / CG + 1;
     for (int l = 0; l < NL; l++) { for (int k = 0; k < NK; k++) own[k][l].assign(N, 0), cnt[k][l].assign(N, 0); hist[l].assign(N, 0); best[l].assign(N, 0); came[l].assign(N, 0); cl[l].assign(N, 0); cd[l].assign(N, 0); seen[l].assign(N, 0); goal[l].assign(N, 0); }
-    ownv.assign(N, 0); ownr.assign(N, 0); cntv.assign(N, 0); histv.assign(N, 0); tmp.assign(N, 0); nov.assign(N, 0); for (int l = 0; l < NL; l++) prox[l].assign(N, 0), pull[l].assign(N, 0);
+    ownv.assign(N, 0); ownr.assign(N, 0); cntv.assign(N, 0); histv.assign(N, 0); tmp.assign(N, 0); nov.assign(N, 0); proxv.assign(N, 0); for (int l = 0; l < NL; l++) prox[l].assign(N, 0), pull[l].assign(N, 0);
     vector<pair<string, string>> mates;
     while (fscanf(f, "%255s", s) == 1) {
         if (!strcmp(s, "item")) {               // item layer(-1: a layer only vias see) type class net n v...
@@ -292,7 +294,7 @@ int main(int ac, char **av) {
         } else if (!strcmp(s, "beside")) {      // beside layer x0 y0 x1 y1 width: a leg of a pair that stays
             Item it; int l; it.t = 0; it.p.resize(5); if (fscanf(f, "%d", &l) != 1) return 2; for (auto &v : it.p) if (fscanf(f, "%lf", &v) != 1) return 2;
             int x0 = max(0, (int)((min(it.p[0], it.p[2]) - 0.6) / S)), x1 = min(W - 1, (int)((max(it.p[0], it.p[2]) + 0.6) / S)), y0 = max(0, (int)((min(it.p[1], it.p[3]) - 0.6) / S)), y1 = min(H - 1, (int)((max(it.p[1], it.p[3]) + 0.6) / S));
-            for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) if (dist(it, x * S, y * S) < 0.25 + 0.05 + MG) prox[l][(size_t)y * W + x] = 1;
+            for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) if (dist(it, x * S, y * S) < 0.25 + VR + MG) { proxv[(size_t)y * W + x] = 1; if (dist(it, x * S, y * S) < 0.25 + 0.05 + MG) prox[l][(size_t)y * W + x] = 1; }
         } else if (!strcmp(s, "pair")) {        // pair net net: two legs to lie side by side
             char a[128], b[128]; if (fscanf(f, "%127s %127s", a, b) != 2) return 2; mates.push_back({a, b});
         } else if (!strcmp(s, "net")) {         // net id width least-width gnd layers name clusters { m then m times: layer x y }
@@ -305,6 +307,8 @@ int main(int ac, char **av) {
     printf("grid %d x %d, %zu nets\n", W, H, nets.size()); fflush(stdout);
     for (auto &m : mates) for (size_t i = 0; i < nets.size(); i++) for (size_t j = 0; j < nets.size(); j++) if (nets[i].name == m.first && nets[j].name == m.second) nets[i].mate = j, nets[j].mate = i;
     vector<int> ord; for (size_t i = 0; i < nets.size(); i++) ord.push_back(i);
+    stable_sort(ord.begin(), ord.end(), [&](int a, int b) { return (nets[a].mate >= 0) < (nets[b].mate >= 0); });      // who shares with a pair moves first
+    if (ac > 4) for (size_t i = 0; i < nets.size(); i++) if (nets[i].mate > (int)i) { route(nets[i]); route(nets[nets[i].mate]); rip(nets[i]); route(nets[i]); }     // the pairs before the former answer
     int bad = 0, warm = ac > 4 ? again(av[4]) : 0; if (warm) printf("%d nets taken over\n", warm);
     for (int it = 0; it < iters; it++) {
         int nr = 0; bad = 0; pres = it == 0 && !warm ? 0.3 : min(60.0, 0.5 * pow(1.45, warm ? it + 4 : it));

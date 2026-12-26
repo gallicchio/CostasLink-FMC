@@ -12,7 +12,7 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 81,
-   "nearest_other_mm": 0.272,
+   "nearest_other_mm": 0.275,
    "nearest_other": "IW2_P",
    "near_mm": 0.0,
    "gnd_via_mm": 0.81,
@@ -166,7 +166,7 @@
    "coupled_pct": 68,
    "nearest_other_mm": 0.187,
    "nearest_other": "GND",
-   "near_mm": 0.44,
+   "near_mm": 0.4,
    "gnd_via_mm": 1.15,
    "stub_mm": {},
    "ok": true
@@ -187,27 +187,6 @@
    "nearest_other": "N2V5",
    "near_mm": 0.46,
    "gnd_via_mm": 1.27,
-   "stub_mm": {
-    "N": 1.1
-   },
-   "ok": true
-  },
-  {
-   "pair": "IN3",
-   "mm": 113.13,
-   "between_legs_mm": 0.011,
-   "between_legs_ps": 0.08,
-   "ps": 798.4,
-   "layers": {
-    "In2": 111.9,
-    "F": 1.2
-   },
-   "vias_a_leg": 2,
-   "coupled_pct": 98,
-   "nearest_other_mm": 0.131,
-   "nearest_other": "GND",
-   "near_mm": 2.2,
-   "gnd_via_mm": 1.35,
    "stub_mm": {
     "N": 1.1
    },
@@ -545,10 +524,10 @@
    "worst_leg_to_leg_mm": 0.0
   },
   "the inputs' pairs": {
-   "n": 7,
+   "n": 6,
    "ps": [
     110.2,
-    798.4
+    669.1
    ],
    "worst_leg_to_leg_mm": 0.013
   },
@@ -611,5 +590,17 @@
    "ok": true
   }
  ],
- "failures": []
+ "failures": [
+  "GBTCLK: a leg has no copper",
+  "SI: a leg has no copper",
+  "STX: a leg has no copper",
+  "GBT: a leg has no copper",
+  "STF: a leg has no copper",
+  "STT: a leg has no copper",
+  "ECK: a leg has no copper",
+  "DIV: a leg has no copper",
+  "CLKQ: a leg has no copper",
+  "PPSQ: a leg has no copper",
+  "TON: a leg has no copper"
+ ]
 }

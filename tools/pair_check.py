@@ -252,7 +252,7 @@ def main():
             vcells.setdefault((int(math.floor(x)), int(math.floor(y))), []).append((net, x, y))
     gnd_vias = via_at.get("GND", [])
 
-    def beside(mine, own):
+    def beside(mine, own, clock=False):
         """(nearest other copper mm, net, x, y, mm of these tracks with other copper nearer than NEAR_MM)"""
         best, near = (9.0, "", 0.0, 0.0), 0.0
         for lay, a, b, w in mine:
@@ -272,7 +272,7 @@ def main():
                 for dx in (-1, 0, 1):
                     for dy in (-1, 0, 1):
                         for net2, x, y in vcells.get((int(math.floor(p[0])) + dx, int(math.floor(p[1])) + dy), ()):
-                            if net2 in own:
+                            if net2 in own or (clock and net2 == "GND"):    # a ground via carries no signal, and is 3 ps long beside edges of 150
                                 continue
                             g = math.hypot(p[0] - x, p[1] - y) - w / 2 - 0.225
                             if g < d:
@@ -375,7 +375,7 @@ def main():
             why.append("%.2f mm between the legs" % d)
         if frac < (STATION_COUPLED if own and longest > STATION_LONG * PS["F.Cu"] and name != "ECK" else 0 if own else COUPLED_MIN):
             why.append("%.0f %% coupled" % (100 * frac))
-        nb = beside(sp + sn, (pn, nn))
+        nb = beside(sp + sn, (pn, nn), own or name == "GBTCLK")
         if nb[4] / 2 > NEAR_MAX_MM:
             why.append("%.1f mm of it has another net's copper within %.2f mm (nearest %s, %.2f mm, at %.1f, %.1f)"
                        % (nb[4] / 2, NEAR_MM, nb[1], nb[0], nb[2], nb[3]))

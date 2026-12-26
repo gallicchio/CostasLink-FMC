@@ -3,7 +3,7 @@
 
     python tools/revc_stitch.py GEO.json OUT.json       needs numpy and shapely; OUT is laid by tools/revc_eco.py lay
 
-A via stands where it keeps, on every layer: 0.10 mm from other copper (0.25 from an RF net's and from a differential pair's, 1.05 from a loop filter's
+A via stands where it keeps, on every layer: 0.10 mm from other copper (0.25 from an RF net's and from a differential pair's, 0.14 from the station clock's, 1.05 from a loop filter's
 node), 0.05 mm from every pad of its own net, 0.25 mm hole to hole, 0.2 mm from its ring to any hole; outside every area that forbids vias, 0.6 mm
 inside the outline and 2 mm from a fiducial. A pour gives way. Near: 1.5 mm for an RF net's via, 2.5 mm for a fast one's (tools/pair_check.py).
 """
@@ -44,7 +44,7 @@ def main(geo, out):
         if i.get("zone") or (i["n"] == "GND" and "ref" not in i):
             continue
         n = i["n"]
-        c = 0.05 if n == "GND" else 1.05 if NC.is_loop_node(n) else 0.25 if n in RF or n in LEGS else 0.10
+        c = 0.05 if n == "GND" else 1.05 if NC.is_loop_node(n) else 0.14 if re.match(r"(SI|STX|GBT|STF|STT|ECK|DIV|CLKQ|PPSQ|TON)_[PN]$", n) else 0.25 if n in RF or n in LEGS else 0.10
         keep.append(shape(i).buffer(c + VR))
     for x, y, r, n, what in g["holes"]:
         keep.append(Point(x - OX, y - OY).buffer(max(r + 0.25 + HR, 0 if n == "GND" else r + 0.2 + VR)))

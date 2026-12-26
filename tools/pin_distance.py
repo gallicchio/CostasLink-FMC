@@ -92,6 +92,7 @@ STATIC = {
 # node was the one net of build/trialY2 no rip-up could join. It is in its synthesizer's cell now.) One net is over
 # and is named in LINES with what is to be done about it, not covered by the limit.
 LINES = {
+    r"^ECK_VB$": "a level: C1528 stands at the two 50 ohm ends of the flip-flops' clock, 2.6 mm, and only the divider that sets it is farther",
     r"^INJ_LINE$": "the calibration tone's 50 ohm line from its switch to the 1 kohm at the receiver's input",
     r"^TONE_PAD$": "the 51 ohm node between the tone's pad and its switch: 5 to 6 mm of a 50 ohm line",
     r"^CLK[01]_LINE$": "a reference clock's line from its driver's 68.1 ohm to the clock buffer's 10 nF",
