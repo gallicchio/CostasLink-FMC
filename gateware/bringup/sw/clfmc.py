@@ -7,12 +7,17 @@
     clfmc.py --host root@zedboard acceptance --load      a new board: the self-test, then every connector in turn; it says what to plug in
     clfmc.py --sim build/bsim check                the same against the simulated board
 
+If the user on the carrier is not root and sudo there asks for a password, put it into the environment variable CLFMC_SUDO, never on the command line:
+    read -rs CLFMC_SUDO && export CLFMC_SUDO
+
 Every step prints what it read, what it should be, and on a fault the parts to look at. docs/BRINGUP.md is the procedure on the bench; its numbers are the ones here.
 The program never leaves the transmitter on: clfmc_io withdraws TX_ENABLE and PA_EN when this ends, and the gateware's watchdog does so if clfmc_io dies.
 """
 import argparse
 import math
 import os
+import select
+import shlex
 import subprocess
 import sys
 import time
@@ -37,6 +42,7 @@ RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.05), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3
 VREF = 2.475
 PAD_DB = 3.0                                                                      # R836 to R838, between the detector's tap and the demodulator
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
+SUDO = "CLFMC_SUDO"                                                               # the environment variable with the password that sudo on the carrier asks for, if it asks
 BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
 
 
@@ -45,11 +51,24 @@ class Fault(Exception):
 
 
 class Link:
-    def __init__(self, cmd):
+    HELLO = 30                                                                    # s to wait for the first word when a password was sent
+
+    def __init__(self, cmd, password=None):
+        """password: the first line on standard input, which the carrier's sudo takes; the program gets the rest."""
         self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
-        hello = self.p.stdout.readline()
+        hello = ""
+        try:
+            if password is not None:
+                self.p.stdin.write(password + "\n")
+                self.p.stdin.flush()
+                if not select.select([self.p.stdout], [], [], self.HELLO)[0]:      # after a wrong one sudo waits for another, for ever
+                    self.p.terminate()
+                    raise Fault("nothing came from the carrier in %g s: is the password in %s the right one?" % (self.HELLO, SUDO))
+            hello = self.p.stdout.readline()
+        except OSError:
+            pass
         if not hello.startswith("clfmc_io 1"):
-            raise Fault("the carrier's program did not start: %r. Is the bitstream loaded? (it checks register 0)" % hello.strip())
+            raise Fault("the carrier's program did not start: %r. Is the bitstream loaded (it checks register 0)? Does sudo there want a password (%s)?" % (hello.strip(), SUDO))
 
     def ask(self, line):
         return self.asks([line])[0]
@@ -72,6 +91,18 @@ class Link:
             self.p.wait(10)
         except (OSError, subprocess.TimeoutExpired):
             self.p.terminate()
+
+
+def carrier(host, base, bus):
+    """clfmc_io on the carrier, as root, over ssh. A password for sudo comes from the environment and goes to the carrier on standard input, so it stands in no command line.
+    Where sudo asks for none, or the user is root, the carrier's shell takes that line away: clfmc_io must not read a password as a command."""
+    password = os.environ.pop(SUDO, None) or None                                 # taken out, so that ssh does not inherit it
+    run = shlex.join(["./clfmc_io", base] + bus.split(":"))
+    if password is None:
+        there = '[ "$(id -u)" = 0 ] && exec %s; exec sudo -n %s' % (run, run)
+    else:
+        there = '[ "$(id -u)" = 0 ] && { read -r x; exec %s; }; sudo -k -n true </dev/null 2>/dev/null && read -r x; exec sudo -k -S -p "" %s' % (run, run)
+    return Link(["ssh", host, "exec sh -c " + shlex.quote(there)], password)
 
 
 class Volts(dict):
@@ -750,8 +781,12 @@ def main():
     a = ap.parse_args()
     if a.what in ("selftest", "acceptance", "cable") and not a.load:
         ap.error("%s raises TX_ENABLE. Put 50 ohm on TX OUT, no antenna, and say --load" % a.what)
-    cmd = [os.path.join(a.sim, "bsim"), a.sim] if a.sim else ["ssh", a.host, "sudo ./clfmc_io %s %s" % (a.base, a.bus.replace(":", " "))]
-    t0, link = time.time(), Link(cmd)
+    t0 = time.time()
+    try:
+        link = Link([os.path.join(a.sim, "bsim"), a.sim]) if a.sim else carrier(a.host, a.base, a.bus)
+    except Fault as e:
+        print("STOPPED: %s" % e)
+        return 1
     m = Module(link, vadj=a.vadj)
     try:
         if a.sim:

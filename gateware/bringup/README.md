@@ -16,10 +16,16 @@ one the bitstream is built from; the PC program is the one that will be used at 
 
 ## At the bench
 
-1. The ZedBoard runs a Linux with ssh and sudo (any with `/dev/mem`; the serial and I2C lines are driven from the bitstream, no driver is needed). VADJ SELECT (J18) at 2.5 V.
+1. The ZedBoard runs a Linux with ssh; the user is root or may use sudo (any with `/dev/mem`; the serial and I2C lines are driven from the bitstream, no driver is needed). VADJ SELECT (J18) at 2.5 V.
 2. Copy `sw/clfmc_io.c` there and compile it (the line under "Building"). It takes the registers at 0x43C00000.
-3. Load `build/out/clfmc_zed.bit`: over JTAG from Vivado, or on the board's own way of loading a bitstream (`fpgautil`, or `/dev/xdevcfg` on the older images). Not tried on a real board.
-4. On the PC, `python3 gateware/bringup/sw/clfmc.py`, with numpy; `--host` is what ssh takes.
+3. Load `build/out/clfmc_zed.bin` from Linux (`fpgautil`, or `/dev/xdevcfg` on the older images): the kernel's loader opens the way between the processor and the logic and ends the port's reset.
+   This `.bin` has the bytes of each word turned round, as that loader wants them; Vivado's own has not. JTAG takes the `.bit` and does neither of the two, so use it only when the board booted
+   with a bitstream. A read of a port that is not open hangs the processor. Not tried on a real board.
+   The registers and the port run on the board's own 100 MHz oscillator (pin Y9). **A bitstream built before 2026-12-25 took FCLK0 from the processor: build it anew.** Linux switches FCLK0 off
+   unless `fclk-enable` in its device tree names it, and `clfmc_io` cannot notice before its first read. The kernel's own device tree for the Zynq-7000 names none; AMD's tools name those that the
+   boot image's design uses.
+4. On the PC, `python3 gateware/bringup/sw/clfmc.py`, with numpy; `--host` is what ssh takes. If sudo on the carrier asks for a password, give it in the environment, never on the command line:
+   `read -rs CLFMC_SUDO && export CLFMC_SUDO`. It goes to the carrier through ssh's standard input.
 5. `acceptance` prints commands that the simulator understands, such as `cable OUT0 IN0 10`. At the bench that means: a cable from OUT0 to IN0 with a 10 dB pad in it. `none` means take it off;
    `set ref_in 10000000` a 10 MHz sine of about +7 dBm round 0 V; `set feed_rx 0.25` a load of 0.25 A (47 ohm, 5 W at 12 V) from the feed to ground. The transmit feed's load goes to C1302, as L1301 is not fitted.
 

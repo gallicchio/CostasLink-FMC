@@ -13,14 +13,18 @@ module zed_top (
     input  wire adc_d4, adc_d5, adc_d6, adc_d7, adc_d8, adc_d9, adc_d10, adc_d11, adc_dco,
     output wire spi_sclk, spi_cs_strobe, loop_hold, tx_enable, inout wire spi_mosi, input wire spi_miso,
     inout  wire fmc_scl, fmc_sda,
+    input  wire gclk,
     output wire [7:0] led
 );
-    wire clk, rstn;
+    // The registers and the processor's port run on the board's own 100 MHz oscillator (IC17, pin Y9), not on the processor's FCLK0: a Linux whose device tree does not name FCLK0
+    // in "fclk-enable" switches it off, a read then never ends and hangs the processor; and its rate is the boot image's choice.
+    wire gclk_i, clk, rstn;
+    IBUF u_gclk (.I(gclk), .O(gclk_i)); BUFG u_clk (.I(gclk_i), .O(clk));
     wire [31:0] awaddr, araddr, wdata, rdata; wire awvalid, awready, wvalid, wready, bvalid, bready, arvalid, arready, rvalid, rready; wire [1:0] bresp, rresp;
     ps_wrapper u_ps (.DDR_addr(DDR_addr), .DDR_ba(DDR_ba), .DDR_cas_n(DDR_cas_n), .DDR_ck_n(DDR_ck_n), .DDR_ck_p(DDR_ck_p), .DDR_cke(DDR_cke), .DDR_cs_n(DDR_cs_n), .DDR_dm(DDR_dm),
         .DDR_dq(DDR_dq), .DDR_dqs_n(DDR_dqs_n), .DDR_dqs_p(DDR_dqs_p), .DDR_odt(DDR_odt), .DDR_ras_n(DDR_ras_n), .DDR_reset_n(DDR_reset_n), .DDR_we_n(DDR_we_n),
         .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn), .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp), .FIXED_IO_mio(FIXED_IO_mio), .FIXED_IO_ps_clk(FIXED_IO_ps_clk), .FIXED_IO_ps_porb(FIXED_IO_ps_porb),
-        .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb), .clk(clk), .aresetn(rstn),
+        .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb), .axi_clk(clk), .aresetn(rstn),
         .M_AXI_REG_awaddr(awaddr), .M_AXI_REG_awprot(), .M_AXI_REG_awvalid(awvalid), .M_AXI_REG_awready(awready), .M_AXI_REG_wdata(wdata), .M_AXI_REG_wstrb(), .M_AXI_REG_wvalid(wvalid),
         .M_AXI_REG_wready(wready), .M_AXI_REG_bresp(bresp), .M_AXI_REG_bvalid(bvalid), .M_AXI_REG_bready(bready), .M_AXI_REG_araddr(araddr), .M_AXI_REG_arprot(), .M_AXI_REG_arvalid(arvalid),
         .M_AXI_REG_arready(arready), .M_AXI_REG_rdata(rdata), .M_AXI_REG_rresp(rresp), .M_AXI_REG_rvalid(rvalid), .M_AXI_REG_rready(rready));

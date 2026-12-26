@@ -8,6 +8,7 @@ Each test starts a board of its own. The last line says how many passed. What th
 import math
 import os
 import re
+import subprocess
 import sys
 import traceback
 
@@ -382,6 +383,57 @@ def t_synth():
         b.m.synth("rx", f)
         near(b.get("lo_hz") / 1e6, got * (1 + 3e-6), 0.002, "RX")
     b.clean()
+
+
+def t_sudo():
+    """--host, with stand-ins for ssh, for the carrier's sudo and id, and for clfmc_io (the simulator): sudo asks for a password or not, it is right, wrong or not given."""
+    d = os.path.join(OUT, "sudo")
+    os.makedirs(d, exist_ok=True)
+    for name, text in {
+            "ssh": 'echo "ssh $*" >>"$LOG"; cd "$(dirname "$0")"; unset CLFMC_SUDO; exec sh -c "$2"',
+            "id": 'echo "$ID"',
+            # as sudo does: -S reads one line and no more; a wrong one is followed by the wait for the next, three times; -n never asks
+            "sudo": 'echo "sudo $*" >>"$LOG"; n= s=; while :; do case "$1" in -k) ;; -n) n=1 ;; -S) s=1 ;; -p) shift ;; *) break ;; esac; shift; done\n'
+                    '[ "$FREE" = 1 ] && exec "$@"\n[ "$n" ] && { echo "sudo: a password is required" >&2; exit 1; }\n[ "$s" ] || { echo "sudo: a terminal is required" >&2; exit 1; }\n'
+                    'for k in 1 2 3; do IFS= read -r x || exit 1; [ "$x" = "$RIGHT" ] && exec "$@"; done; exit 1',
+            "clfmc_io": 'echo "clfmc_io $*" >>"$LOG"; exec "$BSIM" "$FOLDER"'}.items():
+        with open(os.path.join(d, name), "w") as f:
+            f.write("#!/bin/sh\n" + text + "\n")
+        os.chmod(os.path.join(d, name), 0o755)
+    log, word, keep, hello = os.path.join(d, "log"), "w 8 77 it's \\ \"$HOME\"", dict(os.environ), clfmc.Link.HELLO      # a password that would be a command: 77 into the scratch register
+    os.environ.update(PATH=d + ":" + os.environ["PATH"], LOG=log, BSIM=os.path.join(OUT, "bsim"), FOLDER=OUT, RIGHT=word)
+    clfmc.Link.HELLO = 3
+    try:
+        for who, free, given, good in (("1000", "0", word, True), ("1000", "1", word, True), ("0", "0", word, True), ("1000", "1", None, True), ("0", "0", None, True),
+                                       ("1000", "0", None, False), ("1000", "0", "wrong", False)):
+            case = "user %s, sudo %s, password %s" % (who, "free" if free == "1" else "asks", "given" if given == word else given)
+            open(log, "w").close()
+            os.environ.update(ID=who, FREE=free)
+            os.environ.pop(clfmc.SUDO, None)
+            if given is not None:
+                os.environ[clfmc.SUDO] = given
+            try:
+                link = clfmc.carrier("user@carrier", "80000000", "mux:1-0075:0")
+            except clfmc.Fault as e:
+                assert not good, "%s: %s" % (case, e)
+                assert clfmc.SUDO in str(e) and "it's" not in str(e), str(e)
+            else:
+                assert good, case + ": it started"
+                assert link.asks(["r 0", "r 8", "w 8 5", "r 8"]) == ["434c464d", "0", "ok", "5"], case      # the answers are in step, and no command came before
+                link.close()
+            said = open(log).read()
+            assert "it's" not in said and "wrong" not in said, case + ": the password stands in a command line"
+            assert ("clfmc_io 80000000 mux 1-0075 0" in said.splitlines()) == good, said
+            assert clfmc.SUDO not in os.environ
+        for given in (word, None):                                                # the whole program. No supplies are on here: it stops at the I2C bus, or for want of a password
+            os.environ.update({"ID": "1000", "FREE": "0", clfmc.SUDO: given or ""})
+            p = subprocess.run([sys.executable, os.path.join(UP, "sw", "clfmc.py"), "--host", "user@carrier", "check"], capture_output=True, text=True, timeout=60)
+            t = p.stdout + p.stderr
+            assert p.returncode == 1 and ("434c464d" in t) == bool(given) and "STOPPED: " in t and "Traceback" not in t and "it's" not in t, t
+    finally:
+        os.environ.clear()
+        os.environ.update(keep)
+        clfmc.Link.HELLO = hello
 
 
 def main():

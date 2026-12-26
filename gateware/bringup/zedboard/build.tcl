@@ -1,33 +1,34 @@
 # build.tcl - the ZedBoard's bitstream from nothing. Vivado 2024.1, no licence needed for this part:
 #   vivado -mode batch -source gateware/bringup/zedboard/build.tcl -tclargs [build folder, default build/zed]
-# Writes build/out/clfmc_zed.bit and .bin. A build that misses its timing leaves no bitstream.
+# Writes build/out/clfmc_zed.bit (JTAG) and .bin (Linux on the board). A build that misses its timing leaves no bitstream.
 set here [file dirname [file normalize [info script]]]
 set up   [file dirname $here]
 set root [file dirname [file dirname $up]]
 set bdir [expr {[llength $argv] > 0 ? [file normalize [lindex $argv 0]] : "$root/build/zed"}]
 set_param general.maxThreads 2
 create_project clfmc_zed $bdir -part xc7z020clg484-1 -force
-# ---- the processor: one AXI4-Lite port at 0x43C0_0000 on its own 100 MHz
+# ---- the processor: one AXI4-Lite port at 0x43C0_0000, on the gateware's clock (the board's 100 MHz oscillator). None of its own clocks comes out
 create_bd_design ps
 set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps]
 set_property CONFIG.preset {ZedBoard} $ps
-set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ 100 CONFIG.PCW_EN_CLK0_PORT 1 CONFIG.PCW_EN_RST0_PORT 1 CONFIG.PCW_USE_FABRIC_INTERRUPT 0] $ps
+set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_EN_CLK0_PORT 0 CONFIG.PCW_EN_RST0_PORT 1 CONFIG.PCW_USE_FABRIC_INTERRUPT 0] $ps
 apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {make_external "FIXED_IO, DDR" Master "Disable" Slave "Disable"} $ps
 set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset rst]
 set ic  [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect ic]
 set_property CONFIG.NUM_MI 1 $ic
-create_bd_port -dir O -type clk clk
+create_bd_port -dir I -type clk axi_clk
+set_property CONFIG.FREQ_HZ 100000000 [get_bd_ports axi_clk]
 create_bd_port -dir O -type rst aresetn
 create_bd_intf_port -mode Master -vlnv xilinx.com:interface:aximm_rtl:1.0 M_AXI_REG
 set_property -dict [list CONFIG.PROTOCOL AXI4LITE CONFIG.ADDR_WIDTH 32 CONFIG.DATA_WIDTH 32] [get_bd_intf_ports M_AXI_REG]
-connect_bd_net [get_bd_pins ps/FCLK_CLK0] [get_bd_ports clk] [get_bd_pins ps/M_AXI_GP0_ACLK] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins ic/ACLK] [get_bd_pins ic/S00_ACLK] [get_bd_pins ic/M00_ACLK]
+connect_bd_net [get_bd_ports axi_clk] [get_bd_pins ps/M_AXI_GP0_ACLK] [get_bd_pins rst/slowest_sync_clk] [get_bd_pins ic/ACLK] [get_bd_pins ic/S00_ACLK] [get_bd_pins ic/M00_ACLK]
 connect_bd_net [get_bd_pins ps/FCLK_RESET0_N] [get_bd_pins rst/ext_reset_in]
 connect_bd_net [get_bd_pins rst/interconnect_aresetn] [get_bd_pins ic/ARESETN]
 connect_bd_net [get_bd_pins rst/peripheral_aresetn] [get_bd_ports aresetn] [get_bd_pins ic/S00_ARESETN] [get_bd_pins ic/M00_ARESETN]
 connect_bd_intf_net [get_bd_intf_pins ps/M_AXI_GP0] [get_bd_intf_pins ic/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins ic/M00_AXI] [get_bd_intf_ports M_AXI_REG]
-set_property CONFIG.ASSOCIATED_BUSIF M_AXI_REG [get_bd_ports clk]
-set_property CONFIG.ASSOCIATED_RESET aresetn [get_bd_ports clk]
+set_property CONFIG.ASSOCIATED_BUSIF M_AXI_REG [get_bd_ports axi_clk]
+set_property CONFIG.ASSOCIATED_RESET aresetn [get_bd_ports axi_clk]
 assign_bd_address -offset 0x43C00000 -range 0x00010000 -target_address_space [get_bd_addr_spaces ps/Data] [get_bd_addr_segs M_AXI_REG/Reg]
 validate_bd_design
 save_bd_design
@@ -68,5 +69,8 @@ report_drc -file $out.drc.rpt
 puts "BUILD WNS $wns ns, WHS $whs ns"
 foreach t {setup hold} { puts "BUILD the converter's bus, $t: [get_property SLACK [get_timing_paths -from [get_ports adc_d*] -max_paths 1 -nworst 1 -$t]] ns" }
 if {$wns < 0 || $whs < 0} { error "timing not met: nothing copied" }
-foreach e {bit bin} { file copy -force $bdir/clfmc_zed.runs/impl_1/zed_top.$e $out.$e }
+file copy -force $bdir/clfmc_zed.runs/impl_1/zed_top.bit $out.bit
+# Linux on a Zynq-7000 takes the .bin only with the bytes of each word turned round ("Bitstream must be a byte swapped .bin file"), as bootgen makes it. Vivado's is not
+set f [open $bdir/clfmc_zed.runs/impl_1/zed_top.bin rb]; binary scan [read $f] i* words; close $f
+set f [open $out.bin wb]; puts -nonewline $f [binary format I* $words]; close $f
 puts "BUILD wrote $out.bit"

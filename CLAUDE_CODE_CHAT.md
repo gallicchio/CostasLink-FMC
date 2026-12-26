@@ -3315,3 +3315,17 @@ Answer (Claude Opus 5.6):
 - **The card's simulator squeezed every wait 50 times,** also the 20 us in which the samples come, and the testbench fell to 18 of 29 with the mended `point()`. Waits of 10 us to 1 ms pass in full now: 29 of 29.
   The fault sweep stops on 1217 of 1598, one fewer than on 2026-12-24 (R795 missing); the program before this change misses it too.
 - **The ZCU102 build for the card is mended** (125 MHz oscillator, the low-power port at 0x80000000): in time, its 46 ports on the pins of the netlist. It has run on nothing.
+
+## Prompt 126 (2026-12-25, about 18:25, the same author, not Jason's words)
+
+> One last check, no hardware: does the ZedBoard build have the same fault? It takes its register clock from the processor (FCLK0). [...] can Linux on a Zynq-7000 switch it off or run it at another rate [...], and
+> does clfmc_io or clfmc.py notice before the first read? [...] If the fault is there, mend it the same way as on the ZCU102 [...]. Also make clfmc.py --host work with a sudo that asks for a password, taking the
+> password from an environment variable and never from the command line [...].
+
+Answer (Claude Opus 5.6):
+- **The fault is there.** The kernel's clock driver switches FCLK0 off unless `fclk-enable` in the device tree names it; the kernel's own tree names none. Avnet's PetaLinux 2021.2 for the ZedBoard names it and
+  gives 100 MHz, so the old bitstream would have run there. Neither program notices a stopped clock: the first read is the test.
+- **Mended:** registers and port on the board's 100 MHz oscillator, pin Y9. In time; Y9 is the only pin that differs. It has run on nothing.
+- **A second fault, found on the way:** the `.bin` had Vivado's byte order, which the kernel's loader for the Zynq-7000 refuses. `build.tcl` turns the bytes round now; the file equals the one of AMD's bootgen
+  but for one empty word at its end.
+- **sudo with a password:** the variable CLFMC_SUDO. `test_board.py` has a thirtieth test for it, against stand-ins for ssh and sudo.

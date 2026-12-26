@@ -12,6 +12,9 @@ set_property -dict {PACKAGE_PIN W22 IOSTANDARD LVCMOS33} [get_ports {led[5]}]
 set_property -dict {PACKAGE_PIN U19 IOSTANDARD LVCMOS33} [get_ports {led[6]}]
 set_property -dict {PACKAGE_PIN U14 IOSTANDARD LVCMOS33} [get_ports {led[7]}]
 
+# the board's 100 MHz oscillator, in the 3.3 V bank 13
+set_property -dict {PACKAGE_PIN Y9 IOSTANDARD LVCMOS33} [get_ports gclk]
+create_clock -name gclk -period 10.000 [get_ports gclk]
 create_clock -name adc_dco -period 12.500 [get_ports adc_dco]
 create_clock -name ref_clk -period 20.000 [get_ports ref_clk_p]
 
