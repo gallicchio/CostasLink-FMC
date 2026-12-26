@@ -100,7 +100,7 @@ def clocks(c):
     c.must_rest_low("REF_SEL", "the transmit synthesizer starts on the TCXO")
     c.two("R661", R("33R"), "REF_TX_SRC", "REF_TX")
     # REF OUT: the transmit reference again, buffered, 33 ohm into the cable
-    c.add("U670", lib.ic("sn74lvc1g34"), A="REFOUT_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
+    c.add("U670", lib.ic("sn74lvc1g34dck"), A="REFOUT_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
     c.two("C670", C("100n"), "3V3_A", "GND")
     c.two("R670", R("33R"), "REFOUT_DRV", "REFOUT_JACK")
     c.add("J670", lib.sma_vertical(slim=True), SIG="REFOUT_JACK", GND="GND")
@@ -133,7 +133,7 @@ def clocks(c):
     for n, src, rail, u, p in ((0, "REF_TX_SRC", "3V3_PLL_TX", "U665", "CLKIN0_P"), (1, "VCXO_OUT", "3V3_PLL_RX", "U615", "CLKIN1_P")):
         b = 6400 + 10 * n
         # on its source's own rail: the edge it draws current on is the reference's own
-        c.add(u, lib.ic("sn74lvc1g34"), A=src, Y="CLK%d_DRV" % n, VCC=rail, GND="GND", NC=None)
+        c.add(u, lib.ic("sn74lvc1g34dck"), A=src, Y="CLK%d_DRV" % n, VCC=rail, GND="GND", NC=None)
         c.two("C" + u[1:], C("100n"), rail, "GND")
         c.two("R%d" % b, R("124R"), "CLK%d_DRV" % n, "CLK%d_LINE" % n)        # at the driver: sets the swing
         c.two("C%d" % b, C("10n"), "CLK%d_LINE" % n, p)                       # at the clock buffer's pin
