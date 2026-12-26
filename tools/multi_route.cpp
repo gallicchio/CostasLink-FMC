@@ -1,6 +1,7 @@
 // Many nets at once on a finished board, by negotiated congestion (McMurchie and Ebeling's PathFinder), with
 // tools/one_net.py's rules. tools/revc_route.py writes its input and reads its output; see there for how to run it.
 //   g++ -O2 -std=c++17 -o build/revC/multi_route tools/multi_route.cpp;  multi_route in.txt out.txt [iterations]
+// Widths: 0.10, 0.15, 0.30, 0.30 with the 50 ohm lines' 0.2 mm clearance, and 0.44 for a pair's centre line.
 // Grid 0.05 mm. Layers 0 F.Cu, 1 In2, 2 In4 (supplies: goals and wide feeders only), 3 In5, 4 B.Cu. A via takes all of them.
 // Fixed copper is stamped as "which net may stand here" for each track width and for vias; the routes laid here are
 // counted, and a net that shares room with another is laid again with a rising price until none does.
@@ -14,8 +15,8 @@
 #include <string>
 #include <vector>
 using namespace std;
-const int NL = 5, NK = 3;
-const double S = 0.05, WD[NK] = {0.10, 0.15, 0.30}, VR = 0.225, HR = 0.125, MG = 0.012;
+const int NL = 5, NK = 5;
+const double S = 0.05, WD[NK] = {0.10, 0.15, 0.30, 0.30, 0.44}, EX[NK] = {0, 0, 0, 0.11, 0}, VR = 0.225, HR = 0.125, MG = 0.012;
 int W, H; size_t N;
 vector<int32_t> own[NK][NL], ownv;
 vector<uint8_t> cnt[NK][NL], cntv;
@@ -24,7 +25,7 @@ double CX[NL] = {2.0, 1.0, 2.5, 1.3, 2.4}, CY[NL] = {2.0, 1.3, 2.5, 1.0, 2.0}, V
 struct Item { int l, t, n, c; vector<double> p; };       // t 0 segment, 1 circle, 2 polygon; c 0 plain, 1 RF, 2 foot, 3 loop node, 4 pour, 5 hole
 struct Clus { vector<pair<int, int32_t>> cells; };       // (layer, cell)
 struct Path { int k; vector<pair<int, int32_t>> c; };    // cells in order; a layer change is a via
-struct Net { int id, k; bool gnd, in4; vector<Clus> cl; vector<Path> path; vector<int32_t> stamp[NK][NL], stampv; string name; int fails = 0; };
+struct Net { int id, k, kmin; bool gnd; int mask; vector<Clus> cl; vector<Path> path; vector<int32_t> stamp[NK][NL], stampv; string name; int fails = 0; };
 vector<Net> nets;
 
 double segd(double x, double y, const double *q) {
@@ -53,6 +54,17 @@ void mark(int32_t &o, int n) { if (o == 0) o = n; else if (o != n) o = -1; }
 void stamp(const Item &it, vector<pair<vector<int32_t> *, double>> tg, int n) {
     double rm = -1; for (auto &q : tg) rm = max(rm, q.second); if (rm < 0) return;
     double a, b, c, d; bbox(it, a, b, c, d);
+    if (it.t == 2 && it.p.size() > 16) {                    // a big polygon: its inside by lines, then its edges
+        size_t m = it.p.size() / 2; vector<double> xs;
+        for (int y = max(0, (int)ceil(b / S)); y <= min(H - 1, (int)floor(d / S)); y++) {
+            xs.clear(); double Y = y * S + 1e-7;
+            for (size_t i = 0, j = m - 1; i < m; j = i++) { double y0 = it.p[2 * j + 1], y1 = it.p[2 * i + 1]; if ((y0 > Y) != (y1 > Y)) xs.push_back(it.p[2 * j] + (it.p[2 * i] - it.p[2 * j]) * (Y - y0) / (y1 - y0)); }
+            sort(xs.begin(), xs.end());
+            for (size_t i = 0; i + 1 < xs.size(); i += 2) for (int x = max(0, (int)ceil(xs[i] / S)); x <= min(W - 1, (int)floor(xs[i + 1] / S)); x++) for (auto &g : tg) if (g.second > 0) mark((*g.first)[(size_t)y * W + x], n);
+        }
+        for (size_t i = 0, j = m - 1; i < m; j = i++) { Item e; e.t = 0; e.p = {it.p[2 * j], it.p[2 * j + 1], it.p[2 * i], it.p[2 * i + 1], 0}; stamp(e, tg, n); }
+        return;
+    }
     int x0 = max(0, (int)ceil((a - rm) / S)), x1 = min(W - 1, (int)floor((c + rm) / S)), y0 = max(0, (int)ceil((b - rm) / S)), y1 = min(H - 1, (int)floor((d + rm) / S));
     for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
         double q = dist(it, x * S, y * S);
@@ -79,7 +91,7 @@ bool search(Net &n, int k, const vector<pair<int, int32_t>> &from, const vector<
     if (!viaend) coarse(to);
     auto h = [&](int32_t c) -> float { if (viaend) return 0; float d = hc[(c / W / CG) * cw + c % W / CG]; return max(0.0f, d - 1.2f * CG * (float)S); };
     priority_queue<Q> q; size_t pops = 0;
-    for (auto &c : from) { int l = c.first; if (l == 2 && !n.in4) continue; seen[l][c.second] = tick; best[l][c.second] = 0; came[l][c.second] = -1; cl[l][c.second] = l; cd[l][c.second] = 9; q.push({h(c.second), 0, l, c.second}); }
+    for (auto &c : from) { int l = c.first; if (!(n.mask >> l & 1)) continue; seen[l][c.second] = tick; best[l][c.second] = 0; came[l][c.second] = -1; cl[l][c.second] = l; cd[l][c.second] = 9; q.push({h(c.second), 0, l, c.second}); }
     while (!q.empty()) {
         Q u = q.top(); q.pop(); int l = u.l; int32_t c = u.c;
         if (u.g > best[l][c] + 1e-6) continue;
@@ -106,7 +118,7 @@ bool search(Net &n, int k, const vector<pair<int, int32_t>> &from, const vector<
             if (seen[l][e] != tick || g < best[l][e] - 1e-6) { seen[l][e] = tick; best[l][e] = g; came[l][e] = c; cl[l][e] = l; cd[l][e] = d; q.push({(float)g + h(e), (float)g, l, e}); }
         }
         if (viaok && !viaend) for (int L = 0; L < NL; L++) {
-            if (L == l || (L == 2 && !n.in4 && goal[2][c] != gtick)) continue;
+            if (L == l || (!(n.mask >> L & 1) && goal[L][c] != gtick)) continue;
             int32_t o = own[k][L][c]; if (o != 0 && o != n.id) continue;
             double g = u.g + vc;
             if (seen[L][c] != tick || g < best[L][c] - 1e-6) { seen[L][c] = tick; best[L][c] = g; came[L][c] = c; cl[L][c] = l; cd[L][c] = 9; q.push({(float)g + h(c), (float)g, L, c}); }
@@ -129,14 +141,14 @@ void commit(Net &n) {
     }
     for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) {
         vector<int32_t> all;
-        for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + WD[k] / 2 + MG, all);
-        if (!vias.empty()) discs(vias, VR + 0.09 + WD[k] / 2 + MG, all);
+        for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + max(EX[j], EX[k]) + WD[k] / 2 + MG, all);
+        if (!vias.empty()) discs(vias, VR + 0.09 + EX[k] + WD[k] / 2 + MG, all);
         sort(all.begin(), all.end()); all.erase(unique(all.begin(), all.end()), all.end());
         for (int32_t c : all) cnt[k][l][c]++;
         n.stamp[k][l] = all;
     }
     vector<int32_t> av;
-    for (int l = 0; l < NL; l++) for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + VR + MG, av);
+    for (int l = 0; l < NL; l++) for (int j = 0; j < NK; j++) if (!tr[j][l].empty()) discs(tr[j][l], WD[j] / 2 + 0.09 + EX[j] + VR + MG, av);
     if (!vias.empty()) discs(vias, 2 * VR + 0.09 + MG, av);
     sort(av.begin(), av.end()); av.erase(unique(av.begin(), av.end()), av.end());
     for (int32_t c : av) cntv[c]++;
@@ -149,7 +161,7 @@ void rip(Net &n) {
 int route(Net &n) {
     n.fails = 0;
     if (n.gnd) {
-        for (auto &c : n.cl) { Path p; bool ok = false; for (int k = n.k; k >= 0 && !ok; k--) ok = search(n, k, c.cells, {}, true, p, 400000); if (ok) n.path.push_back(p); else n.fails++; }
+        for (auto &c : n.cl) { Path p; bool ok = false; for (int k = n.k; k >= n.kmin && !ok; k--) ok = search(n, k, c.cells, {}, true, p, 400000); if (ok) n.path.push_back(p); else n.fails++; }
     } else {
         vector<pair<int, int32_t>> tree = n.cl[0].cells; vector<int> left; for (size_t i = 1; i < n.cl.size(); i++) left.push_back(i);
         while (!left.empty()) {
@@ -157,7 +169,7 @@ int route(Net &n) {
             coarse(tree); int bi = 0; float bd = 1e18;
             for (size_t i = 0; i < left.size(); i++) { float d = 1e18; for (auto &c : n.cl[left[i]].cells) d = min(d, hc[(c.second / W / CG) * cw + c.second % W / CG]); if (d < bd) bd = d, bi = i; }
             auto &c = n.cl[left[bi]]; Path p; bool ok = false;
-            for (int k = n.k; k >= 0 && !ok; k--) ok = search(n, k, c.cells, tree, false, p, 60000000);
+            for (int k = n.k; k >= n.kmin && !ok; k--) ok = search(n, k, c.cells, tree, false, p, 60000000);
             if (ok) { n.path.push_back(p); for (auto &q : p.c) tree.push_back(q); for (auto &q : c.cells) tree.push_back(q); } else n.fails++;
             left.erase(left.begin() + bi);
         }
@@ -185,7 +197,7 @@ int main(int ac, char **av) {
             vector<pair<vector<int32_t> *, double>> tg;
             if (it.c == 5) { for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) tg.push_back({&own[k][l], cl0 + WD[k] / 2 + MG}); tg.push_back({&ownv, max(cl0 + VR, 0.25 + HR) + MG}); }
             else {
-                if (it.l >= 0) for (int k = 0; k < NK; k++) tg.push_back({&own[k][it.l], (it.c == 3 ? 1.05 : cl0) + WD[k] / 2 + MG});
+                if (it.l >= 0) for (int k = 0; k < NK; k++) tg.push_back({&own[k][it.l], (it.c == 3 ? 1.05 : max(cl0, 0.09 + EX[k])) + WD[k] / 2 + MG});
                 if (it.c != 4) tg.push_back({&ownv, (it.c == 3 ? 1.05 : cl0) + VR + MG});
             }
             stamp(it, tg, it.n);
@@ -197,8 +209,8 @@ int main(int ac, char **av) {
         } else if (!strcmp(s, "outline")) {     // everything nearer than 0.3 mm to the edge, or outside it
             Item it; int m; it.t = 2; if (fscanf(f, "%d", &m) != 1) return 2; it.p.resize(m); for (auto &v : it.p) if (fscanf(f, "%lf", &v) != 1) return 2;
             for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { double d = -dist(it, x * S, y * S); size_t c = (size_t)y * W + x; for (int l = 0; l < NL; l++) for (int k = 0; k < NK; k++) if (d < 0.3 + WD[k] / 2 + MG) own[k][l][c] = -1; if (d < 0.3 + VR + MG) ownv[c] = -1; }
-        } else if (!strcmp(s, "net")) {         // net id width gnd in4 name clusters { m then m times: layer x y }
-            Net n; int g, i4, c; char nm[128]; if (fscanf(f, "%d %d %d %d %127s %d", &n.id, &n.k, &g, &i4, nm, &c) != 6) return 2; n.gnd = g; n.in4 = i4; n.name = nm; n.cl.resize(c);
+        } else if (!strcmp(s, "net")) {         // net id width least-width gnd layers name clusters { m then m times: layer x y }
+            Net n; int g, c; char nm[128]; if (fscanf(f, "%d %d %d %d %d %127s %d", &n.id, &n.k, &n.kmin, &g, &n.mask, nm, &c) != 7) return 2; n.gnd = g; n.name = nm; n.cl.resize(c);
             for (auto &q : n.cl) { int m; if (fscanf(f, "%d", &m) != 1) return 2; for (int i = 0; i < m; i++) { int l; double x, y; if (fscanf(f, "%d %lf %lf", &l, &x, &y) != 3) return 2; q.cells.push_back({l, (int32_t)(lround(y / S) * W + lround(x / S))}); } }
             nets.push_back(n);
         }

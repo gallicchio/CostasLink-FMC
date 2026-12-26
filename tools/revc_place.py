@@ -43,9 +43,12 @@ CHIPS = {
     "U1615": (T - 9.3, 34.575, (180,), "F", 0), "C1616": (T - 5.7, 34.25, (180, 0), "F", 0),
     "C1617": (T - 8.0, 20.25, (180, 0), "F", 0), "C1618": (T - 8.0, 48.25, (180, 0), "F", 0),
     # the station clock, front: the oscillator and its buffer
-    "Y1510": (172.6, 34.3, ANY, "F", 0.6), "U1520": (180.2, 34.3, ANY, "F", 0.6),
+    "Y1510": (172.6, 34.3, ANY, "F", 0.6), "U1520": (179.8, 34.7, (270,), "F", 0),
     "C351": (187.0, 16.8, ANY, "B", 3),
     "U1500": (170.6, 24.6, ANY, "F", 3), "U1501": (171.0, 42.5, ANY, "F", 3),
+    # the buffer's two pairs of blocks side by side under their pins, so that each pair leaves as a pair
+    "C1524": (178.79, 37.75, (90, 270), "F", 0), "C1525": (179.81, 37.75, (90, 270), "F", 0),
+    "C1526": (180.83, 37.75, (90, 270), "F", 0), "C1527": (181.85, 37.75, (90, 270), "F", 0),
     # back: the three flip-flops round the clock's end, the buffers toward what they drive
     "U1530": (178.0, 34.3, ANY, "B", 1), "U1535": (170.6, 34.3, ANY, "B", 1.5),
     "U1545": (185.6, 23.4, ANY, "B", 1.2), "U1540": (187.2, 29.8, ANY, "B", 1.2),
@@ -86,7 +89,7 @@ SERVES = {"C1500": ["U1500.1"], "C1505": ["U1500.9"], "C1506": ["U1500.10"], "C1
 for _k in range(1600, 1608):
     SERVES["C%d" % _k] = ["U%d.%s" % (_k, "5" if _k == 1600 else "8")]
 # a part on a line between far ends: the pad that must be near, and what may be far (weight)
-NEAR = {"C1670": ["U1670.3"], "C1671": ["U1670.6"], "FB1510": ["C1510.1"], "R1507": ["U1501.7"], "C1507": ["U1501.7"], "C1672": ["U1670.4"], "R1671": ["U1670.30"], "R1670": ["U1670.31"],
+NEAR = {"C1670": ["U1670.3"], "C1671": ["U1670.6"], "FB1510": ["C1510.1"], "R1515": ["U1520.6"], "R1507": ["U1501.7"], "C1507": ["U1501.7"], "C1672": ["U1670.4"], "R1671": ["U1670.30"], "R1670": ["U1670.31"],
         "R1602": ["U1600.4"], "R1601": ["U1600.4"], "R1522": ["C1523.1"], "R1543": ["U1541.2"], "R1553": ["U1551.2"], "R1633": ["R1032.1"],
         "R1632": ["R1633.1"], "R1643": ["R1022.1"], "R1511": ["U1501.6"], "R1512": ["U1501.5"], "R1510": ["U1501.3"], "C1524": ["U1520.9"],
         "C1525": ["U1520.10"], "R1580": ["U1535.3"], "R1581": ["U1535.5"], "R1582": ["U1535.13"], "R1390": ["U1301.2"], "R1391": ["U1301.2"],
@@ -341,7 +344,7 @@ def passive(ref):
         x0, y0 = a[1] if a else tg[0][1][0]
     sides = "FB"
     if ref in SAME_FACE:
-        sides = pin_face((SERVES.get(ref) or NEAR.get(ref) or ["Y1510.4" if ref == "R1515" else "U1520.15"])[0])
+        sides = pin_face((SERVES.get(ref) or NEAR.get(ref) or ["Y1510.4" if ref == "XX" else "U1520.15"])[0])
     for r in (3.0, 6.0, 12.0, 20.0):
         b = search(ref, x0, y0, ANY, sides, r)
         if b:
@@ -371,7 +374,7 @@ for turn in range(3):
         elif turn == 2:
             bad.append(ref)
 two = [q for q in shp if q not in CHIPS]
-two.sort(key=lambda q: (0 if q in SERVES and "0402" not in shp[q]["fp"] else 0.5 if q in SERVES else 1 if q in NEAR else 2, q))
+two.sort(key=lambda q: (0 if q in SERVES and "0402" not in shp[q]["fp"] else 0.5 if q in SERVES else 0.4 if q == "R1515" else 1 if q in NEAR else 2, q))
 for turn in range(4):
     for ref in two:
         if ref in place:

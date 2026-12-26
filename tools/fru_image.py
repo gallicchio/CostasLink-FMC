@@ -32,7 +32,7 @@ SIZE = 256                                   # M24C02: 2 kbit
 MAKER = "Jason Gallicchio and Claude"
 PRODUCT = "CostasLink-FMC"
 PART = "CostasLink-FMC rev C"
-FILE_ID = "costaslink-fmc-revB-fru-1"
+FILE_ID = "costaslink-fmc-revC-fru-1"
 # (output number, nominal, min, max in mV, ripple mV, min and max current in mA)
 LOADS = [(0, 1800, 1710, 2620, 0, 0, 100),           # P1 VADJ: the translators' A side, the ADC's output drivers
          (1, 3300, 3130, 3460, 0, 0, 0),             # P1 3P3V: not used (its pins are on the connector, unloaded)

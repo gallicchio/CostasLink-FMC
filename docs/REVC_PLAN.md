@@ -123,7 +123,22 @@ Rev B's worst case is 974 mA of the FMC's 1000 mA at 12 V (computed). The statio
 
 ## 7. Where it goes
 
-- The antenna jacks J1300 and J1350 stay at the front edge, so the fast path keeps its copper.
-- Between them a tongue, about 41 mm wide and 30 to 50 mm long, carries the new clocks, the CLK, PPS and T/R jacks.
-- REF IN (J650), REF OUT (J670) and the DC jack (J350) stand in the tongue's way. They become vertical ones near their present places.
-- The old copper is kept and only the changed nets are routed again. `tools/fastpath_same.py` will compare the fast path with rev B's, net for net.
+Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` and `tools/revc_place.py` do it, and `tools/fastpath_same.py` compares the fast path with rev B's, piece for piece.
+
+**The outline is a T.** Rev B's 168 x 68.5 mm board keeps its antenna jacks at the front edge. Between them a tongue grows, 30 mm long and 41.5 mm wide (y 13.5 to 55.0). It carries the station clock, the CLK and PPS jacks and the transmit/receive switch with its three jacks. The width leaves a torque wrench its 7.5 mm at each antenna jack.
+
+**How it is held.** Rev B already overhangs the carrier by 91.5 mm and stands there on H5 and H6, at x 164.5. The tongue adds two grounded holes, H8 and H9, at (193.5, 27.25) and (193.5, 41.25), for two more standoffs of the same height.
+- With the feet, a cable's pull at the new jacks goes into the bench, not into the FMC connector.
+- Without them, the tongue's end is 30 mm past H5 and H6: 1 N there is 0.03 N m about them (computed). If no standoff is fitted at all, the lever on the connector grows from 168 to 198 mm, 18 % (computed). **Fit the feet.**
+
+**What the outline costs.** JLCPCB prices the enclosing rectangle: 198 x 68.5 mm, 136 cm², where rev B is 115 cm². By `mfg/cost_estimate.py`'s scaling this is about $11 more for five boards, $15 with duty (computed; no quote asked).
+
+**The vertical jacks.** REF IN, REF OUT and DC IN stand up where they lay flat, because the tongue is in front of them. They stand past x 157 mm, some 80 mm beyond the FMC's front edge, so nothing of the ZCU102, ZC706 or ZedBoard is above or beside them (from the FMC outline, not tried on a carrier). REF IN and REF OUT use the old jacks' holes. A right-angle plug fits DC IN; try a real jack on a 1:1 print first.
+
+**The alternatives.**
+- *No growth: the top edge at x 60 to 84, y 26 to 36, or the back.* The back has room for the small parts. There is none for two vertical jacks 16 mm apart and three jacks at 5.8 GHz. Jacks on the long edge would point into a neighbouring card, and a vertical through-hole jack is poor at 5.8 GHz.
+- *A shorter tongue.* At 26 mm the parts would fill about 70 % of both faces (estimated), too tight to route. 30 mm is the least I would draw.
+
+**Things moved for it.** C351, the 47 uF against ringing at the DC jack, stands on the tongue's back, about 25 mm from C350: the first free place for a part of 9.5 x 7 mm. Its own 0.3 ohm does the damping and swamps the track.
+
+**The FPGA's second clock** runs 190 mm to GBTCLK0 on In5 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.

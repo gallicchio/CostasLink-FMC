@@ -4,7 +4,7 @@ capacitance and inductance in the gerbers").  Reads the plotted copper layers, n
 board file's rules and settings are what the plot interprets, and a rule that never matched left build 36's
 SMA antipads at 1.8 mm while the design said 4 mm.
 
-    python3 tools/launch_check.py [gerber directory]        default mfg/release/gerbers
+    python3 tools/launch_check.py [gerber directory]        default mfg/release_revC/gerbers
 
 CostasLink-FMC (rewritten 2026-11-26 from rev A's, which read rev A's gen/routes):
 - every end-launch jack (gen/launch_geom.py): no copper on any of LG.VOID_LAYERS inside the void under its centre pad,
@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 import board_info as BI
 from sexp import parse, kids, kid, val, num
 
-END_LAUNCHES = {"J1300", "J1350"}          # the antenna jacks (Amphenol RF 132322): every one must be measured
+END_LAUNCHES = {"J1300", "J1350", "J1615", "J1616", "J1617"}          # the antenna and T/R jacks (Amphenol RF 132322): every one must be measured
 
 
 def gerber(path):
@@ -123,7 +123,7 @@ def main(argv):
     import netclass as NC
     class CU:                                    # copper.py needs pcbnew; its one constant is read from the source
         LAUNCH_R = float(re.search(r"^LAUNCH_R = ([0-9.]+)", open(os.path.join(ROOT, "gen", "copper.py")).read(), re.M).group(1))
-    gdir = argv[1] if len(argv) > 1 else os.path.join(ROOT, "mfg", "release", "gerbers")
+    gdir = argv[1] if len(argv) > 1 else os.path.join(BI.RELEASE, "gerbers")
     files = {os.path.basename(f): f for f in glob.glob(os.path.join(gdir, "*"))}
     import stack as ST
     inner = [n.replace(".", "_") for n in ST.INNER]

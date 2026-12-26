@@ -956,3 +956,9 @@ REVC_INJ_CUT = (156.0, 30.0, 157.5, 37.6)               # ST_LINE's copper where
 # where the transmit/receive switch's 50 ohm lines run on the tongue's top: no part there but their own
 REVC_KEEP = [(TONGUE_X - 13.2, 19.3, TONGUE_X - 4.0, 21.2), (TONGUE_X - 13.2, 47.3, TONGUE_X - 4.0, 49.2),
              (TONGUE_X - 13.2, 19.3, TONGUE_X - 11.3, 49.2)]
+# the station rail's pour under the tongue, on the supplies' layer
+REVC_POURS = [("rail pour 3V3_ST", "3V3_ST", "In4.Cu", [(168.6, 29.6), (174.6, 29.6), (174.6, 25.2), (183.5, 25.2), (183.5, 20.6),
+               (193.0, 20.6), (193.0, 32.0), (186.0, 32.0), (186.0, 37.0), (193.0, 37.0), (193.0, 54.0), (183.0, 54.0), (183.0, 43.0),
+               (168.6, 43.0)], 1600)]
+# the long pair to GBTCLK0: where its centre line begins under the blocks C1524, C1525 and ends beside the connector's D04, D05
+REVC_PAIR_ENDS = ((179.3, 40.3), (8.4, 54.55))

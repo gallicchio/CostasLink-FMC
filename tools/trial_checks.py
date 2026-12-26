@@ -3,7 +3,7 @@
 hardware/ stays as it is until the copy has passed.
 
     python3 tools/trial_checks.py                 copy the project, run every gate there, print the report
-    python3 tools/trial_checks.py --install       copy the trial's hardware/ and mfg/release/ back, if every gate that
+    python3 tools/trial_checks.py --install       copy the trial's hardware/ and mfg/release_revC/ back, if every gate that
                                                   is not in KNOWN was met there
 
 final_checks.py works on hardware/ in place: it moves the board, fixes it up, fills it and writes it back before the
@@ -15,6 +15,9 @@ import os
 import shutil
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "gen"))
+import board_info as BI                                                 # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRIAL = os.path.join(ROOT, "build", "trial")
@@ -67,13 +70,13 @@ def main(argv):
     if new:
         return 1
     if "--install" in argv:
-        for d in ("hardware", os.path.join("mfg", "release")):
+        for d in ("hardware", os.path.relpath(BI.RELEASE, ROOT)):
             shutil.copytree(os.path.join(TRIAL, d), os.path.join(ROOT, d), dirs_exist_ok=True, ignore=shutil.ignore_patterns(".history", "__pycache__"))   # .history is KiCad's own
         for f in glob.glob(os.path.join(TRIAL, "build", "*.json")):
             shutil.copy2(f, os.path.join(ROOT, "build"))
         os.makedirs(os.path.join(ROOT, "build", "drc"), exist_ok=True)
         shutil.copytree(os.path.join(TRIAL, "build", "drc"), os.path.join(ROOT, "build", "drc"), dirs_exist_ok=True)
-        print("trial_checks: installed into hardware/ and mfg/release/")
+        print("trial_checks: installed into hardware/ and mfg/release_revC/")
     return 0
 
 

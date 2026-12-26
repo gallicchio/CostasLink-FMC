@@ -3,7 +3,7 @@
 
     python3 mfg/make_release.py
 
-Writes mfg/release/CostasLink-FMC_revB_{gerbers.zip, bom.csv, cpl.csv}, FABRICATION_NOTES.txt (what to select on JLCPCB's
+Writes mfg/release_revC/CostasLink-FMC_revC_{gerbers.zip, bom.csv, cpl.csv}, FABRICATION_NOTES.txt (what to select on JLCPCB's
 order page, line by line in its own order: mfg/order_form.py), IMPEDANCE_TABLE.txt (also in the zip),
 PLACEMENT_CHECKS.txt, JACKS_BY_HAND.txt and a copy of docs/ORDER_NOTES.md (why each option is set so).
 
@@ -46,7 +46,7 @@ import board_facts                                                      # noqa: 
 import check_order_notes                                                # noqa: E402
 import order_form as OF                                                 # noqa: E402
 
-OUT = os.path.join(ROOT, "mfg", "release")
+OUT = BI.RELEASE
 import stack as ST                                                      # noqa: E402
 LAYERS = ",".join(ST.COPPER) + ",F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts"
 TAG = "%s_rev%s" % (BI.NAME, BI.REV)

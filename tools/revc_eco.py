@@ -348,6 +348,109 @@ def parts(src, place, out):
     print("parts: %d placed, %d holes" % (len(pl), len(F.HOLES_TONGUE)))
 
 
+class _Pen:
+    """What gen/copper.end_launch asks of the router: here it draws straight onto the board."""
+
+    def __init__(self, b):
+        self.b = b
+
+    def keepout(self, *a, **k):
+        pass
+
+    def _poly_item(self, *a):
+        pass
+
+    def track(self, net, layer, p, q, w):
+        track(self.b, net, pcbnew.F_Cu, p, q, w)
+
+    def via(self, net, x, y):
+        via(self.b, net, x, y)
+
+
+def track(b, net, layer, p, q, w):
+    t = pcbnew.PCB_TRACK(b)
+    t.SetStart(pcbnew.VECTOR2I(nm(p[0]), nm(p[1])))
+    t.SetEnd(pcbnew.VECTOR2I(nm(q[0]), nm(q[1])))
+    t.SetLayer(layer)
+    t.SetWidth(nm(w))
+    t.SetNet(b.FindNet(net))
+    b.Add(t)
+
+
+def via(b, net, x, y):
+    v = pcbnew.PCB_VIA(b)
+    v.SetPosition(pcbnew.VECTOR2I(nm(x), nm(y)))
+    v.SetWidth(nm(0.45))
+    v.SetDrill(nm(0.25))
+    v.SetNet(b.FindNet(net))
+    b.Add(v)
+
+
+def pour(b, name, net, layer, pts, prio, clear=0.2):
+    z = pcbnew.ZONE(b)
+    z.SetLayer(layer)
+    z.SetNet(b.FindNet(net))
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(nm(x + OX), nm(y + OY))
+    z.SetAssignedPriority(prio)
+    z.SetLocalClearance(nm(clear))
+    z.SetMinThickness(nm(0.2))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    z.SetZoneName(name)
+    b.Add(z)
+
+
+def pre(src, out):
+    """The copper with a drawing of its own: the three end launches (gen/copper.py), the vertical jacks' antipads, the
+    pours of gen/floorplan.py REVC_POURS."""
+    import copper
+    b = pcbnew.LoadBoard(src)
+    page = lambda v: (mm(v.x), mm(v.y))
+    for f in list(b.GetFootprints()):
+        if f.GetReference() in ("J1615", "J1616", "J1617"):
+            copper.end_launch(_Pen(b), b, page, f)
+        if f.GetReference() in ("J1540", "J1550"):
+            z = pcbnew.ZONE(b)
+            z.SetIsRuleArea(True)
+            z.SetDoNotAllowZoneFills(True)
+            for fn in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints):
+                fn(False)
+            ls = pcbnew.LSET()
+            for n in ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"):
+                ls.AddLayer(b.GetLayerID(n))
+            z.SetLayerSet(ls)
+            ol = z.Outline()
+            ol.NewOutline()
+            x, y = page(f.GetPosition())
+            for k in range(48):
+                a = 2 * math.pi * k / 48
+                ol.Append(nm(x + 2.0 * math.cos(a)), nm(y + 2.0 * math.sin(a)))
+            z.SetZoneName("antipad " + f.GetReference())
+            b.Add(z)
+    for name, net, layer, pts, prio in F.REVC_POURS:
+        pour(b, name, net, b.GetLayerID(layer), pts, prio)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    b.Save(out)
+    print("pre: launches, antipads, %d pours" % len(F.REVC_POURS))
+
+
+def lay(src, routes, out):
+    b = pcbnew.LoadBoard(src)
+    d = json.load(open(routes))
+    n = 0
+    for t in d["tracks"]:
+        track(b, t["net"], b.GetLayerID(t["layer"]), (t["a"][0] + OX, t["a"][1] + OY), (t["b"][0] + OX, t["b"][1] + OY), t["w"])
+        n += 1
+    for v in d["vias"]:
+        via(b, v["net"], v["at"][0] + OX, v["at"][1] + OY)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    b.Save(out)
+    print("lay: %d tracks, %d vias" % (n, len(d["vias"])))
+
+
 def courts(src, out):
     b = pcbnew.LoadBoard(src)
     res = []
@@ -365,4 +468,4 @@ def courts(src, out):
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if x != "--inside"]
-    {"strip": strip, "shapes": shapes, "parts": parts, "courts": courts}[a[0]](*a[1:])
+    {"strip": strip, "shapes": shapes, "parts": parts, "courts": courts, "pre": pre, "lay": lay}[a[0]](*a[1:])

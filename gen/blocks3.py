@@ -99,8 +99,10 @@ def station_clock(c):
     c.two("C1523", C("10n"), "ST_VCXO_L", "ST_IN1")
     c.two("R1523", R("68R1"), "ST_VREF", "ST_IN1")
     # the FPGA's second clock: blocks here too, because the standard leaves them to the carrier and not every one has them
-    c.two("C1524", C("100n"), "GBT_P", "GBTCLK_P")
-    c.two("C1525", C("100n"), "GBT_N", "GBTCLK_N")
+    # and the legs change names here: the buffer's order on its side is the mirror of the connector's, and the pair runs 170 mm
+    # on one layer without a crossing. The FPGA sees the clock inverted: 2 ns at 250 MHz, the same at every start
+    c.two("C1524", C("100n"), "GBT_P", "GBTCLK_N")
+    c.two("C1525", C("100n"), "GBT_N", "GBTCLK_P")
     # the flip-flops' clock: AC coupled (the LVDS sits at 1.2 V, the EP52 wants its upper side at 2.0 V or more), past
     # the three clock inputs and into 2 x 49.9 ohm on a bias of 2.48 V
     c.two("C1526", C("100n"), "STF_P", "ECK_P")
