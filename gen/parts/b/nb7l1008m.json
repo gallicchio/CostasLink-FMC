@@ -1,0 +1,143 @@
+{
+ "key": "nb7l1008m",
+ "source": "JLCPCB's own symbol of C899920",
+ "package": {
+  "name": "",
+  "pins": 32
+ },
+ "pins": [
+  {
+   "num": "EP",
+   "name": "EP"
+  },
+  {
+   "num": "32",
+   "name": "VCC"
+  },
+  {
+   "num": "31",
+   "name": "Q0"
+  },
+  {
+   "num": "30",
+   "name": "Q0-"
+  },
+  {
+   "num": "29",
+   "name": "Q1"
+  },
+  {
+   "num": "28",
+   "name": "Q1-"
+  },
+  {
+   "num": "27",
+   "name": "Q2"
+  },
+  {
+   "num": "26",
+   "name": "Q2-"
+  },
+  {
+   "num": "25",
+   "name": "VCC"
+  },
+  {
+   "num": "24",
+   "name": "GND"
+  },
+  {
+   "num": "23",
+   "name": "VCC"
+  },
+  {
+   "num": "22",
+   "name": "Q3"
+  },
+  {
+   "num": "21",
+   "name": "Q3-"
+  },
+  {
+   "num": "20",
+   "name": "Q4"
+  },
+  {
+   "num": "19",
+   "name": "Q4-"
+  },
+  {
+   "num": "18",
+   "name": "VCC"
+  },
+  {
+   "num": "17",
+   "name": "GND"
+  },
+  {
+   "num": "16",
+   "name": "VCC"
+  },
+  {
+   "num": "15",
+   "name": "Q5"
+  },
+  {
+   "num": "14",
+   "name": "Q5-"
+  },
+  {
+   "num": "13",
+   "name": "Q6"
+  },
+  {
+   "num": "12",
+   "name": "Q6-"
+  },
+  {
+   "num": "11",
+   "name": "Q7"
+  },
+  {
+   "num": "10",
+   "name": "Q7-"
+  },
+  {
+   "num": "9",
+   "name": "VCC"
+  },
+  {
+   "num": "8",
+   "name": "VCC"
+  },
+  {
+   "num": "7",
+   "name": "GND"
+  },
+  {
+   "num": "6",
+   "name": "IN-"
+  },
+  {
+   "num": "5",
+   "name": "VREFAC"
+  },
+  {
+   "num": "4",
+   "name": "VT"
+  },
+  {
+   "num": "3",
+   "name": "IN"
+  },
+  {
+   "num": "2",
+   "name": "GND"
+  },
+  {
+   "num": "1",
+   "name": "VCC"
+  }
+ ],
+ "supplies": {}
+}

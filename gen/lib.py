@@ -49,6 +49,23 @@ def dc_jack():
                     cite="OWLternatingCurrent gen/footprints.py (from the maker's drawing)", desc="auxiliary 12 V input")
 
 
+def dc_jack_vertical():
+    """Rev C's DC jack: XKB DC-012-5A-2.0, the vertical one of the same maker, 5.5 x 2.1 mm, 5 A, 24 V, 13.1 mm high (JLCPCB
+    C381117): the clocks' tongue stands where the horizontal jack's plug went in. Pin 1 the centre (+). The drawing
+    (datasheets/revC) does not say beyond doubt which of 2 and 3 is the sleeve's spring and which its rest contact:
+    both go to ground, which is right either way."""
+    return PartType("DC-012-5A-2.0", [Pin(1, "TIP", PWR), Pin(2, "SLEEVE", GND), Pin(3, "SLEEVE", GND)],
+                    mpn="DC-012-5A-2.0", lcsc="C381117",
+                    footprint="CostasLink-FMC:BarrelJack_XKB_DC-012-5A-2.0_Vertical", prefix="J",
+                    supplies={"TIP": dict(vmin=None, vmax=None, absmax=1e9, cite="a connector")}, provisional=False,
+                    cite="the maker's drawing DC-012-5A-2.0 A0; JLCPCB's land pattern of C381117", desc="auxiliary 12 V input")
+
+
+def electrolytic(value="47u"):
+    """An aluminium electrolytic, 35 V, 6.3 x 7.7 mm: pin 1 the plus (KiCad's CP_Elec). RVT35V47M6X8, JLCPCB C47023116."""
+    return two_pin("C", value + " 35V", "Capacitor_SMD:CP_Elec_6.3x7.7", lcsc="C47023116")
+
+
 def fan_header():
     """A 60 to 80 mm 12 V fan's plug (Jason, Prompt 63): a plain 1 x 4 pin header, 2.54 mm, vertical, on the top
     (hanxia HX PZ2.54-1x4P ZZ, JLCPCB C32713270). A PC fan's 3-pin plug goes on pins 1 to 3 and a 4-pin plug on all
@@ -81,6 +98,8 @@ def fmc_connector():
         if kind == "lvds":                      # the connector pin is the FPGA's: it receives what the module sends
             role[fmc + "_P"] = (LVDS_IN if direction == fmc_pins.M2C else LVDS_OUT, {})
             role[fmc + "_N"] = (LVDS_IN if direction == fmc_pins.M2C else LVDS_OUT, {})
+        elif direction == fmc_pins.BOTH:        # a two-wire bus: the FPGA pulls low or lets go, and reads
+            role[fmc] = (OD, {})
         elif direction == fmc_pins.C2M:
             role[fmc] = (OUT, FPGA_OUT)
         elif direction == fmc_pins.M2C:
@@ -98,16 +117,17 @@ def fmc_connector():
         "TDI": (OUT, "3P3V", dict(voh=Level(below=0.5), vol=Level(v=0.4))),
         "TDO": (IN, "3P3V", dict(vih=Level(v=2.0), vil=Level(v=0.8))),
         "PRSNT_M2C_L": (IN, "3P3V", dict(vih=Level(v=2.0), vil=Level(v=0.8))),
-        "CLK1_M2C_N": (IN, "VADJ", FPGA_IN),
+        # the second clock, into a transceiver's clock pins (rev C)
+        "GBTCLK0_M2C_P": (LVDS_IN, None, {}), "GBTCLK0_M2C_N": (LVDS_IN, None, {}),
     }
     left_open = ("TCK", "TMS", "TRST_L", "VREF_A_M2C", "DP0_C2M_P", "DP0_C2M_N", "DP0_M2C_P", "DP0_M2C_N",
-                 "GBTCLK0_M2C_P", "GBTCLK0_M2C_N")
+                 )
     pins = []
     for pos, name in fmc_lpc.LPC.items():
         pos = "%s%02d" % (pos[0], int(pos[1:]))          # the footprint's pad names: C01 ... C40
         if name in role:
             kind, spec = role[name]
-            pins.append(Pin(pos, name, kind, "VADJ" if kind in (IN, OUT, LVDS_IN, LVDS_OUT) else None, **spec))
+            pins.append(Pin(pos, name, kind, "VADJ" if kind in (IN, OUT, OD, LVDS_IN, LVDS_OUT) else None, **spec))
         elif name in fixed:
             kind, dom, spec = fixed[name]
             pins.append(Pin(pos, name, kind, dom, **spec))

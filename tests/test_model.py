@@ -43,7 +43,7 @@ def main():
                    "over a pin's maximum", "VADJ off"))
     # a 1.8 V FPGA output into a 3.3 V CMOS input: the high is too low
     ok.append(case("a 1.8 V output into a 3.3 V CMOS input",
-                   lambda c: c.add("UT00", BUF, A="LOOP_HOLD", Y="X900", VCC="3P3V", GND="GND") and
+                   lambda c: c.add("UT00", BUF, A="TX_ON", Y="X900", VCC="3P3V", GND="GND") and
                    c.two("RT00", lib.R("10k"), "X900", "GND"),
                    "logic high too low", "VADJ 1.8 V"))
     # the EEPROM put on VADJ: under its minimum at 1.8 V

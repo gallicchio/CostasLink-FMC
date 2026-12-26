@@ -1,0 +1,147 @@
+{
+ "key": "sn74lvc1g08",
+ "value": "SN74LVC1G08",
+ "mpn": "SN74LVC1G08DCKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C7832",
+ "datasheet": {
+  "file": "datasheets/revC/sn74lvc1g08.pdf",
+  "text": "datasheets/txt/sn74lvc1g08.txt",
+  "doc": "SCES217AA",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf"
+ },
+ "package": {
+  "name": "DCK, SC70-5",
+  "pins": 5,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+  "cite": [
+   "L1002: SN74LVC1G08DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 125 (CE5, CEF, CEJ, CE"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L132: A 1 1 2 Input"
+  },
+  {
+   "num": "2",
+   "name": "B",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L133: B 2 2 1 Input"
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L134: GND 3 3 3 Ground"
+  },
+  {
+   "num": "4",
+   "name": "Y",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "L137: Y 4 4 4 Output"
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L136: VCC 5 6 5 Power pin"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L195: Operating 1.65 5.5",
+    "L151: VCC (1) Supply voltage range –0.5 6.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "v": 2.0
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "Ioff | L274: Ioff VI or VO = 5.5V 0 ±10 ±10 μA",
+   "clamp_ma": 50,
+   "cite": [
+    "L201: VCC = 3V to 3.6V 2",
+    "L206: VCC = 3V to 3.6V 0.8",
+    "L152: VI Input voltage range(2) –0.5 6.5 V",
+    "L274: Ioff VI or VO = 5.5V 0 ±10 ±10 μA"
+   ]
+  },
+  {
+   "pins": [
+    "Y"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.7
+   },
+   "vol": {
+    "v": 0.55
+   },
+   "abs_v": 6.5,
+   "above_rail": 0.5,
+   "off_state": "Ioff | L274: Ioff VI or VO = 5.5V 0 ±10 ±10 μA",
+   "clamp_ma": 50,
+   "cite": [
+    "L261: IOH = –24mA 2.3 2.3",
+    "L269: IOL = 24mA 0.55 0.55",
+    "L274: Ioff VI or VO = 5.5V 0 ±10 ±10 μA"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": null,
+   "max_ma": 0.01,
+   "cond": "static",
+   "cite": "L275: ICC VI = 5.5V or GND, IO = 0 1.65V to 5.5V 10 10 μA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [],
+ "figures": {
+  "VOH min, IOH = -100 uA (below VCC)": {
+   "value": 0.15,
+   "unit": "V",
+   "cond": "1.65 to 5.5 V",
+   "cite": "L255: IOH = –100μA 1.65V to 5.5V VCC – 0.1 VCC – 0.15"
+  },
+  "VOL max, IOL = 100 uA": {
+   "value": 0.1,
+   "unit": "V",
+   "cond": "1.65 to 5.5 V",
+   "cite": "L263: IOL = 100μA 1.65V to 5.5V 0.1 0.1"
+  }
+ },
+ "notes": "levels are the sheet's for 3.0 to 3.6 V, the only supply used here"
+}

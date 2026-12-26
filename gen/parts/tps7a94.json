@@ -176,7 +176,9 @@
       "vih": {
         "v": 1.25
       },
-      "vil": null,
+      "vil": {
+        "v": 1.0
+      },
       "voh": null,
       "vol": null,
       "abs_v": 6.0,
@@ -186,6 +188,7 @@
       "cite": [
         "L368: VIH(EN_UV) EN_UV trip point rising (turn-on) VIN = 1.7 V, no load 1.20 1.22 1.25 V",
         "L369: VHYS(EN_UV) EN_UV trip point hysteresis VIN = 1.7 V, no load 150 mV",
+        "L369: VHYS(EN_UV) EN_UV trip point hysteresis VIN = 1.7 V, no load 150 mV => off below 1.20 - 0.15 = 1.05 V; 1.0 V is taken",
         "L367: IEN_UV EN_UV pin current VIN = 5.7 V, 0 V ≤ VEN_UV ≤ 5.5 V –1 1 µA",
         "L188: IN, PG, EN_UV –0.3 6.0",
         "L1400: If VEN_UV ≥ VIH(EN_UV), the regulator is enabled. If VEN_UV ≤ VIL(EN_UV), the regulator is disabled."

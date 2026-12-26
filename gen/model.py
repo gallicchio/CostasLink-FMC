@@ -95,6 +95,7 @@ class Circuit:
         self.expected = {}                              # net -> the block that will take it, not yet in the model
         self.pairs = []                                 # (name, P net, N net)
         self.swapped = {}                               # ref -> (the pin the signal is on, the signal's net): a chip
+        self.dividers = set()
                                                         # wired with its outputs AND its inputs exchanged on purpose
         self.rest_low = []                              # (net, why)
         self.tristate = {}                              # (ref, pin name) -> the select net that enables that output
@@ -185,6 +186,11 @@ class Circuit:
         OUT- on its P leg, and its inputs exchanged to make up for it: `signal` is on its inverting input
         `pin_name`. The pair rule then asks for exactly that, both halves."""
         self.swapped[ref] = (pin_name, signal)
+
+    def divider(self, ref):
+        """Flip-flop `ref` divides by two: its data is its own inverse output, so the pair's legs cross at D+ and D- on
+        purpose. The pair rule then asks for exactly that."""
+        self.dividers.add(ref)
 
     def tristate_out(self, ref, pin_name, select):
         """Part `ref`'s output `pin_name` drives only while `select` is active and is released otherwise (a serial
@@ -572,6 +578,10 @@ class Circuit:
                     if p.kind not in (LVDS_OUT, LVDS_IN):
                         continue
                     pol = polarity(p.name)
+                    if ref in self.dividers and p.name in ("D+", "D-"):
+                        if pol == want:
+                            self.say("error", "pair polarity", "%s: %s divides by two and its %s is not crossed" % (name, ref, p.name))
+                        continue
                     if ref in self.swapped:
                         # exchanged on purpose: the outputs must both be crossed, and the signal on the declared
                         # inverting input, or the pair's sense at the far end is not what the circuit says
@@ -597,9 +607,18 @@ class Circuit:
         for net, why in self.rest_low:
             g_gnd = g_up = 0.0
             v_up = 0.0
+            i_up, limit = 0.0, 0.3
             for g in self._group(net):
                 for ref, num in self.nets.get(g, []):
                     inst = self.parts[ref]
+                    # the TCA9555 pulls each of its pins up inside: 100 uA at most out of a pin at 0 V (its sheet, IIL). A line
+                    # it may hold is judged against what its receivers read as low, not against 0.3 V
+                    if inst.type.value.startswith("TCA9555") and not self._unpowered(inst, st):
+                        i_up = 1e-4
+                        lows = [q.spec["vil"].at(self.supply_of(i2, q, st)[0]) for g2 in self._group(net) for r2, n2 in self.nets.get(g2, [])
+                                for i2, q in ((self.parts[r2], self.pin(r2, n2)),)
+                                if q.kind in RECEIVERS and "vil" in q.spec and r2 != ref and (self.supply_of(i2, q, st) or (0, 0))[1] > 0]
+                        limit = min(lows) if lows else 0.8
                     if inst.dnp or inst.type.prefix != "R":
                         continue
                     ohm = ohms(inst.value)
@@ -613,8 +632,8 @@ class Circuit:
             if g_gnd == 0:
                 self.say("error", "rests low", "[%s] %s has no resistor to ground (%s)" % (st["name"], net, why))
                 continue
-            v = v_up * g_up / (g_up + g_gnd)
-            if v > 0.3:
+            v = (v_up * g_up + i_up) / (g_up + g_gnd)
+            if v > limit:
                 self.say("error", "rests low", "[%s] %s rests at %.2f V, not low (%s)" % (st["name"], net, v, why))
 
     # ---- what comes out ----

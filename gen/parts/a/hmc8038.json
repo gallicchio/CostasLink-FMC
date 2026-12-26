@@ -1,0 +1,210 @@
+{
+ "key": "hmc8038",
+ "value": "HMC8038",
+ "mpn": "HMC8038LP4CETR",
+ "maker": "Analog Devices",
+ "lcsc": "C208270",
+ "datasheet": {
+  "file": "datasheets/revC/hmc8038.pdf",
+  "text": "datasheets/txt/hmc8038.txt",
+  "doc": "Rev. A",
+  "date": "",
+  "url": "https://www.analog.com/HMC8038"
+ },
+ "package": {
+  "name": "LFCSP-16, 4 x 4 mm, 0.65 mm pitch",
+  "pins": 16,
+  "exposed_pad": "RF and DC ground",
+  "kicad_footprint": "Package_CSP:LFCSP-16-1EP_4x4mm_P0.65mm_EP2.4x2.4mm",
+  "cite": [
+   "L30: 16-lead, 4 mm × 4 mm LFCSP (16 mm2)"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L236: 1 VDD Supply Voltage Pin."
+  },
+  {
+   "num": "2",
+   "name": "VCTL",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L237: 2 VCTL Control Input Pin. See Figure 5 for the VCTL interface schematic. Refer to Table 6 and the recommended input"
+  },
+  {
+   "num": "3",
+   "name": "RFC",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L239: 3 RFC RF Common Port. This pin is dc-coupled and matched to 50 Ω. A dc blocking capacitor is required on this pin."
+  },
+  {
+   "num": "5",
+   "name": "EN",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L242: 5 EN Enable Input Pin. See Figure 5 for the EN interface schematic. Refer to Table 6 and the recommended input"
+  },
+  {
+   "num": "9",
+   "name": "RF1",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L244: 9 RF1 RF Port 1. This pin is dc-coupled and matched to 50 Ω. A dc blocking capacitor is required on this pin."
+  },
+  {
+   "num": "10",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L245: 10, 11 GND Ground. The package bottom has an exposed metal pad that must connect to the printed circuit board (PCB)"
+  },
+  {
+   "num": "11",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L245: 10, 11 GND Ground. The package bottom has an exposed metal pad that must connect to the printed circuit board (PCB)"
+  },
+  {
+   "num": "12",
+   "name": "RF2",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L247: 12 RF2 RF Port 2. This pin is dc-coupled and matched to 50 Ω. A dc blocking capacitor is required on this pin."
+  },
+  {
+   "num": "4",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "6",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "7",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "8",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "13",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "14",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "15",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "16",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is"
+  },
+  {
+   "num": "EP",
+   "name": "EPAD",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L248: EPAD Exposed Pad. Exposed pad must be connected to RF/dc ground."
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 3.0,
+   "vmax": 5.4,
+   "absmax": 5.5,
+   "cite": [
+    "L116: Bias Voltage Range (VDD) 3.0 5.4 V",
+    "L164: Bias Voltage Range (VDD) −0.3 V to +5.5 V 40"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "VCTL",
+    "EN"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "v": 1.15
+   },
+   "vil": {
+    "v": 0.85
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.5,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L143: Low (VIL) 0 V to 0.85 V at <1 µA, typical 0 V to 1.20 V at <1 µA, typical",
+    "L144: High (VIH) 1.15 V to 3.3 V at <1 µA, typical 1.55 V to 5.0 V at <1 µA, typical",
+    "L165: Control Voltage Range (VCTL, EN) −0.5 V to VDD + (+0.5 V)"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 0.14,
+   "max_ma": null,
+   "cond": "3.3 V",
+   "cite": "L151: VDD = 3.3 V 0.14 mA 0.14"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L239: 3 RFC RF Common Port. This pin is dc-coupled and matched to 50 Ω. A dc blocking capacitor is required on this pin. => every RF port needs a DC block",
+  "L240: 4, 6 to 8, NC Not Internally Connected. These pins are not internally connected; however, all data shown in this data sheet is => the NC pins go to ground"
+ ],
+ "figures": {
+  "isolation, 4 to 6 GHz": {
+   "value": 51,
+   "unit": "dB",
+   "cond": "typical; 40 at least",
+   "cite": "L97: 4.0 GHz to 6.0 GHz 40 51 dB"
+  },
+  "settling": {
+   "value": 170,
+   "unit": "ns",
+   "cond": "to 0.1 dB",
+   "cite": "L108: RF SETTLING TIME 50% VCTL to 0.1 dB margin of final RFOUT 170 ns"
+  }
+ },
+ "notes": ""
+}

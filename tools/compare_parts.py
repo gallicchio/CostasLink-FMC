@@ -34,7 +34,8 @@ KICAD = os.path.expanduser("~/.local/kicad10/AppDir/share/kicad/symbols")
 BOARDS = [("rev A's library", os.path.expanduser("~/pcbs/CostasLink-PYNQ-Z2/hardware/lib/CostasLink.kicad_sym")),
           ("an earlier board's library (2)", os.path.expanduser("~/pcbs/DroneChirp-TXR/hardware/lib/DroneChirp.kicad_sym")),
           ("an earlier board's library (3)", os.path.expanduser("~/pcbs/AMOD-and-RFMOD/hardware/lib/amod.kicad_sym")),
-          ("an earlier board's library (4), from JLCPCB's symbols", os.path.expanduser("~/pcbs/ECP5-2ADC-2DAC/library/easyeda/easyeda.kicad_sym"))]
+          ("an earlier board's library (4), from JLCPCB's symbols", os.path.expanduser("~/pcbs/ECP5-2ADC-2DAC/library/easyeda/easyeda.kicad_sym")),
+          ("a sister board's library (5)", os.path.expanduser("~/pcbs/ECP5-white-rabbit/hardware/lib/ECP5-white-rabbit.kicad_sym"))]
 
 # The parts the board uses (docs/DESIGN_NOTES.md sections 5 to 10). The others in gen/parts/a are candidates that
 # were read and not chosen; they are compared when a witness exists and never block the build.
@@ -44,14 +45,18 @@ USED = ["sky13370", "tca4307", "adl5375", "adl5380", "max2871", "pe43711", "pma3
         "opa2388", "m24c02", "tps62933f", "tps7a94", "tps7a20", "tps7a47", "lm27761", "tps259470", "lmg1025",
         "sn74lvc1g06", "sn74lvc2g04",
         "tcxo25", "vcxo25",
-        "tca9555", "sn65lvdt2"]       # rev B's I/O, D+2 (Prompt 83): the third expander, REF IN's LVDS receiver
+        "tca9555", "sn65lvdt2",
+        "si549", "lmk1d1204", "lmk00105", "mc100ep52", "nb7l1008m", "hmc8038", "sn74lvc2g157", "sn74lvc1g34",
+        "sn74lvc1g08", "sn74lvc1g125", "sn74lvc1g66"]       # the last two lines: rev C, docs/REVC_PLAN.md; rev B's I/O, D+2 (Prompt 83): the third expander, REF IN's LVDS receiver
 
 # A library symbol to use for a part when the names do not match by themselves: key -> list of symbol names
 ALSO = {"tcxo25": ["TCXO_3225"], "vcxo25": ["VCXO_3225"], "tps7a20": ["TPS7A20xxxDBV", "TPS7A20XXXDBV"],
         "sn74lvc1g17": ["74LVC1G17"], "sn74lvc1g3157": ["SN74LVC1G3157"], "ts5a3159": ["TS5A3159DBV", "TS5A3159ADBVR"],
         "tps62933f": ["TPS62933F", "TPS62933"], "lm27761": ["LM27761DSGR"], "tps7a94": ["TPS7A94"],
         "m24c02": ["M24C02-WMN"], "dac8551": ["DAC8551IXDGK"], "sn74lvc138a": ["74LVC138", "74HC138"],
-        "tca9555": ["TCA9555RTWR"], "sn65lvdt2": ["SN65LVDT2DBV"]}
+        "tca9555": ["TCA9555RTWR"], "sn65lvdt2": ["SN65LVDT2DBV"],
+        "sn74lvc1g08": ["74LVC1G08"], "sn74lvc1g34": ["74LVC1G34"], "sn74lvc1g125": ["74LVC1G125"],
+        "sn74lvc1g66": ["74LVC1G66"], "sn74lvc2g157": ["74LVC2G157"]}
 
 # Differences looked at on the data sheet: (key, witness, pin number) -> what was found
 SETTLED = {}
@@ -63,6 +68,9 @@ for _n, _a, _b in (("2", "B", "A1"), ("3", "C", "A2"), ("4", "G2A", "E0, active 
                                                        "symbol %s" % (_a, _b))
 SETTLED[("tcxo25", "rev A's library", "1")] = ("the same pin: enable or no connection on this oscillator; rev A's symbol "
                                                "serves the VCXO too, where it is the control voltage")
+
+SETTLED[("si549", "a sister board's library (5)", "1")] = ("the same pad: the Si549 connects nothing there; the sister board's "
+                                                          "symbol also serves a crystal VCXO on the same pads")
 
 SYN = {"VSS": "GND", "AGND": "GND", "DGND": "GND", "PGND": "GND", "GNDPAD": "EP", "PAD": "EP", "EPAD": "EP",
        "THERMALPAD": "EP", "EXPOSEDPAD": "EP", "TAB": "EP", "PAD1": "EP", "DAP": "EP", "PP": "EP", "PADDLE": "EP",
@@ -230,7 +238,7 @@ def main():
         sup = ""
         if os.path.exists(pb):
             b = json.load(open(pb))
-            wit.insert(0, ("a second reading of the data sheet", {padnum(p["num"], d["package"]["pins"]): p["name"] for p in b["pins"]}))
+            wit.insert(0, (b.get("source", "a second reading of the data sheet"), {padnum(p["num"], d["package"]["pins"]): p["name"] for p in b["pins"]}))
             ds = []
             for name, v in d["supplies"].items():
                 w = next((x for n2, x in b.get("supplies", {}).items() if canon(name) == canon(n2)), None) or \

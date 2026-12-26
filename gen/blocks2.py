@@ -81,7 +81,8 @@ def clocks(c):
     c.two("C600", C("100n"), "3V3_PLL_TX", "GND")
     c.add("Y610", lib.ic("vcxo25"), VDD="3V3_PLL_RX", GND="GND", OUT="VCXO_OUT", VC="VCXO_VC")
     c.two("C610", C("100n"), "3V3_PLL_RX", "GND")
-    c.two("R611", R("33R"), "VCXO_OUT", "REF_RX")                 # the receive synthesizer's reference, always
+    c.two("R611", R("33R"), "REF_RX_SRC", "REF_RX")               # the receive synthesizer's reference: the VCXO, or in
+    #                                                               one-carrier mode the station's 125 MHz (U1621, blocks3)
     c.two("C611", C("10n"), "VCXO_VC", "GND")
 
     # REF IN (D+2, Prompt 83): a single-threshold input as the seven are (front_end, below), on the front edge
@@ -90,22 +91,19 @@ def clocks(c):
     # 110 ohm and a 3.3 V output, which takes the place of rev B's Schmitt squarer: the synthesizer's reference input
     # wants 0.7 V peak to peak or more, one LVDS leg gives 0.35 V. Its output goes where the squarer's went (the
     # transmit reference's switch, so REF OUT and the carrier's clock too), not to the FMC.
-    front_end(c, "REFIN", lib.sma_edge(), 650)
+    front_end(c, "REFIN", lib.sma_vertical(), 650, full=True)
     threshold_buffer(c, "U652", ("C657", "C658"), "REFIN")
     c.add("U651", lib.ic("sn65lvdt2"), VCC="3V3_A", GND="GND", A="REFIN_P", B="REFIN_N", R="REFIN_SQ")
     c.two("C656", C("100n"), "3V3_A", "GND")
-    # the transmit reference: TCXO (S low, at rest) or REF IN (S high)
-    c.add("U660", lib.ic("sn74lvc1g3157"), B1="TCXO_OUT", B2="REFIN_SQ", A="REF_TX_SRC", S="REF_SEL",
-          VCC="3V3_PLL_TX", GND="GND")
-    c.two("C660", C("100n"), "3V3_PLL_TX", "GND")
+    # the transmit reference: REF_TX_SRC comes from the multiplexers of blocks3.references() (rev C: U660 is gone)
     c.two("R660", R("100k"), "REF_SEL", "GND")
     c.must_rest_low("REF_SEL", "the transmit synthesizer starts on the TCXO")
     c.two("R661", R("33R"), "REF_TX_SRC", "REF_TX")
     # REF OUT: the transmit reference again, buffered, 33 ohm into the cable
-    c.add("U670", lib.ic("sn74lvc1g17"), A="REF_TX_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
+    c.add("U670", lib.ic("sn74lvc1g34"), A="REFOUT_SRC", Y="REFOUT_DRV", VCC="3V3_A", GND="GND", NC=None)
     c.two("C670", C("100n"), "3V3_A", "GND")
     c.two("R670", R("33R"), "REFOUT_DRV", "REFOUT_JACK")
-    c.add("J670", lib.sma_edge(), SIG="REFOUT_JACK", GND="GND")     # on the front edge, where 1 PPS was (D+2)
+    c.add("J670", lib.sma_vertical(), SIG="REFOUT_JACK", GND="GND")
 
     # The carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO.
     #
@@ -135,7 +133,7 @@ def clocks(c):
     for n, src, rail, u, p in ((0, "REF_TX_SRC", "3V3_PLL_TX", "U665", "CLKIN0_P"), (1, "VCXO_OUT", "3V3_PLL_RX", "U615", "CLKIN1_P")):
         b = 6400 + 10 * n
         # on its source's own rail: the edge it draws current on is the reference's own
-        c.add(u, lib.ic("sn74lvc1g17"), A=src, Y="CLK%d_DRV" % n, VCC=rail, GND="GND", NC=None)
+        c.add(u, lib.ic("sn74lvc1g34"), A=src, Y="CLK%d_DRV" % n, VCC=rail, GND="GND", NC=None)
         c.two("C" + u[1:], C("100n"), rail, "GND")
         c.two("R%d" % b, R("124R"), "CLK%d_DRV" % n, "CLK%d_LINE" % n)        # at the driver: sets the swing
         c.two("C%d" % b, C("10n"), "CLK%d_LINE" % n, p)                       # at the clock buffer's pin
@@ -207,7 +205,7 @@ def tx(c):
         c.two("R%d" % (b + 12), R("909R"), "TRIM_%sP" % ax, "BB%sP" % ax)
         c.two("R%d" % (b + 13), R("909R"), "TRIM_%sN" % ax, "BB%sN" % ax)
     c.add("U740", lib.ic("adl5375"), IBBP="BBIP", IBBN="BBIN", QBBP="BBQP", QBBN="BBQN", LOIP="LO_TX_P",
-          LOIN="LO_TX_N", RFOUT="TX_MOD", VPS1="5V0_TX", VPS2="5V0_TX", COMM="GND", EP="GND", NC=None, DSOP="TX_INH")
+          LOIN="LO_TX_N", RFOUT="TX_MOD", VPS1="5V0_TX", VPS2="5V0_TX", COMM="GND", EP="GND", NC=None, DSOP="TX_MUTE")
     decouple(c, "C740", "5V0_TX", ("100p", "100n"))
     decouple(c, "C742", "5V0_TX", ("100p", "100n", "10u"))
     c.two("C745", C(DCB), "TX_MOD", "TX_A1")
@@ -253,10 +251,13 @@ def tx(c):
     c.must_rest_low("ST_V2", "the self-test switch is off until software sets it")
     log_detector(c, "U790", "TXDET_IN", "TXDET_V", 790)
     c.two("C776", C(SW_BLK), "TX_TAP", "TX_TAP_B")
-    # the modulator and the triggers are held off unless the transmit enable is high
-    c.add("U795", lib.ic("sn74lvc1g06"), A="TX_EN", Y="TX_INH", VCC="3V3_D", GND="GND", NC=None)
+    # OUT0 to OUT3 are held off unless the expander enables them (rev C: until then with the modulator, by TX_EN; a clock
+    # output must not stop because the transmitter does. The modulator's own mute is in blocks3.transmit_receive())
+    c.add("U795", lib.ic("sn74lvc1g06"), A="OUT_EN", Y="OUT_INH", VCC="3V3_D", GND="GND", NC=None)
     c.two("C795", C("100n"), "3V3_D", "GND")
-    c.two("R795", R("10k"), "5V0_TX", "TX_INH")
+    c.two("R795", R("10k"), "5V0_TX", "OUT_INH")
+    c.two("R796", R("4k7"), "OUT_EN", "GND")
+    c.must_rest_low("OUT_EN", "no output pulse until software enables the outputs")
 
 
 def ln_block(c, u, rf_in, rf_out, feed, b):
@@ -297,7 +298,7 @@ def rx(c):
     into one THS4541 each at a gain of 1.81 from the demodulator's pins (402 / (22 + 200) ohm) on 5 V, outputs about the 2.40 V mid-point. No filter bank on these first
     boards: the band is the antennas' until the frequencies are chosen (PLAN.md 3.3)."""
     c.block = "rx"
-    c.two("R801", R("1k"), "ST_LINE", "RX_IN")                     # self-test in: -26 dB, off the line by 0.21 dB
+    c.two("R801", R("1k"), "INJ_LINE", "RX_IN")                    # self-test or calibration tone in (U1680, blocks3): -26 dB, off the line by 0.21 dB
     gain_block = lambda *a: ln_block(c, *a)
 
     gain_block("U810", "RX_IN", "RX_L_OUT", "5V5_GB_RX", 810)
@@ -425,7 +426,7 @@ def adc(c):
             "VREF": "ADC_VREF", "SENSE": "GND", "VCM": "ADC_VCM", "RBIAS": "ADC_RBIAS", "DCOA": "ADC_DCO",
             "DCOB": None, "ORA": None, "ORB": None, "D0A": None, "D1A": None}
     for i in range(12):                     # the low four not wired since D+2 (Prompt 83): their pins went to I/O
-        conn["D%dA" % (i + 2)] = "ADC_D%d" % i if i >= 4 else None
+        conn["D%dA" % (i + 2)] = "ADC_D%d" % i if i >= 5 else None     # bit 4's pin went to the Si549's bus (rev C)
     for i in range(14):
         conn["D%dB" % i] = None
     c.add("U910", lib.ic("ad9251"), **conn)
@@ -475,7 +476,7 @@ def dacs(c):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-def front_end(c, n, jack_fp, x0):
+def front_end(c, n, jack_fp, x0, full=False):
     """One single-threshold input's analog end (DESIGN_NOTES.md 8; docs/IO_OPTIONS.md, D+2): the jack; 50 ohm as two
     24.9 ohm that also halve the signal at their middle, the second returning to a node of its own (n_X) with 1 nF to
     ground and a FET to ground; 100 ohm and clamps to both rails; a TLV3801 on +-2.5 V against a threshold from a DAC
@@ -485,8 +486,10 @@ def front_end(c, n, jack_fp, x0):
     jack, tap, x, inp = n + "_JACK", n + "_TAP", n + "_X", n + "_IN"
     c.add("J%d" % x0, jack_fp, SIG=jack, GND="GND")
     # 0.4 W parts in 0805 (Vishay RCS0805): 5 V held at the jack in the 50 ohm mode puts 0.25 W in each
-    c.two("R%d" % x0, R("24R9", "0805"), jack, tap)
-    c.two("R%d" % (x0 + 1), R("24R9", "0805"), tap, x)
+    # full: the whole voltage to the comparator, the 50 ohm below the tap (REF IN since rev C: a weak sine then has twice the
+    # slope at the threshold); 0.5 W, which 5 V held at the jack just reaches
+    c.two("R%d" % x0, R("0R" if full else "24R9", "0805"), jack, tap)
+    c.two("R%d" % (x0 + 1), R("49R9" if full else "24R9", "0805"), tap, x)
     # The termination's foot. 50 ohm mode: the FET on, X at ground. AC-terminated: the FET off, the 50 ohm ends on
     # 1 nF alone (50 ns): an edge still sees 50 ohm, a level sees no load. The FET's body diode holds X above
     # about -0.6 V. On at power-up (the expander's port is an input then, and pulled up inside it, tca9555.txt L157).
@@ -594,7 +597,7 @@ def outputs(c):
         c.two("R%d" % (b + 1), R("10k"), t3, "GND")
         c.must_rest_low(o, "no output pulse while the FPGA is unconfigured")
         c.must_rest_low(t3, "no output pulse while the translator is unpowered")
-        c.add("U%d" % (b + 1), lib.ic("lmg1025"), VDD="5V0_OUT", GND="GND", **{"IN+": t3, "IN-": "TX_INH",
+        c.add("U%d" % (b + 1), lib.ic("lmg1025"), VDD="5V0_OUT", GND="GND", **{"IN+": t3, "IN-": "OUT_INH" if k < 4 else o + "_INH",
                                                                         "OUTH": o + "_DRV", "OUTL": o + "_DRV",
                                                                         "Thermal Pad": "GND"})
         c.two("C%d" % (b + 2), C("100n"), "5V0_OUT", "GND")
@@ -639,7 +642,7 @@ def housekeeping(c):
     # 4.7 k). Two ports spare.
     term = {"P03": "TERM_REFIN", "P04": "TERM_IN0", "P05": "TERM_IN1", "P06": "TERM_IN2", "P07": "TERM_IN3",
             "P10": "TERM_IN4", "P11": "TERM_IN5", "P12": "TERM_IN6", "P13": "LINK_IN01", "P14": "LINK_IN45",
-            "P15": "LINK_IN23", "P16": None, "P17": None}
+            "P15": "LINK_IN23", "P16": None, "P17": "LOOP_HOLD_M"}
     c.add("U1202", lib.ic("tca9555"), VCC="3V3_D", GND="GND", EP="GND", SCL="HK_SCL", SDA="HK_SDA", INT=None,
           A0="GND", A1="3V3_D", A2="GND", P00="CS_A0", P01="CS_A1", P02="CS_A2", **term)
     c.two("C1204", C("100n"), "3V3_D", "GND")
@@ -756,7 +759,7 @@ def antennas(c):
         u = "U%d" % (b + 1)
         c.regulator(u, "OUT", feed, 12.0, 0.05, "12V_JACK", kind="switch", dropout=0.65,
                     note="the mast feed, from the jack only; 0.5 A")
-        c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
+        c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="OV_MAST", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
               ILM="ILM_M" + k, ITIMER="ITIMER_M" + k, **{"EN/UVLO": "MAST_%s_EN" % k})
         c.two("R%d" % (b + 1), R("100k"), "MAST_%s_EN" % k, "GND")
         c.two("R%d" % (b + 2), R("6k65"), "ILM_M" + k, "GND")
@@ -764,6 +767,9 @@ def antennas(c):
         c.two("C%d" % (b + 4), C("2n2"), "ITIMER_M" + k, "GND")
         c.two("C%d" % (b + 5), C("1u", "0603"), "JACK_IN", "GND")
         c.must_rest_low("MAST_%s_EN" % k, "no DC on the antenna cable until software asks for it")
+    # both feeds locked out above 16.7 to 17.9 V, as U350 is (R356, R357)
+    c.two("R1390", R("402k"), "JACK_IN", "OV_MAST")
+    c.two("R1391", R("30k1"), "OV_MAST", "GND")
     # the gain blocks' own feed: the 5.5 V bus through a bead (their supply range is 5.0 to 6.0 V, above the 5 V
     # LDOs' output)
     for k in ("TX", "RX"):
@@ -774,4 +780,6 @@ def antennas(c):
     c.two("C1391", C("10u", "0805"), "5V5_GB_RX", "GND")
 
 
-ALL = [synth, clocks, tx, rx, comparators, adc, dacs, inputs, outputs, housekeeping, antennas]
+import blocks3                                                          # noqa: E402  (rev C: it uses the helpers above)
+
+ALL = [synth, clocks, tx, rx, comparators, adc, dacs, inputs, outputs, housekeeping, antennas] + blocks3.ALL

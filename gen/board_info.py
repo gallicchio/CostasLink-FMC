@@ -5,11 +5,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "CostasLink-FMC"
 TITLE = "CostasLink-FMC"
 TAGLINE = "One low-latency 5 to 6 GHz radio link with detector inputs and trigger outputs, on an FMC card"
-REV = "B"          # rev A is the earlier board, CostasLink-PYNQ-Z2 (DESIGN_NOTES.md 19)
+REV = "C"          # docs/REVC_PLAN.md; rev B is frozen in mfg/revB-potential-release-2026-12-26/; rev A is the earlier board, CostasLink-PYNQ-Z2 (DESIGN_NOTES.md 19)
 # The design's date: on the silkscreen first, as the revision people can read (Jason, Prompt 54: the year and month
 # matter most, the day need not be exact); the schematic's title blocks take it too. 2026-12-16: the D+2 board,
 # 168 mm, routed and repaired (DESIGN_NOTES.md 19.9; 2026-12-09 before); tools/post_fixups.py dates the silkscreen
-DATE = "2026-12-24"
+DATE = "2026-12-26"
 # The two antenna jacks (J1300, J1350: Amphenol RF 132322, LCSC C42394535) are bought and soldered by hand: they stay
 # out of the BOM and the placement list, and the release writes JACKS_BY_HAND.txt. Set so on 2026-12-24, when JLCPCB had
 # one left (337 the day before). False puts them back into the order.
@@ -23,7 +23,7 @@ PCB = os.path.join(HW, NAME + ".kicad_pcb")
 SCH = os.path.join(HW, NAME + ".kicad_sch")
 CHECKS = os.path.join(HW, "checks")
 NETLIST = os.path.join(CHECKS, "netlist.net")     # KiCad's netlist of the drawn schematic (gen/draw.py)
-RELEASE = os.path.join(ROOT, "mfg", "release")
+RELEASE = os.path.join(ROOT, "mfg", "release_revC")  # every script takes the folder from here
 import stack as _ST                                                     # noqa: E402
 PCB_LAYERS = _ST.N                      # gen/stack.py: eight on JLC08161H-7628 (six on JLC06161H-7628 with COSTASLINK_LAYERS=6)
 STACKUP = _ST.NAME

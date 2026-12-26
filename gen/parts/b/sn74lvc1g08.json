@@ -1,0 +1,31 @@
+{
+ "key": "sn74lvc1g08",
+ "source": "JLCPCB's own symbol of C7832",
+ "package": {
+  "name": "",
+  "pins": 5
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A"
+  },
+  {
+   "num": "2",
+   "name": "B"
+  },
+  {
+   "num": "3",
+   "name": "GND"
+  },
+  {
+   "num": "4",
+   "name": "Y"
+  },
+  {
+   "num": "5",
+   "name": "VCC"
+  }
+ ],
+ "supplies": {}
+}

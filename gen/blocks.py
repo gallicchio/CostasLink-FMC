@@ -37,9 +37,13 @@ def fmc(c):
                 PG_C2M=None,                                # the carrier's power good: the module does not need it
                 TDI="JTAG_LOOP", TDO="JTAG_LOOP",           # no JTAG device: TDI joined to TDO (rule 5.53)
                 PRSNT_M2C_L="GND",                          # present (rule 5.74)
-                CLK1_M2C_N="ADC_DCO_N")
+                GBTCLK0_M2C_P="GBTCLK_P", GBTCLK0_M2C_N="GBTCLK_N")
     c.add("J101", lib.fmc_connector(), **conn)
-    c.two("R101", lib.R("1k"), "ADC_DCO_N", "GND")          # the unused leg of the ADC's clock pair held low
+    c.pair("GBTCLK", "GBTCLK_P", "GBTCLK_N")
+    # The strap that says rev C: this line rests high, where rev B's 1 kohm holds it low (docs/REVC_PLAN.md section 1).
+    # To VADJ itself, on the FMC's side of the shifter U1501, and fitted in every variant.
+    c.two("R101", lib.R("4k7"), "ST_SCL", "VADJ")
+    c.two("R105", lib.R("4k7"), "ST_SDA", "VADJ")
 
     # the identity EEPROM: on the auxiliary supply alone, so a carrier that gives no VADJ can still read and
     # write it (PLAN.md 3.1). Address pins from the carrier's GA pins: GA1 to E0, GA0 to E1 (FMC_FACTS.md 3).
@@ -68,9 +72,10 @@ def power(c):
                 note="the FMC's 12 V through U200 (1.25 A limit), or the jack through U350 (2.5 A), the jack first")
     c.rail("12V_JACK", 12.0, lo=10.0, hi=15.75, source="the auxiliary DC jack: a supply of 11 to 15 V and 3 A; locked out above 17 V")
     c.filtered("JACK_IN", "12V_JACK", drop=0.55)                      # behind the reverse-polarity diode
-    c.add("J350", lib.dc_jack(), TIP="12V_JACK", SLEEVE="GND")
+    c.add("J350", lib.dc_jack_vertical(), TIP="12V_JACK", SLEEVE="GND")
     c.two("D350", lib.D("SS34", lcsc="C8678"), "JACK_IN", "12V_JACK")   # cathode to the eFuse: a reversed plug sees a diode
     c.two("C350", C("10u", "1206"), "JACK_IN", "GND")
+    c.two("C351", lib.electrolytic(), "JACK_IN", "GND")               # its resistance damps the ring of a plug-in (rev C)
     # A TVS across the eFuse's input (rev B; the audit of CLAUDE_PCB.md's lessons, 2026-12-01). A supply plugged in
     # rings to about twice its voltage on a ceramic input, and the series diode holds the peak on C350: 24 V from a
     # 12 V supply, 30 V from the 15 V the jack's label allows, where the TPS259470A's IN is rated 28 V (its sheet
@@ -91,8 +96,8 @@ def power(c):
         c.two("R%s5" % k, R("100k"), "3V3_D", "FLT_%s_N" % k)
     c.second_source("U350", "OUT")
     # Locked out above 16.7 to 17.9 V, back below 15.2 to 16.3 V at JACK_IN, which is the jack less D350's 0.25 V or more:
-    # a 15 V supply comes back after the ring of its own plug-in. The mast switches U1301 and U1351 hang on JACK_IN itself with OVLO grounded: with a wrong
-    # 20 V supply, and the carrier feeding the module, software could put 19.6 V on RX IN's cable (the parts stand it, 28 V). clfmc.py refuses. Until
+    # a 15 V supply comes back after the ring of its own plug-in. The mast switches U1301 and U1351 hang on JACK_IN itself; since rev C
+    # their OVLO pins have the same divider (blocks2.antennas), so a wrong 20 V supply cannot reach an antenna's cable. Until
     # 2026-12-24 this was 34.8 k: out above 14.6 V, back below 13.3 V in the worst case, so that a supply over 13.5 V
     # could stay locked out from the moment it was plugged in, where the label at the jack says 11 to 15 V
     # (tools/jack_range.py, a gate).
@@ -260,7 +265,7 @@ def io(c):
     # channels 3 to 5 carried the select address until D+2 (Prompt 83), which moved it to an I2C expander (U1202) to
     # free LA15 and LA16 for inputs: their A inputs to ground now, their B outputs open
     out = [("SPI_SCLK", "SCLK_D"), ("SPI_MOSI", "MOSI_D"), ("GND", None), ("GND", None),
-           ("GND", None), ("SPI_CS_STROBE", "CS_STB"), ("LOOP_HOLD", "LOOP_HOLD_M"), ("TX_ENABLE", "TX_EN")]
+           ("GND", None), ("SPI_CS_STROBE", "CS_STB"), ("TX_ON", "TX_ON_M"), ("TX_ENABLE", "TX_EN")]
     conn = {"VCCA": "VADJ", "VCCB": "3V3_D", "GND": "GND", "DIR1": "VADJ", "DIR2": "GND", "OE": "XLT_OE_N"}
     for i, (a, b) in enumerate(out, 1):                  # DIR1 high, DIR2 low: all eight from A to B
         conn["A%d" % i], conn["B%d" % i] = a, b
@@ -280,7 +285,13 @@ def io(c):
     c.two("R401", R("2k2"), "TX_ENABLE", "GND")          # beats an unconfigured FPGA's pull-up
     c.two("R402", R("10k"), "TX_EN", "GND")
     c.two("R403", R("10k"), "CS_STB", "GND")
-    c.two("R404", R("10k"), "LOOP_HOLD_M", "GND")
+    # LOOP_HOLD comes from the expander U1202 since rev C: 4.7 kohm, against the expander's pull-up of 100 uA at most
+    # (0.47 V; U638 reads up to 0.6 V as low)
+    c.two("R404", R("4k7"), "LOOP_HOLD_M", "GND")
+    c.two("R408", R("2k2"), "TX_ON", "GND")
+    c.two("R409", R("10k"), "TX_ON_M", "GND")
+    c.must_rest_low("TX_ON", "receive and mute until the FPGA says otherwise")
+    c.must_rest_low("TX_ON_M", "the same line on the module's side, while the translator is disabled")
     c.must_rest_low("TX_ENABLE", "the transmitter and the triggers are off until the FPGA says otherwise")
     c.must_rest_low("TX_EN", "the same line on the module's side, while the translator is disabled")
     c.must_rest_low("CS_STB", "no part is selected while the translator is disabled")
@@ -288,11 +299,15 @@ def io(c):
     # the select decoder: three address lines and a strobe to eight selects, active low
     sel = ["CS_SYN_RX_N", "CS_SYN_TX_N", "SEL_ATT_RX_N", "SEL_ATT_TX_N", "CS_DAC_N", "CS_VCXO_N", "CS_ADC_M_N", "CS_TELEM_N"]
     c.add("U402", lib.ic("sn74lvc138a"), A="CS_A0", B="CS_A1", C="CS_A2", G1="CS_STB", G2A="GND", G2B="GND",
-          VCC="3V3_D", GND="GND", **{"Y%d" % i: n for i, n in enumerate(sel)})
+          VCC="3V3_D", GND="GND", **{"Y%d" % i: n + "_Y" for i, n in enumerate(sel)})
+    for i, n in enumerate(sel):                          # rev C: an edge of a nanosecond on 100 to 200 mm needs its end matched
+        c.two("R%d" % (410 + i), R("100R"), n + "_Y", n)
     c.two("C403", C("100n"), "3V3_D", "GND")
     # an attenuator is transparent while its latch line is high: its line is the select inverted, resting low
-    c.add("U403", lib.ic("sn74lvc2g04"), VCC="3V3_D", GND="GND", **{"1A": "SEL_ATT_RX_N", "1Y": "LE_ATT_RX",
-                                                                   "2A": "SEL_ATT_TX_N", "2Y": "LE_ATT_TX"})
+    c.add("U403", lib.ic("sn74lvc2g04"), VCC="3V3_D", GND="GND", **{"1A": "SEL_ATT_RX_N", "1Y": "LE_ATT_RX_Y",
+                                                                   "2A": "SEL_ATT_TX_N", "2Y": "LE_ATT_TX_Y"})
+    c.two("R418", R("100R"), "LE_ATT_RX_Y", "LE_ATT_RX")
+    c.two("R419", R("100R"), "LE_ATT_TX_Y", "LE_ATT_TX")
     c.two("C404", C("100n"), "3V3_D", "GND")
 
     # to the FPGA: B (3.3 V) to A (VADJ), DIR low

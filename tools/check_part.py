@@ -90,7 +90,7 @@ def check(fn):
                 bad.append("%s: citation not in the form 'L<line>: words': %r" % (path, c[:60]))
             continue
         n_all += 1
-        ln, words = int(m.group(1)), squash(m.group(2))
+        ln, words = int(m.group(1)), squash(m.group(2).split(' => ')[0])
         near = squash(" ".join(lines[max(0, ln - 3):ln + 2]))
         if words[:60] in near or all(w in near for w in words.split()[:8]):
             n_ok += 1

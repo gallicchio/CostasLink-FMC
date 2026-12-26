@@ -1,0 +1,79 @@
+{
+ "key": "hmc8038",
+ "source": "JLCPCB's own symbol of C208270",
+ "package": {
+  "name": "",
+  "pins": 16
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "VDD"
+  },
+  {
+   "num": "2",
+   "name": "VCTL"
+  },
+  {
+   "num": "3",
+   "name": "RFC"
+  },
+  {
+   "num": "4",
+   "name": "NC"
+  },
+  {
+   "num": "5",
+   "name": "EN"
+  },
+  {
+   "num": "6",
+   "name": "NC"
+  },
+  {
+   "num": "7",
+   "name": "NC"
+  },
+  {
+   "num": "8",
+   "name": "NC"
+  },
+  {
+   "num": "9",
+   "name": "RF1"
+  },
+  {
+   "num": "10",
+   "name": "GND"
+  },
+  {
+   "num": "11",
+   "name": "GND"
+  },
+  {
+   "num": "12",
+   "name": "RF2"
+  },
+  {
+   "num": "13",
+   "name": "NC"
+  },
+  {
+   "num": "14",
+   "name": "NC"
+  },
+  {
+   "num": "15",
+   "name": "NC"
+  },
+  {
+   "num": "16",
+   "name": "NC"
+  },
+  {
+   "num": "EP",
+   "name": "PAD"
+  }
+ ],
+ "supplies": {}
+}

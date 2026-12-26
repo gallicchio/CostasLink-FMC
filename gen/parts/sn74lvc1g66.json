@@ -1,0 +1,122 @@
+{
+ "key": "sn74lvc1g66",
+ "value": "SN74LVC1G66",
+ "mpn": "SN74LVC1G66DCKR",
+ "maker": "Texas Instruments",
+ "lcsc": "C113518",
+ "datasheet": {
+  "file": "datasheets/revC/sn74lvc1g66.pdf",
+  "text": "datasheets/txt/sn74lvc1g66.txt",
+  "doc": "SCES323R",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf"
+ },
+ "package": {
+  "name": "DCK, SC70-5",
+  "pins": 5,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+  "cite": [
+   "L1030: SN74LVC1G66DCKR Active Production SC70 (DCK) | 5 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (3LRH, C65, C6F, C"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L120: A 1 1 I/O Bidirectional signal to be switched"
+  },
+  {
+   "num": "2",
+   "name": "B",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L121: B 2 2 I/O Bidirectional signal to be switched"
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L123: GND 3 3 — Ground pin"
+  },
+  {
+   "num": "4",
+   "name": "C",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L122: C 4 4 I Controls the switch (L = OFF, H = ON)"
+  },
+  {
+   "num": "5",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L125: VCC 5 6 — Power pin"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.0,
+   "cite": [
+    "L213: VCC Supply voltage 1.65 5.5 V",
+    "L173: VCC DCK, DBV Packages Supply voltage(2) –0.5 6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "C"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6,
+   "above_rail": null,
+   "off_state": "the control may be at 0 to 5.5 V whatever VCC is | L225: VI Control input voltage 0 5.5 V",
+   "clamp_ma": 50,
+   "cite": [
+    "L218: VCC = 3V to 3.6V VCC × 0.7",
+    "L223: VCC = 3V to 3.6V VCC × 0.3",
+    "L175: VI DCK, DBV Packages Input voltage(2) (3) –0.5 6 V"
+   ]
+  },
+  {
+   "pins": [
+    "A",
+    "B"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.5,
+   "off_state": "not stated",
+   "clamp_ma": 50,
+   "cite": [
+    "L177: VI/O Switch I/O voltage(2) (3) (4) –0.5 VCC + 0.5 V"
+   ]
+  }
+ ],
+ "current": {},
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L214: VI/O I/O port voltage. 0 VCC V => a signal must stay between ground and the switch's own supply"
+ ],
+ "figures": {},
+ "notes": ""
+}

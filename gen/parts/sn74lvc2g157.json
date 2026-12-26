@@ -1,0 +1,171 @@
+{
+ "key": "sn74lvc2g157",
+ "value": "SN74LVC2G157",
+ "mpn": "SN74LVC2G157DCUR",
+ "maker": "Texas Instruments",
+ "lcsc": "C473347",
+ "datasheet": {
+  "file": "datasheets/revC/sn74lvc2g157.pdf",
+  "text": "datasheets/txt/sn74lvc2g157.txt",
+  "doc": "SCES207N",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g157.pdf"
+ },
+ "package": {
+  "name": "DCU, VSSOP-8, 2.3 x 2.0 mm, 0.5 mm pitch",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+  "cite": [
+   "L888: SN74LVC2G157DCUR Active Production VSSOP (DCU) | 8 3000 | LARGE T&R Yes NIPDAU | SN Level-1-260C-UNLIM -40 to 85 (C57J, C57Q, C57R)"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "A",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L146: A 1 8 VCC A 1 8 VCC"
+  },
+  {
+   "num": "2",
+   "name": "B",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L147: B 2 7 G"
+  },
+  {
+   "num": "3",
+   "name": "YN",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "L149: Y 3 6 A/B"
+  },
+  {
+   "num": "4",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L151: GND 4 5 Y"
+  },
+  {
+   "num": "5",
+   "name": "Y",
+   "kind": "out",
+   "domain": "VCC",
+   "cite": "L181: Y 5 D2 Output Output"
+  },
+  {
+   "num": "6",
+   "name": "A/B",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L176: A/B 6 C2 Input Input Selector"
+  },
+  {
+   "num": "7",
+   "name": "G",
+   "kind": "in",
+   "domain": "VCC",
+   "cite": "L178: G 7 B2 Input Common Strobe Input"
+  },
+  {
+   "num": "8",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L180: VCC 8 A2 — Positive Supply"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 1.65,
+   "vmax": 5.5,
+   "absmax": 6.5,
+   "cite": [
+    "L228: Operating 1.65 5.5",
+    "L197: VCC Supply voltage –0.5 6.5 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "A",
+    "B",
+    "A/B",
+    "G"
+   ],
+   "domain": "VCC",
+   "vih": {
+    "v": 2.0
+   },
+   "vil": {
+    "v": 0.8
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": 6.5,
+   "above_rail": null,
+   "off_state": "Ioff | L313: Ioff VI or VO = 5.5 V 0 ±10 µA",
+   "clamp_ma": 50,
+   "cite": [
+    "L234: VCC = 3 V to 3.6 V 2",
+    "L239: VCC = 3 V to 3.6 V 0.8",
+    "L199: VI Input voltage –0.5 6.5 V",
+    "L313: Ioff VI or VO = 5.5 V 0 ±10 µA"
+   ]
+  },
+  {
+   "pins": [
+    "Y",
+    "YN"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.7
+   },
+   "vol": {
+    "v": 0.55
+   },
+   "abs_v": 6.5,
+   "above_rail": 0.5,
+   "off_state": "Ioff | L313: Ioff VI or VO = 5.5 V 0 ±10 µA",
+   "clamp_ma": 50,
+   "cite": [
+    "L300: IOH = –24 mA 2.3",
+    "L308: IOL = 24 mA 0.55",
+    "L313: Ioff VI or VO = 5.5 V 0 ±10 µA"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": null,
+   "max_ma": 0.01,
+   "cond": "static",
+   "cite": "L314: ICC VI = 5.5 V or GND, IO = 0 1.65 V to 5.5 V 10 µA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [],
+ "figures": {
+  "VOH min, IOH = -100 uA (below VCC)": {
+   "value": 0.1,
+   "unit": "V",
+   "cond": "1.65 to 5.5 V",
+   "cite": "L294: IOH = –100 µA 1.65 V to 5.5 V VCC – 0.1"
+  },
+  "VOL max, IOL = 100 uA": {
+   "value": 0.1,
+   "unit": "V",
+   "cond": "1.65 to 5.5 V",
+   "cite": "L302: IOL = 100 µA 1.65 V to 5.5 V 0.1"
+  }
+ },
+ "notes": "levels are the sheet's for 3.0 to 3.6 V, the only supply used here"
+}

@@ -29,8 +29,13 @@ can mean "receive, muted" for all of them.
 - The polarity stays active high, as `gateware/timing/rtl/card_rev.v` has it. Rev B's gateware cannot transmit on a rev C card at all.
 - **One gap:** the expander keeps its state when only the FPGA is loaded anew. Rev C's program must clear TR_ARM when it ends. If it was killed, a rev B program that asks to transmit then does transmit.
 
-**How the revision is read** (`TIME_TRANSFER_OPTIONS.md` 10.5). G3 is the strap: 1 kohm to ground on rev B, 4.7 kohm to VADJ on rev C, on the FMC's side of the shifter, fitted in every variant. LA11_P has the same pull-up. The EEPROM's part number says "rev C". U1202 P17 is low on rev C through R404, which stays 10 kohm. The TCA9555's
-sheet gives its pull-up as at most 100 uA at 0 V, so P17 is then at 0.8 V or less, under the 1.0 V of a low (computed).
+**How the revision is read** (`TIME_TRANSFER_OPTIONS.md` 10.5). G3 is the strap: 1 kohm to ground on rev B, 4.7 kohm to VADJ on rev C, on the FMC's side of the shifter, fitted in every variant. LA11_P has the same pull-up. The EEPROM's part number says "rev C". **An answer at I2C address 0x23 is the simpler
+sign:** only rev C has the expander U1203. U1202 P17 is low on rev C and high on rev B, but it counts only while its direction bit says "input": the expander keeps its state when the FPGA is loaded anew, and a program may have made it an output.
+
+**Expander lines that must rest low: 4.7 kohm to ground, not 10.** The TCA9555 pulls each pin up with 100 uA at most at 0 V (its sheet). Over 4.7 kohm that is 0.47 V. The limits it must stay under: 0.8 V for the 74LVC gates at 3 to 3.6 V (margin 0.33 V), 0.99 V for the switches SN74LVC1G66, 0.4 V for the OE of the LMK00105,
+which therefore gets 2.2 kohm (0.22 V). R404 becomes 4.7 kohm too, since the switch U638 reads that line as well as the expander.
+
+**Rev C's program at its start:** clear TR_ARM (the value first, then the direction), read EEPROM, strap and 0x23, then write the revision to `card_rev.v`.
 
 **Lines looked at for the Si549's data line instead of ADC_D4:**
 

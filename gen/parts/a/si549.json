@@ -1,0 +1,132 @@
+{
+ "key": "si549",
+ "value": "Si549",
+ "mpn": "549BACC000000ACG",
+ "maker": "Skyworks",
+ "lcsc": "",
+ "datasheet": {
+  "file": "datasheets/revC/si549.pdf",
+  "text": "datasheets/txt/si549.txt",
+  "doc": "206617A",
+  "date": "",
+  "url": ""
+ },
+ "package": {
+  "name": "7 x 5 mm, 8 pads",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "CostasLink-FMC:Si549_7.0x5.0mm",
+  "cite": [
+   "L1977: Position 1 Pin 1 orientation mark (dot)"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "NC",
+   "kind": "nc",
+   "domain": null,
+   "cite": "L32: OE/FS/NC 1 6 VDD"
+  },
+  {
+   "num": "2",
+   "name": "OE",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L24: OE pin location/polarity. Specific configurations are factory-programmed at"
+  },
+  {
+   "num": "3",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L60: 3 GND = Ground Fractional"
+  },
+  {
+   "num": "4",
+   "name": "CLK+",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L65: 4 CLK+ = Clock output"
+  },
+  {
+   "num": "5",
+   "name": "CLK-",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L71: 5 CLK- = Complementary clock output. Not used for CMOS. OE, Frequency Select Built-in Power Supply"
+  },
+  {
+   "num": "6",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L74: 6 VDD = Power supply"
+  },
+  {
+   "num": "7",
+   "name": "SDA",
+   "kind": "od",
+   "domain": "VDD",
+   "cite": "L76: 7 SDA = I2C Serial Data"
+  },
+  {
+   "num": "8",
+   "name": "SCL",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L78: 8 SCL = I2C Serial Clock"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 3.135,
+   "vmax": 3.465,
+   "absmax": 3.8,
+   "cite": [
+    "L211: Supply Voltage VDD 3.3 V 3.135 3.3 3.465 V",
+    "L498: Supply Voltage VDD –0.5 to 3.8 ºC"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "OE",
+    "SDA",
+    "SCL"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L254: Output Enable (OE), VIH 0.7 × VDD — — V",
+    "L256: VIL — — 0.3 × VDD V",
+    "L500: Input Voltage VIN –0.5 to VDD + 0.3 V"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 83,
+   "max_ma": 121,
+   "cond": "LVDS, output enabled",
+   "cite": "L219: LVDS/CML (output enabled) — 83 121 mA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [],
+ "figures": {},
+ "notes": "the order number is a placeholder of the configurator: 250 MHz, LVDS, 3.3 V"
+}

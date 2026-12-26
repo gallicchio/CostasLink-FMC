@@ -1,0 +1,129 @@
+{
+ "key": "mc100ep52",
+ "value": "MC100EP52",
+ "mpn": "MC100EP52DG",
+ "maker": "onsemi",
+ "lcsc": "C603229",
+ "datasheet": {
+  "file": "datasheets/revC/mc100ep52.pdf",
+  "text": "datasheets/txt/mc100ep52.txt",
+  "doc": "MC10EP52/D",
+  "date": "",
+  "url": "https://www.onsemi.com/pdf/datasheet/mc10ep52-d.pdf"
+ },
+ "package": {
+  "name": "SOIC-8 NB",
+  "pins": 8,
+  "exposed_pad": null,
+  "kicad_footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "cite": [
+   "L51: MC100EP52DG SOIC−8 NB 98 Units /"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "D+",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L75: D 1 8 VCC"
+  },
+  {
+   "num": "2",
+   "name": "D-",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L79: D 2 7 Q"
+  },
+  {
+   "num": "3",
+   "name": "CLK+",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L84: CLK 3 6 Q"
+  },
+  {
+   "num": "4",
+   "name": "CLK-",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L90: CLK 4 5 VEE"
+  },
+  {
+   "num": "5",
+   "name": "VEE",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L90: CLK 4 5 VEE"
+  },
+  {
+   "num": "6",
+   "name": "Q-",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": "L84: CLK 3 6 Q"
+  },
+  {
+   "num": "7",
+   "name": "Q+",
+   "kind": "lvds_out",
+   "domain": "VCC",
+   "cite": "L79: D 2 7 Q"
+  },
+  {
+   "num": "8",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L75: D 1 8 VCC"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 3.0,
+   "vmax": 5.5,
+   "absmax": 6.0,
+   "cite": [
+    "L40:  PECL Mode: VCC = 3.0 V to 5.5 V with VEE = 0 V 3O = MC100 W = Work Week",
+    "L129: VCC PECL Mode Power Supply VEE = 0 V 6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "D+",
+    "D-",
+    "CLK+",
+    "CLK-"
+   ],
+   "domain": "VCC",
+   "vih": null,
+   "vil": null,
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.0,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L131: VI PECL Mode Input Voltage VEE = 0 V VI  VCC 6 V"
+   ]
+  }
+ ],
+ "current": {
+  "VCC": {
+   "typ_ma": 57,
+   "max_ma": null,
+   "cond": "35 mA of its own and two outputs into 150 ohm to ground, 22 mA",
+   "cite": "L240: IEE Power Supply Current 20 34 44 20 35 45 20 37 47 mA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L245: VIHCMR Input HIGH Voltage Common Mode 2.0 3.3 2.0 3.3 2.0 3.3 V => the higher of the two inputs must be 2.0 V or more"
+ ],
+ "figures": {},
+ "notes": "the bars over D, CLK and Q are lost in the text: pins 2, 4 and 6 are the inverse legs (figure 1 of the sheet)"
+}

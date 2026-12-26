@@ -34,6 +34,9 @@ STATES = [
     # its pins float, and the nets that must rest low do (the rest-low rule proves it in every state)
     dict(name="power-up, the 5 V regulators still rising", set={"VADJ": (1.71, 1.89)},
          off=("12V_JACK", "5V0_A", "5V0_RX", "5V0_TX"), configured=False),
+    # rev C: as the board wakes, and as it stands during position verification: the station clock and the tone unpowered
+    dict(name="ZCU102, station clock and tone off", set={"VADJ": (1.71, 1.89)}, off=("12V_JACK", "3V3_ST", "3V3_TONE")),
+    dict(name="ZCU102, VADJ off, station clock and tone off", off=("VADJ", "12V_JACK", "3V3_ST", "3V3_TONE")),
 ]
 
 

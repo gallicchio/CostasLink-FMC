@@ -1,0 +1,293 @@
+{
+ "key": "lmk00105",
+ "value": "LMK00105",
+ "mpn": "LMK00105SQX/NOPB",
+ "maker": "Texas Instruments",
+ "lcsc": "C962537",
+ "datasheet": {
+  "file": "datasheets/revC/lmk00105.pdf",
+  "text": "datasheets/txt/lmk00105.txt",
+  "doc": "SNAS579G",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/lmk00105.pdf"
+ },
+ "package": {
+  "name": "WQFN-24, 4 x 4 mm, 0.5 mm pitch",
+  "pins": 24,
+  "exposed_pad": "ground",
+  "kicad_footprint": "Package_DFN_QFN:WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+  "cite": [
+   "L1457: LMK00105SQX/NOPB Active Production WQFN (RTW) | 24 4500 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 85 K00105"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "4",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "7",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "11",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "12",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "16",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "19",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L189: GND GND Ground"
+  },
+  {
+   "num": "2",
+   "name": "Vddo",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L186: Vddo 2, 6 Power Power Supply for Bank A (CLKout0 and CLKout 1) CLKout pins."
+  },
+  {
+   "num": "6",
+   "name": "Vddo",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L186: Vddo 2, 6 Power Power Supply for Bank A (CLKout0 and CLKout 1) CLKout pins."
+  },
+  {
+   "num": "14",
+   "name": "Vddo",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L196: Vddo 14,18 Power Power Supply for Bank B (CLKout2 to CLKout 4) CLKout pins"
+  },
+  {
+   "num": "18",
+   "name": "Vddo",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L196: Vddo 14,18 Power Power Supply for Bank B (CLKout2 to CLKout 4) CLKout pins"
+  },
+  {
+   "num": "8",
+   "name": "Vdd",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L192: Vdd 8,23 Power Supply for operating core and input buffer"
+  },
+  {
+   "num": "23",
+   "name": "Vdd",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L192: Vdd 8,23 Power Supply for operating core and input buffer"
+  },
+  {
+   "num": "3",
+   "name": "CLKout0",
+   "kind": "out",
+   "domain": "Vddo",
+   "cite": "L187: CLKout0 3 Output LVCMOS Output"
+  },
+  {
+   "num": "5",
+   "name": "CLKout1",
+   "kind": "out",
+   "domain": "Vddo",
+   "cite": "L191: CLKout1 5 Output LVCMOS Output"
+  },
+  {
+   "num": "13",
+   "name": "CLKout2",
+   "kind": "out",
+   "domain": "Vddo",
+   "cite": "L195: CLKout2 13 Output LVCMOS Output"
+  },
+  {
+   "num": "15",
+   "name": "CLKout3",
+   "kind": "out",
+   "domain": "Vddo",
+   "cite": "L197: CLKout3 15 Output LVCMOS Output"
+  },
+  {
+   "num": "17",
+   "name": "CLKout4",
+   "kind": "out",
+   "domain": "Vddo",
+   "cite": "L198: CLKout4 17 Output LVCMOS Output"
+  },
+  {
+   "num": "9",
+   "name": "OSCin",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L193: OSCin 9 Input Input for Crystal"
+  },
+  {
+   "num": "10",
+   "name": "OSCout",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L194: OSCout 10 Output Output for Crystal"
+  },
+  {
+   "num": "20",
+   "name": "CLKin*",
+   "kind": "lvds_in",
+   "domain": "Vdd",
+   "cite": "L199: CLKin* 20 Input Complementary input pin"
+  },
+  {
+   "num": "21",
+   "name": "CLKin",
+   "kind": "lvds_in",
+   "domain": "Vdd",
+   "cite": "L200: CLKin 21 Input Input Pin"
+  },
+  {
+   "num": "22",
+   "name": "SEL",
+   "kind": "in",
+   "domain": "Vdd",
+   "cite": "L201: SEL 22 Input Input Clock Selection. This pin has an internal pulldown resistor. (1)"
+  },
+  {
+   "num": "24",
+   "name": "OE",
+   "kind": "in",
+   "domain": "Vdd",
+   "cite": "L202: OE 24 Input Output Enable. This pin has an internal pulldown resistor. (1)"
+  },
+  {
+   "num": "EP",
+   "name": "DAP",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L163: DAP 15 CLKout3"
+  }
+ ],
+ "supplies": {
+  "Vdd": {
+   "vmin": 2.375,
+   "vmax": 3.45,
+   "absmax": 3.6,
+   "cite": [
+    "L242: Vdd Core Supply Voltage 2.375 3.3 3.45 V",
+    "L219: Vdd Core Supply Voltage –0.3 3.6 V"
+   ]
+  },
+  "Vddo": {
+   "vmin": 1.425,
+   "vmax": 3.45,
+   "absmax": 3.6,
+   "cite": [
+    "L243: Vddo Output Supply Voltage (1) 1.425 3.3 Vdd V",
+    "L220: Vddo Output Supply Voltage –0.3 3.6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "OE",
+    "SEL"
+   ],
+   "domain": "Vdd",
+   "vih": {
+    "v": 1.6
+   },
+   "vil": {
+    "v": 0.4
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L355: Vdd = 3.3 V 1.6",
+    "L352: VLow Input Low Voltage Vdd = 2.5 V 0.4",
+    "L221: VIN Input Voltage –0.3 Vdd + 0.3 V"
+   ]
+  },
+  {
+   "pins": [
+    "CLKout0",
+    "CLKout1",
+    "CLKout2",
+    "CLKout3",
+    "CLKout4"
+   ],
+   "domain": "Vddo",
+   "vih": null,
+   "vil": null,
+   "voh": {
+    "below": 0.1
+   },
+   "vol": {
+    "v": 0.1
+   },
+   "abs_v": null,
+   "above_rail": null,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L322: VCLKoutLow Output Low Voltage 0.1",
+    "L324: VCLKoutHigh Output High Voltage Vddo-0.1"
+   ]
+  }
+ ],
+ "current": {
+  "Vdd": {
+   "typ_ma": 24,
+   "max_ma": null,
+   "cond": "100 MHz",
+   "cite": "L281: IVdd Core Current Vddo = 3.3 V, Ftest = 100 MHz 24 mA"
+  },
+  "Vddo": {
+   "typ_ma": 21,
+   "max_ma": null,
+   "cond": "three outputs at 7 mA each",
+   "cite": "L286: IVddo[n] Current for Each Output Vddo= 3.3 V, mA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L592: The OE pin is synchronized to the input clock to ensure that there are no runt pulses. When OE is changed from => the enable waits for edges of the input"
+ ],
+ "figures": {},
+ "notes": ""
+}

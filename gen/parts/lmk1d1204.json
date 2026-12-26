@@ -1,0 +1,194 @@
+{
+ "key": "lmk1d1204",
+ "value": "LMK1D1204",
+ "mpn": "LMK1D1204RGTR",
+ "maker": "Texas Instruments",
+ "lcsc": "C2985730",
+ "datasheet": {
+  "file": "datasheets/revC/lmk1d1204.pdf",
+  "text": "datasheets/txt/lmk1d1204.txt",
+  "doc": "SNAS815C",
+  "date": "",
+  "url": "https://www.ti.com/lit/ds/symlink/lmk1d1204.pdf"
+ },
+ "package": {
+  "name": "RGT, VQFN-16, 3 x 3 mm, 0.5 mm pitch",
+  "pins": 16,
+  "exposed_pad": "ground",
+  "kicad_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+  "cite": [
+   "L1410: LMK1D1204RGTR Active Production VQFN (RGT) | 16 3000 | LARGE T&R Yes SN Level-1-260C-UNLIM -40 to 105 LD1204"
+  ]
+ },
+ "pins": [
+  {
+   "num": "1",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L457: GND G Ground"
+  },
+  {
+   "num": "2",
+   "name": "IN_SEL",
+   "kind": "in",
+   "domain": "VDD",
+   "cite": "L405: IN_SEL 2 4 I"
+  },
+  {
+   "num": "3",
+   "name": "IN1_P",
+   "kind": "lvds_in",
+   "domain": "VDD",
+   "cite": "L399: IN1_P 3 5 Secondary: Differential input pair or single-ended input."
+  },
+  {
+   "num": "4",
+   "name": "IN1_N",
+   "kind": "lvds_in",
+   "domain": "VDD",
+   "cite": "L400: 4 6 I Note that INP0, INN0 are used indistinguishably with IN0_P,"
+  },
+  {
+   "num": "5",
+   "name": "VDD",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L453: VDD 5 15 P Device Power Supply (1.8V or 2.5V or 3.3V)"
+  },
+  {
+   "num": "6",
+   "name": "IN0_P",
+   "kind": "lvds_in",
+   "domain": "VDD",
+   "cite": "L396: IN0_P 6 9"
+  },
+  {
+   "num": "7",
+   "name": "IN0_N",
+   "kind": "lvds_in",
+   "domain": "VDD",
+   "cite": "L398: IN0_N 7 10"
+  },
+  {
+   "num": "8",
+   "name": "VAC_REF",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L422: VAC_REF0 8 11 Bias voltage output for capacitive coupled inputs. If used, TI"
+  },
+  {
+   "num": "9",
+   "name": "OUT0_P",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L427: OUT0_P 9 12"
+  },
+  {
+   "num": "10",
+   "name": "OUT0_N",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L429: OUT0_N 10 13"
+  },
+  {
+   "num": "11",
+   "name": "OUT1_P",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L430: OUT1_P 11 16"
+  },
+  {
+   "num": "12",
+   "name": "OUT1_N",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L432: OUT1_N 12 17"
+  },
+  {
+   "num": "13",
+   "name": "OUT2_P",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L330: OUT2_P 13 8 VAC_REF0"
+  },
+  {
+   "num": "14",
+   "name": "OUT2_N",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L332: OUT2_N 14 3mm x 3mm 7 IN0_N"
+  },
+  {
+   "num": "15",
+   "name": "OUT3_P",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L334: OUT3_P 15 6 IN0_P"
+  },
+  {
+   "num": "16",
+   "name": "OUT3_N",
+   "kind": "lvds_out",
+   "domain": "VDD",
+   "cite": "L337: OUT3_N 16"
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L336: Thermal Pad 5 VDD"
+  }
+ ],
+ "supplies": {
+  "VDD": {
+   "vmin": 3.135,
+   "vmax": 3.465,
+   "absmax": 3.6,
+   "cite": [
+    "L511: 3.3V supply 3.135 3.3 3.465",
+    "L479: VDD Supply voltage –0.3 3.6 V"
+   ]
+  }
+ },
+ "logic": [
+  {
+   "pins": [
+    "IN_SEL"
+   ],
+   "domain": "VDD",
+   "vih": {
+    "frac": 0.7
+   },
+   "vil": {
+    "frac": 0.3
+   },
+   "voh": null,
+   "vol": null,
+   "abs_v": null,
+   "above_rail": 0.3,
+   "off_state": "not stated",
+   "clamp_ma": null,
+   "cite": [
+    "L564: VIH Input high voltage 0.7 × VCC VCC + 0.3 V",
+    "L567: VIL Input low voltage –0.3 0.3 × VCC V"
+   ]
+  }
+ ],
+ "current": {
+  "VDD": {
+   "typ_ma": 60,
+   "max_ma": 72,
+   "cond": "all outputs, 100 MHz",
+   "cite": "L557: IDD100M LMK1D1204 60 72 mA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L7: inputs and 4 (2:4) or 8 (2:8) outputs. selectable clock inputs (IN0 and IN1) to 4 or 8 pairs => open: no input is chosen and the outputs rest low"
+ ],
+ "figures": {},
+ "notes": ""
+}

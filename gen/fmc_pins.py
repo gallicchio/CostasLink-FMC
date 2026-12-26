@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-M2C, C2M = "module to carrier", "carrier to module"
+M2C, C2M, BOTH = "module to carrier", "carrier to module", "both ways, open drain"
 # kinds: "lvds" = a differential pair; "se" = one single-ended line on one leg of a pair
 # (signal, FMC name, kind, direction, group, what it is)
 # Groups. The two latency paths each stay inside one FPGA bank on every carrier site:
@@ -59,8 +59,10 @@ pair("SGN_I", 4, CHAL, "sign of I, for bit streams")
 # receiver's comparators come in (they were rev B's four triggers)
 for i in range(4):
     line("OUT%d" % i, (6, 10)[i // 2], "PN"[i % 2], C2M, CHAL, "single-ended output %d, every site" % i)
-# the ADC's top eight bits (of the twelve it makes): inputs to the FPGA, so they add no switching outputs to this bank
-for i in range(4, 12):
+# the ADC's top seven bits (of the twelve it makes): inputs to the FPGA, so they add no switching outputs to this bank.
+# Rev C: bit 4's pin, LA11_P, carries the station oscillator's bus data (docs/REVC_PLAN.md section 1).
+line("ST_SDA", 11, "P", BOTH, SLOW, "the station oscillator's I2C data (rev B: ADC data bit 4)")
+for i in range(5, 12):
     line("ADC_D%d" % i, 11 + (i - 4) // 2, "PN"[i % 2], M2C, SLOW, "ADC data bit %d; I and Q alternate on the bus" % i)
 # Two single-threshold inputs on every site, in this bank, outside the latency path: the 1 pps and slow inputs. LA15
 # and LA16 carried the serial bus's select address and strobe until D+2: the address went to an I2C expander, the
@@ -83,12 +85,13 @@ for i in range(4):
 line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock, 5 MHz at most")
 line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
 line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
-line("LOOP_HOLD", 20, "N", C2M, SLOW, "high resets the analog fallback loop's integrator")
+line("TX_ON", 20, "N", C2M, SLOW, "high transmits, if the expander's TR_ARM is set; low receives, muted (rev B: LOOP_HOLD)")
 line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and outputs allowed; low at power-up")
 line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the expander's address names is asserted only while this is high")
 # ---- the two clock pairs: the only clocks ----
 T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))
-T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock (the N leg is held low on the module)"))
+T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock; a single-ended line, not a pair"))
+T.append(("ST_SCL", "CLK1_M2C_N", "se", BOTH, SLOW, "the station oscillator's I2C clock; 4.7 kohm to VADJ says rev C (rev B: 1 kohm to ground)"))
 # ---- LA30-LA33, absent on ZCU102 J4: a module there has four inputs and four outputs ----
 # (IN4 on LA31 and IN5 on LA30, 2026-12-16: the three comparators stand west to east IN4, IN5, IN6 north of their
 # jacks, and their pairs run west on In2 to the connector (gen/fastpath.py inputs()); on one layer a pair cannot cross
@@ -102,7 +105,7 @@ line("OUT4", 33, "P", C2M, OPTION, "single-ended output 4, not on ZCU102 J4")
 line("OUT5", 33, "N", C2M, OPTION, "single-ended output 5, not on ZCU102 J4")
 
 # the serial bus and the slow controls leave the FPGA with its gentlest edge: the clock forks to the translator and the ADC
-GENTLE = ("SPI_SCLK", "SPI_MOSI", "SPI_CS_STROBE", "LOOP_HOLD", "TX_ENABLE")
+GENTLE = ("SPI_SCLK", "SPI_MOSI", "SPI_CS_STROBE", "TX_ON", "TX_ENABLE", "ST_SDA", "ST_SCL")
 # how each I/O family is constrained
 FAMILY = {
     "HP": dict(lvds="IOSTANDARD LVDS DIFF_TERM_ADV TERM_100", lvds_out="IOSTANDARD LVDS", se="IOSTANDARD LVCMOS18",
@@ -139,7 +142,7 @@ def main():
             errors.append("%s is on %s, which ZCU102 J4 does not connect" % (sig, fmc))
         if m and group in FAST and (int(m.group(1)) > 16) != (group == ANS):
             errors.append("%s is in the %s leg but on %s" % (sig, group, fmc))
-        if fmc.startswith("CLK") and direction != M2C:
+        if fmc.startswith("CLK") and direction != M2C and sig != "ST_SCL":      # a slow bus clock, no clock of the FPGA
             errors.append("%s drives a clock pair from the carrier" % sig)
     need = [l for l in used if re.match(r"LA([012]\d)_", l)]
     counts = collections.Counter(g for s, f, k, d, g, w in T for _ in legs(f, k))
@@ -233,15 +236,15 @@ def main():
           "raises the modulator's + baseband pin of that axis.", "",
           "The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A is +Q; channel B is -I**: I's",
           "+ leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes",
-          "I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four",
-          "are not wired since D+2, Prompt 83): each clock",
+          "I as minus channel B. The seven bits ADC_D5-D11 are the top of channel A's bus in the interleaved mode (the low five",
+          "are not wired; rev B had bit 4 too): each clock",
           "period carries channel A's sample and then channel B's of the same instant (AD9251 data sheet, figure 3);",
           "which DCO edge latches which is to be set from that figure and confirmed on the bench (docs/BRINGUP.md).", "",
           "## Pins used", "",
           "| group | pins | where |", "|---|---|---|",
           "| the challenge leg: window comparators in, outputs OUT0-OUT3 out | %d | LA00-LA16 |" % cnt(CHAL),
           "| the answer leg: inputs IN0 and IN1 in, transmit pairs out | %d | LA17-LA29 |" % cnt(ANS),
-          "| slow: ADC (top eight bits), serial control, loop, inputs IN2 and IN3 (the 1 pps) | %d | both halves |" % cnt(SLOW),
+          "| slow: ADC (top seven bits), serial control, TX_ON, the station oscillator's bus, inputs IN2 and IN3 (the 1 pps) | %d | both halves |" % cnt(SLOW),
           "| clocks | %d | CLK0_M2C, CLK1_M2C |" % cnt(CLOCK),
           "| what a module on ZCU102 J4 does without: inputs IN4-IN6, outputs OUT4 and OUT5 | %d | LA30-LA33 |"
           % cnt(OPTION), "",
@@ -254,7 +257,9 @@ def main():
           "Each fails the build: every FMC pin used once; nothing the module needs on LA30-LA33; each latency leg in",
           "one FPGA bank on every site (but the answer leg on ZCU102 J4, which puts LA17-LA29 in three banks: there",
           "each axis's four pairs are still in one bank); every LVDS pair on a true P and N pair; both clocks on",
-          "clock-capable pins on every site; no clock pair driven by the carrier.", "",
+          "clock-capable pins on every site; no clock pair driven by the carrier (ST_SCL is a slow bus clock on a clock pin's N leg).", "",
+          "GBTCLK0_M2C (D4, D5) carries the station's 250 MHz, or the VCXO's 25 MHz, as LVDS through 100 nF on the module. It ends on a",
+          "transceiver's clock pins on both ZCU102 connectors and both ZC706 ones, and nowhere on a ZedBoard.", "",
           "Result: " + ("**all pass.**" if not errors else "**%d failed:** " % len(errors) + "; ".join(errors)), ""]
     open(os.path.join(HERE, "docs", "INTERFACES.md"), "w").write("\n".join(L))
 

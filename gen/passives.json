@@ -823,5 +823,61 @@
   "stock": 496904,
   "spec": "300Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "Preferred; the 3 dB pad's shunt arms"
+ },
+ "R 22k 0402": {
+  "lcsc": "C25768",
+  "mpn": "0402WGF2202TCE",
+  "library": "Basic",
+  "stock": 1596054,
+  "spec": "-55℃~+155℃ 22kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 162k 0402": {
+  "lcsc": "C54068",
+  "mpn": "0402WGF1623TCE",
+  "library": "Extended",
+  "stock": 85818,
+  "spec": "-55℃~+155℃ 162kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 200k 0402": {
+  "lcsc": "C25764",
+  "mpn": "0402WGF2003TCE",
+  "library": "Basic",
+  "stock": 2344730,
+  "spec": "-55℃~+155℃ 200kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 150R 0402": {
+  "lcsc": "C25082",
+  "mpn": "0402WGF1500TCE",
+  "library": "Extended",
+  "stock": 459279,
+  "spec": "-55℃~+155℃ 150Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 0R 0805": {
+  "lcsc": "C17477",
+  "mpn": "0805W8F0000T5E",
+  "library": "Basic",
+  "stock": 4507695,
+  "spec": "-55℃~+155℃ 0Ω 125mW 150V Thick Film Resistor ±1% ±800ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 49R9 0805": {
+  "lcsc": "C77379",
+  "mpn": "ERJP06F49R9V",
+  "library": "Extended",
+  "stock": 17359,
+  "spec": "-55℃~+155℃ 49.9Ω 500mW Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
+ },
+ "R 510R 0603": {
+  "lcsc": "C23193",
+  "mpn": "0603WAF5100T5E",
+  "library": "Basic",
+  "stock": 3372631,
+  "spec": "-55℃~+155℃ 100mW 510Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+  "why": "rev C, asked 2026-12-26; exact value"
  }
 }
