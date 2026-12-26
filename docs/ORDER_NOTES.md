@@ -38,8 +38,8 @@ What the order page asks, and what this board needs:
 
 | option | set to | why |
 |---|---|---|
-| assembly side | both sides | about 410 of the 830 parts are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries about 410 parts |
+| assembly side | both sides | 513 of the 1080 parts JLCPCB places are on the back, the FMC connector among them |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries 513 parts |
 | panel and edge rails | added by JLCPCB, **on the two long edges only, held by tabs, no V-cut** | the outline is a T, 213 x 68.5 mm: a tongue, 45 mm long, stands out of the right short edge at y 13.5 to 55. The pads of the five end-launch jacks reach the edges at x 168 (J1300, J1350) and x 213 (J1615, J1616, J1617). Copper stands 0.30 mm in from the long edges on all eight layers, and [JLCPCB asks 0.4 mm](https://jlcpcb.com/blog/v-cut-panelization-standards) between copper and the middle of a V-cut |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB). The form's "Special stencil" stays at No: it means a stencil shipped to the buyer. The form has no line for the thickness, and the 200 characters of the assembly remark are full: JLCPCB chooses it |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |

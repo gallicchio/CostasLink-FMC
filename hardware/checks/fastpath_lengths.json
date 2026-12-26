@@ -245,10 +245,16 @@
    "ps": 151
   },
   {
+   "net": "IN4_TAP",
+   "mm": 13.4,
+   "vias": 2,
+   "ps": 107
+  },
+  {
    "net": "IN2_TAP",
    "mm": 12.7,
-   "vias": 0,
-   "ps": 78
+   "vias": 1,
+   "ps": 88
   },
   {
    "net": "IN6_TAP",
@@ -267,24 +273,6 @@
    "mm": 10.1,
    "vias": 0,
    "ps": 61
-  },
-  {
-   "net": "IN4_TAP",
-   "mm": 10.1,
-   "vias": 0,
-   "ps": 61
-  },
-  {
-   "net": "IN3_TAP",
-   "mm": 9.6,
-   "vias": 0,
-   "ps": 58
-  },
-  {
-   "net": "IN3_JACK",
-   "mm": 7.0,
-   "vias": 0,
-   "ps": 43
   },
   {
    "net": "IN2_JACK",
@@ -321,12 +309,6 @@
    "mm": 5.2,
    "vias": 0,
    "ps": 32
-  },
-  {
-   "net": "IN3_IN",
-   "mm": 4.8,
-   "vias": 0,
-   "ps": 29
   },
   {
    "net": "IN6_JACK",
@@ -366,18 +348,6 @@
   }
  ],
  "input comparators to the FMC (LVDS)": [
-  {
-   "net": "IN3_N",
-   "mm": 112.9,
-   "vias": 2,
-   "ps": 820
-  },
-  {
-   "net": "IN3_P",
-   "mm": 112.9,
-   "vias": 2,
-   "ps": 820
-  },
   {
    "net": "IN6_P",
    "mm": 94.6,
@@ -581,16 +551,16 @@
    "ps": 46
   },
   {
+   "net": "OUT0_JACK",
+   "mm": 5.3,
+   "vias": 1,
+   "ps": 42
+  },
+  {
    "net": "OUT1_JACK",
    "mm": 6.4,
    "vias": 0,
    "ps": 39
-  },
-  {
-   "net": "OUT0_JACK",
-   "mm": 5.9,
-   "vias": 0,
-   "ps": 36
   },
   {
    "net": "OUT5_JACK",

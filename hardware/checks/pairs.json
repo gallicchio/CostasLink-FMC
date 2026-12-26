@@ -12,7 +12,7 @@
    },
    "vias_a_leg": 1,
    "coupled_pct": 81,
-   "nearest_other_mm": 0.275,
+   "nearest_other_mm": 0.272,
    "nearest_other": "IW2_P",
    "near_mm": 0.0,
    "gnd_via_mm": 0.81,
@@ -166,7 +166,7 @@
    "coupled_pct": 68,
    "nearest_other_mm": 0.187,
    "nearest_other": "GND",
-   "near_mm": 0.4,
+   "near_mm": 0.44,
    "gnd_via_mm": 1.15,
    "stub_mm": {},
    "ok": true

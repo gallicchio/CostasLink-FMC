@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-26T13:57:58")
+		(date "2026-12-26T14:16:09")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -30165,12 +30165,12 @@
 		(comp
 			(ref "U615")
 			(value "SN74LVC1G34")
-			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(footprint "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 			(fields
 				(field
-					(name "LCSC") "C840096")
+					(name "LCSC") "C353880")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 				(field
 					(name "Datasheet")
 				)
@@ -30185,7 +30185,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C840096")
+				(value "C353880")
 			)
 			(property
 				(name "Sheetname")
@@ -30819,12 +30819,12 @@
 		(comp
 			(ref "U665")
 			(value "SN74LVC1G34")
-			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(footprint "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 			(fields
 				(field
-					(name "LCSC") "C840096")
+					(name "LCSC") "C353880")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 				(field
 					(name "Datasheet")
 				)
@@ -30839,7 +30839,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C840096")
+				(value "C353880")
 			)
 			(property
 				(name "Sheetname")
@@ -30880,12 +30880,12 @@
 		(comp
 			(ref "U670")
 			(value "SN74LVC1G34")
-			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(footprint "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 			(fields
 				(field
-					(name "LCSC") "C840096")
+					(name "LCSC") "C353880")
 				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-353_SC-70-5")
 				(field
 					(name "Datasheet")
 				)
@@ -30900,7 +30900,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C840096")
+				(value "C353880")
 			)
 			(property
 				(name "Sheetname")

@@ -1,12 +1,20 @@
 {
  "board": "hardware/CostasLink-FMC.kicad_pcb",
  "covered_when_fitted": [],
- "dots": 43,
- "looked_at": 140,
- "marked": 103,
- "need": 103,
+ "dots": 52,
+ "looked_at": 185,
+ "marked": 134,
+ "need": 134,
  "none": [],
  "parts": {
+  "C351": {
+   "footprint": "CP_Elec_6.3x7.7",
+   "mark_mm2": 1.103,
+   "pin1": "1",
+   "seen_mm2": 0.823,
+   "side": "B",
+   "verdict": "mark"
+  },
   "D1000": {
    "footprint": "SOT-23",
    "mark_mm2": 0.0,
@@ -24,14 +32,6 @@
    "verdict": "its pads fit one way only"
   },
   "D1020": {
-   "footprint": "SOT-23",
-   "mark_mm2": 0.0,
-   "pin1": "1",
-   "seen_mm2": 0.0,
-   "side": "F",
-   "verdict": "its pads fit one way only"
-  },
-  "D1030": {
    "footprint": "SOT-23",
    "mark_mm2": 0.0,
    "pin1": "1",
@@ -168,7 +168,7 @@
    "verdict": "mark"
   },
   "J350": {
-   "footprint": "BarrelJack_XKB_DC-005-5A-2.0_Horizontal",
+   "footprint": "BarrelJack_XKB_DC-012-5A-2.0_Vertical",
    "mark_mm2": 0.0,
    "pin1": "1",
    "seen_mm2": 0.0,
@@ -208,30 +208,6 @@
    "verdict": "its pads fit one way only"
   },
   "Q1020": {
-   "footprint": "SOT-23",
-   "mark_mm2": 0.0,
-   "pin1": "1",
-   "seen_mm2": 0.0,
-   "side": "F",
-   "verdict": "its pads fit one way only"
-  },
-  "Q1021": {
-   "footprint": "SOT-23",
-   "mark_mm2": 0.0,
-   "pin1": "1",
-   "seen_mm2": 0.0,
-   "side": "B",
-   "verdict": "its pads fit one way only"
-  },
-  "Q1022": {
-   "footprint": "SOT-23",
-   "mark_mm2": 0.0,
-   "pin1": "1",
-   "seen_mm2": 0.0,
-   "side": "B",
-   "verdict": "its pads fit one way only"
-  },
-  "Q1030": {
    "footprint": "SOT-23",
    "mark_mm2": 0.0,
    "pin1": "1",
@@ -372,14 +348,6 @@
    "mark_mm2": 0.167,
    "pin1": "1",
    "seen_mm2": 0.167,
-   "side": "F",
-   "verdict": "mark"
-  },
-  "U1030": {
-   "footprint": "Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
-   "mark_mm2": 0.257,
-   "pin1": "1",
-   "seen_mm2": 0.257,
    "side": "F",
    "verdict": "mark"
   },
@@ -551,6 +519,22 @@
    "side": "F",
    "verdict": "mark"
   },
+  "U1203": {
+   "footprint": "WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1204": {
+   "footprint": "WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
   "U1205": {
    "footprint": "VSSOP-8_3x3mm_P0.65mm",
    "mark_mm2": 0.167,
@@ -596,6 +580,382 @@
    "mark_mm2": 0.26,
    "pin1": "1",
    "seen_mm2": 0.26,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1500": {
+   "footprint": "Texas_DSC0010J",
+   "mark_mm2": 0.115,
+   "pin1": "1",
+   "seen_mm2": 0.105,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1501": {
+   "footprint": "SSOP-8_2.95x2.8mm_P0.65mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1520": {
+   "footprint": "VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1529": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1530": {
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1535": {
+   "footprint": "WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1538": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1540": {
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1541": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1545": {
+   "footprint": "WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1550": {
+   "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1551": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1555": {
+   "footprint": "WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1568": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1573": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1590": {
+   "footprint": "Texas_DSC0010J",
+   "mark_mm2": 0.115,
+   "pin1": "1",
+   "seen_mm2": 0.105,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1600": {
+   "footprint": "SOT-23-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1601": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.24,
+   "pin1": "1",
+   "seen_mm2": 0.24,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1602": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.24,
+   "pin1": "1",
+   "seen_mm2": 0.24,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1603": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.274,
+   "pin1": "1",
+   "seen_mm2": 0.274,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1604": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.277,
+   "pin1": "1",
+   "seen_mm2": 0.277,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1605": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.24,
+   "pin1": "1",
+   "seen_mm2": 0.24,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1606": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.24,
+   "pin1": "1",
+   "seen_mm2": 0.24,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1607": {
+   "footprint": "VSSOP-8_2.3x2mm_P0.5mm",
+   "mark_mm2": 0.24,
+   "pin1": "1",
+   "seen_mm2": 0.24,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1610": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1611": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1612": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1615": {
+   "footprint": "LFCSP-16-1EP_4x4mm_P0.65mm_EP2.4x2.4mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1620": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1621": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1630": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1631": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1640": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1641": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1660": {
+   "footprint": "Texas_DSC0010J",
+   "mark_mm2": 0.115,
+   "pin1": "1",
+   "seen_mm2": 0.105,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1670": {
+   "footprint": "QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1680": {
+   "footprint": "Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm",
+   "mark_mm2": 0.26,
+   "pin1": "1",
+   "seen_mm2": 0.26,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1681": {
+   "footprint": "SOT-363_SC-70-6",
+   "mark_mm2": 0.082,
+   "pin1": "1",
+   "seen_mm2": 0.082,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1682": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "F",
+   "verdict": "its pads fit one way only"
+  },
+  "U1683": {
+   "footprint": "Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1.2mm",
+   "mark_mm2": 0.26,
+   "pin1": "1",
+   "seen_mm2": 0.26,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1684": {
+   "footprint": "SOT-353_SC-70-5",
+   "mark_mm2": 0.0,
+   "pin1": "1",
+   "seen_mm2": 0.0,
+   "side": "B",
+   "verdict": "its pads fit one way only"
+  },
+  "U1690": {
+   "footprint": "VSSOP-8_3x3mm_P0.65mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1691": {
+   "footprint": "VSSOP-8_3x3mm_P0.65mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1692": {
+   "footprint": "VSSOP-8_3x3mm_P0.65mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1693": {
+   "footprint": "VSSOP-8_3x3mm_P0.65mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "U1720": {
+   "footprint": "QFN-16-1EP_4x4mm_P0.65mm_EP2.15x2.15mm",
+   "mark_mm2": 0.144,
+   "pin1": "1",
+   "seen_mm2": 0.144,
+   "side": "F",
+   "verdict": "mark"
+  },
+  "U1721": {
+   "footprint": "MSOP-10_3x3mm_P0.5mm",
+   "mark_mm2": 0.167,
+   "pin1": "1",
+   "seen_mm2": 0.167,
    "side": "B",
    "verdict": "mark"
   },
@@ -863,14 +1223,6 @@
    "side": "B",
    "verdict": "mark"
   },
-  "U660": {
-   "footprint": "SOT-363_SC-70-6",
-   "mark_mm2": 0.222,
-   "pin1": "1",
-   "seen_mm2": 0.222,
-   "side": "B",
-   "verdict": "mark"
-  },
   "U665": {
    "footprint": "SOT-353_SC-70-5",
    "mark_mm2": 0.0,
@@ -1103,6 +1455,14 @@
    "side": "F",
    "verdict": "mark"
   },
+  "Y1510": {
+   "footprint": "Si549_7.0x5.0mm",
+   "mark_mm2": 0.26,
+   "pin1": "1",
+   "seen_mm2": 0.26,
+   "side": "F",
+   "verdict": "mark"
+  },
   "Y600": {
    "footprint": "Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
    "mark_mm2": 0.834,
@@ -1129,6 +1489,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 338,
- "references_printed": 510
+ "references_not_printed": 527,
+ "references_printed": 575
 }

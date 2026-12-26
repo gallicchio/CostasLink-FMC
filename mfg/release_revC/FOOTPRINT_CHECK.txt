@@ -1,0 +1,286 @@
+FOOTPRINT vs ORDERED PART -- does the part fit the copper?
+=========================================================
+
+board  hardware/CostasLink-FMC.kicad_pcb
+BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
+run    2026-12-26T14:20:13-08:00
+1102 footprint(s) placed, 4122 drill(s) on the board
+
+  ok C307331     C_0402_1005Metric                            C0402              50 placement(s)
+  ok C307331     C_0402_1005Metric                            C0402              159 placement(s) bottom
+  ok C15195      C_0402_1005Metric                            C0402              15 placement(s)
+  ok C15195      C_0402_1005Metric                            C0402              21 placement(s) bottom
+  ok C1531       C_0402_1005Metric                            C0402              2 placement(s)
+  ok C1531       C_0402_1005Metric                            C0402              3 placement(s) bottom
+  ok C342620     C_1206_3216Metric                            C1206              6 placement(s)
+  ok C342620     C_1206_3216Metric                            C1206              2 placement(s) bottom
+  ok C15849      C_0603_1608Metric                            C0603              1 placement(s)
+  ok C15849      C_0603_1608Metric                            C0603              12 placement(s) bottom
+  ok C440198     C_0805_2012Metric                            C0805              16 placement(s)
+  ok C440198     C_0805_2012Metric                            C0805              12 placement(s) bottom
+  ok C52923      C_0402_1005Metric                            C0402              12 placement(s)
+  ok C52923      C_0402_1005Metric                            C0402              21 placement(s) bottom
+  ok C19666      C_0603_1608Metric                            C0603              9 placement(s)
+  ok C19666      C_0603_1608Metric                            C0603              4 placement(s) bottom
+  ok C28323      C_0805_2012Metric                            C0805              4 placement(s) bottom
+  ok C23630      C_0603_1608Metric                            C0603              1 placement(s)
+  ok C23630      C_0603_1608Metric                            C0603              6 placement(s) bottom
+  ok C13585      C_1206_3216Metric                            C1206              3 placement(s)
+  ok C47023116   CP_Elec_6.3x7.7                              CAP-SMD_BD6.3-L6.6 1 placement(s) bottom
+  ok C96446      C_0603_1608Metric                            C0603              2 placement(s)
+  ok C96446      C_0603_1608Metric                            C0603              6 placement(s) bottom
+  ok C541474     C_0402_1005Metric                            C0402              1 placement(s)
+  ok C541474     C_0402_1005Metric                            C0402              1 placement(s) bottom
+  ok C1518206    C_0402_1005Metric                            C0402              2 placement(s)
+  ok C576706     C_0402_1005Metric                            C0402              2 placement(s)
+  ok C76901      C_0402_1005Metric                            C0402              8 placement(s)
+  ok C1523       C_0402_1005Metric                            C0402              4 placement(s)
+  ok C1523       C_0402_1005Metric                            C0402              3 placement(s) bottom
+  ok C2941926    C_0402_1005Metric                            C0402              16 placement(s)
+  ok C2941926    C_0402_1005Metric                            C0402              6 placement(s) bottom
+  ok C32949      C_0402_1005Metric                            C0402              4 placement(s)
+  ok C76909      C_0402_1005Metric                            C0402              1 placement(s)
+  ok C1567       C_0402_1005Metric                            C0402              18 placement(s)
+  ok C880605     C_0402_1005Metric                            C0402              4 placement(s)
+  ok C7393865    C_0402_1005Metric                            C0402              2 placement(s)
+  ok C7393865    C_0402_1005Metric                            C0402              1 placement(s) bottom
+  ok C1537       C_0402_1005Metric                            C0402              1 placement(s)
+  !! C8678       D_SMA                                        SMA_L4.3-W2.6-LS5. 1 placement(s) bottom
+       land  worst pad-centre miss 0.200 mm (pad 2) at 0 deg, 2 pad(s) matched by name
+  !! C41411782   D_SOD-123F                                   SOD-123FL_L2.8-W1. 1 placement(s) bottom
+       land  worst pad-centre miss 0.301 mm (pad 2) at 0 deg, 2 pad(s) matched by name
+  !! C2500       SOT-23                                       SOT-23-3_L2.9-W1.6 7 placement(s)
+       land  worst pad-centre miss 0.396 mm (pad 3) at 180 deg, 3 pad(s) matched by name
+  ok C125098     LED_0603_1608Metric                          LED0603-RD         7 placement(s)
+  ok C8598       D_SOD-123                                    SOD-123_L2.7-W1.6- 1 placement(s) bottom
+  ok C107335     L_0603_1608Metric                            L0603              11 placement(s)
+  ok C107335     L_0603_1608Metric                            L0603              8 placement(s) bottom
+  ok C2830435    Samtec_FMC_ASP-134604-01_4x40_Vertical       FPC_SMD_ASP-134604 1 placement(s) bottom
+  !! C381117     BarrelJack_XKB_DC-012-5A-2.0_Vertical        DC-IN-TH_DC-012-5A 1 placement(s)
+       datum their origin sits at (-1.050, +2.650) mm in our footprint; the JLCPCB CPL is moved there
+  !! C496549     SMA_Vertical_THT_Slim                        SMA-TH_BWSMA-KE-Z0 2 placement(s)
+       names the land pattern fits to 0.014 mm but the two libraries number the pins differently -- by name the worst miss is 1.80 mm at pad 1.  Placement is fine; the NET on each pin is the thing to look at
+  !! C496549     SMA_Vertical_THT_Universal                   SMA-TH_BWSMA-KE-Z0 14 placement(s)
+       names the land pattern fits to 0.014 mm but the two libraries number the pins differently -- by name the worst miss is 1.80 mm at pad 1.  Placement is fine; the NET on each pin is the thing to look at
+  !! C32713270   PinHeader_1x04_P2.54mm_Vertical              HDR-TH_4P-P2.54-V- 1 placement(s)
+       datum their origin sits at (+0.000, +3.810) mm in our footprint; the JLCPCB CPL is moved there
+  ok C19192533   L_Changjiang_FNR4020S                        IND-SMD_L4.0-W4.0_ 2 placement(s)
+  ok C2041663    L_0402_1005Metric                            IND-SMD_L1.0-W0.6  4 placement(s)
+  ok C2044129    L_0402_1005Metric                            L0402-SMD_L1.0-W0. 3 placement(s)
+  ok C91622      L_0402_1005Metric                            IND-SMD_L1.0-W0.5- 3 placement(s)
+  ok C98073      L_0603_1608Metric                            IND-SMD_L1.6-W0.8- 1 placement(s)
+  ok C882467     L_0402_1005Metric                            IND-SMD_L1.0-W0.6  2 placement(s)
+  !! C5832370    L_1008_2520Metric                            IND-SMD_L2.5-W2.0- 1 placement(s)
+       land  worst pad-centre miss 0.244 mm (pad 2) at 0 deg, 2 pad(s) matched by name
+  ok C20917      SOT-23                                       SOT-23-3_L2.9-W1.3 4 placement(s)
+  ok C20917      SOT-23                                       SOT-23-3_L2.9-W1.3 7 placement(s) bottom
+  ok C25900      R_0402_1005Metric                            R0402              16 placement(s)
+  ok C25900      R_0402_1005Metric                            R0402              12 placement(s) bottom
+  ok C25076      R_0402_1005Metric                            R0402              15 placement(s)
+  ok C25076      R_0402_1005Metric                            R0402              26 placement(s) bottom
+  ok C25744      R_0402_1005Metric                            R0402              35 placement(s)
+  ok C25744      R_0402_1005Metric                            R0402              41 placement(s) bottom
+  ok C25785      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C25785      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C11626      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C11626      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ?  C5126204    R_0402_1005Metric                            cannot fetch footprint for C5126204: easyeda said no for C5126204
+  ok C25741      R_0402_1005Metric                            R0402              7 placement(s)
+  ok C25741      R_0402_1005Metric                            R0402              13 placement(s) bottom
+  ok C25792      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C122548     R_0402_1005Metric                            R0402              1 placement(s)
+  ok C122548     R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C270623     R_0402_1005Metric                            R0402              1 placement(s)
+  ok C270623     R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C2929935    R_0402_1005Metric                            R0402              2 placement(s)
+  ok C2929935    R_0402_1005Metric                            R0402              6 placement(s) bottom
+  ok C2933089    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C27003      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C3013155    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C11693      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C3013182    R_0402_1005Metric                            R0402              1 placement(s)
+  ok C138055     R_0402_1005Metric                            R0402              1 placement(s)
+  ok C138055     R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C11549      R_0402_1005Metric                            R0402              2 placement(s)
+  ok C2998134    R_0402_1005Metric                            R0402              1 placement(s)
+  ok C2933067    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C2974006    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C29402      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C29402      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C54968      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C25879      R_0402_1005Metric                            R0402              2 placement(s)
+  ok C25879      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C25104      R_0402_1005Metric                            R0402              4 placement(s) bottom
+  ok C25905      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C2909387    R_0402_1005Metric                            R0402              2 placement(s)
+  ok C4109       R_0402_1005Metric                            R0402              2 placement(s)
+  ok C25105      R_0402_1005Metric                            R0402              5 placement(s)
+  ok C25105      R_0402_1005Metric                            R0402              3 placement(s) bottom
+  ok C25862      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C25897      R_0402_1005Metric                            R0402              2 placement(s)
+  ok C15172      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25092      R_0402_1005Metric                            R0402              8 placement(s)
+  ok C25092      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C17477      R_0805_2012Metric                            R0805              1 placement(s)
+  ok C77379      R_0805_2012Metric                            R0805              1 placement(s)
+  ok C25756      R_0402_1005Metric                            R0402              7 placement(s) bottom
+  ok C25890      R_0402_1005Metric                            R0402              7 placement(s)
+  ok C25890      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C5121513    R_0402_1005Metric                            R0402              4 placement(s)
+  ?  C2974005    R_0402_1005Metric                            cannot fetch footprint for C2974005: easyeda said no for C2974005
+  ?  C2974005    R_0402_1005Metric                            cannot fetch footprint for C2974005: easyeda said no for C2974005
+  ok C103182     R_0402_1005Metric                            R0402              2 placement(s)
+  ok C103182     R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C21189      R_0603_1608Metric                            R0603              3 placement(s)
+  ok C21189      R_0603_1608Metric                            R0603              1 placement(s) bottom
+  ok C49654038   R_0402_1005Metric                            R0402              1 placement(s)
+  ok C11702      R_0402_1005Metric                            R0402              8 placement(s)
+  ok C11702      R_0402_1005Metric                            R0402              22 placement(s) bottom
+  ok C25125      R_0402_1005Metric                            R0402              4 placement(s)
+  ok C2960788    R_0402_1005Metric                            R0402              6 placement(s)
+  ok C2960788    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25084      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C25102      R_0402_1005Metric                            R0402              2 placement(s)
+  ok C25087      R_0402_1005Metric                            R0402              10 placement(s)
+  ok C25087      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C2933096    R_0402_1005Metric                            R0402              6 placement(s)
+  ?  C4309448    R_0805_2012Metric                            cannot fetch footprint for C4309448: easyeda said no for C4309448
+  ?  C4309448    R_0805_2012Metric                            cannot fetch footprint for C4309448: easyeda said no for C4309448
+  ok C22977      R_0603_1608Metric                            R0603              6 placement(s)
+  ok C25794      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25765      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C25765      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C25776      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25077      R_0402_1005Metric                            R0402              4 placement(s)
+  ok C2998056    R_0402_1005Metric                            R0402              2 placement(s)
+  ok C2998056    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25768      R_0402_1005Metric                            R0402              3 placement(s) bottom
+  ok C54068      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C54068      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C25764      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C227191     R_0402_1005Metric                            R0402              1 placement(s)
+  ok C227191     R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C25120      R_0402_1005Metric                            R0402              2 placement(s)
+  ok C25120      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C25082      R_0402_1005Metric                            R0402              7 placement(s)
+  ok C25082      R_0402_1005Metric                            R0402              3 placement(s) bottom
+  ok C23193      R_0603_1608Metric                            R0603              1 placement(s) bottom
+  ok C25871      R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C226372     R_0402_1005Metric                            R0402              2 placement(s)
+  !! C728752     R_Array_Convex_4x0402                        RES-ARRAY-SMD_0402 4 placement(s) bottom
+       names the land pattern fits to 0.072 mm but the two libraries number the pins differently -- by name the worst miss is 1.50 mm at pad 8.  Placement is fine; the NET on each pin is the thing to look at
+  ok C531388     Balun_TDK_HHM1907B1                          FILTER-SMD_4P-L1.0 1 placement(s)
+  ok C77131      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C7562       SOIC-8_3.9x4.9mm_P1.27mm                     SOIC-8_L4.9-W3.9-P 1 placement(s) bottom
+  !! C3662799    Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm      VQFN-10_L2.0-W2.0- 4 placement(s)
+       land  worst pad-centre miss 0.200 mm (pad 1) at 0 deg, 10 pad(s) matched by name
+  !! C3662799    Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm      VQFN-10_L2.0-W2.0- 1 placement(s) bottom
+       land  worst pad-centre miss 0.200 mm (pad 1) at 0 deg, 10 pad(s) matched by name
+  ok C114839     Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3 VQFN-20_L5.0-W5.0- 1 placement(s)
+  !! C5220127    Texas_DSC0010J                               WSON-10_L3.0-W3.0- 6 placement(s)
+       PADS  part has 11 pad position(s), footprint has 33
+  !! C5220127    Texas_DSC0010J                               WSON-10_L3.0-W3.0- 2 placement(s) bottom
+       PADS  part has 11 pad position(s), footprint has 33
+  ok C2862740    SOT-23-5                                     SOT-23-5_L2.9-W1.6 5 placement(s)
+  ok C963430     SOT-23-5                                     TSOT-23-5_L2.9-W1. 1 placement(s)
+  ok C5219272    SOT-583-8                                    SOT-583-8_L2.1-W1. 2 placement(s)
+  ok C129351     Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9 WSON-8_L2.0-W2.0-P 1 placement(s)
+  !! C882718     TSSOP-24_4.4x7.8mm_P0.65mm                   TSSOP-24_L7.8-W4.4 1 placement(s)
+       land  worst pad-centre miss 0.160 mm (pad 12) at 90 deg, 24 pad(s) matched by name
+  !! C7828       SOT-353_SC-70-5                              SOT-353_L2.2-W1.4- 4 placement(s)
+       land  worst pad-centre miss 0.254 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  !! C7828       SOT-353_SC-70-5                              SOT-353_L2.2-W1.4- 3 placement(s) bottom
+       land  worst pad-centre miss 0.254 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  ok C485077     TSSOP-16_4.4x5mm_P0.65mm                     TSSOP-16_L5.0-W4.4 1 placement(s)
+  ok C105251     SOT-363_SC-70-6                              SOT-363_L2.0-W1.3- 1 placement(s)
+  ok C105251     SOT-363_SC-70-6                              SOT-363_L2.0-W1.3- 1 placement(s) bottom
+  ok C2677376    SOT-23-6                                     TSOT-23-6_L2.9-W1. 8 placement(s)
+  ok C7458627    TQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm         QFN-32_L5.0-W5.0-P 2 placement(s)
+  ok C353880     SOT-353_SC-70-5                              SC-70-5_L2.0-W1.3- 2 placement(s)
+  ok C353880     SOT-353_SC-70-5                              SC-70-5_L2.0-W1.3- 1 placement(s) bottom
+  ok C477934     VSSOP-8_3x3mm_P0.65mm                        MSOP-8_L3.0-W3.0-P 1 placement(s)
+  !! C128405     SOT-23-6                                     SOT-23-6_L2.9-W1.6 2 placement(s)
+       land  worst pad-centre miss 0.213 mm (pad 1) at 180 deg, 6 pad(s) matched by name
+  !! C1517414    SOIC-8_3.9x4.9mm_P1.27mm                     SOIC-8_L5.0-W4.0-P 5 placement(s)
+       land  worst pad-centre miss 0.230 mm (pad 1) at 90 deg, 8 pad(s) matched by name
+  !! C1517414    SOIC-8_3.9x4.9mm_P1.27mm                     SOIC-8_L5.0-W4.0-P 1 placement(s) bottom
+       land  worst pad-centre miss 0.230 mm (pad 1) at 90 deg, 8 pad(s) matched by name
+  ok C485561     VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm       QFN-16_L3.0-W3.0-P 1 placement(s) bottom
+  ok C3658765    Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9 WSON-8_L2.0-W2.0-P 16 placement(s)
+  !! C130020     SOT-23-5                                     SOT-23-5_L3.0-W1.7 1 placement(s) bottom
+       land  worst pad-centre miss 0.196 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  ok C579150     LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm        QFN-24_L4.0-W4.0-P 1 placement(s)
+  ok C470929     QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm          VQFN-24_L4.0-W4.0- 2 placement(s)
+  ok C879858     QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm       QFN-12_L3.0-W3.0-P 3 placement(s)
+  ok C5445183    QFN-12-1EP_3x3mm_P0.51mm_EP1.45x1.45mm       MCLP-12_L3.0-W3.0- 1 placement(s)
+  ok C105628     Skyworks_DFN-6-1EP_1.5x1.5mm_P0.5mm_EP0.7x1. DFN-6_L1.5-W1.5-P0 3 placement(s)
+  ok C578693     DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm          LFCSP-8_L3.0-W2.0- 2 placement(s)
+  !! C579152     TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm         LFCSP-24_L4.0-W4.0 1 placement(s)
+       land  worst pad-centre miss 0.286 mm (pad 4) at 90 deg, 25 pad(s) matched by name
+  ok C2868716    VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm       VQFN-16_L3.0-W3.0- 2 placement(s)
+  ok C653380     QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm              LFCSP-64_L9.0-W9.0 1 placement(s)
+  ok C2679476    Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0. WQFN-16_L3.0-W3.0- 3 placement(s)
+  ok C5341121    WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm           TDFN-6_L2.0-W2.0-P 6 placement(s)
+  ok C181499     VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm       QFN-16_L3.0-W3.0-P 2 placement(s)
+  ok C140277     WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm       VFQFPN-24_L4.0-W4. 1 placement(s)
+  ok C140277     WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm       VFQFPN-24_L4.0-W4. 2 placement(s) bottom
+  ok C1855780    VSSOP-8_3x3mm_P0.65mm                        VSSOP-8_L3.0-W3.0- 1 placement(s)
+  ok C2670383    VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm       VQFN-32_L5.0-W5.0- 1 placement(s)
+  ok C123752     SSOP-8_2.95x2.8mm_P0.65mm                    SM8_L3.2-W2.9-P0.6 1 placement(s)
+  ok C2985730    VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm       VQFN-16_L3.0-W3.0- 1 placement(s)
+  ok C840096     SOT-23-5                                     SOT-23-5_L2.9-W1.6 3 placement(s)
+  ok C840096     SOT-23-5                                     SOT-23-5_L2.9-W1.6 3 placement(s) bottom
+  ok C603229     SOIC-8_3.9x4.9mm_P1.27mm                     SOIC-8_L4.9-W3.9-P 3 placement(s) bottom
+  ok C962537     WQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm         WQFN-24_L4.0-W4.0- 3 placement(s) bottom
+  ok C23654      SOT-23-5                                     SOT-23-5_L3.0-W1.7 1 placement(s) bottom
+  ok C473347     VSSOP-8_2.3x2mm_P0.5mm                       VSSOP-8_L2.3-W2.0- 3 placement(s)
+  ok C473347     VSSOP-8_2.3x2mm_P0.5mm                       VSSOP-8_L2.3-W2.0- 4 placement(s) bottom
+  !! C7832       SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 1 placement(s)
+       land  worst pad-centre miss 0.316 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  !! C7832       SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 1 placement(s) bottom
+       land  worst pad-centre miss 0.316 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  ok C208270     LFCSP-16-1EP_4x4mm_P0.65mm_EP2.4x2.4mm       LFCSP-16_L4.0-W4.0 1 placement(s)
+  !! C113518     SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 1 placement(s)
+       land  worst pad-centre miss 0.316 mm (pad 5) at 0 deg, 5 pad(s) matched by name
+  !! C113518     SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 2 placement(s) bottom
+       land  worst pad-centre miss 0.316 mm (pad 5) at 0 deg, 5 pad(s) matched by name
+  ok C899920     QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm          QFN-32_L5.0-W5.0-P 1 placement(s) bottom
+  !! C130199     SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 1 placement(s)
+       land  worst pad-centre miss 0.316 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  !! C130199     SOT-353_SC-70-5                              SC-70-5_L2.1-W1.3- 1 placement(s) bottom
+       land  worst pad-centre miss 0.316 mm (pad 4) at 180 deg, 5 pad(s) matched by name
+  ok C2864807    VSSOP-8_3x3mm_P0.65mm                        VSSOP-8_L3.0-W3.0- 1 placement(s)
+  ok C2864807    VSSOP-8_3x3mm_P0.65mm                        VSSOP-8_L3.0-W3.0- 3 placement(s) bottom
+  ok C688646     QFN-16-1EP_4x4mm_P0.65mm_EP2.15x2.15mm       QFN-16_L4.0-W4.0-P 1 placement(s)
+  ok C37593      MSOP-10_3x3mm_P0.5mm                         MSOP-10_L3.0-W3.0- 1 placement(s) bottom
+  ok C5119013    Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm    OSC-SMD_4P-L3.2-W2 1 placement(s)
+  ok C5179998    Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm    OSC-SMD_4P-L3.2-W2 1 placement(s)
+  ok C5203597    Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm    OSC-SMD_4P-L3.2-W2 1 placement(s) bottom
+  -- C775        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C860        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C861        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C862        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C870        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C871        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- C872        C_0402_1005Metric                            not in the BOM: no drawing was compared
+  -- J1300       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
+  -- J1350       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
+  -- J1615       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
+  -- J1616       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
+  -- J1617       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
+  -- L1301       L_1008_2520Metric                            not in the BOM: no drawing was compared
+  ok Y1510       Si549_7.0x5.0mm                              every terminal of the maker's outline drawing lies on our pad
+
+worth a look: datum x2, land x20, names x3
+  land  a pad centre out by less than half a millimetre
+  datum the two libraries measure from different zeroes, and
+        JLCPCB places THEIR zero where the CPL says: the JLCPCB
+        CPL is moved by it (make_release.py), the native one not
+  names the pads line up but the pin NUMBERS disagree
+  tab   JLCPCB draws a tab as a second pad of the same number; fitted by the leads
+
+PROBLEMS: NET x5, PADS x2
+
+HOLE is a stop-the-order problem: the part cannot sit down on the
+copper at all, and no amount of paste fixes it.  PADS and LAND want
+a human with the two drawings side by side.
