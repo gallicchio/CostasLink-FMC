@@ -15,11 +15,16 @@ is fine; the connectors' labels matter most). A connector on the back (the FMC's
 JACKS = {
     "J1300": ("TX OUT +20dBm", "DC OUT 10-15V"),
     "J1350": ("RX IN +16dBm MAX", "DC OUT 10-15V"),
-    # D+2 (Prompt 83): seven single-threshold inputs, six single-ended outputs; those not on ZCU102 J4 say so
+    # rev C: the switch's three jacks on the tongue. 27 dBm is the HMC8038's limit when it switches under power, at 85 C
+    "J1615": ("T/R ANT", "+27dBm MAX"),
+    "J1616": ("T/R TX IN", "+27dBm MAX"),
+    "J1617": ("T/R RX OUT", "TO RX IN"),
+    "J1540": ("CLK OUT", "3.3V"),
+    "J1550": ("PPS OUT", "3.3V"),
+    # D+2 (Prompt 83): seven single-threshold inputs (rev C: six, no IN3), six single-ended outputs; those not on ZCU102 J4 say so
     "J1000": ("IN0", "-2..+5V"),
     "J1010": ("IN1", "-2..+5V"),
     "J1020": ("IN2 1PPS", "-2..+5V"),
-    "J1030": ("IN3", "-2..+5V"),
     "J1040": ("IN4", "-2..+5V", "NOT ZCU102 J4"),
     "J1050": ("IN5", "-2..+5V", "NOT ZCU102 J4"),
     "J1060": ("IN6", "-2..+5V", "NOT ZCU102 J4"),
@@ -44,7 +49,7 @@ JACKS = {
 import floorplan as _F      # (D+2: the two hand places moved with the block east of the band)
 AT = {"J350": (_F.bx(107.93), 34.6, 90), "J1400": (_F.bx(106.85), 43.8, 90)}
 # what the generator wrote before these: removed from a routed board before relabelling
-OLD = {"TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
+OLD = {"IN3", "TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
@@ -70,9 +75,9 @@ def _overlap(r, R):
     return s
 
 
-def place(board, pcbnew, outline):
+def place(board, pcbnew, outline, voids=()):
     """Add each connector's label to the board; return [(ref, x, y, angle, text, cost, pads, big bodies, w, h)] and
-    ("hidden", n). outline = (x0, y0, x1, y1) in mm. Plain Python: it runs inside KiCad's own interpreter (no numpy)."""
+    ("hidden", n). outline = (x0, y0, x1, y1) in mm; voids = rectangles inside it that are not board (rev C, beside the tongue). Plain Python: it runs inside KiCad's own interpreter (no numpy)."""
     mm, P = pcbnew.ToMM, lambda x, y: pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))
 
     def box(bb, grow=0.0):
@@ -169,7 +174,7 @@ def place(board, pcbnew, outline):
                 x = a[0] - R
                 while x <= a[2] + R + 1e-9:
                     c = (x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2)
-                    if c[0] >= x0b + EDGE and c[1] >= y0b + EDGE and c[2] <= x1b - EDGE and c[3] <= y1b - EDGE:
+                    if c[0] >= x0b + EDGE and c[1] >= y0b + EDGE and c[2] <= x1b - EDGE and c[3] <= y1b - EDGE and not _overlap([c[0] - EDGE, c[1] - EDGE, c[2] + EDGE, c[3] + EDGE], voids):
                         d_own = gap(c, a)
                         cost = 8.0 * max(d_own - 0.3, 0.0) + (0.5 if ang else 0.0)
                         if best is None or cost < best[0]:

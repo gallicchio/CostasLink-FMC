@@ -120,7 +120,7 @@ def main():
     import jack_labels as JL
     old = JL.remove_old(board, pcbnew)
     back = JL.name_to_back(board, pcbnew, BI.NAME + " rev")
-    placed = JL.place(board, pcbnew, (0.0, 0.0, F.L, F.W))
+    placed = JL.place(board, pcbnew, (0.0, 0.0, F.TONGUE_X, F.W), F.VOIDS)
     hidden = [r[1] for r in placed if r[0] == "hidden"]
     data = json.load(open(os.path.join(ROOT, "build", "board_input.json")))["parts"]
     values = []

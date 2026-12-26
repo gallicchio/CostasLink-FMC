@@ -5,7 +5,7 @@ missing or out of the form's order, a remark longer than the box's 200 character
 in the zip. (That file is a copy of ai-pcb-design/tools/order_form/: change it there first.)
 
     IMPEDANCE_TABLE.txt      goes into the Gerber zip: "Impedance Control: +-10%" asks for it
-    JACKS_BY_HAND.txt        for the person who buys and solders J1300 and J1350 (gen/board_info.py JACKS_BY_HAND)
+    JACKS_BY_HAND.txt        for the person who buys and solders the end-launch jacks (gen/board_info.py JACKS_BY_HAND)
 
 Sizes, counts and what stands past which edge come from the board file; docs/ORDER_NOTES.md says why each option is set.
 """
@@ -129,7 +129,7 @@ def impedance_table(B):
             "%d (%s)" % (ST.COPPER.index(layer) + 1, layer), kind, w, gap, REFERENCE[layer], z, mm, n))
     L += ["", "Only the nets counted here are controlled; other lines of the same widths are not.",
           "If your calculation asks for another width or gap, please ask before you change it: the lines were solved as drawn.",
-          "The pads of J1300 and J1350 and the open windows in the inner planes under them are solved too: please leave them as drawn."]
+          "The pads of J1300, J1350, J1615, J1616 and J1617 and the open windows in the inner planes under them are solved too: please leave them as drawn."]
     return "\n".join(L) + "\n"
 
 
