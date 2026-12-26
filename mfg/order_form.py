@@ -135,16 +135,15 @@ def impedance_table(B):
 
 def remarks(B):
     n, d = sum(B.vias.values()), min(B.vias)[1]
-    past = sorted((r for r, mm in B.out.get("right", []) if r not in B.jacks), key=lambda r: int(r[1:]))     # each is named
-    assert set(B.out) == {"right"} and past and set(B.jacks) < set(dict(B.out["right"])), B.out     # the long edges stay clear
+    # rev C's outline is a T: the end-launch jacks stand on two short edges, the board's own and the tongue's end, and nothing else passes an edge
+    assert set(B.out) == {"right"} and set(dict(B.out["right"])) < set(B.jacks), B.out                      # the long edges stay clear
     rails = "rails ONLY on the 2 LONG edges, by tabs, no V-cut (copper %.1f mm in). X-ray J101 (bottom)." % B.copper_in
     pcb = ("Fill and cap ALL %d vias of %g mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the "
-           "right short edge on purpose. Finished thickness there %.2f-%.2f mm." % (n, d, THICK[0], THICK[1]))
+           "right short edges (a T) on purpose. Finished thickness there %.2f-%.2f mm." % (n, d, THICK[0], THICK[1]))
     if by_hand():
-        asm = "%s (right short edge): fit nothing, no solder on their pads. %s pass that edge: %s" % (
-            ", ".join(B.jacks), ", ".join(past), rails)
+        asm = "%s: fit nothing, no solder on their pads. %s" % (", ".join(B.jacks), rails[0].upper() + rails[1:])
     else:
-        asm = "%s: SMAs on the right short edge, solder top AND bottom. %s pass it too: %s" % (", ".join(B.jacks), ", ".join(past), rails)
+        asm = "%s: edge SMAs, right side, solder top AND bottom. %s" % (", ".join(B.jacks), rails[0].upper() + rails[1:])
     assert max(len(pcb), len(asm)) <= 200, (len(pcb), len(asm))
     return pcb, asm
 
@@ -246,9 +245,9 @@ def after(B, codes, assembled, top):
         LG.EDGE_CLEAR, to, ST.COPPER.index(k) + 1) for k, to in LG.STRIP_TO.items())
     t += wrap("5. The production file, before confirming it. Stop unless: all %d holes of %g mm are among the filled ones; the pads of %s "
               "still reach the edge%s; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are still %g mm wide." % (
-                  sum(B.vias.values()), min(B.vias)[1], " and ".join(B.jacks), strip, NC.RF_W))
-    t += wrap("   For the rails, if they ask: past the right short edge stand %s. Copper stands %.2f mm in from the long edges." % (
-        ", ".join("%s by %.1f mm" % q for q in sorted(B.out["right"], key=lambda q: int(q[0][1:])) if q[0] not in B.jacks), B.copper_in))
+                  sum(B.vias.values()), min(B.vias)[1], ", ".join(B.jacks), strip, NC.RF_W))
+    t += wrap("   For the rails, if they ask: the long edges run 168 mm, up to where the board narrows to its tongue; no part passes any edge but the "
+              "edge jacks. Copper stands %.2f mm in from the long edges." % B.copper_in)
     n = sum(B.vias.values()) + sum(B.pad_holes.values())
     t += wrap("6. The cart: %d drilled holes, %.0f thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there." % (
         n, n / (B.w * B.h * 1e-6) / 1000))
@@ -260,7 +259,7 @@ def jacks_by_hand(B, assembled):
     work: judgement."""
     P = lambda t: textwrap.wrap(t, 118, subsequent_indent="   ")        # noqa: E731
     n = len(B.jacks)
-    L = ["%s rev %s: THE %d ANTENNA JACKS OF A BOARD (%s), BOUGHT AND SOLDERED BY HAND" % (BI.NAME, BI.REV, n, " and ".join(B.jacks)), "", "BUY"]
+    L = ["%s rev %s: THE %d ANTENNA JACKS OF A BOARD (%s), BOUGHT AND SOLDERED BY HAND" % (BI.NAME, BI.REV, n, ", ".join(B.jacks)), "", "BUY"]
     L += P("- Amphenol RF 132322: SMA end-launch jack, 0.250 inch square flange, for a 0.062 inch board, gold on brass. The number is "
            "complete as it stands. Nothing else fits for certain: the pads and the planes under them were solved for this one.")
     L += P("- %d for %d boards, and 2 more for accidents: %d." % (n * assembled, assembled, n * assembled + 2))
@@ -277,5 +276,5 @@ def jacks_by_hand(B, assembled):
     L += P("4. The centre pin last, with little solder: a thin fillet along the pin. A blob there is capacitance; the gap to the ground beside "
            "it is %.2f mm." % LG.GAP_PAD)
     L += ["", "AFTER"]
-    L += P("- An ohmmeter from the pin to the shell: no short at either jack. All five joints whole under a magnifier.")
+    L += P("- An ohmmeter from the pin to the shell: no short at any jack. All five joints whole under a magnifier.")
     return "\n".join(L) + "\n"
