@@ -129,7 +129,7 @@ def ldo94(n, x, y, en_port=None, bead=None):
         tag(xi + G, en[1], netof(ref, "EN_UV"), up=False, size=0.7)
     pg = xy(u, "PG")
     W(pg, (pg[0] - 3 * G, pg[1]))
-    port(pg[0] - 3 * G, pg[1], "RAILS_PG", face="left", shape="output", size=1.0)
+    port(pg[0] - 3 * G, pg[1], netof(ref, "PG"), face="left", shape="output", size=1.0)
     o1, o2, sn, fb = xy(u, "9"), xy(u, "10"), xy(u, "8"), xy(u, "FB_PG")
     xb = o1[0] + G
     W(o1, (xb, o1[1]))
@@ -230,6 +230,7 @@ def draw(c):
     tag(kk[0] + 2 * G, kk[1], "JACK_IN")
     down("D351", kk[0] + 4 * G, kk[1], text="left")
     down("C350", kk[0] + 6 * G, kk[1])
+    down("C351", kk[0] + 10 * G, kk[1])
     W((kk[0] + 8 * G, kk[1]), (kk[0] + 8 * G, kk[1] - G))
     flag("JACK_IN", kk[0] + 8 * G, kk[1] - G)
     q = xy(fj, "OVLO")

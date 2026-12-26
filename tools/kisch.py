@@ -32,7 +32,8 @@ SCH_VERSION = "20250114"
 GRID = 1.27
 
 PAPER = {"A4": (297.0, 210.0), "A3": (420.0, 297.0),
-         "A2": (594.0, 420.0), "A1": (841.0, 594.0), "A0": (1189.0, 841.0)}
+         "A2": (594.0, 420.0), "A1": (841.0, 594.0), "A0": (1189.0, 841.0),
+         "TALL": (841.0, 1000.0)}       # a page of our own for a root sheet with thirteen boxes in one column (KiCad: "User")
 
 
 def uuid_for(*parts):
@@ -930,7 +931,7 @@ class Sch:
         return ("(kicad_sch (version %s) (generator \"eeschema\") (generator_version \"9.0\")\n"
                 "\t(uuid %s)\n\t(paper %s)\n\t(title_block\n%s\n\t)\n%s"
                 "\t(lib_symbols\n%s\n\t)\n%s\n%s\t(embedded_fonts no)\n)\n"
-                % (SCH_VERSION, q(self.uuid), q(self.paper), "\n".join(tb), "".join(l + "\n" for l in self.pre), libtxt, "\n".join(self.body), si))
+                % (SCH_VERSION, q(self.uuid), q(self.paper) if self.paper != "TALL" else "\"User\" %g %g" % PAPER["TALL"], "\n".join(tb), "".join(l + "\n" for l in self.pre), libtxt, "\n".join(self.body), si))
 
     def save(self, outdir, is_root=True):
         path = os.path.join(outdir, self.filename)

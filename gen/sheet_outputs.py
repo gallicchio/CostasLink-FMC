@@ -27,7 +27,7 @@ def channel(k, x, y):
     tag(bq[0] + 6 * G, bq[1], o + "_3V3", size=0.8)
     q = xy(dr, "IN-")
     W(q, (q[0] - 2 * G, q[1]))
-    port(q[0] - 2 * G, q[1], "TX_INH", face="left", shape="input", size=1.0)
+    port(q[0] - 2 * G, q[1], netof("U%d" % (b + 1), "IN-"), face="left", shape="input", size=1.0)
     decouple(dr, ["VDD"], ["C%d" % (b + 2), "C%d" % (b + 3)], side=+1)
     oh, ol = xy(dr, "OUTH"), xy(dr, "OUTL")
     xo = oh[0] + 2 * G
@@ -60,8 +60,8 @@ def draw(c):
           dx=-30.0, dy=2 * G)
     about(dr, "LMG1025-Q1, a low-side gate driver (7 A, 1.25 ns edges): it drives the 50 ohm cable directly.\n"
               "- OUTH and OUTL joined: a push-pull output.\n"
-              "- IN- is TX_INH: while the transmitter is inhibited the drivers' outputs are held low, whatever "
-              "the FPGA's lines do.\n"
+              "- IN- high holds the output low, whatever the FPGA's line does: OUT_INH for OUT0 to OUT3, one each for OUT4 and OUT5; "
+              "the expander U1203 lets them go (rev C: apart from the transmitter's enable).\n"
               "- 2 ohm in series and the cable's 50 ohm: about 4.8 V into a 50 ohm load at the far end, 5 V "
               "into an open (5 V rail, the driver's 0.3 ohm).\n"
               "- Each driver's edge charge comes from its own 1 uF and 100 nF and the rail's two 10 uF.",

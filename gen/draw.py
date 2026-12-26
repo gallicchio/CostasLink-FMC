@@ -44,6 +44,8 @@ import sheet_outputs                                                    # noqa: 
 import sheet_hk                                                         # noqa: E402
 import sheet_power                                                      # noqa: E402
 import sheet_fmc                                                        # noqa: E402
+import sheet_station                                                    # noqa: E402
+import sheet_radio                                                      # noqa: E402
 import sch_root                                                         # noqa: E402
 
 NAME = sch.NAME
@@ -62,10 +64,12 @@ ROOT_SAYS = {"fmc": "The carrier's connector: every signal and supply, and the i
              "outputs": "Six single-ended outputs: 5 V into 50 ohm in about a nanosecond, on their own regulator.",
              "inputs": "Seven single-threshold inputs, 50 ohm or AC terminated, LVDS to the FPGA; three pairs join for LVDS.",
              "dac": "The comparators' thresholds and the modulator's carrier trims.",
+             "station": "The Si549 at 250 MHz, its buffer, the 125 MHz, the clean CLK and 1 PPS jacks.",
+             "radio": "Reference choice, the T/R switch and the mute, the tone, the watches, two more expanders.",
              "hk": "I2C expanders (LEDs, selects, the inputs' switches), the 16-channel telemetry ADC."}
 # The sheets drawn by hand (gen/sheet_*.py with gen/sch.py's toolbox): name -> module. Whatever part of the model
 # none of them draws is drawn the first way, block by block, by Drawer below, until its sheet is written.
-NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("inputs", sheet_inputs), ("outputs", sheet_outputs), ("hk", sheet_hk)])
+NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("inputs", sheet_inputs), ("outputs", sheet_outputs), ("hk", sheet_hk), ("station", sheet_station), ("radio", sheet_radio)])
 
 
 TITLES = {"fmc": "the FMC connector and the identity EEPROM", "power": "power: every rail from the 12 V bus",
@@ -98,7 +102,7 @@ class Drawer:
         paper = PAPER.get(block, paper)
         self.c, self.block = c, block
         self.s = kisch.Sch(NAME, block + ".kicad_sch", paper=paper,
-                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev="B", date=BI.DATE,
+                           title="%s: %s" % (NAME, TITLES.get(block, block)), rev=BI.REV, date=BI.DATE,
                            company="Jason Gallicchio with Claude",
                            comments=["Drawn by gen/draw.py from the model (gen/blocks.py): a view, not the source",
                                      "CERN-OHL-P-2.0"])
@@ -303,7 +307,7 @@ def main(only=None):
     powered = {inst.net.get(p.num) for inst in c.parts.values() for p in inst.type.pins if p.kind == PWR}
     sch.NEED = ({"GND"} | set(c.rails) | set(c.derived) | sch.FLAG_AS_RAIL | powered) - sourced - {None}
     for name, mod in NEW.items():                        # the sheets drawn by hand, first: they say which parts are theirs
-        s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
+        s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev=BI.REV,
                       date=BI.DATE, company="Jason Gallicchio with Claude",
                       comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source" % name,
                                 "CERN-OHL-P-2.0"])
@@ -314,7 +318,7 @@ def main(only=None):
             for r in [r for r, sh in sch.DRAWN.items() if sh == name]:
                 del sch.DRAWN[r]
             sch.FLIP |= flip
-            s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev="B",
+            s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev=BI.REV,
                           date=BI.DATE, company="Jason Gallicchio with Claude",
                           comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source"
                                     % name, "CERN-OHL-P-2.0"])
@@ -348,10 +352,12 @@ def main(only=None):
         for n, sh in s.to_hier({n for n, ss in cross.items() if b in ss}).items():
             shapes[(b, n)] = sh
     P = sch_root.plan(cross)
-    paper = next(p for p in ("A3", "A2", "A1", "A0")
+    if os.environ.get("ROOT_SIZE"):
+        print("root needs %.0f x %.0f mm" % (P["width"] + 25.4, P["height"] + 15))
+    paper = next(p for p in ("A3", "A2", "A1", "A0", "TALL")
                  if kisch.PAPER[p][0] >= P["width"] + 25.4 and kisch.PAPER[p][1] >= P["height"] + 15)
     root = kisch.Sch(NAME, NAME + ".kicad_sch", paper=paper, title=NAME + ": one low-latency radio link on an FMC card",
-                     rev="B", date=BI.DATE, company="Jason Gallicchio with Claude",
+                     rev=BI.REV, date=BI.DATE, company="Jason Gallicchio with Claude",
                      comments=["Drawn by gen/draw.py and gen/sch_root.py from the model: a view, not the source",
                                "CERN-OHL-P-2.0"])
     root.text(25.4, 25.4, NAME + ": the block diagram. Each box is a sheet; every signal two sheets share is a wire "

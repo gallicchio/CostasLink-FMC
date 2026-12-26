@@ -3,6 +3,7 @@
 attenuators' latch lines. The FPGA's side (VADJ) is on the left, the module's side (3.3 V) on the right."""
 from sch import *      # noqa: F401,F403
 import sch
+from sch_cells import run
 
 PAPER = "A3"
 TITLE = "where the FPGA's slow lines cross into the module"
@@ -37,6 +38,10 @@ def draw(c):
     for k in (1, 2, 6, 7):                                 # A1, A2, A6, A7 come from the connector
         a = xy(u, "A%d" % k)
         W(a, (a[0] - 4 * G, a[1]))
+        if k == 7:                                         # TX_ON: held low until the FPGA drives it, as the transmit enable
+            down("R408", a[0] - 4 * G, a[1], text="left")
+            W((a[0] - 4 * G, a[1]), (a[0] - 8 * G, a[1]))
+            a = (a[0] - 4 * G, a[1])
         port(a[0] - 4 * G, a[1], netof("U400", "A%d" % k), face="left", shape="input")
     for k in (3, 4, 5):                                    # A3..A5: the select address's old lines (D+2: the expander's)
         a = xy(u, "A%d" % k)
@@ -94,7 +99,7 @@ def draw(c):
         net = netof("U400", "B%d" % k)
         W(b, (b[0] + 8 * G, b[1]))
         port(b[0] + 8 * G, b[1], net, face="right", shape="output")
-        down("R404" if k == 7 else "R402", b[0] + 3 * G, b[1])
+        down("R409" if k == 7 else "R402", b[0] + 3 * G, b[1])
     finish(u)
     about(u, "SN74AXC8T245, an eight-bit level translator with two supplies.\n"
              "- What it is for: the FPGA's bank is at VADJ, whatever the carrier sets (1.8 V on most); the module's "
@@ -105,33 +110,42 @@ def draw(c):
              "leaves the chip would ring back through their thresholds (sim/slow_lines.py). At most 5 MHz;\n"
              "- - the select strobe (D+2: the three address lines come from the I2C expander on the housekeeping "
              "sheet, set before each strobe; A3 to A5 are grounded);\n"
-             "- - the loop hold and the transmit enable.\n"
+             "- - TX_ON (rev C: transmit or receive; the loop hold moved to an expander) and the transmit enable.\n"
              "- Nothing on the fast path passes through it: the fast lines are LVDS pairs straight to the "
              "connector.\n"
              "- OE is active low and is held off until the module's rails are good.\n"
              "- With a supply missing or OE high, the B pins are open: the 10 kohm resistors then hold the strobe, "
-             "the loop hold and the transmit enable low.", cols=64, dy=8 * G)
+             "TX_ON and the transmit enable low.", cols=64, dy=8 * G)
 
     decouple(d, ["VCC"], ["C403"], side=+1)
     grounds(d, ["GND"])
     # the selects
-    att = chip("U403", xy(d, "Y2")[0] + 14 * G, xy(d, "Y2")[1], pin="1A")
-    W(xy(d, "Y2"), xy(att, "1A"))
-    W(xy(d, "Y3"), xy(att, "2A"))
-    tag(xy(d, "Y2")[0] + 3 * G, xy(d, "Y2")[1], "SEL_ATT_RX_N")
-    tag(xy(d, "Y3")[0] + 3 * G, xy(d, "Y3")[1], "SEL_ATT_TX_N", up=False)
+    # (rev C) 100 ohm at each output: an edge of a nanosecond on a line of 100 to 200 mm
+    for i, pin in ((0, "Y0"), (1, "Y1"), (4, "Y4"), (5, "Y5"), (7, "Y7")):
+        run(d, pin, "s:R%d" % (410 + i))
+    att = chip("U403", xy(d, "Y2")[0] + 24 * G, xy(d, "Y2")[1], pin="1A")
+    for pin, r, q in (("Y2", "R412", "1A"), ("Y3", "R413", "2A")):
+        p = xy(d, pin)
+        W(p, (p[0] + 7 * G, p[1]))
+        e = ser(r, p[0] + 7 * G, p[1], lead=G)
+        W(e, xy(att, q))
+        tag(p[0] + G, p[1], netof("U402", pin), size=0.7)
+    tag(xy(d, "Y2")[0] + 14 * G, xy(d, "Y2")[1], "SEL_ATT_RX_N")
+    tag(xy(d, "Y3")[0] + 14 * G, xy(d, "Y3")[1], "SEL_ATT_TX_N")
     decouple(att, ["VCC"], ["C404"], side=+1)
     for pin in ("1Y", "2Y"):
-        q = xy(att, pin)
-        W(q, (q[0] + 4 * G, q[1]))
-        port(q[0] + 4 * G, q[1], netof("U403", pin), face="right", shape="output")
+        run(att, pin, "s:" + ("R418" if pin == "1Y" else "R419"))
     finish(att)
     about(att, "SN74LVC2G04, two inverters.\n"
                "- A PE43711 attenuator takes its serial word while its latch line LE is low and applies it on the "
                "rising edge: its LE is the decoder's select inverted, resting low.", cols=52)
-    adc = chip("U407", xy(d, "Y6")[0] + 14 * G, xy(d, "Y6")[1], pin="B", mirror="y")
-    W(xy(d, "Y6"), xy(adc, "B"))
-    tag(xy(d, "Y6")[0] + 3 * G, xy(d, "Y6")[1], "CS_ADC_M_N")
+    adc = chip("U407", xy(d, "Y6")[0] + 27 * G, xy(d, "Y6")[1], pin="B", mirror="y")
+    p = xy(d, "Y6")
+    W(p, (p[0] + 7 * G, p[1]))
+    e = ser("R416", p[0] + 7 * G, p[1], lead=G)
+    W(e, xy(adc, "B"))
+    tag(p[0] + G, p[1], netof("U402", "Y6"), size=0.7)
+    tag(p[0] + 14 * G, p[1], "CS_ADC_M_N")
     decouple(adc, ["VCCB"], ["C471"], side=-1, first=6 * G)
     decouple(adc, ["VCCA"], ["C470"], side=+1)
     qa = xy(adc, "A")

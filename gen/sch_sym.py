@@ -31,9 +31,9 @@ A["SN74AXC8T245"] = dict(
 A["SN74LVC138A"] = dict(
     w=20.32,
     left=["1", "2", "3", "6"] + gap(2) + ["4", "5"],
-    right=["15", "14"] + gap(3) + ["13", "12"] + gap(9) + ["11", "10"] + gap(3) + ["9"] + gap(9) + ["7"],
+    right=["15", N, N, "14", N, N, "13", N, N, "12"] + gap(6) + ["11", N, N, "10"] + gap(2) + ["9"] + gap(9) + ["7"],
     top=["16"], bottom=["8"])
-A["SN74LVC2G04"] = dict(w=15.24, left=["1", "3"], right=["6", "4"], top=["5"], bottom=["2"])
+A["SN74LVC2G04"] = dict(w=15.24, left=["1", N, N, "3"], right=["6", N, N, "4"], top=["5"], bottom=["2"])
 A["SN74LVC1G06"] = dict(w=15.24, left=["2"], right=["4", N, "1"], top=["5"], bottom=["3"])
 A["SN74LVC1G17-Q1"] = dict(w=15.24, left=["2"], right=["4", N, "1"], top=["5"], bottom=["3"])
 # SN74AXC1T45: A on the left, B on the right, each under its own supply; DIR under A
@@ -180,3 +180,23 @@ A["M24C02-W"] = dict(w=17.78, left=["6", "5", N, N, "1", N, N, "2", N, N, "3", N
 # the three oscillators: one row more, so that the value under the body clears the left pin's number
 for _v in ("25 MHz TCXO, TC32H4", "25 MHz VCXO, SX3V", "80 MHz 1.8 V"):
     A[_v] = dict(w=15.24, left=["1", N], right=["3", N], top=["4"], bottom=["2"])
+
+# ---- rev C (gen/blocks3.py) ---------------------------------------------------------------------------------------------
+A["SN74LVC1G34"] = dict(w=15.24, left=["2"], right=["4", N, "1"], top=["5"], bottom=["3"])
+A["SN74LVC1G08"] = dict(w=15.24, left=["1", N, "2"], right=[N, "4"], top=["5"], bottom=["3"])
+A["SN74LVC1G125"] = dict(w=15.24, left=["2", N, "1"], right=["4"], top=["5"], bottom=["3"])
+A["SN74LVC1G66"] = dict(w=15.24, left=["1", N, "4"], right=["2"], top=["5"], bottom=["3"])
+A["SN74LVC2G157"] = dict(w=17.78, left=["1", N, "2", N, "6", N, "7"], right=["5", N, "3"], top=["8"], bottom=["4"])
+A["LMK1D1204"] = dict(w=25.4, left=["6", N, "7"] + gap(6) + ["3", N, "4", N, "8"] + gap(6) + ["2"],
+                      right=["9"] + gap(4) + ["10"] + gap(4) + ["11"] + gap(4) + ["12"] + gap(3) + ["13", N, "14", N, "15", "16"], top=["5"],
+                      bottom=["1", "17"], bottom_x=[-2.54, 2.54])
+A["LMK00105"] = dict(w=30.48, left=["21"] + gap(1) + ["20"] + gap(2) + ["24", N, "22", N, "9", "10"], right=["3"] + gap(4) + ["5"] + gap(4) + ["13", N, "15", "17"],
+                     top=["2", "6", "14", "18", "8", "23"], bottom=["1", "4", "7", "11", "12", "16", "19", "25"])
+A["MC100EP52"] = dict(w=17.78, left=["1", N, "2"] + gap(2) + ["3", N, "4"], right=["7"] + gap(4) + ["6"], top=["8"], bottom=["5"])
+A["NB7L1008M"] = dict(w=25.4, left=["3"] + gap(4) + ["6"] + gap(4) + ["4", N, "5"], right=["31"] + gap(5) + ["30"] + gap(1) + [str(n) for n in (29, 28, 27, 26, 22, 21, 20, 19, 15, 14, 13, 12, 11, 10)],
+                      top=["1", "8", "9", "16", "18", "23", "25", "32"], bottom=["2", "7", "17", "24", "33"])
+A["Si549"] = dict(w=20.32, left=["8", N, "7", N, "2"], right=["4", N, "5", N, "1"], top=["6"], bottom=["3"])
+A["PCA9306"] = dict(w=20.32, left=["3"] + gap(4) + ["4"] + gap(4) + ["2"], right=["6"] + gap(4) + ["5"] + gap(4) + ["7", "8"], bottom=["1"])
+A["HMC8038"] = dict(w=22.86, left=["3"] + gap(3) + ["2", N, "5"], right=["9"] + gap(8) + ["12"], top=["1"],
+                    bottom=["10", "11", "17"], bottom_x=[-5.08, 0.0, 5.08], hide="nc", stack={"10": ["4", "6", "7", "8", "13", "14", "15", "16"]})
+A["TMP1075"] = dict(w=17.78, left=["1", "2"], right=["3", N, "7", "6", "5"], top=["8"], bottom=["4"])

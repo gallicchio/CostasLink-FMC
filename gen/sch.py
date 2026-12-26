@@ -191,6 +191,10 @@ def define(ptype):
             if n:
                 out.append(_pin(n, by[n].name, grid(x), yy, ang, 5.08, _etype(ptype, by[n], src)))
                 side_of[n] = side
+                for m in a.get("stack", {}).get(n, []):    # more pins on this pin's point, hidden (as _define_amp's)
+                    out.append('(pin passive line (at %.2f %.2f %d) (length 5.08) (hide yes) (name "%s" %s) (number "%s" %s))'
+                               % (grid(x), yy, ang, by[m].name, kisch._eff(1.02), m, kisch._eff(1.02)))
+                    side_of[m] = side
     _hidden_pins(out, a, by, hw, side_of)
     out.append(')')
     out += ['(embedded_fonts no)', ')']

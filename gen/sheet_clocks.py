@@ -5,6 +5,7 @@ mid-supply reference VMID. (The 1 pps comes in on a single-threshold input since
 from sch import *      # noqa: F401,F403
 import sch
 import sheet_inputs
+from sch_cells import orphans
 
 PAPER = "A1"
 TITLE = "references, the VCXO's loops"
@@ -31,11 +32,13 @@ def draw(c):
 
     # ---- the transmit reference -----------------------------------------------------------------------------------
     y1 = 101.6
-    sw = chip("U660", 254.0, y1, pin="B1")
-    b1, b2, a = xy(sw, "B1"), xy(sw, "B2"), xy(sw, "A")
+    # (rev C: the choice between them is on the radio sheet)
+    b1, b2, a = (snap(254.0), snap(y1)), (snap(254.0), snap(y1) + 12 * G), (snap(279.4), snap(y1) + 6 * G)
+    port(b1[0], b1[1], "TCXO_OUT", face="right", shape="output")
+    port(b2[0], b2[1], "REFIN_SQ", face="right", shape="output")
+    port(a[0], a[1], "REF_TX_SRC", face="left", shape="input")
     tc = chip("Y600", b1[0] - 8 * G, y1, pin="OUT")
     W(xy(tc, "OUT"), b1)
-    tag(b1[0] - 4 * G, y1, "TCXO_OUT", size=0.8)
     decouple(tc, ["VCC"], ["C600"], side=+1)
     finish(tc)
     about(tc, "25 MHz TCXO (0.5 ppm): the transmit reference at rest. Its enable pin is tied high.", cols=40,
@@ -43,7 +46,6 @@ def draw(c):
     # REF IN (D+2, Prompt 83): the single-threshold input's circuit (sheet_inputs.tile), its LVDS into a receiver
     rcv = chip("U651", b2[0] - 22 * G, b2[1], pin="R")
     W(xy(rcv, "R"), b2)
-    tag(b2[0] - 6 * G, b2[1], "REFIN_SQ")
     decouple(rcv, ["VCC"], ["C656"], side=+1)
     finish(rcv)
     about(rcv, "SN65LVDT2, an LVDS receiver with its own 110 ohm: the comparator's pair to 3.3 V CMOS for the "
@@ -51,30 +53,24 @@ def draw(c):
     u = sheet_inputs.tile(650, "REFIN", 40.64, 190.5, "U652", 1)
     sheet_inputs.spare_unit("U652", 40.64 + 30 * G, 190.5 + 33 * G)
     sheet_inputs.amp_power("U652", ("C657", "C658"), 40.64 + 66 * G, 190.5 + 30 * G)
-    about(u, "REF IN: a 10 MHz to 50 MHz reference on SMA, through the same circuit as the seven single-threshold "
-             "inputs (the inputs sheet): 50 ohm (TERM_REFIN high, at rest) for a GPSDO's sine, threshold near 0 V; "
+    about(u, "REF IN: a 10 to 125 MHz reference on SMA, through the circuit of the seven single-threshold inputs (the inputs "
+             "sheet), but with the whole voltage at the comparator (rev C): 50 ohm (TERM_REFIN high, at rest) for a GPSDO's sine, threshold near 0 V; "
              "AC terminated for a 3.3 V CMOS square from a source that wants no DC load, threshold at the middle "
              "of its swing. A comparator with its threshold at the crossing takes weaker sines than rev B's Schmitt "
              "squarer and any logic family.", cols=50, dy=2 * G)
-    decouple(sw, ["VCC"], ["C660"], side=+1)
-    s = xy(sw, "S")
-    W(s, (s[0], s[1] + 4 * G))
-    port(s[0], s[1] + 4 * G, "REF_SEL", face="down", shape="input", size=1.0)
-    W((s[0], s[1] + 2 * G), (s[0] - 4 * G, s[1] + 2 * G))
-    down("R660", s[0] - 4 * G, s[1] + 2 * G, drop=0.0, text="left")
-    about(sw, "SN74LVC1G3157, an SPDT analog switch: the transmit reference is the TCXO (REF_SEL low, at rest) "
-              "or REF IN (high, from the expander).", cols=44, dy=10 * G)
+    orphans(["R660", "R404"], 200.0, 60.0, pitch=26 * G)
     # REF_TX_SRC: to the transmit synthesizer, to REF OUT, to the clock buffer
     n_src = (a[0] + 4 * G, a[1])
     W(a, n_src)
     e = ser("R661", n_src[0], a[1], lead=2 * G)
     W(e, (e[0] + 2 * G, e[1]))
     port(e[0] + 2 * G, e[1], "REF_TX", face="right", shape="output")
-    tag(n_src[0] - 2 * G, a[1], "REF_TX_SRC", size=0.9)
     y_ro, y_c0 = a[1] + 22 * G, a[1] + 40 * G
     W(n_src, (n_src[0], y_c0))
-    ro = chip("U670", n_src[0] + 4 * G, y_ro, pin="A")
-    W((n_src[0], y_ro), xy(ro, "A"))
+    ro = chip("U670", n_src[0] + 14 * G, y_ro, pin="A")
+    q = xy(ro, "A")
+    W(q, (q[0] - 2 * G, q[1]))
+    port(q[0] - 2 * G, q[1], "REFOUT_SRC", face="left", shape="input")
     decouple(ro, ["VCC"], ["C670"], side=+1)
     q = xy(ro, "Y")
     e = ser("R670", q[0], q[1], lead=2 * G)
@@ -83,9 +79,8 @@ def draw(c):
     pj = jack("J670", e[0] + 8 * G, e[1], face="left")
     W(e, pj)
     finish(ro)
-    finish(sw)
-    about(ro, "REF OUT: the transmit reference again, through its own buffer and 33 ohm into the cable "
-              "(3.3 V CMOS).", cols=40, dy=2 * G)
+    about(ro, "REF OUT: TCXO, REF IN, VCXO or 125 MHz (the radio sheet), through its own buffer and 33 ohm into the "
+              "cable (3.3 V CMOS).", cols=40, dy=2 * G)
 
     # ---- the carrier's clock: the clock buffer between the two reference rows ------------------------------------------
     cb = chip("U640", 584.2, y_c0, pin="INP0")
@@ -235,8 +230,11 @@ def draw(c):
     q = xy(vc, "OUT")
     n_x = (q[0] + 4 * G, q[1])
     W(q, n_x)
-    tag(q[0] + 2 * G, q[1], "VCXO_OUT")
-    e = ser("R611", n_x[0], n_x[1], lead=2 * G)
+    W(n_x, (n_x[0] + 2 * G, n_x[1]))
+    port(n_x[0] + 2 * G, n_x[1], "VCXO_OUT", face="right", shape="output")
+    r0 = (n_x[0] + 4 * G, n_x[1] + 6 * G)
+    port(r0[0], r0[1], "REF_RX_SRC", face="left", shape="input")
+    e = ser("R611", r0[0], r0[1], lead=2 * G)
     W(e, (e[0] + 2 * G, e[1]))
     port(e[0] + 2 * G, e[1], "REF_RX", face="right", shape="output")
     finish(vc)

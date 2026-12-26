@@ -6,6 +6,7 @@ left to right."""
 from sch import *      # noqa: F401,F403
 from sch_blocks import gain_block, synthesizer, mast_feed, log_detector, bead_feed
 import sch
+from sch_cells import run, orphans
 
 PAPER = "A1"
 TITLE = "the transmitter: FPGA to antenna"
@@ -69,25 +70,19 @@ def drive(mod):
 
 
 def tx_inhibit(mod):
-    """The modulator's output disable (on its bottom edge, at the right): the FPGA's TX_EN inverted by an open
-    drain, pulled up to 5 V; the inverter drawn mirrored to the right of the pin, under the modulator."""
+    """The modulator's output disable, from the mute's gates (the radio sheet), and the enable of OUT0 to OUT3."""
     d = xy(mod, "DSOP")
-    u = chip("U795", d[0] + 16 * G, d[1] + 16 * G, pin="Y", mirror="y")
-    y = xy(u, "Y")
-    W(y, (d[0], y[1]), d)
-    up("R795", d[0] + 6 * G, y[1], rise=2 * G, text="right")
-    tag(d[0] + 2 * G, y[1], "TX_INH", size=0.9)
-    W((d[0], y[1]), (d[0], y[1] + 6 * G))
-    port(d[0], y[1] + 6 * G, "TX_INH", face="down", shape="output", size=1.0)
-    a = xy(u, "A")
-    W(a, (a[0] + 4 * G, a[1]))
-    port(a[0] + 4 * G, a[1], "TX_EN", face="right", shape="input")
+    W(d, (d[0], d[1] + 6 * G))
+    port(d[0], d[1] + 6 * G, "TX_MUTE", face="down", shape="input", size=1.0)
+    u = chip("U795", d[0] + 30 * G, d[1] + 18 * G, pin="Y")
+    run(u, "A", "_ _ _ d:R796")
+    run(u, "Y", "u:R795")
     decouple(u, ["VCC"], ["C795"], side=+1)
     finish(u)
-    about(u, "SN74LVC1G06, an inverter with an open-drain output: TX_INH.\n"
-             "- TX_EN low (the FPGA not transmitting, or the translator off): TX_INH is pulled to 5 V, the "
-             "modulator's output is off (DSOP high: about 40 dB less) and the four trigger drivers are held off.\n"
-             "- TX_EN high pulls TX_INH low: the modulator transmits.", cols=50, dy=G)
+    about(u, "SN74LVC1G06, an inverter with an open-drain output: OUT0 to OUT3 are held off until the expander's OUT_EN is high (rev C: no longer "
+             "by the transmit enable, so a clock on an output does not stop with the transmitter).", cols=50, dy=3 * G)
+    orphans(["R1390", "R1391"], 60.0, 500.0, pitch=26 * G)
+    note(60.0, 510.0, "OV_MAST: both antenna feeds' eFuses lock out above 17.2 V at the DC jack, as the jack's own (402k over 30.1k).", cols=50)
 
 
 def draw(c):
@@ -122,7 +117,7 @@ def draw(c):
                "each a 4-bit level from the FPGA, the carrier's phase and amplitude follow the FPGA's word with "
                "nothing clocked in between: the transmit half of the turnaround is copper and this chip.\n"
                "- The -05 version wants its baseband inputs biased at 0.5 V; the drive network sets that.\n"
-               "- DSOP high turns the output off (TX_INH).", cols=58, dy=6 * G)
+               "- DSOP high turns the output off (TX_MUTE, from the radio sheet).", cols=58, dy=6 * G)
 
     # ---- the RF chain ----------------------------------------------------------------------------------------------------
     rf = xy(mod, "RFOUT")

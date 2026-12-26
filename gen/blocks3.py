@@ -149,7 +149,7 @@ def references(c):
     """Four sources for the transmit synthesizer and, chosen apart, for REF OUT: TCXO (rest), REF IN, VCXO, 125 MHz. Two for
     the receive synthesizer: VCXO (rest), 125 MHz. Gates with drive, a set for each destination: no path joins two
     sources. A source not in use is stopped where it is made (a leak is multiplied by 210 to 232 in the synthesizer)."""
-    c.block = "references"
+    c.block = "radio"
     c.add("U1600", lib.ic("sn74lvc1g125"), OE="VCXO_B_EN_N", A="VCXO_OUT", Y="VCXO_B", VCC="3V3_PLL_RX", GND="GND")
     c.two("C1600", C("100n"), "3V3_PLL_RX", "GND")
     c.two("R1600", R("10k"), "3V3_D", "VCXO_B_EN_N")               # off at rest: the VCXO then leaves its corner nowhere new
@@ -169,7 +169,7 @@ def references(c):
 def transmit_receive(c):
     """TX_ON from the FPGA counts only while the expander's TR_ARM is set. TX_GO, both together, throws the switch between
     three jacks of its own; the modulator is muted unless TX_GO and TX_EN are both high."""
-    c.block = "tr"
+    c.block = "radio"
     c.add("U1610", lib.ic("sn74lvc1g08"), A="TX_ON_M", B="TR_ARM", Y="TX_GO", VCC="3V3_D", GND="GND")
     c.add("U1611", lib.ic("sn74lvc1g08"), A="TX_EN", B="TX_GO", Y="TX_RUN", VCC="3V3_D", GND="GND")
     # open drain onto the modulator's own 5 V, as rev B's: muted too while the logic rail is off. 1 kohm: 10 ns with some 10 pF
@@ -190,7 +190,7 @@ def transmit_receive(c):
 
 def output_enables(c):
     """OUT4 and OUT5 enable apart: at 125 MHz a 5 V driver would lose some 0.8 W, and the clean CLK jack shares OUT4's line."""
-    c.block = "outputs"
+    c.block = "radio"
     for i, k in enumerate((4, 5)):
         u = 1620 + i
         c.add("U%d" % u, lib.ic("sn74lvc1g06"), A="OUT%d_EN" % k, Y="OUT%d_INH" % k, VCC="3V3_D", GND="GND", NC=None)
@@ -203,7 +203,7 @@ def output_enables(c):
 def watches(c):
     """The new jacks looked at by an FPGA input: CLK or PPS over a switch at the jack to IN3, OUT0 over a resistor and a
     switch at its jack to IN2. IN2 and IN3 are used for one or the other, a jack or a watch."""
-    c.block = "watch"
+    c.block = "radio"
     for i, (n, en) in enumerate((("CLK", "W_CLK_EN"), ("PPS", "W_PPS_EN"))):
         u = 1630 + i
         c.add("U%d" % u, lib.ic("sn74lvc1g66"), A=n + "_JACK", B="W_IN3", C=en, VCC="3V3_D", GND="GND")
@@ -228,7 +228,7 @@ def tone(c):
     """The switched injection at the receive end (always fitted: the self-test passes it), and the calibration tone: the
     250 MHz through a CML gate with 45 ps edges, a 25 dB pad, and the switch. Its lines at 5.25 and 5.75 GHz are the
     21st and 23rd multiples. The gate runs from a supply of its own, off when no tone is wanted."""
-    c.block = "tone"
+    c.block = "radio"
     # 1 kohm to ground, not 4.7: the switch reads up to 0.2 V as low, and the expander pulls up with 100 uA
     c.add("U1680", lib.ic("sky13370"), RFC="INJ_C", RF1="INJ_ST", RF2="INJ_TONE", V1="INJ_V1", V2="INJ_V2", GND="GND")
     for i, n in enumerate(("INJ_V1", "INJ_V2")):
@@ -259,7 +259,7 @@ def tone(c):
 def control(c):
     """Two more expanders on the housekeeping bus, at 0x23 (only a rev C has one there) and 0x24, and two thermometers that can
     be read while the carrier loop holds the serial bus."""
-    c.block = "control"
+    c.block = "radio"
     ports = {"U1203": ("3V3_D", "3V3_D", "GND", ["ST_EN", "TONE_EN", "ST_SEL", "DIV125_OE", "CLK_OE", "PPS_OE", "TX_ST", "TX_GRP",
                                                  "RO_SEL", "RO_ST", "RO_GRP", "RXREF_SEL", "TR_ARM", "OUT_EN", "OUT4_EN", "OUT5_EN"]),
              "U1204": ("GND", "GND", "3V3_D", ["INJ_V1", "INJ_V2", "W_CLK_EN", "W_PPS_EN", "LOOP0_EN_N", "VCXO_B_EN_N", "PG_ST", "PG_TONE"]

@@ -47,7 +47,7 @@ def rf_chain(y):
     # the self-test line arrives here through 1 kohm
     st = up("R801", n_in[0], y, rise=2 * G, end=False, text="left")
     W(st, (st[0], st[1] - G))
-    port(st[0], st[1] - G, "ST_LINE", face="up", shape="input", size=1.0)
+    port(st[0], st[1] - G, "INJ_LINE", face="up", shape="input", size=1.0)
     u1, o1 = gain_block("U810", n_in, 6 * G, "L810", "R810", ["C810", "C811"], ["C812"],
                         "PMA3-83LN+, a low-noise gain block (0.4 to 8 GHz, matched to 50 ohm inside).\n"
                         "- The first stage: its noise figure is the receiver's.\n"
