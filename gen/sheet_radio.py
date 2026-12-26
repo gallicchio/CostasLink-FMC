@@ -90,11 +90,11 @@ def draw(c):
     a, b = xy(u, "VT"), xy(u, "VREFAC")
     W(a, (a[0] - G, a[1]), (a[0] - G, b[1]))
     run(u, "VREFAC", "d:C1672")
-    run(u, "Q0+", "u:R1670 s:C1676 d:R1672 s:R1673 d:R1674")
-    run(u, "Q0-", "u:R1671")
+    run(u, "Q0+", "s:C1676 d:R1672 s:R1673 d:R1674")
+    run(u, "Q0-")
     finish(u, size=1.0)
-    about(u, "NB7L1008M, a CML buffer with 45 ps edges (typical): the 250 MHz square wave's 21st and 23rd multiples are 5.25 and 5.75 GHz, about "
-             "-30 dBm before the pad (computed). 51, 402 and 51 ohm take 25 dB off.", cols=56, dy=4 * G)
+    about(u, "NB7L1008, an ECL buffer with 50 ps edges (typical): the 250 MHz square wave's 21st and 23rd multiples are 5.25 and 5.75 GHz, about "
+             "-27 and -29 dBm before the pad (computed). 51, 402 and 51 ohm take 25 dB off.", cols=56, dy=4 * G)
     u = chip("U1680", 660.4, 342.9)
     run(u, "RFC", "s:C1680")
     run(u, "RF1", "s:C1681")
@@ -102,7 +102,7 @@ def draw(c):
     finish(u, size=1.0)
     about(u, "SKY13370, always fitted: the self-test's line (V1 high) or the tone (V2 high), and neither at rest. The line's end sits at the "
              "receiver, not across the board.", cols=44, dy=5 * G)
-    orphans(["R1680", "R1681"], 640.0, 414.0, pitch=22 * G)
+    orphans(["R1670", "R1671", "R1680", "R1681"], 640.0, 414.0, pitch=22 * G)
 
     # ---- the outputs' enables, the watches ----------------------------------------------------------------------------------------------
     heading(40.0, 457.2, "The enables of OUT4 and OUT5; the jacks looked at by FPGA inputs")

@@ -12122,7 +12122,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "NB7L1008M"
+	(symbol "NB7L1008"
 		(pin_names
 			(offset 0.762)
 		)
@@ -12137,7 +12137,7 @@
 				)
 			)
 		)
-		(property "Value" "NB7L1008M"
+		(property "Value" "NB7L1008"
 			(at 0 -38.10 0)
 			(effects
 				(font
@@ -12172,7 +12172,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "NB7L1008M_0_1"
+		(symbol "NB7L1008_0_1"
 			(rectangle
 				(start -12.70 31.75)
 				(end 12.70 -31.75)
@@ -12185,7 +12185,7 @@
 				)
 			)
 		)
-		(symbol "NB7L1008M_1_1"
+		(symbol "NB7L1008_1_1"
 			(pin input line
 				(at -17.78 24.13 0)
 				(length 5.08)

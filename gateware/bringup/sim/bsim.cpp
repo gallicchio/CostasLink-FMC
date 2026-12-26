@@ -2,10 +2,10 @@
 //
 // It reads commands on its standard input. A line goes to the board program as sw/clfmc.py would send it over ssh; a line that begins with "!" is the simulator's:
 //   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), ref_in (Hz at REF IN),
-//                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo, kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
+//                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
 //   ! v NET              a net's voltage                                  ! run US              time passes and nobody feeds the watchdog
-//   ! get NAME           tx_hz tx_dbm lo_hz vcxo_hz beat_hz att_tx att_rx code writes time theta tx_on pa
+//   ! get NAME           tx_hz tx_dbm lo_hz vcxo_hz beat_hz att_tx att_rx code writes time theta tx_on pa tr (1: the T/R switch at transmit) ref_tx ref_rx ref_out st_hz gbt tone_hz
 //   ! log                what the board, the bus or the gateware did against a rule since the last time, "none" if nothing      ! leave
 //
 // Time stands still between commands. The clocks are true: 100 MHz registers, 80 MHz converter, and so is the serial bus. What takes milliseconds on the board
@@ -31,7 +31,7 @@ static io_state io = {0};
 static int owe_b = 0, owe_r = 0, edges_other = 0;
 struct Pin { int p = -1, n = -1; };
 static std::map<std::string, Pin> fmc;
-static Pin line_pin[16], tx_pin[8], out_pin[6], sclk, mosi, miso, strobe, hold, txen, dco, refc;
+static Pin line_pin[16], tx_pin[8], out_pin[6], sclk, mosi, miso, strobe, txon, txen, dco, refc;
 static double jack_v[7]; static int cable_[7];                          // volts at IN0..6 (NAN: open), and the output a cable brings there (-1: none)
 static int in_jack[7], out_jack[7], refin_jack;
 
@@ -48,17 +48,17 @@ static void jacks() {                                                   // a vol
 }
 static uint32_t seen = ~0u; static int seen_i2c = -1;
 static void lines(bool force = false) {                                 // the connector's lines, when one moved
-    uint32_t w = (uint32_t)(v->spi_sclk | v->spi_mosi << 1 | v->spi_mosi_oe << 2 | v->cs_strobe << 3 | v->loop_hold << 4 | v->tx_enable << 5 | v->out << 6 | v->txi << 12 | v->txq << 16);
+    uint32_t w = (uint32_t)(v->spi_sclk | v->spi_mosi << 1 | v->spi_mosi_oe << 2 | v->cs_strobe << 3 | v->tx_on << 4 | v->tx_enable << 5 | v->out << 6 | v->txi << 12 | v->txq << 16);
     if (force || w != seen) {
         uint32_t d = force ? ~0u : w ^ seen; seen = w;
-        drive(sclk, v->spi_sclk); drive(strobe, v->cs_strobe); drive(hold, v->loop_hold); drive(txen, v->tx_enable);
+        drive(sclk, v->spi_sclk); drive(strobe, v->cs_strobe); drive(txon, v->tx_on); drive(txen, v->tx_enable);
         b.host_drives_mosi = v->spi_mosi_oe;
         if (v->spi_mosi_oe) drive(mosi, v->spi_mosi); else if (!b.adc.answering) b.out(mosi.p, Board::Z, 0);
         if (d >> 6) { for (int k = 0; k < 6; k++) drive(out_pin[k], v->out >> k & 1); for (int k = 0; k < 4; k++) { drive(tx_pin[k], v->txi >> k & 1); drive(tx_pin[4 + k], v->txq >> k & 1); } }
         b.settle();
         static const char *watch = getenv("BSIM_WATCH");                // nets to print at every change of the lines, by name, with commas
         if (watch) { fprintf(stderr, "%.2f us", now_s * 1e6); std::stringstream ss(watch); std::string x; while (std::getline(ss, x, ',')) fprintf(stderr, " %s=%.2f", x.c_str(), b.volts(b.net(x))); fprintf(stderr, "\n"); }
-        if (d >> 5) { b.slow_parts(); jacks(); b.comparators(); }
+        if (d >> 4) { b.slow_parts(); jacks(); b.comparators(); }
     }
     double m = b.level(miso.p);
     v->spi_miso = !std::isnan(m) && m > 0.5 * b.aadj; v->spi_mosi_in = b.v_at(mosi.p) > 0.5 * b.aadj;
@@ -71,7 +71,7 @@ static void lines(bool force = false) {                                 // the c
 }
 static double ref_hz() {                                                // what the clock buffer U640 passes to REF_CLK
     if (b.V(b.P("U640", "VCC")) < 2 || b.P("U640", "OUTP0") != refc.p || b.P("U640", "OUTN0") != refc.n || b.stuck.count(refc.p) || b.stuck.count(refc.n)) return 0;
-    return b.v_at(b.n_clksel) > 1.2 ? b.f_vcxo * (b.V(b.net("3V3_PLL_RX")) > 3) : b.fref_tx;
+    return b.clk(b.P("U640", b.v_at(b.n_clksel) > 1.2 ? "INP1" : "INP0"));
 }
 static long ticks = 0; static int stuck_hi = 0;
 static void tick() {                                                    // one cycle of the register clock
@@ -157,9 +157,10 @@ int main(int argc, char **argv) {
     line_pin[8] = at("SGN_I");
     for (int k = 0; k < 7; k++) { line_pin[9 + k] = at("IN" + std::to_string(k)); in_jack[k] = b.net("IN" + std::to_string(k) + "_JACK"); jack_v[k] = NAN; cable_[k] = -1; }
     for (int k = 0; k < 6; k++) { out_pin[k] = at("OUT" + std::to_string(k)); out_jack[k] = b.net("OUT" + std::to_string(k) + "_JACK"); }
-    sclk = at("SPI_SCLK"); mosi = at("SPI_MOSI"); miso = at("SPI_MISO"); strobe = at("SPI_CS_STROBE"); hold = at("LOOP_HOLD"); txen = at("TX_ENABLE"); dco = at("ADC_DCO"); refc = at("REF_CLK");
+    sclk = at("SPI_SCLK"); mosi = at("SPI_MOSI"); miso = at("SPI_MISO"); strobe = at("SPI_CS_STROBE"); txon = at("TX_ON"); txen = at("TX_ENABLE"); dco = at("ADC_DCO"); refc = at("REF_CLK");
     for (int k = 0; k < 8; k++) {                                       // the data pins: which of the converter's bits arrives on each line of the connector
-        int n = at("ADC_D" + std::to_string(4 + k)).p; b.adc.bit[k] = -1;
+        b.adc.bit[k] = -1; if (!k) continue;                            // rev C has the top seven bits only; the gateware's lowest is a zero
+        int n = at("ADC_D" + std::to_string(4 + k)).p;
         for (int j = 0; j < 8; j++) if (b.P("U910", "D" + std::to_string(6 + j) + "A") == n) b.adc.bit[k] = j;
         if (b.stuck.count(n)) { b.adc.bit[k] = -1; stuck_hi |= (b.stuck[n] > 1) << k; }
     }
@@ -176,7 +177,7 @@ int main(int argc, char **argv) {
         std::stringstream s(l + 1); std::string op, n, x; s >> op >> n >> x; double y = atof(x.c_str());
         if (op == "set") {
             std::map<std::string, double *> m = {{"v12", &b.f12}, {"vaux", &b.faux}, {"v33", &b.f3}, {"vadj", &b.fadj}, {"jack", &b.jack}, {"far_dbm", &b.far_dbm}, {"far_hz", &b.far_hz}, {"ref_in", &b.ref_in},
-                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}};
+                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}};
             if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }
@@ -184,11 +185,12 @@ int main(int argc, char **argv) {
         else if (op == "v") printf("%.6g\n", b.volts(b.net(n)));
         else if (op == "run") { pass(atof(n.c_str()), false); printf("ok\n"); }
         else if (op == "get") {
-            double lo = b.rx && b.fref_rx > 0 && b.rx->f > 0 ? b.rx->f / b.fref_rx * b.f_vcxo : 0, car = b.st_path ? b.f_tx : b.far_hz;
+            double lo = b.rx && b.fref_rx > 0 && b.rx->f > 0 ? b.rx->f / b.fref_rx * (b.rx_vcxo ? b.f_vcxo : b.fref_rx) : 0, car = b.st_path ? b.f_tx : b.far_hz;
             std::map<std::string, double> m = {{"tx_hz", b.f_tx}, {"tx_dbm", b.tx_dbm}, {"lo_hz", b.f_lo > 0 ? lo : 0}, {"vcxo_hz", b.f_vcxo}, {"beat_hz", car - lo}, {"bb_i", b.tx_iq.real()}, {"bb_q", b.tx_iq.imag()}, {"att_tx", b.atx ? b.atx->db : -1}, {"att_rx", b.arx ? b.arx->db : -1},
-                {"code", b.vcd.code}, {"writes", b.vcd.writes}, {"time", now_s}, {"theta", std::arg(std::complex<double>(b.iamp - 0.003, b.qamp + 0.002))}, {"tx_on", b.tx_on}, {"pa", b.V(b.n_pa)}, {"rx_dbm", b.rx_dbm}};
+                {"code", b.vcd.code}, {"writes", b.vcd.writes}, {"time", now_s}, {"theta", std::arg(std::complex<double>(b.iamp - 0.003, b.qamp + 0.002))}, {"tx_on", b.tx_on}, {"tr", b.tr_tx}, {"tone_hz", b.tone_hz}, {"st_hz", b.st_hz}, {"ref_out", b.clk(b.net("REFOUT_DRV"))}, {"ref_tx", b.fref_tx}, {"ref_rx", b.fref_rx}, {"gbt", b.clk(b.net("GBTCLK_P"))}, {"pa", b.V(b.n_pa)}, {"rx_dbm", b.rx_dbm}};
             printf("%.12g\n", m.count(n) ? m[n] : NAN);
         } else if (op == "log") { if (b.log.empty()) printf("none"); const char *sep = ""; for (auto &e : b.log) { printf("%s%s (%d)", sep, e.first.c_str(), e.second); sep = "; "; } printf("\n"); b.log.clear(); }
+        else if (op == "clk") printf("%.9g\n", b.clk(b.net(n)));
         else if (op == "used") { const char *sep = ""; for (auto &e : b.used) { printf("%s%s", sep, e.c_str()); sep = ";"; } printf("\n"); }
         else if (op == "leave") { io_leave(&io); printf("ok\n"); }
         else printf("bad\n");

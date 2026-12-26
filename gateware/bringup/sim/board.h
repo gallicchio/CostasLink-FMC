@@ -84,12 +84,14 @@ struct Board {
             if (!q.count("1") || !q.count("2") || q.count("3")) continue;
             if (k == 'R' && isdigit(p.first[1])) add(net(q["1"]), net(q["2"]), ohms(p.second));
             if (k == 'L' || p.first.rfind("FB", 0) == 0) add(net(q["1"]), net(q["2"]), 0.05);
+            if (k == 'C' && isdigit(p.first[1])) { int a = net(q["1"]), b = net(q["2"]); if (name[(size_t)a] != "GND" && name[(size_t)b] != "GND") { caps[a].push_back(b); caps[b].push_back(a); } }
         }
         rail[(size_t)net("GND")] = 0;
         throw_dice();
         wire();
     }
     std::map<int, double> stuck;
+    std::map<int, std::vector<int>> caps;                    // what a clock passes and a level does not
 
     double level(int n, int from = -1, int depth = 0) {      // volts: a supply, a driven pin, or resistors to somewhere
         auto st = stuck.find(n);
@@ -270,6 +272,23 @@ struct Board {
                 for (const char *c : {"1", "2"}) { int vc = P(r, "VCC"), A = P(r, std::string(c) + "A"), Y = P(r, std::string(c) + "Y"); gates.push_back([=, this] { double u = V(vc); out(Y, u < 1.6 ? Z : in(A, u) ? LOW : HIGH, u); }); }
             } else if (v.rfind("SN74LVC1G06", 0) == 0) {
                 int vc = P(r, "VCC"), A = P(r, "A"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); out(Y, u < 1.6 ? Z : in(A, u) ? LOW : Z, u); });
+            } else if (v.rfind("SN74LVC1G08", 0) == 0) {
+                int vc = P(r, "VCC"), A = P(r, "A"), B = P(r, "B"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); bool a = u >= 1.6 && in(A, u), b_ = u >= 1.6 && in(B, u); out(Y, u < 1.6 ? Z : a && b_ ? HIGH : LOW, u); });
+            } else if (v.rfind("SN74LVC1G34", 0) == 0 && r.rfind("U15", 0) == 0) {       // the guards of the station's enables and the two flip-flops' data; the other 1G34 carry clocks (clk())
+                int vc = P(r, "VCC"), A = P(r, "A"), Y = P(r, "Y"); gates.push_back([=, this] { double u = V(vc); out(Y, u < 1.6 ? Z : in(A, u) ? HIGH : LOW, u); });
+            } else if (v.rfind("MC100EP52", 0) == 0 && P(r, "D+") != P(r, "Q-")) {         // a flip-flop with data. Its clock is 4 ns, shorter than anything here: the output is the data while there is a clock
+                int vc = P(r, "VCC"), D = P(r, "D+"), Dn = P(r, "D-"), Q = P(r, "Q+"), Qn = P(r, "Q-"), ck = P(r, "CLK+"); auto q = std::make_shared<bool>(false);
+                gates.push_back([=, this] {
+                    double u = V(vc); if (u < 3) { out(Q, Z, 0); out(Qn, Z, 0); return; }
+                    double d = v_at(D) - v_at(Dn);
+                    if (st_hz > 0) { if (std::fabs(d) < 0.15) note(r + ": its data are only " + std::to_string((int)(1000 * d)) + " mV apart"); if (std::max(v_at(D), v_at(Dn)) < 1.95) note(r + ": its data lie too low"); *q = d > 0; }
+                    (void)ck; out(Q, *q ? HIGH : LOW, 2.4); lo_of[(size_t)Q] = 1.6; out(Qn, *q ? LOW : HIGH, 2.4); lo_of[(size_t)Qn] = 1.6;
+                });
+            } else if (v.rfind("LMK00105", 0) == 0 && r != "U1535") {
+                int vc = P(r, "Vdd"), oe = P(r, "OE"), i = P(r, "CLKin"), j = P(r, "CLKin*"); std::vector<int> y; for (int k = 0; k < 5; k++) y.push_back(P(r, "CLKout" + std::to_string(k)));
+                gates.push_back([=, this] { double u = V(vc); bool on = u > 3 && v_at(oe) > 1.6; if (u > 3 && v_at(oe) > 0.4 && v_at(oe) < 1.6) note(r + ": its enable is at no level"); bool h = on && level(i) - level(j) > 0.1; for (int k : y) out(k, on ? h ? HIGH : LOW : Z, u); });
+            } else if (v.rfind("TMP1075", 0) == 0) {
+                Tmp e; e.vcc = P(r, "V+"); e.scl = P(r, "SCL"); e.sda = P(r, "SDA"); for (int k = 0; k < 3; k++) e.a[k] = P(r, "A" + std::to_string(k)); tmps.push_back(e);
             } else if (v.rfind("PE43711", 0) == 0) {
                 Att a; a.ref = r; a.vdd = P(r, "VDD"); a.le = P(r, "LE"); a.clk = P(r, "CLK"); a.si = P(r, "SI"); a.ps = P(r, "P/S"); atts.push_back(a);
             } else if (v.rfind("MAX2871", 0) == 0) {
@@ -296,14 +315,14 @@ struct Board {
             else if (v.rfind("LMG1025", 0) == 0) { Pulse q; q.ref = r; q.vdd = P(r, "VDD"); q.ip = P(r, "IN+"); q.im = P(r, "IN-"); q.o = P(r, "OUTH"); add(q.ip, net("GND"), 150e3); add(q.im, q.vdd, 150e3); pulses.push_back(q); }
         }
         memset(ee.m, 255, sizeof ee.m);
-        n_inh = net("TX_INH"); n_lsel = P("U630", "IN"); n_clksel = P("U640", "IN_SEL"); n_refsel = P("U660", "S"); n_dsop = P("U740", "DSOP"); n_v1 = P("U780", "V1"); n_v2 = P("U780", "V2");
+        n_inh = net("TX_INH"); n_lsel = P("U630", "IN"); n_clksel = P("U640", "IN_SEL"); n_dsop = P("U740", "DSOP"); n_v1 = P("U780", "V1"); n_v2 = P("U780", "V2");
         n_pa = net("8V0_PA"); n_scl = P("J101", "C30"); n_sda = P("J101", "C31"); n_hold = P("U638", "IN");
         { const char *d[4] = {"IHI", "ILO", "QHI", "QLO"}, *a[4] = {"VIN+A", "VIN-A", "VIN+B", "VIN-B"}; for (int k = 0; k < 4; k++) { n_dem[k] = P("U850", d[k]); n_ain[k] = P("U910", a[k]); rail[(size_t)n_dem[k]] = 0; } }
         { const char *q[4] = {"IBBP", "IBBN", "QBBP", "QBBN"}; for (int k = 0; k < 4; k++) n_bb[k] = P("U740", q[k]); }
         for (auto &p : value) if (p.second.rfind("PMA3-83", 0) == 0) amps[p.first] = P(p.first, pin[p.first].count("RF-OUT_&_VDD") ? "RF-OUT_&_VDD" : "RF-OUT_&_DC-IN");
         for (auto &p : value) if (p.second.rfind("THS4541", 0) == 0) { int o = P(p.first, "OUT+"), vs = P(p.first, "Vs+"), pd = P(p.first, "PD"); diffs.push_back({o, vs, pd}); }
         for (int k = 0; k < 2; k++) { n_rfa[k][0] = P(k ? "U520" : "U500", "RFOUTA_P"); n_rfa[k][1] = P(k ? "U520" : "U500", "RFOUTA_N"); }
-        n_im = across(P("U635", "-IN_A"), 49.9e3); n_ip = across(P("U635", "+IN_A"), 49.9e3); n_vcana = P("U635", "OUT_A"); n_com = P("U630", "COM"); n_no = P("U630", "NO"); st_loss = 20 * std::log10(1100 / (100 + between(net("ST_LINE"), net("RX_IN"))));
+        n_im = across(P("U635", "-IN_A"), 49.9e3); n_ip = across(P("U635", "+IN_A"), 49.9e3); n_vcana = P("U635", "OUT_A"); n_com = P("U630", "COM"); n_no = P("U630", "NO"); st_loss = 20 * std::log10(1100 / (100 + between(net("INJ_LINE"), net("RX_IN"))));
         if (value.count("R836")) {                            // the branch with the pad before the demodulator: a pi of R837, R836, R838 between 50 ohm
             double sh = between(net("RX_DEM"), net("GND")), a = 1 / (1 / 50.0 + 1 / sh), in = between(net("RX_G_PAD"), net("RX_DEM")) + a, b = 1 / (1 / in + 1 / sh);
             pad_loss = -20 * std::log10(2 * b / (b + 50) * a / in);
@@ -318,7 +337,7 @@ struct Board {
         for (auto &d : dacs) for (int k = 0; k < 8; k++) rail[(size_t)d.o[k]] = 0;
         if (vcd.there) rail[(size_t)vcd.out] = 0;
     }
-    int n_inh = 0, n_lsel = 0, n_clksel = 0, n_refsel = 0, n_dsop = 0, n_v1 = 0, n_v2 = 0, n_pa = 0, n_scl = 0, n_sda = 0, n_hold = 0;
+    int n_inh = 0, n_lsel = 0, n_clksel = 0, n_dsop = 0, n_v1 = 0, n_v2 = 0, n_pa = 0, n_scl = 0, n_sda = 0, n_hold = 0;
 
     // ---- the parts on the serial bus. Each looks at its own pins when something moved
     struct Att { std::string ref; int vdd, le, clk, si, ps; int c0 = 0, l0 = 0; uint8_t sr = 0; double db = 31.75; bool up = false; int written = 0; };
@@ -480,10 +499,13 @@ struct Board {
         if (net_ == host) return true;
         return buf.joined && ((q[0] == host && q[1] == net_) || (q[1] == host && q[0] == net_));
     }
+    struct Tmp { int vcc, scl, sda, a[3], ptr = 0, lo = 0; double c = 31; };
+    std::vector<Tmp> tmps; Tmp *dtmp = nullptr;
     int l_scl = 1, l_sda = 1, st = 0, nbit = 0, sh = 0, rw = 0, pull = 0, place = 0; Exp *dev = nullptr; bool dee = false;
     int i2c_starts = 0, i2c_naks = 0;
     bool dev_write(int k, uint8_t v) {
         if (dee) { if (k == 0) { ee.ptr = v; return true; } if (level(ee.wc) > 0.7 * V(ee.vcc)) return false; ee.m[ee.ptr] = v; ee.ptr = (ee.ptr & ~15) | ((ee.ptr + 1) & 15); ee.busy = t + 5e-3; return true; }
+        if (dtmp) { if (k == 0) { dtmp->ptr = v & 15; dtmp->lo = 0; } return true; }
         Exp &e = *dev;
         if (k == 0) { e.cmd = v & 7; if (!e.wide) e.cmd = v & 3; if (v > (e.wide ? 7 : 3)) note(e.ref + ": no register " + std::to_string(v)); return true; }
         int r = e.wide ? e.cmd >> 1 : e.cmd, b = e.wide ? e.cmd & 1 : 0;
@@ -493,6 +515,7 @@ struct Board {
     }
     uint8_t dev_read() {
         if (dee) { uint8_t v = ee.m[ee.ptr]; ee.ptr = (ee.ptr + 1) & 255; return v; }
+        if (dtmp) { int w = dtmp->ptr == 0 ? (int)std::lround(dtmp->c * 16) << 4 : dtmp->ptr == 15 ? 0x7500 : 0; dtmp->lo ^= 1; return (uint8_t)(dtmp->lo ? w >> 8 : w); }
         Exp &e = *dev; int r = e.wide ? e.cmd >> 1 : e.cmd, b = e.wide ? e.cmd & 1 : 0; uint8_t v = 0;
         if (r == 0) { for (int k = 0; k < 8; k++) { double x = level(e.p[8 * b + k]); v |= (uint8_t)((std::isnan(x) ? e.wide : x > 0.5 * V(e.vcc)) << k);   // the TCA9555 has 100 kohm to its supply on every pin, the TCA6408A nothing
                         } v ^= e.inv[b]; }
@@ -506,7 +529,7 @@ struct Board {
         buf.joined = buf.there && V(buf.vcc) > 2.2 && v_at(buf.en) > 1.2 && V(net("3V3_D")) > 2.5;
         if (buf.joined) for (int n : {buf.scl[0], buf.scl[1], buf.sda[0], buf.sda[1]}) if (n != n_scl && n != n_sda && std::isnan(level(n))) buf.joined = false;      // no pull-up on the far side
         if (buf.joined) for (int k = 0; k < 2; k++) { if (stuck.count(buf.scl[k]) && stuck[buf.scl[k]] < 1) scl = 0; if (stuck.count(buf.sda[k]) && stuck[buf.sda[k]] < 1) sda = 0; }
-        if (scl && l_scl && l_sda && !sda) { st = 1; nbit = 0; sh = 0; pull = 0; dev = nullptr; dee = false; i2c_starts++; }
+        if (scl && l_scl && l_sda && !sda) { st = 1; nbit = 0; sh = 0; pull = 0; dev = nullptr; dtmp = nullptr; dee = false; i2c_starts++; }
         else if (scl && l_scl && !l_sda && sda) { st = 0; pull = 0; }
         else if (st && scl && !l_scl) {
             if (nbit < 8 && (st == 1 || rw == 0)) sh = sh << 1 | sda;
@@ -519,6 +542,7 @@ struct Board {
                     int a = sh >> 1; rw = sh & 1; place = 0; int who = 0;
                     if (ee.there && V(ee.vcc) > 1.8 && reach(ee.scl, true) && reach(ee.sda, false) && t >= ee.busy && a == (0x50 | (v_at(ee.e[0]) > 1.5) | (v_at(ee.e[1]) > 1.5) << 1 | (v_at(ee.e[2]) > 1.5) << 2)) { dee = true; who++; }
                     for (auto &e : exps) if (e.up && reach(e.scl, true) && reach(e.sda, false) && a == exp_addr(e)) { dev = &e; dee = false; who++; }
+                    for (auto &e : tmps) if (V(e.vcc) > 1.7 && reach(e.scl, true) && reach(e.sda, false) && a == (0x48 | (v_at(e.a[0]) > 1.5) | (v_at(e.a[1]) > 1.5) << 1)) { dtmp = &e; if (rw) e.lo = 0; who++; }
                     if (who > 1) note("two chips at one I2C address");
                     if (!who) { st = 0; i2c_naks++; } else pull = 1;
                 } else if (st == 2 && !rw) { pull = dev_write(place++, (uint8_t)sh); moved = true; }
@@ -552,6 +576,7 @@ struct Board {
         rail[(size_t)net("ILM_20")] = from_jack ? 0 : load * 0.48; rail[(size_t)net("ILM_35")] = from_jack ? load * 0.24 : 0; rail[(size_t)net("ILM_MTX")] = V(net("MTX_FEED")) > 5 ? feed_a[1] * 1.2 : 0; rail[(size_t)net("ILM_MRX")] = V(net("MRX_FEED")) > 5 ? feed_a[0] * 1.2 : 0;
         moved = true;
     }
+    double tone_hz = 0; int tr_tx = -1;
     double feed_a[2] = {0, 0}, tx_det = -100, rx_det = -100;
     bool regs_on(const char *r) { for (auto &q : regs) if (q.ref == r) return q.v0 > 5; return false; }
 
@@ -566,13 +591,39 @@ struct Board {
         if (adc.there) adc_spi();
         for (auto &g : gates) g();                            // what the chips answered, on its way back
     }
+    // A clock's way back from a pin to its oscillator: over series resistors (45 to 80 ohm are terminations, no way) and capacitors, gates, multiplexers, the station's buffer and divider. 0: none comes, or a part on the way has no supply
+    double st_hz = 0, ppm_si = 0.4; bool rx_vcxo = true;
+    double clk(int n, int depth = 0) {
+        if (depth > 14 || stuck.count(n)) return 0;
+        if (clocked.empty()) for (auto &p : value) if (p.first[0] == 'U' || p.first[0] == 'Y') for (const char *q : {"OUT", "CLK+", "R", "Y", "OUT0_P", "OUT1_P", "OUT2_P", "CLKout0", "CLKout1", "CLKout2", "CLKout3", "CLKout4", "Q+"}) if (pin[p.first].count(q)) clocked[net(pin[p.first][q])].push_back(p.first);
+        auto here = clocked.find(n);
+        if (here != clocked.end()) for (auto &r : here->second) {
+            const std::string &v = value[r];
+            auto is = [&](const char *q) { auto j = pin[r].find(q); return j != pin[r].end() && net(j->second) == n; };
+            auto up = [&](const char *q) { return v_at(P(r, q)) > 2.3; }; auto hi = [&](const char *q) { return in(P(r, q), V(P(r, "VCC"))); };
+            auto on = [&](const char *q) { return clk(P(r, q), depth + 1); };
+            if (r == "Y600" && is("OUT")) return up("VCC") ? 25e6 * (1 + ppm_tcxo * 1e-6) : 0;
+            if (r == "Y610" && is("OUT")) return up("VDD") ? f_vcxo : 0;
+            if (r == "Y1510" && is("CLK+")) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as set to 250 MHz: its own bus is not modelled
+            if (v.rfind("SN65LVDT2", 0) == 0 && is("R")) return ref_in > 0 && refin_runs(0.7) ? ref_in : 0;
+            if (v.rfind("SN74LVC1G34", 0) == 0 && is("Y")) return up("VCC") ? on("A") : 0;
+            if (v.rfind("SN74LVC1G125", 0) == 0 && is("Y")) return up("VCC") && !hi("OE") ? on("A") : 0;
+            if (v.rfind("SN74LVC2G157", 0) == 0 && is("Y")) return up("VCC") && !hi("G") ? on(hi("A/B") ? "B" : "A") : 0;
+            if (v.rfind("LMK1D1204", 0) == 0) for (const char *q : {"OUT0_P", "OUT1_P", "OUT2_P"}) if (is(q)) return up("VDD") ? on(v_at(P(r, "IN_SEL")) > 1.6 ? "IN1_P" : "IN0_P") : 0;
+            if (v.rfind("LMK00105", 0) == 0) for (int k = 0; k < 5; k++) if (is(("CLKout" + std::to_string(k)).c_str())) return up("Vdd") && v_at(P(r, "OE")) > 1.6 ? on("CLKin") : 0;
+            if (v.rfind("MC100EP52", 0) == 0 && is("Q+") && P(r, "D+") == P(r, "Q-")) return up("VCC") ? on("CLK+") / 2 : 0;
+        }
+        for (int k : at[(size_t)n]) { const Res &q = res[(size_t)k]; int m = q.a == n ? q.b : q.a; if (q.r < 200 && !(q.r > 45 && q.r < 80) && std::isnan(rail[(size_t)m]) && m != from_) { int f0 = from_; from_ = n; double f = clk(m, depth + 1); from_ = f0; if (f > 0) return f; } }
+        for (int m : caps[n]) if (m != from_) { int f0 = from_; from_ = n; double f = clk(m, depth + 1); from_ = f0; if (f > 0) return f; }
+        return 0;
+    }
+    int from_ = -1; std::map<int, std::vector<std::string>> clocked;                      // a net: the parts with a clock's output on it
     void slow_parts() {                                       // what follows from the expanders and the supplies
         for (auto &e : exps) expander(e);
         for (auto &g : gates) g();
-        double u = V(net("3V3_PLL_TX"));
-        bool in_ref = u > 3 && has("U660") && in(n_refsel, u); double tcxo = 25e6 * (1 + ppm_tcxo * 1e-6);
-        fref_tx = u < 3 ? 0 : in_ref ? (ref_in > 0 && refin_runs(0.7) ? ref_in : 0) : P("U660", "B1") == P("Y600", "OUT") ? tcxo : 0;
-        fref_rx = V(net("3V3_A")) > 3 ? f_vcxo : 0;
+        st_hz = clk(P("U1520", "OUT1_P"));
+        fref_tx = V(net("3V3_PLL_TX")) < 3 ? 0 : clk(P("U520", "REF_IN"));
+        fref_rx = V(net("3V3_PLL_RX")) < 3 ? 0 : clk(P("U500", "REF_IN")); rx_vcxo = std::fabs(fref_rx - f_vcxo) < 1;
         auto on = [&](Syn &s, double fr) { bool ce = V(s.vdd) > 3 && in(s.ce, V(s.vdd)); s.f = ce ? freq(s, fr) : 0; s.lock = s.f > 0 && t - s.tuned > 0.5e-3; bool ldmode = (s.r[5] >> 22 & 3) == 1;
             if (V(s.vdd) > 3) { out(s.ld, s.lock && ldmode ? HIGH : LOW, V(s.vdd)); }
             bool rf = s.lock && (s.r[4] >> 5 & 1) && in(s.rfen, V(s.vdd)); return rf ? s.f : 0.0; };
@@ -586,6 +637,10 @@ struct Board {
         tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
         tx_det = v1 && !v2 ? tx_dbm - 20 : -100; st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");
+        bool j1 = v_at(P("U1680", "V1")) > 1.6, j2 = v_at(P("U1680", "V2")) > 1.6; if (j1 && j2) note("both ways of the injection switch are on");
+        if (!j1 && !j2 && std::max(v_at(P("U1680", "V1")), v_at(P("U1680", "V2"))) > 0.2) note("the injection switch's rest is over 0.2 V");
+        st_path = st_path && j1; tone_hz = j2 && V(P("U1670", "VCC")) > 3 ? clk(P("U1670", "IN+")) : 0;
+        bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1; if (tx_on && !go) note("the modulator is on while the T/R switch stands at receive");
         double st_lvl = st_path ? tx_dbm - 63 + st_loss : -200;      // the tap and R801 into the receiver's input: -62 to -66 dB, est.
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 38 + g_rx - (arx ? arx->db : 0) : -100;
         amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss + 8) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
@@ -615,7 +670,7 @@ struct Board {
         vc_f = go(vc_f, vc, dt, 1.06e-5 + 1e-6);              // the VCXO's 15 kHz, R631 and C611
         rail[(size_t)n_vcsw] = vc;
         f_vcxo = 25e6 * (1 + (ppm_vcxo + kv_ppm * (vc_f - 1.65)) * 1e-6);
-        double n = rx && rx->f > 0 ? rx->f / std::max(1.0, fref_rx) : 0; double lo = n * f_vcxo, car = st_path ? f_tx : far_hz;
+        double n = rx && rx->f > 0 ? rx->f / std::max(1.0, fref_rx) : 0; double lo = n * (rx_vcxo ? f_vcxo : fref_rx), car = st_path ? f_tx : far_hz;
         carrier_seen = f_lo > 0 && car > 0 && std::fabs(car - lo) < 300e6;
         th = std::remainder(th + 2 * M_PI * (carrier_seen ? car - lo : 0) * dt, 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
@@ -629,7 +684,7 @@ struct Board {
     double gain(const char *r) { return level(amps[r]) > 4 ? 0 : -30; }                          // dB lost when an amplifier's supply does not come through its choke
     double carrier(int k) { int n = 0; for (int j = 0; j < 2; j++) n += level(n_rfa[k][j]) > 3; return n == 2 ? 0 : n ? -6 : -60; }      // a synthesizer's output legs, pulled up by their coils
     // the jacks: a source or a cable, two 24.9 ohm with the comparator at the tap between them, the switch to ground, the switch to the neighbour (a pair's 100 ohm)
-    struct Jack { int node[7]; double v[2] = {0, 0}, rs[2] = {1e9, 1e9}; std::vector<std::array<int, 2>> ed; std::vector<double> g; std::vector<std::array<int, 3>> sw; };
+    struct Jack { int node[7]; double v[2] = {0, 0}, rs[2] = {1e9, 1e9}; std::vector<std::array<int, 2>> ed; std::vector<double> g; std::vector<std::array<int, 3>> sw; std::vector<std::array<int, 5>> watch; };        // watch: a switch's control, the jack behind it, that end's net, our end's net, our node
     std::vector<Jack> pairs_;
     int across(int n, double r) { for (int k : at[(size_t)n]) if (std::fabs(res[(size_t)k].r / r - 1) < 0.02) return res[(size_t)k].a == n ? res[(size_t)k].b : res[(size_t)k].a; return net("GND"); }
     void jack_nets() {
@@ -641,8 +696,22 @@ struct Board {
             auto in = [&](int n) { for (int i = 0; i < 7; i++) if (q.node[i] == n) return i; return -1; };
             for (auto &r : res) { int x = in(r.a), y = in(r.b); if (x >= 0 && y >= 0) { q.ed.push_back({x, y}); q.g.push_back(1 / r.r); } }
             for (auto &p : value) if (p.second.rfind("AO3400", 0) == 0) { int d = in(P(p.first, "D")), s = P(p.first, "S"); if (d < 0) continue; int e = s == net("GND") ? 7 : in(s); if (e >= 0) q.sw.push_back({P(p.first, "G"), d, e}); }
+            // the analog switches that bring another jack to a tap: a switch, and at each end nothing or resistors in series
+            for (auto &p : value) if (p.second.rfind("SN74LVC1G66", 0) == 0) {
+                int A = P(p.first, "A"), B = P(p.first, "B"), t1 = -1, src = A;
+                for (int i : {1, 5}) if (q.node[i] >= 0 && chain(B, q.node[i]) < 1e6) t1 = i;
+                if (t1 < 0) continue;
+                for (int j : {net("OUT0_JACK")}) if (chain(A, j) < 1e6) src = j;
+                q.watch.push_back({P(p.first, "C"), src, A, B, t1});
+            }
             pairs_.push_back(q);
         }
+    }
+    double chain(int a, int b, int from = -1, int depth = 0) {     // ohms in series from net a to net b
+        if (a == b) return 0;
+        if (depth > 3) return 1e9;
+        for (int k : at[(size_t)a]) if (k != from) { const Res &q = res[(size_t)k]; double r = chain(q.a == a ? q.b : q.a, b, k, depth + 1); if (r < 1e6) return r + q.r; }
+        return 1e9;
     }
     void solve_jacks() {                                      // a source of v volts behind rs ohms at each jack; the taps' voltages follow
         for (auto &q : pairs_) {
@@ -651,6 +720,7 @@ struct Board {
             for (int i = 0; i < 7; i++) A[i][i] = 1e-7;
             for (size_t k = 0; k < q.ed.size(); k++) add_g(q.ed[k][0], q.ed[k][1], q.g[k]);
             for (auto &s : q.sw) if (v_at(s[0]) > 1.8) add_g(s[1], s[2], 1 / 0.05);
+            for (auto &w : q.watch) if (v_at(w[0]) > 1.8) { double r = chain(w[2], w[1]) + 6 + chain(w[3], q.node[w[4]]); A[w[4]][w[4]] += 1 / r; A[w[4]][7] += v_at(w[1]) / r; }
             for (int k = 0; k < 2; k++) { int i = k ? 6 : 0; A[i][i] += 1 / q.rs[k]; A[i][7] += q.v[k] / q.rs[k]; }
             for (int i = 0; i < 7; i++) { double d = A[i][i]; for (int j = i; j < 8; j++) A[i][j] /= d; for (int r = 0; r < 7; r++) if (r != i) { double f = A[r][i]; for (int j = i; j < 8; j++) A[r][j] -= f * A[i][j]; } }
             for (int i : {0, 1, 5, 6}) if (q.node[i] >= 0) rail[(size_t)q.node[i]] = A[i][7];
@@ -660,7 +730,7 @@ struct Board {
         Jack &q = pairs_[4]; int s[2]; q.rs[0] = 50;
         for (int k = 0; k < 2; k++) { q.v[0] = k ? -2 * amp_ : 2 * amp_; solve_jacks(); s[k] = volts(P("U650", "IN+")) - volts(P("U650", "IN-")) > 0; }
         q.v[0] = 0; q.rs[0] = 1e9; solve_jacks();
-        return s[0] != s[1] && V(P("U650", "VCC")) > 2.2 && !stuck.count(P("U650", "OUT+")) && P("U650", "OUT-") == P("U651", "A") && P("U650", "OUT+") == P("U651", "B") && V(P("U651", "VCC")) > 3 && P("U651", "R") == P("U660", "B2");
+        return s[0] != s[1] && V(P("U650", "VCC")) > 2.2 && !stuck.count(P("U650", "OUT+")) && P("U650", "OUT-") == P("U651", "A") && P("U650", "OUT+") == P("U651", "B") && V(P("U651", "VCC")) > 3 && std::isnan(rail[(size_t)P("U651", "R")]);
     }
     void demodulator() {                                      // the four outputs' pins; everything after them is maps.txt's
         for (auto &d : diffs) { bool on = V(d[1]) > 4.5 && volts(d[2]) > 1.5; if (!on && v_at(n_pg) > 2 && t - t_pg > 0.05) note("an amplifier of the arms is off or its power-down pin floats"); }

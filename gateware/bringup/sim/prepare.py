@@ -42,7 +42,7 @@ def ohms(v):
 
 
 RAILS = ("GND", "VADJ", "3P3VAUX", "12V_BUS", "JACK_IN", "5V0_RX", "5V0_TX", "5V0_A", "5V0_OUT", "2V5", "N2V5", "3V3_PLL_RX", "3V3_PLL_TX", "3V3_A", "3V3_D", "3V3_CMP",
-         "1V8_ADC", "8V0_PA")
+         "1V8_ADC", "8V0_PA", "3V3_ST", "3V3_TONE")
 
 
 def maps(rows):

@@ -63,6 +63,11 @@ def t_names():
     for k in range(7):
         assert net["U1202", "P%d%d" % divmod(4 + k, 8)] == "TERM_IN%d" % k
     assert net["U1202", "P03"] == "TERM_REFIN"
+    assert net["U1202", "P17"] == "LOOP_HOLD_M"
+    for ref, names in (("U1203", ["ST_EN", "TONE_EN", "ST_SEL", "DIV125_OE", "CLK_OE", "PPS_OE", "TX_ST", "TX_GRP", "RO_SEL", "RO_ST", "RO_GRP", "RXREF_SEL", "TR_ARM", "OUT_EN", "OUT4_EN", "OUT5_EN"]),
+                       ("U1204", ["INJ_V1", "INJ_V2", "W_CLK_EN", "W_PPS_EN", "LOOP0_EN_N", "VCXO_B_EN_N", "PG_ST", "PG_TONE"])):
+        for k, n in enumerate(names):
+            assert net[ref, "P%d%d" % divmod(k, 8)] == n and getattr(clfmc, n) == 1 << k, (ref, n)
     for n, k in clfmc.TRIMS.items():
         assert net["U932", "OUT%d" % k] == "TRIM_" + n
     for n, (chip, out) in clfmc.DAC.items():
@@ -70,7 +75,9 @@ def t_names():
         assert got in ("TH_" + n, n + "_D"), (n, got)
     cs = {"CS_SYN_RX_N": 0, "CS_SYN_TX_N": 1, "SEL_ATT_RX_N": 2, "SEL_ATT_TX_N": 3, "CS_DAC_N": 4, "CS_VCXO_N": 5, "CS_ADC_M_N": 6, "CS_TELEM_N": 7}
     for n, k in cs.items():
-        assert net["U402", "Y%d" % k] == n
+        y = net["U402", "Y%d" % k]                                               # rev C: over 100 ohm at the decoder
+        other = {x for r, v, p, f, x in ROWS if r in {r for r, v, p, f, x in ROWS if x == y and v == "100R"}}
+        assert y != n and n in other, (y, other)
     assert sorted(cs.values()) == sorted(clfmc.SEL.values())
 
 
@@ -167,7 +174,7 @@ def t_watchdog():
     b.sim("run 400000")
     assert b.get("tx_on") == 1, "too early"
     b.sim("run 200000")
-    assert b.get("tx_on") == 0 and b.volts("TX_INH") > 3, "still transmitting"
+    assert b.get("tx_on") == 0 and b.volts("TX_MUTE") > 3, "still transmitting"
     b.m.ok("a 500")
     b.m.wait(50)
     assert b.get("tx_on") == 0 and b.m.rd(0x0C) & 4, "came back by itself"
@@ -193,9 +200,9 @@ def t_enable_needs_dog():
 
 
 def t_reset_state():
-    """From power-up to the first command nothing is on: TX_INH high, PA off, feeds off, the serial selects at rest."""
+    """From power-up to the first command nothing is on: TX_MUTE high, PA off, feeds off, the serial selects at rest."""
     b = Bench()
-    assert b.volts("TX_INH") > 3 and b.get("pa") < 1 and b.volts("MRX_FEED") < 0.1 and b.volts("MTX_FEED") < 0.1 and b.volts("CS_STB") < 0.1
+    assert b.volts("TX_MUTE") > 3 and b.get("pa") < 1 and b.volts("MRX_FEED") < 0.1 and b.volts("MTX_FEED") < 0.1 and b.volts("CS_STB") < 0.1
     for k in range(6):
         assert b.volts("OUT%d_JACK" % k) < 0.1
     b.clean()
@@ -264,7 +271,7 @@ def t_feeds():
 
 
 def t_feeds_refused():
-    """A 20 V supply in the jack: the module's eFuse locks it out and the carrier goes on feeding the module. The mast switches would pass the 20 V on, so the program refuses."""
+    """A 20 V supply in the jack: the module's eFuse locks it out and the carrier goes on feeding the module. The mast switches have a lockout of their own since rev C, and the program refuses too."""
     b = Bench()
     b.sim("set jack 20")
     b.m.check()
@@ -277,9 +284,9 @@ def t_feeds_refused():
         else:
             assert False, "the feed went on"
     assert max(b.volts("MRX_FEED"), b.volts("MTX_FEED")) < 0.5
-    b.m.bits(clfmc.E1, clfmc.MAST_RX, 0)                                                  # and that it matters: the same by hand
+    b.m.bits(clfmc.E1, clfmc.MAST_RX | clfmc.MAST_TX, 0)                                  # by hand: rev C's switches lock out by themselves (OV_MAST)
     b.m.wait(50)
-    near(b.volts("MRX_FEED"), 19.6, 0.4)
+    assert max(b.volts("MRX_FEED"), b.volts("MTX_FEED")) < 0.5
 
 
 def t_fan():
@@ -316,13 +323,13 @@ def t_eeprom():
 
 
 def t_revision():
-    """The program goes on with a blank EEPROM and with rev B's image, and stops at a rev C before it drives LOOP_HOLD, which there is TX_ON."""
+    """The program goes on with a blank EEPROM and with rev C's image, and stops at any other before it lets anything transmit."""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import datetime
     import fru_image
     b = Bench()
     keep = fru_image.PART
-    for part, good in ((keep, True), ("CostasLink-FMC rev C", False), ("CostasLink-FMC rev B", True), ("something else", False)):
+    for part, good in ((keep, True), ("CostasLink-FMC rev B", False), ("something else", False), ("CostasLink-FMC rev C", True)):
         fru_image.PART = part
         img = fru_image.image("T-001", datetime.datetime(2027, 1, 15))
         for k in range(0, 256, 16):
@@ -335,8 +342,135 @@ def t_revision():
             assert good, part
         except clfmc.Fault as e:
             assert not good and "revision" in str(e), (part, str(e))
-            assert b.m.rd(0x14) & 2 == 0, "LOOP_HOLD was driven high"
+            assert b.m.rd(0x14) & 3 == 0 and b.volts("TX_GO") < 0.5
     fru_image.PART = keep
+
+
+def t_wrong_gateware():
+    """Rev B's program in a rev C card: it holds LA20_N high, there LOOP_HOLD, here TX_ON. With TR_ARM as the card wakes, nothing transmits and the T/R switch stays."""
+    b = Bench()
+    b.m.ok("a 500")
+    b.m.wr(0x14, 3)
+    b.m.wait(5)
+    assert b.volts("TX_ON") > 1.5 and b.volts("TX_ENABLE") > 1.5
+    assert b.volts("TX_GO") < 0.1 and b.volts("TX_MUTE") > 4.5 and b.get("tr") == 0 and b.get("tx_on") == 0
+
+
+def t_transmit_receive():
+    """TX_ON throws the T/R switch and lifts the mute; without TX_ENABLE the switch turns but nothing is sent."""
+    b = Bench()
+    b.m.selftest()
+    assert b.get("tx_on") == 1 and b.get("tr") == 1
+    b.m.wr(0x14, 1)
+    assert b.get("tx_on") == 0 and b.get("tr") == 0 and b.volts("TX_MUTE") > 4.5
+    b.m.wr(0x14, 3)
+    assert b.get("tx_on") == 1 and b.get("tr") == 1 and b.volts("TX_MUTE") < 0.5
+    b.m.wr(0x14, 2)
+    assert b.get("tx_on") == 0 and b.get("tr") == 1
+    b.clean()
+
+
+def station(b):
+    b.m.bits16(clfmc.E3, clfmc.ST_EN)
+    b.m.wait(600)
+    assert b.m.pins16(clfmc.E4) & clfmc.PG_ST and 3.2 < b.volts("3V3_ST") < 3.4, b.volts("3V3_ST")
+
+
+def t_station_rest():
+    """The station's supply is off at rest, no pin of its chips is held up, and its power-good does not touch RAILS_PG."""
+    b = Bench()
+    b.m.check()
+    assert b.volts("3V3_ST") < 0.1 and b.volts("3V3_TONE") < 0.1 and b.volts("RAILS_PG") > 3
+    assert b.get("ref_tx") > 0 and b.get("ref_rx") > 0 and b.get("ref_out") > 0 and b.get("st_hz") == 0 and b.get("gbt") == 0
+    station(b)
+    near(b.get("st_hz") / 250e6, 1, 1e-5), near(b.get("gbt") / 250e6, 1, 1e-5)
+    b.clean()
+
+
+def t_references():
+    """Every source at every destination: the transmit synthesizer and REF OUT from four, the receive synthesizer from two, the station's buffer from two."""
+    F, b = clfmc, Bench()
+    b.sim("set ppm_vcxo 5"), b.sim("set ppm_tcxo -2"), b.sim("set ppm_si 1"), b.sim("set ref_in 10000000")
+    b.m.check()
+    station(b)
+    b.m.mute("tx"), b.m.mute("rx")
+    b.m.threshold("REFIN", 0.0), b.m.terminate("REFIN", True)
+    b.m.bits16(F.E3, F.DIV125_OE), b.m.bits16(F.E4, 0, F.VCXO_B_EN_N), b.m.wait(1)
+    tcxo, vcxo, st = 25e6 * (1 - 2e-6), b.get("vcxo_hz"), 125e6 * (1 + 1e-6)
+    for name, e0, tx, ro, want in (("TCXO", 0, 0, 0, tcxo), ("REF IN", F.REF_SEL, 0, F.RO_SEL, 10e6), ("VCXO", 0, F.TX_GRP, F.RO_GRP, vcxo), ("125 MHz", 0, F.TX_GRP | F.TX_ST, F.RO_GRP | F.RO_ST, st)):
+        b.m.bits(F.E0, e0, F.REF_SEL & ~e0)
+        b.m.bits16(F.E3, tx, (F.TX_GRP | F.TX_ST) & ~tx)
+        near(b.get("ref_tx"), want, 2, "the transmitter from " + name)
+        b.m.bits16(F.E3, tx | ro, (F.RO_SEL | F.RO_GRP | F.RO_ST) & ~ro)
+        near(b.get("ref_out"), want, 2, "REF OUT from " + name)
+    near(b.get("ref_rx"), vcxo, 2)
+    b.m.bits16(F.E3, F.RXREF_SEL)
+    near(b.get("ref_rx"), st, 2, "one carrier: the receiver from the station")
+    b.m.bits16(F.E3, F.ST_SEL)
+    near(b.get("gbt"), vcxo, 2, "the FPGA's second clock from the VCXO")
+    b.clean()
+
+
+def t_station_carriers():
+    """5250 and 5750 MHz from the station's 125 MHz, both synthesizers: whole multiples, so no divider's start shows in the phase."""
+    F, b = clfmc, Bench()
+    b.sim("set ppm_si 1")
+    b.m.check()
+    station(b)
+    b.m.bits16(F.E3, F.DIV125_OE)
+    b.m.mute("tx"), b.m.mute("rx")
+    b.m.bits16(F.E3, F.TX_GRP | F.TX_ST | F.RXREF_SEL)
+    b.m.wr(0x70, 0x3F)
+    b.m.transmit(True)
+    for f in (5250.0, 5750.0):
+        for w in ("tx", "rx"):
+            near(b.m.synth(w, f, 125.0), f, 1e-9)
+        near(b.get("tx_hz") / 1e6, f * (1 + 1e-6), 1e-5, "TX")
+        near(b.get("lo_hz") / 1e6, f * (1 + 1e-6), 1e-5, "RX")
+    b.clean()
+
+
+def t_clean_clocks():
+    """OUT4 and OUT5 through the station's flip-flops to the CLK and PPS jacks, each seen by IN3 through its switch; and OUT0 at IN2 without a cable."""
+    F, b = clfmc, Bench()
+    b.m.check()
+    station(b)
+    b.m.bits16(F.E3, F.CLK_OE | F.PPS_OE)
+    b.m.wait(1)
+
+    def levels(k, bit, jack):
+        out = []
+        b.m.transmit(True)                                                        # the gateware makes pulses only then
+        for v in (1, 0, 1, 0):
+            b.m.wr(0x80, 2000), b.m.wr(0x84, 2000), b.m.wr(0x88, 100000), b.m.wr(0x8C, v << k)       # one pulse after the other without a gap: a level
+            b.m.wait(0.05)
+            out.append((b.m.rd(0x60) >> (9 + bit) & 1, b.volts(jack) if jack else None))
+        return out
+    for k, jack, en in ((4, "CLK_JACK", F.W_CLK_EN), (5, "PPS_JACK", F.W_PPS_EN)):
+        b.m.threshold("IN3", 0.15), b.m.terminate("IN3", True)
+        got = levels(k, 3, jack)
+        assert [g[0] for g in got] == [0, 0, 0, 0] and [g[1] > 2.5 for g in got] == [1, 0, 1, 0], (jack, got)
+        b.m.bits16(F.E4, en)
+        got = levels(k, 3, jack)
+        assert [g[0] for g in got] == [1, 0, 1, 0], (jack, got)
+        b.m.bits16(F.E4, 0, en)
+    b.m.transmit(False)
+    b.m.threshold("IN2", 0.08), b.m.terminate("IN2", True)
+    assert [g[0] for g in levels(0, 2, None)] == [0, 0, 0, 0]
+    b.m.bits16(F.E4, 0, F.LOOP0_EN_N)
+    got = levels(0, 2, "OUT0_JACK")
+    assert [g[0] for g in got] == [1, 0, 1, 0], got
+    b.clean()
+
+
+def t_tone():
+    F, b = clfmc, Bench()
+    b.m.check()
+    b.m.tone(True)
+    near(b.get("tone_hz") / 250e6, 1, 1e-5)
+    b.m.tone(False)
+    assert b.get("tone_hz") == 0 and b.volts("INJ_V2") < 0.2
+    b.clean()
 
 
 def t_strong_signal():

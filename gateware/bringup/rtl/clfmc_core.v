@@ -9,7 +9,7 @@
 //   008 rw  scratch                                  00C r   status: 0 spi busy, 1 tx_enable as it leaves, 2 the watchdog ran out (sticky), 3 watchdog alive,
 //                                                            4 capture done, 5 level window done, 6 loop on, 7 pulses running
 //   010 rw  watchdog, ms from now (20000 at most); reads what is left
-//   014 rw  control: 0 ask for TX_ENABLE, 1 LOOP_HOLD, 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged
+//   014 rw  control: 0 ask for TX_ENABLE, 1 the pin loop_hold (rev B: LOOP_HOLD; rev C: TX_ON), 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged
 //   018 rw  I2C lines pulled low: 0 SCL, 1 SDA       01C r   I2C lines as they are: 0 SCL, 1 SDA
 //   020 rw  SPI frame bits 31..0    024 rw 63..32    028 rw 79..64
 //   02C rw  SPI: 6..0 bits, 8 part takes the clock's fall, 9 strobe over the frame (else pulsed after it), 22..16 bits read on the data line, 31..24 half period
@@ -41,6 +41,8 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     output wire        loop_hold, tx_enable,
     output reg  [1:0]  i2c_low = 2'b00,
     input  wire [1:0]  i2c_in,
+    output reg  [1:0]  st_low = 2'b00,       // rev C: the station oscillator's bus, 0 SCL, 1 SDA, high pulls low
+    input  wire [1:0]  st_in,
     // the fast ones
     input  wire [15:0] line,                // IN6..IN0, SGN_I, QW4..1, IW4..1
     output wire [5:0]  out,
@@ -191,10 +193,10 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         .bus_free(!sbusy), .on(lp_on), .go(lp_go), .code(lp_code), .err(lp_err), .mean(lp_mean), .writes(lp_writes), .ctl(lp_ctl), .kp(lp_kp), .ki(lp_ki), .lim(lp_lim), .start_code(lp_start));
     // ---- I2C pins
     always @(posedge clk) begin
-        if (w && wa == 16'h018) i2c_low <= wr_data[1:0];
-        if (!rstn) i2c_low <= 2'b00;
+        if (w && wa == 16'h018) {st_low, i2c_low} <= wr_data[3:0];
+        if (!rstn) {st_low, i2c_low} <= 4'b0000;
     end
-    wire [1:0] i2c_s; cdc_sync #(.W(2)) u_i2 (.clk(clk), .d(i2c_in), .q(i2c_s));
+    wire [3:0] i2c_s; cdc_sync #(.W(4)) u_i2 (.clk(clk), .d({st_in, i2c_in}), .q(i2c_s));
     reg [31:0] scratch = 32'd0;
     always @(posedge clk) if (w && wa == 16'h008) scratch <= wr_data;
     // ---- reading: two steps, axil_regs takes the answer four cycles after rd_en
@@ -208,8 +210,8 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
             16'h00C: r0 <= {24'd0, pleft != 32'd0, lp_on, wdone, cdone, alive, bitten, tx_q, sbusy | sgo};
             16'h010: r0 <= {17'd0, dog};
             16'h014: r0 <= {28'd0, swap, 1'b0, hold, want_tx};
-            16'h018: r0 <= {30'd0, i2c_low};
-            16'h01C: r0 <= {30'd0, i2c_s};
+            16'h018: r0 <= {28'd0, st_low, i2c_low};
+            16'h01C: r0 <= {28'd0, i2c_s};
             16'h020: r0 <= sd[31:0];
             16'h024: r0 <= sd[63:32];
             16'h028: r0 <= {16'd0, sd[79:64]};

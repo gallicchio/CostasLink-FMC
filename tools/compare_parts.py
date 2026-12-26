@@ -46,7 +46,7 @@ USED = ["sky13370", "tca4307", "adl5375", "adl5380", "max2871", "pe43711", "pma3
         "sn74lvc1g06", "sn74lvc2g04",
         "tcxo25", "vcxo25",
         "tca9555", "sn65lvdt2",
-        "si549", "lmk1d1204", "lmk00105", "mc100ep52", "nb7l1008m", "hmc8038", "sn74lvc2g157", "sn74lvc1g34",
+        "si549", "lmk1d1204", "lmk00105", "mc100ep52", "nb7l1008", "hmc8038", "sn74lvc2g157", "sn74lvc1g34",
         "sn74lvc1g08", "sn74lvc1g125", "sn74lvc1g66"]       # the last two lines: rev C, docs/REVC_PLAN.md; rev B's I/O, D+2 (Prompt 83): the third expander, REF IN's LVDS receiver
 
 # A library symbol to use for a part when the names do not match by themselves: key -> list of symbol names

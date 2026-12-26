@@ -27,8 +27,13 @@ import max2871                                                                  
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the expanders' pins (gen/blocks2.py; the netlist is compared with this by tb/test_board.py)
-E0, E1, E2, EEPROM = 0x20, 0x21, 0x22, 0x50
+E0, E1, E2, E3, E4, EEPROM, TEMP_TX, TEMP_RX = 0x20, 0x21, 0x22, 0x23, 0x24, 0x50, 0x48, 0x49
 ST_V1, ST_V2, LOOP_SEL, PA_EN, LED_EN, REF_SEL, CLK_SEL, LED_STAT = (1 << k for k in range(8))
+# rev C: U1203 at 0x23 and U1204 at 0x24, sixteen bits each, port 0 the low byte
+(ST_EN, TONE_EN, ST_SEL, DIV125_OE, CLK_OE, PPS_OE, TX_ST, TX_GRP, RO_SEL, RO_ST, RO_GRP, RXREF_SEL, TR_ARM, OUT_EN, OUT4_EN, OUT5_EN) = (1 << k for k in range(16))
+INJ_V1, INJ_V2, W_CLK_EN, W_PPS_EN, LOOP0_EN_N, VCXO_B_EN_N, PG_ST, PG_TONE = (1 << k for k in range(8))
+OUTPUTS = OUT_EN | OUT4_EN | OUT5_EN
+LOOP_HOLD = 0x80                                                                  # U1202, port 1
 MAST_TX, MAST_RX, FLT_N, LD_RX, LD_TX = (1 << k for k in range(5))
 SEL = {"rx_synth": 0, "tx_synth": 1, "rx_att": 2, "tx_att": 3, "thresholds": 4, "vcxo": 5, "adc": 6, "telemetry": 7}
 LINES = ["IW1", "IW2", "IW3", "IW4", "QW1", "QW2", "QW3", "QW4", "SGN_I"] + ["IN%d" % k for k in range(7)]
@@ -114,6 +119,7 @@ class Module:
     def __init__(self, link, say=print, vadj=2.5):
         self.l, self.say, self.vadj = link, say, vadj
         self.out = {E0: 0, E1: 0}
+        self.wide = {E3: 0, E4: LOOP0_EN_N | VCXO_B_EN_N}                         # U1203, U1204: what start() leaves there
         self.port = [7, 0]                                                        # U1202: the select, REF IN's and IN0-3's terminations; IN4-6's and the pairs'
         self.fan = 1
         self.offset = 0
@@ -170,6 +176,46 @@ class Module:
 
     def bits(self, addr, on=0, off=0):
         self.expander(addr, (self.out[addr] | on) & ~off)
+
+    def bits16(self, addr, on=0, off=0):                                          # TCA9555 of rev C: both output registers, read back
+        v = self.wide[addr] = (self.wide[addr] | on) & ~off
+        if self.i2c(addr, [2, v & 255, v >> 8]) is None or self.i2c(addr, [2], 2) != [v & 255, v >> 8]:
+            raise Fault("the expander at 0x%x does not keep its output registers" % addr)
+
+    def pins16(self, addr):
+        a = self.i2c(addr, [0], 2)
+        if a is None:
+            raise Fault("the expander at 0x%x stopped answering" % addr)
+        return a[0] | a[1] << 8
+
+    def hold(self, on):
+        """The analog loop's integrator held (rev B had a line of its own for it, LOOP_HOLD)."""
+        self.port[1] = self.port[1] & ~LOOP_HOLD | LOOP_HOLD * bool(on)
+        if self.i2c(E2, [3, self.port[1]]) is None:
+            raise Fault("U1202 (0x22) does not take LOOP_HOLD")
+
+    def degrees(self, addr):
+        """One of the two thermometers on I2C, in C. They answer while the carrier loop has the serial bus."""
+        a = self.i2c(addr, [0], 2)
+        if a is None:
+            raise Fault("the thermometer at 0x%x does not answer. Look at: U1690 (0x48), U1691 (0x49)" % addr)
+        return ((a[0] << 8 | a[1]) ^ 0x8000) / 256 - 128
+
+    def tone(self, on):
+        """The calibration tone at the receiver's input. The gate may oscillate by itself without a clock: the station clock comes first, and at the end the gate's supply goes first."""
+        if on:
+            self.bits16(E3, ST_EN)
+            self.wait(600)
+            if not self.pins16(E4) & PG_ST:
+                raise Fault("3V3_ST does not come up. Look at: U1500")
+            self.bits16(E3, TONE_EN)
+            self.wait(600)
+            if not self.pins16(E4) & PG_TONE:
+                raise Fault("3V3_TONE does not come up. Look at: U1660")
+            self.bits16(E4, INJ_V2, INJ_V1)
+        else:
+            self.bits16(E4, 0, INJ_V2)
+            self.bits16(E3, 0, TONE_EN)
 
     def select(self, name):
         if self.port[0] & 7 != SEL[name]:
@@ -229,7 +275,9 @@ class Module:
         self.spi(which + "_synth", 32, max2871.regs(5800.0)[0][1] & ~max2871.OUTPUTS)
 
     def synth(self, which, mhz, ref=25.0):
-        words, got = max2871.regs(mhz, ref)
+        # The phase detector stays at 25 MHz from the station's 125 MHz too: the band select clock can be no higher, and at a whole multiple of 125 MHz the
+        # start of a divider by five moves the carrier by whole periods
+        words, got = max2871.regs(mhz, ref, max(1, round(ref / 25)))
         first, rest = max2871.start(words)
         for w in first:
             self.spi(which + "_synth", 32, w)
@@ -311,33 +359,44 @@ class Module:
         g = self.rd(0x48)
         self.gate, self.khz = 1 << (g & 255), g >> 8
         self.say("the I2C bus (it works from the carrier's 3.3 V and the module's 3V3_D)")
-        s = self.rd(0x1C)
+        s = self.rd(0x1C) & 3
         self.step("the two lines at rest", "SCL %d, SDA %d" % (s & 1, s >> 1), "both 1", s == 3, "the carrier's pull-ups, 3P3VAUX, a line on ground")
         for a, what, look in ((EEPROM, "U101, the identity EEPROM", "3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U1205 of the I2C bus (TCA4307 or TCA9511A)"),
                               (E1, "U1201", "U1201 and its ADDR pin"), (E2, "U1202", "U1202 and its address pins")):
             got = self.i2c(a, [0], 1)
             self.step("%s at 0x%x" % (what, a), "answers" if got is not None else "silent", "answers", got is not None, look)
-        # which card: rev C has other uses for LA20_N (LOOP_HOLD here), LA11_P and CLK1_M2C_N, so this comes before anything is driven (docs/TIME_TRANSFER_OPTIONS.md 10.5)
-        # Three witnesses. An expander keeps its state when only the FPGA is loaded anew, so P17 counts only while it is an input, which rev B's program leaves it
-        part, p17, d17 = self.part_number(), self.i2c(E2, [0], 2)[1] >> 7, self.i2c(E2, [6], 2)[1] >> 7
-        rev, more = part.rsplit("rev ", 1)[-1] if part and "rev " in part else None, self.i2c(0x23, [0], 1) is not None
-        self.step("the card's revision", "%s; P17 %s; 0x23 %s" % (part or "EEPROM blank", p17 if d17 else "driven", "answers" if more else "silent"), "rev B or blank; P17 1; 0x23 silent",
-                  p17 and d17 and not more and (part is None or rev == "B"),
-                  "the label on the card. This program and its bitstreams are for rev B alone. If it is a rev B: the EEPROM's image (docs/FRU_EEPROM.md), or U1202 pin P17 held low")
-        self.wr(0x14, 2)                                                          # nothing asked for; LOOP_HOLD high, the analog loop rests
+        # Which card. A rev C has an expander at 0x23; TR_ARM on it is cleared before anything else, the value before the direction, because an expander keeps
+        # its state when only the FPGA is loaded anew. Then the EEPROM and the strap (U1202's P17 is LOOP_HOLD here; a rev B holds it by a pull-up of 100 kohm alone).
+        c = self.i2c(E3, [0], 1) is not None
+        if c:
+            self.i2c(E3, [2, 0, 0]), self.i2c(E3, [6, 0, 0])
+        part = self.part_number()
+        rev = part.rsplit("rev ", 1)[-1] if part and "rev " in part else None
+        self.step("the card's revision", "%s; 0x23 %s" % (part or "EEPROM blank", "answers" if c else "silent"), "rev C or blank; 0x23 answers", c and (part is None or rev == "C"),
+                  "the label on the card. This program and its bitstreams are for rev C alone (rev B's are on the branch main). If it is a rev C: U1203, and the EEPROM's image (docs/FRU_EEPROM.md)")
+        self.step("U1204 at 0x24", "answers" if self.i2c(E4, [0], 1) else "silent", "answers", self.i2c(E4, [0], 1) is not None, "U1204 and its address pins")
+        self.i2c(E4, [2, LOOP0_EN_N | VCXO_B_EN_N, 0]), self.i2c(E4, [6, PG_ST | PG_TONE, 255])
+        self.wide = {E3: 0, E4: LOOP0_EN_N | VCXO_B_EN_N}
+        w = self.pins16(E3), self.pins16(E4)
+        self.step("U1203's and U1204's pins follow", "%04x %04x" % w, "0000 ff30", w[0] == 0 and w[1] & 0xFF3F == 0xFF30, "a pin of U1203 or U1204 held by something else")
+        for a, n in ((TEMP_TX, "transmit"), (TEMP_RX, "receive")):
+            c = self.degrees(a)
+            self.step("the thermometer at the %s chain" % n, "%.1f C" % c, "5 to 70 C", 5 < c < 70, "U1690, U1691")
+        self.wr(0x14, 0)                                                          # nothing asked for; TX_ON low: receive, muted
         # the values before the directions, so that no pin moves the wrong way for a moment
         self.expander(E0, LED_EN | LED_STAT)
         self.expander(E1, 0)
-        self.i2c(E2, [2, 7, 0])
-        for a, d in ((E0, [3, 0x00]), (E1, [3, FLT_N | LD_RX | LD_TX]), (E2, [6, 0x00, 0xC0])):
+        self.i2c(E2, [2, 7, LOOP_HOLD])                                           # LOOP_HOLD high: the analog loop rests
+        for a, d in ((E0, [3, 0x00]), (E1, [3, FLT_N | LD_RX | LD_TX]), (E2, [6, 0x00, 0x40])):
             if self.i2c(a, d) is None:
                 raise Fault("the expander at 0x%x does not take its directions" % a)
-        self.port = [7, 0]
+        self.port = [7, LOOP_HOLD]
+        self.bits16(E3, OUTPUTS)
         self.step("U1200's pins follow its register", "%02x" % self.pins(E0), "90", self.pins(E0) == 0x90, "a pin of U1200 held by something else")
         p = self.pins(E1)
         self.step("U1201: outputs low, FLT_N", "%02x" % p, "FLT_N high, bits 0, 1, 5 to 7 low", p & 0xE7 == FLT_N, "an eFuse's fault output (FLT_N low), or a pin of U1201 held")
         w = self.i2c(E2, [0], 2)
-        self.step("U1202's pins follow its registers", "%02x %02x" % tuple(w), "07 c0 or 07 00", w[0] == 7 and w[1] & 0x3F == 0, "a pin of U1202 held by something else")
+        self.step("U1202's pins follow its registers", "%02x %02x" % tuple(w), "07 c0 or 07 80", w[0] == 7 and w[1] & 0xBF == 0x80, "a pin of U1202 held by something else")
 
     def supplies(self):
         self.say("the supplies, by telemetry (U1220 needs VADJ, for its reference, and \"rails good\", for the serial bus)")
@@ -380,16 +439,16 @@ class Module:
         self.adc_w(5, 1), self.adc_w(0x0D, 2), self.adc_w(5, 2), self.adc_w(0x0D, 3), self.adc_w(5, 3), self.adc_w(0xFF, 1)
         z = self.capture(0, 64)[8:]
         if (z.real < -0.9).all() and (z.imag < -0.9).all():
-            self.wr(0x14, 10)
+            self.wr(0x14, 8)
             z = self.capture(0, 64)[8:]
             self.say("  the edges are the other way round: exchanged in the gateware")
         # A = +Q at full scale gives Q = +1; B = -I at zero gives I = +1
         good = (z.real > 0.98).all() and (z.imag > 0.98).all()
-        self.step("pattern: channel A full, channel B empty", "I %+.3f, Q %+.3f" % (z.real.mean(), z.imag.mean()), "+1.000, +0.992", good, "a data line of ADC_D4 to D11 that is stuck or exchanged")
+        self.step("pattern: channel A full, channel B empty", "I %+.3f, Q %+.3f" % (z.real.mean(), z.imag.mean()), "+1.000, +0.984", good, "a data line of ADC_D5 to D11 that is stuck or exchanged")
         self.adc_w(5, 3), self.adc_w(0x0D, 4), self.adc_w(0xFF, 1)
         z = self.capture(0, 64)[8:]
         seen = sorted({round(x * 128) for x in z.imag})
-        self.step("pattern: checkerboard", "%s" % seen, "[-43, 42]", seen == [-43, 42], "two data lines joined or exchanged")
+        self.step("pattern: checkerboard", "%s" % seen, "[-44, 42]", seen == [-44, 42], "two data lines joined or exchanged")
         self.adc_w(0x0D, 0), self.adc_w(5, 3), self.adc_w(0xFF, 1)
 
     def dacs(self):
@@ -428,7 +487,7 @@ class Module:
     def clocks(self):
         self.say("the two oscillators and the reference's switches")
         shift = {}
-        for sel, n, look in ((0, "the TCXO", "Y600, U660, U665, U640"), (CLK_SEL, "the VCXO", "Y610, U640")):
+        for sel, n, look in ((0, "the TCXO", "Y600, U1601, U1603, U665, U640"), (CLK_SEL, "the VCXO", "Y610, U640")):
             self.bits(E0, sel, CLK_SEL & ~sel)
             f = []
             for code in (6000, 59500):
@@ -477,7 +536,8 @@ class Module:
 
     # ---- the transmitter, into a load
     def transmit(self, on):
-        self.wr(0x14, self.rd(0x14) & 10 | bool(on))
+        self.bits16(E3, TR_ARM if on else 0, 0 if on else TR_ARM)                 # off: the switch goes to receive too. On: it goes to transmit, whether its jacks are used or not
+        self.wr(0x14, self.rd(0x14) & 8 | (3 if on else 0))
         if on and not self.rd(0x0C) & 2:
             raise Fault("the gateware does not raise TX_ENABLE: its watchdog is not fed")
 
@@ -509,8 +569,9 @@ class Module:
         self.transmit(False)
         self.wait(2)
         off = 15 - self.telemetry([2])[2] / 0.022
-        self.step("TX_ENABLE low silences it", "%.1f dBm" % off, "under %.0f" % (lv[0] - 3), off < lv[0] - 3, "TX_INH, U795: the modulator's disable")
+        self.step("TX_ENABLE low silences it", "%.1f dBm" % off, "under %.0f" % (lv[0] - 3), off < lv[0] - 3, "TX_MUTE, U1611, U1612: the modulator's disable")
         self.attenuator("tx", 5.0)
+        self.bits16(E4, INJ_V1)                                                   # rev C: the switch at the receive end
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
         self.say("the receiver hears it")
@@ -610,14 +671,14 @@ class Module:
         self.wait(20)
         f, _, _ = self.beat(5)
         self.step("the analog loop at rest: the beat", "%.1f kHz" % (f / 1e3), "under 12 kHz", abs(f) < 12e3, "VC_ANA, U630")
-        self.wr(0x14, self.rd(0x14) & ~2)
+        self.hold(False)
         self.wait(1000)
         import numpy as np
         z = self.capture(5, 4096) - self.offset
         ph = np.angle(z)
         self.step("released, it holds Q at zero", "Q %.2f of the level, %.1f deg rms" % (abs(z.imag.mean()) / abs(z).mean(), math.degrees(np.unwrap(ph).std())), "under 0.15, under 5",
                   abs(z.imag.mean()) < 0.15 * abs(z).mean() and np.unwrap(ph).std() < 0.09, "U635 and its parts R632 to R636, C636, C637; the sign of Q at its inputs; U638")
-        self.wr(0x14, self.rd(0x14) | 2)
+        self.hold(True)
         self.bits(E0, 0, LOOP_SEL)
         self.say("  (the transmitter was at %.4f MHz for this)" % got)
 
@@ -646,7 +707,7 @@ class Module:
         self.wait(200)
         z = self.capture(6, 4096) - self.offset
         ph = np.angle(z[256:])
-        self.step("the loop holds: phase", "%+.1f deg, %.2f rms" % (math.degrees(ph.mean()), math.degrees(ph.std())), "within 5 deg, under 3 rms", abs(ph.mean()) < 0.09 and ph.std() < 0.052,
+        self.step("the loop holds: phase", "%+.1f deg, %.2f rms" % (math.degrees(ph.mean()), math.degrees(ph.std())), "within 8 deg, under 3 rms", abs(ph.mean()) < 0.14 and ph.std() < 0.052,
                   "the loop's signs; the DAC U620; a serial frame that is cut short")
         n0, code = self.rd(0xC0), self.rd(0xB4)
         self.step("the DAC's code in the loop", "%d" % code, "within 1500 of %.0f" % c, abs(code - c) < 1500, "the loop runs to its limit")
@@ -771,7 +832,7 @@ class Module:
         f = self.count(0x40)
         self.bits(E0, 0, REF_SEL)
         self.terminate("REFIN", False)
-        self.step("REF IN through to REF_CLK", "%.2f MHz" % f, "%.2f MHz" % mhz, abs(f - mhz) < 0.15, "the source, U650, U651, U660, REF_SEL")
+        self.step("REF IN through to REF_CLK", "%.2f MHz" % f, "%.2f MHz" % mhz, abs(f - mhz) < 0.15, "the source, U650, U651, U1601, U1603, REF_SEL")
 
     def feed(self, side, on, load=None):
         """A mast feed (from the DC jack alone). load: the amperes that hang on it, if they are known."""

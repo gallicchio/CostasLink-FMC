@@ -104,10 +104,12 @@ def draw(c):
         run(u, pin, "s:" + cap)
     run(u, "OUT2_P")
     run(u, "OUT2_N")
+    run(u, "OUT3_P")
+    run(u, "OUT3_N")
     finish(u, size=1.0)
     about(u, "LMK1D1204, an LVDS buffer: from the Si549 (rest) or the VCXO. Output 0: the FPGA's second clock, on GBTCLK0. Output 1: the "
              "flip-flops' clock. Output 2: the calibration tone.", cols=56, dy=4 * G)
-    orphans(["R1523", "R1524", "R1525", "R1526", "R1527", "C1528"], 480.0, 330.2, pitch=22 * G)
+    orphans(["R1523", "R1528", "R1524", "R1525", "R1526", "R1527", "C1528"], 480.0, 330.2, pitch=22 * G)
     note(480.0, 340.0, "R1523 ends the VCXO's line and biases input 1. R1524 to R1527: the end of the flip-flops' clock line, 50 ohm a leg on a "
                        "bias of 2.48 V, because an MC100EP52 wants the upper side of a pair at 2.0 V or more.", cols=70)
     guard("U1529", 881.38, 330.2)

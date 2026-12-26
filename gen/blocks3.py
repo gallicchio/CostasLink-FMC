@@ -89,7 +89,9 @@ def station_clock(c):
     # the buffer. Input 1 takes the VCXO, terminated and biased as at U640 (blocks2.clocks)
     c.add("U1520", lib.ic("lmk1d1204"), VDD="3V3_ST", GND="GND", IN_SEL="ST_SEL_B", IN0_P="SI_P", IN0_N="SI_N", IN1_P="ST_IN1",
           IN1_N="ST_VREF", VAC_REF="ST_VREF", OUT0_P="GBT_P", OUT0_N="GBT_N", OUT1_P="STF_P", OUT1_N="STF_N", OUT2_P="STT_P", OUT2_N="STT_N",
-          OUT3_P=None, OUT3_N=None)
+          OUT3_P="STX_P", OUT3_N="STX_N")
+    c.pair("STX", "STX_P", "STX_N")
+    c.two("R1528", R("100R"), "STX_P", "STX_N")                    # the output not used, as its sheet prefers
     for i, (v, n) in enumerate((("100n", "3V3_ST"), ("10n", "3V3_ST"), ("100n", "ST_VREF"))):
         c.two("C%d" % (1520 + i), C(v), n, "GND")
     guard(c, 1529, "ST_SEL", "the Si549, not the VCXO")
@@ -219,14 +221,14 @@ def watches(c):
     c.two("C1640", C("100n"), "5V0_OUT", "GND")
     c.add("U1641", lib.ic("sn74lvc1g06"), A="LOOP0_EN_N", Y="LOOP0_ON", VCC="3V3_D", GND="GND", NC=None)
     c.two("C1641", C("100n"), "3V3_D", "GND")
-    c.two("R1641", R("10k"), "5V0_OUT", "LOOP0_ON")
+    c.two("R1641", R("1k"), "5V0_OUT", "LOOP0_ON")                 # the switch wants its control faster than 10 ns/V: 5 with 12 pF there
     c.two("R1642", R("10k"), "3V3_D", "LOOP0_EN_N")
     c.two("R1643", R("200R"), "LOOP0_B", "IN2_TAP")
 
 
 def tone(c):
     """The switched injection at the receive end (always fitted: the self-test passes it), and the calibration tone: the
-    250 MHz through a CML gate with 45 ps edges, a 25 dB pad, and the switch. Its lines at 5.25 and 5.75 GHz are the
+    250 MHz through an ECL gate with 50 ps edges, a 25 dB pad, and the switch. Its lines at 5.25 and 5.75 GHz are the
     21st and 23rd multiples. The gate runs from a supply of its own, off when no tone is wanted."""
     c.block = "radio"
     # 1 kohm to ground, not 4.7: the switch reads up to 0.2 V as low, and the expander pulls up with 100 uA
@@ -241,14 +243,14 @@ def tone(c):
     c.two("C1670", C("100n"), "STT_P", "TON_P")
     c.two("C1671", C("100n"), "STT_N", "TON_N")
     c.pair("TON", "TON_P", "TON_N")
-    c.add("U1670", lib.ic("nb7l1008m"), VCC="3V3_TONE", GND="GND", VT="TON_VR", VREFAC="TON_VR",
+    c.add("U1670", lib.ic("nb7l1008"), VCC="3V3_TONE", GND="GND", VT="TON_VR", VREFAC="TON_VR",
           **dict({"IN+": "TON_P", "IN-": "TON_N", "Q0+": "TONE_Q", "Q0-": "TONE_QN"},
                  **{"Q%d%s" % (i, s): None for i in range(1, 8) for s in "+-"}))
     c.two("C1672", C("100n"), "TON_VR", "GND")
     for i, v in enumerate(("100n", "100n", "1u")):
         c.two("C%d" % (1673 + i), C(v), "3V3_TONE", "GND")
-    c.two("R1670", R("49R9"), "3V3_TONE", "TONE_Q")
-    c.two("R1671", R("49R9"), "3V3_TONE", "TONE_QN")
+    c.two("R1670", R("150R"), "TONE_Q", "GND")                     # open emitters: the current down, 3 mA left at the low with the pad drawing 7.5
+    c.two("R1671", R("150R"), "TONE_QN", "GND")
     c.two("C1676", C(SW_BLK), "TONE_Q", "TONE_AC")
     # 51 / 402 / 51 ohm: 25 dB between 50 ohm ends (computed)
     c.two("R1672", R("51R"), "TONE_AC", "GND")

@@ -1,0 +1,291 @@
+{
+ "key": "nb7l1008",
+ "value": "NB7L1008",
+ "mpn": "NB7L1008MNTXG",
+ "maker": "onsemi",
+ "lcsc": "C899920",
+ "datasheet": {
+  "file": "datasheets/revC/nb7l1008.pdf",
+  "text": "datasheets/txt/nb7l1008.txt",
+  "doc": "NB7L1008/D Rev. 2",
+  "date": "November 2023",
+  "url": "https://www.onsemi.com/pdf/datasheet/nb7l1008-d.pdf"
+ },
+ "package": {
+  "name": "QFN-32, 5 x 5 mm, 0.5 mm pitch",
+  "pins": 32,
+  "exposed_pad": "ground",
+  "kicad_footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm",
+  "cite": [
+   "L53:  QFN−32 Package, 5 mm x 5 mm Q5"
+  ]
+ },
+ "pins": [
+  {
+   "num": "3",
+   "name": "IN+",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L117: 3, 6 IN, IN LVPECL, CML, Non−inverted / Inverted Differential Clock/Data Input. Note 1"
+  },
+  {
+   "num": "6",
+   "name": "IN-",
+   "kind": "lvds_in",
+   "domain": "VCC",
+   "cite": "L117: 3, 6 IN, IN LVPECL, CML, Non−inverted / Inverted Differential Clock/Data Input. Note 1"
+  },
+  {
+   "num": "4",
+   "name": "VT",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L120: 4 VT Internal 50 W Termination Pin for IN and IN"
+  },
+  {
+   "num": "5",
+   "name": "VREFAC",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L130: 5 VREFAC Output Voltage Reference for Capacitor−Coupled Inputs, only"
+  },
+  {
+   "num": "2",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L121: 2, 7 17,24 GND Negative Supply Voltage, Note 2"
+  },
+  {
+   "num": "7",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L121: 2, 7 17,24 GND Negative Supply Voltage, Note 2"
+  },
+  {
+   "num": "17",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L121: 2, 7 17,24 GND Negative Supply Voltage, Note 2"
+  },
+  {
+   "num": "24",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L121: 2, 7 17,24 GND Negative Supply Voltage, Note 2"
+  },
+  {
+   "num": "1",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "8",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "9",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "16",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "18",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "23",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "25",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "32",
+   "name": "VCC",
+   "kind": "pwr",
+   "domain": null,
+   "cite": "L122: 1, 8, 9, 16, 18, VCC Positive Supply Voltage, Note 2"
+  },
+  {
+   "num": "31",
+   "name": "Q0+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "30",
+   "name": "Q0-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "29",
+   "name": "Q1+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "28",
+   "name": "Q1-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "27",
+   "name": "Q2+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "26",
+   "name": "Q2-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "22",
+   "name": "Q3+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "21",
+   "name": "Q3-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "20",
+   "name": "Q4+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "19",
+   "name": "Q4-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "15",
+   "name": "Q5+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "14",
+   "name": "Q5-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "13",
+   "name": "Q6+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "12",
+   "name": "Q6-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "11",
+   "name": "Q7+",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "10",
+   "name": "Q7-",
+   "kind": "ana",
+   "domain": null,
+   "cite": "L125: 31, 30, 29, 28, Q0, Q0, Q1, LVPECL Non−inverted / Inverted Differential Output."
+  },
+  {
+   "num": "EP",
+   "name": "GND",
+   "kind": "gnd",
+   "domain": null,
+   "cite": "L131: − EP − The Exposed Pad (EP) on the QFN−32 package bottom is thermally connected to"
+  }
+ ],
+ "supplies": {
+  "VCC": {
+   "vmin": 2.375,
+   "vmax": 3.6,
+   "absmax": 4.0,
+   "cite": [
+    "L47:  Operating Range: VCC = 2.375 V to 3.6 V, GND = 0 V IN Q4",
+    "L162: VCC Positive Power Supply GND = 0 V 4.0 V"
+   ]
+  }
+ },
+ "logic": [],
+ "current": {
+  "VCC": {
+   "typ_ma": 192,
+   "max_ma": 242,
+   "cond": "165 mA of its own (215 at most) and 27 mA of the one loaded pair, two outputs into 150 ohm to ground",
+   "cite": "L193: ICC Power Supply Current, Inputs and Outputs Open 165 215 mA"
+  }
+ },
+ "defaults": null,
+ "sequencing": null,
+ "traps": [
+  "L136: is applied on IN/IN, then the device will be susceptible to self−oscillation. => with no clock it may oscillate: the station clock runs before its supply is switched on, and the supply goes first when it is over",
+  "L221: 5. LVPECL outputs loaded with 50 W to VCC − 2 V for proper operation. => the outputs are open emitters and need a path down; the CML part is the NB7L1008M, order code NB7L1008MMN, with the same pins"
+ ],
+ "figures": {
+  "rise and fall, 20 to 80 %": {
+   "value": 50,
+   "unit": "ps",
+   "cond": "typical, 80 at most",
+   "cite": "L259: tr, tf Output Rise/Fall Times (20% − 80%) Qn, Qn 20 50 80 ps"
+  }
+ },
+ "notes": ""
+}

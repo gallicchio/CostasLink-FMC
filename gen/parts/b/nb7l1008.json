@@ -1,5 +1,5 @@
 {
- "key": "nb7l1008m",
+ "key": "nb7l1008",
  "source": "JLCPCB's own symbol of C899920",
  "package": {
   "name": "",
@@ -139,5 +139,6 @@
    "name": "VCC"
   }
  ],
- "supplies": {}
+ "supplies": {},
+ "value": "NB7L1008"
 }

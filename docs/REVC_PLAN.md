@@ -91,7 +91,7 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 | LMK1D1204RGTR | C2985730 | 1 | 224 | $5.27 (at 20) |
 | MC100EP52DG | C603229 | 3 | 52 (33) | $9.86 |
 | LMK00105SQX | C962537 | 3 | 451 (438) | $5.08 |
-| NB7L1008MNTXG, the tone gate | C899920 | 1 | 33 (33) | $10.71 |
+| NB7L1008MNTXG (the ECL part; the CML one is NB7L1008M**M**N), the tone gate | C899920 | 1 | 33 (33) | $10.71 |
 | HMC8038LP4CETR, T/R switch | C208270 | 1 | 156 (133) | $7.42 (at 20) |
 | DC-012-5A-2.0, vertical DC jack | C381117 | 1 | 4899 | $0.23 (at 20) |
 | SN74LVC2G157DCUR, 2:1 | C473347 | 7 | 735 (718) | $0.61 |
@@ -102,8 +102,11 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
   and 0.13 ps at 1 km for a 60 dB path then hold. What leaks on the board itself, past the switch, is not known and must be measured.
 - **Shared, scarce parts:** ECP5-white-rabbit's two boards take 6 of the 33 free MC100EP52, rev C's two take 6 more. Same pins: MC10EP52 (0 in stock) and the MC100EP52DR2G on reel (C603230, 10). MC100EP51 has a reset where this has D's inverse: not a stand-in. **There is no real second source at JLCPCB;** both boards' parts should be bought
   in one go.
-- **NB7L1008M:** no part with the same pins was found. The NB7L14M (C891910, 8 in stock, $22.85) does the same with four outputs in a 16-pin package: a change of the board.
-- **Tone gate:** 45 ps edges (data sheet, typical), 265 mA. It is switched off by its supply.
+- **NB7L1008:** the CML part NB7L1008M has the same pins but another load (C603390, 3 in stock; asked 2026-12-26 09:43 Pacific). No other part with the same pins was found. The NB7L14M (C891910, 8 in stock, $22.85) does the same with four outputs in a 16-pin package: a change of the board.
+- **Tone gate:** ECL, 50 ps edges and 750 mV (data sheet, typical), 165 mA of its own and 27 mA for the one loaded pair. Its lines are -27 dBm at 5.25 GHz and -29 dBm at 5.75 GHz before the pad (computed, Gaussian edges; -33 and -36 with the slowest edges the sheet allows). After the pad and R801 that is
+  about -79 and -81 dBm at the receiver, as planned.
+- **The tone's order:** the station clock runs first, then the gate's supply (TONE_EN); at the end the supply goes first. With no clock at its input the gate may oscillate by itself (its sheet, note 1).
+- **CLK OUT and PPS OUT come late after their enable:** the LMK00105's enable is taken over by its own input clock, so the first PPS can be up to about two seconds after PPS_OE (computed). Programs must wait for it.
 
 ## 5. What each fitting does
 
