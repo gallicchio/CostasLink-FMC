@@ -1,4 +1,4 @@
-// tb_rev.v - card_rev.v with the three lines as each card holds them: rev B, rev C, no card, and a rev C whose VADJ comes late. Every key is tried on every card. Watches that nothing is driven until strap and
+// tb_rev.v - card_rev.v with the lines as each card holds them: rev B, rev C, no card, and a rev C whose VADJ comes late. Every key is tried on every card. Watches that nothing is driven until strap and
 // key agree, that a wrong key never drives, and that the answer stays while the bus moves the strap line. Ends with "ok" or "FAULT".
 `timescale 1ns/1ps
 `default_nettype none
