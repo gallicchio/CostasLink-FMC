@@ -494,7 +494,8 @@ struct Board {
     uint8_t dev_read() {
         if (dee) { uint8_t v = ee.m[ee.ptr]; ee.ptr = (ee.ptr + 1) & 255; return v; }
         Exp &e = *dev; int r = e.wide ? e.cmd >> 1 : e.cmd, b = e.wide ? e.cmd & 1 : 0; uint8_t v = 0;
-        if (r == 0) { for (int k = 0; k < 8; k++) { double x = level(e.p[8 * b + k]); v |= (uint8_t)((std::isnan(x) ? 0 : x > 0.5 * V(e.vcc)) << k); } v ^= e.inv[b]; }
+        if (r == 0) { for (int k = 0; k < 8; k++) { double x = level(e.p[8 * b + k]); v |= (uint8_t)((std::isnan(x) ? e.wide : x > 0.5 * V(e.vcc)) << k);   // the TCA9555 has 100 kohm to its supply on every pin, the TCA6408A nothing
+                        } v ^= e.inv[b]; }
         else v = r == 1 ? e.o[b] : r == 2 ? e.inv[b] : e.c[b];
         if (e.wide) e.cmd ^= 1;
         return v;

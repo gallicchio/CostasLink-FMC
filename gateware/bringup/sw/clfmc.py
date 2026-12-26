@@ -144,6 +144,19 @@ class Module:
             return None
         return [int(x, 16) for x in a.split()[1:]]
 
+    def part_number(self):
+        """The part number in the identity EEPROM's board area (tools/fru_image.py writes it); None if there is no such area, as in a new part."""
+        b = []
+        for k in range(0, 256, 16):
+            b += self.i2c(EEPROM, [k], 16) or [255] * 16
+        k = 8 * b[3]
+        if b[0] != 1 or sum(b[:8]) & 255 or not 0 < k < 240 or b[k] != 1 or k + 8 * b[k + 1] > 256 or sum(b[k:k + 8 * b[k + 1]]) & 255:
+            return None
+        k += 6
+        for _ in range(3):                                                        # maker, product, serial
+            k += 1 + (b[k] & 63)
+        return "".join(chr(x) for x in b[k + 1:k + 1 + (b[k] & 63)])
+
     def expander(self, addr, value):                                              # TCA6408A: the output register, read back
         self.out[addr] = value
         if self.i2c(addr, [1, value]) is None or self.i2c(addr, [1], 1) != [value]:
@@ -295,7 +308,6 @@ class Module:
         self.step("register 0", "%08x" % a[0], "434c464d", a[0] == 0x434C464D, "the bitstream")
         self.wr(8, 0xA5C35A3C)
         self.step("scratch register", "%08x" % self.rd(8), "a5c35a3c", self.rd(8) == 0xA5C35A3C, "the register bus")
-        self.wr(0x14, 2)                                                          # nothing asked for; LOOP_HOLD high, the analog loop rests
         g = self.rd(0x48)
         self.gate, self.khz = 1 << (g & 255), g >> 8
         self.say("the I2C bus (it works from the carrier's 3.3 V and the module's 3V3_D)")
@@ -305,6 +317,14 @@ class Module:
                               (E1, "U1201", "U1201 and its ADDR pin"), (E2, "U1202", "U1202 and its address pins")):
             got = self.i2c(a, [0], 1)
             self.step("%s at 0x%x" % (what, a), "answers" if got is not None else "silent", "answers", got is not None, look)
+        # which card: rev C has other uses for LA20_N (LOOP_HOLD here), LA11_P and CLK1_M2C_N, so this comes before anything is driven (docs/TIME_TRANSFER_OPTIONS.md 10.5)
+        # Three witnesses. An expander keeps its state when only the FPGA is loaded anew, so P17 counts only while it is an input, which rev B's program leaves it
+        part, p17, d17 = self.part_number(), self.i2c(E2, [0], 2)[1] >> 7, self.i2c(E2, [6], 2)[1] >> 7
+        rev, more = part.rsplit("rev ", 1)[-1] if part and "rev " in part else None, self.i2c(0x23, [0], 1) is not None
+        self.step("the card's revision", "%s; P17 %s; 0x23 %s" % (part or "EEPROM blank", p17 if d17 else "driven", "answers" if more else "silent"), "rev B or blank; P17 1; 0x23 silent",
+                  p17 and d17 and not more and (part is None or rev == "B"),
+                  "the label on the card. This program and its bitstreams are for rev B alone. If it is a rev B: the EEPROM's image (docs/FRU_EEPROM.md), or U1202 pin P17 held low")
+        self.wr(0x14, 2)                                                          # nothing asked for; LOOP_HOLD high, the analog loop rests
         # the values before the directions, so that no pin moves the wrong way for a moment
         self.expander(E0, LED_EN | LED_STAT)
         self.expander(E1, 0)
