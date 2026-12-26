@@ -16,7 +16,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `rtl/ser_usp.v`, `in_mux.v` | the pads of the UltraScale+: 1 ns steps, then 512 fine ones; the choice of an input's source |
 | `sw/timing.py`, `timing_io.c` | the program, and its small helper on the board |
 | `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, thirteen tests; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
-| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim` |
+| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches** |
 | `zcu102/` | the card's build: both cores; the stamper on the seven jacks, the edges on the six; the station's time from the card's 25 MHz |
 
     gateware/timing/tb/build.sh; python3 gateware/timing/tb/test_timing.py
@@ -32,11 +32,13 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | IRIG-B | the pad's pulses, one by one, against a frame written from the format's table, over midnight, a plain and a leap year; back in through the reader; the edge's stamp found | another maker's IRIG-B; a cable; the card's comparators and drivers |
 | bus | a stopped clock gives DEAD and the bus lives | the processor |
 
-The model of the line, the serializer and the pads is by the same author as the gateware. **The tests are tested:** `test_faults.py` plants 23 faults, and each is seen by at least one test (2026-12-26: 18 of 23 at first; two tests made sharper and one new, then all).
+The model of the line, the serializer and the pads is by the same author as the gateware. **The tests are tested:** `test_faults.py` plants 23 faults, and each is seen by at least one test (2026-12-26: 18 of 23 at first; two tests made sharper and one new, then all; run again the same day by another agent: 13 of 13 tests pass, 23 of 23 faults are seen).
 
 **A changed pin map** costs a constraint file (`gen/fmc_pins.py` writes it) and one line per name in the top file. The delay lines are placed in the middle of the chip, whatever the pin. The station's clock into `zcu102/zcu_time_top.v` is three parameters: 25 MHz now, 250 MHz for rev C.
 
 ## The builds (Vivado 2022.1, xczu9eg-2, all constraints met)
+
+The first and the third were built again from the committed source later on 2026-12-26. The first came out the same byte for byte. It needs 9.4 GiB of memory at its peak and 8 minutes.
 
 | | worst setup, hold | |
 |---|---|---|

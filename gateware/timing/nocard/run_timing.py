@@ -2,13 +2,15 @@
 """run_timing.py - the timing core on a ZCU102 with NO card: what each step reads, its limit where one can be given beforehand, and the numbers.
 
     run_timing.py --sim build/timing_sim                        the same steps against the simulator
-    run_timing.py --host petalinux@BOARD preflight              looks only: nothing is loaded, no address of the programmable logic is read
+    run_timing.py --host petalinux@BOARD preflight              looks only: nothing is loaded, no address of the programmable logic is read. Writes down how the board was found
     run_timing.py --host petalinux@BOARD listen                 loads the two listening designs, one after the other, and says whether the four FMC pins follow both weak pulls
     run_timing.py --host petalinux@BOARD load [FILE.bin]        copies and loads the timing design (default clfmc_zcu102_timing.bin of build/zcu102_timing)
-    run_timing.py --host petalinux@BOARD run [--only 1,2,...] [--fmc]     the steps; --fmc: also with pads 2 and 3, the two FMC pins, only after `listen` said that nothing holds them
+    run_timing.py --host petalinux@BOARD run [--only 1,2,...] [--fmc]     the steps; --fmc: also with pads 2 and 3, the two FMC pins: refused unless `listen` found them free since the board's start
+                                                                --secs N: step 10 too, N seconds at rest and N with the board's processor at full load; without it the processor is left alone
+    run_timing.py --host petalinux@BOARD back [FILE on the board]         loads the keeper's own bitstream again (default /tmp/rabbit.bit), if it is the file that preflight saw
     run_timing.py --host petalinux@BOARD clean                  removes /tmp/clfmc_timing and nothing else
 
-The password for sudo on the board comes from the environment, ZCU_SUDO; it goes on standard input and stands in no command line. Every number is also written to build/zcu102_timing/run_<time>.json.
+The whole test in order, with every pin it touches: BOARD_TEST.md. The password for sudo on the board comes from the environment, ZCU_SUDO; it goes on standard input and stands in no command line. Every number is also written to build/zcu102_timing/run_<time>.json.
 """
 import argparse
 import json
@@ -45,19 +47,52 @@ def put(host, name):
     got = [x.split()[0] for x in ssh(host, "md5sum %s/%s %s/timing_io" % (DIR, name, DIR)).splitlines()]
     if want != got:
         raise SystemExit("STOP: the copies on the board differ")
+    load(host, "%s/%s" % (DIR, name))
+
+
+def load(host, path):
+    """A bitstream that lies on the board, into the logic. Nothing of the logic is read here; a caller may go on only when this returns."""
     held = ssh(host, "for p in /proc/[0-9]*; do ls -l $p/fd 2>/dev/null | grep -q /dev/mem && echo $p; done; echo end", True, check=False)
     if held.split() != ["end"]:
         raise SystemExit("STOP: a program holds /dev/mem: %s. It may be reading the design that is to go" % held)
-    print(ssh(host, "fpgautil -b %s/%s -f Full" % (DIR, name), True, check=False))
+    said = ssh(host, "fpgautil -b %s -f Full" % path, True, check=False)
+    print(said)
     state = ssh(host, "cat /sys/class/fpga_manager/fpga0/state")
     print("FPGA manager: " + state)
-    if state != "operating":
+    if state != "operating" or "loaded through FPGA manager successfully" not in said:    # the state alone may still be the last design's
         raise SystemExit("STOP: do not run anything; no address of the logic may be read")
+
+
+FOUND, HEARD = os.path.join(OUT, "board_found.json"), os.path.join(OUT, "listen.json")
+KEEPERS = "/tmp/rabbit.bit"
+
+
+def look(host, path):
+    """What must be the same when the board is given back."""
+    return {"boot": ssh(host, "cat /proc/sys/kernel/random/boot_id"), "state": ssh(host, "cat /sys/class/fpga_manager/fpga0/state"), "firmware": ssh(host, "ls -l /lib/firmware 2>&1 | grep -v ^total", check=False),
+            "disk": ssh(host, "df /lib/firmware | tail -1 | cut -d' ' -f1"), "file": path, "sum": ssh(host, "md5sum %s 2>/dev/null | cut -d' ' -f1" % path, check=False)}
+
+
+def back(host, path):
+    if not os.path.exists(FOUND):
+        raise SystemExit("STOP: preflight wrote nothing down")
+    was = json.load(open(FOUND))
+    now = look(host, path)
+    if not now["sum"] or (now["file"], now["sum"]) != (was["file"], was["sum"]):
+        raise SystemExit("STOP: %s is not the file that preflight saw. Its keeper must load the board" % path)
+    load(host, path)
+    ssh(host, "rm -rf " + DIR)
+    now = look(host, path)
+    bad = [k for k in was if was[k] != now[k]]
+    print("the board is as it was found" if not bad else "STOP: not as it was found: " + "; ".join("%s was %r, is %r" % (k, was[k], now[k]) for k in bad))
+    return bool(bad)
 
 
 def listen(host):
     got = {}
-    for pull in ("pulldown", "pullup"):
+    if os.path.exists(HEARD):
+        os.remove(HEARD)
+    for pull in ("pullup", "pulldown"):
         put(host, "listen_%s.bin" % pull)
         l = Board(host)
         l.ask("w 820 0"), l.ask("s 500000")
@@ -66,6 +101,7 @@ def listen(host):
         got[pull] = (now, hi, lo)
         print("%-9s name %x, the four pins now %x; in half a second seen high %x, seen low %x" % (pull, name, now, hi, lo))
     ok = got["pulldown"] == (0, 0, 15) and got["pullup"] == (15, 15, 0)
+    json.dump({"ok": ok, "boot": ssh(host, "cat /proc/sys/kernel/random/boot_id"), "got": got}, open(HEARD, "w"))
     print("every pin follows both pulls: nothing holds them" if ok else "STOP: a pin does not follow. Leave this connector alone")
     return not ok
 
@@ -394,25 +430,40 @@ class Run:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--only", default=""), ap.add_argument("--fmc", action="store_true"), ap.add_argument("--secs", type=int, default=120)
-    ap.add_argument("what", nargs="?", default="run", choices=("preflight", "listen", "load", "run", "clean")), ap.add_argument("file", nargs="?", default="clfmc_zcu102_timing.bin")
+    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--only", default=""), ap.add_argument("--fmc", action="store_true"), ap.add_argument("--secs", type=int, default=0)
+    ap.add_argument("what", nargs="?", default="run", choices=("preflight", "listen", "load", "run", "back", "clean")), ap.add_argument("file", nargs="?")
     a = ap.parse_args()
     if a.what == "preflight":
-        return preflight(a.host)
+        preflight(a.host)
+        was = look(a.host, a.file or KEEPERS)
+        json.dump(was, open(FOUND, "w"))
+        return print("found: " + json.dumps(was, indent=4))
+    if a.what == "back":
+        return back(a.host, a.file or KEEPERS)
     if a.what == "listen":
         return listen(a.host)
     if a.what == "load":
-        return put(a.host, a.file)
+        return put(a.host, a.file or "clfmc_zcu102_timing.bin")
     if a.what == "clean":
         return print(ssh(a.host, "rm -r %s; ls -la /tmp" % DIR))
     if not a.sim and ssh(a.host, "cat /sys/class/fpga_manager/fpga0/state") != "operating":
         raise SystemExit("STOP: the logic is not loaded")
+    if a.fmc and not a.sim:
+        heard = json.load(open(HEARD)) if os.path.exists(HEARD) else {}
+        if not heard.get("ok") or heard["boot"] != ssh(a.host, "cat /proc/sys/kernel/random/boot_id"):
+            raise SystemExit("STOP: `listen` has not found the FMC pins free since this board started")
     t0, link = time.time(), Link([os.path.join(a.sim, "true")]) if a.sim else Board(a.host)
     r = None
     try:
         r = Run(Timing(link), bool(a.sim), a.fmc, a.host, a.secs)
         if a.sim:
             link.ask("! set jitter 4")
+        else:
+            r.m.wr(0x818, 0), r.m.wait(1000)
+            rest = r.m.rd(0x81C) >> 2
+            r.say("the two FMC pins at rest, on their weak pull-downs", "%x" % rest, rest == 0, "0")
+            if a.fmc and rest:
+                raise SystemExit("STOP: an FMC pin is held high from outside. Nothing was driven")
         for n in ([int(x) for x in a.only.split(",")] if a.only else range(1, 11)):
             f = getattr(r, "s%d" % n)
             print("%d. %s" % (n, f.__doc__))

@@ -3379,3 +3379,18 @@ timing gateware and its test on a ZCU102. The FMC pins of a bare ZCU102 may be d
 
 Answer (Claude Opus 5.6): notes for rev C are section 10 of `docs/TIME_TRANSFER_OPTIONS.md`. Three pins are needed, not four, and no jack is lost for them: the flip-flops take their data from the lines of outputs that exist, the Si549's bus takes CLK1_M2C_N (held low on
 rev B beside the ADC's clock) and LOOP_HOLD (which can go to an expander), the T/R line the ADC's lowest bit.
+
+## Prompt 133 (2026-12-26, about 11:00, from the session that plans Jason's projects, with Jason's words in it)
+
+> You are taking over the timing gateware of the CostasLink-FMC board and its first test on real hardware, from an agent whose whole session was killed at 10:36 today [...] Do phase 1 now and then STOP and report. [...] Rerun the simulations and tests of the timing
+> gateware [...] Find out whether the bitstream for the ZCU102 exists and matches the present source. [...] Write down, in the repository [...], the exact test for the board, step by step [...]
+
+Jason's words in it: make these cards "state of the art wireless two-way time transfer boards too, for 10 MHz, 125 MHz, 1 PPS, IRIG-B, distributed time stamping, distributed timed outputs"; "Do your Costas plan"; "Be careful about using up all of the memory and
+having the system kill you."; and to the test on the bare ZCU102, as it was described to him: "No objection". (Prompts 130 to 132 are on the branch `revC`.)
+
+Answer (Claude Opus 5.6), no hardware touched:
+- **Run again:** 13 of 13 tests pass, 23 of 23 planted faults are seen, the two small benches (`tb_split.v`, `tb_rev.v`) pass, and the board's runner passes in the simulator, also with the two FMC pads. Its IRIG-B step had never been run at all; it passes in the simulator of short seconds.
+- **The bitstream is the present source's:** built again, the test design came out the same byte for byte, in time by 0.483 and 0.010 ns. 9.4 GiB at the peak, 8 minutes.
+- **The test is written down:** `gateware/timing/nocard/BOARD_TEST.md`, with every pin. Two pins of J5 are driven at 1.8 V, LA06_P and LA06_N, and only after a look with the weak pulls.
+- **The runner is stricter:** it refuses to drive an FMC pin unless the look has passed since the board's start, and reads both pins at rest once more; it goes on after a load only if the loader says that it worked (the manager's state could still be the last design's);
+  `preflight` writes down how the board was found, and `back` loads the keeper's own file again and compares. The step that loads the board's processor fully is off unless asked for. Tried against stand-ins for ssh and the board, which are not in the repository.

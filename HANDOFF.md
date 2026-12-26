@@ -6,7 +6,7 @@ Start here, then read the files under "Read first".
 
 Jason: "I'd rather mark the current version as a potential release", and then make these boards good at time transfer too (Prompt 127). Rev B's order files are frozen in `mfg/revB-potential-release-2026-12-26/` (tag of the same name): **never
 change them in place.** The next board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`. The options are in `docs/TIME_TRANSFER_OPTIONS.md`.
-**Jason chose option D on 2026-12-26** ("Draw rev C as option D", Prompt 129): it is drawn on that branch by another agent, with section 10 of the options as its notes; on `main` neither the schematic nor the board changes. The gateware that every option needs has been begun (Prompt 128): the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B, in `gateware/timing/` (its README says what is tested and what is not).
+**Jason chose option D on 2026-12-26** ("Draw rev C as option D", Prompt 129): it is drawn on that branch by another agent, with section 10 of the options as its notes; on `main` neither the schematic nor the board changes. The gateware that every option needs has been begun (Prompt 128): the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B, in `gateware/timing/` (its README says what is tested and what is not). It has run on no board; the test for a bare ZCU102 is written down in `gateware/timing/nocard/BOARD_TEST.md`.
 
 ## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 
