@@ -14,7 +14,7 @@ set_property -dict {PACKAGE_PIN AB12  IOSTANDARD LVCMOS25} [get_ports out0]   ;#
 set_property -dict {PACKAGE_PIN AC12  IOSTANDARD LVCMOS25} [get_ports out1]   ;# single-ended output 1, every site, FMC C11, carrier to module
 set_property -dict {PACKAGE_PIN AC14  IOSTANDARD LVCMOS25} [get_ports out2]   ;# single-ended output 2, every site, FMC C14, carrier to module
 set_property -dict {PACKAGE_PIN AC13  IOSTANDARD LVCMOS25} [get_ports out3]   ;# single-ended output 3, every site, FMC C15, carrier to module
-set_property -dict {PACKAGE_PIN AJ16  IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports st_sda]   ;# the station oscillator's I2C data (rev B: ADC data bit 4), FMC H16, both ways, open drain
+set_property -dict {PACKAGE_PIN AJ16  IOSTANDARD LVCMOS25} [get_ports adc_d4]   ;# ADC data bit 4; I and Q alternate on the bus, FMC H16, module to carrier
 set_property -dict {PACKAGE_PIN AK16  IOSTANDARD LVCMOS25} [get_ports adc_d5]   ;# ADC data bit 5; I and Q alternate on the bus, FMC H17, module to carrier
 set_property -dict {PACKAGE_PIN AD16  IOSTANDARD LVCMOS25} [get_ports adc_d6]   ;# ADC data bit 6; I and Q alternate on the bus, FMC G15, module to carrier
 set_property -dict {PACKAGE_PIN AD15  IOSTANDARD LVCMOS25} [get_ports adc_d7]   ;# ADC data bit 7; I and Q alternate on the bus, FMC G16, module to carrier
@@ -23,7 +23,8 @@ set_property -dict {PACKAGE_PIN AH16  IOSTANDARD LVCMOS25} [get_ports adc_d9]   
 set_property -dict {PACKAGE_PIN AF18  IOSTANDARD LVCMOS25} [get_ports adc_d10]   ;# ADC data bit 10; I and Q alternate on the bus, FMC C18, module to carrier
 set_property -dict {PACKAGE_PIN AF17  IOSTANDARD LVCMOS25} [get_ports adc_d11]   ;# ADC data bit 11; I and Q alternate on the bus, FMC C19, module to carrier
 set_property -dict {PACKAGE_PIN AB15  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in2_p]   ;# single-threshold input 2, every site: the 1 pps by convention, FMC H19; N on AB14 (FMC H20)
-set_property -dict {PACKAGE_PIN AE18  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in3_p]   ;# single-threshold input 3, every site; a slow input, FMC G18; N on AE17 (FMC G19)
+set_property -dict {PACKAGE_PIN AE18  IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports st_sda]   ;# the station oscillator's I2C data; 4.7 kohm to VADJ (rev B: input 3's + leg, driven by the module), FMC G18, both ways, open drain
+set_property -dict {PACKAGE_PIN AE17  IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports cal_on]   ;# high lets the calibration tone into the receiver, if the expander armed it (rev B: input 3's - leg, driven by the module: leave undriven there), FMC G19, carrier to module
 set_property -dict {PACKAGE_PIN AB27  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in0_p]   ;# single-threshold input 0, every site, FMC D20; N on AC27 (FMC D21)
 set_property -dict {PACKAGE_PIN AE27  IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports in1_p]   ;# single-threshold input 1, every site, FMC C22; N on AF27 (FMC C23)
 set_property -dict {PACKAGE_PIN AK27  IOSTANDARD LVDS_25} [get_ports txi0_p]   ;# transmit drive, I axis, pair 1 of 4, FMC G24; N on AK28 (FMC G25)
