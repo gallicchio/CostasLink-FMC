@@ -36,5 +36,5 @@ ai-pcb-design's `guide/verification/gates.md` asks that every board answers its 
 | 31 isolation budget | `docs/DESIGN_NOTES.md`, `docs/REVC_PLAN.md` section 0 | computed, not measured; no cans |
 | 32 RF lines on the filled board | `tools/rf_width.py`, `tools/ref_plane.py`, `tools/ground_check.py` | 0 |
 | 33 accurate analog nets | `tools/ref_plane.py`, `tools/loop_pickup.py` | met for rev B's nets |
-| 34, 35 plotted copper against the circuit, and again 0.05 mm smaller | `tools/net_plotted.py` | see the log |
+| 34, 35 plotted copper against the circuit, and again with every layer 0.045 mm smaller (0.05 would remove the 0.10 mm tracks) | `tools/net_plotted.py` | 3522 pins, 674 nets, 0 in pieces, 0 joined; 3 of 3 planted faults found |
 | solder mask | `tools/mask_dams.py`, `tools/mask_plotted.py` | web 0.150 mm, opening to copper 0.095 mm |

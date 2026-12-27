@@ -15,7 +15,7 @@ with its part; the plotted copper joins what the circuit joins (`tools/net_plott
 
 **Not proved:** the three 5.8 GHz lines of the transmit/receive switch are not simulated as laid; the station clock's jitter, the tone's level and the monitor's size are computed; no bitstream has been built for rev C's pins (Vivado).
 
-**What remains before an order:** the release files made once more after the last changes of text; then Jason's word on the decisions in `docs/REVC_PLAN.md`, the Si549 bought and sent in.
+**What remains before an order:** Jason's word on the decisions in `docs/REVC_PLAN.md`, the Si549 bought and sent in.
 
 **There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
 

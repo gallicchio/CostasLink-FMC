@@ -24,6 +24,7 @@ LIMITS = {
     "min_hole_clearance": 0.2, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.6,
     "min_text_thickness": 0.1, "min_copper_edge_clearance": 0.3, "min_connection": 0.0, "min_resolved_spokes": 1,
     "solder_mask_clearance": 0.0, "solder_mask_min_width": 0.0,
+    "solder_mask_to_copper_clearance": 0.09,                      # JLCPCB: from an opening to another net's copper; at 0 KiCad does not ask
 }
 # name, track, clearance, via diameter, via drill, pair width, pair gap
 CLASSES = [

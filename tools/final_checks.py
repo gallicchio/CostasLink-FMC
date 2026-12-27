@@ -126,6 +126,9 @@ def main():
     zipped = os.path.join(BI.RELEASE, "%s_rev%s_gerbers.zip" % (BI.NAME, BI.REV))
     step("the plotted mask: webs of 0.10 mm, 0.09 mm from an opening to other copper", [sys.executable, "tools/mask_plotted.py", zipped], tail=8)
     step("the plotted mask's check finds six planted faults", [sys.executable, "tools/mask_plotted.py", zipped, "--planted"], tail=7)
+    # the plotted copper as a tester's needles see it: neither KiCad nor the board file in between
+    step("the plotted copper joins what the circuit joins", [sys.executable, "tools/net_plotted.py", zipped], tail=8)
+    step("that check finds three planted faults", [sys.executable, "tools/net_plotted.py", zipped, "--planted"], tail=5)
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
