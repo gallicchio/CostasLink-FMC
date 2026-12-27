@@ -13,7 +13,11 @@ jack: the delay of 1.8 to 2.0 m of RG58 cable.
 |---|---|
 | ![Top](docs/images/readme_render_top.png) | ![Bottom](docs/images/readme_render_bottom.png) |
 
-**This board is rev B.** Rev A is its predecessor, [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2),
+> **Two revisions are here.** To order today: **rev B**, only from `mfg/revB-potential-release-2026-12-26/` (frozen; its KiCad files are at the tag of the same name). **Rev C** is `hardware/` and `mfg/release_revC/`: a candidate, **not finished, not to be ordered yet**.
+> It adds a station clock, clean clock jacks, a transmit/receive switch and a calibration tone on a tongue 45 mm long, and has six fast inputs instead of seven. Its state: the top of [`HANDOFF.md`](HANDOFF.md); what it is: [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md).
+> The text and pictures below are still rev B's where they do not say otherwise.
+
+**The text below describes rev B.** Rev A is its predecessor, [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2),
 a different board on a PYNQ-Z2's header, which was built and measured. Rev B is designed, routed and checked for
 JLCPCB and has not been ordered: every number below is a simulation or an estimate.
 

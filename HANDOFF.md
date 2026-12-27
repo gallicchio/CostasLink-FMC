@@ -1,6 +1,21 @@
-# Handoff: rev C on the branch `revC` (2026-12-26), then rev B as it stood (2026-12-24)
+# Handoff: two revisions, which folder is which (2026-12-26)
+
+| | files for the order | the board's KiCad files | state |
+|---|---|---|---|
+| **rev B** | **`mfg/revB-potential-release-2026-12-26/`**, frozen: never change them in place | the tag `revB-potential-release-2026-12-26` | **can be ordered as it is.** Not ordered |
+| **rev C** | `mfg/release_revC/`, a **candidate** | `hardware/`, on `main` | **not finished: do not order it yet.** Not ordered |
+
+Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bringup`, the documents) is rev C's from here on; only the parts of the text that say so are still rev B's. Rev B's own program and gateware are at the tag:
+`git worktree add ../CostasLink-revB revB-potential-release-2026-12-26`. The bring-up program of rev C refuses a rev B card.
 
 ## Rev C, 2026-12-26
+
+**Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
+with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 41 tests with rev C's program, and its acceptance run stops on 1468 of 2045 planted faults (100 of the others have no reason written yet).
+
+**Not proved:** the three 5.8 GHz lines of the transmit/receive switch are not simulated as laid; the station clock's jitter, the tone's level and the monitor's size are computed; no bitstream has been built for rev C's pins (Vivado).
+
+**What remains before an order:** the release files made once more after the last changes of text; then Jason's word on the decisions in `docs/REVC_PLAN.md`, the Si549 bought and sent in.
 
 **There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
 
@@ -18,8 +33,9 @@ Start here, then read the files under "Read first".
 ## Since 2026-12-26
 
 Jason: "I'd rather mark the current version as a potential release", and then make these boards good at time transfer too (Prompt 127). Rev B's order files are frozen in `mfg/revB-potential-release-2026-12-26/` (tag of the same name): **never
-change them in place.** The next board goes on a branch `revC` in its own work tree, its order files into `mfg/release_revC/`. The options are in `docs/TIME_TRANSFER_OPTIONS.md`.
-**Jason chose option D on 2026-12-26** ("Draw rev C as option D", Prompt 129): it is drawn on that branch by another agent, with section 10 of the options as its notes; on `main` neither the schematic nor the board changes. The gateware that every option needs has been begun (Prompt 128): the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B, in `gateware/timing/` (its README says what is tested and what is not).
+change them in place.** The next board, rev C, was drawn on a branch and merged into `main` the same day ("Merge into main", Prompt 136). The options are in `docs/TIME_TRANSFER_OPTIONS.md`.
+**Jason chose option D on 2026-12-26** ("Draw rev C as option D", Prompt 129): section 10 of the options holds its first notes. The gateware that every option needs has been begun (Prompt 128): the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B, in `gateware/timing/` (its README says what is tested and what is not). **It ran on a bare ZCU102 on 2026-12-26:** one stamp 4.6 to 5.4 ps rms, an edge at a random time 12 ps rms, 1 ns steps within 52 ps, 10 MHz, 1 pps and IRIG-B right (`gateware/timing/nocard/BOARD_TEST.md`). Simulated only: the tables that correct the outputs and the inputs' delays, the block that learns the card's revision,
+the card's own build. Open: the output edges' jitter, which needs a fast oscilloscope, a breakout on J5 and Jason's yes; a new load, another temperature; all that needs a card. The list for the next time is at the end of that page.
 
 ## The state on 2026-12-24, late evening (a sub-agent of the big-plans session, for Jason)
 

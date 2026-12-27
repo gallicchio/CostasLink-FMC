@@ -64,6 +64,14 @@ class Stamps:
             setattr(s, k, v[self.ch == ch])
         return s
 
+    def less(self, off):
+        """The same stamps with each input's own delay taken off (ps, by input). tick and sub stay as the gateware gave them."""
+        s = object.__new__(Stamps)
+        s.__dict__.update(self.__dict__)
+        ps = self.ps - np.asarray(off, float)[self.ch]
+        s.sec, s.ps = self.sec + np.floor(ps / 1e12).astype(np.int64), ps % 1e12
+        return s
+
     def __len__(self):
         return len(self.ch)
 
@@ -72,7 +80,7 @@ class Timing:
     MODES = {"low": 0, "wave": 1, "irig": 2, "same": 3, "edges": 4}
 
     def __init__(self, link, ticks=125_000_000):
-        self.l, self.ticks, self.en = link, ticks, 0
+        self.l, self.ticks, self.en, self.places = link, ticks, 0, {}
         if self.rd(0) != 0x54494D45:
             raise Fault("register 0 is %08x" % self.rd(0))
         i = self.rd(0x0C)
@@ -149,6 +157,29 @@ class Timing:
         """An edge at a whole ns of a second, and `fine` steps later."""
         o = 0x100 + 0x40 * k
         self.wr(o + 0x20, sec), self.wr(o + 0x24, ns >> 3), self.wr(o + 0x28, level << 16 | fine << 4 | ns & 7)
+
+    def learned(self, k, ns8, taps, fine_ps):
+        """What was measured of output k: how late each of the eight ns of a tick leaves (ps), and what the fine delay adds at these taps (ps, from 0 up)."""
+        x = np.arange(512)
+        x = x[x <= taps[-1]]
+        self.places[k] = np.asarray(ns8, float), np.interp(x, taps, fine_ps)
+
+    def place(self, k, ps):
+        """The whole ns and the tap that bring output k nearest to `ps` after a second; ns may be -1: the second before."""
+        ns8, fine = self.places[k]
+        best = None
+        for n in range(int(ps // 1000) - 1, int(ps // 1000) + 1):                  # the fine delay reaches over more than a ns, so a ns that leaves late has one before it
+            e = n * 1000.0 + ns8[n & 7] + fine - ps
+            f = int(np.abs(e).argmin())
+            if best is None or abs(e[f]) < abs(best[2]):
+                best = n, f, float(e[f])
+        return best
+
+    def edge_ps(self, k, sec, ps, level):
+        """An edge at any time, with what was learned of output k. Returns what is left between it and the time asked for, ps."""
+        n, f, e = self.place(k, ps)
+        self.edge(k, sec - (n < 0), n % (self.ticks * 8), level, f)
+        return e
 
     def edges_done(self, k):
         x = self.rd(0x130 + 0x40 * k)

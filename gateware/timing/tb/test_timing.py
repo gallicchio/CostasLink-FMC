@@ -287,6 +287,46 @@ def t_edges():
     assert m.now()[0] == s and x == {"sent": 16, "late": 2, "waiting": 0}, x
 
 
+def t_place():
+    """Edges asked for in ps, from an output whose odd ns leave 20 ps early: without the table they are that far off, with it to half a fine step. Over a second's border too."""
+    got = {}
+    for known in (0, 1):
+        m = bench("short", odd=-20)
+        pads(m, 3), m.out(1, "wave", period=1_000_000, high=10_000), m.out(0, "edges"), m.wait(2100)
+        lat = np.median(truth(m, 3)[1])
+        taps = np.arange(0, 512, 4)
+        m.learned(0, [20 * known, 0] * 4, taps, taps * 4.3)
+        s, rng = m.now()[0] + 2, np.random.default_rng(6)
+        ask = [(s - 1, 1e9 - 1_000_000.0), (s, 0.0), (s, 1_000_000.0 + 1.0)] + [(s, 2_000_000.0 + 1_000_000 * i + float(rng.uniform(0, 8000))) for i in range(5)]
+        for a, ps in ask:
+            m.edge_ps(0, a, ps, 1)
+            t = a * 1_000_000 + int(ps // 1000) + 400
+            m.edge(0, t // 1_000_000, t % 1_000_000, 0)
+        truth(m, 2), m.wait(3300)
+        assert m.edges_done(0) == {"sent": 16, "late": 0, "waiting": 0}
+        r = truth(m, 2)
+        d = np.sort(r[0] * 1e9 + r[1]) - lat - np.sort([a * 1e9 + b for a, b in ask])
+        d -= round(d.mean() / 1e9) * 1e9
+        got[known] = np.ptp(d)                                                     # the table's own zero is any: here an edge right at the second needs the ns before it
+    assert got[0] > 17 and got[1] < 4.6, got
+
+
+def t_offsets():
+    """Four inputs with delays of their own, taken off: the stamps of one edge agree in the mean, over a second's border too."""
+    m = bench(jitter=3)
+    m.inputs(15), m.wr(0x804, 97), m.calibrate(15, 14, 200)
+    m.wait(5)
+    off = np.array([0, 280.0, 335, 402])
+    s = m.stamps(4000, 100)
+    late = s.less(-off)                                                            # as if the ways to the inputs were so much longer
+    d = [late.less(off).of(k).ps[:900] - s.of(k).ps[:900] for k in range(4)]
+    assert np.abs(d).max() < 1e-3 and abs((late.of(3).ps - s.of(3).ps).mean() - 402) < 1e-3
+    e = object.__new__(Stamps)
+    e.__dict__.update(sec=np.array([5, 5]), tick=np.zeros(2, int), sub=np.zeros(2, int), ch=np.array([0, 3]), code=np.zeros(2, int), ps=np.array([100.0, 100.0]))
+    e = e.less(off)
+    assert e.sec.tolist() == [5, 4] and abs(e.ps[1] - (1e12 - 302)) < 1e-3, (e.sec, e.ps)
+
+
 FRAME = 100
 
 

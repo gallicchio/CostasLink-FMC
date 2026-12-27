@@ -216,7 +216,7 @@ Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` an
 
 ## Decisions Jason can reverse
 
-Made while he was away (Prompt 134). Each can be turned round; the last column says what that costs.
+Made while he was away (Prompt 134 of 11:26). Each can be turned round; the last column says what that costs.
 
 | decision | why | the other way |
 |---|---|---|

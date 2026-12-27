@@ -3420,6 +3420,41 @@ each proved with planted faults. The same two measurements on the frozen rev B r
 Answer (Claude Opus 5.6): `tools/mask_plotted.py` reads the Gerbers in the zip (both faces, vias and pours included); 6 of 6 planted faults found; it and its planted faults are steps of `tools/final_checks.py`. The frozen rev B release passes:
 narrowest web 0.150 mm (U1205.1 to U1205.2 on the top, RN720.1 to RN720.2 on the bottom), nearest other copper 0.0901 mm (C1030.2 to N2V5, bottom), against 0.09: nothing to spare there. Rev C's result comes with its release candidate.
 
+## Prompt 133, on main (2026-12-26, about 11:00, from the session that plans Jason's projects, with Jason's words in it)
+
+> You are taking over the timing gateware of the CostasLink-FMC board and its first test on real hardware, from an agent whose whole session was killed at 10:36 today [...] Do phase 1 now and then STOP and report. [...] Rerun the simulations and tests of the timing
+> gateware [...] Find out whether the bitstream for the ZCU102 exists and matches the present source. [...] Write down, in the repository [...], the exact test for the board, step by step [...]
+
+Jason's words in it: make these cards "state of the art wireless two-way time transfer boards too, for 10 MHz, 125 MHz, 1 PPS, IRIG-B, distributed time stamping, distributed timed outputs"; "Do your Costas plan"; "Be careful about using up all of the memory and
+having the system kill you."; and to the test on the bare ZCU102, as it was described to him: "No objection". (Prompts 130 to 132 are on the branch `revC`.)
+
+Answer (Claude Opus 5.6), no hardware touched:
+- **Run again:** 13 of 13 tests pass, 23 of 23 planted faults are seen, the two small benches (`tb_split.v`, `tb_rev.v`) pass, and the board's runner passes in the simulator, also with the two FMC pads. Its IRIG-B step had never been run at all; it passes in the simulator of short seconds.
+- **The bitstream is the present source's:** built again, the test design came out the same byte for byte, in time by 0.483 and 0.010 ns. 9.4 GiB at the peak, 8 minutes.
+- **The test is written down:** `gateware/timing/nocard/BOARD_TEST.md`, with every pin. Two pins of J5 are driven at 1.8 V, LA06_P and LA06_N, and only after a look with the weak pulls.
+- **The runner is stricter:** it refuses to drive an FMC pin unless the look has passed since the board's start, and reads both pins at rest once more; it goes on after a load only if the loader says that it worked (the manager's state could still be the last design's);
+  `preflight` writes down how the board was found, and `back` loads the keeper's own file again and compares. The step that loads the board's processor fully is off unless asked for. Tried against stand-ins for ssh and the board, which are not in the repository.
+
+## Prompt 134, on main (2026-12-26, about 11:52, from the session that plans Jason's projects, not his words)
+
+> Phase 2: ZCU102 2 is yours. [...] Point 3, the drift step that loads the processor, stays OFF. [...] Find out which clock every register the processor can reach is on in all three of your designs [...]. If any part of your designs depends on PL0, do not load anything [...].
+
+Answer (Claude Opus 5.6): `gateware/timing/nocard/BOARD_TEST.md` has the numbers.
+- **The clocks first:** nothing in the three routed designs hangs on PL0; the bus runs on the board's 125 MHz oscillator.
+- **The first run passed every step.** One stamp 4.6 to 5.3 ps rms, the stamper's error by a second ruler 5 ps rms, 1 ns steps within 52 ps, edges at random times 12 ps rms, IRIG-B right over the year's end.
+- **The repeat passed all but IRIG-B's error count,** a fault of the runner: the count goes on from the run before. Seen again in the simulator, mended, not run on the board since.
+- The board was given back as it was found, its keeper's design loaded again. J5's LA06 was driven only after the look with the weak pulls.
+
+## Prompt 135, on main (2026-12-26, about noon, from the session that plans Jason's projects, not his words)
+
+> A bounded follow-up, with NO further board time today [...]: 1. From the two runs' recorded data, test your own surmise with numbers: build the correction from run 1 only and apply it to run 2 [...]. 2. If the correction holds, put it where it belongs [...] and write the calibration of the four inputs' offsets [...]. 3. Extend the test page with
+> a short "next time on the board" list [...]. 4. Update `gateware/timing/README.md` and `HANDOFF.md` [...].
+
+Answer (Claude Opus 5.6): the numbers are in `gateware/timing/nocard/BOARD_TEST.md`.
+- **Half of the surmise was wrong.** The stamper's error by the second ruler goes from 5 to 0.6 ps rms with the first run's table, but most of it is the ruler's own. The stamps get no correction.
+- **The other half holds:** the first run's table of pad 0's 1 ns steps takes edges at random times, which had no part in it, from 11.5 to 8.4 ps rms. Pads 2 and 3 on J5 behave otherwise, and why is open.
+- **Written and simulated only:** the outputs' table, the inputs' delays, and the steps of the runner for both. 15 of 15 tests pass.
+
 ## Prompt 136 (2026-12-26, about 15:57, Jason's words, passed on by the session that plans his projects)
 
 > Merge into main. Tell the other bell agents that they should merge into main. Any other branch will almost certainly go unnoticed and ignored and will diverge from main, which is the only branch I look at.
