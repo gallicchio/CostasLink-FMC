@@ -1,6 +1,6 @@
-# Rev C: what is decided before the schematic (option D)
+# Rev C: what was decided before the schematic (option D), and since
 
-2026-12-26. Nothing here is drawn or tried. *Computed*, *data sheet* and *guess* are marked. The reasons behind option D are in `TIME_TRANSFER_OPTIONS.md`, sections 3, 4 and 10. Rev B stays frozen in `mfg/revB-potential-release-2026-12-26/`.
+2026-12-26. Drawn and routed since; nothing is built. Where a section below differs from the board, the board and the table at the end hold. *Computed*, *data sheet* and *guess* are marked. The reasons behind option D are in `TIME_TRANSFER_OPTIONS.md`, sections 3, 4 and 10. Rev B stays frozen in `mfg/revB-potential-release-2026-12-26/`.
 
 ## 0. The owner's answer of 2026-12-26, and what it changes
 

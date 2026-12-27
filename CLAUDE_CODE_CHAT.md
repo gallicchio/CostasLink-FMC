@@ -3392,6 +3392,14 @@ those of Prompt 130, and today's:
 
 > Be careful about using up all of the memory and having the system kill you.
 
+Answer (Claude Opus 5.6):
+- **The router** could walk in a circle at a via that two nets wanted, and wrote that path down until the memory was full. Mended, it needs 1.9 GB at the peak (one pass, measured). All of it ran under the limit of 16 GB.
+- **Rev C is placed, routed and checked:** no KiCad error, nothing unconnected, the fast path rev B's piece for piece (114 nets, 929 pieces, 143 parts). Every gate of `tools/final_checks.py` is met but C5, which rev B has too.
+- **The program and the simulated board** follow the new pins: 41 of 41 tests (rev B's had 31; 38 stood on the branch when this work was taken over). The acceptance run now tests the station clock, the four references, the clean jacks, the tone and the monitor.
+  It stops on 1468 of 2045 planted faults; 100 of the others have no reason written.
+- **The bitstreams** for the ZedBoard and the ZCU102 are built and in time.
+- **`mfg/release_revC/` is a candidate.** What is missing stands at the top of `HANDOFF.md`.
+
 ## Prompt 132 (2026-12-26, about 11:06, Jason's words, passed on by the session that plans his projects; on branch revC)
 
 > I'll leave the shield cans off for now.
@@ -3418,7 +3426,8 @@ One more release check, after a fault found on BenchPower: the strip of solder m
 each proved with planted faults. The same two measurements on the frozen rev B release, read only.
 
 Answer (Claude Opus 5.6): `tools/mask_plotted.py` reads the Gerbers in the zip (both faces, vias and pours included); 6 of 6 planted faults found; it and its planted faults are steps of `tools/final_checks.py`. The frozen rev B release passes:
-narrowest web 0.150 mm (U1205.1 to U1205.2 on the top, RN720.1 to RN720.2 on the bottom), nearest other copper 0.0901 mm (C1030.2 to N2V5, bottom), against 0.09: nothing to spare there. Rev C's result comes with its release candidate.
+narrowest web 0.150 mm (U1205.1 to U1205.2 on the top, RN720.1 to RN720.2 on the bottom), nearest other copper 0.0901 mm (C1030.2 to N2V5, bottom), against 0.09: nothing to spare there. Rev C: narrowest web 0.150 mm (U1606 on the top, U1607 on the bottom), nearest
+other copper 0.095 mm (C1225.2 to VCXO_VC, bottom), 0 faults. KiCad's own check asks for the 0.09 mm too now (`solder_mask_to_copper_clearance`).
 
 ## Prompt 133, on main (2026-12-26, about 11:00, from the session that plans Jason's projects, with Jason's words in it)
 
