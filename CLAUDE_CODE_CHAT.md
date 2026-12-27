@@ -3470,3 +3470,9 @@ Answer (Claude Opus 5.6): the numbers are in `gateware/timing/nocard/BOARD_TEST.
 
 Answer (Claude Opus 5.6): rev C is merged into `main` from here on, and `main` moves with each whole step. Rev B's order files stay as they were in `mfg/revB-potential-release-2026-12-26/`, and its board under the tag of the same name. The top of `HANDOFF.md`
 and of `README.md` says which folder is which and what rev C still lacks. Nothing is pushed.
+
+## Prompt 137 (2026-12-26, about 16:44, typed by Jason to the session that plans his projects)
+
+> The design seems to have stabilized. Do another big top to bottom design review yourself, from concept all the way down to PCB pads and mechanical issues. Look for every relevant lesson in  ~/pcbs/ai-pcb-design, where my lessons on circuit, schematic, and PCB design live. Feel free to modify or add to ai-pcb-design as you learn new things. Look at my other PCBs in ~/pcbs/ and communicate with the other Claude sessions, who are reviewing other boards.before ordering. Be sure to log this, along with all other prompts in the CHAT, and log your response there and put it in the chat.
+
+(Taken to mean rev C, the design on `main`, with whatever it shows about the frozen rev B. The review is `design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`.)
