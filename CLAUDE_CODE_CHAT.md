@@ -3476,3 +3476,31 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 > The design seems to have stabilized. Do another big top to bottom design review yourself, from concept all the way down to PCB pads and mechanical issues. Look for every relevant lesson in  ~/pcbs/ai-pcb-design, where my lessons on circuit, schematic, and PCB design live. Feel free to modify or add to ai-pcb-design as you learn new things. Look at my other PCBs in ~/pcbs/ and communicate with the other Claude sessions, who are reviewing other boards.before ordering. Be sure to log this, along with all other prompts in the CHAT, and log your response there and put it in the chat.
 
 (Taken to mean rev C, the design on `main`, with whatever it shows about the frozen rev B. The review is `design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`.)
+
+### Response to Prompt 137 (2026-12-26, 16:50 to 18:37, Claude Opus 5.6)
+
+**CostasLink-FMC rev C can be ordered once its Si549 oscillators are specified, bought and sent in.** The review found no wiring fault in the new circuit. It found three serious problems elsewhere, and all three are fixed. Nothing of rev C has been on a bench. Report: `design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`, sixteen findings.
+
+**Serious, fixed**
+
+1. **A likely short at the 12 V input.** The new upright DC jack stands on a flat metal foot at 12 V, and the ground pour lay under it with only solder mask between. The foot now stands on copper of its own net. Rev B's jack is another and does not have this.
+2. **The receive slots would have pushed the transmit LO.** One gate both threw the T/R switch and muted the modulator; rev A measured that this mute moves the LO by 7 to 16 ppb. The two are separate lines now (3 mm of new track), so the gateware can keep the modulator on.
+3. **The six fiducials had no copper,** only dots of silkscreen. Fixed on rev C. **Rev B's frozen order files have the same fault** and were not changed.
+
+**Smaller, fixed**
+
+- The 3.8 V converter's switch node was 0.35 mm wide for up to 2.25 A; it is 0.8 mm. The gate that should have seen it still held rev B's current.
+- REF IN and REF OUT had no ink under their grounded bases, where signal lines run.
+- With everything on, the card takes 1.25 A at 12 V, and its own fuse may stop at 1.1 A. The bring-up program now warns or refuses, and asks for the DC jack.
+- Texts cut or printed off the board (the DC jack's voltage label among them), seven ground vias under four chips, errors in the bring-up guide and the order notes.
+
+**Not fixed**
+
+- A fan's plug does not fit on its header while a cable is on REF OUT. Single jumper leads do.
+- The 250 MHz clock may leak into the receiver: its harmonics fall on both carriers. Only the bench can tell; the bring-up guide has a test.
+
+**Checks:** every gate passes but the receive chain's, 4.9 dB below ideal at 5.25 GHz as on rev B. The simulated board passes its 41 tests, and its acceptance run stops on 1478 of 2045 planted faults.
+
+**Other boards:** hints from the BenchPower, DroneSAR, ECP5-white-rabbit and RACON sessions led to four of these findings. The DC jack's finding led DroneSAR to metal under its Ethernet jack. The lessons are in ai-pcb-design. What the DroneChirp boards should be checked for before an order is in DroneChirp-ECP5's `docs/HANDOFF.md`.
+
+**For Jason:** the Si549's six digits come from Skyworks (send 3 for rev C, or one lot of 8 to serve ECP5-white-rabbit too). If he would rather order rev B, its fiducials should get copper first. The older choices stand in the table "Decisions Jason can reverse" of `docs/REVC_PLAN.md`. Committed on `main`, not pushed.

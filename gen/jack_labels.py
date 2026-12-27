@@ -116,6 +116,8 @@ def place(board, pcbnew, outline, voids=()):
         for s, (cu, mask, crt, silk) in S.items():
             if d.GetClass() == "PCB_TEXT" and d.GetLayer() == silk:
                 texts[s].append(box(d.GetBoundingBox(), 0.2))
+            elif d.GetClass() == "PCB_SHAPE" and d.GetLayer() == mask:       # a drawn opening clips silk as a pad's does (the shield's solder line)
+                pads[s].append(box(d.GetBoundingBox(), GAP))
     placed = {s: list(texts[s]) for s in S}             # the board's own texts are as fixed as a placed label
     out = []
     x0b, y0b, x1b, y1b = outline
@@ -189,6 +191,8 @@ def place(board, pcbnew, outline, voids=()):
                             # opening clips it: both all but forbidden, a long leader to blank board preferred
                             cost += (100 * _overlap(c, o_pads) + 30 * _overlap(c, o_small) + 400 * _overlap(c, o_big)
                                      + 600 * _overlap(c, o_mine) + 600 * _overlap(c, o_placed) + 3 * _overlap(c, o_refs))
+                            if _overlap(c, o_pads) > 0:
+                                cost += 60.0                                  # any stroke lost is a fault (tools/marks_check.py)
                             if best is None or cost < best[0]:
                                 best = (cost, x, y, ang, c)
                     x += 0.5

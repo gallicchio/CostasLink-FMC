@@ -208,9 +208,19 @@ class Module:
         """CAL_ON: the FPGA's own fast switch of the tone. It counts only for the way that the expander has armed."""
         self.wr(0x14, self.rd(0x14) & ~CAL_ON | CAL_ON * bool(on))
 
+    def room(self, more, what):
+        """`more` amperes on the carrier's 12 V. The FMC standard gives 1 A; U200 stops at 1.25 A, 1.1 at the least, and takes every supply with it. The clock and the tone with the PA off come to 1.1 A, with it to 1.25 (docs/MODEL_CHECKS.md)."""
+        fmc = self.telemetry([9]).get(9, 0) / 0.48                                # none of it while the DC jack feeds the module; and nothing is read while the gateware's loop has the serial bus
+        if fmc > 0.1 and fmc + more > 1.0:
+            line = "%s: the carrier's 12 V goes from %.2f to about %.2f A, over the FMC's 1 A. 12 V in the DC jack takes it off the carrier" % (what, fmc, fmc + more)
+            if fmc + more > 1.15:
+                raise Fault(line + "; or switch the PA off first")
+            self.say(line)
+
     def tone(self, on, where="rx"):
         """The calibration tone, armed and switched on. rx: at the receiver's input over R801; ant: at the ANT jack, behind the T/R switch. The gate may oscillate by itself without a clock: the station clock comes first, and at the end the gate's supply goes first."""
         if on:
+            self.room(0.10 if self.pins16(E4) & PG_ST else 0.26, "the tone and its clock")
             self.bits16(E3, ST_EN)
             self.wait(600)
             if not self.pins16(E4) & PG_ST:
@@ -641,13 +651,14 @@ class Module:
         off = 15 - self.telemetry([2])[2] / 0.022
         self.step("TX_ENABLE low silences it", "%.1f dBm" % off, "under %.0f" % (lv[0] - 3), off < lv[0] - 3, "TX_MUTE, U1611, U1612: the modulator's disable")
         alone = []
-        for bit in (TX_ENABLE, TX_ON):                                            # with TR_ARM up: it takes both of the FPGA's lines to transmit
-            self.bits16(E3, TR_ARM)
-            self.wr(0x14, self.rd(0x14) & (EDGES | CAL_ON | CARD_C) | bit)
+        for arm, lines in ((TR_ARM, TX_ENABLE), (TR_ARM, TX_ON), (0, TX_ENABLE | TX_ON)):      # TX_ENABLE is the modulator's, TX_ON the T/R switch's, and neither counts before TR_ARM
+            self.bits16(E3, arm, TR_ARM & ~arm)
+            self.wr(0x14, self.rd(0x14) & (EDGES | CAL_ON | CARD_C) | lines)
             self.wait(2)
             alone.append(15 - self.telemetry([2])[2] / 0.022)
         self.transmit(False)
-        self.step("TX_ENABLE alone, TX_ON alone", "%.1f, %.1f dBm" % tuple(alone), "both under %.0f" % (lv[0] - 3), max(alone) < lv[0] - 3, "TX_ON at the connector's pin, U400, U1610, U1611: one of the two lines does nothing")
+        self.step("TX_ENABLE alone, TX_ON alone, both without TR_ARM", "%.1f, %.1f, %.1f dBm" % tuple(alone), "%.0f, then both under %.0f" % (lv[-1], lv[0] - 3), abs(alone[0] - lv[-1]) < 2.5 and max(alone[1:]) < lv[0] - 3,
+                  "TX_ENABLE and TX_ON at the connector's pins, U400, U1610, U1611, R1610")
         self.attenuator("tx", 5.0)
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
@@ -857,6 +868,8 @@ class Module:
 
     def acceptance(self, plug, power="carrier"):
         """Everything on a new board. plug(text) tells the person what to connect and waits; the simulator's test connects it by itself."""
+        if power == "carrier":
+            self.say("12 V from the carrier: the last part, the PA with the clock and the tone, takes 1.15 to 1.25 A, and U200 may stop at 1.1. Better 12 V in the DC jack, and --jack")
         self.analog_loop(self.selftest())
         self.transmit(False)
         self.mute("tx")
@@ -1009,12 +1022,16 @@ class Module:
         self.wait(100)
         self.transmit(True)
         got = []
-        for on in (0, 1):
-            if on:
+        for k in range(3):
+            if k == 1:
                 self.tone(True, "ant")
                 self.wait(5)
+            elif k == 2:                                                          # a receive slot: the modulator on, the switch at receive, so the mixer has no carrier
+                self.wr(0x14, self.rd(0x14) & ~TX_ON)
+                self.wait(5)
             got.append(self.monitor()[1])
-        self.step("the monitor's mixer: without the comb, with it", "%.2f, %.2f mV" % tuple(1e3 * x for x in got), "under 0.5, over 2", got[0] < 0.5e-3 and got[1] > 2e-3, "U1720 and its supply, U1721, U1615 (TR_ARM), CAL_ANT_ARM, the short cable")
+        self.step("the monitor's mixer: without the comb, with it, with it and TX_ON low", "%.2f, %.2f, %.2f mV" % tuple(1e3 * x for x in got), "under 0.5, over 2, under 0.5",
+                  got[0] < 0.5e-3 and got[1] > 2e-3 and got[2] < 0.5e-3, "U1720 and its supply, U1721, U1615 (TR_ARM, TX_ON), CAL_ANT_ARM, the short cable")
         self.tone(False)
         self.transmit(False)
         self.attenuator("tx", 31.75), self.attenuator("rx", 31.75)
@@ -1049,7 +1066,7 @@ class Module:
         """A mast feed (from the DC jack alone). load: the amperes that hang on it, if they are known."""
         b, ch = (MAST_RX, 12) if side == "rx" else (MAST_TX, 11)
         if on:
-            # The switches hang on the jack before its lockout (17 V), with none of their own. Nothing measures the jack's voltage. But its eFuse carries the
+            # The switches hang on the jack before its lockout (17 V); rev B's have none of their own. Nothing measures the jack's voltage. But its eFuse carries the
             # module's current only while that voltage is in range, and then the carrier's eFuse carries none.
             t = self.telemetry([9, 10])
             fmc, jack = t[9] / 0.48, t[10] / 0.24

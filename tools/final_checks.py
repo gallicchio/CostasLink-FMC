@@ -87,7 +87,7 @@ def main():
     # the switch nodes and the DC jack's path: nets rail_drop does not judge, or judges only at their long tracks (2026-12-24)
     step("each ampere's way widened where it is too narrow", [sys.executable, "tools/neck_check.py", "--fix", BI.PCB], tail=1)
     # the stack-up, finish, revision and date in the board file, so that the Gerber job file says what is ordered
-    step("ink between the jacks' metal bodies and the tracks under them", [sys.executable, "tools/shell_ink.py", BI.PCB], tail=1)
+    step("ink between the jacks' metal bodies and the tracks under them", [sys.executable, "tools/shell_ink.py", BI.PCB], tail=2)
     step("the board file says what is ordered", [sys.executable, "tools/board_facts.py", BI.PCB], tail=1)
     step("DRC", [sys.executable, "tools/drc.py", BI.PCB], tail=24)
     filled = os.path.join(ROOT, "build", "drc", BI.NAME + ".kicad_pcb")
@@ -132,6 +132,7 @@ def main():
     # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
     # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
     step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
+    step("copper in every fiducial, every silkscreen text on the board and uncut, and four planted faults found", [sys.executable, "tools/marks_check.py", BI.PCB, "--planted"], tail=7)
     step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
     # the temperatures with the fan the README asks for (2 m/s and more), on the board's own outline (design review
     # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)

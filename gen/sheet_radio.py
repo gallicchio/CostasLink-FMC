@@ -64,7 +64,7 @@ def draw(c):
     run(v, "Y", "u:R1611")
     finish(u, size=1.0)
     finish(v, size=1.0)
-    about(u, "The mute: the modulator's DSOP is high, its output off, unless TX_EN and TX_GO are both high. Open drain onto the modulator's 5 V, so "
+    about(u, "The mute: the modulator's DSOP is high, its output off, unless TX_EN and TR_ARM are both high. TX_ON does not touch it: a slot can be muted by a zero baseband with the modulator left on. Open drain onto the modulator's 5 V, so "
              "it is muted too while the logic has no supply.", cols=50, dy=4 * G)
     u = chip("U1615", 762.0, 177.8)
     decouple(u, ["VDD"], ["C1615"], side=+1)

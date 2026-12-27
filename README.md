@@ -54,7 +54,7 @@ experiment's photon detectors and Pockels cells join the same fast path.
 | antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
 | range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | 974 mA from the carrier's 12 V (the FMC allows 1 A), 11.7 W typical: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
+| power | 974 mA from the carrier's 12 V as rev B's radio (the FMC allows 1 A), 11.7 W typical; 1247 mA, 15.0 W with rev C's station clock and tone: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
 | cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 100 C against its 85 C rating; at 2 m/s about 82 C, at 3 m/s about 78 C (est., `sim/thermal.py`, a release gate at 2 m/s). Put the fan close, at full speed | |
 | timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; the 1 pps on IN2; REF OUT to the next module | |
 | **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; under 1 ps of noise averaged over 1 s (est., [docs/TIME_TRANSFER.md](docs/TIME_TRANSFER.md)). What limits it: calibration, and each module's temperature, 1 to 3 ps/°C | |
@@ -105,7 +105,7 @@ radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.m
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.5 A (0.43 to 0.58 A); a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
 | DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). The module locks out above about 17.5 V, but the two feeds up the antenna cables do not: never a laptop's 20 V. A reversed plug sees a diode. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second** |
-| FMC connector (back) | in from the carrier | 12 V (974 mA typical of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| FMC connector (back) | in from the carrier | 12 V (974 mA typical, 1247 mA with the station clock and the tone, of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
 off with an arrow. Every part that fits its pads turned round has a pin-1 or cathode mark with nothing printed over

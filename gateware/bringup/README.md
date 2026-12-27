@@ -74,8 +74,8 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 
 ## What it cannot show
 
-- **A wrong board is noticed in about seven cases of ten**: the acceptance run stops on 1468 of 2045 planted faults of rev C (2026-12-26). In 48 more only the simulator complains. 429 have a written reason in `test_faults.py`, most of them pull-downs that count only
-  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none, and 100 have none (75 of 1598 on rev B). The run was made in three passes: what an earlier pass had caught was not tried again after the program had grown.
+- **A wrong board is noticed in about seven cases of ten**: the acceptance run stops on 1478 of 2045 planted faults of rev C (2026-12-26). In 41 more only the simulator complains. 429 have a written reason in `test_faults.py`, most of them pull-downs that count only
+  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none, and 97 have none (75 of 1598 on rev B). The run was made in passes: what an earlier pass had caught was not tried again after the program had grown, but for the faults on lines that the review of 2026-12-26 touched.
 - **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
 - The receiver has thermal noise, and the oscillators a random starting phase and error (`BSIM_SEED=n`; 24 seeds passed). No phase noise, no quadrature error, no harmonics, no reflections. The radio levels are the data sheets' typical gains.
 - The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).

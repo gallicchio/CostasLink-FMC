@@ -483,6 +483,13 @@ def _seg_box(x1, y1, x2, y2, b, grow):
     return t0 <= t1
 
 
+def on_board(room, b, pcbnew):
+    """Whether the box b (mm) lies whole in the polygon: its four corners and, for an outline with a step in it, the
+    middles of its sides."""
+    xs, ys = (b[0], (b[0] + b[2]) / 2, b[2]), (b[1], (b[1] + b[3]) / 2, b[3])
+    return all(room.Contains(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y))) for x in xs for y in ys)
+
+
 def tidy_texts(board, pcbnew, keep_hidden=()):
     """Every part's reference on the silkscreen put beside its own part where it covers no mask opening, no pin-1 mark
     or dot, no other part's courtyard, no other text and no connector's label; a reference with no such place is not
@@ -490,7 +497,12 @@ def tidy_texts(board, pcbnew, keep_hidden=()):
     (shown, hidden) as lists of references."""
     sv = Survey(board, pcbnew)
     mm, MM = pcbnew.ToMM, pcbnew.FromMM
-    edge = _box(board.GetBoardEdgesBoundingBox(), mm)
+    # the outline itself, 0.3 mm in, not its bounding box: rev C's board is a T, and three references were printed in
+    # the air beside its tongue (design review 2026-12-26, finding 6)
+    room = pcbnew.SHAPE_POLY_SET()
+    if not board.GetBoardPolygonOutlines(room, False):
+        raise SystemExit("pin_marks: the board's outline is not closed")
+    room.Deflate(MM(0.3), pcbnew.CORNER_STRATEGY_CHAMFER_ALL_CORNERS, MM(0.005))
     shown, hidden = [], []
     for side, (cu, mask, crt, silk, fab) in sv.S.items():
         pads, yards, keep, texts = _Grid(), _Grid(), _Grid(), _Grid()
@@ -503,11 +515,13 @@ def tidy_texts(board, pcbnew, keep_hidden=()):
             if s_ != side:
                 continue
             for g in fp.GraphicalItems():         # every filled silkscreen shape is a mark: a triangle, a dot
-                if g.GetClass() == "PCB_SHAPE" and g.GetLayer() == silk and (g.IsFilled() if hasattr(g, "IsFilled") else False):
+                if g.GetClass() == "PCB_SHAPE" and g.GetLayer() == silk and g.IsSolidFill():
                     keep.add(_box(g.GetBoundingBox(), mm))
             for kb in sv.rows.get(ref, {}).get("keep", ()):
                 keep.add(kb)
         for d in board.GetDrawings():
+            if d.GetLayer() == mask and d.GetClass() == "PCB_SHAPE":      # a drawn opening clips silk as a pad's does
+                pads.add(_box(d.GetBoundingBox(), mm))
             if d.GetLayer() != silk:
                 continue
             if d.GetClass() == "PCB_TEXT":
@@ -520,7 +534,7 @@ def tidy_texts(board, pcbnew, keep_hidden=()):
                     keep.add(_box(d.GetBoundingBox(), mm))
 
         def free(b, own):
-            if b[0] < edge[0] + 0.3 or b[2] > edge[2] - 0.3 or b[1] < edge[1] + 0.3 or b[3] > edge[3] - 0.3:
+            if not on_board(room, b, pcbnew):
                 return False
             if pads.hit(b, 0.1) or keep.hit(b, 0.15) or texts.hit(b, 0.12) or yards.hit(b, 0.0, but=own):
                 return False

@@ -180,7 +180,22 @@ def where(t):
 
 def face(copper, openings):
     """(faults, openings with copper, the least web, the least way to other copper)"""
-    own = lambda t: t.net if t.net and t.net != "N/C" else "alone " + where(t)                          # noqa: E731
+    # Copper without a net that overlaps is one piece: KiCad plots a filled circle, a fiducial's dot, as two half strokes (2026-12-26)
+    lone = [t for t in copper if not (t.net and t.net != "N/C")]
+    first = list(range(len(lone)))
+
+    def root(i):
+        while first[i] != i:
+            i = first[i]
+        return i
+    if lone:
+        near = STRtree([t.shape for t in lone])
+        for i, t in enumerate(lone):
+            for j in near.query(t.shape, predicate="intersects"):
+                if j < i and lone[j].shape.intersection(t.shape).area > 1e-4:
+                    first[root(i)] = root(int(j))
+    named = {id(t): "alone " + where(lone[root(i)]) for i, t in enumerate(lone)}
+    own = lambda t: named.get(id(t)) or t.net                                                          # noqa: E731
     cu, nets = [], []
     for t in copper:
         for q in tiles(t.shape):

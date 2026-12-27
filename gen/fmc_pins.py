@@ -85,8 +85,8 @@ for i in range(4):
 line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock, 5 MHz at most")
 line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
 line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
-line("TX_ON", 20, "N", C2M, SLOW, "high transmits, if the expander's TR_ARM is set; low receives, muted (rev B: LOOP_HOLD)")
-line("TX_ENABLE", 21, "P", C2M, SLOW, "transmitter and outputs allowed; low at power-up")
+line("TX_ON", 20, "N", C2M, SLOW, "high throws the T/R switch to transmit, if the expander's TR_ARM is set; low, to receive (rev B: LOOP_HOLD)")
+line("TX_ENABLE", 21, "P", C2M, SLOW, "high lifts the modulator's mute, if TR_ARM is set; low at power-up (rev B: the outputs' enable too, now OUT_EN)")
 line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the expander's address names is asserted only while this is high")
 # ---- the two clock pairs: the only clocks ----
 T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))

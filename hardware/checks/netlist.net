@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-26T16:12:58")
+		(date "2026-12-26T18:09:03")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -91587,6 +91587,12 @@
 				(pinfunction "B_2")
 				(pintype "input")
 			)
+			(node
+				(ref "U1611")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "input")
+			)
 		)
 		(net
 			(code "593")
@@ -92329,12 +92335,6 @@
 				(pin "4")
 				(pinfunction "Y_4")
 				(pintype "output")
-			)
-			(node
-				(ref "U1611")
-				(pin "2")
-				(pinfunction "B_2")
-				(pintype "input")
 			)
 			(node
 				(ref "U1615")

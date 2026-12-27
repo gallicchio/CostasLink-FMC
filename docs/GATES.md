@@ -13,7 +13,7 @@ ai-pcb-design's `guide/verification/gates.md` asks that every board answers its 
 | 4 no word over another | `tools/sch_text_check.py` | 0 |
 | 5 DRC, parity | `tools/drc.py`, `tools/parity_check.py` | 0 errors, 0 unconnected; 1 warning, the spare probe via U1021_SPARE |
 | 6 3D models, jacks at the edge | `tools/models3d.py`, `tools/jack_lands.py` | every part has one; 5 edge jacks right |
-| 7, 18 silkscreen | `gen/jack_labels.py`, `tools/silk_marks.py`, `tools/shell_ink.py` | 134 of 134 marks at pin 1 |
+| 7, 18 silkscreen | `gen/jack_labels.py`, `tools/silk_marks.py`, `tools/marks_check.py` (no text off the board, none cut by a mask opening), `tools/shell_ink.py` (ink under every upright jack; nothing under the DC jack's live foot) | 134 of 134 marks at pin 1 |
 | 8 parts and lands | `mfg/make_release.py`, `tools/check_lands.py` | 0 faults; Y1510 is sent in |
 | 9 placement list | `mfg/make_release.py` | 57 footprints to look at in JLCPCB's preview |
 | 10 revision and date | `tools/board_facts.py` | met |
@@ -21,7 +21,7 @@ ai-pcb-design's `guide/verification/gates.md` asks that every board answers its 
 | 12 hand-solder list empty | - | **no: the five end-launch jacks**, on purpose |
 | 13 netlist review | the model's rules | 0 errors |
 | 14 design equations | the model (regulators, dividers), `sim/lock/analog_loop.py`, `tools/coil_limit.py`, `tools/jack_range.py` | met |
-| 15 fiducials, paste | `gen/floorplan.py`, `mfg/make_release.py` (no paste where nothing is fitted) | met |
+| 15 fiducials, paste | `gen/floorplan.py`, `tools/marks_check.py` (copper in each: rev B's release has none, found 2026-12-26), `mfg/make_release.py` (no paste where nothing is fitted) | met |
 | 17 ready to upload | `mfg/make_release.py`, `tools/check_order_notes.py` | met, but for the parcel with Y1510 |
 | 19 clocks against the last revision | `tools/fastpath_same.py`, `tools/fastpath_lengths.py`; the station's: `tools/pair_check.py` | the fast path is rev B's, piece for piece |
 | 20 net classes bind | `gen/netclass.py` names its nets; every check of a class fails when it judged nothing | met |

@@ -1,6 +1,6 @@
 # Ordering rev C from JLCPCB: the options to set
 
-**This is rev C, on its own branch.** Rev B is a potential release since 2026-12-26 and stays as it is: its order files are in `mfg/revB-potential-release-2026-12-26/`, with its own copy of these notes, and the git tag `revB-potential-release-2026-12-26` marks the commit they belong to. Rev C's order files are in `mfg/release_revC/`. The stock and prices below were asked for rev B on 2026-12-24; `CODE_CHECK.txt` and the top of `FABRICATION_NOTES.txt` have rev C's own, of the day they were written.
+**This is rev C, on `main`.** Rev B is a potential release since 2026-12-26 and stays as it is: its order files are in `mfg/revB-potential-release-2026-12-26/`, with its own copy of these notes, and the git tag `revB-potential-release-2026-12-26` marks the commit they belong to. Rev C's order files are in `mfg/release_revC/`. The stock and prices below were asked for rev B on 2026-12-24; `CODE_CHECK.txt` and the top of `FABRICATION_NOTES.txt` have rev C's own, of the day they were written.
 
 The release (`python3 mfg/make_release.py`, or `tools/final_checks.py` which runs it) writes the Gerbers and drill
 files, the BOM, the placement list and `PLACEMENT_CHECKS.txt` into `mfg/release_revC/`, and copies this file there.
@@ -20,7 +20,7 @@ What the order page asks, and what this board needs:
 | option | set to | why |
 |---|---|---|
 | layers | 8 | `gen/stack.py`: F / GND / signals / GND / supplies / signals / GND / B |
-| dimensions | 168 x 68.5 mm (D+2; 120 mm before) | the Gerbers' outline |
+| dimensions | 213 x 68.5 mm (rev B: 168 x 68.5) | the Gerbers' outline |
 | thickness | 1.6 mm; the PCB remark asks for 1.45 to 1.70 mm finished at the right edge | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
 | impedance control | yes, stack-up **JLC08161H-7628** (the lines and their targets: `docs/DESIGN_NOTES.md` and `gen/stack.py`; JLCPCB's form asks only for the stack) | every line width was solved on this stack (`sim/pair_xsec.py`, `sim/xsec.py`); a different stack moves every 50 ohm line and every pair; `docs/TO_FETCH.md` item 16: compare JLCPCB's stack-up dialog with `docs/research/JLC_8LAYER_STACK.md` |
 | material | FR-4, TG155 or better | the PA's and the regulators' heat |
@@ -46,7 +46,7 @@ What the order page asks, and what this board needs:
 | parts | all in stock on 2026-12-24, four of them barely: bought first (**What to buy first**, below). Two are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1. **Jason confirms both at the order** | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
-| consigned parts | **one: Y1510, the station clock's Si549** (an oscillator made to order), sent to JLCPCB before the order; two for two boards and one spare. The board is not ordered before it has arrived there. | |
+| consigned parts | **one: Y1510, the station clock's Si549** (an oscillator made to order: Skyworks is told 250 MHz, LVDS, 3.3 V, output enable on **pin 2, active high**, I2C address **0x55**, which the program expects), sent to JLCPCB before the order; two for two boards and one spare. The board is not ordered before it has arrived there. | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
 | the five end-launch SMAs | **not in the order**: JLCPCB had one on 2026-12-24, ten are needed for two boards. Buy twelve Amphenol RF 132322 elsewhere (two spare) and solder them by hand (`mfg/release_revC/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
 | the end launches in the preview | they are not there: two empty places at the short edge, three at the tongue's end | |
@@ -100,7 +100,7 @@ Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the 
 ## Before paying
 
 - **The release is written again on the day of the order** (`python3 mfg/make_release.py`, a few minutes): stock changes by the hour, and it stops when a part ran short.
-- **Three files are uploaded, all with `_revB_` in the name.** Nothing of another board lies beside them in `mfg/release_revC/` any more (until 2026-12-24 the shorter rev A's files did).
+- **Three files are uploaded, all with `_revC_` in the name.** Nothing of another board lies beside them in `mfg/release_revC/` any more (until 2026-12-24 the shorter rev A's files did).
 - **The four scarce parts are bought first** (the next section).
 - **The amplifier U860, U870 is the THS4541QRGTRQ1 (C2868716), 3 x 3 mm,** since 2026-12-24 (DESIGN_NOTES 19.16, 19.19): 4 needed, 3199 free. The 2 x 2 mm THS4541IRUNR of the first version does not fit this board.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.

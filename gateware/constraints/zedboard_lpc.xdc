@@ -38,8 +38,8 @@ set_property -dict {PACKAGE_PIN C17   IOSTANDARD LVDS_25} [get_ports txq3_p]   ;
 set_property -dict {PACKAGE_PIN G15   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_sclk]   ;# serial clock, 5 MHz at most, FMC H22, carrier to module
 set_property -dict {PACKAGE_PIN G16   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_mosi]   ;# serial data to the module, FMC H23, carrier to module
 set_property -dict {PACKAGE_PIN G20   IOSTANDARD LVCMOS25} [get_ports spi_miso]   ;# serial data from the module, FMC G21, module to carrier
-set_property -dict {PACKAGE_PIN G21   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports tx_on]   ;# high transmits, if the expander's TR_ARM is set; low receives, muted (rev B: LOOP_HOLD), FMC G22, carrier to module
-set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports tx_enable]   ;# transmitter and outputs allowed; low at power-up, FMC H25, carrier to module
+set_property -dict {PACKAGE_PIN G21   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports tx_on]   ;# high throws the T/R switch to transmit, if the expander's TR_ARM is set; low, to receive (rev B: LOOP_HOLD), FMC G22, carrier to module
+set_property -dict {PACKAGE_PIN E19   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports tx_enable]   ;# high lifts the modulator's mute, if TR_ARM is set; low at power-up (rev B: the outputs' enable too, now OUT_EN), FMC H25, carrier to module
 set_property -dict {PACKAGE_PIN E20   IOSTANDARD LVCMOS25 DRIVE 4 SLEW SLOW} [get_ports spi_cs_strobe]   ;# chip-select strobe: the select the expander's address names is asserted only while this is high, FMC H26, carrier to module
 set_property -dict {PACKAGE_PIN L18   IOSTANDARD LVDS_25 DIFF_TERM TRUE} [get_ports ref_clk_p]   ;# the station's reference: REF IN, the TCXO or the recovered VCXO, FMC H4; N on L19 (FMC H5)
 set_property -dict {PACKAGE_PIN D18   IOSTANDARD LVCMOS25} [get_ports adc_dco]   ;# the ADC's data clock; a single-ended line, not a pair, FMC G2, module to carrier

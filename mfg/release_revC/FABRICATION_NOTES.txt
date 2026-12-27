@@ -3,9 +3,9 @@ CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-26; design date 2026-
 BUY FIRST, before the upload: 3 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
    the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
    buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-26 16:17)
-  C579152 ADL5380ACPZ-R7 (U850): 3 free, 2 to buy (asked 2026-12-26 16:17)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-26 16:17)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-26 18:18)
+  C579152 ADL5380ACPZ-R7 (U850): 3 free, 2 to buy (asked 2026-12-26 18:18)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-26 18:18)
 
 STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
   C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13856
@@ -17,7 +17,8 @@ STAND-INS in this order, because the first choice is short today (mfg/stand_ins.
 Y1510 IS SENT IN FIRST: 549BACC000000ACG (the station clock's oscillator, Skyworks Si549, made to order). JLCPCB does not sell it.
    Send 3 for 2 boards and one spare (Parts Manager, Consigned Parts), and order the boards when it is booked in: on the BOM page,
    give its line the number that JLCPCB gave the parcel. Without that number JLCPCB leaves it off without a word. The six zeros in
-   its number are a placeholder: Skyworks gives the digits when the part is specified (250 MHz, LVDS, 3.3 V).
+   its number are a placeholder: Skyworks gives the digits when the part is specified: 250 MHz, LVDS, 3.3 V, output enable on pin
+   2 active high, I2C address 0x55 (the table in ECP5-white-rabbit's docs/ORDER.md, section 1: the same part).
 
 J1300 and J1350 and J1615 and J1616 and J1617 ARE NOT IN THIS ORDER: Amphenol RF 132322, 10 for 2 boards, bought elsewhere and
    soldered by hand (JACKS_BY_HAND.txt). JLCPCB leaves them off.
@@ -59,7 +60,7 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      Board Outline Tolerance ....................... +-0.2mm (Regular)
   >> Confirm Production file ....................... Yes                             NOT No. step 5 says what to look for
      Mark on PCB ................................... Remove Mark
-  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4024 filled vias on eight layers
+  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4028 filled vias on eight layers
      Gold Fingers .................................. No
      Castellated Holes ............................. No
      Press-Fit Hole ................................ No
@@ -68,7 +69,7 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      UL Marking .................................... No
      Backdrill ..................................... No
      Humidity Indicator Card ....................... No
-  >> PCB Remark .................................... "Fill and cap ALL 4024 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
+  >> PCB Remark .................................... "Fill and cap ALL 4028 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
                                                      NOT empty. 191 of 200 characters: paste what stands between the quotes
 
   PCB Assembly
@@ -108,13 +109,13 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
    2, C579152 (the demodulator) 2, C3658765 (the comparator) 32.
 4. The page Component Placements: hold every part in PLACEMENT_CHECKS.txt against the preview, pin 1 on the board's pin-1 mark,
    both sides. Stop if a part stands off its pads or anything is turned.
-5. The production file, before confirming it. Stop unless: all 4024 holes of 0.25 mm are among the filled ones; the pads of J1300,
+5. The production file, before confirming it. Stop unless: all 4028 holes of 0.25 mm are among the filled ones; the pads of J1300,
    J1350, J1615, J1616, J1617 still reach the edge, with a strip of copper 0.30 to 0.55 mm in from the edge left across the open
    window of layer 2 there; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are
    still 0.3 mm wide.
    For the rails, if they ask: the long edges run 168 mm, up to where the board narrows to its tongue; no part passes any edge but
    the edge jacks. Copper stands 0.30 mm in from the long edges.
-6. The cart: 4120 drilled holes, 282 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
+6. The cart: 4124 drilled holes, 283 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
 
 STOCK for 2 boards, asked within the hour: enough of every part; 3 of them barely: BUY FIRST, at the top.
 

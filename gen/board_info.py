@@ -17,7 +17,7 @@ JACKS_BY_HAND = True
 # Parts JLCPCB does not sell, sent to them before the order (consigned): ref -> (maker's number, what it is). They stay in the BOM and the
 # placement list; their BOM line has no JLCPCB number until the parcel is booked in, and FABRICATION_NOTES.txt says so at its top.
 CONSIGNED = {"Y1510": ("549BACC000000ACG", "the station clock's oscillator, Skyworks Si549, made to order",
-                       "The six zeros in its number are a placeholder: Skyworks gives the digits when the part is specified (250 MHz, LVDS, 3.3 V).")}
+                       "The six zeros in its number are a placeholder: Skyworks gives the digits when the part is specified: 250 MHz, LVDS, 3.3 V, output enable on pin 2 active high, I2C address 0x55 (the table in ECP5-white-rabbit's docs/ORDER.md, section 1: the same part).")}
 AUTHORS = "Jason Gallicchio and Claude"
 DESIGNER = "Jason Gallicchio"
 URL = "github.com/gallicchio/CostasLink-FMC"

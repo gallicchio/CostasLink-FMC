@@ -22,6 +22,7 @@ spectrum analyser and a signal generator.
   has a pin-1 or cathode mark on the silkscreen (`tools/silk_marks.py`): check the chips, diodes and the LEDs
   against them.
 - **No rail shorted to ground.** Measure each rail at its capacitor (the ground pad beside it) with an ohmmeter.
+- **The DC jack J350, rev C:** its centre pin to ground, with a plug pushed in and wiggled, and no supply behind it. It must read open, above 100 kohm. The jack stands on live metal; only the pour of its own net should be under it (the review of 2026-12-26, finding 12).
   Compare the boards with each other rather than with a number: the loads differ rail by rail.
 
 | rail | capacitor (face) | made by |
@@ -101,6 +102,7 @@ the jack and locks out above about 17.5 V (DESIGN_NOTES.md 1.1a, 14, 19.12).
 stand on the carrier, on the FMC's four M2.5 standoffs. The other 136.5 mm reach past the carrier's edge and carry the
 radio, both antenna jacks, REF IN, REF OUT, six of the twelve input and output jacks, the DC jack and the fan
 header, and beyond x 168 rev C's tongue, 45 mm long, with the station clock, its two jacks and the T/R switch's three. Held only at the connector end, a cable's pull or a wrench on a jack bends the board at the FMC connector.
+Without its two feet the tongue twists 3 to 5 degrees under an SMA wrench's 0.56 N m, some 2000 to 3000 microstrain, where ceramic capacitors crack (computed; about 1000 is the usual limit); with them each foot takes 16 N.
 
 - **One flat base plate under both** (acrylic, plywood or aluminium, larger than the carrier and the module together).
   The carrier stands on it on its own feet or standoffs, screwed down through its mounting holes.
@@ -169,7 +171,7 @@ carrier's 12 V now feeds the bus through U200.
   reaches about 82 C, at 3 m/s about 78 C, in still air about 100 C (est., `sim/thermal.py`). Put the fan close, at
   full speed, and watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
 - **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md`): 0.75 A with the PA off and no fan, 0.89 A with the PA on, 0.97 A with an 80 mA fan as well; with every
-  part at its maximum 1.17 A, over the FMC's 1 A. Six outputs held high add 0.3 A more. Run a fully used card from its DC jack (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
+  part at its maximum 1.17 A, over the FMC's 1 A. **Rev C's station clock and its regulators add 0.16 A, the tone 0.10 A more: 1.25 A with everything on, past what U200 may allow.** Six outputs held high add 0.3 A more. Run a fully used card from its DC jack (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.
 - **Telemetry**: the ADS7953 (U1220) reads 0 to 2.475 V, its reference the 2.5 V rail through 10 ohm. **It reads
   nothing until VADJ is up**, because its reference is a VADJ rail. Expected, by its dividers (`gen/blocks2.py`
@@ -199,7 +201,7 @@ carrier's 12 V now feeds the bus through U200.
   both oscillators and the receive synthesizer. It transmits nothing. It stops at the first fault and names the parts to look at.
 - `clfmc.py --host root@zedboard selftest --load`, with **a 50 ohm load on TX OUT**: the transmitter, the self-test path, both attenuators, the VCXO's gain, the carrier
   loop in the FPGA, every transmit pair, and the analog loop.
-- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in.
+- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in. **Take the DC jack and `--jack` for rev C:** the last part takes up to 1.25 A at 12 V, more than the carrier's fuse on the card (U200) is sure to give.
 - **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
 - **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
@@ -209,8 +211,8 @@ carrier's 12 V now feeds the bus through U200.
 
 `clfmc.py acceptance` does the logic of these rows and says what to plug in. What it cannot do yet needs a line of Python with its `Module` class (`gateware/bringup/README.md`): a carrier that
 stands for an analyser, an input's threshold left at a value, REF_SEL left high, both feeds on at once.
-**The mast feeds have no lockout of their own.** With a supply over 17 V in the jack and the carrier feeding the module, they would pass it on to the antennas' cables;
-the program refuses to switch one on unless the module is running from the jack, which means that the jack's voltage is in range.
+**The mast feeds have a lockout of their own in rev C** (R1390, R1391 at both eFuses): off above 17.0 to 17.6 V in the jack, on again below 15.4 to 16.0 V (computed from the data sheet's limits). Rev B has none, and there a supply over 17 V would go on to the antennas' cables;
+the program still refuses to switch one on unless the module is running from the jack, which means that the jack's voltage is in range.
 
 The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 
@@ -221,14 +223,18 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. **Never above -20 dBm, unless the attenuator was just set to 20 dB or more**: the programs leave it at 20, 10 or 0 dB, and at 0 dB a stronger signal drives the demodulator past its maximum (the 3 dB pad before it does not prevent that: DESIGN_NOTES 19.19). Never above +16 dBm at all |
 | IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
-| OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while the transmitter is inhibited |
+| OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while its enable is low (OUT_EN for OUT0 to OUT3, OUT4_EN, OUT5_EN; the transmitter's inhibit does not touch them in rev C) |
 | DC jack and the mast feeds | a **12 V** supply in the jack (plugged in, then switched on) and a 33 ohm, 10 W resistor on the RX antenna jack through a DC-pass tee, 0.36 A: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and 33 ohm, 10 W on each feed (0.36 A at 12 V; the limit may trip from 0.425 A on; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
-| CLK, PPS (rev C's tongue) | into 50 ohm on a scope, OUT4 and OUT5 driven by the FPGA: a logic level of 2.4 V or more, each edge on the station clock's; nothing while ST_EN is off. The acceptance run counts their pulses, but sees no edge |
+| CLK, PPS (rev C's tongue) | into 50 ohm on a scope, OUT4 and OUT5 driven by the FPGA: **CLK OUT about 1.6 V** (one output of 50 ohm, computed; 3.3 V into an open input), **PPS OUT about 2.4 V** (three joined, 20 ohm), each edge on the station clock's; nothing while ST_EN is off. The acceptance run counts their pulses, but sees no edge |
 | T/R switch: ANT, TX, RX | a carrier of 0 dBm at 5.8 GHz: ANT to RX at rest, ANT to TX while transmitting, the open way 30 dB down or more. **+24 dBm at most**, the switch's own limit while it is thrown with power on (HMC8038's data sheet, 105 C) |
 | the station's three supplies | with a meter, the program holding ST_EN and TONE_EN up: 3V3_ST at FB1510, 3V3_DRV at C1565, 3V3_TONE at C1665, each 3.2 to 3.4 V. The program sees only that they call themselves good |
 | REF IN to REF OUT | 10 MHz into REF IN with RO_SEL high: the same 10 MHz at REF OUT |
 | GBTCLK0 | 250 MHz at the FPGA's transceiver clock pin, with a bitstream that has one (`gateware/timing/zcu102`) |
-| fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low |
+| fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low. **Its plug does not go onto J1400 while a cable is on REF OUT** (3.8 to 4.4 mm are free between the DC jack and the cable's nut, by the drawings; a 4-pin plug is 5.8 mm wide, a 3-pin one 4.8): join it with single 2.54 mm jumper leads, pin 1 to ground |
+| the comb in the receiver | the station clock on, the tone gate off (TONE_EN low), 50 ohm on RX IN, the attenuator at 0 dB, the receiver tuned 100 kHz from 5.25 GHz and then from 5.75 GHz: the beat's size with ST_EN on against ST_EN off. The 250 MHz's 21st and 23rd harmonics fall on the two carriers, and vias of that clock stand 0.65 mm from the T/R switch's receive line. A steady leak 40 dB under the signal moves the phase by 0.3 ps at most (computed) |
+| the station clock's supply | the voltage across C1500 (U1500's input) with everything on: **3.57 V or more.** It is computed as 3.57 V at the worst corner and about 3.65 V typically. Under 3.54 V the regulator may drop out and pass the converter's ripple to the clock |
+| the transmit monitor | its mixer U1720 hangs on the ANT line through 499 ohm. **Leave the tone's supply on through a whole run:** switching it may step the carrier's phase at the ANT jack by up to 0.6 ps (computed). Its outputs stand at about 2.5 V, under the 3.1 V of its data sheet: see whether the reading follows the attenuator in even steps |
+| the LO's push by the mute | TX OUT against the other card or a counter, TX_ON thrown at 1 kHz, once with TX_ENABLE following it and once with TX_ENABLE held high and a zero baseband: the frequency and the phase after each slot. Rev A: 7 to 16 ppb while the modulator was off (`docs/TIME_TRANSFER.md`) |
 
 - **The self-test path's leak** (DESIGN_NOTES 19.3 and 19.11): the transmitter at full power into a load on TX
   OUT, RX IN terminated, the receiver tuned 500 MHz away, the self-test switch in its detector state. The beat in

@@ -707,7 +707,7 @@ struct Board {
         double comb = V(P("U1670", "VCC")) > 3 && near_(P("U1670", "Q0+"), P("U1683", "RFC")) ? clk(P("U1670", "IN+")) : 0;
         tone_ant = comb > 0 && j[1][1] && near_(P("U1683", "RF2"), net("TR_ANT_JACK"));
         st_path = st_path && j[0][0]; tone_hz = j[0][1] && j[1][0] && near_(P("U1683", "RF1"), P("U1680", "RF2")) ? comb : 0;
-        bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1; if (tx_on && !go) note("the modulator is on while the T/R switch stands at receive");
+        bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1;        // the modulator may stay on in a receive slot, its baseband at zero (TX_ENABLE high, TX_ON low); the switch's closed port bears 24 dBm at 105 C
         monitor();
         double st_lvl = st_path ? tx_dbm - 63 + st_loss : -200;      // the tap and R801 into the receiver's input: -62 to -66 dB, est.
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 38 + g_rx - (arx ? arx->db : 0) : -100;

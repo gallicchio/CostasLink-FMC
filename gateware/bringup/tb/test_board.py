@@ -360,11 +360,13 @@ def t_wrong_gateware():
 
 
 def t_transmit_receive():
-    """TX_ON throws the T/R switch and lifts the mute; without TX_ENABLE the switch turns but nothing is sent."""
+    """TX_ON throws the T/R switch, TX_ENABLE lifts the mute, each alone, both only while TR_ARM is set."""
     b = Bench()
     b.m.selftest()
     assert b.get("tx_on") == 1 and b.get("tr") == 1
-    b.m.wr(0x14, 1)
+    b.m.wr(0x14, 1)                                                               # a receive slot with the modulator left on: rev A's LO moved by 7 to 16 ppb when it was switched
+    assert b.get("tx_on") == 1 and b.get("tr") == 0 and b.volts("TX_MUTE") < 0.5
+    b.m.wr(0x14, 0)
     assert b.get("tx_on") == 0 and b.get("tr") == 0 and b.volts("TX_MUTE") > 4.5
     b.m.wr(0x14, 3)
     assert b.get("tx_on") == 1 and b.get("tr") == 1 and b.volts("TX_MUTE") < 0.5
@@ -508,6 +510,14 @@ def t_cal_vadj_18():
 def t_monitor():
     """The transmit monitor: pilots in four directions give the transmitter's phase against the comb, offset gone; the size falls to nothing without the cable to the T/R switch."""
     b = Bench()
+    b.m.selftest()
+    b.m.wr(0xA0, 0)
+    try:                                                                          # PA, clock and tone from the carrier: 1.25 A, where U200 may stop
+        b.m.tone(True, "ant")
+        assert 0, "not refused"
+    except clfmc.Fault as e:
+        assert "DC jack" in str(e), e
+    b = Bench(power="jack")
     b.m.selftest()
     b.m.wr(0xA0, 0)
     b.m.tone(True, "ant")

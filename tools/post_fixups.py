@@ -12,6 +12,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
    clear ring (1.6 mm, the mask opening's edge and a margin);
 4. the SMA jacks' labels (gen/jack_labels.py: name, direction, limit) in place of the names alone, and the board's
    name and revision moved to the back;
+4b. the fiducials' dots on the copper (design review 2026-12-26);
 5. every footprint's value as the model now has it (build/board_input.json: a value changed after routing, such as
    R651's 10k to 12k on 2026-11-26, needs no new copper);
 6. the silkscreen's marks and references (gen/pin_marks.py): a dot at pin 1 of every part that can be fitted turned
@@ -45,6 +46,22 @@ if __name__ == "__main__" and "--inside" not in sys.argv:
 import pcbnew                                                           # noqa: E402
 import board_info as BI                                                 # noqa: E402
 import floorplan as F                                                   # noqa: E402
+
+
+def fiducials(board):
+    """Moves every filled netless circle of 1 mm that stands at a fiducial's place on the silkscreen to that side's
+    copper. tools/marks_check.py is the gate."""
+    n = 0
+    for d in board.GetDrawings():
+        if d.GetClass() == "PCB_SHAPE" and d.GetShape() == pcbnew.SHAPE_T_CIRCLE and d.IsSolidFill():
+            to = {pcbnew.F_SilkS: pcbnew.F_Cu, pcbnew.B_SilkS: pcbnew.B_Cu}.get(d.GetLayer())
+            c = d.GetCenter()
+            pts = F.FIDUCIALS if to == pcbnew.F_Cu else F.FIDUCIALS_B
+            if to is not None and any(math.hypot(pcbnew.ToMM(c.x) - x - ox, pcbnew.ToMM(c.y) - y - oy) < 0.01
+                                      for x, y in pts for ox, oy in ((0, 0), (25, 25))):
+                d.SetLayer(to)
+                n += 1
+    return n
 
 
 def main():
@@ -200,6 +217,9 @@ def main():
     print("post_fixups: the LCSC field on %d footprints; %d unconnected pins on the schematic's names for them (of %d "
           "in its netlist)" % (nfield, nunc, len(unc)))
     import pin_marks
+    # 4b. each fiducial a dot of copper in its mask opening. A step of 2026-12-24 (3c69f5c) had left the six dots on the
+    # silkscreen, and rev B's release and rev C's first had no copper there (design review 2026-12-26, finding 2)
+    print("post_fixups: %d fiducials' dots put back on the copper" % fiducials(board))
     print("post_fixups: " + pin_marks.silkscreen(board, pcbnew, keep_hidden=set(JL.JACKS)))
     # 6e. ground vias in every chip's paddle that has fewer than four, where they clear every other net on every
     # layer (S1, 2026-12-08: the PA's paddle had none; tools/paddle_vias.py)

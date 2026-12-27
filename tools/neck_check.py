@@ -43,10 +43,11 @@ import board_info as BI                                                 # noqa: 
 
 NECK, PER_AMP, RUN_MM, RISE, COOL, WIDE = 0.14, 0.19, 1.0, 20.0, 10.0, 0.5      # PER_AMP: 0.25 mm for a converter's 1.3 A, about its pins' 0.30
 # net: (its sources, {its loads: the most amperes each takes for longer than a moment}): the eFuses' limits at their highest, sim/budget_max.py for the converters.
-# The beads and regulators behind the 5.5 and 3.8 V buses take under 0.45 A each.
+# The beads and regulators behind the 5.5 and 3.8 V buses take under 0.45 A each, the station clock's (FB1500) 0.5. Rev C's 3.8 V: 1.79 A typical, 2.25 with every
+# part at its maximum (sim/budget_max.py); rev B's 1.3 stood here until the review of 2026-12-26, and the switch node was 0.35 mm wide.
 WAYS = {"12V_JACK": ("J350", {"D350": 2.55}), "JACK_IN": ("D350", {"U350": 1.4, "U1301": 0.575, "U1351": 0.575}), "12P0V": ("J101", {"U200": 1.4}),
-        "12V_BUS": ("U200 U350", {"U320": 0.65, "U330": 0.5, "FB21": 0.2, "U1400": 0.58}), "SW_5V5": ("U320", {"L320": 1.1}), "SW_3V8": ("U330", {"L330": 1.3}),
-        "5V5_SW": ("L320", {"FB*": 0.45}), "3V8_SW": ("L330", {"FB*": 0.45}), "MTX_FEED": ("U1301", {"L1301": 0.575}), "MRX_FEED": ("U1351", {"L1351": 0.575}),
+        "12V_BUS": ("U200 U350", {"U320": 0.65, "U330": 0.85, "FB21": 0.2, "U1400": 0.58}), "SW_5V5": ("U320", {"L320": 1.1}), "SW_3V8": ("U330", {"L330": 2.25}),
+        "5V5_SW": ("L320", {"FB*": 0.45}), "3V8_SW": ("L330", {"FB*": 0.45, "FB1500": 0.5}), "MTX_FEED": ("U1301", {"L1301": 0.575}), "MRX_FEED": ("U1351", {"L1351": 0.575}),
         "12V_PA": ("FB21", {"U210": 0.2}), "8V0_PA": ("U210", {"R770": 0.2}), "3V3_CMP": ("U300", {"U*": 0.1})}
 MARGIN = 1.75                                                           # largest over typical: sim/budget_max.py has 1.1 to 1.72 for the supplies
 # what the circuit model has no current for. A mast feed goes through its bias tee to the jack: the eFuse's limit. The six trigger drivers hold 5 V on 50 ohm loads. An input with its 50 ohm

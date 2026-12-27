@@ -78,7 +78,7 @@ The ring on the tongue, for a hand-soldered can over the station clock, is anoth
 | FMC line | rev B | rev C | cost |
 |---|---|---|---|
 | CLK1_M2C_N (G3) | held low by R101 | **Si549 bus clock**, slow edges, a resistor in series | none: it is a plain pin on all five carrier connectors (`build/fmc_carriers.json`) |
-| LA11_P (H16) | ADC_D4, the ADC's lowest bit used | **Si549 bus data** | the ADC has 7 bits instead of 8. A phase that stands still at half of full scale: 0.4 ps at the worst place instead of 0.2 (computed) |
+| LA11_P (H16); **overruled by section 0: ADC_D4 stays, the bus data went to LA16_P** | ADC_D4, the ADC's lowest bit used | **Si549 bus data** | the ADC has 7 bits instead of 8. A phase that stands still at half of full scale: 0.4 ps at the worst place instead of 0.2 (computed) |
 | LA20_N (G22) | LOOP_HOLD | **TX_ON**: transmit when high, receive and mute when low | none: LOOP_HOLD, a slow line for the fallback loop, moves to U1202 P17 |
 
 - GBTCLK0_M2C (D4, D5) was open and carries the second clock. The ZCU102 has capacitors of its own there. This card has them too, because not every carrier must have them.
@@ -88,7 +88,7 @@ The ring on the tongue, for a hand-soldered can over the station clock, is anoth
 **What rev B's gateware really does with LA20_N** (read 2026-12-26 in `gateware/bringup`): low from configuration until the program starts (`clfmc_core.v`, `hold` resets to 0); **high while the program runs** (`clfmc.py` writes 2 to register 14); low again for the test of the analog loop. So a rev B bitstream shows both levels, and no polarity of one line
 can mean "receive, muted" for all of them.
 
-**The choice: TX_ON counts only after rev C's program has armed it.** A line of the new expander U1203, TR_ARM, is joined with TX_ON in a gate. TR_ARM rests low by a resistor, at an I2C address that rev B's program does not know. The result, for the T/R switch and the mute alike:
+**The choice: TX_ON counts only after rev C's program has armed it.** A line of the new expander U1203, TR_ARM, is joined with TX_ON in a gate. TR_ARM rests low by a resistor, at an I2C address that rev B's program does not know. TR_ARM is joined with TX_ENABLE in a second gate, for the mute. The result:
 
 | LA20_N | TR_ARM | state |
 |---|---|---|
@@ -96,6 +96,7 @@ can mean "receive, muted" for all of them.
 | rev B's bitstream at rest (low) | low | receive, muted |
 | rev B's bitstream running (high) | low | receive, muted |
 | rev C, high | high | transmit, if TX_ENABLE is high too |
+| rev C, low | high | receive. Muted if TX_ENABLE is low; with it high the modulator stays on, for slots muted by a zero baseband |
 
 - The polarity stays active high, as `gateware/timing/rtl/card_rev.v` has it. Rev B's gateware cannot transmit on a rev C card at all.
 - **One gap:** the expander keeps its state when only the FPGA is loaded anew. Rev C's program must clear TR_ARM when it ends. If it was killed, a rev B program that asks to transmit then does transmit.
@@ -148,7 +149,10 @@ CLK0_M2C (FPGA)      <-- TCXO | REF IN, as in rev B
 ## 3. Transmit, receive and the outputs
 
 - **T/R switch on three jacks of its own.** The fast path does not pass it. Control is TX_ON.
-- **Mute:** the modulator's DSOP pin gets NOT (TX_EN AND TX_ON). Nothing is added to the RF chain. Off in 100 ns, on in 220 ns, 84 dB down (data sheet, typical); the carrier that leaks past an ADL5375 is not measured here.
+- **Mute:** the modulator's DSOP pin gets NOT (TX_EN AND TR_ARM). Nothing is added to the RF chain. Off in 100 ns, on in 220 ns, 84 dB down (data sheet, typical); the carrier that leaks past an ADL5375 is not measured here.
+- **Why the mute does not hang on TX_ON** (changed by the design review of 2026-12-26; until then it did, by TX_GO). Rev A measured that switching the modulator pushes the transmit LO by 7 to 16 ppb, and that after gaps of 10 ms or more its phase comes back at a random 180 degrees (`TIME_TRANSFER.md`, the table of mutes). With one line for the switch and
+  the mute, every receive slot would have switched the modulator, with no way round it. Now the gateware chooses: TX_ENABLE low in the slot (84 dB down, and the push), or TX_ENABLE high and a zero baseband (the carrier's leak stays, behind the switch's 40 to 51 dB; no push). Whether rev C's own regulators make the push smaller is the first thing to measure for time transfer.
+- **The switch's closed port** then takes the transmitter's power into its own 50 ohm: 24 dBm at 105 C, 27 dBm at 85 C (its sheet); TX OUT gives +20 dBm.
 - **The outputs leave the transmitter's inhibit.** OUT0 to OUT3 share an enable; OUT4 and OUT5 have one each, off at rest. At 125 MHz a 5 V driver would lose about 0.8 W (computed), so OUT4's stays off while CLK OUT is used.
 - **IRIG-B:** the DC form goes out at 5 V on any OUT jack and in at any IN jack with its threshold. The AM form can be read by a threshold. **There is no AM output.**
 

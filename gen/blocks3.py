@@ -183,10 +183,12 @@ def references(c):
 
 def transmit_receive(c):
     """TX_ON from the FPGA counts only while the expander's TR_ARM is set. TX_GO, both together, throws the switch between
-    three jacks of its own; the modulator is muted unless TX_GO and TX_EN are both high."""
+    three jacks of its own. The modulator's mute is TX_EN's alone, once TR_ARM is set: a slot can be silenced by TX_EN, or by
+    a zero baseband with the modulator left on. Rev A measured that switching the modulator pushes the LO by 7 to 16 ppb
+    (docs/TIME_TRANSFER.md 2.3), and with TX_GO here there was no way round it (design review 2026-12-26, finding 1)."""
     c.block = "radio"
     c.add("U1610", lib.ic("sn74lvc1g08"), A="TX_ON_M", B="TR_ARM", Y="TX_GO", VCC="3V3_D", GND="GND")
-    c.add("U1611", lib.ic("sn74lvc1g08"), A="TX_EN", B="TX_GO", Y="TX_RUN", VCC="3V3_D", GND="GND")
+    c.add("U1611", lib.ic("sn74lvc1g08"), A="TX_EN", B="TR_ARM", Y="TX_RUN", VCC="3V3_D", GND="GND")
     # open drain onto the modulator's own 5 V, as rev B's: muted too while the logic rail is off. 1 kohm: 10 ns with some 10 pF
     c.add("U1612", lib.ic("sn74lvc1g06"), A="TX_RUN", Y="TX_MUTE", VCC="3V3_D", GND="GND", NC=None)
     c.two("C1612", C("100n"), "3V3_D", "GND")
