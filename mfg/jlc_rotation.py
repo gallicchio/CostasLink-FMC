@@ -336,6 +336,8 @@ JLC_ROTATION_BY_PART = {
                                   "resistors: a half turn either way seats it the same"),
     # by the polarity mark in JLCPCB's land drawing (its silkscreen lines read out of the EasyEDA record, the method
     # checked on C2296, whose arrow points at the cathode pad rev A's preview confirmed)
+    "C17333112": (0, "predicted", "Si549 oscillator (Y1510): JLCPCB has NO DRAWING of it (asked 2026-12-28). Their engineer draws it at review and the CPL carries "
+                                   "KiCad's angle: look that the dot on its lid lies at the board's pin-1 mark"),
     "C125098": (0, "predicted", "LTST-C191KGKT yellow-green 0603 LED (D1211-D1217): JLCPCB's arrow points at the left "
                                 "pad, their pad 1, at 0 deg; ours has pad 1 (LED_K, the cathode) on the left"),
     "C41411782": (0, "predicted", "SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, "

@@ -3,7 +3,7 @@
 | | files for the order | the board's KiCad files | state |
 |---|---|---|---|
 | **rev B** | **`mfg/revB-potential-release-2026-12-26/`**, frozen: never change them in place | the tag `revB-potential-release-2026-12-26` | Can be ordered. **Known since its freeze:** its six fiducials have no copper; JLCPCB's rails bring fiducials of their own (the review of 2026-12-26, finding 2). Not ordered |
-| **rev C** | `mfg/release_revC/`, a **candidate** | `hardware/`, on `main` | **reviewed from top to bottom on 2026-12-26 and corrected** (`design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`): ready once the Si549 is specified and sent in. Not ordered |
+| **rev C** | `mfg/release_revC/`, a **candidate** | `hardware/`, on `main` | **reviewed from top to bottom on 2026-12-26 and corrected** (`design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`): ready once its Si549 and its ADL5380 are bought (since 2026-12-28 the Si549 is the stocked kind: no part number to ask for). Not ordered |
 
 Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bringup`, the documents) is rev C's from here on; only the parts of the text that say so are still rev B's. Rev B's own program and gateware are at the tag:
 `git worktree add ../CostasLink-revB revB-potential-release-2026-12-26`. The bring-up program of rev C refuses a rev B card.
@@ -11,18 +11,18 @@ Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bri
 ## Rev C, 2026-12-26
 
 **Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
-with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 41 tests with rev C's program, and its acceptance run stops on 1478 of 2045 planted faults (97 of the others have no reason written yet).
+with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 42 tests with rev C's program, and its acceptance run stops on 1478 of 2045 planted faults (97 of the others have no reason written yet).
 
 **Not proved:** the three 5.8 GHz lines of the transmit/receive switch are not simulated as laid; the station clock's jitter, the tone's level and the monitor's size are computed. Rev C's bring-up bitstreams for the ZedBoard and the ZCU102 are built and in time (0.50 and 0.43 ns to spare), so is the ZCU102's with the timing core (0.23 ns), and every line places on all five carrier slots; none has met a card.
 
-**What remains before an order:** Jason's word on the decisions in `docs/REVC_PLAN.md`, the Si549 bought and sent in.
+**What remains before an order:** Jason's word on the decisions in `docs/REVC_PLAN.md`; the Si549 and the ADL5380 bought (JLCPCB has neither, 2026-12-28).
 
 **There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
 
 - **The board is made from rev B's**, not generated anew: `python3 tools/revc_build.py place`, `pair`, `route 25 FORMER`. Every change to rev B's copper is in `tools/revc_eco.py`, every new part's place in `tools/revc_place.py`. Each stage starts itself under a limit of
   16 GB. Then `python3 tools/revc_review.py build/revC/s7.kicad_pcb hardware/CostasLink-FMC.kicad_pcb` (the review's changes: the mute's track, seven ground vias, the 12 V pour under the DC jack's live foot, the 3.8 V converter's wider switch node), `tools/trial_checks.py`, and when it has passed `tools/trial_checks.py --install`, which runs nothing and refuses if a source has changed since.
 - **The router** (`tools/multi_route.cpp`) needs 1.9 GB and about a minute a pass; from a former answer it is whole in 5 to 10 passes. `tests/test_router.py` holds the faults it once had.
-- **Before the order:** the Si549 (Y1510) is bought and sent to JLCPCB; three scarce parts are bought first; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
+- **Before the order:** the Si549 (Y1510, since 2026-12-28 the stocked 549BACB001937ACG) and the ADL5380 (U850) are bought through JLCPCB's Global Sourcing, or bought elsewhere and sent in; three scarce parts are bought first; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
 - **Not simulated as laid:** the three 5.8 GHz lines of the transmit/receive switch.
 - After any change: `python3 tools/trial_checks.py`. C5, "chains whole", is the one gate that may stay unmet, as on rev B.
 

@@ -579,8 +579,19 @@ struct Board {
         l_scl = scl; l_sda = sda && !pull;
         return pull;
     }
-    // The station oscillator's own bus: the Si549 at 0x55 behind the shifter U1501. Its registers are kept and read back; 0 says 49, what the maker calls "device type"
-    struct { int st = 0, n = 0, sh = 0, rw = 0, ptr = 0, place = 0, pull = 0, c = 1, d = 1; uint8_t m[256] = {49}; } si;
+    // The station oscillator's own bus: the Si549 behind the shifter U1501. Its registers are kept and read back; 0 says 49, what the maker calls "device type"
+    struct { int st = 0, n = 0, sh = 0, rw = 0, ptr = 0, place = 0, pull = 0, c = 1, d = 1; uint8_t m[256] = {49}; double hz = 0; } si; double si_at = 0x2A;      // the address is on no public page: any but the program's first guess
+    void si_wakes() {                                         // as the stocked 549BACB001937ACG starts: 125 MHz, running; what was set is gone
+        si = {}; si.m[0] = 49; si.m[17] = 1; si.m[69] = 1; si.hz = 125e6;
+    }
+    void si_set(int reg, int v) {                             // the sheet's table 5.6: the override off, the output off, the dividers, then the calibration (register 7, bit 3)
+        si.m[reg] = (uint8_t)v; si.m[0] = 49;
+        if (reg == 7 && v & 8) {
+            double fb = 0; for (int k = 5; k >= 0; k--) fb = fb * 256 + si.m[26 + k];
+            int hs = si.m[23] | (si.m[24] & 7) << 8, ls = si.m[24] >> 4 & 7; double vco = 152.6e6 * fb / 4294967296.0;
+            si.hz = !si.m[69] && !(si.m[17] & 1) && hs && vco > 10.8e9 && vco < 12.6e9 ? vco / hs / (1 << ls) : 0; si.m[7] = 0;
+        }
+    }
     int station_bus(int c, int d, int n_c, int n_d) {         // the lines as the host leaves them, and their nets; returns whether the oscillator pulls SDA
         if (!has("Y1510") || !has("U1501")) return 0;
         auto to = [&](int host, const char *a, const char *b, const char *pin_) { return !stuck.count(host) && near_(host, P("U1501", a)) && near_(P("U1501", b), P("Y1510", pin_)) && !std::isnan(level(P("U1501", b))); };
@@ -592,8 +603,8 @@ struct Board {
         else if (si.st && !c && si.c) {
             si.pull = 0;
             if (si.n == 8) {
-                if (si.st == 1) { si.rw = si.sh & 1; si.place = 0; if (si.sh >> 1 == 0x55) si.pull = 1; else si.st = 0; }
-                else if (!si.rw) { if (si.place++) si.m[si.ptr++ & 255] = (uint8_t)si.sh; else si.ptr = si.sh; si.m[0] = 49; si.pull = 1; }
+                if (si.st == 1) { si.rw = si.sh & 1; si.place = 0; if (si.sh >> 1 == (int)si_at) si.pull = 1; else si.st = 0; }
+                else if (!si.rw) { if (si.place++) { si_set(si.ptr & 255, si.sh); si.ptr++; } else si.ptr = si.sh; si.pull = 1; }
             } else if (si.n == 9) { si.n = si.sh = 0; si.st = 2; if (si.rw) { si.sh = si.m[si.ptr++ & 255]; si.pull = !(si.sh >> 7 & 1); } }
             else if (si.st == 2 && si.rw && si.n < 8) si.pull = !(si.sh >> (7 - si.n) & 1);
         }
@@ -614,6 +625,7 @@ struct Board {
     std::complex<double> tx_iq = 0; bool tx_on = false, st_path = false; double tx_dbm = -100, rx_dbm = -100, far_dbm = -200, far_hz = 0, sim_phase = 0.7;
     double t_pg = 0, v_int = 0, vco_slew = 0, vc_f = 1.65, ppm_vcxo = 3.0, ppm_tcxo = -1.5, f_tx = 0, f_lo = 0, f_vcxo = 25e6, amp = 0; double kv_ppm = 78.8;
     void analog_slow(double) {
+        if (has("Y1510") && !(v_at(P("Y1510", "VDD")) > 2)) si_wakes();
         // telemetry's sources
         rail[(size_t)net("TXDET_V")] = V(net("3V3_A")) > 3 ? std::max(0.05, 0.022 * (15 - std::max(-55.0, tx_det))) : 0;
         rail[(size_t)net("RXDET_V")] = V(net("3V3_A")) > 3 ? std::max(0.05, 0.022 * (15 - std::max(-55.0, rx_det))) : 0;
@@ -665,7 +677,7 @@ struct Board {
             auto on = [&](const char *q) { return clk(P(r, q), depth + 1); };
             if (r == "Y600" && is("OUT")) return up("VCC") ? 25e6 * (1 + ppm_tcxo * 1e-6) : 0;
             if (r == "Y610" && is("OUT")) return up("VDD") ? f_vcxo : 0;
-            if (r == "Y1510" && (is("CLK+") || is("CLK-"))) return up("VDD") && v_at(P(r, "OE")) > 2 ? 250e6 * (1 + ppm_si * 1e-6) : 0;          // as ordered: 250 MHz without a word on its bus
+            if (r == "Y1510" && (is("CLK+") || is("CLK-"))) return up("VDD") && !(v_at(P(r, "NC")) > 1) && si.m[17] & 1 ? si.hz * (1 + ppm_si * 1e-6) : 0;          // the stocked kind: its enable is pad 1, active low, with 50 kohm to ground inside; pad 2, which the board ties to 3.3 V, is open in it
             if (v.rfind("SN65LVDT2", 0) == 0 && is("R")) { double f = ref_loop ? clk(net("REFOUT_JACK"), depth + 1) : ref_in; return f > 0 && refin_runs(0.7) ? f : 0; }
             if (v.rfind("SN74LVC1G34", 0) == 0 && is("Y")) return up("VCC") ? on("A") : 0;
             if (v.rfind("SN74LVC1G125", 0) == 0 && is("Y")) return up("VCC") && !hi("OE") ? on("A") : 0;

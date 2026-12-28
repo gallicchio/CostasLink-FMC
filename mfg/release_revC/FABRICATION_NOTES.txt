@@ -1,24 +1,30 @@
-CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-26; design date 2026-12-26)
+CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-28; design date 2026-12-26)
 
-BUY FIRST, before the upload: 3 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
+BUY FIRST, before the upload: 2 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
    the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
    buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-26 18:18)
-  C579152 ADL5380ACPZ-R7 (U850): 3 free, 2 to buy (asked 2026-12-26 18:18)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-26 18:18)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-28 00:25)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-28 00:36)
 
 STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
   C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13856
    free, 12 to buy. Not the same: another maker (Wuxi Maxin Micro), its data sheet marked preliminary; nobody here has measured
    one. It drives the six trigger outputs and nothing else
-  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2717 free, 2 to buy. Not the same: it
+  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2617 free, 2 to buy. Not the same: it
    does not let go of a bus that is stuck low for 40 ms by itself: software drops I2C_EN's rail or cycles the card
 
-Y1510 IS SENT IN FIRST: 549BACC000000ACG (the station clock's oscillator, Skyworks Si549, made to order). JLCPCB does not sell it.
-   Send 3 for 2 boards and one spare (Parts Manager, Consigned Parts), and order the boards when it is booked in: on the BOM page,
-   give its line the number that JLCPCB gave the parcel. Without that number JLCPCB leaves it off without a word. The six zeros in
-   its number are a placeholder: Skyworks gives the digits when the part is specified: 250 MHz, LVDS, 3.3 V, output enable on pin
-   2 active high, I2C address 0x55 (the table in ECP5-white-rabbit's docs/ORDER.md, section 1: the same part).
+U850 IS BOUGHT FIRST: ADL5380ACPZ-R7 (the receiver's I/Q mixer, Analog Devices), C579152 at JLCPCB, which has none on its shelf.
+   Ask its Global Sourcing for 3, for 2 boards and one spare (Parts Manager, Order Parts). If it does not offer them, buy them
+   from a distributor and send them in (Parts Manager, Consigned Parts). Order the boards when they are booked in, and see on the
+   BOM page that this line has found them: without them JLCPCB leaves the part off. 0 free on 2026-12-28, 3 two days before.
+   DroneSAR takes the same part. If the BOM page shows enough of it on the shelf on the day, that will do.
+
+Y1510 IS BOUGHT FIRST: 549BACB001937ACG (the station clock's oscillator, Skyworks Si549, the kind that distributors stock),
+   C17333112 at JLCPCB, which has none on its shelf. Ask its Global Sourcing for 3, for 2 boards and one spare (Parts Manager,
+   Order Parts). If it does not offer them, buy them from a distributor and send them in (Parts Manager, Consigned Parts). Order
+   the boards when they are booked in, and see on the BOM page that this line has found them: without them JLCPCB leaves the part
+   off. ECP5-white-rabbit takes the same part: one purchase can serve both. The board also takes a made-to-order 549BACC......ACG
+   (enable on pin 2, active high).
 
 J1300 and J1350 and J1615 and J1616 and J1617 ARE NOT IN THIS ORDER: Amphenol RF 132322, 10 for 2 boards, bought elsewhere and
    soldered by hand (JACKS_BY_HAND.txt). JLCPCB leaves them off.
@@ -117,6 +123,6 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
    the edge jacks. Copper stands 0.30 mm in from the long edges.
 6. The cart: 4124 drilled holes, 283 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
 
-STOCK for 2 boards, asked within the hour: enough of every part; 3 of them barely: BUY FIRST, at the top.
+STOCK for 2 boards, asked within the hour: enough of every part; 2 of them barely: BUY FIRST, at the top.
 
 Files in the zip: CostasLink-FMC-B_Cu.gbl, CostasLink-FMC-B_Mask.gbs, CostasLink-FMC-B_Paste.gbp, CostasLink-FMC-B_Silkscreen.gbo, CostasLink-FMC-Edge_Cuts.gm1, CostasLink-FMC-F_Cu.gtl, CostasLink-FMC-F_Mask.gts, CostasLink-FMC-F_Paste.gtp, CostasLink-FMC-F_Silkscreen.gto, CostasLink-FMC-In1_Cu.g1, CostasLink-FMC-In2_Cu.g2, CostasLink-FMC-In3_Cu.g3, CostasLink-FMC-In4_Cu.g4, CostasLink-FMC-In5_Cu.g5, CostasLink-FMC-In6_Cu.g6, CostasLink-FMC-NPTH.drl, CostasLink-FMC-PTH.drl, CostasLink-FMC-job.gbrjob, IMPEDANCE_TABLE.txt.

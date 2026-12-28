@@ -376,7 +376,7 @@ def t_transmit_receive():
 
 
 def station(b):
-    b.m.bits16(clfmc.E3, clfmc.ST_EN)
+    b.m.station_clock()
     b.m.wait(600)
     assert b.m.pins16(clfmc.E4) & clfmc.PG_ST and 3.2 < b.volts("3V3_ST") < 3.4, b.volts("3V3_ST")
 
@@ -414,6 +414,43 @@ def t_references():
     b.m.bits16(F.E3, F.ST_SEL)
     near(b.get("gbt"), vcxo, 2, "the FPGA's second clock from the VCXO")
     b.clean()
+
+
+def t_station_oscillator():
+    """The stocked Si549 starts at 125 MHz at an address nobody told: found, set to 250 MHz once, set again after its supply was off, and missed when it is not there."""
+    F = clfmc
+    for at in (0x2A, 0x55, 0x08, 0x77):
+        b = Bench()
+        b.sim("set si_at %d" % at), b.sim("set ppm_si 0")
+        b.m.check()
+        b.m.bits16(F.E3, F.ST_EN), b.m.wait(1200)
+        near(b.get("gbt"), 125e6, 1, "as it starts")
+        assert b.m.station_clock() == at
+        near(b.get("gbt"), 250e6, 0.1, "set")
+        sent = []
+        osc = b.m.osc
+        b.m.osc = lambda frames: sent.extend(frames) or osc(frames)
+        b.m.station_clock()
+        assert all(n for _, n in sent), "set a second time, though it ran"
+        b.m.osc = osc
+        b.m.osc([([at << 1, 17, 0], 0)])                                          # as if a setting had been broken off: the output is off
+        assert b.get("gbt") == 0
+        b.m.station_clock()
+        near(b.get("gbt"), 250e6, 0.1, "after a broken setting")
+        b.m.bits16(F.E3, 0, F.ST_EN), b.m.wait(1200)
+        assert b.get("gbt") == 0
+        b.m.station_clock()
+        near(b.get("gbt"), 250e6, 0.1, "after its supply was off")
+        b.clean()
+    b = Bench()
+    b.sim("set si_at 127")                                                       # outside the addresses that chips may have
+    b.m.check()
+    try:
+        b.m.station_clock()
+    except F.Fault as e:
+        assert "answers at no address" in str(e), e
+    else:
+        raise AssertionError("an oscillator that is not there was found")
 
 
 def t_station_carriers():

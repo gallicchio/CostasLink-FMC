@@ -3,7 +3,7 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  hardware/CostasLink-FMC.kicad_pcb
 BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
-run    2026-12-26T18:18:13-08:00
+run    2026-12-28T00:36:21-08:00
 1102 footprint(s) placed, 4126 drill(s) on the board
 
   ok C307331     C_0402_1005Metric                            C0402              50 placement(s)

@@ -118,8 +118,8 @@ LFCSP-16-1EP_4x4mm_P0.65mm_EP2.4x2.4mm                     C208270      1: U1615
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.06 mm)
 QFN-16-1EP_4x4mm_P0.65mm_EP2.15x2.15mm                     C688646      1: U1720
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.07 mm)
-Si549_7.0x5.0mm                                                         1: Y1510
-      no correction (KiCad's angle): 
+Si549_7.0x5.0mm                                            C17333112    1: Y1510
+      correction 0, predicted: Si549 oscillator (Y1510): JLCPCB has NO DRAWING of it (asked 2026-12-28). Their engineer draws it at review and the CPL carries KiCad's angle: look th
 
 JLCPCB's origin is not ours for these: the CPL point is moved by (dx, dy) mm, y up (FOOTPRINT_CHECK.txt's 'datum'). In the preview each should sit squarely on its pads.
   J350    C381117    (-1.050, -2.650)

@@ -14,10 +14,12 @@ DATE = "2026-12-26"
 # out of the BOM and the placement list, and the release writes JACKS_BY_HAND.txt. Set so on 2026-12-24, when JLCPCB had
 # one left (337 the day before). False puts them back into the order.
 JACKS_BY_HAND = True
-# Parts JLCPCB does not sell, sent to them before the order (consigned): ref -> (maker's number, what it is). They stay in the BOM and the
-# placement list; their BOM line has no JLCPCB number until the parcel is booked in, and FABRICATION_NOTES.txt says so at its top.
-CONSIGNED = {"Y1510": ("549BACC000000ACG", "the station clock's oscillator, Skyworks Si549, made to order",
-                       "The six zeros in its number are a placeholder: Skyworks gives the digits when the part is specified: 250 MHz, LVDS, 3.3 V, output enable on pin 2 active high, I2C address 0x55 (the table in ECP5-white-rabbit's docs/ORDER.md, section 1: the same part).")}
+# Parts that JLCPCB has not on its shelf, bought before the order through its Global Sourcing or bought by Jason and sent in (consigned): ref -> (maker's
+# number, what it is, what to know, JLCPCB's code for it). They stay in the BOM and the placement list; FABRICATION_NOTES.txt says so at its top.
+CONSIGNED = {"Y1510": ("549BACB001937ACG", "the station clock's oscillator, Skyworks Si549, the kind that distributors stock",
+                       "ECP5-white-rabbit takes the same part: one purchase can serve both. The board also takes a made-to-order 549BACC......ACG (enable on pin 2, active high).", "C17333112"),
+             "U850": ("ADL5380ACPZ-R7", "the receiver's I/Q mixer, Analog Devices", "0 free on 2026-12-28, 3 two days before. DroneSAR takes the same part. If the "
+                      "BOM page shows enough of it on the shelf on the day, that will do.", "C579152")}
 AUTHORS = "Jason Gallicchio and Claude"
 DESIGNER = "Jason Gallicchio"
 URL = "github.com/gallicchio/CostasLink-FMC"

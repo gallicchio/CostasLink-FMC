@@ -89,7 +89,8 @@ def draw(c):
     shunt(u, "CLK+", "CLK-", "R1515", off=5 * G)
     finish(u, size=1.0)
     about(u, "Si549, 250 MHz, LVDS: the station's time. The FPGA steers it over the bus in steps far under a part in 10^10. It is bought "
-             "and sent in (CONSIGNMENT.md); left off, the VCXO takes its place at the buffer.", cols=50, dy=4 * G)
+             "and sent in; left off, the VCXO takes its place at the buffer. 549BACB001937ACG has its enable on pad 1, low (50k inside), "
+             "and wakes at 125 MHz: the program sets 250. A 549BACC... has it on pad 2, high. Both fit.", cols=50, dy=4 * G)
 
     # ---- the buffer -----------------------------------------------------------------------------------------------------------
     u = chip("U1520", 558.8, 198.12)

@@ -6,7 +6,7 @@ Reviewer: Claude Opus 5.6, 2026-12-26, asked for by Jason (Prompt 137). Reviewed
 ## Verdict
 
 **Order after the corrections below, which are made and on `main`.** No wiring fault was found in rev C's new circuit. Two things would have hurt: the new DC jack stood with its live metal on the ground pour (finding 12), and one decision was wrong for the purpose of the board (finding 1). One production fault stood in rev B's release as well (finding 2).
-Before the order: the Si549's six digits, and the parts to buy first. **If rev B is ordered instead, its frozen folder still has finding 2**, because nothing in it was changed; findings 6, 12, 13 and the cut texts of 14 are rev C's alone (rev B's DC label loses 5 % to three pads).
+Before the order: the Si549's six digits, and the parts to buy first. *(2026-12-28: no digits any more. The stocked 549BACB001937ACG fits as the board is; the ADL5380 has run out and is bought first too.)* **If rev B is ordered instead, its frozen folder still has finding 2**, because nothing in it was changed; findings 6, 12, 13 and the cut texts of 14 are rev C's alone (rev B's DC label loses 5 % to three pads).
 
 ## Findings
 

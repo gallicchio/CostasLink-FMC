@@ -86,6 +86,8 @@ def station_clock(c):
     c.two("FB1510", FB("600R"), "3V3_ST", "3V3_SI")
     c.two("C1510", C("10u", "0805"), "3V3_SI", "GND")
     c.two("C1511", C("100n"), "3V3_SI", "GND")
+    # Pad 1 open and pad 2 high hold both kinds on: 549BACB (the stocked one, board_info.CONSIGNED: enable on pad 1, active low, 50 kohm to ground inside; its pad 2
+    # is not connected and has 50 kohm to ground, 0.07 mA here) and 549BACC (enable on pad 2, active high). Data sheet 206617A, section 1 and table 2.1, note 2.
     c.add("Y1510", lib.ic("si549"), VDD="3V3_SI", GND="GND", OE="3V3_SI", SCL="SI_SCL", SDA="SI_SDA", **{"CLK+": "SI_P", "CLK-": "SI_N"})
     c.pair("SI", "SI_P", "SI_N")
     c.two("R1515", R("100R"), "SI_P", "SI_N")

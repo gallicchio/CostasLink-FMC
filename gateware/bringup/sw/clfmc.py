@@ -28,6 +28,7 @@ import max2871                                                                  
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the expanders' pins (gen/blocks2.py; the netlist is compared with this by tb/test_board.py)
 E0, E1, E2, E3, E4, EEPROM, MONITOR = 0x20, 0x21, 0x22, 0x23, 0x24, 0x50, 0x4B
+SI549_250 = [(255, 0), (69, 0), (17, 0), (23, 0x2C), (24, 0), (26, 0x34), (27, 0x1F), (28, 0x79), (29, 0x15), (30, 0x48), (31, 0), (7, 8), (17, 1)]      # 250 MHz: the sheet's table of settings; the order is table 5.6's
 TEMPS = {"transmit chain": 0x48, "receive chain": 0x49, "station clock": 0x4C, "T/R switch": 0x4D}      # U1690 to U1693
 ST_V1, ST_V2, LOOP_SEL, PA_EN, LED_EN, REF_SEL, CLK_SEL, LED_STAT = (1 << k for k in range(8))
 # rev C: U1203 at 0x23 and U1204 at 0x24, sixteen bits each, port 0 the low byte
@@ -130,6 +131,7 @@ class Module:
         self.side = 1                                                             # the beat is the transmitter less the receiver's own carrier
         self.kv_sign = 1                                                          # the VCXO Y610 goes up with its control
         self.gate = self.khz = None
+        self.osc_at = 0                                                           # the station oscillator's address, once it is found
 
     # ---- registers, I2C, the serial bus
     def rd(self, off, n=1):
@@ -221,10 +223,7 @@ class Module:
         """The calibration tone, armed and switched on. rx: at the receiver's input over R801; ant: at the ANT jack, behind the T/R switch. The gate may oscillate by itself without a clock: the station clock comes first, and at the end the gate's supply goes first."""
         if on:
             self.room(0.10 if self.pins16(E4) & PG_ST else 0.26, "the tone and its clock")
-            self.bits16(E3, ST_EN)
-            self.wait(600)
-            if not self.pins16(E4) & PG_ST:
-                raise Fault("3V3_ST does not come up. Look at: U1500")
+            self.station_clock()
             self.bits16(E3, TONE_EN)
             self.wait(600)
             if not self.pins16(E4) & PG_TONE:
@@ -326,9 +325,9 @@ class Module:
         self.mute(which)
         self.spi(which + "_synth", 32, max2871.regs(5800.0)[0][3] | 1 << 5)
 
-    def oscillator(self, reg, n=1):
-        """n registers of the station oscillator Y1510 (Si549, 0x55), over the two lines that the FPGA has for it alone. None: it does not answer. The gateware has only the bare lines yet:
-        steering it at a rate worth the name is the timing gateware's work."""
+    def osc(self, frames):
+        """Frames on the station oscillator's own bus: (what is sent, a None in it for a second start; how many bytes are read back). For each the bytes read, or None where one that was sent
+        was refused. The gateware has only the bare lines yet: steering the oscillator at a rate worth the name is the timing gateware's work."""
         out = []
 
         def lines(c, d):
@@ -339,16 +338,54 @@ class Module:
                 lines(0, d), lines(1, d)
                 out.append("r 1c 1")
                 lines(0, d)
-        lines(1, 1), lines(1, 0)
-        byte(0xAA), byte(reg)
-        lines(0, 1), lines(1, 1), lines(1, 0)                                     # a second start
-        byte(0xAB)
-        for k in range(n):
-            byte(255, k == n - 1)
-        lines(0, 0), lines(1, 0), lines(1, 1)
+        for sent, n in frames:
+            lines(1, 1), lines(1, 0)
+            for v in sent:
+                if v is None:
+                    lines(0, 1), lines(1, 1), lines(1, 0)
+                else:
+                    byte(v)
+            for k in range(n):
+                byte(255, k == n - 1)
+            lines(0, 0), lines(1, 0), lines(1, 1)
         s = [int(a, 16) >> 3 & 1 for q, a in zip(out, self.l.asks(out)) if q[0] == "r"]
-        b = [s[9 * k:9 * k + 9] for k in range(len(s) // 9)]
-        return None if any(x[8] for x in b[:3]) else [int("".join(map(str, x[:8])), 2) for x in b[3:]]
+        got = []
+        for sent, n in frames:
+            k = sum(v is not None for v in sent)
+            b, s = [s[9 * i:9 * i + 9] for i in range(k + n)], s[9 * (k + n):]
+            got.append(None if any(x[8] for x in b[:k]) else [int("".join(map(str, x[:8])), 2) for x in b[k:]])
+        return got
+
+    def oscillator(self, reg, n=1):
+        """n registers of the station oscillator Y1510 (Si549). None: it does not answer."""
+        a = self.osc_at or 0x55
+        return self.osc([([a << 1, reg, None, a << 1 | 1], n)])[0]
+
+    def station_clock(self):
+        """The station's supply up and its oscillator at 250 MHz. The Si549 that distributors stock, 549BACB001937ACG, starts at 125 MHz, at an address that no public page gives; it is the only
+        chip on this bus, so it is looked for. One that runs at 250 MHz already is left alone, for the setting stops its output for some 40 ms. What was set is gone when the supply goes."""
+        self.bits16(E3, ST_EN)
+        self.wait(600)
+        if not self.pins16(E4) & PG_ST:
+            raise Fault("3V3_ST does not come up. Look at: U1500")
+        look = "Look at: Y1510, the shifter U1501, R1510 to R1514, the connector's G3 and H16"
+        if not self.osc_at:
+            at = [0x55] + [a for a in range(0x08, 0x78) if a != 0x55]
+            hit = [a for k in range(0, len(at), 16) for a, r in zip(at[k:k + 16], self.osc([([a << 1], 0) for a in at[k:k + 16]])) if r is not None]
+            if len(hit) != 1:
+                raise Fault("the station's oscillator %s. %s" % ("answers at no address" if not hit else "seems to answer at %d addresses: its data line is held low" % len(hit), look))
+            self.osc_at = hit[0]
+        now, runs = self.oscillator(23, 9), self.oscillator(17)
+        if now is None or runs is None:
+            raise Fault("the station's oscillator is silent. " + look)
+        if now[:2] + now[3:] != [v for r, v in SI549_250 if 23 <= r <= 31] or not runs[0] & 1:
+            for r, v in SI549_250:
+                if self.osc([([self.osc_at << 1, r, v], 0)])[0] is None:
+                    raise Fault("the station's oscillator refuses register %d. %s" % (r, look))
+                if r == 7:
+                    self.wait(40)                                                 # it calibrates: 30 ms by its sheet, 40 until all has settled
+            self.wait(1)
+        return self.osc_at
 
     def synth(self, which, mhz, ref=25.0):
         # The phase detector stays at 25 MHz from the station's 125 MHz too: the band select clock can be no higher, and at a whole multiple of 125 MHz the
@@ -927,8 +964,9 @@ class Module:
         self.wait(600)
         on = self.pins16(E4) & (PG_ST | PG_TONE)
         self.step("its supplies, off and on", "good %d, %d" % (bool(rest & PG_ST), bool(on & PG_ST)), "0, 1; the tone's 0", rest == 0 and on == PG_ST, "ST_EN at U1203, U1500 (3V3_ST), U1590 (3V3_DRV), PG_ST; U1660")
+        at = self.station_clock()
         a = self.oscillator(0)
-        self.step("the oscillator on its own bus", "silent" if a is None else "device type %d" % a[0], "49", a == [49], "Y1510, the shifter U1501, R1510 to R1514, the connector's G3 and H16")
+        self.step("the oscillator on its own bus, set to 250 MHz", "at 0x%02x, %s" % (at, "silent" if a is None else "device type %d" % a[0]), "device type 49", a == [49], "Y1510, the shifter U1501, R1510 to R1514, the connector's G3 and H16")
 
         # A pulse passes a flip-flop only while the 250 MHz, or the VCXO in its place, runs. IN4 sees the jacks over switches on the card; no cable is wanted.
         look = "the buffer U1520, the flip-flop U%d, U%d in front of it and U%d behind, the switch U%d; ST_SEL"

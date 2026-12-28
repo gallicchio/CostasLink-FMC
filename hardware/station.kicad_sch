@@ -6070,7 +6070,7 @@
 	(text_box "PCA9306, a two-wire level shifter: the FPGA's\nlines (VADJ) to the oscillator's 3.3 V. It stands\nopen while either side has no supply. The 4.7 kohm\non the FPGA's side are at the connector: they are\nalso the strap that says rev C." (exclude_from_sim no) (at 104.1400 232.4100 0) (size 45.7200 11.4300)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.00 1.00)) (justify left top)) (uuid "8648d999-85b8-a94a-3959-063f25954eb6"))
-	(text_box "Si549, 250 MHz, LVDS: the station's time. The FPGA\nsteers it over the bus in steps far under a part\nin 10^10. It is bought and sent in\n(CONSIGNMENT.md); left off, the VCXO takes its\nplace at the buffer." (exclude_from_sim no) (at 320.0400 223.5200 0) (size 45.7200 11.4300)
+	(text_box "Si549, 250 MHz, LVDS: the station's time. The FPGA\nsteers it over the bus in steps far under a part\nin 10^10. It is bought and sent in; left off, the\nVCXO takes its place at the buffer.\n549BACB001937ACG has its enable on pad 1, low (50k\ninside), and wakes at 125 MHz: the program sets\n250. A 549BACC... has it on pad 2, high. Both fit." (exclude_from_sim no) (at 320.0400 223.5200 0) (size 49.5300 15.2400)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.00 1.00)) (justify left top)) (uuid "3101113f-bbd7-5147-890a-e15b66ebce7f"))
 	(text_box "LMK1D1204, an LVDS buffer: from the Si549 (rest) or the\nVCXO. Output 0: the FPGA's second clock, on GBTCLK0.\nOutput 1: the flip-flops' clock. Output 2: the\ncalibration tone." (exclude_from_sim no) (at 546.1000 248.9200 0) (size 50.8000 10.1600)

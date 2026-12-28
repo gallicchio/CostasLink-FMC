@@ -3504,3 +3504,16 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 **Other boards:** hints from the BenchPower, DroneSAR, ECP5-white-rabbit and RACON sessions led to four of these findings. The DC jack's finding led DroneSAR to metal under its Ethernet jack. The lessons are in ai-pcb-design. What the DroneChirp boards should be checked for before an order is in DroneChirp-ECP5's `docs/HANDOFF.md`.
 
 **For Jason:** the Si549's six digits come from Skyworks (send 3 for rev C, or one lot of 8 to serve ECP5-white-rabbit too). If he would rather order rev B, its fiducials should get copper first. The older choices stand in the table "Decisions Jason can reverse" of `docs/REVC_PLAN.md`. Committed on `main`, not pushed.
+
+### After Prompt 137: the station clock's oscillator can be bought now, and the receiver's mixer has run out (2026-12-28, 00:15 to 00:45, Claude Opus 5.6)
+
+(Not prompted. ECP5-white-rabbit's session sent word of a Si549 that distributors stock.)
+
+- **Y1510 is 549BACB001937ACG (C17333112) now, not one made to order,** so nobody has to ask Skyworks for a part number. The board is unchanged: this kind's enable is pad 1, active low, with 50 kohm to ground inside, and our pad 1 is open;
+  its pad 2 is not connected, and ours is at 3.3 V (0.07 mA into its 50 kohm). Data sheet 206617A, section 1 and table 2.1. A made-to-order 549BACC...... fits too.
+- **It wakes at 125 MHz, at an I2C address that no public page gives.** `station_clock` in `gateware/bringup/sw/clfmc.py` looks for it and sets 250 MHz after each time its supply comes up. The simulated board has such an oscillator now, at an
+  address that the program is not told. **The timing gateware must do the same before it uses GBTCLK0; that is not written.**
+- **ADL5380ACPZ-R7 (U850) has run out at JLCPCB:** 0 free, 3 two days before. It is bought first now, like the oscillator: 3 of each, by Global Sourcing, or bought elsewhere and sent in. DroneSAR takes the same mixer, ECP5-white-rabbit the same oscillator.
+- **Checks:** every gate but C5, as before. Against the release of 2026-12-26 the Gerbers have the same content (one layer's lines stand in another order), the placement file is the same byte for byte, and the parts list differs in those two lines. 42 of 42 tests on the simulated
+  board; 1478 of 2045 planted faults stopped, as before (the 34 on the oscillator's lines were tried again). Nothing has run on hardware.
+- **Not seen:** a stock figure of today for the oscillator at a distributor. Search results of unknown age show 230 to 1,012 at Mouser, about $36.

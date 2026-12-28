@@ -162,7 +162,7 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 
 | part | code | places | stock (free) | price at 2 |
 |---|---|---|---|---|
-| Si549, 250 MHz, LVDS, 3.3 V | consigned | 1 | - | see CONSIGNMENT.md |
+| Si549, LVDS, 3.3 V: 549BACB001937ACG | bought first | 1 | - | see CONSIGNMENT.md; the program sets 250 MHz |
 | LMK1D1204RGTR | C2985730 | 1 | 224 | $5.27 (at 20) |
 | MC100EP52DG | C603229 | 3 | 52 (33) | $9.86 |
 | LMK00105SQX | C962537 | 3 | 451 (438) | $5.08 |
@@ -233,7 +233,7 @@ Made while he was away (Prompt 134 of 11:26). Each can be turned round; the last
 | The ring for the can is openings in the mask over the ground that is there, in pieces, not a closed band | a closed band would push parts and lines off the tongue. The can is soldered by hand at those places, and needs a notch where a track crosses | a longer tongue |
 | A 0.25 mm via of the 12 V path may warm by 11 °C, not 10 (`tools/rail_drop.py`) | rev C draws 1.25 A at 12 V by typical figures, which is 10.1 °C by the same formula. It flows only from the DC jack: the FMC may give 1 A | a second via at five places, and a tool that shares the current between them |
 | The small logic at the end of the tongue hangs on 0.5 ohm of 3V3_D track | it draws 0.35 mA in all, so 0.2 mV. Everything there that draws current has its own supply | a pour on a layer that is full |
-| Y1510 is in the BOM without a JLCPCB number | JLCPCB gives the number when the parcel is booked in. `FABRICATION_NOTES.txt` says so at its top | none: the part is not sold there |
+| Y1510 is the Si549 that distributors stock, 549BACB001937ACG (C17333112), since 2026-12-28; before that one made to order | it can be bought now, and it is ECP5-white-rabbit's part too. It wakes at 125 MHz at an address that no public page gives, so the program looks for it and sets 250 MHz each time its supply comes up (`station_clock` in `gateware/bringup/sw/clfmc.py`). Until then the FPGA's second clock runs at 125 MHz: **the timing gateware has to do the same before it uses that clock** (not written) | a made-to-order 549BACC......ACG: 250 MHz from the start, some weeks and a part number from Skyworks. Same pads, nothing else to change |
 | The two small expanders stand away from the clock parts, and the transmit reference's three multiplexers about 13 mm south of where they were first wanted | over the transmit bus their lines could not cross | a new placement and route |
 | Two ground stitching vias beside R611 are gone | its two pads need a way out each | R611 elsewhere |
 | The net REF_RX of rev B is laid again | its old track enclosed R611's pad, which now joins the new multiplexer U1607. It is a synthesizer's reference, not in the QPV fast path | R611 or U1607 placed elsewhere, and a new route |

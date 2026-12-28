@@ -46,7 +46,7 @@ What the order page asks, and what this board needs:
 | parts | all in stock on 2026-12-24, four of them barely: bought first (**What to buy first**, below). Two are short and have a stand-in on the same pads that the release puts into the BOM by itself (`mfg/stand_ins.json`): TCA9511ADGKR for the TCA4307, MX1025D for the LMG1025-Q1. **Jason confirms both at the order** | |
 | X-ray inspection | yes | the FMC connector (Samtec ASP-134604-01) and the QFNs |
 | confirm parts placement | yes, and read `PLACEMENT_CHECKS.txt` against JLCPCB's preview before paying | every footprint whose rotation no earlier board's preview confirmed is listed there |
-| consigned parts | **one: Y1510, the station clock's Si549** (an oscillator made to order: Skyworks is told 250 MHz, LVDS, 3.3 V, output enable on **pin 2, active high**, I2C address **0x55**, which the program expects), sent to JLCPCB before the order; two for two boards and one spare. The board is not ordered before it has arrived there. | |
+| parts bought first | **two. U850, the receiver's mixer ADL5380ACPZ-R7** (C579152): JLCPCB had 0 free on 2026-12-28; 3 of it by Global Sourcing, or from Digi-Key and sent in. **Y1510, the station clock's oscillator, a Si549: 549BACB001937ACG** (C17333112; since 2026-12-28 the kind that distributors stock, no longer one made to order). JLCPCB has none on its shelf: ask its Global Sourcing for 3 of it too, two for two boards and one spare; if it has none to offer, buy them from a distributor and send them in. It starts at 125 MHz at an I2C address that no public page gives; the bring-up program finds it and sets 250 MHz. Its enable is pad 1, active low, which the board leaves open: 50 kohm in the part hold it on. **One made to order (`549BACC` + six digits + `ACG`, enable on pad 2, active high) fits as well,** with nothing changed. The board is not ordered before both have arrived there. | |
 | through-hole parts | soldered by JLCPCB | the DC jack, the SMAs and the fan's pin header J1400 (Prompt 63). The fan itself is not on the BOM: a 60 to 80 mm 12 V PC fan, bought separately |
 | the five end-launch SMAs | **not in the order**: JLCPCB had one on 2026-12-24, ten are needed for two boards. Buy twelve Amphenol RF 132322 elsewhere (two spare) and solder them by hand (`mfg/release_revC/JACKS_BY_HAND.txt`): centre pin and both top legs on the top, both bottom legs on the bottom. Their lands carry no paste. When JLCPCB has them again: `JACKS_BY_HAND = False` in `gen/board_info.py`, and the remark that they clamp the edge | the good jack, not a worse one |
 | the end launches in the preview | they are not there: two empty places at the short edge, three at the tongue's end | |
@@ -73,11 +73,12 @@ Asked on 2026-12-24: JLCPCB at 22:16, Digi-Key at 22:19. "Free" is what an order
 | code | part | where | placed on two boards | buy | free | each | sum |
 |---|---|---|---:|---:|---:|---:|---:|
 | C3658765 | TLV3801DSGR | the 16 comparators of a board | 32 | **32** | 35 | $4.25 | $136.00 |
-| C579152 | ADL5380ACPZ-R7 | U850 | 2 | **2** | 3 | $23.31 | $46.62 |
+| C579152 | ADL5380ACPZ-R7: **none left on 2026-12-28, so by Global Sourcing or from Digi-Key** (point 3) | U850 | 2 | **3** | 0 | $17.96 at Digi-Key | $53.88 |
+| C17333112 | 549BACB001937ACG, the Si549: by Global Sourcing, or from Mouser (about $36, 230 to 1,012 there by search results of unknown age, 2026-12-28) | Y1510 | 2 | **3** | 0 | about $36 | about $108 |
 | C531388 | HHM1907B1 | T850 | 2 | **5** | 6 | $0.14 | $0.72 |
 | C728752 | YC124-FR-0768RL | RN700, RN701, RN720, RN721 | 8 | **20** | 31 | $0.0075 | $0.15 |
 
-Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
+Together about $300 (the first and the last two at the prices of 2026-12-24). *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
 
 **2. From Digi-Key: twelve Amphenol RF 132322** (ACX1652-ND), the jacks that are soldered by hand: ten for two boards and two spare. 2,918 in stock on 2026-12-24; ten cost $89.18, singles $10.49.
 
@@ -86,14 +87,14 @@ Together $192. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the 
 | part | Digi-Key's stock | price | for this order |
 |---|---:|---|---|
 | [TLV3801DSGR](https://www.digikey.com/en/products/detail/texas-instruments/TLV3801DSGR/15904201) | 6,948 | $5.20; from 10, $3.96; from 25, $3.66 | 34 for $124.28 |
-| [ADL5380ACPZ-R7](https://www.digikey.com/en/products/detail/analog-devices-inc/ADL5380ACPZ-R7/2107486) | 4,097 | $17.96; from 10, $14.27 | 2 for $35.92 |
+| [ADL5380ACPZ-R7](https://www.digikey.com/en/products/detail/analog-devices-inc/ADL5380ACPZ-R7/2107486) | 4,097 | $17.96; from 10, $14.27 | 3 for $53.88 |
 | [HHM1907B1](https://www.digikey.com/en/products/detail/tdk/HHM1907B1/2342075) | 9,435 | $0.32; from 10, $0.22 | 10 for $2.23 |
 | [132322](https://www.digikey.com/en/products/detail/amphenol-rf/132322/2181040) | 2,918 | $10.49; from 10, $8.92 | 6 for $62.94 |
 
 - One part number cannot come from two sources in one order: all 34 comparators from JLCPCB, or all 34 sent in.
 - *Sent in to JLCPCB (consigned; their help page):* they look at the request within two working days; the parts go to their Hong Kong warehouse; the handling is 2 % of the value and at least $10 a shipment, with
   import duty and a refundable 13 % VAT deposit on top. How long until a part can be used is not stated.
-- **What this order leaves at JLCPCB:** 1 ADL5380, 1 HHM1907B1, 1 TLV3801. Whoever comes second buys at Digi-Key and sends in.
+- **What this order leaves at JLCPCB:** 1 HHM1907B1, few TLV3801. Whoever comes second buys at Digi-Key and sends in.
 - *No other comparator fits the TLV3801's pads:* only the same chip under two more numbers, TLV3801DSGT (C3658966, 0 free) and the automotive TLV3801QDSGRQ1 (C6285513, 1 listed; its sheet was not read). In TI's
   data sheet the TLV3811 is a 6-ball package and the TLV3802 a double. Other makers were not searched.
 

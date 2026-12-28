@@ -68,6 +68,8 @@ def parts():
                 if key in pas:
                     lcsc, mpn = pas[key]["lcsc"], pas[key]["mpn"]
                     break
+        if ref in BI.CONSIGNED:
+            mpn, lcsc = BI.CONSIGNED[ref][0], BI.CONSIGNED[ref][3]
         hand = BI.JACKS_BY_HAND and "EndLaunch" in p["fp"]
         # by hand: in the design and on nobody's list here, like a part not fitted
         out[ref] = dict(value=p["value"], fp=p["fp"], lcsc=lcsc, mpn=mpn, dnp=p["dnp"] or hand, hand=hand and not p["dnp"])
@@ -78,7 +80,7 @@ def supply(P):
     """Asks JLCPCB for every code of this hour, puts a stand-in (mfg/stand_ins.json) in the place of a first choice that
     is short for RC.BOARDS boards, and returns (short, stand-ins used, thin), each a list of lines."""
     twins = {k: v for k, v in json.load(open(os.path.join(HERE, "stand_ins.json"), encoding="utf-8")).items() if k != "_"}
-    fitted = {r: p for r, p in P.items() if not p["dnp"] and p["lcsc"]}
+    fitted = {r: p for r, p in P.items() if not p["dnp"] and p["lcsc"] and r not in BI.CONSIGNED}
     jlc_api.fresh({p["lcsc"] for p in fitted.values()} | {t["code"] for t in twins.values()})
 
     def look(code, n):
@@ -132,10 +134,11 @@ def notes(B, P, rows, supplied, gerbers, zpath):
         for t in used:
             N += OF.wrap("  " + t)
         N += [""]
-    for ref, (mpn, what, note) in sorted(BI.CONSIGNED.items()):
-        N += OF.wrap("%s IS SENT IN FIRST: %s (%s). JLCPCB does not sell it. Send %d for %d boards and one spare (Parts Manager, Consigned Parts), and order the "
-                     "boards when it is booked in: on the BOM page, give its line the number that JLCPCB gave the parcel. Without that number JLCPCB leaves "
-                     "it off without a word. %s" % (ref, mpn, what, RC.BOARDS + 1, RC.BOARDS, note)) + [""]
+    for ref, (mpn, what, note, code) in sorted(BI.CONSIGNED.items()):
+        N += OF.wrap("%s IS BOUGHT FIRST: %s (%s), %s at JLCPCB, which has none on its shelf. Ask its Global Sourcing for %d, for %d boards and one spare (Parts "
+                     "Manager, Order Parts). If it does not offer them, buy them from a distributor and send them in (Parts Manager, Consigned Parts). Order the boards "
+                     "when they are booked in, and see on the BOM page that this line has found them: without them JLCPCB leaves the part off. %s"
+                     % (ref, mpn, what, code, RC.BOARDS + 1, RC.BOARDS, note)) + [""]
     if BI.JACKS_BY_HAND:
         N += OF.wrap("%s ARE NOT IN THIS ORDER: Amphenol RF 132322, %d for %d boards, bought elsewhere and soldered by hand (JACKS_BY_HAND.txt). "
                      "JLCPCB leaves them off." % (" and ".join(B.jacks), len(B.jacks) * RC.BOARDS, RC.BOARDS)) + [""]
