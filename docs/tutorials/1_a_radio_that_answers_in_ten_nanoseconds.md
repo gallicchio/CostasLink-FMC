@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Fifteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Sixteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -430,6 +430,24 @@ The 5 x 5 grid has one more need. A step of two grid squares crosses two thresho
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
 comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
 thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
+
+#### Follow the power across the link
+
+![Follow the power: one part in 60 billion is enough](anim/budget.gif)
+
+[MP4 for a slide](anim/budget.mp4) · [still](anim/budget.png)
+
+How far does the link reach, then? Follow the power from one card to the other. Every step multiplies it by
+something, some by hundreds and one by a sixty-billionth, so engineers count in decibels, where multiplying turns
+into adding: ten times more is up 10, ten times less is down 10. A level is written the same way, against one
+milliwatt: 100 mW is +20 dBm.
+
+The transmitter's 100 mW is aimed by a dish, up 24. A kilometre of air takes 108, simply because the wave spreads.
+The other dish gathers, up 24, and the board and its cables take 3. What arrives is 50 billionths of a watt. That is
+plenty, because the receiver's own noise is 30 000 times smaller still, 45 dB lower. The 3 x 3 grid needs 32 of
+those 45, and 6 are held back for a dish that points a little wrong or a rainy day. Seven are left over. Each
+doubling of the distance spreads the same power over four times the area and costs 6, so the 7 buy one doubling, and
+the reach is 2 km.
 
 #### Slide: Two small dishes carry the 3 x 3 grid for 2 km
 

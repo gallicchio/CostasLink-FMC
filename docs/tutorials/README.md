@@ -1,7 +1,7 @@
 # The pictures, in the order of a talk
 
-Thirty-one animations and thirty-seven slides in three walk-throughs. An animation (marked ▶) teaches one idea in 16 to
-25 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
+Thirty-two animations and thirty-seven slides in three walk-throughs. An animation (marked ▶) teaches one idea in 16 to
+27 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
 still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
 slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
 **computed**, **estimated**, **simulated** or **measured**. No rev C board exists; what is measured was measured on
@@ -59,8 +59,9 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 | 22. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) | 23. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) |
 | 24. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 25. Rev A took 20 to 25 ns; this board should take about 9<br>[![Rev A took 20 to 25 ns; this board should take about 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
 | 26. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) | 27. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) |
-| 28. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) | 29. Decided in 4 to 4.5 ns; noise adds under 0.3 ns<br>[![Decided in 4 to 4.5 ns; noise adds under 0.3 ns](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) |
-| 30. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) | 31. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |
+| 28. ▶ Follow the power: one part in 60 billion is enough<br>[![Follow the power: one part in 60 billion is enough](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) | 29. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) |
+| 30. Decided in 4 to 4.5 ns; noise adds under 0.3 ns<br>[![Decided in 4 to 4.5 ns; noise adds under 0.3 ns](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 31. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
+| 32. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |  |
 
 ## 2. Sharing time across the link
 

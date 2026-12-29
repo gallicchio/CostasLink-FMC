@@ -2689,7 +2689,96 @@ def fringe(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, table, through, turnaround, noise, fringe, twoway, cancels, average, rulers,
+def budget(frames=None):
+    """Follow the power across the link, in decibels: a waterfall from the transmitter to the receiver's noise. The numbers are the README's link
+    budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 3 dB of board and cable, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
+    lam = 299792458.0 / 5.8e9
+    air = 20 * math.log10(4 * math.pi * 1000.0 / lam)
+    floor = -174 + 10 * math.log10(200e6) + 3.0
+    lost = 20 + 24 - air + 24 - floor - 45.0                              # what is left for the board and the cables when 45 dB remain
+    assert 107.6 < air < 107.8 and -88.1 < floor < -87.9 and 2.5 < lost < 3.6 and 5.5e10 < 10 ** (air / 10) < 6.5e10
+    c = Clip("budget", "Follow the power: one part in 60 billion is enough",
+             "In decibels a chain of multiplications is a staircase: ten times more is up 10, a tenth is down 10.", 27.0, evidence="estimated", still=19.5)
+    ax = c.ax
+    acts = [(0.0, "The transmitter sends 100 milliwatts. Its name in decibels is +20 dBm."),
+            (4.0, "A dish aims it: along the beam the wave is 250 times stronger. Times 250 is up 24."),
+            (8.0, "Then 1 km of air. The wave spreads, and one part in 60 billion is left: down 108."),
+            (12.4, "The other dish gathers, up 24. Cables and board take 3. What arrives is 50 nanowatts."),
+            (17.0, "The receiver's noise lies 45 lower. The 3 \u00d7 3 grid needs 32 of that; 6 are held back."),
+            (22.0, "Twice as far costs 6 more, and then nothing is left over. So the reach is 2 km.")]
+    x0, y0, k = 30.0, 18.0, 0.352                                         # the slide's x of the first bar; y of -100 dBm; units a dB
+    Y = lambda d: y0 + k * (d + 100.0)                                    # noqa: E731
+    for d, w in ((40, "10 W"), (20, "100 mW"), (0, "1 mW"), (-20, "10 \u00b5W"), (-40, "100 nW"), (-60, "1 nW"), (-80, "10 pW")):
+        ax.plot([x0 - 3.0, 153.0], [Y(d)] * 2, color=fs.GRID, lw=1.3, zorder=1)
+        label(ax, x0 - 4.0, Y(d), w, size=T_NOTE, ha="right", color=fs.INK2)
+    label(ax, LEFT, 73.5, "power", ha="left", weight="bold")
+    lev = [None, 20.0, 44.0, 44.0 - air, 68.0 - air, 68.0 - air - lost]
+    names = ["transmitter", "dish", "1 km of air", "dish", "board"]
+    says = ["+20 dBm", "+24", "\u2212108", "+24", "\u22123"]
+    t_on = [0.5, 4.4, 8.4, 12.8, 14.6]
+    pitch, wide = 17.0, 10.0
+    bars, joins, txt, nm = [], [], [], []
+    for j in range(5):
+        x = x0 + pitch * j
+        r = Rectangle((x, 0), wide, 0, fc=fs.BLUE if j == 0 else fs.AQUA if says[j][0] == "+" else fs.ORANGE, ec="none", zorder=4)
+        ax.add_patch(r), bars.append(r)
+        joins.append(ax.plot([], [], color=fs.INK2, lw=1.6, ls=(0, (4, 3)), zorder=3)[0])
+        txt.append(label(ax, x + wide / 2, 0, says[j], weight="bold", z=11))
+        nm.append(label(ax, x + wide / 2, 14.4, names[j], size=T_NOTE, color=fs.INK2))
+    nx0, nx1 = x0 + pitch * 5 - 3.5, 153.0
+    here, = ax.plot([], [], color=fs.BLUE, lw=5.0, zorder=6, solid_capstyle="butt")
+    h_txt = label(ax, nx0 + 12.0, 0, "", ha="left", weight="bold")
+    band = Rectangle((nx0, y0), nx1 - nx0, Y(floor) - y0, fc=GREY, ec="none", alpha=0.0, zorder=2)
+    ax.add_patch(band)
+    n_txt = label(ax, (nx0 + nx1) / 2, 14.4, "the receiver's noise", size=T_NOTE, color=fs.INK2)
+    parts = []
+    for a, b, col, word in ((0.0, 32.1, "#bcd9fb", "32 needed"), (32.1, 38.1, "#f9cdb4", "6 held back"), (38.1, 45.0, "#b4e8dc", "7 to spare")):
+        r = Rectangle((nx0 + 2.0, Y(floor + a)), 8.0, k * (b - a), fc=col, ec=fs.SURFACE, lw=1.5, zorder=4)
+        ax.add_patch(r)
+        parts.append((r, label(ax, nx0 + 12.0, Y(floor + (a + b) / 2) + {"6": -0.5, "7": 0.15}.get(word[0], 0.0), word, size=T_NOTE, ha="left"), a, b))
+    c.footer("Free space, 5.8 GHz, two 24 dBi dishes, noise in 200 MHz with a 3 dB noise figure. Computed, not measured.")
+
+    def draw(t):
+        far = 20 * math.log10(2.0) * ramp(t, 22.4, 1.6)                   # the second kilometre
+        L = [lev[1], lev[2], lev[3] - far, lev[4] - far, lev[5] - far]
+        prev = [-100.0, L[0], L[1], L[2], L[3]]
+        for j in range(5):
+            a = ramp(t, t_on[j], 1.4 if j == 2 else 0.9)
+            b0, b1 = prev[j], prev[j] + (L[j] - prev[j]) * a
+            bars[j].set_y(Y(min(b0, b1))), bars[j].set_height(k * abs(b1 - b0))
+            on = 1.0 if a > 0.95 else 0.0
+            x = x0 + pitch * j
+            if j == 2:
+                yt = Y((b0 + b1) / 2)
+                txt[j].set_color("#ffffff"), txt[j].set_fontsize(T_NOTE)
+            else:
+                yt = Y(max(b0, b1)) + 2.8
+            txt[j].set_position((x + wide / 2, yt)), txt[j].set_alpha(on)
+            nm[j].set_alpha(ramp(t, t_on[j] - 0.3, 0.5))
+            if j < 4:
+                q = ramp(t, t_on[j + 1] - 0.4, 0.4)
+                joins[j].set_data([x + wide, x + wide + (pitch - wide) * q], [Y(L[j])] * 2), joins[j].set_visible(q > 0)
+        txt[2].set_text("\u2212108" if far < 3 else "\u2212114")
+        nm[2].set_text("1 km of air" if far < 3 else "2 km of air")
+        q = ramp(t, 15.6, 0.7)
+        xb = x0 + pitch * 4 + wide
+        here.set_data([xb, xb + (nx0 + 11.0 - xb) * q], [Y(L[4])] * 2), here.set_visible(q > 0)
+        h_txt.set_position((nx0 + 12.0, Y(L[4]) + 2.9)), h_txt.set_alpha(ramp(t, 16.2, 0.4))
+        h_txt.set_text("%.0f nW arrive" % (10 ** (L[4] / 10) * 1e6 if far > 0.3 else 50))
+        o = ramp(t, 17.2, 0.6)
+        band.set_alpha(0.55 * o), n_txt.set_alpha(o)
+        for i, (r, tx, a, b) in enumerate(parts):
+            o = ramp(t, 17.8 + 1.1 * i, 0.5)
+            top = min(b, 45.0 - far)
+            h = max(0.0, top - a)
+            r.set_height(k * h), r.set_alpha(o)
+            tx.set_alpha(o * (1.0 if i < 2 else 1.0 - ramp(t, 22.4, 0.6)))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers,
          steer, stamper, selfcal, comb, turns, planted, line, relief, launchwave, levels, firstamp]
 
 
