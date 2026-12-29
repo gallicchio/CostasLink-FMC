@@ -7,7 +7,7 @@ filter cost in time?
 docs/DESIGN_NOTES.md 19.3 asks for 98 dB between TX and RX, the transmitter's carrier under the receiver's noise, and leaves 40 to 60 of them to a channel filter outside the card.
 Nobody had asked what such a filter does to the edge: it sits in the answer's path, in front of RX, and the card's 9.4 ns do not contain it (found 2026-12-29).
 
-Four questions, each computed:
+Five questions, each computed:
   1 the beat   the own carrier comes out of the demodulator as a tone at the carriers' difference. The arm takes some of it off (sim/baseband.py). What is left may take the part of the half
                step that the link has in reserve, with 6 dB held back as in the range budget. The transmitter counts with its peak, +20 dBm
   2 the noise  the transmitter's own noise far from its carrier falls on the receiver's channel, where no filter before RX can reach it: ADL5375 -153 dBm/Hz at its pins (its sheet, 5.8 GHz, 20 MHz
@@ -16,6 +16,7 @@ Four questions, each computed:
                if the point is within 0.15 of a step of its place when the logic takes it, so that a filter that rings is not chosen. No loss in the filter's resonators
   4 the squeeze  the own carrier passes the whole chain up to the mixer before the arm's filter takes it off. Near the mixer's 1 dB point it squeezes the wanted signal, by twice what it squeezes itself, and by a different
                amount for each point that the transmitter sends. The limit is 2 % of the wanted signal, with the attenuator at 0 dB (sim/circuit/rx_levels.json: 1 dB at -24.7 dBm at the jack, 5.8 GHz)
+  5 the edges  question 1 takes the transmitter for a steady tone of its peak. Really it idles, 7 dB (3 x 3) or 11 dB (5 x 5) lower, and when it answers, the edges of its messages fall into the receiver's channel as well
 Writes own_transmitter.json.
 """
 import json
@@ -54,6 +55,21 @@ def isolation(grid, d, split):
     idle = peak - float(M.corner_over_idle_db(M.GRIDS[grid]))
     at_jack = idle + 20 * math.log10(free(reserve) / M.A) + arm_db(split)
     return PEAK - at_jack, reserve
+
+
+def edges(split):
+    """{grid: dB over a steady tone of the peak}: the own transmitter while it sends messages, and while it idles, at the comparators, the carriers split Hz apart"""
+    out, h, tilt = {}, M.BB.receive(f) / M.BB.receive(0.0), np.exp(2j * np.pi * split * 1e-9 * t)
+    tx = M.BB.transmit(f) * M.S["h_rf"] / M.BB.transmit(0.0) / M.S["h_rf"][0]
+    for g, k in M.GRIDS.items():
+        peak = math.hypot(M.A + k, k)
+        steady, worst = peak * abs(M.BB.receive(np.array([split]))[0] / M.BB.receive(0.0)), 0.0
+        for i, j in M.messages(k):
+            u = ((t >= 20) & (t < 40)) * (i + 1j * j)
+            y = np.fft.ifft(np.fft.fft((M.A + np.fft.ifft(np.fft.fft(u) * tx)) * tilt) * h)
+            worst = max(worst, float(np.abs(y[(t > 5) & (t < 70)]).max()))
+        out[g] = dict(sending=20 * math.log10(worst / steady), idle=20 * math.log10(M.A / peak))
+    return out
 
 
 def squeeze(limit=0.02):
@@ -112,6 +128,8 @@ def main():
     for split in (500e6, 700e6, 900e6):
         s = "%d" % (split / 1e6)
         res["arm_db"][s] = arm_db(split)
+        res.setdefault("edges", {})[s] = e = edges(split)
+        print("%s MHz: against a steady tone of its peak the own transmitter is %s" % (s, "; ".join("%s: %+.1f dB while it sends, %+.1f while it idles" % (g, q["sending"], q["idle"]) for g, q in e.items())))
         for g in NEED:
             for d in (300.0, 1000.0):
                 r = isolation(g, d, split)

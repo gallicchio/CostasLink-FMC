@@ -57,6 +57,7 @@ def rows():
     pts = load("sim/concept/points.json")["grids"]
     own = load("sim/concept/own_transmitter.json")
     ph = load("sim/concept/photons.json")
+    occ = load("sim/concept/occupied.json")["grids"]["3x3"]
     iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
     horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
     pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
@@ -81,6 +82,9 @@ def rows():
         ("HANDOFF.md", r"with 1 ns %s and %s, with none %s and %s\)" % (N, N, N, N), [n3["strobe_1_ns"], n5["strobe_1_ns"], n3["plain"], n5["plain"]]),
         ("README.md", r"receiver: %s to %s dB in all, by grid and distance" % (N, N), iso),
         ("README.md", r"ahead of the receive jack must, and it adds %s to %s ns" % (N, N), [own["least"][k]["adds_ns"] for k in ("900 MHz, 10 dB", "500 MHz, 25 dB")]),
+        ("sim/concept/NOTES.md", r"the width that holds 99 %% of what they add \| \*\*%s MHz" % N, [occ["width_99_percent_MHz"]]),
+        ("sim/concept/NOTES.md", r"only under about %s 000 messages a second" % N, [occ["messages_a_second_for_minus27_at_137_MHz"] / 1000]),
+        ("README.md", r"its quick edges make it %s MHz wide" % N, [round(occ["width_99_percent_MHz"], -1)]),
         (T1, r"one step of the grid is %s million photons" % N, [ph["photons_in_one_step"] / 1e6]),
         (T1, r"cooled to 25 K adds %s\. So a telescope averages: over a\s+million looks for that star, which is %s ms" % (N, N), [round(ph["a_telescope_of_25K_photons"], -1), 1000 * ph["seconds_1Jy"]]),
         (T1, r"adds %s ns to the answer \(computed\)" % N, [own["least"]["500 MHz, 25 dB"]["adds_ns"]]),

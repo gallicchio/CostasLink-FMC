@@ -211,7 +211,8 @@ at 1 km; 4 dB allowed for cables, connectors, pointing and polarisation; a 3 dB 
 signal to noise at 1 km. The 3 x 3 grid needs
 32 dB at the peak and the 5 x 5 36 (one false message an hour), with 6 dB held back for Fresnel clearance and
 weather. Without that reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about
-8 km. Above +20 dBm the radiated power is a question for the licence. The working:
+8 km. Outdoors the link needs an experimental licence in any case, because its quick edges make it 530 MHz wide
+([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 8); above +20 dBm the radiated power is one more question for it. The working:
 [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
 
 ## The connectors

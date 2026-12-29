@@ -13,6 +13,7 @@
 | `over_the_air.py` | echoes and other people's transmitters against the decision (section 5) | `over_the_air.json` | 26 s |
 | `points.py` | mixers' errors, carrier leak, phase noise against the half step (section 6) | `points.json` | 3 s |
 | `own_transmitter.py` | a station's own transmitter in its receiver, the filter that asks for, and the filter's time (section 7) | `own_transmitter.json` | 10 s |
+| `occupied.py` | how wide the transmitted signal is, and its density over the band, for the licence (section 8) | `occupied.json` | 2 s |
 | `photons.py` | the link's levels counted in photons, for the tutorials: a step of the grid, the noise, the vacuum, a radio star, a mode of light | `photons.json` | 1 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
@@ -267,6 +268,10 @@ and it may use what the link has in reserve beyond the 6 dB held back:
 | 5 x 5, 300 m | 64 | 56 | 50 |
 | 5 x 5, 1 km | 85 | 78 | 71 |
 
+**The table takes the own transmitter for a steady tone of its peak. Really it is quieter or louder than that, and the logic decides which.** Between answers it idles, 7 dB lower on the 3 x 3 grid and 11 on the 5 x 5. While it
+answers, the edges of its own messages fall into the receiver's channel as well: 2.4 to 2.7 dB more than the table with 500 MHz between the carriers, 4 to 5 at 700, 5 to 6 at 900 (in the time domain, every message of the grid).
+So with logic that looks away while the card itself sends (`gateware/fastpath/quiet.v`, about 0.1 us from each answer) the table has 7 to 11 dB to spare, and without it it is short by 2 to 6. Use the quiet time.
+
 **And never less than 55 dB, whatever the table says.** The own carrier passes the amplifiers and the mixer before the arm takes it off. With the attenuator at 0 dB the mixer is 1 dB down at -24.7 dBm at the RX jack; from 55 dB on,
 the own carrier (+20 dBm less 55) squeezes the wanted signal by less than 2 %. So the three places under 55 in the table read 55.
 
@@ -293,3 +298,26 @@ the own carrier (+20 dBm less 55) squeezes the wanted signal by less than 2 %. S
 * Measure the two antennas' isolation in place before the filter is chosen. It is the first number of this section, and here a guess (40 to 60 dB).
 * The filters are ideal: no loss, no spread. A real one of a few poles takes 1 to 2 dB (a guess), which come off the range.
 * Links on one carrier that take turns (`docs/TIME_TRANSFER.md`) have none of this: the transmitter is off while the receiver listens.
+
+## 8. How wide is what the card sends? (`occupied.py`, 2026-12-29, computed)
+
+The question a licence office asks first, and it had no number here. A message is a step on the plane with a quick edge, so its spectrum falls slowly:
+
+| | 3 x 3 | 5 x 5 |
+|---|---|---|
+| the bare carrier between messages, at the TX jack (the grid's corner at +20 dBm) | +13.1 dBm | +9.0 dBm |
+| what the messages add, one after the other without a pause | +14.8 dBm | +15.1 dBm |
+| the width that holds 99 % of what they add | **534 MHz** | 534 MHz |
+
+| radiated density with a 24 dBi dish, dBm in 1 MHz, 3 x 3 (5 x 5 is within 0.5 dB), mean | 20 MHz from the carrier | 50 | 137 | 250 | 500 |
+|---|---|---|---|---|---|
+| 10 000 messages a second | -18 | -28 | -34 | -40 | -52 |
+| 1 million a second | +2 | -8 | -14 | -20 | -32 |
+| one after the other | +19 | +9 | +3 | -3 | -15 |
+
+* **The width comes from the edge, not from the rate.** Fewer messages lower the whole curve; only a slower edge would make it narrower, and the edge is what the card is for.
+* **The unlicensed band is too narrow for it.** 5.725 to 5.850 GHz is 125 MHz wide. Its rule for the emissions outside ([47 CFR 15.407](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-E/section-15.407)) comes down to
+  -27 dBm in 1 MHz from 75 MHz beyond the band's edge on, 137 MHz from its middle. A dish of 24 dBi meets that, as a mean, only under about 45 000 messages a second, and with one carrier in the middle of the band; the two carriers
+  500 MHz apart that a two-way link wants cannot both be there. So the links outdoors need the experimental licence (`docs/research/BANDS_AND_ANTENNAS.md`), and the reason is the width, not the power.
+* **For its form:** two carriers between 4.9 and 6.0 GHz, 0.1 W each, 44 dBm radiated in the dish's beam, 534 MHz occupied, digital quadrature modulation in 20 ns symbols. A cabled test, or one into loads, needs none of it.
+* Not in it: the power amplifier's bending, which adds shoulders near the carrier, and the harmonics. How the rules are read here is mine: the university's office decides (`docs/TO_FETCH.md` item 8).
