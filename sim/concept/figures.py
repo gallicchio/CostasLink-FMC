@@ -156,7 +156,7 @@ def eye():
     last = load("snr_needed")["grids"]["3x3"]["noiseless_first_and_last_crossing_ns"]
     dec = (min(v[1] for v in last.values()), max(v[1] for v in last.values()))
     t = M.S["t"] - M.T0
-    fig, axs = fs.chart("Each axis crosses its threshold once, 4 ns after the edge", "All 8 messages of the 3 x 3 grid at the comparators, "
+    fig, axs = fs.chart("On its way out each axis crosses its threshold once, at 4 ns", "All 8 messages of the 3 x 3 grid at the comparators, "
                         "6 traces each, 38 dB of idle signal to noise", "simulated", ncols=1, nrows=2, rect=(0.105, 0.125, 0.85, 0.665), hspace=0.36, sharex=True)
     sg = float(M.sigma(38.0))
     show = (t >= -1) & (t <= 30)

@@ -4,6 +4,9 @@ beside it (run station_clock.py, tone.py, tdd.py, monitor.py, audit.py first) an
 
     ~/.local/micromamba/envs/em/bin/python sim/twtt/revc/figures.py [name ...]
 """
+import json
+import math
+import os
 import sys
 
 import numpy as np
@@ -51,10 +54,12 @@ def budget():
     au, st = K.load("audit.json"), K.load("station_clock.json")
     s20, s100 = [next(r["left_ps"] for r in st["steered_pair"] if r["slope_db_decade"] == -30 and r["loop_hz"] == h) for h in (20, 100)]
     n1 = [r["in_1s_ps"] for r in au["marks"]]
+    link = next(b["rms_ps"] for b in json.load(open(os.path.join(K.HERE, "..", "out", "servo.json")))["bandwidth"] if b["snr"] == 38.0 and b["fs"] == 20.0)
+    both = math.hypot(s20, link)                                         # what the loop leaves of the oscillators' wander, and what it lets in of the marks' noise
     rows = [("Reflections outdoors, two carriers", 50, 200, "50 to 200 ps", "c", "simulated"), ("Reflections indoors, two carriers", 5, 15, "5 to 15 ps", "c", "simulated"),
             ("Calibration, side by side", 5, 15, "5 to 15 ps", "s", "estimate"), ("Time stamper, one edge", 4.6, 5.4, "5 ps", "a", "measured"),
-            ("Temperature, per °C of one module", 0.5, 1.5, "0.5 to 1.5 ps", "s", "estimate"), ("Station clocks, steered", s100, s20, "%.1f to %.1f ps" % (s100, s20), "a", "computed"),
-            ("Noise of the marks, after 1 s", min(n1), max(n1), "0.05 to 0.07 ps", "a", "simulated")]
+            ("Temperature, per °C of one module", 0.5, 1.5, "0.5 to 1.5 ps", "s", "estimate"), ("Own leak while listening, at 1 km", 0.52, 5.2, "0.5 to 5 ps", "s", "estimate"), ("Station clocks, steered at 20 Hz", 0.9 * both, 1.1 * both, "%.1f ps" % both, "a", "computed"),
+            ("Noise of the marks, after 1 s", min(n1), 1.5 * max(n1), "0.05 to 0.1 ps", "a", "simulated")]      # taking turns leaves 42 % of the marks: 1.5 times the noise
     DATA["t2_error_budget"] = [dict(term=r[0], low_ps=r[1], high_ps=r[2], kind=dict(c="cancels", s="stays", a="averages")[r[4]], evidence=r[5]) for r in rows]
     col = dict(c=fs.VIOLET, s=fs.ORANGE, a=fs.BLUE)
     fig, ax = fs.chart("With one antenna and one carrier, calibration sets the limit", "error of the clock comparison between two modules", evidence="estimated", rect=(0.36, 0.17, 0.60, 0.605))
@@ -165,7 +170,7 @@ def art():
     rows = [("GPS, common view", None, (2000, 5000), "a few ns (estimate)", "o"), ("Two-way by satellite", 500, 2000, "0.5 ns; 2 ns", "p"),
             ("White Rabbit over 70 GHz radio", 2, 1000, "2 ps; 1 ns", "p"), ("Locata, ground network", 51, 200, "51 ps; 200 ps", "p"),
             ("Two-tone, software radios", 2.26, 100, "2.3 ps; 100 ps", "p"), ("White Rabbit on a cable, our test", 0.5, 16, "0.5 ps; 16 ps", "p"),
-            ("This pair of cards: prediction", 0.06, 15, "0.06 ps; 5 to 15 ps", "us"), ("Six software radios", 3, 13, "3 ps; 13 ps", "p"), ("Optical two-way, frequency combs", None, (0.00032, 0.001), "femtoseconds", "p")]
+            ("This pair of cards: prediction", 0.1, 15, "0.1 ps; 5 to 15 ps", "us"), ("Six software radios", 3, 13, "3 ps; 13 ps", "p"), ("Optical two-way, frequency combs", None, (0.00032, 0.001), "femtoseconds", "p")]
     DATA["t2_state_of_art"] = [dict(name=r[0], precision_ps=r[1], accuracy_ps=r[2], label=r[3]) for r in rows]
     fig, ax = fs.chart("On paper, level with the best radio links", "dot: noise after averaging (times differ); right end of the bar: error or slow drift", evidence="published; ours predicted",
                        rect=(0.345, 0.135, 0.615, 0.70))
