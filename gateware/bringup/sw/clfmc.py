@@ -151,6 +151,7 @@ class Module:
         self.fan = 1
         self.offset = 0
         self.det_db = DET_DB
+        self.doubt = ""                                                             # something read oddly but within its limits: a later stop names it as well
         self.att_rx = 31.75                                                       # as U820 wakes
         self.side = 1                                                             # the beat is the transmitter less the receiver's own carrier
         self.kv_sign = 1                                                          # the VCXO Y610 goes up with its control
@@ -770,6 +771,9 @@ class Module:
         tap = FULL_DBM + 20 * math.log10(a0) - 15 + self.telemetry([1])[1] / 0.022
         self.step("the receive detector under the demodulator", "%.1f dB" % tap, "12 to 30 dB", 12 < tap < 30, "RXDET_V, telemetry channel 1; its tap R835 (1 kohm) into R840 (51 ohm), C835, U840")
         self.det_db = tap                                                         # from here the attenuator's guard knows its detector
+        if tap < 16:                                                              # 18 to 22 by the layout; a detector's own spread is some 3 dB, so this is no stop
+            self.doubt = "the receive detector reads only %.1f dB under the demodulator, a good board 18 to 22: the demodulator gives too little, as with an open leg of the oscillator (L501, L502, U500's pins 12 and 13) or of its own outputs (U850's pins 3, 4, 15 and 16)" % tap
+            self.say("  note: " + self.doubt)
         # Eight of the converter's fourteen bits reach the connector: a beat that stands still sits on one code. So the transmitter goes 100 kHz further away for this.
         self.synth("tx", mhz + math.copysign(0.1, f0) * self.side)
         self.wait(5)
@@ -1404,7 +1408,7 @@ def main():
                 m.refin(float(a.arg[0]))
         print("done in %.1f s" % (time.time() - t0))
     except Fault as e:
-        print("STOPPED: %s" % e)
+        print("STOPPED: %s%s" % (e, ". Before that: " + m.doubt if m.doubt else ""))
         return 1
     finally:
         if a.sim:

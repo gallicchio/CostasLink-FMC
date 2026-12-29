@@ -176,7 +176,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | receive noise figure, at the jack | 2.0 dB with no attenuation; 3 dB or less up to 10 dB of attenuation | |
 | receive level | a peak of −57 dBm (3 x 3 grid; −52 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
 | transmit gain, modulator to TX jack | 33.9 to 35.4 dB across 4.9 to 6.0 GHz (34.2 at 5.8), as laid | |
-| antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 8 dB or better (TX) in the two bands, as laid: there the amplifiers' own return counts, not the jack's | |
+| antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 6.7 dB or better (TX) in the two bands, with both jacks' copper solved in 3D: there the amplifiers' own return counts, not the jack's | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | about 1000 mA from the carrier's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**: more than a carrier gives, so a fully used card runs from its own DC jack | |

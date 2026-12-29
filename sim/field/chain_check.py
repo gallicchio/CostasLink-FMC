@@ -492,11 +492,15 @@ def result():
     json.dump(out, open(os.path.join(HERE, "chain_check_result.json"), "w"), indent=1)
 
 
+CARD_BANDS = {"5.25 GHz": (5.15e9, 5.35e9), "5.8 GHz": (5.725e9, 5.85e9)}
+
+
 def card():
     """What an antenna's cable sees at each jack, dB: the whole chain by the circuit, and the same with the first stretch as the 3D solve has it. The device behind the stretch is what the circuit's card leaves
     when the circuit's own stretch is taken off it."""
     F = CA.F_ALL
     show = (4.9, 5.25, 5.5, 5.8, 6.0)
+    worst = {}
     for sec, build, port in (("rx", CA.rx_aslaid, "RXANT"), ("tx", CA.tx_aslaid, "TXANT")):
         n = sec + "_90"
         if not all(os.path.exists(case(n).file(k)) for k in (1, 2)):
@@ -512,6 +516,10 @@ def card():
         G3 = s(0, 0) + s(1, 0) * s(0, 1) * dev / (1 - s(1, 1) * dev)
         for text, g in (("the device by itself", dev), ("the card, circuit", G), ("the card, 3D stretch", G3)):
             print("%s  %-22s" % (sec, text), "  ".join("%.2f GHz %.1f" % (x, np.interp(x * 1e9, F, dB(g))) for x in show))
+            worst.setdefault(text, {})[sec.upper()] = {b: float(dB(g)[(F >= lo - 3e7) & (F <= hi + 3e7)].max()) for b, (lo, hi) in CARD_BANDS.items()}
+    json.dump({"what": "sim/field/chain_check.py card: the worst return in each band at the two antenna jacks, dB; computed", "worst": worst}, open(os.path.join(HERE, "chain_card.json"), "w"), indent=1)
+    for text, w in worst.items():
+        print("%-22s the worst in the bands: %s" % (text, ";  ".join("%s %s" % (j, ", ".join("%s %.1f" % q for q in v.items())) for j, v in w.items())))
 
 
 if __name__ == "__main__":

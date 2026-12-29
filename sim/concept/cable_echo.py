@@ -48,7 +48,8 @@ def jacks(ovr=None):
 def main():
     import over_the_air as OA
     res = {"what": "sim/concept/cable_echo.py; computed", "ns_per_m": NS_M, "db_per_m": DB_M, "jacks": {}, "rows": []}
-    sets = {"100 pF, 18 nH": jacks(OLD), "as built": jacks()}
+    sets = {"100 pF, 18 nH": jacks(OLD), "as built": jacks(),
+            "with the 3D solve": json.load(open(os.path.join(ROOT, "sim", "field", "chain_card.json")))["worst"]["the card, 3D stretch"]}      # sim/field/chain_check.py card
     base = OA.echo([])[0]
     for k, j in sets.items():
         res["jacks"][k] = j

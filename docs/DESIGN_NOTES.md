@@ -2882,6 +2882,7 @@ and both ends of the link make one. The clockless decision had been checked agai
 |---|---|---|---|
 | 100 pF and 18 nH, until now | -21.5 and -23.8 dB | -16.5 dB | 0.41 / 0.72 |
 | **1.5 pF and 2.7 nH** | -25.3 and -25.1 dB | **-19.2 dB** | **0.34 / 0.58** |
+| the same, both jacks' stretches from the 3D solve | -28.6 and -21.4 dB | -18.3 dB (-17.8 at 5.25 GHz) | 0.36 / 0.62 |
 | the same with 20 m of cable | -38.6 and -38.4 dB | -32.5 dB | 0.19 / 0.31 |
 
 0.50 is the whole of the half step, and 0.15 / 0.24 of it go to the chain's own ringing (0.18 / 0.29 with the old parts, which rang a little more by themselves). So the 3 x 3 grid has room, and the 5 x 5 grid still wants one of: thresholds set on received messages with silence after an answer (both cures of
@@ -2899,11 +2900,11 @@ routed board, in 50 ohm, over 4.9 to 6.0 GHz:
 - The receive loss saved stands in front of the first amplifier, so it is noise saved: about 0.2 dB. The chain has 0.3 to 1.0 dB more gain.
 - The amplifiers' stability is not touched where it counts: the receive pair's least mu is 1.002 or more from 0.1 to 8 GHz (`rail_loop.py`). At 100 MHz that is what 2.7 nH to ground leaves of any mu: the gain there is now -12 dB, not +4.
 - Below 1 GHz the input is now a high-pass: 9 to 15 dB off the phones at 700 to 900 MHz, 65 dB off FM radio. At 1.8 to 2.6 GHz it takes nothing off.
-- **What is left is not on this stretch.** The amplifiers themselves return 9 to 13 dB by their makers' files, so the card as seen from the cable is -16 dB (5.25 GHz) and -11 dB (5.8) at RX, -8 and -10 dB at TX (with the 3D solve of the receive stretch in it, -12 and -14 at RX: read both as 11 dB or better). 3 dB of pad at an antenna's foot takes 6 dB off its echo.
+- **What is left is not on this stretch.** The amplifiers themselves return 9 to 13 dB by their makers' files, so the card as seen from the cable is -16 dB (5.25 GHz) and -11 dB (5.8) at RX, -8 and -10 dB at TX. With the 3D solves of the two stretches in it: -12 and -14 at RX, -7 and -7 at TX. Read RX as 11 dB or better and TX as 6.7. 3 dB of pad at an antenna's foot takes 6 dB off its echo.
 - The driver's stretch to the power amplifier returns 8 to 10 dB and stays so: the 0.3 pF its maker puts at the PA's input makes that, and without it the stretch returns 19 dB but the chain loses 1.1 dB at 5.8 GHz.
 
-**A 3D field solve of the receive side confirms it** (`sim/field/chain_check.py`, the board's own copper, both ends driven, 2026-12-29): the power returned at 5.8 GHz falls from 10 % to 2 %, and what goes through rises by 0.4 dB. It also corrects the
-table above: the return loss of the new receive stretch is 16 dB or better over the band, not 22. The circuit model is too hopeful about a good match by a wave of about 0.11 ([`sim/field/CHAIN_CHECK.md`](../sim/field/CHAIN_CHECK.md)).
+**3D field solves of both sides confirm it** (`sim/field/chain_check.py`, the board's own copper, both ends driven, 2026-12-29): the power returned at 5.8 GHz falls from 10 % to 2 %, and what goes through rises by 0.4 dB. It also corrects the
+table above: the return loss of the new receive stretch is 16 dB or better over the band, not 22. The transmit stretch returns 14 dB or better (13.3 above) and loses 0.4 dB at 5.8 GHz. The circuit model is too hopeful about a good match by a wave of about 0.11 ([`sim/field/CHAIN_CHECK.md`](../sim/field/CHAIN_CHECK.md)).
 
 **A gate asks it now**: `chains.py`, every stretch of both chains and the four LO legs against its maker's circuit, 18 dB at the RX jack's stretch and 12 dB at the TX jack's, with the old 100 pF planted at each run.
 

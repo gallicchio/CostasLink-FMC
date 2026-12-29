@@ -194,7 +194,7 @@ twice without `quiet.v`, none with it. **The price:** no message may come until 
 
 **The antenna's own cable makes a copy too** (`cable_echo.py`). What comes down the cable is returned a little by the card, by the antenna once more, and arrives a round trip late; the sending end makes
 another. With 14 dB of return loss at the antennas, 1 m of LMR-400 and both ends in step at 5.8 GHz they came to -16.5 dB with 100 pF at the jacks and come to -19.2 dB with 1.5 pF: the 3 x 3 grid has room (0.34 of its half step), the 5 x 5 not
-(0.58). 10 m of cable make it -25.5 dB, 20 m -32.5. Both cures leave 0.57 and 0.51 of the half step free whatever the cable. The card's return is the whole board as laid; the antenna's was a guess from data sheets of its kind, and the lab's two grids measure 12 to 16 dB (section 10).
+(0.58). 10 m of cable make it -25.5 dB, 20 m -32.5. With both jacks' copper from the 3D solves (`sim/field/CHAIN_CHECK.md`) it is 1 to 2 dB more, -17.8 at the worst with 1 m: 0.38 and 0.65. Both cures leave 0.57 and 0.51 of the half step free whatever the cable. The card's return is the whole board as laid; the antenna's was a guess from data sheets of its kind, and the lab's two grids measure 12 to 16 dB (section 10).
 
 **On a roof the height matters.** The open ground (or roof) between the dishes sends a copy back, and a 24 dBi dish does not tell it from the direct wave.
 

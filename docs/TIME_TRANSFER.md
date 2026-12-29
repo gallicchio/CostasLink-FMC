@@ -159,7 +159,7 @@ reach REF OUT on this board (section 10).
 - **Join the two antenna ports** (the T/R switches' common ports) by a cable and an attenuator.
 - **Then calibrate once more with the antennas and their own cables on.** An echo to and fro on the antenna's cable meets the
   power amplifier when the station sends and the receiver when it listens, so it is not the same both ways. With 0.3 m
-  of cable (the echo 26 dB down: 14 dB of return loss at the antenna (the lab's grids measure 12 to 16), and 10 dB at the card; as laid the card returns 8 to 16 dB, `sim/concept/cable_echo.json`) it moves the
+  of cable (the echo 26 dB down: 14 dB of return loss at the antenna (the lab's grids measure 12 to 16), and 10 dB at the card; as laid the card returns 7 to 14 dB, `sim/concept/cable_echo.json`) it moves the
   marks by 22 ps rms and the carrier's phase by about 1 ps rms (simulated, `sim/twtt/revc/audit.py`). It stays constant while cable and
   antenna stay. A calibration with a cable in place of the antennas misses it.
 - **Run the exchange.** The offset it reports should be zero. What it does report is the pair's constant, the

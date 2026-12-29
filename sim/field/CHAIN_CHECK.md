@@ -1,10 +1,10 @@
-# The circuit model against a 3D field solve: a plain line, one 0402 part, and the receive front as laid
+# The circuit model against a 3D field solve: a plain line, one 0402 part, and both antenna stretches as laid
 
-Everything here is **simulated or computed; nothing is measured**. 2026-12-28; the receive front 2026-12-29.
+Everything here is **simulated or computed; nothing is measured**. 2026-12-28; the two stretches at the antenna jacks 2026-12-29.
 
 The two RF chains are predicted by a circuit simulation (`sim/aslaid/`): each track a transmission line, each pad a capacitor, each part its
-maker's file. This checks two of its building blocks and one of the board's own sections, the receive front, against openEMS, which solves the
-fields in the copper itself. **On the receive front the two agree to 0.2 dB in what goes through, and the circuit is too hopeful about a good match:
+maker's file. This checks two of its building blocks and two of the board's own sections, RX jack to first amplifier and power amplifier to TX jack, against openEMS, which solves the
+fields in the copper itself. **On both the two agree to 0.25 dB in what goes through, and the circuit is too hopeful about a good match:
 where it says -29 dB, the field solve says -17.** So the circuit can promise a match down to about -19 dB and no further.
 
 Script: [`chain_check.py`](chain_check.py). Every "field" and "circuit" number below is in [`chain_check_result.json`](chain_check_result.json).
@@ -66,10 +66,26 @@ both ends driven. "Circuit" is `sim/aslaid`'s model with the same parts and, lik
   the new. Beside an echo of 0.3 nobody sees it; beside one of 0.04 it is most of what is left. **So a return loss better than about 19 dB is not to be
   believed from the circuit alone.** The gate in `chains.py` asks 18 dB of this stretch, in the circuit model; the field solve gives 16 dB or better over 4.9 to 6.0 GHz.
 - **What the antenna's cable sees is the amplifier behind the stretch, more than the stretch** (`chain_check.py card`): with every device in place the circuit gives -16.8 dB at 5.25 GHz and
-  -11.0 at 5.8; with the solved stretch in it, -12.3 and -15.5. The worst of the two bands is 11 to 12 dB either way, and that is what the echo in the cable was reckoned with (`sim/concept/cable_echo.py`).
+  -11.0 at 5.8; with the solved stretch in it, -12.3 and -15.5. The worst of the two bands is 11 to 12 dB either way.
   Which frequency is the better one, neither model can say.
 - Another value of either part was not looked for: the values step by 0.1 pF and 0.3 nH, the parts' own tolerance is as large, and the network analyzer will show the
   real board's match in a minute.
+
+## The transmit output as laid, in 3D
+
+From the power amplifier's output pin to the TX jack, solved in the same way: 134 x 259 x 111 cells, mesh 0.09 mm, both ends driven, the parts of today (C1300 1.5 pF). The old 100 pF was not solved here.
+
+| | 4.9 GHz | 5.25 | 5.8 | 6.0 |
+|---|---:|---:|---:|---:|
+| through: field / circuit (dB) | -0.51 / -0.35 | -0.63 / -0.38 | **-0.41** / -0.45 | -0.46 / -0.48 |
+| returned at the jack: field / circuit (dB) | -14.4 / -14.5 | -14.0 / -14.1 | **-15.4** / -13.2 | -15.9 / -12.8 |
+
+- **It confirms the stretch**: 14 dB or better over 4.9 to 6.0 GHz, where the gate in `chains.py` asks 12, and the loss agrees to 0.25 dB.
+- **The whole card's output is matched worse than the circuit says** (`chain_check.py card`, [`chain_card.json`](chain_card.json)). With the power amplifier behind the stretch the circuit gives -8.4 dB (5.15 to 5.35 GHz) and -10.4 (5.725 to 5.85);
+  with the solved stretch in it, **-6.9 and -6.7**. The stretch sends back as little as before, but at another phase, and the amplifier's own 8 to 10 dB then adds to it and does not cancel. Which of the two the board will show is open: the difference is one of phase, and
+  the amplifier's maker's file has its own.
+- **What it costs:** a wave that the antenna returns meets this output and goes out again. With 14 dB at both antennas and 1 m of cable the copies come to at most -17.8 dB, where the circuit's figures gave -19.2 (`sim/concept/cable_echo.py`). The 3 x 3 grid stands that by itself, the 5 x 5
+  does not and did not before; with thresholds set on received messages and silence after an answer neither notices it.
 
 ## How sure
 
@@ -89,7 +105,7 @@ both ends driven. "Circuit" is `sim/aslaid`'s model with the same parts and, lik
 
 ## Not solved
 
-- The transmit output (U770 to J1300), `tx_*` in the script; and the receive front on a finer mesh than 0.09 mm.
+- Either stretch on a finer mesh than 0.09 mm; the transmit output with its old 100 pF.
 - The part over whole In1 on the 0.05 mm mesh.
 - Shunt parts, branches, vias, the pads left empty, the jack together with what follows it. The jack alone is in `launch.py`.
 
@@ -126,6 +142,7 @@ runs, gets better. The values of one part on an ideal line stand here for all 18
     $LIM $PY sim/field/chain_check.py run line_90 line_70 line_50 part_relief_90 part_relief_70 part_relief_50 part_solid_90 --threads 6
     $LIM $PY sim/field/chain_check.py run rx_90 rx_90_100p tx_90 --threads 5
     $LIM $PY sim/field/chain_check.py result
+    $LIM $PY sim/field/chain_check.py card
 
 One drive took 1 to 2 minutes for the line, 1 to 21 minutes for the part and up to an hour for a section of the board, the longer ones on a heavily
 loaded machine.

@@ -113,9 +113,9 @@ and with none 0.8 dB higher.)
 
   | cable at each end | the copies together, at most | 3 x 3 grid, thresholds set on the idle | 5 x 5 |
   |---|---|---|---|
-  | 0.3 to 3 m | -19 to -21 dB | yes | **no** |
-  | 10 m | -26 dB | yes | yes |
-  | 20 m | -33 dB | yes | yes |
+  | 0.3 to 3 m | -18 to -20 dB | yes | **no** |
+  | 10 m | -25 dB | yes | yes |
+  | 20 m | -32 dB | yes | yes |
 
   An antenna of 20 dB takes 6 dB off each line. The two cures of `sim/concept/NOTES.md` section 5 (thresholds set on received messages, silence after an answer) make all of these harmless. **So measure the antennas at the end of their cables before buying four alike**, and
   either put the module right at the dish (under 5 cm between them, the copy is too early to matter) or do not fear a long cable for its echo: its loss is what costs.
