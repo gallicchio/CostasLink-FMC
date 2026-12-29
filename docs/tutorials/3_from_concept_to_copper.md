@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Ten animations and eleven slides. Each section first says in plain words what question its model answers, then what it
+Twelve animations and eleven slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing of this board is measured: no rev C board exists. The one

@@ -5,7 +5,7 @@ Fifty-four animations and forty-two slides in three walk-throughs. An animation 
 still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
 slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
 **computed**, **estimated**, **simulated** or **measured**. No rev C board exists; what is measured was measured on
-the predecessor or on a bare FPGA board.
+the predecessor, on a bare FPGA board or on the lab's two dishes.
 
 Every picture is drawn by a script from the numbers in this repository, in one style
 ([`docs/figstyle.py`](../figstyle.py)): to change one, change its script and run it.
@@ -30,6 +30,7 @@ listeners know. The links go to the films; the words are what each is there to s
 
 **To show one from a laptop:** clone this repository and open `docs/tutorials/talk.html` in a browser. It plays these three routes, or a whole
 tutorial, one picture at a time and full screen, with the arrow keys or a presenter's remote; `N` shows the words. It needs no network.
+For afterwards: [questions a listener may ask](questions.md), answered in a few lines each.
 
 **For people who work with quantum optics: why and how a radio answers in ten nanoseconds**
 

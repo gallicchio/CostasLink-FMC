@@ -4,13 +4,13 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Twenty-one short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a
+Short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a
 slide, a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's
 figures; each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a
 drawing of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design
 has been built. What is measured was measured on its predecessor,
-[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board (an FPGA is
-a chip whose logic you wire up yourself).
+[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), on two dishes that the lab owns, or on a
+bare FPGA board (an FPGA is a chip whose logic you wire up yourself).
 
 All pictures in order, for all three tutorials: [the gallery](README.md).
 Next: [Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md);
