@@ -1,0 +1,235 @@
+{
+ "evidence": "simulated: field = openEMS, circuit = sim/aslaid's extraction; nothing measured; copper and dielectric without loss",
+ "mesh": "a case's number is its finest cell across the line, um; every line is 0.30 mm wide",
+ "f_ghz": [
+  5.25,
+  5.75,
+  5.8
+ ],
+ "line_10mm": {
+  "circuit": {
+   "z0": 49.84,
+   "eeff": 3.327,
+   "s11_db": [
+    -50.5,
+    -51.5,
+    -51.6
+   ],
+   "delay_ps": [
+    60.84,
+    60.84,
+    60.84
+   ]
+  },
+  "field_90": {
+   "z0": 51.34,
+   "eeff": 3.154,
+   "cells": 392496,
+   "seconds": [
+    117,
+    63
+   ],
+   "s11_db": [
+    -32.2,
+    -33.0,
+    -33.1
+   ],
+   "delay_ps": [
+    59.24,
+    59.24,
+    59.24
+   ]
+  },
+  "field_70": {
+   "z0": 51.34,
+   "eeff": 3.157,
+   "cells": 624624,
+   "seconds": [
+    94,
+    60
+   ],
+   "s11_db": [
+    -32.2,
+    -33.1,
+    -33.2
+   ],
+   "delay_ps": [
+    59.27,
+    59.27,
+    59.27
+   ]
+  },
+  "field_50": {
+   "z0": 51.41,
+   "eeff": 3.158,
+   "cells": 811200,
+   "seconds": [
+    70,
+    126
+   ],
+   "s11_db": [
+    -31.8,
+    -32.6,
+    -32.7
+   ],
+   "delay_ps": [
+    59.28,
+    59.28,
+    59.28
+   ]
+  }
+ },
+ "part": {
+  "relief_circuit": {
+   "c_pad_pf": 0.0396,
+   "l_series_nh": 0.29,
+   "s11_db": [
+    -30.2,
+    -29.4,
+    -29.3
+   ],
+   "delay_ps": [
+    4.88,
+    4.88,
+    4.88
+   ]
+  },
+  "relief_field_90": {
+   "c_pad_pf": [
+    0.1156,
+    0.1156
+   ],
+   "l_series_nh": 0.495,
+   "line_z0": 52.84,
+   "cells": 469560,
+   "seconds": [
+    84,
+    302
+   ],
+   "s11_db": [
+    -34.0,
+    -33.1,
+    -33.0
+   ],
+   "delay_ps": [
+    10.78,
+    10.79,
+    10.79
+   ]
+  },
+  "relief_field_70": {
+   "c_pad_pf": [
+    0.1118,
+    0.1117
+   ],
+   "l_series_nh": 0.486,
+   "line_z0": 52.51,
+   "cells": 781740,
+   "seconds": [
+    504,
+    668
+   ],
+   "s11_db": [
+    -35.3,
+    -34.4,
+    -34.3
+   ],
+   "delay_ps": [
+    10.49,
+    10.5,
+    10.5
+   ]
+  },
+  "relief_field_50": {
+   "c_pad_pf": [
+    0.1144,
+    0.1144
+   ],
+   "l_series_nh": 0.491,
+   "line_z0": 51.54,
+   "cells": 966210,
+   "seconds": [
+    1259,
+    1210
+   ],
+   "s11_db": [
+    -34.2,
+    -33.3,
+    -33.2
+   ],
+   "delay_ps": [
+    10.67,
+    10.68,
+    10.68
+   ]
+  },
+  "solid_circuit": {
+   "c_pad_pf": 0.0771,
+   "l_series_nh": 0.29,
+   "s11_db": [
+    -30.4,
+    -29.7,
+    -29.7
+   ],
+   "delay_ps": [
+    6.76,
+    6.76,
+    6.76
+   ]
+  },
+  "solid_field_90": {
+   "c_pad_pf": [
+    0.1367,
+    0.1367
+   ],
+   "l_series_nh": 0.381,
+   "line_z0": 52.84,
+   "cells": 469560,
+   "seconds": [
+    778,
+    565
+   ],
+   "s11_db": [
+    -20.7,
+    -20.0,
+    -19.9
+   ],
+   "delay_ps": [
+    10.62,
+    10.62,
+    10.62
+   ]
+  },
+  "solid_field_70": {
+   "c_pad_pf": [
+    0.1362,
+    0.1367
+   ],
+   "l_series_nh": 0.378,
+   "line_z0": 52.51,
+   "cells": 781740,
+   "seconds": [
+    901
+   ],
+   "s11_db": [
+    -20.7,
+    -19.9,
+    -19.8
+   ],
+   "delay_ps": [
+    10.57,
+    10.57,
+    10.57
+   ]
+  }
+ },
+ "not_solved": [
+  "part_solid_50",
+  "rx_90",
+  "rx_70",
+  "rx_50",
+  "tx_90",
+  "tx_70",
+  "tx_50"
+ ]
+}
