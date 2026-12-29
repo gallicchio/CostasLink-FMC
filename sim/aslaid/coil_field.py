@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "sim", "em_lib"))
 import board_geom                                                       # noqa: E402
 
-MU0, F_SW, L, TURNS = 4e-7 * math.pi, 2.1e6, 4.7e-6, 10.5               # turns: a 4.7 uH coil of 4 x 4 mm, from its kind
+MU0, F_SW, L, TURNS = 4e-7 * math.pi, 1.664e6, 4.7e-6, 10.5               # turns: a 4.7 uH coil of 4 x 4 mm, from its kind
 HIGH = {"F.Cu": 0.21, "In2.Cu": 0.25, "In4.Cu": 0.25, "In5.Cu": 0.25, "B.Cu": 0.21}       # mm to the nearest sheet of ground, the greater way
 GROUPS = [("the receive arms: demodulator to amplifier", r"^DEM_[IQ](HI|LO)(_S)?$", 3.0, "uV"), ("the receive arms: amplifier to comparators", r"^[IQ]_(OUT|AMP)[PN]$|^[IQ]_IN[PN]$", 1.0, "uV"),
           ("the comparators' thresholds", r"^TH_[IQ]W\d(_F)?$", 1.0, "uV"), ("the synthesizers' tuning lines", r"^TUNE_[RT]X$", None, "Hz"), ("the reference oscillator's control", r"^VCXO_VC$|^VC_SW$", None, "Hz")]
@@ -66,7 +66,7 @@ def main():
             else:
                 kv = next(q for p, q in KV.items() if re.match(p, net))
                 row["swing_Hz"] = round(f1 * kv, 2)
-                row["spur_dBc_at_2.1_MHz"] = round(20 * math.log10(f1 * kv / F_SW / 2), 1)
+                row["spur_dBc_at_f_sw"] = round(20 * math.log10(f1 * kv / F_SW / 2), 1)
             if worst is None or v > worst[0]:
                 worst = (v, row)
         out["lines"].append(dict(group=name, **worst[1]))

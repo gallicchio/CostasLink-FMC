@@ -115,9 +115,10 @@ def power(c):
     c.two("C208", C("100n"), "12P0V", "GND")
     c.two("C207", C("1u", "0603"), "12V_BUS", "GND")
 
-    # ---- the two buck converters: TPS62933F, forced continuous, 2.1 MHz (RT = 9.09 k), no spread spectrum ----
-    # 0.8 V at FB; 4.7 uH gives 0.26 to 0.30 A of ripple; the enable divider starts them when the bus passes 9.4 V
-    # and keeps EN under its 5.5 V (1.6 V at 12.6 V). On-time at 12.6 V in: 144 ns for 3.8 V, against 70 ns minimum.
+    # ---- the two buck converters: TPS62933F, forced continuous, 1.66 MHz (RT = 12 k: 17293 kHz x 12^-0.942, the sheet's equation 2), no spread spectrum ----
+    # 0.8 V at FB; 4.7 uH gives 0.33 and 0.38 A of ripple: its current-mode control wants some 10 % of its 3 A or more (tps62933.txt L1860),
+    # and at 2.16 MHz (9.09 k, until 2026-12-29) both had less, the 3.8 V one 0.26. The enable divider starts them when the bus passes 9.4 V
+    # and keeps EN under its 5.5 V (1.6 V at 12.6 V). On-time at 12.6 V in: 181 ns for 3.8 V, against 70 ns minimum.
     def buck(n, rail, volts, rtop, note):
         ref, k = "U3%d0" % n, rail.split("_")[0]
         c.regulator(ref, "SW", rail, volts, 0.025, "12V_BUS", kind="buck", dropout=1.5, imax=3000, eff=0.88, note=note)
@@ -134,7 +135,7 @@ def power(c):
         c.two("R3%d2" % n, R("100k"), "12V_BUS", "EN_" + k)
         c.two("R3%d3" % n, R("14k7"), "EN_" + k, "GND")
         c.two("C3%d5" % n, C("10n"), "SS_" + k, "GND")
-        c.two("R3%d4" % n, R("9k09"), "RT_" + k, "GND")
+        c.two("R3%d4" % n, R("12k"), "RT_" + k, "GND")
     buck(2, "5V5_SW", 5.52, "59k0", "5.38 to 5.66 V: under the TPS7A94's 5.7 V, and its dropout above 5.05 V")
     buck(3, "3V8_SW", 3.79, "37k4", "")
 
@@ -182,8 +183,9 @@ def power(c):
     a94(3, "5V5_SW", "5V0_TX", 4.98, "33k2", "255k")
     # 5V0_A at 5.10 V: the DAC60508s' gain of two on their internal 2.5 V reference needs VDD of 5.0 V or more, or
     # they raise a reference alarm and drive every output to 0 V (APPLICATION_FACTS_BB.md, dac60508.txt L398, L1678).
-    # Its load is about 50 mA, where the regulator's dropout is some 12 mV (0.24 ohm, from 0.24 V at 1 A).
-    a94(4, "5V5_SW", "5V0_A", 5.10, "34k0", "261k", dropout=0.05)
+    # Its load is about 50 mA. The regulator's dropout does not shrink with the load: its current source runs out of room first (tps7a94.txt L1512),
+    # 140 mV typically at 1 mA as well (L328). Until 2026-12-29 12 mV stood here. In the worst corner of both dividers 0.2 V are there, less the bead.
+    a94(4, "5V5_SW", "5V0_A", 5.10, "34k0", "261k", dropout=0.14)
     # +2.5 V (and -2.5 V, power3) only while the carrier gives VADJ, as the comparators' 3.3 V is: the four detector
     # comparators and the reference clock's buffer are on these rails and drive LVDS into the carrier's bank, and
     # until rev B nothing held them off while that bank was unpowered (the module on its DC jack with the carrier
@@ -252,6 +254,9 @@ def power3(c):
     c.two("C341", C("1u"), "CP_C1P", "CP_C1N")
     c.two("C342", C("4u7", "0603"), "CP_NEG", "GND")
     c.two("C343", C("2u2", "0603"), "N2V5", "GND")
+    # Seven comparators hang between 2V5 and this rail. At switch-off the pump stops first, and their 20 mA each would lift the rail above ground until 2V5 is empty;
+    # their sheet allows VEE no more than ground (tlv3801.txt L246). The diode holds it: the fan switch's own part (2026-12-29)
+    c.two("D340", lib.D("B5819W", package="SOD-123", lcsc="C8598"), "GND", "N2V5")       # cathode on ground
     c.two("R340", R("105k"), "N2V5", "FB_N2V5")
     c.two("R341", R("100k"), "FB_N2V5", "GND")
 

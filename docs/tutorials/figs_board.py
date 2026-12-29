@@ -360,7 +360,7 @@ def t3_03_pipeline():
                         evidence="design")
     fs.box(ax, 8, 31, 34, 24, None, None, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.4)
     fs.text(ax, 25, 48.5, "the model", size=fs.T_BODY, weight="bold")
-    fs.text(ax, 25, 43.0, "1107 parts, 674 nets", size=fs.T_SMALL)
+    fs.text(ax, 25, 43.0, "1109 parts, 674 nets", size=fs.T_SMALL)
     fs.text(ax, 25, 38.6, "every pin with its kind,", size=fs.T_MIN, color=fs.INK2)
     fs.text(ax, 25, 35.2, "supply and limits", size=fs.T_MIN, color=fs.INK2)
     outs = [(59.5, "schematic", "drawn by script, read back", "through KiCad, pin by pin"),

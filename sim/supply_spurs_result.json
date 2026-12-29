@@ -1,17 +1,17 @@
 {
  "bus": {
-  "V5V5_SW_ripple_A": 0.30200607902735566,
-  "V3V8_SW_ripple_A": 0.2627144545761568
+  "V5V5_SW_ripple_A": 0.3811374795417348,
+  "V3V8_SW_ripple_A": 0.3315506938761594
  },
  "spurs": [
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)",
    "judge": "window",
-   "worst_f_MHz": 6.3,
-   "at_input_uV": 1.4563255346192758,
-   "gain_dB": -39.5,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 1.2428057004512,
+   "gain_dB": -31.3,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 0.0011930218779601107,
+   "fraction_of_lsb": 0.0010181064298096232,
    "stages": [
     "the bead as a wire, 10 uF",
     "TPS7A94 rejection",
@@ -22,11 +22,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.00046005744541486975,
-   "gain_dB": -100.0,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 0.00036971645479327674,
+   "gain_dB": -101.9,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.768790592838613e-07,
+   "fraction_of_lsb": 3.028717197666523e-07,
    "stages": [
     "the bead as a wire, 10 uF",
     "TPS7A94 rejection",
@@ -38,11 +38,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 4.835919990700104e-05,
-   "gain_dB": -132.1,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 8.460381105451157e-05,
+   "gain_dB": -130.9,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.961585656381525e-08,
+   "fraction_of_lsb": 6.930744201585588e-08,
    "stages": [
     "the bead as a wire, 10 uF",
     "TPS7A94 rejection",
@@ -54,11 +54,11 @@
   {
    "path": "5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 6.3,
-   "at_input_uV": 1.4563255346192758,
-   "gain_dB": -39.5,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 1.2428057004512,
+   "gain_dB": -31.3,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 0.0011930218779601107,
+   "fraction_of_lsb": 0.0010181064298096232,
    "stages": [
     "the bead as a wire, 10 uF",
     "TPS7A94 rejection",
@@ -70,11 +70,11 @@
   {
    "path": "3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 1.6089073721578,
-   "gain_dB": -40.1,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 2.6673565191684134,
+   "gain_dB": -39.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 0.0013180169192716696,
+   "fraction_of_lsb": 0.0021850984605027643,
    "stages": [
     "the bead as a wire, 1 uF",
     "TPS7A20 rejection",
@@ -85,11 +85,11 @@
   {
    "path": "3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 8.518291862952833e-10,
-   "gain_dB": -225.7,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 2.8385650363863472e-09,
+   "gain_dB": -218.9,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 6.978184694130961e-13,
+   "fraction_of_lsb": 2.3253524778076956e-12,
    "stages": [
     "the bead as a wire, 1 uF",
     "TPS7A20 rejection",
@@ -103,11 +103,11 @@
   {
    "path": "3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input",
    "judge": "detector",
-   "worst_f_MHz": 10.5,
-   "at_input_uV": 1.6946749356179749,
-   "gain_dB": -34.6,
+   "worst_f_MHz": 13.3,
+   "at_input_uV": 1.3426131464817537,
+   "gain_dB": -32.9,
    "lsb_mV": 0.732,
-   "fraction_of_lsb": 0.002313796178763742,
+   "fraction_of_lsb": 0.0018331144826630877,
    "stages": [
     "the bead as a wire, 10 uF",
     "TPS7A94 rejection",
@@ -186,11 +186,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0014236046037962881,
-   "gain_dB": -90.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0020036632528065666,
+   "gain_dB": -103.4,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.1662168914299191e-06,
+   "fraction_of_lsb": 1.6414009366991394e-06,
    "stages": [
     "bead L 0.5 uH, 10 uF",
     "TPS7A94 rejection",
@@ -201,11 +201,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 4.501833035497859e-07,
-   "gain_dB": -160.2,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 3.5884956263090726e-07,
+   "gain_dB": -162.1,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.687901622679846e-10,
+   "fraction_of_lsb": 2.9396956170723924e-10,
    "stages": [
     "bead L 0.5 uH, 10 uF",
     "TPS7A94 rejection",
@@ -217,11 +217,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 5.747577887723191e-08,
-   "gain_dB": -190.6,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 1.916423735078788e-07,
+   "gain_dB": -183.8,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 4.708415805622838e-11,
+   "fraction_of_lsb": 1.569934323776543e-10,
    "stages": [
     "bead L 0.5 uH, 10 uF",
     "TPS7A94 rejection",
@@ -233,11 +233,11 @@
   {
    "path": "5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0014236046037962881,
-   "gain_dB": -90.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0020036632528065666,
+   "gain_dB": -103.4,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.1662168914299191e-06,
+   "fraction_of_lsb": 1.6414009366991394e-06,
    "stages": [
     "bead L 0.5 uH, 10 uF",
     "TPS7A94 rejection",
@@ -249,11 +249,11 @@
   {
    "path": "3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 0.022246032090087207,
-   "gain_dB": -77.3,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.060392625859445374,
+   "gain_dB": -72.4,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.822394948819944e-05,
+   "fraction_of_lsb": 4.947363910405765e-05,
    "stages": [
     "bead L 0.5 uH, 1 uF",
     "TPS7A20 rejection",
@@ -264,11 +264,11 @@
   {
    "path": "3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 1.1778067365172799e-11,
-   "gain_dB": -262.8,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 6.426902252782806e-11,
+   "gain_dB": -251.8,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 9.648592785549557e-15,
+   "fraction_of_lsb": 5.264918325479675e-14,
    "stages": [
     "bead L 0.5 uH, 1 uF",
     "TPS7A20 rejection",
@@ -282,11 +282,11 @@
   {
    "path": "3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input",
    "judge": "detector",
-   "worst_f_MHz": 16.8,
-   "at_input_uV": 0.0015935861227012308,
-   "gain_dB": -91.5,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0016908838201373593,
+   "gain_dB": -103.4,
    "lsb_mV": 0.732,
-   "fraction_of_lsb": 2.1757762528614137e-06,
+   "fraction_of_lsb": 2.308620042427541e-06,
    "stages": [
     "bead L 0.5 uH, 10 uF",
     "TPS7A94 rejection",
@@ -297,11 +297,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0007105207951414881,
-   "gain_dB": -96.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0010010446872969795,
+   "gain_dB": -109.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 5.820586353799071e-07,
+   "fraction_of_lsb": 8.200558078336855e-07,
    "stages": [
     "bead L 1.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -312,11 +312,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 2.2468640375610058e-07,
-   "gain_dB": -166.2,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 1.792486386473462e-07,
+   "gain_dB": -168.1,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.840631019569976e-10,
+   "fraction_of_lsb": 1.46840484779906e-10,
    "stages": [
     "bead L 1.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -328,11 +328,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 2.8727860015916748e-08,
-   "gain_dB": -196.6,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 9.57459191769512e-08,
+   "gain_dB": -189.8,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 2.3533862925038998e-11,
+   "fraction_of_lsb": 7.843505698975842e-11,
    "stages": [
     "bead L 1.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -344,11 +344,11 @@
   {
    "path": "5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0007105207951414881,
-   "gain_dB": -96.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0010010446872969795,
+   "gain_dB": -109.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 5.820586353799071e-07,
+   "fraction_of_lsb": 8.200558078336855e-07,
    "stages": [
     "bead L 1.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -360,11 +360,11 @@
   {
    "path": "3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 0.011048474244593789,
-   "gain_dB": -83.4,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.02986758877847506,
+   "gain_dB": -78.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 9.05091010117123e-06,
+   "fraction_of_lsb": 2.446752872732677e-05,
    "stages": [
     "bead L 1.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -375,11 +375,11 @@
   {
    "path": "3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 5.8495678424013214e-12,
-   "gain_dB": -268.9,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 3.17846874306012e-11,
+   "gain_dB": -257.9,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 4.791965976495162e-15,
+   "fraction_of_lsb": 2.6038015943148504e-14,
    "stages": [
     "bead L 1.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -393,11 +393,11 @@
   {
    "path": "3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input",
    "judge": "detector",
-   "worst_f_MHz": 16.8,
-   "at_input_uV": 0.0007959896177023872,
-   "gain_dB": -97.5,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0008447778151413415,
+   "gain_dB": -109.5,
    "lsb_mV": 0.732,
-   "fraction_of_lsb": 1.0867911580363259e-06,
+   "fraction_of_lsb": 1.1534033102729782e-06,
    "stages": [
     "bead L 1.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -408,11 +408,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.00037761529873571096,
-   "gain_dB": -101.7,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0005004323532345872,
+   "gain_dB": -115.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.093424527242944e-07,
+   "fraction_of_lsb": 4.0995418376977377e-07,
    "stages": [
     "bead L 2.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -423,11 +423,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 1.1941244233297455e-07,
-   "gain_dB": -171.7,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 9.318851779999212e-08,
+   "gain_dB": -173.8,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 9.782267275917275e-11,
+   "fraction_of_lsb": 7.634003378175355e-11,
    "stages": [
     "bead L 2.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -439,11 +439,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 1.4368395087987354e-08,
-   "gain_dB": -202.6,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 4.786435236543606e-08,
+   "gain_dB": -195.9,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.177058925607924e-11,
+   "fraction_of_lsb": 3.921047745776522e-11,
    "stages": [
     "bead L 2.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -455,11 +455,11 @@
   {
    "path": "5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.00037761529873571096,
-   "gain_dB": -101.7,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0005004323532345872,
+   "gain_dB": -115.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.093424527242944e-07,
+   "fraction_of_lsb": 4.0995418376977377e-07,
    "stages": [
     "bead L 2.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -471,11 +471,11 @@
   {
    "path": "3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 0.005508411903491232,
-   "gain_dB": -89.5,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.01485591184370928,
+   "gain_dB": -84.6,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 4.512491031340017e-06,
+   "fraction_of_lsb": 1.2169962982366643e-05,
    "stages": [
     "bead L 2.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -486,11 +486,11 @@
   {
    "path": "3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 2.916405326204186e-12,
-   "gain_dB": -275.0,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 1.5809462154814604e-11,
+   "gain_dB": -264.0,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 2.3891192432264693e-15,
+   "fraction_of_lsb": 1.2951111397224124e-14,
    "stages": [
     "bead L 2.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -504,11 +504,11 @@
   {
    "path": "3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input",
    "judge": "detector",
-   "worst_f_MHz": 16.8,
-   "at_input_uV": 0.00041412445769638956,
-   "gain_dB": -103.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0004223129650016676,
+   "gain_dB": -115.5,
    "lsb_mV": 0.732,
-   "fraction_of_lsb": 5.654179262414705e-07,
+   "fraction_of_lsb": 5.765979682156102e-07,
    "stages": [
     "bead L 2.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -519,11 +519,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 > a window comparator's leg (single-ended, its output common mode)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0002759752299219931,
-   "gain_dB": -104.4,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.00033379844753257914,
+   "gain_dB": -119.0,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 2.2607890835209675e-07,
+   "fraction_of_lsb": 2.7344768821868885e-07,
    "stages": [
     "bead L 3.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -534,11 +534,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > THS4541 differential (half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 8.72710304342149e-08,
-   "gain_dB": -174.4,
+   "worst_f_MHz": 16.6,
+   "at_input_uV": 6.60903517876173e-08,
+   "gain_dB": -176.8,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 7.149242813170885e-11,
+   "fraction_of_lsb": 5.414121618441609e-11,
    "stages": [
     "bead L 3.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -550,11 +550,11 @@
   {
    "path": "5V5_SW > FB24 > 5V0_A > DAC60508 > 1 kohm / 1 uF > a window threshold",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 9.588848729139113e-09,
-   "gain_dB": -206.1,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 3.192648598450091e-08,
+   "gain_dB": -199.4,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 7.855184878910762e-12,
+   "fraction_of_lsb": 2.6154177318503147e-11,
    "stages": [
     "bead L 3.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -566,11 +566,11 @@
   {
    "path": "5V5_SW > FB22 > 5V0_RX > ADL5380 > the arm (gain 2, half on each leg)",
    "judge": "window",
-   "worst_f_MHz": 21.0,
-   "at_input_uV": 0.0002759752299219931,
-   "gain_dB": -104.4,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.00033379844753257914,
+   "gain_dB": -119.0,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 2.2607890835209675e-07,
+   "fraction_of_lsb": 2.7344768821868885e-07,
    "stages": [
     "bead L 3.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -582,11 +582,11 @@
   {
    "path": "3V8_SW > FB300 > 3V3_CMP > TLV3801 supply, referred to its input",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 0.003672195835649103,
-   "gain_dB": -93.0,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.009892602747471052,
+   "gain_dB": -88.1,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 3.0082628285637452e-06,
+   "fraction_of_lsb": 8.104020170728286e-06,
    "stages": [
     "bead L 3.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -597,11 +597,11 @@
   {
    "path": "3V8_SW > FB28 > 3V3_A > VMID divider, OPA2388, 22 ohm / 1 uF, 1 kohm / 100 nF > Vocm > both legs",
    "judge": "window",
-   "worst_f_MHz": 2.1,
-   "at_input_uV": 1.9442285147855594e-12,
-   "gain_dB": -278.5,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 1.0527575176409288e-11,
+   "gain_dB": -267.5,
    "lsb_mV": 1.221,
-   "fraction_of_lsb": 1.5927119993123303e-15,
+   "fraction_of_lsb": 8.624189584514489e-15,
    "stages": [
     "bead L 3.0 uH, 1 uF",
     "TPS7A20 rejection",
@@ -615,11 +615,11 @@
   {
    "path": "3V8_SW > FB25 > 2V5 > a detector comparator's supply, referred to its input",
    "judge": "detector",
-   "worst_f_MHz": 16.8,
-   "at_input_uV": 0.0002940092823278892,
-   "gain_dB": -106.2,
+   "worst_f_MHz": 1.7,
+   "at_input_uV": 0.0002816912439399296,
+   "gain_dB": -119.0,
    "lsb_mV": 0.732,
-   "fraction_of_lsb": 4.014206734716781e-07,
+   "fraction_of_lsb": 3.846024450593172e-07,
    "stages": [
     "bead L 3.0 uH, 10 uF",
     "TPS7A94 rejection",
@@ -640,28 +640,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -676,28 +676,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -712,28 +712,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -748,28 +748,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -784,28 +784,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -820,28 +820,28 @@
      "f0_kHz": 252,
      "Q": 4.9,
      "peak_dB": 13.9,
-     "at_2p1MHz_dB": -37.2
+     "at_f_sw_dB": -32.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 178,
      "Q": 7.0,
      "peak_dB": 16.9,
-     "at_2p1MHz_dB": -43.3
+     "at_f_sw_dB": -39.0
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 126,
      "Q": 9.9,
      "peak_dB": 19.7,
-     "at_2p1MHz_dB": -49.3
+     "at_f_sw_dB": -45.1
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 103,
      "Q": 12.1,
      "peak_dB": 21.3,
-     "at_2p1MHz_dB": -52.8
+     "at_f_sw_dB": -48.6
     }
    ]
   },
@@ -856,28 +856,28 @@
      "f0_kHz": 252,
      "Q": 4.9,
      "peak_dB": 13.9,
-     "at_2p1MHz_dB": -37.2
+     "at_f_sw_dB": -32.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 178,
      "Q": 7.0,
      "peak_dB": 16.9,
-     "at_2p1MHz_dB": -43.3
+     "at_f_sw_dB": -39.0
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 126,
      "Q": 9.9,
      "peak_dB": 19.7,
-     "at_2p1MHz_dB": -49.3
+     "at_f_sw_dB": -45.1
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 103,
      "Q": 12.1,
      "peak_dB": 21.3,
-     "at_2p1MHz_dB": -52.8
+     "at_f_sw_dB": -48.6
     }
    ]
   },
@@ -892,28 +892,28 @@
      "f0_kHz": 134,
      "Q": 2.7,
      "peak_dB": 8.7,
-     "at_2p1MHz_dB": -49.4
+     "at_f_sw_dB": -44.7
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 95,
      "Q": 3.8,
      "peak_dB": 11.6,
-     "at_2p1MHz_dB": -55.4
+     "at_f_sw_dB": -50.7
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 67,
      "Q": 5.3,
      "peak_dB": 14.5,
-     "at_2p1MHz_dB": -61.4
+     "at_f_sw_dB": -56.8
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 55,
      "Q": 6.5,
      "peak_dB": 16.2,
-     "at_2p1MHz_dB": -64.9
+     "at_f_sw_dB": -60.3
     }
    ]
   },
@@ -928,28 +928,28 @@
      "f0_kHz": 92,
      "Q": 1.9,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 65,
      "Q": 2.6,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 46,
      "Q": 3.7,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 38,
      "Q": 4.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   },
@@ -964,28 +964,28 @@
      "f0_kHz": 73,
      "Q": 1.5,
      "peak_dB": 5.7,
-     "at_2p1MHz_dB": -58.5
+     "at_f_sw_dB": -52.9
     },
     {
      "L_uH": 1.0,
      "f0_kHz": 52,
      "Q": 2.1,
      "peak_dB": 8.6,
-     "at_2p1MHz_dB": -64.5
+     "at_f_sw_dB": -58.9
     },
     {
      "L_uH": 2.0,
      "f0_kHz": 36,
      "Q": 3.0,
      "peak_dB": 11.5,
-     "at_2p1MHz_dB": -70.5
+     "at_f_sw_dB": -64.9
     },
     {
      "L_uH": 3.0,
      "f0_kHz": 30,
      "Q": 3.6,
      "peak_dB": 13.2,
-     "at_2p1MHz_dB": -74.1
+     "at_f_sw_dB": -68.5
     }
    ]
   }

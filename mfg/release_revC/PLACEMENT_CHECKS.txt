@@ -6,12 +6,12 @@ Back-side footprints are stored mirrored top-bottom (read from Oscillator_SMD_Ab
 
 CP_Elec_6.3x7.7                                            C47023116    1: C351
       no correction (KiCad's angle): two pads: polarity is a mark, not a pin number
+D_SOD-123                                                  C8598        2: D340 D1400
+      correction 0, predicted: B5819W SOD-123: '-' and the cathode bar on the left (ECP5 read the same mark)
 D_SMA                                                      C8678        3: D350 D1301 D1351
       correction 0, predicted: SS34 SMA (ECP5-2ADC-2DAC build 32), by the mark: the band and the '-' on the left pad at 0 deg in JLCPCB's land drawing; KiCad's D_SMA has pad 1 (cath
 D_SOD-123F                                                 C41411782    1: D351
       correction 0, predicted: SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on
-D_SOD-123                                                  C8598        1: D1400
-      correction 0, predicted: B5819W SOD-123: '-' and the cathode bar on the left (ECP5 read the same mark)
 Samtec_FMC_ASP-134604-01_4x40_Vertical                     C2830435     1: J101
       correction 90, predicted: JLCPCB's drawing turned 270 to lie on ours (bottom side, 160 pads by number, worst 0.03 mm)
 SOT-23                                                     C20917      11: Q650 Q1000 Q1001 Q1002 Q1010 Q1041 Q1042 Q1020 Q1040 Q1050 Q1060

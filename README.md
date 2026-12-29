@@ -168,7 +168,7 @@ pair of cards is 5 to 15 ps between the two stations' timescales, set by their c
 
 ![Six models from the idea down to heat, with what each one caught](docs/tutorials/img/t3_01_ladder.png)
 
-The circuit is a model in Python (1107 parts, 674 nets); the schematic, the copper and a simulated board are made
+The circuit is a model in Python (1109 parts, 674 nets); the schematic, the copper and a simulated board are made
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1522 of 2046 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
@@ -204,7 +204,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended 5 V outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more; CLK OUT and PPS OUT at 3.3 V, retimed by the station clock | |
 | carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | a T, 213 x 68.5 mm, 8 layers, 1107 parts: 76.5 mm on the carrier, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
+| board | a T, 213 x 68.5 mm, 8 layers, 1109 parts: 76.5 mm on the carrier, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
 | enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
 
 ## Range
@@ -364,7 +364,7 @@ Paths to off-axis points cross other windows on the way: a step of two grid squa
 0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
 comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
 chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)). It ran in a bare ZCU102 on 2026-12-29: 12 gates
-kept in a wrong answer that lasted 0.54 ns without them (measured,
+kept in a wrong answer that lasted 0.58 ns without them (measured,
 [`docs/research/FASTPATH_TIMING.md`](docs/research/FASTPATH_TIMING.md)). The bring-up program calibrates each
 comparator, so far in simulation only. Not in these paths: the mixers' quadrature errors, the oscillators' phase
 noise, the PA's compression and the modulator's carrier leak. Set against the half step on their own, they leave the

@@ -221,8 +221,9 @@ def pump(x, y):
     W(vf, (xf, vf[1]))
     down("R341", xf, vf[1], drop=G)
     down("C343", xf + 5 * G, vo[1])
-    W((xf + 9 * G, vo[1]), (xf + 9 * G, vo[1] + G))
-    supply("N2V5", xf + 9 * G, vo[1] + G, rot=180)
+    W((xf + 9 * G, vo[1]), (xf + 15 * G, vo[1]), (xf + 15 * G, vo[1] + G))
+    down("D340", xf + 10 * G, vo[1], flip=True)
+    supply("N2V5", xf + 15 * G, vo[1] + G, rot=180)
     tag(vf[0] + G, vf[1], "FB_N2V5", up=False, size=0.7)
     finish(cp)
     return cp
@@ -293,7 +294,7 @@ def draw(c):
           sub="Switchers bring the 12 V down without burning it, then every rail gets a linear regulator of its own to take the ripple out.")
     section(22.86, 58.42, 241.3, 154.94, "THE TREE AT A GLANCE", "typical currents, from the parts' data sheets")
     section(22.86, 218.44, 241.3, 322.58, "TWO WAYS IN, ONE BUS", "carrier or DC jack -> eFuse -> 12 V bus")
-    section(269.24, 58.42, 190.5, 281.94, "TWO SWITCHERS", "12 V -> chopped at 2.1 MHz -> 5.5 V, 3.8 V")
+    section(269.24, 58.42, 190.5, 281.94, "TWO SWITCHERS", "12 V -> chopped at 1.7 MHz -> 5.5 V, 3.8 V")
     section(269.24, 345.44, 190.5, 195.58, "8 V FOR THE POWER AMPLIFIER", "12 V -> bead -> 8.0 V")
     section(464.82, 25.4, 228.6, 284.48, "FIVE VOLTS, THREE TIMES", "5.5 V -> bead -> quiet regulator -> 5 V")
     section(464.82, 314.96, 228.6, 226.06, "PLUS AND MINUS 2.5 V", "3.8 V -> regulator, or charge pump")
@@ -389,15 +390,15 @@ def draw(c):
     for fb_, xf_, rlo in ((fb1, xf1, "R321"), (fb2, xf2, "R331")):
         down(rlo, xf_, fb_[1], drop=G, text="right")
     sw1, sw2 = xy(b1, "SW"), xy(b2, "SW")
-    sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 0.2 mV (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
+    sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 0.3 mV (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
     sig(xf2 + 3 * G, sw2[1] - 33.0, "3.79 V, %s" % amp("3V8_SW"), at=(xf2 + 4 * G, sw2[1]), cols=20)
     note(274.32, 163.83, "U320 and U330, TPS62933F: a step-down switcher, 3 A at most. At SW stands 12 V, 0 V, 12 V, ... and the coil averages it.\n"
          "- 59k over 10k makes 5.52 V, 37.4k over 10k makes 3.79 V (0.8 V at FB).", cols=46)
-    note(365.76, 163.83, "What the small parts set:\n- 9.09k at RT: 2.1 MHz.\n- 10 nF at SS: the output rises in 1.5 ms.\n- 100k over 14.7k at EN: on above 9.4 V of bus.", cols=46)
+    note(365.76, 163.83, "What the small parts set:\n- 12k at RT: 1.7 MHz.\n- 10 nF at SS: the output rises in 1.5 ms.\n- 100k over 14.7k at EN: on above 9.4 V of bus.", cols=46)
     why(274.32, 271.78, "WHY SWITCHERS FIRST, LINEAR AFTER\nA linear regulator burns what it takes away. From 12 V, linear regulators alone would take %.0f W for these loads; "
         "with the switchers the card takes %.0f W, and most regulators have half a volt left to burn." % (linear, t["12V_BUS"]["total"] * 0.012), cols=46)
-    why(365.76, 271.78, "WHY 2.1 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 40 to 60 dB off it. The "
-        "loop that steers the carrier (3 kHz) does not see it at all.", cols=46)
+    why(365.76, 271.78, "WHY 1.7 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 40 to 60 dB off it. But the "
+        "chip steers by the coil's current, and has to see that ripple: 0.3 A of it, its maker says. Here it is 0.33 and 0.38 A.", cols=46)
     why(274.32, 304.8, "WHY THE F VERSION: NEVER A PULSE LEFT OUT\nTo save power, most switchers skip pulses at light load. The ripple then comes in bursts, lower and wandering in "
         "frequency, where bead and capacitor filter less. This one keeps its beat at every load.", cols=46)
     why(365.76, 304.8, "WHY JUST 5.5 AND 3.8 V\nHigher would only make heat, lower would starve the regulators: they need up to 0.24 V more than they give. And the ones for 5 V stand no "
@@ -450,7 +451,7 @@ def draw(c):
          "- 150 uA through the resistor at NR/SS sets the volts: 33.2k makes 4.98 V. The 4.7 uF beside it quiets that level and lets it rise gently.\n"
          "- The divider at FB_PG only says when PG may report \"good\": at 87 %.", cols=56)
     why(584.2, 45.72, "WHY A BEAD AND A REGULATOR\nA regulator takes slow ripple out best: 110 dB at 1 kHz, 50 dB at 2 MHz. A bead with its capacitor takes fast "
-        "ripple out best. Together they leave less than 0.02 uV of the switchers' ripple at the receiver's comparators (computed).", cols=56)
+        "ripple out best. Together they leave less than 0.1 uV of the switchers' ripple at the receiver's comparators (computed).", cols=56)
     rows = [(2, None, "5V0_RX: 4.98 V, %s\nFor the demodulator alone. Ripple on its supply comes out with I and Q, right before the decisions are made." % mA("5V0_RX")),
             (3, None, "5V0_TX: 4.98 V, %s\nFor the modulator alone. The card sends and receives at the same moment: a common rail would be a wire from the transmitter to "
              "the receiver." % mA("5V0_TX")),
@@ -471,7 +472,7 @@ def draw(c):
     yn = yp + 32 * G
     cp = pump(xa, yn)
     note(xcap, yn - 7.62, "N2V5: -2.50 V, %s\nU340, LM27761: it fills C341 from 3.8 V, turns it upside down and empties it into C342, two million times a second. Its own regulator "
-         "follows (105k over 100k)." % mA("N2V5"), cols=52)
+         "follows (105k over 100k). D340 holds the rail at ground when 2V5 dies after it: the comparators between the two would pull it up." % mA("N2V5"), cols=52)
     why(469.9, 492.76, "WHY A RAIL BELOW ZERO\nThe input jacks take pulses that stand on 0 V or go below it. A comparator can only judge what lies between its supplies.", cols=54)
     why(584.2, 492.76, "WHY A CHARGE PUMP AND NOT A THIRD SWITCHER\nIt needs no coil, so no magnetic field, and this rail is small. Its ripple, 2 mV at 2 MHz, is nothing beside pulses of "
         "hundreds of millivolts.", cols=54)

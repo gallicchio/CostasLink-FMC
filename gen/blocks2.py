@@ -718,8 +718,8 @@ def housekeeping(c):
         c.two("C%d" % (1220 + ch), C("10n"), node, "GND")
     c.add("U1220", lib.ic("ads7953"), **conn)
     c.tristate_out("U1220", "SDO", "CS_TELEM_N")
-    c.two("C1240", C("100n"), "3V3_A", "GND")
-    c.two("C1241", C("100n"), "3V3_D", "GND")
+    c.two("C1240", C("1u"), "3V3_A", "GND")                         # 1 uF at each supply, "required" (ads7953.txt L3773); 100 nF until 2026-12-29
+    c.two("C1241", C("1u"), "3V3_D", "GND")
     c.two("R1260", R("10R"), "2V5", "TEL_REF")
     c.two("C1242", C("10u", "0603"), "TEL_REF", "GND")
     c.two("C1243", C("470p"), "TEL_MUX", "GND")

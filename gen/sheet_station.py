@@ -489,7 +489,7 @@ def supplies(x, top):
     finish(a)
     finish(b)
     y = yp + 5 * G
-    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of half a microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out.\n"
+    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of half a microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out. Not more than 1 uF: the buffer wants its supply up in 20 ms.\n"
          "- ST_EN turns both on; PG_ST is high when both are up.", cols=40)
     why(x + 14 * G, y + 11 * G, "WHY A SUPPLY OF ITS OWN\nAn edge moves when its chip's supply moves. The switcher's ripple and the other chips' currents stay outside.", cols=40)
     why(x + 49 * G, y, "WHY A SECOND ONE FOR THE JACKS\n125 MHz into 50 ohm is 33 mA on and off. The flip-flops, which make the edges, should not feel it.", cols=40)

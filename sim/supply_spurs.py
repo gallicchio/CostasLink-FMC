@@ -3,7 +3,7 @@
 
     python3 sim/supply_spurs.py          prints both tables, writes sim/supply_spurs_result.json
 
-Sources. The two TPS62933F (5V5_SW and 3V8_SW, 2.1 MHz, 4.7 uH, forced continuous, no spread spectrum: gen/blocks.py
+Sources. The two TPS62933F (5V5_SW and 3V8_SW, 1.66 MHz, 4.7 uH, forced continuous, no spread spectrum: gen/blocks.py
 buck()): the inductor's triangle of ripple current, (Vin - Vout) D / (L f), into the two 22 uF 1206 at the output, each
 taken at half its value for the DC bias, 3 mOhm and 0.6 nH (assumed: typical of a 1206 X5R). Its harmonics from a
 Fourier series of the triangle at the converter's duty. And the LM27761 (N2V5, -2.5 V, its own 1.7 to 2.3 MHz): its
@@ -30,7 +30,7 @@ import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-F_SW = 2.1e6
+F_SW = 1.664e6                                                         # RT = 12 k (2.16 MHz with 9.09 k until 2026-12-29)
 LSB_WIN = 5.0 / 4096
 LSB_DET = LSB_WIN * 15 / 25
 
@@ -199,12 +199,12 @@ def main():
             fs = [f0 * 10 ** (k / 200.0) for k in range(-200, 201)]
             pk = max(fs, key=lambda f: bead_gain(f, L, cap))
             line.append(dict(L_uH=L * 1e6, f0_kHz=round(f0 / 1e3), Q=round(q, 1), peak_dB=round(bead_gain(pk, L, cap), 1),
-                             at_2p1MHz_dB=round(bead_gain(F_SW, L, cap), 1)))
+                             at_f_sw_dB=round(bead_gain(F_SW, L, cap), 1)))
         res.append(dict(beads=ref, bus=bus, cap=cap, behind=load, by_L=line))
         print("  %-14s %-8s %-9s %s" % (ref, bus, cap, load))
         for x in line:
-            print("      L %.1f uH: corner %4d kHz, Q %4.1f, peak %+5.1f dB; at 2.1 MHz %6.1f dB" % (
-                x["L_uH"], x["f0_kHz"], x["Q"], x["peak_dB"], x["at_2p1MHz_dB"]))
+            print("      L %.1f uH: corner %4d kHz, Q %4.1f, peak %+5.1f dB; at 1.66 MHz %6.1f dB" % (
+                x["L_uH"], x["f0_kHz"], x["Q"], x["peak_dB"], x["at_f_sw_dB"]))
     print("  The regulators' rejection at those corners (30 to 300 kHz): TPS7A94 75 dB or more at 100 kHz (fig. 6-4),"
           " TPS7A20 about 60 dB (fig. 5-61, 5-63)")
     json.dump(dict(bus=dict(V5V5_SW_ripple_A=di55, V3V8_SW_ripple_A=di38), spurs=rows, resonances=res),

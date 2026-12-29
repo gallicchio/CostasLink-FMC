@@ -43,7 +43,7 @@ that the models above it had passed:
 
 ![The model, what is made from it, the gates and the release](img/t3_03_pipeline.png)
 
-What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1107 parts and 674 nets, every
+What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1109 parts and 674 nets, every
 pin with its kind, its supply and its limits. The schematic is drawn from the model by a script and read back
 through KiCad pin by pin. The board is placed and routed by scripts, and its plotted copper is compared with the
 model's nets. The simulated board is the same netlist with a behavioural model in place of each chip, and the real

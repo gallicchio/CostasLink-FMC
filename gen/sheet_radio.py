@@ -202,6 +202,9 @@ def transmit_receive(x0, y0, xt):
     c = (b[0], b[1] + 3 * G)
     W(b, c)
     vtag(b[0], b[1] + 1.5 * G, "ANT_CAL")
+    J(b[0], b[1] + 2 * G)
+    W((b[0], b[1] + 2 * G), (b[0] + 4 * G, b[1] + 2 * G))
+    down("R1719", b[0] + 4 * G, b[1] + 2 * G, drop=0.0)                 # a charged antenna cable empties here
     c = vser("C1720", c[0], c[1], lead=0.0)
     n2 = (xt + 9 * G, yrf)
     J(*n2)
@@ -439,7 +442,7 @@ def supply(x0, y0):
     out = tone_supply(x0 + 86.36, y0 + 45.72)
     xa, xb, ya, yb = x0 + 5.08, x0 + 104.14, y0 + 109.22, y0 + 157.48
     note(xa, ya, "TPS7A94, a quiet regulator: 3.30 V for the clock buffer and for the monitor's mixer.\n"
-         "- 150 uA through 22 kohm set the voltage; 4.7 uF beside it take the noise out.\n"
+         "- 150 uA through 22 kohm set the voltage; 1 uF beside it takes the noise out.\n"
          "- 162 and 12.4 kohm: PG says good from 85 %.\n- The bead keeps the 3.8 V converter's ripple out.", cols=48)
     why(xa, yb, "WHY A SUPPLY THAT CAN BE OFF\nA buffer without a supply sends no tone: nothing can creep round a switch into the message. It also saves 0.11 A of the card's 12 V.", cols=48)
     warn(xb, ya, "THE CLOCK FIRST, THEN THIS SUPPLY\nWith no clock at its input the buffer may start to oscillate by itself (its data sheet). When done: the supply first.", cols=48)

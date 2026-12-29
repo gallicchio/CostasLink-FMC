@@ -20,7 +20,7 @@ through an eFuse each (TPS259470A) so neither feeds the other (two Schottky diod
 * **The two sources join through two eFuses, not two diodes** (changed 2026-11-25, after the part definitions).
   A TPS259470A on each source blocks reverse current, so neither feeds the other, as the diodes did. It also does
   three things diodes cannot: it limits what the module takes from the carrier to the FMC's 1 A whatever fails on
-  the module; it shuts off above a set voltage if someone plugs a laptop supply into the jack (it stands 28 V);
+  the module; it shuts off above a set voltage if someone plugs a laptop supply of 19 or 20 V into the jack;
   and it reports the current to the telemetry ADC. It drops millivolts where a diode drops 0.4 V. When the jack is
   powered, the FMC's eFuse is turned off, so the jack carries the whole module and the carrier's 12 V carries
   nothing.
@@ -64,7 +64,7 @@ currents is section 10.
 supply through LDOs. A buck's fundamental and harmonics (hundreds of kilohertz to tens of megahertz) are inside the
 arms' 0 to 250 MHz, where the comparators decide on millivolts. So:
 
-* the converters switch at 2.1 MHz, where a ferrite and a capacitor take 40 to 60 dB and the loop (3 kHz) does
+* the converters switch at 1.66 MHz (2.1 until 2026-12-29), where a ferrite and a capacitor take 40 to 60 dB and the loop (3 kHz) does
   not see them;
 * **the converter is the TPS62933F, not the plain TPS62933** the survey chose. The plain part drops into a
   pulse-skipping mode whenever its inductor's peak current would fall under about 0.75 A, and each of these two
@@ -382,12 +382,12 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 |---|---|---|---|
 | 12 V bus | the FMC's 12 V or the jack | 2 x TPS259470A (U200, U350; 1.1a) | everything |
 | 8 V PA | the 12 V bus | TPS7A4700, set to 8.0 V by grounding two of its program pins | PMA3-83MP+ |
-| 5.5 V | the 12 V bus | TPS62933F at 2.1 MHz, 4.7 uH | the three 5 V rails |
+| 5.5 V | the 12 V bus | TPS62933F at 1.66 MHz, 4.7 uH | the three 5 V rails |
 | 5 V receive | 5.5 V | TPS7A94 | LNA, gain, demodulator |
 | 5 V transmit | 5.5 V | TPS7A94 | modulator, driver |
 | 5 V analog | 5.5 V | TPS7A94 | arms, DACs, log detectors |
 | 5 V outputs | 5.5 V | TPS7A94 (U1160) | the six LMG1025 output drivers (D+2) |
-| 3.8 V | the 12 V bus | TPS62933F at 2.1 MHz, 4.7 uH | the rails below |
+| 3.8 V | the 12 V bus | TPS62933F at 1.66 MHz, 4.7 uH | the rails below |
 | 3.3 V receive synthesizer | 3.8 V | TPS7A2033 | MAX2871, VCXO |
 | 3.3 V transmit synthesizer | 3.8 V | TPS7A2033 | MAX2871, TCXO |
 | 3.3 V comparators | 3.8 V, enabled by VADJ itself | TPS7A2033 | nine TLV3801 |
@@ -549,7 +549,7 @@ short as the room allows; this table is the whole of each.
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+2.5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +2.5 V at the jack.** Since rev C the comparator has the jack's whole voltage (R650 is 0 ohm), so -1.0 to +2.6 V is the range it is specified for, 2.8 V either way its absolute maximum, and 5 V would push 18 mA through the clamp (until 2026-12-29 this row and the silkscreen said +5 V, rev B's figure). A GPSDO's sine (threshold near 0 V, 50 ohm) from about -10 to +10 dBm; +13 dBm reaches -1.4 V, harmless but outside the specified range: 3 dB before the jack. Or a 3.3 V logic square from 50 ohm (threshold at the middle of its swing). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
 | J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
-| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). A supply of up to 24 V only leaves it off. **Not 28 V**: that is the eFuse's absolute maximum, and a plug pushed on to a live supply overshoots (C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1273 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
@@ -2943,3 +2943,36 @@ Two rules had stood open since 2026-12-24 (SIM10, SIM11: what may a user hang on
 - **The radio goes on**: the switch takes 5 to 15 uC before it opens, and the 57 uF at the DC jack sag by 0.3 V (by hand).
 - **How it got on to the board**: `tools/revc_feed_diodes.py`, after `revc_review.py`, with no new route. Nothing else moved. The model, both sheets and the order's files follow.
 - **What would find a missing diode?** The assembler's own inspection. The bring-up program cannot: the diode does nothing until somebody plugs a short on.
+
+### 19.26 Every chip against its sheet's own demands, once more (2026-12-29)
+
+Three readers took the data sheets one by one (radio and analog, jacks, supplies and logic) and asked of each sentence with "must", "required", "do not" and "absolute maximum": does the board do it? What was right is not listed.
+
+**Changed on the board** (`tools/revc_sheet_round.py`; two parts more, seven values, no new route):
+
+| what | before | now | why |
+|---|---|---|---|
+| R324, R334, the converters' frequency | 9.09 k, 2.16 MHz | 12 k, 1.66 MHz | The converter steers by its coil's current and needs a ripple of some 0.30 A to do it steadily (tps62933.txt L1860). It had 0.29 and 0.26 A; now 0.38 and 0.33. At the comparators its ripple stays under 1.3 uV with the bead taken for a wire, a thousandth of a threshold's step (`sim/supply_spurs.py`) |
+| D340, B5819W, N2V5 to ground | none | fitted | At switch-off the pump stops first, and seven comparators would lift -2.5 V above ground until +2.5 V is empty. Their sheet allows VEE no more than ground |
+| C1502 (and C1592, C1662, the same circuit) | 4.7 uF | 1 uF | 3V3_ST took 46 ms to come up; the station clock's buffer wants 0.1 to 20 ms (lmk1d1204.txt L514). Now about 10 |
+| C1240, C1241 | 100 nF | 1 uF | the telemetry converter's sheet calls 1 uF at each supply "required" |
+| R1719, 100 k, behind R1720 | none | fitted | the T/R switch's ANT jack had no way to ground for a charge: an open antenna's cable fills in dry wind. The other two antenna jacks have one. Behind 1 k the line does not see it |
+
+**Looked at and left:**
+- **The synthesizers' ground pins.** The MAX2871's sheet wants its seven ground pins at the board's ground and not at the paddle. Here each also has a short track to the paddle, and three of seven on either chip have a via of their own outside. For five of the other eight a search
+  of the board found no place for one, and for a sixth none nearer than 2.7 mm; two have room at 0.6 mm (U500 pin 18, U520 pin 11), a list for the next spin. The paddle stands on its own field of vias. Rev A's synthesizers, on the same kind of land, locked and were measured. A spur at the comparison frequency would be the sign; for a next spin, room for the vias.
+- **SN74LVC1G06 at RAILS_PG** (U401) sees an edge slower than its sheet's 10 ns/V. It has one job at power-up and drives an open drain: a few extra edges there change nothing.
+- **LM27761's EN stands above its supply for a moment at switch-on**: 0.1 to 0.2 mA through 10 k.
+- **The regulator of 5V0_A has 0.2 V of headroom at the worst corner of both dividers**, less the bead. Its own dropout is 0.14 V whatever the load (tps7a94.txt L328); the 12 mV that stood in `gen/blocks.py` was wrong. Bring-up measures it.
+
+**Rules for the program and the bench** that came of it: the antenna feeds go off when the program ends (`clfmc_io.c`; until then a fault left 12 V on the jack); the acceptance run throws the T/R switch at about +20 dBm (7 dB) and not at full power; what each jack takes is a table in
+`docs/EXPERIMENT_SETUP.md`, section 9. One for gateware that reads the telemetry by itself: 1 ms on a channel before its value counts.
+
+### 19.27 The idle reads 0x00, and the card can time itself (2026-12-29)
+
+- **The settling delay would never have answered.** `settle.v` waits until the lines have left the idle's pattern, and took that pattern for 0x33. On this card two of each axis's four comparators watch the arm's negative leg, so at the idle all eight lines are low. Every check of the module had taken the pattern
+  from the module's own header and passed. It came out when the same logic was put behind the bring-up's simulated card, whose lines are read from the netlist. Corrected everywhere, all checks run again, both designs built again and measured again on a real ZU9EG (`docs/research/FASTPATH_TIMING.md`).
+- **The ring.** With the answer led back into the receiver and a table that says "low" to high and "high" to low, the card oscillates, and half the period is once round: comparator, FPGA, modulator, amplifiers, demodulator. No other instrument is needed. `sim/concept/ring.py` puts the method's own error
+  at 2 ps, and at 3 ps for a threshold 0.4 of a step off. `clfmc.py turnaround` does it for each comparator, each transmit pair and each gate of the settling chain, then over a cable from jack to jack. Simulated only; the ZCU102's bitstream has the table and met its timing.
+- **The self-test would have stopped at a good board.** The simulated card's transmitter gave 17 dBm at 0 dB of attenuation. By the chain as laid it gives 27 (-6 dBm for a full I at the modulator, 33 to 34 dB to the jack), less what the last amplifier bends (1 dB at +25). With that level the search for the beat went from 10 dB at
+  the receiver, where it was a little too small, straight to 0 dB, which the demodulator's guard refuses. Now the self-test sends 5 dB less, in the straight part of the amplifier, and the receiver steps by 5 dB. The acceptance run throws the T/R switch at 7 dB, +20 dBm of one axis alone.

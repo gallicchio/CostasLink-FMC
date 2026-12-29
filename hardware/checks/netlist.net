@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T09:10:18")
+		(date "2026-12-29T09:52:58")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -22109,7 +22109,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "8b64d5da-356f-dd32-8027-07b41eb17d8f")
+			(tstamps "1c6a9662-fe8e-9cab-0a46-3b6ed796c4e3")
 			(units
 				(unit
 					(name "A")
@@ -22163,7 +22163,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "640d11e4-3627-7cc0-8b1e-d205f6a19399")
+			(tstamps "ea63369f-425b-4ff6-bb83-18ab6617cd5b")
 			(units
 				(unit
 					(name "A")
@@ -22217,7 +22217,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "1c9ef5d2-47c4-1f23-443f-64d69b8e1eeb")
+			(tstamps "924955a5-f3b0-b69d-6585-b89be8a0a11a")
 			(units
 				(unit
 					(name "A")
@@ -22487,7 +22487,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "8b71db2c-aa0b-eb0b-6494-adf38f018adc")
+			(tstamps "d04bbde2-2d4b-690e-cd94-448c4c574ab5")
 			(units
 				(unit
 					(name "A")
@@ -22541,7 +22541,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "70813382-c6ee-01ae-104d-b989858574c8")
+			(tstamps "9df75e08-2374-5ca4-b8d7-da1f06f91c1b")
 			(units
 				(unit
 					(name "A")
@@ -22595,7 +22595,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "7caa1c1f-a015-81bc-29dd-17a0833b2dfd")
+			(tstamps "94657a36-3720-dcd4-0c81-11e9d48d5929")
 			(units
 				(unit
 					(name "A")
@@ -22649,7 +22649,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "44299835-f52c-12a8-6576-0d4a6930ad5d")
+			(tstamps "cfd79d87-2e98-c4eb-4751-d0e9f83d6cb8")
 			(units
 				(unit
 					(name "A")
@@ -22703,7 +22703,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a67aa9dc-a62f-fc2e-6001-f47cdba81d50")
+			(tstamps "131ca0d1-6dec-07f4-c55c-6b1b11358d28")
 			(units
 				(unit
 					(name "A")
@@ -22757,7 +22757,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f5501c1b-90aa-7652-0e28-328aa0f2f5c2")
+			(tstamps "5bfb8d06-afc2-ef74-5ecd-369bb57ec679")
 			(units
 				(unit
 					(name "A")
@@ -22811,7 +22811,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "75d259b4-c8ff-b2f9-5c8f-a823699f43a4")
+			(tstamps "7420b4b0-d20e-92e7-2811-8bafec88ee23")
 			(units
 				(unit
 					(name "A")
@@ -22828,7 +22828,7 @@
 		)
 		(comp
 			(ref "C1662")
-			(value "4u7")
+			(value "1u")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -22865,7 +22865,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "68a4990e-91ec-420f-f4cc-5c8c8b5c424e")
+			(tstamps "b3c27fce-674a-11a5-2670-d5f14f793f02")
 			(units
 				(unit
 					(name "A")
@@ -22919,7 +22919,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f22c0a2c-15b1-ad66-93bf-2315b19b1d72")
+			(tstamps "f4292dad-7d84-5f08-80f8-e3a9beafb58a")
 			(units
 				(unit
 					(name "A")
@@ -22973,7 +22973,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "70678b41-9e4b-e518-0564-e32a705f6d07")
+			(tstamps "9331a1b2-bb75-8ccc-d77e-269957dd652f")
 			(units
 				(unit
 					(name "A")
@@ -23027,7 +23027,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "e469c662-18d9-2cf0-f5a1-af8a86b5e3e9")
+			(tstamps "a91ed697-ab85-7de5-6cd2-4e692fe8ead3")
 			(units
 				(unit
 					(name "A")
@@ -23081,7 +23081,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "b35468ab-dacd-eff7-e749-71e702ba26bf")
+			(tstamps "8e7600fc-9fb5-4755-4e47-39226e6f35c7")
 			(units
 				(unit
 					(name "A")
@@ -23135,7 +23135,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "bd79dd12-18db-6eb5-b0bb-f190df15d89d")
+			(tstamps "bd8aaee7-38ed-213b-9ade-676188ec5402")
 			(units
 				(unit
 					(name "A")
@@ -23189,7 +23189,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "651fc47e-ea22-162d-9022-569e58f2a921")
+			(tstamps "7853e27e-934f-9f82-483a-fd0b416291e8")
 			(units
 				(unit
 					(name "A")
@@ -23243,7 +23243,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "b6b0d3a2-e85f-dffa-fdf9-e53907d46f96")
+			(tstamps "d529292b-5df2-5c47-f00f-bfab4d04e922")
 			(units
 				(unit
 					(name "A")
@@ -23297,7 +23297,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "13d749ef-01e1-6d49-c83e-54be8773b328")
+			(tstamps "8947a392-5207-1ea2-2269-4825f2315c0e")
 			(units
 				(unit
 					(name "A")
@@ -23351,7 +23351,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "6906633f-f2b4-94f9-986c-b03489ef4ffb")
+			(tstamps "7e6c3c99-c1e0-6320-b3f6-df40862c22f7")
 			(units
 				(unit
 					(name "A")
@@ -23405,7 +23405,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "ef1ff390-4290-e644-03ae-60e2d321789e")
+			(tstamps "16a62717-c4cb-9b20-3a8a-53a46d18cbed")
 			(units
 				(unit
 					(name "A")
@@ -23459,7 +23459,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "bbf47bb2-5324-de98-cbd3-fed7e71ac3f9")
+			(tstamps "968186c8-0817-fee3-bbf8-26c793e7f5c2")
 			(units
 				(unit
 					(name "A")
@@ -23513,7 +23513,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "40d2d25b-f1b4-87b9-6cf9-a316e79e67f8")
+			(tstamps "99502b05-50b1-2c8d-768f-b7cf805fb61f")
 			(units
 				(unit
 					(name "A")
@@ -23567,7 +23567,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "1e604bdb-01f6-42f0-b055-6674cf4b100b")
+			(tstamps "9fc3189f-25f9-4014-1dad-19af9eadac04")
 			(units
 				(unit
 					(name "A")
@@ -23621,7 +23621,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a3a3f48f-a4fb-52ae-205f-7b97fe51d554")
+			(tstamps "37837971-708d-8616-ec77-daf1ab903b99")
 			(units
 				(unit
 					(name "A")
@@ -23675,7 +23675,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2645aee9-f5e4-c48a-fb84-84bd93e0191c")
+			(tstamps "c91c0bd3-4263-f6a2-a1a9-cde371857a0d")
 			(units
 				(unit
 					(name "A")
@@ -23729,7 +23729,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "addead33-fb64-93dd-b090-3369054e01ef")
+			(tstamps "cf349fc7-1dd6-4aaa-7258-acf74c0cf900")
 			(units
 				(unit
 					(name "A")
@@ -24215,7 +24215,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "5aac1f25-e3c7-7f8c-dd58-63118effa01d")
+			(tstamps "7012ecd4-2ddc-d4b2-698f-fba43eaf1bdf")
 			(units
 				(unit
 					(name "A")
@@ -24269,7 +24269,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "7b0891d2-cd02-a2f2-19c3-24f721122bc0")
+			(tstamps "46afaf1d-c5ab-259f-8f0b-1be9e8108262")
 			(units
 				(unit
 					(name "A")
@@ -24323,7 +24323,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2b376c5e-f202-a5b1-0690-25511c0b3bc1")
+			(tstamps "8924e7bd-3c2e-396e-9460-a93b8be44bd7")
 			(units
 				(unit
 					(name "A")
@@ -24377,7 +24377,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "9dbb44b6-b62e-ec2d-7af3-c00644d67b50")
+			(tstamps "9db6e1df-9277-6354-0c02-d9357b2d401d")
 			(units
 				(unit
 					(name "A")
@@ -24431,7 +24431,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "d91c2dd6-e6d4-8d39-f46a-b5f509597e67")
+			(tstamps "6f070b78-5461-92e8-4fd8-8ff5c7528b70")
 			(units
 				(unit
 					(name "A")
@@ -24485,7 +24485,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "e2a76f01-8986-cd8a-3412-21b8a6edc700")
+			(tstamps "17f00a06-1855-27a6-ad8f-53ea2fae6165")
 			(units
 				(unit
 					(name "A")
@@ -24539,7 +24539,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "dbb834b0-b9c1-6ac3-8f13-9f02bf882ad5")
+			(tstamps "f2a88ce4-7aeb-f538-25de-f22bf260e75b")
 			(units
 				(unit
 					(name "A")
@@ -24593,7 +24593,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "534edb00-769a-2ef1-2a1e-62d9b46001c7")
+			(tstamps "3193b6fe-f5bc-ac20-98c9-921a7bffbbc5")
 			(units
 				(unit
 					(name "A")
@@ -24647,7 +24647,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f169ed83-ffd2-f6db-c838-5a229fbc0789")
+			(tstamps "1ecf8fd8-3420-a545-9df2-378bf5ba90cf")
 			(units
 				(unit
 					(name "A")
@@ -24701,7 +24701,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "110df8f5-0cb2-c3b7-0426-3c4f512c9804")
+			(tstamps "8f7ab304-6f29-55c7-7277-6b28c9d407cd")
 			(units
 				(unit
 					(name "A")
@@ -24755,7 +24755,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "aa60d027-a137-c4de-9701-bbb4ec2b3039")
+			(tstamps "892d93d8-112f-a860-2c7f-7ee160d0024b")
 			(units
 				(unit
 					(name "A")
@@ -24809,7 +24809,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "02b7dd3f-40a3-f060-53e6-4651c71f9883")
+			(tstamps "c2f710bb-48bc-58be-4139-a165290f16aa")
 			(units
 				(unit
 					(name "A")
@@ -24863,7 +24863,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "c85b2bcb-0d60-3f8c-f4cd-af1c9c239036")
+			(tstamps "c655e1c0-1b50-564c-c077-c585adfaab79")
 			(units
 				(unit
 					(name "A")
@@ -24917,7 +24917,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2b97fa84-5f44-3957-a89b-cd6b68307092")
+			(tstamps "72e697db-94e9-1ae9-8317-54ab9a843cb3")
 			(units
 				(unit
 					(name "A")
@@ -25637,7 +25637,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "76e2f16b-e7f4-b080-4edb-5b989bfebd67")
+			(tstamps "070aec27-852a-c71f-a3f9-4671920115a1")
 			(units
 				(unit
 					(name "A")
@@ -25691,7 +25691,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2308c307-0a9a-9148-5087-d49be439e8d5")
+			(tstamps "22fc9ebb-4436-6ec7-bf7c-589008eaad00")
 			(units
 				(unit
 					(name "A")
@@ -25745,7 +25745,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "9d106eaa-b3f7-0c04-b470-9ba24d3b714b")
+			(tstamps "25ba1cce-1c27-8612-08b6-2a3feea211ce")
 			(units
 				(unit
 					(name "A")
@@ -25799,7 +25799,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "303f3ca7-783e-fc77-a9f9-1409a2585ae2")
+			(tstamps "34cb239d-5dff-1ee9-ee1e-6756a82c624e")
 			(units
 				(unit
 					(name "A")
@@ -25853,7 +25853,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "14e4b6c9-583c-e10e-372b-36724d61fe93")
+			(tstamps "8c6f587e-ec5a-2225-6acd-da6331e23977")
 			(units
 				(unit
 					(name "A")
@@ -25907,7 +25907,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "0beadcec-c6ba-4e07-33d8-3f40d78f8f6f")
+			(tstamps "bcc0122e-3431-2578-6c7f-2a966e39911c")
 			(units
 				(unit
 					(name "A")
@@ -25961,7 +25961,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "fda75a13-fb45-95e9-028b-8151104c8c70")
+			(tstamps "87ab43f5-6add-5ba1-3073-0bfd6a94a051")
 			(units
 				(unit
 					(name "A")
@@ -26015,7 +26015,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2105df8b-4862-0dfb-bf00-d3eaa00f0da0")
+			(tstamps "47d3a0fc-489c-974a-cf2c-2cf4315b455d")
 			(units
 				(unit
 					(name "A")
@@ -26069,7 +26069,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "44f33d5d-97d5-4437-8736-b2457aef01e4")
+			(tstamps "8d25a9fb-df20-fba2-a2ba-05169f37702f")
 			(units
 				(unit
 					(name "A")
@@ -26123,7 +26123,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "daf6a6f8-c288-fb11-1f29-6e08424cb000")
+			(tstamps "dbd168fe-4a25-59d8-9fdd-96230bcb47c8")
 			(units
 				(unit
 					(name "A")
@@ -26177,7 +26177,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "7dd9a41a-bfed-d1eb-b8a5-785b0cea5a08")
+			(tstamps "99451999-e078-071d-9534-87a4ce9bd5e0")
 			(units
 				(unit
 					(name "A")
@@ -26231,7 +26231,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a05fa6f9-fcee-1bd8-7228-5f795f2e64c7")
+			(tstamps "10374312-793a-0326-54f0-ad2d37bf3efb")
 			(units
 				(unit
 					(name "A")
@@ -26285,7 +26285,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "faded4b6-bb07-dbab-10c8-264e2755c790")
+			(tstamps "0eb224cf-241d-4cd3-c981-c5d0ecf17381")
 			(units
 				(unit
 					(name "A")
@@ -26339,7 +26339,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "19d74e3f-743b-4a58-a444-a3f70499f7f0")
+			(tstamps "129b285c-fe4b-b036-4706-053888833844")
 			(units
 				(unit
 					(name "A")
@@ -26393,7 +26393,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "24506fad-5fb2-f5fb-15d7-93c079267275")
+			(tstamps "470412fe-26a6-a117-2dc7-3538e10304ac")
 			(units
 				(unit
 					(name "A")
@@ -26447,7 +26447,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a0d80809-2996-2efa-d174-dad5d2aaf867")
+			(tstamps "caf00495-c533-9537-042f-d1112a4b7127")
 			(units
 				(unit
 					(name "A")
@@ -26501,7 +26501,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "de45a33d-290a-c011-931b-260b3cfdf048")
+			(tstamps "1a1dc7cf-c4df-5bed-f27b-d6dcf3ef0508")
 			(units
 				(unit
 					(name "A")
@@ -26555,7 +26555,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "71a72a55-7c8a-0272-ac75-25e494dfddc0")
+			(tstamps "9c32616c-6453-702c-2f15-f71dafea3e89")
 			(units
 				(unit
 					(name "A")
@@ -26609,7 +26609,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "52a18942-0ec7-ff26-3b25-fafdadcf0049")
+			(tstamps "a08bce83-ea51-c6c3-5300-335e4b37c9aa")
 			(units
 				(unit
 					(name "A")
@@ -26663,7 +26663,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "68fe099d-ca65-625e-7986-0ce7fdf0ef7c")
+			(tstamps "d12624f9-f638-ee89-71c0-ef4a744adbf8")
 			(units
 				(unit
 					(name "A")
@@ -26717,7 +26717,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "84acb349-2615-4e29-9424-d57591a80251")
+			(tstamps "4e142544-bf07-89fc-a814-4a906c9fc2d4")
 			(units
 				(unit
 					(name "A")
@@ -26771,7 +26771,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f7889277-5486-4abf-4e97-1b1c60d1aa37")
+			(tstamps "e18198da-62b3-5fee-3843-698965ace987")
 			(units
 				(unit
 					(name "A")
@@ -26825,7 +26825,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "cc88b4be-0ba5-81a8-6515-05f36971c557")
+			(tstamps "98573df7-0a28-b9e4-8006-b7542e5403bb")
 			(units
 				(unit
 					(name "A")
@@ -26879,7 +26879,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "ac320412-d500-5c0a-7eec-0c442c643287")
+			(tstamps "8edbdf4d-275f-fdec-e6ee-4c1de4199c43")
 			(units
 				(unit
 					(name "A")
@@ -26933,7 +26933,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "92208b38-ae5f-f05b-854b-4e2d396b9f87")
+			(tstamps "e9472a55-bb77-dbc9-b649-1ad7cc87133f")
 			(units
 				(unit
 					(name "A")
@@ -26987,7 +26987,61 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f8132e10-b82a-88e6-1269-d8c005a83bbf")
+			(tstamps "50008757-91c0-fbeb-9850-a08492ecd9b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1719")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "reference choice, T/R switch, tone, watches")
+			)
+			(property
+				(name "Sheetfile")
+				(value "radio.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/reference choice, T/R switch, tone, watches/")
+				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
+			)
+			(tstamps "b3840599-f064-dc8d-4c7f-1f3d9ec2a1f4")
 			(units
 				(unit
 					(name "A")
@@ -27095,7 +27149,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "653010a1-6495-11db-d94b-1c6d11d90736")
+			(tstamps "db7c0b36-598e-9e06-72b0-e0713d68b019")
 			(units
 				(unit
 					(name "A")
@@ -27149,7 +27203,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2239d103-2f78-b66e-b866-271414c66efd")
+			(tstamps "248a4a0d-5256-eda4-7bee-c1d60c59637b")
 			(units
 				(unit
 					(name "A")
@@ -27203,7 +27257,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "e876d412-deef-01fe-c859-d225eb59f948")
+			(tstamps "5df803de-8be2-b87f-3b4f-d66b02208232")
 			(units
 				(unit
 					(name "A")
@@ -27257,7 +27311,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a2fff62a-5440-812b-200b-8f6fd299b178")
+			(tstamps "cc86e70b-f4e5-c8d9-f42a-80eb249fa45b")
 			(units
 				(unit
 					(name "A")
@@ -27311,7 +27365,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "0c0cb215-ad08-8577-16f8-f4f2f06b6ab0")
+			(tstamps "18e850dc-0d47-a6fd-9251-c054c5b44e20")
 			(units
 				(unit
 					(name "A")
@@ -27365,7 +27419,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "055089f3-d6a5-ace2-ac7d-3470582091e6")
+			(tstamps "f379739e-f38b-292c-1a9f-db0092570cca")
 			(units
 				(unit
 					(name "A")
@@ -27419,7 +27473,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "cdd7c704-c00c-ae8c-9487-447f1fe8653a")
+			(tstamps "40dbd470-6b47-e684-d2c3-b28f831fe829")
 			(units
 				(unit
 					(name "A")
@@ -27473,7 +27527,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "e2e4e4c2-506a-2428-75b5-b5ffadfd0fba")
+			(tstamps "6061d79d-ca6c-bddc-8bb6-435fb38842d7")
 			(units
 				(unit
 					(name "A")
@@ -27527,7 +27581,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "8e8de2e4-49c1-b5cc-e0cf-875ed0051c95")
+			(tstamps "afef82ea-b0d2-26c4-8c6c-cf27688beeb5")
 			(units
 				(unit
 					(name "A")
@@ -27581,7 +27635,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "92e6e09b-7b19-f460-b5ee-286eb048787b")
+			(tstamps "7e1e919d-4761-4207-50ca-088e59526e8d")
 			(units
 				(unit
 					(name "A")
@@ -28426,7 +28480,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "2c9443c4-a824-673a-1f7d-a770e4fe2949")
+			(tstamps "53a4f31a-5983-19db-b328-b5b07558f1d5")
 			(units
 				(unit
 					(name "A")
@@ -28487,7 +28541,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "06cb3acd-bb97-070a-1cf1-635ca77cad6b")
+			(tstamps "9648706e-033e-34e6-5adf-7019574545f8")
 			(units
 				(unit
 					(name "A")
@@ -28548,7 +28602,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "98bc5e69-4235-e165-d973-4f22fe1c4927")
+			(tstamps "fae1f2d4-7e0d-993a-aa02-6cd72ad66639")
 			(units
 				(unit
 					(name "A")
@@ -28706,7 +28760,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "d174d0d1-21ab-a0cb-e110-4e56fada7d89")
+			(tstamps "949f172d-faf4-417c-00f6-318c6ba1c64f")
 			(units
 				(unit
 					(name "A")
@@ -28767,7 +28821,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "88fcf7e0-0a97-f416-55d3-28c0907493c2")
+			(tstamps "e3b13246-c296-1a83-03a3-827c221f4bdc")
 			(units
 				(unit
 					(name "A")
@@ -28828,7 +28882,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "6c1949c6-e2b5-2317-09fc-9fa5bf94a145")
+			(tstamps "fac4347d-f14d-d43a-c6d2-b744e3fbc981")
 			(units
 				(unit
 					(name "A")
@@ -28889,7 +28943,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "51baba7c-1922-5490-5bea-a96da19180bc")
+			(tstamps "579a689d-1f26-d6fc-9f2d-93b7dc88b8a2")
 			(units
 				(unit
 					(name "A")
@@ -28950,7 +29004,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "f5ed898c-1720-bf5c-4a16-e7d19cf0d212")
+			(tstamps "4dfbff85-456c-1fc7-6ff9-92b8b701bdd3")
 			(units
 				(unit
 					(name "A")
@@ -29011,7 +29065,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "5e873129-5d1f-cdd9-d87e-6abbcfe3c89c")
+			(tstamps "0e1c4f76-b890-a18d-c8a8-e0484d352150")
 			(units
 				(unit
 					(name "A")
@@ -29072,7 +29126,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "c07fd740-1c2b-63b1-9a19-c0affcdf3f16")
+			(tstamps "65b7f7b0-b2e9-4738-6222-a154221dcbb3")
 			(units
 				(unit
 					(name "A")
@@ -29151,7 +29205,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "3d390520-cc77-f5f3-58cc-99e13f48f43b")
+			(tstamps "50c2f6c5-6b05-7b3a-a74c-28559de517be")
 			(units
 				(unit
 					(name "A")
@@ -29296,7 +29350,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "a26b940d-5f85-ae02-bbc0-289c61f40c45")
+			(tstamps "8c03f7b0-b765-fe22-eaec-450989726b0e")
 			(units
 				(unit
 					(name "A")
@@ -29363,7 +29417,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "d33954c5-bb66-11b0-92d9-bfab6e6caf1e")
+			(tstamps "83946798-1a0c-9d4e-64a9-a3c82be51d5e")
 			(units
 				(unit
 					(name "A")
@@ -29427,7 +29481,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "bdedb8cf-877a-84c5-c14b-860fb28481c9")
+			(tstamps "e1dbdc5b-5ed5-c529-23f8-c65a712b0874")
 			(units
 				(unit
 					(name "A")
@@ -29488,7 +29542,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "68aa5054-8942-1f0c-29f5-f0228ee02a41")
+			(tstamps "9c514756-2a40-5c9a-7801-be5130477443")
 			(units
 				(unit
 					(name "A")
@@ -29555,7 +29609,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "c00789ef-577b-f6c4-2fde-f1f8d28f4d7f")
+			(tstamps "994db0e6-4998-2926-65f0-2b7f19a8e564")
 			(units
 				(unit
 					(name "A")
@@ -29896,7 +29950,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "83cc478d-af33-d445-afe1-8d7667ab8cc1")
+			(tstamps "ee9a3317-c71c-c55c-b227-8b44b5b8541b")
 			(units
 				(unit
 					(name "A")
@@ -29993,7 +30047,7 @@
 				(names "/reference choice, T/R switch, tone, watches/")
 				(tstamps "/202cf6d6-1835-ca9b-33df-37c3521dc6ee/")
 			)
-			(tstamps "97f00553-a1fa-cb79-46e0-1e02d928e2c2")
+			(tstamps "ac06b2c2-009d-fad5-c6e4-8cf42330eef2")
 			(units
 				(unit
 					(name "A")
@@ -30088,7 +30142,7 @@
 		)
 		(comp
 			(ref "C1502")
-			(value "4u7")
+			(value "1u")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -32032,7 +32086,7 @@
 		)
 		(comp
 			(ref "C1592")
-			(value "4u7")
+			(value "1u")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -51071,7 +51125,7 @@
 		)
 		(comp
 			(ref "C1240")
-			(value "100n")
+			(value "1u")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -51125,7 +51179,7 @@
 		)
 		(comp
 			(ref "C1241")
-			(value "100n")
+			(value "1u")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -58694,7 +58748,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "80dd63e5-5e51-6c22-6b0b-157221258f73")
+			(tstamps "1fdb8299-9acd-76e8-a83d-ab412b6a4a95")
 			(units
 				(unit
 					(name "A")
@@ -58748,7 +58802,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "fc2a027e-e2f2-ae8b-5e5b-ad61e81cd8fb")
+			(tstamps "3fb68092-0ca0-ec7d-964d-51ef891d960e")
 			(units
 				(unit
 					(name "A")
@@ -58802,7 +58856,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "1fb6ee5c-b763-ea74-eddc-ce8678b557c5")
+			(tstamps "83375fd1-900f-c89b-3057-180a89378ee1")
 			(units
 				(unit
 					(name "A")
@@ -58856,7 +58910,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "101c7067-82db-7108-ec38-5095c9a5445f")
+			(tstamps "cdddc8c1-cf48-e4f5-91e9-e0e0b3895ea3")
 			(units
 				(unit
 					(name "A")
@@ -58910,7 +58964,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "8db0c36a-31aa-8793-fe47-2049a55af119")
+			(tstamps "228dce71-8924-7b53-f540-32f98271e61e")
 			(units
 				(unit
 					(name "A")
@@ -58964,7 +59018,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "221035b6-9ee4-be9f-c778-1575acb3e99a")
+			(tstamps "c7f57210-a4a1-78c0-278d-91dc0b790aa6")
 			(units
 				(unit
 					(name "A")
@@ -59018,7 +59072,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "2dea102e-d65b-2893-3d26-dcd6bc5cec17")
+			(tstamps "b97587bb-7eda-6466-78ae-bde2bf419987")
 			(units
 				(unit
 					(name "A")
@@ -59072,7 +59126,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "1aa23e12-074b-57a3-b0ad-3c5cbd8d780e")
+			(tstamps "844d8e61-140b-5d57-ac1b-b43b97d5936c")
 			(units
 				(unit
 					(name "A")
@@ -59126,7 +59180,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "12305bcd-88ac-f40c-331f-b6a42a9b0aed")
+			(tstamps "c9d59d6f-200f-ee5f-402d-94d53cdfc954")
 			(units
 				(unit
 					(name "A")
@@ -59180,7 +59234,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "87193a2e-a355-f7f4-083c-fefefc7424c3")
+			(tstamps "884c23b9-c80e-df8b-2ff8-3e35b18c7264")
 			(units
 				(unit
 					(name "A")
@@ -59234,7 +59288,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "57bf065f-ff03-12c7-df6b-ffbff3191242")
+			(tstamps "4a43d84f-efa1-d5a2-2051-44fb28c17a39")
 			(units
 				(unit
 					(name "A")
@@ -59288,7 +59342,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "a2b0290a-5983-9f4e-a06a-478518f0b7a8")
+			(tstamps "b7d7cf12-39d3-f40b-6e43-07be3d4aa09d")
 			(units
 				(unit
 					(name "A")
@@ -60390,6 +60444,66 @@
 			)
 		)
 		(comp
+			(ref "D340")
+			(value "B5819W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C8598")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "LCSC")
+				(value "C8598")
+			)
+			(property
+				(name "Sheetname")
+				(value "power: every rail from the 12 V bus")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/power: every rail from the 12 V bus/")
+				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
+			)
+			(tstamps "8fca4384-c941-4485-0de3-872befce629b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D350")
 			(value "SS34")
 			(footprint "Diode_SMD:D_SMA")
@@ -60818,7 +60932,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "be12a38f-5219-d0f5-e677-76a0ea04af02")
+			(tstamps "bae9518c-6ed9-e266-6a98-5face8c38699")
 			(units
 				(unit
 					(name "A")
@@ -60872,7 +60986,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "14d72ae4-ae58-e1ba-cd00-0e8a3adf1f6e")
+			(tstamps "5d9bf5c1-bc3e-09fb-7f33-017b4563ff83")
 			(units
 				(unit
 					(name "A")
@@ -60926,7 +61040,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "e76636b1-b7e8-b9bb-bbf3-8e949fb8732b")
+			(tstamps "4572b0bb-7f08-0ecd-380e-ba4fce57fce1")
 			(units
 				(unit
 					(name "A")
@@ -60980,7 +61094,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "d47e3983-3795-d2f3-c419-01fd0057b7ba")
+			(tstamps "f4cd0f9c-ba87-24ab-4831-e3d17c8ea1b6")
 			(units
 				(unit
 					(name "A")
@@ -61034,7 +61148,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "759a5f69-d642-2dd4-1118-25de73671063")
+			(tstamps "93de0377-de08-6f36-3809-63015323c471")
 			(units
 				(unit
 					(name "A")
@@ -61088,7 +61202,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "c6c05f07-e56a-b4a1-aedc-ea3b69c8e265")
+			(tstamps "2c97cf87-bb22-8486-a4a3-961b796cdcfe")
 			(units
 				(unit
 					(name "A")
@@ -61575,7 +61689,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "b884a8f0-9f91-8ebb-ab66-c67b26cc27ea")
+			(tstamps "82d431b5-fe44-5072-d624-7150f5806f7c")
 			(units
 				(unit
 					(name "A")
@@ -62493,7 +62607,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "c3c0cd8c-2448-c8f5-40bb-0d8d874874c0")
+			(tstamps "1801c362-68ab-c55a-fcab-780d1332036d")
 			(units
 				(unit
 					(name "A")
@@ -62547,7 +62661,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "1920ff24-10da-64ad-3b2e-2dd2b70d1397")
+			(tstamps "ad6c16cd-7f5e-83e4-5519-8b84d98e49eb")
 			(units
 				(unit
 					(name "A")
@@ -62780,7 +62894,7 @@
 		)
 		(comp
 			(ref "R324")
-			(value "9k09")
+			(value "12k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -63050,7 +63164,7 @@
 		)
 		(comp
 			(ref "R334")
-			(value "9k09")
+			(value "12k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -64180,7 +64294,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "8cb900ea-4cf2-1903-844a-1b8d508165fc")
+			(tstamps "237d48e7-e938-b0e0-a083-e7fdfe925e31")
 			(units
 				(unit
 					(name "A")
@@ -64241,7 +64355,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "02a35b82-5905-889f-eabd-d08e49f13996")
+			(tstamps "cfc8c736-7e41-b81f-ca22-503f0d9c0d21")
 			(units
 				(unit
 					(name "A")
@@ -64302,7 +64416,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "cb1fcd33-e098-4860-1e42-595d878d4ad6")
+			(tstamps "1157a002-4a9f-98cf-adbc-a99c423eb591")
 			(units
 				(unit
 					(name "A")
@@ -64363,7 +64477,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "b0fa6a89-794f-7fec-5257-7d02f54fb1ec")
+			(tstamps "1273a7da-730f-1949-8ea2-811fc498785e")
 			(units
 				(unit
 					(name "A")
@@ -64424,7 +64538,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "1a82db29-1609-3e88-fb11-3c427b815a70")
+			(tstamps "090eb4f0-c677-8850-d4b2-15662cccb188")
 			(units
 				(unit
 					(name "A")
@@ -64485,7 +64599,7 @@
 				(names "/power: every rail from the 12 V bus/")
 				(tstamps "/8378e02f-b8a1-f104-c017-b273c77305e3/")
 			)
-			(tstamps "b81624cb-159f-37d7-16d8-59d534e2de88")
+			(tstamps "bef3d698-aa9f-0903-12ee-2b316bb324c0")
 			(units
 				(unit
 					(name "A")
@@ -74916,6 +75030,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R1719")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R1720")
 				(pin "2")
 				(pintype "passive")
@@ -79396,6 +79515,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D340")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "D351")
 				(pin "2")
 				(pinfunction "A_2")
@@ -80379,6 +80504,11 @@
 			)
 			(node
 				(ref "R1684")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1719")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -86621,6 +86751,12 @@
 				(ref "D1060")
 				(pin "1")
 				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D340")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node

@@ -24,7 +24,8 @@ def regulator_33(c, ref, b, rail, en, pg, first=True):
         c.two("R%d" % (b + 1), R("4k7"), en, "GND")
         c.must_rest_low(en, "the supply is off until software wants it")
     c.two("R%d" % (b + 2), R("22k"), "NR_" + rail, "GND")          # 150 uA x 22 k = 3.30 V
-    c.two("C%d" % (b + 2), C("4u7", "0603"), "NR_" + rail, "GND")
+    # 1 uF: the rail is up from 10 to 90 % in some 10 ms. With 4.7 uF (until 2026-12-29) it took 46, and the station clock's buffer U1520 wants 0.1 to 20 ms (lmk1d1204.txt L514)
+    c.two("C%d" % (b + 2), C("1u", "0603"), "NR_" + rail, "GND")
     c.two("R%d" % (b + 3), R("162k"), rail, "FB_" + rail)          # power-good at 85 %, as the other rails' (blocks.a94)
     c.two("R%d" % (b + 4), R("12k4"), "FB_" + rail, "GND")
     if first:
@@ -292,6 +293,7 @@ def monitor(c):
     c.block = "radio"
     c.two("R1720", R("1k"), "TR_ANT_JACK", "ANT_CAL")              # the tone in, -26 dB, as R801
     c.two("C1720", C(SW_BLK), "TONE_ANT", "ANT_CAL")
+    c.two("R1719", R("100k"), "ANT_CAL", "GND")                    # an antenna open for DC charges its cable in dry wind: it leaks away here, as at the other two antenna jacks
     c.two("R1721", R("499R"), "TR_ANT_JACK", "MON_TAP")            # the transmitter's sample, -21 dB: -3 dBm of +18.5
     c.two("C1721", C(SW_BLK), "MON_TAP", "MON_LO")
     c.two("C1722", C(SW_BLK), "MON_LON", "GND")
