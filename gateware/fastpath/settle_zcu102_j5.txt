@@ -1,0 +1,55 @@
+part xczu9eg-ffvb1156-2-e
+triggers        the plain table: slow corner 4.630, fast corner 1.892
+triggers        the detectors:   slow corner none, fast corner none
+triggers         1 stages:      slow corner 4.589, fast corner 1.961
+triggers         2 stages:      slow corner 5.144, fast corner 2.231
+triggers         3 stages:      slow corner 5.405, fast corner 2.351
+triggers         4 stages:      slow corner 5.542, fast corner 2.415
+triggers         5 stages:      slow corner 5.920, fast corner 2.596
+triggers         6 stages:      slow corner 6.210, fast corner 2.727
+triggers         7 stages:      slow corner 6.475, fast corner 2.850
+triggers         8 stages:      slow corner 6.709, fast corner 2.955
+triggers         9 stages:      slow corner 6.906, fast corner 3.044
+triggers        10 stages:      slow corner 7.200, fast corner 3.179
+triggers        11 stages:      slow corner 7.602, fast corner 3.378
+triggers        12 stages:      slow corner 7.786, fast corner 3.462
+triggers        13 stages:      slow corner 8.153, fast corner 3.623
+triggers        14 stages:      slow corner 8.322, fast corner 3.705
+triggers        15 stages:      slow corner 8.474, fast corner 3.773
+triggers        16 stages:      slow corner 8.657, fast corner 3.851
+triggers        17 stages:      slow corner 8.716, fast corner 3.883
+triggers        18 stages:      slow corner 8.925, fast corner 3.978
+triggers        19 stages:      slow corner 9.000, fast corner 4.014
+triggers        20 stages:      slow corner 9.228, fast corner 4.111
+triggers        21 stages:      slow corner 9.679, fast corner 4.331
+triggers        22 stages:      slow corner 9.855, fast corner 4.420
+triggers        23 stages:      slow corner 10.082, fast corner 4.515
+triggers        24 stages:      slow corner 10.319, fast corner 4.616
+transmit pairs  the plain table: slow corner 4.613, fast corner 1.893
+transmit pairs  the detectors:   slow corner 4.245, fast corner 1.824
+transmit pairs   1 stages:      slow corner 4.625, fast corner 1.940
+transmit pairs   2 stages:      slow corner 5.179, fast corner 2.211
+transmit pairs   3 stages:      slow corner 5.441, fast corner 2.331
+transmit pairs   4 stages:      slow corner 5.578, fast corner 2.395
+transmit pairs   5 stages:      slow corner 5.955, fast corner 2.576
+transmit pairs   6 stages:      slow corner 6.245, fast corner 2.707
+transmit pairs   7 stages:      slow corner 6.510, fast corner 2.830
+transmit pairs   8 stages:      slow corner 6.744, fast corner 2.935
+transmit pairs   9 stages:      slow corner 6.941, fast corner 3.024
+transmit pairs  10 stages:      slow corner 7.235, fast corner 3.159
+transmit pairs  11 stages:      slow corner 7.638, fast corner 3.358
+transmit pairs  12 stages:      slow corner 7.821, fast corner 3.442
+transmit pairs  13 stages:      slow corner 8.188, fast corner 3.603
+transmit pairs  14 stages:      slow corner 8.358, fast corner 3.685
+transmit pairs  15 stages:      slow corner 8.509, fast corner 3.753
+transmit pairs  16 stages:      slow corner 8.692, fast corner 3.831
+transmit pairs  17 stages:      slow corner 8.751, fast corner 3.863
+transmit pairs  18 stages:      slow corner 8.960, fast corner 3.958
+transmit pairs  19 stages:      slow corner 9.035, fast corner 3.994
+transmit pairs  20 stages:      slow corner 9.263, fast corner 4.091
+transmit pairs  21 stages:      slow corner 9.715, fast corner 4.311
+transmit pairs  22 stages:      slow corner 9.890, fast corner 4.400
+transmit pairs  23 stages:      slow corner 10.117, fast corner 4.495
+transmit pairs  24 stages:      slow corner 10.355, fast corner 4.596
+max: input to output through the holding gate: 4.692
+min: input to output through the holding gate: 1.862

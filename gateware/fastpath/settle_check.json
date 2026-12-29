@@ -1,0 +1,287 @@
+{
+ "what": "simulated: gateware/fastpath/settle_check.py",
+ "gate_ps": 150,
+ "table_ps": 450,
+ "grids": {
+  "5x5 at 25 dB": {
+   "0": {
+    "messages": 1440,
+    "right": 509,
+    "another_pattern": 931,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     0.6,
+     0.61,
+     1.41
+    ],
+    "settled_for_ns": null
+   },
+   "5": {
+    "messages": 1440,
+    "right": 472,
+    "another_pattern": 769,
+    "nothing": 199,
+    "first_edge_to_answer_ns": [
+     1.05,
+     1.05,
+     1.05
+    ],
+    "settled_for_ns": 0.3
+   },
+   "7": {
+    "messages": 1440,
+    "right": 480,
+    "another_pattern": 828,
+    "nothing": 132,
+    "first_edge_to_answer_ns": [
+     1.35,
+     1.35,
+     1.35
+    ],
+    "settled_for_ns": 0.6
+   },
+   "9": {
+    "messages": 1440,
+    "right": 1303,
+    "another_pattern": 137,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.65,
+     1.65,
+     1.65
+    ],
+    "settled_for_ns": 0.9
+   },
+   "11": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.95,
+     1.95,
+     1.95
+    ],
+    "settled_for_ns": 1.2
+   },
+   "13": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "settled_for_ns": 1.5
+   },
+   "15": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.55,
+     2.55,
+     2.55
+    ],
+    "settled_for_ns": 1.8
+   }
+  },
+  "5x5 at 38 dB": {
+   "0": {
+    "messages": 1440,
+    "right": 622,
+    "another_pattern": 818,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     0.6,
+     0.66,
+     1.41
+    ],
+    "settled_for_ns": null
+   },
+   "5": {
+    "messages": 1440,
+    "right": 480,
+    "another_pattern": 715,
+    "nothing": 245,
+    "first_edge_to_answer_ns": [
+     1.05,
+     1.05,
+     1.05
+    ],
+    "settled_for_ns": 0.3
+   },
+   "7": {
+    "messages": 1440,
+    "right": 480,
+    "another_pattern": 772,
+    "nothing": 188,
+    "first_edge_to_answer_ns": [
+     1.35,
+     1.35,
+     1.35
+    ],
+    "settled_for_ns": 0.6
+   },
+   "9": {
+    "messages": 1440,
+    "right": 1434,
+    "another_pattern": 6,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.65,
+     1.65,
+     1.65
+    ],
+    "settled_for_ns": 0.9
+   },
+   "11": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.95,
+     1.95,
+     1.95
+    ],
+    "settled_for_ns": 1.2
+   },
+   "13": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "settled_for_ns": 1.5
+   },
+   "15": {
+    "messages": 1440,
+    "right": 1440,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.55,
+     2.55,
+     2.55
+    ],
+    "settled_for_ns": 1.8
+   }
+  },
+  "3x3 at 25 dB": {
+   "0": {
+    "messages": 480,
+    "right": 478,
+    "another_pattern": 2,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     0.6,
+     0.6,
+     0.96
+    ],
+    "settled_for_ns": null
+   },
+   "5": {
+    "messages": 480,
+    "right": 463,
+    "another_pattern": 1,
+    "nothing": 16,
+    "first_edge_to_answer_ns": [
+     1.05,
+     1.05,
+     1.05
+    ],
+    "settled_for_ns": 0.3
+   },
+   "7": {
+    "messages": 480,
+    "right": 480,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.35,
+     1.35,
+     1.35
+    ],
+    "settled_for_ns": 0.6
+   },
+   "9": {
+    "messages": 480,
+    "right": 480,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.65,
+     1.65,
+     1.65
+    ],
+    "settled_for_ns": 0.9
+   },
+   "11": {
+    "messages": 480,
+    "right": 480,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     1.95,
+     1.95,
+     1.95
+    ],
+    "settled_for_ns": 1.2
+   },
+   "13": {
+    "messages": 480,
+    "right": 480,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "settled_for_ns": 1.5
+   },
+   "15": {
+    "messages": 480,
+    "right": 480,
+    "another_pattern": 0,
+    "nothing": 0,
+    "first_edge_to_answer_ns": [
+     2.55,
+     2.55,
+     2.55
+    ],
+    "settled_for_ns": 1.8
+   }
+  }
+ },
+ "idle": {
+  "0": {
+   "snr_db": 17.0,
+   "us": 60,
+   "answers": 312
+  },
+  "9": {
+   "snr_db": 17.0,
+   "us": 60,
+   "answers": 7
+  },
+  "13": {
+   "snr_db": 17.0,
+   "us": 60,
+   "answers": 0
+  }
+ },
+ "ring_period_ps": {
+  "4": 1050.0,
+  "8": 1650.0,
+  "16": 2850.0
+ }
+}

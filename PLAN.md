@@ -379,7 +379,7 @@ pieces are in `docs/research/LATENCY_ESTIMATE.md`.
   generators and checkers, the capture buffer, the event engines, the Morse identification, their test benches.
 * **New:** the unary transmit mapper; the grid decoder with a settle strobe made from delay elements instead of
   clock periods (**needed on the 5 x 5 grid**: 1.6 ns with the idle 25 dB over the noise, 1.0 ns at 38 dB, for one wrong decision in 1e9, simulated;
-  the 3 x 3 can do without it while the comparators' paths match to 0.3 ns. `gateware/fastpath/fastpath.v` is a plain table and has none yet:
+  the 3 x 3 can do without it while the comparators' paths match to 0.3 ns. `gateware/fastpath/settle.v`, written and simulated after routing:
   `docs/research/FASTPATH_TIMING.md`); the sweep that calibrates each window (3.4); the ADC's capture and the equivalent-time store; the carrier loop, the level loop and the
   threshold tracker; the time stamps; the detector and trigger logic with its interlock and its two answer modes;
   the EEPROM writer.
