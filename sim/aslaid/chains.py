@@ -62,7 +62,7 @@ def plane_node(c):
 
 # name: (nets, [ports], reference ladder from the first port to the second: [("series"|"shunt", zf-maker)], loads)
 # a port "SMA:Jxxx.1" is the jack's launch; a load is (pad, Z(f)) for a pin that is no 50 ohm port
-AD8317_IN = lambda f: 1.0 / (1.0 / 1000.0 + 1j * 2 * math.pi * f * 0.5e-12)     # assumed: 1 kohm || 0.5 pF
+AD8317_IN = lambda f: 1.0 / (1.0 / 110.0 + 1j * 2 * math.pi * f * 0.05e-12)     # its sheet, at 5.8 GHz (rev. D, table 1); 1 kohm and 0.5 pF had been assumed
 SECTIONS = {
     "RX1 antenna jack to LNA": (
         ["RX_ANT", "RX_IN", "ST_LINE", "ST_SW"], ["SMA:J1350.1", "U810.2", "U780.4"],

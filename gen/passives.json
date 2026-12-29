@@ -478,7 +478,7 @@
   "library": "Basic",
   "stock": 1740122,
   "spec": "10pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-  "why": "Basic C0G ±5% (Prompt 27: Basic where good enough): the RF amplifiers' bias decoupling at the chokes' cold end, which a 39 nH choke isolates from the line; tolerance immaterial"
+  "why": "Basic C0G ±5% (Prompt 27: Basic where good enough): the power amplifier's bias decoupling at its choke's cold end, which a 33 nH choke isolates from the line; tolerance immaterial"
  },
  "L 33n 0603": {
   "lcsc": "C98073",
@@ -750,7 +750,7 @@
   "library": "Basic",
   "stock": 3572514,
   "spec": "1nF 50V X7R ±10% 0402",
-  "why": "X7R 50V >= 2 x 5 V; Basic. The inputs' AC termination (D+2): 1.6 ohm at 100 MHz, a 50 ns tail; no Basic C0G, and X7R's loss at 5 V does not matter there (added 2026-12-16)"
+  "why": "X7R 50V >= 2 x 5 V; Basic. The inputs' AC termination (D+2): 1.6 ohm at 100 MHz, a 50 ns tail; no Basic C0G, and X7R's loss at 5 V does not matter there (added 2026-12-16). Also at the cold ends of the gain blocks' chokes (2026-12-29, sim/aslaid/rail_loop.py), where its loss helps"
  },
  "R 255k 0402": {
   "lcsc": "C270623",

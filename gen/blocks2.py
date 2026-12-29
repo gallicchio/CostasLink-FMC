@@ -262,7 +262,7 @@ def tx(c):
 
 def ln_block(c, u, rf_in, rf_out, feed, b):
     """PMA3-83LN+ as its maker draws it (pma3_83ln.txt L165-L171, L208-L213): 18 nH from RF-IN to ground, the
-    bias through 39 nH to pin 8, 10 pF and 10 nF at the choke's supply end; the output block is the next stage's."""
+    bias through 39 nH to pin 8, at the choke's supply end 1 nF where the maker has 10 pF, and 10 nF; the output block is the next stage's."""
     c.add(u, lib.ic("pma3_83ln"), **{"RF-IN": rf_in, "RF-OUT & DC-IN": rf_out, "NC": None, "Ground": "GND"})
     # the "not connected" pads its maker's test board grounds (pma3_83ln.txt L179: all but 11 and 12), as there: the
     # S-parameters the chain model uses were measured that way (rev B, the CLAUDE_PCB.md audit, 2026-12-01)
@@ -272,7 +272,10 @@ def ln_block(c, u, rf_in, rf_out, feed, b):
     c.two("R%d" % b, R("0R", "0603"), feed, "BIAS_" + u)        # the feed, a place for a damping resistor
     c.filtered("BIAS_" + u, feed, drop=0.02)
     c.filtered(rf_out, "BIAS_" + u, drop=0.02)                 # the pin's supply arrives through the choke
-    c.two("C%d" % b, C("10p"), "BIAS_" + u, "GND")
+    # Not the maker's 10 pF (2026-12-29): here the 10 nF is 10 mm of strip away, and 10 pF resonates with that strip near 800 MHz. The
+    # choke's cold end is then not cold, and the receiver's two amplifiers, which share a rail, are not stable into every antenna
+    # (mu 0 to 0.3 from 755 to 915 MHz). With 1 nF the pair is as stable as on two perfect rails: sim/aslaid/rail_loop.py, a gate.
+    c.two("C%d" % b, C("1n"), "BIAS_" + u, "GND")
     c.two("C%d" % (b + 1), C("10n"), "BIAS_" + u, "GND")
     c.two("C%d" % (b + 2), C("4u7", "0603"), feed, "GND")
 

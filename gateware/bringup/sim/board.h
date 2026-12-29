@@ -628,7 +628,7 @@ struct Board {
     double ref_in = 0; bool ref_loop = false;                 // Hz at REF IN; a cable from REF OUT to REF IN
     double level_dbm(double lin) { return lin > 1e-12 ? 20 * std::log10(lin) : -100; }
     // the transmitter: the pattern on the pairs gives I and Q in -1..1; a full axis is +17 dBm, both +20, at 0 dB of attenuation
-    std::complex<double> tx_iq = 0; bool tx_on = false, st_path = false; double tx_dbm = -100, rx_dbm = -100, far_dbm = -200, far_hz = 0, sim_phase = 0.7;
+    std::complex<double> tx_iq = 0; bool tx_on = false, st_path = false; double tx_dbm = -100, rx_dbm = -100, far_dbm = -200, far_hz = 0, sim_phase = 0.7, howl_dbm = -200;
     double t_pg = 0, v_int = 0, vco_slew = 0, vc_f = 1.65, ppm_vcxo = 3.0, ppm_tcxo = -1.5, f_tx = 0, f_lo = 0, f_vcxo = 25e6, amp = 0; double kv_ppm = 78.8;
     void analog_slow(double) {
         if (has("Y1510") && !(v_at(P("Y1510", "VDD")) > 2)) si_wakes();
@@ -716,7 +716,8 @@ struct Board {
         if (tx_on) for (int k : {0, 2}) if (std::fabs((bb[k] + bb[k + 1]) / 2 - 0.5) > 0.09) note("the modulator's bias is not 0.5 V");
         double a = std::abs(tx_iq); bool pa = V(n_pa) > 7.5; int v1 = has("U780") && in(n_v1, 3.3), v2 = has("U780") && in(n_v2, 3.3);
         tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
-        tx_det = v1 && !v2 ? tx_dbm - 20 : -100; st_path = v2 && !v1 && tx_on;
+        tx_det = v1 && !v2 ? tx_dbm - 29 + tap("TX_OUT", "TX_TAP") : -100;      // 22 to 32 dB, the same script
+        st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");
         bool j[2][2]; int nj = 0;                             // U1680 before R801: the self-test line or the tone; U1683 behind the tone's pad: to U1680 or to the ANT jack
         for (const char *r : {"U1680", "U1683"}) {
@@ -730,9 +731,10 @@ struct Board {
         bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1;        // the modulator may stay on in a receive slot, its baseband at zero (TX_ENABLE high, TX_ON low); the switch's closed port bears 24 dBm at 105 C
         if (tone_ant && tr_tx == 0 && tr_cable > 1) tone_hz = comb;      // in at the ANT jack, through the switch at receive and the cable from its RX jack to RX IN: 1 kohm into the line, as at R801
         monitor();
-        double st_lvl = st_path ? tx_dbm - 63 + st_loss : -200;      // the tap and R801 into the receiver's input: -62 to -66 dB, est.
-        rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 38 + g_rx - (arx ? arx->db : 0) : -100;
-        amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss + 8) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
+        double st_lvl = st_path ? tx_dbm - 50 + st_loss : -200;      // the tap, the two switches and R801 into the receiver's input: 41 to 54 dB, computed on the copper as laid (sim/aslaid/selftest_path.py)
+        rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 11.5 + tap("RX_G_PAD", "RXDET_TAP") + g_rx - (arx ? arx->db : 0) : -100;      // the line at its tap stands 37.4 dB over the jack, the detector 26 dB under the line
+        if (V(net("5V0_RX")) > 4 && (!arx || arx->db < 10)) rx_det = std::max(rx_det, howl_dbm);      // the two amplifiers oscillating through their shared supply: only with little attenuation between them
+        amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss - 2) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle
         // an open IN- is held high by the chip's own 150 k, and the output stays low (LMG1025, 6.3.1)
         for (auto &q : pulses) { double w = V(q.vdd); out(q.o, w < 4 ? Z : (v_at(q.ip) > 2.6 && !at[(size_t)q.im].empty() && v_at(q.im) < 1.0) ? HIGH : LOW, w); }
         moved = false;
@@ -764,17 +766,18 @@ struct Board {
         double n = rx && rx->f > 0 ? rx->f / std::max(1.0, fref_rx) : 0; double lo = n * (rx_vcxo ? f_vcxo : fref_rx), car = st_path ? f_tx : far_hz;
         carrier_seen = f_lo > 0 && car > 0 && std::fabs(car - lo) < 300e6;
         th = std::remainder(th + 2 * M_PI * (carrier_seen ? car - lo : 0) * dt, 2 * M_PI);
-        // the calibration tone: the comb's line nearest to the LO, -80 dBm at the receiver's input (computed, docs/REVC_PLAN.md)
+        // the calibration tone: the comb's line nearest to the LO, -86 dBm at the receiver's input (computed, docs/REVC_PLAN.md: -84 and -85 at 50 % duty, -86 and -88 at the gate's typical 49 %)
         double comb_f = tone_hz > 0 && f_lo > 0 ? std::round(lo / tone_hz) * tone_hz - lo : 1e12;
         th_tone = std::remainder(th_tone + (std::fabs(comb_f) < 300e6 ? 2 * M_PI * comb_f * dt : 0), 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
-        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-80 - rx_dbm) / 20) * std::polar(1.0, th_tone); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
+        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-86 - rx_dbm) / 20) * std::polar(1.0, th_tone); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
         double noise = f_lo > 0 ? amp * std::pow(10, (NOISE_DBM - rx_dbm) / 20) * std::sqrt(0.5) : 0;      // on each axis, as the chain's gain makes it
         noise = std::min(noise, 0.2);
         hiss[0] = noise * bell(dice); hiss[1] = noise * bell(dice); iamp = z.real() + 0.003 + hiss[0]; qamp = z.imag() - 0.002 + hiss[1];     // the arms' offsets, for the program to find
     }
     std::map<std::string, int> amps; std::vector<std::array<int, 3>> diffs; double st_loss = 0, pad_loss = 0, r_int = 49.9e3, r_zero = 1200; int n_rfa[2][2] = {{0}}, n_im = 0, n_ip = 0, n_vcana = 0, n_com = 0, n_no = 0, n_nc = 0, n_vrefvc = 0;
     bool pa_bias() { double v = v_at(P("U770", "Iadj")); return v > 1.4 && v <= 2.05; }           // PMA3-83MP+: drawn for 1.7 V there, 2.0 V at most
+    double tap(const char *a, const char *b) { return 20 * std::log10(1050 / (50 + between(net(a), net(b)))); }      // dB against the 1 kohm that belongs there
     double gain(const char *r) { return level(amps[r]) > 4 ? 0 : -30; }                          // dB lost when an amplifier's supply does not come through its choke
     double carrier(int k) { int n = 0; for (int j = 0; j < 2; j++) n += level(n_rfa[k][j]) > 3; return n == 2 ? 0 : n ? -6 : -60; }      // a synthesizer's output legs, pulled up by their coils
     // the jacks: a source or a cable, two 24.9 ohm with the comparator at the tap between them, the switch to ground, the switch to the neighbour (a pair's 100 ohm)

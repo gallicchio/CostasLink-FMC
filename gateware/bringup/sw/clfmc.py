@@ -50,7 +50,10 @@ VMID = 2.402                                                                    
 # channel 3 reads 15.1 V at the converter's end: more than that is a broken divider (R1226, R1227), not a voltage
 RAILS = {3: ("12V_BUS", 6.1, 10.0, 15.05), 4: ("5V0_A", 3.0, 4.95, 5.25), 5: ("3V3_CMP", 2.0, 3.20, 3.40), 6: ("5V0_RX", 3.0, 4.88, 5.08), 7: ("5V0_TX", 3.0, 4.88, 5.08)}
 VREF = 2.475
-PAD_DB = 3.0                                                                      # R836 to R838, between the detector's tap and the demodulator
+DET_DB = 25.0                                                                     # the demodulator's power over what the receive detector reads (15 dBm less 22 mV per dB): 18 to 22 dB computed on the copper as laid (1 kohm into 51 ohm, the 3 dB
+                                                                                  # pad), 3 more for the detector's own spread. selftest() measures it against the converter and puts its own number here
+TONE_LEAST = 2e-4                                                                 # of full scale: -92 dBm at the receiver and the chain at its weakest; -84 to -88 dBm is expected (docs/BRINGUP.md, 5)
+FULL_DBM = 7.4                                                                    # at the demodulator, for a beat that just fills the converter (sim/circuit/rx_levels.py)
 CMP_SAFE_DBM = 6.0                                                                # at the demodulator. A full-size grid peaks at +5 dBm there; a leg of an arm passes the TLV3801's 3.6 V at about +7 (sim/circuit/NOTES.md, 2)
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 SUDO = "CLFMC_SUDO"                                                               # the environment variable with the password that sudo on the carrier asks for, if it asks
@@ -146,6 +149,7 @@ class Module:
         self.port = [7, 0]                                                        # U1202: the select, REF IN's and IN0-2's terminations; IN4-6's and the pairs'
         self.fan = 1
         self.offset = 0
+        self.det_db = DET_DB
         self.att_rx = 31.75                                                       # as U820 wakes
         self.side = 1                                                             # the beat is the transmitter less the receiver's own carrier
         self.kv_sign = 1                                                          # the VCXO Y610 goes up with its control
@@ -330,7 +334,7 @@ class Module:
         if not 0 <= code <= 127:
             raise ValueError("0 to 31.75 dB")
         if which == "rx" and db < self.att_rx:                                    # every step down: the comparators' inputs pass their 3.6 V before the demodulator is at risk (docs/BRINGUP.md section 3)
-            there = 15 - self.telemetry([1])[1] / 0.022 + self.att_rx - db - PAD_DB          # the detector's tap stands before the 3 dB pad, the demodulator after it
+            there = 15 - self.telemetry([1])[1] / 0.022 + self.det_db + self.att_rx - db
             if there > CMP_SAFE_DBM:
                 raise Fault("the receive attenuator stays at %g dB: with %g the demodulator would get about %+.0f dBm, and the window comparators' inputs more than their 3.6 V" % (self.att_rx, db, there))
         self.spi(which + "_att", 8, int("{:08b}".format(code)[::-1], 2), frame=False)
@@ -477,6 +481,21 @@ class Module:
         a, b, c = (abs(s[(k + j) % n]) for j in (-1, 0, 1))
         d = (c - a) / (2 * b - a - c) / 2 if 2 * b > a + c else 0.0
         return (((k + n // 2) % n - n // 2) + d) * 80e6 / 2 ** log2 / n, float(b), m
+
+    def faint(self, hz):
+        """The amplitude of a line of known frequency, down to -80 dB of full scale. The calibration tone moves the converter by a tenth of one of the eight-bit steps that reach the connector, and the
+        receiver's own noise by as little, so one record shows it many times too small or too large by where the arms' offsets happen to stand. The converter adds a number to its fourteen bits
+        before the lower six are dropped (its register 0x10): eight records an eighth of a step apart, and their mean is the line's true size."""
+        import numpy as np
+        got = []
+        for k in range(8):
+            self.adc_w(5, 3), self.adc_w(0x10, (8 * k - 32) & 255), self.adc_w(0xFF, 1)
+            self.wait(1)
+            z = self.capture(5)
+            n = np.arange(len(z))
+            got.append(abs(((z - z.mean()) * np.hanning(len(z)) * np.exp(-2j * np.pi * hz * 32 / 80e6 * n)).sum()) * 2 / len(z))
+        self.adc_w(0x10, 0), self.adc_w(0xFF, 1)
+        return float(np.mean(got))
 
     # ---- the steps
     def step(self, name, got, want, ok, look):
@@ -694,6 +713,13 @@ class Module:
         t = self.telemetry([2, 8, 9, 10])
         self.step("8V0_PA", "%.2f V" % (t[8] * 4), "7.6 to 8.4 V", 7.6 < t[8] * 4 < 8.4, "U210, PA_EN")
         quiet = 15 - t[2] / 0.022
+        alone = []                                                                # nothing is sent: only an oscillation of the receiver's own amplifiers puts power on its detector (sim/aslaid/rail_loop.py)
+        for db in (0.0, 31.75):
+            self.attenuator("rx", db)
+            self.wait(2)
+            alone.append(15 - self.telemetry([1])[1] / 0.022)
+        self.step("the receiver alone, 0 and 31.75 dB", "%.0f, %.0f dBm at its detector" % tuple(alone), "both under -30", max(alone) < -30,
+                  "the receiver's amplifiers oscillate, or a signal comes in at RX IN: 50 ohm there, and look again. C810 and C830 are 1 nF; R810 and R830 can be 4.7 ohm")
         self.transmit(True)
         self.wait(2)
         lv = []
@@ -721,7 +747,8 @@ class Module:
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
         self.say("the receiver hears it")
-        for db in (20.0, 10.0, 0.0):
+        for db, less in ((20.0, 5.0), (10.0, 5.0), (0.0, 5.0), (0.0, 0.0)):         # the path loses 41 to 54 dB from jack to jack, by the frequency and the resistors' own capacitance (computed on the copper)
+            self.attenuator("tx", less)
             self.attenuator("rx", db)
             self.wait(1)
             f0, a0, _ = self.beat()
@@ -729,6 +756,9 @@ class Module:
                 break
         look = "the self-test path (U780, R801 to R803), the receiver's amplifiers and their chokes, the attenuator U820, the demodulator U850, the synthesizers' output coils"
         self.step("the beat", "%.1f kHz, %.2f of full scale" % (f0 / 1e3, a0), "under 700 kHz, over 0.1", abs(f0) < 700e3 and a0 > 0.1, look)
+        tap = FULL_DBM + 20 * math.log10(a0) - 15 + self.telemetry([1])[1] / 0.022
+        self.step("the receive detector under the demodulator", "%.1f dB" % tap, "12 to 30 dB", 12 < tap < 30, "RXDET_V, telemetry channel 1; its tap R835 (1 kohm) into R840 (51 ohm), C835, U840")
+        self.det_db = tap                                                         # from here the attenuator's guard knows its detector
         # Eight of the converter's fourteen bits reach the connector: a beat that stands still sits on one code. So the transmitter goes 100 kHz further away for this.
         self.synth("tx", mhz + math.copysign(0.1, f0) * self.side)
         self.wait(5)
@@ -1183,13 +1213,20 @@ class Module:
             else:
                 self.tone(False)
             self.wait(5)
-            f, a, _ = self.beat(5)
-            got.append(a if abs(abs(f) - want) < 300 else 0.0)
+            got.append(self.faint(want))
             if what == "on":
                 good = self.pins16(E4) & PG_TONE
-        self.say("  (the tone's line: %s of full scale)" % " ".join("%.4f" % a for a in got))
-        self.step("the tone at the receiver: off, on, CAL_ON low, armed for ANT", " ".join("%d" % (a > 1e-3) for a in got) + ", 3V3_TONE %s" % ("good" if good else "bad"), "0 1 0 0 0, good", [a > 1e-3 for a in got] == [0, 1, 0, 0, 0] and bool(good),
+        seen = [a > TONE_LEAST and a > 0.2 * max(got) for a in got]
+        self.say("  (the tone's line: %s dB of full scale)" % " ".join("%.0f" % (20 * math.log10(a + 1e-9)) for a in got))
+        self.step("the tone at the receiver: off, on, CAL_ON low, armed for ANT", " ".join("%d" % x for x in seen) + ", 3V3_TONE %s" % ("good" if good else "bad"), "0 1 0 0 0, good", seen == [0, 1, 0, 0, 0] and bool(good),
                   "U1660, the gate U1670, the switches U1683 and U1680, the gates U1681, U1682, U1684, CAL_ON at the connector's G19, CAL_RX_ARM")
+        self.tone(True, "rx")                                                     # its two lines: with the clock's duty cycle near 47.6 % one of them is gone (docs/BRINGUP.md, 5)
+        lines = [got[1], self.faint((5250.0 - self.synth("rx", 5249.8, 125.0)) * 1e6)]
+        self.tone(False)
+        self.synth("rx", 5749.8, 125.0)
+        lines = [20 * math.log10(a + 1e-9) + FULL_DBM - 32 for a in lines]
+        self.step("the tone's lines at 5750 and 5250 MHz", "%.0f, %.0f dBm at RX IN" % tuple(lines), "-95 to -75 both", all(-95 < x < -75 for x in lines),
+                  "the duty cycle of the 250 MHz at U1670: with one line missing use the even ones, 5000, 5500 and 6000 MHz, for the pair of carriers")
         plug("set tr_cable 1")
         self.synth("tx", 5750.0, 125.0)
         self.attenuator("tx", 0)
@@ -1216,9 +1253,9 @@ class Module:
         for on in (False, True, False):
             self.tone(on, "ant")
             self.wait(5)
-            f, a, _ = self.beat(5)
-            got.append(a if abs(abs(f) - want) < 300 else 0.0)
-        self.step("the tone in at ANT, through the switch: off, on, off", " ".join("%d" % (a > 1e-3) for a in got), "0 1 0", [a > 1e-3 for a in got] == [0, 1, 0],
+            got.append(self.faint(want))
+        seen = [a > TONE_LEAST and a > 0.2 * max(got) for a in got]
+        self.step("the tone in at ANT, through the switch: off, on, off", " ".join("%d" % x for x in seen), "0 1 0", seen == [0, 1, 0],
                   "CAL_ANT_ARM at U1204, U1684, U1683, R1720, C1720; the switch U1615 at receive; the second cable")
         self.attenuator("tx", 31.75), self.attenuator("rx", 31.75)
         plug("set tr_cable 0")

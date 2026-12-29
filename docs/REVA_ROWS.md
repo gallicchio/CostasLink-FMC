@@ -106,7 +106,7 @@ or **firmware** (rev B's hardware gives what it needs; the code is to write) · 
 | 50 | the antenna switch block's loss and leak | two antennas, no T/R switch | architecture |
 | 51 | TX ANT's match | end launches by 3D field solve (23 dB return loss); the as-laid chain | done |
 | 52 | the monitor couplers unmeasured | a resistive 1 k pick-off of known factor | done |
-| 53 | out of band the chain collapses when driven | both gain blocks unconditionally stable in every one of the makers' files (each supply, -45/25/85 C): mu 1.22 or more over 3-6 GHz, over 1 from 20 MHz to 20 GHz (`sim/aslaid/stability.py`); the stages joined only by passive parts | done |
+| 53 | out of band the chain collapses when driven | both gain blocks unconditionally stable in every one of the makers' files (each supply, -45/25/85 C): mu 1.22 or more over 3-6 GHz, over 1 from 20 MHz to 20 GHz (`sim/aslaid/stability.py`); the stages joined only by passive parts. **Corrected 2026-12-29:** the two receive stages are also joined through the rail that feeds them, and with 10 pF at their chokes the pair was not stable near 800 MHz (computed, `docs/DESIGN_NOTES.md` 19.21); 1 nF there cures it, and `sim/aslaid/rail_loop.py` is a gate | done, twice |
 | 54 | the board's leaks have no requirement | DESIGN_NOTES 19.3: TX OUT to RX IN at least 100 dB at 500 MHz apart; muted, under -88 dBm at RX ANT at every carrier 4.9-6.0 GHz | done (a number); bench |
 | 55 | a fast quiet TX mute | two antennas; the modulator's DSOP and the PA's enable; the baseband null | partly; bench |
 | 56 | a held loop moves | the DAC holds the VCXO | architecture |

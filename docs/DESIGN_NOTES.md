@@ -566,7 +566,7 @@ each line kept or changed for a stated reason (`gen/passives.json`'s "why" for e
 
 | line | was | now | why it is good enough |
 |---|---|---|---|
-| 10 pF 0402 (4, the RF amplifiers' bias decoupling) | Murata C0G ±1% | Basic C32949, C0G ±5% | at the chokes' cold end, which a 39 nH choke isolates from the line |
+| 10 pF 0402 (4, the RF amplifiers' bias decoupling) | Murata C0G ±1% | Basic C32949, C0G ±5% | at the chokes' cold end, which a 39 nH choke isolates from the line. **Since 2026-12-29 at the power amplifier only; the other three are 1 nF (19.21)** |
 | 47 pF 0402 (3, self-test and detector taps) | Murata C0G ±1% | Basic C1567, C0G ±5% | DC blocks behind 1 kohm or into the detector's 51 ohm; past self-resonance both makers' 0402s are about 0.35 nH |
 | 2.2 pF 0402 (2, the demodulator's baseband outputs) | ±0.05 pF | Preferred C1559, ±0.25 pF | a pole near 1.4 GHz, far above the 250 MHz arms |
 | 4.7 pF 0402 (2, the fast ADC's input) | ±0.05 pF | Preferred C1569, ±0.25 pF | baseband (no longer fitted: 1.5 pF there since 2026-11-26, section 13) |
@@ -2809,3 +2809,54 @@ second. Guessed: 2 pF in the modulator's pin, 0.1 pF across an 0402, the demodul
 chip part without paste.
 
 **Rev B's frozen files** have the four places empty. If rev B is ever built, 0.5 pF goes on by hand (0402, beside U860 and U870).
+
+### 19.21 The receiver's two amplifiers share a rail, and could have oscillated through it (2026-12-29)
+
+**What was wrong.** Each PMA3-83LN+ is stable into any passive load, by its maker's own files (`sim/aslaid/stability.py`), and row 53 of `docs/REVA_ROWS.md` had concluded from
+that that the pair is too. But the pair has one more path: U830's output, its choke, its bias strip, the 5.5 V rail, U810's bias strip and choke, and so U830's input again. On
+the maker's test board the choke's cold end has 10 pF and 10 nF side by side. Here the 10 pF stands at the choke and the 10 nF 10 mm further on, on the back. The 10 pF
+and that strip's inductance are a parallel resonance near 800 MHz. There the choke's cold end is not cold, and each amplifier still has 21 dB.
+
+**What it would have done.** `sim/aslaid/rail_loop.py` meshes the two bias strips and the rail from the board's own copper on In4 and takes the pair as one two-port:
+
+| computed, the maker's six files | least mu | where it is under 1 |
+|---|---|---|
+| two rails of no impedance | 1.035, at 100 MHz | nowhere |
+| **10 pF at the chokes, as rev B and rev C were until now** | **-0.22 to 0.28** | **755 to 915 MHz** |
+| 10 pF, and 4.7 ohm in R810 and R830 | 0.37 | 765 to 780 MHz |
+| 100 pF | 0.25 (hot, 6 V: -0.38) | near 290 MHz |
+| **1 nF, fitted now** | **1.037** | **nowhere** |
+
+Under 1 means that some passive antenna or load makes the pair oscillate; at zero and below, one near 50 ohm is enough. An antenna for 5 to 6 GHz, or a jack with nothing on it, can be anything at 800 MHz.
+A second count (Nyquist's, of the loop through the rail) says when it really starts: with 50 ohm on the antenna's side and nominal parts it does not; with the maker's 85 C file and a capacitive antenna, or 0.8 nH more in each 10 nF, it does. So some boards would have worked on some days.
+
+**What was done.** C810, C830 and, to have one value for one job, the transmitter's C760 are 1 nF (C1523, on the board already). At 5.8 GHz nothing changes: a 0402 is an inductor there whatever its value.
+The check is a gate of `tools/final_checks.py`, and plants the 10 pF at each run to see that it would find it.
+
+**How far this can be trusted.** The strips' inductance, the vias and the capacitors' 0.2 nH of ground are closed forms, good to perhaps 30 %. The fault survives planes at 0.10 and 0.25 mm in place of 0.16, and so does the cure. Not in it:
+the coupling between strips that run side by side, and what goes through the air, which the missing shield cans would have stopped. **On the first board** the bring-up program asks the receive detector with nothing sent (`clfmc.py selftest`, "the receiver alone"): an oscillation puts +10 to +18 dBm on its line, a quiet receiver less than the
+detector can see. It does so with whatever hangs on RX IN: do it with the jack open, shorted and on its antenna. A loop of wire over U830 and a spectrum analyzer from 100 MHz to 2 GHz see a weaker one.
+
+**Rev B's frozen files** have the 10 pF. If rev B is ever built, 1 nF goes on by hand in place of C810 and C830.
+
+### 19.22 Three taps on 50 ohm lines, and a guard that would not have guarded (2026-12-29)
+
+The receive attenuator's guard (19.19's rule, in `clfmc.py`) reads the receive detector and refuses to open the attenuator when the comparators' inputs would pass their rating. It took the detector's reading for the
+level of the line. The detector hangs on that line by 1 kohm into 51 ohm, so it reads far less, and **on a real board the guard would have let some 20 dB too much through.** Its test passed, because the simulated board had
+the same mistake in it. The simulated board had two more, 10 dB in the self-test's way and 10 dB the other way in the demodulator, which hid each other at the converter.
+
+`sim/aslaid/selftest_path.py` now computes the three taps on the copper as laid, at 5.0 to 6.0 GHz and with 0.02 to 0.05 pF across the 1 kohm resistors (what an 0402 has; at 5.3 GHz 0.03 pF passes as much as the 1 kohm):
+
+| | dB |
+|---|---|
+| the receive detector, under the demodulator's own power | 18 to 22 |
+| the transmit detector, under the TX jack | 22 to 32 |
+| the self-test's way, TX jack to RX jack | 41 to 54 |
+
+- The guard starts from 25 dB, on the safe side, and the self-test then **measures** the figure on the board at hand, from a beat that the converter and the detector both see. A tap outside 12 to 30 dB stops the program.
+- With the levels right, the acceptance run's look for the calibration tone failed on a good board: -84 to -88 dBm at the receiver moves the converter by about a tenth of one of the eight-bit steps that reach the connector, and
+  the limit stood above that. The program now takes the line's size from eight records, each with the converter's own offset register an eighth of a step further on. The mean is true to 0.2 % on the simulated board, with the
+  tone at 60 dB and nothing at 100 dB under full scale. Both lines, 5.25 and 5.75 GHz, are measured: the check that `docs/BRINGUP.md` asks of every board.
+- **The lesson:** a program and the model it is tested on must not take a number from the same head. Each level in the model now names the script that computed it.
+
+Computed and simulated; no board exists.

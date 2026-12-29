@@ -591,7 +591,8 @@ def t_monitor():
 
 def t_strong_signal():
     """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the window comparators' inputs and the demodulator. At -31 dBm it opens it
-    (+4 dBm at this model's demodulator, a full-size grid's peak); at -25 dBm it stops at 10 dB; at -15 dBm at 20 dB."""
+    (+2 dBm at this model's demodulator); at -25 dBm it stops at 10 dB; at -15 dBm at 20 dB. The detector stands some 21 dB under the demodulator: until 2026-12-29 the program and this model
+    both took it for the line itself, so the test passed and the guard would have let 20 dB too much through."""
     b = Bench()
     b.m.check()
     b.m.attenuator("rx", 31.75)
@@ -616,6 +617,19 @@ def t_strong_signal():
         b.m.attenuator("rx", 20)
         return
     raise AssertionError("opened")
+
+
+def t_howl():
+    """The receiver's two amplifiers oscillate through their shared supply (10 pF in place of the 1 nF at their chokes: sim/aslaid/rail_loop.py), some +10 to +18 dBm on the line: the self-test
+    stops there, before anything is sent. The same board without it goes on past that step (selftest)."""
+    b = Bench()
+    b.sim("set howl_dbm -12")
+    try:
+        b.m.selftest()
+    except clfmc.Fault as e:
+        assert "the receiver alone" in str(e), e
+        return
+    raise AssertionError("not seen")
 
 
 def t_stuck_bus():

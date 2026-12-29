@@ -14,7 +14,18 @@ C1616, C1617 and C1618 at both ends, R1720 and R1721 at the line's end.
 Return loss in dB into the coax as meshed (48.3 to 48.5 ohm). Into 50 ohm at the port's plane the worst are 21.9, 21.6 and 18.7. The copper and laminate have no loss in the model.
 
 - **Without the cuts the ANT line had about 13.5 dB**, short of the gate: the solid ground under those pads is the main cause in the model. TX IN and RX OUT were not solved without them.
-- One mesh (0.09 mm at the chips' pads, 0.15 mm elsewhere). `ant_fine`, the same line on a finer one, and `whole`, the leak between the jacks, are running (2026-12-28, 23:00).
+- **A finer mesh gives the same**: the ANT line again with 6.3 million cells returns 21.5 dB at the worst instead of 21.4 (`ant_fine`, 2026-12-29).
+- **The copper leaks less than the switch does.** All three lines in one model (`whole`, 10.1 million cells), the TX jack driven, the worst of 4.9 to 6.0 GHz:
+
+| from the TX jack to | dB |
+|---|---|
+| the ANT jack | -56.4 |
+| the RX jack | -59.9 |
+| the switch's own RX pad | -64.2 |
+| the switch's own ANT pad | -62.1 |
+| the monitor's mixer, the tone's switch | -58.2, -72.6 |
+
+The switch itself leaks -51 dB (typical, its data sheet). Were the two to add in step, TX to RX would be -48 dB. This run's energy had fallen by 27 dB when it was cut off, so these are good to 1 or 2 dB; the shield, the lids of the parts and what stands over the board are not in it.
 
 What follows is how the ANT line's fault was found, on the board before the cuts.
 
@@ -80,7 +91,7 @@ The In1 to In6 voids and the In1 strip (0.30 to 0.55 mm from the edge) are those
 
 ## What not to conclude
 
-- Nothing about isolation. What the copper leaks from the TX jack to the RX jack is still unknown; the switch's 51 dB (typical, 4 to 6 GHz, data sheet table 1) is the part's alone.
+- Not that the board isolates by 60 dB: the switch's 51 dB (typical, 4 to 6 GHz, data sheet table 1) comes first, and only the TX jack was driven.
 - Not that the link would have failed. 13.4 dB of return loss is 0.2 dB of mismatch loss, and the real switch is not the 50 ohm assumed here (18 dB typical return loss, on state, same table).
 
 ## To run it again

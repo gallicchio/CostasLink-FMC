@@ -213,6 +213,14 @@ class UF:
             self.p[b] = a
 
 
+def to_outline(p, poly):
+    """mm from a point to a polygon's outline"""
+    a = np.asarray(poly, float)[:, :2]
+    d = np.roll(a, -1, 0) - a
+    t = np.clip(((p - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0, 1)
+    return float(np.hypot(*(a + t[:, None] * d - p).T).min())
+
+
 def extract(c, nets, skip_parts=(), supply_node=None, log=None, sample=0.1, ideal=(), no_padcap=False):
     """add the copper of `nets` to circuit c.  supply_node(net, x, y) -> node name for a part's pad on a
     supply net (or None to skip the part).  Returns a dict: node names of each pad, the lines (for reports),
@@ -273,7 +281,8 @@ def extract(c, nets, skip_parts=(), supply_node=None, log=None, sample=0.1, idea
         padpoly.append((p, G.pad_poly(p), nm))
         for (l, x, y, w) in ends:
             if (l in p["layers"] or p["drill"] > 0) and (G.inside(np.array([[x, y]]), [padpoly[-1][1]])[0]
-                                                         or math.dist((x, y), (p["x"], p["y"])) < 0.02):
+                                                         or math.dist((x, y), (p["x"], p["y"])) < 0.02
+                                                         or to_outline((x, y), padpoly[-1][1]) < w / 2 - 0.02):      # its round cap lies on the pad (INJ_LINE at C1680, 2026-12-29)
                 uf.u(nm, key(l, x, y))
     # pads of one part number joined (an exposed pad in pieces, an SMA's four legs) are one node already by net
     viainfo = []

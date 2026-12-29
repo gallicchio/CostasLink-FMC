@@ -1,0 +1,161 @@
+{
+ "what": "sim/aslaid/rail_loop.py; computed, nothing measured",
+ "as_built": {
+  "C810": "10p",
+  "C830": "10p",
+  "_5V_Minus45DegC": {
+   "mu": 0.28,
+   "MHz": 778,
+   "under_1_MHz": [
+    758,
+    915
+   ]
+  },
+  "_5V_Plus25DegC": {
+   "mu": -0.0,
+   "MHz": 778,
+   "under_1_MHz": [
+    758,
+    912
+   ]
+  },
+  "_5V_Plus85DegC": {
+   "mu": -0.129,
+   "MHz": 778,
+   "under_1_MHz": [
+    758,
+    912
+   ]
+  },
+  "_6V_Minus45DegC": {
+   "mu": 0.2,
+   "MHz": 778,
+   "under_1_MHz": [
+    754,
+    918
+   ]
+  },
+  "_6V_Plus25DegC": {
+   "mu": -0.064,
+   "MHz": 778,
+   "under_1_MHz": [
+    754,
+    915
+   ]
+  },
+  "_6V_Plus85DegC": {
+   "mu": -0.224,
+   "MHz": 778,
+   "under_1_MHz": [
+    754,
+    915
+   ]
+  }
+ },
+ "study": {
+  "two rails of no impedance": {
+   "mu": 1.035,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "10p at the choke, 0 ohm in the feed": {
+   "mu": -0.002,
+   "MHz": 777,
+   "under_1_MHz": [
+    757,
+    908
+   ]
+  },
+  "10p at the choke, 0 ohm in the feed, hot, 6 V": {
+   "mu": -0.222,
+   "MHz": 777,
+   "under_1_MHz": [
+    757,
+    914
+   ]
+  },
+  "10p at the choke, 4.7 ohm in the feed": {
+   "mu": 0.373,
+   "MHz": 777,
+   "under_1_MHz": [
+    764,
+    777
+   ]
+  },
+  "100p at the choke, 0 ohm in the feed": {
+   "mu": 0.245,
+   "MHz": 289,
+   "under_1_MHz": [
+    289,
+    289
+   ]
+  },
+  "100p at the choke, 0 ohm in the feed, hot, 6 V": {
+   "mu": -0.376,
+   "MHz": 289,
+   "under_1_MHz": [
+    289,
+    289
+   ]
+  },
+  "100p at the choke, 4.7 ohm in the feed": {
+   "mu": 1.035,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "1n at the choke, 0 ohm in the feed": {
+   "mu": 1.037,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "1n at the choke, 0 ohm in the feed, hot, 6 V": {
+   "mu": 1.041,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "1n at the choke, 4.7 ohm in the feed": {
+   "mu": 1.036,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "10p, 0.8 nH more at each 10 nF": {
+   "mu": -0.537,
+   "MHz": 692,
+   "under_1_MHz": [
+    672,
+    862
+   ]
+  },
+  "1n, 0.8 nH more at each 10 nF": {
+   "mu": 1.035,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "10p, planes at 0.10 mm": {
+   "mu": 0.423,
+   "MHz": 764,
+   "under_1_MHz": [
+    757,
+    940
+   ]
+  },
+  "1n, planes at 0.10 mm": {
+   "mu": 1.037,
+   "MHz": 100,
+   "under_1_MHz": null
+  },
+  "10p, planes at 0.25 mm": {
+   "mu": -0.182,
+   "MHz": 744,
+   "under_1_MHz": [
+    731,
+    855
+   ]
+  },
+  "1n, planes at 0.25 mm": {
+   "mu": 1.035,
+   "MHz": 100,
+   "under_1_MHz": null
+  }
+ }
+}

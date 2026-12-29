@@ -52,6 +52,8 @@ def rf_chain(y):
                         "PMA3-83LN+, a low-noise gain block (0.4 to 8 GHz, matched to 50 ohm inside).\n"
                         "- The first stage: its noise figure is the receiver's.\n"
                         "- Its output pin is also its supply pin: 5.5 V comes in through the choke.\n"
+                        "- 1 nF at the choke, not the maker's 10 pF: that would resonate near 800 MHz with the strip to\n"
+                        "  the 10 nF, and the two amplifiers would talk through their rail (sim/aslaid/rail_loop.py).\n"
                         "- Pins 1, 3 to 7 and 9 to 12 are not connected inside and are not drawn.")
     # ---- the step attenuator ------------------------------------------------------------------------------------------
     b = ser("C813", o1[0], y, lead=6 * G)

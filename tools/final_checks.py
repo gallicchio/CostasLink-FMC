@@ -15,7 +15,8 @@ and every check read the same file. Then, in order:
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
      the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
      the rails' DC resistance and drop on the filled board (tools/rail_drop.py), and the narrowest place of each heavy net's way (tools/neck_check.py);
-  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); each reference
+  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); the receive pair's stability
+     through the rail it shares (sim/aslaid/rail_loop.py); each reference
      clock's edge at the buffer through its line as routed (sim/clk_edge.py: 0.75 V/ns at every corner).
   5b. the synthesizers' loop filters' neighbours (tools/loop_pickup.py) and the LO's step at each logic edge beside
       them (sim/loop_filter_pickup.py: 0.5 degree at most);
@@ -195,6 +196,8 @@ def main():
         # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)
         step("temperatures at 2 m/s and more", [EM, "sim/thermal.py", "--pcb", BI.PCB], tail=4)
         step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
+        # each amplifier is stable alone; the receive pair shares a rail, and its bias strips as routed are part of a loop (2026-12-29)
+        step("the receive pair stable through its shared rail", [EM, "sim/aslaid/rail_loop.py"], env={"ASLAID_PCB": filled}, tail=8)
         # the reference clocks' edges at the buffer through the lines as routed (2026-12-10: the lines had been typed in
         # from the fan header's route and carried through two routes from scratch)
         step("each reference clock's edge at the buffer", [EM, "sim/clk_edge.py"], tail=2)

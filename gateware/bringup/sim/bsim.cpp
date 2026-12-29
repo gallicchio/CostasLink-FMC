@@ -1,7 +1,7 @@
 // bsim.cpp - the real gateware (Verilator), the real board program (sw/clfmc_io.c, compiled in) and one module (board.h) wired from KiCad's netlist.
 //
 // It reads commands on its standard input. A line goes to the board program as sw/clfmc.py would send it over ssh; a line that begins with "!" is the simulator's:
-//   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), ref_in (Hz at REF IN),
+//   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), howl_dbm (at the receive detector: the receiver's own amplifiers oscillate), ref_in (Hz at REF IN),
 //                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, si_at (the station oscillator's address), tr_cable (1: TX OUT on the T/R switch's TX jack; 2: its RX jack on RX IN as well), tx_path (the transmitter's phase against the comb, rad), kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
 //   ! cable REFOUT REFIN  the same between those two ("cable none REFIN": pulled)
@@ -184,7 +184,7 @@ int main(int argc, char **argv) {
         std::stringstream s(l + 1); std::string op, n, x; s >> op >> n >> x; double y = atof(x.c_str());
         if (op == "set") {
             std::map<std::string, double *> m = {{"v12", &b.f12}, {"vaux", &b.faux}, {"v33", &b.f3}, {"vadj", &b.fadj}, {"jack", &b.jack}, {"far_dbm", &b.far_dbm}, {"far_hz", &b.far_hz}, {"ref_in", &b.ref_in},
-                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"si_at", &b.si_at}, {"tr_cable", &b.tr_cable}, {"tx_path", &b.tx_path}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}};
+                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"si_at", &b.si_at}, {"tr_cable", &b.tr_cable}, {"tx_path", &b.tx_path}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}, {"howl_dbm", &b.howl_dbm}};
             if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }

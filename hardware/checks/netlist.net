@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T00:23:18")
+		(date "2026-12-29T01:10:27")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -12545,7 +12545,7 @@
 		)
 		(comp
 			(ref "C760")
-			(value "10p")
+			(value "1n")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -18791,7 +18791,7 @@
 		)
 		(comp
 			(ref "C810")
-			(value "10p")
+			(value "1n")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -19169,7 +19169,7 @@
 		)
 		(comp
 			(ref "C830")
-			(value "10p")
+			(value "1n")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
