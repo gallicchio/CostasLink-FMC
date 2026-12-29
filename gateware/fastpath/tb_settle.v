@@ -22,10 +22,13 @@ module tb;
     reg  [N-1:0] start;
     reg  plain, ring;
     wire [7:0] d, y;
-    wire go;
+    wire go, mute;
+    reg  clk = 0, on = 0;                            // quiet.v on a clock of 250 MHz that knows nothing of the messages
     assign #(TABLE) d = w;                           // the identity is the table: a wrong pattern shows as itself
     settle #(.N(N), .W(8)) dut (.i_lo(w[1]), .i_hi(w[2]), .q_lo(w[5]), .q_hi(w[6]), .start(start), .plain(plain), .ring(ring),
-                                .d(d), .base(8'h33), .ov(8'h00), .y(y), .go(go));
+                                .d(d), .base(8'h33), .ov({8{mute}}), .y(y), .go(go));
+    always #2000 clk = ~clk;
+    quiet u_quiet (.clk(clk), .go(go), .on(on), .mute(mute));
     integer f, o, n, stage;
     reg [63:0] t;
     reg [7:0] v;
@@ -37,6 +40,7 @@ module tb;
         o = $fopen(fout, "w");
         f = $fopen(fin, "r");
         if ($test$plusargs("ring")) #20000 ring = 1;
+        on = $test$plusargs("quiet");
         n = $fscanf(f, "%d %h\n", t, v);
         while (n == 2) begin
             #(t - $time) w = v;

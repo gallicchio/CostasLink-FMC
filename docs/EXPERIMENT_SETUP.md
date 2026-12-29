@@ -141,7 +141,13 @@ trigger jack; detector jack to transmit jack). How to take them:
 - **The lab's WiFi made rev A's daytime errors**: a carrier 1 dB stronger than the wanted one anywhere within 40 MHz
   dragged the loop (measured). Choose the channels against a survey of the band at each station (the window comparators
   and their counters measure the amplitude distribution, `PLAN.md` 3.4), and keep a channel filter ahead of RX ANT (outside the module: rev B has none of its own).
+- **How near may Wi-Fi be?** (computed 2026-12-29, `sim/concept/NOTES.md` section 5; one transmitter, free space, on our channel.) For 1 km between dishes the mean of
+  another signal may be -67 dBm at the jack: an outdoor access point 530 m to the side of the beam, or 9.5 km inside it; an indoor one behind a wall 30 m to the side. For 8 m of
+  room between horns, -39 dBm: a phone or access point in the room 3 m to the side, 29 m inside the beam. A channel filter does not help against a neighbour within 300 MHz of the carrier: it would slow the edge.
 - **Gate the receiver** to when an event can come, where the protocol allows it: free immunity.
+- **Echoes in a room.** With horns the walls' copies are only 13 dB down (median), and more than half of all rooms give false or wrong messages if the thresholds are set on the idle alone.
+  Use dishes; set the angle and the thresholds on received messages; and keep the receiver silent for about 0.1 us after each answer (`gateware/fastpath/quiet.v`). With the last two all 200
+  simulated rooms worked, with horns as well. **How to see it:** send one message over and over and count the events: twice as many answers as messages is an echo.
 - **Licensing**: the university's radio or compliance office decides the band (`TO_FETCH.md` item 8); the 5.8 GHz
   choice is a technical one only with an experimental licence.
 

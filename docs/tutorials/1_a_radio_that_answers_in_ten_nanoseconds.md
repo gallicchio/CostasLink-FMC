@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Eighteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Twenty short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -458,7 +458,7 @@ The first bar has a story. Rev A's received edge was 5 to 9 ns slower than its o
 its long wires ([Tutorial 3, section 6](3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)). This board's are short,
 and its edge is still the first thing to measure once it is built.
 
-### 14. What limits it: noise, and so range
+### 14. What limits it: noise, range, and what else is in the air
 
 ![Why 32 dB: a peak of noise is a false message](anim/noise.gif)
 
@@ -518,6 +518,56 @@ and the card at the dish: 100 mW (+20 dBm) at the transmitter's peak
 gives 44 dB of signal to noise at 1 km, with 4 dB allowed for cables and pointing (estimated). Holding 6 dB back for weather, the 3 x 3 grid reaches
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
+
+#### The message comes twice
+
+![The same message, twice](anim/echo.gif)
+
+[MP4 for a slide](anim/echo.mp4) · [still](anim/echo.png)
+
+So far the wave had one way to go. In fact it takes every way there is. Part of it goes down to the ground, is thrown
+back as from a dull mirror, and reaches the other dish as well. That way is longer, so this copy comes late: 30 cm of
+detour is one nanosecond.
+
+While the link idles nobody can tell. The wave and its copy add up to one steady wave, and the receiver takes the sum
+for the idle. A message is different, because it begins and ends. When it has ended, its copy is still arriving, and
+if the copy is strong enough it stands past a threshold. The comparators cannot know that this is old news. They
+report a message, and the card answers something that nobody sent.
+
+There are three cures, and this link uses all of them:
+
+- **Send little of the wave to where it could come back from.** That is what a dish is for. In a room 8 m long, wide
+  horns let the walls send back a copy 13 dB down, a twentieth of the power; dishes make it 27 dB, a five-hundredth
+  (computed for 200 rooms).
+- **Set the thresholds on messages as they arrive**, not on the idle alone, so that copies which come early are
+  already counted in.
+- **Be silent for a while after each answer.** A copy can only come after its own message, so for a tenth of a
+  microsecond the card says nothing. This needs a clock, and the answer's path has none. That is no contradiction:
+  the clock only decides when an answer ends. It never makes one wait.
+
+On a roof there is a fourth: the right height. A copy that arrives almost together with the wave itself helps rather
+than hurts. For dishes 1 km apart that is 3.6 m above the open roof or ground between them
+([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
+
+#### Other people's waves
+
+![The price of speed: an open window](anim/window.gif)
+
+[MP4 for a slide](anim/window.mp4) · [still](anim/window.png)
+
+A radio usually shares the air by listening through a narrow window. Each user has a channel, and a filter shuts out
+everything beside it. But a narrow filter is slow. It is like a heavy wheel: it takes time to start and time to stop.
+Through a window as wide as a Wi-Fi channel, 20 MHz, an edge takes 35 ns to come in, four times as long as this
+card's whole answer.
+
+The rule is simple: the width of the window times the time of the edge is about 0.7. An edge of 1 ns needs a window
+0.7 GHz wide, and so this card's receiver is open that far. **That is the price of speed. Whoever else sends within
+0.7 GHz is heard too.** Their waves push the point about on the I/Q plane, as noise does. A weak one stays inside the
+threshold. A strong one reaches it, and is a false message.
+
+How strong is too strong? For a link of 1 km, an outdoor Wi-Fi access point should be half a kilometre away from the
+line between the dishes, if it uses our own frequency (computed, in open air). That is why a dish helps twice: it
+gathers the wanted wave, and it is nearly deaf to the side. The other help is to listen only when a message can come.
 
 ### 15. For the record: three more of this board's numbers
 

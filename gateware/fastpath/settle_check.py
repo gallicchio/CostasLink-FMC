@@ -36,9 +36,16 @@ def pattern(I, Q):
     return w
 
 
-def edges(n, snr, runs, rng, msgs=None):
-    """[(ps, pattern)], [(start, the message's pattern)]: `runs` times each message of the grid of +-n steps"""
+def edges(n, snr, runs, rng, msgs=None, echo=None):
+    """[(ps, pattern)], [(start, the message's pattern)]: `runs` times each message of the grid of +-n steps. echo: (size against the direct wave,
+    phase in degrees, ns late, windows): the same message over a second way. windows "idle": turned and scaled so that the idle with its copy is where it
+    was, as the carrier and level loops do. "message": the loop's angle and the thresholds set on the messages as they first arrive, before their copy."""
     tr = M.mean_tracks(n)
+    if echo:
+        c, late, tt = echo[0] * np.exp(1j * np.radians(echo[1])), echo[2], M.S["t"]
+        for m, (I, Q) in tr.items():
+            v = (I + 1j * Q + c * (np.interp(tt - late, tt, I) + 1j * np.interp(tt - late, tt, Q))) / (1 + c if echo[3] == "idle" else 1)
+            tr[m] = (v.real, v.imag)
     t = (M.S["t"] - M.S["t"][0]) * 1000.0
     sg = float(M.sigma(snr))
     ev, said, at = [], [], 1000.0
@@ -56,21 +63,23 @@ def edges(n, snr, runs, rng, msgs=None):
     return ev, said, at
 
 
-def run(name, ev, stages, ring=False):
+def run(name, ev, stages, ring=False, quiet=False):
     a, b = os.path.join(OUT, name + ".in"), os.path.join(OUT, name + ".out")
     with open(a, "w") as h:
         h.writelines("%d %02x\n" % e for e in ev)
-    subprocess.run([shutil.which("vvp"), os.path.join(OUT, "tb"), "+in=" + name + ".in", "+out=" + name + ".out", "+stages=%d" % stages] + (["+ring"] if ring else []), check=True, cwd=OUT, stdout=subprocess.DEVNULL)
+    subprocess.run([shutil.which("vvp"), os.path.join(OUT, "tb"), "+in=" + name + ".in", "+out=" + name + ".out", "+stages=%d" % stages] + (["+ring"] if ring else []) + (["+quiet"] if quiet else []), check=True, cwd=OUT, stdout=subprocess.DEVNULL)
     return [ln.split() for ln in open(b)]
 
 
 def judge(ev, said, end, out):
     et, tt = np.array([e[0] for e in ev]), [(int(o[0]), int(o[2], 16)) for o in out if o[1] == "y"]
-    good = wrong = none = 0
+    good = wrong = none = again = 0
     lat = []
     yt = np.array([o[0] for o in tt])
     for (t0, want), t1 in zip(said, [s[0] for s in said[1:]] + [end]):
-        seen = [(t, v) for t, v in tt[np.searchsorted(yt, t0):np.searchsorted(yt, t1)] if v != IDLE]
+        part = tt[np.searchsorted(yt, t0):np.searchsorted(yt, t1)]
+        seen = [(t, v) for t, v in part if v != IDLE]
+        again += sum(1 for a, b in zip([IDLE] + [v for _, v in part], [v for _, v in part]) if a == IDLE and b != IDLE) > 1      # a second answer to one message
         if not seen:
             none += 1
         elif {v for _, v in seen} == {want}:
@@ -79,7 +88,7 @@ def judge(ev, said, end, out):
             lat.append(seen[0][0] - et[i])
         else:
             wrong += 1
-    return dict(messages=len(said), right=good, another_pattern=wrong, nothing=none,
+    return dict(messages=len(said), right=good, another_pattern=wrong, nothing=none, answered_twice=again,
                 first_edge_to_answer_ns=[round(float(v) / 1000, 2) for v in np.percentile(lat, (1, 50, 99))] if lat else None)
 
 
@@ -105,7 +114,7 @@ def main():
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 40
     os.makedirs(OUT, exist_ok=True)
     subprocess.run([shutil.which("iverilog"), "-g2012", "-Ptb.GATE=%d" % GATE, "-Ptb.TABLE=%d" % TABLE, "-o", os.path.join(OUT, "tb"),
-                    os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v")], check=True)
+                    os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v"), os.path.join(HERE, "quiet.v")], check=True)
     res = dict(what="simulated: gateware/fastpath/settle_check.py", gate_ps=GATE, table_ps=TABLE, grids={}, idle={})
     rng = np.random.default_rng(1)
     ok = True
@@ -126,6 +135,27 @@ def main():
         res["idle"][str(stages)] = dict(snr_db=17.0, us=60, answers=n_)
         print("60 us of noise on an idle of 17 dB, %2d stages: %d false answers" % (stages, n_))
     ok &= res["idle"]["0"]["answers"] > 20 * max(1, res["idle"]["13"]["answers"])
+    # echoes: the 3 x 3 grid with one copy at each of eight phases, without and with quiet.v
+    res["echoes"] = []
+    for windows, size, late in (("idle", 0.18, 9.0), ("idle", 0.28, 4.0), ("idle", 0.28, 18.0), ("message", 0.28, 9.0), ("message", 0.4, 4.0), ("message", 0.4, 18.0)):
+        tot = {False: [0] * 5, True: [0] * 5}
+        for ph in range(0, 360, 45):
+            ev, said, end = edges(1, 38.0, 2, rng, echo=(size, ph, late, windows))
+            for q in (False, True):
+                r = judge(ev, said, end, run("echo_%s_%g_%g_%d_%d" % (windows, size, late, ph, q), ev, 11, quiet=q))
+                tot[q] = [a + b for a, b in zip(tot[q], (r["messages"], r["right"], r["another_pattern"], r["nothing"], r["answered_twice"]))]
+        res["echoes"].append(dict(windows_set_on=windows, echo_db=round(20 * np.log10(size), 1), ns_late=late, **{k: dict(zip(("messages", "right", "another_pattern", "nothing", "answered_twice"), v))
+                                                                                                                 for k, v in (("without_quiet", tot[False]), ("with_quiet", tot[True]))}))
+        print("3x3 at 38 dB, windows set on the %-7s, an echo of %.0f dB, %4.1f ns late: of %d messages %d were answered twice, %d showed another pattern; with quiet.v %d and %d" % (
+            windows, 20 * np.log10(size), late, tot[False][0], tot[False][4], tot[False][2], tot[True][4], tot[True][2]))
+        ok &= tot[True][4] == 0 and tot[True][3] == 0 and (windows == "idle" or tot[True][1] == tot[True][0])
+    ok &= any(e["without_quiet"]["answered_twice"] for e in res["echoes"] if e["windows_set_on"] == "message")           # there was something to cure
+    # quiet.v alone: when its silence begins after go, and how long it lasts
+    subprocess.run([shutil.which("iverilog"), "-g2012", "-o", os.path.join(OUT, "tb_quiet"), os.path.join(HERE, "tb_quiet.v"), os.path.join(HERE, "quiet.v")], check=True)
+    a, b, l0, l1 = (float(x) for x in subprocess.run([shutil.which("vvp"), "-n", os.path.join(OUT, "tb_quiet")], check=True, capture_output=True, text=True).stdout.split()[:4])
+    res["quiet"] = dict(answer_lasts_ns=[a, b], silence_lasts_ns=[l0, l1])
+    print("quiet.v: silence begins %.1f to %.1f ns after go and lasts %.0f to %.0f ns" % (a, b, l0, l1))
+    ok &= 5.0 < a and b < 18.0 and l0 == l1 == 96.0
     # the ring: its period against the stages
     per = []
     for stages in (4, 8, 16):

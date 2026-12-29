@@ -6,9 +6,10 @@
   "5x5 at 25 dB": {
    "0": {
     "messages": 1440,
-    "right": 736,
-    "another_pattern": 704,
+    "right": 738,
+    "another_pattern": 702,
     "nothing": 0,
+    "answered_twice": 6,
     "first_edge_to_answer_ns": [
      0.6,
      0.7,
@@ -19,8 +20,9 @@
    "5": {
     "messages": 1440,
     "right": 475,
-    "another_pattern": 564,
-    "nothing": 401,
+    "another_pattern": 563,
+    "nothing": 402,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -31,8 +33,9 @@
    "7": {
     "messages": 1440,
     "right": 924,
-    "another_pattern": 355,
-    "nothing": 161,
+    "another_pattern": 354,
+    "nothing": 162,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.35,
      1.35,
@@ -45,6 +48,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.65,
      1.65,
@@ -57,6 +61,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.95,
      1.95,
@@ -69,6 +74,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.25,
      2.25,
@@ -81,6 +87,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.55,
      2.55,
@@ -95,6 +102,7 @@
     "right": 952,
     "another_pattern": 488,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      0.6,
      0.74,
@@ -107,6 +115,7 @@
     "right": 480,
     "another_pattern": 484,
     "nothing": 476,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -116,9 +125,10 @@
    },
    "7": {
     "messages": 1440,
-    "right": 1071,
+    "right": 1069,
     "another_pattern": 281,
-    "nothing": 88,
+    "nothing": 90,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.35,
      1.35,
@@ -131,6 +141,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.65,
      1.65,
@@ -143,6 +154,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.95,
      1.95,
@@ -155,6 +167,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.25,
      2.25,
@@ -167,6 +180,7 @@
     "right": 1440,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.55,
      2.55,
@@ -181,6 +195,7 @@
     "right": 477,
     "another_pattern": 3,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      0.6,
      0.6,
@@ -193,6 +208,7 @@
     "right": 472,
     "another_pattern": 2,
     "nothing": 6,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -205,6 +221,7 @@
     "right": 480,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.35,
      1.35,
@@ -217,6 +234,7 @@
     "right": 480,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.65,
      1.65,
@@ -229,6 +247,7 @@
     "right": 480,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.95,
      1.95,
@@ -241,6 +260,7 @@
     "right": 480,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.25,
      2.25,
@@ -253,6 +273,7 @@
     "right": 480,
     "another_pattern": 0,
     "nothing": 0,
+    "answered_twice": 0,
     "first_edge_to_answer_ns": [
      2.55,
      2.55,
@@ -278,6 +299,132 @@
    "us": 60,
    "answers": 0
   }
+ },
+ "echoes": [
+  {
+   "windows_set_on": "idle",
+   "echo_db": -14.9,
+   "ns_late": 9.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 127,
+    "another_pattern": 1,
+    "nothing": 0,
+    "answered_twice": 0
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 127,
+    "another_pattern": 1,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  },
+  {
+   "windows_set_on": "idle",
+   "echo_db": -11.1,
+   "ns_late": 4.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 96,
+    "another_pattern": 32,
+    "nothing": 0,
+    "answered_twice": 16
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 96,
+    "another_pattern": 32,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  },
+  {
+   "windows_set_on": "idle",
+   "echo_db": -11.1,
+   "ns_late": 18.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 96,
+    "another_pattern": 32,
+    "nothing": 0,
+    "answered_twice": 16
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 96,
+    "another_pattern": 32,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  },
+  {
+   "windows_set_on": "message",
+   "echo_db": -11.1,
+   "ns_late": 9.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 128,
+    "another_pattern": 0,
+    "nothing": 0,
+    "answered_twice": 0
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 128,
+    "another_pattern": 0,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  },
+  {
+   "windows_set_on": "message",
+   "echo_db": -8.0,
+   "ns_late": 4.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 112,
+    "another_pattern": 16,
+    "nothing": 0,
+    "answered_twice": 16
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 128,
+    "another_pattern": 0,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  },
+  {
+   "windows_set_on": "message",
+   "echo_db": -8.0,
+   "ns_late": 18.0,
+   "without_quiet": {
+    "messages": 128,
+    "right": 96,
+    "another_pattern": 32,
+    "nothing": 0,
+    "answered_twice": 32
+   },
+   "with_quiet": {
+    "messages": 128,
+    "right": 128,
+    "another_pattern": 0,
+    "nothing": 0,
+    "answered_twice": 0
+   }
+  }
+ ],
+ "quiet": {
+  "answer_lasts_ns": [
+   12.0,
+   15.975
+  ],
+  "silence_lasts_ns": [
+   96.0,
+   96.0
+  ]
  },
  "ring_period_ps": {
   "4": 1050.0,

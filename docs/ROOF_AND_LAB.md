@@ -132,6 +132,11 @@ mast unit's DC (10 to 15 V from the DC jack, 0.5 A, switched from software: `doc
 7 W: enough for a +27 to +30 dBm PA and an LNA. Each adds its group delay, a few hundred picoseconds (est), against
 7.6 to 7.8 ns per metre of cable it lets the station keep.
 
+**How high above the roof?** (Computed 2026-12-29, `sim/concept/NOTES.md` section 5.) The ground or roof between the dishes sends a copy of every message. Stand both dishes
+**sqrt(wavelength x distance) / 2** above the open surface between them, 2.0 m at 300 m, 3.6 m at 1 km, 5.1 m at 2 km: the copy then arrives in step and only 0.09 ns late, and adds 2 to 5 dB. At twice that
+height it cancels up to 14 dB. Higher still, or where the ground falls away, it comes nanoseconds late and can look like a second message: set the thresholds on received messages and use
+`gateware/fastpath/quiet.v`. If a link is weaker than the budget says, move one dish up or down by a fraction of wavelength x distance / (2 x height), which is 2.6 m at 1 km and 10 m, before anything else.
+
 The same unit is where another band would live. A mast unit with a mixer and a local oscillator turns the module's
 3 to 6 GHz ports into an intermediate frequency for 10 GHz or above, and the coax then carries the lower frequency,
 where it loses less (`research/BANDS_AND_ANTENNAS.md`).

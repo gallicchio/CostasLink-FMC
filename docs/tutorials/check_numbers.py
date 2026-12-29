@@ -42,6 +42,12 @@ def rows():
     # the range: +20 dBm, 24 dBi each side, 4 dB allowed, a 3 dB noise figure in 200 MHz, 6 dB held back
     sn_1km = 20 + 48 - 4 - (20 * math.log10(1e3) + 20 * math.log10(5.8e9) - 147.55) - (-174 + 3 + 10 * math.log10(200e6))
     km = [10 ** ((sn_1km + pa - 6 - d) / 20) for pa in (0, 7) for d in (d3, d5)]
+    air, quiet = load("sim/concept/over_the_air.json"), load("gateware/fastpath/settle_check.json")["quiet"]
+    horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
+    pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
+    up = {q["d"]: q["h"] for q in reversed(air["outdoors"])}             # the first height of each distance: one Fresnel radius
+    wifi = air["others"]["cases"]
+    assert all(v == 1.0 for q in (horn, dish_) for v in q["rooms_that_work_with_both_cures"].values()), "the texts say that both cures rescue every room"
     m1, m0 = (bb["check"]["margins by the sheet's curves: phase (degrees), gain (dB), at MHz"]["this board, " + k] for k in ("1 pF", "0.5 pF fitted"))
     return [
         ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
@@ -82,6 +88,15 @@ def rows():
         (ANIMS, r"At %s dB: once an hour" % N, [d3]),
         ("sim/concept/NOTES.md", r"with nothing across the 402 ohm it would be %s MHz" % N, [bb["paths"]["with those four places empty"]["noise_MHz"]]),
         (T3, r"brings the\s+%s of a step down to %s\." % (N, N), [2 * empty["over"] / 100, 2 * built["over"] / 100], 0.05),
+        (T1, r"send back a copy %s dB down, a twentieth of the power; dishes make it %s dB" % (N, N), [-horn["strongest_echo_db"][1], -dish_["strongest_echo_db"][1]]),
+        (T1, r"For dishes 1 km apart that is %s m above" % N, [up[1000.0]]),
+        (NOTES, r"horns, 15 dBi \| -%s dB \| %s %% / %s %%" % (N, N, N), [-horn["strongest_echo_db"][1]] + pc(horn)),
+        (NOTES, r"dishes, 24 dBi \| -%s dB \| all / %s %%" % (N, N), [-dish_["strongest_echo_db"][1], pc(dish_)[1]]),
+        (NOTES, r"mean allowed at the jack -%s dBm\) \| %s km /" % (N, N), [-wifi[0]["allowed_mean_dBm"], wifi[0]["keep_away_m"]["in the beam"] / 1000]),
+        (NOTES, r"mean allowed at the jack -67 dBm\) \| [\d.]+ km / %s m \|" % N, [wifi[0]["keep_away_m"]["beside it"]], 5),
+        ("docs/ROOF_AND_LAB.md", r"%s m at 300 m, %s m at 1 km, %s m at 2 km" % (N, N, N), [up[300.0], up[1000.0], up[2000.0]]),
+        ("docs/EXPERIMENT_SETUP.md", r"may be -67 dBm at the jack: an outdoor access point %s m to the side" % N, [wifi[0]["keep_away_m"]["beside it"]], 5),
+        ("docs/research/FASTPATH_TIMING.md", r"cuts the answer %s to %s ns after it began" % (N, N), quiet["answer_lasts_ns"]),
     ]
 
 

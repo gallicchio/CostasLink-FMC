@@ -80,7 +80,7 @@ only some of them have switched. The rows above are for that table. What it does
 
 | | idle 25 dB: another message showed | idle 38 dB |
 |---|---|---|
-| the plain table | 704 | 488 |
+| the plain table | 702 | 488 |
 | 9 gates, the pattern still for 0.9 ns when it is taken | 0 | 0 |
 | 11 gates, 1.2 ns | 0 | 0 |
 | 13 gates, 1.5 ns | 0 | 0 |
@@ -104,7 +104,26 @@ the plain table gave 946 false answers, 9 gates 27, 13 gates none.
 * So the 5 x 5 grid's answer comes 1.0 to 1.6 ns after the plain table's, as the budget has it.
 * On the ZedBoard a gate costs 0.78 ns (slow) or 0.26 (fast), so two to six gates are enough there (`settle_zedboard.txt`; not simulated after routing).
 
-Not done: a table that software loads, and the module inside the bring-up core. Nothing here has run on a chip.
+### Silence after an answer (`quiet.v`, 2026-12-29)
+
+A message's echoes are still under way when it ends, and a strong one looks like another message (`sim/concept/NOTES.md` section 5). No threshold can tell them apart, but a clock can: a ghost comes only
+straight after a message.
+
+* **`gateware/fastpath/quiet.v` drives `ov`, the input that every output has already.** It sees `go` through two registers, cuts the answer 12 to 16 ns after it began, and keeps the idle's answer
+  on the wires for 24 clocks of 250 MHz (96 ns). Nothing is added to the answer's path, so the turnaround does not change. A ghost cannot start it again.
+* 12 registers, 5 tables and 2 carry chains (yosys).
+* **Simulated** with the 3 x 3 grid at 38 dB and one echo, thresholds set on the messages, 128 messages a row (`settle_check.py`):
+
+| echo | answered twice, without | with `quiet.v` |
+|---|---|---|
+| -11 dB, 9 ns late | 0 | 0 |
+| -8 dB, 4 ns late | 16 | **0** |
+| -8 dB, 18 ns late | 32 | **0** |
+
+* **It does not cure thresholds set on the idle alone**: at -11 dB 32 of 128 messages then showed another pattern while they lasted, with it or without. Set them on received messages.
+* The answer is now 12 to 16 ns long and not 20. The far side needs 1.6 ns of settling delay and its own edge, so that is long enough.
+
+Not done: a table that software loads, and the two modules inside the bring-up core. Nothing here has run on a chip.
 
 ## Reading them
 

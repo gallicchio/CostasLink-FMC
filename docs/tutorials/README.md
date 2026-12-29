@@ -1,6 +1,6 @@
 # The pictures, in the order of a talk
 
-Forty animations and forty slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
+Forty-two animations and forty slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
 45 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
 still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
 slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
@@ -40,6 +40,7 @@ Ten pictures or so each, about fifteen minutes. The links go to the films; the w
 | [The pattern of comparators is the message](anim/windows.mp4) | Comparators cut the plane into windows. Their pattern of ones and zeros is the message. |
 | [A sampler waits for its clock](anim/clockless.mp4) | The one unusual choice: nothing on the path waits for a clock. |
 | [One message through the card](anim/through.mp4) | Wave, voltage, bit, bit, wave: the same ideas in this card's own numbers. |
+| [The same message, twice](anim/echo.mp4) | What the air adds: a copy by a longer way looks like a new message. Silence after each answer cures it. |
 | [Nine nanoseconds, leg by leg](anim/turnaround.mp4) | Where the time goes. The FPGA's one table is the longest leg. |
 | [The last board against this one](img/t1_latency_legs.png) | What was changed to get from 20 to 25 ns down to about 9. |
 
@@ -74,6 +75,7 @@ Ten pictures or so each, about fifteen minutes. The links go to the films; the w
 | [Too quick to stop](anim/overshoot.mp4) | The opposite fault, and why its cure must stay small. |
 | [Two amplifiers, one supply](anim/howl.mp4) | Parts that are each sound can howl together, through a wire that nobody thought of as a path. |
 | [A peak of noise is a false message](anim/noise.mp4) | Why a link needs 32 dB, from the tail of one bell curve. |
+| [The price of speed](anim/window.mp4) | A quick edge needs a wide-open receiver, and that lets everybody else in. |
 | [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2045 boards broken on purpose. |
 
 ## 1. A radio that answers in ten nanoseconds
@@ -116,8 +118,9 @@ Ten pictures or so each, about fifteen minutes. The links go to the films; the w
 | 27. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 28. The last board took 20 to 25 ns; this one should take 9<br>[![The last board took 20 to 25 ns; this one should take 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
 | 29. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) | 30. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) |
 | 31. ▶ Follow the power: 100 mW leaves, 40 nW is plenty<br>[![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) | 32. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) |
-| 33. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 34. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
-| 35. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |  |
+| 33. ▶ The same message, twice<br>[![The same message, twice](anim/echo.png)](anim/echo.gif)<br>[MP4](anim/echo.mp4) · [GIF](anim/echo.gif) · [still](anim/echo.png) | 34. ▶ The price of speed: an open window<br>[![The price of speed: an open window](anim/window.png)](anim/window.gif)<br>[MP4](anim/window.mp4) · [GIF](anim/window.gif) · [still](anim/window.png) |
+| 35. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 36. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
+| 37. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |  |
 
 ## 2. Sharing time across the link
 

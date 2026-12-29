@@ -3059,6 +3059,195 @@ def fringe(frames=None):
     c.run(draw, frames)
 
 
+def echo(frames=None):
+    """A message that comes twice: straight, and by the ground. 30 m apart and 6.9 m up, the way by the ground is 33 m: 10 ns late. The copy is drawn at 0.6 of the direct wave's height
+    (smooth or wet ground sends back about 0.8 of it, grass 0.3, and the antennas favour the straight way). The silence is gateware/fastpath/quiet.v's: from 14 ns after the answer for about 0.1 us."""
+    c = Clip("echo", "The same message, twice",
+             "A wave takes every way there is. A copy by a longer way comes late, and can look like news.", 34.0, still=17.6)
+    ax = c.ax
+    A, D, H = 0.6, 30.0, 6.9                                              # the copy's height; metres between the dishes, and up
+    late = (math.hypot(D, 2 * H) - D) / 0.3
+    assert abs(late - 10.0) < 0.3
+    late, hold, wait = 10.0, 20.0, 1.5
+    x0, x1, yd, yg = 30.0, 130.0, 67.0, 45.5                              # the dishes and the ground on the slide
+    k = (x1 - x0) / D
+    acts = [(0.0, "Most of the wave goes straight across. Some of it goes by the ground, a little farther."),
+            (2.6, "A message leaves, 20 ns long. It has 30 m to go, and its copy by the ground has 33."),
+            (7.6, "The message arrives, and the card answers. All is well."),
+            (10.6, "10 ns later the copy arrives too, and while the message lasts the two add up."),
+            (13.6, "Then the message is over, but its copy is not. What is left is past the threshold!"),
+            (18.4, "To the comparators that is a new message, and the card answers what nobody sent."),
+            (21.6, "The cure: once a message has been answered, keep silent until its copies are over."),
+            (28.4, "That takes a clock, but the clock only ends an answer. It never makes one wait.")]
+    ax.add_patch(Rectangle((8, yg - 2.2), 144, 2.2, fc="#e3e6ea", ec="none", zorder=1))
+    label(ax, 10, yg + 2.0, "the ground", size=T_NOTE, color=fs.INK2, ha="left")
+    dish(ax, x0 - 5.0, yd, 1, mast=yd - yg), dish(ax, x1 + 5.0, yd, -1, mast=yd - yg)
+    label(ax, x0 - 9.5, yd, "sender", ha="right", size=T_NOTE), label(ax, x1 + 9.5, yd, "receiver", ha="left", size=T_NOTE)
+    xm = (x0 + x1) / 2
+    ax.plot([x0, x1], [yd, yd], color=fs.GRID, lw=2.0, zorder=2)
+    ax.plot([x0, xm, x1], [yd, yg, yd], color=fs.GRID, lw=2.0, zorder=2)
+    label(ax, xm, yd + 2.7, "straight: 30 m", size=T_NOTE, color=fs.INK2), label(ax, xm, yg + 13.0, "by the ground: 33 m, 10 ns later", size=T_NOTE, color=fs.INK2)
+    d1 = ax.plot([], [], color=fs.BLUE, lw=9, solid_capstyle="butt", zorder=4)[0]
+    d2 = ax.plot([], [], color=fs.BLUE, lw=9 * A, solid_capstyle="butt", alpha=0.55, zorder=4)[0]
+    # what the receiver sees, against time from the front's arrival
+    X = lambda u: 38.0 + (152.0 - 38.0) * (u + 4.0) / 46.0                # noqa: E731
+    yb, U = 25.6, 8.2                                                     # the idle's height; units a step
+    ax.plot([X(-4), X(42)], [yb, yb], color=fs.AXIS, lw=1.3, zorder=1)
+    ax.plot([X(-4), X(42)], [yb + 0.5 * U] * 2, color=fs.INK2, lw=1.5, ls=(0, (6, 4)), zorder=2)
+    label(ax, 36.0, yb + 0.5 * U, "threshold", size=T_NOTE, color=fs.INK2, ha="right")
+    label(ax, 36.0, yb, "the idle", size=T_NOTE, color=fs.INK2, ha="right")
+    label(ax, 36.0, yb + 1.45 * U, "what arrives", ha="right", weight="bold")
+    label(ax, 36.0, 17.6, "what the card says", ha="right", weight="bold")
+    tr, = ax.plot([], [], color=fs.BLUE, lw=3.5, zorder=6)
+    ghost_fill = [None]
+    bars = []
+    for col in (fs.AQUA, fs.RED):
+        b = Rectangle((0, 15.6), 0, 4.2, fc=col, ec="none", zorder=5)
+        ax.add_patch(b)
+        bars.append((b, label(ax, 0, 17.5, "the answer" if col == fs.AQUA else "a false answer", size=T_NOTE, color="#ffffff", weight="bold")))
+    hush = Rectangle((0, 15.6), 0, 4.2, fc="#d5d9de", ec=fs.AXIS, lw=1.2, zorder=4)
+    ax.add_patch(hush)
+    hush_t = label(ax, 0, 17.5, "silent, for 0.1 µs", size=T_NOTE, weight="bold")
+    over = label(ax, X(25.0), yb + 1.25 * U, "only the copy", size=T_NOTE)
+    c.footer("Drawn for wet ground: the copy has 0.6 of the wave's height. The silence: gateware/fastpath/quiet.v. In a room the walls do the same.")
+
+    def step(u):
+        return 0.5 * (1 + np.tanh(u / 0.55))
+
+    def level(u):
+        return step(u) - step(u - hold) + A * (step(u - late) - step(u - late - hold))
+
+    def when(t):
+        """(which run, nanoseconds since the front arrived at the receiver)"""
+        if t < 21.6:
+            return 1, float(np.interp(t, [2.6, 7.6, 10.6, 13.6, 18.4, 21.0], [-100.0, 0.0, 9.6, 19.6, 27.0, 41.0]))
+        return 2, float(np.interp(t, [21.6, 22.4, 24.6, 27.6, 31.0], [-60.0, -20.0, 0.0, 19.6, 41.0]))
+
+    def along(pts, s0, s1):
+        """the part of a broken line between two lengths along it, in metres"""
+        P = np.array(pts, float)
+        L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+        s0, s1 = max(s0, 0.0), min(s1, L[-1])
+        if s1 <= s0:
+            return [], []
+        s = np.r_[s0, [v for v in L[1:-1] if s0 < v < s1], s1]
+        return np.interp(s, L, P[:, 0]), np.interp(s, L, P[:, 1])
+
+    def draw(t):
+        run_, u = when(t)
+        if t < 2.6:
+            u = -1000.0
+        front = (u + 100.0) * 0.3 * k                                     # slide units along the straight way
+        d1.set_data(*along([(x0, yd), (x1, yd)], front - 6.0 * k, front))
+        L2 = 2 * math.hypot(xm - x0, yd - yg)                             # the ground's way is drawn longer than it is: scaled to its 33 m
+        f2 = (u + 100.0) / (100.0 + late) * L2
+        d2.set_data(*along([(x0, yd), (xm, yg), (x1, yd)], f2 - hold / (100.0 + late) * L2, f2))
+        us = np.linspace(-4.0, max(-4.0, min(u, 42.0)), 500)
+        tr.set_data([X(v) for v in us], yb + U * level(us)) if u > -4 else tr.set_data([], [])
+        if ghost_fill[0] is not None:
+            ghost_fill[0].remove()
+            ghost_fill[0] = None
+        if u > hold + 1.0:
+            g = np.linspace(hold + 0.9, min(u, late + hold + 0.5), 120)
+            ghost_fill[0] = ax.fill_between([X(v) for v in g], yb, yb + U * level(g), color=fs.RED_WASH if run_ == 1 else "#eef0f2", lw=0, zorder=1.5)
+        over.set_visible(u > 26.0)
+        cut = 14.0
+        spans = [(wait, min(u, hold + 0.3 if run_ == 1 else cut + wait)), (hold + 0.3, min(u, late + hold + 0.2)) if run_ == 1 else (0, 0)]
+        for (b, tx), (a, e) in zip(bars, spans):
+            on = e > a and u > a
+            b.set_visible(on), b.set_x(X(a)), b.set_width(max(0.0, X(e) - X(a)))
+            tx.set_visible(on and X(e) - X(a) > (15 if tx is bars[0][1] else 20)), tx.set_x((X(a) + X(e)) / 2)
+        on = run_ == 2 and u > cut + wait
+        hush.set_visible(on), hush.set_x(X(cut + wait)), hush.set_width(max(0.0, X(min(u, 42.0)) - X(cut + wait)))
+        hush_t.set_visible(on and u > 24.0), hush_t.set_x((X(cut + wait) + X(min(u, 42.0))) / 2)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def window(frames=None):
+    """Speed costs bandwidth. A step of rise time tr needs a band of 0.7 / tr round the carrier: 35 ns for a channel of 20 MHz, 1.05 ns for this card's 0.67 GHz (sim/baseband.py: 336 MHz a side).
+    Everyone in that band is heard. Sizes from sim/concept/over_the_air.json: half a step at the comparators is the other wave's peak 6 dB under the idle."""
+    c = Clip("window", "The price of speed: an open window",
+             "A quick edge is a wide signal. A receiver that is to catch it must let in all that stands beside it.", 30.0, still=22.6)
+    ax = c.ax
+    acts = [(0.0, "Each user of a band has a channel. An ordinary receiver opens a window as wide as one."),
+            (4.6, "It hears nobody else. But through a narrow window an edge comes in slowly: 35 ns."),
+            (9.4, "For an edge of 1 ns the window must be 0.7 GHz wide. Now many others are inside."),
+            (14.6, "Another's wave pushes the signal about. A weak one stays inside the lines: no harm."),
+            (19.4, "A strong one gets there, and the card answers a message that nobody sent."),
+            (24.4, "So aim the dishes, keep away from access points, and listen only when a message is due.")]
+    # the band
+    f0, f1 = 5.15, 6.35
+    X = lambda f: 10.0 + 140.0 * (f - f0) / (f1 - f0)                     # noqa: E731
+    y0 = 50.0
+    ax.plot([X(f0), X(f1)], [y0, y0], color=fs.AXIS, lw=1.6, zorder=3)
+    for f in (5.2, 5.4, 5.6, 5.8, 6.0, 6.2):
+        ax.plot([X(f)] * 2, [y0, y0 - 1.2], color=fs.AXIS, lw=1.6, zorder=3)
+        label(ax, X(f), y0 - 3.6, "%.1f" % f + (" GHz" if f == 6.2 else ""), size=T_NOTE, color=fs.INK2)
+    others = [(5.18, 0.02, 7.5), (5.22, 0.02, 4.5), (5.29, 0.08, 6.0), (5.50, 0.02, 9.0), (5.58, 0.04, 5.0), (5.67, 0.04, 7.5), (5.745, 0.02, 10.5), (5.825, 0.02, 6.5), (5.985, 0.08, 6.0), (6.105, 0.08, 9.0), (6.225, 0.08, 5.0)]
+    boxes = []
+    for f, w, h in others:
+        r = Rectangle((X(f - w / 2), y0), X(f + w / 2) - X(f - w / 2), h, fc=GREY, ec="none", zorder=4)
+        ax.add_patch(r), boxes.append((f, r))
+    fc = 5.785
+    ax.plot([X(fc)] * 2, [y0, y0 + 14.0], color=fs.BLUE, lw=4.0, zorder=6)
+    label(ax, X(fc) + 2.4, y0 + 13.2, "our carrier", size=T_NOTE, weight="bold", ha="left")
+    win = Rectangle((0, y0), 0, 20.5, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.0, zorder=2)
+    ax.add_patch(win)
+    wt = label(ax, 0, y0 + 22.7, "", size=T_NOTE, weight="bold")
+    label(ax, 12.0, y0 + 14.0, "other people's channels", size=T_NOTE, color=fs.INK2, ha="left")
+    # what comes out: an edge, then the idle with company
+    x0, x1, yb, U = 34.0, 150.0, 25.5, 8.4
+    ax.plot([x0, x1], [yb, yb], color=fs.AXIS, lw=1.3, zorder=1)
+    ax.plot([x0, x1], [yb + 0.5 * U] * 2, color=fs.INK2, lw=1.5, ls=(0, (6, 4)), zorder=2)
+    ax.plot([x0, x1], [yb - 0.5 * U] * 2, color=fs.INK2, lw=1.5, ls=(0, (6, 4)), zorder=2)
+    label(ax, x0 - 2.0, yb + 0.5 * U, "threshold", size=T_NOTE, color=fs.INK2, ha="right"), label(ax, x0 - 2.0, yb - 0.5 * U, "threshold", size=T_NOTE, color=fs.INK2, ha="right")
+    label(ax, x0 - 2.0, yb + 1.45 * U, "at the comparators", size=T_NOTE, ha="right", weight="bold")
+    tr, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=6)
+    note = label(ax, x1, yb + 1.45 * U, "", size=T_LAB, ha="right", weight="bold")
+    hits = [ax.plot([], [], "o", ms=13, color=fs.RED, zorder=8)[0] for _ in range(8)]
+    wide_ = label(ax, (x0 + x1) / 2, 15.4, "", size=T_NOTE, color=fs.INK2)
+    c.footer("The channels are examples. Window = 0.7 / the edge's 10 to 90 % time; this card's is 0.67 GHz. sim/concept/over_the_air.py")
+    xs = np.linspace(x0, x1, 1400)
+
+    def draw(t):
+        wd = float(np.interp(t, [9.4, 11.4], [0.02, 0.67]))
+        a, b = max(f0, fc - wd / 2), min(f1, fc + wd / 2)
+        win.set_x(X(a)), win.set_width(X(b) - X(a))
+        wt.set_position((X(fc), y0 + 22.7)), wt.set_text("the window: %s" % ("20 MHz" if wd < 0.03 else "%.2f GHz" % wd if wd < 0.66 else "0.7 GHz"))
+        for f, r in boxes:
+            inside = a < f < b and abs(f - fc) > 0.001
+            r.set_facecolor(fs.ORANGE if inside else GREY)
+        for h in hits:
+            h.set_data([], [])
+        if t < 14.6:                                                      # an edge through the window, 80 ns wide
+            rise = 0.7 / wd
+            u = np.linspace(-15, 85, len(xs))
+            show = float(np.interp(t, [0.0, 0.8, 4.0], [0, 0, 1])) if t < 4.6 else float(np.interp(t, [4.6, 8.8], [0, 1])) if t < 9.4 else 1.0 if t < 11.4 else float(np.interp(t, [11.4, 13.6], [0, 1]))
+            n = max(2, int(len(xs) * show))
+            tau = rise / 1.7
+            y = 0.5 * (1 + np.tanh((u - 10 - 0.9 * tau) / tau * 1.0))
+            tr.set_data(xs[:n], yb + U * y[:n])
+            note.set_text("the edge: %s" % ("35 ns" if wd < 0.03 else "%.0f ns" % rise if rise > 1.5 else "1 ns"))
+            wide_.set_text("0.1 µs from end to end")
+        else:
+            size = 0.28 if t < 19.4 else 0.64
+            u = np.linspace(0, 1, len(xs)) * 100.0 + (t - 14.6) * 9.0     # ns; it runs by
+            burst = np.clip(np.sin(2 * np.pi * u / 74.0) * 3.0 + 1.2, 0, 1)
+            y = size * burst * (0.72 * np.sin(2 * np.pi * 0.11 * u) + 0.28 * np.sin(2 * np.pi * 0.083 * u + 1.0))
+            tr.set_data(xs, yb + U * y)
+            over = np.abs(y) > 0.5
+            starts = np.flatnonzero(over[1:] & ~over[:-1])
+            for h, i in zip(hits, starts[:8]):
+                h.set_data([xs[i + 1]], [yb + U * 0.5 * np.sign(y[i + 1])])
+            note.set_text("a weak neighbour" if size < 0.5 else "a strong neighbour: false messages")
+            wide_.set_text("the idle, 0.1 µs from end to end")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
 def budget(frames=None):
     """Follow the power across the link, in decibels: a waterfall from the transmitter to the receiver's noise. The numbers are the README's link
     budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 4 dB allowed for cables, pointing and connectors, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
@@ -3598,7 +3787,7 @@ def wireline(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers, phase,
+CLIPS = [race, qpv, impostors, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
          steer, stamper, selfcal, comb, dither, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
 
 

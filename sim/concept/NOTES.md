@@ -10,6 +10,7 @@
 | `latency.py` | the legs, the whole turnaround in the time domain | `latency.json` | 2 s |
 | `edge.py` | rev A's received edge explained; what the 0.5 pF does here (section 4) | `edge.json` | 10 s |
 | `position.py` | the region a turnaround leaves | `position.json` | 1 s |
+| `over_the_air.py` | echoes and other people's transmitters against the decision (section 5) | `over_the_air.json` | 26 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
     cd ~/pcbs/CostasLink-FMC/sim/concept && for s in snr_needed latency position edge figures; do python $s.py; done
@@ -38,7 +39,7 @@ Until 2026-12-28 the documents had 30 and 34 (`NEXT_BOARD_PLAN.md` 3.1: half a s
 
 Method: Rice's rate for four thresholds, rms noise frequency 256 MHz. Monte Carlo over 3.1 ms agrees
 within 5 % from 1e6 to 3e8 events a second (3864 counted at the lowest). The one an hour itself is an extrapolation of a
-Gaussian tail: interference, spurs and bursts are not in it.
+Gaussian tail: spurs and bursts are not in it. Echoes and interference: section 5.
 
 **Decision rule.** The documents have two and leave the choice open:
 * *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9 to 10 ns are for this one.
@@ -156,3 +157,49 @@ two add up:
 
 Over 150 draws of the tolerances 0.5 pF leaves 11 to 28 % of overshoot; empty places 17 to 47 %. **Why not more than 0.5 pF:** the amplifier's own gain levels off near 750 MHz where its
 phase turns over, and `sim/baseband.py` counts the margin by the sheet's curves at every run (`docs/DESIGN_NOTES.md` 19.20). By those curves the overshoot itself is less, 10 %.
+
+## 5. What the air adds: echoes, and other people's waves (`over_the_air.py`, 2026-12-29, computed)
+
+Until then echoes had been computed for the time transfer only, and an interferer only for rev A's carrier loop.
+
+**Echoes.** While the link idles a steady echo is invisible: the carrier and level loops take the sum for the idle. A message shows it twice. Before the copy
+arrives the step has the wrong size and angle; after the message has ended the copy goes on, and can look like another message (a ghost). One copy, later than
+about 0.4 ns, at its worst phase:
+
+| the copy against the direct wave | -30 dB | -25 | -20 | -17 | -15 |
+|---|---|---|---|---|---|
+| eats of the half step (0.50), 3 x 3 grid | 0.23 | 0.27 | 0.35 | 0.43 | **0.51** |
+| 5 x 5 | 0.39 | 0.46 | **0.61** | 0.76 | 0.90 |
+| without any echo (the chain's own ringing) | 0.18, 0.29 | | | | |
+
+So with the thresholds set on the idle the 3 x 3 grid stands a copy of about -15 dB and the 5 x 5 one of about -24. **Two cures, and with both far more is allowed:**
+
+* **Set the loop's angle and the thresholds on messages as they arrive**, not on the idle alone. That takes away the wrong size and angle.
+* **Keep silent after an answer until the copies are over** (`gateware/fastpath/quiet.v`: a clock beside the path that can end an answer and never delays one).
+
+| 200 random rooms, 8 m of link, idle at 38 dB | strongest echo (median) | carry the 3 x 3 / 5 x 5 grid | with both cures |
+|---|---|---|---|
+| horns, 15 dBi | -13 dB | 44 % / 16 % | all / all |
+| dishes, 24 dBi | -27 dB | all / 66 % | all / all |
+
+The cures are simulated in gates too, with noise and a copy of -8 dB (`gateware/fastpath/settle_check.py`): 48 of 256 messages showed another pattern and were answered
+twice without `quiet.v`, none with it. **The price:** no message may come until the copies are over, about 0.1 us here.
+
+**On a roof the height matters.** The open ground (or roof) between the dishes sends a copy back, and a 24 dBi dish does not tell it from the direct wave.
+
+* With both dishes sqrt(wavelength x distance) / 2 above it (2.0 m at 300 m, 3.6 at 1 km, 5.1 at 2 km), the copy comes 0.09 ns late and in step: harmless, and +2 to +5 dB.
+* At twice that height it cancels: -3 dB over grass, -14 over something smooth or wet.
+* Higher, it comes 0.7 to 9 ns late and needs the cures. The phase of the copy turns once for wavelength x distance / (2 x height) at one end: 2.6 m at 1 km and 10 m up.
+
+The ground's reflection is taken as 0.3 (rough, grass) and 0.8 (smooth or wet), and as flat. Real roofs have edges: measure.
+
+**Other people's waves.** The receive arm is open: it takes off 0.2 dB at 100 MHz from the carrier, 0.9 at 200, 2.4 at 300, 5.3 at 400, 9 at 500, 20 at 800. With 6 dB of signal to
+noise in reserve another wave's peak may stand 12 dB under the idle (17 with 3 dB in reserve, 9 with 12). For Wi-Fi, whose peaks stand about 8 dB over its mean (est):
+
+| keep this far away, in the beam / beside it | outdoor access point, 36 dBm EIRP | indoor, 23 dBm, behind a 12 dB wall | indoor, no wall |
+|---|---|---|---|
+| 1 km between dishes (mean allowed at the jack -67 dBm) | 9.5 km / 530 m | 530 m / 30 m | 2.1 km / 120 m |
+| 8 m of room between horns (-39 dBm) | 130 m / 13 m | 7 m / 1 m | 29 m / 3 m |
+
+Free space, one transmitter, on the carrier's own channel. A channel filter does not help against a neighbour within some 300 MHz without slowing the edge. What does: the beam, distance,
+another band, and listening only when a message is due.
