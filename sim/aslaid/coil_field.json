@@ -1,0 +1,66 @@
+{
+ "what": "sim/aslaid/coil_field.py: an upper bound from the board's own geometry",
+ "coils": {
+  "L320": {
+   "at": [
+    148.9,
+    29.9
+   ],
+   "net": "SW_5V5",
+   "side_mm": 4.1,
+   "di_dt": 1378723.4042553194,
+   "ripple": 0.3020060790273556,
+   "moment": 0.00017650500000000196
+  },
+  "L330": {
+   "at": [
+    148.9,
+    43.9
+   ],
+   "net": "SW_3V8",
+   "side_mm": 4.1,
+   "di_dt": 1746808.510638298,
+   "ripple": 0.2627144545761567,
+   "moment": 0.00017650500000000196
+  }
+ },
+ "lines": [
+  {
+   "group": "the receive arms: demodulator to amplifier",
+   "net": "DEM_ILO",
+   "nearest_coil_mm": 25.3,
+   "peak_uV": 38.23,
+   "at_the_comparators_uV": 114.68
+  },
+  {
+   "group": "the receive arms: amplifier to comparators",
+   "net": "I_OUTP",
+   "nearest_coil_mm": 124.9,
+   "peak_uV": 0.28,
+   "at_the_comparators_uV": 0.28
+  },
+  {
+   "group": "the comparators' thresholds",
+   "net": "TH_QW2",
+   "nearest_coil_mm": 109.1,
+   "peak_uV": 0.84,
+   "at_the_comparators_uV": 0.84
+  },
+  {
+   "group": "the synthesizers' tuning lines",
+   "net": "TUNE_RX",
+   "nearest_coil_mm": 22.3,
+   "peak_uV": 8.92,
+   "swing_Hz": 812.3,
+   "spur_dBc_at_2.1_MHz": -74.3
+  },
+  {
+   "group": "the reference oscillator's control",
+   "net": "VCXO_VC",
+   "nearest_coil_mm": 14.9,
+   "peak_uV": 210.34,
+   "swing_Hz": 0.49,
+   "spur_dBc_at_2.1_MHz": -138.7
+  }
+ ]
+}

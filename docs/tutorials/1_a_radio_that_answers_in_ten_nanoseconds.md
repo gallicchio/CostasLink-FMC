@@ -221,7 +221,7 @@ edge is about a wavelength late the curl closes on itself, and nothing is left. 
 many wavelengths wide.
 
 A wave of 5.8 GHz is 5 cm long. The dishes of this link are about seven of those across, 35 cm (computed from their
-24 dBi). That gives a beam about 10° wide, 250 times as strong as a wave sent evenly every way. Listening works
+24 dBi). That gives a beam about 9° wide, 250 times as strong as a wave sent evenly every way. Listening works
 the same way round: the dish gathers 250 times as much from ahead, and is nearly deaf to the side.
 
 ### 6. The receiver multiplies by its own carrier
@@ -249,7 +249,8 @@ outputs go through one fast amplifier each, straight to the comparators of secti
 
 [MP4 for a slide](anim/flip.mp4) · [still](anim/flip.png)
 
-Multiplying sounds like arithmetic, and no calculator works 5.8 billion times a second. A mixer does it with a switch.
+Multiplying sounds like arithmetic. But to do it in numbers one would first have to sample the wave, and that costs time
+that this card does not have. A mixer does it with a switch.
 
 Let the wave come in on two wires, one always the opposite of the other. Pass both straight through, and the output is
 the wave: times one. Cross them over, and the output is the wave upside down: times minus one. Four transistors are
@@ -259,7 +260,7 @@ Now let the carrier throw the switch, straight for one half of its turn and cros
 step with the carrier, the switch turns over each time the wave does, and every trough comes out as a crest: the average
 is above zero. When the wave comes half a turn late, the average is below zero by as much. A quarter turn late, it is
 zero. So the average tells how much of the wave keeps step with the carrier, and that is I. A second switch, thrown
-a quarter turn away from the first, tells Q.
+a quarter turn ahead of the first, tells Q.
 
 Multiplying by a square wave of plus and minus one is not quite multiplying by a smooth carrier. The difference is a
 fixed factor, and some faster ripple that the smoothing takes away with the rest. The modulator of section 4 is the
@@ -586,14 +587,17 @@ that shows how different.
 
 In the 1.5 ns that the comparators' filter looks at, over a link of 1 km, one step of the grid is 16 million photons. The
 noise is 2000: about 1000 because the surroundings are warm, and 1000 more from the receiver itself. The trembling that
-quantum mechanics asks for, half a photon in an empty mode, is there as well, and nobody will ever see it here.
+quantum mechanics asks for is there as well: half a photon in an empty mode, and half a photon more for whoever measures I
+and Q both. Beside 2000, nobody will ever see it here.
 
-- **For a radio astronomer** the numbers are the other way round. A radio star of one jansky, which is a bright one, puts about
-  half a photon into each such look of a 25 m dish. Even a receiver cooled to 25 K adds 90. So a telescope averages: over a
-  million looks for that star, which is 1.5 ms, and for one a thousand times fainter over a million times as many, which is
-  25 minutes. Two telescopes that work together need clocks that hold still for as long (Tutorial 2).
+- **For a radio astronomer** the numbers are the other way round. A bright source in the sky, a quasar of one jansky, puts about
+  half a photon into each such look of a 25 m dish. A cooled telescope, with 25 K of noise in all, adds 90. So a telescope averages:
+  over a million looks for that source, which is 1.5 ms, and for one a thousand times fainter over a million times as many, which is
+  25 minutes (for a signal five times its own uncertainty). Two telescopes add their waves in step, for minutes at a time, so their
+  clocks must hold still that long (Tutorial 2).
 - **For a quantum physicist** it says why the photon in the protocol is light. In a mode of 1550 nm light the surroundings put
-  0.000 000 000 000 01 photons, so a single one stands out. At 5.8 GHz it would drown among 1000. The other challenge, which
+  0.000 000 000 000 01 photons, so a detector that counts clicks can see a single one. (I and Q of that light would still tremble
+  by their one photon. A photon counter does not notice it.) At 5.8 GHz a single photon would drown among 1000. The other challenge, which
   needs no secrecy but only speed, can go by radio.
 
 The counting is in [`sim/concept/photons.py`](../../sim/concept/photons.py) (computed).
@@ -619,7 +623,7 @@ pulled in. And the oscillators tremble: their phase wanders by about a degree, w
 origin, and the far points the furthest. That is one more reason why a finer grid is harder than its spacing says.
 
 What cannot be trimmed can be followed. Each threshold is set half way between the messages as they really arrive, not
-where the drawing has them. Then the 5 x 5 grid keeps 0.29 of its 0.50 step in 99 boards of 100, even 10 °C away from
+where the drawing has them. Then the 5 x 5 grid keeps 0.29 of its half step of 0.50, before noise and trembling, in 99 boards of 100, even 10 °C away from
 where the leak was trimmed; the 3 x 3 grid keeps 0.43 (computed, [`sim/concept`](../../sim/concept/NOTES.md), section 6).
 
 #### Follow the power across the link
@@ -722,8 +726,9 @@ The filter has a price that no better part can avoid. To tell two pitches apart,
 drifted apart by about one beat. For carriers 500 MHz apart one beat is 2 ns, and the filter that a link of 1 km would need
 adds 1.8 ns to the answer (computed). A musician knows the same rule: two notes that lie close together
 take a moment to tell apart. So the better way is to put the carriers further apart, and to spend the effort on the
-dishes. With 900 MHz between the carriers and dishes that keep all but a millionth from getting across, no filter is
-needed ([`sim/concept`](../../sim/concept/NOTES.md), section 7; how well two dishes really do is still to be measured).
+dishes. With 900 MHz between the carriers and dishes that keep all but a millionth from getting across, the 3 x 3 grid needs
+no filter. And one thing no filter in front of the receiver can take away: the faint noise that our own transmitter makes on the
+very pitch we listen to. Only the dishes keep that out ([`sim/concept`](../../sim/concept/NOTES.md), section 7; how well two dishes really do is still to be measured).
 
 ### 15. For the record: three more of this board's numbers
 

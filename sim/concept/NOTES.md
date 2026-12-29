@@ -14,7 +14,8 @@
 | `points.py` | mixers' errors, carrier leak, phase noise against the half step (section 6) | `points.json` | 3 s |
 | `own_transmitter.py` | a station's own transmitter in its receiver, the filter that asks for, and the filter's time (section 7) | `own_transmitter.json` | 10 s |
 | `occupied.py` | how wide the transmitted signal is, and its density over the band, for the licence (section 8) | `occupied.json` | 2 s |
-| `photons.py` | the link's levels counted in photons, for the tutorials: a step of the grid, the noise, the vacuum, a radio star, a mode of light | `photons.json` | 1 s |
+| `everything.py` | all the faults at once, on made-up boards, through the gates (section 9) | `everything.json` | 1 min |
+| `photons.py` | the link's levels counted in photons, for the tutorials: a step of the grid, the noise, the vacuum, a quasar, a mode of light | `photons.json` | 1 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
     cd ~/pcbs/CostasLink-FMC/sim/concept && for s in snr_needed latency position edge figures; do python $s.py; done
@@ -321,3 +322,33 @@ The question a licence office asks first, and it had no number here. A message i
   500 MHz apart that a two-way link wants cannot both be there. So the links outdoors need the experimental licence (`docs/research/BANDS_AND_ANTENNAS.md`), and the reason is the width, not the power.
 * **For its form:** two carriers between 4.9 and 6.0 GHz, 0.1 W each, 44 dBm radiated in the dish's beam, 534 MHz occupied, digital quadrature modulation in 20 ns symbols. A cabled test, or one into loads, needs none of it.
 * Not in it: the power amplifier's bending, which adds shoulders near the carrier, and the harmonics. How the rules are read here is mine: the university's office decides (`docs/TO_FETCH.md` item 8).
+
+## 9. All the faults at once (`everything.py`, 2026-12-29, simulated)
+
+Sections 1 to 7 take one thing at a time, and more than one of them hands out the same reserve. Here made-up boards carry everything together: the mixers' angles, unequal pairs, the squeeze, the leak, the ringing, one copy of each message by
+another way, the station's own transmitter answering meanwhile, trembling oscillators, thermal noise, thresholds with their errors. The comparators' edges then go through `settle.v` and `quiet.v` in simulated gates, and the answers are judged.
+
+| grid | distance | TX to RX | the copy | since the trim | thresholds set on | wrong | answered twice |
+|---|---|---|---|---|---|---|---|
+| 3 x 3 | 300 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 0 of 7200 | 24 |
+| 3 x 3 | 1000 m | 76 dB at 500 MHz | -15 dB | 10 C | settled | 0 of 7200 | none |
+| 3 x 3 | 1000 m | 65 dB at 900 MHz | -15 dB | 10 C | settled | 0 of 7200 | none |
+| 5 x 5 | 300 m | 56 dB at 900 MHz | -22 dB | 10 C | settled | 3 of 7200 | none |
+| 5 x 5 | 1000 m | 77 dB at 900 MHz | -22 dB | 10 C | settled | 5 of 7200 | none |
+| 5 x 5 | 1000 m | 77 dB at 900 MHz | -22 dB | 10 C | taken | 4 of 7200 | none |
+| 3 x 3 | 300 m | 64 dB at 500 MHz | -17 dB | 10 C | settled | 0 of 7200 | none |
+| 5 x 5 | 1000 m | 80 dB at 900 MHz | -24 dB | 10 C | settled | 0 of 7200 | none |
+| 5 x 5 | 1000 m | 80 dB at 900 MHz | -24 dB | 10 C | taken | 1 of 7200 | none |
+| 3 x 3 | 1000 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 4945 of 7200 | 5882 |
+| 5 x 5 | 1000 m | 77 dB at 900 MHz | -12 dB | 20 C | idle | 1972 of 7200 | none |
+
+"Settled": on messages held until they rest, as the bring-up program does it. "Taken": on the points as they stand when the timer ends. "Idle": by the drawing. The last two rows lie beyond the limits, to show that the test can fail.
+
+* **With every fault at the limit that its own section gives it, the 3 x 3 grid makes no mistake, and the 5 x 5 about one in 2000.** With 3 dB more between TX and RX and a copy 2 dB weaker the double answers go as well.
+  A protocol that catches a cheat by 15 wrong answers in 100 does not notice one in 2000.
+* **The isolation must count the own messages' edges** (section 7): 61 dB in place of 59 for the first row. At 55 dB, which the steady tone alone would nearly allow, 17 of 480 went wrong.
+* **The few mistakes that were looked at, five, are all of one kind:** on one board in some hundreds, the receiver's own overshoot carries a point over the next threshold for a nanosecond, just when the timer ends. Setting the thresholds on the points as they are taken
+  halves them or better when the board has moved by 20 C (31 against 101 in 14 400); at 10 C it hardly matters.
+* **A longer settling time does not help the 5 x 5 grid** once the echo and the own answer are there: 15 to 17 wrong in 4800 with 1.5 and 1.8 ns, none with 1.2, 35 with 0.9.
+* The answer's moment wanders with the message by 0.3 to 0.5 ns (1 to 99 %). The verifiers must allow for it.
+* Not in it: other people's transmitters, more than one copy, a gate delay other than the 0.15 ns taken here, and anything measured.

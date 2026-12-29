@@ -44,7 +44,7 @@ tutorial, one picture at a time and full screen, with the arrow keys or a presen
 | [How a dish makes a beam](anim/beam.mp4) | The one part everybody knows by sight: a mirror whose shape makes all parts of the wave agree. |
 | [The receiver multiplies by its own carrier](anim/demodulate.mp4) | Averaging the wave times a copy of the carrier gives I and Q back. |
 | [The pattern of comparators is the message](anim/windows.mp4) | Comparators cut the plane into windows. Their pattern of ones and zeros is the message. |
-| [How many photons is that?](anim/photons.mp4) | The same plane as in a quantum optics lab, with 2000 photons of noise in place of a half: why the photon is light and this message is radio. |
+| [How many photons is that?](anim/photons.mp4) | The same plane as in a quantum optics lab, with 2000 photons of noise in place of one: why the photon is light and this message is radio. |
 | [A sampler waits for its clock](anim/clockless.mp4) | The one unusual choice: nothing on the path waits for a clock. |
 | [One message through the card](anim/through.mp4) | Wave, voltage, bit, bit, wave: the same ideas in this card's own numbers. |
 | [The same message, twice](anim/echo.mp4) | What the air adds: a copy by a longer way looks like a new message. Silence after each answer cures it. |
@@ -57,7 +57,7 @@ tutorial, one picture at a time and full screen, with the arrow keys or a presen
 | show | to say |
 |---|---|
 | [Two dishes, one star](anim/fringe.mp4) | The need: at 5.8 GHz one picosecond between the dishes turns the fringe by 2°. |
-| [How many photons is that?](anim/photons.mp4) | A star is half a photon among a hundred: why a telescope averages, and needs a clock that holds still. |
+| [How many photons is that?](anim/photons.mp4) | A bright quasar is half a photon among ninety: why telescopes average, and why two of them need clocks that hold still. |
 | [Two clocks, an unknown delay](anim/twoway.mp4) | A mark each way: half the difference is the clocks, half the sum is the path. |
 | [The one assumption](anim/cancels.mp4) | The path may move as it likes. The card's own delays may not. |
 | [Noise averages away](anim/average.mp4) | After a second the noise is gone. What is left is the fixed errors. |
@@ -76,7 +76,7 @@ tutorial, one picture at a time and full screen, with the arrow keys or a presen
 |---|---|
 | [Eight sheets of copper, one board](anim/sheets.mp4) | What a circuit board is, on this one's real copper, and the way of a message through its layers. |
 | [Gain staging](anim/levels.mp4) | Between the noise and the ceiling: why there are two amplifiers and an attenuator. |
-| [How a circuit multiplies](anim/flip.mp4) | The heart of every radio: four transistors that swap two wires in time with the carrier. |
+| [How a circuit multiplies](anim/flip.mp4) | The heart of most radios: a switch that swaps two wires in time with the carrier. Here it is four transistors. |
 | [Real parts bend the grid](anim/bent.mp4) | Leak, lean, squeeze and tremble: what the parts take before any noise arrives, and what gives it back. |
 | [The first amplifier decides](anim/firstamp.mp4) | Why the first part after the antenna is the one to spend money on. |
 | [When is a wire a line?](anim/wireline.mp4) | When the edge is shorter than the time there and back, a wire is a road for a wave. |

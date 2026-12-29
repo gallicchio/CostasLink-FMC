@@ -1166,10 +1166,10 @@ def settle(frames=None):
              "On the way to a far point the signal crosses other messages' windows. So the answer has to wait.", 26.0, evidence="simulated", still=18.9)
     ax = c.ax
     acts = [(0.0, "A message to the far corner of the 25 points, slowed down 3 billion times."),
-            (2.6, "Half way there, the comparators show another message, and the table believes them."),
+            (2.6, "Half way there, the comparators show another message, and the logic believes them."),
             (5.9, "Its answer is right in the end, but wrong for 0.7 ns: long enough to be sent."),
             (10.6, "So let a timer start when the signal leaves the idle's window, and hold the answer back."),
-            (15.6, "When the timer ends, the signal has settled. Out goes the answer, and only the right one."),
+            (15.6, "When the timer ends, the signal is in the right window to stay. Out goes the answer."),
             (19.6, "A peak of noise leaves the window too. But it is back at once, and the timer clears."),
             (23.2, "The timer is a chain of gates, 0.15 ns each: no clock. The price is 1 to 1.6 ns.")]
     ox, oy, U = 24.5, 45.0, 9.4                                           # the plane's I = 0, Q = 0; the idle stands at I = 1
@@ -1192,7 +1192,7 @@ def settle(frames=None):
     x0, x1 = 88.0, 153.0
     X = lambda u: x0 + (x1 - x0) * (u - 3.0) / 2.6                        # noqa: E731
     h = 6.0
-    rows = [(57.5, "what the table says"), (40.0, "the timer: a chain of gates"), (22.5, "what is let out")]
+    rows = [(57.5, "what the logic would answer"), (40.0, "the timer: a chain of gates"), (22.5, "what is let out")]
     for y, w in rows:
         label(ax, x0, y + h + 2.8, w, ha="left", weight="bold")
     fills = {"idle": fs.PANEL, "wrong": fs.ORANGE, "right": fs.AQUA}
@@ -1262,7 +1262,7 @@ def settle(frames=None):
         later[0].set_alpha(seen), later[1].set_alpha(seen)
         for (y, _), ln in zip(rows, now):
             ln.set_data([X(u)] * 2, [y - 1.0, y + h + 1.0]), ln.set_visible(kind != "plain" or y == rows[0][0])
-        n_txt.set_position((X(u), 53.8 if kind == "plain" else 18.9)), n_txt.set_text("%.1f ns" % (u - t_out) if u > t_out and kind != "peak" else "")
+        n_txt.set_position((min(X(u), 139.0), 53.8 if kind == "plain" else 18.9)), n_txt.set_text("%.1f ns after leaving the idle" % (u - t_out) if u > t_out and kind != "peak" else "")
         c.caption(t, acts)
 
     later = [o for o in ax.texts if o.get_text() in (rows[1][1], rows[2][1])]
@@ -4087,22 +4087,22 @@ def flip(frames=None):
             (25.0, "So the average tells how much of the wave keeps step with the carrier: that is I.")]
     keys = [(0.0, 0.0), (17.0, math.pi), (21.0, math.pi / 2), (25.0, 0.0)]
 
-    def late(t):
-        return piecewise(max(0.0, t), keys, dur=0.9)
-
-    def wave(t):
-        return math.sin(2 * math.pi * t / T - late(t))
+    def late(t):                                                          # it jumps, and the whole strip with it: a phase that slides would bend the wave into a shape no carrier has
+        return [p for t0, p in keys if t >= t0][-1] if t > 0 else 0.0
 
     def sw(t):
         return (1 if math.sin(2 * math.pi * (t - START) / T + 1e-9) >= 0 else -1) if t >= START else -1 if 5.0 <= t < 8.0 else 1
 
     x0, x1, x2, x3, cy, g = 14.0, 30.0, 48.0, 64.0, 47.0, 8.0              # the wires: in, the switch, out; half the distance between them
-    label(ax, (x1 + x2) / 2, 73.0, "four transistors, used as switches", weight="bold", va="baseline")
+    label(ax, (x1 + x2) / 2, 73.0, "four transistors: two are on, two are off", weight="bold", va="baseline")
     ax.add_patch(FancyBboxPatch((x1 - 1.5, cy - g - 5.0), x2 - x1 + 3.0, 2 * g + 10.0, boxstyle="round,pad=0,rounding_size=1.5", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.5, zorder=1))
     for s in (1, -1):
         ax.plot([x0, x1], [cy + s * g] * 2, color=fs.AQUA, lw=4, zorder=3)
         ax.plot([x2, x3], [cy + s * g] * 2, color=fs.BLUE, lw=4, zorder=3)
-    way = [ax.plot([], [], color=fs.INK, lw=4, zorder=4, solid_capstyle="round")[0] for _ in range(2)]
+    way, gate = [], []                                                    # the four ways through, a transistor in each: two straight, two crossed
+    for a, b, q in ((1, 1, 0.5), (-1, -1, 0.5), (1, -1, 0.27), (-1, 1, 0.27)):
+        way.append(ax.plot([x1, x2], [cy + a * g, cy + b * g], solid_capstyle="round")[0])
+        gate.append(ax.plot([x1 + q * (x2 - x1)], [cy + g * (a + q * (b - a))], "o", ms=19, mew=3)[0])
     ends = [ax.plot([x] * 2, [cy + g, cy - g], "o", ms=9, color=fs.INK, mew=0, zorder=5)[0] for x in (x1, x2)]    # noqa: F841
     sign = {(x, s): label(ax, x, cy + s * g, "", size=30, weight="bold") for x in (x0 - 4.0, x3 + 4.0) for s in (1, -1)}
     label(ax, x0 + 5.0, cy - g - 9.0, "the wave", size=T_LAB), label(ax, x3 - 5.0, cy - g - 9.0, "the product", size=T_LAB)
@@ -4120,13 +4120,16 @@ def flip(frames=None):
     mean, = ax.plot([], [], color=fs.INK, lw=4.5, zorder=7, solid_capstyle="butt")
     mt = label(ax, w1, ys[2] + a + 2.6, "", size=T_LAB, ha="right", weight="bold")
     label(ax, w0, ys[2] - a - 2.8, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, w1, ys[2] - a - 2.8, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
-    c.footer("In the ADL5380 this switch turns 5.8 billion times a second. A second one, thrown a quarter turn later, gives Q.")
+    c.footer("In the ADL5380 the switch goes there and back 5.8 billion times a second. A second one, a quarter turn ahead, gives Q.")
 
     def draw(t):
         s = sw(t)
-        for k, ln in enumerate(way):
-            y = cy + (g if k == 0 else -g)
-            ln.set_data([x1, x2], [y, cy + s * (y - cy)])
+        for k, (ln, tr) in enumerate(zip(way, gate)):
+            lit = (k < 2) == (s > 0)
+            ln.set_color(fs.INK if lit else fs.GRID), ln.set_linewidth(4.0 if lit else 2.4), ln.set_zorder(4 if lit else 3)
+            tr.set_markeredgecolor(fs.INK if lit else GREY), tr.set_markerfacecolor(fs.INK if lit else "white"), tr.set_zorder(6 if lit else 5)
+        ph = late(t)
+        wave = lambda u: math.sin(2 * math.pi * u / T - ph)               # noqa: E731
         v = wave(t)
         for (x, up), o in sign.items():
             u = v * up * (s if x > 40 else 1)
@@ -4143,11 +4146,10 @@ def flip(frames=None):
         nonlocal fill
         fill.remove()
         fill = ax.fill_between(xs, ys[2], ys[2] + a * wv * st, color=fs.BLUE_WASH, lw=0, zorder=2)
-        back = np.linspace(t - T, t, 60)
-        m = float(np.mean([wave(u) * sw(u) for u in back]))
-        vis = t >= START + T
-        mean.set_data([w0, w0 + (w1 - w0) / 3.0] if vis else [], [ys[2] + a * m] * 2 if vis else [])
-        mt.set_text(("average: %s" % ("above zero" if m > 0.12 else "below zero" if m < -0.12 else "zero")) if vis else "")
+        m = float(np.mean([wave(u) * sw(u) for u in np.linspace(t - T, t, 60)]))
+        vis = t >= START + 3.0 * T                                        # the strip is full of the switch's work: one average for all of it
+        mean.set_data([w0, w1] if vis else [], [ys[2] + a * m] * 2 if vis else [])
+        mt.set_text(("average (black): %s" % ("above zero" if m > 0.12 else "below zero" if m < -0.12 else "zero")) if vis else "")
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -4165,10 +4167,10 @@ def beam(frames=None):
     acts = [(0.0, "A small antenna sends its wave every way at once. Little of it goes where you want it."),
             (5.0, "A dish is a mirror of one special shape: by way of it, every path to this line is equally long."),
             (13.0, "So all parts of the wave leave in step, as one flat front."),
-            (19.0, "Straight ahead, far away, the parts arrive together. End to end, their arrows reach furthest."),
-            (24.0, "To the side, one edge of the dish is further away. Its part comes late: the arrows curl up."),
+            (19.0, "Cut the dish into nine strips. Far ahead they arrive together: their arrows line up."),
+            (24.0, "To the side, one edge is further away. Its part comes late, and a late arrow is turned."),
             (29.0, "Ten degrees to the side they close on themselves: the parts cancel."),
-            (33.0, "What is left is a beam 10° wide, 250 times stronger than the small antenna's wave."),
+            (33.0, "4° off, half the power is left. 10° off, none. Ahead: 250 times the small antenna's."),
             (36.5, "Listening works the same way: 250 times more from ahead, and little from the side.")]
     k = 2 * math.pi / lam
     gx, gy = np.meshgrid(np.linspace(8.0, 152.0, 577), np.linspace(18.0, 71.0, 213))
@@ -4204,9 +4206,12 @@ def beam(frames=None):
     ye = np.linspace(-1, 1, n + 1)
     yc = (ye[1:] + ye[:-1]) / 2
     area = np.array([np.sqrt(np.maximum(0, 1 - np.linspace(p, q, 50) ** 2)).mean() for p, q in zip(ye[:-1], ye[1:])])
-    area = area / area.sum() * 62.0
-    ox, oy = 86.0, 33.0
-    arrows = [arrow(ax, fs.BLUE, lw=4.0, head=15) for _ in range(n)]
+    area = area / area.sum() * 50.0
+    ox, oy = 90.0, 33.0
+    tint = LinearSegmentedColormap.from_list("strips", ["#7cc0ff", fs.BLUE, "#0a2f5c"])
+    arrows = [arrow(ax, tint(m / (n - 1)), lw=4.0, head=15) for m in range(n)]
+    mouth = [ax.plot([xl, xl], [cy + D / 2 * p + 0.35, cy + D / 2 * q - 0.35], color=tint(m / (n - 1)), lw=9, solid_capstyle="butt", zorder=6)[0] for m, (p, q) in enumerate(zip(ye[:-1], ye[1:]))]
+    how = label(ax, 117.0, 18.6, "", size=T_LAB)
     total = arrow(ax, fs.INK, lw=3.0, head=20, z=7)
     tl = label(ax, 0, 0, "", size=T_LAB, weight="bold")
     head = label(ax, 117.0, 73.0, "", weight="bold", va="baseline")
@@ -4217,10 +4222,14 @@ def beam(frames=None):
     mo_t = label(ax, xl + 1.0, cy - D / 2 - 6.0, "", size=T_LAB, ha="left")
     lobe = ax.add_patch(Polygon([[0, 0]] * 3, closed=True, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.5, zorder=2))
     lobe_t = label(ax, 96.0, cy, "", size=T_LAB, weight="bold")
+    half = [ax.plot([], [], color=fs.INK, lw=2.5, ls=(0, (5, 4)), zorder=5)[0] for _ in range(2)]
+    half_t = [label(ax, 0, 0, "", size=T_LAB, ha="right") for _ in range(2)]
     from scipy.special import j1
     th = np.radians(np.linspace(-60, 60, 1201))
     u = math.pi * D / lam * np.sin(th)
     pat = np.abs(np.where(np.abs(u) < 1e-6, 1.0, 2 * j1(u) / np.where(np.abs(u) < 1e-6, 1, u))) ** 2
+    half_deg = float(np.degrees(np.interp(-0.5, -pat[600:680], th[600:680])))
+    assert 4.0 < half_deg < 4.5
     v = 9.0                                                               # canvas units a second: the waves
     c.footer("At 5.8 GHz the wave is 5 cm long, and a 24 dBi dish about 35 cm wide: drawn to scale. A pair of them wins back 48 dB.")
 
@@ -4254,6 +4263,9 @@ def beam(frames=None):
         for m, arw in enumerate(arrows):
             arw.set_visible(far)
             arw.set_positions((ox + z[m].real, oy + z[m].imag), (ox + z[m + 1].real, oy + z[m + 1].imag))
+        for ln in mouth:
+            ln.set_alpha(ramp(t, 19.4, 0.6) * (1 - ramp(t, 32.7, 0.4)))
+        how.set_text("each arrow: one strip. Its angle: how late it is." if far else "")
         big = far and abs(z[-1]) > 4.0
         total.set_visible(big)
         dn = 4.0
@@ -4274,8 +4286,12 @@ def beam(frames=None):
         R = 100.0 * pat * ramp(t, 33.2, 1.2)
         pts = np.stack([xl - 1 + R * np.cos(th), cy + R * np.sin(th)], 1)
         lobe.set_xy(pts), lobe.set_visible(t >= 33.2)
-        lobe_t.set_text("10° wide between its half-power edges" if t >= 34.4 else "")
-        lobe_t.set_position((98.0, cy + 13.0))
+        lobe_t.set_text("the blue shape: how strong in each direction" if t >= 34.4 else "")
+        lobe_t.set_position((104.0, cy + 19.5))
+        for sg, ln, tx in zip((1, -1), half, half_t):
+            q = 108.0 * ramp(t, 34.4, 1.0)
+            ln.set_data([xl, xl + q], [cy, cy + sg * q * math.tan(math.radians(half_deg))]) if t >= 34.4 else ln.set_data([], [])
+            tx.set_position((150.0, cy + sg * (108.0 * math.tan(math.radians(half_deg)) + 2.8))), tx.set_text("%.0f° off: half the power" % half_deg if t >= 35.2 else "")
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -4293,7 +4309,7 @@ def bent(frames=None):
     LEAK = P["leak_steps_untrimmed"] * np.exp(1j * math.radians(95))
     acts = [(0.0, "The plan: 24 messages round the idle, each in the middle of its window."),
             (4.0, "The modulator leaks a little bare carrier. It pushes every point by the same step."),
-            (9.0, "The receiver turns the picture until the idle is back on +I. The far points miss their windows."),
+            (9.0, "The receiver turns the picture until the idle is back on the I axis. The far points miss."),
             (15.0, "The cure: four small voltages push back, until the leak is gone."),
             (19.5, "The modulator's two carriers are not quite a quarter turn apart, so the squares lean."),
             (24.0, "The last amplifier has less to give at full power, so the corners are pulled in."),
@@ -4318,23 +4334,29 @@ def bent(frames=None):
     # the bars
     x0, wid = 88.0, 58.0                                                  # half a step is wid long
     label(ax, x0, 73.0, "taken from the half step, at the worst point", weight="bold", va="baseline", ha="left")
-    th = math.radians(P["phase_deg"]) * abs(s0).max()
+    label(ax, x0 + wid, 69.4, "0.5", size=T_NOTE, color=fs.INK2, ha="right")
+    th = P["grids"]["5x5"]["phase_noise_rms_at_corner"]["Q"]
+    big = label(ax, ox + 1.0 * U, 13.4, "", weight="bold", va="baseline", color=fs.INK)
+    hs = ax.annotate("", (0, 0), (0, 0), arrowprops=dict(arrowstyle="<|-|>", color=fs.INK, lw=2.5, mutation_scale=16, shrinkA=0, shrinkB=0), zorder=9)
+    hs.set_visible(False)
+    hs_t = label(ax, ox + 1.0 * U, 13.4, "", weight="bold", va="baseline")
     rows = [(5.0, "the carrier's leak, not trimmed", 0.5, fs.CRIT, "all of it"),
             (16.5, "the leak trimmed, then 10 °C warmer", al["leak, 10 C after its trim"]["idle"], fs.ORANGE, None),
             (20.5, "angles that are not 90°", al["modulator"]["idle"] + al["demodulator"]["idle"], fs.ORANGE, None),
             (25.0, "corners pulled in", al["squeeze"]["idle"], fs.ORANGE, None),
-            (29.5, "trembling, on average", th, fs.ORANGE, None)]
+            (29.5, "trembling, typical (rms)", th, fs.ORANGE, None),
+            (31.2, "left before the trembling, thresholds as drawn", all_["idle, 10 C"]["left_1pct"], fs.GOOD, None)]
     left = all_["messages, 10 C"]["left_1pct"]
-    rows.append((36.0, "left over, with thresholds that follow", left, fs.GOOD, None))
+    rows.append((36.0, "left before the trembling, thresholds that follow", left, fs.GOOD, None))
     bars = []
     for n, (t0, name, v, col, word) in enumerate(rows):
-        y = 63.5 - 8.2 * n
+        y = 63.0 - 7.3 * n
         tx = label(ax, x0, y + 2.9, name, size=T_LAB, ha="left")
         back = ax.add_patch(Rectangle((x0, y - 1.6), wid, 2.6, fc=fs.PANEL, ec="none", zorder=1))
         b = ax.add_patch(Rectangle((x0, y - 1.6), 0.0, 2.6, fc=col, ec="none", zorder=3))
         num = label(ax, x0, y - 0.3, word or "%.2f" % v, size=T_LAB, ha="left", weight="bold")
         bars.append((t0, v, y, tx, back, b, num))
-    c.footer("In steps of the grid (computed: sim/concept/points.py). The leak is drawn as it is, the other three faults three times too large.")
+    c.footer("Steps of the grid, computed (sim/concept/points.py). Left: ringing and unequal parts counted too. The bars do not simply add.")
     rng = np.random.default_rng(4)
     ghosts = np.radians(P["phase_deg"]) * MAG * rng.standard_normal(26)
 
@@ -4375,6 +4397,10 @@ def bent(frames=None):
             smear.set_data(ox + U * g.real, oy + U * g.imag)
         else:
             smear.set_data([], [])
+        big.set_text("drawn three times too large" if 20.0 <= t else "")
+        half = 0.8 <= t < 4.0
+        hs.set_visible(half), hs_t.set_text("half a step: from a point to its threshold" if half else "")
+        hs.set_position((ox + U * A, oy + U)), setattr(hs, "xy", (ox + U * (A + 0.5), oy + U))
         show = 4.7 <= t < 9.6 and abs(d) > 0.05
         push.set_visible(show)
         push.set_positions((ox + U * s0[idle].real, oy), (ox + U * (s0 + d)[idle].real, oy + U * (s0 + d)[idle].imag))
@@ -4399,12 +4425,12 @@ def shout(frames=None):
     ax = c.ax
     OWN, MSG = 20.0, 20 + 48 - 4 - 107.7
     acts = [(0.0, "A message comes in from one station while our own wave goes out to another."),
-            (5.0, "Where the two dishes stand, our own wave is two million times stronger."),
+            (5.0, "What we send is two million times stronger than what we catch."),
             (10.0, "The first help: dishes that look away from each other. One part in 100 000 gets across."),
             (16.0, "The second help: we send on another pitch, and a filter lets only the message's through."),
-            (21.5, "Our own wave is a small, fast ripple now, 100 times weaker than the message."),
+            (21.5, "The third help: the receiver smooths the fast ripple away. 1/100 of the message is left."),
             (26.5, "But a filter takes time. To tell two pitches apart it must listen for about one of their beats."),
-            (32.5, "Put the pitches further apart and turn the dishes further away, and no filter is needed.")]
+            (32.5, "Pitches further apart, dishes better screened: then the 3 × 3 grid needs no filter.")]
     lev = [(0.0, OWN), (10.6, OWN - 50.0), (16.8, OWN - 75.0), (22.0, OWN - 75.0 - d["arm_db"]["500"]), (33.2, OWN - 60.0 - d["arm_db"]["900"])]
     # the station
     yt, yr, xd = 60.0, 34.0, 26.0
@@ -4415,7 +4441,7 @@ def shout(frames=None):
     inc, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=4)
     leak = FancyArrowPatch((xd + 9.0, yt - 6.0), (xd + 7.0, yr + 4.0), connectionstyle="arc3,rad=-0.35", arrowstyle="-|>", mutation_scale=18, color=fs.ORANGE, lw=3.0, zorder=6)
     ax.add_patch(leak)
-    xs_ = [(xd + 3.0, 47.0), (59.0, 68.0), (84.0, 93.0)]                  # the wire's three stretches: dish to filter, filter to receiver, after it
+    xs_ = [(xd + 3.0, 47.0), (59.0, 68.0), (84.0, 97.0)]                  # the wire's three stretches: dish to filter, filter to receiver, after it
     boxes, names = [], []
     for x0, x1, name in ((47.0, 59.0, "filter"), (68.0, 84.0, "receiver")):
         boxes.append(ax.add_patch(FancyBboxPatch((x0, yr - 5.5), x1 - x0, 11.0, boxstyle="round,pad=0,rounding_size=1.2", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.8, zorder=5)))
@@ -4446,25 +4472,32 @@ def shout(frames=None):
         a2 = a1 - 25.0 * ramp(t, 16.8, 1.6) * (1 - far)
         a3 = a2 - (d["arm_db"]["500"] + (d["arm_db"]["900"] - d["arm_db"]["500"]) * far) * ramp(t, 22.0, 1.6)
         x = np.linspace(xd + 5.0, 93.0, 300)
-        out.set_data(x, yt + size(OWN) * np.sin(2 * math.pi * (x / 6.0 - 1.3 * t)))
+        out.set_data(x, yt + size(OWN) * np.sin(2 * math.pi * (x / 4.5 - 1.3 * t)))
         x = np.linspace(4.0, xd - 5.0, 120)
         inc.set_data(x, yr + size(MSG) * np.sin(2 * math.pi * (x / 5.0 - 1.1 * t)))
         for (p, q), w, m, lv in zip(xs_, own, msg, (a1, a2, a3)):
             x = np.linspace(p, q, 80)
-            w.set_data(x, yr + size(lv) * np.sin(2 * math.pi * (x / 2.2 - 1.3 * t)))
-            m.set_data(x, yr + size(MSG) * np.sin(2 * math.pi * (x / 5.0 - 1.1 * t)))
+            if p < 80:                                                    # two waves whose lengths differ by a tenth, as the carriers' do
+                w.set_data(x, yr + size(lv) * np.sin(2 * math.pi * (x / 4.5 - 1.3 * t)))
+                m.set_data(x, yr + size(MSG) * np.sin(2 * math.pi * (x / 5.0 - 1.1 * t)))
+            else:                                                         # behind the receiver: the message is a level, and the other wave is a ripple on it
+                x = np.linspace(p, q, 400)
+                lev_ = 3.0 * np.tanh(6.0 * np.sin(2 * math.pi * (x / 17.0 - 0.32 * t)))
+                m.set_data(x, yr + lev_)
+                w.set_data(x, yr + lev_ + size(lv) * np.sin(2 * math.pi * (x / 1.6 - 1.7 * t)))
         leak.set_linewidth(1.2 + 3.6 * (1 - 0.8 * ramp(t, 10.6, 1.6)))
         bo.set_height(max(0.4, Y(L) - yb))
         diff = L - MSG
         if t >= 5.4:
-            gap.set_text("2 million\ntimes" if t < 10.6 else "" if t < 12.4 else "20 times" if t < 16.8 else "" if t < 18.6 else "1/13" if t < 22.0 else "" if t < 23.8 else "1/100" if t < 33.2 else "" if t < 35.0 else "1/80")
+            gap.set_text("2 million\ntimes" if t < 10.6 else "" if t < 12.4 else "20 times\nthe message" if t < 16.8 else "" if t < 18.6 else "1/13 of\nthe message" if t < 22.0 else "" if t < 23.8 else "1/100 of\nthe message" if t < 33.2 else "" if t < 35.0 else "1/80 of\nthe message")
         else:
             gap.set_text("")
-        gap.set_position((119.0, Y(20) - 6.0) if diff > 40 else (138.0, Y(L) + 3.4))
+        gap.set_position((119.0, Y(20) - 6.0) if diff > 40 else (138.0, Y(L) + 4.8))
         on = ramp(t, 16.2, 0.8) * (1 - far)
         boxes[0].set_linestyle((0, (4, 3)) if far > 0.5 else "-"), ftext.set_text("no filter" if far > 0.5 else "filter"), ftext.set_fontsize(T_NOTE if far > 0.5 else T_LAB)
         boxes[0].set_facecolor(fs.AQUA_WASH if on > 0.5 else fs.PANEL)
         boxes[0].set_edgecolor(fs.AQUA if on > 0.5 else fs.PANEL_EDGE)
+        boxes[1].set_facecolor(fs.AQUA_WASH if t >= 21.8 else fs.PANEL), boxes[1].set_edgecolor(fs.AQUA if t >= 21.8 else fs.PANEL_EDGE)
         tm.set_text("+0 ns" if far > 0.5 else "+%.1f ns" % adds if t >= 27.0 else "")
         c.caption(t, acts)
 
@@ -4490,7 +4523,7 @@ def _sheets(px=10):
     rx = re.compile(r"^DEM_[IQ](HI|LO)(_S)?$|^[IQ]_(IN|OUT|AMP)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
     tx = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
     rf = (set(NC.RF_NETS) - set(NC.PULSE_NETS)) | set(NC.TR_LINES)
-    volts = [(r"^12|JACK_IN|FAN", fs.ORANGE), (r"^8V|^5V", fs.YELLOW), (r"^3V|^3P3", "#6aabf1"), (r"^2V5|^1V8|VADJ", fs.AQUA), (r"^N2V5", fs.VIOLET)]
+    volts = [(r"^12|JACK_IN|FAN", "#e0a24a"), (r"^8V|^5V", "#f0d98a"), (r"^3V|^3P3", "#cdb3e6"), (r"^2V5|^1V8|VADJ", "#e8a9bd"), (r"^N2V5", "#a98a6d")]      # colours that mean nothing else in the clips
 
     def color(net, sheet):
         if net == "GND":
@@ -4532,24 +4565,24 @@ def sheets(frames=None):
     """What a circuit board is made of: the card's own eight sheets of copper, pulled apart, each with its job, and then a message's way through them. Every sheet is the real one, from the KiCad file."""
     ims, vias, out, ways = _sheets()
     c = Clip("sheets", "Eight sheets of copper, one board",
-             "This card's own copper, sheet by sheet. Each has one job, and their order is part of the design.", 50.0, evidence="design", still=49.2)
+             "This card's own copper, sheet by sheet. Each has its main job, and the order is part of the design.", 53.5, evidence="design", still=52.6)
     ax = c.ax
     from matplotlib.transforms import Affine2D
     from matplotlib.collections import LineCollection
-    jobs = [("The top: parts and the radio's lines", "The 5.8 GHz wave stays up here (black), and never\ngoes through a hole.", ["F.Cu"]),
-            ("Second: ground", "Copper on nine tenths of the board. It is the other half\nof every line on the top.", ["In1.Cu"]),
-            ("Third: the fast signals", "I and Q (blue) run 95 mm here on their way to the\ncomparators, with ground above and ground below.", ["In2.Cu"]),
-            ("Fourth and seventh: ground again", "They close the fast sheet in from below, and part the\nslow signals from the back.", ["In3.Cu", "In6.Cu"]),
-            ("Fifth: the supplies", "12 V orange, 5 V and 8 V yellow, 3.3 V blue, 2.5 V green:\nevery circuit has an island of its own.", ["In4.Cu"]),
-            ("Sixth: the slow signals", "Settings and read-outs, which may cross under anything here.\nAnd one of the answer's two voltages (green).", ["In5.Cu"]),
-            ("The back: the connector", "The answer (green) comes from the FPGA here, on eight\npairs of wires.", ["B.Cu"])]
+    jobs = [("The top: parts and the radio's lines", "Black: the way of the 5.8 GHz wave.", ["F.Cu"]),
+            ("Second: ground", "Copper on nine tenths of the board.", ["In1.Cu"]),
+            ("Third: the fast signals", "Blue: I and Q, 95 mm to the comparators.", ["In2.Cu"]),
+            ("Fourth and seventh: ground again", "", ["In3.Cu", "In6.Cu"]),
+            ("Fifth: the supplies", "The colours are the voltages, from −2.5 to +12 V.", ["In4.Cu"]),
+            ("Sixth: slow signals, and half of the answer", "Green: one of the answer's two voltages.", ["In5.Cu"]),
+            ("The back: the connector", "Green: the answer, on eight pairs of wires.", ["B.Cu"])]
     T1 = 7.6
-    each = 4.4
+    each = 4.7
     t_via = T1 + each * len(jobs)                                         # 38.4
     t_in, t_out = t_via + 3.4, t_via + 7.4
-    says = ["The top carries the parts, and the radio wave on its lines.",
+    says = ["The top carries the parts and the radio's lines. The wave never goes through a hole.",
             "Right under it lies ground. A wave runs between its line and this sheet.",
-            "The fast signals cross between two sheets of ground, where nothing disturbs them.",
+            "The fast signals cross between two sheets of ground, where little disturbs them.",
             "Two more sheets of ground keep the others apart.",
             "One sheet is cut into islands, one for each supply.",
             "Slow signals get a sheet far from the radio, with the supplies between.",
@@ -4577,13 +4610,20 @@ def sheets(frames=None):
     F = lambda x, y: (fx + k * x, fy - k * y)                             # noqa: E731
     base = ax.add_patch(Polygon([F(*q) for q in out], closed=True, fc="#fbfbfc", ec=GREY, lw=1.4, zorder=2.5))
     holes = ax.plot(*zip(*[F(*q) for q in vias]), "o", ms=2.0, color=fs.INK2, mew=0, zorder=4)[0]
-    way = {key: ax.add_collection(LineCollection([[F(*q) for q in pts] for _, pts in ways[key]], linewidths=2.2, colors=col, zorder=5, capstyle="round")) for key, col in (("rx", fs.BLUE), ("tx", fs.AQUA), ("rf", fs.INK))}
+    mid = lambda pts: np.mean(np.array(pts), 0)                           # noqa: E731
+    ways["rf_in"] = [q for q in ways["rf"] if 110 < mid(q[1])[0] < 170 and mid(q[1])[1] > 44]
+    ways["rf_out"] = [q for q in ways["rf"] if 110 < mid(q[1])[0] < 170 and mid(q[1])[1] < 20]
+    way = {key: ax.add_collection(LineCollection([[F(*q) for q in pts] for _, pts in ways[key]], linewidths=2.2, colors=col, zorder=5, capstyle="round"))
+           for key, col in (("rx", fs.BLUE), ("tx", fs.AQUA), ("rf_in", fs.INK), ("rf_out", fs.INK))}
+    ends = [label(ax, fx + k * 170, fy - 68.5 * k - 2.4, "from the antenna", size=T_NOTE, ha="right"), label(ax, fx, fy - 68.5 * k - 2.4, "to and from the FPGA", size=T_NOTE, ha="left"),
+            label(ax, fx + k * 170, fy + 2.2, "to the antenna", size=T_NOTE, ha="right")]
     name_t = label(ax, fx, 35.0, "", size=T_CAP + 1, weight="bold", ha="left")
     job_t = label(ax, fx, 28.5, "", size=T_LAB, ha="left")
     # the ways through the stack: (x, y, sheet); drawn straight from place to place
     inn = [(166, 62.5, 0), (122, 56.5, 0), (120, 52, 0), (120, 52, 2), (34, 48, 2), (34, 48, 0), (20, 47, 0), (13, 40, 0), (9, 34, 7)]
     ans = [(9, 24, 7), (70, 24, 7), (84, 12, 7), (84, 12, 2), (118, 8, 2), (118, 8, 0), (123, 6, 0), (166, 6, 0)]
     lines = [ax.plot([], [], color=col, lw=4.5, zorder=20, solid_capstyle="round", solid_joinstyle="round")[0] for col in (fs.BLUE, fs.AQUA)]
+    wave_ = [ax.plot([], [], color=fs.INK, lw=4.5, zorder=20.5, solid_capstyle="round", solid_joinstyle="round")[0] for _ in range(2)]      # the parts of the two ways where the wave itself runs
     dots = [ax.plot([], [], "o", ms=13, color=col, zorder=21)[0] for col in (fs.BLUE, fs.AQUA)]
     c.footer("hardware/CostasLink-FMC.kicad_pcb. The board is 213 mm long; the sheets are drawn about 100 times further apart than they are.")
 
@@ -4599,71 +4639,82 @@ def sheets(frames=None):
             act_ = n in on
             im.set_alpha(1.0 if act_ and not tr else 0.45 if tr else 0.3)
             rim.set_xy([P(x, y, lift[n]) for x, y in out])
-            rim.set_edgecolor(fs.INK if act_ and n_act is not None else GREY)
-            rim.set_linewidth(2.6 if act_ and n_act is not None else 1.0)
         show = SHEETS[on[0]] if n_act is not None else "F.Cu" if t < T1 else None
-        if n_act == 3 and (t - T1) % each > each / 2:
-            show = "In6.Cu"
+        if n_act == 3:
+            second = (t - T1) % each > each / 2
+            show = "In6.Cu" if second else "In3.Cu"
+            on = [SHEETS.index(show)]
         for q, im in face.items():
             im.set_visible(q == show)
+        for n, rim in enumerate(rims):
+            hit = n in on and n_act is not None
+            rim.set_edgecolor(fs.INK if hit else GREY), rim.set_linewidth(2.6 if hit else 1.0)
         base.set_visible(True)
         v = t_via <= t < t_in
         holes.set_visible(v)
-        way["rf"].set_visible(tr), way["rx"].set_visible(tr), way["tx"].set_visible(t >= t_out)
-        name_t.set_text("The top" if t < T1 else jobs[n_act][0] if n_act is not None else "The holes" if v else "The way in" if t < t_out else "The way in, the way out")
+        way["rf_in"].set_visible(tr), way["rf_out"].set_visible(t >= t_out), way["rx"].set_visible(tr), way["tx"].set_visible(t >= t_out)
+        name_t.set_text("The top" if t < T1 else ("Seventh: ground again" if show == "In6.Cu" else "Fourth: ground again") if n_act == 3 else jobs[n_act][0] if n_act is not None else "The holes" if v else "The way in" if t < t_out else "The way in, the way out")
         job_t.set_text("" if t < T1 else jobs[n_act][1] if n_act is not None else "Drilled through all eight sheets, then plated with copper." if v else
-                       "Black: the wave. Blue: I and Q, then the comparators' bits." if t < t_out else "Green: eight pairs of wires, joined to two voltages.\nAll of the copper, in and out, takes 1.8 ns.")
+                       "Black: the wave. Blue: I and Q, then the comparators' bits.\nThe gaps in a line are the parts." if t < t_out else "Green: eight pairs of wires, joined to two voltages.\nAll of the copper, in and out, takes 1.8 ns.")
+        for tx, vis in zip(ends, (tr, tr, t >= t_out)):
+            tx.set_visible(vis)
         for w, (ln, dot, t0) in enumerate(zip(lines, dots, (t_in + 0.3, t_out + 0.3))):
             p = np.array([P(x, y, lift[s]) for x, y, s in (inn, ans)[w]])
             leg = np.hypot(*np.diff(p, axis=0).T)
             g = min(1.0, max(0.0, (t - t0) / 3.0)) * leg.sum()
             if t < t0:
-                ln.set_data([], []), dot.set_data([], [])
+                ln.set_data([], []), dot.set_data([], []), wave_[w].set_data([], [])
                 continue
             cum = np.concatenate([[0], np.cumsum(leg)])
             m = min(int(np.searchsorted(cum, g, side="right")), len(leg))
             q = p[m - 1] + (p[m] - p[m - 1]) * (g - cum[m - 1]) / leg[m - 1]
             pts = np.vstack([p[:m], q])
             ln.set_data(pts[:, 0], pts[:, 1]), dot.set_data([q[0]], [q[1]])
+            radio = pts[:3] if w == 0 else pts[6:]                        # to the mixer; from the modulator on
+            wave_[w].set_data(radio[:, 0], radio[:, 1])
+            dot.set_color(fs.INK if (w == 0 and len(pts) <= 3) or (w == 1 and len(pts) > 7) else (fs.BLUE, fs.AQUA)[w])
         c.caption(t, acts)
 
     c.run(draw, frames)
 
 
 def photons(frames=None):
-    """How many photons is that? A zoom from the grid of messages into one point: the cloud of warmth, and inside it the vacuum's own half photon. For people from a quantum optics lab or a radio
-    telescope. Everything to scale in the plane where distance squared counts photons; sim/concept/photons.py."""
+    """How many photons is that? A zoom from the grid of messages into the idle: the cloud of warmth; then the warmth taken away, and what is left; then a telescope's own cloud with a source in it. For people
+    from a quantum optics lab or a radio telescope. Everything to scale in the plane where distance squared counts photons; sim/concept/photons.py. Measuring I and Q both, an empty mode spreads each axis by
+    sqrt(1/2): half a photon is the vacuum's, half is the price of measuring both."""
     S = json.load(open(os.path.join(ROOT, "sim", "concept", "photons.json")))
-    step, sig = S["step"], S["spread_per_axis"]
+    step, sig, cold, src = S["step"], S["spread_per_axis"], S["a_telescope_of_25K_photons"], S["one_jansky_in_a_25m_dish_photons"]
     assert 1.5e7 < S["photons_in_one_step"] < 1.65e7 and 1000 < S["photons_of_the_surroundings"] < 1080 and 1000 < S["photons_of_the_receiver"] < 1080
-    assert 0.4 < S["one_jansky_in_a_25m_dish_photons"] < 0.5 and S["light_1550nm_photons_of_the_surroundings"] < 2e-14
+    assert 0.4 < src < 0.5 and S["light_1550nm_photons_of_the_surroundings"] < 2e-14 and 85 < cold < 94 and 0.9e6 < S["looks_for_five_sigma_1Jy"] < 1.1e6 and 1.4e-3 < S["seconds_1Jy"] < 1.6e-3
     c = Clip("photons", "How many photons is that?",
-             "One point of the grid, looked at closer and closer. Distance on this plane, squared, counts photons.", 50.0, evidence="computed", still=22.0)
+             "One point of the grid, looked at closer and closer. Distance from the middle, squared, counts photons.", 55.0, evidence="computed", still=23.0)
     ax = c.ax
     acts = [(0.0, "This receiver measures I and Q at once. An optics lab calls that dual homodyne detection."),
-            (5.5, "To push a point one step across the grid takes 16 million photons."),
-            (11.0, "Now go closer to one point. It is not a point. It is a cloud."),
+            (5.5, "One step from the middle is 16 million photons, in the 1.5 ns that one decision takes in."),
+            (12.0, "Now go closer to that point. It is not a point. It is a cloud."),
             (18.0, "The cloud is warmth: 1000 photons from the surroundings, 1000 more from the receiver."),
-            (25.0, "Closer still, into the middle of the cloud."),
-            (31.0, "Here even empty space trembles, by half a photon. No receiver gets rid of that."),
-            (37.0, "A bright radio star adds half a photon. So astronomers average over millions of looks."),
-            (43.5, "Light is different. Warmth puts no photons into it, so there a single one stands out.")]
+            (24.5, "Now take all the warmth away, and give the receiver no noise of its own."),
+            (30.5, "One photon is left: half is empty space itself, half the price of measuring I and Q both."),
+            (37.0, "A cooled telescope has 90 photons of noise. A bright radio source adds half a photon."),
+            (43.0, "In one look nobody sees that. The average of a million looks shows it, after 1.5 ms."),
+            (49.0, "In light, warmth puts in almost nothing. A detector that counts clicks can see one photon.")]
     X, Y, H = 43.0, 46.0, 26.0                                            # the window on the plane: its middle and half its side on the slide
-    R0, R1, R2 = 2.35 * step, 4.2 * sig, 2.1
+    R0, R1, R2, R3 = 2.35 * step, 4.2 * sig, 2.6, 24.0
     rng = np.random.default_rng(5)
-    T = np.array([step, step])
-    pts = [np.array([i, j]) * step + sig * rng.standard_normal((4000 if (i, j) == (1, 1) else 300, 2)) for i in (-1, 0, 1) for j in (-1, 0, 1)]
-    vac = T + 0.5 * rng.standard_normal((1400, 2))
+    T = np.array([step, 0.0])                                             # the idle: one step out on +I, and the grid stands round it, as in the other clips
+    pts = [np.array([i, j]) * step + sig * rng.standard_normal((4000 if (i, j) == (1, 0) else 300, 2)) for i in (0, 1, 2) for j in (-1, 0, 1)]
+    unit = rng.standard_normal((1400, 2))
     box = ax.add_patch(Rectangle((X - H, Y - H), 2 * H, 2 * H, fc="#fbfbfc", ec=fs.AXIS, lw=1.6, zorder=1))
     clouds = [ax.plot([], [], "o", ms=3.2, mew=0, color=fs.BLUE, alpha=0.45, zorder=4)[0] for _ in pts]
     empty = ax.plot([], [], "o", ms=4.0, mew=0, color=fs.VIOLET, alpha=0.5, zorder=5)[0]
-    for a in clouds + [empty]:
+    dish_ = ax.plot([], [], "o", ms=4.0, mew=0, color=fs.INK2, alpha=0.5, zorder=5)[0]
+    for a in clouds + [empty, dish_]:
         a.set_clip_path(box)
     ax_i, ax_q = ax.plot([], [], color=fs.GRID, lw=1.6, zorder=2)[0], ax.plot([], [], color=fs.GRID, lw=1.6, zorder=2)[0]
-    name_i, name_q = label(ax, X + H - 1.5, Y - 3.0, "I", ha="right", color=fs.INK2), label(ax, X + 2.6, Y + H - 3.2, "Q", color=fs.INK2)
+    name_i, name_q = label(ax, X + H - 1.5, Y - 3.0, "I", ha="right", color=fs.INK2), label(ax, X - H / 2.35 + 2.6, Y + H - 3.2, "Q", color=fs.INK2)
     rings = []
     th = np.linspace(0, 2 * math.pi, 241)
-    for d, name in ((7, "10 million photons"), (6, "1 million"), (5, "100 000"), (4, "10 000"), (3, "1000 photons"), (2, "100"), (1, "10"), (0, "1 photon")):
+    for d, name in ((7, "10 million photons"), (6, "1 million"), (5, "100 000"), (4, "10 000"), (3, "1000 photons"), (2, "100 photons"), (1, "10"), (0, "1 photon")):
         ln = ax.plot([], [], color=GREY, lw=1.6, ls=(0, (5, 4)), zorder=3)[0]
         ln.set_clip_path(box)
         rings.append((10 ** (d / 2), ln, label(ax, 0, 0, name, size=T_NOTE, color=fs.INK2, z=6, bbox=dict(boxstyle="round,pad=0.12", fc="#fbfbfc", ec="none"))))
@@ -4678,56 +4729,54 @@ def photons(frames=None):
     for d, w in ((0, "1"), (3, "1000"), (6, "1 million")):
         label(ax, rx - 1.7, Z(10.0 ** d), w, size=T_NOTE, ha="right", color=fs.INK2)
     marks = []
-    for n, w, col, t0 in ((S["photons_in_one_step"], "one step of the grid, at 1 km", fs.ORANGE, 6.0),
-                          (S["photons_of_the_surroundings"] + S["photons_of_the_receiver"], "the noise: warmth and the receiver", fs.BLUE, 18.4),
-                          (S["a_telescope_of_25K_photons"], "a telescope's receiver, cooled to 25 K", fs.INK2, 37.6),
-                          (0.5, "empty space, and a radio star", fs.VIOLET, 31.4)):
-        marks.append((ax.plot([rx], [Z(n)], "o", ms=13, color=col, zorder=5)[0], label(ax, rx + 2.6, Z(n), w, size=T_LAB, ha="left"), t0, w, n))
+    for n, dy, w, col, t0 in ((S["photons_in_one_step"], 0, "one step of the grid, at 1 km", fs.ORANGE, 6.0),
+                              (S["photons_of_the_surroundings"] + S["photons_of_the_receiver"], 0, "the noise: warmth and the receiver", fs.BLUE, 18.4),
+                              (cold, 0, "a cooled telescope: 25 K of noise in all", fs.INK2, 37.4),
+                              (1.0, 0.9, "empty space, I and Q both measured", fs.VIOLET, 30.9),
+                              (src, -1.3, "a bright radio source: a quasar, 1 jansky", fs.GREEN, 39.4)):
+        marks.append((ax.plot([rx], [Z(n)], "o", ms=13, color=col, zorder=5)[0], label(ax, rx + 2.6, Z(n) + dy, w, size=T_LAB, ha="left"), t0))
     warm = label(ax, rx + 2.6, Z(0.5) - 6.3, "warmth in a mode of light: 0.000 000 000 000 01", size=T_LAB, ha="left", color=fs.INK)
-    note = label(ax, X, Y + H - 3.2, "", size=T_LAB, bbox=dict(boxstyle="round,pad=0.15", fc="#fbfbfc", ec="none"))
-    c.footer("sim/concept/photons.py: 5.8 GHz, 100 mW, 24 dBi dishes, 1 km; one look lasts 1.5 ns. Star: 1 jansky, 25 m dish. Light: 1550 nm.")
+    paper = dict(boxstyle="round,pad=0.2", fc="#fbfbfc", ec="none")
+    note, foot = label(ax, X, Y + H - 3.4, "", size=T_LAB, bbox=dict(paper)), label(ax, X, Y - H + 4.6, "", size=T_LAB, bbox=dict(paper))
+    c.footer("sim/concept/photons.py: 5.8 GHz, 100 mW, 24 dBi dishes, 1 km; one look lasts 1.5 ns. Source: in a 25 m dish. Light: 1550 nm.")
 
     def draw(t):
-        z1, z2 = ramp(t, 11.0, 5.0), ramp(t, 25.0, 4.5)
-        R = math.exp(math.log(R0) + (math.log(R1) - math.log(R0)) * z1 + (math.log(R2) - math.log(R1)) * z2)
-        off = T / R0 * (1 - ramp(t, 11.0, 3.0))                           # where the one point stands in the window, as a part of half its side
-        mid = T - off * R
-        on = lambda p: (X + H * (p[..., 0] - mid[0]) / R, Y + H * (p[..., 1] - mid[1]) / R)          # noqa: E731
+        lg = math.log
+        R = math.exp(piecewise(t, [(0.0, lg(R0)), (12.0, lg(R1)), (26.5, lg(R2)), (37.0, lg(R3)), (49.0, lg(R2))], dur=4.0))
+        z1, gone = ramp(t, 12.0, 4.0), ramp(t, 24.8, 1.6)
+        on = lambda p: (X + H * (p[..., 0] - T[0]) / R, Y + H * (p[..., 1] - T[1]) / R)          # noqa: E731
         for a, p in zip(clouds, pts):
             u, v = on(p)
+            ok = (abs(u - X) < H) & (abs(v - Y) < H) & (gone < 1)
+            a.set_data(u[ok], v[ok]), a.set_markersize(3.2 * (1.0 + 1.3 * (1 - z1))), a.set_alpha(0.45 * (1 - gone))
+        lit = 39.4 <= t < 43.0 and int((t - 39.4) / 0.9) % 2 == 0 or t >= 43.0 and t < 49.0 and int((t - 43.0) / 1.5) % 2 == 0
+        for a, n, al in ((empty, 1.0, ramp(t, 27.5, 2.0) * (1 - ramp(t, 37.0, 1.0)) + ramp(t, 50.0, 1.5)), (dish_, cold + src * lit, ramp(t, 37.6, 1.2) * (1 - ramp(t, 49.0, 1.0)))):
+            u, v = on(T + unit * math.sqrt(n / 2))
             ok = (abs(u - X) < H) & (abs(v - Y) < H)
-            a.set_data(u[ok], v[ok])
-        grow = 1.0 + 1.3 * (1 - z1)
-        for a in clouds:
-            a.set_markersize(3.2 * grow)
-        star = ramp(t, 38.0, 0.7) - ramp(t, 39.6, 0.7) + ramp(t, 41.0, 0.7) - ramp(t, 42.6, 0.7)
-        u, v = on(T + (vac - T) * math.sqrt(1 + star * S["one_jansky_in_a_25m_dish_photons"] / 0.5))
-        ok = (abs(u - X) < H) & (abs(v - Y) < H)
-        empty.set_data(u[ok], v[ok])
-        empty.set_alpha(0.5 * ramp(t, 29.0, 2.0))
+            a.set_data(u[ok], v[ok]), a.set_alpha(0.5 * min(1.0, al))
         o = on(np.zeros(2))
-        ax_i.set_data([X - H, X + H], [o[1]] * 2), ax_q.set_data([o[0]] * 2, [Y - H, Y + H])
-        ax_i.set_visible(abs(o[1] - Y) < H), ax_q.set_visible(abs(o[0] - X) < H)
+        ax_i.set_data([X - H, X + H], [Y] * 2), ax_q.set_data([o[0]] * 2, [Y - H, Y + H])
+        ax_q.set_visible(abs(o[0] - X) < H)
         name_i.set_visible(z1 < 0.02), name_q.set_visible(z1 < 0.02)
-        c_ = on(T)
         for r, ln, tx in rings:
             q = H * r / R
-            al = min(1.0, max(0.0, (q - 9.0) / 3.0)) * min(1.0, max(0.0, (24.8 - q) / 2.0)) * ramp(t, 11.5, 1.0)
-            ln.set_data(c_[0] + q * np.cos(th), c_[1] + q * np.sin(th)), ln.set_alpha(al)
-            tx.set_position((c_[0], c_[1] - q)), tx.set_alpha(al), tx.set_visible(al > 0.02)
+            al = min(1.0, max(0.0, (q - 7.0) / 3.0)) * min(1.0, max(0.0, (24.8 - q) / 2.0)) * ramp(t, 12.5, 1.0)
+            ln.set_data(X + q * np.cos(th), Y + q * np.sin(th)), ln.set_alpha(al)
+            tx.set_position((X, Y - q)), tx.set_alpha(al), tx.set_visible(al > 0.02)
             tx.get_bbox_patch().set_alpha(0.9 * al)
-        a0, a1 = on(np.array([0.0, step])), on(T)
-        show = 5.8 <= t < 11.0
+        show = 5.8 <= t < 12.0
         arrow.set_visible(show)
         if show:
             g = ramp(t, 5.8, 1.6)
-            arrow.xy, arrow.xyann = (a0[0] + (a1[0] - a0[0] - 1.2) * max(g, 0.05), a0[1]), a0
-            arrow.set_position(a0)
-        for dot, tx, t0, w, n in marks:
+            arrow.xy = (o[0] + (X - o[0] - 1.2) * max(g, 0.05), Y)
+            arrow.set_position(o)
+        for dot, tx, t0 in marks:
             al = ramp(t, t0, 0.8)
             dot.set_alpha(al), tx.set_alpha(al)
-        warm.set_alpha(ramp(t, 43.8, 1.0))
-        note.set_text("with the star" if star > 0.5 else "without the star" if 37.0 <= t < 43.5 else "in light, this is all the noise there is" if t >= 44.0 else "")
+        warm.set_alpha(ramp(t, 49.6, 1.0))
+        note.set_text("now with the source" if lit else "without the source" if 38.2 <= t < 49.0 else "I and Q would still tremble this much" if t >= 50.0 else "the idle" if t < 12.0 else "")
+        note.set_position((X, Y + 3.4) if t < 12.0 else (X, Y + H - 3.4))
+        foot.set_text("a million looks: %.1f ± 0.1 photons" % (cold + src * lit) if 43.4 <= t < 49.0 else "one look: 90 ± 90 photons" if 38.6 <= t < 43.4 else "a photon counter does not see it" if t >= 50.0 else "")
         c.caption(t, acts)
 
     c.run(draw, frames)

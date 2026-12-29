@@ -1767,8 +1767,9 @@ read through for it), what is being done about each, and the results. `[ ]` not 
     Every regulator behind them rejects 60 to 75 dB at those frequencies. The gain blocks and the trigger drivers
     are fed straight from their beads, and a peak there amplifies only what the bus carries at 30 to 90 kHz (load
     steps), under 13 dB.
-  - **Not covered.** The switching edges' ringing at 50 to 500 MHz, and the inductors' field coupling into the
-    arms. Both are layout effects, for the bench: a spectrum analyser on an arm's leg (I_OUTP at R865) and on a
+  - **The coils' magnetic field** (bounded 2026-12-29, `sim/aslaid/coil_field.py`: the coils taken as bare loops, every stretch of trace turned the worst way, no credit
+    for shields or inner ground): at most 0.11 mV at the window comparators, against 290 mV for a step of the grid, and a spur of -74 dBc at 2.1 MHz on the receive carrier. Harmless.
+  - **Not covered.** The switching edges' ringing at 50 to 500 MHz, a layout effect for the bench: a spectrum analyser on an arm's leg (I_OUTP at R865) and on a
     detector threshold, with each switcher running. A damped bead network (a lossy capacitor at the TPS7A20s'
     inputs) is a BOM change if the bench finds the 100 to 250 kHz peaks.
 
