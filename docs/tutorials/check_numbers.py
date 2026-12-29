@@ -192,6 +192,10 @@ def main():
     table = rows()
     texts = {p: open(os.path.join(ROOT, p)).read() for p in {r[0] for r in table}}
     bad = check(table, texts)
+    sys.path.insert(0, os.path.join(ROOT, "docs"))
+    import readme_figures
+    if open(os.path.join(ROOT, "docs", "images", "readme_render.sha256")).read().strip() != readme_figures.board_shown():
+        bad.append(("docs/images/readme_render_*.png", "pictures of an earlier board: readme_figures.py's renders(), then figs_board.py t1_07_board, t3_00_board, t1_09_copper"))
     for p, what in bad:
         print("DIFFERS  %s: %s" % (p, what))
     print("check_numbers: %d sentences, %d numbers, %d differ" % (len(table), sum(len(r[2]) for r in table), len(bad)))

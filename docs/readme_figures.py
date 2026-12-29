@@ -186,6 +186,14 @@ def renders():
     env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
     subprocess.check_call(kienv.python() + [os.path.abspath(__file__), "--renders-inside"], cwd=ROOT, env=env)
     subprocess.check_call([EM, os.path.abspath(__file__), "--crop-renders"], cwd=ROOT)
+    open(os.path.join(IMG, "readme_render.sha256"), "w").write(board_shown() + "\n")
+
+
+def board_shown():
+    """what the board looks like, as a number: its file without the names that KiCad gives anew at every save. docs/tutorials/check_numbers.py asks whether the pictures are of the present board"""
+    import hashlib
+    import re
+    return hashlib.sha256(re.sub(rb'\(uuid "[^"]*"\)', b"", open(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"), "rb").read())).hexdigest()
 
 
 def crop_renders():
