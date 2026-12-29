@@ -105,6 +105,7 @@ the message does, which only the Monte Carlo has.
 * **FPGA.** FASTPATH_TIMING.md's corners are 1.7 to 4.4 ns on the ZCU102's J5 and 1.8 to 4.6 on its J4. A ZU9EG on a ZCU102, at about 30 C and with no card, took
   0.73 of the slow corner for a gate and 0.71 for wires and for a pin out and in (`gateware/fastpath/chip/`, 2026-12-29): 3.0 to 3.4 ns. That is one chip. Until then
   the ratio was rev A's 0.6 to 0.67, from another family, and the leg 2.6 to 3.0.
+* **The low end, 9.9, is a bound and no forecast.** Its 1.7 ns is the quickest edge of the quickest chip. The slowest pin to pin at that same corner is 3.2 to 3.3 ns in the bring-up bitstream (slow corner 4.7 to 4.9; Vivado, 2026-12-29), and a verifier waits for the slowest edge: with a quick chip about 11.5 is the least to hope for.
 * **Comparator overdrive.** 5 ps from 20 to 100 mV, 15 ps from 10 mV to 1 V (sheet 6.5). The settled level is about 150 mV
   past the threshold on one leg. Not a concern. No maximum delay is given in the sheet.
 * **Edge.** 1.08 ns, 10 to 90 %, at the comparators (simulated), against the required 4 ns; 2.2 ns with every stray capacitance five times what it is taken to be.

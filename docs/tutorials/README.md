@@ -59,7 +59,7 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [How to hear a whisper while you shout](anim/shout.mp4) | How a station listens beside its own transmitter, and why a filter always costs time. |
 | [A wire hears its own echo](anim/wireecho.mp4) | A leg that nobody had written down, measured with nothing but the chip at its end: 3 ns, there and back. |
 | [Twelve nanoseconds, leg by leg](anim/turnaround.mp4) | Where the time goes. The FPGA's one table is the longest leg; the wires on both boards together are longer. |
-| [How to time twelve nanoseconds](anim/ownring.mp4) | How anyone can check it: the card's answer goes back into its own ear, and a slow counter does the rest. |
+| [How to time twelve nanoseconds](anim/ownring.mp4) | How anyone can check it: the card's answer goes back into its own ear, made weak, and a slow counter does the rest. |
 | [The last board against this one](img/t1_latency_legs.png) | What was changed to get from 20 to 25 ns down to about 12. |
 
 **For radio astronomers: two stations, one time**
@@ -104,7 +104,7 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [The price of speed](anim/window.mp4) | A quick edge needs a wide-open receiver, and that lets everybody else in. |
 | [The wait keeps the wrong answer in](img/t1_10_chip.png) | Measured in a real FPGA: a wrong answer half a nanosecond long, and a chain of gates that keeps it in. |
 | [A slow clock that sees a fast edge](anim/sampler.mp4) | How the FPGA drew that picture of itself, with a clock of 4 ns. |
-| [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2045 boards broken on purpose. |
+| [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2046 boards broken on purpose. |
 
 ## 1. A radio that answers in twelve nanoseconds
 

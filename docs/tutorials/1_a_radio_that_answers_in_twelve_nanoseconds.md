@@ -54,7 +54,7 @@ the speed of light, and the shaded stretch is where the answers could have come 
 ![The stretch the prover could be in, for three radios, drawn to scale on a link of 1 km and enlarged](img/t1_position_slack.png)
 
 The stretch is the speed of light times the turnaround, whatever the distance between the verifiers. A clocked
-software radio that takes 1.7 µs (published, [arXiv:2404.09660](https://arxiv.org/abs/2404.09660)) leaves 516 m,
+software radio that takes 1.72 µs (published, [arXiv:2404.09660](https://arxiv.org/abs/2404.09660)) leaves 516 m,
 half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 11.9 ns from jack to jack: 3.6 m.
 When its logic waits a moment for the signal to settle (section 9) that becomes about 13 ns, and 3.9 m. Only the radio's
 share is drawn here.
@@ -194,7 +194,7 @@ two long stretches of idle. Nothing about it can reach the receiver sooner than 
 3.3 µs for each kilometre, is the part of the delay that belongs to physics.
 
 Two things follow. The receiver cannot know that a message is coming until its front arrives. And it need not wait for
-the rest: this board's comparators have the answer at the FPGA about 3 ns after the front reaches the receive jack,
+the rest: this board's comparators have decided about 3 ns after the front reaches the receive jack, and their answer is at the FPGA before 5,
 while most of the 6 m is still in the air.
 
 The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a plain
@@ -394,11 +394,11 @@ Gates are faster in one chip than in the next, and faster cold than hot. So the 
 that chases its own tail. Counting how often it goes round tells how long a gate takes on this chip today.
 
 **On this board** the 3 x 3 grid can do without the wait, while the paths of I and Q match to 0.3 ns. The 5 x 5 grid
-needs 1 to 1.6 ns of it. The chain is written, and it has run in a real FPGA, though without the card.
+needs 1 to 1.7 ns of it. The chain is written, and it has run in a real FPGA, though without the card.
 
 #### Slide: The wait keeps the wrong answer in
 
-![Waveforms inside an FPGA: a wrong answer 0.5 ns long without the wait, none with it](img/t1_10_chip.png)
+![Waveforms inside an FPGA: a wrong answer 0.58 ns long without the wait, none with it](img/t1_10_chip.png)
 
 This is the first part of the design that is measured and not simulated. In a bare FPGA of the kind this card plugs
 into, registers played the comparators: the first switches, and 0.7 ns later the second. One output of the table ought
@@ -458,9 +458,10 @@ The animation draws the 3 x 3 grid's four wires and nine cells. The real tables 
 256 entries each, so that they can hold any rule at all
 ([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
 
-Pin to pin that takes about 3.2 ns on a ZCU102. The FPGA tools' timing analysis gives 1.7 ns for the fastest chip allowed
-and 4.6 ns for the slowest, hot. Where a real chip stands between them was measured on one, without this card: its gates, wires and
-pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the 11.9 ns.
+Pin to pin that takes about 3.2 ns on a ZCU102. The FPGA tools' timing analysis promises, for any chip that may be sold, no more than
+4.6 ns (a slow one, hot) and no less than 1.7. The second is a promise about the quickest edge on the quickest chip, and nobody should count on it: the slowest
+edge on that same chip takes some 3 ns. What a real chip does was measured on one, without this card: its gates and wires take 0.71 to 0.73 of the slow
+chip's time, and so the 3.2. From pin to pin it has not been measured yet. It is the largest single leg of the 11.9 ns.
 
 #### How long is a wire that nobody can reach?
 
@@ -470,7 +471,7 @@ pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg 
 
 There is a leg that is easy to forget. The FPGA sits on a board that was bought, 12 cm from the plug that this card goes
 into, and nobody writes down how long the wires between the two are. The first estimate of this card's speed guessed half
-a nanosecond for them, there and back. They take three.
+a nanosecond for them, there and back. They take three. (The wires are about twice as long as the way: they wind, so that all of them come out alike.)
 
 The FPGA can measure it alone, with nothing plugged in. One of its pins switches on. A long wire does not follow at once:
 the news has to travel along it, and until it has been to the end and back the pin feels only the wire, which holds it down
@@ -483,7 +484,8 @@ pin was switched off only a moment before, it has not come to rest, and the same
 it has rested, only the echo can. The time between the two is the echo's alone, and everything the chip adds on the way
 drops out.
 
-Every answer goes along such a wire twice, in from the plug and out to it: 3 ns of the 11.9, with the plug itself.
+Every answer goes along such a wire twice, in from the plug and out to it: 3.1 ns of the 11.9, with the plug itself. (Of the 1.6 ns about 0.1 is inside the chip's own
+case, and the sum counts that with the chip.)
 ([`gateware/fastpath/wires`](../../gateware/fastpath/wires), and
 [what was done](../../gateware/timing/nocard/BOARD_TEST.md#how-long-the-boards-own-wires-to-j5-are-2026-12-29-measured).)
 
@@ -492,7 +494,7 @@ Every answer goes along such a wire twice, in from the plug and out to it: 3 ns 
 ![Delay against the number of gates, measured, between the tools' slowest and fastest chip](img/t1_11_gates.png)
 
 The chain of section 9, measured gate by gate in the same FPGA. The band is what the tools promise for any chip, from
-the coldest and fastest to the hottest and slowest. A real one at room temperature stands near the fast edge.
+a fast one in the cold to a slow one in the heat (the slowest edge on each). A real one at room temperature stands near the fast edge.
 
 ## Part 4. This board
 
@@ -521,7 +523,7 @@ The same path as a budget, from the receive jack to the transmit jack. Each leg 
 sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the FPGA board's wires, the FPGA
 from pin to pin, and the same again on the way out. They add up to 11.9 ns (estimated; 9.9 to 15.1 ns over temperature,
 supply and the spread between parts). In that time light goes 3.6 m. The settling delay of section 9, where the logic uses
-one, adds 1 to 1.6 ns.
+one, adds 1 to 1.7 ns.
 
 A quarter of it is the FPGA. Two fifths, 5 ns, is copper: a signal on a circuit board covers about 15 cm a
 nanosecond, so distance on the board is delay. Of those 5 ns, 3 are in the board that was bought, and no change on this
@@ -536,10 +538,11 @@ card wins them back. A carrier with its connector right beside the FPGA would.
 A sum of delays is a prediction. To check it one would like a stopwatch between the receive jack and the transmit jack, and
 12 ns is short for any stopwatch. The way out is old, and chip makers use it for their gates: let the thing time itself.
 
-Join the transmit jack to the receive jack with a cable. Then fill the FPGA's table with a contrary rule: hear low, say high;
+Join the transmit jack to the receive jack with a cable, and with 40 dB of attenuators in it, because the transmitter by itself is far too strong
+for the receiver. Take two points of the grid, call them low and high, and fill the FPGA's table with a contrary rule: hear low, say high;
 hear high, say low. Now no answer can stand. Each one goes round, is heard, and is turned over, and the card flips back and
-forth as fast as its own delay lets it. A counter needs no speed for this, only patience: 9,695 flips in 164 µs are 16.9 ns for
-each trip round. The cable is 5 ns of that, which can be measured alone. The rest is the card.
+forth as fast as its own delay lets it. One flip is one trip round. A counter needs no speed for this, only patience: 9,695 flips in 164 µs are
+16.9 ns for each trip. The cable and its attenuators are 5 ns of that, which can be measured alone. The rest is the card.
 
 The same trick finds a single late part. Let only one of the eight comparators steer the ring, then the next: they ought to
 agree. The bring-up program does that for every comparator and every output pair. (The method's own error is about 2 ps, simulated in
@@ -622,7 +625,8 @@ count is what a signal-to-noise ratio measures. It too is given in decibels: 32 
 the noise. And the dependence is very steep, because large peaks of noise are
 rare in the way the tails of a bell curve are rare. In the animation the same noise is drawn at four strengths. At
 20 dB of signal to noise, peaks cross all the time. At 26 dB the trace looks clean, yet a million peaks a second
-still cross. At 29 dB, 800 a second. At 32 dB, one an hour. So there is a least signal to noise that the link needs,
+still cross. At 29 dB, 800 a second. At 32 dB, one an hour. (The signal is counted at the grid's farthest point, where the transmitter gives all it has. The
+idle, beside which the noise does its harm, is 7 dB weaker.) So there is a least signal to noise that the link needs,
 and from it a greatest distance.
 
 #### Slide: The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB
@@ -630,14 +634,15 @@ and from it a greatest distance.
 ![False messages an hour against signal to noise, for the two grids](img/t1_snr_needed.png)
 
 For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 dB (simulated). Both are counted as
-the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. How long the
+the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. (The 200 MHz are a yardstick, so that all links are counted alike; the receiver itself is open wider.) The
+5 x 5 grid's farthest point is 11 dB above its idle and not 7, and that is the 4 dB between the two. How long the
 logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are
 over in a fraction of a nanosecond. That is the width of the bands. At the left edge the logic waits 1 ns, and the
 card answers in about 13 ns; at the right edge it does not wait, and answers in 11.9.
 
 The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.7 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
-comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
+comparator trips (1 to 1.7 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
 thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
 
 #### How many photons is that?
@@ -650,7 +655,7 @@ Anyone from a quantum optics lab knows this plane already. I and Q are the two q
 receiver that measures both at once is a dual homodyne detector. Only the numbers are different, and photons are the unit
 that shows how different.
 
-In the 1.5 ns that the comparators' filter looks at, over a link of 1 km, one step of the grid is 16 million photons. The
+In the 1.5 ns that the comparators' filter looks at, over a link of 1 km, one step of the grid is 3.2 million photons. The
 noise is 2000: about 1000 because the surroundings are warm, and 1000 more from the receiver itself. The trembling that
 quantum mechanics asks for is there as well: half a photon in an empty mode, and half a photon more for whoever measures I
 and Q both. Beside 2000, nobody will ever see it here.
@@ -775,7 +780,7 @@ That has two consequences, and both could be measured on the two grid dishes tha
 What does it do to a message? Its end is a little less sharp. With nine points on the plane the steps are large and
 nothing goes wrong: in the simulation, with these antennas and every other known fault at once, 14 400 messages of
 14 400 were read correctly. With twenty-five points the steps are half as large, and the logic must wait a little longer
-before it believes its comparators, 1.65 ns in place of 1.2. Then 15 of 7200 were wrong at the worse of two carriers; with 1.2
+before it believes its comparators, 1.65 ns in place of 1.2 (13.5 ns for the answer). Then 15 of 7200 were wrong at the worse of two carriers; with 1.2
 it was 154.
 
 The measurement had one more surprise. The dishes are sold as 24 dBi, which means that they gather 250 times what a
@@ -812,7 +817,7 @@ edge is what makes this answer quick.
 
 What a sender spreads out, the receiver must let in. A radio usually shares the air by listening through a narrow
 window. Each user has a channel, and a filter shuts out everything beside it. But a narrow filter is slow. It is like a heavy wheel: it takes time to start and time to stop.
-Through a window as wide as a Wi-Fi channel, 20 MHz, an edge takes 35 ns to come in, four times as long as this
+Through a window as wide as a Wi-Fi channel, 20 MHz, an edge takes 35 ns to come in, three times as long as this
 card's whole answer.
 
 The rule is simple: the width of the window times the time of the edge is about 0.7. An edge of 1 ns needs a window
@@ -842,7 +847,7 @@ The filter has a price that no better part can avoid. To tell two pitches apart,
 drifted apart by about one beat. For carriers 500 MHz apart one beat is 2 ns, and the filter that a link of 1 km would need
 adds 1.8 ns to the answer (computed). A musician knows the same rule: two notes that lie close together
 take a moment to tell apart. So the better way is to put the carriers further apart, and to spend the effort on the
-dishes. With 900 MHz between the carriers and dishes that keep all but a millionth from getting across, the 3 x 3 grid needs
+dishes. With 900 MHz between the carriers and dishes that keep all but a millionth from getting across (60 dB; 65 to be safe with every other fault at once), the 3 x 3 grid needs
 no filter. And one thing no filter in front of the receiver can take away: the faint noise that our own transmitter makes on the
 very pitch we listen to. Only the dishes keep that out ([`sim/concept`](../../sim/concept/NOTES.md), section 7; how well two dishes really do is still to be measured).
 
@@ -876,7 +881,7 @@ sweep (simulated over 200 000 boards, [`sim/circuit`](../../sim/circuit/NOTES.md
 
 Four pairs that were exactly alike would each add the same step, and the five levels would lie on a straight line. They
 are not quite alike. With 1 % resistors and 2 % between pairs, the levels land within 4 % of a step of that line,
-against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
+against a limit of 20 % of a step (simulated from the FPGA maker's own models of its pins).
 
 ---
 

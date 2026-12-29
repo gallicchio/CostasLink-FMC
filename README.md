@@ -89,7 +89,7 @@ The answer's path, in order:
 2. **A fast edge.** Two differential amplifiers (THS4541) bring I and Q to the comparators' level with an edge of
    1.08 ns (10 to 90 %, simulated).
 3. **Nine comparators** (TLV3801, 225 ps): four thresholds an axis and the sign of I. Each has its own DAC channel,
-   so each is trimmed by itself. Their LVDS outputs go straight into the FPGA's pins, 10 mm away.
+   so each is trimmed by itself. Their LVDS outputs go straight to the FPGA's pins, through the connector 10 mm away.
 4. **Look-up tables** in the FPGA, on the FPGA board that this card plugs onto, turn the pattern into the answer. No flip-flop is in the
    path. The same tables read the six inputs from the photon detectors and drive the six 5 V trigger outputs.
 5. **No transmit converter.** Eight of the FPGA's own LVDS pairs are added through resistor arrays into five levels
@@ -113,12 +113,12 @@ its chip, there and back (measured on a ZCU102).
 
 Where the time goes, against rev A's measured 20 to 25 ns. The sum is **11.9 ns typical** (9.9 to 15.1 over process,
 voltage and temperature), and about 13 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
-needs. The last bar is the FPGA board's: its connector stands 117 mm from its chip, and nothing on this card can win that back.
+needs. Of the last bar, the copper, 3.1 ns are the FPGA board's: its connector stands 117 mm from its chip, and nothing on this card can win that back.
 The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
 measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
 This board drives short wires from low resistances. Its edge is still the first thing to measure, and the whole turnaround the second:
-with one cable from its transmit jack to its receive jack the card rings, and [times itself](docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md#how-do-you-time-twelve-nanoseconds)
+with a cable and 40 dB of attenuators from its transmit jack to its receive jack the card rings, and [times itself](docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md#how-do-you-time-twelve-nanoseconds)
 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md), [`docs/research/LATENCY_ESTIMATE.md`](docs/research/LATENCY_ESTIMATE.md)).
 
 **From jack to jack is not from antenna to antenna.** A station that sends on one carrier while it receives on another
@@ -173,7 +173,7 @@ The circuit is a model in Python (1109 parts, 674 nets); the schematic, the copp
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1522 of 2046 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
-grid), made-up boards gave no wrong answer in 43 200 simulated messages of the 3 x 3 grid, a third of them sent through the lab's two dishes as a network analyzer measured them ([`sim/concept`](sim/concept/NOTES.md), section 9).
+grid), made-up boards gave no wrong answer in 43 200 simulated messages of the 3 x 3 grid (20 were answered twice, all in the one case with isolation and echo both at their limits; other people's transmitters were not in it), a third of them sent through the lab's two dishes as a network analyzer measured them ([`sim/concept`](sim/concept/NOTES.md), section 9).
 None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_copper.md),
 [`docs/METHOD.md`](docs/METHOD.md), [`docs/GATES.md`](docs/GATES.md)).
 
@@ -181,16 +181,16 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 
 | | simulated, computed or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **11.9 ns typical, 9.9 to 15.1**; about 13 ns with a 1 ns settling delay: 2.6 m of RG58. Two shares were measured on a bare ZCU102 on 2026-12-29: the FPGA's, and the 3 ns of that board's own wires. 1.8 ns is this board's copper as routed | rev A: 20.4 to 25 ns |
-| RX jack to an output jack | about 7 to 11 ns, est. | |
-| input jack to TX jack | about 5 ns, est. | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **11.9 ns typical, 9.9 to 15.1**; about 13 ns with a 1 ns settling delay: 2.6 m of RG58. Measured on a bare ZCU102 on 2026-12-29: the 3 ns of that board's own wires, and how quick its chip is against the tools' figures, from which the FPGA's share follows. 1.8 ns is this board's copper as routed | rev A: 20.4 to 25 ns |
+| RX jack to an output jack | about 10 to 14 ns, est. | |
+| input jack to TX jack | about 9 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 1.08 ns, with 10 to 17 % of overshoot (simulated, `sim/concept/latency.py`, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
-| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
+| carrier loop | one lock point; locks from anywhere within ±500 kHz in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 32.5 to 33.1 dB across 4.9 to 6.0 GHz (33.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
 | receive noise figure, at the jack | 2.0 dB with no attenuation; 3 dB or less up to 10 dB of attenuation | |
-| receive level | a peak of −57 dBm (3 x 3 grid; −52 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
+| receive level | a peak of −57 dBm (3 x 3 grid; −53 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
 | transmit gain, modulator to TX jack | 33.9 to 35.4 dB across 4.9 to 6.0 GHz (34.2 at 5.8), as laid | |
 | antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 6.7 dB or better (TX) in the two bands, with both jacks' copper solved in 3D: there the amplifiers' own return counts, not the jack's | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
@@ -362,7 +362,7 @@ resistors keeps it that small: without it the return from a two-step move would 
 More than 0.5 pF would bring the amplifier near oscillation.
 
 Paths to off-axis points cross other windows on the way: a step of two grid squares shows another valid message for
-0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
+0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.7 ns after the first
 comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
 chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)). It ran in a bare ZCU102 on 2026-12-29: 12 gates
 kept in a wrong answer that lasted 0.58 ns without them (measured,
@@ -451,7 +451,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their fifty-five animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their fifty-six animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic, fourteen pages: the card as a block diagram, then a sheet for each block, with boxes that say what each section does and why it is done this way ([each page as a picture](docs/images/schematic)); drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

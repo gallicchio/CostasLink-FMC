@@ -119,7 +119,7 @@ def legs():
     ax.set_xlim(0, 11)
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
-    fs.footer(fig, "Of this board's copper, %.1f ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.6 ns." % L[k[4]][1])
+    fs.footer(fig, "Of this board's copper, %.1f ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.7 ns." % L[k[4]][1])
     fs.save(fig, "t1_latency_legs")
 
 

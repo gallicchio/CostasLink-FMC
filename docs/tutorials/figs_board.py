@@ -161,7 +161,7 @@ def t1_08_range():
     near = far * min(lab[k]["range_times"] for k in ("5.25", "5.75"))
     assert abs(near - 1.1) < 0.06, near
     ax.plot([near, 1.9], [n3 + RES] * 2, color=fs.BLUE, lw=11, alpha=0.35, solid_capstyle="butt", zorder=3)              # 1.9: the best of three measurements (sim/concept/NOTES.md, section 10)
-    ax.annotate("the lab's two dishes, measured: %.1f to 1.9 km" % near, (1.9, n3 + RES), xytext=(0, -12), textcoords="offset points", fontsize=fs.T_SMALL, color=fs.INK, ha="right", va="top", zorder=7,
+    ax.annotate("with the lab's own dishes (gain measured): %.1f to 1.9 km" % near, (1.9, n3 + RES), xytext=(0, -12), textcoords="offset points", fontsize=fs.T_SMALL, color=fs.INK, ha="right", va="top", zorder=7,
                 bbox=dict(boxstyle="round,pad=0.15", fc=fs.SURFACE, ec="none"))
     print("t1_08_range: needs %.2f and %.2f dB" % (n3, n5))
     ax.set_xlim(0.05, 12), ax.set_ylim(25, 75)

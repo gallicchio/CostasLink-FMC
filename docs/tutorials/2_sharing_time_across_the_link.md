@@ -13,7 +13,7 @@ steps of the method, which any pair of radios could use, and nine on how this bo
 in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The
 tag at the top right says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated**
 or **measured**. What is measured
-was measured in a bare FPGA: the time stamper of section 8, and the picture of a wire in section 10.
+was measured in a bare FPGA: the time stamper of section 8, and the picture of a wire in section 10. Two numbers near the end are measured on other hardware of ours, and say so.
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in twelve nanoseconds](1_a_radio_that_answers_in_twelve_nanoseconds.md). After:
@@ -131,8 +131,8 @@ what does not average.
 
 One mark is good to 14 ps across a room (simulated, the idle 38 dB over the noise). At 100 000 marks a second each way
 their average is under 2 ps after a millisecond and 0.05 ps after a second. The carrier's phase is finer still from
-the start: 0.02 ps after a millisecond. That is the reading's own noise. Two stations' clocks agree less well than that, to 0.1 to
-0.4 ps, because each clock moves a little between one correction and the next (section 6).
+the start: 0.02 ps after a millisecond. That is the reading's own noise. Two stations' clocks agree less well than that, to about
+0.5 ps, because each clock moves a little between one correction and the next (section 6).
 
 (The 100 000 marks a second are for the time a station is sending. When two stations take turns, as in section 11, each gets
 somewhat under half of them, and the noise is half as large again.)
@@ -207,7 +207,7 @@ noise at 38 dB).
 ![The station clock's phase noise at the FPGA, with the jitter in two bands](img/t2_station_clock.png)
 
 What the steering cannot reach is the quartz's own jitter, faster than the loop. As it reaches the FPGA, oscillator and
-fan-out together, it is 0.25 ps from 20 Hz to 3 kHz and 0.11 ps rms from 12 kHz to 20 MHz (computed from their data
+the chip that copies it for all its users together, it is 0.25 ps from 20 Hz to 3 kHz and 0.11 ps rms from 12 kHz to 20 MHz (computed from their data
 sheets). One time stamp cannot resolve less than about 5 ps, so the clock is not what limits the card.
 
 ### 7. The FPGA stamps an edge to 5 ps rms
@@ -234,8 +234,8 @@ After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a 
 5.0 ps rms; two runs two minutes apart agree to 0.6 ps
 ([`gateware/timing/nocard/BOARD_TEST.md`](../../gateware/timing/nocard/BOARD_TEST.md)).
 
-That the two runs agree has a second meaning. The error belongs to the place along the chain, and it is the same every
-time. Two stations in step would have every mark land on the same place, with the same error, and no averaging would
+That the two runs agree has a second meaning. The error is the same every time. (Whose it is, is open: most of it seems to be that of the stepped clock which played the ruler, and the
+stamper's own part is under 5 ps.) Whatever part belongs to a place along the chain, two stations in step would have every mark land on that same place, with the same error, and no averaging would
 help. So the marks are sent at slightly shifting times, known to both sides. They land all along the chain, and then
 the errors average like noise.
 
@@ -397,7 +397,7 @@ hatched bar is the only one on the slide for something not yet built.
 
 | | |
 |---|---|
-| measured | the time stamper in a ZCU102's logic: one stamp 4.6 to 5.4 ps rms (no card fitted) |
+| measured | in a ZCU102 with no card fitted: one time stamp, 4.6 to 5.4 ps rms, and the picture of a wire in section 10 |
 | simulated or computed | the marks' noise, the station clock's jitter, the tone's level, the noise of the transmitter's own check (section 8), what cancels |
 | estimated | calibration to 5 to 15 ps; 0.5 to 1.5 ps for each °C of one card |
 | the first things to measure | both comb lines' levels on each board; how far the transmit carrier is pushed when the modulator is muted (rev A: 7 to 16 parts in a billion); the leak past the T/R switch on the board itself |

@@ -48,7 +48,7 @@ def t1_00_map():
     badge(20.5, yt + h, "11")
     fs.text(ax, 13.2, 57.5, "FPGA", size=fs.T_BODY, weight="bold")
     fs.text(ax, 13.2, 49.3, "a table:\nmessage in,\nanswer out", size=fs.T_MIN, color=fs.INK2, linespacing=1.25)
-    top = [(27.0, 19.5, "resistors", "8 wires, a point", "4"), (52.0, 19.5, "modulator", "onto the wave", "5"), (77.0, 19.5, "amplifiers", "to 100 mW", None)]
+    top = [(27.0, 19.5, "resistors", "8 wires, a point", "4"), (52.0, 19.5, "modulator", "onto the wave", "4"), (77.0, 19.5, "amplifiers", "to 100 mW", None)]
     bot = [(27.0, 19.5, "comparators", "which window?", "9"), (52.0, 19.5, "amplifiers", "to a volt", None), (77.0, 19.5, "demodulator", "off the wave", "6")]
     for x, w, t, sub, n in top:
         part(x, yt, w, h, t, sub, AW, A, n)

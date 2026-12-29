@@ -34,11 +34,11 @@ def main():
     p = 1e-3 * 10 ** (p_dbm / 10)
     warm = occupancy(F, 290.0)
     receiver = warm * (10 ** 0.3 - 1)
-    idle = p * tau / hf
+    idle = p / 5 * tau / hf                                             # p is the transmitter's peak, the 3 x 3 grid's farthest point, sqrt(2^2 + 1) steps out. Until 2026-12-29 it stood here as the idle's: five times too many
     step = idle / M.A ** 2
     sigma = math.sqrt((warm + receiver + 0.5) / 2)
     snr = p / (k * 290.0 * 10 ** 0.3 * M.B_REF)
-    own = float(M.sigma(10 * math.log10(snr)))                          # the same spread by the decision's own model, in steps
+    own = float(M.sigma(10 * math.log10(snr / 5)))                        # the same spread by the decision's own model, in steps
     assert abs(own - sigma / math.sqrt(step)) < 0.01 * own, (own, sigma / math.sqrt(step))
     dish = 0.7 * math.pi * 12.5 ** 2                                    # a 25 m telescope, 70 % of its area at work
     star, cold = 1e-26 * dish / 2 / hf, occupancy(F, 25.0)

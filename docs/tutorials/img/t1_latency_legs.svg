@@ -2148,7 +2148,7 @@ z
    </g>
   </g>
   <g id="text_31">
-   <!-- Of this board's copper, 3.1 ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.6 ns. -->
+   <!-- Of this board's copper, 3.1 ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.7 ns. -->
    <g style="fill: #666666" transform="translate(43.19892 526.192773) scale(0.14 -0.14)">
     <defs>
      <path id="Inter-Regular-141" d="M 2450 -63 
@@ -2327,11 +2327,11 @@ z
     <use xlink:href="#Inter-Regular-6f1" transform="translate(5438.390625 0)"/>
     <use xlink:href="#Inter-Regular-53e" transform="translate(5466.515625 0)"/>
     <use xlink:href="#Inter-Regular-5de" transform="translate(5507.1875 0)"/>
-    <use xlink:href="#Inter-Regular-545" transform="translate(5533.46875 0)"/>
-    <use xlink:href="#Inter-Regular-6f1" transform="translate(5595.484375 0)"/>
-    <use xlink:href="#Inter-Regular-305" transform="translate(5623.609375 0)"/>
-    <use xlink:href="#Inter-Regular-367" transform="translate(5682.6875 0)"/>
-    <use xlink:href="#Inter-Regular-5de" transform="translate(5735.46875 0)"/>
+    <use xlink:href="#Inter-Regular-546" transform="translate(5534.578125 0)"/>
+    <use xlink:href="#Inter-Regular-6f1" transform="translate(5591.171875 0)"/>
+    <use xlink:href="#Inter-Regular-305" transform="translate(5619.296875 0)"/>
+    <use xlink:href="#Inter-Regular-367" transform="translate(5678.375 0)"/>
+    <use xlink:href="#Inter-Regular-5de" transform="translate(5731.15625 0)"/>
    </g>
   </g>
  </g>
