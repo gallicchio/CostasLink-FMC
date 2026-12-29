@@ -2020,7 +2020,7 @@ def cancel(frames=None):
     sec = json.load(open(os.path.join(ROOT, "sim", "field", "chain_check_result.json")))["sections"]
     was, now = (100.0 * 10 ** (np.interp(5.8, sec[k]["f_ghz"], sec[k][q]["s11_db"]) / 10.0) for k, q in (("rx_100p", "field_90_100p"), ("rx", "field_90")))
     assert was > 3.0 * now, (was, now)
-    pct = lambda x: ("%.0f" if x >= 3 else "%.1f") % x                     # noqa: E731
+    assert 9.5 < was < 10.5 and 1.5 < now < 2.5, (was, now)                # the caption says 10 and 2
     c = Clip("cancel", "One reflection can cancel another",
              "A part on a line sends some of the wave back. A second one, chosen well, sends back the opposite.", 30.0, still=17.6)
     ax = c.ax
@@ -2031,7 +2031,7 @@ def cancel(frames=None):
             (5.0, "A second small part, a little further on, sends some back too. On the way out the two add."),
             (10.0, "Now choose the second part so that its echo is as tall as the first, but crest on trough."),
             (15.6, "Together they are nothing. No wave goes back up the cable, and all of it goes on."),
-            (20.2, "On this card the choice was a 1.5 pF capacitor and a 2.7 nH coil, behind the antenna jack."),
+            (20.2, "On this card several echoes made 10 %. New values for two parts leave 2 %."),
             (25.0, "The coating on a camera lens does this to light: its echo cancels the echo of the glass.")]
     ax.add_patch(Rectangle((xa, y0 - 1.3), xb - xa, 2.6, fc="#e9c9a0", ec="none", zorder=2))
     ax.add_patch(Rectangle((x1 - 1.6, y0 - 3.4), 3.2, 6.8, fc="#d9a765", ec="none", zorder=3))
@@ -2048,8 +2048,9 @@ def cancel(frames=None):
     outs = [ax.plot([], [], color=q, lw=3.0, zorder=5)[0] for q in (fs.ORANGE, fs.VIOLET, fs.INK)]
     base = [ax.plot([xa, x1], [y, y], color=fs.AXIS, lw=1.2, zorder=1, alpha=0)[0] for y in yr]
     arrows = [ax.annotate("", (xa - 5.0, y), (xa - 0.8, y), arrowprops=dict(arrowstyle="-|>", lw=2.0, color=fs.INK2), alpha=0) for y in yr]
-    big = label(ax, 92.0, 36.0, "", size=40, ha="left", weight="bold")
-    big_t = label(ax, 92.0, 29.5, "", size=T_LAB, ha="left", color=fs.INK2, va="top")
+    bars = [label(ax, LEFT, 45.0, "sent back by this card's receive input, of the power that comes in", size=T_LAB, ha="left", weight="bold")]
+    for y, name, x, col, t0 in ((36.0, "100 pF and 18 nH", was, fs.ORANGE, 0.0), (24.5, "1.5 pF and 2.7 nH", now, fs.BLUE, 0.0)):
+        bars += [label(ax, LEFT, y, name, size=T_LAB, ha="left"), ax.add_patch(Rectangle((48.0, y - 3.0), 7.5 * x, 6.0, fc=col, ec="none", zorder=3)), label(ax, 48.0 + 7.5 * x + 2.0, y, "%.0f %%" % x, size=28, ha="left", weight="bold")]
     c.footer("The echoes are drawn larger than they are. Percentages: 3D field solves of this card's receive input at 5.8 GHz.")
     xs, xr = np.linspace(xa, xb, 900), np.linspace(xa, x1 - 1.6, 420)
     k, w = 2 * np.pi / lam, 2 * np.pi / 1.5                               # a crest passes every second and a half
@@ -2060,7 +2061,7 @@ def cancel(frames=None):
         lost = 0.22 * (1.0 - tune)                                       # what turned back is missing further on (drawn larger than it is, as the echoes are)
         past = np.clip((xs - x1 + 1.6) / 3.2, 0.0, 1.0)
         ins.set_data(xs, y0 + A * (1.0 - lost * past) * np.sin(w * t - k * (xs - xa)))
-        right.set_text("" if t < 2.0 else "some is missing" if tune < 0.05 else "" if tune < 0.98 else "all of it")
+        right.set_text("" if t < 2.0 else "some is missing" if tune < 0.05 else "" if tune < 0.98 or t > 20.2 else "all of it")
         second.set_alpha(two)
         sec_txt.set_text("" if t < 5.4 else "a second part, any size" if t < 10.6 else "being chosen" if t < 14.2 else "the right one")
         sec_txt.set_position((x2 + (6.0 if t < 10.6 and t >= 5.4 else 3.0 if t >= 10.6 else 0.0), y0 - 6.6))
@@ -2071,19 +2072,16 @@ def cancel(frames=None):
         ph2 = want + (1.0 - tune) * 1.9
         a2 = B * (0.45 + 0.55 * tune) * two
         e2 = a2 * np.sin(path(x2) - ph2)
-        on = (ramp(t, 1.2, 1.2), two, ramp(t, 7.2, 1.0))
+        gone = 1.0 - ramp(t, 20.0, 0.5)                                   # the echoes of the idea make room for the numbers of the card
+        on = (ramp(t, 1.2, 1.2) * gone, two * gone, ramp(t, 7.2, 1.0) * gone)
         for ln, y, e, o in zip(outs, yr, (e1, e2, e1 + e2), on):
             ln.set_data(xr, y + e), ln.set_alpha(o)
         for b, a, o in zip(base, arrows, on):
             b.set_alpha(o), a.set_alpha(o), a.arrow_patch.set_alpha(o)
         for n, s, o in zip(names, ("sent back by\nthe pad", "sent back by\nthe second", "both together"), on):
             n.set_text(s), n.set_alpha(o)
-        if t < 20.4:
-            big.set_text(""), big_t.set_text("")
-        elif t < 22.4:
-            big.set_text(pct(was) + " %"), big_t.set_text("of the power went back from this\ncard's receive input, as first drawn")
-        else:
-            big.set_text(pct(now) + " %"), big_t.set_text("goes back now, with the two\nparts chosen (it was %s %%)" % pct(was))
+        for k_, o in enumerate(bars):
+            o.set_alpha(ramp(t, 22.4 if k_ > 3 else 20.5, 0.6))
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -4792,7 +4790,7 @@ def tones(frames=None):
     acts = [(0.0, "A message goes up and comes down. How much room does that take on the air?"),
             (5.0, "Begin with one smooth wave. Its crest is as long as the message, but far too round."),
             (10.5, "Add a tone three times as quick and a third as tall. The edge gets steeper."),
-            (16.0, "Add a fifth, a seventh, a ninth: each new tone makes the edge a little quicker."),
+            (16.0, "Then five, seven, nine times as quick, each less tall. The edge gets quicker still."),
             (22.5, "An edge of 1 ns takes tones of up to 425 million turns a second."),
             (28.0, "On the air each tone stands on both sides of the carrier. So a quick message is wide."),
             (35.0, "A slower edge would need less room. But the edge is what makes this answer quick.")]
@@ -4854,7 +4852,7 @@ def tones(frames=None):
             ln.set_alpha((1.0 if i == last and t < 28 else 0.45) * g[i])
         both = ramp(t, 28.4, 1.2)
         for i, n in enumerate(odd):
-            y = 17.0 / n ** 0.5 * g[i]                                    # drawn as the root, so that the last of them can be seen
+            y = 20.0 / n * g[i]                                           # as tall as the waves at the lower left are
             side[(n, 1)].set_data([A(n * F0)] * 2, [ay, ay + y])
             side[(n, -1)].set_data([A(-n * F0)] * 2, [ay, ay + y * both])
         for r, tx, t0 in bands:
@@ -4870,14 +4868,15 @@ def decibel(frames=None):
     SENT, GOT = 20.0, 20 + 48 - 4 - 107.7
     assert abs(10 ** (GOT / 10) - 4.27e-5) < 1e-6
     c = Clip("decibel", "Decibels: count the zeros",
-             "Radio powers differ by factors of millions. A decibel scale turns every \u201ctimes\u201d into a \u201cplus\u201d.", 40.0, still=35.4)
+             "Radio powers differ by factors of millions. A decibel scale turns every \u201ctimes\u201d into a \u201cplus\u201d.", 47.0, still=43.0)
     ax = c.ax
     acts = [(0.0, "One card sends 100 milliwatts. A kilometre away, 40 nanowatts arrive."),
             (5.0, "If the first bar were 1 km tall, the second would still be under half a millimetre."),
-            (10.5, "So count factors of ten. Ten times more is one step up, and a step is 10 decibels."),
+            (10.5, "So count factors of ten. Each line up is ten times more, and that is 10 decibels."),
             (17.0, "Twice as much is about 3. So 200 times is 100 times and twice: 20 plus 3, that is 23."),
-            (24.0, "Now a chain is a sum. A dish makes it 250 times stronger: up 24. The distance: down 108."),
-            (31.5, "Counted from one milliwatt it is a level, in dBm: +20 leaves, and −44 arrives.")]
+            (24.0, "Counted from one milliwatt it is a level, in dBm. +20 leaves, and −44 arrives."),
+            (29.6, "Now the way is a sum. A dish aims the wave: 250 times stronger straight ahead, up 24."),
+            (36.0, "Over a kilometre the wave spreads out: down 108. The other dish gathers: up 24.")]
     # the plain scale
     lx, yb, h = 27.0, 20.0, 46.0
     left = [label(ax, lx, 73.0, "a plain scale", weight="bold", va="baseline")]
@@ -4887,24 +4886,26 @@ def decibel(frames=None):
     label(ax, lx - 8.5, yb - 2.8, "sent", size=T_LAB), label(ax, lx + 8.5, yb - 2.8, "received", size=T_LAB)
     label(ax, lx - 8.5, yb + h + 2.4, "100 mW", size=T_LAB, weight="bold"), label(ax, lx + 8.5, yb + 2.8, "0.000 04 mW", size=T_LAB, weight="bold")
     # the ladder
-    rx, per = 82.0, 0.43
-    Y = lambda d: 57.0 + per * (d - 20.0)                                 # noqa: E731  dBm
+    rx, per = 82.0, 0.39
+    Y = lambda d: 54.5 + per * (d - 20.0)                                 # noqa: E731  dBm
     ax_l = [label(ax, rx, 73.0, "factors of ten", weight="bold", va="baseline")]
     names = {20: "100 mW", 0: "1 mW", -20: "0.01 mW", -40: "0.1 µW", -60: "1 nW", -80: "0.01 nW", 40: "10 W"}
     rungs = []
-    for d in range(-80, 41, 10):
+    for d in range(-80, 51, 10):
         rungs.append(ax.plot([rx - 5.5, rx + 5.5], [Y(d)] * 2, color=fs.AXIS if d % 20 == 0 else fs.GRID, lw=2.2, zorder=2)[0])
         if d in names:
             rungs.append(label(ax, rx - 7.5, Y(d), names[d], size=T_NOTE, color=fs.INK2, ha="right"))
     dbm = [label(ax, rx + 7.5, Y(d), ("%+d" % d).replace("-", "−") if d else "0", size=T_NOTE, color=fs.INK, ha="left", weight="bold") for d in names]
-    dbm.append(label(ax, rx + 7.5, Y(40) + 4.4, "dBm", size=T_NOTE, color=fs.INK, ha="left", weight="bold"))
-    rail = ax.plot([rx, rx], [Y(-80), Y(40)], color=fs.AXIS, lw=2.2, zorder=1)[0]
+    dbm.append(label(ax, rx + 7.5, Y(50) + 0.4, "dBm", size=T_NOTE, color=fs.INK, ha="left", weight="bold"))
+    rail = ax.plot([rx, rx], [Y(-80), Y(50)], color=fs.AXIS, lw=2.2, zorder=1)[0]
     dots = [ax.plot([rx], [Y(v)], "o", ms=17, color=col, zorder=7)[0] for v, col in ((SENT, fs.ORANGE), (GOT, fs.BLUE))]
     # the small table of factors, and the sum
     tx0 = 108.0
     facts = [(11.2, "10 times", "+10"), (12.6, "100 times", "+20"), (14.0, "1000 times", "+30"), (17.6, "twice", "+3"), (20.4, "200 times", "+23")]
     fl = [(t0, label(ax, tx0, 66.5 - 7.6 * k, a, size=T_CAP, ha="left"), label(ax, tx0 + 40.0, 66.5 - 7.6 * k, b, size=T_CAP, ha="right", weight="bold")) for k, (t0, a, b) in enumerate(facts)]
-    chain = [(24.4, "the transmitter", SENT, SENT), (25.4, "its dish", 24.0, 44.0), (26.6, "1 km of air", -107.7, -63.7), (28.0, "the other dish", 24.0, -39.7), (29.2, "cables, pointing", -4.0, GOT)]
+    lev = [(24.8, "100 mW", "+20 dBm"), (25.8, "1 mW", "0 dBm"), (26.8, "0.000 04 mW", "−44 dBm")]
+    lv_ = [(t0, label(ax, tx0, 66.5 - 7.6 * k, a, size=T_CAP, ha="left"), label(ax, tx0 + 40.0, 66.5 - 7.6 * k, b, size=T_CAP, ha="right", weight="bold")) for k, (t0, a, b) in enumerate(lev)]
+    chain = [(30.0, "the transmitter", SENT, SENT), (31.4, "its dish aims", 24.0, 44.0), (36.4, "spreading, 1 km", -107.7, -63.7), (38.4, "the other dish", 24.0, -39.7), (40.0, "cables, pointing", -4.0, GOT)]
     cl = []
     for k, (t0, a, v, at) in enumerate(chain):
         y = 66.5 - 7.6 * k
@@ -4919,21 +4920,24 @@ def decibel(frames=None):
         lad = ramp(t, 10.7, 0.8)
         for o in rungs + ax_l + [rail]:
             o.set_alpha(lad)
-        lv = ramp(t, 31.8, 0.8)
+        lv = ramp(t, 24.4, 0.8)
         for o in dbm:
             o.set_alpha(lv)
         a = ramp(t, 24.0, 0.4)
         for t0, p, q in fl:
             for o in (p, q):
                 o.set_alpha(ramp(t, t0, 0.6) * (1 - a))
+        for t0, p, q in lv_:
+            for o in (p, q):
+                o.set_alpha(ramp(t, t0, 0.6) * (1 - ramp(t, 29.5, 0.4)))
         for t0, p, q in cl:
             for o in (p, q):
                 o.set_alpha(ramp(t, t0, 0.6))
         for o in (rule,) + res:
-            o.set_alpha(ramp(t, 30.2, 0.6))
-        run = 24.2 <= t < 31.5
+            o.set_alpha(ramp(t, 41.2, 0.6))
+        run = t >= 29.7
         level = float(piecewise(t, [(0.0, SENT)] + [(t0, at) for t0, _, _, at in chain[1:]], dur=0.9))
-        dots[0].set_alpha(lad), dots[1].set_alpha(ramp(t, 12.6, 0.8) if not run else ramp(t, 30.0, 0.4))
+        dots[0].set_alpha(lad), dots[1].set_alpha(ramp(t, 12.6, 0.8) if not run else ramp(t, 41.0, 0.4))
         dots[0].set_data([rx], [Y(level if run else SENT)])
         dots[0].set_color(fs.ORANGE)
         climb.set_data([rx, rx], [Y(SENT), Y(level)] if run else [Y(SENT)] * 2), climb.set_alpha(1.0 if run else 0.0)
@@ -4984,7 +4988,7 @@ def inside(frames=None):
             (21.5, "A little goes from the mirror back to the small antenna, and out again: 1 ns late."),
             (27.5, "Two of the lab's dishes, measured with one sharp pulse. Behind it come the late parts."),
             (34.0, "So a message ends a little less sharply. The late part is there, but far from the threshold."),
-            (40.5, "A finer grid has smaller steps. There the logic must wait half a nanosecond longer.")]
+            (40.5, "On a finer grid the threshold lies half as high. There the logic waits 0.45 ns longer.")]
     v = 29.0                                                              # canvas units a nanosecond
     xd, cy, F = 28.0, 47.0, foc * v
     xf, xp, D = xd + F, xd + F - lead * v, 42.0
@@ -4998,6 +5002,7 @@ def inside(frames=None):
     label(ax, xd + 7.4, cy + D / 2 + 2.8, "mirror", size=T_NOTE)
     t_lead = label(ax, (xp + xd) / 2 + 0.5, cy + 4.4, "%.1f ns" % lead, size=T_LAB, weight="bold", color=fs.INK)
     t_foc = label(ax, (xd + xf) / 2 + 1.0, cy - 4.4, "%.1f ns" % foc, size=T_LAB, weight="bold", color=fs.INK)
+    dim = [ax.annotate("", xy=(b_, y_), xytext=(a_, y_), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.8, shrinkA=0, shrinkB=0), zorder=6) for a_, b_, y_ in ((xp, xf, cy + 2.2), (xd, xf, cy - 2.2))]      # what the two times are of
     ys = np.linspace(-0.47 * D, 0.47 * D, 61)
 
     def front(run):
@@ -5033,7 +5038,7 @@ def inside(frames=None):
     # right, above: the pulse as measured
     x0, x1, yb, hh = 101.0, 152.0, 50.0, 17.0
     X = lambda u: x0 + (x1 - x0) * (u + 1.6) / 6.6                        # noqa: E731
-    top = [label(ax, x0, 72.0, "a sharp pulse through two of them", weight="bold", ha="left", va="baseline"), ax.plot([x0, x1], [yb] * 2, color=fs.AXIS, lw=2, zorder=2)[0]]
+    top = [label(ax, x0, 72.0, "a pulse through two dishes (field)", weight="bold", ha="left", va="baseline"), ax.plot([x0, x1], [yb] * 2, color=fs.AXIS, lw=2, zorder=2)[0]]
     for u in range(-1, 6):
         top.append(ax.plot([X(u)] * 2, [yb - 0.9, yb], color=fs.AXIS, lw=1.6)[0])
         top.append(label(ax, X(u), yb - 3.0, ("%d" % u).replace("-", "−") + (" ns" if u == 5 else ""), size=T_NOTE, color=fs.INK2))
@@ -5041,19 +5046,21 @@ def inside(frames=None):
     hump = [label(ax, X(late[0]) - 0.6, yb + 6.6, "mirror", size=T_NOTE, color=fs.INK, weight="bold"), label(ax, X(late[1]) + 1.6, yb + 6.6, "lead", size=T_NOTE, color=fs.INK, weight="bold"),
             ax.plot([X(late[0])] * 2, [yb + 0.4, yb + 4.6], color=fs.GREEN, lw=4, zorder=4)[0], ax.plot([X(late[1])] * 2, [yb + 0.4, yb + 4.6], color=fs.ORANGE, lw=4, zorder=4)[0]]
     # right, below: a message
-    yb2, h2 = 20.0, 13.0
+    yb2, h2 = 21.0, 14.0
     low = [label(ax, x0, 39.6, "the end of a message", weight="bold", ha="left", va="baseline"), ax.plot([x0, x1], [yb2 + 0.5 * h2] * 2, color=fs.INK2, lw=2, ls=(0, (5, 4)), zorder=2)[0],
            label(ax, x1, yb2 + 0.5 * h2 + 2.2, "threshold", size=T_NOTE, color=fs.INK2, ha="right"), ax.plot([x0, x1], [yb2] * 2, color=fs.GRID, lw=1.6, zorder=1)[0],
-           ax.plot(X(te), yb2 + h2 * end["without"], color=GREY, lw=2.8, zorder=3)[0], label(ax, X(0.0) - 1.6, yb2 + 2.2, "without dishes", size=T_NOTE, color=fs.INK2, ha="right")]
-    low += [ax.plot([X(u)] * 2, [yb2 - 3.4, yb2 - 2.6], color=fs.AXIS, lw=1.6)[0] for u in range(-1, 6)]
-    low += [label(ax, X(u), yb2 - 5.0, ("%d" % u).replace("-", "\u2212") + (" ns" if u == 5 else ""), size=T_NOTE, color=fs.INK2) for u in range(-1, 6)]
-    low.append(label(ax, X(1.15), yb2 + 0.24 * h2, "the late part", size=T_NOTE, color=fs.INK, ha="left", weight="bold"))
+           ax.plot(X(te), yb2 + h2 * end["without"], color=GREY, lw=2.8, zorder=3)[0], label(ax, X(2.3), yb2 - 2.7, "without dishes", size=T_NOTE, color=fs.INK2, ha="left")]
+    low += [ax.plot([X(u)] * 2, [yb2 - 5.4, yb2 - 4.6], color=fs.AXIS, lw=1.6)[0] for u in range(-1, 6)]
+    low += [label(ax, X(u), yb2 - 7.0, ("%d" % u).replace("-", "\u2212") + (" ns" if u == 5 else ""), size=T_NOTE, color=fs.INK2) for u in range(-1, 6)]
+    late_txt = label(ax, X(1.15), yb2 + 0.26 * h2, "the late part", size=T_NOTE, color=fs.INK, ha="left", weight="bold")
+    fine = [ax.plot([x0, x1], [yb2 + 0.25 * h2] * 2, color=fs.ORANGE, lw=2, ls=(0, (5, 4)), zorder=2)[0], label(ax, x1, yb2 + 0.25 * h2 - 1.7, "threshold, finer grid", size=T_NOTE, color=fs.INK, ha="right")]
     msg, = ax.plot([], [], color=fs.BLUE, lw=3.4, zorder=5)
     c.footer("Two grid antennas, network analyzer, November 2026; the message is simulated. The two ways fit the times; that is no proof.")
 
     def draw(t):
         # which run of the pulse, and how far
-        runs = [(4.8, 0.0, 0.26, ("first",), 12.9), (13.2, 0.9, 0.42, ("first", "lead"), 21.4), (21.7, 0.9, 0.42, ("first", "mirror"), 27.4), (27.6, 0.0, 0.62, ("first", "lead", "mirror"), 34.0)]
+        edge = 150.0 if t < 27.5 else 91.0                                # the right half is free until the plots come
+        runs = [(4.8, 0.0, 0.26, ("first",), 12.9), (13.2, 0.9, 0.5, ("first", "lead"), 21.4), (21.7, 0.9, 0.5, ("first", "mirror"), 27.4), (27.6, 0.0, 0.62, ("first", "lead", "mirror"), 34.0)]
         now = [r for r in runs if r[0] <= t < r[4]]
         for k2, (ln, dot) in art.items():
             ln.set_data([], []), dot.set_data([], [])
@@ -5068,22 +5075,23 @@ def inside(frames=None):
                     dot.set_data([on], [cy])
                 if out is not None:
                     px, py = front(out)
-                    if px[len(px) // 2] < 91:
+                    if px[len(px) // 2] < edge:
                         ln.set_data(px, py)
-                        ln.set_alpha(min(1.0, max(0.0, (91 - px[len(px) // 2]) / 8.0)))
+                        ln.set_alpha(min(1.0, max(0.0, (edge - px[len(px) // 2]) / 8.0)))
                         gap = {"lead": 2 * lead, "mirror": 2 * foc}.get(k2)
-                        if gap and len(which) == 2 and px[len(px) // 2] > xd + 1:
+                        if gap and len(which) == 2 and out > foc + 0.08:              # back from the mirror
                             q = px[len(px) // 2], px[len(px) // 2] + gap * v
                             behind.set_text("%.0f ns" % gap)
                             behind.set_position((sum(q) / 2, cy - D / 2 - 4.4))
                             span.set_position((q[0], cy - D / 2 - 1.2))
                             span.xy = (q[1], cy - D / 2 - 1.2)
-                            span.set_visible(q[1] < 93)
-                            behind.set_visible(q[1] < 93)
+                            span.set_visible(q[1] < edge)
+                            behind.set_visible(q[1] < edge)
         elif t < 4.8:
             art["first"][1].set_data([xp], [cy])
         t_small.set_alpha(1 - ramp(t, 8.6, 0.5))
-        t_lead.set_alpha(ramp(t, 6.4, 0.6)), t_foc.set_alpha(ramp(t, 9.6, 0.6))
+        for o, d_, q in ((t_lead, dim[0], ramp(t, 6.4, 0.6)), (t_foc, dim[1], ramp(t, 9.6, 0.6) * (1 - ramp(t, 12.6, 0.4)))):
+            o.set_alpha(q), d_.arrow_patch.set_alpha(q)
         a = ramp(t, 27.6, 0.6)
         for o in top:
             o.set_alpha(a)
@@ -5094,6 +5102,9 @@ def inside(frames=None):
         b = ramp(t, 34.2, 0.6)
         for o in low:
             o.set_alpha(b)
+        late_txt.set_alpha(ramp(t, 37.6, 0.5) * (1 - ramp(t, 40.3, 0.4)))
+        for o in fine:
+            o.set_alpha(ramp(t, 40.8, 0.6))
         n = int(len(te) * min(1.0, max(0.0, (t - 34.8) / 3.6)))
         msg.set_data(X(te[:n]), yb2 + h2 * end["through"][:n])
         c.caption(t, acts)

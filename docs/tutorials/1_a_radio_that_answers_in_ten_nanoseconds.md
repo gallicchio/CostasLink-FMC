@@ -556,7 +556,8 @@ factors of ten. **Ten times more is 10 decibels (dB) up, ten times less is 10 do
 thousand times is 30, and twice is very nearly 3.
 
 It makes long chains easy. Each thing on a wave's way multiplies its power by something, and in decibels multiplying
-becomes adding: a dish that makes the wave 250 times stronger is +24, and a kilometre of air is −108. A power can be
+becomes adding: a dish that aims the wave, so that it is 250 times stronger straight ahead, is +24, and the spreading
+over the first kilometre is −108. (The next kilometre costs only 6 more, because it only doubles the distance.) A power can be
 written the same way, if everybody starts from the same place. Counted from one milliwatt the unit is called dBm:
 100 milliwatts is +20 dBm, and 40 nanowatts is −44 dBm.
 
@@ -696,8 +697,9 @@ There are three cures, and this link uses all of them:
   microsecond the card says nothing. This needs a clock, and the answer's path has none. That is no contradiction:
   the clock only decides when an answer ends. It never makes one wait.
 
-On a roof there is a fourth: the right height. A copy that arrives almost together with the wave itself helps rather
-than hurts. For dishes 1 km apart that is 3.6 m above the open roof or ground between them
+On a roof there is a fourth: the right height. The ground turns the copy upside down. If the copy's way is also half a
+wave longer, 2.6 cm, it is in step again with the wave itself, and helps rather than hurts. For dishes 1 km apart that is
+3.6 m above the open roof or ground between them
 ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
 The antenna's own cable makes a copy too. A little of the wave turns round where the cable meets the card, runs back up,
@@ -721,17 +723,19 @@ That has two consequences, and both could be measured on the two grid dishes tha
   a dish twice, so 3.2 ns come on top of the card's 9.4. No electronics can win them back; a shorter lead can.
 - **It makes copies.** Wherever the wave meets a change, a little turns round. Some goes from the small antenna back to
   the plug and out again, and is late by twice the lead: 2 ns. Some goes from the mirror back to the small antenna and
-  out again, and is late by twice that way: 1 ns. Each copy carries about a sixtieth of the power. (The two times fit
-  what was measured. That the copies really take these two ways is likely, not shown.)
+  out again, and is late by twice that way: 1 ns. Each copy carries about a sixtieth of the power, which is an eighth of
+  the field that the animation draws. (From the lengths one expects 1.0 and 2.1 ns; measured were 1.2 and 2.0. That the copies really take these two ways is likely, not shown.)
 
 What does it do to a message? Its end is a little less sharp. With nine points on the plane the steps are large and
 nothing goes wrong: in the simulation, with these antennas and every other known fault at once, 14 400 messages of
 14 400 were read correctly. With twenty-five points the steps are half as large, and the logic must wait a little longer
-before it believes its comparators, 1.65 ns in place of 1.2. Then 15 of 7200 were wrong at the worse of two carriers.
+before it believes its comparators, 1.65 ns in place of 1.2. Then 15 of 7200 were wrong at the worse of two carriers; with 1.2
+it was 154.
 
 The measurement had one more surprise. The dishes are sold as 24 dBi, which means that they gather 250 times what a
 plain antenna would. Measured, they gather 80 to 160 times. So with these two dishes the 3 x 3 grid reaches 1.1 to
-1.9 km, not the 2.0 of the sum. A number from a catalogue is a promise; put your own measurement into the sum
+1.9 km, not the 2.0 of the sum. (It is not worse than that because the measurement already holds most of the 4 dB that the sum sets
+aside for cables and pointing.) A number from a catalogue is a promise; put your own measurement into the sum
 as soon as you have one.
 
 #### A quick edge takes a lot of room
@@ -745,7 +749,7 @@ takes room, because a message is a change.
 
 Any shape, however sharp its corners, can be built by adding smooth waves. One slow wave gives the message's rough
 outline, with edges of 9 ns. A second wave, three times as quick and a third as tall, makes the edges steeper. A
-fifth makes them steeper again. For an edge of 1 ns it takes tones of up to about 400 million turns a second. Put
+third, five times as quick and a fifth as tall, makes them steeper again, and so on through the odd numbers. For an edge of 1 ns it takes tones of up to about 400 million turns a second. Put
 such a message on a carrier, and each of its tones appears twice, once above the carrier and once below it. So the
 message spreads over the air on both sides.
 

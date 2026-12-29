@@ -9,10 +9,10 @@ explained; nothing of this board is measured unless the answer says so.
 the copper as routed, and it may come out between 7.1 and 13.1. The board before it took 20.4 to 25 ns, and that is
 measured. [Nine nanoseconds, leg by leg](anim/turnaround.mp4)
 
-**The optics take 62 ns. Why fight for ten?** Because the radio comes on top of the optics, twice: once to hear how
-the photon is to be measured, once to send the result. An ordinary software radio needs more than a thousand
-nanoseconds, and then the optics would not matter at all. With this card the radio is the smaller part, and the next
-thing to improve is the Pockels cell and the cables. [The loop as hardware](img/t1_02_station.png)
+**The whole loop takes at least 62 ns, and the card is only 12 of them. Why fight for so few?** Because the radio is in
+that loop twice: once to hear how the photon is to be measured, once to send the result. An ordinary software radio
+needs more than a thousand nanoseconds for that, and then nothing else in the loop would matter. With this card the radio is the
+smaller part, and the next things to improve are the Pockels cell and the cables. [The loop as hardware](img/t1_02_station.png)
 
 **Why is only one of the two challenges a photon?** One is enough. An impostor can copy the radio message as often as
 they like, but not the photon, and the answer needs both. Radio also does what a single photon cannot: it can be
@@ -35,7 +35,8 @@ against light](anim/race.mp4)
 **You decide with comparators. What about errors?** If the signal is 32 dB above the noise, noise makes about one
 false message an hour on the grid of nine points. In a simulation with every fault that we know of at once, 43 200
 messages of 43 200 were read correctly. On the finer grid at most two in a thousand were wrong, at the limits of what
-it can bear. [Why 32 dB](anim/noise.mp4)
+it can bear, if the logic waits 1.65 ns before it believes its comparators. With 1.2 ns, and through the lab's own
+dishes, it was two in a hundred. [Why 32 dB](anim/noise.mp4)
 
 ## From radio astronomers
 
@@ -47,16 +48,17 @@ for one edge. [What sets the limit](img/t2_error_budget.png)
 stations without a fibre between them. White Rabbit has also been sent over commercial radios, at 71 to 76 GHz over
 500 m, with a precision under 2 ps ([Gilligan and others 2020](https://doi.org/10.1109/TUFFC.2020.2989667)).
 
-**Why not GPS alone?** GPS tells which second it is, and is good to some nanoseconds. At 5.8 GHz a nanosecond is
-almost six turns of the fringe. The link uses GPS only to name the mark. [Three rulers](anim/rulers.mp4)
+**Why not GPS alone?** GPS tells which second it is, and is good to 10 or 20 ns. At 5.8 GHz a single nanosecond is
+almost six turns of the fringe. The link uses GPS only to tell which of its time marks is which. [Three rulers](anim/rulers.mp4)
 
 **Does the weather between the stations spoil it?** Hardly. Both trips go through the same air at nearly the same
 time, so what the air adds cancels. What does not cancel is what each card adds in its own transmitter and receiver,
 and that is why the card times itself. [The one assumption](anim/cancels.mp4)
 
-**Is a comparator not a crude way to look at a signal?** It is the way of many radio telescopes, which record one or
-two bits a sample. When the signal is buried in noise, the noise carries it over the threshold a little more or a
-little less often, and an average brings it out. [Smaller than the smallest step](anim/dither.mp4)
+**Is a comparator not a crude way to look at a signal?** For a message that stands far above the noise, one bit is all
+that is asked: on which side of the line is it? A telescope's signal is the other case. It is buried in noise, and still
+many telescopes record only one or two bits a sample: the noise carries the signal over the threshold a little more or a little
+less often, and an average brings it out. This card's slow converter uses the same trick on a faint tone. [Smaller than the smallest step](anim/dither.mp4)
 
 ## From people who build electronics
 
@@ -74,7 +76,8 @@ equally long to 0.3 ns. On the fine one the logic has to wait, and it does so by
 of gates. That is a delay, not a clock, and it has run in a real chip. [Wait until it settles](anim/settle.mp4)
 
 **May one transmit this?** Outdoors, in the United States, only with an experimental licence: the quick edges make the
-signal 534 MHz wide, and no open band there has that much room. The bench work goes through cables. [A quick edge is
+signal 534 MHz wide, and the band at 5.8 GHz that is open to everybody is 125 MHz wide. (There is more open room above
+5.925 GHz, but under rules that this signal was not made for.) The bench work goes through cables. [A quick edge is
 made of many tones](anim/tones.mp4)
 
 **What will go wrong with the first board?** If we knew, it would be corrected. On the last one it was the received

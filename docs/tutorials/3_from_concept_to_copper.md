@@ -305,7 +305,7 @@ radio, a resistor for the self-test and the first amplifier's own coil. Their ec
 There are two ways to be rid of an echo. One is to take away its cause. The other is to make a second echo that
 cancels it. Put another small part a little further along the line. It sends back a wave too. How tall that wave is
 depends on the part's value, and when its crests come depends on whether it is a coil or a capacitor, and on where it
-stands. Two waves of one frequency always add up to a third of the same frequency. If they are equally tall and the
+stands. Two waves of one frequency always add up to one more wave of that frequency. If they are equally tall and the
 crest of one meets the trough of the other, they add up to nothing. Then nothing goes back, and because no power is
 lost on the way, all of it goes on. Engineers call this a match.
 
