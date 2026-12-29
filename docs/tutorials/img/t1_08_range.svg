@@ -866,7 +866,7 @@ L 849.57876 450.9
    </g>
    <g id="text_14">
     <!-- 3 x 3 grid: 32 dB and 6 dB held back -->
-    <g style="fill: #666666" transform="translate(85.437864 359.098047) scale(0.14 -0.14)">
+    <g style="fill: #666666" transform="translate(85.437864 355.098047) scale(0.14 -0.14)">
      <defs>
       <path id="Inter-Regular-3e1" d="M 203 0 
 L 853 0 
@@ -955,7 +955,7 @@ z
    </g>
    <g id="text_15">
     <!-- 5 x 5 grid: 36 dB and 6 dB held back -->
-    <g style="fill: #666666" transform="translate(85.437864 331.423047) scale(0.14 -0.14)">
+    <g style="fill: #666666" transform="translate(85.437864 327.423047) scale(0.14 -0.14)">
      <use xlink:href="#Inter-Regular-543"/>
      <use xlink:href="#Inter-Regular-6f1" transform="translate(59.328125 0)"/>
      <use xlink:href="#Inter-Regular-3e1" transform="translate(87.453125 0)"/>

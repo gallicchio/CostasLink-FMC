@@ -1157,7 +1157,7 @@ L 911.9772 450.9
    </g>
    <g id="text_28">
     <!-- threshold -->
-    <g style="fill: #666666" transform="translate(848.041177 272.023047) scale(0.14 -0.14)">
+    <g style="fill: #666666" transform="translate(848.041177 268.023047) scale(0.14 -0.14)">
      <defs>
       <path id="Inter-Regular-2e0" d="M 1056 4656 
 L 494 4656 
@@ -1180,7 +1180,7 @@ z
    </g>
    <g id="text_29">
     <!-- threshold -->
-    <g style="fill: #666666" transform="translate(848.041177 407.023047) scale(0.14 -0.14)">
+    <g style="fill: #666666" transform="translate(848.041177 403.023047) scale(0.14 -0.14)">
      <use xlink:href="#Inter-Regular-379"/>
      <use xlink:href="#Inter-Regular-29e" transform="translate(32.71875 0)"/>
      <use xlink:href="#Inter-Regular-354" transform="translate(91.84375 0)"/>
