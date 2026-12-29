@@ -1005,25 +1005,36 @@ class Module:
         self.say("  (the transmitter was at %.4f MHz for this)" % got)
 
     def own_leak(self, hz, db):
-        """The transmitter in the card's own receiver, once the self-test's way is closed: by U780 alone, then by U1680 as well. No filter outside the card helps against this. hz: where its beat stands. What is left with both closed came through
-        the pours and the air, which no simulation here has covered: this is the only number for it. Leaves the self-test's way open again, the receive attenuator at db."""
-        got = []
-        for both in (False, True):
-            self.bits(E0, ST_V1, ST_V2)
-            if both:
-                self.apart()
-            self.attenuator("rx", 0)
+        """The transmitter in the card's own receiver. hz: where its beat stands. First each of the two switches in the self-test's way is closed alone, and the beat must fall: a switch that does not answer shows as no change. Then both are
+        closed, as for a link, and what is left is measured. It comes through the air over the card: 69 dB down at the worst frequency and 71 at 5.8 GHz, from a 3D solve of the bare card with a load on both jacks (sim/field/air_leak.py), where the
+        two switches alone would leave 89 to 106. So this number says nothing of the switches, and a filter outside the card does not help against it. Leaves the self-test's way open again, the receive attenuator at db."""
+        def open_again():
+            self.cal(False)
+            self.bits16(E4, 0, CAL_RX_ARM)
+            self.bits(E0, ST_V2, ST_V1)
             self.wait(5)
-            sent = 15 - self.telemetry([2])[2] / 0.022 + TX_TAP_DB                # dBm at TX OUT: the tap is at its detector now
-            got.append(sent - (20 * math.log10(self.faint(hz) + 1e-9) + FULL_DBM - 32))
-        self.attenuator("rx", db)
-        self.cal(False)
-        self.bits16(E4, 0, CAL_RX_ARM)
-        self.bits(E0, ST_V2, ST_V1)
+        a0, fell = self.faint(hz), []
+        for only in ("U1680", "U780"):
+            if only == "U1680":
+                self.apart()
+                self.bits(E0, ST_V2, ST_V1)
+            else:
+                self.bits(E0, ST_V1, ST_V2)
+            self.wait(5)
+            fell.append(20 * math.log10(a0 / (self.faint(hz) + 1e-9)))
+            open_again()
+        self.step("the self-test's way closed by U1680 alone, by U780 alone: the beat falls", "%.0f, %.0f dB" % tuple(fell), "both over 6", min(fell) > 6,
+                  "the one that does not fall. U1680: U1681, U1682, CAL_RX_ARM on the expander U1204, CAL_ON; U780: ST_V1 and ST_V2 on the expander, R780, R781. Neither falls: the own transmitter comes in beside them, over a cable or a load that leaks")
+        self.apart()
+        self.attenuator("rx", 0)
         self.wait(5)
-        self.isolation = got
-        self.step("the own transmitter at RX IN: U780 closed, U1680 closed as well", "%.0f, %.0f dB down" % tuple(got), "over 60, over 80", got[0] > 60 and got[1] > 80,
-                  "U780, U1680 and their controls; with the second number no better than the first, what comes through the air: a cable or a load that leaks, the lid")
+        sent = 15 - self.telemetry([2])[2] / 0.022 + TX_TAP_DB                    # dBm at TX OUT: the tap is at its detector now
+        left = sent - (20 * math.log10(self.faint(hz) + 1e-9) + FULL_DBM - 32)
+        self.attenuator("rx", db)
+        open_again()
+        self.isolation = fell + [left]
+        self.step("the own transmitter at RX IN, both closed", "%.0f dB down" % left, "over 60 (computed: 69 to 72)", left > 60,
+                  "what comes over the card and between the cables: a load or a cable that leaks at TX OUT or RX IN, a metal lid close above the card")
 
     def lock(self, f0, wc=2 * math.pi * 3000, wz=2 * math.pi * 750):
         import numpy as np

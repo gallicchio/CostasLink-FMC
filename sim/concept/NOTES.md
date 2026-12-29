@@ -298,7 +298,14 @@ the own carrier (+20 dBm less 55) squeezes the wanted signal by less than 2 %. S
 * **The card's own share must stay under the same numbers, and nothing outside the card can help with it.** The self-test's way joins TX OUT to RX IN through two 1 kohm resistors and two switches. With only its first switch
   (U780) closed, as the program left it until 2026-12-29, it gives 66 to 81 dB (`sim/aslaid/selftest_path.py`, 5.0 to 6.0 GHz, 0.02 to 0.06 pF across each resistor): less than the 74 that 3 x 3 asks for at 1 km, in half of the
   cases. Rev C has a second switch in the same way (U1680). Turned to the calibration tone's line, with the tone's supply off, it brings the way to **89 to 106 dB**. So a link runs in that state: `apart()` in the bring-up program,
-  CAL_RX_ARM and CAL_ON high, TONE_EN low. The self-test now measures both on every card.
+  CAL_RX_ARM and CAL_ON high, TONE_EN low.
+* **Over the card and through the air it is 69 dB at the worst frequency, 5.2 to 5.3 GHz, and 71 at 5.8** (2026-12-29, computed: `sim/field/air_leak.py`, a 3D solve of the strip with both jacks, both lines and all
+  eight layers, 50 ohm on both jacks, no cans). That is less than the two switches leave, so it is the card's own number. With `quiet.v` it carries the 3 x 3 grid at 1 km from 500 MHz between the carriers on; without `quiet.v`, or with
+  the 5 x 5 grid at 1 km, put 900 MHz between them. The antennas' own leak comes on top: two ways of 69 dB each may add to 63.
+* **Two cards side by side on one ZCU102 hear each other 58 dB down, 59 at 5.8 GHz** (the same solve: the one card's TX jack stands 13.5 mm from the other's RX jack). `quiet.v` does not know when the neighbour sends, so the
+  table holds with 2 to 6 dB added. At 300 m the 3 x 3 grid stands that from 700 MHz between the carriers on. At 1 km it does not, not even with 900 MHz (66 dB asked, 58 to 60 given): only while the neighbour idles. Cures to try: a grounded wall of
+  metal between the two cards' edges (not simulated), or two carrier boards.
+* The self-test closes each switch alone, looks that the beat falls, and then measures what is left with both closed: 60 dB or more, or it stops.
 * Measure the two antennas' isolation in place before the filter is chosen. It is the first number of this section, and here a guess (40 to 60 dB).
 * The filters are ideal: no loss, no spread. A real one of a few poles takes 1 to 2 dB (a guess), which come off the range.
 * Links on one carrier that take turns (`docs/TIME_TRANSFER.md`) have none of this: the transmitter is off while the receiver listens.

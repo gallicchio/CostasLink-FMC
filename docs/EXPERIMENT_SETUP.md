@@ -58,6 +58,8 @@ a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 bil
   either state (measured). Use **one dual-polarized dish per link** (transmit on one polarization, receive on the
   other) or two dishes per link, and **carriers 500 MHz or more apart**: at 200 MHz apart rev A decoded every one of
   2 million of its own events as a reply; at 600 MHz, none in 100 million (measured).
+- **Two cards beside each other on one ZCU102** stand jack to jack, the one's TX 13.5 mm from the other's RX: 58 dB (computed in 3D, `sim/field/air_leak.py`), 11 less than a card gives itself. That is enough for links of
+  300 m with 700 MHz or more between the neighbour's transmitter and this receiver, and 6 to 8 dB too little for 1 km whenever the neighbour sends (`sim/concept/NOTES.md` section 7): there use two carrier boards, or try a grounded metal wall between the two edges (not simulated). The self-test on one card with the other one sending shows it.
 - **Measure the dishes' isolation** (one dish's transmit jack to its neighbour's receive jack, against angle and
   polarization) before trusting a geometry: rev A's test 6.
 - **Count the antennas' own delay in the race:** a wave spends 1.6 ns in one of the lab's grids, between the mirror's plane and the plug (measured: 1.07 ns of lead, 0.51 ns from mirror to feed), so receiving and answering add 3.2 ns to the

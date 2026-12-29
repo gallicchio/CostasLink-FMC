@@ -732,8 +732,8 @@ struct Board {
         bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1;        // the modulator may stay on in a receive slot, its baseband at zero (TX_ENABLE high, TX_ON low); the switch's closed port bears 24 dBm at 105 C
         if (tone_ant && tr_tx == 0 && tr_cable > 1) tone_hz = comb;      // in at the ANT jack, through the switch at receive and the cable from its RX jack to RX IN: 1 kohm into the line, as at R801
         monitor();
-        // the transmitter in the card's own receiver with the self-test's way closed: past U780 alone, or past U1680 as well (sim/aslaid/selftest_path.py, 5.8 GHz), and through the pours and the air, which nobody has computed
-        own_dbm = tx_on && !st_path ? 10 * std::log10(std::pow(10, (tx_dbm + st_loss + (!j[0][0] ? -99 : v1 && !v2 ? -76 : -50)) / 10) + std::pow(10, (tx_dbm + air_db) / 10)) : -400;
+        // the transmitter in the card's own receiver with the self-test's way closed: past U780 (26 dB), past U1680 (23 dB) or past both (sim/aslaid/selftest_path.py, 5.8 GHz), and through the air over the card (sim/field/air_leak.py: 71 dB at 5.8 GHz, 69 at the worst)
+        own_dbm = tx_on && !st_path ? 10 * std::log10(std::pow(10, (tx_dbm + st_loss - 50 - (v1 && !v2 ? 26 : 0) - (!j[0][0] ? 23 : 0)) / 10) + std::pow(10, (tx_dbm + air_db) / 10)) : -400;
         double st_lvl = st_path ? tx_dbm - 50 + st_loss : -200;      // the tap, the two switches and R801 into the receiver's input: 44 to 58 dB, computed on the copper as laid (sim/aslaid/selftest_path.py); st_loss moves it, dB
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 11.5 + tap("RX_G_PAD", "RXDET_TAP") + g_rx - (arx ? arx->db : 0) : -100;      // the line at its tap stands 37.4 dB over the jack, the detector 26 dB under the line
         if (V(net("5V0_RX")) > 4 && (!arx || arx->db < 10)) rx_det = std::max(rx_det, howl_dbm);      // the two amplifiers oscillating through their shared supply: only with little attenuation between them
@@ -743,7 +743,7 @@ struct Board {
         moved = false;
     }
     // the baseband at this moment: volts at the arms' legs
-    double th = 0, th_tone = 0, th_own = 0, own_dbm = -400, air_db = -115; double iamp = 0, qamp = 0, hiss[2] = {0, 0};
+    double th = 0, th_tone = 0, th_own = 0, own_dbm = -400, air_db = -71; double iamp = 0, qamp = 0, hiss[2] = {0, 0};
     // What no two boards and no two evenings share: the path's phase, the oscillators' offsets, the noise. From BSIM_SEED, 1 without it, so that a run can be repeated.
     std::mt19937 dice{getenv("BSIM_SEED") ? (unsigned)atoi(getenv("BSIM_SEED")) : 1u};
     std::normal_distribution<double> bell{0.0, 1.0};
