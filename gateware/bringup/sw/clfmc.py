@@ -955,7 +955,7 @@ class Module:
             import json
             with open(file, "w") as f:
                 json.dump(dict(what="clfmc.py windows: code = zero + slope x e x step; e: the edge in steps, step: one step as the converter reads it, of full scale", taken=time.strftime("%Y-%m-%d %H:%M"),
-                               board=self.part_number(), carrier_mhz=5800.0, celsius={n: self.degrees(a) for n, a in TEMPS.items()}, zero_slope=self.turns, edges=EDGE), f, indent=1)
+                               board=self.part_number(), carrier_mhz=5800.0, celsius={n: self.degrees(a) for n, a in TEMPS.items()}, zero_slope=self.turns, edges=EDGE, trims_volts=self.nulled["volts"], trimmed_at_celsius=self.nulled["celsius"]), f, indent=1)      # the trims belong to it: without them the carrier leaks half a step
             self.say("  written: %s" % file)
         return r
 

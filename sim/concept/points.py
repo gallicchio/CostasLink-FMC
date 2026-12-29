@@ -12,6 +12,7 @@ What is in it, in steps of the grid (at the modulator a step is -14.7 dBm: sim/c
   modulator    ADL5375: sideband -40 dBc at 5.8 GHz (figure 11, 25 C), of which 0.1 dB is taken as unequal size and the rest, 0.9 degrees, as a wrong angle
   leak         ADL5375: carrier feedthrough -21 dBm at 5.8 GHz untrimmed (figure 9): half a step. Trimmed to nothing at one temperature it comes back to
                -24 dBm at +60 C and -27 dBm at -65 C from there (figure 10): 0.0057 and 0.0037 of a step for each degree C, at an unknown phase
+               Its table (page 5, 5.8 GHz, typical) says -19.5 dBm untrimmed, -38 dBc, -0.5 degrees and -0.05 dB: a little more leak, a little less angle than taken here
   squeeze      the power amplifier at +20 dBm: the corner by 0.32 dB, others as the square of their size (third order: tx_levels.py, the pessimistic of its two)
   demodulator  ADL5380: -1.25 degrees (-0.9 to -1.5) and 0.08 dB (0.02 to 0.16) at 5.8 GHz (figures 72 and 75). The modulator's angle has no sign in its sheet: here it adds
   ringing      where the point is when the logic takes it, 1.3 ns after the first comparator, less where it ends (the chain as laid: model.py)

@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.4 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.4 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns; a channel filter ahead of RX ANT adds 0.6 to 1.8 ns, unless the antennas keep the two carriers 60 dB or more apart (`sim/concept/NOTES.md` section 7) | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |

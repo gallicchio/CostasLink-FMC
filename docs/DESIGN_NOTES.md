@@ -1829,12 +1829,13 @@ in its own receive channel. The numbers (est., from README "Range" and this boar
 | what reaches the arms | a 500 MHz beat in both I and Q | the demodulator mixes it down like the wanted carrier |
 | the arms' rejection at 500 MHz against their passband | about 10 dB | the demodulator's baseband, the amplifiers at a noise gain of 3; the unfitted 2.2 pF across each demodulator pair adds about 1 dB (the demodulator's 25 ohm a leg and the 22 ohm against the amplifier's input, 76 ohm: a pole near 950 MHz, 0.17 ns; written as 3 dB and 500 MHz until 2026-12-16, Kimi K3.1 Pro's IO-08) |
 | so the carrier allowed at RX ANT | -78 dBm | -88 + 10 |
-| so the isolation needed, TX ANT to RX ANT | **98 dB** | the antennas' coupling, any filter and the board's own leak together |
+| so the isolation needed, TX ANT to RX ANT | **98 dB** | the antennas' coupling, any filter and the board's own leak together. **For the decision 59 to 85 dB are enough** (2026-12-29, `sim/concept/NOTES.md` section 7): 98 puts the carrier under the noise, for a clean measurement |
 
 **What follows.** No board meets 98 dB by itself. Two dishes side by side, cross-polarized, give 40-60 dB (est.;
 set by how they are mounted); a channel filter in front of RX ANT for each receive carrier of the plan (a cavity
 filter 500 MHz off its centre) 40-60 dB more. Those two are the system's, outside the module (rev A's row 43: the
-filters are per link and external). The module's part is never to be the limit:
+filters are per link and external). **Such a filter stands in the answer's path and adds 0.6 to 3.6 ns that the 9.4 ns do not contain; carriers further apart and better antennas make it
+smaller or unnecessary** (computed 2026-12-29, `sim/concept/NOTES.md` section 7). The module's part is never to be the limit:
 
 - **The board's target:** the transmitter's carrier from TX OUT to RX IN, both on 50 ohm, at least 100 dB under its
   own level with the receiver tuned 500 MHz away; and with the transmitter muted (time division: the modulator's

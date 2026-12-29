@@ -195,7 +195,12 @@ def t_drift():
 def t_windows():
     """Each window comparator's calibration against what the simulated board really has: a common level and an error of its own for every comparator, which the converter does not see."""
     b = Bench(power="jack")
-    b.m.windows(b.m.selftest())
+    import json
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        b.m.windows(b.m.selftest(), os.path.join(d, "w.json"))
+        w = json.load(open(os.path.join(d, "w.json")))
+    assert set(w["trims_volts"]) == set(clfmc.TRIMS) and len(w["zero_slope"]) == 9 and all(5 < c < 70 for c in w["trimmed_at_celsius"]), w      # a later run needs the trims as much as the windows
     b.m.loop_off()
     b.m.transmit(False)
     for k, n in enumerate(clfmc.LINES[:9]):

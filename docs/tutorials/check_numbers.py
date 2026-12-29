@@ -54,6 +54,9 @@ def rows():
     sn_1km = 20 + 48 - 4 - (20 * math.log10(1e3) + 20 * math.log10(5.8e9) - 147.55) - (-174 + 3 + 10 * math.log10(200e6))
     km = [10 ** ((sn_1km + pa - 6 - d) / 20) for pa in (0, 7) for d in (d3, d5)]
     air, quiet = load("sim/concept/over_the_air.json"), load("gateware/fastpath/settle_check.json")["quiet"]
+    pts = load("sim/concept/points.json")["grids"]
+    own = load("sim/concept/own_transmitter.json")
+    iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
     horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
     pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
     up = {q["d"]: q["h"] for q in reversed(air["outdoors"])}             # the first height of each distance: one Fresnel radius
@@ -75,6 +78,10 @@ def rows():
         ("README.md", r"are decided %s to %s ns after the edge reaches the far modulator, the 5 x 5 grid's in\s+%s to %s ns" % (N, N, N, N), [l3[0], l3[1], l3[1], l5[1]]),
         ("HANDOFF.md", r"\*\*The grids need %s dB \(3 x 3\) and %s dB \(5 x 5\)\*\*" % (N, N), [d3, d5]),
         ("HANDOFF.md", r"with 1 ns %s and %s, with none %s and %s\)" % (N, N, N, N), [n3["strobe_1_ns"], n5["strobe_1_ns"], n3["plain"], n5["plain"]]),
+        ("README.md", r"receiver: %s to %s dB in all, by grid and distance" % (N, N), iso),
+        ("README.md", r"ahead of the receive jack must, and it adds %s to %s ns" % (N, N), [own["least"][k]["adds_ns"] for k in ("900 MHz, 10 dB", "500 MHz, 25 dB")]),
+        (T1, r"adds %s ns to the answer \(computed\)" % N, [own["least"]["500 MHz, 25 dB"]["adds_ns"]]),
+        ("HANDOFF.md", r"needs %s to %s dB between TX and RX, and a filter ahead of RX adds %s to %s ns" % (N, N, N, N), iso + [own["least"][k]["adds_ns"] for k in ("900 MHz, 10 dB", "500 MHz, 25 dB")]),
         ("HANDOFF.md", r"ranges are %s and %s km bare, %s and %s km with" % (N, N, N, N), km),
         ("HANDOFF.md", r"\*\*The turnaround is %s ns typical \(%s to %s\)" % (N, N, N), [typ, lo, hi]),
         (T1, r"They add up to %s ns \(estimated; %s to %s ns" % (N, N, N), [typ, lo, hi]),
@@ -82,6 +89,8 @@ def rows():
         (T1, r"crosses two thresholds, and for %s ns between" % N, [wrong]),
         (T1, r"%s km and the 5 x 5 grid %s km\. A \+27 dBm amplifier and a low-noise amplifier at each dish take that to %s and\s+%s km" % (N, N, N, N), km),
         (T1, r"is %s ns after the edge reaches the far modulator" % N, [sum(l3) / 2]),
+        (T1, r"the 5 x 5 grid keeps %s of its 0\.50 step in 99 boards of 100, even 10 °C away from\s+where the leak was trimmed; the 3 x 3 grid keeps %s \(" % (N, N), [pts[g]["all"]["messages, 10 C"]["left_1pct"] for g in ("5x5", "3x3")]),
+        ("docs/SIMULATION_PLAN.md", r"the 3 x 3 grid keeps %s of its half step or more, 20 C after the leak was trimmed\. The 5 x 5 keeps %s within 10 C" % (N, N), [pts["3x3"]["all"]["messages, 20 C"]["left_1pct"], pts["5x5"]["all"]["messages, 10 C"]["left_1pct"]]),
         (T1, r"else above: %s ns typical \(about 10\.5 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
         (T2, r"a link with %s ps of noise on each mark" % N, [mark]),
         (T2, r"One mark is good to %s ps across a room" % N, [mark]),

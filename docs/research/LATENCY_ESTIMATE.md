@@ -76,6 +76,6 @@ since takes 0.6 ns off. Neither figure had a settle strobe in it.
 
 * **The edge.** Twice as slow as simulated would add 1.1 ns.
 * The settle strobe: its own delay, in every leg that starts at the window comparators (the first and third tables; not the detector's).
-* A band filter switched in ahead of the LNA: 2 to 3 ns (its group delay).
+* A channel filter ahead of RX ANT, which a station needs that sends on another carrier while it receives: 0.6 to 3.6 ns by the carriers' distance and the antennas' isolation (computed 2026-12-29, `sim/concept/NOTES.md` section 7; 2 to 3 was the estimate).
 * 1 of 24 instead of 1 of 8: about 1 ns more wait at a 3 ns edge (0.6 of the edge instead of 0.3).
 * A ZC706 instead of a ZCU102: about 1 to 1.5 ns more in each leg. A ZedBoard: about 2.5 ns more.

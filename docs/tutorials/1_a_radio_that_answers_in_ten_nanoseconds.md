@@ -201,6 +201,29 @@ antenna: 108 decibels (dB) down, where every 10 dB is a factor of ten in power. 
 the beam, win back 48 dB of that. What is left has to stand well clear of the receiver's own noise, and that sets the
 range (section 14).
 
+#### How a dish makes a beam
+
+![How a dish makes a beam](anim/beam.gif)
+
+[MP4 for a slide](anim/beam.mp4) · [still](anim/beam.png)
+
+A small antenna sends its wave every way at once, and only a sliver of it goes to the other station. A dish does not
+make more power. It makes the parts of the wave agree.
+
+Its shape, a parabola, has one property that matters: from the small antenna in front of it, by way of any point of the
+mirror, to a straight line across its mouth, the way is always equally long. So a crest that leaves the small antenna
+reaches the whole of that line at one moment, and the wave goes on as a flat front as wide as the dish.
+
+Far away, straight ahead, every part of that front has come equally far. The parts arrive in step and add up. A
+little to the side, one edge of the dish is further away than the other, and its part comes late. Draw each part as an
+arrow, as in section 3, and lay the arrows end to end: in step they make one long arrow, out of step they curl. When one
+edge is about a wavelength late the curl closes on itself, and nothing is left. So the beam is narrow when the dish is
+many wavelengths wide.
+
+A wave of 5.8 GHz is 5 cm long. The dishes of this link are about seven of those across, 35 cm (computed from their
+24 dBi). That gives a beam about 10° wide, 250 times as strong as a wave sent evenly every way. Listening works
+the same way round: the dish gathers 250 times as much from ahead, and is nearly deaf to the side.
+
 ### 6. The receiver multiplies by its own carrier
 
 ![The receiver multiplies by its own carrier](anim/demodulate.gif)
@@ -219,6 +242,28 @@ a step of about a nanosecond.
 
 **On this board** the demodulator is an ADL5380, after two low-noise amplifiers and a step attenuator. Its I and Q
 outputs go through one fast amplifier each, straight to the comparators of section 9.
+
+#### How a circuit multiplies
+
+![How a circuit multiplies: a switch that swaps two wires](anim/flip.gif)
+
+[MP4 for a slide](anim/flip.mp4) · [still](anim/flip.png)
+
+Multiplying sounds like arithmetic, and no calculator works 5.8 billion times a second. A mixer does it with a switch.
+
+Let the wave come in on two wires, one always the opposite of the other. Pass both straight through, and the output is
+the wave: times one. Cross them over, and the output is the wave upside down: times minus one. Four transistors are
+enough to do either.
+
+Now let the carrier throw the switch, straight for one half of its turn and crossed for the other. When the wave keeps
+step with the carrier, the switch turns over each time the wave does, and every trough comes out as a crest: the average
+is above zero. When the wave comes half a turn late, the average is below zero by as much. A quarter turn late, it is
+zero. So the average tells how much of the wave keeps step with the carrier, and that is I. A second switch, thrown
+a quarter turn away from the first, tells Q.
+
+Multiplying by a square wave of plus and minus one is not quite multiplying by a smooth carrier. The difference is a
+fixed factor, and some faster ripple that the smoothing takes away with the rest. The modulator of section 4 is the
+same circuit used the other way: a steady voltage goes in, the carrier throws the switch, and a wave comes out.
 
 ### 7. 5.8 GHz from a 25 MHz crystal
 
@@ -529,6 +574,30 @@ comparators show a different, valid message. The logic therefore waits for a sho
 comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
 thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
 
+#### Real parts bend the grid
+
+![Real parts bend the grid](anim/bent.gif)
+
+[MP4 for a slide](anim/bent.mp4) · [still](anim/bent.png)
+
+Noise is not the only thing that moves a point. Each message should land in the middle of its window, half a step from
+the nearest threshold, and real parts use up some of that half step before any noise arrives.
+
+The largest is the carrier's leak. A modulator told to send nothing still lets a little bare carrier through. Added to every
+message, that is the same small push for all of them, and at 5.8 GHz it is as large as the whole half step. Worse, the
+receiver's lock knows only that the idle belongs on +I. It turns the picture until the idle is there, and the far
+points, which turn with it, miss their windows. The cure is to send the opposite push: four small voltages at the
+modulator's inputs, set until the leak is gone. The leak changes with temperature, so they are set on a warm board.
+
+The other three are smaller. The mixers' two copies of the carrier are a degree or two away from a true quarter turn, so
+the squares of the grid lean. The transmit amplifier gives a little less than it should at full power, so the corners are
+pulled in. And the oscillators tremble: their phase wanders by about a degree, which swings the whole picture round the
+origin, and the far points the furthest. That is one more reason why a finer grid is harder than its spacing says.
+
+What cannot be trimmed can be followed. Each threshold is set half way between the messages as they really arrive, not
+where the drawing has them. Then the 5 x 5 grid keeps 0.29 of its 0.50 step in 99 boards of 100, even 10 °C away from
+where the leak was trimmed; the 3 x 3 grid keeps 0.43 (computed, [`sim/concept`](../../sim/concept/NOTES.md), section 6).
+
 #### Follow the power across the link
 
 ![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.gif)
@@ -610,6 +679,27 @@ threshold. A strong one reaches it, and is a false message.
 How strong is too strong? For a link of 1 km, an outdoor Wi-Fi access point should be half a kilometre away from the
 line between the dishes, if it uses our own frequency (computed, in open air). That is why a dish helps twice: it
 gathers the wanted wave, and it is nearly deaf to the side. The other help is to listen only when a message can come.
+
+#### Hearing a whisper while you shout
+
+![How to hear a whisper while you shout](anim/shout.gif)
+
+[MP4 for a slide](anim/shout.mp4) · [still](anim/shout.png)
+
+In the position experiment every station sends all the time, so that the others can stay locked to its carrier. The
+prover therefore listens while it sends. Its own 100 mW leaves from a dish beside the one that catches a message of
+40 nanowatts: two million times stronger, a step away.
+
+Three things keep the two apart. The dishes look away from each other, so little gets across. The two waves have
+different carriers, so in the receiver the wrong one turns into a fast ripple, and part of that is smoothed away with the
+rest. And a filter in front of the receiver can let one carrier through and hold the other back.
+
+The filter has a price that no better part can avoid. To tell two pitches apart, one has to listen until they have
+drifted apart by about one beat. For carriers 500 MHz apart one beat is 2 ns, and the filter that a link of 1 km would need
+adds 1.8 ns to the answer (computed). A musician knows the same rule: two notes that lie close together
+take a moment to tell apart. So the better way is to put the carriers further apart, and to spend the effort on the
+dishes. With 900 MHz between the carriers and dishes that keep all but a millionth from getting across, no filter is
+needed ([`sim/concept`](../../sim/concept/NOTES.md), section 7; how well two dishes really do is still to be measured).
 
 ### 15. For the record: three more of this board's numbers
 

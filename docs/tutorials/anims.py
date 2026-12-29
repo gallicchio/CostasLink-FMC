@@ -4071,7 +4071,407 @@ def wireline(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, forms, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
+def flip(frames=None):
+    """How a circuit multiplies: a wave on two wires, and a switch that crosses them in time with the carrier, so it multiplies by +1 or -1 (the Gilbert cell of the ADL5380's sheet, page 21: four
+    cross-connected transistors). The average of the output is 2/pi cos(phase) of the wave's height."""
+    c = Clip("flip", "How a circuit multiplies: a switch that swaps two wires",
+             "Straight through is times +1. Crossed over is times −1. The carrier decides which.", 30.0, still=14.6)
+    ax = c.ax
+    T, START = 1.6, 8.0                                                   # seconds a turn of the carrier; when the carrier takes the switch over
+    acts = [(0.0, "The wave arrives on two wires: when one is up, the other is down."),
+            (4.0, "A switch can cross the two. Crossed, the output is upside down: the wave times −1."),
+            (8.0, "Now the receiver's own carrier throws the switch, in step with the wave."),
+            (12.0, "Each time the wave turns over, so does the switch. Every trough comes out as a crest."),
+            (17.0, "A wave that comes half a turn late: every crest comes out as a trough."),
+            (21.0, "A quarter turn late: as much above zero as below. The average is nothing."),
+            (25.0, "So the average tells how much of the wave keeps step with the carrier: that is I.")]
+    keys = [(0.0, 0.0), (17.0, math.pi), (21.0, math.pi / 2), (25.0, 0.0)]
+
+    def late(t):
+        return piecewise(max(0.0, t), keys, dur=0.9)
+
+    def wave(t):
+        return math.sin(2 * math.pi * t / T - late(t))
+
+    def sw(t):
+        return (1 if math.sin(2 * math.pi * (t - START) / T + 1e-9) >= 0 else -1) if t >= START else -1 if 5.0 <= t < 8.0 else 1
+
+    x0, x1, x2, x3, cy, g = 14.0, 30.0, 48.0, 64.0, 47.0, 8.0              # the wires: in, the switch, out; half the distance between them
+    label(ax, (x1 + x2) / 2, 73.0, "four transistors, used as switches", weight="bold", va="baseline")
+    ax.add_patch(FancyBboxPatch((x1 - 1.5, cy - g - 5.0), x2 - x1 + 3.0, 2 * g + 10.0, boxstyle="round,pad=0,rounding_size=1.5", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.5, zorder=1))
+    for s in (1, -1):
+        ax.plot([x0, x1], [cy + s * g] * 2, color=fs.AQUA, lw=4, zorder=3)
+        ax.plot([x2, x3], [cy + s * g] * 2, color=fs.BLUE, lw=4, zorder=3)
+    way = [ax.plot([], [], color=fs.INK, lw=4, zorder=4, solid_capstyle="round")[0] for _ in range(2)]
+    ends = [ax.plot([x] * 2, [cy + g, cy - g], "o", ms=9, color=fs.INK, mew=0, zorder=5)[0] for x in (x1, x2)]    # noqa: F841
+    sign = {(x, s): label(ax, x, cy + s * g, "", size=30, weight="bold") for x in (x0 - 4.0, x3 + 4.0) for s in (1, -1)}
+    label(ax, x0 + 5.0, cy - g - 9.0, "the wave", size=T_LAB), label(ax, x3 - 5.0, cy - g - 9.0, "the product", size=T_LAB)
+    says = label(ax, (x1 + x2) / 2, cy + g + 9.5, "", size=T_CAP, weight="bold")
+    who = label(ax, (x1 + x2) / 2, cy - g - 13.5, "", size=T_LAB)
+    kick = arrow(ax, fs.ORANGE, lw=3.0, head=16)
+    kick.set_positions(((x1 + x2) / 2, cy - g - 11.3), ((x1 + x2) / 2, cy - g - 5.6))
+    w0, w1, a = 88.0, 150.0, 5.6
+    ys = (64.0, 46.5, 28.0)
+    names = ("the wave", "the switch: up is straight, down is crossed", "the product")
+    lines = [strip(ax, w0, w1, y, col, lw=lw) for y, col, lw in zip(ys, (fs.AQUA, fs.ORANGE, fs.BLUE), (3.2, 3.2, 3.2))]
+    for y, n in zip(ys, names):
+        label(ax, w0, y + a + 2.6, n, size=T_LAB, ha="left")
+    fill = ax.fill_between([w0, w1], [ys[2]] * 2, [ys[2]] * 2, color=fs.BLUE_WASH, lw=0, zorder=2)
+    mean, = ax.plot([], [], color=fs.INK, lw=4.5, zorder=7, solid_capstyle="butt")
+    mt = label(ax, w1, ys[2] + a + 2.6, "", size=T_LAB, ha="right", weight="bold")
+    label(ax, w0, ys[2] - a - 2.8, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, w1, ys[2] - a - 2.8, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
+    c.footer("In the ADL5380 this switch turns 5.8 billion times a second. A second one, thrown a quarter turn later, gives Q.")
+
+    def draw(t):
+        s = sw(t)
+        for k, ln in enumerate(way):
+            y = cy + (g if k == 0 else -g)
+            ln.set_data([x1, x2], [y, cy + s * (y - cy)])
+        v = wave(t)
+        for (x, up), o in sign.items():
+            u = v * up * (s if x > 40 else 1)
+            o.set_text("+" if u > 0.12 else "−" if u < -0.12 else "0")
+            o.set_alpha(min(1.0, 0.35 + abs(u)))
+        says.set_text("× (+1)" if s > 0 else "× (−1)")
+        on = t >= START
+        who.set_text("the carrier" if on else ""), kick.set_visible(on)
+        xs = np.linspace(w0, w1, 500)
+        speed = (w1 - w0) / (3.0 * T)
+        ts = t - (xs - w0) / speed
+        wv, st = np.array([wave(max(-9.0, u)) for u in ts]), np.array([sw(u) for u in ts])
+        lines[0].set_data(xs, ys[0] + a * wv), lines[1].set_data(xs, ys[1] + 0.75 * a * st), lines[2].set_data(xs, ys[2] + a * wv * st)
+        nonlocal fill
+        fill.remove()
+        fill = ax.fill_between(xs, ys[2], ys[2] + a * wv * st, color=fs.BLUE_WASH, lw=0, zorder=2)
+        back = np.linspace(t - T, t, 60)
+        m = float(np.mean([wave(u) * sw(u) for u in back]))
+        vis = t >= START + T
+        mean.set_data([w0, w0 + (w1 - w0) / 3.0] if vis else [], [ys[2] + a * m] * 2 if vis else [])
+        mt.set_text(("average: %s" % ("above zero" if m > 0.12 else "below zero" if m < -0.12 else "zero")) if vis else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def beam(frames=None):
+    """How a dish makes a beam. A 24 dBi dish is 6.8 wavelengths across (35 cm at 5.8 GHz, 55 % efficient), drawn to scale with its waves: the field is summed from the small antenna, or from 81 points
+    of the dish's opening. The arrows are the opening cut into nine strips, each as long as its strip, turned by how much later it arrives: they close at 1.22 wavelengths over the width, 10 degrees."""
+    c = Clip("beam", "How a dish makes a beam",
+             "A mirror that makes every part of the wave leave in step. In step they add, to the side they cancel.", 40.0, still=16.2)
+    ax = c.ax
+    lam, D = 5.0, 34.0                                                    # canvas units: a wavelength, the dish's width
+    xd, cy, f = 20.0, 46.0, 13.0                                          # its vertex, its axis, its focal length
+    xf, xl = xd + f, 41.0                                                 # the small antenna; the line that all ways reach together
+    acts = [(0.0, "A small antenna sends its wave every way at once. Little of it goes where you want it."),
+            (5.0, "A dish is a mirror of one special shape: by way of it, every path to this line is equally long."),
+            (13.0, "So all parts of the wave leave in step, as one flat front."),
+            (19.0, "Straight ahead, far away, the parts arrive together. End to end, their arrows reach furthest."),
+            (24.0, "To the side, one edge of the dish is further away. Its part comes late: the arrows curl up."),
+            (29.0, "Ten degrees to the side they close on themselves: the parts cancel."),
+            (33.0, "What is left is a beam 10° wide, 250 times stronger than the small antenna's wave."),
+            (36.5, "Listening works the same way: 250 times more from ahead, and little from the side.")]
+    k = 2 * math.pi / lam
+    gx, gy = np.meshgrid(np.linspace(8.0, 152.0, 577), np.linspace(18.0, 71.0, 213))
+    r = np.hypot(gx - xf, gy - cy) + 1e-3
+    small = np.exp(-1j * k * r) * np.sqrt(lam / np.maximum(r, lam / 2)) * 0.9
+    ya = np.linspace(-D / 2, D / 2, 81)
+    ap = np.zeros_like(small)
+    for y in ya:
+        q = np.hypot(gx - xl, gy - cy - y) + 1e-3
+        ap += np.exp(-1j * k * q) * np.sqrt(lam / np.maximum(q, lam / 4)) * np.cos(math.pi * y / D * 0.8)
+    inside = (gx > xl + 1) & (np.abs(gy - cy) < 0.3 * D)
+    ap /= np.abs(ap[inside]).mean() * 1.15
+    ap[gx < xl] = 0
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("wave", [fs.ORANGE, "#ffffff", fs.BLUE])
+    im = ax.imshow(np.zeros(gx.shape), extent=(8, 152, 18, 71), origin="lower", cmap=cmap, vmin=-1.5, vmax=1.5, zorder=0, aspect="auto", interpolation="bilinear")
+    ax.set_xlim(0, 160), ax.set_ylim(0, 90)
+    ym = np.linspace(-D / 2, D / 2, 60)
+    mirror, = ax.plot(xd + ym ** 2 / (4 * f), cy + ym, color=fs.INK, lw=5, zorder=7, solid_capstyle="round")
+    feed = ax.plot([xf], [cy], "o", ms=11, color=fs.INK, mew=0, zorder=9)[0]    # noqa: F841
+    line, = ax.plot([xl, xl], [cy - D / 2 - 2, cy + D / 2 + 2], color=fs.INK2, lw=2, ls=(0, (5, 4)), zorder=6)
+    ry = np.array([-15.5, -11.0, -6.5, 6.5, 11.0, 15.5])
+    rays = []
+    for y in ry:
+        p = np.array([(xf, cy), (xd + y * y / (4 * f), cy + y), (xl, cy + y)])
+        leg = np.hypot(*np.diff(p, axis=0).T)
+        rays.append((p, leg, ax.plot([], [], color=fs.BLUE, lw=2.5, zorder=6)[0], ax.plot([], [], "o", ms=11, color=fs.BLUE, zorder=8)[0]))
+    whole = f + (xl - xd)
+    assert all(abs(q[1].sum() - whole) < 1e-9 for q in rays)
+    note = label(ax, 98.0, cy, "", size=T_LAB)
+    # far away: nine strips of a round opening, as arrows laid end to end
+    n = 9
+    ye = np.linspace(-1, 1, n + 1)
+    yc = (ye[1:] + ye[:-1]) / 2
+    area = np.array([np.sqrt(np.maximum(0, 1 - np.linspace(p, q, 50) ** 2)).mean() for p, q in zip(ye[:-1], ye[1:])])
+    area = area / area.sum() * 62.0
+    ox, oy = 86.0, 33.0
+    arrows = [arrow(ax, fs.BLUE, lw=4.0, head=15) for _ in range(n)]
+    total = arrow(ax, fs.INK, lw=3.0, head=20, z=7)
+    tl = label(ax, 0, 0, "", size=T_LAB, weight="bold")
+    head = label(ax, 117.0, 73.0, "", weight="bold", va="baseline")
+    look, = ax.plot([], [], color=fs.INK, lw=3, zorder=5)
+    lt = label(ax, 0, 0, "", size=T_LAB, weight="bold")
+    late = [ax.plot([], [], color=GREY, lw=2.0, zorder=4)[0] for _ in range(2)]
+    more, = ax.plot([], [], color=fs.ORANGE, lw=6, zorder=6, solid_capstyle="butt")
+    mo_t = label(ax, xl + 1.0, cy - D / 2 - 6.0, "", size=T_LAB, ha="left")
+    lobe = ax.add_patch(Polygon([[0, 0]] * 3, closed=True, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.5, zorder=2))
+    lobe_t = label(ax, 96.0, cy, "", size=T_LAB, weight="bold")
+    from scipy.special import j1
+    th = np.radians(np.linspace(-60, 60, 1201))
+    u = math.pi * D / lam * np.sin(th)
+    pat = np.abs(np.where(np.abs(u) < 1e-6, 1.0, 2 * j1(u) / np.where(np.abs(u) < 1e-6, 1, u))) ** 2
+    v = 9.0                                                               # canvas units a second: the waves
+    c.footer("At 5.8 GHz the wave is 5 cm long, and a 24 dBi dish about 35 cm wide: drawn to scale. A pair of them wins back 48 dB.")
+
+    def draw(t):
+        rot = np.exp(1j * 2 * math.pi * v * t / lam)
+        if t < 5.4:
+            im.set_data((small * rot).real * (r < v * 1.6 * t) * (1 - ramp(t, 4.8, 0.6)))
+        elif 13.0 <= t < 19.6:
+            im.set_data((ap * rot).real * (gx - xl < 2.2 * v * (t - 13.0)) * (1 - ramp(t, 19.0, 0.6)))
+        else:
+            im.set_data(np.zeros(gx.shape))
+        a_m = ramp(t, 5.0, 0.6)
+        mirror.set_alpha(a_m)
+        line.set_alpha(ramp(t, 6.0, 0.5) * (1 - ramp(t, 19.0, 0.5)))
+        go = (t - 6.8) / 4.2                                              # the wave's parts on their ways, all at one speed
+        for p, leg, ln, dot in rays:
+            d = min(1.0, max(0.0, go)) * whole
+            on = 6.8 <= t < 13.3
+            if d <= leg[0]:
+                q = [p[0], p[0] + (p[1] - p[0]) * d / leg[0]]
+            else:
+                q = [p[0], p[1], p[1] + (p[2] - p[1]) * (d - leg[0]) / leg[1]]
+            q = np.array(q)
+            ln.set_data(q[:, 0], q[:, 1]) if on else ln.set_data([], [])
+            dot.set_data([q[-1, 0]], [q[-1, 1]]) if on else dot.set_data([], [])
+        note.set_text("all of them reach the line\nat the same moment" if 11.0 <= t < 13.0 else "")
+        far = 19.4 <= t < 33.0
+        deg = 10.35 * (ramp(t, 24.4, 4.4)) if far else 0.0
+        ph = k * D / 2 * math.sin(math.radians(deg)) * yc
+        z = np.concatenate([[0], np.cumsum(area * np.exp(1j * (ph - ph[0])))])      # the first strip's arrow keeps its direction: the others curl away from it
+        for m, arw in enumerate(arrows):
+            arw.set_visible(far)
+            arw.set_positions((ox + z[m].real, oy + z[m].imag), (ox + z[m + 1].real, oy + z[m + 1].imag))
+        big = far and abs(z[-1]) > 4.0
+        total.set_visible(big)
+        dn = 4.0
+        total.set_positions((ox, oy - dn), (ox + z[-1].real, oy + z[-1].imag - dn))
+        tl.set_text("" if not far else "the sum" if big else "nothing left")
+        mid_ = z[-1] / 2 + 9.0j * z[-1] / abs(z[-1]) - 1j * dn if big else 0      # beside the sum, on the side that the strips do not take
+        tl.set_position((ox + mid_.real, oy + mid_.imag) if big else (ox - 2.0, oy - 7.0))
+        head.set_text("the dish's nine strips, as they arrive far away" if far else "")
+        L = 25.0
+        cs, sn = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        look.set_data([xl, xl + L * cs] if far else [], [cy, cy + L * sn] if far else [])
+        for ln, y in zip(late, (cy + D / 2, cy - D / 2)):
+            ln.set_data([xl, xl + L * cs] if far else [], [y, y + L * sn] if far else [])
+        more.set_data([xl, xl + D * sn * cs] if far else [], [cy - D / 2, cy - D / 2 + D * sn * sn] if far else [])      # how much longer the lower edge's way is
+        mo_t.set_text("this much further" if far and deg > 4 else "")
+        lt.set_text("%.0f° to the side" % deg if far and deg > 0.5 else "straight ahead" if far else "")
+        lt.set_position((xl + 12.0, cy + 9.0))
+        R = 100.0 * pat * ramp(t, 33.2, 1.2)
+        pts = np.stack([xl - 1 + R * np.cos(th), cy + R * np.sin(th)], 1)
+        lobe.set_xy(pts), lobe.set_visible(t >= 33.2)
+        lobe_t.set_text("10° wide between its half-power edges" if t >= 34.4 else "")
+        lobe_t.set_position((98.0, cy + 13.0))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def bent(frames=None):
+    """What real parts do to the grid, and what undoes it: the modulator's leak (at its data sheet's size, half a step), the angles, the squeeze and the phase noise (three times too large). The bars are
+    sim/concept/points.json's: what each takes from the half step at the worst point of the 5 x 5 grid."""
+    P = json.load(open(os.path.join(ROOT, "sim", "concept", "points.json")))
+    al, all_ = P["grids"]["5x5"]["alone"], P["grids"]["5x5"]["all"]
+    c = Clip("bent", "Real parts bend the grid",
+             "Every message should land in the middle of its window. What moves it, and what puts it back.", 40.0, still=13.4)
+    ax = c.ax
+    A, MAG = 1.02, 3.0
+    LEAK = P["leak_steps_untrimmed"] * np.exp(1j * math.radians(95))
+    acts = [(0.0, "The plan: 24 messages round the idle, each in the middle of its window."),
+            (4.0, "The modulator leaks a little bare carrier. It pushes every point by the same step."),
+            (9.0, "The receiver turns the picture until the idle is back on +I. The far points miss their windows."),
+            (15.0, "The cure: four small voltages push back, until the leak is gone."),
+            (19.5, "The modulator's two carriers are not quite a quarter turn apart, so the squares lean."),
+            (24.0, "The last amplifier has less to give at full power, so the corners are pulled in."),
+            (28.5, "The oscillators tremble by about a degree. The far points swing the widest."),
+            (34.0, "For the rest, each threshold goes half way between the messages as they arrive.")]
+    U, ox, oy = 11.6, 24.0, 46.0
+    ij = np.array([(i, j) for i in range(-2, 3) for j in range(-2, 3)])
+    s0 = (A + ij[:, 0]) + 1j * ij[:, 1]
+    idle = int(np.nonzero((ij == 0).all(1))[0][0])
+    ax.annotate("", (ox + 3.75 * U, oy), (ox - 1.35 * U, oy), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    ax.annotate("", (ox, oy + 2.5 * U), (ox, oy - 2.5 * U), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    label(ax, ox + 3.75 * U, oy - 2.6, "I", color=fs.INK2), label(ax, ox - 3.4, oy + 2.42 * U, "Q", color=fs.INK2)
+    ax.plot(ox + U * s0.real, oy + U * s0.imag, "o", ms=15, color=fs.GRID, mew=0, zorder=2)
+    vl = [ax.plot([], [], color=GREY, lw=2, ls=(0, (4, 3)), zorder=3)[0] for _ in range(4)]
+    hl = [ax.plot([], [], color=GREY, lw=2, ls=(0, (4, 3)), zorder=3)[0] for _ in range(4)]
+    smear, = ax.plot([], [], "o", ms=5, color="#9dc8f7", mew=0, zorder=4)
+    pts, = ax.plot([], [], "o", ms=11, color=fs.BLUE, zorder=6)
+    bad, = ax.plot([], [], "o", ms=11, color=fs.CRIT, zorder=7)
+    one, = ax.plot([], [], "o", ms=14, color=fs.INK, zorder=8)
+    push = arrow(ax, fs.ORANGE, lw=4.0, head=18, z=9)
+    it = label(ax, 0, 0, "", size=T_NOTE, weight="bold")
+    # the bars
+    x0, wid = 88.0, 58.0                                                  # half a step is wid long
+    label(ax, x0, 73.0, "taken from the half step, at the worst point", weight="bold", va="baseline", ha="left")
+    th = math.radians(P["phase_deg"]) * abs(s0).max()
+    rows = [(5.0, "the carrier's leak, not trimmed", 0.5, fs.CRIT, "all of it"),
+            (16.5, "the leak trimmed, then 10 °C warmer", al["leak, 10 C after its trim"]["idle"], fs.ORANGE, None),
+            (20.5, "angles that are not 90°", al["modulator"]["idle"] + al["demodulator"]["idle"], fs.ORANGE, None),
+            (25.0, "corners pulled in", al["squeeze"]["idle"], fs.ORANGE, None),
+            (29.5, "trembling, on average", th, fs.ORANGE, None)]
+    left = all_["messages, 10 C"]["left_1pct"]
+    rows.append((36.0, "left over, with thresholds that follow", left, fs.GOOD, None))
+    bars = []
+    for n, (t0, name, v, col, word) in enumerate(rows):
+        y = 63.5 - 8.2 * n
+        tx = label(ax, x0, y + 2.9, name, size=T_LAB, ha="left")
+        back = ax.add_patch(Rectangle((x0, y - 1.6), wid, 2.6, fc=fs.PANEL, ec="none", zorder=1))
+        b = ax.add_patch(Rectangle((x0, y - 1.6), 0.0, 2.6, fc=col, ec="none", zorder=3))
+        num = label(ax, x0, y - 0.3, word or "%.2f" % v, size=T_LAB, ha="left", weight="bold")
+        bars.append((t0, v, y, tx, back, b, num))
+    c.footer("In steps of the grid (computed: sim/concept/points.py). The leak is drawn as it is, the other three faults three times too large.")
+    rng = np.random.default_rng(4)
+    ghosts = np.radians(P["phase_deg"]) * MAG * rng.standard_normal(26)
+
+    def draw(t):
+        d = LEAK * (ramp(t, 4.6, 1.2) - ramp(t, 15.4, 2.2))
+        lean = math.radians(2.18 * MAG) * ramp(t, 20.0, 1.5)
+        sq = 0.32 * MAG * ramp(t, 24.6, 1.5)
+        s = s0 + d
+        s = s * 10 ** (-sq * (np.abs(s) / abs(s0).max()) ** 2 / 20)
+        s = s.real + 1j * (s.imag * math.cos(lean) + (s.real - A) * math.sin(lean))
+        trem = ramp(t, 29.0, 1.0)
+        turn = -np.angle(s[idle]) * ramp(t, 9.8, 2.2)
+        size = 1 + (A / abs(s[idle]) - 1) * ramp(t, 9.8, 2.2)
+        z = s * np.exp(1j * turn) * size
+        ph = math.radians(P["phase_deg"]) * MAG * trem * (math.sin(2 * math.pi * t / 1.7) + 0.7 * math.sin(2 * math.pi * t / 0.93 + 1))
+        w = z * np.exp(1j * ph)
+        foll = ramp(t, 34.6, 1.6)
+        lim_i, lim_q = [], []
+        for n, e in enumerate((-1.5, -0.5, 0.5, 1.5)):
+            for ax_, store in ((0, lim_i), (1, lim_q)):
+                x = z.real if ax_ == 0 else z.imag
+                mid = (x[ij[:, ax_] == e - 0.5].mean() + x[ij[:, ax_] == e + 0.5].mean()) / 2
+                nom = e + (A if ax_ == 0 else 0)
+                store.append(nom + (mid - nom) * foll)
+            vl[n].set_data([ox + U * lim_i[n]] * 2, [oy - 2.45 * U, oy + 2.45 * U])
+            hl[n].set_data([ox + U * (A - 2.3), ox + U * (A + 2.45)], [oy + U * lim_q[n]] * 2)
+        out = np.zeros(len(z), bool)
+        for ax_, lim, x in ((0, lim_i, w.real), (1, lim_q, w.imag)):
+            out |= np.sum(np.array(lim)[:, None] < x[None], 0) != ij[:, ax_] + 2
+        ok = ~out
+        ok[idle] = False
+        pts.set_data(ox + U * w.real[ok], oy + U * w.imag[ok])
+        bad.set_data(ox + U * w.real[out], oy + U * w.imag[out])
+        one.set_data([ox + U * w[idle].real], [oy + U * w[idle].imag])
+        it.set_text("idle"), it.set_position((ox + U * w[idle].real + 3.6, oy + U * w[idle].imag - 3.0))
+        if trem > 0:
+            g = (z[None] * np.exp(1j * ghosts[:, None] * trem)).ravel()
+            smear.set_data(ox + U * g.real, oy + U * g.imag)
+        else:
+            smear.set_data([], [])
+        show = 4.7 <= t < 9.6 and abs(d) > 0.05
+        push.set_visible(show)
+        push.set_positions((ox + U * s0[idle].real, oy), (ox + U * (s0 + d)[idle].real, oy + U * (s0 + d)[idle].imag))
+        for t0, v, y, tx, back, b, num in bars:
+            r_ = ramp(t, t0, 0.9)
+            for o in (tx, back, num):
+                o.set_alpha(r_)
+            b.set_width(wid * v / 0.5 * r_)
+            num.set_x(x0 + min(wid * v / 0.5 * r_ + 1.5, wid + 1.5))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def shout(frames=None):
+    """Listening while you send: the prover's own +20 dBm beside a message of -44 dBm (1 km, 3 x 3 grid, sim/concept/own_transmitter.py). Dishes that give 50 dB, a filter of 25 dB, and the arm's 9 dB at
+    500 MHz bring the own carrier 20 dB under the message. The filter's price is time: about one beat of the two carriers, 2 ns; computed 1.8."""
+    d = json.load(open(os.path.join(ROOT, "sim", "concept", "own_transmitter.json")))
+    adds = d["least"]["500 MHz, 25 dB"]["adds_ns"]
+    c = Clip("shout", "How to hear a whisper while you shout",
+             "The prover sends on one carrier and listens on another, at the same time.", 38.0, still=24.4)
+    ax = c.ax
+    OWN, MSG = 20.0, 20 + 48 - 4 - 107.7
+    acts = [(0.0, "A message comes in from one station while our own wave goes out to another."),
+            (5.0, "Where the two dishes stand, our own wave is two million times stronger."),
+            (10.0, "The first help: dishes that look away from each other. One part in 100 000 gets across."),
+            (16.0, "The second help: we send on another pitch, and a filter lets only the message's through."),
+            (21.5, "Our own wave is a small, fast ripple now, 100 times weaker than the message."),
+            (26.5, "But a filter takes time. To tell two pitches apart it must listen for about one of their beats."),
+            (32.5, "Put the pitches further apart and turn the dishes further away, and no filter is needed.")]
+    lev = [(0.0, OWN), (10.6, OWN - 50.0), (16.8, OWN - 75.0), (22.0, OWN - 75.0 - d["arm_db"]["500"]), (33.2, OWN - 60.0 - d["arm_db"]["900"])]
+    # the station
+    yt, yr, xd = 60.0, 34.0, 26.0
+    dish(ax, xd, yt, 1, mast=9.0), dish(ax, xd, yr, -1, mast=9.0)
+    label(ax, xd - 11.0, yt, "we send", size=T_LAB, ha="right", weight="bold")
+    label(ax, xd - 3.0, yr - 13.5, "we listen", size=T_LAB, ha="right", weight="bold")
+    out, = ax.plot([], [], color=fs.ORANGE, lw=3.2, zorder=4)
+    inc, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=4)
+    leak = FancyArrowPatch((xd + 9.0, yt - 6.0), (xd + 7.0, yr + 4.0), connectionstyle="arc3,rad=-0.35", arrowstyle="-|>", mutation_scale=18, color=fs.ORANGE, lw=3.0, zorder=6)
+    ax.add_patch(leak)
+    xs_ = [(xd + 3.0, 47.0), (59.0, 68.0), (84.0, 93.0)]                  # the wire's three stretches: dish to filter, filter to receiver, after it
+    boxes, names = [], []
+    for x0, x1, name in ((47.0, 59.0, "filter"), (68.0, 84.0, "receiver")):
+        boxes.append(ax.add_patch(FancyBboxPatch((x0, yr - 5.5), x1 - x0, 11.0, boxstyle="round,pad=0,rounding_size=1.2", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.8, zorder=5)))
+        names.append(label(ax, (x0 + x1) / 2, yr, name, size=T_LAB, weight="bold"))
+    ftext = names[0]
+    own = [ax.plot([], [], color=fs.ORANGE, lw=2.4, zorder=4)[0] for _ in xs_]
+    msg = [ax.plot([], [], color=fs.BLUE, lw=2.4, zorder=4)[0] for _ in xs_]
+    tm = label(ax, 53.0, yr - 11.5, "", size=T_CAP + 3, weight="bold")
+    # the ladder of levels
+    x0, yb, per = 108.0, 19.0, 0.52
+    Y = lambda v: yb + per * (v + 75.0)                                   # noqa: E731
+    label(ax, 127.0, 73.0, "how strong, by factors of 10", weight="bold", va="baseline")
+    for v in range(-70, 21, 10):
+        ax.plot([x0, 150.0], [Y(v)] * 2, color=fs.GRID, lw=1.2, zorder=1)
+    label(ax, x0 - 1.2, Y(20), "100 mW", size=T_NOTE, color=fs.INK2, ha="right"), label(ax, x0 - 1.2, Y(-10), "0.1 mW", size=T_NOTE, color=fs.INK2, ha="right")
+    label(ax, x0 - 1.2, Y(-40), "0.1 µW", size=T_NOTE, color=fs.INK2, ha="right"), label(ax, x0 - 1.2, Y(-70), "0.1 nW", size=T_NOTE, color=fs.INK2, ha="right")
+    bm = ax.add_patch(Rectangle((114.0, yb), 10.0, Y(MSG) - yb, fc=fs.BLUE, ec="none", zorder=3))    # noqa: F841
+    bo = ax.add_patch(Rectangle((133.0, yb), 10.0, 1.0, fc=fs.ORANGE, ec="none", zorder=3))
+    label(ax, 119.0, yb - 2.6, "the message", size=T_NOTE), label(ax, 138.0, yb - 2.6, "our own wave", size=T_NOTE)
+    gap = label(ax, 128.5, 0, "", size=T_LAB, weight="bold")
+    c.footer("1 km, 500 MHz between the carriers, 50 dB between the dishes (a guess); at the end 900 MHz and 60 dB. The rest is computed.")
+    size = lambda v: 0.055 * max(0.0, v + 70.0)                           # noqa: E731  the waves' heights follow the ladder, not the volts
+
+    def draw(t):
+        L = float(piecewise(t, lev, dur=1.6))
+        far = ramp(t, 33.2, 1.6)                                          # the last act: 900 MHz, 60 dB, no filter
+        a1 = OWN - 50.0 * ramp(t, 10.6, 1.6) - 10.0 * far
+        a2 = a1 - 25.0 * ramp(t, 16.8, 1.6) * (1 - far)
+        a3 = a2 - (d["arm_db"]["500"] + (d["arm_db"]["900"] - d["arm_db"]["500"]) * far) * ramp(t, 22.0, 1.6)
+        x = np.linspace(xd + 5.0, 93.0, 300)
+        out.set_data(x, yt + size(OWN) * np.sin(2 * math.pi * (x / 6.0 - 1.3 * t)))
+        x = np.linspace(4.0, xd - 5.0, 120)
+        inc.set_data(x, yr + size(MSG) * np.sin(2 * math.pi * (x / 5.0 - 1.1 * t)))
+        for (p, q), w, m, lv in zip(xs_, own, msg, (a1, a2, a3)):
+            x = np.linspace(p, q, 80)
+            w.set_data(x, yr + size(lv) * np.sin(2 * math.pi * (x / 2.2 - 1.3 * t)))
+            m.set_data(x, yr + size(MSG) * np.sin(2 * math.pi * (x / 5.0 - 1.1 * t)))
+        leak.set_linewidth(1.2 + 3.6 * (1 - 0.8 * ramp(t, 10.6, 1.6)))
+        bo.set_height(max(0.4, Y(L) - yb))
+        diff = L - MSG
+        if t >= 5.4:
+            gap.set_text("2 million\ntimes" if t < 10.6 else "" if t < 12.4 else "20 times" if t < 16.8 else "" if t < 18.6 else "1/13" if t < 22.0 else "" if t < 23.8 else "1/100" if t < 33.2 else "" if t < 35.0 else "1/80")
+        else:
+            gap.set_text("")
+        gap.set_position((119.0, Y(20) - 6.0) if diff > 40 else (138.0, Y(L) + 3.4))
+        on = ramp(t, 16.2, 0.8) * (1 - far)
+        boxes[0].set_linestyle((0, (4, 3)) if far > 0.5 else "-"), ftext.set_text("no filter" if far > 0.5 else "filter"), ftext.set_fontsize(T_NOTE if far > 0.5 else T_LAB)
+        boxes[0].set_facecolor(fs.AQUA_WASH if on > 0.5 else fs.PANEL)
+        boxes[0].set_edgecolor(fs.AQUA if on > 0.5 else fs.PANEL_EDGE)
+        tm.set_text("+0 ns" if far > 0.5 else "+%.1f ns" % adds if t >= 27.0 else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, noise, budget, echo, window, shout, fringe, twoway, cancels, average, rulers, phase,
          steer, stamper, selfcal, comb, dither, sampler, turns, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
 
 

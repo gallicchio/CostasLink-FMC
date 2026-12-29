@@ -12,6 +12,7 @@
 | `position.py` | the region a turnaround leaves | `position.json` | 1 s |
 | `over_the_air.py` | echoes and other people's transmitters against the decision (section 5) | `over_the_air.json` | 26 s |
 | `points.py` | mixers' errors, carrier leak, phase noise against the half step (section 6) | `points.json` | 3 s |
+| `own_transmitter.py` | a station's own transmitter in its receiver, the filter that asks for, and the filter's time (section 7) | `own_transmitter.json` | 10 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
     cd ~/pcbs/CostasLink-FMC/sim/concept && for s in snr_needed latency position edge figures; do python $s.py; done
@@ -248,3 +249,39 @@ All of them together, on 4000 made-up boards. "Left" is what remains of the half
   the simulated board had no leak, and with a data sheet's leak in it a good board failed at its first corner.
 * The needs of section 1 are for false messages out of the idle. They are not changed: the idle stands next to the origin, where all of this is small.
 * The modulator's and the demodulator's angles are taken to add. Echoes are not in this table. Nothing here is measured.
+
+## 7. A station that sends while it receives (`own_transmitter.py`, 2026-12-29, computed)
+
+In the position experiment every carrier is on all the time, so the prover's own +20 dBm stands beside a wave of -44 dBm. The carriers are 500 MHz apart or more. `docs/DESIGN_NOTES.md`
+19.3 asked for 98 dB between the two jacks, 40 to 60 of them from a channel filter outside the card. **Nobody had asked what that filter does to the time: it stands in the answer's path, and
+the 9.4 ns do not contain it.**
+
+**98 dB is more than the decision needs.** It puts the own carrier under the receiver's noise. The own carrier comes out as a tone at the difference of the two, the arm takes 9 dB off it at 500 MHz, 17 at 700, 23 at 900,
+and it may use what the link has in reserve beyond the 6 dB held back:
+
+| TX to RX, antennas and filter together | 500 MHz apart | 700 | 900 |
+|---|---|---|---|
+| 3 x 3, 300 m | 59 dB | 51 | 45 |
+| 3 x 3, 1 km | 74 | 66 | 60 |
+| 5 x 5, 300 m | 64 | 56 | 50 |
+| 5 x 5, 1 km | 85 | 78 | 71 |
+
+**What a filter costs.** The quickest band-pass of up to five poles that gives the rejection and has the point within 0.15 of a step of its place when the logic takes it:
+
+| the filter must give | 500 MHz apart | 700 | 900 |
+|---|---|---|---|
+| 10 dB | +0.8 ns | +0.6 | +0.6 |
+| 20 dB | +1.5 | +1.1 | +0.8 |
+| 25 dB | +1.8 | +1.3 | +1.1 |
+| 30 dB | +2.1 | +1.5 | +1.2 |
+| 40 dB | +2.8 | +2.1 | +1.6 |
+| 50 dB | +3.6 | +2.7 | +2.2 |
+
+* **Two cross-polarized dishes of 50 dB, 1 km, 3 x 3, 500 MHz apart: a filter of 25 dB, and the turnaround is 11.2 ns, not 9.4.** With 900 MHz between the carriers a filter of 10 dB does, and it is 10.0. With 60 dB between the dishes and
+  900 MHz, no filter is needed. So put the carriers as far apart as the chains allow (4.9 to 6.0 GHz) and buy isolation in the antennas: there it costs no time.
+* **No filter in front of RX helps against the transmitter's own noise**, which falls on the receiver's channel: about -128 dBm/Hz at the TX jack (the modulator's -153 from its sheet, taken to be the same 500 MHz away as at 20 MHz, and 23.5 dB of gain).
+  It equals the receiver's noise when the antennas give 44 dB, and costs 1 dB of signal to noise at 50 dB. **So the antennas must give 50 dB by themselves**, or a second filter goes behind TX and costs its time too.
+  The synthesizer's noise so far from its carrier is not in this: its sheet stops short of it.
+* Measure the two antennas' isolation in place before the filter is chosen. It is the first number of this section, and here a guess (40 to 60 dB).
+* The filters are ideal: no loss, no spread. A real one of a few poles takes 1 to 2 dB (a guess), which come off the range.
+* Links on one carrier that take turns (`docs/TIME_TRANSFER.md`) have none of this: the transmitter is off while the receiver listens.

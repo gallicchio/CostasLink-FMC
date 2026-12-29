@@ -80,6 +80,10 @@ station receives while it transmits. A switch cannot do that; rev A's passed its
   this (`research/BANDS_AND_ANTENNAS.md`). Three dishes at the prover;
 * or two dishes per link, as rev A's demonstration used. Six at the prover.
 
+**The channel filter costs time**, and stands in the answer's path (computed 2026-12-29, `sim/concept/NOTES.md` section 7). On a 1 km link with the 3 x 3 grid and carriers 500 MHz apart, dishes 50 dB
+apart from each other need a filter of 25 dB, which adds 1.8 ns to the card's 9.4. With 900 MHz between the carriers 10 dB do, and add 0.6; with 60 dB between the dishes as well, no filter is
+needed. So choose the carriers far apart, buy the isolation in the antennas, and measure it in place first. **Under 50 dB between the antennas** the transmitter's own noise costs the receiver more than 1 dB, and no filter ahead of RX ANT can help.
+
 Either way, two coax per link. One coax per link is possible with a frequency diplexer at each end, at the cost of
 the diplexers' delay (a nanosecond or two each for a wide split, est) and a fixed channel plan. Not at first.
 
