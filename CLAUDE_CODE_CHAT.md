@@ -3714,3 +3714,21 @@ The resistor arrays are drawn as they are on the board, so the count is 1097 par
 ## Prompt 148 (2026-12-29, about 13:15, typed by Jason)
 
 > Go with rev C. Make sure these parts are on the consignment list if there is no good substitute. If i can do global sourcing, let's try that.
+
+### Response to Prompt 148 (2026-12-29, 13:15 to 13:23, Claude Opus 5.6)
+
+**Rev C is the revision to build,** and the two parts JLCPCB lacks are on the consignment list, with Global Sourcing first. Nothing is bought: that needs Jason's account.
+
+| part | for two boards | JLCPCB's shelf (2026-12-29, 13:16) | substitute |
+|---|---|---|---|
+| ADL5380ACPZ-R7, the receiver's I/Q mixer | 2 and a spare | 1 | none good: the ADL5387 in the same package ends at 2 GHz, the LTC5586 needs another circuit |
+| 549BACB001937ACG, the station clock's oscillator | 2 and a spare | 0 | other order numbers of the same Si549: `549B`, three letters each A, B or C, six digits, `ACG` or `ACGR`. The program sets the frequency itself |
+
+1. In the JLCPCB account: Parts Manager, Order Parts, Global Sourcing Parts; search the two numbers and buy 3 of each. Payable within an hour, not returnable. Counted from December 30 they arrive by February 2 at the latest, four days before the Spring Festival.
+2. The same day from the shelf: 5 HHM1907B1 (6 free), 20 YC124-FR-0768RL (31 free), 32 TLV3801DSGR (996 free).
+3. What Global Sourcing does not offer is sent in. The ADL5380 is at Digi-Key (4,097 at $17.96), but it carries an export number, and JLCPCB's terms turn away parts "from ECCN catalogue": Global Sourcing is the better way for it. Digi-Key does not stock the oscillator; Mouser's page could not be read.
+4. If only the oscillator cannot be had, the boards can be ordered without it, and it can be soldered on later: the radio works without its station clock.
+
+The same purchase could serve the sister boards: 5 more ADL5380 for DroneSAR, 5 more oscillators for ECP5-white-rabbit. That is Jason's to say.
+
+Written in: `~/pcbs/CONSIGNMENT.md` (this card's section), `docs/ORDER_NOTES.md` ("What to buy first"), `docs/REVC_PLAN.md`, `HANDOFF.md`, `README.md`. Not pushed.
