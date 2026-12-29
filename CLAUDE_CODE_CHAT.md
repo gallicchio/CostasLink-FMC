@@ -3652,3 +3652,61 @@ Commits 1eb8713 to a211bd0 on `main` of CostasLink-FMC, and eight commits of les
 ## Prompt 147 (2026-12-29, about 11:57, typed by Jason while Prompt 138's work ran)
 
 > Go through all of the comments in the schematics. Fix any problems with the schematic or PCB and fix any inconsistencies between the schematic, PCB, and comments and README.md.
+
+### Response to Prompts 138 to 147, fourth and last part (2026-12-29, 06:51 to 13:10, Claude Opus 5.6)
+
+**Where it stands.** Rev C on `main` is a better board than yesterday's: 1097 parts, 674 nets, every gate met but the known one ("chains whole", receive 4.5 dB under the makers' circuits at 5.20 GHz). Its order files were made again, and every gate ran once more on the final board (13:03 to 13:10; the last words changed on the sheets after that were held by the two text checks, and the netlist is the same). Nothing is ordered, and no board of this design exists: everything below is computed or simulated unless it says measured.
+
+"Three tutorials" was read as three tutorials written here and linked from the README.
+
+**GitHub holds the state of 06:58 this morning** (`b9fd384`, pushed at 07:27, not by this session, which has pushed nothing; the earlier parts' "nothing is pushed" was wrong). The schematics, the feed diodes and every correction below came after it. 31 commits, about 185 MB, wait for a push. The tracked files were searched for paths, host names and telephone numbers: none, and one address, the contact line of the README.
+
+**Every comment in the schematics, against the circuit, the board and the README (Prompt 147)**
+
+About 1000 statements on the 14 pages, the silkscreen and in the README were held against the netlist, the copper, the data sheets and the scripts that computed them. No wrong pin, polarity or connection was found. Some 70 sentences were untrue or out of date and are corrected. Four faults were in the board itself, and it is changed:
+
+- **The three thermistors were not where they were said to be.** "The power amplifier's, the demodulator's and the oscillators'" stood side by side at the converter that reads them, 20 to 40 mm away. Each is now under or beside its own part.
+- **Seven lines that must rest low could have stood high** while the FPGA is not loaded: the six trigger outputs and the calibration tone. An FPGA's own pull-ups beat 10 kohm. They have 2.2 kohm now.
+- **The line that holds OUT0 to OUT3 off was pulled up to the modulator's 5 V** and not to the drivers' own. It now hangs on theirs.
+- **The limits of IN4 and IN5 were printed nearer to the 5 V outputs beside them** than to their own jacks. They stand under their own jacks now, and CLK OUT and PPS OUT say too that a ZCU102's J4 does not reach them.
+
+The resistor arrays are drawn as they are on the board, so the count is 1097 parts and no longer 1109. Two checks are new: every part, net and chip that a comment names must exist, and no two boxes may touch. Tried and taken back: the 51 ohm of the transmit detector moved to the detector, which made the reading worse, computed on the copper as laid. A seventh reader then read only the changed sentences, about 120 statements: twelve more were put right, two of them corrections of this same day that had made a true figure false, and one a bench instruction that would have put +5 V on an input that bears +2.5 with its 50 ohm off. Last, the exception lists of the gates were read: nine of the distance gate's 27 entries and three of the fault test's reasons excused nothing any more; they are gone, and both programs now fail on such an entry. The details are in `docs/DESIGN_NOTES.md`, 19.28.
+
+**The schematics drawn again (Prompt 146)**
+
+- All 13 sheets were drawn again after the pattern of GPSDO-PYNQ-Z2 and ECP5-2ADC-2DAC, behind a first page that follows the signal. Each section stands in a frame. A box's colour says what it is: yellow what the part does, blue why it is done this way and not the obvious other way, green the level at a node, red a limit. One PDF, and a picture 3200 points wide of each page in `docs/images/schematic/`.
+- Every box was held against its source, and some 60 were corrected. That found real faults: REF IN's limit was wrong, on the silkscreen too (−2 to +2.5 V, not more), and the board's back said rev B.
+
+**What changed on the board**
+
+- **A Schottky diode at each antenna feed.** A cable with a short, plugged on to a live feed, would have pulled the feed switch's pin below ground and could have destroyed it. Rev B lacks them: there, keep the receive feed off while cables are plugged.
+- **Every chip was held once more against its data sheet's own demands**, and seven values and two parts changed: the two converters run at 1.66 MHz (12 kohm; they had too little ripple to steer by), a diode keeps the −2.5 V rail from going positive, the station clock's supplies rise as fast as its chips ask, two supply pins of the telemetry got the 1 uF they require, and the T/R switch's jack has a bleed resistor.
+
+**The turnaround is 11.9 ns, not the 9.4 of the third part** (9.9 to 15.1 over all conditions; about 13 with the settling delay)
+
+- The ZCU102's own wires between its FPGA and the connector had been guessed at 0.3 ns. They were measured on ZCU102 2 by their echo, with nothing plugged in: 1.6 ns one way on all 34 pins. No change on this card wins that back.
+- The radio's share of a position's doubt is 3.6 m. Two of the plan's requirements are missed on paper: receive jack to a trigger output, 12 ns or less, comes out at 10 to 14; a detector's click to the transmit jack, 8 ns or less, at about 9.
+- The answer may now be any table that software fills. It costs 0.1 to 0.3 ns at the slow corner, and it ran on a real ZU9EG with every entry right.
+
+**What would have gone wrong on the first evening**
+
+- **The settling delay's logic had four of the comparators upside down** and would never have answered on a real card. Its simulations and its run on a real chip had all passed, because each was fed the same wrong belief. Corrected, simulated from the netlist's own polarity, and measured again on the real chip.
+- **The bring-up program would have stopped at a good board**: the simulated transmitter was 10 dB too weak, and with the real level the self-test ran into the receiver's guard. Levels corrected; the program refuses to send at less than 5 dB of attenuation, and switches both antenna feeds off when it ends.
+- **The program now ends in one of three ways**: done; stopped, with the reason; or "one doubt left", when every step passed but a measurement along the way was odd. Before, it noted such a doubt and then said done.
+- 51 of 51 tests pass on the simulated board, repeated after the last change of the board. Of 2046 wiring faults planted one at a time the program stops at 1523, only the simulator notices 33 more, and 490 go unseen, each for a written reason. The list ran in parts over the day: 1857 faults on the program of noon, 189 on that of 08:39, and the 117 at the parts changed since were planted again.
+
+**The card can time itself.** With a cable and 40 dB of pads from its transmit jack to its receive jack, and a table that turns every message over, it rings; half the period is once round. (The pads are needed: the transmitter gives +20 dBm and the receiver bears +16.) `clfmc.py turnaround` does it, and names a comparator or an output that is late. Both bitstreams have the clockless table now, and neither has run on a card: 4.90 ns pin to pin on the ZCU102 at the slow corner, 10.35 on the ZedBoard.
+
+**The card's own transmitter in its own receiver:** 69 dB down through the air above the board at worst, without shield cans (3D). A second card beside it: 58 dB. **This also corrects the third part:** with both switches of the self-test path closed, the path alone is 89 to 106 dB down, but the board as a whole is not.
+
+**For the talk**
+
+- 56 animations and 42 slides now. New: a wire hears its own echo (measured), a slow clock that sees a fast edge (measured), how to time twelve nanoseconds.
+- **A reader who had not seen the tutorials before found 28 points**, all corrected (`d911b99`). Three mattered: the text and the film of the ring left out its 40 dB of pads; one step of the grid is 3.2 million photons and not 16 million, because the transmitter's peak had been taken for its idle; and the README still gave 7 to 11 ns from the receive jack to an output, where 10 to 14 is right.
+- **The README went, alone, to a reader who had to say back how the card does its job** (`2b308dd`). It had never said what the photon is for: with ordinary messages two accomplices can cheat. It says so now, shows the whole loop with the Pockels cell and the detector, and puts the explanation before the strip of films.
+- **The README's pictures of the board were a day old** and still showed REF IN's wrong limit and "rev B" on the back. Rendered again, without the renderer's shadows; a check now asks whether they are of the present board.
+- The pictures were all looked through once more; two labels that ran together and a dozen subtitles were put right. A program holds 180 numbers in the texts against the simulations that gave them, and none differs.
+
+**Rev A's slow edge:** to confirm the likely cause on that board, compare bits TX_I0 (37 mm of copper) and TX_Q1 (151 mm). They should show different edges. Or put 100 ohm where the ladder has 240.
+
+**Lessons** went into ai-pcb-design: take rest patterns and levels from the netlist and not from the program under test; let a fast path time itself; one pass over every data sheet for its demands alone; and what drawing the schematics again taught.
