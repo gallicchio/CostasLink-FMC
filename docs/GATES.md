@@ -29,7 +29,7 @@ ai-pcb-design's `guide/verification/gates.md` asks that every board answers its 
 | 22 launches in the Gerbers | `tools/launch_check.py` | 21 launches, 96 relieved pads |
 | 23 pages filled | `tools/fit_pdf.py`, `tools/page_fit.py` | met |
 | 24 RF detours | `tools/detour_check.py` | 0 |
-| 25 RF paths as laid | `sim/aslaid/cascade.py` | the two chains are rev B's, with rev B's known shortfall (C5, DESIGN_NOTES 19.1). **The transmit/receive switch's three lines are not simulated as laid** |
+| 25 RF paths as laid | `sim/aslaid/cascade.py` | the two chains are rev B's, with rev B's known shortfall (C5, DESIGN_NOTES 19.1). The transmit/receive switch's three lines are solved in 3D by themselves: 19.9 dB of return loss or better (`sim/field/TR_SWITCH.md`) |
 | 26 to 28 RF parts at their pins | `tools/pin_distance.py`, `tools/cell_pads.py`, `tools/ground_check.py` | 0 over |
 | 29 supply islands | the plan: each chain, the station clock, its drivers and the tone have a regulator each | by design |
 | 30 stitching | `tools/ground_check.py`, `tools/revc_stitch.py` (2 mm on the tongue) | 0 faults |

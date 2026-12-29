@@ -123,8 +123,9 @@ loss, falls to the grid's need plus the reserve:
 **At 3 km (Jason's aim) on the 3 x 3 grid**: the bare module is 3.3 dB short; a +27 dBm mast PA and an LNA leave
 3.7 dB to spare (+30 dBm, 6.7 dB). Without the reserve every range doubles. Dish gain counts twice: 30 dBi dishes
 (about 0.7 m) in place of 24 dBi add 12 dB, the bare module then reaching about 8 km. The 45 dB checks from first
-principles: 107.7 dB of free space at 1 km and 5.8 GHz, +20 dBm and two 24 dBi dishes give -39.7 dBm, about -42 with
-the board's losses; -174 dBm/Hz over 200 MHz with a 3 dB noise figure is -88 dBm. A +27 dBm PA radiates +51 dBm EIRP
+principles: 107.7 dB of free space at 1 km and 5.8 GHz, +20 dBm and two 24 dBi dishes give -39.7 dBm at the far
+jack; 3.3 dB are allowed for connectors, pointing and polarisation, which makes -43 dBm, and 0.7 dB for a metre of
+cable at each end (the board's own losses are inside its figures at the jacks); -174 dBm/Hz over 200 MHz with a 3 dB noise figure is -88 dBm. A +27 dBm PA radiates +51 dBm EIRP
 from a 24 dBi dish: the licence's question (`docs/TO_FETCH.md` item 8). The module's antenna jacks already carry each
 mast unit's DC (10 to 15 V from the DC jack, 0.5 A, switched from software: `docs/DESIGN_NOTES.md` section 14), about
 7 W: enough for a +27 to +30 dBm PA and an LNA. Each adds its group delay, a few hundred picoseconds (est), against

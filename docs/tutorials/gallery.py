@@ -16,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TUTS = [("1_a_radio_that_answers_in_ten_nanoseconds.md", "A radio that answers in ten nanoseconds", None),
-        ("2_sharing_time_across_the_link.md", "Sharing time across the link", None),
+        ("2_sharing_time_across_the_link.md", "Sharing time across the link", "Why stations share time"),
         ("3_from_concept_to_copper.md", "From concept to copper", "How the design was checked")]
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()

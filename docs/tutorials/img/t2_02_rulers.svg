@@ -1127,7 +1127,7 @@ L 911.9772 448.2
    <g id="line2d_22">
     <path d="M 485.077759 181.376471 
 L 887.440149 181.376471 
-" clip-path="url(#p2b919a7eab)" style="fill: none; stroke: #00b894; stroke-width: 14"/>
+" clip-path="url(#p2b919a7eab)" style="fill: none; stroke: #257de0; stroke-width: 14"/>
    </g>
    <g id="text_13">
     <!-- reads to 10 to 20 ns, repeats every second -->
@@ -1342,7 +1342,7 @@ z
    <g id="line2d_24">
     <path d="M 239.350409 371.964706 
 L 387.561531 371.964706 
-" clip-path="url(#p2b919a7eab)" style="fill: none; stroke: #257de0; stroke-width: 14"/>
+" clip-path="url(#p2b919a7eab)" style="fill: none; stroke: #00b894; stroke-width: 14"/>
    </g>
    <g id="text_15">
     <!-- reads to 0.1 to 0.4 ps, repeats every 190 ps (5.25 GHz) -->

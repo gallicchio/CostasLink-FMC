@@ -9,7 +9,7 @@ a GIF that plays by itself on this page, and a PNG still. The still slides betwe
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
 built. What is measured was measured on its predecessor,
-[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board.
+[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board (an FPGA is a chip whose logic you wire up yourself).
 
 All pictures in order, for all three tutorials: [the gallery](README.md).
 Next: [Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md);
@@ -253,7 +253,7 @@ The decision is taken on the message's leading edge, as the signal crosses a lin
 end.
 
 **On this board** there are nine comparators (TLV3801, 0.225 ns): four thresholds an axis, enough for the 5 x 5 grid,
-and one for the sign of I. They stand 10 mm from the FPGA's connector, and each threshold has its own DAC channel, so
+and one for the sign of I. They stand 10 mm from the FPGA's connector, and each threshold has its own DAC channel (a digital-to-analog converter: a number in, a voltage out), so
 each can be set where its own comparator really trips.
 
 #### Will a threshold be enough? The eye diagram
@@ -270,15 +270,16 @@ level below, every time, for as long as the eye is open.
 
 So the picture shows two things at once. How tall the eye is says how much more noise the link can stand. How wide it
 is says how long after an edge the answer can be trusted. Noise closes it from above and below, slow electronics from
-the sides. The next slide is this board's own.
+the sides. The next slide is this board's own signal, one message long.
 
-#### Slide: Each axis crosses its threshold once, 4 ns after the edge
+#### Slide: On its way out each axis crosses its threshold once, at 4 ns
 
 ![I and Q at the comparators for all 8 messages, with noise, and the moment of decision](img/t1_eye.png)
 
-The same picture, simulated through this board's own chains: the transmit drive, the modulator, both radio chains as
+Not folded this time: idle, step, and idle again, simulated through this board's own chains: the transmit drive, the modulator, both radio chains as
 laid on the copper, the demodulator and the amplifiers, with the noise of a link across a room. All 8 messages of the
-3 x 3 grid are overlaid, six noisy runs each. Every trace crosses its threshold once and stays across: the decision
+3 x 3 grid are overlaid, six noisy runs each. On its way out every trace crosses its threshold
+once and stays across until the message ends: the decision
 is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
 
 ### 10. A sampler waits for its clock; a comparator does not
@@ -443,10 +444,10 @@ into adding: ten times more is up 10, ten times less is down 10. A level is writ
 milliwatt: 100 mW is +20 dBm.
 
 The transmitter's 100 mW is aimed by a dish, up 24. A kilometre of air takes 108, simply because the wave spreads.
-The other dish gathers, up 24, and the board and its cables take 3. What arrives is 50 billionths of a watt. That is
-plenty, because the receiver's own noise is 30 000 times smaller still, 45 dB lower. The 3 x 3 grid needs 32 of
-those 45, and 6 are held back for a dish that points a little wrong or a rainy day. Seven are left over. Each
-doubling of the distance spreads the same power over four times the area and costs 6, so the 7 buy one doubling, and
+The other dish gathers, up 24, and 4 are allowed for cables, connectors and dishes that point a little wrong. What
+arrives is 40 billionths of a watt. That is plenty, because the receiver's own noise is 27 000 times smaller still,
+44 dB lower. The 3 x 3 grid needs 32 of those 44, and 6 are held back for a rainy day. Six are left over. Each
+doubling of the distance spreads the same power over four times the area and costs 6, so they buy one doubling, and
 the reach is 2 km.
 
 #### Slide: Two small dishes carry the 3 x 3 grid for 2 km
@@ -455,7 +456,7 @@ the reach is 2 km.
 
 The link budget at 5.8 GHz with a dish at each end that gathers 250 times what a plain antenna would (24 dBi)
 and the card at the dish: 100 mW (+20 dBm) at the transmitter's peak
-gives 45 dB of signal to noise at 1 km (estimated). Holding 6 dB back for pointing and weather, the 3 x 3 grid reaches
+gives 44 dB of signal to noise at 1 km, with 4 dB allowed for cables and pointing (estimated). Holding 6 dB back for weather, the 3 x 3 grid reaches
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 

@@ -89,8 +89,8 @@ def t1_07_board():
 # ---------------------------------------------------------------------------------------------------------------------
 def t1_08_range():
     """The link budget as a curve: signal to noise at the transmitter's peak against distance, and where each grid's
-    need (with 6 dB held back) is met. The budget is docs/ROOF_AND_LAB.md section 4's (45 dB at 1 km between two
-    24 dBi dishes at +20 dBm, in 200 MHz with a 3 dB noise figure); the needs are sim/concept/snr_needed.py's, 32.1 and
+    need (with 6 dB held back) is met. The budget is docs/ROOF_AND_LAB.md section 4's (44.3 dB at 1 km between two
+    24 dBi dishes at +20 dBm, in 200 MHz with a 3 dB noise figure and 4 dB allowed for cables, pointing and connectors); the needs are sim/concept/snr_needed.py's, 32.1 and
     36.2 dB in the same 200 MHz for one false event an hour."""
     need = J("sim", "concept", "snr_needed.json") if os.path.exists(os.path.join(ROOT, "sim", "concept", "snr_needed.json")) else None
     n3, n5 = 32.1, 36.2
@@ -104,13 +104,13 @@ def t1_08_range():
     fig, ax = fs.chart("Two small dishes carry the 3 x 3 grid for 2 km",
                        "signal to noise at the transmitter's peak, 5.8 GHz, 24 dBi dishes, the module at each dish",
                        evidence="estimated", rect=(0.085, 0.165, 0.80, 0.625))
-    cases = [("module alone, +20 dBm", 0.7, 0.0, fs.BLUE), ("with a +27 dBm amplifier at the dish", 0.7, 7.0, fs.ORANGE)]
+    cases = [("module alone, +20 dBm", 0.0, fs.BLUE), ("with a +27 dBm amplifier at the dish", 7.0, fs.ORANGE)]
     ax.set_xscale("log")
-    for name, cable, gain, col in cases:
-        snr = 45.0 - 20 * np.log10(d) - cable + gain
+    for name, gain, col in cases:
+        snr = 44.3 - 20 * np.log10(d) + gain
         ax.plot(d, snr, color=col, lw=3.0, zorder=4)
         for nd in (n3, n5):
-            dx = 10 ** ((45.0 - cable + gain - nd - RES) / 20)
+            dx = 10 ** ((44.3 + gain - nd - RES) / 20)
             fs.dot(ax, dx, nd + RES, col, size=11)
             low = col == fs.BLUE                     # the lower line's labels under it, the upper line's over it
             ax.annotate("%.1f km" % dx, (dx, nd + RES), xytext=(-8, -9) if low else (8, 9), textcoords="offset points",
@@ -124,8 +124,8 @@ def t1_08_range():
     ax.set_xticks([0.05, 0.1, 0.3, 1, 3, 10], ["50 m", "100 m", "300 m", "1 km", "3 km", "10 km"])
     ax.xaxis.set_minor_locator(plt.NullLocator())
     ax.set_xlabel("distance between the stations"), ax.set_ylabel("signal to noise (dB in 200 MHz)")
-    fs.legend_row(fig, [(c[3], c[0]) for c in cases], y=0.825)
-    fs.footer(fig, "Budget: docs/ROOF_AND_LAB.md section 4. Needs: one false event an hour, sim/concept/snr_needed.py. Not yet measured.")
+    fs.legend_row(fig, [(c[2], c[0]) for c in cases], y=0.825)
+    fs.footer(fig, "docs/ROOF_AND_LAB.md section 4, 4 dB allowed for cables and pointing. Needs: one false event an hour. Not yet measured.")
     return fig
 
 
@@ -164,7 +164,7 @@ def t2_04_stays():
     fs.text(ax, 81, 25.2, "So each card times its own transmitter and receiver.", size=fs.T_SMALL, weight="bold", ha="left")
     fs.text(ax, 81, 21.0, "Both are measured on the card, against the station clock.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.text(ax, 81, 15.8, "One echo also stays: on a station's own antenna cable.", size=fs.T_SMALL, weight="bold", ha="left")
-    fs.text(ax, 81, 11.6, "About 1 ps on the carrier, fixed: calibrate with the antennas on.", size=fs.T_SMALL, color=fs.INK2, ha="left")
+    fs.text(ax, 81, 11.6, "Fixed: 1 ps on the carrier, 20 on the marks. Calibrate with it on.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.footer(fig, "sim/twtt/revc/audit.py: 0.3 m of antenna cable, echo 26 dB down. With two carriers, reflections in the air stay too: 5 to 15 ps indoors.")
     return fig
 
@@ -183,7 +183,7 @@ def t2_05_selfcal():
     fs.text(ax, 55.5, 36.4, "a comb: a line every 250 MHz,", size=fs.T_MIN, color=fs.INK2)
     fs.text(ax, 55.5, 32.9, "two of them on the carriers", size=fs.T_MIN, color=fs.INK2)
     # 1: the tone through the receiver (top)
-    fs.box(ax, 84, 62, 30, 13, "receiver", "antenna jack to FPGA", size=fs.T_SMALL)
+    fs.box(ax, 84, 62, 30, 13, "receiver", "its radio part", size=fs.T_SMALL)
     fs.box(ax, 124, 62, 29, 13, "FPGA", "reads the tone's phase", size=fs.T_SMALL)
     fs.path(ax, [(67, 50.5), (74, 50.5), (74, 68.5), (84, 68.5)], color=fs.BLUE, lw=2.8)
     fs.arrow(ax, (114, 68.5), (124, 68.5), color=fs.BLUE, lw=2.8)
@@ -250,7 +250,7 @@ def t3_01_ladder():
         ("The circuit", "levels, noise, part tolerances", "Every comparator must be trimmed by itself",
          "the legs' common level differs by 21 mV from board to board"),
         ("The whole board", "every chip a model; the real gateware", "The bring-up program runs before a board exists",
-         "42 tests; it stops on 1478 of 2045 faults planted in the wiring"),
+         "43 tests; it stops on 1478 of 2045 faults planted in the wiring"),
         ("The copper as laid", "makers' measured parts on the routed lines", "32 dB of receive gain, 34 dB of transmit",
          "1.4 dB or less under the makers' circuits at 5.8 GHz, 2.4 dB at the worst"),
         ("The field, in 3D", "the jack, the lines, the switch, solved in full", "An end launch replaces the through-hole jack",
@@ -269,8 +269,8 @@ def t3_01_ladder():
         fs.arrow(ax, (60, yy + h / 2), (64.5, yy + h / 2), color=fs.INK2, lw=2.0, head=11)
         fs.text(ax, 66, yy + h * 0.66, found, size=fs.T_SMALL, weight="bold", ha="left")
         fs.text(ax, 66, yy + h * 0.27, detail, size=fs.T_MIN, color=fs.INK2, ha="left")
-    ax.annotate("", (4.2, y - 5 * pitch + 0.5), (4.2, y + h - 0.5), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.8))
-    fs.text(ax, 2.4, y - 2.5 * pitch + h / 2, "finer", size=fs.T_MIN, color=fs.INK2, rotation=90)
+    ax.annotate("", (4.2, y - 4 * pitch + 0.5), (4.2, y + h - 0.5), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.8))
+    fs.text(ax, 2.4, y - 2 * pitch + h / 2, "finer", size=fs.T_MIN, color=fs.INK2, rotation=90)
     fs.footer(fig, "sim/concept, sim/circuit, gateware/bringup/tb, sim/aslaid, sim/field and sim/launch, sim/thermal.py. The bench comes next.")
     return fig
 
@@ -482,7 +482,8 @@ def t1_09_copper():
         r = max(rows, key=lambda q: q["ps"])
         return r.get("mm"), r["ps"]
 
-    iq, eight, two = worst("demodulator to baseband amplifiers"), worst("FMC transmit pairs into the drive network"), worst("drive network into the modulator")
+    iq, eight, two = worst("demodulator to baseband amplifiers"), worst("FMC transmit pairs into the drive network", max(D["transmit pairs, connector to divider"], key=lambda q: q["ps"])["net"]), \
+        worst("drive network into the modulator")      # the pair whose whole way is the longest, so that the labels add up to the legend
     rx_ps = sum(worst(key)[1] for key in ("demodulator's pins to their 22 ohm", "baseband amplifiers to their output resistors",
                                           "output resistors to the comparators", "window comparators to the FMC (LVDS)")) \
         + iq[1] + worst("demodulator to baseband amplifiers", r"^[IQ]_IN")[1]
@@ -519,7 +520,7 @@ def t1_09_copper():
                 bbox=dict(boxstyle="round,pad=0.25", fc="#ffffffe6", ec="none") if back else None)
 
     lab(1.0, 72.5, "FMC connector, on the back: 10 mm from the comparators", ha="left", va="center", back=False)
-    lab(1.5, 4.6, "eight pairs, no via,\n%.0f mm: %.2f ns" % (eight[0], eight[1] / 1000), ha="left")
+    lab(33.5, 17.6, "eight pairs, no via,\n%.0f mm: %.2f ns" % (eight[0], eight[1] / 1000), ha="left")
     lab(90.0, 6.0, "two summed pairs, %.0f mm: %.2f ns" % (two[0], two[1] / 1000))
     lab(123.0, 16.5, "modulator")
     lab(41.0, 44.0, "nine comparators, two amplifiers", ha="left")
@@ -606,7 +607,7 @@ def t3_07_field():
     cb.outline.set_visible(False)
     fig.text(0.065, 0.205, "Under the wide pad all six inner planes are cut away, so its field runs %.2f mm down to the bottom layer." % (E.Z_F - E.Z_B),
              fontsize=fs.T_SMALL, color=fs.INK, ha="left")
-    fig.text(0.065, 0.158, "Past the pad the first plane returns, %.2f mm under a %.2f mm line. As built: 29 dB return loss." % (E.Z_F - E.LF.PLANES[0][1], E.LINE_W),
+    fig.text(0.065, 0.158, "Past the pad the first plane returns, %.2f mm under a %.2f mm line. As now drawn: 29 dB return loss." % (E.Z_F - E.LF.PLANES[0][1], E.LINE_W),
              fontsize=fs.T_SMALL, color=fs.INK, ha="left")
     fs.footer(fig, "openEMS, sim/launch/endlaunch.py --dump. Field in dB below its peak. This solve is without the strip at the edge.")
     return fig

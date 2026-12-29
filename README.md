@@ -138,7 +138,7 @@ pair of cards is 5 to 15 ps between the two stations' timescales, set by their c
 ![Six models from the idea down to heat, with what each one caught](docs/tutorials/img/t3_01_ladder.png)
 
 The circuit is a model in Python (1105 parts, 674 nets); the schematic, the copper and a simulated board are made
-from it and checked against it. Six models, each finer than the last, each with something it caught in this design.
+from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1478 of 2045 faults planted in its
 wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_copper.md),
 [`docs/METHOD.md`](docs/METHOD.md), [`docs/GATES.md`](docs/GATES.md)).
@@ -163,7 +163,7 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | about 1000 mA from the carrier's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**: more than a carrier gives, so a fully used card runs from its own DC jack | |
 | cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
-| **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.06 ps of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
+| **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.1 ps or less of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
 | the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
 | a timing mark, one way | 17 ps rms at 38 dB of signal to noise, 22.8 ps through the T/R switch and its cables (35 dB); under 2 ps averaged over 1 ms | |
 | station clock at the FPGA | 0.11 ps rms (12 kHz to 20 MHz), 0.25 ps (20 Hz to 3 kHz), from the data sheets | |
@@ -193,9 +193,10 @@ How far one link reaches at 5.8 GHz, by link budget (estimated), for the 3 x 3 g
 with 3.7 dB to spare, and the antenna jacks already carry their DC (10 to 15 V, 0.5 A).
 
 The budget: +20 dBm at the transmitter's peak; 24 dBi dishes at both ends (the ones in hand); free space, 107.7 dB
-at 1 km; a 3 dB noise figure in 200 MHz: 45 dB of signal to noise at 1 km before any cable. The 3 x 3 grid needs
-32 dB at the peak and the 5 x 5 36 (one false message an hour), with 6 dB held back for pointing, Fresnel clearance
-and weather. Without that reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about
+at 1 km; 4 dB allowed for cables, connectors, pointing and polarisation; a 3 dB noise figure in 200 MHz: 44 dB of
+signal to noise at 1 km. The 3 x 3 grid needs
+32 dB at the peak and the 5 x 5 36 (one false message an hour), with 6 dB held back for Fresnel clearance and
+weather. Without that reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about
 8 km. Above +20 dBm the radiated power is a question for the licence. The working:
 [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
 
@@ -322,8 +323,9 @@ grids' peaks). Sixteen noisy runs a message are drawn faintly round each path.
 The 3 x 3 grid's messages are decided 4.0 to 4.1 ns after the edge reaches the far modulator, the 5 x 5 grid's in
 4.0 to 4.5 ns. Paths to off-axis points cross other windows on the way: a step of two grid squares shows another
 valid message for 0.85 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
-comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. Neither the delay nor the
-per-comparator calibration is written in gateware yet. Not modelled: quadrature errors, the loop's phase noise, the
+comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
+chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)), and the bring-up program calibrates each
+comparator; both have run in simulation only. Not modelled: quadrature errors, the loop's phase noise, the
 PA's compression ([`sim/concept/NOTES.md`](sim/concept/NOTES.md)). Rev A's measured constellations are in
 [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
 

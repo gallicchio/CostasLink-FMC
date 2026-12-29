@@ -52,7 +52,7 @@ one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md
 
 [MP4 for a slide](anim/levels.mp4) · [still](anim/levels.png)
 
-A receiver must cope with signals that differ a hundred thousand times in power, from a far dish to a transmitter
+A receiver must cope with signals that differ 250 000 times in power, from a far dish to a transmitter
 across the bench. Every stage in it has a floor, its own noise, and a ceiling, the level at which it stops being
 linear ("compresses", or clips). Levels are counted in dBm: 0 dBm is one milliwatt, and every 10 dB is a factor of
 ten.

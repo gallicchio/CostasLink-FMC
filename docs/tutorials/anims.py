@@ -138,7 +138,7 @@ def iq(frames=None):
     turn = 1.6                                                            # seconds a turn of the carrier
     keys = [(0.0, (1, 0)), (4.0, (1, 1)), (8.0, (2, 0)), (12.0, (0, 0)), (15.4, (1, 0))]
     acts = [(0.0, "The bare carrier. The receiver calls this the idle: I = 1, Q = 0."),
-            (4.0, "One step up in Q: the wave grows by 1.4 and runs 45° ahead."),
+            (4.0, "One step up in Q: the wave grows 1.4 times and runs 45° ahead."),
             (8.0, "One step out in I: twice the idle's height, in step with it."),
             (12.0, "One step back in I: silence. That is a message too.")]
 
@@ -271,6 +271,8 @@ def modulate(frames=None):
     label(ax, (s0 + s1) / 2, 73.0, "added: the wave sent", weight="bold", va="baseline")
     wr = strip(ax, s0, s1, ys, "#cfd3d8", lw=2.0, z=3)
     ws = strip(ax, s0, s1, ys, fs.AQUA, lw=3.5)
+    for u0, u1, y in ((w0, w1, yq - 7.6), (s0, s1, ys - 13.4)):
+        label(ax, u0, y, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, u1, y, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
     for y in (yi, yq):
         ax.annotate("", (s0 - 2.0, ys + (2.5 if y > ys else -2.5)), (w1 + 1.5, y), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
     for y, yl in ((yi, 60.0), (yq, 31.0)):
@@ -418,6 +420,8 @@ def demodulate(frames=None):
 
     label(ax, (i0 + i1) / 2, 73.0, "the wave from the antenna", weight="bold", va="baseline")
     win = strip(ax, i0, i1, yin, fs.AQUA, lw=3.2)
+    for u0, u1, y in ((i0, i1, yin - 13.0), (w0, w1, yq - 6.6)):
+        label(ax, u0, y, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, u1, y, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
     label(ax, (w0 + w1) / 2, 73.0, "times the receiver's copy", weight="bold", va="baseline")
     label(ax, (w0 + w1) / 2, 46.6, "times a copy a quarter turn ahead", weight="bold")
     pi_, pq_ = strip(ax, w0, w1, yi, fs.BLUE, lw=2.0, z=4), strip(ax, w0, w1, yq, fs.ORANGE, lw=2.0, z=4)
@@ -1002,7 +1006,7 @@ def noise(frames=None):
     the rate of false crossings is Rice's, 4 thresholds x 353 MHz x exp(-u^2 / 2). 5 ns of signal pass in a second of the clip."""
     from scipy.signal import lfilter
     c = Clip("noise", "Why 32 dB: a peak of noise is a false message",
-             "A comparator answers whenever its line is crossed, by the signal or by the noise riding on it.", 19.0, evidence="computed", still=3.6)
+             "A comparator answers whenever its line is crossed, by the signal or by the noise riding on it.", 19.0, evidence="computed", still=17.5)
     ax = c.ax
     u_of = lambda db: 7.65 * 10 ** ((db - 32.1) / 20)                    # noqa: E731   half a step, in rms noise
     rate_of = lambda db: 4 * 353e6 * math.exp(-u_of(db) ** 2 / 2)        # noqa: E731   false crossings a second
@@ -1354,7 +1358,7 @@ def rulers(frames=None):
     xa, xb, xm = 44.0, 150.0, 97.0
     rows = [(63.0, fs.BLUE, "GPS", "the marks repeat\nevery 10 µs", 10.0, 20.0, "µs", 0.015, "GPS: to 15 ns", 1.0),
             (44.0, fs.ORANGE, "marks", "the carrier repeats\nevery 190 ps", 190.0, 500.0, "ps", 20.0, "the marks: to 20 ps", 6.0),
-            (25.0, fs.AQUA, "phase", "one cycle,\nenlarged", None, 2.0, "ps", 0.3, "the carrier's phase: to 0.3 ps", 12.6)]
+            (25.0, fs.AQUA, "phase", "one cycle,\nenlarged", None, 2.0, "ps", 0.3, "the carrier's phase: to about 0.3 ps", 12.6)]
     acts = [(0.0, "How far apart are two clocks? A mark sent every 10 µs cannot say which mark was which."),
             (2.6, "GPS can: it is good to about 15 ns, far finer than 10 µs. It picks one mark."),
             (6.0, "Enlarged 40 000 times. The marks are good to 20 ps: fine, but the carrier can do better."),
@@ -1668,7 +1672,7 @@ def launchwave(frames=None):
     acts = [(0.0, "A 5.8 GHz wave comes down the cable, in the insulation between its pin and its shell."),
             (4.5, "The pin lies soldered on a pad at the board's edge. The field moves over into the board."),
             (9.0, "Under the pad the inner layers are cut away: a wide pad close to ground is a capacitor."),
-            (13.5, "A 0.30 mm line carries it on. 98 % of the power crosses here; 99.9 % as finally built.")]
+            (13.5, "A 0.30 mm line carries it on. 98 % of the power crosses here; 99.9 % as now drawn.")]
     cmap = LinearSegmentedColormap.from_list("away", [fs.BLUE, "#ffffff", fs.ORANGE])
     METAL = dict(facecolor="#b4b8be", edgecolor=fs.INK, linewidth=1.0, zorder=3)
     X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.0, 3.0)
@@ -2199,10 +2203,10 @@ def steer(frames=None):
     left = lambda f: float(10 ** np.interp(math.log10(f), np.log10(hz), np.log10(tot)))       # noqa: E731
     assert 6.5 < left(1) < 7.5 and 0.5 < left(20) < 0.62 and 0.88 < left(100) < 1.0
     c = Clip("steer", "Two imperfect clocks make one good one",
-             "Quartz is smooth but wanders. The radio link is noisy but never drifts. Steering joins the two.", 23.0, evidence="computed", still=21.0)
+             "Quartz is smooth but wanders. The radio link is noisy but stays put. Steering joins the two.", 23.0, evidence="computed", still=21.0)
     ax = c.ax
     acts = [(0.0, "Station B's quartz clock: smooth from one moment to the next, but it wanders off."),
-            (4.2, "The link shows B what A's clock says. Each reading is noisy; their middle never drifts."),
+            (4.2, "The link shows B what A's clock says. Each reading is noisy; their middle stays put."),
             (8.2, "So steer: turn the quartz a little, again and again, toward what the link says."),
             (11.6, "Too gently, reacting about once a second, and the quartz's wander gets through."),
             (15.0, "Too eagerly, and B copies the link's noise."),
@@ -2286,7 +2290,8 @@ def steer(frames=None):
 
 
 def selfcal(frames=None):
-    """Measure your own delay: send a tone whose time you know down the same path. The receiver's delay moves with temperature by 0.5 to 1.5 ps a
+    """Measure your own delay: send a tone whose time you know down the same path. The tone lies on the carrier, so it follows the receiver's radio part and
+    the carrier's phase, not the comparators that time the marks. The receiver's delay moves with temperature by 0.5 to 1.5 ps a
     degree (an estimate, sim/twtt/revc/figures.json); 1 ps a degree is drawn. The tone is a line of the station clock's comb, 5.25 GHz: 1 ps is
     1.9 degrees of its turn. Tutorial 2 section 8, sim/twtt/revc/NOTES.md (ii)."""
     import json
@@ -2294,14 +2299,14 @@ def selfcal(frames=None):
     per, dT, deg = 1.0, 10.0, 360 * 5.25e9 * 1e-12
     assert lo <= per <= hi and abs(deg - 1.89) < 0.001
     c = Clip("selfcal", "The card times itself: a known tone down the same path",
-             "A receiver's own delay changes as it warms. To the time stamp that looks like a later arrival.", 23.5, still=21.0)
+             "A receiver's own delay changes as it warms. In the carrier's phase that looks like a later arrival.", 24.0, still=22.0)
     ax = c.ax
-    acts = [(0.0, "A mark arrives. The card stamps its arrival plus the receiver's own delay."),
-            (3.6, "The receiver warms by 10 °C. Its delay grows, and every mark is stamped later."),
-            (8.0, "Did the far clock move, or did my receiver? From the marks alone, nobody can tell."),
-            (11.4, "So the card switches in a tone of its own for a moment, timed by its own clock."),
-            (15.2, "The tone takes the same path, and comes out late by the same amount."),
-            (18.8, "Subtract the two. What the receiver added is gone, whatever its temperature.")]
+    acts = [(0.0, "The far station's carrier arrives. Its phase is its time, plus the receiver's own delay."),
+            (3.6, "For a moment the card switches in a tone of its own instead, timed by its own clock."),
+            (7.6, "Then the receiver warms by 10 °C. Its delay grows: every reading comes out later."),
+            (11.6, "Did the far clock move, or did my receiver? From these readings, nobody can tell."),
+            (14.8, "So: the tone again. It takes the same path, and comes out late by the same amount."),
+            (19.0, "Subtract the two. What the receiver's radio part added is gone, however warm it is.")]
     yw = 63.0
     ax.plot([19.0, 118.0], [yw, yw], color=fs.INK, lw=2.5, zorder=2)
     ax.plot([13.0, 16.0, 19.0], [yw + 6.0, yw, yw + 6.0], color=fs.INK, lw=2.5, zorder=3), ax.plot([16.0, 16.0, 19.0], [yw + 6.0, yw, yw], color=fs.INK, lw=2.5, zorder=3)
@@ -2311,8 +2316,8 @@ def selfcal(frames=None):
     label(ax, 81, yw + 4.0, "the receiver", weight="bold")
     temp = label(ax, 81, yw - 4.2, "", size=T_NOTE)
     ax.add_patch(FancyBboxPatch((118, yw - 7), 34, 14, boxstyle="round,pad=0,rounding_size=1.6", fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.0, zorder=4))
-    label(ax, 135, yw + 2.4, "the time stamp", weight="bold")
-    label(ax, 135, yw - 2.8, "by the station clock", size=T_NOTE)
+    label(ax, 135, yw + 2.4, "the phase", weight="bold")
+    label(ax, 135, yw - 2.8, "read by the station clock", size=T_NOTE)
     ax.add_patch(FancyBboxPatch((8, yw - 19.5), 38, 9.0, boxstyle="round,pad=0,rounding_size=1.6", fc=fs.AQUA_WASH, ec=fs.AQUA, lw=2.0, zorder=4))
     label(ax, 27, yw - 15.0, "a tone, from the station clock", size=T_NOTE)
     ax.plot([46.0, 53.0, 53.0], [yw - 15.0, yw - 15.0, yw - 6.2], color=fs.AQUA, lw=2.5, zorder=3)
@@ -2322,32 +2327,32 @@ def selfcal(frames=None):
     tn = [ax.plot([], [], "o", ms=15, mfc=fs.AQUA, mec=fs.SURFACE, mew=2.0, zorder=7)[0] for _ in range(4)]
     # the stamps
     x0, x1, y0, uy = 24.0, 104.0, 20.6, 1.42
-    T0, T1 = 0.0, 23.5
+    T0, T1 = 0.0, 24.0
     X, Y = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0), lambda v: y0 + uy * v           # noqa: E731
     ax.plot([x0, x0, x1], [Y(12.0), Y(-1.5), Y(-1.5)], color=fs.AXIS, lw=1.5, zorder=1)
     for v in (0, 5, 10):
         ax.plot([x0 - 1.0, x0], [Y(v)] * 2, color=fs.AXIS, lw=1.5, zorder=1)
         label(ax, x0 - 1.8, Y(v), "%d ps" % v, size=T_NOTE, ha="right", color=fs.INK2)
-    label(ax, x0 - 9.0, Y(12.0) + 1.9, "stamped later than at the start", size=T_NOTE, ha="left", color=fs.INK2)
+    label(ax, x0 - 9.0, Y(12.0) + 1.9, "later than at the start", size=T_NOTE, ha="left", color=fs.INK2)
     label(ax, x1, Y(-1.5) - 2.6, "time", size=T_NOTE, ha="right", color=fs.INK2)
     pm, = ax.plot([], [], "o", ms=9, mfc=fs.ORANGE, mec="none", zorder=4)
     pt, = ax.plot([], [], "o", ms=15, mfc="none", mec=fs.AQUA, mew=3.0, zorder=5)
-    pd, = ax.plot([], [], color=fs.INK, lw=4.0, zorder=6, solid_capstyle="round")
-    pm_txt = label(ax, X(6.2), Y(9.6), "the marks", size=T_NOTE, ha="right")
-    pt_txt = label(ax, X(14.6), Y(6.6), "the tone", size=T_NOTE, ha="left")
-    pd_txt = label(ax, X(18.4), Y(1.9), "marks less tone", size=T_NOTE, ha="right", weight="bold")
+    pd = [ax.plot([], [], color=fs.INK, lw=4.0, zorder=6, solid_capstyle="round")[0] for _ in range(2)]
+    pm_txt = label(ax, X(9.6), Y(9.8), "the carrier", size=T_NOTE, ha="right")
+    pt_txt = label(ax, X(16.9), Y(6.9), "the tone", size=T_NOTE)
+    pd_txt = label(ax, X(23.7), Y(2.0), "carrier less tone: no change", size=T_NOTE, ha="right", weight="bold")
     # the tone's phase
     dx, dy, r = 134.0, 33.0, 9.5
-    dial = [ax.add_patch(Circle((dx, dy), r, fc=fs.SURFACE, ec=fs.AXIS, lw=2.0, zorder=2)), ax.plot([dx, dx + r], [dy, dy], color=fs.INK2, lw=2.0, ls=(0, (4, 3)), zorder=3)[0]]
+    dial = [ax.add_patch(Circle((dx, dy), r, fc=fs.SURFACE, ec=fs.AXIS, lw=2.0, zorder=2)), ax.plot([dx, dx + r], [dy, dy], color=fs.INK2, lw=2.0, ls=(0, (4, 3)), zorder=3)[0], label(ax, dx + r + 1.2, dy, "at 40 °C", size=T_NOTE, ha="left", color=fs.INK2)]
     hand, = ax.plot([], [], color=fs.AQUA, lw=5.0, zorder=5, solid_capstyle="round")
     d_txt = label(ax, dx, dy - r - 3.6, "", size=T_NOTE)
-    dial += [label(ax, dx, dy + r + 3.0, "the tone, 5.25 GHz", size=T_NOTE)]
-    c.footer("Drawn at 1 ps for each °C; the estimate is 0.5 to 1.5. The tone's own timing moves 0.025 ps for each °C (data sheet).")
-    warm = lambda t: dT * ramp(t, 3.8, 3.6)                              # noqa: E731
+    dial += [label(ax, dx, dy + r + 3.0, "the tone's phase, 5.25 GHz", size=T_NOTE)]
+    c.footer("Drawn at 1 ps for each °C; the estimate is 0.5 to 1.5. What follows the demodulator is not in it: the marks need the loop through both.")
+    warm = lambda t: dT * ramp(t, 7.8, 3.4)                              # noqa: E731
     rng = np.random.default_rng(3)
-    tm = np.arange(0.9, 23.3, 0.42)
+    tm = np.arange(0.9, 23.8, 0.42)
     nm = 0.28 * rng.standard_normal(len(tm))
-    tt = np.array([12.9, 13.7, 14.5, 15.3, 16.1, 16.9, 17.7, 18.5, 19.3, 20.1, 20.9, 21.7, 22.5])
+    tt = np.array([5.3, 6.1, 6.9, 16.1, 16.9, 17.7, 18.5])
 
     def pulses(objs, t, t0, t1, xs, yoff):
         """dots going down the wire: slower in the warm receiver"""
@@ -2362,28 +2367,29 @@ def selfcal(frames=None):
 
     def draw(t):
         d = warm(t)
-        k = ramp(t, 3.8, 3.6)
+        k = ramp(t, 7.8, 3.4)
         rec.set_facecolor(tuple(np.array(plt.matplotlib.colors.to_rgb(fs.PANEL)) * (1 - k) + np.array(plt.matplotlib.colors.to_rgb(fs.ORANGE_WASH)) * k))
         temp.set_text("%.0f °C" % (40 + d))
-        inj = 11.6 <= t < 18.6
+        inj = 3.8 <= t < 7.0 or 15.0 <= t < 18.6
         sw.set_data([53.0, 53.0] if inj else [53.0, 57.0], [yw - 6.2, yw] if inj else [yw - 6.2, yw - 1.4])
-        pulses(mk, t, 0.2, 11.0, 20.0, 0.0) if t < 13.4 else pulses(mk, t, 18.9, 99.0, 20.0, 0.0)
-        pulses(tn, t, 11.7, 18.4, 53.0, 0.0)
-        on = [(a, b) for a, b in zip(tm, nm) if a <= t and not 12.4 < a < 19.2]
+        first = t < 9.0
+        pulses(mk, t, *((0.2, 3.4) if t < 5.8 else (7.2, 14.6) if t < 17.0 else (18.9, 99.0)), 20.0, 0.0)
+        pulses(tn, t, *((3.9, 6.8) if t < 12.0 else (15.1, 18.4)), 53.0, 0.0)
+        on = [(a, b) for a, b in zip(tm, nm) if a <= t and not 4.9 < a < 7.7 and not 15.6 < a < 19.2]
         pm.set_data([X(a) for a, _ in on], [Y(warm(a) * per + b) for a, b in on])
-        ot = [a for a in tt if a <= min(t, 19.0)]
+        ot = [a for a in tt if a <= t]
         pt.set_data([X(a) for a in ot], [Y(warm(a) * per) for a in ot])
-        pm_txt.set_alpha(ramp(t, 5.4, 0.5)), pt_txt.set_alpha(ramp(t, 13.2, 0.5))
-        e = ramp(t, 19.0, 1.6)
-        pd.set_data([X(T1 - (T1 - 0.9) * e), X(T1 - 0.3)] if e > 0 else [], [Y(0)] * 2 if e > 0 else [])
-        pd_txt.set_alpha(ramp(t, 20.2, 0.5))
-        a = ramp(t, 11.6, 0.6)
+        pm_txt.set_alpha(ramp(t, 9.8, 0.5)), pt_txt.set_alpha(ramp(t, 16.6, 0.5))
+        for o, (a0, a1), e in zip(pd, ((3.9, 7.9), (15.2, 23.7)), (ramp(t, 19.3, 0.6), ramp(t, 19.9, 1.0))):
+            o.set_data([X(a0), X(a0 + (a1 - a0) * e)] if e > 0 else [], [Y(0)] * 2 if e > 0 else [])
+        pd_txt.set_alpha(ramp(t, 20.6, 0.5))
+        a = ramp(t, 4.4, 0.6)
         for o in dial:
             o.set_alpha(a)
-        turn = d * per * deg * ramp(t, 13.4, 2.0)
+        turn = 0.0 if first else dT * per * deg * ramp(t, 15.8, 1.6)
         th = -math.radians(turn)
         hand.set_data([dx, dx + r * math.cos(th)], [dy, dy + r * math.sin(th)]), hand.set_alpha(a)
-        d_txt.set_text("" if t < 15.2 else "19° behind: 10 ps late"), d_txt.set_alpha(ramp(t, 15.2, 0.5))
+        d_txt.set_text("" if t < 17.4 else "19° behind: 10 ps late"), d_txt.set_alpha(ramp(t, 17.4, 0.5))
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -2536,12 +2542,12 @@ def eye(frames=None):
     pile = [ax.plot([], [], color=fs.BLUE, lw=1.6, zorder=4)[0] for _ in range(n - 2)]
     ths = [ax.plot([ex0 - 1.5, ex1 + 1.5], [ey + eu * (v + 0.5)] * 2, color=fs.ORANGE, lw=2.4, ls=(0, (5, 3)), zorder=6)[0] for v in (0, 1)]
     t_txt = [label(ax, ex1 + 3.0, ey + eu * (v + 0.5), "a threshold", size=T_NOTE, ha="left") for v in (0, 1)]
-    holes = [Polygon([(ex0 + 18.0 + 18.0 * (1 - math.cos(a)), ey + eu * (v + 0.5) + 3.7 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], closed=True, fc=fs.AQUA, ec="none", alpha=0.0, zorder=3) for v in (0, 1)]
+    holes = [Polygon([(ex0 + 18.0 + 5.0 + 13.0 * (1 - math.cos(a)), ey + eu * (v + 0.5) + 3.7 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], closed=True, fc=fs.AQUA, ec="none", alpha=0.0, zorder=3) for v in (0, 1)]
     for h in holes:
         ax.add_patch(h)
     ax.annotate("", (ex1, 16.0), (ex0, 16.0), arrowprops=dict(arrowstyle="<|-|>", color=fs.INK2, lw=1.5, mutation_scale=13), zorder=2)
     label(ax, ex1 + 3.0, 16.0, "two messages long", size=T_NOTE, ha="left", color=fs.INK2)
-    c.footer("A toy signal. On this card a message lasts 20 ns and each axis has three or five levels; its own eye, simulated, is the slide after this one.")
+    c.footer("A toy signal. On this card a message lasts 20 ns and each axis has three or five levels; the next slide shows its own signal.")
 
     def draw(t):
         loud = 0.045 + 0.155 * ramp(t, 14.2, 2.2) - 0.15 * ramp(t, 18.4, 1.2)
@@ -2584,7 +2590,7 @@ def fringe(frames=None):
     acts = [(0.0, "A star's wave reaches one dish first, and the other after an extra stretch of path."),
             (5.0, "Multiply the two signals and average: in step gives plus, out of step gives minus."),
             (10.4, "The Earth turns, the extra path shrinks, and the product rises and falls: fringes."),
-            (16.4, "Now one station's clock slips. The fringes shift, just as if the star had moved."),
+            (16.4, "Now the clock at dish 1 slips. The fringes shift, just as if the star had moved."),
             (21.0, "At 5.8 GHz a slip of 1 ps turns the fringe by 2°. So the dishes have to share time.")]
     d1, d2, lam = np.array([22.0, 25.5]), np.array([66.0, 25.5]), 4.6
     B = d2[0] - d1[0]
@@ -2611,6 +2617,7 @@ def fringe(frames=None):
     # the two signals
     gx0, gx1, gy = 97.0, 152.0, 61.0
     label(ax, gx0, 73.0, "what the two dishes hear", ha="left", weight="bold")
+    label(ax, gx0, 69.3, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, gx1, 69.3, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
     ax.plot([gx0, gx1], [gy, gy], color=fs.GRID, lw=1.5, zorder=1)
     w1, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=4)
     w2, = ax.plot([], [], color=fs.AQUA, lw=3.2, zorder=5)
@@ -2665,7 +2672,7 @@ def fringe(frames=None):
             pts = [d + w * x + u * (2.6 * x * x - 1.6) for x in np.linspace(-1, 1, 21)]
             bowl.set_xy(pts)
         for k_, (d, h) in enumerate(hands):
-            a = 2 * math.pi * (0.04 * t + (off * 0.55 if k_ else 0.0))
+            a = 2 * math.pi * (0.04 * t + (0.0 if k_ else off * 0.55))    # dish 1's clock gains: it writes each crest later, and dish 2's lead grows
             h.set_data([d[0] + 8.0, d[0] + 8.0 + 1.9 * math.sin(a)], [21.6, 21.6 + 1.9 * math.cos(a)])
         # the signals as each station writes them down by its own clock
         xs = np.linspace(0, 1, 400)
@@ -2691,20 +2698,20 @@ def fringe(frames=None):
 
 def budget(frames=None):
     """Follow the power across the link, in decibels: a waterfall from the transmitter to the receiver's noise. The numbers are the README's link
-    budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 3 dB of board and cable, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
+    budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 4 dB allowed for cables, pointing and connectors, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
     lam = 299792458.0 / 5.8e9
     air = 20 * math.log10(4 * math.pi * 1000.0 / lam)
     floor = -174 + 10 * math.log10(200e6) + 3.0
-    lost = 20 + 24 - air + 24 - floor - 45.0                              # what is left for the board and the cables when 45 dB remain
-    assert 107.6 < air < 107.8 and -88.1 < floor < -87.9 and 2.5 < lost < 3.6 and 5.5e10 < 10 ** (air / 10) < 6.5e10
+    lost, snr = 4.0, 20 + 24 - air + 24 - floor - 4.0
+    assert 107.6 < air < 107.8 and -88.1 < floor < -87.9 and 44.2 < snr < 44.4 and 5.5e10 < 10 ** (air / 10) < 6.5e10
     c = Clip("budget", "Follow the power: one part in 60 billion is enough",
              "In decibels a chain of multiplications is a staircase: ten times more is up 10, a tenth is down 10.", 27.0, evidence="estimated", still=19.5)
     ax = c.ax
     acts = [(0.0, "The transmitter sends 100 milliwatts. Its name in decibels is +20 dBm."),
             (4.0, "A dish aims it: along the beam the wave is 250 times stronger. Times 250 is up 24."),
             (8.0, "Then 1 km of air. The wave spreads, and one part in 60 billion is left: down 108."),
-            (12.4, "The other dish gathers, up 24. Cables and board take 3. What arrives is 50 nanowatts."),
-            (17.0, "The receiver's noise lies 45 lower. The 3 \u00d7 3 grid needs 32 of that; 6 are held back."),
+            (12.4, "The other dish gathers, up 24. Cables and pointing take 4. What arrives is 40 nanowatts."),
+            (17.0, "The receiver's noise lies 44 lower. The 3 \u00d7 3 grid needs 32 of that; 6 are held back."),
             (22.0, "Twice as far costs 6 more, and then nothing is left over. So the reach is 2 km.")]
     x0, y0, k = 30.0, 18.0, 0.352                                         # the slide's x of the first bar; y of -100 dBm; units a dB
     Y = lambda d: y0 + k * (d + 100.0)                                    # noqa: E731
@@ -2713,8 +2720,8 @@ def budget(frames=None):
         label(ax, x0 - 4.0, Y(d), w, size=T_NOTE, ha="right", color=fs.INK2)
     label(ax, LEFT, 73.5, "power", ha="left", weight="bold")
     lev = [None, 20.0, 44.0, 44.0 - air, 68.0 - air, 68.0 - air - lost]
-    names = ["transmitter", "dish", "1 km of air", "dish", "board"]
-    says = ["+20 dBm", "+24", "\u2212108", "+24", "\u22123"]
+    names = ["transmitter", "dish", "1 km of air", "dish", "cables"]
+    says = ["+20 dBm", "+24", "\u2212108", "+24", "\u22124"]
     t_on = [0.5, 4.4, 8.4, 12.8, 14.6]
     pitch, wide = 17.0, 10.0
     bars, joins, txt, nm = [], [], [], []
@@ -2732,11 +2739,11 @@ def budget(frames=None):
     ax.add_patch(band)
     n_txt = label(ax, (nx0 + nx1) / 2, 14.4, "the receiver's noise", size=T_NOTE, color=fs.INK2)
     parts = []
-    for a, b, col, word in ((0.0, 32.1, "#bcd9fb", "32 needed"), (32.1, 38.1, "#f9cdb4", "6 held back"), (38.1, 45.0, "#b4e8dc", "7 to spare")):
+    for a, b, col, word in ((0.0, 32.1, "#bcd9fb", "32 needed"), (32.1, 38.1, "#f9cdb4", "6 held back"), (38.1, snr, "#b4e8dc", "6 to spare")):
         r = Rectangle((nx0 + 2.0, Y(floor + a)), 8.0, k * (b - a), fc=col, ec=fs.SURFACE, lw=1.5, zorder=4)
         ax.add_patch(r)
-        parts.append((r, label(ax, nx0 + 12.0, Y(floor + (a + b) / 2) + {"6": -0.5, "7": 0.15}.get(word[0], 0.0), word, size=T_NOTE, ha="left"), a, b))
-    c.footer("Free space, 5.8 GHz, two 24 dBi dishes, noise in 200 MHz with a 3 dB noise figure. Computed, not measured.")
+        parts.append((r, label(ax, nx0 + 12.0, Y(floor + (a + b) / 2) + {"6": -0.5, "7": 0.15}.get(word[0] if a < 38 else "7", 0.0), word, size=T_NOTE, ha="left"), a, b))
+    c.footer("Free space, 5.8 GHz, two 24 dBi dishes, 200 MHz, 3 dB noise figure; 4 dB allowed for cables, pointing and connectors.")
 
     def draw(t):
         far = 20 * math.log10(2.0) * ramp(t, 22.4, 1.6)                   # the second kilometre
@@ -2764,12 +2771,12 @@ def budget(frames=None):
         xb = x0 + pitch * 4 + wide
         here.set_data([xb, xb + (nx0 + 11.0 - xb) * q], [Y(L[4])] * 2), here.set_visible(q > 0)
         h_txt.set_position((nx0 + 12.0, Y(L[4]) + 2.9)), h_txt.set_alpha(ramp(t, 16.2, 0.4))
-        h_txt.set_text("%.0f nW arrive" % (10 ** (L[4] / 10) * 1e6 if far > 0.3 else 50))
+        h_txt.set_text("%.0f nW arrive" % (10 ** (L[4] / 10) * 1e6 if far > 0.3 else 40))
         o = ramp(t, 17.2, 0.6)
         band.set_alpha(0.55 * o), n_txt.set_alpha(o)
         for i, (r, tx, a, b) in enumerate(parts):
             o = ramp(t, 17.8 + 1.1 * i, 0.5)
-            top = min(b, 45.0 - far)
+            top = min(b, snr - far)
             h = max(0.0, top - a)
             r.set_height(k * h), r.set_alpha(o)
             tx.set_alpha(o * (1.0 if i < 2 else 1.0 - ramp(t, 22.4, 0.6)))

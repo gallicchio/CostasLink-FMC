@@ -2,14 +2,14 @@
 
 Two verifiers can time a prover's answer only as well as their two clocks agree. The same radio link that carries
 the challenges can compare the clocks, and rev C of this board was drawn to do that well. Radio astronomers will
-know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
-in VLBI.
+know the method: it is two-way time transfer, with a group delay (when a mark arrives) to find the cycle and
+a phase delay (where the carrier's wave stands) to read it, as in VLBI.
 
 It needs nothing from Tutorial 1 but the idea of a carrier. Ten animations and twelve slides: why stations share
 time, four steps of the method, which any pair of radios could use, and eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
-One thing here is measured: the FPGA's time stamper.
+One thing on this card is measured: the FPGA's time stamper.
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md). After:
@@ -80,7 +80,7 @@ enlarged.
 ![Three rulers on one time axis: GPS, the marks, the carrier's phase](img/t2_02_rulers.png)
 
 No one ruler is both long and fine. The carrier's phase reads to a fraction of a picosecond but repeats every
-190 ps: it cannot say which cycle. The marks read to about 20 ps and repeat every 10 µs. A 1 pps from GPS reads to
+190 ps: it cannot say which cycle. The marks read to about 20 ps and repeat every 10 µs. One pulse a second from GPS (1 pps) reads to
 10 or 20 ns and repeats every second.
 
 So each ruler names the tick of the next finer one, and to do that it must read to better than half of that tick. In
@@ -105,7 +105,7 @@ what does not average.
 ![The clock comparison's error against averaging time, with what does not average](img/t2_precision_vs_averaging.png)
 
 One mark is good to 17 ps across a room (simulated, the idle 38 dB over the noise). At 100 000 marks a second each way
-their average is under 2 ps after a millisecond and 0.06 ps after a second. The carrier's phase is finer still from
+their average is under 2 ps after a millisecond and 0.05 ps after a second. The carrier's phase is finer still from
 the start.
 
 So noise is not what limits a link like this. What limits it does not average: reflections that differ between the
@@ -129,7 +129,7 @@ reflections included.
 
 What is left is each card's own transmitter delay less its own receiver delay, T − R, at A and at B. No link can
 cancel those: they are inside the cards, before the paths join. So each card must measure its own T and R. One more
-thing stays: an echo on a station's own antenna cable, about 1 ps on the carrier and fixed, which is why the
+thing stays: an echo on a station's own antenna cable, about 1 ps on the carrier and 20 ps on the marks. It is fixed, which is why the
 calibration is done with the antennas connected (computed, [`sim/twtt/revc`](../../sim/twtt/revc/NOTES.md)).
 
 ---
@@ -206,14 +206,18 @@ After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a 
 
 [MP4 for a slide](anim/selfcal.mp4) · [still](anim/selfcal.png)
 
-A stamp says when the mark reached the FPGA, not when it reached the antenna. Between the two lies the receiver, and
-its delay moves with temperature: by 0.5 to 1.5 ps for each °C (estimated). A card that warms by 10 °C would
+The carrier's phase is read at the end of the receiver, not at the antenna. Between the two lies the receiver's delay,
+and it moves with temperature: by 0.5 to 1.5 ps for each °C (estimated). A card that warms by 10 °C would
 report that the other clock has moved, when only its own amplifiers have.
 
 The cure is an old one from radio astronomy, where a calibration tone is fed into the receiver at the telescope. Send
 something whose time you know down the same path as the thing you want to know. Here it is a tone made from the
-station clock. It enters where the marks enter and suffers what they suffer. At 5.25 GHz a delay of 1 ps turns its
-phase by 1.9°, which is easy to read. Subtract it, and the receiver's own delay is gone, whatever the temperature.
+station clock. It lies exactly on the carrier, enters where the carrier enters, and suffers what it suffers. At 5.25 GHz a delay of 1 ps turns its
+phase by 1.9°, which is easy to read. Subtract it, and what the receiver's radio part added is gone, whatever the temperature.
+
+The tone has a limit. After the demodulator it is a steady level, and a steady level cannot show that the
+comparators and the FPGA behind it have become slower. Those delay the marks, not the carrier's phase. The marks have
+only to pick the right cycle, 95 ps either way, so a few picoseconds there do no harm; the third loop below shows them.
 
 ![The three calibration loops on the board](img/t2_05_selfcal.png)
 
@@ -221,7 +225,7 @@ On the board there are three such loops, for the two delays that no link cancels
 
 1. **The receiver's delay.** A fast gate chops the 250 MHz clock into 50 ps edges, which makes a comb with a line
    every 250 MHz. Two of its lines fall exactly on the two carriers. Fed into the receiver's input, a line is a tone
-   whose phase the FPGA reads through the whole receive chain.
+   whose phase the FPGA reads through the receiver's radio part.
 2. **The transmitter's delay.** A mixer at the antenna jack multiplies a sample of what the transmitter sends with
    the same comb line. Its output is slow and is read by a slow converter.
 3. **Both together**, at the link's own speed: the transmitter switched into the receiver. This loop needs no new
@@ -274,9 +278,9 @@ radio.
 ![One exchange over 1 km, to scale, and the turn enlarged](img/t2_tdd_slots.png)
 
 One antenna and one carrier means the stations take turns. Drawn to scale for 1 km and 20 µs slots: A sends while B
-listens, then B sends. Each turn costs the flight time, 3.3 µs, in which nobody's signal is arriving, and 0.27 µs
+listens, then B sends. Each turn costs the flight time, 3.3 µs, in which nobody is sending, and 0.27 µs
 for the switch and the modulator to settle. The rest of the time carries data and marks. The transmit/receive
-switch is on the board, on its own three jacks, outside the fast path.
+(T/R) switch is on the board, on its own three jacks, outside the fast path.
 
 ### 11. With one antenna and one carrier, calibration sets the limit
 
@@ -285,16 +289,17 @@ switch is on the board, on its own three jacks, outside the fast path.
 The budget, on a logarithmic scale. The two top rows are the reflections that two carriers and two antennas would
 leave, 5 to 15 ps indoors and 50 to 200 ps outdoors; they cancel when both directions share one antenna and one
 carrier. What stays then is the calibration of the two cards against each other, done once, side by side: 5 to
-15 ps (estimated). Below it, each card's temperature, 0.5 to 1.5 ps for each °C, which the loops of slide 8 are
-there to follow. What averages is smaller still: the time stamper's
-5 ps is for one edge, and there are 100 000 a second.
+15 ps (estimated). Below it, each card's temperature, 0.5 to 1.5 ps for each °C, which the loops of section 8 are
+there to follow, and what leaks past the switch from the card's own transmitter while it listens: up to 5 ps at 1 km if
+nothing is done about it (a guess), less if the card measures it during the flight time and subtracts it. What averages
+is smaller still: the time stamper's 5 ps is for one edge, and there are tens of thousands a second.
 
 ### 12. On paper, level with the best radio links
 
 ![Published time-transfer links and this pair of cards' prediction](img/t2_state_of_art.png)
 
-Published links, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from GPS
-common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.06 ps of noise
+Published links and one cable test of ours, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from GPS
+common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.1 ps of noise or less
 and 5 to 15 ps of error, level with the best radio links. It is a prediction: the hatched bar is the only one on the
 slide for something not yet built.
 

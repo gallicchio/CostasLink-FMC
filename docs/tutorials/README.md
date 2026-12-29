@@ -48,7 +48,7 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 | | |
 |---|---|
 | 14. ▶ The pattern of comparators is the message<br>[![The pattern of comparators is the message](anim/windows.png)](anim/windows.gif)<br>[MP4](anim/windows.mp4) · [GIF](anim/windows.gif) · [still](anim/windows.png) | 15. ▶ How an eye diagram is made, and what closes it<br>[![How an eye diagram is made, and what closes it](anim/eye.png)](anim/eye.gif)<br>[MP4](anim/eye.mp4) · [GIF](anim/eye.gif) · [still](anim/eye.png) |
-| 16. Each axis crosses its threshold once, 4 ns after the edge<br>[![Each axis crosses its threshold once, 4 ns after the edge](img/t1_eye.png)](img/t1_eye.png)<br>[PNG](img/t1_eye.png) · [SVG](img/t1_eye.svg) | 17. ▶ A sampler waits for its clock; a comparator does not<br>[![A sampler waits for its clock; a comparator does not](anim/clockless.png)](anim/clockless.gif)<br>[MP4](anim/clockless.mp4) · [GIF](anim/clockless.gif) · [still](anim/clockless.png) |
+| 16. On its way out each axis crosses its threshold once, at 4 ns<br>[![On its way out each axis crosses its threshold once, at 4 ns](img/t1_eye.png)](img/t1_eye.png)<br>[PNG](img/t1_eye.png) · [SVG](img/t1_eye.svg) | 17. ▶ A sampler waits for its clock; a comparator does not<br>[![A sampler waits for its clock; a comparator does not](anim/clockless.png)](anim/clockless.gif)<br>[MP4](anim/clockless.mp4) · [GIF](anim/clockless.gif) · [still](anim/clockless.png) |
 | 18. No clock in the answer's path<br>[![No clock in the answer's path](img/t1_03_clockless.png)](img/t1_03_clockless.png)<br>[PNG](img/t1_03_clockless.png) · [SVG](img/t1_03_clockless.svg) | 19. ▶ Inside the FPGA: a table, not a program<br>[![Inside the FPGA: a table, not a program](anim/table.png)](anim/table.gif)<br>[MP4](anim/table.mp4) · [GIF](anim/table.gif) · [still](anim/table.png) |
 
 **This board**
@@ -67,7 +67,7 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 
 [The tutorial](2_sharing_time_across_the_link.md)
 
-**None**
+**Why stations share time**
 
 | | |
 |---|---|

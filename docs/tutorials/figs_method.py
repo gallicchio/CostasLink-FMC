@@ -332,7 +332,7 @@ def t2_01_twoway():
     fs.text(ax, bx + 1.0, 26.0, "Cancels: all that both trips share.", size=fs.T_SMALL, ha="left", weight="bold")
     fs.text(ax, bx + 1.0, 21.6, "The air, a swaying mast, the distance.", size=fs.T_MIN, ha="left", color=fs.INK2)
     fs.text(ax, bx + 1.0, 14.6, "Stays: what delays one trip only.", size=fs.T_SMALL, ha="left", weight="bold")
-    fs.text(ax, bx + 1.0, 10.2, "Reflections, and each card's own delays.", size=fs.T_MIN, ha="left", color=fs.INK2)
+    fs.text(ax, bx + 1.0, 9.2, "Each card's own delays. Reflections too, if each\nway has its own carrier.", size=fs.T_MIN, ha="left", color=fs.INK2)
     fs.footer(fig, "docs/TIME_TRANSFER.md section 2. 10 ps between two verifiers is 1.5 mm of position.")
     fs.save(fig, "t2_01_twoway")
 
@@ -343,9 +343,9 @@ def t2_02_rulers():
     fig, ax = fs.chart("Three rulers: each tells the next which tick",
                        "A ruler repeats, so a coarser one must name the tick, to within half of it.",
                        evidence="estimated", rect=(0.20, 0.17, 0.75, 0.60))
-    rows = [("1 pps from GPS", 15e3, 1e12, "reads to 10 to 20 ns, repeats every second", fs.SERIES[2]),
+    rows = [("1 pps from GPS", 15e3, 1e12, "reads to 10 to 20 ns, repeats every second", fs.SERIES[0]),
             ("marks on the radio", 20.0, 1e7, "one mark reads to about 20 ps; they repeat every 10 µs", fs.SERIES[1]),
-            ("the carrier's phase", 0.25, 190.5, "reads to 0.1 to 0.4 ps, repeats every 190 ps (5.25 GHz)", fs.SERIES[0])]
+            ("the carrier's phase", 0.25, 190.5, "reads to 0.1 to 0.4 ps, repeats every 190 ps (5.25 GHz)", fs.SERIES[2])]
     for i, (name, res, rep, a, col) in enumerate(rows):
         y = 2 - i
         ax.plot([res, rep], [y, y], color=col, lw=14, solid_capstyle="butt", zorder=3)
@@ -444,7 +444,7 @@ def t1_06_lock():
             ax.plot([cx - i * s], [cy + q * s], "o", ms=9, color=fs.GRID, mec=fs.AXIS, mew=1.0, zorder=2)
     fs.dot(ax, cx + s, cy, fs.BLUE, size=16)
     ax.plot([cx + s], [cy], "o", ms=24, mfc="none", mec=fs.INK, mew=2.2, zorder=6)
-    ax.annotate("the average: the idle,\non +I", (cx + s + 1.6, cy + 1.6), (cx + 1.9 * s, cy + 2.3 * s), fontsize=fs.T_MIN, color=fs.INK,
+    ax.annotate("the average: the idle,\non +I", (cx + s + 0.7, cy + 2.4), (cx + 1.9 * s, cy + 2.3 * s), fontsize=fs.T_MIN, color=fs.INK,
                 ha="left", va="center", linespacing=1.2, arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.2))
     fs.text(ax, cx - 1.9 * s, cy + 2.3 * s, "turned half way round:\nthe average is on −I", size=fs.T_MIN, color=fs.INK2,
             linespacing=1.2)
