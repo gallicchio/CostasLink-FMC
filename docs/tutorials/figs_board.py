@@ -236,7 +236,234 @@ def t2_06_stamper():
     return fig
 
 
-ALL = [t1_07_board, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper]
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_01_ladder():
+    """The models the design went through, coarse to fine, and one thing each caught. Each row's source is named in
+    docs/tutorials/3_concept_to_copper.md."""
+    fig, ax = fs.canvas("Six models, each catching what the last could not",
+                        "From the idea down to the copper, before a board is ordered.", evidence="simulated")
+    rows = [
+        ("The idea", "timing and noise of the decision", "The grids need 32 and 36 dB of signal to noise",
+         "the documents said 30 and 34; the 5 x 5 grid also needs a settle delay"),
+        ("The circuit", "levels, noise, part tolerances", "Every comparator must be trimmed by itself",
+         "the legs' common level differs by 21 mV from board to board"),
+        ("The whole board", "every chip a model; the real gateware", "The bring-up program runs before a board exists",
+         "42 tests; it stops on 1478 of 2045 faults planted in the wiring"),
+        ("The copper as laid", "makers' measured parts on the routed lines", "32 dB of receive gain, 34 dB of transmit",
+         "within 1.5 dB of the makers' own circuits, across 4.9 to 6 GHz"),
+        ("The field, in 3D", "the jack, the lines, the switch, solved in full", "An end launch replaces the through-hole jack",
+         "29 dB of return loss, where rev A's kind of jack reflects half the power"),
+        ("Heat", "the board as a plate, part by part", "The fan must blow across the card",
+         "the power amplifier stands at a missing corner of the T-shaped board"),
+    ]
+    y, pitch, h = 62.5, 9.6, 7.8
+    fs.text(ax, 10.5, 73.2, "the model", size=fs.T_MIN, color=fs.INK2, ha="left")
+    fs.text(ax, 66, 73.2, "what it caught", size=fs.T_MIN, color=fs.INK2, ha="left")
+    for i, (name, what, found, detail) in enumerate(rows):
+        yy = y - i * pitch
+        fs.box(ax, 8, yy, 52, h, None, None, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=1.4, r=1.2)
+        fs.text(ax, 10.5, yy + h * 0.66, name, size=fs.T_SMALL, weight="bold", ha="left")
+        fs.text(ax, 10.5, yy + h * 0.27, what, size=fs.T_MIN, color=fs.INK2, ha="left")
+        fs.arrow(ax, (60, yy + h / 2), (64.5, yy + h / 2), color=fs.INK2, lw=2.0, head=11)
+        fs.text(ax, 66, yy + h * 0.66, found, size=fs.T_SMALL, weight="bold", ha="left")
+        fs.text(ax, 66, yy + h * 0.27, detail, size=fs.T_MIN, color=fs.INK2, ha="left")
+    ax.annotate("", (4.2, y - 5 * pitch + 0.5), (4.2, y + h - 0.5), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.8))
+    fs.text(ax, 2.4, y - 2.5 * pitch + h / 2, "finer", size=fs.T_MIN, color=fs.INK2, rotation=90)
+    fs.footer(fig, "sim/concept, sim/circuit, gateware/bringup/tb, sim/aslaid, sim/field and sim/launch, sim/thermal.py. The bench comes next.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_02_faults():
+    """The planted-fault sweep of the simulated rev C board (gateware/bringup/tb/test_faults.py, 2026-12-26): where
+    2045 single wiring faults end up. gateware/bringup/README.md, 'What it cannot show'."""
+    parts = [(1478, "the bring-up program stops", fs.BLUE), (41, "only the simulator complains", fs.BLUE_RAMP[1]),
+             (429, "not seen, for a written reason", fs.AXIS), (97, "not seen, reason unknown", fs.ORANGE)]
+    tot = sum(p[0] for p in parts)
+    fig, ax = fs.canvas("A wrong board is caught in seven cases of ten",
+                        "%d wiring faults planted one at a time in the simulated board, the bring-up program run on each" % tot,
+                        evidence="simulated")
+    from matplotlib.patches import Rectangle
+    x0, w, yb, hb = 10.0, 140.0, 44.0, 13.0
+    x = x0
+    for i, (n, name, col) in enumerate(parts):
+        ww = w * n / tot
+        ax.add_patch(Rectangle((x + 0.25, yb), ww - 0.5, hb, fc=col, ec="none", zorder=3))
+        cx = x + ww / 2
+        if ww > 24:
+            fs.text(ax, cx, yb + hb + 8.2, "%d" % n, size=30, weight="bold")
+            fs.text(ax, cx, yb + hb + 3.2, name, size=fs.T_SMALL)
+        else:                                        # a narrow piece: its label below, on a leader
+            lx = {1: x0 + 0.62 * w, 3: x0 + 0.915 * w}[i]
+            ax.plot([cx, cx, lx], [yb, yb - 5.5, yb - 5.5], color=fs.INK2, lw=1.2, zorder=2)
+            yy = yb - 7.2
+            fs.text(ax, lx, yy - 3.0, "%d" % n, size=24, weight="bold")
+            fs.text(ax, lx, yy - 7.6, name, size=fs.T_SMALL)
+        x += ww
+    fs.text(ax, 10, 15.6, "One fault at a time: a pin open, two neighbouring pins exchanged, a line stuck, a resistor doubled or missing.", size=fs.T_SMALL, color=fs.INK2, ha="left")
+    fs.text(ax, 10, 11.2, "The written reasons: mostly pull-downs that count only before the program's first word, and supply pins with a twin.", size=fs.T_SMALL, color=fs.INK2, ha="left")
+    fs.footer(fig, "gateware/bringup/tb/test_faults.py on rev C, 2026-12-26. The models and the program share one author and the same data sheets.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_03_pipeline():
+    """How the board is made: a model in Python, everything else derived from it and checked against it.
+    docs/METHOD.md, docs/GATES.md; the counts are gen/build_model.py's (2026-12-28)."""
+    fig, ax = fs.canvas("The board is generated, not drawn",
+                        "The circuit is a model in Python. Schematic, copper and tests are made from it and checked against it.",
+                        evidence="design")
+    fs.box(ax, 8, 31, 34, 24, None, None, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.4)
+    fs.text(ax, 25, 48.5, "the model", size=fs.T_BODY, weight="bold")
+    fs.text(ax, 25, 43.0, "1105 parts, 674 nets", size=fs.T_SMALL)
+    fs.text(ax, 25, 38.6, "every pin with its kind,", size=fs.T_MIN, color=fs.INK2)
+    fs.text(ax, 25, 35.2, "supply and limits", size=fs.T_MIN, color=fs.INK2)
+    outs = [(59.5, "schematic", "drawn by script, read back", "through KiCad, pin by pin"),
+            (40.0, "board", "placed and routed by script;", "the plotted copper against the nets"),
+            (20.5, "simulated board", "each chip a model on the same", "netlist; the real gateware on it")]
+    for yy, name, a, b in outs:
+        fs.box(ax, 56, yy, 44, 14.5, None, None)
+        fs.text(ax, 58.5, yy + 10.6, name, size=fs.T_SMALL, weight="bold", ha="left")
+        fs.text(ax, 58.5, yy + 6.6, a, size=fs.T_MIN, color=fs.INK2, ha="left")
+        fs.text(ax, 58.5, yy + 3.2, b, size=fs.T_MIN, color=fs.INK2, ha="left")
+        fs.path(ax, [(42, 43), (49, 43), (49, yy + 7.25), (56, yy + 7.25)], color=fs.BLUE, lw=2.6)
+    fs.box(ax, 112, 26, 40, 36, None, None, fc=fs.PANEL, ec=fs.PANEL_EDGE)
+    fs.text(ax, 132, 56.5, "the gates", size=fs.T_BODY, weight="bold")
+    for i, t in enumerate(("35 gates, a script for each", "run on a copy of the project:", "17 minutes")):
+        fs.text(ax, 132, 50.0 - i * 4.6, t, size=fs.T_MIN, color=fs.INK2 if i else fs.INK)
+    fs.text(ax, 132, 32.0, "one failure stops the release", size=fs.T_MIN, weight="bold")
+    for yy, _, _, _ in outs:
+        fs.arrow(ax, (100, yy + 7.25), (112, min(max(yy + 7.25, 30), 58)), color=fs.INK2, lw=2.0, head=11)
+    fs.box(ax, 112, 7.0, 40, 12.5, "files for the factory", "Gerbers, parts list, placement", size=fs.T_SMALL)
+    fs.arrow(ax, (132, 26), (132, 19.5), color=fs.INK2, lw=2.0, head=11)
+    fs.text(ax, 8, 19.5, "Rules run on every pin of every net,", size=fs.T_SMALL, ha="left")
+    fs.text(ax, 8, 15.5, "in every power state:", size=fs.T_SMALL, ha="left")
+    fs.text(ax, 8, 10.9, "nothing to list by hand.", size=fs.T_SMALL, weight="bold", ha="left")
+    fs.footer(fig, "docs/METHOD.md, docs/GATES.md. gen/ holds the model, tools/ the gates, mfg/ the release.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_04_launch():
+    """The antenna jack's launch by 3D field solve: the end launch on this board against rev A's kind of through-hole
+    jack. sim/field/launch_solved.npz (launch.py); sim/launch/antipad_2.6.log (launch_fmc.py: the through-hole jack,
+    solved once and fitted by a shunt capacitance)."""
+    z = np.load(os.path.join(ROOT, "sim", "field", "launch_solved.npz"))
+    f = z["f"] / 1e9
+    s11, bare = (20 * np.log10(np.abs(z[k])) for k in ("strip_s11", "bare_s11"))
+    log = open(os.path.join(ROOT, "sim", "launch", "antipad_2.6.log")).read()
+    rep = json.loads(log[log.rindex("\n{") + 1:])
+    wcz = 2 * np.pi * f * 1e9 * rep["C_pF"] * 1e-12 * 50.0
+    th = 20 * np.log10(wcz / np.sqrt(4 + wcz ** 2))
+    band = (f >= 4.9) & (f <= 6.0)
+    fig, ax = fs.chart("An end launch reflects 1/800 of the power, not half",
+                       "reflection at the antenna jack, 3D field solve of the connector, pad, stack and vias",
+                       evidence="simulated", rect=(0.085, 0.165, 0.665, 0.655))
+    m = (f >= 3.0) & (f <= 8.0)
+    ax.axvspan(4.9, 6.0, color=fs.PANEL, zorder=0)
+    ax.plot(f[m], th[m], color=fs.ORANGE, lw=3.0)
+    ax.plot(f[m], bare[m], color=fs.AQUA, lw=3.0)
+    ax.plot(f[m], s11[m], color=fs.BLUE, lw=3.0)
+    ax.set_xlim(3, 8), ax.set_ylim(-45, 0)
+    ax.set_xlabel("frequency (GHz)"), ax.set_ylabel("reflected power (dB)")
+    def db(v):
+        return ("%.0f dB" % v).replace("-", "\u2212")
+    fs.end_label(ax, 8, th[m][-1], "through-hole jack,\nas on rev A: " + db(th[band].max()), dx=10)
+    fs.end_label(ax, 8, bare[m][-1], "end launch alone:\n" + db(bare[band].max()), dx=10)
+    fs.end_label(ax, 8, s11[m][-1], "end launch with a strip\nof ground at the edge,\nas built: " + db(s11[band].max()), dx=10, dy=-22)
+    ax.text(5.45, -43.3, "the band, 4.9 to 6 GHz", fontsize=fs.T_MIN, color=fs.INK2, ha="center")
+    fs.footer(fig, "openEMS: sim/field/launch.py, sim/launch/launch_fmc.py. Worst values in the band. Not yet measured.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_05_chains():
+    """The two RF chains as laid: every part's measured S-parameters on the copper extracted from the routed board,
+    against the makers' own circuits. sim/aslaid/out/cascade.json (cascade.py)."""
+    d = J("sim", "aslaid", "out", "cascade.json")
+    fig, axs = fs.chart("As laid, both chains keep their gain across the band",
+                        "jack to demodulator, and modulator to jack: the makers' measured parts on the routed copper",
+                        evidence="simulated", rect=(0.075, 0.165, 0.885, 0.52), ncols=2, wspace=0.2, sharey=True)
+    for ax, key, title, pad in ((axs[0], "rx", "Receive", 3.0), (axs[1], "tx", "Transmit", 0.0)):
+        r = d[key]
+        f = np.array(r["f"]) / 1e9
+        m = (f >= 4.5) & (f <= 6.6)
+        ref = np.array(r["reference"]) - pad
+        ax.axvspan(4.9, 6.0, color=fs.PANEL, zorder=0)
+        ax.plot(f[m], ref[m], color=fs.ORANGE, lw=2.6, ls=(0, (5, 3)))
+        ax.plot(f[m], np.array(r["aslaid"])[m], color=fs.BLUE, lw=3.0)
+        ax.set_xlim(4.5, 6.6), ax.set_ylim(26, 38)
+        ax.set_xticks([4.5, 5.0, 5.5, 6.0, 6.5])
+        ax.set_xlabel("frequency (GHz)")
+        g = float(np.interp(5.8, f, r["aslaid"]))
+        short = float(np.interp(5.8, f, ref)) - g
+        fs.panel_title(ax, "%s: %.0f dB at 5.8 GHz" % (title, g), "%.1f dB under the makers' circuits" % short)
+    axs[0].set_ylabel("gain (dB)")
+    fs.legend_row(fig, [(fs.BLUE, "as laid on this board"), (fs.ORANGE, "the makers' own circuits at the pins", (0, (5, 3)))], y=0.835)
+    fs.footer(fig, "sim/aslaid/cascade.py: passives and amplifiers from their makers' S-parameter files. Band 4.9 to 6 GHz shaded.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_06_heat():
+    """The board's temperature with the fan along it and across it, at 2 m/s and 25 C, everything on at 12 V, and the
+    power amplifier's lead in four cases. sim/thermal.py's own plate model on the board's real outline."""
+    sys.path.insert(0, os.path.join(ROOT, "sim"))
+    import thermal as th
+    from matplotlib.colors import LinearSegmentedColormap
+    P, total, _ = th.dissipation(None, None)
+    parts = th.board_parts(None)
+    cmap = LinearSegmentedColormap.from_list("heat", ["#fdf1ea", "#f9c9ad", "#f47230", "#b8430f", "#6e2405"])
+    fig = plt.figure(figsize=(fs.W_IN, fs.H_IN))
+    fs._head(fig, "The fan must blow across the card, not along it",
+             "air at 25 °C, everything on: %.0f W. The power amplifier's lead may reach 85 °C." % sum(P.values()), "simulated")
+    q = parts["U770"]
+    x, y = (q[0] + q[1]) / 2, (q[2] + q[3]) / 2
+    lead = {}
+    for across in (False, True):
+        for v in (2.0, 3.0):
+            T, _ = th.solve(P, parts, v, 25.0, across)
+            lead[(across, v)] = {r[0]: r for r in th.junctions(T, P, parts)}["U770"][4]
+            if v == 2.0:
+                ax = fig.add_axes([0.05, 0.155 if across else 0.49, 0.50, 0.27])
+                im = ax.imshow(np.where(th.INSIDE, T, np.nan), extent=(0, th.W, th.H, 0), cmap=cmap, vmin=30, vmax=90,
+                               interpolation="bilinear", aspect="equal")
+                ax.axis("off")
+                ax.plot([x], [y], "o", ms=14, mfc="none", mec=fs.INK, mew=2.0)
+                ax.annotate("power amplifier", (x, y), xytext=(46, 3), textcoords="offset points", fontsize=fs.T_MIN,
+                            color=fs.INK, ha="left", va="center", annotation_clip=False)
+                ax.text(0, -3.5, "Air %s the card, 2 m/s" % ("across" if across else "along"), fontsize=fs.T_BODY,
+                        fontweight="bold", color=fs.INK, ha="left", va="bottom")
+    cax = fig.add_axes([0.572, 0.2, 0.011, 0.5])
+    cb = fig.colorbar(im, cax=cax)
+    cb.ax.set_title("°C", fontsize=fs.T_MIN, color=fs.INK2, pad=8)
+    cb.ax.tick_params(labelsize=fs.T_MIN, colors=fs.INK2, length=0)
+    cb.outline.set_visible(False)
+    # the amplifier's lead in the four cases
+    ax = fig.add_axes([0.745, 0.2, 0.2, 0.5])
+    names = ["along, 2 m/s", "along, 3 m/s", "across, 2 m/s", "across, 3 m/s"]
+    vals = [lead[(False, 2.0)], lead[(False, 3.0)], lead[(True, 2.0)], lead[(True, 3.0)]]
+    yy = np.arange(4)[::-1]
+    ax.barh(yy, vals, height=0.56, color=fs.BLUE, lw=0)
+    for yv, v in zip(yy, vals):
+        ax.text(v - 4.5, yv, "%.0f °C" % v, fontsize=fs.T_SMALL, color="white", fontweight="bold", ha="right", va="center")
+    ax.set_yticks(yy, names)
+    ax.tick_params(axis="y", labelsize=fs.T_SMALL, labelcolor=fs.INK)
+    ax.set_xlim(25, 95), ax.set_ylim(-0.6, 3.6)
+    ax.set_xticks([25, 50, 75])
+    ax.set_xlabel("°C")
+    ax.grid(axis="y", visible=False)
+    ax.axvline(85, color=fs.INK2, lw=1.5, ls=(0, (6, 4)))
+    ax.text(85, 3.62, "limit 85 °C", fontsize=fs.T_MIN, color=fs.INK2, ha="center", va="bottom")
+    ax.set_title("The amplifier's lead", fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, loc="left", pad=34, x=-0.62)
+    print("t3_06_heat:", {k: round(float(v), 1) for k, v in lead.items()})
+    fs.footer(fig, "sim/thermal.py: the board as a plate with its real outline, each part's own heat. Not yet measured.")
+    return fig
+
+
+ALL = [t1_07_board, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
+       t3_03_pipeline, t3_04_launch, t3_05_chains, t3_06_heat]
 
 if __name__ == "__main__":
     want = sys.argv[1:]
