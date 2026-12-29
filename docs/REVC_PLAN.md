@@ -223,6 +223,8 @@ Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` an
 
 ## Decisions Jason can reverse
 
+**2026-12-29, Jason: "Go with rev C."** Rev C is the revision that is built; rev B stays frozen and is not ordered. The table stands as it was built.
+
 Made while he was away (Prompt 134 of 11:26). Each can be turned round; the last column says what that costs.
 
 | decision | why | the other way |

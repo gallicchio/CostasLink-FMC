@@ -58,7 +58,7 @@ with its part; the plotted copper joins what the circuit joins (`tools/net_plott
 
 **Not proved:** the station clock's jitter, the tone's level and the monitor's size are computed. Rev C's bring-up bitstreams for the ZedBoard and the ZCU102 are built, with the clockless table in both, and in time (0.15 and 0.30 ns to spare), so is the ZCU102's with the timing core (0.23 ns; built before the table), and every line places on all five carrier slots; none has met a card.
 
-**What remains before an order:** Jason's word on the decisions in `docs/REVC_PLAN.md`; the Si549 and the ADL5380 bought (JLCPCB has no Si549 and one ADL5380 where two are needed, 2026-12-29); then the HHM1907B1 and the YC124 68 ohm arrays, of which few are left (`mfg/release_revC/FABRICATION_NOTES.txt`).
+**Jason, 2026-12-29: "Go with rev C."** **What remains before an order:** the Si549 and the ADL5380 bought (JLCPCB has no Si549 and one ADL5380 where two are needed, 2026-12-29), by Global Sourcing first (`docs/ORDER_NOTES.md`, "What to buy first"); then the HHM1907B1 and the YC124 68 ohm arrays, of which few are left (`mfg/release_revC/FABRICATION_NOTES.txt`).
 
 **There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
 

@@ -66,19 +66,28 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 ## What to buy first
 
-Asked on 2026-12-24: JLCPCB at 22:16, Digi-Key at 22:19. "Free" is what an order can still take, the smaller of `stockCount` and `canPresaleNumber`.
+**Jason, 2026-12-29: "Go with rev C. [...] If i can do global sourcing, let's try that."** So, in this order:
+
+1. **First, by Global Sourcing: 3 of ADL5380ACPZ-R7 and 3 of 549BACB001937ACG.** In the JLCPCB account: Parts Manager, Order Parts, Global Sourcing Parts; search the maker's number, compare the sellers, add, pay. It has to be paid within an hour and cannot be taken back. 1 to 3 business days of review, then 9 to 20
+   ([their help page](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), read 2026-12-29): from December 30 that is February 2 at the latest, four days before the Spring Festival. Pieces sourced so cannot be mixed with the shelf's one ADL5380 in an order.
+2. **The same day, from JLCPCB's shelf** (Parts Manager, Order Parts): 5 HHM1907B1, 20 YC124-FR-0768RL and 32 TLV3801DSGR (the table below).
+3. **What Global Sourcing does not offer** is bought and sent in: `~/pcbs/CONSIGNMENT.md` has the row, the sellers, the other Si549 numbers that fit, and why there is no good substitute.
+4. **If only the oscillator cannot be had, order without it** and solder it on later: the card is then the radio without its station clock (`docs/REVC_PLAN.md`, section 5).
+5. When the parts are there: the release is made again that day, then the order.
+
+Stock below: JLCPCB on 2026-12-29 at 13:16, Digi-Key's page for the ADL5380 the same day; its other rows are of 2026-12-24, 22:19. "Free" is what an order can still take, the smaller of `stockCount` and `canPresaleNumber`.
 
 **1. Into the JLCPCB library** (Parts Manager, Order Parts), **as early as possible.** Without the first three the board cannot be built, and nothing else fits their places.
 
 | code | part | where | placed on two boards | buy | free | each | sum |
 |---|---|---|---:|---:|---:|---:|---:|
-| C3658765 | TLV3801DSGR | the 16 comparators of a board | 32 | **32** | 35 | $4.25 | $136.00 |
-| C579152 | ADL5380ACPZ-R7: **none left on 2026-12-28, so by Global Sourcing or from Digi-Key** (point 3) | U850 | 2 | **3** | 0 | $17.96 at Digi-Key | $53.88 |
+| C3658765 | TLV3801DSGR | the 16 comparators of a board | 32 | **32** | 996 | $3.27 | $104.73 |
+| C579152 | ADL5380ACPZ-R7: **one left, so by Global Sourcing, or from Digi-Key** (point 3) | U850 | 2 | **3** | 1 | $17.96 at Digi-Key | $53.88 |
 | C17333112 | 549BACB001937ACG, the Si549: by Global Sourcing, or from Mouser (about $36, 230 to 1,012 there by search results of unknown age, 2026-12-28) | Y1510 | 2 | **3** | 0 | about $36 | about $108 |
 | C531388 | HHM1907B1 | T850 | 2 | **5** | 6 | $0.14 | $0.72 |
 | C728752 | YC124-FR-0768RL | RN700, RN701, RN720, RN721 | 8 | **20** | 31 | $0.0075 | $0.15 |
 
-Together about $300 (the first and the last two at the prices of 2026-12-24). *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
+Together about $300 (JLCPCB's at the prices of 2026-12-29). *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
 
 **2. From Digi-Key: twelve Amphenol RF 132322** (ACX1652-ND), the jacks that are soldered by hand: ten for two boards and two spare. 2,918 in stock on 2026-12-24; ten cost $89.18, singles $10.49.
 
@@ -94,7 +103,7 @@ Together about $300 (the first and the last two at the prices of 2026-12-24). *W
 - One part number cannot come from two sources in one order: all 34 comparators from JLCPCB, or all 34 sent in.
 - *Sent in to JLCPCB (consigned; their help page):* they look at the request within two working days; the parts go to their Hong Kong warehouse; the handling is 2 % of the value and at least $10 a shipment, with
   import duty and a refundable 13 % VAT deposit on top. How long until a part can be used is not stated.
-- **What this order leaves at JLCPCB:** 1 HHM1907B1, few TLV3801. Whoever comes second buys at Digi-Key and sends in.
+- **What this order leaves at JLCPCB:** 1 HHM1907B1. Whoever comes second buys at Digi-Key and sends in.
 - *No other comparator fits the TLV3801's pads:* only the same chip under two more numbers, TLV3801DSGT (C3658966, 0 free) and the automotive TLV3801QDSGRQ1 (C6285513, 1 listed; its sheet was not read). In TI's
   data sheet the TLV3811 is a 6-ball package and the TLV3802 a double. Other makers were not searched.
 
@@ -102,7 +111,7 @@ Together about $300 (the first and the last two at the prices of 2026-12-24). *W
 
 - **The release is written again on the day of the order** (`python3 mfg/make_release.py`, a few minutes): stock changes by the hour, and it stops when a part ran short.
 - **Three files are uploaded, all with `_revC_` in the name.** Nothing of another board lies beside them in `mfg/release_revC/` any more (until 2026-12-24 the shorter rev A's files did).
-- **The four scarce parts are bought first** (the next section).
+- **The scarce parts are bought first** (the section above).
 - **The amplifier U860, U870 is the THS4541QRGTRQ1 (C2868716), 3 x 3 mm,** since 2026-12-24 (DESIGN_NOTES 19.16, 19.19): 4 needed, 3199 free. The 2 x 2 mm THS4541IRUNR of the first version does not fit this board.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.

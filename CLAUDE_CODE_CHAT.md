@@ -3710,3 +3710,7 @@ The resistor arrays are drawn as they are on the board, so the count is 1097 par
 **Rev A's slow edge:** to confirm the likely cause on that board, compare bits TX_I0 (37 mm of copper) and TX_Q1 (151 mm). They should show different edges. Or put 100 ohm where the ladder has 240.
 
 **Lessons** went into ai-pcb-design: take rest patterns and levels from the netlist and not from the program under test; let a fast path time itself; one pass over every data sheet for its demands alone; and what drawing the schematics again taught.
+
+## Prompt 148 (2026-12-29, about 13:15, typed by Jason)
+
+> Go with rev C. Make sure these parts are on the consignment list if there is no good substitute. If i can do global sourcing, let's try that.

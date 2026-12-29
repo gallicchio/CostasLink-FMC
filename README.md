@@ -9,8 +9,8 @@ two cards can compare their stations' clocks over the link to picoseconds.
 > **Where it stands.** No board of this design has been built. Everything below is simulated, computed or estimated
 > unless it says **measured**; what is measured was measured on the predecessor,
 > [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A") and its antennas, or on a bare FPGA board.
-> This page describes **rev C**, the design in `hardware/` and `mfg/release_revC/`: reviewed, checked and not ordered.
-> **Rev B**, the same radio without the station clock, is kept frozen and can be ordered as it is, from
+> This page describes **rev C**, the design in `hardware/` and `mfg/release_revC/`: reviewed, checked, chosen to be built, and not ordered yet.
+> **Rev B**, the same radio without the station clock, is kept frozen as a way back, in
 > `mfg/revB-potential-release-2026-12-26/` alone. Which is which: the top of [`HANDOFF.md`](HANDOFF.md).
 
 ## Three tutorials
