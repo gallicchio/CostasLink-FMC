@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """The plotted copper as a bed of needles sees it, against the circuit: neither KiCad nor the board file in between (ai-pcb-design's gates 34 and 35).
 
-    python3 tools/net_plotted.py [GERBERS.zip] [--planted]      default: the release's zip. Needs numpy and shapely; about two minutes
+    python3 tools/net_plotted.py [GERBERS.zip] [--planted]      default: the release's zip. Needs numpy and shapely; half a minute
 
     nets     the copper of the eight layers, joined through the plated holes: every pad of a net of build/board_input.json hangs together, and no two nets do
     necks    the same with every layer 0.045 mm smaller from all sides: what falls apart hung on necks under 0.09 mm, the least JLCPCB makes (the board has 0.10 mm tracks)
     --planted: a cut track, a bridge between two nets and a missing hole, put into the plotted data; exit 1 if one is not found
 """
-import collections, json, math, os, re, sys, zipfile
+import collections, json, math, multiprocessing, os, re, sys, zipfile
 import mask_plotted as M                                                 # (starts itself again under a python with shapely)
 import numpy as np
 import shapely
@@ -63,10 +63,14 @@ def judge(lay, pads, holes, want, less=0.0):
             up[i] = up[up[i]]
             i = up[i]
         return i
+    # which copper each hole touches. The copper asks, not the holes: a plane's outline has thousands of corners, and the shape that asks is
+    # prepared once for all its answers (a query for each hole took three minutes a board, this takes a second)
     trees = [(np.nonzero(layer == k)[0], None) for k in range(len(lay))]
     trees = [(ix, STRtree([polys[i] for i in ix])) for ix, _ in trees]
-    for h in holes:
-        hit = [int(ix[j]) for ix, t in trees for j in t.query(h, predicate="intersects")]
+    hits = collections.defaultdict(list)
+    for i, h in zip(*STRtree(holes).query(polys, predicate="intersects")):
+        hits[int(h)].append(int(i))
+    for hit in hits.values():
         for i in hit[1:]:
             up[top(i)] = top(hit[0])
     seen, found = collections.defaultdict(lambda: collections.defaultdict(list)), set()
@@ -88,6 +92,20 @@ def judge(lay, pads, holes, want, less=0.0):
     return apart, ["%s" % " + ".join(sorted(v)[:5]) for v in owner.values() if len(v) > 1], found
 
 
+TODO = []
+
+
+def one(i):
+    return judge(*TODO[i])
+
+
+def judged(*todo):
+    """Several boards judged two at a time, each in a process of its own (a judgement is some 25 s of one core)."""
+    TODO[:] = todo                                                      # the forked processes find it here: nothing big is sent to them
+    with multiprocessing.get_context("fork").Pool(2) as pool:
+        return pool.map(one, range(len(todo)), chunksize=1)
+
+
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith("-")]
     path = a[0] if a else os.path.join(BI.RELEASE, "%s_rev%s_gerbers.zip" % (BI.NAME, BI.REV))
@@ -96,25 +114,24 @@ def main():
     lay, pads, holes = read(path)
     if "--planted" in sys.argv:
         ok = 0
-        base = judge(lay, pads, holes, want)
-        assert not base[0] and not base[1], "the board itself is not clean"
         cut = [[s for s in q] for q in lay]
         x = max(range(len(cut[0])), key=lambda i: cut[0][i].length if cut[0][i].area < 5 and cut[0][i].length > 8 and cut[0][i].area / cut[0][i].length < 0.06 else 0)
         c = cut[0][x].centroid
         cut[0] = [s.difference(c.buffer(0.4)) if s.intersects(c.buffer(0.4)) and s.area < 5 else s for s in cut[0]]
-        got = judge(cut, pads, holes, want)
-        print("   planted: a cut in a track of the top: %s" % (got[0][:1] or "MISSED")); ok += bool(got[0])
         by = {p[1]: p[2] for p in pads if p[0] == 0}
         p1, p2 = by[("U1520", "6")], by[("U1520", "7")]
-        got = judge([lay[0] + [LineString([p1, p2]).buffer(0.05)]] + lay[1:], pads, holes, want)
-        print("   planted: a bridge between two pins of U1520: %s" % (got[1][:1] or "MISSED")); ok += bool(got[1])
-        got = judge(lay, pads, [h for h in holes if h.area > 0.1], want)
-        print("   planted: the small holes not drilled: %d nets in pieces%s" % (len(got[0]), "" if got[0] else ", MISSED")); ok += bool(got[0])
+        bridge = [lay[0] + [LineString([p1, p2]).buffer(0.05)]] + lay[1:]
+        base, got, joined, undrilled = judged((lay, pads, holes, want), (cut, pads, holes, want), (bridge, pads, holes, want),
+                                              (lay, pads, [h for h in holes if h.area > 0.1], want))
+        assert not base[0] and not base[1], "the board itself is not clean"
+        print("   planted: a cut in a track of the top: %s" % (got[0][:1] or "MISSED")); ok += bool(got[0])
+        print("   planted: a bridge between two pins of U1520: %s" % (joined[1][:1] or "MISSED")); ok += bool(joined[1])
+        print("   planted: the small holes not drilled: %d nets in pieces%s" % (len(undrilled[0]), "" if undrilled[0] else ", MISSED")); ok += bool(undrilled[0])
         print("net_plotted: the planted faults: %d of 3 found" % ok)
         return 0 if ok == 3 else 1
     bad = 0
-    for less, what in ((0.0, "as plotted"), (0.045, "every layer 0.045 mm smaller")):
-        apart, joined, found = judge(lay, pads, holes, want, less)
+    sizes = ((0.0, "as plotted"), (0.045, "every layer 0.045 mm smaller"))
+    for (less, what), (apart, joined, found) in zip(sizes, judged(*[(lay, pads, holes, want, less) for less, _ in sizes])):
         lost = sorted(set(want) - found)
         print("net_plotted: %s: %d of %d pins found, %d nets; %d nets in pieces, %d joins of two nets" % (what, len(found), len(want), len(set(want.values())), len(apart), len(joined)))
         for t in (apart + joined)[:30]:
