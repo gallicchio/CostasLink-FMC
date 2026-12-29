@@ -5237,8 +5237,155 @@ def inside(frames=None):
     c.run(draw, frames)
 
 
+def ownring(frames=None):
+    """The card times itself: its answer goes back into its own receiver over a cable, a contrary table turns every answer round, and the flips are counted (gateware/bringup/rtl/fast_answer.v,
+    sim/concept/ring.py). The turnaround is latency.json's typical one; the cable is one of 5 ns."""
+    J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
+    card = 11.9
+    assert "11.9" in json.dumps(J) or any(abs(v - card) < 0.06 for v in _numbers(J)), "the turnaround moved"
+    cable = 5.0
+    trip, gate = card + cable, 163.84e3                                   # ns; the counter looks for 2^14 cycles of 10 ns
+    flips = int(round(gate / trip))
+    c = Clip("ownring", "How to time twelve nanoseconds", "The card's own answer, led back into its own ear, turns 12 ns into something a slow clock can count.", 37.0, still=35.0)
+    ax = c.ax
+    acts = [(0.0, "This card answers about 12 ns after it hears. How would you check that?"),
+            (4.6, "Lead its answer back into its own ear, with a cable."),
+            (9.0, "And give it a contrary rule: hear low, say high. Hear high, say low."),
+            (14.6, "Now it can never come to rest. Every trip round turns the answer over."),
+            (21.0, "One trip is too short to time. Thousands of them are easy."),
+            (27.0, "Divide the time by the flips: once round. Then take off the cable."),
+            (32.4, "One cable, one counter, and the card has measured itself.")]
+    LOW, HIGH = fs.BLUE, fs.ORANGE
+    # the loop, clockwise from the decision at the middle of its top edge
+    x0, x1, y0, y1 = 17.0, 77.0, 27.0, 62.0
+    way = np.array([((x0 + x1) / 2, y1), (x1, y1), (x1, y0), (x0, y0), (x0, y1), ((x0 + x1) / 2, y1)], float)
+    run_ = np.r_[0, np.cumsum(np.hypot(*np.diff(way, axis=0).T))]
+    tx, rx = run_[2] / run_[-1], run_[3] / run_[-1]                       # where the card ends and where it begins again
+    half = card / trip / 2
+    place = lambda u: np.interp(u, [0, half, 1 - half, 1], [0, tx, rx, 1]) * run_[-1]            # noqa: E731  a time, in trips, to a place: the cable is as long as its delay says
+    XY = lambda d: (np.interp(d, run_, way[:, 0]), np.interp(d, run_, way[:, 1]))                 # noqa: E731
+
+    def piece(line, a, b):
+        if b <= a:
+            line.set_data([], [])
+            return
+        d = np.unique(np.r_[place(np.linspace(a, b, 60)), [r for r in run_ if place(a) < r < place(b)]])
+        line.set_data(*XY(d))
+    ax.add_patch(FancyBboxPatch((x0 - 7.5, y0 + 4.5), x1 - x0 + 15.0, y1 - y0 + 4.5, boxstyle="round,pad=0,rounding_size=2.0", fc="#f1f3f6", ec=fs.AXIS, lw=2.0, zorder=1))
+    label(ax, (x0 + x1) / 2, y0 + 9.0, "the card", weight="bold", color=fs.INK2)
+    new_, = ax.plot([], [], lw=7, zorder=5, solid_capstyle="round")
+    old_, = ax.plot([], [], lw=7, zorder=4, solid_capstyle="round")
+    bare, = ax.plot([], [], color=fs.GRID, lw=7, zorder=3, solid_capstyle="round")
+    dot, = ax.plot([], [], "o", ms=17, mec=fs.SURFACE, mew=2.5, zorder=9)
+    for x, y, w_, name in (((x0 + x1) / 2, y1, 25.0, ""), (x0, (y0 + y1) / 2 + 6.0, 13.5, "hear"), (x1, (y0 + y1) / 2 + 6.0, 13.5, "say")):
+        ax.add_patch(FancyBboxPatch((x - w_ / 2, y - 3.6), w_, 7.2, boxstyle="round,pad=0,rounding_size=1.2", fc=fs.SURFACE, ec=fs.INK, lw=2.2, zorder=7))
+        if name:
+            label(ax, x, y, name, weight="bold")
+    rule = label(ax, (x0 + x1) / 2, y1, "", weight="bold")
+    for x, name in ((x0, "RX jack"), (x1, "TX jack")):
+        ax.add_patch(Rectangle((x - 2.0, y0 + 2.0), 4.0, 5.0, fc=fs.INK, ec="none", zorder=8))
+        label(ax, x + (4.0 if x == x1 else -4.0) * 0.0, y0 - 3.4, name, size=T_NOTE, color=fs.INK2)
+    cab = label(ax, (x0 + x1) / 2, y0 - 3.4, "a cable, %.0f ns" % cable, weight="bold")
+    ask = label(ax, (x0 + x1) / 2, y1 - 9.5, "about 12 ns?", size=T_LAB, color=fs.INK2)
+    key = [ax.plot([(x0 + x1) / 2 + d], [y1 - 9.5], "o", ms=11, color=col, zorder=8)[0] for d, col in ((-12.0, LOW), (4.0, HIGH))]
+    key += [label(ax, (x0 + x1) / 2 + d, y1 - 9.5, w_, size=T_NOTE, ha="left", color=fs.INK2) for d, w_ in ((-10.0, "low"), (6.0, "high"))]
+    # right: what the card says, as time goes by
+    bx, bw, by, bh = 98.0, 54.0, 52.0, 11.0
+    head = [label(ax, bx, 72.0, "what the card says", weight="bold", ha="left", va="baseline"), label(ax, bx - 2.0, by + bh, "high", size=T_NOTE, ha="right", color=fs.INK2),
+            label(ax, bx - 2.0, by, "low", size=T_NOTE, ha="right", color=fs.INK2), ax.plot([bx, bx + bw], [by - 2.6] * 2, color=fs.AXIS, lw=1.6, zorder=2)[0], label(ax, bx + bw, by - 5.2, "time", size=T_NOTE, ha="right", color=fs.INK2)]
+    said, = ax.plot([], [], color=fs.INK, lw=3.4, zorder=6, solid_joinstyle="miter")
+    count = label(ax, bx, 41.0, "", size=T_LAB, ha="left", weight="bold")
+    rows = []
+    for k, (l_, r_, b_) in enumerate((("%.0f µs ÷ %s flips" % (gate / 1e3, format(flips, ",")), "%.1f ns once round" % (gate / flips), False), ("less the cable", "%.1f ns" % cable, False), ("the card", "%.1f ns" % (gate / flips - cable), True))):
+        y = 33.0 - 6.4 * k
+        rows.append([label(ax, bx, y, l_, ha="left", weight="bold" if b_ else "normal", color=fs.INK if b_ else fs.INK2), label(ax, bx + bw, y, r_, ha="right", weight="bold", size=T_LAB + (4 if b_ else 0))])
+    rule_line, = ax.plot([], [], color=fs.INK, lw=2, zorder=4)
+    c.footer("%.1f ns is this card's typical turnaround, computed; no card has been measured yet. The counter runs in the FPGA." % card)
+    t_on, slow = 14.9, 1.75                                               # the ring starts; seconds a trip while it can be watched
+
+    def phase_(t):
+        """trips made since the start, as drawn"""
+        u = max(0.0, t - t_on)
+        a_ = 21.6 - t_on
+        return u / slow if u < a_ else a_ / slow + (u - a_) * 1.6
+
+    def draw(t):
+        closed = ramp(t, 5.0, 1.0)
+        cab.set_alpha(closed), ask.set_alpha(1 - ramp(t, 4.2, 0.4))
+        for o in key:
+            o.set_alpha(ramp(t, 9.2, 0.5))
+        rule.set_text("decide" if t < 9.6 else "low → high" if (t < 11.8) else "high → low" if t < 14.2 else "turn it over")
+        for ln in (new_, old_, bare):
+            ln.set_data([], [])
+        dot.set_data([], [])
+        # the card's own way is always there, the cable once it is plugged on
+        d = np.r_[place(np.linspace(1 - half, 1, 40)), run_[-1] + place(np.linspace(0, half, 40))]
+        d = np.unique(np.r_[d, run_[4], run_[-1] + run_[1]])
+        if closed < 1:
+            bare.set_data(*XY(np.where(d > run_[-1], d - run_[-1], d)))
+        if t < 4.6:                                                       # one wave in, one answer out
+            u = (t % 2.3) / 1.7
+            if u <= 1:
+                q = (1 - half + 2 * half * u) % 1.0
+                dot.set_data(*[[v_] for v_ in XY(place(q))]), dot.set_color(LOW if u < 0.5 else HIGH)
+        elif closed > 0:
+            xs = np.linspace(x1, x1 - (x1 - x0) * closed, 30)
+            if t < t_on:
+                old_.set_data(xs, np.full(30, y0)), old_.set_color(fs.GRID if closed < 1 else fs.GRID)
+                if closed >= 1:
+                    piece(bare, 0.0, 1.0)
+            else:
+                n = phase_(t)
+                k, f = int(n), n - int(n)
+                newest = HIGH if k % 2 == 0 else LOW
+                piece(new_, 0.0, f), piece(old_, f, 1.0)
+                new_.set_color(newest), old_.set_color(LOW if newest == HIGH else HIGH)
+                dot.set_data(*[[v_] for v_ in XY(place(f))]), dot.set_color(newest)
+        on = ramp(t, 14.2, 0.6)
+        for o in head:
+            o.set_alpha(on)
+        if t >= t_on:
+            n = phase_(t)
+            pack = 5.0 * 20.0 ** ramp(t, 21.6, 4.6)                       # trips across the strip: it closes up as they become many
+            first = max(0.0, n - 0.98 * pack) if t < 21.6 else 0.0
+            shown = min(n, pack) if t < 21.6 else pack * min(1.0, n / 5.0)
+            ks = np.arange(math.floor(first), math.floor(first + shown) + 1)
+            px, py = [], []
+            for k in ks:
+                a_, b_ = max(k, first), min(k + 1, first + shown)
+                if b_ > a_:
+                    px += [bx + bw * (a_ - first) / pack, bx + bw * (b_ - first) / pack]
+                    py += [by + (bh if k % 2 == 0 else 0)] * 2
+            said.set_data(px, py)
+            said.set_linewidth(3.4 if pack < 12 else 2.0 if pack < 40 else 1.2)
+        else:
+            said.set_data([], [])
+        many = int(n) if t_on <= t < 21.6 else int(round(math.exp(math.log(4) + (math.log(flips) - math.log(4)) * ramp(t, 21.6, 4.6)))) if t >= 21.6 else 0
+        count.set_text("" if t < t_on + slow else "%s flip%s" % (format(many, ","), "" if many == 1 else "s"))
+        for k, row in enumerate(rows):
+            for o in row:
+                o.set_alpha(ramp(t, (27.4, 29.4, 31.0)[k], 0.6))
+        rule_line.set_data([bx + bw * 0.62, bx + bw], [23.4] * 2)
+        rule_line.set_alpha(ramp(t, 31.0, 0.6))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def _numbers(o):
+    """every number in a JSON file's tree"""
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _numbers(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _numbers(v)
+    elif isinstance(o, (int, float)):
+        yield float(o)
+
+
 CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, decibel, noise, photons, budget, echo, inside, tones, window, shout, fringe, twoway, cancels, average, rulers, phase,
-         steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, wireecho, line, relief, cancel, launchwave, levels, firstamp]
+         steer, stamper, selfcal, comb, dither, sampler, ownring, turns, sheets, planted, fillwire, overshoot, howl, wireline, wireecho, line, relief, cancel, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

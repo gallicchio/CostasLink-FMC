@@ -38,6 +38,9 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
 ^open U8[67]0\.Vs\+/  ->  one of the four pins of one supply, which the other three carry
 ^R1306 (missing|of twice)  ->  drains the charge of the transmit antenna's centre: no level shows it
+^R1719 (missing|of twice)  ->  drains the charge of the cable at the T/R switch's ANT jack: no level shows it
+^open R1719\.  ->  the same
+^(open )?D340  ->  works at switch-off alone, when +2.5 V dies after -2.5 V
 ^R801 of twice  ->  the resistor that feeds the self-test's signal in, and nothing else: with 2 kohm the receiver hears it some 5 dB weaker, and the program takes 5 dB of attenuation out
 ^open L13(00|50|51)\.  ->  the mast feeds' way past their eFuse: measured by hand at the antenna jack with a load (docs/BRINGUP.md, the row on the DC jack); the transmit side's L1301 is not fitted
 ^(R201|R351) (missing|of twice)  ->  the lowest voltage at which an eFuse switches on; without it the pin hangs on 402 k to the supply, and TI allows 350 k and more

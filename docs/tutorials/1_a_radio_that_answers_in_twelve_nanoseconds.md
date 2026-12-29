@@ -527,6 +527,24 @@ A quarter of it is the FPGA. Two fifths, 5 ns, is copper: a signal on a circuit 
 nanosecond, so distance on the board is delay. Of those 5 ns, 3 are in the board that was bought, and no change on this
 card wins them back. A carrier with its connector right beside the FPGA would.
 
+#### How do you time twelve nanoseconds?
+
+![How to time twelve nanoseconds](anim/ownring.gif)
+
+[MP4 for a slide](anim/ownring.mp4) · [still](anim/ownring.png)
+
+A sum of delays is a prediction. To check it one would like a stopwatch between the receive jack and the transmit jack, and
+12 ns is short for any stopwatch. The way out is old, and chip makers use it for their gates: let the thing time itself.
+
+Join the transmit jack to the receive jack with a cable. Then fill the FPGA's table with a contrary rule: hear low, say high;
+hear high, say low. Now no answer can stand. Each one goes round, is heard, and is turned over, and the card flips back and
+forth as fast as its own delay lets it. A counter needs no speed for this, only patience: 9,695 flips in 164 µs are 16.9 ns for
+each trip round. The cable is 5 ns of that, which can be measured alone. The rest is the card.
+
+The same trick finds a single late part. Let only one of the eight comparators steer the ring, then the next: they ought to
+agree. The bring-up program does that for every comparator and every output pair. (The method's own error is about 2 ps, simulated in
+[`sim/concept/ring.py`](../../sim/concept/ring.py). The numbers in the film are computed ones: there is no card yet.)
+
 #### Slide: Every fast signal goes straight to the FPGA's pins
 
 ![The card's block diagram: receive chain, comparators, FPGA, resistor network, transmit chain, inputs and outputs](img/t1_05_card.png)

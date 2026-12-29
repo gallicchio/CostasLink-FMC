@@ -8,6 +8,7 @@ explained; nothing of this board is measured unless the answer says so.
 **Is twelve nanoseconds measured?** Half of it was, on an FPGA board without this card: 3 ns in that board's own wires, and
 how quick the chip really is, which makes another 3. The card does not exist yet: the rest is data sheets and the copper as routed. The sum,
 11.9 ns, may come out between 9.9 and 15.1. The board before it took 20.4 to 25 ns, and that is measured from end to end.
+The first card can measure its own with one cable: [how to time twelve nanoseconds](anim/ownring.mp4).
 [Twelve nanoseconds, leg by leg](anim/turnaround.mp4)
 
 **The whole loop takes at least 69 ns, and the card is only 19 of them. Why fight for so few?** Because the radio is in
