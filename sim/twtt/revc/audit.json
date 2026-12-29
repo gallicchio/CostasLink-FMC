@@ -1,0 +1,95 @@
+{
+ "marks": [
+  {
+   "case": "the lab as README has it",
+   "snr_db": 38.0,
+   "mark_ps": 16.5333,
+   "with_stamps_ps": 16.9685,
+   "in_1ms_ps": 1.69685,
+   "in_1s_ps": 0.0536591
+  },
+  {
+   "case": "the same through two T/R switches and four short cables (2 x 0.9 + 4 x 0.3 dB)",
+   "snr_db": 35.0,
+   "mark_ps": 22.5234,
+   "with_stamps_ps": 22.8448,
+   "in_1ms_ps": 2.28448,
+   "in_1s_ps": 0.0722415
+  }
+ ],
+ "outdoor_revc_carriers": {
+  "3 m high": {
+   "code_median": 0.285749,
+   "code_max": 25.2666,
+   "carrier_median": 0.818845,
+   "carrier_max": 3.30793
+  },
+  "10 m high": {
+   "code_median": 78.9317,
+   "code_max": 195.361,
+   "carrier_median": 4.40877,
+   "carrier_max": 8.48107
+  },
+  "30 m high": {
+   "code_median": 49.8462,
+   "code_max": 169.61,
+   "carrier_median": 1.78599,
+   "carrier_max": 7.36713
+  }
+ },
+ "room_dishes": {
+  "code_median": 5.4508,
+  "code_90": 15.3587
+ },
+ "room_horns": {
+  "code_median": 52.0882,
+  "code_90": 177.812
+ },
+ "antenna_cable": [
+  {
+   "cable_m": 0.3,
+   "echo_db": -26.4,
+   "delay_ns": 2.85912,
+   "marks_ps_rms": 22.1873,
+   "carrier_ps_rms": 0.961561
+  },
+  {
+   "cable_m": 1.0,
+   "echo_db": -27.8,
+   "delay_ns": 9.5304,
+   "marks_ps_rms": 18.5336,
+   "carrier_ps_rms": 0.745268
+  },
+  {
+   "cable_m": 3.0,
+   "echo_db": -31.8,
+   "delay_ns": 28.5912,
+   "marks_ps_rms": 0.281422,
+   "carrier_ps_rms": 0.480601
+  }
+ ],
+ "dropout_1s_ps": 850.0,
+ "adev_1s_from_0p1ps": 1.73205e-13,
+ "temperature": {
+  "tx": [
+   1.2,
+   3.6
+  ],
+  "rx": [
+   1.5,
+   4.7
+  ],
+  "difference": [
+   -3.5,
+   2.1
+  ],
+  "carrier_only_tx": [
+   0.2,
+   0.6
+  ],
+  "carrier_only_rx": [
+   0.2,
+   0.5
+  ]
+ }
+}

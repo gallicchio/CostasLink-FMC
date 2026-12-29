@@ -102,6 +102,22 @@ class Link:
             self.p.terminate()
 
 
+def monitor_fit(v, idle=0.0):
+    """Phase (radians) and size (volts) from the transmit monitor's four readings at the pilots +I, -I, +Q, -Q, the rest point moved along I by `idle` of a full I.
+    Each reading is a cos(angle) - b sin(angle) + c, with a + jb the size times exp(j phase) and c the mixer's offset: least squares over the four."""
+    th = [math.atan2(q, i) for i, q in ((1 + idle, 0), (-1 + idle, 0), (idle, 1), (idle, -1))]
+    rows = [(math.cos(t), -math.sin(t), 1.0) for t in th]
+    n = [[sum(r[j] * r[k] for r in rows) for k in range(3)] for j in range(3)]    # the normal equations, 3 by 3, by Cramer's rule
+    y = [sum(r[j] * x for r, x in zip(rows, v)) for j in range(3)]
+
+    def det(m):
+        return (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]))
+    d = det(n)
+    a, b = (det([[y[j] if k == col else n[j][k] for k in range(3)] for j in range(3)]) / d for col in (0, 1))
+    return math.atan2(b, a), math.hypot(a, b)
+
+
 def carrier(host, base, bus):
     """clfmc_io on the carrier, as root, over ssh. A password for sudo comes from the environment and goes to the carrier on standard input, so it stands in no command line.
     Where sudo asks for none, or the user is root, the carrier's shell takes that line away: clfmc_io must not read a password as a command."""
@@ -251,17 +267,19 @@ class Module:
             got.append(((a[0] << 8 | a[1]) ^ 0x8000) - 32768)
         return sum(got) / n * 0.256 / 32768
 
-    def monitor(self):
+    def monitor(self, idle=0.0):
         """The transmitter's phase against the station's comb, in radians, and the mark's size in volts: pilots at +I, -I, +Q, -Q, each held while the slow converter reads.
-        The differences take the mixer's offset away. Wants the tone's supply, the transmitter on at +17 dBm or more, and TX OUT on the T/R switch's TX jack."""
+        Wants the tone's supply, the transmitter on at +17 dBm or more, and TX OUT on the T/R switch's TX jack.
+        idle: how far the trims have moved the rest point along I, in units of a full I: 0 as bring-up leaves them, 0.5 with the idle's trim on.
+        The mixer limits, so it follows a pilot's direction and not its size: each reading is A cos(the pilot's angle + phase) + the mixer's offset. With the trim on, the Q pilots point at +-63 deg and not +-90,
+        and plain differences read up to 3.2 deg (1.7 ps) wrong (found 2026-12-28, sim/twtt/revc/monitor.py). So the three unknowns are fitted to the four readings at the angles the pilots really have."""
         keep, v = self.rd(0x70), []
         for p in (0x3F, 0x30, 0xF3, 0x03):                                        # the pairs at rest on the other axis; TXI is 3..0, TXQ 7..4
             self.wr(0x70, p)
             self.wait(1)                                                          # the filter: 1 kohm and 100 nF a leg
             v.append(self.mixer())
         self.wr(0x70, keep)
-        i, q = (v[0] - v[1]) / 2, (v[2] - v[3]) / 2
-        return math.atan2(-q, i), math.hypot(i, q)                                # the mixer's output is A cos(pilot's angle + phase)
+        return monitor_fit(v, idle)
 
     def select(self, name):
         if self.port[0] & 7 != SEL[name]:

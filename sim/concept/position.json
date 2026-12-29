@@ -1,0 +1,209 @@
+{
+ "what": "What a prover's turnaround costs in position (one dimension). python position.py writes position.json.",
+ "rows": [
+  {
+   "prover": "this board",
+   "evidence": "estimated",
+   "L_km": 0.3,
+   "turnaround_ns": [
+    10.0,
+    10.0
+   ],
+   "region_m": [
+    3.0,
+    3.0
+   ],
+   "share": [
+    0.009993081933333335,
+    0.009993081933333335
+   ]
+  },
+  {
+   "prover": "this board",
+   "evidence": "estimated",
+   "L_km": 1.0,
+   "turnaround_ns": [
+    10.0,
+    10.0
+   ],
+   "region_m": [
+    3.0,
+    3.0
+   ],
+   "share": [
+    0.00299792458,
+    0.00299792458
+   ]
+  },
+  {
+   "prover": "this board",
+   "evidence": "estimated",
+   "L_km": 3.0,
+   "turnaround_ns": [
+    10.0,
+    10.0
+   ],
+   "region_m": [
+    3.0,
+    3.0
+   ],
+   "share": [
+    0.0009993081933333335,
+    0.0009993081933333335
+   ]
+  },
+  {
+   "prover": "this board",
+   "evidence": "estimated",
+   "L_km": 10.0,
+   "turnaround_ns": [
+    10.0,
+    10.0
+   ],
+   "region_m": [
+    3.0,
+    3.0
+   ],
+   "share": [
+    0.000299792458,
+    0.000299792458
+   ]
+  },
+  {
+   "prover": "rev A",
+   "evidence": "measured (README.md)",
+   "L_km": 0.3,
+   "turnaround_ns": [
+    20.4,
+    25.0
+   ],
+   "region_m": [
+    6.12,
+    7.49
+   ],
+   "share": [
+    0.020385887144,
+    0.024982704833333334
+   ]
+  },
+  {
+   "prover": "rev A",
+   "evidence": "measured (README.md)",
+   "L_km": 1.0,
+   "turnaround_ns": [
+    20.4,
+    25.0
+   ],
+   "region_m": [
+    6.12,
+    7.49
+   ],
+   "share": [
+    0.0061157661432,
+    0.0074948114500000005
+   ]
+  },
+  {
+   "prover": "rev A",
+   "evidence": "measured (README.md)",
+   "L_km": 3.0,
+   "turnaround_ns": [
+    20.4,
+    25.0
+   ],
+   "region_m": [
+    6.12,
+    7.49
+   ],
+   "share": [
+    0.0020385887144,
+    0.0024982704833333333
+   ]
+  },
+  {
+   "prover": "rev A",
+   "evidence": "measured (README.md)",
+   "L_km": 10.0,
+   "turnaround_ns": [
+    20.4,
+    25.0
+   ],
+   "region_m": [
+    6.12,
+    7.49
+   ],
+   "share": [
+    0.00061157661432,
+    0.000749481145
+   ]
+  },
+  {
+   "prover": "a software radio in an FPGA",
+   "evidence": "published measurement: OpenAirLink on a USRP X310, arXiv:2404.09660 figure 4",
+   "L_km": 0.3,
+   "turnaround_ns": [
+    1720.0,
+    1720.0
+   ],
+   "region_m": [
+    300.0,
+    300.0
+   ],
+   "share": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "prover": "a software radio in an FPGA",
+   "evidence": "published measurement: OpenAirLink on a USRP X310, arXiv:2404.09660 figure 4",
+   "L_km": 1.0,
+   "turnaround_ns": [
+    1720.0,
+    1720.0
+   ],
+   "region_m": [
+    515.64,
+    515.64
+   ],
+   "share": [
+    0.51564302776,
+    0.51564302776
+   ]
+  },
+  {
+   "prover": "a software radio in an FPGA",
+   "evidence": "published measurement: OpenAirLink on a USRP X310, arXiv:2404.09660 figure 4",
+   "L_km": 3.0,
+   "turnaround_ns": [
+    1720.0,
+    1720.0
+   ],
+   "region_m": [
+    515.64,
+    515.64
+   ],
+   "share": [
+    0.17188100925333333,
+    0.17188100925333333
+   ]
+  },
+  {
+   "prover": "a software radio in an FPGA",
+   "evidence": "published measurement: OpenAirLink on a USRP X310, arXiv:2404.09660 figure 4",
+   "L_km": 10.0,
+   "turnaround_ns": [
+    1720.0,
+    1720.0
+   ],
+   "region_m": [
+    515.64,
+    515.64
+   ],
+   "share": [
+    0.051564302776,
+    0.051564302776
+   ]
+  }
+ ]
+}

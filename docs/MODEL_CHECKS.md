@@ -21,7 +21,7 @@ None.
 
 | rule | what |
 |---|---|
-| FMC 12 V | the module draws 1247 mA from the 12 V bus by typical figures: over the FMC's 1000 mA, so full power needs the jack |
+| FMC 12 V | the module draws 1273 mA from the 12 V bus by typical figures: over the FMC's 1000 mA, so full power needs the jack |
 
 ## The power tree
 
@@ -41,19 +41,19 @@ Typical currents in mA, from the parts' data sheets; a rail's total is what its 
 | 3V3_D | U290 | 3.23 to 3.37 | 10 (*9 pending*) |  | **10** | 300 |
 | 3V3_CMP | U300 | 3.23 to 3.37 | 180 |  | **180** | 300 |
 | 1V8_ADC | U310 | 1.76 to 1.84 | 106 |  | **106** | 300 |
-| N2V5 | U340 | -2.60 to -2.40 | 84 (*84 pending*) |  | **84** | 250 |
+| N2V5 | U340 | -2.60 to -2.40 | 150 (*150 pending*) |  | **150** | 250 |
 | 3V3_ST | U1500 | 3.25 to 3.35 | 359 |  | **359** | 1000 |
 | 3V3_DRV | U1590 | 3.25 to 3.35 | 90 |  | **90** | 1000 |
 | 3V3_TONE | U1660 | 3.25 to 3.35 | 286 |  | **286** | 1000 |
-| 3V8_SW | U330 | 3.70 to 3.88 | 60 | 2V5 210, 3V3_PLL_RX 172, 3V3_PLL_TX 172, 3V3_A 53, 3V3_D 10, 3V3_CMP 180, 1V8_ADC 106, N2V5 92, 3V3_ST 359, 3V3_DRV 90, 3V3_TONE 286 | **1790** | 3000 |
+| 3V8_SW | U330 | 3.70 to 3.88 | 60 | 2V5 210, 3V3_PLL_RX 172, 3V3_PLL_TX 172, 3V3_A 53, 3V3_D 10, 3V3_CMP 180, 1V8_ADC 106, N2V5 165, 3V3_ST 359, 3V3_DRV 90, 3V3_TONE 286 | **1862** | 3000 |
 | 8V0_PA | U210 | 7.84 to 8.16 | 144 |  | **144** | 1000 |
 | FAN_12V | U1400 | 11.25 to 12.60 | 80 (*80 pending*) |  | **80** |  |
-| 12V_BUS | U200 | 11.30 to 12.60 | 1 | 5V5_SW 379, 3V8_SW 642, 8V0_PA 144, FAN_12V 80 | **1246** |  |
-| 12P0V | the carrier | 11.40 to 12.60 | 0 | 12V_BUS 1246 | **1247** |  |
+| 12V_BUS | U200 | 11.30 to 12.60 | 1 | 5V5_SW 379, 3V8_SW 668, 8V0_PA 144, FAN_12V 80 | **1272** |  |
+| 12P0V | the carrier | 11.40 to 12.60 | 0 | 12V_BUS 1272 | **1273** |  |
 | 3P3VAUX | the carrier | 3.13 to 3.46 | 2 |  | **2** |  |
 | VADJ | the carrier | 1.71 to 1.89 | 10 |  | **10** |  |
 | MTX_FEED | U1301 | 9.35 to 15.75 | 0 |  | **0** |  |
 | MRX_FEED | U1351 | 9.35 to 15.75 | 0 |  | **0** |  |
 | 12V_JACK | the carrier | 10.00 to 15.75 | 1 | MTX_FEED 0, MRX_FEED 0 | **1** |  |
 
-From the 12 V bus: 1247 mA, 15.0 W, against the FMC's 1000 mA and the standard's 10 W for a module.
+From the 12 V bus: 1273 mA, 15.3 W, against the FMC's 1000 mA and the standard's 10 W for a module.

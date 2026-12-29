@@ -1,0 +1,3658 @@
+{
+ "current": {
+  "D complete, as the model": {
+   "typ": 1246.630358503788,
+   "typ_nofan": 1166.630358503788,
+   "max": 1513.5694060736218
+  },
+  "D without the tone, as the model": {
+   "typ": 1138.601002443182,
+   "typ_nofan": 1058.601002443182,
+   "max": 1378.5327109978641
+  },
+  "C, as the model": {
+   "typ": 993.6047903219697,
+   "typ_nofan": 913.6047903219697,
+   "max": 1197.2874458463489
+  },
+  "no new part, as the model": {
+   "typ": 966.687176685606,
+   "typ_nofan": 886.687176685606,
+   "max": 1163.6404288008944
+  },
+  "D complete, corrected": {
+   "typ": 1268.3073944886364,
+   "typ_nofan": 1188.3073944886364,
+   "max": 1559.9121240918723
+  },
+  "D without the tone, corrected": {
+   "typ": 1160.2780384280304,
+   "typ_nofan": 1080.2780384280304,
+   "max": 1422.9911960615693
+  },
+  "C, corrected": {
+   "typ": 1015.2818263068183,
+   "typ_nofan": 935.2818263068183,
+   "max": 1234.388449849448
+  },
+  "no new part, corrected": {
+   "typ": 988.3642126704545,
+   "typ_nofan": 908.3642126704545,
+   "max": 1200.6517074252056
+  }
+ },
+ "heat": {
+  "sim/thermal.py as it is, rev C's parts looked at too, 2 m/s, 25 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 81.94193242217044,
+     "junction": 135.27953242217043,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 76.56932106103564,
+     "junction": 92.13572106103564,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 66.41472127938448,
+     "junction": 81.98112127938448,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 71.94319399458219,
+     "junction": 87.50959399458219,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 69.34368977160555,
+     "junction": 77.47768977160555,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 71.31411000824113,
+     "junction": 75.9251372809684,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 65.41478246537193,
+     "junction": 66.77020246537192,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 65.53253729733547,
+     "junction": 67.3352906306688,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 74.02221742444357,
+     "junction": 80.95944142444357,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 67.76803542243478,
+     "junction": 71.87644542243477,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 71.05756537412145,
+     "junction": 74.63996137412146,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 47.65028241352292,
+     "junction": 49.59435681352292,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 49.428691636248686,
+     "junction": 55.776433386248684,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 70.74799100409298,
+     "junction": 78.62659231318389,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 70.89403573222977,
+     "junction": 84.24333664107341,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 48.793851118103646,
+     "junction": 60.15320837160365,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 63.72383021508522,
+     "junction": 73.08703021508522,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 62.2437740361538,
+     "junction": 65.3974740361538,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 65.47345366582607,
+     "junction": 86.16445366582607,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 64.12278920111042,
+     "junction": 84.81378920111042,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 63.8936301573934,
+     "junction": 84.5846301573934,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 65.68255163351027,
+     "junction": 70.35535163351027,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 65.70930818043807,
+     "junction": 69.51090818043807,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 63.282226491459795,
+     "junction": 67.08382649145979,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 62.225024067907846,
+     "junction": 66.02662406790785,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 65.68738015913668,
+     "junction": 80.75188015913668,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 65.69033594057342,
+     "junction": 70.13609873557343,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 62.730780708263275,
+     "junction": 64.65892570826327,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 63.470565246658865,
+     "junction": 67.23307424665887,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "sim/thermal.py as it is, rev C's parts looked at too, 3 m/s, 25 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 77.77307529496522,
+     "junction": 131.11067529496523,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 72.46629352495633,
+     "junction": 88.03269352495633,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 62.40867632914996,
+     "junction": 77.97507632914996,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 68.03266329666106,
+     "junction": 83.59906329666106,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 65.64543977777274,
+     "junction": 73.77943977777274,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 67.51070156148225,
+     "junction": 72.12172883420952,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 61.721894714626835,
+     "junction": 63.07731471462684,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 61.86306281031388,
+     "junction": 63.66581614364721,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 69.90257497635963,
+     "junction": 76.83979897635963,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 63.90310366399394,
+     "junction": 68.01151366399394,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 67.0706793189185,
+     "junction": 70.6530753189185,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 45.47213559814771,
+     "junction": 47.41620999814771,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 47.030551943000866,
+     "junction": 53.37829369300086,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 66.6962435466004,
+     "junction": 74.57484485569131,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 66.88712892404433,
+     "junction": 80.23642983288798,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 46.31889524509344,
+     "junction": 57.67825249859344,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 59.735808970882694,
+     "junction": 69.09900897088269,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 58.25286797811271,
+     "junction": 61.40656797811271,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 61.42345320824,
+     "junction": 82.11445320824,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 60.088131686515844,
+     "junction": 80.77913168651584,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 59.87395169272868,
+     "junction": 80.56495169272868,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 61.629918713832,
+     "junction": 66.302718713832,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 61.63863232045122,
+     "junction": 65.44023232045122,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 59.24059950877013,
+     "junction": 63.04219950877013,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 58.223724864602744,
+     "junction": 62.025324864602744,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 61.61693491624377,
+     "junction": 76.68143491624377,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 61.5954379378143,
+     "junction": 66.0412007328143,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 58.70704849168216,
+     "junction": 60.63519349168216,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 59.46519680213625,
+     "junction": 63.22770580213625,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "sim/thermal.py as it is, rev C's parts looked at too, 2 m/s, 40 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 95.41655265002183,
+     "junction": 148.7541526500218,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 90.06841439424639,
+     "junction": 105.63481439424639,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 79.94415478516709,
+     "junction": 95.51055478516709,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 85.50904855409128,
+     "junction": 101.07544855409128,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 82.98588234152555,
+     "junction": 91.11988234152555,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 84.91996734917572,
+     "junction": 89.53099462190299,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 79.058738595692,
+     "junction": 80.414158595692,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 79.18544799490559,
+     "junction": 80.98820132823892,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 87.51462697308804,
+     "junction": 94.45185097308804,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 81.35050996503347,
+     "junction": 85.45891996503346,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 84.59794033821474,
+     "junction": 88.18033633821474,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 61.83662694935304,
+     "junction": 63.78070134935304,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 63.534830178653564,
+     "junction": 69.88257192865356,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 84.26380097401632,
+     "junction": 92.14240228310723,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 84.42519649430363,
+     "junction": 97.77449740314728,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 62.8718439344722,
+     "junction": 74.2312011879722,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 77.2551427629515,
+     "junction": 86.6183427629515,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 75.77397716126687,
+     "junction": 78.92767716126687,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 78.984650671,
+     "junction": 99.675650671,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 77.63872704521012,
+     "junction": 98.32972704521012,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 77.41473115076649,
+     "junction": 98.10573115076649,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 79.19290329279093,
+     "junction": 83.86570329279093,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 79.21422735155718,
+     "junction": 83.01582735155718,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 76.79583459728492,
+     "junction": 80.59743459728492,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 75.7524710659972,
+     "junction": 79.55407106599719,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 79.19224796532345,
+     "junction": 94.25674796532344,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 79.18708766308536,
+     "junction": 83.63285045808537,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 76.25021753157074,
+     "junction": 78.17836253157074,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 76.99629422171884,
+     "junction": 80.75880322171884,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770"
+   ]
+  },
+  "the real outline, 2 m/s, 25 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 87.07397809922949,
+     "junction": 140.41157809922947,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 80.42566707841371,
+     "junction": 95.99206707841371,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 71.21817850436784,
+     "junction": 86.78457850436784,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 74.96896550503043,
+     "junction": 90.53536550503043,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 71.44302801139321,
+     "junction": 79.57702801139321,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 73.66502635655826,
+     "junction": 78.27605362928553,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 67.53017745985836,
+     "junction": 68.88559745985836,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 67.5777491380135,
+     "junction": 69.38050247134683,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 78.28259417194668,
+     "junction": 85.21981817194668,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 70.49001797194218,
+     "junction": 74.59842797194217,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 74.15973171679342,
+     "junction": 77.74212771679342,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 47.86012370064813,
+     "junction": 49.80419810064813,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 49.812402058400785,
+     "junction": 56.16014380840078,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 74.56489702477818,
+     "junction": 82.44349833386909,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 74.5635921755906,
+     "junction": 87.91289308443424,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 49.25728729072623,
+     "junction": 60.61664454422623,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 72.74236587419725,
+     "junction": 82.10556587419725,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 71.10761865037298,
+     "junction": 74.26131865037298,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 72.8692735069017,
+     "junction": 93.56027350690171,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 72.08106001929103,
+     "junction": 92.77206001929103,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 72.07777827972991,
+     "junction": 92.76877827972991,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 73.0097843971958,
+     "junction": 77.6825843971958,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 72.26376530365734,
+     "junction": 76.06536530365733,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 71.38624057958125,
+     "junction": 75.18784057958125,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 70.94355127047262,
+     "junction": 74.74515127047262,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 72.37959505370786,
+     "junction": 87.44409505370785,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 72.37737372770508,
+     "junction": 76.82313652270508,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 71.10944984380248,
+     "junction": 73.03759484380248,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 72.07041799765518,
+     "junction": 75.83292699765519,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770"
+   ]
+  },
+  "the real outline, 3 m/s, 25 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 82.33537580671573,
+     "junction": 135.67297580671573,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 75.82914530594762,
+     "junction": 91.39554530594762,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 66.64439943642927,
+     "junction": 82.21079943642927,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 70.61636484350963,
+     "junction": 86.18276484350963,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 67.39642003732506,
+     "junction": 75.53042003732506,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 69.49513995150244,
+     "junction": 74.10616722422971,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 63.48721211986541,
+     "junction": 64.84263211986541,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 63.572750680509365,
+     "junction": 65.3755040138427,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 73.63534406095441,
+     "junction": 80.57256806095441,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 66.21048939162718,
+     "junction": 70.31889939162717,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 69.73404207615945,
+     "junction": 73.31643807615946,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 45.62138932467847,
+     "junction": 47.565463724678466,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 47.31759246973252,
+     "junction": 53.665334219732514,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 70.00099602670358,
+     "junction": 77.87959733579449,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 70.05156190889342,
+     "junction": 83.40086281773706,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 46.67029429806572,
+     "junction": 58.02965155156572,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 67.8196571667493,
+     "junction": 77.1828571667493,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 66.18823405410153,
+     "junction": 69.34193405410153,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 68.0089931033953,
+     "junction": 88.6999931033953,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 67.19075919331459,
+     "junction": 87.8817591933146,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 67.19455808843904,
+     "junction": 87.88555808843904,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 68.15238525378534,
+     "junction": 72.82518525378534,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 67.45196299905864,
+     "junction": 71.25356299905863,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 66.5007061377834,
+     "junction": 70.30230613778339,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 66.07435945223442,
+     "junction": 69.87595945223441,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 67.55776576380724,
+     "junction": 82.62226576380723,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 67.5528475495732,
+     "junction": 71.99861034457321,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 66.21123896687814,
+     "junction": 68.13938396687814,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 67.17037766569204,
+     "junction": 70.93288666569205,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "the real outline, 2 m/s, 40 C": {
+   "watts": 13.438122901532198,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 100.32667608061449,
+     "junction": 153.66427608061448,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.3312,
+     "board": 93.72994449351194,
+     "junction": 109.29634449351194,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.3312,
+     "board": 84.52678020628002,
+     "junction": 100.09318020628002,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.3312,
+     "board": 88.35875677428179,
+     "junction": 103.92515677428179,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.2201000000000002,
+     "board": 84.94346337027952,
+     "junction": 93.07746337027952,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 87.12237984958259,
+     "junction": 91.73340712230986,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 81.03177822979946,
+     "junction": 82.38719822979945,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 81.0937182199808,
+     "junction": 82.89647155331413,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 91.56795038689312,
+     "junction": 98.50517438689312,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.2150999999999998,
+     "board": 83.90638392964813,
+     "junction": 88.01479392964812,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 87.52507348408946,
+     "junction": 91.10746948408946,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 62.015209350208316,
+     "junction": 63.959283750208314,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 63.87308372921849,
+     "junction": 70.22082547921849,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4103438181818185,
+     "board": 87.87913041981382,
+     "junction": 95.75773172890473,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6952760890022732,
+     "board": 87.89577380014357,
+     "junction": 101.24507470898722,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 63.28386478853315,
+     "junction": 74.64322204203314,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 85.92115496379317,
+     "junction": 95.28435496379316,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 84.28743031258956,
+     "junction": 87.44113031258956,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 86.07228196558763,
+     "junction": 106.76328196558764,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 85.27258068980994,
+     "junction": 105.96358068980994,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 85.27176579206343,
+     "junction": 105.96276579206344,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 86.21391441986924,
+     "junction": 90.88671441986924,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 85.48521315604134,
+     "junction": 89.28681315604133,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 84.57968823963637,
+     "junction": 88.38128823963636,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 84.14257506444491,
+     "junction": 87.9441750644449,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 85.59732267716682,
+     "junction": 100.66182267716681,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 85.59484659662792,
+     "junction": 90.04060939162792,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 84.29779015404988,
+     "junction": 86.22593515404988,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 85.2579365780412,
+     "junction": 89.0204455780412,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770",
+    "U740",
+    "U1670",
+    "U1530",
+    "U1540",
+    "U1550",
+    "U1535",
+    "Y1510"
+   ]
+  },
+  "the real outline, corrected currents, 2 m/s, 25 C": {
+   "watts": 13.44967508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 87.37111110259438,
+     "junction": 140.70871110259438,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 81.04193514514526,
+     "junction": 98.42441514514526,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 71.87225029725883,
+     "junction": 89.25473029725883,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 75.49191604593928,
+     "junction": 92.87439604593928,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 70.32854023374695,
+     "junction": 77.49974023374695,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 73.78235633364665,
+     "junction": 78.39338360637392,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 67.03345206815445,
+     "junction": 68.38887206815444,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 67.61570847632015,
+     "junction": 69.41846180965348,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 78.53846355681782,
+     "junction": 85.47568755681782,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 70.11103270296807,
+     "junction": 73.92033670296807,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 74.35588280022027,
+     "junction": 77.93827880022027,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 47.88963033001123,
+     "junction": 49.83370473001123,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 49.78298361518518,
+     "junction": 56.13072536518518,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 74.67324886064728,
+     "junction": 82.46513598792001,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 74.84698125341366,
+     "junction": 88.7324913622573,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 49.208308641402965,
+     "junction": 60.567665894902966,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 72.85381732038377,
+     "junction": 82.21701732038377,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 71.21624330527997,
+     "junction": 74.36994330527997,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 73.01399270160533,
+     "junction": 93.70499270160533,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 72.20999082209782,
+     "junction": 92.90099082209782,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 72.21101471720907,
+     "junction": 92.90201471720907,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 73.1558913764088,
+     "junction": 77.8286913764088,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 72.42804946200397,
+     "junction": 76.22964946200396,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 71.51646998984393,
+     "junction": 75.31806998984392,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 71.08314770530878,
+     "junction": 74.88474770530877,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 72.54006442931578,
+     "junction": 87.60456442931577,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 72.53827523670849,
+     "junction": 76.9840380317085,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 71.23177455540075,
+     "junction": 73.15991955540075,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 72.1945809292065,
+     "junction": 75.95708992920649,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770"
+   ]
+  },
+  "the real outline, corrected currents, 3 m/s, 25 C": {
+   "watts": 13.44967508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 82.62145223788329,
+     "junction": 135.95905223788327,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 76.43616520936783,
+     "junction": 93.81864520936783,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 67.29011123599956,
+     "junction": 84.67259123599956,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 71.14198498553235,
+     "junction": 88.52446498553235,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 66.29365682618537,
+     "junction": 73.46485682618537,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 69.60896887735888,
+     "junction": 74.21999615008615,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 62.9992209177748,
+     "junction": 64.3546409177748,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 63.60972617469591,
+     "junction": 65.41247950802924,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 73.88192272654759,
+     "junction": 80.81914672654759,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 65.83677535263047,
+     "junction": 69.64607935263047,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 69.92413100209596,
+     "junction": 73.50652700209596,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 45.64819360234091,
+     "junction": 47.59226800234091,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 47.29016010587028,
+     "junction": 53.637901855870275,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 70.10282334057078,
+     "junction": 77.89471046784351,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 70.33051646874752,
+     "junction": 84.21602657759117,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 46.62461423339378,
+     "junction": 57.98397148689378,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 67.91807663969468,
+     "junction": 77.28127663969468,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 66.28384397895373,
+     "junction": 69.43754397895373,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 68.14107609756873,
+     "junction": 88.83207609756873,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 67.30681735062136,
+     "junction": 87.99781735062136,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 67.3149203547739,
+     "junction": 88.0059203547739,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 68.28588552728766,
+     "junction": 72.95868552728766,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 67.60419781655482,
+     "junction": 71.40579781655481,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 66.618095434945,
+     "junction": 70.419695434945,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 66.2011067200835,
+     "junction": 70.0027067200835,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 67.70606624103551,
+     "junction": 82.77056624103551,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 67.70164536254363,
+     "junction": 72.14740815754364,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 66.32063276716133,
+     "junction": 68.24877776716133,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 67.28157339853067,
+     "junction": 71.04408239853066,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "the real outline, corrected currents, 2 m/s, 40 C": {
+   "watts": 13.44967508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 100.61977609066194,
+     "junction": 153.95737609066194,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 94.342829020326,
+     "junction": 111.725309020326,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 85.17776870638005,
+     "junction": 102.56024870638005,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 88.88246227980143,
+     "junction": 106.26494227980143,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 83.83287843961098,
+     "junction": 91.00407843961098,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 87.2383542035312,
+     "junction": 91.84938147625847,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 80.53792640009556,
+     "junction": 81.89334640009555,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 81.13120363388867,
+     "junction": 82.933956967222,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 91.82040841822412,
+     "junction": 98.75763241822412,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 83.52905535942321,
+     "junction": 87.33835935942321,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 87.71895868301719,
+     "junction": 91.3013546830172,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 62.04368646645451,
+     "junction": 63.98776086645451,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 63.844280722026596,
+     "junction": 70.1920224720266,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 87.98503088402644,
+     "junction": 95.77691801129917,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 88.17744110754141,
+     "junction": 102.06295121638506,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 63.235959407045605,
+     "junction": 74.5953166605456,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 86.02777408044628,
+     "junction": 95.39097408044628,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 84.3912270409314,
+     "junction": 87.5449270409314,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 86.21234127584721,
+     "junction": 106.90334127584721,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 85.3967544445272,
+     "junction": 106.0877544445272,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 85.40024609219974,
+     "junction": 106.09124609219974,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 86.35537334248279,
+     "junction": 91.02817334248279,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 85.64506262318199,
+     "junction": 89.44666262318198,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 84.70517499734571,
+     "junction": 88.5067749973457,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 84.27742780815024,
+     "junction": 88.07902780815023,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 85.75331234667168,
+     "junction": 100.81781234667167,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 85.75129656057594,
+     "junction": 90.19705935557595,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 84.41533162238117,
+     "junction": 86.34347662238117,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 85.37730214164309,
+     "junction": 89.1398111416431,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770",
+    "U740",
+    "U1670",
+    "U1530",
+    "U1540",
+    "U1550",
+    "U1535",
+    "Y1510"
+   ]
+  },
+  "the same from a 15 V jack, 2 m/s, 25 C": {
+   "watts": 13.88167508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 90.87456305726269,
+     "junction": 144.21216305726267,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 84.46345798397522,
+     "junction": 101.84593798397522,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 72.93903608977809,
+     "junction": 90.32151608977809,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 76.48232891411665,
+     "junction": 93.86480891411665,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 71.21745832416086,
+     "junction": 78.38865832416086,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 75.70846852663364,
+     "junction": 80.31949579936091,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 68.03588196313837,
+     "junction": 69.39130196313836,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 69.18380072556577,
+     "junction": 70.9865540588991,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 1.01496,
+     "board": 83.03003854262296,
+     "junction": 95.10806254262296,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 71.1358175704643,
+     "junction": 74.9451215704643,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 77.08635523717012,
+     "junction": 80.66875123717013,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 48.0231728987957,
+     "junction": 49.9672472987957,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 50.01112971118031,
+     "junction": 56.35887146118031,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 76.94084420394778,
+     "junction": 84.7327313312205,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 76.28644753569536,
+     "junction": 90.171957644539,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 49.48181089206641,
+     "junction": 60.841168145566414,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 73.71625710185891,
+     "junction": 83.0794571018589,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 72.0980915896746,
+     "junction": 75.2517915896746,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 74.17294273053865,
+     "junction": 94.86394273053865,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 73.27820710163878,
+     "junction": 93.96920710163879,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 73.21771186462087,
+     "junction": 93.90871186462087,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 74.33150893397514,
+     "junction": 79.00430893397514,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 73.77573910529583,
+     "junction": 77.57733910529582,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 72.6743253081631,
+     "junction": 76.4759253081631,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 72.07025804664411,
+     "junction": 75.8718580466441,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 73.87972864659099,
+     "junction": 88.94422864659099,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 74.17465640722588,
+     "junction": 78.62041920222589,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 72.27780829793376,
+     "junction": 74.20595329793376,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 73.13704030177595,
+     "junction": 76.89954930177595,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770"
+   ]
+  },
+  "the same from a 15 V jack, 3 m/s, 25 C": {
+   "watts": 13.88167508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 85.92467543626972,
+     "junction": 139.2622754362697,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 79.66461396568025,
+     "junction": 97.04709396568025,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 68.21309257054148,
+     "junction": 85.59557257054148,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 71.99816635200368,
+     "junction": 89.38064635200368,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 67.06045435454703,
+     "junction": 74.23165435454703,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 71.37528637928098,
+     "junction": 75.98631365200825,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 63.87458262759815,
+     "junction": 65.23000262759815,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 65.03135374799973,
+     "junction": 66.83410708133306,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 1.01496,
+     "board": 78.18037208241454,
+     "junction": 90.25839608241454,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 66.7279802026213,
+     "junction": 70.5372842026213,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 72.47674052576629,
+     "junction": 76.05913652576629,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 45.749013933862734,
+     "junction": 47.69308833386273,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 47.470561289136896,
+     "junction": 53.81830303913689,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 72.19790976041622,
+     "junction": 79.98979688768895,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 71.61633482370495,
+     "junction": 85.5018449325486,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 46.844001402275204,
+     "junction": 58.203358655775205,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 68.64274787672473,
+     "junction": 78.00594787672472,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 67.02683035995499,
+     "junction": 70.18053035995499,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 69.14886102869899,
+     "junction": 89.83986102869899,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 68.22752197959099,
+     "junction": 88.91852197959099,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 68.17682325382434,
+     "junction": 88.86782325382434,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 69.30967493603492,
+     "junction": 73.98247493603492,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 68.79413793894561,
+     "junction": 72.5957379389456,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 67.62469360916525,
+     "junction": 71.42629360916524,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 67.0442998128467,
+     "junction": 70.8458998128467,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 68.88817140627637,
+     "junction": 83.95267140627637,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 69.17085600022617,
+     "junction": 73.61661879522617,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 67.22008415173957,
+     "junction": 69.14822915173957,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 68.08223523376553,
+     "junction": 71.84474423376554,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770"
+   ]
+  },
+  "the same from a 15 V jack, 2 m/s, 40 C": {
+   "watts": 13.88167508240341,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 104.04636568824147,
+     "junction": 157.38396568824146,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 97.69019329813909,
+     "junction": 115.0726732981391,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 86.18736300244319,
+     "junction": 103.56984300244319,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 89.81939447323647,
+     "junction": 107.20187447323647,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 84.67300976272676,
+     "junction": 91.84420976272676,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 89.10244149713458,
+     "junction": 93.71346876986185,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 81.48984735049692,
+     "junction": 82.84526735049691,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 82.6421184353033,
+     "junction": 84.44487176863663,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 1.01496,
+     "board": 96.23771899747214,
+     "junction": 108.31574299747214,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 84.5007068564226,
+     "junction": 88.3100108564226,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 90.38077721215822,
+     "junction": 93.96317321215822,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 62.162561060330255,
+     "junction": 64.10663546033025,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 64.05201524796252,
+     "junction": 70.39975699796251,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 90.18557726911308,
+     "junction": 97.97746439638581,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.7232036515022732,
+     "board": 89.55644127392641,
+     "junction": 103.44195138277006,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 63.48664265565401,
+     "junction": 74.845999909154,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.6335999999999999,
+     "board": 86.8345560065389,
+     "junction": 96.1977560065389,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.3102,
+     "board": 85.2170372360042,
+     "junction": 88.3707372360042,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 87.31109009657986,
+     "junction": 108.00209009657986,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 86.40598547989637,
+     "junction": 107.09698547989638,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 86.34890983481006,
+     "junction": 107.03990983481006,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 87.47056497542123,
+     "junction": 92.14336497542122,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 86.93035303292683,
+     "junction": 90.73195303292682,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 85.80275458588379,
+     "junction": 89.60435458588378,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 85.20682739013965,
+     "junction": 89.00842739013964,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 87.03062734205784,
+     "junction": 102.09512734205784,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 87.32201001621586,
+     "junction": 91.76777281121586,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 85.40268630738692,
+     "junction": 87.33083130738692,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.19699000000000005,
+     "board": 86.26274069931392,
+     "junction": 90.02524969931392,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770",
+    "U740",
+    "U1670",
+    "U1530",
+    "U1540",
+    "U1550",
+    "U1535",
+    "U1545",
+    "U1555",
+    "Y1510"
+   ]
+  },
+  "the same, 12 V, without the tone, 2 m/s, 25 C": {
+   "watts": 12.142519874070077,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 84.34471862672561,
+     "junction": 137.6823186267256,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 78.52935639083171,
+     "junction": 95.91183639083171,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 68.2462053579266,
+     "junction": 85.6286853579266,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 72.8966118462683,
+     "junction": 90.2790918462683,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 68.49221025470798,
+     "junction": 75.66341025470798,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 72.08132223689354,
+     "junction": 76.69234950962081,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 65.17501111787251,
+     "junction": 66.53043111787251,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 66.07107972045083,
+     "junction": 67.87383305378415,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 75.6663295771916,
+     "junction": 82.6035535771916,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 67.6913043680853,
+     "junction": 71.5006083680853,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 72.13678625953447,
+     "junction": 75.71918225953448,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 47.702106347803614,
+     "junction": 49.64618074780361,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 49.45974526444018,
+     "junction": 55.80748701444018,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 71.52451453528361,
+     "junction": 79.31640166255634,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6065319469568186,
+     "board": 70.7269683658355,
+     "junction": 82.37238174740642,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 48.820691438405014,
+     "junction": 60.180048691905014,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.0,
+     "board": 56.902297038790884,
+     "junction": 56.902297038790884,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.0,
+     "board": 56.852131669173694,
+     "junction": 56.852131669173694,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 64.81632021057587,
+     "junction": 85.50732021057587,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 62.464627785243984,
+     "junction": 83.15562778524398,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 61.842269439645094,
+     "junction": 82.5332694396451,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 65.15160527495003,
+     "junction": 69.82440527495002,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 66.06112007874464,
+     "junction": 69.86272007874463,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 62.666157880051315,
+     "junction": 66.46775788005131,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 61.203401452957614,
+     "junction": 65.00500145295761,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 65.96231290660616,
+     "junction": 81.02681290660615,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 66.68077264443217,
+     "junction": 71.12653543943217,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 61.10151125149796,
+     "junction": 63.02965625149796,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.0,
+     "board": 59.74782246723572,
+     "junction": 59.74782246723572,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "the same, 12 V, without the tone, 3 m/s, 25 C": {
+   "watts": 12.142519874070077,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 80.04484986545962,
+     "junction": 133.38244986545962,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 74.31624377433809,
+     "junction": 91.69872377433809,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 64.15179900594326,
+     "junction": 81.53427900594326,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 68.92510725281501,
+     "junction": 86.30758725281501,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 64.75206861798381,
+     "junction": 71.92326861798381,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 68.20121230687462,
+     "junction": 72.8122395796019,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 61.43597216925364,
+     "junction": 62.79139216925364,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 62.33559668723225,
+     "junction": 64.13835002056558,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 71.4369379508804,
+     "junction": 78.3741619508804,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 63.77134771169139,
+     "junction": 67.58065171169139,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 68.05915397722602,
+     "junction": 71.64154997722602,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 45.50900062228649,
+     "junction": 47.45307502228649,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 47.04450067752279,
+     "junction": 53.39224242752279,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 67.38753400500353,
+     "junction": 75.17942113227626,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6065319469568186,
+     "board": 66.64877389190127,
+     "junction": 78.29418727347219,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 46.327196462438565,
+     "junction": 57.686553715938565,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.0,
+     "board": 52.9940696870461,
+     "junction": 52.9940696870461,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.0,
+     "board": 52.94232093838566,
+     "junction": 52.94232093838566,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 60.75096292898523,
+     "junction": 81.44196292898523,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 58.4455391818464,
+     "junction": 79.1365391818464,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 57.836308991675466,
+     "junction": 78.52730899167547,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 61.080271797546665,
+     "junction": 65.75307179754667,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 61.94106214275862,
+     "junction": 65.74266214275862,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 58.62424571314672,
+     "junction": 62.42584571314672,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 57.19861576452828,
+     "junction": 61.00021576452828,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 61.84619478642498,
+     "junction": 76.91069478642498,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 62.52021517902833,
+     "junction": 66.96597797402833,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 57.102966528815756,
+     "junction": 59.03111152881576,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.0,
+     "board": 55.77986410778535,
+     "junction": 55.77986410778535,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": []
+  },
+  "the same, 12 V, without the tone, 2 m/s, 40 C": {
+   "watts": 12.142519874070077,
+   "rows": {
+    "U770": {
+     "name": "PMA3-83MP+ PA (junction to ground lead; lead -40 to +85 C)",
+     "W": 1.152,
+     "board": 97.77328640428688,
+     "junction": 151.11088640428687,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U760": {
+     "name": "PMA3-83LN+ driver",
+     "W": 0.36984,
+     "board": 91.98928202205755,
+     "junction": 109.37176202205755,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U810": {
+     "name": "PMA3-83LN+ first LNA",
+     "W": 0.36984,
+     "board": 81.74442607360788,
+     "junction": 99.12690607360788,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U830": {
+     "name": "PMA3-83LN+ second LNA",
+     "W": 0.36984,
+     "board": 86.4401058407987,
+     "junction": 103.8225858407987,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U850": {
+     "name": "ADL5380 demodulator (theta_JC)",
+     "W": 1.07568,
+     "board": 82.11844566190523,
+     "junction": 89.28964566190523,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U740": {
+     "name": "ADL5375 modulator (theta_JC as the ADL5380's: the sheet gives theta_JA only)",
+     "W": 0.9661200000000001,
+     "board": 85.65926201794643,
+     "junction": 90.2702892906737,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U500": {
+     "name": "MAX2871 synthesizer, receive",
+     "W": 0.40259999999999996,
+     "board": 78.80154191837298,
+     "junction": 80.15696191837297,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U520": {
+     "name": "MAX2871 synthesizer, transmit",
+     "W": 0.40259999999999996,
+     "board": 79.69973789366128,
+     "junction": 81.50249122699461,
+     "tjmax": 150,
+     "board_limit": 85
+    },
+    "U210": {
+     "name": "TPS7A4700 8 V regulator (psi_JB)",
+     "W": 0.5829599999999999,
+     "board": 89.11975251168184,
+     "junction": 96.05697651168184,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U220": {
+     "name": "TPS7A9401 5 V receive (R_theta_JB)",
+     "W": 0.1994399999999998,
+     "board": 81.25337768924383,
+     "junction": 85.06268168924383,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U230": {
+     "name": "TPS7A9401 5 V transmit",
+     "W": 0.18755999999999984,
+     "board": 85.64449336208436,
+     "junction": 89.22688936208436,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U240": {
+     "name": "TPS7A9401 5 V analog",
+     "W": 0.101784,
+     "board": 61.88228555799271,
+     "junction": 63.82635995799271,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U250": {
+     "name": "TPS7A9401 2.5 V",
+     "W": 0.3323425,
+     "board": 63.55886050324413,
+     "junction": 69.90660225324413,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U320": {
+     "name": "TPS62933F 5.5 V buck (psi_JB)",
+     "W": 0.4058274545454548,
+     "board": 85.00963365763859,
+     "junction": 92.80152078491132,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U330": {
+     "name": "TPS62933F 3.8 V buck",
+     "W": 0.6065319469568186,
+     "board": 84.23223386178834,
+     "junction": 95.87764724335926,
+     "tjmax": 150,
+     "board_limit": null
+    },
+    "U310": {
+     "name": "TPS7A2018 1.8 V (psi_JB, SOT-23-5)",
+     "W": 0.209969635,
+     "board": 62.891122362846545,
+     "junction": 74.25047961634654,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1670": {
+     "name": "NB7L1008 fan-out, the tone (theta_JC)",
+     "W": 0.0,
+     "board": 70.45963695920858,
+     "junction": 70.45963695920858,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1720": {
+     "name": "LTC5510 mixer (theta_JC)",
+     "W": 0.0,
+     "board": 70.40888592594328,
+     "junction": 70.40888592594328,
+     "tjmax": 150,
+     "board_limit": 105
+    },
+    "U1530": {
+     "name": "MC100EP52 (GUESS: sheet has theta_JA 190, theta_JC 44)",
+     "W": 0.1881,
+     "board": 78.32106474297544,
+     "junction": 99.01206474297544,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1540": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 75.98470784576845,
+     "junction": 96.67570784576846,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1550": {
+     "name": "MC100EP52 (the same guess)",
+     "W": 0.1881,
+     "board": 75.36684772878628,
+     "junction": 96.05784772878629,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1520": {
+     "name": "LMK1D1204 (psi_JB)",
+     "W": 0.198,
+     "board": 78.65436133993158,
+     "junction": 83.32716133993158,
+     "tjmax": 125,
+     "board_limit": 105
+    },
+    "U1535": {
+     "name": "LMK00105 (psi_JB)",
+     "W": 0.1485,
+     "board": 79.54793144487346,
+     "junction": 83.34953144487345,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1545": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 76.17854456348635,
+     "junction": 79.98014456348635,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1555": {
+     "name": "LMK00105",
+     "W": 0.1485,
+     "board": 74.72846035581009,
+     "junction": 78.53006035581008,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "Y1510": {
+     "name": "Si549 oscillator (its theta_JA: too high, safe)",
+     "W": 0.2739,
+     "board": 79.45034984067327,
+     "junction": 94.51484984067326,
+     "tjmax": 125,
+     "board_limit": 85
+    },
+    "U1500": {
+     "name": "TPS7A9401 station clock",
+     "W": 0.2327624500000001,
+     "board": 80.15391654782015,
+     "junction": 84.59967934282015,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1590": {
+     "name": "TPS7A9401 its drivers",
+     "W": 0.10095000000000001,
+     "board": 74.62842439306318,
+     "junction": 76.55656939306319,
+     "tjmax": 125,
+     "board_limit": null
+    },
+    "U1660": {
+     "name": "TPS7A9401 tone",
+     "W": 0.0,
+     "board": 73.28511419207437,
+     "junction": 73.28511419207437,
+     "tjmax": 125,
+     "board_limit": null
+    }
+   },
+   "over": [
+    "U770",
+    "U740"
+   ]
+  }
+ }
+}

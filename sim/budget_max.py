@@ -26,6 +26,11 @@ MAXIMUM = {
     "THS4541": (11 / 10.1, "10.1 typ, 11 max"),
     "CDCLVD1204": (58 / 40.0, "at 100 MHz: 40 typ, 58 max"),
     "AD9251-80": (72.9 / 69.0, "AVDD at 80 MSPS: 69.0 typ, 72.9 max"),
+    # rev C's parts, read 2026-12-28 (sim/circuit/power_heat.py, from datasheets/revC and datasheets/txt)
+    "Si549": (121 / 83.0, "LVDS: 83 typ, 121 max"),
+    "TPS7A9401": (22 / 15.0, "its own current: 15 typ, 22 max"),
+    "NB7L1008": (242 / 192.0, "192 typ, 242 max"),
+    "LMK1D1204": (72 / 60.0, "60 typ, 72 max"),
 }
 DEFAULT = 1.25
 LIMIT = 1000.0

@@ -1,0 +1,119 @@
+{
+ "signal": {
+  "5.25 GHz": {
+   "input_dbm": -27.6473,
+   "mv": {
+    "+0.8 dB of gain": 10.8068,
+    "-2.0 dB of gain": 7.82883,
+    "duty 49 %, -2 dB": 6.19454,
+    "slowest edges, 400 mV, -2 dB": 1.97722
+   }
+  },
+  "5.75 GHz": {
+   "input_dbm": -29.2695,
+   "mv": {
+    "+0.8 dB of gain": 8.96572,
+    "-2.0 dB of gain": 6.49509,
+    "duty 49 %, -2 dB": 4.87878,
+    "slowest edges, 400 mV, -2 dB": 1.41268
+   }
+  }
+ },
+ "noise": [
+  {
+   "mv": 8.0,
+   "share": 1.0,
+   "ps_1s": 0.00158193,
+   "readings_per_direction": 175.0
+  },
+  {
+   "mv": 8.0,
+   "share": 0.1,
+   "ps_1s": 0.0158193,
+   "readings_per_direction": 175.0
+  },
+  {
+   "mv": 8.0,
+   "share": 0.01,
+   "ps_1s": 0.158193,
+   "readings_per_direction": 175.0
+  },
+  {
+   "mv": 2.0,
+   "share": 1.0,
+   "ps_1s": 0.00632773,
+   "readings_per_direction": 175.0
+  },
+  {
+   "mv": 2.0,
+   "share": 0.1,
+   "ps_1s": 0.0632773,
+   "readings_per_direction": 175.0
+  },
+  {
+   "mv": 2.0,
+   "share": 0.01,
+   "ps_1s": 0.632773,
+   "readings_per_direction": 175.0
+  }
+ ],
+ "data": [
+  {
+   "grid": "3 x 3",
+   "share": 0.1,
+   "ps_1s": 0.0944325
+  },
+  {
+   "grid": "3 x 3",
+   "share": 0.01,
+   "ps_1s": 0.990417
+  },
+  {
+   "grid": "5 x 5",
+   "share": 0.1,
+   "ps_1s": 0.112736
+  },
+  {
+   "grid": "5 x 5",
+   "share": 0.01,
+   "ps_1s": 1.18238
+  }
+ ],
+ "lo": {
+  "the 5 x 5 corner": {
+   "tx_out_dbm": 20.0,
+   "lo_dbm": -3.65983
+  },
+  "a pilot, trims at zero (2 steps)": {
+   "tx_out_dbm": 14.8812,
+   "lo_dbm": -8.77867
+  },
+  "the pilot at -I with the idle's offset on (1 step)": {
+   "tx_out_dbm": 8.86057,
+   "lo_dbm": -14.7993
+  },
+  "the idle (1 step)": {
+   "tx_out_dbm": 8.86057,
+   "lo_dbm": -14.7993
+  }
+ },
+ "geometry": {
+  "offset off (trims at zero)": {
+   "worst_deg": 2.54444e-14,
+   "worst_ps": 1.34627e-14,
+   "slope_least": 1.0,
+   "slope_most": 1.0
+  },
+  "offset on (the idle at +1 step)": {
+   "worst_deg": 3.19464,
+   "worst_ps": 1.69029,
+   "slope_least": 0.894427,
+   "slope_most": 1.11803
+  }
+ },
+ "flicker": {
+  "adc_uv_rthz": 0.376632,
+  "mixer_white_nv_rthz": 3.63638,
+  "corner_that_equals_adc_at_25hz_khz": 268.186
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "what": "sim/concept/latency.py: simulated with the chain model, nothing measured",
+ "copper_ns": {
+  "rx": 0.801,
+  "cmp": 0.122,
+  "tx": 0.925
+ },
+ "modelled_legs_ns": {
+  "rx_rf": 0.8755028535544813,
+  "rx_copper": 0.801,
+  "rx_edge": 0.8014796903695222,
+  "comparator": 0.225,
+  "cmp_copper": 0.122,
+  "tx_copper": 0.925,
+  "tx_drive": 0.28330038910776434,
+  "tx_rf": 1.1080054159963657
+ },
+ "edge_10_90_ns": {
+  "rx_jack": 0.6325659642534207,
+  "at_comparators": 1.4554748239312616
+ },
+ "turnaround": {
+  "3x3, FPGA fast corner 1.7 ns": [
+   6.772910799909995,
+   6.849126051824634
+  ],
+  "3x3, FPGA scaled 2.6 ns": [
+   7.672910799909995,
+   7.749126051824635
+  ],
+  "3x3, FPGA scaled 3.0 ns": [
+   8.072910799909994,
+   8.149126051824634
+  ],
+  "3x3, FPGA slow corner 4.6 ns": [
+   9.672910799909996,
+   9.749126051824636
+  ],
+  "5x5, FPGA fast corner 1.7 ns": [
+   6.772910799909995,
+   7.285474883544209
+  ],
+  "5x5, FPGA scaled 2.6 ns": [
+   7.672910799909995,
+   8.18547488354421
+  ],
+  "5x5, FPGA scaled 3.0 ns": [
+   8.072910799909994,
+   8.585474883544208
+  ],
+  "5x5, FPGA slow corner 4.6 ns": [
+   9.672910799909996,
+   10.18547488354421
+  ]
+ },
+ "sum_of_modelled_legs_without_fpga_ns": 5.141288349028134,
+ "edge_leg_by_arm_bandwidth_ns": {
+  "250 MHz": [
+   0.904974869961725,
+   1.6729972731816662
+  ],
+  "320 MHz": [
+   0.8014815475456007,
+   1.455480394844197
+  ],
+  "500 MHz": [
+   0.6575761277906018,
+   1.2183757053096258
+  ]
+ },
+ "edge_leg_if_twice_as_slow_ns": [
+  1.5163810930900201,
+  2.9429508566045337
+ ],
+ "noise_bandwidth_with_the_receive_chain_mhz": 281.12813746441407,
+ "noise_bandwidth_same_span_flat_mhz": 273.9695550875206,
+ "passing_pulse_peak": {
+  "0.08 ns": 0.057692046467174796,
+  "0.20 ns": 0.14359842402172263,
+  "0.30 ns": 0.21399598540941078,
+  "0.40 ns": 0.28276468979753433,
+  "0.60 ns": 0.41349419470292786,
+  "0.85 ns": 0.5602563630311777,
+  "1.00 ns": 0.6377926756827126
+ },
+ "legs": [
+  [
+   "receive RF, jack to demodulator",
+   0.88,
+   0.88,
+   1.3,
+   "simulated; high: the documents' estimate"
+  ],
+  [
+   "edge to its threshold",
+   0.66,
+   0.8,
+   1.52,
+   "simulated from data-sheet bandwidths; high: twice as slow, as rev A's was"
+  ],
+  [
+   "comparator",
+   0.21,
+   0.23,
+   0.25,
+   "data sheet (6.5; figure 6-15)"
+  ],
+  [
+   "copper, demodulator to connector",
+   0.92,
+   0.92,
+   0.92,
+   "routed copper"
+  ],
+  [
+   "connector and the carrier's traces, in and out",
+   0.2,
+   0.6,
+   1.2,
+   "a guess: in no document in full"
+  ],
+  [
+   "FPGA, pin to pin",
+   1.7,
+   2.8,
+   4.6,
+   "Vivado's fast corner; scaled; slow corner"
+  ],
+  [
+   "copper, connector to modulator",
+   0.93,
+   0.93,
+   0.93,
+   "routed copper"
+  ],
+  [
+   "drive network and modulator's baseband",
+   0.28,
+   0.28,
+   0.4,
+   "simulated from a data-sheet bandwidth; high: a guess"
+  ],
+  [
+   "transmit RF, modulator to jack",
+   0.9,
+   1.11,
+   1.2,
+   "low: the documents' estimate; simulated; high: a guess"
+  ]
+ ],
+ "total_ns": [
+  6.7,
+  8.6,
+  12.3
+ ],
+ "document_row_sum_ns": [
+  8.33,
+  8.73
+ ]
+}

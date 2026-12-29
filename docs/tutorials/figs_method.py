@@ -344,7 +344,7 @@ def t2_02_rulers():
                        "A ruler repeats, so a coarser one must name the tick, to within half of it.",
                        evidence="estimated", rect=(0.20, 0.17, 0.75, 0.60))
     rows = [("1 pps from GPS", 15e3, 1e12, "reads to 10 to 20 ns, repeats every second", fs.SERIES[2]),
-            ("marks on the radio", 17.0, 1e7, "one mark reads to 17 ps; they repeat every 10 µs", fs.SERIES[1]),
+            ("marks on the radio", 20.0, 1e7, "one mark reads to about 20 ps; they repeat every 10 µs", fs.SERIES[1]),
             ("the carrier's phase", 0.25, 190.5, "reads to 0.1 to 0.4 ps, repeats every 190 ps (5.25 GHz)", fs.SERIES[0])]
     for i, (name, res, rep, a, col) in enumerate(rows):
         y = 2 - i
@@ -366,7 +366,7 @@ def t2_02_rulers():
     ax.grid(axis="y", visible=False)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("a bar runs from what its ruler reads to (left) to how often it repeats (right)")
-    fs.footer(fig, "Marks and carrier: sim/twtt, at 38 dB of signal to noise. GPS: an estimate. "
+    fs.footer(fig, "Marks and carrier: sim/twtt, 38 dB at the idle. GPS: an estimate. "
                    "VLBI's group delay and phase delay work the same way.")
     fs.save(fig, "t2_02_rulers")
 
@@ -401,7 +401,63 @@ def t2_03_clock_tree():
     fs.save(fig, "t2_03_clock_tree")
 
 
-ALL = [t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card, t2_01_twoway, t2_02_rulers, t2_03_clock_tree]
+def t1_06_lock():
+    """Why idling on the carrier gives the receiver one phase to lock to, where a two-level radio has two."""
+    import numpy as np
+    fig, ax = fs.canvas("Idling on the carrier leaves one place to lock",
+                        "The receiver must find the sender's phase. A signal that averages to zero leaves it two answers.",
+                        evidence="concept")
+    s = 7.6                                                    # canvas units a grid step
+
+    def plane(cx, cy, head, down=20.0):
+        fs.text(ax, cx, 74.0, head, size=fs.T_BODY, weight="bold")
+        ax.plot([cx - 25, cx + 25], [cy, cy], color=fs.AXIS, lw=1.3, zorder=1)
+        ax.plot([cx, cx], [cy - down, cy + 20], color=fs.AXIS, lw=1.3, zorder=1)
+        fs.text(ax, cx + 26.5, cy, "I", size=fs.T_MIN, color=fs.INK2)
+        fs.text(ax, cx, cy + 21.8, "Q", size=fs.T_MIN, color=fs.INK2)
+
+    def turn(cx, cy, r, note):
+        t = np.radians(np.linspace(205, 335, 60))
+        ax.plot(cx + r * np.cos(t), cy + r * np.sin(t), color=fs.INK2, lw=1.6, zorder=2)
+        ax.annotate("", (cx + r * np.cos(t[-1]) + 0.5, cy + r * np.sin(t[-1]) + 1.0), (cx + r * np.cos(t[-2]), cy + r * np.sin(t[-2])),
+                    arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.6, mutation_scale=13))
+        fs.text(ax, cx, cy - r - 2.4, note, size=fs.T_MIN, color=fs.INK2)
+
+    # a two-level radio
+    cx, cy = 40.0, 46.0
+    plane(cx, cy, "Two levels: + and −", down=12.0)
+    for i in (-1, 1):
+        fs.dot(ax, cx + i * 2 * s, cy, fs.BLUE, size=15)
+    ax.plot([cx], [cy], "o", ms=13, mfc="none", mec=fs.INK, mew=2.2, zorder=6)
+    fs.text(ax, cx + 1.6, cy + 4.2, "the average: nothing", size=fs.T_MIN, ha="left")
+    turn(cx, cy, 17.5, "turned half way round, it looks the same")
+    fs.pill(ax, cx, 15.5, "two places to lock: 0° and 180°", fc=fs.ORANGE_WASH, ec=fs.ORANGE)
+    fs.text(ax, cx, 9.0, "the predecessor, measured: up to 0.17 s to lock,\na false lock just below the carrier", size=fs.T_MIN,
+            color=fs.INK2, linespacing=1.25)
+    # this card
+    cx, cy = 116.0, 46.0
+    plane(cx, cy, "This card: an idle, and steps away from it", down=14.0)
+    for i in (0, 1, 2):
+        for q in (-1, 0, 1):
+            if (i, q) != (1, 0):
+                fs.dot(ax, cx + i * s, cy + q * s, fs.BLUE, size=12)
+            ax.plot([cx - i * s], [cy + q * s], "o", ms=9, color=fs.GRID, mec=fs.AXIS, mew=1.0, zorder=2)
+    fs.dot(ax, cx + s, cy, fs.BLUE, size=16)
+    ax.plot([cx + s], [cy], "o", ms=24, mfc="none", mec=fs.INK, mew=2.2, zorder=6)
+    ax.annotate("the average: the idle,\non +I", (cx + s + 1.6, cy + 1.6), (cx + 1.9 * s, cy + 2.3 * s), fontsize=fs.T_MIN, color=fs.INK,
+                ha="left", va="center", linespacing=1.2, arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.2))
+    fs.text(ax, cx - 1.9 * s, cy + 2.3 * s, "turned half way round:\nthe average is on −I", size=fs.T_MIN, color=fs.INK2,
+            linespacing=1.2)
+    fs.pill(ax, cx, 15.5, "one place to lock", fc=fs.BLUE_WASH, ec=fs.BLUE)
+    fs.text(ax, cx, 9.0, "simulated: 0.6 to 1.5 ms to lock from anywhere\nwithin ±500 kHz, with messages flowing", size=fs.T_MIN,
+            color=fs.INK2, linespacing=1.25)
+    fs.footer(fig, "Measured on the predecessor: its LOCK.md. Simulated: sim/lock/carrier_loop.py, a loop in the FPGA on the "
+                   "angle of the mean.", y=0.03)
+    fs.save(fig, "t1_06_lock")
+
+
+ALL = [t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card, t1_06_lock, t2_01_twoway, t2_02_rulers,
+       t2_03_clock_tree]
 
 if __name__ == "__main__":
     want = sys.argv[1:]

@@ -14,14 +14,21 @@ horizontal-plate correlations, iterated on the plate's own mean rise, and radiat
 part's junction sits above the plate under it by its maker's junction-to-board figure (psi_JB or R_theta_JB, from its
 data sheet; the RF amplifiers' from their thermal resistance to the paddle). Cases: still air on the bench (the card
 on its carrier, the bottom face 10 mm over the carrier's own board, which radiates back), and air moving at 1, 2 and
-3 m/s across it. Ambient 25 C, and 40 C for a closed box.
+3 m/s along the card's length or across its width. Ambient 25 C, and 40 C for a closed box. Air across the card
+cools it better than the same air along it: a laminar film thickens with the way the air has come over the plate,
+68.5 mm across and 213 mm along (the plate's own mean film goes as one over the root of that length).
 
-The gate (tools/final_checks.py): the README asks for air at 2 m/s or more across the card (a fan on its header), so
-every part must be within its limits at 2 and 3 m/s; the still-air cases are printed for the record. The plate is the
+The gate (tools/final_checks.py): the README asks for a fan blowing across the card at 2 m/s or more, or along it at
+3 m/s or more, so every part must be within its limits in those cases (GATED); the others are printed for the
+record. (Until 2026-12-28 the gate was 2 m/s along the card. Rev C's real outline is over there: see INSIDE.) The plate is the
 board's own outline, read from its Edge.Cuts; a part that falls outside it, or a temperature that is not a number, is
 an error. (Until 2026-12-16 the plate was a constant 120 mm, left from before the board grew to 168 mm: nine of the
 parts were off it, their temperatures NaN, and NaN is never over a limit. Design review round 1: Kimi K3.1 Pro's
 G3-1, GPT-6.3 Astra's T1.)
+
+Only the cells inside the outline are board (INSIDE). Rev C is a T: its tongue is 41 mm of the 68.5 mm width, so 8 % of
+the outline's box is air, and the PA stands at one of the two missing corners. Until 2026-12-28 the whole box was
+cooled as copper: the PA's lead read 82 C at 2 m/s where the real outline gives 87 (found by sim/circuit/power_heat.py).
 
 What it leaves out, each on the safe side: heat into the carrier through the FMC connector's 160 pins and the
 standoffs, into the jacks and cables, and the RF power that leaves through the antenna jack (up to 0.25 W).
@@ -41,7 +48,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 sys.path.insert(0, os.path.join(ROOT, "mfg"))
 
-W, H = None, None                   # mm, the plate: set from the board's Edge.Cuts by board_parts()
+W, H = None, None                   # mm, the plate's box: set from the board's Edge.Cuts by board_parts()
+INSIDE = None                       # (ny, nx) of CELL: which cells of that box are board, set there too
 CELL = 0.5
 K_CU, K_FR4 = 390.0, 0.30           # W/m/K
 T_PCB = 1.6e-3
@@ -77,6 +85,22 @@ THETA = {
     "U320": (19.2, "psi", 150, None, "TPS62933F 5.5 V buck (psi_JB)"),
     "U330": (19.2, "psi", 150, None, "TPS62933F 3.8 V buck"),
     "U310": (54.1, "psi", 125, None, "TPS7A2018 1.8 V (psi_JB, SOT-23-5)"),
+    # rev C's parts (datasheets/revC and datasheets/txt). The MC100EP52's sheet gives junction to ambient (190) and to
+    # case (41 to 44) only: 110 to the board is a guess between them. The Si549's is its junction to ambient, which
+    # is too high for a part on copper, so safe.
+    "U1670": (12.0, "paddle", 125, 85, "NB7L1008 fan-out, the tone's gate (theta_JC)"),
+    "U1720": (6.0, "paddle", 150, 105, "LTC5510 mixer, the transmit monitor (theta_JC)"),
+    "U1530": (110.0, "psi", 125, 85, "MC100EP52 flip-flop (a guess: the sheet has theta_JA 190, theta_JC 44)"),
+    "U1540": (110.0, "psi", 125, 85, "MC100EP52 flip-flop (the same guess)"),
+    "U1550": (110.0, "psi", 125, 85, "MC100EP52 flip-flop (the same guess)"),
+    "U1520": (23.6, "psi", 125, 105, "LMK1D1204 fan-out (psi_JB)"),
+    "U1535": (25.6, "psi", 125, 85, "LMK00105 buffer (psi_JB)"),
+    "U1545": (25.6, "psi", 125, 85, "LMK00105 buffer"),
+    "U1555": (25.6, "psi", 125, 85, "LMK00105 buffer"),
+    "Y1510": (55.0, "psi", 125, 85, "Si549 station clock (its theta_JA, so high)"),
+    "U1500": (19.1, "psi", 125, None, "TPS7A9401 3.3 V station clock"),
+    "U1590": (19.1, "psi", 125, None, "TPS7A9401 3.3 V clock drivers"),
+    "U1660": (19.1, "psi", 125, None, "TPS7A9401 3.3 V tone"),
 }
 
 
@@ -143,8 +167,17 @@ def board_parts(pcb=None):
     xs = [x for e in B["edges"] for x, _ in e]
     ys = [y for e in B["edges"] for _, y in e]
     ox, oy = min(xs), min(ys)
-    global W, H
+    global W, H, INSIDE
     W, H = max(xs) - ox, max(ys) - oy
+    nx, ny = int(round(W / CELL)), int(round(H / CELL))
+    INSIDE = np.zeros((ny, nx), bool)                     # a cell is board if a ray from its centre crosses the
+    cx = (np.arange(nx) + 0.5) * CELL + ox                # outline an odd number of times
+    for j in range(ny):
+        y = (j + 0.5) * CELL + oy + 1e-6
+        for e in B["edges"]:
+            for (xa, ya), (xb, yb) in zip(e[:-1], e[1:]):
+                if (ya > y) != (yb > y):
+                    INSIDE[j] ^= cx > xa + (y - ya) / (yb - ya) * (xb - xa)
     out = {}
     for f in B["fps"]:
         pads = [p for p in f["pads"] if any(l.endswith(".Cu") for l in p["layers"])]
@@ -168,18 +201,18 @@ def board_parts(pcb=None):
     return out
 
 
-def air(case, tm, ta):
+def air(case, tm, ta, across=False):
     """(h_top, h_bottom) in W/m2/K at the plate's mean temperature tm, C: convection plus radiation"""
     Tf = 273.15 + (tm + ta) / 2
     k, nu, al, pr = 0.0263 + 7.6e-5 * (Tf - 300), 1.57e-5 + 9.6e-8 * (Tf - 300), 2.22e-5 + 1.35e-7 * (Tf - 300), 0.71
     dT = max(tm - ta, 0.5)
-    L = (W * H) / (2 * (W + H)) * 1e-3                   # the plate's area over its perimeter
+    L = INSIDE.sum() * CELL ** 2 / (2 * (W + H)) * 1e-3   # the board's area over its perimeter (a T's is its box's)
     Ra = 9.81 / Tf * dT * L ** 3 / (nu * al)
     top = 0.54 * k / L * Ra ** 0.25                       # hot face up (laminar)
     tc = ta + CARRIER_RISE
     bot = k / GAP                                         # the still layer between the card and the carrier
-    if case > 0:                                          # air at `case` m/s along the card's length, both faces
-        Lf = W * 1e-3
+    if case > 0:                                          # air at `case` m/s along the card's length or across
+        Lf = (H if across else W) * 1e-3                  # its width, both faces: a laminar plate's mean film
         fz = 0.664 * k / Lf * (case * Lf / nu) ** 0.5 * pr ** (1 / 3.0)
         top, bot = max(top, fz), max(bot, fz)
     T, Ta, Tc = 273.15 + tm, 273.15 + ta, 273.15 + tc
@@ -189,7 +222,7 @@ def air(case, tm, ta):
     return top + rtop, bot + rbot, tc
 
 
-def solve(P, parts, case, ta):
+def solve(P, parts, case, ta, across=False):
     nx, ny = int(round(W / CELL)), int(round(H / CELL))
     G = sum(K_CU * t * f for t, f in LAYERS) + K_FR4 * T_PCB      # W/K per square
     A = (CELL * 1e-3) ** 2
@@ -207,23 +240,32 @@ def solve(P, parts, case, ta):
                              % (ref, x0, x1, y0, y1, W, H))
         i0, i1 = max(0, int(x0 / CELL)), min(nx - 1, int(x1 / CELL))
         j0, j1 = max(0, int(y0 / CELL)), min(ny - 1, int(y1 / CELL))
-        q[j0:j1 + 1, i0:i1 + 1] += w / ((i1 - i0 + 1) * (j1 - j0 + 1))
+        on = INSIDE[j0:j1 + 1, i0:i1 + 1]
+        if not on.any():
+            if w >= 0.03:
+                raise SystemExit("thermal: FAIL: %s dissipates %.2f W and stands outside the board's outline" % (ref, w))
+            continue
+        q[j0:j1 + 1, i0:i1 + 1] += w * on / on.sum()
     idx = np.arange(nx * ny).reshape(ny, nx)
     rows, cols, vals = [], [], []
-    for (a, b) in ((idx[:, :-1], idx[:, 1:]), (idx[:-1, :], idx[1:, :])):
-        a, b = a.ravel(), b.ravel()
+    for a, b, ok in ((idx[:, :-1], idx[:, 1:], INSIDE[:, :-1] & INSIDE[:, 1:]),      # heat flows only from board to board
+                     (idx[:-1, :], idx[1:, :], INSIDE[:-1, :] & INSIDE[1:, :])):
+        a, b = a[ok], b[ok]
         rows += [a, b, a, b]
         cols += [a, b, b, a]
         vals += [np.full(a.size, G), np.full(a.size, G), np.full(a.size, -G), np.full(a.size, -G)]
     Lap = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nx * ny, nx * ny))
+    on = INSIDE.ravel()
     tm = ta + 30.0
-    for _ in range(8):
-        ht, hb, tc = air(case, tm, ta)
-        M = Lap + sp.identity(nx * ny, format="csr") * ((ht + hb) * A)
-        T = spla.spsolve(M.tocsc(), q.ravel() + (ht * ta + hb * tc) * A).reshape(ny, nx)
-        if abs(T.mean() - tm) < 0.05:
+    for _ in range(10):
+        ht, hb, tc = air(case, tm, ta, across)
+        # a cell outside the outline is air at the room's temperature and joins nothing
+        M = Lap + sp.diags(np.where(on, (ht + hb) * A, 1.0))
+        T = spla.spsolve(M.tocsc(), q.ravel() + np.where(on, (ht * ta + hb * tc) * A, ta)).reshape(ny, nx)
+        mean = T[INSIDE].mean()
+        if abs(mean - tm) < 0.05:
             break
-        tm = T.mean()
+        tm = mean
     return T, (ht, hb)
 
 
@@ -233,7 +275,8 @@ def junctions(T, P, parts):
         if ref not in parts:
             continue
         x0, x1, y0, y1, nv = parts[ref]
-        cells = T[int(y0 / CELL):int(y1 / CELL) + 1, int(x0 / CELL):int(x1 / CELL) + 1]
+        sl = (slice(int(y0 / CELL), int(y1 / CELL) + 1), slice(int(x0 / CELL), int(x1 / CELL) + 1))
+        cells = T[sl][INSIDE[sl]]
         if cells.size == 0 or not np.all(np.isfinite(cells)):
             raise SystemExit("thermal: FAIL: no board temperature under %s (off the plate, or not a number)" % ref)
         tb = cells.mean()
@@ -250,9 +293,12 @@ def junctions(T, P, parts):
     return out
 
 
-CASES = [("still air, 25 C", 0, 25.0), ("still air, 40 C (a closed box)", 0, 40.0), ("1 m/s, 25 C", 1.0, 25.0),
-         ("2 m/s, 25 C", 2.0, 25.0), ("3 m/s, 25 C", 3.0, 25.0)]
-REQUIRED = 2.0                      # m/s: the README's fan; slower cases are printed, not gated
+# (name, m/s, ambient C, across the width, gated)
+CASES = [("still air, 25 C", 0, 25.0, False, False), ("still air, 40 C (a closed box)", 0, 40.0, False, False),
+         ("1 m/s along the card, 25 C", 1.0, 25.0, False, False), ("2 m/s along the card, 25 C", 2.0, 25.0, False, False),
+         ("3 m/s along the card, 25 C", 3.0, 25.0, False, True), ("2 m/s across the card, 25 C", 2.0, 25.0, True, True),
+         ("3 m/s across the card, 25 C", 3.0, 25.0, True, True)]
+REQUIRED = "a fan across the card at 2 m/s or more, or along it at 3 m/s or more"       # the README's words
 
 
 def main():
@@ -270,27 +316,27 @@ def main():
             if w >= 0.03:
                 print("  %-6s %-22s %.3f W" % (ref, c.parts[ref].value[:22] if ref in c.parts else "?", w))
     parts = board_parts(a.pcb)
-    print("the plate: %.1f x %.1f mm (the board's Edge.Cuts); %d hot parts on it" % (W, H, sum(1 for r in THETA if r in parts)))
+    print("the plate: the board's outline (Edge.Cuts), %.0f %% of its %.1f x %.1f mm box; %d hot parts on it"
+          % (100.0 * INSIDE.mean(), W, H, sum(1 for r in THETA if r in parts)))
     missing = [r for r in THETA if r not in parts]
     if missing:
         raise SystemExit("thermal: FAIL: not on the board: %s" % " ".join(missing))
     worst, info = [], []
-    for name, v, ta in CASES:
-        T, (ht, hb) = solve(P, parts, v, ta)
+    for name, v, ta, across, gated in CASES:
+        T, (ht, hb) = solve(P, parts, v, ta, across)
         print("\n%s: the board %.1f C mean, %.1f C at its hottest (film %.1f / %.1f W/m2/K top / bottom)"
-              % (name, T.mean(), T.max(), ht, hb))
+              % (name, T[INSIDE].mean(), T[INSIDE].max(), ht, hb))
         for ref, what, w, nv, tb, tj, tjmax, tbmax in junctions(T, P, parts):
             bad = tj > tjmax - 10 or (tbmax is not None and tb > tbmax)
-            gated = v >= REQUIRED
             if bad:
                 (worst if gated else info).append((name, ref))
             print("  %-5s %-58s %.2f W %2d vias  %s %5.1f C%s  junction %5.1f C (limit %d)%s"
                   % (ref, what[:58], w, nv, "lead " if THETA[ref][1] == "lead" else "board", tb,
                      (" (limit %d)" % tbmax) if tbmax else "           ",
-                     tj, tjmax, ("  OVER " if gated else "  over without the fan") if bad else ""))
-    print("\nthermal: without the fan (not gated), over in: %s" % ("; ".join("%s %s" % w for w in info) or "none"))
-    print("thermal: %s" % ("every part within its limits (a junction 10 C under its maximum) at %g m/s and more"
-                           % REQUIRED if not worst else "FAIL at %g m/s and more: " % REQUIRED
+                     tj, tjmax, ("  OVER " if gated else "  over (not gated)") if bad else ""))
+    print("\nthermal: over in the cases that are not gated: %s" % ("; ".join("%s %s" % w for w in info) or "none"))
+    print("thermal: %s" % ("every part within its limits (a junction 10 C under its maximum) with %s"
+                           % REQUIRED if not worst else "FAIL with %s: " % REQUIRED
                            + "; ".join("%s %s" % w for w in worst)))
     return 1 if worst else 0
 
