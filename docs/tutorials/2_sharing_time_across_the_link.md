@@ -5,7 +5,7 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Two animations and twelve slides: four on the method,
+It needs nothing from Tutorial 1 but the idea of a carrier. Three animations and twelve slides: four on the method,
 which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
@@ -42,6 +42,18 @@ whatever delays one direction and not the other. The rest of this tutorial is ab
 picoseconds between two verifiers is 1.5 mm of position.
 
 ### 2. Three rulers: each tells the next which tick
+
+![Three rulers: each tells the next which tick](anim/rulers.gif)
+
+[MP4 for a slide](anim/rulers.mp4) · [still](anim/rulers.png)
+
+Anything that repeats can serve as a ruler for time, and every such ruler has the same weakness: it cannot say
+which of its own ticks it is on. A mark sent every 10 µs times an arrival finely, but a clock that is wrong by
+exactly 10 µs would give the same reading. The finest ruler on a radio link is the carrier itself, a wave whose
+phase can be read to a small part of a cycle, and it repeats 5 billion times a second.
+
+The cure is a coarser ruler that is only good enough to name the tick. Each row of the animation is the one above,
+enlarged.
 
 ![Three rulers on one time axis: GPS, the marks, the carrier's phase](img/t2_02_rulers.png)
 

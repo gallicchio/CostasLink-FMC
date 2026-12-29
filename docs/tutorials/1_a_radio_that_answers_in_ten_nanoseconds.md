@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Twelve short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Thirteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -35,9 +35,7 @@ The prover's own electronics spoil this. If they take 25 ns, both answers come 2
 allow for it. But then an impostor 3.75 m to one side, with faster electronics, is no later. Every nanosecond that the
 electronics take becomes 30 cm of doubt about where the prover is: the distance light covers in that time.
 
-A scheme made only of ordinary messages can be beaten by several impostors working together. The quantum version
-sends one of the challenges as a single photon, which cannot be copied, and that is what makes it hard to beat. The
-radio's part stays the same: carry the other challenge and the answer, and waste no time.
+That stretch is this board's whole reason: the faster the prover's radio answers, the less room an impostor has.
 
 #### Slide: Position verification is a race against light
 
@@ -55,12 +53,38 @@ software radio that takes 1.7 µs (published, [arXiv:2404.09660](https://arxiv.o
 which is all of a short link. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board is designed for about
 10 ns: 3 m. Only the radio's share is drawn here.
 
+### 2. The quantum version: one challenge is a photon
+
+![The quantum version: one challenge is a photon](anim/qpv.gif)
+
+[MP4 for a slide](anim/qpv.mp4) · [still](anim/qpv.png)
+
+With ordinary messages alone, the race can be cheated. Two impostors, one either side of the place, each catch the
+nearer challenge, copy it, pass the copy across to the other, and answer the nearer verifier. Between them they have
+everything the honest prover has, soon enough, and neither stands at the place.
+
+So one challenge is made a thing that cannot be copied: a single photon, polarised in a way that only the verifiers
+know. The other challenge, by radio, says how the photon is to be measured. The prover sets its optics as the radio
+says, measures the photon, and radios the result to both verifiers. They check that it is right, and that it came in
+time.
+
+An impostor who catches the photon does not yet know how to measure it, and cannot keep a copy until the radio
+message comes, because an unknown quantum state cannot be copied. Measured the wrong way, the photon gives a random
+answer and is used up. So impostors must guess part of the time, and over thousands of rounds their errors show.
+(Impostors who share entangled particles beforehand can do better, and protocols are designed to make them need a
+great many. That is the physicists' half of the problem:
+[arXiv:1009.2490](https://arxiv.org/abs/1009.2490).)
+
+The radio's half is the same race as before, run twice in every round: hear how to measure and set the optics, then
+send the result. Every nanosecond of it is 30 cm of room for an impostor.
+
 #### Slide: The radio is two short legs of the prover's loop
 
 ![The prover's loop: the card, the Pockels cell, the photon detector, the card again, with the least each can take](img/t1_02_station.png)
 
-In the quantum protocol the radio's challenge names a measurement basis. The card hears it and triggers a Pockels
-cell; the cell sets the basis; a photon sent by a verifier is detected; the card sends the click back by radio. The
+The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a
+Pockels cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the
+basis; the photon is detected; the card sends the click back by radio. The
 card is in the loop twice: radio in to trigger out (7 to 11 ns), and detector in to radio out (4.5 to 5 ns). Both are
 estimates.
 
@@ -70,7 +94,7 @@ radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
 
 ## Part 2. How a radio carries a message
 
-### 2. One wave, two numbers: I and Q
+### 3. One wave, two numbers: I and Q
 
 ![One wave, two numbers: I and Q](anim/iq.gif)
 
@@ -90,7 +114,7 @@ On this board the reference is the bare carrier. The transmitter rests with its 
 *idle*. A message is one step of the point to a neighbour on a grid, held for 20 ns, and back. One neighbour is the
 origin: for that message the transmitter goes silent.
 
-### 3. Eight wires set the wave
+### 4. Eight wires set the wave
 
 ![Eight wires set the wave](anim/modulate.gif)
 
@@ -115,9 +139,9 @@ axis: a 5 x 5 grid, which is 24 messages and the idle. Using the middle three le
 ![The 3 x 3 and 5 x 5 grids on the I/Q plane, and one message against time](img/t1_04_grid.png)
 
 The grid as the receiver sees it, with the idle at its centre, and one axis against time. The dashed lines are the
-thresholds of section 8.
+thresholds of section 9.
 
-### 4. A message is six metres of the wave
+### 5. A message is six metres of the wave
 
 ![A message is six metres of the wave](anim/air.gif)
 
@@ -134,9 +158,9 @@ jack, while most of the 6 m is still in the air.
 
 The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a
 plain antenna (108 dB). Dishes at both ends, which concentrate the beam, win back 48 dB of that. What is left has to
-stand well clear of the receiver's own noise, and that sets the range (section 12).
+stand well clear of the receiver's own noise, and that sets the range (section 13).
 
-### 5. The receiver multiplies by its own carrier
+### 6. The receiver multiplies by its own carrier
 
 ![The receiver multiplies by its own carrier](anim/demodulate.gif)
 
@@ -153,9 +177,9 @@ carrier of several GHz leaves room for both: here the ripple is at 11.6 GHz, and
 a step of about a nanosecond.
 
 **On this board** the demodulator is an ADL5380, after two low-noise amplifiers and a step attenuator. Its I and Q
-outputs go through one fast amplifier each, straight to the comparators of section 8.
+outputs go through one fast amplifier each, straight to the comparators of section 9.
 
-### 6. 5.8 GHz from a 25 MHz crystal
+### 7. 5.8 GHz from a 25 MHz crystal
 
 ![5.8 GHz from a 25 MHz crystal](anim/pll.gif)
 
@@ -176,7 +200,7 @@ receiver's (a MAX2871) multiplies a 25 MHz crystal oscillator by 232, and that c
 little by a voltage. That voltage is the handle the next section's loop turns. (On the two carriers that the timing
 of Tutorial 2 uses, 5.25 and 5.75 GHz, the counts are 210 and 230.)
 
-### 7. Lock: stop the picture turning
+### 8. Lock: stop the picture turning
 
 ![Lock: stop the picture turning](anim/lock.gif)
 
@@ -204,7 +228,7 @@ in 0.6 to 1.5 ms (simulated, [`sim/lock`](../../sim/lock/carrier_loop.py)).
 
 ## Part 3. Deciding without a clock
 
-### 8. The pattern of comparators is the message
+### 9. The pattern of comparators is the message
 
 ![The pattern of comparators is the message](anim/windows.gif)
 
@@ -235,7 +259,7 @@ laid on the copper, the demodulator and the amplifiers, with the noise of a link
 3 x 3 grid are overlaid, six noisy runs each. Every trace crosses its threshold once and stays across: the decision
 is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
 
-### 9. A sampler waits for its clock; a comparator does not
+### 10. A sampler waits for its clock; a comparator does not
 
 ![A sampler waits for its clock; a comparator does not](anim/clockless.gif)
 
@@ -260,7 +284,7 @@ ZCU102), beside this card's whole path, to one scale.
 
 ## Part 4. This board
 
-### 10. One message through the card: wave, bits, wave
+### 11. One message through the card: wave, bits, wave
 
 ![One message through the card: wave, bits, wave](anim/through.gif)
 
@@ -275,7 +299,7 @@ set the modulator, and the answer leaves the transmit jack as a step in the outg
 No trace in the picture waits for anything. Each starts as soon as the one above it allows, and the delays between
 them are the time signals take to cross copper and silicon.
 
-### 11. Nine nanoseconds, leg by leg
+### 12. Nine nanoseconds, leg by leg
 
 ![Nine nanoseconds, leg by leg](anim/turnaround.gif)
 
@@ -329,7 +353,7 @@ into the modulator instead of a 2.4 ns driver.
 The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
 reason was never found. Measuring that edge is the first test of a built board.
 
-### 12. What limits it: noise, and so range
+### 13. What limits it: noise, and so range
 
 ![Why 32 dB: a peak of noise is a false message](anim/noise.gif)
 
@@ -366,7 +390,7 @@ gives 45 dB of signal to noise at 1 km (estimated). Holding 6 dB back for pointi
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
-### 13. For the record: three more of this board's numbers
+### 14. For the record: three more of this board's numbers
 
 These three are for a reader who wants to check the design, not for a first talk.
 
