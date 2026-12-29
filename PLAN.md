@@ -314,7 +314,7 @@ The reference's copper is kept away from the transmit baseband (measured, row 5:
 ### 3.8 Power
 
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
-an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 2.1 MHz; an LDO for each of three 5 V rails, five
+an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 1.66 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
 own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1273 mA at 12 V, 15.3 W** for rev C with everything on
 and the fan on J1400 (1192 mA without it; as the radio alone about 1000 mA; rev B was 974 mA and 11.7 W); 1.56 A with every part at its
