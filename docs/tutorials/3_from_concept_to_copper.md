@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Three animations and nine slides. Each section first says in plain words what question its model answers, then what it
+Four animations and nine slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
@@ -159,10 +159,21 @@ is 0.25 mm of copper, and no circuit model would have asked for it.
 
 ### 9. Where the wave leaves the cable and takes to the board
 
-![The electric field at 5.8 GHz in the end launch, from the side and from above](img/t3_07_field.png)
+![The wave leaves the cable and takes to the board](anim/launchwave.gif)
 
-The same solve, looked into: a cut along the connector's pin, and the plane just over the top copper. The colour is
-the electric field at 5.8 GHz, in dB below its strongest.
+[MP4 for a slide](anim/launchwave.mp4) · [still](anim/launchwave.png)
+
+The same solve, set moving. A field solver cuts the connector, the pad and the board into small cells, up to a
+few million of them for the models here, and steps Maxwell's equations through them less than a tenth of a
+picosecond at a time. What comes out is the field everywhere, at every instant. Here it is at 5.8 GHz in two planes: a cut along the connector's pin, and the plane
+just over the top copper. Orange is the half of the cycle in which the field points away from the centre conductor,
+blue the half in which it points toward it. One half-cycle after another comes down the cable, crosses onto the pad
+and leaves along the line. The whole picture is a little over a third of a wavelength long, which is why it shows
+one or two colours at a time and not a row of ripples.
+
+The still slide below is the same field's strength, in dB below its strongest.
+
+![The electric field at 5.8 GHz in the end launch, from the side and from above](img/t3_07_field.png)
 
 In the cable the field fills the space between the pin and the shell. On the board it has to end up in 0.21 mm of
 laminate between a 0.30 mm line and the first inner plane. The pad that takes the pin is 1.5 mm wide, five times

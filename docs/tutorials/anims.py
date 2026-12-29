@@ -1649,8 +1649,95 @@ def levels(frames=None):
     c.run(draw, frames)
 
 
+def launchwave(frames=None):
+    """The 3D field solve of the antenna jack, set moving: the electric field at 5.8 GHz in the two planes of slide t3_07_field (the side cut through
+    the pin, and the plane just over the top copper), drawn at each instant as the solve's complex field times exp(j w t). Shown is the field's
+    part that points away from the centre conductor, so one colour is one half of the wave's cycle wherever it is. The field is
+    sim/launch/el_field8_5p8GHz.npz, kept from the solve's own dump (sim/launch/endlaunch.py --dump, the launch without In1's strip at the edge)."""
+    from matplotlib.colors import LinearSegmentedColormap
+    sys.path.insert(0, os.path.join(ROOT, "sim", "launch"))
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
+    import endlaunch as E
+    import launch_geom as LG
+    d = np.load(os.path.join(ROOT, "sim", "launch", "el_field8_5p8GHz.npz"))
+    c = Clip("launchwave", "The wave leaves the cable and takes to the board",
+             "The antenna jack at 5.8 GHz, solved in 3D. The picture is 11 mm long; a wavelength is 28 mm.", 18.0, "simulated", still=2.0)
+    fig = c.fig
+    period = 1.5                                                          # seconds of film for one cycle of 172 ps: the clip loops whole
+    acts = [(0.0, "A 5.8 GHz wave comes down the cable, in the insulation between its pin and its shell."),
+            (4.5, "The pin lies soldered on a pad at the board's edge. The field moves over into the board."),
+            (9.0, "Under the pad the inner layers are cut away: a wide pad close to ground is a capacitor."),
+            (13.5, "A 0.30 mm line carries it on. 98 % of the power crosses here; 99.9 % as finally built.")]
+    cmap = LinearSegmentedColormap.from_list("away", [fs.BLUE, "#ffffff", fs.ORANGE])
+    METAL = dict(facecolor="#b4b8be", edgecolor=fs.INK, linewidth=1.0, zorder=3)
+    X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.0, 3.0)
+    zc = E.Z_F + E.PIN_D / 2
+    ri, ro = E.COAX["d_inner"] / 2, E.COAX["d_outer"] / 2
+    g_pad = E.PITCH - (E.PAD_W + E.GPAD_W) / 2
+    wide = 0.43
+    lab = dict(fontsize=fs.T_MIN, color=fs.INK, zorder=4, bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffffd8", edgecolor="none"))
+    # the part of the field that points away from the centre conductor: up above it and down below it in the side cut, outward in the plan
+    u, v = d["E_xz_u"], d["E_xz_v"]
+    side = d["E_xz_ez"] * np.sign(v[None, :] - np.where(u[:, None] < E.PIN_LEN, zc, E.Z_F + 0.02))
+    u2, v2 = d["E_xy_u"], d["E_xy_v"]
+    plan = d["E_xy_ey"] * np.sign(v2[None, :])
+    step = np.unwrap(np.angle(d["E_xz_ez"][:, int(np.argmin(abs(v - (E.Z_F - 0.1))))]))
+    i5, i8 = int(np.argmin(abs(u - 5.0))), int(np.argmin(abs(u - 8.0)))
+    lam = 360.0 * (u[i8] - u[i5]) / -np.degrees(step[i8] - step[i5])
+    assert 26.0 < lam < 31.0, lam                                         # the wave runs toward +x, 28 mm a cycle on the line
+    meshes = []
+    for i, (title, uu, vv, f, lim) in enumerate((("From the side, through the pin", u, v, side, ZL), ("From above, just over the top copper", u2, v2, plan, YL))):
+        h = wide * (lim[1] - lim[0]) / (X1 - X0) * 16 / 9
+        ax = fig.add_axes([0.06 + i * 0.485, 0.725 - h, wide, h])
+        U, V = np.meshgrid(uu, vv, indexing="ij")
+        f = f / np.percentile(abs(f), 99)
+        pc = ax.pcolormesh(U, V, np.zeros(U.shape), cmap=cmap, vmin=-1, vmax=1, shading="gouraud", rasterized=True, zorder=1)
+        meshes.append((pc, f))
+        ax.set_aspect("equal"), ax.grid(False)
+        ax.set_xlim(X0, X1), ax.set_ylim(*lim)
+        ax.set_xticks([-2, 0, 2, 4, 6, 8]), ax.set_xlabel("mm from the board's edge")
+        ax.set_yticks([0, 2] if i == 0 else [-2, 0, 2]), ax.set_ylabel("mm")
+        ax.axvline(0, color=fs.INK2, lw=1.2, ls=(0, (4, 3)), zorder=2)
+        ax.text(0.0, 1.03, title, transform=ax.transAxes, fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, ha="left", va="bottom")
+        if i == 0:                                                        # the metal, as on slide t3_07_field
+            ax.add_patch(Rectangle((uu.min(), zc - ri), -uu.min(), 2 * ri, **METAL))
+            ax.add_patch(Rectangle((-0.05, E.Z_F), E.PIN_LEN + 0.05, E.PIN_D, **METAL))
+            for z0 in (zc + ro, zc - ro):
+                ax.plot([uu.min(), 0], [z0, z0], color=fs.INK, lw=1.2, zorder=3)
+            for _, z in E.LF.PLANES:
+                ax.plot([E.PAD_LEN, uu.max()], [z, z], color=fs.INK, lw=1.0, zorder=3)
+            ax.plot([0.0, uu.max()], [E.Z_F, E.Z_F], color=fs.INK, lw=1.8, zorder=3)
+            ax.plot([0.3, uu.max()], [E.Z_B, E.Z_B], color=fs.INK, lw=1.2, zorder=3)
+            ax.text(-1.5, zc, "cable's pin", ha="center", va="center", **lab)
+            ax.text(1.9, zc, "pin on its pad", ha="center", va="center", **lab)
+            ax.text(2.1, 0.62, "inner planes cut away", ha="center", va="center", **lab)
+            ax.text(6.3, 3.2, "the board's line", ha="center", va="center", **lab)
+            ax.annotate("", (6.3, E.Z_F + 0.12), (6.3, 2.85), arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.2), zorder=4)
+        else:
+            hw0, hw1 = E.PAD_W / 2 + g_pad, E.LINE_W / 2 + E.LINE_GAP
+            x2, x3, xe = E.PAD_LEN, E.PAD_LEN + LG.TAPER, uu.max()
+            ax.add_patch(Polygon([(0, -E.PAD_W / 2), (x2, -E.PAD_W / 2), (x3, -E.LINE_W / 2), (xe, -E.LINE_W / 2),
+                                  (xe, E.LINE_W / 2), (x3, E.LINE_W / 2), (x2, E.PAD_W / 2), (0, E.PAD_W / 2)], **METAL))
+            for sy in (-1, 1):
+                ax.plot([0.3, x2, x3, xe], [sy * hw0, sy * hw0, sy * hw1, sy * hw1], color=fs.INK, lw=1.2, zorder=3)
+            ax.text(2.1, 0, "pad", ha="center", va="center", **lab)
+            ax.text(6.3, -1.35, "50 ohm line", ha="center", va="center", **lab)
+            ax.text(2.1, 2.52, "ground on the top layer", ha="center", va="center", **lab)
+    fs.legend_row(fig, [(fs.ORANGE, "field pointing away from the centre conductor", "box"), (fs.BLUE, "pointing toward it", "box")], x=0.045, y=0.835, size=T_NOTE)
+    c.footer("openEMS field dump, the launch as first drawn: 2 % of the power returns. With a ground strip on layer 2: 0.13 %.")
+
+    def draw(t):
+        w = np.exp(2j * np.pi * t / period)
+        for pc, f in meshes:
+            a = np.real(f * w)
+            pc.set_array((np.sign(a) * np.sqrt(np.minimum(abs(a), 1.0))).ravel())
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
 CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, line,
-         levels, firstamp]
+         launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":
