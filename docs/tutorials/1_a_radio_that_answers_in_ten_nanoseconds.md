@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Thirteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Fourteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -158,7 +158,7 @@ jack, while most of the 6 m is still in the air.
 
 The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a
 plain antenna (108 dB). Dishes at both ends, which concentrate the beam, win back 48 dB of that. What is left has to
-stand well clear of the receiver's own noise, and that sets the range (section 13).
+stand well clear of the receiver's own noise, and that sets the range (section 14).
 
 ### 6. The receiver multiplies by its own carrier
 
@@ -282,9 +282,34 @@ still on the card, beside the path, for the slow jobs: holding lock and setting 
 The waits of a sampled radio, with two crossings of an FPGA's serial transceivers at 32 to 42 ns (measured on a
 ZCU102), beside this card's whole path, to one scale.
 
+### 11. Inside the FPGA: a table, not a program
+
+![Inside the FPGA: a table, not a program](anim/table.gif)
+
+[MP4 for a slide](anim/table.mp4) · [still](anim/table.png)
+
+An FPGA is a chip full of small look-up tables and the wiring to join them as one likes. A look-up table is the
+simplest thing digital logic can be: a few wires in, one wire out, and for every pattern of the inputs a stored 0 or
+1. It computes nothing and waits for nothing. When an input changes, the output follows as fast as the transistors
+switch.
+
+Most designs put a clocked register after every table, so that everything moves in step, and that is where the
+waiting of the last section comes from. On this card's fast path the registers are left out. The comparators' wires
+come in at the pins, and each wire to the transmitter, and each trigger line for the experiment, is one table of
+them. What the answer is for each pattern is whatever has been written into the tables: in the animation, to send
+back the point that was heard; in an experiment, the protocol's rule. A new rule is a new set of tables loaded into
+the FPGA, and no copper changes.
+
+The animation draws the 3 x 3 grid's four wires and nine cells. The real tables take all eight comparators and have
+256 entries each, so that they can hold any rule at all
+([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
+
+Pin to pin that takes about 2.8 ns on a ZCU102: the FPGA tools' timing analysis gives 1.7 ns at the chip's fast
+corner and 4.6 ns at its slow one, and a real board is in between. It is the largest single leg of the card's 9 ns.
+
 ## Part 4. This board
 
-### 11. One message through the card: wave, bits, wave
+### 12. One message through the card: wave, bits, wave
 
 ![One message through the card: wave, bits, wave](anim/through.gif)
 
@@ -299,7 +324,7 @@ set the modulator, and the answer leaves the transmit jack as a step in the outg
 No trace in the picture waits for anything. Each starts as soon as the one above it allows, and the delays between
 them are the time signals take to cross copper and silicon.
 
-### 12. Nine nanoseconds, leg by leg
+### 13. Nine nanoseconds, leg by leg
 
 ![Nine nanoseconds, leg by leg](anim/turnaround.gif)
 
@@ -353,7 +378,7 @@ into the modulator instead of a 2.4 ns driver.
 The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
 reason was never found. Measuring that edge is the first test of a built board.
 
-### 13. What limits it: noise, and so range
+### 14. What limits it: noise, and so range
 
 ![Why 32 dB: a peak of noise is a false message](anim/noise.gif)
 
@@ -390,7 +415,7 @@ gives 45 dB of signal to noise at 1 km (estimated). Holding 6 dB back for pointi
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
-### 14. For the record: three more of this board's numbers
+### 15. For the record: three more of this board's numbers
 
 These three are for a reader who wants to check the design, not for a first talk.
 

@@ -1798,8 +1798,89 @@ def turns(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, turns,
-         line, launchwave, levels, firstamp]
+def table(frames=None):
+    """What the FPGA does on the fast path: a look-up table and nothing else. Four wires from the comparators (the 3 x 3 grid: two thresholds an
+    axis) address one of nine cells; the cell says how many of the four transmit wires an axis are high (idle: two and two, as in the modulate clip;
+    here the table sends back the point it heard). The outputs follow 2.8 ns after the inputs, the FPGA leg of sim/concept/latency.json; one second
+    of the clip is one nanosecond while that runs."""
+    import json
+    legs = {r[0]: r[2] for r in json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))["legs"]}
+    t_fpga = [v for k, v in legs.items() if "FPGA" in k]
+    assert len(t_fpga) == 1 and abs(t_fpga[0] - 2.8) < 0.05, legs
+    t_fpga = t_fpga[0]
+    c = Clip("table", "Inside the FPGA: a table, not a program",
+             "Each output wire is a fixed function of the input wires. No clock: the inputs flip, the outputs follow.", 19.0, still=11.6)
+    ax = c.ax
+    t_in, t_back = 7.4, 14.0                                              # the message's edges at the input pins
+    acts = [(0.0, "Four wires come in from the comparators. Their pattern says which window the signal is in."),
+            (3.6, "The FPGA holds a table: for each pattern, how many transmit wires to set high."),
+            (7.2, "A message arrives. Two input wires flip, and another cell of the table is addressed."),
+            (10.4, "%s ns later the output wires have followed. Nothing was clocked, so nothing waited." % tenth(t_fpga)),
+            (14.0, "The message ends, and the wires go back the same way."),
+            (16.9, "A new protocol is a new table. The board, and its nanoseconds, stay as they are.")]
+    # inputs
+    xi, ys_in = 14.0, [62.0, 55.0, 43.0, 36.0]
+    names = ["I above ½", "I above 1½", "Q above −½", "Q above +½"]
+    label(ax, LEFT, 69.5, "in: four comparators", ha="left", weight="bold")
+    lamps_in = []
+    for y, nm in zip(ys_in, names):
+        lamps_in.append(ax.plot([xi], [y], "o", ms=17, mfc=fs.SURFACE, mec=fs.BLUE, mew=2.6, zorder=6)[0])
+        label(ax, xi + 3.6, y, nm, size=T_NOTE, ha="left")
+        ax.plot([xi + 22.0, 50.0], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
+    # the table: columns are I's window, rows Q's
+    x0, y0, cw, ch = 60.0, 30.0, 16.0, 10.5
+    label(ax, x0 + 1.5 * cw, 69.5, "the table: wires to set high, on I and on Q", weight="bold")
+    cells = {}
+    for i in range(3):
+        label(ax, x0 + (i + 0.5) * cw, y0 + 3 * ch + 2.4, "I = %d" % i, size=T_NOTE, color=fs.INK2)
+        for q in (-1, 0, 1):
+            r = Rectangle((x0 + i * cw, y0 + (q + 1) * ch), cw, ch, fc=fs.SURFACE, ec=fs.PANEL_EDGE, lw=1.5, zorder=3)
+            ax.add_patch(r)
+            cells[(i, q)] = (r, label(ax, x0 + (i + 0.5) * cw, y0 + (q + 1.5) * ch, "%d and %d" % (i + 1, q + 2), size=T_NOTE))
+    for q in (-1, 0, 1):
+        label(ax, x0 - 1.6, y0 + (q + 1.5) * ch, "Q = %s" % ("+1" if q > 0 else "−1" if q < 0 else "0"), size=T_NOTE, color=fs.INK2, ha="right")
+    # outputs
+    label(ax, 153.0, 69.5, "out: eight wires", ha="right", weight="bold")
+    lamps_out = {}
+    for k, (ax_name, x) in enumerate((("I", 128.0), ("Q", 143.0))):
+        label(ax, x, y0 + 3 * ch + 2.4, "to %s" % ax_name, size=T_NOTE, color=fs.INK2)
+        lamps_out[ax_name] = [ax.plot([x], [y0 + 4.0 + 7.8 * j], "o", ms=17, mfc=fs.SURFACE, mec=fs.ORANGE, mew=2.6, zorder=6)[0] for j in range(4)]
+    for y in (y0 + 0.9 * ch, y0 + 2.1 * ch):
+        ax.plot([x0 + 3 * cw + 2.0, 121.0], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
+    # the time through the FPGA
+    xb0, xb1, yb = x0, x0 + 3 * cw, 21.5
+    ax.add_patch(Rectangle((xb0, yb - 1.1), xb1 - xb0, 2.2, fc=fs.PANEL, ec="none", zorder=1))
+    bar = Rectangle((xb0, yb - 1.1), 0, 2.2, fc=fs.INK2, ec="none", zorder=2)
+    ax.add_patch(bar)
+    bar_txt = label(ax, xb1 + 2.0, yb, "", size=T_NOTE, ha="left")
+    label(ax, xb0 - 1.6, yb, "pin to pin", size=T_NOTE, ha="right", color=fs.INK2)
+    c.footer("3 x 3 grid: two thresholds an axis, nine cells; the 5 x 5: four and 25. The %s ns is an estimate (sim/concept/latency.json)." % tenth(t_fpga))
+
+    def draw(t):
+        msg_in = t_in <= t < t_back                                       # at the input pins
+        msg_out = t_in + t_fpga <= t < t_back + t_fpga                    # at the output pins
+        i, q = (2, 1) if msg_in else (1, 0)
+        for lamp, on in zip(lamps_in, (i >= 1, i >= 2, q >= 0, q >= 1)):
+            lamp.set_markerfacecolor(fs.BLUE if on else fs.SURFACE)
+        for key, (r, txt) in cells.items():
+            hot = key == (i, q) and t >= 3.6
+            r.set_facecolor(fs.YELLOW_WASH if hot else fs.SURFACE), r.set_edgecolor(fs.INK if hot else fs.PANEL_EDGE), r.set_linewidth(2.6 if hot else 1.5)
+            r.set_zorder(4 if hot else 3), txt.set_fontweight("bold" if hot else "normal")
+        oi, oq = (3, 3) if msg_out else (2, 2)
+        for name, n in (("I", oi), ("Q", oq)):
+            for j, lamp in enumerate(lamps_out[name]):
+                lamp.set_markerfacecolor(fs.ORANGE if j < n else fs.SURFACE)
+        since = min(t - t_in, t - t_back if t >= t_back else 9e9)
+        f = min(1.0, max(0.0, since / t_fpga)) if t >= t_in else 0.0
+        bar.set_width((xb1 - xb0) * f)
+        bar_txt.set_text("" if t < t_in else "%s ns" % tenth(min(since, t_fpga)))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, table, through, turnaround, noise, twoway, rulers, stamper, comb,
+         turns, line, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":
