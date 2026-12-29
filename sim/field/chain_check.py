@@ -500,7 +500,7 @@ def card():
     when the circuit's own stretch is taken off it."""
     F = CA.F_ALL
     show = (4.9, 5.25, 5.5, 5.8, 6.0)
-    worst = {}
+    worst, gain = {}, {}
     for sec, build, port in (("rx", CA.rx_aslaid, "RXANT"), ("tx", CA.tx_aslaid, "TXANT")):
         n = sec + "_90"
         if not all(os.path.exists(case(n).file(k)) for k in (1, 2)):
@@ -517,7 +517,12 @@ def card():
         for text, g in (("the device by itself", dev), ("the card, circuit", G), ("the card, 3D stretch", G3)):
             print("%s  %-22s" % (sec, text), "  ".join("%.2f GHz %.1f" % (x, np.interp(x * 1e9, F, dB(g))) for x in show))
             worst.setdefault(text, {})[sec.upper()] = {b: float(dB(g)[(F >= lo - 3e7) & (F <= hi + 3e7)].max()) for b, (lo, hi) in CARD_BANDS.items()}
-    json.dump({"what": "sim/field/chain_check.py card: the worst return in each band at the two antenna jacks, dB; computed", "worst": worst}, open(os.path.join(HERE, "chain_card.json"), "w"), indent=1)
+        more = dB(s(1, 0) / (1 - s(1, 1) * dev)) - dB(t / (1 - b * dev))                               # the same device behind (receive) or before (transmit) the stretch: what the 3D stretch adds to the chain's gain
+        at = (F >= 4.9e9) & (F <= 6.0e9)
+        gain[sec.upper()] = {"%.2f" % x: float(np.interp(x * 1e9, F, more)) for x in show}
+        gain[sec.upper()].update(least=float(more[at].min()), most=float(more[at].max()))
+        print("%s  the chain's gain with the 3D stretch, against the circuit's: %s; from %+.2f to %+.2f dB over 4.9 to 6.0 GHz" % (sec, ", ".join("%.2f GHz %+.2f" % (x, np.interp(x * 1e9, F, more)) for x in show), more[at].min(), more[at].max()))
+    json.dump({"what": "sim/field/chain_check.py card: the worst return in each band at the two antenna jacks, dB, and what the 3D stretches add to the chains' gain, dB; computed", "worst": worst, "gain": gain}, open(os.path.join(HERE, "chain_card.json"), "w"), indent=1)
     for text, w in worst.items():
         print("%-22s the worst in the bands: %s" % (text, ";  ".join("%s %s" % (j, ", ".join("%s %.1f" % q for q in v.items())) for j, v in w.items())))
 

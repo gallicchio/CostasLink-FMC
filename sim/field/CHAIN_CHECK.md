@@ -86,6 +86,8 @@ From the power amplifier's output pin to the TX jack, solved in the same way: 13
   the amplifier's maker's file has its own.
 - **What it costs:** a wave that the antenna returns meets this output and goes out again. With 14 dB at both antennas and 1 m of cable the copies come to at most -17.8 dB, where the circuit's figures gave -19.2 (`sim/concept/cable_echo.py`). The 3 x 3 grid stands that by itself, the 5 x 5
   does not and did not before; with thresholds set on received messages and silence after an answer neither notices it.
+- **Neither solve changes a chain's gain by much** (`chain_check.py card`: the 3D stretch in place of the circuit's, with the same device at its end): the receive chain gains 0.0 to 0.5 dB over 4.9 to 6.0 GHz, +0.46 at 5.8; the transmit chain
+  moves by -0.1 to +0.2 dB. So the gate's figures (4.5 and 2.6 dB short at the worst) stand, a little on the safe side.
 
 ## How sure
 
@@ -128,7 +130,7 @@ runs, gets better. The values of one part on an ideal line stand here for all 18
 
 ## What a reader must not conclude
 
-- **Not that the chains are verified.** The 1 dB gate of `docs/SIMULATION_PLAN.md` is still checked by the circuit model alone.
+- **Not that the chains are verified.** The 1 dB gate of `docs/SIMULATION_PLAN.md` is still checked by the circuit model; the field solves stand behind its two stretches at the jacks, not behind those between the amplifiers.
 - **Not that the errors stay small in every respect.** The section above moves the parts' length alone; the branches, the vias and the shunt parts keep the
   circuit model's values.
 - **Not that the board needs a change.** Nothing here is a fault in the copper.

@@ -1,5 +1,5 @@
 {
- "what": "sim/field/chain_check.py card: the worst return in each band at the two antenna jacks, dB; computed",
+ "what": "sim/field/chain_check.py card: the worst return in each band at the two antenna jacks, dB, and what the 3D stretches add to the chains' gain, dB; computed",
  "worst": {
   "the device by itself": {
    "RX": {
@@ -30,6 +30,26 @@
     "5.25 GHz": -6.9216385482748475,
     "5.8 GHz": -6.727828611849826
    }
+  }
+ },
+ "gain": {
+  "RX": {
+   "4.90": -0.0031562167647221084,
+   "5.25": -0.00021143922236743773,
+   "5.50": 0.10103521025332002,
+   "5.80": 0.4596639567285003,
+   "6.00": 0.386334560440131,
+   "least": -0.0033321750665677996,
+   "most": 0.4778643847632367
+  },
+  "TX": {
+   "4.90": -0.10462483634352227,
+   "5.25": 0.08576976173606754,
+   "5.50": 0.07425593625387472,
+   "5.80": -0.04613332681090054,
+   "6.00": 0.009665940023904418,
+   "least": -0.113217526561944,
+   "most": 0.18906610104453758
   }
  }
 }
