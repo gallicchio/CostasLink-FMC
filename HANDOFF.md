@@ -10,7 +10,7 @@ Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bri
 
 ## Rev C, the studies of 2026-12-28 (read this first)
 
-Four studies checked the design's assumptions from the idea down to the heat; their scripts and notes are `sim/concept/`, `sim/timetransfer/`, `sim/circuit/` (each has a `NOTES.md`), and three tutorials built on their figures are in `docs/tutorials/`. The board file did not change; one note on the schematic's transmit sheet did (the PA's compression, +26 dBm, not +22). What the studies changed in the documents and the program:
+Four studies checked the design's assumptions from the idea down to the heat; their scripts and notes are `sim/concept/`, `sim/twtt/revc/`, `sim/circuit/` (each has a `NOTES.md`), and three tutorials built on their figures are in `docs/tutorials/`. The board file did not change; one note on the schematic's transmit sheet did (the PA's compression, +26 dBm, not +22). What the studies changed in the documents and the program:
 
 - **The receive attenuator now protects the comparators, not only the demodulator.** A leg of an arm passes the TLV3801's 3.6 V at about -25 dBm at the jack with U820 at 0 dB. The rule: 0 dB up to -30 dBm at RX IN, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that, +16 dBm at most (`docs/BRINGUP.md` section 3). `clfmc.py`'s `attenuator()` refuses any step down that would put more than +6 dBm on the demodulator (`CMP_SAFE_DBM`); `t_strong_signal` tests it.
 - **The grids need 32.1 dB (3 x 3) and 36.2 dB (5 x 5)** of signal to noise in 200 MHz for one false message an hour, not 30 and 34: the ranges are 2.0 and 1.3 km bare, 4.6 and 2.8 km with +27 dBm at the mast.
@@ -19,6 +19,12 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 - **The fan blows across the card at 2 m/s or more, or along it at 3 m/s or more.** On the real T outline the PA's lead is 87 C with 2 m/s along (limit 85), 74 C across; `sim/thermal.py` gates this.
 - **The pilot tones depend on the tone gate's duty cycle:** -86 and -88 dBm at 49 %, gone at 47.6 and 47.8 %; the even lines (5.0, 5.5, 6.0 GHz) are the fallback.
 - Still running when this was written: two 3D solves, of the T/R switch's three lines (`sim/field/tr_switch.py`) and of the chain model against the field (`sim/field/chain_check.py`).
+
+**The tutorials' pictures (Jason uses them in talks, more than the text).** `docs/tutorials/` holds three tutorials, 37 slides (`img/`, PNG and SVG) and fifteen animations (`anim/`, each an MP4 at 1920 x 1080, a GIF at 960 px and a PNG still). All are drawn in one style, `docs/figstyle.py`: 16:9, nothing under 14 pt, blue, orange and aqua in that order, text never in a series' colour, a tag at the top right that says what the numbers are. Jason's direction of 2026-12-28: explanations for someone meeting the techniques for the first time, with the board giving the numbers; fewer detailed simulated results.
+- Slides: `docs/tutorials/figs_method.py`, `figs_board.py` and the studies' own `figures.py`. Animations: `docs/tutorials/anims.py` (`anims.py iq` renders one, about 40 s; `anims.py iq --frames 2,6` writes stills into `build/anim/` to look at). Run with `~/.local/micromamba/envs/em/bin/python`.
+- **Look at every picture after changing it.** `figstyle` prints a warning when a title, subtitle or footer runs off the slide; nothing warns of labels that collide.
+- After adding or renaming a picture in a tutorial: `python3 docs/tutorials/gallery.py` rebuilds the tables of `docs/tutorials/README.md` (`--check` in place of a rebuild). A tutorial's animation is a line `![Title](anim/name.gif)`; a slide is a heading `### N. Title` or `#### Slide: Title` followed by `![...](img/name.png)`.
+- The clips' numbers come from the repository where they can: `through` and `turnaround` read `sim/concept/latency.json`; `noise` computes Rice's rate as `sim/concept/NOTES.md` section 1 does and asserts the four figures it prints.
 
 ## Rev C, 2026-12-26
 

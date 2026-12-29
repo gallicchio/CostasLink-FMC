@@ -54,10 +54,10 @@ A receiver must cope with signals that differ a hundred thousand times in power,
 across the bench. Every stage in it has a floor, its own noise, and a ceiling, the level at which it stops being
 linear ("compresses"). Levels are counted in dBm: 0 dBm is one milliwatt, and every 10 dB is a factor of ten.
 
-The circuit model follows a signal through the receive chain. Each column is a stage; the black bar above it is where that stage
-compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3 grid its 32 dB over
-the noise at the comparators: −55 dBm at the jack. The orange line is the strongest, with the step attenuator turned
-fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 52 dB.
+The circuit model follows a signal through the receive chain. Each column is a stage; the black bar above it is
+where that stage compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3
+grid its 32 dB over the noise at the comparators: −55 dBm at the jack. The orange line is the strongest, with the
+step attenuator turned fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 52 dB.
 
 The slide also shows a rule for the bench: the attenuator must be turned up *before* a strong signal arrives, because
 the stages behind it clip first.

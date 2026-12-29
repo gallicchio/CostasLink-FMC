@@ -95,7 +95,7 @@ On the board the signal crosses once each way: antenna jacks at the free end, th
 receive chain along one long edge and the transmit chain along the other. Distance is most of what is left: 1.8 ns
 of the turnaround is the routed copper.
 
-![Nine nanoseconds, leg by leg](docs/tutorials/anim/turnaround.gif)
+![One message through the card: wave, bits, wave](docs/tutorials/anim/through.gif)
 
 ![The turnaround leg by leg, rev A beside this board](docs/tutorials/img/t1_latency_legs.png)
 
