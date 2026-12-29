@@ -18,7 +18,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: fifty-five animations (MP4 for a slide, GIF for a page, PNG still) and forty-two
+from the numbers in this repository: fifty-six animations (MP4 for a slide, GIF for a page, PNG still) and forty-two
 still slides (PNG and SVG). [All of them in the order of a talk, and three short
 routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
 To show them from a laptop, clone this repository and open `docs/tutorials/talk.html` in a browser: full screen, with the arrow keys.
@@ -117,7 +117,8 @@ needs. The last bar is the FPGA board's: its connector stands 117 mm from its ch
 The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
 measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
-This board drives short wires from low resistances. Its edge is still the first thing to measure
+This board drives short wires from low resistances. Its edge is still the first thing to measure, and the whole turnaround the second:
+with one cable from its transmit jack to its receive jack the card rings, and [times itself](docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md#how-do-you-time-twelve-nanoseconds)
 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md), [`docs/research/LATENCY_ESTIMATE.md`](docs/research/LATENCY_ESTIMATE.md)).
 
 **From jack to jack is not from antenna to antenna.** A station that sends on one carrier while it receives on another
