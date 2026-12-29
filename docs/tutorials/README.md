@@ -23,6 +23,12 @@ Every picture is drawn by a script from the numbers in this repository, in one s
     python3 docs/tutorials/gallery.py                                                # this page's tables, from the tutorials
     python3 docs/tutorials/check_numbers.py                                          # do the texts still say what the simulations gave?
 
+**The schematic is made to be shown too:** a [block diagram](../images/schematic/01_block_diagram.png) that follows the signal, and a page for each
+of its blocks, with boxes that say what each part does (yellow), why it is done this way (blue), the level at a node (green) and a limit (red). Each page is a
+picture 3200 points wide in [`docs/images/schematic/`](../images/schematic/), and all are in [one PDF](../images/CostasLink-FMC_schematic.pdf) to zoom into. For a
+first look at the board: the [receiver](../images/schematic/02_rx.png), the [transmitter](../images/schematic/04_tx.png) and the
+[clocks](../images/schematic/05_clocks.png).
+
 ## Three short routes
 
 Thirteen to twenty-one pictures each. The films alone run for six to twelve minutes; with talk, plan twenty to thirty, and leave out what your
