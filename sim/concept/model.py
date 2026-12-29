@@ -2,9 +2,9 @@
 """The clockless link as arithmetic: the received I and Q of every message through the board's own chains, the arms'
 noise, and the window comparators. Shared by snr_needed.py, latency.py and figures.py; nothing here is measured.
 
-The chain is docs/readme_figures.py's (iq_setup, iq_receive: the RF chains as laid, the copper as routed, the modulator's,
-the demodulator's and the arms' bandwidths). This file adds:
-  noise       white at the RX jack, through the demodulator's 390 MHz and the arm's 320 MHz poles. One axis's rms is
+The chain is docs/readme_figures.py's (iq_setup, iq_receive: the RF chains as laid, the copper as routed, the drive, the
+modulator, the demodulator and the arms from sim/baseband.py). This file adds:
+  noise       white at the RX jack, through the demodulator and the arm (baseband.receive). One axis's rms is
               sigma = A sqrt(ENBW / (200 MHz x SNR)), SNR = the IDLE's power over the noise in a 200 MHz RF band, ENBW the
               arm's one-sided noise bandwidth: an axis takes the noise on both sides of the carrier, 2 ENBW wide, and
               the carrier's power is A^2 / 2.
@@ -32,7 +32,8 @@ B_REF = 200e6
 
 S = rf.iq_setup()
 A, T0, DT, ENBW = S["A"], S["T0"], S["dt"], S["enbw"]                   # A = 1.02 steps: the idle
-F1, F2 = 390e6, 320e6                                                   # the noise's two poles (iq_setup's rx_pole)
+import baseband as BB                                                   # noqa: E402  (iq_setup has put sim/ on the path)
+F_RMS = BB.F_RMS                                                        # Hz: the noise's rms frequency
 
 
 def db(x):
@@ -49,10 +50,20 @@ def sigma(snr_idle_db):
     return A * np.sqrt(ENBW / B_REF / 10 ** (np.asarray(snr_idle_db, float) / 10))
 
 
+_rho = None
+
+
 def rho(tau_ns):
-    """the noise's autocorrelation"""
-    a, b, t = 2 * np.pi * F1 * 1e-9, 2 * np.pi * F2 * 1e-9, np.abs(tau_ns)
-    return (a * np.exp(-b * t) - b * np.exp(-a * t)) / (a - b)
+    """the noise's autocorrelation: the cosine transform of |receive|^2"""
+    global _rho
+    if _rho is None:
+        from scipy.interpolate import CubicSpline
+        n, df = 1 << 17, 1e6                                            # 131 GHz: 7.6 ps apart, to 500 ns
+        f = np.fft.rfftfreq(n, 1 / (n * df))
+        r = np.fft.irfft(np.abs(BB.receive(f)) ** 2)
+        k = 1 << 15
+        _rho = CubicSpline(np.arange(k) * 1e9 / (n * df), r[:k] / r[0], bc_type=((1, 0.0), (1, 0.0)))
+    return _rho(np.abs(tau_ns))
 
 
 def messages(n):
@@ -72,7 +83,7 @@ def noise(rng, runs, N=None):
     """(runs, N) of unit-rms noise with the arm's spectrum, DT apart"""
     N = N or S["N"]
     f = np.fft.rfftfreq(N, DT * 1e-9)
-    H = 1 / (1 + 1j * f / F1) / (1 + 1j * f / F2)
+    H = BB.receive(f)
     g = np.sqrt(np.mean(np.abs(np.r_[H, H[1:-1]]) ** 2))
     return np.fft.irfft(np.fft.rfft(rng.standard_normal((runs, N)), axis=1) * (H / g), n=N, axis=1)
 

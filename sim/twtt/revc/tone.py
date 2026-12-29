@@ -9,6 +9,9 @@ amplitude 400 mV at least for a clock under 5 GHz, about 750 mV typical at low f
 cycle 45 / 49-51 / 55 %. The edge's shape is in no sheet: Gaussian (docs/REVC_PLAN.md's), a straight ramp and one pole are compared.
 The network is gen/blocks3.py's (R1670 to R1674, the 47 pF, two SKY13370, R801); track lengths from the board file.
 """
+import os
+import sys
+
 import numpy as np
 
 import common as K
@@ -67,8 +70,10 @@ def feed(f, c402=0.0, c1k=0.0):
 
 
 def adc_fold():
-    """How much the ADC's sampling adds to the noise density near zero: 80 MS/s of an arm 390, 320 and 200 MHz wide."""
-    h2 = lambda f: 1 / (1 + (f / 390e6) ** 2) / (1 + (f / 320e6) ** 2) / (1 + (f / 200e6) ** 2)
+    """How much the ADC's sampling adds to the noise density near zero: 80 MS/s of an arm (sim/baseband.py) and the ADC's own 200 MHz."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    import baseband as BB
+    h2 = lambda f: np.abs(BB.receive(f)) ** 2 / (1 + (f / 200e6) ** 2)
     k = np.arange(-200, 201) * 80e6
     return float(np.sum(h2(k)))
 

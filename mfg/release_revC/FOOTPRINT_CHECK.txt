@@ -3,7 +3,7 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  hardware/CostasLink-FMC.kicad_pcb
 BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
-run    2026-12-28T23:21:04-08:00
+run    2026-12-29T00:33:32-08:00
 1102 footprint(s) placed, 4126 drill(s) on the board
 
   ok C307331     C_0402_1005Metric                            C0402              50 placement(s)
@@ -42,6 +42,7 @@ run    2026-12-28T23:21:04-08:00
   ok C76909      C_0402_1005Metric                            C0402              1 placement(s)
   ok C1567       C_0402_1005Metric                            C0402              18 placement(s)
   ok C880605     C_0402_1005Metric                            C0402              4 placement(s)
+  ok C76912      C_0402_1005Metric                            C0402              4 placement(s)
   ok C7393865    C_0402_1005Metric                            C0402              2 placement(s)
   ok C7393865    C_0402_1005Metric                            C0402              1 placement(s) bottom
   ok C1537       C_0402_1005Metric                            C0402              1 placement(s)
@@ -257,11 +258,7 @@ run    2026-12-28T23:21:04-08:00
   ok C5179998    Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm    OSC-SMD_4P-L3.2-W2 1 placement(s)
   ok C5203597    Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm    OSC-SMD_4P-L3.2-W2 1 placement(s) bottom
   -- C775        C_0402_1005Metric                            not in the BOM: no drawing was compared
-  -- C860        C_0402_1005Metric                            not in the BOM: no drawing was compared
-  -- C861        C_0402_1005Metric                            not in the BOM: no drawing was compared
   -- C862        C_0402_1005Metric                            not in the BOM: no drawing was compared
-  -- C870        C_0402_1005Metric                            not in the BOM: no drawing was compared
-  -- C871        C_0402_1005Metric                            not in the BOM: no drawing was compared
   -- C872        C_0402_1005Metric                            not in the BOM: no drawing was compared
   -- J1300       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared
   -- J1350       SMA_EndLaunch_Amphenol_132322                not in the BOM: no drawing was compared

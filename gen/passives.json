@@ -550,7 +550,7 @@
   "library": "Extended",
   "stock": 120630,
   "spec": "0.5pF 50V C0G 0402",
-  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock (the two halves of each amplifier must match), Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
  },
  "C 2p2 0402": {
   "lcsc": "C1559",

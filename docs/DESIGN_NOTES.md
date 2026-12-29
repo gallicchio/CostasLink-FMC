@@ -742,10 +742,9 @@ distance measured by the build"); it was done for the 50 ohm chains and for noth
 - Still to run on the routed board (SIMULATION_PLAN.md rows 6 to 10): the supply pins' impedance, the transmitter's
   leak into the receiver, the rails' drop (`tools/rail_drop.py` runs in the release gates), the pairs' skew, the
   layout gates.
-- **The received edge is still the largest unknown** (rev A's was twice its model's). One candidate the simulations
-  here now exclude for this board: rev A's receive chain lost 30 dB at 5.8 GHz on a resonant input branch, and a
-  chain working on the skirt of a resonance has a narrow band and a slow envelope. This board's chains are flat
-  within 1 dB over 4.8 to 6.2 GHz as laid. How to measure the edge on this board without a probe: sweep a window's
+- **The received edge** was the largest unknown (rev A's was twice its model's). One candidate, rev A's resonant input
+  branch, which lost 30 dB at 5.8 GHz, was excluded for this board here, and on 2026-12-28 for rev A too: its RF chains as laid
+  change its edge by 0.2 ns. The cause is the capacitance of its long baseband wires (section 19.20). How to measure the edge on this board without a probe: sweep a window's
   threshold and time its comparator's edge in the FPGA (225 ps comparators, a 21 ps time stamp), which samples the
   waveform at the comparator's own input.
 
@@ -2688,7 +2687,7 @@ U403:** no room without a wide re-route. Nor are the three vias under C745 (19.1
 
 **The amplifier's stability, for both boards** (402 ohm of feedback, 247 ohm of source with the demodulator's 25), from the data sheet's curves of open-loop gain and phase and not from TI's SPICE model,
 which leaves out a plateau of 7 dB near 700 MHz (found on another board the same day): 46 to 49 degrees of margin at about 300 MHz with 0.5 to 0.9 pF of board on each input, and
-5 to 7 dB below oscillation where the phase turns over. Computed; the curves are read by eye to about 1 dB. The unfitted 0.5 pF across the feedback would make it 62 degrees.
+5 to 7 dB below oscillation where the phase turns over. Computed; the curves are read by eye to about 1 dB. The 0.5 pF across the feedback, fitted since 2026-12-29 (19.20), makes it 63 degrees.
 
 *What the work on it found:*
 
@@ -2766,3 +2765,47 @@ change of the parts list that nobody asked for.
 **The bring-up on this board, simulated:** the board from the merged netlist passes its 29 tests and 24 starting phases. The sweep of 19.13 ran again for what is new here and for what had passed unnoticed: of 1598 faults the run
 stops on 1218, 286 have a written reason, 20 only the simulated board sees, and 74 pass unnoticed without a reason. The other 1502 results are those of the first version, whose wiring there is the same.
 The pad's three resistors are not among the planted faults.
+
+### 19.20 The received edge: rev A's cause found, and 0.5 pF across the arms' feedback (2026-12-28 and 29)
+
+**Rev A's edge.** 11.5 to 15.8 ns from 10 to 90 % were measured where its model had 6.6. The model had 3 pF at the 240 ohm node of the transmit ladder and 10 pF on each
+header line; the board has 133 and 59 mm of track on the nodes and 37 to 151 mm on the lines. With that copper in it the same model gives 14.2 to 14.6 ns (`sim/concept/edge.py`,
+computed). Its RF chains as laid change the edge by 0.2 ns, so the resonance at its LNA's input is not the cause. On this board the same nodes are 12 to 13 mm long and driven
+from 22 to 153 ohm.
+
+**What the same look found here.** Every simulation had taken the arm's amplifier for a 320 MHz pole, 850 MHz over its noise gain. A pole cannot overshoot. The THS4541's sheet has
+500 MHz and 10 % of overshoot at a gain of 2, and says why: the capacitance at its summing nodes. The transmit drive rings too, 12 % (its joined node is a 78 mm line,
+where `sim/tx_line.py`'s table had stopped at the 30 mm of an earlier layout). So with the four places C860, C861, C870 and C871 empty a step at the comparators goes 19 to 29 % too far.
+On the 5 x 5 grid a message two steps out then comes back 0.6 of a step past the idle, and the threshold there is at 0.5: 2804 of 4800 simulated messages showed another pattern on the
+far side after their return.
+
+**How big the capacitor may be is not the step's question alone.** This part's own gain levels off at 7 dB from 600 to 800 MHz, just where its phase passes -180 degrees (its figures
+66 and 67; TI's SPICE model does not have it, 19.16). A capacitor across the feedback brings more of that back round the loop. For part of the evening this board had 1 pF
+here, picked for the step; by the sheet's curves that leaves 2.6 dB before it oscillates.
+
+| computed, `sim/baseband.py` | places empty | **0.5 pF, fitted now** | 1 pF | 1.5 pF |
+|---|---|---|---|---|
+| gain margin near 750 MHz (the maker's own gain-of-2 circuit: 5.3 dB) | 6.3 dB | **5.0 dB** | 2.6 dB | 0.8 dB |
+| phase margin | 48 degrees | **63** | 71 | 73 |
+| overshoot of a step at the comparators, amplifier fitted to the sheet's margins | 29 % | **17 %** | 9 % | 4 % |
+| the same over 150 draws of the tolerances | 17 to 47 % | **11 to 28 %** | 5 to 16 % | 1 to 7 % |
+| the same with the amplifier's gain curve as drawn | 19 % | **10 %** | 6 % | |
+| noise, against what the documents count | +2.5 dB | **+0.9** | -0.3 | -1.2 |
+| 10 to 90 % | 0.9 ns | **1.05** | 1.25 | 1.5 |
+| 5 x 5 at an idle of 25 dB: returns that show the far side, plain table | 2804 of 4800 | **98** | 0 | |
+
+What 0.5 pF leaves is the settling delay's (`gateware/fastpath/settle.v`), which the 5 x 5 grid needs anyway: with 0.9 ns of it none of 1440 messages was wrong, their returns included
+(`gateware/fastpath/settle_check.py`). The part is Murata's GJM1555C1HR50WB01D, +-0.05 pF, because the two halves of each amplifier should match.
+
+**How far this can be trusted.** Two models of one amplifier. One is an integrator with a delay, fitted to the crossover and phase margin its sheet tabulates for three gains; it then gives
+the sheet's bandwidths within 16 %, its peaking within 0.3 dB and its overshoot within 1 % at the gains it was not fitted to, but it has no plateau. The other is the sheet's gain and phase curves, read by
+eye to about 1 dB: right for the margins (its table 2 to 1 degree), too wide for the closed loop (778 MHz where the sheet measures 500). The simulations use the first; the choice of the capacitor uses the
+second. Guessed: 2 pF in the modulator's pin, 0.1 pF across an 0402, the demodulator as one pole at 390 MHz.
+
+**On the first board:** sweep a window's threshold over a repeated step (17.4) and read the overshoot, and look for a line at 600 to 900 MHz at the arms' outputs with a spectrum analyzer. More than
+0.5 pF is not the cure for an overshoot; a longer settling delay is, or the 2.2 pF places C862 and C872 in front of the amplifier, which do not touch its loop.
+
+**A trap on the way:** `tools/post_fixups.py` takes the solder paste off the pads of parts that are not fitted, and did not put it back when one became fitted. It does now, and stops on a fitted
+chip part without paste.
+
+**Rev B's frozen files** have the four places empty. If rev B is ever built, 0.5 pF goes on by hand (0402, beside U860 and U870).

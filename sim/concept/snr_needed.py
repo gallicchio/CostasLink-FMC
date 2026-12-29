@@ -25,7 +25,7 @@ import model as M
 
 QUICK = "--quick" in sys.argv
 OUT = os.path.join(M.HERE, "snr_needed.json")
-NU0 = np.sqrt(M.F1 * M.F2)                              # Hz: the noise's rms frequency (two poles: sqrt(f1 f2))
+NU0 = M.F_RMS                                           # Hz: the noise's rms frequency
 TS = (0.5, 1.0, 2.0)
 rng = np.random.default_rng(20261228)
 t = M.S["t"] - M.T0

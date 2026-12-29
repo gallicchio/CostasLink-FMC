@@ -97,7 +97,7 @@ def clock():
                 arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.2, shrinkA=4, shrinkB=2))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "%g Hz" % v if v < 1e3 else "%g kHz" % (v / 1e3) if v < 1e6 else "%g MHz" % (v / 1e6)))
     ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_xlabel("offset from 250 MHz"), ax.set_ylabel("phase noise (dBc/Hz)")
+    ax.set_xlabel("offset from 250 MHz"), ax.set_ylabel("noise in 1 Hz, against the carrier (dB)")
     fs.footer(fig, "sim/twtt/revc/station_clock.py, from the sheets of the Si549 and the LMK1D1204")
     fs.save(fig, "t2_station_clock")
 

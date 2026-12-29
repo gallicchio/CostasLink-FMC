@@ -70,11 +70,28 @@ Finest mesh solved: 0.05 mm for the line and the relieved part, 0.07 mm for the 
 - The part over whole In1 on the 0.05 mm mesh.
 - Shunt parts, branches, vias, the pads left empty, the jack together with what follows it. The jack alone is in `launch.py`.
 
+## What the longer part does to the chains
+
+[`chain_sens.py`](chain_sens.py), computed: each of the 18 series parts of the two paths gets the field solve's extra 0.075 pF a pad and 0.20 nH, and half
+and one and a half times that.
+
+| the extra, for every series part | receive at 5.8 GHz | worst short, receive | transmit at 5.8 GHz | worst short, transmit |
+|---|---:|---:|---:|---:|
+| none: the circuit model | 32.1 dB | 4.8 dB at 5.25 GHz | 33.9 dB | 2.9 dB at 5.15 GHz |
+| half | 32.5 | 5.0 at 5.25 | 34.1 | 3.2 at 5.10 |
+| **as the field solve has it** | **32.9** | **5.2 at 5.20** | **34.5** | **3.5 at 5.00** |
+| one and a half times | 33.1 | 5.3 at 5.15 | 34.9 | 3.7 at 4.95 |
+
+"Short" is against the makers' own circuits joined by plain line, over 4.9 to 6.0 GHz; 3.0 dB of the receive chain's is the pad put in on purpose. The gain
+moves by -0.4 to +0.8 dB (receive) and -1.1 to +0.8 dB (transmit) across the band; its spread over the band goes from 1.0 to 1.3 dB and from 1.5 to
+2.6 dB. **So the circuit model's gains are good to about 1 dB, as far as the length of its parts goes**, and the upper half of the band, where the link
+runs, gets better. The values of one part on an ideal line stand here for all 18.
+
 ## What a reader must not conclude
 
 - **Not that the chains are verified.** The 1 dB gate of `docs/SIMULATION_PLAN.md` is still checked by the circuit model alone.
-- **Not that the errors add up small.** One part barely reflects; how several parts 5.8 ps longer each combine with the amplifiers' own
-  reflections was not computed.
+- **Not that the errors stay small in every respect.** The section above moves the parts' length alone; the branches, the vias and the shunt parts keep the
+  circuit model's values.
 - **Not that the board needs a change.** Nothing here is a fault in the copper.
 - **Not that the pad model should be fitted to these numbers** from one part on an ideal line.
 - Nothing about a real board: no measurement is involved.

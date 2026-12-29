@@ -15,7 +15,7 @@ Read from their rev B lists and from CLAUDE_PCB.md. Each kind gets a method belo
 |---|---|---|
 | a pin on the wrong voltage, a pair swapped, a connector mirrored | the ECP5 board's dead USB port; its Pmod sockets; rev A's inverted I arm | on the bench, after the order |
 | a level or a state nobody computed | rev A's reference DAC able to take a modulator pin past its maximum; a colleague's Pockels lines rising together at power-up | by a reviewer, or by arithmetic done late |
-| analog behaviour that was not the model's | rev A's edge at twice its model; its two mid-points 13.7 mV apart; the saturated transmitter | on the bench |
+| analog behaviour that was not the model's | rev A's edge at twice its model (its own wires' capacitance, found two months later); its two mid-points 13.7 mV apart; the saturated transmitter | on the bench |
 | copper that changed the circuit | rev A's LNA input branch (20 to 30 dB lost); a monitor line routed 115 mm; shunt arms of a filter joined through 8 to 11 mm of track | on the bench, or by extracting the layout after it was drawn |
 | a drawing that did not say what was meant | stubs that met each other's ends and merged a label with ground | by a checker written afterwards |
 

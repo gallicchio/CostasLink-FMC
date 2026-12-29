@@ -229,8 +229,9 @@ def draw(c):
           "- Gain 2 (402 ohm over 200 ohm) from the demodulator's pair to the pair that drives the comparators' "
           "arm and the ADC's tap.\n"
           "- Vocm sets the output's common level to VMID, the middle of the comparators' input range.\n"
-          "- The 0.5 pF across each feedback resistor and the 2.2 pF across the input pair are places, not "
-          "fitted: fit them if the amplifier peaks on the bench.\n"
+          "- 0.5 pF across each feedback resistor halves the overshoot. No more than that: near 750 MHz the amplifier's "
+          "own gain levels off as its phase turns over, and 1 pF leaves 2.5 dB before it oscillates.\n"
+          "- The 2.2 pF across the input pair is a place, not fitted.\n"
           "- 22 ohm in each output isolates the amplifier from the arm's capacitance (five comparator inputs).\n"
           "- PD from the comparators' 3.3 V through 10 kohm (R869, R879): the amplifier is on only while the "
           "comparators are, so it never drives their inputs while they are unpowered.",

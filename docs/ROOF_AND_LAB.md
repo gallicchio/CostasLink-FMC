@@ -99,7 +99,8 @@ once from the transmitted power, once from the received signal ahead of the LNA.
 and the 3 x 3 32.1 dB, computed 2026-12-28, `sim/concept/NOTES.md`; until then this page had 34 and 30. **These are the
 grid's peak**, the transmitter's +20 dBm, over the noise in 200 MHz. The idle is 6.9 dB under the peak on the 3 x 3 grid and
 11.0 dB on the 5 x 5, so at the idle both grids need 25.2 dB. The README's lab example gives the idle's ratio, 38 dB: that is
-to be set against 25, not against 30 or 32, and leaves 13 dB. A settle strobe of 1 to 2 ns lowers every need by 1.8 to 3.0 dB.)
+to be set against 25, not against 30 or 32, and leaves 13 dB. These needs hold from 0.6 ns of settling delay in the logic: with 1 ns they are 1.2 dB lower, with 2 ns 2.4,
+and with none 0.8 dB higher.)
 
 * **Inside about 300 m, bare coax carries even the 5 x 5 grid** with 20 m of LMR-400: 41 dB against 36, 5 dB to spare.
 * **At 1 km, 20 m of LMR-400 is 1 dB short of what the 3 x 3 needs**: use LMR-600 (3 dB to spare) or Heliax, or fit the mast unit.

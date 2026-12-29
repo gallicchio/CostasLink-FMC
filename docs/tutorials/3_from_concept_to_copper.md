@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Six animations and nine slides. Each section first says in plain words what question its model answers, then what it
+Eight animations and ten slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
@@ -122,7 +122,66 @@ unseen with no reason written yet: that is the work list. One caution belongs on
 models and the program were written by the same author from the same data sheets, so a misread data sheet passes
 both.
 
-### 6. Why every fast trace is 50 ohm
+### 6. A long wire is slow to fill
+
+![A long wire is slow to fill](anim/fillwire.gif)
+
+[MP4 for a slide](anim/fillwire.mp4) · [still](anim/fillwire.png)
+
+A wire on a circuit board runs a fraction of a millimetre above a sheet of ground. Two pieces of metal so close, with
+an insulator between, are a capacitor: about a tenth of a picofarad for every millimetre. Before the wire's voltage can
+change, that capacitor has to be charged, and whatever drives the wire does it through some resistance. A bucket filled
+through a straw behaves the same way. The time is the resistance times the capacitance (and 2.2 times that from 10 to
+90 % of the way).
+
+#### Slide: The last board's wiring explains its slow edge
+
+![The received edge of the last board and of this one, with and without their wires in the model](img/t3_08_edge.png)
+
+The board before this one had a received edge of 11.5 to 15.8 ns where its model said 6.6. For two months nobody knew
+why. The model had allowed 3 pF for a wire that turned out to be 133 mm long and to hold 15, behind 240 ohm, and it had
+left out the wires in front of it, up to 151 mm long. With the board's own copper in it, the same model gives 14.4 ns.
+
+That is a computation that agrees with a measurement, not yet a proof. The proof would be to change one resistor on that
+board and see the edge change with it. But it shows where to look on the next one: this board drives 12 mm from 70 ohm,
+and wires that have to be long are built as in section 8, so that they carry a wave and need no filling.
+
+### 7. Too quick to stop: why an amplifier overshoots
+
+![Too quick to stop: why an amplifier overshoots](anim/overshoot.gif)
+
+[MP4 for a slide](anim/overshoot.mp4) · [still](anim/overshoot.png)
+
+An amplifier of this kind works by correcting itself. It compares its output with what the output should be, and pushes
+until the two agree. The news of its output takes a moment to come back, because the wire that brings it has to be filled
+too (section 6). By the time the amplifier hears that it has arrived, it has gone past. Then it comes back, and settles.
+Anyone who has set a shower's temperature through a long pipe knows the effect.
+
+On this board it matters because the decision has no clock. A clocked receiver would look once, after everything has
+settled. These comparators look all the time. On the 5 x 5 grid a signal that came back from two steps out went 0.6 of a
+step past its resting place, and the line to the next message is at half a step: for part of a nanosecond the board would
+have announced a message that nobody sent.
+
+The cure is a capacitor of half a picofarad across the feedback resistor. A quick change passes straight through it, so
+the amplifier hears of its own movement at once and begins to stop earlier. It costs a cent and 0.1 ns, and it brings the
+0.6 of a step down to 0.35.
+
+Why not a bigger one, and no overshoot at all? Because feedback that is quick enough arrives upside down. Every amplifier
+delays its signal a little, and at some frequency that delay is half a period: the correction then comes at the wrong
+moment and pushes instead of holding back. If the signal is still being amplified there, the amplifier sings by itself,
+as a microphone does before its own loudspeaker. For this part that happens near 750 MHz. With 0.5 pF the signal comes round
+the loop 5 dB too weak to keep itself going, with 1 pF only 2.5 dB, and with 2 pF it would not need any help. (Computed, from
+the curves in the maker's data sheet.)
+
+What is left of the overshoot falls to the settling delay in the logic, which the 5 x 5 grid needs anyway: a wrong
+pattern that lasts for less than a nanosecond never gets out.
+
+Every simulation until the last week of 2026 had missed all this, because they described the amplifier by its bandwidth
+alone, and a bandwidth says nothing about overshoot. It came out when the model was asked to reproduce the curves in the
+amplifier's own data sheet. The first cure was 1 pF, chosen for its step alone. It did not survive the second question,
+which was whether the amplifier would stay quiet.
+
+### 8. Why every fast trace is 50 ohm
 
 ![Why every fast trace is 50 ohm](anim/line.gif)
 
@@ -143,7 +202,7 @@ the connectors and the cables. On this board that is a trace 0.30 mm wide, with 
 either side. The next four sections are about the places where keeping it is hard: the pads of the parts, and the jack
 where the cable meets the board.
 
-### 7. A pad is wider than its trace: open the plane under it
+### 9. A pad is wider than its trace: open the plane under it
 
 ![A pad is wider than its trace: open the plane under it](anim/relief.gif)
 
@@ -159,7 +218,7 @@ The pad cannot shrink, so the ground is moved away. A window is cut in the plane
 reaches down to the next plane, three times as far. The part then acts as 46 ohm, and sends back 0.05 % (3D field
 solve, [`sim/field/CHAIN_CHECK.md`](../../sim/field/CHAIN_CHECK.md)). The board has a hundred of these windows.
 
-### 8. As laid, both chains keep their gain across the band
+### 10. As laid, both chains keep their gain across the band
 
 ![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
 
@@ -173,7 +232,7 @@ circuits (the receiver's fixed 3 dB attenuator counted on both sides). Across th
 and 2.4 dB, where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator
 sets each chain's level, so that costs a little margin and no function.
 
-### 9. An end launch reflects 1/800 of the power, not half
+### 11. An end launch reflects 1/800 of the power, not half
 
 ![Reflection at the antenna jack for three launches, by 3D field solve](img/t3_04_launch.png)
 
@@ -185,7 +244,7 @@ with the end that sticks out below, is about 1 pF to ground. An end launch alone
 board has it, with a strip of ground left along the board's edge on the layer below, reflects about 1 part in 800
 across the band. That strip is 0.25 mm of copper, and no circuit model would have asked for it.
 
-### 10. Where the wave leaves the cable and takes to the board
+### 12. Where the wave leaves the cable and takes to the board
 
 ![The wave leaves the cable and takes to the board](anim/launchwave.gif)
 
@@ -210,7 +269,7 @@ it, and the pad's field runs through the whole board to the bottom layer, 1.44 m
 that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
 the line takes over.
 
-### 11. The fan must blow across the card, not along it
+### 13. The fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 
@@ -228,8 +287,8 @@ where the fan goes, and the release gate checks that case.
 
 - **Nothing here is measured.** Every model was written from data sheets, makers' files and the board's own
   geometry. A fault that is in the data sheet, or in what was assumed about a part, is in every model at once.
-- **Rev A's lesson stands.** Its received edge was 4 to 7 ns slower than its model, and the reason was never found.
-  The first measurement on a built board is that edge.
+- **Rev A's lesson stands.** Its received edge was 4 to 7 ns slower than its model, and it took two months to find the
+  likely reason (section 6). The first measurement on a built board is that edge.
 - **What is still open** is listed where the next person will look: the top of [`HANDOFF.md`](../../HANDOFF.md) and
   [`docs/SIMULATION_PLAN.md`](../SIMULATION_PLAN.md).
 

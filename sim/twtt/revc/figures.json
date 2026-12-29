@@ -22,28 +22,28 @@
    267.384,
    535.357
   ],
-  "one_mark_ps": 16.9685,
+  "one_mark_ps": 14.2577,
   "marks_ps": [
-   1.69685,
-   1.19919,
-   0.847493,
-   0.598938,
-   0.423281,
-   0.29914,
-   0.211408,
-   0.149406,
-   0.105588,
-   0.0746207,
-   0.0527358,
-   0.0372694,
-   0.0263389,
-   0.0186142,
-   0.013155,
-   0.00929687,
-   0.00657027,
-   0.00464333,
-   0.00328152,
-   0.00231911
+   1.42577,
+   1.00762,
+   0.712102,
+   0.503255,
+   0.355659,
+   0.251351,
+   0.177634,
+   0.125537,
+   0.0887195,
+   0.0626997,
+   0.044311,
+   0.0313154,
+   0.0221312,
+   0.0156405,
+   0.0110534,
+   0.00781165,
+   0.00552064,
+   0.00390153,
+   0.00275728,
+   0.00194862
   ],
   "carrier_ps": [
    0.0192242,
@@ -113,16 +113,23 @@
    "evidence": "estimate"
   },
   {
-   "term": "Station clocks, steered",
-   "low_ps": 0.173754,
-   "high_ps": 0.389816,
+   "term": "Own leak while listening, at 1 km",
+   "low_ps": 0.52,
+   "high_ps": 5.2,
+   "kind": "stays",
+   "evidence": "estimate"
+  },
+  {
+   "term": "Station clocks, steered at 20 Hz",
+   "low_ps": 0.48097,
+   "high_ps": 0.587853,
    "kind": "averages",
    "evidence": "computed"
   },
   {
    "term": "Noise of the marks, after 1 s",
-   "low_ps": 0.0536591,
-   "high_ps": 0.0722415,
+   "low_ps": 0.0450869,
+   "high_ps": 0.0912447,
    "kind": "averages",
    "evidence": "simulated"
   }
@@ -452,9 +459,9 @@
   },
   {
    "name": "This pair of cards: prediction",
-   "precision_ps": 0.06,
+   "precision_ps": 0.1,
    "accuracy_ps": 15,
-   "label": "0.06 ps; 5 to 15 ps"
+   "label": "0.1 ps; 5 to 15 ps"
   },
   {
    "name": "Six software radios",

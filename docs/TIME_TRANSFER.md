@@ -175,15 +175,15 @@ reach REF OUT on this board (section 10).
 
 | | result |
 |---|---|
-| a mark's centre | 14.0 ns after the first transmit pair switches (the rising edge at 4.0 ns, as the README's decision time) |
-| threshold off the step's middle by 0.1 step | each edge moves 150 ps; the centre 5.7 ps (second order: 24 ps at 0.2) |
-| the received level 0.5 dB off and the threshold not moved | each edge 125 to 140 ps; the centre 4 ps. The gateware scales the threshold with the ADC's measured idle and step, between two trip points found by sweeping that comparator's own DAC (`docs/BRINGUP.md` section 2). The ADC alone cannot place it: the legs' common level differs by about 21 mV from board to board (simulated, 2026-12-28). Within 0.03 step of the middle, the centre is within 0.5 ps |
-| noise, one mark's centre, at the idle's S/N in 200 MHz | 39 ps rms at 30 dB, 17 at 38 (across the lab), 7.5 at 45, 4 at 50. (Either grid's floor is 25 dB at the idle, `sim/concept/NOTES.md`; this row had 30.) **Through rev C's T/R switches and their four cables**, which take 3 dB, the lab's 38 dB are 35 and a mark is 22.8 ps (simulated). At 20 dB the falling edge breaks up (450 ps) |
-| a small bias at low S/N | +2.6 ps at 30 dB, +4.4 at 25: keep the two directions' S/N alike, or correct from the table |
+| a mark's centre | 14.4 ns after the edge reaches the far modulator (the rising edge at 4.4 ns, as the README's decision time) |
+| threshold off the step's middle by 0.1 step | each edge moves 115 ps; the centre 1.1 ps (second order: 5.1 ps at 0.2) |
+| the received level 0.5 dB off and the threshold not moved | each edge 100 ps; the centre 0.9 ps. The gateware scales the threshold with the ADC's measured idle and step, between two trip points found by sweeping that comparator's own DAC (`docs/BRINGUP.md` section 2). The ADC alone cannot place it: the legs' common level differs by about 21 mV from board to board (simulated, 2026-12-28). Within 0.03 step of the middle, the centre is within 0.1 ps |
+| noise, one mark's centre, at the idle's S/N in 200 MHz | 33 ps rms at 30 dB, 14 at 38 (across the lab), 6.4 at 45, 3.5 at 50. (Either grid's floor is 25 dB at the idle, `sim/concept/NOTES.md`; this row had 30.) **Through rev C's T/R switches and their four cables**, which take 3 dB, the lab's 38 dB are 35 and a mark is 19 ps (simulated). At 20 dB the falling edge breaks up (234 ps) |
+| a small bias at low S/N | +0.7 ps at 30 dB, +1.1 at 25: keep the two directions' S/N alike, or correct from the table |
 | the comparator's own delay against overdrive (not simulated) | the TLV3801's sheet gives 5 ps of dispersion. It delays both edges alike, so the centre does not cancel it; with the level held it is a constant. Rev A's slower comparator measured 1 ns per halving of the level (section 12) |
-| the carrier | the centre's delay changes 183 ps across 5.0 to 6.0 GHz; 5.8 GHz is 25.5 ps later than 5.3 (`sim/twtt/edge_timing.py` run again 2026-12-28; on the older chains 200 and 54). In FDD that is part of the pair's constant; in TDD it cancels |
+| the carrier | the centre's delay changes 150 ps across 5.0 to 6.0 GHz; 5.8 GHz is 37 ps later than 5.3 (`sim/twtt/edge_timing.py` run again 2026-12-29; on the older chains 200 and 54). In FDD that is part of the pair's constant; in TDD it cancels |
 | a time stamp's own spread | **4.6 to 5.4 ps rms on a Zynq UltraScale+, measured** on a bare ZCU102, 2026-12-26 (`gateware/timing/nocard/BOARD_TEST.md`); 12 on a Zynq-7000 (ZC706, ZedBoard), est.: carry-chain TDCs after code-density calibration |
-| precision, 1e5 marks a second each way | at 38 dB: 0.06 ps in 1 s, 1.9 ps in 1 ms; through rev C's switches (35 dB) 0.07 and 2.3 |
+| precision, 1e5 marks a second each way | at 38 dB: 0.05 ps in 1 s, 1.5 ps in 1 ms; through rev C's switches (35 dB) 0.06 and 1.9 |
 
 The TDC's nonlinearity needs care. B's clock is locked to A's, so a mark arrives at the same phase of the TDC's
 clock every time and its error never averages out. The launch times are therefore dithered over the TDC's clock
@@ -269,12 +269,12 @@ The model:
 
 | a change | how much, how fast | what it leaves in B's clock (20 Hz steering, 38 dB) | seen by the exchange? |
 |---|---|---|---|
-| none | | 0.40 ps rms | |
-| the path, both ways: air, sway, vibration | any amount; 300 ps of humidity over 10 min | 0.40 ps rms | yes |
-| | 1 cm of sway at 0.5 Hz (33 ps) | 0.71 ps rms | yes |
-| | 10 ps at 1, 5, 20 Hz | 0.35, 1.7, 5.2 ps rms (100 Hz steering: 0.07, 0.35, 1.4 with 0.9 ps of noise) | yes: every ms, so time stamps can be corrected afterwards |
-| the level | S/N down to 25 dB for 20 s | 0.85 ps rms; under about 20 dB the marks break up | yes |
-| | the threshold more than 0.03 step from the middle | the centre's walk, 0.5 ps at 0.03 step, 5.7 at 0.1 | from the ADC's levels |
+| none | | 0.37 ps rms | |
+| the path, both ways: air, sway, vibration | any amount; 300 ps of humidity over 10 min | 0.37 ps rms | yes |
+| | 1 cm of sway at 0.5 Hz (33 ps) | 0.69 ps rms | yes |
+| | 10 ps at 1, 5, 20 Hz | 0.35, 1.7, 5.2 ps rms (100 Hz steering: 0.07, 0.35, 1.4 with 0.8 ps of noise) | yes: every ms, so time stamps can be corrected afterwards |
+| the level | S/N down to 25 dB for 20 s | 0.72 ps rms; under about 20 dB the marks break up | yes |
+| | the threshold more than 0.03 step from the middle | the centre's walk, 0.1 ps at 0.03 step, 1.1 at 0.1 | from the ADC's levels |
 | the link lost | 10 ms | nothing measurable | yes: flagged |
 | | 1 s | up to 0.8 to 1.4 ns while coasting (est.), gone within ms of re-lock | yes: flagged |
 | a carrier cycle slip | | 172 ps (a carrier cycle) for one update, then removed | yes |
@@ -282,8 +282,8 @@ The model:
 | reflections changing (a person crossing; FDD, horns) | | ±53 ps at the moment, ±1.3 ps averaged over 1 s | **no** (FDD); 0 in TDD with one antenna |
 | one station's TX and RX antennas moving apart | 1 mm | 1.7 ps | **no**; 0 with one antenna |
 
-**The noise against the steering bandwidth** is 0.2 to 0.4 ps at 0.5 to 5 Hz and 0.9 ps at 100 Hz, at 38 dB. At 25
-dB it is 0.3 to 3.5 ps. Twenty hertz follows anything a mast or a building does. Something faster is recorded
+**The noise against the steering bandwidth** is 0.2 to 0.3 ps at 0.5 to 5 Hz and 0.8 ps at 100 Hz, at 38 dB. At 25
+dB it is 0.3 to 2.9 ps. Twenty hertz follows anything a mast or a building does. Something faster is recorded
 rather than followed.
 
 ## 7. Temperature, and what else the exchange cannot see (est.)
@@ -299,7 +299,7 @@ Every line below is an estimate, to be measured at calibration (2.5).
 | the drive network, the modulator's baseband | TX | ~0.3 ns | < 0.1 ps/°C |
 | the modulator, driver, PA, launch | TX | ~1 ns | 0.2 to 0.5 ps/°C |
 | the LNA, attenuator, demodulator | RX | ~1 ns | 0.2 to 0.5 ps/°C |
-| the demodulator's baseband and the arms (390 and 320 MHz) | RX | ~0.9 ns | 0.3 to 1 ps/°C (bandwidth about -0.1 %/°C) |
+| the demodulator's baseband and the arms (336 MHz of noise bandwidth together) | RX | ~0.9 ns | 0.3 to 1 ps/°C (bandwidth about -0.1 %/°C) |
 | the TLV3801 | RX | 0.225 ns | ±0.2 ps/°C (its sheet) |
 | the board's copper | both | 1.8 ns | < 0.1 ps/°C |
 | **one module, transmit less receive** | | | **about 1 to 3 ps/°C**: the FPGA's input and output buffers partly cancel |
@@ -387,7 +387,7 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
 **Rev A is not better at them.** Its two features, the T/R switch and REF OUT carrying the recovered VCXO, are
 conveniences. On rev B they cost an external switch and an FPGA-forwarded clock on a cable; they do not change what
 limits accuracy. What does limit it is rev A's slow decision path:
-- **its arms are 94 MHz** where rev B's are 320 MHz;
+- **its arms are 94 MHz** where this board's are about 450 MHz;
 - **its comparators** move their delay with the level;
 - **its time stamps** are on a 1.25 ns sampler.
 
@@ -397,9 +397,9 @@ limits accuracy. What does limit it is rev A's slow decision path:
 | the recovered VCXO on a jack | **REF OUT** (an MMCX): a coherent transponder with one lead to REF IN | an OUT jack, forwarded by the FPGA |
 | the FPGA on the recovered clock | a lead from REF OUT to TRIG IN, then a Schmitt buffer and the PYNQ-Z2's 200 ohm to a clock-capable pin. TRIG IN is busy, and a tee is needed to transpond at the same time | on the board: CLK_SEL, the CDCLVD1204, an LVDS clock pin |
 | the carrier | measured 4.4 to 5.5 GHz; the receive gain falls above 4.5 GHz | 5.0 to 6.0 GHz (simulated) |
-| the arms | 94 MHz (THS4541) | 320 MHz |
+| the arms | 94 MHz (THS4541) | about 540 MHz with the places across the feedback empty, as on rev B; less with rev C's 0.5 pF (noise bandwidth, the demodulator included: 493 and 336 MHz) |
 | the comparators | TLV3603, 2.5 ns. **Measured: the delay moves 1 ns per halving of the level** (to 40 mV; 7 ns at 25 mV), and **falling edges are 3.4 ns later than rising** (REVB 65) | TLV3801, 225 ps; 5 ps of dispersion (its sheet) |
-| one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 17 ps at 38 dB; 22.8 through rev C's switches, 35 dB (simulated) |
+| one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 14 ps at 38 dB; 19 through rev C's switches, 35 dB (simulated) |
 | time stamps | the 1.25 ns sampler (0.36 ns rms); a carry-chain TDC proposed (docs/HOSTS.md), not built | a carry-chain TDC on LVDS inputs, written and measured on a bare ZCU102 (4.6 to 5.4 ps rms a stamp); not yet on a card |
 | muting a TDD slot | DSOP, 72 to 85 ns off and 112 to 126 ns on. **Measured: it pushes the reference by 7 to 16 ppb** (3.9i), and held gaps of 10 ms or more come back at a random 180° | a zero baseband (section 2.3); no load step |
 | the level | the DSA; thresholds set for one level, within about 6 dB | an ADC on I and Q, which reads the level and scales the thresholds with it; each window's place comes from sweeping its own comparator's DAC (`docs/BRINGUP.md` section 2) |
@@ -558,7 +558,7 @@ reference outside the link.
 - section 10's improvements: REF OUT on the recovered VCXO, a T/R switch on the board, REF IN's comparator, the
   OUT jacks apart from TX_INH;
 - TDD on one antenna each, with marks and the two-way carrier phase (2.4). The marks name the carrier cycle (172 ps
-  at 5.8 GHz; they resolve 1.9 ps in 1 ms), and the carrier phase gives the time within it;
+  at 5.8 GHz; they resolve 1.5 ps in 1 ms), and the carrier phase gives the time within it;
 - temperature corrected from the three NTCs, or held.
 
 **A ZCU102 or the Kria carrier changes none of the numbers.** Both are Zynq UltraScale+, so both have the same TDC
@@ -581,13 +581,13 @@ reference outside the link.
 | **TWSTFT** (the TimeTech SATRE modem, commercial; [NIST](https://tf.nist.gov/general/pdf/2865.pdf), [SDR receivers](https://webtai.bipm.org/ftp/pub/tai/publication/time-calibration/Current/0517-2020_TWSDR_OP_v1-0.pdf)) | two-way through a geostationary satellite | Ku band; between continents | about 0.5 ns | daily swings up to 2 ns, cut 2 to 3 times by SDR receivers | ns, calibrated |
 | **ACES's microwave link** (ESA, on the ISS since 2025; [design](https://arxiv.org/abs/1709.06491)) | two-way, Ku up, Ku and S down, the ionosphere removed | ISS to ground | | 0.3 ps at 300 s in common view (**target**); commissioning, first results due in 2026 | |
 | UWB, Wi-Fi (from the table in Merlo 2023) | packet time stamps | 3.5 to 6.5 GHz; 2.4 GHz | 477 ps (RFClock); about 650 ps (802.11n) | | ns |
-| **a tweaked CostasLink-FMC pair (est.)** | marks and carrier phase both ways in TDD; clocks locked to the carrier; all in the FPGA | 5.8 GHz; a room, or dishes to about 1.5 km | 17 ps a mark at 38 dB (22.8 through rev C's switches); 1.9 ps in 1 ms; 0.06 ps in 1 s | ADEV about 2e-13 at 1 s; a few ps over hours | 5 to 15 ps in TDD, calibrated |
+| **a tweaked CostasLink-FMC pair (est.)** | marks and carrier phase both ways in TDD; clocks locked to the carrier; all in the FPGA | 5.8 GHz; a room, or dishes to about 1.5 km | 14 ps a mark at 38 dB (19 through rev C's switches); 1.4 ps in 1 ms; 0.05 ps in 1 s | ADEV about 2e-13 at 1 s; a few ps over hours | 5 to 15 ps in TDD, calibrated |
 
 ### 14.2 Where the pair stands
 
 **Among radio links it would be at the top, on paper.**
-- **Precision.** Pulse for pulse, Merlo et al.'s 2.26 ps beats a mark's 17 ps (22.8 through rev C's switches). The pair sends 1e5 marks a second,
-  though, so it reaches 1.9 ps in a millisecond and 0.06 ps in a second, and the carrier phase is finer still.
+- **Precision.** Pulse for pulse, Merlo et al.'s 2.26 ps beats a mark's 14 ps (19 through rev C's switches). The pair sends 1e5 marks a second,
+  though, so it reaches 1.4 ps in a millisecond and 0.05 ps in a second, and the carrier phase is finer still.
 - **Stability at 1 s.** About 30 times better than WR over E-band (2e-13 against 7.1e-12). The pair's clocks are
   locked to a 5.8 GHz carrier; WR recovers its clock from the 1.25 Gb/s data.
 - **Accuracy.** 5 to 15 ps in TDD is in line with Shandi et al.'s under 13 ps, which was done with the frequency

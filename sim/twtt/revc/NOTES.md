@@ -21,9 +21,9 @@ Nothing on the board has to change for time transfer. Three things need care on 
 | temperature | 1 to 3 ps/°C, transmit less receive | G, summed from a table of guesses | the tone can follow the receiver's part | table sums to -3.5 to +2.1 ps/°C; half of one module's change moves the clock: 0.5 to 1.5 ps/°C |
 | reflections, two carriers, indoors | 5 to 15 ps | X, `multipath.py` | carriers 5.25 and 5.75 GHz | yes: dishes 5.5 median, 15.4 worst; horns 52 and 178 |
 | the same, outdoors | 50 to 200 ps | X | same | yes: antennas 10 m high 79 median, 195 worst; 30 m 50 and 170; 3 m 0.3 and 25 |
-| one mark at 38 dB | 17 ps | X, `edge_timing.py` | the switches and four cables take 3 dB | yes: 17.0 ps; **22.8 ps** through the switches (35 dB) |
-| marks averaged | 1.9 ps in 1 ms, 0.06 in 1 s | X | same | 1.7 and 0.054; 2.3 and 0.072 through the switches |
-| frequency transfer | 0.1 to 0.4 ps rms | X, `servo.py` | a quieter station clock | yes: 0.39 quiet; 0.71 with sway, 0.83 in fades |
+| one mark at 38 dB | 14 ps (17 until the evening of 2026-12-28, with the plain poles) | X, `edge_timing.py` | the switches and four cables take 3 dB | yes: 14.3 ps; **19.2 ps** through the switches (35 dB) |
+| marks averaged | 1.4 ps in 1 ms, 0.05 in 1 s | X | same | 1.4 and 0.045; 1.9 and 0.061 through the switches |
+| frequency transfer | 0.1 to 0.4 ps rms | X, `servo.py` | a quieter station clock | yes: 0.37 quiet; 0.69 with sway, 0.72 in fades |
 | clock comparison | 0.1 ps in 1 s, Allan 2e-13 | C | no | yes: 1.7e-13. "A few ps over hours" is G |
 | a dropout of 1 s | up to 1 ns | X, from a guessed drift | not known for the Si549 | servo.py 1.38 ns at most; 0.85 ns from the drift alone |
 | time stamp | 6 ps on a ZCU102, 12 on a Zynq-7000 (est.) | now **M** for the ZCU102: 4.6 to 5.4 ps, an edge at a random time 11.5 to 12.3 ps (`gateware/timing/nocard/BOARD_TEST.md`) | no | not run here; the Zynq-7000's 12 is G |
@@ -70,7 +70,7 @@ Nothing on the board has to change for time transfer. Three things need care on 
 |---|---|---|---|---|
 | guard | 0.30 µs | 1.27 µs | 3.61 µs | 10.28 µs |
 | time in use | 99 % | 94 % | 85 % | 66 % |
-| one mark | 2.4 ps | 6.1 ps | 19.6 ps | 59.6 ps |
+| one mark | 2.0 ps | 5.1 ps | 16.4 ps | 49.2 ps |
 | marks over 1 s | not run | 0.003 ps | 0.010 ps | 0.033 ps |
 
 (24 dBi dishes, 5 million marks a second while sending.) Taking turns adds 0.003 to 0.010 ps of noise a frame. Slots of 20 to 100 µs suit 1 km; 50 µs or more, 3 km. The mute's push on the synthesizer (7 to 16 ppb, M on rev A) costs at most 0.013 ps at 1 km in the order A B B A.

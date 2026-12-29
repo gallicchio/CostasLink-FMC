@@ -272,7 +272,7 @@ So the picture shows two things at once. How tall the eye is says how much more 
 is says how long after an edge the answer can be trusted. Noise closes it from above and below, slow electronics from
 the sides. The next slide is this board's own signal, one message long.
 
-#### Slide: On its way out each axis crosses its threshold once, at 4 ns
+#### Slide: On the way out each threshold is crossed once, at 4.4 ns
 
 ![I and Q at the comparators for all 8 messages, with noise, and the moment of decision](img/t1_eye.png)
 
@@ -280,7 +280,7 @@ Not folded this time: idle, step, and idle again, simulated through this board's
 laid on the copper, the demodulator and the amplifiers, with the noise of a link across a room. All 8 messages of the
 3 x 3 grid are overlaid, six noisy runs each. On its way out every trace crosses its threshold
 once and stays across until the message ends: the decision
-is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
+is 4.4 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
 
 #### When the pattern on the way looks like a message
 
@@ -380,7 +380,7 @@ them are the time signals take to cross copper and silicon.
 
 The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or
 by a data sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the
-FPGA from pin to pin, and the same again on the way out. They add up to 8.6 ns (estimated; 6.7 to 12.3 ns over
+FPGA from pin to pin, and the same again on the way out. They add up to 8.9 ns (estimated; 7.1 to 13.1 ns over
 temperature, supply and the spread between parts). In that time light goes 2.6 m.
 
 A third of it is the FPGA. More than a fifth is copper: a signal on a circuit board covers about 15 cm a
@@ -419,12 +419,13 @@ two summed pairs run 81 mm to the modulator. Each way is 0.9 ns.
 
 ![The turnaround leg by leg, rev A beside this board](img/t1_latency_legs.png)
 
-Against rev A's measured total. The three large savings: 0.8 ns instead of 7.5 until the received edge reaches its
+Against rev A's measured total. The three large savings: 1.1 ns instead of 7.5 until the received edge reaches its
 threshold (a wider demodulator and amplifiers), a 0.225 ns comparator with LVDS outputs instead of a 4.4 ns one, and
 LVDS pins straight into the modulator instead of a 2.4 ns driver.
 
-The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
-reason was never found. Measuring that edge is the first test of a built board.
+The first bar has a story. Rev A's received edge was 4 to 7 ns slower than its own model, because the model had left out
+its long wires ([Tutorial 3, section 6](3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)). This board's are short,
+and its edge is still the first thing to measure once it is built.
 
 ### 14. What limits it: noise, and so range
 
@@ -448,9 +449,11 @@ and from it a greatest distance.
 ![False messages an hour against signal to noise, for the two grids](img/t1_snr_needed.png)
 
 For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 dB (simulated). Both are counted as
-the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz.
+the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. How long the
+logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are over
+in a fraction of a nanosecond. That is the width of the bands: 1 ns of waiting at the left edge, none at the right.
 
-The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.85 ns between them the
+The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.7 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
 comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
 thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
@@ -487,7 +490,7 @@ gives 44 dB of signal to noise at 1 km, with 4 dB allowed for cables and pointin
 
 These three are for a reader who wants to check the design, not for a first talk.
 
-#### Slide: Decided in 4 to 4.5 ns; noise adds under 0.3 ns
+#### Slide: Decided in 4.2 to 4.8 ns, noise and all
 
 ![Time to the decision against signal to noise, for the two grids](img/t1_decision_time.png)
 
@@ -522,7 +525,7 @@ against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 | | |
 |---|---|
 | measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
-| simulated or estimated, for this board | everything else above: 8.6 ns typical (about 10 with a settling delay), 32 and 36 dB, 2.0 km |
+| simulated or estimated, for this board | everything else above: 8.9 ns typical (about 10 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 
 The sources: [`sim/concept/NOTES.md`](../../sim/concept/NOTES.md) (noise, timing, position),

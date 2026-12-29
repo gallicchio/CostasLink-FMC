@@ -135,7 +135,7 @@ def t2_04_stays():
     """What the two-way difference keeps: each station's own transmitter less its own receiver. The parts both trips
     share (past the T/R switch: cable, antenna, air) drop out. sim/twtt/revc/NOTES.md, findings 3 and 6."""
     fig, ax = fs.canvas("The air cancels; each card's own two delays do not",
-                        "With one antenna and one carrier, the two trips share everything beyond the T/R switch.",
+                        "With one antenna and one carrier, the two trips share all that lies beyond each card.",
                         evidence="concept")
     from matplotlib.patches import Rectangle
     cols = [(10, 25), (38, 24), (65, 30), (98, 24), (125, 25)]             # x, width of the five columns
@@ -463,6 +463,36 @@ def t3_06_heat():
     return fig
 
 
+def t3_08_edge():
+    """The received edge, 10 to 90 %, of the last board and of this one: models without and with the copper of their baseband wires, and the bench
+    (sim/concept/edge.json; the measurement is rev A's BRINGUP_LOG 4.85)."""
+    e = J("sim", "concept", "edge.json")
+    a, b = e["rev_a"], e["rev_c"]
+    laid = {h: [a["as laid, %s, %g pF on the PYNQ" % (x, h)]["rise"] for x in "IQ"] for h in (5, 10, 20)}
+    rows = [("its model", a["its own model"]["rise"], None, fs.ORANGE), ("measured", 11.5, 15.8, fs.INK2), ("the model, with its wires", sum(laid[10]) / 2, None, fs.ORANGE),
+            ("the model, with its wires ", b["as built"]["rise"], None, fs.BLUE),
+            ("and five times the stray capacitance", b["stress: five times every stray capacitance"]["rise"], None, fs.BLUE)]
+    fig, ax = fs.chart("The last board's wiring explains its slow edge", "how long a received step takes from 10 to 90 %, at the comparators", evidence="computed",
+                       rect=(0.36, 0.17, 0.575, 0.60))
+    yy = [6.0, 5.0, 4.0, 2.0, 1.0]
+    for y, (name, lo, hi, col) in zip(yy, rows):
+        if hi is None:
+            ax.barh(y, lo, height=0.62, color=col, lw=0)
+            ax.text(lo + 0.25, y, "%.1f ns" % lo, fontsize=fs.T_BODY, color=fs.INK, va="center", ha="left")
+        else:                                                               # a range: from its least to its most
+            ax.barh(y, hi - lo, left=lo, height=0.62, color=col, lw=0)
+            ax.text(hi + 0.25, y, "%.1f to %.1f ns" % (lo, hi), fontsize=fs.T_BODY, color=fs.INK, va="center", ha="left")
+        ax.text(-0.35, y, name.strip(), fontsize=fs.T_BODY, color=fs.INK, va="center", ha="right")
+    for y, name in ((7.0, "The last board"), (3.0, "This board")):
+        ax.text(-0.35, y, name, fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, va="center", ha="right")
+    ax.set_xlim(0, 20.5), ax.set_ylim(0.45, 7.45)
+    ax.set_yticks([]), ax.set_xticks([0, 5, 10, 15]), ax.set_xlabel("ns")
+    ax.grid(axis="y", visible=False), ax.spines["left"].set_visible(False)
+    print("t3_08_edge:", [(r[0], r[1], r[2]) for r in rows])
+    fs.footer(fig, "Only the grey bar is measured. The FPGA board's own part is taken as 10 pF; with 5 to 20 pF: %.0f to %.0f ns (sim/concept/edge.py)." % (min(laid[5]), max(laid[20])))
+    return fig
+
+
 def t1_09_copper():
     """Rev C's routed copper with the fast path's nets and the 50 ohm lines drawn over it (docs/readme_figures.py's
     fastpath, on the T outline and in the slides' style). Lengths and delays: hardware/checks/fastpath_lengths.json."""
@@ -614,7 +644,7 @@ def t3_07_field():
 
 
 ALL = [t1_07_board, t1_09_copper, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
-       t3_03_pipeline, t3_04_launch, t3_05_chains, t3_07_field, t3_06_heat]
+       t3_03_pipeline, t3_08_edge, t3_04_launch, t3_05_chains, t3_07_field, t3_06_heat]
 
 if __name__ == "__main__":
     want = sys.argv[1:]

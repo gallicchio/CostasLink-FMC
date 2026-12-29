@@ -8,7 +8,7 @@ For each net a signal passes between the FMC connector, the antenna jacks and th
 revB-potential-release-2026-12-26:
   - every track (layer, both ends, width) and via of rev B is there, and nothing more, but for the additions in ADDED;
   - every pad on the net is on the same net, at the same place to 1 um;
-  - every part with a pad on it has the same footprint, value, face and rotation.
+  - every part with a pad on it has the same footprint, value, face and rotation, and is fitted as on rev B, but for CHANGED.
 Positions are compared from the board's own corner, so a page offset does not matter. ADDED names each branch rev C hangs on
 such a net, with what it does to it.
 """
@@ -40,6 +40,10 @@ CHAIN = re.compile(r"^(TX_(MOD|A1|A2|D_IN|D_OUT|P_IN|P_OUT|OUT|ANT)|RX_(ANT|IN|L
 # net -> (the parts rev C adds to it, what they do)
 ADDED = {"OUT0_JACK": ({"R1640"}, "510 ohm in the 0603, its switch open but when software closes it: at the jack, past the driver's resistor")}
 
+# part -> (value on rev B, fitted there; value here, fitted here), and why
+CHANGED = {r: (("0p5", False), ("0p5", True)) for r in ("C860", "C861", "C870", "C871")}
+CHANGED_WHY = "0.5 pF across each 402 ohm of the arms' amplifiers, empty places on rev B: 10 to 17 % of overshoot at the comparators, not 19 to 29 (sim/baseband.py, sim/concept/edge.py)"
+
 
 def want(n):
     return (NC.is_fast(n) or bool(CHAIN.match(n))) and n != "GND"
@@ -65,7 +69,7 @@ def read(path):
         for p in on:
             pads.setdefault(p.GetNetname(), {})[f.GetReference() + "." + p.GetNumber()] = pt(p.GetPosition())
         if on:
-            parts[f.GetReference()] = (f.GetFPIDAsString().split(":")[-1], f.GetValue(), f.IsFlipped(), round(f.GetOrientationDegrees()) % 360,
+            parts[f.GetReference()] = (f.GetFPIDAsString().split(":")[-1], f.GetValue(), not f.IsDNP(), f.IsFlipped(), round(f.GetOrientationDegrees()) % 360,
                                        pt(f.GetPosition()))
     return cu, pads, parts
 
@@ -91,14 +95,18 @@ def main():
             if pb.get(k) != pc.get(k):
                 bad.append("%s: pad %s at %s, on rev B at %s" % (n, k, pc.get(k), pb.get(k)))
     for r in sorted(set(b[2]) & set(c[2])):
-        if b[2][r] != c[2][r]:
+        x, y = b[2][r], c[2][r]
+        if r in CHANGED and (x[1:3], y[1:3]) == CHANGED[r] and x[:1] + x[3:] == y[:1] + y[3:]:
+            continue
+        if x != y or r in CHANGED:
             bad.append("%s: %s, on rev B %s" % (r, c[2][r], b[2][r]))
     for n, (rr, why) in ADDED.items():
         print("added to %s: %s, %s" % (n, " ".join(sorted(rr)), why))
+    print("changed: %s: %s" % (" ".join(sorted(CHANGED)), CHANGED_WHY))
     for q in bad[:40]:
         print("FAIL " + q)
     print("fastpath_same: %d nets, %d pieces of copper, %d parts: %s" % (len(b[1]), sum(map(len, b[0].values())), len(b[2]),
-                                                                     "the same as rev B's" if not bad else "%d differences" % len(bad)))
+                                                                     "the same as rev B's, but for what is named above" if not bad else "%d differences" % len(bad)))
     return 1 if bad else 0
 
 

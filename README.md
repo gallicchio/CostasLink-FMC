@@ -18,8 +18,9 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: thirty-three animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
-still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/README.md).
+from the numbers in this repository: thirty-five animations (MP4 for a slide, GIF for a page, PNG still) and thirty-eight
+still slides (PNG and SVG). [All of them in the order of a talk, and three short
+routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
 |---|---|---|
@@ -101,10 +102,12 @@ of the turnaround is the routed copper.
 
 ![The turnaround leg by leg, rev A beside this board](docs/tutorials/img/t1_latency_legs.png)
 
-Where the time goes, against rev A's measured 20 to 25 ns. The sum is **8.6 ns typical** (6.7 to 12.3 over process,
-voltage and temperature), and 9 to 10 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
-needs. The weakest assumption is the first bar: rev A's received edge was 4 to 7 ns slower than its model, and the
-reason was never found. Measuring that edge is the first test of a built board
+Where the time goes, against rev A's measured 20 to 25 ns. The sum is **8.9 ns typical** (7.1 to 13.1 over process,
+voltage and temperature), and about 10 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
+needs. The first bar is the lesson of rev A, whose received edge was 4 to 7 ns slower than its model. The model had left
+out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
+measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
+This board drives short wires from low resistances. Its edge is still the first thing to measure
 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md), [`docs/research/LATENCY_ESTIMATE.md`](docs/research/LATENCY_ESTIMATE.md)).
 
 ## Time between stations (rev C)
@@ -147,11 +150,11 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 
 | | simulated, computed or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **8.6 ns typical, 6.7 to 12.3**; 9 to 10 ns with a 1 ns settling delay: 1.8 to 2.0 m of RG58. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **8.9 ns typical, 7.1 to 13.1**; about 10 ns with a 1 ns settling delay: 2.0 m of RG58. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
 | RX jack to an output jack | about 7 to 11 ns, est. | |
 | input jack to TX jack | about 4.5 to 5 ns, est. | |
-| received edge at the comparators, 10 to 90 % | 1.1 to 1.35 ns from the baseband alone (simulated); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
-| signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour | |
+| received edge at the comparators, 10 to 90 % | 1.05 ns, with 10 to 17 % of overshoot (simulated, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
+| signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 31.8 to 32.8 dB across 4.9 to 6.0 GHz (32.1 at 5.8), as laid, a 3 dB pad before the demodulator included | |
@@ -165,7 +168,7 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 | cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
 | **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.1 ps or less of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
 | the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
-| a timing mark, one way | 17 ps rms at 38 dB of signal to noise, 22.8 ps through the T/R switch and its cables (35 dB); under 2 ps averaged over 1 ms | |
+| a timing mark, one way | 14 ps rms at 38 dB of signal to noise, 19 ps through the T/R switch and its cables (35 dB); 2 ps or less averaged over 1 ms | |
 | station clock at the FPGA | 0.11 ps rms (12 kHz to 20 MHz), 0.25 ps (20 Hz to 3 kHz), from the data sheets | |
 | a time stamp on an input | 12 ps rms on a Zynq-7000, est. | **4.6 to 5.4 ps rms** in a ZCU102's logic, no card fitted |
 | inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
@@ -314,15 +317,19 @@ transmit pairs join in a 35 ohm line, the impedance of the four in parallel, so 
 The idle is the carrier, on +I, one step out from zero; the carrier loop locks to it, and the 5 x 5 grid's corner is
 11 dB above it, the PA's linear reach. Each message is a 20 ns step from the idle to a grid point and back, decided
 once I and Q settle inside its windows. Simulated through the board's own chains: each axis's four LVDS pairs
-delayed as routed; the drive network and the modulator's 750 MHz; the TX and RX chains as laid, from the routed
-copper; the demodulator's 390 MHz and the amplifiers' 320 MHz; and the noise of a demonstration across the lab as
+delayed as routed; the drive network and the modulator; the TX and RX chains as laid, from the routed
+copper; the demodulator and the amplifiers ([`sim/baseband.py`](sim/baseband.py)); and the noise of a demonstration across the lab as
 rev A's was, with 10 m of foam coax to a dish at each end and about 16 m of air. There the idle arrives at −50 dBm,
 38 dB above the noise in 200 MHz, where one false message an hour needs 25 dB at the idle (32 and 36 dB at the
 grids' peaks). Sixteen noisy runs a message are drawn faintly round each path.
 
-The 3 x 3 grid's messages are decided 4.0 to 4.1 ns after the edge reaches the far modulator, the 5 x 5 grid's in
-4.0 to 4.5 ns. Paths to off-axis points cross other windows on the way: a step of two grid squares shows another
-valid message for 0.85 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
+The 3 x 3 grid's messages are decided 4.3 to 4.4 ns after the edge reaches the far modulator, the 5 x 5 grid's in
+4.4 to 4.7 ns. Each step overshoots by a sixth of its size and settles. The 0.5 pF across each amplifier's feedback
+resistors keeps it that small: without it the return from a two-step move would pass the threshold on the far side.
+More than 0.5 pF would bring the amplifier near oscillation.
+
+Paths to off-axis points cross other windows on the way: a step of two grid squares shows another valid message for
+0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
 comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
 chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)), and the bring-up program calibrates each
 comparator; both have run in simulation only. Not modelled: quadrature errors, the loop's phase noise, the
@@ -407,7 +414,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their thirty-three animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their thirty-five animations ([`anim/`](docs/tutorials/anim)) and thirty-eight slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

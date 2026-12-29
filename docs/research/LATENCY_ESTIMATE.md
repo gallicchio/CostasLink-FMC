@@ -11,7 +11,7 @@ section 4's.
 | piece | figure | from |
 |---|---|---|
 | receive RF: jack, filter bank's through path, LNA, attenuator, gain, demodulator | about 1.3 ns | est, from rev A's 1.1 ns with one part more |
-| the received edge reaching its threshold | about 1 ns | est: 0.3 of a 3 to 4 ns edge (requirement 1). **The largest unknown**: rev A's edge was 12 to 16 ns against 6.6 by its model |
+| the received edge reaching its threshold | about 1.1 ns | simulated 2026-12-28 (`sim/baseband.py`); this row had 1 ns, from 0.3 of a 3 to 4 ns edge. Rev A's edge was 12 to 16 ns against 6.6 by its model, for its own wiring (`sim/concept/edge.py`) |
 | comparator (TLV3801) | 0.23 ns | its data sheet, typical at 50 mV of overdrive |
 | comparator to the FPGA's pin | about 0.3 ns | est: 40 mm of pair and the connector |
 | FPGA, pin to pin | 2.5 to 2.8 ns | Vivado's 4.0 to 4.1 ns at the slow corner, scaled by what rev A's bench found against its own slow-corner figure |
@@ -40,37 +40,41 @@ Receive jack to transmit jack with no optics (requirement 10): what rev A measur
 | piece | rev A | this module on a ZCU102 (est) |
 |---|---|---|
 | receive RF | about 1.1 ns | about 1.3 ns |
-| the received edge reaching its threshold | 1 to 3 ns by model, plus 4 to 7 ns never explained | about 1 ns |
+| the received edge reaching its threshold | 1 to 3 ns by model, plus 4 to 7 ns: 3 to 4 of them the capacitance of its long wires (computed 2026-12-28) | about 1.1 ns |
 | comparator | 2.5 to 3.1 ns (TLV3603) | 0.23 ns (TLV3801) |
 | comparator output into the FPGA | about 1.6 ns (through the PYNQ-Z2's 200 ohm) | about 0.3 ns |
 | FPGA, pin to pin | 5.0 to 6.25 ns, measured | 2.6 to 3.0 ns (Vivado's 4.2 to 4.5 ns, scaled; this path crosses banks) |
 | transmit drive into the modulator | about 2.4 ns (the 200 ohm again) | about 0.3 ns |
 | transmit RF | about 0.5 ns | about 0.9 ns |
 | traces and connector not counted above | 1 to 1.5 ns | about 1.7 ns: the 168 mm board of D+2 (2026-12-16) has 1.83 ns of copper on the two legs as routed, 0.73 ns more than the 122 mm board's 1.1 (`tools/fastpath_lengths.py`) |
-| **total** | **20.4 to 25 ns, measured** | **8.3 to 8.7 ns, the rows added; 9 to 10 ns only with a settle strobe of about 1 ns** |
+| **total** | **20.4 to 25 ns, measured** | **8.4 to 8.8 ns, the rows added; about 10 ns with a settle strobe of about 1 ns** |
 
 **The total was corrected on 2026-12-28.** It had said "about 9 to 10 ns", and the rows do not add to that. A second
 calculation, leg by leg and once whole in the time domain (`sim/concept/latency.py`, simulated, nothing measured), gives for the 3 x 3 grid:
 
 | | low | typical | high |
 |---|---|---|---|
-| no strobe, the plain table of `gateware/fastpath/fastpath.v` | 6.7 ns | **8.6 ns** | 12.3 ns |
-| with a settle strobe of 1 ns | | **about 9.6 ns** | |
+| no strobe, the plain table of `gateware/fastpath/fastpath.v` | 7.1 ns | **8.9 ns** | 13.1 ns |
+| with a settle strobe of 1 ns | | **about 10 ns** | |
 
-The 5 x 5 grid takes up to 0.5 ns more, and a strobe of 1.0 to 1.6 ns or more counted from its first comparator, which it cannot do without
+(8.6 ns, 6.7 to 12.3, until that evening: the model then got the amplifier as its sheet has it, the copper of each baseband node, and the 0.5 pF across each
+amplifier's feedback that halves its overshoot. `sim/concept/NOTES.md`, section 2.)
+
+The 5 x 5 grid takes up to 0.4 ns more, and a strobe of 1.0 to 1.6 ns or more counted from its first comparator, which it cannot do without
 (`FASTPATH_TIMING.md`, "The settle strobe").
 
-**The weakest assumption is the received edge.** Rev A lost 4 to 7 ns there that nobody has explained. The model has 1.46 ns
-from 10 to 90 % at the comparators (simulated). If this board loses what rev A lost, the turnaround is 13 to 16 ns. After it come
-the FPGA's scaling from one board's ratio (-1.1, +1.8 ns) and the connector with the carrier's traces (0.2 to 1.2 ns both ways, a guess).
+**The weakest assumptions** are the FPGA's scaling from one board's ratio (-1.1, +1.8 ns) and the connector with the carrier's traces (0.2 to 1.2 ns
+both ways, a guess). Until 2026-12-28 it was the received edge: rev A lost 4 to 7 ns there, and nobody knew why. Its model had left out the copper of its
+own wires, 37 to 151 mm behind 200 and 240 ohm; with it the model gives 14.2 to 14.6 ns from 10 to 90 %, and 11.5 to 15.8 were measured
+(`sim/concept/edge.py`, computed). This board's edge is 1.05 ns, and 2.2 with every stray capacitance five times what it is taken to be (simulated).
+It remains the first thing to measure.
 
 The figure given to Jason on 2026-11-25 was 9 to 10 ns, with the TLV3604 comparator (0.8 ns); the TLV3801 chosen
 since takes 0.6 ns off. Neither figure had a settle strobe in it.
 
 ## What would move it
 
-* **The edge.** If the new arms inherit rev A's unexplained slowness, every figure above grows by 3 to 6 ns. Test 1
-  finds the cause on rev A before the arms are drawn.
+* **The edge.** Twice as slow as simulated would add 1.1 ns.
 * The settle strobe: its own delay, in every leg that starts at the window comparators (the first and third tables; not the detector's).
 * A band filter switched in ahead of the LNA: 2 to 3 ns (its group delay).
 * 1 of 24 instead of 1 of 8: about 1 ns more wait at a 3 ns edge (0.6 of the edge instead of 0.3).

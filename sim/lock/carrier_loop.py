@@ -357,7 +357,8 @@ def render(run, t0, span, dt=0.1e-9, seed=7, sigma=None):
     S = RF.iq_setup(FC)
     m = len(t)
     f = np.fft.fftfreq(m, dt)
-    pole = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 320e6)    # the arms: 850 MHz / (1 + 402/247)
+    import baseband as BB                                # the arms; iq_setup has put sim/ on the path
+    pole = BB.receive(f)
     nz = []
     for _ in range(2):
         w = np.fft.ifft(np.fft.fft(rng.standard_normal(m)) * pole).real

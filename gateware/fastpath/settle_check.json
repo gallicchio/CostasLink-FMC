@@ -6,21 +6,21 @@
   "5x5 at 25 dB": {
    "0": {
     "messages": 1440,
-    "right": 509,
-    "another_pattern": 931,
+    "right": 736,
+    "another_pattern": 704,
     "nothing": 0,
     "first_edge_to_answer_ns": [
      0.6,
-     0.61,
-     1.41
+     0.7,
+     1.29
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 1440,
-    "right": 472,
-    "another_pattern": 769,
-    "nothing": 199,
+    "right": 475,
+    "another_pattern": 564,
+    "nothing": 401,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -30,9 +30,9 @@
    },
    "7": {
     "messages": 1440,
-    "right": 480,
-    "another_pattern": 828,
-    "nothing": 132,
+    "right": 924,
+    "another_pattern": 355,
+    "nothing": 161,
     "first_edge_to_answer_ns": [
      1.35,
      1.35,
@@ -42,8 +42,8 @@
    },
    "9": {
     "messages": 1440,
-    "right": 1303,
-    "another_pattern": 137,
+    "right": 1440,
+    "another_pattern": 0,
     "nothing": 0,
     "first_edge_to_answer_ns": [
      1.65,
@@ -92,21 +92,21 @@
   "5x5 at 38 dB": {
    "0": {
     "messages": 1440,
-    "right": 622,
-    "another_pattern": 818,
+    "right": 952,
+    "another_pattern": 488,
     "nothing": 0,
     "first_edge_to_answer_ns": [
      0.6,
-     0.66,
-     1.41
+     0.74,
+     1.22
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 1440,
     "right": 480,
-    "another_pattern": 715,
-    "nothing": 245,
+    "another_pattern": 484,
+    "nothing": 476,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -116,9 +116,9 @@
    },
    "7": {
     "messages": 1440,
-    "right": 480,
-    "another_pattern": 772,
-    "nothing": 188,
+    "right": 1071,
+    "another_pattern": 281,
+    "nothing": 88,
     "first_edge_to_answer_ns": [
      1.35,
      1.35,
@@ -128,8 +128,8 @@
    },
    "9": {
     "messages": 1440,
-    "right": 1434,
-    "another_pattern": 6,
+    "right": 1440,
+    "another_pattern": 0,
     "nothing": 0,
     "first_edge_to_answer_ns": [
      1.65,
@@ -178,21 +178,21 @@
   "3x3 at 25 dB": {
    "0": {
     "messages": 480,
-    "right": 478,
-    "another_pattern": 2,
+    "right": 477,
+    "another_pattern": 3,
     "nothing": 0,
     "first_edge_to_answer_ns": [
      0.6,
      0.6,
-     0.96
+     0.91
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 480,
-    "right": 463,
-    "another_pattern": 1,
-    "nothing": 16,
+    "right": 472,
+    "another_pattern": 2,
+    "nothing": 6,
     "first_edge_to_answer_ns": [
      1.05,
      1.05,
@@ -266,12 +266,12 @@
   "0": {
    "snr_db": 17.0,
    "us": 60,
-   "answers": 312
+   "answers": 946
   },
   "9": {
    "snr_db": 17.0,
    "us": 60,
-   "answers": 7
+   "answers": 27
   },
   "13": {
    "snr_db": 17.0,

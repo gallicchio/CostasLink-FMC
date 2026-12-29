@@ -67,9 +67,8 @@ def rise(y):
 
 
 def main():
-    drive = 1 / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
-    txbb = pole(750e6) * drive
-    arm = pole(390e6) * pole(320e6)
+    txbb = M.BB.transmit(f)
+    arm = M.BB.receive(f)
     ref = 5.15                                                          # the middle of the pairs' 0.3 ns edge
     jack = step(txbb * HTX).real                                        # at the far TX jack, so at this RX jack
     t_jack = t50(jack)
@@ -99,15 +98,12 @@ def main():
             res["turnaround"]["%s, FPGA %s ns" % (name, lab)] = [float(x) for x in v]
     fixed = sum(legs.values())
     res["sum_of_modelled_legs_without_fpga_ns"] = float(fixed)
-    # the sensitivity of the receive edge to the arm: the amplifier's sheet gives 500 MHz at a gain of 2 (small signal),
-    # 340 MHz at 2 V p-p; 250 MHz is a guess at a slow case (PLAN.md's "wide" setting)
-    res["edge_leg_by_arm_bandwidth_ns"] = {}
-    for b in (250e6, 320e6, 500e6):
-        y = step(txbb * HTX * HRX * pole(390e6) * pole(b)).real
-        res["edge_leg_by_arm_bandwidth_ns"]["%d MHz" % (b / 1e6)] = [t50(y) - t50(at_dem), rise(y)]
-    # rev A's fault, if inherited: every bandwidth of the receive baseband halved
-    y = step(txbb * HTX * HRX * pole(195e6) * pole(160e6)).real
-    res["edge_leg_if_twice_as_slow_ns"] = [t50(y) - t50(at_dem), rise(y)]
+    # the sensitivity of the receive edge to the arm: the 0.5 pF across its 402 ohm left out, the strays five times what they
+    # are taken to be (sim/baseband.py), and the receive baseband half as fast as it should be, whatever the reason
+    res["edge_leg_by_arm_ns"] = {}
+    for lab, h in (("as built", arm), ("without the 0.5 pF", M.BB.receive(f, 0.0)), ("strays times five", M.BB.receive(f, k=5.0)), ("half as fast", M.BB.receive(2 * f))):
+        y = step(txbb * HTX * HRX * h).real
+        res["edge_leg_by_arm_ns"][lab] = [t50(y) - t50(at_dem), rise(y)]
     # the arm's noise bandwidth with the receive chain's own ripple in it (iq_receive leaves that out)
     k = np.abs(f) < 1.3e9
     w = np.abs(arm) ** 2
@@ -120,17 +116,17 @@ def main():
     for wd in (0.08, 0.2, 0.3, 0.4, 0.6, 0.85, 1.0):
         res["passing_pulse_peak"]["%.2f ns" % wd] = float((step(H) - step(H * d(wd))).real[t < 20].max())
     # the legs: this board. (low, typical, high) and where from. Typical FPGA 2.8 is the documents' 2.6 to 3.0
-    e = res["edge_leg_by_arm_bandwidth_ns"]
+    e = res["edge_leg_by_arm_ns"]
     r2 = lambda x: round(float(x), 2)                                   # noqa: E731
     res["legs"] = [
         ["receive RF, jack to demodulator", r2(legs["rx_rf"]), r2(legs["rx_rf"]) , 1.3, "simulated; high: the documents' estimate"],
-        ["edge to its threshold", r2(e["500 MHz"][0]), r2(e["320 MHz"][0]), r2(res["edge_leg_if_twice_as_slow_ns"][0]), "simulated from data-sheet bandwidths; high: twice as slow, as rev A's was"],
+        ["edge to its threshold", r2(e["without the 0.5 pF"][0]), r2(e["as built"][0]), r2(e["half as fast"][0]), "simulated (sim/baseband.py); low: without the 0.5 pF; high: half as fast"],
         ["comparator", 0.21, 0.23, 0.25, "data sheet (6.5; figure 6-15)"],
         ["copper, demodulator to connector", r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), "routed copper"],
         ["connector and the carrier's traces, in and out", 0.2, 0.6, 1.2, "a guess: in no document in full"],
         ["FPGA, pin to pin", 1.7, 2.8, 4.6, "Vivado's fast corner; scaled; slow corner"],
         ["copper, connector to modulator", r2(COP["tx"]), r2(COP["tx"]), r2(COP["tx"]), "routed copper"],
-        ["drive network and modulator's baseband", r2(legs["tx_drive"]), r2(legs["tx_drive"]), 0.4, "simulated from a data-sheet bandwidth; high: a guess"],
+        ["drive network and modulator's baseband", r2(legs["tx_drive"]), r2(legs["tx_drive"]), r2(legs["tx_drive"] + 0.15), "simulated (sim/baseband.py); high: a guess"],
         ["transmit RF, modulator to jack", 0.9, r2(legs["tx_rf"]), 1.2, "low: the documents' estimate; simulated; high: a guess"],
     ]
     res["total_ns"] = [round(sum(r[k] for r in res["legs"]), 1) for k in (1, 2, 3)]

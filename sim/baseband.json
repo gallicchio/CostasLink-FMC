@@ -1,0 +1,122 @@
+{
+ "what": "sim/baseband.py: computed from data sheets and the board's lengths, nothing measured",
+ "check": {
+  "gain 1": {
+   "MHz": 648,
+   "sheet_MHz": 620,
+   "peak_dB": 3.1,
+   "sheet_peak_dB": 3.0
+  },
+  "gain 2": {
+   "MHz": 543,
+   "sheet_MHz": 500,
+   "peak_dB": 0.4,
+   "sheet_peak_dB": 0.4,
+   "overshoot_pct": 9.3,
+   "sheet_overshoot_pct": 10
+  },
+  "gain 5": {
+   "MHz": 224,
+   "sheet_MHz": 210,
+   "peak_dB": -0.0,
+   "sheet_peak_dB": 0.0
+  },
+  "gain 10": {
+   "MHz": 106,
+   "sheet_MHz": 125,
+   "peak_dB": -0.0,
+   "sheet_peak_dB": 0.0
+  },
+  "margins by the sheet's curves: phase (degrees), gain (dB), at MHz": {
+   "the maker's own circuit, gain 2": [
+    60,
+    5.3,
+    690
+   ],
+   "this board, 0.5 pF fitted": [
+    63,
+    5.0,
+    727
+   ],
+   "this board, empty": [
+    48,
+    6.3,
+    630
+   ],
+   "this board, 1 pF": [
+    71,
+    2.6,
+    758
+   ],
+   "this board, 1.5 pF": [
+    73,
+    0.8,
+    767
+   ],
+   "this board, 2 pF": [
+    -41,
+    -0.5,
+    771
+   ]
+  },
+  "transmit drive, 1 pF at the pin: overshoot here and in tx_line.py, %": [
+   15.7,
+   15.9
+  ]
+ },
+ "lengths_mm": {
+  "demodulator_line": 95.8,
+  "pair": 56.8,
+  "joined_node": 78.0
+ },
+ "pF": {
+  "modulator_pin": 3.9,
+  "summing_node": 2.3,
+  "leg": 4.3,
+  "fitted": 0.5
+ },
+ "paths": {
+  "the plain poles used until 2026-12-28": {
+   "rise": 1.68,
+   "mid": 0.3,
+   "at04": 1.05,
+   "over": 0.0,
+   "noise_MHz": 276,
+   "noise_dB_re_plain": 0.0,
+   "rms_MHz": 349
+  },
+  "as built, 0.5 pF across each 402 ohm": {
+   "rise": 1.11,
+   "mid": 0.27,
+   "at04": 1.48,
+   "over": 12.4,
+   "noise_MHz": 336,
+   "noise_dB_re_plain": 0.9,
+   "rms_MHz": 256
+  },
+  "with those four places empty": {
+   "rise": 0.91,
+   "mid": 0.24,
+   "at04": 1.39,
+   "over": 22.6,
+   "noise_MHz": 493,
+   "noise_dB_re_plain": 2.5,
+   "rms_MHz": 292
+  },
+  "receive path alone, as built": {
+   "rise": 1.13,
+   "mid": 0.25,
+   "at04": 1.11,
+   "over": 2.8,
+   "noise_MHz": 336,
+   "noise_dB_re_plain": 0.9,
+   "rms_MHz": 256
+  },
+  "transmit path alone": {
+   "rise": 0.61,
+   "mid": 0.13,
+   "at04": 0.39,
+   "over": 12.2
+  }
+ }
+}

@@ -3125,6 +3125,50 @@
 "static_level": null
 },
 {
+"ref": "C870",
+"value": "0p5",
+"kind": "local",
+"mm": 2.48,
+"pin": "U870.4",
+"net": "Q_FBP",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C871",
+"value": "0p5",
+"kind": "local",
+"mm": 2.48,
+"pin": "U870.1",
+"net": "Q_FBN",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C860",
+"value": "0p5",
+"kind": "local",
+"mm": 2.48,
+"pin": "U860.4",
+"net": "I_FBP",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "C861",
+"value": "0p5",
+"kind": "local",
+"mm": 2.48,
+"pin": "U860.1",
+"net": "I_FBN",
+"limit": 6.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "R523",
 "value": "5k1",
 "kind": "local",

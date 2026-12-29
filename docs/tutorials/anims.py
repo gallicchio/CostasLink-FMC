@@ -631,7 +631,7 @@ def windows(frames=None):
 
 
 def clockless(frames=None):
-    """Why no clock. The same step at a comparator (an edge of 0.8 ns and 0.23 ns: 1 ns) and at a sampling converter (this card's AD9251 at
+    """Why no clock. The same step at a comparator (1.13 ns for the edge to reach its line and 0.23 ns: 1.4 ns) and at a sampling converter (this card's AD9251 at
     80 MS/s: the next clock, then 9 clocks of pipeline, its data sheet: 112.5 ns). Light's distance meanwhile is the doubt in position."""
     c = Clip("clockless", "A sampler waits for its clock; a comparator does not",
              "The same step arrives at both. One answers as the signal crosses a line; the other waits for its clock.", 16.0, still=14.5)
@@ -643,7 +643,7 @@ def clockless(frames=None):
 
     arrive, tick = 5.0, 12.5
     acts = [(0.0, "The same step arrives at a comparator and at a sampling converter."),
-            (0.8, "The comparator has answered: 1 ns."),
+            (0.8, "The comparator has answered: 1.4 ns."),
             (3.0, "The converter waits for its next clock, then hands the sample down nine stages."),
             (12.6, "Its answer comes 120 ns after the step. Light has gone 36 m: the doubt a clock adds.")]
     ya, yb, yl = 62.0, 42.5, 23.0
@@ -659,7 +659,7 @@ def clockless(frames=None):
     # the comparator's lane
     ca, = ax.plot([], [], color=fs.BLUE, lw=9, solid_capstyle="butt", zorder=4)
     cdot = ax.plot([], [], "o", ms=15, color=fs.BLUE, zorder=6)[0]
-    clab = label(ax, X(arrive + 1.0) + 2.5, ya + 3.4, "", ha="left")
+    clab = label(ax, X(arrive + 1.4) + 2.5, ya + 3.4, "", ha="left")
     # the converter's lane: its clock's ticks, nine stages
     for n in range(0, 11):
         ax.plot([X(n * tick)] * 2, [yb - 6.0, yb - 3.6], color=fs.AXIS, lw=1.5, zorder=2)
@@ -688,11 +688,11 @@ def clockless(frames=None):
         head.set_data([X(ns)] * 2, [yl - 1.6, ya + 10.0])
         clock.set_position((min(X(ns), 146.0), ya + 12.6))
         clock.set_text("%d ns" % max(0.0, ns - arrive))
-        a = min(ns, arrive + 1.0)
+        a = min(ns, arrive + 1.4)
         ca.set_data([X(arrive), X(a)] if ns > arrive else [], [ya, ya] if ns > arrive else [])
-        done = ns >= arrive + 1.0
-        cdot.set_data([X(arrive + 1.0)] if done else [], [ya] if done else [])
-        clab.set_text("answered after 1 ns" if done else "")
+        done = ns >= arrive + 1.4
+        cdot.set_data([X(arrive + 1.4)] if done else [], [ya] if done else [])
+        clab.set_text("answered after 1.4 ns" if done else "")
         wait.set_data([X(arrive), X(min(ns, tick))] if ns > arrive else [], [yb, yb] if ns > arrive else [])
         for n, (r, tx) in enumerate(stages):
             st = ns >= tick * (n + 1)
@@ -711,10 +711,11 @@ def clockless(frames=None):
 
 
 def turnaround(frames=None):
-    """The card's turnaround leg by leg, typical values of sim/concept/latency.json (8.6 ns; 6.7 to 12.3), in the path's order, with the distance light
+    """The card's turnaround leg by leg, typical values of sim/concept/latency.json, in the path's order, with the distance light
     covers meanwhile. One nanosecond is 1.25 s of the clip."""
     import json
-    L = {r[0]: r[2] for r in json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))["legs"]}
+    J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
+    L = {r[0]: r[2] for r in J["legs"]}
     con = L["connector and the carrier's traces, in and out"] / 2
     legs = [("receive\namplifiers", L["receive RF, jack to demodulator"], 0, 0), ("copper", L["copper, demodulator to connector"], 0, 0),
             ("edge", L["edge to its threshold"], 0, 0), ("comparator", L["comparator"], 0, 2), ("connector", con, 0, 1),
@@ -722,6 +723,7 @@ def turnaround(frames=None):
             ("connector", con, 2, 1), ("copper", L["copper, connector to modulator"], 2, 0), ("modulator", L["drive network and modulator's baseband"], 2, 2),
             ("transmit\namplifiers", L["transmit RF, modulator to jack"], 2, 0)]
     total = sum(r[1] for r in legs)
+    assert round(total) == 9                                               # the title's
     c = Clip("turnaround", "Nine nanoseconds, leg by leg",
              "From the receive jack to the transmit jack. Every leg is a delay; none of them waits for a clock.", 16.0, evidence="estimated", still=14.5)
     ax = c.ax
@@ -763,7 +765,7 @@ def turnaround(frames=None):
     ph = ax.plot([], [], "o", ms=13, color=fs.INK, zorder=6)[0]
     fs.legend_row(c.fig, [(fs.BLUE, "receive: jack to the FPGA", "box"), (fs.ORANGE, "the FPGA", "box"), (fs.AQUA, "transmit: FPGA to the jack", "box")],
                   x=0.045, y=0.18, size=T_NOTE)
-    c.footer("Typical values, from data sheets, the routed copper and the FPGA maker's timing; 6.7 to 12.3 ns in all conditions. Not yet measured.")
+    c.footer("Typical values, from data sheets, the routed copper and the FPGA maker's timing; %.1f to %.1f ns in all conditions. Not yet measured." % (J["total_ns"][0], J["total_ns"][2]))
 
     def draw(t):
         ns = min(total, t / rate)
@@ -980,7 +982,7 @@ def through(frames=None):
     for tm, y, dy, ha, text, col, ydot in marks:
         d = ax.plot([], [], "o", ms=11, color=col, mec=fs.SURFACE, mew=2, zorder=9)[0]
         mk.append((tm, d, label(ax, X(tm) + (1.3 if ha == "left" else -1.3), y + dy, "", size=T_NOTE, ha=ha), text, ydot))
-    c.footer("Typical values, estimated (sim/concept/latency.json): 6.7 to 12.3 ns in all conditions. The carrier is drawn to scale.")
+    c.footer("Typical values, estimated (sim/concept/latency.json): %.1f to %.1f ns in all conditions. The carrier is drawn to scale." % (J["total_ns"][0], J["total_ns"][2]))
 
     def draw(t):
         tn = min(tb, max(ta, ta + (t - t0) / rate))
@@ -1001,8 +1003,9 @@ def through(frames=None):
 
 
 def noise(frames=None):
-    """Why the link needs 32 dB. I at a comparator while the link idles, with Gaussian noise through the arms' two poles (390 and 320 MHz), at
-    four signal-to-noise ratios (peak, as the range budget counts it). Half a step is 7.65 rms at 32.1 dB (sim/concept/NOTES.md, section 1);
+    """Why the link needs 32 dB. I at a comparator while the link idles, with Gaussian noise through two poles (390 and 320 MHz), at
+    four signal-to-noise ratios (peak, as the range budget counts it). Half a step is 7.65 rms at 32.1 dB, the documents' figure (sim/concept/NOTES.md,
+    section 1; with the arms as built, sim/baseband.py, it holds from 0.6 ns of settling delay);
     the rate of false crossings is Rice's, 4 thresholds x 353 MHz x exp(-u^2 / 2). 5 ns of signal pass in a second of the clip."""
     from scipy.signal import lfilter
     c = Clip("noise", "Why 32 dB: a peak of noise is a false message",
@@ -1084,7 +1087,7 @@ def noise(frames=None):
 
 def settle(frames=None):
     """Why the decision waits, and how without a clock. The path is the concept model's for the 5 x 5 grid's far corner (sim/concept/model.py, message
-    (2, 2), no noise): it stands in the window of (1, 1) for 0.7 ns. The timer is gateware/fastpath/settle.v's chain of gates, 8 of 0.15 ns here; it
+    (2, 2), no noise): it stands in the windows of other messages for 0.7 ns. The timer is gateware/fastpath/settle.v's chain of gates, 8 of 0.15 ns here; it
     starts when the signal leaves the idle's window and clears when it comes back. The short peak of noise at the end is made up."""
     sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
     import model as M
@@ -1096,13 +1099,13 @@ def settle(frames=None):
     cells = [(lev(np.interp(u, tn, I_)), lev(np.interp(u, tn, Q_))) for u in ns]
     t_out = ns[next(k for k, c_ in enumerate(cells) if c_ != (0, 0))]
     t_in = ns[next(k for k, c_ in enumerate(cells) if c_ == (2, 2))]
-    assert 0.8 < t_in - t_out < 0.95 and t_out + N * G > t_in + 0.2
+    assert 0.65 < t_in - t_out < 0.75 and t_out + N * G > t_in + 0.2
     c = Clip("settle", "The pattern on the way is not the message",
              "On the way to a far point the signal crosses other messages' windows. So the answer has to wait.", 26.0, evidence="simulated", still=18.9)
     ax = c.ax
     acts = [(0.0, "A message to the far corner of the 25 points, slowed down 3 billion times."),
             (2.6, "Half way there, the comparators show another message, and the table believes them."),
-            (5.9, "Its answer is right in the end, but wrong for 0.9 ns: long enough to be sent."),
+            (5.9, "Its answer is right in the end, but wrong for 0.7 ns: long enough to be sent."),
             (10.6, "So let a timer start when the signal leaves the idle's window, and hold the answer back."),
             (15.6, "When the timer ends, the signal has settled. Out goes the answer, and only the right one."),
             (19.6, "A peak of noise leaves the window too. But it is back at once, and the timer clears."),
@@ -1330,6 +1333,171 @@ def line(frames=None):
         back.set_data(xs, y2 + np.where(np.abs(b2) > 0.012 * H, b2, np.nan))
         got[1].set_text("89 % of its\npower arrives" if p2 > xb + 2.0 else "")
         ret.set_text("11 % comes back" if 2 * xm - p2 < xa + 2.0 else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def fillwire(frames=None):
+    """A wire over its ground plane is a capacitor, and the resistance that drives it sets how fast it fills. The two nodes are real: rev A's transmit
+    ladder (240 ohm into 133 mm of track) and this board's at the modulator's pin (71 ohm into 12 mm), with the capacitances of sim/concept/edge.py."""
+    sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
+    import edge as ED
+    R1, C1, L1 = 240.0, ED.REVA_PF["I"] + 2.0, 133.0
+    R2, C2, L2 = 1 / (1 / 109.1 + 1 / (174.0 + 29.5)), ED.BB.PIN, 12.0
+    tau1, tau2 = R1 * C1 * 1e-3, R2 * C2 * 1e-3                             # ns
+    r1, r2 = 2.197 * tau1, 2.197 * tau2
+    assert 8.0 < r1 < 9.5 and 0.5 < r2 < 0.7, (r1, r2)
+    c = Clip("fillwire", "A long wire is slow to fill",
+             "A wire over a ground plane holds charge. What drives it has to fill it before its voltage has changed.", 21.0, evidence="computed", still=15.0)
+    ax = c.ax
+    acts = [(0.0, "Every millimetre of a wire on a board is a small capacitor: about 0.1 pF."),
+            (3.6, "To change the wire's voltage, charge has to come in through whatever drives it."),
+            (7.0, "The last board: 240 ohm into 133 mm of wire. It takes 9 ns to fill."),
+            (11.4, "This board: 70 ohm into 12 mm. It is full in 0.6 ns."),
+            (15.6, "The last board's edge was twice as slow as its model said, and nobody knew why."),
+            (18.4, "The model had left these wires out. With them in, it lands among the measured edges.")]
+    T_ON = 4.6                                                              # s: both are switched on; 1 s of the clip is 1 ns
+    sc, x0, H = 0.42, 32.0, 7.0                                             # units a mm, the wires' left end, the height of a full wire
+    rows = [(57.0, "the last board", "240 ohm", "133 mm of wire", L1, fs.ORANGE, tau1), (33.0, "this board", "70 ohm", "12 mm", L2, fs.BLUE, tau2)]
+    fills = []
+    for y, who, res, mm, L, col, tau in rows:
+        label(ax, LEFT, y + H + 4.6, who, ha="left", weight="bold")
+        ax.plot([LEFT + 1.0, x0], [y + H / 2] * 2, color=fs.INK2, lw=2.5, zorder=1)
+        ax.add_patch(Rectangle((LEFT + 6.0, y + H / 2 - 2.0), 11.0, 4.0, fc=fs.SURFACE, ec=fs.INK2, lw=2.0, zorder=3))
+        label(ax, LEFT + 11.5, y + H / 2 - 5.4, res, size=T_NOTE, color=fs.INK2)
+        ax.plot([LEFT + 1.0], [y + H / 2], "s", ms=13, color=fs.INK, zorder=4)
+        b = Rectangle((x0, y), L * sc, 0.0, fc=col, ec="none", zorder=3)
+        ax.add_patch(b), fills.append(b)
+        ax.add_patch(Rectangle((x0, y), L * sc, H, fc="none", ec=fs.INK2, lw=2.0, zorder=5))
+        ax.plot([x0, x0 + L * sc], [y - 1.6] * 2, color=fs.GRID, lw=6, solid_capstyle="butt", zorder=2)
+        label(ax, x0 + max(L * sc / 2, 0.0), y - 5.0, mm, size=T_NOTE, color=fs.INK2)
+    label(ax, x0 + L1 * sc, 57.0 + H + 4.6, "how full: its voltage", size=T_NOTE, color=fs.INK2, ha="right")
+    # the voltages against time
+    gx, gy, gw, gh, span = 101.0, 28.0, 50.0, 36.0, 12.0
+    ax.plot([gx, gx, gx + gw], [gy + gh + 2.0, gy, gy], color=fs.AXIS, lw=1.5, zorder=1)
+    ax.plot([gx, gx + gw], [gy + gh] * 2, color=fs.GRID, lw=1.5, ls=(0, (6, 4)), zorder=1)
+    label(ax, gx, 73.0, "the wire's voltage", ha="left", weight="bold", va="baseline")
+    for v in (0, 4, 8, 12):
+        label(ax, gx + gw * v / span, gy - 3.0, "%d" % v if v < 12 else "12 ns", size=T_NOTE, color=fs.INK2)
+    lines = [ax.plot([], [], color=col, lw=3.5, zorder=4)[0] for *_, col, _ in rows]
+    said = [label(ax, gx + gw * 0.50, gy + gh * 0.52, "", ha="left", size=T_LAB), label(ax, gx + gw * 0.12, gy + gh + 3.6, "", ha="left", size=T_LAB)]
+    c.footer("Rise from 10 to 90 %%: %.1f and %.1f ns. Capacitance of the copper and the chips' pins: %.0f and %.0f pF (sim/concept/edge.py)." % (r1, r2, C1, C2))
+
+    def draw(t):
+        ns = max(0.0, t - T_ON)
+        u = np.linspace(0, min(ns, span), 400)
+        for (y, *_, tau), b, ln in zip(rows, fills, lines):
+            b.set_height(H * (1 - math.exp(-ns / tau)))
+            ln.set_data(gx + gw * u / span, gy + gh * (1 - np.exp(-u / tau)) if ns > 0 else np.full_like(u, np.nan))
+        said[0].set_text("the last board: 9 ns" if ns > 6.0 else "")
+        said[1].set_text("this board: 0.6 ns" if ns > 1.4 else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def overshoot(frames=None):
+    """An amplifier that corrects itself is a little late, so it goes past its mark and comes back; 0.5 pF tells it earlier. Left the loop, right I at the
+    comparators coming back from a message two steps out (sim/baseband.py and sim/concept/model.py): with the four places of this board empty, and with
+    the 0.5 pF fitted. No noise. One nanosecond is 1.1 s of the clip."""
+    sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
+    import model as M
+    S, BB = M.S, M.BB
+    tn = S["t"] - M.T0 - M.HOLD
+    tr = {}
+    for fitted in (0.0, BB.CF_FITTED):
+        keep = S["rx_pole"]
+        S["rx_pole"] = BB.receive(S["f"], fitted)
+        try:
+            tr[fitted] = M.mean_tracks(2)[(2, 0)][0]
+        finally:
+            S["rx_pole"] = keep
+    empty, fit = tr[0.0], tr[BB.CF_FITTED]
+    far = lambda v: float(-v[(tn > 0) & (tn < 12)].min())                 # noqa: E731
+    assert 0.55 < far(empty) < 0.66 and 0.30 < far(fit) < 0.38, (far(empty), far(fit))
+    wrong = tn[(tn > 0) & (tn < 12) & (empty < -0.5)]
+    c = Clip("overshoot", "Too quick to stop: why an amplifier overshoots",
+             "An amplifier watches its own output and corrects it. But it hears of its output a moment late.", 28.0, evidence="simulated", still=22.5)
+    ax = c.ax
+    acts = [(0.0, "An amplifier compares its output with its goal, and pushes until the two agree."),
+            (4.6, "The news of its output comes back late. It is still pushing when it has arrived."),
+            (9.0, "Here a message ends: the signal returns from two steps out to its resting place, 0."),
+            (13.4, "It goes too far, past the line on the other side. For a moment that is another message."),
+            (17.2, "The cure costs a cent: a tiny capacitor that passes quick changes back ahead of the rest."),
+            (21.0, "Now it goes a third of a step past its goal. The line is at a half."),
+            (24.4, "Not a bigger one: fed back too fast, this amplifier would ring by itself.")]
+    # the loop
+    lx, ly = 12.0, 52.0
+    label(ax, LEFT, 73.0, "the amplifier and its feedback", ha="left", weight="bold", va="baseline")
+    tri = Polygon([(26, ly - 9), (26, ly + 9), (43, ly)], closed=True, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.2, zorder=3)
+    ax.add_patch(tri)
+    label(ax, 31.6, ly, "push", size=T_NOTE)
+    ax.plot([lx, 26], [ly + 4, ly + 4], color=fs.INK2, lw=2.5, zorder=2)
+    label(ax, lx - 1.0, ly + 7.0, "goal", size=T_NOTE, color=fs.INK2, ha="left")
+    ax.plot([43, 58], [ly, ly], color=fs.INK2, lw=2.5, zorder=2)
+    label(ax, 58.6, ly + 3.0, "output", size=T_NOTE, color=fs.INK2, ha="right")
+    fb = [(51.0, ly), (51.0, ly - 17.0), (20.0, ly - 17.0), (20.0, ly - 4.0), (26.0, ly - 4.0)]
+    ax.plot(*zip(*fb), color=fs.INK2, lw=2.5, zorder=2)
+    ax.add_patch(Rectangle((30.0, ly - 19.0), 11.0, 4.0, fc=fs.SURFACE, ec=fs.INK2, lw=2.0, zorder=3))
+    label(ax, 35.5, ly - 22.4, "402 ohm: the news, late", size=T_NOTE, color=fs.INK2)
+    cap = [ax.plot([], [], color=fs.AQUA, lw=3.0, zorder=3, solid_capstyle="butt")[0] for _ in range(4)]
+    capt = label(ax, 35.5, ly - 6.6 - 25.4, "", size=T_NOTE, weight="bold")
+    ball = ax.plot([], [], "o", ms=13, color=fs.ORANGE, zorder=8)[0]
+    seg = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(fb, fb[1:])]
+    # the step
+    gx, gw, gy, gh, t0, t1, v0, v1 = 80.0, 71.0, 25.0, 45.0, 1.5, 10.5, -1.0, 2.35
+    X = lambda t: gx + gw * (np.asarray(t, float) - t0) / (t1 - t0)       # noqa: E731
+    Y = lambda v: gy + gh * (np.asarray(v, float) - v0) / (v1 - v0)       # noqa: E731
+    label(ax, gx, 73.0, "the signal at the comparators", ha="left", weight="bold", va="baseline")
+    for v in (0, 1, 2):
+        ax.plot([gx, gx + gw], [Y(v)] * 2, color=fs.GRID, lw=1.2, zorder=1)
+        label(ax, gx - 1.4, Y(v), "%d" % v, size=T_NOTE, color=fs.INK2, ha="right")
+    ax.add_patch(Rectangle((gx, Y(v0)), gw, Y(-0.5) - Y(v0), fc=fs.ORANGE_WASH, ec="none", zorder=0.6))
+    ax.plot([gx, gx + gw], [Y(-0.5)] * 2, color=fs.INK2, lw=1.6, ls=(0, (6, 4)), zorder=2)
+    label(ax, gx + gw - 1.0, Y(-0.76), "below this line: another message", size=T_NOTE, ha="right")
+    for n in (2, 4, 6, 8, 10):
+        label(ax, X(n), gy - 3.0, "%d ns" % n if n == 10 else "%d" % n, size=T_NOTE, color=fs.INK2)
+    ln = [ax.plot([], [], color=col, lw=3.6, zorder=5)[0] for col in (fs.ORANGE, fs.BLUE)]
+    hd = [ax.plot([], [], "o", ms=13, color=col, mec=fs.SURFACE, mew=2, zorder=7)[0] for col in (fs.ORANGE, fs.BLUE)]
+    tag = [label(ax, X(7.05), Y(1.35), "", ha="left"), label(ax, X(7.05), Y(0.78), "", ha="left")]
+    miss = label(ax, X(float(wrong.mean())) + 3.0, Y(0.42), "", ha="left", size=T_NOTE, weight="bold")
+    fs.legend_row(c.fig, [(fs.ORANGE, "without the capacitor", "line"), (fs.BLUE, "with it, as this board is", "line")], x=0.50, y=0.18, size=T_NOTE)
+    c.footer("This board's own chain, simulated without noise: %.2f of a step past 0 without the capacitor, %.2f with 0.5 pF (sim/baseband.py)." % (far(empty), far(fit)))
+    rate = 1.1
+
+    def draw(t):
+        # the news running round the loop, slowly at first; with the capacitor by the short way too
+        if t < 9.0:
+            u = (t % 3.0) / 3.0 * sum(seg)
+            k = 0
+            while k < len(seg) - 1 and u > seg[k]:
+                u, k = u - seg[k], k + 1
+            a, b = fb[k], fb[k + 1]
+            q = min(1.0, u / seg[k])
+            ball.set_data([a[0] + q * (b[0] - a[0])], [a[1] + q * (b[1] - a[1])])
+        else:
+            ball.set_data([], [])
+        on = t >= 17.2
+        yc = ly - 11.0
+        for p, xy in zip(cap, ([(20.0, 34.6), (yc, yc)], [(34.6, 34.6), (yc - 2.6, yc + 2.6)], [(36.4, 36.4), (yc - 2.6, yc + 2.6)], [(36.4, 51.0), (yc, yc)])):
+            p.set_data(*(xy if on else ([], [])))
+        capt.set_position((45.5, yc + 2.6))
+        capt.set_text("0.5 pF" if on else "")
+        for k, (v, s0, s1) in enumerate(((empty, 9.6, 17.2), (fit, 18.2, 99.0))):
+            now = t0 + max(0.0, t - s0) * (rate * (1.0 if k == 0 else 2.0))
+            if t < s0:
+                ln[k].set_data([], []), hd[k].set_data([], [])
+                continue
+            now = min(now, t1)
+            m = (tn >= t0) & (tn <= now)
+            ln[k].set_data(X(tn[m]), Y(v[m]))
+            if now < t1:
+                hd[k].set_data([X(now)], [Y(np.interp(now, tn, v))])
+            else:
+                hd[k].set_data([], [])
+            ln[k].set_alpha(1.0 if k or t < 17.2 else 0.45)
+        miss.set_text("too far: a wrong message" if 13.4 <= t < 17.2 else "")
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -1847,6 +2015,8 @@ def launchwave(frames=None):
                                   (xe, E.LINE_W / 2), (x3, E.LINE_W / 2), (x2, E.PAD_W / 2), (0, E.PAD_W / 2)], **METAL))
             for sy in (-1, 1):
                 ax.plot([0.3, x2, x3, xe], [sy * hw0, sy * hw0, sy * hw1, sy * hw1], color=fs.INK, lw=1.2, zorder=3)
+            ax.add_patch(Rectangle((X0, YL[0]), -X0, YL[1] - YL[0], facecolor=fs.PANEL, edgecolor="none", zorder=1.5))   # the solve kept 1.2 mm of it only
+            ax.text(X0 / 2, 0, "jack\nand cable", ha="center", va="center", fontsize=fs.T_MIN, color=fs.INK, zorder=4)
             ax.text(2.1, 0, "pad", ha="center", va="center", **lab)
             ax.text(6.3, -1.35, "50 ohm line", ha="center", va="center", **lab)
             ax.text(2.1, 2.52, "ground on the top layer", ha="center", va="center", **lab)
@@ -2015,19 +2185,20 @@ def table(frames=None):
 
 
 def average(frames=None):
-    """Why noise is not what limits a clock comparison. Each mark is read with 17 ps of noise (sim/twtt/revc, 38 dB); the mean of N marks is good to
-    17 ps / sqrt(N): 1.7 ps after a millisecond (100 marks), 0.05 ps after a second. A fixed error, the same in every mark, is not touched: the
+    """Why noise is not what limits a clock comparison. Each mark is read with 14 ps of noise (sim/twtt/revc, 38 dB); the mean of N marks is good to
+    14 ps / sqrt(N): 1.4 ps after a millisecond (100 marks), 0.05 ps after a second. A fixed error, the same in every mark, is not touched: the
     pile is drawn 8 ps from the truth, inside the 5 to 15 ps that reflections give when each direction has its own carrier (the slide's band)."""
     import json
     d = json.load(open(os.path.join(ROOT, "sim", "twtt", "revc", "figures.json")))["t2_precision_vs_averaging"]
     one, rate, fixed = d["one_mark_ps"], 1e5, 8.0
     assert abs(d["marks_ps"][0] - one / math.sqrt(rate * d["T_s"][0])) < 1e-3 and d["reflections_two_carriers_indoors_ps"][0] < fixed < d["reflections_two_carriers_indoors_ps"][1]
+    assert round(one) == 14
     c = Clip("average", "Noise averages away; a fixed error does not",
-             "100 000 marks a second, each read to 17 ps. Their mean improves as the square root of their number.", 21.0, evidence="simulated", still=16.6)
+             "100 000 marks a second, each read to 14 ps. Their mean improves as the square root of their number.", 21.0, evidence="simulated", still=16.6)
     ax = c.ax
-    acts = [(0.0, "Each mark's arrival is read with noise: 17 ps. One mark alone is only that good."),
-            (2.6, "Marks pile up. The pile stays 17 ps wide, but its middle is known better and better."),
-            (7.2, "100 marks, one millisecond: good to 1.7 ps. A hundred times the marks, ten times better."),
+    acts = [(0.0, "Each mark's arrival is read with noise: 14 ps. One mark alone is only that good."),
+            (2.6, "Marks pile up. The pile stays 14 ps wide, but its middle is known better and better."),
+            (7.2, "100 marks, one millisecond: good to 1.4 ps. A hundred times the marks, ten times better."),
             (10.0, "And so on down the line: every hundredfold in time buys a factor of ten."),
             (12.8, "100 000 marks, one second: 0.05 ps. Noise alone would go on shrinking."),
             (15.2, "But the middle is not the truth. An echo delays every mark alike, here by 8 ps."),
@@ -2072,7 +2243,7 @@ def average(frames=None):
     label(ax, (px0 + px1) / 2, py0 - 7.0, "time spent averaging", size=T_NOTE, color=fs.INK2)
     trace, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=4, solid_capstyle="round")
     dot, = ax.plot([], [], "o", ms=13, mfc=fs.BLUE, mec=fs.SURFACE, mew=2.0, zorder=6)
-    c.footer("One mark's 17 ps: simulated at 38 dB of signal to noise. The bands: estimates of two errors that do not average.")
+    c.footer("One mark's 14 ps: simulated at 38 dB of signal to noise. The bands: estimates of two errors that do not average.")
     keys = [(0.0, 0.0), (1.2, 0.0), (4.8, 1.0), (7.2, 2.0), (9.8, 2.0), (12.7, 5.0), (30.0, 5.0)]     # log10 of the number of marks, against the film's time
 
     def draw(t):
@@ -2323,7 +2494,7 @@ def steer(frames=None):
     noi = 10 ** np.interp(np.log10(hz), np.log10(sorted(nz)), [math.log10(nz[k]) for k in sorted(nz)])
     tot = np.hypot(wan, noi)
     left = lambda f: float(10 ** np.interp(math.log10(f), np.log10(hz), np.log10(tot)))       # noqa: E731
-    assert 6.5 < left(1) < 7.5 and 0.5 < left(20) < 0.62 and 0.88 < left(100) < 1.0
+    assert 6.5 < left(1) < 7.5 and 0.5 < left(20) < 0.62 and 0.82 < left(100) < 1.0
     c = Clip("steer", "Two imperfect clocks make one good one",
              "Quartz is smooth but wanders. The radio link is noisy but stays put. Steering joins the two.", 23.0, evidence="computed", still=21.0)
     ax = c.ax
@@ -2908,7 +3079,7 @@ def budget(frames=None):
 
 
 CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers,
-         steer, stamper, selfcal, comb, turns, planted, line, relief, launchwave, levels, firstamp]
+         steer, stamper, selfcal, comb, turns, planted, fillwire, overshoot, line, relief, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

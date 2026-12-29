@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Do the README, the tutorials, the hand-off and the clips still say what the simulations gave?
+
+    python3 docs/tutorials/check_numbers.py            every sentence below against the JSON file its number came from (a second); exit 1 on a difference
+    python3 docs/tutorials/check_numbers.py prove      change each number in turn, in memory, and see that the check notices
+
+The numbers are typed into sentences by hand. On 2026-12-29 one capacitor changed and about sixty of them went stale. Run this after
+any simulation has been run again. A row: the file, a pattern with one group for each number, and the values. A number may differ from its value by six
+tenths of its last printed digit, or by the third entry where the text says "about". A pattern that is not found is a fault too: the
+sentence was changed and its row must follow."""
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+N = r"([\d.]+)"
+T1, T2, T3 = ("docs/tutorials/" + n for n in ("1_a_radio_that_answers_in_ten_nanoseconds.md", "2_sharing_time_across_the_link.md", "3_from_concept_to_copper.md"))
+ANIMS, NOTES = "docs/tutorials/anims.py", "sim/concept/NOTES.md"
+
+
+def load(p):
+    return json.load(open(os.path.join(ROOT, p)))
+
+
+def rows():
+    lat, snr, edge, bb = load("sim/concept/latency.json"), load("sim/concept/snr_needed.json"), load("sim/concept/edge.json"), load("sim/baseband.json")
+    audit, sens = load("sim/twtt/revc/audit.json"), load("sim/field/chain_sens.json")
+    lo, typ, hi = lat["total_ns"]
+    g3, g5 = snr["grids"]["3x3"], snr["grids"]["5x5"]
+    n3, n5 = g3["need_corner_db"], g5["need_corner_db"]
+    d3, d5 = 32.1, 36.2                                                 # the documents' needs (sim/concept/NOTES.md, section 1), kept on purpose: between 1 ns of waiting and none
+    assert n3["strobe_1_ns"] < d3 < n3["plain"] and n5["strobe_1_ns"] < d5 < n5["plain"], "the documents' needs do not hold any more"
+    last = {g: [v[1] for v in q["noiseless_first_and_last_crossing_ns"].values()] for g, q in (("3x3", g3), ("5x5", g5))}
+    l3, l5 = (min(last["3x3"]), max(last["3x3"])), (min(last["5x5"]), max(last["5x5"]))
+    wrong = g5["longest_wrong_pattern_ns"]
+    built, empty = edge["rev_c"]["as built"], edge["rev_c"]["with the four places empty"]
+    mark, sw = audit["marks"][0]["with_stamps_ps"], audit["marks"][1]["with_stamps_ps"]
+    rx, tx = sens["times"]["0"]["rx"]["gain_db"]["5.80"], sens["times"]["0"]["tx"]["gain_db"]["5.80"]
+    # the range: +20 dBm, 24 dBi each side, 4 dB allowed, a 3 dB noise figure in 200 MHz, 6 dB held back
+    sn_1km = 20 + 48 - 4 - (20 * math.log10(1e3) + 20 * math.log10(5.8e9) - 147.55) - (-174 + 3 + 10 * math.log10(200e6))
+    km = [10 ** ((sn_1km + pa - 6 - d) / 20) for pa in (0, 7) for d in (d3, d5)]
+    m1, m0 = (bb["check"]["margins by the sheet's curves: phase (degrees), gain (dB), at MHz"]["this board, " + k] for k in ("1 pF", "0.5 pF fitted"))
+    return [
+        ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
+        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 10 ns" % (N, N, N), [typ, lo, hi]),
+        ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [built["rise"], built["over"]]),
+        ("README.md", r"\| %s dB for the 3 x 3 grid, %s dB for the 5 x 5: one false" % (N, N), [d3, d5]),
+        ("README.md", r"%s dB at the peak and the 5 x 5 %s \(one" % (N, N), [d3, d5]),
+        ("README.md", r"\(%s at 5\.8\), as laid, a 3 dB pad" % N, [rx]),
+        ("README.md", r"\(%s at 5\.8\), as laid \|" % N, [tx]),
+        ("README.md", r"one way \| %s ps rms at 38 dB of signal to noise, %s ps through" % (N, N), [mark, sw]),
+        ("README.md", r"no amplifiers \| \*\*%s km\*\* \| %s km \|" % (N, N), km[:2]),
+        ("README.md", r"\+27 dBm PA and an LNA at each dish \| \*\*%s km\*\* \| %s km" % (N, N), km[2:]),
+        ("README.md", r"%s dB of\s+signal to noise at 1 km" % N, [sn_1km]),
+        ("README.md", r"are decided %s to %s ns after the edge reaches the far modulator, the 5 x 5 grid's in\s+%s to %s ns" % (N, N, N, N), [l3[0], l3[1], l3[1], l5[1]]),
+        ("HANDOFF.md", r"\*\*The grids need %s dB \(3 x 3\) and %s dB \(5 x 5\)\*\*" % (N, N), [d3, d5]),
+        ("HANDOFF.md", r"with 1 ns %s and %s, with none %s and %s\)" % (N, N, N, N), [n3["strobe_1_ns"], n5["strobe_1_ns"], n3["plain"], n5["plain"]]),
+        ("HANDOFF.md", r"ranges are %s and %s km bare, %s and %s km with" % (N, N, N, N), km),
+        ("HANDOFF.md", r"\*\*The turnaround is %s ns typical \(%s to %s\)" % (N, N, N), [typ, lo, hi]),
+        (T1, r"They add up to %s ns \(estimated; %s to %s ns" % (N, N, N), [typ, lo, hi]),
+        (T1, r"3 x 3 grid needs %s dB, and the 5 x 5 grid %s dB" % (N, N), [d3, d5]),
+        (T1, r"crosses two thresholds, and for %s ns between" % N, [wrong]),
+        (T1, r"%s km and the 5 x 5 grid %s km\. A \+27 dBm amplifier and a low-noise amplifier at each dish take that to %s and\s+%s km" % (N, N, N, N), km),
+        (T1, r"is %s ns after the edge reaches the far modulator" % N, [sum(l3) / 2]),
+        (T1, r"else above: %s ns typical \(about 10 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
+        (T2, r"a link with %s ps of noise on each mark" % N, [mark]),
+        (T2, r"One mark is good to %s ps across a room" % N, [mark]),
+        (T3, r"receive chain has %s dB at 5\.8 GHz and the transmit chain %s dB" % (N, N), [rx, tx]),
+        (T3, r"with 1 pF only %s dB" % N, [m1[1]], 0.15),
+        (T3, r"loop %s dB too weak to keep itself going" % N, [m0[1]]),
+        (NOTES, r"\| \*\*total\*\* \| \*\*%s\*\* \| \*\*%s\*\* \| \*\*%s\*\* \|" % (N, N, N), [lo, typ, hi]),
+        (NOTES, r"the plain table\) \| %s dB \| %s \| %s \|" % (N, N, N), [snr["need_idle_db"]["plain"], n3["plain"], n5["plain"]]),
+        (NOTES, r"it waits 1 ns \| %s \| %s \| %s \|" % (N, N, N), [snr["need_idle_db"]["strobe_1_ns"], n3["strobe_1_ns"], n5["strobe_1_ns"]]),
+        (NOTES, r"0\.5 pF in them \(the board now\)\*\* \| %s %%, [\d.]+ step \| %s MHz" % (N, N), [built["over"], bb["paths"]["receive path alone, as built"]["noise_MHz"]]),
+        ("docs/TIME_TRANSFER.md", r"33 ps rms at 30 dB, %s at 38 \(across the lab\)" % N, [mark]),
+        (ANIMS, r"each read to %s ps\. Their mean improves" % N, [mark]),
+        (ANIMS, r"right in the end, but wrong for %s ns: long enough" % N, [wrong]),
+        (ANIMS, r"The comparator has answered: %s ns\." % N, [lat["modelled_legs_ns"]["rx_edge"] + lat["modelled_legs_ns"]["comparator"]]),
+        (ANIMS, r"At %s dB: once an hour" % N, [d3]),
+        ("sim/concept/NOTES.md", r"with nothing across the 402 ohm it would be %s MHz" % N, [bb["paths"]["with those four places empty"]["noise_MHz"]]),
+        (T3, r"brings the\s+%s of a step down to %s\." % (N, N), [2 * empty["over"] / 100, 2 * built["over"] / 100], 0.05),
+    ]
+
+
+def room(txt):
+    return 0.6 * 10.0 ** -(len(txt.split(".")[1]) if "." in txt else 0)
+
+
+def check(table, texts):
+    bad = []
+    for r in table:
+        p, pat, want = r[:3]
+        m = re.search(pat, texts[p])
+        if not m:
+            bad.append((p, "no sentence like: " + pat))
+            continue
+        for i, (got, w) in enumerate(zip(m.groups(), want)):
+            if abs(float(got) - w) > (r[3] if len(r) > 3 else room(got)):
+                bad.append((p, "line %d says %s, the simulation %.4g: %s" % (texts[p][:m.start(i + 1)].count("\n") + 1, got, w, " ".join(m.group(0).split())[:90])))
+    return bad
+
+
+def main():
+    table = rows()
+    texts = {p: open(os.path.join(ROOT, p)).read() for p in {r[0] for r in table}}
+    bad = check(table, texts)
+    for p, what in bad:
+        print("DIFFERS  %s: %s" % (p, what))
+    print("check_numbers: %d sentences, %d numbers, %d differ" % (len(table), sum(len(r[2]) for r in table), len(bad)))
+    if sys.argv[1:] == ["prove"] and not bad:
+        missed = 0
+        for r in table:
+            m = re.search(r[1], texts[r[0]])
+            for i in range(len(r[2])):
+                a, b = m.span(i + 1)
+                other = dict(texts, **{r[0]: texts[r[0]][:a] + "%g" % (float(m.group(i + 1)) * 1.15 + 0.1) + texts[r[0]][b:]})
+                missed += not check([r], other)
+        print("prove: every number changed by a seventh, %d not noticed" % missed)
+        bad = bad or missed
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

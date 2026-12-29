@@ -120,7 +120,8 @@ def main():
                                ("C", 30.0, 50.5, "as laid: the node 30 mm of 0.15 mm track (50 ohm)"),
                                ("C", 14.0, 35.1, "as laid: the node 14 mm of 0.30 mm track (35 ohm)"),
                                ("C", 24.0, 35.1, "as laid: the node 24 mm of 0.30 mm track (35 ohm)"),
-                               ("C", 30.0, 35.1, "as laid: the node 30 mm of 0.30 mm track (35 ohm)")):
+                               ("C", 30.0, 35.1, "as laid: the node 30 mm of 0.30 mm track (35 ohm)"),
+                               ("C", 78.0, 35.1, "as routed on the 168 mm board: the node 78 mm of 0.30 mm track (35 ohm)")):
         pin, rf = response(case, mm, z0)
         rows.append(dict(layout=what, at_the_pin=measure(pin), after_750_MHz=measure(rf)))
     print("%-76s %-22s %s" % ("layout", "at the pin", "after the modulator's 750 MHz"))

@@ -19,20 +19,27 @@ def keep(name, data):
     json.dump(data, open(os.path.join(M.HERE, "fig_%s.json" % name), "w"), indent=1)
 
 
+DESIGN = {"3x3": 32.1, "5x5": 36.2}                                    # dB, the documents' figures: they hold from 0.6 ns of settling delay
+
+
 def snr():
     d = load("snr_needed")
     c = d["curve"]
     fig, ax = fs.chart("The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB",
-                       "False messages while the link idles, against signal to noise", "simulated")
+                       "False messages while the link idles, against signal to noise", "simulated", rect=(0.085, 0.175, 0.865, 0.665))
+    # 32.1 and 36.2 dB are the documents' figures (sim/concept/NOTES.md, section 1); the band says what they rest on
     data = {}
     for (g, lab), col in zip((("3x3", "3 x 3 grid: 1 of 8"), ("5x5", "5 x 5 grid: 1 of 24")), (fs.BLUE, fs.ORANGE)):
         x = np.array(c["snr_idle_db"]) + d["grids"][g]["corner_over_idle_db"]
-        y = np.array(c["false_per_hour_plain"])
-        need = d["grids"][g]["need_corner_db"]["plain"]
+        y, y1 = np.array(c["false_per_hour_plain"]), np.array(c["false_per_hour_strobe_1_ns"])
+        need, waits = (d["grids"][g]["need_corner_db"][k] for k in ("plain", "strobe_1_ns"))
+        assert waits < DESIGN[g] < need, (waits, need)
+        ax.fill_between(x, np.maximum(y1, 1e-30), y, color=col, alpha=0.22, lw=0)
         ax.plot(x, y, color=col)
-        fs.dot(ax, need, 1, col, size=13)
-        ax.annotate("%.0f dB" % need, (need, 1), xytext=(12, 15), textcoords="offset points", fontsize=22, fontweight="bold", color=fs.INK)
-        data[g] = dict(snr_full_power_db=x.tolist(), false_per_hour=y.tolist(), need_db=need)
+        ax.plot(x, y1, color=col)
+        fs.dot(ax, DESIGN[g], 1, col, size=13)
+        ax.text(need + 0.12, 4, "%.0f dB" % DESIGN[g], fontsize=22, fontweight="bold", color=fs.INK, ha="left", va="bottom")
+        data[g] = dict(snr_full_power_db=x.tolist(), false_per_hour=y.tolist(), false_per_hour_waits_1_ns=y1.tolist(), need_db=need, need_waits_1_ns_db=waits, design_db=DESIGN[g])
     ax.set_yscale("log")
     ax.set_xlim(27, 40)
     ax.set_ylim(1e-9, 1e10)
@@ -40,8 +47,9 @@ def snr():
     ax.set_yticklabels(["$10^{%d}$" % k if k else "1" for k in (-9, -6, -3, 0, 3, 6, 9)])
     ax.minorticks_off()
     fs.refline(ax, 1, "one an hour")
-    ax.text(30.2, 1e6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
-    ax.text(34.4, 1e6, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
+    ax.text(31.9, 1e-6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="right", va="center")
+    ax.text(36.2, 1e7, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
+    fs.footer(fig, "Each band: from logic that waits 1 ns for the signal to settle (left edge) to logic that does not wait (right edge).")
     ax.set_xlabel("signal to noise at full transmit power, in 200 MHz (dB)")
     ax.set_ylabel("false messages an hour")
     keep("t1_snr_needed", data)
@@ -50,13 +58,13 @@ def snr():
 
 def decision():
     d = load("snr_needed")
-    fig, axs = fs.chart("Decided in 4 to 4.5 ns; noise adds under 0.3 ns", "From the first edge at the far modulator to the last "
+    fig, axs = fs.chart("Decided in 4.2 to 4.8 ns, noise and all", "From the first edge at the far modulator to the last "
                         "comparator. Line: median. Band: 98 % of decisions.", "simulated", ncols=2, sharey=True, wspace=0.1,
                         rect=(0.085, 0.135, 0.865, 0.63))
     data = {}
     for ax, (g, lab), col in zip(axs, (("3x3", "3 x 3 grid: 1 of 8"), ("5x5", "5 x 5 grid: 1 of 24")), (fs.BLUE, fs.ORANGE)):
         q = d["grids"][g]
-        need = q["need_corner_db"]["plain"]
+        need = DESIGN[g]
         m = [r for r in q["messages"] if r["snr_idle_db"] >= 25 - 1e-6]
         x = np.array([r["snr_idle_db"] for r in m]) + q["corner_over_idle_db"]
         lo, mid, hi = (np.array([r["final_ns"][k] for r in m]) for k in ("p1", "median", "p99"))
@@ -156,7 +164,7 @@ def eye():
     last = load("snr_needed")["grids"]["3x3"]["noiseless_first_and_last_crossing_ns"]
     dec = (min(v[1] for v in last.values()), max(v[1] for v in last.values()))
     t = M.S["t"] - M.T0
-    fig, axs = fs.chart("On its way out each axis crosses its threshold once, at 4 ns", "All 8 messages of the 3 x 3 grid at the comparators, "
+    fig, axs = fs.chart("On the way out each threshold is crossed once, at %.1f ns" % np.mean(dec), "All 8 messages of the 3 x 3 grid at the comparators, "
                         "6 traces each, 38 dB of idle signal to noise", "simulated", ncols=1, nrows=2, rect=(0.105, 0.125, 0.85, 0.665), hspace=0.36, sharex=True)
     sg = float(M.sigma(38.0))
     show = (t >= -1) & (t <= 30)

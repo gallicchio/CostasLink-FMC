@@ -112,7 +112,7 @@ def main():
     res["precision"] = p_rows
     json.dump(res, open(os.path.join(OUT, "edge_timing.json"), "w"), indent=1)
 
-    print("edge_timing: the mark's centre %.3f ns after the first pair switches (rising %.3f, falling %.3f)"
+    print("edge_timing: the mark's centre %.3f ns after the edge reaches the far modulator (rising %.3f, falling %.3f)"
           % (res["nominal_ns"]["centre"], res["nominal_ns"]["rising"], res["nominal_ns"]["falling"]))
     for e, r, f, c in th_rows[::10]:
         print("  threshold %+.2f step off the middle: rising %+7.1f ps, falling %+7.1f, centre %+6.2f" % (e, r, f, c))
@@ -144,7 +144,7 @@ def figure(S, v0, res):
     ax.plot([r, f], [0.5, 0.5], "o", color=RF.ORANGE, ms=6)
     ax.axvline(c, color=RF.ORANGE, lw=1.0)
     ax.text(c + 0.4, 1.06, "centre", color=RF.ORANGE, fontsize=9)
-    ax.set_xlabel("ns after the first transmit pair switches")
+    ax.set_xlabel("ns after the edge reaches the far modulator")
     ax.set_ylabel("I less the idle (steps)")
     ax.set_title("A mark at the I window comparator")
     RF._subtitle(ax, "the board's chain as laid, 5.8 GHz; threshold at the middle and +-0.1 step")
@@ -164,17 +164,17 @@ def figure(S, v0, res):
     for key, lab, col in (("rising_ps", "one edge", RF.BLUE), ("centre_ps", "centre (two edges)", RF.ORANGE)):
         ax.semilogy(sn, [r[key] for r in res["noise"]], "o-", color=col, ms=4)
         ax.text(sn[-1] + 0.6, res["noise"][-1][key], lab, color=col, fontsize=9, va="center")
-    ax.axvline(30, color=RF.INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.text(29.6, 260, "3 x 3 grid\nneeds 30 dB", fontsize=8.5, color=RF.INK2, ha="right")
+    ax.axvline(25, color=RF.INK2, lw=0.8, ls=(0, (3, 3)))
+    ax.text(25.5, 4.2, "both grids\nneed 25 dB", fontsize=8.5, color=RF.INK2, ha="left")
     ax.axvline(38, color=RF.INK2, lw=0.8, ls=(0, (3, 3)))
-    ax.text(38.4, 260, "across\nthe lab", fontsize=8.5, color=RF.INK2)
+    ax.text(38.6, 85, "across\nthe lab", fontsize=8.5, color=RF.INK2)
     ax.set_xlim(19, 58)
     ax.set_xlabel("the idle's signal to noise in 200 MHz (dB)")
     ax.set_ylabel("rms spread of one mark's time (ps)")
     ax.set_title("Noise: one mark, before averaging")
     RF._subtitle(ax, "400 noisy marks a point; a time stamp's own spread not included")
     RF._source(fig, "sim/twtt/edge_timing.py, on docs/readme_figures.py's chain (sim/aslaid cascade as laid, the "
-               "modulator's 750 MHz, the demodulator's 390 MHz, the arms' 320 MHz).")
+               "modulator, the demodulator and the arms as in sim/baseband.py).")
     fig.tight_layout()
     RF._save(fig, "twtt_edges")
 

@@ -373,8 +373,15 @@ def rx(c):
         c.two("R%d" % (b + 3), R("402R"), "%s_INP" % ax, "%s_FBN" % ax)
         c.two("R%d" % (b + 5), R("22R"), "%s_AMPP" % ax, "%s_OUTP" % ax)
         c.two("R%d" % (b + 6), R("22R"), "%s_AMPN" % ax, "%s_OUTN" % ax)
-        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_FBP" % ax, dnp=True)   # the narrow setting's place
-        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_FBN" % ax, dnp=True)
+        # 0.5 pF across each 402 ohm, fitted since 2026-12-29 (an empty place until then). The amplifier alone overshoots 10 % at this
+        # gain (its sheet's 7.5), and with the board's 2.3 pF at each summing node and the transmit drive's own ringing a step came
+        # out 19 to 29 % too far (two models): on the 5 x 5 grid's two-step moves the return to the idle then passes the far side's
+        # threshold. It also let 2.5 dB more noise through than the documents count. With 0.5 pF: 10 to 17 %, 0.9 dB, 63 degrees of
+        # phase margin in place of 48. NOT MORE THAN 0.5 pF: the amplifier's own gain levels off at 7 dB near 750 MHz, where its phase
+        # passes -180 (its figures 66 and 67), and a bigger capacitor feeds more of that back: 5.0 dB of gain margin with 0.5 pF, 2.5 with
+        # 1 pF, none with 2 pF. sim/baseband.py stops under 4.5 dB.
+        c.two("C%d" % b, C("0p5"), "%s_INN" % ax, "%s_FBP" % ax)
+        c.two("C%d" % (b + 1), C("0p5"), "%s_INP" % ax, "%s_FBN" % ax)
         c.two("C%d" % (b + 2), C("2p2"), hi, lo, dnp=True)       # a place for the 400 MHz low-pass
         # 1 kohm (rev B; 100 ohm before): for the 11 ms 5V0_A takes to rise, VMID (on 3V3_A, up in a millisecond)
         # pushes into Vocm's clamp on an unpowered amplifier: (2.4 - 0.5) V / 1 kohm is 2 mA, not 19 mA. Vocm's

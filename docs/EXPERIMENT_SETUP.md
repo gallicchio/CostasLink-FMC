@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8.6 ns (6.7 to 12.3); about 9.6 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). The received edge is its weakest assumption; rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8.9 ns (7.1 to 13.1); about 10 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the FPGA's share and the carrier's traces; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
@@ -125,9 +125,11 @@ trigger jack; detector jack to transmit jack). How to take them:
 3. **Take the edge's 50 % point on both channels**, many events, and report the median and the spread, at the level the
    link will run at (the crossing moves with the level).
 4. **Measure the received edge at the comparators first** (requirement 1: 4 ns or less, 10 to 90 %). Rev A's edge was
-   11.5 to 15.8 ns against 6.6 modelled, and that unexplained factor of two cost 3 to 6 ns of turnaround; if this
-   module's edge is slow, everything downstream is slow. Rev A's test 1 (a fast step into each stage in turn) is how to
-   find where it goes.
+   11.5 to 15.8 ns against 6.6 modelled, and that cost 3 to 6 ns of turnaround. The cause was the copper of its own
+   wires (computed, `sim/concept/edge.py`); this module's edge should be about 1.05 ns, with 10 to 28 % of overshoot
+   (`docs/DESIGN_NOTES.md` 19.20). If it is slow, everything downstream is slow. Rev A's test 1 (a fast step into each stage in turn) is how to
+   find where it goes. Look at the overshoot too, and for a line at 600 to 900 MHz
+   at the arms' outputs with a spectrum analyzer. The 0.5 pF at C860, C861, C870 and C871 may not grow: 1 pF brings the amplifier near oscillation.
 5. **The FPGA's share** is Vivado's 2.5 to 2.8 ns for a ZCU102 at room temperature (scaled from its 4.0 to 4.1 ns slow
    corner by what rev A's bench found, `docs/research/FASTPATH_TIMING.md`). Measure it alone with an LVDS edge in and a
    pin out (rev A's test 2) before blaming the radio.

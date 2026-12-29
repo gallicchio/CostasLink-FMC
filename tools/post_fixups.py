@@ -33,6 +33,7 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 
@@ -200,6 +201,14 @@ def main():
             fp.SetDNP(bool(d.get("dnp")))
             fp.SetExcludedFromPosFiles(bool(d.get("dnp")))
             fp.SetExcludedFromBOM(bool(d.get("dnp")))
+            if not d.get("dnp"):
+                # 6f below took the paste off this part's pads while it was not fitted: it goes back on (2026-12-28, C860 and its three)
+                side = pcbnew.F_Paste if fp.GetLayer() == pcbnew.F_Cu else pcbnew.B_Paste
+                for pad in fp.Pads():
+                    if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                        ls = pad.GetLayerSet()
+                        ls.AddLayer(side)
+                        pad.SetLayerSet(ls)
     print("post_fixups: %d old jack labels off, %d jack labels on (%d reference designators hidden), name to the back: "
           "%d; values from the model: %s" % (old, len(placed) - 1, hidden[0] if hidden else 0, back,
                                              ", ".join(values) or "none changed"))
@@ -288,6 +297,11 @@ def main():
                     pad.SetLayerSet(ls)
                     nopaste += 1
     print("post_fixups: paste taken off %d pads of parts not fitted and of the end-launch jacks" % nopaste)
+    bare = sorted({fp.GetReference() for fp in board.GetFootprints() if re.match(r"[RCL]\d", fp.GetReference()) and not fp.IsDNP()
+                   and any(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.GetNumber() and
+                           not (p.GetLayerSet().Contains(pcbnew.F_Paste) or p.GetLayerSet().Contains(pcbnew.B_Paste)) for p in fp.Pads())})
+    if bare:
+        sys.exit("post_fixups: FAIL: no solder paste on fitted parts: " + ", ".join(bare))
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(path)
     print("post_fixups: %d SMA centre pins without inner rings; vias tented; %d stitching vias out of the fiducials' "

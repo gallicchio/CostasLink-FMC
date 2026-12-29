@@ -3,9 +3,8 @@ simulations (docs/TIME_TRANSFER.md).
 
 It reuses the README trajectories' model (docs/readme_figures.py iq_setup and iq_receive):
 - the transmit pairs and the I and Q copper as routed;
-- the drive network and the modulator's 750 MHz;
-- the TX and RX RF chains as laid, complex, from sim/aslaid/out/cascade.json;
-- the demodulator's 390 MHz and the arms' 320 MHz.
+- the drive network and the modulator, the demodulator and the arms, from sim/baseband.py;
+- the TX and RX RF chains as laid, complex, from sim/aslaid/out/cascade.json.
 
 It adds three things those figures do not need:
 - a longer time window, for multipath delays of tens of ns;
@@ -34,11 +33,12 @@ def setup(fc, n=8192, dt=0.01):
     S["dt"], S["N"] = dt, n
     S["t"] = np.arange(n) * dt
     f = S["f"] = np.fft.fftfreq(n, dt * 1e-9)
-    S["tx_pole"] = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
+    import baseband as BB                                    # iq_setup has put sim/ on the path
+    S["tx_pole"] = BB.transmit(f)
     rf, rf0 = RF.iq_chain(fc)
     S["rf"], S["rf0"], S["fc"] = rf, rf0, fc
     S["h_rf"] = rf(fc + f) / rf0
-    S["rx_pole"] = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 320e6)
+    S["rx_pole"] = BB.receive(f)
     return S
 
 

@@ -3,68 +3,68 @@
   {
    "case": "the lab as README has it",
    "snr_db": 38.0,
-   "mark_ps": 16.5333,
-   "with_stamps_ps": 16.9685,
-   "in_1ms_ps": 1.69685,
-   "in_1s_ps": 0.0536591
+   "mark_ps": 13.7369,
+   "with_stamps_ps": 14.2577,
+   "in_1ms_ps": 1.42577,
+   "in_1s_ps": 0.0450869
   },
   {
    "case": "the same through two T/R switches and four short cables (2 x 0.9 + 4 x 0.3 dB)",
    "snr_db": 35.0,
-   "mark_ps": 22.5234,
-   "with_stamps_ps": 22.8448,
-   "in_1ms_ps": 2.28448,
-   "in_1s_ps": 0.0722415
+   "mark_ps": 18.8533,
+   "with_stamps_ps": 19.2361,
+   "in_1ms_ps": 1.92361,
+   "in_1s_ps": 0.0608298
   }
  ],
  "outdoor_revc_carriers": {
   "3 m high": {
-   "code_median": 0.285749,
-   "code_max": 25.2666,
+   "code_median": 0.244854,
+   "code_max": 21.9487,
    "carrier_median": 0.818845,
    "carrier_max": 3.30793
   },
   "10 m high": {
-   "code_median": 78.9317,
-   "code_max": 195.361,
+   "code_median": 64.5643,
+   "code_max": 152.224,
    "carrier_median": 4.40877,
    "carrier_max": 8.48107
   },
   "30 m high": {
-   "code_median": 49.8462,
-   "code_max": 169.61,
+   "code_median": 36.9399,
+   "code_max": 127.125,
    "carrier_median": 1.78599,
    "carrier_max": 7.36713
   }
  },
  "room_dishes": {
-  "code_median": 5.4508,
-  "code_90": 15.3587
+  "code_median": 4.27821,
+  "code_90": 12.0168
  },
  "room_horns": {
-  "code_median": 52.0882,
-  "code_90": 177.812
+  "code_median": 41.2856,
+  "code_90": 130.101
  },
  "antenna_cable": [
   {
    "cable_m": 0.3,
    "echo_db": -26.4,
    "delay_ns": 2.85912,
-   "marks_ps_rms": 22.1873,
+   "marks_ps_rms": 17.3415,
    "carrier_ps_rms": 0.961561
   },
   {
    "cable_m": 1.0,
    "echo_db": -27.8,
    "delay_ns": 9.5304,
-   "marks_ps_rms": 18.5336,
+   "marks_ps_rms": 14.4738,
    "carrier_ps_rms": 0.745268
   },
   {
    "cable_m": 3.0,
    "echo_db": -31.8,
    "delay_ns": 28.5912,
-   "marks_ps_rms": 0.281422,
+   "marks_ps_rms": 0.418625,
    "carrier_ps_rms": 0.480601
   }
  ],

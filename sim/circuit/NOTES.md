@@ -28,8 +28,9 @@ figure 37 read by eye (0.2 dB). The signal to noise of one axis is P / (k T F B)
 
 * "3 dB noise figure" (`docs/ROOF_AND_LAB.md:124`, `README.md:90`): **holds up to 8 dB of attenuation.** The copper, the
   bias tee and the tap ahead of the first amplifier cost 0.7 dB. There is no ESD diode on this line in the model.
-* "200 MHz arm": **no.** With the documents' two poles (390 and 320 MHz) the noise bandwidth is 276 MHz (computed), 270 to
-  328 MHz with the amplifier's own response. That is 1.4 dB more noise.
+* "200 MHz arm": **no.** With the documents' two poles (390 and 320 MHz) the noise bandwidth is 276 MHz (computed). That is 1.4 dB more noise.
+  (Late on 2026-12-28 the amplifier was modelled from its sheet, `sim/baseband.py`: 493 MHz with nothing across its feedback resistors, 336 MHz with
+  the 0.5 pF now fitted: 0.9 dB more than this note's figures, which keep the 276 MHz.)
 * The two nearly cancel: noise at the jack -87.3 dBm against the document's -88. The range table stands to 1 dB.
 * The budget's needs, 30 and 34 dB, are the grid's *peak* over the noise. `README.md:261` sets the *idle's* 38 dB against
   them: in peak terms that link has 45 dB (3 x 3) or 49 dB (5 x 5). `sim/concept/snr_needed.py` works on the needs themselves.
@@ -57,7 +58,8 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
 ## 3. Baseband
 
 * Gain 1.81 from the demodulator's pins, 1.63 from behind its 25 ohm; ±0.013 (one sd). -3 dB at 256 to 306 MHz.
-  10 to 90 % edge of the baseband alone **1.1 to 1.35 ns** against the estimate of 1 ns and the limit of 4 ns: holds.
+  10 to 90 % edge of the baseband alone **1.1 to 1.35 ns** against the estimate of 1 ns and the limit of 4 ns: holds. (With the amplifier from its sheet
+  and the 0.5 pF: 1.05 ns, transmit drive and RF chains included, 17 % of overshoot. `sim/concept/NOTES.md` section 4.)
 * Noise on a comparator's leg at 0 dB: 1.0 to 1.1 mV rms (276 MHz).
 * **Where a window's edge lies**, 200 000 boards, the farthest edge, 99 % of boards, as a part of one step:
 

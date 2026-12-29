@@ -815,17 +815,15 @@ L 779.080522 184.689996
 L 819.767005 158.509343 
 " clip-path="url(#p645ef04eb5)" style="fill: none; stroke: #257de0; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
-   <g id="patch_3">
-    <path d="M 81.59796 450.9 
-L 81.59796 113.4 
-" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 81.59796 450.9 
-L 825.57936 450.9 
-" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
    <g id="text_15">
+    <g id="patch_3">
+     <path d="M 676.933203 401.577273 
+L 822.559453 401.577273 
+L 822.559453 383.23782 
+L 676.933203 383.23782 
+z
+" style="fill: #ffffff"/>
+    </g>
     <!-- the link budget's 3 dB -->
     <g style="fill: #666666" transform="translate(677.633203 397.50032) scale(0.14 -0.14)">
      <defs>
@@ -887,6 +885,16 @@ z
      <use xlink:href="#Inter-Regular-255" transform="translate(903.515625 0)"/>
      <use xlink:href="#Inter-Regular-41" transform="translate(964.75 0)"/>
     </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 81.59796 450.9 
+L 81.59796 113.4 
+" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 81.59796 450.9 
+L 825.57936 450.9 
+" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_16">
     <!-- 8 dB -->
@@ -1176,7 +1184,7 @@ z
    </g>
   </g>
   <g id="text_21">
-   <g id="patch_5">
+   <g id="patch_6">
     <path d="M 843.532344 44.469727 
 L 912.397032 44.469727 
 Q 924.997032 44.469727 924.997032 31.869727 

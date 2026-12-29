@@ -333,11 +333,11 @@ def block():
 # ---------------------------------------------------------------------------------------------------------------------
 LEGS = [  # (leg, rev A (lo, hi) ns, this board (lo, hi) ns): docs/research/LATENCY_ESTIMATE.md, the comparison table
     ("receive RF, jack to demodulator", (1.1, 1.1), (1.3, 1.3)),
-    ("the edge reaching its threshold", (5.0, 10.0), (1.0, 1.0)),
+    ("the edge reaching its threshold", (5.0, 10.0), (1.1, 1.1)),
     ("comparator", (2.5, 3.1), (0.23, 0.23)),
     ("comparator into the FPGA", (1.6, 1.6), (0.3, 0.3)),
     ("FPGA, pin to pin", (5.0, 6.25), (2.6, 3.0)),
-    ("transmit drive into the modulator", (2.4, 2.4), (0.3, 0.3)),
+    ("transmit drive into the modulator", (2.4, 2.4), (0.36, 0.36)),
     ("transmit RF, modulator to jack", (0.5, 0.5), (0.9, 0.9)),
     ("traces and connector", (1.0, 1.5), (1.7, 1.7)),     # the 168 mm board: 1.83 ns of copper as routed (D+2)
 ]
@@ -366,7 +366,7 @@ def latency():
     ax.grid(axis="y", visible=False)
     ax.set_title("Where the turnaround goes: RX jack to TX jack, leg by leg")
     _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 9 to 10 ns")
-    ax.text(11.6, y[1] + hb / 2 + 0.02, "rev A's edge was twice\nits model: the largest\nunknown, measured first",
+    ax.text(11.6, y[1] + hb / 2 + 0.02, "rev A's edge was twice\nits model: its own wiring\n(sim/concept/edge.py)",
             fontsize=8.2, color=INK2, ha="left", va="center")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=ORANGE, label="rev A (CostasLink-PYNQ-Z2)"), Patch(color=BLUE, label="this board")],
@@ -568,15 +568,14 @@ def iq_chain(fc=5.8e9):
     """The board's baseband-to-baseband response, axis by axis, for the trajectories: returns (f, H) where H maps the
     transmitted (I, Q) to the received (I, Q) at the comparators as a 2 x 2 matrix of complex responses per frequency.
     Stages, each from its source:
-      the transmit drive: four LVDS pairs an axis (their edges and delays in iq_tx), then the drive network into the
-        modulator's baseband inputs, about 40 ohm into 3 pF (estimate: four 68 ohm legs and the 174/124 ohm divider);
-      ADL5375's baseband, 750 MHz (its sheet, as CostasLink-PYNQ-Z2's sim/trajectories.py took it);
+      the transmit drive: four LVDS pairs an axis (their edges and delays in iq_receive), then the lines, the drive network,
+        the modulator's pin and its 750 MHz (sim/baseband.py, transmit());
       the TX and RX RF chains as laid, complex, from sim/aslaid/cascade.py on the routed copper (cascade.json):
         H_rf(fc + f), normalised at the carrier (the loop takes out its phase, the level loop its gain). An RF response
         not symmetric about the carrier turns part of I into Q and back: the curvature of the paths;
-      ADL5380's baseband, 390 MHz (its sheet, ADJ open, as fitted);
-      the arms, THS4541 at a gain of 1.81 (402 / (22 + 200) ohm): 850 MHz / noise gain 1 + 402/247 = 2.63 (the demodulator's 25 ohm a leg is part of the 247) = 320 MHz (GBW over noise gain, rev A's
-        convention; the narrow setting's 0.5 pF and the 400 MHz filter's 2.2 pF are not fitted);
+      ADL5380's baseband, 390 MHz (its sheet, ADJ open, as fitted), its 97 mm to the amplifiers and the arms, THS4541 at a
+        gain of 1.81 (402 / (22 + 200) ohm) with 0.5 pF across each 402 ohm, as a loop fitted to its sheet, into the
+        comparators' copper (sim/baseband.py, receive(); the 400 MHz filter's 2.2 pF is not fitted);
       each axis's receive copper as routed (fastpath_lengths.json)."""
     import numpy as np
     cj = json.load(open(os.path.join(ROOT, "sim", "aslaid", "out", "cascade.json")))
@@ -635,10 +634,13 @@ def iq_setup(fc=5.8e9):
     S["dt"], S["N"] = 0.01, 4096                         # ns
     S["t"] = np.arange(S["N"]) * S["dt"]
     f = S["f"] = np.fft.fftfreq(S["N"], S["dt"] * 1e-9)  # Hz
-    S["tx_pole"] = 1 / (1 + 1j * f / 750e6) / (1 + 1j * 2 * np.pi * f * 40 * 3e-12)
+    if os.path.join(ROOT, "sim") not in sys.path:
+        sys.path.insert(0, os.path.join(ROOT, "sim"))
+    import baseband as BB                                # the drive and the arms (2026-12-28; plain poles before)
+    S["tx_pole"] = BB.transmit(f)
     S["h_rf"] = rf(fc + f) / rf0
-    S["rx_pole"] = 1 / (1 + 1j * f / 390e6) / (1 + 1j * f / 320e6)
-    S["enbw"] = np.pi / 2 * 390e6 * 320e6 / (390e6 + 320e6)
+    S["rx_pole"] = BB.receive(f)
+    S["enbw"] = BB.ENBW
     S["A"] = 1.0 / 0.98                                  # the idle, in steps
     S["T0"] = 1.0                                        # the first pair switches at 1 ns
     S["d0"] = min(min(S["pairs"]["I"]) + S["txd"]["I"], min(S["pairs"]["Q"]) + S["txd"]["Q"])
@@ -687,7 +689,7 @@ def iq_steps(fc=5.8e9):
 def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     """The received I and Q from the idle to every message of the 3 x 3 and 5 x 5 grids, through iq_chain's stages,
     with the receiver's noise of a demonstration across the lab with rev A's dishes and cables (lab_snr_db: 38 dB in
-    200 MHz; the 3 x 3 grid needs 30, the 5 x 5 34, README's Range). The idle is the carrier on +I, about one step out: PLAN.md's PA row puts the 5 x 5 corner 11 dB
+    200 MHz; either grid needs 25 at the idle, sim/concept/NOTES.md). The idle is the carrier on +I, about one step out: PLAN.md's PA row puts the 5 x 5 corner 11 dB
     above it, so step / idle = 0.98. Windows at the idle +-0.5 and +-1.5 steps on I, 0 +-0.5 and +-1.5 on Q (PLAN.md
     3.4). Not modelled: the modulator's and demodulator's quadrature errors (a fraction of a degree by their sheets),
     the carrier loop's phase noise, the PA's compression."""
@@ -706,8 +708,8 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     out_ = t < T0 + HOLD
     fig, axs = plt.subplots(2, 2, figsize=(12.0, 10.4), gridspec_kw=dict(height_ratios=[1.6, 1.0]))
     summary = {}
-    for col, (n, need, name) in enumerate(((1, 30.0, "3 x 3 grid: the idle and 1 of 8"),
-                                           (2, 34.0, "5 x 5 grid: the idle and 1 of 24"))):
+    for col, (n, need, name) in enumerate(((1, 25.0, "3 x 3 grid: the idle and 1 of 8"),       # at the idle, as snr is
+                                           (2, 25.0, "5 x 5 grid: the idle and 1 of 24"))):
         snr = lab_snr_db()
         sigma = A / np.sqrt(10 ** (snr / 10) * 200e6 / enbw)
         axp, axt = axs[0][col], axs[1][col]
@@ -744,16 +746,16 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
                     times.append(t[kd] - T0)
                 axp.plot(A + i, j, "o", ms=6, mfc=SURFACE, mec=INK, mew=1.2, zorder=6)
         axp.plot(A, 0, "o", ms=10, color=BLUE, mec=SURFACE, mew=1.5, zorder=7)
-        axp.annotate("idle: the carrier\nthe loop locks to", (A, 0), xytext=(A + 0.55, -0.32) if n == 1 else (A + 0.2, 0.62),
+        axp.annotate("idle: the carrier\nthe loop locks to", (A, 0), xytext=(A + 0.55, -0.32) if n == 1 else (A + 0.22, -2.7),
                      fontsize=8.6, color=INK, zorder=8, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6),
                      bbox=dict(boxstyle="round,pad=0.15", facecolor="#ffffffd8", edgecolor="none"))
-        axp.annotate("zero carrier", (0, 0), xytext=(0.06, 0.08), fontsize=8, color=INK2)
+        axp.annotate("zero carrier", (0, 0), xytext=(0.06, 0.08 if n == 1 else 2.45), fontsize=8, color=INK2)
         axp.set_xlim(*lim); axp.set_ylim(-n - 0.8, n + 0.8); axp.set_aspect("equal")
         axp.set_xlabel("I, steps"); axp.set_ylabel("Q, steps")
         axp.set_title(name, fontsize=11.5)
         axp.grid(False)
         summary[n] = (min(times), max(times))
-        _subtitle(axp, "%.0f dB in 200 MHz (it needs %.0f); decided %.1f to %.1f ns after the first pair switches" % (
+        _subtitle(axp, "%.0f dB in 200 MHz (it needs %.0f); decided %.1f to %.1f ns after the edge reaches the far modulator" % (
             snr, need, min(times), max(times)))
         axt.set_xlim(0, T0 + HOLD + 12); axt.set_xlabel("ns"); axt.set_ylabel("steps from the idle")
         axt.set_title("I (blue), Q (orange): each message 20 ns, then back", fontsize=10)

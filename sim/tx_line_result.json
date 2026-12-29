@@ -109,6 +109,17 @@
     "overshoot_pct": 10.1,
     "settles_ns": 2.08
    }
+  },
+  {
+   "layout": "rev C, 168 mm long: the node 78 mm of 0.30 mm track (35 ohm)",
+   "at_the_pin": {
+    "overshoot_pct": 17.9,
+    "settles_ns": 2.0
+   },
+   "after_750_MHz": {
+    "overshoot_pct": 15.9,
+    "settles_ns": 2.05
+   }
   }
  ],
  "model": {

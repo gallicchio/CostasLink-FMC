@@ -95,7 +95,7 @@ the phase delay of VLBI, on one link.
 
 One mark's time is read with noise, so it is a little wrong, by a different amount each time. The mean of many is
 better: their errors partly cancel, and the mean improves as the square root of their number. A hundred times the
-marks, ten times the precision. That is why a link with 17 ps of noise on each mark can speak of hundredths of a
+marks, ten times the precision. That is why a link with 14 ps of noise on each mark can speak of hundredths of a
 picosecond.
 
 An error that is the same in every mark is another matter. An echo, or an amplifier that has warmed, moves them all
@@ -104,7 +104,7 @@ what does not average.
 
 ![The clock comparison's error against averaging time, with what does not average](img/t2_precision_vs_averaging.png)
 
-One mark is good to 17 ps across a room (simulated, the idle 38 dB over the noise). At 100 000 marks a second each way
+One mark is good to 14 ps across a room (simulated, the idle 38 dB over the noise). At 100 000 marks a second each way
 their average is under 2 ps after a millisecond and 0.05 ps after a second. The carrier's phase is finer still from
 the start.
 

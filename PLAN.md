@@ -12,8 +12,8 @@ deviation is written back into it.
 > - **No couplers**: a 1 kohm pick-off at each chain's end feeds its log detector (AD8317): DESIGN_NOTES 13.
 > - **The self-test** is one absorptive switch that sends the transmit pick-off, 26 dB down, into a 1 kohm injection
 >   at the LNA's input; it does not terminate the jacks: DESIGN_NOTES 13.
-> - **The baseband low-pass (3.3) and the arms' narrow setting (3.4)** are unfitted places (2.2 pF across each
->   demodulator pair, 0.5 pF across each amplifier's feedback), not fitted parts: DESIGN_NOTES 13.
+> - **The baseband low-pass (3.3)** is an unfitted place (2.2 pF across each demodulator pair): DESIGN_NOTES 13. **The arms' narrow
+>   setting (3.4)** was one until 2026-12-28 (0.5 pF across each amplifier's feedback); those four places now hold their 0.5 pF, which halves the overshoot (DESIGN_NOTES 19.20).
 > - **No shield cans**: no room on the routed board (DESIGN_NOTES 19.3, Jason's agreement in Prompt 52).
 > - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
 > - **The back face over the carrier carries chips** (about 410 of the 830 parts are on the back, the clock buffer and the
@@ -24,8 +24,8 @@ deviation is written back into it.
 >   along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
 > - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
-> - **The turnaround** is estimated at 8.6 ns (6.7 to 12.3) with the plain decision table and at about 9.6 ns with a settle
->   strobe of 1 ns; "9 to 10 ns" includes that strobe (`docs/research/LATENCY_ESTIMATE.md`). Requirement 10 asks for 15 ns.
+> - **The turnaround** is estimated at 8.9 ns (7.1 to 13.1) with the plain decision table and at about 10 ns with a settle
+>   strobe of 1 ns (`docs/research/LATENCY_ESTIMATE.md`). Requirement 10 asks for 15 ns.
 
 Where a number comes from: **measured** (rev A's `bringup/REVB.md` row or `BRINGUP_LOG.md` entry, in
 ~/pcbs/CostasLink-PYNQ-Z2), **map** (`docs/research/CARRIER_PIN_MAPS.md`, generated from the carriers' own files),
@@ -358,7 +358,7 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 7 | the loop | one lock point; locked within 0.1 s of a carrier appearing; no false lock in 1,000 trials | two points; false locks; 2 to 3 s by software |
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |
-| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 8.6; about 9.6 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
+| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 8.9; about 10 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
 | 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 9 to 12, by the output driver) | no outputs |
 | 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 5 to 6) | no inputs |
 | 13 | time stamp of any edge | 50 ps rms or better | 1.25 ns samples |

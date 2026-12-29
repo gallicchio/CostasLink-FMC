@@ -46,21 +46,22 @@ was not run again.
 
 `gateware/fastpath/fastpath.v` is a plain look-up table: its outputs follow the comparators at every moment, also while
 only some of them have switched. The rows above are for that table. What it does with a half-settled pattern was simulated in
-`sim/concept/snr_needed.py`:
+`sim/concept/snr_needed.py` (run again on 2026-12-29 with the arms as now built, `sim/baseband.py`):
 
 | | 3 x 3 grid | 5 x 5 grid |
 |---|---|---|
-| a wrong pattern passes through, without noise, for | 0.08 ns | 0.85 ns: a move of two steps crosses two thresholds |
-| shortest strobe for one wrong decision in 1e9, the idle at 25 dB | 1.0 ns | **1.6 ns** |
-| the same, the idle at 38 dB (the lab) | 0.3 ns | **1.0 ns** |
+| a wrong pattern passes through, without noise, for | 0.09 ns | 0.69 ns: a move of two steps crosses two thresholds |
+| shortest strobe for one wrong decision in 1e9, the idle at 30 dB | 0.5 ns | **0.9 ns** |
+| the same, the idle at 38 dB (the lab) | 0.3 ns | **0.8 ns** |
+| wrong decisions with 1 ns, the idle at 25 dB | 1e-11 | 3e-7 |
 
 * **The 5 x 5 grid needs a settle strobe before its decision is taken.** The first comparator to switch starts a delay, and the
-  table's output is let through at its end. The delay is a setting: 1.6 ns at 25 dB, 1.0 ns at 38 dB (both ratios are the idle over
-  the noise in 200 MHz), plus any lateness of one comparator's path against another's.
+  table's output is let through at its end. The delay is a setting: 0.9 ns at 30 dB, 0.8 ns at 38 dB (both ratios are the idle over
+  the noise in 200 MHz), plus any lateness of one comparator's path against another's, 0.2 to 0.4 ns: 1.0 to 1.6 ns in all.
 * **The 3 x 3 grid can do without one while the comparators' paths match to 0.3 ns.** A wrong pattern of 0.3 ns arrives at a far
-  receiver at 0.21 of its height, and a threshold is half a step away. The routed paths spread by 0.2 to 0.4 ns at the slow corner,
+  receiver at 0.26 of its height, and a threshold is half a step away. The routed paths spread by 0.2 to 0.4 ns at the slow corner,
   so the match has to be held by a constraint and read off each build.
-* The strobe comes on top of the delays above. It also stops most false events: 1 ns is worth 1.8 dB of signal to noise, 2 ns 3.0 dB.
+* The strobe comes on top of the delays above. It also stops most false events: 1 ns is worth 2.0 dB of signal to noise, 2 ns 3.2 dB.
 * It is written: next section.
 
 ## The settle strobe, written (2026-12-28)
@@ -75,17 +76,17 @@ only some of them have switched. The rows above are for that table. What it does
   gates' delay on that chip at that temperature. Without this the same setting is twice as long in a slow chip as in a fast one.
 * The detectors' answer leg goes past it (`ov`).
 
-**Simulated with the concept model's noisy messages** (`gateware/fastpath/settle_check.py`, 6 s; a gate with its wire taken as 0.15 ns, the table as 0.45), 5 x 5 grid, 1440 messages a row:
+**Simulated with the concept model's noisy messages** (`gateware/fastpath/settle_check.py 60`, 11 s; a gate with its wire taken as 0.15 ns, the table as 0.45), 5 x 5 grid, 1440 messages a row:
 
 | | idle 25 dB: another message showed | idle 38 dB |
 |---|---|---|
-| the plain table | 931 | 818 |
-| 9 gates, the pattern still for 0.9 ns when it is taken | 137 | 6 |
+| the plain table | 704 | 488 |
+| 9 gates, the pattern still for 0.9 ns when it is taken | 0 | 0 |
 | 11 gates, 1.2 ns | 0 | 0 |
 | 13 gates, 1.5 ns | 0 | 0 |
 
-On the 3 x 3 grid at 25 dB the plain table was wrong in 2 of 480, and with 7 gates (0.6 ns) in none. In 60 us of noise alone on an idle of 17 dB (much too weak, so that there is something to count)
-the plain table gave 312 false answers, 9 gates 7, 13 gates none.
+On the 3 x 3 grid at 25 dB the plain table was wrong in 3 of 480, and with 7 gates (0.6 ns) in none. In 60 us of noise alone on an idle of 17 dB (much too weak, so that there is something to count)
+the plain table gave 946 false answers, 9 gates 27, 13 gates none.
 
 **Placed and routed on the ZCU102's J5** (`run_settle.tcl`; every setting in `settle_zcu102_j5.txt`), input pin to trigger pin:
 
@@ -98,9 +99,9 @@ the plain table gave 312 false answers, 9 gates 7, 13 gates none.
 | one gate more | 0.22 | 0.10 |
 
 * The module costs the plain table one gate more: up to 0.6 ns at the slow corner against the rows above.
-* **The routed netlist, simulated with Vivado's delays on every gate and wire** (`settle_routed.py`, 40 s), takes all of 144 noisy 5 x 5 messages at 25 dB: from 6 gates up at the slow corner, from 12 at the
-  fast one. The plain table shows another message for up to 0.8 ns at both. Too few gates are worse than none: the wrong pattern is then held for the whole message.
-* So the 5 x 5 grid's answer comes about 1.6 ns after the plain table's at 25 dB and 1.0 to 1.2 at 38 dB, as the budget has it.
+* **The routed netlist, simulated with Vivado's delays on every gate and wire** (`settle_routed.py`, 40 s), takes all of 192 noisy 5 x 5 messages at 25 dB: from 6 gates up at the slow corner, from 8 at the
+  fast one. The plain table shows another message for up to 0.55 ns at both. Too few gates are worse than none: the wrong pattern is then held for the whole message.
+* So the 5 x 5 grid's answer comes 1.0 to 1.6 ns after the plain table's, as the budget has it.
 * On the ZedBoard a gate costs 0.78 ns (slow) or 0.26 (fast), so two to six gates are enough there (`settle_zedboard.txt`; not simulated after routing).
 
 Not done: a table that software loads, and the module inside the bring-up core. Nothing here has run on a chip.
