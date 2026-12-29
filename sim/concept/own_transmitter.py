@@ -7,13 +7,15 @@ filter cost in time?
 docs/DESIGN_NOTES.md 19.3 asks for 98 dB between TX and RX, the transmitter's carrier under the receiver's noise, and leaves 40 to 60 of them to a channel filter outside the card.
 Nobody had asked what such a filter does to the edge: it sits in the answer's path, in front of RX, and the card's 9.4 ns do not contain it (found 2026-12-29).
 
-Three questions, each computed:
+Four questions, each computed:
   1 the beat   the own carrier comes out of the demodulator as a tone at the carriers' difference. The arm takes some of it off (sim/baseband.py). What is left may take the part of the half
                step that the link has in reserve, with 6 dB held back as in the range budget. The transmitter counts with its peak, +20 dBm
   2 the noise  the transmitter's own noise far from its carrier falls on the receiver's channel, where no filter before RX can reach it: ADL5375 -153 dBm/Hz at its pins (its sheet, 5.8 GHz, 20 MHz
                from the carrier: taken to be the same at 500 MHz), and 23.5 dB of gain to +20 dBm at the jack; the amplifiers' own noise after the attenuator; the synthesizer's far noise is not in it
   3 the time   Butterworth and Chebyshev (0.1 dB) band-pass filters of 2 to 5 poles, as their low-pass equivalents. Delay: the last threshold of a one-step message, with the filter and without. Kept only
                if the point is within 0.15 of a step of its place when the logic takes it, so that a filter that rings is not chosen. No loss in the filter's resonators
+  4 the squeeze  the own carrier passes the whole chain up to the mixer before the arm's filter takes it off. Near the mixer's 1 dB point it squeezes the wanted signal, by twice what it squeezes itself, and by a different
+               amount for each point that the transmitter sends. The limit is 2 % of the wanted signal, with the attenuator at 0 dB (sim/circuit/rx_levels.json: 1 dB at -24.7 dBm at the jack, 5.8 GHz)
 Writes own_transmitter.json.
 """
 import json
@@ -52,6 +54,12 @@ def isolation(grid, d, split):
     idle = peak - float(M.corner_over_idle_db(M.GRIDS[grid]))
     at_jack = idle + 20 * math.log10(free(reserve) / M.A) + arm_db(split)
     return PEAK - at_jack, reserve
+
+
+def squeeze(limit=0.02):
+    """dB between TX jack and RX jack under which the own carrier squeezes the wanted signal by more than the limit"""
+    p1 = json.load(open(os.path.join(M.HERE, "..", "circuit", "rx_levels.json")))["limits"]["5.80/0"]["demodulator 1 dB"]
+    return PEAK - (p1 + 10 * math.log10(limit / (2 * (1 - 10 ** (-1 / 20))))), p1
 
 
 def noise():
@@ -98,6 +106,8 @@ def filters(split):
 
 def main():
     res = dict(what="sim/concept/own_transmitter.py: computed from data sheets, the chain as laid and the range budget; nothing measured", noise=noise(), arm_db={}, isolation={}, least={}, filters={})
+    res["squeeze"] = dict(zip(("isolation_for_2_percent_db", "demodulator_1_db_at_the_jack_dbm"), squeeze()))
+    print("the own carrier squeezes the wanted signal by less than 2 %% from %.0f dB on (the mixer's 1 dB point: %.1f dBm at the jack)" % squeeze())
     print("noise of the own transmitter in the receiver's channel:", {k: round(v, 1) for k, v in res["noise"].items()})
     for split in (500e6, 700e6, 900e6):
         s = "%d" % (split / 1e6)

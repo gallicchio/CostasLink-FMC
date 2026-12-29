@@ -6073,5 +6073,9 @@
     "worst_after": 0.14983008315006607
    }
   ]
+ },
+ "squeeze": {
+  "isolation_for_2_percent_db": 55.085406229243326,
+  "demodulator_1_db_at_the_jack_dbm": -24.721151037626353
  }
 }

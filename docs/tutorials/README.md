@@ -25,7 +25,8 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 
 ## Three short routes
 
-Twelve pictures or so each, about fifteen minutes. The links go to the films; the words are what each is there to say.
+Thirteen to seventeen pictures each. The films alone run for six to nine minutes; with talk, plan twenty, and leave out what your
+listeners know. The links go to the films; the words are what each is there to say.
 
 **To show one from a laptop:** clone this repository and open `docs/tutorials/talk.html` in a browser. It plays these three routes, or a whole
 tutorial, one picture at a time and full screen, with the arrow keys or a presenter's remote; `N` shows the words. It needs no network.

@@ -267,6 +267,9 @@ and it may use what the link has in reserve beyond the 6 dB held back:
 | 5 x 5, 300 m | 64 | 56 | 50 |
 | 5 x 5, 1 km | 85 | 78 | 71 |
 
+**And never less than 55 dB, whatever the table says.** The own carrier passes the amplifiers and the mixer before the arm takes it off. With the attenuator at 0 dB the mixer is 1 dB down at -24.7 dBm at the RX jack; from 55 dB on,
+the own carrier (+20 dBm less 55) squeezes the wanted signal by less than 2 %. So the three places under 55 in the table read 55.
+
 **What a filter costs.** The quickest band-pass of up to five poles that gives the rejection and has the point within 0.15 of a step of its place when the logic takes it:
 
 | the filter must give | 500 MHz apart | 700 | 900 |
