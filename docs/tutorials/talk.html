@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CostasLink-FMC: the talks</title>
+<!-- written by docs/tutorials/gallery.py; do not edit by hand -->
+<style>
+  html, body { margin: 0; height: 100%; background: #ffffff; color: #14171a; font: 18px/1.45 Inter, system-ui, sans-serif; }
+  #menu { max-width: 1100px; margin: 0 auto; padding: 40px 28px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  #menu p { margin: 0 0 18px; color: #4c535b; }
+  kbd { border: 1px solid #b9bfc7; border-radius: 4px; padding: 0 6px; font: 15px/1.5 ui-monospace, monospace; color: #14171a; }
+  #list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  #list button { text-align: left; font: inherit; color: inherit; background: #ffffff; border: 1px solid #cfd4da; border-radius: 8px; padding: 0 0 12px; cursor: pointer; overflow: hidden; }
+  #list button:hover, #list button:focus-visible { border-color: #1f77e5; outline: 2px solid #1f77e5; }
+  #list img { width: 100%; aspect-ratio: 16 / 9; display: block; border-bottom: 1px solid #e3e6ea; }
+  #list b, #list span { display: block; padding: 0 14px; }
+  #list b { padding-top: 10px; }
+  #list span { color: #4c535b; font-size: 16px; }
+  #stage { display: none; position: fixed; inset: 0; background: #ffffff; flex-direction: column; }
+  #show { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #show > * { width: 100%; height: 100%; object-fit: contain; }
+  #note { display: none; padding: 12px 28px 14px; border-top: 1px solid #cfd4da; font-size: 20px; }
+  #note small { float: right; color: #4c535b; font-size: 16px; margin-left: 24px; }
+  .talk #menu { display: none; }
+  .talk #stage { display: flex; }
+  .notes #note { display: block; }
+</style>
+</head>
+<body>
+<div id="menu">
+  <h1>The talks</h1>
+  <p>Pick one. <kbd>&rarr;</kbd> or <kbd>space</kbd> next, <kbd>&larr;</kbd> back, <kbd>N</kbd> what to say, <kbd>P</kbd> pause, <kbd>R</kbd> from its start, <kbd>F</kbd> full screen, <kbd>Esc</kbd> this list. Films loop until you go on.</p>
+  <div id="list"></div>
+</div>
+<div id="stage"><div id="show"></div><div id="note"><small></small><span></span></div></div>
+<script>
+const TALKS = [
+ {
+  "name": "For people who work with quantum optics: why and how a radio answers in ten nanoseconds",
+  "pictures": [
+   [
+    "anim/race.mp4",
+    "Proving where you are",
+    "The whole reason for speed: every nanosecond of electronics is 30 cm of doubt."
+   ],
+   [
+    "anim/qpv.mp4",
+    "The quantum version",
+    "One challenge is a photon whose state nobody can copy unread. The other comes by radio, over a link like this one."
+   ],
+   [
+    "anim/impostors.mp4",
+    "Two impostors and a photon",
+    "With ordinary messages a pair of impostors would win. With a photon the best they can do is wrong one time in seven."
+   ],
+   [
+    "anim/iq.mp4",
+    "One wave, two numbers",
+    "A carrier has a height and a phase: two numbers, I and Q, and so a place on a plane."
+   ],
+   [
+    "anim/air.mp4",
+    "A message is six metres of the wave",
+    "A message is a step to another place on that plane, 20 ns long. The answer is on its way before the message has all arrived."
+   ],
+   [
+    "anim/demodulate.mp4",
+    "The receiver multiplies by its own carrier",
+    "Averaging the wave times a copy of the carrier gives I and Q back."
+   ],
+   [
+    "anim/windows.mp4",
+    "The pattern of comparators is the message",
+    "Comparators cut the plane into windows. Their pattern of ones and zeros is the message."
+   ],
+   [
+    "anim/clockless.mp4",
+    "A sampler waits for its clock",
+    "The one unusual choice: nothing on the path waits for a clock."
+   ],
+   [
+    "anim/through.mp4",
+    "One message through the card",
+    "Wave, voltage, bit, bit, wave: the same ideas in this card's own numbers."
+   ],
+   [
+    "anim/echo.mp4",
+    "The same message, twice",
+    "What the air adds: a copy by a longer way looks like a new message. Silence after each answer cures it."
+   ],
+   [
+    "anim/turnaround.mp4",
+    "Nine nanoseconds, leg by leg",
+    "Where the time goes. The FPGA's one table is the longest leg."
+   ],
+   [
+    "img/t1_latency_legs.png",
+    "The last board against this one",
+    "What was changed to get from 20 to 25 ns down to about 9."
+   ]
+  ]
+ },
+ {
+  "name": "For radio astronomers: two stations, one time",
+  "pictures": [
+   [
+    "anim/fringe.mp4",
+    "Two dishes, one star",
+    "The need: at 5.8 GHz one picosecond between the dishes turns the fringe by 2°."
+   ],
+   [
+    "anim/twoway.mp4",
+    "Two clocks, an unknown delay",
+    "A mark each way: half the difference is the clocks, half the sum is the path."
+   ],
+   [
+    "anim/cancels.mp4",
+    "The one assumption",
+    "The path may move as it likes. The card's own delays may not."
+   ],
+   [
+    "anim/average.mp4",
+    "Noise averages away",
+    "After a second the noise is gone. What is left is the fixed errors."
+   ],
+   [
+    "anim/rulers.mp4",
+    "Three rulers",
+    "GPS names the mark, the mark names the carrier's cycle, the phase gives the picoseconds."
+   ],
+   [
+    "anim/phase.mp4",
+    "From a phase to a time",
+    "How an angle on the I/Q plane is a time: 72° of a 190 ps cycle is 38 ps."
+   ],
+   [
+    "anim/comb.mp4",
+    "A clock with sharp edges is a comb of tones",
+    "Phase calibration, as at a telescope: the 250 MHz clock's 21st and 23rd harmonics."
+   ],
+   [
+    "anim/selfcal.mp4",
+    "The card times itself",
+    "The tone takes the signal's own way, so the receiver's drift can be subtracted."
+   ],
+   [
+    "anim/dither.mp4",
+    "Smaller than the smallest step",
+    "How that faint tone is read with coarse steps: the reason why one or two bits are enough for a telescope."
+   ],
+   [
+    "anim/turns.mp4",
+    "The stations take turns",
+    "One antenna and one carrier, so that both trips really are the same."
+   ],
+   [
+    "anim/steer.mp4",
+    "Two imperfect clocks make one good one",
+    "Quartz for the short run, the link for the long run."
+   ],
+   [
+    "img/t2_error_budget.png",
+    "What sets the limit",
+    "Calibration does, at 5 to 15 ps: an estimate, nothing is measured yet."
+   ]
+  ]
+ },
+ {
+  "name": "For anyone who builds electronics: what a fast board has to get right",
+  "pictures": [
+   [
+    "anim/levels.mp4",
+    "Gain staging",
+    "Between the noise and the ceiling: why there are two amplifiers and an attenuator."
+   ],
+   [
+    "anim/firstamp.mp4",
+    "The first amplifier decides",
+    "Why the first part after the antenna is the one to spend money on."
+   ],
+   [
+    "anim/wireline.mp4",
+    "When is a wire a line?",
+    "When the edge is shorter than the time there and back, a wire is a road for a wave."
+   ],
+   [
+    "anim/line.mp4",
+    "Why every fast trace is 50 ohm",
+    "A trace is a road for a wave, and every change of width sends some of it back."
+   ],
+   [
+    "anim/relief.mp4",
+    "A pad is wider than its trace",
+    "The cure for a pad: a window in the ground under it."
+   ],
+   [
+    "anim/launchwave.mp4",
+    "The wave leaves the cable",
+    "The same thing at the antenna jack, as a 3D field solver sees it."
+   ],
+   [
+    "anim/fillwire.mp4",
+    "A long wire is slow to fill",
+    "Why the last board's edge was slow: a large resistor into a long wire."
+   ],
+   [
+    "anim/overshoot.mp4",
+    "Too quick to stop",
+    "The opposite fault, and why its cure must stay small."
+   ],
+   [
+    "anim/howl.mp4",
+    "Two amplifiers, one supply",
+    "Parts that are each sound can howl together, through a wire that nobody thought of as a path."
+   ],
+   [
+    "anim/noise.mp4",
+    "A peak of noise is a false message",
+    "Why a link needs 32 dB, from the tail of one bell curve."
+   ],
+   [
+    "anim/window.mp4",
+    "The price of speed",
+    "A quick edge needs a wide-open receiver, and that lets everybody else in."
+   ],
+   [
+    "anim/planted.mp4",
+    "Test the test",
+    "A checking program is itself checked, with 2045 boards broken on purpose."
+   ]
+  ]
+ },
+ {
+  "name": "Tutorial 1, whole: A radio that answers in ten nanoseconds",
+  "pictures": [
+   [
+    "anim/race.mp4",
+    "Proving where you are: a race against light",
+    ""
+   ],
+   [
+    "img/t1_01_race.png",
+    "Position verification is a race against light",
+    ""
+   ],
+   [
+    "img/t1_position_slack.png",
+    "Ten nanoseconds of electronics leaves 3 m of doubt, at any distance",
+    ""
+   ],
+   [
+    "anim/qpv.mp4",
+    "The quantum version: one challenge is a photon",
+    ""
+   ],
+   [
+    "anim/impostors.mp4",
+    "Two impostors can cheat a race, but not copy a photon",
+    ""
+   ],
+   [
+    "img/t1_02_station.png",
+    "The radio is two short legs of the prover's loop",
+    ""
+   ],
+   [
+    "img/t1_00_map.png",
+    "The whole way: a message in, the answer out",
+    ""
+   ],
+   [
+    "anim/iq.mp4",
+    "One wave, two numbers: I and Q",
+    ""
+   ],
+   [
+    "anim/modulate.mp4",
+    "Eight wires set the wave",
+    ""
+   ],
+   [
+    "img/t1_04_grid.png",
+    "A message is one step on the I/Q plane",
+    ""
+   ],
+   [
+    "anim/air.mp4",
+    "A message is six metres of the wave",
+    ""
+   ],
+   [
+    "anim/demodulate.mp4",
+    "The receiver multiplies by its own carrier",
+    ""
+   ],
+   [
+    "anim/pll.mp4",
+    "5.8 GHz from a 25 MHz crystal",
+    ""
+   ],
+   [
+    "anim/lock.mp4",
+    "Lock: stop the picture turning",
+    ""
+   ],
+   [
+    "img/t1_06_lock.png",
+    "Idling on the carrier leaves one place to lock",
+    ""
+   ],
+   [
+    "anim/windows.mp4",
+    "The pattern of comparators is the message",
+    ""
+   ],
+   [
+    "anim/eye.mp4",
+    "How an eye diagram is made, and what closes it",
+    ""
+   ],
+   [
+    "img/t1_eye.png",
+    "On the way out each threshold is crossed once, at 4.4 ns",
+    ""
+   ],
+   [
+    "anim/settle.mp4",
+    "When the pattern on the way looks like a message",
+    ""
+   ],
+   [
+    "anim/clockless.mp4",
+    "A sampler waits for its clock; a comparator does not",
+    ""
+   ],
+   [
+    "img/t1_03_clockless.png",
+    "No clock in the answer's path",
+    ""
+   ],
+   [
+    "anim/table.mp4",
+    "Inside the FPGA: a table, not a program",
+    ""
+   ],
+   [
+    "anim/through.mp4",
+    "One message through the card: wave, bits, wave",
+    ""
+   ],
+   [
+    "anim/turnaround.mp4",
+    "Nine nanoseconds, leg by leg",
+    ""
+   ],
+   [
+    "img/t1_05_card.png",
+    "Every fast signal goes straight to the FPGA's pins",
+    ""
+   ],
+   [
+    "img/t1_07_board.png",
+    "The signal crosses the board once each way",
+    ""
+   ],
+   [
+    "img/t1_09_copper.png",
+    "1.8 ns of the answer is copper, laid before all else",
+    ""
+   ],
+   [
+    "img/t1_latency_legs.png",
+    "The last board took 20 to 25 ns; this one should take 9",
+    ""
+   ],
+   [
+    "anim/noise.mp4",
+    "Why 32 dB: a peak of noise is a false message",
+    ""
+   ],
+   [
+    "img/t1_snr_needed.png",
+    "The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB",
+    ""
+   ],
+   [
+    "anim/budget.mp4",
+    "Follow the power: 100 mW leaves, 40 nW is plenty",
+    ""
+   ],
+   [
+    "img/t1_08_range.png",
+    "Two small dishes carry the 3 x 3 grid for 2 km",
+    ""
+   ],
+   [
+    "anim/echo.mp4",
+    "The same message, twice",
+    ""
+   ],
+   [
+    "anim/window.mp4",
+    "The price of speed: an open window",
+    ""
+   ],
+   [
+    "img/t1_decision_time.png",
+    "Decided in 4.2 to 4.8 ns, noise and all",
+    ""
+   ],
+   [
+    "img/t1_window_tolerance.png",
+    "Every window must be set by its own comparator",
+    ""
+   ],
+   [
+    "img/t1_tx_levels.png",
+    "The five transmit levels land within 4 % of a step",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "Tutorial 2, whole: Sharing time across the link",
+  "pictures": [
+   [
+    "anim/fringe.mp4",
+    "Two dishes, one star: why astronomers share time",
+    ""
+   ],
+   [
+    "anim/twoway.mp4",
+    "Two clocks compared through an unknown delay",
+    ""
+   ],
+   [
+    "img/t2_01_twoway.png",
+    "Send a mark each way, and the path between drops out",
+    ""
+   ],
+   [
+    "anim/rulers.mp4",
+    "Three rulers: each tells the next which tick",
+    ""
+   ],
+   [
+    "img/t2_02_rulers.png",
+    "Three rulers: each tells the next which tick",
+    ""
+   ],
+   [
+    "anim/phase.mp4",
+    "From a phase to a time",
+    ""
+   ],
+   [
+    "anim/average.mp4",
+    "Noise averages away; a fixed error does not",
+    ""
+   ],
+   [
+    "img/t2_precision_vs_averaging.png",
+    "Noise averages away in milliseconds; drift does not",
+    ""
+   ],
+   [
+    "anim/cancels.mp4",
+    "The one assumption: both trips take equally long",
+    ""
+   ],
+   [
+    "img/t2_04_stays.png",
+    "The air cancels; each card's own two delays do not",
+    ""
+   ],
+   [
+    "img/t2_03_clock_tree.png",
+    "One clean oscillator is the station's time",
+    ""
+   ],
+   [
+    "anim/steer.mp4",
+    "Two imperfect clocks make one good one",
+    ""
+   ],
+   [
+    "img/t2_station_clock.png",
+    "Quartz for the short run, the link for the long run",
+    ""
+   ],
+   [
+    "anim/stamper.mp4",
+    "Timing an edge finer than the clock ticks",
+    ""
+   ],
+   [
+    "img/t2_06_stamper.png",
+    "The FPGA stamps an edge to 5 ps rms",
+    ""
+   ],
+   [
+    "anim/selfcal.mp4",
+    "The card times itself: a known tone down the same path",
+    ""
+   ],
+   [
+    "img/t2_05_selfcal.png",
+    "The card times its own receiver and transmitter",
+    ""
+   ],
+   [
+    "anim/comb.mp4",
+    "A clock with sharp edges is a comb of tones",
+    ""
+   ],
+   [
+    "img/t2_tone_comb.png",
+    "Two lines of the 250 MHz clock land on the two carriers",
+    ""
+   ],
+   [
+    "anim/dither.mp4",
+    "Measuring what is smaller than the smallest step",
+    ""
+   ],
+   [
+    "anim/turns.mp4",
+    "One antenna, one carrier: the stations take turns",
+    ""
+   ],
+   [
+    "img/t2_tdd_slots.png",
+    "Taking turns costs one flight time per turn",
+    ""
+   ],
+   [
+    "img/t2_error_budget.png",
+    "With one antenna and one carrier, calibration sets the limit",
+    ""
+   ],
+   [
+    "img/t2_state_of_art.png",
+    "On paper, level with the best radio links",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "Tutorial 3, whole: From concept to copper",
+  "pictures": [
+   [
+    "img/t3_00_board.png",
+    "Where each lesson lives on the board",
+    ""
+   ],
+   [
+    "img/t3_01_ladder.png",
+    "Six models, each catching what the last could not",
+    ""
+   ],
+   [
+    "img/t3_03_pipeline.png",
+    "The board is generated, not drawn",
+    ""
+   ],
+   [
+    "anim/levels.mp4",
+    "Gain staging: between the noise and the ceiling",
+    ""
+   ],
+   [
+    "img/t3_rx_levels.png",
+    "The receiver works over 54 dB of input level",
+    ""
+   ],
+   [
+    "anim/firstamp.mp4",
+    "Noise: the first amplifier decides",
+    ""
+   ],
+   [
+    "img/t3_noise_figure.png",
+    "3 dB of noise figure holds up to 8 dB of attenuation",
+    ""
+   ],
+   [
+    "anim/planted.mp4",
+    "Test the test: break the board on purpose",
+    ""
+   ],
+   [
+    "img/t3_02_faults.png",
+    "A wrong board is caught in seven cases of ten",
+    ""
+   ],
+   [
+    "anim/fillwire.mp4",
+    "A long wire is slow to fill",
+    ""
+   ],
+   [
+    "img/t3_08_edge.png",
+    "The last board's wiring explains its slow edge",
+    ""
+   ],
+   [
+    "anim/overshoot.mp4",
+    "Too quick to stop: why an amplifier overshoots",
+    ""
+   ],
+   [
+    "anim/howl.mp4",
+    "Two amplifiers, one supply: how a circuit howls",
+    ""
+   ],
+   [
+    "anim/wireline.mp4",
+    "When is a wire a wire, and when is it a line?",
+    ""
+   ],
+   [
+    "anim/line.mp4",
+    "Why every fast trace is 50 ohm",
+    ""
+   ],
+   [
+    "anim/relief.mp4",
+    "A pad is wider than its trace: open the plane under it",
+    ""
+   ],
+   [
+    "img/t3_05_chains.png",
+    "As laid, both chains keep their gain across the band",
+    ""
+   ],
+   [
+    "img/t3_04_launch.png",
+    "With a strip of ground at the edge, the jack reflects 1/800",
+    ""
+   ],
+   [
+    "anim/launchwave.mp4",
+    "The wave leaves the cable and takes to the board",
+    ""
+   ],
+   [
+    "img/t3_07_field.png",
+    "Where the wave leaves the cable and takes to the board",
+    ""
+   ],
+   [
+    "img/t3_06_heat.png",
+    "At 2 m/s the fan must blow across the card, not along it",
+    ""
+   ]
+  ]
+ }
+];
+let t = -1, k = 0;
+const $ = s => document.querySelector(s), body = document.body;
+function make(f) {
+  const film = f.endsWith(".mp4"), e = document.createElement(film ? "video" : "img");
+  if (film) { e.muted = e.loop = e.autoplay = e.playsInline = true; e.preload = "auto"; }
+  e.src = f;
+  return e;
+}
+function show() {
+  const [file, title, say] = TALKS[t].pictures[k], e = make(file);
+  e.setAttribute(file.endsWith(".mp4") ? "aria-label" : "alt", title);
+  $("#show").replaceChildren(e);
+  $("#note span").textContent = say || title;
+  $("#note small").textContent = (k + 1) + " / " + TALKS[t].pictures.length;
+  const next = TALKS[t].pictures[k + 1];
+  if (next) window.ahead = make(next[0]);          // fetched before it is wanted
+  if (window.ahead && window.ahead.pause) window.ahead.pause();
+  history.replaceState(null, "", "#" + (t + 1) + "." + (k + 1));
+}
+function start(i, j) { t = i; k = j || 0; body.classList.add("talk"); show(); }
+function menu() { t = -1; body.classList.remove("talk"); $("#show").replaceChildren(); history.replaceState(null, "", "#"); }
+function step(d) { const n = k + d; if (n >= 0 && n < TALKS[t].pictures.length) { k = n; show(); } }
+TALKS.forEach((q, i) => {
+  const b = document.createElement("button"), im = document.createElement("img"), h = document.createElement("b"), n = document.createElement("span");
+  im.src = q.pictures[0][0].replace(".mp4", ".png"); im.alt = ""; im.loading = "lazy";
+  h.textContent = q.name; n.textContent = q.pictures.length + " pictures";
+  b.append(im, h, n); b.onclick = () => { b.blur(); start(i); };
+  $("#list").append(b);
+});
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); return; }
+  if (t < 0) return;
+  const v = $("#show video"), key = e.key;
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(key)) step(1);          // PageDown, PageUp: what a presenter's remote sends
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(key)) step(-1);
+  else if (key === "Home") { k = 0; show(); }
+  else if (key === "End") { k = TALKS[t].pictures.length - 1; show(); }
+  else if (key === "Escape") menu();
+  else if (key === "n" || key === "N") body.classList.toggle("notes");
+  else if ((key === "p" || key === "P") && v) v.paused ? v.play() : v.pause();
+  else if ((key === "r" || key === "R") && v) { v.currentTime = 0; v.play(); }
+  else return;
+  e.preventDefault();
+});
+$("#show").onclick = e => step(e.clientX < innerWidth / 3 ? -1 : 1);
+const at = location.hash.match(/^#(\d+)\.(\d+)$/);
+if (at && TALKS[at[1] - 1] && TALKS[at[1] - 1].pictures[at[2] - 1]) start(at[1] - 1, at[2] - 1);
+</script>
+</body>
+</html>

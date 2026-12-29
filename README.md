@@ -21,6 +21,7 @@ ordered. The board gives each idea its numbers and a place to go. Every picture 
 from the numbers in this repository: forty-two animations (MP4 for a slide, GIF for a page, PNG still) and forty
 still slides (PNG and SVG). [All of them in the order of a talk, and three short
 routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
+To show them from a laptop, clone this repository and open `docs/tutorials/talk.html` in a browser: full screen, with the arrow keys.
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
 |---|---|---|
