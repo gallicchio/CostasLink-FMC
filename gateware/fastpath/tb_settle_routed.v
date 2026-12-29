@@ -2,7 +2,7 @@
 // Writes every change of the twelve answers. settle_routed.py runs it and judges.
 `timescale 1ps/1ps
 module tb;
-    reg  [7:0] w = 8'h33;
+    reg  [7:0] w = 8'h00;
     wire [7:0] tp, tn;
     wire [3:0] trig;
     fastpath_settle dut (

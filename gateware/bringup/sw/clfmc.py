@@ -984,6 +984,82 @@ class Module:
         """The nine lines for a point i + jq, in steps: IW1, IW2, QW1 and QW2 watch the negative legs and are high below their edges."""
         return sum(1 << LINE[n] for n, e in EDGE.items() if ((q if n[0] == "Q" else i) > e) != (n in ("IW1", "IW2", "QW1", "QW2")))
 
+    BELOW = ("IW1", "IW2", "QW1", "QW2")                                          # they watch the negative legs: high below their edges
+
+    def ring(self, line, hi, lo, plain=True, gates=1):
+        """The clockless table answers by one comparator alone: `hi` on the pairs while the arm is below its edge, `lo` while it is above. The card hears itself, so the loop
+        rings. Returns half its period in ns: the way once round, the mean of a rising and a falling edge. The carrier loop holds still meanwhile, some 0.6 ms.
+        With plain=False the settling chain is in the way (gateware/fastpath/settle.v), and hi is what goes out while nothing has arrived."""
+        k = LINE[line]
+        if plain:
+            rows = ["w 104 %x" % ((hi if (w >> k & 1) == (line in self.BELOW) else lo) << 8 | w) for w in range(256)]
+        else:
+            rows = ["w 104 %x" % ((hi if w == 0 else lo) << 8 | w) for w in range(256)]
+        if set(self.l.asks(rows)) != {"ok"}:
+            raise Fault("the table does not take its entries")
+        go = 1 << 32 - gates | 2 * bool(plain) | 1
+        a = self.l.asks(["w 108 %x" % k, "w a0 3", "w 100 %x" % go, "s 600", "r 110 1", "r 10c 1", "w 100 0", "w 70 3f", "w a0 1"])
+        self.wait(25)
+        if [x for j, x in enumerate(a) if j not in (4, 5)] != ["ok"] * 7:
+            raise Fault("the ring's nine lines were answered with %r" % a)
+        n, turns = int(a[4], 16), int(a[5], 16)
+        if n & 15 < 3 or turns < 20:
+            raise Fault("no ring with %s: %d turns in %d gates. Look at: what the comparator watches, the level at it, TX_ENABLE (the watchdog)" % (line, turns, n & 15))
+        return (1 << (n >> 8 & 15)) * 1e6 / self.khz / turns / 2
+
+    def turnaround(self, r, ns=None, plug=None):
+        """How long the card takes from a wave at RX IN to its answer at TX OUT, with no other instrument: the answer goes back into the receiver, the table says "low" to high and "high" to low,
+        and half the ring's period is the turnaround plus the way from TX to RX (sim/concept/ring.py: true to 2 ps; one reading is good to 2). After windows(), its loop still closed. r: what it gave.
+        ns: the delay of a cable with 40 dB of pads that then takes the load's place, for the way from jack to jack. Without it the way is the self-test's, on the card."""
+        if self.rd(0x100) >> 16 == 0xDEAD:
+            raise Fault("this bitstream has no clockless table (clfmc_core.v, FAST)")
+        if ns is not None:
+            self.loop_off()
+            self.attenuator("rx", 31.75)
+            plug("cable TXOUT RXIN 40")
+            self.apart()                                                          # the self-test's own way closed: what comes now comes over the cable
+            self.vcxo(32768)
+            for db in (25.0, 20.0, 15.0, 10.0, 5.0, 0.0):
+                self.attenuator("rx", db)
+                self.wait(2)
+                if self.beat()[1] > 0.2:
+                    break
+            r = self.lock(self.beat()[0])
+        self.say("once round the card, by the clockless table")
+        full = r["level"]
+
+        def edges(at):                                                            # every window's edge of one axis at the same place, in parts of a full I
+            self.quiet_bus(lambda: self.codes({n: self.turns[n][0] + self.turns[n][1] * at * full for n in LINES[:9]}), TH_MS)
+        edges(0.0)
+        by = {n: self.ring(n, *((0xFF, 0x0F) if n[0] == "Q" else (0x3F, 0x30))) for n in LINES[:8]}
+        mean = sum(by.values()) / 8
+        self.step("each comparator, all four pairs of its axis", " ".join("%s %.3f" % x for x in by.items()) + " ns", "each 9 to 20, all within 0.35 of %.2f" % mean,
+                  9 < mean < 20 and max(abs(x - mean) for x in by.values()) < 0.35, "one that is late: its threshold's filter, its pair to the connector. All late: the arms' 0.5 pF across the feedback, the drive network")
+        edges(0.25)                                                               # one pair alone moves a quarter each way; with two of the others up and one down that is 0 to a half
+        pair = {}
+        for ax, n in (("I", "IW3"), ("Q", "QW3")):
+            for j in range(4):
+                others = [k for k in range(4) if k != j]
+                low = 1 << others[0] | 1 << others[1]
+                a, b = low | 1 << j, low
+                pair["TX%s%d" % (ax, j)] = self.ring(n, *((a << 4 | 15, b << 4 | 15) if ax == "Q" else (3 << 4 | a, 3 << 4 | b)))
+        mean_p = sum(pair.values()) / 8
+        self.step("each transmit pair alone", " ".join("%s %.3f" % x for x in pair.items()) + " ns", "all within 0.25 of %.2f" % mean_p, max(abs(x - mean_p) for x in pair.values()) < 0.25,
+                  "the pair that is late: its resistors at the drive network, its two lines from the connector. Codes that move several pairs then pass through a wrong level")
+        # the settling chain, by the same ring: the idle answers with a message, the message with the idle, on the 5 x 5 grid's windows with half of full a step
+        self.quiet_bus(lambda: self.codes(self.at(full / 2)), TH_MS)
+        t = {g: 2 * self.ring("QW3", 0x77, 0x37, plain=False, gates=g) for g in (1, 9, 17, 24)}
+        gate = (t[24] - t[1]) / 23
+        self.step("the settling chain: 8, 16 and 23 gates more", " ".join("%.2f" % (t[g] - t[1]) for g in (9, 17, 24)) + " ns, %.3f a gate" % gate, "0.10 to 0.40 a gate", 0.10 < gate < 0.40,
+                  "settle.v: the idle's window (all eight lines low at I = 1, Q = 0)")
+        self.took = dict(comparators=by, pairs=pair, gate=gate, settle={g: x - t[1] for g, x in t.items()})
+        if ns is None:
+            self.say("  once round %.2f ns, over the self-test's way. From jack to jack: the same with a cable, `turnaround NS`" % mean)
+        else:
+            self.took["turnaround"] = mean - ns
+            self.step("RX jack to TX jack", "%.2f ns" % (mean - ns), "9.9 to 15.1 (computed: 11.9)", 9.0 < mean - ns < 15.6, "the cable's delay, %.2f ns, was given by hand" % ns)
+        return self.took
+
     def analog_loop(self, r):
         """Rev A's way: U635 integrates Q and holds the VCXO. It starts from 2.4 V, so the transmitter is moved to where the VCXO then is."""
         self.loop_off()
@@ -1380,9 +1456,9 @@ def main():
     ap.add_argument("--host"), ap.add_argument("--base", default="43C00000"), ap.add_argument("--bus", default="pins", help="pins, or mux:ADDR:CHANNEL")
     ap.add_argument("--vadj", type=float, default=2.5), ap.add_argument("--jack", action="store_true", help="12 V comes from the DC jack")
     ap.add_argument("--sim", metavar="FOLDER"), ap.add_argument("--load", action="store_true", help="TX OUT stands in a 50 ohm load")
-    ap.add_argument("what", choices=("check", "selftest", "windows", "acceptance", "telemetry", "fan", "feed", "cable", "refin")), ap.add_argument("arg", nargs="*")
+    ap.add_argument("what", choices=("check", "selftest", "windows", "turnaround", "acceptance", "telemetry", "fan", "feed", "cable", "refin")), ap.add_argument("arg", nargs="*")
     a = ap.parse_args()
-    if a.what in ("selftest", "windows", "acceptance", "cable") and not a.load:
+    if a.what in ("selftest", "windows", "turnaround", "acceptance", "cable") and not a.load:
         ap.error("%s raises TX_ENABLE. Put 50 ohm on TX OUT, no antenna, and say --load" % a.what)
     t0 = time.time()
     try:
@@ -1400,6 +1476,8 @@ def main():
             getattr(m, a.what)()
         elif a.what == "windows":
             m.windows(m.selftest(), a.arg[0] if a.arg else None)
+        elif a.what == "turnaround":
+            m.turnaround(m.windows(m.selftest()), float(a.arg[0]) if a.arg else None, (lambda s: link.ask("! " + s)) if a.sim else (lambda s: input("    %s, then Enter " % s)))
         elif a.what == "acceptance":
             m.acceptance((lambda s: link.ask("! " + s)) if a.sim else (lambda s: input("    %s, then Enter " % s)), "jack" if a.jack else "carrier")
         else:

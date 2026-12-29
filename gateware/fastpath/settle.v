@@ -4,8 +4,11 @@
 // to a far point of the 5 x 5 grid the signal crosses other points' windows, so for up to 0.85 ns the pattern is a
 // wrong one. This module lets the table's answer out only when the signal has been away from the idle for a set time.
 //
-//   away   one of the four thresholds round the idle is crossed. They are the idle's own window: IW2 (I over 0.5
-//          steps), IW3 (I over 1.5), QW2 (Q over -0.5), QW3 (Q over 0.5); at the idle, I = 1 and Q = 0, they read 1 0 1 0.
+//   away   one of the four thresholds round the idle is crossed. They are the idle's own window, as the card's lines have it: IW2 and QW2
+//          watch the arms' negative legs and are high BELOW their edges (I under 0.5 steps, Q under -0.5), IW3 and QW3 are high above theirs
+//          (I over 1.5, Q over 0.5). At the idle, I = 1 and Q = 0, all eight lines of the card are low, and any that rises is news.
+//          (Until 2026-12-29 this file took IW2 and QW2 for high above, as if all eight watched positive legs: `away` would have stood high
+//          for ever on a card. The bring-up core's model of the board, made from KiCad's netlist, showed it.)
 //   x      a chain of N gates. `away` enters at the stage whose `start` bit is 1 and runs down from there, so N - k
 //          gates delay it for start[k]. Every gate also needs `away` itself: when the signal comes back, or when it was
 //          only a peak of noise, the whole chain clears at once and is ready again.
@@ -40,8 +43,8 @@ module settle #(parameter N = 24, W = 12) (
     wire any = |x[N:1];
     (* dont_touch = "true" *) wire hold;
     (* dont_touch = "true" *) LUT4 #(.INIT(16'hEA00)) u_hold (.O(hold), .I0(x[N]), .I1(any), .I2(hold), .I3(ring));       // ring & (go | any & hold)
-    // ring ? !hold : !(i_lo & !i_hi & q_lo & !q_hi)
-    (* dont_touch = "true" *) LUT6 #(.INIT(64'h0000FFDFFFFFFFDF)) u_away (.O(away), .I0(i_lo), .I1(i_hi), .I2(q_lo), .I3(q_hi), .I4(ring), .I5(hold));
+    // ring ? !hold : i_lo | i_hi | q_lo | q_hi
+    (* dont_touch = "true" *) LUT6 #(.INIT(64'h0000FFFEFFFFFFFE)) u_away (.O(away), .I0(i_lo), .I1(i_hi), .I2(q_lo), .I3(q_hi), .I4(ring), .I5(hold));
     genvar k;
     generate
         for (k = 0; k < N; k = k + 1) begin : st     // away & (start | the stage before)

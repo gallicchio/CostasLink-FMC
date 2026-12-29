@@ -8,6 +8,8 @@
     run_chip.py keep                                    the last run's numbers and waveforms into measured.json, beside this file
     run_chip.py --host petalinux@BOARD back             loads the keeper's own bitstream again, if it is the file that preflight saw
 
+With --memory: the build whose table software fills (build.tcl's "memory", all in build/chip_mem); it is loaded first, and three things more are looked at. Its numbers: measured_memory.json.
+
 The rules for that board and what the helper on it does: gateware/timing/nocard/BOARD_TEST.md. This design drives four pins of the memory chip that Linux does not use, as that test does, and nothing on a connector. ZCU_SUDO: the board's sudo password, from the
 environment only; ZCU_KEY: the login's key file. Times here are from the sequencer's step, as the scope sees them; the edge of the comparator IW2 itself is the zero."""
 import argparse
@@ -28,10 +30,12 @@ sys.path.insert(0, os.path.join(ROOT, "gateware", "timing", "nocard"))
 import run_timing as RT                                                 # noqa: E402
 from timing import Fault, Link                                          # noqa: E402
 
+if "--memory" in sys.argv:
+    OUT = os.path.join(ROOT, "build", "chip_mem")
 RT.OUT, RT.FOUND = OUT, os.path.join(OUT, "board_found.json")
 STEP, TICK, N = 2000.0 / 168, 4000.0, 24                                # ps: the moved clocks' step, a step of the sequencers; the chain's gates
 TURN = 336                                                              # clock steps in 4 ns
-IDLE, IW2 = 0x33, 0x02
+IDLE, IW2 = 0x00, 0x02
 NETS = {"iw2": 0, "go": 1, "y0": 2, "y1": 3, "y2": 4, "y3": 5, "mute": 6, "ruler": 7}
 T = [int(x, 16) for x in re.findall(r"256'h([0-9A-F]{64})", open(os.path.join(HERE, "chip_core.v")).read())][::-1]
 bit = lambda j, p: T[j] >> p & 1                                        # noqa: E731  what output j says to a pattern
@@ -97,7 +101,7 @@ class Scope:
         for c, g in zip(cmds, got):
             if c == "r 10" and int(g, 16) & 3:
                 raise Fault("the scope was read before it was ready")
-            if c.startswith("r 4"):
+            if c[:2] == "r " and c != "r 10":
                 rows.append([int(x, 16) for x in g.split()])
         w = np.array(rows, dtype=np.int64).reshape(len(ph), hi - lo + 1, 4)
         cnt = np.stack([w & 0xFFFF, w >> 16], -1).reshape(len(ph), hi - lo + 1, 8) / float(1 << self.k)
@@ -139,15 +143,67 @@ def fit(n, t):
     return float(k), float(c), float(np.std(np.asarray(t) - k * np.asarray(n) - c))
 
 
+def table(s, res, say):
+    """A table that software fills: empty, filled, filled with another, and written while it is read"""
+    word = lambda p, turn=0: sum(bit((j + turn) % 8, p) << j for j in range(8))      # noqa: E731
+    fill = lambda f: s.asks(["w %x %x" % (0x800 + 4 * p, f(p)) for p in range(256)])  # noqa: E731
+
+    def says(f):
+        """how many of the 4 x 256 entries that the scope can see are right, at the best of eight moments of a step"""
+        seen = []
+        for q in range(4):
+            s.play([64 * q + i for i in range(64)])
+            seen.append(np.concatenate([np.stack([s.wave(a, a + 31, TURN // 8)[1]["y%d" % j].reshape(32, -1) for j in range(4)], -1) for a in (0, 32)]))
+        want = np.array([[[f(64 * q + i) >> j & 1 for j in range(4)] for i in range(64)] for q in range(4)])
+        return max(int((np.roll(np.stack(seen)[:, :, m], -late, axis=1) == want).sum()) for m in range(seen[0].shape[1]) for late in range(4))
+
+    s.set(0)
+    empty = says(lambda p: 0)
+    got = [empty if empty == 1024 else None]                             # not empty: an earlier run has filled it, and only a fresh load empties it
+    for turn in (4, 0):                                                  # outputs 4 to 7 of the table are seen on the first four nets once, too
+        fill(lambda p: word(p, turn))
+        got.append(says(lambda p: word(p, turn)))
+    res["filled"] = dict(entries=1024, empty_right=got[0], first_right=got[1], second_right=got[2])
+    say("1b a table that software fills: %s; of 1024 entries %d right when filled, %d when filled with another" % ("empty at first" if got[0] else "filled by an earlier run", *got[1:]))
+    # written while it is read: one pattern stands, and all others are turned over and back
+    p, k = 0x37, 4 if s.sim else 11
+    s.play([p] * 64)
+    moved = {}
+    for own in (False, True):
+        others = [p] if own else [x for x in range(256) if x != p]
+        n, bad, at = 0, 0, 0
+        for ph in range(0, TURN, 56 if s.sim else 3):
+            w = []
+            for _ in range(4 if s.sim else 29):
+                x = others[at % len(others)]
+                w += ["w %x %x" % (0x800 + 4 * x, word(x) ^ 0xFF), "w %x %x" % (0x800 + 4 * x, word(x))]
+                at += 1
+            cmds = s.moves("s", ph) + ["w 1c %x" % k] + w + (["s 1"] * 8 if s.sim else ["s 700"]) + ["r 10"] + ["r %x 64" % a for a in (0x400, 0x500, 0x600, 0x700)]
+            got = s.asks(cmds)
+            if int(got[-5], 16) & 3:
+                raise Fault("the scope was read before it was ready")
+            v = np.array([int(x, 16) for g in got[-4:] for x in g.split()]).reshape(64, 4)
+            for j, c in enumerate((v[:, 1] & 0xFFFF, v[:, 1] >> 16, v[:, 2] & 0xFFFF, v[:, 2] >> 16)):
+                bad += int((c if bit(j, p) == 0 else (1 << k) - c).sum())
+            n += len(w)
+        moved["its own entry" if own else "the others"] = dict(writes=n, looks_that_saw_it=bad)
+    s.move("s", 0)
+    res["written_while_read"] = moved
+    say("1c one entry stands and is read: %d writes to the others moved it in %d looks; %d to itself in %d" % (*moved["the others"].values(), *moved["its own entry"].values()))
+
+
 def steps(s, res):
     say = lambda *a: print(*a, flush=True)                              # noqa: E731
     name = s.rd(0, 2)
     st = s.rd(0x10)[0]
-    if name != [0x54494D45, 0x5345544C] or st >> 2 != 7 or st & 3:
+    if name[0] != 0x54494D45 or name[1] not in (0x5345544C, 0x5345544D) or (name[1] == 0x5345544D) != ("--memory" in sys.argv) or st >> 2 != 7 or st & 3:
         raise Fault("not this design, or a clock is not locked: %s %x" % (name, st))
     s.at = {w: (lambda v: v - (1 << 32) if v >> 31 else v)(s.rd(a)[0]) for w, a in (("s", 0x14), ("b", 0x18))}
     s.move("s", 0), s.move("b", 0)
     say("1  the design answers, three MMCMs locked, both moved clocks at their start")
+
+    if name[1] == 0x5345544D:
+        table(s, res, say)
 
     # 2: the comparator's net itself, the ruler, and the plain table
     pats = {}
@@ -259,8 +315,13 @@ def steps(s, res):
 
     # 6b: away, back at the idle for a moment, away again. The chain waits longer than either half, so it may answer only if the moment did not clear all of it
     n = N
-    if up[-1] > 4060:                                                   # one half alone, 4 ns, does not get through
-        s.set(n)
+    s.set(n)
+    s.play([IDLE ^ 4 if i == 10 else IDLE for i in range(64)])
+    alone = float(s.wave(9, 16, 6 if s.sim else 3)[1]["go"].max())
+    if alone > 0.004:                                                   # the chain is shorter from this comparator than from IW2
+        res["break_that_clears_ps"] = "not asked: 4 ns alone get through %d gates" % n
+        say("6b not asked: 4 ns away from the idle get through all %d gates here" % n)
+    elif up[-1] > 4060:                                                 # one half alone, 4 ns, does not get through
         s.play([IDLE ^ 4 if i == 10 else IDLE for i in range(64)], [4 if i == 11 else 0 for i in range(64)])
         cleared = []
         for D in list(range(20, 301, 20)) + list(range(350, 1501, 50)):
@@ -354,7 +415,7 @@ def against(res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sim", action="store_true"), ap.add_argument("--host"), ap.add_argument("what", nargs="?", default="run", choices=("preflight", "load", "run", "back", "keep"))
+    ap.add_argument("--sim", action="store_true"), ap.add_argument("--memory", action="store_true"), ap.add_argument("--host"), ap.add_argument("what", nargs="?", default="run", choices=("preflight", "load", "run", "back", "keep"))
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     if a.what == "keep":
@@ -364,11 +425,11 @@ def main():
         against(res)
         res["what"] = "measured on a ZCU102 (XCZU9EG-2) at about 30 C by gateware/fastpath/chip/run_chip.py"
         res["waves"] = {k: (np.round(w[k][use], 1 if k == "t_ps" else 4).tolist() if w[k].ndim else int(w[k])) for k in w.files}
-        json.dump(res, open(os.path.join(HERE, "measured.json"), "w"), indent=1)
-        print("measured.json:", last, res["when"], int(use.sum()), "points a net")
+        json.dump(res, open(os.path.join(HERE, "measured_memory.json" if a.memory else "measured.json"), "w"), indent=1)
+        print("kept:", last, res["when"], int(use.sum()), "points a net")
         return 0
     if a.sim:
-        subprocess.run([shutil.which("iverilog"), "-g2012", "-s", "tb", "-o", os.path.join(OUT, "tb"), "tb_chip.v", "chip_core.v", "../settle.v", "../quiet.v", "../../bringup/rtl/axil_regs.v"], cwd=HERE, check=True)
+        subprocess.run([shutil.which("iverilog"), "-g2012", "-s", "tb", "-Ptb.MEM=%d" % a.memory, "-o", os.path.join(OUT, "tb"), "tb_chip.v", "chip_core.v", "../settle.v", "../quiet.v", "../answers.v", "../../bringup/rtl/axil_regs.v"], cwd=HERE, check=True)
         link = Link([shutil.which("vvp"), "-n", os.path.join(OUT, "tb")])
         res = steps(Scope(link, True), {})
         link.close()

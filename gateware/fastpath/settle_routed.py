@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import settle_check as S                                                # noqa: E402
 
 BIN = os.path.expanduser("~/Downloads/Xilinx/Vivado/2022.1/bin/")
-IDLE = 0x33
+IDLE = 0x00
 
 
 def tables():

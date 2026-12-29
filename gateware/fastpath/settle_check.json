@@ -6,22 +6,22 @@
   "5x5 at 25 dB": {
    "0": {
     "messages": 1440,
-    "right": 738,
-    "another_pattern": 702,
+    "right": 715,
+    "another_pattern": 725,
     "nothing": 0,
-    "answered_twice": 6,
+    "answered_twice": 1,
     "first_edge_to_answer_ns": [
      0.6,
-     0.7,
-     1.29
+     0.69,
+     1.3
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 1440,
-    "right": 475,
-    "another_pattern": 563,
-    "nothing": 402,
+    "right": 474,
+    "another_pattern": 597,
+    "nothing": 369,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
@@ -32,9 +32,9 @@
    },
    "7": {
     "messages": 1440,
-    "right": 924,
-    "another_pattern": 354,
-    "nothing": 162,
+    "right": 822,
+    "another_pattern": 428,
+    "nothing": 190,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.35,
@@ -99,22 +99,22 @@
   "5x5 at 38 dB": {
    "0": {
     "messages": 1440,
-    "right": 952,
-    "another_pattern": 488,
+    "right": 887,
+    "another_pattern": 553,
     "nothing": 0,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      0.6,
-     0.74,
-     1.22
+     0.72,
+     1.23
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 1440,
     "right": 480,
-    "another_pattern": 484,
-    "nothing": 476,
+    "another_pattern": 520,
+    "nothing": 440,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
@@ -125,9 +125,9 @@
    },
    "7": {
     "messages": 1440,
-    "right": 1069,
-    "another_pattern": 281,
-    "nothing": 90,
+    "right": 705,
+    "another_pattern": 433,
+    "nothing": 302,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.35,
@@ -192,22 +192,22 @@
   "3x3 at 25 dB": {
    "0": {
     "messages": 480,
-    "right": 477,
-    "another_pattern": 3,
+    "right": 479,
+    "another_pattern": 1,
     "nothing": 0,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      0.6,
      0.6,
-     0.91
+     0.93
     ],
     "settled_for_ns": null
    },
    "5": {
     "messages": 480,
-    "right": 472,
-    "another_pattern": 2,
-    "nothing": 6,
+    "right": 470,
+    "another_pattern": 1,
+    "nothing": 9,
     "answered_twice": 0,
     "first_edge_to_answer_ns": [
      1.05,
@@ -307,15 +307,15 @@
    "ns_late": 9.0,
    "without_quiet": {
     "messages": 128,
-    "right": 127,
-    "another_pattern": 1,
+    "right": 128,
+    "another_pattern": 0,
     "nothing": 0,
     "answered_twice": 0
    },
    "with_quiet": {
     "messages": 128,
-    "right": 127,
-    "another_pattern": 1,
+    "right": 128,
+    "another_pattern": 0,
     "nothing": 0,
     "answered_twice": 0
    }
@@ -326,15 +326,15 @@
    "ns_late": 4.0,
    "without_quiet": {
     "messages": 128,
-    "right": 96,
-    "another_pattern": 32,
+    "right": 97,
+    "another_pattern": 31,
     "nothing": 0,
     "answered_twice": 16
    },
    "with_quiet": {
     "messages": 128,
-    "right": 96,
-    "another_pattern": 32,
+    "right": 97,
+    "another_pattern": 31,
     "nothing": 0,
     "answered_twice": 0
    }

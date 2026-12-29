@@ -30,7 +30,8 @@
 //   0BC r   mean of I, Q over the last microsecond (signed 16 each)    0C0 r   writes of the loop
 //   0C4 r   gates of the clock counters that have passed
 `default_nettype none
-module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CAP_AW = 12, MIN_HALF = 10) (
+//   100 to 110  the clockless answer, only where the top asks for it with FAST: fast_answer.v. Elsewhere they read DEAD0100 to DEAD0110
+module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CAP_AW = 12, MIN_HALF = 10, FAST = 0) (      // FAST: 0 none, 1 UltraScale+, 7 7-series
     input  wire        clk, rstn,
     input  wire        wr_en, rd_en,
     input  wire        rd_done,
@@ -49,7 +50,7 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     // the fast ones
     input  wire [15:0] line,                // IN6..IN0, SGN_I, QW4..1, IW4..1
     output wire [5:0]  out,
-    output reg  [3:0]  txi = 4'b0011, txq = 4'b0011,
+    output wire [3:0]  txi, txq,
     input  wire        ref_clk, adc_dco,
     input  wire [7:0]  adc_r, adc_f         // the ADC's bus as taken on DCO's rise and on its fall, both in adc_dco's domain
 );
@@ -126,7 +127,8 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
             if (clr) rise[k] <= 32'd0; else if (ls[k] && !ld[k]) rise[k] <= rise[k] + 32'd1;
         end
     end
-    // ---- the transmit pairs: standing patterns, or two that alternate
+    // ---- the transmit pairs: standing patterns, two that alternate, or what the clockless table answers
+    reg [7:0] txr = 8'h33;
     reg [31:0] tpat = 32'h0000_3333, tper = 32'd100, tcnt = 32'd0; reg tsel = 1'b0;
     always @(posedge clk) begin
         if (w && wa == 16'h070) tpat <= wr_data;
@@ -134,8 +136,15 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         if (!tpat[16]) begin tcnt <= 32'd0; tsel <= 1'b0; end
         else if (tcnt >= tper) begin tcnt <= 32'd1; tsel <= ~tsel; end
         else tcnt <= tcnt + 32'd1;
-        {txq, txi} <= tsel ? tpat[15:8] : tpat[7:0];
+        txr <= tsel ? tpat[15:8] : tpat[7:0];
     end
+    wire [31:0] fa_ctl, fa_now, fa_sel, fa_count, fa_gates;
+    generate if (FAST != 0) begin : fa
+        fast_answer #(.SEVEN(FAST == 7)) u (.clk(clk), .rstn(rstn), .allow(tx_q), .w(w), .wa(wa), .wd(wr_data), .line(line), .pat(txr), .tx({txq, txi}),
+            .ctl(fa_ctl), .now(fa_now), .sel(fa_sel), .count(fa_count), .gates(fa_gates));
+    end else begin : no
+        assign {txq, txi} = txr, fa_ctl = 32'hDEAD_0100, fa_now = 32'hDEAD_0104, fa_sel = 32'hDEAD_0108, fa_count = 32'hDEAD_010C, fa_gates = 32'hDEAD_0110;
+    end endgenerate
     // ---- the outputs' pulses, only while the transmitter is allowed
     reg [31:0] pwid = 32'd100, pper = 32'd1000, pnum = 32'd1, pcnt = 32'd0, pleft = 32'd0; reg [5:0] pmask = 6'd0, pout = 6'd0;
     assign out = pout;
@@ -250,6 +259,11 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
             16'h0BC: r0 <= lp_mean;
             16'h0C0: r0 <= lp_writes;
             16'h0C4: r0 <= gates;
+            16'h100: r0 <= fa_ctl;
+            16'h104: r0 <= fa_now;
+            16'h108: r0 <= fa_sel;
+            16'h10C: r0 <= fa_count;
+            16'h110: r0 <= fa_gates;
             default: r0 <= 32'hDEAD_0000 | {16'd0, rd_addr};
         endcase
         rd_data <= r0;

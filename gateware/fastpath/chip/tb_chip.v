@@ -22,9 +22,12 @@ module LUT6 #(parameter [63:0] INIT = 0) (output wire O, input wire I0, I1, I2, 
     wire [31:0] a = I5 ? INIT[63:32] : INIT[31:0]; wire [15:0] b = I4 ? a[31:16] : a[15:0]; wire [7:0] c = I3 ? b[15:8] : b[7:0];
     wire [3:0] d = I2 ? c[7:4] : c[3:0]; wire [1:0] e = I1 ? d[3:2] : d[1:0]; assign #(tb.GATE) O = I0 ? e[1] : e[0];
 endmodule
+module RAM256X1D #(parameter [255:0] INIT = 0) (output wire DPO, SPO, input wire [7:0] A, DPRA, input wire D, WCLK, WE);
+    reg [255:0] m = INIT; always @(posedge WCLK) if (WE) m[A] <= D; assign #(tb.GATE) DPO = m[DPRA]; assign #(tb.GATE) SPO = m[A];
+endmodule
 module BUFG (input wire I, output wire O); assign O = I; endmodule
 module tb;
-    parameter SKEW = 400; parameter real GATE = 130, WALK = 300; localparam real STEP = 2000.0 / 168;
+    parameter SKEW = 400, MEM = 0; parameter real GATE = 130, WALK = 300; localparam real STEP = 2000.0 / 168;
     reg bclk = 0, clk = 0, clkb = 0, clks = 0, rstn = 0; reg [2:0] locked = 0;
     always #5000 bclk = ~bclk;
     always #2000 clk = ~clk;
@@ -35,7 +38,7 @@ module tb;
         if (w) late_b = late_b + (u ? STEP : -STEP); else late_s = late_s + (u ? STEP : -STEP); #1 ps_done[w] = 1; @(posedge bclk) #1 ps_done = 0; end
     wire [1:0] pad_o, pad_i; assign #(1500) pad_i = pad_o;
     reg [15:0] aa = 0; reg [31:0] wd = 0; reg awv = 0, wv = 0, arv = 0; wire awr, wr, bv, arr, rv; wire [31:0] rdata;
-    chip_core #(.RB(10)) dut (.bclk(bclk), .rstn(rstn), .awaddr(aa), .araddr(aa), .awvalid(awv), .wvalid(wv), .bready(1'b1), .arvalid(arv), .rready(1'b1), .wdata(wd), .awready(awr), .wready(wr),
+    chip_core #(.RB(10), .MEM(MEM)) dut (.bclk(bclk), .rstn(rstn), .awaddr(aa), .araddr(aa), .awvalid(awv), .wvalid(wv), .bready(1'b1), .arvalid(arv), .rready(1'b1), .wdata(wd), .awready(awr), .wready(wr),
         .bvalid(bv), .arready(arr), .rvalid(rv), .bresp(), .rresp(), .rdata(rdata), .clk(clk), .clkb(clkb), .clks(clks), .locked(locked), .ps_en(ps_en), .ps_up(ps_up), .ps_done(ps_done), .pad_o(pad_o), .pad_i(pad_i));
     task put(input [15:0] a, input [31:0] v); begin @(posedge bclk) #1 aa = a; wd = v; awv = 1; wv = 1; @(posedge bclk); while (!awr) @(posedge bclk); #1 awv = 0; wv = 0; while (!bv) @(posedge bclk); @(posedge bclk); end endtask
     task get(input [15:0] a, output [31:0] v); begin @(posedge bclk) #1 aa = a; arv = 1; @(posedge bclk); while (!arr) @(posedge bclk); #1 arv = 0; while (!rv) @(posedge bclk); v = rdata; @(posedge bclk); end endtask

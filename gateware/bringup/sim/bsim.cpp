@@ -3,7 +3,9 @@
 // It reads commands on its standard input. A line goes to the board program as sw/clfmc.py would send it over ssh; a line that begins with "!" is the simulator's:
 //   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), air_db (the transmitter in the own receiver past every switch, through the pours and the air), howl_dbm (at the receive detector: the receiver's own amplifiers oscillate), ref_in (Hz at REF IN),
 //                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, si_at (the station oscillator's address), tr_cable (1: TX OUT on the T/R switch's TX jack; 2: its RX jack on RX IN as well), tx_path (the transmitter's phase against the comb, rad), kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
+//                        loop_ns: once round the card for a clockless answer; gate_ns: each gate of its settling chain; slow_tx0 to 7, slow_cmp0 to 7: ns more by that pair, by that comparator
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
+//   ! cable TXOUT RXIN dB  a cable with a pad in place of the load; its delay goes into loop_ns
 //   ! cable REFOUT REFIN  the same between those two ("cable none REFIN": pulled)
 //   ! v NET              a net's voltage                                  ! run US              time passes and nobody feeds the watchdog
 //   ! get NAME           tx_hz tx_dbm lo_hz vcxo_hz beat_hz att_tx att_rx code writes time theta tx_on pa tr (1: the T/R switch at transmit) tone_ant (1: the tone goes to the ANT jack) cal (volts at CAL_ON) ref_tx ref_rx ref_out st_hz gbt tone_hz
@@ -48,6 +50,9 @@ static void jacks() {                                                   // a vol
     }
     b.solve_jacks();
 }
+// The clockless answer (rtl/fast_answer.v): while it is on, a line of a window comparator moves only so long after the pairs that made it move: once round the card, without the clock.
+// loop_ns: from the pairs over the air path or a cable to the FPGA's pins and through it, back to the pairs. slow_tx, slow_cmp: more for one pair, one comparator (a fault, a longer track).
+static double loop_ns = 13.0, slow_tx[8], slow_cmp[8], gate_ns = 0.18, edge_s = 0; struct Due { double t; int to; }; static std::vector<Due> due[8]; static uint32_t pairs_ = 0x33;
 static uint32_t seen = ~0u; static int seen_i2c = -1;
 static void lines(bool force = false) {                                 // the connector's lines, when one moved
     uint32_t w = (uint32_t)(v->spi_sclk | v->spi_mosi << 1 | v->spi_mosi_oe << 2 | v->cs_strobe << 3 | v->tx_on << 4 | v->tx_enable << 5 | v->out << 6 | v->txi << 12 | v->txq << 16 | v->cal_on << 20 | v->cal_oe << 21 | v->st_low << 22);
@@ -63,7 +68,7 @@ static void lines(bool force = false) {                                 // the c
         b.settle();
         static const char *watch = getenv("BSIM_WATCH");                // nets to print at every change of the lines, by name, with commas
         if (watch) { fprintf(stderr, "%.2f us", now_s * 1e6); std::stringstream ss(watch); std::string x; while (std::getline(ss, x, ',')) fprintf(stderr, " %s=%.2f", x.c_str(), b.volts(b.net(x))); fprintf(stderr, "\n"); }
-        if (d >> 4) { b.slow_parts(); jacks(); b.comparators(); }
+        if (d >> 4) { b.slow_parts(); jacks(); if (v->fast_on) b.baseband(0); b.comparators(); }      // a clockless answer finds the arms where the pairs have put them; else they follow the converter's clock
     }
     double m = b.level(miso.p);
     v->spi_miso = !std::isnan(m) && m > 0.5 * b.aadj; v->spi_mosi_in = b.v_at(mosi.p) > 0.5 * b.aadj;
@@ -73,7 +78,25 @@ static void lines(bool force = false) {                                 // the c
     v->st_in = (uint8_t)((b.v_at(stc.p) > 0.5 * b.aadj && b.aadj > 1) | (b.v_at(std_.p) > 0.5 * b.aadj && b.aadj > 1) << 1);      // the strap, and the bus's lines
     uint16_t l = 0;
     for (int k = 0; k < 16; k++) if (line_pin[k].p >= 0) l |= (uint16_t)(b.pair_in(line_pin[k].p, line_pin[k].n) << k);
-    v->line = l;
+    uint32_t tx = (uint32_t)(v->txi | v->txq << 4), moved = tx ^ pairs_; pairs_ = tx;
+    if (!v->fast_on) { for (auto &q : due) q.clear(); edge_s = now_s; v->line = l; return; }
+    double late = 0; int n = 0; for (int k = 0; k < 8; k++) if (moved >> k & 1) { late += slow_tx[k]; n++; }
+    if (n && (v->line & 0x66)) late += n * v->fast_gates * gate_ns;     // an answer to something other than the idle waits for the settling chain
+    if (n) late /= n;                                                   // of several pairs in one edge each moves the level by its part
+    for (int k = 0; k < 8; k++) {
+        int will = due[k].empty() ? v->line >> k & 1 : due[k].back().to;
+        if ((l >> k & 1) != will) due[k].push_back({edge_s + (loop_ns + late + slow_cmp[k]) * 1e-9, l >> k & 1});
+    }
+    v->line = (uint16_t)((l & 0xFF00) | (v->line & 0xFF));
+}
+static void round_the_card() {                                          // the edges that arrive before now, each at its own time
+    for (;;) {
+        int k = -1; for (int j = 0; j < 8; j++) if (!due[j].empty() && (k < 0 || due[j].front().t < due[k].front().t)) k = j;
+        if (k < 0 || due[k].front().t > now_s) break;
+        edge_s = due[k].front().t; v->line = (uint16_t)((v->line & ~(1u << k)) | (unsigned)due[k].front().to << k); due[k].erase(due[k].begin());
+        v->eval(); lines();
+    }
+    edge_s = now_s;
 }
 static double ref_hz() {                                                // what the clock buffer U640 passes to REF_CLK
     if (b.V(b.P("U640", "VCC")) < 2 || b.P("U640", "OUTP0") != refc.p || b.P("U640", "OUTN0") != refc.n || b.stuck.count(refc.p) || b.stuck.count(refc.n)) return 0;
@@ -93,6 +116,7 @@ static void tick() {                                                    // one c
     if (v->rvalid && owe_r <= 0) b.note("bus: an answer to a read that nobody made");
     if (bv && !br && !v->bvalid) b.note("bus: a write's answer did not wait");
     if (rv && !rr && (!v->rvalid || v->rdata != rdat)) b.note("bus: a read's answer did not wait");
+    round_the_card();
     lines();
     v->clk = 0; v->eval();
     // the converter and the reference on their own clocks
@@ -185,10 +209,12 @@ int main(int argc, char **argv) {
         if (op == "set") {
             std::map<std::string, double *> m = {{"v12", &b.f12}, {"vaux", &b.faux}, {"v33", &b.f3}, {"vadj", &b.fadj}, {"jack", &b.jack}, {"far_dbm", &b.far_dbm}, {"air_db", &b.air_db}, {"far_hz", &b.far_hz}, {"ref_in", &b.ref_in},
                 {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"st_loss", &b.st_loss}, {"leak_i", &b.leak[0]}, {"leak_q", &b.leak[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"si_at", &b.si_at}, {"tr_cable", &b.tr_cable}, {"tx_path", &b.tx_path}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}, {"howl_dbm", &b.howl_dbm}};
-            if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
+            if (n == "loop_ns") loop_ns = y; else if (n == "gate_ns") gate_ns = y; else if (n.rfind("slow_tx", 0) == 0) slow_tx[atoi(n.c_str() + 7) & 7] = y; else if (n.rfind("slow_cmp", 0) == 0) slow_cmp[atoi(n.c_str() + 8) & 7] = y;
+            else if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }
         else if (op == "cable" && (n == "REFOUT" || x == "REFIN")) { b.ref_loop = n == "REFOUT"; printf("ok\n"); }
+        else if (op == "cable" && n == "TXOUT") { double d = 0; s >> d; b.air_db = -d; printf("ok\n"); }
         else if (op == "cable") { { int k = atoi(x.c_str() + 2); double d = 0; s >> d; pad_[k] = d; jack_v[k] = NAN; cable_[k] = n == "none" ? -1 : atoi(n.c_str() + 3); } printf("ok\n"); }
         else if (op == "v") printf("%.6g\n", b.volts(b.net(n)));
         else if (op == "run") { pass(atof(n.c_str()), false); printf("ok\n"); }

@@ -1,7 +1,7 @@
 // chip_top.v - chip_core.v on a ZCU102. The processor's bus runs on the board's 125 MHz oscillator. The only pins it drives are four of the memory chip U2 on the logic's side, which Linux does
 // not use, as gateware/timing/nocard does (BOARD_TEST.md there): the chip deselected, its clock enable low, and its address lines A0 and A1, on which a signal goes out and comes back in.
 `default_nettype none
-module chip_top (input wire clk125_p, clk125_n, inout wire [1:0] pad, output wire mem_cs_n, mem_cke);
+module chip_top #(parameter MEM = 0) (input wire clk125_p, clk125_n, inout wire [1:0] pad, output wire mem_cs_n, mem_cke);
     assign mem_cs_n = 1'b1; assign mem_cke = 1'b0;
     wire [1:0] pad_o, pad_i; IOBUF u_pad [1:0] (.I(pad_o), .O(pad_i), .T(1'b0), .IO(pad));
     wire c125_i, c125; IBUFDS u_c125 (.I(clk125_p), .IB(clk125_n), .O(c125_i)); BUFG u_c125g (.I(c125_i), .O(c125));
@@ -22,7 +22,7 @@ module chip_top (input wire clk125_p, clk125_n, inout wire [1:0] pad, output wir
         .M_AXI_REG_awaddr(awaddr), .M_AXI_REG_awprot(), .M_AXI_REG_awvalid(awvalid), .M_AXI_REG_awready(awready), .M_AXI_REG_wdata(wdata), .M_AXI_REG_wstrb(), .M_AXI_REG_wvalid(wvalid),
         .M_AXI_REG_wready(wready), .M_AXI_REG_bresp(bresp), .M_AXI_REG_bvalid(bvalid), .M_AXI_REG_bready(bready), .M_AXI_REG_araddr(araddr), .M_AXI_REG_arprot(), .M_AXI_REG_arvalid(arvalid),
         .M_AXI_REG_arready(arready), .M_AXI_REG_rdata(rdata), .M_AXI_REG_rresp(rresp), .M_AXI_REG_rvalid(rvalid), .M_AXI_REG_rready(rready));
-    chip_core u_c (.bclk(bclk), .rstn(rstn), .awaddr(awaddr[15:0]), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
+    chip_core #(.MEM(MEM)) u_c (.bclk(bclk), .rstn(rstn), .awaddr(awaddr[15:0]), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
         .bready(bready), .araddr(araddr[15:0]), .arvalid(arvalid), .arready(arready), .rdata(rdata), .rresp(rresp), .rvalid(rvalid), .rready(rready),
         .clk(clk), .clkb(moved[1]), .clks(moved[0]), .locked(lock), .ps_en(ps_en), .ps_up(ps_up), .ps_done(ps_done), .pad_o(pad_o), .pad_i(pad_i));
 endmodule

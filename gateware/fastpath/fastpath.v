@@ -2,7 +2,7 @@
 // Eight window comparators and two detectors come in as LVDS; a table of the eight windows drives each trigger
 // line (the challenge leg) and, combined with the detectors, each transmit line (the answer leg and the radio's
 // own turnaround). No clock is in any path. The tables are fixed 256-entry functions with no structure, so the
-// tools cannot simplify them: what is timed is what a reloadable table of that size costs.
+// tools cannot simplify them. What a table that software fills costs more: fastpath_link.v, 0.1 to 0.3 ns at the slow corner.
 module fastpath (
     input  wire iw1_p, iw1_n, iw2_p, iw2_n, iw3_p, iw3_n, iw4_p, iw4_n,
     input  wire qw1_p, qw1_n, qw2_p, qw2_n, qw3_p, qw3_n, qw4_p, qw4_n,

@@ -1,0 +1,35 @@
+{
+ "what": "simulated: gateware/fastpath/link_check.py",
+ "stages": 13,
+ "parts": {
+  "empty": {
+   "messages": 480,
+   "right": 480,
+   "wrong_word_found": 0
+  },
+  "first": {
+   "messages": 480,
+   "right": 480,
+   "wrong_word_found": 0
+  },
+  "second, while it is loaded": {
+   "messages": 24,
+   "right": 24,
+   "wrong_word_found": 0
+  },
+  "second": {
+   "messages": 456,
+   "right": 456,
+   "wrong_word_found": 0
+  },
+  "one wrong word": {
+   "messages": 480,
+   "right": 460,
+   "wrong_word_found": 20
+  }
+ },
+ "first_edge_to_answer_ns": [
+  2.5,
+  2.5
+ ]
+}

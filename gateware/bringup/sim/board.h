@@ -775,7 +775,7 @@ struct Board {
         double own_f = f_lo > 0 && own_dbm > -300 ? f_tx - lo : 1e12;
         th_own = std::remainder(th_own + (std::fabs(own_f) < 300e6 ? 2 * M_PI * own_f * dt : 0), 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
-        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-86 - rx_dbm) / 20) * std::polar(1.0, th_tone); if (std::fabs(own_f) < 300e6) z += amp * std::pow(10, (own_dbm - rx_dbm) / 20) * std::polar(1.0, th_own); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
+        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-86 - rx_dbm) / 20) * std::polar(1.0, th_tone); if (std::fabs(own_f) < 300e6) z += amp * std::pow(10, (own_dbm - rx_dbm) / 20) * tx_iq / std::max(1e-9, std::abs(tx_iq)) * std::polar(1.0, th_own); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
         double noise = f_lo > 0 ? amp * std::pow(10, (NOISE_DBM - rx_dbm) / 20) * std::sqrt(0.5) : 0;      // on each axis, as the chain's gain makes it
         noise = std::min(noise, 0.2);
         hiss[0] = noise * bell(dice); hiss[1] = noise * bell(dice); iamp = z.real() + 0.003 + hiss[0]; qamp = z.imag() - 0.002 + hiss[1];     // the arms' offsets, for the program to find

@@ -1,11 +1,15 @@
 # Vivado, non-project: the clockless path with its settling delay (settle.v, fastpath_settle.v) on one carrier site, and what each setting costs there.
-#   vivado -mode batch -source gateware/fastpath/run_settle.tcl -tclargs <part> <site.xdc> <out dir>
+#   vivado -mode batch -source gateware/fastpath/run_settle.tcl -tclargs <part> <site.xdc> <out dir> [link]
+# link: fastpath_link.v instead, with the table that software fills (answers.v) and the silence after an answer (quiet.v).
 set part [lindex $argv 0]; set xdc [lindex $argv 1]; set out [lindex $argv 2]
 file mkdir $out
 set here [file dirname [info script]]
-read_verilog [list [file join $here settle.v] [file join $here fastpath_settle.v]]
+set link [expr {[lindex $argv 3] eq "link"}]
+set top [expr {$link ? "fastpath_link" : "fastpath_settle"}]
+read_verilog [list [file join $here settle.v] [file join $here $top.v]]
+if {$link} { read_verilog [list [file join $here answers.v] [file join $here quiet.v]] }
 read_xdc $xdc
-synth_design -top fastpath_settle -part $part -flatten_hierarchy none
+synth_design -top $top -part $part -flatten_hierarchy none
 set S u_settle
 set N 24
 # the three loops are meant: the held answers, the ring's hold, and the ring that measures the chain. Timing analysis is told where to cut them.
@@ -16,9 +20,11 @@ set_disable_timing -from I5 -to O [get_cells "$S/u_away"]
 set_disable_timing -from I2 -to O [get_cells "$S/u_hold"]
 create_clock -name tck -period 50 [get_pins u_bscan/TCK]
 create_clock -name upd -period 50 [get_pins u_bscan/UPDATE]
+if {$link} { create_clock -name quiet -period 4 [get_pins u_start/CFGMCLK] }
 create_clock -name osc -period 2 [get_pins u_osc_g/O]
-set_clock_groups -asynchronous -group tck -group upd -group osc
+set_clock_groups -asynchronous -group tck -group upd -group osc {*}[expr {$link ? {-group quiet} : {}}]
 set_false_path -from [get_cells "start_reg[*] plain_reg ring_reg"]
+if {$link} { set_false_path -from [get_cells silence_reg]; set_false_path -from [get_cells "u_table/base_reg[*] u_quiet/mute_reg"]; set_false_path -from [get_clocks upd] -to [all_outputs] }
 # the tools are to work on the table's paths and on the chain's shortest setting; the longer settings only add stages
 set_max_delay -datapath_only 1.0 -from [all_inputs] -to [all_outputs]
 set chain {}

@@ -23,17 +23,18 @@ sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
 import model as M                                                       # noqa: E402
 
 OUT = os.path.join(ROOT, "build", "settle")
-IDLE, GAP = 0x33, 80000                                                 # the idle's pattern; ps from one message to the next
+IDLE, GAP = 0x00, 80000                                                 # the idle's pattern; ps from one message to the next
 GATE, TABLE = 150, 450
 SKEW = 400                                                              # ps between the first and the last gate that hears the clear: measured on a ZU9EG (chip/), 2026-12-29
 
 
 def pattern(I, Q):
-    """the eight comparators of a level pair (steps from the idle), thresholds at -1.5, -0.5, 0.5, 1.5 on each axis"""
+    """the eight comparators of a level pair (steps from the idle), thresholds at -1.5, -0.5, 0.5, 1.5 on each axis. The lower two watch the arm's negative leg:
+    their lines are high below the threshold (gen/blocks2.py, comparators), so the idle reads 0"""
     w = np.zeros(np.broadcast(I, Q).shape, int)
     for k, th in enumerate((-1.5, -0.5, 0.5, 1.5)):
-        w |= (np.asarray(I) > th).astype(int) << k
-        w |= (np.asarray(Q) > th).astype(int) << (4 + k)
+        for v, at in ((I, k), (Q, 4 + k)):
+            w |= (np.asarray(v) < th if k < 2 else np.asarray(v) > th).astype(int) << at
     return w
 
 
@@ -116,7 +117,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for tb, skew in (("tb", 0), ("tb_uneven", SKEW)):
         subprocess.run([shutil.which("iverilog"), "-g2012", "-Ptb.GATE=%d" % GATE, "-Ptb.TABLE=%d" % TABLE, "-Ptb.SKEW=%d" % skew, "-o", os.path.join(OUT, tb),
-                        os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v"), os.path.join(HERE, "quiet.v")], check=True)
+                        os.path.join(HERE, "tb_luts.v"), os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v"), os.path.join(HERE, "quiet.v")], check=True)
     res = dict(what="simulated: gateware/fastpath/settle_check.py", gate_ps=GATE, table_ps=TABLE, grids={}, idle={})
     rng = np.random.default_rng(1)
     ok = True

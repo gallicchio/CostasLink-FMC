@@ -1,0 +1,62 @@
+{
+ "what": "sim/concept/ring.py: the card's own loop as a ring; simulated with the chain model, ns",
+ "edge_alone_ns": 4.370344124130924,
+ "fixed 5": {
+  "half_period": 9.369999999995116,
+  "less_single": -0.00034412413580842127,
+  "spread": 6.104983185650781e-11
+ },
+ "fixed 8": {
+  "half_period": 12.371999999895868,
+  "less_single": 0.0016558757649436373,
+  "spread": 5.451140802655345e-11
+ },
+ "fixed 10": {
+  "half_period": 14.371999999872969,
+  "less_single": 0.0016558757420446213,
+  "spread": 0.0
+ },
+ "fixed 12": {
+  "half_period": 16.37199999987297,
+  "less_single": 0.0016558757420446213,
+  "spread": 0.0
+ },
+ "threshold off by 0.05": {
+  "up": 12.341999999904044,
+  "down": 12.399999999887655,
+  "mean_less_single": 0.0006558757649246516
+ },
+ "threshold off by 0.1": {
+  "up": 12.31199999990459,
+  "down": 12.42999999988703,
+  "mean_less_single": 0.0006558757648855718
+ },
+ "threshold off by 0.2": {
+  "up": 12.25199999990566,
+  "down": 12.487999999885824,
+  "mean_less_single": -0.0003441242351813756
+ },
+ "threshold off by 0.4": {
+  "up": 12.125999999907924,
+  "down": 12.607999999883328,
+  "mean_less_single": -0.003344124235298729
+ },
+ "snr 20": {
+  "jitter_ps": 79.36223473727655,
+  "extra_edges": 0,
+  "edges": 1764,
+  "one_reading_ps": 0.6892873343492081
+ },
+ "snr 30": {
+  "jitter_ps": 24.72859907318355,
+  "extra_edges": 0,
+  "edges": 1764,
+  "one_reading_ps": 0.2147737237776716
+ },
+ "snr 40": {
+  "jitter_ps": 7.839021862813815,
+  "extra_edges": 0,
+  "edges": 1764,
+  "one_reading_ps": 0.06808409026021922
+ }
+}

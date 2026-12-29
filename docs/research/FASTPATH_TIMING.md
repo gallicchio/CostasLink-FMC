@@ -123,7 +123,28 @@ straight after a message.
 * **It does not cure thresholds set on the idle alone**: at -11 dB 32 of 128 messages then showed another pattern while they lasted, with it or without. Set them on received messages.
 * The answer is now 12 to 16 ns long and not 20. The far side needs 1.6 ns of settling delay and its own edge, so that is long enough.
 
-Not done: a table that software loads, and the two modules inside the bring-up core.
+### A table that software fills (`answers.v`, 2026-12-29)
+
+Until then every figure here was taken with fixed tables, on the word that a table that can be filled costs the same. A link needs one that can: which answer belongs to which message is what the experiment chooses.
+
+* **`gateware/fastpath/answers.v`**: 256 words, one for each pattern of the eight comparators, in memory made of logic cells (eight cells a bit). It is read with no clock, as a fixed table is, and written at an address of its own.
+  After configuration every word is the one at rest, so an empty table answers nothing.
+* **`fastpath_link.v`** is the whole way of an answer: this table, `settle.v`, `quiet.v` and the detectors' leg past them. **Placed and routed on the ZCU102's J5** (`run_settle.tcl ... link`; every setting in `link_zcu102_j5.txt`):
+
+| comparator pin to transmit pin | fixed tables, slow corner / fast | filled by software |
+|---|---|---|
+| the table alone | 4.57 / 1.84 ns | 4.74 / 1.79 |
+| 11 gates of settling | 7.00 / 3.04 | 7.33 / 3.11 |
+| detector pin to transmit pin | 4.10 / 1.76 | 4.36 / 1.87 |
+
+* So it costs **0.1 to 0.3 ns at the slow corner**. The two were also placed apart from one another, so a part of that is chance.
+* **On the real chip** (`chip/run_chip.py --memory`, `chip/measured_memory.json`): the table takes 0.35 to 0.49 ns where the fixed ones took 0.11 to 0.36. All 1024 entries that the scope can see were right, with two different fillings.
+* **It may be filled while the link runs**: 6496 writes to other entries moved the one being read in none of 59 million looks (the scope moved through 4 ns in steps of 36 ps). The entry being read changes at once, of course; so the idle's own is written with the transmitter off.
+* **Simulated** (`link_check.py`, 5 x 5 grid, idle at 25 dB, 13 gates): an empty table answered none of 480 messages; a filled one gave each of 480 its own word; a second one loaded word by word while messages came gave the old word or the new and
+  nothing else; one wrong word was found each time.
+* It is for UltraScale+. A 7-series chip has no memory cell of 256 x 1 with a second address; two of 128 x 1 and a gate would do it (not written).
+
+Not done: the three modules inside the bring-up core.
 
 ## On a real chip (measured, 2026-12-29)
 

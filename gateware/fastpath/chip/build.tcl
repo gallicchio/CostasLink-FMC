@@ -1,17 +1,22 @@
 # build.tcl - chip_top.v for the ZCU102, Vivado 2022.1:   vivado -mode batch -source gateware/fastpath/chip/build.tcl
+# With -tclargs memory: the table is one that software fills (answers.v), and everything goes to build/chip_mem.
 # Everything stays in build/chip. It ends with chip.bin (for fpgautil), and delays.txt: what Vivado says of each net that the scope looks at, at its slow and fast corners.
 set here [file dirname [file normalize [info script]]]
 set root [file normalize $here/../../..]
-set bdir $root/build/chip/vivado
+set mem [expr {[lindex $argv 0] eq "memory"}]
+set place $root/build/[expr {$mem ? "chip_mem" : "chip"}]
+set bdir $place/vivado
+file mkdir $place
 set_param general.maxThreads 4
 # the processor's block, as in gateware/timing/nocard/build.tcl: that script up to the line that adds its sources
 set f [open $root/gateware/timing/nocard/build.tcl]; set t [read $f]; close $f
 set a [string first "create_project" $t]; set b [string first "# ---- ours" $t]
 eval [string range $t $a [expr {$b - 1}]]
-add_files -norecurse [list $here/chip_core.v $here/chip_top.v $here/../settle.v $here/../quiet.v $root/gateware/bringup/rtl/axil_regs.v]
+add_files -norecurse [list $here/chip_core.v $here/chip_top.v $here/../settle.v $here/../quiet.v $here/../answers.v $root/gateware/bringup/rtl/axil_regs.v]
 add_files -fileset constrs_1 -norecurse [list $here/chip.xdc $here/chip_late.tcl]
 set_property used_in_synthesis false [get_files chip_late.tcl]
 set_property top chip_top [current_fileset]
+set_property generic MEM=$mem [current_fileset]
 update_compile_order -fileset sources_1
 launch_runs synth_1 -jobs 4
 wait_on_run synth_1
@@ -21,7 +26,7 @@ launch_runs impl_1 -to_step write_bitstream -jobs 4
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] != "100%"} { error "implementation failed" }
 open_run impl_1
-set out $root/build/chip/chip
+set out $place/chip
 report_timing_summary -file $out.timing.rpt
 report_io -file $out.io.rpt
 report_drc -file $out.drc.rpt
@@ -39,7 +44,7 @@ set S u_c/u_settle
 set_disable_timing -from I2 -to O [get_cells "$S/an[*].u_q"]
 set_disable_timing -from I5 -to O [get_cells "$S/u_away"]
 set_disable_timing -from I2 -to O [get_cells "$S/u_hold"]
-set f [open $root/build/chip/delays.txt w]
+set f [open $place/delays.txt w]
 puts $f "# net, chain's stages (0: the plain table), slow corner max min, fast corner max min: ns from the first sequencer's register of IW2 to the scope's, and the way of the scope's clock to it"
 proc say {f name n thr to} {
     set row {}

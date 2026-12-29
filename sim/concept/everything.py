@@ -124,8 +124,8 @@ def case(rng, boards, grid, metres, iso, split, copy, dT, how):
             x = x + mine + sg * (lambda q: q[0] + 1j * q[1])(M.noise(rng, 2))
             w = np.zeros(len(t), int)
             for k in range(4):
-                w |= (x.real > th[0, k]).astype(int) << k
-                w |= (x.imag > th[1, k]).astype(int) << (4 + k)
+                for v, at_ in ((x.real, k), (x.imag, 4 + k)):           # 1 and 2 watch the negative legs: high below (settle_check.pattern)
+                    w |= (v < th[at_ // 4, k] if k < 2 else v > th[at_ // 4, k]).astype(int) << at_
             w[0] = SC.IDLE
             k = np.flatnonzero(np.diff(w, prepend=SC.IDLE))
             ev += [(int(at + step_ps[i]), int(w[i])) for i in k]
@@ -156,7 +156,7 @@ def main():
     boards = int(sys.argv[1]) if len(sys.argv) > 1 else 300
     os.makedirs(SC.OUT, exist_ok=True)
     SC.subprocess.run([SC.shutil.which("iverilog"), "-g2012", "-Ptb.GATE=%d" % SC.GATE, "-Ptb.TABLE=%d" % SC.TABLE, "-Ptb.SKEW=0", "-o", os.path.join(SC.OUT, "tb_all"),
-                       os.path.join(SC.HERE, "tb_settle.v"), os.path.join(SC.HERE, "settle.v"), os.path.join(SC.HERE, "quiet.v")], check=True)
+                       os.path.join(SC.HERE, "tb_luts.v"), os.path.join(SC.HERE, "tb_settle.v"), os.path.join(SC.HERE, "settle.v"), os.path.join(SC.HERE, "quiet.v")], check=True)
     with multiprocessing.Pool(4) as pool:
         got = pool.map(one, [(k, boards) for k in range(len(CASES))], chunksize=1)
     ok = True
