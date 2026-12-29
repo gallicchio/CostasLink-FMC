@@ -50,7 +50,7 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - **The clockless table (`rtl/fast_answer.v`)** is in the core only where its top sets the parameter `FAST` (1 for UltraScale+, 7 for the 7-series; 0, the default, leaves it out, and `turnaround` then says so).
   **Both bitstreams have it** (built 2026-12-29). From a comparator's pin to a transmit pin: 4.90 ns at the slow corner and 1.93 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.35 and 2.68 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
-  the slower. So a ZedBoard's ring is several nanoseconds longer than the 12 ns that the experiment counts on, and that is no fault of the card. Neither has run on anything yet.
+  the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. Neither has run on anything yet.
 - **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
