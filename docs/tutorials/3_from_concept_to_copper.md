@@ -144,7 +144,8 @@ neighbouring pins exchanged, a line stuck, a resistor doubled or missing) and th
 
 It stops with a named fault on 1523 of them. For 33 only the simulator complains. 490 go unseen, each for a reason that is
 written down: mostly pull-downs that count only before the program's first word, and supply pins with a twin. That list
-is worth as much as the first number: it says where to look by hand. One caution belongs on the slide and is on it: the chip
+is worth as much as the first number: it says where to look by hand. The simulator does not compute every net, so faults at
+the capacitors, at 87 of the 401 resistors and at 21 of the 144 chips were not planted at all. One caution belongs on the slide and is on it: the chip
 models and the program were written by the same author from the same data sheets, so a misread data sheet passes
 both.
 

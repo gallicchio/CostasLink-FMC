@@ -2995,4 +2995,5 @@ or connection was found, and some 70 sentences were not true or not true any mor
   between any two boxes, and judges upright words as upright words.
 - **Known and left for the next spin:** TCXO_OUT runs 140 mm without a gate at the oscillator (some 24 pF, and its sheet specifies 15); ECK_N has a side branch of 4 mm; when the comparators' supply is switched off their threshold
   capacitors empty into the inputs (7 to 9 mA for 0.1 ms, of 10 allowed); RAILS_PG does not see a dead 5.5 V converter.
-- **The lesson:** a gate that has a list of exceptions passes whatever is on the list. The schematic's four resistors, the thermistors' distance and the inhibit's pull-up were each an entry in such a list, with a reason that had been true.
+- **The lesson:** a gate that has a list of exceptions passes whatever is on the list. The schematic's four resistors, the thermistors' distance and the inhibit's pull-up were each an entry in such a list, with a reason that had been true. So every list was read once more: nine of the distance gate's 27 entries
+  excused nothing any more, one of them under a number that had gone to another part, and three of the fault test's reasons were for parts that are never planted. All are deleted, and both programs now fail on an entry that nothing needs.

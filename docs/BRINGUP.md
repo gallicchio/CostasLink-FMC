@@ -182,7 +182,8 @@ carrier's 12 V now feeds the bus through U200.
     | along the card, 3 m/s | 82 C |
     | still | about 103 C: over |
 
-    About 14 W is dissipated on the board. Watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
+    About 14 W is dissipated on the board. Watch the PA's thermistor (channel 13, on the back right under the PA) for the first minutes with PA_EN high.
+    Computed with everything on and air at 25 C (`sim/thermistors.py`): 71 C with 2 m/s across the card, 84 C with 2 m/s along it, 99 C in still air. The PA's lead is 3 to 4 C warmer and may reach 85 C: **switch the PA off when channel 13 passes 80 C.**
 - **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md` and `sim/circuit/power_heat.py`): rev C as the radio alone about 1.0 A with the PA and an 80 mA fan on, about 0.77 A with both off. The station clock and its regulators add 0.17 A, the tone 0.11 A more:
   **1.28 A, 15.4 W, with everything on, past what U200 may allow**; with every part at its maximum 1.56 A. Six outputs held high add 0.3 A more. **Run a fully used card from 12 V at its DC jack** (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.

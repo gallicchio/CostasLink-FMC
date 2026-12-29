@@ -976,7 +976,7 @@
 "pin": "J101.G03",
 "net": "ST_SCL",
 "limit": 6.0,
-"far_on_purpose": "the unused leg of the ADC's clock pair held low through 1 k: a level, on the carrier's side",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1196,7 +1196,7 @@
 "pin": "U1351.5",
 "net": "JACK_IN",
 "limit": 5.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1295,7 +1295,7 @@
 "pin": "U1301.6",
 "net": "MTX_FEED",
 "limit": 12.0,
-"far_on_purpose": "the mast feed's bleed, at the choke",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1438,7 +1438,7 @@
 "pin": "U1301.5",
 "net": "JACK_IN",
 "limit": 5.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1449,7 +1449,7 @@
 "pin": "U1351.6",
 "net": "MRX_FEED",
 "limit": 5.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1460,7 +1460,7 @@
 "pin": "U1301.6",
 "net": "MTX_FEED",
 "limit": 5.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1482,7 +1482,7 @@
 "pin": "U1301.10",
 "net": "ITIMER_MTX",
 "limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -1592,7 +1592,7 @@
 "pin": "U1351.6",
 "net": "MRX_FEED",
 "limit": 12.0,
-"far_on_purpose": "the mast feed's bleed, at the choke",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -2164,7 +2164,7 @@
 "pin": "U1301.7",
 "net": "DVDT_MTX",
 "limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -2175,7 +2175,7 @@
 "pin": "U1351.7",
 "net": "DVDT_MRX",
 "limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -2219,7 +2219,7 @@
 "pin": "U1351.10",
 "net": "ITIMER_MRX",
 "limit": 6.0,
-"far_on_purpose": "the mast feed's capacitors, at the choke on the antenna line",
+"far_on_purpose": null,
 "static_level": null
 },
 {
@@ -2416,9 +2416,9 @@
 "mm": 2.9,
 "pin": "U500.26",
 "net": "RFEN_RX",
-"limit": 10.0,
+"limit": 6.0,
 "far_on_purpose": null,
-"static_level": "a synthesizer's RF-enable pull-up, 10 kohm to its supply: a level set once"
+"static_level": null
 },
 {
 "ref": "L330",
@@ -2438,9 +2438,9 @@
 "mm": 2.9,
 "pin": "U520.26",
 "net": "RFEN_TX",
-"limit": 10.0,
+"limit": 6.0,
 "far_on_purpose": null,
-"static_level": "a synthesizer's RF-enable pull-up, 10 kohm to its supply: a level set once"
+"static_level": null
 },
 {
 "ref": "L320",
@@ -5879,8 +5879,8 @@
 "value": "1u",
 "kind": "local",
 "mm": 1.17,
-"pin": "U340.8",
-"net": "CP_C1P",
+"pin": "U340.7",
+"net": "CP_C1N",
 "limit": 6.0,
 "far_on_purpose": null,
 "static_level": null
@@ -8163,6 +8163,17 @@
 "static_level": null
 },
 {
+"ref": "C340",
+"value": "4u7",
+"kind": "bulk",
+"mm": 0.03,
+"pin": "U340.1",
+"net": "3V8_IN_NEG",
+"limit": 8.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C1570",
 "value": "100n",
 "kind": "bypass",
@@ -8324,17 +8335,6 @@
 "pin": "U1720.6",
 "net": "3V3_TONE",
 "limit": 5.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "C340",
-"value": "4u7",
-"kind": "bulk",
-"mm": 0.02,
-"pin": "U340.1",
-"net": "3V8_IN_NEG",
-"limit": 8.0,
 "far_on_purpose": null,
 "static_level": null
 },

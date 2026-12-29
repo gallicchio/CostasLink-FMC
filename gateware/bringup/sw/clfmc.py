@@ -551,7 +551,7 @@ class Module:
         self.step("U1203's and U1204's pins follow", "%04x %04x" % w, "0000 ff30", w[0] == 0 and w[1] & 0xFF3F == 0xFF30, "a pin of U1203 or U1204 held by something else")
         for n, a in TEMPS.items():
             c = self.degrees(a)
-            self.step("the thermometer at the %s" % n, "%.1f C" % c, "5 to 70 C", 5 < c < 70, "U%d" % (1690 + list(TEMPS).index(n)))
+            self.step("the thermometer at the %s" % n, "%.1f C" % c, "5 to 80 C", 5 < c < 80, "the fan; U%d" % (1690 + list(TEMPS).index(n)))
         self.step("the transmit monitor's converter at 0x4b", "answers" if self.i2c(MONITOR, [0], 2) else "silent", "answers", self.i2c(MONITOR, [0], 2) is not None, "U1721, its ADDR pin on SCL")
         # the values before the directions, so that no pin moves the wrong way for a moment
         self.expander(E0, LED_EN | LED_STAT)

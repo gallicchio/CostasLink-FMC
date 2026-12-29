@@ -25,7 +25,7 @@ Measured pad to pad, in the board's plane (a part on the back under its pin is n
 Parts that are far on purpose are listed in FAR with the reason; a part that only holds a static level (a pull-up, a
 bias resistor) is listed in STATIC, by reference, with its reason, and has 10 mm (by reference and not by value: a
 feedback divider's or a current-setting resistor is also "some kilohms to ground"). Exit status 1 if any part is over
-its limit;
+its limit, or if an entry of FAR, STATIC or LINES excuses nothing (a later part of that name would be excused by it);
 --all prints every part's distance. Writes <board's directory>/pin_distance.json.
 """
 import json
@@ -56,11 +56,6 @@ import netclass as NCL                                                  # noqa: 
 LIMIT = {"bypass": 5.0, "bulk": 8.0, "local": 6.0, "switch": 4.0, "node": 5.0, "hot loop": 1.5, "home": 12.0}
 # far on purpose: ref (or a pattern) -> why
 FAR = {
-    r"^R101$": "the unused leg of the ADC's clock pair held low through 1 k: a level, on the carrier's side",
-    r"^L13[05]1$": "the mast feed's choke stands on the antenna line, its switch at the DC jack's end",
-    r"^R13[05]0$": "the mast feed's bleed, at the choke",
-    r"^C13[05]\d$": "the mast feed's capacitors, at the choke on the antenna line",
-    r"^R7[02][0-7]$": "the transmit drive's 68.1 ohm, at the modulator's end of the FPGA's line (DESIGN_NOTES.md 6.7)",
     r"^R10[0-6]3$|^R653$": "a threshold's 100 ohm, at its comparator with the 100 nF it feeds (gen/floorplan.py _cmp2); "
                          "the line to it from the op-amp, which serves two inputs, carries a level",
     r"^D121[1-4]$|^R121\d$": "the LEDs and their resistors, at the board's edge",
@@ -69,7 +64,6 @@ FAR = {
     r"^C351$": "rev C's 47 uF against ringing at the DC jack: the first free place for its 9.5 x 7 mm is on the tongue; its own "
                "0.3 ohm does the damping (docs/REVC_PLAN.md section 7)",
     r"^R1632$": "the 330 ohm that lets the CLK and PPS jacks into IN4 stands at IN4, so that the input's line has no branch",
-    r"^TH123[345]$": "a thermistor stands at the part it measures (NEAR, below), and its slow line runs to the ADC",
     r"^R795$": "the pull-up of the line that holds four output drivers off: at one of them, where their own 5 V is, not at the inverter that pulls it down",
     r"^R404$": "rev C: LOOP_HOLD's pull-down, 4.7 kohm at the loop's switch: a level",
     r"^R660$": "a select line's 100 kohm to ground: a level",
@@ -81,13 +75,10 @@ FAR = {
 
 # parts whose place is the point of them: ref -> (the part they must stand at, mm from centre to centre). On 2026-12-29 the three thermistors "at the power
 # amplifier, the demodulator, the oscillators" were found side by side at the ADC, 20 to 40 mm away: LIMIT had put them there, and this file had passed them.
-# And the 51 ohm that ends the transmit detector's line stood 13 mm from it
 NEAR = {"TH1233": ("U770", 4.0), "TH1234": ("U850", 4.0), "TH1235": ("Y610", 4.0)}
 # a static level only: ref (or a pattern) -> why. Limit STATIC_MM.
 STATIC_MM = 10.0
-STATIC = {
-    r"^R5[02]2$": "a synthesizer's RF-enable pull-up, 10 kohm to its supply: a level set once",
-}
+STATIC = {}      # none today: every pull-up and bias resistor is within LIMIT
 
 
 # A net with no chip, jack or transformer pin on it, where it is not a supply and not a 50 ohm net: its pads' greatest
@@ -95,8 +86,8 @@ STATIC = {
 # the VCXO's divided clock was such a net, three passive pads, and nothing measured any of its parts; one of them
 # stood 55 mm from the other two. A part on such a net serves no pin this tool can measure it against.)
 # 5 mm. (I first set 8, which let the transmit loop filter's 6.8 nF pass at 7 mm from its 820 ohm; an hour later its
-# node was the one net of build/trialY2 no rip-up could join. It is in its synthesizer's cell now.) One net is over
-# and is named in LINES with what is to be done about it, not covered by the limit.
+# node was the one net of build/trialY2 no rip-up could join. It is in its synthesizer's cell now.) No net is over
+# today: the entry of the receive loop filter's node went on 2026-12-29, when nothing needed it any more.
 LINES = {
     r"^ECK_VB$": "a level: C1528 stands at the two 50 ohm ends of the flip-flops' clock, 2.6 mm, and only the divider that sets it is farther",
     r"^INJ_LINE$": "the calibration tone's 50 ohm line from its switch to the 1 kohm at the receiver's input",
@@ -105,12 +96,7 @@ LINES = {
     r"^REF_[RT]X$": "a reference's line from its 33 ohm at the oscillator to the synthesizer's capacitor",
     r"^LED\d_A$": "an LED and its resistor, the resistor at the pin that drives it",
     r"^VMID$": "the baseband's mid-rail, from its buffer's resistor to both amplifiers",
-    r"^TX[IQ]_J[PN]$": "the transmit drive's joined node: from the four resistor arrays west of the mounting hole to the "
-                       "174 ohm at the modulator, laid by hand (gen/fastpath.py; 20 to 33 mm, sim/tx_line.py)",
     r"^DEM_[IQ](HI|LO)$": "a demodulator pair's leg, from its 22 ohm at the chip to the amplifier's 200 ohm (gen/fastpath.py)",
-    r"^LF_RX$": "NOT by design: the receive loop filter's 6.8 nF, 6.0 mm from its 820 ohm. A series branch to ground, "
-                "and the filter's least sensitive node (sim/loop_filter_pickup.py; DESIGN_NOTES.md 17.12): left. The "
-                "node to shorten in the next layout is TUNE_RX, with a cell at the receive synthesizer as the transmit one's",
 }
 
 
@@ -285,8 +271,14 @@ def main():
     for u in unlooped:
         print("   FAIL hot loop: %s has no capacitor of 1 uF or less from its supply pin to ground nearer it than any "
               "other chip" % u)
-    print("pin_distance: %d of %d parts over their limit" % (len(bad), len(rows)))
-    return 1 if bad or unlooped else 0
+    # an entry that excuses nothing is a trap: the next part of that name is excused by it (2026-12-29: R101's entry spoke of the ADC's clock, and R101 had long
+    # been a pull-up of the thermometers' bus)
+    idle = [pat for table in (FAR, STATIC) for pat in table if not any(re.match(pat, t["ref"]) and t["mm"] > LIMIT.get(t["kind"], t["limit"]) for t in rows)]
+    idle += [pat for pat in LINES if not any(re.match(pat, t["net"]) and t["mm"] > LIMIT["node"] for t in spans)]
+    for pat in idle:
+        print("   FAIL %s is excused in this file, and nothing of that name is over a limit: delete its entry" % pat)
+    print("pin_distance: %d of %d parts over their limit, %d excuses that nothing needs" % (len(bad), len(rows), len(idle)))
+    return 1 if bad or unlooped or idle else 0
 
 
 if __name__ == "__main__":
