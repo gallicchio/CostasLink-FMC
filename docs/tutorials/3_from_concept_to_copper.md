@@ -292,6 +292,39 @@ solve, [`sim/field/CHAIN_CHECK.md`](../../sim/field/CHAIN_CHECK.md)). The board 
 
 ### 11. As laid, both chains keep their gain across the band
 
+#### First: how a match is made
+
+![One reflection can cancel another](anim/cancel.gif)
+
+[MP4 for a slide](anim/cancel.mp4) · [still](anim/cancel.png)
+
+The windows of section 10 make one part's echo small. But an input has several such places in a row. Behind this
+card's RX jack stand a coil that can feed an amplifier at the mast, a capacitor that keeps that supply out of the
+radio, a resistor for the self-test and the first amplifier's own coil. Their echoes added up to 10 % of the power.
+
+There are two ways to be rid of an echo. One is to take away its cause. The other is to make a second echo that
+cancels it. Put another small part a little further along the line. It sends back a wave too. How tall that wave is
+depends on the part's value, and when its crests come depends on whether it is a coil or a capacitor, and on where it
+stands. Two waves of one frequency always add up to a third of the same frequency. If they are equally tall and the
+crest of one meets the trough of the other, they add up to nothing. Then nothing goes back, and because no power is
+lost on the way, all of it goes on. Engineers call this a match.
+
+You may be looking through one now. A camera lens or a pair of glasses has a coating a quarter of a wavelength of
+light thick. Its front and its back each send back a little light, half a cycle apart, and the glass stops shining.
+
+A match is made for a band, not for all frequencies: at another frequency the same distance is another part of a
+wavelength, and the two crests drift apart. Here everything stands within half a wavelength, so it holds from 4.9 to
+6.0 GHz.
+
+On this card it cost nothing. Two parts that had to be there anyway do it: the capacitor at the jack is 1.5 pF where
+100 pF is usual, and the coil at the amplifier 2.7 nH where its maker shows 18. The echo is now 2 % of the power.
+
+Why care about 10 %, when the signal loses only half a decibel by it? Because of where it goes: back up the antenna's
+cable. At the antenna a part of it turns round once more, and comes down again as a late and faint copy of every
+message. That is the echo of [Tutorial 1](1_a_radio_that_answers_in_ten_nanoseconds.md), made at home.
+
+#### Then: the whole chain
+
 ![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
 
 A radio chain on paper is the makers' evaluation circuits joined end to end. On a real board the parts stand on this

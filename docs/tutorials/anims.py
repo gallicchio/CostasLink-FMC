@@ -4942,7 +4942,166 @@ def decibel(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, decibel, noise, photons, budget, echo, tones, window, shout, fringe, twoway, cancels, average, rulers, phase,
+def inside(frames=None):
+    """A dish has an echo of its own. Left: one antenna, its lead and mirror drawn to the lengths that were read from its reflections (1.07 ns of lead, 0.51 ns from feed to mirror). Right: what two of them do to a sharp
+    pulse, measured, and to a message of this card, simulated through that measurement (sim/concept/measured_air.py)."""
+    sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
+    import measured_air as MA
+    P = json.load(open(os.path.join(ROOT, "sim", "concept", "measured_air.json")))["passing"]
+    lead, foc = P["lead_ns"], P["feed_to_mirror_ns"]
+    assert abs(lead - 1.07) < 0.02 and abs(foc - 0.51) < 0.02
+    d = {k: v.astype(complex) if k != "f" else v for k, v in np.load(MA.DATA).items()}
+    f = d["f"]
+    h = d["link"] / (d["cable_a"] * d["cable_b"])
+    h = MA.turned(f, h, MA.arrival(f, h))
+    m = (f >= 4.5e9) & (f <= 6.5e9)
+    tau, y = MA.impulse(f[m], h[m], 1 << 17)
+    tau, y = np.where(tau > tau[-1] / 2, tau - tau[-1], tau), np.abs(y) / np.abs(y).max()
+    k = np.argsort(tau)
+    k = k[(tau[k] > -1.6) & (tau[k] < 5.0)]
+    tau, y = tau[k][::4], y[k][::4]
+    late = [float(tau[(tau > a) & (tau < b)][np.argmax(y[(tau > a) & (tau < b)])]) for a, b in ((0.95, 1.6), (1.75, 2.4))]
+    assert abs(late[0] - 1.22) < 0.05 and abs(late[1] - 1.99) < 0.05, late
+    trk = MA.OA.TRACKS["3x3"][(1, -1)]
+    tm, end = MA.t, {}
+    for k, v in (("without", trk), ("through", MA.sent(trk, f, MA.gated(f, h, -4.0, 6.0), 5.75e9))):
+        v = v.real
+        n = np.flatnonzero((tm > 21) & (tm < 28) & (v > 0.5))[-1]          # its last moment over the threshold: time zero below
+        end[k] = v[(np.arange(len(v)) > n - int(1.6 / MA.M.DT)) & (np.arange(len(v)) < n + int(5.0 / MA.M.DT))][::4]
+    te = np.linspace(-1.6, 5.0, len(end["without"]))
+    stays = float(end["through"][te > 1.0].max())
+    assert 0.03 < stays < 0.2, stays                                      # of a step, a nanosecond after the end; the threshold is at 0.5
+    E = json.load(open(os.path.join(ROOT, "sim", "concept", "everything.json")))["rows"]      # the 5 x 5 grid through these antennas with every other fault: 1.2 ns of waiting, and 1.65
+    E = {r["settled_for_ns"]: 1 - r["right"] / r["messages"] for r in E if r["grid"] == "5x5" and r["copy_db"] == "5.75 GHz"}
+    assert E[1.2] > 5 * E[1.65], E
+
+    c = Clip("inside", "A dish has an echo of its own",
+             "A wave needs time to get through an antenna, and a small part of it takes some of the way twice.", 46.0, evidence="measured", still=30.5)
+    ax = c.ax
+    acts = [(0.0, "A wave enters a dish at the plug. When is it on its way?"),
+            (4.5, "First along the lead to the small antenna: 1.1 ns. Then to the mirror: half a nanosecond."),
+            (13.0, "At the small antenna a little turns back. It runs to the plug, and comes out 2 ns late."),
+            (21.5, "A little goes from the mirror back to the small antenna, and out again: 1 ns late."),
+            (27.5, "Two of the lab's dishes, measured with one sharp pulse. Behind it come the late parts."),
+            (34.0, "So a message ends a little less sharply. The late part is there, but far from the threshold."),
+            (40.5, "A finer grid has smaller steps. There the logic must wait half a nanosecond longer.")]
+    v = 29.0                                                              # canvas units a nanosecond
+    xd, cy, F = 28.0, 47.0, foc * v
+    xf, xp, D = xd + F, xd + F - lead * v, 42.0
+    ym = np.linspace(-D / 2, D / 2, 60)
+    ax.plot(xd + ym ** 2 / (4 * F), cy + ym, color=fs.INK, lw=5, zorder=7, solid_capstyle="round")
+    ax.plot([xp, xf], [cy] * 2, color=GREY, lw=5, zorder=5, solid_capstyle="butt")
+    ax.plot([xf], [cy], "o", ms=12, color=fs.INK, mew=0, zorder=9)
+    ax.add_patch(Rectangle((xp - 2.4, cy - 1.7), 3.0, 3.4, fc=fs.INK, ec="none", zorder=8))
+    label(ax, xp - 1.0, cy - 5.0, "plug", size=T_NOTE)
+    t_small = label(ax, xf + 2.4, cy, "small antenna", size=T_NOTE, ha="left")
+    label(ax, xd + 7.4, cy + D / 2 + 2.8, "mirror", size=T_NOTE)
+    t_lead = label(ax, (xp + xd) / 2 + 0.5, cy + 4.4, "%.1f ns" % lead, size=T_LAB, weight="bold", color=fs.INK)
+    t_foc = label(ax, (xd + xf) / 2 + 1.0, cy - 4.4, "%.1f ns" % foc, size=T_LAB, weight="bold", color=fs.INK)
+    ys = np.linspace(-0.47 * D, 0.47 * D, 61)
+
+    def front(run):
+        """the wave's front, run ns after it left the small antenna"""
+        s = run * v
+        px, py = [], []
+        for q in ys:
+            mx = xd + q * q / (4 * F)
+            leg = math.hypot(mx - xf, q)
+            if s < leg:
+                px.append(xf + (mx - xf) * s / leg), py.append(cy + q * s / leg)
+            else:
+                px.append(mx + s - leg), py.append(cy + q)
+        return px, py
+
+    def way(tn, part):
+        """(where on the axis or None, how long out of the small antenna or None) of a part, tn ns after it entered at the plug"""
+        if tn < 0:
+            return None, None
+        if part == "first":
+            return (xp + tn * v, None) if tn < lead else (None, tn - lead)
+        if part == "lead":
+            if tn < 2 * lead:
+                return (xf - (tn - lead) * v if tn > lead else None), None
+            return (xp + (tn - 2 * lead) * v, None) if tn < 3 * lead else (None, tn - 3 * lead)
+        if tn < lead + foc:                                               # "mirror": from the mirror's middle back to the small antenna, and out again
+            return None, None
+        return (xd + (tn - lead - foc) * v, None) if tn < lead + 2 * foc else (None, tn - lead - 2 * foc)
+    parts = {"first": (fs.BLUE, 6.0, 17), "lead": (fs.ORANGE, 3.6, 12), "mirror": (fs.GREEN, 3.6, 12)}
+    art = {k: (ax.plot([], [], color=col, lw=lw, zorder=10, solid_capstyle="round")[0], ax.plot([], [], "o", ms=ms, color=col, zorder=11)[0]) for k, (col, lw, ms) in parts.items()}
+    behind = label(ax, 0, cy - D / 2 - 4.4, "", size=T_LAB, weight="bold")
+    span = ax.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=2.4, shrinkA=0, shrinkB=0), zorder=12)
+    # right, above: the pulse as measured
+    x0, x1, yb, hh = 101.0, 152.0, 50.0, 17.0
+    X = lambda u: x0 + (x1 - x0) * (u + 1.6) / 6.6                        # noqa: E731
+    top = [label(ax, x0, 72.0, "a sharp pulse through two of them", weight="bold", ha="left", va="baseline"), ax.plot([x0, x1], [yb] * 2, color=fs.AXIS, lw=2, zorder=2)[0]]
+    for u in range(-1, 6):
+        top.append(ax.plot([X(u)] * 2, [yb - 0.9, yb], color=fs.AXIS, lw=1.6)[0])
+        top.append(label(ax, X(u), yb - 3.0, ("%d" % u).replace("-", "−") + (" ns" if u == 5 else ""), size=T_NOTE, color=fs.INK2))
+    pulse, = ax.plot([], [], color=fs.BLUE, lw=3.6, zorder=5)
+    hump = [label(ax, X(late[0]) - 0.6, yb + 6.6, "mirror", size=T_NOTE, color=fs.INK, weight="bold"), label(ax, X(late[1]) + 1.6, yb + 6.6, "lead", size=T_NOTE, color=fs.INK, weight="bold"),
+            ax.plot([X(late[0])] * 2, [yb + 0.4, yb + 4.6], color=fs.GREEN, lw=4, zorder=4)[0], ax.plot([X(late[1])] * 2, [yb + 0.4, yb + 4.6], color=fs.ORANGE, lw=4, zorder=4)[0]]
+    # right, below: a message
+    yb2, h2 = 20.0, 13.0
+    low = [label(ax, x0, 39.6, "the end of a message", weight="bold", ha="left", va="baseline"), ax.plot([x0, x1], [yb2 + 0.5 * h2] * 2, color=fs.INK2, lw=2, ls=(0, (5, 4)), zorder=2)[0],
+           label(ax, x1, yb2 + 0.5 * h2 + 2.2, "threshold", size=T_NOTE, color=fs.INK2, ha="right"), ax.plot([x0, x1], [yb2] * 2, color=fs.GRID, lw=1.6, zorder=1)[0],
+           ax.plot(X(te), yb2 + h2 * end["without"], color=GREY, lw=2.8, zorder=3)[0], label(ax, X(0.0) - 1.6, yb2 + 2.2, "without dishes", size=T_NOTE, color=fs.INK2, ha="right")]
+    low += [ax.plot([X(u)] * 2, [yb2 - 3.4, yb2 - 2.6], color=fs.AXIS, lw=1.6)[0] for u in range(-1, 6)]
+    low += [label(ax, X(u), yb2 - 5.0, ("%d" % u).replace("-", "\u2212") + (" ns" if u == 5 else ""), size=T_NOTE, color=fs.INK2) for u in range(-1, 6)]
+    low.append(label(ax, X(1.15), yb2 + 0.24 * h2, "the late part", size=T_NOTE, color=fs.INK, ha="left", weight="bold"))
+    msg, = ax.plot([], [], color=fs.BLUE, lw=3.4, zorder=5)
+    c.footer("Two grid antennas, network analyzer, November 2026; the message is simulated. The two ways fit the times; that is no proof.")
+
+    def draw(t):
+        # which run of the pulse, and how far
+        runs = [(4.8, 0.0, 0.26, ("first",), 12.9), (13.2, 0.9, 0.42, ("first", "lead"), 21.4), (21.7, 0.9, 0.42, ("first", "mirror"), 27.4), (27.6, 0.0, 0.62, ("first", "lead", "mirror"), 34.0)]
+        now = [r for r in runs if r[0] <= t < r[4]]
+        for k2, (ln, dot) in art.items():
+            ln.set_data([], []), dot.set_data([], [])
+        behind.set_text(""), span.set_visible(False)
+        if now:
+            t0, tn0, rate, which, _ = now[0]
+            tn = tn0 + rate * (t - t0)
+            for k2 in which:
+                on, out = way(tn, k2)
+                ln, dot = art[k2]
+                if on is not None:
+                    dot.set_data([on], [cy])
+                if out is not None:
+                    px, py = front(out)
+                    if px[len(px) // 2] < 91:
+                        ln.set_data(px, py)
+                        ln.set_alpha(min(1.0, max(0.0, (91 - px[len(px) // 2]) / 8.0)))
+                        gap = {"lead": 2 * lead, "mirror": 2 * foc}.get(k2)
+                        if gap and len(which) == 2 and px[len(px) // 2] > xd + 1:
+                            q = px[len(px) // 2], px[len(px) // 2] + gap * v
+                            behind.set_text("%.0f ns" % gap)
+                            behind.set_position((sum(q) / 2, cy - D / 2 - 4.4))
+                            span.set_position((q[0], cy - D / 2 - 1.2))
+                            span.xy = (q[1], cy - D / 2 - 1.2)
+                            span.set_visible(q[1] < 93)
+                            behind.set_visible(q[1] < 93)
+        elif t < 4.8:
+            art["first"][1].set_data([xp], [cy])
+        t_small.set_alpha(1 - ramp(t, 8.6, 0.5))
+        t_lead.set_alpha(ramp(t, 6.4, 0.6)), t_foc.set_alpha(ramp(t, 9.6, 0.6))
+        a = ramp(t, 27.6, 0.6)
+        for o in top:
+            o.set_alpha(a)
+        n = int(len(tau) * min(1.0, max(0.0, (t - 28.0) / 3.0)))
+        pulse.set_data(X(tau[:n]), yb + hh * y[:n])
+        for o, t0 in zip(hump, (30.6, 31.4, 30.6, 31.4)):
+            o.set_alpha(ramp(t, t0, 0.5))
+        b = ramp(t, 34.2, 0.6)
+        for o in low:
+            o.set_alpha(b)
+        n = int(len(te) * min(1.0, max(0.0, (t - 34.8) / 3.6)))
+        msg.set_data(X(te[:n]), yb2 + h2 * end["through"][:n])
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, decibel, noise, photons, budget, echo, inside, tones, window, shout, fringe, twoway, cancels, average, rulers, phase,
          steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
 
 

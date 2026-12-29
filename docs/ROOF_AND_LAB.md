@@ -138,7 +138,7 @@ loss, falls to the grid's need plus the reserve:
 
 **The lab's own grids are weaker than their label** (measured with rev A in October and November; `sim/concept/measured_air.py`): 39 to 44 dB for the pair, where this table has 44.7 (48 less 3.3 for connectors, pointing and polarisation). With them take
 0.55 to 0.95 of each distance: 1.1 to 1.9 km for the bare module on the 3 x 3 grid. Peak them on the received level before believing a range. A wave spends 1.6 ns in each of them between mirror and plug, and they make a copy of every message 2.1 ns late and
-14 dB down, so both cures are needed with them always: thresholds set on received messages, silence after an answer.
+14 dB down: use both cures with them, thresholds set on received messages and silence after an answer.
 
 **At 3 km (Jason's aim) on the 3 x 3 grid**: the bare module is 3.3 dB short; a +27 dBm mast PA and an LNA leave
 3.7 dB to spare (+30 dBm, 6.7 dB). Without the reserve every range doubles. Dish gain counts twice: 30 dBi dishes

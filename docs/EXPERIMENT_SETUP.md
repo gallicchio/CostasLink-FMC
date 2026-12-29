@@ -147,7 +147,7 @@ trigger jack; detector jack to transmit jack). How to take them:
   another signal may be -67 dBm at the jack: an outdoor access point 530 m to the side of the beam, or 9.5 km inside it; an indoor one behind a wall 30 m to the side. For 8 m of
   room between horns, -39 dBm: a phone or access point in the room 3 m to the side, 29 m inside the beam. A channel filter does not help against a neighbour within 300 MHz of the carrier: it would slow the edge.
 - **Gate the receiver** to when an event can come, where the protocol allows it: free immunity.
-- **Echoes in a room.** With horns the walls' copies are only 13 dB down (median), and more than half of all rooms give false or wrong messages if the thresholds are set on the idle alone.
+- **Echoes in a room.** With horns the walls' copies are only 13 dB down (median), and four rooms of ten give false or wrong messages with the 3 x 3 grid, three of four with the 5 x 5, if the thresholds are set on the idle alone.
   Use dishes; set the angle and the thresholds on received messages; and keep the receiver silent for about 0.1 us after each answer (`gateware/fastpath/quiet.v`). With the last two all 200
   simulated rooms worked, with horns as well. **How to see it:** send one message over and over and count the events: twice as many answers as messages is an echo.
 - **Licensing**: the university's radio or compliance office decides the band (`TO_FETCH.md` item 8); the 5.8 GHz

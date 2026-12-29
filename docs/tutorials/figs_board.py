@@ -134,24 +134,32 @@ def t1_08_range():
         assert w["strobe_1_ns"] < n < w["plain"], (g, n, w)
     RES = 6.0
     d = np.logspace(math.log10(0.05), math.log10(12), 300)
-    fig, ax = fs.chart("Two small dishes carry the 3 x 3 grid for 2 km",
+    one = 20 + 48 - 4 - (20 * math.log10(1e3) + 20 * math.log10(5.8e9) - 147.55) - (-174 + 3 + 10 * math.log10(200e6))      # 44.3 dB at 1 km
+    lab = J("sim", "concept", "measured_air.json")["gain"]                       # the lab's own two grid dishes, sold as 24 dBi
+    assert abs(one - 44.3) < 0.1, one
+    fig, ax = fs.chart("Two small dishes carry the 3 x 3 grid for 1 to 2 km",
                        "signal to noise at the transmitter's peak, 5.8 GHz, 24 dBi dishes, the module at each dish",
                        evidence="estimated", rect=(0.085, 0.165, 0.80, 0.625))
     cases = [("module alone, +20 dBm", 0.0, fs.BLUE), ("with a +27 dBm amplifier at the dish", 7.0, fs.ORANGE)]
     ax.set_xscale("log")
     for name, gain, col in cases:
-        snr = 44.3 - 20 * np.log10(d) + gain
+        snr = one - 20 * np.log10(d) + gain
         ax.plot(d, snr, color=col, lw=3.0, zorder=4)
         for nd in (n3, n5):
-            dx = 10 ** ((44.3 + gain - nd - RES) / 20)
+            dx = 10 ** ((one + gain - nd - RES) / 20)
             fs.dot(ax, dx, nd + RES, col, size=11)
-            low = col == fs.BLUE                     # the lower line's labels under it, the upper line's over it
-            ax.annotate("%.1f km" % dx, (dx, nd + RES), xytext=(-8, -9) if low else (8, 9), textcoords="offset points",
-                        fontsize=fs.T_SMALL, color=fs.INK, fontweight="bold", ha="right" if low else "left",
-                        va="top" if low else "bottom", zorder=7,
-                        bbox=dict(boxstyle="round,pad=0.15", fc=fs.SURFACE, ec="none"))
+            ax.annotate("%.1f km" % dx, (dx, nd + RES), xytext=(9, 5) if col == fs.BLUE else (8, 9), textcoords="offset points",
+                        fontsize=fs.T_SMALL, color=fs.INK, fontweight="bold", ha="left",
+                        va="bottom", zorder=3,
+                        bbox=dict(boxstyle="round,pad=0.04", fc=fs.SURFACE, ec="none"))
     fs.refline(ax, n3 + RES, "3 x 3 grid: %.0f dB and 6 dB held back" % n3, side="left")
     fs.refline(ax, n5 + RES, "5 x 5 grid: %.0f dB and 6 dB held back" % n5, side="left")
+    far = 10 ** ((one - n3 - RES) / 20)
+    near = far * min(lab[k]["range_times"] for k in ("5.25", "5.75"))
+    assert abs(near - 1.1) < 0.06, near
+    ax.plot([near, 1.9], [n3 + RES] * 2, color=fs.BLUE, lw=11, alpha=0.35, solid_capstyle="butt", zorder=3)              # 1.9: the best of three measurements (sim/concept/NOTES.md, section 10)
+    ax.annotate("the lab's two dishes, measured: %.1f to 1.9 km" % near, (1.9, n3 + RES), xytext=(0, -12), textcoords="offset points", fontsize=fs.T_SMALL, color=fs.INK, ha="right", va="top", zorder=7,
+                bbox=dict(boxstyle="round,pad=0.15", fc=fs.SURFACE, ec="none"))
     print("t1_08_range: needs %.2f and %.2f dB" % (n3, n5))
     ax.set_xlim(0.05, 12), ax.set_ylim(25, 75)
     ax.set_xticks([0.05, 0.1, 0.3, 1, 3, 10], ["50 m", "100 m", "300 m", "1 km", "3 km", "10 km"])

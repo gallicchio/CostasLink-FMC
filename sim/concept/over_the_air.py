@@ -50,7 +50,7 @@ KW = int(round(WAIT / M.DT))
 def lasting(v):
     """the largest size that |v| keeps for WAIT"""
     from scipy.ndimage import minimum_filter1d
-    return float(max(minimum_filter1d(np.maximum(x, 0.0), KW).max() for x in (v, -v)))
+    return float(max(minimum_filter1d(np.maximum(x, 0.0), KW, mode="constant", cval=0.0).max() for x in (v, -v)))      # nothing before the first sample: until 2026-12-29 its mirror image was taken for it
 
 
 def through(d, taps, H0):

@@ -90,9 +90,10 @@ def judge(f, h, fc):
             late.append((k - k0) * M.DT)
             p = v[min(k + int(OA.TAKE / M.DT), len(v) - 1)]
             off = max(off, abs(p.real - i), abs(p.imag - j))
-            after = v[(t > M.HOLD + OA.WANTS[(g, i, j)][1]) & (t < M.HOLD + 60)]
+            after = v[(t > M.HOLD + OA.WANTS[(g, i, j)][1] + late[-1]) & (t < M.HOLD + 60)]      # from the end of the message as it arrives here: a shifted edge is no residue
             ghost = max(ghost, OA.lasting(after.real), OA.lasting(after.imag))
-            w.append(np.interp(OA.WANTS[(g, i, j)][0] + OA.TAKE, t, v.real) + 1j * np.interp(OA.WANTS[(g, i, j)][0] + OA.TAKE, t, v.imag))
+            T = OA.WANTS[(g, i, j)][0] + late[-1] + OA.TAKE                    # the timer starts with this message's own first comparator
+            w.append(np.interp(T, t, v.real) + 1j * np.interp(T, t, v.imag))
             ms.append((i, j))
         ij, w, best = np.array(ms), np.array(w), -9.0
         for ph in np.radians(np.arange(-45, 45.1, 1.0)):

@@ -659,7 +659,7 @@ arrives is 40 billionths of a watt. That is plenty, because the receiver's own n
 doubling of the distance spreads the same power over four times the area and costs 6, so they buy one doubling, and
 the reach is 2 km.
 
-#### Slide: Two small dishes carry the 3 x 3 grid for 2 km
+#### Slide: Two small dishes carry the 3 x 3 grid for 1 to 2 km
 
 ![Signal to noise against distance, with the grids' needs](img/t1_08_range.png)
 
@@ -667,7 +667,8 @@ The link budget at 5.8 GHz with a dish at each end that gathers 250 times what a
 card at the dish: 100 mW (+20 dBm) at the transmitter's peak gives 44 dB of signal to noise at 1 km, with 4 dB allowed
 for cables and pointing (estimated). Holding 6 dB back for weather, the 3 x 3 grid reaches 2.0 km and the 5 x 5 grid
 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and 2.8 km; the antenna jacks can
-already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
+already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4). The thick bar is what the lab's own two
+dishes would do. They gather less than the 24 dBi that is printed on them, as "A dish has an echo of its own", below, tells.
 
 #### The message comes twice
 
@@ -702,6 +703,36 @@ than hurts. For dishes 1 km apart that is 3.6 m above the open roof or ground be
 The antenna's own cable makes a copy too. A little of the wave turns round where the cable meets the card, runs back up,
 turns round again at the antenna, and comes down a second time. What keeps that copy faint is a good match at the card's
 jack: [Tutorial 3](3_from_concept_to_copper.md), section 11, shows how one is made.
+
+#### A dish has an echo of its own
+
+![A dish has an echo of its own](anim/inside.gif)
+
+[MP4 for a slide](anim/inside.mp4) · [still](anim/inside.png)
+
+A dish looks like the simplest thing in the whole link: a mirror. But the mirror only turns the wave. What makes the wave
+is a small antenna in front of it, and a lead carries the signal from the plug, through the middle of the mirror, out to
+that small antenna. So the wave first travels away along the lead, for 1.1 ns, then back to the mirror, for half a
+nanosecond, and only then leaves for the other station.
+
+That has two consequences, and both could be measured on the two grid dishes that the lab already owns.
+
+- **It costs time.** One pass through a dish takes 1.6 ns. A station that hears a question and answers it passes through
+  a dish twice, so 3.2 ns come on top of the card's 9.4. No electronics can win them back; a shorter lead can.
+- **It makes copies.** Wherever the wave meets a change, a little turns round. Some goes from the small antenna back to
+  the plug and out again, and is late by twice the lead: 2 ns. Some goes from the mirror back to the small antenna and
+  out again, and is late by twice that way: 1 ns. Each copy carries about a sixtieth of the power. (The two times fit
+  what was measured. That the copies really take these two ways is likely, not shown.)
+
+What does it do to a message? Its end is a little less sharp. With nine points on the plane the steps are large and
+nothing goes wrong: in the simulation, with these antennas and every other known fault at once, 14 400 messages of
+14 400 were read correctly. With twenty-five points the steps are half as large, and the logic must wait a little longer
+before it believes its comparators, 1.65 ns in place of 1.2. Then 15 of 7200 were wrong at the worse of two carriers.
+
+The measurement had one more surprise. The dishes are sold as 24 dBi, which means that they gather 250 times what a
+plain antenna would. Measured, they gather 80 to 160 times. So with these two dishes the 3 x 3 grid reaches 1.1 to
+1.9 km, not the 2.0 of the sum. A number from a catalogue is a promise; put your own measurement into the sum
+as soon as you have one.
 
 #### A quick edge takes a lot of room
 
@@ -805,6 +836,7 @@ against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 |---|---|
 | measured, in an FPGA without the card | the settling delay and its gates: 0.71 to 0.73 of the time that the tools give for the slowest chip |
 | measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
+| measured, on the lab's two grid dishes | 1.6 ns for one pass; copies 1 and 2 ns late; 19 to 22 dBi, where 24 is printed |
 | simulated or estimated, for this board | everything else above: 9.4 ns typical (about 10.5 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 

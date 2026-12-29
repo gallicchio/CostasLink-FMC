@@ -59,6 +59,8 @@ def rows():
     ph = load("sim/concept/photons.json")
     occ = load("sim/concept/occupied.json")["grids"]["3x3"]
     lab = load("sim/concept/measured_air.json")
+    every = {(q["grid"], q["copy_db"], q["settled_for_ns"]): q["messages"] - q["right"] for q in load("sim/concept/everything.json")["rows"]}
+    assert every["3x3", "5.25 GHz", 1.2] == every["3x3", "5.75 GHz", 1.2] == 0, "Tutorial 1 says that all 14 400 came right"
     iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
     horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
     pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
@@ -88,6 +90,9 @@ def rows():
         ("README.md", r"no wrong answer in %s 200 simulated messages of the 3 x 3 grid" % N, [-0.2 + sum(r["messages"] for r in load("sim/concept/everything.json")["rows"] if r["grid"] == "3x3" and r["must"] == 1.0 and r["right"] == r["messages"]) / 1000]),
         ("README.md", r"spends %s ns between the mirror and the plug \(measured\), %s ns for the way in" % (N, N), [lab["passing"]["one_pass_ns"], 2 * lab["passing"]["one_pass_ns"]]),
         ("README.md", r"measured 19 to 22 each, which makes %s to 1\.9 km of\s+the 2\.0" % N, [km[0] * min(v["range_times"] for k, v in lab["gain"].items() if k != "5.50")]),
+        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"One pass through a dish takes %s ns" % N, [lab["passing"]["one_pass_ns"]]),
+        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"so %s ns come on top of the card's %s\." % (N, N), [2 * lab["passing"]["one_pass_ns"], typ]),
+        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"1\.65 ns in place of 1\.2\. Then %s of 7200" % N, [every["5x5", "5.75 GHz", 1.65]]),
         ("sim/concept/NOTES.md", r"\*\*They make a copy of their own: -%s dB, %s ns late" % (N, N), [-min(c["db"] for c in lab["copies"]["as measured"]), max(c["late_ns"] for c in lab["copies"]["as measured"])]),
         ("sim/concept/NOTES.md", r"at least %s and %s are left\*\*" % (N, N), [min(r[g]["cured"] for r in lab["rows"]) for g in ("3x3", "5x5")]),
         ("README.md", r"its quick edges make it %s MHz wide" % N, [round(occ["width_99_percent_MHz"], -1)]),

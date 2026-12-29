@@ -184,13 +184,13 @@ So with the thresholds set on the idle the 3 x 3 grid stands a copy of about -15
 
 | 200 random rooms, 8 m of link, idle at 38 dB | strongest echo (median) | carry the 3 x 3 / 5 x 5 grid | with both cures |
 |---|---|---|---|
-| horns, 15 dBi | -13 dB | 44 % / 18 % | all / all |
+| horns, 15 dBi | -13 dB | 61 % / 25 % | all / all |
 | dishes, 24 dBi | -27 dB | all / 80 % | all / all |
 
 The cures are simulated in gates too, with noise and a copy of -8 dB (`gateware/fastpath/settle_check.py`): 48 of 256 messages showed another pattern and were answered
 twice without `quiet.v`, none with it. **The price:** no message may come until the copies are over, about 0.1 us here.
 
-(All with the chain as it is since the antenna jacks were matched, DESIGN_NOTES 19.23. Before, it rang a little more by itself: 0.18 and 0.29, -24 dB for the 5 x 5, 16 % and 66 % of the rooms.)
+(All with the chain as it is since the antenna jacks were matched, DESIGN_NOTES 19.23. Before, it rang a little more by itself: 0.18 and 0.29, -24 dB for the 5 x 5. The horns' row said 44 % and 18 % until the evening's end: what is left of a message had been measured over half a nanosecond at its start, not a whole one.)
 
 **The antenna's own cable makes a copy too** (`cable_echo.py`). What comes down the cable is returned a little by the card, by the antenna once more, and arrives a round trip late; the sending end makes
 another. With 14 dB of return loss at the antennas, 1 m of LMR-400 and both ends in step at 5.8 GHz they came to -16.5 dB with 100 pF at the jacks and come to -19.2 dB with 1.5 pF: the 3 x 3 grid has room (0.34 of its half step), the 5 x 5 not
@@ -366,10 +366,10 @@ Until here the antennas were ideal: 24 dBi each, with no memory. Rev A's two gri
 
 * **They are weaker than their label.** Together 41 dB at 5.75 GHz and 39 at 5.25 (Friis, cables taken off), 19 to 20 dBi each. In October, freshly peaked, 44 dB at 5.8 GHz (rev A's `BRINGUP.md`). The budget has 48 less 3.3 for connectors, pointing and
   polarisation. So with these antennas the ranges are 0.94 of the table's at the best, 0.65 at 5.75 GHz and 0.56 at 5.25 as they stood in November: **1.1 to 1.9 km for the 3 x 3 grid, not 2.0.**
-* **They make a copy of their own: -14 dB, 2.1 ns late,** the same in both measurements and with the cables divided out. It is stronger than what section 5 allows either grid without the cures (-15 and -22 dB). The room's own echoes are all more than 28 dB down.
+* **They make a copy of their own: -14 dB, 2.1 ns late,** the same in both measurements and with the cables divided out. That is stronger than what section 5 allows either grid at the worst phase without the cures (-15 and -22 dB). The room's own echoes are all more than 28 dB down.
   Seen finer, there are two of -18 dB, at 1.2 and 2.0 ns. Those are the times of one more trip between feed and mirror, and of one more trip along the antenna's own lead; that these cause them is likely, not shown.
-* **What it takes of the half step (0.5):** 3 x 3 0.22 to 0.37 at three carriers, 5 x 5 0.23 to 0.66 (0.11 and 0.20 without antennas). **With both cures of section 5 at least 0.46 and 0.42 are left** (0.57 and 0.51 without antennas). So with real antennas the
-  cures are not for bad rooms only: always set the thresholds on received messages, and always keep silent after an answer.
+* **What it takes of the half step (0.5):** at this card's two carriers 3 x 3 0.08 to 0.28, 5 x 5 0.25 to 0.59; at 5.5 GHz up to 0.47 and 0.86 (0.15 and 0.24 without antennas). **With both cures of section 5 at least 0.46 and 0.42 are left** (0.57 and 0.51 without antennas). So with these
+  antennas the 3 x 3 grid could do without the cures at 5.25 and 5.75 GHz, and the 5 x 5 could not. Another carrier or another antenna moves it: use both always.
 * **With all the faults of section 9 as well,** the 3 x 3 grid still answers 14 400 messages of 14 400 right. The 5 x 5 grid errs in 2 of 100 at 5.75 GHz with a settling time of 1.2 ns, and in 2 of 1000 with 1.65 ns: with such antennas set `settle.v` to 14 stages, not 11.
 * **A wave spends 1.6 ns in each of them:** 1.07 ns in the lead from the plug to the feed and 0.51 ns between feed and mirror (15 cm), read from the reflections at the plug, four readings within 0.04 ns. The prover receives through one and answers through one:
   **3.2 ns on top of the card's 9.4,** before any cable. An antenna whose feed is its plug (a horn, or a coax-fed panel) saves most of that.
