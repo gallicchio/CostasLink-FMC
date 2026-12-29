@@ -892,6 +892,8 @@ def race(frames=None):
     read = [label(ax, xv1 + 1.5, 0, "", size=T_NOTE, ha="left"), label(ax, xv2 - 1.5, 0, "", size=T_NOTE, ha="right")]
     fs.legend_row(c.fig, [(fs.BLUE, "verifier 1's challenge", "line"), (fs.ORANGE, "verifier 2's challenge", "line"), (fs.AQUA, "the answers", "line")],
                   x=0.045, y=0.815, size=T_NOTE)
+    swatch, = ax.plot([], [], color="#cfd3d8", lw=2.8)
+    before = label(ax, 106.6, 73.4, "", size=T_NOTE, ha="left")
     c.footer("A line of space, the verifiers 30 m either side. 25 ns is what the predecessor of this card was measured at; this card is estimated at 12.")
 
     def run(dx, delay):
@@ -913,6 +915,8 @@ def race(frames=None):
             fly = ta < tn < tb
             dt.set_data([xn] if fly else [], [ys] if fly else [])
         prev = run(*acts3[k - 1][1:]) if k else []
+        before.set_text(("", "before: the instant answer", "before: the slow prover")[k])
+        swatch.set_data([101.4, 105.4] if k else [], [73.4, 73.4] if k else [])
         for i, ln in enumerate(old):
             if i < len(prev):
                 xa, xb, ta, tb = prev[i]
