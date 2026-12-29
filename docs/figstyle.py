@@ -14,6 +14,9 @@ on every machine) and a PNG 2560 pixels wide.
     fs.footer(fig, "sim/concept/decision.py")
     fs.save(fig, "t1_decision")                       # docs/tutorials/img/t1_decision.svg and .png
 
+A title, subtitle or footer that runs off the slide is reported on standard output ("figstyle: TITLE TOO LONG ..."):
+shorten it. About 50 characters fit in a title beside its tag, 100 in a subtitle, 130 in a footer.
+
     fig, ax = fs.canvas("A drawing, not a plot", "its units are 160 x 90, y up", evidence="design")
     fs.box(ax, 10, 40, 30, 14, "LNA", "two stages"); fs.arrow(ax, (40, 47), (55, 47), label="1.3 ns")
 
@@ -71,13 +74,21 @@ def setup():
 
 
 def _head(fig, title, subtitle, evidence):
-    fig.text(0.045, 0.945, title, fontsize=T_TITLE, fontweight="bold", color=INK, ha="left", va="center")
-    if subtitle:
-        fig.text(0.045, 0.882, subtitle, fontsize=T_SUB, color=INK2, ha="left", va="center")
+    r = fig.canvas.get_renderer()
+    inv = fig.transFigure.inverted()
+    limit = 0.957
     if evidence:
         word = EVIDENCE.get(evidence, evidence.upper())
-        fig.text(0.957, 0.945, word, fontsize=T_MIN, fontweight="bold", color=INK2, ha="right", va="center",
-                 bbox=dict(boxstyle="round,pad=0.45,rounding_size=0.9", fc=PANEL, ec=PANEL_EDGE, lw=1.0))
+        t = fig.text(0.957, 0.945, word, fontsize=T_MIN, fontweight="bold", color=INK2, ha="right", va="center",
+                     bbox=dict(boxstyle="round,pad=0.45,rounding_size=0.9", fc=PANEL, ec=PANEL_EDGE, lw=1.0))
+        limit = t.get_window_extent(r).transformed(inv).x0 - 0.02
+    t = fig.text(0.045, 0.945, title, fontsize=T_TITLE, fontweight="bold", color=INK, ha="left", va="center")
+    if t.get_window_extent(r).transformed(inv).x1 > limit:
+        print("figstyle: TITLE TOO LONG, it runs into the tag or off the slide: %r" % title)
+    if subtitle:
+        t = fig.text(0.045, 0.882, subtitle, fontsize=T_SUB, color=INK2, ha="left", va="center")
+        if t.get_window_extent(r).transformed(inv).x1 > 0.965:
+            print("figstyle: SUBTITLE TOO LONG, it runs off the slide: %r" % subtitle)
 
 
 def chart(title, subtitle=None, evidence=None, rect=(0.085, 0.135, 0.865, 0.675), ncols=1, nrows=1, wspace=0.22,
@@ -123,8 +134,10 @@ def panel_title(ax, text, sub=None):
 
 
 def footer(fig, text, y=0.035):
-    """Where the figure's numbers come from: a script, a data sheet, a measurement's file."""
-    fig.text(0.045, y, text, fontsize=T_MIN, color=INK2, ha="left", va="center")
+    """Where the figure's numbers come from: a script, a data sheet, a measurement's file. One line."""
+    t = fig.text(0.045, y, text, fontsize=T_MIN, color=INK2, ha="left", va="center")
+    if t.get_window_extent(fig.canvas.get_renderer()).transformed(fig.transFigure.inverted()).x1 > 0.965:
+        print("figstyle: FOOTER TOO LONG, it runs off the slide: %r" % text)
 
 
 def refline(ax, value, text, axis="y", side="right", dy=0.012, color=INK2):

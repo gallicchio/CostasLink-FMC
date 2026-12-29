@@ -93,7 +93,7 @@ def t1_02_station():
     """The prover's loop: what happens between the challenge arriving and the answer leaving, and which parts of it
     are this card."""
     fig, ax = fs.canvas("The radio is two short legs of the prover's loop",
-                        "Challenge in, basis set, photon measured, answer out. The optics and the cables take longer than the card.",
+                        "Challenge in, basis set, photon measured, answer out. The optics take longer than the card.",
                         evidence="estimated")
     from matplotlib.patches import Rectangle
     yb, h = 42.0, 18.0
@@ -298,7 +298,110 @@ def t1_05_card():
     fs.save(fig, "t1_05_card")
 
 
-ALL = [t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card]
+# ---------------------------------------------------------------------------------------------------------------------
+def t2_01_twoway():
+    """Two-way time transfer: what each station stamps, and what the two differences give."""
+    fig, ax = fs.canvas("Send a mark each way, and the path between drops out",
+                        "Each station stamps when it sends and when it hears. The two trips' difference is the clocks' offset.",
+                        evidence="concept")
+    xa, xb, y0, y1 = 27.0, 78.0, 12.0, 72.0
+    for x, name in ((xa, "station A"), (xb, "station B")):
+        ax.plot([x, x], [y0, y1], color=fs.AXIS, lw=1.8, zorder=2)
+        fs.text(ax, x, y0 - 4.0, name, weight="bold")
+    ax.annotate("", (6.5, y1), (6.5, y0), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.4))
+    fs.text(ax, 4.2, (y0 + y1) / 2, "time", size=fs.T_MIN, color=fs.INK2, rotation=90)
+    t1, t2, t3, t4 = 19.0, 37.0, 47.0, 65.0
+    fs.arrow(ax, (xa, t1), (xb, t2), color=fs.BLUE, lw=3.2, head=17)
+    fs.arrow(ax, (xb, t3), (xa, t4), color=fs.ORANGE, lw=3.2, head=17)
+    for x, y, lab, col, ha, dx in ((xa, t1, "t₁  A sends", fs.BLUE, "right", -2.5), (xb, t2, "t₂  B hears", fs.BLUE, "left", 2.5),
+                                   (xb, t3, "t₃  B sends", fs.ORANGE, "left", 2.5), (xa, t4, "t₄  A hears", fs.ORANGE, "right", -2.5)):
+        fs.dot(ax, x, y, col, size=11)
+        fs.text(ax, x + dx, y, lab, size=fs.T_SMALL, ha=ha)
+    fs.text(ax, (xa + xb) / 2, (t1 + t2) / 2 + 3.6, "a mark, A to B", size=fs.T_MIN, rotation=19.4)
+    fs.text(ax, (xa + xb) / 2, (t3 + t4) / 2 + 3.6, "a mark, B to A", size=fs.T_MIN, rotation=-19.4)
+    fs.text(ax, xa, y1 + 2.6, "reads A's clock", size=fs.T_MIN, color=fs.INK2)
+    fs.text(ax, xb, y1 + 2.6, "reads B's clock", size=fs.T_MIN, color=fs.INK2)
+    # the two results
+    bx, bw = 100.0, 54.0
+    fs.box(ax, bx, 54.0, bw, 18.0, fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.2)
+    fs.text(ax, bx + 3.0, 67.5, "B's clock is ahead by", size=fs.T_SMALL, ha="left", color=fs.INK2)
+    fs.text(ax, bx + 3.0, 60.0, "½ [ (t₂ − t₁) − (t₄ − t₃) ]", size=fs.T_BODY + 3, ha="left", weight="bold")
+    fs.box(ax, bx, 33.0, bw, 18.0, fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.2)
+    fs.text(ax, bx + 3.0, 46.5, "the flight time is", size=fs.T_SMALL, ha="left", color=fs.INK2)
+    fs.text(ax, bx + 3.0, 39.0, "½ [ (t₂ − t₁) + (t₄ − t₃) ]", size=fs.T_BODY + 3, ha="left", weight="bold")
+    fs.text(ax, bx + 1.0, 26.0, "Cancels: all that both trips share.", size=fs.T_SMALL, ha="left", weight="bold")
+    fs.text(ax, bx + 1.0, 21.6, "The air, a swaying mast, the distance.", size=fs.T_MIN, ha="left", color=fs.INK2)
+    fs.text(ax, bx + 1.0, 14.6, "Stays: what delays one trip only.", size=fs.T_SMALL, ha="left", weight="bold")
+    fs.text(ax, bx + 1.0, 10.2, "Reflections, and each card's own delays.", size=fs.T_MIN, ha="left", color=fs.INK2)
+    fs.footer(fig, "docs/TIME_TRANSFER.md section 2. 10 ps between two verifiers is 1.5 mm of position.")
+    fs.save(fig, "t2_01_twoway")
+
+
+def t2_02_rulers():
+    """Three rulers on one log axis: what each reads to, and how often it repeats."""
+    import numpy as np
+    fig, ax = fs.chart("Three rulers: each tells the next which tick",
+                       "A ruler repeats, so a coarser one must name the tick, to within half of it.",
+                       evidence="estimated", rect=(0.20, 0.17, 0.75, 0.60))
+    rows = [("1 pps from GPS", 15e3, 1e12, "reads to 10 to 20 ns, repeats every second", fs.SERIES[2]),
+            ("marks on the radio", 17.0, 1e7, "one mark reads to 17 ps; they repeat every 10 µs", fs.SERIES[1]),
+            ("the carrier's phase", 0.25, 190.5, "reads to 0.1 to 0.4 ps, repeats every 190 ps (5.25 GHz)", fs.SERIES[0])]
+    for i, (name, res, rep, a, col) in enumerate(rows):
+        y = 2 - i
+        ax.plot([res, rep], [y, y], color=col, lw=14, solid_capstyle="butt", zorder=3)
+        ax.text(res, y + 0.20, a, fontsize=fs.T_SMALL, color=fs.INK, ha="left", va="bottom")
+        if i:                                              # half its tick: what the coarser ruler must reach
+            ax.plot([rep / 2, rep / 2], [y - 0.16, y - 0.62], color=fs.INK2, lw=1.5, ls=(0, (6, 4)), zorder=2)
+    ax.text(5e6 * 1.6, 1 - 0.42, "half of 10 µs: GPS is 300 times finer", fontsize=fs.T_MIN, color=fs.INK2, ha="left",
+            va="center")
+    ax.text(95.0 * 1.6, 0 - 0.42, "half a carrier cycle, 95 ps: the marks must be finer than this", fontsize=fs.T_MIN,
+            color=fs.INK2, ha="left", va="center")
+    ax.set_xscale("log")
+    ax.set_xlim(0.03, 3e12)
+    ax.set_ylim(-0.8, 2.6)
+    ax.set_yticks([2, 1, 0])
+    ax.set_yticklabels([r[0] for r in rows], fontsize=fs.T_BODY, color=fs.INK, fontweight="bold")
+    ax.set_xticks([0.1, 1, 10, 100, 1e3, 1e6, 1e9, 1e12])
+    ax.set_xticklabels(["0.1 ps", "1 ps", "10 ps", "100 ps", "1 ns", "1 µs", "1 ms", "1 s"])
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("a bar runs from what its ruler reads to (left) to how often it repeats (right)")
+    fs.footer(fig, "Marks and carrier: sim/twtt, at 38 dB of signal to noise. GPS: an estimate. "
+                   "VLBI's group delay and phase delay work the same way.")
+    fs.save(fig, "t2_02_rulers")
+
+
+def t2_03_clock_tree():
+    """Rev C's station clock and where it goes."""
+    fig, ax = fs.canvas("One clean oscillator is the station's time",
+                        "The two-way result steers it. Everything on the card that keeps time is cut from it.",
+                        evidence="design")
+    B, W = fs.BLUE, fs.BLUE_WASH
+    fs.box(ax, 6.0, 32.0, 32.0, 24.0, fc=W, ec=B, lw=2.4)
+    fs.text(ax, 22.0, 49.5, "station clock", weight="bold")
+    fs.text(ax, 22.0, 44.0, "250 MHz", size=fs.T_BODY + 4, weight="bold")
+    fs.text(ax, 22.0, 37.2, "one oscillator,\nsteered in frequency", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
+    fs.arrow(ax, (22.0, 20.0), (22.0, 32.0), color=fs.ORANGE, lw=2.8)
+    fs.text(ax, 22.0, 15.5, "the two-way result,\nfrom the FPGA", size=fs.T_MIN, linespacing=1.2)
+    rows = [(63.0, "the FPGA's time base", "stamps every input, times every mark", "250 MHz"),
+            (47.5, "both synthesizers", "carriers at 21 and 23 times 250 MHz:\n5.25 and 5.75 GHz", "÷ 2: 125 MHz"),
+            (32.0, "flip-flops at the jacks", "CLK OUT and PPS OUT: the FPGA says\nwhich edge, the clock says when", "250 MHz"),
+            (16.5, "a gate, then the receiver", "its harmonics at 5.25 and 5.75 GHz\nare a tone to measure the card by", "250 MHz")]
+    xs, xr, w, h = 46.0, 70.0, 84.0, 12.6
+    ax.plot([38.0, xs], [44.0, 44.0], color=B, lw=2.8, zorder=4, solid_capstyle="round")
+    ax.plot([xs, xs], [rows[-1][0] + h / 2, rows[0][0] + h / 2], color=B, lw=2.8, zorder=4, solid_capstyle="round")
+    for y, t, sub, f in rows:
+        fs.arrow(ax, (xs, y + h / 2), (xr, y + h / 2), color=B, lw=2.8)
+        fs.text(ax, (xs + xr) / 2 + 0.5, y + h / 2 + 2.3, f, size=fs.T_MIN)
+        fs.box(ax, xr, y, w, h, fc=fs.SURFACE, ec=fs.PANEL_EDGE)
+        fs.text(ax, xr + 3.0, y + h / 2, t, size=fs.T_SMALL, weight="bold", ha="left")
+        fs.text(ax, xr + 38.0, y + h / 2, sub, size=fs.T_MIN, color=fs.INK2, ha="left", linespacing=1.2)
+    fs.footer(fig, "Rev C: an Si549 through an LMK1D1204 fan-out; MC100EP52 flip-flops; an NB7L1008 gate. "
+                   "docs/REVC_PLAN.md section 2.")
+    fs.save(fig, "t2_03_clock_tree")
+
+
+ALL = [t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card, t2_01_twoway, t2_02_rulers, t2_03_clock_tree]
 
 if __name__ == "__main__":
     want = sys.argv[1:]
