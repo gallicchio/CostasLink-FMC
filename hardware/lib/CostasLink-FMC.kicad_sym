@@ -656,7 +656,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 81.28 0)
+			(at 0 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -664,7 +664,7 @@
 			)
 		)
 		(property "Value" "AD9251-80"
-			(at 0 -81.28 0)
+			(at 0 -87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -700,8 +700,8 @@
 		)
 		(symbol "AD9251-80_0_1"
 			(rectangle
-				(start -20.32 74.93)
-				(end 20.32 -74.93)
+				(start -20.32 81.28)
+				(end 20.32 -81.28)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -713,7 +713,7 @@
 		)
 		(symbol "AD9251-80_1_1"
 			(pin passive line
-				(at -25.40 64.77 0)
+				(at -25.40 71.12 0)
 				(length 5.08)
 				(name "VIN+A"
 					(effects
@@ -731,7 +731,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 46.99 0)
+				(at -25.40 53.34 0)
 				(length 5.08)
 				(name "VIN-A"
 					(effects
@@ -749,7 +749,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 26.67 0)
+				(at -25.40 33.02 0)
 				(length 5.08)
 				(name "VIN+B"
 					(effects
@@ -767,7 +767,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 8.89 0)
+				(at -25.40 15.24 0)
 				(length 5.08)
 				(name "VIN-B"
 					(effects
@@ -785,7 +785,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 -3.81 0)
+				(at -25.40 -10.16 0)
 				(length 5.08)
 				(name "VREF"
 					(effects
@@ -803,7 +803,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 -11.43 0)
+				(at -25.40 -17.78 0)
 				(length 5.08)
 				(name "SENSE"
 					(effects
@@ -821,7 +821,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 -19.05 0)
+				(at -25.40 -25.40 0)
 				(length 5.08)
 				(name "VCM"
 					(effects
@@ -839,7 +839,7 @@
 				)
 			)
 			(pin passive line
-				(at -25.40 -26.67 0)
+				(at -25.40 -33.02 0)
 				(length 5.08)
 				(name "RBIAS"
 					(effects
@@ -857,7 +857,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -36.83 0)
+				(at -25.40 -43.18 0)
 				(length 5.08)
 				(name "CLK+"
 					(effects
@@ -875,7 +875,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -46.99 0)
+				(at -25.40 -53.34 0)
 				(length 5.08)
 				(name "CLK-"
 					(effects
@@ -893,7 +893,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -52.07 0)
+				(at -25.40 -58.42 0)
 				(length 5.08)
 				(name "SYNC"
 					(effects
@@ -911,7 +911,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -25.40 -59.69 0)
+				(at -25.40 -66.04 0)
 				(length 5.08)
 				(name "SDIO/DCS"
 					(effects
@@ -929,7 +929,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -62.23 0)
+				(at -25.40 -68.58 0)
 				(length 5.08)
 				(name "SCLK/DFS"
 					(effects
@@ -947,7 +947,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -64.77 0)
+				(at -25.40 -71.12 0)
 				(length 5.08)
 				(name "CSB"
 					(effects
@@ -965,7 +965,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -69.85 0)
+				(at -25.40 -76.20 0)
 				(length 5.08)
 				(name "OEB"
 					(effects
@@ -983,7 +983,7 @@
 				)
 			)
 			(pin input line
-				(at -25.40 -72.39 0)
+				(at -25.40 -78.74 0)
 				(length 5.08)
 				(name "PDWN"
 					(effects
@@ -1001,7 +1001,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 64.77 180)
+				(at 25.40 71.12 180)
 				(length 5.08)
 				(name "DCOA"
 					(effects
@@ -1019,7 +1019,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 62.23 180)
+				(at 25.40 68.58 180)
 				(length 5.08)
 				(name "D0A"
 					(effects
@@ -1037,7 +1037,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 59.69 180)
+				(at 25.40 66.04 180)
 				(length 5.08)
 				(name "D1A"
 					(effects
@@ -1055,7 +1055,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 57.15 180)
+				(at 25.40 63.50 180)
 				(length 5.08)
 				(name "D2A"
 					(effects
@@ -1073,7 +1073,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 54.61 180)
+				(at 25.40 60.96 180)
 				(length 5.08)
 				(name "D3A"
 					(effects
@@ -1091,7 +1091,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 52.07 180)
+				(at 25.40 58.42 180)
 				(length 5.08)
 				(name "D4A"
 					(effects
@@ -1109,7 +1109,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 49.53 180)
+				(at 25.40 55.88 180)
 				(length 5.08)
 				(name "D5A"
 					(effects
@@ -1127,7 +1127,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 46.99 180)
+				(at 25.40 53.34 180)
 				(length 5.08)
 				(name "D6A"
 					(effects
@@ -1145,7 +1145,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 44.45 180)
+				(at 25.40 50.80 180)
 				(length 5.08)
 				(name "D7A"
 					(effects
@@ -1163,7 +1163,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 41.91 180)
+				(at 25.40 48.26 180)
 				(length 5.08)
 				(name "D8A"
 					(effects
@@ -1181,7 +1181,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 39.37 180)
+				(at 25.40 45.72 180)
 				(length 5.08)
 				(name "D9A"
 					(effects
@@ -1199,7 +1199,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 36.83 180)
+				(at 25.40 43.18 180)
 				(length 5.08)
 				(name "D10A"
 					(effects
@@ -1217,7 +1217,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 34.29 180)
+				(at 25.40 40.64 180)
 				(length 5.08)
 				(name "D11A"
 					(effects
@@ -1235,7 +1235,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 31.75 180)
+				(at 25.40 38.10 180)
 				(length 5.08)
 				(name "D12A"
 					(effects
@@ -1253,7 +1253,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 29.21 180)
+				(at 25.40 35.56 180)
 				(length 5.08)
 				(name "D13A"
 					(effects
@@ -1271,7 +1271,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 26.67 180)
+				(at 25.40 33.02 180)
 				(length 5.08)
 				(name "ORA"
 					(effects
@@ -1289,7 +1289,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 16.51 180)
+				(at 25.40 22.86 180)
 				(length 5.08)
 				(name "DCOB"
 					(effects
@@ -1307,7 +1307,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 13.97 180)
+				(at 25.40 20.32 180)
 				(length 5.08)
 				(name "D0B"
 					(effects
@@ -1325,7 +1325,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 11.43 180)
+				(at 25.40 17.78 180)
 				(length 5.08)
 				(name "D1B"
 					(effects
@@ -1343,7 +1343,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 8.89 180)
+				(at 25.40 15.24 180)
 				(length 5.08)
 				(name "D2B"
 					(effects
@@ -1361,7 +1361,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 6.35 180)
+				(at 25.40 12.70 180)
 				(length 5.08)
 				(name "D3B"
 					(effects
@@ -1379,7 +1379,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 3.81 180)
+				(at 25.40 10.16 180)
 				(length 5.08)
 				(name "D4B"
 					(effects
@@ -1397,7 +1397,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 1.27 180)
+				(at 25.40 7.62 180)
 				(length 5.08)
 				(name "D5B"
 					(effects
@@ -1415,7 +1415,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -1.27 180)
+				(at 25.40 5.08 180)
 				(length 5.08)
 				(name "D6B"
 					(effects
@@ -1433,7 +1433,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -3.81 180)
+				(at 25.40 2.54 180)
 				(length 5.08)
 				(name "D7B"
 					(effects
@@ -1451,7 +1451,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -6.35 180)
+				(at 25.40 0.00 180)
 				(length 5.08)
 				(name "D8B"
 					(effects
@@ -1469,7 +1469,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -8.89 180)
+				(at 25.40 -2.54 180)
 				(length 5.08)
 				(name "D9B"
 					(effects
@@ -1487,7 +1487,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -11.43 180)
+				(at 25.40 -5.08 180)
 				(length 5.08)
 				(name "D10B"
 					(effects
@@ -1505,7 +1505,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -13.97 180)
+				(at 25.40 -7.62 180)
 				(length 5.08)
 				(name "D11B"
 					(effects
@@ -1523,7 +1523,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -16.51 180)
+				(at 25.40 -10.16 180)
 				(length 5.08)
 				(name "D12B"
 					(effects
@@ -1541,7 +1541,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -19.05 180)
+				(at 25.40 -12.70 180)
 				(length 5.08)
 				(name "D13B"
 					(effects
@@ -1559,7 +1559,7 @@
 				)
 			)
 			(pin output line
-				(at 25.40 -21.59 180)
+				(at 25.40 -15.24 180)
 				(length 5.08)
 				(name "ORB"
 					(effects
@@ -1577,7 +1577,7 @@
 				)
 			)
 			(pin power_in line
-				(at -16.51 80.01 270)
+				(at -16.51 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1595,7 +1595,7 @@
 				)
 			)
 			(pin power_in line
-				(at -13.97 80.01 270)
+				(at -13.97 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1613,7 +1613,7 @@
 				)
 			)
 			(pin power_in line
-				(at -11.43 80.01 270)
+				(at -11.43 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1631,7 +1631,7 @@
 				)
 			)
 			(pin power_in line
-				(at -8.89 80.01 270)
+				(at -8.89 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1649,7 +1649,7 @@
 				)
 			)
 			(pin power_in line
-				(at -6.35 80.01 270)
+				(at -6.35 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1667,7 +1667,7 @@
 				)
 			)
 			(pin power_in line
-				(at -3.81 80.01 270)
+				(at -3.81 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1685,7 +1685,7 @@
 				)
 			)
 			(pin power_in line
-				(at -1.27 80.01 270)
+				(at -1.27 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1703,7 +1703,7 @@
 				)
 			)
 			(pin power_in line
-				(at 1.27 80.01 270)
+				(at 1.27 86.36 270)
 				(length 5.08)
 				(name "AVDD"
 					(effects
@@ -1721,7 +1721,7 @@
 				)
 			)
 			(pin power_in line
-				(at 8.89 80.01 270)
+				(at 8.89 86.36 270)
 				(length 5.08)
 				(name "DRVDD"
 					(effects
@@ -1739,7 +1739,7 @@
 				)
 			)
 			(pin power_in line
-				(at 11.43 80.01 270)
+				(at 11.43 86.36 270)
 				(length 5.08)
 				(name "DRVDD"
 					(effects
@@ -1757,7 +1757,7 @@
 				)
 			)
 			(pin power_in line
-				(at 13.97 80.01 270)
+				(at 13.97 86.36 270)
 				(length 5.08)
 				(name "DRVDD"
 					(effects
@@ -1775,7 +1775,7 @@
 				)
 			)
 			(pin power_in line
-				(at 16.51 80.01 270)
+				(at 16.51 86.36 270)
 				(length 5.08)
 				(name "DRVDD"
 					(effects
@@ -1793,7 +1793,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0.00 -80.01 90)
+				(at 0.00 -86.36 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -2935,7 +2935,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 15.24 0)
+			(at 0 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2943,7 +2943,7 @@
 			)
 		)
 		(property "Value" "ADS1115"
-			(at 0 -15.24 0)
+			(at 0 -34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2979,8 +2979,8 @@
 		)
 		(symbol "ADS1115_0_1"
 			(rectangle
-				(start -10.16 8.89)
-				(end 10.16 -8.89)
+				(start -10.16 27.94)
+				(end 10.16 -27.94)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -2991,26 +2991,8 @@
 			)
 		)
 		(symbol "ADS1115_1_1"
-			(pin input line
-				(at -15.24 6.35 0)
-				(length 5.08)
-				(name "ADDR"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
 			(pin passive line
-				(at -15.24 3.81 0)
+				(at -15.24 25.40 0)
 				(length 5.08)
 				(name "AIN0"
 					(effects
@@ -3028,7 +3010,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 1.27 0)
+				(at -15.24 2.54 0)
 				(length 5.08)
 				(name "AIN1"
 					(effects
@@ -3046,7 +3028,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -1.27 0)
+				(at -15.24 -20.32 0)
 				(length 5.08)
 				(name "AIN2"
 					(effects
@@ -3064,7 +3046,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -3.81 0)
+				(at -15.24 -25.40 0)
 				(length 5.08)
 				(name "AIN3"
 					(effects
@@ -3082,7 +3064,7 @@
 				)
 			)
 			(pin input line
-				(at -15.24 -6.35 0)
+				(at 15.24 25.40 180)
 				(length 5.08)
 				(name "SCL"
 					(effects
@@ -3099,8 +3081,26 @@
 					)
 				)
 			)
+			(pin input line
+				(at 15.24 20.32 180)
+				(length 5.08)
+				(name "ADDR"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
 			(pin open_collector line
-				(at 15.24 6.35 180)
+				(at 15.24 15.24 180)
 				(length 5.08)
 				(name "SDA"
 					(effects
@@ -3118,7 +3118,7 @@
 				)
 			)
 			(pin open_collector line
-				(at 15.24 1.27 180)
+				(at 15.24 7.62 180)
 				(length 5.08)
 				(name "ALERT/RDY"
 					(effects
@@ -3136,7 +3136,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0.00 13.97 270)
+				(at 0.00 33.02 270)
 				(length 5.08)
 				(name "VDD"
 					(effects
@@ -3154,7 +3154,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0.00 -13.97 90)
+				(at 0.00 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -11294,7 +11294,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 21.59 0)
+			(at 0 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11302,7 +11302,7 @@
 			)
 		)
 		(property "Value" "LTC5510"
-			(at 0 -21.59 0)
+			(at 0 -36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11338,8 +11338,8 @@
 		)
 		(symbol "LTC5510_0_1"
 			(rectangle
-				(start -10.16 15.24)
-				(end 10.16 -15.24)
+				(start -10.16 30.48)
+				(end 10.16 -30.48)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -11351,16 +11351,16 @@
 		)
 		(symbol "LTC5510_1_1"
 			(pin passive line
-				(at -15.24 12.70 0)
+				(at -15.24 27.94 0)
 				(length 5.08)
-				(name "TEMP"
+				(name "LO+"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "1"
+				(number "15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11369,115 +11369,7 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 10.16 0)
-				(length 5.08)
-				(name "IN+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 7.62 0)
-				(length 5.08)
-				(name "IN-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 5.08 0)
-				(length 5.08)
-				(name "EN"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 2.54 0)
-				(length 5.08)
-				(name "IADJ"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "8"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 0.00 0)
-				(length 5.08)
-				(name "OUT-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 -2.54 0)
-				(length 5.08)
-				(name "OUT+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 -5.08 0)
+				(at -15.24 20.32 0)
 				(length 5.08)
 				(name "LO-"
 					(effects
@@ -11495,16 +11387,124 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 -7.62 0)
+				(at -15.24 5.08 0)
 				(length 5.08)
-				(name "LO+"
+				(name "IN+"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "15"
+				(number "2"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 5.08)
+				(name "IN-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -15.24 0)
+				(length 5.08)
+				(name "EN"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -22.86 0)
+				(length 5.08)
+				(name "IADJ"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 27.94 180)
+				(length 5.08)
+				(name "OUT+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 5.08 180)
+				(length 5.08)
+				(name "OUT-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -17.78 180)
+				(length 5.08)
+				(name "TEMP"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "1"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11513,7 +11513,7 @@
 				)
 			)
 			(pin power_in line
-				(at -1.27 20.32 270)
+				(at -1.27 35.56 270)
 				(length 5.08)
 				(name "VCC1"
 					(effects
@@ -11531,7 +11531,7 @@
 				)
 			)
 			(pin power_in line
-				(at 1.27 20.32 270)
+				(at 1.27 35.56 270)
 				(length 5.08)
 				(name "VCC2"
 					(effects
@@ -11549,7 +11549,7 @@
 				)
 			)
 			(pin power_in line
-				(at -6.35 -20.32 90)
+				(at -6.35 -35.56 90)
 				(length 5.08)
 				(name "LGND"
 					(effects
@@ -11567,7 +11567,7 @@
 				)
 			)
 			(pin power_in line
-				(at -3.81 -20.32 90)
+				(at -3.81 -35.56 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -11585,7 +11585,7 @@
 				)
 			)
 			(pin power_in line
-				(at -1.27 -20.32 90)
+				(at -1.27 -35.56 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -11603,7 +11603,7 @@
 				)
 			)
 			(pin power_in line
-				(at 1.27 -20.32 90)
+				(at 1.27 -35.56 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -11621,7 +11621,7 @@
 				)
 			)
 			(pin power_in line
-				(at 3.81 -20.32 90)
+				(at 3.81 -35.56 90)
 				(length 5.08)
 				(name "TP"
 					(effects
@@ -11639,7 +11639,7 @@
 				)
 			)
 			(pin power_in line
-				(at 6.35 -20.32 90)
+				(at 6.35 -35.56 90)
 				(length 5.08)
 				(name "EP"
 					(effects
@@ -12750,7 +12750,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 38.10 0)
+			(at 0 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12758,7 +12758,7 @@
 			)
 		)
 		(property "Value" "NB7L1008"
-			(at 0 -38.10 0)
+			(at 0 -34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12794,8 +12794,8 @@
 		)
 		(symbol "NB7L1008_0_1"
 			(rectangle
-				(start -12.70 31.75)
-				(end 12.70 -31.75)
+				(start -25.40 27.94)
+				(end 25.40 -27.94)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -12807,7 +12807,7 @@
 		)
 		(symbol "NB7L1008_1_1"
 			(pin input line
-				(at -17.78 24.13 0)
+				(at -30.48 25.40 0)
 				(length 5.08)
 				(name "IN+"
 					(effects
@@ -12825,7 +12825,7 @@
 				)
 			)
 			(pin input line
-				(at -17.78 11.43 0)
+				(at -30.48 10.16 0)
 				(length 5.08)
 				(name "IN-"
 					(effects
@@ -12843,7 +12843,7 @@
 				)
 			)
 			(pin passive line
-				(at -17.78 -1.27 0)
+				(at -30.48 -7.62 0)
 				(length 5.08)
 				(name "VT"
 					(effects
@@ -12861,7 +12861,7 @@
 				)
 			)
 			(pin passive line
-				(at -17.78 -6.35 0)
+				(at -30.48 -12.70 0)
 				(length 5.08)
 				(name "VREFAC"
 					(effects
@@ -12879,43 +12879,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 24.13 180)
-				(length 5.08)
-				(name "Q0+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "31"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 8.89 180)
-				(length 5.08)
-				(name "Q0-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "30"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 3.81 180)
+				(at 30.48 25.40 180)
 				(length 5.08)
 				(name "Q1+"
 					(effects
@@ -12933,7 +12897,7 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 1.27 180)
+				(at 30.48 10.16 180)
 				(length 5.08)
 				(name "Q1-"
 					(effects
@@ -12951,16 +12915,16 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 -1.27 180)
+				(at 30.48 -5.08 180)
 				(length 5.08)
-				(name "Q2+"
+				(name "Q0+"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "27"
+				(number "31"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12969,196 +12933,16 @@
 				)
 			)
 			(pin passive line
-				(at 17.78 -3.81 180)
+				(at 30.48 -20.32 180)
 				(length 5.08)
-				(name "Q2-"
+				(name "Q0-"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "26"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -6.35 180)
-				(length 5.08)
-				(name "Q3+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "22"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -8.89 180)
-				(length 5.08)
-				(name "Q3-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "21"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -11.43 180)
-				(length 5.08)
-				(name "Q4+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "20"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -13.97 180)
-				(length 5.08)
-				(name "Q4-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "19"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -16.51 180)
-				(length 5.08)
-				(name "Q5+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -19.05 180)
-				(length 5.08)
-				(name "Q5-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -21.59 180)
-				(length 5.08)
-				(name "Q6+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -24.13 180)
-				(length 5.08)
-				(name "Q6-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -26.67 180)
-				(length 5.08)
-				(name "Q7+"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -29.21 180)
-				(length 5.08)
-				(name "Q7-"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "10"
+				(number "30"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -13167,7 +12951,7 @@
 				)
 			)
 			(pin power_in line
-				(at -8.89 36.83 270)
+				(at -8.89 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13185,7 +12969,7 @@
 				)
 			)
 			(pin power_in line
-				(at -6.35 36.83 270)
+				(at -6.35 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13203,7 +12987,7 @@
 				)
 			)
 			(pin power_in line
-				(at -3.81 36.83 270)
+				(at -3.81 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13221,7 +13005,7 @@
 				)
 			)
 			(pin power_in line
-				(at -1.27 36.83 270)
+				(at -1.27 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13239,7 +13023,7 @@
 				)
 			)
 			(pin power_in line
-				(at 1.27 36.83 270)
+				(at 1.27 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13257,7 +13041,7 @@
 				)
 			)
 			(pin power_in line
-				(at 3.81 36.83 270)
+				(at 3.81 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13275,7 +13059,7 @@
 				)
 			)
 			(pin power_in line
-				(at 6.35 36.83 270)
+				(at 6.35 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13293,7 +13077,7 @@
 				)
 			)
 			(pin power_in line
-				(at 8.89 36.83 270)
+				(at 8.89 33.02 270)
 				(length 5.08)
 				(name "VCC"
 					(effects
@@ -13311,7 +13095,7 @@
 				)
 			)
 			(pin power_in line
-				(at -5.08 -36.83 90)
+				(at -21.59 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -13329,7 +13113,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 -36.83 90)
+				(at -19.05 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -13347,7 +13131,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0.00 -36.83 90)
+				(at -16.51 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -13365,7 +13149,7 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 -36.83 90)
+				(at -13.97 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -13383,7 +13167,7 @@
 				)
 			)
 			(pin power_in line
-				(at 5.08 -36.83 90)
+				(at -11.43 -33.02 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -13393,6 +13177,222 @@
 					)
 				)
 				(number "33"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -33.02 90)
+				(length 5.08)
+				(name "Q2+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "27"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -3.81 -33.02 90)
+				(length 5.08)
+				(name "Q2-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "26"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -1.27 -33.02 90)
+				(length 5.08)
+				(name "Q3+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "22"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 1.27 -33.02 90)
+				(length 5.08)
+				(name "Q3-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "21"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 -33.02 90)
+				(length 5.08)
+				(name "Q4+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -33.02 90)
+				(length 5.08)
+				(name "Q4-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 8.89 -33.02 90)
+				(length 5.08)
+				(name "Q5+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 11.43 -33.02 90)
+				(length 5.08)
+				(name "Q5-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 13.97 -33.02 90)
+				(length 5.08)
+				(name "Q6+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 16.51 -33.02 90)
+				(length 5.08)
+				(name "Q6-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 19.05 -33.02 90)
+				(length 5.08)
+				(name "Q7+"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 21.59 -33.02 90)
+				(length 5.08)
+				(name "Q7-"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "10"
 					(effects
 						(font
 							(size 1.02 1.02)

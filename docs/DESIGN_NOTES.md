@@ -41,14 +41,15 @@ priority arrangement, its figure 8-10):
 * **The jack's eFuse locks out above 17.2 V and lets go below 15.7 V** (typical, at the eFuse; 15.1 and 13.7 V until
   2026-12-24: section 19.12). The thresholds are 9 % apart, and a supply rings past the upper one as it is plugged in,
   so the lower one must lie above the highest supply the label allows. A 20 V laptop supply in the jack is therefore ignored, and
-  the carrier goes on feeding the bus (a state the model checks). **The two mast switches are not behind this lockout** (section 19.15): their inputs hang on
-  the jack itself, and their own OVLO pins are grounded.
+  the carrier goes on feeding the bus (a state the model checks). The two mast switches hang on the jack itself; **since rev C their own OVLO pins have the same divider**
+  (`gen/blocks2.py`, OV_MAST; on rev B they are grounded, section 19.15).
 * **A series diode at the jack** (SS34). The eFuse stands a reversed input, but only to 21 V below the bus: with
   the bus at 12.6 V from the carrier, a reversed 12 V plug would be 24.6 V below it.
 * **Limits**: 1.25 A from the carrier (2.67 k on ILM), 2.5 A from the jack (1.33 k). The same pin gives 0.18 mA
   per ampere for the telemetry ADC: no more than 50 pF may hang on it, so the ADC reads it through a resistor.
-* **100 uF on the bus**, charged at 20 mA through the eFuses' slew limit: a changeover from jack to carrier takes
-  about 90 us, and the bus sags under a volt.
+* **66 uF on the bus**, charged at 13 mA through the eFuses' slew limit. A changeover from jack to carrier takes about 90 us, **and it restarts the radio** (worked out by hand from the data sheets, 2026-12-29; until then this line said
+  "sags under a volt"). U350 lets go only when the falling jack has brought the bus to about 9.1 V, the converters stop at 8.9 V, and 90 us of 15 W take another few volts from 66 uF. Nothing is harmed, but every register is to be set again: do not pull the
+  jack's plug in a run, and run the set-up again after it.
 * **Because the bus can be anything up to 15 V from the jack, the mast feed's switch is the unclamped TPS259570**,
   not the TPS259540 read for it, whose input must stay under its 13.3 V clamp. Its rows are still to read.
 * **To draw**: the TPS259470's footprint (TI's RPW0010A, ten pads on an uneven pitch). KiCad has none.
@@ -393,8 +394,8 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 | 3.3 V analog | 3.8 V | TPS7A2033 | telemetry ADC, switches, op-amps |
 | 3.3 V logic | 3.8 V | TPS7A2033 | translators, expanders, decoder, LEDs |
 | 1.8 V ADC | 3.8 V | TPS7A2018 | AD9251 |
-| +2.5 V | 3.8 V | TPS7A94 | eight TLV3801 (the seven inputs, REF IN), their four OPA2388, the clock buffer |
-| -2.5 V | 3.8 V | LM27761, 105 k and 100 k | the same eight TLV3801 and four OPA2388 |
+| +2.5 V | 3.8 V | TPS7A94 | seven TLV3801 (the six timing inputs and REF IN), their five OPA2388, the clock buffer |
+| -2.5 V | 3.8 V | LM27761, 105 k and 100 k | the same seven TLV3801 and five OPA2388 |
 
 **10.1 The TPS7A94 is a 5.7 V part.** I had it down, from memory, as an 18 V part and gave it the PA's 8 V rail
 from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. So:
@@ -485,7 +486,7 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
 * **References**: the TCXO or REF IN through an SN74LVC1G3157 to the transmit synthesizer (REF IN squared until D+2 by
   an SN74LVC1G17 biased at 1.5 V, +7 to +13 dBm of sine; since D+2 by a single-threshold input's comparator, section
   8, and an SN65LVDT2 receiver by the switch) and, buffered, to REF OUT; a CDCLVD1204 on 2.5 V sends that or the VCXO to
-  the carrier's CLK0 as LVDS. Each of its two inputs is driven by an SN74LVC1G17 beside the source, through 124 ohm
+  the carrier's CLK0 as LVDS. Each of its two inputs is driven by an SN74LVC1G34 (rev B: SN74LVC1G17) beside the source, through 124 ohm
   into the line and, at the buffer's pin, 10 nF and 68.1 ohm to VAC_REF, with the - input on VAC_REF (1.06 Vpp about
   VAC_REF; its pins' limit is VCC + 0.2 V, kept on the first edge after a rest too). Until 2026-11-27 each source
   drove a 1k/1k divider at its own end; that reached the buffer on an edge a tenth of the 1.5 V/ns its sheet
@@ -546,8 +547,8 @@ short as the room allows; this table is the whole of each.
 | J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 1.5 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
 | J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
-| J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
-| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
+| J650, REF IN (edge) | REF IN 10MHz / -2..+2.5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +2.5 V at the jack.** Since rev C the comparator has the jack's whole voltage (R650 is 0 ohm), so -1.0 to +2.6 V is the range it is specified for, 2.8 V either way its absolute maximum, and 5 V would push 18 mA through the clamp (until 2026-12-29 this row and the silkscreen said +5 V, rev B's figure). A GPSDO's sine (threshold near 0 V, 50 ohm) from about -10 to +10 dBm; +13 dBm reaches -1.4 V, harmless but outside the specified range: 3 dB before the jack. Or a 3.3 V logic square from 50 ohm (threshold at the middle of its swing). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
+| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
 | J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1273 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
@@ -1855,8 +1856,10 @@ smaller or unnecessary** (computed 2026-12-29, `sim/concept/NOTES.md` section 7)
 - **The 2.2 pF places stay unfitted.** About 1 dB at 500 MHz for 0.17 ns on the latency path is the wrong trade; the remedy
   is the receive channel filter. They are there if the bench finds a beat near the decision margin.
 - **The leak through the board itself.** The rails are bounded (`sim/aslaid/rail_leak.py`, 163 dB), and the self-test's way is closed by two switches while a link runs (19.11). What goes over the pours and through the air
-  has a 3D solve of its own (`sim/field/air_leak.py`). Rev A's bench (row 10) is the only measured figure: about -53 dBm at RX MON with its transmitter at +4 dBm. Since 2026-12-29 the self-test measures the whole of it on
-  every card, 0.1 MHz from the carrier (`clfmc.py`, `own_leak`).
+  has a 3D solve of its own (`sim/field/air_leak.py`, 2026-12-29, computed): from the TX jack to the first amplifier's pin 69 dB at the worst frequency (5.2 to 5.3 GHz) and 71 at 5.8, with 50 ohm on both jacks and no cans. So the air, not a
+  switch or a rail, sets the card's own isolation, and 19.3's 98 dB cannot be had on this card without cans; the decision needs 60 to 85 (`sim/concept/NOTES.md`, section 7). A second card beside it on the same ZCU102 hears it 58 dB down. Rev A's bench (row 10) is the only measured figure: about -53 dBm at RX MON with its transmitter at +4 dBm. Since 2026-12-29 the self-test measures the whole of it on
+  every card, 0.1 MHz from the carrier (`clfmc.py`, `own_leak`): each switch alone must lower the beat by 6 dB, and with both closed 60 dB or more must be left. (For some hours the limit was 80 with both closed, which no card could have passed:
+  it had been set from the switches' figures before the air was solved.)
 
 ### 19.4 Rev A's rows still open, done (2026-12-02, Prompt 56)
 
@@ -2052,6 +2055,9 @@ recommendation."
   the synthesizers' loop filters: section 19.8.)
 
 ### 19.7 The root sheet as a block diagram (2026-12-09, Prompts 69 and 71)
+
+**Redrawn on 2026-12-29 (section 19.24):** the root now follows the signal from RX to TX, and only the signals are wires; the housekeeping nets are joined by flags. What follows describes the root as it was until then. The names
+and the checks are as described here.
 
 Row 22 of 19.2. Jason: "For 3, I would guess that a block diagram would be the top sheet, where each block is another
 sheet", then "Yes, do the few hours of work." The standard is CLAUDE_PCB.md section 4: the sheets in signal-flow
@@ -2909,3 +2915,16 @@ table above: the return loss of the new receive stretch is 16 dB or better over 
 
 **A gate asks it now**: `chains.py`, every stretch of both chains and the four LO legs against its maker's circuit, 18 dB at the RX jack's stretch and 12 dB at the TX jack's, with the old 100 pF planted at each run.
 
+### 19.24 The schematic redrawn to be read (2026-12-29, Prompt 146)
+
+Jason: "Make sure that the schematics are laid out nicely, and that they are annotated with helpful boxes about what each section does and why this is the correct way to do. They are laid out nicely in GPSDO-PYNQ-Z2 and ECP5-2ADC-2DAC, so
+look there to see what I'm talking about." No part, value, net or pin changed: `gen/draw.py` reads the drawing back through KiCad and compares it with the model pin by pin.
+
+- **Each sheet is a page of its own size**, as wide as its longest chain needs and no wider, so that it fills a screen. The title says in one line what the sheet does.
+- **Dashed frames, one for each section**, with a name and the chain in it, in words: "GAIN: first amplifier -> attenuator -> second amplifier -> 3 dB pad". Inside a frame the signal runs from left to right on real wires.
+- **Four colours of box, one meaning each**, with a key under every title: yellow says what a part is and what its pins are set to; blue says why it is done this way and not in the obvious other way; green gives the level or the voltage at one node, with
+  a pointer to it; red is a limit that a person can break.
+- **The first page is the card as a block diagram**: the receiver at the top left, the FPGA's side at the right, the transmitter at the bottom left, the fast path in one colour through all three. Signals are wires. The housekeeping nets (SPI, selects, status)
+  end in flags that carry the name of the sheet they lead to: as wires they had been half of all lines on the page and told a reader nothing.
+- **What is checked**: `gen/sch.py` refuses frames that overlap, a box over a part or a wire, a wire through a heading, a pointer that ends beside its node. `gen/draw.py --only NAME` draws one sheet in seconds, as a picture to look at.
+- The README's PDF had still been rev B's. `docs/readme_figures.py` writes it and a picture of each page (`docs/images/schematic/`) from the drawn sheets.

@@ -253,7 +253,7 @@ def mast_feed(ref, tee, parts, en, text):
     return e
 
 
-def log_detector(ref, node, r_term, c_hi, c_lo, r_tadj, caps, text, dx_note=0.0):
+def log_detector(ref, node, r_term, c_hi, c_lo, r_tadj, caps, text, dx_note=0.0, dy_note=0.0, cols=52):
     """An AD8317 fed from the point `node` on its input line (after the line's coupling capacitor): the 51 ohm
     termination hanging from the node, the 47 nF into INHI, INLO's 47 nF to ground, TADJ's resistor, the supply's
     capacitors, VSET tied to VOUT and VOUT leaving to the right. Returns the handle."""
@@ -277,7 +277,7 @@ def log_detector(ref, node, r_term, c_hi, c_lo, r_tadj, caps, text, dx_note=0.0)
     W(vs, (vs[0] + 3 * G, vs[1]), (vs[0] + 3 * G, vo[1]))
     port(vo[0] + 8 * G, vo[1], netof(ref, "VOUT"), face="right", shape="output")
     finish(u)
-    about(u, text, cols=56, dy=2 * G, dx=dx_note)
+    about(u, text, cols=cols, dy=2 * G + dy_note, dx=dx_note)
     return u
 
 

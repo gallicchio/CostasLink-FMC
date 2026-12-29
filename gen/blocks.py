@@ -54,7 +54,7 @@ def fmc(c):
     c.two("C101", lib.C("100n"), "3P3VAUX", "GND")
     c.two("R102", lib.R("100R"), "FMC_GA1", "EE_E0")
     c.two("R103", lib.R("100R"), "FMC_GA0", "EE_E1")
-    c.two("R104", lib.R("10k"), "EE_WC", "GND")             # writable unless the pad TP101 is tied high
+    c.two("R104", lib.R("10k"), "EE_WC", "GND")             # low: writable. No pad to tie it high
 
 
 def power(c):

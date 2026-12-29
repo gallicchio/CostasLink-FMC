@@ -34,7 +34,7 @@ JACKS = {
     "J1130": ("OUT3", "5V"),
     "J1140": ("OUT4", "5V", "NOT ZCU102 J4"),
     "J1150": ("OUT5", "5V", "NOT ZCU102 J4"),
-    "J650": ("REF IN 10MHz", "-2..+5V"),  # the frequency and the level first (Jason, Prompt 54)
+    "J650": ("REF IN 10MHz", "-2..+2.5V"),  # the frequency and the level first (Jason, Prompt 54)
     "J670": ("REF OUT", "3.3V"),       # the level, not the family (Jason, Prompt 54)
     # 10.5 V is the true floor; a clipped leading "1" must not read "0.5". 3 A: the radio's 1.05 A at most and the two
     # antenna feeds' 0.5 A each, with room. It is needed only for the antenna feeds (Jason, Prompt 54)

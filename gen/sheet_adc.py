@@ -3,7 +3,7 @@
 from sch import *      # noqa: F401,F403
 import sch
 
-PAPER = "A2"
+PAPER = (492.0, 326.0)
 TITLE = "the fast ADC"
 G = 2.54
 # each input line: the arm (from the receiver sheet), its 200 ohm, its 124 ohm to ground, the converter's pin
@@ -12,11 +12,15 @@ LINES = [("Q_AMPP", "R955", "R956", "VIN+A"), ("Q_AMPN", "R957", "R958", "VIN-A"
 
 
 def draw(c):
-    title(25.4, 27.94, "The fast ADC: both arms at 80 MS/s, for the FPGA's slow loops and for looking")
-    u = chip("U910", 228.6, 88.9, pin="VIN+A")
+    title(25.4, 30.48, "The fast ADC: a look at the signal itself", sub="The comparators only say above or below. To set them, the FPGA must see the wave: "
+          "both arms, 80 million samples a second.")
+    section(22.86, 93.98, 203.2, 91.44, "BOTH ARMS, BROUGHT INTO ITS RANGE", "")
+    section(22.86, 187.96, 203.2, 88.9, "WHEN TO LOOK", "80 MHz of its own")
+    section(228.6, 53.34, 241.3, 223.52, "THE CONVERTER", "two channels -> one bus of eight wires")
+    u = chip("U910", 281.94, 104.14, pin="VIN+A")
     for k, (arm, rs, rsh, pin) in enumerate(LINES):
         q = xy(u, pin)
-        xn = q[0] - 8 * G                                  # the node: the shunt and (for an upper line) the pair's 1.5 pF
+        xn = q[0] - 28 * G                                 # the node: the shunt and (for an upper line) the pair's 1.5 pF
         W((xn, q[1]), q)
         a, b = H(rs, xn - 3 * G - 3.81, q[1], text="above" if k % 2 == 0 else "below")
         W(b, (xn, q[1]))
@@ -27,17 +31,16 @@ def draw(c):
         if k % 2 == 0:
             q2 = xy(u, LINES[k + 1][3])
             xc = xn + 4 * G
-            t, bb = V("C963" if k == 0 else "C964", xc, (q[1] + q2[1]) / 2.0, text="right")
+            t, bb = V("C963" if k == 0 else "C964", xc, (q[1] + q2[1]) / 2.0, text="left")
             J(xc, q[1])
             J(xc, q2[1])
             W(t, (xc, q[1]))
             W(bb, (xc, q2[1]))
-    note(40.0, 175.0, "Each arm's pair into one channel: 200 ohm in each leg and 124 ohm to ground, with 1.5 pF across "
-         "the pair (about 200 MHz): the samples see the edges the comparators see. The arm's 2.40 V common mode "
-         "comes down to the converter's 0.9 V.\n"
-         "- Q is on channel A as drawn. I is on channel B turned over (I's + leg on VIN-B), so that on the board "
-         "neither pair crosses the other: the FPGA takes I as minus channel B (docs/INTERFACES.md).\n"
-         "- From the arms' 22 ohm the two input pairs run as pairs on In5 (gen/fastpath.py adc()).", cols=56)
+    note(27.94, 109.22, "200 ohm in each leg and 124 ohm to ground: the arm's middle of 2.4 V becomes the converter's 0.9 V. The 1.5 pF across each pair ends the "
+         "band near 200 MHz.\n- I enters turned over, its + leg on VIN-B, so that no pair crosses another on the board. The FPGA turns it back.", cols=74)
+    why(27.94, 139.24, "WHY RESISTORS AND NOT AN AMPLIFIER\nThe signal is large enough, and 324 ohm a leg hardly loads the arm, so what the comparators see does not change when "
+        "somebody looks. The board needs one kind of part less.", cols=74)
+    sig(177.8, 171.0, "0.92 V at rest", at=(q[0] - 26 * G, q[1]), cols=16)
     # the references
     q = xy(u, "VREF")
     e = ser("C961", q[0], q[1], dx=-1, lead=G, text="above")
@@ -48,20 +51,21 @@ def draw(c):
     port(q[0] - G, q[1] + G, "ADC_VREF", face="right", size=0.7)
     for pin, part in (("VCM", "C962"), ("RBIAS", "R950")):
         q = xy(u, pin)
-        e = ser(part, q[0], q[1], dx=-1, lead=2 * G, text="above")
+        e = ser(part, q[0], q[1], dx=-1, lead=(2 if part == "C962" else 6) * G, text="above")
         gnd(e[0], e[1], rot=270)
         port(q[0] - G, q[1], netof("U910", pin), face="up", size=0.7)
     # the clock: the 80 MHz oscillator, AC coupled into CLK+, CLK- held at AC ground
     q = xy(u, "CLK+")
     k1 = ser("C691", q[0], q[1], dx=-1, lead=2 * G)
-    osc = chip("Y690", k1[0] - 8 * G, q[1], pin="OUT")
+    osc = chip("Y690", 208.28, q[1], pin="OUT")
     W(xy(osc, "OUT"), k1)
-    tag(k1[0] - 3 * G, q[1], "ADC_OSC", size=0.8)
+    tag(k1[0] - 6 * G, q[1], "ADC_OSC", size=0.8)
     tag(q[0] - G, q[1], "ADC_CLKP", up=False, size=0.7)
     decouple(osc, ["VDD"], ["C690"], side=+1)
     finish(osc)
-    about(osc, "80 MHz, 1.8 V CMOS oscillator: the ADC's sample clock (not a reference: the ADC only watches).",
-          cols=40, dx=-20.0)
+    note(27.94, 205.74, "An 80 MHz oscillator, 1.8 V CMOS, into CLK+ through 100 nF. CLK- rests at AC ground.", cols=70)
+    why(27.94, 221.24, "WHY A CLOCK THAT NOTHING ELSE KNOWS\nIt runs free, so each message is sampled at other moments. The FPGA notes how long after the message each sample came; many messages "
+        "together then draw the edge far finer than 12.5 ns, the step between two samples.", cols=70)
     q = xy(u, "CLK-")
     e = ser("C692", q[0], q[1], dx=-1, lead=2 * G, text="below")
     gnd(e[0], e[1], rot=270)
@@ -81,11 +85,11 @@ def draw(c):
     W(q, (q[0] + 3 * G, q[1]))
     port(q[0] + 3 * G, q[1], "ADC_DCO", face="right", shape="output", size=1.0)
     finish(u)
-    about(u, "AD9251-80, a dual 14-bit ADC at 80 MS/s: the two baseband arms, for the FPGA's acquisition, its "
-             "slow loops and for looking at the constellation. Not on the fast path.\n"
-             "- Both channels come out interleaved on port A (set over SPI: register 0x14, bit 5): A on one edge of "
-             "DCO, B on the other. The top 8 bits go to the FPGA (D+2 took the next four's FMC pins for the inputs; 8 bits "
-             "is 48 dB, enough for acquisition and the constellation); port B is unused.\n"
-             "- 1.8 V core; its output drivers (DRVDD) at VADJ, the carrier's bank voltage, so its data go "
-             "straight to the FPGA with no translator. Its serial port is also at VADJ.\n"
-             "- SENSE grounded: the internal 1.0 V reference (2 Vpp full scale).", cols=60, dy=4 * G)
+    xn = 365.76
+    note(xn, 78.74, "AD9251-80, a dual 14-bit converter for 80 MS/s, 2 V peak to peak at full scale (SENSE grounded: its own reference).\n"
+         "- Both channels share port A: one on each edge of DCO. Port B is unused. Software sets this in its register 0x14.\n"
+         "- The core runs at 1.8 V, the output drivers at VADJ, the FPGA bank's own voltage: no translator between them.", cols=58)
+    why(xn, 118.0, "WHY A SLOW CONVERTER BESIDE FAST COMPARATORS\nThe answer goes past it, never through it. It serves what may take its time: finding the carrier, holding its phase and "
+        "level, setting the thresholds, and drawing the constellation for a person to look at.", cols=58)
+    why(xn, 153.0, "WHY ONLY EIGHT WIRES OF FOURTEEN\nPins of the FMC connector are scarce, and the trigger inputs needed them. Eight bits span 48 dB, enough for all of the above; averaging "
+        "many samples wins back the rest where it is wanted.", cols=58)

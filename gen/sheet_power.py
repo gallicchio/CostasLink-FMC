@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Power: the two 12 V inputs (the carrier's and the jack's) through eFuses onto one bus, two buck converters
 (5.5 V and 3.8 V), and every rail's low-noise regulator after its own ferrite. A rail leaves each cell by its flag
-and enters the next cell by its flag (power is the one kind of net drawn that way)."""
+and enters the next cell by its flag (power is the one kind of net drawn that way). The currents on the sheet are the
+circuit model's own (its power tree), so they follow the circuit."""
 from sch import *      # noqa: F401,F403
 import sch
+import build_model
 
-PAPER = "A1"
+PAPER = (947.0, 567.0)
 TITLE = "power: every rail from the 12 V bus"
 G = 2.54
 
 
-def efuse(ref, x, y, src_flag, uv, ov, flt_pull, ilm, dvdt, tim, text):
-    """A TPS259470A with its IN pin at (x, y). uv: (top, bottom) of the enable divider from IN; ov: the OVLO pin's
-    resistor pair or None (a net drawn by the caller); flt_pull: the fault line's pull-up."""
+def efuse(ref, x, y, src_flag, uv, flt_pull, ilm, dvdt, tim, xbus):
+    """A TPS259470A with its IN pin at (x, y). uv: (top, bottom) of the enable divider from IN; flt_pull: the fault
+    line's pull-up; xbus: where the wire of its output ends, on the bus."""
     u = chip(ref, x, y, pin="IN")
     q = xy(u, "IN")
     n = (q[0] - 10 * G, q[1])
@@ -28,26 +30,22 @@ def efuse(ref, x, y, src_flag, uv, ov, flt_pull, ilm, dvdt, tim, text):
     down(uv[1], xd, e[1], drop=G, text="left")
     tag(xd + G, e[1], netof(ref, "EN/UVLO"), size=0.7)
     o = xy(u, "OUT")
-    no = (o[0] + 6 * G, o[1])
-    W(o, no)
-    W(no, (no[0], no[1] - G))
-    flag(netof(ref, "OUT"), no[0], no[1] - G)
+    W(o, (xbus, o[1]))
     f = xy(u, "FLT")
     nf = (f[0] + 3 * G, f[1])
     W(f, nf)
     e2 = ser(flt_pull, nf[0], nf[1], lead=0.0, text="below")
-    W(e2, (e2[0], e2[1] - G))
-    flag(far_net(flt_pull, netof(ref, "FLT")), e2[0], e2[1] - G)
+    W(e2, (e2[0] + G, e2[1]))
+    flag(far_net(flt_pull, netof(ref, "FLT")), e2[0] + G, e2[1])
     tag(f[0] + G, f[1], netof(ref, "FLT"), up=False, size=0.7)
     for pin, part in (("DVDT", dvdt), ("ILM", ilm), ("ITIMER", tim)):
         q2 = xy(u, pin)
         down(part, q2[0], q2[1], drop=G)
         port(q2[0], q2[1] + 1.27, netof(ref, pin), face="right", size=0.7)
-    about(u, text, cols=50, dy=18 * G, dx=-20.0)
     return u
 
 
-def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss, text):
+def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss):
     """A TPS62933F with its VIN pin at (x, y): input capacitors, the enable divider from the input (on top), BST's
     capacitor, the inductor, the output's capacitors and the feedback divider, RT and SS underneath."""
     u = chip(ref, x, y, pin="VIN")
@@ -74,7 +72,7 @@ def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss, text):
     t, bb = V(c_bst, xb, b_[1] + 3.81, text="right")
     W(s_, (xb, s_[1]))
     tag(b_[0] + G, b_[1], netof(ref, "BST"), size=0.7)
-    k = ser(l, xb, s_[1], lead=2 * G, text="above")
+    k = ser(l, xb, s_[1], lead=4 * G, text="above")
     tag(xb + G, s_[1], netof(ref, "SW"), up=False, size=0.7)
     out = netof(ref, "SW") and far_net(l, netof(ref, "SW"))
     fb = xy(u, "FB")
@@ -97,8 +95,7 @@ def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss, text):
         down(part, q2[0], q2[1], drop=G, text="right")
         port(q2[0], q2[1] + 1.27, netof(ref, pin), face="right", size=0.7)
     finish(u)
-    about(u, text, cols=46, dy=14 * G)
-    return u, fb, xf
+    return u, fb, xf, xo
 
 
 def ldo94(n, x, y, en_port=None, bead=None):
@@ -177,8 +174,8 @@ def ldo20(ref, bead, c_in, c_out, x, y, en_port=None):
     tag(xi + G, q[1], netof(ref, "IN"), size=0.7)
     en = xy(u, "EN")
     if en_port:
-        W(en, (en[0] - 2 * G, en[1]))
-        port(en[0] - 2 * G, en[1], en_port, face="left", shape="input", size=1.0)
+        W(en, (en[0] - 1.27, en[1]))
+        port(en[0] - 1.27, en[1], en_port, face="left", shape="input", size=1.0)
     else:
         W(en, (en[0] - 2 * G, en[1]), (en[0] - 2 * G, q[1]))
         tee(en[0] - 2 * G, q[1])
@@ -192,42 +189,150 @@ def ldo20(ref, bead, c_in, c_out, x, y, en_port=None):
     return u
 
 
+def pump(x, y):
+    """The charge pump for -2.5 V, U340, with its VIN pin at (x, y)."""
+    cp = chip("U340", x, y, pin="VIN")
+    q = xy(cp, "VIN")
+    xi = q[0] - 4 * G
+    W(q, (xi, q[1]))
+    e = ser("FB340", xi, q[1], dx=-1, lead=3 * G, text="above")
+    W(e, (e[0] - G, e[1]), (e[0] - G, e[1] - G))
+    flag("3V8_SW", e[0] - G, e[1] - G)
+    down("C340", xi - G, q[1], text="left")
+    tag(xi + G, q[1], "3V8_IN_NEG", size=0.7)
+    q = xy(cp, "EN")
+    W(q, (q[0] - 1.27, q[1]))
+    port(q[0] - 1.27, q[1], "CMP_EN", face="left", shape="input", size=1.0)
+    cpp, cpn = xy(cp, "C1+"), xy(cp, "C1-")
+    xk = cpp[0] - 2 * G
+    W(cpp, (xk, cpp[1]))
+    W(cpn, (xk, cpn[1]))
+    V("C341", xk, (cpp[1] + cpn[1]) / 2.0, text="left")
+    tag(cpp[0] - G, cpp[1], "CP_C1P", size=0.6)
+    tag(cpn[0] - G, cpn[1], "CP_C1N", up=False, size=0.6)
+    vo, vf, co = xy(cp, "VOUT"), xy(cp, "VFB"), xy(cp, "CPOUT")
+    W(co, (co[0] + 2 * G, co[1]))
+    down("C342", co[0] + 2 * G, co[1], drop=0.0)
+    tag(co[0] + G, co[1], "CP_NEG", size=0.7)
+    xf = vo[0] + 6 * G
+    W(vo, (xf + 9 * G, vo[1]))
+    t, b = V("R340", xf, (vo[1] + vf[1]) / 2.0, text="right")
+    tee(xf, vo[1])
+    W(vf, (xf, vf[1]))
+    down("R341", xf, vf[1], drop=G)
+    down("C343", xf + 5 * G, vo[1])
+    W((xf + 9 * G, vo[1]), (xf + 9 * G, vo[1] + G))
+    supply("N2V5", xf + 9 * G, vo[1] + G, rot=180)
+    tag(vf[0] + G, vf[1], "FB_N2V5", up=False, size=0.7)
+    finish(cp)
+    return cp
+
+
+def tree_map(c, x, y):
+    """The whole tree in one picture: who makes what, volts and typical amperes, computed by the model."""
+    t = c.tree(build_model.PENDING_LOADS)
+    ma = lambda r: t[r]["total"]                                         # noqa: E731
+    volt = lambda r: "%.1f V" % c.rails[r].nom                           # noqa: E731
+    row = 6.35
+    left = [("5V5_SW", "gain blocks, through beads", t["5V5_SW"]["own"], None),
+            ("5V0_RX", "demodulator", None, None), ("5V0_TX", "modulator", None, None),
+            ("5V0_A", "baseband amplifiers, threshold DACs", None, None), ("5V0_OUT", "six output drivers, at rest (their sheet)", None, None),
+            ("2V5", "input comparators, + side", None, None), ("N2V5", "input comparators, - side", None, None),
+            ("3V3_PLL_RX", "receive synthesizer, steered 25 MHz", None, None), ("3V3_PLL_TX", "transmit synthesizer, fixed 25 MHz", None, None),
+            ("3V3_A", "slow ADC, level detectors", None, None), ("3V3_D", "logic, LEDs", None, None),
+            ("3V3_CMP", "the receiver's nine comparators", None, None), ("1V8_ADC", "fast ADC", None, None),
+            ("3V3_ST", "station clock (its sheet)", None, None), ("3V3_DRV", "its output drivers", None, None),
+            ("3V3_TONE", "calibration tone (its sheet)", None, None),
+            ("8V0_PA", "power amplifier", None, None), ("FAN_12V", "fan", None, None)]
+    xr = x + 116.0                                                      # the rails' column
+    ys = {}
+    for k, (rail, what, own, v) in enumerate(left):
+        yy = y + k * row + (3.0 if k > 4 else 0.0) + (3.0 if k > 15 else 0.0)
+        ys[rail] = yy - 1.2
+        text(xr, yy, rail, size=2.0, bold=True)
+        text(xr + 27.0, yy, v or volt(rail), size=2.0)
+        text(xr + 40.0, yy, "%.0f mA" % (own if own is not None else ma(rail)), size=2.0)
+        text(xr + 55.0, yy, what, size=2.0)
+
+    def box(bx, by, s, color=sch.SIG):
+        w, h = sch.S.note(sch.snap(bx), sch.snap(by), s, size=2.2, cols=60, color=color)
+        return sch.snap(bx), sch.snap(by), w, h
+
+    def fan_out(b, names, xt):
+        ym = b[1] + b[3] / 2.0
+        yy = [ys[n] for n in names]
+        sch.S.line(b[0] + b[2], ym, xt, ym, width=0.3)
+        sch.S.line(xt, min(yy + [ym]), xt, max(yy + [ym]), width=0.3)
+        for q in yy:
+            sch.S.line(xt, q, xr - 1.5, q, width=0.3)
+
+    r5, r3 = ["5V5_SW", "5V0_RX", "5V0_TX", "5V0_A", "5V0_OUT"], [n[0] for n in left[5:16]]
+    mid = lambda r: (ys[r[0]] + ys[r[-1]]) / 2.0                         # noqa: E731
+    b5 = box(x + 56.0, mid(r5) - 6.0, "switcher\n5.5 V, %.2f A" % (ma("5V5_SW") / 1000.0))
+    b3 = box(x + 56.0, mid(r3) - 6.0, "switcher\n3.8 V, %.2f A" % (ma("3V8_SW") / 1000.0))
+    fan_out(b5, r5, x + 103.0)
+    fan_out(b3, r3, x + 103.0)
+    bb = box(x + 5.0, mid(r3) - 14.0, "12 V bus\n%.2f A, %.0f W" % (ma("12V_BUS") / 1000.0, ma("12V_BUS") * 0.012))
+    xb = x + 46.0
+    ym = bb[1] + bb[3] / 2.0
+    sch.S.line(bb[0] + bb[2], ym, xb, ym, width=0.3)
+    y5, y3 = b5[1] + b5[3] / 2.0, b3[1] + b3[3] / 2.0
+    sch.S.line(xb, y5, xb, ys["FAN_12V"], width=0.3)
+    sch.S.line(xb, y5, b5[0], y5, width=0.3)
+    sch.S.line(xb, y3, b3[0], y3, width=0.3)
+    for r in ("8V0_PA", "FAN_12V"):
+        sch.S.line(xb, ys[r], xr - 1.5, ys[r], width=0.3)
+    return t
+
+
 def draw(c):
-    title(25.4, 27.94, "Power: two 12 V inputs, one bus, two switchers, a low-noise regulator for every rail")
-    # ---- the two inputs ---------------------------------------------------------------------------------------------
-    fe = efuse("U200", 127.0, 101.6, "12P0V", ("R200", "R201"), None, "R205", "R202", "C203", "C204",
-               "TPS259470A, an eFuse: the carrier's 12 V (FMC 12P0V) onto the module's 12 V bus.\n"
-               "- Under-voltage lockout at 10.3 V (402k over 54.9k); current limit 1.25 A (2.67k on ILM: 3.34 kohm.A over it; ILM is "
-               "also read by the telemetry ADC).\n"
-               "- OVLO is the jack's good line (JACK_GOOD): while a supply at the DC jack is good, this input is off and "
-               "the jack feeds the bus (no two supplies fight).")
-    # its own capacitors: the bus's 22 uF stand 130 mm away
+    sch.SIZE = 2.0
+    n_cmp = len([1 for p in c.parts.values() if p.type.value == "TLV3801" and "N2V5" in p.net.values()])
+    assert n_cmp == 7, "the texts below say seven comparators on -2.5 V, the model has %d" % n_cmp
+    title(25.4, 30.48, "Power: twelve volts in, a quiet rail for every part of the radio",
+          sub="Switchers bring the 12 V down without burning it, then every rail gets a linear regulator of its own to take the ripple out.")
+    section(22.86, 58.42, 241.3, 154.94, "THE TREE AT A GLANCE", "typical currents, from the parts' data sheets")
+    section(22.86, 218.44, 241.3, 322.58, "TWO WAYS IN, ONE BUS", "carrier or DC jack -> eFuse -> 12 V bus")
+    section(269.24, 58.42, 190.5, 281.94, "TWO SWITCHERS", "12 V -> chopped at 2.1 MHz -> 5.5 V, 3.8 V")
+    section(269.24, 345.44, 190.5, 195.58, "8 V FOR THE POWER AMPLIFIER", "12 V -> bead -> 8.0 V")
+    section(464.82, 25.4, 228.6, 284.48, "FIVE VOLTS, THREE TIMES", "5.5 V -> bead -> quiet regulator -> 5 V")
+    section(464.82, 314.96, 228.6, 226.06, "PLUS AND MINUS 2.5 V", "3.8 V -> regulator, or charge pump")
+    section(698.5, 25.4, 226.06, 284.48, "3.3 V, FIVE TIMES, AND 1.8 V", "3.8 V -> bead -> small regulator")
+    section(698.5, 314.96, 226.06, 182.88, "WHO MAY SWITCH ON", "wires decide, no program")
+    t = tree_map(c, 25.4, 86.36)
+    amp = lambda r: "%.2f A" % (t[r]["total"] / 1000.0)                  # noqa: E731
+    mA = lambda r: "%.0f mA" % t[r]["total"]                             # noqa: E731
+    linear = (t["5V5_SW"]["total"] + t["3V8_SW"]["total"] + t["8V0_PA"]["total"] + t["FAN_12V"]["total"]) * 0.012
+
+    # ==== the two inputs =============================================================================================
+    xi, xbus = 114.3, 251.46
+    y1, y2 = 256.54, 378.46
+    fe = efuse("U200", xi, y1, "12P0V", ("R200", "R201"), "R205", "R202", "C203", "C204", xbus)
     q = xy(fe, "IN")
     down("C208", q[0] - 10 * G, q[1], text="left")
     o = xy(fe, "OUT")
-    W((o[0] + 6 * G, o[1]), (o[0] + 9 * G, o[1]))
-    down("C207", o[0] + 9 * G, o[1])
+    down("C207", o[0] + 13 * G, o[1])
     q = xy(fe, "OVLO")
     W(q, (q[0] - 4 * G, q[1]))
     port(q[0] - 4 * G, q[1], "JACK_GOOD", face="left", size=1.0)
-    # the jack: the barrel connector, the reverse-polarity diode, its eFuse
-    yj = 101.6 + 60 * G
-    jk = chip("J350", 45.72, yj, pin="TIP")
+    # the bus: both outputs on one wire, its capacitors on it
+    down("C205", o[0] + 18 * G, o[1])
+    down("C206", o[0] + 23 * G, o[1])
+    W((xbus, y1), (xbus, y1 - G))
+    flag("12V_BUS", xbus, y1 - G)
+    W((xbus, y1), (xbus, y2))
+    finish(fe)
+    # the jack: the barrel connector, the reverse-polarity diode, the surge parts, its eFuse
+    jk = chip("J350", 40.64, y2, pin="TIP", ref_at=(27.94, y2 + 1.27), val_at=(27.94, y2 + 34.29))
     tip = xy(jk, "TIP")
-    a, kk = H("D350", tip[0] + 4 * G + 3.81, tip[1], text="above")
+    a, kk = H("D350", tip[0] + 3 * G + 3.81, tip[1], text="above")
     W(tip, a)
-    tag(tip[0] + 2 * G, tip[1], "12V_JACK", size=0.8)
+    tag(tip[0] + 1 * G, tip[1], "12V_JACK", size=0.8)
     finish(jk)
-    fj = efuse("U350", 127.0, yj, None, ("R350", "R351"), None, "R355", "R352", "C353", "C354",
-               "TPS259470A, the DC jack's eFuse (a 12 V supply on the barrel jack, center positive).\n"
-               "- SS34 in series: reverse polarity is blocked.\n"
-               "- UVLO 10.3 V; OVLO 17.2 V, back at 15.6 V (402k over 30.1k); current limit 2.5 A (1.33k).\n"
-               "- AUXOFF (JACK_GOOD) is the divided jack voltage, read by the other eFuse's OVLO.\n"
-               "- D351, an SMF20A TVS: a supply plugged in rings to twice its voltage, and the diode holds the "
-               "peak; the TVS keeps it under the eFuse's 28 V.")
+    fj = efuse("U350", xi, y2, None, ("R350", "R351"), "R355", "R352", "C353", "C354", xbus)
     jin = xy(fj, "IN")
     W(kk, (jin[0] - 10 * G, kk[1]))
-    tag(kk[0] + 2 * G, kk[1], "JACK_IN")
+    tag(kk[0] + 1 * G, kk[1], "JACK_IN", up=False, size=0.8)
     down("D351", kk[0] + 4 * G, kk[1], text="left")
     down("C350", kk[0] + 6 * G, kk[1])
     down("C351", kk[0] + 10 * G, kk[1])
@@ -242,49 +347,74 @@ def draw(c):
     down("R357", n[0], n[1], drop=0.0, text="right")
     tag(q[0] - G, q[1], "OV_JACK", up=False, size=0.7)
     q = xy(fj, "AUXOFF")
-    n = (q[0] + 10 * G, q[1])
+    n = (q[0] + 14 * G, q[1])
     W(q, n)
     up("R358", n[0], n[1], rise=0.0, text="right")
     W(n, (n[0] + 4 * G, n[1]))
     down("R359", n[0] + 4 * G, n[1], drop=0.0)
-    W((n[0] + 4 * G, n[1]), (n[0] + 8 * G, n[1]))
-    port(n[0] + 8 * G, n[1], "JACK_GOOD", face="right", size=1.0)
-    finish(fe)
+    W((n[0] + 4 * G, n[1]), (n[0] + 9 * G, n[1]))
+    port(n[0] + 9 * G, n[1], "JACK_GOOD", face="right", size=1.0)
     finish(fj)
-    # the bus's capacitors
-    xb, yb = 210.82, 101.6 + 30 * G
-    W((xb, yb), (xb + 8 * G, yb))
-    W((xb, yb), (xb, yb - G))
-    flag("12V_BUS", xb, yb - G)
-    down("C205", xb + 4 * G, yb)
-    down("C206", xb + 8 * G, yb)
-    note(xb + 12 * G, yb - 4 * G, "The 12 V bus: 2 x 22 uF here, the switchers' own 10 uF at their inputs.", cols=30)
+    sig(93.98, 233.68, "The carrier's 12 V:\n1 A by the standard", at=(xi - 7 * G, y1), cols=20)
+    sig(196.0, 236.22, "12 V, %s with everything on" % amp("12V_BUS"), at=(o[0] + 15.5 * G, y1), cols=17)
+    sig(30.48, 358.14, "11 to 15 V", at=(tip[0] + 0.5 * G, y2), cols=20)
+    note(27.94, 312.42, "U200, TPS259470A, an eFuse: a switch that watches the current through it. It passes the carrier's 12 V.\n"
+         "- On above 10.0 V (402k over 54.9k against 1.20 V).\n"
+         "- 1.25 A at most (2.67k at ILM). The same pin tells the slow ADC the current.\n"
+         "- 10 nF at DVDT lets the bus rise slowly: 13 mA into its 66 uF, no jolt.\n"
+         "- OVLO is JACK_GOOD: a good supply in the jack keeps this switch off.", cols=54)
+    why(147.32, 312.42, "WHY eFUSES AND NOT TWO DIODES\nDiodes also keep one supply out of the other. But a diode loses 0.4 V, knows no limit and tells nothing. "
+        "This switch loses 0.04 V, stops a fault, and stays off when a wrong supply is plugged in.", cols=54)
+    note(27.94, 434.34, "U350, the same part for the DC jack.\n"
+         "- On above 10.0 V, off above 17.2 V, back below 15.6 V: a laptop's 20 V does no harm, the card takes no notice of it.\n"
+         "- 2.5 A at most (1.33k).\n"
+         "- AUXOFF rises when this switch is fully on: JACK_GOOD, 1.3 to 1.8 V, which U200 compares with 1.20 V.\n"
+         "- It is pulled up from the jack itself, so an empty jack can never hold the carrier's supply off.", cols=54)
+    note(27.94, 477.52, "The way from the jack:\n- D350 lets nothing through if the plug's poles are swapped.\n"
+         "- A supply that is plugged in can ring to twice its voltage. C351's own resistance damps the ring, and D351 holds what is left under the 28 V "
+         "that the eFuse stands.", cols=54)
+    why(147.32, 434.34, "WHY THE JACK GOES FIRST\nWith everything on the card takes %s, more than the 1 A that the FMC standard promises a card. With a supply in the "
+        "jack, the carrier's 12 V carries nothing." % amp("12V_BUS"), cols=54)
+    why(147.32, 462.28, "WHY NOT THE CARRIER'S 3.3 V AS WELL\nIt feeds the carrier's own logic and is as noisy as that; the comparators here decide on millivolts. And with "
+        "one source there is no moment when half of the card is awake and the other half is not.", cols=54)
+    warn(27.94, 510.54, "THE JACK: 11 TO 15 V, 3 A, CENTRE POSITIVE\nThe carrier alone is enough for first tests, not for everything on. Pulling the plug while the card runs may restart "
+         "it: the bus falls to about 9 V before U200 takes over.", cols=54)
+    warn(147.32, 510.54, "%.0f W IN A CARD NEED AIR\n2 m/s across it, or 3 m/s along it. A 12 V fan on the card's own header does that." % (t["12V_BUS"]["total"] * 0.012), cols=54)
 
-    # ---- the two switchers and the PA's regulator -----------------------------------------------------------------
-    b1, fb1, xf1 = buck("U320", 317.5, 101.6, ["C320", "C321"], ("R322", "R323"), "C322", "L320", ["C323", "C324"],
-                        ("R320", "R321"), "R324", "C325",
-                        "TPS62933F, a 3 A buck converter: 12 V to 5.5 V (59k over 10k from 0.8 V) for the 5 V "
-                        "regulators and the gain blocks.\n"
-                        "- 9.09k on RT: 2.1 MHz. EN divider (100k over 14.7k): it starts above 6.2 V.\n"
-                        "- The F version: forced PWM, a fixed frequency at every load (no bursts to land in "
-                        "the baseband).")
-    b2, fb2, xf2 = buck("U330", 317.5, 101.6 + 50 * G, ["C330", "C331"], ("R332", "R333"), "C332", "L330",
-                        ["C333", "C334"], ("R330", "R331"), "R334", "C335",
-                        "TPS62933F: 12 V to 3.8 V (37.4k over 10k) for the 3.3 V, 2.5 V and 1.8 V regulators "
-                        "and the -2.5 V charge pump. 2.1 MHz, forced PWM.")
+    # ==== the two switchers ============================================================================================
+    xs = 312.42
+    yb1, yb2 = 109.22, 215.9
+    b1, fb1, xf1, xo1 = buck("U320", xs, yb1, ["C320", "C321"], ("R322", "R323"), "C322", "L320", ["C323", "C324"], ("R320", "R321"), "R324", "C325")
+    b2, fb2, xf2, xo2 = buck("U330", xs, yb2, ["C330", "C331"], ("R332", "R333"), "C332", "L330", ["C333", "C334"], ("R330", "R331"), "R334", "C335")
     for fb_, xf_, rlo in ((fb1, xf1, "R321"), (fb2, xf2, "R331")):
         down(rlo, xf_, fb_[1], drop=G, text="right")
-    pa = chip("U210", 317.5, 101.6 + 100 * G, pin="15")
+    sw1, sw2 = xy(b1, "SW"), xy(b2, "SW")
+    sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 0.2 mV (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
+    sig(xf2 + 3 * G, sw2[1] - 33.0, "3.79 V, %s" % amp("3V8_SW"), at=(xf2 + 4 * G, sw2[1]), cols=20)
+    note(274.32, 163.83, "U320 and U330, TPS62933F: a step-down switcher, 3 A at most. At SW stands 12 V, 0 V, 12 V, ... and the coil averages it.\n"
+         "- 59k over 10k makes 5.52 V, 37.4k over 10k makes 3.79 V (0.8 V at FB).", cols=46)
+    note(365.76, 163.83, "What the small parts set:\n- 9.09k at RT: 2.1 MHz.\n- 10 nF at SS: the output rises in 1.5 ms.\n- 100k over 14.7k at EN: on above 9.4 V of bus.", cols=46)
+    why(274.32, 271.78, "WHY SWITCHERS FIRST, LINEAR AFTER\nA linear regulator burns what it takes away. From 12 V, linear regulators alone would take %.0f W for these loads; "
+        "with the switchers the card takes %.0f W, and most regulators have half a volt left to burn." % (linear, t["12V_BUS"]["total"] * 0.012), cols=46)
+    why(365.76, 271.78, "WHY 2.1 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 40 to 60 dB off it. The "
+        "loop that steers the carrier (3 kHz) does not see it at all.", cols=46)
+    why(274.32, 304.8, "WHY THE F VERSION: NEVER A PULSE LEFT OUT\nTo save power, most switchers skip pulses at light load. The ripple then comes in bursts, low and wandering in "
+        "frequency, in the middle of the band where the messages are. This one keeps its beat at every load.", cols=46)
+    why(365.76, 304.8, "WHY JUST 5.5 AND 3.8 V\nHigher would only make heat, lower would starve the regulators: they need up to 0.24 V more than they give. And the ones for 5 V stand no "
+        "more than 5.7 V.", cols=46)
+
+    # ==== the power amplifier's regulator ==============================================================================
+    pa = chip("U210", 320.04, 389.89, pin="15")
     i1, i2 = xy(pa, "15"), xy(pa, "16")
     W(i2, (i1[0] - G, i2[1]), (i1[0] - G, i1[1]))
-    xi = i1[0] - 4 * G
-    W(i1, (xi, i1[1]))
+    x4 = i1[0] - 4 * G
+    W(i1, (x4, i1[1]))
     tee(i1[0] - G, i1[1])
-    e = ser("FB21", xi, i1[1], dx=-1, lead=4 * G, text="above")
+    e = ser("FB21", x4, i1[1], dx=-1, lead=4 * G, text="above")
     W(e, (e[0] - G, e[1]), (e[0] - G, e[1] - G))
     flag("12V_BUS", e[0] - G, e[1] - G)
-    down("C210", xi - 2 * G, i1[1], text="left")
-    tag(xi + G, i1[1], "12V_PA", size=0.8)
+    down("C210", x4 - 2 * G, i1[1], text="left")
+    tag(x4 + G, i1[1], "12V_PA", size=0.8)
     q = xy(pa, "EN")
     n = (q[0] - 4 * G, q[1])
     W(q, n)
@@ -306,85 +436,81 @@ def draw(c):
     W((xo + 10 * G, o1[1]), (xo + 10 * G, o1[1] - G))
     flag("8V0_PA", xo + 10 * G, o1[1] - G)
     finish(pa)
-    about(pa, "TPS7A4700, a 1 A low-noise regulator: 12 V to 8.0 V for the PA, behind its own ferrite.\n"
-              "- ANY-OUT: 1.4 V plus the grounded pins' weights (6.4 V and 0.2 V) = 8.0 V; SENSE at the output.\n"
-              "- EN is PA_EN from the expander, held low by 100k: the PA is off until software turns it on.",
-          cols=50, dy=2 * G)
+    sig(xo + 4 * G, o1[1] - 27.0, "8.0 V, %s" % mA("8V0_PA"), at=(xo + 5 * G, o1[1]), cols=22)
+    note(274.32, 449.58, "U210, TPS7A4700, a quiet 1 A regulator that stands 36 V.\n- 1.4 V, and the weights of the grounded pins on top: 6.4 and 0.2 V. Together 8.0 V.\n"
+         "- PA_EN comes from an expander; 100k holds it low.", cols=46)
+    why(365.76, 449.58, "WHY STRAIGHT FROM 12 V\nThe last amplifier is made for 8 V, more than either switcher gives. A third switcher for %s would be a third source of ripple; "
+        "a linear regulator burns %.1f W instead." % (mA("8V0_PA"), t["8V0_PA"]["total"] * 0.004), cols=46)
+    why(365.76, 482.6, "WHY IT RESTS OFF\nAt power-up nothing may radiate. Without a supply the last amplifier cannot, whatever its input does: a program must first ask for this rail, "
+        "and then for the transmit enable as well.", cols=46)
 
-    # ---- the 5 V regulators (from 5.5 V) and the 3.3 V, 2.5 V, 1.8 V, -2.5 V ones (from 3.8 V) -----------------------
-    xa = 520.7
-    for k, n in enumerate((2, 3, 4)):
-        ldo94(n, xa, 88.9 + k * 34 * G)
-    ldo94(5, xa, 88.9 + 3 * 34 * G, en_port="CMP_EN")
-    u = sch.PLACED["U220"][0]
-    about(u, "TPS7A94, a 1 A ultra-low-noise regulator (0.46 uV rms), four of them here: 5V0_RX (the receive chain), "
-             "5V0_TX (the modulator), 5V0_A (the baseband amplifiers, the DACs) from 5.5 V; 2V5 (the input "
-             "comparators, the clock buffer) from 3.8 V. A fifth, 5V0_OUT, is on the outputs sheet.\n"
-             "- Each behind its own 600 ohm ferrite with 10 uF; EN from its input through 100k (the 2.5 V one from "
-             "CMP_EN: off while the carrier's VADJ is); the output is 150 uA through NR/SS's "
-             "resistor, whose 4.7 uF sets the soft start and the noise; FB_PG's divider only says power good (0.2 V).\n"
-             "- PG: every regulator's power-good, joined (open drain) as RAILS_PG, pulled up to 3.3 V: the slow "
-             "lines' translator turns on only when all are good.", cols=60, dy=2 * G, dx=60.0)
-    xc = 723.9
-    cells = [("U260", "FB26", "C260", "C261", None), ("U270", "FB27", "C270", "C271", None),
-             ("U280", "FB28", "C280", "C281", None), ("U290", "FB29", "C290", "C291", None),
-             ("U300", "FB300", "C301", "C302", "CMP_EN"), ("U310", "FB310", "C311", "C312", None)]
-    for k, (ref, bead, ci, co, en) in enumerate(cells):
-        ldo20(ref, bead, ci, co, xc, 88.9 + k * 22 * G, en_port=en)
-    u = sch.PLACED["U260"][0]
-    about(u, "TPS7A20, a 300 mA low-noise regulator, six of them, each behind its own ferrite from 3.8 V: "
-             "3V3_PLL_RX and 3V3_PLL_TX (each synthesizer and its reference), 3V3_A (the analog parts), 3V3_D "
-             "(the logic), 3V3_CMP (the nine comparators; EN is CMP_EN) and 1V8_ADC (the fast ADC's core).",
-          cols=52, dx=60.0)
-    # the charge pump
-    cp = chip("U340", xc, 88.9 + 6 * 22 * G + 10 * G, pin="VIN")
-    q = xy(cp, "VIN")
-    xi = q[0] - 4 * G
-    W(q, (xi, q[1]))
-    e = ser("FB340", xi, q[1], dx=-1, lead=3 * G, text="above")
-    W(e, (e[0] - G, e[1]), (e[0] - G, e[1] - G))
-    flag("3V8_SW", e[0] - G, e[1] - G)
-    down("C340", xi - G, q[1], text="left")
-    tag(xi + G, q[1], "3V8_IN_NEG", size=0.7)
-    q = xy(cp, "EN")
-    W(q, (q[0] - 3 * G, q[1]))
-    port(q[0] - 3 * G, q[1], "CMP_EN", face="left", shape="input", size=1.0)
-    cpp, cpn = xy(cp, "C1+"), xy(cp, "C1-")
-    xk = cpp[0] - 2 * G
-    W(cpp, (xk, cpp[1]))
-    W(cpn, (xk, cpn[1]))
-    V("C341", xk, (cpp[1] + cpn[1]) / 2.0, text="left")
-    tag(cpp[0] - G, cpp[1], "CP_C1P", size=0.6)
-    tag(cpn[0] - G, cpn[1], "CP_C1N", up=False, size=0.6)
-    vo, vf, co = xy(cp, "VOUT"), xy(cp, "VFB"), xy(cp, "CPOUT")
-    W(co, (co[0] + 2 * G, co[1]))
-    down("C342", co[0] + 2 * G, co[1], drop=0.0)
-    tag(co[0] + G, co[1], "CP_NEG", size=0.7)
-    xf = vo[0] + 6 * G
-    W(vo, (xf + 6 * G, vo[1]))
-    t, b = V("R340", xf, (vo[1] + vf[1]) / 2.0, text="right")
-    tee(xf, vo[1])
-    W(vf, (xf, vf[1]))
-    down("R341", xf, vf[1], drop=G)
-    down("C343", vo[0] + 3 * G, vo[1])
-    W((xf + 6 * G, vo[1]), (xf + 6 * G, vo[1] + G))
-    supply("N2V5", xf + 6 * G, vo[1] + G, rot=180)
-    tag(vf[0] + G, vf[1], "FB_N2V5", up=False, size=0.7)
-    finish(cp)
-    about(cp, "LM27761, an inverting charge pump with a low-noise regulator: -2.5 V for the eight input comparators "
-              "(seven inputs and REF IN) and their threshold buffers (105k over 100k). EN is CMP_EN: off while the carrier's VADJ is.",
-          cols=44, dy=2 * G)
-    # RAILS_PG's pull-up; CMP_EN from VADJ
-    xr, yr = xa - 30 * G, 88.9 + 4 * 34 * G + 10 * G
-    t = up("R209", xr, yr, rise=0.0)
+    # ==== the 5 V rails ================================================================================================
+    xa, xcap = 510.54, 594.36
+    note(469.9, 45.72, "TPS7A9401, a 1 A regulator with almost no noise of its own: 0.46 uV (10 Hz to 100 kHz).\n"
+         "- 150 uA through the resistor at NR/SS sets the volts: 33.2k makes 4.98 V. The 4.7 uF beside it quiets that level and lets it rise gently.\n"
+         "- The divider at FB_PG only says when PG may report \"good\": at 87 %.", cols=56)
+    why(584.2, 45.72, "WHY A BEAD AND A REGULATOR\nA regulator takes slow ripple out best: 110 dB at 1 kHz, 50 dB at 2 MHz. A bead with its capacitor takes fast "
+        "ripple out best. Together they leave less than 0.02 uV of the switchers' ripple at the receiver's comparators (computed).", cols=56)
+    rows = [(2, None, "5V0_RX: 4.98 V, %s\nFor the demodulator alone. Ripple on its supply comes out with I and Q, right before the decisions are made." % mA("5V0_RX")),
+            (3, None, "5V0_TX: 4.98 V, %s\nFor the modulator alone. The card sends and receives at the same moment: a common rail would be a wire from the transmitter to "
+             "the receiver." % mA("5V0_TX")),
+            (4, None, "5V0_A: 5.10 V, %s\nFor the baseband amplifiers and the threshold DACs. 5.10 and not 5.0 V: the DACs double a reference of 2.5 V, and "
+             "need at least 5.0 V for that." % mA("5V0_A"))]
+    for k, (n, en, s) in enumerate(rows):
+        yk = 114.3 + k * 25 * G
+        ldo94(n, xa, yk, en_port=en)
+        note(xcap, yk - 5.08, s, cols=52)
+    why(xcap, 270.0, "WHY A REGULATOR FOR EVERY RAIL\nEach chip's current leaves a ripple on its supply. On a shared rail, every other chip takes it for signal. Here it would have to go "
+        "backwards through one regulator and forwards through another.", cols=52)
+
+    # ==== plus and minus 2.5 V =========================================================================================
+    yp = 350.52
+    ldo94(5, xa, yp, en_port="CMP_EN")
+    note(xcap, yp - 7.62, "2V5: 2.48 V, %s\nThe same quiet regulator, from 3.8 V. For the seven comparators behind the input jacks (IN0 to IN2, IN4 to IN6, REF IN), "
+         "the op-amps that set their thresholds, and the reference clock's buffer." % mA("2V5"), cols=52)
+    yn = yp + 32 * G
+    cp = pump(xa, yn)
+    note(xcap, yn - 7.62, "N2V5: -2.50 V, %s\nU340, LM27761: it fills C341 from 3.8 V, turns it upside down and empties it into C342, two million times a second. Its own regulator "
+         "follows (105k over 100k)." % mA("N2V5"), cols=52)
+    why(469.9, 492.76, "WHY A RAIL BELOW ZERO\nThe input jacks take pulses that stand on 0 V or go below it. A comparator can only judge what lies between its supplies.", cols=54)
+    why(584.2, 492.76, "WHY A CHARGE PUMP AND NOT A THIRD SWITCHER\nIt needs no coil, so no magnetic field, and this rail is small. Its ripple, 2 mV at 2 MHz, is nothing beside pulses of "
+        "hundreds of millivolts.", cols=54)
+
+    # ==== the small regulators =========================================================================================
+    note(703.58, 45.72, "TPS7A20, a small quiet regulator: 300 mA, 7 uV of noise, a fixed voltage, five pins. EN is tied to its input: it is on when 3.8 V is there. "
+         "Only the comparators' waits for CMP_EN.", cols=56)
+    why(817.88, 45.72, "WHY A SMALLER PART HERE\nNo rail here takes 0.2 A. The bigger part burns 15 mA for itself and needs nine parts around it; this one burns next to nothing and needs three.", cols=56)
+    cells = [("U260", "FB26", "C260", "C261", None, "3V3_PLL_RX: %s\nReceive synthesizer and the 25 MHz oscillator that the carrier loop steers. Noise on an oscillator's supply becomes "
+              "noise in its frequency." % mA("3V3_PLL_RX")),
+             ("U270", "FB27", "C270", "C271", None, "3V3_PLL_TX: %s\nThe same for the transmitter, on the fixed oscillator. The two frequencies differ a little; on one rail each would hear the "
+              "other as a slow beat." % mA("3V3_PLL_TX")),
+             ("U280", "FB28", "C280", "C281", None, "3V3_A: %s\nThe parts that measure: the slow ADC, the level detectors, the DAC that steers the oscillator." % mA("3V3_A")),
+             ("U290", "FB29", "C290", "C291", None, "3V3_D: %s\nLogic, expanders, LEDs: every edge leaves a dent in this rail, so they have it to themselves." % mA("3V3_D")),
+             ("U300", "FB300", "C301", "C302", "CMP_EN", "3V3_CMP: %s\nThe receiver's nine comparators. Off while the FPGA's pins have no supply (below)." % mA("3V3_CMP")),
+             ("U310", "FB310", "C311", "C312", None, "1V8_ADC: %s\nThe fast ADC and its 80 MHz oscillator: a clock that shakes would blur the samples." % mA("1V8_ADC"))]
+    for k, (ref, bead, ci, co, en, s) in enumerate(cells):
+        xk = 751.84 + (k % 2) * 114.3
+        yk = 99.06 + (k // 2) * 26 * G
+        ldo20(ref, bead, ci, co, xk, yk, en_port=en)
+        note(xk - 45.72, yk + 24.13, s, cols=54)
+
+    # ==== who may switch on ============================================================================================
+    xr, yr = 723.9, 353.06
+    up("R209", xr, yr, rise=0.0)
     W((xr, yr), (xr + 4 * G, yr))
     port(xr + 4 * G, yr, "RAILS_PG", face="right", shape="output", size=1.0)
-    xv, yv = xr + 30 * G, yr
+    xv, yv = 838.2, yr
     up("R281", xv, yv, rise=0.0, text="left")
     W((xv, yv), (xv + 4 * G, yv))
     down("R282", xv + 4 * G, yv, drop=0.0)
     W((xv + 4 * G, yv), (xv + 8 * G, yv))
     port(xv + 8 * G, yv, "CMP_EN", face="right", shape="output", size=1.0)
-    note(xv - 10 * G, yv + 14 * G, "CMP_EN: the carrier's VADJ through 10k (100k to ground). The -2.5 V pump, the "
-         "2.5 V regulator and the comparators' 3.3 V turn on only while the carrier powers its FPGA bank: "
-         "no comparator drives an LVDS pair into an unpowered FPGA.", cols=40)
+    note(703.58, 374.65, "RAILS_PG: \"the rails are good\". Five regulators (5V0_RX, 5V0_TX, 5V0_A, 5V0_OUT, 2V5) each pull this wire down until their volts are there. When the last one lets "
+         "go, R209 lifts it, and only then does the translator let the FPGA's slow lines in (its sheet).", cols=54)
+    note(817.88, 374.65, "CMP_EN: the carrier's own VADJ, through 10k. It switches 3V3_CMP, 2V5 and N2V5, the supplies of every comparator that speaks to the FPGA directly.", cols=54)
+    why(703.58, 414.02, "WHY ONE WIRE FOR ALL FIVE\nPG is a switch to ground. Switches in parallel make an \"and\" for the price of one resistor: one rail that fails is enough to pull it down.", cols=54)
+    why(817.88, 414.02, "WHY THE COMPARATORS WAIT FOR VADJ\nTheir outputs go straight to pins of the FPGA. A pin whose bank has no supply must not be driven: the current would creep in "
+        "through it and half wake the chip.", cols=54)
+    why(703.58, 449.58, "WHY NO PROGRAM SETS THE ORDER\nEach regulator starts when its input is there. What must not happen before that, the wiring prevents. A program could be late, or absent.", cols=54)
+    note(817.88, 449.58, "FOUR MORE RAILS, made the same way where they are used: 5V0_OUT (the outputs), 3V3_ST and 3V3_DRV (the station clock), 3V3_TONE (the calibration tone). The last "
+         "three stay off until a program wants them.", cols=54)

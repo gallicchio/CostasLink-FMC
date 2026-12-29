@@ -80,7 +80,7 @@ Three layers (`SYNCHRONIZATION.md`):
 | coarse time | the GPSDO's 1 pps into PPS IN, time-stamped | 10 to 20 ns between stations (est) |
 | fine time | **two-way time transfer over a radio link between two verifiers**, with these modules | 100 to 200 ps (est) |
 
-**Which GPSDO.** REF IN takes a 10 MHz (or 25 MHz) sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source: a Leo
+**Which GPSDO.** REF IN takes a 10 MHz (or 25 MHz) sine of +7 to +10 dBm (3 dB before the jack for a GPSDO of +13), or 3.3 V logic from a 50 ohm source: a Leo
 Bodnar LBE-1420 or LBE-1421 plugs straight in (their maker gives a 3.3 V square wave from 50 ohm, +11 dBm at 10 MHz:
 1.65 V peak to peak at the jack, 0.10 V or more beyond the squarer's thresholds at every corner;
 `DESIGN_NOTES.md` section 14). The LBE-1421's first output can be switched to 1 PPS: PPS IN is 10 kohm, so the 3.3 V

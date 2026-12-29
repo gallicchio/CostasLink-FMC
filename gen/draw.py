@@ -53,20 +53,6 @@ HW = os.path.join(ROOT, "hardware")
 kisch.POWER_LIB = NAME
 ETYPE, STOCK_FROM, STOCK, FOOT, foot, lib_id = sch.ETYPE, sch.STOCK_FROM, sch.STOCK, sch.FOOT, sch.foot, sch.lib_id
 PROJECT_FP = os.path.join(HW, "lib", NAME + ".pretty")   # footprints this board brings (rev A's, GPSDO's, drawn)
-# the root sheet, a block diagram (gen/sch_root.py lays it out): what each sheet holds, written above its box
-ROOT_SAYS = {"fmc": "The carrier's connector: every signal and supply, and the identity EEPROM.",
-             "io": "The FPGA's slow lines into the module at 3.3 V; the SPI select decoder.",
-             "clocks": "TCXO or REF IN (through a comparator) for the transmitter; the VCXO the receiver's loop steers; REF_CLK; VMID.",
-             "power": "12 V from the carrier or the jack; two switchers; a quiet regulator for every rail.",
-             "tx": "16 FPGA lines through the resistor network into the modulator; LO; PA; antenna; self-test tap.",
-             "rx": "Antenna, LNA, attenuator, demodulator and its LO, I/Q amplifiers, nine comparators to the FPGA.",
-             "adc": "Both baseband arms sampled at 80 MS/s for the FPGA's slow loops and for looking.",
-             "outputs": "Six single-ended outputs: 5 V into 50 ohm in about a nanosecond, on their own regulator.",
-             "inputs": "Seven single-threshold inputs, 50 ohm or AC terminated, LVDS to the FPGA; three pairs join for LVDS.",
-             "dac": "The comparators' thresholds and the modulator's carrier trims.",
-             "station": "The Si549 at 250 MHz, its buffer, the 125 MHz, the clean CLK and 1 PPS jacks.",
-             "radio": "Reference choice, the T/R switch and the mute, the tone, the watches, two more expanders.",
-             "hk": "I2C expanders (LEDs, selects, the inputs' switches), the 16-channel telemetry ADC."}
 # The sheets drawn by hand (gen/sheet_*.py with gen/sch.py's toolbox): name -> module. Whatever part of the model
 # none of them draws is drawn the first way, block by block, by Drawer below, until its sheet is written.
 NEW = collections.OrderedDict([("fmc", sheet_fmc), ("power", sheet_power), ("io", sheet_io), ("tx", sheet_tx), ("rx", sheet_rx), ("clocks", sheet_clocks), ("adc", sheet_adc), ("dac", sheet_dac), ("inputs", sheet_inputs), ("outputs", sheet_outputs), ("hk", sheet_hk), ("station", sheet_station), ("radio", sheet_radio)])
@@ -340,7 +326,7 @@ def main(only=None):
     if undrawn:
         raise SystemExit("gen/draw.py: blocks with no hand-drawn sheet: %s" % " ".join(undrawn))
     # The root is a block diagram (gen/sch_root.py; DESIGN_NOTES.md 19.7): every net that two sheets share is joined
-    # on the root by a wire between their sheet pins, so each sheet's labels of such a net become hierarchical; the
+    # on the root, by a wire between their sheet pins or by flags at them, so each sheet's labels of such a net become hierarchical; the
     # root names each net once with a global label, so that KiCad's name for it is the model's.
     on = collections.defaultdict(set)
     for b, s in drawn_new.items():
@@ -351,34 +337,16 @@ def main(only=None):
     for b, s in drawn_new.items():
         for n, sh in s.to_hier({n for n, ss in cross.items() if b in ss}).items():
             shapes[(b, n)] = sh
-    P = sch_root.plan(cross)
-    if os.environ.get("ROOT_SIZE"):
-        print("root needs %.0f x %.0f mm" % (P["width"] + 25.4, P["height"] + 15))
-    paper = next(p for p in ("A3", "A2", "A1", "A0", "TALL")
-                 if kisch.PAPER[p][0] >= P["width"] + 25.4 and kisch.PAPER[p][1] >= P["height"] + 15)
-    root = kisch.Sch(NAME, NAME + ".kicad_sch", paper=paper, title=NAME + ": one low-latency radio link on an FMC card",
+    root = kisch.Sch(NAME, NAME + ".kicad_sch", paper=sch_root.PAPER, title=NAME + ": one low-latency radio link on an FMC card",
                      rev=BI.REV, date=BI.DATE, company="Jason Gallicchio with Claude",
                      comments=["Drawn by gen/draw.py and gen/sch_root.py from the model: a view, not the source",
                                "CERN-OHL-P-2.0"])
-    root.text(25.4, 25.4, NAME + ": the block diagram. Each box is a sheet; every signal two sheets share is a wire "
-              "here.", size=2.5, bold=True)
-    for i, line in enumerate([
-            "The FMC connector's sheet on the left; its lines run straight across to the sheet each one serves, in "
-            "captioned bundles: the fast path out (16 drive lines into the transmitter), the fast path in (the "
-            "receiver's nine comparators), the detectors, the triggers, the ADC, the slow lines.",
-            "Two sheets that stand next to each other share straight wires between their facing edges (thresholds, "
-            "status, selects). The others meet in the channel on the right: one rail a net, a dot where a sheet joins "
-            "it; a line that crosses a rail without a dot does not join it.",
-            "Supplies (12V_BUS, 5V5_SW, 3V8_SW, the 5 V and 3.3 V rails, 2V5, N2V5, VADJ, 3P3VAUX) are power symbols "
-            "on every sheet, not drawn here. Each net's name stands once on the page, on a small flag beside one of "
-            "its wires."]):
-        root.text(25.4, 33.0 + i * 3.0, line, size=1.5)
-    pages = {b: k + 2 for k, b in enumerate(blocks)}
-    problems += sch_root.draw(root, P, shapes, TITLES, ROOT_SAYS, pages, pages[sch_root.HUB])
-    print("root: %d sheets, %d nets between them: %d straight from the connector, %d between neighbours, %d on %d "
-          "rails (%d stubs cross a rail); %s" % (len(blocks), len(cross), len(P["hubnets"]), len(P["vert"]),
-                                                 len(P["chan"]), P["ntracks"], len(P["crossings"]) + len(P["bcross"]),
-                                                 paper))
+    sch_root.heading(root, NAME)
+    assert set(blocks) == set(sch_root.PAGES), "gen/sch_root.py's PAGES and the sheets differ"
+    pages = {b: k + 2 for k, b in enumerate(sch_root.PAGES)}
+    problems += sch_root.draw(root, cross, shapes, TITLES, pages)
+    wired = {n for w in sch_root.WIRES for n in w[5]} & set(cross)
+    print("root: %d sheets, %d nets between them: %d drawn as wires, %d joined by flags" % (len(blocks), len(cross), len(wired), len(cross) - len(wired)))
     for b in blocks:
         drawn_new[b].save(HW, is_root=False)
     root.save(HW, is_root=True)

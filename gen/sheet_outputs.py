@@ -5,7 +5,7 @@ from sch import *      # noqa: F401,F403
 import sch
 import sheet_power
 
-PAPER = "A2"
+PAPER = (640.0, 320.0)
 TITLE = "the single-ended outputs"
 G = 2.54
 
@@ -44,25 +44,28 @@ def channel(k, x, y):
 
 
 def draw(c):
-    title(25.4, 27.94, "The single-ended outputs: six channels, each 5 V into 50 ohm in about a nanosecond")
-    u = sheet_power.ldo94("116", 76.2, 76.2, bead="FB1160")
-    about(u, "TPS7A94: the outputs' own 5 V (4.98 V, 1 A). An output held high into 50 ohm draws 90 mA, six of them "
-             "0.54 A; rev B's four shared the analog 5 V with the arms and the DACs.", cols=44, dy=2 * G)
+    title(25.4, 30.48, "The trigger outputs", sub="Six lines of the FPGA become 5 V pulses that a cable of 50 ohm carries to a Pockels cell's driver, a laser or an oscilloscope.")
+    section(22.86, 53.34, 187.96, 215.9, "THEIR OWN 5 V", "5.5 V -> bead -> regulator")
+    u = sheet_power.ldo94("116", 76.2, 91.44, bead="FB1160")
+    xn = 27.94
+    note(xn, 157.48, "TPS7A94, a linear regulator for 1 A, set to 5 V. An output that stands high into 50 ohm draws 96 mA, all six 0.58 A.", cols=94)
+    why(xn, 172.0, "WHY A REGULATOR OF THEIR OWN\nSix pulses of 0.1 A with edges of a nanosecond shake whatever feeds them. The amplifiers and the DACs, whose quiet decides what a "
+        "message is, hang on another one.", cols=94)
+    why(xn, 192.0, "WHY A GATE DRIVER AND NOT A LOGIC CHIP\nFrom 3.3 V logic a cable of 50 ohm gets 2 V or less, and many instruments want more. This part was made to switch power "
+        "transistors: 7 A, an edge of 1.25 ns, 5 V, in one small chip.", cols=94)
+    why(xn, 212.0, "WHY 2 ohm IN SERIES AND NOT 50\nWith 50 ohm at both ends of the cable half of the 5 V would be lost. The far end is terminated and sends nothing back, so 4.8 V arrive.", cols=94)
+    warn(xn, 232.0, "INTO 50 ohm ONLY, AND NEVER DRIVEN FROM OUTSIDE\nAn open end sends the edge back, and it runs to and fro. Held high into a short, 2.5 A would flow through the 2 ohm.", cols=94)
     hs = []
+    x0, dx, y0, dy = 254.0, 205.74, 91.44, 28 * G
     for k in range(6):
         col, row = divmod(k, 3)
-        hs.append(channel(k, 101.6 + col * 254.0, 160.02 + row * 30 * G))
-        heading(101.6 + col * 254.0 - 60.0, 160.02 + row * 30 * G - 8 * G,
-                "OUT%d%s" % (k, ", not on ZCU102 J4" if k >= 4 else ""))
-    xl, dr = hs[0]
-    about(xl, "SN74AXC1T45, a one-bit level translator: the FPGA's line (VADJ) up to 3.3 V. DIR high: A to "
-              "B. 10 kohm on each side hold the line low while the FPGA or the translator is unpowered.", cols=46,
-          dx=-30.0, dy=2 * G)
-    about(dr, "LMG1025-Q1, a low-side gate driver (7 A, 1.25 ns edges): it drives the 50 ohm cable directly.\n"
-              "- OUTH and OUTL joined: a push-pull output.\n"
-              "- IN- high holds the output low, whatever the FPGA's line does: OUT_INH for OUT0 to OUT3, one each for OUT4 and OUT5; "
-              "the expander U1203 lets them go (rev C: apart from the transmitter's enable).\n"
-              "- 2 ohm in series and the cable's 50 ohm: about 4.8 V into a 50 ohm load at the far end, 5 V "
-              "into an open (5 V rail, the driver's 0.3 ohm).\n"
-              "- Each driver's edge charge comes from its own 1 uF and 100 nF and the rail's two 10 uF.",
-          cols=56, dy=2 * G)
+        section(213.36 + col * dx, 53.34 + row * dy, dx - 2.54, dy - 2.54, "OUT%d" % k, "not on the ZCU102's J4" if k >= 4 else
+                "FPGA -> 3.3 V -> driver -> jack")
+        hs.append(channel(k, x0 + col * dx, y0 + row * dy))
+    a = xy(hs[0][0], "A")
+    yb = 53.34 + 3 * dy + 5.0
+    note(213.36, yb, "SN74AXC1T45, a translator for one line: from the FPGA bank's VADJ, 1.8 or 2.5 V, up to 3.3 V. The 10 kohm on both sides hold the line low "
+         "while the FPGA or the translator has no supply.", cols=66)
+    note(213.36 + 121.0, yb, "LMG1025, a gate driver. OUTH and OUTL joined push and pull. IN- high holds the output low whatever the FPGA does: OUT_INH for OUT0 to OUT3, "
+         "a line each for OUT4 and OUT5.", cols=66)
+    sig(213.36 + 121.0 + 121.0, yb, "At the jack: 0 V, or 4.8 V into 50 ohm (5 V into an open end)", cols=34)

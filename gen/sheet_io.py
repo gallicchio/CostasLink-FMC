@@ -5,11 +5,11 @@ from sch import *      # noqa: F401,F403
 import sch
 from sch_cells import run
 
-PAPER = "A3"
-TITLE = "where the FPGA's slow lines cross into the module"
+PAPER = (478.0, 306.0)
+TITLE = "the FPGA's slow lines into the module"
 
 
-def one_line(ref, x, y, caps, toward, text, pull=None):
+def one_line(ref, x, y, caps, toward, pull=None):
     """One SN74AXC1T45 with its A pin at (x, y): A (VADJ) on the left, B (3.3 V) on the right."""
     u = chip(ref, x, y, pin="A")
     decouple(u, ["VCCA"], [caps[0]], side=-1, first=6 * G)
@@ -23,17 +23,20 @@ def one_line(ref, x, y, caps, toward, text, pull=None):
     W(b, (b[0] + 4 * G, b[1]))
     port(b[0] + 4 * G, b[1], nb, face="right", shape="input" if toward == "fpga" else "output")
     finish(u)
-    about(u, text, cols=56)
     return u
 
 
 def draw(c):
-    title(25.4, 27.94, "Where the FPGA's slow lines cross into the module")
-    text(25.4, 34.29, "left: the carrier's side, at VADJ (1.2 to 3.3 V, the carrier's choice)      "
-                        "right: the module's side, at 3.3 V", size=1.5)
+    sch.SIZE = 1.4                                         # a small page; set back at the end (the notes keep the size they were asked for with)
+    title(20.32, 22.86, "Where the FPGA's slow lines cross into the module", size=4.2,
+          sub="On the left the FPGA's voltage, which the carrier chooses (VADJ, 1.8 V on a ZCU102). On the right 3.3 V, the voltage of the chips here.")
+    section(15.24, 40.64, 185.42, 137.16, "ACROSS", "from VADJ to 3.3 V, eight lines wide")
+    section(205.74, 40.64, 256.54, 187.96, "WHICH CHIP LISTENS?", "address + strobe -> one select out of eight")
+    section(15.24, 182.88, 91.44, 106.68, "NOT TOO EARLY", "rails good -> the lines come on")
+    section(111.76, 182.88, 88.9, 106.68, "THE ANSWER", "from 3.3 V back to VADJ")
 
     # ---- eight lines from the FPGA: U400 ------------------------------------------------------------------------
-    x0, y0 = 119.38, 73.66
+    x0, y0 = 129.54, 81.28
     u = chip("U400", x0, y0, pin="A1")
     for k in (1, 2, 6, 7):                                 # A1, A2, A6, A7 come from the connector
         a = xy(u, "A%d" % k)
@@ -51,29 +54,33 @@ def draw(c):
     W(a8, (a8[0] - 8 * G, a8[1]))
     port(a8[0] - 8 * G, a8[1], "TX_ENABLE", face="left", shape="input")
     down("R401", a8[0] - 4 * G, a8[1], text="left")
-    note(a8[0] - 30 * G, a8[1] + 5 * G, "2.2 kohm to ground: stronger than the pull-up of an unconfigured FPGA "
-         "pin, so the transmitter and the outputs stay off until the FPGA drives this line.", cols=44)
     # direction and enable
     d1, d2, oe = xy(u, "DIR1"), xy(u, "DIR2"), xy(u, "OE")
     decouple(u, ["VCCA"], ["C400"], side=-1, first=6 * G)
     decouple(u, ["23", "24"], ["C401"], side=+1)
     grounds(u, ["12", "13"])
+    W(d1, (d1[0] - 2 * G, d1[1]))
+    flag("VADJ", d1[0] - 2 * G, d1[1])
+    W(d2, (d2[0] - 2 * G, d2[1]))
+    gnd(d2[0] - 2 * G, d2[1], rot=270)
     # the enable: U401 pulls it low when the rails are good
-    e = chip("U401", oe[0] - 20 * G, oe[1] + 6 * G, pin="Y")
+    e = chip("U401", 73.66, 223.52, pin="Y")
     ey = xy(e, "Y")
-    W(ey, (oe[0] - 4 * G, ey[1]), (oe[0] - 4 * G, oe[1]), oe)
-    up("R400", oe[0] - 9 * G, ey[1], text="left")
-    tag(oe[0] - 13 * G, ey[1], "XLT_OE_N")
+    xr = oe[0] - 11 * G
+    W(ey, (xr, ey[1]), (xr, oe[1]), oe)
+    up("R400", ey[0] + 5 * G, ey[1], text="left")
+    tag(xr + G, oe[1], "XLT_OE_N", up=False)
+    sig(80.01, 232.41, "VADJ: lines off\n0 V: lines on", at=(ey[0] + 4 * G, ey[1]), cols=18)
     ea = xy(e, "A")
     W(ea, (ea[0] - 4 * G, ea[1]))
     port(ea[0] - 4 * G, ea[1], "RAILS_PG", face="left", shape="input")
     decouple(e, ["VCC"], ["C402"], side=+1)
     finish(e)
-    about(e, "SN74LVC1G06, an inverter with an open-drain output.\n"
-             "- RAILS_PG goes high when every regulator reports its rail good (the power sheet).\n"
-             "- Its output then pulls XLT_OE_N low and the translator's outputs come on.\n"
-             "- Until then R400 holds XLT_OE_N at VADJ: the translator's B side is off and the module's lines "
-             "rest where their own resistors put them.", cols=58)
+    note(19.05, 243.84, "U401, SN74LVC1G06, an inverter that can only pull down.\n"
+         "- RAILS_PG goes high when the last supply reports \"good\" (the power sheet). U401 then pulls XLT_OE_N low, and the translator's outputs come on.\n"
+         "- Until then R400 holds that line at VADJ: the outputs are off, and the module's lines rest where their own resistors put them.", cols=62)
+    why(19.05, 266.7, "WHY HOLD THE LINES BACK\nA chip whose supply has not come up must not be driven: current creeps in through its input. And a word that is "
+        "written into a synthesizer without a supply is lost.", cols=62)
 
     # ---- the module's side of U400 -------------------------------------------------------------------------------
     for k in (1, 2):                                       # the SPI clock and data go to every SPI part
@@ -84,7 +91,7 @@ def draw(c):
         port(far[0], far[1], netof(r, "2"), face="right", shape="output")
     # the decoder: three address lines from the expander (D+2), the strobe from the FPGA
     b3 = xy(u, "B3")
-    xd = b3[0] + 16 * G
+    xd = b3[0] + 25 * G
     d = chip("U402", xd, b3[1], pin="A")
     for pin in ("A", "B", "C"):
         q = xy(d, pin)
@@ -101,21 +108,18 @@ def draw(c):
         port(b[0] + 8 * G, b[1], net, face="right", shape="output")
         down("R409" if k == 7 else "R402", b[0] + 3 * G, b[1])
     finish(u)
-    about(u, "SN74AXC8T245, an eight-bit level translator with two supplies.\n"
-             "- What it is for: the FPGA's bank is at VADJ, whatever the carrier sets (1.8 V on most); the module's "
-             "logic is at 3.3 V. Each A pin's level is repeated on its B pin at the other supply.\n"
-             "- Direction: DIR1 high and DIR2 low make all eight lines run from A to B, FPGA to module.\n"
-             "- What crosses here, all slow lines:\n"
-             "- - the SPI clock and data, each through 330 ohm: the clock runs 283 mm to nine chips, and the edge as it "
-             "leaves the chip would ring back through their thresholds (sim/slow_lines.py). At most 5 MHz;\n"
-             "- - the select strobe (D+2: the three address lines come from the I2C expander on the housekeeping "
-             "sheet, set before each strobe; A3 to A5 are grounded);\n"
-             "- - TX_ON (rev C: transmit or receive; the loop hold moved to an expander) and the transmit enable.\n"
-             "- Nothing on the fast path passes through it: the fast lines are LVDS pairs straight to the "
-             "connector.\n"
-             "- OE is active low and is held off until the module's rails are good.\n"
-             "- With a supply missing or OE high, the B pins are open: the 10 kohm resistors then hold the strobe, "
-             "TX_ON and the transmit enable low.", cols=64, dy=8 * G)
+    xn = 19.05
+    note(xn, 60.96, "U400, SN74AXC8T245: eight wires in at one voltage, the same eight out at another.\n"
+         "- VCCA is the FPGA's voltage, VCCB is 3.3 V.\n- DIR1 high and DIR2 low turn all eight the same way, FPGA to module.\n- OE is active low.", cols=54)
+    why(xn, 81.28, "WHY A TRANSLATOR\nAn FPGA pin at 1.8 V gives a 1.8 V \"high\". A 3.3 V chip may take that for a low, and in the other direction its 3.3 V would "
+        "harm the pin.", cols=54)
+    why(xn, 97.79, "WHY ONLY THE SLOW LINES\nA translator takes some nanoseconds, and not always the same number. The message has no time for it: its lines run as LVDS pairs from "
+        "the comparators straight to the connector.", cols=54)
+    why(xn, 114.3, "WHY 330 ohm IN THE CLOCK AND THE DATA\nThe clock's wire is 283 mm long and serves nine chips. The translator's edge takes less than a nanosecond; without the "
+        "resistor it would come back from the far ends and ring by 1.2 V, enough for a chip to count one edge twice. With it, 0.13 V (simulated). The price: 5 MHz at most.", cols=54)
+    why(xn, 140.97, "WHY 2.2 kohm TO GROUND AT TX_ON AND TX_ENABLE\nAn FPGA that is not yet loaded pulls its pins up, weakly. 2.2 kohm is stronger: the transmitter stays silent until "
+        "a program asks for it.", cols=54)
+    note(xn, 160.02, "A3 to A5 are spare. An open input drifts, so they are grounded.", cols=54)
 
     decouple(d, ["VCC"], ["C403"], side=+1)
     grounds(d, ["GND"])
@@ -123,6 +127,8 @@ def draw(c):
     # (rev C) 100 ohm at each output: an edge of a nanosecond on a line of 100 to 200 mm
     for i, pin in ((0, "Y0"), (1, "Y1"), (4, "Y4"), (5, "Y5"), (7, "Y7")):
         run(d, pin, "s:R%d" % (410 + i))
+    y7 = xy(d, "Y7")
+    sig(y7[0] + 1.27, y7[1] + 9.0, "Rests at 3.3 V; 0 V says \"you\"", at=(y7[0] + G + 1.27, y7[1]), cols=22)
     att = chip("U403", xy(d, "Y2")[0] + 24 * G, xy(d, "Y2")[1], pin="1A")
     for pin, r, q in (("Y2", "R412", "1A"), ("Y3", "R413", "2A")):
         p = xy(d, pin)
@@ -136,9 +142,7 @@ def draw(c):
     for pin in ("1Y", "2Y"):
         run(att, pin, "s:" + ("R418" if pin == "1Y" else "R419"))
     finish(att)
-    about(att, "SN74LVC2G04, two inverters.\n"
-               "- A PE43711 attenuator takes its serial word while its latch line LE is low and applies it on the "
-               "rising edge: its LE is the decoder's select inverted, resting low.", cols=52)
+    note(322.58, 57.15, "U403, SN74LVC2G04, two inverters: an attenuator's latch line must rest low, where the decoder's outputs rest high.", cols=54)
     adc = chip("U407", xy(d, "Y6")[0] + 27 * G, xy(d, "Y6")[1], pin="B", mirror="y")
     p = xy(d, "Y6")
     W(p, (p[0] + 7 * G, p[1]))
@@ -152,24 +156,32 @@ def draw(c):
     W(qa, (qa[0] + 9 * G, qa[1]))
     port(qa[0] + 9 * G, qa[1], "CS_ADC_N", face="right", shape="output")
     up("R407", qa[0] + 4 * G, qa[1])
+    qd = xy(adc, "DIR")
+    W(qd, (qd[0] + 2 * G, qd[1]))
+    gnd(qd[0] + 2 * G, qd[1], rot=90)
     finish(adc)
-    about(adc, "SN74AXC1T45, a one-bit level translator, here from 3.3 V down to VADJ.\n"
-               "- The fast ADC's digital side is at VADJ (its data go straight to the FPGA), so its serial port "
-               "is too: its select comes from the 3.3 V decoder through this part.\n"
-               "- DIR low: B to A. R407 keeps the ADC deselected while the translator is off.", cols=56)
+    note(302.26, 186.69, "U407, SN74AXC1T45, one wire from 3.3 V down to VADJ. The fast ADC's digital side is at VADJ, because its data go straight to the FPGA; so its select must be "
+         "at VADJ too. R407 keeps it unselected while the translator is off.", cols=54)
     finish(d)
-    about(d, "SN74LVC138A, a 3-to-8 line decoder.\n"
-             "- What it is for: three address lines (from the I2C expander, D+2) and one strobe from the FPGA select "
-             "one of eight SPI parts, instead of eight select lines through the connector.\n"
-             "- The addressed output goes low while the strobe (G1) is high; all eight rest high.\n"
-             "- Y0, Y1: the receive and transmit synthesizers.\n"
-             "- Y2, Y3: the two attenuators (through U403).\n"
-             "- Y4: the threshold DACs. Y5: the VCXO's DAC.\n"
-             "- Y6: the fast ADC (through U407). Y7: the telemetry ADC.\n"
-             "- R403 holds the strobe low while the translator is off: nothing is selected.", cols=58, dy=10 * G)
+    note(210.82, 193.04, "U402, SN74LVC138A: three address lines name one of eight outputs. The one that is named goes low while the strobe (G1) is high; the others stay high.\n"
+         "- Y0, Y1: receive and transmit synthesizer\n- Y2, Y3: receive and transmit attenuator\n- Y4: the three threshold DACs, one chain\n- Y5: the DAC that steers the oscillator\n"
+         "- Y6: the fast ADC\n- Y7: the slow ADC", cols=58)
+    # ---- why it is built so -------------------------------------------------------------------------------------------
+    xw = 398.78
+    why(xw, 60.96, "WHY A DECODER\nAll parts hang on the same clock and data wires, and each must be told when it is meant: eight selects. The connector has no eight pins to give; it has one, for a strobe.", cols=44)
+    why(xw, 85.09, "WHY A STROBE AS WELL\nThree address lines never change at quite the same time. Without a strobe a wrong output would twitch on the way, and a synthesizer takes every "
+        "such twitch for the end of a word.", cols=44)
+    why(xw, 111.76, "WHY THE ADDRESS MAY COME BY THE SLOW ROAD\nIt comes from an I2C expander and is set while the strobe is low, so nobody hurries. It saves three pins of the connector, and two of them "
+        "carry an input from the lab (IN2).", cols=44)
+    why(xw, 138.43, "WHY 100 ohm AT EVERY SELECT\nAn edge of 1 ns is some 160 mm long on the board, and these lines are 100 to 200 mm. 100 ohm at the start swallows what comes back "
+        "from the far end.", cols=44)
+    why(xw, 165.1, "WHY AN ATTENUATOR NEEDS IT THE OTHER WAY UP\nIt shifts in whatever is on the bus, for whomever it was meant, and passes it on while its latch line is high. So that line rests "
+        "low and gets one short pulse after its own word.", cols=44)
+    warn(302.26, 208.28, "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected before the FPGA and the rails are ready.", cols=54)
 
     # ---- the lines to the FPGA --------------------------------------------------------------------------------
-    one_line("U405", 119.38, 231.14, ("C450", "C451"), "fpga",
-             "SN74AXC1T45, a one-bit level translator: the SPI data back to the FPGA.\n"
-             "- DIR low: B (3.3 V) to A (VADJ).\n"
-             "- MISO_M is shared by every SPI part that answers; each releases it when not selected.")
+    one_line("U405", 144.78, 223.52, ("C450", "C451"), "fpga")
+    note(115.57, 251.46, "U405, SN74AXC1T45, one wire the other way: DIR low, from B (3.3 V) to A (VADJ).", cols=60)
+    why(115.57, 264.16, "WHY ONE WIRE IS ENOUGH FOR ALL ANSWERS\nOnly the threshold DACs and the slow ADC answer here, and each lets go of the wire when it is not selected. The fast ADC "
+        "stands on the FPGA's side of the translator and needs none.", cols=60)
+    sch.SIZE = 2.0

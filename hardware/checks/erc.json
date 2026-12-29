@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-29T03:45:50",
+    "date": "2026-12-29T08:01:32",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -33,18 +33,13 @@
             "violations": []
         },
         {
+            "path": "/the receiver: antenna to comparators/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/502550e2-315f-7357-6649-d31973d1ea8e",
+            "violations": []
+        },
+        {
             "path": "/the FMC connector and the identity EEPROM/",
             "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b77421ac-6178-4aeb-cf96-329ecd9fec7e",
-            "violations": []
-        },
-        {
-            "path": "/power: every rail from the 12 V bus/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/8378e02f-b8a1-f104-c017-b273c77305e3",
-            "violations": []
-        },
-        {
-            "path": "/where the FPGA's slow lines cross into the module/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/44c11bba-2c45-b43a-9795-f1673ed36661",
             "violations": []
         },
         {
@@ -53,13 +48,18 @@
             "violations": []
         },
         {
-            "path": "/the receiver: antenna to comparators/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/502550e2-315f-7357-6649-d31973d1ea8e",
+            "path": "/references, the VCXO's loops/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7",
             "violations": []
         },
         {
-            "path": "/references, the VCXO's loops/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7",
+            "path": "/reference choice, T/R switch, tone, watches/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/202cf6d6-1835-ca9b-33df-37c3521dc6ee",
+            "violations": []
+        },
+        {
+            "path": "/the station clock/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/17570f80-6425-8396-1041-2bd4ab6eb615",
             "violations": []
         },
         {
@@ -87,18 +87,18 @@
                         {
                             "description": "Symbol U1101 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 162.56
+                                "x": 350.52,
+                                "y": 93.98
                             },
-                            "uuid": "6926bc57-2940-75be-326d-4fe2f3617528"
+                            "uuid": "c91760f7-99b4-18f8-7fbd-e29ac3be13a4"
                         },
                         {
                             "description": "Symbol U1101 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 160.02
+                                "x": 350.52,
+                                "y": 91.44
                             },
-                            "uuid": "1056b130-21ab-99d4-c617-e0cec646dff6"
+                            "uuid": "fe317161-9b8b-ce13-7857-eb22c15777a4"
                         }
                     ],
                     "severity": "warning",
@@ -110,18 +110,18 @@
                         {
                             "description": "Symbol U1111 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 238.76
+                                "x": 350.52,
+                                "y": 165.1
                             },
-                            "uuid": "91c1b91d-2ef8-46f2-425a-f1679b9261ec"
+                            "uuid": "4dae3fe9-e29b-d309-55e9-ef60ae64007f"
                         },
                         {
                             "description": "Symbol U1111 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 236.22
+                                "x": 350.52,
+                                "y": 162.56
                             },
-                            "uuid": "562e0073-b7d6-4950-6c57-5022f53e10c0"
+                            "uuid": "13a2387d-78f5-fc95-731a-1263e1517c71"
                         }
                     ],
                     "severity": "warning",
@@ -133,18 +133,18 @@
                         {
                             "description": "Symbol U1121 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 314.96
+                                "x": 350.52,
+                                "y": 236.22
                             },
-                            "uuid": "591c8538-a5c4-5050-a931-20e16b4151b3"
+                            "uuid": "9111c352-d4b2-5ab8-2036-f940594da305"
                         },
                         {
                             "description": "Symbol U1121 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 198.12,
-                                "y": 312.42
+                                "x": 350.52,
+                                "y": 233.68
                             },
-                            "uuid": "718d4dc3-8f8a-d2ac-7468-863a0ad92e90"
+                            "uuid": "fc2f4708-7598-4890-f3fe-a22084557eb0"
                         }
                     ],
                     "severity": "warning",
@@ -156,18 +156,18 @@
                         {
                             "description": "Symbol U1131 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 162.56
+                                "x": 556.26,
+                                "y": 93.98
                             },
-                            "uuid": "1400f3a0-4fcc-653a-52d6-ee19326fda1f"
+                            "uuid": "361e5ba8-57be-0654-abb7-1ee31823d4d8"
                         },
                         {
                             "description": "Symbol U1131 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 160.02
+                                "x": 556.26,
+                                "y": 91.44
                             },
-                            "uuid": "d9101475-9d08-0e30-94a8-1153515f7b89"
+                            "uuid": "be1521db-ba1c-4cae-0e76-720953d9d1bd"
                         }
                     ],
                     "severity": "warning",
@@ -179,18 +179,18 @@
                         {
                             "description": "Symbol U1141 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 238.76
+                                "x": 556.26,
+                                "y": 165.1
                             },
-                            "uuid": "cfc954c3-0fcf-ce55-b195-43e4a022d674"
+                            "uuid": "ef4cd4ff-d327-bb86-af29-fc3e8006b34d"
                         },
                         {
                             "description": "Symbol U1141 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 236.22
+                                "x": 556.26,
+                                "y": 162.56
                             },
-                            "uuid": "c28cdd63-8fd7-e4e9-b86c-7f436ebaa399"
+                            "uuid": "9f4ba89e-66ba-66dc-d8a5-0bb166f4c6ea"
                         }
                     ],
                     "severity": "warning",
@@ -202,18 +202,18 @@
                         {
                             "description": "Symbol U1151 Pin 5 [OUTL, Open collector, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 314.96
+                                "x": 556.26,
+                                "y": 236.22
                             },
-                            "uuid": "96f23b30-d363-1f2e-7067-ba2b23ca02f4"
+                            "uuid": "076206be-9af4-c0cc-8c53-a44b214c08e0"
                         },
                         {
                             "description": "Symbol U1151 Pin 4 [OUTH, Tri-state, Line]",
                             "pos": {
-                                "x": 452.12,
-                                "y": 312.42
+                                "x": 556.26,
+                                "y": 233.68
                             },
-                            "uuid": "36e62b10-711b-8b18-058e-a5dc88b5b954"
+                            "uuid": "f784923f-0e32-4810-bba2-a706dcb1873e"
                         }
                     ],
                     "severity": "warning",
@@ -227,13 +227,13 @@
             "violations": []
         },
         {
-            "path": "/the station clock/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/17570f80-6425-8396-1041-2bd4ab6eb615",
+            "path": "/the FPGA's slow lines into the module/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/44c11bba-2c45-b43a-9795-f1673ed36661",
             "violations": []
         },
         {
-            "path": "/reference choice, T/R switch, tone, watches/",
-            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/202cf6d6-1835-ca9b-33df-37c3521dc6ee",
+            "path": "/power: every rail from the 12 V bus/",
+            "uuid_path": "/b3104d3f-91db-43fd-4a56-8e79123e598a/8378e02f-b8a1-f104-c017-b273c77305e3",
             "violations": []
         }
     ],

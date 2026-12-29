@@ -15,7 +15,7 @@ which file:
                         through-hole SMA's (sim/launch/antipad_2.6.log: its fitted 1.0 pF shunt)
   readme_field.png      |E| at 5.8 GHz in the end launch (build/el_field, endlaunch.py --dump)
   readme_fastpath.png   the latency path and the 50 ohm lines in the routed copper (hardware/CostasLink-FMC.kicad_pcb)
-  readme_sch_cmp.png    a piece of the receiver's sheet: the amplifiers and the window comparators
+  CostasLink-FMC_schematic.pdf, schematic/*.png    every page of the schematic
   readme_render_*.png   KiCad's 3D renders. The edge SMA jacks are KiCad's library models changed to the makers'
                         drawings (tools/sma_models.py); a few parts with no model in KiCad's library are plain bodies
                         of their pads' size (tools/models3d.py); KiCad's Amphenol 132134 for the vertical SMAs.
@@ -324,7 +324,7 @@ def block():
     box(57, 28, 22, 6.5, "detectors in, triggers out", None)
     box(33, 28, 17, 6.5, "10 MHz, 1 pps in", None)
     box(116, 28, 15.5, 9, "self-test path", "TX into RX")
-    ax.text(85, 6.2, "The latency path in blue: about 10 ns from the RX jack to the TX jack (estimate; rev A measured "
+    ax.text(85, 6.2, "The latency path in blue: about 12 ns from the RX jack to the TX jack (estimate; rev A measured "
             "20.4 to 25). Loops, levels and thresholds run beside it, never in it.", ha="center", va="center",
             fontsize=8.6, color=INK2)
     _save(fig, "readme_block")
@@ -332,14 +332,14 @@ def block():
 
 # ---------------------------------------------------------------------------------------------------------------------
 LEGS = [  # (leg, rev A (lo, hi) ns, this board (lo, hi) ns): docs/research/LATENCY_ESTIMATE.md, the comparison table
-    ("receive RF, jack to demodulator", (1.1, 1.1), (1.3, 1.3)),
+    ("receive RF, jack to demodulator", (1.1, 1.1), (0.9, 0.9)),
     ("the edge reaching its threshold", (5.0, 10.0), (1.1, 1.1)),
     ("comparator", (2.5, 3.1), (0.23, 0.23)),
     ("comparator into the FPGA", (1.6, 1.6), (0.3, 0.3)),
-    ("FPGA, pin to pin", (5.0, 6.25), (2.6, 3.0)),
+    ("FPGA, pin to pin", (5.0, 6.25), (3.0, 3.4)),
     ("transmit drive into the modulator", (2.4, 2.4), (0.36, 0.36)),
-    ("transmit RF, modulator to jack", (0.5, 0.5), (0.9, 0.9)),
-    ("traces and connector", (1.0, 1.5), (1.7, 1.7)),     # the 168 mm board: 1.83 ns of copper as routed (D+2)
+    ("transmit RF, modulator to jack", (0.5, 0.5), (1.1, 1.1)),
+    ("traces and connector", (1.0, 1.5), (4.9, 4.9)),     # 1.8 ns on this board as routed, 3.1 on the ZCU102 and through the plug (measured 2026-12-29)
 ]
 
 
@@ -365,7 +365,7 @@ def latency():
     ax.set_xlim(0, 15); ax.set_xlabel("ns")
     ax.grid(axis="y", visible=False)
     ax.set_title("Where the turnaround goes: RX jack to TX jack, leg by leg")
-    _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 10 ns")
+    _subtitle(ax, "rev A measured 20.4 to 25 ns in all; this board is estimated at about 12 ns, 3 of them on the FPGA board")
     ax.text(11.6, y[1] + hb / 2 + 0.02, "rev A's edge was twice\nits model: its own wiring\n(sim/concept/edge.py)",
             fontsize=8.2, color=INK2, ha="left", va="center")
     from matplotlib.patches import Patch
@@ -778,33 +778,21 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
 
 
 def schematic():
-    """The first two window comparators, cropped from their sheet (kicad-cli's SVG through Inkscape at 14000 px), and
-    the whole schematic as a PDF beside the images."""
-    from PIL import Image
+    """The whole schematic beside the images: one PDF, and each page as a picture for a slide (docs/images/schematic)."""
     import kienv
-    Image.MAX_IMAGE_PIXELS = None
+    import sch_root
     sch = os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_sch")
-    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(IMG, "CostasLink-FMC_schematic.pdf"), sch])
-    svgdir = os.path.join(ROOT, "build", "sch_svg")
-    shutil.rmtree(svgdir, ignore_errors=True)
-    kienv.run_cli(["sch", "export", "svg", "-o", svgdir, sch])
-    # the receiver's sheet: the baseband amplifiers and the window comparators (gen/sheet_rx.py)
-    svg = [os.path.join(svgdir, f) for f in os.listdir(svgdir) if "receiver" in f][0]
-    big = os.path.join(ROOT, "build", "sch_cmp_big.png")
-    env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
-    env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
-    subprocess.run(["inkscape", svg, "--export-type=png", "--export-width=14000", "--export-background=white",
-                    "--export-filename=" + big], env=env, capture_output=True, timeout=900)
-    im = Image.open(big).convert("RGB")
-    W, H = im.size
-    c = im.crop((int(0.55 * W), int(0.06 * H), int(0.80 * W), int(0.40 * H)))
-    c = c.resize((c.width * 2 // 3, c.height * 2 // 3), Image.LANCZOS)
-    out = os.path.join(IMG, "readme_sch_cmp.png")
-    c.save(out, optimize=True)
-    print("wrote %s (%dx%d); docs/images/CostasLink-FMC_schematic.pdf" % (os.path.relpath(out, ROOT), c.width, c.height))
+    pdf = os.path.join(IMG, "CostasLink-FMC_schematic.pdf")
+    kienv.run_cli(["sch", "export", "pdf", "-o", pdf, sch])
+    out = os.path.join(IMG, "schematic")
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    for k, name in enumerate(["block_diagram"] + sch_root.PAGES, start=1):
+        subprocess.run(["pdftoppm", "-f", str(k), "-l", str(k), "-scale-to-x", "3200", "-scale-to-y", "-1", "-png", "-singlefile", pdf,
+                        os.path.join(out, "%02d_%s" % (k, name))], check=True)
+    print("wrote docs/images/CostasLink-FMC_schematic.pdf and docs/images/schematic/*.png")
 
 
-# ---------------------------------------------------------------------------------------------------------------------
 def _generator_frame():
     """A copy of the shipped board moved back to the generator's frame (its corner at 0, 0, as gen/floorplan.py's
     coordinates are): the shipped board stands 25 mm inside its page (tools/page_fit.py)."""

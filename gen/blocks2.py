@@ -112,7 +112,7 @@ def clocks(c):
 
     # The carrier's clock: CDCLVD1204 on 2.5 V; input 0 the transmit reference, input 1 the VCXO.
     #
-    # Each source through a Schmitt buffer of its own, 124 ohm at the buffer, the line across the board, and at the
+    # Each source through a buffer of its own (SN74LVC1G34), 124 ohm at the buffer, the line across the board, and at the
     # clock buffer's pin 10 nF and 68.1 ohm to VAC_REF (the line's end: a 0.10 mm stripline here is about 62 ohm), the
     # - input on VAC_REF itself (its sheet's description: "the appropriate bias voltage, VAC_REF, must be applied to
     # the unused negative input pin"). The pin sees 3.3 V x 68.1 / (68.1 + 124 + the driver's some 20 ohm) = 1.06 Vpp
@@ -627,8 +627,8 @@ def outputs(c):
 
 # ---------------------------------------------------------------------------------------------------------------
 def housekeeping(c):
-    """Two TCA6408A expanders and a TCA9555 on the carrier's I2C (their bus side on the auxiliary 3.3 V, the port side on the
-    module's logic rail: no buffer is needed and nothing is back-powered), the telemetry ADC, and the LEDs, all of
+    """Two TCA6408A expanders and a TCA9555 on the carrier's I2C, behind a hot-swap buffer (both their supplies are the
+    module's logic rail, so an unpowered expander must not hang on a live bus), the telemetry ADC, and the LEDs, all of
     which one open-drain switch can turn off."""
     c.block = "hk"
     ex = lib.ic("tca6408a")

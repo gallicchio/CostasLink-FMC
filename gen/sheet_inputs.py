@@ -5,7 +5,7 @@ Six identical tiles. REF IN's tile, the same circuit, is on the clocks sheet (ti
 from sch import *      # noqa: F401,F403
 import sch
 
-PAPER = "A1"
+PAPER = (654.0, 440.0)
 TITLE = "the single-threshold inputs"
 G = 2.54
 PAIRS = [(0, 1), (4, 5)]          # gen/blocks2.py IN_PAIRS
@@ -175,46 +175,50 @@ def link(a, b, x, y):
 
 
 def draw(c):
-    title(25.4, 27.94, "The single-threshold inputs: six jacks, each 50 ohm or AC terminated, one comparator, LVDS to the FPGA")
-    # a column for each pair that a link joins (its two tiles, its link under them), IN2 in the third, IN6 and the supplies in the fourth
+    title(25.4, 30.48, "The trigger inputs", sub="Six jacks for photon detectors, a 1 pps, or any logic: each pulse is compared with a voltage that software sets, and is at the connector "
+          "a fraction of a nanosecond later.")
+    # two columns of a pair and the link that joins it, a third of IN2, IN6 and the buffers' supplies; the text in a band below
     amp_of = {0: ("U1001", 1), 1: ("U1001", 2), 4: ("U1041", 1), 5: ("U1041", 2), 2: ("U1021", 1),
               6: ("U1061", 1)}
-    says = {2: ", the 1 pps by convention", 4: ", not on ZCU102 J4", 5: ", not on ZCU102 J4", 6: ", not on ZCU102 J4"}
-    X0, DX, Y0, DY = 45.72, 198.12, 96.52, 33 * G
-    for col, ks in enumerate(PAIRS + [(2,), (6,)]):
+    says = {2: "a clock's 1 pps, by custom", 4: "not on the ZCU102's J4", 5: "not on the ZCU102's J4", 6: "not on the ZCU102's J4"}
+    X0, DX, Y0, DY, DL = 40.64, 203.2, 78.74, 38 * G, 30 * G
+    XF, YF = X0 - 17.78, Y0 - 25.4                            # a tile's frame, from its jack
+    for col, ks in enumerate(PAIRS + [(2, 6)]):
         for row, k in enumerate(ks):
             x0, ym = X0 + col * DX, Y0 + row * DY
             amp, unit = amp_of[k]
+            section(XF + col * DX, YF + row * DY, DX - 2.54, DY - 2.54, "IN%d" % k, says.get(k, "jack -> 50 ohm -> half -> comparator -> LVDS"))
             tile(1000 + 10 * k, "IN%d" % k, x0, ym, amp, unit)
-            heading(x0 - 15.0, ym - 6 * G, "IN%d%s" % (k, says.get(k, "")))
-        if len(ks) == 2:
-            y = Y0 + 2 * DY + 8 * G
-            link(ks[0], ks[1], X0 + col * DX + 30 * G, y)
-            heading(X0 + col * DX - 15.0, y - 10 * G, "Link IN%d and IN%d into one LVDS input" % ks)
-    heading(X0 + 2 * DX - 15.0, Y0 + DY - G, "IN2's threshold buffer's spare half")
-    spare_unit("U1021", X0 + 2 * DX + 22 * G, Y0 + DY + 6 * G)
-    # IN6's op-amp's spare half, the four op-amps' supplies
-    xs, ys = X0 + 3 * DX, Y0 + DY
-    heading(xs - 15.0, ys - G, "The threshold buffers' spare half and supplies")
-    spare_unit("U1061", xs + 22 * G, ys + 6 * G)
+            if k in (2, 6):
+                spare_unit(amp, x0 + 66 * G, ym + 22 * G)
+                note(x0 + 53 * G, ym + 12.5 * G, "The buffer's other half, at rest.", cols=34)
+        if ks != (2, 6):
+            section(XF + col * DX, YF + 2 * DY, DX - 2.54, DL - 2.54, "IN%d AND IN%d AS ONE LVDS INPUT" % ks, "")
+            link(ks[0], ks[1], X0 + col * DX + 14 * G, YF + 2 * DY + 12 * G)
+            note(X0 + col * DX + 36 * G, YF + 2 * DY + 17.78, "Two FETs join the feet of the two terminations: 100 ohm between the jacks, their middle at AC ground on the two 1 nF. Each comparator "
+                 "sees its own leg.\n- Then both 50 ohm switches are off.", cols=50)
+            why(X0 + col * DX + 36 * G, YF + 2 * DY + 42.0, "WHY TWO FETS, BACK TO BACK\nIn each FET sits a diode that always conducts one way. Two against each other leave no way when the link is off.", cols=50)
+    xs, ys = X0 + 2 * DX, YF + 2 * DY
+    section(XF + 2 * DX, ys, DX - 2.54, DL - 2.54, "THE THRESHOLD BUFFERS' SUPPLIES", "+2.5 and -2.5 V")
     for i, (amp, caps) in enumerate((("U1001", ("C1006", "C1007")), ("U1041", ("C1046", "C1047")),
                                      ("U1021", ("C1026", "C1027")), ("U1061", ("C1066", "C1067")))):
-        amp_power(amp, caps, xs + 4 * G + i * 18 * G, ys + 23 * G)
-    note(xs - 15.0, ys + 37 * G, "Each input: 50 ohm as two 24.9 ohm 0805s (0.4 W each: 5 V held at the jack puts 0.25 W in "
-         "each), which also halve the signal at their middle; 100 ohm and the clamp; a TLV3801 on +-2.5 V.\n"
-         "- Termination: the second 24.9 ohm ends on its own foot node with 1 nF to ground. Its FET on (TERM high): "
-         "50 ohm to ground, the range at the jack -2 to +5 V. Its FET off: AC terminated (50 ohm and 1 nF, 50 ns): "
-         "an edge still sees 50 ohm, a level sees no load, and the range is -1 to +2.5 V (the body diode holds the "
-         "foot above -0.6 V). On at power-up: the expander's port is then an input, pulled up inside.\n"
-         "- LVDS: a pair's two feet joined (link on) and both FETs off: 100 ohm across the pair, its middle at AC "
-         "ground on the two 1 nF. Each comparator then sees its leg against a threshold set at the common mode. "
-         "Two FETs back to back, so that no body diode joins the feet while the link is off; off at power-up "
-         "(4.7 k against the expander's pull-up).\n"
-         "- The threshold: a DAC output (0 to 5 V) divided to -2.5 V (10k over 15k: -1.0 to +2.0 V at the pin, -2 "
-         "to +4 V at the jack in the 50 ohm mode), buffered by an OPA2388 half, 100 ohm and 100 nF at the "
-         "comparator. Keep the jack's signal within 3 V of the threshold (1.5 V at the pins, the TLV3801's "
-         "recommended limit between its inputs).\n"
-         "- Hysteresis: 3k3 from OUT+ into IN+ against 100 ohm from the threshold's 100 nF: 10 mV at the pins "
-         "(20 mV at the jack in the 50 ohm mode) on top of the comparator's own 2 mV. 6k8: 5 mV; not fitted: 2 mV.\n"
-         "- The +-2.5 V rails are off until CMP_EN (the carrier's VADJ) is up: the comparators drive nothing into "
-         "an unpowered bank.", cols=80)
+        amp_power(amp, caps, xs + 6 * G + i * 17 * G, ys + 14 * G)
+    # how one input works
+    yb = YF + 2 * DY + DL
+    section(XF, yb, 2 * DX - 2.54, 91.44, "HOW ONE INPUT WORKS, AND WHY IT IS BUILT SO", "")
+    x1, x2, x3 = XF + 5.08, XF + 139.7, XF + 274.32
+    note(x1, yb + 15.24, "Two resistors of 24.9 ohm end the cable with 50 ohm and halve the signal at their middle. From there it goes through 100 ohm, past a clamp to +-2.5 V, "
+         "into a TLV3801: 0.225 ns later its LVDS output tells the FPGA.", cols=72)
+    why(x1, yb + 36.0, "WHY A COMPARATOR AND NOT A LOGIC GATE\nA gate has one threshold, and it drifts. Here software sets it, from -2 to +4 V at the jack: for TTL, for the negative pulses of NIM, for a detector's "
+        "tenth of a volt. Set at the middle of the edge, a taller or smaller pulse hardly moves the time.", cols=72)
+    why(x1, yb + 64.0, "WHY +2.5 AND -2.5 V\nNIM pulses go below ground. On these two supplies they are inside the comparator's range. Both stay off until the FPGA's bank has its supply, so "
+        "nothing drives a chip that sleeps.", cols=72)
+    why(x2, yb + 15.24, "WHY THE 50 ohm CAN BE SWITCHED\nWith the FET on, the cable ends in 50 ohm; so it wakes. With it off, 1 nF stands in its place: an edge still meets 50 ohm, for 50 ns, but a steady level "
+        "meets no load. That is for a source too weak to hold 50 ohm.", cols=72)
+    why(x2, yb + 42.0, "WHY 3.3 kohm FROM THE OUTPUT BACK TO THE THRESHOLD\nOnce the comparator has turned over, its threshold steps back by 10 mV (20 mV at the jack). A slow or noisy edge is then counted once.", cols=72)
+    why(x2, yb + 64.0, "WHY THE THRESHOLD GOES THROUGH A BUFFER\nThe DAC gives 0 to 5 V. 10 and 15 kohm shift that to -1.0 to +2.0 V, but are too weak to hold it still while the signal kicks. The OPA2388 "
+        "holds it, and 100 nF at the pin keeps it quiet.", cols=72)
+    warn(x3, yb + 15.24, "-2 TO +5 V AT A JACK, AND NO MORE\nThat is with 50 ohm switched on. With it off: -1 to +2.5 V.\nKeep the signal within 3 V of its threshold.", cols=70)
+    note(x3, yb + 36.0, "Two resistors and not one: each may be an ordinary part of 0.4 W. 5 V held at the jack puts 0.25 W into each, and half the voltage is all that the comparator may see.", cols=70)
+    note(x3, yb + 57.0, "REF IN, on the clocks sheet, is this circuit once more, with the whole voltage at the comparator: +2.5 V at most there.", cols=70)
+    sig(X0 + 7.5 * G, Y0 - 13.0, "half the jack's voltage", at=(X0 + 8.5 * G, Y0), cols=30)

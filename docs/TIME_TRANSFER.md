@@ -64,8 +64,8 @@ the next revision. The large improvements are in how the pair is used:
 - **One antenna per station, both directions on one carrier in turn.** Reflections in the air
   then cancel (sections 2 and 4). An echo on the antenna's own cable does not quite: about 1 ps on the carrier, constant, so
   calibrate with the antennas on (section 2.5).
-- **A square-wave 10 MHz, or a sine near +13 dBm, into REF IN.** A +7 dBm sine adds about 5° rms of phase noise
-  to the carrier (est.). That is a link problem, not only a timing one: from phase noise alone, about 2 % of the
+- **A square-wave 10 MHz, or a sine near +10 dBm, into REF IN** (rev C; on rev B +13 dBm). On rev B a +7 dBm sine adds about 5° rms of phase noise
+  to the carrier (est.), on rev C about 3°, and +10 dBm about 2.2°. That is a link problem, not only a timing one: from phase noise alone, about 2 % of the
   3 x 3 grid's messages at I = 2, and 11 % of the 5 x 5 grid's at I = 3, would land outside their windows
   (section 5).
 - **Outputs that matter cabled back into an input.**
@@ -86,7 +86,7 @@ The less a task needs B's output drivers and FDD's two carriers, the better the 
 
 | | station A (reference) | station B (follower) |
 |---|---|---|
-| REF IN | the 10 MHz: a CMOS square from 50 ohm, or a sine near +13 dBm (section 5) | nothing, or its own FPGA's forwarded clock (2.4) |
+| REF IN | the 10 MHz: a CMOS square from 50 ohm, or a sine near +10 dBm (section 5; rev B: +13) | nothing, or its own FPGA's forwarded clock (2.4) |
 | REF_SEL (transmit reference) | REF IN, with the synthesizer's reference doubler on: 20 MHz at its detector, N 290, charge pump 3.2 mA, the same 80 kHz loop as on the TCXO. The phase noise is the same as without the doubler; the detector's spur is 12 dB lower (section 5) | the TCXO, or REF IN (2.4) |
 | CLK_SEL (the FPGA's clock) | the transmit reference: A's FPGA runs on the 10 MHz (the least an MMCM takes) | the VCXO: B's FPGA runs on A's frequency, recovered |
 | IN2 | the 1 pps, time-stamped every second | its own 1 pps looped back from OUT0 (2.5), if B's 1 pps matters |
@@ -222,7 +222,10 @@ not in this simulation; it leaves about 1 ps on the carrier and 22 ps on the mar
 
 ![A's carrier's phase noise by reference, and what B's demodulator sees](images/twtt_ref_noise.svg)
 
-REF IN squares its input with a TLV3801 at half the jack's voltage. On a 10 MHz sine the slope at the crossing is
+**The figures of this section are rev B's. Rev C gives the comparator the jack's whole voltage: the same jitter at 6 dB less, so its +7 dBm is the row "+13 dBm" here, and +10 dBm gives about 4.9 ps, 2.2° at the carrier and 2.4° at the far demodulator (scaled from this table). +13 dBm itself
+reaches -1.4 V, under the -1.0 V that the comparator is specified to: do not use it on rev C without 3 dB before the jack.**
+
+REF IN squares its input with a TLV3801 at half the jack's voltage (rev B). On a 10 MHz sine the slope at the crossing is
 slow, so the comparator's input noise becomes jitter: 13.6 ps rms per edge at +7 dBm. The TLV3801's sheet gives no
 input noise; 0.3 mV is taken (est.). The transmit synthesizer's 80 kHz loop multiplies that jitter to the carrier,
 and B's 3.1 kHz carrier loop cannot follow it.
@@ -252,8 +255,8 @@ and B's 3.1 kHz carrier loop cannot follow it.
 - **The charge pump helps a little.** Lowering the transmit synthesizer's charge pump from 3.2 mA to 0.6 to 1 mA
   narrows its loop from 81 to 25 to 32 kHz. On a +7 dBm sine that gives 4.6° instead of 6.0°, at 34 to 40° of phase
   margin. Below that the VCO's own noise takes over.
-- **So drive REF IN with a square wave, or a sine near +13 dBm,** whenever the link carries messages, and the 5 x
-  5 grid only from a square wave. The README's "+7 to +13 dBm" stands, with that caution.
+- **So drive REF IN with a square wave, or a sine near +10 dBm (rev B: +13 dBm),** whenever the link carries messages, and the 5 x
+  5 grid only from a square wave. The README asks for +7 to +10 dBm.
 
 None of the oscillators' phase noise had been modelled before (the README's lock section says so). These figures
 use typical parts (est.) and the MAX2871's own sheet. The detector's spur at 20 MHz passes the loop filter 3.9 dB
@@ -374,12 +377,12 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
 |---|---|---|---|
 | **REF OUT able to carry the recovered VCXO**: a second switch before U670, on one expander line (P16 or P17 of U1202 is spare) | a coherent transponder with one lead (REF OUT to REF IN), as rev A; a relay station's second module on it; SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° | rev A's REF OUT was the VCXO, measured at 1.63 V p-p into 50 ohm, 2.35 ns edges |
 | **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where the reflections in the air cancel (section 4; not the echo on the antenna's own cable, section 2.5), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
-| **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm | |
+| **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | **done in rev C** (R650 0 ohm, R651 49.9 ohm); its sine is then +10 dBm at most | |
 | the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | a zero baseband mutes a TDD slot (section 2.3) | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
 
 ## 11. Open, for the bench
 
-- **The comparator's input noise.** Measure the jitter of REF IN's squarer on a 10 MHz sine at +7 and +13 dBm,
+- **The comparator's input noise.** Measure the jitter of REF IN's squarer on a 10 MHz sine at +4, +7 and +10 dBm,
   against a square wave. That replaces section 5's 0.3 mV, and with it the grid's error estimates.
 - **The oscillators' phase noise:** the VCXO, the TCXO, and the carrier on each reference.
 - **The pair's constant and each module's temperature coefficient,** side by side (2.5).

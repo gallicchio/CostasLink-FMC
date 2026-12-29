@@ -127,6 +127,17 @@ in each of the lab's grid dishes a wave spends 1.6 ns between the mirror and the
 900 MHz apart and 65 dB between the antennas the 3 x 3 grid needs none at 1 km (computed,
 [`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 7).
 
+### The same card as a schematic
+
+![The first page of the schematic: the receiver at the top left, the FPGA's side at the right, the transmitter at the bottom left, the fast path in orange](docs/images/schematic/01_block_diagram.png)
+
+The first page follows the signal: in at the top left, through the FPGA at the right, out at the bottom left, with the path that counts in orange. Behind it is a sheet for each block, thirteen in all. Every sheet is cut into
+framed sections, and the boxes have one meaning a colour: yellow says what a part is, **blue says why it is done this way and not the obvious other way**, green gives the level at a node, red is a limit. The receiver's sheet:
+
+![The receiver's sheet: antenna feed, gain, demodulator, amplifiers and nine comparators, each section in a frame with its reasons](docs/images/schematic/02_rx.png)
+
+[All fourteen pages as one PDF](docs/images/CostasLink-FMC_schematic.pdf), or [as pictures](docs/images/schematic).
+
 ## Time between stations (rev C)
 
 ![Two stations exchange a mark each way; the four time stamps and what they give](docs/tutorials/img/t2_01_twoway.png)
@@ -238,10 +249,10 @@ the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors th
 | IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off**. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high. OUT4 and OUT5 are not wired on ZCU102 J4 |
 | CLK OUT, PPS OUT | out | 3.3 V logic, retimed by the station clock. They take their data from OUT4 and OUT5, so they do not work on ZCU102 J4 |
-| REF IN | in, 50 ohm | 10 or 25 MHz, −2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software) |
+| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +10 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
-| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module locks out above about 17.5 V, but the two feeds up the antenna cables do not: never a laptop's 20 V. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the carrier's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
 | FMC connector (back) | in from the carrier | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it. The reasons for each limit:
@@ -440,7 +451,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 | path | what |
 |---|---|
 | [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their fifty-five animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
-| [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
+| [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic, fourteen pages: the card as a block diagram, then a sheet for each block, with boxes that say what each section does and why it is done this way ([each page as a picture](docs/images/schematic)); drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
 | [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the models: concept, circuit, chains as laid, field solves, heat, the carrier loop, time transfer; what each found |
