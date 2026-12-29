@@ -8,7 +8,7 @@ one the bitstream is built from; the PC program is the one that will be used at 
 | `rtl/` | the gateware: registers, one serial engine for the module's eight selects, counters and pulses for the jacks, clock counters, the converter's captures, the carrier loop. The register map is at the head of `clfmc_core.v` |
 | `sw/clfmc.py` | the PC's program: steps with what was read, what it should be, and on a fault the parts to look at |
 | `sw/clfmc_io.c` | the small program on the carrier's Linux that the PC's starts over ssh. The simulator is compiled from the same file |
-| `zedboard/` | the build for the ZedBoard (Vivado 2024.1, a free licence is enough) |
+| `zedboard/` | the build for the ZedBoard (Vivado 2022.1 or 2024.1, a free licence is enough) |
 | `zcu102/` | the build for the ZCU102, connector J5 (HPC0), VADJ 1.8 V (Vivado 2022.1, with a licence for the xczu9eg) |
 | `nocard/` | the same core on a ZCU102 without the card, against a stand-in inside the FPGA; what it showed on the board |
 | `sim/` | the simulated board (`board.h`), wired from KiCad's netlist by `prepare.py` |
@@ -49,7 +49,8 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
   the detector stands under the line (18 to 22 dB computed, 25 assumed until then) and uses that figure for the attenuator's guard.
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - **The clockless table (`rtl/fast_answer.v`)** is in the core only where its top sets the parameter `FAST` (1 for UltraScale+, 7 for the 7-series; 0, the default, leaves it out, and `turnaround` then says so).
-  **The ZCU102's bitstream has it** (built 2026-12-29, `zcu102/zcu_fast.xdc`: 4.90 ns from a comparator's pin to a transmit pin at the slow corner, 1.93 at the fast one); it has run on nothing yet. The ZedBoard's has not.
+  **Both bitstreams have it** (built 2026-12-29). From a comparator's pin to a transmit pin: 4.90 ns at the slow corner and 1.93 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.35 and 2.68 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
+  the slower. So a ZedBoard's ring is several nanoseconds longer than the 12 ns that the experiment counts on, and that is no fault of the card. Neither has run on anything yet.
 - **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**

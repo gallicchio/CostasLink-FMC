@@ -51,7 +51,7 @@ module zed_top (
     wire mosi_o, mosi_oe, mosi_i; wire [1:0] i2c_low, i2c_in;
     IOBUF u_mosi (.IO(spi_mosi), .I(mosi_o), .T(~mosi_oe), .O(mosi_i));
     IOBUF u_i2c [1:0] (.IO({fmc_sda, fmc_scl}), .I(2'b00), .T(~i2c_low), .O(i2c_in));
-    clfmc_core #(.CLK_KHZ(100000), .MIN_HALF(10)) u_core (.clk(clk), .rstn(rstn), .wr_en(wr_en), .rd_en(rd_en), .rd_done(rd_done), .wr_addr(wr_addr), .rd_addr(rd_addr), .wr_data(wr_data),
+    clfmc_core #(.CLK_KHZ(100000), .MIN_HALF(10), .FAST(7)) u_core (.clk(clk), .rstn(rstn), .wr_en(wr_en), .rd_en(rd_en), .rd_done(rd_done), .wr_addr(wr_addr), .rd_addr(rd_addr), .wr_data(wr_data),
         .rd_data(rd_data), .spi_sclk(spi_sclk), .spi_mosi(mosi_o), .spi_mosi_oe(mosi_oe), .cs_strobe(spi_cs_strobe), .spi_mosi_in(mosi_i), .spi_miso(spi_miso), .loop_hold(tx_on),
         .tx_enable(tx_enable), .i2c_low(i2c_low), .i2c_in(i2c_in), .st_low(st_low), .st_in(st_in), .cal_on(cal), .cal_oe(cal_oe), .line(line), .out({out5, out4, out3, out2, out1, out0}), .txi(txi), .txq(txq), .ref_clk(ref_clk), .adc_dco(dco),
         .adc_r(adc_r), .adc_f(adc_f));

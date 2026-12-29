@@ -142,8 +142,9 @@ Until then every figure here was taken with fixed tables, on the word that a tab
 * **It may be filled while the link runs**: 6496 writes to other entries moved the one being read in none of 59 million looks (the scope moved through 4 ns in steps of 36 ps). The entry being read changes at once, of course; so the idle's own is written with the transmitter off.
 * **Simulated** (`link_check.py`, 5 x 5 grid, idle at 25 dB, 13 gates): an empty table answered none of 480 messages; a filled one gave each of 480 its own word; a second one loaded word by word while messages came gave the old word or the new and
   nothing else; one wrong word was found each time.
-* A 7-series chip has no memory cell of 256 x 1 with a second address: there `SEVEN = 1` takes two of 128 x 1 and a gate.
-* **Inside the bring-up core** (`gateware/bringup/rtl/fast_answer.v`, on with the core's parameter `FAST`): the table, the settling delay and a counter that times the card as a ring (`gateware/bringup/README.md`). Simulated, and built for the ZCU102: 4.90 ns pin to pin at the slow corner and 1.93 at the fast one, with the whole core around it (`gateware/bringup/zcu102/zcu_fast.xdc`). It has run on no card.
+* A 7-series chip has no memory cell of 256 x 1 with a second address: there `SEVEN = 1` takes two of 128 x 1 and a gate. Both forms give the same answers with Xilinx's own models of the memories (`gateware/fastpath/answers_check.py`: 2524 looks, four planted faults seen).
+* **Inside the bring-up core** (`gateware/bringup/rtl/fast_answer.v`, on with the core's parameter `FAST`): the table, the settling delay and a counter that times the card as a ring (`gateware/bringup/README.md`). Simulated, and built for the ZCU102: 4.90 ns pin to pin at the slow corner and 1.93 at the fast one, with the whole core around it (`gateware/bringup/zcu102/zcu_fast.xdc`). For the ZedBoard 10.35 and 2.68 ns, against 8.2 to 8.8 for its fixed tables above: two memories, a gate and the
+  settling's gates, at 0.8 ns each. It has run on no card.
 
 ## On a real chip (measured, 2026-12-29)
 
