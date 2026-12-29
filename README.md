@@ -19,21 +19,22 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: eighteen animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
+from the numbers in this repository: twenty animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
 still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/README.md).
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
 |---|---|---|
 | [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
-| Starts from nothing: the race against light, and its quantum version; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating; a carrier from a crystal, and locking to it; deciding with comparators and no clock; one message through the card, and its 9 ns leg by leg; noise and range | Two clocks compared through an unknown delay; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock; timing an edge to 5 ps with a 2 ns clock (measured); the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, what each one asks and what it caught; why every fast trace is 50 ohm |
+| Starts from nothing: the race against light, and its quantum version; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating; a carrier from a crystal, and locking to it; deciding with comparators and no clock; one message through the card, and its 9 ns leg by leg; noise and range | Two clocks compared through an unknown delay; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock; timing an edge to 5 ps with a 2 ns clock (measured); the card's own calibration loops, and the clock as a comb of tones | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, what each one asks and what it caught; gain staging, why the first amplifier decides the noise, why every fast trace is 50 ohm |
 
 **The ideas, animated.** Each loops in about 20 seconds; click one to play it.
 
-| | | | | | |
-|---|---|---|---|---|---|
-| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier |
-| [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds |
-| [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm |
+| | | | | |
+|---|---|---|---|---|
+| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave |
+| [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier | [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for |
+| [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers |
+| [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides |
 
 ## The problem
 
@@ -152,10 +153,10 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 31.7 to 32.8 dB across 4.9 to 6.0 GHz (32.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
+| receive gain, RX jack to the demodulator | 31.8 to 32.8 dB across 4.9 to 6.0 GHz (32.1 at 5.8), as laid, a 3 dB pad before the demodulator included | |
 | receive noise figure, at the jack | 2.3 dB with no attenuation; under 3 dB up to 8 dB of attenuation | |
 | receive level | a peak of −55 dBm (3 x 3 grid; −51 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
-| transmit gain, modulator to TX jack | 33.5 to 35.2 dB across 4.9 to 6.0 GHz (33.8 at 5.8), as laid | |
+| transmit gain, modulator to TX jack | 33.7 to 35.2 dB across 4.9 to 6.0 GHz (33.9 at 5.8), as laid | |
 | antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
@@ -251,8 +252,8 @@ First power-up, rail by rail and connector by connector: [`docs/BRINGUP.md`](doc
 
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, with the
-line the board needs between them. At 5.8 GHz the receiver is 1.5 dB under it and the transmitter 1.0 dB; across the
-band the worst are 2.2 and 2.6 dB, where the makers' circuits peak and this board does not. A search over the
+line the board needs between them. At 5.8 GHz the receiver is 1.4 dB under it and the transmitter 1.0 dB; across the
+band the worst are 2.2 and 2.4 dB, where the makers' circuits peak and this board does not. A search over the
 matching parts' values found none that lifts the low end of the band without losing gain at 5.8 GHz. An attenuator
 sets each chain's level, so this costs a little margin and no function
 ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
@@ -403,7 +404,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their eighteen animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their twenty animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

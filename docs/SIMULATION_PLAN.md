@@ -21,14 +21,14 @@ else here is simulated or computed.
 | `sim/circuit/` | levels, noise, tolerances, power, from the data sheets and the chains as laid | Noise figure 2.2 to 2.3 dB, under 3 dB up to 8 dB of attenuation. The weakest peak is about -55 dBm for the 3 x 3 grid. Each window needs its own comparator swept. -20 dBm at 0 dB of attenuation drives the comparators' inputs past their rating | no |
 | `sim/twtt/` | two-way time transfer: marks, reflections, the reference, steering | a mark 17 ps rms at 38 dB; 0.06 ps averaged over 1 s; 5 to 15 ps between two stations taking turns (est.) | the time stamper: 4.6 to 5.4 ps rms a stamp (`gateware/timing/nocard/BOARD_TEST.md`). Rev A's one-way timing, 0.26 to 0.34 ns rms |
 | `sim/twtt/revc/` | the same on rev C: station clock, calibration tone, taking turns, transmit monitor | a mark 22.8 ps through the switches. The tone's two lines vanish at 47.6 and 47.8 % duty: measure both on every board. The leak while listening is larger than planned on the idle. Pilots must be counted and balanced | no |
-| `sim/aslaid/` | both 5 GHz chains from the routed copper | receive 4.9 dB under the makers' circuits at the worst (5.25 GHz), 3.0 dB of it the pad put in on purpose; transmit 3.2 dB (5.10 GHz). Known and accepted (C5); the tables are below | no. The method is from rev A, whose chain lost 28 to 32 dB on the bench |
+| `sim/aslaid/` | both 5 GHz chains from the routed copper | receive 4.8 dB under the makers' circuits at the worst (5.25 GHz), 3.0 dB of it the pad put in on purpose; transmit 2.9 dB (5.15 GHz). Known and accepted (C5); the tables are below | no. The method is from rev A, whose chain lost 28 to 32 dB on the bench |
 | `sim/field/launch.py` | the antenna jacks' launch, in 3D on all eight layers | 29 dB of return loss or better, 4.9 to 6.0 GHz; it was 17 before a strip of ground was added at the edge | no |
 | `sim/launch/` | the older launch solves | replaced by `sim/field/launch.py`, whose mesh has the line at its right impedance; rows 2 and 2b below | no |
 | `sim/thermal.py` | the board's temperatures, on the real T outline since 2026-12-28 | 13.5 W on the board. The power amplifier's lead, limit 85 C, air 25 C: 74 C with a fan across the card at 2 m/s, 82 C along it at 3 m/s, 87 C along it at 2 m/s. The gate: across at 2 m/s or more, or along at 3 m/s or more | no. Rev A's thermistor read 48 to 56 C where the same film figures gave a mean of about 43 C |
 | `sim/lock/` | the carrier loop in the FPGA, and the analog fallback | locks within 0.6 to 1.5 ms from anywhere the VCXO reaches; 3.1 kHz of crossover, 49 degrees of margin; row 11 below. The analog fallback has 2.0 to 8.7 kHz and 48 to 55 degrees, over the detector gains it may see (`sim/lock/analog_loop.py`) | no. Rev A's analog loop is measured and is the comparison |
 | `gateware/bringup/tb/` | the simulated board, wired from KiCad's netlist, with the program for the first evening | passes its 42 tests; the acceptance run stops on 1478 of 2045 planted faults of rev C | no: the core has run on a bare ZCU102 against a stand-in inside the FPGA, not with a card |
 | `sim/field/tr_switch.py` | the transmit/receive switch's three 5.8 GHz lines as laid, in 3D | **running, 2026-12-28: no result yet** | no |
-| `sim/field/chain_check.py` | a 3D field solve against the circuit model that `sim/aslaid/` uses, on two sections of the chains | **running, 2026-12-28: no result yet** | no |
+| `sim/field/chain_check.py` | a 3D field solve against two building blocks of the circuit model that `sim/aslaid/` uses: a plain line, and one 0402 part on it | the line agrees to 3 % (51.4 against 49.8 ohm). The relief window in In1 takes one series part's return loss from 20 to 33 dB at 5.8 GHz; the circuit model gives 29 to 30 dB either way, and makes each series part 5.8 ps too short. The chains' own sections are set up and **not solved**: the 1 dB gate still rests on the circuit model alone ([`sim/field/CHAIN_CHECK.md`](../sim/field/CHAIN_CHECK.md)). It also found 3.6 mm of line counted twice at each antenna jack in `cascade.py`, corrected the same day | no |
 
 ## The plan of 2026-11-25, row by row
 
@@ -56,20 +56,20 @@ Written for rev B, whose radio rev C keeps. The statuses are brought up to 2026-
 
 Each chain from jack to demodulator (receive) and modulator to jack (transmit), with the amplifiers' measured files
 less their test boards' shunt parts (`devices.two_port_y_bare`; the files include them, and the board's own would count
-twice), against the makers' circuits at the pins. The jacks are the 3D solve of `sim/field/launch.py`. The gate: no more
+twice), against the makers' circuits at the pins. The jacks are the 3D solve of `sim/field/launch.py`, joined at the end of each jack's stub (until 2026-12-28 the 3.6 mm of line from there to the solve's own port were in the solve and in the extraction both: 0.1 to 0.2 dB in the as-laid gains). The gate: no more
 than 1 dB below the pins' circuit less the path's own line loss (0.034 dB/mm at 5.8 GHz: 35 mm receive, 28 mm transmit)
 at 4.9-6.0 GHz.
 
 | chain | 5.0 GHz | 5.5 | 5.8 | 6.0 | 6.5 | gate |
 |---|---|---|---|---|---|---|
-| receive, as laid (dB) | 32.6 | 31.7 | 32.0 | 32.6 | 32.1 | **not met**: 4.9 dB short at 5.25 GHz, 3.0 dB of it the pad before the demodulator |
-| receive, at the pins less the line | 37.3 | 36.4 | 35.7 | 35.6 | 34.5 | |
-| transmit, as laid | 33.5 | 35.2 | 33.8 | 33.9 | 31.4 | **not met**: 3.2 dB short at 5.1 GHz |
-| transmit, at the pins less the line | 36.4 | 35.2 | 33.4 | 33.1 | 32.6 | |
+| receive, as laid (dB) | 32.6 | 31.8 | 32.1 | 32.6 | 32.0 | **not met**: 4.8 dB short at 5.25 GHz, 3.0 dB of it the pad before the demodulator |
+| receive, at the pins less the line | 37.2 | 36.4 | 35.8 | 35.6 | 34.6 | |
+| transmit, as laid | 33.7 | 35.2 | 33.9 | 34.0 | 31.4 | **not met**: 2.9 dB short at 5.15 GHz |
+| transmit, at the pins less the line | 36.3 | 35.2 | 33.4 | 33.2 | 32.6 | |
 
 But for the pad (put in on 2026-12-24, DESIGN_NOTES 19.19) the receive chain is within the gate from about 5.8 GHz up; the transmit chain is from 5.5 to 6.0 GHz. Both miss it toward 5.0 GHz, where the makers' circuits have the amplifiers'
 gain peak (near 5.2 GHz) and the board's stages, each a little mismatched, do not. It is recorded, not fixed: at
-5.8 GHz the receive chain is 3.7 dB under the reference with the pad and the transmit chain 0.4 dB over it, the transmitter's
+5.8 GHz the receive chain is 3.6 dB under the reference with the pad and the transmit chain 0.5 dB over it, the transmitter's
 small-signal gain is more than 10 dB above what the power amplifier can use, and the parts that set the match are
 0402 places that can be changed on the bench.
 

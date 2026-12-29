@@ -1472,7 +1472,185 @@ def comb(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, line]
+def firstamp(frames=None):
+    """Friis's sum as a bar that grows: the noise each part of the receive chain adds, counted at the antenna jack in units of the antenna's own
+    noise. The numbers are sim/circuit/rx_noise.json's at 5.8 GHz; the case of 20 dB of attenuation is worked out here from its gains and checked
+    against its noise figure."""
+    import json
+    N = json.load(open(os.path.join(ROOT, "sim", "circuit", "rx_noise.json")))
+    R = N["f"]["5.80"]
+    rows, g0, g20 = dict(R["rows"]), R["gains_dB"], R["gains_dB_20"]
+    un = lambda d: 10 ** (d / 10.0)                                       # noqa: E731
+    before, first = rows["jack, bias tee, block, tap, copper"], rows["first amplifier"]
+    later0 = sum(v for k, v in rows.items() if k not in ("the source's own noise", "jack, bias tee, block, tap, copper", "first amplifier"))
+    later20 = rows["copper to the attenuator"] + (un(g20["U820 in"] - g20["U820 out"]) - 1) / un(g20["U820 in"]) \
+        + rows["copper to the second amplifier"] * un(g0["U820 out"] - g20["U820 out"]) + rows["second amplifier"] * un(g0["U830 in"] - g20["U830 in"]) \
+        + rows["copper, 3 dB pad and balun"] * un(g0["U830 out"] - g20["U830 out"]) \
+        + (rows["demodulator"] + rows["baseband amplifier"]) * un(g0["U850 in"] - g20["U850 in"])
+    db = lambda x: 10 * math.log10(x)                                     # noqa: E731
+    nf = dict(zip(N["attenuation"], R["nf"]))
+    tot0, tot20 = 1 + before + first + later0, 1 + before + first + later20
+    assert abs(db(tot0) - nf[0]) < 0.02 and abs(db(tot20) - nf[20]) < 0.05, (db(tot0), nf[0], db(tot20), nf[20])
+    gain1 = un(g0["U810 out"] - g0["U810 in"])
+    assert 80 < gain1 < 130 and 7.5 < R["cross_3dB"] < 9.0, (gain1, R["cross_3dB"])
+
+    c = Clip("firstamp", "Noise: the first amplifier decides",
+             "Each stage adds noise of its own. The more gain stands before a stage, the less its noise counts.", 20.5, "computed", still=11.8)
+    ax = c.ax
+    acts = [(0.0, "An antenna hands the receiver a signal, and some noise of its own. Call that noise 1."),
+            (3.2, "Copper and parts before the first amplifier lose some signal: that counts as %.2f more." % before),
+            (6.4, "The first amplifier adds %.2f, and makes signal and noise about 100 times larger." % first),
+            (10.0, "So the noise of every later stage counts for little: %.2f in all. Total %.2f, or %.1f dB." % (later0, tot0, db(tot0))),
+            (13.6, "Now turn the attenuator up by 20 dB. The later stages' noise counts 100 times more."),
+            (17.2, "Now %.1f dB. The attenuator is for strong signals; its first 8 dB cost less than 1 dB." % db(tot20))]
+    # the chain
+    yc, bw, bh = 62.0, 19.0, 10.5
+    stages = [("antenna", 19.0, GREY), ("copper\nand parts", 41.0, fs.BLUE), ("first\namplifier", 63.0, fs.ORANGE), ("attenuator", 85.0, fs.AQUA),
+              ("second\namplifier", 107.0, fs.AQUA), ("demodulator,\nbaseband", 131.0, fs.AQUA)]
+    ax.plot([stages[0][1], stages[-1][1]], [yc, yc], color=fs.AXIS, lw=2.0, zorder=1)
+    boxes = []
+    for name, x, col in stages:
+        w = bw + (4.0 if "demod" in name else 0.0)
+        b = FancyBboxPatch((x - w / 2, yc - bh / 2), w, bh, boxstyle="round,pad=0,rounding_size=1.4", fc=fs.SURFACE, ec=fs.PANEL_EDGE, lw=1.6, zorder=4)
+        ax.add_patch(b)
+        boxes.append((b, col))
+        label(ax, x, yc, name, size=T_NOTE)
+    for x in (63.0, 107.0):
+        label(ax, x, yc - bh / 2 - 2.6, "about × 100", size=T_NOTE, color=fs.INK2)
+    att = label(ax, 85.0, yc - bh / 2 - 2.6, "", size=T_NOTE, color=fs.INK2)
+    # the bar
+    x0, k, yb, hb = 24.0, 17.0, 32.0, 9.0                                 # canvas units for one antenna's worth of noise
+    label(ax, x0, yb + hb / 2 + 4.0, "noise, counted at the antenna jack in units of the antenna's own", size=T_NOTE, ha="left", color=fs.INK2)
+    ax.plot([x0, x0 + 7.4 * k], [yb - hb / 2 - 0.6] * 2, color=fs.AXIS, lw=1.5, zorder=1)
+    for v in range(0, 8):
+        ax.plot([x0 + v * k] * 2, [yb - hb / 2 - 0.6, yb - hb / 2 - 1.6], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, x0 + v * k, yb - hb / 2 - 3.6, "%d" % v, size=T_NOTE, color=fs.INK2)
+    segs = [Rectangle((x0, yb - hb / 2), 0, hb, fc=col, ec=fs.SURFACE, lw=1.5, zorder=5) for col in (GREY, fs.BLUE, fs.ORANGE, fs.AQUA)]
+    for r in segs:
+        ax.add_patch(r)
+    ax.plot([x0 + 2 * k] * 2, [yb - hb / 2 - 0.6, yb + hb / 2 + 1.2], color=fs.INK, lw=1.5, ls=(0, (3, 3)), zorder=6)
+    label(ax, x0 + 2 * k + 1.0, yb - hb / 2 - 7.2, "twice the antenna's noise: 3 dB, what the link budget allows", size=T_NOTE, ha="left", color=fs.INK2)
+    ax.plot([x0 + 2 * k] * 2, [yb - hb / 2 - 6.0, yb - hb / 2 - 4.9], color=fs.INK2, lw=1.2, zorder=1)
+    total = label(ax, x0 + 7.4 * k, yb + hb / 2 + 4.0, "", ha="right", weight="bold")
+    fs.legend_row(c.fig, [(GREY, "the antenna's own", "box"), (fs.BLUE, "lost before the first amplifier", "box"), (fs.ORANGE, "the first amplifier", "box"),
+                          (fs.AQUA, "every later stage", "box")], x=0.045, y=0.815, size=T_NOTE)
+    c.footer("5.8 GHz, typical data-sheet noise, the chain as laid: sim/circuit/rx_noise.py. Friis's formula, drawn.")
+
+    def draw(t):
+        w = [ramp(t, 0.5, 1.0), before * ramp(t, 3.5, 1.0), first * ramp(t, 6.7, 1.0),
+             later0 * ramp(t, 10.3, 1.0) + (later20 - later0) * ramp(t, 14.0, 2.6)]
+        x = x0
+        for r, v in zip(segs, w):
+            r.set_x(x), r.set_width(v * k)
+            x += v * k
+        tot = sum(w)
+        total.set_text("%.2f: a noise figure of %.1f dB" % (tot, db(tot)) if tot >= 0.999 else "")
+        now = 0 if t < 3.2 else 1 if t < 6.4 else 2 if t < 10.0 else (3, 4, 5)
+        for i, (b, col) in enumerate(boxes):
+            on = (i == now) if isinstance(now, int) else (i in now)
+            b.set_edgecolor(col if on else fs.PANEL_EDGE), b.set_linewidth(3.2 if on else 1.6)
+        a20 = t >= 13.6
+        att.set_text("20 dB" if a20 else "0 dB")
+        att.set_color(fs.INK if a20 else fs.INK2), att.set_fontweight("bold" if a20 else "normal")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def levels(frames=None):
+    """Gain staging on the receive chain's own numbers (sim/circuit/rx_levels.json and the slide t3_rx_levels's data): the weakest useful signal
+    walks up the chain and ends 32 dB over the noise; the strongest clips the second amplifier unless the attenuator is turned up first."""
+    import json
+    L = json.load(open(os.path.join(ROOT, "sim", "circuit", "rx_levels.json")))
+    D = json.load(open(os.path.join(ROOT, "sim", "circuit", "fig_t3_rx_levels.json")))
+    weak, strong, noise, limit = D["weakest_dBm"], D["strongest_dBm"], D["noise_dBm"], D["limit_dBm"]
+    gd, ga = 5.8, 20 * math.log10(402 / 222.0)                           # the demodulator's and the baseband amplifier's gain, as sim/circuit/figures.py
+
+    def walk(pw, A):
+        g = L["gains_dB"]["5.80"]["%g" % A]
+        d = pw + g["U850 in"]
+        return [pw, pw + g["U810 out"], pw + g["U820 out"], pw + g["U830 out"], d, d + gd, d + gd + ga]
+    bad = walk(strong[0], 0)                                              # the strongest with the attenuator left at 0 dB
+    assert max(abs(a - b) for a, b in zip(walk(weak[0], 0), weak)) < 0.01 and max(abs(a - b) for a, b in zip(walk(strong[0], 31.75), strong)) < 0.01
+    assert bad[3] > limit[3] + 5 and all(v < lim for v, lim in zip(strong, limit)) and bad[1] < limit[1], (bad, limit)
+    snr = weak[6] - noise[6]
+    span = strong[0] - weak[0]
+
+    c = Clip("levels", "Gain staging: between the noise and the ceiling",
+             "Every stage has a level at which it clips. The attenuator keeps a strong signal under each of them.", 20.5, "computed", still=13.6)
+    ax = c.ax
+    assert abs(weak[0] + 55) < 0.6                                        # "three millionths of a milliwatt" is -55 dBm
+    acts = [(0.0, "The weakest useful signal: −%.0f dBm at the jack, three millionths of a milliwatt." % -weak[0]),
+            (4.4, "Two amplifiers lift it. At the comparators it stands %.0f dB over the noise: just enough." % snr),
+            (8.0, "A strong signal, −%.0f dBm, by the same road: the second amplifier would have to give %.0f dBm." % (-strong[0], bad[3])),
+            (11.6, "It cannot. It clips, and a clipped signal's levels mean nothing to the comparators."),
+            (14.4, "So the attenuator is turned up first, by 32 dB. The signal passes under every ceiling."),
+            (18.0, "Between the two: %.0f dB of input level, a factor of %s in power." % (span, "{:,}".format(int(round(10 ** (span / 10), -4))).replace(",", " ")))]
+    xa, xb = 34.0, 132.0
+    X = lambda i: xa + (xb - xa) * i / 6.0                                # noqa: E731
+    Y = lambda d: 21.5 + (d + 100.0) * (46.0 / 140.0)                     # noqa: E731
+    names = ["antenna\njack", "first\namplifier", "attenuator", "second\namplifier", "pad and\nbalun", "demodulator", "comparators"]
+    for i, nm in enumerate(names):
+        label(ax, X(i), 17.2, nm, size=T_NOTE - 1, color=fs.INK2)
+    for d in (-80, -40, 0, 40):
+        ax.plot([xa - 4, xb + 4], [Y(d)] * 2, color=fs.GRID, lw=1.0, zorder=0.5)
+        label(ax, xa - 5.2, Y(d), ("%+d dBm" % d).replace("-", "−") if d else "0 dBm", size=T_NOTE, color=fs.INK2, ha="right")
+    for i, v in enumerate(limit):
+        ax.plot([X(i) - 3.6, X(i) + 3.6], [Y(v)] * 2, color=fs.INK, lw=3.2, zorder=6, solid_capstyle="butt")
+    ax.plot([X(i) for i in range(7)], [Y(v) for v in noise], color=GREY, lw=2.5, zorder=3)
+    label(ax, X(6) + 3.0, Y(noise[6]), "noise", size=T_NOTE, ha="left")
+    paths = {k: ax.plot([], [], color=col, lw=3.2, zorder=5, solid_joinstyle="round", solid_capstyle="round")[0]
+             for k, col in (("weak", fs.BLUE), ("bad", fs.ORANGE), ("strong", fs.ORANGE))}
+    paths["bad"].set_linestyle((0, (2.2, 1.6)))
+    heads = {k: ax.plot([], [], "o", ms=11, color=col, mec=fs.SURFACE, mew=2, zorder=7)[0] for k, col in (("weak", fs.BLUE), ("bad", fs.ORANGE), ("strong", fs.ORANGE))}
+    ends = {k: label(ax, X(6) + 3.0, 0, "", size=T_NOTE, ha="left") for k in ("weak", "strong")}
+    clip_ring, = ax.plot([], [], "o", ms=26, mfc="none", mec=fs.CRIT, mew=3, zorder=8)
+    clip_txt = label(ax, X(3) + 4.6, Y(limit[3]) + 4.4, "", size=T_NOTE, ha="left", weight="bold")
+    att = label(ax, X(2), Y(-94), "", size=T_NOTE, weight="bold")
+    need = ax.annotate("", (X(6) - 2.2, Y(noise[6]) + 0.6), (X(6) - 2.2, Y(weak[6]) - 0.6), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.6, shrinkA=0, shrinkB=0), zorder=8)
+    need_txt = label(ax, X(6) - 3.4, Y((noise[6] + weak[6]) / 2), "", size=T_NOTE, ha="right")
+    rng = ax.annotate("", (X(0) - 2.4, Y(weak[0]) + 0.6), (X(0) - 2.4, Y(strong[0]) - 0.6), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.6, shrinkA=0, shrinkB=0), zorder=8)
+    rng_txt = label(ax, X(0) + 1.6, Y((weak[0] + strong[0]) / 2), "", size=T_NOTE, ha="left", weight="bold")
+    fs.legend_row(c.fig, [(fs.INK, "where a stage clips, or its limit", "line"), (fs.BLUE, "the weakest signal", "line"), (fs.ORANGE, "the strongest", "line"),
+                          (GREY, "noise", "line")], x=0.045, y=0.815, size=T_NOTE)
+    c.footer("Peak levels at 5.8 GHz, the chain as laid; noise in the arms' 276 MHz. sim/circuit/rx_levels.py, rx_noise.py")
+
+    def part(vals, f):
+        """the path up to fraction f of the way along the six steps"""
+        f = min(1.0, max(0.0, f)) * 6.0
+        n = int(f)
+        xs, ys = [X(i) for i in range(n + 1)], [Y(vals[i]) for i in range(n + 1)]
+        if n < 6:
+            xs.append(X(f)), ys.append(Y(vals[n] + (vals[n + 1] - vals[n]) * (f - n)))
+        return xs, ys
+
+    def draw(t):
+        fw = (t - 0.8) / 5.2
+        xs, ys = part(weak, fw) if t >= 0.8 else ([], [])
+        paths["weak"].set_data(xs, ys), heads["weak"].set_data(xs[-1:], ys[-1:])
+        ends["weak"].set_position((X(6) + 3.0, Y(weak[6]))), ends["weak"].set_text("weakest" if fw >= 1 else "")
+        need.set_visible(fw >= 1), need_txt.set_text("%.0f dB" % snr if fw >= 1 else "")
+        fb = (t - 8.4) / 3.0 * 0.5                                       # as far as the second amplifier: half the way
+        show_bad = 8.4 <= t < 14.4
+        xs, ys = part(bad, min(fb, 0.5)) if show_bad else ([], [])
+        paths["bad"].set_data(xs, ys), heads["bad"].set_data(xs[-1:], ys[-1:])
+        hit = show_bad and fb >= 0.5
+        clip_ring.set_data([X(3)] if hit else [], [Y(limit[3])] if hit else [])
+        clip_txt.set_text("clips here" if hit else "")
+        fg = (t - 14.9) / 2.6
+        xs, ys = part(strong, fg) if t >= 14.9 else ([], [])
+        paths["strong"].set_data(xs, ys), heads["strong"].set_data(xs[-1:], ys[-1:])
+        ends["strong"].set_position((X(6) + 3.0, Y(strong[6]))), ends["strong"].set_text("strongest" if fg >= 1 else "")
+        att.set_text("" if t < 8.0 else "at 0 dB" if t < 14.4 else "turned up by 32 dB")
+        both = t >= 18.0
+        rng.set_visible(both), rng_txt.set_text("%.0f dB" % span if both else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, line,
+         levels, firstamp]
 
 
 if __name__ == "__main__":

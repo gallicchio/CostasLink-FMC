@@ -4,8 +4,8 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-One animation and nine slides. Each section first says in plain words what question its model answers, then what it
-found on this board. The animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
+Three animations and nine slides. Each section first says in plain words what question its model answers, then what it
+found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
 
@@ -28,7 +28,7 @@ above it had passed:
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
 | the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the legs' common level differs by 21 mV from board to board |
 | the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the bring-up program runs before a board exists; it stops on 1478 of 2045 planted faults |
-| the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | 32 dB of receive gain and 34 dB of transmit: 1.5 dB or less under the makers' own circuits at 5.8 GHz, 2.6 dB at the worst in the band |
+| the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | 32 dB of receive gain and 34 dB of transmit: 1.4 dB or less under the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
 | heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |
 
@@ -48,11 +48,21 @@ one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md
 
 ### 3. The receiver works over 52 dB of input level
 
-![Levels through the receive chain for the weakest and the strongest signal, against each stage's limit](img/t3_rx_levels.png)
+![Gain staging: between the noise and the ceiling](anim/levels.gif)
+
+[MP4 for a slide](anim/levels.mp4) · [still](anim/levels.png)
 
 A receiver must cope with signals that differ a hundred thousand times in power, from a far dish to a transmitter
 across the bench. Every stage in it has a floor, its own noise, and a ceiling, the level at which it stops being
-linear ("compresses"). Levels are counted in dBm: 0 dBm is one milliwatt, and every 10 dB is a factor of ten.
+linear ("compresses", or clips). Levels are counted in dBm: 0 dBm is one milliwatt, and every 10 dB is a factor of
+ten.
+
+Choosing how much gain goes where is called gain staging. A weak signal needs all the gain there is, to stand clear
+of the noise at the far end. A strong one, given the same gain, asks a later stage for more than it can deliver.
+The stage clips, and a clipped signal no longer tells the comparators how large it was. A step attenuator between
+the two amplifiers is the cure: for a strong signal it is turned up, before the signal arrives.
+
+![Levels through the receive chain for the weakest and the strongest signal, against each stage's limit](img/t3_rx_levels.png)
 
 The circuit model follows a signal through the receive chain. Each column is a stage; the black bar above it is
 where that stage compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3
@@ -64,11 +74,22 @@ the stages behind it clip first.
 
 ### 4. 3 dB of noise figure holds up to 8 dB of attenuation
 
-![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
+![Noise: the first amplifier decides](anim/firstamp.gif)
+
+[MP4 for a slide](anim/firstamp.mp4) · [still](anim/firstamp.png)
 
 Every amplifier adds noise of its own to what the antenna delivers. The noise figure says by how much the chain as
 a whole worsens the signal-to-noise ratio: 3 dB means the receiver itself doubles the noise. The first amplifier
 matters most, because everything after it sees the signal already enlarged.
+
+The animation is that sentence with this board's numbers (Friis's formula, for those who know it). Count all noise
+at the antenna jack, in units of the antenna's own. Whatever loses signal before the first amplifier adds its loss.
+The first amplifier adds its own noise in full. Every later stage adds its own divided by the gain in front of it,
+which is why two amplifiers, a demodulator and a baseband amplifier together add less than a tenth of what the
+first amplifier does. It is also why a radio telescope's first amplifier sits at the feed, often cooled, and why
+this board's comes 7 mm of line after its jack's launch.
+
+![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
 
 With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid
 and the data sheets' typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond
@@ -119,8 +140,8 @@ board's pads and lines, and a few tenths of a picofarad at 5.8 GHz move a match.
 the routed copper: every amplifier and passive from its maker's measured S-parameters, every pad and line extracted
 from the board file.
 
-As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.5 and 1.0 dB under the makers' own
-circuits (the receiver's 3 dB pad counted on both sides). Across the band the worst shortfalls are 2.2 and 2.6 dB,
+As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.4 and 1.0 dB under the makers' own
+circuits (the receiver's 3 dB pad counted on both sides). Across the band the worst shortfalls are 2.2 and 2.4 dB,
 where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator sets
 each chain's level, so that costs a little margin and no function.
 

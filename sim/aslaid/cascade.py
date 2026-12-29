@@ -53,6 +53,13 @@ TX_NETS = ["TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_O
 
 # ---- the jack's launch: the solved end-launch block, or rev A's lumped one --------------------------------------
 _EL = None
+# The solved block's line port stands 8.4 mm from the board's edge (sim/field/launch.py's window reaches 9.0 mm and
+# sim/field/model.py puts a line port 0.6 mm inside it), and this circuit joins the block at the stub's end, 4.8 mm
+# from the edge (line_start). The 3.6 mm of plain line between the two were in the block and in the extraction both
+# until 2026-12-28 (found by sim/field/chain_check.py's author: receive front at 5.8 GHz -0.79 dB with them twice,
+# -0.68 dB once). They come off the block's line side in launch_block(), without loss as the solve is, at the
+# field model's own phase constant (sim/field/chain_check_result.json, line_10mm, field_70: the kept solve's mesh).
+LAUNCH_PORT_MM, LAUNCH_EEFF = 8.4, 3.157
 
 
 def launch_block():
@@ -78,10 +85,12 @@ def launch_block():
     if _EL is None:
         return None, "rev A's lumped launch (no end-launch solve yet)"
     w, path, f, s11, s21 = _EL
+    twice = LAUNCH_PORT_MM - (LG.PAD_LEN + LG.TAPER + LG.STUB) if path == kept else 0.0     # mm of line to take off
 
     def Y(x):
         a = complex(np.interp(x, f, s11.real), np.interp(x, f, s11.imag))
         t = complex(np.interp(x, f, s21.real), np.interp(x, f, s21.imag))
+        t *= np.exp(2j * np.pi * x * math.sqrt(LAUNCH_EEFF) * twice * 1e-3 / 299792458.0)
         # S22 from the coax-fed solve: a reciprocal, nearly lossless 2-port's S22 = -S11* S21 / S21* (unitarity).
         # (Taking S22 = S11 put the coax plane's phase on the line's side, and the launch's reflection then met the
         # LNA's at the wrong angle: 1.85 dB of the receive chain's gain at 5.8 GHz was that, 2026-11-26.)
