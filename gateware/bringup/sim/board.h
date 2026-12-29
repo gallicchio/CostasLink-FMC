@@ -712,7 +712,7 @@ struct Board {
         bool inh = V(net("5V0_TX")) > 4 ? v_at(n_dsop) > 1.5 : true; tx_on = !inh && f_tx > 0 && V(net("5V0_TX")) > 4;
         // the modulator's inputs, from the pairs and the trims through the drive network (maps.txt); a full axis is BB_FULL volts between the pins
         double bb[4]; for (int k = 0; k < 4; k++) bb[k] = volts(n_bb[k]);
-        tx_iq = {(bb[0] - bb[1]) / BB_FULL, (bb[2] - bb[3]) / BB_FULL};
+        tx_iq = {(bb[0] - bb[1]) / BB_FULL + leak[0], (bb[2] - bb[3]) / BB_FULL + leak[1]};
         if (tx_on) for (int k : {0, 2}) if (std::fabs((bb[k] + bb[k + 1]) / 2 - 0.5) > 0.09) note("the modulator's bias is not 0.5 V");
         double a = std::abs(tx_iq); bool pa = V(n_pa) > 7.5; int v1 = has("U780") && in(n_v1, 3.3), v2 = has("U780") && in(n_v2, 3.3);
         tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
@@ -847,6 +847,8 @@ struct Board {
     }
     int adc_pins(int y) const { int z = 0; for (int k = 0; k < 8; k++) if (adc.bit[k] >= 0) z |= (y >> adc.bit[k] & 1) << k; return z; }
     static constexpr double BB_FULL = 0.265;                  // the network as designed, all four pairs of an axis one way, 7-series legs (sim/tx_drive.py's models with the trims' 909 ohm)
+    // The modulator's carrier leak, in parts of a full axis: about -21 dBm at 5.8 GHz before it is trimmed (ADL5375, figure 9), 0.23 of a full I (sim/concept/points.py). Its angle is anything
+    double leak[2] = {0.17, -0.16};
     int n_bb[4] = {0}, n_33d = 0, n_pg = 0, n_dem[4] = {0}, n_ain[4] = {0}, n_5rx = 0, n_vcsw = 0;
     // What the converter does not see: the arms' common level, 21 mV (one sd) from board to board, and each comparator's and its converter output's own error (sim/circuit/baseband_mc.py)
     double cm[2] = {0, 0};

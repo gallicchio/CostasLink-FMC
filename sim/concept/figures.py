@@ -50,7 +50,7 @@ def snr():
     fs.refline(ax, 1, "one an hour")
     ax.text(31.9, 1e-6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="right", va="center")
     ax.text(36.2, 1e7, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
-    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.3 ns.")
+    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.4 ns.")
     ax.set_xlabel("signal to noise at full transmit power, in 200 MHz (dB)")
     ax.set_ylabel("false messages an hour")
     keep("t1_snr_needed", data)

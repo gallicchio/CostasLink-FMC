@@ -11,6 +11,7 @@
 | `edge.py` | rev A's received edge explained; what the 0.5 pF does here (section 4) | `edge.json` | 10 s |
 | `position.py` | the region a turnaround leaves | `position.json` | 1 s |
 | `over_the_air.py` | echoes and other people's transmitters against the decision (section 5) | `over_the_air.json` | 26 s |
+| `points.py` | mixers' errors, carrier leak, phase noise against the half step (section 6) | `points.json` | 3 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
     cd ~/pcbs/CostasLink-FMC/sim/concept && for s in snr_needed latency position edge figures; do python $s.py; done
@@ -48,23 +49,23 @@ Gaussian tail: spurs and bursts are not in it. Echoes and interference: section 
 
 | | 3 x 3 | 5 x 5 |
 |---|---|---|
-| wrong pattern passes through for, without noise (plain) | 0.09 ns (I and Q copper differ) | **0.69 ns** (two-step moves cross two thresholds) |
-| last comparator, after the first edge at the far modulator | 4.32 to 4.40 ns | 4.32 to 4.68 ns |
-| its jitter within one message: idle at 25 / 30 / 38 dB | 79 / 46 / 19 ps rms | 59 / 34 / 14 ps rms |
-| 1 to 99 % over all messages, idle at 25 dB | 4.18 to 4.59 ns | 4.21 to 4.78 ns |
-| wrong decisions with a 0.5 ns strobe, idle at 25 dB | 7e-5 | **0.67** |
+| wrong pattern passes through for, without noise (plain) | 0.11 ns (I and Q copper differ) | **0.72 ns** (two-step moves cross two thresholds) |
+| last comparator, after the first edge at the far modulator | 4.37 to 4.46 ns | 4.37 to 4.75 ns |
+| its jitter within one message: idle at 25 / 30 / 38 dB | 81 / 47 / 19 ps rms | 61 / 35 / 14 ps rms |
+| 1 to 99 % over all messages, idle at 25 dB | 4.22 to 4.65 ns | 4.26 to 4.84 ns |
+| wrong decisions with a 0.5 ns strobe, idle at 25 dB | 1e-4 | **0.67** |
 | with 1 ns | 1e-11 (computed) | 3e-7 (computed) |
 | with 2 ns | 1e-11 (computed) | 4e-7 (computed) |
-| shortest strobe for 1e-9 wrong: idle at 30 / 38 dB | 0.5 / 0.3 ns | 0.9 / 0.8 ns |
+| shortest strobe for 1e-9 wrong: idle at 30 / 38 dB | 0.5 / 0.3 ns | 1.0 / 0.8 ns |
 
-On the 5 x 5 grid at 25 dB no strobe short of 2.4 ns gives 1e-9: a pattern taken at the top of the overshoot stands a third of a step from the next threshold, five times the
+On the 5 x 5 grid at 25 dB no strobe short of 2.3 ns gives 1e-9: a pattern taken at the top of the overshoot stands a third of a step from the next threshold, five times the
 noise, which is where the 3e-7 comes from. Add to the shortest strobe any lateness of one comparator's path against another's (Vivado: 0.2 to 0.4 ns spread at the
 slow corner): 1.0 to 1.6 ns covers all of it. A strobe also removes most false events: 0.5 ns saves 0.6 dB, 1 ns 2.0, 2 ns 3.2.
 
 **The strobe is written** (2026-12-28): `gateware/fastpath/settle.v`, a chain of gates and no clock. It restarts whenever the comparators show
 the idle, which the strobe of the table above does not, so noise does not start it. Its own checks, routed: `docs/research/FASTPATH_TIMING.md`.
 
-At a far receiver, a wrong pattern that passes for 0.3 ns arrives at 0.26 of its height, for 0.69 ns at 0.58 (simulated);
+At a far receiver, a wrong pattern that passes for 0.3 ns arrives at 0.26 of its height, for 0.7 ns at 0.58 (simulated);
 a threshold is half a step away. The 3 x 3 grid can live without a strobe while the paths match to about 0.3 ns. The
 5 x 5 cannot.
 
@@ -209,3 +210,41 @@ noise in reserve another wave's peak may stand 12 dB under the idle (17 with 3 d
 
 Free space, one transmitter, on the carrier's own channel. A channel filter does not help against a neighbour within some 300 MHz without slowing the edge. What does: the beam, distance,
 another band, and listening only when a message is due.
+
+## 6. What the parts themselves do to the points (`points.py`, 2026-12-29, computed)
+
+Until this day the budget had noise, ringing, the windows' tolerance and echoes. It had no mixer errors, no carrier leak, and the oscillators' phase noise only in
+`docs/TIME_TRANSFER.md` section 5. They count: a threshold is half a step from a point, and the 5 x 5 grid's far corner is 3.6 steps from the origin, so 1 degree there is 0.06 of a step.
+
+Taken from the half step at the worst point, each alone, 99 boards of 100, thresholds placed from the idle:
+
+| what | 3 x 3 | 5 x 5 | from |
+|---|---|---|---|
+| the four pairs of an axis are not equal, 0.8 % rms | 0.04 | 0.08 | resistors 1 %, the pairs' levels a guess |
+| the modulator's angle and balance (sideband -40 dBc) | 0.02 | 0.03 | ADL5375 figure 11 |
+| the demodulator's angle (-1.25 degrees) and balance (0.08 dB) | 0.03 | 0.06 | ADL5380 figures 72 and 75 |
+| the power amplifier squeezes the corner by 0.32 dB | 0.02 | 0.10 | `sim/circuit/tx_levels.json`, the worse of its two models |
+| the chain still rings when the logic takes the point | 0.00 | 0.15 | section 1's chain |
+| **the modulator's carrier leak, never trimmed** | 0.61: **all of it** | 1.65: **all of it** | ADL5375 figure 9: -21 dBm at 5.8 GHz, half a step |
+| the same, 10 C away from where it was trimmed | 0.08 | 0.15 | ADL5375 figure 10 |
+| phase noise at the far corner, rms: 1.17 degrees | 0.04 | 0.06 | `sim/twtt/ref_noise.py`, on the TCXO |
+| for comparison, the link's noise at 1 km, rms | 0.02 | 0.03 | section 1 |
+
+The leak does more than move the picture: the carrier loop turns idle and leak together onto +I, and every other point is turned with them.
+
+All of them together, on 4000 made-up boards. "Left" is what remains of the half step of 0.5 before noise, in 99 boards of 100; "wrong" is the chance that a message is taken for another at 1 km, on the worst board of 100:
+
+| thresholds | since the trim | 3 x 3 left | wrong | 5 x 5 left | wrong |
+|---|---|---|---|---|---|
+| from the idle, by the drawing | 0 C | 0.44 | 8e-25 | 0.26 | 8e-7 |
+| from the idle, by the drawing | 10 C | 0.37 | 2e-18 | 0.14 | 8e-4 |
+| from the idle, by the drawing | 20 C | 0.29 | 1e-12 | 0.00 | 9e-2 |
+| half way between received messages | 0 C | 0.50 | 2e-32 | 0.40 | 4e-12 |
+| half way between received messages | 10 C | 0.43 | 9e-25 | 0.29 | 4e-8 |
+| half way between received messages | 20 C | 0.34 | 3e-17 | 0.16 | 1e-4 |
+
+* **The 3 x 3 grid does not care.** **The 5 x 5 grid needs both:** the leak trimmed again when the board has moved by 10 C, and each threshold set half way between the messages as they are received (section 5 asks for the same because of echoes).
+* **An untrimmed board does not work on either grid.** The bring-up program now trims the leak before it judges any point, and keeps the volts and the temperature. It judged first until this day:
+  the simulated board had no leak, and with a data sheet's leak in it a good board failed at its first corner.
+* The needs of section 1 are for false messages out of the idle. They are not changed: the idle stands next to the origin, where all of this is small.
+* The modulator's and the demodulator's angles are taken to add. Echoes are not in this table. Nothing here is measured.

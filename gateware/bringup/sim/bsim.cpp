@@ -184,7 +184,7 @@ int main(int argc, char **argv) {
         std::stringstream s(l + 1); std::string op, n, x; s >> op >> n >> x; double y = atof(x.c_str());
         if (op == "set") {
             std::map<std::string, double *> m = {{"v12", &b.f12}, {"vaux", &b.faux}, {"v33", &b.f3}, {"vadj", &b.fadj}, {"jack", &b.jack}, {"far_dbm", &b.far_dbm}, {"far_hz", &b.far_hz}, {"ref_in", &b.ref_in},
-                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"st_loss", &b.st_loss}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"si_at", &b.si_at}, {"tr_cable", &b.tr_cable}, {"tx_path", &b.tx_path}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}, {"howl_dbm", &b.howl_dbm}};
+                {"temp", &b.temp_pa}, {"feed_rx", &b.feed_a[0]}, {"feed_tx", &b.feed_a[1]}, {"st_loss", &b.st_loss}, {"leak_i", &b.leak[0]}, {"leak_q", &b.leak[1]}, {"ppm_vcxo", &b.ppm_vcxo}, {"ppm_tcxo", &b.ppm_tcxo}, {"ppm_si", &b.ppm_si}, {"si_at", &b.si_at}, {"tr_cable", &b.tr_cable}, {"tx_path", &b.tx_path}, {"kv", &b.kv_ppm}, {"phase", &b.sim_phase}, {"howl_dbm", &b.howl_dbm}};
             if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }

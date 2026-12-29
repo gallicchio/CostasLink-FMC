@@ -328,8 +328,8 @@ rev A's was, with 10 m of foam coax to a dish at each end and about 16 m of air.
 38 dB above the noise in 200 MHz, where one false message an hour needs 25 dB at the idle (32 and 36 dB at the
 grids' peaks). Sixteen noisy runs a message are drawn faintly round each path.
 
-The 3 x 3 grid's messages are decided 4.3 to 4.4 ns after the edge reaches the far modulator, the 5 x 5 grid's in
-4.4 to 4.7 ns. Each step overshoots by a sixth of its size and settles. The 0.5 pF across each amplifier's feedback
+The 3 x 3 grid's messages are decided 4.4 to 4.5 ns after the edge reaches the far modulator, the 5 x 5 grid's in
+4.5 to 4.7 ns. Each step overshoots by a sixth of its size and settles. The 0.5 pF across each amplifier's feedback
 resistors keeps it that small: without it the return from a two-step move would pass the threshold on the far side.
 More than 0.5 pF would bring the amplifier near oscillation.
 
@@ -339,8 +339,10 @@ comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3
 chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)). It ran in a bare ZCU102 on 2026-12-29: 12 gates
 kept in a wrong answer that lasted 0.54 ns without them (measured,
 [`docs/research/FASTPATH_TIMING.md`](docs/research/FASTPATH_TIMING.md)). The bring-up program calibrates each
-comparator, so far in simulation only. Not modelled: quadrature errors, the loop's phase noise, the
-PA's compression ([`sim/concept/NOTES.md`](sim/concept/NOTES.md)). Rev A's measured constellations are in
+comparator, so far in simulation only. Not in these paths: the mixers' quadrature errors, the oscillators' phase
+noise, the PA's compression and the modulator's carrier leak. Set against the half step on their own, they leave the
+3 x 3 grid's messages safe, and the 5 x 5 grid's as long as the leak was trimmed within 10 °C and the thresholds
+were set on received messages (computed, [`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 6). Rev A's measured constellations are in
 [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
 
 ## Locking to the carrier

@@ -7160,7 +7160,7 @@ L 916.77708 265.561017
    </g>
    <g id="text_14">
     <!-- decided: 4.4 ns -->
-    <g style="fill: #191919" transform="translate(177.460666 105.354499) scale(0.17 -0.17)">
+    <g style="fill: #191919" transform="translate(178.79346 105.354499) scale(0.17 -0.17)">
      <defs>
       <path id="Inter-Bold-255" d="M 1678 -59 
 C 2247 -59 2538 278 2666 559 
@@ -7320,8 +7320,8 @@ z
     </g>
    </g>
    <g id="line2d_68">
-    <path d="M 241.933166 265.561017 
-L 241.933166 113.4 
+    <path d="M 243.26596 265.561017 
+L 243.26596 113.4 
 " clip-path="url(#p370dda06b9)" style="fill: none; stroke: #191919; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_69">
@@ -7339,12 +7339,12 @@ z
 " style="stroke: #ffffff; stroke-width: 2"/>
     </defs>
     <g>
-     <use xlink:href="#mb4299f443a" x="241.933166" y="161.302542" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
+     <use xlink:href="#mb4299f443a" x="243.26596" y="161.302542" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="line2d_70">
     <g>
-     <use xlink:href="#mb4299f443a" x="241.933166" y="217.658475" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
+     <use xlink:href="#mb4299f443a" x="243.26596" y="217.658475" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
   </g>
@@ -14377,18 +14377,18 @@ L 916.77708 472.5
 " style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_138">
-    <path d="M 241.933166 472.5 
-L 241.933166 320.338983 
+    <path d="M 243.26596 472.5 
+L 243.26596 320.338983 
 " clip-path="url(#p67a67ec809)" style="fill: none; stroke: #191919; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_139">
     <g>
-     <use xlink:href="#mb4299f443a" x="241.933166" y="368.241525" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
+     <use xlink:href="#mb4299f443a" x="243.26596" y="368.241525" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
    <g id="line2d_140">
     <g>
-     <use xlink:href="#mb4299f443a" x="241.933166" y="424.597458" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
+     <use xlink:href="#mb4299f443a" x="243.26596" y="424.597458" style="fill: #191919; stroke: #ffffff; stroke-width: 2"/>
     </g>
    </g>
   </g>

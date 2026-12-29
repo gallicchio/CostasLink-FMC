@@ -2527,7 +2527,7 @@ z
    </g>
   </g>
   <g id="text_25">
-   <!-- Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.3 ns. -->
+   <!-- Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.4 ns. -->
    <g style="fill: #666666" transform="translate(43.19892 526.192773) scale(0.14 -0.14)">
     <defs>
      <path id="Inter-Regular-119" d="M 563 0 
@@ -2718,11 +2718,11 @@ z
     <use xlink:href="#Inter-Regular-6f1" transform="translate(5187.234375 0)"/>
     <use xlink:href="#Inter-Regular-548" transform="translate(5215.359375 0)"/>
     <use xlink:href="#Inter-Regular-5de" transform="translate(5274.84375 0)"/>
-    <use xlink:href="#Inter-Regular-541" transform="translate(5300.96875 0)"/>
-    <use xlink:href="#Inter-Regular-6f1" transform="translate(5362.734375 0)"/>
-    <use xlink:href="#Inter-Regular-305" transform="translate(5390.859375 0)"/>
-    <use xlink:href="#Inter-Regular-367" transform="translate(5449.9375 0)"/>
-    <use xlink:href="#Inter-Regular-5de" transform="translate(5502.71875 0)"/>
+    <use xlink:href="#Inter-Regular-542" transform="translate(5303.65625 0)"/>
+    <use xlink:href="#Inter-Regular-6f1" transform="translate(5368.25 0)"/>
+    <use xlink:href="#Inter-Regular-305" transform="translate(5396.375 0)"/>
+    <use xlink:href="#Inter-Regular-367" transform="translate(5455.453125 0)"/>
+    <use xlink:href="#Inter-Regular-5de" transform="translate(5508.234375 0)"/>
    </g>
   </g>
  </g>

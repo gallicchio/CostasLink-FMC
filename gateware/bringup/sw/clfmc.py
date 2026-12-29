@@ -777,8 +777,9 @@ class Module:
         self.synth("tx", mhz)
         self.wait(5)
         r = self.lock(self.beat()[0])
-        self.points()
         self.trims()
+        self.null_leak()
+        self.points()
         return r
 
     def point(self, i, q, looks=1):
@@ -804,21 +805,42 @@ class Module:
         self.wr(0xAC, code), self.wr(0xA0, 1)
         self.wait(ms)
 
-    def leak(self):
+    def leak(self, looks=1):
         """Where the carrier's zero lies, in units of a full I: half the sum of two opposite points over half their difference, which no rotation of the loop's changes."""
-        a, b = self.point(0xF, 3)[0], self.point(0x0, 3)[0]
-        return (a + b) / (a - b)
+        d = [(a + b) / (a - b) for a, b in ((self.point(0xF, 3)[0], self.point(0x0, 3)[0]) for _ in range(looks))]
+        return sum(d) / looks
 
     def trims(self):
-        """Each trim converter moves the point along its own axis and in its own sense. That is also how the carrier's leak is nulled."""
-        rest = self.leak()
+        """Each trim converter moves the point along its own axis and in its own sense."""
+        rest, self.trim_gain = self.leak(), {}
         for leg, want in (("IP", 1), ("IN", -1), ("QP", 1j), ("QN", -1j)):
             self.quiet_bus(lambda: self.trim(leg, BIAS + 1.5))
             d = (self.leak() - rest) / want
             self.quiet_bus(lambda: self.trim(leg, BIAS))
+            self.trim_gain[leg] = d.real / 1.5                                    # of a full I, a volt
             self.step("trim %s, 1.5 V up" % leg, "%+.2f%+.2fj of a full I, its way" % (d.real, d.imag), "+0.35 to +0.62, and nothing across", 0.35 < d.real < 0.62 and abs(d.imag) < 0.06,
                       "U932's output %d, its 909 ohm, TRIM_%s" % (TRIMS[leg], leg))
-        self.say("  the carrier's leak: %.1f %% of a full I" % (abs(rest) * 100))
+
+    def null_leak(self):
+        """The modulator lets some of its carrier through whatever the pattern: at 5.8 GHz about -21 dBm (ADL5375, figure 9), a quarter of a full I, half a step of the grid. The loop turns the
+        whole picture until the idle and its leak together lie on +I, so every other point stands askew. The trims take it away, at one temperature: 10 C warmer about 3 % of a full I is back
+        (figure 10; sim/concept/points.py). So trim warm, and again when the board's temperature has moved. Kept: self.nulled, the volts of the four trims, and the PA's and the oscillators' temperature."""
+        volts, before = dict.fromkeys(TRIMS, BIAS), None
+        for _ in range(3):
+            d = self.leak(4)                                                      # one reading is good to about 1 %: the converter's 8 bits
+            before = abs(d) if before is None else before
+            if abs(d) < 0.005:
+                break
+            for up, down, x in (("IP", "IN", -d.real), ("QP", "QN", -d.imag)):
+                v = volts[up] - volts[down] + x * 2 / (self.trim_gain[up] + self.trim_gain[down])      # one leg is raised, the other rests: under its rest there is only half a volt
+                volts[up], volts[down] = BIAS + max(v, 0), BIAS + max(-v, 0)
+            self.quiet_bus(lambda: [self.trim(leg, v) for leg, v in volts.items()])
+        after = abs(self.leak(4))
+        t = {}
+        self.quiet_bus(lambda: t.update(self.telemetry([13, 15])))
+        self.nulled = dict(volts=volts, celsius=[self.celsius(t[ch]) for ch in (13, 15)])
+        self.step("the modulator's carrier leak, trimmed", "%.1f %% of a full I, %.1f before; trims %s V" % (after * 100, before * 100, " ".join("%s %.2f" % x for x in volts.items())), "under 2 %, under 45 before",
+                  after < 0.02 and before < 0.45, "U932 and its four 909 ohm; the modulator U740; its synthesizer's level at LOIP and LOIN")
 
     def points(self):
         """Every transmit pair moves the point by its quarter; the comparators agree with the converter about both signs. IW1, IW2, QW1 and QW2 watch the negative legs.

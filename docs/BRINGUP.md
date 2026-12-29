@@ -218,6 +218,9 @@ carrier's 12 V now feeds the bus through U200.
 - **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
 - **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
+- **The modulator's carrier leak is trimmed before any point is judged** (since 2026-12-29). At 5.8 GHz the ADL5375 lets about -21 dBm of carrier through whatever the pattern (its figure 9): half a step of the grid.
+  `selftest` finds it from two opposite points, takes it away with the four trims, and keeps their volts and the temperature (`Module.nulled`). **Trim after the board is warm, at the frequency of the link, and again when the
+  temperature has moved by 10 C**: a tenth of a step is back by then, which the 3 x 3 grid can bear and the 5 x 5 cannot for long (computed, `sim/concept/NOTES.md` section 6).
 - **What the program does not see:** the LEDs, REF OUT's level and REF IN passed on to REF OUT, the FPGA's second clock GBTCLK0 (the bring-up gateware has no transceiver), the edges of the clean CLK and PPS, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
 
 **Calibrating the comparators' windows: `clfmc.py --host root@zedboard --jack --load windows FILE`**, and part of `acceptance` (2026-12-28; run against the simulated board only: there it finds every comparator's zero within 2 mV and its slope within 2 % at the self-test's weak signal). It does the steps below through the card's own transmitter, all nine comparators at once, tries the result on 25 points of the grid and writes the codes to FILE.

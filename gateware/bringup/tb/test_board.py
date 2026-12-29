@@ -108,6 +108,26 @@ def t_selftest_ends():
         near(b.get("beat_hz"), 0, 200, "the beat, the way %+d dB from the middle" % more)
 
 
+def t_leak():
+    """The modulator's carrier leak at 5.8 GHz is a quarter of a full I and has any angle (ADL5375, figure 9). Until 2026-12-29 this model had none, and the program judged the points before it trimmed:
+    a good board would have failed at its first corner. Five leaks, and one that no good modulator has."""
+    for i, q in ((-0.28, 0.02), (0.30, 0.0), (0.0, -0.3), (-0.1, 0.28), (0.0, 0.0)):
+        b = Bench()
+        b.sim("set leak_i %g" % i), b.sim("set leak_q %g" % q)
+        b.m.selftest()
+        b.clean()
+        near(b.m.nulled["volts"]["IP"] - b.m.nulled["volts"]["IN"], -i * 3.4, 0.08, "the I trims' difference for a leak of %+g" % i)
+        near(b.m.nulled["volts"]["QP"] - b.m.nulled["volts"]["QN"], -q * 3.4, 0.08, "the Q trims' difference for a leak of %+g" % q)
+    b = Bench()
+    b.sim("set leak_i 0.4"), b.sim("set leak_q 0.4")
+    try:
+        b.m.selftest()
+    except clfmc.Fault as e:
+        assert "leak" in str(e) or "beat" in str(e), e
+        return
+    raise AssertionError("not noticed")
+
+
 def t_vadj_18():
     b = Bench(vadj=1.8)
     b.m.selftest()
