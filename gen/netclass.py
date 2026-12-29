@@ -16,6 +16,11 @@ RF_NETS = {"TX_MOD", "TX_A1", "TX_A2", "TX_D_IN", "TX_D_OUT", "TX_P_IN", "TX_P_O
 PULSE_NETS = {"REFIN_JACK", "REFIN_TAP", "REFOUT_JACK"} | {"IN%d_%s" % (k, s) for k in range(7) for s in ("JACK", "TAP")} | \
              {"OUT%d_JACK" % k for k in range(6)}
 
+# The transmit/receive switch's three 5.8 GHz lines (rev C: tools/revc_eco.py lays them, not the router, so they are
+# not in RF_NETS and its rules for the router). What a 50 ohm line's parts get all the same: a relief window in In1
+# under each pad of a two-pad part (tools/post_fixups.py step 3c; tools/launch_check.py measures it in the gerbers).
+TR_LINES = {"TR_C", "TR_T", "TR_R", "TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK"}
+
 # The latency legs' nets (docs/research/LATENCY_ESTIMATE.md): the demodulator to the baseband amplifiers to the window
 # comparators to the FMC, the detectors to theirs, the FMC to the trigger drivers and jacks, the FMC's transmit pairs
 # through the drive network into the modulator. Placed close (gen/chip_place.py weighs them like the 50 ohm nets) and

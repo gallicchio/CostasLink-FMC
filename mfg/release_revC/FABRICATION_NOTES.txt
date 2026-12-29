@@ -3,14 +3,14 @@ CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-28; design date 2026-
 BUY FIRST, before the upload: 2 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
    the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
    buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-28 00:25)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-28 00:36)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-28 23:20)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-28 23:20)
 
 STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
-  C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13856
+  C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13865
    free, 12 to buy. Not the same: another maker (Wuxi Maxin Micro), its data sheet marked preliminary; nobody here has measured
    one. It drives the six trigger outputs and nothing else
-  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2617 free, 2 to buy. Not the same: it
+  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2702 free, 2 to buy. Not the same: it
    does not let go of a bus that is stuck low for 40 ms by itself: software drops I2C_EN's rail or cycles the card
 
 U850 IS BOUGHT FIRST: ADL5380ACPZ-R7 (the receiver's I/Q mixer, Analog Devices), C579152 at JLCPCB, which has none on its shelf.

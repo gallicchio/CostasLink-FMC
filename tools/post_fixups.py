@@ -8,6 +8,8 @@ a board routed before a fix gets it here instead of a three-hour re-route):
 2. vias tented on both faces (a mask opening beside a pad is a bridge);
 2b. every date on the silkscreen made the design's date (gen/board_info.py DATE: Prompt 54's revision);
 3b. the planes' voids under the end launches with In1's strip of ground at the edge (gen/launch_geom.py STRIP_TO);
+3c. a relief window in In1 under each pad of a two-pad part on the transmit/receive switch's three 5.8 GHz lines
+    (gen/netclass.py TR_LINES), as the router cuts under the other 50 ohm lines' parts;
 3. a ground via with nothing but zones on it (a stitching via: no track ends in it) is removed from a fiducial's
    clear ring (1.6 mm, the mask opening's edge and a margin);
 4. the SMA jacks' labels (gen/jack_labels.py: name, direction, limit) in place of the names alone, and the board's
@@ -134,6 +136,52 @@ def main():
                 board.Delete(z)
             voids += copper.launch_voids(board, fp)
     print("post_fixups: %d rule areas drawn under the end launches (In1's strip at the edge)" % voids)
+    # 3c. a relief window in In1 under each pad of a two-pad part on the transmit/receive switch's three 5.8 GHz lines
+    # (gen/copper.py rf_relief's rule; the router gave it to the nets of RF_NETS, and rev C's lines, laid by
+    # tools/revc_eco.py, had none. sim/field/CHAIN_CHECK.md: one 0402 on a 50 ohm line reflects -20 dB over whole In1 and
+    # -33 dB over a window; sim/field/TR_SWITCH.md: the ANT line as first laid). With In1 away the pad sees In2, which
+    # must be ground there with no track: checked here, because the router's keep-out was never told of these windows.
+    import netclass as NCL0
+    have = {z.GetZoneName() for z in board.Zones()}
+    e, relieved = pcbnew.FromMM(copper.RELIEF_M), 0
+    in2 = board.GetLayerID("In2.Cu")
+    for fp in board.GetFootprints():
+        pads = [p for p in fp.Pads() if p.GetNumber()]
+        if len(pads) != 2 or copper.p_th(pads):
+            continue
+        for p in pads:
+            name = "relief %s.%s" % (fp.GetReference(), p.GetNumber())
+            if p.GetNetname() not in NCL0.TR_LINES or not p.IsOnLayer(pcbnew.F_Cu) or name in have:
+                continue
+            bb = p.GetBoundingBox()
+            x0, y0, x1, y1 = bb.GetLeft() - e, bb.GetTop() - e, bb.GetRight() + e, bb.GetBottom() + e
+            for t in board.GetTracks():
+                if t.GetClass() == "PCB_VIA":
+                    q, r = t.GetPosition(), t.GetWidth(in2) // 2
+                    hit = t.GetNetname() != "GND" and x0 - r < q.x < x1 + r and y0 - r < q.y < y1 + r
+                else:
+                    a, b_, r = t.GetStart(), t.GetEnd(), t.GetWidth() // 2
+                    hit = t.GetLayer() == in2 and max(a.x, b_.x) + r > x0 and min(a.x, b_.x) - r < x1 and \
+                        max(a.y, b_.y) + r > y0 and min(a.y, b_.y) - r < y1
+                if hit:
+                    sys.exit("post_fixups: %s would open In1 over %s on In2 or a via: no window there" % (name, t.GetNetname()))
+            if not any(z.GetNetname() == "GND" and not z.GetIsRuleArea() and z.IsOnLayer(in2) and z.HitTestFilledArea(in2, p.GetPosition())
+                       for z in board.Zones()):
+                sys.exit("post_fixups: %s: no ground on In2 under the pad, so no window in In1" % name)
+            z = pcbnew.ZONE(board)
+            z.SetIsRuleArea(True)
+            z.SetDoNotAllowZoneFills(True)
+            for fn in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints):
+                fn(False)
+            z.SetLayer(pcbnew.In1_Cu)
+            ol = z.Outline()
+            ol.NewOutline()
+            for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+                ol.Append(x, y)
+            z.SetZoneName(name)
+            board.Add(z)
+            relieved += 1
+    print("post_fixups: %d relief windows in In1 under the transmit/receive switch's lines' parts" % relieved)
     import jack_labels as JL
     old = JL.remove_old(board, pcbnew)
     back = JL.name_to_back(board, pcbnew, BI.NAME + " rev")

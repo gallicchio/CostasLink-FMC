@@ -193,7 +193,7 @@ def main(argv):
                 fails.append("%s centre pin: %s copper %.2f mm from the pin, the launch wants %.2f" % (ref, k, r, CU.LAUNCH_R))
         rows.append(row)
     # the relieved pads
-    rf = set(NC.RF_NETS)
+    rf = set(NC.RF_NETS) | NC.TR_LINES                # (the T/R switch's lines: tools/post_fixups.py step 3c)
     npads = {}
     for p in pads:
         npads.setdefault(p[0], []).append(p)
