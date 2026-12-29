@@ -3524,11 +3524,11 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 
 (Taken to mean rev C, the design on `main`. "three tutorials" is read as three tutorials to be written and linked from the README; if "the tutorials" was meant, they serve the same.)
 
-## Prompt 139 (2026-12-28, about 18:50, typed by Jason while Prompt 138's work ran)
+## Prompt 139 (2026-12-28, about 18:31, typed by Jason while Prompt 138's work ran)
 
 > I will mostly use the diagrams in my presentations, not the paragraphs and bulleted lists, so make the diagrams especially clear and presentation quality.
 
-## Prompt 140 (2026-12-28, about 19:05, typed by Jason while Prompt 138's work ran)
+## Prompt 140 (2026-12-28, about 18:37, typed by Jason while Prompt 138's work ran)
 
 > I want to use the diagrams to walk people through the method in general, and how this PCB is optimized to implement it in particular.
 
