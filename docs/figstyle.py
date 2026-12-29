@@ -146,7 +146,8 @@ def refline(ax, value, text, axis="y", side="right", dy=0.012, color=INK2):
         ax.axhline(value, color=color, lw=1.5, ls=(0, (6, 4)), zorder=1.5)
         x = 0.995 if side == "right" else 0.005
         ax.annotate(text, (x, value), xycoords=ax.get_yaxis_transform(), xytext=(0, 4), textcoords="offset points",
-                    fontsize=T_MIN, color=color, ha="right" if side == "right" else "left", va="bottom")
+                    fontsize=T_MIN, color=color, ha="right" if side == "right" else "left", va="bottom", zorder=2.5,
+                    bbox=dict(boxstyle="square,pad=0.05", fc=SURFACE, ec="none"))
     else:
         ax.axvline(value, color=color, lw=1.5, ls=(0, (6, 4)), zorder=1.5)
         ax.text(value, 0.995 if side == "right" else 0.02, " " + text, transform=ax.get_xaxis_transform(),

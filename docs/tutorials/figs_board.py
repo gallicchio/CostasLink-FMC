@@ -143,7 +143,7 @@ def t2_04_stays():
     ax.add_patch(Rectangle((cols[1][0] - 1.5, yB - 4.5), cols[3][0] + cols[3][1] - cols[1][0] + 3, yA + h - yB + 11.5,
                            fc=fs.PANEL, ec="none", zorder=1))
     fs.text(ax, 80, yA + h + 4.0, "the same copper and air both ways: it drops out of the difference", size=fs.T_SMALL, color=fs.INK2)
-    shared = [("A's switch,", "cable, antenna"), ("the air", "and what it reflects from"), ("B's antenna,", "cable, switch")]
+    shared = [("A's cable", "and antenna"), ("the air", "and what it reflects from"), ("B's antenna", "and cable")]
     for row, y in (("A", yA), ("B", yB)):
         for (x, w), (a, b) in zip(cols[1:4], shared):
             fs.box(ax, x, y, w, h, a, b, fc=fs.SURFACE, ec=fs.PANEL_EDGE, weight="normal", size=fs.T_SMALL)
@@ -162,7 +162,7 @@ def t2_04_stays():
     fs.text(ax, 13, 24.6, "left in the clock comparison", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.text(ax, 13, 17.6, "½ [ (T − R) at A  −  (T − R) at B ]", size=21, weight="bold", ha="left")
     fs.text(ax, 81, 25.2, "So each card times its own transmitter and receiver.", size=fs.T_SMALL, weight="bold", ha="left")
-    fs.text(ax, 81, 21.0, "Both are measured against the station clock: next slide.", size=fs.T_SMALL, color=fs.INK2, ha="left")
+    fs.text(ax, 81, 21.0, "Both are measured on the card, against the station clock.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.text(ax, 81, 15.8, "One echo also stays: on a station's own antenna cable.", size=fs.T_SMALL, weight="bold", ha="left")
     fs.text(ax, 81, 11.6, "About 1 ps on the carrier, fixed: calibrate with the antennas on.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.footer(fig, "sim/twtt/revc/audit.py: 0.3 m of antenna cable, echo 26 dB down. With two carriers, reflections in the air stay too: 5 to 15 ps indoors.")
@@ -230,7 +230,7 @@ def t2_06_stamper():
     ax.plot(t, e1, color=fs.BLUE, lw=1.8)
     ax.plot(t, e2, color=fs.ORANGE, lw=1.8, ls=(0, (1, 1.6)))
     ax.set_xlim(0, 8), ax.set_ylim(-25, 25)
-    ax.set_xlabel("where in the 8 ns tick the edge falls (ns)"), ax.set_ylabel("stamp less the true time (ps)")
+    ax.set_xlabel("where in 8 ns, four ticks of the clock, the edge falls (ns)"), ax.set_ylabel("stamp less the true time (ps)")
     fs.panel_title(ax, "Its error: %.1f ps rms" % float(np.std(e1)), "a clock stepped by 23.8 ps; two runs agree to %.1f ps" % float(np.std(e1 - e2)))
     fs.legend_row(fig, [(fs.BLUE, "first run"), (fs.ORANGE, "repeat, two minutes later", (0, (1, 1.6)))], x=0.555, y=0.835)
     fs.footer(fig, "gateware/timing/nocard/BOARD_TEST.md, 2026-12-26. The stepped clock is the chip's own: part of this error is that ruler's.")
@@ -372,7 +372,7 @@ def t3_04_launch():
         return ("%.0f dB" % v).replace("-", "\u2212")
     fs.end_label(ax, 8, th[m][-1], "through-hole jack,\nas on rev A: " + db(th[band].max()), dx=10)
     fs.end_label(ax, 8, bare[m][-1], "end launch alone:\n" + db(bare[band].max()), dx=10)
-    fs.end_label(ax, 8, s11[m][-1], "end launch with a strip\nof ground at the edge,\nas built: " + db(s11[band].max()), dx=10, dy=-22)
+    fs.end_label(ax, 8, s11[m][-1], "end launch with a strip\nof ground at the edge,\nthis board: " + db(s11[band].max()), dx=10, dy=-22)
     ax.text(5.45, -43.3, "the band, 4.9 to 6 GHz", fontsize=fs.T_MIN, color=fs.INK2, ha="center")
     fs.footer(fig, "openEMS: sim/field/launch.py, sim/launch/launch_fmc.py. Worst values in the band. Not yet measured.")
     return fig

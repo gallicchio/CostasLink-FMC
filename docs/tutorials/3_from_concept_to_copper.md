@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Four animations and nine slides. Each section first says in plain words what question its model answers, then what it
+Five animations and nine slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
@@ -19,14 +19,14 @@ All slides in order: [the gallery](README.md). Before this:
 
 ![Six models from the idea down to heat, with what each one caught](img/t3_01_ladder.png)
 
-The whole tutorial on one slide. Each model is finer than the one above and answers a question that the one above
-cannot ask. Each line on the right is a fault or a number that its model found in this design, and that the models
-above it had passed:
+The whole tutorial on one slide. Each model answers a question that the one above it cannot ask, and all but the last
+are finer than the one above. Each line on the right is a fault or a number that its model found in this design, and
+that the models above it had passed:
 
 | the model | where | what it caught here |
 |---|---|---|
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
-| the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the legs' common level differs by 21 mV from board to board |
+| the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the amplifiers' output level differs by 21 mV from board to board |
 | the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the bring-up program runs before a board exists; it stops on 1478 of 2045 planted faults |
 | the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | 32 dB of receive gain and 34 dB of transmit: 1.4 dB or less under the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
@@ -46,7 +46,7 @@ Because every pin has a kind and limits, rules can run on every pin of every net
 to list by hand. There are 35 gates, each one script; together they take 17 minutes on a copy of the project, and
 one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md`](../GATES.md)).
 
-### 3. The receiver works over 52 dB of input level
+### 3. The receiver works over 54 dB of input level
 
 ![Gain staging: between the noise and the ceiling](anim/levels.gif)
 
@@ -66,8 +66,8 @@ the two amplifiers is the cure: for a strong signal it is turned up, before the 
 
 The circuit model follows a signal through the receive chain. Each column is a stage; the black bar above it is
 where that stage compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3
-grid its 32 dB over the noise at the comparators: −55 dBm at the jack. The orange line is the strongest, with the
-step attenuator turned fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 52 dB.
+grid its 32 dB over the noise at the comparators: −57 dBm at the jack. The orange line is the strongest, with the
+step attenuator turned fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 54 dB.
 
 The slide also shows a rule for the bench: the attenuator must be turned up *before* a strong signal arrives, because
 the stages behind it clip first.
@@ -79,22 +79,25 @@ the stages behind it clip first.
 [MP4 for a slide](anim/firstamp.mp4) · [still](anim/firstamp.png)
 
 Every amplifier adds noise of its own to what the antenna delivers. The noise figure says by how much the chain as
-a whole worsens the signal-to-noise ratio: 3 dB means the receiver itself doubles the noise. The first amplifier
+a whole worsens the signal-to-noise ratio: 3 dB means the receiver itself doubles
+the noise. (By convention the antenna is taken to look at surroundings at room temperature, 290 K. This board's 2.3 dB
+is a noise temperature of 200 K. A telescope that looks at cold sky receives far less than 290 K, and feels its
+receiver's noise all the more.) The first amplifier
 matters most, because everything after it sees the signal already enlarged.
 
-The animation is that sentence with this board's numbers (Friis's formula, for those who know it). Count all noise
-at the antenna jack, in units of the antenna's own. Whatever loses signal before the first amplifier adds its loss.
-The first amplifier adds its own noise in full. Every later stage adds its own divided by the gain in front of it,
-which is why two amplifiers, a demodulator and a baseband amplifier together add less than a tenth of what the
-first amplifier does. It is also why a radio telescope's first amplifier sits at the feed, often cooled, and why
-this board's comes 7 mm of line after its jack's launch.
+The animation is that sentence with this board's numbers (Friis's formula, for those who know it). Count all noise at
+the antenna jack, in units of the antenna's own. Whatever loses signal before the first amplifier adds its loss. The
+first amplifier adds its own noise in full. Every later stage adds its own divided by the gain in front of it, which
+is why a second amplifier, a demodulator and a baseband amplifier together add less than a tenth of what the first
+amplifier does. It is also why a radio telescope's first amplifier sits at the feed, often cooled, and why this
+board's comes 7 mm of line after its jack's launch.
 
 ![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
 
-With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid
-and the data sheets' typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond
-it the attenuator uncovers the noise of the stages behind, and each further dB of attenuation costs nearly a dB of
-noise figure. So the attenuator is a tool for strong signals, not a free level control.
+With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid and the data sheets'
+typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond it the attenuator
+uncovers the noise of the stages behind: 8.4 dB of noise figure at 20 dB of attenuation, and from there nearly a dB
+for every dB. So the attenuator is a tool for strong signals, not a free level control.
 
 ### 5. A wrong board is caught in seven cases of ten
 
@@ -127,49 +130,65 @@ a third of the pulse's voltage returns, upside down, and 11 % of its power never
 back into the part that sent it, and can upset that.
 
 So the whole radio is built to one impedance, 50 ohm: every amplifier's input and output, every trace between them,
-the connectors and the cables. On this board's stack that is a trace 0.30 mm wide over a plane 0.21 mm below it. The
-next three sections are about the places where keeping it is hard: the pads of the parts, and the jack where the
-cable meets the board.
+the connectors and the cables. On this board that is a trace 0.30 mm wide, with ground 0.21 mm below it and 0.25 mm to
+either side. The next four sections are about the places where keeping it is hard: the pads of the parts, and the jack
+where the cable meets the board.
 
-### 7. As laid, both chains keep their gain across the band
+### 7. A pad is wider than its trace: open the plane under it
+
+![A pad is wider than its trace: open the plane under it](anim/relief.gif)
+
+[MP4 for a slide](anim/relief.mp4) · [still](anim/relief.png)
+
+A resistor or capacitor in the line has to be soldered to something. The parts in these lines measure 1.0 x 0.5 mm,
+and their two pads are each 0.62 mm wide, twice the trace. More copper over the same ground holds more charge for the
+same voltage, and that lowers the impedance: the part with its pads acts as a short piece of 37 ohm line. One such
+part sends back 1 % of the power, which is little. But the transmitter's output line has eight such pads in a row, and
+echoes add.
+
+The pad cannot shrink, so the ground is moved away. A window is cut in the plane under each pad, and the pad's field
+reaches down to the next plane, three times as far. The part then acts as 46 ohm, and sends back 0.05 % (3D field
+solve, [`sim/field/CHAIN_CHECK.md`](../../sim/field/CHAIN_CHECK.md)). The board has a hundred of these windows.
+
+### 8. As laid, both chains keep their gain across the band
 
 ![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
 
 A radio chain on paper is the makers' evaluation circuits joined end to end. On a real board the parts stand on this
 board's pads and lines, and a few tenths of a picofarad at 5.8 GHz move a match. So each chain is simulated whole on
-the routed copper: every amplifier and passive from its maker's measured S-parameters, every pad and line extracted
-from the board file.
+the routed copper: every amplifier and passive from its maker's measured S-parameters (tables of what the part
+reflects and passes on at each frequency), every pad and line extracted from the board file.
 
 As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.4 and 1.0 dB under the makers' own
-circuits (the receiver's 3 dB pad counted on both sides). Across the band the worst shortfalls are 2.2 and 2.4 dB,
-where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator sets
-each chain's level, so that costs a little margin and no function.
+circuits (the receiver's fixed 3 dB attenuator counted on both sides). Across the band the worst shortfalls are 2.2
+and 2.4 dB, where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator
+sets each chain's level, so that costs a little margin and no function.
 
-### 8. An end launch reflects 1/800 of the power, not half
+### 9. An end launch reflects 1/800 of the power, not half
 
 ![Reflection at the antenna jack for three launches, by 3D field solve](img/t3_04_launch.png)
 
 Where a circuit model is not enough: the place where a coaxial connector meets a line on the board is three
 dimensional. A 3D field solve of the connector, its pad, the eight-layer stack and the vias, for three launches.
 
-The through-hole jack of the kind rev A used reflects half the power at 5.8 GHz on a stack this thick: its centre
-pin's barrel and stub are about 1 pF to ground. An end launch alone reflects 2 %. The launch as built, with a strip
-of ground left along the board's edge on the layer below, reflects about 1 part in 800 across the band. That strip
-is 0.25 mm of copper, and no circuit model would have asked for it.
+The through-hole jack of the kind rev A used reflects half the power at 5.8 GHz on a stack this thick: its centre pin,
+with the end that sticks out below, is about 1 pF to ground. An end launch alone reflects 2 %. The launch as this
+board has it, with a strip of ground left along the board's edge on the layer below, reflects about 1 part in 800
+across the band. That strip is 0.25 mm of copper, and no circuit model would have asked for it.
 
-### 9. Where the wave leaves the cable and takes to the board
+### 10. Where the wave leaves the cable and takes to the board
 
 ![The wave leaves the cable and takes to the board](anim/launchwave.gif)
 
 [MP4 for a slide](anim/launchwave.mp4) · [still](anim/launchwave.png)
 
-The same solve, set moving. A field solver cuts the connector, the pad and the board into small cells, up to a
-few million of them for the models here, and steps Maxwell's equations through them less than a tenth of a
-picosecond at a time. What comes out is the field everywhere, at every instant. Here it is at 5.8 GHz in two planes: a cut along the connector's pin, and the plane
-just over the top copper. Orange is the half of the cycle in which the field points away from the centre conductor,
-blue the half in which it points toward it. One half-cycle after another comes down the cable, crosses onto the pad
-and leaves along the line. The whole picture is a little over a third of a wavelength long, which is why it shows
-one or two colours at a time and not a row of ripples.
+The plain end launch's solve, the one that returns 2 %, set moving. A field solver cuts the connector, the pad and the
+board into small cells, up to a few million of them for the models here, and steps Maxwell's equations through them
+less than a tenth of a picosecond at a time. What comes out is the field everywhere, at every instant. Here it is at
+5.8 GHz in two planes: a cut along the connector's pin, and the plane just over the top copper. Orange is the half of
+the cycle in which the field points away from the centre conductor, blue the half in which it points toward it. One
+half-cycle after another comes down the cable, crosses onto the pad and leaves along the line. The whole picture is a
+little over a third of a wavelength long, which is why it shows one or two colours at a time and not a row of ripples.
 
 The still slide below is the same field's strength, in dB below its strongest.
 
@@ -182,11 +201,11 @@ it, and the pad's field runs through the whole board to the bottom layer, 1.44 m
 that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
 the line takes over.
 
-### 10. The fan must blow across the card, not along it
+### 11. The fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 
-The last model is the coarsest and found the most practical thing. The board is a plate of its real outline, with
+The last model is a coarse one, and it found the most practical thing. The board is a plate of its real outline, with
 each part's own heat (14 W in all with everything on). Rev C's outline is a T, and the power amplifier stands at one
 of its missing corners, with less copper around it than on a rectangle.
 

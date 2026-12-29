@@ -68,9 +68,10 @@ know. The other challenge, by radio, says how the photon is to be measured. The 
 says, measures the photon, and radios the result to both verifiers. They check that it is right, and that it came in
 time.
 
-An impostor who catches the photon does not yet know how to measure it, and cannot keep a copy until the radio
-message comes, because an unknown quantum state cannot be copied. Measured the wrong way, the photon gives a random
-answer and is used up. So impostors must guess part of the time, and over thousands of rounds their errors show.
+The impostor who catches the photon does not yet know how to measure it. They can keep it until the other's copy of
+the radio message comes across, but then the result reaches the farther verifier too late. For both to answer in time,
+each would need the photon, and an unknown quantum state cannot be copied. Measured the wrong way, the photon gives a
+random answer and is used up. So impostors must guess part of the time, and over thousands of rounds their errors show.
 (Impostors who share entangled particles beforehand can do better, and protocols are designed to make them need a
 great many. That is the physicists' half of the problem:
 [arXiv:1009.2490](https://arxiv.org/abs/1009.2490).)
@@ -82,15 +83,15 @@ send the result. Every nanosecond of it is 30 cm of room for an impostor.
 
 ![The prover's loop: the card, the Pockels cell, the photon detector, the card again, with the least each can take](img/t1_02_station.png)
 
-The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a
-Pockels cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the
-basis; the photon is detected; the card sends the click back by radio. The
+The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a Pockels
+cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the basis; the
+photon, sent so as to arrive just after the cell has turned, is detected; the card sends the click back by radio. The
 card is in the loop twice: radio in to trigger out (7 to 11 ns), and detector in to radio out (4.5 to 5 ns). Both are
 estimates.
 
-The optics take longer than the card: the least the whole loop can take is about 62 ns, ±9 m. Two metres of cable
-cost as much as the card. So the card carries the detectors' inputs and the triggers' outputs itself, next to the
-radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
+The optics take longer than the card: the least the whole loop can take is about 62 ns, ±9 m. Two metres of cable cost
+about as much as one pass through the card. So the card carries the detectors' inputs and the triggers' outputs
+itself, next to the radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
 
 ## Part 2. How a radio carries a message
 
@@ -111,8 +112,8 @@ quarter turn ahead of it). Everything a transmitter does to its carrier is a mov
 a receiver learns is where the point is.
 
 On this board the reference is the bare carrier. The transmitter rests with its point one step out along I: the
-*idle*. A message is one step of the point to a neighbour on a grid, held for 20 ns, and back. One neighbour is the
-origin: for that message the transmitter goes silent.
+*idle*. A message is a move of the point to another place on a grid, held for 20 ns, and back. One of the places is
+the origin: for that message the transmitter goes silent.
 
 ### 4. Eight wires set the wave
 
@@ -130,7 +131,8 @@ further wire is one step. Because the weights are equal, a level can never jump 
 its way from two wires to four it passes three, and nothing else. A small fixed offset on I moves the resting point
 one step out, onto the carrier.
 
-**On this board** the wires are LVDS pairs from the FPGA's own pins, through 68 ohm resistors, into the modulator
+**On this board** the wires are LVDS pairs (two wires that always switch in opposite directions, by a few tenths of a
+volt: fast, and quiet) from the FPGA's own pins, through 68 ohm resistors, into the modulator
 (an ADL5375). There is no converter chip and no clock between the logic and the wave. Four wires give five levels an
 axis: a 5 x 5 grid, which is 24 messages and the idle. Using the middle three levels gives a 3 x 3 grid: 8 messages.
 
@@ -152,13 +154,14 @@ rides along with it. A 20 ns message is a 6 m piece of the wave with a different
 two long stretches of idle. Nothing about it can reach the receiver sooner than the piece itself. The flight time,
 3.3 µs for each kilometre, is the part of the delay that belongs to physics.
 
-Two things follow. The receiver cannot know that a message is coming until its front arrives. And it need not wait
-for the rest: this board's comparators have the answer at the FPGA within 3 ns of the front reaching the receive
-jack, while most of the 6 m is still in the air.
+Two things follow. The receiver cannot know that a message is coming until its front arrives. And it need not wait for
+the rest: this board's comparators have the answer at the FPGA about 3 ns after the front reaches the receive jack,
+while most of the 6 m is still in the air.
 
-The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a
-plain antenna (108 dB). Dishes at both ends, which concentrate the beam, win back 48 dB of that. What is left has to
-stand well clear of the receiver's own noise, and that sets the range (section 14).
+The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a plain
+antenna: 108 decibels (dB) down, where every 10 dB is a factor of ten in power. Dishes at both ends, which concentrate
+the beam, win back 48 dB of that. What is left has to stand well clear of the receiver's own noise, and that sets the
+range (section 14).
 
 ### 6. The receiver multiplies by its own carrier
 
@@ -185,20 +188,22 @@ outputs go through one fast amplifier each, straight to the comparators of secti
 
 [MP4 for a slide](anim/pll.mp4) · [still](anim/pll.png)
 
-Both ends need a carrier: a steady wave at 5.8 GHz. Nothing that oscillates that fast is steady by itself, and
-nothing steady oscillates that fast. A quartz crystal holds its frequency to parts in a million, but it rings at
-tens of megahertz. A tunable oscillator on a chip reaches 6 GHz, but it drifts with every change of temperature and
-supply.
+Both ends need a carrier: a steady wave at 5.8 GHz. Nothing small enough for a circuit board is both that fast and
+steady. (An atomic clock is, but it is an instrument, not a part.) A quartz crystal holds its frequency to parts in a
+million, but it rings at tens of megahertz. A tunable oscillator on a chip reaches 6 GHz, but it drifts with every
+change of temperature and supply.
 
 A synthesizer joins the two. It counts the fast oscillator's turns and marks every 232nd. It sets those marks
 against the crystal's ticks. And it steers the fast oscillator, a little faster when its mark comes late and a little
 slower when early, until mark and tick fall together. From then on the oscillator makes exactly 232 turns for each
-one of the crystal's: 5.8 GHz from 25 MHz, as steady as the crystal. The arrangement is called a phase-locked loop.
+one of the crystal's: 5.8 GHz from 25 MHz, and over anything longer than some microseconds as
+steady as the crystal. The arrangement is called a phase-locked loop.
 
 **On this board** there are two synthesizers, one for the carrier it sends and one for the receiver's copy. The
 receiver's (a MAX2871) multiplies a 25 MHz crystal oscillator by 232, and that crystal oscillator can be pulled a
-little by a voltage. That voltage is the handle the next section's loop turns. (On the two carriers that the timing
-of Tutorial 2 uses, 5.25 and 5.75 GHz, the counts are 210 and 230.)
+little by a voltage. That voltage is the handle the next section's loop turns. (On the carriers that
+Tutorial 2 uses for timing, 5.25 and 5.75 GHz, the counts are 210 and 230. There both synthesizers can also run from
+the station's own clock instead.)
 
 ### 8. Lock: stop the picture turning
 
@@ -214,13 +219,14 @@ A feedback loop stops it. It watches the average position of the received point.
 the receiver's oscillator is behind and is sped up; if below, slowed down. The loop comes to rest with the average on
 the I axis, on its positive side.
 
-Here the average is the idle, because the grid of messages is centred on it. However busy the link, there is power
-at the carrier and exactly one resting place. Rev A sent two-phase data that averages to zero, so its loop had two
-resting places, 0° and 180°, and nothing to tell them apart (measured).
+Here the average is the idle, because the grid of messages is centred on it and all messages are sent about equally
+often. So however busy the link, there is power at the carrier and exactly one resting place. Rev A sent two-phase
+data that averages to zero, so its loop had two resting places, 0° and 180°, and nothing to tell them apart
+(measured).
 
-**On this board** the loop runs in the FPGA on samples from a slow converter and steers the crystal oscillator that
-the receiver's 5.8 GHz is multiplied up from. It may use a clock: it is beside the answer's path, not in it. It locks
-in 0.6 to 1.5 ms (simulated, [`sim/lock`](../../sim/lock/carrier_loop.py)).
+**On this board** the loop runs in the FPGA on samples from an analog-to-digital converter and steers the crystal
+oscillator that the receiver's 5.8 GHz is multiplied up from. It may use a clock: it is beside the answer's path, not
+in it. It locks in 0.6 to 1.5 ms (simulated, [`sim/lock`](../../sim/lock/carrier_loop.py)).
 
 #### Slide: Idling on the carrier leaves one place to lock
 
@@ -268,8 +274,9 @@ is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/co
 Almost every digital radio works another way. It measures I and Q many times a second with an analog-to-digital
 converter and does the rest as arithmetic. That is flexible, and it is slow in one particular way: every step waits
 for a clock. The converter on this very card hands each sample down nine internal stages, one a tick, before the
-number comes out: 112 ns at 80 million samples a second (its data sheet). A comparator would have answered within
-1 ns. In 112 ns light travels 34 m, and all of it is doubt about where the prover is.
+number comes out: 112 ns at 80 million samples a second (its data sheet). A signal that just missed a tick waits up to
+12.5 ns more for the next; the animation shows 120 ns in all. A comparator would have answered within 1 ns. In 120 ns
+light travels 36 m, and all of it is doubt about where the prover is.
 
 None of that waiting is thinking. So the answer's path on this card has no clock in it at all. Comparators decide, a
 look-up table combines, and the result leaves the FPGA's pins, each as fast as the signal moves. The converter is
@@ -304,8 +311,9 @@ The animation draws the 3 x 3 grid's four wires and nine cells. The real tables 
 256 entries each, so that they can hold any rule at all
 ([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
 
-Pin to pin that takes about 2.8 ns on a ZCU102: the FPGA tools' timing analysis gives 1.7 ns at the chip's fast
-corner and 4.6 ns at its slow one, and a real board is in between. It is the largest single leg of the card's 9 ns.
+Pin to pin that takes about 2.8 ns on a ZCU102 (2.6 to 3.0 at room temperature, estimated). The FPGA tools' timing
+analysis gives 1.7 ns for the fastest chip allowed and 4.6 ns for the slowest, hot; a real board is in between. It is
+the largest single leg of the card's 9 ns.
 
 ## Part 4. This board
 
@@ -371,9 +379,9 @@ two summed pairs run 81 mm to the modulator. Each way is 0.9 ns.
 
 ![The turnaround leg by leg, rev A beside this board](img/t1_latency_legs.png)
 
-Against rev A's measured total. The three large savings: a received edge of 0.8 ns instead of 7.5 (a wider
-demodulator and amplifiers), a 0.225 ns comparator with LVDS outputs instead of a 4.4 ns one, and LVDS pins straight
-into the modulator instead of a 2.4 ns driver.
+Against rev A's measured total. The three large savings: 0.8 ns instead of 7.5 until the received edge reaches its
+threshold (a wider demodulator and amplifiers), a 0.225 ns comparator with LVDS outputs instead of a 4.4 ns one, and
+LVDS pins straight into the modulator instead of a 2.4 ns driver.
 
 The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
 reason was never found. Measuring that edge is the first test of a built board.
@@ -399,18 +407,20 @@ and from it a greatest distance.
 
 ![False messages an hour against signal to noise, for the two grids](img/t1_snr_needed.png)
 
-For one false message an hour the 3 x 3 grid needs 32 dB at full transmit power, and the 5 x 5 grid 36 dB, in
-200 MHz (simulated).
+For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 dB (simulated). Both are counted as
+the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz.
 
 The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.85 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
-comparator trips (1 to 1.6 ns) before it lets the answer out. The 3 x 3 grid can do without.
+comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
+thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
 
 #### Slide: Two small dishes carry the 3 x 3 grid for 2 km
 
 ![Signal to noise against distance, with the grids' needs](img/t1_08_range.png)
 
-The link budget at 5.8 GHz with a 24 dBi dish at each end and the card at the dish: +20 dBm at the transmitter's peak
+The link budget at 5.8 GHz with a dish at each end that gathers 250 times what a plain antenna would (24 dBi)
+and the card at the dish: 100 mW (+20 dBm) at the transmitter's peak
 gives 45 dB of signal to noise at 1 km (estimated). Holding 6 dB back for pointing and weather, the 3 x 3 grid reaches
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
@@ -424,16 +434,18 @@ These three are for a reader who wants to check the design, not for a first talk
 ![Time to the decision against signal to noise, for the two grids](img/t1_decision_time.png)
 
 A threshold crossed on a sloping edge is crossed a little early or late when noise rides on the edge. This is how
-much: the band holds 98 % of decisions. At the signal to noise the grid needs anyway, the spread is under 0.3 ns.
+much: the band holds 98 % of decisions. At the signal to noise the grid needs anyway, noise makes the latest of
+them less than 0.3 ns later than the middle one.
 Noise costs errors long before it costs time.
 
 #### Slide: Every window must be set by its own comparator
 
 ![Where the windows' edges can lie on the grid, uncalibrated and calibrated](img/t1_window_tolerance.png)
 
-A threshold is a voltage from a DAC, compared with one leg of the differential signal. Part tolerances move both: the
-legs' common level alone differs by about 21 mV from board to board. Uncalibrated (the wide bands), an edge can lie
-on top of a grid point. So the program sweeps each comparator's own DAC channel across the idle signal, finds where
+A threshold is a voltage from a DAC, compared with one wire of the amplifier's output pair. Part
+tolerances move both: the pair's common level alone differs by about 21 mV from board to board. With only the
+amplifier's own offset taken out (the wide bands), an edge of the 5 x 5 grid can lie on top of a grid point. So the
+program sweeps each comparator's own DAC channel across the idle signal, finds where
 that comparator really trips, and sets it from that. The narrow bands are what is left, with 20 °C of drift after the
 sweep (simulated over 200 000 boards, [`sim/circuit`](../../sim/circuit/NOTES.md)).
 
@@ -441,9 +453,9 @@ sweep (simulated over 200 000 boards, [`sim/circuit`](../../sim/circuit/NOTES.md
 
 ![The transmit levels as designed and their spread with tolerance](img/t1_tx_levels.png)
 
-Whether the four pairs of an axis are alike or not, the five levels stay on a straight line, because each pair adds
-the same step. With 1 % resistors and 2 % between pairs, the levels land within 4 % of a step, against a limit of 5 %
-of the grid's width (simulated from the FPGA maker's IBIS models).
+Four pairs that were exactly alike would each add the same step, and the five levels would lie on a straight line. They
+are not quite alike. With 1 % resistors and 2 % between pairs, the levels land within 4 % of a step of that line,
+against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 
 ---
 
@@ -451,8 +463,8 @@ of the grid's width (simulated from the FPGA maker's IBIS models).
 
 | | |
 |---|---|
-| measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; an 11.5 to 15.8 ns received edge |
-| simulated or estimated, for this board | everything else above: 8.6 ns typical (9 to 10 with a settling delay), 32 and 36 dB, 2.0 km |
+| measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
+| simulated or estimated, for this board | everything else above: 8.6 ns typical (about 10 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 
 The sources: [`sim/concept/NOTES.md`](../../sim/concept/NOTES.md) (noise, timing, position),

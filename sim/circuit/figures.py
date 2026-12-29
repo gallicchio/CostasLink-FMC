@@ -16,7 +16,8 @@ import figstyle as fs                                                   # noqa: 
 
 plt = fs.setup()
 J = lambda n: json.load(open(os.path.join(HERE, n + ".json")))         # noqa: E731
-KTB = -173.98 + 10 * math.log10(276e6)                                  # dBm: the source's noise in the arm's bandwidth
+KTB = -173.98 + 10 * math.log10(200e6)                                  # dBm: the source's noise in 200 MHz, in which the link budget and
+                                                                         # sim/concept (model.py, B_REF) count signal to noise
 
 
 def keep(name, data):
@@ -27,8 +28,8 @@ def t3_rx_levels():
     L, N = J("rx_levels"), J("rx_noise")
     names = ["antenna\njack", "first\namplifier", "attenuator", "second\namplifier", "pad and\nbalun", "demodulator", "comparators"]
     # the weakest peak leaves the 3 x 3 grid the 32 dB it needs over the noise (sim/concept/snr_needed.py; this stood at
-    # -57 dBm for the documents' older 30 dB until 2026-12-28)
-    WEAK, STRONG = -55.0, -3.0
+    # -55 dBm on 2026-12-28: the noise was then taken in the arm's 276 MHz, which the 32.1 dB already allow for, 1.4 dB)
+    WEAK, STRONG = -56.6, -3.0
     gd, ga = 5.8, 20 * math.log10(402 / 222.0)
 
     def walk(p, A):
@@ -58,7 +59,6 @@ def t3_rx_levels():
     ax.set_xticks(x, names)
     ax.set_ylabel("level (dBm)")
     ax.grid(axis="x", visible=False)
-    fs.end_label(ax, 6.0, limit[6], "clips here", dx=36, dy=7)
     fs.end_label(ax, 6.0, strong[6], ("strongest: %+.0f dBm" % STRONG).replace("-", "\u2212"), dx=36)
     fs.end_label(ax, 6.0, weak[6], ("weakest: %.0f dBm" % WEAK).replace("-", "\u2212"), dx=36)
     fs.end_label(ax, 6.0, noise[6], "noise", dx=36)
@@ -67,7 +67,7 @@ def t3_rx_levels():
     ax.annotate("", (0, WEAK + 2), (0, STRONG - 2), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.8, shrinkA=0, shrinkB=0))
     ax.text(0.1, -36, "%.0f dB" % (STRONG - WEAK), fontsize=fs.T_BODY, ha="left", va="center", color=fs.INK, fontweight="bold")
     fs.legend_row(fig, [(fs.INK, "1 dB of compression, or the part's limit", "line"), (fs.ORANGE, "attenuator at 31.75 dB"), (fs.BLUE, "attenuator at 0 dB")], y=0.815)
-    fs.footer(fig, "Peak levels at 5.8 GHz, as laid. Noise in the arm's 276 MHz. sim/circuit/rx_levels.py, rx_noise.py")
+    fs.footer(fig, "Peak levels at 5.8 GHz, as laid. Noise in the link budget's 200 MHz. sim/circuit/rx_levels.py, rx_noise.py")
     keep("t3_rx_levels", dict(stages=[n.replace("\n", " ") for n in names], strongest_dBm=strong, weakest_dBm=weak, noise_dBm=noise, limit_dBm=limit))
     return fig
 
@@ -104,7 +104,7 @@ def t1_window_tolerance():
     M = J("baseband_mc")["mc"]
     lev = "500 m (peak -36 dBm)"
     fig, axs = fs.chart("Every window must be set by its own comparator",
-                        "Uncalibrated, a window's edge can sit on a grid point. Set from its own trip points, it stays put.", "simulated",
+                        "Not swept, an edge of the 5 x 5 grid can reach a point. Set from its own trip points, it stays put.", "simulated",
                         rect=(0.075, 0.17, 0.89, 0.555), ncols=2, wspace=0.16)
     data = {}
     for ax, g, n in ((axs[0], "3x3", 1), (axs[1], "5x5", 2)):

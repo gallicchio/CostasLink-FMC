@@ -5,7 +5,7 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Five animations and twelve slides: four on the method,
+It needs nothing from Tutorial 1 but the idea of a carrier. Seven animations and twelve slides: four on the method,
 which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
@@ -61,27 +61,48 @@ No one ruler is both long and fine. The carrier's phase reads to a fraction of a
 190 ps: it cannot say which cycle. The marks read to about 20 ps and repeat every 10 µs. A 1 pps from GPS reads to
 10 or 20 ns and repeats every second.
 
-So each ruler names the tick of the next finer one, and to do that it must read to better than half of that tick.
-The marks must be good to half a carrier cycle, 95 ps, and are, with room. This is the group delay and the phase
-delay of VLBI, on one link.
+So each ruler names the tick of the next finer one, and to do that it must read to better than half of that tick. In
+each direction the marks must be good to half a carrier cycle, 95 ps, and are, with room. This is the group delay and
+the phase delay of VLBI, on one link.
 
 ### 3. Noise averages away in milliseconds; drift does not
 
+![Noise averages away; a fixed error does not](anim/average.gif)
+
+[MP4 for a slide](anim/average.mp4) · [still](anim/average.png)
+
+One mark's time is read with noise, so it is a little wrong, by a different amount each time. The mean of many is
+better: their errors partly cancel, and the mean improves as the square root of their number. A hundred times the
+marks, ten times the precision. That is why a link with 17 ps of noise on each mark can speak of hundredths of a
+picosecond.
+
+An error that is the same in every mark is another matter. An echo, or an amplifier that has warmed, moves them all
+alike, and the mean moves with them. Averaging longer gives a more exact wrong answer. So the design work goes into
+what does not average.
+
 ![The clock comparison's error against averaging time, with what does not average](img/t2_precision_vs_averaging.png)
 
-One mark is good to 17 ps across a room (simulated, 38 dB of signal to noise). At 100 000 marks a second their
-average is under 2 ps after a millisecond and 0.06 ps after a second. The carrier's phase is finer still from the
-start.
+One mark is good to 17 ps across a room (simulated, the idle 38 dB over the noise). At 100 000 marks a second each way
+their average is under 2 ps after a millisecond and 0.06 ps after a second. The carrier's phase is finer still from
+the start.
 
 So noise is not what limits a link like this. What limits it does not average: reflections that differ between the
 two directions, and delays inside each card that change with temperature. The bands on the slide show their size.
 
 ### 4. The air cancels; each card's own two delays do not
 
+![The one assumption: both trips take equally long](anim/cancels.gif)
+
+[MP4 for a slide](anim/cancels.mp4) · [still](anim/cancels.png)
+
+Two-way transfer rests on one assumption: that the trip from A to B takes as long as the trip from B to A. Whatever
+lengthens both alike changes nothing. Whatever lengthens one of them only is read as a clock error, of half its size.
+Nothing in the readings gives it away.
+
 ![Both directions through both stations: what is shared and what is not](img/t2_04_stays.png)
 
 Follow one mark each way. With one antenna at each station, shared by transmitter and receiver, and one carrier for
-both directions, both marks cross the same switch, cable, antenna and air. All of that is shared and drops out,
+both directions, both marks cross the same cable, antenna and air. All of that is shared and drops out,
 reflections included.
 
 What is left is each card's own transmitter delay less its own receiver delay, T − R, at A and at B. No link can
@@ -97,13 +118,15 @@ calibration is done with the antennas connected (computed, [`sim/twtt/revc`](../
 
 ![The station clock and the four things cut from it](img/t2_03_clock_tree.png)
 
-Rev C has one low-noise 250 MHz oscillator, the station clock, which the two-way result steers in frequency. Four
-things are cut from it and from nothing else: the FPGA's time base, which stamps every input and times every mark;
-both synthesizers, so the carriers are exact multiples, 21 and 23 times 250 MHz; the flip-flops at the clock and
-1 pps output jacks, where the FPGA says which edge and the clock says when; and a fast gate whose harmonics are a
-calibration tone.
+Rev C has one low-noise 250 MHz oscillator, the station clock, which the two-way result steers in frequency. When the
+card keeps time, four things are cut from it and from nothing else: the FPGA's time base, which stamps every input and
+times every mark; both synthesizers, so the carriers are exact multiples, 21 and 23 times 250 MHz; the flip-flops at
+the clock and 1 pps output jacks, where the FPGA says which edge and the clock says when; and a fast gate whose
+harmonics are a calibration tone.
 
-One oscillator means one time. Nothing on the card that keeps time can drift against anything else that does.
+One oscillator means one time. Nothing on the card that keeps time can drift against anything else that does. (For
+messages alone, with both directions at once on two carriers, the receiver can run from its own crystal oscillator
+instead, and the loop of Tutorial 1, section 8, steers that.)
 
 ### 6. 0.3 ps of clock jitter hides under a 5 ps time stamp
 
@@ -152,8 +175,8 @@ The two delays that no link cancels, measured on the card itself, against the st
 3. **Both together**, at the link's own speed: the transmitter switched into the receiver. This loop needs no new
    part, and checks the other two.
 
-Loops 1 and 2 each give 0.02 ps in one second (computed; the transmitter's with calibration pilots 10 % of the
-time).
+Loops 1 and 2 each give 0.02 ps in one second (computed; the transmitter's with a known signal, a "pilot", sent 10 %
+of the time).
 
 ### 9. Two lines of the 250 MHz clock land on the two carriers
 
@@ -165,11 +188,13 @@ Any wave that repeats is a sum of pure tones at whole multiples of its repeat ra
 tone. Sharp corners need high multiples to draw them, so a 250 MHz clock with 50 ps edges has a tone at every
 multiple of 250 MHz, up past 6 GHz. On a spectrum analyser that is a row of lines like the teeth of a comb.
 
-Every tooth is locked to the clock, because it is the clock. The two carriers were put where teeth fall: 5.25 GHz
-is 21 × 250 MHz and 5.75 GHz is 23 × 250 MHz. A little of the comb is let into the receiver's input, where the
-receiver sees it as a faint steady tone exactly on its carrier. The tone set out with the station clock's own
-timing, so its phase at the far end of the receive chain is the chain's delay, and follows that delay as the card
-warms. Radio astronomers will know this as the phase-calibration tone of very long baseline interferometry.
+Every tooth is locked to the clock, because it is the clock. The card has two carriers, one for each direction when
+both run at once, and they were put where teeth fall: 5.25 GHz is 21 × 250 MHz and 5.75 GHz is 23 × 250 MHz. A little
+of the comb is let into the receiver's input, where the receiver sees it as a faint steady tone exactly on its
+carrier. That is done between the turns of section 10, when nothing else arrives. The tone set out with the station
+clock's own timing, so its phase at the far end of the receive chain follows the chain's delay as the card warms. (A
+phase repeats every cycle, 190 ps, so one tone shows the changes of the delay, not all of it.) Radio astronomers will
+know this as the phase-calibration tone of very long baseline interferometry.
 
 ![The comb's lines from 4.5 to 6.5 GHz at the receiver's input](img/t2_tone_comb.png)
 
@@ -179,7 +204,7 @@ more than 50 dB above the noise after a millisecond of averaging (computed).
 The risk on this slide: these are odd harmonics of a square wave, and their size depends on how square it is. The
 slide is drawn for a clock that is high 49 % of the time, the gate's typical figure; the two lines vanish at 47.6 %
 and 47.8 %. So both lines are to be measured on every board. The even harmonics, 5.0, 5.5 and 6.0 GHz, are the
-fallback pair of carriers.
+fallback: they vanish at exactly 50 %, where the odd ones are at their strongest.
 
 ### 10. Taking turns costs one flight time per turn
 
@@ -187,10 +212,11 @@ fallback pair of carriers.
 
 [MP4 for a slide](anim/turns.mp4) · [still](anim/turns.png)
 
-Two-way transfer cancels the path only as far as the path is the same both ways. Two antennas at each station, or
-two carriers, make two paths: each has its own cables, its own antenna and its own reflections off the ground and
-the buildings, and the difference between them does not cancel. The cure is to send both directions through one
-antenna on one carrier, and then the stations cannot talk at once. They take turns, as people do on a hand-held
+Two-way transfer cancels the path only as far as the path is the same both ways. The card can run both directions at
+once, each on its own carrier and antenna, and for messages it does. For time that is no good: two antennas at each
+station, or two carriers, make two paths: each has its own cables, its own antenna and its own reflections off the
+ground and the buildings, and the difference between them does not cancel. The cure is to send both directions through
+one antenna on one carrier, and then the stations cannot talk at once. They take turns, as people do on a hand-held
 radio.
 
 ![One exchange over 1 km, to scale, and the turn enlarged](img/t2_tdd_slots.png)
@@ -208,16 +234,17 @@ The budget, on a logarithmic scale. The two top rows are the reflections that tw
 leave, 5 to 15 ps indoors and 50 to 200 ps outdoors; they cancel when both directions share one antenna and one
 carrier. What stays then is the calibration of the two cards against each other, done once, side by side: 5 to
 15 ps (estimated). Below it, each card's temperature, 0.5 to 1.5 ps for each °C, which the loops of slide 8 are
-there to follow. Everything that averages is smaller.
+there to follow. What averages is smaller still: the time stamper's
+5 ps is for one edge, and there are 100 000 a second.
 
 ### 12. On paper, level with the best radio links
 
 ![Published time-transfer links and this pair of cards' prediction](img/t2_state_of_art.png)
 
-Published links, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from
-GPS common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.06 ps
-of noise and 5 to 15 ps of error, level with the best radio links. It is a prediction: the hatched bar is the only
-one on the slide that nobody has measured.
+Published links, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from GPS
+common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.06 ps of noise
+and 5 to 15 ps of error, level with the best radio links. It is a prediction: the hatched bar is the only one on the
+slide for something not yet built.
 
 ---
 
@@ -226,7 +253,7 @@ one on the slide that nobody has measured.
 | | |
 |---|---|
 | measured | the time stamper in a ZCU102's logic: one stamp 4.6 to 5.4 ps rms (no card fitted) |
-| simulated or computed | the marks' noise, the station clock's jitter, the tone's level, the monitor's noise, what cancels |
+| simulated or computed | the marks' noise, the station clock's jitter, the tone's level, the noise of the transmitter's own check (section 8), what cancels |
 | estimated | calibration to 5 to 15 ps; 0.5 to 1.5 ps for each °C of one card |
 | the first things to measure | both comb lines' levels on each board; how far the transmit carrier is pushed when the modulator is muted (rev A: 7 to 16 parts in a billion); the leak past the T/R switch on the board itself |
 

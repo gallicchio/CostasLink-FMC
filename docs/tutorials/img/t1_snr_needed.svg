@@ -1139,17 +1139,41 @@ L 848.409004 514.053996
 L 864.080802 541 
 " clip-path="url(#p7a5b87b43e)" style="fill: none; stroke: #f47230; stroke-width: 2.5; stroke-linecap: round"/>
    </g>
-   <g id="patch_3">
+   <g id="text_17">
+    <g id="patch_3">
+     <path d="M 828.069054 291.142105 
+L 908.525304 291.142105 
+L 908.525304 272.802652 
+L 828.069054 272.802652 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- one an hour -->
+    <g style="fill: #666666" transform="translate(828.769054 287.065152) scale(0.14 -0.14)">
+     <use xlink:href="#Inter-Regular-316"/>
+     <use xlink:href="#Inter-Regular-305" transform="translate(59.96875 0)"/>
+     <use xlink:href="#Inter-Regular-266" transform="translate(119.046875 0)"/>
+     <use xlink:href="#Inter-Regular-6f1" transform="translate(177.34375 0)"/>
+     <use xlink:href="#Inter-Regular-1fb" transform="translate(205.46875 0)"/>
+     <use xlink:href="#Inter-Regular-305" transform="translate(261.625 0)"/>
+     <use xlink:href="#Inter-Regular-6f1" transform="translate(320.703125 0)"/>
+     <use xlink:href="#Inter-Regular-29e" transform="translate(348.828125 0)"/>
+     <use xlink:href="#Inter-Regular-316" transform="translate(407.953125 0)"/>
+     <use xlink:href="#Inter-Regular-393" transform="translate(467.921875 0)"/>
+     <use xlink:href="#Inter-Regular-354" transform="translate(527.046875 0)"/>
+    </g>
+   </g>
+   <g id="patch_4">
     <path d="M 81.59796 467.1 
 L 81.59796 102.6 
 " style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_4">
+   <g id="patch_5">
     <path d="M 81.59796 467.1 
 L 911.9772 467.1 
 " style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_17">
+   <g id="text_18">
     <!-- 32 dB -->
     <g style="fill: #191919" transform="translate(419.059866 279.442105) scale(0.22 -0.22)">
      <defs>
@@ -1245,7 +1269,7 @@ z
      <use xlink:href="#Inter-Bold-41" transform="translate(214.25 0)"/>
     </g>
    </g>
-   <g id="text_18">
+   <g id="text_19">
     <!-- 36 dB -->
     <g style="fill: #191919" transform="translate(682.219705 279.442105) scale(0.22 -0.22)">
      <defs>
@@ -1274,22 +1298,6 @@ z
      <use xlink:href="#Inter-Bold-6f1" transform="translate(129.484375 0)"/>
      <use xlink:href="#Inter-Bold-255" transform="translate(153.171875 0)"/>
      <use xlink:href="#Inter-Bold-41" transform="translate(216.203125 0)"/>
-    </g>
-   </g>
-   <g id="text_19">
-    <!-- one an hour -->
-    <g style="fill: #666666" transform="translate(828.769054 287.065152) scale(0.14 -0.14)">
-     <use xlink:href="#Inter-Regular-316"/>
-     <use xlink:href="#Inter-Regular-305" transform="translate(59.96875 0)"/>
-     <use xlink:href="#Inter-Regular-266" transform="translate(119.046875 0)"/>
-     <use xlink:href="#Inter-Regular-6f1" transform="translate(177.34375 0)"/>
-     <use xlink:href="#Inter-Regular-1fb" transform="translate(205.46875 0)"/>
-     <use xlink:href="#Inter-Regular-305" transform="translate(261.625 0)"/>
-     <use xlink:href="#Inter-Regular-6f1" transform="translate(320.703125 0)"/>
-     <use xlink:href="#Inter-Regular-29e" transform="translate(348.828125 0)"/>
-     <use xlink:href="#Inter-Regular-316" transform="translate(407.953125 0)"/>
-     <use xlink:href="#Inter-Regular-393" transform="translate(467.921875 0)"/>
-     <use xlink:href="#Inter-Regular-354" transform="translate(527.046875 0)"/>
     </g>
    </g>
    <g id="text_20">
@@ -1436,7 +1444,7 @@ z
    </g>
   </g>
   <g id="text_22">
-   <g id="patch_5">
+   <g id="patch_6">
     <path d="M 843.523594 44.469727 
 L 912.397032 44.469727 
 Q 924.997032 44.469727 924.997032 31.869727 

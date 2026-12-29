@@ -110,7 +110,7 @@ def legs():
     ax.set_xlim(0, 11)
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
-    fs.footer(fig, "Not counted: a settling delay of 1 to 2 ns, if the logic uses one.")
+    fs.footer(fig, "Not counted: a settling delay of 1 to 1.6 ns, if the logic uses one.")
     fs.save(fig, "t1_latency_legs")
 
 
@@ -173,7 +173,7 @@ def eye():
             fs.dot(ax, np.mean(dec), th, fs.INK, size=11)
         ax.set_ylim(-1.35, 1.35)
         ax.set_yticks([-1, 0, 1])
-        ax.set_ylabel("%s (steps)" % name, color=fs.INK)
+        ax.set_ylabel("%s, from the idle (steps)" % name, color=fs.INK)
         ax.set_xlim(-1, 30)
         ax.grid(axis="y", visible=False)
     axs[0].text(np.mean(dec), 1.42, "decided: %.1f ns" % np.mean(dec), fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, ha="center", va="bottom")

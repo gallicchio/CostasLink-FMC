@@ -1,8 +1,7 @@
 # CostasLink-FMC
 
 **A 5 to 6 GHz radio link that answers a message in 9 to 10 ns, on an FMC card, for quantum position verification.**
-Two 1 m cables add more delay than this card's whole path from its receive jack, through the FPGA, to its transmit
-jack. The experiment's photon detectors and Pockels-cell triggers plug into the same card, on the same fast path, and
+Two metres of cable add about as much delay as this card's whole path from its receive jack, through the FPGA, to its transmit jack. The experiment's photon detectors and Pockels-cell triggers plug into the same card, on the same fast path, and
 two cards can compare their stations' clocks over the link to picoseconds.
 
 ![The module, rendered by KiCad](docs/images/readme_render_angle.png)
@@ -19,7 +18,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: twenty-three animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
+from the numbers in this repository: twenty-six animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
 still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/README.md).
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
@@ -29,12 +28,12 @@ still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/
 
 **The ideas, animated.** Each loops in about 20 seconds; click one to play it.
 
-| | | | | | |
-|---|---|---|---|---|---|
-| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier |
-| [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave |
-| [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones |
-| [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides |  |
+| | | | | | | |
+|---|---|---|---|---|---|---|
+| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier | [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal |
+| [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB |
+| [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away | [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns |
+| [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |
 
 ## The problem
 
@@ -155,7 +154,7 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
 | receive gain, RX jack to the demodulator | 31.8 to 32.8 dB across 4.9 to 6.0 GHz (32.1 at 5.8), as laid, a 3 dB pad before the demodulator included | |
 | receive noise figure, at the jack | 2.3 dB with no attenuation; under 3 dB up to 8 dB of attenuation | |
-| receive level | a peak of −55 dBm (3 x 3 grid; −51 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
+| receive level | a peak of −57 dBm (3 x 3 grid; −52 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
 | transmit gain, modulator to TX jack | 33.7 to 35.2 dB across 4.9 to 6.0 GHz (33.9 at 5.8), as laid | |
 | antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
@@ -404,7 +403,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their twenty-three animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their twenty-six animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

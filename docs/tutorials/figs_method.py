@@ -302,7 +302,7 @@ def t1_05_card():
 def t2_01_twoway():
     """Two-way time transfer: what each station stamps, and what the two differences give."""
     fig, ax = fs.canvas("Send a mark each way, and the path between drops out",
-                        "Each station stamps when it sends and when it hears. The two trips' difference is the clocks' offset.",
+                        "Each station stamps when it sends and when it hears. Half the trips' difference is the clocks' offset.",
                         evidence="concept")
     xa, xb, y0, y1 = 27.0, 78.0, 12.0, 72.0
     for x, name in ((xa, "station A"), (xb, "station B")):

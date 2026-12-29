@@ -48,7 +48,7 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
   attenuator at its tolerance (1.45 dB short, data sheet). `docs/DESIGN_NOTES.md:2544` says no level can do it: there is no
   margin at the worst corner. 23 dB would leave 3 dB.
 * **"Works from -75 to -15 dBm"** (`docs/ROOF_AND_LAB.md:140`, `docs/DESIGN_NOTES.md:543`, `PLAN.md:350`): the top holds; **the
-  bottom does not.** With the budget's own 30 dB the weakest peak is -57 dBm for the 3 x 3 and -53 dBm for the 5 x 5; with the 32.1 and 36.2 dB the concept study found (`sim/concept/`), -55 and -51 dBm, which is what the documents now say. An idle of -75 dBm
+  bottom does not.** With the budget's own 30 dB the weakest peak is -57 dBm for the 3 x 3 and -53 dBm for the 5 x 5; with the 32.1 and 36.2 dB the concept study found (`sim/concept/`), -57 and -52 dBm, which is what the documents now say. (This line said -55 and -51 for some hours on 2026-12-28. Those levels stood 32.1 and 36.2 dB over the noise in the arm's 276 MHz; but the two needs are counted against the noise in the budget's 200 MHz, `sim/concept/model.py`, and already allow for the arm's width: 1.4 dB twice.) An idle of -75 dBm
   is 4 mV on a leg, 0.4 of a step of the ADC's eight bits. The attenuator has 31.75 dB, so it cannot hold the idle within 1 dB over 60 dB either.
 * First to compress, on a peak at 5.8 GHz: the demodulator up to about 24 dB of attenuation (-23.7 dBm at 0 dB, -3.8 at 20 dB),
   then the first amplifier (+0.6 dBm). The comparators' input range (1.5 to 3.3 V) ends 4 dB before the demodulator compresses.
