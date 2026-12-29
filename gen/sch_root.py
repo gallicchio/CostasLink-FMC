@@ -244,7 +244,7 @@ def heading(root, name):
     root.text(25.4, 38.1, "A wave comes in at the top left. Its answer leaves at the bottom left, twelve nanoseconds later. Between the two there is no clock and no "
               "converter: the orange bands are the whole of the way.", size=2.5)
     root.note(513.08, 20.32, "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and light runs 30 m in that time. "
-              "Here nine comparators give the message itself, the FPGA looks it up in a table, and resistors make the reply. Light runs 3.6 m.", size=2.2, cols=88, color=(214, 232, 255))
+              "Here nine comparators give the message itself, the FPGA looks it up in a table, and resistors make the reply. That takes 12 ns: light runs 3.6 m.", size=2.2, cols=88, color=(214, 232, 255))
     root.text(25.4, 44.45, "Each box is a page. Lines are signals; what only keeps house joins by name, on flags sorted by the page they lead to. Supplies are not drawn here.", size=2.0)
 
 

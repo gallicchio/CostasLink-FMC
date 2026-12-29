@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T08:03:12")
+		(date "2026-12-29T08:35:21")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -4881,7 +4881,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "309d2267-c075-d458-3aae-d715113abbbd")
+			(tstamps "8c1f1b42-d8e7-8a25-6258-92e5d93c265f")
 			(units
 				(unit
 					(name "A")
@@ -13220,7 +13220,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "5154308d-456f-8447-5e10-9175e67752ee")
+			(tstamps "d2d443c2-b069-2085-bb5b-d6c69183202b")
 			(units
 				(unit
 					(name "A")
@@ -18867,7 +18867,7 @@
 				(names "/references, the VCXO's loops/")
 				(tstamps "/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7/")
 			)
-			(tstamps "ad6b0819-3e8d-0430-2727-985529c1debc")
+			(tstamps "a852b119-3b92-b066-0948-358631fc5015")
 			(units
 				(unit
 					(name "A")
@@ -19855,7 +19855,7 @@
 				(names "/references, the VCXO's loops/")
 				(tstamps "/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7/")
 			)
-			(tstamps "b11d193f-e118-7fc7-f860-45917c228037")
+			(tstamps "9efc4286-6352-060c-1a53-8570005dc408")
 			(units
 				(unit
 					(name "A")
@@ -21235,7 +21235,7 @@
 				(names "/references, the VCXO's loops/")
 				(tstamps "/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7/")
 			)
-			(tstamps "b90d3d70-fd75-b5d3-5bd0-bedda1972b57" "a4327c64-a041-f5d6-a83f-08f2f0e769e6"
+			(tstamps "a4327c64-a041-f5d6-a83f-08f2f0e769e6" "b90d3d70-fd75-b5d3-5bd0-bedda1972b57"
 				"54fa5e83-29a1-80d9-3cc1-48aabcef6352"
 			)
 			(units
@@ -41005,7 +41005,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "88a39637-7faa-8de9-cceb-511808ff0b5b")
+			(tstamps "32ef8705-6854-3c8b-e8d5-192cf73cd474")
 			(units
 				(unit
 					(name "A")
@@ -41060,7 +41060,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "98d8270d-3446-3913-50b0-238898fc1b6e")
+			(tstamps "ca522cba-7f55-1a12-e6b8-0f1d4ad89833")
 			(units
 				(unit
 					(name "A")
@@ -41115,7 +41115,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "9d397a51-f9c2-179a-c36a-986510a86afc")
+			(tstamps "5a0d3f40-e313-98cc-3358-0d4cc8cdb777")
 			(units
 				(unit
 					(name "A")
@@ -41170,7 +41170,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "be6bf8dc-c82d-86a1-e007-9d67638c352f")
+			(tstamps "9be371cc-27cc-d34e-4932-1fa76db92a73")
 			(units
 				(unit
 					(name "A")
@@ -41225,7 +41225,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "d895dd11-e23a-3a8a-3d37-487cbe201188")
+			(tstamps "f0247f09-1cae-3bdd-aff4-abf6ba0a0193")
 			(units
 				(unit
 					(name "A")
@@ -41280,7 +41280,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "c647c66d-f43c-cabc-14ad-b1d600c7a779")
+			(tstamps "c6529feb-d99a-d42c-0400-9f234339eac0")
 			(units
 				(unit
 					(name "A")
@@ -42355,7 +42355,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "63b27b49-8923-5d79-6025-919fa78781ee")
+			(tstamps "ba71eb39-ad99-35dd-9891-77cd568aa7e4")
 			(units
 				(unit
 					(name "A")
@@ -42841,7 +42841,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "82de816a-7e7e-e14f-7855-bec2d160bfff")
+			(tstamps "764f8a64-83e9-0a7b-b3d9-b6a7d8223a69")
 			(units
 				(unit
 					(name "A")
@@ -43273,7 +43273,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "6b9f556c-cb7f-b81e-b731-4c4371511fc3")
+			(tstamps "5dd7947c-692c-3225-50cf-45b801548759")
 			(units
 				(unit
 					(name "A")
@@ -43705,7 +43705,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "e9a5295c-c3f9-1c20-0472-cafc2d3f3192")
+			(tstamps "51b515b4-4af1-93b5-2a09-8ac35532d59c")
 			(units
 				(unit
 					(name "A")
@@ -44191,7 +44191,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "9dea3771-0c8d-a196-20cc-085ba43089b1")
+			(tstamps "4385afee-9ce7-7274-d62a-206e66755cd1")
 			(units
 				(unit
 					(name "A")
@@ -44623,7 +44623,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "2d8fcb0b-5599-ef68-0b1b-04d7245d88c1")
+			(tstamps "bb358e70-db41-901d-6977-30947e74c62a")
 			(units
 				(unit
 					(name "A")
@@ -45018,7 +45018,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "77f1fd64-a0db-b3c9-898e-4d8b4d30fc53" "4192edb6-9ec6-81db-3b2f-83621130eff0"
+			(tstamps "4192edb6-9ec6-81db-3b2f-83621130eff0" "77f1fd64-a0db-b3c9-898e-4d8b4d30fc53"
 				"1d47a513-f645-f4db-e399-6e63a6b4fa09"
 			)
 			(units

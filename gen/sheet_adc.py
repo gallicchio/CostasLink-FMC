@@ -36,7 +36,7 @@ def draw(c):
             J(xc, q2[1])
             W(t, (xc, q[1]))
             W(bb, (xc, q2[1]))
-    note(27.94, 109.22, "200 ohm in each leg and 124 ohm to ground: the arm's middle of 2.4 V becomes the converter's 0.9 V. The 1.5 pF across each pair ends the "
+    note(27.94, 109.22, "200 ohm in each leg and 124 ohm to ground: the arm's middle of 2.4 V becomes the converter's 0.9 V. The converter's own 6 pF at each pin and the 1.5 pF across each pair end the "
          "band near 200 MHz.\n- I enters turned over, its + leg on VIN-B, so that no pair crosses another on the board. The FPGA turns it back.", cols=74)
     why(27.94, 139.24, "WHY RESISTORS AND NOT AN AMPLIFIER\nThe signal is large enough, and 324 ohm a leg hardly loads the arm, so what the comparators see does not change when "
         "somebody looks. The board needs one kind of part less.", cols=74)
@@ -64,7 +64,7 @@ def draw(c):
     decouple(osc, ["VDD"], ["C690"], side=+1)
     finish(osc)
     note(27.94, 205.74, "An 80 MHz oscillator, 1.8 V CMOS, into CLK+ through 100 nF. CLK- rests at AC ground.", cols=70)
-    why(27.94, 221.24, "WHY A CLOCK THAT NOTHING ELSE KNOWS\nIt runs free, so each message is sampled at other moments. The FPGA notes how long after the message each sample came; many messages "
+    why(27.94, 221.24, "WHY A CLOCK THAT NOTHING ELSE KNOWS\nIt runs free, so each message is sampled at other moments. The FPGA can note how long after the message each sample came; many messages "
         "together then draw the edge far finer than 12.5 ns, the step between two samples.", cols=70)
     q = xy(u, "CLK-")
     e = ser("C692", q[0], q[1], dx=-1, lead=2 * G, text="below")

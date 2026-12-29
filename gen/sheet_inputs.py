@@ -56,7 +56,7 @@ def threshold(amp, unit, y_out, x_out, r_in, r_div, c_div, r_f, c_f, x_port):
     nf = (k[0] + 4 * G, k[1])
     W(k, nf)
     down(c_f, k[0] + 2 * G, k[1])
-    tag(no[0] + G, no[1], netof(amp, "1" if unit == 1 else "7"), size=0.7)
+    tag(m_[0] + G, m_[1] - 4 * G, netof(amp, "1" if unit == 1 else "7"), size=0.7)            # on the way back: the way on has its resistor
     return nf
 
 
@@ -82,7 +82,7 @@ def tile(b, n, x0, ym, amp, unit, pins_out=True):
     n1 = (pj[0] + 4 * G, ym)
     W(pj, n1)
     e = ser("R%d" % b, n1[0], ym, lead=0.0)
-    tag(pj[0] + 2 * G, ym, n + "_JACK", size=0.8)
+    tag(pj[0] + G, ym, n + "_JACK", size=0.8)
     # the tap; the second 24.9 ohm down to the foot
     xt = e[0] + 3 * G
     W(e, (xt, ym))
@@ -100,8 +100,8 @@ def tile(b, n, x0, ym, amp, unit, pins_out=True):
     W(sq, (sq[0], sq[1] + G))
     gnd(sq[0], sq[1] + G)
     # 100 ohm, the clamp, into IN-
-    k = ser("R%d" % (b + 2), xt, ym, lead=2 * G)
-    tag(xt + G, ym, n + "_TAP", size=0.8)
+    k = ser("R%d" % (b + 2), xt, ym, lead=3 * G)
+    tag(xt + 0.5 * G, ym, n + "_TAP", size=0.8)
     cl = chip("D%d" % b, k[0] + 9 * G, ym + 4 * G, pin="K/A")      # (right of the foot: its -2.5 V end clears it)
     W(k, (k[0] + 12 * G, ym))
     W((k[0] + 9 * G, ym), xy(cl, "K/A"))
@@ -117,7 +117,7 @@ def tile(b, n, x0, ym, amp, unit, pins_out=True):
     W(nf, (nf[0], ip[1]))
     tag(nf[0], nf[1], n + "_TH_F", up=False, size=0.7)
     # the hysteresis: 100 ohm from the threshold's 100 nF into IN+, 3k3 from OUT+ back to IN+ (gen/blocks2.py)
-    e = ser("R%d" % (b + 7), nf[0], ip[1], lead=G, text="above")
+    e = ser("R%d" % (b + 7), nf[0], ip[1], lead=G, text="above", ref_at=(nf[0] + G + 3.81, ip[1] - 3.1), val_at=(nf[0] + G + 3.81, ip[1] - 2.7))      # under the line to IN-
     W(e, ip)
     xr = e[0] + G
     rb = down("R%d" % (b + 8), xr, ip[1], drop=G, text="left", end=False)
@@ -152,8 +152,8 @@ def link(a, b, x, y):
     """The switch that joins inputs a and b into one LVDS input: two FETs back to back, sources joined, the gates on
     one line from the expander with 4.7 k to ground."""
     x0 = 1000 + 10 * a
-    qa = chip("Q%d" % (x0 + 1), x, y, pin="D")
-    qb = chip("Q%d" % (x0 + 2), x + 12 * G, y, pin="D", mirror="y")
+    qa = chip("Q%d" % (x0 + 1), x, y, pin="D", words="right")
+    qb = chip("Q%d" % (x0 + 2), x + 12 * G, y, pin="D", mirror="y", words="left")
     da, db = xy(qa, "D"), xy(qb, "D")
     for d_, nn in ((da, "IN%d_X" % a), (db, "IN%d_X" % b)):
         W(d_, (d_[0], d_[1] - 2 * G))
@@ -209,8 +209,8 @@ def draw(c):
     x1, x2, x3 = XF + 5.08, XF + 139.7, XF + 274.32
     note(x1, yb + 15.24, "Two resistors of 24.9 ohm end the cable with 50 ohm and halve the signal at their middle. From there it goes through 100 ohm, past a clamp to +-2.5 V, "
          "into a TLV3801: 0.225 ns later its LVDS output tells the FPGA.", cols=72)
-    why(x1, yb + 36.0, "WHY A COMPARATOR AND NOT A LOGIC GATE\nA gate has one threshold, and it drifts. Here software sets it, from -2 to +4 V at the jack: for TTL, for the negative pulses of NIM, for a detector's "
-        "tenth of a volt. Set at the middle of the edge, a taller or smaller pulse hardly moves the time.", cols=72)
+    why(x1, yb + 36.0, "WHY A COMPARATOR AND NOT A LOGIC GATE\nA gate has one threshold, and it drifts. Here software sets it, from -1.7 to +3.9 V at the jack: for TTL, for the negative pulses of NIM, for a detector's "
+        "tenth of a volt. Set at the middle of the edge, where it is steepest, noise moves the time least. A taller pulse still comes a little early.", cols=72)
     why(x1, yb + 64.0, "WHY +2.5 AND -2.5 V\nNIM pulses go below ground. On these two supplies they are inside the comparator's range. Both stay off until the FPGA's bank has its supply, so "
         "nothing drives a chip that sleeps.", cols=72)
     why(x2, yb + 15.24, "WHY THE 50 ohm CAN BE SWITCHED\nWith the FET on, the cable ends in 50 ohm; so it wakes. With it off, 1 nF stands in its place: an edge still meets 50 ohm, for 50 ns, but a steady level "
@@ -218,7 +218,7 @@ def draw(c):
     why(x2, yb + 42.0, "WHY 3.3 kohm FROM THE OUTPUT BACK TO THE THRESHOLD\nOnce the comparator has turned over, its threshold steps back by 10 mV (20 mV at the jack). A slow or noisy edge is then counted once.", cols=72)
     why(x2, yb + 64.0, "WHY THE THRESHOLD GOES THROUGH A BUFFER\nThe DAC gives 0 to 5 V. 10 and 15 kohm shift that to -1.0 to +2.0 V, but are too weak to hold it still while the signal kicks. The OPA2388 "
         "holds it, and 100 nF at the pin keeps it quiet.", cols=72)
-    warn(x3, yb + 15.24, "-2 TO +5 V AT A JACK, AND NO MORE\nThat is with 50 ohm switched on. With it off: -1 to +2.5 V.\nKeep the signal within 3 V of its threshold.", cols=70)
+    warn(x3, yb + 15.24, "-2 TO +5 V AT A JACK, AND NO MORE\nThat is with 50 ohm switched on. With it off: -1 to +2.5 V.\nKeep the signal within 3 V of its threshold, with the 50 ohm off within 1.5 V.", cols=70)
     note(x3, yb + 36.0, "Two resistors and not one: each may be an ordinary part of 0.4 W. 5 V held at the jack puts 0.25 W into each, and half the voltage is all that the comparator may see.", cols=70)
     note(x3, yb + 57.0, "REF IN, on the clocks sheet, is this circuit once more, with the whole voltage at the comparator: +2.5 V at most there.", cols=70)
-    sig(X0 + 7.5 * G, Y0 - 13.0, "half the jack's voltage", at=(X0 + 8.5 * G, Y0), cols=30)
+    sig(X0 + 7.5 * G, Y0 - 14.2, "half the jack's voltage", at=(X0 + 8.5 * G, Y0), cols=30)

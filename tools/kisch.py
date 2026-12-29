@@ -396,6 +396,7 @@ class Sch:
         self._n = 0
         self.W, self.H = paper if isinstance(paper, tuple) else PAPER[paper]        # (width, height) in mm: a page of our own (KiCad: "User")
         self.texts = []            # (x0, y0, x1, y1, what) for overlap checks
+        self.part_texts = []       # those of them that are a part's name or value: no wire may run through one (gen/sch.py done)
         self.pinpts = []
         self.lcsc = {}            # ref -> LCSC code, for the BOM           # (x, y, ref, pin, is_power) every placed pin, for the touch check
         self.labelpts = []         # (x, y, name, kind) every label anchor, for the net check
@@ -628,10 +629,12 @@ class Sch:
             w = text_w(ref, fsize)
             rx = _x0(ref_at[0], w)
             self.texts.append((rx, ref_at[1] - fsize * 1.4, rx + w, ref_at[1], ref))
+            self.part_texts.append(self.texts[-1])
         if not hide_value and value:
             w = text_w(value, fsize)
             vx = _x0(val_at[0], w)
             self.texts.append((vx, val_at[1], vx + w, val_at[1] + fsize * 1.4, value))
+            self.part_texts.append(self.texts[-1])
         pintxt = "".join('\t\t(pin %s (uuid %s))\n' % (q(p["num"]), q(self._u("pin", ref, p["num"], p["unit"])))
                          for p in pins)
         mir = " (mirror %s)" % mirror if mirror else ""

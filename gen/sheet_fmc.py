@@ -159,8 +159,8 @@ def draw(c):
     why(xn, 276.86, "WHY THE CARRIER READS IT FIRST\nVADJ feeds the FPGA's pins and is the carrier's to choose. A ZCU102 asks the card what it wants before it switches VADJ on. If the "
         "EEPROM is blank it gives 0 V, and the radio stays dark.", cols=50)
     why(xn, 309.88, "WHY ON 3P3VAUX\nThis small supply is there whenever the carrier has power. The card can be read, and mended, while the rest of it sleeps.", cols=50)
-    why(27.94, 327.66, "WHY 100 ohm IN GA0 AND GA1\nThe EEPROM and the carrier may wake at different times. The resistors keep the current small if one drives the "
-        "other's sleeping pin.", cols=46)
+    why(27.94, 327.66, "WHY 100 ohm IN GA0 AND GA1\nThe EEPROM and the carrier may wake at different times. The resistors limit the current if the carrier drives these "
+        "pins while the EEPROM has no supply.", cols=46)
 
     # ---- the three resistors ------------------------------------------------------------------------------------------------
     for k, (ref, s) in enumerate((
@@ -175,8 +175,8 @@ def draw(c):
     # ---- why the pins are where they are ---------------------------------------------------------------------------------------
     x1, x2 = 355.6, 464.82
     why(x1, 229.87, "WHY TWO GROUPS OF FAST LINES\nAn FPGA's pins stand in banks. A path right across a chip can cost 3.5 to 4 ns (measured on a Zynq), a third of the whole way from jack to jack. So "
-        "what must be quick together stays together: the comparators and OUT0 to OUT3 on LA00 to LA16, IN0, IN1 and the transmit drive on LA17 to LA29. Each group is one bank of the FPGA; only "
-        "slot J4 of a ZCU102 spreads the second over three.", cols=54)
+        "what must be quick together stays together: the comparators and OUT0 to OUT3 on LA00 to LA16, IN0, IN1 and the transmit drive on LA17 to LA29. Each group is one bank of the FPGA (only "
+        "slot J4 of a ZCU102 spreads the second over three). Radio in to radio out goes from one to the other: they are neighbours, 0.1 to 0.4 ns apart.", cols=54)
     why(x1, 273.05, "WHY THE COMPARATORS IN THIS ORDER\nTheir nine pairs take nine places in a row along the connector, in the order in which the comparators stand on the board. No pair has "
         "to cross another.", cols=54)
     note(x1, 292.1, "JTAG GOES ROUND\nNo chip here has JTAG, so the way in (TDI) is joined to the way out (TDO). Otherwise the carrier's own chain of chips would end at this card.", cols=54)

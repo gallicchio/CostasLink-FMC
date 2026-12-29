@@ -149,11 +149,11 @@ def references(x0, y0):
     xn, yn = x0 + 5.08, y0 + 19.05
     note(xn, yn, "THE FOUR SOURCES\n"
          "- TCXO: 25 MHz of the card's own, held steady against heat.\n"
-         "- REF IN: a standard from outside, 10 to 125 MHz.\n"
+         "- REF IN: a standard from outside, 10 or 25 MHz.\n"
          "- VCXO: 25 MHz that the carrier loop steers after the other station.\n"
          "- 125 MHz: half of the station clock, the clock that stamps the times.", cols=50)
     why(xn, yn + 43.18, "WHY GATES AND NOT ANALOG SWITCHES\nA synthesizer multiplies its reference by 210 to 232, and with it whatever leaks in from another one: 46 dB louder. "
-        "A gate drives its output from its own supply and lets nothing back. And a source that nobody uses is stopped where it is made.", cols=50)
+        "A gate drives its output from its own supply and lets nothing back. The 125 MHz and the VCXO's copy are also stopped at their source while nobody uses them.", cols=50)
     why(xn, yn + 83.82, "WHY 125 MHz AND NOT THE STATION CLOCK'S 250\nA MAX2871 takes 210 MHz at most. It divides 125 by 5; the carriers 5.25 and 5.75 GHz are "
         "210 and 230 times that 25 MHz.", cols=50)
     why(xn, yn + 119.38, "WHY A TREE FOR EACH\nREF OUT can show a clock that the transmitter does not use: the VCXO, say, on its way to a counter.", cols=50)
@@ -241,7 +241,7 @@ def transmit_receive(x0, y0, xt):
     why(xn, yn, "WHY TX_ON ALONE IS NOT ENOUGH\nThe FPGA's TX_ON counts only while software has set TR_ARM, over I2C. TR_ARM rests low: an FPGA that is empty, or "
         "loaded for an older card, cannot transmit by accident.", cols=56)
     why(xn, yn + 27.94, "WHY THE MUTE DOES NOT FOLLOW TX_ON\nSwitching the modulator off and on pushes the transmit synthesizer by some 0.01 ppm (measured on rev A). So the FPGA may "
-        "choose in each pause: mute (84 dB down), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
+        "choose in each pause: mute (the message 84 dB down, the leaking carrier some 53), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
     why(xn, yn + 60.96, "WHY AN OPEN DRAIN FOR THE MUTE\nHigh is mute. The resistor goes to the modulator's own 5 V, so it stays mute also while the 3.3 V logic has no supply.", cols=56)
     warn(xn, yn + 86.36, "NO MORE THAN +27 dBm INTO THE TX SIDE\nWhile it is off, its 50 ohm inside the chip takes the power: 27 dBm at 85 C, 24 dBm at 105 C. "
          "The card's own TX jack gives +20 dBm.", cols=56)
@@ -430,7 +430,7 @@ def tone(x0, y0, xt, ant, xmon, ymon):
         "the buffer looks into 50 ohm.", cols=58)
     sig(comb[0] - 8.0, ytn - 24.0, "-27 dBm at 5.25 GHz,\n-29 dBm at 5.75 GHz\n(computed)", at=comb, cols=26)
     sig(pad[0] - 4.0, ytn - 24.0, "25 dB less", at=pad, cols=24)
-    sig(inj[0] - 32.0, yq + 3.81, "To R801 at the receiver. There: -84 and -85 dBm, beside a noise of -88 (computed)", at=inj, cols=32)
+    sig(inj[0] - 32.0, yq + 3.81, "To R801 at the receiver. There: -84 and -85 dBm, beside a noise of -88 in 200 MHz (computed)", at=inj, cols=32)
     return mon
 
 
@@ -518,7 +518,7 @@ def monitor(x0, y0, tap, xmon):
     ya, yb = y0 + 121.92, y0 + 167.64
     note(c1, ya, "LTC5510, a mixer: it multiplies two waves.\n"
          "- LO: what leaves the ANT jack, some 21 dB down through 499 ohm.\n- IN: the 250 MHz comb that also makes the receiver's tone.\n"
-         "- Both hold our carrier's frequency. Their product is a steady voltage that turns with the phase between them: the transmitter's delay.", cols=50)
+         "- Both hold our carrier's frequency when the transmitter counts from the 125 MHz, at 5.25 or 5.75 GHz. Their product is a steady voltage that turns with the phase between them: the transmitter's delay.", cols=50)
     warn(c1, yb, "WHAT ONLY THE BENCH CAN SAY\nThe outputs stand at 2.5 V; the data sheet specifies the mixer from 3.1 V. The pilots bring -8.8 dBm to LO at the usual setting (computed); the sheet asks for -6.", cols=50)
     why(c2, ya, "WHY PILOTS\nA message points in all directions, and its products add up to nothing. So the FPGA mixes in pilots: for 10 ms all of them towards +I, then -I, +Q, -Q. +I less -I is also free "
         "of the mixer's own offset.", cols=48)
@@ -608,8 +608,8 @@ def watches(x0, y0):
          "- 330 and 49.9 ohm: somebody may hold IN4 at -5 V; then no more than 5 mA goes into the switch.\n"
          "- OUT0 swings to 5 V, so its switch stands on the 5 V supply and its control is a 5 V line: an open drain and 1 kohm.", cols=80)
     warn(xn, y0 + 106.68, "CLK OR PPS, NOT BOTH; AND NOTHING PLUGGED INTO IN2 OR IN4 MEANWHILE\nAn input hears its own jack and the watch together.", cols=80)
-    sig(tap4[0] - 14.0, p[1] + 16.0, "About 0.2 V at a pulse: set IN4's threshold there", at=tap4, cols=24)
-    sig(tap2[0] - 14.0, b[1] + 16.0, "0.17 V: set IN2's threshold there", at=tap2, cols=20)
+    sig(tap4[0] - 14.0, p[1] + 16.0, "0.18 V high with CLK OUT open, half of that with 50 ohm on it: set IN4's threshold in between", at=tap4, cols=24)
+    sig(tap2[0] - 14.0, b[1] + 16.0, "0.17 V high: set IN2's threshold at half of it", at=tap2, cols=20)
 
 
 # ---- 6: the expanders and the thermometers -----------------------------------------------------------------------------------------------------------

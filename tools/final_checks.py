@@ -190,7 +190,7 @@ def main():
         # every part that fits its pads turned round has a pin-1 (cathode) mark left on the silkscreen, nothing printed
         # over it (2026-11-27: 67 of 80 library marks had a reference designator across them)
         step("which way round each part goes, on the silkscreen", [sys.executable, "tools/silk_marks.py", BI.PCB], tail=8)
-        step("copper in every fiducial, every silkscreen text on the board and uncut, and four planted faults found", [sys.executable, "tools/marks_check.py", BI.PCB, "--planted"], tail=7)
+        step("copper in every fiducial, every silkscreen text on the board and uncut, the right revision and date, and six planted faults found", [sys.executable, "tools/marks_check.py", BI.PCB, "--planted"], tail=7)
         step("rails", [EM, "tools/rail_drop.py", filled], tail=8)
         # the temperatures with the fan the README asks for (2 m/s and more), on the board's own outline (design review
         # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)

@@ -52,7 +52,7 @@ def draw(c):
     why(xn, 172.0, "WHY A REGULATOR OF THEIR OWN\nSix pulses of 0.1 A with edges of a nanosecond shake whatever feeds them. The amplifiers and the DACs, whose quiet decides what a "
         "message is, hang on another one.", cols=94)
     why(xn, 192.0, "WHY A GATE DRIVER AND NOT A LOGIC CHIP\nFrom 3.3 V logic a cable of 50 ohm gets 2 V or less, and many instruments want more. This part was made to switch power "
-        "transistors: 7 A, an edge of 1.25 ns, 5 V, in one small chip.", cols=94)
+        "transistors: 7 A, edges under a nanosecond, 5 V, in one small chip.", cols=94)
     why(xn, 212.0, "WHY 2 ohm IN SERIES AND NOT 50\nWith 50 ohm at both ends of the cable half of the 5 V would be lost. The far end is terminated and sends nothing back, so 4.8 V arrive.", cols=94)
     warn(xn, 232.0, "INTO 50 ohm ONLY, AND NEVER DRIVEN FROM OUTSIDE\nAn open end sends the edge back, and it runs to and fro. Held high into a short, 2.5 A would flow through the 2 ohm.", cols=94)
     hs = []

@@ -234,9 +234,10 @@ def mast_feed(ref, tee, parts, en, text):
     tag(tee[0] - 7 * G, tee[1], netof(ref, "OUT"))
     ei = xy(e, "IN")
     xi = ei[0] - 8 * G
-    W(ei, (xi, ei[1]), (xi, ei[1] - 2 * G))
-    flag(netof(ref, "IN"), xi, ei[1] - 2 * G)
-    down(c_in, ei[0] - 4 * G, ei[1], text="left", drop=G)
+    W(ei, (xi, ei[1]), (xi, ei[1] - 7 * G))
+    flag(netof(ref, "IN"), xi, ei[1] - 7 * G)
+    W((xi, ei[1] - 5 * G), (xi - 4 * G, ei[1] - 5 * G))
+    down(c_in, xi - 4 * G, ei[1] - 5 * G, text="left", drop=0.0)              # above the enable's line
     q = xy(e, "EN/UVLO")
     W(q, (q[0] - 14 * G, q[1]))
     port(q[0] - 14 * G, q[1], en, face="left", shape="input")

@@ -3620,7 +3620,7 @@
 	(text_box "WHY A REGULATOR OF THEIR OWN\nSix pulses of 0.1 A with edges of a nanosecond shake whatever feeds them. The amplifiers and\nthe DACs, whose quiet decides what a message is, hang on another one." (exclude_from_sim no) (at 27.9400 171.4500 0) (size 162.5600 12.7000)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 214 232 255 1)) (effects (font (size 2.00 2.00)) (justify left top)) (uuid "2d11f17d-4d28-166a-9e81-53d1c72e27f1"))
-	(text_box "WHY A GATE DRIVER AND NOT A LOGIC CHIP\nFrom 3.3 V logic a cable of 50 ohm gets 2 V or less, and many instruments want more. This part\nwas made to switch power transistors: 7 A, an edge of 1.25 ns, 5 V, in one small chip." (exclude_from_sim no) (at 27.9400 191.7700 0) (size 167.6400 12.7000)
+	(text_box "WHY A GATE DRIVER AND NOT A LOGIC CHIP\nFrom 3.3 V logic a cable of 50 ohm gets 2 V or less, and many instruments want more. This part\nwas made to switch power transistors: 7 A, edges under a nanosecond, 5 V, in one small chip." (exclude_from_sim no) (at 27.9400 191.7700 0) (size 167.6400 12.7000)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 214 232 255 1)) (effects (font (size 2.00 2.00)) (justify left top)) (uuid "74755bfc-ed92-c6a4-45ec-d6da7a7a6d67"))
 	(text_box "WHY 2 ohm IN SERIES AND NOT 50\nWith 50 ohm at both ends of the cable half of the 5 V would be lost. The far end is terminated\nand sends nothing back, so 4.8 V arrive." (exclude_from_sim no) (at 27.9400 212.0900 0) (size 163.8300 12.7000)

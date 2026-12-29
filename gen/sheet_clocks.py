@@ -248,7 +248,7 @@ def fpga_clock(x, y, k0, k1):
     e = ser("R668", sel[0], ys, dx=-1, lead=4 * G)
     W(e, (e[0] - G, e[1]))
     port(e[0] - G, e[1], "CLK_SEL", face="left", shape="input", size=1.0)
-    tag(sel[0] - 3 * G, ys, "CLK_SEL_B", up=False, size=0.7)
+    tag(sel[0] - 3 * G, ys, "CLK_SEL_B", size=0.7)
     for pin in ("OUTP0", "OUTN0"):
         q = xy(cb, pin)
         W(q, (q[0] + 4 * G, q[1]))
@@ -300,12 +300,12 @@ def say():
     note(103 * G, 47 * G, "REF_SEL low: this one. High: REF IN.", cols=36)
     # where it goes
     note(129 * G, 57 * G, "REF_TX_SRC is what the radio sheet chose: TCXO, REF IN, VCXO, or the station clock's 125 MHz.", cols=35)
-    note(135 * G, 74.5 * G, "REF OUT has a choice of its own. Another card or an instrument can count from the same clock: 3.3 V, 2 V into 50 ohm.", cols=28)
+    note(135 * G, 74.5 * G, "REF OUT has a choice of its own. Another card or an instrument can count from the same clock: 3.3 V, about 1.7 V into 50 ohm.", cols=28)
     # the clock for the FPGA
     a, b, c = 164 * G, 204 * G, 213 * G
     note(a, 25 * G, "U640, a CDCLVD1204: it copies one of two inputs to an LVDS pair, REF_CLK, for the clock pins of the FPGA (three more pairs are not used).\n- CLK_SEL low: the transmitter's "
          "reference.\n- CLK_SEL high: the VCXO, which follows the other station.", cols=46)
-    why(a, 41 * G, "WHY A GATE AT EACH SOURCE (U665, U615)\nThe oscillators' own edges take up to 8 ns. On so slow an edge a few millivolts from a neighbour wire move the crossing, or make "
+    why(a, 41 * G, "WHY A GATE BEFORE EACH LONG LINE (U665, U615)\nAn oscillator's own edge takes 5 to 8 ns. On so slow an edge a few millivolts from a neighbour wire move the crossing, or make "
         "two of one. The gate's edge takes about 1 ns.", cols=46)
     why(b, 25 * G, "WHY LVDS\nTwo wires, 0.35 V between them. What disturbs both alike does not count, and it suits an FPGA bank of 1.8 V, which 3.3 V logic would harm.", cols=46)
     why(b, 37 * G, "WHY 124 ohm AND 68.1 ohm\n68.1 ohm ends the line in about its own resistance, so that nothing comes back. With 124 ohm at the start, 1.06 V are left of 3.3.", cols=46)
@@ -315,7 +315,7 @@ def say():
     sig(171 * G, 59 * G, "1.06 V peak to peak, about VAC_REF", at=(178.5 * G, 70 * G), cols=20)
     # the loop
     x, y = 113 * G, 117 * G
-    note(71 * G, 101 * G, "Y610, a VCXO: a 25 MHz crystal that a voltage pulls by +-50 parts in a million. The receive synthesizer multiplies it by 232: turn the voltage, and the receiver's "
+    note(71 * G, 101 * G, "Y610, a VCXO: a 25 MHz crystal that a voltage pulls by at least +-100 parts in a million. The receive synthesizer multiplies it by 232: turn the voltage, and the receiver's "
          "carrier turns.", cols=38)
     why(x, y + 2 * G, "WHY IT HAS TO FOLLOW\nTwo crystals never agree. One part in a million is 5800 turns a second at 5.8 GHz: every point in the I/Q plane would run in a circle. The loop turns this "
         "oscillator until they stand still.", cols=54)
@@ -326,7 +326,7 @@ def say():
     sig(10.5 * G, 111 * G, "Q, the phase error", at=(19.2 * G, 124 * G), cols=14)
     why(11 * G, yb, "WHY 1.2 kohm AFTER EACH 100 nF\nThe VCXO adds up frequency into phase; the integrator adds up once more. Two such in a row swing for ever. The resistor lets quick changes, above "
         "1.3 kHz, straight through, and the loop settles.", cols=54)
-    why(62 * G, yb, "WHY 16 BITS (U620, a DAC8551)\nA step of 50 uV moves the carrier by some 10 Hz. With 12 bits it would jump by 170.", cols=44)
+    why(62 * G, yb, "WHY 16 BITS (U620, a DAC8551)\nA step of 50 uV moves the carrier by some 20 Hz. With 12 bits it would jump by 370.", cols=44)
     note(50 * G, 101 * G, "U638 empties the capacitor: with LOOP_HOLD_M high the integrator waits at 2.4 V.", cols=30)
     note(62 * G, 133 * G, "U630, an analog switch.\n- LOOP_SEL low: the DAC steers.\n- High: the integrator.", cols=32)
     note(73 * G, 143 * G, "REF_RX_SRC: the VCXO, or the station's 125 MHz when two stations take turns on one carrier.", cols=36)

@@ -169,8 +169,8 @@ def say_buffer(top):
     note(x1, y, "U1520, an LMK1D1204: one clock in, four copies out, LVDS, equal to 20 ps. It adds 0.05 ps of jitter.\n"
          "- ST_SEL picks the input. Low, as at rest: the Si549.\n- Output 0: the FPGA. Output 1: the three flip-flops. Output 2: the calibration tone. "
          "Output 3 is not used and has its 100 ohm.", cols=38)
-    why(x1, y + 17 * G, "WHY A BUFFER, NOT ONE WIRE TO ALL\nAt every branch of a wire a part of the wave turns back and spoils the edges. Here each receiver has a line of its own, "
-        "with one end.", cols=38)
+    why(x1, y + 17 * G, "WHY A BUFFER, NOT ONE WIRE TO ALL\nAt every branch of a wire a part of the wave turns back and spoils the edges. Here each output has one line with one end. "
+        "The three flip-flops sit along theirs, one after the other.", cols=38)
     why(x1, y + 29 * G, "WHY THE TRANSCEIVERS' CLOCK PINS\nOutput 0 goes to GBTCLK0 on the connector. All 68 general pins are taken; this pair was free, and it is made for a clean clock.", cols=38)
     why(x2, y, "WHY 100 nF IN THE WAY\nLVDS stands at 1.2 V. The receivers want other levels. A capacitor lets the edges through and leaves the level to the receiver.", cols=36)
     why(x2, y + 12 * G, "WHY A VCXO AS SECOND INPUT\nA card built without the Si549 still gives the FPGA a second clock: 25 MHz, the one that follows the received carrier (clocks sheet).", cols=36)
@@ -192,7 +192,7 @@ def say_rows(yd, yc, yp, ye):
     note(x1, y, "U1530, an MC100EP52, a D flip-flop in the fast LVPECL family. At every rising edge of its clock it takes over what is at D. Here D is its own output "
          "upside down: it turns over once a period, and 250 MHz becomes 125.", cols=72)
     why(x1, y + 13 * G, "WHY 125 MHz AND NOT 250\nThe synthesizers take 210 MHz at most as their reference. They divide the 125 by five and compare at 25 MHz, as with the "
-        "card's other references.", cols=72)
+        "card's own two oscillators.", cols=72)
     why(x1 + 62 * G, y, "WHY IT MAY START ON EITHER EDGE\nA divider wakes in one of two states: its output may be early or late by one period of 250 MHz, 4 ns. At 5.25 and 5.75 GHz "
         "that is exactly 21 and 23 turns of the carrier, so the carrier's phase is the same after every start. At 5.8 GHz it would be 23.2 turns, and each start could be off "
         "by a fifth of a turn: 34 ps.", cols=60)
@@ -208,7 +208,7 @@ def say_rows(yd, yc, yp, ye):
     y = yc + 8 * G
     note(x1, y, "A clean clock for other instruments: 10 MHz, 125 MHz or any pattern the FPGA sends on its line OUT4. The FPGA says what comes out, "
          "the 250 MHz says when.", cols=40)
-    why(x1, y + 11 * G, "WHY A FLIP-FLOP AFTER THE FPGA\nAn edge that leaves an FPGA trembles by 5 to 10 ps and drifts with heat and load. The flip-flop only looks which level is "
+    why(x1, y + 11 * G, "WHY A FLIP-FLOP AFTER THE FPGA\nAn edge that leaves an FPGA trembles by some 5 to 10 ps (estimated) and drifts with heat and load. The flip-flop only looks which level is "
         "there and sends it on at its own clock's edge. 0.2 ps are left at the jack (computed).", cols=40)
     why(x2, y, "WHY A GATE FIRST (U1541)\nThe FPGA may send while the station clock has no supply. This gate's input may be driven then, the flip-flop's may not.", cols=40)
     why(x2, y + 13 * G, "WHY THREE RESISTORS (R1544 to R1546)\nThe flip-flop wants the higher of its two data pins at 2.0 V or more. The three bring 0 and 3.3 V to 1.83 and "
@@ -226,7 +226,7 @@ def say_rows(yd, yc, yp, ye):
     note(x1, y, "One pulse a second, whose edge says where the second begins. The FPGA sends it on its line OUT5; the rest is as above.", cols=40)
     note(x1, y + 12 * G, "THE FIRST PULSE COMES LATE\nThe buffer lets its own input clock take over the enable, so that no pulse is ever cut short. With one pulse a second that "
          "takes up to two seconds.", cols=40)
-    note(x2, y, "A SWITCH LOOKS AT BOTH JACKS\nIt can bring either back to input IN4 (radio sheet). The FPGA then stamps what really left the card.", cols=40)
+    note(x2, y, "A SWITCH AT EACH JACK\nEither can bring its jack back to input IN4 (radio sheet). The FPGA then stamps what really left the card.", cols=40)
     warn(x2, y + 12 * G, "NOT ON EVERY CONNECTOR\nThe ZCU102's second connector, J4, has no wires for OUT4 and OUT5: a card there has no CLK OUT and no 1 PPS OUT.", cols=40)
     why(z1, y - 5 * G, "WHY THREE OUTPUTS JOINED\nOne output of 50 ohm puts 1.6 V into a 50 ohm input, too little for many. Three side by side are 20 ohm with their resistors: 2.4 V.", cols=40)
     why(z2, y - 5 * G, "WHY 10 ohm IN EACH\nThe three do not switch at quite the same moment. The resistors limit what one then drives into the others.", cols=40)
@@ -298,7 +298,7 @@ def oscillator(y):
     note(11 * G, y + 15 * G, "Y1510, an Si549: a crystal and a synthesizer in one case, 250 MHz, LVDS. This is the station's time.\n"
          "- The FPGA steers it over two wires (I2C), by a part in 10^10 a step, +-950 parts in a million at most.\n"
          "- OE is high and pad 1 open: that holds both kinds of this part on, for one has its enable on pad 1 and the other on pad 2.", cols=40)
-    why(11 * G, y + 31 * G, "WHY 100 ohm (R1510)\nIt slows the edges of the bus: at the connector this pin is beside the fast ADC's clock.", cols=40)
+    why(11 * G, y + 31 * G, "WHY 100 ohm (R1510)\nIt damps the ringing at the far end of a wire some 160 mm long. The FPGA must send slow edges: at the connector this pin is beside the fast ADC's clock.", cols=40)
     note(42 * G, y + 15 * G, "U1501, a PCA9306, joins the FPGA's bus (VADJ, 1.8 to 2.5 V) to the oscillator's (3.3 V). With one supply off it is open.", cols=40)
     why(42 * G, y + 25 * G, "WHY TWO FPGA PINS JUST FOR THIS\nThe card's other bus, for lamps and switches, goes through a processor and is late by a different time at each use. "
         "A clock is steered well only if its steps come on time.", cols=40)
@@ -493,4 +493,4 @@ def supplies(x, top):
          "- ST_EN turns both on; PG_ST is high when both are up.", cols=40)
     why(x + 14 * G, y + 11 * G, "WHY A SUPPLY OF ITS OWN\nAn edge moves when its chip's supply moves. The switcher's ripple and the other chips' currents stay outside.", cols=40)
     why(x + 49 * G, y, "WHY A SECOND ONE FOR THE JACKS\n125 MHz into 50 ohm is 33 mA on and off. The flip-flops, which make the edges, should not feel it.", cols=40)
-    warn(x + 49 * G, y + 11 * G, "3.57 V OR MORE AT C1500\nmeasured with everything on. Below 3.54 V the regulator lets the switcher's ripple through.", cols=40)
+    warn(x + 49 * G, y + 11 * G, "3.57 V OR MORE AT C1500\nthe regulator's input: to be checked with everything on. Below 3.54 V it may let the switcher's ripple through.", cols=40)

@@ -59,17 +59,17 @@ def drive(mod):
         tag(xn + 6 * G, dst, netof("U740", pin), size=0.9)
     yb = 274.32
     note(27.94, yb, "FOUR PAIRS AN AXIS, ADDED BY RESISTORS\nThe FPGA sends each of I and Q as four LVDS pairs. The four + legs meet through "
-         "68 ohm each, and so do the four - legs. As one pair after the other turns over, the two nodes move in five equal steps, in opposite "
+         "68 ohm each, and so do the four - legs. As one pair after the other turns over, the two nodes move through five equally spaced levels, in opposite "
          "directions.\n- The 68 ohm are arrays of four: RN700, RN701, RN720, RN721.\n"
-         "- The 909 ohm bring a small voltage from the trim DAC, 46 uV a step: it moves the idle point and nulls the carrier that leaks through.", cols=64)
+         "- The 909 ohm bring a small voltage from the trim DAC, 95 uV a step: it moves the idle point and nulls the carrier that leaks through.", cols=64)
     why(27.94, yb + 35.0, "WHY PAIRS, AND ALL OF THEM ALWAYS ON\nThe source then has one resistance at every level, so the steps are equal; the middle of the pair stands "
         "still while its legs move; and no change passes through a level outside its two ends, however the pairs are skewed.", cols=64)
     why(147.32, yb, "WHY NO DAC\nA fast converter takes its data on a clock and answers some clocks later. Here a changed word is at the modulator 1.3 ns after it leaves "
         "the connector. The price is few levels: five an axis, a grid of 5 x 5.", cols=64)
     why(147.32, yb + 21.0, "WHY 68 ohm IN EACH LEG\nWhen three pairs pull up and one pulls down, that one would carry 12 to 21 mA for as long as the level stands. With "
-        "68 ohm it is 5 mA.", cols=64)
-    why(147.32, yb + 40.0, "WHY 174 ohm OVER 124 ohm\nLVDS stands about 1.2 V above ground; the modulator wants 0.5 V. This divider gives just that, with no amplifier to wait for.", cols=64)
-    sig(rows[0][0] - 22 * G, rows[0][1] - 17 * G, "0.35 to 0.57 V; five steps of 0.11 V between the legs", at=(rows[0][0] - 9 * G, rows[0][1]), cols=22)
+        "68 ohm it is 5 to 7 mA.", cols=64)
+    why(147.32, yb + 39.0, "WHY 174 ohm OVER 124 ohm\nLVDS stands about 1.2 V above ground; the modulator wants 0.5 V. This divider gives just that, with no amplifier to wait for.", cols=64)
+    sig(rows[0][0] - 22 * G, rows[0][1] - 17 * G, "0.35 to 0.57 V; five levels, 0.11 V apart between the legs", at=(rows[0][0] - 9 * G, rows[0][1]), cols=22)
 
 
 def tx_inhibit(mod):
@@ -84,7 +84,7 @@ def tx_inhibit(mod):
     finish(u)
     note(486.41, 365.76, "SN74LVC1G06, an inverter with an open-drain output. OUT_INH high holds the drivers of OUT0 to OUT3 off; it falls when software sets "
          "OUT_EN on the expander.", cols=56)
-    why(486.41, 385.0, "WHY AN OPEN DRAIN, PULLED TO THE DRIVERS' OWN 5 V\nWith no supply, no program, or a broken line the outputs are off: a trigger that fires "
+    why(486.41, 385.0, "WHY AN OPEN DRAIN, PULLED UP TO 5 V\nWith no supply for the logic, no program, or a broken line the outputs are off: a trigger that fires "
         "a Pockels cell must not fire at power-up.", cols=56)
 
 
@@ -99,7 +99,7 @@ def draw(c):
     section(22.86, 347.98, 342.9, 193.04, "THE CARRIER", "25 MHz x 232 = 5.8 GHz")
     section(368.3, 347.98, 254.0, 76.2, "THE TRIGGER OUTPUTS WAIT TO BE ASKED", "")
     # ---- the modulator --------------------------------------------------------------------------------------------
-    mod = chip("U740", 279.4, 172.72, pin="IBBP")
+    mod = chip("U740", 279.4, 172.72, pin="IBBP", words="top")
     decouple(mod, ["VPS1", "VPS2"], ["C740", "C741", "C742", "C743", "C744"], side=+1, rise=4 * G, first=3 * G)
     grounds(mod, ["2", "5", "8", "11", "12", "14", "17", "19", "20", "23", "25"])
     drive(mod)
@@ -114,9 +114,9 @@ def draw(c):
         "MAX2871, a frequency synthesizer, 23.5 MHz to 6 GHz: an oscillator inside, locked to a multiple of 25 MHz.\n"
         "- RFOUTA is an open-collector pair: 27 nH to the rail at each pin, 1.5 pF on to the modulator. RFOUTB is off.\n"
         "- CE and RFOUT_EN pulled up: it is on, and is set over SPI.")
-    why(287.02, 398.78, "WHY A SYNTHESIZER OF ITS OWN\nIts 25 MHz come from the board's fixed oscillator or from REF IN, never from the one that the receiver's carrier loop "
+    why(287.02, 398.78, "WHY A SYNTHESIZER OF ITS OWN\nAt rest its 25 MHz come from the board's fixed oscillator, not from the one that the receiver's carrier loop "
         "steers. What we send then does not follow what we hear, and the two directions may use two frequencies at once.", cols=38)
-    why(287.02, 436.88, "WHY 25 MHz AT THE PHASE DETECTOR\nThe higher it is, the smaller the multiple, 232 here, and the less noise of the reference comes out multiplied. "
+    why(287.02, 436.88, "WHY 25 MHz AT THE PHASE DETECTOR\nThe higher it is, the smaller the multiple, 232 here, and the less of the detector's own noise comes out multiplied. "
         "The loop is 80 kHz wide: inside it the carrier is as good as the reference, outside as the chip's own oscillator.", cols=38)
     why(287.02, 482.6, "WHY THE TWO LO WIRES ARE EQUAL\nThe modulator makes its quarter turn from both. They are laid equal to 0.03 mm.", cols=38)
     xu, xl = loip[0] - 4 * G, loip[0] - 2 * G
@@ -129,7 +129,7 @@ def draw(c):
          "amplitude and phase are then the point (I, Q).\n- DSOP high turns the output off, in 100 ns: the mute, from the radio sheet.", cols=42)
     why(268.0, 104.14, "WHY STRAIGHT UP TO 5.8 GHz\nOne mixer and no second frequency: no image to filter away, and a filter would cost time. What leaks of the carrier "
         "is trimmed out at the baseband pins.", cols=48)
-    why(279.4, 315.0, "WHY THE -05 VERSION\nIts inputs stand at 0.5 V, which a divider gives from LVDS. The other versions want 1.5 V.", cols=42)
+    why(279.4, 315.0, "WHY THE -05 VERSION\nIts inputs stand at 0.5 V, which a divider gives from LVDS. The other version wants 1.5 V.", cols=42)
 
     # ---- the RF chain ----------------------------------------------------------------------------------------------------
     rf = xy(mod, "RFOUT")
@@ -162,7 +162,7 @@ def draw(c):
     down("L761", c2[0] + 2 * G, y)
     tag(c2[0] + 4 * G, y, "TX_D_IN", up=False)
     u1, o1 = gain_block("U760", n2, 3 * G, "L760", "R760", ["C760", "C761"], ["C762"],
-                        "PMA3-83LN+, a gain block, 0.4 to 8 GHz, 50 ohm in and out: 20 dB. Its output pin is also its "
+                        "PMA3-83LN+, a gain block, 0.5 to 8 GHz, 50 ohm in and out: 20 dB. Its output pin is also its "
                         "supply pin: 5.5 V comes in through the choke.")
     # the PA
     c3 = ser("C763", o1[0], y, lead=6 * G)
@@ -176,7 +176,7 @@ def draw(c):
                         "- R771 and R772 set its current at Iadj.\n"
                         "- C774 tunes its input at 5.8 GHz; C775 is a place, not fitted.", skip=("Iadj",))
     why(456.0, yb + 25.0, "WHY SO STRONG AN AMPLIFIER\nIt can give +26 dBm and sends at most +20. An amplifier near its limit squeezes the outer points of the grid towards the middle; "
-        "with 6 dB of room the corners stand true to 1 %.", cols=40)
+        "with 4 to 6 dB of room the corners fall short by a few percent at most (computed).", cols=40)
     why(541.02, yb + 32.0, "WHY NO FILTER BEHIND IT\nIt would round the edge and hold it back. Outdoors, under a licence, harmonics are cut by one at the jack.", cols=40)
     q = xy(pa, "Iadj")
     nb = (q[0], q[1] + 5 * G)                                 # below the PA's ground: its name reads clear of it
@@ -221,8 +221,8 @@ def draw(c):
     note(ov[0] + 14 * G, 312.42, "OV_MAST: both antenna feeds lock out when the DC jack is above 17.2 V (402 kohm over 30.1 kohm).", cols=36)
     warn(820.42, 193.04, "+20 dBm AT TX, UP TO 15 V WITH THE FEED ON\nPut an attenuator before an instrument, and a DC block when the feed may be on. Never feed DC in.", cols=48)
     why(820.42, 219.0, "WHY 1.5 pF IN SERIES\nIt keeps the feed's DC from the amplifier, and with the coil beside it tunes out what the pads and the jack do to the line.", cols=48)
-    why(820.42, 244.0, "WHY A COIL OF 6.8 nH, THEN ONE OF 1 uH\nThe first is 250 ohm at 5.8 GHz: the line hardly sees the feed. The second blocks lower frequencies. One large coil would "
-        "resonate inside the band.", cols=48)
+    why(820.42, 244.0, "WHY A COIL OF 6.8 nH, THEN ONE OF 1 uH\nThe first is 250 ohm at 5.8 GHz: the line hardly sees the feed. The second blocks lower frequencies. One large coil "
+        "alone acts as a small capacitor at 5.8 GHz and lets the wave through.", cols=48)
     pj = jack("J1300", n_ant[0] + 8 * G, y, face="left")
     W(n_ant, pj)
     # the tap, above the line: 1 kohm off the output, a DC block, the switch
@@ -252,17 +252,17 @@ def draw(c):
     tag(k1[0] + G, k1[1], "TXDET_IN")
     k2 = ser("C782", r2[0], r2[1], lead=3 * G, text="below")
     tag(r2[0] + G, r2[1], "ST_SW", up=False, size=0.8)
-    W(k2, (k2[0] + 4 * G, k2[1]))
-    port(k2[0] + 4 * G, k2[1], "ST_LINE", face="right", shape="output")
+    W(k2, (k2[0] + G, k2[1]), (k2[0] + G, k2[1] + 2 * G))                    # down, clear of R790
+    port(k2[0] + G, k2[1] + 2 * G, "ST_LINE", face="down", shape="output")
     finish(sw)
-    note(671.83, 143.0, "SKY13370, a two-way RF switch, 0.1 to 6 GHz. V1 and V2 come from the expander; both low, as at rest, leaves the tap open.", cols=46)
+    note(671.83, 143.0, "SKY13370, a two-way RF switch, 0.5 to 6 GHz. V1 and V2 come from the expander: one high, the other low. At rest both are low, a state the data sheet leaves open; the transmitter is off then.", cols=43)
     why(629.92, 62.0, "WHY A TAP OF 1 kohm\nA coupler is long and costs time. 1 kohm beside a 50 ohm line takes a twentieth of the voltage and disturbs nothing.", cols=48)
     why(722.0, 62.0, "WHY A WAY INTO THE OWN RECEIVER\nWith it the card hears itself and times its whole path, with no antenna and no second card.", cols=46)
     log_detector("U790", k1, "R790", "C790", "C791", "R791", ["C792", "C793"],
                  "AD8317, a logarithmic detector, 55 dB of range: the power sent, read by the telemetry ADC. Its output falls by 22 mV for each dB more.",
                  dx_note=58.0, dy_note=-50.0, cols=34)
     sig(a[0] - 6 * G, y - 11 * G, "The corner of the 5 x 5 grid: -3.5 dBm", at=(a[0] + G, y), cols=15)
-    sig(c2[0] - 6 * G, y - 9 * G, "-15 dBm", at=(c2[0] + G, y), cols=16)
+    sig(c2[0] - 6 * G, y - 9 * G, "-19 dBm", at=(c2[0] + G, y), cols=16)
     sig(c3[0] - 3 * G, y - 9 * G, "+2 dBm", at=(c3[0] + G, y), cols=16)
     sig(e[0] + 4 * G, y + 5 * G, "+20 dBm at the peak", at=(e[0] + 6 * G, y), cols=20)
     note(374.65, 431.8, "THE TIME THROUGH THIS SHEET, simulated\n- copper from the connector to the modulator: 0.93 ns\n- resistors and the modulator's inputs: 0.36 ns\n"

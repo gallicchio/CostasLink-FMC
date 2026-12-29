@@ -210,12 +210,12 @@ def expanders_and_leds(x0, y0, xs, xd, so, do, yp):
     xn, yn = x0 + 5.08, y0 + 19.05
     note(xn, yn + 2.54, "TWO TCA6408A, eight lines each: 0x20 sets switches, 0x21 the two antenna feeds, and reads what the card reports.", cols=42)
     why(xn, yn + 45.72, "WHY OVER I2C\nThe pins of the FMC connector are all taken by faster things. What changes once in a while, or only tells how things are, can wait its turn on two shared wires.", cols=42)
-    why(xn, yn + 91.44, "WHY ONE LINE FOR FOUR FAULTS\nThe electronic fuses can only pull FLT_N down (open drain), so they may share it: low says that one of them has tripped. "
-        "The currents that the ADC reads say which.", cols=42)
-    why(xn, yn + 132.08, "WHY A BAR OF THREE LEDS\nOne can turn an antenna and watch the signal grow with no computer at hand. The FPGA sets the bar from the level it reads.", cols=42)
-    why(z[0] + 18 * G, y0 + 24.13, "WHY EVERY LINE HAS A RESISTOR SOMEWHERE\nUntil software speaks all lines are inputs, and a line that nobody drives floats. So each that sets something has its own resistor, at the "
+    why(xn, yn + 91.44, "WHY ONE LINE FOR THREE FAULTS\nThe fuses of the two antenna feeds and of the fan can only pull FLT_N down (open drain), so they may share it: low says that one has tripped. "
+        "The ADC reads the feeds' currents; if both are in order, it was the fan.", cols=42)
+    why(xn, yn + 132.08, "WHY A BAR OF THREE LEDS\nOne can turn an antenna and watch the signal grow with no computer at hand. The FPGA is to set the bar from the level it reads.", cols=42)
+    why(z[0] + 18 * G, y0 + 24.13, "WHY EVERY LINE HAS A RESISTOR SOMEWHERE\nUntil software speaks all lines of these two chips are inputs, and a line that nobody drives floats. So each that sets something has its own resistor, at the "
         "part it leads to: the power amplifier off, the antenna feeds off, each switch at rest.", cols=54)
-    note(status[0] + 27.94, status[1] - 16.51, "THE STATUS LED, FOR THE CARRIER LOOP\n- steady: it holds; dark: no carrier\n- slow blink: it searches; fast: interference", cols=46)
+    note(status[0] + 27.94, status[1] - 16.51, "THE STATUS LED, FOR THE CARRIER LOOP (planned)\n- steady: it holds; dark: no carrier\n- slow blink: it searches; fast: interference", cols=46)
     why(status[0] + 27.94, status[1] + 10.16, "WHY LESS CURRENT FOR THE TWO LOCK LEDS\nThe synthesizer's own pin lights them, and must still read as a high at the expander: 3.3 kohm and 0.4 mA. "
         "The others get 1.3 mA.", cols=46)
     note(xk + 12.7, yk + 20.32, "SN74LVC1G06, an inverter with an open drain. LED_EN high pulls the common line down and the LEDs can light: so after power-up. "

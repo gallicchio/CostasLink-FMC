@@ -377,8 +377,8 @@ def draw(c):
         "jack, the carrier's 12 V carries nothing." % amp("12V_BUS"), cols=54)
     why(147.32, 462.28, "WHY NOT THE CARRIER'S 3.3 V AS WELL\nIt feeds the carrier's own logic and is as noisy as that; the comparators here decide on millivolts. And with "
         "one source there is no moment when half of the card is awake and the other half is not.", cols=54)
-    warn(27.94, 510.54, "THE JACK: 11 TO 15 V, 3 A, CENTRE POSITIVE\nThe carrier alone is enough for first tests, not for everything on. Pulling the plug while the card runs may restart "
-         "it: the bus falls to about 9 V before U200 takes over.", cols=54)
+    warn(27.94, 510.54, "THE JACK: 11 TO 15 V, 3 A, CENTRE POSITIVE\nThe carrier alone is enough for first tests, not for everything on. Pulling the plug while the card runs restarts it: "
+         "before U200 takes over, the bus falls below 8.9 V, where the switchers stop.", cols=54)
     warn(147.32, 510.54, "%.0f W IN A CARD NEED AIR\n2 m/s across it, or 3 m/s along it. A 12 V fan on the card's own header does that." % (t["12V_BUS"]["total"] * 0.012), cols=54)
 
     # ==== the two switchers ============================================================================================
@@ -398,8 +398,8 @@ def draw(c):
         "with the switchers the card takes %.0f W, and most regulators have half a volt left to burn." % (linear, t["12V_BUS"]["total"] * 0.012), cols=46)
     why(365.76, 271.78, "WHY 2.1 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 40 to 60 dB off it. The "
         "loop that steers the carrier (3 kHz) does not see it at all.", cols=46)
-    why(274.32, 304.8, "WHY THE F VERSION: NEVER A PULSE LEFT OUT\nTo save power, most switchers skip pulses at light load. The ripple then comes in bursts, low and wandering in "
-        "frequency, in the middle of the band where the messages are. This one keeps its beat at every load.", cols=46)
+    why(274.32, 304.8, "WHY THE F VERSION: NEVER A PULSE LEFT OUT\nTo save power, most switchers skip pulses at light load. The ripple then comes in bursts, lower and wandering in "
+        "frequency, where bead and capacitor filter less. This one keeps its beat at every load.", cols=46)
     why(365.76, 304.8, "WHY JUST 5.5 AND 3.8 V\nHigher would only make heat, lower would starve the regulators: they need up to 0.24 V more than they give. And the ones for 5 V stand no "
         "more than 5.7 V.", cols=46)
 

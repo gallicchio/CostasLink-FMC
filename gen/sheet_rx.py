@@ -34,12 +34,12 @@ def rf_chain(y):
               "- MAST_RX_EN high closes it. It rests off (100 kohm).\n"
               "- R1352 sets the current limit, C1353 how fast the output rises, C1354 how long an overload may last. FLT_N goes low on a "
               "fault; the two feeds share that line (open drain).")
-    why(27.94, 393.7, "WHY THE CABLE CARRIES THE SUPPLY TOO\nAn amplifier at the dish makes up for the cable before the cable loses anything; behind "
-        "it, the same loss is noise. One coax then carries 5.8 GHz down and DC up, and a bias tee parts them.\n"
+    why(27.94, 393.7, "WHY THE CABLE CARRIES THE SUPPLY TOO\nAn amplifier at the dish makes up for the cable before the cable loses anything; with the amplifier "
+        "after the cable, the same loss adds noise. One coax then carries 5.8 GHz down and DC up, and a bias tee parts them.\n"
         "The tee is two coils in series: at 5.8 GHz 6.8 nH is 250 ohm and the 100 pF behind it a short, so the line hardly sees the feed; "
-        "1 uH blocks what gets past it lower down. One large coil would resonate inside the band.", cols=72)
+        "1 uH blocks what gets past it lower down. One large coil alone would not do: at 5.8 GHz it acts as a small capacitor and lets the wave through.", cols=72)
     why(27.94, 144.78, "WHY 1.5 pF AND 2.7 nH AT THE JACK\nThey are not only a DC block and a guard against static. Together they tune out what the pads and the "
-        "jack do to the line: 2 % of a wave turns back here, where 100 pF and 18 nH (the maker's circuit) returned 10 %. What turns back goes up the "
+        "jack do to the line: 2 % of a wave's power turns back here, where 100 pF and 18 nH (the maker's circuit) returned 10 %. What turns back goes up the "
         "cable and comes down again as an echo.", cols=72)
     # ---- the DC block and the first gain block ----------------------------------------------------------------------------
     a = ser("C1350", n_ant[0], y, lead=4 * G)
@@ -52,7 +52,7 @@ def rf_chain(y):
     W(st, (st[0], st[1] - G))
     port(st[0], st[1] - G, "INJ_LINE", face="up", shape="input", size=1.0)
     u1, o1 = gain_block("U810", n_in, 6 * G, "L810", "R810", ["C810", "C811"], ["C812"],
-                        "PMA3-83LN+, a low-noise gain block, 0.4 to 8 GHz, 50 ohm in and out.\n"
+                        "PMA3-83LN+, a low-noise gain block, 0.5 to 8 GHz, 50 ohm in and out.\n"
                         "- Its output pin is also its supply pin: 5.5 V comes in through the choke.\n"
                         "- Pins 1, 3 to 7 and 9 to 12 are not connected inside and are not drawn.")
     # ---- the step attenuator ------------------------------------------------------------------------------------------
@@ -220,13 +220,13 @@ def draw(c):
         port(xy(u, "Vocm")[0], xy(u, "Vocm")[1] + 12 * G, "%s_VOCM" % ax, face="left", size=0.7)
     xn = 650.24
     note(xn, y + 12 * G, "THS4541, a fully differential amplifier, 850 MHz: one for I, one for Q.\n"
-         "- Gain 2: 402 ohm over 200 ohm.\n"
+         "- Gain 1.8: 402 ohm over 222 (200 here, 22 at the demodulator).\n"
          "- Vocm sets the common level of its outputs to VMID, 2.4 V: the middle of what the comparators can take (1.5 to 3.3 V).\n"
          "- PD comes from the comparators' own 3.3 V through 10 kohm: the amplifier is on only while they are, and never drives an input without a "
          "supply.\n- The 2.2 pF across each input pair is a place, not fitted.", cols=56)
     why(xn, y + 32 * G, "WHY 0.5 pF ACROSS 402 ohm\nIt halves the overshoot of an edge and costs 0.1 ns. No more than that: near 750 MHz the amplifier's phase turns "
         "over while its gain levels off, and with 1 pF it would stand 2.5 dB from oscillating.", cols=56)
-    why(xn, y + 42 * G, "WHY 22 ohm AT EACH OUTPUT\nFive comparator inputs hang on a pair, a small capacitor that an amplifier does not like to drive directly.", cols=56)
+    why(xn, y + 42 * G, "WHY 22 ohm AT EACH OUTPUT\nComparator inputs hang on each pair: a small capacitor, which an amplifier does not like to drive directly.", cols=56)
     sig(amps["I"]["armp"][0] - 5 * G, amps["I"]["armp"][1] - 20 * G, "At 1 km: +-0.2 V on each leg, about 2.4 V", at=(amps["I"]["armp"][0] + G, amps["I"]["armp"][1]), cols=18)
 
     # ---- the arms and the nine comparators -----------------------------------------------------------------------------
@@ -251,11 +251,10 @@ def draw(c):
         "A comparator needs 0.2 ns and no clock. The price: the levels must be few and known beforehand.", cols=36)
     why(xw, 190.0, "WHY FOUR THRESHOLDS AN AXIS\nThey cut the plane into 25 windows: a grid of 5 x 5 points, or 3 x 3 with room round each point. Which comparators are on IS the "
         "message; the FPGA only looks it up.", cols=36)
-    why(xw, 255.0, "WHY THIS COMPARATOR\nIts delay changes by 5 ps from a small overdrive to a large one. The usual fast one (TLV3604) changes by 350 ps, and is 0.6 ns slower.", cols=36)
-    why(xw, 310.0, "WHY A NINTH, FOR THE SIGN OF I\nA link that carries plain phase flips needs only that one, and the carrier loop uses it to know which way up the "
-        "signal is.", cols=36)
-    note(xw, 360.0, "THE WAY OUT\nEach answer is a pair of wires, LVDS, 1.25 V +- 0.17 V, straight to a pin of the FMC connector and on to the FPGA. All pairs are laid "
-         "equally long, so that a message's comparators speak at one time.", cols=36)
+    why(xw, 255.0, "WHY THIS COMPARATOR\nIts delay changes by 5 to 15 ps between a signal that just crosses and one that goes far over. The usual fast one (TLV3604) changes by 350 ps, and is 0.6 ns slower.", cols=36)
+    why(xw, 310.0, "WHY A NINTH, FOR THE SIGN OF I\nA link that carries plain phase flips needs only this one: a wave, or the same wave upside down.", cols=36)
+    note(xw, 360.0, "THE WAY OUT\nEach answer is a pair of wires, LVDS, 1.25 V +- 0.17 V, straight to a pin of the FMC connector and on to the FPGA. The two wires of a pair are "
+         "equally long, and the nine pairs arrive within 0.05 ns of each other.", cols=36)
     # the gain blocks' rail: from the 5.5 V switcher through a bead (the bead and its 10 uF are by the gain blocks)
     bead_feed("FB1391", "C1391", 223.52, y - 23 * G)
     for ax, (yc, ups, dns) in cells.items():
@@ -276,9 +275,9 @@ def draw(c):
     # ---- why it is built so, and what stands where on its nodes ----------------------------------------------------------------
     why(201.93, 338.0, "WHY GAIN, LOSS, GAIN\nThe first amplifier sets the noise: 2.0 dB for the whole receiver. What follows it counts little, so the "
         "attenuator stands there and not in front. The second amplifier comes after it, so that a strong signal is turned down before it can overload "
-        "anything. The attenuator is set between messages, never in one.", cols=54)
+        "what follows. The attenuator is set between messages, never in one.", cols=54)
     why(201.93, 383.0, "WHY 1 nF AT THE CHOKES, NOT THE MAKER'S 10 pF\nBoth amplifiers hang on one rail. 10 pF and the strip to the 10 nF would resonate near 800 MHz, and the "
-        "two would hear each other through the rail and might oscillate. With 1 nF there is 20 dB to spare.", cols=54)
+        "two would hear each other through the rail and might oscillate. With 1 nF nothing at the jacks can make them oscillate (computed).", cols=54)
     why(314.96, 338.0, "WHY NO FILTER IN THE LINE\nA filter that keeps a neighbour out also rounds the edge and holds it back, 0.6 to 1.8 ns here. This card is built to "
         "answer fast; where a neighbour is strong, a filter goes in front of RX.", cols=54)
     warn(314.96, 383.0, "NO MORE THAN +16 dBm AT RX, AND ONLY AT FULL ATTENUATION\nIt is the first amplifier's limit. At 0 dB of attenuation the comparators' inputs pass their rating "
@@ -293,4 +292,4 @@ def draw(c):
     sig(334.0, 183.0, "-25 dBm with\n0 dB set", at=(340.36, y), cols=20)
     sig(419.0, 183.0, "-4 dBm", at=(431.8, y), cols=20)
     note(22.86, 477.0, "THE TIME THROUGH THIS SHEET, simulated\n"
-         "- RF, jack to demodulator: 0.89 ns\n- the edge's climb to its threshold: 1.14 ns\n- a comparator: 0.23 ns\n- copper to the connector: 0.92 ns", cols=56)
+         "- RF, jack to demodulator: 0.89 ns\n- the edge's climb to its threshold: 1.14 ns\n- a comparator: 0.23 ns\n- all copper from the demodulator to the connector: 0.92 ns", cols=56)

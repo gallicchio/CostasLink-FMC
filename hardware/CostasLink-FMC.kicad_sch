@@ -2079,10 +2079,10 @@
 		)
 		(uuid "fc7cebb4-96fc-aa3d-99b7-3334ef279c47")
 	)
-	(text_box "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and\nlight runs 30 m in that time. Here nine comparators give the message itself, the FPGA\nlooks it up in a table, and resistors make the reply. Light runs 3.6 m."
+	(text_box "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and\nlight runs 30 m in that time. Here nine comparators give the message itself, the FPGA\nlooks it up in a table, and resistors make the reply. That takes 12 ns: light runs 3.6\nm."
 		(exclude_from_sim no)
 		(at 513.08 20.32 0)
-		(size 167.64 17.78)
+		(size 167.64 21.59)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

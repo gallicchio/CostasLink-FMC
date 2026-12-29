@@ -90,10 +90,11 @@ def main():
     for d in board.GetDrawings():
         if d.GetClass() == "PCB_TEXT" and _re.search(r"\b20\d\d-\d\d-\d\d\b", d.GetText()):
             new = _re.sub(r"\b20\d\d-\d\d-\d\d\b", BI.DATE, d.GetText())
+            new = _re.sub(r"\brev [A-Z]\b", "rev " + BI.REV, new)            # rev C's board grew out of rev B's file, and its back said rev B until 2026-12-29
             if new != d.GetText():
                 d.SetText(new)
                 dated += 1
-    print("post_fixups: %d silkscreen texts dated %s" % (dated, BI.DATE))
+    print("post_fixups: %d silkscreen texts dated %s, rev %s" % (dated, BI.DATE, BI.REV))
     ends = []
     for t in board.GetTracks():
         if t.GetClass() == "PCB_TRACK":

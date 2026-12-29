@@ -3,8 +3,8 @@ CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-29; design date 2026-
 BUY FIRST, before the upload: 2 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
    the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
    buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-29 08:09)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-29 08:09)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-29 08:29)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-29 08:29)
 
 STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
   C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13865

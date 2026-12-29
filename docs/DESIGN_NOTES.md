@@ -221,7 +221,7 @@ opposing the other three would carry 12 to 21 mA for as long as the level is hel
 
 **6.3 The divider and the trims.** From each joined node 174 ohm to the modulator's pin and 124 ohm from the pin to
 ground. A DAC channel through about 900 ohm into each of the four pins adds the offset that puts the idle on +I and
-trims the carrier leak on both axes: 46 uV a step. **The table above leaves the four 909 ohm out** (found 2026-12-24, by the simulated board of
+trims the carrier leak on both axes: 95 uV a step (the program sets the converters to 0 to 5 V; at 2.5 V it was 46). **The table above leaves the four 909 ohm out** (found 2026-12-24, by the simulated board of
 `gateware/bringup/`): the converters wake at 0 V and pull the bias to 0.47 V (2.5 V banks) or 0.42 V (1.8 V banks), and each level is 8 % (0.7 dB) smaller than in
 the table whatever they are set to. The program sets them to 0.5 V, which leaves the bias alone. The modulator takes 0 to 1 V at these pins, so nothing on the board changes. The corner of the 5 x 5 grid is then about -3 dBm at the
 modulator's output, 8 dB under its compression (est, from its data sheet's -1.36 dBm at 1 V peak to peak).
@@ -362,7 +362,7 @@ put no voltage on the cable.
 
 Six outputs, OUT0 to OUT5.
 
-* **Each output:** the FPGA's line (VADJ), an SN74AXC1T45 up to 3.3 V, then an LMG1025 (7 A, 1.25 ns edges) on 5 V
+* **Each output:** the FPGA's line (VADJ), an SN74AXC1T45 up to 3.3 V, then an LMG1025 (7 A; edges of 0.65 ns up and 0.85 ns down into 220 pF, shortest pulse 1.25 ns) on 5 V
   with its two outputs joined, 2 ohm, and the jack.
   * About 4.8 V into a 50 ohm load at the end of the cable, 5 V into an open.
   * 10 k on each side of the translator holds the line low while the FPGA or the translator is unpowered.

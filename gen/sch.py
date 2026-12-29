@@ -456,7 +456,8 @@ def num_of(ref, pin):
 
 def chip(ref, x, y, pin=None, rot=0, mirror=None, unit=1, **kw):
     """Place the model's part `ref` (three pins or more). With `pin`, (x, y) is where that pin lands; without, the
-    symbol's centre. Returns its handle; xy(handle, pin) gives a pin's place."""
+    symbol's centre. words = "top", "right", "left": where its name and value stand, when a wire needs their usual place.
+    Returns its handle; xy(handle, pin) gives a pin's place."""
     if ref in DRAWN and DRAWN[ref] == SHEET and ref in PLACED and unit not in [h.unit for h in PLACED[ref]]:
         inst = M.parts[ref]                               # another unit of a part already on this sheet
     else:
@@ -479,7 +480,7 @@ def chip(ref, x, y, pin=None, rot=0, mirror=None, unit=1, **kw):
         dx, dy = kisch._xform(p["x"], p["y"], rot, mirror)
         x, y = x - dx, y - dy
     if "ref_at" not in kw and "val_at" not in kw:
-        kw.update(_label_kw(lid, snap(x), snap(y), rot, mirror, unit, ref, inst.value, kw.get("fsize", 1.27)))
+        kw.update(_label_kw(lid, snap(x), snap(y), rot, mirror, unit, ref, inst.value, kw.get("fsize", 1.27), kw.pop("words", None)))
     pl = S.sym(lid, x, y, rot=rot, mirror=mirror, ref=ref, value=inst.value, footprint=foot(inst.type), unit=unit,
                dnp=inst.dnp, lcsc=inst.type.lcsc or None, **kw)
     PLACED.setdefault(ref, []).append(pl)
@@ -489,7 +490,7 @@ def chip(ref, x, y, pin=None, rot=0, mirror=None, unit=1, **kw):
 DUAL = {}                       # a part type's value -> its dual op-amp's units (gen/sch_sym.py fills it)
 
 
-def _label_kw(lid, x, y, rot, mirror, unit, ref, value, fsize):
+def _label_kw(lid, x, y, rot, mirror, unit, ref, value, fsize, words=None):
     """Where a chip's reference and value go: above its top-left corner and below its bottom-left corner, as KiCad
     puts them, unless a pin on the top (or the bottom) stands where the text would be: then to the left of that
     corner, ending at the body's edge."""
@@ -498,6 +499,12 @@ def _label_kw(lid, x, y, rot, mirror, unit, ref, value, fsize):
     cs = [kisch._xform(px, py, rot, mirror) for px, py in ((bb[0], bb[1]), (bb[2], bb[3]), (bb[0], bb[3]), (bb[2], bb[1]))]
     bx0, by0 = x + min(c[0] for c in cs), y + min(c[1] for c in cs)
     by1 = y + max(c[1] for c in cs)
+    if words == "top":
+        return dict(val_at=(bx0, by0 - 0.6 - 1.4 * fsize), ref_at=(bx0, by0 - 1.0 - 1.4 * fsize))
+    if words:
+        bx1 = x + max(c[0] for c in cs)
+        at = bx1 + 0.9 if words == "right" else bx0 - 0.9
+        return dict(justify="left" if words == "right" else "right", ref_at=(at, (by0 + by1) / 2 - 0.45), val_at=(at, (by0 + by1) / 2 + 0.45))
     ends = [(x + d[0], y + d[1]) for d in (kisch._xform(p["x"], p["y"], rot, mirror) for p in pins if p["unit"] in (0, unit))]
     tops = [ex for ex, ey in ends if ey < by0 - 0.1]
     bots = [ex for ex, ey in ends if ey > by1 + 0.1]
@@ -674,11 +681,13 @@ def tag(x, y, net, up=True, right=True, size=1.0, lead=1.27):
 
 
 def pwr_flag(x, y, net=None):
-    """Tell KiCad's ERC the net at (x, y) is driven (a rail that comes from outside, through an inductor or a bead)."""
+    """Tell KiCad's ERC the net at (x, y) is driven (a rail that comes from outside, through an inductor or a bead). The little flag points where no wire goes: up, left, right or down."""
     _flag_n[0] += 1
+    goes = lambda dx, dy: any(min(a, c) - 0.01 <= x + dx <= max(a, c) + 0.01 and min(b, d) - 0.01 <= y + dy <= max(b, d) + 0.01 for a, b, c, d in S._segs)      # noqa: E731
+    rot = next((r for r, dx, dy in ((0, 0, -0.6), (90, -0.6, 0), (270, 0.6, 0), (180, 0, 0.6)) if not goes(dx, dy)), 0)
     if net:
         FLAGS.append(net)
-    return S.sym(flag_sym(), x, y, ref="#FLG%03d" % _flag_n[0], value="PWR_FLAG", footprint="", in_bom=False,
+    return S.sym(flag_sym(), x, y, rot=rot, ref="#FLG%03d" % _flag_n[0], value="PWR_FLAG", footprint="", in_bom=False,
                  on_board=False, hide_ref=True, hide_value=True)
 
 
@@ -1246,6 +1255,24 @@ def done():
         for tx0, ty0, tx1, ty1, word in (q[:5] for q in S.texts):
             if tx0 < fx1 and tx1 > fx0 and ty0 < fy1 and ty1 > fy0 and not (tx0 >= fx0 and tx1 <= fx1 and ty0 >= fy0 and ty1 <= fy1):
                 out.append("%s: the text %r crosses the edge of the frame at (%.0f, %.0f)" % (SHEET, word[:30], fx0, fy0))
+    for tx0, ty0, tx1, ty1, word in S.part_texts + [q[:5] for q in S.texts if str(q[4]).startswith("note:")]:      # a wire through a part's name or value, or through a box
+        for (a, b, c, d) in S._segs:
+            if min(a, c) < tx1 - 0.25 and max(a, c) > tx0 + 0.25 and min(b, d) < ty1 - 0.25 and max(b, d) > ty0 + 0.25:
+                out.append("%s: a wire runs through the text %r at (%.0f, %.0f)" % (SHEET, word[:30], tx0, ty0))
+                break
+    for it in S.items:                                                      # and through a part's body: from edge to edge, or past its middle
+        if it[4].startswith("sheet:"):
+            continue
+        for (a, b, c, d) in S._segs:
+            x0, y0, x1, y1 = max(min(a, c), it[0]), max(min(b, d), it[1]), min(max(a, c), it[2]), min(max(b, d), it[3])
+            if x1 >= x0 and y1 >= y0 and (x1 - x0 > 0.45 * (it[2] - it[0]) and it[1] + 0.3 < b < it[3] - 0.3 or y1 - y0 > 0.45 * (it[3] - it[1]) and it[0] + 0.3 < a < it[2] - 0.3):
+                out.append("%s: a wire runs through the body of %s at (%.0f, %.0f)" % (SHEET, it[4], it[0], it[1]))
+                break
+    names = {n for _, _, n in GLABELS}
+    for a in S.texts:                                                       # a net's name, in its frame, on a part's body
+        for b in S.items:
+            if a[4] in names and not b[4].startswith(("sheet:", "#")) and min(a[2], b[2]) - max(a[0], b[0]) > 0.15 and min(a[3] + 0.4, b[3]) - max(a[1] - 0.4, b[1]) > 0.1:
+                out.append("%s: the label %r stands on %s at (%.0f, %.0f)" % (SHEET, a[4], b[4], a[0], a[1]))
     out += check()
     for m in S.overlaps():
         out.append("%s: %s" % (SHEET, m))
