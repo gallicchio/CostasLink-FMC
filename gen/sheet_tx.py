@@ -209,7 +209,7 @@ def draw(c):
     f = down("L1301", m[0], m[1], end=False, text="left")
     tee = (f[0], f[1] + 3 * G)
     W(f, tee)
-    mast_feed("U1301", tee, ("C1302", "R1300", "C1305", "R1301", "C1303", "R1302", "C1304"), "MAST_TX_EN",
+    mast_feed("U1301", tee, ("C1302", "R1300", "C1305", "R1301", "C1303", "R1302", "C1304", "D1301"), "MAST_TX_EN",
               "TPS259470A, an eFuse: a switch with a current limit. It sends the jack's 12 V up the antenna's cable to an amplifier at the dish.\n"
               "- MAST_TX_EN high closes it; it rests off (100 kohm).\n"
               "- L1301 is not fitted. To use this feed, solder a 1 uH coil there.")
@@ -223,6 +223,7 @@ def draw(c):
     why(820.42, 219.0, "WHY 1.5 pF IN SERIES\nIt keeps the feed's DC from the amplifier, and with the coil beside it tunes out what the pads and the jack do to the line.", cols=48)
     why(820.42, 244.0, "WHY A COIL OF 6.8 nH, THEN ONE OF 1 uH\nThe first is 250 ohm at 5.8 GHz: the line hardly sees the feed. The second blocks lower frequencies. One large coil "
         "alone acts as a small capacitor at 5.8 GHz and lets the wave through.", cols=48)
+    why(820.42, 279.0, "WHY A DIODE AT THE FEED (D1301)\nWith the coil fitted, a short plugged on to a live feed would pull the eFuse's output below ground. The diode takes that current.", cols=48)
     pj = jack("J1300", n_ant[0] + 8 * G, y, face="left")
     W(n_ant, pj)
     # the tap, above the line: 1 kohm off the output, a DC block, the switch

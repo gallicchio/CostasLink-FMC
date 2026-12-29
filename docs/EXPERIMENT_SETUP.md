@@ -67,7 +67,7 @@ a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 bil
 - **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is 1 dB
   short of what the 3 x 3 grid needs (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
   coax by the module's antenna feed) restores the cable's loss; the module's antenna jacks already carry the switched,
-  current-limited DC for it.
+  current-limited DC for it. Many dish feeds are a short for DC: switch the feed on only with a mast unit there, and off before a cable is plugged or pulled.
 - **Lightning and grounding** where the coax enters the building: arrestors that pass DC if a mast unit is used.
 
 ## 4. Synchronizing the verifiers, without trusting the prover

@@ -28,7 +28,7 @@ def rf_chain(y):
     f = down("L1351", m[0], m[1], end=False, text="left")
     tee = (f[0], f[1] + 3 * G)
     W(f, tee)
-    mast_feed("U1351", tee, ("C1352", "R1350", "C1355", "R1351", "C1353", "R1352", "C1354"), "MAST_RX_EN",
+    mast_feed("U1351", tee, ("C1352", "R1350", "C1355", "R1351", "C1353", "R1352", "C1354", "D1351"), "MAST_RX_EN",
               "TPS259470A, an eFuse: a switch with a current limit. It sends the jack's 12 V up the antenna's cable to an amplifier at the "
               "dish, if there is one.\n"
               "- MAST_RX_EN high closes it. It rests off (100 kohm).\n"
@@ -38,6 +38,8 @@ def rf_chain(y):
         "after the cable, the same loss adds noise. One coax then carries 5.8 GHz down and DC up, and a bias tee parts them.\n"
         "The tee is two coils in series: at 5.8 GHz 6.8 nH is 250 ohm and the 100 pF behind it a short, so the line hardly sees the feed; "
         "1 uH blocks what gets past it lower down. One large coil alone would not do: at 5.8 GHz it acts as a small capacitor and lets the wave through.", cols=72)
+    why(27.94, 434.34, "WHY A DIODE AT THE FEED (D1351)\nPlug a shorted cable on while the feed is live, and the 1 uH coil goes on drawing its current after the eFuse has opened: up to "
+        "18 A for some microseconds (computed), out of a pin that may go 0.3 V below ground. The diode gives that current another way.", cols=72)
     why(27.94, 144.78, "WHY 1.5 pF AND 2.7 nH AT THE JACK\nThey are not only a DC block and a guard against static. Together they tune out what the pads and the "
         "jack do to the line: 2 % of a wave's power turns back here, where 100 pF and 18 nH (the maker's circuit) returned 10 %. What turns back goes up the "
         "cable and comes down again as an echo.", cols=72)

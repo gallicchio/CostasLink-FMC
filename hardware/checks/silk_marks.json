@@ -2,9 +2,9 @@
  "board": "hardware/CostasLink-FMC.kicad_pcb",
  "covered_when_fitted": [],
  "dots": 52,
- "looked_at": 185,
- "marked": 134,
- "need": 134,
+ "looked_at": 187,
+ "marked": 136,
+ "need": 136,
  "none": [],
  "parts": {
   "C351": {
@@ -117,6 +117,22 @@
    "pin1": "1",
    "seen_mm2": 0.312,
    "side": "F",
+   "verdict": "mark"
+  },
+  "D1301": {
+   "footprint": "D_SMA",
+   "mark_mm2": 0.73,
+   "pin1": "1",
+   "seen_mm2": 0.73,
+   "side": "B",
+   "verdict": "mark"
+  },
+  "D1351": {
+   "footprint": "D_SMA",
+   "mark_mm2": 0.726,
+   "pin1": "1",
+   "seen_mm2": 0.726,
+   "side": "B",
    "verdict": "mark"
   },
   "D1400": {
@@ -1489,6 +1505,6 @@
   }
  },
  "printed_over": [],
- "references_not_printed": 530,
+ "references_not_printed": 532,
  "references_printed": 572
 }

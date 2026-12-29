@@ -224,13 +224,14 @@ def synthesizer(ref, x, y, p, text):
 def mast_feed(ref, tee, parts, en, text):
     """The DC feed up a coax: the eFuse `ref` to the left of the point `tee` (the foot of the bias tee's 1 uH), its
     output's capacitor and bleeder at the tee, its programming parts under it. parts = (output capacitor, bleeder,
-    input capacitor, enable's pull-down, dV/dt capacitor, limit resistor, timer capacitor)."""
-    c_out, r_bleed, c_in, r_en, c_dvdt, r_ilm, c_tim = parts
+    input capacitor, enable's pull-down, dV/dt capacitor, limit resistor, timer capacitor, the diode from the output to ground)."""
+    c_out, r_bleed, c_in, r_en, c_dvdt, r_ilm, c_tim, d_out = parts
     e = chip(ref, tee[0] - 14 * G, tee[1], pin="OUT")
     W(xy(e, "OUT"), tee)
     down(c_out, tee[0] - 4 * G, tee[1])
     W(tee, (tee[0] + 4 * G, tee[1]))
     down(r_bleed, tee[0] + 4 * G, tee[1])
+    down(d_out, tee[0] - 9 * G, tee[1])
     tag(tee[0] - 7 * G, tee[1], netof(ref, "OUT"))
     ei = xy(e, "IN")
     xi = ei[0] - 8 * G

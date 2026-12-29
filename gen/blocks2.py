@@ -774,6 +774,9 @@ def antennas(c):
         # path into the receiver (DESIGN_NOTES 19.11, sim/bias_tee_leak.py). Fit a 1 uH 1008 to use that feed.
         c.two("L%d" % (b + 1), L("1u", "1008"), rf, feed, dnp=(k == "TX"))
         c.two("C%d" % (b + 2), C("1u", "0603"), feed, "GND")
+        # A short plugged on to a live feed: the 1 uH pulls the feed below ground, where the switch's output may stand 0.3 V at the most. The diode at the coil's foot
+        # takes that current (TI's sheet asks for it at an inductive output, SLVSFC9C 8.3.1; 2026-12-29, sim/circuit/mast_feed.py)
+        c.two("D%d" % (b + 1), lib.D("SS34", lcsc="C8678"), feed, "GND")
         c.two("R%d" % b, R("10k"), feed, "GND")
         u = "U%d" % (b + 1)
         c.regulator(u, "OUT", feed, 12.0, 0.05, "12V_JACK", kind="switch", dropout=0.65,

@@ -251,7 +251,7 @@ ADC's reading of the arms' offsets, does not find the windows: the legs' common 
 
 `clfmc.py acceptance` does the logic of these rows and says what to plug in. What it cannot do yet needs a line of Python with its `Module` class (`gateware/bringup/README.md`): a carrier that
 stands for an analyser, an input's threshold left at a value, REF_SEL left high, both feeds on at once.
-**The mast feeds have a lockout of their own in rev C** (R1390, R1391 at both eFuses): off above 17.0 to 17.6 V in the jack, on again below 15.4 to 16.0 V (computed from the data sheet's limits). Rev B has none, and there a supply over 17 V would go on to the antennas' cables;
+**Switch a mast feed off before its cable goes on or off.** Many dish feeds are a short for DC. Rev C bears one plugged on to a live feed (D1351, `sim/circuit/mast_feed.py`); rev B has no such diode, and its switch may die of it. **The mast feeds have a lockout of their own in rev C** (R1390, R1391 at both eFuses): off above 17.0 to 17.6 V in the jack, on again below 15.4 to 16.0 V (computed from the data sheet's limits). Rev B has none, and there a supply over 17 V would go on to the antennas' cables;
 the program still refuses to switch one on unless the module is running from the jack, which means that the jack's voltage is in range.
 
 The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.

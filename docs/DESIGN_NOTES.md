@@ -2928,3 +2928,18 @@ look there to see what I'm talking about." No part, value, net or pin changed: `
   end in flags that carry the name of the sheet they lead to: as wires they had been half of all lines on the page and told a reader nothing.
 - **What is checked**: `gen/sch.py` refuses frames that overlap, a box over a part or a wire, a wire through a heading, a pointer that ends beside its node. `gen/draw.py --only NAME` draws one sheet in seconds, as a picture to look at.
 - The README's PDF had still been rev B's. `docs/readme_figures.py` writes it and a picture of each page (`docs/images/schematic/`) from the drawn sheets.
+
+### 19.25 A short plugged on to a live antenna feed would have hurt its switch: two diodes (2026-12-29)
+
+Two rules had stood open since 2026-12-24 (SIM10, SIM11: what may a user hang on an outlet, and what does a short there do). `sim/circuit/mast_feed.py` works both out for the receive antenna's 12 V feed.
+
+- **The fault.** Behind the switch U1351 stand 1 uF and then the bias tee's 1 uH (L1351). Many dish feeds are a short for DC. Plugged on to a live feed, a short lets the current in that coil rise for the 0.5 us that the switch needs to open, to
+  10 A behind some metres of cable and 18 A at the jack. The coil goes on drawing it: first from the 1 uF, then from below ground, out of the switch's output pin, which may stand 0.3 V below ground at the most. **Computed: 10 to 18 A and 25 to 44 uC out of that pin.**
+  TI's sheet asks for a Schottky diode from the output to ground wherever the output sees inductance (SLVSFC9C, 8.3.1). The fan's switch had one (D1400), the two antenna feeds did not.
+- **The cure.** D1301 and D1351, SS34, the DC jack's own part. They stand on the back at the coil's foot and not at the chip: the feed's 0.2 mm track lies between, and its 0.1 ohm keeps the current out of the chip. **1 to 5 A and 1 to 3 uC are left for the pin**, at most
+  a ninth of the charge. D1301 is fitted although L1301 is not, so that soldering the coil is all that the transmit feed needs.
+- **The first amplifier is safe in every case**: a cable with nothing on it plugged on, a short, a cable pulled off that carries 1 A (the coil then throws 112 V on to the 100 pF behind it), a mast unit still charged. At most 3 nJ and 1 A for a nanosecond get through
+  the 1.5 pF; its ESD class allows 104 nJ.
+- **The radio goes on**: the switch takes 5 to 15 uC before it opens, and the 57 uF at the DC jack sag by 0.3 V (by hand).
+- **How it got on to the board**: `tools/revc_feed_diodes.py`, after `revc_review.py`, with no new route. Nothing else moved. The model, both sheets and the order's files follow.
+- **What would find a missing diode?** The assembler's own inspection. The bring-up program cannot: the diode does nothing until somebody plugs a short on.
