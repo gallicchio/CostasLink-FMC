@@ -244,7 +244,7 @@ def transmit_receive(x0, y0, xt):
     why(xn, yn, "WHY TX_ON ALONE IS NOT ENOUGH\nThe FPGA's TX_ON counts only while software has set TR_ARM, over I2C. TR_ARM rests low: an FPGA that is empty, or "
         "loaded for an older card, cannot transmit by accident.", cols=56)
     why(xn, yn + 27.94, "WHY THE MUTE DOES NOT FOLLOW TX_ON\nSwitching the modulator off and on pushes the transmit synthesizer by some 0.01 ppm (measured on rev A). So the FPGA may "
-        "choose in each pause: mute (the message some 82 dB down, the carrier's leak at -51 to -45 dBm), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
+        "choose in each pause: mute (the message some 82 dB down, the carrier's leak at -51 to -45 dBm at the modulator, some 23 dB more at the TX jack), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
     why(xn, yn + 60.96, "WHY AN OPEN DRAIN FOR THE MUTE\nHigh is mute. The resistor goes to the modulator's own 5 V, so it stays mute also while the 3.3 V logic has no supply.", cols=56)
     warn(xn, yn + 86.36, "NO MORE THAN +27 dBm INTO THE TX SIDE\nWhile it is off, its 50 ohm inside the chip takes the power: 27 dBm at 85 C, 24 dBm at 105 C. "
          "The card's own TX jack gives +20 dBm.", cols=56)

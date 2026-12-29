@@ -66,6 +66,6 @@ def draw(c):
         "rises. The last one's SDO goes back to the FPGA, which can so read every setting.", cols=w)
     x0 += 152.4
     note(x0, y0, "Through 909 ohm into each of the modulator's four baseband pins, on the transmitter's sheet: one step here moves the pin by 95 uV. Three channels of this chip are spare.", cols=w)
-    why(x0, y0 + 20.0, "WHY TRIM THE TRANSMITTER\nThe modulator lets some carrier through by itself, up to half a step of the grid, and each millivolt between two legs adds a hundredth. Both shift the whole grid. The same "
+    why(x0, y0 + 20.0, "WHY TRIM THE TRANSMITTER\nThe modulator lets some carrier through by itself, typically half a step of the grid at 5.8 GHz, and each millivolt between two legs adds a hundredth. Both shift the whole grid. The same "
         "voltages put the idle point where the carrier loop wants it.", cols=w)
     warn(x0, y0 + 45.0, "SET THE FOUR TRIMS TO 0.5 V FIRST\nAt 0 V, as they wake, they pull the modulator's inputs 0.04 V under the 0.5 V at which these should rest.", cols=w)

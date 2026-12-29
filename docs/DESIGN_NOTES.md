@@ -512,15 +512,15 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
 * **Comparators, ADC, DACs**: as sections 7 and 3; the AD9251's serial lines and select on the carrier's side of the
   translator, because its pins are limited to DRVDD + 0.3 V (APPLICATION_FACTS_BB.md); its inputs through dividers
   that take the arms' 2.40 V to its 0.9 V: **200 over 124 ohm with 1.5 pF across the pair** since 2026-11-26 (0.92 V;
-  77 ohm a leg, about 200 MHz into the converter), tapped at the amplifiers' own pins. They had been 1 k over 604
+  77 ohm a leg, about 170 MHz into the converter), tapped at the amplifiers' own pins. They had been 1 k over 604
   with 4.7 pF: 29 MHz, a 12 ns edge, where PLAN.md 3.5 asks the ADC to show the received edge and the carrier loop's
   simulation samples the arms' own 320 MHz (283 MHz until 2026-12-16, at a gain of 2). Each leg takes 7.4 mA from its amplifier (30 mA in all on 5V0_A, 13 mA at
   12 V, which the model's budget does not count). **5V0_A is 5.10 V**: the DAC60508's gain of two needs VDD of 5.0 V or more.
-* **Detectors and triggers**: sections 8 and 9's baseline (translator and LMG1025, 2 ohm into the cable). TX_INH,
-  an open-drain inverter of the transmit enable pulled up to 5 V, holds the modulator's DSOP and every driver's IN-.
+* **Detectors and triggers**: sections 8 and 9's baseline (translator and LMG1025, 2 ohm into the cable). An
+  open-drain inverter holds the modulator's DSOP (TX_MUTE, pulled up to 5V0_TX), another the IN- of OUT0 to OUT3's drivers (OUT_INH, pulled up to 5V0_OUT).
 * **Housekeeping**: two TCA6408A behind a TCA4307 hot-swap buffer (their sheet asks for VCCP before VCCI, which the
   carrier's auxiliary rail would break); 16 telemetry channels on an ADS7953 (the VCXO's control, both log detectors,
-  six rails, the four eFuses' currents, three thermistors); four LEDs, three off from one bit and LINK from its own.
+  six rails, the four eFuses' currents, three thermistors); seven LEDs, six off from one bit and LINK from its own.
 * **Mast feeds**: a TPS259470A from the jack's supply for each antenna, 0.5 A, enabled from software, off at rest.
 
 ## The LO pairs' polarity (2026-11-26)
@@ -2993,6 +2993,8 @@ or connection was found, and some 70 sentences were not true or not true any mor
   from 5 to 6 GHz, and by 5.4 where it is. `docs/BRINGUP.md` gives the figure for each carrier instead: 26, 27, 30, 32 and 30 dB at 5.0, 5.25, 5.5, 5.8 and 6.0 GHz.
 - **Two gates came of it.** `tools/sch_words_check.py`: every part, net and chip that a comment names must be in the netlist; the loop filter's box still had another board's R2, R3 and C3. `tools/sch_text_check.py` now also asks for a gap
   between any two boxes, and judges upright words as upright words.
+- **The corrections were then read themselves,** by a seventh reader who had only the changed sentences, about 120 statements. Twelve more had to be put right, and two of them were corrections of the same day that had made a true figure
+  false: -19 dBm at the transmit driver's input, and the DC jack's 17.5 V. Two were instructions for the bench: the inputs take +5 V only with their 50 ohm on, and the T/R switch takes +27 dBm, not +24.
 - **Known and left for the next spin:** TCXO_OUT runs 140 mm without a gate at the oscillator (some 24 pF, and its sheet specifies 15); ECK_N has a side branch of 4 mm; when the comparators' supply is switched off their threshold
   capacitors empty into the inputs (7 to 9 mA for 0.1 ms, of 10 allowed); RAILS_PG does not see a dead 5.5 V converter.
 - **The lesson:** a gate that has a list of exceptions passes whatever is on the list. The schematic's four resistors, the thermistors' distance and the inhibit's pull-up were each an entry in such a list, with a reason that had been true. So every list was read once more: nine of the distance gate's 27 entries

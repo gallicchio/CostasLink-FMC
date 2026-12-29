@@ -215,8 +215,8 @@ def synthesizer(ref, x, y, p, text):
     finish(u)
     about(u, text, cols=60, dy=8 * G)
     note(xn - 16 * G, tp[1] + 14 * G,
-         "The loop filter: %s on the charge pump; %s and %s in series to ground; %s and %s to the VCO's tuning pin. The loop is some 80 kHz "
-         "wide, with 50 degrees to spare (sim/loop_tolerance.py). All C0G." % (p["c1"], p["r2"], p["c2"], p["r3"], p["c3"]), cols=38)
+         "The loop filter: %s on the charge pump; %s and %s in series to ground; %s and %s to the VCO's tuning pin. The loop is made for 80 kHz: "
+         "58 to 153 with the oscillator's gain, 50 to 42 degrees to spare (sim/loop_tolerance.py). All C0G." % (p["c1"], p["r2"], p["c2"], p["r3"], p["c3"]), cols=38)
     out.update(u=u, ref=refpt)
     return out
 

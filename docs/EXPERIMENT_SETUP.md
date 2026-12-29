@@ -182,7 +182,7 @@ Filled in from the released board's checks (`tools/final_checks.py`):
 | jack | the rule | what happens otherwise |
 |---|---|---|
 | TX OUT to any RX IN, of the same station or another | at least 40 dB between them, and the receive attenuator at 20 dB or more when the cable goes on | the comparators' inputs pass their 3.6 V first, then the demodulator |
-| T/R switch, TX side | +24 dBm at most: 10 dB at the transmit attenuator gives a 5 x 5 grid's corner +20 (computed). The program refuses less than 5 dB without a load | the switch is thrown with more power on it than its sheet allows |
+| T/R switch, TX side | +27 dBm at most, +24 with the chip at 105 C: 10 dB at the transmit attenuator gives a 5 x 5 grid's corner +20 (computed). The program refuses less than 5 dB without a load | the switch is thrown with more power on it than its sheet allows |
 | RX IN's 12 V feed | off before its cable goes on or off | rev B's switch may die of a feed that is a short for DC; rev C has a diode for it |
 | OUT0 to OUT5 | no short to ground, no other source | a short on a high output burns its 2 ohm resistor, and takes all six outputs down with it |
 | CLK OUT, PPS OUT | outputs: nothing drives them | the gate behind them |

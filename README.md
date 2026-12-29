@@ -268,7 +268,7 @@ the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors th
 | REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +10 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: what REF IN gets, the 25 MHz TCXO, the VCXO, or the station clock's 125 MHz |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
-| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.2 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
 | FMC connector (back) | in from the FPGA board | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name is on the silkscreen beside it, most with their direction and limit. The reasons for each limit:
@@ -445,7 +445,7 @@ fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2
 | loading the 116 Extended part codes ($2.70 each) | $313 | $313 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $113 | $113 |
 | two parts bought elsewhere and sent in (the Si549 and the ADL5380) | $50 | $150 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $591 | $657 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $592 | $658 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
 | **total, delivered** | **$2,308** | **$2,577** |
 | per assembled board | $1,154 | $1,288 |

@@ -41,7 +41,7 @@ def rf_chain(y):
     why(27.94, 434.34, "WHY A DIODE AT THE FEED (D1351)\nPlug a shorted cable on while the feed is live, and the 1 uH coil goes on drawing its current after the eFuse has opened: up to "
         "18 A for some microseconds (computed), out of a pin that may go 0.3 V below ground. The diode gives that current another way.", cols=72)
     why(27.94, 144.78, "WHY 1.5 pF AND 2.7 nH AT THE JACK\nThey are not only a DC block and a guard against static. Together they tune out what the pads and the "
-        "jack do to the line: 2 % of a wave's power turns back from these parts, where 100 pF and 18 nH (the maker's circuit) returned 10 %; with the amplifier behind them it is 4 to 6 %. What turns back goes up the "
+        "jack do to the line: 2 % of a wave's power turns back from these parts, where 100 pF and 18 nH (the maker's circuit) returned 10 %; with the amplifier behind them it is 4 to 8 %. What turns back goes up the "
         "cable and comes down again as an echo.", cols=72)
     # ---- the DC block and the first gain block ----------------------------------------------------------------------------
     a = ser("C1350", n_ant[0], y, lead=4 * G)

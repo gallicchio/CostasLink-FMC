@@ -285,9 +285,9 @@ def say():
     # REF IN
     a, b, c, y = 11 * G, 41 * G, 71 * G, 67 * G
     note(a, y, "For a clock better than the card's own: 10 or 25 MHz from a rubidium clock, a maser, a GPS receiver. U650 compares the jack with a level that software sets "
-         "(REFIN_D): 0 V for a sine, the middle of the swing for logic.", cols=36)
+         "through REFIN_D: 0 V for a sine, the middle of the swing for logic.", cols=36)
     warn(a, y + 16 * G, "-2 TO +2.5 V AT THE JACK, NO MORE\nU650 compares what is above -1 V: a "
-         "sine of +10 dBm just fits, and so does 3.3 V logic from a source of 50 ohm. Keep the level (REFIN_D) within 1.5 V of the signal.", cols=36)
+         "sine of +10 dBm just fits, and so does 3.3 V logic from a source of 50 ohm. Keep the level, 0.6 x REFIN_D - 1 V, within 1.5 V of the signal.", cols=36)
     why(b, y, "WHY A COMPARATOR, NOT A GATE\nA gate wants a tall signal and turns over where it likes. U650 turns over where the sine crosses zero, its steepest place. "
         "An edge that is late here is late in the carrier too.", cols=36)
     why(b, y + 16 * G, "WHY R650 IS 0 ohm\nThe other inputs halve the signal here. Twice the height crosses zero twice as fast, and the same noise moves the edge half as far.", cols=36)

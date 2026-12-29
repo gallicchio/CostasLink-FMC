@@ -2882,7 +2882,7 @@
 	(text_box "WHY AN ATTENUATOR NEEDS IT THE OTHER WAY UP\nIt shifts in whatever is on the bus, for\nwhomever it was meant, and passes it on\nwhile its latch line is high. So that line\nrests low and gets one short pulse after its\nown word." (exclude_from_sim no) (at 398.7800 165.1000 0) (size 60.9600 17.7800)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 214 232 255 1)) (effects (font (size 1.40 1.40)) (justify left top)) (uuid "d3f2024a-dab5-2473-80a1-d0dbc565c266"))
-	(text_box "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected\nbefore the rails are good. While the FPGA loads, at\nmost the slow ADC is, which does no harm." (exclude_from_sim no) (at 302.2600 208.2800 0) (size 62.2300 12.7000)
+	(text_box "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected\nbefore the rails are good. While the FPGA loads after\npower-up, at most the slow ADC is; when it is loaded\nagain, the part last addressed. Without a clock\nnothing is written." (exclude_from_sim no) (at 302.2600 208.2800 0) (size 66.0400 17.7800)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 219 213 1)) (effects (font (size 1.40 1.40)) (justify left top)) (uuid "92142066-a67f-ad97-87bd-ee7e37eb1215"))
 	(text_box "U405, SN74AXC1T45, one wire the other way: DIR low, from B\n(3.3 V) to A (VADJ)." (exclude_from_sim no) (at 115.5700 251.4600 0) (size 74.9300 7.6200)

@@ -177,7 +177,7 @@ def draw(c):
         "from the far end.", cols=44)
     why(xw, 165.1, "WHY AN ATTENUATOR NEEDS IT THE OTHER WAY UP\nIt shifts in whatever is on the bus, for whomever it was meant, and passes it on while its latch line is high. So that line rests "
         "low and gets one short pulse after its own word.", cols=44)
-    warn(302.26, 208.28, "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected before the rails are good. While the FPGA loads, at most the slow ADC is, which does no harm.", cols=54)
+    warn(302.26, 208.28, "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected before the rails are good. While the FPGA loads after power-up, at most the slow ADC is; when it is loaded again, the part last addressed. Without a clock nothing is written.", cols=54)
 
     # ---- the lines to the FPGA --------------------------------------------------------------------------------
     one_line("U405", 144.78, 223.52, ("C450", "C451"), "fpga")
