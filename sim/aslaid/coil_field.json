@@ -52,7 +52,7 @@
    "nearest_coil_mm": 22.3,
    "peak_uV": 8.92,
    "swing_Hz": 812.3,
-   "spur_dBc_at_2.1_MHz": -72.2
+   "spur_dBc_at_f_sw": -72.2
   },
   {
    "group": "the reference oscillator's control",
@@ -60,7 +60,7 @@
    "nearest_coil_mm": 14.9,
    "peak_uV": 210.34,
    "swing_Hz": 0.49,
-   "spur_dBc_at_2.1_MHz": -136.7
+   "spur_dBc_at_f_sw": -136.7
   }
  ]
 }

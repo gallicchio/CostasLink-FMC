@@ -1744,7 +1744,7 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   edge) and takes the first edge after a rest to -0.23 V at the corners, past the pin's -0.2 V absolute limit.
 - S3, calculated (2026-12-09). `sim/supply_spurs.py`: each path from a supply's ripple to a comparator's input as a
   chain of stages in dB, at the first ten harmonics.
-  - **Sources.** The two TPS62933F at 2.1 MHz: 0.30 and 0.26 A p-p in their 4.7 uH, into two 22 uF 1206 each, about
+  - **Sources** (as they were then; since 2026-12-29 they run at 1.66 MHz with 0.38 and 0.33 A, section 19.26, and every result below was computed again: still harmless). The two TPS62933F at 2.1 MHz: 0.30 and 0.26 A p-p in their 4.7 uH, into two 22 uF 1206 each, about
     0.2 mV at the fundamental and as much again at the next few harmonics (the capacitors are past their resonance
     there). The LM27761 at its own 2 MHz: 2 mV p-p on N2V5 (its figure 5-1).
   - **Stages.** The bead with its capacitor: TDK's simple model for the MPZ1608 series, at L from 0.5 to 3 uH, since
@@ -1769,7 +1769,7 @@ read through for it), what is being done about each, and the results. `[ ]` not 
     are fed straight from their beads, and a peak there amplifies only what the bus carries at 30 to 90 kHz (load
     steps), under 13 dB.
   - **The coils' magnetic field** (bounded 2026-12-29, `sim/aslaid/coil_field.py`: the coils taken as bare loops, every stretch of trace turned the worst way, no credit
-    for shields or inner ground): at most 0.11 mV at the window comparators, against 290 mV for a step of the grid, and a spur of -74 dBc at 2.1 MHz on the receive carrier. Harmless.
+    for shields or inner ground): at most 0.11 mV at the window comparators, against 290 mV for a step of the grid, and a spur of -74 dBc at 2.1 MHz on the receive carrier (at 1.66 MHz: -72 dBc). Harmless.
   - **Not covered.** The switching edges' ringing at 50 to 500 MHz, a layout effect for the bench: a spectrum analyser on an arm's leg (I_OUTP at R865) and on a
     detector threshold, with each switcher running. A damped bead network (a lossy capacitor at the TPS7A20s'
     inputs) is a BOM change if the bench finds the 100 to 250 kHz peaks.
@@ -1988,7 +1988,7 @@ Jason: "You should do the re-route to put the input capacitors where they need t
 overhang (row 26): "make sure that the screw holes are in the right place and are the right size. Basically, do your
 recommendation."
 
-- **The bucks' 100 nF.** U320 and U330 (TPS62933F, 2.1 MHz, SOT-583-8) switch their input current through the loop
+- **The bucks' 100 nF.** U320 and U330 (TPS62933F, 1.66 MHz since 2026-12-29, SOT-583-8) switch their input current through the loop
   VIN (pin 3), the small capacitor, GND (pin 4). TI's layout (`tps62933.pdf` 12.1, 12.2) puts the 0.1 uF on end
   against those two pins, the 10 uF behind it, all on the top. On the shipped board C321 and C331 stood behind the
   10 uF, 2.7 mm from VIN and 3.7 mm from GND, and passed the general 5 mm bypass gate. Now (`gen/floorplan.py`
