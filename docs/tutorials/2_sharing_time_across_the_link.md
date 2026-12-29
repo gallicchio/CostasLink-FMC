@@ -5,9 +5,9 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. One animation and twelve slides: four on the method,
-which any pair of radios could use, eight on how this board is built for it. The animation is in [`anim/`](anim/) as
-an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
+It needs nothing from Tutorial 1 but the idea of a carrier. Two animations and twelve slides: four on the method,
+which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
+as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
 One thing here is measured: the FPGA's time stamper.
 
@@ -104,11 +104,23 @@ resolve, so the clock is not what limits the card.
 
 ### 7. The FPGA stamps an edge to 5 ps rms
 
+![Timing an edge finer than the clock ticks](anim/stamper.gif)
+
+[MP4 for a slide](anim/stamper.mp4) · [still](anim/stamper.png)
+
+Digital logic counts clock ticks, and the time stamper's clock ticks every 2 ns. Counting ticks can only say
+between which two ticks an edge came, and 2 ns is 400 times too coarse for a clock comparison in picoseconds.
+
+The trick is to let the edge itself measure the rest. It is sent down a chain of the FPGA's fastest logic cells, each
+of which passes it on a few picoseconds after the one before. When the next tick comes, every cell's state is
+captured at once. The cells that the edge had already reached read 1, the rest 0, and the number of ones says how
+long before the tick the edge came. The time stamp is the tick's number, less what the chain says.
+
 ![The measured widths of the delay line's counts and the stamp's error across the clock's tick](img/t2_06_stamper.png)
 
-This one is measured, on a ZCU102 with no card fitted. An edge is timed by how far it has run along a chain of the
-FPGA's fast carry logic when the next clock tick arrives: 257 counts in 2 ns, 7.8 ps each on average, the widest
-58 ps. The counts are unequal, so they are calibrated from edges that arrive at random times.
+This one is measured, on a ZCU102 with no card fitted. The chain is the FPGA's fast carry logic: 257 counts in 2 ns,
+7.8 ps each on average, the widest 58 ps. The counts are unequal, so they are calibrated from edges that arrive at
+random times: a wide cell catches more of them, in proportion to its width.
 
 After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a clock stepped in 23.8 ps steps is
 5.0 ps rms; two runs two minutes apart agree to 0.6 ps

@@ -19,20 +19,21 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: ten animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
+from the numbers in this repository: fifteen animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
 still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/README.md).
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
 |---|---|---|
 | [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
-| Starts from nothing: the race against light; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating, locking; deciding with comparators and no clock; this board's 9 ns, leg by leg; noise and range | Two-way time transfer; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock, the measured time stamper, the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, and what each one caught |
+| Starts from nothing: the race against light; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating; a carrier from a crystal, and locking to it; deciding with comparators and no clock; one message through the card, and its 9 ns leg by leg; noise and range | Two clocks compared through an unknown delay; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock; timing an edge to 5 ps with a 2 ns clock (measured); the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, what each one asks and what it caught; why every fast trace is 50 ohm |
 
 **The ideas, animated.** Each loops in about 20 seconds; click one to play it.
 
 | | | | | |
 |---|---|---|---|---|
 | [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier |
-| [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared |
+| [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave |
+| [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm |
 
 ## The problem
 
@@ -402,7 +403,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their ten animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their fifteen animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

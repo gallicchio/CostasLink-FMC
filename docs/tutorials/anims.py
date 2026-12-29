@@ -914,7 +914,356 @@ def twoway(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, iq, modulate, air, demodulate, lock, windows, clockless, turnaround, twoway]
+def through(frames=None):
+    """One message through the card, as its signals against time: the wave at the receive jack, I at the comparators, a comparator's output, a
+    transmit wire at the FPGA's pin, the wave at the transmit jack. The times are the typical legs of sim/concept/latency.json; the carrier is
+    drawn to scale, 5.8 turns a nanosecond. One nanosecond is 1.35 s of the clip."""
+    import json
+    J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
+    L = {r[0]: r[2] for r in J["legs"]}
+    con = L["connector and the carrier's traces, in and out"] / 2
+    t_cross = L["receive RF, jack to demodulator"] + J["copper_ns"]["rx"] + L["edge to its threshold"]
+    t_cmp = t_cross + L["comparator"]
+    t_in = t_cmp + J["copper_ns"]["cmp"] + con
+    t_out = t_in + L["FPGA, pin to pin"]
+    t_tx = t_out + con + L["copper, connector to modulator"] + L["drive network and modulator's baseband"] + L["transmit RF, modulator to jack"]
+    assert abs(t_tx - sum(L.values())) < 0.02, (t_tx, sum(L.values()))
+    c = Clip("through", "One message through the card: wave, bits, wave",
+             "The same nanoseconds as signals: what a probe would show at five places on the board.", 18.5, evidence="estimated", still=17.0)
+    ax = c.ax
+    xa, xb, ta, tb = 46.0, 153.0, -1.0, 10.0
+    k = (xb - xa) / (tb - ta)
+    X = lambda t: xa + (np.asarray(t, float) - ta) * k                   # noqa: E731
+    r1, r2, r3, r4, r5, yax = 66.5, 55.5, 45.5, 36.0, 25.0, 18.6
+    rate, t0 = 1.35, 0.8
+    acts = [(0.0, "A challenge arrives: a step in the wave at the receive jack."),
+            (3.3, "Amplified and mixed down, it is a level, I, rising towards its threshold."),
+            (5.3, "It crosses, and the comparator flips: the wave has become a bit."),
+            (7.4, "The FPGA looks the bits up and switches the transmit wires: 2.8 ns, the longest leg."),
+            (10.8, "The wires set the modulator, and the wave is amplified on its way out."),
+            (t0 + (t_tx - ta) * rate, "The answer leaves %s ns after the challenge came in. Nothing waited for a clock." % tenth(t_tx))]
+    for y, text in ((r1, "the wave at the\nreceive jack"), (r2, "I, at the\ncomparators"), (r3, "a comparator's\noutput"),
+                    (r4, "a transmit wire,\nat the FPGA's pin"), (r5, "the wave at the\ntransmit jack")):
+        label(ax, 5.0, y, text, ha="left")
+        ax.plot([xa, xb], [y, y], color=fs.GRID, lw=1.2, zorder=1)
+    ax.plot([xa, xb], [yax, yax], color=fs.AXIS, lw=1.5, zorder=1)
+    for tn in range(0, 11, 2):
+        ax.plot([X(tn)] * 2, [yax, yax - 1.1], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, X(tn), yax - 3.0, "%d ns" % tn, size=T_NOTE, color=fs.INK2)
+    ax.plot([xa, xb], [r2, r2], color=fs.INK2, lw=1.3, ls=(0, (5, 4)), zorder=2)
+    label(ax, xa + 0.6, r2 + 1.7, "its threshold", size=T_NOTE, color=fs.INK2, ha="left")
+    span = Rectangle((X(t_in), r4 - 2.9), X(t_out) - X(t_in), 5.8, fc=fs.ORANGE_WASH, ec="none", zorder=0.6, visible=False)
+    ax.add_patch(span)
+    slab = label(ax, (X(t_in) + X(t_out)) / 2, r4 + 0.9, "", size=T_NOTE)
+    tt = np.linspace(ta, tb, 2600)
+    f = 5.8
+    amp = lambda t, tc: 1.0 + edge(t - tc, J["edge_10_90_ns"]["rx_jack"])   # noqa: E731
+    rows = [(r1, fs.BLUE, 2.4, 1.9 * amp(tt, 0.0) * np.sin(2 * np.pi * f * tt)),
+            (r2, fs.BLUE, 3.2, -2.6 + 5.2 * edge(tt - t_cross, J["edge_10_90_ns"]["at_comparators"])),
+            (r3, fs.BLUE, 3.2, -1.8 + 3.6 * edge(tt - t_cmp, 0.12)),
+            (r4, fs.ORANGE, 3.2, -1.8 + 3.6 * edge(tt - t_out, 0.12)),
+            (r5, fs.AQUA, 2.4, 1.9 * amp(tt, t_tx) * np.sin(2 * np.pi * f * tt + 1.0))]
+    lines = [ax.plot([], [], color=col, lw=lw, zorder=5, solid_joinstyle="round")[0] for _, col, lw, _ in rows]
+    head, = ax.plot([], [], color=fs.INK, lw=1.4, zorder=7)
+    marks = [(0.0, r1, 5.6, "right", "the step arrives", fs.BLUE, None),
+             (t_cross, r2, -4.3, "left", "%s ns: I crosses" % tenth(t_cross), fs.BLUE, r2),
+             (t_cmp, r3, -4.0, "left", "%s ns: it flips" % tenth(t_cmp), fs.BLUE, None),
+             (t_out, r4, 4.4, "left", "%s ns: it flips" % tenth(t_out), fs.ORANGE, None),
+             (t_tx, r5, 5.6, "right", "%s ns: the answer leaves" % tenth(t_tx), fs.AQUA, None)]
+    mk = []
+    for tm, y, dy, ha, text, col, ydot in marks:
+        d = ax.plot([], [], "o", ms=11, color=col, mec=fs.SURFACE, mew=2, zorder=9)[0]
+        mk.append((tm, d, label(ax, X(tm) + (1.3 if ha == "left" else -1.3), y + dy, "", size=T_NOTE, ha=ha), text, ydot))
+    c.footer("Typical values, estimated (sim/concept/latency.json): 6.7 to 12.3 ns in all conditions. The carrier is drawn to scale.")
+
+    def draw(t):
+        tn = min(tb, max(ta, ta + (t - t0) / rate))
+        m = tt <= tn
+        for ln, (y, _, _, v) in zip(lines, rows):
+            ln.set_data(X(tt[m]), y + v[m])
+        head.set_data([X(tn)] * 2, [yax, r1 + 5.0] if tn < tb else [yax, yax])
+        for tm, d, tx, text, ydot in mk:
+            on = tn >= tm
+            d.set_data([X(tm)] if on and ydot is not None else [], [ydot] if on and ydot is not None else [])
+            tx.set_text(text if on else "")
+        span.set_visible(tn >= t_in)
+        span.set_width((X(min(tn, t_out)) - X(t_in)) if tn >= t_in else 0.0)
+        slab.set_text("in the FPGA: %s ns" % tenth(L["FPGA, pin to pin"]) if tn >= t_out else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def noise(frames=None):
+    """Why the link needs 32 dB. I at a comparator while the link idles, with Gaussian noise through the arms' two poles (390 and 320 MHz), at
+    four signal-to-noise ratios (peak, as the range budget counts it). Half a step is 7.65 rms at 32.1 dB (sim/concept/NOTES.md, section 1);
+    the rate of false crossings is Rice's, 4 thresholds x 353 MHz x exp(-u^2 / 2). 5 ns of signal pass in a second of the clip."""
+    from scipy.signal import lfilter
+    c = Clip("noise", "Why 32 dB: a peak of noise is a false message",
+             "A comparator answers whenever its line is crossed, by the signal or by the noise riding on it.", 19.0, evidence="computed", still=3.6)
+    ax = c.ax
+    u_of = lambda db: 7.65 * 10 ** ((db - 32.1) / 20)                    # noqa: E731   half a step, in rms noise
+    rate_of = lambda db: 4 * 353e6 * math.exp(-u_of(db) ** 2 / 2)        # noqa: E731   false crossings a second
+    assert 2.2e8 < rate_of(20) < 2.4e8 and 0.9e6 < rate_of(26) < 1.2e6 and 700 < rate_of(29) < 900 and 0.8 < rate_of(32.1) * 3600 < 1.2
+    stages = [(0.0, 20.0, "230 million a second"), (5.2, 26.0, "a million a second"),
+              (9.8, 29.0, "800 a second"), (14.0, 32.1, "once an hour")]
+    acts = [(0.0, "The link idles, with noise on it. At 20 dB, peaks cross the lines all the time."),
+            (5.2, "At 26 dB it looks clean. But a second is a billion nanoseconds: a million peaks still cross."),
+            (9.8, "At 29 dB: 800 a second. The tail of the noise falls away faster and faster."),
+            (14.0, "At 32 dB: once an hour. That is the least this link can work with.")]
+    v, win, dt = 5.0, 40.0, 0.02                                          # ns of signal a second; ns shown; ns a sample
+    n = int((c.seconds * v + win) / dt) + 10
+    rng = np.random.default_rng(11)
+    w = rng.standard_normal(n + 4000)
+    for fc in (0.390, 0.320):
+        a = 1 - math.exp(-2 * math.pi * fc * dt)
+        w = lfilter([a], [1, a - 1], w)
+    w = w[4000:] / w[4000:].std()
+    s = np.arange(n) * dt - win                                           # the signal's own time, ns; the clip shows s up to v t
+    sig = np.zeros(n)
+    for (t0, db, _), nxt in zip(stages, stages[1:] + [(1e9, 0, "")]):
+        m = (s >= v * t0) & (s < v * nxt[0])
+        sig[m] = 0.5 / u_of(db)
+    sig[s < 0] = 0.5 / u_of(stages[0][1])
+    I = 1 + sig * w
+    out = (I > 1.5) | (I < 0.5)
+    hits = s[1:][out[1:] & ~out[:-1]]                                     # where the trace leaves the idle's window
+    assert not len(hits[hits > v * stages[1][0]]), "choose another seed: a crossing shows after the first stage"
+    x0, x1, yc, U = 31.0, 91.0, 47.0, 15.0
+    kx = (x1 - x0) / win
+    ax.add_patch(Rectangle((x0, yc - U / 2), x1 - x0, U, fc=fs.BLUE_WASH, ec="none", zorder=0.5))
+    for sgn in (1, -1):
+        ax.plot([x0, x1], [yc + sgn * U / 2] * 2, color=fs.INK2, lw=1.5, ls=(0, (6, 4)), zorder=3)
+    label(ax, 5.0, yc + U * 0.95, "beyond this line:\na message", ha="left")
+    label(ax, 5.0, yc, "the idle's\nwindow", ha="left")
+    label(ax, 5.0, yc - U * 0.95, "beyond this one:\nanother", ha="left")
+    label(ax, (x0 + x1) / 2, 73.0, "I at a comparator, while the link idles", weight="bold", va="baseline")
+    ax.annotate("", (x1, 25.0), (x1 - 10 * kx, 25.0), arrowprops=dict(arrowstyle="<->", color=fs.INK2, lw=1.2, mutation_scale=12))
+    label(ax, x1 - 5 * kx, 22.4, "10 ns", size=T_NOTE, color=fs.INK2)
+    trace, = ax.plot([], [], color=fs.BLUE, lw=2.2, zorder=5, solid_joinstyle="round")
+    flags, = ax.plot([], [], "o", ms=15, mfc="none", mec=fs.CRIT, mew=2.6, zorder=8)
+    ax.plot([x0 + 1.2], [23.6], "o", ms=15, mfc="none", mec=fs.CRIT, mew=2.6, zorder=8)
+    count = label(ax, x0 + 4.0, 23.6, "", ha="left")
+    # the table
+    tx0, tx1 = 98.0, 119.0
+    label(ax, tx0, 73.0, "signal to noise", weight="bold", ha="left", va="baseline")
+    label(ax, tx1, 73.0, "a peak crosses a line", weight="bold", ha="left", va="baseline")
+    ax.plot([tx0, 156.0], [70.6, 70.6], color=fs.AXIS, lw=1.2, zorder=1)
+    cells = []
+    for i, (t0, db, text) in enumerate(stages):
+        y = 65.0 - 8.5 * i
+        cells.append((t0, label(ax, tx0, y, "", ha="left"), label(ax, tx1, y, "", ha="left"), "%d dB" % round(db), text))
+    c.footer("Gaussian noise through the receiver's 276 MHz; Rice's rate for four thresholds; peak signal to noise. The 5 x 5 grid needs 36 dB.")
+
+    def draw(t):
+        now = v * t
+        m = (s >= now - win) & (s <= now)
+        sg = float(piecewise(t, [(t0, 0.5 / u_of(db)) for t0, db, _ in stages]))     # the whole trace is drawn at the stage's noise
+        sm, Im = s[m], 1 + sg * w[m]
+        trace.set_data(x1 - (now - sm) * kx, yc + (Im - 1) * U)
+        o = (Im > 1.5) | (Im < 0.5)
+        k = np.nonzero(o[1:] & ~o[:-1])[0] + 1
+        flags.set_data(x1 - (now - sm[k]) * kx, yc + (Im[k] - 1) * U)
+        count.set_text("false messages so far: %d" % int((hits <= now).sum()))
+        cur = max(i for i, st in enumerate(stages) if t >= st[0])
+        for i, (t0, a, b, da, db_) in enumerate(cells):
+            a.set_text(da if t >= t0 else "")
+            b.set_text(db_ if t >= t0 else "")
+            a.set_fontweight("bold" if i == cur else "normal")
+            b.set_fontweight("bold" if i == cur else "normal")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def pll(frames=None):
+    """A synthesizer: the fast oscillator's turns are counted, every 232nd is set against a tick of the 25 MHz crystal, and the difference steers
+    the oscillator. Drawn as a scope locked to the crystal would show it: the crystal's ticks stand still, the counted ticks slide, then lock."""
+    c = Clip("pll", "5.8 GHz from a 25 MHz crystal",
+             "A fast oscillator is counted down by 232 and steered until its ticks fall on the crystal's.", 18.0, still=8.4)
+    ax = c.ax
+    xa, xb, per = 46.0, 150.0, 20.8                                       # the scope's span, and one crystal period (40 ns) in units
+    ya, yb, yd = 63.0, 48.5, 34.0
+    ticks = [xa + 6.0 + per * i for i in range(5)]
+    acts = [(0.0, "A crystal is steady but slow: a tick every 40 ns. A fast oscillator is tunable, but it wanders."),
+            (3.4, "Count the oscillator's turns. Every 232nd is a tick to set against the crystal's."),
+            (6.6, "A detector measures how late each tick is, and steers the oscillator by that."),
+            (11.2, "The ticks fall together: 232 turns every 40 ns. That is 5.8 GHz, as steady as the crystal."),
+            (14.8, "Steer the crystal by a few hertz and the 5.8 GHz follows: that is how the carrier loop locks.")]
+    on = 6.6                                                              # the loop is switched on here
+    dtm, e, fq = 0.002, 0.59, 0.115                                       # the counted tick's lateness (crystal periods) and its drift a second
+    E, F, T = [], [], []
+    for i in range(int(c.seconds / dtm) + 2):
+        tm = i * dtm
+        T.append(tm), E.append(e), F.append(fq)
+        if tm >= on:
+            fq += (-2 * 0.62 * 2.4 * fq - 2.4 ** 2 * (e - round(e))) * dtm
+        e += fq * dtm
+    T, E, F = np.array(T), np.array(E), np.array(F)
+    for y, text in ((ya, "the crystal:\na tick every 40 ns"), (yb, "the oscillator,\ncounted down by 232"), (yd, "the detector:\nhow late")):
+        label(ax, 5.0, y, text, ha="left")
+        ax.plot([xa, xb], [y - 3.0, y - 3.0], color=fs.GRID, lw=1.5, zorder=1)
+    for x in ticks:
+        ax.plot([x, x], [ya - 3.0, ya + 3.6], color=fs.BLUE, lw=4.0, zorder=5, solid_capstyle="butt")
+        ax.plot([x, x], [yd - 5.0, ya - 3.0], color=fs.GRID, lw=1.2, ls=(0, (3, 3)), zorder=0.8)
+    cnt = [ax.plot([], [], color=fs.ORANGE, lw=4.0, zorder=5, solid_capstyle="butt")[0] for _ in range(6)]
+    pulses = [Rectangle((0, yd - 3.0), 0, 5.0, fc=fs.AQUA, ec="none", zorder=4) for _ in range(6)]
+    for r in pulses:
+        ax.add_patch(r)
+    wig, = ax.plot([], [], color=fs.ORANGE, lw=1.3, zorder=3, alpha=0.75)
+    brace = label(ax, 0, yb + 6.6, "", size=T_NOTE, color=fs.INK2)
+    say = label(ax, (xa + xb) / 2, yd - 8.6, "", size=T_LAB)
+    read = label(ax, (xa + xb) / 2, 73.0, "", weight="bold", va="baseline")
+    c.footer("The receive synthesizer is a MAX2871 on a 25 MHz crystal oscillator; its loop is 58 to 151 kHz wide (simulated). Drawn far slower.")
+
+    def draw(t):
+        i = min(len(T) - 1, int(t / dtm))
+        ee, ff = E[i], F[i]
+        late = ee - math.floor(ee)                                        # 0 to 1 of a period after the crystal's tick
+        if late > 0.5 and t >= on:
+            late -= 1.0
+        k = 0
+        for j, x in enumerate([ticks[0] - per] + ticks):
+            xt = x + late * per
+            vis = xa <= xt <= xb and t >= 3.4
+            cnt[j].set_data([xt, xt] if vis else [], [yb - 3.0, yb + 3.6] if vis else [])
+            show = vis and t >= on and xa <= x
+            pulses[j].set_xy((min(x, xt), yd - 3.0))
+            pulses[j].set_width(abs(xt - x) if show else 0.0)
+            k += vis
+        # the oscillator's own turns between two counted ticks, drawn far too few: 232 will not fit
+        x_l = ticks[1] + late * per
+        xs = np.linspace(x_l, x_l + per, 400)
+        wig.set_data(xs if t >= 3.4 else [], yb + 0.3 + 1.6 * np.sin(2 * np.pi * 14 * (xs - x_l) / per) if t >= 3.4 else [])
+        brace.set_position((x_l + per / 2, yb + 6.6))
+        brace.set_text("232 turns (14 drawn)" if t >= 3.4 else "")
+        mhz = 5800.0 * (1 - 0.02 * ff)
+        locked = t >= on and abs(late) < 0.012 and abs(ff) < 0.01
+        read.set_text("the oscillator: %s MHz%s" % ("{:,.0f}".format(mhz).replace(",", " "), " = 232 x 25 MHz" if locked else ""))
+        say.set_text("" if t < on else "on time: hold" if locked else "late: speed up" if late > 0 else "early: slow down")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def line(frames=None):
+    """Why a fast trace has one impedance all the way. A pulse on a 50 ohm trace arrives whole; where the trace's shape changes (here to 25 ohm),
+    the part (Z2 - Z1) / (Z2 + Z1) of its voltage turns back: a third, upside down, which is 11 % of its power."""
+    c = Clip("line", "Why every fast trace is 50 ohm",
+             "A trace's shape gives it an impedance. Where that changes, part of the wave turns back.", 17.0, still=9.4)
+    ax = c.ax
+    xa, xb, xm = 34.0, 126.0, 84.0
+    y1, y2 = 60.0, 36.0
+    z1, z2 = 50.0, 25.0
+    g = (z2 - z1) / (z2 + z1)
+    assert abs(g + 1 / 3) < 1e-9
+    acts = [(0.0, "A pulse on a trace is a wave between the copper and the ground plane under it."),
+            (2.6, "With one shape all the way, the trace has one impedance, and the whole pulse arrives."),
+            (6.2, "Where the trace widens, its impedance drops: here from 50 ohm to 25."),
+            (8.6, "A third of the pulse's voltage turns back, upside down: 11 % of its power never arrives."),
+            (13.0, "So every fast trace keeps one width over an unbroken plane. This board's jack returns 0.13 %.")]
+    for y, wide, text in ((y1, False, "one width:\n50 ohm all the way"), (y2, True, "a wider part:\n50 ohm, then 25")):
+        label(ax, 5.0, y, text, ha="left")
+        ax.add_patch(Rectangle((xa, y - 1.3), (xm if wide else xb) - xa, 2.6, fc="#e9c9a0", ec="none", zorder=2))
+        if wide:
+            ax.add_patch(Rectangle((xm, y - 3.2), xb - xm, 6.4, fc="#e9c9a0", ec="none", zorder=2))
+        ax.plot([xa - 1.2], [y], "s", ms=13, color=fs.INK, zorder=6)
+        ax.plot([xb + 1.2], [y], "s", ms=13, color=fs.INK, zorder=6)
+        label(ax, xa - 1.2, y - 6.6, "from", size=T_NOTE, color=fs.INK2)
+        label(ax, xb + 1.2, y - 6.6, "to", size=T_NOTE, color=fs.INK2)
+    label(ax, (xa + xm) / 2, y2 - 6.6, "50 ohm", size=T_NOTE, color=fs.INK2)
+    label(ax, (xm + xb) / 2, y2 - 6.6, "25 ohm", size=T_NOTE, color=fs.INK2)
+    label(ax, (xa + xb) / 2, y1 - 6.6, "50 ohm", size=T_NOTE, color=fs.INK2)
+    fwd = [ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=5)[0] for _ in range(2)]
+    back, = ax.plot([], [], color=fs.ORANGE, lw=3.2, zorder=5)
+    got = [label(ax, xb + 6.0, y, "", ha="left") for y in (y1, y2)]
+    ret = label(ax, xa - 1.2, y2 + 9.0, "", ha="center", size=T_NOTE)
+    fs.legend_row(c.fig, [(fs.BLUE, "the pulse, going on", "line"), (fs.ORANGE, "the part that turns back", "line")], x=0.045, y=0.80, size=T_NOTE)
+    c.footer("At 5.8 GHz a wave on this board is 28 mm long. Its antenna jack, solved in 3D: 2 % returned as first drawn, 0.13 % as built.")
+    H, wd, sp = 7.0, 3.6, 26.0                                            # the pulse's height and width (units), its speed (units a second)
+    xs = np.linspace(xa, xb, 700)
+    bump = lambda x0: np.exp(-((xs - x0) / wd) ** 2)                      # noqa: E731
+
+    def draw(t):
+        # the first trace: a pulse every loop of the two acts
+        p1 = xa - 6.0 + sp * (t - 2.6)
+        v1 = H * bump(p1) if t >= 2.4 else 0 * xs
+        fwd[0].set_data(xs, y1 + np.where(np.abs(v1) > 0.012 * H, v1, np.nan))
+        got[0].set_text("all of it\narrives" if p1 > xb + 2.0 else "")
+        p2 = xa - 6.0 + sp * (t - 6.6)
+        if t < 6.4:
+            f2, b2 = 0 * xs, 0 * xs
+        else:
+            inc = bump(p2)
+            f2 = H * np.where(xs <= xm, inc, (1 + g) * inc)               # past the step the pulse goes on, smaller
+            mirror = np.exp(-((2 * xm - xs - p2) / wd) ** 2)              # and its image comes back
+            b2 = H * g * np.where(xs <= xm, mirror, 0.0)
+        fwd[1].set_data(xs, y2 + np.where(np.abs(f2) > 0.012 * H, f2, np.nan))
+        back.set_data(xs, y2 + np.where(np.abs(b2) > 0.012 * H, b2, np.nan))
+        got[1].set_text("89 % of its\npower arrives" if p2 > xb + 2.0 else "")
+        ret.set_text("11 % comes back" if 2 * xm - p2 < xa + 2.0 else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def stamper(frames=None):
+    """Timing an edge finer than the clock. The edge runs down a chain of fast logic cells; the next clock tick freezes the chain, and how far the
+    edge got is how long before the tick it came. The real chain (gateware/timing/nocard/BOARD_TEST.md, measured on a ZCU102): 257 counts in
+    2 ns. 40 cells are drawn, laid along the time axis from where the edge arrived."""
+    c = Clip("stamper", "Timing an edge finer than the clock ticks",
+             "The edge runs down a chain of fast logic. The next tick freezes it: how far it got is the time.", 18.0, still=7.6)
+    ax = c.ax
+    x0, k = 34.0, 28.0                                                    # tick n is at x0; units a nanosecond
+    X = lambda t: x0 + k * t                                              # noqa: E731
+    ya, yb, yc = 64.0, 51.0, 35.0
+    ncell, real = 40, 257
+    runs = [(0.8, 2.2, 0.73), (9.2, 1.6, 1.60)]                           # starts at this second, seconds a nanosecond, the edge comes this long after tick n
+    t_end = [t0 + (2.0 + 0.3) * r for t0, r, _ in runs]                   # when each run's tick comes
+    acts = [(0.0, "A clock that ticks every 2 ns can only say between which two ticks an edge came."),
+            (runs[0][0] + (runs[0][2] + 0.3) * runs[0][1], "So the edge is sent down a chain of fast logic cells, and runs."),
+            (t_end[0], "The tick freezes the chain. The edge got 163 cells far: it came 1.27 ns before the tick."),
+            (runs[1][0], "An edge that comes later gets less far before the tick freezes it."),
+            (t_end[1], "51 cells: 0.40 ns before the tick. The stamp is the tick's number, less what the chain says."),
+            (15.2, "The cells are unequal, so the chain is calibrated with random edges. Left over: 5 ps.")]
+    for y, text in ((ya, "the clock:\na tick every 2 ns"), (yb, "an edge\nto be timed"), (yc, "a chain of\nfast cells")):
+        label(ax, 5.0, y, text, ha="left")
+    ax.plot([X(-0.35), X(4.2)], [ya - 3.0, ya - 3.0], color=fs.GRID, lw=1.5, zorder=1)
+    for n, name in ((0, "tick n"), (1, "tick n + 1"), (2, "tick n + 2")):
+        ax.plot([X(2 * n)] * 2, [ya - 3.0, ya + 3.6], color=fs.BLUE, lw=4.0, zorder=5, solid_capstyle="butt")
+        label(ax, X(2 * n), ya + 6.0, name, size=T_NOTE, color=fs.INK2)
+    sig, = ax.plot([], [], color=fs.ORANGE, lw=3.2, zorder=5, solid_joinstyle="round")
+    head, = ax.plot([], [], color=fs.INK, lw=1.4, zorder=7)
+    frz, = ax.plot([], [], color=fs.INK2, lw=1.4, ls=(0, (4, 3)), zorder=2)
+    cw = 2.0 * k / ncell
+    cells = [Rectangle((0, yc - 2.6), cw, 5.2, fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=0.8, zorder=3) for _ in range(ncell)]
+    for r in cells:
+        ax.add_patch(r)
+    said = label(ax, 0, yc - 6.4, "", ha="center")
+    c.footer("The real chain: 257 counts in 2 ns, 7.8 ps each on average. Measured on a ZCU102 with no card fitted: 5.0 ps rms. 40 cells drawn.")
+
+    def draw(t):
+        i = 1 if t >= runs[1][0] else 0
+        t0, r, ta = runs[i]
+        tn = min(2.0, -0.3 + max(0.0, t - t0) / r)                         # nanoseconds after tick n; it stops at tick n + 1
+        frozen = tn >= 2.0
+        head.set_data([X(tn)] * 2 if not frozen else [], [yb - 4.0, ya + 4.4] if not frozen else [])
+        xs = [X(-0.35), X(ta), X(ta), X(max(tn, ta))] if tn >= ta else [X(-0.35), X(tn)]
+        sig.set_data(xs, [yb - 2.0, yb - 2.0, yb + 2.0, yb + 2.0][:len(xs)])
+        got = max(0.0, tn - ta) / 2.0                                     # the share of the chain the edge has passed
+        for j, rc in enumerate(cells):
+            rc.set_x(X(ta) + j * cw)
+            rc.set_facecolor(fs.ORANGE if (j + 1) / ncell <= got else fs.PANEL)
+            rc.set_visible(tn >= ta - 0.25)
+        frz.set_data([X(2.0)] * 2 if frozen else [], [yc - 3.6, ya - 3.0] if frozen else [])
+        said.set_position(((X(ta) + X(2.0)) / 2, yc - 6.6))
+        said.set_text("%d of %d cells: %.2f ns before the tick" % (round(got * real), real, 2.0 - ta) if frozen else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, stamper, line]
 
 
 if __name__ == "__main__":

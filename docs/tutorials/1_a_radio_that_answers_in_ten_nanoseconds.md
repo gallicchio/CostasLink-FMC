@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Nine short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Twelve short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -115,7 +115,7 @@ axis: a 5 x 5 grid, which is 24 messages and the idle. Using the middle three le
 ![The 3 x 3 and 5 x 5 grids on the I/Q plane, and one message against time](img/t1_04_grid.png)
 
 The grid as the receiver sees it, with the idle at its centre, and one axis against time. The dashed lines are the
-thresholds of section 7.
+thresholds of section 8.
 
 ### 4. A message is six metres of the wave
 
@@ -134,7 +134,7 @@ jack, while most of the 6 m is still in the air.
 
 The wave also thins as it spreads. After 1 km at 5.8 GHz, one part in 60 billion of the power sent would reach a
 plain antenna (108 dB). Dishes at both ends, which concentrate the beam, win back 48 dB of that. What is left has to
-stand well clear of the receiver's own noise, and that sets the range (section 10).
+stand well clear of the receiver's own noise, and that sets the range (section 12).
 
 ### 5. The receiver multiplies by its own carrier
 
@@ -153,9 +153,30 @@ carrier of several GHz leaves room for both: here the ripple is at 11.6 GHz, and
 a step of about a nanosecond.
 
 **On this board** the demodulator is an ADL5380, after two low-noise amplifiers and a step attenuator. Its I and Q
-outputs go through one fast amplifier each, straight to the comparators of section 7.
+outputs go through one fast amplifier each, straight to the comparators of section 8.
 
-### 6. Lock: stop the picture turning
+### 6. 5.8 GHz from a 25 MHz crystal
+
+![5.8 GHz from a 25 MHz crystal](anim/pll.gif)
+
+[MP4 for a slide](anim/pll.mp4) · [still](anim/pll.png)
+
+Both ends need a carrier: a steady wave at 5.8 GHz. Nothing that oscillates that fast is steady by itself, and
+nothing steady oscillates that fast. A quartz crystal holds its frequency to parts in a million, but it rings at
+tens of megahertz. A tunable oscillator on a chip reaches 6 GHz, but it drifts with every change of temperature and
+supply.
+
+A synthesizer joins the two. It counts the fast oscillator's turns and marks every 232nd. It sets those marks
+against the crystal's ticks. And it steers the fast oscillator, a little faster when its mark comes late and a little
+slower when early, until mark and tick fall together. From then on the oscillator makes exactly 232 turns for each
+one of the crystal's: 5.8 GHz from 25 MHz, as steady as the crystal. The arrangement is called a phase-locked loop.
+
+**On this board** there are two synthesizers, one for the carrier it sends and one for the receiver's copy. The
+receiver's (a MAX2871) multiplies a 25 MHz crystal oscillator by 232, and that crystal oscillator can be pulled a
+little by a voltage. That voltage is the handle the next section's loop turns. (On the two carriers that the timing
+of Tutorial 2 uses, 5.25 and 5.75 GHz, the counts are 210 and 230.)
+
+### 7. Lock: stop the picture turning
 
 ![Lock: stop the picture turning](anim/lock.gif)
 
@@ -183,7 +204,7 @@ in 0.6 to 1.5 ms (simulated, [`sim/lock`](../../sim/lock/carrier_loop.py)).
 
 ## Part 3. Deciding without a clock
 
-### 7. The pattern of comparators is the message
+### 8. The pattern of comparators is the message
 
 ![The pattern of comparators is the message](anim/windows.gif)
 
@@ -214,7 +235,7 @@ laid on the copper, the demodulator and the amplifiers, with the noise of a link
 3 x 3 grid are overlaid, six noisy runs each. Every trace crosses its threshold once and stays across: the decision
 is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
 
-### 8. A sampler waits for its clock; a comparator does not
+### 9. A sampler waits for its clock; a comparator does not
 
 ![A sampler waits for its clock; a comparator does not](anim/clockless.gif)
 
@@ -239,13 +260,28 @@ ZCU102), beside this card's whole path, to one scale.
 
 ## Part 4. This board
 
-### 9. Nine nanoseconds, leg by leg
+### 10. One message through the card: wave, bits, wave
+
+![One message through the card: wave, bits, wave](anim/through.gif)
+
+[MP4 for a slide](anim/through.mp4) · [still](anim/through.png)
+
+Everything so far, on one time axis: what a probe would show at five places on the board while one challenge comes
+in and its answer goes out. The step in the wave reaches the receive jack. Amplified and mixed down, it is a level,
+I, that rises towards its threshold. As it crosses, a comparator flips, and from there to the transmit wires the
+message is bits. The FPGA takes the comparators' pattern through one look-up table and switches the wires. The wires
+set the modulator, and the answer leaves the transmit jack as a step in the outgoing wave.
+
+No trace in the picture waits for anything. Each starts as soon as the one above it allows, and the delays between
+them are the time signals take to cross copper and silicon.
+
+### 11. Nine nanoseconds, leg by leg
 
 ![Nine nanoseconds, leg by leg](anim/turnaround.gif)
 
 [MP4 for a slide](anim/turnaround.mp4) · [still](anim/turnaround.png)
 
-All of it together: the card's path from its receive jack to its transmit jack. Each leg is a delay set by physics or
+The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or
 by a data sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the
 FPGA from pin to pin, and the same again on the way out. They add up to 8.6 ns (estimated; 6.7 to 12.3 ns over
 temperature, supply and the spread between parts). In that time light goes 2.6 m.
@@ -293,11 +329,22 @@ into the modulator instead of a 2.4 ns driver.
 The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
 reason was never found. Measuring that edge is the first test of a built board.
 
-### 10. What limits it: noise, and so range
+### 12. What limits it: noise, and so range
 
-A decision with no clock has no moment at which noise is ignored. A peak of noise that crosses a threshold while the
-link idles is a false message. How often that happens falls very steeply as the signal grows against the noise, so
-there is a least signal-to-noise ratio the link needs, and from it a greatest distance.
+![Why 32 dB: a peak of noise is a false message](anim/noise.gif)
+
+[MP4 for a slide](anim/noise.mp4) · [still](anim/noise.png)
+
+A decision with no clock has no moment at which noise is ignored. A clocked receiver looks at its signal once a
+symbol and is blind in between. A comparator is always looking, and a peak of noise that crosses its line while the
+link idles is a false message.
+
+How often that happens depends on how far the line is from the idle, counted in units of the noise's own size. That
+count is what a signal-to-noise ratio measures, and the dependence is very steep, because large peaks of noise are
+rare in the way the tails of a bell curve are rare. In the animation the same noise is drawn at four strengths. At
+20 dB of signal to noise, peaks cross all the time. At 26 dB the trace looks clean, yet a million peaks a second
+still cross. At 29 dB, 800 a second. At 32 dB, one an hour. So there is a least signal to noise that the link needs,
+and from it a greatest distance.
 
 #### Slide: The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB
 
@@ -319,7 +366,7 @@ gives 45 dB of signal to noise at 1 km (estimated). Holding 6 dB back for pointi
 2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
 2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
-### 11. For the record: three more of this board's numbers
+### 13. For the record: three more of this board's numbers
 
 These three are for a reader who wants to check the design, not for a first talk.
 

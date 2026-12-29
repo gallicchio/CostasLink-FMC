@@ -4,9 +4,10 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Nine slides. Each is a 16:9 slide (PNG and SVG in [`img/`](img/)); the tag at the top right says whether its numbers
-are a **design**, **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board
-exists.
+One animation and nine slides. Each section first says in plain words what question its model answers, then what it
+found on this board. The animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
+PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
+**computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) and
@@ -49,7 +50,11 @@ one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md
 
 ![Levels through the receive chain for the weakest and the strongest signal, against each stage's limit](img/t3_rx_levels.png)
 
-The circuit model, on the receive chain. Each column is a stage; the black bar above it is where that stage
+A receiver must cope with signals that differ a hundred thousand times in power, from a far dish to a transmitter
+across the bench. Every stage in it has a floor, its own noise, and a ceiling, the level at which it stops being
+linear ("compresses"). Levels are counted in dBm: 0 dBm is one milliwatt, and every 10 dB is a factor of ten.
+
+The circuit model follows a signal through the receive chain. Each column is a stage; the black bar above it is where that stage
 compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3 grid its 32 dB over
 the noise at the comparators: −55 dBm at the jack. The orange line is the strongest, with the step attenuator turned
 fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 52 dB.
@@ -61,7 +66,11 @@ the stages behind it clip first.
 
 ![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
 
-The same chain's noise. With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid
+Every amplifier adds noise of its own to what the antenna delivers. The noise figure says by how much the chain as
+a whole worsens the signal-to-noise ratio: 3 dB means the receiver itself doubles the noise. The first amplifier
+matters most, because everything after it sees the signal already enlarged.
+
+With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid
 and the data sheets' typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond
 it the attenuator uncovers the noise of the stages behind, and each further dB of attenuation costs nearly a dB of
 noise figure. So the attenuator is a tool for strong signals, not a free level control.
@@ -80,7 +89,28 @@ unseen with no reason written yet: that is the work list. One caution belongs on
 models and the program were written by the same author from the same data sheets, so a misread data sheet passes
 both.
 
-### 6. As laid, both chains keep their gain across the band
+### 6. Why every fast trace is 50 ohm
+
+![Why every fast trace is 50 ohm](anim/line.gif)
+
+[MP4 for a slide](anim/line.mp4) · [still](anim/line.png)
+
+At 5.8 GHz a signal on this board is a wave 28 mm long, so a few millimetres of trace hold a good part of a cycle.
+A trace is then not a wire that is at one voltage all along. It is a path that a wave travels down, between the
+copper and the ground plane under it.
+
+The trace's shape, its width and its height over the plane, sets the ratio of voltage to current in that wave: the
+trace's impedance. As long as the shape stays the same, the wave runs on undisturbed. Where the shape changes, the
+ratio no longer fits, and part of the wave turns back. In the animation a trace widens so that its impedance halves:
+a third of the pulse's voltage returns, upside down, and 11 % of its power never arrives. What returns also runs
+back into the part that sent it, and can upset that.
+
+So the whole radio is built to one impedance, 50 ohm: every amplifier's input and output, every trace between them,
+the connectors and the cables. On this board's stack that is a trace 0.30 mm wide over a plane 0.21 mm below it. The
+next three sections are about the places where keeping it is hard: the pads of the parts, and the jack where the
+cable meets the board.
+
+### 7. As laid, both chains keep their gain across the band
 
 ![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
 
@@ -91,10 +121,10 @@ from the board file.
 
 As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.5 and 1.0 dB under the makers' own
 circuits (the receiver's 3 dB pad counted on both sides). Across the band the worst shortfalls are 2.2 and 2.6 dB,
-where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator sets each chain's level, so that costs a
-little margin and no function.
+where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator sets
+each chain's level, so that costs a little margin and no function.
 
-### 7. An end launch reflects 1/800 of the power, not half
+### 8. An end launch reflects 1/800 of the power, not half
 
 ![Reflection at the antenna jack for three launches, by 3D field solve](img/t3_04_launch.png)
 
@@ -106,7 +136,7 @@ pin's barrel and stub are about 1 pF to ground. An end launch alone reflects 2 %
 of ground left along the board's edge on the layer below, reflects about 1 part in 800 across the band. That strip
 is 0.25 mm of copper, and no circuit model would have asked for it.
 
-### 8. Where the wave leaves the cable and takes to the board
+### 9. Where the wave leaves the cable and takes to the board
 
 ![The electric field at 5.8 GHz in the end launch, from the side and from above](img/t3_07_field.png)
 
@@ -120,7 +150,7 @@ it, and the pad's field runs through the whole board to the bottom layer, 1.44 m
 that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
 the line takes over.
 
-### 9. The fan must blow across the card, not along it
+### 10. The fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 
@@ -143,6 +173,7 @@ where the fan goes, and the release gate checks that case.
 - **What is still open** is listed where the next person will look: the top of [`HANDOFF.md`](../../HANDOFF.md) and
   [`docs/SIMULATION_PLAN.md`](../SIMULATION_PLAN.md).
 
-The slides' scripts: [`figs_board.py`](figs_board.py) and [`sim/circuit/figures.py`](../../sim/circuit/figures.py).
+The pictures' scripts: [`anims.py`](anims.py), [`figs_board.py`](figs_board.py) and
+[`sim/circuit/figures.py`](../../sim/circuit/figures.py).
 The lessons from this and the boards before it, written for the next design:
 [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).
