@@ -194,7 +194,7 @@ twice without `quiet.v`, none with it. **The price:** no message may come until 
 
 **The antenna's own cable makes a copy too** (`cable_echo.py`). What comes down the cable is returned a little by the card, by the antenna once more, and arrives a round trip late; the sending end makes
 another. With 14 dB of return loss at the antennas, 1 m of LMR-400 and both ends in step at 5.8 GHz they came to -16.5 dB with 100 pF at the jacks and come to -19.2 dB with 1.5 pF: the 3 x 3 grid has room (0.34 of its half step), the 5 x 5 not
-(0.58). 10 m of cable make it -25.5 dB, 20 m -32.5. Both cures leave 0.57 and 0.51 of the half step free whatever the cable. The card's return is the whole board as laid; the antenna's is a guess from data sheets of its kind.
+(0.58). 10 m of cable make it -25.5 dB, 20 m -32.5. Both cures leave 0.57 and 0.51 of the half step free whatever the cable. The card's return is the whole board as laid; the antenna's was a guess from data sheets of its kind, and the lab's two grids measure 12 to 16 dB (section 10).
 
 **On a roof the height matters.** The open ground (or roof) between the dishes sends a copy back, and a 24 dBi dish does not tell it from the direct wave.
 
@@ -339,8 +339,14 @@ another way, the station's own transmitter answering meanwhile, trembling oscill
 | 3 x 3 | 300 m | 64 dB at 500 MHz | -17 dB | 10 C | settled | 0 of 7200 | none |
 | 5 x 5 | 1000 m | 80 dB at 900 MHz | -24 dB | 10 C | settled | 0 of 7200 | none |
 | 5 x 5 | 1000 m | 80 dB at 900 MHz | -24 dB | 10 C | taken | 1 of 7200 | none |
-| 3 x 3 | 1000 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 4945 of 7200 | 5882 |
-| 5 x 5 | 1000 m | 77 dB at 900 MHz | -12 dB | 20 C | idle | 1972 of 7200 | none |
+| 3 x 3 | 1000 m | 76 dB at 500 MHz | measured antennas, 5.25 GHz | 10 C | settled | 0 of 7200 | none |
+| 3 x 3 | 1000 m | 76 dB at 500 MHz | measured antennas, 5.75 GHz | 10 C | settled | 0 of 7200 | none |
+| 5 x 5 | 1000 m | 88 dB at 500 MHz | measured antennas, 5.25 GHz | 10 C | taken | 6 of 7200 | none |
+| 5 x 5 | 1000 m | 88 dB at 500 MHz | measured antennas, 5.75 GHz | 10 C | taken | 154 of 7200 | none |
+| 5 x 5, settled for 1.65 ns | 1000 m | 88 dB at 500 MHz | measured antennas, 5.25 GHz | 10 C | taken | 0 of 7200 | none |
+| 5 x 5, settled for 1.65 ns | 1000 m | 88 dB at 500 MHz | measured antennas, 5.75 GHz | 10 C | taken | 15 of 7200 | none |
+| 3 x 3 | 1000 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 4990 of 7200 | 5891 |
+| 5 x 5 | 1000 m | 77 dB at 900 MHz | -12 dB | 20 C | idle | 2119 of 7200 | none |
 
 "Settled": on messages held until they rest, as the bring-up program does it. "Taken": on the points as they stand when the timer ends. "Idle": by the drawing. The last two rows lie beyond the limits, to show that the test can fail.
 
@@ -352,3 +358,20 @@ another way, the station's own transmitter answering meanwhile, trembling oscill
 * **A longer settling time does not help the 5 x 5 grid** once the echo and the own answer are there: 15 to 17 wrong in 4800 with 1.5 and 1.8 ns, none with 1.2, 35 with 0.9.
 * The answer's moment wanders with the message by 0.3 to 0.5 ns (1 to 99 %). The verifiers must allow for it.
 * Not in it: other people's transmitters, more than one copy, a gate delay other than the 0.15 ns taken here, and anything measured.
+
+## 10. The lab's own antennas, measured (`measured_air.py`, 2026-12-29)
+
+Until here the antennas were ideal: 24 dBi each, with no memory. Rev A's two grid antennas (sold as 24 dBi, 5.15 to 5.85 GHz) were **measured** facing each other across a room of about 16 m with their 10 m cables, on 2026-11-03 and again on
+2026-11-06 (HP 8720ES, 3 to 6.5 GHz), and each cable by itself. The sweep is a radio channel, and this card's messages can be sent through it, in simulation.
+
+* **They are weaker than their label.** Together 41 dB at 5.75 GHz and 39 at 5.25 (Friis, cables taken off), 19 to 20 dBi each. In October, freshly peaked, 44 dB at 5.8 GHz (rev A's `BRINGUP.md`). The budget has 48 less 3.3 for connectors, pointing and
+  polarisation. So with these antennas the ranges are 0.94 of the table's at the best, 0.65 at 5.75 GHz and 0.56 at 5.25 as they stood in November: **1.1 to 1.9 km for the 3 x 3 grid, not 2.0.**
+* **They make a copy of their own: -14 dB, 2.1 ns late,** the same in both measurements and with the cables divided out. It is stronger than what section 5 allows either grid without the cures (-15 and -22 dB). The room's own echoes are all more than 28 dB down.
+  Seen finer, there are two of -18 dB, at 1.2 and 2.0 ns. Those are the times of one more trip between feed and mirror, and of one more trip along the antenna's own lead; that these cause them is likely, not shown.
+* **What it takes of the half step (0.5):** 3 x 3 0.22 to 0.37 at three carriers, 5 x 5 0.23 to 0.66 (0.11 and 0.20 without antennas). **With both cures of section 5 at least 0.46 and 0.42 are left** (0.57 and 0.51 without antennas). So with real antennas the
+  cures are not for bad rooms only: always set the thresholds on received messages, and always keep silent after an answer.
+* **With all the faults of section 9 as well,** the 3 x 3 grid still answers 14 400 messages of 14 400 right. The 5 x 5 grid errs in 2 of 100 at 5.75 GHz with a settling time of 1.2 ns, and in 2 of 1000 with 1.65 ns: with such antennas set `settle.v` to 14 stages, not 11.
+* **A wave spends 1.6 ns in each of them:** 1.07 ns in the lead from the plug to the feed and 0.51 ns between feed and mirror (15 cm), read from the reflections at the plug, four readings within 0.04 ns. The prover receives through one and answers through one:
+  **3.2 ns on top of the card's 9.4,** before any cable. An antenna whose feed is its plug (a horn, or a coax-fed panel) saves most of that.
+* **They return 12 to 16 dB into their cables** in the two bands (10.4 at the worst frequency). `cable_echo.py` had guessed 14.
+

@@ -60,6 +60,8 @@ a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 bil
   2 million of its own events as a reply; at 600 MHz, none in 100 million (measured).
 - **Measure the dishes' isolation** (one dish's transmit jack to its neighbour's receive jack, against angle and
   polarization) before trusting a geometry: rev A's test 6.
+- **Count the antennas' own delay in the race:** a wave spends 1.6 ns in one of the lab's grids, between the mirror's plane and the plug (measured: 1.07 ns of lead, 0.51 ns from mirror to feed), so receiving and answering add 3.2 ns to the
+  card's 9.4, a metre of doubt. A horn, or a panel fed at its plug, saves most of it. And with these antennas use both cures always, and 14 stages in `settle.v` on the 5 x 5 grid (`sim/concept/NOTES.md` section 10).
 - **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is 1 dB
   short of what the 3 x 3 grid needs (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
   coax by the module's antenna feed) restores the cable's loss; the module's antenna jacks already carry the switched,

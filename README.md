@@ -118,7 +118,8 @@ This board drives short wires from low resistances. Its edge is still the first 
 
 **From jack to jack is not from antenna to antenna.** A station that sends on one carrier while it receives on another
 must keep its own +20 dBm out of its receiver: 61 to 88 dB in all, by grid and distance, with the carriers 500 MHz
-apart. What the antennas do not give, a filter ahead of the receive jack must, and it adds 0.6 to 1.8 ns. With the carriers
+apart. What the antennas do not give, a filter ahead of the receive jack must, and it adds 0.6 to 1.8 ns. And an antenna is not a point:
+in each of the lab's grid dishes a wave spends 1.6 ns between the mirror and the plug (measured), 3.2 ns for the way in and the way out. With the carriers
 900 MHz apart and 65 dB between the antennas the 3 x 3 grid needs none at 1 km (computed,
 [`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 7).
 
@@ -156,7 +157,7 @@ The circuit is a model in Python (1105 parts, 674 nets); the schematic, the copp
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1478 of 2045 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
-grid), made-up boards gave no wrong answer in 28 800 simulated messages of the 3 x 3 grid ([`sim/concept`](sim/concept/NOTES.md), section 9).
+grid), made-up boards gave no wrong answer in 43 200 simulated messages of the 3 x 3 grid, a third of them sent through the lab's two dishes as a network analyzer measured them ([`sim/concept`](sim/concept/NOTES.md), section 9).
 None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_copper.md),
 [`docs/METHOD.md`](docs/METHOD.md), [`docs/GATES.md`](docs/GATES.md)).
 
@@ -209,12 +210,13 @@ How far one link reaches at 5.8 GHz, by link budget (estimated), for the 3 x 3 g
 **3 km on the 3 x 3 grid** is 3.3 dB beyond the bare module. A +27 dBm amplifier and an LNA at each dish reach it
 with 3.7 dB to spare, and the antenna jacks already carry their DC (10 to 15 V, 0.5 A).
 
-The budget: +20 dBm at the transmitter's peak; 24 dBi dishes at both ends (the ones in hand); free space, 107.7 dB
+The budget: +20 dBm at the transmitter's peak; 24 dBi dishes at both ends; free space, 107.7 dB
 at 1 km; 4 dB allowed for cables, connectors, pointing and polarisation; a 3 dB noise figure in 200 MHz: 44 dB of
 signal to noise at 1 km. The 3 x 3 grid needs
 32 dB at the peak and the 5 x 5 36 (one false message an hour), with 6 dB held back for Fresnel clearance and
 weather. Without that reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about
-8 km. Outdoors the link needs an experimental licence in any case, because its quick edges make it 530 MHz wide
+8 km. **These are distances for dishes that give their 24 dBi.** The lab's two grids are sold as 24 and measured 19 to 22 each, which makes 1.1 to 1.9 km of
+the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors the link needs an experimental licence in any case, because its quick edges make it 530 MHz wide
 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 8); above +20 dBm the radiated power is one more question for it. The working:
 [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
 

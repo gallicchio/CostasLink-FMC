@@ -11,7 +11,7 @@ in a row, and with equal cables they come at the same moment and may add. over_t
 
 The card's return is the whole board as laid, every device in place (sim/aslaid/cascade.py), at the two bands. Until 2026-12-29 both jacks' blocks were 100 pF and
 the first amplifier's shunt 18 nH, as the makers draw them; now 1.5 pF and 2.7 nH (gen/blocks2.py). The antenna's return is taken as 14 dB (a good dish or
-panel by its sheet), and 20 dB as what a selected or tuned one does. Computed; nothing is measured. Writes cable_echo.json.
+panel by its sheet; the lab's two grids measure 12 to 16, measured_air.py), and 20 dB as what a selected or tuned one does. Computed; nothing is measured. Writes cable_echo.json.
 """
 import json
 import os

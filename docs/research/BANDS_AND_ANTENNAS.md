@@ -96,7 +96,7 @@ link still carries one station's frequency to another. Not designed; a second sm
 
 | band | buy first | gain, beam | isolation | price | fallback |
 |---|---|---|---|---|---|
-| 5 to 6 GHz | the grids already in hand | 24 dBi, about 10 degrees | | | |
+| 5 to 6 GHz | the grids already in hand | sold as 24 dBi, **measured 19 to 22** (`sim/concept/NOTES.md` section 10), about 10 degrees | | | |
 | 5 to 6.4 GHz, for three links at one site | RF Elements UltraHorn TP 5-24: a horn sold for crowded towers | 24 dBi, 11 degrees | front-to-back 40 dB, "no side lobes" (no figure published), two polarizations | $299 before tax; needs the maker's waveguide-to-coax adaptor | |
 | 5 to 7 GHz, one dish for both directions | a two-port dish: Ubiquiti UISP Dish (5.15 to 6.875 GHz) or KP Performance KP-6PDN-2 (4.95 to 7.125 GHz) | 30 dBi, 5 to 6 degrees | two polarizations; 20 dB between ports (Ubiquiti), 35 dB front-to-back (KP's sibling) | $159; about $230 each in a pair | |
 | 3.3 to 3.8 GHz | Ubiquiti RD-3G26, if still stocked | 26 dBi, 7 degrees | front-to-back 33 dB, 35 dB between polarizations | $229 list | Laird $298, L-com $438. **Nothing cheap was found** |

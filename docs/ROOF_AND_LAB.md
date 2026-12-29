@@ -109,7 +109,7 @@ and with none 0.8 dB higher.)
 * **Inside about 300 m, bare coax carries even the 5 x 5 grid** with 20 m of LMR-400: 41 dB against 36, 5 dB to spare.
 * **At 1 km, 20 m of LMR-400 is 1 dB short of what the 3 x 3 needs**: use LMR-600 (3 dB to spare) or Heliax, or fit the mast unit.
 * **The cable makes an echo of its own**, which the loss above does not show (2026-12-29, computed: `sim/concept/cable_echo.py`). The card returns a little of what comes down the cable, the antenna returns a little of
-  that, and a copy of every message arrives one round trip late; the sending end makes another. With 14 dB of return loss at the antennas (a good one by its sheet), LMR-400 of the same length at both ends, and the two copies in step, at 5.8 GHz:
+  that, and a copy of every message arrives one round trip late; the sending end makes another. With 14 dB of return loss at the antennas (the lab's grids measure 12 to 16), LMR-400 of the same length at both ends, and the two copies in step, at 5.8 GHz:
 
   | cable at each end | the copies together, at most | 3 x 3 grid, thresholds set on the idle | 5 x 5 |
   |---|---|---|---|
@@ -135,6 +135,10 @@ loss, falls to the grid's need plus the reserve:
 | a mast unit (PA +20 dBm, LNA) at each dish | 0.7 dB | 2.0 km | 1.3 km |
 | a mast unit with a +27 dBm PA | 0.7 dB, +7 dB | 4.6 km | 2.8 km |
 | a mast unit with a +30 dBm PA | 0.7 dB, +10 dB | 6.5 km | 4.0 km |
+
+**The lab's own grids are weaker than their label** (measured with rev A in October and November; `sim/concept/measured_air.py`): 39 to 44 dB for the pair, where this table has 44.7 (48 less 3.3 for connectors, pointing and polarisation). With them take
+0.55 to 0.95 of each distance: 1.1 to 1.9 km for the bare module on the 3 x 3 grid. Peak them on the received level before believing a range. A wave spends 1.6 ns in each of them between mirror and plug, and they make a copy of every message 2.1 ns late and
+14 dB down, so both cures are needed with them always: thresholds set on received messages, silence after an answer.
 
 **At 3 km (Jason's aim) on the 3 x 3 grid**: the bare module is 3.3 dB short; a +27 dBm mast PA and an LNA leave
 3.7 dB to spare (+30 dBm, 6.7 dB). Without the reserve every range doubles. Dish gain counts twice: 30 dBi dishes
