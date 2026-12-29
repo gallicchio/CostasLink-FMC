@@ -10,7 +10,7 @@ ai-pcb-design's `guide/verification/gates.md` asks that every board answers its 
 | 2c pin numbers | `tools/check_part.py` (each pin cites its data sheet's line), `tools/compare_parts.py` | 0 blocking |
 | 2d standard connectors | `gen/fmc_pins.py`, `tools/fmc_carriers.py` | 60 of 60 on every carrier |
 | 3 path trace | `gen/draw.py` reads the schematic back through KiCad | the same as the model |
-| 4 no word over another | `tools/sch_text_check.py` | 0 |
+| 4 no word over another, none on a box that is not its own | `tools/sch_text_check.py` | 0 |
 | 5 DRC, parity | `tools/drc.py`, `tools/parity_check.py` | 0 errors, 0 unconnected; 1 warning, the spare probe via U1021_SPARE |
 | 6 3D models, jacks at the edge | `tools/models3d.py`, `tools/jack_lands.py` | every part has one; 5 edge jacks right |
 | 7, 18 silkscreen | `gen/jack_labels.py`, `tools/silk_marks.py`, `tools/marks_check.py` (no text off the board, none cut by a mask opening), `tools/shell_ink.py` (ink under every upright jack; nothing under the DC jack's live foot) | 134 of 134 marks at pin 1 |

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T09:52:58")
+		(date "2026-12-29T10:38:24")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -21355,7 +21355,7 @@
 				(names "/references, the VCXO's loops/")
 				(tstamps "/b8e26fe6-01be-f166-93b9-4dc3b5aefcf7/")
 			)
-			(tstamps "a4327c64-a041-f5d6-a83f-08f2f0e769e6" "b90d3d70-fd75-b5d3-5bd0-bedda1972b57"
+			(tstamps "b90d3d70-fd75-b5d3-5bd0-bedda1972b57" "a4327c64-a041-f5d6-a83f-08f2f0e769e6"
 				"54fa5e83-29a1-80d9-3cc1-48aabcef6352"
 			)
 			(units

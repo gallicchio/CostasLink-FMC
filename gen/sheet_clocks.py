@@ -283,7 +283,7 @@ def middle(x, y):
 # ---- what the boxes say ---------------------------------------------------------------------------------------------------------
 def say():
     # REF IN
-    a, b, c, y = 11 * G, 41 * G, 71 * G, 65 * G
+    a, b, c, y = 11 * G, 41 * G, 71 * G, 67 * G
     note(a, y, "For a clock better than the card's own: 10 or 25 MHz from a rubidium clock, a maser, a GPS receiver. U650 compares the jack with a level that software sets "
          "(REFIN_D): 0 V for a sine, the middle of the swing for logic.", cols=36)
     warn(a, y + 16 * G, "-1 TO +2.5 V AT THE JACK\nMore than that U650 cannot compare. A sine of +10 dBm just fits; so does 3.3 V logic from a source of 50 ohm.", cols=36)

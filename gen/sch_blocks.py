@@ -39,7 +39,7 @@ def gain_block(ref, src, lead, choke, feed, c_node, c_rail, text, skip=()):
         down(c, xc, top[1], text="left")
     grounds(u, ["13"])
     finish(u, skip=skip)
-    about(u, text, cols=44, dy=2 * G)
+    about(u, text, cols=40, dy=2 * G)
     return u, n
 
 

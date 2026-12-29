@@ -471,7 +471,7 @@ def draw(c):
          "the op-amps that set their thresholds, and the reference clock's buffer." % mA("2V5"), cols=52)
     yn = yp + 32 * G
     cp = pump(xa, yn)
-    note(xcap, yn - 7.62, "N2V5: -2.50 V, %s\nU340, LM27761: it fills C341 from 3.8 V, turns it upside down and empties it into C342, two million times a second. Its own regulator "
+    note(xcap + 3.81, yn - 7.62, "N2V5: -2.50 V, %s\nU340, LM27761: it fills C341 from 3.8 V, turns it upside down and empties it into C342, two million times a second. Its own regulator "
          "follows (105k over 100k). D340 holds the rail at ground when 2V5 dies after it: the comparators between the two would pull it up." % mA("N2V5"), cols=52)
     why(469.9, 492.76, "WHY A RAIL BELOW ZERO\nThe input jacks take pulses that stand on 0 V or go below it. A comparator can only judge what lies between its supplies.", cols=54)
     why(584.2, 492.76, "WHY A CHARGE PUMP AND NOT A THIRD SWITCHER\nIt needs no coil, so no magnetic field, and this rail is small. Its ripple, 2 mV at 2 MHz, is nothing beside pulses of "
