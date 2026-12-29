@@ -43,6 +43,7 @@ LINE = {n: k for k, n in enumerate(["IW1", "IW2", "IW3", "IW4", "QW1", "QW2", "Q
 LINES = list(LINE)
 DAC = {n: divmod(k, 8) for n, k in LINE.items()}                              # line -> chip in the chain, output: U930 0 to 7, U931 0 to 7
 DAC["REFIN"] = (2, 4)
+EDGE = {"IW1": -0.5, "IW2": 0.5, "IW3": 1.5, "IW4": 2.5, "QW1": -1.5, "QW2": -0.5, "QW3": 0.5, "QW4": 1.5, "SGN_I": 0.0}      # each window comparator's edge, in steps from zero; the idle stands at I = 1. The 3 x 3 grid uses 0.5 and 1.5 on I, -0.5 and 0.5 on Q
 LINKS = {"IN01": 3, "IN45": 4}                                         # U1202, port 1
 VMID = 2.402                                                                      # V, the arms' rest: 3V3_A x 0.7278
 # telemetry: channel -> name, volts per volt at the converter, lowest, highest (docs/BRINGUP.md section 2)
@@ -53,6 +54,7 @@ PAD_DB = 3.0                                                                    
 CMP_SAFE_DBM = 6.0                                                                # at the demodulator. A full-size grid peaks at +5 dBm there; a leg of an arm passes the TLV3801's 3.6 V at about +7 (sim/circuit/NOTES.md, 2)
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 SUDO = "CLFMC_SUDO"                                                               # the environment variable with the password that sudo on the carrier asks for, if it asks
+TH_MS = 7                                                                         # ms from a word to a threshold's converter until its comparator has it: 1 kohm and 1 uF at an arm's, 6 kohm and 100 nF at a jack's
 BIAS = 0.5                                                                        # V at the trims that leaves those pins alone; they wake at 0 V and pull the bias 0.05 V low
 
 
@@ -609,13 +611,13 @@ class Module:
         rest = {}
         for n in LINES:
             self.threshold(n, VMID + 0.15 if n[1] in "WG" else 0.4)
-        self.wait(1)
+        self.wait(TH_MS)
         rest = self.rd(0x60)
         self.step("all fifteen lines with the thresholds above", "%04x" % rest, "0000", rest == 0, "a signal at a jack, or a comparator's line that is stuck: bit 0 is IW1, bit 9 IN0")
         for n, k in LINE.items():
             mid = VMID if n[1] in "WG" else 0.0
             self.threshold(n, mid - (0.15 if n[1] in "WG" else 0.4))
-            self.wait(0.2)
+            self.wait(TH_MS)
             got = self.rd(0x60)
             self.threshold(n, mid + (0.15 if n[1] in "WG" else 0.4))
             self.step("%s alone rises under its input" % n, "%04x" % got, "%04x" % (1 << k), got == 1 << k, "the comparator of %s, its DAC output, its pair at the connector" % n)
@@ -749,27 +751,28 @@ class Module:
         self.trims()
         return r
 
-    def point(self, i, q):
+    def point(self, i, q, looks=1):
         """The mean of I + jQ with a pattern on the transmit pairs, the loop holding still meanwhile; and the comparators' lines.
         A held loop leaves the VCXO on one code, up to 23 Hz from the carrier, and the point turns by 8 deg in each ms (measured on a ZCU102 without the card, 2026-12-25).
-        So everything from the hold to its end goes to the carrier in one piece, about 0.1 ms: no answer is waited for in between."""
+        So everything from the hold to its end goes to the carrier in one piece, about 0.1 ms: no answer is waited for in between. looks: how often the lines are read; over one, a list."""
         a = self.l.asks(["w a0 3", "w 70 %x" % (q << 4 | i), "s 50", "w 90 0", "w 94 1", "s 20",      # 50 us to settle; the 1024 samples used take 13 us
-                         "r 60 1", "w 70 3f", "w a0 1"])
-        if a[:6] + a[7:] != ["ok"] * 8:
+                         *["r 60 1"] * looks, "w 70 3f", "w a0 1"])
+        if a[:6] + a[6 + looks:] != ["ok"] * 8:
             raise Fault("a point's nine lines were answered with %r" % a)
         z = self.captured(1024)[256:].mean() - self.offset
         self.wait(25)
-        return z, int(a[6], 16)
+        ln = [int(x, 16) for x in a[6:6 + looks]]
+        return z, ln if looks > 1 else ln[0]
 
-    def quiet_bus(self, work):
-        """Something for the serial bus while the loop is closed: the loop lets go of it for that moment and goes on from the code it had."""
+    def quiet_bus(self, work, ms=100):
+        """Something for the serial bus while the loop is closed: the loop lets go of it for that moment and goes on from the code it had. ms: what it gets to settle."""
         self.wr(0xA0, 3)
         code = self.rd(0xB4)
         self.wr(0xA0, 0)
         work()
         self.select("vcxo")
         self.wr(0xAC, code), self.wr(0xA0, 1)
-        self.wait(100)
+        self.wait(ms)
 
     def leak(self):
         """Where the carrier's zero lies, in units of a full I: half the sum of two opposite points over half their difference, which no rotation of the loop's changes."""
@@ -788,23 +791,130 @@ class Module:
         self.say("  the carrier's leak: %.1f %% of a full I" % (abs(rest) * 100))
 
     def points(self):
-        """Every transmit pair moves the point by its quarter; the comparators agree with the converter about both signs. IW1, IW2, QW1 and QW2 watch the negative legs."""
+        """Every transmit pair moves the point by its quarter; the comparators agree with the converter about both signs. IW1, IW2, QW1 and QW2 watch the negative legs.
+        The pairs of one axis are compared with each other, so that a difference between I and Q does not count: one of their resistors of twice its value makes that pair 14 to 19 %
+        too weak and a point of the 5 x 5 grid a fifth of a step wrong; a good board's stay within 4 % (simulated, 2026-12-28)."""
         self.quiet_bus(lambda: [self.threshold(n, VMID) for n in LINES[:9]])
         one, _ = self.point(0xF, 0x3)
-        bad = []
+        bad, off = [], 0.0
         for ax in "IQ":
+            moved = []
             for k in range(4):
                 i, q = (0xF ^ 1 << k, 3) if ax == "I" else (0xF, 3 ^ 1 << k)
                 want = 0.5 if ax == "I" else 1 + (0.5j if k > 1 else -0.5j)
                 got = self.point(i, q)[0] / one
                 if abs(got - want) > 0.12:
                     bad.append("TX%s%d: %.2f%+.2fj, not %s" % (ax, k, got.real, got.imag, want))
-        self.step("each of the eight transmit pairs", "; ".join(bad) or "a quarter each", "a quarter each", not bad, "that pair at the connector, its two 68 ohm (RN700 to RN721)")
+                moved.append(1 - got.real if ax == "I" else abs(got.imag))
+            share = [4 * m / sum(moved) - 1 for m in moved]
+            off = max([off] + [abs(x) for x in share])
+            bad += ["TX%s%d is %.0f %% off the others" % (ax, k, 100 * x) for k, x in enumerate(share) if abs(x) > 0.09 and x == max(share, key=abs)] if not bad else []
+        self.step("each of the eight transmit pairs", "; ".join(bad) or "a quarter each, within %.0f %%" % (100 * off), "a quarter each, within 9 %", not bad,
+                  "that pair at the connector, its two 68 ohm (R700 to R707 for I, R720 to R727 for Q)")
         for (i, q), want, bits in (((0xF, 0xF), 1 + 1j, 0x1CC), ((0x0, 0x0), -1 - 1j, 0x033), ((0xF, 0x0), 1 - 1j, 0x13C), ((0x0, 0xF), -1 + 1j, 0x0C3)):
             z, ln = self.point(i, q)
             z /= one
             self.step("corner %+d%+dj: converter, comparators" % (want.real, want.imag), "%.2f%+.2fj, %03x" % (z.real, z.imag, ln & 0x1FF), "%s, %03x" % (want, bits), abs(z - want) < 0.25 and ln & 0x1FF == bits,
                       "an exchanged pair between demodulator, amplifiers, comparators and converter")
+
+    def codes(self, want):
+        """The nine arms' thresholds at once, as codes of their converters: {line: code}"""
+        for n, c in want.items():
+            chip, out = DAC[n]
+            w = [0, 0, 0]
+            w[chip] = (8 + out) << 16 | min(4095, max(0, int(c))) << 4
+            self.thresholds_raw(w)
+
+    LOOKS = 16
+
+    def sweep(self, look, say, zero=None):
+        """Where each of the nine comparators turns, all of them in one pass. look(codes): sets the thresholds, waits for them, returns LOOKS readings of the lines and the converter's I + jQ.
+        Near its turn a comparator is high for a part of the time, as the noise has it; the turn is where that part is a half, found from the area under it, so that no single reading counts.
+        Halving first, then 17 looks 5 codes apart from above. Then again from below: as far apart where noise blurs the turn, a code apart where it is sharp.
+        Without `zero` the answers are codes; with it (the codes found without a carrier), codes for full scale of the converter, each look against the converter's reading of that moment:
+        a held loop's phase wanders by a degree, which is 2 % of a corner."""
+        names = LINES[:9]
+        part = lambda b, n: sum(x >> LINE[n] & 1 for x in b) / len(b)             # noqa: E731
+        lo, hi = dict.fromkeys(names, 984), dict.fromkeys(names, 3032)            # 1.2 to 3.7 V, 1.22 mV a code. A line is high while its leg is above its threshold
+        while max(hi[n] - lo[n] for n in names) > 4:
+            mid = {n: (lo[n] + hi[n]) // 2 for n in names}
+            b, _ = look(mid)
+            for n in names:
+                (lo if part(b, n) > 0.5 else hi)[n] = mid[n]
+        mid, step, ans = {n: (lo[n] + hi[n]) // 2 for n in names}, dict.fromkeys(names, 5), {n: [] for n in names}
+        for way in (1, -1):
+            rows = {n: [] for n in names}
+            for k in range(8, -9, -1):
+                c = {n: mid[n] + k * way * step[n] + (way < 0 and step[n] == 5) * 2 for n in names}
+                b, z = look(c)
+                for n in names:
+                    rows[n].append((c[n] if zero is None else (c[n] - zero[n]) / (z.imag if n[0] == "Q" else z.real), part(b, n)))
+            for n in names:
+                q = sorted(rows[n])
+                if sum(x for _, x in q[:2]) < 1.8 or sum(x for _, x in q[-2:]) > 0.2:
+                    raise Fault("%s, %s: its comparator does not turn once and for all within 50 mV. Look at: a signal that is not still, U%d and C%d at its threshold" % (say, n, 900 + LINE[n], 900 + 2 * LINE[n]))
+                ans[n].append(q[0][0] + sum((a + b_) / 2 * (v - u) for (u, a), (v, b_) in zip(q, q[1:])))
+                if way > 0 and sum(0.05 < x < 0.95 for _, x in q) < 2:             # sharp: the second pass is the finer one, and counts alone
+                    mid[n], step[n] = round(ans[n].pop() if zero is None else zero[n] + ans[n].pop() * (z.imag if n[0] == "Q" else z.real)), 1
+        return {n: sum(a) / len(a) for n, a in ans.items()}
+
+    def windows(self, r, file=None):
+        """Each window comparator's own calibration (docs/BRINGUP.md section 3), after selftest() and with its loop still closed: the code at which it turns with no carrier, and how far
+        that code moves for a known signal. Then a window's edge at e steps of any size is a straight line's arithmetic: at(). r: what selftest() gave."""
+        self.say("the comparators' windows, each on its own converter output")
+        names = LINES[:9]
+
+        def held(codes):                                                          # a corner of the grid, held for 0.1 ms while the lines are read; between the points the loop holds the carrier
+            self.quiet_bus(lambda: self.codes(codes), TH_MS)
+            z, ln = self.point(0xF, 0xF, self.LOOKS)
+            return ln, z
+
+        def dark(codes):
+            self.codes(codes)
+            self.wait(TH_MS)
+            return [int(x, 16) for x in self.l.asks(["r 60 1"] * self.LOOKS)], 1 + 1j
+        self.loop_off()
+        self.transmit(False)
+        self.wait(5)
+        t0 = self.sweep(dark, "without a carrier")
+        self.vcxo(32768)
+        self.transmit(True)
+        self.wait(5)
+        r = self.lock(self.beat()[0])
+        k = self.sweep(held, "with a signal", t0)
+        self.turns = {n: (t0[n], k[n]) for n in names}                            # codes; codes for full scale of the converter
+        v = [t0[n] * 5 / 4096 for n in names]
+        self.step("at rest they turn at", " ".join("%.3f" % x for x in v), "%.2f V, all within 0.12, those of one arm within 0.03" % VMID,
+                  max(abs(x - VMID) for x in v) < 0.12 and max(max(q) - min(q) for q in (v[:4] + v[8:], v[4:8])) < 0.03, "the arms' common level: VMID, U860, U870; the filter at that comparator's threshold")
+        g = {n: self.turns[n][1] * 5 / 4096 * (-1 if n in ("IW1", "IW2", "QW1", "QW2") else 1) for n in names}
+        self.step("volts a leg moves for full scale of the converter", " ".join("%.3f" % x for x in g.values()), "1.31, all within 7 %", all(abs(x / 1.31 - 1) < 0.07 for x in g.values()),
+                  "the converter's divider (200 and 124 ohm) or the arms' gain")
+        # tried on the grid's 25 points, at half of the full signal a step
+        self.quiet_bus(lambda: self.codes(self.at(r["level"] / 2)))
+        wrong, up = [], (0, 1, 3, 7, 0xF)
+        for i in range(-2, 3):
+            for q in range(-2, 3):
+                b = self.point(up[i + 2], up[q + 2], self.LOOKS)[1]
+                got, want = (sum(1 << k for k in range(9) if sum(x >> k & 1 for x in b) > self.LOOKS / 2 and (i or k < 8)) for b in (b, [self.inside(i, q)] * self.LOOKS))      # the sign of I says nothing at 0
+                if got != want:
+                    wrong.append("%+d%+dj: %03x, not %03x" % (i, q, got, want))
+        self.step("the windows on 25 points, half of full a step", "; ".join(wrong[:3]) or "25 right", "25 right", not wrong, "a comparator whose turns are not a straight line; the carrier's leak")
+        if file:
+            import json
+            with open(file, "w") as f:
+                json.dump(dict(what="clfmc.py windows: code = zero + slope x e x step; e: the edge in steps, step: one step as the converter reads it, of full scale", taken=time.strftime("%Y-%m-%d %H:%M"),
+                               board=self.part_number(), carrier_mhz=5800.0, celsius={n: self.degrees(a) for n, a in TEMPS.items()}, zero_slope=self.turns, edges=EDGE), f, indent=1)
+            self.say("  written: %s" % file)
+        return r
+
+    def at(self, step):
+        """The nine codes for windows whose step is `step` of the converter's full scale: what the idle reads on a link whose idle is one step."""
+        return {n: round(self.turns[n][0] + self.turns[n][1] * EDGE[n] * step) for n in EDGE}
+
+    @staticmethod
+    def inside(i, q):
+        """The nine lines for a point i + jq, in steps: IW1, IW2, QW1 and QW2 watch the negative legs and are high below their edges."""
+        return sum(1 << LINE[n] for n, e in EDGE.items() if ((q if n[0] == "Q" else i) > e) != (n in ("IW1", "IW2", "QW1", "QW2")))
 
     def analog_loop(self, r):
         """Rev A's way: U635 integrates Q and holds the VCXO. It starts from 2.4 V, so the transmitter is moved to where the VCXO then is."""
@@ -870,7 +980,7 @@ class Module:
         """A hundred 2 us pulses out of `o`; how many each of `lines` counted, its threshold at so many volts at its tap."""
         for i in lines:
             self.threshold(i, volts)
-        self.wait(1)
+        self.wait(TH_MS)
         self.transmit(True)
         self.wr(0x60, 1), self.wr(0x80, 200), self.wr(0x84, 1000), self.wr(0x88, 100), self.wr(0x8C, 1 << int(o[3:]))
         self.wait(100)
@@ -890,15 +1000,15 @@ class Module:
         self.terminate(i, False)
 
     def pad(self, o, i):
-        """With 10 dB in the cable the termination shows: 0.7 V at the tap with it, 2.9 V without."""
+        """With 10 dB in the cable the termination shows: 0.7 V at the tap with it, 2.9 V without, and 1.0 V with 75 ohm (one of the two 24.9 ohm of twice its value)."""
         r = [0, 0]
         for k in (0, 1):
             self.terminate(i, bool(k))
-            r[k] = self.pulses(o, [i], 1.4)[0]
+            r[k] = self.pulses(o, [i], 0.86 if k else 1.4)[0]
         self.terminate(i, True)
         low = self.pulses(o, [i], 0.4)[0]
         self.terminate(i, False)
-        self.step("%s's 50 ohm" % i, "over 1.4 V: %d without, %d with; over 0.4 V: %d" % (r[0], r[1], low), "100, 0, 100", r == [100, 0] and low == 100, "TERM_%s at U1202, its transistor and the two 24.9 ohm" % i)
+        self.step("%s's 50 ohm" % i, "over 1.4 V without: %d; with, over 0.86 V: %d, over 0.4 V: %d" % (r[0], r[1], low), "100, 0, 100", r == [100, 0] and low == 100, "TERM_%s at U1202, its transistor and the two 24.9 ohm" % i)
 
     def link(self, o, i, other):
         """The pair's 100 ohm: a pulse into one jack shows at its neighbour, and only while the link is on."""
@@ -926,7 +1036,7 @@ class Module:
         """Everything on a new board. plug(text) tells the person what to connect and waits; the simulator's test connects it by itself."""
         if power == "carrier":
             self.say("12 V from the carrier: the last part, the PA with the clock and the tone, takes 1.15 to 1.25 A, and U200 may stop at 1.1. Better 12 V in the DC jack, and --jack")
-        self.analog_loop(self.selftest())
+        self.analog_loop(self.windows(self.selftest()))
         self.transmit(False)
         self.mute("tx")
         for o, k in enumerate((0, 1, 2, 6, 4, 5)):                                # six outputs, six inputs; rev C has no IN3
@@ -998,7 +1108,7 @@ class Module:
                 self.wait(1)
                 got.append(self.pulses(o, ["IN4"], 0.15)[0])
             self.threshold("IN4", 0.15)                                           # and the way up: between the pulses the jack is low
-            self.wait(1)
+            self.wait(TH_MS)
             got.append(self.rd(0x60) >> LINE["IN4"] & 1)
             self.threshold("IN4", 0.5)
             self.bits16(E3, 0, oe | ST_SEL), self.bits16(E4, VCXO_B_EN_N, watch)
@@ -1027,9 +1137,17 @@ class Module:
         counts([(0, 0, 0), (0, TX_GRP, 0), (0, TX_GRP, 1), (0, TX_GRP | TX_ST, 1), (0, TX_GRP | TX_ST | DIV125_OE, 0)], "the transmitter's reference")
         plug("cable REFOUT REFIN")
         self.terminate("REFIN", True)
-        self.threshold("REFIN", 0.4)                                              # REF OUT is a logic level: 0 and 1.6 V at the jack, half of it at the tap
+        self.threshold("REFIN", 0.4)                                              # REF OUT is a logic level: 0 and 1.6 V at the jack, and here the tap is the jack (R650 is 0 ohm)
         counts([(1, 0, 0), (1, RO_GRP, 0), (1, RO_GRP, 1), (1, RO_GRP | RO_ST, 1), (1, RO_GRP | RO_ST | DIV125_OE, 0)], "REF OUT")
-        self.terminate("REFIN", False)
+        got = []
+        for with_, v in ((True, 1.4), (True, 1.9), (False, 1.9)):                 # its 50 ohm: 1.6 V with them, 3.3 without, 2.2 with twice the 49.9 ohm. The first is the threshold's own test
+            self.terminate("REFIN", with_)
+            self.threshold("REFIN", v)
+            self.wait(TH_MS)
+            got.append(self.count(0x40))
+        self.threshold("REFIN", 0.4)
+        self.step("REF IN's 50 ohm: over 1.4 V and 1.9 V with them, over 1.9 V without", "%.0f, %.0f, %.0f MHz" % tuple(got), "125, 0, 125", abs(got[0] - 125) < 0.15 and got[1] < 1 and abs(got[2] - 125) < 0.15,
+                  "TERM_REFIN at U1202, Q650, R651; the threshold's divider R654, R655")
         plug("cable none REFIN")
         self.bits(E0, 0, REF_SEL), self.bits16(E3, 0, RO_GRP | RO_ST)
 
@@ -1091,6 +1209,17 @@ class Module:
                   got[0] < 0.5e-3 and got[1] > 2e-3 and got[2] < 0.5e-3, "U1720 and its supply, U1721, U1615 (TR_ARM, TX_ON), CAL_ANT_ARM, the short cable")
         self.tone(False)
         self.transmit(False)
+        self.bits(E0, 0, PA_EN)
+        # The way of one antenna, and of the tone that times it whole: in at the ANT jack, through the switch at receive, out at its RX jack, by a second short cable into RX IN
+        plug("set tr_cable 2")
+        got = []
+        for on in (False, True, False):
+            self.tone(on, "ant")
+            self.wait(5)
+            f, a, _ = self.beat(5)
+            got.append(a if abs(abs(f) - want) < 300 else 0.0)
+        self.step("the tone in at ANT, through the switch: off, on, off", " ".join("%d" % (a > 1e-3) for a in got), "0 1 0", [a > 1e-3 for a in got] == [0, 1, 0],
+                  "CAL_ANT_ARM at U1204, U1684, U1683, R1720, C1720; the switch U1615 at receive; the second cable")
         self.attenuator("tx", 31.75), self.attenuator("rx", 31.75)
         plug("set tr_cable 0")
         self.sleep("tx"), self.sleep("rx")
@@ -1143,9 +1272,9 @@ def main():
     ap.add_argument("--host"), ap.add_argument("--base", default="43C00000"), ap.add_argument("--bus", default="pins", help="pins, or mux:ADDR:CHANNEL")
     ap.add_argument("--vadj", type=float, default=2.5), ap.add_argument("--jack", action="store_true", help="12 V comes from the DC jack")
     ap.add_argument("--sim", metavar="FOLDER"), ap.add_argument("--load", action="store_true", help="TX OUT stands in a 50 ohm load")
-    ap.add_argument("what", choices=("check", "selftest", "acceptance", "telemetry", "fan", "feed", "cable", "refin")), ap.add_argument("arg", nargs="*")
+    ap.add_argument("what", choices=("check", "selftest", "windows", "acceptance", "telemetry", "fan", "feed", "cable", "refin")), ap.add_argument("arg", nargs="*")
     a = ap.parse_args()
-    if a.what in ("selftest", "acceptance", "cable") and not a.load:
+    if a.what in ("selftest", "windows", "acceptance", "cable") and not a.load:
         ap.error("%s raises TX_ENABLE. Put 50 ohm on TX OUT, no antenna, and say --load" % a.what)
     t0 = time.time()
     try:
@@ -1161,6 +1290,8 @@ def main():
             link.ask("! run 100000")
         if a.what in ("check", "selftest"):
             getattr(m, a.what)()
+        elif a.what == "windows":
+            m.windows(m.selftest(), a.arg[0] if a.arg else None)
         elif a.what == "acceptance":
             m.acceptance((lambda s: link.ask("! " + s)) if a.sim else (lambda s: input("    %s, then Enter " % s)), "jack" if a.jack else "carrier")
         else:

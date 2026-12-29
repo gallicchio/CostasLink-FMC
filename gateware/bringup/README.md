@@ -29,11 +29,12 @@ one the bitstream is built from; the PC program is the one that will be used at 
 5. `acceptance` prints commands that the simulator understands, such as `cable OUT0 IN0 10`. At the bench that means: a cable from OUT0 to IN0 with a 10 dB pad in it. `none` means take it off;
    `set ref_in 10000000` a 10 MHz sine of about +7 dBm round 0 V; `set feed_rx 0.25` a load of 0.25 A (47 ohm, 5 W at 12 V) from the feed to ground. The transmit feed's load goes to C1302, as L1301 is not fitted.
    For rev C's tongue: `cable REFOUT REFIN` a cable from REF OUT to REF IN. `set tr_cable 1` moves the load from TX OUT to the T/R switch's ANT jack and joins TX OUT to its TX jack by a short cable
-   (the jacks' names are on the card); up to +20 dBm goes that way. `set tr_cable 0` puts the load back on TX OUT.
+   (the jacks' names are on the card); up to +20 dBm goes that way. `set tr_cable 2` adds a second short cable, from the switch's RX jack to RX IN. `set tr_cable 0` takes both off and puts the load back on TX OUT.
 
 ```
 clfmc.py --host root@zedboard check                    the receive side and everything slow; nothing is transmitted
 clfmc.py --host root@zedboard selftest --load          the module hears itself. A 50 ohm load must stand on TX OUT: --load says that it does
+clfmc.py --host root@zedboard windows --load FILE      the self-test, then each window comparator's own zero and slope, written to FILE (docs/BRINGUP.md section 2)
 clfmc.py --host root@zedboard acceptance --load        a new board: the self-test, then every connector in turn. It says what to plug in
 ```
 
@@ -67,9 +68,9 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 
 - `prepare.py` reads KiCad's netlist and nothing else about the wiring. Resistors, op-amps and differential amplifiers become linear maps, solved per net.
 - `board.h` has a model of each chip with pins on those nets: serial words and their framing, two outputs on one line, floating inputs, power-down pins, supplies with
-  their own rise and set-points computed from the resistors round them (one over a part's absolute maximum destroys it), the levels along the two radio chains, the two oscillators, the analog loop, cables and terminations at the jacks. It keeps a list of
+  their own rise and set-points computed from the resistors round them (one over a part's absolute maximum destroys it), the levels along the two radio chains, the arms' common level and each comparator's own error, the filters at their thresholds, the two oscillators, the analog loop, cables and terminations at the jacks. It keeps a list of
   complaints; a clean run ends with none.
-- Slow things (supplies, the fan, waits) go 50 times faster than on the board. A wait of 10 us to 1 ms passes in full: it is one for the gateware. The loop, the serial bus and the converters run at their real speed.
+- Slow things (supplies, the fan, waits) go 50 times faster than on the board. A wait of 10 us to 1 ms passes in full, and gives the slow things no more time than the board would (since 2026-12-28; until then a wait of 0.2 ms was 10 ms to them, which hid that the program did not wait for the thresholds). The loop, the serial bus and the converters run at their real speed.
 - The registers are used by a bus master that keeps to the AXI standard and is otherwise as awkward as it can be: random order, random delays.
 
 ## What it cannot show

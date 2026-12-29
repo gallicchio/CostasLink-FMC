@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(UP))
 OUT = os.path.join(ROOT, "build", "bsim")
 sys.path.insert(0, os.path.join(UP, "sim"))
 sys.path.insert(0, os.path.join(UP, "sw"))
+os.environ["OMP_NUM_THREADS"] = "1"                                               # before numpy: every run solves small matrices, and each took all the cores for it
 import prepare                                                                    # noqa: E402
 
 # Not caught, and why no program can: "pattern  ->  reason". Anything else that is not caught is work to do.
@@ -75,6 +76,20 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^open U169\d\.A[012]/  ->  an address pin on ground: open it floats, and the model reads it low
 ^open U1203\.P10/  ->  RO_SEL, REF IN to REF OUT: by hand (docs/BRINGUP.md section 3)
 ^(R1208|R869|R879|R1200|R1204|R1205|R1206|R1209|R1210|R205|R355|R209|R501|R502|R521|R522|R795|R407|R403|R104|R1207|R660|R780|R781|R630|R404|R402|R401|R400|R1400) of twice  ->  a pull-up or pull-down of twice the value holds its line as well
+^open L(761|811|831)\.  ->  the 18 nH match at an amplifier's input: the model knows no frequency; the chain's gain at 5.8 GHz shows it (docs/BRINGUP.md section 3)
+^exchanged U(1160|1500|1590|220|230|240|250)\.(IN and EN_UV|EN_UV and PG|PG and FB_PG)  ->  two pins of one supply's chip: only a wrong symbol does that. tools/check_part.py holds the pin numbers to the data sheet, and each rail is measured by hand first
+^(open U1160\.NR/SS|R1162 (missing|of twice))  ->  the output drivers' supply is not at 5.0 V: measured by hand (docs/BRINGUP.md section 3, 5V0_OUT)
+^exchanged U1205\.(SCLOUT and SCLIN|SDAIN and SDAOUT)  ->  the two sides of a two-way bus buffer: it passes both ways round
+^(open U210\.0P2V|exchanged U210\.)  ->  the PA's supply at 7.8 to 8.2 V instead of 8.0: inside the PA's and the check's limits
+^exchanged U650\.IN- and IN\+  ->  the reference's square wave turned over: the same frequency
+^R(795|1620|1622) missing  ->  the output driver's own 150 kohm pulls its inhibit up as well (LMG1025, 6.3.1)
+^R669 (missing|of twice)  ->  2.7 to 3.3 V on the clock buffer's select, whose limit is 3.6 V
+^R(40[56]|41[0-9]) of twice  ->  a series resistor in a digital line, of twice the value: slower, the same levels
+^R1207 missing  ->  a pull-down that counts only while the logic rail is off
+^R796 (missing|of twice)  ->  a pull-down that counts only until the expander drives the net: from power-on to the program's first word
+^R1390 (missing|of twice)  ->  the mast feeds' lockout over 17 V: tried by hand once (docs/BRINGUP.md section 1)
+^R358 (missing|of twice)  ->  with both 12 V plugged in, both inputs' eFuses are on: the higher supply feeds the card, and neither feeds the other (TPS25947 blocks reverse current). Measured by hand once (docs/BRINGUP.md section 1)
+^R632 of twice  ->  the analog loop's zero at half its frequency: more damping, and it still locks
 """.strip().splitlines()]
 
 
@@ -134,7 +149,7 @@ def run(job):
             if not os.path.exists(os.path.join(d, b)):
                 os.symlink(os.path.join(OUT, b), os.path.join(d, b))
         for how in (["--jack", "--load", "acceptance"], ["check"]):                  # once from the DC jack with everything, then the short run on the carrier's 12 V
-            p = subprocess.run([sys.executable, os.path.join(UP, "sw", "clfmc.py"), "--sim", d] + how, capture_output=True, text=True, timeout=100)
+            p = subprocess.run([sys.executable, os.path.join(UP, "sw", "clfmc.py"), "--sim", d] + how, capture_output=True, text=True, timeout=600)     # 25 s on an idle core; a computer with other work takes minutes
             t = p.stdout
             if p.returncode or "own complaints: none" not in t:
                 break
@@ -174,7 +189,12 @@ def main():
         print(base)
         return 1
     with concurrent.futures.ThreadPoolExecutor(a.j) as ex:
-        res = list(ex.map(run, [(k + 1, f, rows) for k, f in enumerate(fs)]))
+        res = []
+        with open(os.path.join(OUT, "faults_so_far.txt"), "w") as part:            # hours for all of them: what is done can be read, and is kept if the run is stopped
+            for r in ex.map(run, [(k + 1, f, rows) for k, f in enumerate(fs)]):
+                res.append(r)
+                part.write("%-24s %-70s %s\n" % (r[1], r[0], r[2]))
+                part.flush()
     n = collections.Counter(ln[:24].strip() for ln in kept)
     bad, lines = [], list(kept)
     for name, how, what in res:

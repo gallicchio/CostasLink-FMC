@@ -162,6 +162,19 @@ def t_drift():
     near(b.get("beat_hz"), 0, 300, "the beat")
 
 
+def t_windows():
+    """Each window comparator's calibration against what the simulated board really has: a common level and an error of its own for every comparator, which the converter does not see."""
+    b = Bench(power="jack")
+    b.m.windows(b.m.selftest())
+    b.m.loop_off()
+    b.m.transmit(False)
+    for k, n in enumerate(clfmc.LINES[:9]):
+        zero, slope = b.m.turns[n]
+        assert abs(zero * 5 / 4096 - b.get("trip%d" % k)) < 3e-3, (n, zero * 5 / 4096, b.get("trip%d" % k))
+        assert abs(abs(slope) * 5 / 4096 / (324 / 124 / 2) - 1) < 0.025, (n, slope)            # a leg moves by half of the converter's input over its divider, 200 and 124 ohm
+    b.clean()
+
+
 def t_acceptance():
     for power in ("carrier", "jack"):
         b = Bench(power=power)
@@ -241,6 +254,7 @@ def t_thresholds():
     for k in (0, 1, 2, 4, 5, 6):
         for v in (-0.9, 0.0, 1.5, 1.9):
             b.m.threshold("IN%d" % k, v)
+            b.m.wait(clfmc.TH_MS)
             for d, want in ((-0.05, 0), (0.05, 1)):
                 b.sim("volts IN%d %g" % (k, v + d))
                 b.m.wait(1)

@@ -91,6 +91,8 @@ the jack and locks out above about 17.5 V (DESIGN_NOTES.md 1.1a, 14, 19.12).
 - **The lockout, once**: raise the supply slowly to 18.5 V and back. Above 16.7 to 17.9 V at the jack's eFuse the board's current must fall to nearly nothing, and come back below
   15.2 V. A lockout resistor that is missing (R356, R357) shows nowhere else. (The parts before the lockout stand 23 V.) No fan on J1400 for this test, and never with an antenna
   cable on.
+- **The two 12 V inputs, once**: with the DC jack powered and the carrier's 12 V on, R202 (the carrier side's current monitor) reads 0 V and R352 does not. If R358 is missing or wrong, both read: the jack no longer
+  switches the carrier's 12 V off. Neither supply feeds the other even then.
 - **Feel for heat** in the first minute: the regulators and the buck converters. Nothing should be hot with the PA
   off.
 
@@ -218,7 +220,9 @@ carrier's 12 V now feeds the bus through U200.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
 - **What the program does not see:** the LEDs, REF OUT's level and REF IN passed on to REF OUT, the FPGA's second clock GBTCLK0 (the bring-up gateware has no transceiver), the edges of the clean CLK and PPS, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
 
-**Calibrating the comparators' windows** (2026-12-28; the gateware and the program for it are not written yet). Every window comparator, U900 to U907, and the sign comparator U908 is swept on **its own** threshold DAC. One sweep shared by all, or the
+**Calibrating the comparators' windows: `clfmc.py --host root@zedboard --jack --load windows FILE`**, and part of `acceptance` (2026-12-28; run against the simulated board only: there it finds every comparator's zero within 2 mV and its slope within 2 % at the self-test's weak signal). It does the steps below through the card's own transmitter, all nine comparators at once, tries the result on 25 points of the grid and writes the codes to FILE.
+
+The same by hand, and why: every window comparator, U900 to U907, and the sign comparator U908 is swept on **its own** threshold DAC. One sweep shared by all, or the
 ADC's reading of the arms' offsets, does not find the windows: the legs' common level differs by about 21 mV (one sd) from board to board, and the ADC sees only the difference of the legs. All figures are simulated (`sim/circuit/baseband_mc.py`, 200 000 boards).
 
 1. Let the board warm up with the fan on. VADJ up, the comparators and the arms on.

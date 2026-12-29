@@ -14,8 +14,9 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 
 - **The receive attenuator now protects the comparators, not only the demodulator.** A leg of an arm passes the TLV3801's 3.6 V at about -25 dBm at the jack with U820 at 0 dB. The rule: 0 dB up to -30 dBm at RX IN, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that, +16 dBm at most (`docs/BRINGUP.md` section 3). `clfmc.py`'s `attenuator()` refuses any step down that would put more than +6 dBm on the demodulator (`CMP_SAFE_DBM`); `t_strong_signal` tests it.
 - **The grids need 32.1 dB (3 x 3) and 36.2 dB (5 x 5)** of signal to noise in 200 MHz for one false message an hour, not 30 and 34: the ranges are 2.0 and 1.3 km bare, 4.6 and 2.8 km with +27 dBm at the mast.
-- **The turnaround is 8.6 ns typical (6.7 to 12.3), 9.6 with a 1 ns settle strobe.** The 5 x 5 grid needs the strobe; neither the strobe nor the window-calibration sweep is written yet.
-- **Each comparator's window is found by a sweep of its own DAC:** the legs' common level differs by 21 mV (1 sd) from board to board.
+- **The turnaround is 8.6 ns typical (6.7 to 12.3), 9.6 with a 1 ns settle strobe.** The 5 x 5 grid needs the strobe, which is not written yet.
+- **Each comparator's window is found by a sweep of its own DAC:** the legs' common level differs by 21 mV (1 sd) from board to board. `clfmc.py windows` does it, all nine at once, and `acceptance` includes it (simulated board only: zeros within 2 mV, slopes within 2 %).
+- **The bring-up program would have stopped on a good card, and no longer does:** it read each comparator 0.2 ms after moving its threshold, whose filter takes 1 ms. The simulated board had no such filter; it has one now, and the program waits 7 ms.
 - **The fan blows across the card at 2 m/s or more, or along it at 3 m/s or more.** On the real T outline the PA's lead is 87 C with 2 m/s along (limit 85), 74 C across; `sim/thermal.py` gates this.
 - **The pilot tones depend on the tone gate's duty cycle:** -86 and -88 dBm at 49 %, gone at 47.6 and 47.8 %; the even lines (5.0, 5.5, 6.0 GHz) are the fallback.
 - Still running when this was written: two 3D solves, of the T/R switch's three lines (`sim/field/tr_switch.py`) and of the chain model against the field (`sim/field/chain_check.py`).
@@ -29,7 +30,7 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 ## Rev C, 2026-12-26
 
 **Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
-with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 42 tests with rev C's program, and its acceptance run stops on 1478 of 2045 planted faults (97 of the others have no reason written yet).
+with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 43 tests with rev C's program, and its acceptance run stops on 1478 of 2045 planted faults (97 of the others have no reason written yet).
 
 **Not proved:** the three 5.8 GHz lines of the transmit/receive switch are not simulated as laid; the station clock's jitter, the tone's level and the monitor's size are computed. Rev C's bring-up bitstreams for the ZedBoard and the ZCU102 are built and in time (0.50 and 0.43 ns to spare), so is the ZCU102's with the timing core (0.23 ns), and every line places on all five carrier slots; none has met a card.
 

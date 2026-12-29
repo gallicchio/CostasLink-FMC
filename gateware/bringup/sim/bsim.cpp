@@ -2,7 +2,7 @@
 //
 // It reads commands on its standard input. A line goes to the board program as sw/clfmc.py would send it over ssh; a line that begins with "!" is the simulator's:
 //   ! set NAME VALUE     the scene: v12 vaux v33 vadj jack (volts the carrier and the DC jack bring), far_dbm far_hz (a carrier at RX IN), ref_in (Hz at REF IN),
-//                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, si_at (the station oscillator's address), tr_cable (1: TX OUT on the T/R switch's TX jack), tx_path (the transmitter's phase against the comb, rad), kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
+//                        temp (the PA, C), feed_rx feed_tx (A drawn from the mast feeds), ppm_vcxo ppm_tcxo ppm_si, si_at (the station oscillator's address), tr_cable (1: TX OUT on the T/R switch's TX jack; 2: its RX jack on RX IN as well), tx_path (the transmitter's phase against the comb, rad), kv (the VCXO's ppm per volt), phase, edges (1: the bus's edges the other way round)
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
 //   ! cable REFOUT REFIN  the same between those two ("cable none REFIN": pulled)
 //   ! v NET              a net's voltage                                  ! run US              time passes and nobody feeds the watchdog
@@ -23,6 +23,7 @@ extern "C" {
 #include "../sw/clfmc_io.c"
 }
 static const int SLOW = 50;
+static double slow_now = SLOW;                                          // 1 in a wait that passes in full: the slow parts get no more time than the board's would
 static Board b;
 static VerilatedContext ctx;
 static std::unique_ptr<Vsim_top> v;
@@ -110,11 +111,12 @@ static void tick() {                                                    // one c
     if (ticks % 100 == 0) fr = ref_hz();
     if (next_ref < now_s - 1e-6) next_ref = now_s;
     while (fr > 0 && next_ref < now_s) { next_ref += 1 / fr; v->ref_clk = 1; v->eval(); v->ref_clk = 0; v->eval(); }
-    if (ticks % 100 == 0) { b.slow_step(1e-6 * SLOW); b.slow_parts(); b.settle(); jacks(); b.comparators(); }
+    if (ticks % 100 == 0) { b.slow_step(1e-6 * slow_now); b.slow_parts(); b.settle(); jacks(); b.comparators(); }
 }
 // ---- the four functions of the platform
 uint32_t rd(uint32_t off) {
     int wait = (int)(rng() % 4), early = (int)(rng() % 2); uint32_t d = 0;
+    if (off == 0x60) { b.comparators(); for (int k = 0; k < 4; k++) tick(); }      // the comparators follow the arms' noise in a nanosecond; elsewhere here they are looked at once a microsecond
     v->araddr = (uint16_t)off; v->arvalid = 1; v->rready = (uint8_t)early;
     for (int k = 0; k < 100; k++) {
         bool f = v->arvalid && v->arready, g = v->rvalid && v->rready; d = v->rdata;
@@ -148,7 +150,7 @@ static void pass(double us, bool feed) {                                // board
     for (long k = 1; k <= n; k++) { tick(); if (feed && k % next == 0) io_feed(&io); }
 }
 // A wait of 10 us to 1 ms is one for the gateware and the converter, whose clocks are not squeezed: point() in sw/clfmc.py waits so for its samples. It passes in full.
-void wait_us(unsigned us) { pass(us >= 10 && us < 1000 ? us * (double)SLOW : us, true); }
+void wait_us(unsigned us) { bool full = us >= 10 && us < 1000; slow_now = full ? 1 : SLOW; pass(full ? us * (double)SLOW : us, true); slow_now = SLOW; }
 int i2c_dev(int, const uint8_t *, int, uint8_t *, int) { return -2; }
 
 int main(int argc, char **argv) {
@@ -194,6 +196,7 @@ int main(int argc, char **argv) {
             double lo = b.rx && b.fref_rx > 0 && b.rx->f > 0 ? b.rx->f / b.fref_rx * (b.rx_vcxo ? b.f_vcxo : b.fref_rx) : 0, car = b.st_path ? b.f_tx : b.far_hz;
             std::map<std::string, double> m = {{"tx_hz", b.f_tx}, {"tx_dbm", b.tx_dbm}, {"lo_hz", b.f_lo > 0 ? lo : 0}, {"vcxo_hz", b.f_vcxo}, {"beat_hz", car - lo}, {"bb_i", b.tx_iq.real()}, {"bb_q", b.tx_iq.imag()}, {"att_tx", b.atx ? b.atx->db : -1}, {"att_rx", b.arx ? b.arx->db : -1},
                 {"code", b.vcd.code}, {"writes", b.vcd.writes}, {"time", now_s}, {"theta", std::arg(std::complex<double>(b.iamp - 0.003, b.qamp + 0.002))}, {"tx_on", b.tx_on}, {"tr", b.tr_tx}, {"tone_hz", b.tone_hz}, {"tone_ant", b.tone_ant}, {"cal", b.v_at(cal.p)}, {"st_hz", b.st_hz}, {"ref_out", b.clk(b.net("REFOUT_DRV"))}, {"ref_tx", b.fref_tx}, {"ref_rx", b.fref_rx}, {"gbt", b.clk(b.net("GBTCLK_P"))}, {"pa", b.V(b.n_pa)}, {"rx_dbm", b.rx_dbm}};
+            if (n.rfind("trip", 0) == 0) m[n] = b.trip((size_t)atoi(n.c_str() + 4));      // trip0 to trip8: the threshold at which U900 to U908 turns now
             printf("%.12g\n", m.count(n) ? m[n] : NAN);
         } else if (op == "log") { if (b.log.empty()) printf("none"); const char *sep = ""; for (auto &e : b.log) { printf("%s%s (%d)", sep, e.first.c_str(), e.second); sep = "; "; } printf("\n"); b.log.clear(); }
         else if (op == "clk") printf("%.9g\n", b.clk(b.net(n)));
