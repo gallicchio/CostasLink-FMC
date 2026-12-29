@@ -5249,11 +5249,11 @@ def ownring(frames=None):
     c = Clip("ownring", "How to time twelve nanoseconds", "The card's own answer, led back into its own ear, turns 12 ns into something a slow clock can count.", 37.0, still=35.0)
     ax = c.ax
     acts = [(0.0, "This card answers about 12 ns after it hears. How would you check that?"),
-            (4.6, "Lead its answer back into its own ear: a cable, and pads that make it weak."),
+            (4.6, "Lead its answer back into its own ear: a cable, and an attenuator to keep it weak."),
             (9.0, "And give it a contrary rule: hear low, say high. Hear high, say low."),
             (14.6, "Now it can never come to rest. Every trip round turns the answer over."),
             (21.0, "One trip is too short to time. Thousands of them are easy."),
-            (27.0, "Divide the time by the flips: once round. Then take off the cable and pads."),
+            (27.0, "Divide the time by the flips: once round. Then subtract what the cable takes."),
             (32.4, "A cable, a counter, and the card has measured itself.")]
     LOW, HIGH = fs.BLUE, fs.ORANGE
     # the loop, clockwise from the decision at the middle of its top edge
@@ -5285,7 +5285,7 @@ def ownring(frames=None):
     for x, name in ((x0, "RX jack"), (x1, "TX jack")):
         ax.add_patch(Rectangle((x - 2.0, y0 + 2.0), 4.0, 5.0, fc=fs.INK, ec="none", zorder=8))
         label(ax, x + (4.0 if x == x1 else -4.0) * 0.0, y0 - 3.4, name, size=T_NOTE, color=fs.INK2)
-    cab = label(ax, (x0 + x1) / 2, y0 - 3.4, "a cable and 40 dB of pads: %.0f ns" % cable, weight="bold")
+    cab = label(ax, (x0 + x1) / 2, y0 - 3.4, "cable, 40 dB attenuator: %.0f ns" % cable, weight="bold")
     ask = label(ax, (x0 + x1) / 2, y1 - 9.5, "about 12 ns?", size=T_LAB, color=fs.INK2)
     key = [ax.plot([(x0 + x1) / 2 + d], [y1 - 9.5], "o", ms=11, color=col, zorder=8)[0] for d, col in ((-12.0, LOW), (4.0, HIGH))]
     key += [label(ax, (x0 + x1) / 2 + d, y1 - 9.5, w_, size=T_NOTE, ha="left", color=fs.INK2) for d, w_ in ((-10.0, "low"), (6.0, "high"))]
@@ -5296,7 +5296,7 @@ def ownring(frames=None):
     said, = ax.plot([], [], color=fs.INK, lw=3.4, zorder=6, solid_joinstyle="miter")
     count = label(ax, bx, 41.0, "", size=T_LAB, ha="left", weight="bold")
     rows = []
-    for k, (l_, r_, b_) in enumerate((("%.0f µs ÷ %s flips" % (gate / 1e3, format(flips, ",")), "%.1f ns once round" % (gate / flips), False), ("less cable and pads", "%.1f ns" % cable, False), ("the card", "%.1f ns" % (gate / flips - cable), True))):
+    for k, (l_, r_, b_) in enumerate((("%.0f µs ÷ %s flips" % (gate / 1e3, format(flips, ",")), "%.1f ns once round" % (gate / flips), False), ("less cable, attenuator", "%.1f ns" % cable, False), ("the card", "%.1f ns" % (gate / flips - cable), True))):
         y = 33.0 - 6.4 * k
         rows.append([label(ax, bx, y, l_, ha="left", weight="bold" if b_ else "normal", color=fs.INK if b_ else fs.INK2), label(ax, bx + bw, y, r_, ha="right", weight="bold", size=T_LAB + (4 if b_ else 0))])
     rule_line, = ax.plot([], [], color=fs.INK, lw=2, zorder=4)
