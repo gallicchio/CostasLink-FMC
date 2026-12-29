@@ -1736,8 +1736,70 @@ def launchwave(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, line,
-         launchwave, levels, firstamp]
+def turns(frames=None):
+    """One antenna each and one carrier: the stations take turns (Tutorial 2, slide 10, drawn for 1 km and 20 us turns). A sends for its turn; its
+    front needs 3.3 us to reach B; then B's switch and modulator take 0.27 us and B answers, on the same carrier, over the same path. To scale in
+    time: a second of film is 2 us. The waves' ripples are not to scale (the carrier turns 116 000 times in a turn)."""
+    c = Clip("turns", "One antenna, one carrier: the stations take turns",
+             "Both directions then cross the same antennas, cables and air: what delays one delays the other.", 20.0, still=11.0)
+    ax = c.ax
+    slot, fly, sw = 20.0, 3.34, 0.27                                      # microseconds
+    rate = 2.0                                                            # microseconds a second of film
+    xa, xb, yw = 28.0, 132.0, 56.0
+    acts = [(0.0, "Two stations a kilometre apart, one antenna each, one carrier. A sends first; B listens."),
+            (2.2, "The wave needs 3.3 µs to cross. Until its front arrives, B hears nothing."),
+            (5.0, "For the rest of A's turn of 20 µs, its marks and messages arrive at B."),
+            (10.0, "Then they change over. B's switch and modulator settle in 0.27 µs, and B answers."),
+            (12.6, "Same carrier, same antennas, same air, the other way. Again 3.3 µs with nothing arriving."),
+            (16.4, "Because the path is the same both ways, its delay drops out of the clocks' comparison.")]
+    dish(ax, xa - 5.0, yw, 1)
+    dish(ax, xb + 5.0, yw, -1)
+    label(ax, xa - 9.0, yw + 11.5, "station A", weight="bold")
+    label(ax, xb + 9.0, yw + 11.5, "station B", weight="bold")
+    sa, sb = label(ax, xa - 9.0, yw - 20.5, "", size=T_NOTE), label(ax, xb + 9.0, yw - 20.5, "", size=T_NOTE)
+    wa, = ax.plot([], [], color=fs.BLUE, lw=2.6, zorder=5)
+    wb, = ax.plot([], [], color=fs.ORANGE, lw=2.6, zorder=5)
+    label(ax, (xa + xb) / 2, yw + 9.0, "1 km: 3.3 µs at the speed of light", size=T_NOTE, color=fs.INK2)
+    ax.annotate("", (xb - 1, yw + 6.4), (xa + 1, yw + 6.4), arrowprops=dict(arrowstyle="<->", color=fs.INK2, lw=1.4, shrinkA=0, shrinkB=0), zorder=2)
+    # the two turns on a time line
+    x0, x1, yt, ht = 28.0, 132.0, 24.5, 5.0
+    T = lambda u: x0 + (x1 - x0) * u / (2 * slot)                         # noqa: E731
+    for k, (col, who) in enumerate(((fs.BLUE_WASH, "A sends, B listens"), (fs.ORANGE_WASH, "B sends, A listens"))):
+        ax.add_patch(Rectangle((T(k * slot), yt - ht / 2), T(slot) - T(0), ht, fc=col, ec="none", zorder=1))
+        ax.add_patch(Rectangle((T(k * slot), yt - ht / 2), T(fly + sw) - T(0), ht, fc="#c9ced6", ec="none", zorder=2))
+        label(ax, T(k * slot + (slot + fly + sw) / 2), yt, who, size=T_NOTE)
+    for u in (0, 10, 20, 30, 40):
+        ax.plot([T(u)] * 2, [yt - ht / 2, yt - ht / 2 - 1.0], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, T(u), yt - ht / 2 - 3.0, "%d µs" % u if u else "0", size=T_NOTE, color=fs.INK2)
+    label(ax, T(fly + sw) / 2 + x0 / 2, yt + ht / 2 + 2.6, "nothing arrives yet: 3.6 µs", size=T_NOTE, color=fs.INK2, ha="left")
+    head, = ax.plot([], [], color=fs.INK, lw=2.4, zorder=6)
+    xs = np.linspace(xa, xb, 900)
+    k_path = (xb - xa) / fly                                              # canvas units a microsecond of flight
+
+    def wave(t_us, start, stop, sense, yoff, phase):
+        """the part of a burst sent from `start` to `stop` (microseconds) that is in the air at t_us, going in +x (sense 1) or -x"""
+        d = (xs - xa) if sense > 0 else (xb - xs)                         # distance from the sender, canvas units
+        sent = t_us - d / k_path                                          # when this piece of the wave left the antenna
+        on = (sent >= start) & (sent <= stop)
+        y = yw + yoff + 2.3 * np.sin(2 * np.pi * (d - k_path * t_us * 0.35) / 3.2 + phase)
+        return xs[on], y[on]
+
+    def draw(t):
+        u = t * rate
+        wa.set_data(*wave(u, sw, slot, 1, 1.5, 0.0))
+        wb.set_data(*wave(u, slot + sw, 2 * slot, -1, -1.5, 1.0))
+        a_send = u < slot
+        sa.set_text(("settling" if u < sw else "sending") if a_send else ("listening" if u >= slot + fly + sw else "listening: nothing yet"))
+        sb.set_text(("listening: nothing yet" if u < fly + sw else "listening") if a_send else ("settling" if u < slot + sw else "sending"))
+        head.set_data([T(min(u, 2 * slot))] * 2, [yt - ht / 2 - 1.2, yt + ht / 2 + 1.2])
+        c.caption(t, acts)
+
+    c.footer("Drawn for 1 km and turns of 20 µs, to scale in time. The ripples are not: the carrier turns 116 000 times in one turn.")
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, turns,
+         line, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

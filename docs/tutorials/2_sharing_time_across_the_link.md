@@ -5,7 +5,7 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Four animations and twelve slides: four on the method,
+It needs nothing from Tutorial 1 but the idea of a carrier. Five animations and twelve slides: four on the method,
 which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
@@ -182,6 +182,16 @@ and 47.8 %. So both lines are to be measured on every board. The even harmonics,
 fallback pair of carriers.
 
 ### 10. Taking turns costs one flight time per turn
+
+![One antenna, one carrier: the stations take turns](anim/turns.gif)
+
+[MP4 for a slide](anim/turns.mp4) · [still](anim/turns.png)
+
+Two-way transfer cancels the path only as far as the path is the same both ways. Two antennas at each station, or
+two carriers, make two paths: each has its own cables, its own antenna and its own reflections off the ground and
+the buildings, and the difference between them does not cancel. The cure is to send both directions through one
+antenna on one carrier, and then the stations cannot talk at once. They take turns, as people do on a hand-held
+radio.
 
 ![One exchange over 1 km, to scale, and the turn enlarged](img/t2_tdd_slots.png)
 
