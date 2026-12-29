@@ -39,7 +39,7 @@ Q 41.99895 198 41.99895 207.6
 L 41.99895 308.4 
 Q 41.99895 318 51.59871 318 
 z
-" clip-path="url(#p4678ceab60)" style="fill: #e6f1fe; stroke: #257de0; stroke-width: 2.4"/>
+" clip-path="url(#p4678ceab60)" style="fill: #dff6f1; stroke: #00b894; stroke-width: 2.4"/>
    </g>
    <g id="patch_3">
     <path d="M 273.59316 297 
@@ -1064,12 +1064,12 @@ z
    <g id="patch_9">
     <path d="M 203.9949 258 
 Q 233.99415 258 260.862905 258 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
     <path d="M 255.262905 255.2 
 L 260.862905 258 
 L 255.262905 260.8 
 z
-" clip-path="url(#p4678ceab60)" style="fill: #257de0; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: #00b894; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_10">
     <!-- receiver -->
@@ -1237,27 +1237,27 @@ z
     <path d="M 401.98995 237 
 L 443.9889 237 
 L 443.9889 129 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="patch_10">
     <path d="M 443.9889 129 
 Q 473.98815 129 500.856905 129 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
     <path d="M 495.256905 126.2 
 L 500.856905 129 
 L 495.256905 131.8 
 z
-" clip-path="url(#p4678ceab60)" style="fill: #257de0; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: #00b894; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="patch_11">
     <path d="M 683.9829 129 
 Q 713.98215 129 740.850905 129 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
     <path d="M 735.250905 126.2 
 L 740.850905 129 
 L 735.250905 131.8 
 z
-" clip-path="url(#p4678ceab60)" style="fill: #257de0; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: #00b894; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="text_14">
     <!-- mixer -->
@@ -1430,17 +1430,17 @@ z
     <path d="M 401.98995 279 
 L 443.9889 279 
 L 443.9889 387 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
     <path d="M 443.9889 387 
 Q 473.98815 387 500.856905 387 
-" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: none; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
     <path d="M 495.256905 384.2 
 L 500.856905 387 
 L 495.256905 389.8 
 z
-" clip-path="url(#p4678ceab60)" style="fill: #257de0; stroke: #257de0; stroke-width: 2.8; stroke-linecap: round"/>
+" clip-path="url(#p4678ceab60)" style="fill: #00b894; stroke: #00b894; stroke-width: 2.8; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
     <path d="M 683.9829 387 
@@ -1553,7 +1553,7 @@ Q 96.936441 114.675293 96.936441 126.675293
 L 96.936441 131.324707 
 Q 96.936441 143.324707 108.936441 143.324707 
 z
-" style="fill: #e6f1fe; stroke: #257de0; stroke-linejoin: miter"/>
+" style="fill: #dff6f1; stroke: #00b894; stroke-linejoin: miter"/>
     </g>
     <!-- 1   the receiver's delay -->
     <g style="fill: #191919" transform="translate(102.186441 134.456543) scale(0.15 -0.15)">

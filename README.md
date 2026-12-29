@@ -18,7 +18,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: thirty-five animations (MP4 for a slide, GIF for a page, PNG still) and thirty-eight
+from the numbers in this repository: forty animations (MP4 for a slide, GIF for a page, PNG still) and forty
 still slides (PNG and SVG). [All of them in the order of a talk, and three short
 routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
 
@@ -27,16 +27,17 @@ routes through them](docs/tutorials/README.md): for quantum optics, for radio as
 | [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
 | Starts from nothing: the race against light, and its quantum version; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating; a carrier from a crystal, and locking to it; deciding with comparators and no clock, and the table in the FPGA; one message through the card, and its 9 ns leg by leg; noise and range | Two clocks compared through an unknown delay; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock; timing an edge to 5 ps with a 2 ns clock (measured); the card's own calibration loops, the clock as a comb of tones, and taking turns on one antenna | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, what each one asks and what it caught; gain staging, why the first amplifier decides the noise, why every fast trace is 50 ohm, and a 3D field solve set moving |
 
-**The ideas, animated.** Each loops in about 20 seconds; click one to play it.
+**The ideas, animated.** Each runs for 20 to 45 seconds and loops; click one to play it.
 
 | | | | | | |
 |---|---|---|---|---|---|
-| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier |
-| [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![The eye diagram](docs/tutorials/anim/eye.png)](docs/tutorials/anim/eye.gif)<br>The eye diagram | [![Wait until it settles](docs/tutorials/anim/settle.png)](docs/tutorials/anim/settle.gif)<br>Wait until it settles | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for |
-| [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Follow the power](docs/tutorials/anim/budget.png)](docs/tutorials/anim/budget.gif)<br>Follow the power | [![Two dishes, one star](docs/tutorials/anim/fringe.png)](docs/tutorials/anim/fringe.gif)<br>Two dishes, one star |
-| [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away | [![Two clocks make one good one](docs/tutorials/anim/steer.png)](docs/tutorials/anim/steer.gif)<br>Two clocks make one good one | [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps |
-| [![The card times itself](docs/tutorials/anim/selfcal.png)](docs/tutorials/anim/selfcal.gif)<br>The card times itself | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test |
-| [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |  |
+| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![Impostors and a photon](docs/tutorials/anim/impostors.png)](docs/tutorials/anim/impostors.gif)<br>Impostors and a photon | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave |
+| [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier | [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![The eye diagram](docs/tutorials/anim/eye.png)](docs/tutorials/anim/eye.gif)<br>The eye diagram | [![Wait until it settles](docs/tutorials/anim/settle.png)](docs/tutorials/anim/settle.gif)<br>Wait until it settles |
+| [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB | [![Follow the power](docs/tutorials/anim/budget.png)](docs/tutorials/anim/budget.gif)<br>Follow the power |
+| [![Two dishes, one star](docs/tutorials/anim/fringe.png)](docs/tutorials/anim/fringe.gif)<br>Two dishes, one star | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![From a phase to a time](docs/tutorials/anim/phase.png)](docs/tutorials/anim/phase.gif)<br>From a phase to a time | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away | [![Two clocks make one good one](docs/tutorials/anim/steer.png)](docs/tutorials/anim/steer.gif)<br>Two clocks make one good one |
+| [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![The card times itself](docs/tutorials/anim/selfcal.png)](docs/tutorials/anim/selfcal.gif)<br>The card times itself | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Finer than one step](docs/tutorials/anim/dither.png)](docs/tutorials/anim/dither.gif)<br>Finer than one step | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns |
+| [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test | [![A long wire is slow to fill](docs/tutorials/anim/fillwire.png)](docs/tutorials/anim/fillwire.gif)<br>A long wire is slow to fill | [![Why an amplifier overshoots](docs/tutorials/anim/overshoot.png)](docs/tutorials/anim/overshoot.gif)<br>Why an amplifier overshoots | [![How a circuit howls](docs/tutorials/anim/howl.png)](docs/tutorials/anim/howl.gif)<br>How a circuit howls |
+| [![When is a wire a line?](docs/tutorials/anim/wireline.png)](docs/tutorials/anim/wireline.gif)<br>When is a wire a line? | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |
 
 ## The problem
 
@@ -58,7 +59,9 @@ card needs 112 ns to deliver one sample. None of that is thinking. So the answer
 
 ![The 3 x 3 and 5 x 5 grids on the I/Q plane, and one message against time](docs/tutorials/img/t1_04_grid.png)
 
-The far transmitter idles on its bare carrier. A message is one step on the I/Q plane to a point of a 3 x 3 grid
+A radio wave can be changed in two ways, in its height and in its timing. The two together are drawn as a point on a plane, whose
+coordinates are called I and Q ([Tutorial 1, section 3](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md#3-one-wave-two-numbers-i-and-q)).
+The far transmitter idles on its bare carrier, one point of that plane. A message is one step on the I/Q plane to a point of a 3 x 3 grid
 (8 messages) or a 5 x 5 grid (24), held for 20 ns, and back. The receiver mixes the signal down to I and Q and
 compares each with fixed thresholds between the grid's rows and columns. The pattern of comparators that have
 tripped is the message, decided on the edge as the signal crosses, not after the symbol is over.
@@ -79,10 +82,10 @@ The answer's path, in order:
    figure of 2.3 dB at the jack), then an I/Q demodulator (ADL5380) that mixes the signal with the receive oscillator
    down to I and Q.
 2. **A fast edge.** Two differential amplifiers (THS4541) bring I and Q to the comparators' level with an edge of
-   1.1 to 1.35 ns.
+   1.05 ns (10 to 90 %, simulated).
 3. **Nine comparators** (TLV3801, 225 ps): four thresholds an axis and the sign of I. Each has its own DAC channel,
    so each is trimmed by itself. Their LVDS outputs go straight into the FPGA's pins, 10 mm away.
-4. **Look-up tables** in the FPGA on the carrier board turn the pattern into the answer. No flip-flop is in the
+4. **Look-up tables** in the FPGA, on the FPGA board that this card plugs onto, turn the pattern into the answer. No flip-flop is in the
    path. The same tables read the six inputs from the photon detectors and drive the six 5 V trigger outputs.
 5. **No transmit converter.** Eight of the FPGA's own LVDS pairs are added through resistor arrays into five levels
    an axis, which drive the I/Q modulator (ADL5375) directly.
@@ -100,11 +103,11 @@ of the turnaround is the routed copper.
 
 ![One message through the card: wave, bits, wave](docs/tutorials/anim/through.gif)
 
-![The turnaround leg by leg, rev A beside this board](docs/tutorials/img/t1_latency_legs.png)
+![The turnaround leg by leg, the last board beside this one](docs/tutorials/img/t1_latency_legs.png)
 
 Where the time goes, against rev A's measured 20 to 25 ns. The sum is **8.9 ns typical** (7.1 to 13.1 over process,
 voltage and temperature), and about 10 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
-needs. The first bar is the lesson of rev A, whose received edge was 4 to 7 ns slower than its model. The model had left
+needs. The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
 measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
 This board drives short wires from low resistances. Its edge is still the first thing to measure
@@ -414,7 +417,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their thirty-five animations ([`anim/`](docs/tutorials/anim)) and thirty-eight slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their forty animations ([`anim/`](docs/tutorials/anim)) and forty slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

@@ -52,7 +52,7 @@ def t3_rx_levels():
     ax.fill_between(x, weak, strong, color=fs.BLUE_WASH, lw=0, zorder=1)
     for i, v in enumerate(limit):
         ax.plot([i - 0.3, i + 0.3], [v, v], color=fs.INK, lw=3, zorder=5, solid_capstyle="butt")
-    for y, c in ((strong, fs.ORANGE), (weak, fs.BLUE), (noise, fs.VIOLET)):
+    for y, c in ((strong, fs.ORANGE), (weak, fs.BLUE), (noise, "#9aa0a8")):
         ax.plot(x, y, "-o", color=c, zorder=4)
     ax.set_xlim(-0.4, 6.4)
     ax.set_ylim(-100, 40)

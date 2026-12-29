@@ -4,16 +4,23 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Eight animations and ten slides. Each section first says in plain words what question its model answers, then what it
+Ten animations and eleven slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
-**computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
+**computed**, **estimated** or **simulated**. Nothing of this board is measured: no rev C board exists. The one
+measurement in this tutorial is of the board before it (section 6).
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) and
 [Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md).
 
 ---
+
+#### Slide: Where each lesson lives on the board
+
+![The board from above, with the tutorial's section numbers at the parts they are about](img/t3_00_board.png)
+
+The signal comes in along the lower edge and goes out along the upper one. The numbers are the sections below, each at the part that taught it.
 
 ### 1. Six models, each catching what the last could not
 
@@ -27,8 +34,8 @@ that the models above it had passed:
 |---|---|---|
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
 | the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the amplifiers' output level differs by 21 mV from board to board |
-| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the bring-up program runs before a board exists; it stops on 1478 of 2045 planted faults |
-| the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | 32 dB of receive gain and 34 dB of transmit: 1.4 dB or less under the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
+| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 44 tests; it stops on 1478 of 2045 planted faults |
+| the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | two receive amplifiers could have howled through the supply they share (section 8); the gain is within 1.4 dB of the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
 | heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |
 
@@ -43,7 +50,7 @@ model's nets. The simulated board is the same netlist with a behavioural model i
 gateware and bring-up program run against it.
 
 Because every pin has a kind and limits, rules can run on every pin of every net in every power state, with nothing
-to list by hand. There are 35 gates, each one script; together they take 17 minutes on a copy of the project, and
+to list by hand. There are 36 gates, each one script; together they take 17 minutes on a copy of the project, and
 one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md`](../GATES.md)).
 
 ### 3. The receiver works over 54 dB of input level
@@ -139,12 +146,12 @@ through a straw behaves the same way. The time is the resistance times the capac
 ![The received edge of the last board and of this one, with and without their wires in the model](img/t3_08_edge.png)
 
 The board before this one had a received edge of 11.5 to 15.8 ns where its model said 6.6. For two months nobody knew
-why. The model had allowed 3 pF for a wire that turned out to be 133 mm long and to hold 15, behind 240 ohm, and it had
+why. The model had allowed 3 pF for a wire that turned out to be 133 mm long and to hold 15 (17 with the chips' pins), behind 240 ohm, and it had
 left out the wires in front of it, up to 151 mm long. With the board's own copper in it, the same model gives 14.4 ns.
 
 That is a computation that agrees with a measurement, not yet a proof. The proof would be to change one resistor on that
 board and see the edge change with it. But it shows where to look on the next one: this board drives 12 mm from 70 ohm,
-and wires that have to be long are built as in section 8, so that they carry a wave and need no filling.
+and wires that have to be long are built as in section 9, so that they carry a wave and need no filling.
 
 ### 7. Too quick to stop: why an amplifier overshoots
 
@@ -181,7 +188,52 @@ alone, and a bandwidth says nothing about overshoot. It came out when the model 
 amplifier's own data sheet. The first cure was 1 pF, chosen for its step alone. It did not survive the second question,
 which was whether the amplifier would stay quiet.
 
-### 8. Why every fast trace is 50 ohm
+### 8. Two amplifiers, one supply: how a circuit howls
+
+![Two amplifiers, one supply: how a circuit howls](anim/howl.gif)
+
+[MP4 for a slide](anim/howl.mp4) · [still](anim/howl.png)
+
+The last section was about one amplifier that nearly sang through its own feedback. Two amplifiers can sing together,
+through a path that nobody drew as a path: the supply that feeds both.
+
+A receiver needs two in a row, because the signal is so faint. Each gets its current through a small coil. The coil lets
+the steady current in and is meant to keep the radio signal out of the supply. It is not perfect, so a capacitor stands
+where the coil meets the supply and carries what leaks through to ground.
+
+If that capacitor does its job badly at some frequency, a little of the second amplifier's output runs along the supply and
+comes down the first one's coil, at the second amplifier's own input. There it is amplified and sent round again. If each
+lap brings back more than the last, the sound grows from nothing, as it does when a microphone stands before its own
+loudspeaker. The circuit now makes a strong tone of its own, and the signal from the antenna drowns in it.
+
+On this board the capacitors were 10 pF, the value from the maker's circuit. The maker puts a second, larger one right
+beside it. Here the larger one stood a centimetre further on, and a centimetre of trace is itself a small coil. Coil and
+capacitor together ring, as a glass does, at one frequency: near 0.8 GHz, where nobody was looking, because the radio works
+at 5.8 GHz. Each amplifier had passed its own test for steadiness. The test of the two together, with the copper between
+them as it lies on the board, had not been made. By that test some antennas and some warm days would have set it off
+(computed). One larger capacitor in each place, 1 nF, ends it, and changes nothing at 5.8 GHz.
+
+The rule to take home: ask of every shared wire what two parts could say to each other through it, and ask it at every
+frequency where they have gain, not only at the one you use.
+
+### 9. Why every fast trace is 50 ohm
+
+#### First: when is a wire a wire, and when is it a line?
+
+![When is a wire a wire, and when is it a line?](anim/wireline.gif)
+
+[MP4 for a slide](anim/wireline.mp4) · [still](anim/wireline.png)
+
+Section 6 treated a wire as one capacitor that fills. That is right only if the whole wire is at the same voltage while it fills, and
+so only if the change is slow. News runs along a wire at about half the speed of light: 0.6 ns for 100 mm. If the edge
+takes 5 ns to rise, the far end has heard of it long before it is half up, and the wire rises as one piece. If the edge takes 0.1 ns, the near end
+has finished changing before the far end has heard anything. What is on the wire then is a wave, on its way. At an open
+end it turns round and comes back.
+
+The rule of thumb: when an edge is shorter than the time there and back, treat the wire as a line. The answer's edges on this board take about a
+nanosecond, and some of its wires are 97 mm long, 1.4 ns there and back. So they are built as lines too.
+
+#### The line
 
 ![Why every fast trace is 50 ohm](anim/line.gif)
 
@@ -197,12 +249,13 @@ ratio no longer fits, and part of the wave turns back. In the animation a trace 
 a third of the pulse's voltage returns, upside down, and 11 % of its power never arrives. What returns also runs
 back into the part that sent it, and can upset that.
 
-So the whole radio is built to one impedance, 50 ohm: every amplifier's input and output, every trace between them,
-the connectors and the cables. On this board that is a trace 0.30 mm wide, with ground 0.21 mm below it and 0.25 mm to
+So the whole radio is built to one impedance: every amplifier's input and output, every trace between them,
+the connectors and the cables. Which one matters less than that it is the same everywhere. The world has settled on 50 ohm, a
+compromise between what a cable loses and what power it can carry, and the chips, the connectors and the instruments are all made for it. On this board that is a trace 0.30 mm wide, with ground 0.21 mm below it and 0.25 mm to
 either side. The next four sections are about the places where keeping it is hard: the pads of the parts, and the jack
 where the cable meets the board.
 
-### 9. A pad is wider than its trace: open the plane under it
+### 10. A pad is wider than its trace: open the plane under it
 
 ![A pad is wider than its trace: open the plane under it](anim/relief.gif)
 
@@ -218,7 +271,7 @@ The pad cannot shrink, so the ground is moved away. A window is cut in the plane
 reaches down to the next plane, three times as far. The part then acts as 46 ohm, and sends back 0.05 % (3D field
 solve, [`sim/field/CHAIN_CHECK.md`](../../sim/field/CHAIN_CHECK.md)). The board has a hundred of these windows.
 
-### 10. As laid, both chains keep their gain across the band
+### 11. As laid, both chains keep their gain across the band
 
 ![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
 
@@ -232,7 +285,7 @@ circuits (the receiver's fixed 3 dB attenuator counted on both sides). Across th
 and 2.4 dB, where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator
 sets each chain's level, so that costs a little margin and no function.
 
-### 11. An end launch reflects 1/800 of the power, not half
+### 12. With a strip of ground at the edge, the jack reflects 1/800
 
 ![Reflection at the antenna jack for three launches, by 3D field solve](img/t3_04_launch.png)
 
@@ -244,13 +297,13 @@ with the end that sticks out below, is about 1 pF to ground. An end launch alone
 board has it, with a strip of ground left along the board's edge on the layer below, reflects about 1 part in 800
 across the band. That strip is 0.25 mm of copper, and no circuit model would have asked for it.
 
-### 12. Where the wave leaves the cable and takes to the board
+### 13. Where the wave leaves the cable and takes to the board
 
 ![The wave leaves the cable and takes to the board](anim/launchwave.gif)
 
 [MP4 for a slide](anim/launchwave.mp4) · [still](anim/launchwave.png)
 
-The plain end launch's solve, the one that returns 2 %, set moving. A field solver cuts the connector, the pad and the
+This is the first version of the launch, the one that returns 2 % (the "end launch alone" of the last slide), set moving. The final one differs by a strip of ground at the edge. A field solver cuts the connector, the pad and the
 board into small cells, up to a few million of them for the models here, and steps Maxwell's equations through them
 less than a tenth of a picosecond at a time. What comes out is the field everywhere, at every instant. Here it is at
 5.8 GHz in two planes: a cut along the connector's pin, and the plane just over the top copper. Orange is the half of
@@ -269,7 +322,7 @@ it, and the pad's field runs through the whole board to the bottom layer, 1.44 m
 that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
 the line takes over.
 
-### 13. The fan must blow across the card, not along it
+### 14. At 2 m/s the fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 
@@ -277,9 +330,12 @@ The last model is a coarse one, and it found the most practical thing. The board
 each part's own heat (14 W in all with everything on). Rev C's outline is a T, and the power amplifier stands at one
 of its missing corners, with less copper around it than on a rectangle.
 
-Air along the card arrives at the amplifier already warmed by everything upstream: at 2 m/s the amplifier's ground
-lead reaches 87 °C against a limit of 85 °C. Air across the card reaches it fresh: 74 °C. So the bring-up notes say
-where the fan goes, and the release gate checks that case.
+Moving air cools a surface best where it first meets it. Further on, a layer of slow, warmed air has built up over the surface and
+shields it. Along the card the air has 213 mm to go, across it 68. So the same fan does more when it blows across. In a room at 25 °C, with
+2 m/s along the card, the amplifier's ground lead reaches 87 °C, and its limit is 85. Across the card it reaches 74, and that way there is
+room for a warmer day: up to 36 °C of air. A stronger fan, 3 m/s, would do along the card as well, but only up to 28 °C of air. The bring-up notes say
+where the fan goes, and the release gate checks these cases. (The model takes one average cooling for the whole board. It does not know from which end
+the air comes.)
 
 ---
 
@@ -287,7 +343,7 @@ where the fan goes, and the release gate checks that case.
 
 - **Nothing here is measured.** Every model was written from data sheets, makers' files and the board's own
   geometry. A fault that is in the data sheet, or in what was assumed about a part, is in every model at once.
-- **Rev A's lesson stands.** Its received edge was 4 to 7 ns slower than its model, and it took two months to find the
+- **Rev A's lesson stands.** Its received edge was 5 to 9 ns slower than its model, and it took two months to find the
   likely reason (section 6). The first measurement on a built board is that edge.
 - **What is still open** is listed where the next person will look: the top of [`HANDOFF.md`](../../HANDOFF.md) and
   [`docs/SIMULATION_PLAN.md`](../SIMULATION_PLAN.md).

@@ -190,6 +190,11 @@ clock every time and its error never averages out. The launch times are therefor
 period, from the OSERDES's 1 ns steps, an ODELAY or an MMCM phase step, and the TDC is calibrated by code density
 against an unrelated clock.
 
+**The Earth turns while a mark flies.** The trip eastward is a little longer than the trip westward, and no exchange can cancel
+that: the clocks' offset is wrong by ωRd/c² = 5.2 ps for each kilometre of east-west distance at the equator, 3.7 at 45° of
+latitude (Sagnac's effect; with ω 7.292e-5 rad/s and R 6378 km). It is a constant that the two stations' coordinates give, so the software
+subtracts it. North-south distance costs nothing.
+
 ## 4. Reflections (`sim/twtt/multipath.py`)
 
 ![Reflections outdoors, across a room, and a person crossing](images/twtt_multipath.svg)

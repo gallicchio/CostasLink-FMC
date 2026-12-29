@@ -54,17 +54,17 @@ z
 L 218.832814 217.036741 
 L 498.51623 206.548613 
 L 625.645056 205.912968 
-" clip-path="url(#p190d6cc1e8)" style="fill: none; stroke: #f47230; stroke-opacity: 0.62; stroke-width: 9; stroke-linecap: round"/>
+" clip-path="url(#p190d6cc1e8)" style="fill: none; stroke: #00b894; stroke-opacity: 0.62; stroke-width: 9; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 625.645056 205.912968 
 Q 643.125269 205.912968 650.543177 205.912968 
-" clip-path="url(#p190d6cc1e8)" style="fill: none; opacity: 0.62; stroke: #f47230; stroke-width: 9; stroke-linecap: round"/>
+" clip-path="url(#p190d6cc1e8)" style="fill: none; opacity: 0.62; stroke: #00b894; stroke-width: 9; stroke-linecap: round"/>
     <path d="M 636.943177 199.112968 
 L 650.543177 205.912968 
 L 636.943177 212.712968 
 z
-" clip-path="url(#p190d6cc1e8)" style="fill: #f47230; opacity: 0.62; stroke: #f47230; stroke-width: 9; stroke-linecap: round"/>
+" clip-path="url(#p190d6cc1e8)" style="fill: #00b894; opacity: 0.62; stroke: #00b894; stroke-width: 9; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- FMC connector -->

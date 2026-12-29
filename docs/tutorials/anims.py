@@ -3,6 +3,7 @@
 
     ~/.local/micromamba/envs/em/bin/python docs/tutorials/anims.py [name ...]          all of them, or the ones named
     ~/.local/micromamba/envs/em/bin/python docs/tutorials/anims.py iq --frames 1,5,9   only stills at those seconds, into build/anim/
+    ~/.local/micromamba/envs/em/bin/python docs/tutorials/anims.py --frames times      how long each clip runs
 
 Each clip is written three times into docs/tutorials/anim/:
     <name>.mp4   1920 x 1080, for a slide
@@ -29,6 +30,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon,
 
 OUT = os.path.join(HERE, "anim")
 LOOK = os.path.join(ROOT, "build", "anim")
+READ = 3.5                                                               # words a second that a caption gives a new reader
 T_CAP, T_LAB, T_NOTE = 21, 17, 15                                        # caption, labels, notes (points on a full slide)
 GREY = "#9aa1ab"
 LEFT = 7.25                                                              # where the title starts: labels at the left start there too
@@ -72,21 +74,68 @@ def fade(t, acts, d=0.25):
 
 # ---- a clip ---------------------------------------------------------------------------------------------------------
 class Clip:
-    def __init__(self, name, title, subtitle, seconds, evidence="concept", fps=24, still=None):
-        self.name, self.seconds, self.fps = name, seconds, fps
+    def __init__(self, name, title, subtitle, seconds, evidence="concept", fps=24, still=None, holds=()):
+        """holds: (time, seconds) pairs, where the picture stands still for longer than its caption asks"""
+        self.name, self.seconds, self.fps, self.holds, self.acts = name, seconds, fps, holds, None
         self.still = seconds * 0.5 if still is None else still
         self.fig, self.ax = fs.canvas(title, subtitle, evidence)
         self.fig.set_size_inches(13.334, 7.5)                              # 1920 x 1080 at 144 dots an inch: the coder wants even numbers
         self.cap = self.ax.text(80, 9.2, "", fontsize=T_CAP, color=fs.INK, ha="center", va="center", zorder=20)
 
     def caption(self, t, acts):
+        self.acts = acts
         self.cap.set_text(act(t, acts))
         self.cap.set_alpha(fade(t, acts))
 
     def footer(self, text):
         fs.footer(self.fig, text)
 
+    def times(self):
+        """The clip's time at every frame. A caption stays up for as long as it takes to read (READ words a second, half a second to find it): where its act is over sooner, the picture
+        stands still just before the act ends. Until 2026-12-29 more than half of the captions were gone before a new reader was through them."""
+        ends = [t0 for t0, _ in self.acts[1:]] + [self.seconds]
+        stop = list(self.holds)
+        for (t0, text), t1 in zip(self.acts, ends):
+            short = len([w for w in text.split() if any(ch.isalnum() for ch in w)]) / READ + 0.5 - (t1 - t0) - sum(h for u, h in self.holds if t0 <= u < t1)
+            last = t1 == self.seconds
+            if short > 0 or last:
+                stop.append((t1 - (1.0 / self.fps if last else 0.27), max(short, 1.2 if last else 0.0)))
+        out = []
+        n = int(round(self.seconds * self.fps))
+        for k in range(n):
+            t = k / self.fps
+            out.append(t)
+            for u, h in stop:
+                if t <= u + 1e-9 < t + 1.0 / self.fps:
+                    out += [t] * int(round(h * self.fps))
+        return out
+
+    def wide(self):
+        """the captions, and the lines at the frame's top and foot, that come nearer to its edge than the title does"""
+        rend, w = self.fig.canvas.get_renderer(), self.fig.bbox.width
+        out, was = [], self.cap.get_text()
+        for _, text in self.acts:
+            self.cap.set_text(text)
+            b = self.cap.get_window_extent(rend)
+            if b.x0 < 0.03 * w or b.x1 > 0.97 * w:
+                out.append("%s: %.0f %% too wide: %s" % (self.name, 100 * (b.width / (0.94 * w) - 1), text))
+        self.cap.set_text(was)
+        for o in self.fig.texts:
+            b = o.get_window_extent(rend)
+            if b.x1 > 0.975 * w:
+                out.append("%s: ends at %.1f %% of the width: %s" % (self.name, 100 * b.x1 / w, o.get_text()))
+        return out
+
     def run(self, draw, frames=None):
+        draw(0.0)                                                         # gives the captions
+        if frames != "times" and self.wide():
+            raise SystemExit("\n".join(self.wide()))
+        if frames == "times":
+            for text in self.wide():
+                print("   " + text)
+            print("%-12s %5.1f s as drawn, %5.1f s with the captions' reading time" % (self.name, self.seconds, len(self.times()) / self.fps))
+            plt.close(self.fig)
+            return
         if frames:
             os.makedirs(LOOK, exist_ok=True)
             for t in frames:
@@ -100,17 +149,19 @@ class Clip:
         os.makedirs(OUT, exist_ok=True)
         mp4, gif, png = (os.path.join(OUT, self.name + e) for e in (".mp4", ".gif", ".png"))
         w = FFMpegWriter(fps=self.fps, codec="libx264", extra_args=["-pix_fmt", "yuv420p", "-crf", "17", "-preset", "slow", "-movflags", "+faststart"])
-        n = int(round(self.seconds * self.fps))
+        times, before = self.times(), None
         with w.saving(self.fig, mp4, dpi=144):
-            for k in range(n):
-                draw(k / self.fps)
+            for t in times:
+                if t != before:
+                    draw(t)
+                    before = t
                 w.grab_frame()
         draw(self.still)
         self.fig.savefig(png, dpi=192, metadata={"Software": None})
         plt.close(self.fig)
         vf = "fps=12,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-vf", vf, "-loop", "0", gif], check=True)
-        print("wrote %s: %s.mp4 %.1f MB, .gif %.1f MB, .png" % (os.path.relpath(OUT, ROOT), self.name, os.path.getsize(mp4) / 1e6, os.path.getsize(gif) / 1e6))
+        print("wrote %s: %s.mp4 %.0f s, %.1f MB, .gif %.1f MB, .png" % (os.path.relpath(OUT, ROOT), self.name, len(times) / self.fps, os.path.getsize(mp4) / 1e6, os.path.getsize(gif) / 1e6))
 
 
 def arrow(ax, color, lw=3.5, head=20, z=6):
@@ -129,18 +180,20 @@ def iq(frames=None):
     """One wave, two numbers. Left: the carrier and the signal as two spinning arrows. Middle: what each looks like from the side, a wave. Right: the
     same two arrows with the spin taken out, which is the I/Q plane, where the signal is a point that stands still."""
     c = Clip("iq", "One wave, two numbers: I and Q",
-             "A radio wave is a spinning arrow seen from the side. Take the spin away and a point is left.", 16.0, still=6.5)
+             "A radio wave is a spinning arrow seen from the side. Take the spin away and a point is left.", 17.5, still=6.5)
     ax = c.ax
     U = 9.5                                                               # canvas units a grid step
     cx, cy = 30.0, 46.0                                                   # the spinning arrows
     wx0, wx1 = 60.0, 108.0                                                # the waves, newest at wx0
     px, py = 124.0, 46.0                                                  # the still plane's origin
     turn = 1.6                                                            # seconds a turn of the carrier
-    keys = [(0.0, (1, 0)), (4.0, (1, 1)), (8.0, (2, 0)), (12.0, (0, 0)), (15.4, (1, 0))]
+    keys = [(0.0, (1, 0)), (4.0, (1, 1)), (7.4, (1, 0)), (9.0, (2, 0)), (12.4, (1, 0)), (14.0, (0, 0))]
     acts = [(0.0, "The bare carrier. The receiver calls this the idle: I = 1, Q = 0."),
             (4.0, "One step up in Q: the wave grows 1.4 times and runs 45° ahead."),
-            (8.0, "One step out in I: twice the idle's height, in step with it."),
-            (12.0, "One step back in I: silence. That is a message too.")]
+            (7.4, "Back to the idle."),
+            (9.0, "One step out in I: twice the idle's height, in step with it."),
+            (12.4, "Back to the idle."),
+            (14.0, "One step back in I: silence. That is a message too.")]
 
     def state(t):
         return piecewise(t, keys)
@@ -193,7 +246,7 @@ def iq(frames=None):
         speed = (wx1 - wx0) / (2.6 * turn)
         ts = t - (xs - wx0) / speed
         phs = 2 * math.pi * ts / turn
-        st = np.array([state(max(0.0, u) if u >= 0 else u % 16.0) for u in ts])
+        st = np.array([state(max(0.0, u)) for u in ts])
         wref.set_data(xs, cy + U * np.sin(phs))
         wsig.set_data(xs, cy + U * (st[:, 0] * np.sin(phs) + st[:, 1] * np.cos(phs)))
         link.set_data([cx + sx, wx0], [cy + sy, cy + sy])
@@ -219,13 +272,13 @@ def modulate(frames=None):
     c = Clip("modulate", "Eight wires set the wave",
              "Four wires add up to I, four to Q. Each sum scales its own copy of the carrier, and the copies add.", 16.0, still=4.3)
     ax = c.ax
-    keys = [(0.0, (0, 0)), (2.5, (1, 1)), (5.5, (0, 0)), (7.5, (-1, 0)), (10.5, (0, 0)), (12.5, (0, -1)), (15.5, (0, 0))]
+    keys = [(0.0, (0, 0)), (2.5, (1, 1)), (5.5, (0, 0)), (7.5, (-1, 0)), (10.5, (0, 0)), (12.5, (0, -1))]
     acts = [(0.0, "Idle: two wires high on each axis. A fixed offset holds the carrier one step out on I."),
             (2.5, "A message: one more wire high on each axis, held for 20 ns."),
             (5.5, "Back to the idle."),
             (7.5, "One wire fewer on I cancels the offset: no wave at all. A message too."),
             (10.5, "Back to the idle."),
-            (12.5, "One wire fewer on Q: the same height as the first message, 45° behind.")]
+            (12.5, "One wire fewer on Q: 1.4 times the idle's height, and 45° behind it.")]
     turn, U, a = 1.6, 7.0, 4.6
     ox, oy = 42.0, 45.0                                                   # the plane's origin
     w0, w1, yi, yq = 72.0, 106.0, 59.0, 30.0                              # the two copies
@@ -298,7 +351,7 @@ def modulate(frames=None):
             xs = np.linspace(x0, x1, 300)
             ts = t - (xs - x0) / ((w1 - w0) / (2.2 * turn))
             ph = 2 * math.pi * ts / turn
-            lv = np.array([level(u % 16.0) for u in ts])
+            lv = np.array([level(max(0.0, u)) for u in ts])
             y = {"i": lv[:, 0] * np.sin(ph), "q": lv[:, 1] * np.cos(ph), "s": lv[:, 0] * np.sin(ph) + lv[:, 1] * np.cos(ph), "r": np.sin(ph)}[kind]
             line.set_data(xs, cy + a * y)
         c.caption(t, acts)
@@ -330,8 +383,8 @@ def air(frames=None):
     acts = [(0.0, "The transmitter idles: a steady carrier fills the path."),
             (1.5, "A message leaves: 20 ns long, so 6 m of the wave is changed."),
             (4.6, "It crosses at the speed of light: 30 cm each nanosecond."),
-            (11.5, "The front arrives. The receiver decides within 3 ns, before the first metre is in."),
-            (14.3, "The rest of the message arrives after the answer is already on its way.")]
+            (11.5, "The front arrives. 3 ns later the receiver has decided, before the first metre is in."),
+            (12.4, "9 ns after the front its answer leaves. Half of the message has not even arrived yet.")]
     dish(ax, x0 - 5.0, cy, 1)
     dish(ax, x1 + 5.0, cy, -1)
     ax.plot([6, 154], [cy - 17.0, cy - 17.0], color=fs.AXIS, lw=1.5, zorder=2)
@@ -345,6 +398,8 @@ def air(frames=None):
     band = ax.fill_between([x0, x1], [cy, cy], [cy, cy], color=fs.BLUE_WASH, lw=0, zorder=2)
     brk, = ax.plot([], [], color=fs.INK, lw=1.5, zorder=7)
     brt = label(ax, 0, cy + 13.0, "20 ns = 6 m", size=T_LAB)
+    back, = ax.plot([], [], color=fs.AQUA, lw=3.0, zorder=5)
+    bk_t = label(ax, 0, cy - 9.4, "the answer", size=T_NOTE)
     clock = label(ax, 80.0, 73.0, "", size=T_CAP, weight="bold", va="baseline")
     rx = label(ax, x1 + 6.0, cy - 26.5, "", size=T_LAB)
     tx = label(ax, x0 - 6.0, cy - 26.5, "", size=T_LAB)
@@ -372,11 +427,16 @@ def air(frames=None):
         brk.set_data([a, a, b, b] if show else [], [cy + 9.2, cy + 10.4, cy + 10.4, cy + 9.2] if show else [])
         brt.set_position(((a + b) / 2, cy + 13.0))
         brt.set_visible(show and b - a > 0.8 * hold * v)
+        t_ans = ts + 30.0 * m / v + 8.9 * ns                              # sim/concept/latency.json: the turnaround, typical
+        xa_ = x1 - v * (t - t_ans)
+        xb = np.linspace(xa_, min(x1, xa_ + 6.0 * m), 300) if t > t_ans else np.array([])
+        back.set_data(xb, cy - 13.2 + 2.0 * np.sin(2 * math.pi * (xb - xa_) / lam))
+        bk_t.set_position((xa_ - 1.5, cy - 13.2)), bk_t.set_ha("right"), bk_t.set_visible(t > t_ans + 0.1)
         since = (t - ts) / ns
         clock.set_text("%d ns after the step left" % since if 0 <= since < 137 else "")
         tx.set_text("sending a message" if ts <= t < ts + hold else "idling")
         arr = ts + 30.0 * m / v
-        rx.set_text("hears the idle" if t < arr else ("decided" if t >= arr + 3 * ns else "front is in") if t < arr + hold + 0.3 else "hears the idle")
+        rx.set_text("hears the idle" if t < arr else ("answers" if t >= t_ans else "decided" if t >= arr + 3 * ns else "front is in") if t < arr + hold + 0.3 else "hears the idle")
         rx.set_fontweight("bold" if arr + 3 * ns <= t < arr + hold + 0.3 else "normal")
         c.caption(t, acts)
 
@@ -400,7 +460,7 @@ def demodulate(frames=None):
     c = Clip("demodulate", "The receiver multiplies by its own carrier",
              "Multiply the wave by a copy of the carrier and smooth: I is left. With a copy a quarter turn ahead: Q.", 16.0, still=4.4)
     ax = c.ax
-    keys = [(0.0, (1, 0)), (2.5, (2, 1)), (5.5, (1, 0)), (7.5, (0, 0)), (10.5, (1, 0)), (12.5, (1, -1)), (15.5, (1, 0))]
+    keys = [(0.0, (1, 0)), (2.5, (2, 1)), (5.5, (1, 0)), (7.5, (0, 0)), (10.5, (1, 0)), (12.5, (1, -1))]
     acts = [(0.0, "Idle: wave and copy are in step, so their product never goes negative. Its average is I = 1."),
             (2.5, "A message arrives, and both averages move: I = 2, Q = 1."),
             (5.5, "Back to the idle."),
@@ -413,14 +473,14 @@ def demodulate(frames=None):
     ox, oy, U = 122.0, 45.0, 8.0
 
     def level(t):
-        return piecewise(t % 16.0, keys, dur=0.3)
+        return piecewise(max(0.0, t), keys, dur=0.3)
 
     def smooth(t):
         return np.mean([level(t - d) for d in np.linspace(0, 0.4, 9)], axis=0)
 
     label(ax, (i0 + i1) / 2, 73.0, "the wave from the antenna", weight="bold", va="baseline")
     win = strip(ax, i0, i1, yin, fs.AQUA, lw=3.2)
-    for u0, u1, y in ((i0, i1, yin - 13.0), (w0, w1, yq - 6.6)):
+    for u0, u1, y in ((i0, i1, yin - 13.0), (w0, w1, yq - 9.4)):
         label(ax, u0, y, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, u1, y, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
     label(ax, (w0 + w1) / 2, 73.0, "times the receiver's copy", weight="bold", va="baseline")
     label(ax, (w0 + w1) / 2, 46.6, "times a copy a quarter turn ahead", weight="bold")
@@ -516,8 +576,8 @@ def lock(frames=None):
     rate = label(ax, (ex0 + ex1) / 2, 30.5, "", size=T_LAB)
     onl = ax.plot([ex0 + (ex1 - ex0) * 4.0 / 16.0] * 2, [ey - 11, ey + 11], color=fs.INK2, lw=1.2, ls=(0, (3, 3)), zorder=2)[0]
     label(ax, ex0 + (ex1 - ex0) * 4.0 / 16.0 + 1.0, ey + 12.5, "loop on", size=T_NOTE, color=fs.INK2, ha="left")
-    fs.legend_row(c.fig, [(fs.BLUE, "the idle, where the signal rests between messages", "dot"), (fs.ORANGE, "the 8 messages", "dot"),
-                          (fs.INK2, "the comparators' thresholds", (0, (3, 2)))], x=0.045, y=0.185, size=T_NOTE)
+    fs.legend_row(c.fig, [(fs.BLUE, "the idle, which is also the average", "dot"), (fs.ORANGE, "the 8 messages; ring: the signal now", "dot"),
+                          (fs.INK2, "decision lines", (0, (3, 2)))], x=0.045, y=0.185, size=T_NOTE)
     c.footer("At 5.8 GHz one part in a million is 5.8 kHz: thousands of turns a second. Drawn far slower. This board locks in about 1 ms (simulated).")
 
     def draw(t):
@@ -560,7 +620,7 @@ def windows(frames=None):
     ox, oy, U = 26.0, 46.0, 11.0
     steps = [(3.0, (1, 1)), (6.5, (-1, -1)), (9.5, (-1, 0)), (12.5, (1, 0)), (15.5, (0, -1)), (18.5, (0, 1))]     # edge centres and what each adds
     acts = [(0.0, "Idle: the signal rests in the middle window. Two of the four comparators are high."),
-            (2.0, "A step arrives. Each comparator flips as the signal crosses its line: 0.2 ns, no clock."),
+            (2.0, "A step arrives. Each comparator flips 0.2 ns after the signal crosses its line. No clock."),
             (4.3, "The new pattern is the message. A look-up table turns it into the answer's wires."),
             (6.0, "The signal steps back, and the pattern with it."),
             (8.6, "Another message: only I moves, so one comparator flips."),
@@ -634,7 +694,7 @@ def clockless(frames=None):
     """Why no clock. The same step at a comparator (1.13 ns for the edge to reach its line and 0.23 ns: 1.4 ns) and at a sampling converter (this card's AD9251 at
     80 MS/s: the next clock, then 9 clocks of pipeline, its data sheet: 112.5 ns). Light's distance meanwhile is the doubt in position."""
     c = Clip("clockless", "A sampler waits for its clock; a comparator does not",
-             "The same step arrives at both. One answers as the signal crosses a line; the other waits for its clock.", 16.0, still=14.5)
+             "The same step arrives at both. One answers as the signal crosses a line; the other waits for its clock.", 20.5, still=19.5)
     ax = c.ax
     x0, k = 30.0, 0.93                                                    # the slide's x of 0 ns; units a nanosecond
 
@@ -643,9 +703,10 @@ def clockless(frames=None):
 
     arrive, tick = 5.0, 12.5
     acts = [(0.0, "The same step arrives at a comparator and at a sampling converter."),
-            (0.8, "The comparator has answered: 1.4 ns."),
-            (3.0, "The converter waits for its next clock, then hands the sample down nine stages."),
-            (12.6, "Its answer comes 120 ns after the step. Light has gone 36 m: the doubt a clock adds.")]
+            (3.6, "The comparator has answered: 1.4 ns after the step."),
+            (5.6, "The converter just missed a tick of its clock. It waits 7.5 ns for the next one."),
+            (9.0, "Then it hands the sample down nine stages, one at each tick."),
+            (17.8, "Its answer comes 120 ns after the step. Light has gone 36 m: the doubt a clock adds.")]
     ya, yb, yl = 62.0, 42.5, 23.0
     label(ax, LEFT, ya, "comparator", ha="left", weight="bold")
     label(ax, LEFT, yb + 1.6, "sampling", ha="left", weight="bold")
@@ -659,11 +720,11 @@ def clockless(frames=None):
     # the comparator's lane
     ca, = ax.plot([], [], color=fs.BLUE, lw=9, solid_capstyle="butt", zorder=4)
     cdot = ax.plot([], [], "o", ms=15, color=fs.BLUE, zorder=6)[0]
-    clab = label(ax, X(arrive + 1.4) + 2.5, ya + 3.4, "", ha="left")
+    clab = label(ax, X(arrive + 1.4) + 2.5, ya + 3.4, "", ha="left", bbox=dict(fc=fs.SURFACE, ec="none", pad=1.5))
     # the converter's lane: its clock's ticks, nine stages
     for n in range(0, 11):
         ax.plot([X(n * tick)] * 2, [yb - 6.0, yb - 3.6], color=fs.AXIS, lw=1.5, zorder=2)
-    label(ax, X(tick) + 0.5, yb - 8.8, "its clock: a tick every 12.5 ns", size=T_NOTE, color=fs.INK2, ha="left")
+    label(ax, X(tick) + 0.5, yb - 8.8, "its clock: a tick every 12.5 ns", size=T_NOTE, color=fs.INK2, ha="left", bbox=dict(fc=fs.SURFACE, ec="none", pad=1.5))
     wait, = ax.plot([], [], color=fs.ORANGE_WASH, lw=9, solid_capstyle="butt", zorder=3)
     stages = []
     for n in range(9):
@@ -684,7 +745,7 @@ def clockless(frames=None):
     c.footer("The converter is this card's own AD9251 at 80 MS/s: 9 clocks of delay (its data sheet). It serves the slow loops, beside the path.")
 
     def draw(t):
-        ns = min(arrive + 120.0, 10.0 * t)
+        ns = float(np.interp(t, [0.0, 2.0, 3.4, 5.6, 8.0, 9.0, 17.6], [0.0, arrive, arrive + 1.4, 8.0, tick, tick, arrive + 120.0]))
         head.set_data([X(ns)] * 2, [yl - 1.6, ya + 10.0])
         clock.set_position((min(X(ns), 146.0), ya + 12.6))
         clock.set_text("%d ns" % max(0.0, ns - arrive))
@@ -718,7 +779,7 @@ def turnaround(frames=None):
     L = {r[0]: r[2] for r in J["legs"]}
     con = L["connector and the carrier's traces, in and out"] / 2
     legs = [("receive\namplifiers", L["receive RF, jack to demodulator"], 0, 0), ("copper", L["copper, demodulator to connector"], 0, 0),
-            ("edge", L["edge to its threshold"], 0, 0), ("comparator", L["comparator"], 0, 2), ("connector", con, 0, 1),
+            ("rise to\nits line", L["edge to its threshold"], 0, 0), ("comparator", L["comparator"], 0, 2), ("connector", con, 0, 1),
             ("FPGA: one look-up table", L["FPGA, pin to pin"], 1, 0),
             ("connector", con, 2, 1), ("copper", L["copper, connector to modulator"], 2, 0), ("modulator", L["drive network and modulator's baseband"], 2, 2),
             ("transmit\namplifiers", L["transmit RF, modulator to jack"], 2, 0)]
@@ -731,7 +792,7 @@ def turnaround(frames=None):
     k = (x1 - x0) / total
     rate = 1.25                                                            # seconds a nanosecond
     cols, wash = [fs.BLUE, fs.ORANGE, fs.AQUA], [fs.BLUE_WASH, fs.ORANGE_WASH, fs.AQUA_WASH]
-    acts = [(0.0, "A step reaches the receive jack. The amplifiers, the mixer and the copper each take their time."),
+    acts = [(0.0, "A step reaches the receive jack. Amplifiers, mixer and copper each take their time."),
             (3.9, "The largest leg is the FPGA: in at its pins, through one look-up table, out at its pins."),
             (7.5, "Out again: copper, the modulator, the transmit amplifiers."),
             (total * rate, "%s ns in all. Light has gone %.1f m: the doubt this card adds to a position." % (tenth(total), 0.2998 * total))]
@@ -745,22 +806,22 @@ def turnaround(frames=None):
         ax.plot([x + w / 2] * 2, [yb + hb + 0.6, yl - 0.8], color=fs.AXIS, lw=1.2, zorder=1)
         first = name == "connector" and g == 0                            # its name starts at its leader: the comparator's passes to the left
         label(ax, x + w / 2 - (0.8 if first else 0.0), yl, name + (" %.2f" % d if row else ""), size=T_NOTE, va="bottom", ha="left" if first else "center")
-        label(ax, x + w / 2, yb - 2.8, "" if row else "%.2f" % d, size=T_NOTE, color=fs.INK2)
+        label(ax, x + w / 2, yb - 2.8, "" if row else "%.2f" % d, size=T_NOTE, color=fs.INK2, bbox=dict(fc=fs.SURFACE, ec="none", pad=1.0) if not row else None)
         segs.append((front, x + 0.25, w - 0.5, x, x + w))
         x += w
     label(ax, x0 - 1.0, yb + hb / 2, "RX", size=T_NOTE, color=fs.INK2, ha="right", weight="bold")
     label(ax, x1 + 1.0, yb + hb / 2, "TX", size=T_NOTE, color=fs.INK2, ha="left", weight="bold")
-    label(ax, x0, yb - 6.6, "nanoseconds in each leg", size=T_NOTE, color=fs.INK2, ha="left")
+    label(ax, x0, yb - 6.6, "nanoseconds in each leg", size=T_NOTE, color=fs.INK2, ha="left", bbox=dict(fc=fs.SURFACE, ec="none", pad=1.0))
     head, = ax.plot([], [], color=fs.INK, lw=1.8, zorder=7)
     # light, meanwhile
     yl0 = 25.0
-    count = label(ax, 0, yl0 + 4.6, "", size=T_CAP, weight="bold", ha="right")
+    count = label(ax, 0, yl0 + 4.6, "", size=T_CAP, weight="bold", ha="right", bbox=dict(fc=fs.SURFACE, ec="none", pad=2.0))
     ax.plot([x0, x1], [yl0, yl0], color=fs.GRID, lw=1.5, zorder=1)
     for mtr in (0, 0.5, 1.0, 1.5, 2.0, 2.5):
         xx = x0 + k * mtr / 0.2998
         ax.plot([xx, xx], [yl0 - 1.6, yl0], color=fs.AXIS, lw=1.5, zorder=2)
         label(ax, xx, yl0 - 4.2, "%g m" % mtr, size=T_NOTE, color=fs.INK2)
-    label(ax, x0, yl0 + 7.6, "light, meanwhile", size=T_NOTE, color=fs.INK2, ha="left")
+    label(ax, x0, yl0 + 9.4, "light, meanwhile", size=T_NOTE, color=fs.INK2, ha="left", bbox=dict(fc=fs.SURFACE, ec="none", pad=1.5))
     ray, = ax.plot([], [], color=fs.INK, lw=4, solid_capstyle="butt", zorder=4)
     ph = ax.plot([], [], "o", ms=13, color=fs.INK, zorder=6)[0]
     fs.legend_row(c.fig, [(fs.BLUE, "receive: jack to the FPGA", "box"), (fs.ORANGE, "the FPGA", "box"), (fs.AQUA, "transmit: FPGA to the jack", "box")],
@@ -831,7 +892,7 @@ def race(frames=None):
     read = [label(ax, xv1 + 1.5, 0, "", size=T_NOTE, ha="left"), label(ax, xv2 - 1.5, 0, "", size=T_NOTE, ha="right")]
     fs.legend_row(c.fig, [(fs.BLUE, "verifier 1's challenge", "line"), (fs.ORANGE, "verifier 2's challenge", "line"), (fs.AQUA, "the answers", "line")],
                   x=0.045, y=0.815, size=T_NOTE)
-    c.footer("A line of space, the verifiers 30 m either side. 25 ns is rev A's measured turnaround; this card's is estimated at 9.")
+    c.footer("A line of space, the verifiers 30 m either side. 25 ns is what the predecessor of this card was measured at; this card is estimated at 9.")
 
     def run(dx, delay):
         """the four legs of one run: (x at start, x at end, time at start, time at end)"""
@@ -900,7 +961,7 @@ def twoway(frames=None):
     ra, rb = label(ax, xa, ys - 12.0, "", size=T_LAB), label(ax, xb, ys - 12.0, "", size=T_LAB)
     m1, m2 = label(ax, 80.0, 30.5, "", size=T_CAP), label(ax, 80.0, 23.0, "", size=T_CAP)
     fs.legend_row(c.fig, [(fs.BLUE, "A's mark", "dot"), (fs.ORANGE, "B's mark", "dot")], x=0.045, y=0.80, size=T_NOTE)
-    c.footer("An edge is stamped to 5 ps (measured on a bare ZCU102). One exchange: about 20 ps. A millisecond of them: under 2 ps (computed).")
+    c.footer("An edge is stamped to 5 ps (measured on a bare ZCU102). One exchange: about 10 ps. A millisecond of them: under 2 ps (computed).")
 
     def draw(t):
         tt = t0 + speed * t                                               # true time, ns
@@ -1009,7 +1070,7 @@ def noise(frames=None):
     the rate of false crossings is Rice's, 4 thresholds x 353 MHz x exp(-u^2 / 2). 5 ns of signal pass in a second of the clip."""
     from scipy.signal import lfilter
     c = Clip("noise", "Why 32 dB: a peak of noise is a false message",
-             "A comparator answers whenever its line is crossed, by the signal or by the noise riding on it.", 19.0, evidence="computed", still=17.5)
+             "A comparator answers whenever its line is crossed. 32 dB: the signal has 1600 times the noise's power.", 19.0, evidence="computed", still=17.5)
     ax = c.ax
     u_of = lambda db: 7.65 * 10 ** ((db - 32.1) / 20)                    # noqa: E731   half a step, in rms noise
     rate_of = lambda db: 4 * 353e6 * math.exp(-u_of(db) ** 2 / 2)        # noqa: E731   false crossings a second
@@ -1220,7 +1281,7 @@ def pll(frames=None):
             (3.4, "Count the oscillator's turns. Every 232nd is a tick to set against the crystal's."),
             (6.6, "A detector measures how late each tick is, and steers the oscillator by that."),
             (11.2, "The ticks fall together: 232 turns every 40 ns. That is 5.8 GHz, as steady as the crystal."),
-            (14.8, "Steer the crystal by a few hertz and the 5.8 GHz follows: that is how the carrier loop locks.")]
+            (14.8, "Pull the crystal by two parts in a million, and the 5.8 GHz follows by as much.")]
     on = 6.6                                                              # the loop is switched on here
     dtm, e, fq = 0.002, 0.59, 0.115                                       # the counted tick's lateness (crystal periods) and its drift a second
     E, F, T = [], [], []
@@ -1245,6 +1306,7 @@ def pll(frames=None):
     brace = label(ax, 0, yb + 6.6, "", size=T_NOTE, color=fs.INK2)
     say = label(ax, (xa + xb) / 2, yd - 8.6, "", size=T_LAB)
     read = label(ax, (xa + xb) / 2, 73.0, "", weight="bold", va="baseline")
+    pulled = label(ax, xb, ya + 6.6, "", size=T_NOTE, ha="right")
     c.footer("The receive synthesizer is a MAX2871 on a 25 MHz crystal oscillator; its loop is 58 to 151 kHz wide (simulated). Drawn far slower.")
 
     def draw(t):
@@ -1271,6 +1333,11 @@ def pll(frames=None):
         mhz = 5800.0 * (1 - 0.02 * ff)
         locked = t >= on and abs(late) < 0.012 and abs(ff) < 0.01
         read.set_text("the oscillator: %s MHz%s" % ("{:,.0f}".format(mhz).replace(",", " "), " = 232 x 25 MHz" if locked else ""))
+        if t >= 14.8:
+            q = 2.0 * ramp(t, 15.3, 1.6)
+            read.set_text("the oscillator: 5 800 MHz + %.1f kHz" % (5.8 * q)), pulled.set_text("pulled by %.1f millionths" % q)
+        else:
+            pulled.set_text("")
         say.set_text("" if t < on else "ticks on time: hold" if locked else "ticks late: speed up" if late > 0 else "ticks early: slow down")
         c.caption(t, acts)
 
@@ -1292,7 +1359,7 @@ def line(frames=None):
             (2.6, "With one shape all the way, the trace has one impedance, and the whole pulse arrives."),
             (6.2, "Where the trace widens, its impedance drops: here from 50 ohm to 25."),
             (8.6, "A third of the pulse's voltage turns back, upside down: 11 % of its power never arrives."),
-            (13.0, "So every fast trace keeps one width over an unbroken plane. This board's jack returns 0.13 %.")]
+            (13.0, "So every fast trace keeps one impedance all the way. This board's jack returns 0.13 %.")]
     for y, wide, text in ((y1, False, "one width:\n50 ohm"), (y2, True, "a wider part:\n50, then 25")):
         label(ax, LEFT, y, text, ha="left")
         ax.add_patch(Rectangle((xa, y - 1.3), (xm if wide else xb) - xa, 2.6, fc="#e9c9a0", ec="none", zorder=2))
@@ -1355,8 +1422,8 @@ def fillwire(frames=None):
             (3.6, "To change the wire's voltage, charge has to come in through whatever drives it."),
             (7.0, "The last board: 240 ohm into 133 mm of wire. It takes 9 ns to fill."),
             (11.4, "This board: 70 ohm into 12 mm. It is full in 0.6 ns."),
-            (15.6, "The last board's edge was twice as slow as its model said, and nobody knew why."),
-            (18.4, "The model had left these wires out. With them in, it lands among the measured edges.")]
+            (15.6, "The last board's edges measured 12 to 16 ns. Its model had left these wires out, and said 7."),
+            (18.4, "With the wires in it, the same model says 14: among the measured edges.")]
     T_ON = 4.6                                                              # s: both are switched on; 1 s of the clip is 1 ns
     sc, x0, H = 0.42, 32.0, 7.0                                             # units a mm, the wires' left end, the height of a full wire
     rows = [(57.0, "the last board", "240 ohm", "133 mm of wire", L1, fs.ORANGE, tau1), (33.0, "this board", "70 ohm", "12 mm", L2, fs.BLUE, tau2)]
@@ -1440,7 +1507,7 @@ def overshoot(frames=None):
     fb = [(51.0, ly), (51.0, ly - 17.0), (20.0, ly - 17.0), (20.0, ly - 4.0), (26.0, ly - 4.0)]
     ax.plot(*zip(*fb), color=fs.INK2, lw=2.5, zorder=2)
     ax.add_patch(Rectangle((30.0, ly - 19.0), 11.0, 4.0, fc=fs.SURFACE, ec=fs.INK2, lw=2.0, zorder=3))
-    label(ax, 35.5, ly - 22.4, "402 ohm: the news, late", size=T_NOTE, color=fs.INK2)
+    label(ax, 35.5, ly - 22.4, "402 ohm: brings the output back, late", size=T_NOTE, color=fs.INK2)
     cap = [ax.plot([], [], color=fs.AQUA, lw=3.0, zorder=3, solid_capstyle="butt")[0] for _ in range(4)]
     capt = label(ax, 35.5, ly - 6.6 - 25.4, "", size=T_NOTE, weight="bold")
     ball = ax.plot([], [], "o", ms=13, color=fs.ORANGE, zorder=8)[0]
@@ -1449,7 +1516,7 @@ def overshoot(frames=None):
     gx, gw, gy, gh, t0, t1, v0, v1 = 80.0, 71.0, 25.0, 45.0, 1.5, 10.5, -1.0, 2.35
     X = lambda t: gx + gw * (np.asarray(t, float) - t0) / (t1 - t0)       # noqa: E731
     Y = lambda v: gy + gh * (np.asarray(v, float) - v0) / (v1 - v0)       # noqa: E731
-    label(ax, gx, 73.0, "the signal at the comparators", ha="left", weight="bold", va="baseline")
+    label(ax, gx, 73.0, "the signal at the comparators, in steps", ha="left", weight="bold", va="baseline")
     for v in (0, 1, 2):
         ax.plot([gx, gx + gw], [Y(v)] * 2, color=fs.GRID, lw=1.2, zorder=1)
         label(ax, gx - 1.4, Y(v), "%d" % v, size=T_NOTE, color=fs.INK2, ha="right")
@@ -1570,12 +1637,12 @@ def qpv(frames=None):
     rounds = [(0.8, "+", "A"), (10.6, "x", "B")]                          # starts, the setting the radio names, the detector that clicks
     fly, think, rate2 = 3.0, 1.5, 1.0
     acts = [(0.0, "Verifier 1 sends one photon, polarised in a way only the verifiers know."),
-            (2.0, "Verifier 2 sends by radio how to measure it. The two are timed to arrive together."),
+            (2.0, "Verifier 2 sends by radio how to measure it, timed so that the photon comes just after."),
             (3.8, "The radio message sets the prover's optics, and the photon is measured: detector A or B."),
             (5.4, "The prover radios the result to both verifiers."),
             (8.4, "Each verifier checks two things: is the answer right, and did it come in time?"),
             (10.6, "Again, with another photon and another setting. And again, many thousands of times."),
-            (17.6, "An impostor elsewhere never has both in time, must guess, and over many rounds is caught.")]
+            (17.6, "An impostor elsewhere never has both in time. It must guess, and many rounds catch it.")]
     ax.plot([xv1 - 8, xv2 + 8], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
     for x, name in ((xv1, "verifier 1"), (xv2, "verifier 2")):
         ax.plot([x], [ys], "s", ms=15, color=fs.INK, zorder=6)
@@ -1611,15 +1678,15 @@ def qpv(frames=None):
         t0, st, ck = rounds[i]
         u = t - t0                                                        # seconds into this round
         edge_l, edge_r = xp - bw / 2 - 1.5, xp + bw / 2 + 1.5
-        f = min(1.0, max(0.0, u / fly))
-        going = 0.0 < u < fly
-        xph, xr = xv1 + 3 + (edge_l - xv1 - 3) * f, xv2 - 3 - (xv2 - 3 - edge_r) * f
-        photon.set_data(*packet(xph, 1.6, 1.3) if going else ([], []))
+        f, fp = min(1.0, max(0.0, u / fly)), min(1.0, max(0.0, (u - 0.5) / fly))
+        going, flies = 0.0 < u < fly, 0.5 < u < fly + 0.5
+        xph, xr = xv1 + 3 + (edge_l - xv1 - 3) * fp, xv2 - 3 - (xv2 - 3 - edge_r) * f
+        photon.set_data(*packet(xph, 1.6, 1.3) if flies else ([], []))
         radio.set_data(*packet(xr, 4.2, 2.6) if going else ([], []))
-        tag_p.set_position((xph, ys + 5.6)), tag_p.set_text("photon" if going else "")
+        tag_p.set_position((xph, ys + 5.6)), tag_p.set_text("photon" if flies else "")
         tag_r.set_position((xr, ys + 5.6)), tag_r.set_text("measure %s" % st if going else "")
         setting.set_text(st if u >= fly else "")
-        click.set_text(ck if u >= fly + 0.7 else "")
+        click.set_text(ck if u >= fly + 0.9 else "")
         ua = u - fly - think
         fa = min(1.0, max(0.0, ua / fly))
         out = 0.0 < ua < fly
@@ -1715,7 +1782,7 @@ def comb(frames=None):
             (3.0, "Sharpen its edges to 50 ps, and the spectrum fills with lines, one every 250 MHz."),
             (8.0, "The 21st and 23rd lines fall exactly on the two carriers: 5.25 and 5.75 GHz."),
             (12.0, "Fed into the receiver's input, each is a tone whose timing is the clock's own."),
-            (15.2, "Its phase at the far end of the chain is the receiver's delay. Astronomers call it phase cal.")]
+            (15.2, "At the far end its phase follows the receiver's delay. Astronomers call this phase cal.")]
     # the wave, 12 ns of it
     xa, xb, yw, hw = 44.0, 150.0, 60.5, 5.2
     label(ax, LEFT, yw, "the clock,\nagainst time", ha="left")
@@ -1877,10 +1944,10 @@ def levels(frames=None):
     assert 1.9e-6 < 10 ** (weak[0] / 10) < 2.4e-6 and abs(snr - 32.1) < 0.1      # "two millionths of a milliwatt"; the 3 x 3 grid's need
     acts = [(0.0, "The weakest useful signal: −%.0f dBm at the jack, two millionths of a milliwatt." % -weak[0]),
             (4.4, "Two amplifiers lift it. At the comparators it stands %.0f dB over the noise: just enough." % snr),
-            (8.0, "A strong signal, −%.0f dBm, by the same road: the second amplifier would have to give %.0f dBm." % (-strong[0], bad[3])),
+            (8.0, "A strong signal, −%.0f dBm, the same way: the second amplifier would have to give %.0f dBm." % (-strong[0], bad[3])),
             (11.6, "It cannot. It clips, and a clipped signal's levels mean nothing to the comparators."),
             (14.4, "So the attenuator is turned up first, by 32 dB. The signal passes under every ceiling."),
-            (18.0, "Between the two: %.0f dB of input level, a factor of %s in power." % (span, "{:,}".format(int(round(10 ** (span / 10), -4))).replace(",", " ")))]
+            (18.0, "Between the two: %.0f dB of input level, a factor of %s in power." % (span, "{:,}".format(int(round(10 ** (round(span) / 10), -4))).replace(",", " ")))]
     xa, xb = 34.0, 132.0
     X = lambda i: xa + (xb - xa) * i / 6.0                                # noqa: E731
     Y = lambda d: 21.5 + (d + 100.0) * (46.0 / 140.0)                     # noqa: E731
@@ -1956,13 +2023,13 @@ def launchwave(frames=None):
     import launch_geom as LG
     d = np.load(os.path.join(ROOT, "sim", "launch", "el_field8_5p8GHz.npz"))
     c = Clip("launchwave", "The wave leaves the cable and takes to the board",
-             "The antenna jack at 5.8 GHz, solved in 3D. The picture is 11 mm long; a wavelength is 28 mm.", 18.0, "simulated", still=2.0)
+             "The antenna jack at 5.8 GHz, solved in 3D. The picture is 11 mm long; a wavelength is 28 mm.", 25.0, "simulated", still=1.0)
     fig = c.fig
-    period = 1.5                                                          # seconds of film for one cycle of 172 ps: the clip loops whole
+    period = 5.0                                                          # seconds of film for one cycle of 172 ps: the clip loops whole
     acts = [(0.0, "A 5.8 GHz wave comes down the cable, in the insulation between its pin and its shell."),
-            (4.5, "The pin lies soldered on a pad at the board's edge. The field moves over into the board."),
-            (9.0, "Under the pad the inner layers are cut away: a wide pad close to ground is a capacitor."),
-            (13.5, "A 0.30 mm line carries it on. 98 % of the power crosses here; 99.9 % as now drawn.")]
+            (6.2, "The pin lies soldered on a pad at the board's edge. The field moves over into the board."),
+            (12.4, "Under the pad the inner layers are cut away: a wide pad close to ground is a capacitor."),
+            (18.7, "A 0.30 mm line carries it on. 98 % of the power crosses here; 99.9 % in the final version.")]
     cmap = LinearSegmentedColormap.from_list("away", [fs.BLUE, "#ffffff", fs.ORANGE])
     METAL = dict(facecolor="#b4b8be", edgecolor=fs.INK, linewidth=1.0, zorder=3)
     X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.0, 3.0)
@@ -2021,7 +2088,7 @@ def launchwave(frames=None):
             ax.text(6.3, -1.35, "50 ohm line", ha="center", va="center", **lab)
             ax.text(2.1, 2.52, "ground on the top layer", ha="center", va="center", **lab)
     fs.legend_row(fig, [(fs.ORANGE, "field pointing away from the centre conductor", "box"), (fs.BLUE, "pointing toward it", "box")], x=0.045, y=0.835, size=T_NOTE)
-    c.footer("openEMS field dump, the launch as first drawn: 2 % of the power returns. With a ground strip on layer 2: 0.13 %.")
+    c.footer("Shown: the first version, where 2 % of the power returns. The final one has a strip of ground on layer 2: 0.13 %.")
 
     def draw(t):
         w = np.exp(2j * np.pi * t / period)
@@ -2034,7 +2101,7 @@ def launchwave(frames=None):
 
 
 def turns(frames=None):
-    """One antenna each and one carrier: the stations take turns (Tutorial 2, slide 10: sim/twtt/revc/figures.json's t2_tdd_slots, 1 km and 20 us).
+    """One antenna each and one carrier: the stations take turns (Tutorial 2, section 11: sim/twtt/revc/figures.json's t2_tdd_slots, 1 km and 20 us).
     A sends for its turn; its front needs 3.3 us to reach B and its tail as long again after A has stopped; then B's switch and modulator take
     0.27 us and B answers, on the same carrier, over the same path. To scale in time: a second of film is 2.4 us. The ripples are not to scale
     (at 5.25 GHz the carrier turns 105 000 times in a turn)."""
@@ -2129,9 +2196,11 @@ def table(frames=None):
     label(ax, LEFT, 69.5, "in: four comparators", ha="left", weight="bold")
     lamps_in = []
     for y, nm in zip(ys_in, names):
-        lamps_in.append(ax.plot([xi], [y], "o", ms=17, mfc=fs.SURFACE, mec=fs.BLUE, mew=2.6, zorder=6)[0])
+        lamps_in.append(ax.plot([xi], [y], "o", ms=17, mfc=fs.SURFACE, mec=fs.BLUE if nm[0] == "I" else fs.ORANGE, mew=2.6, zorder=6)[0])
         label(ax, xi + 3.6, y, nm, size=T_NOTE, ha="left")
-        ax.plot([xi + 22.0, 50.0], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
+        ax.plot([xi + 22.0, 43.5], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
+    ax.plot([43.5, 43.5], [ys_in[-1], ys_in[0]], color=fs.AXIS, lw=1.5, zorder=1)          # all four together choose the cell
+    ax.annotate("", (49.8, 51.0), (43.5, 51.0), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
     # the table: columns are I's window, rows Q's
     x0, y0, cw, ch = 60.0, 30.0, 16.0, 10.5
     label(ax, x0 + 1.5 * cw, 69.5, "the table: wires to set high, on I and on Q", weight="bold")
@@ -2149,7 +2218,7 @@ def table(frames=None):
     lamps_out = {}
     for k, (ax_name, x) in enumerate((("I", 128.0), ("Q", 143.0))):
         label(ax, x, y0 + 3 * ch + 2.4, "to %s" % ax_name, size=T_NOTE, color=fs.INK2)
-        lamps_out[ax_name] = [ax.plot([x], [y0 + 4.0 + 7.8 * j], "o", ms=17, mfc=fs.SURFACE, mec=fs.ORANGE, mew=2.6, zorder=6)[0] for j in range(4)]
+        lamps_out[ax_name] = [ax.plot([x], [y0 + 4.0 + 7.8 * j], "o", ms=17, mfc=fs.SURFACE, mec=fs.BLUE if ax_name == "I" else fs.ORANGE, mew=2.6, zorder=6)[0] for j in range(4)]
     for y in (y0 + 0.9 * ch, y0 + 2.1 * ch):
         ax.plot([x0 + 3 * cw + 2.0, 121.0], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
     # the time through the FPGA
@@ -2166,7 +2235,7 @@ def table(frames=None):
         msg_out = t_in + t_fpga <= t < t_back + t_fpga                    # at the output pins
         i, q = (2, 1) if msg_in else (1, 0)
         for lamp, on in zip(lamps_in, (i >= 1, i >= 2, q >= 0, q >= 1)):
-            lamp.set_markerfacecolor(fs.BLUE if on else fs.SURFACE)
+            lamp.set_markerfacecolor(lamp.get_markeredgecolor() if on else fs.SURFACE)
         for key, (r, txt) in cells.items():
             hot = key == (i, q) and t >= 3.6
             r.set_facecolor(fs.YELLOW_WASH if hot else fs.SURFACE), r.set_edgecolor(fs.INK if hot else fs.PANEL_EDGE), r.set_linewidth(2.6 if hot else 1.5)
@@ -2174,7 +2243,7 @@ def table(frames=None):
         oi, oq = (3, 3) if msg_out else (2, 2)
         for name, n in (("I", oi), ("Q", oq)):
             for j, lamp in enumerate(lamps_out[name]):
-                lamp.set_markerfacecolor(fs.ORANGE if j < n else fs.SURFACE)
+                lamp.set_markerfacecolor(lamp.get_markeredgecolor() if j < n else fs.SURFACE)
         since = min(t - t_in, t - t_back if t >= t_back else 9e9)
         f = min(1.0, max(0.0, since / t_fpga)) if t >= t_in else 0.0
         bar.set_width((xb1 - xb0) * f)
@@ -2230,7 +2299,7 @@ def average(frames=None):
     NX = lambda n: px0 + (px1 - px0) * math.log10(n) / 5.0               # noqa: E731
     EY = lambda e: py0 + (py1 - py0) * (math.log10(e) + 2.0) / 3.5        # noqa: E731   0.01 to 31.6 ps
     label(ax, px0 - 9.0, 71.0, "how well the middle is known", ha="left", weight="bold")
-    for (lo, hi), col, txt in ((d["reflections_two_carriers_indoors_ps"], fs.VIOLET_WASH, "echoes, a carrier each way"), (d["one_degree_one_module_ps"], fs.YELLOW_WASH, "1 °C in one card")):
+    for (lo, hi), col, txt in ((d["reflections_two_carriers_indoors_ps"], fs.VIOLET_WASH, "echoes, two carriers"), (d["one_degree_one_module_ps"], fs.YELLOW_WASH, "1 °C in one card")):
         ax.add_patch(Rectangle((px0, EY(lo)), px1 - px0, EY(hi) - EY(lo), fc=col, ec="none", zorder=1))
         label(ax, px1 - 1.0, (EY(lo) + EY(hi)) / 2, txt, size=T_NOTE, ha="right")
     ax.plot([px0, px0, px1], [py1, py0, py0], color=fs.AXIS, lw=1.5, zorder=2)
@@ -2293,7 +2362,7 @@ def cancels(frames=None):
     # the two stations
     ya, yT, yR = 62.5, 67.2, 57.8
     card = dict(A=(8.0, 40.0), B=(120.0, 152.0))
-    boxes = {}
+    boxes, words = {}, {}
     for who, (cx0, cx1) in card.items():
         ax.add_patch(FancyBboxPatch((cx0, 53.0), cx1 - cx0, 19.0, boxstyle="round,pad=0,rounding_size=1.2", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.5, zorder=1))
         label(ax, (cx0 + cx1) / 2, 74.6, "card %s" % who, weight="bold")
@@ -2301,7 +2370,7 @@ def cancels(frames=None):
             r = FancyBboxPatch((cx0 + 3.0, y - 3.1), cx1 - cx0 - 6.0, 6.2, boxstyle="round,pad=0,rounding_size=0.8", fc=fs.SURFACE, ec=fs.INK2, lw=1.5, zorder=2)
             ax.add_patch(r)
             boxes[(who, nm)] = r
-            label(ax, (cx0 + cx1) / 2, y, nm, size=T_NOTE)
+            words[(who, nm)] = label(ax, (cx0 + cx1) / 2, y, nm, size=T_NOTE)
     dish(ax, 49.0, ya, 1, r=5.0, mast=9.5)
     dish(ax, 111.0, ya, -1, r=5.0, mast=9.5)
     for xe, xd in ((card["A"][1] - 3.0, 48.6), (card["B"][0] + 3.0, 111.4)):
@@ -2309,7 +2378,6 @@ def cancels(frames=None):
             ax.plot([xe, xd], [y, ya], color=fs.INK2, lw=1.5, zorder=3)
     ax.plot([54.0, 106.0], [ya, ya], color=fs.AXIS, lw=1.5, ls=(0, (2, 4)), zorder=1)
     path_txt = label(ax, 80.0, ya + 5.6, "", size=T_NOTE, color=fs.INK2)
-    slow_txt = label(ax, card["A"][1] + 1.0, 74.6, "", size=T_NOTE, ha="left")
     route = {"ab": [(24.0, yT), (37.0, yT), (48.6, ya + 1.2), (111.4, ya + 1.2), (123.0, yR), (136.0, yR)],
              "ba": [(136.0, yT), (123.0, yT), (111.4, ya - 1.2), (48.6, ya - 1.2), (37.0, yR), (24.0, yR)]}
     pulse = {"ab": ax.plot([], [], "o", ms=14, mfc=fs.BLUE, mec=fs.SURFACE, mew=2.0, zorder=8)[0],
@@ -2356,9 +2424,9 @@ def cancels(frames=None):
         path_txt.set_text("the path: %s ns" % tenth(path))
         hot = ta > T0 + 0.05
         boxes[("A", "transmitter")].set_facecolor(fs.YELLOW_WASH if hot else fs.SURFACE)
-        slow_txt.set_text("slower by %s ns" % tenth(ta - T0) if hot else "")
+        words[("A", "transmitter")].set_text("transmitter, +%s ns" % tenth(ta - T0) if hot else "transmitter")
         diff = trip["ab"] - trip["ba"]
-        verdict.set_text("" if t < 3.6 else "the trips differ by %s ns: the clocks' comparison is %s" % (tenth(abs(diff)), "exact" if abs(diff) < 0.05 else "wrong by %s ns" % tenth(abs(diff) / 2)))
+        verdict.set_text("" if t < 3.6 else "the trips differ by %.2f ns: the clocks' comparison is %s" % (abs(diff), "exact" if abs(diff) < 0.005 else "wrong by %.2f ns" % (abs(diff) / 2)))
         # the marks, to the same clock: a trip of 105 ns takes 2.4 s of film
         tau = t % 3.6
         for key in ("ab", "ba"):
@@ -2389,7 +2457,7 @@ def relief(frames=None):
     ax = c.ax
     acts = [(0.0, "Cut across: a trace with ground under and beside it. Its width and the gaps set 50 ohm."),
             (3.8, "A part needs pads twice as wide. More copper over the same ground: a lower impedance."),
-            (7.6, "The part on its pads acts as 37 ohm line. At each such part, 1 % of the power turns back."),
+            (7.6, "The part on its pads acts as 1.5 mm of 37 ohm line. At each such part, 1 % turns back."),
             (11.4, "The cure: open a window in layer 2 under each pad. The field must now reach to layer 3."),
             (15.0, "Farther from ground, the part is 46 ohm, nearly the line's own. 0.05 % turns back."),
             (18.2, "This board has a hundred such windows, cut by a script and checked in its copper.")]
@@ -2418,7 +2486,7 @@ def relief(frames=None):
     for x in padx:
         ax.add_patch(Rectangle((x - 0.28 * V, py - 0.31 * V), 0.56 * V, 0.62 * V, fc=fs.INK2, ec="none", zorder=3))
     ax.add_patch(Rectangle((padx[0] - 0.02 * V, py - 0.25 * V), 1.04 * V, 0.5 * V, fc=fs.SURFACE, ec=fs.INK, lw=1.5, zorder=4))
-    label(ax, (padx[0] + padx[1]) / 2, py, "a part", size=T_NOTE, z=11)
+    label(ax, (padx[0] + padx[1]) / 2, py - 9.6, "a part", size=T_NOTE, z=11)
     wins = [Rectangle((x - 0.38 * V, py - 0.41 * V), 0.76 * V, 0.82 * V, fc="none", ec=fs.BLUE, lw=2.0, ls=(0, (3, 2)), zorder=5, alpha=0) for x in padx]
     for w in wins:
         ax.add_patch(w)
@@ -2426,7 +2494,7 @@ def relief(frames=None):
     cut_txt = label(ax, 0, py - 9.6, "the cut", size=T_NOTE)
     win_txt = label(ax, px + 26.0, py + 9.0, "windows in layer 2", size=T_NOTE, alpha=0)
     # the read-outs
-    label(ax, px, 41.0, "this piece of the line", size=T_NOTE, ha="left", color=fs.INK2)
+    label(ax, px, 41.0, "this 1.5 mm of the line", size=T_NOTE, ha="left", color=fs.INK2)
     z_txt = label(ax, px, 35.5, "", size=27, ha="left", weight="bold")
     label(ax, px, 28.5, "power that turns back here", size=T_NOTE, ha="left", color=fs.INK2)
     r_txt = label(ax, px, 23.0, "", size=27, ha="left", weight="bold")
@@ -2576,7 +2644,8 @@ def steer(frames=None):
         f = 10 ** float(piecewise(t, [(0.0, 0.0), (15.0, 2.0), (18.4, math.log10(20.0))], 1.0))
         dot.set_data([PX(f)], [PY(left(f))]), dot.set_alpha(on)
         d_ps.set_position((PX(f) + (5.0 if f < 3 else -1.0), PY(left(f)) + (1.0 if f < 3 else 4.6)))
-        d_ps.set_text("" if t < 11.7 else "%.0f ps" % left(f) if left(f) > 2 else "%.1f ps" % left(f))
+        still_ = 11.7 <= t < 15.0 or 16.1 <= t < 18.4 or t >= 19.5           # only while the dot stands
+        d_ps.set_text("" if not still_ else "%.0f ps" % left(f) if left(f) > 2 else "%.1f ps" % left(f))
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -2584,12 +2653,12 @@ def steer(frames=None):
 
 def selfcal(frames=None):
     """Measure your own delay: send a tone whose time you know down the same path. The tone lies on the carrier, so it follows the receiver's radio part and
-    the carrier's phase, not the comparators that time the marks. The receiver's delay moves with temperature by 0.5 to 1.5 ps a
-    degree (an estimate, sim/twtt/revc/figures.json); 1 ps a degree is drawn. The tone is a line of the station clock's comb, 5.25 GHz: 1 ps is
+    the carrier's phase, not the comparators that time the marks. The radio part's delay moves with temperature by 0.2 to 0.5 ps a
+    degree (an estimate, sim/twtt/revc/audit.json); 0.5 is drawn. The tone is a line of the station clock's comb, 5.25 GHz: 1 ps is
     1.9 degrees of its turn. Tutorial 2 section 8, sim/twtt/revc/NOTES.md (ii)."""
     import json
-    lo, hi = json.load(open(os.path.join(ROOT, "sim", "twtt", "revc", "figures.json")))["t2_precision_vs_averaging"]["one_degree_one_module_ps"]
-    per, dT, deg = 1.0, 10.0, 360 * 5.25e9 * 1e-12
+    lo, hi = json.load(open(os.path.join(ROOT, "sim", "twtt", "revc", "audit.json")))["temperature"]["carrier_only_rx"]
+    per, dT, deg = 0.5, 10.0, 360 * 5.25e9 * 1e-12
     assert lo <= per <= hi and abs(deg - 1.89) < 0.001
     c = Clip("selfcal", "The card times itself: a known tone down the same path",
              "A receiver's own delay changes as it warms. In the carrier's phase that looks like a later arrival.", 24.0, still=22.0)
@@ -2619,32 +2688,33 @@ def selfcal(frames=None):
     mk = [ax.plot([], [], "o", ms=15, mfc=fs.ORANGE, mec=fs.SURFACE, mew=2.0, zorder=7)[0] for _ in range(4)]
     tn = [ax.plot([], [], "o", ms=15, mfc=fs.AQUA, mec=fs.SURFACE, mew=2.0, zorder=7)[0] for _ in range(4)]
     # the stamps
-    x0, x1, y0, uy = 24.0, 104.0, 20.6, 1.42
+    x0, x1, y0, uy = 24.0, 104.0, 20.6, 2.84
     T0, T1 = 0.0, 24.0
     X, Y = lambda t: x0 + (x1 - x0) * (t - T0) / (T1 - T0), lambda v: y0 + uy * v           # noqa: E731
-    ax.plot([x0, x0, x1], [Y(12.0), Y(-1.5), Y(-1.5)], color=fs.AXIS, lw=1.5, zorder=1)
-    for v in (0, 5, 10):
+    ax.plot([x0, x0, x1], [Y(6.0), Y(-0.75), Y(-0.75)], color=fs.AXIS, lw=1.5, zorder=1)
+    for v in (0, 2.5, 5):
         ax.plot([x0 - 1.0, x0], [Y(v)] * 2, color=fs.AXIS, lw=1.5, zorder=1)
-        label(ax, x0 - 1.8, Y(v), "%d ps" % v, size=T_NOTE, ha="right", color=fs.INK2)
-    label(ax, x0 - 9.0, Y(12.0) + 1.9, "later than at the start", size=T_NOTE, ha="left", color=fs.INK2)
-    label(ax, x1, Y(-1.5) - 2.6, "time", size=T_NOTE, ha="right", color=fs.INK2)
+        label(ax, x0 - 1.8, Y(v), "%g ps" % v, size=T_NOTE, ha="right", color=fs.INK2)
+    label(ax, x0 - 9.0, Y(6.0) + 1.9, "later than at the start", size=T_NOTE, ha="left", color=fs.INK2)
+    label(ax, x1, Y(-0.75) - 2.6, "time", size=T_NOTE, ha="right", color=fs.INK2)
     pm, = ax.plot([], [], "o", ms=9, mfc=fs.ORANGE, mec="none", zorder=4)
     pt, = ax.plot([], [], "o", ms=15, mfc="none", mec=fs.AQUA, mew=3.0, zorder=5)
-    pd = [ax.plot([], [], color=fs.INK, lw=4.0, zorder=6, solid_capstyle="round")[0] for _ in range(2)]
-    pm_txt = label(ax, X(9.6), Y(9.8), "the carrier", size=T_NOTE, ha="right")
-    pt_txt = label(ax, X(16.9), Y(6.9), "the tone", size=T_NOTE)
-    pd_txt = label(ax, X(23.7), Y(2.0), "carrier less tone: no change", size=T_NOTE, ha="right", weight="bold")
+    pd, = ax.plot([], [], "o", ms=7, mfc=fs.INK, mec="none", zorder=6)
+    pl, = ax.plot([], [], color=fs.INK, lw=1.8, ls=(0, (4, 3)), zorder=3)
+    pm_txt = label(ax, X(9.6), Y(4.9), "the carrier", size=T_NOTE, ha="right")
+    pt_txt = label(ax, X(16.9), Y(3.45), "the tone", size=T_NOTE)
+    pd_txt = label(ax, X(23.7), Y(0.95), "carrier less tone: no change", size=T_NOTE, ha="right", weight="bold")
     # the tone's phase
     dx, dy, r = 134.0, 33.0, 9.5
     dial = [ax.add_patch(Circle((dx, dy), r, fc=fs.SURFACE, ec=fs.AXIS, lw=2.0, zorder=2)), ax.plot([dx, dx + r], [dy, dy], color=fs.INK2, lw=2.0, ls=(0, (4, 3)), zorder=3)[0], label(ax, dx + r + 1.2, dy, "at 40 °C", size=T_NOTE, ha="left", color=fs.INK2)]
     hand, = ax.plot([], [], color=fs.AQUA, lw=5.0, zorder=5, solid_capstyle="round")
     d_txt = label(ax, dx, dy - r - 3.6, "", size=T_NOTE)
     dial += [label(ax, dx, dy + r + 3.0, "the tone's phase, 5.25 GHz", size=T_NOTE)]
-    c.footer("Drawn at 1 ps for each °C; the estimate is 0.5 to 1.5. What follows the demodulator is not in it: the marks need the loop through both.")
+    c.footer("Drawn at 0.5 ps for each °C; the estimate is 0.2 to 0.5. The comparators and the FPGA are not in it: the marks' own check covers those.")
     warm = lambda t: dT * ramp(t, 7.8, 3.4)                              # noqa: E731
     rng = np.random.default_rng(3)
     tm = np.arange(0.9, 23.8, 0.42)
-    nm = 0.28 * rng.standard_normal(len(tm))
+    nm = 0.14 * rng.standard_normal(len(tm))
     tt = np.array([5.3, 6.1, 6.9, 16.1, 16.9, 17.7, 18.5])
 
     def pulses(objs, t, t0, t1, xs, yoff):
@@ -2673,8 +2743,8 @@ def selfcal(frames=None):
         ot = [a for a in tt if a <= t]
         pt.set_data([X(a) for a in ot], [Y(warm(a) * per) for a in ot])
         pm_txt.set_alpha(ramp(t, 9.8, 0.5)), pt_txt.set_alpha(ramp(t, 16.6, 0.5))
-        for o, (a0, a1), e in zip(pd, ((3.9, 7.9), (15.2, 23.7)), (ramp(t, 19.3, 0.6), ramp(t, 19.9, 1.0))):
-            o.set_data([X(a0), X(a0 + (a1 - a0) * e)] if e > 0 else [], [Y(0)] * 2 if e > 0 else [])
+        n_d = int(round(len(tt) * ramp(t, 19.3, 1.6)))                     # the difference, at each moment the tone was read
+        pd.set_data([X(a) for a in tt[:n_d]], [Y(0)] * n_d), pl.set_data([X(a) for a in tt[:n_d]], [Y(0)] * n_d)
         pd_txt.set_alpha(ramp(t, 20.6, 0.5))
         a = ramp(t, 4.4, 0.6)
         for o in dial:
@@ -2682,7 +2752,7 @@ def selfcal(frames=None):
         turn = 0.0 if first else dT * per * deg * ramp(t, 15.8, 1.6)
         th = -math.radians(turn)
         hand.set_data([dx, dx + r * math.cos(th)], [dy, dy + r * math.sin(th)]), hand.set_alpha(a)
-        d_txt.set_text("" if t < 17.4 else "19° behind: 10 ps late"), d_txt.set_alpha(ramp(t, 17.4, 0.5))
+        d_txt.set_text("" if t < 17.4 else "%.0f° behind: %.0f ps late" % (dT * per * deg, dT * per)), d_txt.set_alpha(ramp(t, 17.4, 0.5))
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -2797,13 +2867,13 @@ def eye(frames=None):
     """How an eye diagram is made and read: a stream of levels, cut a message at a time, laid over itself; then what noise and slow edges do to
     the opening. The stream is a toy: three levels, an edge of a fifth of a message; the card's own simulated eye is the slide after it."""
     c = Clip("eye", "Lay every message over the last: an eye diagram",
-             "One picture shows whether a threshold can tell the levels apart, and when it is safe to look.", 23.0, still=12.6)
+             "One picture shows whether a threshold can tell the levels apart, and for how long its answer is right.", 23.0, still=12.6)
     ax = c.ax
     acts = [(0.0, "What a receiver sees: a level for each message, soft edges, and some noise."),
             (3.8, "Take a piece two messages long, step along by one, and lay each over the last."),
             (9.6, "The holes that no trace enters are the eyes. A threshold belongs in the middle of one."),
             (14.0, "More noise: the eyes close from above and below, and some traces cross by mistake."),
-            (18.4, "Slower electronics: the eyes close from the sides, and the safe moment shrinks.")]
+            (18.4, "Slower electronics: the eyes close from the sides, and the answer is right for a shorter time.")]
     n, m = 46, 60                                                         # messages, points a message
     rng = np.random.default_rng(5)
     lev = rng.integers(0, 3, n + 4).astype(float)
@@ -2840,7 +2910,7 @@ def eye(frames=None):
         ax.add_patch(h)
     ax.annotate("", (ex1, 16.0), (ex0, 16.0), arrowprops=dict(arrowstyle="<|-|>", color=fs.INK2, lw=1.5, mutation_scale=13), zorder=2)
     label(ax, ex1 + 3.0, 16.0, "two messages long", size=T_NOTE, ha="left", color=fs.INK2)
-    c.footer("A toy signal. On this card a message lasts 20 ns and each axis has three or five levels; the next slide shows its own signal.")
+    c.footer("A toy signal. On this card a message lasts 20 ns and each axis has three or five levels. A comparator never picks a moment to look.")
 
     def draw(t):
         loud = 0.045 + 0.155 * ramp(t, 14.2, 2.2) - 0.15 * ramp(t, 18.4, 1.2)
@@ -2884,7 +2954,7 @@ def fringe(frames=None):
             (5.0, "Multiply the two signals and average: in step gives plus, out of step gives minus."),
             (10.4, "The Earth turns, the extra path shrinks, and the product rises and falls: fringes."),
             (16.4, "Now the clock at dish 1 slips. The fringes shift, just as if the star had moved."),
-            (21.0, "At 5.8 GHz a slip of 1 ps turns the fringe by 2°. So the dishes have to share time.")]
+            (21.0, "1 ps of slip turns the fringe by 2°. So each dish needs a clock that holds still to picoseconds.")]
     d1, d2, lam = np.array([22.0, 25.5]), np.array([66.0, 25.5]), 4.6
     B = d2[0] - d1[0]
     sin0, sin1 = 0.50, 0.20
@@ -2910,7 +2980,7 @@ def fringe(frames=None):
     # the two signals
     gx0, gx1, gy = 97.0, 152.0, 61.0
     label(ax, gx0, 73.0, "what the two dishes hear", ha="left", weight="bold")
-    label(ax, gx0, 69.3, "now", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, gx1, 69.3, "earlier", size=T_NOTE, color=fs.INK2, ha="right")
+    label(ax, gx0, 69.3, "earlier", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, gx1, 69.3, "now", size=T_NOTE, color=fs.INK2, ha="right")
     ax.plot([gx0, gx1], [gy, gy], color=fs.GRID, lw=1.5, zorder=1)
     w1, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=4)
     w2, = ax.plot([], [], color=fs.AQUA, lw=3.2, zorder=5)
@@ -2971,8 +3041,8 @@ def fringe(frames=None):
         xs = np.linspace(0, 1, 400)
         ph = 2 * math.pi * (3.0 * xs - run)
         lag = waves(sn) + off
-        w1.set_data(gx0 + (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph))
-        w2.set_data(gx0 + (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph - 2 * math.pi * lag))      # newest at the left: dish 2 has each crest first
+        w1.set_data(gx1 - (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph))
+        w2.set_data(gx1 - (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph - 2 * math.pi * lag))      # newest at the right: dish 2 has each crest first
         # the fringe
         f_on = ramp(t, 5.0, 0.7)
         for o in low:
@@ -2997,12 +3067,12 @@ def budget(frames=None):
     floor = -174 + 10 * math.log10(200e6) + 3.0
     lost, snr = 4.0, 20 + 24 - air + 24 - floor - 4.0
     assert 107.6 < air < 107.8 and -88.1 < floor < -87.9 and 44.2 < snr < 44.4 and 5.5e10 < 10 ** (air / 10) < 6.5e10
-    c = Clip("budget", "Follow the power: one part in 60 billion is enough",
+    c = Clip("budget", "Follow the power: 100 mW leaves, 40 nW is plenty",
              "In decibels a chain of multiplications is a staircase: ten times more is up 10, a tenth is down 10.", 27.0, evidence="estimated", still=19.5)
     ax = c.ax
     acts = [(0.0, "The transmitter sends 100 milliwatts. Its name in decibels is +20 dBm."),
             (4.0, "A dish aims it: along the beam the wave is 250 times stronger. Times 250 is up 24."),
-            (8.0, "Then 1 km of air. The wave spreads, and one part in 60 billion is left: down 108."),
+            (8.0, "Over 1 km the wave spreads. A plain antenna would catch one part in 60 billion: down 108."),
             (12.4, "The other dish gathers, up 24. Cables and pointing take 4. What arrives is 40 nanowatts."),
             (17.0, "The receiver's noise lies 44 lower. The 3 \u00d7 3 grid needs 32 of that; 6 are held back."),
             (22.0, "Twice as far costs 6 more, and then nothing is left over. So the reach is 2 km.")]
@@ -3013,7 +3083,7 @@ def budget(frames=None):
         label(ax, x0 - 4.0, Y(d), w, size=T_NOTE, ha="right", color=fs.INK2)
     label(ax, LEFT, 73.5, "power", ha="left", weight="bold")
     lev = [None, 20.0, 44.0, 44.0 - air, 68.0 - air, 68.0 - air - lost]
-    names = ["transmitter", "dish", "1 km of air", "dish", "cables"]
+    names = ["transmitter", "dish", "1 km", "dish", "cables"]
     says = ["+20 dBm", "+24", "\u2212108", "+24", "\u22124"]
     t_on = [0.5, 4.4, 8.4, 12.8, 14.6]
     pitch, wide = 17.0, 10.0
@@ -3059,7 +3129,7 @@ def budget(frames=None):
                 q = ramp(t, t_on[j + 1] - 0.4, 0.4)
                 joins[j].set_data([x + wide, x + wide + (pitch - wide) * q], [Y(L[j])] * 2), joins[j].set_visible(q > 0)
         txt[2].set_text("\u2212108" if far < 3 else "\u2212114")
-        nm[2].set_text("1 km of air" if far < 3 else "2 km of air")
+        nm[2].set_text("1 km" if far < 3 else "2 km")
         q = ramp(t, 15.6, 0.7)
         xb = x0 + pitch * 4 + wide
         here.set_data([xb, xb + (nx0 + 11.0 - xb) * q], [Y(L[4])] * 2), here.set_visible(q > 0)
@@ -3078,8 +3148,458 @@ def budget(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers,
-         steer, stamper, selfcal, comb, turns, planted, fillwire, overshoot, line, relief, launchwave, levels, firstamp]
+def howl(frames=None):
+    """Two amplifiers on one supply: a little of the second one's output climbs its coil, runs along the supply and comes down at its own input. Larger each lap: a howl. A
+    capacitor of the right size where each coil meets the supply sends it to ground instead."""
+    c = Clip("howl", "Two amplifiers, one supply: how a circuit howls",
+             "The second amplifier can hear itself through the wire that feeds both", 27.0, still=13.6)
+    ax = c.ax
+    y, top = 38.0, 66.0                                                   # the signal's line, the supply's
+    xa, xb, n1, n2, out = 24.0, 74.0, 52.0, 99.0, 110.0                   # the amplifiers, the two nodes, the end
+    acts = [(0.0, "Two amplifiers in a row lift a faint signal. One supply line feeds both, through a coil each."),
+            (5.0, "A little of the second one's output climbs its coil, runs along the supply..."),
+            (8.2, "...and comes down at its own input. It is amplified again, and goes round again."),
+            (12.0, "Back larger than it left: it grows on its own, like a microphone near its loudspeaker."),
+            (17.0, "The capacitor where each coil meets the supply was too small. One 100 times larger..."),
+            (20.6, "...and the leak runs through it to ground. Each lap comes back smaller, and all is quiet.")]
+    ax.plot([9, xa], [y, y], color=fs.INK2, lw=2.2, zorder=2), ax.plot([xa + 13, xb], [y, y], color=fs.INK2, lw=2.2, zorder=2)
+    ax.plot([xb + 13, out], [y, y], color=fs.INK2, lw=2.2, zorder=2)
+    ax.plot([9, 9], [y, y + 9], color=fs.INK2, lw=2.2), ax.plot([5.5, 9, 12.5], [y + 13, y + 8, y + 13], color=fs.INK2, lw=2.2)
+    label(ax, 10, y - 5, "antenna", size=T_NOTE, color=fs.INK2)
+    for x, s_ in ((xa, "first"), (xb, "second")):
+        ax.add_patch(Polygon([(x, y - 8), (x, y + 8), (x + 13, y)], closed=True, fc=fs.SURFACE, ec=fs.INK, lw=2.4, zorder=4))
+        label(ax, x + 5.0, y - 12.4, s_ + "\namplifier", size=T_NOTE)
+    label(ax, out + 1, y - 8.5, "to the mixer", size=T_NOTE, color=fs.INK2, ha="right")
+    ax.plot([24, n2], [top, top], color=fs.INK2, lw=4.0, zorder=2, solid_capstyle="round")
+    label(ax, 23, top + 4.6, "the supply both share, 5.5 V", size=T_LAB, ha="left", weight="bold")
+    zz = np.linspace(0, 1, 200)
+    for x in (n1, n2):                                                    # the coils, and a capacitor to ground beside each
+        ax.plot([x, x], [y, 45], color=fs.INK2, lw=2.2, zorder=2), ax.plot([x, x], [57, top], color=fs.INK2, lw=2.2, zorder=2)
+        ax.plot(x + 1.7 * np.sin(2 * math.pi * 4 * zz) * np.minimum(1, 8 * np.minimum(zz, 1 - zz)), 45 + 12 * zz, color=fs.INK2, lw=2.2, zorder=3)
+    label(ax, n1 - 4, 51, "coil", size=T_NOTE, color=fs.INK2, ha="right"), label(ax, n2 - 4, 51, "coil", size=T_NOTE, color=fs.INK2, ha="right")
+    caps = []
+    for x in (n1, n2):
+        cx = x + 9.0
+        q = [ax.plot([x, cx, cx], [61, 61, 56.6], color=fs.AQUA, lw=2.6, zorder=3)[0], ax.plot([cx - 2.6, cx + 2.6], [56.6, 56.6], color=fs.AQUA, lw=4, zorder=3)[0],
+             ax.plot([cx - 2.6, cx + 2.6], [54.9, 54.9], color=fs.AQUA, lw=4, zorder=3)[0], ax.plot([cx, cx], [54.9, 50.5], color=fs.AQUA, lw=2.6, zorder=3)[0]]
+        q += [ax.plot([cx - w, cx + w], [50.5 - k * 1.1] * 2, color=fs.AQUA, lw=2.6, zorder=3)[0] for k, w in enumerate((2.4, 1.5, 0.6))]
+        q.append(label(ax, cx, 45.4, "ground", size=T_NOTE, color=fs.INK2))
+        q.append(label(ax, cx + 4.0, 55.8, "10 pF", size=T_NOTE, color=fs.INK2, ha="left"))
+        caps.append(q)
+    # the signal on its way, and the leak on its rounds
+    sig, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=5)
+    lap = [(n2, y), (n2, top), (n1, top), (n1, y), (xb, y), (xb + 13, y), (n2, y)]
+    P = np.array(lap, float)
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]
+    trail, = ax.plot([], [], color=fs.ORANGE, lw=5.0, alpha=0.45, zorder=6, solid_capstyle="round")
+    dot = ax.plot([], [], "o", ms=14, color=fs.ORANGE, zorder=8)[0]
+    down = ax.plot([], [], "o", ms=14, color=fs.ORANGE, zorder=8)[0]
+    # what the second amplifier puts out, against time
+    gx0, gx1, gy, gh = 121.0, 154.0, 46.0, 17.0
+    ax.plot([gx0, gx1], [gy, gy], color=fs.GRID, lw=1.5, zorder=1)
+    label(ax, (gx0 + gx1) / 2, top + 4.6, "the leak, lap after lap", weight="bold")
+    tr, = ax.plot([], [], color=fs.ORANGE, lw=2.6, zorder=5)
+    label(ax, gx0, gy - 21.0, "start", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, gx1, gy - 21.0, "later", size=T_NOTE, color=fs.INK2, ha="right")
+    ax.annotate("", (gx1 - 7, gy - 21.0), (gx0 + 7, gy - 21.0), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=1.5, mutation_scale=14))
+    verdict = label(ax, (gx0 + gx1) / 2, gy - 26.0, "", size=T_LAB, weight="bold")
+    c.footer("This board, computed: each amplifier alone is stable, but with 10 pF the pair could howl near 0.8 GHz. It has 1 nF now.")
+    T0, T1, LAP1, LAP = 5.0, 17.0, 5.2, 1.7                               # the first lap is slow, to be followed; then quicker
+
+    def lapped(t):
+        """laps gone, before the cure"""
+        u = t - T0
+        return 0.0 if u < 0 else u / LAP1 if u < LAP1 else 1 + (u - LAP1) / LAP
+
+    def at(q):
+        q = (q % 1.0) * d[-1]
+        return np.interp(q, d, P[:, 0]), np.interp(q, d, P[:, 1])
+
+    def size(n):
+        return 0.10 * 1.52 ** n
+
+    end = lapped(T1)
+
+    def draw(t):
+        xs = np.linspace(9, out, 700)
+        g = np.where(xs < xa, 0.5, np.where(xs < xb, 1.5, 4.2))
+        inside = ((xs > xa) & (xs < xa + 13)) | ((xs > xb) & (xs < xb + 13))
+        ys = y + g * np.sin(2 * math.pi * (xs / 5.0 - 1.1 * t))
+        ys[inside] = np.nan
+        sig.set_data(xs, ys), sig.set_alpha(1.0 - 0.65 * ramp(t, 4.6, 0.6))
+        cure = ramp(t, T1 + 0.2, 0.8)
+        for q in caps:                                                    # grey and thin at first: too small to help
+            for a in q[:-2]:
+                a.set_color(fs.AQUA if cure > 0.5 else GREY)
+            for a, w0, w1 in ((q[1], 2.0, 6.0), (q[2], 2.0, 6.0)):
+                a.set_linewidth(w0 + (w1 - w0) * cure)
+            q[-1].set_text("1 nF" if cure > 0.5 else "10 pF"), q[-1].set_fontweight("bold" if cure > 0.5 else "normal")
+        dot.set_visible(False), trail.set_visible(False), down.set_visible(False)
+        n = lapped(min(t, T1))
+        if T0 < t < T1 + 0.2:
+            dot.set_visible(True), trail.set_visible(True)
+            dot.set_data([at(n)[0]], [at(n)[1]]), dot.set_markersize(10 + 26 * min(1.0, size(n)))
+            back = np.linspace(max(0, n - 0.16), n, 60)
+            trail.set_data(*np.array([at(b) for b in back]).T), trail.set_linewidth(3 + 9 * min(1.0, size(n)))
+        k = (t - T1 - 1.8) / 1.5
+        if 0 < k < 5:                                                     # with the capacitor: up the coil, and down to ground, smaller each time
+            m = k % 1.0
+            way = np.array([(n2, y), (n2, 61), (n2 + 9, 61), (n2 + 9, 50.5)], float)
+            e = np.r_[0, np.cumsum(np.hypot(*np.diff(way, axis=0).T))]
+            down.set_visible(True), down.set_data([np.interp(m * e[-1], e, way[:, 0])], [np.interp(m * e[-1], e, way[:, 1])])
+            down.set_markersize(6 + 22 * 0.45 ** int(k))
+        # the record
+        total = end + 5.0
+        u = np.linspace(0, 1, 900)
+        L = u * total
+        now = n if t < T1 + 1.8 else end + max(0.0, k)
+        a = np.where(L < end, np.minimum(1.0, 0.10 * 1.52 ** L), np.minimum(1.0, 0.10 * 1.52 ** end) * 0.38 ** np.maximum(0.0, L - end))
+        w = gy + gh * a * np.sin(2 * math.pi * 3.0 * L)
+        see = L <= now
+        tr.set_data(gx0 + (gx1 - gx0) * u[see], w[see])
+        if t < 12.0:
+            verdict.set_text("")
+        elif t < T1:
+            verdict.set_text("grows: a howl"), verdict.set_alpha(ramp(t, 12.0, 0.4))
+        elif t > 21.5:
+            verdict.set_text("dies away: quiet"), verdict.set_alpha(ramp(t, 21.5, 0.4))
+        else:
+            verdict.set_alpha(1.0 - ramp(t, T1, 0.4))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def dither(frames=None):
+    """A wave a tenth of a converter's step high. One record says nothing; lift the wave a little, eight times, and the mean of the eight records is the wave at its true size."""
+    from math import erf
+    c = Clip("dither", "Measuring what is smaller than the smallest step",
+             "A converter only counts whole steps. Lift the signal a little, eight times, and average.", 27.0, still=20.0)
+    ax = c.ax
+    A, SD = 0.10, 0.07                                                    # the wave and the receiver's own noise, in steps
+    x0, x1 = 22.0, 100.0
+    sy, step = 30.0, 17.0                                                 # the lower step's line, one step in canvas units
+    acts = [(0.0, "A converter counts whole steps. This wave is only a tenth of a step high."),
+            (4.4, "With the receiver's own noise on it, it still crosses no edge. This record shows no wave."),
+            (9.0, "Now lift everything by an eighth of a step, and record again. And again..."),
+            (13.5, "Near a step's edge, the wave's crests are counted one higher and its troughs are not."),
+            (18.0, "The mean of all eight records is the wave, at its true size. The noise smooths the rest."),
+            (23.0, "Noise can do the lifting too: radio telescopes often record with only 1 or 2 bits.")]
+    cyc = 5.0
+    xs = np.linspace(x0, x1, 1400)
+    ph = 2 * math.pi * cyc * (xs - x0) / (x1 - x0)
+    rng = np.random.default_rng(5)
+    hiss = np.convolve(rng.normal(size=xs.size + 8), np.ones(9) / 3.0, "valid") * SD
+    label(ax, x0, 73.5, "what goes in", weight="bold", ha="left")
+    for k in range(3):
+        ax.plot([x0, x1], [sy + k * step] * 2, color=fs.AXIS, lw=2.0, zorder=2)
+    for k in range(2):
+        label(ax, x0 - 2, sy + (k + 0.5) * step, "count\n%d" % (20 + k), size=T_NOTE, color=fs.INK2, ha="right")
+    ax.annotate("", (x1 + 2.5, sy + step), (x1 + 2.5, sy), arrowprops=dict(arrowstyle="<|-|>", color=fs.INK2, lw=1.5, mutation_scale=12))
+    label(ax, x1 + 4.0, sy + step / 2, "one\nstep", size=T_NOTE, color=fs.INK2, ha="left")
+    wave, = ax.plot([], [], color=fs.BLUE, lw=2.8, zorder=5)
+    lift = label(ax, x1, 68.5, "", size=T_NOTE, color=fs.INK2, ha="right")
+    code, = ax.plot([], [], color=fs.ORANGE, lw=3.0, zorder=4)
+    label(ax, x0, 24.2, "what is counted", weight="bold", ha="left")
+    cy, ch = 16.0, 5.0
+    label(ax, x0 - 2, cy, "20", size=T_NOTE, color=fs.INK2, ha="right"), label(ax, x0 - 2, cy + ch, "21", size=T_NOTE, color=fs.INK2, ha="right")
+    # right: the mean of the records so far, much magnified
+    rx0, rx1, ry, rk = 118.0, 154.0, 46.0, 125.0
+    label(ax, (rx0 + rx1) / 2, 73.5, "the mean of the records", weight="bold")
+    label(ax, (rx0 + rx1) / 2, 67.0, "enlarged; dashed: the true wave", size=T_NOTE, color=fs.INK2)
+    ax.plot([rx0 - 3.0, rx0 - 1.6, rx0 - 1.6, rx0 - 3.0], [ry, ry, ry + rk * A, ry + rk * A], color=fs.INK2, lw=1.5)
+    label(ax, rx0 - 3.8, ry + rk * A / 2, "0.1\nstep", size=T_NOTE, color=fs.INK2, ha="right")
+    ax.plot([rx0, rx1], [ry, ry], color=fs.GRID, lw=1.5, zorder=1)
+    u = np.linspace(0, 1, 300)
+    ax.plot(rx0 + (rx1 - rx0) * u, ry + rk * A * np.sin(4 * math.pi * u), color=fs.BLUE, lw=2.2, ls=(0, (5, 4)), zorder=6)
+    mean, = ax.plot([], [], color=fs.ORANGE, lw=3.4, zorder=5)
+    txt = label(ax, (rx0 + rx1) / 2, 25.5, "", size=T_LAB)
+    c.footer("This board reads its calibration tone so: a tenth of a step, eight lifts by the converter's own offset register, true to 0.2 % (simulated).")
+    Phi = np.vectorize(lambda z: 0.5 * (1 + erf(z / math.sqrt(2))))
+    base = 0.44
+    off = [k / 8.0 for k in range(8)]
+    folded = [Phi((base + o + A * np.sin(4 * math.pi * u) - 1.0) / SD) for o in off]                     # the share of the readings that count one higher, at each moment of the wave
+
+    def draw(t):
+        k = 0 if t < 9.0 else min(7, int((t - 9.0) / 1.25))
+        o = piecewise(t, [(0.0, 0.0)] + [(9.0 + 1.25 * j, off[j]) for j in range(1, 8)], 0.35)
+        x = base + o + A * np.sin(ph) + hiss * ramp(t, 4.4, 0.8)
+        wave.set_data(xs, sy + step * x)
+        lift.set_text("" if t < 9.0 else "lifted by %d/8 of a step" % k)
+        n = np.floor(x)
+        show = ramp(t, 5.2, 1.0)
+        m = xs <= x0 + (x1 - x0) * show
+        code.set_data(xs[m], cy + ch * n[m])
+        got = 0 if t < 6.4 else 1 if t < 9.0 else k + (1 if (t - 9.0 - 1.25 * k) > 0.7 or k == 7 and t > 18.4 else 0)
+        got = min(8, max(1, got)) if t >= 6.4 else 0
+        if got:
+            w = np.mean(folded[:got], axis=0)
+            w = w - (w.max() + w.min()) / 2
+            mean.set_data(rx0 + (rx1 - rx0) * u, ry + rk * w)
+            txt.set_text("%d record%s: %.2f of a step\n(true: %.2f)" % (got, "" if got == 1 else "s", abs(w).max(), A))
+        else:
+            mean.set_data([], []), txt.set_text("(true: %.2f of a step)" % A)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def impostors(frames=None):
+    """Why one challenge is a photon. Two impostors either side of an empty place, in space and time: with ordinary messages each keeps a copy and passes one on, and both
+    answers come exactly when an honest prover's would; a photon cannot be copied, so one of the two must guess, or measure before it knows how. Without entanglement shared
+    beforehand no strategy does better than cos^2(pi/8) = 85 % a round (arXiv:1009.2490, arXiv:2405.13717). Verifiers 30 m either side, as in the race clip."""
+    win = math.cos(math.pi / 8) ** 2
+    assert 6.5 < 1 / (1 - win) < 7.0 and win ** 30 < 0.01
+    c = Clip("impostors", "Two impostors can cheat a race, but not copy a photon",
+             "Nobody stands at the place. Two of them stand either side of it, and work together.", 38.0, still=24.6)
+    ax = c.ax
+    xv1, xp, xv2, ys = 22.0, 80.0, 138.0, 22.5
+    m = (xp - xv1) / 30.0
+    y0, kt, cu = 27.5, -0.172, 0.2998 * m
+    xa, xb = xv1 + 16.0, xv2 - 16.0                                       # the two impostors
+    ta, tb = (xa - xv1) / cu, (xb - xv1) / cu                             # when a challenge passes the nearer one, and the farther one
+    speed = 40.0
+    starts = [4.0, 16.0, 28.0]
+    acts = [(0.0, "The place is empty. Two impostors stand either side of it, with no delay at all."),
+            (4.0, "Ordinary messages: each keeps a copy of the one that passes, and lets it run on."),
+            (8.6, "So each soon has both, and answers the verifier beside it. Both answers are in time."),
+            (12.0, "Now one of the two challenges is a single photon. A photon cannot be copied."),
+            (16.0, "If the first impostor lets it pass, the second has both, and answers rightly and in time."),
+            (21.6, "But the first now has no photon. It must guess, or its answer comes too late."),
+            (25.0, "Or it measures the photon at once, before it knows how, and passes on what it saw."),
+            (31.0, "At best that is wrong one time in seven. After thirty rounds the pair is as good as caught.")]
+    ax.plot([xv1 - 8, xv2 + 8], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
+    for x, name in ((xv1, "verifier 1"), (xv2, "verifier 2")):
+        ax.plot([x], [ys], "s", ms=15, color=fs.INK, zorder=6)
+        label(ax, x - (3.0 if x < xp else -3.0), ys - 5.6, name, weight="bold")
+    ax.plot([xp], [ys], "D", ms=13, mfc=fs.SURFACE, mec=fs.AXIS, mew=2.0, zorder=6)
+    label(ax, xp, ys - 5.6, "the place: empty", size=T_NOTE, color=fs.INK2)
+    for x, name in ((xa, "impostor"), (xb, "impostor")):
+        ax.plot([x], [ys], "o", ms=15, color=fs.CRIT, zorder=6)
+        label(ax, x + (6.0 if x < xp else -6.0), ys - 5.6, name, size=T_NOTE)
+    ax.annotate("", (10.0, y0 - kt * 250), (10.0, y0 - 1.0), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    label(ax, 8.0, y0 - kt * 125, "time", size=T_NOTE, color=fs.INK2, rotation=90)
+    for x in (xv1, xa, xp, xb, xv2):
+        ax.plot([x, x], [y0, y0 - kt * 245], color=fs.GRID, lw=1.5, zorder=1)
+    honest = [ax.plot([xp, x], [y0 - kt * 100.07, y0 - kt * 200.13], color="#cfd3d8", lw=2.0, ls=(0, (4, 3)), zorder=2)[0] for x in (xv1, xv2)]
+    label(ax, xp, y0 - kt * 178, "dashed: an honest\nprover's answers", size=T_NOTE, color=fs.INK2, bbox=dict(fc=fs.SURFACE, ec="none", pad=2))
+    cols = dict(one=fs.BLUE, two=fs.ORANGE, ans=fs.AQUA, bad=fs.CRIT)
+    pool = [ax.plot([], [], lw=3.2, zorder=4)[0] for _ in range(6)]
+    dots = [ax.plot([], [], "o", ms=13, zorder=8)[0] for _ in range(6)]
+    now, = ax.plot([], [], color=fs.INK2, lw=1.2, ls=(0, (4, 3)), zorder=5)
+    has = [label(ax, xa - 1.2, 0, "", size=T_NOTE, ha="right"), label(ax, xb + 1.2, 0, "", size=T_NOTE, ha="left")]
+    soon = label(ax, xa + 4.0, y0 - kt * ta - 1.6, "", size=T_NOTE, ha="left")
+    end = [label(ax, xv1 + 1.5, y0 - kt * 200.13 + 3.2, "", size=T_NOTE, ha="left", weight="bold"), label(ax, xv2 - 1.5, y0 - kt * 200.13 + 3.2, "", size=T_NOTE, ha="right", weight="bold")]
+    items = [(fs.BLUE, "verifier 1's challenge", "line"), (fs.ORANGE, "verifier 2's challenge, by radio", "line"), (fs.AQUA, "an answer", "line"), (fs.CRIT, "may be wrong", "line")]
+    fs.legend_row(c.fig, items, x=0.045, y=0.815, size=T_NOTE)
+    c.footer("Best odds without entanglement shared beforehand: 85 % a round (arXiv:1009.2490, 2405.13717). Lost photons not drawn.")
+
+    def legs(k):
+        """(x from, x to, time from, time to, colour, dashed) of each line of round k"""
+        t_both = tb
+        if k == 0:
+            return [(xv1, xb, 0, tb, "one", 0), (xv2, xa, 0, tb, "two", 0), (xa, xv1, t_both, t_both + ta, "ans", 0), (xb, xv2, t_both, t_both + ta, "ans", 0)]
+        if k == 1:
+            return [(xv1, xb, 0, tb, "one", 1), (xv2, xa, 0, tb, "two", 0), (xa, xv1, t_both, t_both + ta, "bad", 0), (xb, xv2, t_both, t_both + ta, "ans", 0)]
+        return [(xv1, xa, 0, ta, "one", 1), (xv2, xa, 0, tb, "two", 0), (xa, xb, ta, tb, "bad", 0), (xa, xv1, t_both, t_both + ta, "bad", 0), (xb, xv2, t_both, t_both + ta, "bad", 0)]
+
+    def draw(t):
+        k = max([i for i, a in enumerate(starts) if t >= a] or [-1])
+        if t >= 12.0 and k == 0 or 25.0 <= t < starts[2]:                 # between two rounds the board is wiped
+            k = -1
+        tn = (t - starts[k]) * speed if k >= 0 else 0.0
+        ls = legs(k) if k >= 0 else []
+        for i, (ln, dt) in enumerate(zip(pool, dots)):
+            if i >= len(ls) or tn <= ls[i][2]:
+                ln.set_data([], []), dt.set_data([], [])
+                continue
+            xs_, xe, t0, t1, col, dash = ls[i]
+            f = min(1.0, (tn - t0) / (t1 - t0))
+            xn = xs_ + (xe - xs_) * f
+            ln.set_data([xs_, xn], [y0 - kt * t0, y0 - kt * (t0 + (t1 - t0) * f)])
+            ln.set_color(cols[col]), ln.set_linestyle((0, (1.2, 1.0)) if dash else "-")
+            dt.set_data([xn] if tn < t1 else [], [ys] if tn < t1 else []), dt.set_color(cols[col])
+        now.set_data([xv1 - 6, xv2 + 6] if 0 < tn < 240 else [], [y0 - kt * min(tn, 240)] * 2 if 0 < tn < 240 else [])
+        got = ("has both", "has both") if k == 0 else ("no photon", "has both") if k == 1 else ("", "")
+        for h, w in zip(has, got):
+            h.set_text(w if tn >= tb and k in (0, 1) else ""), h.set_y(y0 - kt * tb - 1.6)
+        soon.set_text("measured too soon" if k == 2 and tn >= ta else "")
+        said = [("in time", "in time"), ("a guess", "in time"), ("in time, but wrong 1 in 7", "in time, but wrong 1 in 7")][k] if k >= 0 else ("", "")
+        for e, w in zip(end, said):
+            e.set_text(w if tn >= tb + ta else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def phase(frames=None):
+    """How a phase becomes a time, and two phases the clocks' offset. Left: the arriving carrier against the station's own, and the point on the I/Q plane that says the same.
+    Right: both stations' readings; half their difference is the offset, half their sum the path (what of it is not whole cycles). 5.25 GHz: a cycle is 190.5 ps, a degree 0.53 ps.
+    The card's own noise on the reading: 0.019 ps after a millisecond (sim/twtt/revc/figures.json)."""
+    import json
+    fine = json.load(open(os.path.join(ROOT, "sim", "twtt", "revc", "figures.json")))["t2_precision_vs_averaging"]["carrier_ps"][0]
+    per = 1e3 / 5.25                                                      # picoseconds a cycle
+    ps = lambda deg: per * deg / 360.0                                    # noqa: E731
+    pb, pa = 72.0, 30.0                                                   # B's reading and A's, degrees
+    assert abs(per - 190.476) < 0.01 and abs(ps(1) - 0.529) < 0.001 and 0.018 < fine < 0.021
+    c = Clip("phase", "From a phase to a time",
+             "How far the arriving wave stands from the station's own is a time, to a fraction of a picosecond.", 34.0, still=25.5)
+    ax = c.ax
+    acts = [(0.0, "Station B hears A's carrier, and holds it against its own. Same rate, but not in step."),
+            (5.0, "The receiver's I and Q give the angle between the two: here 72°, a fifth of a turn."),
+            (10.0, "One turn lasts 190 ps, so B reads A's wave %.0f ps late." % ps(pb)),
+            (14.0, "Or late by one whole turn more, or two. A phase cannot tell. The marks can."),
+            (19.0, "A does the same with B's carrier, and reads %.0f°: %.0f ps." % (pa, ps(pa))),
+            (23.5, "Half the difference is the clocks' offset: %.0f ps. The path drops out, as with the marks." % ps((pb - pa) / 2)),
+            (29.0, "And a phase reads finely: to 0.02 ps in a millisecond, where one mark is good to 14.")]
+    # the waves
+    wx0, wx1, wy, wa = 14.0, 88.0, 54.0, 8.0
+    label(ax, wx0, 73.5, "at station B", ha="left", weight="bold")
+    ax.plot([wx0, wx1], [wy, wy], color=fs.GRID, lw=1.5, zorder=1)
+    own, = ax.plot([], [], color=GREY, lw=3.0, zorder=3)
+    arr, = ax.plot([], [], color=fs.AQUA, lw=3.4, zorder=4)
+    turn = 24.0                                                           # units a cycle
+    fs.legend_row(c.fig, [(GREY, "B's own carrier", "line"), (fs.AQUA, "A's carrier as it arrives", "line")], x=0.085, y=0.765, size=T_NOTE)
+    br = [ax.plot([], [], color=fs.INK, lw=2.0, zorder=6)[0] for _ in range(3)]
+    br_t = [label(ax, 0, 0, "", size=T_NOTE if i else T_LAB, weight="normal" if i else "bold", ha="left") for i in range(3)]
+    cyc = label(ax, 0, wy + wa + 3.6, "", size=T_NOTE, color=fs.INK2)
+    cyl = ax.annotate("", (0, 0), (0, 0), arrowprops=dict(arrowstyle="<->", color=fs.INK2, lw=1.4, shrinkA=0, shrinkB=0), zorder=5)
+    # the plane
+    dx, dy, r = 124.0, 56.0, 10.5
+    label(ax, dx, 73.5, "on the I/Q plane", weight="bold")
+    ax.add_patch(Circle((dx, dy), r, fc="none", ec=fs.GRID, lw=1.5, zorder=1))
+    ax.annotate("", (dx + r + 5, dy), (dx - r - 3, dy), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    ax.annotate("", (dx, dy + r + 4), (dx, dy - r - 3), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    label(ax, dx + r + 6.5, dy, "I", color=fs.INK2), label(ax, dx + 2.2, dy + r + 3.4, "Q", color=fs.INK2)
+    arm, = ax.plot([], [], color=fs.AQUA, lw=3.2, zorder=4)
+    tip = ax.plot([], [], "o", ms=16, color=fs.AQUA, zorder=6)[0]
+    arc, = ax.plot([], [], color=fs.INK, lw=2.0, zorder=5)
+    deg = label(ax, dx + 7.0, dy - 11.0, "", ha="left", weight="bold")
+    # the two readings, as bars from nought
+    bx, k = 52.0, 1.9                                                     # nought, and units a picosecond
+    rows = {"B": (31.0, pb, fs.BLUE, "B reads"), "A": (24.0, pa, fs.ORANGE, "A reads")}
+    bars, btx = {}, {}
+    for who, (y, v, col, nm) in rows.items():
+        bars[who] = Rectangle((bx, y - 2.3), 0.0, 4.6, fc=col, ec="none", zorder=3)
+        ax.add_patch(bars[who])
+        btx[who] = (label(ax, bx - 2.0, y, "", ha="right"), label(ax, bx, y, "", size=T_NOTE, ha="left"))
+    ax_l, = ax.plot([], [], color=fs.AXIS, lw=1.5, zorder=1)
+    dif = ax.annotate("", (0, 0), (0, 0), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=2.0, shrinkA=0, shrinkB=0), zorder=6)
+    dif_t = label(ax, 80.0, 17.2, "", weight="bold")
+    c.footer("5.25 GHz: one turn is 190 ps, one degree 0.53 ps. 0.02 ps is the card's own noise in the reading (computed).")
+
+    def draw(t):
+        u = np.linspace(0, 1, 600)
+        x = wx0 + (wx1 - wx0) * u
+        go = 2 * math.pi * 0.22 * t
+        own.set_data(x, wy + wa * np.cos(2 * math.pi * (x - wx0) / turn - go))
+        lag = turn * pb / 360.0
+        arr.set_data(x, wy + wa * np.cos(2 * math.pi * (x - wx0 - lag) / turn - go))
+        # the crest nearest a third of the way along, and the shift marked from it
+        crest = wx0 + (go / (2 * math.pi) * turn) % turn + turn * 0.0
+        on = t >= 5.0
+        show = [on, 14.0 <= t < 19.0, 14.0 <= t < 19.0]
+        for j in range(3):
+            x1 = crest + lag + j * turn
+            y = wy - wa - 3.0 - 3.6 * j
+            ok = show[j] and x1 < wx1 + 2
+            br[j].set_data([crest, crest, x1, x1] if ok else [], [y + 1.2, y, y, y + 1.2] if ok else [])
+            br_t[j].set_text(("%.0f ps" % ps(pb) if t >= 10.0 else "72°") if ok and j == 0 else "or %.0f ps" % (ps(pb) + j * per) if ok else "")
+            br_t[j].set_position((x1 + 1.4, y + 0.3))
+        full = 10.0 <= t < 19.0
+        cyl.set_visible(full)
+        if full:
+            cyl.xy, cyl.xyann = (crest + turn, wy + wa + 1.6), (crest, wy + wa + 1.6)
+        cyc.set_text("one turn: 190 ps" if full else ""), cyc.set_position((crest + turn / 2, wy + wa + 3.8))
+        a = -math.radians(pb) * ramp(t, 5.0, 1.0)
+        arm.set_data([dx, dx + r * math.cos(a)], [dy, dy + r * math.sin(a)]), tip.set_data([dx + r * math.cos(a)], [dy + r * math.sin(a)])
+        for o in (arm, tip):
+            o.set_visible(on)
+        th = np.linspace(0, a, 40)
+        arc.set_data(dx + 4.4 * np.cos(th) if on else [], dy + 4.4 * np.sin(th) if on else [])
+        deg.set_text("72° late" if t >= 5.8 else "")
+        for who, t0 in (("B", 10.6), ("A", 19.4)):
+            y, v, col, nm = rows[who]
+            e = ramp(t, t0, 0.8)
+            bars[who].set_width(k * ps(v) * e)
+            btx[who][0].set_text(nm if e > 0 else ""), btx[who][1].set_text("%.0f ps" % ps(v) if e > 0.99 else ""), btx[who][1].set_position((bx + k * ps(v) + 1.6, y))
+        ax_l.set_data([bx, bx] if t > 10.6 else [], [20.6, 34.4] if t > 10.6 else [])
+        d = t >= 23.5
+        dif.set_visible(d)
+        if d:
+            x0_, x1_ = bx + k * ps(pa), bx + k * ps(pb)
+            dif.xy, dif.xyann = (x1_, 27.5), (x0_, 27.5)
+        dif_t.set_text("they differ by %.0f ps; half of that, %.0f ps, is how far the clocks are apart" % (ps(pb) - ps(pa), ps((pb - pa) / 2)) if d else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def wireline(frames=None):
+    """When is a wire a capacitor, and when is it a line? The same open-ended wire driven twice through 50 ohm: with an edge much slower than the time along it (it rises evenly,
+    a capacitor being filled) and with one much faster (half the voltage runs out, doubles at the open end and comes back). Exact for a lossless line: each point's voltage is half
+    the drive, delayed by the way there, plus half of it delayed by the way over the end. 100 mm of this board's outer trace is 0.62 ns (28 mm a cycle at 5.8 GHz)."""
+    v = 28.0 * 5.8                                                        # millimetres a nanosecond
+    L = 100.0
+    T = L / v
+    assert 0.60 < T < 0.63
+    slow, fast = 5.0, 0.10                                                # the two edges, nanoseconds from 0 to 1
+    c = Clip("wireline", "When is a wire a wire, and when is it a line?",
+             "The same 100 mm of trace, driven twice. What counts is how quick the edge is.", 32.0, evidence="computed", still=21.6)
+    ax = c.ax
+    acts = [(0.0, "Every change runs along a wire at half the speed of light: 0.6 ns for these 100 mm."),
+            (4.6, "A slow edge first: 5 ns. News of its start is at the far end long before it is half up."),
+            (10.4, "So the whole wire rises together. It is one capacitor being filled, as in section 6."),
+            (15.0, "Now a quick edge, 0.1 ns. The near end has changed; the far end has not heard of it."),
+            (21.0, "A wave runs along. At the open end it turns round, on top of itself, and comes back."),
+            (27.0, "The rule: an edge shorter than the way there and back makes a wire a line.")]
+    edge_ = lambda u, w: np.clip(u / w, 0, 1) ** 2 * (3 - 2 * np.clip(u / w, 0, 1))        # noqa: E731
+    x0, x1 = 34.0, 128.0
+    rows = [(49.0, slow, fs.BLUE, "a slow edge:\n5 ns"), (21.5, fast, fs.ORANGE, "a quick edge:\n0.1 ns")]
+    H = 14.0
+    parts = []
+    u = np.linspace(0, 1, 500)
+    for y, w, col, name in rows:
+        label(ax, LEFT, y + H * 0.5, name, ha="left", weight="bold")
+        ax.plot([x0, x1], [y, y], color=fs.INK2, lw=5.0, solid_capstyle="butt", zorder=2)
+        ax.plot([x0 - 4.0, x0], [y, y], color=fs.INK2, lw=1.8, zorder=2), ax.plot([x0 - 4.0], [y], "s", ms=9, color=fs.INK2, zorder=3)
+        ax.plot([x0, x1], [y + H] * 2, color=fs.GRID, lw=1.5, zorder=1)
+        label(ax, x1 + 2.0, y + H, "full voltage", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, x1 + 2.0, y, "nought", size=T_NOTE, color=fs.INK2, ha="left")
+        fill = ax.fill_between([], [], [], color=col, alpha=0.18, zorder=1)
+        ln, = ax.plot([], [], color=col, lw=4.0, zorder=5)
+        ck = label(ax, x1 + 2.0, y + H * 0.5, "", size=T_NOTE, ha="left")
+        parts.append([y, w, col, fill, ln, ck])
+    label(ax, x0, 70.6, "the voltage along the wire", ha="left", weight="bold")
+    label(ax, x0, 45.4, "driven here", size=T_NOTE, color=fs.INK2, ha="left"), label(ax, x1, 45.4, "the far end, open", size=T_NOTE, color=fs.INK2, ha="right")
+    news = ax.plot([], [], "o", ms=13, color=fs.INK, zorder=8)[0]
+    c.footer("Computed for a lossless trace driven through 50 ohm, its far end open. On this board 100 mm of outer trace takes 0.62 ns.")
+
+    def clock(t, k):
+        """the experiment's time: the slow one runs once, 6.6 ns in 9 s; the quick one runs over and over, a second for 0.13 ns, then rests full"""
+        if k == 0:
+            return max(0.0, (t - 5.4) * 0.72)
+        return max(0.0, (t - 16.0) * 0.125)
+
+    def draw(t):
+        for k, (y, w, col, fill, ln, ck) in enumerate(parts):
+            tn = clock(t, k)
+            d = u * T
+            V = 0.5 * edge_(tn - d, w) + 0.5 * edge_(tn - 2 * T + d, w)
+            ln.set_data(x0 + (x1 - x0) * u, y + H * V)
+            fill.set_verts([np.vstack([np.c_[x0 + (x1 - x0) * u, y + H * V], [[x1, y], [x0, y]]])])
+            on = t >= (5.4, 16.0)[k]
+            ck.set_text("%.1f ns" % min(tn, 9.9) if on and k == 0 else "%.2f ns" % tn if on else "")
+        f = ramp(t, 1.0, 2.6)                                             # the news, once along the upper wire
+        news.set_data([x0 + (x1 - x0) * f] if 1.0 < t < 4.2 else [], [parts[0][0]] if 1.0 < t < 4.2 else [])
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, impostors, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers, phase,
+         steer, stamper, selfcal, comb, dither, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":
@@ -3087,7 +3607,7 @@ if __name__ == "__main__":
     frames = None
     if "--frames" in a:
         k = a.index("--frames")
-        frames = [float(x) for x in a[k + 1].split(",")]
+        frames = "times" if a[k + 1] == "times" else [float(x) for x in a[k + 1].split(",")]
         del a[k:k + 2]
     for f in CLIPS:
         if not a or f.__name__ in a:

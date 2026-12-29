@@ -78,7 +78,7 @@ def rows():
         ("docs/TIME_TRANSFER.md", r"33 ps rms at 30 dB, %s at 38 \(across the lab\)" % N, [mark]),
         (ANIMS, r"each read to %s ps\. Their mean improves" % N, [mark]),
         (ANIMS, r"right in the end, but wrong for %s ns: long enough" % N, [wrong]),
-        (ANIMS, r"The comparator has answered: %s ns\." % N, [lat["modelled_legs_ns"]["rx_edge"] + lat["modelled_legs_ns"]["comparator"]]),
+        (ANIMS, r"The comparator has answered: %s ns after the step\." % N, [lat["modelled_legs_ns"]["rx_edge"] + lat["modelled_legs_ns"]["comparator"]]),
         (ANIMS, r"At %s dB: once an hour" % N, [d3]),
         ("sim/concept/NOTES.md", r"with nothing across the 402 ohm it would be %s MHz" % N, [bb["paths"]["with those four places empty"]["noise_MHz"]]),
         (T3, r"brings the\s+%s of a step down to %s\." % (N, N), [2 * empty["over"] / 100, 2 * built["over"] / 100], 0.05),

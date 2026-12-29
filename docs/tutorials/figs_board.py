@@ -27,14 +27,11 @@ def J(*path):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-def t1_07_board():
-    """The top render with the signal's two crossings drawn on it. Positions are the board's own, in mm from its top
-    left corner (hardware/CostasLink-FMC.kicad_pcb, read 2026-12-28); the render is docs/images/readme_render_top.png,
-    9.02 pixels a mm, the board's corner at pixel (61, 62)."""
+def _board(ax):
+    """The top render on a slide, and two helpers: P(x, y), a place on the board (mm from its top left corner; hardware/
+    CostasLink-FMC.kicad_pcb, read 2026-12-28) on the slide, and call(), a flag on a part. The render is
+    docs/images/readme_render_top.png, 9.02 pixels a mm, the board's corner at pixel (61, 62)."""
     from matplotlib.patches import FancyArrowPatch
-    fig, ax = fs.canvas("The signal crosses the board once each way",
-                        "Antenna jacks at the free end, the decision at the FPGA's connector: no converter, no clock, no detour.",
-                        evidence="design")
     img = plt.imread(os.path.join(ROOT, "docs", "images", "readme_render_top.png"))
     hpx, wpx = img.shape[:2]
     W = 126.0
@@ -53,14 +50,17 @@ def t1_07_board():
         ax.add_patch(FancyArrowPatch((xs[-2], ys[-2]), (xs[-1], ys[-1]), arrowstyle="-|>", mutation_scale=34, color=color,
                                      lw=9, alpha=0.62, shrinkA=0, shrinkB=0, zorder=3, joinstyle="round", capstyle="round"))
     flow([(166, 62.5), (124, 60.5), (34, 55.0), (22, 47.5), (12, 40)], fs.BLUE)            # receive: jack to the connector
-    flow([(12, 26), (30, 9.5), (118, 6.2), (158, 6.0), (169, 6.0)], fs.ORANGE)             # transmit: connector to the jack
+    flow([(12, 26), (30, 9.5), (118, 6.2), (158, 6.0), (169, 6.0)], fs.AQUA)               # transmit: connector to the jack
 
-    def call(part, name, why, top, face=1, via=None):
+    def call(part, name, why, top, face=1, via=None, badge=None):
         """A flag: a leader from the part straight up (top) or down to the text's row, the text beside its end.
-        face: +1 the text to the right of the leader, -1 to its left. via: (y, x), an elbow at that height to that x."""
+        face: +1 the text to the right of the leader, -1 to its left. via: (y, x), an elbow at that height to that x.
+        badge: a section's number, in a disc at the leader's end, the text then beside the disc."""
         px, py = P(*part)
         yn, ys = (71.3, 68.0) if top else (13.6, 10.3)
         yend = yn + 1.7 if top else ys - 1.6
+        if badge:
+            yend = yn - 2.8 if top else yn + 2.8
         pts = [(px, py)] + ([(px, via[0]), (via[1], via[0])] if via else [])
         lx = pts[-1][0]
         pts.append((lx, yend))
@@ -69,9 +69,27 @@ def t1_07_board():
         ax.plot(xs, ys_, color=fs.INK, lw=1.4, zorder=5.1, solid_joinstyle="round")
         ax.plot([px], [py], "o", color=fs.SURFACE, ms=8, mec=fs.INK, mew=1.6, zorder=6)
         ha = "left" if face > 0 else "right"
-        fs.text(ax, lx + face * 1.4, yn, name, size=fs.T_SMALL, weight="bold", ha=ha)
-        fs.text(ax, lx + face * 1.4, ys, why, size=fs.T_MIN, color=fs.INK2, ha=ha)
+        dx = 1.4
+        if badge:
+            _badge(ax, lx, yn, badge)
+            dx = 2.4 + 0.7 * (len(badge) - 1)
+        fs.text(ax, lx + face * dx, yn, name, size=fs.T_SMALL, weight="bold", ha=ha)
+        fs.text(ax, lx + face * dx, ys, why, size=fs.T_MIN, color=fs.INK2, ha=ha)
+    return P, call
 
+
+def _badge(ax, x, y, s):
+    """The number of a tutorial's section, white in a dark disc."""
+    ax.text(x, y, s, fontsize=fs.T_MIN, color=fs.SURFACE, fontweight="bold", ha="center", va="center", zorder=8,
+            bbox=dict(boxstyle="round,pad=0.32,rounding_size=0.95", fc=fs.INK, ec=fs.SURFACE, lw=1.5))
+
+
+def t1_07_board():
+    """The top render with the signal's two crossings drawn on it."""
+    fig, ax = fs.canvas("The signal crosses the board once each way",
+                        "Antenna jacks at the free end, the decision at the FPGA's connector: no converter, no clock, no detour.",
+                        evidence="design")
+    P, call = _board(ax)
     call((9, 14), "FMC connector", "underneath: LVDS", True, face=-1)
     call((38, 22.5), "six inputs, six outputs", "detectors in, drivers out", True)
     call((123.2, 6.2), "transmit chain", "+20 dBm, 1.1 ns", True)
@@ -83,6 +101,23 @@ def t1_07_board():
     fs.pill(ax, *P(75, 57.2), "receive", size=fs.T_SMALL)
     fs.pill(ax, *P(75, 6.6), "transmit", size=fs.T_SMALL)
     fs.footer(fig, "Rev C, 213 x 68.5 mm, eight layers. Render from the board file; times from sim/aslaid and sim/concept/latency.py.")
+    return fig
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def t3_00_board():
+    """Tutorial 3 on the board: where each lesson lives. The discs carry the tutorial's section numbers."""
+    fig, ax = fs.canvas("Where each lesson lives on the board",
+                        "The numbers are this tutorial's sections.", evidence="design")
+    P, call = _board(ax)
+    call((74.0, 7.6), "50 ohm traces", "where is the current?", True, badge="9")
+    call((150.3, 6.0), "the power amplifier", "heat, and the fan", True, via=(66.2, 90.0), badge="14")
+    call((166.0, 6.0), "a pad on a trace", "wider: open the plane", True, via=(63.6, 124.0), badge="10")
+    call((27.9, 55.7), "quick amplifiers", "why they overshoot", False, face=-1, badge="7")
+    call((75.0, 58.0), "97 mm of wire", "slow to fill", False, badge="6")
+    call((136.5, 62.5), "two amplifiers", "howl by their supply", False, face=1, via=(25.2, 92.0), badge="8")
+    call((211.0, 34.2), "the antenna jack", "from cable to board", False, via=(27.2, 126.0), badge="12 13")
+    fs.footer(fig, "The other sections are about the whole board: 1 its models, 2 its generator, 3 and 4 its levels and noise, 5 its self-test, 11 its gain.")
     return fig
 
 
@@ -147,9 +182,9 @@ def t2_04_stays():
     for row, y in (("A", yA), ("B", yB)):
         for (x, w), (a, b) in zip(cols[1:4], shared):
             fs.box(ax, x, y, w, h, a, b, fc=fs.SURFACE, ec=fs.PANEL_EDGE, weight="normal", size=fs.T_SMALL)
-    fs.box(ax, cols[0][0], yA, cols[0][1], h, "A's transmitter", "its delay: T", fc=fs.ORANGE_WASH, ec=fs.ORANGE, size=fs.T_SMALL)
+    fs.box(ax, cols[0][0], yA, cols[0][1], h, "A's transmitter", "its delay: T", fc=fs.BLUE_WASH, ec=fs.BLUE, size=fs.T_SMALL)
     fs.box(ax, cols[4][0], yA, cols[4][1], h, "B's receiver", "its delay: R", fc=fs.BLUE_WASH, ec=fs.BLUE, size=fs.T_SMALL)
-    fs.box(ax, cols[0][0], yB, cols[0][1], h, "A's receiver", "its delay: R", fc=fs.BLUE_WASH, ec=fs.BLUE, size=fs.T_SMALL)
+    fs.box(ax, cols[0][0], yB, cols[0][1], h, "A's receiver", "its delay: R", fc=fs.ORANGE_WASH, ec=fs.ORANGE, size=fs.T_SMALL)
     fs.box(ax, cols[4][0], yB, cols[4][1], h, "B's transmitter", "its delay: T", fc=fs.ORANGE_WASH, ec=fs.ORANGE, size=fs.T_SMALL)
     for y, d in ((yA, 1), (yB, -1)):
         for i in range(4):
@@ -177,22 +212,22 @@ def t2_05_selfcal():
     fig, ax = fs.canvas("The card times its own receiver and transmitter",
                         "Three loops on the board. Two are read against the same 250 MHz station clock.", evidence="design")
     # the station clock and its comb
-    fs.box(ax, 7, 37, 27, 20, "station clock", "250 MHz", fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.4)
+    fs.box(ax, 7, 37, 27, 20, "station clock", "250 MHz", fc=fs.AQUA_WASH, ec=fs.AQUA, lw=2.4)
     fs.box(ax, 44, 40.5, 23, 13, "fast gate", "50 ps edges", size=fs.T_SMALL)
-    fs.arrow(ax, (34, 47), (44, 47), color=fs.BLUE, lw=2.8)
+    fs.arrow(ax, (34, 47), (44, 47), color=fs.AQUA, lw=2.8)
     fs.text(ax, 55.5, 36.4, "a comb: a line every 250 MHz,", size=fs.T_MIN, color=fs.INK2)
     fs.text(ax, 55.5, 32.9, "two of them on the carriers", size=fs.T_MIN, color=fs.INK2)
     # 1: the tone through the receiver (top)
     fs.box(ax, 84, 62, 30, 13, "receiver", "its radio part", size=fs.T_SMALL)
     fs.box(ax, 124, 62, 29, 13, "FPGA", "reads the tone's phase", size=fs.T_SMALL)
-    fs.path(ax, [(67, 50.5), (74, 50.5), (74, 68.5), (84, 68.5)], color=fs.BLUE, lw=2.8)
-    fs.arrow(ax, (114, 68.5), (124, 68.5), color=fs.BLUE, lw=2.8)
-    fs.pill(ax, 30.5, 68.5, "1   the receiver's delay", fc=fs.BLUE_WASH, ec=fs.BLUE, size=fs.T_SMALL)
+    fs.path(ax, [(67, 50.5), (74, 50.5), (74, 68.5), (84, 68.5)], color=fs.AQUA, lw=2.8)
+    fs.arrow(ax, (114, 68.5), (124, 68.5), color=fs.AQUA, lw=2.8)
+    fs.pill(ax, 30.5, 68.5, "1   the receiver's delay", fc=fs.AQUA_WASH, ec=fs.AQUA, size=fs.T_SMALL)
     fs.text(ax, 46.5, 68.5, "0.02 ps in 1 s", size=fs.T_MIN, color=fs.INK2, ha="left")
     # 2: the transmit monitor (bottom)
     fs.box(ax, 84, 19, 30, 13, "mixer", "comb line x transmitter", size=fs.T_SMALL)
     fs.box(ax, 124, 19, 29, 13, "slow converter", "reads their phase", size=fs.T_SMALL)
-    fs.path(ax, [(67, 43.5), (74, 43.5), (74, 25.5), (84, 25.5)], color=fs.BLUE, lw=2.8)
+    fs.path(ax, [(67, 43.5), (74, 43.5), (74, 25.5), (84, 25.5)], color=fs.AQUA, lw=2.8)
     fs.arrow(ax, (114, 25.5), (124, 25.5), color=fs.ORANGE, lw=2.8)
     fs.box(ax, 84, 41.5, 30, 11, "transmitter's output", None, size=fs.T_SMALL, fc=fs.ORANGE_WASH, ec=fs.ORANGE)
     fs.arrow(ax, (99, 41.5), (99, 32), color=fs.ORANGE, lw=2.8)
@@ -230,10 +265,10 @@ def t2_06_stamper():
     ax.plot(t, e1, color=fs.BLUE, lw=1.8)
     ax.plot(t, e2, color=fs.ORANGE, lw=1.8, ls=(0, (1, 1.6)))
     ax.set_xlim(0, 8), ax.set_ylim(-25, 25)
-    ax.set_xlabel("where in 8 ns, four ticks of the clock, the edge falls (ns)"), ax.set_ylabel("stamp less the true time (ps)")
+    ax.set_xlabel("where in 8 ns the edge falls (ns)"), ax.set_ylabel("stamp less the true time (ps)")
     fs.panel_title(ax, "Its error: %.1f ps rms" % float(np.std(e1)), "a clock stepped by 23.8 ps; two runs agree to %.1f ps" % float(np.std(e1 - e2)))
     fs.legend_row(fig, [(fs.BLUE, "first run"), (fs.ORANGE, "repeat, two minutes later", (0, (1, 1.6)))], x=0.555, y=0.835)
-    fs.footer(fig, "gateware/timing/nocard/BOARD_TEST.md, 2026-12-26. The stepped clock is the chip's own: part of this error is that ruler's.")
+    fs.footer(fig, "The error repeats, so it only averages if the marks land on ever other counts: they are sent at slightly shifting times. BOARD_TEST.md")
     return fig
 
 
@@ -245,16 +280,16 @@ def t3_01_ladder():
     fig, ax = fs.canvas("Six models, each catching what the last could not",
                         "From the idea down to the copper, before a board is ordered.", evidence="simulated")
     rows = [
-        ("The idea", "timing and noise of the decision", "The grids need 32 and 36 dB of signal to noise",
-         "the documents said 30 and 34; the 5 x 5 grid also needs a settle delay"),
-        ("The circuit", "levels, noise, part tolerances", "Every comparator must be trimmed by itself",
-         "the legs' common level differs by 21 mV from board to board"),
-        ("The whole board", "every chip a model; the real gateware", "The bring-up program runs before a board exists",
-         "43 tests; it stops on 1478 of 2045 faults planted in the wiring"),
-        ("The copper as laid", "makers' measured parts on the routed lines", "32 dB of receive gain, 34 dB of transmit",
-         "1.4 dB or less under the makers' circuits at 5.8 GHz, 2.4 dB at the worst"),
-        ("The field, in 3D", "the jack, the lines, the switch, solved in full", "An end launch replaces the through-hole jack",
-         "29 dB of return loss, where rev A's kind of jack reflects half the power"),
+        ("The idea", "timing and noise of the decision", "How clean the signal must be: 32 dB, or 36 for the finer grid",
+         "the plan had said 30 and 34; the finer grid must also wait for it to settle"),
+        ("The circuit", "levels, noise, part tolerances", "Each comparator needs a trim of its own",
+         "the amplifiers' resting level differs by 21 mV from board to board"),
+        ("The whole board", "every chip a model; the FPGA's real logic", "The first power-up has been rehearsed",
+         "44 tests of its program; it finds 1478 of 2045 planted wiring faults"),
+        ("The copper as laid", "makers' measured parts on the routed lines", "Two amplifiers could howl through the supply they share",
+         "with a capacitor 100 times larger on that supply they cannot"),
+        ("The field, in 3D", "the jack, the lines, the switch, solved in full", "The old antenna jack would reflect half the power",
+         "a jack at the board's edge, with a strip of ground beside it: 1/800"),
         ("Heat", "the board as a plate, part by part", "The fan must blow across the card",
          "the power amplifier stands at a missing corner of the T-shaped board"),
     ]
@@ -331,7 +366,7 @@ def t3_03_pipeline():
         fs.path(ax, [(42, 43), (49, 43), (49, yy + 7.25), (56, yy + 7.25)], color=fs.BLUE, lw=2.6)
     fs.box(ax, 112, 26, 40, 36, None, None, fc=fs.PANEL, ec=fs.PANEL_EDGE)
     fs.text(ax, 132, 56.5, "the gates", size=fs.T_BODY, weight="bold")
-    for i, t in enumerate(("35 gates, a script for each", "run on a copy of the project:", "17 minutes")):
+    for i, t in enumerate(("36 gates, a script for each", "run on a copy of the project:", "17 minutes")):
         fs.text(ax, 132, 50.0 - i * 4.6, t, size=fs.T_MIN, color=fs.INK2 if i else fs.INK)
     fs.text(ax, 132, 32.0, "one failure stops the release", size=fs.T_MIN, weight="bold")
     for yy, _, _, _ in outs:
@@ -358,7 +393,7 @@ def t3_04_launch():
     wcz = 2 * np.pi * f * 1e9 * rep["C_pF"] * 1e-12 * 50.0
     th = 20 * np.log10(wcz / np.sqrt(4 + wcz ** 2))
     band = (f >= 4.9) & (f <= 6.0)
-    fig, ax = fs.chart("An end launch reflects 1/800 of the power, not half",
+    fig, ax = fs.chart("With a strip of ground at the edge, the jack reflects 1/800",
                        "reflection at the antenna jack, 3D field solve of the connector, pad, stack and vias",
                        evidence="simulated", rect=(0.085, 0.165, 0.665, 0.655))
     m = (f >= 3.0) & (f <= 8.0)
@@ -370,7 +405,7 @@ def t3_04_launch():
     ax.set_xlabel("frequency (GHz)"), ax.set_ylabel("reflected power (dB)")
     def db(v):
         return ("%.0f dB" % v).replace("-", "\u2212")
-    fs.end_label(ax, 8, th[m][-1], "through-hole jack,\nas on rev A: " + db(th[band].max()), dx=10)
+    fs.end_label(ax, 8, th[m][-1], "through-hole jack,\nas on the last board:\n" + db(th[band].max()), dx=10)
     fs.end_label(ax, 8, bare[m][-1], "end launch alone:\n" + db(bare[band].max()), dx=10)
     fs.end_label(ax, 8, s11[m][-1], "end launch with a strip\nof ground at the edge,\nthis board: " + db(s11[band].max()), dx=10, dy=-22)
     ax.text(5.45, -43.3, "the band, 4.9 to 6 GHz", fontsize=fs.T_MIN, color=fs.INK2, ha="center")
@@ -417,15 +452,16 @@ def t3_06_heat():
     parts = th.board_parts(None)
     cmap = LinearSegmentedColormap.from_list("heat", ["#fdf1ea", "#f9c9ad", "#f47230", "#b8430f", "#6e2405"])
     fig = plt.figure(figsize=(fs.W_IN, fs.H_IN))
-    fs._head(fig, "The fan must blow across the card, not along it",
-             "air at 25 °C, everything on: %.0f W. The power amplifier's lead may reach 85 °C." % sum(P.values()), "simulated")
     q = parts["U770"]
     x, y = (q[0] + q[1]) / 2, (q[2] + q[3]) / 2
-    lead = {}
+    lead, hottest = {}, {}                                                      # C at 25 C air; the warmest air in which the lead stays within 85 C
     for across in (False, True):
         for v in (2.0, 3.0):
             T, _ = th.solve(P, parts, v, 25.0, across)
             lead[(across, v)] = {r[0]: r for r in th.junctions(T, P, parts)}["U770"][4]
+            T40, _ = th.solve(P, parts, v, 40.0, across)
+            at40 = {r[0]: r for r in th.junctions(T40, P, parts)}["U770"][4]
+            hottest[(across, v)] = 25.0 + 15.0 * (85.0 - lead[(across, v)]) / (at40 - lead[(across, v)])
             if v == 2.0:
                 ax = fig.add_axes([0.05, 0.155 if across else 0.49, 0.50, 0.27])
                 im = ax.imshow(np.where(th.INSIDE, T, np.nan), extent=(0, th.W, th.H, 0), cmap=cmap, vmin=30, vmax=90,
@@ -434,8 +470,14 @@ def t3_06_heat():
                 ax.plot([x], [y], "o", ms=14, mfc="none", mec=fs.INK, mew=2.0)
                 ax.annotate("power amplifier", (x, y), xytext=(46, 3), textcoords="offset points", fontsize=fs.T_MIN,
                             color=fs.INK, ha="left", va="center", annotation_clip=False)
+                # where the air comes from, drawn on the plate's empty edge
+                for q in ((20, 34, 48) if not across else (40, 84, 128)):
+                    a, b = ((-13, q), (-1.5, q)) if not across else ((q, th.H + 12), (q, th.H + 1.5))
+                    ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>,head_width=0.45,head_length=0.7", color=fs.BLUE, lw=3.0, shrinkA=0, shrinkB=0), annotation_clip=False)
                 ax.text(0, -3.5, "Air %s the card, 2 m/s" % ("across" if across else "along"), fontsize=fs.T_BODY,
                         fontweight="bold", color=fs.INK, ha="left", va="bottom")
+    fs._head(fig, "At 2 m/s the fan must blow across the card, not along it",
+             "Everything on, %.0f W, in air at 25 °C. Across at 2 m/s, the amplifier stays within its limit in air up to %.0f °C." % (sum(P.values()), hottest[(True, 2.0)]), "simulated")
     cax = fig.add_axes([0.572, 0.2, 0.011, 0.5])
     cb = fig.colorbar(im, cax=cax)
     cb.ax.set_title("°C", fontsize=fs.T_MIN, color=fs.INK2, pad=8)
@@ -458,7 +500,7 @@ def t3_06_heat():
     ax.axvline(85, color=fs.INK2, lw=1.5, ls=(0, (6, 4)))
     ax.text(85, 3.62, "limit 85 °C", fontsize=fs.T_MIN, color=fs.INK2, ha="center", va="bottom")
     ax.set_title("The amplifier's lead", fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, loc="left", pad=34, x=-0.62)
-    print("t3_06_heat:", {k: round(float(v), 1) for k, v in lead.items()})
+    print("t3_06_heat:", {k: round(float(v), 1) for k, v in lead.items()}, "the warmest air:", {k: round(float(v), 1) for k, v in hottest.items()})
     fs.footer(fig, "sim/thermal.py: the board as a plate with its real outline, each part's own heat. Not yet measured.")
     return fig
 
@@ -535,9 +577,9 @@ def t1_09_copper():
     for (xa, ya, xb, yb, w, L, n) in B["seg"]:
         kinds["r" if rx.match(n) else "t" if tx.match(n) else "f" if n in rf else "o"].append([P(xa, ya), P(xb, yb)])
     ax.add_collection(LineCollection(kinds["o"], linewidths=0.45, colors="#cfd3d8", zorder=2, capstyle="round"))
-    ax.add_collection(LineCollection(kinds["f"], linewidths=2.6, colors=fs.AQUA, zorder=3, capstyle="round"))
+    ax.add_collection(LineCollection(kinds["f"], linewidths=2.6, colors=fs.INK2, zorder=3, capstyle="round"))
     ax.add_collection(LineCollection(kinds["r"], linewidths=2.2, colors=fs.BLUE, zorder=4, capstyle="round"))
-    ax.add_collection(LineCollection(kinds["t"], linewidths=2.2, colors=fs.ORANGE, zorder=4, capstyle="round"))
+    ax.add_collection(LineCollection(kinds["t"], linewidths=2.2, colors=fs.AQUA, zorder=4, capstyle="round"))
     fx = [q["x"] for q in B["pad"] if q["ref"] == "J101"]
     fy = [q["y"] for q in B["pad"] if q["ref"] == "J101"]
     ax.add_patch(Rectangle(P(min(fx) - 1.0, max(fy) + 1.0), k * (max(fx) - min(fx) + 2.0), k * (max(fy) - min(fy) + 2.0), fc="none", ec=fs.INK2, lw=1.4,
@@ -560,8 +602,8 @@ def t1_09_copper():
     lab(171.0, 62.5, "RX jack", ha="left", back=False)
     lab(200.0, 58.8, "T/R switch", back=False)
     fs.legend_row(fig, [(fs.BLUE, "receive, demodulator to FPGA: %.1f ns" % (rx_ps / 1000), "line"),
-                        (fs.ORANGE, "transmit, FPGA to modulator: %.1f ns" % (tx_ps / 1000), "line"),
-                        (fs.AQUA, "50 ohm lines", "line")], y=0.115, size=fs.T_SMALL)
+                        (fs.AQUA, "transmit, FPGA to modulator: %.1f ns" % (tx_ps / 1000), "line"),
+                        (fs.INK2, "50 ohm lines", "line")], y=0.115, size=fs.T_SMALL)
     fs.footer(fig, "hardware/CostasLink-FMC.kicad_pcb, all layers. Lengths and delays, vias counted: hardware/checks/fastpath_lengths.json.")
     print("copper: rx %d ps, tx %d ps" % (rx_ps, tx_ps))
     return fig
@@ -637,13 +679,13 @@ def t3_07_field():
     cb.outline.set_visible(False)
     fig.text(0.065, 0.205, "Under the wide pad all six inner planes are cut away, so its field runs %.2f mm down to the bottom layer." % (E.Z_F - E.Z_B),
              fontsize=fs.T_SMALL, color=fs.INK, ha="left")
-    fig.text(0.065, 0.158, "Past the pad the first plane returns, %.2f mm under a %.2f mm line. As now drawn: 29 dB return loss." % (E.Z_F - E.LF.PLANES[0][1], E.LINE_W),
+    fig.text(0.065, 0.158, "Past the pad the first plane returns, %.2f mm under a %.2f mm line. Here 2 %% of the power returns." % (E.Z_F - E.LF.PLANES[0][1], E.LINE_W),
              fontsize=fs.T_SMALL, color=fs.INK, ha="left")
-    fs.footer(fig, "openEMS, sim/launch/endlaunch.py --dump. Field in dB below its peak. This solve is without the strip at the edge.")
+    fs.footer(fig, "openEMS, the first version. The final one has a strip of ground at the edge, and 1/800 returns. sim/launch/endlaunch.py --dump")
     return fig
 
 
-ALL = [t1_07_board, t1_09_copper, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
+ALL = [t1_07_board, t3_00_board, t1_09_copper, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
        t3_03_pipeline, t3_08_edge, t3_04_launch, t3_05_chains, t3_07_field, t3_06_heat]
 
 if __name__ == "__main__":

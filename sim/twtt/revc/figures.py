@@ -38,7 +38,7 @@ def precision():
     ax.text(850, 0.87, "one module warms by 1 °C: 0.5 to 1.5 ps (estimate)", fontsize=fs.T_SMALL, color=fs.INK, ha="right", va="center")
     ax.axhline(one, color=fs.INK2, lw=1.5, ls=(0, (6, 4)))
     ax.text(850, one * 1.12, "one mark: %.0f ps" % one, fontsize=fs.T_SMALL, color=fs.INK, ha="right", va="bottom")
-    ax.plot(T, marks, color=fs.BLUE, lw=3.2), ax.plot(T, car, color=fs.ORANGE, lw=3.2)
+    ax.plot(T, marks, color=fs.ORANGE, lw=3.2), ax.plot(T, car, color=fs.AQUA, lw=3.2)      # the colours of the rulers' slide
     ax.text(0.11, 0.21, "marks, averaged", fontsize=fs.T_BODY, color=fs.INK, fontweight="bold", ha="left")
     ax.text(1.25e-3, 0.0245, "the carrier's phase: the synthesizers' own noise", fontsize=fs.T_BODY, color=fs.INK, fontweight="bold", ha="left", va="bottom")
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: {1e-3: "1 ms", 1e-2: "10 ms", 0.1: "0.1 s"}.get(round(v, 6), "%g s" % v)))
@@ -73,7 +73,7 @@ def budget():
     ax.set_yticks([]), ax.grid(axis="y", visible=False), ax.spines["left"].set_visible(False)
     ax.xaxis.set_major_formatter(plain), ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xlabel("ps")
-    fs.footer(fig, "sim/twtt/revc/NOTES.md; time stamper: gateware/timing/nocard/BOARD_TEST.md")
+    fs.footer(fig, "The stamper's error averages because marks are sent at slightly shifting times. sim/twtt/revc/NOTES.md, BOARD_TEST.md")
     fs.save(fig, "t2_error_budget")
 
 

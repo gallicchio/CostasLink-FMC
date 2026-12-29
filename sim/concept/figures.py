@@ -38,7 +38,8 @@ def snr():
         ax.plot(x, y, color=col)
         ax.plot(x, y1, color=col)
         fs.dot(ax, DESIGN[g], 1, col, size=13)
-        ax.text(need + 0.12, 4, "%.0f dB" % DESIGN[g], fontsize=22, fontweight="bold", color=fs.INK, ha="left", va="bottom")
+        ax.annotate("%.0f dB" % DESIGN[g], (DESIGN[g], 1), xytext=(need + 0.95, 3e-2), fontsize=22, fontweight="bold", color=fs.INK, ha="left", va="center",
+                    arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.4, shrinkB=9, shrinkA=2))
         data[g] = dict(snr_full_power_db=x.tolist(), false_per_hour=y.tolist(), false_per_hour_waits_1_ns=y1.tolist(), need_db=need, need_waits_1_ns_db=waits, design_db=DESIGN[g])
     ax.set_yscale("log")
     ax.set_xlim(27, 40)
@@ -49,7 +50,7 @@ def snr():
     fs.refline(ax, 1, "one an hour")
     ax.text(31.9, 1e-6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="right", va="center")
     ax.text(36.2, 1e7, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
-    fs.footer(fig, "Each band: from logic that waits 1 ns for the signal to settle (left edge) to logic that does not wait (right edge).")
+    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10 ns. Right edge: no wait, and 9 ns.")
     ax.set_xlabel("signal to noise at full transmit power, in 200 MHz (dB)")
     ax.set_ylabel("false messages an hour")
     keep("t1_snr_needed", data)
@@ -96,9 +97,9 @@ def legs():
     rows = [("Edge to its threshold", REVA[1], add(1)), ("FPGA, pin to pin", REVA[4], add(5)),
             ("Comparator, into the FPGA", (4.1, 4.7), add(2)), ("Drive to the modulator", REVA[5], add(7)),
             ("RF chains, both ways", (1.6, 1.6), add(0, 8)), ("Copper and connectors", REVA[7], add(3, 4, 6))]
-    fig, ax = fs.chart("Rev A took 20 to 25 ns; this board should take about %.0f" % tot[1],
+    fig, ax = fs.chart("The last board took 20 to 25 ns; this one should take %.0f" % tot[1],
                        "Receive jack to transmit jack, leg by leg", "estimated", rect=(0.255, 0.155, 0.70, 0.62))
-    fs.legend_row(fig, [(fs.ORANGE, "rev A: total measured, most legs modelled", "box"),
+    fs.legend_row(fig, [(fs.ORANGE, "the last board: total measured, most legs modelled", "box"),
                         (fs.BLUE, "this board: %.1f ns, range %.0f to %.0f" % (tot[1], tot[0], tot[2]), "box")], y=0.82)
     h = 0.36
     data = []
@@ -118,43 +119,52 @@ def legs():
     ax.set_xlim(0, 11)
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
-    fs.footer(fig, "Not counted: a settling delay of 1 to 1.6 ns, if the logic uses one.")
+    fs.footer(fig, "Not counted: the settling delay of 1 to 1.6 ns that the finer grid needs. With it, about 10 ns. sim/concept/latency.py")
     fs.save(fig, "t1_latency_legs")
 
 
 def position():
+    """The stretch the prover could be anywhere in: c times the turnaround. Drawn to scale, on a link of 1 km and on its middle 20 m."""
+    from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
     d = load("position")
-    fig, ax = fs.chart("10 ns of electronics leaves 3 m of doubt, at any distance",
-                       "The stretch the prover could be anywhere in, as a share of the distance between verifiers", "computed",
-                       rect=(0.085, 0.17, 0.68, 0.655))
-    names = (("a software radio in an FPGA", "clocked software radio,\n1.7 µs (published): 516 m", fs.AQUA),
-             ("rev A", "rev A, 20 to 25 ns\n(measured): 6 to 7.5 m", fs.ORANGE),
-             ("this board", "this board, 10 ns\n(estimated): 3 m", fs.BLUE))
-    for (n, lab, col), dy in zip(names, (0, 16, -14)):
-        r = [q for q in d["rows"] if q["prover"] == n]
-        x = np.array([q["L_km"] for q in r])
-        lo, hi = (100 * np.array([q["share"][k] for q in r]) for k in (0, 1))
-        if n.startswith("a soft"):                                      # the corner where it reaches the whole distance
-            x = np.r_[x[0], 0.51564, x[1:]]
-            lo = hi = np.r_[100, 100, hi[1:]]
-        ax.fill_between(x, lo, hi, color=col, alpha=0.3, lw=0)
-        ax.plot(x, np.sqrt(lo * hi), color=col)
-        keepk = np.isin(x, [0.3, 1, 3, 10])
-        ax.plot(x[keepk], np.sqrt(lo * hi)[keepk], "o", color=col, clip_on=False, zorder=5)
-        fs.end_label(ax, x[-1], np.sqrt(lo * hi)[-1], lab, dx=14, dy=dy, size=fs.T_BODY)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(0.27, 10)
-    ax.set_ylim(0.009, 200)
-    ax.set_xticks([0.3, 1, 3, 10])
-    ax.set_xticklabels(["0.3 km", "1 km", "3 km", "10 km"])
-    ax.set_yticks([0.1, 1, 10, 100])
-    ax.set_yticklabels(["0.1 %", "1 %", "10 %", "100 %"])
-    ax.minorticks_off()
-    ax.set_xlabel("distance between the two verifiers")
-    ax.set_ylabel("share of that distance")
+    c_ = 0.299792458                                                      # metres a nanosecond
+    soft, a_lo, a_hi, new = 1720.0, 20.4, 25.0, 10.0                      # nanoseconds: arXiv:2404.09660; rev A's bench; this board with its settling delay
+    assert abs(c_ * soft - 515.6) < 0.2 and abs(c_ * a_hi - 7.49) < 0.01 and abs(c_ * new - 3.0) < 0.003
+    fig, ax = fs.canvas("10 ns of electronics leaves 3 m of doubt, at any distance", "Where could the prover be? The stretch light crosses while the electronics work, drawn to scale.", "computed")
+    x0, x1 = 56.0, 152.0
+    xm = (x0 + x1) / 2
+    rows = [("a clocked software radio", "1.72 µs (published)", soft, soft, fs.AQUA, "516 m"), ("this card's predecessor", "20 to 25 ns (measured)", a_lo, a_hi, fs.ORANGE, "6 to 7.5 m"),
+            ("this card", "9 to 10 ns (estimated)", 8.9, new, fs.BLUE, "3 m")]
+    fs.text(ax, xm, 74.6, "verifiers 1 km apart", size=fs.T_SMALL, weight="bold")
+    k = (x1 - x0) / 1000.0
+    for (name, sub, lo, hi, col, m), y in zip(rows, (66.5, 57.5, 48.5)):
+        fs.text(ax, 7.0, y + 1.6, name, size=fs.T_BODY, weight="bold", ha="left"), fs.text(ax, 7.0, y - 2.6, sub, size=fs.T_MIN, color=fs.INK2, ha="left")
+        ax.plot([x0, x1], [y, y], color=fs.AXIS, lw=2.0, zorder=1)
+        for x in (x0, x1):
+            ax.plot([x], [y], "s", ms=10, color=fs.INK, zorder=4)
+        w = max(k * c_ * hi, 0.35)
+        ax.add_patch(Rectangle((xm - w / 2, y - 2.6), w, 5.2, fc=col, ec="none", zorder=3))
+        fs.text(ax, xm + max(w / 2, 0.4) + 1.6, y + 3.0, m, size=fs.T_BODY, weight="bold", ha="left")
+    # the middle, enlarged
+    kk = (x1 - x0) / 20.0
+    ax.plot([xm - 0.4, x0], [45.0, 39.5], color=fs.GRID, lw=1.6, zorder=1), ax.plot([xm + 0.4, x1], [45.0, 39.5], color=fs.GRID, lw=1.6, zorder=1)
+    ax.add_patch(Rectangle((x0, 12.0), x1 - x0, 27.5, fc=fs.PANEL, ec="none", zorder=0))
+    fs.text(ax, 7.0, 36.5, "the middle 20 m,", size=fs.T_SMALL, weight="bold", ha="left"), fs.text(ax, 7.0, 32.4, "enlarged 50 times", size=fs.T_SMALL, weight="bold", ha="left")
+    for (name, sub, lo, hi, col, m), y, h in ((rows[1], 28.5, 6.0), (rows[2], 21.0, 6.0)):
+        w, wl = kk * c_ * hi, kk * c_ * lo
+        ax.add_patch(Rectangle((xm - w / 2, y - h / 2), w, h, fc=col, ec="none", alpha=0.45, zorder=2)), ax.add_patch(Rectangle((xm - wl / 2, y - h / 2), wl, h, fc=col, ec="none", zorder=3))
+        fs.text(ax, xm + w / 2 + 2.0, y, m, size=fs.T_BODY, weight="bold", ha="left")
+    # a person, 1.75 m, and a scale
+    px, py, u = x0 + 9.0, 15.5, kk * 1.75
+    ax.add_patch(Circle((px, py + 0.90 * u), 0.10 * u, fc=fs.INK2, ec="none", zorder=4))
+    ax.add_patch(FancyBboxPatch((px - 0.10 * u, py + 0.40 * u), 0.20 * u, 0.34 * u, boxstyle="round,pad=0.12,rounding_size=0.5", fc=fs.INK2, ec="none", zorder=4))
+    for s_ in (-1, 1):
+        ax.plot([px + s_ * 0.05 * u] * 2, [py + 0.42 * u, py], color=fs.INK2, lw=5, solid_capstyle="round", zorder=4)
+    fs.text(ax, px + 3.0, py + 4.0, "a person", size=fs.T_MIN, color=fs.INK2, ha="left")
+    ax.annotate("", (x1 - 3.0 - kk * 5, 15.0), (x1 - 3.0, 15.0), arrowprops=dict(arrowstyle="<->", color=fs.INK2, lw=1.5, shrinkA=0, shrinkB=0))
+    fs.text(ax, x1 - 3.0 - kk * 2.5, 17.2, "5 m", size=fs.T_MIN, color=fs.INK2)
     keep("t1_position_slack", d)
-    fs.footer(fig, "Region = c × turnaround, the radio's share only. Software radio: arXiv:2404.09660.")
+    fs.footer(fig, "The stretch is the speed of light times the turnaround; the radio's share only. Software radio: arXiv:2404.09660.")
     fs.save(fig, "t1_position_slack")
 
 
