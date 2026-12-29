@@ -716,7 +716,7 @@ struct Board {
         if (tx_on) for (int k : {0, 2}) if (std::fabs((bb[k] + bb[k + 1]) / 2 - 0.5) > 0.09) note("the modulator's bias is not 0.5 V");
         double a = std::abs(tx_iq); bool pa = V(n_pa) > 7.5; int v1 = has("U780") && in(n_v1, 3.3), v2 = has("U780") && in(n_v2, 3.3);
         tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
-        tx_det = v1 && !v2 ? tx_dbm - 29 + tap("TX_OUT", "TX_TAP") : -100;      // 22 to 32 dB, the same script
+        tx_det = v1 && !v2 ? tx_dbm - 29 + tap("TX_OUT", "TX_TAP") : -100;      // 23 to 33 dB, the same script
         st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");
         bool j[2][2]; int nj = 0;                             // U1680 before R801: the self-test line or the tone; U1683 behind the tone's pad: to U1680 or to the ANT jack
@@ -731,7 +731,7 @@ struct Board {
         bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1;        // the modulator may stay on in a receive slot, its baseband at zero (TX_ENABLE high, TX_ON low); the switch's closed port bears 24 dBm at 105 C
         if (tone_ant && tr_tx == 0 && tr_cable > 1) tone_hz = comb;      // in at the ANT jack, through the switch at receive and the cable from its RX jack to RX IN: 1 kohm into the line, as at R801
         monitor();
-        double st_lvl = st_path ? tx_dbm - 50 + st_loss : -200;      // the tap, the two switches and R801 into the receiver's input: 41 to 54 dB, computed on the copper as laid (sim/aslaid/selftest_path.py)
+        double st_lvl = st_path ? tx_dbm - 50 + st_loss : -200;      // the tap, the two switches and R801 into the receiver's input: 44 to 58 dB, computed on the copper as laid (sim/aslaid/selftest_path.py); st_loss moves it, dB
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 11.5 + tap("RX_G_PAD", "RXDET_TAP") + g_rx - (arx ? arx->db : 0) : -100;      // the line at its tap stands 37.4 dB over the jack, the detector 26 dB under the line
         if (V(net("5V0_RX")) > 4 && (!arx || arx->db < 10)) rx_det = std::max(rx_det, howl_dbm);      // the two amplifiers oscillating through their shared supply: only with little attenuation between them
         amp = f_lo > 0 && V(net("5V0_RX")) > 4 && V(net("5V0_A")) > 4 ? std::pow(10, (rx_dbm + 38 + g_rx + carrier(0) - (arx ? arx->db : 0) - pad_loss - 2) / 20) * 0.28 : 0;    // volts at a leg of the demodulator, about its middle

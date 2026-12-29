@@ -21,13 +21,16 @@ figure 37 read by eye (0.2 dB). The signal to noise of one axis is P / (k T F B)
 
 | | 5.25 GHz | 5.75 GHz | 5.8 GHz |
 |---|---|---|---|
-| noise figure at 0 dB of attenuation, typical (computed) | 2.20 dB | 2.27 | 2.27 |
-| the same, first amplifiers at 1.9 dB, demodulator at 85 °C | 2.67 | 2.72 | 2.72 |
-| 3 dB reached at an attenuation of | 9.0 dB | 8.2 | 8.3 |
-| at 20 dB / 31.75 dB of attenuation | 8.1 / 18.7 | 8.5 / 19.2 | 8.5 / 19.2 |
+| noise figure at 0 dB of attenuation, typical (computed) | 1.99 dB | 2.05 | 2.04 |
+| the same, first amplifiers at 1.9 dB, demodulator at 85 °C | 2.46 | 2.50 | 2.50 |
+| 3 dB reached at an attenuation of | 10.3 dB | 10.0 | 10.0 |
+| at 20 dB / 31.75 dB of attenuation | 7.6 / 18.1 | 7.7 / 18.3 | 7.7 / 18.3 |
 
-* "3 dB noise figure" (`docs/ROOF_AND_LAB.md:124`, `README.md:90`): **holds up to 8 dB of attenuation.** The copper, the
-  bias tee and the tap ahead of the first amplifier cost 0.7 dB. There is no ESD diode on this line in the model.
+(2.2 to 2.3 dB, and 3 dB up to 8 dB of attenuation, until the antenna jack was matched on 2026-12-29: DESIGN_NOTES 19.23. All levels in this file
+are after it; the windows' table too.)
+
+* "3 dB noise figure" (`docs/ROOF_AND_LAB.md:124`, `README.md:90`): **holds up to 10 dB of attenuation.** The copper, the
+  bias tee and the tap ahead of the first amplifier cost 0.5 dB. There is no ESD diode on this line in the model.
 * "200 MHz arm": **no.** With the documents' two poles (390 and 320 MHz) the noise bandwidth is 276 MHz (computed). That is 1.4 dB more noise.
   (Late on 2026-12-28 the amplifier was modelled from its sheet, `sim/baseband.py`: 493 MHz with nothing across its feedback resistors, 336 MHz with
   the 0.5 pF now fitted: 0.9 dB more than this note's figures, which keep the 276 MHz.)
@@ -39,11 +42,11 @@ figure 37 read by eye (0.2 dB). The signal to noise of one axis is P / (k T F B)
 
 Compression by Rapp's curve through each data sheet's 1 dB point. How far an amplifier goes past it is a **guess**, run at 1.0 and 2.2 dB.
 
-* **-20 dBm at 0 dB gives +12 dBm at the demodulator** (`README.md:101`, `docs/DESIGN_NOTES.md:2742`): confirmed, +11.7 to
-  +12.6 dBm over 5 to 6 GHz. It is safe for the demodulator (+15). It is not a *working* level: the demodulator's 1 dB point is +8.3 dBm.
-* **At that level the comparators' inputs pass their rating.** An arm's leg reaches about 3.9 V; the TLV3801 allows
+* **-20 dBm at 0 dB gives +12 dBm at the demodulator** (`README.md:101`, `docs/DESIGN_NOTES.md:2742`): now +12.3 to +12.9
+  over 5 to 6 GHz. It is safe for the demodulator (+15). It is not a *working* level: the demodulator's 1 dB point is +8.3 dBm.
+* **At that level the comparators' inputs pass their rating.** An arm's leg reaches about 4.0 V; the TLV3801 allows
   3.6 V (its supply + 0.3 V) and 10 mA. Through 22 ohm that is up to 11 mA (computed; the clamp's own drop is unknown).
-  A leg passes 3.6 V at -25 dBm at the jack with 0 dB of attenuation, or -5 dBm with 20 dB. `docs/DESIGN_NOTES.md:1693`
+  A leg passes 3.6 V at -26 dBm at the jack with 0 dB of attenuation, or -6 dBm with 20 dB. `docs/DESIGN_NOTES.md:1693`
   looked at the unpowered case only.
 * **+16 dBm with 20 dB** (`README.md:101`): the demodulator gets +12.6 to +14.1 dBm, and up to +15.1 with the
   attenuator at its tolerance (1.45 dB short, data sheet). `docs/DESIGN_NOTES.md:2544` says no level can do it: there is no
@@ -51,15 +54,15 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
 * **"Works from -75 to -15 dBm"** (`docs/ROOF_AND_LAB.md:140`, `docs/DESIGN_NOTES.md:543`, `PLAN.md:350`): the top holds; **the
   bottom does not.** With the budget's own 30 dB the weakest peak is -57 dBm for the 3 x 3 and -53 dBm for the 5 x 5; with the 32.1 and 36.2 dB the concept study found (`sim/concept/`), -57 and -52 dBm, which is what the documents now say. (This line said -55 and -51 for some hours on 2026-12-28. Those levels stood 32.1 and 36.2 dB over the noise in the arm's 276 MHz; but the two needs are counted against the noise in the budget's 200 MHz, `sim/concept/model.py`, and already allow for the arm's width: 1.4 dB twice.) An idle of -75 dBm
   is 4 mV on a leg, 0.4 of a step of the ADC's eight bits. The attenuator has 31.75 dB, so it cannot hold the idle within 1 dB over 60 dB either.
-* First to compress, on a peak at 5.8 GHz: the demodulator up to about 24 dB of attenuation (-23.7 dBm at 0 dB, -3.8 at 20 dB),
-  then the first amplifier (+0.6 dBm). The comparators' input range (1.5 to 3.3 V) ends 4 dB before the demodulator compresses.
-* A full-size grid needs a peak of -27 dBm at the jack. Below that the grid shrinks with the signal.
+* First to compress, on a peak at 5.8 GHz: the demodulator up to about 24 dB of attenuation (-24.7 dBm at 0 dB, -4.7 at 20 dB),
+  then the first amplifier (-0.3 dBm). The comparators' input range (1.5 to 3.3 V) ends 4 dB before the demodulator compresses.
+* A full-size grid needs a peak of -28 dBm (3 x 3) or -27 dBm (5 x 5) at the jack. Below that the grid shrinks with the signal.
 
 ## 3. Baseband
 
 * Gain 1.81 from the demodulator's pins, 1.63 from behind its 25 ohm; ±0.013 (one sd). -3 dB at 256 to 306 MHz.
   10 to 90 % edge of the baseband alone **1.1 to 1.35 ns** against the estimate of 1 ns and the limit of 4 ns: holds. (With the amplifier from its sheet
-  and the 0.5 pF: 1.05 ns, transmit drive and RF chains included, 17 % of overshoot. `sim/concept/NOTES.md` section 4.)
+  and the 0.5 pF: 1.08 ns, transmit drive and RF chains included, 17 % of overshoot. `sim/concept/NOTES.md` section 4.)
 * Noise on a comparator's leg at 0 dB: 1.0 to 1.1 mV rms (276 MHz).
 * **Where a window's edge lies**, 200 000 boards, the farthest edge, 99 % of boards, as a part of one step:
 
@@ -67,11 +70,11 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
 |---|---|---|---|---|---|---|
 | full size | 3 x 3 | 450 mV | 0.14 | 0.14 | 0.00 | 0.01 |
 | full size | 5 x 5 | 300 mV | 0.22 | 0.21 | 0.01 | 0.02 |
-| -36 dBm (500 m) | 3 x 3 | 158 mV | 0.35 | 0.34 | 0.01 | 0.03 |
-| -36 dBm (500 m) | 5 x 5 | 98 mV | 0.56 | 0.55 | 0.03 | 0.05 |
-| -42 dBm (1 km) | 3 x 3 | 79 mV | 0.67 | 0.66 | 0.02 | 0.06 |
-| -42 dBm (1 km) | 5 x 5 | 49 mV | 1.09 | 1.06 | 0.05 | 0.11 |
-| -50.3 dBm (2.6 km) | 3 x 3 | 30 mV | 1.74 | 1.69 | 0.05 | 0.15 |
+| -36 dBm (500 m) | 3 x 3 | 177 mV | 0.31 | 0.30 | 0.01 | 0.03 |
+| -36 dBm (500 m) | 5 x 5 | 110 mV | 0.50 | 0.49 | 0.02 | 0.05 |
+| -42 dBm (1 km) | 3 x 3 | 89 mV | 0.60 | 0.58 | 0.02 | 0.05 |
+| -42 dBm (1 km) | 5 x 5 | 55 mV | 0.96 | 0.94 | 0.05 | 0.09 |
+| -50.3 dBm (2.6 km) | 3 x 3 | 34 mV | 1.54 | 1.50 | 0.04 | 0.14 |
 
 * **The calibration the documents describe does not do it.** They read the arms' offsets with the ADC, carrier off, and subtract
   (`docs/REVA_ROWS.md:31`), and set thresholds from the ADC's idle and step (`docs/TIME_TRANSFER.md:174`, `:398`). The windows sit on one leg each.

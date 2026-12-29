@@ -42,7 +42,7 @@ within 5 % from 1e6 to 3e8 events a second (3864 counted at the lowest). The one
 Gaussian tail: spurs and bursts are not in it. Echoes and interference: section 5.
 
 **Decision rule.** The documents have two and leave the choice open:
-* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9.3 ns are for this one.
+* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9.4 ns are for this one.
 * *strobe*: PLAN.md section 5 and `NEXT_BOARD_PLAN.md` 4.3: the first comparator starts a delay of "a nanosecond or two",
   then the table is let through. FASTPATH_TIMING.md ("Not done") says its delay comes on top. Its value is set nowhere.
 
@@ -80,18 +80,18 @@ the message does, which only the Monte Carlo has.
 
 | leg | low | typical | high | source | documents |
 |---|---|---|---|---|---|
-| receive RF | 0.86 | 0.86 | 1.3 | simulated: phase slope of `sim/aslaid` (makers' S-parameters, routed copper) | 1.3, est |
-| edge to its threshold | 1.03 | 1.13 | 2.19 | simulated (`sim/baseband.py`): ADL5380 390 MHz (sheet), THS4541 as a loop fitted to its sheet, 0.5 pF across its 402 ohm, 22 ohm into the comparators' copper; low: without the 0.5 pF; high: twice as slow | about 1 |
+| receive RF | 0.89 | 0.89 | 1.3 | simulated: phase slope of `sim/aslaid` (makers' S-parameters, routed copper) | 1.3, est |
+| edge to its threshold | 1.03 | 1.14 | 2.20 | simulated (`sim/baseband.py`): ADL5380 390 MHz (sheet), THS4541 as a loop fitted to its sheet, 0.5 pF across its 402 ohm, 22 ohm into the comparators' copper; low: without the 0.5 pF; high: twice as slow | about 1 |
 | comparator | 0.21 | 0.23 | 0.25 | TLV3801 sheet 6.5, figure 6-15 | 0.23 |
 | copper to the connector | 0.92 | 0.92 | 0.92 | `hardware/checks/fastpath_lengths.json` | in 1.7 |
 | connector and carrier's traces, both ways | 0.2 | 0.6 | 1.2 | **guess** | 0.3 one way, none on the other |
 | FPGA | 1.7 | 3.2 | 4.6 | Vivado fast corner; its slow corner times 0.72, **measured on a ZU9EG**; slow corner | 3.0 to 3.4 |
 | copper to the modulator | 0.93 | 0.93 | 0.93 | as above | in 1.7 |
 | drive and modulator baseband | 0.36 | 0.36 | 0.51 | simulated (`sim/baseband.py`): the drive's lines and 71 ohm into the modulator's pin, 3.9 pF; ADL5375 750 MHz (sheet) | 0.3 |
-| transmit RF | 0.9 | 1.09 | 1.2 | simulated, as receive | 0.9 |
-| **total** | **7.1** | **9.3** | **13.1** | | **9.3, 10.5 with a strobe** |
+| transmit RF | 0.9 | 1.10 | 1.2 | simulated, as receive | 0.9 |
+| **total** | **7.1** | **9.4** | **13.1** | | **9.4, 10.5 with a strobe** |
 
-* **It was 8.9 ns until the FPGA was measured on 2026-12-29, and 8.6 ns (6.7 to 12.3) until the evening of 2026-12-28.** The plain poles left out the amplifier's own input capacitance, the 71 ohm in front of the
+* **It was 9.3 ns until the antenna jacks were matched on 2026-12-29** (C1350, C1300, L811: 0.05 ns, 9.32 to 9.37). **It was 8.9 ns until the FPGA was measured on 2026-12-29, and 8.6 ns (6.7 to 12.3) until the evening of 2026-12-28.** The plain poles left out the amplifier's own input capacitance, the 71 ohm in front of the
   modulator's pin and the comparators' copper: 0.31 ns. The 0.5 pF that halves the overshoot costs 0.10 ns. The RF legs came out 0.04 ns shorter.
 * **The whole in the time domain:** 8.4 to 8.9 ns with the decision logic taken as a constant 3.0 to 3.4 ns; the guess for connector and carrier
   brings it to 9.0 to 9.5. A 1 ns strobe: about 10.5. A 5 x 5 grid: up to 0.3 more, and a strobe of 1 ns or more from the first comparator.
@@ -100,7 +100,7 @@ the message does, which only the Monte Carlo has.
   the ratio was rev A's 0.6 to 0.67, from another family, and the leg 2.6 to 3.0.
 * **Comparator overdrive.** 5 ps from 20 to 100 mV, 15 ps from 10 mV to 1 V (sheet 6.5). The settled level is about 150 mV
   past the threshold on one leg. Not a concern. No maximum delay is given in the sheet.
-* **Edge.** 1.05 ns, 10 to 90 %, at the comparators (simulated), against the required 4 ns; 2.2 ns with every stray capacitance five times what it is taken to be.
+* **Edge.** 1.08 ns, 10 to 90 %, at the comparators (simulated), against the required 4 ns; 2.2 ns with every stray capacitance five times what it is taken to be.
   THS4541's slew limit (1500 V/us) is about twice what the 5 x 5's two-step move asks.
 * **Weakest assumption:** the carrier's traces, then the edge, then the spread between chips (the FPGA's corners are -1.5, +1.4 ns from the measured one). Rev A's edge was 4 to 7 ns slower than its model;
   section 4 gives the reason, and this board has nothing like it. It is computed and not measured, so the edge is still the first thing to measure.
@@ -168,22 +168,28 @@ about 0.4 ns, at its worst phase:
 
 | the copy against the direct wave | -30 dB | -25 | -20 | -17 | -15 |
 |---|---|---|---|---|---|
-| eats of the half step (0.50), 3 x 3 grid | 0.23 | 0.27 | 0.35 | 0.43 | **0.51** |
-| 5 x 5 | 0.39 | 0.46 | **0.61** | 0.76 | 0.90 |
-| without any echo (the chain's own ringing) | 0.18, 0.29 | | | | |
+| eats of the half step (0.50), 3 x 3 grid | 0.21 | 0.25 | 0.33 | 0.41 | 0.48 |
+| 5 x 5 | 0.34 | 0.41 | **0.55** | **0.70** | **0.85** |
+| without any echo (the chain's own ringing) | 0.15, 0.24 | | | | |
 
-So with the thresholds set on the idle the 3 x 3 grid stands a copy of about -15 dB and the 5 x 5 one of about -24. **Two cures, and with both far more is allowed:**
+So with the thresholds set on the idle the 3 x 3 grid stands a copy of about -15 dB and the 5 x 5 one of about -22. **Two cures, and with both far more is allowed:**
 
 * **Set the loop's angle and the thresholds on messages as they arrive**, not on the idle alone. That takes away the wrong size and angle. The thresholds can be set so today (DACs, 1.2 mV a step). The angle cannot: `gateware/bringup/rtl/carrier_loop.v` holds the samples' mean at zero and has no other angle to hold. A core that carries messages needs one register for it, subtracted from `err`, and must take the angle from the idle's samples alone.
 * **Keep silent after an answer until the copies are over** (`gateware/fastpath/quiet.v`: a clock beside the path that can end an answer and never delays one).
 
 | 200 random rooms, 8 m of link, idle at 38 dB | strongest echo (median) | carry the 3 x 3 / 5 x 5 grid | with both cures |
 |---|---|---|---|
-| horns, 15 dBi | -13 dB | 44 % / 16 % | all / all |
-| dishes, 24 dBi | -27 dB | all / 66 % | all / all |
+| horns, 15 dBi | -13 dB | 44 % / 18 % | all / all |
+| dishes, 24 dBi | -27 dB | all / 80 % | all / all |
 
 The cures are simulated in gates too, with noise and a copy of -8 dB (`gateware/fastpath/settle_check.py`): 48 of 256 messages showed another pattern and were answered
 twice without `quiet.v`, none with it. **The price:** no message may come until the copies are over, about 0.1 us here.
+
+(All with the chain as it is since the antenna jacks were matched, DESIGN_NOTES 19.23. Before, it rang a little more by itself: 0.18 and 0.29, -24 dB for the 5 x 5, 16 % and 66 % of the rooms.)
+
+**The antenna's own cable makes a copy too** (`cable_echo.py`). What comes down the cable is returned a little by the card, by the antenna once more, and arrives a round trip late; the sending end makes
+another. With 14 dB of return loss at the antennas, 1 m of LMR-400 and both ends in step at 5.8 GHz they came to -16.5 dB with 100 pF at the jacks and come to -19.2 dB with 1.5 pF: the 3 x 3 grid has room (0.34 of its half step), the 5 x 5 not
+(0.58). 10 m of cable make it -25.5 dB, 20 m -32.5. Both cures leave 0.57 and 0.51 of the half step free whatever the cable. The card's return is the whole board as laid; the antenna's is a guess from data sheets of its kind.
 
 **On a roof the height matters.** The open ground (or roof) between the dishes sends a copy back, and a 24 dBi dish does not tell it from the direct wave.
 

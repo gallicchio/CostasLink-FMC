@@ -1,55 +1,37 @@
 {
  "what": "sim/aslaid/rail_loop.py; computed, nothing measured",
  "as_built": {
-  "C810": "10p",
-  "C830": "10p",
+  "C810": "1n",
+  "C830": "1n",
   "_5V_Minus45DegC": {
-   "mu": 0.28,
-   "MHz": 778,
-   "under_1_MHz": [
-    758,
-    915
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   },
   "_5V_Plus25DegC": {
-   "mu": -0.0,
-   "MHz": 778,
-   "under_1_MHz": [
-    758,
-    912
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   },
   "_5V_Plus85DegC": {
-   "mu": -0.129,
-   "MHz": 778,
-   "under_1_MHz": [
-    758,
-    912
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   },
   "_6V_Minus45DegC": {
-   "mu": 0.2,
-   "MHz": 778,
-   "under_1_MHz": [
-    754,
-    918
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   },
   "_6V_Plus25DegC": {
-   "mu": -0.064,
-   "MHz": 778,
-   "under_1_MHz": [
-    754,
-    915
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   },
   "_6V_Plus85DegC": {
-   "mu": -0.224,
-   "MHz": 778,
-   "under_1_MHz": [
-    754,
-    915
-   ]
+   "mu": 1.002,
+   "MHz": 100,
+   "under_1_MHz": null
   }
  },
  "study": {

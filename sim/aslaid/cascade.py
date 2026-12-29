@@ -212,7 +212,7 @@ def rx_reference(lines=True):
     L = [path_mm(a, b) if lines else 0.0 for a, b in PATHS["rx"]]
     jack(c, "RXANT", "A")
     run_line(c, "A", "A0", L[0])
-    ladder(c, "A0", "A1", [("series", K.ours("C1350")), ("shunt", K.vz("L_LN_IN"))])
+    ladder(c, "A0", "A1", [("series", K.vz("C_BLOCK")), ("shunt", K.vz("L_LN_IN"))])
     c.block(("A1", "B"), LN)
     run_line(c, "B", "B0", L[1])
     ladder(c, "B0", "B1", [("shunt", K.vz("L_LN_OUT")), ("series", K.vz("C_BLOCK"))])
@@ -301,7 +301,7 @@ def tx_reference(lines=True):
                            ("shunt", K.vz("C_MP_SH"))])
     c.block(("C0", "C1"), MP)
     ladder(c, "C1", "D0", [("shunt", K.vz("L_MP_OUT")), ("shunt", K.vz("C_MP_SH")), ("series", K.vz("C_BLOCK")),
-                           ("series", K.ours("C1300"))])
+                           ("series", K.vz("C_BLOCK"))])
     run_line(c, "D0", "D1", L[3])
     jack(c, "TXANT", "D1")
     return c

@@ -5,7 +5,7 @@
    "flight_us": 0.0266851,
    "path_db": 36.7128,
    "snr200_db": 60.2769,
-   "mark_ps": 1.99484,
+   "mark_ps": 2.04745,
    "guard_us_muted": 0.296685,
    "guard_us_not_muted": 0.246685
   },
@@ -13,7 +13,7 @@
    "flight_us": 1.00069,
    "path_db": 50.1934,
    "snr200_db": 46.7963,
-   "mark_ps": 5.08337,
+   "mark_ps": 5.2074,
    "guard_us_muted": 1.27069,
    "guard_us_not_muted": 1.22069
   },
@@ -21,7 +21,7 @@
    "flight_us": 3.33564,
    "path_db": 60.651,
    "snr200_db": 36.3387,
-   "mark_ps": 16.3693,
+   "mark_ps": 16.6659,
    "guard_us_muted": 3.60564,
    "guard_us_not_muted": 3.55564
   },
@@ -29,7 +29,7 @@
    "flight_us": 10.0069,
    "path_db": 70.1934,
    "snr200_db": 26.7963,
-   "mark_ps": 49.1626,
+   "mark_ps": 50.1989,
    "guard_us_muted": 10.2769,
    "guard_us_not_muted": 10.2269
   }
@@ -41,8 +41,8 @@
    "frame_us": 41.1867,
    "in_use": 0.971186,
    "marks_each_way_per_s": 2427970.0,
-   "marks_ps_1ms": 0.0672778,
-   "marks_ps_1s": 0.00212751,
+   "marks_ps_1ms": 0.0676025,
+   "marks_ps_1s": 0.00213778,
    "turns_ps_per_frame": 0.0012225,
    "carrier_ps_per_frame": 0.120721,
    "carrier_ps_10ms": 0.0408282,
@@ -55,8 +55,8 @@
    "frame_us": 81.1867,
    "in_use": 0.985383,
    "marks_each_way_per_s": 2463460.0,
-   "marks_ps_1ms": 0.0667914,
-   "marks_ps_1s": 0.00211213,
+   "marks_ps_1ms": 0.0671137,
+   "marks_ps_1s": 0.00212232,
    "turns_ps_per_frame": 0.0006544,
    "carrier_ps_per_frame": 0.0845417,
    "carrier_ps_10ms": 0.0407201,
@@ -69,8 +69,8 @@
    "frame_us": 201.187,
    "in_use": 0.994101,
    "marks_each_way_per_s": 2485250.0,
-   "marks_ps_1ms": 0.0664979,
-   "marks_ps_1s": 0.00210285,
+   "marks_ps_1ms": 0.0668188,
+   "marks_ps_1s": 0.002113,
    "turns_ps_per_frame": 0.000275311,
    "carrier_ps_per_frame": 0.0606894,
    "carrier_ps_10ms": 0.0410053,
@@ -83,8 +83,8 @@
    "frame_us": 401.187,
    "in_use": 0.997042,
    "marks_each_way_per_s": 2492600.0,
-   "marks_ps_1ms": 0.0663997,
-   "marks_ps_1s": 0.00209974,
+   "marks_ps_1ms": 0.0667202,
+   "marks_ps_1s": 0.00210988,
    "turns_ps_per_frame": 0.000142638,
    "carrier_ps_per_frame": 0.0544677,
    "carrier_ps_10ms": 0.0410308,
@@ -97,8 +97,8 @@
    "frame_us": 801.187,
    "in_use": 0.998519,
    "marks_each_way_per_s": 2496300.0,
-   "marks_ps_1ms": 0.0663506,
-   "marks_ps_1s": 0.00209819,
+   "marks_ps_1ms": 0.0666708,
+   "marks_ps_1s": 0.00210832,
    "turns_ps_per_frame": 7.30804e-05,
    "carrier_ps_per_frame": 0.0518051,
    "carrier_ps_10ms": 0.041389,
@@ -111,8 +111,8 @@
    "frame_us": 2001.19,
    "in_use": 0.999407,
    "marks_each_way_per_s": 2498520.0,
-   "marks_ps_1ms": 0.0663211,
-   "marks_ps_1s": 0.00209726,
+   "marks_ps_1ms": 0.0666412,
+   "marks_ps_1s": 0.00210738,
    "turns_ps_per_frame": 3.14971e-05,
    "carrier_ps_per_frame": 0.0481807,
    "carrier_ps_10ms": 0.0410318,
@@ -125,8 +125,8 @@
    "frame_us": 4001.19,
    "in_use": 0.999703,
    "marks_each_way_per_s": 2499260.0,
-   "marks_ps_1ms": 0.0663113,
-   "marks_ps_1s": 0.00209695,
+   "marks_ps_1ms": 0.0666313,
+   "marks_ps_1s": 0.00210707,
    "turns_ps_per_frame": 1.73401e-05,
    "carrier_ps_per_frame": 0.0454552,
    "carrier_ps_10ms": 0.0424309,
@@ -139,8 +139,8 @@
    "frame_us": 45.0828,
    "in_use": 0.887257,
    "marks_each_way_per_s": 2218140.0,
-   "marks_ps_1ms": 0.0994097,
-   "marks_ps_1s": 0.00314361,
+   "marks_ps_1ms": 0.100846,
+   "marks_ps_1s": 0.00318904,
    "turns_ps_per_frame": 0.00479407,
    "carrier_ps_per_frame": 0.120645,
    "carrier_ps_10ms": 0.0412148,
@@ -153,8 +153,8 @@
    "frame_us": 85.0828,
    "in_use": 0.940261,
    "marks_each_way_per_s": 2350650.0,
-   "marks_ps_1ms": 0.0965671,
-   "marks_ps_1s": 0.00305372,
+   "marks_ps_1ms": 0.0979628,
+   "marks_ps_1s": 0.00309785,
    "turns_ps_per_frame": 0.00259691,
    "carrier_ps_per_frame": 0.0848279,
    "carrier_ps_10ms": 0.0409704,
@@ -167,8 +167,8 @@
    "frame_us": 205.083,
    "in_use": 0.975216,
    "marks_each_way_per_s": 2438040.0,
-   "marks_ps_1ms": 0.0948207,
-   "marks_ps_1s": 0.00299849,
+   "marks_ps_1ms": 0.0961911,
+   "marks_ps_1s": 0.00304183,
    "turns_ps_per_frame": 0.00111817,
    "carrier_ps_per_frame": 0.0609098,
    "carrier_ps_10ms": 0.0410111,
@@ -181,8 +181,8 @@
    "frame_us": 405.083,
    "in_use": 0.987453,
    "marks_each_way_per_s": 2468630.0,
-   "marks_ps_1ms": 0.0942313,
-   "marks_ps_1s": 0.00297986,
+   "marks_ps_1ms": 0.0955932,
+   "marks_ps_1s": 0.00302292,
    "turns_ps_per_frame": 0.000592171,
    "carrier_ps_per_frame": 0.0546561,
    "carrier_ps_10ms": 0.0408935,
@@ -195,8 +195,8 @@
    "frame_us": 805.083,
    "in_use": 0.993687,
    "marks_each_way_per_s": 2484220.0,
-   "marks_ps_1ms": 0.0939353,
-   "marks_ps_1s": 0.00297049,
+   "marks_ps_1ms": 0.0952929,
+   "marks_ps_1s": 0.00301343,
    "turns_ps_per_frame": 0.000303538,
    "carrier_ps_per_frame": 0.0515282,
    "carrier_ps_10ms": 0.0409344,
@@ -209,8 +209,8 @@
    "frame_us": 2005.08,
    "in_use": 0.997465,
    "marks_each_way_per_s": 2493660.0,
-   "marks_ps_1ms": 0.0937572,
-   "marks_ps_1s": 0.00296486,
+   "marks_ps_1ms": 0.0951122,
+   "marks_ps_1s": 0.00300771,
    "turns_ps_per_frame": 0.000130601,
    "carrier_ps_per_frame": 0.0484227,
    "carrier_ps_10ms": 0.0417006,
@@ -223,8 +223,8 @@
    "frame_us": 4005.08,
    "in_use": 0.998731,
    "marks_each_way_per_s": 2496830.0,
-   "marks_ps_1ms": 0.0936978,
-   "marks_ps_1s": 0.00296298,
+   "marks_ps_1ms": 0.0950519,
+   "marks_ps_1s": 0.00300581,
    "turns_ps_per_frame": 7.02488e-05,
    "carrier_ps_per_frame": 0.0457598,
    "carrier_ps_10ms": 0.0425584,
@@ -237,8 +237,8 @@
    "frame_us": 54.4226,
    "in_use": 0.734989,
    "marks_each_way_per_s": 1837470.0,
-   "marks_ps_1ms": 0.278948,
-   "marks_ps_1s": 0.0088211,
+   "marks_ps_1ms": 0.283687,
+   "marks_ps_1s": 0.00897097,
    "turns_ps_per_frame": 0.00981596,
    "carrier_ps_per_frame": 0.121097,
    "carrier_ps_10ms": 0.0418359,
@@ -251,8 +251,8 @@
    "frame_us": 94.4226,
    "in_use": 0.847255,
    "marks_each_way_per_s": 2118140.0,
-   "marks_ps_1ms": 0.25981,
-   "marks_ps_1s": 0.00821592,
+   "marks_ps_1ms": 0.264224,
+   "marks_ps_1s": 0.00835551,
    "turns_ps_per_frame": 0.00559529,
    "carrier_ps_per_frame": 0.0859119,
    "carrier_ps_10ms": 0.0412989,
@@ -265,8 +265,8 @@
    "frame_us": 214.423,
    "in_use": 0.932738,
    "marks_each_way_per_s": 2331840.0,
-   "marks_ps_1ms": 0.247619,
-   "marks_ps_1s": 0.00783039,
+   "marks_ps_1ms": 0.251826,
+   "marks_ps_1s": 0.00796343,
    "turns_ps_per_frame": 0.00254239,
    "carrier_ps_per_frame": 0.0612726,
    "carrier_ps_10ms": 0.0410815,
@@ -279,8 +279,8 @@
    "frame_us": 414.423,
    "in_use": 0.965198,
    "marks_each_way_per_s": 2413000.0,
-   "marks_ps_1ms": 0.243419,
-   "marks_ps_1s": 0.00769759,
+   "marks_ps_1ms": 0.247555,
+   "marks_ps_1s": 0.00782838,
    "turns_ps_per_frame": 0.00135781,
    "carrier_ps_per_frame": 0.0548021,
    "carrier_ps_10ms": 0.040927,
@@ -293,8 +293,8 @@
    "frame_us": 814.423,
    "in_use": 0.982291,
    "marks_each_way_per_s": 2455730.0,
-   "marks_ps_1ms": 0.241292,
-   "marks_ps_1s": 0.00763033,
+   "marks_ps_1ms": 0.245392,
+   "marks_ps_1s": 0.00775997,
    "turns_ps_per_frame": 0.000716545,
    "carrier_ps_per_frame": 0.0516071,
    "carrier_ps_10ms": 0.0409591,
@@ -307,8 +307,8 @@
    "frame_us": 2014.42,
    "in_use": 0.99284,
    "marks_each_way_per_s": 2482100.0,
-   "marks_ps_1ms": 0.240007,
-   "marks_ps_1s": 0.00758968,
+   "marks_ps_1ms": 0.244085,
+   "marks_ps_1s": 0.00771863,
    "turns_ps_per_frame": 0.00032331,
    "carrier_ps_per_frame": 0.0482282,
    "carrier_ps_10ms": 0.0412103,
@@ -321,8 +321,8 @@
    "frame_us": 4014.42,
    "in_use": 0.996407,
    "marks_each_way_per_s": 2491020.0,
-   "marks_ps_1ms": 0.239577,
-   "marks_ps_1s": 0.00757608,
+   "marks_ps_1ms": 0.243647,
+   "marks_ps_1s": 0.0077048,
    "turns_ps_per_frame": 0.000175735,
    "carrier_ps_per_frame": 0.0462183,
    "carrier_ps_10ms": 0.0428113,
@@ -335,8 +335,8 @@
    "frame_us": 81.1077,
    "in_use": 0.493171,
    "marks_each_way_per_s": 1232930.0,
-   "marks_ps_1ms": 0.993715,
-   "marks_ps_1s": 0.031424,
+   "marks_ps_1ms": 1.01451,
+   "marks_ps_1s": 0.0320816,
    "turns_ps_per_frame": 0.0162139,
    "carrier_ps_per_frame": 0.126239,
    "carrier_ps_10ms": 0.0416832,
@@ -349,8 +349,8 @@
    "frame_us": 121.108,
    "in_use": 0.660569,
    "marks_each_way_per_s": 1651420.0,
-   "marks_ps_1ms": 0.858621,
-   "marks_ps_1s": 0.027152,
+   "marks_ps_1ms": 0.876588,
+   "marks_ps_1s": 0.0277202,
    "turns_ps_per_frame": 0.0102045,
    "carrier_ps_per_frame": 0.0888501,
    "carrier_ps_10ms": 0.0412134,
@@ -363,8 +363,8 @@
    "frame_us": 241.108,
    "in_use": 0.829505,
    "marks_each_way_per_s": 2073760.0,
-   "marks_ps_1ms": 0.766216,
-   "marks_ps_1s": 0.0242299,
+   "marks_ps_1ms": 0.78225,
+   "marks_ps_1s": 0.0247369,
    "turns_ps_per_frame": 0.00510769,
    "carrier_ps_per_frame": 0.0619778,
    "carrier_ps_10ms": 0.0411916,
@@ -377,8 +377,8 @@
    "frame_us": 441.108,
    "in_use": 0.906808,
    "marks_each_way_per_s": 2267020.0,
-   "marks_ps_1ms": 0.73283,
-   "marks_ps_1s": 0.0231741,
+   "marks_ps_1ms": 0.748165,
+   "marks_ps_1s": 0.023659,
    "turns_ps_per_frame": 0.00287327,
    "carrier_ps_per_frame": 0.0550456,
    "carrier_ps_10ms": 0.0409898,
@@ -391,8 +391,8 @@
    "frame_us": 841.108,
    "in_use": 0.951127,
    "marks_each_way_per_s": 2377820.0,
-   "marks_ps_1ms": 0.715553,
-   "marks_ps_1s": 0.0226278,
+   "marks_ps_1ms": 0.730526,
+   "marks_ps_1s": 0.0231013,
    "turns_ps_per_frame": 0.00160276,
    "carrier_ps_per_frame": 0.0513774,
    "carrier_ps_10ms": 0.0404887,
@@ -405,8 +405,8 @@
    "frame_us": 2041.11,
    "in_use": 0.97986,
    "marks_each_way_per_s": 2449650.0,
-   "marks_ps_1ms": 0.704983,
-   "marks_ps_1s": 0.0222935,
+   "marks_ps_1ms": 0.719735,
+   "marks_ps_1s": 0.02276,
    "turns_ps_per_frame": 0.000743973,
    "carrier_ps_per_frame": 0.0484821,
    "carrier_ps_10ms": 0.0415462,
@@ -419,8 +419,8 @@
    "frame_us": 4041.11,
    "in_use": 0.989828,
    "marks_each_way_per_s": 2474570.0,
-   "marks_ps_1ms": 0.701425,
-   "marks_ps_1s": 0.022181,
+   "marks_ps_1ms": 0.716102,
+   "marks_ps_1s": 0.0226451,
    "turns_ps_per_frame": 0.000461504,
    "carrier_ps_per_frame": 0.0458857,
    "carrier_ps_10ms": 0.042618,
@@ -590,69 +590,69 @@
   "5.25 GHz": [
    [
     25,
-    60.4321
+    61.5651
    ],
    [
     30,
-    34.0232
+    34.8823
    ],
    [
     35,
-    18.8533
+    19.1865
    ],
    [
     38,
-    13.7369
+    13.9936
    ],
    [
     40,
-    11.431
+    11.6997
    ],
    [
     45,
-    6.12046
+    6.27812
    ],
    [
     50,
-    3.65043
+    3.73067
    ],
    [
     55,
-    1.99484
+    2.04745
    ]
   ],
   "5.75 GHz": [
    [
     25,
-    59.494
+    60.894
    ],
    [
     30,
-    33.754
+    34.7934
    ],
    [
     35,
-    18.5434
+    18.9598
    ],
    [
     38,
-    13.5249
+    13.8157
    ],
    [
     40,
-    11.3213
+    11.6413
    ],
    [
     45,
-    6.0788
+    6.27251
    ],
    [
     50,
-    3.60849
+    3.70097
    ],
    [
     55,
-    1.98212
+    2.04126
    ]
   ]
  },

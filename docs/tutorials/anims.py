@@ -428,7 +428,7 @@ def air(frames=None):
         brk.set_data([a, a, b, b] if show else [], [cy + 9.2, cy + 10.4, cy + 10.4, cy + 9.2] if show else [])
         brt.set_position(((a + b) / 2, cy + 13.0))
         brt.set_visible(show and b - a > 0.8 * hold * v)
-        t_ans = ts + 30.0 * m / v + 9.3 * ns                              # sim/concept/latency.json: the turnaround, typical
+        t_ans = ts + 30.0 * m / v + 9.4 * ns                              # sim/concept/latency.json: the turnaround, typical
         xa_ = x1 - v * (t - t_ans)
         xb = np.linspace(xa_, min(x1, xa_ + 6.0 * m), 300) if t > t_ans else np.array([])
         back.set_data(xb, cy - 13.2 + 2.0 * np.sin(2 * math.pi * (xb - xa_) / lam))
@@ -861,7 +861,7 @@ def race(frames=None):
             (7.7, "A real prover's electronics take time: here 25 ns. Both answers come 25 ns late."),
             (13.6, "The verifiers must allow those 25 ns, and light crosses 7.5 m in them."),
             (15.3, "So an impostor 3.75 m off, with no delay, answers no later. The stretch is the doubt."),
-            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 9.3 ns leave 2.8 m.")]
+            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 9.4 ns leave 2.8 m.")]
     ax.plot([xv1 - 8, xv2 + 8], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
     for x, name in ((xv1, "verifier 1"), (xv2, "verifier 2")):
         ax.plot([x], [ys], "s", ms=15, color=fs.INK, zorder=6)
@@ -1855,7 +1855,7 @@ def firstamp(frames=None):
     tot0, tot20 = 1 + before + first + later0, 1 + before + first + later20
     assert abs(db(tot0) - nf[0]) < 0.02 and abs(db(tot20) - nf[20]) < 0.05, (db(tot0), nf[0], db(tot20), nf[20])
     gain1 = un(g0["U810 out"] - g0["U810 in"])
-    assert 80 < gain1 < 130 and 7.5 < R["cross_3dB"] < 9.0, (gain1, R["cross_3dB"])
+    assert 80 < gain1 < 130 and 9.5 < R["cross_3dB"] < 10.5, (gain1, R["cross_3dB"])
 
     c = Clip("firstamp", "Noise: the first amplifier decides",
              "Each stage adds noise of its own. The more gain stands before a stage, the less its noise counts.", 20.5, "computed", still=11.8)
@@ -1865,7 +1865,7 @@ def firstamp(frames=None):
             (6.4, "The first amplifier adds %.2f, and makes signal and noise about 100 times larger." % first),
             (10.0, "So the noise of every later stage counts for little: %.2f in all. Total %.2f, or %.1f dB." % (later0, tot0, db(tot0))),
             (13.6, "Now turn the attenuator up by 20 dB. The later stages' noise counts 100 times more."),
-            (17.2, "Now %.1f dB. The attenuator is for strong signals; its first 8 dB cost less than 1 dB." % db(tot20))]
+            (17.2, "Now %.1f dB. The attenuator is for strong signals; its first 10 dB cost only 1 dB." % db(tot20))]
     # the chain
     yc, bw, bh = 62.0, 19.0, 10.5
     stages = [("antenna", 19.0, GREY), ("copper\nand parts", 41.0, fs.BLUE), ("first\namplifier", 63.0, fs.ORANGE), ("attenuator", 85.0, fs.AQUA),
@@ -2007,6 +2007,83 @@ def levels(frames=None):
         att.set_text("" if t < 8.0 else "at 0 dB" if t < 14.4 else "turned up by 32 dB")
         both = t >= 18.0
         rng.set_visible(both), rng_txt.set_text("%.0f dB" % span if both else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def cancel(frames=None):
+    """How a match is made: a second small reflection, as tall as the first and upside down, so that nothing goes back. A steady wave, so phasors do: the pad sends
+    back r1 of the wave, the second part r2 from a little further on, and what runs up the cable is their sum. The numbers at the end are the 3D solves of this
+    card's receive front with the parts it had (100 pF, 18 nH) and has (1.5 pF, 2.7 nH), sim/field/chain_check_result.json at 5.8 GHz."""
+    import json
+    sec = json.load(open(os.path.join(ROOT, "sim", "field", "chain_check_result.json")))["sections"]
+    was, now = (100.0 * 10 ** (np.interp(5.8, sec[k]["f_ghz"], sec[k]["field_90"]["s11_db"]) / 10.0) for k in ("rx_100p", "rx"))
+    assert was > 3.0 * now, (was, now)
+    pct = lambda x: ("%.0f" if x >= 3 else "%.1f") % x                     # noqa: E731
+    c = Clip("cancel", "One reflection can cancel another",
+             "A part on a line sends some of the wave back. A second one, chosen well, sends back the opposite.", 30.0, still=17.6)
+    ax = c.ax
+    xa, xb, x1, x2, lam = 40.0, 122.0, 74.0, 90.0, 24.0
+    y0, yr = 60.0, (44.0, 33.5, 21.0)
+    A, B = 4.2, 3.0                                                       # heights on the picture: the wave, and what the pad sends back (the same scale would be 1.1)
+    acts = [(0.0, "A wave comes in from the antenna's cable. At a pad that is too wide, some of it turns back."),
+            (5.0, "A second small part, a little further on, sends some back too. On the way out the two add."),
+            (10.0, "Now choose the second part so that its echo is as tall as the first, but crest on trough."),
+            (15.6, "Together they are nothing. No wave goes back up the cable, and all of it goes on."),
+            (20.2, "On this card the choice was a 1.5 pF capacitor and a 2.7 nH coil, behind the antenna jack."),
+            (25.0, "The coating on a camera lens does this to light: its echo cancels the echo of the glass.")]
+    ax.add_patch(Rectangle((xa, y0 - 1.3), xb - xa, 2.6, fc="#e9c9a0", ec="none", zorder=2))
+    ax.add_patch(Rectangle((x1 - 1.6, y0 - 3.4), 3.2, 6.8, fc="#d9a765", ec="none", zorder=3))
+    second = Rectangle((x2 - 1.6, y0 - 3.4), 3.2, 6.8, fc=fs.VIOLET, ec="none", zorder=3, alpha=0)
+    ax.add_patch(second)
+    label(ax, LEFT, y0, "on the line", ha="left", weight="bold")
+    label(ax, xa - 1.5, y0, "from the\nantenna", size=T_NOTE, ha="right", color=fs.INK2)
+    label(ax, xb + 1.5, y0, "to the\namplifier", size=T_NOTE, ha="left", color=fs.INK2)
+    label(ax, x1, y0 - 6.6, "a pad", size=T_NOTE)
+    sec_txt = label(ax, x2, y0 - 6.6, "", size=T_NOTE)
+    right = label(ax, 112.0, y0 + 7.4, "", size=T_NOTE)
+    names = [label(ax, LEFT, y, "", size=T_LAB, ha="left") for y in yr]
+    ins, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=5)
+    outs = [ax.plot([], [], color=q, lw=3.0, zorder=5)[0] for q in (fs.ORANGE, fs.VIOLET, fs.INK)]
+    base = [ax.plot([xa, x1], [y, y], color=fs.AXIS, lw=1.2, zorder=1, alpha=0)[0] for y in yr]
+    arrows = [ax.annotate("", (xa - 5.0, y), (xa - 0.8, y), arrowprops=dict(arrowstyle="-|>", lw=2.0, color=fs.INK2), alpha=0) for y in yr]
+    big = label(ax, 92.0, 36.0, "", size=40, ha="left", weight="bold")
+    big_t = label(ax, 92.0, 29.5, "", size=T_LAB, ha="left", color=fs.INK2, va="top")
+    c.footer("The echoes are drawn larger than they are. Percentages: 3D field solves of this card's receive input at 5.8 GHz.")
+    xs, xr = np.linspace(xa, xb, 900), np.linspace(xa, x1 - 1.6, 420)
+    k, w = 2 * np.pi / lam, 2 * np.pi / 1.5                               # a crest passes every second and a half
+
+    def draw(t):
+        two = ramp(t, 5.4, 1.2)
+        tune = ramp(t, 10.6, 3.6)
+        lost = 0.22 * (1.0 - tune)                                       # what turned back is missing further on (drawn larger than it is, as the echoes are)
+        past = np.clip((xs - x1 + 1.6) / 3.2, 0.0, 1.0)
+        ins.set_data(xs, y0 + A * (1.0 - lost * past) * np.sin(w * t - k * (xs - xa)))
+        right.set_text("" if t < 2.0 else "some is missing" if tune < 0.05 else "" if tune < 0.98 else "all of it")
+        second.set_alpha(two)
+        sec_txt.set_text("" if t < 5.4 else "a second part, any size" if t < 10.6 else "being chosen" if t < 14.2 else "the right one")
+        sec_txt.set_position((x2 + (6.0 if t < 10.6 and t >= 5.4 else 3.0 if t >= 10.6 else 0.0), y0 - 6.6))
+        ph1 = np.pi * 0.5                                                 # a capacitance to ground sends back a wave a quarter turn late
+        path = lambda xp: w * t - k * (xp - xa) - k * (xp - xr)           # noqa: E731  there, and back to xr
+        e1 = B * np.sin(path(x1) - ph1)
+        want = ph1 + np.pi - 2 * k * (x2 - x1)                            # crest on trough: its own phase makes up for the longer way
+        ph2 = want + (1.0 - tune) * 1.9
+        a2 = B * (0.45 + 0.55 * tune) * two
+        e2 = a2 * np.sin(path(x2) - ph2)
+        on = (ramp(t, 1.2, 1.2), two, ramp(t, 7.2, 1.0))
+        for ln, y, e, o in zip(outs, yr, (e1, e2, e1 + e2), on):
+            ln.set_data(xr, y + e), ln.set_alpha(o)
+        for b, a, o in zip(base, arrows, on):
+            b.set_alpha(o), a.set_alpha(o), a.arrow_patch.set_alpha(o)
+        for n, s, o in zip(names, ("sent back by\nthe pad", "sent back by\nthe second", "both together"), on):
+            n.set_text(s), n.set_alpha(o)
+        if t < 20.4:
+            big.set_text(""), big_t.set_text("")
+        elif t < 22.4:
+            big.set_text(pct(was) + " %"), big_t.set_text("of the power went back from this\ncard's receive input, as first drawn")
+        else:
+            big.set_text(pct(now) + " %"), big_t.set_text("goes back now, with the two\nparts chosen (it was %s %%)" % pct(was))
         c.caption(t, acts)
 
     c.run(draw, frames)
@@ -3167,7 +3244,7 @@ def echo(frames=None):
 
 
 def window(frames=None):
-    """Speed costs bandwidth. A step of rise time tr needs a band of 0.7 / tr round the carrier: 35 ns for a channel of 20 MHz, 1.05 ns for this card's 0.67 GHz (sim/baseband.py: 336 MHz a side).
+    """Speed costs bandwidth. A step of rise time tr needs a band of 0.7 / tr round the carrier: 35 ns for a channel of 20 MHz, 1.08 ns for this card's 0.67 GHz (sim/baseband.py: 336 MHz a side).
     Everyone in that band is heard. Sizes from sim/concept/over_the_air.json: half a step at the comparators is the other wave's peak 6 dB under the idle."""
     c = Clip("window", "The price of speed: an open window",
              "A quick edge is a wide signal. A receiver that is to catch it must let in all that stands beside it.", 30.0, still=22.6)
@@ -3995,7 +4072,7 @@ def wireline(frames=None):
 
 
 CLIPS = [race, qpv, impostors, forms, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
-         steer, stamper, selfcal, comb, dither, sampler, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
+         steer, stamper, selfcal, comb, dither, sampler, turns, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

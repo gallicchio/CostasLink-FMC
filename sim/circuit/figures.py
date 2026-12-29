@@ -29,7 +29,7 @@ def t3_rx_levels():
     names = ["antenna\njack", "first\namplifier", "attenuator", "second\namplifier", "pad and\nbalun", "demodulator", "comparators"]
     # the weakest peak leaves the 3 x 3 grid the 32 dB it needs over the noise (sim/concept/snr_needed.py; this stood at
     # -55 dBm on 2026-12-28: the noise was then taken in the arm's 276 MHz, which the 32.1 dB already allow for, 1.4 dB)
-    WEAK, STRONG = -56.6, -3.0
+    WEAK, STRONG = round(KTB + N["f"]["5.80"]["nf"][0] + 32.1, 1), -3.0
     gd, ga = 5.8, 20 * math.log10(402 / 222.0)
 
     def walk(p, A):
@@ -78,7 +78,7 @@ def t3_noise_figure():
     N = J("rx_noise")
     A = N["attenuation"]
     a, b, w = N["f"]["5.25"]["nf"], N["f"]["5.80"]["nf"], N["f"]["5.80"]["nf_worst"]
-    fig, ax = fs.chart("3 dB of noise figure holds up to 8 dB of attenuation",
+    fig, ax = fs.chart("3 dB of noise figure holds up to 10 dB of attenuation",
                        "Beyond that the attenuator uncovers the noise of the stages behind it.", "computed", rect=(0.085, 0.165, 0.775, 0.625))
     ax.plot(A, w, color=fs.ORANGE, ls=(0, (2, 2)))
     ax.plot(A, a, color=fs.AQUA)
@@ -93,9 +93,9 @@ def t3_noise_figure():
     fs.dot(ax, c, 3.0, fs.BLUE, 11)
     ax.annotate("%.0f dB" % c, (c, 3.0), xytext=(-6, 14), textcoords="offset points", fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, ha="right")
     ax.text(0.5, b[0] - 0.35, "%.1f dB with no attenuation" % b[0], fontsize=fs.T_SMALL, color=fs.INK, va="top")
-    fs.end_label(ax, A[-1], w[-1], "5.8 GHz, worst", dy=4)
+    fs.end_label(ax, A[-1], w[-1], "5.8 GHz, worst", dy=8)
     fs.end_label(ax, A[-1], b[-1], "5.8 GHz", dy=-2)
-    fs.end_label(ax, A[-1], a[-1], "5.25 GHz", dy=-10)
+    fs.end_label(ax, A[-1], a[-1], "5.25 GHz", dy=-24)
     fs.footer(fig, "Friis sum over the chain as laid; typical data-sheet noise at 25 °C, worst case dashed. sim/circuit/rx_noise.py")
     keep("t3_noise_figure", dict(attenuation_dB=A, nf_5p25=a, nf_5p80=b, nf_5p80_worst=w, cross=c))
     return fig
@@ -106,7 +106,7 @@ def t1_window_tolerance():
     M = J("baseband_mc")["mc"]
     lev = "500 m (peak -36 dBm)"
     fig, axs = fs.chart("Every window must be set by its own comparator",
-                        "Not swept, an edge of the 5 x 5 grid can reach a point. Set from its own trip points, it stays put.", "simulated",
+                        "Not swept, an edge of the 5 x 5 grid can come up to a point. Set from its own trip points, it stays put.", "simulated",
                         rect=(0.075, 0.17, 0.89, 0.555), ncols=2, wspace=0.16)
     data = {}
     for ax, g, n in ((axs[0], "3x3", 1), (axs[1], "5x5", 2)):

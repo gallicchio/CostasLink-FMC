@@ -15,7 +15,7 @@ and every check read the same file. Then, in order:
   4. how far each bypass capacitor, each part of a chip's own small net and each switcher's inductor stands from
      the pin it serves (tools/pin_distance.py), and the latency path's copper (tools/fastpath_lengths.py);
      the rails' DC resistance and drop on the filled board (tools/rail_drop.py), and the narrowest place of each heavy net's way (tools/neck_check.py);
-  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py); the receive pair's stability
+  5. the receive and transmit chains whole on the filled, routed copper (sim/aslaid/cascade.py), and stretch by stretch (chains.py); the receive pair's stability
      through the rail it shares (sim/aslaid/rail_loop.py); each reference
      clock's edge at the buffer through its line as routed (sim/clk_edge.py: 0.75 V/ns at every corner).
   5b. the synthesizers' loop filters' neighbours (tools/loop_pickup.py) and the LO's step at each logic edge beside
@@ -195,6 +195,9 @@ def main():
         # the temperatures with the fan the README asks for (2 m/s and more), on the board's own outline (design review
         # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)
         step("temperatures at 2 m/s and more", [EM, "sim/thermal.py", "--pcb", BI.PCB], tail=4)
+        # each stretch between two devices by itself, against its maker's circuit and in 50 ohm; the two antenna jacks' stretches make an echo in the
+        # antenna's cable (2026-12-29: 10 to 13 dB of return at both, seen by no gate, the whole chain's gain within its limit all the same)
+        step("each stretch of the chains, and both antenna jacks matched", [EM, "sim/aslaid/chains.py"], env={"ASLAID_PCB": filled}, tail=4)
         step("chains whole", [EM, "sim/aslaid/cascade.py"], env={"ASLAID_PCB": filled}, tail=16)
         # each amplifier is stable alone; the receive pair shares a rail, and its bias strips as routed are part of a loop (2026-12-29)
         step("the receive pair stable through its shared rail", [EM, "sim/aslaid/rail_loop.py"], env={"ASLAID_PCB": filled}, tail=8)

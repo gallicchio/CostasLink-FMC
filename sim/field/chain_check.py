@@ -10,13 +10,13 @@ J1300), and on one 0402 part on a plain line. Results: sim/field/CHAIN_CHECK.md,
     $PY sim/field/chain_check.py circuit                           the circuit method's side alone
     $PY sim/field/chain_check.py result                            both sides, the tables, chain_check_result.json
 
-2026-12-28: only line_* and part_* were solved; rx_* and tx_* are set up (dry runs) and have NOT been solved.
-
-CASES, below: rx_*, tx_* the board's copper on three meshes (names: the finest step in um); line_* a plain 0.30 mm line; part_* the same line
+CASES, below: rx_*, tx_* the board's copper on three meshes (names: the finest step in um), with the parts it has; rx_90_100p, tx_90_100p the same with the
+parts it had until 2026-12-29 (100 pF at the jacks' blocks, 18 nH at the first amplifier); line_* a plain 0.30 mm line; part_* the same line
 with one 0402 in it, over the board's relief window in In1 or over whole In1; rx_dump the receive front with |E| kept at 5.75 GHz.
 
 What the 3D model has: every copper shape of the window on all eight layers, all vias, the taper (a drawn polygon that board_geom does not
-read), the jack. No loss. 100 pF and 47 pF capacitors are metal blocks (model.py's); inductors and 1 kohm resistors a parallel R, L, C between
+read), the jack. No loss. 100 pF and 47 pF capacitors are metal blocks (model.py's); a capacitor under 20 pF is its nominal
+value between two end caps (the body's own inductance is then the field's); inductors and 1 kohm resistors a parallel R, L, C between
 two end caps, fitted to the impedance the circuit uses (exact in R at 5.8 GHz). The circuit is run three ways:
   same   the same simplified parts, no loss, capacitors an ideal 100 pF: strictly the same parts as in 3D but for the block's own inductance;
   esl    as same, the capacitors the maker's measured reactance, which has the part's inductance as the 3D block has: the comparison of record;
@@ -65,6 +65,35 @@ SECT = {
     "tx": dict(jack="J1300", pin=("U770", "8"), nets=["TX_P_OUT", "TX_OUT", "TX_ANT"], tap="TX_TAP", blocks=("C773", "C1300", "C1301", "C770"), y1=20.0,
                focus=(-1.75, 4.9, 1.2, 17.0), name="transmit output"),
 }
+
+
+OLD = {"C1350": ("100p", "GCM1555C1H101FA16D"), "C1300": ("100p", "GCM1555C1H101FA16D"), "L811": ("18n", "LQW15AN18NG00D")}
+
+
+class parts_of:
+    """while a case named ..._100p is built or computed, the board has its old parts"""
+
+    def __init__(self, name):
+        self.old = name.endswith("_100p")
+
+    def __enter__(self):
+        bom = X.board()["bom"]
+        self.keep = {r: bom[r] for r in OLD}
+        for r, (v, mpn) in OLD.items() if self.old else ():
+            bom[r] = (v,) + tuple(bom[r][1:4]) + (mpn,) + tuple(bom[r][5:])
+
+    def __exit__(self, *a):
+        X.board()["bom"].update(self.keep)
+
+
+def farads(ref):
+    v = X.board()["bom"][ref][0]
+    return float(v[:-1] if v.endswith("p") else v.replace("p", ".")) * 1e-12 if "p" in v else float(v[:-1]) * 1e-9
+
+
+def small(ref):
+    """a block whose reactance counts: under 20 pF"""
+    return ref[0] == "C" and farads(ref) < 20e-12
 
 
 def bom_z(ref, part_z=None):
@@ -175,7 +204,7 @@ def section(sec, mesh, dump=None):
     jy = [p for p in board_geom.Board(PCB).items["pads"] if p[0] == s["jack"] and p[1] == "1"][0][7][1]
     rect = (-5.0, 0.0, 5.0, s["y1"])
     B = turned(rect, jy)
-    parts = {r: ("C", 1e-10) for r in s["blocks"]}
+    parts = {r: ("E", (1e6, None, farads(r))) if small(r) else ("C", 1e-10) for r in s["blocks"]}
     for r in RLC:
         if any(p[0] == r for p in B.items["pads"]) and all(rect[0] < p[7][0] < rect[2] for p in B.items["pads"] if p[0] == r):
             parts[r] = ("e" if r == "L770" else "E", tuple(float("%.4g" % v) if v else None for v in rlc(r)))
@@ -192,7 +221,7 @@ HALF = 5.0                                                              # mm: fr
 
 
 def generic(mesh, part=True, relief=True):
-    """A 0.30 mm line in 0.25 mm gaps, vias every 1.2 mm; in its middle an 0402 capacitor on the board's own pads (C1350's: 0.56 x 0.62 mm,
+    """A 0.30 mm line in 0.25 mm gaps, vias every 1.2 mm; in its middle an 0402 capacitor on the board's own pads (C813's: 0.56 x 0.62 mm,
     0.96 mm apart), with In1 cut 0.1 mm round each pad (gen/copper.rf_relief) or whole; In2 to In6 and B.Cu ground."""
     L, m = HALF + 1.0, 0.1
     B = board_geom.SynthBoard(cu=board_geom.CU8)
@@ -238,11 +267,17 @@ for _m in MESH:
     CASES["line_" + _m] = lambda m=_m: generic(m, part=False)
     CASES["part_relief_" + _m] = lambda m=_m: generic(m)
     CASES["part_solid_" + _m] = lambda m=_m: generic(m, relief=False)
+CASES["rx_90_100p"], CASES["tx_90_100p"] = (lambda: section("rx", "90")), (lambda: section("tx", "90"))
 CASES["rx_dump"] = lambda: section("rx", "70", dump=5.75e9)
 
 
+def case(name):
+    with parts_of(name):
+        return CASES[name]()
+
+
 def run(name, threads, dry=False):
-    w = CASES[name]()
+    w = case(name)
     if dry:
         i = w.run(1, dry=True)
         print(name, w.key(), json.dumps(i))
@@ -260,7 +295,8 @@ def run(name, threads, dry=False):
     try:
         for n in ((1,) if w.dump else (1, 2)):
             if not os.path.exists(w.file(n)):
-                print(name, w.run(n, threads=threads), flush=True)
+                # the receive front's energy had settled by step 20 000 of 50 000 (2026-12-29; the ports' tails are printed)
+                print(name, w.run(n, threads=threads, nrts=25000 if name[:2] in ("rx", "tx") else None), flush=True)
     finally:
         FM.shutil = keep
 
@@ -280,7 +316,8 @@ def circuit_section(sec, mode, padcap=1.0, plane=False, skip=()):
                 if ref in RLC:
                     return z_rlc(tuple(float("%.4g" % v) if v else None for v in rlc(ref, keep[1]))), "%s as in 3D" % ref
                 if ref in s["blocks"] and mode == "same":
-                    return (lambda f: 1 / (2j * np.pi * f * 1e-10)), "%s 100 pF" % ref
+                    q = farads(ref) if small(ref) else 1e-10
+                    return (lambda f: 1 / (2j * np.pi * f * q)), "%s %.1f pF" % (ref, q * 1e12)
                 zf, text = keep[1](ref, value, fp, mpn=mpn)
                 return (lambda f: 1j * zf(f).imag), text + ", its reactance alone"
             D.part_z = part
@@ -314,7 +351,7 @@ def circuit_section(sec, mode, padcap=1.0, plane=False, skip=()):
 
 def three_d(name):
     """(f, S21, S11, S22, info) of a case, on the solver's grid; the coax's own impedance in the mesh stands for its 50 ohm."""
-    w = CASES[name]()
+    w = case(name)
     f, S, z, driven = FM.solved(w)
     info = [json.loads(str(np.load(w.file(n))["info"])) for n in (1, 2) if os.path.exists(w.file(n))]
     return f, S, z, info
@@ -332,7 +369,7 @@ def planes(name):
         F.SetBoundaryCond(["PML_8"] * 4 + ["PEC", "PML_8"])
         F.SetGaussExcite(6e9, 6e9)
         F.SetCSX(G)
-        ports, _ = CASES[name]().build(G, F, 1)
+        ports, _ = case(name).build(G, F, 1)
         _PLANES[name] = [[p.GetAllPrimitives()[0].GetStart()[0] for p in ports[k].port_props if "_ut" in p.GetName()][1] for k in (1, 2)]
     return _PLANES[name]
 
@@ -349,7 +386,7 @@ def line_eeff(m):
 def mirrored(name):
     """(f, S, z) of a generic part from its first drive alone: the model is its own mirror image, so S22 = S11 and S12 = S21. For a case
     whose second drive was not run (FM.solved guesses S22 from losslessness, and gave the two equal pads 0.113 and 0.133 pF)."""
-    d = np.load(CASES[name]().file(1))
+    d = np.load(case(name).file(1))
     z = float(np.median(np.real(-d["v2"] / d["i2"])[9:80]))             # what runs on past port 2 has no end: v / i there is the line's
     a1, a2 = d["v1"] + z * d["i1"], d["v2"] + z * d["i2"]
     b1, b2 = d["v1"] - z * d["i1"], d["v2"] - z * d["i2"]
@@ -363,7 +400,7 @@ def pads_of(name, de=0.0, one=False):
     off with their own impedance, read in the same solve (the same line comes out up to 1.5 ohm apart in two models whose mesh lines
     differ), and the plain line's eps_eff on that mesh (plus de, a sensitivity)."""
     import skrf
-    f, S, z = mirrored(name) if one or not os.path.exists(CASES[name]().file(2)) else three_d(name)[:3]
+    f, S, z = mirrored(name) if one or not os.path.exists(case(name).file(2)) else three_d(name)[:3]
     z0, e = float(z.mean()), line_eeff(name.split("_")[-1]) + de
 
     def off(mm):
@@ -399,7 +436,7 @@ F_GEN = (5.25, 5.75, 5.8)
 def result():
     """The generic cases on both sides, on the screen and in chain_check_result.json; a section only once its 3D solve is there."""
     r2 = lambda v, n=3: [round(float(q), n) for q in v]                 # noqa: E731
-    solved = lambda n: os.path.exists(CASES[n]().file(1))               # noqa: E731
+    solved = lambda n: os.path.exists(case(n).file(1))               # noqa: E731
     out = {"evidence": "simulated: field = openEMS, circuit = sim/aslaid's extraction; nothing measured; copper and dielectric without loss",
            "mesh": "a case's number is its finest cell across the line, um; every line is 0.30 mm wide", "f_ghz": F_GEN,
            "line_10mm": {}, "part": {}, "not_solved": []}
@@ -418,7 +455,7 @@ def result():
             row(out["line_10mm"], "field_%s" % m, dict(z0=round(float(zz.mean()), 2), eeff=round(e, 3), cells=i[0]["cells"],
                 seconds=[q["seconds"] for q in i]), [line_seen(float(zz.mean()), e, g * 1e9) for g in F_GEN])
     p = dict(sx=0.56, sy=0.62, shape="rect")
-    ls = float(bom_z("C1350")(F0).imag / (2 * np.pi * F0))
+    ls = float(bom_z("C813")(F0).imag / (2 * np.pi * F0))
     for kind, h in (("relief", X.H2), ("solid", X.H1)):
         print("0402 part, In1 %s, pads' outer edge to outer edge (1.52 mm)" % kind)
         c = X.pad_cap(p, h)
@@ -435,17 +472,21 @@ def result():
                 line_z0=round(z0, 2), cells=i[0]["cells"], seconds=[q["seconds"] for q in i]), [seen(at(c1, g), at(c2, g), at(l3, g), g * 1e9) for g in F_GEN])
     F = CA.F_ALL
     for sec in SECT:
-        for m in MESH:
+        for m in (*MESH, "90_100p"):
             n = "%s_%s" % (sec, m)
-            if not all(os.path.exists(CASES[n]().file(k)) for k in (1, 2)):
+            if not all(os.path.exists(case(n).file(k)) for k in (1, 2)):
                 out["not_solved"].append(n)
                 continue
             f, S, _, i = three_d(n)
-            d = out.setdefault("sections", {}).setdefault(sec, dict(f_ghz=r2(F / 1e9)))
+            d = out.setdefault("sections", {}).setdefault(sec + ("_100p" if n.endswith("_100p") else ""), dict(f_ghz=r2(F / 1e9)))
             d["field_" + m] = {q: r2(np.interp(F, f, dB(S[:, j, k]))) for q, j, k in (("s21_db", 1, 0), ("s11_db", 0, 0))}
             for mode in ("same", "esl", "used"):
-                (t, r, _), _ = circuit_section(sec, mode)
+                with parts_of(n):
+                    (t, r, _), _ = circuit_section(sec, mode)
                 d["circuit_" + mode] = dict(s21_db=r2(dB(t)), s11_db=r2(dB(r)))
+            print("%s: through, return at the jack, dB, at %s GHz" % (n, F_SHOW))
+            for q in ("field_" + m, "circuit_esl", "circuit_used"):
+                print("  %-16s" % q, "  ".join("%.2f / %.1f" % tuple(np.interp(g, d["f_ghz"], d[q][x]) for x in ("s21_db", "s11_db")) for g in F_SHOW))
     print("not solved:", " ".join(out["not_solved"]))
     json.dump(out, open(os.path.join(HERE, "chain_check_result.json"), "w"), indent=1)
 

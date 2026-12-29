@@ -37,7 +37,8 @@ def rf_chain(y):
               "- FLT_N goes low on a fault; the two feeds share the line (open drain).")
     note(n_ant[0] + 12 * G, y + 10 * G, "The bias tee. At 5.8 GHz 6.8 nH is 250 ohm and the 100 pF behind it a short: "
          "the feed hangs on the line as a small shunt reactance. The 1 uH (1008) carries the DC and blocks what "
-         "the 6.8 nH lets through below the band.", cols=40)
+         "the 6.8 nH lets through below the band.\nC1350 is 1.5 pF, not a large block: its reactance and L811's (2.7 nH, not the maker's 18) "
+         "match the line's parts, so that little returns up the antenna's cable (sim/aslaid/chains.py).", cols=40)
     # ---- the DC block and the first gain block ----------------------------------------------------------------------------
     a = ser("C1350", n_ant[0], y, lead=4 * G)
     n_in = (a[0] + 6 * G, y)

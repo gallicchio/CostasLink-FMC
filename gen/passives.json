@@ -366,7 +366,7 @@
   "library": "Extended",
   "stock": 17007,
   "spec": "1.5pF 50V C0G 0402",
-  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it)"
+  "why": "C0G ±0.05pF (from MPN), tightest tolerance in stock, Murata high-Q (GJM); 50V (>= 10 V floor; 5.5 V across it). Also the block at each antenna jack (2026-12-29), where its reactance is part of the match: 12 V across it with the mast feed on"
  },
  "R 33R 0402": {
   "lcsc": "C25105",
@@ -455,6 +455,14 @@
   "stock": 8486,
   "spec": "39nH 456mΩ 530mA Wire-wound inductor ±2% 0402",
   "why": "Murata LQW15AN wire-wound, ±2% (tightest grade stocked), 530mA; most stock of that grade"
+ },
+ "L 2n7 0402": {
+  "lcsc": "C412269",
+  "mpn": "LQW15AN2N7G80D",
+  "library": "Extended",
+  "stock": 7217,
+  "spec": "2.7nH ±2% Unshielded Inductor 0402",
+  "why": "Murata LQW15AN wire-wound, ±2%, the 80 series its maker's measured file is for (sim/aslaid/devices.py); the first amplifier's input match with the antenna jack's 1.5 pF (added 2026-12-29)"
  },
  "L 18n 0402": {
   "lcsc": "C91622",

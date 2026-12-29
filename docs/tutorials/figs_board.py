@@ -95,7 +95,7 @@ def t1_07_board():
     call((123.2, 6.2), "transmit chain", "+20 dBm, 1.1 ns", True)
     call((173, 33.9), "station clock", "250 MHz, steered", True, via=(51.9, 119.0))
     call((19.5, 47.0), "nine comparators", "225 ps, 10 mm from the pins", False)
-    call((145.6, 63.2), "receive chain", "2.3 dB noise, 0.9 ns", False, face=-1)
+    call((145.6, 63.2), "receive chain", "2.0 dB noise, 0.9 ns", False, face=-1)
     call((164.6, 33.6), "12 V jack", "from above", False)
     call((202.2, 34.6), "T/R switch", "for one antenna", False, via=(27.2, 134.0))
     fs.pill(ax, *P(75, 57.2), "receive", size=fs.T_SMALL)
@@ -127,13 +127,11 @@ def t1_08_range():
     need (with 6 dB held back) is met. The budget is docs/ROOF_AND_LAB.md section 4's (44.3 dB at 1 km between two
     24 dBi dishes at +20 dBm, in 200 MHz with a 3 dB noise figure and 4 dB allowed for cables, pointing and connectors); the needs are sim/concept/snr_needed.py's, 32.1 and
     36.2 dB in the same 200 MHz for one false event an hour."""
-    need = J("sim", "concept", "snr_needed.json") if os.path.exists(os.path.join(ROOT, "sim", "concept", "snr_needed.json")) else None
-    n3, n5 = 32.1, 36.2
-    if need:
-        try:
-            n3, n5 = (need["grids"][g]["need_corner_db"]["plain"] for g in ("3x3", "5x5"))
-        except (KeyError, TypeError):
-            pass
+    need = J("sim", "concept", "snr_needed.json")["grids"]
+    n3, n5 = 32.1, 36.2                                  # the documents' needs: they hold from 0.6 ns of settling delay (sim/concept/NOTES.md, section 1)
+    for g, n in (("3x3", n3), ("5x5", n5)):
+        w = need[g]["need_corner_db"]
+        assert w["strobe_1_ns"] < n < w["plain"], (g, n, w)
     RES = 6.0
     d = np.logspace(math.log10(0.05), math.log10(12), 300)
     fig, ax = fs.chart("Two small dishes carry the 3 x 3 grid for 2 km",
@@ -160,7 +158,7 @@ def t1_08_range():
     ax.xaxis.set_minor_locator(plt.NullLocator())
     ax.set_xlabel("distance between the stations"), ax.set_ylabel("signal to noise (dB in 200 MHz)")
     fs.legend_row(fig, [(c[2], c[0]) for c in cases], y=0.825)
-    fs.footer(fig, "docs/ROOF_AND_LAB.md section 4, 4 dB allowed for cables and pointing. Needs: one false event an hour. Not yet measured.")
+    fs.footer(fig, "docs/ROOF_AND_LAB.md section 4, 4 dB allowed for cables and pointing. Needs: one false event an hour, 0.6 ns to settle.")
     return fig
 
 
@@ -285,7 +283,7 @@ def t3_01_ladder():
         ("The circuit", "levels, noise, part tolerances", "Each comparator needs a trim of its own",
          "the amplifiers' resting level differs by 21 mV from board to board"),
         ("The whole board", "every chip a model; the FPGA's real logic", "The first power-up has been rehearsed",
-         "44 tests of its program; it finds 1478 of 2045 planted wiring faults"),
+         "45 tests of its program; it finds 1478 of 2045 planted wiring faults"),
         ("The copper as laid", "makers' measured parts on the routed lines", "Two amplifiers could howl through the supply they share",
          "with a capacitor 100 times larger on that supply they cannot"),
         ("The field, in 3D", "the jack, the lines, the switch, solved in full", "The old antenna jack would reflect half the power",

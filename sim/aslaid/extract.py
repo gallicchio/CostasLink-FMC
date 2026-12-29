@@ -230,6 +230,19 @@ def extract(c, nets, skip_parts=(), supply_node=None, log=None, sample=0.1, idea
     segs = [list(s) for s in B["seg"] if s[6] in nets]
     vias = [v for v in B["via"] if v[4] in nets]
     pads = [p for p in B["pad"] if p["net"] in nets and (p["layers"] and any("Cu" in l for l in p["layers"]))]
+    # A track's end that meets no other end and no pad may lie in another track's copper beside its axis (LO_RX_P and the antenna jacks'
+    # tapers, 2026-12-29: whole sections read -300 dB). Such an end joins where its round cap touches that track.
+    polys = [(p, G.pad_poly(p)) for p in pads]
+
+    def alone(i, x, y, w, l, n):
+        for j, t in enumerate(segs):
+            if j != i and t[5] == l and t[6] == n and min(math.dist((x, y), t[:2]), math.dist((x, y), t[2:4])) < (w + t[4]) / 2 - 1e-3:
+                return False
+        if any(v[4] == n and math.dist((x, y), v[:2]) < v[2] / 2 + 0.01 for v in vias):
+            return False
+        return not any(p["net"] == n and (l in p["layers"] or p["drill"] > 0) and (G.inside(np.array([[x, y]]), [q])[0] or to_outline((x, y), q) < w / 2 - 0.02)
+                       for p, q in polys)
+    loose = {(l, n, round(x, 4), round(y, 4)) for i, (xa, ya, xb, yb, w, l, n) in enumerate(map(tuple, segs)) for x, y in ((xa, ya), (xb, yb)) if alone(i, x, y, w, l, n)}
     # split segments at T-junctions
     changed = True
     while changed:
@@ -246,7 +259,8 @@ def extract(c, nets, skip_parts=(), supply_node=None, log=None, sample=0.1, idea
                     t = ((px - x0) * (x1 - x0) + (py - y0) * (y1 - y0)) / L ** 2
                     if 0.02 < t * L < L - 0.02:
                         qx, qy = x0 + t * (x1 - x0), y0 + t * (y1 - y0)
-                        if math.dist((qx, qy), (px, py)) < min(w, s[4]) / 2:
+                        reach = (w + s[4]) / 2 - 1e-3 if (l, n, round(px, 4), round(py, 4)) in loose else min(w, s[4]) / 2
+                        if math.dist((qx, qy), (px, py)) < reach:
                             segs[i] = [x0, y0, qx, qy, s[4], s[5], s[6]]
                             segs.append([qx, qy, x1, y1, s[4], s[5], s[6]])
                             changed = True

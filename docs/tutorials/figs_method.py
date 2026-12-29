@@ -252,7 +252,7 @@ def t1_03_clockless():
     rows = [("an ADC's pipeline alone", 112.0, 112.0, fs.ORANGE, "112 ns", "data sheet: 9 clocks, 80 MS/s"),
             ("an FPGA's serial ports, in and out", 32.0, 42.0, fs.ORANGE, "32 to 42 ns", "measured on a ZCU102"),
             ("this card's predecessor", 20.4, 25.0, fs.BLUE_RAMP[2], "20 to 25 ns", "measured"),
-            ("this card", 9.3, 10.5, fs.BLUE, "9.3 to 10.5 ns", "estimated")]
+            ("this card", 9.4, 10.5, fs.BLUE, "9.4 to 10.5 ns", "estimated")]
     for name, lo, hi, col, val, how in rows:
         y -= 4.7
         fs.text(ax, x0 - 2.0, y + 1.5, name, size=fs.T_MIN, ha="right")

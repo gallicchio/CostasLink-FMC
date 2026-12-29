@@ -193,7 +193,7 @@ carrier's 12 V now feeds the bus through U200.
 | channel | what | divider | expected |
 |---:|---|---|---|
 | 0 | VCXO_VC, the VCXO's control | 1/2 | half the control voltage |
-| 1, 2 | RXDET_V, TXDET_V, the log detectors | none | the detector's output (AD8317): dBm at its pin = 15 (16 at 5.8 GHz) less 1 dB for each 22 mV. The pin stands 18 to 22 dB under the demodulator, 22 to 32 dB under the TX jack (computed, `docs/DESIGN_NOTES.md` 19.22) |
+| 1, 2 | RXDET_V, TXDET_V, the log detectors | none | the detector's output (AD8317): dBm at its pin = 15 (16 at 5.8 GHz) less 1 dB for each 22 mV. The pin stands 18 to 22 dB under the demodulator, 23 to 33 dB under the TX jack (computed, `docs/DESIGN_NOTES.md` 19.22) |
 | 3 | 12V_BUS | 10k of 61k | about 1.97 V at 12.0 V |
 | 4 | 5V0_A | 1/3 | about 1.70 V |
 | 5 | 3V3_CMP | 1/2 | about 1.65 V |
@@ -239,8 +239,8 @@ ADC's reading of the arms' offsets, does not find the windows: the legs' common 
 |---|---|---|---|---|
 | full size (450 mV a step), 3 x 3 | 0.14 | 0.14 | 0.00 | 0.01 |
 | full size (300 mV), 5 x 5 | 0.22 | 0.21 | 0.01 | 0.02 |
-| a peak of -42 dBm (1 km), 3 x 3 | 0.67 | 0.66 | 0.02 | 0.06 |
-| a peak of -42 dBm (1 km), 5 x 5 | 1.09 | 1.06 | 0.05 | 0.11 |
+| a peak of -42 dBm (1 km), 3 x 3 | 0.60 | 0.58 | 0.02 | 0.05 |
+| a peak of -42 dBm (1 km), 5 x 5 | 0.96 | 0.94 | 0.05 | 0.09 |
 
 (A window edge half a step off lies on a grid point.)
 
@@ -262,7 +262,7 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | up to -10 dBm | 20 dB |
 | up to +16 dBm, the first amplifier's maximum | **31.75 dB** |
 
-- **The comparators' inputs give way first.** The TLV3801 takes its supply + 0.3 V, so 3.6 V (its data sheet, 6.1). At -20 dBm with 0 dB a leg of an arm reaches 3.9 to 4.0 V. It passes 3.6 V at about -25 dBm with 0 dB and at about -5 dBm with 20 dB.
+- **The comparators' inputs give way first.** The TLV3801 takes its supply + 0.3 V, so 3.6 V (its data sheet, 6.1). At -20 dBm with 0 dB a leg of an arm reaches about 4.0 V. It passes 3.6 V at about -26 dBm with 0 dB and at about -6 dBm with 20 dB.
 - **The demodulator comes second:** +15 dBm at most. At +16 dBm in the jack, 20 dB leave it no margin at the worst corner (+15.1 dBm), 23 dB about 2 to 3 dB. But at 23 dB the comparators still see about 4.0 V; at 31.75 dB they see 3.4 V.
 - So the older rule, "at least 20 dB set at U820 before anything over -20 dBm reaches the receive jack", is not enough by itself: it allows 0 dB at -20 dBm, and 20 dB at +16 dBm. **The program guards the demodulator only** (it refuses to go under 20 dB above about -23 dBm at the jack).
 
@@ -273,6 +273,7 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
 | RX antenna, first with nothing sent | `clfmc.py selftest` looks for this itself: with the transmitter off, RXDET_V reads under -30 dBm at 0 dB and at 31.75 dB of attenuation. More is an oscillation of the receiver's own amplifiers (near 800 MHz through their shared supply, `docs/DESIGN_NOTES.md` 19.21) or a real signal. Once each with the jack open, shorted and on its antenna: 0.8 GHz is outside the antenna's band, and it can be anything there |
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. **Never above -30 dBm, unless the attenuator was just set by the table above**: the programs leave it at 20, 10 or 0 dB. At 0 dB a signal over about -25 dBm drives the comparators' inputs past their rating, and one over about -17 dBm the demodulator (the 3 dB pad before it does not prevent that: DESIGN_NOTES 19.19). Never above +16 dBm at all |
+| both antenna jacks, with a network analyser (once, on the first board) | 4.9 to 6.0 GHz, its power -30 dBm or less, the board on, U820 at 31.75 dB, the PA on with the modulator muted: what each jack returns. Computed for the board as laid: RX IN -16 dB at 5.25 GHz and -11 dB at 5.8, TX OUT -8 and -10 dB. This is one half of the echo that an antenna's cable makes (`docs/DESIGN_NOTES.md` 19.23); the antenna's own return is the other: measure that too, at the end of its cable. More than 3 dB worse than computed on every board: C1350, C1300 or L811 is not what the bill says |
 | IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
 | OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while its enable is low (OUT_EN for OUT0 to OUT3, OUT4_EN, OUT5_EN; the transmitter's inhibit does not touch them in rev C) |
 | DC jack and the mast feeds | a **12 V** supply in the jack (plugged in, then switched on) and a 33 ohm, 10 W resistor on the RX antenna jack through a DC-pass tee, 0.36 A: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and 33 ohm, 10 W on each feed (0.36 A at 12 V; the limit may trip from 0.425 A on; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |

@@ -16,6 +16,11 @@ import lib                                                              # noqa: 
 
 R, C, L, FB = lib.R, lib.C, lib.L, lib.FB
 DCB = "100p"         # an RF DC block: 100 pF C0G 0402, as the PMA3 and ADL5375 data sheets' own circuits use
+# The block at an antenna jack is part of the match (2026-12-29): the bias tee's 6.8 nH, the 1 k tap and their pads load the 50 ohm line there, and with
+# 100 pF the stretch from the jack to the first device returned 10 to 13 dB at both jacks. An antenna's cable then makes an echo of its own, near the
+# limit of the 5 x 5 grid's decision (sim/concept/cable_echo.py). 1.5 pF is 18 ohm of reactance in series, which takes up what those parts do:
+# sim/aslaid/chains.py, a gate. Class 1 dielectric, 50 V, for the mast feed's 12 V.
+JACKB = "1p5"
 CHOKE = "6n8"        # the mast feed's choke at the line, 0402 wire-wound (LQW15AN6N8G80D, 1.45 A)
 SW_BLK = "47p"       # the RF switch's blocks: "CBL = 47 pF for >1 GHz" (SKY13370, APPLICATION_FACTS_RF.md)
 
@@ -260,15 +265,15 @@ def tx(c):
     c.must_rest_low("OUT_EN", "no output pulse until software enables the outputs")
 
 
-def ln_block(c, u, rf_in, rf_out, feed, b):
-    """PMA3-83LN+ as its maker draws it (pma3_83ln.txt L165-L171, L208-L213): 18 nH from RF-IN to ground, the
+def ln_block(c, u, rf_in, rf_out, feed, b, l_in="18n"):
+    """PMA3-83LN+ as its maker draws it (pma3_83ln.txt L165-L171, L208-L213): 18 nH from RF-IN to ground (l_in), the
     bias through 39 nH to pin 8, at the choke's supply end 1 nF where the maker has 10 pF, and 10 nF; the output block is the next stage's."""
     c.add(u, lib.ic("pma3_83ln"), **{"RF-IN": rf_in, "RF-OUT & DC-IN": rf_out, "NC": None, "Ground": "GND"})
     # the "not connected" pads its maker's test board grounds (pma3_83ln.txt L179: all but 11 and 12), as there: the
     # S-parameters the chain model uses were measured that way (rev B, the CLAUDE_PCB.md audit, 2026-12-01)
     c.tie(u, ("1", "3", "4", "5", "6", "7", "9", "10"), "GND")
     c.two("L%d" % b, L("39n", "0402"), rf_out, "BIAS_" + u)
-    c.two("L%d" % (b + 1), L("18n", "0402"), rf_in, "GND")
+    c.two("L%d" % (b + 1), L(l_in, "0402"), rf_in, "GND")
     c.two("R%d" % b, R("0R", "0603"), feed, "BIAS_" + u)        # the feed, a place for a damping resistor
     c.filtered("BIAS_" + u, feed, drop=0.02)
     c.filtered(rf_out, "BIAS_" + u, drop=0.02)                 # the pin's supply arrives through the choke
@@ -304,7 +309,9 @@ def rx(c):
     c.two("R801", R("1k"), "INJ_LINE", "RX_IN")                    # self-test or calibration tone in (U1680, blocks3): -26 dB, off the line by 0.21 dB
     gain_block = lambda *a: ln_block(c, *a)
 
-    gain_block("U810", "RX_IN", "RX_L_OUT", "5V5_GB_RX", 810)
+    # 2.7 nH at the first input, not the maker's 18 nH: with the jack's 1.5 pF it matches the 13 mm from the antenna to the amplifier (JACKB above).
+    # The return at the jack's end goes from 11 dB to over 20, the loss before the first amplifier from 1.0 to 0.5 dB (2026-12-29).
+    ln_block(c, "U810", "RX_IN", "RX_L_OUT", "5V5_GB_RX", 810, l_in="2n7")
     c.two("C813", C(DCB), "RX_L_OUT", "RX_A1")
     c.add("U820", lib.ic("pe43711"), RF1="RX_A1", RF2="RX_A2", VDD="3V3_A", GND="GND", LE="LE_ATT_RX", CLK="SCLK",
           SI="MOSI", **{"P/S": "3V3_A", "C0.25": "GND", "C0.5": "GND", "C1": "GND", "C2": "GND", "C4": "GND",
@@ -755,9 +762,9 @@ def antennas(c):
         ant, rf, feed = "%s_ANT" % k, "M%s_RF" % k, "M%s_FEED" % k
         c.add("J%d" % b, lib.sma_end_launch(), SIG=ant, GND="GND")     # end launch: no pin stub (2026-11-26)
         if k == "TX":
-            c.two("C%d" % b, C(DCB), line, ant)
+            c.two("C%d" % b, C(JACKB), line, ant)
         else:
-            c.two("C%d" % b, C(DCB), ant, line)
+            c.two("C%d" % b, C(JACKB), ant, line)
         c.two("L%d" % b, L(CHOKE, "0402"), ant, rf)
         c.two("C%d" % (b + 1), C("100p"), rf, "GND")
         if k == "TX":

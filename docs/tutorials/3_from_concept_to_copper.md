@@ -79,7 +79,7 @@ step attenuator turned fully up: −3 dBm, a few dB under where the first amplif
 The slide also shows a rule for the bench: the attenuator must be turned up *before* a strong signal arrives, because
 the stages behind it clip first.
 
-### 4. 3 dB of noise figure holds up to 8 dB of attenuation
+### 4. 3 dB of noise figure holds up to 10 dB of attenuation
 
 ![Noise: the first amplifier decides](anim/firstamp.gif)
 
@@ -87,8 +87,8 @@ the stages behind it clip first.
 
 Every amplifier adds noise of its own to what the antenna delivers. The noise figure says by how much the chain as
 a whole worsens the signal-to-noise ratio: 3 dB means the receiver itself doubles
-the noise. (By convention the antenna is taken to look at surroundings at room temperature, 290 K. This board's 2.3 dB
-is a noise temperature of 200 K. A telescope that looks at cold sky receives far less than 290 K, and feels its
+the noise. (By convention the antenna is taken to look at surroundings at room temperature, 290 K. This board's 2.0 dB
+is a noise temperature of 175 K. A telescope that looks at cold sky receives far less than 290 K, and feels its
 receiver's noise all the more.) The first amplifier
 matters most, because everything after it sees the signal already enlarged.
 
@@ -101,9 +101,9 @@ board's comes 7 mm of line after its jack's launch.
 
 ![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
 
-With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid and the data sheets'
-typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond it the attenuator
-uncovers the noise of the stages behind: 8.4 dB of noise figure at 20 dB of attenuation, and from there nearly a dB
+With no attenuation the noise figure at the jack is 2.0 dB (computed from the chain as laid and the data sheets'
+typical figures). The link budget assumes 3 dB, and that holds up to 10 dB of attenuation. Beyond it the attenuator
+uncovers the noise of the stages behind: 7.7 dB of noise figure at 20 dB of attenuation, and from there nearly a dB
 for every dB. So the attenuator is a tool for strong signals, not a free level control.
 
 ### 5. A wrong board is caught in seven cases of ten
@@ -280,9 +280,9 @@ board's pads and lines, and a few tenths of a picofarad at 5.8 GHz move a match.
 the routed copper: every amplifier and passive from its maker's measured S-parameters (tables of what the part
 reflects and passes on at each frequency), every pad and line extracted from the board file.
 
-As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.4 and 1.0 dB under the makers' own
-circuits (the receiver's fixed 3 dB attenuator counted on both sides). Across the band the worst shortfalls are 2.2
-and 2.4 dB, where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator
+As laid, the receive chain has 33 dB at 5.8 GHz and the transmit chain 34 dB, 0.6 and 0.8 dB under the makers' own
+circuits (the receiver's fixed 3 dB attenuator counted on both sides). Across the band the worst shortfalls are 1.5
+and 2.0 dB, where the makers' circuits peak and this board does not: both chains are flatter than those. An attenuator
 sets each chain's level, so that costs a little margin and no function.
 
 ### 12. With a strip of ground at the edge, the jack reflects 1/800

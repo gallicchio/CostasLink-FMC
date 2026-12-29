@@ -3,7 +3,7 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  hardware/CostasLink-FMC.kicad_pcb
 BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
-run    2026-12-29T01:21:31-08:00
+run    2026-12-29T04:00:41-08:00
 1102 footprint(s) placed, 4126 drill(s) on the board
 
   ok C307331     C_0402_1005Metric                            C0402              50 placement(s)
@@ -33,10 +33,10 @@ run    2026-12-29T01:21:31-08:00
   ok C541474     C_0402_1005Metric                            C0402              1 placement(s) bottom
   ok C1518206    C_0402_1005Metric                            C0402              2 placement(s)
   ok C576706     C_0402_1005Metric                            C0402              2 placement(s)
-  ok C76901      C_0402_1005Metric                            C0402              8 placement(s)
+  ok C76901      C_0402_1005Metric                            C0402              10 placement(s)
   ok C1523       C_0402_1005Metric                            C0402              7 placement(s)
   ok C1523       C_0402_1005Metric                            C0402              3 placement(s) bottom
-  ok C2941926    C_0402_1005Metric                            C0402              16 placement(s)
+  ok C2941926    C_0402_1005Metric                            C0402              14 placement(s)
   ok C2941926    C_0402_1005Metric                            C0402              6 placement(s) bottom
   ok C32949      C_0402_1005Metric                            C0402              1 placement(s)
   ok C76909      C_0402_1005Metric                            C0402              1 placement(s)
@@ -68,8 +68,9 @@ run    2026-12-29T01:21:31-08:00
   ok C19192533   L_Changjiang_FNR4020S                        IND-SMD_L4.0-W4.0_ 2 placement(s)
   ok C2041663    L_0402_1005Metric                            IND-SMD_L1.0-W0.6  4 placement(s)
   ok C2044129    L_0402_1005Metric                            L0402-SMD_L1.0-W0. 3 placement(s)
-  ok C91622      L_0402_1005Metric                            IND-SMD_L1.0-W0.5- 3 placement(s)
+  ok C91622      L_0402_1005Metric                            IND-SMD_L1.0-W0.5- 2 placement(s)
   ok C98073      L_0603_1608Metric                            IND-SMD_L1.6-W0.8- 1 placement(s)
+  ok C412269     L_0402_1005Metric                            IND-SMD_L1.0-W0.5- 1 placement(s)
   ok C882467     L_0402_1005Metric                            IND-SMD_L1.0-W0.6  2 placement(s)
   !! C5832370    L_1008_2520Metric                            IND-SMD_L2.5-W2.0- 1 placement(s)
        land  worst pad-centre miss 0.244 mm (pad 2) at 0 deg, 2 pad(s) matched by name

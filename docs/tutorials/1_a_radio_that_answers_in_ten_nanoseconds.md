@@ -55,7 +55,7 @@ the speed of light, and the shaded stretch is where the answers could have come 
 
 The stretch is the speed of light times the turnaround, whatever the distance between the verifiers. A clocked
 software radio that takes 1.7 µs (published, [arXiv:2404.09660](https://arxiv.org/abs/2404.09660)) leaves 516 m,
-half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 9.3 ns from jack to jack, and
+half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 9.4 ns from jack to jack, and
 about 10.5 when its logic waits a moment for the signal to settle (section 9): 3 m. Only the radio's share is drawn here.
 
 ### 2. The quantum version: one challenge is a photon
@@ -336,7 +336,7 @@ A finer grid says more with each step, and it brings a new difficulty. In the 5 
 far point leads through other points' windows. While the signal is in one of them the comparators show a perfectly
 good pattern, and it is the wrong one. The table cannot know that the signal is only passing through.
 
-The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 9.3 ns into
+The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 9.4 ns into
 about 10.5. The question is what to wait with.
 A clock would bring back the wait for its next tick. A chain of gates needs none: each gate passes a change on a
 fraction of a nanosecond after it gets it, so the length of the chain is a delay. Here the chain starts when the
@@ -413,7 +413,7 @@ The animation draws the 3 x 3 grid's four wires and nine cells. The real tables 
 
 Pin to pin that takes about 3.2 ns on a ZCU102. The FPGA tools' timing analysis gives 1.7 ns for the fastest chip allowed
 and 4.6 ns for the slowest, hot. Where a real chip stands between them was measured on one, without this card: its gates, wires and
-pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the card's 9.3 ns.
+pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the card's 9.4 ns.
 
 #### Slide: A chain of gates is a clock-free timer
 
@@ -447,7 +447,7 @@ them are the time signals take to cross copper and silicon.
 
 The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or by a data
 sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the FPGA from pin
-to pin, and the same again on the way out. They add up to 9.3 ns (estimated; 7.1 to 13.1 ns over temperature, supply
+to pin, and the same again on the way out. They add up to 9.4 ns (estimated; 7.1 to 13.1 ns over temperature, supply
 and the spread between parts). In that time light goes 2.8 m. The settling delay of section 9, where the logic uses
 one, adds 1 to 1.6 ns.
 
@@ -522,7 +522,7 @@ For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 
 the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. How long the
 logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are
 over in a fraction of a nanosecond. That is the width of the bands. At the left edge the logic waits 1 ns, and the
-card answers in 10.5 ns; at the right edge it does not wait, and answers in 9.3.
+card answers in 10.5 ns; at the right edge it does not wait, and answers in 9.4.
 
 The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.7 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
@@ -587,6 +587,10 @@ On a roof there is a fourth: the right height. A copy that arrives almost togeth
 than hurts. For dishes 1 km apart that is 3.6 m above the open roof or ground between them
 ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
+The antenna's own cable makes a copy too. A little of the wave turns round where the cable meets the card, runs back up,
+turns round again at the antenna, and comes down a second time. What keeps that copy faint is a good match at the card's
+jack: [Tutorial 3](3_from_concept_to_copper.md), section 11, shows how one is made.
+
 #### Other people's waves
 
 ![The price of speed: an open window](anim/window.gif)
@@ -647,7 +651,7 @@ against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 |---|---|
 | measured, in an FPGA without the card | the settling delay and its gates: 0.71 to 0.73 of the time that the tools give for the slowest chip |
 | measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
-| simulated or estimated, for this board | everything else above: 9.3 ns typical (about 10.5 with a settling delay), 32 and 36 dB, 2.0 km |
+| simulated or estimated, for this board | everything else above: 9.4 ns typical (about 10.5 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 
 The sources: [`sim/concept/NOTES.md`](../../sim/concept/NOTES.md) (noise, timing, position),

@@ -42,7 +42,9 @@ ADDED = {"OUT0_JACK": ({"R1640"}, "510 ohm in the 0603, its switch open but when
 
 # part -> (value on rev B, fitted there; value here, fitted here), and why
 CHANGED = {r: (("0p5", False), ("0p5", True)) for r in ("C860", "C861", "C870", "C871")}
-CHANGED_WHY = "0.5 pF across each 402 ohm of the arms' amplifiers, empty places on rev B: 10 to 17 % of overshoot at the comparators, not 19 to 29 (sim/baseband.py, sim/concept/edge.py)"
+# the first parts behind the antenna jacks are the match of those two stretches (sim/aslaid/chains.py, a gate; 2026-12-29)
+CHANGED.update({"C1350": (("100p", True), ("1p5", True)), "C1300": (("100p", True), ("1p5", True)), "L811": (("18n", True), ("2n7", True))})
+CHANGED_WHY = "1.5 pF at both antenna jacks and 2.7 nH at the first amplifier, not 100 pF and 18 nH: less returns up the antennas' cables (sim/aslaid/chains.py); 0.5 pF across each 402 ohm of the arms' amplifiers, empty places on rev B: 10 to 17 % of overshoot at the comparators, not 19 to 29 (sim/baseband.py, sim/concept/edge.py)"
 
 
 def want(n):

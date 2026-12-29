@@ -747,7 +747,7 @@ class Module:
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
         self.say("the receiver hears it")
-        for db, less in ((20.0, 5.0), (10.0, 5.0), (0.0, 5.0), (0.0, 0.0)):         # the path loses 41 to 54 dB from jack to jack, by the frequency and the resistors' own capacitance (computed on the copper)
+        for db, less in ((20.0, 5.0), (10.0, 5.0), (0.0, 5.0), (0.0, 0.0)):         # the path loses 44 to 58 dB from jack to jack, by the frequency and the resistors' own capacitance (computed on the copper)
             self.attenuator("tx", less)
             self.attenuator("rx", db)
             self.wait(1)

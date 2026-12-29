@@ -12,12 +12,18 @@ measured on the makers' test boards with their chokes and blocks fitted (the PMA
 TB-830A+, no port extension"), so a section's absolute S21 counts the chokes twice; the DIFFERENCE between the
 as-laid section and the reference is what this board's layout and part choices add, and that is what is gated:
 
-    within 1 dB of the reference from 3.9 to 7.2 GHz; no dip or peak of 3 dB the reference lacks;
-    return loss at each 50 ohm end 10 dB or better at 5.0-6.5 GHz, and not both under 15 dB and more than 3 dB worse
-    than the reference's (a reference of the makers' parts at no length can reach 27 dB by luck of their parasitics).
+    within 1 dB of the reference at 4.9 to 6.0 GHz and 2 dB from 3.9 to 7.2 (as cascade.py asks of the whole chain); no dip or peak of 3 dB the reference lacks;
+    return loss at each 50 ohm end 10 dB or better at 4.9 to 6.0 GHz, and not both under 15 dB and more than 3 dB worse than the reference's (a reference of the
+    makers' parts at no length can reach 27 dB by luck of their parasitics);
+    the stretch from the RX jack to the first amplifier 18 dB or better, the TX jack's 12 dB: what returns there goes up the antenna's cable and comes back as an
+    echo (sim/concept/cable_echo.py). The antenna jacks' blocks were 100 pF until 2026-12-29 and both stretches returned 10 to 13 dB. This file had said so and
+    was no gate; then a track's end 0.1 mm beside another's axis had made it read -300 dB, and nobody read it at all.
+    python3 sim/aslaid/chains.py          a gate (15 s): every section, then the old 100 pF planted at both jacks, which must be found
 
 Writes out/chains.json and prints a table per section at 5.0, 5.5, 5.8, 6.0, 6.5 GHz.
 """
+import contextlib
+import io
 import json
 import math
 import os
@@ -34,7 +40,7 @@ import paths as P                                                       # noqa: 
 
 F_ALL = np.arange(3.9e9, 7.2001e9, 0.05e9)
 F_SHOW = [5.0e9, 5.5e9, 5.8e9, 6.0e9, 6.5e9]
-BAND = (5.0e9, 6.5e9)
+BAND = (4.9e9, 6.0001e9)
 
 # the makers' parts (their reference circuits: docs/research/APPLICATION_FACTS_RF.md)
 VENDOR = {
@@ -49,6 +55,11 @@ VENDOR = {
 def vz(key):
     v, fp, mpn = VENDOR[key]
     return D.part_z(key, v, fp, mpn=mpn)[0]
+
+
+def pad(shunt1, series, shunt2):
+    """a resistor pad, as a ladder"""
+    return [("shunt", ours(shunt1)), ("series", ours(series)), ("shunt", ours(shunt2))]
 
 
 def ours(ref):
@@ -66,7 +77,7 @@ AD8317_IN = lambda f: 1.0 / (1.0 / 110.0 + 1j * 2 * math.pi * f * 0.05e-12)     
 SECTIONS = {
     "RX1 antenna jack to LNA": (
         ["RX_ANT", "RX_IN", "ST_LINE", "ST_SW"], ["SMA:J1350.1", "U810.2", "U780.4"],
-        lambda: [("series", ours("C1350")), ("shunt", vz("L_LN_IN"))], []),
+        lambda: [("series", vz("C_BLOCK")), ("shunt", vz("L_LN_IN"))], []),
     "RX2 LNA to attenuator": (
         ["RX_L_OUT", "RX_A1"], ["U810.8", "U820.5"],
         lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))], []),
@@ -75,7 +86,7 @@ SECTIONS = {
         lambda: [("series", vz("C_BLOCK")), ("shunt", vz("L_LN_IN"))], []),
     "RX4 gain stage to balun (and detector tap)": (
         ["RX_G_OUT", "RX_G_PAD", "RX_DEM", "RXDET_TAP", "RXDET_IN", "U840_HI"], ["U830.8", "T850.1"],
-        lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))], [("U840.1", AD8317_IN)]),
+        lambda: [("shunt", vz("L_LN_OUT")), ("series", vz("C_BLOCK"))] + pad("R837", "R836", "R838"), [("U840.1", AD8317_IN)]),   # the 3 dB before the balun is meant
     "TX1 modulator to attenuator": (
         ["TX_MOD", "TX_A1"], ["U740.16", "U750.5"],
         lambda: [("series", vz("C_BLOCK"))], []),
@@ -104,14 +115,24 @@ SECTIONS = {
 }
 
 
+# the least return loss a section's ends need, where it is not the general rule's
+JACKS = {"RX1 antenna jack to LNA": 18.0, "TX4 power amplifier to antenna jack (and tap)": 12.0}
+# A section argued elsewhere, with the numbers it may not fall under: (dB from the reference, return loss). The PA's input wants its maker's 0.3 pF: without it
+# this stretch returns 19 dB, and the chain loses 1.1 dB at 5.8 GHz and 1.5 dB at 6.0 (2026-12-29; DESIGN_NOTES 17.11).
+ARGUED = {"TX3 driver to power amplifier": (1.0, 8.0)}
+
+
 def as_laid(name):
+    import cascade as K                                                 # it imports this file: the jack's solved launch, from the jack to the line's start
     nets, ports, _, loads = SECTIONS[name]
     c = C.Circuit(name)
+    if any(e.startswith("SMA:") for e in ports):
+        K.clip_launches()                                               # the pad, its taper (a copper drawing) and the stub are in the solved block
     info = X.extract(c, nets, supply_node=plane_node(c))
     pad = info["pad"]
     for e in ports:
         if e.startswith("SMA:"):
-            P.add_launch(c, e, pad[e[4:]])
+            K.jack(c, e, K.line_start(info, e[4:].split(".")[0]))
         else:
             c.port(e, pad[e])
     for pin, zf in loads:
@@ -160,10 +181,12 @@ def dips(d):
     return worst
 
 
-def run():
+def run(only=None, save=True):
     out = {}
     fails = []
     for name, (nets, ports, ladder, loads) in SECTIONS.items():
+        if only and name not in only:
+            continue
         try:
             c, info = as_laid(name)
         except KeyError as e:
@@ -192,16 +215,18 @@ def run():
         new_dip = dips(db(s21)) - dips(db(r21))
         rl_in, rl_out = -db(s11), -db(s22)
         verdict = []
-        if worst_delta > 1.0:
-            verdict.append("S21 %.1f dB from the reference" % (d[np.argmax(np.abs(d))]))
+        worst_in, lo = float(np.max(np.abs(d[band]))), min(rl_in[band].min(), rl_out[band].min())
+        far, need = ARGUED.get(name, (1.0, JACKS.get(name, 10.0)))
+        if worst_in > far or worst_delta > 2.0:
+            verdict.append("S21 %.1f dB from the reference in the band, %.1f over 3.9-7.2 GHz" % (worst_in, worst_delta))
         if new_dip > 3.0:
             verdict.append("a %.1f dB dip or peak the reference lacks" % new_dip)
-        if rl_in[band].min() < 10 or rl_out[band].min() < 10:
-            verdict.append("return loss %.1f / %.1f dB in 5.0-6.5 GHz" % (rl_in[band].min(), rl_out[band].min()))
+        if lo < need:
+            verdict.append("return loss %.1f / %.1f dB at 4.9-6.0 GHz, %.0f asked" % (rl_in[band].min(), rl_out[band].min(), need))
         worse = ((rl_in < np.minimum(-db(r11) - 3, 15)) | (rl_out < np.minimum(-db(r22) - 3, 15))) & band
-        if worse.any():
+        if worse.any() and name not in ARGUED:
             verdict.append("return loss under 15 dB and more than 3 dB worse than the reference's")
-        print("%-46s %s -> %s  %s" % (name, a, b, "PASS" if not verdict else "FAIL: " + "; ".join(verdict)))
+        print("%-46s %s -> %s  %s" % (name, a, b, ("PASS (argued: DESIGN_NOTES 17.11)" if name in ARGUED else "PASS") if not verdict else "FAIL: " + "; ".join(verdict)))
         for f in F_SHOW:
             i = int(np.argmin(np.abs(F_ALL - f)))
             print("    %.1f GHz  S21 %6.2f dB (ref %6.2f, delta %+5.2f)  RL in %5.1f out %5.1f (ref %5.1f / %5.1f)" % (
@@ -211,14 +236,32 @@ def run():
                          verdict=verdict, parts=info["parts"])
         if verdict:
             fails.append(name)
-    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    out["_board"] = os.environ.get("ASLAID_PCB", "hardware/CostasLink-FMC.kicad_pcb")
-    out["_launch"] = dict(C=P.LAUNCH_C, L=P.LAUNCH_L, note="rev A's launch fit until sim/launch's solves give this board's")
-    json.dump(out, open(os.path.join(HERE, "out", "chains.json"), "w"), indent=0)
+    if save:
+        os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+        out["_board"] = os.environ.get("ASLAID_PCB", "hardware/CostasLink-FMC.kicad_pcb")
+        out["_launch"] = "the launch block of cascade.py (sim/field's solve)"
+        json.dump(out, open(os.path.join(HERE, "out", "chains.json"), "w"), indent=0)
     print("chains: %d sections, %d fail%s" % (len([k for k in out if not k.startswith("_")]), len(fails),
                                              (": " + ", ".join(fails)) if fails else ""))
     return fails
 
 
+def main():
+    fails = run()
+    bom = X.board()["bom"]
+    keep = {r: bom[r] for r in ("C1350", "C1300")}
+    for r in keep:
+        bom[r] = ("100p",) + tuple(keep[r][1:4]) + ("GCM1555C1H101FA16D",) + tuple(keep[r][5:])
+    with contextlib.redirect_stdout(io.StringIO()):                     # its lines would read as this board's to tools/final_checks.py
+        found = run(set(JACKS), save=False)
+    print("planted, 100 pF at both antenna jacks as until 2026-12-29: %s" % ("found at both" if set(found) == set(JACKS) else "not found"))
+    bom.update(keep)
+    if set(found) != set(JACKS):
+        print("chains: FAIL: the check does not find the fault it was made a gate for")
+        return 1
+    print("chains: %s" % ("met: every section as its maker's circuit, both jacks matched" if not fails else "FAIL: " + ", ".join(fails)))
+    return 1 if fails else 0
+
+
 if __name__ == "__main__":
-    run()
+    sys.exit(main())

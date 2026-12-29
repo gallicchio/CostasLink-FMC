@@ -104,6 +104,17 @@ and with none 0.8 dB higher.)
 
 * **Inside about 300 m, bare coax carries even the 5 x 5 grid** with 20 m of LMR-400: 41 dB against 36, 5 dB to spare.
 * **At 1 km, 20 m of LMR-400 is 1 dB short of what the 3 x 3 needs**: use LMR-600 (3 dB to spare) or Heliax, or fit the mast unit.
+* **The cable makes an echo of its own**, which the loss above does not show (2026-12-29, computed: `sim/concept/cable_echo.py`). The card returns a little of what comes down the cable, the antenna returns a little of
+  that, and a copy of every message arrives one round trip late; the sending end makes another. With 14 dB of return loss at the antennas (a good one by its sheet), LMR-400 of the same length at both ends, and the two copies in step, at 5.8 GHz:
+
+  | cable at each end | the copies together, at most | 3 x 3 grid, thresholds set on the idle | 5 x 5 |
+  |---|---|---|---|
+  | 0.3 to 3 m | -19 to -21 dB | yes | **no** |
+  | 10 m | -26 dB | yes | yes |
+  | 20 m | -33 dB | yes | yes |
+
+  An antenna of 20 dB takes 6 dB off each line. The two cures of `sim/concept/NOTES.md` section 5 (thresholds set on received messages, silence after an answer) make all of these harmless. **So measure the antennas at the end of their cables before buying four alike**, and
+  either put the module right at the dish (under 5 cm between them, the copy is too early to matter) or do not fear a long cable for its echo: its loss is what costs.
 * **The mast unit** is then an option the range triggers, not a prerequisite: a PA and an LNA on a small board in a
   sealed box at the dish, powered up the coax by the module, no control lines (REVB_DESIGN_SPACE 4.3). It restores
   the whole loss. It is a second, small RF board, designed after the module works.

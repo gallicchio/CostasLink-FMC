@@ -1145,17 +1145,15 @@ L 911.9772 275.4
 L 911.9772 410.4 
 " clip-path="url(#p2ca0bfc37e)" style="fill: none; stroke-dasharray: 9,6; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.5"/>
    </g>
-   <g id="patch_7">
-    <path d="M 541.460147 450.9 
-L 541.460147 126.9 
-" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 541.460147 450.9 
-L 911.9772 450.9 
-" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
    <g id="text_28">
+    <g id="patch_7">
+     <path d="M 847.341177 272.1 
+L 910.824615 272.1 
+L 910.824615 253.760547 
+L 847.341177 253.760547 
+z
+" style="fill: #ffffff"/>
+    </g>
     <!-- threshold -->
     <g style="fill: #666666" transform="translate(848.041177 268.023047) scale(0.14 -0.14)">
      <defs>
@@ -1179,6 +1177,14 @@ z
     </g>
    </g>
    <g id="text_29">
+    <g id="patch_8">
+     <path d="M 847.341177 407.1 
+L 910.824615 407.1 
+L 910.824615 388.760547 
+L 847.341177 388.760547 
+z
+" style="fill: #ffffff"/>
+    </g>
     <!-- threshold -->
     <g style="fill: #666666" transform="translate(848.041177 403.023047) scale(0.14 -0.14)">
      <use xlink:href="#Inter-Regular-379"/>
@@ -1193,6 +1199,16 @@ z
     </g>
    </g>
    <g id="patch_9">
+    <path d="M 541.460147 450.9 
+L 541.460147 126.9 
+" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 541.460147 450.9 
+L 911.9772 450.9 
+" style="fill: none; stroke: #b3b3b3; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
     <path d="M 638.842674 296.613462 
 Q 621.062039 287.590879 603.281404 278.568295 
 " style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
@@ -1229,7 +1245,7 @@ Q 621.062039 287.590879 603.281404 278.568295
      <use xlink:href="#Inter-Regular-266" transform="translate(506.296875 0)"/>
     </g>
    </g>
-   <g id="patch_10">
+   <g id="patch_12">
     <path d="M 600.713319 178.2 
 Q 689.666563 178.2 778.619808 178.2 
 " style="fill: none; stroke: #191919; stroke-width: 1.5; stroke-linecap: round"/>
@@ -1566,7 +1582,7 @@ L 677.952558 99.9
 " style="fill: none; stroke-dasharray: 9.6,6.4; stroke-dashoffset: 0; stroke: #666666; stroke-width: 3.2"/>
   </g>
   <g id="text_34">
-   <g id="patch_11">
+   <g id="patch_13">
     <path d="M 855.907032 44.469727 
 L 912.397032 44.469727 
 Q 924.997032 44.469727 924.997032 31.869727 

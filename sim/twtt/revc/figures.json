@@ -121,8 +121,8 @@
   },
   {
    "term": "Station clocks, steered at 20 Hz",
-   "low_ps": 0.48097,
-   "high_ps": 0.587853,
+   "low_ps": 0.484298,
+   "high_ps": 0.59192,
    "kind": "averages",
    "evidence": "computed"
   },

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T01:10:27")
+		(date "2026-12-29T03:45:55")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -13520,7 +13520,7 @@
 		)
 		(comp
 			(ref "C1300")
-			(value "100p")
+			(value "1p5")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -21821,7 +21821,7 @@
 		)
 		(comp
 			(ref "C1350")
-			(value "100p")
+			(value "1p5")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
@@ -22475,7 +22475,7 @@
 		)
 		(comp
 			(ref "L811")
-			(value "18n")
+			(value "2n7")
 			(footprint "Inductor_SMD:L_0402_1005Metric")
 			(fields
 				(field

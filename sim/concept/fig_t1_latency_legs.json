@@ -8,8 +8,8 @@
    ],
    "this_board_low_typical_high_ns": [
     1.03,
-    1.13,
-    2.19
+    1.14,
+    2.2
    ]
   },
   {
@@ -55,8 +55,8 @@
     1.6
    ],
    "this_board_low_typical_high_ns": [
-    1.76,
-    1.9500000000000002,
+    1.79,
+    1.9900000000000002,
     2.5
    ]
   },
@@ -75,7 +75,7 @@
  ],
  "this_board_total_ns": [
   7.1,
-  9.3,
+  9.4,
   13.1
  ],
  "rev_a_total_measured_ns": [

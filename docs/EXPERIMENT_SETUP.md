@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.3 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.4 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
@@ -126,7 +126,7 @@ trigger jack; detector jack to transmit jack). How to take them:
    link will run at (the crossing moves with the level).
 4. **Measure the received edge at the comparators first** (requirement 1: 4 ns or less, 10 to 90 %). Rev A's edge was
    11.5 to 15.8 ns against 6.6 modelled, and that cost 3 to 6 ns of turnaround. The cause was the copper of its own
-   wires (computed, `sim/concept/edge.py`); this module's edge should be about 1.05 ns, with 10 to 28 % of overshoot
+   wires (computed, `sim/concept/edge.py`); this module's edge should be about 1.08 ns, with 10 to 28 % of overshoot
    (`docs/DESIGN_NOTES.md` 19.20). If it is slow, everything downstream is slow. Rev A's test 1 (a fast step into each stage in turn) is how to
    find where it goes. Look at the overshoot too, and for a line at 600 to 900 MHz
    at the arms' outputs with a spectrum analyzer. The 0.5 pF at C860, C861, C870 and C871 may not grow: 1 pF brings the amplifier near oscillation.

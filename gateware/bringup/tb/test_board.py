@@ -98,6 +98,16 @@ def t_selftest_jack():
     b.clean()
 
 
+def t_selftest_ends():
+    """The self-test's way through the card loses 44 to 58 dB, by the frequency and by 0.02 to 0.05 pF across two resistors (sim/aslaid/selftest_path.py): both ends."""
+    for more in (-8, 6):
+        b = Bench()
+        b.sim("set st_loss %g" % more)
+        b.m.selftest()
+        b.clean()
+        near(b.get("beat_hz"), 0, 200, "the beat, the way %+d dB from the middle" % more)
+
+
 def t_vadj_18():
     b = Bench(vadj=1.8)
     b.m.selftest()

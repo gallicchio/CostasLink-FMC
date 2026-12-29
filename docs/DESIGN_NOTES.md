@@ -542,8 +542,8 @@ short as the room allows; this table is the whole of each.
 
 | jack | label | carries | the limit, and where it comes from |
 |---|---|---|---|
-| J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
-| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
+| J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 1.5 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
+| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 1.5 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
 | J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
@@ -578,7 +578,7 @@ each line kept or changed for a stated reason (`gen/passives.json`'s "why" for e
 | 160 pF 0402 (2, the loop filters; 2026-12-16) | Murata GCM C0G ±1% (C1864374), 6 in stock | Yageo C576706, C0G ±5% (Extended) | the crossover moves 1.3 % at most (section 19.10) |
 
 Kept Extended, each because a Basic part would change what the circuit does: the RF chain's high-Q capacitors and
-wire-wound inductors (their makers' measured files are in the cascade) and its 100 pF DC blocks; the regulators',
+wire-wound inductors (their makers' measured files are in the cascade) and its 100 pF DC blocks (1.5 pF at the two antenna jacks since 2026-12-29, 19.23); the regulators',
 eFuses' and power-good dividers (no Basic part at those E96 values; the nearest change a rail or a threshold, and
 5V0_A must stay at 5.0 V or more for the DACs); the THS4541's 402 ohm, the ADC driver's 604 ohm (gone since 2026-11-26: its divider is 200 over 124 ohm, both already on the board), the PA's bias, the
 transmit drive network, the loop filters' 820 ohm, 6.8 nF and 160 pF (C0G for the loop); the 600 ohm ferrites (the
@@ -2756,7 +2756,7 @@ So the README's -20 dBm at 0 dB is right now, with 3 dB in hand; before, it was 
 
 **That rule is not enough (2026-12-28).** It protects the demodulator, and the comparators give way first. The TLV3801 on 3V3_CMP takes 3.6 V at an input (supply + 0.3 V, its data sheet, 6.1). -20 dBm at the jack with 0 dB is +12 dBm at the demodulator, which gives
 2.46 V of peak between its pins if it did not compress. The amplifier's 402/222 makes 4.45 V of that, 2.22 V on a leg, about a 2.40 V mid-point: 4.6 V. With the demodulator's compression (its 1 dB point is +8.3 dBm) it is 3.9 to 4.0 V (computed, `sim/circuit/rx_levels.py`, and again by hand).
-The amplifier on 5.1 V can put that out, and only 22 ohm, shared by the two or three comparators on the leg, stand between. A leg passes 3.6 V at about -25 dBm with 0 dB and -5 dBm with 20 dB. **The rule now: 0 dB up to -30 dBm at the jack, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that** (`docs/BRINGUP.md`
+The amplifier on 5.1 V can put that out, and only 22 ohm, shared by the two or three comparators on the leg, stand between. A leg passes 3.6 V at about -25 dBm with 0 dB and -5 dBm with 20 dB (a decibel lower since 19.23's match). **The rule now: 0 dB up to -30 dBm at the jack, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that** (`docs/BRINGUP.md`
 section 3). `clfmc.py` does not know it yet.
 
 *If the rule is ever to go:* a pad of 6 dB, 36 ohm for R836 and 150 ohm for R837 and R838, on the same pads. It leaves +13 dBm with U830 at 1 dB of compression and +14 a decibel above that, for 3 dB more of the receive gain. Not taken: it is a
@@ -2825,7 +2825,7 @@ and that strip's inductance are a parallel resonance near 800 MHz. There the cho
 | **10 pF at the chokes, as rev B and rev C were until now** | **-0.22 to 0.28** | **755 to 915 MHz** |
 | 10 pF, and 4.7 ohm in R810 and R830 | 0.37 | 765 to 780 MHz |
 | 100 pF | 0.25 (hot, 6 V: -0.38) | near 290 MHz |
-| **1 nF, fitted now** | **1.037** | **nowhere** |
+| **1 nF, fitted now** | **1.037** (1.002 since 19.23, at 100 MHz, where the pair loses 12 dB or more) | **nowhere** |
 
 Under 1 means that some passive antenna or load makes the pair oscillate; at zero and below, one near 50 ohm is enough. An antenna for 5 to 6 GHz, or a jack with nothing on it, can be anything at 800 MHz.
 A second count (Nyquist's, of the loop through the rail) says when it really starts: with 50 ohm on the antenna's side and nominal parts it does not; with the maker's 85 C file and a capacitive antenna, or 0.8 nH more in each 10 nF, it does. So some boards would have worked on some days.
@@ -2850,8 +2850,8 @@ the same mistake in it. The simulated board had two more, 10 dB in the self-test
 | | dB |
 |---|---|
 | the receive detector, under the demodulator's own power | 18 to 22 |
-| the transmit detector, under the TX jack | 22 to 32 |
-| the self-test's way, TX jack to RX jack | 41 to 54 |
+| the transmit detector, under the TX jack | 23 to 33 (22 to 32 until the parts of 19.23) |
+| the self-test's way, TX jack to RX jack | 44 to 58 (41 to 54 until the parts of 19.23) |
 
 - The guard starts from 25 dB, on the safe side, and the self-test then **measures** the figure on the board at hand, from a beat that the converter and the detector both see. A tap outside 12 to 30 dB stops the program.
 - With the levels right, the acceptance run's look for the calibration tone failed on a good board: -84 to -88 dBm at the receiver moves the converter by about a tenth of one of the eight-bit steps that reach the connector, and
@@ -2860,3 +2860,40 @@ the same mistake in it. The simulated board had two more, 10 dB in the self-test
 - **The lesson:** a program and the model it is tested on must not take a number from the same head. Each level in the model now names the script that computed it.
 
 Computed and simulated; no board exists.
+
+### 19.23 The antenna jacks returned a tenth of the wave: 1.5 pF and 2.7 nH (2026-12-29)
+
+**What was wrong.** The launch at each antenna jack is good: 29 dB of return loss by itself, solved in 3D. What stands behind it had been judged by the gain of the whole chain only. Taken by itself, the stretch from the RX jack
+to the first amplifier (the bias tee's 6.8 nH, a block, the self-test's 1 kohm, the amplifier's shunt coil, 13 mm of line) returned 10 to 14 dB, and the one from the power amplifier to the TX jack 9 to 10 dB. Seen from the cable, with every device
+in place, the card returned -10 dB at 5.25 GHz and -7 dB at 5.8 at RX, and -7 and -9 dB at TX. `sim/aslaid/chains.py` had computed each stretch since rev A's days and would have said so, but it was no gate, and a track's end 0.1 mm beside another
+track's axis had since made it read an open line.
+
+**Why it matters.** Gain is not the point: it cost 0.5 dB. A wave that comes down the antenna's cable goes back up it, meets the antenna, which returns some 14 dB by its sheet, and comes down again. That is a copy of every message, one round trip of the cable late,
+and both ends of the link make one. The clockless decision had been checked against copies in the air, never against this one (`sim/concept/cable_echo.py`, computed):
+
+| antenna 14 dB, 1 m of LMR-400 at each end, 5.8 GHz | the two copies | in step, at most | eats of the half step, 3 x 3 / 5 x 5 |
+|---|---|---|---|
+| 100 pF and 18 nH, until now | -21.5 and -23.8 dB | -16.5 dB | 0.41 / 0.72 |
+| **1.5 pF and 2.7 nH** | -25.3 and -25.1 dB | **-19.2 dB** | **0.34 / 0.58** |
+| the same with 20 m of cable | -38.6 and -38.4 dB | -32.5 dB | 0.19 / 0.31 |
+
+0.50 is the whole of the half step, and 0.15 / 0.24 of it go to the chain's own ringing (0.18 / 0.29 with the old parts, which rang a little more by themselves). So the 3 x 3 grid has room, and the 5 x 5 grid still wants one of: thresholds set on received messages with silence after an answer (both cures of
+`sim/concept/NOTES.md` section 5, which leave this echo harmless), an antenna that returns 20 dB or better, the module at the dish with under 5 cm between them, or a long cable.
+
+**What was done.** The first parts behind each jack are now the match of that stretch: **C1350 and C1300 are 1.5 pF (not 100), L811 is 2.7 nH (not 18)**. No copper moved, and one line was added to the bill (C412269; 1.5 pF was on it). Computed on the
+routed board, in 50 ohm, over 4.9 to 6.0 GHz:
+
+| | RX jack to the first amplifier | PA to the TX jack |
+|---|---|---|
+| return loss, before | 10.9 dB or better | 9.1 dB or better |
+| return loss, now | 22 dB or better | 13.3 dB or better |
+| loss at 5.8 GHz, before and now | 1.0, 0.5 dB | 1.4, 0.9 dB |
+
+- The receive loss saved stands in front of the first amplifier, so it is noise saved: about 0.2 dB. The chain has 0.3 to 1.0 dB more gain.
+- The amplifiers' stability is not touched where it counts: the receive pair's least mu is 1.002 or more from 0.1 to 8 GHz (`rail_loop.py`). At 100 MHz that is what 2.7 nH to ground leaves of any mu: the gain there is now -12 dB, not +4.
+- Below 1 GHz the input is now a high-pass: 9 to 15 dB off the phones at 700 to 900 MHz, 65 dB off FM radio. At 1.8 to 2.6 GHz it takes nothing off.
+- **What is left is not on this stretch.** The amplifiers themselves return 9 to 13 dB by their makers' files, so the card as seen from the cable is -16 dB (5.25 GHz) and -11 dB (5.8) at RX, -8 and -10 dB at TX. 3 dB of pad at an antenna's foot takes 6 dB off its echo.
+- The driver's stretch to the power amplifier returns 8 to 10 dB and stays so: the 0.3 pF its maker puts at the PA's input makes that, and without it the stretch returns 19 dB but the chain loses 1.1 dB at 5.8 GHz.
+
+**A gate asks it now**: `chains.py`, every stretch of both chains and the four LO legs against its maker's circuit, 18 dB at the RX jack's stretch and 12 dB at the TX jack's, with the old 100 pF planted at each run.
+

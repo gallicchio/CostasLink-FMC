@@ -1218,16 +1218,16 @@ z
     </g>
    </g>
    <g id="patch_10">
-    <path d="M 484.403552 375.196667 
-L 494.443001 375.196667 
-L 494.443001 396.17 
-L 484.403552 396.17 
+    <path d="M 484.748536 375.196667 
+L 494.787985 375.196667 
+L 494.787985 396.17 
+L 484.748536 396.17 
 z
 " clip-path="url(#p4830cfda47)" style="fill: #257de0"/>
    </g>
    <g id="text_25">
     <!-- 0.5 ps -->
-    <g style="fill: #191919" transform="translate(505.606755 391.867415) scale(0.17 -0.17)">
+    <g style="fill: #191919" transform="translate(505.95174 391.867415) scale(0.17 -0.17)">
      <use xlink:href="#Inter-Bold-53d"/>
      <use xlink:href="#Inter-Bold-5de" transform="translate(64.515625 0)"/>
      <use xlink:href="#Inter-Bold-543" transform="translate(97.28125 0)"/>

@@ -81,10 +81,10 @@ loop could lock two ways.
 The answer's path, in order:
 
 1. **Antenna jack to baseband.** Two low-noise amplifiers with a step attenuator between them (32 dB of gain, a noise
-   figure of 2.3 dB at the jack), then an I/Q demodulator (ADL5380) that mixes the signal with the receive oscillator
+   figure of 2.0 dB at the jack), then an I/Q demodulator (ADL5380) that mixes the signal with the receive oscillator
    down to I and Q.
 2. **A fast edge.** Two differential amplifiers (THS4541) bring I and Q to the comparators' level with an edge of
-   1.05 ns (10 to 90 %, simulated).
+   1.08 ns (10 to 90 %, simulated).
 3. **Nine comparators** (TLV3801, 225 ps): four thresholds an axis and the sign of I. Each has its own DAC channel,
    so each is trimmed by itself. Their LVDS outputs go straight into the FPGA's pins, 10 mm away.
 4. **Look-up tables** in the FPGA, on the FPGA board that this card plugs onto, turn the pattern into the answer. No flip-flop is in the
@@ -107,7 +107,7 @@ of the turnaround is the routed copper.
 
 ![The turnaround leg by leg, the last board beside this one](docs/tutorials/img/t1_latency_legs.png)
 
-Where the time goes, against rev A's measured 20 to 25 ns. The sum is **9.3 ns typical** (7.1 to 13.1 over process,
+Where the time goes, against rev A's measured 20 to 25 ns. The sum is **9.4 ns typical** (7.1 to 13.1 over process,
 voltage and temperature), and about 10.5 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
 needs. The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
@@ -155,18 +155,18 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 
 | | simulated, computed or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **9.3 ns typical, 7.1 to 13.1**; about 10.5 ns with a 1 ns settling delay: 2.1 m of RG58. The FPGA's share is scaled by what a bare ZU9EG measured on 2026-12-29. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **9.4 ns typical, 7.1 to 13.1**; about 10.5 ns with a 1 ns settling delay: 2.1 m of RG58. The FPGA's share is scaled by what a bare ZU9EG measured on 2026-12-29. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
 | RX jack to an output jack | about 7 to 11 ns, est. | |
 | input jack to TX jack | about 5 ns, est. | |
-| received edge at the comparators, 10 to 90 % | 1.05 ns, with 10 to 17 % of overshoot (simulated, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
+| received edge at the comparators, 10 to 90 % | 1.08 ns, with 10 to 17 % of overshoot (simulated, `sim/concept/latency.py`, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
 | band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 31.8 to 32.8 dB across 4.9 to 6.0 GHz (32.1 at 5.8), as laid, a 3 dB pad before the demodulator included | |
-| receive noise figure, at the jack | 2.3 dB with no attenuation; under 3 dB up to 8 dB of attenuation | |
+| receive gain, RX jack to the demodulator | 32.5 to 33.1 dB across 4.9 to 6.0 GHz (33.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
+| receive noise figure, at the jack | 2.0 dB with no attenuation; 3 dB or less up to 10 dB of attenuation | |
 | receive level | a peak of −57 dBm (3 x 3 grid; −52 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
-| transmit gain, modulator to TX jack | 33.7 to 35.2 dB across 4.9 to 6.0 GHz (33.9 at 5.8), as laid | |
-| antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
+| transmit gain, modulator to TX jack | 33.9 to 35.4 dB across 4.9 to 6.0 GHz (34.2 at 5.8), as laid | |
+| antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 16 dB at 5.25 GHz and 11 at 5.8 (RX), 8 and 10 dB (TX), as laid | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
 | power | about 1000 mA from the carrier's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**: more than a carrier gives, so a fully used card runs from its own DC jack | |
@@ -262,8 +262,8 @@ First power-up, rail by rail and connector by connector: [`docs/BRINGUP.md`](doc
 
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, with the
-line the board needs between them. At 5.8 GHz the receiver is 1.4 dB under it and the transmitter 1.0 dB; across the
-band the worst are 2.2 and 2.4 dB, where the makers' circuits peak and this board does not. A search over the
+line the board needs between them. At 5.8 GHz the receiver is 0.6 dB under it and the transmitter 0.8 dB; across the
+band the worst are 1.5 and 2.0 dB, where the makers' circuits peak and this board does not. A search over the
 matching parts' values found none that lifts the low end of the band without losing gain at 5.8 GHz. An attenuator
 sets each chain's level, so this costs a little margin and no function
 ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).

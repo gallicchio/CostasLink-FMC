@@ -54,10 +54,10 @@ calculation, leg by leg and once whole in the time domain (`sim/concept/latency.
 
 | | low | typical | high |
 |---|---|---|---|
-| no strobe, the plain table of `gateware/fastpath/fastpath.v` | 7.1 ns | **9.3 ns** | 13.1 ns |
+| no strobe, the plain table of `gateware/fastpath/fastpath.v` | 7.1 ns | **9.4 ns** | 13.1 ns |
 | with a settle strobe of 1 ns | | **about 10.5 ns** | |
 
-(8.9 ns until the FPGA was measured, 2026-12-29. 8.6 ns, 6.7 to 12.3, until the evening of the 28th: the model then got the amplifier as its sheet has it, the copper of each baseband node, and the 0.5 pF across each
+(9.3 ns until the antenna jacks were matched, 2026-12-29: the sum went from 9.32 to 9.37. 8.9 until the FPGA was measured, the same night. 8.6 ns, 6.7 to 12.3, until the evening of the 28th: the model then got the amplifier as its sheet has it, the copper of each baseband node, and the 0.5 pF across each
 amplifier's feedback that halves its overshoot. `sim/concept/NOTES.md`, section 2.)
 
 The 5 x 5 grid takes up to 0.4 ns more, and a strobe of 1.0 to 1.6 ns or more counted from its first comparator, which it cannot do without
@@ -66,7 +66,7 @@ The 5 x 5 grid takes up to 0.4 ns more, and a strobe of 1.0 to 1.6 ns or more co
 **The weakest assumption** is the connector with the carrier's traces (0.2 to 1.2 ns both ways, a guess). The FPGA's scaling was the other one until a ZU9EG
 was measured on 2026-12-29: 0.71 to 0.73 of Vivado's slow corner at about 30 C, one chip. Until 2026-12-28 it was the received edge: rev A lost 4 to 7 ns there, and nobody knew why. Its model had left out the copper of its
 own wires, 37 to 151 mm behind 200 and 240 ohm; with it the model gives 14.2 to 14.6 ns from 10 to 90 %, and 11.5 to 15.8 were measured
-(`sim/concept/edge.py`, computed). This board's edge is 1.05 ns, and 2.2 with every stray capacitance five times what it is taken to be (simulated).
+(`sim/concept/edge.py`, computed). This board's edge is 1.08 ns, and 2.2 with every stray capacitance five times what it is taken to be (simulated).
 It remains the first thing to measure.
 
 The figure given to Jason on 2026-11-25 was 9 to 10 ns, with the TLV3604 comparator (0.8 ns); the TLV3801 chosen

@@ -63,7 +63,7 @@ def rows():
     table = [
         ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
         ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 10\.5 ns" % (N, N, N), [typ, lo, hi]),
-        ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [built["rise"], built["over"]]),
+        ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [lat["edge_10_90_ns"]["at_comparators"], built["over"]]),
         ("README.md", r"\| %s dB for the 3 x 3 grid, %s dB for the 5 x 5: one false" % (N, N), [d3, d5]),
         ("README.md", r"%s dB at the peak and the 5 x 5 %s \(one" % (N, N), [d3, d5]),
         ("README.md", r"\(%s at 5\.8\), as laid, a 3 dB pad" % N, [rx]),
