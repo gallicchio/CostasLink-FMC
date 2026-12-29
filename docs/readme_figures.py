@@ -195,6 +195,8 @@ def crop_renders():
         im = Image.open(src).convert("RGBA")
         box = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
         im = im.crop((max(box[0] - 12, 0), max(box[1] - 12, 0), min(box[2] + 12, im.width), min(box[3] + 12, im.height)))
+        if name != "angle":                     # seen straight on, the renderer's shadows are three shifted copies of the outline: out, but the picture keeps its size (figs_board.py counts pixels)
+            im.putalpha(im.getchannel("A").point(lambda v: 0 if v < 252 else v))
         out = os.path.join(IMG, "readme_render_%s.png" % name)
         im.save(out, optimize=True)
         print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), im.width, im.height))
@@ -743,7 +745,7 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
                 kd = bad[-1] + 1 if len(bad) else 0
                 if kd < N:
                     axp.plot(I[kd], Q[kd], "D", ms=6, color=ORANGE, mec=SURFACE, mew=0.8, zorder=5)
-                    times.append(t[kd] - T0)
+                    times.append(t[kd] - dt / 2 - T0)         # it crosses between two points of the time axis
                 axp.plot(A + i, j, "o", ms=6, mfc=SURFACE, mec=INK, mew=1.2, zorder=6)
         axp.plot(A, 0, "o", ms=10, color=BLUE, mec=SURFACE, mew=1.5, zorder=7)
         axp.annotate("idle: the carrier\nthe loop locks to", (A, 0), xytext=(A + 0.55, -0.32) if n == 1 else (A + 0.22, -2.7),
@@ -755,8 +757,8 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
         axp.set_title(name, fontsize=11.5)
         axp.grid(False)
         summary[n] = (min(times), max(times))
-        _subtitle(axp, "%.0f dB in 200 MHz (it needs %.0f); decided %.1f to %.1f ns after the edge reaches the far modulator" % (
-            snr, need, min(times), max(times)))
+        _subtitle(axp, "decided %.3g to %.3g ns after the edge reaches the far modulator" % (
+            round(min(times), 1), round(max(times), 1)))
         axt.set_xlim(0, T0 + HOLD + 12); axt.set_xlabel("ns"); axt.set_ylabel("steps from the idle")
         axt.set_title("I (blue), Q (orange): each message 20 ns, then back", fontsize=10)
     fig.legend(handles=[Line2D([], [], color=SEQ[5], lw=0.9, marker=".", mfc=INK, mec=INK, ms=6, label="without noise, a dot every 1 ns"),
@@ -767,8 +769,8 @@ def iq_trajectories(fc=5.8e9, save=True, runs=16, seed=1):
     fig.suptitle("From the idle to every message, through the board's own chains (simulated)", x=0.06, ha="left",
                  fontsize=12.5, fontweight="bold", color=INK, y=0.995)
     fig.text(0.06, 0.968, "%.1f GHz carrier through the board's chains as laid and routed; the noise of a demonstration "
-             "across the lab with rev A's dishes and 10 m cables: %.0f dB jack to jack, the idle at %.0f dBm into the RX jack"
-             % (fc / 1e9, LAB_PATH_DB, TX_PEAK_DBM - IDLE_BELOW_DB - LAB_PATH_DB), fontsize=9, color=INK2, ha="left")
+             "across the lab: the idle at %.0f dBm into the RX jack, %.0f dB above the noise (needed: %.0f)"
+             % (fc / 1e9, TX_PEAK_DBM - IDLE_BELOW_DB - LAB_PATH_DB, snr, need), fontsize=9, color=INK2, ha="left")
     fig.subplots_adjust(top=0.91, bottom=0.08, hspace=0.32, wspace=0.22)
     if save:
         _save(fig, "readme_iq", png=True, dpi=130)

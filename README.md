@@ -1,6 +1,6 @@
 # CostasLink-FMC
 
-**A 5 to 6 GHz radio link that answers a message in about 12 ns, on an FMC card, for quantum position verification.**
+**A 5 to 6 GHz radio link, designed to answer a message in about 12 ns, for quantum position verification.** It is a card that plugs onto an FPGA board (by FMC, the standard connector for that).
 Two and a half metres of cable add about as much delay as this card's whole path from its receive jack, through the FPGA, to its transmit jack. The experiment's photon detectors and Pockels-cell triggers plug into the same card, on the same fast path, and
 two cards can compare their stations' clocks over the link to picoseconds.
 
@@ -8,7 +8,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 
 > **Where it stands.** No board of this design has been built. Everything below is simulated, computed or estimated
 > unless it says **measured**; what is measured was measured on the predecessor,
-> [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board.
+> [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A") and its antennas, or on a bare FPGA board.
 > This page describes **rev C**, the design in `hardware/` and `mfg/release_revC/`: reviewed, checked and not ordered.
 > **Rev B**, the same radio without the station clock, is kept frozen and can be ordered as it is, from
 > `mfg/revB-potential-release-2026-12-26/` alone. Which is which: the top of [`HANDOFF.md`](HANDOFF.md).
@@ -29,31 +29,28 @@ What listeners ask afterwards, answered in a few lines each: [questions](docs/tu
 | [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
 | Starts from nothing: the race against light, and its quantum version; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating; a carrier from a crystal, and locking to it; deciding with comparators and no clock, and the table in the FPGA; one message through the card, a wire that hears its own echo, the 12 ns leg by leg, and how to time them; noise and range; echoes, and other people's waves | Two clocks compared through an unknown delay; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock; timing an edge to 5 ps with a 2 ns clock (measured); the card's own calibration loops, the clock as a comb of tones, and taking turns on one antenna | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, what each one asks and what it caught; gain staging, why the first amplifier decides the noise, why every fast trace is 50 ohm, and a 3D field solve set moving |
 
-**The ideas, animated.** Each runs for 20 to 60 seconds and loops; click one to play it.
-
-| | | | | | |
-|---|---|---|---|---|---|
-| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![Impostors and a photon](docs/tutorials/anim/impostors.png)](docs/tutorials/anim/impostors.gif)<br>Impostors and a photon | [![One message, five forms](docs/tutorials/anim/forms.png)](docs/tutorials/anim/forms.gif)<br>One message, five forms | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave |
-| [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![How a dish makes a beam](docs/tutorials/anim/beam.png)](docs/tutorials/anim/beam.gif)<br>How a dish makes a beam | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier | [![How a circuit multiplies](docs/tutorials/anim/flip.png)](docs/tutorials/anim/flip.gif)<br>How a circuit multiplies | [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock |
-| [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![The eye diagram](docs/tutorials/anim/eye.png)](docs/tutorials/anim/eye.gif)<br>The eye diagram | [![Real parts bend the grid](docs/tutorials/anim/bent.png)](docs/tutorials/anim/bent.gif)<br>Real parts bend the grid | [![Wait until it settles](docs/tutorials/anim/settle.png)](docs/tutorials/anim/settle.gif)<br>Wait until it settles | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program |
-| [![A wire hears its own echo](docs/tutorials/anim/wireecho.png)](docs/tutorials/anim/wireecho.gif)<br>A wire hears its own echo | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Twelve nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Twelve nanoseconds | [![How to time 12 ns](docs/tutorials/anim/ownring.png)](docs/tutorials/anim/ownring.gif)<br>How to time 12 ns | [![What is a decibel?](docs/tutorials/anim/decibel.png)](docs/tutorials/anim/decibel.gif)<br>What is a decibel? | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB |
-| [![How many photons is that?](docs/tutorials/anim/photons.png)](docs/tutorials/anim/photons.gif)<br>How many photons is that? | [![Follow the power](docs/tutorials/anim/budget.png)](docs/tutorials/anim/budget.gif)<br>Follow the power | [![A message comes twice](docs/tutorials/anim/echo.png)](docs/tutorials/anim/echo.gif)<br>A message comes twice | [![A dish has an echo too](docs/tutorials/anim/inside.png)](docs/tutorials/anim/inside.gif)<br>A dish has an echo too | [![An edge is many tones](docs/tutorials/anim/tones.png)](docs/tutorials/anim/tones.gif)<br>An edge is many tones | [![The price of speed](docs/tutorials/anim/window.png)](docs/tutorials/anim/window.gif)<br>The price of speed |
-| [![Hear a whisper while you shout](docs/tutorials/anim/shout.png)](docs/tutorials/anim/shout.gif)<br>Hear a whisper while you shout | [![Two dishes, one star](docs/tutorials/anim/fringe.png)](docs/tutorials/anim/fringe.gif)<br>Two dishes, one star | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![From a phase to a time](docs/tutorials/anim/phase.png)](docs/tutorials/anim/phase.gif)<br>From a phase to a time | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away |
-| [![Two clocks make one good one](docs/tutorials/anim/steer.png)](docs/tutorials/anim/steer.gif)<br>Two clocks make one good one | [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![The card times itself](docs/tutorials/anim/selfcal.png)](docs/tutorials/anim/selfcal.gif)<br>The card times itself | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Finer than one step](docs/tutorials/anim/dither.png)](docs/tutorials/anim/dither.gif)<br>Finer than one step |
-| [![A slow clock, a fast edge](docs/tutorials/anim/sampler.png)](docs/tutorials/anim/sampler.gif)<br>A slow clock, a fast edge | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Eight sheets of copper](docs/tutorials/anim/sheets.png)](docs/tutorials/anim/sheets.gif)<br>Eight sheets of copper | [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test |
-| [![A long wire is slow to fill](docs/tutorials/anim/fillwire.png)](docs/tutorials/anim/fillwire.gif)<br>A long wire is slow to fill | [![Why an amplifier overshoots](docs/tutorials/anim/overshoot.png)](docs/tutorials/anim/overshoot.gif)<br>Why an amplifier overshoots | [![How a circuit howls](docs/tutorials/anim/howl.png)](docs/tutorials/anim/howl.gif)<br>How a circuit howls | [![When is a wire a line?](docs/tutorials/anim/wireline.png)](docs/tutorials/anim/wireline.gif)<br>When is a wire a line? | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad |
-| [![One echo cancels another](docs/tutorials/anim/cancel.png)](docs/tutorials/anim/cancel.gif)<br>One echo cancels another | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |  |  |
+The fifty-six animations stand [together further down](#the-ideas-animated).
 
 ## The problem
 
 ![Proving where you are: a race against light](docs/tutorials/anim/race.gif)
 
-In quantum position verification, verifiers send a prover challenges by radio and time its answers. A prover that
-answers fast enough must be where it claims to be, because light could not have carried the challenge to an
-accomplice elsewhere and back in time. But for as long as the prover's own electronics take, the answer could have
+In position verification, verifiers send a prover challenges and time its answers. Whoever answers fast enough must be near the place
+where the challenges meet, because light could not have carried them elsewhere and back in time.
+
+With ordinary messages two impostors could still cheat: one near each verifier, each keeps a copy of what it hears and passes one on, and both
+answer in time. So one challenge is a **single photon**, which cannot be copied. The other comes by radio and says how that photon is to be
+measured. At the prover the radio message sets a Pockels cell in front of the photon detectors, a detector clicks, and the click is the answer, sent
+back by radio. This card is the radio both times. The impostors must now guess, and no pair without entanglement
+shared beforehand can be right more than 85 % of the time ([the film](docs/tutorials/anim/impostors.mp4), [where the bound is from](docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md#2-the-quantum-version-one-challenge-is-a-photon)).
+
+But for as long as the prover's own electronics take, the answer could have
 come from anywhere that light crosses in that time: **30 cm for every nanosecond**. A clocked software radio takes a
 microsecond or more, which is hundreds of metres. Rev A took 20.4 to 25 ns (measured). This card is designed for
-about 12 ns: 3.6 m.
+about 12 ns from its receive jack to its transmit jack: a stretch of 3.6 m, 1.8 m to either side. With the optics in between, the card is in the loop twice: from its receive jack to a trigger output, and from a detector's
+click to its transmit jack. Of the 69 ns that the whole loop takes at the least (±10 m), 19 are the card's (estimated).
+
+![The prover's loop: the card, the Pockels cell, the photon detector, the card again, with the least each can take](docs/tutorials/img/t1_02_station.png)
 
 ## The method: decide without a clock
 
@@ -69,13 +66,13 @@ coordinates are called I and Q ([Tutorial 1, section 3](docs/tutorials/1_a_radio
 The far transmitter idles on its bare carrier, one point of that plane. A message is one step on the I/Q plane to a point of a 3 x 3 grid
 (8 messages) or a 5 x 5 grid (24), held for 20 ns, and back. The receiver mixes the signal down to I and Q and
 compares each with fixed thresholds between the grid's rows and columns. The pattern of comparators that have
-tripped is the message, decided on the edge as the signal crosses, not after the symbol is over.
+tripped is the message, decided on the edge as the signal crosses, not after the symbol is over. (The 5 x 5 grid's logic waits 1 to 1.7 ns more, until the edge has come to rest.)
 
 ![The pattern of comparators is the message](docs/tutorials/anim/windows.gif)
 
-Idling *on the carrier* does a second job: any stream of messages averages to the idle, so there is always power at
-the carrier and exactly one phase for the receiver to lock to. Rev A's two-phase signal averaged to nothing and its
-loop could lock two ways.
+Idling *on the carrier* does a second job: a stream in which all messages are equally frequent averages to the idle, so there is always power at
+the carrier and exactly one phase for the receiver to lock to. Rev A's two-phase signal averaged to nothing, and its
+loop, a Costas loop, could lock two ways. (The project is named after that loop, and this card no longer needs one.)
 
 ## How this board does it
 
@@ -89,8 +86,8 @@ The answer's path, in order:
 2. **A fast edge.** Two differential amplifiers (THS4541) bring I and Q to the comparators' level with an edge of
    1.08 ns (10 to 90 %, simulated).
 3. **Nine comparators** (TLV3801, 225 ps): four thresholds an axis and the sign of I. Each has its own DAC channel,
-   so each is trimmed by itself. Their LVDS outputs go straight to the FPGA's pins, through the connector 10 mm away.
-4. **Look-up tables** in the FPGA, on the FPGA board that this card plugs onto, turn the pattern into the answer. No flip-flop is in the
+   so each is trimmed by itself. Their outputs, each a pair of wires with opposite signals (LVDS), go straight to the FPGA's pins, through the connector 10 mm away.
+4. **Look-up tables** in the FPGA, on the board that this card plugs onto, turn the pattern into the answer: any fixed rule that one chooses. No flip-flop is in the
    path. The same tables read the six inputs from the photon detectors and drive the six 5 V trigger outputs.
 5. **No transmit converter.** Eight of the FPGA's own LVDS pairs are added through resistor arrays into five levels
    an axis, which drive the I/Q modulator (ADL5375) directly.
@@ -103,9 +100,9 @@ the transmitter into the receiver.
 ![The board from above with the receive path along one edge and the transmit path along the other](docs/tutorials/img/t1_07_board.png)
 
 On the board the signal crosses once each way: antenna jacks at the free end, the FPGA's connector at the other, the
-receive chain along one long edge and the transmit chain along the other. Distance is most of what is left: 1.8 ns
+receive chain along one long edge and the transmit chain along the other. Distance is now the largest part, 5 of the 12 ns: 1.8 ns
 of the turnaround is the routed copper, and 3 ns more are the FPGA board's own wires between its connector and
-its chip, there and back (measured on a ZCU102).
+its chip, there and back (measured on a ZCU102, the evaluation board from AMD that this card is laid out for first).
 
 ![One message through the card: wave, bits, wave](docs/tutorials/anim/through.gif)
 
@@ -125,7 +122,7 @@ with a cable and 40 dB of attenuators from its transmit jack to its receive jack
 must keep its own +20 dBm out of its receiver: 61 to 88 dB in all, by grid and distance, with the carriers 500 MHz
 apart. What the antennas do not give, a filter ahead of the receive jack must, and it adds 0.6 to 1.8 ns. And an antenna is not a point:
 in each of the lab's grid dishes a wave spends 1.6 ns between the mirror and the plug (measured), 3.2 ns for the way in and the way out. With the carriers
-900 MHz apart and 65 dB between the antennas the 3 x 3 grid needs none at 1 km (computed,
+900 MHz apart and 65 dB between the antennas the 3 x 3 grid needs no filter at 1 km (computed,
 [`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 7).
 
 ### The same card as a schematic
@@ -138,6 +135,23 @@ framed sections, and the boxes have one meaning a colour: yellow says what a par
 ![The receiver's sheet: antenna feed, gain, demodulator, amplifiers and nine comparators, each section in a frame with its reasons](docs/images/schematic/02_rx.png)
 
 [All fourteen pages as one PDF](docs/images/CostasLink-FMC_schematic.pdf), or [as pictures](docs/images/schematic).
+
+## The ideas, animated
+
+Each runs for 20 to 60 seconds and loops; click one to play it.
+
+| | | | | | |
+|---|---|---|---|---|---|
+| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One challenge is a photon](docs/tutorials/anim/qpv.png)](docs/tutorials/anim/qpv.gif)<br>One challenge is a photon | [![Impostors and a photon](docs/tutorials/anim/impostors.png)](docs/tutorials/anim/impostors.gif)<br>Impostors and a photon | [![One message, five forms](docs/tutorials/anim/forms.png)](docs/tutorials/anim/forms.gif)<br>One message, five forms | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave |
+| [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![How a dish makes a beam](docs/tutorials/anim/beam.png)](docs/tutorials/anim/beam.gif)<br>How a dish makes a beam | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier | [![How a circuit multiplies](docs/tutorials/anim/flip.png)](docs/tutorials/anim/flip.gif)<br>How a circuit multiplies | [![5.8 GHz from a crystal](docs/tutorials/anim/pll.png)](docs/tutorials/anim/pll.gif)<br>5.8 GHz from a crystal | [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock |
+| [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![The eye diagram](docs/tutorials/anim/eye.png)](docs/tutorials/anim/eye.gif)<br>The eye diagram | [![Real parts bend the grid](docs/tutorials/anim/bent.png)](docs/tutorials/anim/bent.gif)<br>Real parts bend the grid | [![Wait until it settles](docs/tutorials/anim/settle.png)](docs/tutorials/anim/settle.gif)<br>Wait until it settles | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program |
+| [![A wire hears its own echo](docs/tutorials/anim/wireecho.png)](docs/tutorials/anim/wireecho.gif)<br>A wire hears its own echo | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Twelve nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Twelve nanoseconds | [![How to time 12 ns](docs/tutorials/anim/ownring.png)](docs/tutorials/anim/ownring.gif)<br>How to time 12 ns | [![What is a decibel?](docs/tutorials/anim/decibel.png)](docs/tutorials/anim/decibel.gif)<br>What is a decibel? | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB |
+| [![How many photons is that?](docs/tutorials/anim/photons.png)](docs/tutorials/anim/photons.gif)<br>How many photons is that? | [![Follow the power](docs/tutorials/anim/budget.png)](docs/tutorials/anim/budget.gif)<br>Follow the power | [![A message comes twice](docs/tutorials/anim/echo.png)](docs/tutorials/anim/echo.gif)<br>A message comes twice | [![A dish has an echo too](docs/tutorials/anim/inside.png)](docs/tutorials/anim/inside.gif)<br>A dish has an echo too | [![An edge is many tones](docs/tutorials/anim/tones.png)](docs/tutorials/anim/tones.gif)<br>An edge is many tones | [![The price of speed](docs/tutorials/anim/window.png)](docs/tutorials/anim/window.gif)<br>The price of speed |
+| [![Hear a whisper while you shout](docs/tutorials/anim/shout.png)](docs/tutorials/anim/shout.gif)<br>Hear a whisper while you shout | [![Two dishes, one star](docs/tutorials/anim/fringe.png)](docs/tutorials/anim/fringe.gif)<br>Two dishes, one star | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers | [![From a phase to a time](docs/tutorials/anim/phase.png)](docs/tutorials/anim/phase.gif)<br>From a phase to a time | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away |
+| [![Two clocks make one good one](docs/tutorials/anim/steer.png)](docs/tutorials/anim/steer.gif)<br>Two clocks make one good one | [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![The card times itself](docs/tutorials/anim/selfcal.png)](docs/tutorials/anim/selfcal.gif)<br>The card times itself | [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Finer than one step](docs/tutorials/anim/dither.png)](docs/tutorials/anim/dither.gif)<br>Finer than one step |
+| [![A slow clock, a fast edge](docs/tutorials/anim/sampler.png)](docs/tutorials/anim/sampler.gif)<br>A slow clock, a fast edge | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Eight sheets of copper](docs/tutorials/anim/sheets.png)](docs/tutorials/anim/sheets.gif)<br>Eight sheets of copper | [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test |
+| [![A long wire is slow to fill](docs/tutorials/anim/fillwire.png)](docs/tutorials/anim/fillwire.gif)<br>A long wire is slow to fill | [![Why an amplifier overshoots](docs/tutorials/anim/overshoot.png)](docs/tutorials/anim/overshoot.gif)<br>Why an amplifier overshoots | [![How a circuit howls](docs/tutorials/anim/howl.png)](docs/tutorials/anim/howl.gif)<br>How a circuit howls | [![When is a wire a line?](docs/tutorials/anim/wireline.png)](docs/tutorials/anim/wireline.gif)<br>When is a wire a line? | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad |
+| [![One echo cancels another](docs/tutorials/anim/cancel.png)](docs/tutorials/anim/cancel.gif)<br>One echo cancels another | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |  |  |
 
 ## Time between stations (rev C)
 
@@ -152,7 +166,8 @@ transmitter and receiver delay, so rev C measures both on the card itself.
 Rev C adds, on a tongue 45 mm long between the antenna jacks:
 
 - **a station clock**: one low-noise 250 MHz oscillator (Si549), steered by the two-way result, from which the
-  FPGA's time base, both carriers (21 and 23 times 250 MHz: 5.25 and 5.75 GHz) and the clock outputs are all cut;
+  FPGA's time base, both carriers (21 and 23 times 250 MHz: 5.25 and 5.75 GHz) and the clock outputs are all cut. (This is
+  a mode of its own. As a pure message link the receiver follows the far station's carrier instead, [as below](#locking-to-the-carrier));
 - **a calibration tone**: the same clock through a fast gate makes a comb with a line on each carrier, fed into the
   receiver to read its delay;
 - **a transmit monitor**: a mixer at the antenna jack that compares what is sent with the same comb line;
@@ -187,7 +202,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | received edge at the comparators, 10 to 90 % | 1.08 ns, with 10 to 17 % of overshoot (simulated, `sim/concept/latency.py`, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
 | carrier loop | one lock point; locks from anywhere within ±500 kHz in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
-| band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
+| band | 5 to 6 GHz, receive and transmit, each with its own synthesized oscillator (LO) | |
 | receive gain, RX jack to the demodulator | 32.5 to 33.1 dB across 4.9 to 6.0 GHz (33.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
 | receive noise figure, at the jack | 2.0 dB with no attenuation; 3 dB or less up to 10 dB of attenuation | |
 | receive level | a peak of −57 dBm (3 x 3 grid; −53 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
@@ -195,7 +210,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 6.7 dB or better (TX) in the two bands, with both jacks' copper solved in 3D: there the amplifiers' own return counts, not the jack's | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | about 1000 mA from the carrier's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**: more than a carrier gives, so a fully used card runs from its own DC jack | |
+| power | about 1000 mA from the FPGA board's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**, 14 W of it as heat on the card: more than an FPGA board gives, so a fully used card runs from its own DC jack | |
 | cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
 | **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.1 ps or less of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
 | the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
@@ -204,9 +219,9 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | a time stamp on an input | 12 ps rms on a Zynq-7000, est. | **4.6 to 5.4 ps rms** in a ZCU102's logic, no card fitted |
 | inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended 5 V outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more; CLK OUT and PPS OUT at 3.3 V, retimed by the station clock | |
-| carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | a T, 213 x 68.5 mm, 8 layers, 1109 parts: 76.5 mm on the carrier, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
-| enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
+| FPGA boards | with an FMC LPC connector and 1.8 or 2.5 V on it for the signals (VADJ): ZCU102, ZC706, ZedBoard; pins mapped and timed at five such connectors | |
+| board | a T, 213 x 68.5 mm, 8 layers, 1109 parts: 76.5 mm over the FPGA board, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
+| enclosure | none of its own: it rides on its FPGA board, in the lab or in that board's box on the roof | |
 
 ## Range
 
@@ -224,7 +239,7 @@ How far one link reaches at 5.8 GHz, by link budget (estimated), for the 3 x 3 g
 | 20 m of cable; a +30 dBm PA and an LNA at each dish | 6.5 km | 4.0 km |
 
 **3 km on the 3 x 3 grid** is 3.3 dB beyond the bare module. A +27 dBm amplifier and an LNA at each dish reach it
-with 3.7 dB to spare, and the antenna jacks already carry their DC (10 to 15 V, 0.5 A).
+with 3.7 dB to spare. The receive jack already carries the LNA's DC (10 to 15 V, 0.5 A); for the amplifier's, a coil (L1301) has to be soldered on at the transmit jack.
 
 The budget: +20 dBm at the transmitter's peak; 24 dBi dishes at both ends; free space, 107.7 dB
 at 1 km; 4 dB allowed for cables, connectors, pointing and polarisation; a 3 dB noise figure in 200 MHz: 44 dB of
@@ -253,8 +268,8 @@ the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors th
 | REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +10 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
 | REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
-| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the carrier's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
-| FMC connector (back) | in from the carrier | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| FMC connector (back) | in from the FPGA board | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name, direction and limit are on the silkscreen beside it. The reasons for each limit:
 [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) section 14. Seven LEDs on the long edge show power, the two
@@ -273,14 +288,14 @@ all off, for the optics lab.
   antenna end), at 2 m/s or more; or along it at 3 m/s or more. A 60 to 80 mm 12 V fan on the card's own header does
   it. The power amplifier's ground lead is rated to 85 °C: with air at 25 °C it reaches 74 °C with 2 m/s across the
   card, 87 °C with 2 m/s along it, and about 103 °C in still air (simulated, `sim/thermal.py`; a release gate).
-- **From the carrier's 12 V alone** the card runs as the radio: about 1000 mA typical with its fan, of the 1 A that
-  the FMC standard asks of a carrier, with no margin.
-- **With the station clock and the tone on** it draws 1273 mA, 15.3 W: use the DC jack. A supply in the jack powers
-  everything, and the carrier's 12 V then carries nothing. Its plug goes in first and the supply is switched on
+- **From the FPGA board's 12 V alone** the card runs as the radio: about 1000 mA typical with its fan (computed), of the 1 A that
+  the FMC standard asks of such a board, with no margin.
+- **With the station clock and the tone on** it should draw 1273 mA, 15.3 W (computed): use the DC jack. A supply in the jack powers
+  everything, and the FPGA board's 12 V then carries nothing. Its plug goes in first and the supply is switched on
   second.
 - **The DC jack is also the only source for the antenna feeds**: each antenna jack has a bias tee for 10 to 15 V,
   up to 0.5 A, for an amplifier at the dish (the transmit jack's only once L1301 is soldered on).
-- The carrier must be on either way: its VADJ drives the lines to the FPGA.
+- The FPGA board must be on either way: its VADJ drives the lines to the FPGA.
 
 First power-up, rail by rail and connector by connector: [`docs/BRINGUP.md`](docs/BRINGUP.md).
 
@@ -314,8 +329,8 @@ the strip) the field under the pad reaches the bottom pour, which keeps the wide
 ![Rev C's routed copper with the receive path, the transmit path and the 50 ohm lines drawn over it](docs/tutorials/img/t1_09_copper.png)
 
 Rev C's fast path is rev B's copper, piece for piece
-([`tools/fastpath_same.py`](tools/fastpath_same.py)). Each leg is measured pin to pin through the routed copper, vias
-included ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
+([`tools/fastpath_same.py`](tools/fastpath_same.py)). The length of each leg is read from the board file, pin to pin through the routed copper, vias
+included, and the delay is computed from it ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
 [`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)):
 
 | leg | its longest net | length | vias | delay |
@@ -333,7 +348,7 @@ included ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
 | FMC to the output drivers, through their level translators | OUT5 | 113 mm | 5 | 0.81 ns |
 | output drivers to the jacks | OUT4_JACK | 8 mm | 0 | 0.05 ns |
 
-The antenna jacks are at the far end of the board from the connector, and distance is most of what is left: the
+The antenna jacks are at the far end of the board from the connector, and distance is the largest part of what is left: the
 board was lengthened for the inputs and outputs (`docs/IO_OPTIONS.md`).
 
 Every differential pair is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
@@ -357,7 +372,7 @@ rev A's was, with 10 m of foam coax to a dish at each end and about 16 m of air.
 grids' peaks). Sixteen noisy runs a message are drawn faintly round each path.
 
 The 3 x 3 grid's messages are decided 4.4 to 4.5 ns after the edge reaches the far modulator, the 5 x 5 grid's in
-4.5 to 4.7 ns. Each step overshoots by a sixth of its size and settles. The 0.5 pF across each amplifier's feedback
+4.4 to 4.7 ns. Each step overshoots by a sixth of its size and settles. The 0.5 pF across each amplifier's feedback
 resistors keeps it that small: without it the return from a two-step move would pass the threshold on the far side.
 More than 0.5 pF would bring the amplifier near oscillation.
 
@@ -365,7 +380,7 @@ Paths to off-axis points cross other windows on the way: a step of two grid squa
 0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.7 ns after the first
 comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
 chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)). It ran in a bare ZCU102 on 2026-12-29: 12 gates
-kept in a wrong answer that lasted 0.58 ns without them (measured,
+held back a wrong answer that lasted 0.58 ns without them (measured,
 [`docs/research/FASTPATH_TIMING.md`](docs/research/FASTPATH_TIMING.md)). The bring-up program calibrates each
 comparator, so far in simulation only. Not in these paths: the mixers' quadrature errors, the oscillators' phase
 noise, the PA's compression and the modulator's carrier leak. Set against the half step on their own, they leave the
@@ -390,10 +405,10 @@ inside the next:
 
 **No Costas loop needed.** The grid is centred on the idle, so a stream of messages averages to the idle and the
 signal keeps a line at the carrier however busy the link. Rev A's BPSK averaged to nothing, so its Costas loop had
-two lock points, 0° and 180°, that nothing could tell apart. This board locks to the line, at one point: the idle
-on +I. (The name is kept from rev A.)
+two lock points, 0° and 180°, that nothing could tell apart. This board is to lock to the line, at one point: the idle
+on +I.
 
-**How it acquires** (simulated; the gateware is to be written to this):
+**How it acquires** (simulated, with messages as slow as rev A's demonstration sent them, 300 ns in every 500; the gateware is to be written to this):
 1. An FFT of 1024 means of 250 ns (±2 MHz in 256 us) finds the carrier, 16 to 20 dB above anything else with a
    3 x 3 stream of messages on.
 2. The DAC jumps by it; a second FFT 60 us later gives the VCXO's gain, so the next jump lands within about 100 Hz.
@@ -403,9 +418,9 @@ on +I. (The name is kept from rev A.)
 
 ![Time to lock against the starting offset, rev A measured and this board simulated; the lock points of four detectors](docs/images/readme_lock_pullin.png)
 
-**Pull-in.** The two ends can start ±63 ppm apart (±365 kHz at 5.8 GHz). Rev A's analog loop, from its measured
-drift: from above the carrier it locked in up to 0.17 s; from 15 to 125 kHz below it parked in a false lock 43 to
-49 kHz below; further down it ran to its rail, and software found it again in about 2 s. This board's loop locks from
+**Pull-in.** The two ends can start ±63 ppm apart (±365 kHz at 5.8 GHz). Rev A's analog loop, computed from its measured
+drift: from above the carrier it locks in up to 0.17 s; from 15 kHz below down to 90 or 125, by the carrier's frequency, it parks in a false lock 43 to
+49 kHz below; further down it runs to its rail, and software finds it again in about 2 s. This board's loop, simulated, locks from
 anywhere in that range in 0.6 to 1.5 ms with messages flowing.
 
 ![The receiver's I and Q as a scope's persistence while the loop locks with a 3 x 3 PRBS on, and the frequency and phase against time](docs/images/readme_lock_prbs.png)

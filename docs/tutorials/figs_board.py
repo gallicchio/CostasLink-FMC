@@ -603,7 +603,7 @@ def t1_09_copper():
                 bbox=dict(boxstyle="round,pad=0.25", fc="#ffffffe6", ec="none") if back else None)
 
     lab(1.0, 72.5, "FMC connector, on the back: 10 mm from the comparators", ha="left", va="center", back=False)
-    lab(33.5, 17.6, "eight pairs, no via,\n%.0f mm: %.2f ns" % (eight[0], eight[1] / 1000), ha="left")
+    lab(33.5, 17.6, "eight pairs, no via; the\nslowest %.0f mm: %.2f ns" % (eight[0], eight[1] / 1000), ha="left")
     lab(90.0, 6.0, "two summed pairs, %.0f mm: %.2f ns" % (two[0], two[1] / 1000))
     lab(123.0, 16.5, "modulator")
     lab(41.0, 44.0, "nine comparators, two amplifiers", ha="left")
