@@ -174,7 +174,7 @@ about 0.4 ns, at its worst phase:
 
 So with the thresholds set on the idle the 3 x 3 grid stands a copy of about -15 dB and the 5 x 5 one of about -24. **Two cures, and with both far more is allowed:**
 
-* **Set the loop's angle and the thresholds on messages as they arrive**, not on the idle alone. That takes away the wrong size and angle.
+* **Set the loop's angle and the thresholds on messages as they arrive**, not on the idle alone. That takes away the wrong size and angle. The thresholds can be set so today (DACs, 1.2 mV a step). The angle cannot: `gateware/bringup/rtl/carrier_loop.v` holds the samples' mean at zero and has no other angle to hold. A core that carries messages needs one register for it, subtracted from `err`, and must take the angle from the idle's samples alone.
 * **Keep silent after an answer until the copies are over** (`gateware/fastpath/quiet.v`: a clock beside the path that can end an answer and never delays one).
 
 | 200 random rooms, 8 m of link, idle at 38 dB | strongest echo (median) | carry the 3 x 3 / 5 x 5 grid | with both cures |
