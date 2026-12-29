@@ -3517,3 +3517,10 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 - **Checks:** every gate but C5, as before. Against the release of 2026-12-26 the Gerbers have the same content (one layer's lines stand in another order), the placement file is the same byte for byte, and the parts list differs in those two lines. 42 of 42 tests on the simulated
   board; 1478 of 2045 planted faults stopped, as before (the 34 on the oscillator's lines were tried again). Nothing has run on hardware.
 - **Not seen:** a stock figure of today for the oscillator at a distributor. Search results of unknown age show 230 to 1,012 at Mouser, about $36.
+
+## Prompt 138 (2026-12-28, 18:26, typed by Jason to the session that plans his projects)
+
+> Push on the CostasLink-FMC as much you you can until around 2pm pacific time tomorrow. Do simulations and optimizations and checks of all assumptions, from the conceptual level, through the circuit and component choices, down to the layout and 3D electromagnetic simulation. Make sure that the way the circuit accomplishes is goal is clear in the README.md. I'll use three tutorials in the README.md and things linked from it in a presentation to quantum physicists and radio astronomers interested in the problem that this solves, along with building interesting electronics for radio astronomy and quantum physics in general.
+
+(Taken to mean rev C, the design on `main`. "three tutorials" is read as three tutorials to be written and linked from the README; if "the tutorials" was meant, they serve the same.)
+
