@@ -3644,3 +3644,7 @@ Commits 9e9a7e4 to 09ab8e0 on `main`, not pushed.
 **Gates:** all meet but the known one, "chains whole" (receive 4.5 dB under the makers' circuits at 5.20 GHz, 3.0 of it a pad put in on purpose; transmit 2.6 at 5.10).
 
 Commits 1eb8713 to a211bd0 on `main` of CostasLink-FMC, and eight commits of lessons in ai-pcb-design; none pushed.
+
+## Prompt 146 (2026-12-29, about 07:28, typed by Jason while Prompt 138's work ran)
+
+> Make sure that the schematics are laid out nicely, and that they are annotated with helpful boxes about what each section does and why this is the correct way to do. They are laid out nicely in GPSDO-PYNQ-Z2 and ECP5-2ADC-2DAC, so look there to see what I'm talking about.
