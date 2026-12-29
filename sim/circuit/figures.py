@@ -26,7 +26,9 @@ def keep(name, data):
 def t3_rx_levels():
     L, N = J("rx_levels"), J("rx_noise")
     names = ["antenna\njack", "first\namplifier", "attenuator", "second\namplifier", "pad and\nbalun", "demodulator", "comparators"]
-    WEAK, STRONG = -57.0, -3.0
+    # the weakest peak leaves the 3 x 3 grid the 32 dB it needs over the noise (sim/concept/snr_needed.py; this stood at
+    # -57 dBm for the documents' older 30 dB until 2026-12-28)
+    WEAK, STRONG = -55.0, -3.0
     gd, ga = 5.8, 20 * math.log10(402 / 222.0)
 
     def walk(p, A):
@@ -42,7 +44,7 @@ def t3_rx_levels():
     noise = [x + f for x, f in zip(walk(KTB, 0), F)]
     p1 = L["p1db_LN"]["5.80"]
     limit = [16.0, p1, 31.0 - 2.4, p1, 8.3, 8.3 + gd - 1, 10 * math.log10(1.8 ** 2 / 100 / 1e-3)]
-    fig, ax = fs.chart("The receiver works over 54 dB of input level",
+    fig, ax = fs.chart("The receiver works over %.0f dB of input level" % (STRONG - WEAK),
                        "Strong signals are turned down by the attenuator before a later stage clips.", "computed",
                        rect=(0.085, 0.175, 0.74, 0.60))
     x = list(range(7))
@@ -63,7 +65,7 @@ def t3_rx_levels():
     ax.annotate("", (6.0, noise[6] + 2), (6.0, weak[6] - 2), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.8, shrinkA=0, shrinkB=0))
     ax.text(5.9, (weak[6] + noise[6]) / 2, "%.0f dB, what the\n3 x 3 grid needs" % (weak[6] - noise[6]), fontsize=fs.T_SMALL, ha="right", va="center", color=fs.INK)
     ax.annotate("", (0, WEAK + 2), (0, STRONG - 2), arrowprops=dict(arrowstyle="<->", color=fs.INK, lw=1.8, shrinkA=0, shrinkB=0))
-    ax.text(0.1, -36, "54 dB", fontsize=fs.T_BODY, ha="left", va="center", color=fs.INK, fontweight="bold")
+    ax.text(0.1, -36, "%.0f dB" % (STRONG - WEAK), fontsize=fs.T_BODY, ha="left", va="center", color=fs.INK, fontweight="bold")
     fs.legend_row(fig, [(fs.INK, "1 dB of compression, or the part's limit", "line"), (fs.ORANGE, "attenuator at 31.75 dB"), (fs.BLUE, "attenuator at 0 dB")], y=0.815)
     fs.footer(fig, "Peak levels at 5.8 GHz, as laid. Noise in the arm's 276 MHz. sim/circuit/rx_levels.py, rx_noise.py")
     keep("t3_rx_levels", dict(stages=[n.replace("\n", " ") for n in names], strongest_dBm=strong, weakest_dBm=weak, noise_dBm=noise, limit_dBm=limit))
