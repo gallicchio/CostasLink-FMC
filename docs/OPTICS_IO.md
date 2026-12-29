@@ -53,7 +53,7 @@ Input n's parts are numbered from 1000 + 10n: IN0's are R1000 and R1001, IN6's R
 | shortest pulse | 1.25 ns |
 | delay, FPGA pin to jack | translator 0.5 to 5 ns (its data sheet gives a minimum and a maximum only), then driver 2.6 ns rising (1.5 to 4.1 ns) |
 | at power-up | low: pull-downs on both sides of the translator hold it low while the FPGA is unconfigured |
-| gating | all six are held low while the transmitter is not enabled (TX_INH) |
+| gating | each is held low until its own enable is set (OUT0 to OUT3 share OUT_EN; OUT4_EN and OUT5_EN are off at rest); on rev C the transmitter's inhibit does not touch them (`docs/REVC_PLAN.md` section 3) |
 | cable | rated for 20 m of foam coax into 50 ohm, with 3 V or more at the far end |
 | pairing | the plan is for the gateware (not yet written) to treat two outputs as one cell's "on" and "off" lines and never let both be high at once. That gives three cells with separate on and off lines, or six cells with one line each. The board has no interlock in hardware |
 | not allowed | a 50 ohm load only, and never driven from outside. Held high into a short, 2.5 A flows through the 2 ohm part |

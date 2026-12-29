@@ -247,7 +247,7 @@ sets each chain's level, so this costs a little margin and no function
 
 ![Reflection at the antenna jack for three launches, by 3D field solve](docs/tutorials/img/t3_04_launch.png)
 
-![The electric field at 5.8 GHz in the end launch](docs/images/readme_field.png)
+![The electric field at 5.8 GHz in the end launch, from the side and from above](docs/tutorials/img/t3_07_field.png)
 
 Rev A's kind of through-hole SMA, solved on a stack of this thickness, reflects half its power at 5.8 GHz: its
 centre pin's barrel and stub are about 1 pF to ground. This board's antenna jacks are end launches with every inner
@@ -258,10 +258,10 @@ the strip) the field under the pad reaches the bottom pour, which keeps the wide
 
 ## The latency path in copper
 
-![The latency path's nets and the 50 ohm lines in the routed board](docs/images/readme_fastpath.png)
+![Rev C's routed copper with the receive path, the transmit path and the 50 ohm lines drawn over it](docs/tutorials/img/t1_09_copper.png)
 
-Drawn on rev B's outline; rev C's fast path is the same copper, piece for piece
-([`tools/fastpath_same.py`](tools/fastpath_same.py)). Each leg measured pin to pin through the routed copper, vias
+Rev C's fast path is rev B's copper, piece for piece
+([`tools/fastpath_same.py`](tools/fastpath_same.py)). Each leg is measured pin to pin through the routed copper, vias
 included ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
 [`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)):
 

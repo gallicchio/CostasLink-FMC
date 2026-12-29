@@ -19,6 +19,7 @@ import figstyle as fs                                                    # noqa:
 
 plt = fs.setup()
 import numpy as np                                                       # noqa: E402
+from matplotlib.patches import Polygon, Rectangle                       # noqa: E402
 
 
 def J(*path):
@@ -462,8 +463,157 @@ def t3_06_heat():
     return fig
 
 
-ALL = [t1_07_board, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
-       t3_03_pipeline, t3_04_launch, t3_05_chains, t3_06_heat]
+def t1_09_copper():
+    """Rev C's routed copper with the fast path's nets and the 50 ohm lines drawn over it (docs/readme_figures.py's
+    fastpath, on the T outline and in the slides' style). Lengths and delays: hardware/checks/fastpath_lengths.json."""
+    import re
+    from matplotlib.collections import LineCollection, PolyCollection
+    sys.path.insert(0, os.path.join(ROOT, "docs"))
+    sys.path.insert(0, os.path.join(ROOT, "sim", "aslaid"))
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
+    import readme_figures as RF
+    import geom as G
+    import netclass as NC
+    B = G.load(RF._generator_frame())
+    D = J("hardware", "checks", "fastpath_lengths.json")
+
+    def worst(key, pat=None):
+        rows = [r for r in D[key] if pat is None or re.match(pat, r["net"])]
+        r = max(rows, key=lambda q: q["ps"])
+        return r.get("mm"), r["ps"]
+
+    iq, eight, two = worst("demodulator to baseband amplifiers"), worst("FMC transmit pairs into the drive network"), worst("drive network into the modulator")
+    rx_ps = sum(worst(key)[1] for key in ("demodulator's pins to their 22 ohm", "baseband amplifiers to their output resistors",
+                                          "output resistors to the comparators", "window comparators to the FMC (LVDS)")) \
+        + iq[1] + worst("demodulator to baseband amplifiers", r"^[IQ]_IN")[1]
+    tx_ps = worst("transmit pairs, connector to divider")[1] + worst("drive network into the modulator", r"^BB")[1]
+    fig, ax = fs.canvas("%.1f ns of the answer is copper, laid before all else" % ((rx_ps + tx_ps) / 1000),
+                        "Rev C as routed. The fast path's pairs go down first, end to end; everything else goes round them.", "design")
+    k, x0, y1 = 0.70, 5.0, 73.5                            # units a mm; the board's corner (0, 0) on the slide
+
+    def P(x, y):
+        return x0 + k * x, y1 - k * y
+
+    out = [(0, 0), (168, 0), (168, 13.5), (213, 13.5), (213, 55.0), (168, 55.0), (168, 68.5), (0, 68.5)]
+    ax.add_patch(Polygon([P(*q) for q in out], closed=True, fc="#f6f7f8", ec=fs.AXIS, lw=1.5, zorder=0))
+    ax.add_collection(PolyCollection([[P(*q) for q in G.pad_poly(p, n=8)] for p in B["pad"]], facecolors="#dcdfe3", edgecolors="none", zorder=1))
+    rx = re.compile(r"^DEM_[IQ](HI|LO)(_S)?$|^[IQ]_(IN|OUT|AMP)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
+    tx = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
+    rf = set(NC.RF_NETS) | {"TR_ANT_JACK", "TR_TX_JACK", "TR_RX_JACK", "TR_C", "TR_R", "TR_T"}
+    kinds = {"o": [], "r": [], "t": [], "f": []}
+    for (xa, ya, xb, yb, w, L, n) in B["seg"]:
+        kinds["r" if rx.match(n) else "t" if tx.match(n) else "f" if n in rf else "o"].append([P(xa, ya), P(xb, yb)])
+    ax.add_collection(LineCollection(kinds["o"], linewidths=0.45, colors="#cfd3d8", zorder=2, capstyle="round"))
+    ax.add_collection(LineCollection(kinds["f"], linewidths=2.6, colors=fs.AQUA, zorder=3, capstyle="round"))
+    ax.add_collection(LineCollection(kinds["r"], linewidths=2.2, colors=fs.BLUE, zorder=4, capstyle="round"))
+    ax.add_collection(LineCollection(kinds["t"], linewidths=2.2, colors=fs.ORANGE, zorder=4, capstyle="round"))
+    fx = [q["x"] for q in B["pad"] if q["ref"] == "J101"]
+    fy = [q["y"] for q in B["pad"] if q["ref"] == "J101"]
+    ax.add_patch(Rectangle(P(min(fx) - 1.0, max(fy) + 1.0), k * (max(fx) - min(fx) + 2.0), k * (max(fy) - min(fy) + 2.0), fc="none", ec=fs.INK2, lw=1.4,
+                           ls=(0, (4, 3)), zorder=5))                             # the FMC connector's pins, on the back
+    ax.plot(*zip(P(8.9, max(fy) + 1.0), P(8.9, 70.3)), color=fs.INK2, lw=1.2, zorder=5)
+
+    def lab(x, y, t, ha="center", va="center", back=True):
+        u, v = P(x, y)
+        ax.text(u, v, t, fontsize=fs.T_MIN, color=fs.INK, ha=ha, va=va, zorder=8, linespacing=1.25,
+                bbox=dict(boxstyle="round,pad=0.25", fc="#ffffffe6", ec="none") if back else None)
+
+    lab(1.0, 72.5, "FMC connector, on the back: 10 mm from the comparators", ha="left", va="center", back=False)
+    lab(1.5, 4.6, "eight pairs, no via,\n%.0f mm: %.2f ns" % (eight[0], eight[1] / 1000), ha="left")
+    lab(90.0, 6.0, "two summed pairs, %.0f mm: %.2f ns" % (two[0], two[1] / 1000))
+    lab(123.0, 16.5, "modulator")
+    lab(41.0, 44.0, "nine comparators, two amplifiers", ha="left")
+    lab(84.0, 52.3, "I and Q between planes, %.0f mm: %.2f ns" % (iq[0], iq[1] / 1000))
+    lab(122.0, 49.5, "demodulator", va="bottom")
+    lab(171.0, 6.0, "TX jack", ha="left", back=False)
+    lab(171.0, 62.5, "RX jack", ha="left", back=False)
+    lab(200.0, 58.8, "T/R switch", back=False)
+    fs.legend_row(fig, [(fs.BLUE, "receive, demodulator to FPGA: %.1f ns" % (rx_ps / 1000), "line"),
+                        (fs.ORANGE, "transmit, FPGA to modulator: %.1f ns" % (tx_ps / 1000), "line"),
+                        (fs.AQUA, "50 ohm lines", "line")], y=0.115, size=fs.T_SMALL)
+    fs.footer(fig, "hardware/CostasLink-FMC.kicad_pcb, all layers. Lengths and delays, vias counted: hardware/checks/fastpath_lengths.json.")
+    print("copper: rx %d ps, tx %d ps" % (rx_ps, tx_ps))
+    return fig
+
+
+def t3_07_field():
+    """|E| at 5.8 GHz in the end launch, from the 3D solve's own dump (build/el_field8, sim/launch/endlaunch.py --dump): the
+    side cut through the pin's axis and the plane just over the top copper. Metal is drawn grey. The dump is of the launch
+    without layer 2's strip at the edge."""
+    from matplotlib.colors import LinearSegmentedColormap
+    sys.path.insert(0, os.path.join(ROOT, "docs"))
+    sys.path.insert(0, os.path.join(ROOT, "sim", "launch"))
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
+    import readme_figures as RF
+    import endlaunch as E
+    import launch_geom as LG
+    d = os.path.join(ROOT, "build", "el_field8")
+    cmap = LinearSegmentedColormap.from_list("field", ["#ffffff"] + fs.BLUE_RAMP)
+    METAL = dict(facecolor="#b4b8be", edgecolor=fs.INK, linewidth=1.0, zorder=3)
+    fig = plt.figure(figsize=(fs.W_IN, fs.H_IN))
+    fs._head(fig, "Where the wave leaves the cable and takes to the board",
+             "electric field at 5.8 GHz in the antenna jack's end launch, solved in 3D; metal in grey", "simulated")
+    X0, X1, ZL, YL = -3.0, 8.3, (-0.6, 3.9), (-3.0, 3.0)
+    zc = E.Z_F + E.PIN_D / 2
+    ri, ro = E.COAX["d_inner"] / 2, E.COAX["d_outer"] / 2
+    g_pad = E.PITCH - (E.PAD_W + E.GPAD_W) / 2
+    wide = 0.40                                             # each panel's width, of the slide's
+    lab = dict(fontsize=fs.T_MIN, color=fs.INK, zorder=4, bbox=dict(boxstyle="round,pad=0.18", facecolor="#ffffffd8", edgecolor="none"))
+    for i, (name, title, lim) in enumerate((("E_xz", "From the side, through the pin", ZL), ("E_xy", "From above, just over the top copper", YL))):
+        h = wide * (lim[1] - lim[0]) / (X1 - X0) * fs.W_IN / fs.H_IN
+        ax = fig.add_axes([0.065 + i * 0.46, 0.735 - h, wide, h])
+        u, v, an, bn, m = RF._plane(os.path.join(d, name + ".h5"))
+        if m.shape != (len(u), len(v)):
+            m = m.T
+        db = 20 * np.log10(np.maximum(m / m.max(), 1e-6))
+        U, V = np.meshgrid(u, v, indexing="ij")
+        pc = ax.pcolormesh(U, V, db, cmap=cmap, vmin=-40, vmax=0, shading="gouraud", rasterized=True, zorder=1)
+        ax.set_aspect("equal"), ax.grid(False)
+        ax.set_xlim(X0, X1), ax.set_ylim(*lim)
+        ax.set_xticks([-2, 0, 2, 4, 6, 8]), ax.set_xlabel("mm from the board's edge")
+        ax.set_yticks([0, 2] if name == "E_xz" else [-2, 0, 2]), ax.set_ylabel("mm")
+        ax.axvline(0, color=fs.INK2, lw=1.2, ls=(0, (4, 3)), zorder=2)
+        ax.text(0.0, 1.03, title, transform=ax.transAxes, fontsize=fs.T_BODY, fontweight="bold", color=fs.INK, ha="left", va="bottom")
+        if name == "E_xz":
+            ax.add_patch(Rectangle((u.min(), zc - ri), -u.min(), 2 * ri, **METAL))
+            ax.add_patch(Rectangle((-0.05, E.Z_F), E.PIN_LEN + 0.05, E.PIN_D, **METAL))
+            for z0 in (zc + ro, zc - ro):
+                ax.plot([u.min(), 0], [z0, z0], color=fs.INK, lw=1.2, zorder=3)
+            for _, z in E.LF.PLANES:
+                ax.plot([E.PAD_LEN, u.max()], [z, z], color=fs.INK, lw=1.0, zorder=3)
+            ax.plot([0.0, u.max()], [E.Z_F, E.Z_F], color=fs.INK, lw=1.8, zorder=3)
+            ax.plot([0.3, u.max()], [E.Z_B, E.Z_B], color=fs.INK, lw=1.2, zorder=3)
+            ax.text(-1.5, zc, "cable's pin", ha="center", va="center", **lab)
+            ax.text(1.9, zc, "pin on its pad", ha="center", va="center", **lab)
+            ax.text(2.1, 0.62, "inner planes cut away", ha="center", va="center", **lab)
+            ax.text(6.3, 3.2, "the board's line", ha="center", va="center", **lab)
+            ax.annotate("", (6.3, E.Z_F + 0.12), (6.3, 2.85), arrowprops=dict(arrowstyle="-", color=fs.INK2, lw=1.2), zorder=4)
+        else:
+            hw0, hw1 = E.PAD_W / 2 + g_pad, E.LINE_W / 2 + E.LINE_GAP
+            x2, x3, xe = E.PAD_LEN, E.PAD_LEN + LG.TAPER, u.max()
+            ax.add_patch(Polygon([(0, -E.PAD_W / 2), (x2, -E.PAD_W / 2), (x3, -E.LINE_W / 2), (xe, -E.LINE_W / 2),
+                                  (xe, E.LINE_W / 2), (x3, E.LINE_W / 2), (x2, E.PAD_W / 2), (0, E.PAD_W / 2)], **METAL))
+            for sy in (-1, 1):
+                ax.plot([0.3, x2, x3, xe], [sy * hw0, sy * hw0, sy * hw1, sy * hw1], color=fs.INK, lw=1.2, zorder=3)
+            ax.text(2.1, 0, "pad", ha="center", va="center", **lab)
+            ax.text(6.3, -1.35, "50 ohm line", ha="center", va="center", **lab)
+            ax.text(2.1, 2.52, "ground on the top layer", ha="center", va="center", **lab)
+    cax = fig.add_axes([0.952, 0.40, 0.011, 0.30])
+    cb = fig.colorbar(pc, cax=cax)
+    cb.ax.set_title("dB", fontsize=fs.T_MIN, color=fs.INK2, pad=8)
+    cb.ax.tick_params(labelsize=fs.T_MIN, colors=fs.INK2, length=0)
+    cb.set_ticks([-40, -30, -20, -10, 0])
+    cb.outline.set_visible(False)
+    fig.text(0.065, 0.205, "Under the wide pad all six inner planes are cut away, so its field runs %.2f mm down to the bottom layer." % (E.Z_F - E.Z_B),
+             fontsize=fs.T_SMALL, color=fs.INK, ha="left")
+    fig.text(0.065, 0.158, "Past the pad the first plane returns, %.2f mm under a %.2f mm line. As built: 29 dB return loss." % (E.Z_F - E.LF.PLANES[0][1], E.LINE_W),
+             fontsize=fs.T_SMALL, color=fs.INK, ha="left")
+    fs.footer(fig, "openEMS, sim/launch/endlaunch.py --dump. Field in dB below its peak. This solve is without the strip at the edge.")
+    return fig
+
+
+ALL = [t1_07_board, t1_09_copper, t1_08_range, t2_04_stays, t2_05_selfcal, t2_06_stamper, t3_01_ladder, t3_02_faults,
+       t3_03_pipeline, t3_04_launch, t3_05_chains, t3_07_field, t3_06_heat]
 
 if __name__ == "__main__":
     want = sys.argv[1:]

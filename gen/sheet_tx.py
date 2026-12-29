@@ -159,7 +159,7 @@ def draw(c):
     down("C774", c3[0] + 2 * G, y)
     tag(c3[0] + 4 * G, y, "TX_P_IN", up=False)
     pa, o2 = gain_block("U770", n3, 3 * G, "L770", "R770", ["C770", "C771", "C772"], [],
-                        "PMA3-83MP+, a medium-power gain block: the PA (+22 dBm at 1 dB compression at 6 GHz).\n"
+                        "PMA3-83MP+, a medium-power gain block: the PA (+26 dBm at 1 dB compression at 6 GHz).\n"
                         "- 8 V through its choke. Iadj sets its bias current: R771 and R772 divide the 8 V rail.\n"
                         "- C774 (0.3 pF) on its input and the place for C775 on its output tune the match at 5.8 GHz "
                         "(sim/aslaid/cascade.py).", skip=("Iadj",))

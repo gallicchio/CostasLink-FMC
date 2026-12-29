@@ -8,6 +8,18 @@
 Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bringup`, the documents) is rev C's from here on; only the parts of the text that say so are still rev B's. Rev B's own program and gateware are at the tag:
 `git worktree add ../CostasLink-revB revB-potential-release-2026-12-26`. The bring-up program of rev C refuses a rev B card.
 
+## Rev C, the studies of 2026-12-28 (read this first)
+
+Four studies checked the design's assumptions from the idea down to the heat; their scripts and notes are `sim/concept/`, `sim/timetransfer/`, `sim/circuit/` (each has a `NOTES.md`), and three tutorials built on their figures are in `docs/tutorials/`. The board file did not change; one note on the schematic's transmit sheet did (the PA's compression, +26 dBm, not +22). What the studies changed in the documents and the program:
+
+- **The receive attenuator now protects the comparators, not only the demodulator.** A leg of an arm passes the TLV3801's 3.6 V at about -25 dBm at the jack with U820 at 0 dB. The rule: 0 dB up to -30 dBm at RX IN, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that, +16 dBm at most (`docs/BRINGUP.md` section 3). `clfmc.py`'s `attenuator()` refuses any step down that would put more than +6 dBm on the demodulator (`CMP_SAFE_DBM`); `t_strong_signal` tests it.
+- **The grids need 32.1 dB (3 x 3) and 36.2 dB (5 x 5)** of signal to noise in 200 MHz for one false message an hour, not 30 and 34: the ranges are 2.0 and 1.3 km bare, 4.6 and 2.8 km with +27 dBm at the mast.
+- **The turnaround is 8.6 ns typical (6.7 to 12.3), 9.6 with a 1 ns settle strobe.** The 5 x 5 grid needs the strobe; neither the strobe nor the window-calibration sweep is written yet.
+- **Each comparator's window is found by a sweep of its own DAC:** the legs' common level differs by 21 mV (1 sd) from board to board.
+- **The fan blows across the card at 2 m/s or more, or along it at 3 m/s or more.** On the real T outline the PA's lead is 87 C with 2 m/s along (limit 85), 74 C across; `sim/thermal.py` gates this.
+- **The pilot tones depend on the tone gate's duty cycle:** -86 and -88 dBm at 49 %, gone at 47.6 and 47.8 %; the even lines (5.0, 5.5, 6.0 GHz) are the fallback.
+- Still running when this was written: two 3D solves, of the T/R switch's three lines (`sim/field/tr_switch.py`) and of the chain model against the field (`sim/field/chain_check.py`).
+
 ## Rev C, 2026-12-26
 
 **Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
@@ -44,7 +56,7 @@ the card's own build. Open: the output edges' jitter, which needs a fast oscillo
 simulated board passes its 29 tests and 24 starting phases. That no board had been ordered was assumed: nothing here says one was.
 
 - **The first version** (THS4541IRUNR, 2 x 2 mm, out of stock until January) is the branch `amplifier-irun`. What differs: DESIGN_NOTES 19.16.
-- **The attenuation rule stays:** at least 20 dB set at U820 before anything over -20 dBm reaches the receive jack. The new 3 dB pad helps and does not replace it (DESIGN_NOTES 19.19).
+- **The attenuation rule (stricter since 2026-12-28, for the comparators' inputs):** 0 dB at U820 only up to -30 dBm at the receive jack, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that (`docs/BRINGUP.md` section 3). The 3 dB pad helps and does not replace it (DESIGN_NOTES 19.19).
 - `build/` holds the first version's order files (`irun_release/`) and rev A's (`release_revA/`). `mfg/release/` holds this board alone.
 
 **What changed on 2026-12-24** is in `docs/DESIGN_NOTES.md` sections 19.12 to 19.19, each with the check that failed first; `docs/RULES_2026-12-24.md` holds every rule that the other boards added
@@ -135,7 +147,7 @@ faults, 286 have a written reason, 75 have none yet (listed by kind in DESIGN_NO
   - Two gates were corrected on 2026-12-16 (DESIGN_NOTES 19.9): `tools/rail_drop.py` gives each island of a pour its
     own node (it had joined all of a rail's pour on a layer; with each island apart, seven pins on N2V5, VADJ and 2V5
     were over, on this board and so on the boards before it; four feeders and a widened link fixed them); `tools/pair_check.py` gives the jacks' pulse lines a fast net's 2.5 mm to a ground via.
-  - The turnaround's estimate is now about 9 to 10 ns: the latency path's copper is 1.83 ns on the 168 mm board.
+  - The turnaround's estimate is now about 8.6 ns, 9.6 with a 1 ns settle strobe (the audit of 2026-12-28, `sim/concept/`): the latency path's copper is 1.83 ns on the 168 mm board.
 - **The next step after the route is still the JLCPCB order, and it waits on Jason** (below).
 
 ## Read first
@@ -207,7 +219,8 @@ faults, 286 have a written reason, 75 have none yet (listed by kind in DESIGN_NO
    - **Round 1 ran on 2026-12-16 and is reconciled** (`design-reviews/EVALUATION.md`; Prompts 104 and 105). Fixed
      before the order, on Jason's word (Prompt 105):
      - the PA's paddle: the 8V0_PA trunk on In4 moved east of it (`tools/hand_repair.py` 9), 7 ground vias in it
-       instead of 2; the lead 82 C at 2 m/s instead of 93 (its rating 85 C);
+       instead of 2; the lead 82 C at 2 m/s instead of 93 (its rating 85 C). On rev C's T outline (2026-12-28) it is
+       87 C with that air along the card and 74 C with it across: the fan blows across, or along at 3 m/s;
      - `sim/thermal.py`: the plate is the board's own outline (it was a constant 120 mm, and nine parts were off it
        as NaN), parts off it and NaN are errors, and it is a release gate at 2 m/s and more;
      - the DC jack's diode D350: pours of its two nets on B.Cu at its pads (`tools/hand_repair.py` 10); it had bare

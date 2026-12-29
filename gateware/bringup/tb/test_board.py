@@ -576,13 +576,23 @@ def t_monitor():
 
 
 def t_strong_signal():
-    """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the demodulator. At -27 dBm it opens it."""
+    """A strong station at RX IN: the program refuses to open the receive attenuator, which guards the window comparators' inputs and the demodulator. At -31 dBm it opens it
+    (+4 dBm at this model's demodulator, a full-size grid's peak); at -25 dBm it stops at 10 dB; at -15 dBm at 20 dB."""
     b = Bench()
     b.m.check()
     b.m.attenuator("rx", 31.75)
-    b.sim("set far_hz 5800037000"), b.sim("set far_dbm -27"), b.m.wait(5)
+    b.sim("set far_hz 5800037000"), b.sim("set far_dbm -31"), b.m.wait(5)
     b.m.attenuator("rx", 0)
     near(b.get("att_rx"), 0, 1e-6)
+    b.m.attenuator("rx", 31.75)
+    b.sim("set far_hz 5800037000"), b.sim("set far_dbm -25"), b.m.wait(5)
+    b.m.attenuator("rx", 10)
+    try:
+        b.m.attenuator("rx", 0)
+    except clfmc.Fault:
+        near(b.get("att_rx"), 10, 1e-6)
+    else:
+        raise AssertionError("opened at -25 dBm")
     b.m.attenuator("rx", 31.75)
     b.sim("set far_hz 5800037000"), b.sim("set far_dbm -15"), b.m.wait(5)
     try:

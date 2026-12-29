@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Eight slides. Each is a 16:9 slide (PNG and SVG in [`img/`](img/)); the tag at the top right says whether its numbers
+Nine slides. Each is a 16:9 slide (PNG and SVG in [`img/`](img/)); the tag at the top right says whether its numbers
 are a **design**, **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board
 exists.
 
@@ -106,7 +106,21 @@ pin's barrel and stub are about 1 pF to ground. An end launch alone reflects 2 %
 of ground left along the board's edge on the layer below, reflects about 1 part in 800 across the band. That strip
 is 0.25 mm of copper, and no circuit model would have asked for it.
 
-### 8. The fan must blow across the card, not along it
+### 8. Where the wave leaves the cable and takes to the board
+
+![The electric field at 5.8 GHz in the end launch, from the side and from above](img/t3_07_field.png)
+
+The same solve, looked into: a cut along the connector's pin, and the plane just over the top copper. The colour is
+the electric field at 5.8 GHz, in dB below its strongest.
+
+In the cable the field fills the space between the pin and the shell. On the board it has to end up in 0.21 mm of
+laminate between a 0.30 mm line and the first inner plane. The pad that takes the pin is 1.5 mm wide, five times
+the line, and over a plane that close it would be far under 50 ohm. So all six inner planes are cut away beneath
+it, and the pad's field runs through the whole board to the bottom layer, 1.44 mm down. The picture is the check
+that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
+the line takes over.
+
+### 9. The fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 

@@ -1,7 +1,7 @@
 # Tutorial 1: a radio that answers in ten nanoseconds
 
-For physicists who know what a qubit and a mixer are, and have not built a radio. Fifteen slides: the first eight are
-the method, which any board could use; the last seven are how this board is laid out to get the most from it.
+For physicists who know what a qubit and a mixer are, and have not built a radio. Sixteen slides: the first eight are
+the method, which any board could use; the last eight are how this board is laid out to get the most from it.
 
 Every picture is a 16:9 slide, as a PNG (2560 x 1440) and an SVG beside it in [`img/`](img/). The tag at each slide's
 top right says what the numbers are: **concept**, **design**, **computed**, **estimated**, **simulated** or
@@ -134,9 +134,21 @@ FPGA's connector at the other, so each signal crosses the board once and never t
 along one long edge and the transmit chain along the other, as far apart as the board allows. The nine window
 comparators stand 10 mm from the connector's pins.
 
-Distance is now most of what is left: 1.8 ns of the turnaround is the routed copper itself.
+### 11. 1.8 ns of the answer is copper, laid before all else
 
-### 11. Rev A took 20 to 25 ns; this board should take about 9
+![Rev C's routed copper with the receive path, the transmit path and the 50 ohm lines drawn over it](img/t1_09_copper.png)
+
+The same board as its copper, all eight layers at once. A script lays the fast path's pairs before anything else is
+routed, each as a pair from end to end, and the rest of the routing goes round them.
+
+Receive, in blue: the demodulator's I and Q run 97 mm between two ground planes to the amplifiers and the nine
+comparators beside the FPGA's connector. Transmit, in orange: eight pairs leave the connector on one layer with no
+via, meet their resistors, and two summed pairs run 81 mm to the modulator. Each way is 0.9 ns.
+
+Distance is now most of what layout can still change. The antenna jacks are at the free end and the FPGA at the
+other, and the board was lengthened for the timing jacks between them: 1.8 ns of the turnaround is this copper.
+
+### 12. Rev A took 20 to 25 ns; this board should take about 9
 
 ![The turnaround leg by leg, rev A beside this board](img/t1_latency_legs.png)
 
@@ -149,7 +161,7 @@ counted.
 The weakest assumption is the first bar. Rev A's received edge was 4 to 7 ns slower than its own model, and the
 reason was never found. Measuring that edge is the first test of a built board.
 
-### 12. Decided in 4 to 4.5 ns; noise adds under 0.3 ns
+### 13. Decided in 4 to 4.5 ns; noise adds under 0.3 ns
 
 ![Time to the decision against signal to noise, for the two grids](img/t1_decision_time.png)
 
@@ -157,7 +169,7 @@ A threshold crossed on a sloping edge is crossed a little early or late when noi
 much: the band holds 98 % of decisions. At the signal to noise the grid needs anyway, the spread is under 0.3 ns, and
 it shrinks as the link gets stronger. Noise costs errors long before it costs time.
 
-### 13. Every window must be set by its own comparator
+### 14. Every window must be set by its own comparator
 
 ![Where the windows' edges can lie on the grid, uncalibrated and calibrated](img/t1_window_tolerance.png)
 
@@ -168,7 +180,7 @@ one across the idle signal, finds where that comparator really trips, and sets i
 what is left, with 20 °C of drift after the sweep (simulated over 200 000 boards,
 [`sim/circuit`](../../sim/circuit/NOTES.md)).
 
-### 14. The five transmit levels land within 4 % of a step
+### 15. The five transmit levels land within 4 % of a step
 
 ![The transmit levels as designed and their spread with tolerance](img/t1_tx_levels.png)
 
@@ -177,7 +189,7 @@ resistor arrays: five levels. Whether the pairs are alike or not, the five level
 each pair adds the same step. With 1 % resistors and 2 % between pairs, the levels land within 4 % of a step, against
 a limit of 5 % of the grid's width (simulated from the FPGA maker's IBIS models).
 
-### 15. Two small dishes carry the 3 x 3 grid for 2 km
+### 16. Two small dishes carry the 3 x 3 grid for 2 km
 
 ![Signal to noise against distance, with the grids' needs](img/t1_08_range.png)
 
