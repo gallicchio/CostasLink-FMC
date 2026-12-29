@@ -58,7 +58,7 @@ def rows():
     own = load("sim/concept/own_transmitter.json")
     ph = load("sim/concept/photons.json")
     occ = load("sim/concept/occupied.json")["grids"]["3x3"]
-    air = load("sim/concept/measured_air.json")
+    lab = load("sim/concept/measured_air.json")
     iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
     horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
     pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
@@ -86,10 +86,10 @@ def rows():
         ("sim/concept/NOTES.md", r"the width that holds 99 %% of what they add \| \*\*%s MHz" % N, [occ["width_99_percent_MHz"]]),
         ("sim/concept/NOTES.md", r"only under about %s 000 messages a second" % N, [occ["messages_a_second_for_minus27_at_137_MHz"] / 1000]),
         ("README.md", r"no wrong answer in %s 200 simulated messages of the 3 x 3 grid" % N, [-0.2 + sum(r["messages"] for r in load("sim/concept/everything.json")["rows"] if r["grid"] == "3x3" and r["must"] == 1.0 and r["right"] == r["messages"]) / 1000]),
-        ("README.md", r"spends %s ns between the mirror and the plug \(measured\), %s ns for the way in" % (N, N), [air["passing"]["one_pass_ns"], 2 * air["passing"]["one_pass_ns"]]),
-        ("README.md", r"measured 19 to 22 each, which makes %s to 1\.9 km of\s+the 2\.0" % N, [km[0] * min(v["range_times"] for k, v in air["gain"].items() if k != "5.50")]),
-        ("sim/concept/NOTES.md", r"\*\*They make a copy of their own: -%s dB, %s ns late" % (N, N), [-min(c["db"] for c in air["copies"]["as measured"]), max(c["late_ns"] for c in air["copies"]["as measured"])]),
-        ("sim/concept/NOTES.md", r"at least %s and %s are left\*\*" % (N, N), [min(r[g]["cured"] for r in air["rows"]) for g in ("3x3", "5x5")]),
+        ("README.md", r"spends %s ns between the mirror and the plug \(measured\), %s ns for the way in" % (N, N), [lab["passing"]["one_pass_ns"], 2 * lab["passing"]["one_pass_ns"]]),
+        ("README.md", r"measured 19 to 22 each, which makes %s to 1\.9 km of\s+the 2\.0" % N, [km[0] * min(v["range_times"] for k, v in lab["gain"].items() if k != "5.50")]),
+        ("sim/concept/NOTES.md", r"\*\*They make a copy of their own: -%s dB, %s ns late" % (N, N), [-min(c["db"] for c in lab["copies"]["as measured"]), max(c["late_ns"] for c in lab["copies"]["as measured"])]),
+        ("sim/concept/NOTES.md", r"at least %s and %s are left\*\*" % (N, N), [min(r[g]["cured"] for r in lab["rows"]) for g in ("3x3", "5x5")]),
         ("README.md", r"its quick edges make it %s MHz wide" % N, [round(occ["width_99_percent_MHz"], -1)]),
         (T1, r"one step of the grid is %s million photons" % N, [ph["photons_in_one_step"] / 1e6]),
         (T1, r"with 25 K of noise in all, adds %s\. So a telescope averages:\s+over a million looks for that source, which is %s ms" % (N, N), [round(ph["a_telescope_of_25K_photons"], -1), 1000 * ph["seconds_1Jy"]]),
