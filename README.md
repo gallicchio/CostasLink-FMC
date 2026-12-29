@@ -186,7 +186,7 @@ pair of cards is 5 to 15 ps between the two stations' timescales, set by their c
 
 The circuit is a model in Python (1097 parts, 674 nets); the schematic, the copper and a simulated board are made
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
-The bring-up program already runs against the simulated board, and stops on 1522 of 2046 faults planted in its
+The bring-up program already runs against the simulated board, and stops on 1523 of 2046 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
 grid), made-up boards gave no wrong answer in 43 200 simulated messages of the 3 x 3 grid (20 were answered twice, all in the one case with isolation and echo both at their limits; other people's transmitters were not in it), a third of them sent through the lab's two dishes as a network analyzer measured them ([`sim/concept`](sim/concept/NOTES.md), section 9).
 None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_copper.md),

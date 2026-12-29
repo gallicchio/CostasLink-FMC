@@ -29,22 +29,22 @@ z
   </g>
   <g id="axes_1">
    <g id="line2d_1">
-    <path d="M 691.624938 276 
-L 691.624938 309 
+    <path d="M 692.035485 276 
+L 692.035485 309 
 L 580.78548 309 
 " clip-path="url(#pa65c752a19)" style="fill: none; stroke: #666666; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_2">
     <path d="M 61.498463 276 
-L 683.350951 276 
-L 683.350951 198 
+L 683.761498 276 
+L 683.761498 198 
 L 61.498463 198 
 z
 " clip-path="url(#pa65c752a19)" style="fill: #257de0"/>
    </g>
    <g id="text_1">
-    <!-- 1522 -->
-    <g style="fill: #191919" transform="translate(337.732519 159.713086) scale(0.3 -0.3)">
+    <!-- 1523 -->
+    <g style="fill: #191919" transform="translate(337.703418 159.713086) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Bold-53e" d="M 2341 4656 
 L 1319 4656 
@@ -93,16 +93,37 @@ L 388 688
 L 388 0 
 z
 " transform="scale(0.015625)"/>
+      <path id="Inter-Bold-541" d="M 2059 -63 
+C 3097 -63 3838 509 3838 1303 
+C 3838 1881 3475 2297 2797 2388 
+L 2797 2422 
+C 3313 2522 3669 2891 3669 3413 
+C 3669 4141 3031 4719 2075 4719 
+C 1128 4719 413 4163 400 3366 
+L 1319 3366 
+C 1328 3728 1663 3956 2069 3956 
+C 2472 3956 2744 3713 2744 3353 
+C 2744 2981 2428 2728 1975 2728 
+L 1544 2728 
+L 1544 2019 
+L 1975 2019 
+C 2516 2019 2844 1750 2844 1366 
+C 2844 988 2522 728 2063 728 
+C 1622 728 1284 956 1269 1306 
+L 309 1306 
+C 322 497 1047 -63 2059 -63 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Inter-Bold-53e"/>
      <use xlink:href="#Inter-Bold-543" transform="translate(43.109375 0)"/>
      <use xlink:href="#Inter-Bold-53f" transform="translate(105.3125 0)"/>
-     <use xlink:href="#Inter-Bold-53f" transform="translate(168.296875 0)"/>
+     <use xlink:href="#Inter-Bold-541" transform="translate(168.296875 0)"/>
     </g>
    </g>
    <g id="text_2">
     <!-- the bring-up program stops -->
-    <g style="fill: #191919" transform="translate(274.641113 184.256543) scale(0.15 -0.15)">
+    <g style="fill: #191919" transform="translate(274.846386 184.256543) scale(0.15 -0.15)">
      <defs>
       <path id="Inter-Regular-379" d="M 1869 3494 
 L 1150 3494 
@@ -392,39 +413,16 @@ z
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 686.350876 276 
-L 696.898999 276 
-L 696.898999 198 
-L 686.350876 198 
+    <path d="M 686.761423 276 
+L 697.309546 276 
+L 697.309546 198 
+L 686.761423 198 
 z
 " clip-path="url(#pa65c752a19)" style="fill: #9dc8f7"/>
    </g>
    <g id="text_3">
     <!-- 33 -->
     <g style="fill: #191919" transform="translate(565.29423 345.930469) scale(0.24 -0.24)">
-     <defs>
-      <path id="Inter-Bold-541" d="M 2059 -63 
-C 3097 -63 3838 509 3838 1303 
-C 3838 1881 3475 2297 2797 2388 
-L 2797 2422 
-C 3313 2522 3669 2891 3669 3413 
-C 3669 4141 3031 4719 2075 4719 
-C 1128 4719 413 4163 400 3366 
-L 1319 3366 
-C 1328 3728 1663 3956 2069 3956 
-C 2472 3956 2744 3713 2744 3353 
-C 2744 2981 2428 2728 1975 2728 
-L 1544 2728 
-L 1544 2019 
-L 1975 2019 
-C 2516 2019 2844 1750 2844 1366 
-C 2844 988 2522 728 2063 728 
-C 1622 728 1284 956 1269 1306 
-L 309 1306 
-C 322 497 1047 -63 2059 -63 
-z
-" transform="scale(0.015625)"/>
-     </defs>
      <use xlink:href="#Inter-Bold-541"/>
      <use xlink:href="#Inter-Bold-541" transform="translate(64.546875 0)"/>
     </g>
@@ -502,16 +500,16 @@ z
     </g>
    </g>
    <g id="patch_4">
-    <path d="M 699.898924 276 
+    <path d="M 700.309471 276 
 L 898.477538 276 
 L 898.477538 198 
-L 699.898924 198 
+L 700.309471 198 
 z
 " clip-path="url(#pa65c752a19)" style="fill: #b3b3b3"/>
    </g>
    <g id="text_5">
-    <!-- 491 -->
-    <g style="fill: #191919" transform="translate(772.83745 159.713086) scale(0.3 -0.3)">
+    <!-- 490 -->
+    <g style="fill: #191919" transform="translate(769.393504 159.713086) scale(0.3 -0.3)">
      <defs>
       <path id="Inter-Bold-542" d="M 316 828 
 L 2544 828 
@@ -553,15 +551,28 @@ C 2494 3963 2834 3584 2834 3134
 C 2834 2675 2481 2297 2022 2297 
 z
 " transform="scale(0.015625)"/>
+      <path id="Inter-Bold-53d" d="M 2156 -63 
+C 3338 -63 4022 816 4022 2325 
+C 4022 3831 3331 4719 2156 4719 
+C 984 4719 294 3831 294 2325 
+C 294 816 981 -63 2156 -63 
+z
+M 2156 728 
+C 1581 728 1266 1303 1266 2325 
+C 1266 3347 1584 3931 2156 3931 
+C 2731 3931 3050 3350 3050 2325 
+C 3050 1303 2731 728 2156 728 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Inter-Bold-542"/>
      <use xlink:href="#Inter-Bold-548" transform="translate(67.625 0)"/>
-     <use xlink:href="#Inter-Bold-53e" transform="translate(132.5625 0)"/>
+     <use xlink:href="#Inter-Bold-53d" transform="translate(132.5625 0)"/>
     </g>
    </g>
    <g id="text_6">
     <!-- not seen, for a written reason -->
-    <g style="fill: #191919" transform="translate(695.140965 184.256543) scale(0.15 -0.15)">
+    <g style="fill: #191919" transform="translate(695.346239 184.256543) scale(0.15 -0.15)">
      <defs>
       <path id="Inter-Regular-5dd" d="M 400 -1122 
 L 831 -1122 

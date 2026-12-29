@@ -85,8 +85,8 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 
 ## What it cannot show
 
-- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1522 of 2046 planted faults of rev C (2026-12-29). In 33 more only the simulator complains. 491 have a written reason in `test_faults.py`, most of them pull-downs that count only
-  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none. The whole list was run on one program; the faults that two later changes touch (the self-test's leak check, the watch at IN4) were run again after them.
+- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1523 of 2046 planted faults of rev C (2026-12-29). In 33 more only the simulator complains. 490 have a written reason in `test_faults.py`, most of them pull-downs that count only
+  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none. The list was run in parts on 2026-12-29: 1857 faults on the program of that noon, 189 on the one of 08:39 (the changes between do not touch them); after the board's change that afternoon the 117 faults at the changed parts were planted again, with the same outcome.
 - **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
 - The receiver has thermal noise, and the oscillators a random starting phase and error (`BSIM_SEED=n`; 24 seeds passed). The modulator leaks a quarter of a full I of its carrier until the program trims it (since 2026-12-29; before, it had no leak, which hid that the program judged the points before the trim: a good board would have failed). No phase noise, no quadrature error (both are in `sim/concept/points.py`), no harmonics, no reflections. The radio levels are the data sheets' typical gains.
 - The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).
