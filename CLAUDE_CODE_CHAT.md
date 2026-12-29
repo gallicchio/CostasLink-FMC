@@ -3532,3 +3532,7 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 
 > I want to use the diagrams to walk people through the method in general, and how this PCB is optimized to implement it in particular.
 
+
+## Prompt 141 (2026-12-28, about 18:52, typed by Jason while Prompt 138's work ran)
+
+> What is that big black box in the rendering, right as the board narrows? Is that a plug that is no longer accessible?

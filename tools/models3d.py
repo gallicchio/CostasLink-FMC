@@ -122,6 +122,15 @@ def body(fp):
         return [("box", (-3.05, -3.05, 0.0, 3.05, 3.05, 6.4), GOLD), ("cyl", (3.05, 11.45, 0.0, 3.2, 3.1), GOLD)]
     if name.startswith("SMA_Vertical"):                         # (used only if KiCad's own model is missing)
         return [("box", (-3.2, -3.2, 0.0, 3.2, 3.2, 1.6), GOLD), ("zcyl", (0.0, 0.0, 1.6, 9.5, 3.1), GOLD)]
+    if name.startswith("BarrelJack") and "Vertical" in name:
+        # XKB DC-012-5A-2.0 (maker's drawing A0): a body of 9 x 11 mm, 13.1 mm high, its origin on the barrel's axis,
+        # the plug going in from above. On top: the sleeve's rim, the 5.5 mm hole and the 2 mm centre pin, so that a
+        # render shows which way the plug goes. (Until 2026-12-28 this was drawn as the lying jack's 14.2 x 9 x 11 mm
+        # box, which looked like a side-entry jack facing rev C's tongue: Jason asked whether its plug was shut in.)
+        return [("box", (-4.5, -4.5, 0.0, 4.5, 6.5, 13.1), BLACK),
+                ("zcyl", (0.0, 0.0, 13.1, 13.16, 3.6), STEEL),
+                ("zcyl", (0.0, 0.0, 13.16, 13.2, 2.75), (0.02, 0.02, 0.02)),
+                ("zcyl", (0.0, 0.0, 13.2, 13.24, 1.0), STEEL)]
     if name.startswith("BarrelJack"):
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         return [("box", (cx - 7.1, cy - 4.5, 0.0, cx + 7.1, cy + 4.5, 11.0), BLACK)]

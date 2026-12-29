@@ -200,9 +200,10 @@ def crop_renders():
         print("wrote %s (%dx%d)" % (os.path.relpath(out, ROOT), im.width, im.height))
         if name == "top":                       # close-ups of the labelled connectors: the SMA grid, the right edge
             W, H = im.size
-            # fractions of the cropped picture, which runs from the board's left edge past the jacks' barrels to
-            # the edge of their shadow: 0.72 is 96 mm across the board, where the two close-ups have always met
-            for tag, (a, b, c, d) in (("jacks_grid", (0.12, 0.14, 0.72, 0.84)), ("jacks_edge", (0.72, 0.0, 1.0, 1.0))):
+            # fractions of the cropped picture, which runs from the board's left edge to the T/R jacks' barrels
+            # (rev C, 213 mm; 9.04 px a mm, the left edge at 60 px): 0.60 is 135 mm across the board, where the two
+            # close-ups meet. (Rev B's 168 mm board had 0.12, 0.14, 0.72, 0.84 and 0.72.)
+            for tag, (a, b, c, d) in (("jacks_grid", (0.13, 0.20, 0.60, 0.93)), ("jacks_edge", (0.60, 0.0, 1.0, 1.0))):
                 crop = im.crop((int(a * W), int(b * H), int(c * W), int(d * H)))
                 out = os.path.join(IMG, "readme_render_%s.png" % tag)
                 crop.save(out, optimize=True)
