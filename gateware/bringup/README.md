@@ -52,6 +52,8 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
   **Both bitstreams have it** (built 2026-12-29). From a comparator's pin to a transmit pin: 4.90 ns at the slow corner and 1.93 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.35 and 2.68 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
   the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. Neither has run on anything yet.
 - **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
+- **A run ends in one of three ways.** `done`: every step passed (exit code 0). `STOPPED`: a step failed; its line names the parts to look at (1). `ONE DOUBT LEFT`: every step passed, and one reading was odd all the same (2): the receive detector
+  under 16 dB below the demodulator, where a good board gives 18 to 22. An open leg of the receive oscillator (L501, L502) does that and gets through everything else, because the self-test's signal is strong.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
 - The four trim converters wake at 0 V and pull the modulator's bias down by 0.04 V. The program sets them to 0.5 V.

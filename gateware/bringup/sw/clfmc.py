@@ -1503,6 +1503,9 @@ def main():
                 m.cable(*a.arg)
             elif a.what == "refin":
                 m.refin(float(a.arg[0]))
+        if m.doubt:                                                               # nothing was out of its limits, and yet this is no clean pass: a weak stage can get through every other step
+            print("ONE DOUBT LEFT, every step passed: %s. Look there before this card is trusted; if all of it is sound, the detector U840 is at the end of its own spread" % m.doubt)
+            return 2
         print("done in %.1f s" % (time.time() - t0))
     except Fault as e:
         print("STOPPED: %s%s" % (e, ". Before that: " + m.doubt if m.doubt else ""))

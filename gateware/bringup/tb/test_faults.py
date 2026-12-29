@@ -164,7 +164,7 @@ def run(job):
         return name, "TIME", ""
     except Exception as e:                                                        # a netlist that cannot be solved is not a result
         return name, "BROKE", repr(e)[:150]
-    s = re.search(r"STOPPED: (.*)", t)
+    s = re.search(r"(?:STOPPED|ONE DOUBT LEFT, every step passed): (.*)", t)          # the second: a run that passed every step and yet does not end as a clean one
     c = re.search(r"own complaints: (.*)", t)
     if s:
         return name, "stopped", s.group(1)
@@ -173,6 +173,16 @@ def run(job):
     if c and c.group(1) != "none":
         return name, "seen by the model only", c.group(1)[:150]
     return name, "NOT CAUGHT", ""
+
+
+def earlier(path, names):
+    """an earlier faults.txt: {fault: its line}. A name may be longer than its column, so each line is held against the names themselves"""
+    old = {}
+    for ln in open(path):
+        name = max((n for n in names if ln[25:].startswith(n)), key=len, default=None)
+        if name:
+            old[name] = ln.rstrip("\n")
+    return old
 
 
 def main():
@@ -184,7 +194,7 @@ def main():
     fs = [f for f in faults(rows) if a.only in f[0] or a.only and re.search(a.only, f[0])]
     kept = []
     if a.again:
-        old = {ln[25:95].strip() if len(ln[25:]) > 70 and ln[95] == " " else ln[25:].split("  ")[0].strip(): ln.rstrip("\n") for ln in open(a.again)}
+        old = earlier(a.again, [f[0] for f in fs])
         reason = lambda x: next((w for t, w in KNOWN if re.search(t, x)), None)                            # noqa: E731
         kept = [old[f[0]] if not old[f[0]].lower().startswith("not caught") else "%-24s %-70s %s" % ("not caught, known", f[0], reason(f[0]))
                 for f in fs if f[0] in old and (not old[f[0]].lower().startswith("not caught") or reason(f[0]))]
