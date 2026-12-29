@@ -56,7 +56,7 @@ Written for rev B, whose radio rev C keeps. The statuses are brought up to 2026-
 
 Each chain from jack to demodulator (receive) and modulator to jack (transmit), with the amplifiers' measured files
 less their test boards' shunt parts (`devices.two_port_y_bare`; the files include them, and the board's own would count
-twice), against the makers' circuits at the pins. The jacks are the 3D solve of `sim/field/launch.py`, joined at the end of each jack's stub (until 2026-12-28 the 3.6 mm of line from there to the solve's own port were in the solve and in the extraction both: 0.1 to 0.2 dB in the as-laid gains). The gate: no more
+twice), against the makers' circuits at the pins. The jacks are the 3D solve of `sim/field/launch.py`, joined at the end of each jack's stub (until 2026-12-28 the 3.6 mm of line from there to the solve's own port were in the solve and in the extraction both: 0.1 to 0.2 dB in the as-laid gains). The tap at the receiver's input (R801, 1 kohm) ends in a near-ground in the model, its line INJ_LINE not being in the net list; with that line in, the receive gain moves by 0.13 dB at most (2026-12-28), so it was left out. The gate: no more
 than 1 dB below the pins' circuit less the path's own line loss (0.034 dB/mm at 5.8 GHz: 35 mm receive, 28 mm transmit)
 at 4.9-6.0 GHz.
 

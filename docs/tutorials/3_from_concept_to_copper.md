@@ -4,7 +4,7 @@ How a board like this is checked before it is ordered, for people who build inst
 board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
 computer can find to the weeks before the order, where they cost an afternoon each.
 
-Five animations and nine slides. Each section first says in plain words what question its model answers, then what it
+Six animations and nine slides. Each section first says in plain words what question its model answers, then what it
 found on this board. Each animation is in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a
 PNG and an SVG in [`img/`](img/). The tag at the top right says whether a picture is a **concept**, a **design**,
 **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board exists.
@@ -100,6 +100,15 @@ uncovers the noise of the stages behind: 8.4 dB of noise figure at 20 dB of atte
 for every dB. So the attenuator is a tool for strong signals, not a free level control.
 
 ### 5. A wrong board is caught in seven cases of ten
+
+![Test the test: break the board on purpose](anim/planted.gif)
+
+[MP4 for a slide](anim/planted.mp4) · [still](anim/planted.png)
+
+When the first board arrives, a program will switch it on step by step and say whether it is good. But is the program
+any good? A test that has only ever seen a good board has never shown that it can say no. So break the board on
+purpose, and watch. A computer can do that before there is a board: the simulated one has every chip and every wire,
+and any of them can be broken by changing one line.
 
 ![2045 planted faults sorted by whether the bring-up program notices](img/t3_02_faults.png)
 

@@ -5,7 +5,7 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Seven animations and twelve slides: four on the method,
+It needs nothing from Tutorial 1 but the idea of a carrier. Nine animations and twelve slides: four on the method,
 which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
@@ -128,14 +128,31 @@ One oscillator means one time. Nothing on the card that keeps time can drift aga
 messages alone, with both directions at once on two carriers, the receiver can run from its own crystal oscillator
 instead, and the loop of Tutorial 1, section 8, steers that.)
 
-### 6. 0.3 ps of clock jitter hides under a 5 ps time stamp
+### 6. Quartz for the short run, the link for the long run
+
+![Two imperfect clocks make one good one](anim/steer.gif)
+
+[MP4 for a slide](anim/steer.mp4) · [still](anim/steer.png)
+
+There are two ways for a clock to be wrong. A quartz oscillator is smooth from one moment to the next, but over
+seconds and minutes it wanders. The other station's clock, seen through the link, does not wander away, but every
+reading of it is noisy. Neither will do alone.
+
+Steering takes the good half of each. Station B reads the difference and turns its quartz a little toward what the
+link says, again and again. What matters is how fast it reacts. Too gently, and the quartz has wandered off before it
+is corrected. Too eagerly, and B follows every noisy reading. Somewhere in between the sum of the two is least. The
+same idea steers a quartz by GPS, and it ties the quartz inside a hydrogen maser to the atoms: a flywheel for the
+short run, a reference for the long run.
+
+On this card the best speed is near 20 Hz, a correction that settles in a few hundredths of a second. It leaves about
+0.6 ps between the two clocks, where 1 Hz would leave 7 ps and 100 Hz about 0.9 (computed, from the oscillator's data
+sheet and the marks' simulated noise at 38 dB).
 
 ![The station clock's phase noise at the FPGA, with the jitter in two bands](img/t2_station_clock.png)
 
-The station clock's phase noise as it reaches the FPGA, oscillator and fan-out together, from their data sheets:
-0.11 ps rms from 12 kHz to 20 MHz and 0.25 ps from 20 Hz to 3 kHz (computed). Slower than 20 Hz the link itself
-steers the oscillator, so its own wander there does not count. Either figure is far below what one time stamp can
-resolve, so the clock is not what limits the card.
+What the steering cannot reach is the quartz's own jitter, faster than the loop. As it reaches the FPGA, oscillator and
+fan-out together, it is 0.25 ps from 20 Hz to 3 kHz and 0.11 ps rms from 12 kHz to 20 MHz (computed from their data
+sheets). One time stamp cannot resolve less than about 5 ps, so the clock is not what limits the card.
 
 ### 7. The FPGA stamps an edge to 5 ps rms
 
@@ -163,9 +180,22 @@ After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a 
 
 ### 8. The card times its own receiver and transmitter
 
+![The card times itself: a known tone down the same path](anim/selfcal.gif)
+
+[MP4 for a slide](anim/selfcal.mp4) · [still](anim/selfcal.png)
+
+A stamp says when the mark reached the FPGA, not when it reached the antenna. Between the two lies the receiver, and
+its delay moves with temperature: by 0.5 to 1.5 ps for each °C (estimated). A card that warms by 10 °C would
+report that the other clock has moved, when only its own amplifiers have.
+
+The cure is an old one from radio astronomy, where a calibration tone is fed into the receiver at the telescope. Send
+something whose time you know down the same path as the thing you want to know. Here it is a tone made from the
+station clock. It enters where the marks enter and suffers what they suffer. At 5.25 GHz a delay of 1 ps turns its
+phase by 1.9°, which is easy to read. Subtract it, and the receiver's own delay is gone, whatever the temperature.
+
 ![The three calibration loops on the board](img/t2_05_selfcal.png)
 
-The two delays that no link cancels, measured on the card itself, against the station clock:
+On the board there are three such loops, for the two delays that no link cancels:
 
 1. **The receiver's delay.** A fast gate chops the 250 MHz clock into 50 ps edges, which makes a comb with a line
    every 250 MHz. Two of its lines fall exactly on the two carriers. Fed into the receiver's input, a line is a tone
