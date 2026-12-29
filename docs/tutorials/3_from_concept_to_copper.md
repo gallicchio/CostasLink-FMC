@@ -34,7 +34,7 @@ that the models above it had passed:
 |---|---|---|
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
 | the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the amplifiers' output level differs by 21 mV from board to board |
-| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 44 tests; it stops on 1478 of 2045 planted faults |
+| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 47 tests; it stops on 1522 of 2046 planted faults |
 | the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | two receive amplifiers could have howled through the supply they share (section 8); the gain is within 1.4 dB of the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
 | heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |
@@ -125,7 +125,7 @@ typical figures). The link budget assumes 3 dB, and that holds up to 10 dB of at
 uncovers the noise of the stages behind: 7.7 dB of noise figure at 20 dB of attenuation, and from there nearly a dB
 for every dB. So the attenuator is a tool for strong signals, not a free level control.
 
-### 5. A wrong board is caught in seven cases of ten
+### 5. A wrong board is caught in three cases of four
 
 ![Test the test: break the board on purpose](anim/planted.gif)
 
@@ -136,15 +136,15 @@ any good? A test that has only ever seen a good board has never shown that it ca
 purpose, and watch. A computer can do that before there is a board: the simulated one has every chip and every wire,
 and any of them can be broken by changing one line.
 
-![2045 planted faults sorted by whether the bring-up program notices](img/t3_02_faults.png)
+![2046 planted faults sorted by whether the bring-up program notices](img/t3_02_faults.png)
 
 The whole-board model answers a question that is usually left to luck: if the board comes back with one fault, will
-the first power-up notice? 2045 faults were planted in the simulated board one at a time (a pin open, two
+the first power-up notice? 2046 faults were planted in the simulated board one at a time (a pin open, two
 neighbouring pins exchanged, a line stuck, a resistor doubled or missing) and the bring-up program was run on each.
 
-It stops with a named fault on 1478 of them. For 41 only the simulator complains. 429 go unseen for a reason that is
-written down, mostly pull-downs that count only before the program's first word, and supply pins with a twin. 97 go
-unseen with no reason written yet: that is the work list. One caution belongs on the slide and is on it: the chip
+It stops with a named fault on 1522 of them. For 33 only the simulator complains. 491 go unseen, each for a reason that is
+written down: mostly pull-downs that count only before the program's first word, and supply pins with a twin. That list
+is worth as much as the first number: it says where to look by hand. One caution belongs on the slide and is on it: the chip
 models and the program were written by the same author from the same data sheets, so a misread data sheet passes
 both.
 

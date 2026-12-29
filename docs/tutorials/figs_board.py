@@ -291,7 +291,7 @@ def t3_01_ladder():
         ("The circuit", "levels, noise, part tolerances", "Each comparator needs a trim of its own",
          "the amplifiers' resting level differs by 21 mV from board to board"),
         ("The whole board", "every chip a model; the FPGA's real logic", "The first power-up has been rehearsed",
-         "45 tests of its program; it finds 1478 of 2045 planted wiring faults"),
+         "47 tests of its program; it finds %d of %d planted wiring faults" % (J("gateware", "bringup", "tb", "faults_revC.json")["stopped"], J("gateware", "bringup", "tb", "faults_revC.json")["faults"])),
         ("The copper as laid", "makers' measured parts on the routed lines", "Two amplifiers could howl through the supply they share",
          "with a capacitor 100 times larger on that supply they cannot"),
         ("The field, in 3D", "the jack, the lines, the switch, solved in full", "The old antenna jack would reflect half the power",
@@ -318,12 +318,14 @@ def t3_01_ladder():
 
 # ---------------------------------------------------------------------------------------------------------------------
 def t3_02_faults():
-    """The planted-fault sweep of the simulated rev C board (gateware/bringup/tb/test_faults.py, 2026-12-26): where
-    2045 single wiring faults end up. gateware/bringup/README.md, 'What it cannot show'."""
-    parts = [(1478, "the bring-up program stops", fs.BLUE), (41, "only the simulator complains", fs.BLUE_RAMP[1]),
-             (429, "not seen, for a written reason", fs.AXIS), (97, "not seen, reason unknown", fs.ORANGE)]
+    """The planted-fault sweep of the simulated rev C board (gateware/bringup/tb/test_faults.py): where its
+    single wiring faults end up. gateware/bringup/README.md, 'What it cannot show'."""
+    F = J("gateware", "bringup", "tb", "faults_revC.json")
+    parts = [(F["stopped"], "the bring-up program stops", fs.BLUE), (F["model_only"], "only the simulator complains", fs.BLUE_RAMP[1]),
+             (F["known"], "not seen, for a written reason", fs.AXIS)]
     tot = sum(p[0] for p in parts)
-    fig, ax = fs.canvas("A wrong board is caught in seven cases of ten",
+    assert tot == F["faults"] and F["unknown"] == 0 and 0.73 < F["stopped"] / tot < 0.77, F
+    fig, ax = fs.canvas("A wrong board is caught in three cases of four",
                         "%d wiring faults planted one at a time in the simulated board, the bring-up program run on each" % tot,
                         evidence="simulated")
     from matplotlib.patches import Rectangle
@@ -337,7 +339,7 @@ def t3_02_faults():
             fs.text(ax, cx, yb + hb + 8.2, "%d" % n, size=30, weight="bold")
             fs.text(ax, cx, yb + hb + 3.2, name, size=fs.T_SMALL)
         else:                                        # a narrow piece: its label below, on a leader
-            lx = {1: x0 + 0.62 * w, 3: x0 + 0.915 * w}[i]
+            lx = x0 + 0.62 * w
             ax.plot([cx, cx, lx], [yb, yb - 5.5, yb - 5.5], color=fs.INK2, lw=1.2, zorder=2)
             yy = yb - 7.2
             fs.text(ax, lx, yy - 3.0, "%d" % n, size=24, weight="bold")
@@ -345,7 +347,7 @@ def t3_02_faults():
         x += ww
     fs.text(ax, 10, 15.6, "One fault at a time: a pin open, two neighbouring pins exchanged, a line stuck, a resistor doubled or missing.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.text(ax, 10, 11.2, "The written reasons: mostly pull-downs that count only before the program's first word, and supply pins with a twin.", size=fs.T_SMALL, color=fs.INK2, ha="left")
-    fs.footer(fig, "gateware/bringup/tb/test_faults.py on rev C, 2026-12-26. The models and the program share one author and the same data sheets.")
+    fs.footer(fig, "gateware/bringup/tb/test_faults.py on rev C, " + F["date"] + ". The models and the program share one author and the same data sheets.")
     return fig
 
 

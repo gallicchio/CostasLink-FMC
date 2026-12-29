@@ -563,7 +563,7 @@ def t_clean_clocks():
             out.append((b.m.rd(0x60) >> (9 + bit) & 1, b.volts(jack) if jack else None))
         return out
     for k, jack, en in ((4, "CLK_JACK", F.W_CLK_EN), (5, "PPS_JACK", F.W_PPS_EN)):
-        b.m.threshold("IN4", 0.15), b.m.terminate("IN4", True)
+        b.m.threshold("IN4", 0.12), b.m.terminate("IN4", True)
         got = levels(k, 4, jack)
         assert [g[0] for g in got] == [0, 0, 0, 0] and [g[1] > 2.5 for g in got] == [1, 0, 1, 0], (jack, got)
         b.m.bits16(F.E4, en)

@@ -1197,8 +1197,9 @@ class Module:
         a = self.oscillator(0)
         self.step("the oscillator on its own bus, set to 250 MHz", "at 0x%02x, %s" % (at, "silent" if a is None else "device type %d" % a[0]), "device type 49", a == [49], "Y1510, the shifter U1501, R1510 to R1514, the connector's G3 and H16")
 
-        # A pulse passes a flip-flop only while the 250 MHz, or the VCXO in its place, runs. IN4 sees the jacks over switches on the card; no cable is wanted.
-        look = "the buffer U1520, the flip-flop U%d, U%d in front of it and U%d behind, the switch U%d; ST_SEL"
+        # A pulse passes a flip-flop only while the 250 MHz, or the VCXO in its place, runs. IN4 sees the jacks over switches on the card; no cable is wanted. An open jack's 3.3 V are
+        # 0.185 V at IN4's tap (computed): 0.12 V leaves a good card room for the comparator's 10 to 20 mV and still tells a 330 ohm of twice its value (0.108 V). With 50 ohm on the jack: 0.09 V.
+        look = "nothing plugged into that jack; the buffer U1520, the flip-flop U%d, U%d in front of it and U%d behind, the switch U%d, R1632, R1633; ST_SEL"
         for o, jack, oe, watch, parts in (("OUT4", "CLK", CLK_OE, W_CLK_EN, (1540, 1541, 1545, 1630)), ("OUT5", "PPS", PPS_OE, W_PPS_EN, (1550, 1551, 1555, 1631))):
             self.terminate("IN4", True)
             got = []
@@ -1206,8 +1207,8 @@ class Module:
                 self.bits16(E3, e3, (CLK_OE | PPS_OE | ST_SEL) & ~e3)
                 self.bits16(E4, e4 & ~LOOP0_EN_N | (0 if e3 & ST_SEL else VCXO_B_EN_N), (W_CLK_EN | W_PPS_EN | VCXO_B_EN_N) & ~e4 if e3 & ST_SEL else (W_CLK_EN | W_PPS_EN) & ~e4)
                 self.wait(1)
-                got.append(self.pulses(o, ["IN4"], 0.15)[0])
-            self.threshold("IN4", 0.15)                                           # and the way up: between the pulses the jack is low
+                got.append(self.pulses(o, ["IN4"], 0.12)[0])
+            self.threshold("IN4", 0.12)                                           # and the way up: between the pulses the jack is low
             self.wait(TH_MS)
             got.append(self.rd(0x60) >> LINE["IN4"] & 1)
             self.threshold("IN4", 0.5)

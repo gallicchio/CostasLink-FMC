@@ -11,6 +11,8 @@ broken. What is not caught is listed with the reason, if one is written in KNOWN
 import argparse
 import collections
 import concurrent.futures
+import datetime
+import json
 import os
 import re
 import subprocess
@@ -176,7 +178,7 @@ def main():
     ap.add_argument("--again", metavar="FILE", help="only the faults that this earlier faults.txt has as not caught and KNOWN has no reason for, and new ones; the others keep their line")
     a = ap.parse_args()
     rows = prepare.pins(os.path.join(ROOT, "hardware", "checks", "netlist.net"))
-    fs = [f for f in faults(rows) if a.only in f[0]]
+    fs = [f for f in faults(rows) if a.only in f[0] or a.only and re.search(a.only, f[0])]
     kept = []
     if a.again:
         old = {ln[25:95].strip() if len(ln[25:]) > 70 and ln[95] == " " else ln[25:].split("  ")[0].strip(): ln.rstrip("\n") for ln in open(a.again)}
@@ -210,6 +212,10 @@ def main():
             bad.append(lines[-1])
     with open(os.path.join(OUT, "faults.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
+    if not a.only:                                                                 # the counts that the slide, the film and the texts quote (docs/tutorials/check_numbers.py)
+        with open(os.path.join(HERE, "faults_revC.json"), "w") as f:
+            json.dump({"date": datetime.date.today().isoformat(), "stopped": n["stopped"], "model_only": n["seen by the model only"], "known": n["not caught, known"],
+                       "unknown": len(bad), "faults": len(res) + len(kept)}, f, indent=1)
     print("\n".join(bad))
     print("test_faults: %d faults: %s" % (len(res) + len(kept), ", ".join("%d %s" % (v, k) for k, v in n.most_common())))
     return bool(bad)

@@ -2834,12 +2834,13 @@ def selfcal(frames=None):
 
 
 def planted(frames=None):
-    """Test the test. The two faults shown are true lines of the sweep's list (gateware/bringup/tb/test_faults.py on rev C, 2026-12-26): IN1's pin open
-    at the connector, which the program names, and R1605 of twice its value, which it cannot see. Then all 2045, as the slide t3_02_faults counts them."""
-    groups = [(1478, "the program stops and names it", fs.BLUE), (41, "only the simulator complains", fs.BLUE_RAMP[1]),
-              (429, "not seen, for a written reason", fs.AXIS), (97, "not seen, reason unknown", fs.ORANGE)]
+    """Test the test. The two faults shown are true lines of the sweep's list (gateware/bringup/tb/test_faults.py on rev C): IN1's pin open
+    at the connector, which the program names, and R1605 of twice its value, which it cannot see. Then all of them, as the slide t3_02_faults counts them."""
+    F = json.load(open(os.path.join(ROOT, "gateware", "bringup", "tb", "faults_revC.json")))
+    groups = [(F["stopped"], "the program stops and names it", fs.BLUE), (F["model_only"], "only the simulator complains", fs.BLUE_RAMP[1]),
+              (F["known"], "not seen, for a written reason", fs.AXIS)]
     tot = sum(g[0] for g in groups)
-    assert tot == 2045
+    assert tot == F["faults"] and F["unknown"] == 0 and 0.73 < F["stopped"] / tot < 0.77, F
     c = Clip("planted", "Test the test: break the board on purpose",
              "A test that has never failed has proved nothing. So plant a fault, and see whether it notices.", 24.5, evidence="simulated", still=23.0)
     ax = c.ax
@@ -2847,8 +2848,8 @@ def planted(frames=None):
             (4.0, "Would it notice a bad one? In the simulated board, open one pin, and run it again."),
             (8.0, "It stops, and says where to look. This fault would be found on the first day."),
             (11.0, "Another fault, another run: one resistor of twice its value. This one gets through."),
-            (16.0, "Now pins open, neighbours exchanged, resistors wrong, one at a time: 2045 boards."),
-            (20.2, "Seven in ten are caught. The rest are blind spots, known before any board exists.")]
+            (16.0, "Now pins open, neighbours exchanged, resistors wrong, one at a time: %d boards." % tot),
+            (20.2, "Three in four are caught. The rest are blind spots, known before any board exists.")]
     A = []                                                               # the first scene
 
     def keep(*o):
@@ -2888,12 +2889,12 @@ def planted(frames=None):
         if n > 300:
             heads += [(label(ax, cx, 73.4, "", size=24, weight="bold"), k, label(ax, cx, 68.6, name, size=T_NOTE))]
         else:
-            lx = {1: 74.0, 3: 121.0}[k]
+            lx = 74.0
             ln, = ax.plot([cx, cx, lx], [22.6, 20.4, 20.4], color=fs.INK2, lw=1.2, zorder=2)
             heads += [(label(ax, lx - 1.0, 16.4, "", size=T_LAB, ha="right", va="baseline", weight="bold"), k, label(ax, lx, 16.4, name, size=T_NOTE, ha="left", va="baseline")), (None, k, ln)]
         xg += p * cols + 3.2
     assert xg - 3.2 < 154.5, xg
-    c.footer("Rev C's simulated board, 2026-12-26. Chip models and program come from the same data sheets: one misread there passes both.")
+    c.footer("Rev C's simulated board, " + F["date"] + ". Chip models and program come from the same data sheets: one misread there passes both.")
 
     def program(t, t0, stop=None):
         """the steps' marks, one every 0.45 s from t0; stop: the step that fails"""

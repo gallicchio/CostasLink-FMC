@@ -159,7 +159,7 @@ def draw(c):
     section(436.88, 45.72, 203.2, 129.54, "HOW STRONG IS IT?", "tap -> log detector -> slow ADC")
     section(436.88, 177.8, 203.2, 264.16, "DOWN TO BASEBAND", "RF x carrier = I and Q")
     section(358.14, 444.5, 281.94, 182.88, "THE LOCAL CARRIER", "25 MHz x 232 = 5.8 GHz")
-    section(642.62, 83.82, 175.26, 452.12, "BASEBAND AMPLIFIERS", "x2, and a level the comparators can take")
+    section(642.62, 83.82, 175.26, 452.12, "BASEBAND AMPLIFIERS", "x1.8, and a level the comparators can take")
     section(820.42, 25.4, 205.74, 510.54, "NINE DECISIONS", "each: above its threshold, or below")
     y = 228.6
     tap, nd = rf_chain(y)

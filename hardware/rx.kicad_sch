@@ -5216,7 +5216,7 @@
 	(text "25 MHz x 232 = 5.8 GHz" (exclude_from_sim no) (at 427.9900 453.3900 0) (effects (font (size 2.50 2.50) (italic yes)) (justify left bottom)) (uuid "87735f28-bcb9-3ddc-f56e-1bef64f81e73"))
 	(polyline (pts (xy 642.6200 83.8200) (xy 817.8800 83.8200) (xy 817.8800 535.9400) (xy 642.6200 535.9400) (xy 642.6200 83.8200)) (stroke (width 0.300) (type dash)) (uuid "431f4f5b-28b6-48f1-45ae-51be5fb37e0a"))
 	(text "BASEBAND AMPLIFIERS" (exclude_from_sim no) (at 647.7000 92.7100 0) (effects (font (size 3.60 3.60) (bold yes)) (justify left bottom)) (uuid "0c61cd86-5080-ce30-8e74-7258bb490238"))
-	(text "x2, and a level the comparators can take" (exclude_from_sim no) (at 718.8200 92.7100 0) (effects (font (size 2.50 2.50) (italic yes)) (justify left bottom)) (uuid "c58f2500-f65a-ffb4-ef1e-64c692057ec1"))
+	(text "x1.8, and a level the comparators can take" (exclude_from_sim no) (at 718.8200 92.7100 0) (effects (font (size 2.50 2.50) (italic yes)) (justify left bottom)) (uuid "d285d3c4-bbe2-1c8e-bee3-fa10e303b4d3"))
 	(polyline (pts (xy 820.4200 25.4000) (xy 1026.1600 25.4000) (xy 1026.1600 535.9400) (xy 820.4200 535.9400) (xy 820.4200 25.4000)) (stroke (width 0.300) (type dash)) (uuid "162ddef7-9764-58dd-0071-74ce4832f441"))
 	(text "NINE DECISIONS" (exclude_from_sim no) (at 825.5000 34.2900 0) (effects (font (size 3.60 3.60) (bold yes)) (justify left bottom)) (uuid "c81cb09b-f5b7-bb52-b354-aa82349508ef"))
 	(text "each: above its threshold, or below" (exclude_from_sim no) (at 878.8400 34.2900 0) (effects (font (size 2.50 2.50) (italic yes)) (justify left bottom)) (uuid "345db38b-4232-eb7c-dc47-50683382a490"))
