@@ -3608,3 +3608,39 @@ Commits 9e9a7e4 to 09ab8e0 on `main`, not pushed.
 ## Prompt 145 (2026-12-28, 21:37, typed by Jason while Prompt 138's work ran)
 
 > Continue as Opus 5.6
+
+### Response to Prompts 138 to 145, third part (2026-12-28, 21:18, to 2026-12-29, 06:51; Claude Fable 5.2 to about 21:35, then Claude Opus 5.6)
+
+**Where it stands at 06:51.** 54 animations and 42 slides; the design on `main` changed in three small ways (below) and its release was made again; nothing is pushed and nothing is ordered. Two long jobs still run: every planted fault against the final bring-up program, and a 3D solve of how much of the transmitter reaches the receiver through the board and the air.
+
+**For the talk**
+
+- **`docs/tutorials/talk.html` plays the films full screen without a network**: three short routes (quantum optics, radio astronomy, building electronics; 6 to 11 minutes of film each) or a whole tutorial, with the arrow keys; `N` shows what to say. `docs/tutorials/questions.md` answers what listeners may ask afterwards.
+- 33 films are new in this part, among them: one message in its five forms, how a dish makes a beam, how a circuit multiplies, decibels, how many photons a message is, the eye diagram, waiting without a clock, the message that comes twice, a dish's own echo, the price of speed, hearing a whisper while you shout, two dishes and one star, a clock as a comb, two clocks that make one good one, how a circuit howls, one reflection that cancels another.
+- Readers who had not seen the project went through all tutorials and most films; most of what they found was corrected.
+
+**What changed on the board**
+
+- **C1350 and C1300 are 1.5 pF (were 100), L811 is 2.7 nH (was 18).** The antenna jacks had returned about a tenth of the wave's power, which comes back down the cable as a second message. 3D solves of both stretches confirm the match: 10 % to 2 % at RX, 14 dB or better at TX. With the power amplifier behind it the whole output returns 6.7 dB, less good than the circuit model says (8.4), and it does no harm (below). Noise figure 2.3 to 2.0 dB.
+- **C810 and C830 are 1 nF (were 10 pF).** The two receive amplifiers share a rail, and near 800 MHz they could have oscillated through it. A gate and a bring-up step ask for it now.
+- **0.5 pF across each arm amplifier's feedback**, against an overshoot of 0.6 step; and In1 is cut away under eight pads of the T/R switch's lines (13.5 to 21 dB of return loss, 3D).
+
+**What the checks found about the method**
+
+- **The turnaround is 9.4 ns typical (7.1 to 13.1), not 8.6**; about 10.5 with the settling delay that the 5 x 5 grid needs. Its logic is written and ran on a real ZU9EG (ZCU102 2, in memory only, the board given back as found): gates take 0.73 and wires 0.71 of what Vivado gives for the slowest chip. Its ring, which calibrates it, would have read twice the truth; corrected.
+- **Echoes and Wi-Fi had never been held against a decision by comparators.** Two cures, both in the logic: thresholds set on received messages, and silence for 0.1 us after each answer (`quiet.v`).
+- **A station that sends while it listens needs 61 to 88 dB between its two antennas** (never under 55), by grid, distance and carriers. A filter ahead of the receiver helps and costs 0.6 to 1.8 ns that no table had. With 900 MHz between the carriers and 65 dB between the antennas the 3 x 3 grid needs none at 1 km.
+- **Closing only one switch of the self-test path leaked 66 to 81 dB**, no better than the antennas have to be. A link closes both now (89 to 106 dB), and the self-test measures it on each board.
+- **The lab's own two dishes, measured with rev A, are in the simulation:** 19 to 22 dBi, not the 24 printed on them, so 1.1 to 1.9 km and not 2.0; a wave needs 1.6 ns to get through one, so the prover's radio costs 3.2 ns more than the card's 9.4; and they make copies of their own, 1 and 2 ns late.
+- **All known faults at once:** the 3 x 3 grid gave no wrong answer in 43 200 messages; the 5 x 5 at most two in a thousand at its limits, with 1.65 ns of settling.
+- **The signal is 534 MHz wide**, so outdoors it needs an experimental licence. The numbers for its form are in `sim/concept/NOTES.md`, section 8.
+
+**What would have gone wrong on the first evening**
+
+- The attenuator's guard would have let 20 dB too much into the comparators; the look for the calibration tone would have failed a good board; and the self-test would have failed a good board, because it judged the points before it trimmed the modulator's carrier leak. All three corrected, and each with a test. The simulated board passes 47 of 47.
+
+**Rev A's slow edge has a likely cause:** its five-level ladder drives 240 ohm into up to 151 mm of copper, about a tenth of a picofarad a millimetre (computed). To confirm on the board: bits TX_I0 (37 mm) and TX_Q1 (151 mm) should show different edges.
+
+**Gates:** all meet but the known one, "chains whole" (receive 4.5 dB under the makers' circuits at 5.20 GHz, 3.0 of it a pad put in on purpose; transmit 2.6 at 5.10).
+
+Commits 1eb8713 to a211bd0 on `main` of CostasLink-FMC, and eight commits of lessons in ai-pcb-design; none pushed.
