@@ -56,6 +56,7 @@ def rows():
     air, quiet = load("sim/concept/over_the_air.json"), load("gateware/fastpath/settle_check.json")["quiet"]
     pts = load("sim/concept/points.json")["grids"]
     own = load("sim/concept/own_transmitter.json")
+    ph = load("sim/concept/photons.json")
     iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
     horn, dish_ = air["rooms"]["horns 15 dBi"], air["rooms"]["dishes 24 dBi"]
     pc = lambda q: [100 * q["rooms_that_work"][g] for g in ("3x3", "5x5")]  # noqa: E731
@@ -80,6 +81,8 @@ def rows():
         ("HANDOFF.md", r"with 1 ns %s and %s, with none %s and %s\)" % (N, N, N, N), [n3["strobe_1_ns"], n5["strobe_1_ns"], n3["plain"], n5["plain"]]),
         ("README.md", r"receiver: %s to %s dB in all, by grid and distance" % (N, N), iso),
         ("README.md", r"ahead of the receive jack must, and it adds %s to %s ns" % (N, N), [own["least"][k]["adds_ns"] for k in ("900 MHz, 10 dB", "500 MHz, 25 dB")]),
+        (T1, r"one step of the grid is %s million photons" % N, [ph["photons_in_one_step"] / 1e6]),
+        (T1, r"cooled to 25 K adds %s\. So a telescope averages: over a\s+million looks for that star, which is %s ms" % (N, N), [round(ph["a_telescope_of_25K_photons"], -1), 1000 * ph["seconds_1Jy"]]),
         (T1, r"adds %s ns to the answer \(computed\)" % N, [own["least"]["500 MHz, 25 dB"]["adds_ns"]]),
         ("HANDOFF.md", r"needs %s to %s dB between TX and RX, and a filter ahead of RX adds %s to %s ns" % (N, N, N, N), iso + [own["least"][k]["adds_ns"] for k in ("900 MHz, 10 dB", "500 MHz, 25 dB")]),
         ("HANDOFF.md", r"ranges are %s and %s km bare, %s and %s km with" % (N, N, N, N), km),

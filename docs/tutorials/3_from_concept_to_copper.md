@@ -53,6 +53,25 @@ Because every pin has a kind and limits, rules can run on every pin of every net
 to list by hand. There are 36 gates, each one script; together they take 17 minutes on a copy of the project, and
 one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md`](../GATES.md)).
 
+#### What the board is made of: eight sheets of copper
+
+![Eight sheets of copper, one board](anim/sheets.gif)
+
+[MP4 for a slide](anim/sheets.mp4) · [still](anim/sheets.png)
+
+A circuit board looks like one green plate. It is a stack: sheets of copper foil with glass cloth and resin pressed
+between them. Each sheet is etched into its own pattern, and holes plated with copper join the sheets where they have
+to meet. This card has eight sheets in 1.6 mm, and about 4000 such holes. The animation shows its real copper.
+
+- **Ground is not empty space.** Three sheets are almost nothing but ground, and ground fills what is left of the
+  others. A fast signal needs it: the current that goes out along a trace comes back in the copper right under it
+  (section 9 shows why that sets the 50 ohm).
+- **The order of the sheets is a decision.** The 5.8 GHz wave stays on the top, because a hole would reflect part of
+  it. I and Q cross the board on the third sheet, with ground above and below. The supplies share the fifth sheet, so
+  that they take no room from the signals.
+- **More sheets bought shorter ways.** The board had six sheets until the supplies' copper was found to fill a third
+  of the area that the signals needed ([`docs/DESIGN_NOTES.md`](../DESIGN_NOTES.md), section 17.5).
+
 ### 3. The receiver works over 54 dB of input level
 
 ![Gain staging: between the noise and the ceiling](anim/levels.gif)

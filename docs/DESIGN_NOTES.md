@@ -1853,8 +1853,9 @@ smaller or unnecessary** (computed 2026-12-29, `sim/concept/NOTES.md` section 7)
   and L502 round the receive one. A can needs a placement planned for it.
 - **The 2.2 pF places stay unfitted.** About 1 dB at 500 MHz for 0.17 ns on the latency path is the wrong trade; the remedy
   is the receive channel filter. They are there if the bench finds a beat near the decision margin.
-- **Not computed:** the leak through the board itself (radiation inside the module, the shared 12 V and ground) has
-  no model here; rev A's bench (row 10) is the only figure: about -53 dBm at RX MON with its transmitter at +4 dBm.
+- **The leak through the board itself.** The rails are bounded (`sim/aslaid/rail_leak.py`, 163 dB), and the self-test's way is closed by two switches while a link runs (19.11). What goes over the pours and through the air
+  has a 3D solve of its own (`sim/field/air_leak.py`). Rev A's bench (row 10) is the only measured figure: about -53 dBm at RX MON with its transmitter at +4 dBm. Since 2026-12-29 the self-test measures the whole of it on
+  every card, 0.1 MHz from the carrier (`clfmc.py`, `own_leak`).
 
 ### 19.4 Rev A's rows still open, done (2026-12-02, Prompt 56)
 
@@ -2465,6 +2466,10 @@ revision" has every item):
   in its detector state, then again with R801 lifted). If the beat nears the decision margin, R801 comes off for link
   runs and goes back for calibration. Software sets the switch's state whenever the transmitter is on: "00" is
   undefined (sky13370.txt L262). Next revision: a switched, terminated injection at the receive end.
+  **Rev C has it, and it must be used** (2026-12-29). U1680 stands before R801 for the calibration tone. At rest it leads R801 to the self-test line, so U780 alone kept the transmitter out: 66 to 81 dB on the copper as laid,
+  where a 3 x 3 link of 1 km with its carriers 500 MHz apart asks for 74 (`sim/concept/NOTES.md`, section 7). Turned to the tone's line, with the tone's supply off, U1680 adds 22 to 25 dB: 89 to 106. No part changes, it is a
+  setting: CAL_RX_ARM on the expander, CAL_ON high from the FPGA, TONE_EN low (`apart()` in `gateware/bringup/sw/clfmc.py`). R801 need not come off. The bring-up program had also left both of U780's controls low while
+  it sent, twice, which the sheet leaves undefined: `transmit()` now sees to it, and the simulated board complains.
 - **The bias tees and the mast feeds' copper** (Kimi RF-04; Prompt 106, `sim/bias_tee_leak.py`). Round 1 noted
   that the 1 uH chokes' cold ends (L1301.2, L1351.2) have no RF bypass, and this section first proposed a 10 pF
   there. That would not help. The 1 uH is a molded power inductor: in the band, far above its self-resonance, it

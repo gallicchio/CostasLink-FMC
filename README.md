@@ -18,7 +18,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: forty-eight animations (MP4 for a slide, GIF for a page, PNG still) and forty-two
+from the numbers in this repository: fifty animations (MP4 for a slide, GIF for a page, PNG still) and forty-two
 still slides (PNG and SVG). [All of them in the order of a talk, and three short
 routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
 To show them from a laptop, clone this repository and open `docs/tutorials/talk.html` in a browser: full screen, with the arrow keys.
@@ -429,7 +429,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their forty-eight animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their fifty animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

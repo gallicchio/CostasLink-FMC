@@ -719,6 +719,7 @@ struct Board {
         tx_det = v1 && !v2 ? tx_dbm - 29 + tap("TX_OUT", "TX_TAP") : -100;      // 23 to 33 dB, the same script
         st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");
+        if (tx_on && has("U780") && !v1 && !v2) note("the transmitter sends while both controls of U780 are low: its sheet calls that state undefined");
         bool j[2][2]; int nj = 0;                             // U1680 before R801: the self-test line or the tone; U1683 behind the tone's pad: to U1680 or to the ANT jack
         for (const char *r : {"U1680", "U1683"}) {
             double a1 = v_at(P(r, "V1")), a2 = v_at(P(r, "V2")); j[nj][0] = a1 > 1.8; j[nj][1] = a2 > 1.8;
@@ -731,6 +732,8 @@ struct Board {
         bool go = v_at(P("U1615", "VCTL")) > 1.6; tr_tx = V(P("U1615", "VDD")) > 3 ? go : -1;        // the modulator may stay on in a receive slot, its baseband at zero (TX_ENABLE high, TX_ON low); the switch's closed port bears 24 dBm at 105 C
         if (tone_ant && tr_tx == 0 && tr_cable > 1) tone_hz = comb;      // in at the ANT jack, through the switch at receive and the cable from its RX jack to RX IN: 1 kohm into the line, as at R801
         monitor();
+        // the transmitter in the card's own receiver with the self-test's way closed: past U780 alone, or past U1680 as well (sim/aslaid/selftest_path.py, 5.8 GHz), and through the pours and the air, which nobody has computed
+        own_dbm = tx_on && !st_path ? 10 * std::log10(std::pow(10, (tx_dbm + st_loss + (!j[0][0] ? -99 : v1 && !v2 ? -76 : -50)) / 10) + std::pow(10, (tx_dbm + air_db) / 10)) : -400;
         double st_lvl = st_path ? tx_dbm - 50 + st_loss : -200;      // the tap, the two switches and R801 into the receiver's input: 44 to 58 dB, computed on the copper as laid (sim/aslaid/selftest_path.py); st_loss moves it, dB
         rx_dbm = std::max(st_lvl, far_dbm); double g_rx = gain("U810") + gain("U830"); rx_det = V(net("5V0_RX")) > 4 ? rx_dbm + 11.5 + tap("RX_G_PAD", "RXDET_TAP") + g_rx - (arx ? arx->db : 0) : -100;      // the line at its tap stands 37.4 dB over the jack, the detector 26 dB under the line
         if (V(net("5V0_RX")) > 4 && (!arx || arx->db < 10)) rx_det = std::max(rx_det, howl_dbm);      // the two amplifiers oscillating through their shared supply: only with little attenuation between them
@@ -740,7 +743,7 @@ struct Board {
         moved = false;
     }
     // the baseband at this moment: volts at the arms' legs
-    double th = 0, th_tone = 0; double iamp = 0, qamp = 0, hiss[2] = {0, 0};
+    double th = 0, th_tone = 0, th_own = 0, own_dbm = -400, air_db = -115; double iamp = 0, qamp = 0, hiss[2] = {0, 0};
     // What no two boards and no two evenings share: the path's phase, the oscillators' offsets, the noise. From BSIM_SEED, 1 without it, so that a run can be repeated.
     std::mt19937 dice{getenv("BSIM_SEED") ? (unsigned)atoi(getenv("BSIM_SEED")) : 1u};
     std::normal_distribution<double> bell{0.0, 1.0};
@@ -769,8 +772,10 @@ struct Board {
         // the calibration tone: the comb's line nearest to the LO, -86 dBm at the receiver's input (computed, docs/REVC_PLAN.md: -84 and -85 at 50 % duty, -86 and -88 at the gate's typical 49 %)
         double comb_f = tone_hz > 0 && f_lo > 0 ? std::round(lo / tone_hz) * tone_hz - lo : 1e12;
         th_tone = std::remainder(th_tone + (std::fabs(comb_f) < 300e6 ? 2 * M_PI * comb_f * dt : 0), 2 * M_PI);
+        double own_f = f_lo > 0 && own_dbm > -300 ? f_tx - lo : 1e12;
+        th_own = std::remainder(th_own + (std::fabs(own_f) < 300e6 ? 2 * M_PI * own_f * dt : 0), 2 * M_PI);
         std::complex<double> s = st_path ? tx_iq / std::max(1e-9, std::abs(tx_iq)) : std::complex<double>(1, 0);
-        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-86 - rx_dbm) / 20) * std::polar(1.0, th_tone); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
+        std::complex<double> z = carrier_seen ? amp * s * std::polar(1.0, th + sim_phase) : 0; if (std::fabs(comb_f) < 300e6) z += amp * std::pow(10, (-86 - rx_dbm) / 20) * std::polar(1.0, th_tone); if (std::fabs(own_f) < 300e6) z += amp * std::pow(10, (own_dbm - rx_dbm) / 20) * std::polar(1.0, th_own); double g = std::abs(z); if (g > 0.7) { z *= 0.7 / g; }
         double noise = f_lo > 0 ? amp * std::pow(10, (NOISE_DBM - rx_dbm) / 20) * std::sqrt(0.5) : 0;      // on each axis, as the chain's gain makes it
         noise = std::min(noise, 0.2);
         hiss[0] = noise * bell(dice); hiss[1] = noise * bell(dice); iamp = z.real() + 0.003 + hiss[0]; qamp = z.imag() - 0.002 + hiss[1];     // the arms' offsets, for the program to find

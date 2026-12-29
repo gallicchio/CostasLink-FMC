@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The three taps of the RF chains on the copper as laid: what the self-test path loses from the transmitter to the receiver, and how far each log detector stands under what it measures.
 
-    ~/.local/micromamba/envs/em/bin/python sim/aslaid/selftest_path.py        (half a minute)
+    ~/.local/micromamba/envs/em/bin/python sim/aslaid/selftest_path.py        (a minute)
 
 Each tap is 1 kohm from a 50 ohm line: -26 dB into 50 ohm, by a sum. On the board the resistor's own capacitance (0.02 to 0.05 pF for an 0402, by maker and by land; 0.03 pF passes as much as
 1 kohm does at 5.3 GHz) lets more through, and the tracks behind it are lines of their own. The bring-up program (gateware/bringup/sw/clfmc.py: DET_DB) and the simulated board
@@ -82,6 +82,21 @@ def transmit(tap_to):
     return lambda f: db(c.s21(f, "PA", "TX")) - db(c.s21(f, "PA", "LNA")) + db(c.s21(f, "RX", "LNA"))      # from the TX jack to what would have to come in at the RX jack
 
 
+def closed(u1680):
+    """The same way with U780 turned to the detector, and U1680 still on the self-test's line or turned to the tone's: what the transmitter leaks into its own receiver while a link runs, where no filter
+    outside the card can help. The branches that are not laid out here end in 50 ohm."""
+    c, info = circuit(["TX_OUT", "TX_ANT", "TX_TAP", "TX_TAP_B", "ST_SW", "ST_LINE", "INJ_ST", "INJ_C", "INJ_LINE", "RX_IN", "RX_ANT"])
+    p = info["pad"]
+    c.port("PA", p["C773.2"])
+    K.jack(c, "TX", K.line_start(info, "J1300"))
+    c.port("off", "off"), c.port("off2", "off2")
+    c.block((p["U780.2"], "off", p["U780.4"]), s3p(SWITCH % 1))
+    c.block((p["U1680.2"], p["U1680.6"], "off2"), s3p(SWITCH % (1 if u1680 == "line" else 2)))
+    c.port("LNA", p["U810.2"])
+    K.jack(c, "RX", K.line_start(info, "J1350"))
+    return lambda f: db(c.s21(f, "PA", "TX")) - db(c.s21(f, "PA", "LNA")) + db(c.s21(f, "RX", "LNA"))
+
+
 def receive():
     c, load, info = K.rx_aslaid()
     p = info["pad"]
@@ -96,9 +111,10 @@ def receive():
 def main():
     out = {}
     print("dB at %s GHz" % ", ".join("%.2f" % (f / 1e9) for f in FREQS))
-    for cp in (0.02e-12, 0.03e-12, 0.05e-12):
+    for cp in (0.02e-12, 0.03e-12, 0.05e-12, 0.06e-12):
         resistors(cp)
-        rows = {"self-test, TX jack to RX jack": [transmit("self-test")(f) for f in FREQS], "transmit detector under the TX jack": [transmit("detector")(f) for f in FREQS]}
+        rows = {"self-test, TX jack to RX jack": [transmit("self-test")(f) for f in FREQS], "transmit detector under the TX jack": [transmit("detector")(f) for f in FREQS],
+                "closed by U780 alone": [closed("line")(f) for f in FREQS], "closed by U780 and U1680": [closed("tone")(f) for f in FREQS]}
         r = [receive()(f) for f in FREQS]
         rows["receive detector under the demodulator's power"], rows["receive detector under its line"] = [x[0] for x in r], [x[1] for x in r]
         for n, v in rows.items():

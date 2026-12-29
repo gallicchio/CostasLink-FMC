@@ -574,6 +574,30 @@ comparators show a different, valid message. The logic therefore waits for a sho
 comparator trips (1 to 1.6 ns) before it lets the answer out. On the 3 x 3 grid a diagonal step crosses two
 thresholds as well, one on each axis, but within 0.1 ns of each other: too short to matter, so it can do without.
 
+#### How many photons is that?
+
+![How many photons is that?](anim/photons.gif)
+
+[MP4 for a slide](anim/photons.mp4) · [still](anim/photons.png)
+
+Anyone from a quantum optics lab knows this plane already. I and Q are the two quadratures of one mode of the field, and a
+receiver that measures both at once is a dual homodyne detector. Only the numbers are different, and photons are the unit
+that shows how different.
+
+In the 1.5 ns that the comparators' filter looks at, over a link of 1 km, one step of the grid is 16 million photons. The
+noise is 2000: about 1000 because the surroundings are warm, and 1000 more from the receiver itself. The trembling that
+quantum mechanics asks for, half a photon in an empty mode, is there as well, and nobody will ever see it here.
+
+- **For a radio astronomer** the numbers are the other way round. A radio star of one jansky, which is a bright one, puts about
+  half a photon into each such look of a 25 m dish. Even a receiver cooled to 25 K adds 90. So a telescope averages: over a
+  million looks for that star, which is 1.5 ms, and for one a thousand times fainter over a million times as many, which is
+  25 minutes. Two telescopes that work together need clocks that hold still for as long (Tutorial 2).
+- **For a quantum physicist** it says why the photon in the protocol is light. In a mode of 1550 nm light the surroundings put
+  0.000 000 000 000 01 photons, so a single one stands out. At 5.8 GHz it would drown among 1000. The other challenge, which
+  needs no secrecy but only speed, can go by radio.
+
+The counting is in [`sim/concept/photons.py`](../../sim/concept/photons.py) (computed).
+
 #### Real parts bend the grid
 
 ![Real parts bend the grid](anim/bent.gif)

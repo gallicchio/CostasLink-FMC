@@ -163,7 +163,7 @@ class Win(FM.Window):
         return z
 
 
-def turned(rect, jack_y):
+def turned(rect, jack_y, tapers=1):
     """The board's copper in the solver's frame: the jacks' edge at y = 0, the board at y > 0, the jack's axis at x = 0 (a turn of 90
     degrees, no mirror). With the tapers, which are drawn polygons on the top copper."""
     B0 = board_geom.Board(PCB)
@@ -195,7 +195,7 @@ def turned(rect, jack_y):
         if q.intersects(near):
             B.fill("F.Cu", val(kid(g, "net")), T(q))
             k += 1
-    assert k == 1, "the jack's taper: %d found" % k
+    assert k == tapers, "the jacks' tapers: %d found" % k
     return B
 
 

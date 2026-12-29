@@ -128,6 +128,29 @@ def t_leak():
     raise AssertionError("not noticed")
 
 
+def t_own_leak():
+    """The transmitter in the card's own receiver with the self-test's way closed: by one switch, by two, and through the air. The measurement must give what the model was told, and must notice a card or a load that leaks."""
+    for more, air, want in ((0, -115, (76, 99)), (6, -115, (70, 93)), (-6, -92, (82, 91.7))):
+        b = Bench()
+        b.sim("set st_loss %g" % more), b.sim("set air_db %g" % air)
+        b.m.selftest()
+        b.clean()
+        for got, w, name in zip(b.m.isolation, want, ("U780 alone", "both switches")):
+            near(got, w, 4.0, "the isolation past %s" % name)
+    b.m.loop_off(), b.m.apart()
+    b.m.wait(5)
+    b.clean()                                                                     # both switches keep one control high and one low
+    assert b.volts("CAL_RX") > 3 and b.volts("ST_V1") > 3 and b.volts("ST_V2") < 0.2 and b.get("tone_hz") == 0, "the state for a link"
+    b = Bench()
+    b.sim("set air_db -70")
+    try:
+        b.m.selftest()
+    except clfmc.Fault as e:
+        assert "own transmitter" in str(e), e
+        return
+    raise AssertionError("not noticed")
+
+
 def t_vadj_18():
     b = Bench(vadj=1.8)
     b.m.selftest()

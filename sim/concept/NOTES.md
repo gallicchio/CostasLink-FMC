@@ -13,6 +13,7 @@
 | `over_the_air.py` | echoes and other people's transmitters against the decision (section 5) | `over_the_air.json` | 26 s |
 | `points.py` | mixers' errors, carrier leak, phase noise against the half step (section 6) | `points.json` | 3 s |
 | `own_transmitter.py` | a station's own transmitter in its receiver, the filter that asks for, and the filter's time (section 7) | `own_transmitter.json` | 10 s |
+| `photons.py` | the link's levels counted in photons, for the tutorials: a step of the grid, the noise, the vacuum, a radio star, a mode of light | `photons.json` | 1 s |
 | `figures.py` | the `t1_*` figures of `docs/tutorials/img/` (not t1_01 to t1_04) | `fig_t1_*.json` | 15 s |
 
     cd ~/pcbs/CostasLink-FMC/sim/concept && for s in snr_needed latency position edge figures; do python $s.py; done
@@ -282,6 +283,10 @@ and it may use what the link has in reserve beyond the 6 dB held back:
 * **No filter in front of RX helps against the transmitter's own noise**, which falls on the receiver's channel: about -128 dBm/Hz at the TX jack (the modulator's -153 from its sheet, taken to be the same 500 MHz away as at 20 MHz, and 23.5 dB of gain).
   It equals the receiver's noise when the antennas give 44 dB, and costs 1 dB of signal to noise at 50 dB. **So the antennas must give 50 dB by themselves**, or a second filter goes behind TX and costs its time too.
   The synthesizer's noise so far from its carrier is not in this: its sheet stops short of it.
+* **The card's own share must stay under the same numbers, and nothing outside the card can help with it.** The self-test's way joins TX OUT to RX IN through two 1 kohm resistors and two switches. With only its first switch
+  (U780) closed, as the program left it until 2026-12-29, it gives 66 to 81 dB (`sim/aslaid/selftest_path.py`, 5.0 to 6.0 GHz, 0.02 to 0.06 pF across each resistor): less than the 74 that 3 x 3 asks for at 1 km, in half of the
+  cases. Rev C has a second switch in the same way (U1680). Turned to the calibration tone's line, with the tone's supply off, it brings the way to **89 to 106 dB**. So a link runs in that state: `apart()` in the bring-up program,
+  CAL_RX_ARM and CAL_ON high, TONE_EN low. The self-test now measures both on every card.
 * Measure the two antennas' isolation in place before the filter is chosen. It is the first number of this section, and here a guess (40 to 60 dB).
 * The filters are ideal: no loss, no spread. A real one of a few poles takes 1 to 2 dB (a guess), which come off the range.
 * Links on one carrier that take turns (`docs/TIME_TRANSFER.md`) have none of this: the transmitter is off while the receiver listens.

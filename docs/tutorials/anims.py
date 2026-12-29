@@ -4471,8 +4471,270 @@ def shout(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, noise, budget, echo, window, shout, fringe, twoway, cancels, average, rulers, phase,
-         steer, stamper, selfcal, comb, dither, sampler, turns, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
+SHEETS = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "In5.Cu", "In6.Cu", "B.Cu"]
+
+
+def _sheets(px=10):
+    """The card's eight copper sheets as pictures, px pixels a mm, from board_layers.py's file: ground pale grey, slow copper grey, the radio's lines black, the way in blue, the way out green, the supplies by
+    their volts. Returns ({sheet: RGBA}, the vias' places, the outline, {way: [(sheet, line in mm)]})."""
+    import re
+    from matplotlib.collections import LineCollection, PatchCollection
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    f = os.path.join(ROOT, "build", "layers", "copper.json")
+    if not os.path.exists(f) or os.path.getmtime(f) < os.path.getmtime(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb")):
+        raise SystemExit("first: ~/.local/kicad10/AppDir/AppRun python3.11 docs/tutorials/board_layers.py")
+    d = json.load(open(f))
+    sys.path.insert(0, os.path.join(ROOT, "gen"))
+    import netclass as NC
+    rx = re.compile(r"^DEM_[IQ](HI|LO)(_S)?$|^[IQ]_(IN|OUT|AMP)[PN]$|^[IQ]W\d_[PN]$|^SGN_I_[PN]$")
+    tx = re.compile(r"^TX[IQ]\d_[PN]$|^BB[IQ][PN]$|^TX[IQ]_J[PN]$")
+    rf = (set(NC.RF_NETS) - set(NC.PULSE_NETS)) | set(NC.TR_LINES)
+    volts = [(r"^12|JACK_IN|FAN", fs.ORANGE), (r"^8V|^5V", fs.YELLOW), (r"^3V|^3P3", "#6aabf1"), (r"^2V5|^1V8|VADJ", fs.AQUA), (r"^N2V5", fs.VIOLET)]
+
+    def color(net, sheet):
+        if net == "GND":
+            return "#d3d7dd" if sheet not in ("In1.Cu", "In3.Cu", "In6.Cu") else "#c2c8d0"
+        if sheet == "In4.Cu":
+            return next((c for p, c in volts if re.search(p, net)), "#8d95a1")
+        return fs.INK if net in rf and sheet == "F.Cu" else fs.BLUE if rx.match(net) else fs.AQUA if tx.match(net) else "#8d95a1"
+    out = [(0, 0), (168, 0), (168, 13.5), (213, 13.5), (213, 55.0), (168, 55.0), (168, 68.5), (0, 68.5)]
+    ims, ways = {}, {"rx": [], "tx": [], "rf": []}
+    for name in SHEETS:
+        s = d["sheets"][name]
+        fig = plt.figure(figsize=(213 * px / 100, 68.5 * px / 100), dpi=100)
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.set_xlim(0, 213), ax.set_ylim(68.5, 0), ax.axis("off")
+        fig.patch.set_alpha(0)
+        ax.add_patch(Polygon(out, closed=True, fc="#fbfbfc", ec="none", zorder=0))
+        for net, polys in s["zones"]:
+            for p in polys:
+                v, k = [], []
+                for r in p:
+                    v += r + [r[0]]
+                    k += [Path.MOVETO] + [Path.LINETO] * (len(r) - 1) + [Path.CLOSEPOLY]
+                ax.add_patch(PathPatch(Path(v, k), fc=color(net, name), ec="none", zorder=1 if net == "GND" else 2))
+        for z, pick in ((3, lambda c: c == "#8d95a1"), (4, lambda c: c != "#8d95a1")):
+            t = [(pts, w, color(n, name)) for n, pts, w in s["tracks"] if pick(color(n, name))]
+            ax.add_collection(LineCollection([q[0] for q in t], linewidths=[max(q[1], 0.16 if z == 3 else 0.0 if name == "In4.Cu" else 0.75) * px * 0.72 for q in t], colors=[q[2] for q in t], capstyle="round", zorder=z))
+        ax.add_collection(PatchCollection([Polygon(p[0]) for n, _, ps in s["pads"] for p in ps], facecolors=[color(n, name) if n != "GND" else "#aab0ba" for n, _, ps in s["pads"] for p in ps], edgecolors="none", zorder=5))
+        for n, pts, w in s["tracks"]:
+            for key, hit in (("rx", rx.match(n)), ("tx", tx.match(n)), ("rf", n in rf and name == "F.Cu")):
+                if hit:
+                    ways[key].append((name, pts))
+        fig.canvas.draw()
+        ims[name] = np.asarray(fig.canvas.buffer_rgba()).copy()
+        plt.close(fig)
+    return ims, [(x, y) for _, x, y, _ in d["sheets"]["F.Cu"]["vias"]], out, ways
+
+
+def sheets(frames=None):
+    """What a circuit board is made of: the card's own eight sheets of copper, pulled apart, each with its job, and then a message's way through them. Every sheet is the real one, from the KiCad file."""
+    ims, vias, out, ways = _sheets()
+    c = Clip("sheets", "Eight sheets of copper, one board",
+             "This card's own copper, sheet by sheet. Each has one job, and their order is part of the design.", 50.0, evidence="design", still=49.2)
+    ax = c.ax
+    from matplotlib.transforms import Affine2D
+    from matplotlib.collections import LineCollection
+    jobs = [("The top: parts and the radio's lines", "The 5.8 GHz wave stays up here (black), and never\ngoes through a hole.", ["F.Cu"]),
+            ("Second: ground", "Copper on nine tenths of the board. It is the other half\nof every line on the top.", ["In1.Cu"]),
+            ("Third: the fast signals", "I and Q (blue) run 95 mm here on their way to the\ncomparators, with ground above and ground below.", ["In2.Cu"]),
+            ("Fourth and seventh: ground again", "They close the fast sheet in from below, and part the\nslow signals from the back.", ["In3.Cu", "In6.Cu"]),
+            ("Fifth: the supplies", "12 V orange, 5 V and 8 V yellow, 3.3 V blue, 2.5 V green:\nevery circuit has an island of its own.", ["In4.Cu"]),
+            ("Sixth: the slow signals", "Settings and read-outs, which may cross under anything here.\nAnd one of the answer's two voltages (green).", ["In5.Cu"]),
+            ("The back: the connector", "The answer (green) comes from the FPGA here, on eight\npairs of wires.", ["B.Cu"])]
+    T1 = 7.6
+    each = 4.4
+    t_via = T1 + each * len(jobs)                                         # 38.4
+    t_in, t_out = t_via + 3.4, t_via + 7.4
+    says = ["The top carries the parts, and the radio wave on its lines.",
+            "Right under it lies ground. A wave runs between its line and this sheet.",
+            "The fast signals cross between two sheets of ground, where nothing disturbs them.",
+            "Two more sheets of ground keep the others apart.",
+            "One sheet is cut into islands, one for each supply.",
+            "Slow signals get a sheet far from the radio, with the supplies between.",
+            "And the back carries the connector to the FPGA."]
+    acts = [(0.0, "It looks like one board. It is eight sheets of copper, with glass and resin between them."),
+            (4.0, "Here they are pulled apart. The real one is 1.6 mm thick.")] + [(T1 + each * k, s) for k, s in enumerate(says)] + \
+           [(t_via, "Four thousand plated holes join the sheets where they have to meet."),
+            (t_in, "A message comes in on the top, crosses on the third sheet, and leaves through the back."),
+            (t_out, "The answer goes the other way: from the back, up through the board, to the top.")]
+    sx, kx, ky = 0.232, 0.085, 0.082                                      # the stack: units a mm along the board, and across it, leaning back
+    ox, oy = 8.0, 19.5
+
+    def P(x, y, lift):
+        d = 68.5 - y
+        return ox + sx * x + kx * d, oy + lift + ky * d
+    pics, rims = [], []
+    for n, name in enumerate(SHEETS):
+        im = ax.imshow(ims[name][::2, ::2], extent=(0, 213, 68.5, 0), origin="upper", interpolation="antialiased", zorder=2 + 0.5 * (7 - n), aspect="auto")
+        pics.append(im)
+        rims.append(ax.add_patch(Polygon([(0, 0)] * 8, closed=True, fc="none", ec=GREY, lw=1.2, zorder=2.2 + 0.5 * (7 - n))))
+    # the sheet itself, from above
+    k, fx, fy = 0.415, 67.5, 70.0
+    face = {n: ax.imshow(ims[n], extent=(fx, fx + 213 * k, fy - 68.5 * k, fy), origin="upper", interpolation="antialiased", zorder=3, aspect="auto") for n in SHEETS}
+    ax.set_xlim(0, 160), ax.set_ylim(0, 90)
+    F = lambda x, y: (fx + k * x, fy - k * y)                             # noqa: E731
+    base = ax.add_patch(Polygon([F(*q) for q in out], closed=True, fc="#fbfbfc", ec=GREY, lw=1.4, zorder=2.5))
+    holes = ax.plot(*zip(*[F(*q) for q in vias]), "o", ms=2.0, color=fs.INK2, mew=0, zorder=4)[0]
+    way = {key: ax.add_collection(LineCollection([[F(*q) for q in pts] for _, pts in ways[key]], linewidths=2.2, colors=col, zorder=5, capstyle="round")) for key, col in (("rx", fs.BLUE), ("tx", fs.AQUA), ("rf", fs.INK))}
+    name_t = label(ax, fx, 35.0, "", size=T_CAP + 1, weight="bold", ha="left")
+    job_t = label(ax, fx, 28.5, "", size=T_LAB, ha="left")
+    # the ways through the stack: (x, y, sheet); drawn straight from place to place
+    inn = [(166, 62.5, 0), (122, 56.5, 0), (120, 52, 0), (120, 52, 2), (34, 48, 2), (34, 48, 0), (20, 47, 0), (13, 40, 0), (9, 34, 7)]
+    ans = [(9, 24, 7), (70, 24, 7), (84, 12, 7), (84, 12, 2), (118, 8, 2), (118, 8, 0), (123, 6, 0), (166, 6, 0)]
+    lines = [ax.plot([], [], color=col, lw=4.5, zorder=20, solid_capstyle="round", solid_joinstyle="round")[0] for col in (fs.BLUE, fs.AQUA)]
+    dots = [ax.plot([], [], "o", ms=13, color=col, zorder=21)[0] for col in (fs.BLUE, fs.AQUA)]
+    c.footer("hardware/CostasLink-FMC.kicad_pcb. The board is 213 mm long; the sheets are drawn about 100 times further apart than they are.")
+
+    def draw(t):
+        gap = 0.25 + 6.05 * ramp(t, 4.2, 2.4)
+        lift = [gap * (7 - n) + 20.0 * (1 - ramp(t, 4.2, 2.4)) for n in range(8)]
+        n_act = int((t - T1) // each) if T1 <= t < t_via else None
+        on = [SHEETS.index(q) for q in jobs[n_act][2]] if n_act is not None else range(8)
+        tr = t >= t_in
+        for n, (im, rim) in enumerate(zip(pics, rims)):
+            x0, y0 = P(0, 68.5, lift[n])
+            im.set_transform(Affine2D.from_values(sx, 0, -kx, -ky, x0 + kx * 68.5, y0 + ky * 68.5) + ax.transData)
+            act_ = n in on
+            im.set_alpha(1.0 if act_ and not tr else 0.45 if tr else 0.3)
+            rim.set_xy([P(x, y, lift[n]) for x, y in out])
+            rim.set_edgecolor(fs.INK if act_ and n_act is not None else GREY)
+            rim.set_linewidth(2.6 if act_ and n_act is not None else 1.0)
+        show = SHEETS[on[0]] if n_act is not None else "F.Cu" if t < T1 else None
+        if n_act == 3 and (t - T1) % each > each / 2:
+            show = "In6.Cu"
+        for q, im in face.items():
+            im.set_visible(q == show)
+        base.set_visible(True)
+        v = t_via <= t < t_in
+        holes.set_visible(v)
+        way["rf"].set_visible(tr), way["rx"].set_visible(tr), way["tx"].set_visible(t >= t_out)
+        name_t.set_text("The top" if t < T1 else jobs[n_act][0] if n_act is not None else "The holes" if v else "The way in" if t < t_out else "The way in, the way out")
+        job_t.set_text("" if t < T1 else jobs[n_act][1] if n_act is not None else "Drilled through all eight sheets, then plated with copper." if v else
+                       "Black: the wave. Blue: I and Q, then the comparators' bits." if t < t_out else "Green: eight pairs of wires, joined to two voltages.\nAll of the copper, in and out, takes 1.8 ns.")
+        for w, (ln, dot, t0) in enumerate(zip(lines, dots, (t_in + 0.3, t_out + 0.3))):
+            p = np.array([P(x, y, lift[s]) for x, y, s in (inn, ans)[w]])
+            leg = np.hypot(*np.diff(p, axis=0).T)
+            g = min(1.0, max(0.0, (t - t0) / 3.0)) * leg.sum()
+            if t < t0:
+                ln.set_data([], []), dot.set_data([], [])
+                continue
+            cum = np.concatenate([[0], np.cumsum(leg)])
+            m = min(int(np.searchsorted(cum, g, side="right")), len(leg))
+            q = p[m - 1] + (p[m] - p[m - 1]) * (g - cum[m - 1]) / leg[m - 1]
+            pts = np.vstack([p[:m], q])
+            ln.set_data(pts[:, 0], pts[:, 1]), dot.set_data([q[0]], [q[1]])
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def photons(frames=None):
+    """How many photons is that? A zoom from the grid of messages into one point: the cloud of warmth, and inside it the vacuum's own half photon. For people from a quantum optics lab or a radio
+    telescope. Everything to scale in the plane where distance squared counts photons; sim/concept/photons.py."""
+    S = json.load(open(os.path.join(ROOT, "sim", "concept", "photons.json")))
+    step, sig = S["step"], S["spread_per_axis"]
+    assert 1.5e7 < S["photons_in_one_step"] < 1.65e7 and 1000 < S["photons_of_the_surroundings"] < 1080 and 1000 < S["photons_of_the_receiver"] < 1080
+    assert 0.4 < S["one_jansky_in_a_25m_dish_photons"] < 0.5 and S["light_1550nm_photons_of_the_surroundings"] < 2e-14
+    c = Clip("photons", "How many photons is that?",
+             "One point of the grid, looked at closer and closer. Distance on this plane, squared, counts photons.", 50.0, evidence="computed", still=22.0)
+    ax = c.ax
+    acts = [(0.0, "This receiver measures I and Q at once. An optics lab calls that dual homodyne detection."),
+            (5.5, "To push a point one step across the grid takes 16 million photons."),
+            (11.0, "Now go closer to one point. It is not a point. It is a cloud."),
+            (18.0, "The cloud is warmth: 1000 photons from the surroundings, 1000 more from the receiver."),
+            (25.0, "Closer still, into the middle of the cloud."),
+            (31.0, "Here even empty space trembles, by half a photon. No receiver gets rid of that."),
+            (37.0, "A bright radio star adds half a photon. So astronomers average over millions of looks."),
+            (43.5, "Light is different. Warmth puts no photons into it, so there a single one stands out.")]
+    X, Y, H = 43.0, 46.0, 26.0                                            # the window on the plane: its middle and half its side on the slide
+    R0, R1, R2 = 2.35 * step, 4.2 * sig, 2.1
+    rng = np.random.default_rng(5)
+    T = np.array([step, step])
+    pts = [np.array([i, j]) * step + sig * rng.standard_normal((4000 if (i, j) == (1, 1) else 300, 2)) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+    vac = T + 0.5 * rng.standard_normal((1400, 2))
+    box = ax.add_patch(Rectangle((X - H, Y - H), 2 * H, 2 * H, fc="#fbfbfc", ec=fs.AXIS, lw=1.6, zorder=1))
+    clouds = [ax.plot([], [], "o", ms=3.2, mew=0, color=fs.BLUE, alpha=0.45, zorder=4)[0] for _ in pts]
+    empty = ax.plot([], [], "o", ms=4.0, mew=0, color=fs.VIOLET, alpha=0.5, zorder=5)[0]
+    for a in clouds + [empty]:
+        a.set_clip_path(box)
+    ax_i, ax_q = ax.plot([], [], color=fs.GRID, lw=1.6, zorder=2)[0], ax.plot([], [], color=fs.GRID, lw=1.6, zorder=2)[0]
+    name_i, name_q = label(ax, X + H - 1.5, Y - 3.0, "I", ha="right", color=fs.INK2), label(ax, X + 2.6, Y + H - 3.2, "Q", color=fs.INK2)
+    rings = []
+    th = np.linspace(0, 2 * math.pi, 241)
+    for d, name in ((7, "10 million photons"), (6, "1 million"), (5, "100 000"), (4, "10 000"), (3, "1000 photons"), (2, "100"), (1, "10"), (0, "1 photon")):
+        ln = ax.plot([], [], color=GREY, lw=1.6, ls=(0, (5, 4)), zorder=3)[0]
+        ln.set_clip_path(box)
+        rings.append((10 ** (d / 2), ln, label(ax, 0, 0, name, size=T_NOTE, color=fs.INK2, z=6, bbox=dict(boxstyle="round,pad=0.12", fc="#fbfbfc", ec="none"))))
+    arrow = ax.annotate("", (0, 0), (0, 0), arrowprops=dict(arrowstyle="-|>", color=fs.ORANGE, lw=3.5, mutation_scale=22, shrinkA=0, shrinkB=0), zorder=7)
+    # the ruler: photons, each mark ten times the last
+    rx, ry, dec = 84.0, 24.5, 5.3
+    Z = lambda n: ry + dec * (math.log10(n) + 1)                          # noqa: E731
+    ax.plot([rx, rx], [Z(0.1), Z(1e8)], color=fs.AXIS, lw=2.2, zorder=2)
+    for d in range(-1, 9):
+        ax.plot([rx - 0.9, rx], [Z(10.0 ** d)] * 2, color=fs.AXIS, lw=1.6, zorder=2)
+    label(ax, rx - 2.0, Y + H + 1.7, "photons in one look of 1.5 ns", ha="left", weight="bold")
+    for d, w in ((0, "1"), (3, "1000"), (6, "1 million")):
+        label(ax, rx - 1.7, Z(10.0 ** d), w, size=T_NOTE, ha="right", color=fs.INK2)
+    marks = []
+    for n, w, col, t0 in ((S["photons_in_one_step"], "one step of the grid, at 1 km", fs.ORANGE, 6.0),
+                          (S["photons_of_the_surroundings"] + S["photons_of_the_receiver"], "the noise: warmth and the receiver", fs.BLUE, 18.4),
+                          (S["a_telescope_of_25K_photons"], "a telescope's receiver, cooled to 25 K", fs.INK2, 37.6),
+                          (0.5, "empty space, and a radio star", fs.VIOLET, 31.4)):
+        marks.append((ax.plot([rx], [Z(n)], "o", ms=13, color=col, zorder=5)[0], label(ax, rx + 2.6, Z(n), w, size=T_LAB, ha="left"), t0, w, n))
+    warm = label(ax, rx + 2.6, Z(0.5) - 6.3, "warmth in a mode of light: 0.000 000 000 000 01", size=T_LAB, ha="left", color=fs.INK)
+    note = label(ax, X, Y + H - 3.2, "", size=T_LAB, bbox=dict(boxstyle="round,pad=0.15", fc="#fbfbfc", ec="none"))
+    c.footer("sim/concept/photons.py: 5.8 GHz, 100 mW, 24 dBi dishes, 1 km; one look lasts 1.5 ns. Star: 1 jansky, 25 m dish. Light: 1550 nm.")
+
+    def draw(t):
+        z1, z2 = ramp(t, 11.0, 5.0), ramp(t, 25.0, 4.5)
+        R = math.exp(math.log(R0) + (math.log(R1) - math.log(R0)) * z1 + (math.log(R2) - math.log(R1)) * z2)
+        off = T / R0 * (1 - ramp(t, 11.0, 3.0))                           # where the one point stands in the window, as a part of half its side
+        mid = T - off * R
+        on = lambda p: (X + H * (p[..., 0] - mid[0]) / R, Y + H * (p[..., 1] - mid[1]) / R)          # noqa: E731
+        for a, p in zip(clouds, pts):
+            u, v = on(p)
+            ok = (abs(u - X) < H) & (abs(v - Y) < H)
+            a.set_data(u[ok], v[ok])
+        grow = 1.0 + 1.3 * (1 - z1)
+        for a in clouds:
+            a.set_markersize(3.2 * grow)
+        star = ramp(t, 38.0, 0.7) - ramp(t, 39.6, 0.7) + ramp(t, 41.0, 0.7) - ramp(t, 42.6, 0.7)
+        u, v = on(T + (vac - T) * math.sqrt(1 + star * S["one_jansky_in_a_25m_dish_photons"] / 0.5))
+        ok = (abs(u - X) < H) & (abs(v - Y) < H)
+        empty.set_data(u[ok], v[ok])
+        empty.set_alpha(0.5 * ramp(t, 29.0, 2.0))
+        o = on(np.zeros(2))
+        ax_i.set_data([X - H, X + H], [o[1]] * 2), ax_q.set_data([o[0]] * 2, [Y - H, Y + H])
+        ax_i.set_visible(abs(o[1] - Y) < H), ax_q.set_visible(abs(o[0] - X) < H)
+        name_i.set_visible(z1 < 0.02), name_q.set_visible(z1 < 0.02)
+        c_ = on(T)
+        for r, ln, tx in rings:
+            q = H * r / R
+            al = min(1.0, max(0.0, (q - 9.0) / 3.0)) * min(1.0, max(0.0, (24.8 - q) / 2.0)) * ramp(t, 11.5, 1.0)
+            ln.set_data(c_[0] + q * np.cos(th), c_[1] + q * np.sin(th)), ln.set_alpha(al)
+            tx.set_position((c_[0], c_[1] - q)), tx.set_alpha(al), tx.set_visible(al > 0.02)
+            tx.get_bbox_patch().set_alpha(0.9 * al)
+        a0, a1 = on(np.array([0.0, step])), on(T)
+        show = 5.8 <= t < 11.0
+        arrow.set_visible(show)
+        if show:
+            g = ramp(t, 5.8, 1.6)
+            arrow.xy, arrow.xyann = (a0[0] + (a1[0] - a0[0] - 1.2) * max(g, 0.05), a0[1]), a0
+            arrow.set_position(a0)
+        for dot, tx, t0, w, n in marks:
+            al = ramp(t, t0, 0.8)
+            dot.set_alpha(al), tx.set_alpha(al)
+        warm.set_alpha(ramp(t, 43.8, 1.0))
+        note.set_text("with the star" if star > 0.5 else "without the star" if 37.0 <= t < 43.5 else "in light, this is all the noise there is" if t >= 44.0 else "")
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, noise, photons, budget, echo, window, shout, fringe, twoway, cancels, average, rulers, phase,
+         steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

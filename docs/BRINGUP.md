@@ -292,11 +292,10 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | the calibration tone's two lines, **on every board** | `clfmc.py acceptance` measures both. By hand: the tone on, RX IN with 50 ohm, the attenuator at 0 dB, the receiver tuned beside 5.25 GHz and then beside 5.75 GHz: the size of each line. About -84 and -85 dBm at the receiver are expected at 50 % duty, -86 and -88 at the gate's typical 49 % (computed). They vanish at 47.6 % and 47.8 %, and the clock parts' sheets allow 45 to 55 %. If one is missing, use the even harmonics at 5.0, 5.5 or 6.0 GHz as the carrier pair: they are strong when the odd ones are weak |
 | the LO's push by the mute | TX OUT against the other card or a counter, TX_ON thrown at 1 kHz, once with TX_ENABLE following it and once with TX_ENABLE held high and a zero baseband: the frequency and the phase after each slot. Rev A: 7 to 16 ppb while the modulator was off (`docs/TIME_TRANSFER.md`) |
 
-- **The self-test path's leak** (DESIGN_NOTES 19.3 and 19.11): the transmitter at full power into a load on TX
-  OUT, RX IN terminated, the receiver tuned 500 MHz away, the self-test switch in its detector state. The beat in
-  both arms, from the FPGA's FFT, against the noise. The estimate is -51 to -66 dBm at RX IN; 19.3 allows -78. If
-  the beat is near the decision margin, again with R801 lifted (on one board): the difference is the self-test
-  path's share. R801 goes back for the self-test below. L1301 is not fitted, which takes the transmitter off the feeds'
+- **The transmitter in the card's own receiver** (DESIGN_NOTES 19.3 and 19.11): the self-test measures it, the transmitter into its load, 0.1 MHz from the receiver's carrier: "the own transmitter at RX IN: U780 closed,
+  U1680 closed as well". 66 to 81 dB and 89 to 106 are computed for the self-test's way alone; a link of 1 km asks for 74 (3 x 3) or 85 (5 x 5) with its carriers 500 MHz apart. **If the second number is no better than the
+  first, it came through the air or the pours**: move the load on TX OUT and its cable, put 50 ohm on RX IN, then hold a lid over the card. For a link the card stays in the second state (`apart()`: CAL_RX_ARM set, CAL_ON
+  high, TONE_EN low, U780 to its detector). R801 stays on. L1301 is not fitted, which takes the transmitter off the feeds'
   copper (DESIGN_NOTES 19.11, the bias tees); if it is fitted later for a masthead device, measure again.
 
 Then `docs/EXPERIMENT_SETUP.md` section 2: one module answering itself through its self-test path.

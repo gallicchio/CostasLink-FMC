@@ -53,6 +53,7 @@ VREF = 2.475
 DET_DB = 25.0                                                                     # the demodulator's power over what the receive detector reads (15 dBm less 22 mV per dB): 18 to 22 dB computed on the copper as laid (1 kohm into 51 ohm, the 3 dB
                                                                                   # pad), 3 more for the detector's own spread. selftest() measures it against the converter and puts its own number here
 TONE_LEAST = 2e-4                                                                 # of full scale: -92 dBm at the receiver and the chain at its weakest; -84 to -88 dBm is expected (docs/BRINGUP.md, 5)
+TX_TAP_DB = 31.0                                                                  # TX OUT over what the transmit detector reads, at 5.8 GHz: 28 to 33 dB, computed by the same script as DET_DB
 FULL_DBM = 7.4                                                                    # at the demodulator, for a beat that just fills the converter (sim/circuit/rx_levels.py)
 CMP_SAFE_DBM = 6.0                                                                # at the demodulator. A full-size grid peaks at +5 dBm there; a leg of an arm passes the TLV3801's 3.6 V at about +7 (sim/circuit/NOTES.md, 2)
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
@@ -257,6 +258,14 @@ class Module:
             self.cal(False)
             self.bits16(E4, 0, CAL_RX_ARM | CAL_ANT_ARM)
             self.bits16(E3, 0, TONE_EN)
+
+    def apart(self):
+        """The state for a link: two switches between TX OUT and RX IN. U780 leads the transmitter's tap to its detector, and U1680 leads R801 at the receiver to the tone's line, whose supply is off. The self-test's way then loses 89 to
+        106 dB, computed; with U780 alone 66 to 81, and a link of 1 km asks for 74 or more (sim/aslaid/selftest_path.py; sim/concept/NOTES.md, section 7). A gateware of its own for a link holds CAL_ON high for it."""
+        self.bits(E0, ST_V1, ST_V2)
+        self.bits16(E3, 0, TONE_EN)
+        self.bits16(E4, CAL_RX_ARM, CAL_ANT_ARM)
+        self.cal(True)
 
     def mixer(self, n=8):
         """The mean of n readings of the transmit monitor's mixer, volts between its legs: the ADS1115 at +-0.256 V, 860 readings a second."""
@@ -693,6 +702,8 @@ class Module:
 
     # ---- the transmitter, into a load
     def transmit(self, on):
+        if on and self.out[E0] & (ST_V1 | ST_V2) not in (ST_V1, ST_V2):           # one control of U780 high and one low, always: its sheet defines no other state. To the detector, then, away from the receiver
+            self.bits(E0, ST_V1, ST_V2)
         self.bits16(E3, TR_ARM if on else 0, 0 if on else TR_ARM)                 # off: the switch goes to receive too. On: it goes to transmit, whether its jacks are used or not
         self.wr(0x14, self.rd(0x14) & (EDGES | CAL_ON | CARD_C) | (TX_ENABLE | TX_ON) * bool(on))
         if on and not self.rd(0x0C) & 2:
@@ -774,6 +785,7 @@ class Module:
         self.attenuator("rx", db)
         self.step("the receive attenuator: 0.25, 1, 4, 10 dB", " ".join("%.2f" % x for x in lv), "those", all(abs(x - y) < 0.15 + 0.08 * y for x, y in zip(lv, (0.25, 1, 4, 10))), "U820: LE_ATT_RX, SCLK, MOSI at its pins")
         self.step("the receive detector follows", "%.0f mV" % ((v1 - v0) * 1e3), "150 to 300 mV", 0.15 < v1 - v0 < 0.30, "RXDET_V, telemetry channel 1")
+        self.own_leak(self.beat(5)[0], db)
         self.synth("tx", mhz)
         self.wait(5)
         r = self.lock(self.beat()[0])
@@ -988,6 +1000,27 @@ class Module:
         self.bits(E0, 0, LOOP_SEL)
         self.say("  (the transmitter was at %.4f MHz for this)" % got)
 
+    def own_leak(self, hz, db):
+        """The transmitter in the card's own receiver, once the self-test's way is closed: by U780 alone, then by U1680 as well. No filter outside the card helps against this. hz: where its beat stands. What is left with both closed came through
+        the pours and the air, which no simulation here has covered: this is the only number for it. Leaves the self-test's way open again, the receive attenuator at db."""
+        got = []
+        for both in (False, True):
+            self.bits(E0, ST_V1, ST_V2)
+            if both:
+                self.apart()
+            self.attenuator("rx", 0)
+            self.wait(5)
+            sent = 15 - self.telemetry([2])[2] / 0.022 + TX_TAP_DB                # dBm at TX OUT: the tap is at its detector now
+            got.append(sent - (20 * math.log10(self.faint(hz) + 1e-9) + FULL_DBM - 32))
+        self.attenuator("rx", db)
+        self.cal(False)
+        self.bits16(E4, 0, CAL_RX_ARM)
+        self.bits(E0, ST_V2, ST_V1)
+        self.wait(5)
+        self.isolation = got
+        self.step("the own transmitter at RX IN: U780 closed, U1680 closed as well", "%.0f, %.0f dB down" % tuple(got), "over 60, over 80", got[0] > 60 and got[1] > 80,
+                  "U780, U1680 and their controls; with the second number no better than the first, what comes through the air: a cable or a load that leaks, the lid")
+
     def lock(self, f0, wc=2 * math.pi * 3000, wz=2 * math.pi * 750):
         import numpy as np
         c0, dc = 32768, 6000
@@ -1136,7 +1169,7 @@ class Module:
         self.sleep("tx")
         self.transmit(False)
         self.attenuator("tx", 31.75)
-        self.bits(E0, 0, ST_V1 | ST_V2)
+        self.bits(E0, ST_V1, ST_V2)                                               # one control high, one low, always
         self.wide = {E3: OUTPUTS, E4: LOOP0_EN_N | VCXO_B_EN_N}
         self.bits16(E3), self.bits16(E4)
         self.wait(100)
@@ -1211,7 +1244,7 @@ class Module:
         ld = self.pins(E1) & (LD_RX | LD_TX)
         self.step("both synthesizers lock to the 125 MHz", "RX %d, TX %d" % (bool(ld & LD_RX), bool(ld & LD_TX)), "1, 1", ld == LD_RX | LD_TX, "RXREF_SEL and U1607; TX_ST, TX_GRP; R1580 to R1582")
         self.attenuator("tx", 5.0)
-        self.bits(E0, ST_V2)
+        self.bits(E0, ST_V2, ST_V1)
         self.transmit(True)
         for db in (20.0, 10.0, 0.0):
             self.attenuator("rx", db)
@@ -1221,7 +1254,7 @@ class Module:
                 break
         self.step("one clock for both: the beat", "%.2f kHz, %.2f of full scale" % (abs(f) / 1e3, a), "%.2f kHz within 0.1, over 0.1" % (want / 1e3), abs(abs(f) - want) < 100 and a > 0.1, "U1607, U1603: a synthesizer still on its own oscillator is off by its error")
         self.transmit(False)
-        self.bits(E0, 0, ST_V2)
+        self.bits(E0, ST_V1, ST_V2)
 
         self.say("the tone and the transmit monitor")
         want = (5750.0 - self.synth("rx", 5749.8, 125.0)) * 1e6
