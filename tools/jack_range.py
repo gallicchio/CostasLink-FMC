@@ -6,7 +6,7 @@
 U350's window comes from two dividers on JACK_IN, which is the jack less D350's drop. A supply rings above its own
 voltage as it is plugged in, so the overvoltage lockout trips then even at 12 V, and the module starts only if the
 supply's steady voltage lies under the level at which the lockout lets go again: that level counts, not the trip.
-And the trip must stay under what the parts behind it stand (the mast feeds' TPS259570: 18 V, recommended).
+And the trip must stay under what the parts behind it stand (the mast feeds' TPS259470A: 18 V, recommended).
 Both at every corner leave room for a supply of 15.4 V, 15 V and 2.7 %; one 5 % high works with typical parts.
 Thresholds: the TPS259470's data sheet, 6.5 (UVLO 1.183 to 1.223 V rising; OVLO 1.183 to 1.223 rising, 1.076 to 1.116
 falling); 1 % resistors; the SS34 drops 0.25 V when nearly unloaded and hot, 0.45 V at 1 A.

@@ -70,11 +70,11 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
 |---|---|---|---|---|---|---|
 | full size | 3 x 3 | 450 mV | 0.14 | 0.14 | 0.00 | 0.01 |
 | full size | 5 x 5 | 300 mV | 0.22 | 0.21 | 0.01 | 0.02 |
-| -36 dBm (500 m) | 3 x 3 | 177 mV | 0.31 | 0.30 | 0.01 | 0.03 |
-| -36 dBm (500 m) | 5 x 5 | 110 mV | 0.50 | 0.49 | 0.02 | 0.05 |
-| -42 dBm (1 km) | 3 x 3 | 89 mV | 0.60 | 0.58 | 0.02 | 0.05 |
-| -42 dBm (1 km) | 5 x 5 | 55 mV | 0.96 | 0.94 | 0.05 | 0.09 |
-| -50.3 dBm (2.6 km) | 3 x 3 | 34 mV | 1.54 | 1.50 | 0.04 | 0.14 |
+| -36 dBm (400 m) | 3 x 3 | 177 mV | 0.31 | 0.30 | 0.01 | 0.03 |
+| -36 dBm (400 m) | 5 x 5 | 110 mV | 0.50 | 0.49 | 0.02 | 0.05 |
+| -42 dBm (800 m) | 3 x 3 | 89 mV | 0.60 | 0.58 | 0.02 | 0.05 |
+| -42 dBm (800 m) | 5 x 5 | 55 mV | 0.96 | 0.94 | 0.05 | 0.09 |
+| -50.3 dBm (2.1 km) | 3 x 3 | 34 mV | 1.54 | 1.50 | 0.04 | 0.14 |
 
 * **The calibration the documents describe does not do it.** They read the arms' offsets with the ADC, carrier off, and subtract
   (`docs/REVA_ROWS.md:31`), and set thresholds from the ADC's idle and step (`docs/TIME_TRANSFER.md:174`, `:398`). The windows sit on one leg each.

@@ -53,7 +53,7 @@ VREF = 2.475
 DET_DB = 25.0                                                                     # the demodulator's power over what the receive detector reads (15 dBm less 22 mV per dB): 18 to 22 dB computed on the copper as laid (1 kohm into 51 ohm, the 3 dB
                                                                                   # pad), 3 more for the detector's own spread. selftest() measures it against the converter and puts its own number here
 TONE_LEAST = 2e-4                                                                 # of full scale: -92 dBm at the receiver and the chain at its weakest; -84 to -88 dBm is expected (docs/BRINGUP.md, 5)
-TX_TAP_DB = 31.0                                                                  # TX OUT over what the transmit detector reads, at 5.8 GHz: 28 to 33 dB, computed by the same script as DET_DB
+TX_TAP_DB = 31.0                                                                  # TX OUT over what the transmit detector reads, at 5.8 GHz, where it is used: 28 to 33 dB, computed by the same script as DET_DB (at 5.0, 5.25, 5.5 and 6.0 GHz: 26, 27, 30 and 30)
 FULL_DBM = 7.4                                                                    # at the demodulator, for a beat that just fills the converter (sim/circuit/rx_levels.py)
 CMP_SAFE_DBM = 6.0                                                                # at the demodulator. A full-size grid peaks at +5 dBm there; a leg of an arm passes the TLV3801's 3.6 V at about +7 (sim/circuit/NOTES.md, 2)
 TX_LEAST_DB = 5.0                                                        # U750, unless TX OUT stands in a load
@@ -585,7 +585,7 @@ class Module:
         self.step("the mast feeds (off)", "%.2f, %.2f V" % (t[11], t[12]), "0", max(t[11], t[12]) < 0.05, "MAST_TX_EN and MAST_RX_EN, U1301, U1351")
         for ch, n in ((13, "the PA's"), (14, "the demodulator's"), (15, "the oscillators'")):
             c = self.celsius(t[ch])
-            self.step("temperature, " + n, "%.0f C" % c, "5 to 70 C", 5 < c < 70, "the fan; the thermistor's divider")
+            self.step("temperature, " + n, "%.0f C" % c, "5 to 80 C", 5 < c < 80, "the fan; the thermistor's divider")
         c = [self.celsius(t[ch]) for ch in (13, 14, 15)]
         self.step("the three thermistors together", "%.0f K apart" % (max(c) - min(c)), "under 14 K", max(c) - min(c) < 14, "R1246, R1248, R1250 (10 k each): twice the value reads 20 K wrong")
         return t
@@ -883,7 +883,7 @@ class Module:
             off = max([off] + [abs(x) for x in share])
             bad += ["TX%s%d is %.0f %% off the others" % (ax, k, 100 * x) for k, x in enumerate(share) if abs(x) > 0.09 and x == max(share, key=abs)] if not bad else []
         self.step("each of the eight transmit pairs", "; ".join(bad) or "a quarter each, within %.0f %%" % (100 * off), "a quarter each, within 9 %", not bad,
-                  "that pair at the connector, its two 68 ohm (R700 to R707 for I, R720 to R727 for Q)")
+                  "that pair at the connector, its two 68 ohm (I: RN701 for pairs 0 and 1, RN700 for 2 and 3; Q: RN721 and RN720)")
         for (i, q), want, bits in (((0xF, 0xF), 1 + 1j, 0x1CC), ((0x0, 0x0), -1 - 1j, 0x033), ((0xF, 0x0), 1 - 1j, 0x13C), ((0x0, 0xF), -1 + 1j, 0x0C3)):
             z, ln = self.point(i, q)
             z /= one

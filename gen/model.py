@@ -23,12 +23,15 @@ RECEIVERS = (IN, IO)
 
 class Level:
     """A logic threshold or output level as a function of its supply: a fraction of it, an offset from it, or a
-    fixed voltage. Level(frac=0.7), Level(below=0.4) (supply minus 0.4 V), Level(v=0.4)."""
+    fixed voltage. Level(frac=0.7), Level(below=0.4) (supply minus 0.4 V), Level(v=0.4). steps: [(up to this supply, Level), ...], where a sheet
+    gives each range of supplies a line of its own."""
 
-    def __init__(self, frac=None, below=None, v=None):
-        self.frac, self.below, self.v = frac, below, v
+    def __init__(self, frac=None, below=None, v=None, steps=None):
+        self.frac, self.below, self.v, self.steps = frac, below, v, steps
 
     def at(self, vsup):
+        if self.steps:
+            return next((lv for top, lv in self.steps if vsup <= top), self.steps[-1][1]).at(vsup)
         if self.frac is not None:
             return self.frac * vsup
         if self.below is not None:
@@ -620,8 +623,12 @@ class Circuit:
                     inst = self.parts[ref]
                     # the TCA9555 pulls each of its pins up inside: 100 uA at most out of a pin at 0 V (its sheet, IIL). A line
                     # it may hold is judged against what its receivers read as low, not against 0.3 V
-                    if inst.type.value.startswith("TCA9555") and not self._unpowered(inst, st):
-                        i_up = 1e-4
+                    # So does an FPGA that is not loaded (2026-12-29: until then its pin counted as open, and six trigger lines and the
+                    # tone's gate rested on 10 kohm, far over the translator's low): 60 to 120 uA in DS925 (UltraScale+), up to 220 uA in DS187 (Zynq-7000), at 1.8 V
+                    pull = 1e-4 if inst.type.value.startswith("TCA9555") and not self._unpowered(inst, st) else \
+                        2.5e-4 if ref == "J101" and not st.get("configured", True) else 0.0
+                    if pull:
+                        i_up = max(i_up, pull)
                         lows = [q.spec["vil"].at(self.supply_of(i2, q, st)[0]) for g2 in self._group(net) for r2, n2 in self.nets.get(g2, [])
                                 for i2, q in ((self.parts[r2], self.pin(r2, n2)),)
                                 if q.kind in RECEIVERS and "vil" in q.spec and r2 != ref and (self.supply_of(i2, q, st) or (0, 0))[1] > 0]

@@ -131,8 +131,8 @@ reflections are shared only on **the same antenna at the same frequency** (recip
   **Corrected 2026-12-26: the attenuator cannot follow the slots on this board** while the carrier loop runs: they share one serial bus,
   and its select address changes over I2C in some 70 µs. The zero baseband and the switch have to do it alone; what that costs is in
   [`TIME_TRANSFER_OPTIONS.md`](TIME_TRANSFER_OPTIONS.md), section 2.
-  **TX_ENABLE stays high.** Taking it low would also hold every OUT jack low (TX_INH reaches the LMG1025s'
-  IN-), and B's 10 MHz and 1 pps would stop.
+  **TX_ENABLE stays high.** On rev B taking it low also holds every OUT jack low (TX_INH reaches the LMG1025s'
+  IN-), and B's 10 MHz and 1 pps would stop. Rev C has separate enables for the outputs (OUT_EN, and one each for OUT4 and OUT5).
 - **Each carrier loop holds while its own station transmits.** The VCXO coasts for 20 µs, which costs well under
   0.1 ps (section 6's coasting).
 - A circulator instead of the switch needs no control. But it lets about 20 dB less than the switch through from the
@@ -378,7 +378,7 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
 | **REF OUT able to carry the recovered VCXO**: a second switch before U670, on one expander line (P16 or P17 of U1202 is spare) | a coherent transponder with one lead (REF OUT to REF IN), as rev A; a relay station's second module on it; SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° | rev A's REF OUT was the VCXO, measured at 1.63 V p-p into 50 ohm, 2.35 ns edges |
 | **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where the reflections in the air cancel (section 4; not the echo on the antenna's own cable, section 2.5), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
 | **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | **done in rev C** (R650 0 ohm, R651 49.9 ohm); its sine is then +10 dBm at most | |
-| the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | a zero baseband mutes a TDD slot (section 2.3) | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
+| the OUT jacks enabled apart from TX_INH (low priority; **done in rev C**) | a station could switch its modulator fully off and keep its outputs | a zero baseband mutes a TDD slot (section 2.3) | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
 
 ## 11. Open, for the bench
 

@@ -18,7 +18,7 @@ deviation is written back into it.
 > - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
 > - **The back face over the carrier carries chips** (about 410 of the 830 parts are on the back, the clock buffer and the
 >   transmit reference's switch among them), not passives alone: DESIGN_NOTES 17.9, 18.5; `docs/ORDER_NOTES.md`.
-> - **Power** (3.8), rev C: 1273 mA and 15.3 W from 12 V typical with everything on and the fan, 1.56 A with every part at
+> - **Power** (3.8), rev C: 1283 mA and 15.4 W from 12 V typical with everything on and the fan, 1.56 A with every part at
 >   its maximum (`docs/MODEL_CHECKS.md`, `sim/budget_max.py`); as the radio alone about 1000 mA. About 14 W becomes heat on
 >   the board. A fully used card runs from 12 V at its DC jack (DESIGN_NOTES 10.2), with a fan across it at 2 m/s or more, or
 >   along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
@@ -116,7 +116,7 @@ rules on all five sites and writes `docs/INTERFACES.md` and a constraint file fo
 | serial bus and chip-select strobe (the select's address comes from an I2C expander) | SCLK, MOSI, MISO, CS_STROBE | 4 | LA17-LA29 |
 | loop and transmit | LOOP_HOLD, TX_ENABLE | 2 | LA17-LA29 |
 | | | **26 = all of LA17-LA29** | |
-| the station's reference: REF IN, the TCXO or the recovered VCXO, chosen by software | LVDS | pair | CLK0_M2C |
+| the station's reference: REF IN, the TCXO, the recovered VCXO or the station clock's 125 MHz, chosen by software | LVDS | pair | CLK0_M2C |
 | ADC data clock | | pair (one leg used) | CLK1_M2C |
 | single-threshold inputs | IN4-IN6, LVDS | 6 | LA30-LA32 |
 | single-ended outputs | OUT4, OUT5 | 2 | LA33 |
@@ -316,7 +316,7 @@ The reference's copper is kept away from the transmit baseband (measured, row 5:
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
 an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 1.66 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
-own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1273 mA at 12 V, 15.3 W** for rev C with everything on
+own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1283 mA at 12 V, 15.4 W** for rev C with everything on
 and the fan on J1400 (1192 mA without it; as the radio alone about 1000 mA; rev B was 974 mA and 11.7 W); 1.56 A with every part at its
 maximum and the fan (`sim/budget_max.py`); against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
 
@@ -354,7 +354,7 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 3 | one axis's drive appearing on the other | 2 % or less | 15 % |
 | 4 | I and Q steps at the receiver | within 0.5 dB | Q half of I at one level |
 | 5 | the module's own transmitter in its own receive channel, carriers 500 MHz apart | under the receiver's noise | every event decided as a reply at 200 MHz apart |
-| 6 | level at the receive jack over which it locks and decodes without a hand | a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm. The idle held within 1 dB from a peak of about -27 dBm up; below that the attenuator is at 0 dB and the grid shrinks with the signal (computed, `sim/circuit/NOTES.md`; until 2026-12-28 the target said -75) | clean within about 6 dB of its setup level |
+| 6 | level at the receive jack over which it locks and decodes without a hand | a peak of -57 dBm (3 x 3 grid; -53 for the 5 x 5) to -3 dBm, the top with the attenuator up. The idle held within 1 dB from a peak of about -27 dBm up; below that the attenuator is at 0 dB and the grid shrinks with the signal (computed, `sim/circuit/NOTES.md`; until 2026-12-28 the target said -75) | clean within about 6 dB of its setup level |
 | 7 | the loop | one lock point; locked within 0.1 s of a carrier appearing; no false lock in 1,000 trials | two points; false locks; 2 to 3 s by software |
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |

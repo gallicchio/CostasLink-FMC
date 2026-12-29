@@ -176,7 +176,7 @@ def link(a, b, x, y):
 
 def draw(c):
     title(25.4, 30.48, "The trigger inputs", sub="Six jacks for photon detectors, a 1 pps, or any logic: each pulse is compared with a voltage that software sets, and is at the connector "
-          "a fraction of a nanosecond later.")
+          "about a nanosecond later.")
     # two columns of a pair and the link that joins it, a third of IN2, IN6 and the buffers' supplies; the text in a band below
     amp_of = {0: ("U1001", 1), 1: ("U1001", 2), 4: ("U1041", 1), 5: ("U1041", 2), 2: ("U1021", 1),
               6: ("U1061", 1)}
@@ -215,10 +215,10 @@ def draw(c):
         "nothing drives a chip that sleeps.", cols=72)
     why(x2, yb + 15.24, "WHY THE 50 ohm CAN BE SWITCHED\nWith the FET on, the cable ends in 50 ohm; so it wakes. With it off, 1 nF stands in its place: an edge still meets 50 ohm, for 50 ns, but a steady level "
         "meets no load. That is for a source too weak to hold 50 ohm.", cols=72)
-    why(x2, yb + 42.0, "WHY 3.3 kohm FROM THE OUTPUT BACK TO THE THRESHOLD\nOnce the comparator has turned over, its threshold steps back by 10 mV (20 mV at the jack). A slow or noisy edge is then counted once.", cols=72)
+    why(x2, yb + 42.0, "WHY 3.3 kohm FROM THE OUTPUT BACK TO THE THRESHOLD\nOnce the comparator has turned over, its threshold steps back by 10 mV (20 mV at the jack), and by twice that after some 10 us. A slow or noisy edge is then counted once.", cols=72)
     why(x2, yb + 64.0, "WHY THE THRESHOLD GOES THROUGH A BUFFER\nThe DAC gives 0 to 5 V. 10 and 15 kohm shift that to -1.0 to +2.0 V, but are too weak to hold it still while the signal kicks. The OPA2388 "
         "holds it, and 100 nF at the pin keeps it quiet.", cols=72)
-    warn(x3, yb + 15.24, "-2 TO +5 V AT A JACK, AND NO MORE\nThat is with 50 ohm switched on. With it off: -1 to +2.5 V.\nKeep the signal within 3 V of its threshold, with the 50 ohm off within 1.5 V.", cols=70)
-    note(x3, yb + 36.0, "Two resistors and not one: each may be an ordinary part of 0.4 W. 5 V held at the jack puts 0.25 W into each, and half the voltage is all that the comparator may see.", cols=70)
+    warn(x3, yb + 15.24, "-2 TO +5 V AT A JACK, AND NO MORE\nThat is with 50 ohm switched on. With it off: -1 to +2.5 V.\nWhile the card is off: 1.5 V at most, either way.\nKeep the signal within 3 V of its threshold, with the 50 ohm off within 1.5 V.", cols=70)
+    note(x3, yb + 39.0, "Two resistors and not one: each may be an ordinary part of 0.4 W. 5 V held at the jack puts 0.25 W into each, and half the voltage is all that the comparator may see.", cols=70)
     note(x3, yb + 57.0, "REF IN, on the clocks sheet, is this circuit once more, with the whole voltage at the comparator: +2.5 V at most there.", cols=70)
     sig(X0 + 7.5 * G, Y0 - 14.2, "half the jack's voltage", at=(X0 + 8.5 * G, Y0), cols=30)

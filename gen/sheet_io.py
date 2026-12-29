@@ -115,8 +115,8 @@ def draw(c):
         "harm the pin.", cols=54)
     why(xn, 97.79, "WHY ONLY THE SLOW LINES\nA translator takes some nanoseconds, and not always the same number. The message has no time for it: its lines run as LVDS pairs from "
         "the comparators straight to the connector.", cols=54)
-    why(xn, 114.3, "WHY 330 ohm IN THE CLOCK AND THE DATA\nThe clock's wire is 283 mm long and serves nine chips. The translator's edge takes less than a nanosecond; without the "
-        "resistor it would come back from the far ends and ring by 1.2 V, enough for a chip to count one edge twice. With it, 0.13 V (simulated). The price: 5 MHz at most.", cols=54)
+    why(xn, 114.3, "WHY 330 ohm IN THE CLOCK AND THE DATA\nThe clock's wire is 280 mm long and serves nine chips. The translator's edge takes less than a nanosecond; without the "
+        "resistor it would come back from the far ends and ring by 1.2 V, enough for a chip to count one edge twice. With it, 0.12 V (simulated). The price: 5 MHz at most.", cols=54)
     why(xn, 140.97, "WHY 2.2 kohm TO GROUND AT TX_ON AND TX_ENABLE\nAn FPGA that is not yet loaded pulls its pins up, weakly. 2.2 kohm is stronger: the transmitter stays silent until "
         "a program asks for it.", cols=54)
     note(xn, 160.02, "A3 to A5 are spare. An open input drifts, so they are grounded.", cols=54)
@@ -124,7 +124,7 @@ def draw(c):
     decouple(d, ["VCC"], ["C403"], side=+1)
     grounds(d, ["GND"])
     # the selects
-    # (rev C) 100 ohm at each output: an edge of a nanosecond on a line of 100 to 200 mm
+    # (rev C) 100 ohm at each output: an edge of a nanosecond on a line of 90 to 140 mm
     for i, pin in ((0, "Y0"), (1, "Y1"), (4, "Y4"), (5, "Y5"), (7, "Y7")):
         run(d, pin, "s:R%d" % (410 + i))
     y7 = xy(d, "Y7")
@@ -173,11 +173,11 @@ def draw(c):
         "such twitch for the end of a word.", cols=44)
     why(xw, 111.76, "WHY THE ADDRESS MAY COME BY THE SLOW ROAD\nIt comes from an I2C expander and is set while the strobe is low, so nobody hurries. It saves three pins of the connector, and two of them "
         "carry an input from the lab (IN2).", cols=44)
-    why(xw, 138.43, "WHY 100 ohm AT EVERY SELECT\nAn edge of 1 ns is some 160 mm long on the board, and these lines are 100 to 200 mm. 100 ohm at the start swallows what comes back "
+    why(xw, 138.43, "WHY 100 ohm AT EVERY SELECT\nAn edge of 1 ns is some 150 mm long on the board, and these lines are 90 to 140 mm. 100 ohm at the start swallows what comes back "
         "from the far end.", cols=44)
     why(xw, 165.1, "WHY AN ATTENUATOR NEEDS IT THE OTHER WAY UP\nIt shifts in whatever is on the bus, for whomever it was meant, and passes it on while its latch line is high. So that line rests "
         "low and gets one short pulse after its own word.", cols=44)
-    warn(302.26, 208.28, "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected before the FPGA and the rails are ready.", cols=54)
+    warn(302.26, 208.28, "R403 HOLDS THE STROBE LOW\nwhile the translator is off: no part is selected before the rails are good. While the FPGA loads, at most the slow ADC is, which does no harm.", cols=54)
 
     # ---- the lines to the FPGA --------------------------------------------------------------------------------
     one_line("U405", 144.78, 223.52, ("C450", "C451"), "fpga")

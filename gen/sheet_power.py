@@ -92,7 +92,7 @@ def buck(ref, x, y, c_in, r_en, c_bst, l, c_out, r_fb, r_rt, c_ss):
     flag(out, xo, s_[1] - G)
     for pin, part in (("RT", r_rt), ("SS", c_ss)):
         q2 = xy(u, pin)
-        down(part, q2[0], q2[1], drop=G, text="right")
+        down(part, q2[0], q2[1], drop=G, text="left" if pin == "RT" else "right")
         port(q2[0], q2[1] + 1.27, netof(ref, pin), face="right", size=0.7)
     finish(u)
     return u, fb, xf, xo
@@ -235,7 +235,7 @@ def tree_map(c, x, y):
     ma = lambda r: t[r]["total"]                                         # noqa: E731
     volt = lambda r: "%.1f V" % c.rails[r].nom                           # noqa: E731
     row = 6.35
-    left = [("5V5_SW", "gain blocks, through beads", t["5V5_SW"]["own"], None),
+    left = [("5V5_SW", "gain blocks 180, regulators 60", t["5V5_SW"]["own"], None),
             ("5V0_RX", "demodulator", None, None), ("5V0_TX", "modulator", None, None),
             ("5V0_A", "baseband amplifiers, threshold DACs", None, None), ("5V0_OUT", "six output drivers, at rest (their sheet)", None, None),
             ("2V5", "input comparators, + side", None, None), ("N2V5", "input comparators, - side", None, None),
@@ -291,7 +291,7 @@ def draw(c):
     n_cmp = len([1 for p in c.parts.values() if p.type.value == "TLV3801" and "N2V5" in p.net.values()])
     assert n_cmp == 7, "the texts below say seven comparators on -2.5 V, the model has %d" % n_cmp
     title(25.4, 30.48, "Power: twelve volts in, a quiet rail for every part of the radio",
-          sub="Switchers bring the 12 V down without burning it, then every rail gets a linear regulator of its own to take the ripple out.")
+          sub="Switchers bring the 12 V down without burning it, then nearly every rail gets a linear regulator of its own to take the ripple out.")
     section(22.86, 58.42, 241.3, 154.94, "THE TREE AT A GLANCE", "typical currents, from the parts' data sheets")
     section(22.86, 218.44, 241.3, 322.58, "TWO WAYS IN, ONE BUS", "carrier or DC jack -> eFuse -> 12 V bus")
     section(269.24, 58.42, 190.5, 281.94, "TWO SWITCHERS", "12 V -> chopped at 1.7 MHz -> 5.5 V, 3.8 V")
@@ -299,7 +299,7 @@ def draw(c):
     section(464.82, 25.4, 228.6, 284.48, "FIVE VOLTS, THREE TIMES", "5.5 V -> bead -> quiet regulator -> 5 V")
     section(464.82, 314.96, 228.6, 226.06, "PLUS AND MINUS 2.5 V", "3.8 V -> regulator, or charge pump")
     section(698.5, 25.4, 226.06, 284.48, "3.3 V, FIVE TIMES, AND 1.8 V", "3.8 V -> bead -> small regulator")
-    section(698.5, 314.96, 226.06, 182.88, "WHO MAY SWITCH ON", "wires decide, no program")
+    section(698.5, 314.96, 226.06, 182.88, "WHO MAY SWITCH ON", "wires say when it is safe; a program may only add")
     t = tree_map(c, 25.4, 86.36)
     amp = lambda r: "%.2f A" % (t[r]["total"] / 1000.0)                  # noqa: E731
     mA = lambda r: "%.0f mA" % t[r]["total"]                             # noqa: E731
@@ -361,15 +361,15 @@ def draw(c):
     sig(30.48, 358.14, "11 to 15 V", at=(tip[0] + 0.5 * G, y2), cols=20)
     note(27.94, 312.42, "U200, TPS259470A, an eFuse: a switch that watches the current through it. It passes the carrier's 12 V.\n"
          "- On above 10.0 V (402k over 54.9k against 1.20 V).\n"
-         "- 1.25 A at most (2.67k at ILM). The same pin tells the slow ADC the current.\n"
+         "- The limit is about 1.25 A (2.67k at ILM). The same pin tells the slow ADC the current.\n"
          "- 10 nF at DVDT lets the bus rise slowly: 13 mA into its 66 uF, no jolt.\n"
          "- OVLO is JACK_GOOD: a good supply in the jack keeps this switch off.", cols=54)
     why(147.32, 312.42, "WHY eFUSES AND NOT TWO DIODES\nDiodes also keep one supply out of the other. But a diode loses 0.4 V, knows no limit and tells nothing. "
         "This switch loses 0.04 V, stops a fault, and stays off when a wrong supply is plugged in.", cols=54)
     note(27.94, 434.34, "U350, the same part for the DC jack.\n"
          "- On above 10.0 V, off above 17.2 V, back below 15.6 V: a laptop's 20 V does no harm, the card takes no notice of it.\n"
-         "- 2.5 A at most (1.33k).\n"
-         "- AUXOFF rises when this switch is fully on: JACK_GOOD, 1.3 to 1.8 V, which U200 compares with 1.20 V.\n"
+         "- The limit is about 2.5 A (1.33k).\n"
+         "- AUXOFF rises when this switch is fully on: JACK_GOOD, about 1.3 to 1.8 V, which U200 compares with 1.20 V.\n"
          "- It is pulled up from the jack itself, so an empty jack can never hold the carrier's supply off.", cols=54)
     note(27.94, 477.52, "The way from the jack:\n- D350 lets nothing through if the plug's poles are swapped.\n"
          "- A supply that is plugged in can ring to twice its voltage. C351's own resistance damps the ring, and D351 holds what is left under the 28 V "
@@ -390,14 +390,14 @@ def draw(c):
     for fb_, xf_, rlo in ((fb1, xf1, "R321"), (fb2, xf2, "R331")):
         down(rlo, xf_, fb_[1], drop=G, text="right")
     sw1, sw2 = xy(b1, "SW"), xy(b2, "SW")
-    sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 0.3 mV (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
+    sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 1.4 mV peak to peak (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
     sig(xf2 + 3 * G, sw2[1] - 33.0, "3.79 V, %s" % amp("3V8_SW"), at=(xf2 + 4 * G, sw2[1]), cols=20)
     note(274.32, 163.83, "U320 and U330, TPS62933F: a step-down switcher, 3 A at most. At SW stands 12 V, 0 V, 12 V, ... and the coil averages it.\n"
          "- 59k over 10k makes 5.52 V, 37.4k over 10k makes 3.79 V (0.8 V at FB).", cols=46)
     note(365.76, 163.83, "What the small parts set:\n- 12k at RT: 1.7 MHz.\n- 10 nF at SS: the output rises in 1.5 ms.\n- 100k over 14.7k at EN: on above 9.4 V of bus.", cols=46)
     why(274.32, 271.78, "WHY SWITCHERS FIRST, LINEAR AFTER\nA linear regulator burns what it takes away. From 12 V, linear regulators alone would take %.0f W for these loads; "
         "with the switchers the card takes %.0f W, and most regulators have half a volt left to burn." % (linear, t["12V_BUS"]["total"] * 0.012), cols=46)
-    why(365.76, 271.78, "WHY 1.7 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 40 to 60 dB off it. But the "
+    why(365.76, 271.78, "WHY 1.7 MHz\nThe faster the ripple, the smaller the coil and the easier the filter: the bead and capacitor before each regulator take 35 to 65 dB off it. But the "
         "chip steers by the coil's current, and has to see that ripple: 0.3 A of it, its maker says. Here it is 0.33 and 0.38 A.", cols=46)
     why(274.32, 304.8, "WHY THE F VERSION: NEVER A PULSE LEFT OUT\nTo save power, most switchers skip pulses at light load. The ripple then comes in bursts, lower and wandering in "
         "frequency, where bead and capacitor filter less. This one keeps its beat at every load.", cols=46)
@@ -468,7 +468,7 @@ def draw(c):
     yp = 350.52
     ldo94(5, xa, yp, en_port="CMP_EN")
     note(xcap, yp - 7.62, "2V5: 2.48 V, %s\nThe same quiet regulator, from 3.8 V. For the seven comparators behind the input jacks (IN0 to IN2, IN4 to IN6, REF IN), "
-         "the op-amps that set their thresholds, and the reference clock's buffer." % mA("2V5"), cols=52)
+         "the op-amps that set their thresholds, the reference clock's buffer, and the slow ADC's reference: without VADJ the telemetry reads nothing." % mA("2V5"), cols=52)
     yn = yp + 32 * G
     cp = pump(xa, yn)
     note(xcap + 3.81, yn - 7.62, "N2V5: -2.50 V, %s\nU340, LM27761: it fills C341 from 3.8 V, turns it upside down and empties it into C342, two million times a second. Its own regulator "
@@ -509,9 +509,9 @@ def draw(c):
     note(703.58, 374.65, "RAILS_PG: \"the rails are good\". Five regulators (5V0_RX, 5V0_TX, 5V0_A, 5V0_OUT, 2V5) each pull this wire down until their volts are there. When the last one lets "
          "go, R209 lifts it, and only then does the translator let the FPGA's slow lines in (its sheet).", cols=54)
     note(817.88, 374.65, "CMP_EN: the carrier's own VADJ, through 10k. It switches 3V3_CMP, 2V5 and N2V5, the supplies of every comparator that speaks to the FPGA directly.", cols=54)
-    why(703.58, 414.02, "WHY ONE WIRE FOR ALL FIVE\nPG is a switch to ground. Switches in parallel make an \"and\" for the price of one resistor: one rail that fails is enough to pull it down.", cols=54)
+    why(703.58, 414.02, "WHY ONE WIRE FOR ALL FIVE\nPG is a switch to ground. Switches in parallel make an \"and\" for the price of one resistor: one regulator that does not reach its volts is enough to pull it down.", cols=54)
     why(817.88, 414.02, "WHY THE COMPARATORS WAIT FOR VADJ\nTheir outputs go straight to pins of the FPGA. A pin whose bank has no supply must not be driven: the current would creep in "
         "through it and half wake the chip.", cols=54)
     why(703.58, 449.58, "WHY NO PROGRAM SETS THE ORDER\nEach regulator starts when its input is there. What must not happen before that, the wiring prevents. A program could be late, or absent.", cols=54)
     note(817.88, 449.58, "FOUR MORE RAILS, made the same way where they are used: 5V0_OUT (the outputs), 3V3_ST and 3V3_DRV (the station clock), 3V3_TONE (the calibration tone). The last "
-         "three stay off until a program wants them.", cols=54)
+         "three have 1 uF at NR/SS, for a quicker start, and stay off until a program wants them.", cols=54)

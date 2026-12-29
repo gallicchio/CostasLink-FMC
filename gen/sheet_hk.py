@@ -218,8 +218,8 @@ def expanders_and_leds(x0, y0, xs, xd, so, do, yp):
     note(status[0] + 27.94, status[1] - 16.51, "THE STATUS LED, FOR THE CARRIER LOOP (planned)\n- steady: it holds; dark: no carrier\n- slow blink: it searches; fast: interference", cols=46)
     why(status[0] + 27.94, status[1] + 10.16, "WHY LESS CURRENT FOR THE TWO LOCK LEDS\nThe synthesizer's own pin lights them, and must still read as a high at the expander: 3.3 kohm and 0.4 mA. "
         "The others get 1.3 mA.", cols=46)
-    note(xk + 12.7, yk + 20.32, "SN74LVC1G06, an inverter with an open drain. LED_EN high pulls the common line down and the LEDs can light: so after power-up. "
-         "Software may darken them.", cols=52)
+    note(xk + 12.7, yk + 20.32, "SN74LVC1G06, an inverter with an open drain. LED_EN high, as at power-up, lets the LEDs light; software may darken "
+         "them. LINK has a pin of its own.", cols=52)
     names = ("receive synthesizer in lock", "transmit synthesizer in lock", "signal, 1 of 3", "signal, 2 of 3", "signal, 3 of 3", "power")
     for k, words in zip(ks, names):                             # beside the common line; under the wire where it leaves to the right
         text(xk + 1.5, k[1] + (3.6 if k[1] == yk else -1.0), words, size=1.6, italic=True)
@@ -273,7 +273,7 @@ def telemetry(x0, y0):
     grounds(u, ["1", "22", "27", "33"])
     finish(u)
     xn, yn = xy(u, "GPIO0")[0] + 7.62, xy(u, "GPIO0")[1] + 12.7
-    note(xn, yn, "ADS7953: a switch with 16 positions and one 12-bit converter behind it. Full scale is its reference, 2.475 V: 0.6 mV a step.\n"
+    note(xn, yn, "ADS7953: a switch with 16 positions and one 12-bit converter behind it. Full scale is its reference, 2.475 V: 0.6 mV a step. That is 2V5, so it reads only while the carrier gives VADJ.\n"
          "- MXO, the switch's output, goes back in at AINP, with 470 pF.", cols=48)
     why(xn, yn + 38.1, "WHY A CAPACITOR AT EACH CHANNEL\nThe converter takes a small gulp of charge with every sample. 10 nF hand it over at once, and the resistors fill them up again until the next. They also keep the radio out.", cols=48)
     why(xn, yn + 78.74, "WHY THE THERMISTORS HANG ON THE REFERENCE\n10 kohm from the reference over a thermistor to ground: the reading is a ratio, and the reference's own error drops out.", cols=48)
@@ -326,7 +326,7 @@ def fan(x0, y0):
     finish(j)
     x1, x2, x3 = x0 + 204.47, x0 + 311.15, x0 + 424.18
     note(x1, y0 + 19.05, "TPS259470A, an electronic fuse. 6.65 kohm sets its limit: 0.5 A. A 60 to 80 mm fan draws 0.05 to 0.15 A, twice that when it starts.\n"
-         "- C1400: how fast the output rises. C1401: how long an overload may last.", cols=56)
+         "- C1400: how fast the output rises. C1401: how long more may flow before the limit takes hold.", cols=56)
     note(x1, y0 + 53.34, "J1400, a plain row of four pins: 1 ground, 2 +12 V, 3 speed pulses (for a probe; nothing reads them), 4 speed control, open: full speed. A plug of three pins fits 1 to 3.", cols=56)
     why(x2, y0 + 19.05, "WHY IT RUNS WHEN NOBODY HAS ASKED\nFAN_EN is a pin of the telemetry ADC, an input until software makes it an output, and 100 kohm pull it up. So a card whose FPGA is empty or has hung "
         "is still cooled.", cols=56)

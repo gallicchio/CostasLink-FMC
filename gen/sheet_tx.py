@@ -68,8 +68,8 @@ def drive(mod):
         "the connector. The price is few levels: five an axis, a grid of 5 x 5.", cols=64)
     why(147.32, yb + 21.0, "WHY 68 ohm IN EACH LEG\nWhen three pairs pull up and one pulls down, that one would carry 12 to 21 mA for as long as the level stands. With "
         "68 ohm it is 5 to 7 mA.", cols=64)
-    why(147.32, yb + 39.0, "WHY 174 ohm OVER 124 ohm\nLVDS stands about 1.2 V above ground; the modulator wants 0.5 V. This divider gives just that, with no amplifier to wait for.", cols=64)
-    sig(rows[0][0] - 22 * G, rows[0][1] - 17 * G, "0.35 to 0.57 V; five levels, 0.11 V apart between the legs", at=(rows[0][0] - 9 * G, rows[0][1]), cols=22)
+    why(147.32, yb + 39.0, "WHY 174 ohm OVER 124 ohm\nLVDS stands about 1.2 V above ground; the modulator wants 0.5 V. This divider gives 0.46 to 0.52 V, by the bank's own voltage, with no amplifier to wait for.", cols=64)
+    sig(rows[0][0] - 22 * G, rows[0][1] - 17 * G, "0.35 to 0.57 V; five levels, 0.11 V apart between the legs (a 1.8 V bank)", at=(rows[0][0] - 9 * G, rows[0][1]), cols=22)
 
 
 def tx_inhibit(mod):
@@ -117,7 +117,7 @@ def draw(c):
     why(287.02, 398.78, "WHY A SYNTHESIZER OF ITS OWN\nAt rest its 25 MHz come from the board's fixed oscillator, not from the one that the receiver's carrier loop "
         "steers. What we send then does not follow what we hear, and the two directions may use two frequencies at once.", cols=38)
     why(287.02, 436.88, "WHY 25 MHz AT THE PHASE DETECTOR\nThe higher it is, the smaller the multiple, 232 here, and the less of the detector's own noise comes out multiplied. "
-        "The loop is 80 kHz wide: inside it the carrier is as good as the reference, outside as the chip's own oscillator.", cols=38)
+        "The loop is made for 80 kHz (58 to 125 by the oscillator's gain): inside it the carrier is as good as the reference, outside as the chip's own oscillator.", cols=38)
     why(287.02, 482.6, "WHY THE TWO LO WIRES ARE EQUAL\nThe modulator makes its quarter turn from both. They are laid equal to 0.03 mm.", cols=38)
     xu, xl = loip[0] - 4 * G, loip[0] - 2 * G
     W(syn["top"], (xu, syn["top"][1]), (xu, loip[1]), loip)
@@ -162,7 +162,7 @@ def draw(c):
     down("L761", c2[0] + 2 * G, y)
     tag(c2[0] + 4 * G, y, "TX_D_IN", up=False)
     u1, o1 = gain_block("U760", n2, 3 * G, "L760", "R760", ["C760", "C761"], ["C762"],
-                        "PMA3-83LN+, a gain block, 0.5 to 8 GHz, 50 ohm in and out: 20 dB. Its output pin is also its "
+                        "PMA3-83LN+, a gain block, 0.5 to 8 GHz, 50 ohm in and out: 21 dB. Its output pin is also its "
                         "supply pin: 5.5 V comes in through the choke.")
     # the PA
     c3 = ser("C763", o1[0], y, lead=6 * G)
@@ -172,10 +172,10 @@ def draw(c):
     down("C774", c3[0] + 2 * G, y)
     tag(c3[0] + 4 * G, y, "TX_P_IN", up=False)
     pa, o2 = gain_block("U770", n3, 3 * G, "L770", "R770", ["C770", "C771", "C772"], [],
-                        "PMA3-83MP+, the power amplifier: 18 dB, at 8 V through its choke.\n"
+                        "PMA3-83MP+, the power amplifier: 19 dB, at 8 V through its choke.\n"
                         "- R771 and R772 set its current at Iadj.\n"
                         "- C774 tunes its input at 5.8 GHz; C775 is a place, not fitted.", skip=("Iadj",))
-    why(456.0, yb + 25.0, "WHY SO STRONG AN AMPLIFIER\nIt can give +26 dBm and sends at most +20. An amplifier near its limit squeezes the outer points of the grid towards the middle; "
+    why(456.0, yb + 25.0, "WHY SO STRONG AN AMPLIFIER\nIt can give +26 dBm and is set to send +20. An amplifier near its limit squeezes the outer points of the grid towards the middle; "
         "with 4 to 6 dB of room the corners fall short by a few percent at most (computed).", cols=40)
     why(541.02, yb + 32.0, "WHY NO FILTER BEHIND IT\nIt would round the edge and hold it back. Outdoors, under a licence, harmonics are cut by one at the jack.", cols=40)
     q = xy(pa, "Iadj")
@@ -218,7 +218,7 @@ def draw(c):
     down("R1391", ov[0], ov[1], text="left")
     port(ov[0] + 3 * G, ov[1], "OV_MAST", face="right", shape="output", size=1.0)
     W(ov, (ov[0] + 3 * G, ov[1]))
-    note(ov[0] + 14 * G, 312.42, "OV_MAST: both antenna feeds lock out when the DC jack is above 17.2 V (402 kohm over 30.1 kohm).", cols=36)
+    note(ov[0] + 14 * G, 303.0, "OV_MAST: both antenna feeds lock out when the DC jack is above 17.2 V (402 kohm over 30.1 kohm).", cols=36)
     warn(820.42, 193.04, "+20 dBm AT TX, UP TO 15 V WITH THE FEED ON\nPut an attenuator before an instrument, and a DC block when the feed may be on. Never feed DC in.", cols=48)
     why(820.42, 219.0, "WHY 1.5 pF IN SERIES\nIt keeps the feed's DC from the amplifier, and with the coil beside it tunes out what the pads and the jack do to the line.", cols=48)
     why(820.42, 244.0, "WHY A COIL OF 6.8 nH, THEN ONE OF 1 uH\nThe first is 250 ohm at 5.8 GHz: the line hardly sees the feed. The second blocks lower frequencies. One large coil "
@@ -262,9 +262,9 @@ def draw(c):
     log_detector("U790", k1, "R790", "C790", "C791", "R791", ["C792", "C793"],
                  "AD8317, a logarithmic detector, 55 dB of range: the power sent, read by the telemetry ADC. Its output falls by 22 mV for each dB more.",
                  dx_note=58.0, dy_note=-50.0, cols=34)
-    sig(a[0] - 6 * G, y - 11 * G, "The corner of the 5 x 5 grid: -3.5 dBm", at=(a[0] + G, y), cols=15)
-    sig(c2[0] - 6 * G, y - 9 * G, "-19 dBm", at=(c2[0] + G, y), cols=16)
-    sig(c3[0] - 3 * G, y - 9 * G, "+2 dBm", at=(c3[0] + G, y), cols=16)
+    sig(a[0] - 6 * G, y - 11 * G, "The corner of the 5 x 5 grid: -3.5 dBm (a 1.8 V bank)", at=(a[0] + G, y), cols=15)
+    sig(c2[0] - 6 * G, y - 9 * G, "-17 dBm", at=(c2[0] + G, y), cols=16)
+    sig(c3[0] - 3 * G, y - 9 * G, "+2 dBm", at=(c3[0] + 1.6 * G, y), cols=16)
     sig(e[0] + 4 * G, y + 5 * G, "+20 dBm at the peak", at=(e[0] + 6 * G, y), cols=20)
     note(374.65, 431.8, "THE TIME THROUGH THIS SHEET, simulated\n- copper from the connector to the modulator: 0.93 ns\n- resistors and the modulator's inputs: 0.36 ns\n"
          "- RF, modulator to jack: 1.10 ns", cols=60)

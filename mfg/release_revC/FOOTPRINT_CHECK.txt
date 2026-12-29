@@ -3,8 +3,8 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  hardware/CostasLink-FMC.kicad_pcb
 BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
-run    2026-12-29T09:56:56-08:00
-1106 footprint(s) placed, 4130 drill(s) on the board
+run    2026-12-29T12:50:47-08:00
+1106 footprint(s) placed, 4138 drill(s) on the board
 
   ok C307331     C_0402_1005Metric                            C0402              50 placement(s)
   ok C307331     C_0402_1005Metric                            C0402              157 placement(s) bottom
@@ -80,8 +80,10 @@ run    2026-12-29T09:56:56-08:00
   ok C25900      R_0402_1005Metric                            R0402              12 placement(s) bottom
   ok C25076      R_0402_1005Metric                            R0402              15 placement(s)
   ok C25076      R_0402_1005Metric                            R0402              26 placement(s) bottom
-  ok C25744      R_0402_1005Metric                            R0402              35 placement(s)
-  ok C25744      R_0402_1005Metric                            R0402              41 placement(s) bottom
+  ok C25744      R_0402_1005Metric                            R0402              33 placement(s)
+  ok C25744      R_0402_1005Metric                            R0402              36 placement(s) bottom
+  ok C25879      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C25879      R_0402_1005Metric                            R0402              8 placement(s) bottom
   ok C25785      R_0402_1005Metric                            R0402              3 placement(s)
   ok C25785      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C11626      R_0402_1005Metric                            R0402              1 placement(s)
@@ -110,8 +112,6 @@ run    2026-12-29T09:56:56-08:00
   ok C29402      R_0402_1005Metric                            R0402              1 placement(s)
   ok C29402      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C54968      R_0402_1005Metric                            R0402              1 placement(s)
-  ok C25879      R_0402_1005Metric                            R0402              2 placement(s)
-  ok C25879      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C25104      R_0402_1005Metric                            R0402              4 placement(s) bottom
   ok C25905      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C2909387    R_0402_1005Metric                            R0402              2 placement(s)
@@ -172,7 +172,7 @@ run    2026-12-29T09:56:56-08:00
   !! C728752     R_Array_Convex_4x0402                        RES-ARRAY-SMD_0402 4 placement(s) bottom
        names the land pattern fits to 0.072 mm but the two libraries number the pins differently -- by name the worst miss is 1.50 mm at pad 8.  Placement is fine; the NET on each pin is the thing to look at
   ok C531388     Balun_TDK_HHM1907B1                          FILTER-SMD_4P-L1.0 1 placement(s)
-  ok C77131      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C77131      R_0402_1005Metric                            R0402              3 placement(s) bottom
   ok C7562       SOIC-8_3.9x4.9mm_P1.27mm                     SOIC-8_L4.9-W3.9-P 1 placement(s) bottom
   !! C3662799    Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm      VQFN-10_L2.0-W2.0- 4 placement(s)
        land  worst pad-centre miss 0.200 mm (pad 1) at 0 deg, 10 pad(s) matched by name

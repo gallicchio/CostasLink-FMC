@@ -184,7 +184,7 @@ carrier's 12 V now feeds the bus through U200.
 
     About 14 W is dissipated on the board. Watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
 - **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md` and `sim/circuit/power_heat.py`): rev C as the radio alone about 1.0 A with the PA and an 80 mA fan on, about 0.77 A with both off. The station clock and its regulators add 0.17 A, the tone 0.11 A more:
-  **1.27 A, 15.3 W, with everything on, past what U200 may allow**; with every part at its maximum 1.56 A. Six outputs held high add 0.3 A more. **Run a fully used card from 12 V at its DC jack** (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
+  **1.28 A, 15.4 W, with everything on, past what U200 may allow**; with every part at its maximum 1.56 A. Six outputs held high add 0.3 A more. **Run a fully used card from 12 V at its DC jack** (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.
 - **Telemetry**: the ADS7953 (U1220) reads 0 to 2.475 V, its reference the 2.5 V rail through 10 ohm. **It reads
   nothing until VADJ is up**, because its reference is a VADJ rail. Expected, by its dividers (`gen/blocks2.py`
@@ -193,7 +193,7 @@ carrier's 12 V now feeds the bus through U200.
 | channel | what | divider | expected |
 |---:|---|---|---|
 | 0 | VCXO_VC, the VCXO's control | 1/2 | half the control voltage |
-| 1, 2 | RXDET_V, TXDET_V, the log detectors | none | the detector's output (AD8317): dBm at its pin = 15 (16 at 5.8 GHz) less 1 dB for each 22 mV. The pin stands 18 to 22 dB under the demodulator, 23 to 33 dB under the TX jack (computed, `docs/DESIGN_NOTES.md` 19.22) |
+| 1, 2 | RXDET_V, TXDET_V, the log detectors | none | the detector's output (AD8317): dBm at its pin = 15 (16 at 5.8 GHz) less 1 dB for each 22 mV. The pin stands 18 to 22 dB under the demodulator, 23 to 33 dB under the TX jack (26, 27, 30, 32 and 30 at 5.0, 5.25, 5.5, 5.8 and 6.0 GHz; computed, `docs/DESIGN_NOTES.md` 19.22) |
 | 3 | 12V_BUS | 10k of 61k | about 1.97 V at 12.0 V |
 | 4 | 5V0_A | 1/3 | about 1.70 V |
 | 5 | 3V3_CMP | 1/2 | about 1.65 V |
@@ -214,7 +214,7 @@ carrier's 12 V now feeds the bus through U200.
   both oscillators and the receive synthesizer. It transmits nothing. It stops at the first fault and names the parts to look at.
 - `clfmc.py --host root@zedboard selftest --load`, with **a 50 ohm load on TX OUT**: the transmitter, the self-test path, both attenuators, the VCXO's gain, the carrier
   loop in the FPGA, every transmit pair, and the analog loop.
-- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in. **Take the DC jack and `--jack` for rev C:** the last part takes up to 1.27 A at 12 V, more than the carrier's fuse on the card (U200) is sure to give.
+- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in. **Take the DC jack and `--jack` for rev C:** the last part takes up to 1.28 A at 12 V, more than the carrier's fuse on the card (U200) is sure to give.
 - **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
 - **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
@@ -242,8 +242,8 @@ ADC's reading of the arms' offsets, does not find the windows: the legs' common 
 |---|---|---|---|---|
 | full size (450 mV a step), 3 x 3 | 0.14 | 0.14 | 0.00 | 0.01 |
 | full size (300 mV), 5 x 5 | 0.22 | 0.21 | 0.01 | 0.02 |
-| a peak of -42 dBm (1 km), 3 x 3 | 0.60 | 0.58 | 0.02 | 0.05 |
-| a peak of -42 dBm (1 km), 5 x 5 | 0.96 | 0.94 | 0.05 | 0.09 |
+| a peak of -42 dBm (800 m), 3 x 3 | 0.60 | 0.58 | 0.02 | 0.05 |
+| a peak of -42 dBm (800 m), 5 x 5 | 0.96 | 0.94 | 0.05 | 0.09 |
 
 (A window edge half a step off lies on a grid point.)
 
@@ -272,7 +272,7 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | connector | test |
 |---|---|
 | REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm, its threshold set to the middle of each: the transmit synthesizer locks to it with REF_SEL high. On a scope, the squared output's jitter on sines of +4, +7 and +10 dBm (not more: +13 leaves the comparator's specified range) against the logic: about 10, 7, 5 and 1 ps rms are expected if the comparator's noise is 0.3 mV (est., `docs/TIME_TRANSFER.md` section 5) |
-| REF OUT | into 50 ohm on a scope: about 1.8 V p-p at the reference's frequency |
+| REF OUT | into 50 ohm on a scope: about 1.6 V p-p at the reference's frequency |
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
 | RX antenna, first with nothing sent | `clfmc.py selftest` looks for this itself: with the transmitter off, RXDET_V reads under -30 dBm at 0 dB and at 31.75 dB of attenuation. More is an oscillation of the receiver's own amplifiers (near 800 MHz through their shared supply, `docs/DESIGN_NOTES.md` 19.21) or a real signal. Once each with the jack open, shorted and on its antenna: 0.8 GHz is outside the antenna's band, and it can be anything there |
 | RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. **Never above -30 dBm, unless the attenuator was just set by the table above**: the programs leave it anywhere from 20 to 0 dB. At 0 dB a signal over about -25 dBm drives the comparators' inputs past their rating, and one over about -17 dBm the demodulator (the 3 dB pad before it does not prevent that: DESIGN_NOTES 19.19). Never above +16 dBm at all |
@@ -282,7 +282,7 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | DC jack and the mast feeds | a **12 V** supply in the jack (plugged in, then switched on) and a 33 ohm, 10 W resistor on the RX antenna jack through a DC-pass tee, 0.36 A: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and 33 ohm, 10 W on each feed (0.36 A at 12 V; the limit may trip from 0.425 A on; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
 | CLK, PPS (rev C's tongue) | into 50 ohm on a scope, OUT4 and OUT5 driven by the FPGA: **CLK OUT about 1.6 V** (one output of 50 ohm, computed; 3.3 V into an open input), **PPS OUT about 2.4 V** (three joined, 20 ohm), each edge on the station clock's; nothing while ST_EN is off. The acceptance run counts their pulses, but sees no edge |
 | **the turnaround**, by the card's own ring | `clfmc.py turnaround --load`, with a bitstream whose core has the clockless table (`FAST`, `gateware/bringup/README.md`): the answer goes back into the receiver, and half the ring's period is once round the card. It names a comparator or a transmit pair that is late by 0.25 to 0.35 ns or more. **From jack to jack:** `turnaround NS --load` with a cable of NS nanoseconds and 40 dB of pads from TX OUT to RX IN; 11.9 ns expected on a ZCU102, 9.9 to 15.1 possible (computed). On a ZedBoard 11.8 to 12.5 ns and that board's own wires, there and back, which nobody has measured (some 1 to 3 ns): its chip takes 6.2 to 6.9 ns of it, by rev A's ratio to the tools' 10.35. Simulated only |
-| T/R switch: ANT, TX, RX | a carrier of 0 dBm at 5.8 GHz: ANT to RX at rest, ANT to TX while transmitting, the open way 30 dB down or more. **+24 dBm at most**, the switch's own limit while it is thrown with power on (HMC8038's data sheet, 105 C) |
+| T/R switch: ANT, TX, RX | a carrier of 0 dBm at 5.8 GHz: ANT to RX at rest, ANT to TX while transmitting, the open way 30 dB down or more. **+27 dBm at most**, the switch's own limit while it is thrown with power on (HMC8038's data sheet, 85 C; +24 at 105 C) |
 | the station's three supplies | with a meter, the program holding ST_EN and TONE_EN up: 3V3_ST at FB1510, 3V3_DRV at C1565, 3V3_TONE at C1665, each 3.2 to 3.4 V. The program sees only that they call themselves good |
 | REF IN to REF OUT | 10 MHz into REF IN with RO_SEL high: the same 10 MHz at REF OUT |
 | GBTCLK0 | 250 MHz at the FPGA's transceiver clock pin, with a bitstream that has one (`gateware/timing/zcu102`) |

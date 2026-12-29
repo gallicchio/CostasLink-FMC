@@ -104,7 +104,7 @@ def t3_noise_figure():
 def t1_window_tolerance():
     WASH = "#fbdcca"
     M = J("baseband_mc")["mc"]
-    lev = "500 m (peak -36 dBm)"
+    lev = "400 m (peak -36 dBm)"
     fig, axs = fs.chart("Every window must be set by its own comparator",
                         "Not swept, an edge of the 5 x 5 grid can come up to a point. Set from its own trip points, it stays put.", "simulated",
                         rect=(0.075, 0.17, 0.89, 0.555), ncols=2, wspace=0.16)
@@ -135,7 +135,7 @@ def t1_window_tolerance():
         fs.panel_title(ax, "%d x %d" % (2 * n + 1, 2 * n + 1))
     fs.legend_row(fig, [(WASH, "edge, only the arm's offset removed", "box"), (fs.BLUE, "edge, each comparator swept, then 20 °C of drift", "box"),
                         (fs.INK, "idle", "dot")], y=0.818)
-    fs.footer(fig, "Bands hold 99 % of 200 000 boards; the peak at -36 dBm (about 500 m). sim/circuit/baseband_mc.py")
+    fs.footer(fig, "Bands hold 99 % of 200 000 boards; the peak at -36 dBm (about 400 m). sim/circuit/baseband_mc.py")
     keep("t1_window_tolerance", dict(level=lev, bands_steps=data))
     return fig
 

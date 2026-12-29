@@ -197,7 +197,7 @@ def clocks(c):
 def tx(c):
     """The transmitter (DESIGN_NOTES.md 6): the LVDS drive networks, the ADL5375-05, a PE43711, the PMA3-83LN+ as
     driver, the PMA3-83MP+ on 8 V, a 1 k pick-off to a switch that sends it to a log detector or to the receiver
-    (self-test). The modulator's output and the triggers are off while the transmit enable is low."""
+    (self-test). The modulator is mute until TX_ON and TR_ARM say otherwise; OUT0 to OUT3 are off until software sets OUT_EN."""
     c.block = "tx"
     for ax, b in (("I", 700), ("Q", 720)):
         for k in range(4):
@@ -260,7 +260,8 @@ def tx(c):
     # output must not stop because the transmitter does. The modulator's own mute is in blocks3.transmit_receive())
     c.add("U795", lib.ic("sn74lvc1g06"), A="OUT_EN", Y="OUT_INH", VCC="3V3_D", GND="GND", NC=None)
     c.two("C795", C("100n"), "3V3_D", "GND")
-    c.two("R795", R("10k"), "5V0_TX", "OUT_INH")
+    c.two("R795", R("10k"), "5V0_OUT", "OUT_INH")       # the drivers' own 5 V, as R1620 and R1622 (5V0_TX until 2026-12-29: with one of the two rails missing
+                                                        # the pin stood at 1 V, a low, or above its supply)
     c.two("R796", R("4k7"), "OUT_EN", "GND")
     c.must_rest_low("OUT_EN", "no output pulse until software enables the outputs")
 
@@ -585,7 +586,7 @@ def inputs(c):
 def outputs(c):
     """Six single-ended outputs (docs/IO_OPTIONS.md, D+2; DESIGN_NOTES.md 9, rev B's trigger channel): VADJ to 3.3 V
     through an SN74AXC1T45, an LMG1025 on 5 V, 2 ohm into the cable. Low at rest on both sides of the translator;
-    held low while the transmit enable is low (TX_INH on IN-). OUT0 to OUT3 on LA06 and LA10 (every site), OUT4 and
+    held low until software enables them (OUT_INH for OUT0 to OUT3, a line each for OUT4 and OUT5, on IN-). OUT0 to OUT3 on LA06 and LA10 (every site), OUT4 and
     OUT5 on LA33 (absent on ZCU102 J4)."""
     c.block = "outputs"
     # Their own regulator (D+2): an output held high into 50 ohm draws 90 mA, six 0.54 A; until rev B's four shared
@@ -612,7 +613,7 @@ def outputs(c):
         c.add("U%d" % b, lib.ic("sn74axc1t45"), VCCA="VADJ", VCCB="3V3_D", GND="GND", DIR="VADJ", A=o, B=t3)
         c.two("C%d" % b, C("100n"), "VADJ", "GND")
         c.two("C%d" % (b + 1), C("100n"), "3V3_D", "GND")
-        c.two("R%d" % b, R("10k"), o, "GND")
+        c.two("R%d" % b, R("2k2"), o, "GND")               # as R401: beats the pull-up of an FPGA that is not loaded (10 k until 2026-12-29)
         c.two("R%d" % (b + 1), R("10k"), t3, "GND")
         c.must_rest_low(o, "no output pulse while the FPGA is unconfigured")
         c.must_rest_low(t3, "no output pulse while the translator is unpowered")
@@ -668,7 +669,7 @@ def housekeeping(c):
     c.two("C1205", C("1u"), "3V3_D", "GND")
     for k, n in enumerate(("SIG_BAR1", "SIG_BAR2", "SIG_BAR3")):
         c.two("R%d" % (1201 + k), R("10k"), n, "GND")
-    # every fault line of the four eFuses, joined (open drain), read on one port
+    # every fault line of the three eFuses behind the bus (the two antenna feeds, the fan), joined (open drain), read on one port
     c.two("R1204", R("10k"), "3V3_D", "FLT_N")
     # the LEDs: on at power-up (LED_EN pulled up), off from software; about 1 mA each
     c.two("R1205", R("10k"), "3V3_D", "LED_EN")

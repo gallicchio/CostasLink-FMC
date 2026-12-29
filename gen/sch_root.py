@@ -58,20 +58,20 @@ WIRES = [
     ("fmc", "inputs", "h", 81.28, 1, _pairs("IN%d", (0, 1, 2, 4, 5, 6)), "six triggers", False),
     ("fmc", "station", "h", 218.44, 1, ["GBTCLK_P", "GBTCLK_N", "ST_SCL", "ST_SDA"], "250 MHz, and its bus", False),
     ("fmc", "outputs", "h", 330.2, 1, ["OUT%d" % k for k in range(6)], "six triggers", False),
-    ("station", "outputs", "v", 662.94, 3, ["OUT4_3V3", "OUT5_3V3"], "the clean outputs' monitors", False),
+    ("station", "outputs", "v", 662.94, 3, ["OUT4_3V3", "OUT5_3V3"], "the patterns for CLK and PPS", False),
     ("rx", "dac", "v", 68.58, 2, ["TH_IW%d" % k for k in (1, 2, 3, 4)] + ["TH_QW%d" % k for k in (1, 2, 3, 4)] + ["TH_SGN_I"], "thresholds", False),
     ("rx", "radio", "v", 205.74, 2, ["INJ_LINE"], "tone, or our own signal", False),
-    ("rx", "clocks", "v", 297.18, 2, ["REF_RX", "VMID"], "25 MHz", False),
+    ("rx", "clocks", "v", 297.18, 2, ["REF_RX", "VMID"], "25 MHz, middle level", False),
     ("rx", "adc", "v", 408.94, 2, ["Q_AMPP", "Q_AMPN", "I_AMPP", "I_AMPN"], "I and Q", False),
     ("dac", "tx", "v", 78.74, 2, ["TRIM_IP", "TRIM_IN", "TRIM_QP", "TRIM_QN"], "trims", False),
-    ("radio", "tx", "v", 193.04, 2, ["ST_LINE", "TX_MUTE", "OUT_EN"], "self-test, mute", False),
+    ("radio", "tx", "v", 193.04, 2, ["ST_LINE", "TX_MUTE", "OUT_EN"], "self-test, mute, enable", False),
     ("clocks", "tx", "v", 322.58, 2, ["REF_TX"], "25 MHz", False),
     ("radio", "clocks", "h", 195.58, 1, ["TCXO_OUT", "VCXO_OUT", "REFIN_SQ", "REF_TX_SRC", "REF_RX_SRC", "REFOUT_SRC"], "which clock?", False),
     ("tx", "hk", "v", 350.52, 2, ["LD_TX", "TXDET_V", "ST_V1", "ST_V2", "MAST_TX_EN", "ILM_MTX", "FLT_N"], "state, switches", False),
     ("fmc", "hk", "v", 515.62, 1, ["FMC_SCL", "FMC_SDA"], "", False),
     ("fmc", "io", "v", 563.88, 1, ["SPI_SCLK", "SPI_MOSI", "SPI_MISO", "SPI_CS_STROBE", "TX_ENABLE", "TX_ON"], "SPI, transmit", False),
     ("power", "hk", "h", 441.96, 1, ["ILM_20", "ILM_35", "PA_EN"], "currents, the PA's switch", False),
-    ("hk", "io", "h", 441.96, 1, ["CS_A0", "CS_A1", "CS_A2", "CS_TELEM_N", "MISO_M"], "select", False),
+    ("hk", "io", "h", 441.96, 1, ["CS_A0", "CS_A1", "CS_A2", "CS_TELEM_N", "MISO_M"], "selects, answer", False),
 ]
 # a third sheet on a wired net: the net, the sheet, the x of its pin on that sheet's top edge, the y of the branch
 BRANCH = [("Q_AMPP", "clocks", 353.06, 147.32), ("Q_AMPN", "clocks", 347.98, 152.4)]
@@ -81,8 +81,8 @@ FLAGS = {"rx": ("l", 5 * G), "dac": ("l", 7 * G), "radio": ("l", 3 * G), "clocks
          "fmc": ("l", 60 * G)}
 FLAGS2 = {"hk": ("r", 15 * G, {"clocks", "radio", "SPI"})}      # a second list on another edge, for these groups
 # a chain of blocks inside a box: what the signal passes (drawn, not wired)
-CHAIN = {"rx": (95.25, 100.33, 1, ["RX jack\n5.8 GHz", "amplifier\n+20 dB", "attenuator\n0 to 32 dB", "amplifier\n+21 dB", "demodulator\nI and Q", "amplifiers\nx 2", "nine\ncomparators"]),
-         "tx": (95.25, 350.52, -1, ["TX jack\n+20 dBm", "power\namplifier", "driver\n+20 dB", "attenuator\n0 to 32 dB", "modulator\n5.8 GHz", "resistors\nfive levels"])}
+CHAIN = {"rx": (95.25, 100.33, 1, ["RX jack\n5.8 GHz", "amplifier\n+21 dB", "attenuator\n0 to 32 dB", "amplifier\n+21 dB", "demodulator\nI and Q", "amplifiers\nx 1.8", "nine\ncomparators"]),
+         "tx": (95.25, 350.52, -1, ["TX jack\n+20 dBm", "power\namplifier", "driver\n+21 dB", "attenuator\n0 to 32 dB", "modulator\n5.8 GHz", "resistors\nfive levels"])}
 GROUPS = {("clocks", "dac", "hk", "io", "rx", "tx"): "SPI", ("dac", "hk", "io"): "SPI", ("adc", "fmc", "io"): "SPI"}
 
 
@@ -244,7 +244,7 @@ def heading(root, name):
     root.text(25.4, 38.1, "A wave comes in at the top left. Its answer leaves at the bottom left, twelve nanoseconds later. Between the two there is no clock and no "
               "converter: the orange bands are the whole of the way.", size=2.5)
     root.note(513.08, 20.32, "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and light runs 30 m in that time. "
-              "Here nine comparators give the message itself, the FPGA looks it up in a table, and resistors make the reply. That takes 12 ns: light runs 3.6 m.", size=2.2, cols=88, color=(214, 232, 255))
+              "Here nine comparators give the message itself, the FPGA looks it up in a table, and resistors make the reply. That takes 12 ns, in which light runs 3.6 m.", size=2.2, cols=88, color=(214, 232, 255))
     root.text(25.4, 44.45, "Each box is a page. Lines are signals; what only keeps house joins by name, on flags sorted by the page they lead to. Supplies are not drawn here.", size=2.0)
 
 

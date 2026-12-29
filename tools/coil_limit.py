@@ -14,12 +14,14 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import arrays                                                           # noqa: E402  (the four resistor arrays, one resistor at a time)
 LIMIT = {"TPS62933F": 5.8}
 
 
 def netlist(path):
     """{ref: (value, {pin: net})} from KiCad's netlist."""
-    t = re.sub(r"\s+", " ", open(path, encoding="utf-8").read())
+    t = re.sub(r"\s+", " ", arrays.single(open(path, encoding="utf-8").read()))
     val = dict(re.findall(r'\(comp \(ref "([^"]+)"\) \(value "([^"]*)"\)', t))
     nets = {}
     for part in t.split("(net (code ")[1:]:

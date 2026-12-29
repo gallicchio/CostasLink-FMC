@@ -145,7 +145,7 @@ def fda(ref, x, y, r_in, r_fb, c_fb, r_out, r_vocm, c_vocm, caps, xin):
 
 
 def synthesizer(ref, x, y, p, text):
-    """One MAX2871 with its RFOUTA_N pin at (x, y) and everything round it (sim/pll_loop: the loop filter's values).
+    """One MAX2871 with its RFOUTA_N pin at (x, y) and everything round it (sim/loop_tolerance.py: the loop filter's values, rev A's).
     p: dict of the model's references: caps (the supply's, nearest first), ce, rfen (the pull-ups), rset, nf, bf,
     reg, c1 (the charge pump's shunt), r2, c2 (the series shunt), r3, c3 (to TUNE), cref (the reference's
     coupling capacitor), lp, ln (the output chokes on RFOUTA_P and RFOUTA_N), cp, cn (their DC blocks). Returns
@@ -215,8 +215,8 @@ def synthesizer(ref, x, y, p, text):
     finish(u)
     about(u, text, cols=60, dy=8 * G)
     note(xn - 16 * G, tp[1] + 14 * G,
-         "The loop filter (third order): C1 on the charge pump, R2 and C2 in series to ground, R3 and C3 to the "
-         "VCO's tuning pin. Values from sim/pll_loop. All C0G.", cols=40)
+         "The loop filter: %s on the charge pump; %s and %s in series to ground; %s and %s to the VCO's tuning pin. The loop is some 80 kHz "
+         "wide, with 50 degrees to spare (sim/loop_tolerance.py). All C0G." % (p["c1"], p["r2"], p["c2"], p["r3"], p["c3"]), cols=38)
     out.update(u=u, ref=refpt)
     return out
 

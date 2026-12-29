@@ -236,7 +236,7 @@ def t1_03_clockless():
             fs.arrow(ax, (x + w, ya + h / 2), (x + w + gap, ya + h / 2), color=fs.INK2)
         x += w + gap
     B = [("mixer", None), ("amplifiers", "1 ns edge"), ("comparators", "0.23 ns"), ("FPGA logic", "3.0 to 3.4 ns"),
-         ("resistors", "0.3 ns"), ("mixer", None)]
+         ("resistors", "0.4 ns"), ("mixer", None)]
     x, w2 = 8.0, 20.0
     gap2 = (5 * 24.0 + 4 * 6.0 - 6 * w2) / 5
     for i, (t, sub) in enumerate(B):
@@ -359,7 +359,7 @@ def t1_05_card():
                      (94.0, 24.0, "I/Q demodulator", "mixes down"), (122.0, 21.0, "amplifiers", "0.9 ns of radio"),
                      (147.0, 9.0, "RX", "jack")], True)
     # transmit: FPGA -> resistors ... jack
-    row(61.0, 13.0, [(37.0, 28.0, "resistor network", "5 levels, 0.3 ns"), (69.0, 21.0, "I/Q modulator", "onto the carrier"),
+    row(61.0, 13.0, [(37.0, 28.0, "resistor network", "5 levels, 0.4 ns"), (69.0, 21.0, "I/Q modulator", "onto the carrier"),
                      (94.0, 49.0, "attenuator, driver, power amplifier", "1.1 ns of radio, 100 mW"), (147.0, 9.0, "TX", "jack")], False, fs.AQUA, fs.AQUA_WASH)
     # the optics' jacks
     O, OW = fs.VIOLET, fs.VIOLET_WASH

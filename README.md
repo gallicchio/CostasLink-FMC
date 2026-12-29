@@ -170,7 +170,7 @@ Rev C adds, on a tongue 45 mm long between the antenna jacks:
   a mode of its own. As a pure message link the receiver follows the far station's carrier instead, [as below](#locking-to-the-carrier));
 - **a calibration tone**: the same clock through a fast gate makes a comb with a line on each carrier, fed into the
   receiver to read its delay;
-- **a transmit monitor**: a mixer at the antenna jack that compares what is sent with the same comb line;
+- **a transmit monitor**: a mixer at the T/R switch's ANT jack that compares what is sent with the same comb line;
 - **a transmit/receive switch** on three jacks of its own, so that both directions can share one antenna and one
   carrier, in turns;
 - **CLK OUT and PPS OUT** jacks, retimed by the station clock at the jack.
@@ -184,7 +184,7 @@ pair of cards is 5 to 15 ps between the two stations' timescales, set by their c
 
 ![Six models from the idea down to heat, with what each one caught](docs/tutorials/img/t3_01_ladder.png)
 
-The circuit is a model in Python (1109 parts, 674 nets); the schematic, the copper and a simulated board are made
+The circuit is a model in Python (1097 parts, 674 nets); the schematic, the copper and a simulated board are made
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1522 of 2046 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
@@ -210,7 +210,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 6.7 dB or better (TX) in the two bands, with both jacks' copper solved in 3D: there the amplifiers' own return counts, not the jack's | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | about 1000 mA from the FPGA board's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**, 14 W of it as heat on the card: more than an FPGA board gives, so a fully used card runs from its own DC jack | |
+| power | about 1000 mA from the FPGA board's 12 V as the radio alone (the FMC allows 1 A); **1283 mA, 15.4 W with the station clock and the tone on**, 14 W of it as heat on the card: more than an FPGA board gives, so a fully used card runs from its own DC jack | |
 | cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
 | **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.1 ps or less of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
 | the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
@@ -220,7 +220,7 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 | inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended 5 V outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more; CLK OUT and PPS OUT at 3.3 V, retimed by the station clock | |
 | FPGA boards | with an FMC LPC connector and 1.8 or 2.5 V on it for the signals (VADJ): ZCU102, ZC706, ZedBoard; pins mapped and timed at five such connectors | |
-| board | a T, 213 x 68.5 mm, 8 layers, 1109 parts: 76.5 mm over the FPGA board, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
+| board | a T, 213 x 68.5 mm, 8 layers, 1097 parts: 76.5 mm over the FPGA board, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
 | enclosure | none of its own: it rides on its FPGA board, in the lab or in that board's box on the roof | |
 
 ## Range
@@ -262,18 +262,18 @@ the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors th
 | TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
 | RX antenna | in | **+16 dBm** at most (the first amplifier's absolute maximum), and that only with the receive attenuator at 31.75 dB, as it is after power-up. **Turn the attenuator down only as far as the signal allows:** 20 dB up to −10 dBm at the jack, 10 dB up to −20 dBm, 0 dB up to −30 dBm. More drives the window comparators' inputs past their 3.6 V (computed). A bias tee as on TX |
 | T/R ANT, T/R TX IN, T/R RX OUT | the transmit/receive switch's three jacks | +27 dBm at most. Short cables join TX antenna to T/R TX IN and T/R RX OUT to RX antenna when one antenna serves both directions; left open otherwise |
-| IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off**. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+| IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V with the 50 ohm on, as at power-up; −1 to +2.5 V with it off; **±1.5 V at most while the module is off**. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high. OUT4 and OUT5 are not wired on ZCU102 J4 |
-| CLK OUT, PPS OUT | out | 3.3 V logic, retimed by the station clock. They take their data from OUT4 and OUT5, so they do not work on ZCU102 J4 |
+| CLK OUT, PPS OUT | out | 3.3 V logic (1.6 V and 2.4 V into 50 ohm), retimed by the station clock. They take their data from OUT4 and OUT5, so they do not work on ZCU102 J4 |
 | REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +10 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
-| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO |
+| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: what REF IN gets, the 25 MHz TCXO, the VCXO, or the station clock's 125 MHz |
 | fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
-| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.2 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
 | FMC connector (back) | in from the FPGA board | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
-Each connector's name, direction and limit are on the silkscreen beside it. The reasons for each limit:
+Each connector's name is on the silkscreen beside it, most with their direction and limit. The reasons for each limit:
 [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) section 14. Seven LEDs on the long edge show power, the two
-synthesizers' lock, the link, and a three-step signal bar for pointing an antenna; one software switch turns them
+synthesizers' lock, the link, and a three-step signal bar for pointing an antenna; software turns them
 all off, for the optics lab.
 
 | the SMA grid | the free end: antennas, the tongue, DC, fan |
@@ -290,7 +290,7 @@ all off, for the optics lab.
   card, 87 °C with 2 m/s along it, and about 103 °C in still air (simulated, `sim/thermal.py`; a release gate).
 - **From the FPGA board's 12 V alone** the card runs as the radio: about 1000 mA typical with its fan (computed), of the 1 A that
   the FMC standard asks of such a board, with no margin.
-- **With the station clock and the tone on** it should draw 1273 mA, 15.3 W (computed): use the DC jack. A supply in the jack powers
+- **With the station clock and the tone on** it should draw 1283 mA, 15.4 W (computed): use the DC jack. A supply in the jack powers
   everything, and the FPGA board's 12 V then carries nothing. Its plug goes in first and the supply is switched on
   second.
 - **The DC jack is also the only source for the antenna feeds**: each antenna jack has a bias tee for 10 to 15 V,
@@ -351,11 +351,11 @@ included, and the delay is computed from it ([`tools/fastpath_lengths.py`](tools
 The antenna jacks are at the far end of the board from the connector, and distance is the largest part of what is left: the
 board was lengthened for the inputs and outputs (`docs/IO_OPTIONS.md`).
 
-Every differential pair is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
+Every pair of the fast path is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
 pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](sim/pair_xsec.py)): 100 ohm between
 the legs, 0.15 mm tracks 0.15 mm apart outside and 0.12 mm tracks 0.20 mm apart between planes. The legs of each of
 the transmit pairs, the comparators' pairs and the demodulator's I and Q are equal to 0.00 mm. Each axis's four
-transmit pairs join in a 35 ohm line, the impedance of the four in parallel, so a step reaches the modulator once
+transmit pairs join in a 35 ohm line, near the 29.5 ohm of the four in parallel, so a step reaches the modulator once
 ([`sim/tx_line.py`](sim/tx_line.py)).
 
 ## The received trajectories
@@ -428,7 +428,7 @@ anywhere in that range in 0.6 to 1.5 ms with messages flowing.
 ![A 5 x 5 PRBS locked three ways, as a scope's persistence, and the phase error against the loop's bandwidth](docs/images/readme_lock_quality.png)
 
 **Locking quality.** Tracking every sample's mean reads each message's Q as phase: 7.2° rms with a 5 x 5 stream and
-a 3 kHz loop, enough to move the corner points 0.46 of a step. Holding through symbols, or deciding each sample
+a 3 kHz loop, enough to move the corner points 0.45 of a step. Holding through symbols, or deciding each sample
 against its nearest point, leaves 0.05° rms: the DAC's 23 Hz steps and the receiver's noise. Not modelled: the
 oscillators' phase noise, interferers, the level loop. The simulation is
 [`sim/lock/carrier_loop.py`](sim/lock/carrier_loop.py).
@@ -436,19 +436,19 @@ oscillators' phase noise, interferers, the level loop. The simulation is
 ## What it costs to build
 
 Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-28):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-29):
 
 | | low | high |
 |---|---:|---:|
 | bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
-| components for 2 boards (166 lines, with JLCPCB's attrition and minimum buys) | $1,108 | $1,108 |
-| loading the 115 Extended part codes ($2.70 each) | $311 | $311 |
+| components for 2 boards (168 lines, with JLCPCB's attrition and minimum buys) | $1,108 | $1,108 |
+| loading the 116 Extended part codes ($2.70 each) | $313 | $313 |
 | assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $113 | $113 |
 | two parts bought elsewhere and sent in (the Si549 and the ADL5380) | $50 | $150 |
 | US duty, 35 % of the goods, pre-collected by JLCPCB | $591 | $657 |
 | shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$2,304** | **$2,572** |
-| per assembled board | $1,152 | $1,286 |
+| **total, delivered** | **$2,308** | **$2,577** |
+| per assembled board | $1,154 | $1,288 |
 
 Most of it is silicon: sixteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the station clock, the RF
 chips. The board lines are scaled by rev B's rectangle; the T's enclosing rectangle is 27 % larger, about $22 more.

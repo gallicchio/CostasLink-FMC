@@ -15,12 +15,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import arrays                                                           # noqa: E402  (the four resistor arrays, one resistor at a time)
 UNIT = {"R": 1.0, "k": 1e3, "K": 1e3, "M": 1e6, "m": 1e-3}
 
 
 def pins(path):
     """[(ref, value, pin, name, net)] of the parts that are fitted."""
-    t = re.sub(r"\s+", " ", open(path, encoding="utf-8").read())
+    t = re.sub(r"\s+", " ", arrays.single(open(path, encoding="utf-8").read()))
     comps = t[t.index("(components"):t.index("(libparts")]
     val, out = {}, []
     for c in re.split(r"(?=\(comp \(ref )", comps)[1:]:

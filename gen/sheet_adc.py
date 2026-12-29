@@ -36,11 +36,11 @@ def draw(c):
             J(xc, q2[1])
             W(t, (xc, q[1]))
             W(bb, (xc, q2[1]))
-    note(27.94, 109.22, "200 ohm in each leg and 124 ohm to ground: the arm's middle of 2.4 V becomes the converter's 0.9 V. The converter's own 6 pF at each pin and the 1.5 pF across each pair end the "
-         "band near 200 MHz.\n- I enters turned over, its + leg on VIN-B, so that no pair crosses another on the board. The FPGA turns it back.", cols=74)
+    note(27.94, 109.22, "200 ohm in each leg and 124 ohm to ground: the arm's middle of 2.4 V becomes the converter's 0.9 V. The converter's own 6 pF at each pin, the 1.5 pF across each pair and some 30 mm of track end the "
+         "band near 170 MHz (an estimate).\n- I enters turned over, its + leg on VIN-B, so that no pair crosses another on the board. The FPGA turns it back.", cols=74)
     why(27.94, 139.24, "WHY RESISTORS AND NOT AN AMPLIFIER\nThe signal is large enough, and 324 ohm a leg hardly loads the arm, so what the comparators see does not change when "
         "somebody looks. The board needs one kind of part less.", cols=74)
-    sig(177.8, 171.0, "0.92 V at rest", at=(q[0] - 26 * G, q[1]), cols=16)
+    sig(245.0, 171.0, "0.92 V at rest", at=(q[0] - 11 * G, q[1]), cols=16)
     # the references
     q = xy(u, "VREF")
     e = ser("C961", q[0], q[1], dx=-1, lead=G, text="above")
@@ -89,7 +89,7 @@ def draw(c):
     note(xn, 78.74, "AD9251-80, a dual 14-bit converter for 80 MS/s, 2 V peak to peak at full scale (SENSE grounded: its own reference).\n"
          "- Both channels share port A: one on each edge of DCO. Port B is unused. Software sets this in its register 0x14.\n"
          "- The core runs at 1.8 V, the output drivers at VADJ, the FPGA bank's own voltage: no translator between them.", cols=58)
-    why(xn, 118.0, "WHY A SLOW CONVERTER BESIDE FAST COMPARATORS\nThe answer goes past it, never through it. It serves what may take its time: finding the carrier, holding its phase and "
+    why(xn, 121.0, "WHY A CONVERTER BESIDE THE COMPARATORS\nThe answer goes past it, never through it. It serves what may take its time: finding the carrier, holding its phase and "
         "level, setting the thresholds, and drawing the constellation for a person to look at.", cols=58)
-    why(xn, 153.0, "WHY ONLY EIGHT WIRES OF FOURTEEN\nPins of the FMC connector are scarce, and the trigger inputs needed them. Eight bits span 48 dB, enough for all of the above; averaging "
-        "many samples wins back the rest where it is wanted.", cols=58)
+    why(xn, 153.0, "WHY ONLY EIGHT WIRES OF FOURTEEN\nPins of the FMC connector are scarce, and the trigger inputs needed them. Eight bits span 48 dB, enough for all of the above; where more "
+        "is wanted, the converter's own offset is moved by parts of a step and several records are averaged.", cols=58)

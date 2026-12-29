@@ -44,7 +44,7 @@ def fmc(c):
     # To VADJ itself, on the FMC's side of the shifter U1501, and fitted in every variant.
     c.two("R101", lib.R("4k7"), "ST_SCL", "VADJ")
     c.two("R105", lib.R("4k7"), "ST_SDA", "VADJ")
-    c.two("R106", lib.R("10k"), "CAL_ON", "GND")
+    c.two("R106", lib.R("2k2"), "CAL_ON", "GND")          # as R401: beats the pull-up of an FPGA that is not loaded
     c.must_rest_low("CAL_ON", "no tone until the FPGA says so")
 
     # the identity EEPROM: on the auxiliary supply alone, so a carrier that gives no VADJ can still read and
@@ -93,7 +93,7 @@ def power(c):
         c.two("R%s0" % k, R("402k"), vin, "UV_" + k)                   # on above 10 V; 3.4 V on the pin at 28 V
         c.two("R%s1" % k, R("54k9"), "UV_" + k, "GND")
         c.two("R%s2" % k, R(ilm), "ILM_" + k, "GND")                   # the limit, and 0.18 mA per ampere to read
-        c.two("C%s3" % k, C("10n"), "DVDT_" + k, "GND")                # the bus's capacitors charge at 20 mA
+        c.two("C%s3" % k, C("10n"), "DVDT_" + k, "GND")                # the bus's capacitors charge at 13 mA (0.2 V a ms into 66 uF)
         c.two("C%s4" % k, C("2n2"), "ITIMER_" + k, "GND")              # an overload of under 2 ms is let pass
         c.two("R%s5" % k, R("100k"), "3V3_D", "FLT_%s_N" % k)
     c.second_source("U350", "OUT")
@@ -277,8 +277,8 @@ def io(c):
     for i, (a, b) in enumerate(out, 1):                  # DIR1 high, DIR2 low: all eight from A to B
         conn["A%d" % i], conn["B%d" % i] = a, b
     c.add("U400", lib.ic("sn74axc8t245"), **conn)
-    # The clock's 283 mm go to nine chips and the translator's edge takes under a nanosecond: unloaded by a resistor it
-    # rang 1.2 V back through the chips' thresholds (sim/slow_lines.py, 2026-12-24). 330 ohm: 0.13 V. The data the same, so
+    # The clock's 280 mm go to nine chips and the translator's edge takes under a nanosecond: unloaded by a resistor it
+    # rang 1.2 V back through the chips' thresholds (sim/slow_lines.py, 2026-12-24). 330 ohm: 0.12 V. The data the same, so
     # that both are late together. The bus runs at 5 MHz at most.
     c.two("R405", R("330R"), "SCLK_D", "SCLK")
     c.two("R406", R("330R"), "MOSI_D", "MOSI")
@@ -299,7 +299,7 @@ def io(c):
     c.two("R409", R("10k"), "TX_ON_M", "GND")
     c.must_rest_low("TX_ON", "receive and mute until the FPGA says otherwise")
     c.must_rest_low("TX_ON_M", "the same line on the module's side, while the translator is disabled")
-    c.must_rest_low("TX_ENABLE", "the transmitter and the triggers are off until the FPGA says otherwise")
+    c.must_rest_low("TX_ENABLE", "the transmitter is off until the FPGA says otherwise")
     c.must_rest_low("TX_EN", "the same line on the module's side, while the translator is disabled")
     c.must_rest_low("CS_STB", "no part is selected while the translator is disabled")
 

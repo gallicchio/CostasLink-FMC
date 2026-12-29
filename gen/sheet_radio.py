@@ -237,18 +237,18 @@ def transmit_receive(x0, y0, xt):
         finish(z)
 
     note(x0 + 5.08, y0 + 18.0, "HMC8038, 0.1 to 6 GHz: one line to either of two. TX_GO high joins ANT to TX, low joins ANT to RX. The side that is off ends in 50 ohm "
-         "inside the chip. 51 dB between the two (typical, 4 to 6 GHz); it settles in 0.17 us.", cols=46)
+         "inside the chip. The side that is off is 51 dB down (typical, 4 to 6 GHz); it settles in 0.17 us.", cols=46)
     why(x0 + 5.08, y0 + 48.0, "WHY THREE JACKS OF ITS OWN\nWith two antennas nothing passes this switch, and nothing is lost in it. With one, short cables bring the "
         "jacks TX and RX here.", cols=46)
     xn, yn = xt + 9.5 * G, y0 + 78.74
     why(xn, yn, "WHY TX_ON ALONE IS NOT ENOUGH\nThe FPGA's TX_ON counts only while software has set TR_ARM, over I2C. TR_ARM rests low: an FPGA that is empty, or "
         "loaded for an older card, cannot transmit by accident.", cols=56)
     why(xn, yn + 27.94, "WHY THE MUTE DOES NOT FOLLOW TX_ON\nSwitching the modulator off and on pushes the transmit synthesizer by some 0.01 ppm (measured on rev A). So the FPGA may "
-        "choose in each pause: mute (the message 84 dB down, the leaking carrier some 53), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
+        "choose in each pause: mute (the message some 82 dB down, the carrier's leak at -51 to -45 dBm), or leave the modulator on with nothing at its input, and push nothing.", cols=56)
     why(xn, yn + 60.96, "WHY AN OPEN DRAIN FOR THE MUTE\nHigh is mute. The resistor goes to the modulator's own 5 V, so it stays mute also while the 3.3 V logic has no supply.", cols=56)
     warn(xn, yn + 86.36, "NO MORE THAN +27 dBm INTO THE TX SIDE\nWhile it is off, its 50 ohm inside the chip takes the power: 27 dBm at 85 C, 24 dBm at 105 C. "
          "The card's own TX jack gives +20 dBm.", cols=56)
-    sig(at["RF1"][0] - 14.0, yrf - 20.0, "TX side: +20 dBm by cable from the TX jack", at=at["RF1"], cols=24)
+    sig(at["RF1"][0] - 14.0, yrf - 20.0, "TX side: +20 dBm by cable from the TX jack", at=(at["RF1"][0] + 2.54, at["RF1"][1]), cols=24)
     sig(at["RF2"][0] - 6.0, yrf + 40.0, "RX side: by cable to the RX jack", at=(at["RF2"][0], at["RF2"][1]), cols=24)
     return (n2[0], ytap), c
 
@@ -527,7 +527,7 @@ def monitor(x0, y0, tap, xmon):
         "of the mixer's own offset.", cols=48)
     why(c2, yb, "WHY THIS, WHEN THERE IS A SELF-TEST LINE\nWith a carrier each way at once, our own receiver is busy with the other station: nothing else here sees our transmitter's delay while the link runs.", cols=48)
     why(c3, ya, "WHY 24.9 ohm AT THE OUTPUTS\nThey are open collectors that each draw 32 mA from the supply. 24.9 ohm leave them at 2.5 V, where the converter, on 3.3 V, can read them.", cols=48)
-    why(c3, yb, "WHY AT THE ANT JACK\nThe power amplifier, the cables and the switch are then in what is watched. The transmitter's delay moves by 1 to 3 ps for each degree (an estimate).", cols=48)
+    why(c3, yb, "WHY AT THE ANT JACK\nThe power amplifier, the cables and the switch are then in what is watched. The card's transmit chain moves by 0.2 to 0.7 ps for each degree (an estimate).", cols=48)
     note(c3, y0 + 17.78, "ADS1115: 16 bits, I2C address 0x4B (ADDR tied to SCL).\n- AIN0 less AIN1: the phase.\n- AIN2: a diode in the mixer, 0.26 mA through 10 kohm: how warm it is.", cols=48)
     why(c3 + 10.16, y0 + 68.58, "WHY A SLOW CONVERTER\nIt is there for heat, which takes seconds. 860 readings a second are plenty; what counts is 16 bits: 8 uV of noise beside 8 mV of signal.", cols=40)
     sig(dc[0] - 8.0, y - 26.0, "2.5 V, and some 8 mV that turn with the phase", at=dc, cols=24)
@@ -611,7 +611,7 @@ def watches(x0, y0):
          "- 330 and 49.9 ohm: somebody may hold IN4 at -5 V; then no more than 5 mA goes into the switch.\n"
          "- OUT0 swings to 5 V, so its switch stands on the 5 V supply and its control is a 5 V line: an open drain and 1 kohm.", cols=80)
     warn(xn, y0 + 106.68, "CLK OR PPS, NOT BOTH; AND NOTHING PLUGGED INTO IN2 OR IN4 MEANWHILE\nAn input hears its own jack and the watch together.", cols=80)
-    sig(tap4[0] - 14.0, p[1] + 16.0, "0.18 V high with CLK OUT open, half of that with 50 ohm on it: set IN4's threshold in between", at=tap4, cols=24)
+    sig(tap4[0] - 14.0, p[1] + 16.0, "0.18 V high with CLK OUT open, half of that with 50 ohm on it: set IN4's threshold at half of what comes", at=tap4, cols=24)
     sig(tap2[0] - 14.0, b[1] + 16.0, "0.17 V high: set IN2's threshold at half of it", at=tap2, cols=20)
 
 
@@ -657,10 +657,10 @@ def slow_control(x0, y0):
     port(xs - 2 * G, ys[0][1], "HK_SDA", face="left", shape="bidirectional", size=1.0)
 
     xa, xb, yn = x0 + 5.08, x0 + 111.76, y0 + 210.82
-    note(xa, yn, "TCA9555, 16 lines set or read over I2C: 0x23 the clocks and the outputs, 0x24 the tone's ways and the watches. An answer at 0x23 tells a program that this card is a rev C.", cols=56)
+    note(xa, yn, "TCA9555, 16 lines set or read over I2C: 0x23 the clocks, the outputs, TR_ARM and the tone's supply; 0x24 the tone's ways, the watches and two power-goods. An answer at 0x23 tells a program that this card is a rev C.", cols=56)
     why(xa, yn + 27.94, "WHY 4.7 kohm ON EVERY LINE THAT MUST REST LOW\nAt power-up all lines are inputs, and the chip itself pulls each up with as much as 0.1 mA. Over 4.7 kohm that is 0.47 V, "
         "still a low for the gates (0.8 V).", cols=56)
-    why(xb, yn, "WHY FOUR THERMOMETERS\nThe chains, the clock and the switch each move with their own heat: the chains by 1 to 3 ps a degree (an estimate). With the temperature written "
+    why(xb, yn, "WHY FOUR THERMOMETERS\nThe chains, the clock and the switch each move with their own heat: the card's chains by 0.2 to 2 ps a degree (an estimate). With the temperature written "
         "down beside each result, the slope can be taken out afterwards.", cols=54)
     why(xb, yn + 33.02, "WHY NOT ON THE SERIAL BUS\nWhile a link runs, that bus is the carrier loop's: it writes to the VCXO's converter all the time.", cols=54)
     why(x0 + 215.9, yn, "WHY OVER I2C\nThe pins of the FMC connector are all taken by faster things. What changes once in a measurement can wait 72 us.", cols=40)
@@ -670,8 +670,8 @@ def at_power_up(x0, y0, w):
     section(x0, y0, w, 43.18, "WHEN THE POWER COMES UP", "each switch rests where the card is a plain radio, and silent")
     for x, s in ((0.0, "CLOCKS\nTransmit and REF OUT on the TCXO, receive on the VCXO. The 125 MHz: stopped."),
                  (182.0, "ANTENNA AND TRANSMITTER\nThe switch joins ANT to RX. The modulator is mute."),
-                 (364.0, "TONE\nIts supply is off and neither way is armed. R801 hears the self-test line."),
-                 (546.0, "OUTPUTS\nOUT4 and OUT5 off, the clean jacks off."),
+                 (364.0, "TONE\nIts supply is off and neither way is armed. R801 at the receiver hears the self-test line."),
+                 (546.0, "OUTPUTS\nOUT0 to OUT5 off, the clean jacks off."),
                  (700.0, "LOOKING BACK\nThe three switches at our own jacks are open.")):
         note(x0 + 5.08 + x, y0 + 17.78, s, cols=60 if x < 500 else 46)
 
@@ -679,7 +679,7 @@ def at_power_up(x0, y0, w):
 def draw(c):
     sch.ARR.update(ARRANGE)
     title(25.4, 27.94, "Switches of rev C: which clock, which way, and how well we know our own delays",
-          sub="Nothing here lies in the fast path. At power-up every switch rests where the card is a plain radio: on the TCXO, receiving, muted, no tone.")
+          sub="Nothing here lies in the fast path. At power-up every switch rests where the card is a plain radio: sending and REF OUT on the TCXO, receiving on the VCXO, muted, no tone.")
     xl, xm, yt = 22.86, 327.66, 45.72
     y2 = yt + 208.28
     xt = 548.64                                                 # the tone's line up to the ANT jack

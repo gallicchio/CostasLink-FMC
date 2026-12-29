@@ -170,8 +170,8 @@ def say_buffer(top):
          "- ST_SEL picks the input. Low, as at rest: the Si549.\n- Output 0: the FPGA. Output 1: the three flip-flops. Output 2: the calibration tone. "
          "Output 3 is not used and has its 100 ohm.", cols=38)
     why(x1, y + 17 * G, "WHY A BUFFER, NOT ONE WIRE TO ALL\nAt every branch of a wire a part of the wave turns back and spoils the edges. Here each output has one line with one end. "
-        "The three flip-flops sit along theirs, one after the other.", cols=38)
-    why(x1, y + 29 * G, "WHY THE TRANSCEIVERS' CLOCK PINS\nOutput 0 goes to GBTCLK0 on the connector. All 68 general pins are taken; this pair was free, and it is made for a clean clock.", cols=38)
+        "The three flip-flops sit along theirs, one after the other (one side branch of 4 mm is too short to matter).", cols=38)
+    why(x1, y + 30 * G, "WHY THE TRANSCEIVERS' CLOCK PINS\nOutput 0 goes to GBTCLK0 on the connector. All 68 general pins are taken; this pair was free, and it is made for a clean clock.", cols=38)
     why(x2, y, "WHY 100 nF IN THE WAY\nLVDS stands at 1.2 V. The receivers want other levels. A capacitor lets the edges through and leaves the level to the receiver.", cols=36)
     why(x2, y + 12 * G, "WHY A VCXO AS SECOND INPUT\nA card built without the Si549 still gives the FPGA a second clock: 25 MHz, the one that follows the received carrier (clocks sheet).", cols=36)
     why(x2, y + 24 * G, "WHY TWO WIRES CHANGE PLACES\nThe oscillator's pins stand mirrored to the buffer's. To cross them on the board takes four vias. Changed names take none, and "
@@ -224,8 +224,8 @@ def say_rows(yd, yc, yp, ye):
     # ---- 1 PPS OUT
     y = yp + 8 * G
     note(x1, y, "One pulse a second, whose edge says where the second begins. The FPGA sends it on its line OUT5; the rest is as above.", cols=40)
-    note(x1, y + 12 * G, "THE FIRST PULSE COMES LATE\nThe buffer lets its own input clock take over the enable, so that no pulse is ever cut short. With one pulse a second that "
-         "takes up to two seconds.", cols=40)
+    note(x1, y + 12 * G, "THE FIRST PULSE COMES LATE\nThe buffer lets its own input clock take over the enable, so that no pulse is ever cut short. With one pulse a second the "
+         "first one comes 2 to 3 seconds later.", cols=40)
     note(x2, y, "A SWITCH AT EACH JACK\nEither can bring its jack back to input IN4 (radio sheet). The FPGA then stamps what really left the card.", cols=40)
     warn(x2, y + 12 * G, "NOT ON EVERY CONNECTOR\nThe ZCU102's second connector, J4, has no wires for OUT4 and OUT5: a card there has no CLK OUT and no 1 PPS OUT.", cols=40)
     why(z1, y - 5 * G, "WHY THREE OUTPUTS JOINED\nOne output of 50 ohm puts 1.6 V into a 50 ohm input, too little for many. Three side by side are 20 ohm with their resistors: 2.4 V.", cols=40)
@@ -298,8 +298,8 @@ def oscillator(y):
     note(11 * G, y + 15 * G, "Y1510, an Si549: a crystal and a synthesizer in one case, 250 MHz, LVDS. This is the station's time.\n"
          "- The FPGA steers it over two wires (I2C), by a part in 10^10 a step, +-950 parts in a million at most.\n"
          "- OE is high and pad 1 open: that holds both kinds of this part on, for one has its enable on pad 1 and the other on pad 2.", cols=40)
-    why(11 * G, y + 31 * G, "WHY 100 ohm (R1510)\nIt damps the ringing at the far end of a wire some 160 mm long. The FPGA must send slow edges: at the connector this pin is beside the fast ADC's clock.", cols=40)
-    note(42 * G, y + 15 * G, "U1501, a PCA9306, joins the FPGA's bus (VADJ, 1.8 to 2.5 V) to the oscillator's (3.3 V). With one supply off it is open.", cols=40)
+    why(11 * G, y + 31 * G, "WHY 100 ohm (R1510)\nIt damps the ringing at the far end of a wire some 180 mm long. The FPGA must send slow edges: at the connector this pin is beside the fast ADC's clock.", cols=40)
+    note(42 * G, y + 15 * G, "U1501, a PCA9306, joins the FPGA's bus (VADJ, 1.8 to 2.5 V) to the oscillator's (3.3 V). With 3V3_ST off it is open.", cols=40)
     why(42 * G, y + 25 * G, "WHY TWO FPGA PINS JUST FOR THIS\nThe card's other bus, for lamps and switches, goes through a processor and is late by a different time at each use. "
         "A clock is steered well only if its steps come on time.", cols=40)
 
@@ -489,8 +489,8 @@ def supplies(x, top):
     finish(a)
     finish(b)
     y = yp + 5 * G
-    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of half a microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out. Not more than 1 uF: the buffer wants its supply up in 20 ms.\n"
-         "- ST_EN turns both on; PG_ST is high when both are up.", cols=40)
+    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of one microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out. Not more than 1 uF: the buffer wants its supply up in 20 ms.\n"
+         "- ST_EN turns both on; PG_ST is high when both are up.", cols=46)
     why(x + 14 * G, y + 11 * G, "WHY A SUPPLY OF ITS OWN\nAn edge moves when its chip's supply moves. The switcher's ripple and the other chips' currents stay outside.", cols=40)
     why(x + 49 * G, y, "WHY A SECOND ONE FOR THE JACKS\n125 MHz into 50 ohm is 33 mA on and off. The flip-flops, which make the edges, should not feel it.", cols=40)
     warn(x + 49 * G, y + 11 * G, "3.57 V OR MORE AT C1500\nthe regulator's input: to be checked with everything on. Below 3.54 V it may let the switcher's ripple through.", cols=40)

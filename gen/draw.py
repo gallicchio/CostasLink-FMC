@@ -47,6 +47,7 @@ import sheet_fmc                                                        # noqa: 
 import sheet_station                                                    # noqa: E402
 import sheet_radio                                                      # noqa: E402
 import sch_root                                                         # noqa: E402
+import arrays                                                           # noqa: E402
 
 NAME = sch.NAME
 HW = os.path.join(ROOT, "hardware")
@@ -90,7 +91,7 @@ class Drawer:
         self.s = kisch.Sch(NAME, block + ".kicad_sch", paper=paper,
                            title="%s: %s" % (NAME, TITLES.get(block, block)), rev=BI.REV, date=BI.DATE,
                            company="Jason Gallicchio with Claude",
-                           comments=["Drawn by gen/draw.py from the model (gen/blocks.py): a view, not the source",
+                           comments=["Drawn by gen/draw.py from the model (gen/blocks*.py): a view, not the source",
                                      "CERN-OHL-P-2.0"])
         self.inst = [i for i in c.parts.values() if i.block == block and i.ref not in sch.DRAWN]
         self.is_supply = lambda n: n == "GND" or n in c.rails      # a node behind a ferrite is a labelled net
@@ -249,7 +250,7 @@ class Drawer:
 def kicad_nets(path):
     """{(ref, pin): net name} from a netlist KiCad exported."""
     out = {}
-    tree = sexp.parse(open(path).read())[0]
+    tree = sexp.parse(arrays.single(open(path).read()))[0]          # the model counts an array's resistors one by one
     for nets in sexp.kids(tree, "nets"):
         for net in sexp.kids(nets, "net"):
             name = sexp.val(sexp.kid(net, "name"))
@@ -295,7 +296,7 @@ def main(only=None):
     for name, mod in NEW.items():                        # the sheets drawn by hand, first: they say which parts are theirs
         s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev=BI.REV,
                       date=BI.DATE, company="Jason Gallicchio with Claude",
-                      comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source" % name,
+                      comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks*.py): a view, not the source" % name,
                                 "CERN-OHL-P-2.0"])
         sch.begin(s, c, name)
         mod.draw(c)
@@ -306,7 +307,7 @@ def main(only=None):
             sch.FLIP |= flip
             s = kisch.Sch(NAME, name + ".kicad_sch", paper=mod.PAPER, title="%s: %s" % (NAME, mod.TITLE), rev=BI.REV,
                           date=BI.DATE, company="Jason Gallicchio with Claude",
-                          comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks.py): a view, not the source"
+                          comments=["Drawn by gen/sheet_%s.py from the model (gen/blocks*.py): a view, not the source"
                                     % name, "CERN-OHL-P-2.0"])
             sch.begin(s, c, name)
             mod.draw(c)
@@ -348,6 +349,7 @@ def main(only=None):
     wired = {n for w in sch_root.WIRES for n in w[5]} & set(cross)
     print("root: %d sheets, %d nets between them: %d drawn as wires, %d joined by flags" % (len(blocks), len(cross), len(wired), len(cross) - len(wired)))
     for b in blocks:
+        arrays.pack(drawn_new[b])                          # what is one part on the board is one part on the sheet
         drawn_new[b].save(HW, is_root=False)
     root.save(HW, is_root=True)
     # the project's own library and tables: every symbol the sheets use, and where KiCad's footprints are

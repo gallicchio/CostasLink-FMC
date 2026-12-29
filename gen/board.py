@@ -42,7 +42,7 @@ def outer():
                           pins={n: net for n, net in inst.net.items()}, npins=len(inst.type.pins),
                           names={p.num: p.name for p in inst.type.pins})
     # The resistor arrays (floorplan.ARRAYS): four of the model's two-pin resistors in one package on the board. The
-    # model, its rules and the schematic keep the four; the board, the BOM and the placement list have the array.
+    # model and its rules keep the four; the schematic (gen/arrays.py: RN700A to D), the board, the BOM and the placement list have the array.
     import floorplan as FP
     for arr, members in getattr(FP, "ARRAYS", {}).items():
         pins, names, first = {}, {}, parts[members[0]]

@@ -19,14 +19,14 @@ JACKS = {
     "J1615": ("T/R ANT", "+27dBm MAX"),
     "J1616": ("T/R TX IN", "+27dBm MAX"),
     "J1617": ("T/R RX OUT", "TO RX IN"),
-    "J1540": ("CLK OUT", "3.3V"),
-    "J1550": ("PPS OUT", "3.3V"),
+    "J1540": ("CLK OUT 3.3V NOT ZCU102 J4",),      # made of OUT4 and OUT5: where those are not wired, these are dead
+    "J1550": ("PPS OUT 3.3V NOT ZCU102 J4",),
     # D+2 (Prompt 83): seven single-threshold inputs (rev C: six, no IN3), six single-ended outputs; those not on ZCU102 J4 say so
     "J1000": ("IN0", "-2..+5V"),
     "J1010": ("IN1", "-2..+5V"),
     "J1020": ("IN2 1PPS", "-2..+5V"),
-    "J1040": ("IN4", "-2..+5V", "NOT ZCU102 J4"),
-    "J1050": ("IN5", "-2..+5V", "NOT ZCU102 J4"),
+    "J1040": ("IN4 -2..+5V NOT ZCU102 J4",),            # one line under its own jack (AT)
+    "J1050": ("IN5 -2..+5V NOT ZCU102 J4",),
     "J1060": ("IN6", "-2..+5V", "NOT ZCU102 J4"),
     "J1100": ("OUT0", "5V"),
     "J1110": ("OUT1", "5V"),
@@ -47,9 +47,13 @@ JACKS = {
 # jack; the jack's eFuse moved 0.85 mm west so that its label stands on end in the strip between them, and the fan's
 # stands on end beside the header's pin 1. Rev C: the DC jack stands up elsewhere and has room for its label again)
 import floorplan as _F      # (D+2: the two hand places moved with the block east of the band)
-AT = {"J1400": (_F.bx(106.85), 43.8, 90)}
+AT = {"J1400": (_F.bx(106.85), 43.8, 90),
+      # until 2026-12-29 these two stood on end between the rows, 10 mm from two outputs and 12 mm from their own jacks, with no arrow
+      "J1040": (72.85, 27.95, 0), "J1050": (88.85, 27.95, 0),
+      # one line each in the 2 mm between the jack and the board's edge: a third line under the two of the same day before ran over solder pads
+      "J1540": (179.6, 14.53, 0), "J1550": (179.06, 53.77, 0)}
 # what the generator wrote before these: removed from a routed board before relabelling
-OLD = {"IN3", "TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
+OLD = {"IN3", "IN4", "IN5", "CLK OUT", "PPS OUT", "TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2", "TRIG 3", "REF IN", "REF OUT", "1PPS IN",
        "TX ANT OUT +20dBm", "RX ANT IN +16dBm MAX", "DET A IN 50Ω", "DET B IN 50Ω", "TRIG 0 OUT", "TRIG 1 OUT",
        "TRIG 2 OUT", "TRIG 3 OUT", "REF IN 10MHz 50Ω", "REF OUT 3.3V CMOS", "1PPS IN 50Ω",
        "TX OUT +20dBm", "RX IN +16dBm MAX", "DET A IN", "DET B IN", "TRIG0 OUT", "TRIG1 OUT", "TRIG2 OUT", "TRIG3 OUT",
@@ -59,7 +63,7 @@ OLD = {"IN3", "TX ANT", "RX ANT", "DET A", "DET B", "TRIG 0", "TRIG 1", "TRIG 2"
        "REF IN 10MHz +7..13dBm OR 3.3V", "+7..13dBm", "OR 3.3V", "1PPS IN", "2.5-5V", "OUT 5V"}
 
 SIZE, THICK, GAP, EDGE = 0.9, 0.15, 0.2, 0.6        # mm: text height, stroke, clearance, board-edge margin
-SIZES = {"J350": 0.75, "J1400": 0.75}    # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; since
+SIZES = {"J350": 0.75, "J1400": 0.75, "J1040": (0.65, 0.9), "J1050": (0.65, 0.9), "J1540": (0.65, 0.9), "J1550": (0.65, 0.9)}    # (until rev B the DC jack's was 0.8 mm, to fit a 6 x 4 mm patch; since
                                           # Prompt 63 0.75 mm, on end in a 2.7 mm strip beside the jack)
 
 
@@ -142,7 +146,8 @@ def place(board, pcbnew, outline, voids=()):
         if side == "B":
             t.SetMirrored(True)
         sz = SIZES.get(ref, SIZE)
-        t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(sz), pcbnew.FromMM(sz)))
+        sw, sh = sz if isinstance(sz, tuple) else (sz, sz)      # (width, height)
+        t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(sw), pcbnew.FromMM(sh)))
         t.SetTextThickness(pcbnew.FromMM(THICK))
         t.SetLineSpacing(1.0)
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
@@ -208,7 +213,10 @@ def place(board, pcbnew, outline, voids=()):
         d_own = gap(rect, a)
         d_next = min([gap(rect, q) for q in others] + [99.0])
         if d_own > 1.2 or d_next < d_own + 3.0:         # a label away from its connector, or near another, points to it
-            _leader(board, pcbnew, rect, a, silk)
+            drawn = _leader(board, pcbnew, rect, a, silk)
+            if not drawn and d_next < d_own + 0.6:      # too near for an arrow, and as near to another: whose is it? (IN4, IN5 until 2026-12-29)
+                raise SystemExit("jack_labels: %s's label (%s) stands %.2f mm from its own connector and %.2f mm from the next, without room for an arrow: give it "
+                                 "a place in AT" % (ref, " / ".join(lines), d_own, d_next))
         out.append((ref, round(x, 2), round(y, 2), ang, " / ".join(lines), round(float(cost), 2),
                     round(_overlap(rect, o_pads), 2), round(_overlap(rect, o_big), 2), round(rect[2] - rect[0], 1),
                     round(rect[3] - rect[1], 1)))
@@ -241,7 +249,7 @@ def _leader(board, pcbnew, c, a, layer):
     y1, y2 = span(c[1], c[3], a[1], a[3])
     L = math.hypot(x2 - x1, y2 - y1)
     if L < 0.8:
-        return
+        return False
     ux, uy = (x2 - x1) / L, (y2 - y1) / L
     x1, y1 = x1 + ux * 0.2, y1 + uy * 0.2               # off the label
     x2, y2 = x2 - ux * 0.3, y2 - uy * 0.3               # short of the connector's pads
@@ -259,6 +267,7 @@ def _leader(board, pcbnew, c, a, layer):
     for sgn in (1, -1):                                 # the head: two strokes 0.7 mm long at 25 degrees
         th = math.atan2(-uy, -ux) + sgn * math.radians(25)
         seg(x2, y2, x2 + 0.7 * math.cos(th), y2 + 0.7 * math.sin(th))
+    return True
 
 
 def remove_old(board, pcbnew):

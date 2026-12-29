@@ -15,12 +15,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from sexp import parse, kids, kid, val
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import arrays                                                           # noqa: E402  (the four resistor arrays, one resistor at a time)
 
 NET = os.path.join(ROOT, "hardware", "checks", "netlist.net")
 
 
 def load():
-    net = parse(open(NET, encoding="utf-8").read())[0]
+    net = parse(arrays.single(open(NET, encoding="utf-8").read()))[0]
     comps = {}
     for c in kids(net, "components")[0][1:]:
         if not isinstance(c, list):

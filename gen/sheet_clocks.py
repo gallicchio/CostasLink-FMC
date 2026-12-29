@@ -286,7 +286,8 @@ def say():
     a, b, c, y = 11 * G, 41 * G, 71 * G, 67 * G
     note(a, y, "For a clock better than the card's own: 10 or 25 MHz from a rubidium clock, a maser, a GPS receiver. U650 compares the jack with a level that software sets "
          "(REFIN_D): 0 V for a sine, the middle of the swing for logic.", cols=36)
-    warn(a, y + 16 * G, "-1 TO +2.5 V AT THE JACK\nMore than that U650 cannot compare. A sine of +10 dBm just fits; so does 3.3 V logic from a source of 50 ohm.", cols=36)
+    warn(a, y + 16 * G, "-2 TO +2.5 V AT THE JACK, NO MORE\nU650 compares what is above -1 V: a "
+         "sine of +10 dBm just fits, and so does 3.3 V logic from a source of 50 ohm. Keep the level (REFIN_D) within 1.5 V of the signal.", cols=36)
     why(b, y, "WHY A COMPARATOR, NOT A GATE\nA gate wants a tall signal and turns over where it likes. U650 turns over where the sine crosses zero, its steepest place. "
         "An edge that is late here is late in the carrier too.", cols=36)
     why(b, y + 16 * G, "WHY R650 IS 0 ohm\nThe other inputs halve the signal here. Twice the height crosses zero twice as fast, and the same noise moves the edge half as far.", cols=36)
@@ -300,12 +301,12 @@ def say():
     note(103 * G, 47 * G, "REF_SEL low: this one. High: REF IN.", cols=36)
     # where it goes
     note(129 * G, 57 * G, "REF_TX_SRC is what the radio sheet chose: TCXO, REF IN, VCXO, or the station clock's 125 MHz.", cols=35)
-    note(135 * G, 74.5 * G, "REF OUT has a choice of its own. Another card or an instrument can count from the same clock: 3.3 V, about 1.7 V into 50 ohm.", cols=28)
+    note(135 * G, 74.5 * G, "REF OUT has a choice of its own. Another card or an instrument can count from the same clock: 3.3 V, about 1.6 V into 50 ohm.", cols=28)
     # the clock for the FPGA
     a, b, c = 164 * G, 204 * G, 213 * G
     note(a, 25 * G, "U640, a CDCLVD1204: it copies one of two inputs to an LVDS pair, REF_CLK, for the clock pins of the FPGA (three more pairs are not used).\n- CLK_SEL low: the transmitter's "
          "reference.\n- CLK_SEL high: the VCXO, which follows the other station.", cols=46)
-    why(a, 41 * G, "WHY A GATE BEFORE EACH LONG LINE (U665, U615)\nAn oscillator's own edge takes 5 to 8 ns. On so slow an edge a few millivolts from a neighbour wire move the crossing, or make "
+    why(a, 41 * G, "WHY A GATE BEFORE THESE TWO LINES (U665, U615)\nAn oscillator's own edge may take 5 to 8 ns. On so slow an edge a few millivolts from a neighbour wire move the crossing, or make "
         "two of one. The gate's edge takes about 1 ns.", cols=46)
     why(b, 25 * G, "WHY LVDS\nTwo wires, 0.35 V between them. What disturbs both alike does not count, and it suits an FPGA bank of 1.8 V, which 3.3 V logic would harm.", cols=46)
     why(b, 37 * G, "WHY 124 ohm AND 68.1 ohm\n68.1 ohm ends the line in about its own resistance, so that nothing comes back. With 124 ohm at the start, 1.06 V are left of 3.3.", cols=46)
@@ -326,8 +327,8 @@ def say():
     sig(10.5 * G, 111 * G, "Q, the phase error", at=(19.2 * G, 124 * G), cols=14)
     why(11 * G, yb, "WHY 1.2 kohm AFTER EACH 100 nF\nThe VCXO adds up frequency into phase; the integrator adds up once more. Two such in a row swing for ever. The resistor lets quick changes, above "
         "1.3 kHz, straight through, and the loop settles.", cols=54)
-    why(62 * G, yb, "WHY 16 BITS (U620, a DAC8551)\nA step of 50 uV moves the carrier by some 20 Hz. With 12 bits it would jump by 370.", cols=44)
-    note(50 * G, 101 * G, "U638 empties the capacitor: with LOOP_HOLD_M high the integrator waits at 2.4 V.", cols=30)
+    why(62 * G, yb, "WHY 16 BITS (U620, a DAC8551)\nA step of 50 uV moves the carrier by some 23 Hz. With 12 bits it would jump by 370.", cols=44)
+    note(50 * G, 101 * G, "U638 empties the capacitor: with LOOP_HOLD_M high the integrator waits near 2.4 V. A program holds it so before it chooses this way.", cols=30)
     note(62 * G, 133 * G, "U630, an analog switch.\n- LOOP_SEL low: the DAC steers.\n- High: the integrator.", cols=32)
     note(73 * G, 143 * G, "REF_RX_SRC: the VCXO, or the station's 125 MHz when two stations take turns on one carrier.", cols=36)
     # the middle voltage

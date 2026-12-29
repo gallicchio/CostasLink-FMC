@@ -64,8 +64,8 @@ def draw(c):
         hs.append(channel(k, x0 + col * dx, y0 + row * dy))
     a = xy(hs[0][0], "A")
     yb = 53.34 + 3 * dy + 5.0
-    note(213.36, yb, "SN74AXC1T45, a translator for one line: from the FPGA bank's VADJ, 1.8 or 2.5 V, up to 3.3 V. The 10 kohm on both sides hold the line low "
-         "while the FPGA or the translator has no supply.", cols=66)
+    note(213.36, yb, "SN74AXC1T45, a translator for one line: from the FPGA bank's VADJ, 1.8 or 2.5 V, up to 3.3 V. 2.2 kohm before it is stronger than the "
+         "pull-up of an FPGA that is not loaded; 10 kohm behind it holds the line low while the translator has no supply.", cols=66)
     note(213.36 + 121.0, yb, "LMG1025, a gate driver. OUTH and OUTL joined push and pull. IN- high holds the output low whatever the FPGA does: OUT_INH for OUT0 to OUT3, "
-         "a line each for OUT4 and OUT5.", cols=66)
+         "a line each for OUT4 and OUT5. The lines OUT4_3V3 and OUT5_3V3 also carry the patterns for CLK OUT and PPS OUT (station sheet).", cols=66)
     sig(213.36 + 121.0 + 121.0, yb, "At the jack: 0 V, or 4.8 V into 50 ohm (5 V into an open end)", cols=34)

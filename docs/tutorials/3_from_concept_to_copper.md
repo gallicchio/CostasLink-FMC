@@ -43,14 +43,14 @@ that the models above it had passed:
 
 ![The model, what is made from it, the gates and the release](img/t3_03_pipeline.png)
 
-What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1109 parts and 674 nets, every
+What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1097 parts and 674 nets, every
 pin with its kind, its supply and its limits. The schematic is drawn from the model by a script and read back
 through KiCad pin by pin. The board is placed and routed by scripts, and its plotted copper is compared with the
 model's nets. The simulated board is the same netlist with a behavioural model in place of each chip, and the real
 gateware and bring-up program run against it.
 
 Because every pin has a kind and limits, rules can run on every pin of every net in every power state, with nothing
-to list by hand. There are 36 gates, each one script; together they take 17 minutes on a copy of the project, and
+to list by hand. There are 42 gates, each one script; together they take 8 minutes on a copy of the project, and
 one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md`](../GATES.md)).
 
 #### What the board is made of: eight sheets of copper

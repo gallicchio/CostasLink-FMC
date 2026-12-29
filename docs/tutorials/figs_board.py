@@ -363,7 +363,7 @@ def t3_03_pipeline():
                         evidence="design")
     fs.box(ax, 8, 31, 34, 24, None, None, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.4)
     fs.text(ax, 25, 48.5, "the model", size=fs.T_BODY, weight="bold")
-    fs.text(ax, 25, 43.0, "1109 parts, 674 nets", size=fs.T_SMALL)
+    fs.text(ax, 25, 43.0, "1097 parts, 674 nets", size=fs.T_SMALL)
     fs.text(ax, 25, 38.6, "every pin with its kind,", size=fs.T_MIN, color=fs.INK2)
     fs.text(ax, 25, 35.2, "supply and limits", size=fs.T_MIN, color=fs.INK2)
     outs = [(59.5, "schematic", "drawn by script, read back", "through KiCad, pin by pin"),
@@ -377,7 +377,7 @@ def t3_03_pipeline():
         fs.path(ax, [(42, 43), (49, 43), (49, yy + 7.25), (56, yy + 7.25)], color=fs.BLUE, lw=2.6)
     fs.box(ax, 112, 26, 40, 36, None, None, fc=fs.PANEL, ec=fs.PANEL_EDGE)
     fs.text(ax, 132, 56.5, "the gates", size=fs.T_BODY, weight="bold")
-    for i, t in enumerate(("36 gates, a script for each", "run on a copy of the project:", "17 minutes")):
+    for i, t in enumerate(("42 gates, a script for each", "run on a copy of the project:", "8 minutes")):
         fs.text(ax, 132, 50.0 - i * 4.6, t, size=fs.T_MIN, color=fs.INK2 if i else fs.INK)
     fs.text(ax, 132, 32.0, "one failure stops the release", size=fs.T_MIN, weight="bold")
     for yy, _, _, _ in outs:

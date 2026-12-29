@@ -18,7 +18,7 @@ def meaning(net):
     """(colour, words) of a connector's net: the words are for a reader who does not know the names."""
     n = net[:-2] if net[-2:] in ("_P", "_N") else net
     if n[:2] in ("IW", "QW"):
-        return MSG_IN, "%s above threshold %s?" % (n[0], n[2])
+        return MSG_IN, "%s %s threshold %s?" % (n[0], "below" if n[2] in "12" else "above", n[2])   # 1 and 2 watch the minus leg (INTERFACES.md)
     if n[:3] in ("TXI", "TXQ"):
         return MSG_OUT, "drives %s, pair %d of 4" % (n[2], int(n[3]) + 1)
     if n[:2] == "IN":
@@ -176,12 +176,12 @@ def draw(c):
     x1, x2 = 355.6, 464.82
     why(x1, 229.87, "WHY TWO GROUPS OF FAST LINES\nAn FPGA's pins stand in banks. A path right across a chip can cost 3.5 to 4 ns (measured on a Zynq), a third of the whole way from jack to jack. So "
         "what must be quick together stays together: the comparators and OUT0 to OUT3 on LA00 to LA16, IN0, IN1 and the transmit drive on LA17 to LA29. Each group is one bank of the FPGA (only "
-        "slot J4 of a ZCU102 spreads the second over three). Radio in to radio out goes from one to the other: they are neighbours, 0.1 to 0.4 ns apart.", cols=54)
+        "slot J4 of a ZCU102 spreads the second over three). Radio in to radio out goes from one to the other: on a ZCU102 they are neighbours, 0.1 to 0.4 ns apart.", cols=54)
     why(x1, 273.05, "WHY THE COMPARATORS IN THIS ORDER\nTheir nine pairs take nine places in a row along the connector, in the order in which the comparators stand on the board. No pair has "
         "to cross another.", cols=54)
     note(x1, 292.1, "JTAG GOES ROUND\nNo chip here has JTAG, so the way in (TDI) is joined to the way out (TDO). Otherwise the carrier's own chain of chips would end at this card.", cols=54)
     why(x2, 229.87, "WHY PAIRS\nEach fast line is two wires with opposite signals (LVDS). What disturbs both alike cancels, and the current only changes sides, so an edge leaves the "
         "supply in peace. A ground pin stands beside every pair for what returns that way.", cols=54)
     why(x2, 262.0, "WHY THE SMALL CONNECTOR\nIt fits the large slots too. The card uses all 60 signal pins that every slot has, LA00 to LA29.", cols=54)
-    why(x2, 281.0, "WHY IN4 TO IN6, OUT4 AND OUT5 STAND LAST\nLA30 to LA33 are not wired in the second slot of a ZCU102 (J4). There the card works without these jacks.", cols=54)
+    why(x2, 281.0, "WHY IN4 TO IN6, OUT4 AND OUT5 STAND LAST\nLA30 to LA33 are not wired in the second slot of a ZCU102 (J4). There the card works without these jacks, and without CLK OUT and PPS OUT, which are made of OUT4 and OUT5.", cols=54)
     warn(355.6, 325.12, "VADJ: 1.71 TO 2.62 V\nIt feeds the pins of the fast ADC and the FPGA's side of the translators, and wakes the comparators. All but the EEPROM and its bus runs from 12 V.", cols=48)

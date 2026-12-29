@@ -173,12 +173,12 @@ def main():
     st = build()
     print("gain, chip's pins behind 25 ohm to the arm: %.3f +- %.3f (sd); from the pins 402/222 = %.3f" % (st[0]["gain"].mean(), st[0]["gain"].std(), 402 / 222.))
     print("error sources on a leg, mV, one sd:", {k: round(v, 2) for k, v in res["contributions_mV"].items()})
-    # levels: the step on a leg at full level and at a peak of -42 dBm (1 km) and of -50.3 dBm (2.6 km) at the jack
+    # levels: the step on a leg at full level and at a peak of -42 dBm (800 m) and of -50.3 dBm (2.1 km) at the jack
     lv = json.load(open(os.path.join(HERE, "rx_levels.json")))
     for grid, edges in EDGES.items():
-        steps = {"full level": FULL[grid], "500 m (peak -36 dBm)": FULL[grid] * 10 ** ((-36 - lv["full_" + grid]["peak"]) / 20),
-                 "1 km (peak -42 dBm)": FULL[grid] * 10 ** ((-42 - lv["full_" + grid]["peak"]) / 20),
-                 "2.6 km (peak -50.3 dBm)": FULL[grid] * 10 ** ((-50.3 - lv["full_" + grid]["peak"]) / 20)}
+        steps = {"full level": FULL[grid], "400 m (peak -36 dBm)": FULL[grid] * 10 ** ((-36 - lv["full_" + grid]["peak"]) / 20),
+                 "800 m (peak -42 dBm)": FULL[grid] * 10 ** ((-42 - lv["full_" + grid]["peak"]) / 20),
+                 "2.1 km (peak -50.3 dBm)": FULL[grid] * 10 ** ((-50.3 - lv["full_" + grid]["peak"]) / 20)}
         for lname, S in steps.items():
             for axis, e in (("I", edges), ("Q", [x - 1 for x in edges])):
                 R = run(axis, e, S, st)

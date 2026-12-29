@@ -36,7 +36,7 @@ FILE_ID = "costaslink-fmc-revC-fru-1"
 # (output number, nominal, min, max in mV, ripple mV, min and max current in mA)
 LOADS = [(0, 1800, 1710, 2620, 0, 0, 100),           # P1 VADJ: the translators' A side, the ADC's output drivers
          (1, 3300, 3130, 3460, 0, 0, 0),             # P1 3P3V: not used (its pins are on the connector, unloaded)
-         (2, 12000, 11400, 12600, 0, 0, 1000)]       # P1 12P0V: 852 mA typical (docs/MODEL_CHECKS.md)
+         (2, 12000, 11400, 12600, 0, 0, 1000)]       # P1 12P0V: 1283 mA typical with everything on; the jack takes what is over 1000 (docs/MODEL_CHECKS.md)
 LA_SIGNALS = 68
 
 
@@ -138,12 +138,12 @@ def main():
         for ln in check(img):
             print(ln)
         return 0
-    serial = sys.argv[sys.argv.index("--serial") + 1] if "--serial" in sys.argv else "B-000"
+    serial = sys.argv[sys.argv.index("--serial") + 1] if "--serial" in sys.argv else "C-000"
     when = datetime.datetime.fromisoformat(sys.argv[sys.argv.index("--date") + 1]) if "--date" in sys.argv \
         else datetime.datetime(2026, 12, 1)
     img = image(serial, when)
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "CostasLink-FMC_fru.bin" if serial == "B-000" else "CostasLink-FMC_fru_%s.bin" % serial)
+    path = os.path.join(OUT, "CostasLink-FMC_fru.bin" if serial == "C-000" else "CostasLink-FMC_fru_%s.bin" % serial)
     open(path, "wb").write(img)
     lines = check(img)
     dump = ["%04x  %s" % (i, " ".join("%02x" % b for b in img[i:i + 16])) for i in range(0, len(img), 16)]

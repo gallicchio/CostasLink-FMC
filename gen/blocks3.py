@@ -78,7 +78,7 @@ def station_clock(c):
     c.two("R1507", R("200k"), "3V3_ST", "ST_BUS_EN")               # the sheet's bias: VREF2 and EN joined, over 200 kohm
     c.two("C1507", C("100p"), "ST_BUS_EN", "GND")
     c.two("C1508", C("100n"), "VADJ", "GND")
-    c.two("R1510", R("100R"), "ST_SCL", "ST_SCL_A")                # slows the FPGA's edge beside the ADC's clock pin
+    c.two("R1510", R("100R"), "ST_SCL", "ST_SCL_A")                # at the oscillator: damps the ringing at the line's far end
     c.two("R1511", R("2k2"), "3V3_ST", "ST_SCL_B")
     c.two("R1512", R("2k2"), "3V3_ST", "ST_SDA_B")
     c.two("R1513", R("33R"), "ST_SCL_B", "SI_SCL")

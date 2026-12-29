@@ -69,6 +69,8 @@ FAR = {
     r"^C351$": "rev C's 47 uF against ringing at the DC jack: the first free place for its 9.5 x 7 mm is on the tongue; its own "
                "0.3 ohm does the damping (docs/REVC_PLAN.md section 7)",
     r"^R1632$": "the 330 ohm that lets the CLK and PPS jacks into IN4 stands at IN4, so that the input's line has no branch",
+    r"^TH123[345]$": "a thermistor stands at the part it measures (NEAR, below), and its slow line runs to the ADC",
+    r"^R795$": "the pull-up of the line that holds four output drivers off: at one of them, where their own 5 V is, not at the inverter that pulls it down",
     r"^R404$": "rev C: LOOP_HOLD's pull-down, 4.7 kohm at the loop's switch: a level",
     r"^R660$": "a select line's 100 kohm to ground: a level",
     r"^R611$": "the 33 ohm of the receive reference: rev C's multiplexer U1607 found its first free place 10 mm from it, 0.06 ns of line "
@@ -77,6 +79,10 @@ FAR = {
 }
 
 
+# parts whose place is the point of them: ref -> (the part they must stand at, mm from centre to centre). On 2026-12-29 the three thermistors "at the power
+# amplifier, the demodulator, the oscillators" were found side by side at the ADC, 20 to 40 mm away: LIMIT had put them there, and this file had passed them.
+# And the 51 ohm that ends the transmit detector's line stood 13 mm from it
+NEAR = {"TH1233": ("U770", 4.0), "TH1234": ("U850", 4.0), "TH1235": ("Y610", 4.0)}
 # a static level only: ref (or a pattern) -> why. Limit STATIC_MM.
 STATIC_MM = 10.0
 STATIC = {
@@ -221,6 +227,10 @@ def main():
         if span > LIMIT["node"] and not why:
             rows.append(dict(ref="/".join(sorted({r for _, r in pp})[:4]), value="", kind="node", mm=round(span, 2),
                              pin="(no chip pin)", net=n, limit=LIMIT["node"], far_on_purpose=None, static_level=None))
+    for r, (u, lim) in NEAR.items():                    # a part whose place is the point of it
+        a, z = (board.FindFootprintByReference(x).GetPosition() for x in (r, u))
+        rows.append(dict(ref=r, value=P[r]["value"], kind="at its part", mm=round(pcbnew.ToMM((a - z).EuclideanNorm()), 2), pin=u, net="", limit=lim, far_on_purpose=None,
+                         static_level=None))
     # every other part the placer placed by its home pin (placement.json, written beside each trial board)
     # (beside a trial's board; for the shipped board, the copy tools/final_checks.py makes in build/ of the placement
     # of the trial it ships: only the homes are read from it, the places are the board's)

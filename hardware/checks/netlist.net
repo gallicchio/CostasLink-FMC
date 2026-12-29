@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T10:38:24")
+		(date "2026-12-29T12:55:19")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -64,7 +64,7 @@
 				(source "rx.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_rx.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_rx.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -112,7 +112,7 @@
 				(source "fmc.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_fmc.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_fmc.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -160,7 +160,7 @@
 				(source "tx.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_tx.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_tx.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -208,7 +208,7 @@
 				(source "clocks.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_clocks.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_clocks.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -256,7 +256,7 @@
 				(source "radio.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_radio.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_radio.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -304,7 +304,7 @@
 				(source "station.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_station.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_station.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -352,7 +352,7 @@
 				(source "adc.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_adc.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_adc.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -400,7 +400,7 @@
 				(source "dac.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_dac.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_dac.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -448,7 +448,7 @@
 				(source "inputs.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_inputs.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_inputs.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -496,7 +496,7 @@
 				(source "outputs.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_outputs.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_outputs.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -544,7 +544,7 @@
 				(source "hk.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_hk.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_hk.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -592,7 +592,7 @@
 				(source "io.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_io.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_io.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -640,7 +640,7 @@
 				(source "power.kicad_sch")
 				(comment
 					(number "1")
-					(value "Drawn by gen/sheet_power.py from the model (gen/blocks.py): a view, not the source")
+					(value "Drawn by gen/sheet_power.py from the model (gen/blocks*.py): a view, not the source")
 				)
 				(comment
 					(number "2")
@@ -9746,8 +9746,8 @@
 				(names "/the FMC connector and the identity EEPROM/")
 				(tstamps "/b77421ac-6178-4aeb-cf96-329ecd9fec7e/")
 			)
-			(tstamps "b176c5e8-715f-407b-dab1-3db7ba029e12" "d7e99bca-439f-e68d-cb10-802df04588ab"
-				"d8d773af-b630-c1cf-56d2-46e759184348" "70710b96-35d7-a480-bdd5-1096d08f4134"
+			(tstamps "b176c5e8-715f-407b-dab1-3db7ba029e12" "d8d773af-b630-c1cf-56d2-46e759184348"
+				"d7e99bca-439f-e68d-cb10-802df04588ab" "70710b96-35d7-a480-bdd5-1096d08f4134"
 			)
 			(units
 				(unit
@@ -10524,7 +10524,7 @@
 		)
 		(comp
 			(ref "R106")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -14175,438 +14175,6 @@
 			)
 		)
 		(comp
-			(ref "R700")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "d161943d-6e74-abea-993c-b4e1692c2a8d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R701")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "cacef79b-7042-2d50-a87c-27da4b368440")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R702")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "9101a187-f920-4ddd-0b60-ad78ee7c941f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R703")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "3f02f6c6-ebb1-68e3-9e2f-9256c02844b8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R704")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "e9a3c872-06b6-9ac6-632b-323466d91e73")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R705")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "6f50140b-7c84-e585-7be5-01e6a8b607b1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R706")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "ae095a33-9a66-7eee-4a82-fdae9da2e30a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R707")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "be8cb9fa-4b90-cfe4-1f11-a99c70fdffc3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "R708")
 			(value "174R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
@@ -14916,438 +14484,6 @@
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
 			(tstamps "3e018630-d253-be81-d5cc-5f5a6ac57c47")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R720")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "b044aee7-9f9e-3362-7154-5adaae5131ce")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R721")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "fd37a13a-8c8f-5165-eb4b-62eaba73614d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R722")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "b05dd907-1d0e-1de0-ef29-c9d7cf3e6312")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R723")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "e77b73cf-53f5-063d-316e-c4ed3af5cc3e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R724")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "307e9f2d-dc02-93ae-21af-3af5b12b9cbf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R725")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "0998f1e2-8192-ac4a-dbc8-f4b091bb4b1e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R726")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "4aa47670-fd45-9a2a-6fab-b4ff58e82084")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R727")
-			(value "68R1")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "CostasLink-FMC")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "the transmitter: FPGA to antenna")
-			)
-			(property
-				(name "Sheetfile")
-				(value "tx.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/the transmitter: FPGA to antenna/")
-				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
-			)
-			(tstamps "b4245860-6496-02f6-db00-d3f07e44e8dc")
 			(units
 				(unit
 					(name "A")
@@ -16599,6 +15735,354 @@
 						)
 						(pin
 							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN700")
+			(value "68R x4")
+			(footprint "Resistor_SMD:R_Array_Convex_4x0402")
+			(fields
+				(field
+					(name "LCSC") "C728752")
+				(field
+					(name "Footprint") "Resistor_SMD:R_Array_Convex_4x0402")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R_Array_4")
+				(description "four resistors of 68 ohm in one package, 0402 x 4")
+			)
+			(property
+				(name "LCSC")
+				(value "C728752")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "e9a3c872-06b6-9ac6-632b-323466d91e73" "be8cb9fa-4b90-cfe4-1f11-a99c70fdffc3"
+				"ae095a33-9a66-7eee-4a82-fdae9da2e30a" "6f50140b-7c84-e585-7be5-01e6a8b607b1"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN701")
+			(value "68R x4")
+			(footprint "Resistor_SMD:R_Array_Convex_4x0402")
+			(fields
+				(field
+					(name "LCSC") "C728752")
+				(field
+					(name "Footprint") "Resistor_SMD:R_Array_Convex_4x0402")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R_Array_4")
+				(description "four resistors of 68 ohm in one package, 0402 x 4")
+			)
+			(property
+				(name "LCSC")
+				(value "C728752")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "d161943d-6e74-abea-993c-b4e1692c2a8d" "cacef79b-7042-2d50-a87c-27da4b368440"
+				"9101a187-f920-4ddd-0b60-ad78ee7c941f" "3f02f6c6-ebb1-68e3-9e2f-9256c02844b8"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN720")
+			(value "68R x4")
+			(footprint "Resistor_SMD:R_Array_Convex_4x0402")
+			(fields
+				(field
+					(name "LCSC") "C728752")
+				(field
+					(name "Footprint") "Resistor_SMD:R_Array_Convex_4x0402")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R_Array_4")
+				(description "four resistors of 68 ohm in one package, 0402 x 4")
+			)
+			(property
+				(name "LCSC")
+				(value "C728752")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "b4245860-6496-02f6-db00-d3f07e44e8dc" "307e9f2d-dc02-93ae-21af-3af5b12b9cbf"
+				"4aa47670-fd45-9a2a-6fab-b4ff58e82084" "0998f1e2-8192-ac4a-dbc8-f4b091bb4b1e"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN721")
+			(value "68R x4")
+			(footprint "Resistor_SMD:R_Array_Convex_4x0402")
+			(fields
+				(field
+					(name "LCSC") "C728752")
+				(field
+					(name "Footprint") "Resistor_SMD:R_Array_Convex_4x0402")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R_Array_4")
+				(description "four resistors of 68 ohm in one package, 0402 x 4")
+			)
+			(property
+				(name "LCSC")
+				(value "C728752")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "fd37a13a-8c8f-5165-eb4b-62eaba73614d" "e77b73cf-53f5-063d-316e-c4ed3af5cc3e"
+				"b05dd907-1d0e-1de0-ef29-c9d7cf3e6312" "b044aee7-9f9e-3362-7154-5adaae5131ce"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
 						)
 					)
 				)
@@ -45575,7 +45059,7 @@
 				(names "/the single-threshold inputs/")
 				(tstamps "/18d01d53-5cc1-20ce-df4a-dabdf7fccfa9/")
 			)
-			(tstamps "c0da9de2-b240-7b9e-ddf8-38d3ea86fc1a" "b01ed856-58e4-d878-be56-95a8bdd9ced0"
+			(tstamps "b01ed856-58e4-d878-be56-95a8bdd9ced0" "c0da9de2-b240-7b9e-ddf8-38d3ea86fc1a"
 				"46683246-32d6-3000-4f47-1966237c4c79"
 			)
 			(units
@@ -47776,7 +47260,7 @@
 		)
 		(comp
 			(ref "R1100")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -47938,7 +47422,7 @@
 		)
 		(comp
 			(ref "R1110")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -48100,7 +47584,7 @@
 		)
 		(comp
 			(ref "R1120")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -48262,7 +47746,7 @@
 		)
 		(comp
 			(ref "R1130")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -48424,7 +47908,7 @@
 		)
 		(comp
 			(ref "R1140")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -48586,7 +48070,7 @@
 		)
 		(comp
 			(ref "R1150")
-			(value "10k")
+			(value "2k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -69030,6 +68514,67 @@
 		)
 		(libpart
 			(lib "CostasLink-FMC")
+			(part "R_Array_4")
+			(description "four resistors of 68 ohm in one package, 0402 x 4")
+			(fields
+				(field
+					(name "Reference") "RN")
+				(field
+					(name "Value") "68R x4")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "four resistors of 68 ohm in one package, 0402 x 4")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "CostasLink-FMC")
 			(part "SKY13370-374LF")
 			(description "Transcription a. Pin table from Table 1, checked against figure 2 (pinout) in th")
 			(fields
@@ -73952,6 +73497,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R795")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1101")
 				(pin "3")
 				(pinfunction "VDD_3")
@@ -74159,11 +73709,6 @@
 			)
 			(node
 				(ref "R233")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R795")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -92053,8 +91598,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R701")
-				(pin "1")
+				(ref "RN701")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
@@ -92069,8 +91614,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R700")
-				(pin "1")
+				(ref "RN701")
+				(pin "3")
 				(pintype "passive")
 			)
 		)
@@ -92085,8 +91630,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R703")
-				(pin "1")
+				(ref "RN701")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
@@ -92101,7 +91646,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R702")
+				(ref "RN701")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -92117,8 +91662,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R705")
-				(pin "1")
+				(ref "RN700")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
@@ -92133,8 +91678,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R704")
-				(pin "1")
+				(ref "RN700")
+				(pin "3")
 				(pintype "passive")
 			)
 		)
@@ -92149,8 +91694,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R707")
-				(pin "1")
+				(ref "RN700")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
@@ -92165,7 +91710,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R706")
+				(ref "RN700")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -92175,28 +91720,28 @@
 			(name "TXI_JN")
 			(class "Default")
 			(node
-				(ref "R701")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R703")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R705")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R707")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R710")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN700")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN700")
+				(pin "7")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN701")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN701")
+				(pin "7")
 				(pintype "passive")
 			)
 		)
@@ -92205,28 +91750,28 @@
 			(name "TXI_JP")
 			(class "Default")
 			(node
-				(ref "R700")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R702")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R704")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R706")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R708")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN700")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN700")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN701")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN701")
+				(pin "8")
 				(pintype "passive")
 			)
 		)
@@ -92275,8 +91820,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R721")
-				(pin "1")
+				(ref "RN721")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
@@ -92291,8 +91836,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R720")
-				(pin "1")
+				(ref "RN721")
+				(pin "3")
 				(pintype "passive")
 			)
 		)
@@ -92307,8 +91852,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R723")
-				(pin "1")
+				(ref "RN721")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
@@ -92323,7 +91868,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R722")
+				(ref "RN721")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -92339,8 +91884,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R725")
-				(pin "1")
+				(ref "RN720")
+				(pin "4")
 				(pintype "passive")
 			)
 		)
@@ -92355,8 +91900,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R724")
-				(pin "1")
+				(ref "RN720")
+				(pin "3")
 				(pintype "passive")
 			)
 		)
@@ -92371,8 +91916,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R727")
-				(pin "1")
+				(ref "RN720")
+				(pin "2")
 				(pintype "passive")
 			)
 		)
@@ -92387,7 +91932,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R726")
+				(ref "RN720")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -92397,28 +91942,28 @@
 			(name "TXQ_JN")
 			(class "Default")
 			(node
-				(ref "R721")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R723")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R725")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R727")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R730")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN720")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN720")
+				(pin "7")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN721")
+				(pin "5")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN721")
+				(pin "7")
 				(pintype "passive")
 			)
 		)
@@ -92427,28 +91972,28 @@
 			(name "TXQ_JP")
 			(class "Default")
 			(node
-				(ref "R720")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R722")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R724")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R726")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R728")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN720")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN720")
+				(pin "8")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN721")
+				(pin "6")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN721")
+				(pin "8")
 				(pintype "passive")
 			)
 		)

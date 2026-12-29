@@ -208,18 +208,6 @@
 		)
 		(uuid "f5c845ff-1cb4-22c8-d50b-9f40ac9432cf")
 	)
-	(text "select"
-		(exclude_from_sim no)
-		(at 525.78 438.15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "001e6ff1-f9f5-390f-a6f3-87bf52999367")
-	)
 	(text "page 8"
 		(exclude_from_sim no)
 		(at 408.94 205.74 0)
@@ -489,6 +477,18 @@
 		)
 		(uuid "1a39635e-bd06-2995-c08d-32ce05e0f63f")
 	)
+	(text "PPS"
+		(exclude_from_sim no)
+		(at 678.18 300.99 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1bf76167-072e-0610-9b6a-ca6c81dab663")
+	)
 	(text "0 to 32 dB"
 		(exclude_from_sim no)
 		(at 201.93 111.76 0)
@@ -533,29 +533,6 @@
 			(justify left bottom)
 		)
 		(uuid "2784eeda-4066-589e-8f16-ab6763ba79cd")
-	)
-	(text "the clean outputs'"
-		(exclude_from_sim no)
-		(at 678.18 298.45 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "2826cdbe-bb0c-5b44-261a-344b4e5bc248")
-	)
-	(text "+20 dB"
-		(exclude_from_sim no)
-		(at 156.21 111.76 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "2913fc01-c75f-e908-c308-0d5994442069")
 	)
 	(text "thresholds"
 		(exclude_from_sim no)
@@ -602,6 +579,18 @@
 			(justify left bottom)
 		)
 		(uuid "2da1e039-57ad-6ee3-6845-8237ded8406f")
+	)
+	(text "self-test, mute, enable"
+		(exclude_from_sim no)
+		(at 210.82 299.72 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3071a22b-8837-1837-b179-ae7fe0b81b6f")
 	)
 	(text "slow lines"
 		(exclude_from_sim no)
@@ -730,17 +719,6 @@
 		)
 		(uuid "40ed78d6-5f0c-104e-02f1-26296078b762")
 	)
-	(text "+20 dB"
-		(exclude_from_sim no)
-		(at 204.47 361.95 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "44a6d0c4-b0d1-3c83-e165-f756b2500b45")
-	)
 	(text "STATION CLOCK"
 		(exclude_from_sim no)
 		(at 647.7 209.55 0)
@@ -811,18 +789,6 @@
 			(justify left bottom)
 		)
 		(uuid "49cd6b03-7861-8073-879f-e4f0a3422a0b")
-	)
-	(text "monitors"
-		(exclude_from_sim no)
-		(at 678.18 300.99 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "49d2aa0f-ba90-0454-ad35-89b5b5a8fe26")
 	)
 	(text "amplifiers"
 		(exclude_from_sim no)
@@ -1045,17 +1011,6 @@
 		)
 		(uuid "68d806b3-f583-83f3-2627-2abcab94eedb")
 	)
-	(text "x 2"
-		(exclude_from_sim no)
-		(at 353.06 111.76 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "6f38e22e-cc81-9c74-8316-5e1d8a964cbb")
-	)
 	(text "choices and checks, housekeeping"
 		(exclude_from_sim no)
 		(at 250.19 223.52 0)
@@ -1162,6 +1117,17 @@
 		)
 		(uuid "81bb7a1f-632c-5f66-9d22-e629054d01ea")
 	)
+	(text "+21 dB"
+		(exclude_from_sim no)
+		(at 156.21 111.76 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "82dd04a5-aa49-33b1-d95b-406c114fd2a4")
+	)
 	(text "currents, the PA's switch"
 		(exclude_from_sim no)
 		(at 180.34 438.15 0)
@@ -1265,6 +1231,18 @@
 			(justify left bottom)
 		)
 		(uuid "8ead4233-bc53-c997-f3a7-113d50c54e40")
+	)
+	(text "25 MHz, middle level"
+		(exclude_from_sim no)
+		(at 309.88 162.56 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "904f3f75-7689-07eb-2a01-ecfc1bf09523")
 	)
 	(text "HOUSEKEEPING"
 		(exclude_from_sim no)
@@ -1500,6 +1478,17 @@
 		)
 		(uuid "af23b516-d032-d70f-0103-d6b39a9fdf52")
 	)
+	(text "+21 dB"
+		(exclude_from_sim no)
+		(at 204.47 361.95 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "afc2f03f-5bac-8e59-1ea9-f86f4ed3b42e")
+	)
 	(text "slow lines"
 		(exclude_from_sim no)
 		(at 44.45 337.82 0)
@@ -1546,6 +1535,18 @@
 		)
 		(uuid "b399769b-fbae-47db-cf28-e6b6b499354a")
 	)
+	(text "the patterns for CLK and"
+		(exclude_from_sim no)
+		(at 678.18 298.45 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4a94b5d-062b-7967-e400-40658ab136df")
+	)
 	(text "choices and checks"
 		(exclude_from_sim no)
 		(at 727.71 96.52 0)
@@ -1590,18 +1591,6 @@
 			(justify left bottom)
 		)
 		(uuid "bb19b967-aaca-d537-c07d-7019bae8fb3f")
-	)
-	(text "self-test, mute"
-		(exclude_from_sim no)
-		(at 210.82 299.72 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "bc971275-ac94-2b41-4080-cfe852b50acd")
 	)
 	(text "triggers out, power"
 		(exclude_from_sim no)
@@ -1743,6 +1732,17 @@
 			(justify left bottom)
 		)
 		(uuid "d01508e0-29db-6861-19da-b25bc9e4dc73")
+	)
+	(text "x 1.8"
+		(exclude_from_sim no)
+		(at 351.79 111.76 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d46434a4-3926-8205-676f-ba9d73fec1cf")
 	)
 	(text "the transmitter"
 		(exclude_from_sim no)
@@ -1942,18 +1942,6 @@
 		)
 		(uuid "ec27228f-b1fe-5763-44e4-050b5650b139")
 	)
-	(text "25 MHz"
-		(exclude_from_sim no)
-		(at 309.88 162.56 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-				(italic yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ef0df8e5-8b86-d778-2ad9-a20bae67a497")
-	)
 	(text "amplifier"
 		(exclude_from_sim no)
 		(at 156.21 361.95 0)
@@ -2010,6 +1998,18 @@
 			(justify left bottom)
 		)
 		(uuid "f36b5480-0ecc-8d66-cfd7-03a9c0bb68ff")
+	)
+	(text "selects, answer"
+		(exclude_from_sim no)
+		(at 525.78 438.15 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f378440e-00fc-8e52-2e5a-64b5f60f90aa")
 	)
 	(text "station clock"
 		(exclude_from_sim no)
@@ -2079,7 +2079,7 @@
 		)
 		(uuid "fc7cebb4-96fc-aa3d-99b7-3334ef279c47")
 	)
-	(text_box "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and\nlight runs 30 m in that time. Here nine comparators give the message itself, the FPGA\nlooks it up in a table, and resistors make the reply. That takes 12 ns: light runs 3.6\nm."
+	(text_box "WHY NO CLOCK ON THE WAY\nA fast converter and a clocked FPGA need some hundred nanoseconds for an answer, and\nlight runs 30 m in that time. Here nine comparators give the message itself, the FPGA\nlooks it up in a table, and resistors make the reply. That takes 12 ns, in which light\nruns 3.6 m."
 		(exclude_from_sim no)
 		(at 513.08 20.32 0)
 		(size 167.64 21.59)

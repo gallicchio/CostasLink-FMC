@@ -50,8 +50,8 @@ priority arrangement, its figure 8-10):
 * **66 uF on the bus**, charged at 13 mA through the eFuses' slew limit. A changeover from jack to carrier takes about 90 us, **and it restarts the radio** (worked out by hand from the data sheets, 2026-12-29; until then this line said
   "sags under a volt"). U350 lets go only when the falling jack has brought the bus to about 9.1 V, the converters stop at 8.9 V, and 90 us of 15 W take another few volts from 66 uF. Nothing is harmed, but every register is to be set again: do not pull the
   jack's plug in a run, and run the set-up again after it.
-* **Because the bus can be anything up to 15 V from the jack, the mast feed's switch is the unclamped TPS259570**,
-  not the TPS259540 read for it, whose input must stay under its 13.3 V clamp. Its rows are still to read.
+* **Because the bus can be anything up to 15 V from the jack, the mast feed's switch is the unclamped TPS259470A**,
+  not the TPS259540 looked at first, whose input must stay under its 13.3 V clamp.
 * **To draw**: the TPS259470's footprint (TI's RPW0010A, ten pads on an uneven pitch). KiCad has none.
 
 **1.2 Two buck converters, then an LDO for each rail.** One to 5.5 V for the 5 V rails (receive, transmit,
@@ -64,7 +64,7 @@ currents is section 10.
 supply through LDOs. A buck's fundamental and harmonics (hundreds of kilohertz to tens of megahertz) are inside the
 arms' 0 to 250 MHz, where the comparators decide on millivolts. So:
 
-* the converters switch at 1.66 MHz (2.1 until 2026-12-29), where a ferrite and a capacitor take 40 to 60 dB and the loop (3 kHz) does
+* the converters switch at 1.66 MHz (2.1 until 2026-12-29), where a ferrite and a capacitor take 35 to 65 dB and the loop (3 kHz) does
   not see them;
 * **the converter is the TPS62933F, not the plain TPS62933** the survey chose. The plain part drops into a
   pulse-skipping mode whenever its inductor's peak current would fall under about 0.75 A, and each of these two
@@ -115,8 +115,8 @@ reaches a chip. This closes rev A's fault of serial words written into unpowered
   sets the DACs' gain, or reads their alarm and clears it (docs/BRINGUP.md).
 
 **2.4 Outputs that act on the world rest off.** The transmit enable and the four trigger lines have pull-downs on
-the module's side that beat any pull-up an unconfigured FPGA applies; the trigger drivers and the PA also need the
-transmit enable. The model checks the resting level of each as a resistor network (`must_rest_low`).
+the module's side that beat any pull-up an unconfigured FPGA applies; the trigger drivers and the PA also need a
+bit that only software sets (OUT_EN, PA_EN). The pull-downs are 2.2 k (10 k until 2026-12-29, too weak: 19.28). The model checks the resting level of each as a resistor network (`must_rest_low`).
 
 ## 3. The serial bus and its selects
 
@@ -227,8 +227,8 @@ the table whatever they are set to. The program sets them to 0.5 V, which leaves
 modulator's output, 8 dB under its compression (est, from its data sheet's -1.36 dBm at 1 V peak to peak).
 
 **6.4 The gain after the modulator**: a step attenuator (the same PE43711 as the receiver's, which powers up at its
-greatest attenuation), the PMA3-83LN+ as driver (20 dB), the PMA3-83MP+ (18 dB). +20 dBm at the jack needs about
-13 dB set on the attenuator, and transmit power becomes a setting in 0.25 dB steps.
+greatest attenuation), the PMA3-83LN+ as driver (21 dB), the PMA3-83MP+ (19 dB). +20 dBm at the jack needs about
+11 dB set on the attenuator with 1.8 V banks, 12.5 dB with 2.5 V, and transmit power becomes a setting in 0.25 dB steps.
 
 **6.5 What is known from the maker's guides, what is not, and the fallbacks on the same copper**
 (`docs/research/PART_QUESTIONS_2.md` section 1).
@@ -238,7 +238,7 @@ greatest attenuation), the PMA3-83LN+ as driver (20 dB), the PMA3-83MP+ (18 dB).
   p. 132). A current source across its own 100 ohm is the model's source of about 86 ohm between the legs. For the
   7 series the guide does not say, and the IBIS model is the only evidence.
 * Because every pair is the same linear source, the five levels are equally spaced whatever that resistance is;
-  what could differ on a real FPGA is the size of a level, and the transmit attenuator has 13 dB in hand for that.
+  what could differ on a real FPGA is the size of a level, and the transmit attenuator has 11 dB in hand for that (12.5 with 2.5 V banks).
 * Nothing in the data sheets or guides speaks of several LVDS outputs joined, or of a common-mode load: "not
   stated". An LVDS output's swing is specified only into 100 ohm across the pair (247 to 454 mV on UltraScale+,
   to 600 mV on the 7 series). The first measurement on a carrier is five voltages with a meter.
@@ -270,7 +270,7 @@ between them, on the back with no via, into four 68 ohm resistor arrays; 17.5, 1
 The FPGA's driver is then the line's source termination, as its maker intends, and what is left is the driver's own
 mismatch: 10 % for 2 ns with a 40 ohm leg, none with the 50 ohm UG571 implies (6.5). A 100 ohm resistor across each
 pair at the modulator would remove that too and put every driver on its specified load, at the cost of half the level
-(5 of the transmit attenuator's 13 dB in hand) and eight parts where there is no room: not fitted, and the first
+(5 of the transmit attenuator's 11 dB in hand) and eight parts where there is no room: not fitted, and the first
 thing to try if the measured steps overshoot. The legs and the network are alike and linear, so one pair switching
 alone has the same shape as four.
 
@@ -301,7 +301,7 @@ arms' amplifier; it no longer chooses the comparator.
 
 ## 8. The single-threshold inputs (D+2, Prompt 83; rev B had two detector inputs with two thresholds each)
 
-Seven inputs (IN0 to IN6) and REF IN share one circuit, `front_end` in `gen/blocks2.py`. The pulses may be positive
+Six inputs (IN0 to IN2, IN4 to IN6; rev B had a seventh, IN3) and REF IN share one circuit, `front_end` in `gen/blocks2.py`. The pulses may be positive
 (TTL, an APD module's output, a 1 pps) or negative (NIM: 0 to -0.8 V into 50 ohm). The inputs are DC coupled and
 put no voltage on the cable.
 
@@ -365,8 +365,8 @@ Six outputs, OUT0 to OUT5.
 * **Each output:** the FPGA's line (VADJ), an SN74AXC1T45 up to 3.3 V, then an LMG1025 (7 A; edges of 0.65 ns up and 0.85 ns down into 220 pF, shortest pulse 1.25 ns) on 5 V
   with its two outputs joined, 2 ohm, and the jack.
   * About 4.8 V into a 50 ohm load at the end of the cable, 5 V into an open.
-  * 10 k on each side of the translator holds the line low while the FPGA or the translator is unpowered.
-  * The driver's IN- is TX_INH: while the transmitter is inhibited, every output is held low.
+  * 2.2 k before the translator and 10 k behind it hold the line low while the FPGA is not loaded or the translator has no supply.
+  * The driver's IN- is OUT_INH for OUT0 to OUT3 (high until software sets OUT_EN on the expander) and a line each for OUT4 and OUT5: the outputs do not hang on the transmitter.
 * **Their own regulator**, 5V0_OUT: a TPS7A94 (U1160, 4.98 V) behind its own ferrite from the 5.5 V bus.
   * An output held high into 50 ohm draws 96 mA, so six draw 0.58 A.
   * Rev B's four shared 5V0_A with the arms and the DACs, whose noise matters.
@@ -406,7 +406,7 @@ from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. 
   it; the model's headroom rule holds it.
 * Its quiescent current is 15 mA (41 mA at 1 A), which the tree counts.
 
-**10.2 Rev C draws 1.27 A from 12 V with everything on: 15.3 W** by typical figures (`docs/MODEL_CHECKS.md`, 1273 mA; 1.56 A
+**10.2 Rev C draws 1.28 A from 12 V with everything on: 15.4 W** by typical figures (`docs/MODEL_CHECKS.md`, 1283 mA; 1.56 A
 with every part at its maximum), and about 1.0 A as the radio alone. About 14 W is dissipated on the board. **It runs from 12 V at its
 DC jack when fully used**, with a fan across it at 2 m/s or more, or along it at 3 m/s or more. The rest of this section is rev B's:
 0.97 A and 11.7 W (974 mA, D+2;
@@ -520,7 +520,7 @@ synthesizers apart and under cans (row 57); the second output is not taken acros
   an open-drain inverter of the transmit enable pulled up to 5 V, holds the modulator's DSOP and every driver's IN-.
 * **Housekeeping**: two TCA6408A behind a TCA4307 hot-swap buffer (their sheet asks for VCCP before VCCI, which the
   carrier's auxiliary rail would break); 16 telemetry channels on an ADS7953 (the VCXO's control, both log detectors,
-  six rails, the four eFuses' currents, three thermistors); four LEDs, all off from one bit.
+  six rails, the four eFuses' currents, three thermistors); four LEDs, three off from one bit and LINK from its own.
 * **Mast feeds**: a TPS259470A from the jack's supply for each antenna, 0.5 A, enabled from software, off at rest.
 
 ## The LO pairs' polarity (2026-11-26)
@@ -544,14 +544,14 @@ short as the room allows; this table is the whole of each.
 | jack | label | carries | the limit, and where it comes from |
 |---|---|---|---|
 | J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 1.5 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
-| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 1.5 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
+| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 1.5 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -57 dBm (3 x 3 grid; -53 for the 5 x 5) to -3 dBm, the top with the attenuator up (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
 | J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+2.5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +2.5 V at the jack.** Since rev C the comparator has the jack's whole voltage (R650 is 0 ohm), so -1.0 to +2.6 V is the range it is specified for, 2.8 V either way its absolute maximum, and 5 V would push 18 mA through the clamp (until 2026-12-29 this row and the silkscreen said +5 V, rev B's figure). A GPSDO's sine (threshold near 0 V, 50 ohm) from about -10 to +10 dBm; +13 dBm reaches -1.4 V, harmless but outside the specified range: 3 dB before the jack. Or a 3.3 V logic square from 50 ohm (threshold at the middle of its swing). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
-| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
+| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS, about 1.6 V into 50 ohm; REF IN, the TCXO, the VCXO or the station clock's 125 MHz, as selected |
 | J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). A supply of up to 24 V only leaves it off. **Not 28 V**: that is the eFuse's absolute maximum, and a plug pushed on to a live supply overshoots (C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
-| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1273 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
+| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1283 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
@@ -2549,7 +2549,7 @@ each against this board. What it changed, each with a check that failed first. E
 
 - **The two converters' coils saturated at 2.5 A**, under the chip's own limit of 4.2 to 5.8 A: in an overload nothing would have slowed the current. L320 and
   L330 are SLO0420T4R7MTT now, the same size and land, 6.3 A (`tools/coil_limit.py`).
-- **The serial clock could be counted twice.** SCLK runs 283 mm in a tree to nine chips from an SN74AXC8T245 whose edge takes under a nanosecond, with no resistor: solved
+- **The serial clock could be counted twice.** SCLK runs some 280 mm in a tree to nine chips from an SN74AXC8T245 whose edge takes under a nanosecond, with no resistor: solved
   as laid, its edge steps back up to 1.2 V between a DAC60508's thresholds (0.3 V with a typical driver at another), so a chip could see a clock twice and take
   a wrong word. R405 and R406, 330 ohm, stand in the clock and the data at the translator now: 0.12 V at the worst (`sim/slow_lines.py`, a gate; 33 ohm would leave 0.9 V). The price is an edge of
   40 ns: the bus runs at 5 MHz at most, and the carrier loop writes its DAC every 6 us (section 16 has what that costs: 11° of phase margin). The FPGA's side of it leaves with DRIVE 4 and SLEW SLOW. The select and latch lines still overshoot for a nanosecond
@@ -2569,8 +2569,7 @@ What was looked at and left as it is:
 - **A 15 V supply plugged in live rings.** Into C350 with D351 across it the eFuse's input reaches 20 to 24 V over an ordinary cable (0.5 to 1 uH, 0.15 ohm)
   and 27 to 31 V over a stiff one (0.05 ohm), against 28 V absolute (a sum in Python, not SPICE). Plug the supply in first, then switch
   it on; or use 12 V, which stays under 26 V in every case tried. Next revision: 47 uF of electrolytic beside C350.
-- **TX_INH's pull-up goes to 5V0_TX.** Should that regulator alone die, the outputs' drivers would see a floating inhibit. From 5V0_OUT the pull-up
-  would push 0.5 mA into an unpowered ADL5375 in the opposite case. Neither is better.
+- **The outputs' inhibit was pulled up to 5V0_TX, not to the drivers' own 5V0_OUT.** Left at first; put right on 2026-12-29 (19.28), since rev C has an inhibit line for the outputs alone.
 - **IN0 to IN6 with the termination off and 5 V held on them** put the comparator's input a diode's drop above its supply, over its
   rating. The README's limit for the jacks, about 2.5 V held, covers it.
 - **Two nets of the transmitter have no path to ground at DC:** TX_OUT with TX_TAP, between C773, C776 and C1300; and TX_ANT with
@@ -2952,7 +2951,7 @@ Three readers took the data sheets one by one (radio and analog, jacks, supplies
 
 | what | before | now | why |
 |---|---|---|---|
-| R324, R334, the converters' frequency | 9.09 k, 2.16 MHz | 12 k, 1.66 MHz | The converter steers by its coil's current and needs a ripple of some 0.30 A to do it steadily (tps62933.txt L1860). It had 0.29 and 0.26 A; now 0.38 and 0.33. At the comparators its ripple stays under 1.3 uV with the bead taken for a wire, a thousandth of a threshold's step (`sim/supply_spurs.py`) |
+| R324, R334, the converters' frequency | 9.09 k, 2.16 MHz | 12 k, 1.66 MHz | The converter steers by its coil's current and needs a ripple of some 0.30 A to do it steadily (tps62933.txt L1860). It had 0.29 and 0.26 A; now 0.38 and 0.33. At the comparators its ripple stays under 2.7 uV with the bead taken for a wire, two thousandths of a threshold's step (`sim/supply_spurs.py`) |
 | D340, B5819W, N2V5 to ground | none | fitted | At switch-off the pump stops first, and seven comparators would lift -2.5 V above ground until +2.5 V is empty. Their sheet allows VEE no more than ground |
 | C1502 (and C1592, C1662, the same circuit) | 4.7 uF | 1 uF | 3V3_ST took 46 ms to come up; the station clock's buffer wants 0.1 to 20 ms (lmk1d1204.txt L514). Now about 10 |
 | C1240, C1241 | 100 nF | 1 uF | the telemetry converter's sheet calls 1 uF at each supply "required" |
@@ -2976,3 +2975,24 @@ Three readers took the data sheets one by one (radio and analog, jacks, supplies
   at 2 ps, and at 3 ps for a threshold 0.4 of a step off. `clfmc.py turnaround` does it for each comparator, each transmit pair and each gate of the settling chain, then over a cable from jack to jack. Simulated only; the ZCU102's bitstream has the table and met its timing.
 - **The self-test would have stopped at a good board.** The simulated card's transmitter gave 17 dBm at 0 dB of attenuation. By the chain as laid it gives 27 (-6 dBm for a full I at the modulator, 33 to 34 dB to the jack), less what the last amplifier bends (1 dB at +25). With that level the search for the beat went from 10 dB at
   the receiver, where it was a little too small, straight to 0 dB, which the demodulator's guard refuses. Now the self-test sends 5 dB less, in the straight part of the amplifier, and the receiver steps by 5 dB. The acceptance run throws the T/R switch at 7 dB, +20 dBm of one axis alone.
+
+### 19.28 Every comment held against the circuit, the board and the README (2026-12-29, Prompt 147)
+
+Six readers took the 14 sheets, the silkscreen and the README, about 1000 statements, and asked of each: is it so on this board, by the netlist, the copper, the data sheet or the script that computed it? No wrong pin, polarity
+or connection was found, and some 70 sentences were not true or not true any more. Five times it was not the sentence that had to change but the board, its silkscreen or the drawing:
+
+| what the comment said | what the board did | now |
+|---|---|---|
+| "the PA's, the demodulator's and the oscillators' thermistors" (`docs/BRINGUP.md`) | the three stood side by side at the converter that reads them, 20 to 40 mm from the parts they are named for: an amplifier without air would have been noticed late | each on the back under or beside its part (U770, U850, Y610), 0.6 to 3.2 mm from its middle; the converter end keeps its resistor and capacitor. `tools/pin_distance.py` asks for the places |
+| "Low at rest: no calibration tone runs into the receiver until the FPGA asks for it" (CAL_ON); "The 10 kohm on both sides hold the line low" (OUT0 to OUT5) | an FPGA that is not loaded pulls its pins up with as much as 0.22 mA at 1.8 V (Zynq-7000; UltraScale+ 0.12). Over 10 k that is no low | 2.2 k. The model's rule for lines that must rest low now counts that current at every pin of the connector |
+| "With no supply for the logic, no program, or a broken line the outputs are off" (OUT_INH) | the pull-up hung on 5V0_TX, the modulator's supply, and the drivers on 5V0_OUT: with one regulator dead the pin stood at a low or above its supply | the pull-up is on 5V0_OUT, at one of the drivers |
+| the limits and "NOT ZCU102 J4" at IN4 and IN5, on the silkscreen | the words stood nearer to the 5 V outputs beside them than to their own jacks | under their own jacks, and CLK OUT and PPS OUT say it too. A label whose arrow finds no way, with another jack as near, stops the build |
+| the sheets' four 68 ohm resistors a leg | R700A to R700D and their like on paper, RN700 to RN721 on the board | drawn as on the board: units A to D of four arrays (`gen/arrays.py`). The count of parts is 1097, as on the board, not 1109 |
+
+- **One change was tried and taken back.** The 51 ohm that ends the transmit detector's line stands 13 mm behind the detector. At the detector it looks better on paper. Computed on the copper as laid the reading would then move by 7.7 dB
+  from 5 to 6 GHz, and by 5.4 where it is. `docs/BRINGUP.md` gives the figure for each carrier instead: 26, 27, 30, 32 and 30 dB at 5.0, 5.25, 5.5, 5.8 and 6.0 GHz.
+- **Two gates came of it.** `tools/sch_words_check.py`: every part, net and chip that a comment names must be in the netlist; the loop filter's box still had another board's R2, R3 and C3. `tools/sch_text_check.py` now also asks for a gap
+  between any two boxes, and judges upright words as upright words.
+- **Known and left for the next spin:** TCXO_OUT runs 140 mm without a gate at the oscillator (some 24 pF, and its sheet specifies 15); ECK_N has a side branch of 4 mm; when the comparators' supply is switched off their threshold
+  capacitors empty into the inputs (7 to 9 mA for 0.1 ms, of 10 allowed); RAILS_PG does not see a dead 5.5 V converter.
+- **The lesson:** a gate that has a list of exceptions passes whatever is on the list. The schematic's four resistors, the thermistors' distance and the inhibit's pull-up were each an entry in such a list, with a reason that had been true.

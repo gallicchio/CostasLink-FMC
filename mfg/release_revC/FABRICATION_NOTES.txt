@@ -3,8 +3,8 @@ CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-29; design date 2026-
 BUY FIRST, before the upload: 2 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
    the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
    buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-29 09:56)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-29 09:56)
+  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-29 12:50)
+  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-29 12:50)
 
 STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
   C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13860
@@ -66,7 +66,7 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      Board Outline Tolerance ....................... +-0.2mm (Regular)
   >> Confirm Production file ....................... Yes                             NOT No. step 5 says what to look for
      Mark on PCB ................................... Remove Mark
-  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4032 filled vias on eight layers
+  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4040 filled vias on eight layers
      Gold Fingers .................................. No
      Castellated Holes ............................. No
      Press-Fit Hole ................................ No
@@ -75,13 +75,13 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      UL Marking .................................... No
      Backdrill ..................................... No
      Humidity Indicator Card ....................... No
-  >> PCB Remark .................................... "Fill and cap ALL 4032 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
+  >> PCB Remark .................................... "Fill and cap ALL 4040 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
                                                      NOT empty. 191 of 200 characters: paste what stands between the quotes
 
   PCB Assembly
   >> PCB Assembly .................................. On                              NOT Off.
   >> PCBA Type ..................................... Standard                        NOT Economic.
-  >> Assembly Side ................................. Both Sides                      NOT Top Side. 572 parts on the top, 516 on the bottom
+  >> Assembly Side ................................. Both Sides                      NOT Top Side. 568 parts on the top, 520 on the bottom
   >> PCBA Qty ...................................... 2                               NOT 5.
      Edge Rails/Fiducials .......................... Added by JLCPCB                 68.5 mm is under the 70 mm of Standard. The remark says which edges
   >> Confirm Parts Placement ....................... Yes                             NOT No. step 4
@@ -115,13 +115,13 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
    2, C579152 (the demodulator) 2, C3658765 (the comparator) 32.
 4. The page Component Placements: hold every part in PLACEMENT_CHECKS.txt against the preview, pin 1 on the board's pin-1 mark,
    both sides. Stop if a part stands off its pads or anything is turned.
-5. The production file, before confirming it. Stop unless: all 4032 holes of 0.25 mm are among the filled ones; the pads of J1300,
+5. The production file, before confirming it. Stop unless: all 4040 holes of 0.25 mm are among the filled ones; the pads of J1300,
    J1350, J1615, J1616, J1617 still reach the edge, with a strip of copper 0.30 to 0.55 mm in from the edge left across the open
    window of layer 2 there; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are
    still 0.3 mm wide.
    For the rails, if they ask: the long edges run 168 mm, up to where the board narrows to its tongue; no part passes any edge but
    the edge jacks. Copper stands 0.30 mm in from the long edges.
-6. The cart: 4128 drilled holes, 283 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
+6. The cart: 4136 drilled holes, 283 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
 
 STOCK for 2 boards, asked within the hour: enough of every part; 2 of them barely: BUY FIRST, at the top.
 

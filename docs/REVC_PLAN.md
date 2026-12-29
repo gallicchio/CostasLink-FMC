@@ -22,13 +22,13 @@ Eight bits of ADC, one jack fewer; the radio and the timing pushed as far as is 
 
 | item | gain | parts, area | risk | verdict |
 |---|---|---|---|---|
-| **Transmit delay watched while the link runs**: a mixer at the ANT jack multiplies a sample of the signal sent with the station's comb line; a 16-bit converter on I2C reads it | the transmitter's 1 to 3 ps/°C falls to the mixer's and gate's own, some 0.3 (G) | LTC5510 (C688646, 22 free, $10.4; C459909, the same part on tray, 28 free, $15.0; asked 10:23 Pacific), ADS1115 (C37593, $1.2), 12 passives; 80 mm² | data averages to zero, so the gateware must send pilots pointing at +I, +Q, -I, -Q in turn. New circuit, not simulated | **draw** |
+| **Transmit delay watched while the link runs**: a mixer at the ANT jack multiplies a sample of the signal sent with the station's comb line; a 16-bit converter on I2C reads it | the card's transmit chain's 0.2 to 0.7 ps/°C (and what the FPGA's own buffers add) falls to the mixer's and gate's own, some 0.3 (G) | LTC5510 (C688646, 22 free, $10.4; C459909, the same part on tray, 28 free, $15.0; asked 10:23 Pacific), ADS1115 (C37593, $1.2), 12 passives; 80 mm² | data averages to zero, so the gateware must send pilots pointing at +I, +Q, -I, -Q in turn. New circuit, not simulated | **draw** |
 | **The same in turns on one carrier, without new parts**: the self-test path stays closed while the station sends; its receiver is free then | the loop less the tone gives the transmitter | none | the receiver sees -30 dBm or so, another gain setting than the link's (G) | **a mode of the program**; the first check of the mixer |
 | **Tone fed in at the ANT jack** | takes in the T/R switch, two cables and the 9 mm: some 0.05 ps/°C (G), and all of a changed cable | a 1 kohm, a block, one more SKY13370; 10 mm² | none seen; R801's feed stays for use without the switch | **draw** |
 | CML tone gate, NB7L1008MM | its phase depends less on the edge | the same land, other load | 3 in stock at $25 (asked 10:21 Pacific) | **no**; the lands allow it later |
 | **Shield can on the station clock** | still air, less pick-up (G) | a ring of bare grounded copper on the tongue | JLCPCB has no frame in stock: soldered by hand, or left off | **draw the ring** |
 | Shield cans on the transmit and receive chains | isolation, not measured (G) | a 1 mm ring all round each | the ring's place is taken by rev B's parts: **the fast path would move** | **no.** Jason, 2026-12-26, about 11:06: "I'll leave the shield cans off for now." No can and no ring; see below for a later one |
-| **T/R isolation of 60 dB** | 51 dB of the switch (S) and 84 dB of the mute (S): over 100 dB for the signal (C) | T/R lines on the tongue, between rows of ground vias, away from both chains | what leaks on the board is unknown until measured | **layout only** |
+| **T/R isolation of 60 dB** | 51 dB of the switch (S) and 82 dB of the mute (S): over 100 dB for the signal (C) | T/R lines on the tongue, between rows of ground vias, away from both chains | what leaks on the board is unknown until measured | **layout only** |
 | DDMTD helper, a second Si549 | finer steps than the time stamper; the drift of the input's comparator and the FPGA stays (G) | an Si549, two flip-flops, their supply: some 150 mA | a second free-running clock beside the first | **no**: the FPGA has both clocks at once and can make the helper's clock itself |
 | **References measured against the station clock** | none new | none | - | **one at a time**: the station on GBTCLK0, and TCXO, REF IN or VCXO on CLK0 through U640. See below for two at once |
 | ADC sampled from the station clock (250 / 4 = 62.5 MHz) instead of its free 80 MHz oscillator Y690 | next to none, see below | a divider, a multiplexer, 6 passives | the carrier loop's gateware at another rate | **no** |
@@ -105,7 +105,7 @@ can mean "receive, muted" for all of them.
 sign:** only rev C has the expander U1203. U1202 P17 is low on rev C and high on rev B, but it counts only while its direction bit says "input": the expander keeps its state when the FPGA is loaded anew, and a program may have made it an output.
 
 **Expander lines that must rest low: 4.7 kohm to ground, not 10.** The TCA9555 pulls each pin up with 100 uA at most at 0 V (its sheet). Over 4.7 kohm that is 0.47 V. The limits it must stay under: 0.8 V for the 74LVC gates at 3 to 3.6 V (margin 0.33 V), 0.99 V for the switches SN74LVC1G66, 0.4 V for the OE of the LMK00105,
-which therefore gets 2.2 kohm (0.22 V). R404 becomes 4.7 kohm too, since the switch U638 reads that line as well as the expander.
+which therefore gets a gate before it (U1538, U1568, U1573) and the same 4.7 kohm. R404 becomes 4.7 kohm too, since the switch U638 reads that line as well as the expander.
 
 **Rev C's program at its start:** clear TR_ARM (the value first, then the direction), read EEPROM, strap and 0x23, then write the revision to `card_rev.v`.
 
@@ -132,13 +132,13 @@ VCXO 25 MHz ----> (select)  --> flip-flop clocks, in a chain: divide-by-2, CLK, 
                             --> tone gate (own switched supply) --> pad --> R801 at the receive end
 
 divide-by-2 (125 MHz) --> LMK00105 --> transmit mux, receive mux, REF OUT mux
-CLK flip-flop (D = OUT4) --> LMK00105 --> CLK OUT jack, and a separate output to the watch
-PPS flip-flop (D = OUT5) --> LMK00105, outputs joined --> PPS OUT jack, and a separate output to the watch
+CLK flip-flop (D = OUT4) --> LMK00105 --> CLK OUT jack; the watch is a switch at the jack (U1630)
+PPS flip-flop (D = OUT5) --> LMK00105, outputs joined --> PPS OUT jack; the watch is a switch at the jack (U1631)
 
 transmit synthesizer <-- TCXO | REF IN | VCXO | 125 MHz
 REF OUT              <-- TCXO | REF IN | VCXO | 125 MHz
 receive synthesizer  <-- VCXO (rest) | 125 MHz (one-carrier mode)
-CLK0_M2C (FPGA)      <-- TCXO | REF IN, as in rev B
+CLK0_M2C (FPGA)      <-- TCXO | REF IN | VCXO | the station clock's 125 MHz: the transmitter's reference, or the VCXO (CLK_SEL)
 ```
 
 - **125 MHz to the synthesizers, not 250:** the MAX2871 takes 210 MHz at most (data sheet). Its R = 5 makes 25 MHz, and 5.25 and 5.75 GHz are whole multiples of 25 MHz: 210 and 230.
@@ -149,9 +149,9 @@ CLK0_M2C (FPGA)      <-- TCXO | REF IN, as in rev B
 ## 3. Transmit, receive and the outputs
 
 - **T/R switch on three jacks of its own.** The fast path does not pass it. Control is TX_ON.
-- **Mute:** the modulator's DSOP pin gets NOT (TX_EN AND TR_ARM). Nothing is added to the RF chain. Off in 100 ns, on in 220 ns, 84 dB down (data sheet, typical); the carrier that leaks past an ADL5375 is not measured here.
+- **Mute:** the modulator's DSOP pin gets NOT (TX_EN AND TR_ARM). Nothing is added to the RF chain. Off in 100 ns, on in 220 ns, some 82 dB down (data sheet, typical); the carrier that leaks past an ADL5375 is not measured here.
 - **Why the mute does not hang on TX_ON** (changed by the design review of 2026-12-26; until then it did, by TX_GO). Rev A measured that switching the modulator pushes the transmit LO by 7 to 16 ppb, and that after gaps of 10 ms or more its phase comes back at a random 180 degrees (`TIME_TRANSFER.md`, the table of mutes). With one line for the switch and
-  the mute, every receive slot would have switched the modulator, with no way round it. Now the gateware chooses: TX_ENABLE low in the slot (84 dB down, and the push), or TX_ENABLE high and a zero baseband (the carrier's leak stays, behind the switch's 40 to 51 dB; no push). Whether rev C's own regulators make the push smaller is the first thing to measure for time transfer.
+  the mute, every receive slot would have switched the modulator, with no way round it. Now the gateware chooses: TX_ENABLE low in the slot (some 82 dB down, and the push), or TX_ENABLE high and a zero baseband (the carrier's leak stays, behind the switch's 40 to 51 dB; no push). Whether rev C's own regulators make the push smaller is the first thing to measure for time transfer.
 - **The switch's closed port** then takes the transmitter's power into its own 50 ohm: 24 dBm at 105 C, 27 dBm at 85 C (its sheet); TX OUT gives +20 dBm.
 - **The outputs leave the transmitter's inhibit.** OUT0 to OUT3 share an enable; OUT4 and OUT5 have one each, off at rest. At 125 MHz a 5 V driver would lose about 0.8 W (computed), so OUT4's stays off while CLK OUT is used.
 - **IRIG-B:** the DC form goes out at 5 V on any OUT jack and in at any IN jack with its threshold. The AM form can be read by a threshold. **There is no AM output.**
@@ -173,7 +173,7 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 | SN74LVC1G34, SN74LVC1G00, PCA9306, TMP1075, TCA9555 | | | over 10,000 each but TCA9555 (not asked today) | under $0.40 |
 
 - **T/R switch:** the HMC8038 isolates 51 dB from 4 to 6 GHz, 40 dB at least, and settles in 170 ns (its sheet, from JLCPCB's part page). The 60 dB of its title is below 4 GHz. The PE42423 has 41 dB and 500 ns; it is the second choice, with other pins.
-- **What reaches 60 dB is the switch and the mute together.** With the modulator's DSOP high the signal is 84 dB down and the carrier that still leaks is about 53 dB under the modulator's 0 dBm (its sheet, typical, at 2.15 GHz). With the switch that is some 100 dB (computed; the 5 GHz value of the leak is a guess). The 0.04 ps at 300 m
+- **What reaches 60 dB is the switch and the mute together.** With the modulator's DSOP high the signal is some 82 dB down and the carrier that still leaks is at -51 dBm at 5.25 GHz and -45 at 5.8 (its sheet's Figure 27, read off the plot). With the switch that is some 100 dB (computed). The 0.04 ps at 300 m
   and 0.13 ps at 1 km for a 60 dB path then hold **only with both stations at full power** (`sim/twtt/revc/tdd.py`, simulated). The idle and the pilots are lower, so the error is larger: on the idle 0.15 ps at 300 m and 0.52 ps at 1 km. If the muted leak is 20 dB worse at 5 GHz than at 2.15 GHz (a guess) it is 1.5 and 5.2 ps.
   A receiver hears only its own leak during the flight time, so the gateware can measure it there and subtract it. What leaks on the board itself, past the switch, is not known and must be measured.
 - **Shared, scarce parts:** ECP5-white-rabbit's two boards take 6 of the 33 free MC100EP52, rev C's two take 6 more. Same pins: MC10EP52 (0 in stock) and the MC100EP52DR2G on reel (C603230, 10). MC100EP51 has a reset where this has D's inverse: not a stand-in. **There is no real second source at JLCPCB;** both boards' parts should be bought
@@ -184,7 +184,7 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 - **The two lines depend on the clock's duty cycle, and can vanish.** They are the 21st and 23rd harmonics of 250 MHz, 5.25 and 5.75 GHz. At the gate's typical 49 % they are -86 and -88 dBm. At 47.6 % and 47.8 % (or 52.4 and 52.2 %) they are zero (computed); the sheets of the Si549, the LMK1D1204
   and the NB7L1008 each allow 45 to 55 %, and nothing on the board corrects it. **Both lines must be measured on every board.** The fallback is a carrier pair on the even harmonics, 5.0, 5.5 and 6.0 GHz, which are nothing at 50 % and grow as the odd ones fade. The transmit monitor uses the same comb.
 - **The tone's order:** the station clock runs first, then the gate's supply (TONE_EN); at the end the supply goes first. With no clock at its input the gate may oscillate by itself (its sheet, note 1).
-- **CLK OUT and PPS OUT come late after their enable:** the LMK00105's enable is taken over by its own input clock, so the first PPS can be up to about two seconds after PPS_OE (computed). Programs must wait for it.
+- **CLK OUT and PPS OUT come late after their enable:** the LMK00105's enable is taken over by its own input clock, so the first PPS comes 2 to 3 seconds after PPS_OE (computed). Programs must wait for it.
 
 ## 5. What each fitting does
 
@@ -197,7 +197,7 @@ JLCPCB, asked 2026-12-26 09:02 to 09:12 Pacific with `tools/jlc_api.py`. *Free* 
 
 ## 6. Power
 
-Rev C with everything on draws **1273 mA from 12 V, 15.3 W** (computed from the data sheets' typical currents, `docs/MODEL_CHECKS.md`), against the FMC's 1000 mA; 1.56 A with every part at its maximum. About 14 W of it is dissipated on the board. As the radio alone, the station clock and the tone off, it is about 1000 mA (rev B's own figure was 974). **A fully used card therefore runs from 12 V at its DC jack**, with a fan across the card at 2 m/s or more, or along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
+Rev C with everything on draws **1283 mA from 12 V, 15.4 W** (computed from the data sheets' typical currents, `docs/MODEL_CHECKS.md`), against the FMC's 1000 mA; 1.56 A with every part at its maximum. About 14 W of it is dissipated on the board. As the radio alone, the station clock and the tone off, it is about 1000 mA (rev B's own figure was 974). **A fully used card therefore runs from 12 V at its DC jack**, with a fan across the card at 2 m/s or more, or along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
 
 ## 7. Where it goes
 
@@ -217,7 +217,7 @@ Rev B's copper stays; only changed and new nets are laid. `tools/revc_eco.py` an
 - *No growth: the top edge at x 60 to 84, y 26 to 36, or the back.* The back has room for the small parts. There is none for two vertical jacks 16 mm apart and three jacks at 5.8 GHz. Jacks on the long edge would point into a neighbouring card, and a vertical through-hole jack is poor at 5.8 GHz.
 - *A shorter tongue.* 30 mm was the first plan. Placing and routing the parts for real took 45 mm.
 
-**Things moved for it.** C351, the 47 uF against ringing at the DC jack, stands on the tongue's back, about 25 mm from C350: the first free place for a part of 9.5 x 7 mm. Its own 0.3 ohm does the damping and swamps the track.
+**Things moved for it.** C351, the 47 uF against ringing at the DC jack, stands on the tongue's back, some 50 mm from C350: the first free place for a part of 9.5 x 7 mm. Its own 0.3 ohm does the damping and swamps the track.
 
 **The FPGA's second clock** runs 191.7 mm to GBTCLK0 on In2 as one coupled pair without a via between its ends. Its legs change names at C1524 and C1525, because the buffer's order is the mirror of the connector's. The FPGA sees 250 MHz inverted: 2 ns, the same at every start.
 
@@ -234,7 +234,7 @@ Made while he was away (Prompt 134 of 11:26). Each can be turned round; the last
 | A pair of the station clock is judged by the skew at each receiver, 30 ps at most, not by rev B's 0.10 mm between the legs | the pairs are 1 to 25 mm long and one feeds three chips. The skew is constant, and 30 ps is a fifth of the fastest edge there. `tools/pair_check.py` prints each one | rev B's rule, with longer legs and more vias |
 | Seven slow lines (chip selects, MISO_M, CMP_EN) are laid again | rev B's tracks closed the way for new nets. None is in the fast path | another place for the new parts |
 | The ring for the can is openings in the mask over the ground that is there, in pieces, not a closed band | a closed band would push parts and lines off the tongue. The can is soldered by hand at those places, and needs a notch where a track crosses | a longer tongue |
-| A 0.25 mm via of the 12 V path may warm by 11 °C, not 10 (`tools/rail_drop.py`) | rev C draws 1.27 A at 12 V by typical figures, which is 10.5 °C by the same formula (1.25 A and 10.1 °C before the model's correction of 2026-12-28). It flows only from the DC jack: the FMC may give 1 A | a second via at five places, and a tool that shares the current between them |
+| A 0.25 mm via of the 12 V path may warm by 11 °C, not 10 (`tools/rail_drop.py`) | rev C draws 1.28 A at 12 V by typical figures, which is 10.6 °C by the same formula (1.25 A and 10.1 °C before the model's correction of 2026-12-28). It flows only from the DC jack: the FMC may give 1 A | a second via at five places, and a tool that shares the current between them |
 | The small logic at the end of the tongue hangs on 0.5 ohm of 3V3_D track | it draws 0.35 mA in all, so 0.2 mV. Everything there that draws current has its own supply | a pour on a layer that is full |
 | Y1510 is the Si549 that distributors stock, 549BACB001937ACG (C17333112), since 2026-12-28; before that one made to order | it can be bought now, and it is ECP5-white-rabbit's part too. It wakes at 125 MHz at an address that no public page gives, so the program looks for it and sets 250 MHz each time its supply comes up (`station_clock` in `gateware/bringup/sw/clfmc.py`). Until then the FPGA's second clock runs at 125 MHz: **the timing gateware has to do the same before it uses that clock** (not written) | a made-to-order 549BACC......ACG: 250 MHz from the start, some weeks and a part number from Skyworks. Same pads, nothing else to change |
 | The two small expanders stand away from the clock parts, and the transmit reference's three multiplexers about 13 mm south of where they were first wanted | over the transmit bus their lines could not cross | a new placement and route |

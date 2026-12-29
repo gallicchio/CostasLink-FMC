@@ -127,6 +127,8 @@ def main():
     step("the model, its rules, the fault tests, the schematic read back", [sys.executable, "build.py"], tail=10)
     # the PDF Jason reads: no two words on one another (CLAUDE_PCB.md section 4)
     step("the schematic's PDF: no word over another", [sys.executable, "tools/sch_text_check.py"], tail=6)
+    # its comments speak of parts, nets and chips that are there (2026-12-29)
+    step("the schematic's comments name what is there", [sys.executable, "tools/sch_words_check.py"], tail=8)
     subprocess.run([sys.executable, os.path.join(ROOT, "gen", "project.py")], cwd=ROOT, capture_output=True)
     # the model's parts, values and what is fitted, as the release and the extraction read them (2026-11-27: a
     # capacitor made a place after the routing was still in the BOM and in the chains' model: this file is written

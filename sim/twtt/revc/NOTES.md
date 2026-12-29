@@ -85,6 +85,8 @@ The leak, ps rms over its phase (twice that at most), at 300 m / 1 km:
 | the same, switch at its 40 dB minimum | 1.6 / 5.5 | 5.2 / 18 |
 | not muted, not nulled, 51 dB | 2.1 / 7.3 | 6.9 / 24 |
 
+The 20 dB was a guess. The modulator's own sheet has the curve (Figure 27, read off the plot on 2026-12-29): the muted leak is -51 dBm at 5.25 GHz and -45 at 5.8, 4 to 10 dB worse than at 2.15 GHz. The truth lies between the second row and the third.
+
 Without a board change: a receiver hears only its own leak during the flight time, so the gateware can measure it there and subtract it; and pilots can go out at more power than the idle.
 
 ## (iv) The transmit monitor: `monitor.py`

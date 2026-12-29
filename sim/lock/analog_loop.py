@@ -19,6 +19,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "gen"))
+import arrays                                                           # noqa: E402  (the four resistor arrays, one resistor at a time)
 KO = 2 * math.pi * 410e3 / 5.2e9 * 5.8e9            # rad/s per volt at 5.8 GHz (rev A's board A: 410 kHz/V at 5.2 GHz)
 F_MOD = 15e3
 LEVELS = (0.15, 0.3, 0.6, 0.9)
@@ -32,7 +34,7 @@ def value(t):
 
 def netlist(path):
     """({ref: value}, {net: {(ref, pin)}})"""
-    s = open(path, encoding="utf-8").read()
+    s = arrays.single(open(path, encoding="utf-8").read())
     vals = dict(re.findall(r'\(comp\s*\(ref "([^"]+)"\)\s*\(value "([^"]*)"\)', s))
     nets = {}
     for blk in re.split(r"\(net\s*\(code", s)[1:]:

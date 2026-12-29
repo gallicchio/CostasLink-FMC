@@ -1,5 +1,5 @@
 {
- "level": "500 m (peak -36 dBm)",
+ "level": "400 m (peak -36 dBm)",
  "bands_steps": {
   "3x3 I edge 0.5 adc": [
    0.2142651731970736,

@@ -143,7 +143,9 @@ def fmc_connector():
 
 # ---- ICs ----
 def _level(d):
-    return None if d is None else Level(frac=d.get("frac"), below=d.get("below"), v=d.get("v"))
+    if d is None:
+        return None
+    return Level(frac=d.get("frac"), below=d.get("below"), v=d.get("v"), steps=[(top, _level(x)) for top, x in d["steps"]] if "steps" in d else None)
 
 
 def footprint_file(fp):

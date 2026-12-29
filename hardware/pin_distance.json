@@ -34,6 +34,17 @@
 "static_level": null
 },
 {
+"ref": "R795",
+"value": "10k",
+"kind": "home",
+"mm": 50.77,
+"pin": "U795.4",
+"net": "OUT_INH",
+"limit": 12.0,
+"far_on_purpose": "the pull-up of the line that holds four output drivers off: at one of them, where their own 5 V is, not at the inverter that pulls it down",
+"static_level": null
+},
+{
 "ref": "C351",
 "value": "47u 35V",
 "kind": "bypass",
@@ -243,17 +254,6 @@
 "static_level": null
 },
 {
-"ref": "TH1234",
-"value": "10k NTC",
-"kind": "home",
-"mm": 8.64,
-"pin": "U1220.6",
-"net": "TEL14",
-"limit": 12.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R1237",
 "value": "10k",
 "kind": "home",
@@ -353,17 +353,6 @@
 "static_level": null
 },
 {
-"ref": "TH1235",
-"value": "10k NTC",
-"kind": "home",
-"mm": 7.95,
-"pin": "U1220.5",
-"net": "TEL15",
-"limit": 12.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
 "ref": "R1231",
 "value": "10k",
 "kind": "home",
@@ -403,17 +392,6 @@
 "mm": 7.83,
 "pin": "U330.5",
 "net": "GND",
-"limit": 12.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "TH1233",
-"value": "10k NTC",
-"kind": "home",
-"mm": 7.83,
-"pin": "U1220.7",
-"net": "TEL13",
 "limit": 12.0,
 "far_on_purpose": null,
 "static_level": null
@@ -1937,6 +1915,17 @@
 "static_level": null
 },
 {
+"ref": "TH1235",
+"value": "10k NTC",
+"kind": "at its part",
+"mm": 3.24,
+"pin": "Y610",
+"net": "",
+"limit": 4.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C1162",
 "value": "4u7",
 "kind": "home",
@@ -3445,7 +3434,7 @@
 },
 {
 "ref": "R1110",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 2.17,
 "pin": "U1110.3",
@@ -4496,17 +4485,6 @@
 "pin": "U1501.5",
 "net": "ST_SDA_B",
 "limit": 6.0,
-"far_on_purpose": null,
-"static_level": null
-},
-{
-"ref": "R795",
-"value": "10k",
-"kind": "home",
-"mm": 1.56,
-"pin": "U795.4",
-"net": "OUT_INH",
-"limit": 12.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -6513,6 +6491,17 @@
 "static_level": null
 },
 {
+"ref": "TH1234",
+"value": "10k NTC",
+"kind": "at its part",
+"mm": 0.8,
+"pin": "U850",
+"net": "",
+"limit": 4.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
 "ref": "C1697",
 "value": "100n",
 "kind": "bypass",
@@ -6833,7 +6822,7 @@
 },
 {
 "ref": "R1100",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 0.67,
 "pin": "U1100.3",
@@ -6850,6 +6839,17 @@
 "pin": "U740.24",
 "net": "5V0_TX",
 "limit": 5.0,
+"far_on_purpose": null,
+"static_level": null
+},
+{
+"ref": "TH1233",
+"value": "10k NTC",
+"kind": "at its part",
+"mm": 0.6,
+"pin": "U770",
+"net": "",
+"limit": 4.0,
 "far_on_purpose": null,
 "static_level": null
 },
@@ -6932,7 +6932,7 @@
 },
 {
 "ref": "R1150",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 0.55,
 "pin": "U1150.3",
@@ -6943,7 +6943,7 @@
 },
 {
 "ref": "R1130",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 0.52,
 "pin": "U1130.3",
@@ -6954,7 +6954,7 @@
 },
 {
 "ref": "R1120",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 0.52,
 "pin": "U1120.3",
@@ -6965,7 +6965,7 @@
 },
 {
 "ref": "R1140",
-"value": "10k",
+"value": "2k2",
 "kind": "local",
 "mm": 0.52,
 "pin": "U1140.3",

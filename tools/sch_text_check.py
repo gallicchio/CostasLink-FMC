@@ -59,6 +59,16 @@ def touching(ws, bx, gap=0.3):
     return out
 
 
+def crowded(bx, gap=1.0):
+    """the pairs of boxes with less than gap mm between them: two that touch read as one (six pairs on 2026-12-29, after their texts had grown)"""
+    return ["the boxes %r and %r stand %.1f mm apart at (%.0f, %.0f) mm" % (a[4], b[4], max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]), b[0], b[1])
+            for i, a in enumerate(bx) for b in bx[i + 1:] if max(a[0] - b[2], b[0] - a[2], a[1] - b[3], b[1] - a[3]) < gap]
+
+
+def upright(w):
+    return len(w[4]) >= 4 and w[3] - w[1] > 1.15 * (w[2] - w[0])           # a level word of three thin letters is as tall as it is wide
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     sch = os.path.abspath(args[0]) if args else os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_sch")
@@ -76,7 +86,7 @@ def main():
         assert sheet, "page %d names no sheet file" % page
         bx = boxes(sheet)
         n_boxes += len(bx)
-        near[page] = touching(ws, bx)
+        near[page] = touching(ws, bx) + crowded(bx)
         # a grid of 20 pt cells, so that each word is tested against its neighbours only
         cells = collections.defaultdict(list)
         for i, (x0, y0, x1, y1, w) in enumerate(ws):
@@ -103,6 +113,10 @@ def main():
                     # reference's box is 7.4 pt tall), so two lines of one note, 1.6 sizes apart, overlap by 40 %
                     # of a box and a reference stacked on its value (1.14 sizes) by 56 %. Glyphs meet when their
                     # baselines are less than about one size apart: centres closer than 0.35 of a box.
+                    # Two upright words (KiCad turns them by a quarter) are the same rule with the axes exchanged: until 2026-12-29 their neighbours
+                    # beside each other were judged by their middles' height, and passed or failed by how large a box the font happened to get.
+                    if upright(A) and upright(B):
+                        dc, hmin, ox, wmin = abs((A[0] + A[2]) - (B[0] + B[2])) / 2.0, wmin, oy, hmin
                     if dc < 0.35 * hmin and ox > 0.2 * wmin:
                         bad[page].append("%r / %r at (%.0f, %.0f) mm" % (A[4], B[4], A[0] * 25.4 / 72, A[1] * 25.4 / 72))
     for page in sorted(bad):
@@ -113,7 +127,7 @@ def main():
         for m in near[page]:
             print("page %d: %s" % (page, m))
     total, touch = sum(len(v) for v in bad.values()), sum(len(v) for v in near.values())
-    print("sch_text_check: %d words on the PDF's pages, %d overlapping pairs; %d boxes, %d touched by a word that is not theirs" % (n_words, total, n_boxes, touch))
+    print("sch_text_check: %d words on the PDF's pages, %d overlapping pairs; %d boxes, %d touched by a word that is not theirs or by another box" % (n_words, total, n_boxes, touch))
     return 1 if total or touch else 0
 
 
