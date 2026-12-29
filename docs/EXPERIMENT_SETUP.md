@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8.9 ns (7.1 to 13.1); about 10 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the FPGA's share and the carrier's traces; rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.3 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
@@ -130,8 +130,8 @@ trigger jack; detector jack to transmit jack). How to take them:
    (`docs/DESIGN_NOTES.md` 19.20). If it is slow, everything downstream is slow. Rev A's test 1 (a fast step into each stage in turn) is how to
    find where it goes. Look at the overshoot too, and for a line at 600 to 900 MHz
    at the arms' outputs with a spectrum analyzer. The 0.5 pF at C860, C861, C870 and C871 may not grow: 1 pF brings the amplifier near oscillation.
-5. **The FPGA's share** is Vivado's 2.5 to 2.8 ns for a ZCU102 at room temperature (scaled from its 4.0 to 4.1 ns slow
-   corner by what rev A's bench found, `docs/research/FASTPATH_TIMING.md`). Measure it alone with an LVDS edge in and a
+5. **The FPGA's share** is 2.8 to 3.0 ns for a ZCU102 at room temperature (Vivado's 4.0 to 4.1 ns at the slow corner times
+   0.71 to 0.73, measured on that chip without a card, `docs/research/FASTPATH_TIMING.md`). Measure it alone with an LVDS edge in and a
    pin out (rev A's test 2) before blaming the radio.
 6. **Count, do not look**: the latency that matters is the one at which the error rate is what the protocol needs, not
    the earliest edge on a scope. Sweep the decision delay and record the error rate at each.

@@ -4,26 +4,26 @@
   "slow": {
    "0": {
     "messages": 192,
-    "right": 189,
-    "another_pattern": 3,
+    "right": 183,
+    "another_pattern": 9,
     "nothing": 0,
-    "longest_other_pattern_ps": 486,
+    "longest_other_pattern_ps": 586,
     "first_edge_to_answer_ns": [
-     4.61,
-     5.3,
-     5.61
+     4.58,
+     5.32,
+     5.53
     ]
    },
    "4": {
     "messages": 192,
-    "right": 148,
-    "another_pattern": 1,
-    "nothing": 43,
-    "longest_other_pattern_ps": 19366,
+    "right": 64,
+    "another_pattern": 10,
+    "nothing": 118,
+    "longest_other_pattern_ps": 19701,
     "first_edge_to_answer_ns": [
-     5.52,
-     5.66,
-     5.8
+     5.37,
+     5.42,
+     5.57
     ]
    },
    "6": {
@@ -31,11 +31,11 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 184,
+    "longest_other_pattern_ps": 357,
     "first_edge_to_answer_ns": [
-     6.2,
-     6.33,
-     6.46
+     5.9,
+     5.98,
+     6.12
     ]
    },
    "8": {
@@ -43,11 +43,23 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 184,
+    "longest_other_pattern_ps": 357,
     "first_edge_to_answer_ns": [
-     6.7,
-     6.83,
-     6.96
+     6.46,
+     6.54,
+     6.69
+    ]
+   },
+   "10": {
+    "messages": 192,
+    "right": 192,
+    "another_pattern": 0,
+    "nothing": 0,
+    "longest_other_pattern_ps": 357,
+    "first_edge_to_answer_ns": [
+     6.89,
+     6.98,
+     7.12
     ]
    },
    "12": {
@@ -55,11 +67,11 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 184,
+    "longest_other_pattern_ps": 357,
     "first_edge_to_answer_ns": [
-     7.78,
-     7.91,
-     8.04
+     7.4,
+     7.49,
+     7.63
     ]
    },
    "16": {
@@ -67,61 +79,73 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 184,
+    "longest_other_pattern_ps": 357,
     "first_edge_to_answer_ns": [
-     8.65,
-     8.78,
-     8.91
+     8.48,
+     8.56,
+     8.71
     ]
    }
   },
   "fast": {
    "0": {
     "messages": 192,
-    "right": 94,
-    "another_pattern": 98,
+    "right": 95,
+    "another_pattern": 97,
     "nothing": 0,
-    "longest_other_pattern_ps": 546,
+    "longest_other_pattern_ps": 552,
     "first_edge_to_answer_ns": [
      2.12,
-     2.28,
-     2.89
+     2.27,
+     2.85
     ]
    },
    "4": {
     "messages": 192,
-    "right": 64,
-    "another_pattern": 98,
-    "nothing": 30,
-    "longest_other_pattern_ps": 20202,
+    "right": 61,
+    "another_pattern": 86,
+    "nothing": 45,
+    "longest_other_pattern_ps": 20370,
     "first_edge_to_answer_ns": [
-     2.61,
-     2.66,
-     2.73
+     2.43,
+     2.5,
+     2.57
     ]
    },
    "6": {
     "messages": 192,
-    "right": 170,
-    "another_pattern": 0,
-    "nothing": 22,
-    "longest_other_pattern_ps": 155,
+    "right": 66,
+    "another_pattern": 32,
+    "nothing": 94,
+    "longest_other_pattern_ps": 20107,
     "first_edge_to_answer_ns": [
-     2.83,
-     2.98,
-     3.04
+     2.68,
+     2.75,
+     2.83
     ]
    },
    "8": {
     "messages": 192,
+    "right": 189,
+    "another_pattern": 0,
+    "nothing": 3,
+    "longest_other_pattern_ps": 141,
+    "first_edge_to_answer_ns": [
+     2.94,
+     3.02,
+     3.08
+    ]
+   },
+   "10": {
+    "messages": 192,
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 155,
+    "longest_other_pattern_ps": 141,
     "first_edge_to_answer_ns": [
-     3.06,
+     3.14,
      3.21,
-     3.27
+     3.28
     ]
    },
    "12": {
@@ -129,11 +153,11 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 155,
+    "longest_other_pattern_ps": 141,
     "first_edge_to_answer_ns": [
-     3.57,
-     3.72,
-     3.78
+     3.37,
+     3.44,
+     3.51
     ]
    },
    "16": {
@@ -141,11 +165,11 @@
     "right": 192,
     "another_pattern": 0,
     "nothing": 0,
-    "longest_other_pattern_ps": 155,
+    "longest_other_pattern_ps": 141,
     "first_edge_to_answer_ns": [
-     3.96,
-     4.11,
-     4.17
+     3.87,
+     3.94,
+     4.01
     ]
    }
   }

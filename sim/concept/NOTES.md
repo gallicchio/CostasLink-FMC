@@ -42,7 +42,7 @@ within 5 % from 1e6 to 3e8 events a second (3864 counted at the lowest). The one
 Gaussian tail: spurs and bursts are not in it. Echoes and interference: section 5.
 
 **Decision rule.** The documents have two and leave the choice open:
-* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9 to 10 ns are for this one.
+* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9.3 ns are for this one.
 * *strobe*: PLAN.md section 5 and `NEXT_BOARD_PLAN.md` 4.3: the first comparator starts a delay of "a nanosecond or two",
   then the table is let through. FASTPATH_TIMING.md ("Not done") says its delay comes on top. Its value is set nowhere.
 
@@ -85,24 +85,24 @@ the message does, which only the Monte Carlo has.
 | comparator | 0.21 | 0.23 | 0.25 | TLV3801 sheet 6.5, figure 6-15 | 0.23 |
 | copper to the connector | 0.92 | 0.92 | 0.92 | `hardware/checks/fastpath_lengths.json` | in 1.7 |
 | connector and carrier's traces, both ways | 0.2 | 0.6 | 1.2 | **guess** | 0.3 one way, none on the other |
-| FPGA | 1.7 | 2.8 | 4.6 | Vivado fast corner; scaled; slow corner | 2.6 to 3.0 |
+| FPGA | 1.7 | 3.2 | 4.6 | Vivado fast corner; its slow corner times 0.72, **measured on a ZU9EG**; slow corner | 3.0 to 3.4 |
 | copper to the modulator | 0.93 | 0.93 | 0.93 | as above | in 1.7 |
 | drive and modulator baseband | 0.36 | 0.36 | 0.51 | simulated (`sim/baseband.py`): the drive's lines and 71 ohm into the modulator's pin, 3.9 pF; ADL5375 750 MHz (sheet) | 0.3 |
 | transmit RF | 0.9 | 1.09 | 1.2 | simulated, as receive | 0.9 |
-| **total** | **7.1** | **8.9** | **13.1** | | **9 to 10** |
+| **total** | **7.1** | **9.3** | **13.1** | | **9.3, 10.5 with a strobe** |
 
-* **It was 8.6 ns (6.7 to 12.3) until the evening of 2026-12-28.** The plain poles left out the amplifier's own input capacitance, the 71 ohm in front of the
+* **It was 8.9 ns until the FPGA was measured on 2026-12-29, and 8.6 ns (6.7 to 12.3) until the evening of 2026-12-28.** The plain poles left out the amplifier's own input capacitance, the 71 ohm in front of the
   modulator's pin and the comparators' copper: 0.31 ns. The 0.5 pF that halves the overshoot costs 0.10 ns. The RF legs came out 0.04 ns shorter.
-* **The whole in the time domain:** 8.0 to 8.5 ns with the decision logic taken as a constant 2.6 to 3.0 ns; the guess for connector and carrier
-  brings it to 8.6 to 9.1. A 1 ns strobe: about 10. A 5 x 5 grid: up to 0.3 more, and a strobe of 1 ns or more from the first comparator.
-* **FPGA.** 2.6 to 3.0 is inside FASTPATH_TIMING.md's corners (ZCU102 J5 1.7 to 4.4, J4 1.8 to 4.6) and is 0.6 to 0.67 of the
-  slow one. The ratio is one board's, on another family. Taking rev A's place *between* the corners instead (0.40 to 0.62 of
-  the way, with the ZedBoard's) gives 2.8 to 3.4.
+* **The whole in the time domain:** 8.4 to 8.9 ns with the decision logic taken as a constant 3.0 to 3.4 ns; the guess for connector and carrier
+  brings it to 9.0 to 9.5. A 1 ns strobe: about 10.5. A 5 x 5 grid: up to 0.3 more, and a strobe of 1 ns or more from the first comparator.
+* **FPGA.** FASTPATH_TIMING.md's corners are 1.7 to 4.4 ns on the ZCU102's J5 and 1.8 to 4.6 on its J4. A ZU9EG on a ZCU102, at about 30 C and with no card, took
+  0.73 of the slow corner for a gate and 0.71 for wires and for a pin out and in (`gateware/fastpath/chip/`, 2026-12-29): 3.0 to 3.4 ns. That is one chip. Until then
+  the ratio was rev A's 0.6 to 0.67, from another family, and the leg 2.6 to 3.0.
 * **Comparator overdrive.** 5 ps from 20 to 100 mV, 15 ps from 10 mV to 1 V (sheet 6.5). The settled level is about 150 mV
   past the threshold on one leg. Not a concern. No maximum delay is given in the sheet.
 * **Edge.** 1.05 ns, 10 to 90 %, at the comparators (simulated), against the required 4 ns; 2.2 ns with every stray capacitance five times what it is taken to be.
   THS4541's slew limit (1500 V/us) is about twice what the 5 x 5's two-step move asks.
-* **Weakest assumption:** the FPGA's scaling (-1.1, +1.8 ns), then the carrier's traces, then the edge. Rev A's edge was 4 to 7 ns slower than its model;
+* **Weakest assumption:** the carrier's traces, then the edge, then the spread between chips (the FPGA's corners are -1.5, +1.4 ns from the measured one). Rev A's edge was 4 to 7 ns slower than its model;
   section 4 gives the reason, and this board has nothing like it. It is computed and not measured, so the edge is still the first thing to measure.
 * Not modelled: the RF delay inside the ADL5380 and ADL5375 (no sheet gives it), compression.
 

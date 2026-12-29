@@ -4,12 +4,13 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Twenty-one short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
-a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
-each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
-of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
-built. What is measured was measured on its predecessor,
-[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board (an FPGA is a chip whose logic you wire up yourself).
+Twenty-one short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a
+slide, a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's
+figures; each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a
+drawing of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design
+has been built. What is measured was measured on its predecessor,
+[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board (an FPGA is
+a chip whose logic you wire up yourself).
 
 All pictures in order, for all three tutorials: [the gallery](README.md).
 Next: [Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md);
@@ -54,8 +55,8 @@ the speed of light, and the shaded stretch is where the answers could have come 
 
 The stretch is the speed of light times the turnaround, whatever the distance between the verifiers. A clocked
 software radio that takes 1.7 µs (published, [arXiv:2404.09660](https://arxiv.org/abs/2404.09660)) leaves 516 m,
-half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 8.9 ns from jack to jack, and
-about 10 when its logic waits a moment for the signal to settle (section 9): 3 m. Only the radio's share is drawn here.
+half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 9.3 ns from jack to jack, and
+about 10.5 when its logic waits a moment for the signal to settle (section 9): 3 m. Only the radio's share is drawn here.
 
 ### 2. The quantum version: one challenge is a photon
 
@@ -88,12 +89,12 @@ verifier too late. Or they can measure it at once, before knowing how, and pass 
 way, a photon gives a random answer, and there is no second photon to try again. What they cannot do is copy it: no
 machine can copy an unknown quantum state.
 
-The best that such a pair can do is to be right 85 % of the time, or wrong in one round of seven
-(cos² 22.5°: [arXiv:1009.2490](https://arxiv.org/abs/1009.2490), [arXiv:2405.13717](https://arxiv.org/abs/2405.13717)). An
-honest prover with perfect parts is never wrong, so thirty rounds would settle it. Real optics make errors of their
-own and lose most of the photons, and then it takes many more rounds, and protocols made for that, to tell the two apart. (Impostors who
-share entangled particles beforehand can do better, and protocols are designed to make them need a great many. That
-is the physicists' half of the problem.)
+The best that such a pair can do is to be right 85 % of the time, or wrong in one round of seven (cos² 22.5°:
+[arXiv:1009.2490](https://arxiv.org/abs/1009.2490), [arXiv:2405.13717](https://arxiv.org/abs/2405.13717)). An honest
+prover with perfect parts is never wrong, so thirty rounds would settle it. Real optics make errors of their own and
+lose most of the photons, and then it takes many more rounds, and protocols made for that, to tell the two apart.
+(Impostors who share entangled particles beforehand can do better, and protocols are designed to make them need a
+great many. That is the physicists' half of the problem.)
 
 #### Slide: The radio is two short legs of the prover's loop
 
@@ -102,7 +103,7 @@ is the physicists' half of the problem.)
 The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a Pockels
 cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the basis; the
 photon, sent so as to arrive just after the cell has turned, is detected; the card sends the click back by radio. The
-card is in the loop twice: radio in to trigger out (7 to 11 ns), and detector in to radio out (4.5 to 5 ns). Both are
+card is in the loop twice: radio in to trigger out (7 to 11 ns), and detector in to radio out (about 5 ns). Both are
 estimates.
 
 The optics take longer than the card: the least the whole loop can take is about 62 ns, ±9 m. Two metres of cable cost
@@ -127,9 +128,10 @@ Every section of this part is one of those changes, looked at more closely.
 
 ![The far station, the air, and this card's parts, with the tutorial's section numbers, over a time line](img/t1_00_map.png)
 
-The rest of this tutorial on one page. A message leaves the far station, crosses the air, and passes through this card's
-receive side to the FPGA. The FPGA's table chooses the answer, and it goes out through the transmit side. The number at each part is the section that explains it. The
-strip below is the same way as time, to scale; section 13 goes through it.
+The rest of this tutorial on one page. A message leaves the far station, crosses the air, and passes through this
+card's receive side to the FPGA. The FPGA's table chooses the answer, and it goes out through the transmit side. The
+number at each part is the section that explains it. The strip below is the same way as time, to scale; section 13
+goes through it.
 
 ### 3. One wave, two numbers: I and Q
 
@@ -310,18 +312,19 @@ ever enters, shaped a little like eyes. A threshold through the middle of an eye
 level below, every time, for as long as the eye is open.
 
 So the picture shows two things at once. How tall the eye is says how much more noise the link can stand. How wide it
-is says for how long a sampled radio could take its sample. Noise closes it from above and below, slow electronics from
-the sides. A comparator never picks a moment: for it, what counts is the height, and how soon after the edge the eye opens. The next slide is this board's own signal, one message long.
+is says for how long a sampled radio could take its sample. Noise closes it from above and below, slow electronics
+from the sides. A comparator never picks a moment: for it, what counts is the height, and how soon after the edge the
+eye opens. The next slide is this board's own signal, one message long.
 
 #### Slide: On the way out each threshold is crossed once, at 4.4 ns
 
 ![I and Q at the comparators for all 8 messages, with noise, and the moment of decision](img/t1_eye.png)
 
-Not folded this time: idle, step, and idle again, simulated through this board's own chains: the transmit drive, the modulator, both radio chains as
-laid on the copper, the demodulator and the amplifiers, with the noise of a link across a room. All 8 messages of the
-3 x 3 grid are overlaid, six noisy runs each. On its way out every trace crosses its threshold
-once and stays across until the message ends: the decision
-is 4.4 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
+Not folded this time: idle, step, and idle again, simulated through this board's own chains: the transmit drive, the
+modulator, both radio chains as laid on the copper, the demodulator and the amplifiers, with the noise of a link
+across a room. All 8 messages of the 3 x 3 grid are overlaid, six noisy runs each. On its way out every trace crosses
+its threshold once and stays across until the message ends: the decision is 4.4 ns after the edge reaches the far
+modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
 
 #### When the pattern on the way looks like a message
 
@@ -333,8 +336,8 @@ A finer grid says more with each step, and it brings a new difficulty. In the 5 
 far point leads through other points' windows. While the signal is in one of them the comparators show a perfectly
 good pattern, and it is the wrong one. The table cannot know that the signal is only passing through.
 
-The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 8.9 ns into
-about 10. The question is what to wait with.
+The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 9.3 ns into
+about 10.5. The question is what to wait with.
 A clock would bring back the wait for its next tick. A chain of gates needs none: each gate passes a change on a
 fraction of a nanosecond after it gets it, so the length of the chain is a delay. Here the chain starts when the
 signal leaves the idle's own window. When the change comes out of the far end, the answer is let out and held. If the
@@ -344,8 +347,22 @@ Gates are faster in one chip than in the next, and faster cold than hot. So the 
 that chases its own tail. Counting how often it goes round tells how long a gate takes on this chip today.
 
 **On this board** the 3 x 3 grid can do without the wait, while the paths of I and Q match to 0.3 ns. The 5 x 5 grid
-needs 1 to 1.6 ns of it. The chain is written, and simulated with the delays of a routed ZCU102; it has not run on a
-chip yet ([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
+needs 1 to 1.6 ns of it. The chain is written, and it has run in a real FPGA, though without the card.
+
+#### Slide: The wait keeps the wrong answer in
+
+![Waveforms inside an FPGA: a wrong answer 0.5 ns long without the wait, none with it](img/t1_10_chip.png)
+
+This is the first part of the design that is measured and not simulated. In a bare FPGA of the kind this card plugs
+into, registers played the comparators: the first switches, and 0.7 ns later the second. One output of the table ought
+to say the same before and after. Without the wait it says something else in between. With 12 gates of waiting it does
+not move, and another output, which ought to answer, does so 2.3 ns after the first comparator. How a chip with a
+clock of 4 ns can draw such a picture of itself is in
+[Tutorial 2, section 10](2_sharing_time_across_the_link.md#10-measuring-what-is-smaller-than-the-smallest-step).
+
+The test paid for itself. The ring counted two turns for each one, because the gates of the chain do not all hear the
+"clear" at the same moment. In the simulation every wire had been equally long. It is mended, and
+[`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md) has the numbers.
 
 ### 10. A sampler waits for its clock; a comparator does not
 
@@ -357,8 +374,9 @@ Almost every digital radio works another way. It measures I and Q many times a s
 converter and does the rest as arithmetic. That is flexible, and it is slow in one particular way: every step waits
 for a clock. The converter on this very card hands each sample down nine internal stages, one a tick, before the
 number comes out: 112 ns at 80 million samples a second (its data sheet). A signal that just missed a tick waits up to
-12.5 ns more for the next; the animation shows 120 ns in all. This card's amplifier and comparator have answered after 1.4 ns, the climb of the edge included. In 120 ns
-light travels 36 m, and all of it is doubt about where the prover is.
+12.5 ns more for the next; the animation shows 120 ns in all. This card's amplifier and comparator have answered after
+1.4 ns, the climb of the edge included. In 120 ns light travels 36 m, and all of it is doubt about where the prover
+is.
 
 None of that waiting is thinking. So the answer's path on this card has no clock in it at all. Comparators decide, a
 look-up table combines, and the result leaves the FPGA's pins, each as fast as the signal moves. The converter is
@@ -393,9 +411,16 @@ The animation draws the 3 x 3 grid's four wires and nine cells. The real tables 
 256 entries each, so that they can hold any rule at all
 ([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
 
-Pin to pin that takes about 2.8 ns on a ZCU102 (2.6 to 3.0 at room temperature, estimated). The FPGA tools' timing
-analysis gives 1.7 ns for the fastest chip allowed and 4.6 ns for the slowest, hot; a real board is in between. It is
-the largest single leg of the card's 9 ns.
+Pin to pin that takes about 3.2 ns on a ZCU102. The FPGA tools' timing analysis gives 1.7 ns for the fastest chip allowed
+and 4.6 ns for the slowest, hot. Where a real chip stands between them was measured on one, without this card: its gates, wires and
+pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the card's 9.3 ns.
+
+#### Slide: A chain of gates is a clock-free timer
+
+![Delay against the number of gates, measured, between the tools' slowest and fastest chip](img/t1_11_gates.png)
+
+The chain of section 9, measured gate by gate in the same FPGA. The band is what the tools promise for any chip, from
+the coldest and fastest to the hottest and slowest. A real one at room temperature stands near the fast edge.
 
 ## Part 4. This board
 
@@ -420,11 +445,11 @@ them are the time signals take to cross copper and silicon.
 
 [MP4 for a slide](anim/turnaround.mp4) · [still](anim/turnaround.png)
 
-The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or
-by a data sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the
-FPGA from pin to pin, and the same again on the way out. They add up to 8.9 ns (estimated; 7.1 to 13.1 ns over
-temperature, supply and the spread between parts). In that time light goes 2.7 m. The settling delay of section 9, where the logic uses one, adds
-1 to 1.6 ns.
+The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or by a data
+sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the FPGA from pin
+to pin, and the same again on the way out. They add up to 9.3 ns (estimated; 7.1 to 13.1 ns over temperature, supply
+and the spread between parts). In that time light goes 2.8 m. The settling delay of section 9, where the logic uses
+one, adds 1 to 1.6 ns.
 
 A third of it is the FPGA. More than a fifth is copper: a signal on a circuit board covers about 15 cm a
 nanosecond, so distance on the board is delay.
@@ -444,9 +469,10 @@ path. Everything slow (carrier lock, synthesizers, thresholds, self-test) runs b
 
 ![The board from above with the receive path along one edge and the transmit path along the other](img/t1_07_board.png)
 
-The same blocks on the board as drawn, transmit above and receive below as in the diagram (rev C, 213 x 68.5 mm, eight layers). The antenna jacks are at the free end and the
-FPGA's connector at the other, so each signal crosses the board once and never turns back. The receive chain runs
-along one long edge and the transmit chain along the other, as far apart as the board allows.
+The same blocks on the board as drawn, transmit above and receive below as in the diagram (rev C, 213 x 68.5 mm, eight
+layers). The antenna jacks are at the free end and the FPGA's connector at the other, so each signal crosses the board
+once and never turns back. The receive chain runs along one long edge and the transmit chain along the other, as far
+apart as the board allows.
 
 #### Slide: 1.8 ns of the answer is copper, laid before all else
 
@@ -463,7 +489,7 @@ two summed pairs run 81 mm to the modulator. Each way is 0.9 ns.
 ![The turnaround leg by leg, the last board beside this one](img/t1_latency_legs.png)
 
 Against rev A's measured total. The four large savings: 1.1 ns instead of 7.5 until the received edge reaches its
-threshold (a wider demodulator and amplifiers), a 0.225 ns comparator with LVDS outputs instead of a 4.4 ns one, 2.8 ns through
+threshold (a wider demodulator and amplifiers), a 0.225 ns comparator with LVDS outputs instead of a 4.4 ns one, 3.2 ns through
 a larger and faster FPGA instead of 5.6, and LVDS pins straight into the modulator instead of a 2.4 ns driver.
 
 The first bar has a story. Rev A's received edge was 5 to 9 ns slower than its own model, because the model had left out
@@ -494,9 +520,9 @@ and from it a greatest distance.
 
 For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 dB (simulated). Both are counted as
 the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. How long the
-logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are over
-in a fraction of a nanosecond. That is the width of the bands. At the left edge the logic waits 1 ns, and the card answers in 10 ns; at
-the right edge it does not wait, and answers in 9.
+logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are
+over in a fraction of a nanosecond. That is the width of the bands. At the left edge the logic waits 1 ns, and the
+card answers in 10.5 ns; at the right edge it does not wait, and answers in 9.3.
 
 The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.7 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
@@ -525,11 +551,11 @@ the reach is 2 km.
 
 ![Signal to noise against distance, with the grids' needs](img/t1_08_range.png)
 
-The link budget at 5.8 GHz with a dish at each end that gathers 250 times what a plain antenna would (24 dBi)
-and the card at the dish: 100 mW (+20 dBm) at the transmitter's peak
-gives 44 dB of signal to noise at 1 km, with 4 dB allowed for cables and pointing (estimated). Holding 6 dB back for weather, the 3 x 3 grid reaches
-2.0 km and the 5 x 5 grid 1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and
-2.8 km; the antenna jacks can already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
+The link budget at 5.8 GHz with a dish at each end that gathers 250 times what a plain antenna would (24 dBi) and the
+card at the dish: 100 mW (+20 dBm) at the transmitter's peak gives 44 dB of signal to noise at 1 km, with 4 dB allowed
+for cables and pointing (estimated). Holding 6 dB back for weather, the 3 x 3 grid reaches 2.0 km and the 5 x 5 grid
+1.3 km. A +27 dBm amplifier and a low-noise amplifier at each dish take that to 4.6 and 2.8 km; the antenna jacks can
+already feed them DC ([`docs/ROOF_AND_LAB.md`](../ROOF_AND_LAB.md), section 4).
 
 #### The message comes twice
 
@@ -619,8 +645,9 @@ against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 
 | | |
 |---|---|
+| measured, in an FPGA without the card | the settling delay and its gates: 0.71 to 0.73 of the time that the tools give for the slowest chip |
 | measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
-| simulated or estimated, for this board | everything else above: 8.9 ns typical (about 10 with a settling delay), 32 and 36 dB, 2.0 km |
+| simulated or estimated, for this board | everything else above: 9.3 ns typical (about 10.5 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 
 The sources: [`sim/concept/NOTES.md`](../../sim/concept/NOTES.md) (noise, timing, position),

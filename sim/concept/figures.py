@@ -50,7 +50,7 @@ def snr():
     fs.refline(ax, 1, "one an hour")
     ax.text(31.9, 1e-6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="right", va="center")
     ax.text(36.2, 1e7, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
-    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10 ns. Right edge: no wait, and 9 ns.")
+    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.3 ns.")
     ax.set_xlabel("signal to noise at full transmit power, in 200 MHz (dB)")
     ax.set_ylabel("false messages an hour")
     keep("t1_snr_needed", data)
@@ -119,7 +119,7 @@ def legs():
     ax.set_xlim(0, 11)
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
-    fs.footer(fig, "Not counted: the settling delay of 1 to 1.6 ns that the finer grid needs. With it, about 10 ns. sim/concept/latency.py")
+    fs.footer(fig, "Not counted: the settling delay of 1 to 1.6 ns that the finer grid needs. With it, about 10.5 ns. sim/concept/latency.py")
     fs.save(fig, "t1_latency_legs")
 
 
@@ -134,7 +134,7 @@ def position():
     x0, x1 = 56.0, 152.0
     xm = (x0 + x1) / 2
     rows = [("a clocked software radio", "1.72 µs (published)", soft, soft, fs.AQUA, "516 m"), ("this card's predecessor", "20 to 25 ns (measured)", a_lo, a_hi, fs.ORANGE, "6 to 7.5 m"),
-            ("this card", "9 to 10 ns (estimated)", 8.9, new, fs.BLUE, "3 m")]
+            ("this card", "about 10 ns (estimated)", 9.3, new, fs.BLUE, "3 m")]
     fs.text(ax, xm, 74.6, "verifiers 1 km apart", size=fs.T_SMALL, weight="bold")
     k = (x1 - x0) / 1000.0
     for (name, sub, lo, hi, col, m), y in zip(rows, (66.5, 57.5, 48.5)):

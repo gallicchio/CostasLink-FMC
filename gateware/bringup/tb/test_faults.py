@@ -84,6 +84,7 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged U650\.IN- and IN\+  ->  the reference's square wave turned over: the same frequency
 ^R(795|1620|1622) missing  ->  the output driver's own 150 kohm pulls its inhibit up as well (LMG1025, 6.3.1)
 ^R669 (missing|of twice)  ->  2.7 to 3.3 V on the clock buffer's select, whose limit is 3.6 V
+^R668 of twice  ->  1.70 V on the clock buffer's select, which asks for 1.75 (0.7 of 2.5 V): nearly every part takes it as high
 ^R(40[56]|41[0-9]) of twice  ->  a series resistor in a digital line, of twice the value: slower, the same levels
 ^R1207 missing  ->  a pull-down that counts only while the logic rail is off
 ^R796 (missing|of twice)  ->  a pull-down that counts only until the expander drives the net: from power-on to the program's first word

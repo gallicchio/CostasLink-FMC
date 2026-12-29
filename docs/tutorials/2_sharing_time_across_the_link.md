@@ -1,17 +1,19 @@
 # Tutorial 2: sharing time across the link
 
-In Tutorial 1 two *verifiers*, stations either side of a place, send challenges to a *prover* who claims to stand there, and
-time the answers. They can do that only as well as their two clocks agree. The same radio link that carries
+In Tutorial 1 two *verifiers*, stations either side of a place, send challenges to a *prover* who claims to stand
+there, and time the answers. They can do that only as well as their two clocks agree. The same radio link that carries
 the challenges can compare the clocks, and rev C of this board was drawn to do that well. The method is two-way time
-transfer. Radio astronomers who have worked with very long baseline interferometry (VLBI) will recognise two of its tools: a group delay (when a mark arrives) that
-finds the cycle, and a phase delay (where the carrier's wave stands) that reads it.
+transfer. Radio astronomers who have worked with very long baseline interferometry (VLBI) will recognise two of its
+tools: a group delay (when a mark arrives) that finds the cycle, and a phase delay (where the carrier's wave stands)
+that reads it.
 
-It needs little from Tutorial 1: a carrier is a steady radio wave, and between messages the transmitter goes on sending it
-bare, which is called the *idle*. Twelve animations and twelve slides: why stations share
-time, four steps of the method, which any pair of radios could use, and nine on how this board is built for it. Each animation is in [`anim/`](anim/)
-as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
-says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
-One thing on this card is measured: the FPGA's time stamper.
+It needs little from Tutorial 1: a carrier is a steady radio wave, and between messages the transmitter goes on
+sending it bare, which is called the *idle*. Thirteen animations and twelve slides: why stations share time, four
+steps of the method, which any pair of radios could use, and nine on how this board is built for it. Each animation is
+in [`anim/`](anim/) as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The
+tag at the top right says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated**
+or **measured**. What is measured
+was measured in a bare FPGA: the time stamper of section 8, and the picture of a wire in section 10.
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md). After:
@@ -80,8 +82,9 @@ phase can be read to a small part of a cycle, and it repeats 5 billion times a s
 The cure is a coarser ruler that is only good enough to name the tick. Each row of the animation is the one above,
 enlarged.
 
-The coarsest ruler here is GPS. It is not needed for that: the link carries messages, so a mark could just as well be sent with its
-number, as systems that share time over fibre do. But a GPS receiver costs little, works from the moment it is switched on, and tells the station the date as well.
+The coarsest ruler here is GPS. It is not needed for that: the link carries messages, so a mark could just as well be
+sent with its number, as systems that share time over fibre do. But a GPS receiver costs little, works from the moment
+it is switched on, and tells the station the date as well.
 
 ![Three rulers on one time axis: GPS, the marks, the carrier's phase](img/t2_02_rulers.png)
 
@@ -100,10 +103,11 @@ the phase delay of VLBI, on one link.
 
 [MP4 for a slide](anim/phase.mp4) · [still](anim/phase.png)
 
-How does a phase become a time? Station B hears A's carrier and holds it against its own. The two waves have the same rate,
-because one clock is steered to the other, but they are not in step. The receiver's I and Q give the angle between them directly: it is the angle at which the
-point stands on the I/Q plane. A whole turn is one cycle, 190 ps at 5.25 GHz, so 72° is a fifth of that: B reads A's wave
-38 ps late. Or late by 38 ps and one whole cycle, or two: a phase cannot tell, and there the marks help.
+How does a phase become a time? Station B hears A's carrier and holds it against its own. The two waves have the same
+rate, because one clock is steered to the other, but they are not in step. The receiver's I and Q give the angle
+between them directly: it is the angle at which the point stands on the I/Q plane. A whole turn is one cycle, 190 ps
+at 5.25 GHz, so 72° is a fifth of that: B reads A's wave 38 ps late. Or late by 38 ps and one whole cycle, or two: a
+phase cannot tell, and there the marks help.
 
 A does the same with B's carrier. From here on it is section 1 again: half the difference of the two readings is the clocks'
 offset, and the path drops out.
@@ -146,9 +150,9 @@ Two-way transfer rests on one assumption: that the trip from A to B takes as lon
 lengthens both alike changes nothing. Whatever lengthens one of them only is read as a clock error, of half its size.
 Nothing in the readings gives it away.
 
-One such difference is built into the world. While a mark flies, the Earth turns, and the station it flies to has moved: the trip eastward is a little
-longer than the trip westward. It makes up to 5 ps of clock error for each kilometre of east-west distance. It is known
-exactly from where the stations stand, so it is subtracted.
+One such difference is built into the world. While a mark flies, the Earth turns, and the station it flies to has
+moved: the trip eastward is a little longer than the trip westward. It makes up to 5 ps of clock error for each
+kilometre of east-west distance. It is known exactly from where the stations stand, so it is subtracted.
 
 ![Both directions through both stations: what is shared and what is not](img/t2_04_stays.png)
 
@@ -195,10 +199,10 @@ is corrected. Too eagerly, and B follows every noisy reading. Somewhere in betwe
 same idea steers a quartz by GPS, and it ties the quartz inside a hydrogen maser to the atoms: a flywheel for the
 short run, a reference for the long run.
 
-Counted in picoseconds, even a good quartz has wandered after a few hundredths of a second. So on this card the best speed is near 20 Hz, a
-correction that settles in about that time. It leaves about
-0.5 ps between the two clocks, where 1 Hz would leave 7 ps and 100 Hz about 0.8 (computed, from the oscillator's data
-sheet and the marks' simulated noise at 38 dB).
+Counted in picoseconds, even a good quartz has wandered after a few hundredths of a second. So on this card the best
+speed is near 20 Hz, a correction that settles in about that time. It leaves about 0.5 ps between the two clocks,
+where 1 Hz would leave 7 ps and 100 Hz about 0.8 (computed, from the oscillator's data sheet and the marks' simulated
+noise at 38 dB).
 
 ![The station clock's phase noise at the FPGA, with the jitter in two bands](img/t2_station_clock.png)
 
@@ -230,9 +234,10 @@ After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a 
 5.0 ps rms; two runs two minutes apart agree to 0.6 ps
 ([`gateware/timing/nocard/BOARD_TEST.md`](../../gateware/timing/nocard/BOARD_TEST.md)).
 
-That the two runs agree has a second meaning. The error belongs to the place along the chain, and it is the same every time. Two stations
-in step would have every mark land on the same place, with the same error, and no averaging would help. So the marks are sent at slightly shifting
-times, known to both sides. They land all along the chain, and then the errors average like noise.
+That the two runs agree has a second meaning. The error belongs to the place along the chain, and it is the same every
+time. Two stations in step would have every mark land on the same place, with the same error, and no averaging would
+help. So the marks are sent at slightly shifting times, known to both sides. They land all along the chain, and then
+the errors average like noise.
 
 ### 8. The card times its own receiver and transmitter
 
@@ -247,8 +252,9 @@ report that the other clock has moved, when only its own amplifiers have.
 
 The cure is an old one from radio astronomy, where a calibration tone is fed into the receiver at the telescope. Send
 something whose time you know down the same path as the thing you want to know. Here it is a tone made from the
-station clock. It lies exactly on the carrier, enters where the carrier enters, and suffers what it suffers. At 5.25 GHz a delay of 1 ps turns its
-phase by 1.9°, which is easy to read. Subtract it, and what the receiver's radio part added is gone, whatever the temperature.
+station clock. It lies exactly on the carrier, enters where the carrier enters, and suffers what it suffers. At 5.25
+GHz a delay of 1 ps turns its phase by 1.9°, which is easy to read. Subtract it, and what the receiver's radio part
+added is gone, whatever the temperature.
 
 The tone has a limit. After the demodulator it is a steady level, and a steady level cannot show that the
 comparators and the FPGA behind it have become slower. Those delay the marks, not the carrier's phase. The marks have
@@ -282,11 +288,12 @@ multiple of 250 MHz, up past 6 GHz. On a spectrum analyser that is a row of line
 Every tooth is locked to the clock, because it is the clock. The card has two carriers, one for each direction when
 both run at once, and they were put where teeth fall: 5.25 GHz is 21 × 250 MHz and 5.75 GHz is 23 × 250 MHz. A little
 of the comb is let into the receiver's input, where the receiver sees it as a faint steady tone exactly on its
-carrier. (To measure it, the receiver is tuned 0.2 MHz to one side. The tone then comes out as a slow wave instead of a steady level, which cannot be
-mistaken for the electronics' own offset.) That is done between the turns of section 11, when nothing else arrives. The tone set out with the station
-clock's own timing, so its phase at the far end of the receive chain follows the chain's delay as the card warms. (A
-phase repeats every cycle, 190 ps, so one tone shows the changes of the delay, not all of it.) Radio astronomers will
-know this as the phase-calibration tone of very long baseline interferometry.
+carrier. (To measure it, the receiver is tuned 0.2 MHz to one side. The tone then comes out as a slow wave instead of
+a steady level, which cannot be mistaken for the electronics' own offset.) That is done between the turns of section
+11, when nothing else arrives. The tone set out with the station clock's own timing, so its phase at the far end of
+the receive chain follows the chain's delay as the card warms. (A phase repeats every cycle, 190 ps, so one tone shows
+the changes of the delay, not all of it.) Radio astronomers will know this as the phase-calibration tone of very long
+baseline interferometry.
 
 ![The comb's lines from 4.5 to 6.5 GHz at the receiver's input](img/t2_tone_comb.png)
 
@@ -308,11 +315,11 @@ The tone of the last section is faint. At the converter that turns the receiver'
 of one step high. A converter can only say which step the voltage stands on, as a ruler without fine marks can only say
 "more than 20, less than 21". A wave that stays between two marks leaves no trace at all in the numbers.
 
-The way out is to move the ruler. Lift the signal by an eighth of a step and record again, then by two eighths, and so on.
-In some of the eight records the wave straddles a mark: its crests are counted one higher and its troughs are not. How
-often that happens depends on the wave's true height, and over the eight records it comes out nearly exactly. The lifts do the coarse part, and the
-receiver's own small noise smooths what is left between them. The mean shows
-the wave at its right size, though no single number in any record was finer than a whole step.
+The way out is to move the ruler. Lift the signal by an eighth of a step and record again, then by two eighths, and so
+on. In some of the eight records the wave straddles a mark: its crests are counted one higher and its troughs are not.
+How often that happens depends on the wave's true height, and over the eight records it comes out nearly exactly. The
+lifts do the coarse part, and the receiver's own small noise smooths what is left between them. The mean shows the
+wave at its right size, though no single number in any record was finer than a whole step.
 
 This is called dither, and it is why a recording needs far fewer bits than one would think. Noise can do the lifting by
 itself, if there is enough of it. Radio telescopes often record the sky with only one or two bits a sample, because the
@@ -322,6 +329,26 @@ the sensitivity that perfect converters would give, two bits 88 %.
 On this board the receiver's own noise is too small to do it alone, a small part of a step. So the program lifts the signal
 through a register that the converter has for another purpose, setting its zero. The tone then reads true to 0.2 %
 (on the simulated board).
+
+#### The same trick in time
+
+![A slow clock that sees a fast edge](anim/sampler.gif)
+
+[MP4 for a slide](anim/sampler.mp4) · [still](anim/sampler.png)
+
+Dither moves the voltage under a coarse ruler. The same can be done with time. A register in an FPGA looks at a wire
+once a tick, every 4 ns, and what happens between two ticks it never sees. But if the same thing happens again and
+again, the register can look at the next one a little later than at the last. A few hundred looks later it has seen
+every moment once, and the looks side by side are a picture of the event with a point every 12 ps.
+
+A look says only 0 or 1. Near an edge some looks find it passed already and some do not, because every clock trembles
+a little. So each point is looked at 256 times, and the share of ones says where in the edge it is. The fastest
+sampling oscilloscopes work this way, and so do pump-and-probe experiments with lasers: a slow detector, and a delay
+that is moved in small steps.
+
+The waveform in the animation is real. It comes from an FPGA that measured itself while it tried out the settling
+delay of
+[Tutorial 1, section 9](1_a_radio_that_answers_in_ten_nanoseconds.md#9-the-pattern-of-comparators-is-the-message).
 
 ### 11. Taking turns costs one flight time per turn
 
@@ -359,10 +386,10 @@ the time stamper's 5 ps is for one edge, and there are tens of thousands a secon
 
 ![Published time-transfer links and this pair of cards' prediction](img/t2_state_of_art.png)
 
-Published links and one cable test of ours, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from GPS
-common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.1 ps of noise or less
-and 5 to 15 ps of error, level with the best radio links. It is a prediction: the hatched bar is the only one on the
-slide for something not yet built.
+Published links and one cable test of ours, with the noise after averaging as a dot and the error or slow drift as the
+bar's right end, from GPS common view down to optical two-way transfer with frequency combs. This pair of cards is
+predicted at 0.1 ps of noise or less and 5 to 15 ps of error, level with the best radio links. It is a prediction: the
+hatched bar is the only one on the slide for something not yet built.
 
 ---
 

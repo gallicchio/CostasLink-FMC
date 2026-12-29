@@ -1,6 +1,6 @@
 # The clockless path through each carrier's FPGA, by Vivado's timing analysis (2026-11-25)
 
-**These are a tool's figures, not measurements.** Vivado 2022.1 placed and routed `gateware/fastpath/fastpath.v` on
+**These are a tool's figures, not measurements.** What a real chip does with the same kind of path was measured on 2026-12-29 ("On a real chip", below): 0.71 to 0.73 of the slow corner. Vivado 2022.1 placed and routed `gateware/fastpath/fastpath.v` on
 each carrier site from the constraint file `gen/fmc_pins.py` writes for it, and its static timing analysis gave the
 delay from input pin to output pin. Test 2 of the plan measures the same paths on the bench.
 `python3 tools/fastpath_timing.py` remakes every row.
@@ -72,8 +72,8 @@ only some of them have switched. The rows above are for that table. What it does
   comes back, so a short peak of noise never gets to the end.
 * **At its end the table's answer is held and let out, until the signal is back at the idle.** So the windows that it crosses on its way back do not show either.
 * **The table works while the chain runs**, so the wait replaces the table's delay instead of adding to it. `plain` = 1 takes the chain out: the table's output at every moment.
-* **The delay is a setting in gates; a ring turns it into nanoseconds.** With `ring` = 1 the chain feeds itself, and a counter reads its period with two settings. The difference is the
-  gates' delay on that chip at that temperature. Without this the same setting is twice as long in a slow chip as in a fast one.
+* **The delay is a setting in gates; a ring turns it into nanoseconds.** With `ring` = 1 the chain feeds itself, and a counter reads its period. The period is the chain's own delay at that
+  setting plus one constant (the way back round), so the difference between two settings is the delay between them on that chip at that temperature. Without this the same setting is twice as long in a slow chip as in a fast one.
 * The detectors' answer leg goes past it (`ov`).
 
 **Simulated with the concept model's noisy messages** (`gateware/fastpath/settle_check.py 60`, 11 s; a gate with its wire taken as 0.15 ns, the table as 0.45), 5 x 5 grid, 1440 messages a row:
@@ -93,16 +93,16 @@ the plain table gave 946 false answers, 9 gates 27, 13 gates none.
 | | slow corner | fast corner |
 |---|---|---|
 | the plain table, through this module | 4.6 ns | 1.9 ns |
-| 6 gates | 6.2 | 2.7 |
-| 12 gates | 7.8 | 3.5 |
-| 24 gates | 10.3 | 4.6 |
-| one gate more | 0.22 | 0.10 |
+| 6 gates | 5.9 | 2.5 |
+| 12 gates | 7.4 | 3.2 |
+| 24 gates | 10.0 | 4.5 |
+| one gate more | 0.24 | 0.11 |
 
 * The module costs the plain table one gate more: up to 0.6 ns at the slow corner against the rows above.
-* **The routed netlist, simulated with Vivado's delays on every gate and wire** (`settle_routed.py`, 40 s), takes all of 192 noisy 5 x 5 messages at 25 dB: from 6 gates up at the slow corner, from 8 at the
-  fast one. The plain table shows another message for up to 0.55 ns at both. Too few gates are worse than none: the wrong pattern is then held for the whole message.
+* **The routed netlist, simulated with Vivado's delays on every gate and wire** (`settle_routed.py`, 40 s), takes all of 192 noisy 5 x 5 messages at 25 dB: from 6 gates up at the slow corner, from 10 at the
+  fast one (8 there lose 3). The plain table shows another message for up to 0.6 ns at both. Too few gates are worse than none: the wrong pattern is then held for the whole message.
 * So the 5 x 5 grid's answer comes 1.0 to 1.6 ns after the plain table's, as the budget has it.
-* On the ZedBoard a gate costs 0.78 ns (slow) or 0.26 (fast), so two to six gates are enough there (`settle_zedboard.txt`; not simulated after routing).
+* On the ZedBoard a gate costs 0.80 ns (slow) or 0.28 (fast), so two to six gates are enough there (`settle_zedboard.txt`; not simulated after routing).
 
 ### Silence after an answer (`quiet.v`, 2026-12-29)
 
@@ -123,7 +123,34 @@ straight after a message.
 * **It does not cure thresholds set on the idle alone**: at -11 dB 32 of 128 messages then showed another pattern while they lasted, with it or without. Set them on received messages.
 * The answer is now 12 to 16 ns long and not 20. The far side needs 1.6 ns of settling delay and its own edge, so that is long enough.
 
-Not done: a table that software loads, and the two modules inside the bring-up core. Nothing here has run on a chip.
+Not done: a table that software loads, and the two modules inside the bring-up core.
+
+## On a real chip (measured, 2026-12-29)
+
+`settle.v`, `quiet.v` and tables of the same kind ran in the ZU9EG of a ZCU102 with no card (`gateware/fastpath/chip/`: `chip_core.v`, `run_chip.py`; the numbers in `measured.json`). Registers play
+the eight comparators, in steps of 12 ps, and an oscilloscope made of registers draws the nets: the same 256 ns again and again, looked at 12 ps later each time, 256 looks a point. A run takes half a
+minute and repeats to 5 ps. The chip stood at about 30 C. `run_chip.py --sim` runs the same steps against a simulated board.
+
+| | measured | Vivado, slow corner | fast corner | measured / slow |
+|---|---|---|---|---|
+| a long way round, mostly wire | 3.89 ns | 5.50 | 3.70 | 0.71 |
+| out of a pin and back in, two pins (SSTL at 1.2 V, not the card's LVDS) | 3.70, 3.72 | 5.23, 5.22 | 3.48, 3.51 | 0.71 |
+| the chain, each gate more | 0.169 | 0.232 | 0.158 | 0.73 |
+| the chain, 2, 12 and 24 gates | 0.42, 2.18, 3.93 | 0.51, 2.95, 5.30 | 0.37, 2.04, 3.64 | 0.83, 0.74, 0.74 |
+| four outputs' tables | 0.11, 0.18, 0.24, 0.36 | 0.10, 0.25, 0.34, 0.53 | 0.14, 0.21, 0.30, 0.40 | too short to say |
+
+(Each is less the comparator's own net, and in doubt by about 0.05 ns, because the scope's clock does not reach all its registers at the same moment. So the short delays say nothing about a ratio.
+The chain is 0.053 ns and 0.73 of Vivado's slow corner, to 13 ps rms over all 24 lengths, which is why its shortest settings look slower than the rest.)
+
+* **This chip is 5 to 7 % slower than Vivado's fast corner and takes 0.71 to 0.73 of its slow one**: by its gates, its wires and its pins. So the ZCU102's 4.2 to 4.6 ns become 3.0 to 3.4 at room temperature. It is one chip.
+* **The settling delay does what it is for.** Two comparators that switch 0.7 ns apart make an output that should stay quiet say the wrong thing for 0.54 ns through the plain table. Behind 12 gates it does
+  not move in any of 256 looks. A wrong pattern gets out if it lasts 0.7 ns with 4 gates, 1.3 with 8, 2.2 with 12 (steps of 0.1); a lone peak of noise 0.85, 1.45 and 2.3 ns.
+* **`quiet.v` works**: a ghost 4 ns after a message is answered without it and not with it. Silence began 14 ns after go.
+* **The ring counted double, and is mended.** `away` reaches the gates up to 0.4 ns apart. When go cleared the chain, the last gate was cleared first, saw the one in front of it still up, and rose again:
+  two edges a turn, and a calibration wrong by a factor of two. Now the clear holds until every gate is down (`hold` in `settle.v`). The ring's period less the scope's delay is then the same for every
+  length, 1.23 to 1.25 ns from 12 gates on. The simulation had equal wires and could not show it; `settle_check.py` now has a chip with unequal ones, on which the old module fails.
+* **For the same reason a return to the idle must last 0.5 ns to clear all 24 gates.** In simulated noise that makes 9 % more false answers behind 1 ns of waiting and 25 % behind 1.3 ns (idle at 17 dB), as if the signal were less than 0.1 dB weaker: nothing to change.
+* **With one gate nothing is answered**: go comes before the table does, and what is held is still the idle's. The shortest setting has to be longer than the table.
 
 ## Reading them
 
@@ -131,8 +158,8 @@ Not done: a table that software loads, and the two modules inside the bring-up c
   slow corner is what Vivado gave rev A's own clockless path on the PYNQ-Z2 (8.5 to 9.3 ns within one bank,
   `bringup/LATENCY.md`). Rev A's bench then measured that path at 5.0 to 6.25 ns at room temperature: 0.6 to 0.67
   of the slow-corner figure.
-* **Scaled the same way, either leg on a ZCU102 is about 2.5 to 2.8 ns at room temperature**, and on a ZC706 about
-  3 to 4.4 ns. That is an estimate from one board's ratio, on another family.
+* **Either leg on a ZCU102 is about 2.8 to 3.0 ns at room temperature**, by the ratio measured on its own chip (above). On a ZC706 it is about
+  3 to 4.4 ns by the PYNQ-Z2's ratio, which is that family's: an estimate.
 * **Crossing from one bank to the next costs 0.1 to 0.4 ns on a ZCU102** (comparators to transmit pairs against
   either leg alone), far from the 3.5 to 4 ns rev A lost crossing its die: these two banks are neighbours. The
   two legs the protocol needs do not cross at all.
@@ -152,5 +179,4 @@ Not done: a table that software loads, and the two modules inside the bring-up c
 ## Not done
 
 * Two modules on one ZCU102 with a function of both modules' comparators.
-* The settle strobe on a chip: its ring read, its delay against a scope.
-* A measurement.
+* The same measurement from pin to pin through LVDS buffers, with the card or a loop on the connector.

@@ -645,7 +645,7 @@ what changed, and what was weighed and left.
   FPGA's fabric, and the FPGA's own LVDS pairs summed into a linear modulator. Nothing clocked is in the path: an ADC's
   pipeline alone (the AD9251's is 9 cycles, 112 ns) is ten times the budget. An envelope receiver needs no lock but
   has one dimension: 1 of 8 would be nine levels on one axis, where the grid has three on two.
-- Where the turnaround's time is (LATENCY_ESTIMATE.md): the FPGA 2.6 to 3.0 ns, the two RF chains 1.9 ns as laid,
+- Where the turnaround's time is (LATENCY_ESTIMATE.md): the FPGA 3.0 to 3.4 ns (2.6 to 3.0 until a chip was measured on 2026-12-29), the two RF chains 1.9 ns as laid,
   the received edge about 1 ns, the comparator 0.23 ns, and copper. **The copper has a floor set by the board's
   length**: the antennas are 111 mm from the connector, there and back is 222 mm, 1.5 ns at 6.7 ps/mm, whichever part
   of it is RF line and whichever baseband. Only a shorter board lowers that (20 mm is 0.27 ns), and the board is full.

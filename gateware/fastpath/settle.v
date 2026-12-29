@@ -17,9 +17,13 @@
 //          ov = 1: `base` goes out whatever the radio says (the detectors' answer leg).
 //   ring   1: the chain feeds itself and rings; its period, less that with another start, is the gates' delay on this
 //          chip at this temperature. That is how a setting in stages becomes one in nanoseconds.
+//   hold   only for the ring: once go has risen, `away` stays down until every gate of the chain is down. Without it the
+//          last gate, cleared before the one in front of it, rose a second time, and a counter saw two edges a turn
+//          (measured on a ZU9EG, 2026-12-29: `away` reaches the gates up to 0.4 ns apart; a simulation with equal wires
+//          does not show it). For the same reason a return to the idle must last about 0.5 ns to clear all 24 gates.
 //
 // No clock anywhere. The gates are placed by hand as LUTs, because a synthesizer would remove a chain that does nothing
-// but wait. The two loops (q, and the ring) are meant; the constraints file says so to Vivado.
+// but wait. The three loops (q, the ring, and its hold) are meant; the constraints file says so to Vivado.
 `default_nettype none
 module settle #(parameter N = 24, W = 12) (
     input  wire         i_lo, i_hi, q_lo, q_hi,      // IW2, IW3, QW2, QW3
@@ -33,8 +37,11 @@ module settle #(parameter N = 24, W = 12) (
     (* dont_touch = "true" *) wire away;
     (* dont_touch = "true" *) wire [N:0] x;
     assign x[0] = 1'b0;
-    // ring ? !go : !(i_lo & !i_hi & q_lo & !q_hi)
-    (* dont_touch = "true" *) LUT6 #(.INIT(64'h0000FFDFFFFFFFDF)) u_away (.O(away), .I0(i_lo), .I1(i_hi), .I2(q_lo), .I3(q_hi), .I4(ring), .I5(x[N]));
+    wire any = |x[N:1];
+    (* dont_touch = "true" *) wire hold;
+    (* dont_touch = "true" *) LUT4 #(.INIT(16'hEA00)) u_hold (.O(hold), .I0(x[N]), .I1(any), .I2(hold), .I3(ring));       // ring & (go | any & hold)
+    // ring ? !hold : !(i_lo & !i_hi & q_lo & !q_hi)
+    (* dont_touch = "true" *) LUT6 #(.INIT(64'h0000FFDFFFFFFFDF)) u_away (.O(away), .I0(i_lo), .I1(i_hi), .I2(q_lo), .I3(q_hi), .I4(ring), .I5(hold));
     genvar k;
     generate
         for (k = 0; k < N; k = k + 1) begin : st     // away & (start | the stage before)

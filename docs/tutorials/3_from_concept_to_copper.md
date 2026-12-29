@@ -341,7 +341,9 @@ the air comes.)
 
 ## What this did not do
 
-- **Nothing here is measured.** Every model was written from data sheets, makers' files and the board's own
+- **No rev C board exists, so nothing here is measured on one.** One part of the logic has met a real chip, and it had a
+  fault that its simulation could not show ([Tutorial 1, section 9](1_a_radio_that_answers_in_ten_nanoseconds.md#9-the-pattern-of-comparators-is-the-message)).
+  Every model was written from data sheets, makers' files and the board's own
   geometry. A fault that is in the data sheet, or in what was assumed about a part, is in every model at once.
 - **Rev A's lesson stands.** Its received edge was 5 to 9 ns slower than its model, and it took two months to find the
   likely reason (section 6). The first measurement on a built board is that edge.

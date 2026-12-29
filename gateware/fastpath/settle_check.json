@@ -427,8 +427,29 @@
   ]
  },
  "ring_period_ps": {
-  "4": 1050.0,
-  "8": 1650.0,
-  "16": 2850.0
+  "4": 1350.0,
+  "8": 1950.0,
+  "16": 3150.0
+ },
+ "uneven": {
+  "skew_ps": 400,
+  "ring_period_ps": {
+   "4": 2150.0,
+   "8": 2750.0,
+   "16": 3950.0,
+   "24": 5150.0
+  },
+  "messages": {
+   "messages": 1440,
+   "right": 1440,
+   "another_pattern": 0,
+   "nothing": 0,
+   "answered_twice": 0,
+   "first_edge_to_answer_ns": [
+    3.1,
+    3.1,
+    3.1
+   ]
+  }
  }
 }

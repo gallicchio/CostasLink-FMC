@@ -25,6 +25,7 @@ import model as M                                                       # noqa: 
 OUT = os.path.join(ROOT, "build", "settle")
 IDLE, GAP = 0x33, 80000                                                 # the idle's pattern; ps from one message to the next
 GATE, TABLE = 150, 450
+SKEW = 400                                                              # ps between the first and the last gate that hears the clear: measured on a ZU9EG (chip/), 2026-12-29
 
 
 def pattern(I, Q):
@@ -63,11 +64,11 @@ def edges(n, snr, runs, rng, msgs=None, echo=None):
     return ev, said, at
 
 
-def run(name, ev, stages, ring=False, quiet=False):
+def run(name, ev, stages, ring=False, quiet=False, tb="tb"):
     a, b = os.path.join(OUT, name + ".in"), os.path.join(OUT, name + ".out")
     with open(a, "w") as h:
         h.writelines("%d %02x\n" % e for e in ev)
-    subprocess.run([shutil.which("vvp"), os.path.join(OUT, "tb"), "+in=" + name + ".in", "+out=" + name + ".out", "+stages=%d" % stages] + (["+ring"] if ring else []) + (["+quiet"] if quiet else []), check=True, cwd=OUT, stdout=subprocess.DEVNULL)
+    subprocess.run([shutil.which("vvp"), os.path.join(OUT, tb), "+in=" + name + ".in", "+out=" + name + ".out", "+stages=%d" % stages] + (["+ring"] if ring else []) + (["+quiet"] if quiet else []), check=True, cwd=OUT, stdout=subprocess.DEVNULL)
     return [ln.split() for ln in open(b)]
 
 
@@ -113,8 +114,9 @@ def idle_noise(rng, snr, us):
 def main():
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 40
     os.makedirs(OUT, exist_ok=True)
-    subprocess.run([shutil.which("iverilog"), "-g2012", "-Ptb.GATE=%d" % GATE, "-Ptb.TABLE=%d" % TABLE, "-o", os.path.join(OUT, "tb"),
-                    os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v"), os.path.join(HERE, "quiet.v")], check=True)
+    for tb, skew in (("tb", 0), ("tb_uneven", SKEW)):
+        subprocess.run([shutil.which("iverilog"), "-g2012", "-Ptb.GATE=%d" % GATE, "-Ptb.TABLE=%d" % TABLE, "-Ptb.SKEW=%d" % skew, "-o", os.path.join(OUT, tb),
+                        os.path.join(HERE, "tb_settle.v"), os.path.join(HERE, "settle.v"), os.path.join(HERE, "quiet.v")], check=True)
     res = dict(what="simulated: gateware/fastpath/settle_check.py", gate_ps=GATE, table_ps=TABLE, grids={}, idle={})
     rng = np.random.default_rng(1)
     ok = True
@@ -165,6 +167,17 @@ def main():
     res["ring_period_ps"] = dict(zip(("4", "8", "16"), per))
     print("ring: periods %s ps for 4, 8 and 16 stages, so %.1f ps a stage (it is %d)" % (per, one, GATE))
     ok &= abs(one - GATE) < 1
+    # a chip whose wires are not equal: one edge a turn all the same (its period then holds the whole chain), and the messages still right
+    per = []
+    for stages in (4, 8, 16, 24):
+        o = [int(x[0]) for x in run("uring%d" % stages, [(200000, IDLE)], stages, ring=True, tb="tb_uneven") if x[1] == "ring"]
+        per.append((stages, float(np.min(np.diff(o))), float(np.max(np.diff(o)))))
+        ok &= per[-1][1] == per[-1][2] > stages * GATE
+    ev, said, end = edges(2, 25.0, runs, rng)
+    r = judge(ev, said, end, run("uneven", ev, 16, tb="tb_uneven"))
+    res["uneven"] = dict(skew_ps=SKEW, ring_period_ps={str(a): b for a, b, _ in per}, messages=r)
+    print("a chip whose gates hear the clear up to %d ps apart: ring %s ps for 4, 8, 16 and 24 stages; 5x5 at 25 dB, 16 stages: %d of %d messages right" % (SKEW, [round(b) for _, b, _ in per], r["right"], r["messages"]))
+    ok &= r["right"] == r["messages"]
     # what must hold: the plain table shows other patterns on the 5 x 5 grid; 15 stages (1.8 ns) show none at 25 dB, 11 (1.2 ns) none at 38
     g = res["grids"]
     ok &= g["5x5 at 25 dB"]["0"]["another_pattern"] > 0.3 * g["5x5 at 25 dB"]["0"]["messages"]

@@ -14,6 +14,7 @@ They are drawings of ideas, not plots of data: every clip's tag says CONCEPT. Th
 board's, from the documents each clip's footer names. Carriers are drawn turning a few times a message; the real one
 turns 116 times in 20 ns.
 """
+import json
 import math
 import os
 import subprocess
@@ -427,7 +428,7 @@ def air(frames=None):
         brk.set_data([a, a, b, b] if show else [], [cy + 9.2, cy + 10.4, cy + 10.4, cy + 9.2] if show else [])
         brt.set_position(((a + b) / 2, cy + 13.0))
         brt.set_visible(show and b - a > 0.8 * hold * v)
-        t_ans = ts + 30.0 * m / v + 8.9 * ns                              # sim/concept/latency.json: the turnaround, typical
+        t_ans = ts + 30.0 * m / v + 9.3 * ns                              # sim/concept/latency.json: the turnaround, typical
         xa_ = x1 - v * (t - t_ans)
         xb = np.linspace(xa_, min(x1, xa_ + 6.0 * m), 300) if t > t_ans else np.array([])
         back.set_data(xb, cy - 13.2 + 2.0 * np.sin(2 * math.pi * (xb - xa_) / lam))
@@ -860,7 +861,7 @@ def race(frames=None):
             (7.7, "A real prover's electronics take time: here 25 ns. Both answers come 25 ns late."),
             (13.6, "The verifiers must allow those 25 ns, and light crosses 7.5 m in them."),
             (15.3, "So an impostor 3.75 m off, with no delay, answers no later. The stretch is the doubt."),
-            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 9 ns leave 2.7 m.")]
+            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 9.3 ns leave 2.8 m.")]
     ax.plot([xv1 - 8, xv2 + 8], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
     for x, name in ((xv1, "verifier 1"), (xv2, "verifier 2")):
         ax.plot([x], [ys], "s", ms=15, color=fs.INK, zorder=6)
@@ -1008,7 +1009,7 @@ def through(frames=None):
     acts = [(0.0, "A challenge arrives: a step in the wave at the receive jack."),
             (3.3, "Amplified and mixed down, it is a level, I, rising towards its threshold."),
             (5.3, "It crosses, and the comparator flips: the wave has become a bit."),
-            (7.4, "The FPGA looks the bits up and switches the transmit wires: 2.8 ns, the longest leg."),
+            (7.4, "The FPGA looks the bits up and switches the transmit wires: 3.2 ns, the longest leg."),
             (10.8, "The wires set the modulator, and the wave is amplified on its way out."),
             (t0 + (t_tx - ta) * rate, "The answer leaves %s ns after the challenge came in. Nothing waited for a clock." % tenth(t_tx))]
     for y, text in ((r1, "the wave at the\nreceive jack"), (r2, "I, at the\ncomparators"), (r3, "a comparator's\noutput"),
@@ -2173,12 +2174,12 @@ def turns(frames=None):
 def table(frames=None):
     """What the FPGA does on the fast path: a look-up table and nothing else. Four wires from the comparators (the 3 x 3 grid: two thresholds an
     axis) address one of nine cells; the cell says how many of the four transmit wires an axis are high (idle: two and two, as in the modulate clip;
-    here the table sends back the point it heard). The outputs follow 2.8 ns after the inputs, the FPGA leg of sim/concept/latency.json; one second
+    here the table sends back the point it heard). The outputs follow 3.2 ns after the inputs, the FPGA leg of sim/concept/latency.json; one second
     of the clip is one nanosecond while that runs."""
     import json
     legs = {r[0]: r[2] for r in json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))["legs"]}
     t_fpga = [v for k, v in legs.items() if "FPGA" in k]
-    assert len(t_fpga) == 1 and abs(t_fpga[0] - 2.8) < 0.05, legs
+    assert len(t_fpga) == 1 and abs(t_fpga[0] - 3.2) < 0.05, legs
     t_fpga = t_fpga[0]
     c = Clip("table", "Inside the FPGA: a table, not a program",
              "Each output wire is a fixed function of the input wires. No clock: the inputs flip, the outputs follow.", 19.0, still=11.6)
@@ -3369,6 +3370,91 @@ def forms(frames=None):
     c.run(draw, frames)
 
 
+def sampler(frames=None):
+    """How a clock of 4 ns draws a picture in steps of 12 ps: the signal is sent over and over, and looked at once a turn, a little later each time. The waveform is measured (gateware/fastpath/chip on a
+    ZU9EG, 2026-12-29, measured.json): the plain table's output while a message passes a wrong window. The steps in the first half are drawn larger than they are."""
+    m = json.load(open(os.path.join(ROOT, "gateware", "fastpath", "chip", "measured.json")))["waves"]
+    tn, v = np.array(m["t_ps"]) / 1000.0, np.array(m["stays_0"])
+    a, b = -0.5, 1.9                                                      # ns, what one window shows
+    c = Clip("sampler", "A slow clock that sees a fast edge", "A register can look once every 4 ns. This picture has a point every 0.012 ns.", 35.0, evidence="measured", still=33.0)
+    ax = c.ax
+    acts = [(0.0, "Something happens on this wire, and half a nanosecond later it is over."),
+            (3.8, "The chip's clock ticks every 4 ns. It gets one look, and may miss it all."),
+            (8.0, "But the same thing can be made to happen again and again."),
+            (11.6, "So look once each time, and each time a little later."),
+            (18.4, "Side by side, the looks of many turns draw one event."),
+            (24.2, "Each look says only 0 or 1. So look 256 times at each place, and count the ones."),
+            (29.6, "This is a real wire inside an FPGA: a wrong answer, half a nanosecond long.")]
+    W, G0, X0 = 25.0, 3.6, 10.4                                           # a turn's width, the gap between turns
+    top, h = 53.0, 12.0
+    X = lambda k, u: X0 + k * (W + G0) + W * (np.asarray(u) - a) / (b - a)    # noqa: E731
+    show = (tn >= a) & (tn <= b)
+    label(ax, X0, top + h + 5.4, "the wire", ha="left", weight="bold")
+    turns = []
+    for k in range(5):
+        base, = ax.plot([], [], color=GREY, lw=3.0, zorder=3)
+        look, = ax.plot([], [], color=fs.ORANGE, lw=2.2, zorder=4)
+        dot, = ax.plot([], [], "o", ms=13, color=fs.ORANGE, mec=fs.SURFACE, mew=2, zorder=6)
+        word = label(ax, X0 + k * (W + G0) + W / 2, top - 4.4, "", size=T_NOTE, color=fs.INK2)
+        turns.append((base, look, dot, word))
+    # the picture
+    bx, by, bw, bh = 34.0, 20.0, 92.0, 21.0
+    PX, PY = lambda u: bx + bw * (np.asarray(u) - a) / (b - a), lambda q: by + 2.0 + (bh - 5.0) * np.asarray(q)      # noqa: E731
+    ax.plot([bx, bx + bw], [by, by], color=fs.AXIS, lw=1.5, zorder=2)
+    for u in (0.0, 0.5, 1.0, 1.5):
+        ax.plot([PX(u)] * 2, [by, by - 1.0], color=fs.AXIS, lw=1.5, zorder=2)
+        label(ax, PX(u), by - 3.2, "%g ns" % u, size=T_NOTE, color=fs.INK2)
+    label(ax, bx - 2.0, float(PY(1)), "1", size=T_NOTE, ha="right", color=fs.INK2), label(ax, bx - 2.0, float(PY(0)), "0", size=T_NOTE, ha="right", color=fs.INK2)
+    label(ax, bx - 7.0, float(PY(0.5)), "the looks,\nside by side", weight="bold", ha="right")
+    pts, = ax.plot([], [], "o", ms=10, color=fs.ORANGE, mec=fs.SURFACE, mew=1.5, zorder=6)
+    line, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=7)
+    n_ = label(ax, bx + bw + 4.0, float(PY(0.5)), "", size=T_NOTE, ha="left", color=fs.INK2)
+    c.footer("Measured inside a ZU9EG FPGA, 2026-12-29 (gateware/fastpath/chip). A turn is 256 ns, and most of it is left out here.")
+    coarse = a + (np.arange(40) + 0.5) * (b - a) / 40
+    val = np.interp(coarse, tn, v) > 0.5
+
+    def draw(t):
+        k_on = 1 if t < 8.0 else min(5, 1 + int((t - 8.0) / 0.5))
+        # how many looks have been taken
+        n = 0 if t < 4.6 else 1 if t < 11.8 else min(5, 1 + int((t - 11.8) / 1.25)) if t < 18.4 else min(40, 5 + int((t - 18.4) / 0.13))
+        for k, (base, look, dot, word) in enumerate(turns):
+            if k >= k_on:
+                base.set_data([], []), look.set_data([], []), dot.set_data([], []), word.set_text("")
+                continue
+            base.set_data(X(k, tn[show]), top + h * v[show])
+            word.set_text("once" if k == 0 else "again")
+            # turn k holds the newest look whose number is k modulo 5; the first look, alone, comes too late
+            i = None
+            if t < 11.8:
+                i = 38 if (n and k == 0) else None
+            else:
+                mine = [j for j in range(n) if j % 5 == k]
+                i = mine[-1] * (3 if n <= 5 else 1) + (3 if n <= 5 else 0) if mine else None
+            if i is None or t > 24.2:
+                look.set_data([], []), dot.set_data([], [])
+            else:
+                x = float(X(k, coarse[i]))
+                look.set_data([x, x], [top - 1.6, top + h + 1.6]), dot.set_data([x], [top + h * val[i]])
+        if t < 11.8:
+            pts.set_data([], [])
+        elif n <= 5:
+            j = [3 * i + 3 for i in range(n)]
+            pts.set_data(PX(coarse[j]), PY(val[j]))
+        else:
+            pts.set_data(PX(coarse[:n]), PY(val[:n]))
+        u = np.clip((t - 24.8) / 3.6, 0, 1)
+        if u > 0:
+            pts.set_data([], []) if u >= 1 else pts.set_data(PX(coarse), PY(val))
+            s_ = show & (tn <= a + (b - a) * u)
+            line.set_data(PX(tn[s_]), PY(v[s_]))
+        else:
+            line.set_data([], [])
+        n_.set_text("%d looks" % n if 11.8 <= t < 24.8 else "" if t < 11.8 else "%d places,\n256 looks each" % show.sum())
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
 def budget(frames=None):
     """Follow the power across the link, in decibels: a waterfall from the transmitter to the receiver's noise. The numbers are the README's link
     budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 4 dB allowed for cables, pointing and connectors, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
@@ -3909,7 +3995,7 @@ def wireline(frames=None):
 
 
 CLIPS = [race, qpv, impostors, forms, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
-         steer, stamper, selfcal, comb, dither, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
+         steer, stamper, selfcal, comb, dither, sampler, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

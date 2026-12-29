@@ -25,7 +25,18 @@ def load(p):
     return json.load(open(os.path.join(ROOT, p)))
 
 
+def pulse(w):
+    """how long the wrong answer lasts on the chip, in ns: its edges at half height"""
+    t, y = w["t_ps"], w["stays_0"]
+    a, b = [t[i] + (0.5 - y[i]) / (y[i + 1] - y[i]) * (t[i + 1] - t[i]) for i in range(len(t) - 1) if (y[i] - 0.5) * (y[i + 1] - 0.5) < 0]
+    return (b - a) / 1000
+
+
 def rows():
+    chip = load("gateware/fastpath/chip/measured.json")
+    slow = {q["net"]: q["ratio"] for q in chip["against_vivado"]}
+    part = [min(slow["ruler, mostly wire"], slow["a0, out of a pin and in"]), slow["one gate of the chain"]]
+    answer = next(t for t, y in zip(chip["waves"]["t_ps"], chip["waves"]["answers_12"]) if y > 0.5) / 1000
     lat, snr, edge, bb = load("sim/concept/latency.json"), load("sim/concept/snr_needed.json"), load("sim/concept/edge.json"), load("sim/baseband.json")
     audit, sens = load("sim/twtt/revc/audit.json"), load("sim/field/chain_sens.json")
     lo, typ, hi = lat["total_ns"]
@@ -49,9 +60,9 @@ def rows():
     wifi = air["others"]["cases"]
     assert all(v == 1.0 for q in (horn, dish_) for v in q["rooms_that_work_with_both_cures"].values()), "the texts say that both cures rescue every room"
     m1, m0 = (bb["check"]["margins by the sheet's curves: phase (degrees), gain (dB), at MHz"]["this board, " + k] for k in ("1 pF", "0.5 pF fitted"))
-    return [
+    table = [
         ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
-        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 10 ns" % (N, N, N), [typ, lo, hi]),
+        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 10\.5 ns" % (N, N, N), [typ, lo, hi]),
         ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [built["rise"], built["over"]]),
         ("README.md", r"\| %s dB for the 3 x 3 grid, %s dB for the 5 x 5: one false" % (N, N), [d3, d5]),
         ("README.md", r"%s dB at the peak and the 5 x 5 %s \(one" % (N, N), [d3, d5]),
@@ -71,7 +82,7 @@ def rows():
         (T1, r"crosses two thresholds, and for %s ns between" % N, [wrong]),
         (T1, r"%s km and the 5 x 5 grid %s km\. A \+27 dBm amplifier and a low-noise amplifier at each dish take that to %s and\s+%s km" % (N, N, N, N), km),
         (T1, r"is %s ns after the edge reaches the far modulator" % N, [sum(l3) / 2]),
-        (T1, r"else above: %s ns typical \(about 10 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
+        (T1, r"else above: %s ns typical \(about 10\.5 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
         (T2, r"a link with %s ps of noise on each mark" % N, [mark]),
         (T2, r"One mark is good to %s ps across a room" % N, [mark]),
         (T3, r"receive chain has %s dB at 5\.8 GHz and the transmit chain %s dB" % (N, N), [rx, tx]),
@@ -97,7 +108,16 @@ def rows():
         ("docs/ROOF_AND_LAB.md", r"%s m at 300 m, %s m at 1 km, %s m at 2 km" % (N, N, N), [up[300.0], up[1000.0], up[2000.0]]),
         ("docs/EXPERIMENT_SETUP.md", r"may be -67 dBm at the jack: an outdoor access point %s m to the side" % N, [wifi[0]["keep_away_m"]["beside it"]], 5),
         ("docs/research/FASTPATH_TIMING.md", r"cuts the answer %s to %s ns after it began" % (N, N), quiet["answer_lasts_ns"]),
+        ("README.md", r"kept in a wrong answer that lasted %s ns without them" % N, [pulse(chip["waves"])]),
+        ("docs/research/FASTPATH_TIMING.md", r"say the wrong thing for %s ns through the plain table" % N, [pulse(chip["waves"])]),
+        ("docs/research/FASTPATH_TIMING.md", r"fast corner and takes %s to %s of its slow one" % (N, N), part),
+        ("docs/research/FASTPATH_TIMING.md", r"the chain, 2, 12 and 24 gates \| %s, %s, %s \| %s, %s, %s \| %s, %s, %s \|" % ((N,) * 9), [chip["chain"][k][n - 1] / 1000 for k in ("go_ps", "vivado_slow_ps", "vivado_fast_ps") for n in (2, 12, 24)]),
+        ("docs/research/FASTPATH_TIMING.md", r"a lone peak of noise %s, %s and %s ns" % (N, N, N), [chip["peak_let_through_ps"][k] / 1000 for k in ("4", "8", "12")]),
+        ("HANDOFF.md", r"pins take %s to %s of Vivado's slow corner" % (N, N), part),
+        (T1, r"pins take %s to %s of the slowest chip's time" % (N, N), part),
+        (T1, r"does so %s ns after the first comparator" % N, [answer]),
     ]
+    return [(q[0], q[1].replace(" ", r"\s+")) + tuple(q[2:]) for q in table]              # a sentence may break its line anywhere
 
 
 def room(txt):

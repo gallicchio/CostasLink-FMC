@@ -101,7 +101,7 @@ def main():
         sh([BIN + "xvlog", "-sv", os.path.join(d, "timesim.v"), os.path.join(HERE, "tb_settle_routed.v"), os.path.join(BIN, "..", "data", "verilog", "src", "glbl.v")], w)
         sh([BIN + "xelab", "-L", "simprims_ver", "-L", "secureip", "-transport_int_delays", "-pulse_r", "0", "-pulse_int_r", "0", "-maxdelay" if c == "slow" else "-mindelay",
             "-sdfroot", "/tb/dut", "-sdfmax" if c == "slow" else "-sdfmin", "/tb/dut=" + os.path.join(w, "folded.sdf"), "tb", "glbl", "-s", "sim"], w)
-        for n in (0, 4, 6, 8, 12, 16):
+        for n in (0, 4, 6, 8, 10, 12, 16):
             v = os.path.join(w, "n%d" % n)                              # a folder each: xsim keeps a script of its own beside the snapshot
             shutil.rmtree(v, ignore_errors=True)
             shutil.copytree(os.path.join(w, "xsim.dir"), os.path.join(v, "xsim.dir"))

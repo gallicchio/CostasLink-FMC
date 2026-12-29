@@ -1,6 +1,6 @@
 # CostasLink-FMC
 
-**A 5 to 6 GHz radio link that answers a message in 9 to 10 ns, on an FMC card, for quantum position verification.**
+**A 5 to 6 GHz radio link that answers a message in about 10 ns, on an FMC card, for quantum position verification.**
 Two metres of cable add about as much delay as this card's whole path from its receive jack, through the FPGA, to its transmit jack. The experiment's photon detectors and Pockels-cell triggers plug into the same card, on the same fast path, and
 two cards can compare their stations' clocks over the link to picoseconds.
 
@@ -18,7 +18,7 @@ two cards can compare their stations' clocks over the link to picoseconds.
 Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
 without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
 ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
-from the numbers in this repository: forty-three animations (MP4 for a slide, GIF for a page, PNG still) and forty
+from the numbers in this repository: forty-four animations (MP4 for a slide, GIF for a page, PNG still) and forty-two
 still slides (PNG and SVG). [All of them in the order of a talk, and three short
 routes through them](docs/tutorials/README.md): for quantum optics, for radio astronomy, for building electronics.
 To show them from a laptop, clone this repository and open `docs/tutorials/talk.html` in a browser: full screen, with the arrow keys.
@@ -37,9 +37,9 @@ To show them from a laptop, clone this repository and open `docs/tutorials/talk.
 | [![Wait until it settles](docs/tutorials/anim/settle.png)](docs/tutorials/anim/settle.gif)<br>Wait until it settles | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![A table, not a program](docs/tutorials/anim/table.png)](docs/tutorials/anim/table.gif)<br>A table, not a program | [![Wave, bits, wave](docs/tutorials/anim/through.png)](docs/tutorials/anim/through.gif)<br>Wave, bits, wave | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Why 32 dB](docs/tutorials/anim/noise.png)](docs/tutorials/anim/noise.gif)<br>Why 32 dB |
 | [![Follow the power](docs/tutorials/anim/budget.png)](docs/tutorials/anim/budget.gif)<br>Follow the power | [![A message comes twice](docs/tutorials/anim/echo.png)](docs/tutorials/anim/echo.gif)<br>A message comes twice | [![The price of speed](docs/tutorials/anim/window.png)](docs/tutorials/anim/window.gif)<br>The price of speed | [![Two dishes, one star](docs/tutorials/anim/fringe.png)](docs/tutorials/anim/fringe.gif)<br>Two dishes, one star | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared | [![Three rulers](docs/tutorials/anim/rulers.png)](docs/tutorials/anim/rulers.gif)<br>Three rulers |
 | [![From a phase to a time](docs/tutorials/anim/phase.png)](docs/tutorials/anim/phase.gif)<br>From a phase to a time | [![What averages away](docs/tutorials/anim/average.png)](docs/tutorials/anim/average.gif)<br>What averages away | [![Two clocks make one good one](docs/tutorials/anim/steer.png)](docs/tutorials/anim/steer.gif)<br>Two clocks make one good one | [![What cancels](docs/tutorials/anim/cancels.png)](docs/tutorials/anim/cancels.gif)<br>What cancels | [![Timing an edge to 5 ps](docs/tutorials/anim/stamper.png)](docs/tutorials/anim/stamper.gif)<br>Timing an edge to 5 ps | [![The card times itself](docs/tutorials/anim/selfcal.png)](docs/tutorials/anim/selfcal.gif)<br>The card times itself |
-| [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Finer than one step](docs/tutorials/anim/dither.png)](docs/tutorials/anim/dither.gif)<br>Finer than one step | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides | [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test |
-| [![A long wire is slow to fill](docs/tutorials/anim/fillwire.png)](docs/tutorials/anim/fillwire.gif)<br>A long wire is slow to fill | [![Why an amplifier overshoots](docs/tutorials/anim/overshoot.png)](docs/tutorials/anim/overshoot.gif)<br>Why an amplifier overshoots | [![How a circuit howls](docs/tutorials/anim/howl.png)](docs/tutorials/anim/howl.gif)<br>How a circuit howls | [![When is a wire a line?](docs/tutorials/anim/wireline.png)](docs/tutorials/anim/wireline.gif)<br>When is a wire a line? | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm | [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad |
-| [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |  |  |  |
+| [![A clock as a comb of tones](docs/tutorials/anim/comb.png)](docs/tutorials/anim/comb.gif)<br>A clock as a comb of tones | [![Finer than one step](docs/tutorials/anim/dither.png)](docs/tutorials/anim/dither.gif)<br>Finer than one step | [![A slow clock, a fast edge](docs/tutorials/anim/sampler.png)](docs/tutorials/anim/sampler.gif)<br>A slow clock, a fast edge | [![Taking turns](docs/tutorials/anim/turns.png)](docs/tutorials/anim/turns.gif)<br>Taking turns | [![Gain staging](docs/tutorials/anim/levels.png)](docs/tutorials/anim/levels.gif)<br>Gain staging | [![The first amplifier decides](docs/tutorials/anim/firstamp.png)](docs/tutorials/anim/firstamp.gif)<br>The first amplifier decides |
+| [![Test the test](docs/tutorials/anim/planted.png)](docs/tutorials/anim/planted.gif)<br>Test the test | [![A long wire is slow to fill](docs/tutorials/anim/fillwire.png)](docs/tutorials/anim/fillwire.gif)<br>A long wire is slow to fill | [![Why an amplifier overshoots](docs/tutorials/anim/overshoot.png)](docs/tutorials/anim/overshoot.gif)<br>Why an amplifier overshoots | [![How a circuit howls](docs/tutorials/anim/howl.png)](docs/tutorials/anim/howl.gif)<br>How a circuit howls | [![When is a wire a line?](docs/tutorials/anim/wireline.png)](docs/tutorials/anim/wireline.gif)<br>When is a wire a line? | [![Why 50 ohm](docs/tutorials/anim/line.png)](docs/tutorials/anim/line.gif)<br>Why 50 ohm |
+| [![A window under each pad](docs/tutorials/anim/relief.png)](docs/tutorials/anim/relief.gif)<br>A window under each pad | [![Cable to board, in 3D](docs/tutorials/anim/launchwave.png)](docs/tutorials/anim/launchwave.gif)<br>Cable to board, in 3D |  |  |  |  |
 
 ## The problem
 
@@ -49,8 +49,8 @@ In quantum position verification, verifiers send a prover challenges by radio an
 answers fast enough must be where it claims to be, because light could not have carried the challenge to an
 accomplice elsewhere and back in time. But for as long as the prover's own electronics take, the answer could have
 come from anywhere that light crosses in that time: **30 cm for every nanosecond**. A clocked software radio takes a
-microsecond or more, which is hundreds of metres. Rev A took 20.4 to 25 ns (measured). This card is designed for 9
-to 10 ns: 3 m.
+microsecond or more, which is hundreds of metres. Rev A took 20.4 to 25 ns (measured). This card is designed for
+about 10 ns: 3 m.
 
 ## The method: decide without a clock
 
@@ -107,8 +107,8 @@ of the turnaround is the routed copper.
 
 ![The turnaround leg by leg, the last board beside this one](docs/tutorials/img/t1_latency_legs.png)
 
-Where the time goes, against rev A's measured 20 to 25 ns. The sum is **8.9 ns typical** (7.1 to 13.1 over process,
-voltage and temperature), and about 10 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
+Where the time goes, against rev A's measured 20 to 25 ns. The sum is **9.3 ns typical** (7.1 to 13.1 over process,
+voltage and temperature), and about 10.5 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
 needs. The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
 measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
@@ -155,9 +155,9 @@ wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concep
 
 | | simulated, computed or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **8.9 ns typical, 7.1 to 13.1**; about 10 ns with a 1 ns settling delay: 2.0 m of RG58. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **9.3 ns typical, 7.1 to 13.1**; about 10.5 ns with a 1 ns settling delay: 2.1 m of RG58. The FPGA's share is scaled by what a bare ZU9EG measured on 2026-12-29. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
 | RX jack to an output jack | about 7 to 11 ns, est. | |
-| input jack to TX jack | about 4.5 to 5 ns, est. | |
+| input jack to TX jack | about 5 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 1.05 ns, with 10 to 17 % of overshoot (simulated, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
 | carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
@@ -336,8 +336,10 @@ More than 0.5 pF would bring the amplifier near oscillation.
 Paths to off-axis points cross other windows on the way: a step of two grid squares shows another valid message for
 0.7 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
 comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. The delay is a
-chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)), and the bring-up program calibrates each
-comparator; both have run in simulation only. Not modelled: quadrature errors, the loop's phase noise, the
+chain of gates ([`gateware/fastpath/settle.v`](gateware/fastpath/settle.v)). It ran in a bare ZCU102 on 2026-12-29: 12 gates
+kept in a wrong answer that lasted 0.54 ns without them (measured,
+[`docs/research/FASTPATH_TIMING.md`](docs/research/FASTPATH_TIMING.md)). The bring-up program calibrates each
+comparator, so far in simulation only. Not modelled: quadrature errors, the loop's phase noise, the
 PA's compression ([`sim/concept/NOTES.md`](sim/concept/NOTES.md)). Rev A's measured constellations are in
 [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
 
@@ -419,7 +421,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their forty-three animations ([`anim/`](docs/tutorials/anim)) and forty slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their forty-four animations ([`anim/`](docs/tutorials/anim)) and forty-two slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |

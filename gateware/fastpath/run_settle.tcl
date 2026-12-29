@@ -8,11 +8,12 @@ read_xdc $xdc
 synth_design -top fastpath_settle -part $part -flatten_hierarchy none
 set S u_settle
 set N 24
-# the two loops are meant: the held answers, and the ring that measures the chain. Timing analysis is told where to cut them.
+# the three loops are meant: the held answers, the ring's hold, and the ring that measures the chain. Timing analysis is told where to cut them.
 set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets -of_objects [get_pins "$S/an[*].u_q/O"]]
-set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets -of_objects [get_pins "$S/st[*].u/O $S/u_away/O"]]
+set_property ALLOW_COMBINATORIAL_LOOPS TRUE [get_nets -of_objects [get_pins "$S/st[*].u/O $S/u_away/O $S/u_hold/O"]]
 set_disable_timing -from I2 -to O [get_cells "$S/an[*].u_q"]
 set_disable_timing -from I5 -to O [get_cells "$S/u_away"]
+set_disable_timing -from I2 -to O [get_cells "$S/u_hold"]
 create_clock -name tck -period 50 [get_pins u_bscan/TCK]
 create_clock -name upd -period 50 [get_pins u_bscan/UPDATE]
 create_clock -name osc -period 2 [get_pins u_osc_g/O]
@@ -32,6 +33,7 @@ write_checkpoint -force [file join $out routed.dcp]
 reset_timing
 set_disable_timing -from I2 -to O [get_cells "$S/an[*].u_q"]
 set_disable_timing -from I5 -to O [get_cells "$S/u_away"]
+set_disable_timing -from I2 -to O [get_cells "$S/u_hold"]
 set_max_delay -datapath_only 1.0 -from [all_inputs] -to [all_outputs]
 set fh [open [file join $out settle.txt] w]
 puts $fh "part $part"

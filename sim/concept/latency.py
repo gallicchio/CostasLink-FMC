@@ -78,7 +78,7 @@ def main():
     legs = dict(rx_rf=t50(at_dem) - t_jack, rx_copper=COP["rx"], rx_edge=t50(at_cmp) - t50(at_dem) - COP["rx"],
                 comparator=0.225, cmp_copper=COP["cmp"], tx_copper=COP["tx"], tx_drive=t50(step(txbb).real) - ref,
                 tx_rf=t_jack - t50(step(txbb).real))
-    res = dict(what="sim/concept/latency.py: simulated with the chain model, nothing measured", copper_ns=COP,
+    res = dict(what="sim/concept/latency.py: simulated with the chain model; only the FPGA's scaling is measured (gateware/fastpath/chip, a bare ZU9EG)", copper_ns=COP,
                modelled_legs_ns={k: float(v) for k, v in legs.items()},
                edge_10_90_ns=dict(rx_jack=rise(jack), at_comparators=rise(at_cmp)))
     # whole, by message, from the README's own functions (both axes, the copper pair by pair)
@@ -93,7 +93,7 @@ def main():
     jack0 = t_jack - 5.0
     res["turnaround"] = {}
     for name, n in M.GRIDS.items():
-        for lab, D in (("fast corner 1.7", 1.7), ("scaled 2.6", 2.6), ("scaled 3.0", 3.0), ("slow corner 4.6", 4.6)):
+        for lab, D in (("fast corner 1.7", 1.7), ("scaled 3.0", 3.0), ("scaled 3.4", 3.4), ("slow corner 4.6", 4.6)):
             v = [x - jack0 + 0.225 + COP["cmp"] + D + COP["tx"] + (t_jack - ref) for x in last[n]]
             res["turnaround"]["%s, FPGA %s ns" % (name, lab)] = [float(x) for x in v]
     fixed = sum(legs.values())
@@ -115,7 +115,8 @@ def main():
     H = txbb * HTX * HRX * arm
     for wd in (0.08, 0.2, 0.3, 0.4, 0.6, 0.85, 1.0):
         res["passing_pulse_peak"]["%.2f ns" % wd] = float((step(H) - step(H * d(wd))).real[t < 20].max())
-    # the legs: this board. (low, typical, high) and where from. Typical FPGA 2.8 is the documents' 2.6 to 3.0
+    # the legs: this board. (low, typical, high) and where from. Typical FPGA: Vivado's slow corner, 4.2 to 4.6 on a ZCU102, times
+    # 0.71 to 0.73, which a real ZU9EG measured at about 30 C (gateware/fastpath/chip, 2026-12-29). It was 2.8, with rev A's 0.6 to 0.67
     e = res["edge_leg_by_arm_ns"]
     r2 = lambda x: round(float(x), 2)                                   # noqa: E731
     res["legs"] = [
@@ -124,13 +125,13 @@ def main():
         ["comparator", 0.21, 0.23, 0.25, "data sheet (6.5; figure 6-15)"],
         ["copper, demodulator to connector", r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), "routed copper"],
         ["connector and the carrier's traces, in and out", 0.2, 0.6, 1.2, "a guess: in no document in full"],
-        ["FPGA, pin to pin", 1.7, 2.8, 4.6, "Vivado's fast corner; scaled; slow corner"],
+        ["FPGA, pin to pin", 1.7, 3.2, 4.6, "Vivado's fast corner; its slow corner times 0.72, measured on that chip; slow corner"],
         ["copper, connector to modulator", r2(COP["tx"]), r2(COP["tx"]), r2(COP["tx"]), "routed copper"],
         ["drive network and modulator's baseband", r2(legs["tx_drive"]), r2(legs["tx_drive"]), r2(legs["tx_drive"] + 0.15), "simulated (sim/baseband.py); high: a guess"],
         ["transmit RF, modulator to jack", 0.9, r2(legs["tx_rf"]), 1.2, "low: the documents' estimate; simulated; high: a guess"],
     ]
     res["total_ns"] = [round(sum(r[k] for r in res["legs"]), 1) for k in (1, 2, 3)]
-    res["document_row_sum_ns"] = [round(1.3 + 1.0 + 0.23 + 0.3 + x + 0.3 + 0.9 + 1.7, 2) for x in (2.6, 3.0)]
+    res["document_row_sum_ns"] = [round(1.3 + 1.0 + 0.23 + 0.3 + x + 0.3 + 0.9 + 1.7, 2) for x in (3.0, 3.4)]
     json.dump(res, open(os.path.join(M.HERE, "latency.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

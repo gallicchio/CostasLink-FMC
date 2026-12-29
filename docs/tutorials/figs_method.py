@@ -6,6 +6,7 @@
 Each function draws one slide with docs/figstyle.py and saves it as docs/tutorials/img/<name>.svg and .png.
 The numbers on them are the documents' own; each slide's footer says where they come from.
 """
+import json
 import os
 import sys
 
@@ -22,7 +23,6 @@ C_NS_CM = 29.98                                                          # light
 def t1_00_map():
     """The whole link on one slide: the far station's message through this card and back, the tutorial's section numbers on the parts, and the same way as a
     time line to scale. Times: sim/concept/latency.json (its typical column)."""
-    import json
     fig, ax = fs.canvas("The whole way: a message in, the answer out",
                         "The numbers are this tutorial's sections. Below, the same way as time, to scale.", evidence="estimated")
     from matplotlib.patches import Rectangle
@@ -78,7 +78,7 @@ def t1_00_map():
     fs.text(ax, 142.5, yr + h / 2, "sends\na message", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
     badge(153.5, yt + h, "1 2")
     # time, to scale: nine legs in the order in which they happen, in six colours' worth of parts
-    legs = [("radio in", L[k[0]], W, B), ("wires", L[k[3]] + L[k[4]] / 2, fs.SURFACE, fs.INK2), ("the edge climbs", L[k[1]], W, B), ("", L[k[2]], B, B), ("the FPGA's table", L[k[5]], SW, S),
+    legs = [("radio in", L[k[0]], W, B), ("wires", L[k[3]] + L[k[4]] / 2, fs.SURFACE, fs.INK2), ("edge climbs", L[k[1]], W, B), ("", L[k[2]], B, B), ("the FPGA's table", L[k[5]], SW, S),
             ("wires", L[k[4]] / 2 + L[k[6]], fs.SURFACE, fs.INK2), ("", L[k[7]], A, A), ("radio out", L[k[8]], AW, A)]
     tot = sum(q[1] for q in legs)
     x0, u, y, hh = 6.0, 148.0 / tot, 13.2, 6.6
@@ -181,7 +181,7 @@ def t1_02_station():
         (9.0, 24.0, "this card", "radio in, decide,\ntrigger out", True, "7 to 11 ns"),
         (43.0, 24.0, "Pockels cell", "driver and crystal\nset the basis", False, "25 to 55 ns"),
         (77.0, 24.0, "photon detector", "click A, click B\nor none", False, "10 to 60 ns"),
-        (111.0, 24.0, "this card", "detector in,\nanswer by radio", True, "4.5 to 5 ns"),
+        (111.0, 24.0, "this card", "detector in,\nanswer by radio", True, "about 5 ns"),
     ]
     for x, w, t, sub, ours, ns in items:
         fs.box(ax, x, yb, w, h, fc=W if ours else fs.SURFACE, ec=fs.BLUE if ours else fs.PANEL_EDGE,
@@ -205,7 +205,7 @@ def t1_02_station():
     y0, sc, x = 15.0, 1.22, 9.0                           # units per ns
     fs.text(ax, 9.0, y0 + 9.4, "The least each can take, to scale", size=fs.T_SMALL, weight="bold", ha="left")
     for name, ns, ours in (("card", 7.0, True), ("Pockels cell", 25.0, False), ("detector", 10.0, False),
-                           (None, 4.5, True), ("2 m of cable, twice", 15.4, False)):
+                           (None, 4.8, True), ("2 m of cable, twice", 15.4, False)):
         ax.add_patch(Rectangle((x + 0.25, y0), ns * sc - 0.5, 4.8, fc=fs.BLUE if ours else fs.AXIS, ec="none"))
         if name:
             fs.text(ax, x + ns * sc / 2, y0 - 2.7, name, size=fs.T_MIN, color=fs.INK2)
@@ -233,7 +233,7 @@ def t1_03_clockless():
         if i < len(A) - 1:
             fs.arrow(ax, (x + w, ya + h / 2), (x + w + gap, ya + h / 2), color=fs.INK2)
         x += w + gap
-    B = [("mixer", None), ("amplifiers", "1 ns edge"), ("comparators", "0.23 ns"), ("FPGA logic", "2.6 to 3.0 ns"),
+    B = [("mixer", None), ("amplifiers", "1 ns edge"), ("comparators", "0.23 ns"), ("FPGA logic", "3.0 to 3.4 ns"),
          ("resistors", "0.3 ns"), ("mixer", None)]
     x, w2 = 8.0, 20.0
     gap2 = (5 * 24.0 + 4 * 6.0 - 6 * w2) / 5
@@ -252,7 +252,7 @@ def t1_03_clockless():
     rows = [("an ADC's pipeline alone", 112.0, 112.0, fs.ORANGE, "112 ns", "data sheet: 9 clocks, 80 MS/s"),
             ("an FPGA's serial ports, in and out", 32.0, 42.0, fs.ORANGE, "32 to 42 ns", "measured on a ZCU102"),
             ("this card's predecessor", 20.4, 25.0, fs.BLUE_RAMP[2], "20 to 25 ns", "measured"),
-            ("this card", 9.0, 10.0, fs.BLUE, "9 to 10 ns", "estimated")]
+            ("this card", 9.3, 10.5, fs.BLUE, "9.3 to 10.5 ns", "estimated")]
     for name, lo, hi, col, val, how in rows:
         y -= 4.7
         fs.text(ax, x0 - 2.0, y + 1.5, name, size=fs.T_MIN, ha="right")
@@ -338,7 +338,7 @@ def t1_05_card():
     fs.box(ax, 5.0, 13.0, 21.0, 61.0, fc=fs.PANEL, ec=fs.INK2, lw=1.8)
     fs.text(ax, 15.5, 54.0, "FPGA", size=fs.T_BODY + 3, weight="bold")
     fs.text(ax, 15.5, 43.5, "look-up tables,\nno flip-flop\nin the path", size=fs.T_MIN, color=fs.INK2, linespacing=1.25)
-    fs.pill(ax, 15.5, 31.5, "2.6 to 3.0 ns", fc=fs.SURFACE, ec=fs.INK2)
+    fs.pill(ax, 15.5, 31.5, "3.0 to 3.4 ns", fc=fs.SURFACE, ec=fs.INK2)
     fs.text(ax, 15.5, 17.0, "on the FPGA\nboard", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
     fs.box(ax, 28.0, 13.0, 5.0, 61.0, fc="#e9ebee", ec=fs.INK2, lw=1.4, r=1.2)
     fs.text(ax, 30.5, 43.5, "FMC connector", size=fs.T_MIN, rotation=90, weight="bold")
@@ -369,8 +369,8 @@ def t1_05_card():
     fs.text(ax, 112.0, 41.0, "carrier lock: a fast ADC, the FPGA\ntwo synthesizers for the carriers\nthresholds and levels from DACs\nself-test: transmit into receive",
             size=fs.T_MIN, color=fs.INK2, ha="left", linespacing=1.32)
     # the three times
-    fs.legend_row(fig, [(B, "radio in", "box"), (fs.AQUA, "radio out, 9 to 10 ns later", "box"),
-                        (O, "optics: radio in to a trigger 7 to 11 ns, a detector to radio out 4.5 to 5 ns", "box")],
+    fs.legend_row(fig, [(B, "radio in", "box"), (fs.AQUA, "radio out, about 10 ns later", "box"),
+                        (O, "optics: radio in to a trigger 7 to 11 ns, a detector to radio out about 5 ns", "box")],
                   y=0.105, size=fs.T_MIN)
     fs.footer(fig, "Estimates: data sheets, Vivado's timing of the tables, the routed copper (1.8 ns). "
                    "docs/research/LATENCY_ESTIMATE.md", y=0.04)
@@ -480,6 +480,64 @@ def t2_03_clock_tree():
     fs.save(fig, "t2_03_clock_tree")
 
 
+def _chip():
+    return json.load(open(os.path.join(ROOT, "gateware", "fastpath", "chip", "measured.json")))
+
+
+def t1_10_chip():
+    """settle.v on a real FPGA with no card: the waveforms that the chip's own registers drew (gateware/fastpath/chip, measured.json)."""
+    import numpy as np
+    m = _chip()["waves"]
+    t = np.array(m["t_ps"]) / 1000.0
+    fig, ax = fs.chart("The wait keeps the wrong answer in", "Inside a real FPGA. Two comparators switch 0.7 ns apart, and in between they spell another message.",
+                       evidence="measured", rect=(0.30, 0.15, 0.655, 0.655))
+    ax = np.ravel(ax)[0]
+    rows = [("the first comparator", "", m["iw2_0"], fs.BLUE), ("an output that should stay quiet:", "answered at once", m["stays_0"], fs.ORANGE), ("the same output:", "after 12 gates of waiting", m["stays_12"], fs.AQUA),
+            ("an output that should answer:", "after 12 gates of waiting", m["answers_12"], fs.AQUA)]
+    use = (t > -0.6) & (t < 3.4)
+    for k, (a, b, v, col) in enumerate(rows):
+        y0 = 4.5 - 1.5 * k
+        v = np.array(v)
+        ax.plot(t[use], y0 + 0.9 * v[use], color=col, lw=3.4, zorder=4, solid_joinstyle="round")
+        ax.axhline(y0, color=fs.GRID, lw=1.2, zorder=1)
+        ax.text(-0.72, y0 + (0.62 if b else 0.42), a, ha="right", va="center", fontsize=fs.T_SMALL, weight="bold", color=fs.INK, clip_on=False)
+        if b:
+            ax.text(-0.72, y0 + 0.22, b, ha="right", va="center", fontsize=fs.T_SMALL, color=fs.INK2, clip_on=False)
+    y = np.array(m["stays_0"])
+    i, j = np.flatnonzero(y > 0.5)[[0, -1]]
+    a, b = np.interp(0.5, y[i - 1:i + 1], t[i - 1:i + 1]), np.interp(-0.5, -y[j:j + 2], t[j:j + 2])       # its edges at half height
+    ax.fill_between([a, b], 3.0, 3.9, color=fs.ORANGE_WASH, zorder=2)
+    ax.text(b + 0.12, 3.52, "the wrong answer, %.2f ns long" % (b - a), ha="left", va="center", fontsize=fs.T_SMALL, color=fs.INK)
+    ax.text(1.4, 1.87, "nothing", ha="center", va="center", fontsize=fs.T_SMALL, color=fs.INK)
+    e = t[np.flatnonzero(np.array(m["answers_12"]) > 0.5)[0]]
+    ax.text(e - 0.1, 0.5, "the right one, %.1f ns after the first comparator" % e, ha="right", va="center", fontsize=fs.T_SMALL, color=fs.INK)
+    ax.set_xlim(-0.6, 3.4), ax.set_ylim(-0.25, 5.65)
+    ax.set_yticks([]), ax.grid(False), ax.spines["left"].set_visible(False)
+    ax.set_xticks([0, 1, 2, 3]), ax.set_xlabel("ns after the first comparator switched")
+    fs.footer(fig, "A ZU9EG without this card, 2026-12-29; registers play the comparators. A point every 12 ps (gateware/fastpath/chip).")
+    fs.save(fig, "t1_10_chip")
+
+
+def t1_11_gates():
+    """The chain's delay by its number of gates, measured, between what the FPGA tools give for the fastest and the slowest chip."""
+    import numpy as np
+    m = _chip()["chain"]
+    n, y, lo, hi = (np.array([0.0] + list(m[k])) for k in ("gates", "go_ps", "vivado_fast_ps", "vivado_slow_ps"))
+    y, lo, hi = y / 1000, lo / 1000, hi / 1000
+    n, y, lo, hi = n[1:], y[1:], lo[1:], hi[1:]
+    fig, ax = fs.chart("A chain of gates is a clock-free timer", "Each gate more makes the wait longer. This chip is close to the fastest that its maker's tools allow for.", evidence="measured",
+                       rect=(0.085, 0.15, 0.70, 0.655))
+    ax = np.ravel(ax)[0]
+    ax.fill_between(n, lo, hi, color=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.2, zorder=2)
+    ax.plot(n, y, "o", ms=11, color=fs.BLUE, mec=fs.SURFACE, mew=2, zorder=5)
+    for v, s in ((hi[-1], "the slowest chip\nallowed, hot"), (y[-1] + 0.12, "this chip,\nmeasured at 30 °C"), (lo[-1] - 0.72, "the fastest chip\nallowed, cold")):
+        ax.annotate(s, (n[-1], v), xytext=(14, 0), textcoords="offset points", ha="left", va="center", fontsize=fs.T_SMALL, color=fs.INK, annotation_clip=False, linespacing=1.2)
+    ax.set_xlim(0, 24.6), ax.set_ylim(0, 6)
+    ax.set_xticks([0, 4, 8, 12, 16, 20, 24]), ax.set_xlabel("gates in the chain"), ax.set_ylabel("the wait (ns)")
+    fs.footer(fig, "The steps differ as the wires between the gates do. Band: the tools' limits for this design. ZU9EG (gateware/fastpath/chip).")
+    fs.save(fig, "t1_11_gates")
+
+
 def t1_06_lock():
     """Why idling on the carrier gives the receiver one phase to lock to, where a two-level radio has two."""
     import numpy as np
@@ -535,7 +593,7 @@ def t1_06_lock():
     fs.save(fig, "t1_06_lock")
 
 
-ALL = [t1_00_map, t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card, t1_06_lock, t2_01_twoway, t2_02_rulers,
+ALL = [t1_00_map, t1_01_race, t1_02_station, t1_03_clockless, t1_04_grid, t1_05_card, t1_06_lock, t1_10_chip, t1_11_gates, t2_01_twoway, t2_02_rulers,
        t2_03_clock_tree]
 
 if __name__ == "__main__":
