@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Twenty short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Twenty-one short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -110,6 +110,18 @@ about as much as one pass through the card. So the card carries the detectors' i
 itself, next to the radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
 
 ## Part 2. How a radio carries a message
+
+![One message, five forms](anim/forms.gif)
+
+[MP4 for a slide](anim/forms.mp4) · [still](anim/forms.png)
+
+Before the details, the whole idea. A message is a name: one of eight, so three bits are enough to write it down. Bits
+cannot fly, so the message changes its form on the way. The bits choose a point on a grid. The point sets a wave: how
+tall it is, and where its crests stand. The wave crosses the air. At the other end it is turned back into a point, and
+four comparators each ask one question about that point: is it past my line? The pattern of their answers belongs to one
+message only, and so the bits are back.
+
+Every section of this part is one of those changes, looked at more closely.
 
 #### Slide: The whole way: a message in, the answer out
 

@@ -3248,6 +3248,127 @@ def window(frames=None):
     c.run(draw, frames)
 
 
+def forms(frames=None):
+    """What a message is at each place on its way: bits, a point, a wave, a point, a pattern, bits. The 3 x 3 grid round the idle (I = 1, Q = 0) and its four thresholds as on this board; which bits mean
+    which point is made up here. The wave in the air is drawn with 5 turns where there would be hundreds."""
+    c = Clip("forms", "One message, five forms",
+             "Bits, a point, a wave, a point, a pattern. Each names the same one of eight messages.", 37.0, still=20.5)
+    ax = c.ax
+    acts = [(0.0, "There are eight messages, so three bits name one. This one is 101."),
+            (4.0, "To send it, its bits choose a point: here one step right and one up from the idle."),
+            (8.4, "The point sets the wave: how tall it is, and how far its crests are shifted."),
+            (12.6, "So a changed stretch of wave crosses the air. This is all that ever leaves the station."),
+            (17.0, "At the other end the wave is turned back into a point, a little blurred by noise."),
+            (21.4, "Four comparators each ask one question: past my line? Their answers are a pattern."),
+            (25.8, "The pattern belongs to one message only: 101 again."),
+            (29.0, "The next message, 010, takes the same way: another point, wave, pattern."),
+            (34.2, "Nothing here needs a clock. Each form follows as soon as the one before it is there.")]
+    msgs = [((1, 0, 1), (2, 1)), ((0, 1, 0), (1, -1))]
+    # when each form changes: idle, message 1, idle, message 2
+    T1, T2 = dict(bits=0.8, point=4.6, wave=8.8, rx=17.3, pat=22.0, out=26.0), dict(bits=28.9, point=29.6, wave=30.0, rx=32.4, pat=32.9, out=33.4)
+    end1 = 28.6
+    U, yc = 7.2, 45.5
+    cols = [(13.5, 21.0, "bits"), (40.5, 25.0, "a point"), (78.0, 42.0, "a wave, in the air"), (115.5, 25.0, "a point again"), (144.5, 25.0, "a pattern, and bits")]
+    boxes = []
+    for x, w, name in cols:
+        b = FancyBboxPatch((x - w / 2, 24.0), w, 42.0, boxstyle="round,pad=0,rounding_size=1.6", fc=fs.SURFACE, ec=fs.PANEL_EDGE, lw=1.6, zorder=0.5)
+        ax.add_patch(b), boxes.append(b)
+        label(ax, x, 69.6, name, weight="bold")
+    for k in range(4):
+        xa, xb = cols[k][0] + cols[k][1] / 2 + 0.5, cols[k + 1][0] - cols[k + 1][1] / 2 - 0.5
+        ax.annotate("", (xb + 0.4, yc), (xa - 0.4, yc), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=2.0, mutation_scale=13, shrinkA=0, shrinkB=0), zorder=6)
+    def digits(x, y, n, gap=5.6, size=21):
+        out = []
+        for i in range(n):
+            r = FancyBboxPatch((x + (i - (n - 1) / 2) * gap - 2.3, y - 3.1), 4.6, 6.2, boxstyle="round,pad=0,rounding_size=0.8", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.4, zorder=4)
+            ax.add_patch(r)
+            out.append((r, label(ax, x + (i - (n - 1) / 2) * gap, y - 0.35, "", size=size, weight="bold")))
+        return out
+    d_in = digits(cols[0][0], yc, 3)
+    label(ax, cols[0][0], yc - 9.0, "one of eight", size=T_NOTE, color=fs.INK2)
+    planes = []
+    for x in (cols[1][0], cols[3][0]):
+        for i in (0, 1, 2):
+            for q in (-1, 0, 1):
+                ax.plot([x + (i - 1) * U], [yc + q * U], "o", ms=9, color=fs.GRID, mew=0, zorder=2)
+        planes.append(ax.plot([], [], "o", ms=17, color=fs.BLUE, zorder=8)[0])
+        label(ax, x, 27.2, "I: across.  Q: up", size=T_NOTE, color=fs.INK2)
+    label(ax, cols[1][0] + 0.0, yc - 3.4, "idle", size=T_NOTE, color=fs.INK2)
+    xr = cols[3][0]
+    lines = []
+    for n, (p, q) in enumerate((((xr - U / 2, yc - 1.55 * U), (xr - U / 2, yc + 1.55 * U)), ((xr + U / 2, yc - 1.55 * U), (xr + U / 2, yc + 1.55 * U)),
+                                ((xr - 1.25 * U, yc - U / 2), (xr + 1.55 * U, yc - U / 2)), ((xr - 1.25 * U, yc + U / 2), (xr + 1.55 * U, yc + U / 2)))):
+        lines.append(ax.plot([p[0], q[0]], [p[1], q[1]], color=fs.INK2, lw=1.6, ls=(0, (6, 4)), zorder=3)[0])
+        label(ax, *((q[0], q[1] + 2.0) if n < 2 else (p[0] - 1.5, p[1] - 0.2)), str(n + 1), size=T_NOTE, weight="bold")
+    xw = cols[4][0]
+    lamps = []
+    for n in range(4):
+        y = 61.2 - 5.6 * n
+        label(ax, xw - 9.8, y, "past %d?" % (n + 1), size=T_NOTE, ha="left")
+        o = Circle((xw + 7.2, y), 2.3, fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.4, zorder=4)
+        ax.add_patch(o)
+        lamps.append((o, label(ax, xw + 7.2, y - 0.25, "", size=T_NOTE, weight="bold")))
+    ax.annotate("", (xw, 36.6), (xw, 40.2), arrowprops=dict(arrowstyle="-|>", color=fs.INK2, lw=2.0, mutation_scale=13, shrinkA=0, shrinkB=0), zorder=6)
+    d_out = digits(xw, 31.0, 3)
+    # the air
+    x0, x1 = cols[2][0] - 19.5, cols[2][0] + 19.5
+    xs = np.linspace(x0, x1, 900)
+    w1, = ax.plot([], [], color=GREY, lw=2.4, zorder=4)
+    w2, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=5)
+    label(ax, cols[2][0], 27.2, "grey: the idle's wave", size=T_NOTE, color=fs.INK2)
+    c.footer("This board's 3 \u00d7 3 grid. Which bits mean which point is an example, and the wave is drawn with few of its turns.")
+    rng = np.random.default_rng(4)
+    shake = rng.normal(0, 0.055, (2, 400))
+    span = 3.4                                                            # seconds that a step takes across the picture
+
+    def of(t, key, soft=0.5):
+        """the grid point that this form shows at t: (I, Q)"""
+        a, b = ramp(t, T1[key], soft) - ramp(t, end1, 0.35), ramp(t, T2[key], min(soft, 0.35))
+        p, q = msgs[0][1], msgs[1][1]
+        return 1 + a * (p[0] - 1) + b * (q[0] - 1), a * p[1] + b * q[1]
+
+    def put(ds, bits, on):
+        for (r, tx), v in zip(ds, bits):
+            tx.set_text(str(v) if on else "")
+            r.set_facecolor(fs.BLUE_WASH if on else fs.PANEL), r.set_edgecolor(fs.BLUE if on else fs.PANEL_EDGE)
+
+    def draw(t):
+        now = T1 if t < end1 else T2
+        m = msgs[0 if t < end1 else 1]
+        put(d_in, m[0], t >= now["bits"]), put(d_out, m[0], t >= now["out"])
+        i, q = of(t, "point")
+        planes[0].set_data([cols[1][0] + (i - 1) * U], [yc + q * U])
+        i, q = of(t, "rx")
+        k = int(t * 12) % 400
+        i, q = i + shake[0][k], q + shake[1][k]
+        planes[1].set_data([xr + (i - 1) * U], [yc + q * U])
+        # the wave: at x it is what the sender's point was (x - x0) / speed ago
+        sp = span if t < end1 + 0.1 else 2.0
+        A, P = np.empty(len(xs)), np.empty(len(xs))
+        for n, x in enumerate(xs):
+            a, b = of(t - sp * (x - x0) / (x1 - x0), "wave", 0.25)
+            A[n], P[n] = math.hypot(a, b), math.atan2(b, a)
+        y = yc + 4.4 * A * np.sin(2 * math.pi * (5 * (x1 - xs) / (x1 - x0) + t * 0.55) + P)
+        other = (np.abs(A - 1) > 0.05) | (np.abs(P) > 0.05)
+        w1.set_data(xs, np.where(other, np.nan, y)), w2.set_data(xs, np.where(other, y, np.nan))
+        on = t >= now["pat"]
+        pat = [m[1][0] > 0.5, m[1][0] > 1.5, m[1][1] > -0.5, m[1][1] > 0.5]
+        for n, (o, tx) in enumerate(lamps):
+            lit = on and (t - now["pat"]) >= (0.7 * n if now is T1 else 0.08 * n)
+            tx.set_text(("1" if pat[n] else "0") if lit else ""), tx.set_color("#ffffff" if pat[n] else fs.INK)
+            o.set_facecolor(fs.BLUE if lit and pat[n] else fs.SURFACE if lit else fs.PANEL), o.set_edgecolor(fs.BLUE if lit else fs.PANEL_EDGE)
+            hot = now is T1 and lit and (t - now["pat"]) < 0.7 * (n + 1)
+            lines[n].set_color(fs.BLUE if hot else fs.INK2), lines[n].set_linewidth(3.2 if hot else 1.6)
+        at = [now[k_] for k_ in ("bits", "point", "wave", "rx", "pat")]
+        cur = max([n for n, a in enumerate(at) if t >= a], default=-1)
+        for n, b in enumerate(boxes):
+            here = n == cur and t < 34.2
+            b.set_edgecolor(fs.BLUE if here else fs.PANEL_EDGE), b.set_linewidth(3.0 if here else 1.6)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
 def budget(frames=None):
     """Follow the power across the link, in decibels: a waterfall from the transmitter to the receiver's noise. The numbers are the README's link
     budget: +20 dBm, two 24 dBi dishes, 107.7 dB at 1 km, 4 dB allowed for cables, pointing and connectors, -88 dBm of noise in 200 MHz at 3 dB of noise figure."""
@@ -3787,7 +3908,7 @@ def wireline(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
+CLIPS = [race, qpv, impostors, forms, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, echo, window, fringe, twoway, cancels, average, rulers, phase,
          steer, stamper, selfcal, comb, dither, turns, planted, fillwire, overshoot, howl, wireline, line, relief, launchwave, levels, firstamp]
 
 
