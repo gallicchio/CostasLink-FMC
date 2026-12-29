@@ -5,9 +5,11 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-Twelve slides: four on the method, eight on how this board is built for it. Each is a 16:9 slide (PNG and SVG in
-[`img/`](img/)); the tag at the top right says whether its numbers are a **concept**, a **design**, **computed**,
-**estimated**, **simulated** or **measured**. One thing here is measured: the FPGA's time stamper.
+It needs nothing from Tutorial 1 but the idea of a carrier. One animation and twelve slides: four on the method,
+which any pair of radios could use, eight on how this board is built for it. The animation is in [`anim/`](anim/) as
+an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
+says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
+One thing here is measured: the FPGA's time stamper.
 
 All slides in order: [the gallery](README.md). Before this:
 [Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md). After:
@@ -19,11 +21,21 @@ All slides in order: [the gallery](README.md). Before this:
 
 ### 1. Send a mark each way, and the path between drops out
 
+![Two clocks compared through an unknown delay](anim/twoway.gif)
+
+[MP4 for a slide](anim/twoway.mp4) · [still](anim/twoway.png)
+
+Two stations each have a clock, and nobody knows how far apart the clocks are or how long a signal takes between
+them. Each station sends a mark when its own clock reads zero, and reads its own clock when the other's mark arrives.
+In the animation B's clock is 12 ns ahead and the path takes 100 ns. A's mark leaves at A's zero and takes 100 ns, but
+B's clock is ahead, so B reads 112. B's mark left 12 ns early by A's reckoning, so A reads 88. Half the difference of
+the two readings is 12 ns, the clocks' offset. Half their sum is 100 ns, the path. Neither station needed to know
+either beforehand.
+
 ![Two stations exchange a mark each way; the four time stamps and what they give](img/t2_01_twoway.png)
 
-Station A sends a mark and notes when (t₁); B notes when it hears it (t₂). Then B sends one (t₃) and A hears it (t₄).
-Each station reads only its own clock. Half the difference of the two trips is how far B's clock is ahead; half their
-sum is the flight time.
+The same as a diagram, with a mark each way at any time: A sends and notes when (t₁); B notes when it hears it (t₂).
+Then B sends one (t₃) and A hears it (t₄). Each station reads only its own clock.
 
 Everything that both trips share drops out of the difference: the air, the distance, a mast that sways. What stays is
 whatever delays one direction and not the other. The rest of this tutorial is about making that small. Ten

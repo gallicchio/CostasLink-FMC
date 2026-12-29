@@ -1,43 +1,63 @@
-# The diagrams, in the order of a talk
+# The pictures, in the order of a talk
 
-Thirty-seven slides in three walk-throughs. Each is 16:9, as a PNG (2560 x 1440) for a slide and an SVG for print,
-with nothing smaller than 14 pt on a full slide. The tag at each slide's top right says what its numbers are:
-**concept**, **design**, **computed**, **estimated**, **simulated** or **measured**. No rev C board exists; what is
-measured was measured on the predecessor or on a bare FPGA board.
+Ten animations and thirty-seven slides in three walk-throughs. An animation (marked ▶) teaches one idea in 16 to
+23 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
+still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
+slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
+**computed**, **estimated**, **simulated** or **measured**. No rev C board exists; what is measured was measured on
+the predecessor or on a bare FPGA board.
 
-Every slide is drawn by a script from the numbers in this repository, in one style
-([`docs/figstyle.py`](../figstyle.py)): to change a slide, change its script and run it.
+Every picture is drawn by a script from the numbers in this repository, in one style
+([`docs/figstyle.py`](../figstyle.py)): to change one, change its script and run it.
 
-| the tutorial | the slides' scripts |
+| the tutorial | the pictures' scripts |
 |---|---|
-| [1. A radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) | [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/concept/figures.py`](../../sim/concept/figures.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
-| [2. Sharing time across the link](2_sharing_time_across_the_link.md) | [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/twtt/revc/figures.py`](../../sim/twtt/revc/figures.py) |
+| [1. A radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) | [`anims.py`](anims.py), [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/concept/figures.py`](../../sim/concept/figures.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
+| [2. Sharing time across the link](2_sharing_time_across_the_link.md) | [`anims.py`](anims.py), [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/twtt/revc/figures.py`](../../sim/twtt/revc/figures.py) |
 | [3. From concept to copper](3_from_concept_to_copper.md) | [`figs_board.py`](figs_board.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
 
-    ~/.local/micromamba/envs/em/bin/python docs/tutorials/figs_method.py            # all of its slides
+    ~/.local/micromamba/envs/em/bin/python docs/tutorials/anims.py                   # all the animations
+    ~/.local/micromamba/envs/em/bin/python docs/tutorials/anims.py iq --frames 2,6   # two stills of one, to look at
+    ~/.local/micromamba/envs/em/bin/python docs/tutorials/figs_method.py             # all of its slides
     ~/.local/micromamba/envs/em/bin/python docs/tutorials/figs_board.py t1_07_board  # one slide
+    python3 docs/tutorials/gallery.py                                                # this page's tables, from the tutorials
 
 ## 1. A radio that answers in ten nanoseconds
 
 [The tutorial](1_a_radio_that_answers_in_ten_nanoseconds.md)
 
-**The method**
+**Why answer fast**
 
 | | |
 |---|---|
-| 1. Position verification is a race against light<br>[![Position verification is a race against light](img/t1_01_race.png)](img/t1_01_race.png)<br>[PNG](img/t1_01_race.png) · [SVG](img/t1_01_race.svg) | 2. Ten nanoseconds of electronics leaves 3 m of doubt, at any distance<br>[![Ten nanoseconds of electronics leaves 3 m of doubt, at any distance](img/t1_position_slack.png)](img/t1_position_slack.png)<br>[PNG](img/t1_position_slack.png) · [SVG](img/t1_position_slack.svg) |
-| 3. The radio is two short legs of the prover's loop<br>[![The radio is two short legs of the prover's loop](img/t1_02_station.png)](img/t1_02_station.png)<br>[PNG](img/t1_02_station.png) · [SVG](img/t1_02_station.svg) | 4. No clock in the answer's path<br>[![No clock in the answer's path](img/t1_03_clockless.png)](img/t1_03_clockless.png)<br>[PNG](img/t1_03_clockless.png) · [SVG](img/t1_03_clockless.svg) |
-| 5. A message is one step on the I/Q plane<br>[![A message is one step on the I/Q plane](img/t1_04_grid.png)](img/t1_04_grid.png)<br>[PNG](img/t1_04_grid.png) · [SVG](img/t1_04_grid.svg) | 6. Each axis crosses its threshold once, 4 ns after the edge<br>[![Each axis crosses its threshold once, 4 ns after the edge](img/t1_eye.png)](img/t1_eye.png)<br>[PNG](img/t1_eye.png) · [SVG](img/t1_eye.svg) |
-| 7. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) | 8. Idling on the carrier leaves one place to lock<br>[![Idling on the carrier leaves one place to lock](img/t1_06_lock.png)](img/t1_06_lock.png)<br>[PNG](img/t1_06_lock.png) · [SVG](img/t1_06_lock.svg) |
+| 1. ▶ Proving where you are: a race against light<br>[![Proving where you are: a race against light](anim/race.png)](anim/race.gif)<br>[MP4](anim/race.mp4) · [GIF](anim/race.gif) · [still](anim/race.png) | 2. Position verification is a race against light<br>[![Position verification is a race against light](img/t1_01_race.png)](img/t1_01_race.png)<br>[PNG](img/t1_01_race.png) · [SVG](img/t1_01_race.svg) |
+| 3. Ten nanoseconds of electronics leaves 3 m of doubt, at any distance<br>[![Ten nanoseconds of electronics leaves 3 m of doubt, at any distance](img/t1_position_slack.png)](img/t1_position_slack.png)<br>[PNG](img/t1_position_slack.png) · [SVG](img/t1_position_slack.svg) | 4. The radio is two short legs of the prover's loop<br>[![The radio is two short legs of the prover's loop](img/t1_02_station.png)](img/t1_02_station.png)<br>[PNG](img/t1_02_station.png) · [SVG](img/t1_02_station.svg) |
 
-**How this board implements it**
+**How a radio carries a message**
 
 | | |
 |---|---|
-| 9. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) | 10. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) |
-| 11. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 12. Rev A took 20 to 25 ns; this board should take about 9<br>[![Rev A took 20 to 25 ns; this board should take about 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
-| 13. Decided in 4 to 4.5 ns; noise adds under 0.3 ns<br>[![Decided in 4 to 4.5 ns; noise adds under 0.3 ns](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 14. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
-| 15. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) | 16. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) |
+| 5. ▶ One wave, two numbers: I and Q<br>[![One wave, two numbers: I and Q](anim/iq.png)](anim/iq.gif)<br>[MP4](anim/iq.mp4) · [GIF](anim/iq.gif) · [still](anim/iq.png) | 6. ▶ Eight wires set the wave<br>[![Eight wires set the wave](anim/modulate.png)](anim/modulate.gif)<br>[MP4](anim/modulate.mp4) · [GIF](anim/modulate.gif) · [still](anim/modulate.png) |
+| 7. A message is one step on the I/Q plane<br>[![A message is one step on the I/Q plane](img/t1_04_grid.png)](img/t1_04_grid.png)<br>[PNG](img/t1_04_grid.png) · [SVG](img/t1_04_grid.svg) | 8. ▶ A message is six metres of the wave<br>[![A message is six metres of the wave](anim/air.png)](anim/air.gif)<br>[MP4](anim/air.mp4) · [GIF](anim/air.gif) · [still](anim/air.png) |
+| 9. ▶ The receiver multiplies by its own carrier<br>[![The receiver multiplies by its own carrier](anim/demodulate.png)](anim/demodulate.gif)<br>[MP4](anim/demodulate.mp4) · [GIF](anim/demodulate.gif) · [still](anim/demodulate.png) | 10. ▶ Lock: stop the picture turning<br>[![Lock: stop the picture turning](anim/lock.png)](anim/lock.gif)<br>[MP4](anim/lock.mp4) · [GIF](anim/lock.gif) · [still](anim/lock.png) |
+| 11. Idling on the carrier leaves one place to lock<br>[![Idling on the carrier leaves one place to lock](img/t1_06_lock.png)](img/t1_06_lock.png)<br>[PNG](img/t1_06_lock.png) · [SVG](img/t1_06_lock.svg) |  |
+
+**Deciding without a clock**
+
+| | |
+|---|---|
+| 12. ▶ The pattern of comparators is the message<br>[![The pattern of comparators is the message](anim/windows.png)](anim/windows.gif)<br>[MP4](anim/windows.mp4) · [GIF](anim/windows.gif) · [still](anim/windows.png) | 13. Each axis crosses its threshold once, 4 ns after the edge<br>[![Each axis crosses its threshold once, 4 ns after the edge](img/t1_eye.png)](img/t1_eye.png)<br>[PNG](img/t1_eye.png) · [SVG](img/t1_eye.svg) |
+| 14. ▶ A sampler waits for its clock; a comparator does not<br>[![A sampler waits for its clock; a comparator does not](anim/clockless.png)](anim/clockless.gif)<br>[MP4](anim/clockless.mp4) · [GIF](anim/clockless.gif) · [still](anim/clockless.png) | 15. No clock in the answer's path<br>[![No clock in the answer's path](img/t1_03_clockless.png)](img/t1_03_clockless.png)<br>[PNG](img/t1_03_clockless.png) · [SVG](img/t1_03_clockless.svg) |
+
+**This board**
+
+| | |
+|---|---|
+| 16. ▶ Nine nanoseconds, leg by leg<br>[![Nine nanoseconds, leg by leg](anim/turnaround.png)](anim/turnaround.gif)<br>[MP4](anim/turnaround.mp4) · [GIF](anim/turnaround.gif) · [still](anim/turnaround.png) | 17. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) |
+| 18. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) | 19. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) |
+| 20. Rev A took 20 to 25 ns; this board should take about 9<br>[![Rev A took 20 to 25 ns; this board should take about 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) | 21. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) |
+| 22. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) | 23. Decided in 4 to 4.5 ns; noise adds under 0.3 ns<br>[![Decided in 4 to 4.5 ns; noise adds under 0.3 ns](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) |
+| 24. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) | 25. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |
 
 ## 2. Sharing time across the link
 
@@ -47,17 +67,18 @@ Every slide is drawn by a script from the numbers in this repository, in one sty
 
 | | |
 |---|---|
-| 1. Send a mark each way, and the path between drops out<br>[![Send a mark each way, and the path between drops out](img/t2_01_twoway.png)](img/t2_01_twoway.png)<br>[PNG](img/t2_01_twoway.png) · [SVG](img/t2_01_twoway.svg) | 2. Three rulers: each tells the next which tick<br>[![Three rulers: each tells the next which tick](img/t2_02_rulers.png)](img/t2_02_rulers.png)<br>[PNG](img/t2_02_rulers.png) · [SVG](img/t2_02_rulers.svg) |
-| 3. Noise averages away in milliseconds; drift does not<br>[![Noise averages away in milliseconds; drift does not](img/t2_precision_vs_averaging.png)](img/t2_precision_vs_averaging.png)<br>[PNG](img/t2_precision_vs_averaging.png) · [SVG](img/t2_precision_vs_averaging.svg) | 4. The air cancels; each card's own two delays do not<br>[![The air cancels; each card's own two delays do not](img/t2_04_stays.png)](img/t2_04_stays.png)<br>[PNG](img/t2_04_stays.png) · [SVG](img/t2_04_stays.svg) |
+| 1. ▶ Two clocks compared through an unknown delay<br>[![Two clocks compared through an unknown delay](anim/twoway.png)](anim/twoway.gif)<br>[MP4](anim/twoway.mp4) · [GIF](anim/twoway.gif) · [still](anim/twoway.png) | 2. Send a mark each way, and the path between drops out<br>[![Send a mark each way, and the path between drops out](img/t2_01_twoway.png)](img/t2_01_twoway.png)<br>[PNG](img/t2_01_twoway.png) · [SVG](img/t2_01_twoway.svg) |
+| 3. Three rulers: each tells the next which tick<br>[![Three rulers: each tells the next which tick](img/t2_02_rulers.png)](img/t2_02_rulers.png)<br>[PNG](img/t2_02_rulers.png) · [SVG](img/t2_02_rulers.svg) | 4. Noise averages away in milliseconds; drift does not<br>[![Noise averages away in milliseconds; drift does not](img/t2_precision_vs_averaging.png)](img/t2_precision_vs_averaging.png)<br>[PNG](img/t2_precision_vs_averaging.png) · [SVG](img/t2_precision_vs_averaging.svg) |
+| 5. The air cancels; each card's own two delays do not<br>[![The air cancels; each card's own two delays do not](img/t2_04_stays.png)](img/t2_04_stays.png)<br>[PNG](img/t2_04_stays.png) · [SVG](img/t2_04_stays.svg) |  |
 
 **How this board implements it**
 
 | | |
 |---|---|
-| 5. One clean oscillator is the station's time<br>[![One clean oscillator is the station's time](img/t2_03_clock_tree.png)](img/t2_03_clock_tree.png)<br>[PNG](img/t2_03_clock_tree.png) · [SVG](img/t2_03_clock_tree.svg) | 6. 0.3 ps of clock jitter hides under a 5 ps time stamp<br>[![0.3 ps of clock jitter hides under a 5 ps time stamp](img/t2_station_clock.png)](img/t2_station_clock.png)<br>[PNG](img/t2_station_clock.png) · [SVG](img/t2_station_clock.svg) |
-| 7. The FPGA stamps an edge to 5 ps rms<br>[![The FPGA stamps an edge to 5 ps rms](img/t2_06_stamper.png)](img/t2_06_stamper.png)<br>[PNG](img/t2_06_stamper.png) · [SVG](img/t2_06_stamper.svg) | 8. The card times its own receiver and transmitter<br>[![The card times its own receiver and transmitter](img/t2_05_selfcal.png)](img/t2_05_selfcal.png)<br>[PNG](img/t2_05_selfcal.png) · [SVG](img/t2_05_selfcal.svg) |
-| 9. Two lines of the 250 MHz clock land on the two carriers<br>[![Two lines of the 250 MHz clock land on the two carriers](img/t2_tone_comb.png)](img/t2_tone_comb.png)<br>[PNG](img/t2_tone_comb.png) · [SVG](img/t2_tone_comb.svg) | 10. Taking turns costs one flight time per turn<br>[![Taking turns costs one flight time per turn](img/t2_tdd_slots.png)](img/t2_tdd_slots.png)<br>[PNG](img/t2_tdd_slots.png) · [SVG](img/t2_tdd_slots.svg) |
-| 11. With one antenna and one carrier, calibration sets the limit<br>[![With one antenna and one carrier, calibration sets the limit](img/t2_error_budget.png)](img/t2_error_budget.png)<br>[PNG](img/t2_error_budget.png) · [SVG](img/t2_error_budget.svg) | 12. On paper, level with the best radio links<br>[![On paper, level with the best radio links](img/t2_state_of_art.png)](img/t2_state_of_art.png)<br>[PNG](img/t2_state_of_art.png) · [SVG](img/t2_state_of_art.svg) |
+| 6. One clean oscillator is the station's time<br>[![One clean oscillator is the station's time](img/t2_03_clock_tree.png)](img/t2_03_clock_tree.png)<br>[PNG](img/t2_03_clock_tree.png) · [SVG](img/t2_03_clock_tree.svg) | 7. 0.3 ps of clock jitter hides under a 5 ps time stamp<br>[![0.3 ps of clock jitter hides under a 5 ps time stamp](img/t2_station_clock.png)](img/t2_station_clock.png)<br>[PNG](img/t2_station_clock.png) · [SVG](img/t2_station_clock.svg) |
+| 8. The FPGA stamps an edge to 5 ps rms<br>[![The FPGA stamps an edge to 5 ps rms](img/t2_06_stamper.png)](img/t2_06_stamper.png)<br>[PNG](img/t2_06_stamper.png) · [SVG](img/t2_06_stamper.svg) | 9. The card times its own receiver and transmitter<br>[![The card times its own receiver and transmitter](img/t2_05_selfcal.png)](img/t2_05_selfcal.png)<br>[PNG](img/t2_05_selfcal.png) · [SVG](img/t2_05_selfcal.svg) |
+| 10. Two lines of the 250 MHz clock land on the two carriers<br>[![Two lines of the 250 MHz clock land on the two carriers](img/t2_tone_comb.png)](img/t2_tone_comb.png)<br>[PNG](img/t2_tone_comb.png) · [SVG](img/t2_tone_comb.svg) | 11. Taking turns costs one flight time per turn<br>[![Taking turns costs one flight time per turn](img/t2_tdd_slots.png)](img/t2_tdd_slots.png)<br>[PNG](img/t2_tdd_slots.png) · [SVG](img/t2_tdd_slots.svg) |
+| 12. With one antenna and one carrier, calibration sets the limit<br>[![With one antenna and one carrier, calibration sets the limit](img/t2_error_budget.png)](img/t2_error_budget.png)<br>[PNG](img/t2_error_budget.png) · [SVG](img/t2_error_budget.svg) | 13. On paper, level with the best radio links<br>[![On paper, level with the best radio links](img/t2_state_of_art.png)](img/t2_state_of_art.png)<br>[PNG](img/t2_state_of_art.png) · [SVG](img/t2_state_of_art.svg) |
 
 ## 3. From concept to copper
 

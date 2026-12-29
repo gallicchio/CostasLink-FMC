@@ -16,18 +16,27 @@ two cards can compare their stations' clocks over the link to picoseconds.
 
 ## Three tutorials
 
-Each is a walk through diagrams: the method first, which any board could use, then how this board is laid out to get
-the most from it. Every diagram is a 16:9 slide, as PNG and SVG, drawn by a script from the numbers in this
-repository. [All of them in the order of a talk](docs/tutorials/README.md).
+Written for someone meeting these techniques for the first time: how a radio carries a message, how it can decide
+without a clock, how two clocks are compared through an unknown delay, and how a board is checked before it is
+ordered. The board gives each idea its numbers and a place to go. Every picture is a 16:9 slide, drawn by a script
+from the numbers in this repository: ten animations (MP4 for a slide, GIF for a page, PNG still) and thirty-seven
+still slides (PNG and SVG). [All of them in the order of a talk](docs/tutorials/README.md).
 
 | [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
 |---|---|---|
 | [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
-| Why latency is position; a decision with no clock; messages as steps on the I/Q plane; the board's path and its 9 ns, leg by leg; noise, calibration, range | Two-way time transfer; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock, the measured time stamper, the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, and what each one caught |
+| Starts from nothing: the race against light; a wave as two numbers, I and Q; modulating, the wave in the air, demodulating, locking; deciding with comparators and no clock; this board's 9 ns, leg by leg; noise and range | Two-way time transfer; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock, the measured time stamper, the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, and what each one caught |
+
+**The ideas, animated.** Each loops in about 20 seconds; click one to play it.
+
+| | | | | |
+|---|---|---|---|---|
+| [![A race against light](docs/tutorials/anim/race.png)](docs/tutorials/anim/race.gif)<br>A race against light | [![One wave, two numbers](docs/tutorials/anim/iq.png)](docs/tutorials/anim/iq.gif)<br>One wave, two numbers | [![Eight wires set the wave](docs/tutorials/anim/modulate.png)](docs/tutorials/anim/modulate.gif)<br>Eight wires set the wave | [![Six metres of the wave](docs/tutorials/anim/air.png)](docs/tutorials/anim/air.gif)<br>Six metres of the wave | [![Multiply by the carrier](docs/tutorials/anim/demodulate.png)](docs/tutorials/anim/demodulate.gif)<br>Multiply by the carrier |
+| [![Lock](docs/tutorials/anim/lock.png)](docs/tutorials/anim/lock.gif)<br>Lock | [![The pattern is the message](docs/tutorials/anim/windows.png)](docs/tutorials/anim/windows.gif)<br>The pattern is the message | [![No clock to wait for](docs/tutorials/anim/clockless.png)](docs/tutorials/anim/clockless.gif)<br>No clock to wait for | [![Nine nanoseconds](docs/tutorials/anim/turnaround.png)](docs/tutorials/anim/turnaround.gif)<br>Nine nanoseconds | [![Two clocks compared](docs/tutorials/anim/twoway.png)](docs/tutorials/anim/twoway.gif)<br>Two clocks compared |
 
 ## The problem
 
-![Two verifiers either side of a prover; the challenges and the answers as lines in space and time](docs/tutorials/img/t1_01_race.png)
+![Proving where you are: a race against light](docs/tutorials/anim/race.gif)
 
 In quantum position verification, verifiers send a prover challenges by radio and time its answers. A prover that
 answers fast enough must be where it claims to be, because light could not have carried the challenge to an
@@ -49,6 +58,8 @@ The far transmitter idles on its bare carrier. A message is one step on the I/Q 
 (8 messages) or a 5 x 5 grid (24), held for 20 ns, and back. The receiver mixes the signal down to I and Q and
 compares each with fixed thresholds between the grid's rows and columns. The pattern of comparators that have
 tripped is the message, decided on the edge as the signal crosses, not after the symbol is over.
+
+![The pattern of comparators is the message](docs/tutorials/anim/windows.gif)
 
 Idling *on the carrier* does a second job: any stream of messages averages to the idle, so there is always power at
 the carrier and exactly one phase for the receiver to lock to. Rev A's two-phase signal averaged to nothing and its
@@ -82,6 +93,8 @@ the transmitter into the receiver.
 On the board the signal crosses once each way: antenna jacks at the free end, the FPGA's connector at the other, the
 receive chain along one long edge and the transmit chain along the other. Distance is most of what is left: 1.8 ns
 of the turnaround is the routed copper.
+
+![Nine nanoseconds, leg by leg](docs/tutorials/anim/turnaround.gif)
 
 ![The turnaround leg by leg, rev A beside this board](docs/tutorials/img/t1_latency_legs.png)
 
@@ -389,7 +402,7 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials and their slides, with the scripts that draw them |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials, their ten animations ([`anim/`](docs/tutorials/anim)) and thirty-seven slides ([`img/`](docs/tutorials/img)), with the scripts that draw them |
 | [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
 | [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
