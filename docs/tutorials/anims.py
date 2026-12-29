@@ -2494,7 +2494,202 @@ def planted(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, table, through, turnaround, noise, twoway, cancels, average, rulers,
+def eye(frames=None):
+    """How an eye diagram is made and read: a stream of levels, cut a message at a time, laid over itself; then what noise and slow edges do to
+    the opening. The stream is a toy: three levels, an edge of a fifth of a message; the card's own simulated eye is the slide after it."""
+    c = Clip("eye", "Lay every message over the last: an eye diagram",
+             "One picture shows whether a threshold can tell the levels apart, and when it is safe to look.", 23.0, still=12.6)
+    ax = c.ax
+    acts = [(0.0, "What a receiver sees: a level for each message, soft edges, and some noise."),
+            (3.8, "Take a piece two messages long, step along by one, and lay each over the last."),
+            (9.6, "The holes that no trace enters are the eyes. A threshold belongs in the middle of one."),
+            (14.0, "More noise: the eyes close from above and below, and some traces cross by mistake."),
+            (18.4, "Slower electronics: the eyes close from the sides, and the safe moment shrinks.")]
+    n, m = 46, 60                                                         # messages, points a message
+    rng = np.random.default_rng(5)
+    lev = rng.integers(0, 3, n + 4).astype(float)
+    for a, b in ((0, 1), (3, 2), (6, 0), (7, 2)):                         # the visible start shows every level
+        lev[a] = b
+    raw = np.repeat(lev, m)
+
+    def soft(x, w):                                                       # an edge from 10 to 90 % in about w messages
+        g = np.exp(-0.5 * (np.arange(-3 * m, 3 * m + 1) / (w * m / 2.56)) ** 2)
+        return np.convolve(np.pad(x, 3 * m, mode="edge"), g / g.sum(), mode="valid")
+    fast, slow = soft(raw, 0.22), soft(raw, 0.72)
+    noise = soft(rng.standard_normal(len(raw)), 0.12)
+    noise /= noise.std()
+    # the stream
+    sx0, sx1, sy, su, shown = 27.0, 153.0, 55.5, 6.2, 9.0                 # nine messages across
+    k = (sx1 - sx0) / shown
+    for v in range(3):
+        ax.plot([sx0, sx1], [sy + su * v] * 2, color=fs.GRID, lw=1.5, zorder=1)
+        label(ax, sx0 - 2.0, sy + su * v, "level %d" % v, size=T_NOTE, ha="right", color=fs.INK2)
+    stream, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=4)
+    box = Rectangle((0, sy - 3.0), 2 * k, 2 * su + 6.0, fc=fs.ORANGE_WASH, ec=fs.ORANGE, lw=2.0, zorder=2)
+    ax.add_patch(box)
+    # the pile
+    ex0, ex1, ey, eu = 46.0, 118.0, 21.0, 11.0
+    ex = np.linspace(ex0, ex1, 2 * m + 1)
+    for v in range(3):
+        ax.plot([ex0, ex1], [ey + eu * v] * 2, color=fs.GRID, lw=1.5, zorder=1)
+    label(ax, LEFT, 45.5, "the pieces,", ha="left", weight="bold"), label(ax, LEFT, 41.5, "one over another", ha="left", weight="bold")
+    pile = [ax.plot([], [], color=fs.BLUE, lw=1.6, zorder=4)[0] for _ in range(n - 2)]
+    ths = [ax.plot([ex0 - 1.5, ex1 + 1.5], [ey + eu * (v + 0.5)] * 2, color=fs.ORANGE, lw=2.4, ls=(0, (5, 3)), zorder=6)[0] for v in (0, 1)]
+    t_txt = [label(ax, ex1 + 3.0, ey + eu * (v + 0.5), "a threshold", size=T_NOTE, ha="left") for v in (0, 1)]
+    holes = [Polygon([(ex0 + 18.0 + 18.0 * (1 - math.cos(a)), ey + eu * (v + 0.5) + 3.7 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], closed=True, fc=fs.AQUA, ec="none", alpha=0.0, zorder=3) for v in (0, 1)]
+    for h in holes:
+        ax.add_patch(h)
+    ax.annotate("", (ex1, 16.0), (ex0, 16.0), arrowprops=dict(arrowstyle="<|-|>", color=fs.INK2, lw=1.5, mutation_scale=13), zorder=2)
+    label(ax, ex1 + 3.0, 16.0, "two messages long", size=T_NOTE, ha="left", color=fs.INK2)
+    c.footer("A toy signal. On this card a message lasts 20 ns and each axis has three or five levels; its own eye, simulated, is the slide after this one.")
+
+    def draw(t):
+        loud = 0.045 + 0.155 * ramp(t, 14.2, 2.2) - 0.15 * ramp(t, 18.4, 1.2)
+        sl = ramp(t, 18.8, 2.2)
+        x = fast * (1 - sl) + slow * sl + loud * noise
+        # the box walks over the stream, then the stream slides under it, faster and faster
+        done = float(np.interp(t, [3.8, 6.4, 9.2], [0.0, 5.0, n - 3.0])) if t < 9.2 else n - 3.0
+        lead = max(0.0, min(done - 4.0, n - 2.0 - shown + 1))
+        i0 = int(round(lead * m))
+        seg = np.arange(i0, min(len(x), i0 + int(shown * m) + 1))
+        stream.set_data(sx0 + k * (seg - i0) / m, sy + su * x[seg])
+        stream.set_alpha(ramp(t, 0.1, 0.6))
+        box.set_x(sx0 + k * (min(done, n - 3.0) + 0.5 - lead))
+        box.set_visible(3.8 <= t < 9.4)
+        for j, ln in enumerate(pile):
+            on = j < done if t < 9.2 else True
+            if on:
+                a = j * m + m // 2
+                ln.set_data(ex, ey + eu * x[a:a + 2 * m + 1])
+                new_ = max(0.0, 1.0 - 1.6 * (done - j)) if t < 9.2 else 0.0
+                ln.set_alpha(0.42 + 0.5 * new_), ln.set_linewidth(1.6 + 2.0 * new_)
+            else:
+                ln.set_data([], [])
+        th = ramp(t, 10.4, 0.6)
+        for a, b in zip(ths, t_txt):
+            a.set_alpha(th), b.set_alpha(th)
+        for h in holes:
+            h.set_alpha(0.32 * ramp(t, 9.7, 0.6) * (1 - ramp(t, 14.0, 0.5)))
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def fringe(frames=None):
+    """Why radio astronomers share time. Left: a star's crests between the rays to two dishes, and the extra path to the far one. Right: the two
+    signals, and their product averaged as the star moves: cos(2 pi times the extra path in waves). A slip of one clock shifts it."""
+    c = Clip("fringe", "Two dishes, one star: why astronomers share time",
+             "Multiply what two dishes hear, and average. The answer tells the star's direction, if their clocks agree.", 26.0, still=21.5)
+    ax = c.ax
+    acts = [(0.0, "A star's wave reaches one dish first, and the other after an extra stretch of path."),
+            (5.0, "Multiply the two signals and average: in step gives plus, out of step gives minus."),
+            (10.4, "The Earth turns, the extra path shrinks, and the product rises and falls: fringes."),
+            (16.4, "Now one station's clock slips. The fringes shift, just as if the star had moved."),
+            (21.0, "At 5.8 GHz a slip of 1 ps turns the fringe by 2°. So the dishes have to share time.")]
+    d1, d2, lam = np.array([22.0, 25.5]), np.array([66.0, 25.5]), 4.6
+    B = d2[0] - d1[0]
+    sin0, sin1 = 0.50, 0.20
+    slip = 0.30                                                           # of a wave
+
+    def sine(t):
+        return sin0 + (sin1 - sin0) * min(1.0, max(0.0, (t - 10.6) / 5.4))
+    ax.plot([11.0, 78.0], [18.0, 18.0], color=fs.AXIS, lw=2.0, zorder=1)
+    hands, dishes = [], []
+    for d, name in ((d1, "dish 1"), (d2, "dish 2")):
+        ax.plot([d[0], d[0]], [18.0, d[1] - 2.2], color=fs.INK2, lw=4.0, zorder=3)
+        bowl = Polygon([(0, 0)], closed=True, fc=fs.PANEL, ec=fs.INK2, lw=2.2, zorder=4)
+        ax.add_patch(bowl), dishes.append((d, bowl))
+        ax.add_patch(Circle((d[0] + 8.0, 21.6), 2.5, fc=fs.SURFACE, ec=fs.INK2, lw=2.0, zorder=5))
+        hands.append((d, ax.plot([], [], color=fs.INK, lw=2.4, zorder=6, solid_capstyle="round")[0]))
+        label(ax, d[0], 15.2, name, size=T_NOTE)
+    crests = [ax.plot([], [], color=fs.BLUE, lw=2.2, zorder=2)[0] for _ in range(16)]
+    rays = [ax.plot([], [], color=fs.GRID, lw=1.5, zorder=1)[0] for _ in range(2)]
+    extra, = ax.plot([], [], color=fs.ORANGE, lw=6.0, zorder=5, solid_capstyle="butt")
+    square, = ax.plot([], [], color=fs.INK2, lw=1.4, zorder=5)
+    e_txt = label(ax, 0, 0, "the extra\npath", ha="right")
+    s_txt = label(ax, 0, 0, "from the star", size=T_NOTE, color=fs.INK2, ha="left")
+    # the two signals
+    gx0, gx1, gy = 97.0, 152.0, 61.0
+    label(ax, gx0, 73.0, "what the two dishes hear", ha="left", weight="bold")
+    ax.plot([gx0, gx1], [gy, gy], color=fs.GRID, lw=1.5, zorder=1)
+    w1, = ax.plot([], [], color=fs.BLUE, lw=3.2, zorder=4)
+    w2, = ax.plot([], [], color=fs.AQUA, lw=3.2, zorder=5)
+    fs.legend_row(c.fig, [(fs.BLUE, "dish 1", "line"), (fs.AQUA, "dish 2", "line")], x=(gx0 + 26.0) / 160.0, y=0.572, size=T_NOTE)
+    # the fringe
+    fy, fu = 31.5, 8.6
+    before = set(ax.get_children())
+    label(ax, gx0, 45.0, "their product, averaged", ha="left", weight="bold")
+    ax.plot([gx0, gx1], [fy, fy], color=fs.GRID, lw=1.5, zorder=1)
+    label(ax, gx0 - 1.5, fy + fu, "+", size=T_LAB, ha="right", color=fs.INK2), label(ax, gx0 - 1.5, fy - fu, "\u2212", size=T_LAB, ha="right", color=fs.INK2)
+    ax.annotate("", (gx1 + 1.0, 19.0), (gx0, 19.0), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    label(ax, gx1, 16.2, "the star's direction, as the Earth turns", size=T_NOTE, ha="right", color=fs.INK2)
+    low = [o for o in ax.get_children() if o not in before]
+    old, = ax.plot([], [], color=GREY, lw=2.4, ls=(0, (4, 3)), zorder=3)
+    o_txt = label(ax, gx1, 45.0, "dashed: before", size=T_NOTE, ha="right", color=fs.INK2)
+    fr, = ax.plot([], [], color=fs.ORANGE, lw=4.0, zorder=4, solid_capstyle="round")
+    dot, = ax.plot([], [], "o", ms=16, mfc=fs.ORANGE, mec=fs.SURFACE, mew=2.5, zorder=7)
+    grid = np.linspace(0, 1, 500)
+    FX = lambda u: gx0 + (gx1 - gx0) * u                                  # noqa: E731
+    waves = lambda sn: B * sn / lam                                       # noqa: E731
+    c.footer("Drawn with waves far too long: at 5.8 GHz one is 5.2 cm, and lasts 172 ps. One turn of the fringe is one wave of extra path.")
+
+    def draw(t):
+        sn = sine(t)
+        cs = math.sqrt(1 - sn * sn)
+        u, v = np.array([sn, cs]), np.array([cs, -sn])                    # toward the star; along a crest, from ray 1 to ray 2
+        off = slip * ramp(t, 16.8, 2.4)
+        run = 0.55 * t                                                    # waves that have gone by
+        top = (69.5 - d1[1]) / cs
+        for r, d in zip(rays, (d1, d2)):
+            e = d + u * top
+            r.set_data([d[0], e[0]], [d[1], e[1]])
+        for j, ln in enumerate(crests):
+            a = (j + 1 - run % 1.0) * lam
+            if a < 0.6 or a > top:
+                ln.set_data([], [])
+                continue
+            q = min(B * cs, a * cs / sn)
+            p0, p1 = d1 + u * a, d1 + u * a + v * q
+            ln.set_data([p0[0], p1[0]], [p0[1], p1[1]])
+        foot = d1 + u * B * sn
+        on = ramp(t, 1.8, 0.8)
+        extra.set_data([d1[0], foot[0]], [d1[1], foot[1]]), extra.set_alpha(on)
+        a, b, q = foot - u * 2.4, foot - u * 2.4 + v * 2.4, foot + v * 2.4
+        square.set_data([a[0], b[0], q[0]], [a[1], b[1], q[1]]), square.set_alpha(on)
+        mid = d1 + u * B * sn * 0.62
+        e_txt.set_position((mid[0] - 2.6, mid[1] + 1.4)), e_txt.set_alpha(on)
+        s_ = d2 + u * top
+        s_txt.set_position((s_[0] - 21.0, 72.6))
+        for d, bowl in dishes:
+            w = v * 5.2
+            pts = [d + w * x + u * (2.6 * x * x - 1.6) for x in np.linspace(-1, 1, 21)]
+            bowl.set_xy(pts)
+        for k_, (d, h) in enumerate(hands):
+            a = 2 * math.pi * (0.04 * t + (off * 0.55 if k_ else 0.0))
+            h.set_data([d[0] + 8.0, d[0] + 8.0 + 1.9 * math.sin(a)], [21.6, 21.6 + 1.9 * math.cos(a)])
+        # the signals as each station writes them down by its own clock
+        xs = np.linspace(0, 1, 400)
+        ph = 2 * math.pi * (3.0 * xs - run)
+        lag = waves(sn) + off
+        w1.set_data(gx0 + (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph))
+        w2.set_data(gx0 + (gx1 - gx0) * xs, gy + 6.0 * np.cos(ph - 2 * math.pi * lag))      # newest at the left: dish 2 has each crest first
+        # the fringe
+        f_on = ramp(t, 5.0, 0.7)
+        for o in low:
+            o.set_alpha(f_on), o.set_visible(f_on > 0.02)
+        sg = sin0 + (sin1 - sin0) * grid
+        g = np.cos(2 * np.pi * (waves(sg) + off))
+        at = (sn - sin0) / (sin1 - sin0)
+        k_ = int(at * 499) + 1
+        fr.set_data(FX(grid[:k_]), fy + fu * g[:k_]), fr.set_alpha(f_on)
+        old.set_data(FX(grid), fy + fu * np.cos(2 * np.pi * waves(sg))), old.set_alpha(ramp(t, 16.6, 0.5)), o_txt.set_alpha(ramp(t, 16.6, 0.5))
+        dot.set_data([FX(at)], [fy + fu * math.cos(2 * math.pi * (waves(sn) + off))]), dot.set_alpha(f_on)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, table, through, turnaround, noise, fringe, twoway, cancels, average, rulers,
          steer, stamper, selfcal, comb, turns, planted, line, relief, launchwave, levels, firstamp]
 
 

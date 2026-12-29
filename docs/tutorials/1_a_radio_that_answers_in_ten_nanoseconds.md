@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Fourteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Fifteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -255,6 +255,22 @@ end.
 **On this board** there are nine comparators (TLV3801, 0.225 ns): four thresholds an axis, enough for the 5 x 5 grid,
 and one for the sign of I. They stand 10 mm from the FPGA's connector, and each threshold has its own DAC channel, so
 each can be set where its own comparator really trips.
+
+#### Will a threshold be enough? The eye diagram
+
+![How an eye diagram is made, and what closes it](anim/eye.gif)
+
+[MP4 for a slide](anim/eye.mp4) · [still](anim/eye.png)
+
+The usual way to answer that takes one picture. Watch the signal at the comparator for a long time. Take a piece two
+messages long, step along by one message, take the next piece, and lay them all over one another. Where the levels
+hold still the traces pile up into lines; where the level changes they cross. Between them are holes that no trace
+ever enters, shaped a little like eyes. A threshold through the middle of an eye tells the level above from the
+level below, every time, for as long as the eye is open.
+
+So the picture shows two things at once. How tall the eye is says how much more noise the link can stand. How wide it
+is says how long after an edge the answer can be trusted. Noise closes it from above and below, slow electronics from
+the sides. The next slide is this board's own.
 
 #### Slide: Each axis crosses its threshold once, 4 ns after the edge
 

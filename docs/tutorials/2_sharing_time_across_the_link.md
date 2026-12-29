@@ -5,8 +5,8 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Nine animations and twelve slides: four on the method,
-which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
+It needs nothing from Tutorial 1 but the idea of a carrier. Ten animations and twelve slides: why stations share
+time, four steps of the method, which any pair of radios could use, and eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
 One thing here is measured: the FPGA's time stamper.
@@ -16,6 +16,28 @@ All slides in order: [the gallery](README.md). Before this:
 [Tutorial 3, from concept to copper](3_from_concept_to_copper.md).
 
 ---
+
+## Why two stations need one time
+
+![Two dishes, one star: why astronomers share time](anim/fringe.gif)
+
+[MP4 for a slide](anim/fringe.mp4) · [still](anim/fringe.png)
+
+Two dishes far apart look at the same star. Its wave reaches one of them first, and the other after an extra stretch
+of path that depends on where the star is. Multiply what the two dishes hear and average for a while. If the waves
+arrive in step the average is positive, half a wave out of step it is negative. As the Earth turns, the extra path
+changes and the average rises and falls: fringes. Each fringe is one wavelength of path, 5.2 cm at 5.8 GHz, over a
+distance between the dishes that can be thousands of kilometres. That is how radio astronomy sees detail far finer
+than any one dish could.
+
+The multiplying can be done later, from recordings, as long as each station wrote down *when* it heard what. An error
+in one station's clock looks exactly like a star in another place. At 5.8 GHz a wave lasts 172 ps, so 1 ps of clock
+error turns the fringe by 2°.
+
+Position verification needs shared time for a plainer reason: its verifiers turn a time into a distance, and 10 ps
+between their clocks is 1.5 mm of doubt about where the prover is. The same is true of anything that compares events
+in two places, such as two halves of an entangled pair detected in two laboratories: the times agree only as well as
+the clocks do. So how do two stations come to share a time, when all they have between them is a radio link?
 
 ## Part 1. The method
 
