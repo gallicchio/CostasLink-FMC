@@ -2018,7 +2018,7 @@ def cancel(frames=None):
     card's receive front with the parts it had (100 pF, 18 nH) and has (1.5 pF, 2.7 nH), sim/field/chain_check_result.json at 5.8 GHz."""
     import json
     sec = json.load(open(os.path.join(ROOT, "sim", "field", "chain_check_result.json")))["sections"]
-    was, now = (100.0 * 10 ** (np.interp(5.8, sec[k]["f_ghz"], sec[k]["field_90"]["s11_db"]) / 10.0) for k in ("rx_100p", "rx"))
+    was, now = (100.0 * 10 ** (np.interp(5.8, sec[k]["f_ghz"], sec[k][q]["s11_db"]) / 10.0) for k, q in (("rx_100p", "field_90_100p"), ("rx", "field_90")))
     assert was > 3.0 * now, (was, now)
     pct = lambda x: ("%.0f" if x >= 3 else "%.1f") % x                     # noqa: E731
     c = Clip("cancel", "One reflection can cancel another",
@@ -4782,7 +4782,167 @@ def photons(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, noise, photons, budget, echo, window, shout, fringe, twoway, cancels, average, rulers, phase,
+def tones(frames=None):
+    """Why a quick edge is wide on the air: a train of 20 ns messages built from sine waves (25 MHz and its odd multiples, each a part as tall as its number says), and the same tones beside the carrier. The edge is
+    read off the sum as drawn. The card's own width is sim/concept/occupied.json's."""
+    W = json.load(open(os.path.join(ROOT, "sim", "concept", "occupied.json")))["grids"]["3x3"]["width_99_percent_MHz"]
+    c = Clip("tones", "A quick edge is made of many tones",
+             "Any shape is a sum of smooth waves. The quicker its edges, the higher those waves must reach.", 41.0, still=36.0)
+    ax = c.ax
+    acts = [(0.0, "A message goes up and comes down. How much room does that take on the air?"),
+            (5.0, "Begin with one smooth wave. Its crest is as long as the message, but far too round."),
+            (10.5, "Add a tone three times as quick and a third as tall. The edge gets steeper."),
+            (16.0, "Add a fifth, a seventh, a ninth: each new tone makes the edge a little quicker."),
+            (22.5, "An edge of 1 ns takes tones of up to 425 million turns a second."),
+            (28.0, "On the air each tone stands on both sides of the carrier. So a quick message is wide."),
+            (35.0, "A slower edge would need less room. But the edge is what makes this answer quick.")]
+    F0, odd = 25.0, [1, 3, 5, 7, 9, 11, 13, 15, 17]
+    start = [5.4, 11.0, 16.6, 18.0, 19.4, 22.9, 23.9, 24.9, 25.9]
+    ns = np.linspace(0, 40, 1601)
+    wave = lambda n: 2 / math.pi / n * np.sin(2 * math.pi * n * F0 * 1e-3 * (ns - 10.0))      # noqa: E731  the message lasts from 10 to 30 ns
+
+    def edge(v):
+        mid = 400                                                         # 10 ns, the middle of the edge: the last time at a tenth before it, the first at nine tenths after
+        lo = max(k for k in range(200, mid) if v[k] < 0.1 <= v[k + 1])
+        hi = min(k for k in range(mid, 600) if v[k] < 0.9 <= v[k + 1])
+        at = lambda k, y: ns[k] + (y - v[k]) / (v[k + 1] - v[k]) * (ns[k + 1] - ns[k])      # noqa: E731
+        return at(hi, 0.9) - at(lo, 0.1)
+    full = [edge(0.5 + sum(wave(n) for n in odd[:k + 1])) for k in range(len(odd))]
+    assert 0.95 < full[-1] < 1.05 and 8.5 < full[0] < 9.5
+    # the sum, above; the tones, below
+    x0, x1 = 12.0, 74.0
+    X = lambda u: x0 + (x1 - x0) * u / 40.0                               # noqa: E731
+    yb, h = 48.0, 17.0
+    label(ax, x0, 73.0, "the sum", weight="bold", va="baseline", ha="left")
+    ax.plot(X(np.array([0, 10, 10, 30, 30, 40])), yb + h * np.array([0, 0, 1, 1, 0, 0]), color=GREY, lw=2.2, ls=(0, (5, 4)), zorder=2)
+    label(ax, X(20.0), yb + h + 4.2, "the message: 20 ns", size=T_NOTE, color=fs.INK2)
+    total, = ax.plot([], [], color=fs.BLUE, lw=4.2, zorder=5)
+    e_txt = label(ax, X(20.0), yb + 5.6, "", size=T_LAB, weight="bold")
+    label(ax, x0, 37.6, "its tones", weight="bold", va="baseline", ha="left")
+    yt = 25.5
+    ax.plot([x0, x1], [yt] * 2, color=fs.GRID, lw=1.4, zorder=1)
+    parts = [ax.plot([], [], color=fs.ORANGE, lw=2.6, zorder=4)[0] for _ in odd]
+    # the room on the air
+    a0, a1, ay = 88.0, 152.0, 46.0
+    A = lambda mhz: (a0 + a1) / 2 + (a1 - a0) / 2 * mhz / 460.0           # noqa: E731
+    label(ax, (a0 + a1) / 2, 73.0, "on the air, beside the carrier", weight="bold", va="baseline")
+    ax.plot([a0, a1], [ay] * 2, color=fs.AXIS, lw=2.0, zorder=2)
+    ax.plot([A(0)] * 2, [ay, ay + 21.0], color=fs.INK, lw=5, zorder=4, solid_capstyle="butt")
+    label(ax, A(0), ay + 23.2, "carrier", size=T_NOTE)
+    for m in (-400, -200, 0, 200, 400):
+        ax.plot([A(m)] * 2, [ay - 0.9, ay], color=fs.AXIS, lw=1.6)
+        label(ax, A(m), ay - 2.8, ("%+d" % m).replace("-", "−") if m else "0", size=T_NOTE, color=fs.INK2)
+    label(ax, a1 + 1.0, ay - 6.2, "MHz", size=T_NOTE, color=fs.INK2, ha="right")
+    side = {(n, s): ax.plot([A(s * n * F0)] * 2, [ay, ay], color=fs.ORANGE, lw=5, zorder=3, solid_capstyle="butt")[0] for n in odd for s in (1, -1)}
+    bands = []
+    for k, (w, text, col, t0) in enumerate(((20.0, "a Wi-Fi channel: 20 MHz", GREY, 29.0), (125.0, "the 5.8 GHz band open to all: 125 MHz", GREY, 30.4), (float(W), "this message, 99 %% of it: %d MHz" % W, fs.BLUE, 31.8))):
+        y = 34.0 - 7.6 * k
+        r = ax.add_patch(Rectangle((A(-w / 2), y - 1.1), A(w / 2) - A(-w / 2), 2.2, fc=col, ec="none", zorder=3))
+        bands.append((r, label(ax, A(0), y + 3.0, text, size=T_LAB, weight="bold" if k == 2 else "normal"), t0))
+    c.footer("Drawn for messages that follow each other every 40 ns; the edge is read off the sum. 99 %: sim/concept/occupied.py (computed).")
+
+    def draw(t):
+        g = [ramp(t, s, 0.9) for s in start]
+        v = 0.5 + sum(a * wave(n) for a, n in zip(g, odd))
+        total.set_data(X(ns), yb + h * v)
+        total.set_alpha(ramp(t, 5.2, 0.5))
+        k = sum(1 for s in start if t >= s + 0.9)
+        e_txt.set_text("" if k == 0 else ("edge: %.0f ns" if full[k - 1] > 2.95 else "edge: %.1f ns") % full[k - 1])
+        last = max([i for i, s in enumerate(start) if t >= s], default=-1)
+        for i, (ln, n) in enumerate(zip(parts, odd)):
+            ln.set_data(X(ns), yt + 9.0 * wave(n) * math.pi / 2 * g[i])
+            ln.set_alpha((1.0 if i == last and t < 28 else 0.45) * g[i])
+        both = ramp(t, 28.4, 1.2)
+        for i, n in enumerate(odd):
+            y = 17.0 / n ** 0.5 * g[i]                                    # drawn as the root, so that the last of them can be seen
+            side[(n, 1)].set_data([A(n * F0)] * 2, [ay, ay + y])
+            side[(n, -1)].set_data([A(-n * F0)] * 2, [ay, ay + y * both])
+        for r, tx, t0 in bands:
+            q = ramp(t, t0, 0.7)
+            r.set_alpha(q), tx.set_alpha(q)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+def decibel(frames=None):
+    """What a decibel is: powers from 100 mW to 40 nW on one plain scale, where the small one cannot be seen, and on a scale that counts factors of ten. The numbers are the 1 km link's of the clip budget."""
+    SENT, GOT = 20.0, 20 + 48 - 4 - 107.7
+    assert abs(10 ** (GOT / 10) - 4.27e-5) < 1e-6
+    c = Clip("decibel", "Decibels: count the zeros",
+             "Radio powers differ by factors of millions. A decibel scale turns every \u201ctimes\u201d into a \u201cplus\u201d.", 40.0, still=35.4)
+    ax = c.ax
+    acts = [(0.0, "One card sends 100 milliwatts. A kilometre away, 40 nanowatts arrive."),
+            (5.0, "If the first bar were 1 km tall, the second would still be under half a millimetre."),
+            (10.5, "So count factors of ten. Ten times more is one step up, and a step is 10 decibels."),
+            (17.0, "Twice as much is about 3. So 200 times is 100 times and twice: 20 plus 3, that is 23."),
+            (24.0, "Now a chain is a sum. A dish makes it 250 times stronger: up 24. The distance: down 108."),
+            (31.5, "Counted from one milliwatt it is a level, in dBm: +20 leaves, and −44 arrives.")]
+    # the plain scale
+    lx, yb, h = 27.0, 20.0, 46.0
+    left = [label(ax, lx, 73.0, "a plain scale", weight="bold", va="baseline")]
+    left += [ax.plot([lx - 17, lx + 17], [yb] * 2, color=fs.AXIS, lw=2)[0]]
+    b1 = ax.add_patch(Rectangle((lx - 13, yb), 9, h, fc=fs.ORANGE, ec="none", zorder=3))
+    b2 = ax.add_patch(Rectangle((lx + 4, yb), 9, 0.12, fc=fs.BLUE, ec="none", zorder=3))
+    label(ax, lx - 8.5, yb - 2.8, "sent", size=T_LAB), label(ax, lx + 8.5, yb - 2.8, "received", size=T_LAB)
+    label(ax, lx - 8.5, yb + h + 2.4, "100 mW", size=T_LAB, weight="bold"), label(ax, lx + 8.5, yb + 2.8, "0.000 04 mW", size=T_LAB, weight="bold")
+    # the ladder
+    rx, per = 82.0, 0.43
+    Y = lambda d: 57.0 + per * (d - 20.0)                                 # noqa: E731  dBm
+    ax_l = [label(ax, rx, 73.0, "factors of ten", weight="bold", va="baseline")]
+    names = {20: "100 mW", 0: "1 mW", -20: "0.01 mW", -40: "0.1 µW", -60: "1 nW", -80: "0.01 nW", 40: "10 W"}
+    rungs = []
+    for d in range(-80, 41, 10):
+        rungs.append(ax.plot([rx - 5.5, rx + 5.5], [Y(d)] * 2, color=fs.AXIS if d % 20 == 0 else fs.GRID, lw=2.2, zorder=2)[0])
+        if d in names:
+            rungs.append(label(ax, rx - 7.5, Y(d), names[d], size=T_NOTE, color=fs.INK2, ha="right"))
+    dbm = [label(ax, rx + 7.5, Y(d), ("%+d" % d).replace("-", "−") if d else "0", size=T_NOTE, color=fs.INK, ha="left", weight="bold") for d in names]
+    dbm.append(label(ax, rx + 7.5, Y(40) + 4.4, "dBm", size=T_NOTE, color=fs.INK, ha="left", weight="bold"))
+    rail = ax.plot([rx, rx], [Y(-80), Y(40)], color=fs.AXIS, lw=2.2, zorder=1)[0]
+    dots = [ax.plot([rx], [Y(v)], "o", ms=17, color=col, zorder=7)[0] for v, col in ((SENT, fs.ORANGE), (GOT, fs.BLUE))]
+    # the small table of factors, and the sum
+    tx0 = 108.0
+    facts = [(11.2, "10 times", "+10"), (12.6, "100 times", "+20"), (14.0, "1000 times", "+30"), (17.6, "twice", "+3"), (20.4, "200 times", "+23")]
+    fl = [(t0, label(ax, tx0, 66.5 - 7.6 * k, a, size=T_CAP, ha="left"), label(ax, tx0 + 40.0, 66.5 - 7.6 * k, b, size=T_CAP, ha="right", weight="bold")) for k, (t0, a, b) in enumerate(facts)]
+    chain = [(24.4, "the transmitter", SENT, SENT), (25.4, "its dish", 24.0, 44.0), (26.6, "1 km of air", -107.7, -63.7), (28.0, "the other dish", 24.0, -39.7), (29.2, "cables, pointing", -4.0, GOT)]
+    cl = []
+    for k, (t0, a, v, at) in enumerate(chain):
+        y = 66.5 - 7.6 * k
+        cl.append((t0, label(ax, tx0, y, a, size=T_CAP, ha="left"), label(ax, tx0 + 40.0, y, ("%+.0f" % v).replace("-", "−"), size=T_CAP, ha="right", weight="bold", color=fs.INK)))
+    rule = ax.plot([tx0, tx0 + 40.0], [66.5 - 7.6 * 4.62] * 2, color=fs.INK, lw=2)[0]
+    res = (label(ax, tx0, 66.5 - 7.6 * 5.3, "what arrives", size=T_CAP, ha="left", weight="bold", color=fs.BLUE), label(ax, tx0 + 40.0, 66.5 - 7.6 * 5.3, "−44", size=T_CAP, ha="right", weight="bold", color=fs.BLUE))
+    climb, = ax.plot([], [], color=fs.INK, lw=4.5, zorder=6, solid_capstyle="round")
+    c.footer("5.8 GHz over 1 km, two dishes of 24 dBi: the link budget in README.md. Twice is 3.01 decibels, 250 times is 23.98.")
+
+    def draw(t):
+        b1.set_height(h * ramp(t, 0.5, 1.2))
+        lad = ramp(t, 10.7, 0.8)
+        for o in rungs + ax_l + [rail]:
+            o.set_alpha(lad)
+        lv = ramp(t, 31.8, 0.8)
+        for o in dbm:
+            o.set_alpha(lv)
+        a = ramp(t, 24.0, 0.4)
+        for t0, p, q in fl:
+            for o in (p, q):
+                o.set_alpha(ramp(t, t0, 0.6) * (1 - a))
+        for t0, p, q in cl:
+            for o in (p, q):
+                o.set_alpha(ramp(t, t0, 0.6))
+        for o in (rule,) + res:
+            o.set_alpha(ramp(t, 30.2, 0.6))
+        run = 24.2 <= t < 31.5
+        level = float(piecewise(t, [(0.0, SENT)] + [(t0, at) for t0, _, _, at in chain[1:]], dur=0.9))
+        dots[0].set_alpha(lad), dots[1].set_alpha(ramp(t, 12.6, 0.8) if not run else ramp(t, 30.0, 0.4))
+        dots[0].set_data([rx], [Y(level if run else SENT)])
+        dots[0].set_color(fs.ORANGE)
+        climb.set_data([rx, rx], [Y(SENT), Y(level)] if run else [Y(SENT)] * 2), climb.set_alpha(1.0 if run else 0.0)
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, decibel, noise, photons, budget, echo, tones, window, shout, fringe, twoway, cancels, average, rulers, phase,
          steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
 
 

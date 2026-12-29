@@ -544,6 +544,24 @@ and its edge is still the first thing to measure once it is built.
 
 ### 14. What limits it: noise, range, and what else is in the air
 
+#### First: what is a decibel?
+
+![Decibels: count the zeros](anim/decibel.gif)
+
+[MP4 for a slide](anim/decibel.mp4) · [still](anim/decibel.png)
+
+One card sends 100 milliwatts. One kilometre away the other receives 40 billionths of a watt. No drawing can show
+both on a plain scale: were the first bar a kilometre tall, the second would be less than half a millimetre. So radio engineers count
+factors of ten. **Ten times more is 10 decibels (dB) up, ten times less is 10 down.** A hundred times is 20, a
+thousand times is 30, and twice is very nearly 3.
+
+It makes long chains easy. Each thing on a wave's way multiplies its power by something, and in decibels multiplying
+becomes adding: a dish that makes the wave 250 times stronger is +24, and a kilometre of air is −108. A power can be
+written the same way, if everybody starts from the same place. Counted from one milliwatt the unit is called dBm:
+100 milliwatts is +20 dBm, and 40 nanowatts is −44 dBm.
+
+#### Why the noise matters all the time
+
 ![Why 32 dB: a peak of noise is a false message](anim/noise.gif)
 
 [MP4 for a slide](anim/noise.mp4) · [still](anim/noise.png)
@@ -553,8 +571,8 @@ symbol and is blind in between. A comparator is always looking, and a peak of no
 link idles is a false message.
 
 How often that happens depends on how far the line is from the idle, counted in units of the noise's own size. That
-count is what a signal-to-noise ratio measures. It is given in decibels (dB): every 10 dB is ten times the power, so 32 dB
-is a signal 1600 times as strong as the noise. And the dependence is very steep, because large peaks of noise are
+count is what a signal-to-noise ratio measures. It too is given in decibels: 32 dB is a signal 1600 times as strong as
+the noise. And the dependence is very steep, because large peaks of noise are
 rare in the way the tails of a bell curve are rare. In the animation the same noise is drawn at four strengths. At
 20 dB of signal to noise, peaks cross all the time. At 26 dB the trace looks clean, yet a million peaks a second
 still cross. At 29 dB, 800 a second. At 32 dB, one an hour. So there is a least signal to noise that the link needs,
@@ -632,10 +650,7 @@ where the leak was trimmed; the 3 x 3 grid keeps 0.43 (computed, [`sim/concept`]
 
 [MP4 for a slide](anim/budget.mp4) · [still](anim/budget.png)
 
-How far does the link reach, then? Follow the power from one card to the other. Every step multiplies it by
-something, some by hundreds and one by a sixty-billionth, so engineers count in decibels, where multiplying turns
-into adding: ten times more is up 10, ten times less is down 10. A level is written the same way, against one
-milliwatt: 100 mW is +20 dBm.
+How far does the link reach, then? Follow the power from one card to the other, in decibels. It is one sum.
 
 The transmitter's 100 mW is aimed by a dish, up 24. A kilometre of air takes 108, simply because the wave spreads.
 The other dish gathers, up 24, and 4 are allowed for cables, connectors and dishes that point a little wrong. What
@@ -688,14 +703,34 @@ The antenna's own cable makes a copy too. A little of the wave turns round where
 turns round again at the antenna, and comes down a second time. What keeps that copy faint is a good match at the card's
 jack: [Tutorial 3](3_from_concept_to_copper.md), section 11, shows how one is made.
 
+#### A quick edge takes a lot of room
+
+![A quick edge is made of many tones](anim/tones.gif)
+
+[MP4 for a slide](anim/tones.mp4) · [still](anim/tones.png)
+
+A carrier by itself is one pure tone. It takes no room at all: another station could sit right beside it. A message
+takes room, because a message is a change.
+
+Any shape, however sharp its corners, can be built by adding smooth waves. One slow wave gives the message's rough
+outline, with edges of 9 ns. A second wave, three times as quick and a third as tall, makes the edges steeper. A
+fifth makes them steeper again. For an edge of 1 ns it takes tones of up to about 400 million turns a second. Put
+such a message on a carrier, and each of its tones appears twice, once above the carrier and once below it. So the
+message spreads over the air on both sides.
+
+**That is why speed costs bandwidth: the quicker the edge, the wider the message.** This card's messages fill 534 MHz
+(99 % of their power, computed). A Wi-Fi channel is 20 MHz wide, and the whole 5.8 GHz band that is open to everybody
+is 125. That is why the link needs a licence of its own outdoors. A gentler edge would fit into less, but the
+edge is what makes this answer quick.
+
 #### Other people's waves
 
 ![The price of speed: an open window](anim/window.gif)
 
 [MP4 for a slide](anim/window.mp4) · [still](anim/window.png)
 
-A radio usually shares the air by listening through a narrow window. Each user has a channel, and a filter shuts out
-everything beside it. But a narrow filter is slow. It is like a heavy wheel: it takes time to start and time to stop.
+What a sender spreads out, the receiver must let in. A radio usually shares the air by listening through a narrow
+window. Each user has a channel, and a filter shuts out everything beside it. But a narrow filter is slow. It is like a heavy wheel: it takes time to start and time to stop.
 Through a window as wide as a Wi-Fi channel, 20 MHz, an edge takes 35 ns to come in, four times as long as this
 card's whole answer.
 

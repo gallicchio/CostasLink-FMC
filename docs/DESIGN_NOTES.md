@@ -2899,8 +2899,11 @@ routed board, in 50 ohm, over 4.9 to 6.0 GHz:
 - The receive loss saved stands in front of the first amplifier, so it is noise saved: about 0.2 dB. The chain has 0.3 to 1.0 dB more gain.
 - The amplifiers' stability is not touched where it counts: the receive pair's least mu is 1.002 or more from 0.1 to 8 GHz (`rail_loop.py`). At 100 MHz that is what 2.7 nH to ground leaves of any mu: the gain there is now -12 dB, not +4.
 - Below 1 GHz the input is now a high-pass: 9 to 15 dB off the phones at 700 to 900 MHz, 65 dB off FM radio. At 1.8 to 2.6 GHz it takes nothing off.
-- **What is left is not on this stretch.** The amplifiers themselves return 9 to 13 dB by their makers' files, so the card as seen from the cable is -16 dB (5.25 GHz) and -11 dB (5.8) at RX, -8 and -10 dB at TX. 3 dB of pad at an antenna's foot takes 6 dB off its echo.
+- **What is left is not on this stretch.** The amplifiers themselves return 9 to 13 dB by their makers' files, so the card as seen from the cable is -16 dB (5.25 GHz) and -11 dB (5.8) at RX, -8 and -10 dB at TX (with the 3D solve of the receive stretch in it, -12 and -14 at RX: read both as 11 dB or better). 3 dB of pad at an antenna's foot takes 6 dB off its echo.
 - The driver's stretch to the power amplifier returns 8 to 10 dB and stays so: the 0.3 pF its maker puts at the PA's input makes that, and without it the stretch returns 19 dB but the chain loses 1.1 dB at 5.8 GHz.
+
+**A 3D field solve of the receive side confirms it** (`sim/field/chain_check.py`, the board's own copper, both ends driven, 2026-12-29): the power returned at 5.8 GHz falls from 10 % to 2 %, and what goes through rises by 0.4 dB. It also corrects the
+table above: the return loss of the new receive stretch is 16 dB or better over the band, not 22. The circuit model is too hopeful about a good match by a wave of about 0.11 ([`sim/field/CHAIN_CHECK.md`](../sim/field/CHAIN_CHECK.md)).
 
 **A gate asks it now**: `chains.py`, every stretch of both chains and the four LO legs against its maker's circuit, 18 dB at the RX jack's stretch and 12 dB at the TX jack's, with the old 100 pF planted at each run.
 

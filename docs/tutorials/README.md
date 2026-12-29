@@ -1,7 +1,7 @@
 # The pictures, in the order of a talk
 
-Fifty animations and forty-two slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
-55 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
+Fifty-two animations and forty-two slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
+60 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
 still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
 slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
 **computed**, **estimated**, **simulated** or **measured**. No rev C board exists; what is measured was measured on
@@ -25,7 +25,7 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 
 ## Three short routes
 
-Thirteen to seventeen pictures each. The films alone run for six to nine minutes; with talk, plan twenty, and leave out what your
+Thirteen to twenty pictures each. The films alone run for six to eleven minutes; with talk, plan twenty to thirty, and leave out what your
 listeners know. The links go to the films; the words are what each is there to say.
 
 **To show one from a laptop:** clone this repository and open `docs/tutorials/talk.html` in a browser. It plays these three routes, or a whole
@@ -86,7 +86,9 @@ tutorial, one picture at a time and full screen, with the arrow keys or a presen
 | [A long wire is slow to fill](anim/fillwire.mp4) | Why the last board's edge was slow: a large resistor into a long wire. |
 | [Too quick to stop](anim/overshoot.mp4) | The opposite fault, and why its cure must stay small. |
 | [Two amplifiers, one supply](anim/howl.mp4) | Parts that are each sound can howl together, through a wire that nobody thought of as a path. |
+| [What is a decibel?](anim/decibel.mp4) | Count the zeros: every “times” becomes a “plus”. Show it first to listeners who have not met it. |
 | [A peak of noise is a false message](anim/noise.mp4) | Why a link needs 32 dB, from the tail of one bell curve. |
+| [A quick edge is made of many tones](anim/tones.mp4) | Speed costs bandwidth: an edge of 1 ns fills hundreds of megahertz on both sides of the carrier. |
 | [The price of speed](anim/window.mp4) | A quick edge needs a wide-open receiver, and that lets everybody else in. |
 | [The wait keeps the wrong answer in](img/t1_10_chip.png) | Measured in a real FPGA: a wrong answer half a nanosecond long, and a chain of gates that keeps it in. |
 | [A slow clock that sees a fast edge](anim/sampler.mp4) | How the FPGA drew that picture of itself, with a clock of 4 ns. |
@@ -132,12 +134,13 @@ tutorial, one picture at a time and full screen, with the arrow keys or a presen
 | 28. ▶ One message through the card: wave, bits, wave<br>[![One message through the card: wave, bits, wave](anim/through.png)](anim/through.gif)<br>[MP4](anim/through.mp4) · [GIF](anim/through.gif) · [still](anim/through.png) | 29. ▶ Nine nanoseconds, leg by leg<br>[![Nine nanoseconds, leg by leg](anim/turnaround.png)](anim/turnaround.gif)<br>[MP4](anim/turnaround.mp4) · [GIF](anim/turnaround.gif) · [still](anim/turnaround.png) |
 | 30. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) | 31. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) |
 | 32. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 33. The last board took 20 to 25 ns; this one should take 9<br>[![The last board took 20 to 25 ns; this one should take 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
-| 34. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) | 35. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) |
-| 36. ▶ How many photons is that?<br>[![How many photons is that?](anim/photons.png)](anim/photons.gif)<br>[MP4](anim/photons.mp4) · [GIF](anim/photons.gif) · [still](anim/photons.png) | 37. ▶ Real parts bend the grid<br>[![Real parts bend the grid](anim/bent.png)](anim/bent.gif)<br>[MP4](anim/bent.mp4) · [GIF](anim/bent.gif) · [still](anim/bent.png) |
-| 38. ▶ Follow the power: 100 mW leaves, 40 nW is plenty<br>[![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) | 39. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) |
-| 40. ▶ The same message, twice<br>[![The same message, twice](anim/echo.png)](anim/echo.gif)<br>[MP4](anim/echo.mp4) · [GIF](anim/echo.gif) · [still](anim/echo.png) | 41. ▶ The price of speed: an open window<br>[![The price of speed: an open window](anim/window.png)](anim/window.gif)<br>[MP4](anim/window.mp4) · [GIF](anim/window.gif) · [still](anim/window.png) |
-| 42. ▶ How to hear a whisper while you shout<br>[![How to hear a whisper while you shout](anim/shout.png)](anim/shout.gif)<br>[MP4](anim/shout.mp4) · [GIF](anim/shout.gif) · [still](anim/shout.png) | 43. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) |
-| 44. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) | 45. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |
+| 34. ▶ Decibels: count the zeros<br>[![Decibels: count the zeros](anim/decibel.png)](anim/decibel.gif)<br>[MP4](anim/decibel.mp4) · [GIF](anim/decibel.gif) · [still](anim/decibel.png) | 35. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) |
+| 36. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) | 37. ▶ How many photons is that?<br>[![How many photons is that?](anim/photons.png)](anim/photons.gif)<br>[MP4](anim/photons.mp4) · [GIF](anim/photons.gif) · [still](anim/photons.png) |
+| 38. ▶ Real parts bend the grid<br>[![Real parts bend the grid](anim/bent.png)](anim/bent.gif)<br>[MP4](anim/bent.mp4) · [GIF](anim/bent.gif) · [still](anim/bent.png) | 39. ▶ Follow the power: 100 mW leaves, 40 nW is plenty<br>[![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) |
+| 40. Two small dishes carry the 3 x 3 grid for 2 km<br>[![Two small dishes carry the 3 x 3 grid for 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) | 41. ▶ The same message, twice<br>[![The same message, twice](anim/echo.png)](anim/echo.gif)<br>[MP4](anim/echo.mp4) · [GIF](anim/echo.gif) · [still](anim/echo.png) |
+| 42. ▶ A quick edge is made of many tones<br>[![A quick edge is made of many tones](anim/tones.png)](anim/tones.gif)<br>[MP4](anim/tones.mp4) · [GIF](anim/tones.gif) · [still](anim/tones.png) | 43. ▶ The price of speed: an open window<br>[![The price of speed: an open window](anim/window.png)](anim/window.gif)<br>[MP4](anim/window.mp4) · [GIF](anim/window.gif) · [still](anim/window.png) |
+| 44. ▶ How to hear a whisper while you shout<br>[![How to hear a whisper while you shout](anim/shout.png)](anim/shout.gif)<br>[MP4](anim/shout.mp4) · [GIF](anim/shout.gif) · [still](anim/shout.png) | 45. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) |
+| 46. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) | 47. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |
 
 ## 2. Sharing time across the link
 

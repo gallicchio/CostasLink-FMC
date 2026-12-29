@@ -9,6 +9,7 @@ J1300), and on one 0402 part on a plain line. Results: sim/field/CHAIN_CHECK.md,
     $LIM $PY sim/field/chain_check.py run CASE [...] [--threads 6]  solve (raw results in build/chaincheck/raw, by a hash of all solved)
     $PY sim/field/chain_check.py circuit                           the circuit method's side alone
     $PY sim/field/chain_check.py result                            both sides, the tables, chain_check_result.json
+    $PY sim/field/chain_check.py card                              the whole card's return at its jacks, the solved stretch in the circuit's place
 
 CASES, below: rx_*, tx_* the board's copper on three meshes (names: the finest step in um), with the parts it has; rx_90_100p, tx_90_100p the same with the
 parts it had until 2026-12-29 (100 pF at the jacks' blocks, 18 nH at the first amplifier); line_* a plain 0.30 mm line; part_* the same line
@@ -491,6 +492,28 @@ def result():
     json.dump(out, open(os.path.join(HERE, "chain_check_result.json"), "w"), indent=1)
 
 
+def card():
+    """What an antenna's cable sees at each jack, dB: the whole chain by the circuit, and the same with the first stretch as the 3D solve has it. The device behind the stretch is what the circuit's card leaves
+    when the circuit's own stretch is taken off it."""
+    F = CA.F_ALL
+    show = (4.9, 5.25, 5.5, 5.8, 6.0)
+    for sec, build, port in (("rx", CA.rx_aslaid, "RXANT"), ("tx", CA.tx_aslaid, "TXANT")):
+        n = sec + "_90"
+        if not all(os.path.exists(case(n).file(k)) for k in (1, 2)):
+            print("%s is not solved" % n)
+            continue
+        c = build()[0]
+        q = c.ports[port][0]
+        G = np.array([c.drive_port(f, port)[q] - 1 for f in F])
+        (t, r, b), _ = circuit_section(sec, "used")
+        dev = (G - r) / (t * t + b * (G - r))
+        f, S = three_d(n)[:2]
+        s = lambda j, k: np.interp(F, f, S[:, j, k].real) + 1j * np.interp(F, f, S[:, j, k].imag)      # noqa: E731
+        G3 = s(0, 0) + s(1, 0) * s(0, 1) * dev / (1 - s(1, 1) * dev)
+        for text, g in (("the device by itself", dev), ("the card, circuit", G), ("the card, 3D stretch", G3)):
+            print("%s  %-22s" % (sec, text), "  ".join("%.2f GHz %.1f" % (x, np.interp(x * 1e9, F, dB(g))) for x in show))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     thr = int(a[a.index("--threads") + 1]) if "--threads" in a else 6
@@ -501,6 +524,8 @@ if __name__ == "__main__":
                 run(n, thr, a[0] == "dry")
     elif a[0] == "result":
         result()
+    elif a[0] == "card":
+        card()
     elif a[0] == "circuit":
         for sec in SECT:
             for tag, kw in (("same", {}), ("esl", {}), ("esl", dict(plane=True)), ("esl", dict(padcap=0)), ("esl", dict(padcap=2)), ("used", {})):

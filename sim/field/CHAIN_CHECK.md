@@ -1,10 +1,11 @@
-# The circuit model against a 3D field solve: a plain line and one 0402 part
+# The circuit model against a 3D field solve: a plain line, one 0402 part, and the receive front as laid
 
-Everything here is **simulated or computed; nothing is measured**. 2026-12-28.
+Everything here is **simulated or computed; nothing is measured**. 2026-12-28; the receive front 2026-12-29.
 
 The two RF chains are predicted by a circuit simulation (`sim/aslaid/`): each track a transmission line, each pad a capacitor, each part its
-maker's file. This checks two of its building blocks against openEMS, which solves the fields in the copper itself.
-**The real chains' sections were set up but not solved**, so this does not say whether the chains' predictions are within 1 dB.
+maker's file. This checks two of its building blocks and one of the board's own sections, the receive front, against openEMS, which solves the
+fields in the copper itself. **On the receive front the two agree to 0.2 dB in what goes through, and the circuit is too hopeful about a good match:
+where it says -29 dB, the field solve says -17.** So the circuit can promise a match down to about -19 dB and no further.
 
 Script: [`chain_check.py`](chain_check.py). Every "field" and "circuit" number below is in [`chain_check_result.json`](chain_check_result.json).
 
@@ -47,6 +48,29 @@ Finest mesh solved: 0.05 mm for the line and the relieved part, 0.07 mm for the 
 4. "About 0.08 pF a pad" (`docs/SIMULATION_PLAN.md` row 4) is the circuit's value over whole In1; over the board's relief it uses 0.040. The
    field values are larger partly because they include the 1.52 mm of line-like path itself: they are totals, not excess.
 
+## The receive front as laid, in 3D
+
+From the RX jack to the first amplifier's input pin: the board's own copper on all eight layers with its vias, the jack, and every part on the way,
+once with the parts it had until 2026-12-29 (100 pF and 18 nH) and once with the ones that match it (1.5 pF and 2.7 nH, DESIGN_NOTES 19.23). Mesh 0.09 mm,
+both ends driven. "Circuit" is `sim/aslaid`'s model with the same parts and, like the field solve, no loss in the copper.
+
+| | 4.9 GHz | 5.25 | 5.8 | 6.0 |
+|---|---:|---:|---:|---:|
+| **new parts**, through: field / circuit (dB) | -0.34 / -0.25 | -0.37 / -0.26 | -0.43 / -0.28 | -0.46 / -0.29 |
+| returned at the jack: field / circuit (dB) | -19.5 / -29.7 | -18.6 / -37.2 | **-16.8** / -28.9 | -16.0 / -25.6 |
+| **old parts**, through: field / circuit (dB) | -0.58 / -0.48 | -0.67 / -0.55 | -0.84 / -0.68 | -0.91 / -0.73 |
+| returned at the jack: field / circuit (dB) | -12.4 / -13.1 | -11.4 / -12.1 | **-9.9** / -10.7 | -9.5 / -10.3 |
+
+- **The change does what it was made for.** The power returned at 5.8 GHz falls from 10 % to 2 %, and 0.4 dB more goes through.
+- **The match is less deep than the circuit has it.** The two models differ by a small wave of 0.11 of the incident one, the same with the old parts and with
+  the new. Beside an echo of 0.3 nobody sees it; beside one of 0.04 it is most of what is left. **So a return loss better than about 19 dB is not to be
+  believed from the circuit alone.** The gate in `chains.py` asks 18 dB of this stretch, in the circuit model; the field solve gives 16 dB or better over 4.9 to 6.0 GHz.
+- **What the antenna's cable sees is the amplifier behind the stretch, more than the stretch** (`chain_check.py card`): with every device in place the circuit gives -16.8 dB at 5.25 GHz and
+  -11.0 at 5.8; with the solved stretch in it, -12.3 and -15.5. The worst of the two bands is 11 to 12 dB either way, and that is what the echo in the cable was reckoned with (`sim/concept/cable_echo.py`).
+  Which frequency is the better one, neither model can say.
+- Another value of either part was not looked for: the values step by 0.1 pF and 0.3 nH, the parts' own tolerance is as large, and the network analyzer will show the
+  real board's match in a minute.
+
 ## How sure
 
 - **Mesh:** line, three meshes: 51.34, 51.34, 51.41 ohm and 59.24, 59.27, 59.28 ps. Relieved part, three meshes: 0.116, 0.112, 0.114 pF; 10.8, 10.5,
@@ -65,8 +89,7 @@ Finest mesh solved: 0.05 mm for the line and the relieved part, 0.07 mm for the 
 
 ## Not solved
 
-- The receive front (J1350 to U810) and the transmit output (U770 to J1300), on any mesh: `rx_*`, `tx_*` in the script. Their geometry was drawn
-  and looked at, and the meshes build (3 to 6 million cells); they have never been run, so that part of the script is untested.
+- The transmit output (U770 to J1300), `tx_*` in the script; and the receive front on a finer mesh than 0.09 mm.
 - The part over whole In1 on the 0.05 mm mesh.
 - Shunt parts, branches, vias, the pads left empty, the jack together with what follows it. The jack alone is in `launch.py`.
 
@@ -77,14 +100,14 @@ and one and a half times that.
 
 | the extra, for every series part | receive at 5.8 GHz | worst short, receive | transmit at 5.8 GHz | worst short, transmit |
 |---|---:|---:|---:|---:|
-| none: the circuit model | 32.1 dB | 4.8 dB at 5.25 GHz | 33.9 dB | 2.9 dB at 5.15 GHz |
-| half | 32.5 | 5.0 at 5.25 | 34.1 | 3.2 at 5.10 |
-| **as the field solve has it** | **32.9** | **5.2 at 5.20** | **34.5** | **3.5 at 5.00** |
-| one and a half times | 33.1 | 5.3 at 5.15 | 34.9 | 3.7 at 4.95 |
+| none: the circuit model | 33.0 dB | 4.5 dB at 5.20 GHz | 34.2 dB | 2.6 dB at 5.10 GHz |
+| half | 33.4 | 4.7 at 5.15 | 34.4 | 2.8 at 5.05 |
+| **as the field solve has it** | **33.6** | **4.9 at 5.10** | **34.8** | **3.0 at 5.00** |
+| one and a half times | 33.7 | 5.1 at 5.10 | 35.2 | 3.2 at 4.90 |
 
 "Short" is against the makers' own circuits joined by plain line, over 4.9 to 6.0 GHz; 3.0 dB of the receive chain's is the pad put in on purpose. The gain
-moves by -0.4 to +0.8 dB (receive) and -1.1 to +0.8 dB (transmit) across the band; its spread over the band goes from 1.0 to 1.3 dB and from 1.5 to
-2.6 dB. **So the circuit model's gains are good to about 1 dB, as far as the length of its parts goes**, and the upper half of the band, where the link
+moves by -0.5 to +0.6 dB (receive) and -0.9 to +0.8 dB (transmit) across the band; its spread over the band goes from 0.6 to 1.3 dB and from 1.5 to
+2.5 dB. **So the circuit model's gains are good to about 1 dB, as far as the length of its parts goes**, and the upper half of the band, where the link
 runs, gets better. The values of one part on an ideal line stand here for all 18.
 
 ## What a reader must not conclude
@@ -101,6 +124,8 @@ runs, gets better. The values of one part on an ideal line stand here for all 18
     PY=~/.local/micromamba/envs/em/bin/python
     LIM="systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 nice -n 19"
     $LIM $PY sim/field/chain_check.py run line_90 line_70 line_50 part_relief_90 part_relief_70 part_relief_50 part_solid_90 --threads 6
+    $LIM $PY sim/field/chain_check.py run rx_90 rx_90_100p tx_90 --threads 5
     $LIM $PY sim/field/chain_check.py result
 
-One drive took 1 to 2 minutes for the line and 1 to 21 minutes for the part, the longer ones on a heavily loaded machine.
+One drive took 1 to 2 minutes for the line, 1 to 21 minutes for the part and up to an hour for a section of the board, the longer ones on a heavily
+loaded machine.
