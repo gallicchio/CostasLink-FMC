@@ -86,6 +86,7 @@ def _head(fig, title, subtitle, evidence):
     if t.get_window_extent(r).transformed(inv).x1 > limit:
         print("figstyle: TITLE TOO LONG, it runs into the tag or off the slide: %r" % title)
     if subtitle:
+        subtitle = subtitle[0].upper() + subtitle[1:]
         t = fig.text(0.045, 0.882, subtitle, fontsize=T_SUB, color=INK2, ha="left", va="center")
         if t.get_window_extent(r).transformed(inv).x1 > 0.965:
             print("figstyle: SUBTITLE TOO LONG, it runs off the slide: %r" % subtitle)

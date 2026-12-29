@@ -34,7 +34,7 @@ that the models above it had passed:
 |---|---|---|
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
 | the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the amplifiers' output level differs by 21 mV from board to board |
-| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 47 tests; it stops on 1522 of 2046 planted faults |
+| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 51 tests; it stops on 1522 of 2046 planted faults |
 | the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | two receive amplifiers could have howled through the supply they share (section 8); the gain is within 1.4 dB of the makers' own circuits at 5.8 GHz, 2.4 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
 | heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |

@@ -22,6 +22,9 @@ import numpy as np                                                       # noqa:
 from matplotlib.patches import Polygon, Rectangle                       # noqa: E402
 
 
+TESTS = sum(ln.startswith("def t_") for ln in open(os.path.join(ROOT, "gateware", "bringup", "tb", "test_board.py")))        # the simulated board's tests
+
+
 def J(*path):
     return json.load(open(os.path.join(ROOT, *path)))
 
@@ -291,7 +294,7 @@ def t3_01_ladder():
         ("The circuit", "levels, noise, part tolerances", "Each comparator needs a trim of its own",
          "the amplifiers' resting level differs by 21 mV from board to board"),
         ("The whole board", "every chip a model; the FPGA's real logic", "The first power-up has been rehearsed",
-         "47 tests of its program; it finds %d of %d planted wiring faults" % (J("gateware", "bringup", "tb", "faults_revC.json")["stopped"], J("gateware", "bringup", "tb", "faults_revC.json")["faults"])),
+         "%d tests of its program; it finds %d of %d planted wiring faults" % (TESTS, J("gateware", "bringup", "tb", "faults_revC.json")["stopped"], J("gateware", "bringup", "tb", "faults_revC.json")["faults"])),
         ("The copper as laid", "makers' measured parts on the routed lines", "Two amplifiers could howl through the supply they share",
          "with a capacitor 100 times larger on that supply they cannot"),
         ("The field, in 3D", "the jack, the lines, the switch, solved in full", "The old antenna jack would reflect half the power",

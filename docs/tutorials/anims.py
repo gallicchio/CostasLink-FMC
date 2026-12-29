@@ -2561,7 +2561,7 @@ def relief(frames=None):
     for x in padx:
         ax.add_patch(Rectangle((x - 0.28 * V, py - 0.31 * V), 0.56 * V, 0.62 * V, fc=fs.INK2, ec="none", zorder=3))
     ax.add_patch(Rectangle((padx[0] - 0.02 * V, py - 0.25 * V), 1.04 * V, 0.5 * V, fc=fs.SURFACE, ec=fs.INK, lw=1.5, zorder=4))
-    label(ax, (padx[0] + padx[1]) / 2, py - 9.6, "a part", size=T_NOTE, z=11)
+    label(ax, padx[1] + 1.0, py - 9.6, "a part", size=T_NOTE, z=11)
     wins = [Rectangle((x - 0.38 * V, py - 0.41 * V), 0.76 * V, 0.82 * V, fc="none", ec=fs.BLUE, lw=2.0, ls=(0, (3, 2)), zorder=5, alpha=0) for x in padx]
     for w in wins:
         ax.add_patch(w)
@@ -3623,7 +3623,7 @@ def howl(frames=None):
     """Two amplifiers on one supply: a little of the second one's output climbs its coil, runs along the supply and comes down at its own input. Larger each lap: a howl. A
     capacitor of the right size where each coil meets the supply sends it to ground instead."""
     c = Clip("howl", "Two amplifiers, one supply: how a circuit howls",
-             "The second amplifier can hear itself through the wire that feeds both", 27.0, still=13.6)
+             "The second amplifier can hear itself through the wire that feeds both.", 27.0, still=13.6)
     ax = c.ax
     y, top = 38.0, 66.0                                                   # the signal's line, the supply's
     xa, xb, n1, n2, out = 24.0, 74.0, 52.0, 99.0, 110.0                   # the amplifiers, the two nodes, the end

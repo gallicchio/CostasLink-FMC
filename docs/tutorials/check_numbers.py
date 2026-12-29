@@ -62,6 +62,10 @@ def rows():
     ph = load("sim/concept/photons.json")
     occ = load("sim/concept/occupied.json")["grids"]["3x3"]
     lab = load("sim/concept/measured_air.json")
+    flt = load("gateware/bringup/tb/faults_revC.json")
+    assert flt["unknown"] == 0, "a planted fault that nothing notices has no written reason"
+    tests = sum(ln.startswith("def t_") for ln in open(os.path.join(ROOT, "gateware/bringup/tb/test_board.py")))
+    model = [int(v) for v in re.search(r"(\d+) parts, (\d+) nets", open(os.path.join(ROOT, "docs/MODEL_CHECKS.md")).read()).groups()]
     every = {(q["grid"], q["copy_db"], q["settled_for_ns"]): q["messages"] - q["right"] for q in load("sim/concept/everything.json")["rows"]}
     assert every["3x3", "5.25 GHz", 1.2] == every["3x3", "5.75 GHz", 1.2] == 0, "Tutorial 1 says that all 14 400 came right"
     iso = [own["isolation"]["%s, %d m, 500 MHz" % k][0] for k in (("3x3", 300), ("5x5", 1000))]
@@ -150,6 +154,18 @@ def rows():
         ("HANDOFF.md", r"pins take %s to %s of Vivado's slow corner" % (N, N), part),
         (T1, r"pins take %s to %s of the slowest chip's time" % (N, N), part),
         (T1, r"does so %s ns after the first comparator" % N, [answer]),
+        # what is counted: the planted faults, the simulated board's tests, the model's parts and nets
+        ("README.md", r"stops on (\d+) of (\d+) faults planted", [flt["stopped"], flt["faults"]]),
+        ("README.md", r"\((\d+) parts, (\d+) nets\)", model),
+        ("README.md", r"8 layers, (\d+) parts", model[:1]),
+        (T3, r"model in Python: (\d+) parts and (\d+) nets", model),
+        (T3, r"board: (\d+) tests; it stops on (\d+) of (\d+) planted", [tests, flt["stopped"], flt["faults"]]),
+        (T3, r"named fault on (\d+) of them. For (\d+) only the simulator complains. (\d+) go unseen", [flt["stopped"], flt["model_only"], flt["known"]]),
+        ("gateware/bringup/README.md", r"stops on (\d+) of (\d+) planted faults of rev C", [flt["stopped"], flt["faults"]]),
+        ("gateware/bringup/README.md", r"In (\d+) more only the simulator complains. (\d+) have a written reason", [flt["model_only"], flt["known"]]),
+        ("HANDOFF.md", r"passes its (\d+) tests with rev C's program, and its acceptance run stops on (\d+) of (\d+) planted", [tests, flt["stopped"], flt["faults"]]),
+        ("docs/SIMULATION_PLAN.md", r"passes its (\d+) tests; the acceptance run stops on (\d+) of (\d+) planted", [tests, flt["stopped"], flt["faults"]]),
+        ("docs/tutorials/figs_board.py", r"(\d+) parts, (\d+) nets", model),
     ]
     return [(q[0], q[1].replace(" ", r"\s+")) + tuple(q[2:]) for q in table]              # a sentence may break its line anywhere
 
