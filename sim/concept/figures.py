@@ -111,12 +111,14 @@ def legs():
                 ax.plot([lo, hi], [y + dy] * 2, color=fs.INK, lw=2, zorder=4)
                 for e in (lo, hi):
                     ax.plot([e, e], [y + dy - 0.09, y + dy + 0.09], color=fs.INK, lw=2, zorder=4)
-            ax.text(max(hi, mid) + 0.15, y + dy, "%.1f" % mid, fontsize=fs.T_BODY, color=fs.INK, va="center")
+            words = "%.1f" % mid + (" (%.1f to %.1f)" % (lo, hi) if hi - lo > 0.5 else "")          # a bare 7.5 at the end of a line that reaches 10 was read as the line's end
+            ax.text(max(hi, mid) + 0.15, y + dy, words, fontsize=fs.T_BODY, color=fs.INK, va="center")
         data.append(dict(leg=name, rev_a_ns=a, this_board_low_typical_high_ns=b))
     ax.set_yticks([-i for i in range(len(rows))])
     ax.set_yticklabels([r[0] for r in rows], fontsize=fs.T_BODY, color=fs.INK)
     ax.grid(axis="y", visible=False)
-    ax.set_xlim(0, 11)
+    ax.set_xlim(0, 12.8)
+    ax.set_xticks(range(0, 11, 2))
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
     fs.footer(fig, "Of this board's copper, %.1f ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.7 ns." % L[k[4]][1])
