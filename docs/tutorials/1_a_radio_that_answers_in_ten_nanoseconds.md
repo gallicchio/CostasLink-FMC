@@ -4,7 +4,7 @@ For someone who has never built a radio. It starts from why a physicist would wa
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
 board, which gives each idea a number and a place to go.
 
-Sixteen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
+Seventeen short animations carry the argument. Each is in [`anim/`](anim/) three times: an MP4 (1920 x 1080) for a slide,
 a GIF that plays by itself on this page, and a PNG still. The still slides between them hold this board's figures;
 each is a PNG and an SVG in [`img/`](img/). The tag at a picture's top right says what it is: **concept** (a drawing
 of an idea), **design**, **computed**, **estimated**, **simulated** or **measured**. No board of this design has been
@@ -281,6 +281,29 @@ laid on the copper, the demodulator and the amplifiers, with the noise of a link
 3 x 3 grid are overlaid, six noisy runs each. On its way out every trace crosses its threshold
 once and stays across until the message ends: the decision
 is 4.0 ns after the edge reaches the far modulator ([`sim/concept`](../../sim/concept/NOTES.md)).
+
+#### When the pattern on the way looks like a message
+
+![When the pattern on the way looks like a message](anim/settle.gif)
+
+[MP4 for a slide](anim/settle.mp4) · [still](anim/settle.png)
+
+A finer grid says more with each step, and it brings a new difficulty. In the 5 x 5 grid the way from the idle to a
+far point leads through other points' windows. While the signal is in one of them the comparators show a perfectly
+good pattern, and it is the wrong one. The table cannot know that the signal is only passing through.
+
+The cure is patience: wait until the signal has had time to arrive, then look. The question is what to wait with.
+A clock would bring back the wait for its next tick. A chain of gates needs none: each gate passes a change on a
+fraction of a nanosecond after it gets it, so the length of the chain is a delay. Here the chain starts when the
+signal leaves the idle's own window. When the change comes out of the far end, the answer is let out and held. If the
+signal goes back to the idle before that, it was only a peak of noise: the whole chain clears, and nothing was said.
+
+Gates are faster in one chip than in the next, and faster cold than hot. So the chain can also be joined into a ring
+that chases its own tail. Counting how often it goes round tells how long a gate takes on this chip today.
+
+**On this board** the 3 x 3 grid can do without the wait, while the paths of I and Q match to 0.3 ns. The 5 x 5 grid
+needs 1 to 1.6 ns of it. The chain is written, and simulated with the delays of a routed ZCU102; it has not run on a
+chip yet ([`docs/research/FASTPATH_TIMING.md`](../research/FASTPATH_TIMING.md)).
 
 ### 10. A sampler waits for its clock; a comparator does not
 

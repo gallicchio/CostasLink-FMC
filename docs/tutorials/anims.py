@@ -1082,6 +1082,128 @@ def noise(frames=None):
     c.run(draw, frames)
 
 
+def settle(frames=None):
+    """Why the decision waits, and how without a clock. The path is the concept model's for the 5 x 5 grid's far corner (sim/concept/model.py, message
+    (2, 2), no noise): it stands in the window of (1, 1) for 0.7 ns. The timer is gateware/fastpath/settle.v's chain of gates, 8 of 0.15 ns here; it
+    starts when the signal leaves the idle's window and clears when it comes back. The short peak of noise at the end is made up."""
+    sys.path.insert(0, os.path.join(ROOT, "sim", "concept"))
+    import model as M
+    I_, Q_ = M.mean_tracks(2)[(2, 2)]
+    tn = M.S["t"] - M.T0
+    N, G = 8, 0.15
+    lev = lambda v: int(np.clip(np.floor(v + 0.5), -2, 2))                # noqa: E731
+    ns = np.arange(3.0, 5.6, 0.005)
+    cells = [(lev(np.interp(u, tn, I_)), lev(np.interp(u, tn, Q_))) for u in ns]
+    t_out = ns[next(k for k, c_ in enumerate(cells) if c_ != (0, 0))]
+    t_in = ns[next(k for k, c_ in enumerate(cells) if c_ == (2, 2))]
+    assert 0.8 < t_in - t_out < 0.95 and t_out + N * G > t_in + 0.2
+    c = Clip("settle", "The pattern on the way is not the message",
+             "On the way to a far point the signal crosses other messages' windows. So the answer has to wait.", 26.0, evidence="simulated", still=18.9)
+    ax = c.ax
+    acts = [(0.0, "A message to the far corner of the 25 points, slowed down 3 billion times."),
+            (2.6, "Half way there, the comparators show another message, and the table believes them."),
+            (5.9, "Its answer is right in the end, but wrong for 0.9 ns: long enough to be sent."),
+            (10.6, "So let a timer start when the signal leaves the idle's window, and hold the answer back."),
+            (15.6, "When the timer ends, the signal has settled. Out goes the answer, and only the right one."),
+            (19.6, "A peak of noise leaves the window too. But it is back at once, and the timer clears."),
+            (23.2, "The timer is a chain of gates, 0.15 ns each: no clock. The price is 1 to 1.6 ns.")]
+    ox, oy, U = 24.5, 45.0, 9.4                                           # the plane's I = 0, Q = 0; the idle stands at I = 1
+    label(ax, ox + U, 73.0, "the signal on the I/Q plane", weight="bold", va="baseline")
+    ax.annotate("", (ox + 3.75 * U, oy), (ox - 1.6 * U, oy), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    ax.annotate("", (ox, oy + 2.75 * U), (ox, oy - 2.6 * U), arrowprops=dict(arrowstyle="-|>", color=fs.AXIS, lw=1.5, mutation_scale=14), zorder=1)
+    label(ax, ox + 3.75 * U, oy - 2.6, "I", color=fs.INK2), label(ax, ox - 2.2, oy + 2.72 * U, "Q", color=fs.INK2)
+    for i in range(-1, 4):
+        for q in range(-2, 3):
+            ax.plot([ox + i * U], [oy + q * U], "o", ms=9, color=fs.GRID, mew=0, zorder=2)
+    for v in (-0.5, 0.5, 1.5, 2.5):
+        ax.plot([ox + v * U] * 2, [oy - 2.5 * U, oy + 2.5 * U], color=fs.AXIS, lw=1.4, ls=(0, (6, 4)), zorder=1)
+    for v in (-1.5, -0.5, 0.5, 1.5):
+        ax.plot([ox - 1.5 * U, ox + 3.5 * U], [oy + v * U] * 2, color=fs.AXIS, lw=1.4, ls=(0, (6, 4)), zorder=1)
+    cell = Rectangle((0, 0), U, U, fc=fs.PANEL, ec="none", zorder=0.5)
+    ax.add_patch(cell)
+    trail, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=5, alpha=0.7)
+    dot = ax.plot([], [], "o", ms=17, color=fs.BLUE, zorder=8)[0]
+    # the three rows, on one axis of nanoseconds
+    x0, x1 = 88.0, 153.0
+    X = lambda u: x0 + (x1 - x0) * (u - 3.0) / 2.6                        # noqa: E731
+    h = 6.0
+    rows = [(57.5, "what the table says"), (40.0, "the timer: a chain of gates"), (22.5, "what is let out")]
+    for y, w in rows:
+        label(ax, x0, y + h + 2.8, w, ha="left", weight="bold")
+    fills = {"idle": fs.PANEL, "wrong": fs.ORANGE, "right": fs.AQUA}
+    bars = {}
+    for r in (0, 2):
+        for k in ("idle", "wrong", "right"):
+            b = Rectangle((x0, rows[r][0]), 0, h, fc=fills[k], ec=fs.PANEL_EDGE if k == "idle" else "none", lw=1.2, zorder=3)
+            ax.add_patch(b)
+            tx = label(ax, 0, rows[r][0] + h / 2 - (0.0 if k == "idle" else 0.35), {"idle": "idle", "wrong": "wrong", "right": "the message"}[k], size=T_NOTE, weight="normal" if k == "idle" else "bold",
+                       color=fs.INK2 if k == "idle" else "#ffffff", z=6)
+            bars[(r, k)] = (b, tx)
+    gw = N * G / 2.6 * (x1 - x0) / N
+    gates = []
+    for k in range(N):
+        g = FancyBboxPatch((X(t_out) + gw * k + 0.45, rows[1][0]), gw - 0.9, h, boxstyle="round,pad=0,rounding_size=0.8", fc=fs.PANEL, ec=fs.PANEL_EDGE, lw=1.4, zorder=3)
+        ax.add_patch(g), gates.append(g)
+    now = [ax.plot([], [], color=fs.INK, lw=2.5, zorder=7)[0] for _ in rows]
+    n_txt = label(ax, 0, 18.6, "", size=T_NOTE, color=fs.INK2)
+    c.footer("5 \u00d7 5 grid, this board's own chains, simulated without noise; the noise peak is made up. The timer: gateware/fastpath/settle.v.")
+    runs = [(0.6, 9.8, "plain"), (10.8, 19.0, "wait"), (19.8, 25.4, "peak")]
+    p0, p1 = 3.95, 4.27                                                   # the peak leaves the window and comes back
+
+    def at(t):
+        """the run, and its nanosecond"""
+        k = 0 if t < 10.4 else 1 if t < 19.4 else 2
+        a, b, kind = runs[k]
+        u = min(1.0, max(0.0, (t - a) / {"plain": 8.4, "wait": 7.0, "peak": 4.2}[kind]))
+        return kind, 3.0 + 2.55 * u
+
+    def pos(kind, u):
+        if kind == "peak":
+            z = 0.86 * math.exp(-((u - (p0 + p1) / 2) / 0.153) ** 2)
+            return 1 + 0.35 * z, 0.93 * z
+        return 1 + float(np.interp(u, tn, I_)), float(np.interp(u, tn, Q_))
+
+    def draw(t):
+        kind, u = at(t)
+        i, q = pos(kind, u)
+        dot.set_data([ox + U * i], [oy + U * q])
+        tr = np.array([pos(kind, v) for v in np.linspace(3.0, u, 80)])
+        trail.set_data(ox + U * tr[:, 0], oy + U * tr[:, 1])
+        ci, cq = lev(i - 1) + 1, lev(q)
+        cell.set_xy((ox + (ci - 0.5) * U, oy + (cq - 0.5) * U))
+        what = "idle" if (ci, cq) == (1, 0) else "right" if (ci, cq) == (3, 2) else "wrong"
+        cell.set_facecolor({"idle": "#e3e6ea", "wrong": fs.ORANGE_WASH, "right": fs.AQUA_WASH}[what])
+        # the first row: idle, wrong, right (or idle, wrong, idle again in the peak)
+        a, b = (t_out, t_in) if kind != "peak" else (4.0, 4.22)
+        spans = {(0, "idle"): (3.0, min(u, a)), (0, "wrong"): (a, min(u, b)), (0, "right"): (b, u if kind != "peak" else b),
+                 (2, "idle"): (3.0, min(u, t_out + N * G) if kind == "wait" else u if kind == "peak" else 3.0), (2, "wrong"): (3.0, 3.0),
+                 (2, "right"): (t_out + N * G, u if kind == "wait" else 0.0)}
+        for key, (v0, v1) in spans.items():
+            r, tx = bars[key]
+            on = v1 > v0 + 1e-6 and not (key[0] == 2 and kind == "plain")
+            r.set_visible(on), tx.set_visible(on and X(v1) - X(v0) > {"idle": 6.0, "wrong": 10.0, "right": 18.0}[key[1]])
+            r.set_x(X(v0)), r.set_width(max(0.0, X(v1) - X(v0))), tx.set_x((X(v0) + X(v1)) / 2)
+        if kind == "peak" and u > b:                                      # the rest of the first row: the idle again
+            r, tx = bars[(0, "right")]
+            r.set_visible(True), r.set_facecolor(fills["idle"]), r.set_edgecolor(fs.PANEL_EDGE), r.set_x(X(b)), r.set_width(X(u) - X(b)), tx.set_visible(False)
+        else:
+            bars[(0, "right")][0].set_facecolor(fills["right"]), bars[(0, "right")][0].set_edgecolor("none")
+        seen = 1.0 if kind != "plain" else 0.0
+        start = t_out if kind == "wait" else a
+        for k, g in enumerate(gates):
+            lit = kind != "plain" and u >= start + G * (k + 1) and not (kind == "peak" and u > b)
+            g.set_x(X(start) + gw * k + 0.45) if kind != "plain" else None
+            g.set_facecolor(fs.BLUE if lit else fs.PANEL), g.set_alpha(seen)
+        later[0].set_alpha(seen), later[1].set_alpha(seen)
+        for (y, _), ln in zip(rows, now):
+            ln.set_data([X(u)] * 2, [y - 1.0, y + h + 1.0]), ln.set_visible(kind != "plain" or y == rows[0][0])
+        n_txt.set_position((X(u), 53.8 if kind == "plain" else 18.9)), n_txt.set_text("%.1f ns" % (u - t_out) if u > t_out and kind != "peak" else "")
+        c.caption(t, acts)
+
+    later = [o for o in ax.texts if o.get_text() in (rows[1][1], rows[2][1])]
+    c.run(draw, frames)
+
+
 def pll(frames=None):
     """A synthesizer: the fast oscillator's turns are counted, every 232nd is set against a tick of the 25 MHz crystal, and the difference steers
     the oscillator. Drawn as a scope locked to the crystal would show it: the crystal's ticks stand still, the counted ticks slide, then lock."""
@@ -2785,7 +2907,7 @@ def budget(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers,
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, eye, clockless, settle, table, through, turnaround, noise, budget, fringe, twoway, cancels, average, rulers,
          steer, stamper, selfcal, comb, turns, planted, line, relief, launchwave, levels, firstamp]
 
 
