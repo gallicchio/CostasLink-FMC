@@ -3536,3 +3536,55 @@ and of `README.md` says which folder is which and what rev C still lacks. Nothin
 ## Prompt 141 (2026-12-28, about 18:52, typed by Jason while Prompt 138's work ran)
 
 > What is that big black box in the rendering, right as the board narrows? Is that a plug that is no longer accessible?
+
+
+## Prompt 142 (2026-12-28, about 19:50, typed by Jason while Prompt 138's work ran)
+
+> Keep going. I want some animations and explanations of the basic processes that the PCB implements, from concept to what's happening with bits and poverty the air.
+
+## Prompt 143 (2026-12-28, about 19:50, typed by Jason right after Prompt 142)
+
+> Sorry,  Over the air
+
+## Prompt 144 (2026-12-28, about 19:58, typed by Jason while Prompt 138's work ran)
+
+> Maybe less in the way of detailed stimulated results, and more in the way of Tutorial educational explanations for people learning about these techniques for the first time. This PCB can serve there mostly to give those tutorials specific numbers and a specific destination.
+
+### Response to Prompts 138 to 144, first part (2026-12-28, 18:26 to 20:31, Claude Fable 5.2)
+
+(The work goes on until about 14:00 on 2026-12-29. What is done after this entry is logged below it.)
+
+**"Three tutorials" was read as three, written and linked from the README.** They are in `docs/tutorials/`, with a gallery of every picture in the order of a talk (`docs/tutorials/README.md`). Nothing is pushed.
+
+**Prompt 141, the black box in the render.** It is J350, the 12 V DC jack. On rev C it stands upright and is plugged from above, so it can be reached. The render had drawn it with the lying jack's box as a stand-in, which looked shut in by the board's tongue. The stand-in is the upright jack now and the renders are redrawn (754bbd4). The board file did not change.
+
+**Prompt 138, what the checks found**
+
+- **The window comparators' inputs could be overdriven.** Their limit is 3.6 V (TLV3801). With the receive attenuator at 0 dB that holds only up to -30 dBm at RX IN; 10 dB up to -20 dBm, 20 dB up to -10 dBm, 31.75 dB above that, +16 dBm at most. `clfmc.py` now refuses to lower the attenuator past this (cd80446), and the simulated board tests it.
+- **The grids need 32.1 dB (3 x 3) and 36.2 dB (5 x 5) of signal to noise, not the 30 and 34 written before.** The arms' noise bandwidth is 276 MHz, not 200. The ranges are shorter by that: 2.0 and 1.3 km with two 24 dBi dishes, 4.6 and 2.8 km with +27 dBm and a low-noise amplifier at the mast.
+- **The turnaround is 8.6 ns typical (6.7 to 12.3), from the routed copper and the chain model.** The 5 x 5 grid needs a settling delay of about 1 ns in the logic (9.6 ns); that delay is not written yet.
+- **Each comparator needs its own calibration sweep:** the legs' common level differs by about 21 mV from board to board. Every comparator has its own DAC channel for it; the routine is not written.
+- **The fan must blow across the card** at 2 m/s or more, or along it at 3 m/s or more: along at 2 m/s the power amplifier's lead reaches 87 °C against 85. The thermal gate now uses the real T outline.
+- **The antenna jack's launch returns 0.13 % of the power as built (29 dB), 2 % without the strip of ground on layer 2.**
+- **Smaller:** the transmit amplifier's note said +22 dBm at 1 dB compression where the data sheet gives +26; the pilot tones depend on the tone gate's duty cycle; the optics outputs' gating was described wrongly in `docs/OPTICS_IO.md`. All corrected in the documents.
+- The list for the next person is at the top of the rev C part of `HANDOFF.md`.
+
+**Prompts 139 and 140, the diagrams.** 37 slides in one style (`docs/figstyle.py`: 16:9, nothing under 14 pt, three fixed colours, a tag that says measured, simulated, estimated, computed, design or concept), each a PNG and an SVG, each drawn by a script from the repository's numbers. The README is built on them.
+
+**Prompts 142 to 144, animations and explanations for a first-time reader.** Fifteen clips of 16 to 23 seconds (`docs/tutorials/anims.py`, into `docs/tutorials/anim/`), each an MP4 at 1920 x 1080 for a slide, a GIF for a page and a PNG still:
+
+| | |
+|---|---|
+| why | the race against light |
+| how a radio carries a message | I and Q; eight wires set the wave; a message is six metres of the wave; the receiver multiplies by its own carrier; 5.8 GHz from a 25 MHz crystal; lock |
+| deciding without a clock | the pattern of comparators is the message; a sampler waits for its clock |
+| this board | one message through the card as five signals; the nine nanoseconds leg by leg; why 32 dB |
+| time and copper | two clocks compared through an unknown delay; timing an edge finer than the clock ticks; why every fast trace is 50 ohm |
+
+Tutorial 1 is rewritten around them: it starts from a wave and two numbers, and the board gives each idea its numbers. The slides of detailed results moved to its end. Tutorials 2 and 3 got the two-way, time-stamper and 50 ohm clips with plain explanations. The README leads with the animations.
+
+**Checked:** the simulated board passes 42 of 42 tests with the new attenuator guard; every link in the README and the tutorials resolves; each clip's stills were looked at. The release gates were started on a copy at about 19:50 and had not finished when this was written.
+
+**Not done:** the settling delay in the gateware; the comparators' calibration routine; a search for a better match of the chains at 5.25 and 5.75 GHz. Two 3D solves (the three lines at the T/R switch; a check of the chain model against the field) were still running.
+
+Commits a22b6e1 to 87ecc42 on `main`, not pushed.
