@@ -77,14 +77,14 @@ Three layers (`SYNCHRONIZATION.md`):
 | layer | from | good to |
 |---|---|---|
 | frequency | each station's GPSDO, 10 MHz into the module's REF IN | 1e-11 averaged |
-| coarse time | the GPSDO's 1 pps into PPS IN, time-stamped | 10 to 20 ns between stations (est) |
+| coarse time | the GPSDO's 1 pps into IN2 (PPS), time-stamped | 10 to 20 ns between stations (est) |
 | fine time | **two-way time transfer over a radio link between two verifiers**, with these modules | 100 to 200 ps (est) |
 
 **Which GPSDO.** REF IN takes a 10 MHz (or 25 MHz) sine of +7 to +10 dBm (3 dB before the jack for a GPSDO of +13), or 3.3 V logic from a 50 ohm source: a Leo
 Bodnar LBE-1420 or LBE-1421 plugs straight in (their maker gives a 3.3 V square wave from 50 ohm, +11 dBm at 10 MHz:
 1.65 V peak to peak at the jack, 0.10 V or more beyond the squarer's thresholds at every corner;
-`DESIGN_NOTES.md` section 14). The LBE-1421's first output can be switched to 1 PPS: PPS IN is 10 kohm, so the 3.3 V
-pulse arrives whole. Set either at 25 MHz and the synthesizers keep the register values they have with their own
+`DESIGN_NOTES.md` section 14). The LBE-1421's first output can be switched to 1 PPS: take it to IN2, with its 50 ohm on. From a 50 ohm source
+half of the 3.3 V arrives, and the comparator behind the jack sees half of that: set IN2's threshold at 0.4 V. Set either at 25 MHz and the synthesizers keep the register values they have with their own
 TCXO. One module's REF OUT (3.3 V logic through 33 ohm) drives the next module's REF IN the same way.
 
 **Lessons.**
@@ -176,6 +176,18 @@ Filled in from the released board's checks (`tools/final_checks.py`):
   at better than 15 dB return loss across 4.9-6.0 GHz.
 - **The fast path's copper** (`tools/fastpath_lengths.py`): the longest pin-to-pin delays of each leg, to add to the
   parts' and the FPGA's shares. See `hardware/checks/fastpath_lengths.json` for the routed numbers.
+
+**What each jack takes** (from the parts' data sheets, 2026-12-29; nothing was tried to destruction):
+
+| jack | the rule | what happens otherwise |
+|---|---|---|
+| TX OUT to any RX IN, of the same station or another | at least 40 dB between them, and the receive attenuator at 20 dB or more when the cable goes on | the comparators' inputs pass their 3.6 V first, then the demodulator |
+| T/R switch, TX side | +24 dBm at most: 10 dB at the transmit attenuator gives a 5 x 5 grid's corner +20 (computed). The program refuses less than 5 dB without a load | the switch is thrown with more power on it than its sheet allows |
+| RX IN's 12 V feed | off before its cable goes on or off | rev B's switch may die of a feed that is a short for DC; rev C has a diode for it |
+| OUT0 to OUT5 | no short to ground, no other source | a short on a high output burns its 2 ohm resistor, and takes all six outputs down with it |
+| CLK OUT, PPS OUT | outputs: nothing drives them | the gate behind them |
+| REF IN, IN0 to IN6 | a source of 5 V is off, or unplugged, while the card has no power | 20 mA go through the inputs' clamps into dead supplies |
+| DC jack | 11 to 15 V, centre positive, plugged in first and switched on second. Up to 24 V only leaves the card off | 28 V is the eFuse's absolute maximum, and a live plug overshoots |
 
 ## 10. Before the first experiment, settle these
 

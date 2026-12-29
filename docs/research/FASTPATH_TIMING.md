@@ -138,13 +138,12 @@ Until then every figure here was taken with fixed tables, on the word that a tab
 | detector pin to transmit pin | 4.10 / 1.76 | 4.36 / 1.87 |
 
 * So it costs **0.1 to 0.3 ns at the slow corner**. The two were also placed apart from one another, so a part of that is chance.
-* **On the real chip** (`chip/run_chip.py --memory`, `chip/measured_memory.json`): the table takes 0.35 to 0.49 ns where the fixed ones took 0.11 to 0.36. All 1024 entries that the scope can see were right, with two different fillings.
+* **On the real chip** (`chip/run_chip.py --memory`, `chip/measured_memory.json`): the table takes 0.21 to 0.38 ns where the fixed ones took 0.11 to 0.37 (placed apart, so the difference is partly the wires'). All 1024 entries that the scope can see were right, with two different fillings.
 * **It may be filled while the link runs**: 6496 writes to other entries moved the one being read in none of 59 million looks (the scope moved through 4 ns in steps of 36 ps). The entry being read changes at once, of course; so the idle's own is written with the transmitter off.
 * **Simulated** (`link_check.py`, 5 x 5 grid, idle at 25 dB, 13 gates): an empty table answered none of 480 messages; a filled one gave each of 480 its own word; a second one loaded word by word while messages came gave the old word or the new and
   nothing else; one wrong word was found each time.
-* It is for UltraScale+. A 7-series chip has no memory cell of 256 x 1 with a second address; two of 128 x 1 and a gate would do it (not written).
-
-Not done: the three modules inside the bring-up core.
+* A 7-series chip has no memory cell of 256 x 1 with a second address: there `SEVEN = 1` takes two of 128 x 1 and a gate.
+* **Inside the bring-up core** (`gateware/bringup/rtl/fast_answer.v`, on with the core's parameter `FAST`): the table, the settling delay and a counter that times the card as a ring (`gateware/bringup/README.md`). Simulated, and built for the ZCU102: 4.90 ns pin to pin at the slow corner and 1.93 at the fast one, with the whole core around it (`gateware/bringup/zcu102/zcu_fast.xdc`). It has run on no card.
 
 ## On a real chip (measured, 2026-12-29)
 
@@ -157,20 +156,23 @@ minute and repeats to 5 ps. The chip stood at about 30 C. `run_chip.py --sim` ru
 | a long way round, mostly wire | 3.89 ns | 5.50 | 3.70 | 0.71 |
 | out of a pin and back in, two pins (SSTL at 1.2 V, not the card's LVDS) | 3.70, 3.72 | 5.23, 5.22 | 3.48, 3.51 | 0.71 |
 | the chain, each gate more | 0.169 | 0.232 | 0.158 | 0.73 |
-| the chain, 2, 12 and 24 gates | 0.42, 2.18, 3.93 | 0.51, 2.95, 5.30 | 0.37, 2.04, 3.64 | 0.83, 0.74, 0.74 |
-| four outputs' tables | 0.11, 0.18, 0.24, 0.36 | 0.10, 0.25, 0.34, 0.53 | 0.14, 0.21, 0.30, 0.40 | too short to say |
+| the chain, 2, 12 and 24 gates | 0.43, 2.19, 3.94 | 0.51, 2.95, 5.30 | 0.37, 2.04, 3.64 | 0.85, 0.74, 0.74 |
+| four outputs' tables | 0.11, 0.17, 0.24, 0.37 | 0.10, 0.25, 0.34, 0.53 | 0.14, 0.21, 0.30, 0.40 | too short to say |
 
 (Each is less the comparator's own net, and in doubt by about 0.05 ns, because the scope's clock does not reach all its registers at the same moment. So the short delays say nothing about a ratio.
 The chain is 0.053 ns and 0.73 of Vivado's slow corner, to 13 ps rms over all 24 lengths, which is why its shortest settings look slower than the rest.)
 
 * **This chip is 5 to 7 % slower than Vivado's fast corner and takes 0.71 to 0.73 of its slow one**: by its gates, its wires and its pins. So the ZCU102's 4.2 to 4.6 ns become 3.0 to 3.4 at room temperature. It is one chip.
-* **The settling delay does what it is for.** Two comparators that switch 0.7 ns apart make an output that should stay quiet say the wrong thing for 0.54 ns through the plain table. Behind 12 gates it does
-  not move in any of 256 looks. A wrong pattern gets out if it lasts 0.7 ns with 4 gates, 1.3 with 8, 2.2 with 12 (steps of 0.1); a lone peak of noise 0.85, 1.45 and 2.3 ns.
+* **The settling delay does what it is for.** Two comparators that switch 0.7 ns apart make an output that should stay quiet say the wrong thing for 0.58 ns through the plain table. Behind 12 gates it does
+  not move in any of 256 looks. A wrong pattern gets out if it lasts 0.6 ns with 4 gates, 1.2 with 8, 2.1 with 12 (steps of 0.1); a lone peak of noise 0.80, 1.45 and 2.3 ns.
 * **`quiet.v` works**: a ghost 4 ns after a message is answered without it and not with it. Silence began 14 ns after go.
+* **The idle's pattern was wrong until this day, and the numbers above are the second run's.** The modules took the idle for 0x33, as if every comparator watched a positive leg. IW1, IW2, QW1 and QW2 watch
+  the negative legs (`docs/INTERFACES.md`, Polarity), so with I one step up and Q in the middle all eight lines are low: 0x00. With 0x33 the chain would never have been cleared on a real card, and nothing answered. No check had
+  seen it, because each took the same pattern from the same place; the ring's test did, whose lines come from the card's netlist. All of them now take the pattern from there. The two runs agree to 25 ps.
 * **The ring counted double, and is mended.** `away` reaches the gates up to 0.4 ns apart. When go cleared the chain, the last gate was cleared first, saw the one in front of it still up, and rose again:
   two edges a turn, and a calibration wrong by a factor of two. Now the clear holds until every gate is down (`hold` in `settle.v`). The ring's period less the scope's delay is then the same for every
   length, 1.23 to 1.25 ns from 12 gates on. The simulation had equal wires and could not show it; `settle_check.py` now has a chip with unequal ones, on which the old module fails.
-* **For the same reason a return to the idle must last 0.5 ns to clear all 24 gates.** In simulated noise that makes 9 % more false answers behind 1 ns of waiting and 25 % behind 1.3 ns (idle at 17 dB), as if the signal were less than 0.1 dB weaker: nothing to change.
+* **For the same reason a return to the idle must last 0.35 to 0.5 ns, as the build goes, to clear all 24 gates.** In simulated noise that makes 9 % more false answers behind 1 ns of waiting and 25 % behind 1.3 ns (idle at 17 dB), as if the signal were less than 0.1 dB weaker: nothing to change.
 * **With one gate nothing is answered**: go comes before the table does, and what is held is still the idle's. The shortest setting has to be longer than the table.
 
 ## Reading them

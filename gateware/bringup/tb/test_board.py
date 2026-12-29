@@ -266,6 +266,70 @@ def t_leave():
     assert not b.m.rd(0xA0) & 1, "the loop still has the bus"
 
 
+def t_feeds_off():
+    """12 V on an antenna jack goes off when the board program ends, whatever ended it."""
+    b = Bench(power="jack")
+    b.m.check()
+    for side in ("rx", "tx"):
+        b.m.feed(side, True)
+    assert b.volts("MAST_RX_EN") > 3 and b.volts("MAST_TX_EN") > 3
+    b.sim("leave")
+    b.sim("run 50000")
+    assert b.volts("MAST_RX_EN") < 0.3 and b.volts("MAST_TX_EN") < 0.3, "a feed is still on"
+
+
+def t_tx_guard():
+    """Under 5 dB at the transmit attenuator only with a load on TX OUT, and said so."""
+    b = Bench()
+    b.m.check()
+    for db in (0.0, 4.75):
+        try:
+            b.m.attenuator("tx", db)
+        except clfmc.Fault as e:
+            assert "load" in str(e)
+        else:
+            raise AssertionError("%g dB was set" % db)
+    b.m.attenuator("tx", 5.0), b.m.attenuator("tx", 0.0, load=True)
+
+
+def t_ring():
+    """The card times itself: the answer comes back into the receiver, and half the ring's period is once round. First over the self-test's way, then a slow comparator, a slow pair, then a cable from jack to jack."""
+    b = Bench()
+    r = b.m.windows(b.m.selftest())
+    assert b.m.rd(0x100) & 1 == 0
+    t = b.m.turnaround(r)
+    b.clean()
+    assert all(abs(x - 13.0) < 0.02 for x in list(t["comparators"].values()) + list(t["pairs"].values())), t
+    near(t["gate"], 0.18, 0.01, "a gate of the settling chain")
+    b.sim("set slow_cmp5 0.6")
+    try:
+        b.m.turnaround(r)
+        raise AssertionError("a comparator 0.6 ns late was not seen")
+    except clfmc.Fault as e:
+        assert "each comparator" in str(e), e
+    b.sim("set slow_cmp5 0"), b.sim("set slow_tx2 0.5")
+    try:
+        b.m.turnaround(r)
+        raise AssertionError("a pair 0.5 ns late was not seen")
+    except clfmc.Fault as e:
+        assert "pair" in str(e), e
+    b.sim("set slow_tx2 0"), b.sim("set loop_ns 16.9")
+    t = b.m.turnaround(r, 5.0, lambda s: b.sim(s))
+    near(t["turnaround"], 11.9, 0.03, "from jack to jack")
+
+
+def t_ring_dog():
+    """The PC dies while the card rings: the watchdog ends it, and the table stays off."""
+    b = Bench()
+    r = b.m.windows(b.m.selftest())
+    b.m.quiet_bus(lambda: b.m.codes({n: b.m.turns[n][0] for n in clfmc.LINES[:9]}), clfmc.TH_MS)
+    assert set(b.m.l.asks(["w 104 %x" % ((0xFF if w >> clfmc.LINE["QW3"] & 1 == 0 else 0x0F) << 8 | w) for w in range(256)])) == {"ok"}
+    b.m.l.asks(["w a0 3", "w 100 80000003"])
+    assert b.get("tx_on") == 1
+    b.sim("run 700000")
+    assert b.get("tx_on") == 0 and not b.m.rd(0x0C) & 2, "it still sends"
+
+
 def t_enable_needs_dog():
     b = Bench()
     b.m.wr(0x14, 1)
@@ -632,10 +696,10 @@ def t_monitor():
     b.m.selftest()
     b.m.wr(0xA0, 0)
     b.m.tone(True, "ant")
-    b.m.attenuator("tx", 0)
+    b.m.attenuator("tx", 7.0)
     b.sim("set tr_cable 1")
     b.m.wait(5)
-    assert b.get("tx_dbm") > 16.5, b.get("tx_dbm")
+    assert 16.5 < b.get("tx_dbm") < 21, b.get("tx_dbm")
     got = []
     for p in (0.4, 0.5, -2.0):
         b.sim("set tx_path %g" % p)
@@ -725,7 +789,7 @@ def t_attenuators():
     b.m.check()
     for w in ("tx", "rx"):
         for db in (0, 0.25, 0.5, 1, 2, 4, 8, 16, 31.75, 12.75):
-            b.m.attenuator(w, db)
+            b.m.attenuator(w, db, load=True)
             near(b.get("att_" + w), db, 1e-6, w)
     b.clean()
 

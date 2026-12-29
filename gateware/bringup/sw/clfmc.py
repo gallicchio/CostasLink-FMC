@@ -56,6 +56,7 @@ TONE_LEAST = 2e-4                                                               
 TX_TAP_DB = 31.0                                                                  # TX OUT over what the transmit detector reads, at 5.8 GHz: 28 to 33 dB, computed by the same script as DET_DB
 FULL_DBM = 7.4                                                                    # at the demodulator, for a beat that just fills the converter (sim/circuit/rx_levels.py)
 CMP_SAFE_DBM = 6.0                                                                # at the demodulator. A full-size grid peaks at +5 dBm there; a leg of an arm passes the TLV3801's 3.6 V at about +7 (sim/circuit/NOTES.md, 2)
+TX_LEAST_DB = 5.0                                                        # U750, unless TX OUT stands in a load
 TRIMS = {"IP": 0, "IN": 1, "QP": 2, "QN": 3}                                      # U932's outputs, through 909 ohm to the modulator's four baseband pins
 SUDO = "CLFMC_SUDO"                                                               # the environment variable with the password that sudo on the carrier asks for, if it asks
 TH_MS = 7                                                                         # ms from a word to a threshold's converter until its comparator has it: 1 kohm and 1 uF at an arm's, 6 kohm and 100 nF at a jack's
@@ -286,7 +287,7 @@ class Module:
 
     def monitor(self, idle=0.0):
         """The transmitter's phase against the station's comb, in radians, and the mark's size in volts: pilots at +I, -I, +Q, -Q, each held while the slow converter reads.
-        Wants the tone's supply, the transmitter on at +17 dBm or more, and TX OUT on the T/R switch's TX jack.
+        Wants the tone's supply, the transmitter on at +17 dBm or more (10 dB at its attenuator), and TX OUT on the T/R switch's TX jack.
         idle: how far the trims have moved the rest point along I, in units of a full I: 0 as bring-up leaves them, 0.5 with the idle's trim on.
         The mixer limits, so it follows a pilot's direction and not its size: each reading is A cos(the pilot's angle + phase) + the mixer's offset. With the trim on, the Q pilots point at +-63 deg and not +-90,
         and plain differences read up to 3.2 deg (1.7 ps) wrong (found 2026-12-28, sim/twtt/revc/monitor.py). So the three unknowns are fitted to the four readings at the angles the pilots really have."""
@@ -339,10 +340,12 @@ class Module:
         """The threshold of one input, in volts where its comparator sits: an arm's leg, or a jack's tap (0.6 x DAC - 1 V). With the 50 ohm on, the tap has half the jack's volts."""
         self.dac_volts(*DAC[line], v if line[1] in "WG" else (v + 1.0) / 0.6)
 
-    def attenuator(self, which, db):
+    def attenuator(self, which, db, load=False):
         code = round(db * 4)
         if not 0 <= code <= 127:
             raise ValueError("0 to 31.75 dB")
+        if which == "tx" and db < TX_LEAST_DB and not load:                        # 7 dB make +20 dBm of one axis alone, 10 dB of a grid's corner; at 0 dB TX OUT gives some 26, more than the T/R switch takes while it is thrown (+24)
+            raise Fault("the transmit attenuator stays: %g dB is for a load on TX OUT alone (load=True)" % db)
         if which == "rx" and db < self.att_rx:                                    # every step down: the comparators' inputs pass their 3.6 V before the demodulator is at risk (docs/BRINGUP.md section 3)
             there = 15 - self.telemetry([1])[1] / 0.022 + self.det_db + self.att_rx - db
             if there > CMP_SAFE_DBM:
@@ -755,11 +758,13 @@ class Module:
         self.transmit(False)
         self.step("TX_ENABLE alone, TX_ON alone, both without TR_ARM", "%.1f, %.1f, %.1f dBm" % tuple(alone), "%.0f, then both under %.0f" % (lv[-1], lv[0] - 3), abs(alone[0] - lv[-1]) < 2.5 and max(alone[1:]) < lv[0] - 3,
                   "TX_ENABLE and TX_ON at the connector's pins, U400, U1610, U1611, R1610")
-        self.attenuator("tx", 5.0)
+        self.attenuator("tx", 10.0)
         self.bits(E0, ST_V2, ST_V1)                                               # now to the receiver
         self.transmit(True)
         self.say("the receiver hears it")
-        for db, less in ((20.0, 5.0), (10.0, 5.0), (0.0, 5.0), (0.0, 0.0)):         # the path loses 44 to 58 dB from jack to jack, by the frequency and the resistors' own capacitance (computed on the copper)
+        # At 10 dB the last amplifier gives +17 dBm, far from its bend. The path loses 44 to 58 dB from jack to jack, by the frequency and the resistors' own capacitance (computed on the copper):
+        # the receiver steps by 5 dB, so that a good board finds its beat before the guard has to speak
+        for db, less in ((20.0, 10.0), (15.0, 10.0), (10.0, 10.0), (5.0, 10.0), (0.0, 10.0), (0.0, 5.0)):
             self.attenuator("tx", less)
             self.attenuator("rx", db)
             self.wait(1)
@@ -1335,10 +1340,10 @@ class Module:
         want = (self.synth("tx", 5750.2, 125.0) - self.synth("rx", 5750.0, 125.0)) * 1e6
         ld = self.pins(E1) & (LD_RX | LD_TX)
         self.step("both synthesizers lock to the 125 MHz", "RX %d, TX %d" % (bool(ld & LD_RX), bool(ld & LD_TX)), "1, 1", ld == LD_RX | LD_TX, "RXREF_SEL and U1607; TX_ST, TX_GRP; R1580 to R1582")
-        self.attenuator("tx", 5.0)
+        self.attenuator("tx", 10.0)
         self.bits(E0, ST_V2, ST_V1)
         self.transmit(True)
-        for db in (20.0, 10.0, 0.0):
+        for db in (20.0, 15.0, 10.0, 5.0, 0.0):
             self.attenuator("rx", db)
             self.wait(5)
             f, a, _ = self.beat(5)
@@ -1376,7 +1381,7 @@ class Module:
                   "the duty cycle of the 250 MHz at U1670: with one line missing use the even ones, 5000, 5500 and 6000 MHz, for the pair of carriers")
         plug("set tr_cable 1")
         self.synth("tx", 5750.0, 125.0)
-        self.attenuator("tx", 0)
+        self.attenuator("tx", 7.0)                                               # one axis alone, as the pilots are: about +20 dBm. The switch is thrown under power below, and takes +24 at most
         self.bits(E0, PA_EN)
         self.wait(100)
         self.transmit(True)
@@ -1489,9 +1494,11 @@ def main():
                 m.fan = int(a.arg[0] == "on")
                 m.telemetry([9])
             elif a.what == "feed":
-                m.feed(a.arg[0], a.arg[1] == "on")
-                input("Enter turns it off again ")
-                m.feed(a.arg[0], False)
+                try:
+                    m.feed(a.arg[0], a.arg[1] == "on")
+                    input("Enter turns it off again ")
+                finally:                                                          # a fault, Ctrl-C: the 12 V go off all the same
+                    m.feed(a.arg[0], False)
             elif a.what == "cable":
                 m.cable(*a.arg)
             elif a.what == "refin":

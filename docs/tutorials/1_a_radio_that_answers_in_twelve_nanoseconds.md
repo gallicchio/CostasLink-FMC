@@ -403,7 +403,7 @@ needs 1 to 1.6 ns of it. The chain is written, and it has run in a real FPGA, th
 This is the first part of the design that is measured and not simulated. In a bare FPGA of the kind this card plugs
 into, registers played the comparators: the first switches, and 0.7 ns later the second. One output of the table ought
 to say the same before and after. Without the wait it says something else in between. With 12 gates of waiting it does
-not move, and another output, which ought to answer, does so 2.3 ns after the first comparator. How a chip with a
+not move, and another output, which ought to answer, does so 2.4 ns after the first comparator. How a chip with a
 clock of 4 ns can draw such a picture of itself is in
 [Tutorial 2, section 10](2_sharing_time_across_the_link.md#10-measuring-what-is-smaller-than-the-smallest-step).
 

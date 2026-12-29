@@ -31,6 +31,7 @@
 #define SPI_BACK 0x34
 #define LOOP 0xA0
 #define U1200 0x20
+#define U1201 0x21
 
 /* the platform */
 uint32_t rd(uint32_t off);
@@ -85,7 +86,7 @@ static int i2c_pins(int addr, const uint8_t *w, int nw, uint8_t *r, int nr) {
 }
 static int i2c(int addr, const uint8_t *w, int nw, uint8_t *r, int nr) { int e = i2c_dev(addr, w, nw, r, nr); return e == -2 ? i2c_pins(addr, w, nw, r, nr) : e; }
 
-/* ---- leaving: TX_ENABLE low, the loop off the bus, PA_EN low (bit 3 of the first expander's port) */
+/* ---- leaving: TX_ENABLE low, the loop off the bus, PA_EN low (bit 3 of the first expander's port), both antenna feeds off (bits 0 and 1 of the second's): 12 V on a jack must not outlive the program that watches it */
 void io_leave(struct io_state *s) {
     uint8_t reg = 1, v = 0, b[2];
     s->feed_ms = 0;
@@ -93,6 +94,8 @@ void io_leave(struct io_state *s) {
     wr(WATCHDOG, 0);
     wr(LOOP, 0);
     if (!i2c(U1200, &reg, 1, &v, 1) && (v & 8)) { b[0] = 1; b[1] = (uint8_t)(v & ~8); i2c(U1200, b, 2, 0, 0); }
+    reg = 1; v = 0;
+    if (!i2c(U1201, &reg, 1, &v, 1) && (v & 3)) { b[0] = 1; b[1] = (uint8_t)(v & ~3); i2c(U1201, b, 2, 0, 0); }
 }
 void io_feed(struct io_state *s) { if (s->feed_ms) wr(WATCHDOG, s->feed_ms); }
 

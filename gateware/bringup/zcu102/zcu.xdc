@@ -26,5 +26,6 @@ set_input_delay -clock adc_dco -min 5.65 [get_ports {adc_d4 adc_d5 adc_d6 adc_d7
 set_input_delay -clock adc_dco -max 6.85 -clock_fall -add_delay [get_ports {adc_d4 adc_d5 adc_d6 adc_d7 adc_d8 adc_d9 adc_d10 adc_d11}]
 set_input_delay -clock adc_dco -min 5.65 -clock_fall -add_delay [get_ports {adc_d4 adc_d5 adc_d6 adc_d7 adc_d8 adc_d9 adc_d10 adc_d11}]
 # the slow lines: registers at the pins are enough, the serial engine leaves 100 ns around every edge
-set_false_path -to   [get_ports {spi_* tx_on tx_enable st_* cal_on led[*] sfp_en[*] out* txi*_p txi*_n txq*_p txq*_n}]
-set_false_path -from [get_ports {spi_mosi spi_miso st_* iw*_p qw*_p sgn_i_p in*_p}]
+# (the eight comparators and the eight transmit pairs have rules of their own: zcu_fast.xdc)
+set_false_path -to   [get_ports {spi_* tx_on tx_enable st_* cal_on led[*] sfp_en[*] out*}]
+set_false_path -from [get_ports {spi_mosi spi_miso st_* sgn_i_p in*_p}]

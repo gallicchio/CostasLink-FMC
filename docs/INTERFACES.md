@@ -68,6 +68,17 @@ are not inverted: each amplifier takes the demodulator's HI on IN+, so its _P le
 middle (docs/DESIGN_NOTES.md 16.1, the signs end to end). The sign of a transmit pair is as drawn: _P high
 raises the modulator's + baseband pin of that axis.
 
+**Which leg each window comparator watches.** The two lower edges of an axis are watched on the - leg, the two upper ones on the + leg:
+
+| lines | leg | the pair is high while the arm is | 
+|---|---|---|
+| IW1, IW2, QW1, QW2 | - | **below** that edge |
+| IW3, IW4, QW3, QW4 | + | above that edge |
+
+So a point in the middle of an axis gives four lows, and every step away from it raises one line more. Along one axis the five steps of the 5 x 5 grid read 1 2 3 4 = 1100, 0100, 0000, 0010, 0011 from the lowest to the highest
+(on the 3 x 3 grid only 2 and 3 move). **At a link's idle, I one step up and Q in the middle, with the windows set round that idle, all eight lines are low: 0x00.** A table, a settling delay or a test that takes any other pattern for the idle
+never answers on a real card (`gateware/fastpath/settle.v` had 0x33 until 2026-12-29).
+
 The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A is +Q; channel B is -I**: I's
 + leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes
 I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four

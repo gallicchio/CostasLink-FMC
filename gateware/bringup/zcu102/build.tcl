@@ -37,10 +37,10 @@ save_bd_design
 generate_target all [get_files ps.bd]
 add_files -norecurse [make_wrapper -files [get_files ps.bd] -top]
 # ---- ours
-add_files -norecurse [concat [glob $up/rtl/*.v] $here/zcu_top.v]
+add_files -norecurse [concat [glob $up/rtl/*.v] $root/gateware/fastpath/answers.v $root/gateware/fastpath/settle.v $here/zcu_top.v]
 set_property file_type SystemVerilog [get_files -of_objects [get_filesets sources_1] $up/rtl/*.v]     ;# for its size casts; Vivado takes a .v for Verilog-2001
-add_files -fileset constrs_1 -norecurse [list $root/gateware/constraints/zcu102_j5_hpc0.xdc $here/zcu.xdc $here/zcu_cdc.xdc]
-set_property used_in_synthesis false [get_files zcu_cdc.xdc]
+add_files -fileset constrs_1 -norecurse [list $root/gateware/constraints/zcu102_j5_hpc0.xdc $here/zcu.xdc $here/zcu_cdc.xdc $here/zcu_fast.xdc]
+set_property used_in_synthesis false [get_files {zcu_cdc.xdc zcu_fast.xdc}]
 set_property top zcu_top [current_fileset]
 update_compile_order -fileset sources_1
 launch_runs synth_1 -jobs 3
@@ -69,6 +69,11 @@ report_methodology -file $out.methodology.rpt
 report_io -file $out.io.rpt
 report_drc -file $out.drc.rpt
 puts "BUILD WNS $wns ns, WHS $whs ns"
+# the clockless answer: every one of the 64 ways from a comparator's pin to a transmit pin has to be there, and its worst is what the turnaround counts
+report_timing -from [get_ports {iw*_p qw*_p}] -to [get_ports {txi*_p txq*_p}] -max_paths 64 -file $out.fast.rpt
+foreach t {max min} { set p [get_timing_paths -delay_type $t -from [get_ports {iw*_p qw*_p}] -to [get_ports {txi*_p txq*_p}] -max_paths 1 -nworst 1]
+    if {$p eq ""} { error "no clockless way from the comparators to the pairs" }
+    puts "BUILD comparator pin to transmit pin, $t: [get_property DATAPATH_DELAY $p] ns, slack [get_property SLACK $p]" }
 foreach t {setup hold} { puts "BUILD the converter's bus, $t: [get_property SLACK [get_timing_paths -from [get_ports adc_d*] -max_paths 1 -nworst 1 -$t]] ns" }
 if {$wns < 0 || $whs < 0} { error "timing not met: nothing copied" }
 foreach e {bit bin} { file copy -force $bdir/clfmc_zcu102.runs/impl_1/zcu_top.$e $out.$e }

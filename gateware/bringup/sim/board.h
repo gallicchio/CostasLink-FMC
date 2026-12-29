@@ -715,7 +715,9 @@ struct Board {
         tx_iq = {(bb[0] - bb[1]) / BB_FULL + leak[0], (bb[2] - bb[3]) / BB_FULL + leak[1]};
         if (tx_on) for (int k : {0, 2}) if (std::fabs((bb[k] + bb[k + 1]) / 2 - 0.5) > 0.09) note("the modulator's bias is not 0.5 V");
         double a = std::abs(tx_iq); bool pa = V(n_pa) > 7.5; int v1 = has("U780") && in(n_v1, 3.3), v2 = has("U780") && in(n_v2, 3.3);
-        tx_dbm = tx_on ? (a > 1e-3 ? 17 + level_dbm(a) : -43) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
+        // a full I is -6 dBm at the modulator (docs/DESIGN_NOTES.md 6.3), and 33 dB as laid lie between it and the jack (sim/aslaid/cascade.py); the last amplifier is 1 dB down at +25 (its sheet, 5 GHz). Until 2026-12-29 this said 17
+        tx_dbm = tx_on ? (a > 1e-3 ? 27 + level_dbm(a) : -33) - (atx ? atx->db : 0) + (pa && pa_bias() ? gain("U770") : -45) + gain("U760") + carrier(1) : -100;
+        tx_dbm -= 5 * std::log10(1 + std::pow(10, (tx_dbm - 27) / 5));       // Rapp's curve, p = 2
         tx_det = v1 && !v2 ? tx_dbm - 29 + tap("TX_OUT", "TX_TAP") : -100;      // 23 to 33 dB, the same script
         st_path = v2 && !v1 && tx_on;
         if (v1 && v2) note("both ways of the self-test switch are on");

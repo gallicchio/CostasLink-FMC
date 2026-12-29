@@ -35,6 +35,8 @@ one the bitstream is built from; the PC program is the one that will be used at 
 clfmc.py --host root@zedboard check                    the receive side and everything slow; nothing is transmitted
 clfmc.py --host root@zedboard selftest --load          the module hears itself. A 50 ohm load must stand on TX OUT: --load says that it does
 clfmc.py --host root@zedboard windows --load FILE      the self-test, then each window comparator's own zero and slope, written to FILE (docs/BRINGUP.md section 2)
+clfmc.py --host root@zedboard turnaround --load        after the windows: the card answers itself by the clockless table, and the ring's period says how long once round takes. With a number: the
+                                                       delay in ns of a cable with 40 dB of pads from TX OUT to RX IN, for the time from jack to jack
 clfmc.py --host root@zedboard acceptance --load        a new board: the self-test, then every connector in turn. It says what to plug in
 ```
 
@@ -46,6 +48,9 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
 - **`selftest` begins with the receiver alone**, at 0 and 31.75 dB of attenuation: a level at its detector with nothing sent is an oscillation of its own amplifiers (or a real signal in the jack). It then measures how far
   the detector stands under the line (18 to 22 dB computed, 25 assumed until then) and uses that figure for the attenuator's guard.
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
+- **The clockless table (`rtl/fast_answer.v`)** is in the core only where its top sets the parameter `FAST` (1 for UltraScale+, 7 for the 7-series; 0, the default, leaves it out, and `turnaround` then says so).
+  **The ZCU102's bitstream has it** (built 2026-12-29, `zcu102/zcu_fast.xdc`: 4.90 ns from a comparator's pin to a transmit pin at the slow corner, 1.93 at the fast one); it has run on nothing yet. The ZedBoard's has not.
+- **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
 - The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
 - The four trim converters wake at 0 V and pull the modulator's bias down by 0.04 V. The program sets them to 0.5 V.
