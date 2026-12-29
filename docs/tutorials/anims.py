@@ -1403,7 +1403,76 @@ def rulers(frames=None):
     c.run(draw, frames)
 
 
-CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, line]
+def comb(frames=None):
+    """The calibration comb. The 250 MHz station clock, given 50 ps edges by a fast gate, has a line every 250 MHz; the 21st and 23rd are the two
+    carriers. The wave drawn is the sum of the lines drawn, so the two panels always agree: a trapezoid, high 49 % of the time (the gate's
+    typical figure, Tutorial 2 slide 9), whose lines are sin(n pi d) / n times the edges' roll-off."""
+    c = Clip("comb", "A clock with sharp edges is a comb of tones",
+             "Two of its teeth fall exactly on the two carriers, and time the receiver's own delay.", 19.0, still=10.5)
+    ax = c.ax
+    f0, duty, rise, nmax = 0.25, 0.49, 0.05, 26                           # GHz, share of the time high, ns, lines drawn (to 6.5 GHz)
+    n = np.arange(1, nmax + 1)
+    coef = (2 / (n * np.pi)) * np.sin(n * np.pi * duty) * np.sinc(n * f0 * rise)   # signed: what the wave is summed from
+    amp = np.abs(coef)                                                    # what a spectrum analyser shows
+    db = 20 * np.log10(amp / amp[0])
+    assert -32 < db[20] < -27 and -33 < db[22] < -27, (db[20], db[22])
+    acts = [(0.0, "The station's clock: a smooth wave at 250 MHz. Its spectrum is one line."),
+            (3.0, "Sharpen its edges to 50 ps, and the spectrum fills with lines, one every 250 MHz."),
+            (8.0, "The 21st and 23rd lines fall exactly on the two carriers: 5.25 and 5.75 GHz."),
+            (12.0, "Fed into the receiver's input, each is a tone whose timing is the clock's own."),
+            (15.2, "Its phase at the far end of the chain is the receiver's delay. Astronomers call it phase cal.")]
+    # the wave, 12 ns of it
+    xa, xb, yw, hw = 44.0, 150.0, 60.5, 5.2
+    label(ax, LEFT, yw, "the clock,\nagainst time", ha="left")
+    ax.plot([xa, xb], [yw - hw - 1.6] * 2, color=fs.AXIS, lw=1.5, zorder=1)
+    for tn in range(0, 13, 4):
+        x = xa + (xb - xa) * tn / 12.0
+        ax.plot([x, x], [yw - hw - 1.6, yw - hw - 2.6], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, x, yw - hw - 4.6, "%d ns" % tn, size=T_NOTE, color=fs.INK2)
+    tt = np.linspace(0, 12, 1500)
+    ph = -np.pi * n * duty                                                # the trapezoid's own phases: an edge at t = 0
+    basis = np.cos(2 * np.pi * np.outer(n * f0, tt) + ph[:, None])
+    wave, = ax.plot([], [], color=fs.BLUE, lw=3.0, zorder=5, solid_joinstyle="round")
+    # the spectrum
+    ys, hs = 20.5, 21.0                                                   # 0 dB is at ys + hs, -40 dB at ys
+    label(ax, LEFT, ys + hs / 2, "its spectrum:\nthe tones\nit is made of", ha="left")
+    ax.plot([xa, xb], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
+    F = lambda f: xa + (xb - xa) * f / 6.5                                # noqa: E731
+    for f in range(0, 7):
+        ax.plot([F(f), F(f)], [ys, ys - 1.0], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, F(f), ys - 3.0, "%d GHz" % f if f else "0", size=T_NOTE, color=fs.INK2)
+    for d in (0, -20, -40):
+        y = ys + hs * (1 + d / 40.0)
+        ax.plot([xa - 1.0, xa], [y, y], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, xa - 1.8, y, "%d dB" % d if d else "0 dB", size=T_NOTE, color=fs.INK2, ha="right")
+    stems = [ax.plot([], [], color=fs.BLUE, lw=3.4, zorder=5, solid_capstyle="butt")[0] for _ in n]
+    marks = []
+    for k, text, side in ((21, "5.25 GHz", "right"), (23, "5.75 GHz", "left")):
+        y = ys + hs * (1 + db[k - 1] / 40.0)
+        marks.append((k, label(ax, F(k * f0) + (1.2 if side == "right" else -1.2), y + 6.0, "", size=T_NOTE, weight="bold", ha=side),
+                      ax.plot([], [], color=fs.INK, lw=1.2, zorder=4)[0], text, y))
+    c.footer("Drawn for a clock high 49 % of the time. At the receiver's input the two lines are −86 and −88 dBm (computed).")
+
+    def draw(t):
+        sharp = ramp(t, 3.0, 4.2)                                         # 0: only the first line; 1: all of them
+        w = amp * np.where(n == 1, 1.0, sharp)
+        v = ((coef * np.where(n == 1, 1.0, sharp))[:, None] * basis).sum(axis=0)
+        wave.set_data(xa + (xb - xa) * tt / 12.0, yw + hw * v / 0.55)
+        hot = t >= 8.0
+        for k, ln in zip(n, stems):
+            lvl = 1 + (20 * math.log10(max(w[k - 1], 1e-9) / amp[0])) / 40.0
+            ln.set_data([F(k * f0)] * 2 if lvl > 0.01 else [], [ys, ys + hs * lvl] if lvl > 0.01 else [])
+            ln.set_color(fs.ORANGE if hot and k in (21, 23) else fs.BLUE)
+            ln.set_alpha(0.35 if hot and k not in (21, 23) else 1.0)
+        for k, tx, ld, text, y in marks:
+            tx.set_text(text if hot else "")
+            ld.set_data([F(k * f0)] * 2 if hot else [], [y + 0.8, y + 4.4] if hot else [])
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
+CLIPS = [race, qpv, iq, modulate, air, demodulate, pll, lock, windows, clockless, through, turnaround, noise, twoway, rulers, stamper, comb, line]
 
 
 if __name__ == "__main__":

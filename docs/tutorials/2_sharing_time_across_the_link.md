@@ -5,7 +5,7 @@ the challenges can compare the clocks, and rev C of this board was drawn to do t
 know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
 in VLBI.
 
-It needs nothing from Tutorial 1 but the idea of a carrier. Three animations and twelve slides: four on the method,
+It needs nothing from Tutorial 1 but the idea of a carrier. Four animations and twelve slides: four on the method,
 which any pair of radios could use, eight on how this board is built for it. Each animation is in [`anim/`](anim/)
 as an MP4 for a slide, a GIF and a still; each slide is a PNG and an SVG in [`img/`](img/). The tag at the top right
 says whether a picture is a **concept**, a **design**, **computed**, **estimated**, **simulated** or **measured**.
@@ -156,6 +156,20 @@ Loops 1 and 2 each give 0.02 ps in one second (computed; the transmitter's with 
 time).
 
 ### 9. Two lines of the 250 MHz clock land on the two carriers
+
+![A clock with sharp edges is a comb of tones](anim/comb.gif)
+
+[MP4 for a slide](anim/comb.mp4) · [still](anim/comb.png)
+
+Any wave that repeats is a sum of pure tones at whole multiples of its repeat rate. A smooth wave at 250 MHz is one
+tone. Sharp corners need high multiples to draw them, so a 250 MHz clock with 50 ps edges has a tone at every
+multiple of 250 MHz, up past 6 GHz. On a spectrum analyser that is a row of lines like the teeth of a comb.
+
+Every tooth is locked to the clock, because it is the clock. The two carriers were put where teeth fall: 5.25 GHz
+is 21 × 250 MHz and 5.75 GHz is 23 × 250 MHz. A little of the comb is let into the receiver's input, where the
+receiver sees it as a faint steady tone exactly on its carrier. The tone set out with the station clock's own
+timing, so its phase at the far end of the receive chain is the chain's delay, and follows that delay as the card
+warms. Radio astronomers will know this as the phase-calibration tone of very long baseline interferometry.
 
 ![The comb's lines from 4.5 to 6.5 GHz at the receiver's input](img/t2_tone_comb.png)
 
