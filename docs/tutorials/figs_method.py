@@ -275,11 +275,11 @@ def t1_05_card():
         return prev
     # receive: jack ... comparators -> FPGA
     row(61.0, 13.0, [(37.0, 28.0, "window comparators", "4 an axis, 0.23 ns"), (69.0, 21.0, "amplifiers", "1 ns edge"),
-                     (94.0, 24.0, "I/Q demodulator", "mixes to baseband"), (122.0, 21.0, "LNA, gain", "1.3 ns of RF"),
+                     (94.0, 24.0, "I/Q demodulator", "mixes to baseband"), (122.0, 21.0, "LNA, gain", "0.9 ns of RF"),
                      (147.0, 9.0, "RX", "jack")], True)
     # transmit: FPGA -> resistors ... jack
     row(13.0, 13.0, [(37.0, 28.0, "resistor network", "5 levels, 0.3 ns"), (69.0, 21.0, "I/Q modulator", "onto the carrier"),
-                     (94.0, 49.0, "attenuator, driver, power amplifier", "0.9 ns of RF, +20 dBm"), (147.0, 9.0, "TX", "jack")], False)
+                     (94.0, 49.0, "attenuator, driver, power amplifier", "1.1 ns of RF, +20 dBm"), (147.0, 9.0, "TX", "jack")], False)
     # the optics' jacks
     O, OW = fs.ORANGE, fs.ORANGE_WASH
     row(46.0, 9.5, [(37.0, 28.0, "input comparators", None), (69.0, 36.0, "6 jacks: photon detectors", None)], True, O, OW)

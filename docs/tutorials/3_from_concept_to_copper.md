@@ -1,0 +1,133 @@
+# Tutorial 3: from concept to copper
+
+How a board like this is checked before it is ordered, for people who build instruments and have been bitten by a
+board that came back wrong. The claim is modest: none of this replaces the bench. It moves the faults that a
+computer can find to the weeks before the order, where they cost an afternoon each.
+
+Eight slides. Each is a 16:9 slide (PNG and SVG in [`img/`](img/)); the tag at the top right says whether its numbers
+are a **design**, **computed**, **estimated** or **simulated**. Nothing in this tutorial is measured: no rev C board
+exists.
+
+All slides in order: [the gallery](README.md). Before this:
+[Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) and
+[Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md).
+
+---
+
+### 1. Six models, each catching what the last could not
+
+![Six models from the idea down to heat, with what each one caught](img/t3_01_ladder.png)
+
+The whole tutorial on one slide. Each model is finer than the one above and answers a question that the one above
+cannot ask. Each line on the right is a fault or a number that its model found in this design, and that the models
+above it had passed:
+
+| the model | where | what it caught here |
+|---|---|---|
+| the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
+| the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the legs' common level differs by 21 mV from board to board |
+| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the bring-up program runs before a board exists; it stops on 1478 of 2045 planted faults |
+| the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | 32 dB of receive gain and 34 dB of transmit, within 1.5 dB of the makers' own circuits |
+| the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
+| heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |
+
+### 2. The board is generated, not drawn
+
+![The model, what is made from it, the gates and the release](img/t3_03_pipeline.png)
+
+What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1105 parts and 674 nets, every
+pin with its kind, its supply and its limits. The schematic is drawn from the model by a script and read back
+through KiCad pin by pin. The board is placed and routed by scripts, and its plotted copper is compared with the
+model's nets. The simulated board is the same netlist with a behavioural model in place of each chip, and the real
+gateware and bring-up program run against it.
+
+Because every pin has a kind and limits, rules can run on every pin of every net in every power state, with nothing
+to list by hand. There are 35 gates, each one script; together they take 17 minutes on a copy of the project, and
+one failure stops the release ([`docs/METHOD.md`](../METHOD.md), [`docs/GATES.md`](../GATES.md)).
+
+### 3. The receiver works over 52 dB of input level
+
+![Levels through the receive chain for the weakest and the strongest signal, against each stage's limit](img/t3_rx_levels.png)
+
+The circuit model, on the receive chain. Each column is a stage; the black bar above it is where that stage
+compresses or reaches its limit. The blue line is the weakest signal that still leaves the 3 x 3 grid its 32 dB over
+the noise at the comparators: −55 dBm at the jack. The orange line is the strongest, with the step attenuator turned
+fully up: −3 dBm, a few dB under where the first amplifier compresses. Between them, 52 dB.
+
+The slide also shows a rule for the bench: the attenuator must be turned up *before* a strong signal arrives, because
+the stages behind it clip first.
+
+### 4. 3 dB of noise figure holds up to 8 dB of attenuation
+
+![Noise figure at the jack against the attenuator's setting](img/t3_noise_figure.png)
+
+The same chain's noise. With no attenuation the noise figure at the jack is 2.3 dB (computed from the chain as laid
+and the data sheets' typical figures). The link budget assumes 3 dB, and that holds up to 8 dB of attenuation. Beyond
+it the attenuator uncovers the noise of the stages behind, and each further dB of attenuation costs nearly a dB of
+noise figure. So the attenuator is a tool for strong signals, not a free level control.
+
+### 5. A wrong board is caught in seven cases of ten
+
+![2045 planted faults sorted by whether the bring-up program notices](img/t3_02_faults.png)
+
+The whole-board model answers a question that is usually left to luck: if the board comes back with one fault, will
+the first power-up notice? 2045 faults were planted in the simulated board one at a time (a pin open, two
+neighbouring pins exchanged, a line stuck, a resistor doubled or missing) and the bring-up program was run on each.
+
+It stops with a named fault on 1478 of them. For 41 only the simulator complains. 429 go unseen for a reason that is
+written down, mostly pull-downs that count only before the program's first word, and supply pins with a twin. 97 go
+unseen with no reason written yet: that is the work list. One caution belongs on the slide and is on it: the chip
+models and the program were written by the same author from the same data sheets, so a misread data sheet passes
+both.
+
+### 6. As laid, both chains keep their gain across the band
+
+![Receive and transmit gain as laid on the board against the makers' own circuits](img/t3_05_chains.png)
+
+A radio chain on paper is the makers' evaluation circuits joined end to end. On a real board the parts stand on this
+board's pads and lines, and a few tenths of a picofarad at 5.8 GHz move a match. So each chain is simulated whole on
+the routed copper: every amplifier and passive from its maker's measured S-parameters, every pad and line extracted
+from the board file.
+
+As laid, the receive chain has 32 dB at 5.8 GHz and the transmit chain 34 dB, 1.5 and 1.0 dB under the makers' own
+circuits, and both are flatter across the band than those. An attenuator sets each chain's level, so that costs a
+little margin and no function.
+
+### 7. An end launch reflects 1/800 of the power, not half
+
+![Reflection at the antenna jack for three launches, by 3D field solve](img/t3_04_launch.png)
+
+Where a circuit model is not enough: the place where a coaxial connector meets a line on the board is three
+dimensional. A 3D field solve of the connector, its pad, the eight-layer stack and the vias, for three launches.
+
+The through-hole jack of the kind rev A used reflects half the power at 5.8 GHz on a stack this thick: its centre
+pin's barrel and stub are about 1 pF to ground. An end launch alone reflects 2 %. The launch as built, with a strip
+of ground left along the board's edge on the layer below, reflects about 1 part in 800 across the band. That strip
+is 0.25 mm of copper, and no circuit model would have asked for it.
+
+### 8. The fan must blow across the card, not along it
+
+![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
+
+The last model is the coarsest and found the most practical thing. The board is a plate of its real outline, with
+each part's own heat (14 W in all with everything on). Rev C's outline is a T, and the power amplifier stands at one
+of its missing corners, with less copper around it than on a rectangle.
+
+Air along the card arrives at the amplifier already warmed by everything upstream: at 2 m/s the amplifier's ground
+lead reaches 87 °C against a limit of 85 °C. Air across the card reaches it fresh: 74 °C. So the bring-up notes say
+where the fan goes, and the release gate checks that case.
+
+---
+
+## What this did not do
+
+- **Nothing here is measured.** Every model was written from data sheets, makers' files and the board's own
+  geometry. A fault that is in the data sheet, or in what was assumed about a part, is in every model at once.
+- **Rev A's lesson stands.** Its received edge was 4 to 7 ns slower than its model, and the reason was never found.
+  The first measurement on a built board is that edge.
+- **What is still open** is listed where the next person will look: the top of [`HANDOFF.md`](../../HANDOFF.md) and
+  [`docs/SIMULATION_PLAN.md`](../SIMULATION_PLAN.md).
+
+The slides' scripts: [`figs_board.py`](figs_board.py) and [`sim/circuit/figures.py`](../../sim/circuit/figures.py).
+The lessons from this and the boards before it, written for the next design:
+[ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).

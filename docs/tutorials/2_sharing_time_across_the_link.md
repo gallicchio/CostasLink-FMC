@@ -1,0 +1,175 @@
+# Tutorial 2: sharing time across the link
+
+Two verifiers can time a prover's answer only as well as their two clocks agree. The same radio link that carries
+the challenges can compare the clocks, and rev C of this board was drawn to do that well. Radio astronomers will
+know the method: it is two-way time transfer, with a group delay to find the cycle and a phase delay to read it, as
+in VLBI.
+
+Twelve slides: four on the method, eight on how this board is built for it. Each is a 16:9 slide (PNG and SVG in
+[`img/`](img/)); the tag at the top right says whether its numbers are a **concept**, a **design**, **computed**,
+**estimated**, **simulated** or **measured**. One thing here is measured: the FPGA's time stamper.
+
+All slides in order: [the gallery](README.md). Before this:
+[Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md). After:
+[Tutorial 3, from concept to copper](3_from_concept_to_copper.md).
+
+---
+
+## Part 1. The method
+
+### 1. Send a mark each way, and the path between drops out
+
+![Two stations exchange a mark each way; the four time stamps and what they give](img/t2_01_twoway.png)
+
+Station A sends a mark and notes when (t₁); B notes when it hears it (t₂). Then B sends one (t₃) and A hears it (t₄).
+Each station reads only its own clock. Half the difference of the two trips is how far B's clock is ahead; half their
+sum is the flight time.
+
+Everything that both trips share drops out of the difference: the air, the distance, a mast that sways. What stays is
+whatever delays one direction and not the other. The rest of this tutorial is about making that small. Ten
+picoseconds between two verifiers is 1.5 mm of position.
+
+### 2. Three rulers: each tells the next which tick
+
+![Three rulers on one time axis: GPS, the marks, the carrier's phase](img/t2_02_rulers.png)
+
+No one ruler is both long and fine. The carrier's phase reads to a fraction of a picosecond but repeats every
+190 ps: it cannot say which cycle. The marks read to about 20 ps and repeat every 10 µs. A 1 pps from GPS reads to
+10 or 20 ns and repeats every second.
+
+So each ruler names the tick of the next finer one, and to do that it must read to better than half of that tick.
+The marks must be good to half a carrier cycle, 95 ps, and are, with room. This is the group delay and the phase
+delay of VLBI, on one link.
+
+### 3. Noise averages away in milliseconds; drift does not
+
+![The clock comparison's error against averaging time, with what does not average](img/t2_precision_vs_averaging.png)
+
+One mark is good to 17 ps across a room (simulated, 38 dB of signal to noise). At 100 000 marks a second their
+average is under 2 ps after a millisecond and 0.06 ps after a second. The carrier's phase is finer still from the
+start.
+
+So noise is not what limits a link like this. What limits it does not average: reflections that differ between the
+two directions, and delays inside each card that change with temperature. The bands on the slide show their size.
+
+### 4. The air cancels; each card's own two delays do not
+
+![Both directions through both stations: what is shared and what is not](img/t2_04_stays.png)
+
+Follow one mark each way. With one antenna at each station, shared by transmitter and receiver, and one carrier for
+both directions, both marks cross the same switch, cable, antenna and air. All of that is shared and drops out,
+reflections included.
+
+What is left is each card's own transmitter delay less its own receiver delay, T − R, at A and at B. No link can
+cancel those: they are inside the cards, before the paths join. So each card must measure its own T and R. One more
+thing stays: an echo on a station's own antenna cable, about 1 ps on the carrier and fixed, which is why the
+calibration is done with the antennas connected (computed, [`sim/twtt/revc`](../../sim/twtt/revc/NOTES.md)).
+
+---
+
+## Part 2. How this board implements it
+
+### 5. One clean oscillator is the station's time
+
+![The station clock and the four things cut from it](img/t2_03_clock_tree.png)
+
+Rev C has one low-noise 250 MHz oscillator, the station clock, which the two-way result steers in frequency. Four
+things are cut from it and from nothing else: the FPGA's time base, which stamps every input and times every mark;
+both synthesizers, so the carriers are exact multiples, 21 and 23 times 250 MHz; the flip-flops at the clock and
+1 pps output jacks, where the FPGA says which edge and the clock says when; and a fast gate whose harmonics are a
+calibration tone.
+
+One oscillator means one time. Nothing on the card that keeps time can drift against anything else that does.
+
+### 6. 0.3 ps of clock jitter hides under a 5 ps time stamp
+
+![The station clock's phase noise at the FPGA, with the jitter in two bands](img/t2_station_clock.png)
+
+The station clock's phase noise as it reaches the FPGA, oscillator and fan-out together, from their data sheets:
+0.11 ps rms from 12 kHz to 20 MHz and 0.25 ps from 20 Hz to 3 kHz (computed). Slower than 20 Hz the link itself
+steers the oscillator, so its own wander there does not count. Either figure is far below what one time stamp can
+resolve, so the clock is not what limits the card.
+
+### 7. The FPGA stamps an edge to 5 ps rms
+
+![The measured widths of the delay line's counts and the stamp's error across the clock's tick](img/t2_06_stamper.png)
+
+This one is measured, on a ZCU102 with no card fitted. An edge is timed by how far it has run along a chain of the
+FPGA's fast carry logic when the next clock tick arrives: 257 counts in 2 ns, 7.8 ps each on average, the widest
+58 ps. The counts are unequal, so they are calibrated from edges that arrive at random times.
+
+After that, one stamp's own share is 4.6 to 5.4 ps rms, and its error against a clock stepped in 23.8 ps steps is
+5.0 ps rms; two runs two minutes apart agree to 0.6 ps
+([`gateware/timing/nocard/BOARD_TEST.md`](../../gateware/timing/nocard/BOARD_TEST.md)).
+
+### 8. The card times its own receiver and transmitter
+
+![The three calibration loops on the board](img/t2_05_selfcal.png)
+
+The two delays that no link cancels, measured on the card itself, against the station clock:
+
+1. **The receiver's delay.** A fast gate chops the 250 MHz clock into 50 ps edges, which makes a comb with a line
+   every 250 MHz. Two of its lines fall exactly on the two carriers. Fed into the receiver's input, a line is a tone
+   whose phase the FPGA reads through the whole receive chain.
+2. **The transmitter's delay.** A mixer at the antenna jack multiplies a sample of what the transmitter sends with
+   the same comb line. Its output is slow and is read by a slow converter.
+3. **Both together**, at the link's own speed: the transmitter switched into the receiver. This loop needs no new
+   part, and checks the other two.
+
+Loops 1 and 2 each give 0.02 ps in one second (computed; the transmitter's with calibration pilots 10 % of the
+time).
+
+### 9. Two lines of the 250 MHz clock land on the two carriers
+
+![The comb's lines from 4.5 to 6.5 GHz at the receiver's input](img/t2_tone_comb.png)
+
+The comb at the receiver's input. The lines at 5.25 and 5.75 GHz are −86 and −88 dBm, far below the signal and
+more than 50 dB above the noise after a millisecond of averaging (computed).
+
+The risk on this slide: these are odd harmonics of a square wave, and their size depends on how square it is. The
+slide is drawn for a clock that is high 49 % of the time, the gate's typical figure; the two lines vanish at 47.6 %
+and 47.8 %. So both lines are to be measured on every board. The even harmonics, 5.0, 5.5 and 6.0 GHz, are the
+fallback pair of carriers.
+
+### 10. Taking turns costs one flight time per turn
+
+![One exchange over 1 km, to scale, and the turn enlarged](img/t2_tdd_slots.png)
+
+One antenna and one carrier means the stations take turns. Drawn to scale for 1 km and 20 µs slots: A sends while B
+listens, then B sends. Each turn costs the flight time, 3.3 µs, in which nobody's signal is arriving, and 0.27 µs
+for the switch and the modulator to settle. The rest of the time carries data and marks. The transmit/receive
+switch is on the board, on its own three jacks, outside the fast path.
+
+### 11. With one antenna and one carrier, calibration sets the limit
+
+![The error budget of the clock comparison, term by term](img/t2_error_budget.png)
+
+The budget, on a logarithmic scale. The two top rows are the reflections that two carriers and two antennas would
+leave, 5 to 15 ps indoors and 50 to 200 ps outdoors; they cancel when both directions share one antenna and one
+carrier. What stays then is the calibration of the two cards against each other, done once, side by side: 5 to
+15 ps (estimated). Below it, each card's temperature, 0.5 to 1.5 ps for each °C, which the loops of slide 8 are
+there to follow. Everything that averages is smaller.
+
+### 12. On paper, level with the best radio links
+
+![Published time-transfer links and this pair of cards' prediction](img/t2_state_of_art.png)
+
+Published links, with the noise after averaging as a dot and the error or slow drift as the bar's right end, from
+GPS common view down to optical two-way transfer with frequency combs. This pair of cards is predicted at 0.06 ps
+of noise and 5 to 15 ps of error, level with the best radio links. It is a prediction: the hatched bar is the only
+one on the slide that nobody has measured.
+
+---
+
+## What is known and what is not
+
+| | |
+|---|---|
+| measured | the time stamper in a ZCU102's logic: one stamp 4.6 to 5.4 ps rms (no card fitted) |
+| simulated or computed | the marks' noise, the station clock's jitter, the tone's level, the monitor's noise, what cancels |
+| estimated | calibration to 5 to 15 ps; 0.5 to 1.5 ps for each °C of one card |
+| the first things to measure | both comb lines' levels on each board; how far the transmit carrier is pushed when the modulator is muted (rev A: 7 to 16 parts in a billion); the leak past the T/R switch on the board itself |
+
+The sources: [`sim/twtt/revc/NOTES.md`](../../sim/twtt/revc/NOTES.md), [`docs/TIME_TRANSFER.md`](../TIME_TRANSFER.md),
+[`docs/REVC_PLAN.md`](../REVC_PLAN.md), and the slides' own scripts, [`figs_method.py`](figs_method.py),
+[`figs_board.py`](figs_board.py) and [`sim/twtt/revc/figures.py`](../../sim/twtt/revc/figures.py).
