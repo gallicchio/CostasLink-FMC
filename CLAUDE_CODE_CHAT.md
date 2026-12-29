@@ -3588,3 +3588,19 @@ Tutorial 1 is rewritten around them: it starts from a wave and two numbers, and 
 **Not done:** the settling delay in the gateware; the comparators' calibration routine; a search for a better match of the chains at 5.25 and 5.75 GHz. Two 3D solves (the three lines at the T/R switch; a check of the chain model against the field) were still running.
 
 Commits a22b6e1 to 87ecc42 on `main`, not pushed.
+
+### Response to Prompts 138 to 144, second part (2026-12-28, 20:31 to 21:18, Claude Fable 5.2)
+
+**Six more animations, 21 in all.** The quantum protocol itself (one challenge is a photon that cannot be copied; Tutorial 1, section 2, with the reason in plain words and [arXiv:1009.2490](https://arxiv.org/abs/1009.2490) for the limits); the three rulers of time transfer, each naming the next one's tick (Tutorial 2, section 2); the 250 MHz clock as a comb of tones whose 21st and 23rd teeth are the two carriers, which radio astronomers know as phase cal (Tutorial 2, section 9); gain staging on the receive chain's own numbers and the first amplifier's share of the noise, Friis's sum as a bar that grows (Tutorial 3, sections 3 and 4); and the 3D field solve of the antenna jack set moving, the wave crossing from the cable onto the board (Tutorial 3, section 9). The README's strip and the gallery have all 21.
+
+**The 3D check of the chain model came back** (`sim/field/CHAIN_CHECK.md`; a sub-agent's work, its numbers checked against its result file). A plain line agrees with the circuit model to 3 % (51.4 against 49.8 ohm). One 0402 part on a 50 ohm line reflects -20 dB over whole In1 and -33 dB over the board's relief window; the circuit model gives 29 to 30 dB either way and makes each series part 5.8 ps too short. The chains' own sections were set up and not solved, so the 1 dB gate still rests on the circuit model alone. No board fault.
+
+**It also found a fault in the circuit model, now corrected.** `sim/aslaid/cascade.py` joined the solved launch 4.8 mm from the board's edge while the solve's own port stands at 8.4 mm: 3.6 mm of line were counted twice at each antenna jack. Checked in the code and on the solve's delay, then taken out. The as-laid gains move by 0.1 to 0.2 dB (receive 31.8 to 32.8 dB, 32.1 at 5.8 GHz; transmit 33.7 to 35.2 dB, 33.9 at 5.8 GHz); the noise figure stays 2.3 dB. The four slides and the sentences that quote these are redrawn from the corrected model.
+
+**The 3D solve of the transmit/receive switch's antenna line found a likely shortfall** (`sim/field/TR_SWITCH.md`, one mesh, not yet committed): 13.2 to 13.7 dB of return loss from 5.25 to 6.0 GHz against the 15 dB gate, 0.2 dB of mismatch loss. The likely cause, read from the board: the three T/R lines' series parts (C1616, C1617, C1618, R1720, R1721) have solid ground on In1 under their pads. The router cuts a window there for every other 50 ohm line's parts; rev C's lines were laid by `tools/revc_eco.py` and never got one. The solve of the same line with windows is running, then a finer mesh and the line without its two tap resistors.
+
+**The windows are written and on trial, not yet on the board.** `tools/post_fixups.py` step 3c cuts a window in In1 under the eight pads on the three T/R lines (`gen/netclass.py` TR_LINES), after checking that In2 under each is ground with no track; `tools/launch_check.py` then measures them in the gerbers. On a copy of the board the step cuts 8 windows. Every gate is running on a copy of the project with it. The board in `hardware/` and the release are as they were.
+
+**The release gates on the tree of cd80446 all passed** but the known one, "chains whole".
+
+Commits 9e9a7e4 to 09ab8e0 on `main`, not pushed.
