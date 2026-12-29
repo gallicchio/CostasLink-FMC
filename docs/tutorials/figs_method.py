@@ -26,8 +26,10 @@ def t1_00_map():
     fig, ax = fs.canvas("The whole way: a message in, the answer out",
                         "The numbers are this tutorial's sections. Below, the same way as time, to scale.", evidence="estimated")
     from matplotlib.patches import Rectangle
-    L = {r[0]: r[2] for r in json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))["legs"]}
+    J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
+    L = {r[0]: r[2] for r in J["legs"]}
     k = list(L)
+    rx = J["copper_ns"]["rx"]                                             # of the way in, the copper ahead of the comparators
     B, W, A, AW, S, SW = fs.BLUE, fs.BLUE_WASH, fs.AQUA, fs.AQUA_WASH, fs.ORANGE, fs.ORANGE_WASH
 
     def badge(x, y, s):
@@ -77,8 +79,8 @@ def t1_00_map():
     fs.text(ax, 142.5, yt + h / 2, "hears\nthe answer", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
     fs.text(ax, 142.5, yr + h / 2, "sends\na message", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
     badge(153.5, yt + h, "1 2")
-    # time, to scale: nine legs in the order in which they happen, in six colours' worth of parts
-    legs = [("radio in", L[k[0]], W, B), ("wires", L[k[3]] + L[k[4]] / 2, fs.SURFACE, fs.INK2), ("edge climbs", L[k[1]], W, B), ("", L[k[2]], B, B), ("the FPGA's table", L[k[5]], SW, S),
+    # time, to scale: the legs in the order in which they happen, in six colours' worth of parts
+    legs = [("radio in", L[k[0]], W, B), ("wires", rx, fs.SURFACE, fs.INK2), ("edge climbs", L[k[1]], W, B), ("", L[k[2]], B, B), ("wires", L[k[3]] - rx + L[k[4]] / 2, fs.SURFACE, fs.INK2), ("the FPGA's table", L[k[5]], SW, S),
             ("wires", L[k[4]] / 2 + L[k[6]], fs.SURFACE, fs.INK2), ("", L[k[7]], A, A), ("radio out", L[k[8]], AW, A)]
     tot = sum(q[1] for q in legs)
     x0, u, y, hh = 6.0, 148.0 / tot, 13.2, 6.6
@@ -92,7 +94,7 @@ def t1_00_map():
     fs.text(ax, x0, y + hh + 2.8, "the message's front at the receive jack", size=fs.T_MIN, ha="left", weight="bold")
     fs.text(ax, x0 + 148.0, y + hh + 2.8, "%.1f ns later: the answer's front at the transmit jack" % tot, size=fs.T_MIN, ha="right", weight="bold")
     badge(x0 + 148.0 - 66.0, y + hh + 3.0, "12 13")
-    fs.footer(fig, "ns, typical; 7 to 13 with every part at its limit. Dark: the comparator, 0.2, and the resistors, 0.4. sim/concept/latency.py")
+    fs.footer(fig, "ns, typical; 10 to 15 with every part at its limit. Dark: the comparator, 0.2, and the resistors, 0.4. sim/concept/latency.py")
     fs.save(fig, "t1_00_map")
 
 
@@ -152,7 +154,7 @@ def t1_01_race():
     bx, bw = 116.0, 37.5
     fs.text(ax, bx, 72.5, "What a delay costs", size=fs.T_BODY, weight="bold", ha="left")
     rows = [("1 ns", "± 15 cm", "light: 30 cm, there and back"),
-            ("10 ns", "± 1.5 m", "this card (estimate)"),
+            ("12 ns", "± 1.8 m", "this card (estimate)"),
             ("25 ns", "± 3.7 m", "its predecessor (measured)"),
             ("100 ns", "± 15 m", "13 m of coax, there and back")]
     y = 63.5
@@ -162,7 +164,7 @@ def t1_01_race():
         fs.text(ax, bx + bw - 3, y + 2.0, b, size=fs.T_BODY, weight="bold", ha="right")
         fs.text(ax, bx + 3, y - 2.6, why, size=fs.T_MIN, color=fs.INK2, ha="left")
         y -= 13.4
-    fs.footer(fig, "One dimension, signals at the speed of light. The card's 10 ns is an estimate: none is built yet. "
+    fs.footer(fig, "One dimension, signals at the speed of light. The card's 12 ns is an estimate: none is built yet. "
                    "Coax: 3.9 ns/m (foam).")
     fs.save(fig, "t1_01_race")
 
@@ -178,10 +180,10 @@ def t1_02_station():
     yb, h = 42.0, 18.0
     W = fs.BLUE_WASH
     items = [                                             # x, w, title, sub, ours?, time
-        (9.0, 24.0, "this card", "radio in, decide,\ntrigger out", True, "7 to 11 ns"),
+        (9.0, 24.0, "this card", "radio in, decide,\ntrigger out", True, "10 to 14 ns"),
         (43.0, 24.0, "Pockels cell", "driver and crystal\nset the basis", False, "25 to 55 ns"),
         (77.0, 24.0, "photon detector", "click A, click B\nor none", False, "10 to 60 ns"),
-        (111.0, 24.0, "this card", "detector in,\nanswer by radio", True, "about 5 ns"),
+        (111.0, 24.0, "this card", "detector in,\nanswer by radio", True, "about 9 ns"),
     ]
     for x, w, t, sub, ours, ns in items:
         fs.box(ax, x, yb, w, h, fc=W if ours else fs.SURFACE, ec=fs.BLUE if ours else fs.PANEL_EDGE,
@@ -202,15 +204,15 @@ def t1_02_station():
     fs.arrow(ax, (xc, yb + h + 9.0), (xc, yb + h), color=fs.ORANGE, lw=2.8)
     fs.text(ax, xc + 2.0, yb + h + 6.2, "the photon, sent by a verifier", size=fs.T_MIN, ha="left")
     # the least each can take, to one scale
-    y0, sc, x = 15.0, 1.22, 9.0                           # units per ns
+    y0, sc, x = 15.0, 1.45, 9.0                           # units per ns
     fs.text(ax, 9.0, y0 + 9.4, "The least each can take, to scale", size=fs.T_SMALL, weight="bold", ha="left")
-    for name, ns, ours in (("card", 7.0, True), ("Pockels cell", 25.0, False), ("detector", 10.0, False),
-                           (None, 4.8, True), ("2 m of cable, twice", 15.4, False)):
+    for name, ns, ours in (("card", 10.0, True), ("Pockels cell", 25.0, False), ("detector", 10.0, False),
+                           ("card", 9.0, True), ("2 m of cable, twice", 15.4, False)):
         ax.add_patch(Rectangle((x + 0.25, y0), ns * sc - 0.5, 4.8, fc=fs.BLUE if ours else fs.AXIS, ec="none"))
         if name:
             fs.text(ax, x + ns * sc / 2, y0 - 2.7, name, size=fs.T_MIN, color=fs.INK2)
         x += ns * sc
-    fs.text(ax, x + 2.0, y0 + 2.4, "62 ns: ± 9 m", size=fs.T_BODY, weight="bold", ha="left")
+    fs.text(ax, x + 2.0, y0 + 2.4, "69 ns: ± 10 m", size=fs.T_BODY, weight="bold", ha="left")
     fs.footer(fig, "Estimates: docs/EXPERIMENT_SETUP.md section 1. The cell and the detector are the largest unknowns; "
                    "foam coax is 3.9 ns/m.")
     fs.save(fig, "t1_02_station")
@@ -252,7 +254,7 @@ def t1_03_clockless():
     rows = [("an ADC's pipeline alone", 112.0, 112.0, fs.ORANGE, "112 ns", "data sheet: 9 clocks, 80 MS/s"),
             ("an FPGA's serial ports, in and out", 32.0, 42.0, fs.ORANGE, "32 to 42 ns", "measured on a ZCU102"),
             ("this card's predecessor", 20.4, 25.0, fs.BLUE_RAMP[2], "20 to 25 ns", "measured"),
-            ("this card", 9.4, 10.5, fs.BLUE, "9.4 to 10.5 ns", "estimated")]
+            ("this card", 11.9, 13.0, fs.BLUE, "12 to 13 ns", "estimated")]
     for name, lo, hi, col, val, how in rows:
         y -= 4.7
         fs.text(ax, x0 - 2.0, y + 1.5, name, size=fs.T_MIN, ha="right")
@@ -339,7 +341,7 @@ def t1_05_card():
     fs.text(ax, 15.5, 54.0, "FPGA", size=fs.T_BODY + 3, weight="bold")
     fs.text(ax, 15.5, 43.5, "look-up tables,\nno flip-flop\nin the path", size=fs.T_MIN, color=fs.INK2, linespacing=1.25)
     fs.pill(ax, 15.5, 31.5, "3.0 to 3.4 ns", fc=fs.SURFACE, ec=fs.INK2)
-    fs.text(ax, 15.5, 17.0, "on the FPGA\nboard", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
+    fs.text(ax, 15.5, 20.0, "1.5 ns of wire\neach way to\nthe connector", size=fs.T_MIN, color=fs.INK2, linespacing=1.2)
     fs.box(ax, 28.0, 13.0, 5.0, 61.0, fc="#e9ebee", ec=fs.INK2, lw=1.4, r=1.2)
     fs.text(ax, 30.5, 43.5, "FMC connector", size=fs.T_MIN, rotation=90, weight="bold")
 
@@ -369,10 +371,10 @@ def t1_05_card():
     fs.text(ax, 112.0, 41.0, "carrier lock: a fast ADC, the FPGA\ntwo synthesizers for the carriers\nthresholds and levels from DACs\nself-test: transmit into receive",
             size=fs.T_MIN, color=fs.INK2, ha="left", linespacing=1.32)
     # the three times
-    fs.legend_row(fig, [(B, "radio in", "box"), (fs.AQUA, "radio out, about 10 ns later", "box"),
-                        (O, "optics: radio in to a trigger 7 to 11 ns, a detector to radio out about 5 ns", "box")],
+    fs.legend_row(fig, [(B, "radio in", "box"), (fs.AQUA, "radio out, about 12 ns later", "box"),
+                        (O, "optics: radio in to a trigger 10 to 14 ns, a detector to radio out about 9 ns", "box")],
                   y=0.105, size=fs.T_MIN)
-    fs.footer(fig, "Estimates: data sheets, Vivado's timing of the tables, the routed copper (1.8 ns). "
+    fs.footer(fig, "Estimates: data sheets, Vivado's timing, copper (5 ns, 3 of them the FPGA board's). "
                    "docs/research/LATENCY_ESTIMATE.md", y=0.04)
     fs.save(fig, "t1_05_card")
 

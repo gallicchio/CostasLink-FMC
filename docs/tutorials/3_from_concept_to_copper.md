@@ -11,7 +11,7 @@ PNG and an SVG in [`img/`](img/). The tag at the top right says whether a pictur
 measurement in this tutorial is of the board before it (section 6).
 
 All slides in order: [the gallery](README.md). Before this:
-[Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) and
+[Tutorial 1, a radio that answers in twelve nanoseconds](1_a_radio_that_answers_in_twelve_nanoseconds.md) and
 [Tutorial 2, sharing time across the link](2_sharing_time_across_the_link.md).
 
 ---
@@ -321,7 +321,7 @@ On this card it cost nothing. Two parts that had to be there anyway do it: the c
 
 Why care about 10 %, when the signal loses only half a decibel by it? Because of where it goes: back up the antenna's
 cable. At the antenna a part of it turns round once more, and comes down again as a late and faint copy of every
-message. That is the echo of [Tutorial 1](1_a_radio_that_answers_in_ten_nanoseconds.md), made at home.
+message. That is the echo of [Tutorial 1](1_a_radio_that_answers_in_twelve_nanoseconds.md), made at home.
 
 #### Then: the whole chain
 
@@ -394,7 +394,7 @@ the air comes.)
 ## What this did not do
 
 - **No rev C board exists, so nothing here is measured on one.** One part of the logic has met a real chip, and it had a
-  fault that its simulation could not show ([Tutorial 1, section 9](1_a_radio_that_answers_in_ten_nanoseconds.md#9-the-pattern-of-comparators-is-the-message)).
+  fault that its simulation could not show ([Tutorial 1, section 9](1_a_radio_that_answers_in_twelve_nanoseconds.md#9-the-pattern-of-comparators-is-the-message)).
   Every model was written from data sheets, makers' files and the board's own
   geometry. A fault that is in the data sheet, or in what was assumed about a part, is in every model at once.
 - **Rev A's lesson stands.** Its received edge was 5 to 9 ns slower than its model, and it took two months to find the

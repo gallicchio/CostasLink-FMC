@@ -371,7 +371,7 @@ def dish(ax, x, y, face=1, r=6.5, mast=17.0):
 
 def air(frames=None):
     """Over the air: a 20 ns message is 6 m of the wave, crossing a 30 m path at 30 cm a nanosecond. The carrier inside is drawn 30 times longer
-    than its 5 cm. The receiver's decision comes within 3 ns of the front's arrival (sim/concept/latency.json: 2.8 ns from its jack to the FPGA)."""
+    than its 5 cm. The comparators have answered 3.1 ns after the front's arrival, and the answer leaves after 11.9 (sim/concept/latency.json)."""
     c = Clip("air", "A message is six metres of the wave",
              "The step leaves the dish and crosses at the speed of light. Nothing can tell the receiver sooner.", 16.0, still=7.0)
     ax = c.ax
@@ -385,7 +385,7 @@ def air(frames=None):
             (1.5, "A message leaves: 20 ns long, so 6 m of the wave is changed."),
             (4.6, "It crosses at the speed of light: 30 cm each nanosecond."),
             (11.5, "The front arrives. 3 ns later the receiver has decided, before the first metre is in."),
-            (12.4, "9 ns after the front its answer leaves. Half of the message has not even arrived yet.")]
+            (12.6, "12 ns after the front its answer leaves. The message's last 2.4 m are still on their way.")]
     dish(ax, x0 - 5.0, cy, 1)
     dish(ax, x1 + 5.0, cy, -1)
     ax.plot([6, 154], [cy - 17.0, cy - 17.0], color=fs.AXIS, lw=1.5, zorder=2)
@@ -428,7 +428,7 @@ def air(frames=None):
         brk.set_data([a, a, b, b] if show else [], [cy + 9.2, cy + 10.4, cy + 10.4, cy + 9.2] if show else [])
         brt.set_position(((a + b) / 2, cy + 13.0))
         brt.set_visible(show and b - a > 0.8 * hold * v)
-        t_ans = ts + 30.0 * m / v + 9.4 * ns                              # sim/concept/latency.json: the turnaround, typical
+        t_ans = ts + 30.0 * m / v + 11.9 * ns                             # sim/concept/latency.json: the turnaround, typical
         xa_ = x1 - v * (t - t_ans)
         xb = np.linspace(xa_, min(x1, xa_ + 6.0 * m), 300) if t > t_ans else np.array([])
         back.set_data(xb, cy - 13.2 + 2.0 * np.sin(2 * math.pi * (xb - xa_) / lam))
@@ -774,28 +774,28 @@ def clockless(frames=None):
 
 def turnaround(frames=None):
     """The card's turnaround leg by leg, typical values of sim/concept/latency.json, in the path's order, with the distance light
-    covers meanwhile. One nanosecond is 1.25 s of the clip."""
+    covers meanwhile. One nanosecond is a second of the clip."""
     import json
     J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
     L = {r[0]: r[2] for r in J["legs"]}
     con = L["connector and the carrier's traces, in and out"] / 2
-    legs = [("receive\namplifiers", L["receive RF, jack to demodulator"], 0, 0), ("copper", L["copper, demodulator to connector"], 0, 0),
-            ("rise to\nits line", L["edge to its threshold"], 0, 0), ("comparator", L["comparator"], 0, 2), ("connector", con, 0, 1),
-            ("FPGA: one look-up table", L["FPGA, pin to pin"], 1, 0),
-            ("connector", con, 2, 1), ("copper", L["copper, connector to modulator"], 2, 0), ("modulator", L["drive network and modulator's baseband"], 2, 2),
-            ("transmit\namplifiers", L["transmit RF, modulator to jack"], 2, 0)]
+    legs = [("radio\nin", L["receive RF, jack to demodulator"], 0, 0), ("copper", L["copper, demodulator to connector"], 0, 0),
+            ("rise to\nits line", L["edge to its threshold"], 0, 0), ("comparator", L["comparator"], 0, 2), ("FPGA\nboard's wire", con, 0, 0),
+            ("FPGA: one\nlook-up table", L["FPGA, pin to pin"], 1, 0),
+            ("FPGA\nboard's wire", con, 2, 0), ("copper", L["copper, connector to modulator"], 2, 0), ("modulator", L["drive network and modulator's baseband"], 2, 2),
+            ("radio\nout", L["transmit RF, modulator to jack"], 2, 0)]
     total = sum(r[1] for r in legs)
-    assert round(total) == 9                                               # the title's
-    c = Clip("turnaround", "Nine nanoseconds, leg by leg",
+    assert round(total) == 12                                              # the title's
+    c = Clip("turnaround", "Twelve nanoseconds, leg by leg",
              "From the receive jack to the transmit jack. Every leg is a delay; none of them waits for a clock.", 16.0, evidence="estimated", still=14.5)
     ax = c.ax
     x0, x1, yb, hb = 12.0, 148.0, 46.0, 9.0
     k = (x1 - x0) / total
-    rate = 1.25                                                            # seconds a nanosecond
+    rate = 1.0                                                             # seconds a nanosecond
     cols, wash = [fs.BLUE, fs.ORANGE, fs.AQUA], [fs.BLUE_WASH, fs.ORANGE_WASH, fs.AQUA_WASH]
     acts = [(0.0, "A step reaches the receive jack. Amplifiers, mixer and copper each take their time."),
-            (3.9, "The largest leg is the FPGA: in at its pins, through one look-up table, out at its pins."),
-            (7.5, "Out again: copper, the modulator, the transmit amplifiers."),
+            (4.7, "The largest leg is the FPGA: in at its pins, through one look-up table, out at its pins."),
+            (8.2, "Out again: copper on both boards, the modulator, the transmit amplifiers."),
             (total * rate, "%s ns in all. Light has gone %.1f m: the doubt this card adds to a position." % (tenth(total), 0.2998 * total))]
     segs, x = [], x0
     for name, d, g, row in legs:
@@ -805,8 +805,7 @@ def turnaround(frames=None):
         ax.add_patch(back), ax.add_patch(front)
         yl = yb + hb + (3.2, 8.6, 14.0)[row]
         ax.plot([x + w / 2] * 2, [yb + hb + 0.6, yl - 0.8], color=fs.AXIS, lw=1.2, zorder=1)
-        first = name == "connector" and g == 0                            # its name starts at its leader: the comparator's passes to the left
-        label(ax, x + w / 2 - (0.8 if first else 0.0), yl, name + (" %.2f" % d if row else ""), size=T_NOTE, va="bottom", ha="left" if first else "center")
+        label(ax, x + w / 2, yl, name + (" %.2f" % d if row else ""), size=T_NOTE, va="bottom")
         label(ax, x + w / 2, yb - 2.8, "" if row else "%.2f" % d, size=T_NOTE, color=fs.INK2, bbox=dict(fc=fs.SURFACE, ec="none", pad=1.0) if not row else None)
         segs.append((front, x + 0.25, w - 0.5, x, x + w))
         x += w
@@ -818,7 +817,7 @@ def turnaround(frames=None):
     yl0 = 25.0
     count = label(ax, 0, yl0 + 4.6, "", size=T_CAP, weight="bold", ha="right", bbox=dict(fc=fs.SURFACE, ec="none", pad=2.0))
     ax.plot([x0, x1], [yl0, yl0], color=fs.GRID, lw=1.5, zorder=1)
-    for mtr in (0, 0.5, 1.0, 1.5, 2.0, 2.5):
+    for mtr in (0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):
         xx = x0 + k * mtr / 0.2998
         ax.plot([xx, xx], [yl0 - 1.6, yl0], color=fs.AXIS, lw=1.5, zorder=2)
         label(ax, xx, yl0 - 4.2, "%g m" % mtr, size=T_NOTE, color=fs.INK2)
@@ -827,7 +826,7 @@ def turnaround(frames=None):
     ph = ax.plot([], [], "o", ms=13, color=fs.INK, zorder=6)[0]
     fs.legend_row(c.fig, [(fs.BLUE, "receive: jack to the FPGA", "box"), (fs.ORANGE, "the FPGA", "box"), (fs.AQUA, "transmit: FPGA to the jack", "box")],
                   x=0.045, y=0.18, size=T_NOTE)
-    c.footer("Typical values, from data sheets, the routed copper and the FPGA maker's timing; %.1f to %.1f ns in all conditions. Not yet measured." % (J["total_ns"][0], J["total_ns"][2]))
+    c.footer("Typical; %.1f to %.1f in all conditions. Measured: the FPGA board's wires. The rest: data sheets, routed copper, timing tools." % (J["total_ns"][0], J["total_ns"][2]))
 
     def draw(t):
         ns = min(total, t / rate)
@@ -861,7 +860,7 @@ def race(frames=None):
             (7.7, "A real prover's electronics take time: here 25 ns. Both answers come 25 ns late."),
             (13.6, "The verifiers must allow those 25 ns, and light crosses 7.5 m in them."),
             (15.3, "So an impostor 3.75 m off, with no delay, answers no later. The stretch is the doubt."),
-            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 9.4 ns leave 2.8 m.")]
+            (21.3, "30 cm of doubt for every nanosecond of electronics: this card's 12 ns leave 3.6 m.")]
     ax.plot([xv1 - 8, xv2 + 8], [ys, ys], color=fs.AXIS, lw=1.5, zorder=1)
     for x, name in ((xv1, "verifier 1"), (xv2, "verifier 2")):
         ax.plot([x], [ys], "s", ms=15, color=fs.INK, zorder=6)
@@ -893,7 +892,7 @@ def race(frames=None):
     read = [label(ax, xv1 + 1.5, 0, "", size=T_NOTE, ha="left"), label(ax, xv2 - 1.5, 0, "", size=T_NOTE, ha="right")]
     fs.legend_row(c.fig, [(fs.BLUE, "verifier 1's challenge", "line"), (fs.ORANGE, "verifier 2's challenge", "line"), (fs.AQUA, "the answers", "line")],
                   x=0.045, y=0.815, size=T_NOTE)
-    c.footer("A line of space, the verifiers 30 m either side. 25 ns is what the predecessor of this card was measured at; this card is estimated at 9.")
+    c.footer("A line of space, the verifiers 30 m either side. 25 ns is what the predecessor of this card was measured at; this card is estimated at 12.")
 
     def run(dx, delay):
         """the four legs of one run: (x at start, x at end, time at start, time at end)"""
@@ -987,7 +986,7 @@ def twoway(frames=None):
 def through(frames=None):
     """One message through the card, as its signals against time: the wave at the receive jack, I at the comparators, a comparator's output, a
     transmit wire at the FPGA's pin, the wave at the transmit jack. The times are the typical legs of sim/concept/latency.json; the carrier is
-    drawn to scale, 5.8 turns a nanosecond. One nanosecond is 1.35 s of the clip."""
+    drawn to scale, 5.8 turns a nanosecond. One nanosecond is 1.15 s of the clip."""
     import json
     J = json.load(open(os.path.join(ROOT, "sim", "concept", "latency.json")))
     L = {r[0]: r[2] for r in J["legs"]}
@@ -999,25 +998,25 @@ def through(frames=None):
     t_tx = t_out + con + L["copper, connector to modulator"] + L["drive network and modulator's baseband"] + L["transmit RF, modulator to jack"]
     assert abs(t_tx - sum(L.values())) < 0.02, (t_tx, sum(L.values()))
     c = Clip("through", "One message through the card: wave, bits, wave",
-             "What a probe would show at five places on the board, from the receive jack to the transmit jack.", 18.5, evidence="estimated", still=17.0)
+             "What a probe would show at five places on the board, from the receive jack to the transmit jack.", 20.5, evidence="estimated", still=19.0)
     ax = c.ax
-    xa, xb, ta, tb = 46.0, 153.0, -1.0, 10.0
+    xa, xb, ta, tb = 46.0, 153.0, -1.0, 13.0
     k = (xb - xa) / (tb - ta)
     X = lambda t: xa + (np.asarray(t, float) - ta) * k                   # noqa: E731
     r1, r2, r3, r4, r5, yax = 66.5, 55.5, 45.5, 36.0, 25.0, 18.6
-    rate, t0 = 1.35, 0.8
+    rate, t0 = 1.15, 0.8
     acts = [(0.0, "A challenge arrives: a step in the wave at the receive jack."),
-            (3.3, "Amplified and mixed down, it is a level, I, rising towards its threshold."),
-            (5.3, "It crosses, and the comparator flips: the wave has become a bit."),
-            (7.4, "The FPGA looks the bits up and switches the transmit wires: 3.2 ns, the longest leg."),
-            (10.8, "The wires set the modulator, and the wave is amplified on its way out."),
+            (2.9, "Amplified and mixed down, it is a level, I, rising towards its threshold."),
+            (5.2, "It crosses, and the comparator flips: the wave has become a bit."),
+            (7.4, "1.7 ns of wire later it is at the FPGA. Its table takes 3.2 ns, the longest leg."),
+            (11.1, "The transmit wires set the modulator, and the wave is amplified on its way out."),
             (t0 + (t_tx - ta) * rate, "The answer leaves %s ns after the challenge came in. Nothing waited for a clock." % tenth(t_tx))]
     for y, text in ((r1, "the wave at the\nreceive jack"), (r2, "I, at the\ncomparators"), (r3, "a comparator's\noutput"),
                     (r4, "a transmit wire,\nat the FPGA's pin"), (r5, "the wave at the\ntransmit jack")):
         label(ax, LEFT, y, text, ha="left")
         ax.plot([xa, xb], [y, y], color=fs.GRID, lw=1.2, zorder=1)
     ax.plot([xa, xb], [yax, yax], color=fs.AXIS, lw=1.5, zorder=1)
-    for tn in range(0, 11, 2):
+    for tn in range(0, 13, 2):
         ax.plot([X(tn)] * 2, [yax, yax - 1.1], color=fs.AXIS, lw=1.5, zorder=1)
         label(ax, X(tn), yax - 3.0, "%d ns" % tn, size=T_NOTE, color=fs.INK2)
     ax.plot([xa, xb], [r2, r2], color=fs.INK2, lw=1.3, ls=(0, (5, 4)), zorder=2)
@@ -4069,6 +4068,131 @@ def wireline(frames=None):
     c.run(draw, frames)
 
 
+def wireecho(frames=None):
+    """A wire hears its own echo: how the ZCU102's own wires between the FPGA and its plug were measured with nothing plugged in (gateware/fastpath/wires, 2026-12-29). Above, the voltage
+    along the wire, computed for a wire without loss with the fit's values for the pin out_p (112 ohm in the driver, 52 in the wire, 3.23 ns there and back); below, the pin's own height
+    against time. Then two real records of that pin's own input: an edge 4.5 ns after the pin was let go (it has not come to rest, and the step carries it over at once) and one after 10 ns
+    (it has, and only the echo does)."""
+    import json
+    M = json.load(open(os.path.join(ROOT, "gateware", "fastpath", "wires", "measured.json")))
+    W, P = M["wires"]["out_p"], next(p for p in M["pins"].values() if p["name"] == "out_p")
+    T, R, Z, th, w = W["one_way_ns"], 112.0, W["ohm"], W["threshold"], 0.3   # one way; the driver, the wire; where the input decides, as a share; the edge
+    a, back = Z / (Z + R), (R - Z) / (R + Z)                               # the first step, and what the driver sends back of an echo
+    assert 0.30 < a < 0.34 and a < th < a * (2 + back)                     # a third; the first step is not enough, the first echo is
+    left = P["edges"]["4.5"][1][0] / 1000                                  # the edge leaves: seen at once where the pin was still in motion
+    there = P["edges"]["10.0"][1][0] / 1000 - left
+    assert abs(there - 2 * T) < 0.06 and tenth(2 * T) == "3.2" and tenth(there) == "3.2", (there, 2 * T)
+    c = Clip("wireecho", "A wire hears its own echo",
+             "How long is a wire inside a finished board? Drive one end, and wait for the answer.", 37.0, evidence="measured", still=29.5)
+    ax = c.ax
+    t_on, t_real = 5.0, 26.0
+    acts = [(0.0, "A pin of the FPGA drives a wire on its board. The wire ends at a plug with nothing in it."),
+            (5.0, "The pin switches on. The wire holds it down: at first it gets only a third of the way."),
+            (10.2, "At the open end the wave cannot go on. It piles up to twice its height, and turns back."),
+            (15.2, "Now the echo is home. It lifts the pin past the half, and the pin's own input sees that."),
+            (20.4, "There and back in 3.2 ns: so the wire is 1.6 ns long, about 24 cm. No probe was needed."),
+            (t_real, "On the real board: a pin still in motion says 1 at once. A pin at rest waits for its echo."),
+            (31.6, "Every answer of this card goes along such a wire twice, in and out: 3 of its 12 ns.")]
+    step = lambda u: np.clip(u / w + 0.5, 0, 1) ** 2 * (3 - 2 * np.clip(u / w + 0.5, 0, 1))   # noqa: E731
+
+    def volts(tn, d):
+        """the wire's voltage as a share of the pin's whole swing, at the time tn, at the place d (0 the pin, 1 the open end)"""
+        return sum(a * back ** k * (step(tn - (2 * k + d) * T) + step(tn - (2 * k + 2 - d) * T)) for k in range(4))
+
+    def clock(t):                                                         # the experiment's nanoseconds: slow until the echo is home, then quicker
+        return -1.0 if t < 1.0 else min(-0.4, -1.0 + (t - 1.0) * 0.15) if t < t_on else min(8.0, -0.4 + (t - t_on) * 0.36 + max(0.0, t - 18.0) * 0.5)
+
+    x0, x1, yw, H = 40.0, 128.0, 50.0, 13.0                               # the wire, and the height of the full voltage over it
+    g0, g1, yg, G = 40.0, 146.0, 23.5, 15.0                               # the pin's height against time, from -1 to 8 ns
+    X = lambda tn: g0 + (g1 - g0) * (np.asarray(tn, float) + 1.0) / 9.0    # noqa: E731
+    top, real = [], []                                                    # what goes, and what comes, when the real records are shown
+    put = lambda q: (top.append(q), q)[1]                                  # noqa: E731
+    put(label(ax, x0, yw + H + 5.2, "the voltage along the wire", ha="left", weight="bold"))
+    put(ax.add_patch(FancyBboxPatch((x0 - 20.0, yw - 3.5), 16.0, 9.0, boxstyle="round,pad=0,rounding_size=1.2", fc=fs.ORANGE_WASH, ec=fs.ORANGE, lw=2.0, zorder=3)))
+    put(label(ax, x0 - 12.0, yw + 1.0, "FPGA", weight="bold"))
+    put(ax.plot([x0 - 4.0, x0], [yw, yw], color=fs.INK2, lw=5.0, solid_capstyle="butt", zorder=2)[0])
+    put(ax.plot([x0, x1], [yw, yw], color=fs.INK2, lw=5.0, solid_capstyle="butt", zorder=2)[0])
+    put(ax.plot([x0, x1], [yw + H] * 2, color=fs.GRID, lw=1.5, zorder=1)[0])
+    put(ax.plot([x0], [yw], "o", ms=12, color=fs.ORANGE, mec=fs.SURFACE, mew=2, zorder=6)[0])
+    put(ax.add_patch(Rectangle((x1, yw - 3.5), 3.0, 9.0, fc=fs.PANEL, ec=fs.INK2, lw=1.8, zorder=3)))
+    put(label(ax, x1 + 5.0, yw + 1.0, "the plug,\nempty", size=T_NOTE, ha="left"))
+    put(label(ax, x1 + 2.0, yw + H, "full voltage", size=T_NOTE, color=fs.INK2, ha="left"))
+    put(label(ax, x0, yw - 4.6, "the pin", size=T_NOTE, color=fs.INK2))
+    fill = put(ax.fill_between([], [], [], color=fs.BLUE, alpha=0.18, zorder=1))
+    ln, = ax.plot([], [], color=fs.BLUE, lw=4.0, zorder=5)
+    top.append(ln)
+    go = arrow(ax, fs.BLUE, lw=3.0, head=18)
+    # below: the pin against time, on the axis that the records share
+    label(ax, LEFT, yg + G * 0.62, "the pin's\nvoltage", ha="left", weight="bold")
+    ax.plot([g0, g1], [yg, yg], color=fs.AXIS, lw=1.5, zorder=1), ax.plot([g0, g1], [yg + G] * 2, color=fs.GRID, lw=1.5, zorder=1)
+    ax.plot([g0, g1], [yg + G * th] * 2, color=fs.INK2, lw=1.3, ls=(0, (5, 4)), zorder=2)
+    label(ax, g1, yg + G * th - 2.4, "its input decides here", size=T_NOTE, color=fs.INK2, ha="right")
+    for tn in range(0, 9, 2):
+        ax.plot([X(tn)] * 2, [yg, yg - 1.0], color=fs.AXIS, lw=1.5, zorder=1)
+        label(ax, X(tn), yg - 3.0, "%d ns" % tn, size=T_NOTE, color=fs.INK2)
+    pin, = ax.plot([], [], color=fs.ORANGE, lw=4.0, zorder=5)
+    dot = ax.plot([], [], "o", ms=12, color=fs.ORANGE, mec=fs.SURFACE, mew=2, zorder=8)[0]
+    span = arrow(ax, fs.INK, lw=2.4, head=16)
+    span.set_arrowstyle("<|-|>", head_length=0.45, head_width=0.22)
+    said = label(ax, X(T), yg + G + 3.6, "", weight="bold")
+    # the real records
+    rows = [(59.0, "4.5", "a pin still\nin motion"), (45.0, "10.0", "a pin\nat rest")]
+    h = 7.0
+    real.append(label(ax, g0, 70.6, "what the pin's own input says, measured on the board", ha="left", weight="bold"))
+    recs = []
+    for y, low, name in rows:
+        real.append(label(ax, LEFT, y + h / 2, name, ha="left"))
+        real.append(ax.plot([g0, g1], [y, y], color=fs.GRID, lw=1.5, zorder=1)[0])
+        for v, s in ((0, "0"), (1, "1")):
+            real.append(label(ax, g0 - 1.8, y + h * v, s, size=T_NOTE, color=fs.INK2, ha="right"))
+        tm, ones = (np.array(q, float) for q in P["traces"][low])
+        tm = tm / 1000 - left
+        k = (tm >= -1.0) & (tm <= 8.0)
+        r, = ax.plot([], [], color=fs.ORANGE, lw=4.0, zorder=5, solid_joinstyle="round")
+        recs.append((r, tm[k], y + h * ones[k])), real.append(r)
+    ups = [ax.plot([X(q)] * 2, [yg, 67.0], color=fs.INK2, lw=1.4, ls=(0, (3, 3)), zorder=1.5)[0] for q in (0.0, there)]
+    real += ups
+    c.footer("Measured on a ZCU102 with nothing plugged in. The voltages are computed, for the wire without loss that fits the records best.")
+    d = np.linspace(0, 1, 500)
+    hist = np.linspace(-1.0, 8.0, 1800)
+    hv = volts(hist, 0.0)
+
+    def draw(t):
+        tn = clock(t)
+        V = volts(tn, d)
+        show = t < t_real
+        for q in top:
+            q.set_visible(show)
+        for q in real:
+            q.set_visible(not show)
+        if show:
+            ln.set_data(x0 + (x1 - x0) * d, yw + H * V)
+            fill.set_verts([np.vstack([np.c_[x0 + (x1 - x0) * d, yw + H * V], [[x1, yw], [x0, yw]]])])
+        out, home = 0.15 < tn < T - 0.25, T + 0.25 < tn < 2 * T - 0.15
+        go.set_visible(show and (out or home))
+        if out or home:
+            xf = x0 + (x1 - x0) * (tn / T if out else 2 - tn / T)
+            yf = yw + H * (a * 0.5 if out else a * 1.5)
+            s = 1 if out else -1
+            go.set_positions((xf + 1.5 * s, yf), (xf + 11.0 * s, yf))
+        m = hist <= tn
+        pin.set_data(X(hist[m]), yg + G * hv[m])
+        dot.set_data([X(tn)] if show else [], [yg + G * float(volts(tn, 0.0))] if show else [])
+        far = min(tn, 2 * T)
+        span.set_visible(tn > 0.5)
+        span.set_positions((X(0.0), yg + G + 0.9), (X(max(far, 0.5)), yg + G + 0.9))
+        said.set_position((X(max(far, 0.5) / 2), yg + G + 3.6))
+        said.set_text("" if tn <= 0.5 else "%.1f ns" % far if tn < 2 * T else "there and back: 3.2 ns")
+        if not show:
+            u = -1.0 + 9.0 * ramp(t, t_real + 0.3, 2.6)
+            for r, tm, y in recs:
+                k = tm <= u
+                r.set_data(X(tm[k]), y[k])
+        c.caption(t, acts)
+
+    c.run(draw, frames)
+
+
 def flip(frames=None):
     """How a circuit multiplies: a wave on two wires, and a switch that crosses them in time with the carrier, so it multiplies by +1 or -1 (the Gilbert cell of the ADL5380's sheet, page 21: four
     cross-connected transistors). The average of the output is 2/pi cos(phase) of the wave's height."""
@@ -5113,7 +5237,7 @@ def inside(frames=None):
 
 
 CLIPS = [race, qpv, impostors, forms, iq, modulate, air, beam, demodulate, flip, pll, lock, windows, eye, bent, clockless, settle, table, through, turnaround, decibel, noise, photons, budget, echo, inside, tones, window, shout, fringe, twoway, cancels, average, rulers, phase,
-         steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, line, relief, cancel, launchwave, levels, firstamp]
+         steer, stamper, selfcal, comb, dither, sampler, turns, sheets, planted, fillwire, overshoot, howl, wireline, wireecho, line, relief, cancel, launchwave, levels, firstamp]
 
 
 if __name__ == "__main__":

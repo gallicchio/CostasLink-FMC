@@ -17,7 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 N = r"([\d.]+)"
-T1, T2, T3 = ("docs/tutorials/" + n for n in ("1_a_radio_that_answers_in_ten_nanoseconds.md", "2_sharing_time_across_the_link.md", "3_from_concept_to_copper.md"))
+T1, T2, T3 = ("docs/tutorials/" + n for n in ("1_a_radio_that_answers_in_twelve_nanoseconds.md", "2_sharing_time_across_the_link.md", "3_from_concept_to_copper.md"))
 ANIMS, NOTES = "docs/tutorials/anims.py", "sim/concept/NOTES.md"
 
 
@@ -40,6 +40,9 @@ def rows():
     lat, snr, edge, bb = load("sim/concept/latency.json"), load("sim/concept/snr_needed.json"), load("sim/concept/edge.json"), load("sim/baseband.json")
     audit, sens = load("sim/twtt/revc/audit.json"), load("sim/field/chain_sens.json")
     lo, typ, hi = lat["total_ns"]
+    q = load("gateware/fastpath/wires/measured.json")["wires"]
+    one = [v["one_way_ns"] for v in q.values()]
+    wires = dict(mean=sum(one) / len(one), n=len(one), spread=max(one) - min(one), out_p=q["out_p"]["one_way_ns"])
     g3, g5 = snr["grids"]["3x3"], snr["grids"]["5x5"]
     n3, n5 = g3["need_corner_db"], g5["need_corner_db"]
     d3, d5 = 32.1, 36.2                                                 # the documents' needs (sim/concept/NOTES.md, section 1), kept on purpose: between 1 ns of waiting and none
@@ -70,7 +73,7 @@ def rows():
     m1, m0 = (bb["check"]["margins by the sheet's curves: phase (degrees), gain (dB), at MHz"]["this board, " + k] for k in ("1 pF", "0.5 pF fitted"))
     table = [
         ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
-        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 10\.5 ns" % (N, N, N), [typ, lo, hi]),
+        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 13 ns" % (N, N, N), [typ, lo, hi]),
         ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [lat["edge_10_90_ns"]["at_comparators"], built["over"]]),
         ("README.md", r"\| %s dB for the 3 x 3 grid, %s dB for the 5 x 5: one false" % (N, N), [d3, d5]),
         ("README.md", r"%s dB at the peak and the 5 x 5 %s \(one" % (N, N), [d3, d5]),
@@ -90,9 +93,9 @@ def rows():
         ("README.md", r"no wrong answer in %s 200 simulated messages of the 3 x 3 grid" % N, [-0.2 + sum(r["messages"] for r in load("sim/concept/everything.json")["rows"] if r["grid"] == "3x3" and r["must"] == 1.0 and r["right"] == r["messages"]) / 1000]),
         ("README.md", r"spends %s ns between the mirror and the plug \(measured\), %s ns for the way in" % (N, N), [lab["passing"]["one_pass_ns"], 2 * lab["passing"]["one_pass_ns"]]),
         ("README.md", r"measured 19 to 22 each, which makes %s to 1\.9 km of\s+the 2\.0" % N, [km[0] * min(v["range_times"] for k, v in lab["gain"].items() if k != "5.50")]),
-        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"One pass through a dish takes %s ns" % N, [lab["passing"]["one_pass_ns"]]),
-        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"so %s ns come on top of the card's %s\." % (N, N), [2 * lab["passing"]["one_pass_ns"], typ]),
-        ("docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md", r"1\.65 ns in place of 1\.2\. Then %s of 7200" % N, [every["5x5", "5.75 GHz", 1.65]]),
+        ("docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md", r"One pass through a dish takes %s ns" % N, [lab["passing"]["one_pass_ns"]]),
+        ("docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md", r"so %s ns come on top of the card's %s\." % (N, N), [2 * lab["passing"]["one_pass_ns"], typ]),
+        ("docs/tutorials/1_a_radio_that_answers_in_twelve_nanoseconds.md", r"1\.65 ns in place of 1\.2\. Then %s of 7200" % N, [every["5x5", "5.75 GHz", 1.65]]),
         ("sim/concept/NOTES.md", r"\*\*They make a copy of their own: -%s dB, %s ns late" % (N, N), [-min(c["db"] for c in lab["copies"]["as measured"]), max(c["late_ns"] for c in lab["copies"]["as measured"])]),
         ("sim/concept/NOTES.md", r"at least %s and %s are left\*\*" % (N, N), [min(r[g]["cured"] for r in lab["rows"]) for g in ("3x3", "5x5")]),
         ("README.md", r"its quick edges make it %s MHz wide" % N, [round(occ["width_99_percent_MHz"], -1)]),
@@ -103,13 +106,17 @@ def rows():
         ("HANDOFF.md", r"ranges are %s and %s km bare, %s and %s km with" % (N, N, N, N), km),
         ("HANDOFF.md", r"\*\*The turnaround is %s ns typical \(%s to %s\)" % (N, N, N), [typ, lo, hi]),
         (T1, r"They add up to %s ns \(estimated; %s to %s ns" % (N, N, N), [typ, lo, hi]),
+        (T1, r"In that time light goes %s m" % N, [0.2998 * typ]),
+        (T1, r"time: %s ns there and back, %s ns one way \(measured on a ZCU102, on %s pins, all alike to %s ns" % (N, N, N, N), [2 * wires["mean"], wires["mean"], wires["n"], wires["spread"]]),
+        (T1, r"in from the plug and out to it: 3 ns of the %s, with" % N, [typ]),
+        (ANIMS, r"There and back in %s ns: so the wire is %s ns long" % (N, N), [2 * wires["out_p"], wires["out_p"]]),
         (T1, r"3 x 3 grid needs %s dB, and the 5 x 5 grid %s dB" % (N, N), [d3, d5]),
         (T1, r"crosses two thresholds, and for %s ns between" % N, [wrong]),
         (T1, r"%s km and the 5 x 5 grid %s km\. A \+27 dBm amplifier and a low-noise amplifier at each dish take that to %s and\s+%s km" % (N, N, N, N), km),
         (T1, r"is %s ns after the edge reaches the far modulator" % N, [sum(l3) / 2]),
         (T1, r"the 5 x 5 grid keeps %s of its half step of 0\.50, before noise and trembling, in 99 boards of 100, even 10 °C away from\s+where the leak was trimmed; the 3 x 3 grid keeps %s \(" % (N, N), [pts[g]["all"]["messages, 10 C"]["left_1pct"] for g in ("5x5", "3x3")]),
         ("docs/SIMULATION_PLAN.md", r"the 3 x 3 grid keeps %s of its half step or more, 20 C after the leak was trimmed\. The 5 x 5 keeps %s within 10 C" % (N, N), [pts["3x3"]["all"]["messages, 20 C"]["left_1pct"], pts["5x5"]["all"]["messages, 10 C"]["left_1pct"]]),
-        (T1, r"else above: %s ns typical \(about 10\.5 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
+        (T1, r"else above: %s ns typical \(about 13 with a settling delay\), %s and %s dB, %s km" % (N, N, N, N), [typ, d3, d5, km[0]]),
         (T2, r"a link with %s ps of noise on each mark" % N, [mark]),
         (T2, r"One mark is good to %s ps across a room" % N, [mark]),
         (T3, r"receive chain has %s dB at 5\.8 GHz and the transmit chain %s dB" % (N, N), [rx, tx]),

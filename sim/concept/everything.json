@@ -20,7 +20,7 @@
    "right": 7200,
    "another_pattern": 0,
    "nothing": 0,
-   "answered_twice": 24,
+   "answered_twice": 20,
    "movement_to_answer_ns": [
     2.34,
     2.56,
@@ -377,14 +377,14 @@
    "own_wave_steps": 1.433,
    "noise_rms_steps": 0.018,
    "messages": 7200,
-   "right": 2210,
-   "another_pattern": 4979,
-   "nothing": 11,
-   "answered_twice": 5891,
+   "right": 2240,
+   "another_pattern": 4955,
+   "nothing": 5,
+   "answered_twice": 5808,
    "movement_to_answer_ns": [
     -2.77,
     -2.31,
-    12.43
+    12.17
    ]
   },
   {

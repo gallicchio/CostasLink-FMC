@@ -78,7 +78,7 @@ def main():
     legs = dict(rx_rf=t50(at_dem) - t_jack, rx_copper=COP["rx"], rx_edge=t50(at_cmp) - t50(at_dem) - COP["rx"],
                 comparator=0.225, cmp_copper=COP["cmp"], tx_copper=COP["tx"], tx_drive=t50(step(txbb).real) - ref,
                 tx_rf=t_jack - t50(step(txbb).real))
-    res = dict(what="sim/concept/latency.py: simulated with the chain model; only the FPGA's scaling is measured (gateware/fastpath/chip, a bare ZU9EG)", copper_ns=COP,
+    res = dict(what="sim/concept/latency.py: simulated with the chain model; measured: the FPGA's scaling (gateware/fastpath/chip) and the carrier's traces (gateware/fastpath/wires), on a bare ZCU102", copper_ns=COP,
                modelled_legs_ns={k: float(v) for k, v in legs.items()},
                edge_10_90_ns=dict(rx_jack=rise(jack), at_comparators=rise(at_cmp)))
     # whole, by message, from the README's own functions (both axes, the copper pair by pair)
@@ -124,14 +124,14 @@ def main():
         ["edge to its threshold", r2(e["without the 0.5 pF"][0]), r2(e["as built"][0]), r2(e["half as fast"][0]), "simulated (sim/baseband.py); low: without the 0.5 pF; high: half as fast"],
         ["comparator", 0.21, 0.23, 0.25, "data sheet (6.5; figure 6-15)"],
         ["copper, demodulator to connector", r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), r2(COP["rx"] + COP["cmp"]), "routed copper"],
-        ["connector and the carrier's traces, in and out", 0.2, 0.6, 1.2, "a guess: in no document in full"],
+        ["connector and the carrier's traces, in and out", 3.0, 3.1, 3.2, "measured on a ZCU102 by the pins' own echo (gateware/fastpath/wires): 1.46 to 1.53 ns each way; 0.05 for the connector's other half, from its maker"],
         ["FPGA, pin to pin", 1.7, 3.2, 4.6, "Vivado's fast corner; its slow corner times 0.72, measured on that chip; slow corner"],
         ["copper, connector to modulator", r2(COP["tx"]), r2(COP["tx"]), r2(COP["tx"]), "routed copper"],
         ["drive network and modulator's baseband", r2(legs["tx_drive"]), r2(legs["tx_drive"]), r2(legs["tx_drive"] + 0.15), "simulated (sim/baseband.py); high: a guess"],
         ["transmit RF, modulator to jack", 0.9, r2(legs["tx_rf"]), 1.2, "low: the documents' estimate; simulated; high: a guess"],
     ]
     res["total_ns"] = [round(sum(r[k] for r in res["legs"]), 1) for k in (1, 2, 3)]
-    res["document_row_sum_ns"] = [round(1.3 + 1.0 + 0.23 + 0.3 + x + 0.3 + 0.9 + 1.7, 2) for x in (3.0, 3.4)]
+    res["document_row_sum_ns"] = [round(1.3 + 1.1 + 0.23 + 0.3 + x + 0.3 + 0.9 + 4.5, 2) for x in (3.0, 3.4)]
     json.dump(res, open(os.path.join(M.HERE, "latency.json"), "w"), indent=1)
     print(json.dumps(res, indent=1))
 

@@ -566,7 +566,7 @@ def t1_09_copper():
                                           "output resistors to the comparators", "window comparators to the FMC (LVDS)")) \
         + iq[1] + worst("demodulator to baseband amplifiers", r"^[IQ]_IN")[1]
     tx_ps = worst("transmit pairs, connector to divider")[1] + worst("drive network into the modulator", r"^BB")[1]
-    fig, ax = fs.canvas("%.1f ns of the answer is copper, laid before all else" % ((rx_ps + tx_ps) / 1000),
+    fig, ax = fs.canvas("This card's share of the copper: %.1f ns, laid before all else" % ((rx_ps + tx_ps) / 1000),
                         "Rev C as routed. The fast path's pairs go down first, end to end; everything else goes round them.", "design")
     k, x0, y1 = 0.70, 5.0, 73.5                            # units a mm; the board's corner (0, 0) on the slide
 
@@ -607,8 +607,8 @@ def t1_09_copper():
     lab(171.0, 6.0, "TX jack", ha="left", back=False)
     lab(171.0, 62.5, "RX jack", ha="left", back=False)
     lab(200.0, 58.8, "T/R switch", back=False)
-    fs.legend_row(fig, [(fs.BLUE, "receive, demodulator to FPGA: %.1f ns" % (rx_ps / 1000), "line"),
-                        (fs.AQUA, "transmit, FPGA to modulator: %.1f ns" % (tx_ps / 1000), "line"),
+    fs.legend_row(fig, [(fs.BLUE, "receive, demodulator to connector: %.1f ns" % (rx_ps / 1000), "line"),
+                        (fs.AQUA, "transmit, connector to modulator: %.1f ns" % (tx_ps / 1000), "line"),
                         (fs.INK2, "50 ohm lines", "line")], y=0.115, size=fs.T_SMALL)
     fs.footer(fig, "hardware/CostasLink-FMC.kicad_pcb, all layers. Lengths and delays, vias counted: hardware/checks/fastpath_lengths.json.")
     print("copper: rx %d ps, tx %d ps" % (rx_ps, tx_ps))

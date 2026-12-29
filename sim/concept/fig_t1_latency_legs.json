@@ -61,22 +61,22 @@
    ]
   },
   {
-   "leg": "Copper and connectors",
+   "leg": "Copper, on both boards",
    "rev_a_ns": [
     1.0,
     1.5
    ],
    "this_board_low_typical_high_ns": [
-    2.0500000000000003,
-    2.45,
-    3.0500000000000003
+    4.85,
+    4.95,
+    5.05
    ]
   }
  ],
  "this_board_total_ns": [
-  7.1,
-  9.4,
-  13.1
+  9.9,
+  11.9,
+  15.1
  ],
  "rev_a_total_measured_ns": [
   20.4,

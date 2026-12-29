@@ -5,11 +5,12 @@ explained; nothing of this board is measured unless the answer says so.
 
 ## From people who work with quantum optics
 
-**Is ten nanoseconds measured?** No. No board of this design exists. 9.4 ns is the sum of the parts' data sheets and
-the copper as routed, and it may come out between 7.1 and 13.1. The board before it took 20.4 to 25 ns, and that is
-measured. [Nine nanoseconds, leg by leg](anim/turnaround.mp4)
+**Is twelve nanoseconds measured?** Half of it was, on an FPGA board without this card: 3 ns in that board's own wires, and
+how quick the chip really is, which makes another 3. The card does not exist yet: the rest is data sheets and the copper as routed. The sum,
+11.9 ns, may come out between 9.9 and 15.1. The board before it took 20.4 to 25 ns, and that is measured from end to end.
+[Twelve nanoseconds, leg by leg](anim/turnaround.mp4)
 
-**The whole loop takes at least 62 ns, and the card is only 12 of them. Why fight for so few?** Because the radio is in
+**The whole loop takes at least 69 ns, and the card is only 19 of them. Why fight for so few?** Because the radio is in
 that loop twice: once to hear how the photon is to be measured, once to send the result. An ordinary software radio
 needs more than a thousand nanoseconds for that, and then nothing else in the loop would matter. With this card the radio is the
 smaller part, and the next things to improve are the Pockels cell and the cables. [The loop as hardware](img/t1_02_station.png)
@@ -63,12 +64,12 @@ less often, and an average brings it out. This card's slow converter uses the sa
 ## From people who build electronics
 
 **Why an FMC card and not one board with everything?** The FPGA board can be bought, with its memory, its software and
-its power supply. What cannot be bought is the radio. The price is one connector in the fast path, and its delay is in
-the 9.4 ns.
+its power supply. What cannot be bought is the radio. The price is one connector in the fast path and the wires
+between it and the FPGA: 3 of the 11.9 ns, measured. [A wire hears its own echo](anim/wireecho.mp4)
 
 **Why not a faster converter in place of the comparators?** A converter delivers a number, some clock ticks later;
 then logic has to look at it. For this question a number is more than is needed. "Which side of the line?" is one bit,
-and it is in the FPGA about half a nanosecond after the crossing. [A sampler waits for its clock](anim/clockless.mp4)
+and it is in the FPGA about 2 ns after the crossing, most of them spent in wires. [A sampler waits for its clock](anim/clockless.mp4)
 
 **No clock at all? How do you know that all the bits have arrived?** You do not, at once. Between two points the
 pattern is wrong for up to a nanosecond. The coarse grid can do without a wait as long as the paths of I and Q are

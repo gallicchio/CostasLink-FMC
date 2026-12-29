@@ -646,7 +646,7 @@ what changed, and what was weighed and left.
   pipeline alone (the AD9251's is 9 cycles, 112 ns) is ten times the budget. An envelope receiver needs no lock but
   has one dimension: 1 of 8 would be nine levels on one axis, where the grid has three on two.
 - Where the turnaround's time is (LATENCY_ESTIMATE.md): the FPGA 3.0 to 3.4 ns (2.6 to 3.0 until a chip was measured on 2026-12-29), the two RF chains 1.9 ns as laid,
-  the received edge about 1 ns, the comparator 0.23 ns, and copper. **The copper has a floor set by the board's
+  the received edge about 1 ns, the comparator 0.23 ns, the ZCU102's own wires between its connector and the FPGA 3 ns there and back (measured on 2026-12-29; this list did not have them), and copper. **The card's copper has a floor set by the board's
   length**: the antennas are 111 mm from the connector, there and back is 222 mm, 1.5 ns at 6.7 ps/mm, whichever part
   of it is RF line and whichever baseband. Only a shorter board lowers that (20 mm is 0.27 ns), and the board is full.
   What the layout controls is the detours on top of it: 0.9 to 1.2 ns on the boards routed before this review.
@@ -1835,7 +1835,7 @@ in its own receive channel. The numbers (est., from README "Range" and this boar
 **What follows.** No board meets 98 dB by itself. Two dishes side by side, cross-polarized, give 40-60 dB (est.;
 set by how they are mounted); a channel filter in front of RX ANT for each receive carrier of the plan (a cavity
 filter 500 MHz off its centre) 40-60 dB more. Those two are the system's, outside the module (rev A's row 43: the
-filters are per link and external). **Such a filter stands in the answer's path and adds 0.6 to 3.6 ns that the 9.4 ns do not contain; carriers further apart and better antennas make it
+filters are per link and external). **Such a filter stands in the answer's path and adds 0.6 to 3.6 ns that the 11.9 ns do not contain; carriers further apart and better antennas make it
 smaller or unnecessary** (computed 2026-12-29, `sim/concept/NOTES.md` section 7). The module's part is never to be the limit:
 
 - **The board's target:** the transmitter's carrier from TX OUT to RX IN, both on 50 ohm, at least 100 dB under its
@@ -2399,7 +2399,8 @@ the generator stopped after the connector's ground vias).
   routed here touches the chains.
 - **The latency path's copper** grew with the board: 901 ps on the receive leg and 925 ps on the transmit leg, 1.83
   ns against the 122 mm board's 1.1. The turnaround estimate was then given as about 9 to 10 ns; its rows add to 8.3 to 8.7 ns, and
-  9 to 10 ns is right only with a settle strobe of about 1 ns (corrected 2026-12-28, `docs/research/LATENCY_ESTIMATE.md`).
+  9 to 10 ns is right only with a settle strobe of about 1 ns (corrected 2026-12-28, `docs/research/LATENCY_ESTIMATE.md`;
+  11.9 ns, and about 13 with the strobe, since the ZCU102's own wires were measured on 2026-12-29).
 
 ### 19.10 The loop filters' 6.8 nF and 160 pF at ±5 % (2026-12-16, Prompt 95)
 

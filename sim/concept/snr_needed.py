@@ -4,7 +4,7 @@
     systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 nice -n 19 python snr_needed.py [--quick]
 
 Two decision rules, because the documents have two:
-  plain    gateware/fastpath/fastpath.v, the table Vivado timed and the 9.4 ns are for: the output follows the
+  plain    gateware/fastpath/fastpath.v, the table Vivado timed and the 11.9 ns are for: the output follows the
            comparators. Every threshold crossing at the idle is a false event. The answer is final when the comparators
            last change to the message's own pattern.
   strobe   PLAN.md section 5 ("a settle strobe made from delay elements"), described in CostasLink-PYNQ-Z2's

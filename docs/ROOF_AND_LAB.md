@@ -40,8 +40,8 @@ speed. The splits differ in what else they add, not in this term.
 
 (Data sheet. Speeds are the makers' velocity factors; one copy of the LMR-400 sheet says 84 %.)
 
-* **Every metre of route is 7.6 to 7.8 ns of turnaround**, 1.2 m of position. A 20 m route is 150 ns: ten times the
-  module's own share (14 to 18 ns, est). The route's length matters more than anything on the board.
+* **Every metre of route is 7.6 to 7.8 ns of turnaround**, 1.2 m of position. A 20 m route is 150 ns: seven times the
+  module's own share (19 to 23 ns, est, with the detector's and the trigger's way). The route's length matters more than anything on the board.
 * **The dielectric is a latency choice.** Foam cable is 45 ns faster than RG-58 over a 20 m route, there and back.
   This applies to the trigger and detector cables as much as to the RF ones: no solid-dielectric cable anywhere in
   the loop.
@@ -81,7 +81,7 @@ station receives while it transmits. A switch cannot do that; rev A's passed its
 * or two dishes per link, as rev A's demonstration used. Six at the prover.
 
 **The channel filter costs time**, and stands in the answer's path (computed 2026-12-29, `sim/concept/NOTES.md` section 7). On a 1 km link with the 3 x 3 grid and carriers 500 MHz apart, dishes 50 dB
-apart from each other need a filter of 25 dB, which adds 1.8 ns to the card's 9.4. With 900 MHz between the carriers 10 dB do, and add 0.6; with 60 dB between the dishes as well, no filter is
+apart from each other need a filter of 25 dB, which adds 1.8 ns to the card's 11.9. With 900 MHz between the carriers 10 dB do, and add 0.6; with 60 dB between the dishes as well, no filter is
 needed. So choose the carriers far apart, buy the isolation in the antennas, and measure it in place first. **Under 50 dB between the antennas** the transmitter's own noise costs the receiver more than 1 dB, and no filter ahead of RX ANT can help.
 
 Either way, two coax per link. One coax per link is possible with a frequency diplexer at each end, at the cost of

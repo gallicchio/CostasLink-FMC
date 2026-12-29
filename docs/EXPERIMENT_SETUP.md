@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 9.4 ns (7.1 to 13.1); about 10.5 ns with a settle strobe of 1 ns; a channel filter ahead of RX ANT adds 0.6 to 1.8 ns, unless the antennas keep the two carriers 60 dB or more apart (`sim/concept/NOTES.md` section 7) | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumptions are the carrier's traces and the received edge; rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 11.9 ns (9.9 to 15.1), 3 of them the ZCU102's own wires (measured); about 13 ns with a settle strobe of 1 ns; a channel filter ahead of RX ANT adds 0.6 to 1.8 ns, unless the antennas keep the two carriers 60 dB or more apart (`sim/concept/NOTES.md` section 7) | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). Its weakest assumption is the received edge; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
@@ -21,7 +21,7 @@ possible, but **the module is not the largest term at any station**:
 
 **Lessons.**
 1. **The cable route decides the result.** Measure the actual routes at the prover's and verifier 0's buildings before
-   anything else (`TO_FETCH.md` item 11). A 20 m route is 150 ns: ten times the module.
+   anything else (`TO_FETCH.md` item 11). A 20 m route is 150 ns: twelve times the module.
 2. **No solid-dielectric cable anywhere in the loop**: RF, trigger or detector. Foam coax (LMR-400/600, Heliax) is 45 ns
    faster than RG-58 over a 20 m route, there and back. Fibre is slower than foam coax and adds transceivers (16 to
    64 ns a crossing, measured): keep it for Ethernet.
@@ -61,7 +61,7 @@ a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 bil
 - **Measure the dishes' isolation** (one dish's transmit jack to its neighbour's receive jack, against angle and
   polarization) before trusting a geometry: rev A's test 6.
 - **Count the antennas' own delay in the race:** a wave spends 1.6 ns in one of the lab's grids, between the mirror's plane and the plug (measured: 1.07 ns of lead, 0.51 ns from mirror to feed), so receiving and answering add 3.2 ns to the
-  card's 9.4, a metre of doubt. A horn, or a panel fed at its plug, saves most of it. And with these antennas use both cures always, and 14 stages in `settle.v` on the 5 x 5 grid (`sim/concept/NOTES.md` section 10).
+  card's 11.9, a metre of doubt. A horn, or a panel fed at its plug, saves most of it. And with these antennas use both cures always, and 14 stages in `settle.v` on the 5 x 5 grid (`sim/concept/NOTES.md` section 10).
 - **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is 1 dB
   short of what the 3 x 3 grid needs (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
   coax by the module's antenna feed) restores the cable's loss; the module's antenna jacks already carry the switched,

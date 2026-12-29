@@ -1,4 +1,4 @@
-# Tutorial 1: a radio that answers in ten nanoseconds
+# Tutorial 1: a radio that answers in twelve nanoseconds
 
 For someone who has never built a radio. It starts from why a physicist would want a radio that answers quickly,
 explains from the beginning how a radio carries a message (a wave, two numbers, a multiplier), and ends at one real
@@ -49,14 +49,15 @@ goes at the speed of light, through weather, to a dish that need only point abou
 The animation's last frame as one drawing: space across, time upward. The challenges and the answers are lines at
 the speed of light, and the shaded stretch is where the answers could have come from.
 
-#### Slide: Ten nanoseconds of electronics leaves 3 m of doubt, at any distance
+#### Slide: Twelve nanoseconds of electronics leaves 3.6 m of doubt, at any distance
 
 ![The stretch the prover could be in, for three radios, drawn to scale on a link of 1 km and enlarged](img/t1_position_slack.png)
 
 The stretch is the speed of light times the turnaround, whatever the distance between the verifiers. A clocked
 software radio that takes 1.7 µs (published, [arXiv:2404.09660](https://arxiv.org/abs/2404.09660)) leaves 516 m,
-half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 9.4 ns from jack to jack, and
-about 10.5 when its logic waits a moment for the signal to settle (section 9): 3 m. Only the radio's share is drawn here.
+half of a link of 1 km. Rev A took 20 to 25 ns (measured): 6 to 7.5 m. This board should take 11.9 ns from jack to jack: 3.6 m.
+When its logic waits a moment for the signal to settle (section 9) that becomes about 13 ns, and 3.9 m. Only the radio's
+share is drawn here.
 
 ### 2. The quantum version: one challenge is a photon
 
@@ -103,11 +104,11 @@ great many. That is the physicists' half of the problem.)
 The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a Pockels
 cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the basis; the
 photon, sent so as to arrive just after the cell has turned, is detected; the card sends the click back by radio. The
-card is in the loop twice: radio in to trigger out (7 to 11 ns), and detector in to radio out (about 5 ns). Both are
+card is in the loop twice: radio in to trigger out (10 to 14 ns), and detector in to radio out (about 9 ns). Both are
 estimates.
 
-The optics take longer than the card: the least the whole loop can take is about 62 ns, ±9 m. Two metres of cable cost
-about as much as one pass through the card. So the card carries the detectors' inputs and the triggers' outputs
+The optics take longer than the card: the least the whole loop can take is about 69 ns, ±10 m. Two metres of cable, there
+and back, cost more than one pass through the card. So the card carries the detectors' inputs and the triggers' outputs
 itself, next to the radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
 
 ## Part 2. How a radio carries a message
@@ -382,8 +383,8 @@ A finer grid says more with each step, and it brings a new difficulty. In the 5 
 far point leads through other points' windows. While the signal is in one of them the comparators show a perfectly
 good pattern, and it is the wrong one. The table cannot know that the signal is only passing through.
 
-The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 9.4 ns into
-about 10.5. The question is what to wait with.
+The cure is patience: wait until the signal has had time to arrive, then look. That is the settling delay that turns 11.9 ns into
+about 13. The question is what to wait with.
 A clock would bring back the wait for its next tick. A chain of gates needs none: each gate passes a change on a
 fraction of a nanosecond after it gets it, so the length of the chain is a delay. Here the chain starts when the
 signal leaves the idle's own window. When the change comes out of the far end, the answer is let out and held. If the
@@ -459,7 +460,32 @@ The animation draws the 3 x 3 grid's four wires and nine cells. The real tables 
 
 Pin to pin that takes about 3.2 ns on a ZCU102. The FPGA tools' timing analysis gives 1.7 ns for the fastest chip allowed
 and 4.6 ns for the slowest, hot. Where a real chip stands between them was measured on one, without this card: its gates, wires and
-pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the card's 9.4 ns.
+pins take 0.71 to 0.73 of the slowest chip's time. It is the largest single leg of the 11.9 ns.
+
+#### How long is a wire that nobody can reach?
+
+![A wire hears its own echo](anim/wireecho.gif)
+
+[MP4 for a slide](anim/wireecho.mp4) · [still](anim/wireecho.png)
+
+There is a leg that is easy to forget. The FPGA sits on a board that was bought, 12 cm from the plug that this card goes
+into, and nobody writes down how long the wires between the two are. The first estimate of this card's speed guessed half
+a nanosecond for them, there and back. They take three.
+
+The FPGA can measure it alone, with nothing plugged in. One of its pins switches on. A long wire does not follow at once:
+the news has to travel along it, and until it has been to the end and back the pin feels only the wire, which holds it down
+at a third of the full voltage. At the open end the wave cannot go on. It piles up to twice its height and turns round, and
+when it comes home it lifts the pin past the half, where the pin's own input says "1". So the wire's length is a waiting
+time: 3.2 ns there and back, 1.6 ns one way (measured on a ZCU102, on 34 pins, all alike to 0.04 ns).
+
+One doubt is left: when did the edge leave? The film's last picture answers it with two records of the same pin. If the
+pin was switched off only a moment before, it has not come to rest, and the same step carries it over the half at once. If
+it has rested, only the echo can. The time between the two is the echo's alone, and everything the chip adds on the way
+drops out.
+
+Every answer goes along such a wire twice, in from the plug and out to it: 3 ns of the 11.9, with the plug itself.
+([`gateware/fastpath/wires`](../../gateware/fastpath/wires), and
+[what was done](../../gateware/timing/nocard/BOARD_TEST.md#how-long-the-boards-own-wires-to-j5-are-2026-12-29-measured).)
 
 #### Slide: A chain of gates is a clock-free timer
 
@@ -485,20 +511,21 @@ set the modulator, and the answer leaves the transmit jack as a step in the outg
 No trace in the picture waits for anything. Each starts as soon as the one above it allows, and the delays between
 them are the time signals take to cross copper and silicon.
 
-### 13. Nine nanoseconds, leg by leg
+### 13. Twelve nanoseconds, leg by leg
 
-![Nine nanoseconds, leg by leg](anim/turnaround.gif)
+![Twelve nanoseconds, leg by leg](anim/turnaround.gif)
 
 [MP4 for a slide](anim/turnaround.mp4) · [still](anim/turnaround.png)
 
 The same path as a budget, from the receive jack to the transmit jack. Each leg is a delay set by physics or by a data
-sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the connector, the FPGA from pin
-to pin, and the same again on the way out. They add up to 9.4 ns (estimated; 7.1 to 13.1 ns over temperature, supply
-and the spread between parts). In that time light goes 2.8 m. The settling delay of section 9, where the logic uses
+sheet: the amplifiers, the copper between parts, the edge's own rise, the comparator, the FPGA board's wires, the FPGA
+from pin to pin, and the same again on the way out. They add up to 11.9 ns (estimated; 9.9 to 15.1 ns over temperature,
+supply and the spread between parts). In that time light goes 3.6 m. The settling delay of section 9, where the logic uses
 one, adds 1 to 1.6 ns.
 
-A third of it is the FPGA. More than a fifth is copper: a signal on a circuit board covers about 15 cm a
-nanosecond, so distance on the board is delay.
+A quarter of it is the FPGA. Two fifths, 5 ns, is copper: a signal on a circuit board covers about 15 cm a
+nanosecond, so distance on the board is delay. Of those 5 ns, 3 are in the board that was bought, and no change on this
+card wins them back. A carrier with its connector right beside the FPGA would.
 
 #### Slide: Every fast signal goes straight to the FPGA's pins
 
@@ -520,7 +547,7 @@ layers). The antenna jacks are at the free end and the FPGA's connector at the o
 once and never turns back. The receive chain runs along one long edge and the transmit chain along the other, as far
 apart as the board allows.
 
-#### Slide: 1.8 ns of the answer is copper, laid before all else
+#### Slide: This card's share of the copper: 1.8 ns, laid before all else
 
 ![Rev C's routed copper with the receive path, the transmit path and the 50 ohm lines drawn over it](img/t1_09_copper.png)
 
@@ -528,9 +555,10 @@ The board as its copper, all eight layers at once. A script lays the fast path's
 routed, each as a pair from end to end, and the rest of the routing goes round them. Receive, in blue: the
 demodulator's I and Q run 97 mm between two ground planes to the amplifiers and the comparators beside the FPGA's
 connector. Transmit, in green: eight pairs leave the connector on one layer with no via, meet their resistors, and
-two summed pairs run 81 mm to the modulator. Each way is 0.9 ns.
+two summed pairs run 81 mm to the modulator. Each way is 0.9 ns. The other 3 ns of copper are in the board that the card
+plugs into, and were there before.
 
-#### Slide: The last board took 20 to 25 ns; this one should take 9
+#### Slide: The last board took 20 to 25 ns; this one should take 12
 
 ![The turnaround leg by leg, the last board beside this one](img/t1_latency_legs.png)
 
@@ -587,7 +615,7 @@ For one false message an hour the 3 x 3 grid needs 32 dB, and the 5 x 5 grid 36 
 the link budget below counts them: the signal at the grid's farthest point, over the noise in 200 MHz. How long the
 logic waits before it believes the comparators moves both by a decibel either way, because most peaks of noise are
 over in a fraction of a nanosecond. That is the width of the bands. At the left edge the logic waits 1 ns, and the
-card answers in 10.5 ns; at the right edge it does not wait, and answers in 9.4.
+card answers in about 13 ns; at the right edge it does not wait, and answers in 11.9.
 
 The 5 x 5 grid has one more need. A step of two grid squares crosses two thresholds, and for 0.7 ns between them the
 comparators show a different, valid message. The logic therefore waits for a short settling delay after the first
@@ -720,7 +748,7 @@ nanosecond, and only then leaves for the other station.
 That has two consequences, and both could be measured on the two grid dishes that the lab already owns.
 
 - **It costs time.** One pass through a dish takes 1.6 ns. A station that hears a question and answers it passes through
-  a dish twice, so 3.2 ns come on top of the card's 9.4. No electronics can win them back; a shorter lead can.
+  a dish twice, so 3.2 ns come on top of the card's 11.9. No electronics can win them back; a shorter lead can.
 - **It makes copies.** Wherever the wave meets a change, a little turns round. Some goes from the small antenna back to
   the plug and out again, and is late by twice the lead: 2 ns. Some goes from the mirror back to the small antenna and
   out again, and is late by twice that way: 1 ns. Each copy carries about a sixtieth of the power, which is an eighth of
@@ -838,10 +866,10 @@ against a limit of 20 % of a step (simulated from the FPGA maker's IBIS models).
 
 | | |
 |---|---|
-| measured, in an FPGA without the card | the settling delay and its gates: 0.71 to 0.73 of the time that the tools give for the slowest chip |
+| measured, in an FPGA without the card | the settling delay and its gates: 0.71 to 0.73 of the time that the tools give for the slowest chip; the FPGA board's own wires: 1.6 ns each way, by their echo |
 | measured, on rev A | 20.4 to 25 ns turnaround; a Costas loop with two lock points; a received edge that takes 11.5 to 15.8 ns to rise |
 | measured, on the lab's two grid dishes | 1.6 ns for one pass; copies 1 and 2 ns late; 19 to 22 dBi, where 24 is printed |
-| simulated or estimated, for this board | everything else above: 9.4 ns typical (about 10.5 with a settling delay), 32 and 36 dB, 2.0 km |
+| simulated or estimated, for this board | everything else above: 11.9 ns typical (about 13 with a settling delay), 32 and 36 dB, 2.0 km |
 | the first things to measure on a built board | the received edge at the comparators; the turnaround, jack to jack; the false-message rate against level |
 
 The sources: [`sim/concept/NOTES.md`](../../sim/concept/NOTES.md) (noise, timing, position),

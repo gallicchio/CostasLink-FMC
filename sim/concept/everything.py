@@ -8,12 +8,12 @@ A made-up board and link, new for each of the boards:
   the chain      the edges and the ringing of the board as laid (model.py)
   the air        one copy of the message, 0.5 to 30 ns late, at any phase (over_the_air.py); the loops set the idle with its copy. Or, where a carrier stands in the copy's place, no made-up copy: the lab's two grid antennas as they
                  were measured (measured_air.py), each board at a carrier of its own within 30 MHz of that one
-  the station    its own transmitter, which idles, and answers 10.5 ns after each message with a message of its own, any of the grid (own_transmitter.py)
+  the station    its own transmitter, which idles, and answers 13 ns after each message with a message of its own, any of the grid (own_transmitter.py)
   the trembling  1.17 degrees rms, new for each message; the link's thermal noise
   the thresholds half way between the received messages, each off by its own error (sim/circuit/baseband_mc.py). settled: the messages held until they rest, as clfmc.py windows does it. taken: the points as they stand
                  when the timer ends, still overshooting; for that the thresholds are swept while messages come in, and judged by the answers. idle: by the drawing
 Then the eight comparators' edges go through settle.v (settled for 1.2 ns, or as the case says) and quiet.v in simulated gates, as in gateware/fastpath/settle_check.py, and what comes out is judged: right is the message's own answer once,
-and nothing else between two idles. Time: from the message's first movement at the comparators' input to the answer at the gates' output; it says how much the answer's moment wanders, not the whole 9.4 ns.
+and nothing else between two idles. Time: from the message's first movement at the comparators' input to the answer at the gates' output; it says how much the answer's moment wanders, not the whole 11.9 ns.
 The last two rows are there to see that the test can fail. Writes everything.json. Simulated, nothing measured."""
 import json
 import math
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(M.ROOT, "gateware", "fastpath"))
 import settle_check as SC                                               # noqa: E402
 
 t, f = M.S["t"], M.S["f"]
-STAGES, ANSWER_AFTER, ANSWER_LASTS = 11, 10.5, 16.0
+STAGES, ANSWER_AFTER, ANSWER_LASTS = 11, 13.0, 16.0
 CASES = [                                                               # grid, metres, dB between TX and RX, MHz between the carriers, the copy in dB, C since the trim, thresholds, the least share that must come out right, the settling delay's stages if not STAGES
     # every fault at the limit that its own study gave it: the isolation of own_transmitter.json with what the own messages' edges add, the copy of over_the_air.py, 10 C since the trim
     ("3x3", 300, 61, 500, -15, 10, "settled", 1.0),

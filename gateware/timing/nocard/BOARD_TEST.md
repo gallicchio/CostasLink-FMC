@@ -1,6 +1,6 @@
 # The test on a bare ZCU102, step by step
 
-What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **Run on 2026-12-26, twice; the results are at the end.** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
+What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **Run on 2026-12-26, twice; the results are at the end. On 2026-12-29 another design on the same board measured how long its own wires to J5 are ([below](#how-long-the-boards-own-wires-to-j5-are-2026-12-29-measured)).** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
 
 The rules for this board: Linux on it stays running. No power switching, no JTAG, no console, no flash, no change to the SD card's boot files. If Linux stops answering: stop, tell the coordinating session, touch nothing more.
 
@@ -130,6 +130,29 @@ Look at the pins: with pull-ups all four read 1 and never 0, with pull-downs 0 a
 
 **In the program since then, simulated only:** `Timing.learned()` and `edge_ps()` (`../sw/timing.py`) place an edge at any ps with the output's own table; `Stamps.less()` takes the inputs' own delays off. Step 8 runs without and with the table, step 11 measures the inputs' delays, step 6 looks once more with
 the other pads at rest, and step 5 records where on the line each place was. `--old FILE` takes an earlier run's numbers along.
+
+## How long the board's own wires to J5 are (2026-12-29, measured)
+
+The quick path's answer crosses the ZCU102 twice, from J5 to the FPGA and back, and the latency sum had only a guess for that: 0.3 ns each way. `gateware/fastpath/wires/` measures it, with nothing plugged in.
+
+**How.** One pin at a time sends an edge and listens to itself. The driver has 112 ohm (AMD's IBIS file) and the wire about 50, so the edge first moves the pin by a third of the swing; the input decides near the half and sees nothing. The wave
+runs to the open end at J5, doubles there, comes back and carries the pin over. When the low before the edge was short, the pin had not come to rest, and the same edge carries it over at once. **The difference between the two is once there and
+back,** and all that the chip adds on the way is the same in both and falls out. A wire without loss is then fitted to thirteen lengths of the low (1.5 to 10 ns, and 64).
+
+| 34 pins of J5: the 16 pairs that carry the comparators and the transmit drive, and LA06 | one way |
+|---|---|
+| from the chip to the open end | 1.59 to 1.63 ns |
+| of it inside the FPGA's package (Vivado) | 0.08 to 0.15 ns |
+| **on the board** | **1.46 to 1.53 ns, mean 1.51** |
+
+- **All alike, so AMD matched the lengths,** package and board together. The FPGA stands 117 mm from J5 (UG1182's photograph with its dimensions); the wires are about twice that long.
+- The first run, in the morning, with the timing test's own design and LA06 only, gave 1.60 to 1.70 ns one way. The two agree.
+- Before anything drove, all 34 pins followed the weak pull-ups and then the weak pull-downs. Then 1.8 V, 2 mA, slow edges, one pin at a time; the memory chip's two address lines, which end on the board, showed no echo, as they should.
+- The run took half a minute, all of it with loading, listening and giving back two minutes. Linux stayed up, the board's own bitstream was loaded again and the board was as it had been found.
+- What it is not: another ZCU102, another temperature, the pins of the detectors and triggers, or J4.
+- **For the rest of 2026-12-29 the session that keeps this board has said yes to volatile runs of this kind** when nobody has claimed it: claim, run, give back, release. After that ask again.
+
+    python3 gateware/fastpath/wires/run_wires.py --help        the steps; --sim 3 18: against a simulated board whose wires are known; fit: the lengths again from the stored numbers
 
 ## Next time on the board
 

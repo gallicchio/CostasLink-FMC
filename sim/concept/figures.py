@@ -50,7 +50,7 @@ def snr():
     fs.refline(ax, 1, "one an hour")
     ax.text(31.9, 1e-6, "3 x 3 grid:\n1 of 8", fontsize=fs.T_BODY, color=fs.INK, ha="right", va="center")
     ax.text(36.2, 1e7, "5 x 5 grid:\n1 of 24", fontsize=fs.T_BODY, color=fs.INK, ha="left", va="center")
-    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 10.5 ns. Right edge: no wait, and 9.4 ns.")
+    fs.footer(fig, "Left edge: the logic waits 1 ns for the signal to settle, and the card answers in 13 ns. Right edge: no wait, and 12.")
     ax.set_xlabel("signal to noise at full transmit power, in 200 MHz (dB)")
     ax.set_ylabel("false messages an hour")
     keep("t1_snr_needed", data)
@@ -96,7 +96,7 @@ def legs():
     add = lambda *n: tuple(sum(L[k[i]][j] for i in n) for j in range(3))  # noqa: E731
     rows = [("Edge to its threshold", REVA[1], add(1)), ("FPGA, pin to pin", REVA[4], add(5)),
             ("Comparator, into the FPGA", (4.1, 4.7), add(2)), ("Drive to the modulator", REVA[5], add(7)),
-            ("RF chains, both ways", (1.6, 1.6), add(0, 8)), ("Copper and connectors", REVA[7], add(3, 4, 6))]
+            ("RF chains, both ways", (1.6, 1.6), add(0, 8)), ("Copper, on both boards", REVA[7], add(3, 4, 6))]
     fig, ax = fs.chart("The last board took 20 to 25 ns; this one should take %.0f" % tot[1],
                        "Receive jack to transmit jack, leg by leg", "estimated", rect=(0.255, 0.155, 0.70, 0.62))
     fs.legend_row(fig, [(fs.ORANGE, "the last board: total measured, most legs modelled", "box"),
@@ -119,7 +119,7 @@ def legs():
     ax.set_xlim(0, 11)
     ax.set_xlabel("ns (bar: typical or middle; black line: the range)")
     keep("t1_latency_legs", dict(rows=data, this_board_total_ns=tot, rev_a_total_measured_ns=[20.4, 25.0]))
-    fs.footer(fig, "Not counted: the settling delay of 1 to 1.6 ns that the finer grid needs. With it, about 10.5 ns. sim/concept/latency.py")
+    fs.footer(fig, "Of this board's copper, %.1f ns are the FPGA board's own wires, measured there. Not counted: a settling delay of 1 to 1.6 ns." % L[k[4]][1])
     fs.save(fig, "t1_latency_legs")
 
 
@@ -128,13 +128,13 @@ def position():
     from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
     d = load("position")
     c_ = 0.299792458                                                      # metres a nanosecond
-    soft, a_lo, a_hi, new = 1720.0, 20.4, 25.0, 10.0                      # nanoseconds: arXiv:2404.09660; rev A's bench; this board with its settling delay
-    assert abs(c_ * soft - 515.6) < 0.2 and abs(c_ * a_hi - 7.49) < 0.01 and abs(c_ * new - 3.0) < 0.003
-    fig, ax = fs.canvas("10 ns of electronics leaves 3 m of doubt, at any distance", "Where could the prover be? The stretch light crosses while the electronics work, drawn to scale.", "computed")
+    soft, a_lo, a_hi, new = 1720.0, 20.4, 25.0, 12.0                      # nanoseconds: arXiv:2404.09660; rev A's bench; this board
+    assert abs(c_ * soft - 515.6) < 0.2 and abs(c_ * a_hi - 7.49) < 0.01 and abs(c_ * new - 3.6) < 0.003
+    fig, ax = fs.canvas("12 ns of electronics leaves 3.6 m of doubt, at any distance", "Where could the prover be? The stretch light crosses while the electronics work, drawn to scale.", "computed")
     x0, x1 = 56.0, 152.0
     xm = (x0 + x1) / 2
     rows = [("a clocked software radio", "1.72 µs (published)", soft, soft, fs.AQUA, "516 m"), ("this card's predecessor", "20 to 25 ns (measured)", a_lo, a_hi, fs.ORANGE, "6 to 7.5 m"),
-            ("this card", "about 10 ns (estimated)", 9.3, new, fs.BLUE, "3 m")]
+            ("this card", "about 12 ns (estimated)", new, new, fs.BLUE, "3.6 m")]
     fs.text(ax, xm, 74.6, "verifiers 1 km apart", size=fs.T_SMALL, weight="bold")
     k = (x1 - x0) / 1000.0
     for (name, sub, lo, hi, col, m), y in zip(rows, (66.5, 57.5, 48.5)):

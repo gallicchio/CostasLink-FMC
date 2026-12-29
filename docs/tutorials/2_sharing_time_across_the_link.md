@@ -16,7 +16,7 @@ or **measured**. What is measured
 was measured in a bare FPGA: the time stamper of section 8, and the picture of a wire in section 10.
 
 All slides in order: [the gallery](README.md). Before this:
-[Tutorial 1, a radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md). After:
+[Tutorial 1, a radio that answers in twelve nanoseconds](1_a_radio_that_answers_in_twelve_nanoseconds.md). After:
 [Tutorial 3, from concept to copper](3_from_concept_to_copper.md).
 
 ---
@@ -348,7 +348,7 @@ that is moved in small steps.
 
 The waveform in the animation is real. It comes from an FPGA that measured itself while it tried out the settling
 delay of
-[Tutorial 1, section 9](1_a_radio_that_answers_in_ten_nanoseconds.md#9-the-pattern-of-comparators-is-the-message).
+[Tutorial 1, section 9](1_a_radio_that_answers_in_twelve_nanoseconds.md#9-the-pattern-of-comparators-is-the-message).
 
 ### 11. Taking turns costs one flight time per turn
 

@@ -18,7 +18,7 @@ import os
 C = 299792458.0
 L_KM = [0.3, 1.0, 3.0, 10.0]
 CASES = {
-    "this board": dict(ns=[10.0, 10.0], evidence="estimated"),
+    "this board": dict(ns=[12.0, 12.0], evidence="estimated"),
     "rev A": dict(ns=[20.4, 25.0], evidence="measured (README.md)"),
     "a software radio in an FPGA": dict(ns=[1720.0, 1720.0], evidence="published measurement: OpenAirLink on a USRP X310, "
                                         "arXiv:2404.09660 figure 4"),

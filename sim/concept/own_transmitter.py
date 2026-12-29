@@ -5,7 +5,7 @@ filter cost in time?
     OMP_NUM_THREADS=1 ~/.local/micromamba/envs/em/bin/python sim/concept/own_transmitter.py          (half a minute)
 
 docs/DESIGN_NOTES.md 19.3 asks for 98 dB between TX and RX, the transmitter's carrier under the receiver's noise, and leaves 40 to 60 of them to a channel filter outside the card.
-Nobody had asked what such a filter does to the edge: it sits in the answer's path, in front of RX, and the card's 9.4 ns do not contain it (found 2026-12-29).
+Nobody had asked what such a filter does to the edge: it sits in the answer's path, in front of RX, and the card's 11.9 ns do not contain it (found 2026-12-29).
 
 Five questions, each computed:
   1 the beat   the own carrier comes out of the demodulator as a tone at the carriers' difference. The arm takes some of it off (sim/baseband.py). What is left may take the part of the half

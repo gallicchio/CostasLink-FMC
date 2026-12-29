@@ -24,7 +24,7 @@ deviation is written back into it.
 >   along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
 > - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
-> - **The turnaround** is estimated at 9.4 ns (7.1 to 13.1) with the plain decision table and at about 10.5 ns with a settle
+> - **The turnaround** is estimated at 11.9 ns (9.9 to 15.1) with the plain decision table and at about 13 ns with a settle
 >   strobe of 1 ns (`docs/research/LATENCY_ESTIMATE.md`). Requirement 10 asks for 15 ns.
 
 Where a number comes from: **measured** (rev A's `bringup/REVB.md` row or `BRINGUP_LOG.md` entry, in
@@ -358,9 +358,9 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 7 | the loop | one lock point; locked within 0.1 s of a carrier appearing; no false lock in 1,000 trials | two points; false locks; 2 to 3 s by software |
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |
-| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 9.4; about 10.5 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
-| 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 9 to 12, by the output driver) | no outputs |
-| 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 5 to 6) | no inputs |
+| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 11.9; about 13 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
+| 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 10 to 14, by the output driver: the ZCU102's own wires take 3 of them, measured 2026-12-29) | no outputs |
+| 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 9: the same 3 ns) | no inputs |
 | 13 | time stamp of any edge | 50 ps rms or better | 1.25 ns samples |
 | 14 | trigger at the far end of 20 m of foam coax into 50 ohm | 3 V or more, edge under 4 ns, no pulse at power-up | |
 | 15 | unattended, with every trim automatic | -20 to +60 C | trimmed at one temperature |

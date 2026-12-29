@@ -1,6 +1,6 @@
 # The pictures, in the order of a talk
 
-Fifty-four animations and forty-two slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
+Fifty-five animations and forty-two slides in three walk-throughs. An animation (marked ▶) teaches one idea in 19 to
 60 seconds and loops; it is an MP4 (1920 x 1080) for a slide, a GIF that plays by itself on a web page, and a PNG
 still. A slide is a PNG (2560 x 1440) and an SVG for print. All are 16:9, with nothing smaller than 14 pt on a full
 slide. The tag at a picture's top right says what it is: **concept** (a drawing of an idea), **design**,
@@ -12,7 +12,7 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 
 | the tutorial | the pictures' scripts |
 |---|---|
-| [1. A radio that answers in ten nanoseconds](1_a_radio_that_answers_in_ten_nanoseconds.md) | [`anims.py`](anims.py), [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/concept/figures.py`](../../sim/concept/figures.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
+| [1. A radio that answers in twelve nanoseconds](1_a_radio_that_answers_in_twelve_nanoseconds.md) | [`anims.py`](anims.py), [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/concept/figures.py`](../../sim/concept/figures.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
 | [2. Sharing time across the link](2_sharing_time_across_the_link.md) | [`anims.py`](anims.py), [`figs_method.py`](figs_method.py), [`figs_board.py`](figs_board.py), [`sim/twtt/revc/figures.py`](../../sim/twtt/revc/figures.py) |
 | [3. From concept to copper](3_from_concept_to_copper.md) | [`figs_board.py`](figs_board.py), [`sim/circuit/figures.py`](../../sim/circuit/figures.py) |
 
@@ -25,14 +25,14 @@ Every picture is drawn by a script from the numbers in this repository, in one s
 
 ## Three short routes
 
-Thirteen to twenty pictures each. The films alone run for six to eleven minutes; with talk, plan twenty to thirty, and leave out what your
+Thirteen to twenty-one pictures each. The films alone run for six to twelve minutes; with talk, plan twenty to thirty, and leave out what your
 listeners know. The links go to the films; the words are what each is there to say.
 
 **To show one from a laptop:** clone this repository and open `docs/tutorials/talk.html` in a browser. It plays these three routes, or a whole
 tutorial, one picture at a time and full screen, with the arrow keys or a presenter's remote; `N` shows the words. It needs no network.
 For afterwards: [questions a listener may ask](questions.md), answered in a few lines each.
 
-**For people who work with quantum optics: why and how a radio answers in ten nanoseconds**
+**For people who work with quantum optics: why and how a radio answers in twelve nanoseconds**
 
 | show | to say |
 |---|---|
@@ -51,8 +51,9 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [The same message, twice](anim/echo.mp4) | What the air adds: a copy by a longer way looks like a new message. Silence after each answer cures it. |
 | [A dish has an echo of its own](anim/inside.mp4) | Two real dishes, measured: 1.6 ns to get through one, and a small part of the wave goes some of the way twice. |
 | [How to hear a whisper while you shout](anim/shout.mp4) | How a station listens beside its own transmitter, and why a filter always costs time. |
-| [Nine nanoseconds, leg by leg](anim/turnaround.mp4) | Where the time goes. The FPGA's one table is the longest leg. |
-| [The last board against this one](img/t1_latency_legs.png) | What was changed to get from 20 to 25 ns down to about 9. |
+| [A wire hears its own echo](anim/wireecho.mp4) | A leg that nobody had written down, measured with nothing but the chip at its end: 3 ns, there and back. |
+| [Twelve nanoseconds, leg by leg](anim/turnaround.mp4) | Where the time goes. The FPGA's one table is the longest leg; the wires on both boards together are longer. |
+| [The last board against this one](img/t1_latency_legs.png) | What was changed to get from 20 to 25 ns down to about 12. |
 
 **For radio astronomers: two stations, one time**
 
@@ -82,6 +83,7 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [Real parts bend the grid](anim/bent.mp4) | Leak, lean, squeeze and tremble: what the parts take before any noise arrives, and what gives it back. |
 | [The first amplifier decides](anim/firstamp.mp4) | Why the first part after the antenna is the one to spend money on. |
 | [When is a wire a line?](anim/wireline.mp4) | When the edge is shorter than the time there and back, a wire is a road for a wave. |
+| [A wire hears its own echo](anim/wireecho.mp4) | How long is a wire that no probe can reach? Drive one end and wait. |
 | [Why every fast trace is 50 ohm](anim/line.mp4) | A trace is a road for a wave, and every change of width sends some of it back. |
 | [A pad is wider than its trace](anim/relief.mp4) | The cure for a pad: a window in the ground under it. |
 | [One reflection can cancel another](anim/cancel.mp4) | A match: a second echo, as tall and half a cycle late, makes the first one vanish. The antenna jack's went from 10 % to 2 %. |
@@ -97,16 +99,16 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [A slow clock that sees a fast edge](anim/sampler.mp4) | How the FPGA drew that picture of itself, with a clock of 4 ns. |
 | [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2045 boards broken on purpose. |
 
-## 1. A radio that answers in ten nanoseconds
+## 1. A radio that answers in twelve nanoseconds
 
-[The tutorial](1_a_radio_that_answers_in_ten_nanoseconds.md)
+[The tutorial](1_a_radio_that_answers_in_twelve_nanoseconds.md)
 
 **Why answer fast**
 
 | | |
 |---|---|
 | 1. ▶ Proving where you are: a race against light<br>[![Proving where you are: a race against light](anim/race.png)](anim/race.gif)<br>[MP4](anim/race.mp4) · [GIF](anim/race.gif) · [still](anim/race.png) | 2. Position verification is a race against light<br>[![Position verification is a race against light](img/t1_01_race.png)](img/t1_01_race.png)<br>[PNG](img/t1_01_race.png) · [SVG](img/t1_01_race.svg) |
-| 3. Ten nanoseconds of electronics leaves 3 m of doubt, at any distance<br>[![Ten nanoseconds of electronics leaves 3 m of doubt, at any distance](img/t1_position_slack.png)](img/t1_position_slack.png)<br>[PNG](img/t1_position_slack.png) · [SVG](img/t1_position_slack.svg) | 4. ▶ The quantum version: one challenge is a photon<br>[![The quantum version: one challenge is a photon](anim/qpv.png)](anim/qpv.gif)<br>[MP4](anim/qpv.mp4) · [GIF](anim/qpv.gif) · [still](anim/qpv.png) |
+| 3. Twelve nanoseconds of electronics leaves 3.6 m of doubt, at any distance<br>[![Twelve nanoseconds of electronics leaves 3.6 m of doubt, at any distance](img/t1_position_slack.png)](img/t1_position_slack.png)<br>[PNG](img/t1_position_slack.png) · [SVG](img/t1_position_slack.svg) | 4. ▶ The quantum version: one challenge is a photon<br>[![The quantum version: one challenge is a photon](anim/qpv.png)](anim/qpv.gif)<br>[MP4](anim/qpv.mp4) · [GIF](anim/qpv.gif) · [still](anim/qpv.png) |
 | 5. ▶ Two impostors can cheat a race, but not copy a photon<br>[![Two impostors can cheat a race, but not copy a photon](anim/impostors.png)](anim/impostors.gif)<br>[MP4](anim/impostors.mp4) · [GIF](anim/impostors.gif) · [still](anim/impostors.png) | 6. The radio is two short legs of the prover's loop<br>[![The radio is two short legs of the prover's loop](img/t1_02_station.png)](img/t1_02_station.png)<br>[PNG](img/t1_02_station.png) · [SVG](img/t1_02_station.svg) |
 
 **How a radio carries a message**
@@ -128,23 +130,23 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | 21. On the way out each threshold is crossed once, at 4.4 ns<br>[![On the way out each threshold is crossed once, at 4.4 ns](img/t1_eye.png)](img/t1_eye.png)<br>[PNG](img/t1_eye.png) · [SVG](img/t1_eye.svg) | 22. ▶ When the pattern on the way looks like a message<br>[![When the pattern on the way looks like a message](anim/settle.png)](anim/settle.gif)<br>[MP4](anim/settle.mp4) · [GIF](anim/settle.gif) · [still](anim/settle.png) |
 | 23. The wait keeps the wrong answer in<br>[![The wait keeps the wrong answer in](img/t1_10_chip.png)](img/t1_10_chip.png)<br>[PNG](img/t1_10_chip.png) · [SVG](img/t1_10_chip.svg) | 24. ▶ A sampler waits for its clock; a comparator does not<br>[![A sampler waits for its clock; a comparator does not](anim/clockless.png)](anim/clockless.gif)<br>[MP4](anim/clockless.mp4) · [GIF](anim/clockless.gif) · [still](anim/clockless.png) |
 | 25. No clock in the answer's path<br>[![No clock in the answer's path](img/t1_03_clockless.png)](img/t1_03_clockless.png)<br>[PNG](img/t1_03_clockless.png) · [SVG](img/t1_03_clockless.svg) | 26. ▶ Inside the FPGA: a table, not a program<br>[![Inside the FPGA: a table, not a program](anim/table.png)](anim/table.gif)<br>[MP4](anim/table.mp4) · [GIF](anim/table.gif) · [still](anim/table.png) |
-| 27. A chain of gates is a clock-free timer<br>[![A chain of gates is a clock-free timer](img/t1_11_gates.png)](img/t1_11_gates.png)<br>[PNG](img/t1_11_gates.png) · [SVG](img/t1_11_gates.svg) |  |
+| 27. ▶ A wire hears its own echo<br>[![A wire hears its own echo](anim/wireecho.png)](anim/wireecho.gif)<br>[MP4](anim/wireecho.mp4) · [GIF](anim/wireecho.gif) · [still](anim/wireecho.png) | 28. A chain of gates is a clock-free timer<br>[![A chain of gates is a clock-free timer](img/t1_11_gates.png)](img/t1_11_gates.png)<br>[PNG](img/t1_11_gates.png) · [SVG](img/t1_11_gates.svg) |
 
 **This board**
 
 | | |
 |---|---|
-| 28. ▶ One message through the card: wave, bits, wave<br>[![One message through the card: wave, bits, wave](anim/through.png)](anim/through.gif)<br>[MP4](anim/through.mp4) · [GIF](anim/through.gif) · [still](anim/through.png) | 29. ▶ Nine nanoseconds, leg by leg<br>[![Nine nanoseconds, leg by leg](anim/turnaround.png)](anim/turnaround.gif)<br>[MP4](anim/turnaround.mp4) · [GIF](anim/turnaround.gif) · [still](anim/turnaround.png) |
-| 30. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) | 31. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) |
-| 32. 1.8 ns of the answer is copper, laid before all else<br>[![1.8 ns of the answer is copper, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 33. The last board took 20 to 25 ns; this one should take 9<br>[![The last board took 20 to 25 ns; this one should take 9](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
-| 34. ▶ Decibels: count the zeros<br>[![Decibels: count the zeros](anim/decibel.png)](anim/decibel.gif)<br>[MP4](anim/decibel.mp4) · [GIF](anim/decibel.gif) · [still](anim/decibel.png) | 35. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) |
-| 36. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) | 37. ▶ How many photons is that?<br>[![How many photons is that?](anim/photons.png)](anim/photons.gif)<br>[MP4](anim/photons.mp4) · [GIF](anim/photons.gif) · [still](anim/photons.png) |
-| 38. ▶ Real parts bend the grid<br>[![Real parts bend the grid](anim/bent.png)](anim/bent.gif)<br>[MP4](anim/bent.mp4) · [GIF](anim/bent.gif) · [still](anim/bent.png) | 39. ▶ Follow the power: 100 mW leaves, 40 nW is plenty<br>[![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) |
-| 40. Two small dishes carry the 3 x 3 grid for 1 to 2 km<br>[![Two small dishes carry the 3 x 3 grid for 1 to 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) | 41. ▶ The same message, twice<br>[![The same message, twice](anim/echo.png)](anim/echo.gif)<br>[MP4](anim/echo.mp4) · [GIF](anim/echo.gif) · [still](anim/echo.png) |
-| 42. ▶ A dish has an echo of its own<br>[![A dish has an echo of its own](anim/inside.png)](anim/inside.gif)<br>[MP4](anim/inside.mp4) · [GIF](anim/inside.gif) · [still](anim/inside.png) | 43. ▶ A quick edge is made of many tones<br>[![A quick edge is made of many tones](anim/tones.png)](anim/tones.gif)<br>[MP4](anim/tones.mp4) · [GIF](anim/tones.gif) · [still](anim/tones.png) |
-| 44. ▶ The price of speed: an open window<br>[![The price of speed: an open window](anim/window.png)](anim/window.gif)<br>[MP4](anim/window.mp4) · [GIF](anim/window.gif) · [still](anim/window.png) | 45. ▶ How to hear a whisper while you shout<br>[![How to hear a whisper while you shout](anim/shout.png)](anim/shout.gif)<br>[MP4](anim/shout.mp4) · [GIF](anim/shout.gif) · [still](anim/shout.png) |
-| 46. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 47. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
-| 48. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |  |
+| 29. ▶ One message through the card: wave, bits, wave<br>[![One message through the card: wave, bits, wave](anim/through.png)](anim/through.gif)<br>[MP4](anim/through.mp4) · [GIF](anim/through.gif) · [still](anim/through.png) | 30. ▶ Twelve nanoseconds, leg by leg<br>[![Twelve nanoseconds, leg by leg](anim/turnaround.png)](anim/turnaround.gif)<br>[MP4](anim/turnaround.mp4) · [GIF](anim/turnaround.gif) · [still](anim/turnaround.png) |
+| 31. Every fast signal goes straight to the FPGA's pins<br>[![Every fast signal goes straight to the FPGA's pins](img/t1_05_card.png)](img/t1_05_card.png)<br>[PNG](img/t1_05_card.png) · [SVG](img/t1_05_card.svg) | 32. The signal crosses the board once each way<br>[![The signal crosses the board once each way](img/t1_07_board.png)](img/t1_07_board.png)<br>[PNG](img/t1_07_board.png) · [SVG](img/t1_07_board.svg) |
+| 33. This card's share of the copper: 1.8 ns, laid before all else<br>[![This card's share of the copper: 1.8 ns, laid before all else](img/t1_09_copper.png)](img/t1_09_copper.png)<br>[PNG](img/t1_09_copper.png) · [SVG](img/t1_09_copper.svg) | 34. The last board took 20 to 25 ns; this one should take 12<br>[![The last board took 20 to 25 ns; this one should take 12](img/t1_latency_legs.png)](img/t1_latency_legs.png)<br>[PNG](img/t1_latency_legs.png) · [SVG](img/t1_latency_legs.svg) |
+| 35. ▶ Decibels: count the zeros<br>[![Decibels: count the zeros](anim/decibel.png)](anim/decibel.gif)<br>[MP4](anim/decibel.mp4) · [GIF](anim/decibel.gif) · [still](anim/decibel.png) | 36. ▶ Why 32 dB: a peak of noise is a false message<br>[![Why 32 dB: a peak of noise is a false message](anim/noise.png)](anim/noise.gif)<br>[MP4](anim/noise.mp4) · [GIF](anim/noise.gif) · [still](anim/noise.png) |
+| 37. The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB<br>[![The noise allows 1 of 8 from 32 dB, 1 of 24 from 36 dB](img/t1_snr_needed.png)](img/t1_snr_needed.png)<br>[PNG](img/t1_snr_needed.png) · [SVG](img/t1_snr_needed.svg) | 38. ▶ How many photons is that?<br>[![How many photons is that?](anim/photons.png)](anim/photons.gif)<br>[MP4](anim/photons.mp4) · [GIF](anim/photons.gif) · [still](anim/photons.png) |
+| 39. ▶ Real parts bend the grid<br>[![Real parts bend the grid](anim/bent.png)](anim/bent.gif)<br>[MP4](anim/bent.mp4) · [GIF](anim/bent.gif) · [still](anim/bent.png) | 40. ▶ Follow the power: 100 mW leaves, 40 nW is plenty<br>[![Follow the power: 100 mW leaves, 40 nW is plenty](anim/budget.png)](anim/budget.gif)<br>[MP4](anim/budget.mp4) · [GIF](anim/budget.gif) · [still](anim/budget.png) |
+| 41. Two small dishes carry the 3 x 3 grid for 1 to 2 km<br>[![Two small dishes carry the 3 x 3 grid for 1 to 2 km](img/t1_08_range.png)](img/t1_08_range.png)<br>[PNG](img/t1_08_range.png) · [SVG](img/t1_08_range.svg) | 42. ▶ The same message, twice<br>[![The same message, twice](anim/echo.png)](anim/echo.gif)<br>[MP4](anim/echo.mp4) · [GIF](anim/echo.gif) · [still](anim/echo.png) |
+| 43. ▶ A dish has an echo of its own<br>[![A dish has an echo of its own](anim/inside.png)](anim/inside.gif)<br>[MP4](anim/inside.mp4) · [GIF](anim/inside.gif) · [still](anim/inside.png) | 44. ▶ A quick edge is made of many tones<br>[![A quick edge is made of many tones](anim/tones.png)](anim/tones.gif)<br>[MP4](anim/tones.mp4) · [GIF](anim/tones.gif) · [still](anim/tones.png) |
+| 45. ▶ The price of speed: an open window<br>[![The price of speed: an open window](anim/window.png)](anim/window.gif)<br>[MP4](anim/window.mp4) · [GIF](anim/window.gif) · [still](anim/window.png) | 46. ▶ How to hear a whisper while you shout<br>[![How to hear a whisper while you shout](anim/shout.png)](anim/shout.gif)<br>[MP4](anim/shout.mp4) · [GIF](anim/shout.gif) · [still](anim/shout.png) |
+| 47. Decided in 4.2 to 4.8 ns, noise and all<br>[![Decided in 4.2 to 4.8 ns, noise and all](img/t1_decision_time.png)](img/t1_decision_time.png)<br>[PNG](img/t1_decision_time.png) · [SVG](img/t1_decision_time.svg) | 48. Every window must be set by its own comparator<br>[![Every window must be set by its own comparator](img/t1_window_tolerance.png)](img/t1_window_tolerance.png)<br>[PNG](img/t1_window_tolerance.png) · [SVG](img/t1_window_tolerance.svg) |
+| 49. The five transmit levels land within 4 % of a step<br>[![The five transmit levels land within 4 % of a step](img/t1_tx_levels.png)](img/t1_tx_levels.png)<br>[PNG](img/t1_tx_levels.png) · [SVG](img/t1_tx_levels.svg) |  |
 
 ## 2. Sharing time across the link
 

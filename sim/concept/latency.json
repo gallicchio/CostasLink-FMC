@@ -1,5 +1,5 @@
 {
- "what": "sim/concept/latency.py: simulated with the chain model; only the FPGA's scaling is measured (gateware/fastpath/chip, a bare ZU9EG)",
+ "what": "sim/concept/latency.py: simulated with the chain model; measured: the FPGA's scaling (gateware/fastpath/chip) and the carrier's traces (gateware/fastpath/wires), on a bare ZCU102",
  "copper_ns": {
   "rx": 0.801,
   "cmp": 0.122,
@@ -114,10 +114,10 @@
   ],
   [
    "connector and the carrier's traces, in and out",
-   0.2,
-   0.6,
-   1.2,
-   "a guess: in no document in full"
+   3.0,
+   3.1,
+   3.2,
+   "measured on a ZCU102 by the pins' own echo (gateware/fastpath/wires): 1.46 to 1.53 ns each way; 0.05 for the connector's other half, from its maker"
   ],
   [
    "FPGA, pin to pin",
@@ -149,12 +149,12 @@
   ]
  ],
  "total_ns": [
-  7.1,
-  9.4,
-  13.1
+  9.9,
+  11.9,
+  15.1
  ],
  "document_row_sum_ns": [
-  8.73,
-  9.13
+  11.63,
+  12.03
  ]
 }

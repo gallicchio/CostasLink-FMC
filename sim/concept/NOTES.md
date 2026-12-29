@@ -47,7 +47,7 @@ within 5 % from 1e6 to 3e8 events a second (3864 counted at the lowest). The one
 Gaussian tail: spurs and bursts are not in it. Echoes and interference: section 5.
 
 **Decision rule.** The documents have two and leave the choice open:
-* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 9.4 ns are for this one.
+* *plain*: `gateware/fastpath/fastpath.v`, a table that follows the comparators. The 11.9 ns are for this one.
 * *strobe*: PLAN.md section 5 and `NEXT_BOARD_PLAN.md` 4.3: the first comparator starts a delay of "a nanosecond or two",
   then the table is let through. FASTPATH_TIMING.md ("Not done") says its delay comes on top. Its value is set nowhere.
 
@@ -89,17 +89,19 @@ the message does, which only the Monte Carlo has.
 | edge to its threshold | 1.03 | 1.14 | 2.20 | simulated (`sim/baseband.py`): ADL5380 390 MHz (sheet), THS4541 as a loop fitted to its sheet, 0.5 pF across its 402 ohm, 22 ohm into the comparators' copper; low: without the 0.5 pF; high: twice as slow | about 1 |
 | comparator | 0.21 | 0.23 | 0.25 | TLV3801 sheet 6.5, figure 6-15 | 0.23 |
 | copper to the connector | 0.92 | 0.92 | 0.92 | `hardware/checks/fastpath_lengths.json` | in 1.7 |
-| connector and carrier's traces, both ways | 0.2 | 0.6 | 1.2 | **guess** | 0.3 one way, none on the other |
+| connector and carrier's traces, both ways | 3.0 | 3.1 | 3.2 | **measured** on a ZCU102 by its own echo (`gateware/fastpath/wires`): 1.46 to 1.53 ns of board each way, all 32 legs of the quick path alike to 0.04; about 0.05 for the connector's other half (its maker's report) | 0.3 one way, none on the other |
 | FPGA | 1.7 | 3.2 | 4.6 | Vivado fast corner; its slow corner times 0.72, **measured on a ZU9EG**; slow corner | 3.0 to 3.4 |
 | copper to the modulator | 0.93 | 0.93 | 0.93 | as above | in 1.7 |
 | drive and modulator baseband | 0.36 | 0.36 | 0.51 | simulated (`sim/baseband.py`): the drive's lines and 71 ohm into the modulator's pin, 3.9 pF; ADL5375 750 MHz (sheet) | 0.3 |
 | transmit RF | 0.9 | 1.10 | 1.2 | simulated, as receive | 0.9 |
-| **total** | **7.1** | **9.4** | **13.1** | | **9.4, 10.5 with a strobe** |
+| **total** | **9.9** | **11.9** | **15.1** | | **11.9, about 13 with a strobe** |
 
+* **It was 9.4 ns (7.1 to 13.1) until the carrier's traces were measured on 2026-12-29.** Their row was a guess, 0.6 ns both ways, and is 3.1: the ZCU102's FPGA stands 117 mm from its connector J5, and the
+  board's wires between them are laid 1.5 ns long, all alike. The 2.5 ns are the FPGA board's, not the card's: no change on the card wins them back, and a carrier with its connector beside the FPGA would.
 * **It was 9.3 ns until the antenna jacks were matched on 2026-12-29** (C1350, C1300, L811: 0.05 ns, 9.32 to 9.37). **It was 8.9 ns until the FPGA was measured on 2026-12-29, and 8.6 ns (6.7 to 12.3) until the evening of 2026-12-28.** The plain poles left out the amplifier's own input capacitance, the 71 ohm in front of the
   modulator's pin and the comparators' copper: 0.31 ns. The 0.5 pF that halves the overshoot costs 0.10 ns. The RF legs came out 0.04 ns shorter.
-* **The whole in the time domain:** 8.4 to 8.9 ns with the decision logic taken as a constant 3.0 to 3.4 ns; the guess for connector and carrier
-  brings it to 9.0 to 9.5. A 1 ns strobe: about 10.5. A 5 x 5 grid: up to 0.3 more, and a strobe of 1 ns or more from the first comparator.
+* **The whole in the time domain:** 8.4 to 8.9 ns with the decision logic taken as a constant 3.0 to 3.4 ns; the connector and the carrier's traces
+  (3.1 ns, measured) bring it to 11.5 to 12.0. A 1 ns strobe: about 13. A 5 x 5 grid: up to 0.3 more, and a strobe of 1 ns or more from the first comparator.
 * **FPGA.** FASTPATH_TIMING.md's corners are 1.7 to 4.4 ns on the ZCU102's J5 and 1.8 to 4.6 on its J4. A ZU9EG on a ZCU102, at about 30 C and with no card, took
   0.73 of the slow corner for a gate and 0.71 for wires and for a pin out and in (`gateware/fastpath/chip/`, 2026-12-29): 3.0 to 3.4 ns. That is one chip. Until then
   the ratio was rev A's 0.6 to 0.67, from another family, and the leg 2.6 to 3.0.
@@ -107,7 +109,8 @@ the message does, which only the Monte Carlo has.
   past the threshold on one leg. Not a concern. No maximum delay is given in the sheet.
 * **Edge.** 1.08 ns, 10 to 90 %, at the comparators (simulated), against the required 4 ns; 2.2 ns with every stray capacitance five times what it is taken to be.
   THS4541's slew limit (1500 V/us) is about twice what the 5 x 5's two-step move asks.
-* **Weakest assumption:** the carrier's traces, then the edge, then the spread between chips (the FPGA's corners are -1.5, +1.4 ns from the measured one). Rev A's edge was 4 to 7 ns slower than its model;
+* **Weakest assumption:** the edge, then the spread between chips (the FPGA's corners are -1.5, +1.4 ns from the measured one). Until 2026-12-29 it was the carrier's traces.
+  Rev A's edge was 4 to 7 ns slower than its model;
   section 4 gives the reason, and this board has nothing like it. It is computed and not measured, so the edge is still the first thing to measure.
 * Not modelled: the RF delay inside the ADL5380 and ADL5375 (no sheet gives it), compression.
 
@@ -122,7 +125,7 @@ the figure shows the whole region. A published experiment uses the same relation
 
 | turnaround | region | of 0.3 km | 1 km | 3 km | 10 km |
 |---|---|---|---|---|---|
-| 10 ns, this board (est) | 3.0 m | 1.0 % | 0.30 % | 0.10 % | 0.03 % |
+| 12 ns, this board (est) | 3.6 m | 1.2 % | 0.36 % | 0.12 % | 0.04 % |
 | 20.4 to 25 ns, rev A (measured) | 6.1 to 7.5 m | 2.0 to 2.5 % | 0.6 to 0.75 % | 0.20 to 0.25 % | 0.06 to 0.07 % |
 | 1.72 us, a channel emulator in a USRP X310's FPGA (published, measured) | 516 m | all | 52 % | 17 % | 5 % |
 
@@ -257,7 +260,7 @@ All of them together, on 4000 made-up boards. "Left" is what remains of the half
 
 In the position experiment every carrier is on all the time, so the prover's own +20 dBm stands beside a wave of -44 dBm. The carriers are 500 MHz apart or more. `docs/DESIGN_NOTES.md`
 19.3 asked for 98 dB between the two jacks, 40 to 60 of them from a channel filter outside the card. **Nobody had asked what that filter does to the time: it stands in the answer's path, and
-the 9.4 ns do not contain it.**
+the 11.9 ns do not contain it.**
 
 **98 dB is more than the decision needs.** It puts the own carrier under the receiver's noise. The own carrier comes out as a tone at the difference of the two, the arm takes 9 dB off it at 500 MHz, 17 at 700, 23 at 900,
 and it may use what the link has in reserve beyond the 6 dB held back:
@@ -287,7 +290,7 @@ the own carrier (+20 dBm less 55) squeezes the wanted signal by less than 2 %. S
 | 40 dB | +2.8 | +2.1 | +1.6 |
 | 50 dB | +3.6 | +2.7 | +2.2 |
 
-* **Two cross-polarized dishes of 50 dB, 1 km, 3 x 3, 500 MHz apart: a filter of 25 dB, and the turnaround is 11.2 ns, not 9.4.** With 900 MHz between the carriers a filter of 10 dB does, and it is 10.0. With 60 dB between the dishes and
+* **Two cross-polarized dishes of 50 dB, 1 km, 3 x 3, 500 MHz apart: a filter of 25 dB, and the turnaround is 13.7 ns, not 11.9.** With 900 MHz between the carriers a filter of 10 dB does, and it is 12.5. With 60 dB between the dishes and
   900 MHz, no filter is needed. So put the carriers as far apart as the chains allow (4.9 to 6.0 GHz) and buy isolation in the antennas: there it costs no time.
 * **No filter in front of RX helps against the transmitter's own noise**, which falls on the receiver's channel: about -128 dBm/Hz at the TX jack (the modulator's -153 from its sheet, taken to be the same 500 MHz away as at 20 MHz, and 23.5 dB of gain).
   It equals the receiver's noise when the antennas give 44 dB, and costs 1 dB of signal to noise at 50 dB. **So the antennas must give 50 dB by themselves**, or a second filter goes behind TX and costs its time too.
@@ -330,7 +333,7 @@ another way, the station's own transmitter answering meanwhile, trembling oscill
 
 | grid | distance | TX to RX | the copy | since the trim | thresholds set on | wrong | answered twice |
 |---|---|---|---|---|---|---|---|
-| 3 x 3 | 300 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 0 of 7200 | 24 |
+| 3 x 3 | 300 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 0 of 7200 | 20 |
 | 3 x 3 | 1000 m | 76 dB at 500 MHz | -15 dB | 10 C | settled | 0 of 7200 | none |
 | 3 x 3 | 1000 m | 65 dB at 900 MHz | -15 dB | 10 C | settled | 0 of 7200 | none |
 | 5 x 5 | 300 m | 56 dB at 900 MHz | -22 dB | 10 C | settled | 3 of 7200 | none |
@@ -345,10 +348,11 @@ another way, the station's own transmitter answering meanwhile, trembling oscill
 | 5 x 5 | 1000 m | 88 dB at 500 MHz | measured antennas, 5.75 GHz | 10 C | taken | 154 of 7200 | none |
 | 5 x 5, settled for 1.65 ns | 1000 m | 88 dB at 500 MHz | measured antennas, 5.25 GHz | 10 C | taken | 0 of 7200 | none |
 | 5 x 5, settled for 1.65 ns | 1000 m | 88 dB at 500 MHz | measured antennas, 5.75 GHz | 10 C | taken | 15 of 7200 | none |
-| 3 x 3 | 1000 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 4990 of 7200 | 5891 |
+| 3 x 3 | 1000 m | 61 dB at 500 MHz | -15 dB | 10 C | settled | 4960 of 7200 | 5808 |
 | 5 x 5 | 1000 m | 77 dB at 900 MHz | -12 dB | 20 C | idle | 2119 of 7200 | none |
 
-"Settled": on messages held until they rest, as the bring-up program does it. "Taken": on the points as they stand when the timer ends. "Idle": by the drawing. The last two rows lie beyond the limits, to show that the test can fail.
+"Settled": on messages held until they rest, as the bring-up program does it. "Taken": on the points as they stand when the timer ends. "Idle": by the drawing. The last two rows lie beyond the limits, to show that the test can fail. Run again on 2026-12-29 with the station's own answer 13 ns after the message in place
+of 10.5 (section 2): only the two rows with double answers moved, and by little.
 
 * **With every fault at the limit that its own section gives it, the 3 x 3 grid makes no mistake, and the 5 x 5 about one in 2000.** With 3 dB more between TX and RX and a copy 2 dB weaker the double answers go as well.
   A protocol that catches a cheat by 15 wrong answers in 100 does not notice one in 2000.
@@ -372,6 +376,6 @@ Until here the antennas were ideal: 24 dBi each, with no memory. Rev A's two gri
   antennas the 3 x 3 grid could do without the cures at 5.25 and 5.75 GHz, and the 5 x 5 could not. Another carrier or another antenna moves it: use both always.
 * **With all the faults of section 9 as well,** the 3 x 3 grid still answers 14 400 messages of 14 400 right. The 5 x 5 grid errs in 2 of 100 at 5.75 GHz with a settling time of 1.2 ns, and in 2 of 1000 with 1.65 ns: with such antennas set `settle.v` to 14 stages, not 11.
 * **A wave spends 1.6 ns in each of them:** 1.07 ns in the lead from the plug to the feed and 0.51 ns between feed and mirror (15 cm), read from the reflections at the plug, four readings within 0.04 ns. The prover receives through one and answers through one:
-  **3.2 ns on top of the card's 9.4,** before any cable. An antenna whose feed is its plug (a horn, or a coax-fed panel) saves most of that.
+  **3.2 ns on top of the card's 11.9,** before any cable. An antenna whose feed is its plug (a horn, or a coax-fed panel) saves most of that.
 * **They return 12 to 16 dB into their cables** in the two bands (10.4 at the worst frequency). `cable_echo.py` had guessed 14.
 
