@@ -1,198 +1,274 @@
 # CostasLink-FMC
 
-Low Latency (9 to 10 ns) 5-6 GHz few-kilometer Radio Link for Quantum Position Verification. Your two 1-meter SMA cables going in and out? They add more latency than this board's RF-FPGA-RF round trip!
-
-**One low-latency 5–6 GHz radio link on an FMC card, with seven fast inputs for photon detectors and six fast outputs
-for Pockels-cell triggers**,
-for quantum position verification. It is designed to answer a message in about 9 to 10 ns, receive jack to transmit
-jack: the delay of 1.8 to 2.0 m of RG58 cable.
+**A 5 to 6 GHz radio link that answers a message in 9 to 10 ns, on an FMC card, for quantum position verification.**
+Two 1 m cables add more delay than this card's whole path from its receive jack, through the FPGA, to its transmit
+jack. The experiment's photon detectors and Pockels-cell triggers plug into the same card, on the same fast path, and
+two cards can compare their stations' clocks over the link to picoseconds.
 
 ![The module, rendered by KiCad](docs/images/readme_render_angle.png)
+
+> **Where it stands.** No board of this design has been built. Everything below is simulated, computed or estimated
+> unless it says **measured**; what is measured was measured on the predecessor,
+> [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) ("rev A"), or on a bare FPGA board.
+> This page describes **rev C**, the design in `hardware/` and `mfg/release_revC/`: reviewed, checked and not ordered.
+> **Rev B**, the same radio without the station clock, is kept frozen and can be ordered as it is, from
+> `mfg/revB-potential-release-2026-12-26/` alone. Which is which: the top of [`HANDOFF.md`](HANDOFF.md).
+
+## Three tutorials
+
+Each is a walk through diagrams: the method first, which any board could use, then how this board is laid out to get
+the most from it. Every diagram is a 16:9 slide, as PNG and SVG, drawn by a script from the numbers in this
+repository. [All of them in the order of a talk](docs/tutorials/README.md).
+
+| [1. A radio that answers in ten nanoseconds](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [2. Sharing time across the link](docs/tutorials/2_sharing_time_across_the_link.md) | [3. From concept to copper](docs/tutorials/3_from_concept_to_copper.md) |
+|---|---|---|
+| [![Position verification is a race against light](docs/tutorials/img/t1_01_race.png)](docs/tutorials/1_a_radio_that_answers_in_ten_nanoseconds.md) | [![Send a mark each way, and the path between drops out](docs/tutorials/img/t2_01_twoway.png)](docs/tutorials/2_sharing_time_across_the_link.md) | [![Six models, each catching what the last could not](docs/tutorials/img/t3_01_ladder.png)](docs/tutorials/3_from_concept_to_copper.md) |
+| Why latency is position; a decision with no clock; messages as steps on the I/Q plane; the board's path and its 9 ns, leg by leg; noise, calibration, range | Two-way time transfer; three rulers from GPS down to the carrier's phase; what cancels and what does not; the station clock, the measured time stamper, the card's own calibration loops | How a board is checked before it is ordered: a circuit that is a program, six models from the idea to heat, and what each one caught |
+
+## The problem
+
+![Two verifiers either side of a prover; the challenges and the answers as lines in space and time](docs/tutorials/img/t1_01_race.png)
+
+In quantum position verification, verifiers send a prover challenges by radio and time its answers. A prover that
+answers fast enough must be where it claims to be, because light could not have carried the challenge to an
+accomplice elsewhere and back in time. But for as long as the prover's own electronics take, the answer could have
+come from anywhere that light crosses in that time: **30 cm for every nanosecond**. A clocked software radio takes a
+microsecond or more, which is hundreds of metres. Rev A took 20.4 to 25 ns (measured). This card is designed for 9
+to 10 ns: 3 m.
+
+## The method: decide without a clock
+
+![A sampled radio's waits beside this card's path, to one scale](docs/tutorials/img/t1_03_clockless.png)
+
+An ordinary digital radio samples its signal, and then every stage waits for a clock: the converter on this very
+card needs 112 ns to deliver one sample. None of that is thinking. So the answer's path here has no clock in it.
+
+![The 3 x 3 and 5 x 5 grids on the I/Q plane, and one message against time](docs/tutorials/img/t1_04_grid.png)
+
+The far transmitter idles on its bare carrier. A message is one step on the I/Q plane to a point of a 3 x 3 grid
+(8 messages) or a 5 x 5 grid (24), held for 20 ns, and back. The receiver mixes the signal down to I and Q and
+compares each with fixed thresholds between the grid's rows and columns. The pattern of comparators that have
+tripped is the message, decided on the edge as the signal crosses, not after the symbol is over.
+
+Idling *on the carrier* does a second job: any stream of messages averages to the idle, so there is always power at
+the carrier and exactly one phase for the receiver to lock to. Rev A's two-phase signal averaged to nothing and its
+loop could lock two ways.
+
+## How this board does it
+
+![The card's block diagram: receive chain, comparators, FPGA, resistor network, transmit chain, inputs and outputs](docs/tutorials/img/t1_05_card.png)
+
+The answer's path, in order:
+
+1. **Antenna jack to baseband.** Two low-noise amplifiers with a step attenuator between them (32 dB of gain, a noise
+   figure of 2.3 dB at the jack), then an I/Q demodulator (ADL5380) that mixes the signal with the receive oscillator
+   down to I and Q.
+2. **A fast edge.** Two differential amplifiers (THS4541) bring I and Q to the comparators' level with an edge of
+   1.1 to 1.35 ns.
+3. **Nine comparators** (TLV3801, 225 ps): four thresholds an axis and the sign of I. Each has its own DAC channel,
+   so each is trimmed by itself. Their LVDS outputs go straight into the FPGA's pins, 10 mm away.
+4. **Look-up tables** in the FPGA on the carrier board turn the pattern into the answer. No flip-flop is in the
+   path. The same tables read the six inputs from the photon detectors and drive the six 5 V trigger outputs.
+5. **No transmit converter.** Eight of the FPGA's own LVDS pairs are added through resistor arrays into five levels
+   an axis, which drive the I/Q modulator (ADL5375) directly.
+6. **Baseband to antenna jack.** A step attenuator, a driver and a power amplifier: +20 dBm.
+
+Everything slow runs beside the path and not in it: an 80 MS/s converter and a loop in the FPGA that hold the
+receive oscillator on the far carrier; two synthesizers; the thresholds and levels from DACs; a self-test path from
+the transmitter into the receiver.
+
+![The board from above with the receive path along one edge and the transmit path along the other](docs/tutorials/img/t1_07_board.png)
+
+On the board the signal crosses once each way: antenna jacks at the free end, the FPGA's connector at the other, the
+receive chain along one long edge and the transmit chain along the other. Distance is most of what is left: 1.8 ns
+of the turnaround is the routed copper.
+
+![The turnaround leg by leg, rev A beside this board](docs/tutorials/img/t1_latency_legs.png)
+
+Where the time goes, against rev A's measured 20 to 25 ns. The sum is **8.6 ns typical** (6.7 to 12.3 over process,
+voltage and temperature), and 9 to 10 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
+needs. The weakest assumption is the first bar: rev A's received edge was 4 to 7 ns slower than its model, and the
+reason was never found. Measuring that edge is the first test of a built board
+([`sim/concept/NOTES.md`](sim/concept/NOTES.md), [`docs/research/LATENCY_ESTIMATE.md`](docs/research/LATENCY_ESTIMATE.md)).
+
+## Time between stations (rev C)
+
+![Two stations exchange a mark each way; the four time stamps and what they give](docs/tutorials/img/t2_01_twoway.png)
+
+Verifiers can time an answer only as well as their clocks agree. The link that carries the challenges can compare
+them: a mark each way, and everything the two trips share drops out. What does not drop out is each card's own
+transmitter and receiver delay, so rev C measures both on the card itself.
+
+![The three calibration loops on the board](docs/tutorials/img/t2_05_selfcal.png)
+
+Rev C adds, on a tongue 45 mm long between the antenna jacks:
+
+- **a station clock**: one low-noise 250 MHz oscillator (Si549), steered by the two-way result, from which the
+  FPGA's time base, both carriers (21 and 23 times 250 MHz: 5.25 and 5.75 GHz) and the clock outputs are all cut;
+- **a calibration tone**: the same clock through a fast gate makes a comb with a line on each carrier, fed into the
+  receiver to read its delay;
+- **a transmit monitor**: a mixer at the antenna jack that compares what is sent with the same comb line;
+- **a transmit/receive switch** on three jacks of its own, so that both directions can share one antenna and one
+  carrier, in turns;
+- **CLK OUT and PPS OUT** jacks, retimed by the station clock at the jack.
+
+The FPGA's time stamper is the one part of this that has run: **4.6 to 5.4 ps rms for one stamp, measured** on a
+bare ZCU102 ([`gateware/timing/nocard/BOARD_TEST.md`](gateware/timing/nocard/BOARD_TEST.md)). The prediction for a
+pair of cards is 5 to 15 ps between the two stations' timescales, set by their calibration against each other
+([`docs/TIME_TRANSFER.md`](docs/TIME_TRANSFER.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md)).
+
+## How it was checked
+
+![Six models from the idea down to heat, with what each one caught](docs/tutorials/img/t3_01_ladder.png)
+
+The circuit is a model in Python (1105 parts, 674 nets); the schematic, the copper and a simulated board are made
+from it and checked against it. Six models, each finer than the last, each with something it caught in this design.
+The bring-up program already runs against the simulated board, and stops on 1478 of 2045 faults planted in its
+wiring. None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_copper.md),
+[`docs/METHOD.md`](docs/METHOD.md), [`docs/GATES.md`](docs/GATES.md)).
+
+## What it does, so far on paper
+
+| | simulated, computed or estimated | measured |
+|---|---|---|
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **8.6 ns typical, 6.7 to 12.3**; 9 to 10 ns with a 1 ns settling delay: 1.8 to 2.0 m of RG58. 1.8 ns of it is the board's copper as routed | rev A: 20.4 to 25 ns |
+| RX jack to an output jack | about 7 to 11 ns, est. | |
+| input jack to TX jack | about 4.5 to 5 ns, est. | |
+| received edge at the comparators, 10 to 90 % | 1.1 to 1.35 ns from the baseband alone (simulated); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
+| signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour | |
+| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
+| band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
+| receive gain, RX jack to the demodulator | 31.7 to 32.8 dB across 4.9 to 6.0 GHz (32.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
+| receive noise figure, at the jack | 2.3 dB with no attenuation; under 3 dB up to 8 dB of attenuation | |
+| receive level | a peak of −55 dBm (3 x 3 grid; −51 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
+| transmit gain, modulator to TX jack | 33.5 to 35.2 dB across 4.9 to 6.0 GHz (33.8 at 5.8), as laid | |
+| antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
+| range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
+| 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
+| power | about 1000 mA from the carrier's 12 V as the radio alone (the FMC allows 1 A); **1273 mA, 15.3 W with the station clock and the tone on**: more than a carrier gives, so a fully used card runs from its own DC jack | |
+| cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
+| **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.06 ps of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
+| the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
+| a timing mark, one way | 17 ps rms at 38 dB of signal to noise, 22.8 ps through the T/R switch and its cables (35 dB); under 2 ps averaged over 1 ms | |
+| station clock at the FPGA | 0.11 ps rms (12 kHz to 20 MHz), 0.25 ps (20 Hz to 3 kHz), from the data sheets | |
+| a time stamp on an input | 12 ps rms on a Zynq-7000, est. | **4.6 to 5.4 ps rms** in a ZCU102's logic, no card fitted |
+| inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
+| outputs | 6 single-ended 5 V outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more; CLK OUT and PPS OUT at 3.3 V, retimed by the station clock | |
+| carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
+| board | a T, 213 x 68.5 mm, 8 layers, 1105 parts: 76.5 mm on the carrier, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
+| enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
+
+## Range
+
+![Signal to noise against distance, with the grids' needs](docs/tutorials/img/t1_08_range.png)
+
+How far one link reaches at 5.8 GHz, by link budget (estimated), for the 3 x 3 grid (idle and 1 of 8) and the 5 x 5:
+
+| set-up, the same at both ends | 3 x 3 | 5 x 5 |
+|---|---|---|
+| module at the dish, 1 m of cable, no amplifiers | **2.0 km** | 1.3 km |
+| module in the lab, 20 m of LMR-400 to each dish | 0.44 km | 0.28 km |
+| module in the lab, 20 m of LMR-600 to each dish | 0.73 km | 0.46 km |
+| 20 m of cable; a +20 dBm PA and an LNA at each dish | 2.0 km | 1.3 km |
+| 20 m of cable; a +27 dBm PA and an LNA at each dish | **4.6 km** | 2.8 km |
+| 20 m of cable; a +30 dBm PA and an LNA at each dish | 6.5 km | 4.0 km |
+
+**3 km on the 3 x 3 grid** is 3.3 dB beyond the bare module. A +27 dBm amplifier and an LNA at each dish reach it
+with 3.7 dB to spare, and the antenna jacks already carry their DC (10 to 15 V, 0.5 A).
+
+The budget: +20 dBm at the transmitter's peak; 24 dBi dishes at both ends (the ones in hand); free space, 107.7 dB
+at 1 km; a 3 dB noise figure in 200 MHz: 45 dB of signal to noise at 1 km before any cable. The 3 x 3 grid needs
+32 dB at the peak and the 5 x 5 36 (one false message an hour), with 6 dB held back for pointing, Fresnel clearance
+and weather. Without that reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about
+8 km. Above +20 dBm the radiated power is a question for the licence. The working:
+[`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
+
+## The connectors
 
 | top: every connector labelled with what it is, in or out, and its limit | bottom: the FMC connector |
 |---|---|
 | ![Top](docs/images/readme_render_top.png) | ![Bottom](docs/images/readme_render_bottom.png) |
 
-> **Two revisions are here.** To order today: **rev B**, only from `mfg/revB-potential-release-2026-12-26/` (frozen; its KiCad files are at the tag of the same name). **Rev C** is `hardware/` and `mfg/release_revC/`: a candidate, **not finished, not to be ordered yet**.
-> It adds a station clock, clean clock jacks, a transmit/receive switch and a calibration tone on a tongue 45 mm long, and has six fast inputs instead of seven. Its state: the top of [`HANDOFF.md`](HANDOFF.md); what it is: [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md).
-> The text and pictures below are still rev B's where they do not say otherwise.
-
-**The text below describes rev B.** Rev A is its predecessor, [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2),
-a different board on a PYNQ-Z2's header, which was built and measured. Rev B is designed, routed and checked for
-JLCPCB and has not been ordered: every number below is a simulation or an estimate.
-
-**A potential release** (tag `revB-potential-release-2026-12-26`): kept as a release that can be ordered as it is; further work on time transfer goes on beside it and must not change these files in place.
-
-> **Powering it.** 11 to 15 V at the DC jack, centre positive. **Plug it in first, then switch the supply on**: a live 15 V plug can ring past
-> what the input's fuse chip survives. The carrier's own 12 V is enough for a first test; for transmitting at full power use the DC jack.
-> First power-up: [docs/BRINGUP.md](docs/BRINGUP.md).
-
-## Why
-
-In quantum position verification, verifiers send a prover challenges by radio and time its answers. A prover that
-answers fast enough must be where it claims, because light could not carry the challenge to an accomplice and back
-in time. Every nanosecond of electronics is 15 cm of position the prover cannot prove.
-
-So this radio decides each message without a clock. Window comparators slice the demodulated I and Q straight into
-the FPGA's fabric. The answer goes from the FPGA's pins through a resistor network straight into the modulator. The
-experiment's photon detectors and Pockels cells join the same fast path.
-
-![How the module works: the receive chain, the window comparators, the FPGA, the transmit chain](docs/images/readme_block.svg)
-
-## What it does, so far on paper
-
-| | simulated or estimated | measured |
-|---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **about 9 to 10 ns**, est.: 1.8 to 2.0 m of RG58 or RG174 (solid polyethylene, 5.05 ns/m). 1.8 ns of it is the board's copper as routed | |
-| RX jack to an output jack | about 7 to 11 ns, est. | |
-| input jack to TX jack | about 4.5 to 5 ns, est. | |
-| received edge at the comparators, 10 to 90 % | 4 ns or less, required | |
-| carrier loop | one lock point; locks from anywhere the VCXO reaches in 0.6 to 1.5 ms with a PRBS on; 0.05° rms tracking ([below](#locking-to-the-carrier)) | |
-| band | 5 to 6 GHz, receive and transmit, two synthesized LOs | |
-| receive gain, RX jack to the demodulator | 31.7 to 32.6 dB across 5.0 to 6.0 GHz (32.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
-| transmit gain, modulator to TX jack | 33.5 to 35.2 dB across 5.0 to 6.0 GHz (33.8 at 5.8), as laid | |
-| antenna jacks' return loss | 29 dB or better across 4.9 to 6.0 GHz, 3D field solve on two meshes | |
-| range, 3 x 3 grid | 2.6 km with the modules at the dishes; 5.8 km with a +27 dBm PA and an LNA at each dish (est.; [below](#range)) | |
-| 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | 974 mA from the carrier's 12 V as rev B's radio (the FMC allows 1 A), 11.7 W typical; 1247 mA, 15.0 W with rev C's station clock and tone: over the standard's 10 W for a module, so a fully used card runs from its own DC jack | |
-| cooling | **air across the card, 2 m/s or more**: a 60 to 80 mm 12 V fan beside the card, on the card's own fan header (on at power-up, off from software). In still air the PA's ground lead reaches about 100 C against its 85 C rating; at 2 m/s about 82 C, at 3 m/s about 78 C (est., `sim/thermal.py`, a release gate at 2 m/s). Put the fan close, at full speed | |
-| timing inputs | 10 or 25 MHz from a GPSDO, sine (+7 to +13 dBm) or 3.3 V logic from 50 ohm; the 1 pps on IN2; REF OUT to the next module | |
-| **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; under 1 ps of noise averaged over 1 s (est., [docs/TIME_TRANSFER.md](docs/TIME_TRANSFER.md)). What limits it: calibration, and each module's temperature, 1 to 3 ps/°C | |
-| the same, as the link is built (two antennas, carriers 500 MHz apart) | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps with horns or outdoors over the ground (simulated) | |
-| a timing mark, one way | 17 ps rms at 38 dB of signal to noise; 1.9 ps averaged over 1 ms and 0.06 ps over 1 s, at 1e5 marks a second (simulated) | |
-| frequency transfer | B's clock phase-locked to A's carrier: 0.1 to 0.4 ps rms (1 Hz to 3 kHz), with no drift or slip while the link holds (simulated) | |
-| clock comparison | two references, one at each module, compared to 0.1 ps at 1 s (an Allan deviation of about 2e-13), and to a few ps over hours (est.) | |
-| a dropout | under 10 ms costs nothing; 1 s costs up to about 1 ns while B coasts, gone within milliseconds of re-lock (simulated) | |
-| 1 pps and 10 MHz made at B | add B's output drivers, 5 to 10 ps/°C, unless the output is cabled back into an input (est.) | |
-| a time stamp on an input | 6 ps rms with a carry-chain TDC on a ZCU102, 12 on a Zynq-7000 (est.) | |
-| inputs | 7 single-threshold inputs (4 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
-| outputs | 6 single-ended outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more, edge under 4 ns, required | |
-| carriers | FMC LPC at VADJ 1.8 or 2.5 V: ZCU102, ZC706, ZedBoard; pins mapped and timed on five carrier sites | |
-| board | 168 x 68.5 mm, 8 layers, about 830 parts: 76.5 mm on the carrier, 91.5 mm beyond its edge for the jacks, held there by three M2.5 standoffs to a base plate, and a printed holder can take a wrench's push under each jack ([docs/BRINGUP.md](docs/BRINGUP.md) section 2) | |
-| enclosure | none of its own: it rides on its carrier, in the lab or in the carrier's box on the roof | |
-
-## Range
-
-How far one link reaches at 5.8 GHz, by link budget (est.), for the 3 x 3 grid (idle and 1 of 8) and the 5 x 5:
-
-| set-up, the same at both ends | 3 x 3 | 5 x 5 |
-|---|---|---|
-| module at the dish, 1 m of cable, no amplifiers | **2.6 km** | 1.6 km |
-| module in the lab, 20 m of LMR-400 to each dish | 0.55 km | 0.35 km |
-| module in the lab, 20 m of LMR-600 to each dish | 0.9 km | 0.6 km |
-| 20 m of cable; a +20 dBm PA and an LNA at each dish | 2.6 km | 1.6 km |
-| 20 m of cable; a +27 dBm PA and an LNA at each dish | **5.8 km** | 3.7 km |
-| 20 m of cable; a +30 dBm PA and an LNA at each dish | 8.2 km | 5.2 km |
-
-**3 km on the 3 x 3 grid** is 1.2 dB beyond the bare module. A +27 dBm amplifier and an LNA at each dish reach it
-with 5.8 dB to spare, and the antenna jacks already carry their DC (10 to 15 V, 0.5 A).
-
-The budget: +20 dBm peak; 24 dBi dishes at both ends (the ones in hand); free space, 107.7 dB at 1 km; a 200 MHz arm
-with a 3 dB noise figure, 45 dB of signal to noise at 1 km before any cable. The 3 x 3 grid needs 30 dB and the
-5 x 5 34 (a false event an hour), with 6 dB held back for pointing, Fresnel clearance and weather. Without that
-reserve every range doubles; 30 dBi dishes add 12 dB and take the bare module to about 10 km. Above +20 dBm the
-radiated power is a question for the licence. The working: [`docs/ROOF_AND_LAB.md`](docs/ROOF_AND_LAB.md) section 4.
-
-## The connectors
-
 | connector | direction | keep it within |
 |---|---|---|
 | TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
-| RX antenna | in | **+16 dBm** at most (the LNA's absolute maximum), and that only with the receive attenuator at 20 dB or more, as it is after power-up (31.75 dB); at 0 dB of attenuation **-20 dBm**, which puts +12 dBm on the demodulator; it takes +15, and the amplifier before it can give more, even through the 3 dB pad (est.); works from -75 to -15 dBm; a bias tee as on TX |
-| IN0 to IN6 | in, 50 ohm or AC terminated (set from software) | -2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off** (its termination is off then, and the input's clamp takes the current). A pulse more than 3 V past the threshold (50 ohm mode) nudges the threshold for its length (DESIGN_NOTES 8). IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
-| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high (2.5 A through its 2 ohm resistor). OUT4 and OUT5 are not wired on ZCU102 J4 |
-| REF IN | in, 50 ohm | 10 or 25 MHz, -2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software); a Leo Bodnar LBE-1420 or LBE-1421, or another module's REF OUT. Logic or +13 dBm keeps the carrier's phase noise lowest: a +7 dBm sine may add 5° rms (est., `docs/TIME_TRANSFER.md` section 5) |
-| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO. Into 50 ohm, about 1.8 V p-p (its buffer then gives 35 mA at the peak, past the 24 mA its data sheet recommends, within its 50 mA maximum) |
-| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**: 1 ground, 2 +12 V, 3 tachometer, 4 PWM (left open: full speed). 12 V from the module's bus, limited to 0.5 A (0.43 to 0.58 A); a quiet 60 to 80 mm fan draws 0.05 to 0.1 A. On at power-up, off from software. With a supply in the DC jack the fan sees that supply's voltage: use 12 V there, or a fan rated for more |
-| DC jack | in, centre positive | **11 to 15 V, a 3 A supply. Needed to send DC up the antenna cables, and for a fully used card** (the FMC's 10 W). The module locks out above about 17.5 V, but the two feeds up the antenna cables do not: never a laptop's 20 V. A reversed plug sees a diode. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second** |
-| FMC connector (back) | in from the carrier | 12 V (974 mA typical, 1247 mA with the station clock and the tone, of the 1 A the standard asks a carrier for; a fully used card runs from the DC jack instead), VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
+| RX antenna | in | **+16 dBm** at most (the first amplifier's absolute maximum), and that only with the receive attenuator at 31.75 dB, as it is after power-up. **Turn the attenuator down only as far as the signal allows:** 20 dB up to −10 dBm at the jack, 10 dB up to −20 dBm, 0 dB up to −30 dBm. More drives the window comparators' inputs past their 3.6 V (computed). A bias tee as on TX |
+| T/R ANT, T/R TX IN, T/R RX OUT | the transmit/receive switch's three jacks | +27 dBm at most. Short cables join TX antenna to T/R TX IN and T/R RX OUT to RX antenna when one antenna serves both directions; left open otherwise |
+| IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V pulses; about ±2.5 V held DC; **±1.5 V at most while the module is off**. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+| OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high. OUT4 and OUT5 are not wired on ZCU102 J4 |
+| CLK OUT, PPS OUT | out | 3.3 V logic, retimed by the station clock. They take their data from OUT4 and OUT5, so they do not work on ZCU102 J4 |
+| REF IN | in, 50 ohm | 10 or 25 MHz, −2 to +5 V: a sine of +7 to +13 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software) |
+| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: 10 MHz or the 25 MHz TCXO |
+| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module locks out above about 17.5 V, but the two feeds up the antenna cables do not: never a laptop's 20 V. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| FMC connector (back) | in from the carrier | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
-Each connector's name, direction and limit are on the silkscreen beside it; where there is no room, the label stands
-off with an arrow. Every part that fits its pads turned round has a pin-1 or cathode mark with nothing printed over
-it ([`tools/silk_marks.py`](tools/silk_marks.py)). The reasons for each limit: [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md)
-section 14.
+Each connector's name, direction and limit are on the silkscreen beside it. The reasons for each limit:
+[`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) section 14. Seven LEDs on the long edge show power, the two
+synthesizers' lock, the link, and a three-step signal bar for pointing an antenna; one software switch turns them
+all off, for the optics lab.
 
-Seven LEDs on the long edge, left to right as the silkscreen names them: power, the receive and transmit
-synthesizers locked, the link (the carrier loop's state, set by the FPGA), and a three-step signal bar for pointing
-an antenna. One software switch turns them all off, for the optics lab.
-
-| the SMA grid | the right edge: antennas, REF IN, 1 PPS, DC, fan |
+| the SMA grid | the free end: antennas, the tongue, DC, fan |
 |---|---|
-| ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The right edge's labels](docs/images/readme_render_jacks_edge.png) |
+| ![The SMA grid's labels](docs/images/readme_render_jacks_grid.png) | ![The free end's labels](docs/images/readme_render_jacks_edge.png) |
 
-**When to plug in the DC jack.**
-- **For the radio, when the fan is on its header.** From the carrier's 12 V alone the card draws 893 mA typical
-  and 1.07 A with every part at its maximum; with the 0.08 A fan its cooling needs, 0.97 and 1.17 A
-  (`sim/budget_max.py`). The FMC standard asks every carrier for 1 A (none of the three carriers' guides gives a
-  figure of its own), and the module's fuse trips at 1.25 A. On the carrier alone it runs on typical figures, with
-  no margin once the fan is on; a supply in the jack takes the carrier's 12 V out of the question.
-- **Only to power something at the antennas.** Each antenna jack has a bias tee that can put 10 to 15 V DC, up to
-  0.5 A, up its cable, for an amplifier at the dish (the transmit jack's only once L1301, a 1 uH 1008, is soldered
-  on: it is left off, because through it the transmitter's carrier reached the receive side; DESIGN_NOTES 19.11). That DC comes from the jack alone: two such feeds are more than
-  any FMC supplies. Without a supply in the jack the feeds stay off.
-- **When a supply is in the jack, it powers everything** and the carrier's 12 V carries nothing. Use 11 to 15 V
-  rated for 3 A. Its plug goes in first, and the supply is switched on second: a live plug rings.
-- The carrier must be on either way: its VADJ drives the lines to the FPGA, and its auxiliary 3.3 V the identity
-  EEPROM.
+## Power and cooling
 
-## Where the time goes
+![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](docs/tutorials/img/t3_06_heat.png)
 
-| | rev A (CostasLink-PYNQ-Z2), measured | rev B (this board), on paper |
-|---|---|---|
-| turnaround, RX jack to TX jack | 20.4 to 25 ns | about 9 to 10 ns |
-| received edge at the comparators, 10 to 90 % | 11.5 to 15.8 ns | 4 ns or less, required |
-| carrier loop | two lock points, a false lock, 2 s to lock by software | one lock point, 0.6 to 1.5 ms |
-| host | a PYNQ-Z2, through its 40-pin header | any FMC carrier at 1.8 or 2.5 V |
-| messages | idle and 1 of 4; 1 of 8 over cables | idle and 1 of 8, then 1 of 16 or 24 |
-| transmitter | saturated, two-bit ladders | linear, five levels per axis |
-| loops (carrier, level, thresholds) | analog, trimmed by software over I2C | closed in the FPGA from a fast ADC on I and Q |
-| the board's view of itself | five comparators and an 860 S/s ADC | the ADC as a sampling scope: constellation and edges |
-| detectors and Pockels cells | none | seven single-threshold inputs, six outputs |
+- **Put a fan beside the card, blowing across it** (across its short dimension, over the power amplifier at the
+  antenna end), at 2 m/s or more; or along it at 3 m/s or more. A 60 to 80 mm 12 V fan on the card's own header does
+  it. The power amplifier's ground lead is rated to 85 °C: with air at 25 °C it reaches 74 °C with 2 m/s across the
+  card, 87 °C with 2 m/s along it, and about 103 °C in still air (simulated, `sim/thermal.py`; a release gate).
+- **From the carrier's 12 V alone** the card runs as the radio: about 1000 mA typical with its fan, of the 1 A that
+  the FMC standard asks of a carrier, with no margin.
+- **With the station clock and the tone on** it draws 1273 mA, 15.3 W: use the DC jack. A supply in the jack powers
+  everything, and the carrier's 12 V then carries nothing. Its plug goes in first and the supply is switched on
+  second.
+- **The DC jack is also the only source for the antenna feeds**: each antenna jack has a bias tee for 10 to 15 V,
+  up to 0.5 A, for an amplifier at the dish (the transmit jack's only once L1301 is soldered on).
+- The carrier must be on either way: its VADJ drives the lines to the FPGA.
 
-![Rev A's turnaround against this board's, leg by leg](docs/images/readme_latency.svg)
-
-The 225 ps comparators (TLV3801), LVDS straight into the FPGA, and the FPGA's own LVDS pairs driving the modulator
-through resistors take 12 to 16 ns off rev A. The largest unknown is the received edge: rev A's was twice as slow as
-its model, so the first bench test is to find out why
-([`docs/research/LATENCY_ESTIMATE.md`](docs/research/LATENCY_ESTIMATE.md)).
+First power-up, rail by rail and connector by connector: [`docs/BRINGUP.md`](docs/BRINGUP.md).
 
 ## The RF chains, as laid
 
-![Receive and transmit gain as laid against the makers' circuits at the pins](docs/images/readme_chains.svg)
+![Receive and transmit gain as laid on the board against the makers' own circuits](docs/tutorials/img/t3_05_chains.png)
 
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
-S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, less the
-line the board needs between them; the target is within 1 dB. The receiver carries a 3 dB pad before the demodulator
-that the reference does not have: at 5.8 GHz it is 3.7 dB under, 0.7 dB without the pad, and the transmitter is
-0.4 dB over. Toward 5.0 GHz both fall short (the receiver by 4.9 dB, 1.9 without the pad, the transmitter by 3.2 dB at
-the worst): the amplifiers' gain peak near 5.2 GHz is not reproduced, and as laid both chains are flatter than the makers'
-circuits. A search over the matching parts' values found none that lifts 5.0 GHz without losing gain at 5.8. An
-attenuator sets each chain's level, so this costs margin at the low end of the band, not function ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
+S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, with the
+line the board needs between them. At 5.8 GHz the receiver is 1.5 dB under it and the transmitter 1.0 dB; across the
+band the worst are 2.2 and 2.6 dB, where the makers' circuits peak and this board does not. A search over the
+matching parts' values found none that lifts the low end of the band without losing gain at 5.8 GHz. An attenuator
+sets each chain's level, so this costs a little margin and no function
+([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
 
 ## The antenna jack, by 3D field solve
 
-![S11 of the end launch against the through-hole SMA](docs/images/readme_launch.svg)
+![Reflection at the antenna jack for three launches, by 3D field solve](docs/tutorials/img/t3_04_launch.png)
 
 ![The electric field at 5.8 GHz in the end launch](docs/images/readme_field.png)
 
 Rev A's kind of through-hole SMA, solved on a stack of this thickness, reflects half its power at 5.8 GHz: its
 centre pin's barrel and stub are about 1 pF to ground. This board's antenna jacks are end launches with every inner
-plane cut away under the pad, but for a strip of layer 2's ground 0.25 mm wide along the board's edge. Solved in openEMS
-with the connector, pad, taper, vias and the eight-layer stack, they return 29 dB or better across the band
-([`sim/field/launch.py`](sim/field/launch.py)); without that strip it would be 17. In the side cut (drawn without the
-strip) the field under the pad reaches the bottom pour, which keeps the wide pad near 50 ohm.
+plane cut away under the pad, but for a strip of layer 2's ground 0.25 mm wide along the board's edge. Solved in
+openEMS with the connector, pad, taper, vias and the eight-layer stack, they return 29 dB or better across the band
+([`sim/field/launch.py`](sim/field/launch.py)); without that strip it would be 17. In the side cut (drawn without
+the strip) the field under the pad reaches the bottom pour, which keeps the wide pad near 50 ohm.
 
 ## The latency path in copper
 
 ![The latency path's nets and the 50 ohm lines in the routed board](docs/images/readme_fastpath.png)
 
-Each leg measured pin to pin through the routed copper, vias included
-([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py), [`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)):
+Drawn on rev B's outline; rev C's fast path is the same copper, piece for piece
+([`tools/fastpath_same.py`](tools/fastpath_same.py)). Each leg measured pin to pin through the routed copper, vias
+included ([`tools/fastpath_lengths.py`](tools/fastpath_lengths.py),
+[`hardware/checks/fastpath_lengths.json`](hardware/checks/fastpath_lengths.json)):
 
 | leg | its longest net | length | vias | delay |
 |---|---|---:|---:|---:|
 | demodulator to its 22 ohm back-termination | DEM_QLO_S | 1 mm | 0 | 0.01 ns |
-| 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 98 mm | 2 | 0.71 ns |
+| 22 ohm to the baseband amplifiers (a pair between planes) | DEM_IHI | 97 mm | 2 | 0.71 ns |
 | amplifiers to their output resistors | Q_AMPP | 2 mm | 0 | 0.01 ns |
 | output resistors to the window comparators | I_OUTP | 8 mm | 0 | 0.05 ns |
 | comparators to the FMC (LVDS pairs) | QW3_P | 18 mm | 1 | 0.12 ns |
@@ -200,50 +276,19 @@ Each leg measured pin to pin through the routed copper, vias included
 | arrays, joined node and divider into the modulator | TXI_JP | 81 mm | 2 | 0.59 ns |
 | **turnaround's copper, RX to TX** (the receive leg, and the slowest transmit pair whole) | | | | **1.83 ns** |
 | input jacks to their comparators | IN1_JACK | 23 mm | 1 | 0.15 ns |
-| input comparators to the FMC (LVDS pairs) | IN3_N | 113 mm | 2 | 0.82 ns |
+| input comparators to the FMC (LVDS pairs) | IN6_P | 95 mm | 2 | 0.69 ns |
 | FMC to the output drivers, through their level translators | OUT5 | 113 mm | 5 | 0.81 ns |
 | output drivers to the jacks | OUT4_JACK | 8 mm | 0 | 0.05 ns |
 
-The receive leg is 0.90 ns. Taken pair by pair, the slowest transmit pair is 0.93 ns from the connector to the
-modulator's pin. The antenna jacks are 159 mm from the connector, at the far end of the board from it, and distance
-is most of what is left: the board was lengthened by 48 mm for the inputs and outputs (`docs/IO_OPTIONS.md`).
+The antenna jacks are at the far end of the board from the connector, and distance is most of what is left: the
+board was lengthened for the inputs and outputs (`docs/IO_OPTIONS.md`).
 
 Every differential pair is laid by hand before anything else is routed ([`gen/fastpath.py`](gen/fastpath.py)), as a
-pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](sim/pair_xsec.py)):
-
-| pairs | where | each pair's two legs |
-|---|---|---|
-| the FPGA's 8 transmit pairs | one bus on the back, no via, 53 to 62 mm, into four 68 ohm resistor arrays; each axis's joined line then runs 75 to 81 mm to the modulator | equal to 0.00 mm |
-| the 9 window and sign comparators' | on the top over the connector, one via pair each, 11 to 18 mm | equal to 0.00 mm |
-| the 7 inputs' comparators' | to the connector, one or two via pairs each, 19 to 113 mm | within 0.013 mm |
-| the demodulator's I and Q | between planes, back-terminated at the chip, 96 and 99 mm | equal to 0.00 mm |
-| the reference clock to the carrier | on the back, no via, 16 mm | equal to 0.00 mm |
-| the two LOs, synthesizer to mixer | on the top through their series capacitors | within 0.03 mm (0.3 degrees at 5.8 GHz) |
-
-100 ohm between the legs either way: 0.15 mm tracks 0.15 mm apart outside, 0.12 mm 0.20 mm apart between planes; 68 to
-98 % of each pair runs at that gap ([`tools/pair_check.py`](tools/pair_check.py)). Each axis's four pairs join in a
-35 ohm line, the impedance of the four in parallel, so a step reaches the modulator once ([`sim/tx_line.py`](sim/tx_line.py)).
-
-## What it costs to build
-
-Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
-fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-24):
-
-| | low | high |
-|---|---:|---:|
-| bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
-| components for 2 boards (141 lines, with JLCPCB's attrition and minimum buys) | $830 | $830 |
-| loading the 96 Extended part codes ($2.70 each) | $259 | $259 |
-| assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $110 | $110 |
-| US duty, 35 % of the goods, pre-collected by JLCPCB | $457 | $488 |
-| shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
-| **total, delivered** | **$1,788** | **$1,921** |
-| per assembled board | $894 | $961 |
-
-Most of it is silicon: seventeen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the RF chips. Each further
-assembled board adds about $640 to $770 with duty. On 2026-12-24 every part was in
-JLCPCB's stock, four of them barely (`docs/ORDER_NOTES.md` says what to buy first). The two antenna jacks of a board
-come from Digi-Key, about $10 each, and are soldered by hand; they are not in the table.
+pair end to end, at a geometry field-solved on this stack ([`sim/pair_xsec.py`](sim/pair_xsec.py)): 100 ohm between
+the legs, 0.15 mm tracks 0.15 mm apart outside and 0.12 mm tracks 0.20 mm apart between planes. The legs of each of
+the transmit pairs, the comparators' pairs and the demodulator's I and Q are equal to 0.00 mm. Each axis's four
+transmit pairs join in a 35 ohm line, the impedance of the four in parallel, so a step reaches the modulator once
+([`sim/tx_line.py`](sim/tx_line.py)).
 
 ## The received trajectories
 
@@ -251,23 +296,24 @@ come from Digi-Key, about $10 each, and are soldered by hand; they are not in th
 
 The idle is the carrier, on +I, one step out from zero; the carrier loop locks to it, and the 5 x 5 grid's corner is
 11 dB above it, the PA's linear reach. Each message is a 20 ns step from the idle to a grid point and back, decided
-once I and Q settle inside its windows. Simulated through the board's own chains:
-- each axis's four LVDS pairs, delayed as routed;
-- the drive network and the modulator's 750 MHz;
-- the TX and RX chains as laid, complex, from the routed copper (1.9 ns of group delay between them);
-- the demodulator's 390 MHz and the arms' 320 MHz, and each axis's receive copper;
-- the noise of a demonstration across the lab as rev A's was: 10 m of foam coax to a dish at each end, about 16 m
-  of air, 59 dB jack to jack. The idle arrives at -50 dBm, 38 dB above the noise in 200 MHz (the 3 x 3 grid needs 30,
-  the 5 x 5 34). Sixteen noisy runs a message are drawn faintly round each path.
+once I and Q settle inside its windows. Simulated through the board's own chains: each axis's four LVDS pairs
+delayed as routed; the drive network and the modulator's 750 MHz; the TX and RX chains as laid, from the routed
+copper; the demodulator's 390 MHz and the amplifiers' 320 MHz; and the noise of a demonstration across the lab as
+rev A's was, with 10 m of foam coax to a dish at each end and about 16 m of air. There the idle arrives at −50 dBm,
+38 dB above the noise in 200 MHz, where one false message an hour needs 25 dB at the idle (32 and 36 dB at the
+grids' peaks). Sixteen noisy runs a message are drawn faintly round each path.
 
-Each axis's four transmit pairs reach its divider within 0.025 ns of each other (I about 0.03 ns after Q), so little
-of a path's shape is skew. The 3 x 3 grid's messages are decided 4.0 to 4.1 ns after the first pair switches, the
-5 x 5 grid's in 4.0 to 4.6 ns. Paths to off-axis points
-cross other windows on the way, so the gateware decides when both axes have settled. Not modelled: quadrature errors,
-the loop's phase noise, the PA's compression (`docs/readme_figures.py`, `iq_trajectories`). Rev A's measured
-constellations are in [CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
+The 3 x 3 grid's messages are decided 4.0 to 4.1 ns after the edge reaches the far modulator, the 5 x 5 grid's in
+4.0 to 4.5 ns. Paths to off-axis points cross other windows on the way: a step of two grid squares shows another
+valid message for 0.85 ns. So the logic for the 5 x 5 grid waits a settling delay of 1 to 1.6 ns after the first
+comparator trips; the 3 x 3 grid can do without one while its paths match to 0.3 ns. Neither the delay nor the
+per-comparator calibration is written in gateware yet. Not modelled: quadrature errors, the loop's phase noise, the
+PA's compression ([`sim/concept/NOTES.md`](sim/concept/NOTES.md)). Rev A's measured constellations are in
+[CostasLink-PYNQ-Z2](https://github.com/gallicchio/CostasLink-PYNQ-Z2) (`docs/TRAJECTORIES.md`).
 
 ## Locking to the carrier
+
+![The lock points of a signal that averages to zero and of one that idles on its carrier](docs/tutorials/img/t1_06_lock.png)
 
 The receive LO must sit on the far transmitter's carrier, in frequency and phase. Three stages do it, each well
 inside the next:
@@ -280,13 +326,14 @@ inside the next:
 
 ![The closed-loop responses: the carrier loop at 3 kHz inside the VCXO's 15 kHz and the synthesizer's 80 kHz](docs/images/readme_lock_loops.png)
 
-**No Costas loop needed.** The grid is centred on the idle, so a PRBS of messages averages to the idle and the signal
-keeps a line at the carrier however busy the link. Rev A's BPSK averaged to nothing, so its Costas loop had two lock
-points, 0° and 180°, that nothing could tell apart. This board locks to the line, at one point: the idle on +I.
+**No Costas loop needed.** The grid is centred on the idle, so a stream of messages averages to the idle and the
+signal keeps a line at the carrier however busy the link. Rev A's BPSK averaged to nothing, so its Costas loop had
+two lock points, 0° and 180°, that nothing could tell apart. This board locks to the line, at one point: the idle
+on +I. (The name is kept from rev A.)
 
 **How it acquires** (simulated; the gateware is to be written to this):
 1. An FFT of 1024 means of 250 ns (±2 MHz in 256 us) finds the carrier, 16 to 20 dB above anything else with a
-   3 x 3 PRBS on.
+   3 x 3 stream of messages on.
 2. The DAC jumps by it; a second FFT 60 us later gives the VCXO's gain, so the next jump lands within about 100 Hz.
 3. A phase loop on the angle of every sample's mean pulls in. It has only the one zero.
 4. Once the idle's own samples agree within 0.2 rad for 50 us, the loop tracks on them alone and holds through every
@@ -297,36 +344,39 @@ points, 0° and 180°, that nothing could tell apart. This board locks to the li
 **Pull-in.** The two ends can start ±63 ppm apart (±365 kHz at 5.8 GHz). Rev A's analog loop, from its measured
 drift: from above the carrier it locked in up to 0.17 s; from 15 to 125 kHz below it parked in a false lock 43 to
 49 kHz below; further down it ran to its rail, and software found it again in about 2 s. This board's loop locks from
-anywhere in that range in 0.6 to 1.5 ms with a PRBS on; the one miss, -550 kHz, was beyond what that VCXO can reach.
-
-On the right of that figure: the angle of the mean has one lock point; the two detectors that track well (the idle's
-samples alone, and decision-directed) have eight false ones each. So they are given the loop only near the lock, and
-watched while they hold it.
+anywhere in that range in 0.6 to 1.5 ms with messages flowing.
 
 ![The receiver's I and Q as a scope's persistence while the loop locks with a 3 x 3 PRBS on, and the frequency and phase against time](docs/images/readme_lock_prbs.png)
 
-**Locking with a PRBS on**, as a scope would show it: the grid spinning at +250 kHz; after one jump, 35.4 kHz left;
-the phase loop taking over at 0.89 ms; locked at 0.06° rms.
-
 ![A 5 x 5 PRBS locked three ways, as a scope's persistence, and the phase error against the loop's bandwidth](docs/images/readme_lock_quality.png)
 
-**Locking quality.** Tracking every sample's mean reads each message's Q as phase: 7.2° rms with a 5 x 5 PRBS and a
-3 kHz loop, enough to move the corner points 0.46 of a step. Holding through symbols, or deciding each sample against
-its nearest point, leaves 0.05° rms: the DAC's 23 Hz steps and the receiver's noise.
+**Locking quality.** Tracking every sample's mean reads each message's Q as phase: 7.2° rms with a 5 x 5 stream and
+a 3 kHz loop, enough to move the corner points 0.46 of a step. Holding through symbols, or deciding each sample
+against its nearest point, leaves 0.05° rms: the DAC's 23 Hz steps and the receiver's noise. Not modelled: the
+oscillators' phase noise, interferers, the level loop. The simulation is
+[`sim/lock/carrier_loop.py`](sim/lock/carrier_loop.py).
 
-| | rev A: an analog Costas loop, measured | rev B: in the FPGA, simulated |
-|---|---|---|
-| detector | sign(I) x Q: a comparator switching the Q arm | the angle of the ADC's samples: their mean to pull in, the idle's alone to track |
-| lock points | two, 0° and 180° | one: the idle on +I |
-| pull-in | from above, in up to 0.17 s; from 15 to 125 kHz below, a false lock; further below, a rail | from anywhere the VCXO reaches, in 0.6 to 1.5 ms |
-| recovery | about 2 s, by software | the gateware's own: about 1 ms |
-| false locks | 43 to 49 kHz below the carrier; an interferer drags it to a rail | none while pulling in; the trackers' false zeros are fenced off by the watch |
-| bandwidth | 2.8 to 4.5 kHz, damping 0.4 to 0.9, both moving with the level | 3.1 kHz at any level: an angle, and a gain the FFT measured |
-| phase error with data on | not measured | 0.05° rms tracking the idle, a 5 x 5 PRBS across the lab |
-| offsets | the Q arm's mid-point 4 to 10 mV from its integrator's reference | read with the carrier off, and subtracted |
+## What it costs to build
 
-Not modelled: the oscillators' phase noise (neither data sheet gives any), interferers, the level loop. The simulation
-is [`sim/lock/carrier_loop.py`](sim/lock/carrier_loop.py).
+Five bare boards with two assembled by JLCPCB, itemised as their cart is ([`mfg/cost_estimate.py`](mfg/cost_estimate.py):
+fees scaled from an earlier 6-layer order of ours, parts at JLCPCB's prices on 2026-12-28):
+
+| | low | high |
+|---|---:|---:|
+| bare boards (5): 8-layer engineering, board, ENIG, controlled stack-up, TG155, 4-wire test | $106 | $194 |
+| components for 2 boards (166 lines, with JLCPCB's attrition and minimum buys) | $1,108 | $1,108 |
+| loading the 115 Extended part codes ($2.70 each) | $311 | $311 |
+| assembly fees: setup, stencil, SMT and through-hole, fixture, X-ray, depanel | $113 | $113 |
+| two parts bought elsewhere and sent in (the Si549 and the ADL5380) | $50 | $150 |
+| US duty, 35 % of the goods, pre-collected by JLCPCB | $591 | $657 |
+| shipping, UPS Express Saver with duty paid, about 2 weeks door to door | $25 | $40 |
+| **total, delivered** | **$2,304** | **$2,572** |
+| per assembled board | $1,152 | $1,286 |
+
+Most of it is silicon: sixteen 225 ps comparators, three 8-channel DACs, an 80 MS/s ADC, the station clock, the RF
+chips. The board lines are scaled by rev B's rectangle; the T's enclosing rectangle is 27 % larger, about $22 more.
+The five end-launch jacks of a board come from Digi-Key, about $10 each, and are soldered by hand; they are not in
+the table. What to buy first: [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md).
 
 ## Setting up an experiment with it
 
@@ -339,17 +389,19 @@ the prover, what to calibrate, how to measure latency without fooling yourself, 
 
 | path | what |
 |---|---|
-| [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the eleven sheets, every signal between them a wire; drawn from the model and read back pin by pin |
-| [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) | the specification; each block's decisions and their reasons |
+| [`docs/tutorials/`](docs/tutorials/README.md) | the three tutorials and their slides, with the scripts that draw them |
+| [`docs/images/CostasLink-FMC_schematic.pdf`](docs/images/CostasLink-FMC_schematic.pdf) | the schematic: page 1 a block diagram of the sheets, every signal between them a wire; drawn from the model and read back pin by pin |
+| [`PLAN.md`](PLAN.md), [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md), [`docs/REVC_PLAN.md`](docs/REVC_PLAN.md) | the specification; each block's decisions and their reasons; what rev C adds |
 | [`gen/`](gen/), [`hardware/`](hardware/) | the circuit model, the schematic and board generators, and the KiCad project they write |
-| [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the field solves, the chains as laid, the carrier loop; what each found |
+| [`sim/`](sim/), [`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md) | the models: concept, circuit, chains as laid, field solves, heat, the carrier loop, time transfer; what each found |
 | [`docs/INTERFACES.md`](docs/INTERFACES.md), [`gateware/`](gateware/) | every signal on the FMC connector; the constraints and timing for five carrier sites |
-| [`gateware/bringup/`](gateware/bringup/README.md) | gateware and a PC program for a first power-up on a ZedBoard, and a board simulated from the netlist to run them against; no real board has seen them |
-| [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the inputs and outputs, for whoever connects detectors and Pockels drivers; what a part swap changes |
-| [`docs/IO_OPTIONS.md`](docs/IO_OPTIONS.md) | how the inputs and outputs were chosen: the FMC's spare pins, the options, what the chosen one cost in length and latency |
+| [`gateware/bringup/`](gateware/bringup/README.md) | gateware and a PC program for a first power-up, and a board simulated from the netlist to run them against; no real board has seen them |
+| [`gateware/timing/`](gateware/timing/) | the time stamper, timed outputs, 10 MHz, 1 pps and IRIG-B; run on a bare ZCU102 |
+| [`docs/TIME_TRANSFER.md`](docs/TIME_TRANSFER.md) | time and frequency transfer over the link: the method, the budget, the published links it is compared with |
+| [`docs/OPTICS_IO.md`](docs/OPTICS_IO.md) | the inputs and outputs, for whoever connects detectors and Pockels drivers |
 | [`docs/ORDER_NOTES.md`](docs/ORDER_NOTES.md), [`docs/FRU_EEPROM.md`](docs/FRU_EEPROM.md) | the options to set on the JLCPCB order; the identity EEPROM to write before first power-up on a ZCU102 |
-| [`tools/final_checks.py`](tools/final_checks.py), [`mfg/make_release.py`](mfg/make_release.py) | every release gate in one run; the JLCPCB files |
-| [`design-reviews/DESIGN_REVIEW_PROMPT.md`](design-reviews/DESIGN_REVIEW_PROMPT.md) | a top-to-bottom design review of the card, written for other AI models to run, each in its own folder there |
+| [`docs/METHOD.md`](docs/METHOD.md), [`docs/GATES.md`](docs/GATES.md), [`tools/`](tools/) | how the board is made from its model; every release gate and what it asks |
+| [`design-reviews/`](design-reviews/) | top-to-bottom design reviews of the card, and the prompt they were run from |
 
 ## Design rules
 

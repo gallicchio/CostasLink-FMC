@@ -95,7 +95,7 @@ def t1_08_range():
     n3, n5 = 32.1, 36.2
     if need:
         try:
-            n3, n5 = need["peak_db_in_200MHz"]["3x3"], need["peak_db_in_200MHz"]["5x5"]
+            n3, n5 = (need["grids"][g]["need_corner_db"]["plain"] for g in ("3x3", "5x5"))
         except (KeyError, TypeError):
             pass
     RES = 6.0
@@ -251,7 +251,7 @@ def t3_01_ladder():
         ("The whole board", "every chip a model; the real gateware", "The bring-up program runs before a board exists",
          "42 tests; it stops on 1478 of 2045 faults planted in the wiring"),
         ("The copper as laid", "makers' measured parts on the routed lines", "32 dB of receive gain, 34 dB of transmit",
-         "within 1.5 dB of the makers' own circuits, across 4.9 to 6 GHz"),
+         "1.5 dB or less under the makers' circuits at 5.8 GHz, 2.6 dB at the worst"),
         ("The field, in 3D", "the jack, the lines, the switch, solved in full", "An end launch replaces the through-hole jack",
          "29 dB of return loss, where rev A's kind of jack reflects half the power"),
         ("Heat", "the board as a plate, part by part", "The fan must blow across the card",

@@ -69,8 +69,8 @@ A 12 V bench supply into J350 (centre positive), its current limit at 1 A, plugg
 rings: DESIGN_NOTES.md 19.12). The eFuse turns on above about 10.5 V at
 the jack and locks out above about 17.5 V (DESIGN_NOTES.md 1.1a, 14, 19.12).
 
-- **Expected current: about 0.45 to 0.6 A without a fan, 0.08 A more with one** on J1400, which runs from power-up (est.: the model's 893 mA from 12 V
-  without a fan, `docs/MODEL_CHECKS.md`, less the PA's 144 mA, as PA_EN rests low, and about 150 mA for the three rails that wait for VADJ; less again
+- **Expected current: about 0.45 to 0.6 A without a fan, 0.08 A more with one** on J1400, which runs from power-up (est.: rev B's model, 893 mA from 12 V
+  without a fan; rev C with its station clock and tone off is within 3 % of it; less the PA's 144 mA, as PA_EN rests low, and about 150 mA for the three rails that wait for VADJ; less again
   while the synthesizers are not programmed).
 - **The rails, at their capacitors** (the ranges are the model's, with each regulator's tolerance):
 
@@ -167,11 +167,22 @@ carrier's 12 V now feeds the bus through U200.
 - **Software waits 0.5 s after "rails good" before it sets the DAC60508s' gain.** The regulators reach 87 % fast
   and the rest slowly, and the DACs need 5V0_A at 5.0 V for their gain of two; earlier, they raise their reference
   alarm and hold every output at 0 V until it is cleared (DESIGN_NOTES.md 2.3).
-- **The fan runs before the PA is enabled.** The PA's ground lead is rated to 85 C; at 2 m/s across the card it
-  reaches about 82 C, at 3 m/s about 78 C, in still air about 100 C (est., `sim/thermal.py`). Put the fan close, at
-  full speed, and watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
-- **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md`): 0.75 A with the PA off and no fan, 0.89 A with the PA on, 0.97 A with an 80 mA fan as well; with every
-  part at its maximum 1.17 A, over the FMC's 1 A. **Rev C's station clock and its regulators add 0.16 A, the tone 0.10 A more: 1.25 A with everything on, past what U200 may allow.** Six outputs held high add 0.3 A more. Run a fully used card from its DC jack (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
+- **The fan runs before the PA is enabled, and it blows across the card**, along its short dimension: 2 m/s or more. Along the card's length it takes 3 m/s or more.
+  - **Where to put it:** a 60 to 80 mm fan close beside the long edge on TX OUT's side (y 0 in the table above), blowing toward the opposite long edge, its middle at about x 150. The power amplifier U770 stands
+    there, at (150, 6), at the top edge near the antenna jacks. The air should pass over both faces of the board. Full speed.
+  - **Why:** the PA's ground lead is rated to 85 C. Computed with everything on, 12 V, a 25 C room (`sim/thermal.py`, 2026-12-28, the first run on the board's real T outline):
+
+    | air | the PA's lead |
+    |---|---|
+    | **across the card**, 2 m/s | **74 C** |
+    | across the card, 3 m/s | 70 C |
+    | along the card, 2 m/s | 87 C: over |
+    | along the card, 3 m/s | 82 C |
+    | still | about 103 C: over |
+
+    About 14 W is dissipated on the board. Watch the PA's thermistor (channel 13) for the first minutes with PA_EN high.
+- **The 12 V current** (typical figures, `docs/MODEL_CHECKS.md` and `sim/circuit/power_heat.py`): rev C as the radio alone about 1.0 A with the PA and an 80 mA fan on, about 0.77 A with both off. The station clock and its regulators add 0.17 A, the tone 0.11 A more:
+  **1.27 A, 15.3 W, with everything on, past what U200 may allow**; with every part at its maximum 1.56 A. Six outputs held high add 0.3 A more. **Run a fully used card from 12 V at its DC jack** (U200 limits at 1.25 A, 1.1 A at the least). Measure it on the carrier's side if its 12 V can be measured; otherwise from telemetry
   channel 9.
 - **Telemetry**: the ADS7953 (U1220) reads 0 to 2.475 V, its reference the 2.5 V rail through 10 ohm. **It reads
   nothing until VADJ is up**, because its reference is a VADJ rail. Expected, by its dividers (`gen/blocks2.py`
@@ -201,11 +212,33 @@ carrier's 12 V now feeds the bus through U200.
   both oscillators and the receive synthesizer. It transmits nothing. It stops at the first fault and names the parts to look at.
 - `clfmc.py --host root@zedboard selftest --load`, with **a 50 ohm load on TX OUT**: the transmitter, the self-test path, both attenuators, the VCXO's gain, the carrier
   loop in the FPGA, every transmit pair, and the analog loop.
-- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in. **Take the DC jack and `--jack` for rev C:** the last part takes up to 1.25 A at 12 V, more than the carrier's fuse on the card (U200) is sure to give.
+- `clfmc.py --host root@zedboard acceptance --load [--jack]`: all of that, then section 3 connector by connector; it says what to plug in. **Take the DC jack and `--jack` for rev C:** the last part takes up to 1.27 A at 12 V, more than the carrier's fuse on the card (U200) is sure to give.
 - **A threshold is meant at the comparator, which sits at the tap between two 24.9 ohm resistors.** With the input's 50 ohm on, the tap has half of the jack's voltage.
 - **Which edge of the converter's clock carries which channel** is found from the converter's own test patterns, not assumed.
 - **The trims rest at 0.5 V, not at 0 V**: at 0 V each pulls the modulator's bias down by 0.04 V (`docs/DESIGN_NOTES.md` 6.3).
 - **What the program does not see:** the LEDs, REF OUT's level and REF IN passed on to REF OUT, the FPGA's second clock GBTCLK0 (the bring-up gateware has no transceiver), the edges of the clean CLK and PPS, the spectrum at TX OUT, the sensitivity at RX IN, the edges of OUT0 to OUT5 and heat. Those stay for the scope, the analyser and the hand.
+
+**Calibrating the comparators' windows** (2026-12-28; the gateware and the program for it are not written yet). Every window comparator, U900 to U907, and the sign comparator U908 is swept on **its own** threshold DAC. One sweep shared by all, or the
+ADC's reading of the arms' offsets, does not find the windows: the legs' common level differs by about 21 mV (one sd) from board to board, and the ADC sees only the difference of the legs. All figures are simulated (`sim/circuit/baseband_mc.py`, 200 000 boards).
+
+1. Let the board warm up with the fan on. VADJ up, the comparators and the arms on.
+2. **Carrier off** (nothing on RX IN, the attenuator at 31.75 dB). Every leg now rests at its common level, about 2.4 V.
+3. For the first comparator, step its DAC through 2.4 V, one code (1.2 mV) at a time, until its output turns. Wait at least 5 ms after each step: the threshold pin has 1 kohm and 1 uF, 1 ms. Average several crossings, from both sides, since the
+   comparator has 2 mV of hysteresis. Write down the code, t0.
+4. **A known signal of one step on that comparator's axis**, at the level of the link. For I the locked idle is one step by itself. For Q hold a message one step out on Q. The ADC gives the step's size: its reading less its reading with the carrier off.
+5. Sweep the same DAC again and write down the code, t1.
+6. Set the threshold to t0 + e x (t1 - t0), where e is the window's edge in steps from zero. On I, where the idle stands at 1: 0.5 and 1.5 for the 3 x 3 grid, and -0.5 and 2.5 as well for the 5 x 5. On Q: -0.5 and 0.5, and -1.5 and 1.5 as well.
+7. Repeat steps 3, 5 and 6 for each of the other comparators, each on its own DAC.
+8. Keep the codes with the board's number, the level, the carrier frequency and the thermistors' readings. Sweep again when the board's temperature has moved by 20 C or the level is another.
+
+| the farthest window edge, 99 % of boards, in steps | nothing calibrated | the arm's offset by the ADC only | each comparator swept | and 20 C later |
+|---|---|---|---|---|
+| full size (450 mV a step), 3 x 3 | 0.14 | 0.14 | 0.00 | 0.01 |
+| full size (300 mV), 5 x 5 | 0.22 | 0.21 | 0.01 | 0.02 |
+| a peak of -42 dBm (1 km), 3 x 3 | 0.67 | 0.66 | 0.02 | 0.06 |
+| a peak of -42 dBm (1 km), 5 x 5 | 1.09 | 1.06 | 0.05 | 0.11 |
+
+(A window edge half a step off lies on a grid point.)
 
 ## 3. Each connector once
 
@@ -216,12 +249,25 @@ the program still refuses to switch one on unless the module is running from the
 
 The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 
+**The receive attenuator U820 is set before a signal reaches RX IN** (2026-12-28; computed from the data sheets and the chain as laid, `sim/circuit/rx_levels.py`). It wakes at 31.75 dB.
+
+| the strongest signal at RX IN | U820 at least |
+|---|---|
+| up to -30 dBm | 0 dB |
+| up to -20 dBm | 10 dB |
+| up to -10 dBm | 20 dB |
+| up to +16 dBm, the first amplifier's maximum | **31.75 dB** |
+
+- **The comparators' inputs give way first.** The TLV3801 takes its supply + 0.3 V, so 3.6 V (its data sheet, 6.1). At -20 dBm with 0 dB a leg of an arm reaches 3.9 to 4.0 V. It passes 3.6 V at about -25 dBm with 0 dB and at about -5 dBm with 20 dB.
+- **The demodulator comes second:** +15 dBm at most. At +16 dBm in the jack, 20 dB leave it no margin at the worst corner (+15.1 dBm), 23 dB about 2 to 3 dB. But at 23 dB the comparators still see about 4.0 V; at 31.75 dB they see 3.4 V.
+- So the older rule, "at least 20 dB set at U820 before anything over -20 dBm reaches the receive jack", is not enough by itself: it allows 0 dB at -20 dBm, and 20 dB at +16 dBm. **The program guards the demodulator only** (it refuses to go under 20 dB above about -23 dBm at the jack).
+
 | connector | test |
 |---|---|
 | REF IN | 10 MHz, +7 dBm sine, then 3.3 V logic from 50 ohm, its threshold set to the middle of each: the transmit synthesizer locks to it with REF_SEL high. On a scope, the squared output's jitter on the +7 and +13 dBm sines against the logic: about 14, 7 and 1 ps rms are expected if the comparator's noise is 0.3 mV (est., `docs/TIME_TRANSFER.md` section 5) |
 | REF OUT | into 50 ohm on a scope: about 1.8 V p-p at the reference's frequency |
 | TX antenna | through 30 dB or more into a spectrum analyser: the carrier at the synthesizer's frequency, its level with the attenuator's setting. **The bias tee off** (it rests off) |
-| RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. **Never above -20 dBm, unless the attenuator was just set to 20 dB or more**: the programs leave it at 20, 10 or 0 dB, and at 0 dB a stronger signal drives the demodulator past its maximum (the 3 dB pad before it does not prevent that: DESIGN_NOTES 19.19). Never above +16 dBm at all |
+| RX antenna | a signal generator at -60 dBm: RXDET_V moves with it; the arms and the ADC see the beat. **Never above -30 dBm, unless the attenuator was just set by the table above**: the programs leave it at 20, 10 or 0 dB. At 0 dB a signal over about -25 dBm drives the comparators' inputs past their rating, and one over about -17 dBm the demodulator (the 3 dB pad before it does not prevent that: DESIGN_NOTES 19.19). Never above +16 dBm at all |
 | IN0 to IN6 | a pulse generator, -2 to +5 V: each comparator fires at the threshold its DAC sets, with the termination on and off; a 3.3 V pulse per second on IN2. Then a pair joined (IN0 and IN1) from a differential source |
 | OUT0 to OUT5 | into 50 ohm (and then 20 m of cable): about 4.8 V into 50 ohm, an edge under 4 ns, low at power-up, while the FPGA is unconfigured and while its enable is low (OUT_EN for OUT0 to OUT3, OUT4_EN, OUT5_EN; the transmitter's inhibit does not touch them in rev C) |
 | DC jack and the mast feeds | a **12 V** supply in the jack (plugged in, then switched on) and a 33 ohm, 10 W resistor on the RX antenna jack through a DC-pass tee, 0.36 A: the feed switches on from software, and its eFuse limits at 0.5 A. The transmit feed's choke L1301 is not fitted: test that eFuse at its output (C1302) with the load there. **Then the jack's diode D350** (on the back, between the jack and U350): with the card running and 33 ohm, 10 W on each feed (0.36 A at 12 V; the limit may trip from 0.425 A on; the transmit one at C1302), its case temperature after ten minutes. Over 100 C: keep the feeds under 0.25 A each (DESIGN_NOTES 19.11) |
@@ -233,7 +279,8 @@ The limits are the README's connector table; the reasons, DESIGN_NOTES.md 14.
 | fan | a 3- or 4-pin PC fan: it starts at power-up, stops on GPIO0 low. **Its plug does not go onto J1400 while a cable is on REF OUT** (3.8 to 4.4 mm are free between the DC jack and the cable's nut, by the drawings; a 4-pin plug is 5.8 mm wide, a 3-pin one 4.8): join it with single 2.54 mm jumper leads, pin 1 to ground |
 | the comb in the receiver | the station clock on, the tone gate off (TONE_EN low), 50 ohm on RX IN, the attenuator at 0 dB, the receiver tuned 100 kHz from 5.25 GHz and then from 5.75 GHz: the beat's size with ST_EN on against ST_EN off. The 250 MHz's 21st and 23rd harmonics fall on the two carriers, and vias of that clock stand 0.65 mm from the T/R switch's receive line. A steady leak 40 dB under the signal moves the phase by 0.3 ps at most (computed) |
 | the station clock's supply | the voltage across C1500 (U1500's input) with everything on: **3.57 V or more.** It is computed as 3.57 V at the worst corner and about 3.65 V typically. Under 3.54 V the regulator may drop out and pass the converter's ripple to the clock |
-| the transmit monitor | its mixer U1720 hangs on the ANT line through 499 ohm. **Leave the tone's supply on through a whole run:** switching it may step the carrier's phase at the ANT jack by up to 0.6 ps (computed). Its outputs stand at about 2.5 V, under the 3.1 V of its data sheet: see whether the reading follows the attenuator in even steps |
+| the transmit monitor | its mixer U1720 hangs on the ANT line through 499 ohm. **Leave the tone's supply on through a whole run:** switching it may step the carrier's phase at the ANT jack by up to 0.6 ps (computed). Its outputs stand at about 2.5 V, under the 3.1 V of its data sheet: see whether the reading follows the attenuator in even steps. **A risk:** the pilots bring its LO input to -8.8 dBm at the usual transmit setting (computed), and its data sheet asks for -6 dBm; its gain is shown flat down to -12 dBm at 1.8 GHz only. Try pilots at more power if the reading is weak or uneven |
+| the calibration tone's two lines, **on every board** | the tone on, RX IN with 50 ohm, the attenuator at 0 dB, the receiver tuned beside 5.25 GHz and then beside 5.75 GHz: the size of each line. About -84 and -85 dBm at the receiver are expected at 50 % duty, -86 and -88 at the gate's typical 49 % (computed). They vanish at 47.6 % and 47.8 %, and the clock parts' sheets allow 45 to 55 %. If one is missing, use the even harmonics at 5.0, 5.5 or 6.0 GHz as the carrier pair: they are strong when the odd ones are weak |
 | the LO's push by the mute | TX OUT against the other card or a counter, TX_ON thrown at 1 kHz, once with TX_ENABLE following it and once with TX_ENABLE held high and a zero baseband: the frequency and the phase after each slot. Rev A: 7 to 16 ppb while the modulator was off (`docs/TIME_TRANSFER.md`) |
 
 - **The self-test path's leak** (DESIGN_NOTES 19.3 and 19.11): the transmitter at full power into a load on TX

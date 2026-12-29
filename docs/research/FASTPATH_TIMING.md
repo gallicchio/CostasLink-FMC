@@ -42,6 +42,27 @@ within LA00 to LA10, each still in the bank it was in). Against the rows of 2026
 slowest answer path is 1 ns slower at the slow corner (7.9 against 6.9 ns). The K26 row has no FMC pins in it and
 was not run again.
 
+## The settle strobe: a requirement (2026-12-28)
+
+`gateware/fastpath/fastpath.v` is a plain look-up table: its outputs follow the comparators at every moment, also while
+only some of them have switched. The rows above are for that table. What it does with a half-settled pattern was simulated in
+`sim/concept/snr_needed.py`:
+
+| | 3 x 3 grid | 5 x 5 grid |
+|---|---|---|
+| a wrong pattern passes through, without noise, for | 0.08 ns | 0.85 ns: a move of two steps crosses two thresholds |
+| shortest strobe for one wrong decision in 1e9, the idle at 25 dB | 1.0 ns | **1.6 ns** |
+| the same, the idle at 38 dB (the lab) | 0.3 ns | **1.0 ns** |
+
+* **The 5 x 5 grid needs a settle strobe before its decision is taken.** The first comparator to switch starts a delay, and the
+  table's output is let through at its end. The delay is a setting: 1.6 ns at 25 dB, 1.0 ns at 38 dB (both ratios are the idle over
+  the noise in 200 MHz), plus any lateness of one comparator's path against another's.
+* **The 3 x 3 grid can do without one while the comparators' paths match to 0.3 ns.** A wrong pattern of 0.3 ns arrives at a far
+  receiver at 0.21 of its height, and a threshold is half a step away. The routed paths spread by 0.2 to 0.4 ns at the slow corner,
+  so the match has to be held by a constraint and read off each build.
+* The strobe comes on top of the delays above. It also stops most false events: 1 ns is worth 1.8 dB of signal to noise, 2 ns 3.0 dB.
+* It is not written yet.
+
 ## Reading them
 
 * **The ZedBoard row checks the method.** Its chip is the PYNQ-Z2's family and grade, and its 8.2 to 8.8 ns at the
@@ -69,5 +90,5 @@ was not run again.
 ## Not done
 
 * Two modules on one ZCU102 with a function of both modules' comparators.
-* The settle strobe of PLAN.md section 5 (delay elements in the I/O ring): its delay is a setting, added to these.
+* The settle strobe (delay elements in the I/O ring; PLAN.md section 5, and above): its delay is a setting, added to these.
 * A measurement.

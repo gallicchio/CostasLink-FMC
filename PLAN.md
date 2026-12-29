@@ -18,11 +18,14 @@ deviation is written back into it.
 > - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
 > - **The back face over the carrier carries chips** (about 410 of the 830 parts are on the back, the clock buffer and the
 >   transmit reference's switch among them), not passives alone: DESIGN_NOTES 17.9, 18.5; `docs/ORDER_NOTES.md`.
-> - **Power** (3.8): 893 mA from 12 V typical without the fan, 974 mA and 11.7 W with it; 1.07 and 1.17 A with every
->   part at its maximum (`sim/budget_max.py`): a fully used card runs from its DC jack (DESIGN_NOTES 10.2).
+> - **Power** (3.8), rev C: 1273 mA and 15.3 W from 12 V typical with everything on and the fan, 1.56 A with every part at
+>   its maximum (`docs/MODEL_CHECKS.md`, `sim/budget_max.py`); as the radio alone about 1000 mA. About 14 W becomes heat on
+>   the board. A fully used card runs from 12 V at its DC jack (DESIGN_NOTES 10.2), with a fan across it at 2 m/s or more, or
+>   along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
 > - **Telemetry** (3.9) is one 16-channel ADS7953: DESIGN_NOTES 4, 13.
-> - **The turnaround** is estimated at 9 to 10 ns (README; 8 to 9 before D+2 lengthened the board), inside requirement 10's 15 ns.
+> - **The turnaround** is estimated at 8.6 ns (6.7 to 12.3) with the plain decision table and at about 9.6 ns with a settle
+>   strobe of 1 ns; "9 to 10 ns" includes that strobe (`docs/research/LATENCY_ESTIMATE.md`). Requirement 10 asks for 15 ns.
 
 Where a number comes from: **measured** (rev A's `bringup/REVB.md` row or `BRINGUP_LOG.md` entry, in
 ~/pcbs/CostasLink-PYNQ-Z2), **map** (`docs/research/CARRIER_PIN_MAPS.md`, generated from the carriers' own files),
@@ -214,7 +217,7 @@ path; DC feed and static drain.
 | modulator, demodulator, synthesizers, attenuator | ADL5375, ADL5380, 2 x MAX2871, PE43711 | **kept** | they work; $98 a radio; on JLCPCB's shelf |
 | LNA and its input | SKY65404-31, with a 0.5 pF shunt on a 4 mm branch | **PMA3-83LN+** (0.5 to 8 GHz, matched to 50 ohm inside), so there is no input network to lay out wrong | the branch cost 20 to 30 dB at 5.8 GHz (measured, rows 8, 13); `docs/research/PARTS_SURVEY.md` |
 | gain blocks | ADL5611, poorly matched at 5.8 GHz, 0402 pads over ground | **the PMA3-83LN+ again** (20.0 dB and a noise figure of 1.8 dB at 5.8 GHz; its stability factor stays above 1 from 0.02 to 20 GHz by its S-parameter file); the SKY65017-70LF is conditionally stable from 4.0 to 5.7 GHz by its own file and is not used; ground voided under the pads; fewer DC blocks | rows 11, 53; `gen/parts/a/` |
-| PA | none: +3.8 dBm at 5.8 GHz | +20 dBm peak, linear to the 5 x 5 grid's corner, 11 dB above the idle. **PMA3-83MP+** (0.4 to 8 GHz): the WiFi front end chosen on 2026-11-02 (QPF4519) has no stock at JLCPCB, and a wide-band amplifier does not tie the module to the WiFi bands. Its data sheet: +25.2 dBm at 1 dB of compression at 5.8 GHz, so the peak is 5 dB under it; **8 V** at 144 mA (175 at most, which at 8 V is its 1.4 W absolute maximum), from its own LDO on the 12 V bus | rows 6, 35, 44; `docs/ROOF_AND_LAB.md` requirement 4; PARTS_SURVEY.md; `gen/parts/a/pma3_83mp.json` |
+| PA | none: +3.8 dBm at 5.8 GHz | +20 dBm peak, linear to the 5 x 5 grid's corner, 11 dB above the idle. **PMA3-83MP+** (0.4 to 8 GHz): the WiFi front end chosen on 2026-11-02 (QPF4519) has no stock at JLCPCB, and a wide-band amplifier does not tie the module to the WiFi bands. Its data sheet: +26.2 dBm at 1 dB of compression at 5.8 GHz and 24.4 at 5.0 (the maker's data view, 8 V, 25 C), so the peak is 5.3 and 3.6 dB under it; **8 V** at 144 mA (175 at most, which at 8 V is its 1.4 W absolute maximum), from its own LDO on the 12 V bus | rows 6, 35, 44; `docs/ROOF_AND_LAB.md` requirement 4; PARTS_SURVEY.md; `gen/parts/a/pma3_83mp.json` |
 | transmit level | fixed by resistors | **a step attenuator after the modulator** (a second PE43711: 0.25 dB steps, and at its greatest attenuation at power-up), then the PMA3-83LN+ as driver, then the PA: transmit power is a setting | DESIGN_NOTES.md 6.4 |
 | supplies | one 5 V island under both chains | a 5 V island per chain, each choke bypassed on its own pad | row 10 |
 | synthesizer outputs | second outputs outside the RF net class, pull-ups on stubs | every output a planned line, pull-ups at the pins; the synthesizers apart and under cans | rows 4, 12, 49, 57 |
@@ -243,6 +246,10 @@ path; DC feed and static drain.
 * **Thresholds and trims** from three 8-channel, 12-bit serial DACs (DAC60508 on 5 V: 1.2 mV a step over 5 V,
   0.6 mV over 2.5 V; its 16-bit sibling fits the same footprint at twice the price): eight windows, the sign
   comparator's offset, four detector thresholds, the arms' offsets, and the transmit drive's four trims.
+* **Calibration: each window comparator's own threshold DAC is swept, comparator by comparator** (2026-12-28). The windows sit on one
+  leg each, and the legs' common level differs by about 21 mV (one sd, simulated) from board to board; the ADC reads the
+  difference of the legs and cannot see it, and one sweep shared by all does not find each window. The steps:
+  `docs/BRINGUP.md` section 2.
 * **The transmit drive.** Four equal **LVDS pairs** per axis, their P legs joined on the module through 68 ohm
   each and their N legs likewise: five levels, differential by construction, set by the drivers' own regulated
   swing and not by VADJ, and no step can pass through a wrong level whatever the pairs' skew. A divider brings
@@ -309,13 +316,13 @@ The reference's copper is kept away from the transmit baseband (measured, row 5:
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
 an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 2.1 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
-own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **974 mA at 12 V, 11.7 W** with D+2's inputs
-and outputs and the fan on J1400 (893 mA without it; 853 mA and 10.2 W before D+2); 1.07 A with every part at its
-maximum, 1.17 A with the fan (`sim/budget_max.py`); against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
+own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1273 mA at 12 V, 15.3 W** for rev C with everything on
+and the fan on J1400 (1192 mA without it; as the radio alone about 1000 mA; rev B was 974 mA and 11.7 W); 1.56 A with every part at its
+maximum and the fan (`sim/budget_max.py`); against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
 
 Rev A drew 1.37 A at 5 V with everything on (measured), 6.9 W.
 
-* **The heat.** The standard's 10 W is an allowance for a card in a rack, and no carrier enforces it. The hot
+* **The heat.** About 14 W is dissipated on rev C's board with everything on. The standard's 10 W is an allowance for a card in a rack, and no carrier enforces it. The hot
   parts (the PA, the demodulator, the regulators) go on the half of the board that overhangs the carrier in free
   air, each on copper with vias through to the far side (rev A's demodulator ran 75 to 79 C without them: REVB
   row 3); their temperatures are read by the board; and requirement 15 is tested with the board at full power.
@@ -347,11 +354,11 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 3 | one axis's drive appearing on the other | 2 % or less | 15 % |
 | 4 | I and Q steps at the receiver | within 0.5 dB | Q half of I at one level |
 | 5 | the module's own transmitter in its own receive channel, carriers 500 MHz apart | under the receiver's noise | every event decided as a reply at 200 MHz apart |
-| 6 | level at the receive jack over which it locks and decodes without a hand | -75 to -15 dBm, the idle held within 1 dB | clean within about 6 dB of its setup level |
+| 6 | level at the receive jack over which it locks and decodes without a hand | a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm. The idle held within 1 dB from a peak of about -27 dBm up; below that the attenuator is at 0 dB and the grid shrinks with the signal (computed, `sim/circuit/NOTES.md`; until 2026-12-28 the target said -75) | clean within about 6 dB of its setup level |
 | 7 | the loop | one lock point; locked within 0.1 s of a carrier appearing; no false lock in 1,000 trials | two points; false locks; 2 to 3 s by software |
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |
-| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 9 to 10) | 20.4 to 25 ns at 1 of 4 |
+| 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 8.6; about 9.6 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
 | 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 9 to 12, by the output driver) | no outputs |
 | 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 5 to 6) | no inputs |
 | 13 | time stamp of any edge | 50 ps rms or better | 1.25 ns samples |
@@ -371,7 +378,9 @@ pieces are in `docs/research/LATENCY_ESTIMATE.md`.
 * **Kept from rev A:** the register map and bus, the serial masters, the synthesizer start-up, the sequence
   generators and checkers, the capture buffer, the event engines, the Morse identification, their test benches.
 * **New:** the unary transmit mapper; the grid decoder with a settle strobe made from delay elements instead of
-  clock periods; the ADC's capture and the equivalent-time store; the carrier loop, the level loop and the
+  clock periods (**needed on the 5 x 5 grid**: 1.6 ns with the idle 25 dB over the noise, 1.0 ns at 38 dB, for one wrong decision in 1e9, simulated;
+  the 3 x 3 can do without it while the comparators' paths match to 0.3 ns. `gateware/fastpath/fastpath.v` is a plain table and has none yet:
+  `docs/research/FASTPATH_TIMING.md`); the sweep that calibrates each window (3.4); the ADC's capture and the equivalent-time store; the carrier loop, the level loop and the
   threshold tracker; the time stamps; the detector and trigger logic with its interlock and its two answer modes;
   the EEPROM writer.
 * **The driver** keeps rev A's bus class, so the link daemon, the page and the self-test move with it. A simulated

@@ -13,7 +13,7 @@ possible, but **the module is not the largest term at any station**:
 
 | piece of the prover's turnaround | size | source |
 |---|---|---|
-| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8 to 10 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below); rev A measured 20.4 to 25 |
+| this module, receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | about 8.6 ns (6.7 to 12.3); about 9.6 ns with a settle strobe of 1 ns | est (`LATENCY_ESTIMATE.md`; the as-routed copper in section 9 below). The received edge is its weakest assumption; rev A measured 20.4 to 25 |
 | the Pockels cell and its driver | 25 to 55 ns | est, the largest unknown (`TO_FETCH.md` item 6) |
 | the photon detector | 10 to 60 ns | by detector type |
 | **every metre of cable route** between antennas and optics | **7.6 to 7.8 ns** (crossed twice) | data sheet, foam coax |
@@ -60,8 +60,8 @@ a scope is not a test: count events, millions of them (rev A: 1 wrong in 155 bil
   2 million of its own events as a reply; at 600 MHz, none in 100 million (measured).
 - **Measure the dishes' isolation** (one dish's transmit jack to its neighbour's receive jack, against angle and
   polarization) before trusting a geometry: rev A's test 6.
-- **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is at
-  the 3 x 3's limit (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
+- **Bare coax works inside about 300 m** even for the 5 x 5 grid with 20 m of LMR-400; at 1 km, 20 m of LMR-400 is 1 dB
+  short of what the 3 x 3 grid needs (est, `ROOF_AND_LAB.md` 4). Beyond that, the mast unit (an LNA and PA at the dish, powered up the
   coax by the module's antenna feed) restores the cable's loss; the module's antenna jacks already carry the switched,
   current-limited DC for it.
 - **Lightning and grounding** where the coax enters the building: arrestors that pass DC if a mast unit is used.
@@ -103,7 +103,8 @@ TCXO. One module's REF OUT (3.3 V logic through 33 ohm) drives the next module's
 - **Each long coax**, by the module's self-test path (it measures the module's own delays, and with a short at the far
   end of a coax, the cable's). 50 ps a centimetre of mismatch between the two directions' cables.
 - **Each verifier-to-verifier link's path delay on its first day**, as the reference for the every-second check.
-- **The level at each receive jack** and the comparator thresholds that go with it. The comparator's crossing moves
+- **The level at each receive jack** and the comparator thresholds that go with it, each found by sweeping that comparator's own
+  DAC (`BRINGUP.md` section 2, "Calibrating the comparators' windows"). The comparator's crossing moves
   about 1 ns per halving of the signal (rev A, measured); the module's level loop holds it within 1 dB, leaving about
   0.15 ns that is constant and calibrated out.
 - **The LO's sign is not a calibration**: this module's synthesizers drive the mixers' LO pairs + to − (to keep the

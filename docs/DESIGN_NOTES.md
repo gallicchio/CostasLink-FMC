@@ -405,7 +405,10 @@ from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. 
   it; the model's headroom rule holds it.
 * Its quiescent current is 15 mA (41 mA at 1 A), which the tree counts.
 
-**10.2 The module draws about 0.97 A from 12 V: 11.7 W** by typical figures (`docs/MODEL_CHECKS.md`, 974 mA, D+2;
+**10.2 Rev C draws 1.27 A from 12 V with everything on: 15.3 W** by typical figures (`docs/MODEL_CHECKS.md`, 1273 mA; 1.56 A
+with every part at its maximum), and about 1.0 A as the radio alone. About 14 W is dissipated on the board. **It runs from 12 V at its
+DC jack when fully used**, with a fan across it at 2 m/s or more, or along it at 3 m/s or more. The rest of this section is rev B's:
+0.97 A and 11.7 W (974 mA, D+2;
 852 mA and 10.2 W with rev B's two detector inputs and four triggers). The FMC allows 1 A. The standard's allowance
 for a module's heat is 10 W, which D+2 is over.
 
@@ -540,14 +543,14 @@ short as the room allows; this table is the whole of each.
 | jack | label | carries | the limit, and where it comes from |
 |---|---|---|---|
 | J1300, TX antenna (end launch) | TX OUT +20dBm / DC OUT 10-15V | out: 5-6 GHz from the PA (PMA3-83MP+) through 100 pF; and the mast feed's DC through 1 uH | +20 dBm peak (PLAN.md requirement 8): an instrument needs an attenuator. **With the feed on, the jack carries the DC jack's 10 to 15 V** (0.5 A limit, a TPS259470A switched from software, off at rest): an instrument without a DC block must not be connected then, and no DC may be fed into it |
-| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works from -75 to -15 dBm (requirement 6). The feed as TX |
+| J1350, RX antenna (end launch) | RX IN +16dBm MAX / DC OUT 10-15V | in: to the LNA (PMA3-83LN+) through 100 pF; the mast feed as TX | **+16 dBm continuous at most** (the LNA's absolute maximum, its data sheet L144; +19 dBm for 5 minutes, L142). It works with a peak of -55 dBm (3 x 3 grid; -51 for the 5 x 5) to -15 dBm (requirement 6; -75 until 2026-12-28). **The attenuator is set first**: at least 10 dB over -30 dBm, 20 dB over -20 dBm, 31.75 dB over -10 dBm (`docs/BRINGUP.md` section 3). The feed as TX |
 | J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +5 V at the jack.** A GPSDO's sine (threshold near 0 V, 50 ohm) of any level from about -10 dBm to +13 dBm, or a 3.3 V logic square (threshold at the middle of its swing, either mode). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
 | J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G17 on 3.3 V through 33 ohm | 3.3 V CMOS, about 2 V into 50 ohm; REF IN's 10 MHz or the TCXO's 25 MHz, as selected |
 | J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). Survives 28 V, the eFuse's absolute maximum (its pins' dividers stay inside theirs; C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
 | J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
-| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at 974 mA typical against the standard's 1 A (a fully used D+2 card runs from its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
+| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1273 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
@@ -1626,7 +1629,7 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   from a 15 V jack) 2 m/s leaves the PA's lead at 86 C and 3 m/s at 82 C, its junction at 146 C. What the model leaves out errs either way: heat into the carrier
   through the FMC connector and into the cables (it would run cooler), and the same film figures put rev A
   (5.3 W on 120 x 100 mm) at a mean of about 43 C where its thermistor read 48 to 56 C, on a PYNQ-Z2 that heats it
-  too (it may run hotter). So: **a fan across the card, 2 m/s or more**, on the bench and in a box; the README says so.
+  too (it may run hotter). So: **a fan across the card, 2 m/s or more**, on the bench and in a box; the README says so. (On rev C's T outline: across at 2 m/s or more, or along at 3 m/s or more; the end of "S1, again" below.)
   Other ways, for Jason to weigh: the PA's bias (R771 / R772 set Iadj at 1.79 V, the maker's 1.7 V; lower is less
   current and less output) or its supply (it runs from 5 to 8 V); a heat spreader over the RF section.
   Swept 2026-12-08: the PA's lead reaches its 85 C at about 1.2 m/s (25 C room); 0.5 m/s leaves it at 93 C.
@@ -1662,6 +1665,10 @@ read through for it), what is being done about each, and the results. `[ ]` not 
   bring-up the PA's thermistor (telemetry channel 13) is read in the first minutes with PA_EN high (BRINGUP.md), and
   if it runs hot: more air on the RF end, its bias lower (R771 / R772), or a heat sink on the back under its vias
   (the back's ground there is under mask; a mask opening is a copper-free change for the next order).
+- **S1, on rev C's real outline (2026-12-28).** The table above cooled a full rectangle; rev C is a T, and the PA stands at one of
+  its missing corners. `sim/thermal.py` now takes the outline, and the air along the card or across it. The PA's lead (limit 85 C; 25 C air,
+  12 V, everything on, 13.5 W on the board): along the card 87.2 C at 2 m/s and 82.4 C at 3 m/s; across it 74.4 C and 70.2 C; still air 103 C. The gate is
+  a fan across the card at 2 m/s or more, or along it at 3 m/s or more. The temperatures above are rev B's. Simulated, not measured.
 - Checks for the order (2026-12-08), beyond the gates before:
   - **JLCPCB's records** (`mfg/release_checks.py`, in the release): every land pattern fits, no part wants a hole
     the board lacks, the CPL simulated onto our pads for 93 parts on both sides, all 132 codes' values, numbers and
@@ -2389,8 +2396,8 @@ the generator stopped after the connector's ground vias).
   gain at 5.8. It costs margin at the band's low end, not function. Open, with the same figures as d2r3's: nothing
   routed here touches the chains.
 - **The latency path's copper** grew with the board: 901 ps on the receive leg and 925 ps on the transmit leg, 1.83
-  ns against the 122 mm board's 1.1. The turnaround estimate is now about 9 to 10 ns (README,
-  `docs/research/LATENCY_ESTIMATE.md`).
+  ns against the 122 mm board's 1.1. The turnaround estimate was then given as about 9 to 10 ns; its rows add to 8.3 to 8.7 ns, and
+  9 to 10 ns is right only with a settle strobe of about 1 ns (corrected 2026-12-28, `docs/research/LATENCY_ESTIMATE.md`).
 
 ### 19.10 The loop filters' 6.8 nF and 160 pF at ±5 % (2026-12-16, Prompt 95)
 
@@ -2544,6 +2551,8 @@ What was looked at and left as it is:
   balun. With U820 at 0 dB a jack level over about -20 dBm gets there. After power-up U820 stands at 31.75 dB (its data sheet), and from 20 dB up no
   level the first amplifier survives can do it. The program that sets U820 has to keep to this: never under 20 dB while the detector (RXDET_V) reads over +10 dBm
   at the demodulator. Next revision: a 3 dB pad between C833 and T850. (The pad is on the board since the 24th; the rule stays: 19.19.)
+  **Corrected 2026-12-28:** at +16 dBm in the jack 20 dB leave no margin at the worst corner (+15.1 dBm at the demodulator, computed; 23 dB would leave 2 to 3 dB), and the comparators' inputs
+  reach their rating before the demodulator does. The rule to use is the end of 19.19.
 - **A 15 V supply plugged in live rings.** Into C350 with D351 across it the eFuse's input reaches 20 to 24 V over an ordinary cable (0.5 to 1 uH, 0.15 ohm)
   and 27 to 31 V over a stiff one (0.05 ohm), against 28 V absolute (a sum in Python, not SPICE). Plug the supply in first, then switch
   it on; or use 12 V, which stays under 26 V in every case tried. Next revision: 47 uF of electrolytic beside C350.
@@ -2608,7 +2617,7 @@ Read, not run: none of the 75 looks able to destroy a part.
 | **FB1160's current** | MPZ1608S601A: 1 A, 0.15 ohm. Its load is the six trigger drivers alone: six outputs held high into 50 ohm take 0.58 A, pulses far less. The others carry 0.26 A at most | **enough.** At 0.58 A it drops 0.09 V, and U1160 keeps 0.24 V of headroom |
 | **C4309448's power** | RCS0805, 24.9 ohm, 0.4 W to 70 C, falling to nothing at 155 C. 5 V held on a terminated input puts 0.25 W into each of the two | **enough** up to a board of 100 C there. 6.3 V held is its limit at 70 C |
 
-**The 12 V budget.** 974 mA is the typical sum with the PA (144 mA) and an 80 mA fan running all the time. By source: the 5.5 V converter 379, the 3.8 V converter 369, the PA 144,
+**The 12 V budget** (rev B's; rev C's is in 10.2). 974 mA is the typical sum with the PA (144 mA) and an 80 mA fan running all the time. By source: the 5.5 V converter 379, the 3.8 V converter 369, the PA 144,
 the fan 80. Nothing of it is a duty cycle but the PA and the fan; the outputs' load comes on top, 0.3 A x duty. With every part at its maximum it is 1172 mA (`sim/budget_max.py`), which can meet
 U200's lowest limit of 1.1 A: the bus would sag, not break. So **the carrier's 12 V is for the bring-up, the DC jack for full use.** Start-up asks for no more than running (estimated by hand): U200
 raises the 66 uF of the bus at 0.2 V/ms, 13 mA; the converters start at 9.4 V and charge about 120 uF each in 1.5 ms, 0.3 and 0.13 A at the bus, while the 5 V loads come 10 ms later.
@@ -2745,6 +2754,11 @@ table says more: +19.7 dBm at 1 dB of compression at 5.8 GHz and 5.0 V, +20.8 at
 
 So the README's -20 dBm at 0 dB is right now, with 3 dB in hand; before, it was just over. **The rule of 19.12 stays: at least 20 dB of attenuation before anything over -20 dBm reaches the receive jack.** U820 wakes at
 31.75 dB. The program counts the pad: it refuses to go under 20 dB when the demodulator would get more than +10 dBm (over about -23 dBm at the jack; the detector is good to 2 or 3 dB).
+
+**That rule is not enough (2026-12-28).** It protects the demodulator, and the comparators give way first. The TLV3801 on 3V3_CMP takes 3.6 V at an input (supply + 0.3 V, its data sheet, 6.1). -20 dBm at the jack with 0 dB is +12 dBm at the demodulator, which gives
+2.46 V of peak between its pins if it did not compress. The amplifier's 402/222 makes 4.45 V of that, 2.22 V on a leg, about a 2.40 V mid-point: 4.6 V. With the demodulator's compression (its 1 dB point is +8.3 dBm) it is 3.9 to 4.0 V (computed, `sim/circuit/rx_levels.py`, and again by hand).
+The amplifier on 5.1 V can put that out, and only 22 ohm, shared by the two or three comparators on the leg, stand between. A leg passes 3.6 V at about -25 dBm with 0 dB and -5 dBm with 20 dB. **The rule now: 0 dB up to -30 dBm at the jack, 10 dB up to -20, 20 dB up to -10, 31.75 dB above that** (`docs/BRINGUP.md`
+section 3). `clfmc.py` does not know it yet.
 
 *If the rule is ever to go:* a pad of 6 dB, 36 ohm for R836 and 150 ohm for R837 and R838, on the same pads. It leaves +13 dBm with U830 at 1 dB of compression and +14 a decibel above that, for 3 dB more of the receive gain. Not taken: it is a
 change of the parts list that nobody asked for.

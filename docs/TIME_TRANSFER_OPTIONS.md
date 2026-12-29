@@ -10,7 +10,7 @@ Other repositories: RabbitEars, ECP5-white-rabbit ("the node") and ECP5-2ADC-2DA
 
 - **Rev B can do two-way time transfer as it is, once the gateware is written.** None of that gateware exists yet: no time stamps, no exchange, no 10 MHz, 1 pps or IRIG-B.
 - **What the two-way link itself can reach is set by antennas and temperature, not by the converters:** two carriers on two antennas leave reflections, 65 to 84 ps in the middle and 171 to 202 ps at the bad end (S, TT 4) with horns
-  or outdoors; one carrier on one antenna in turn leaves none of them.
+  or outdoors; one carrier on one antenna in turn leaves none of them but the echo on the antenna's own cable, about 1 ps on the carrier and constant (S): calibrate with the antennas on.
 - **What the board itself lacks is in its clock tree:** the FPGA sees one clock at a time, the recovered clock reaches neither REF OUT nor the transmitter, and no output edge is remade by a clean clock.
 - **The order advised:** write the time stamper and the outputs first and try them on a bare ZCU102; run rev A's carrier-phase test; measure on two rev B cards; then build option D, the board with a clean steered clock. Section 7.
 
@@ -18,7 +18,7 @@ Other repositories: RabbitEars, ECP5-white-rabbit ("the node") and ECP5-2ADC-2DA
 
 | | rev B | mark, where |
 |---|---|---|
-| time stamps on the seven inputs | the comparators and the pins are there. Expected with a carry-chain time stamper: 6 ps rms a stamp on a ZCU102, 12 on a Zynq-7000. **None is written** | G, TT 3; 21.1 ps a code was measured on an ECP5 (M, ECP5-2ADC-2DAC) |
+| time stamps on the seven inputs | the comparators and the pins are there. A carry-chain time stamper is written since (`gateware/timing/`): **4.6 to 5.4 ps rms a stamp on a bare ZCU102** (`gateware/timing/nocard/BOARD_TEST.md`, 2026-12-26); 12 expected on a Zynq-7000. Not tried on a card | M; G for the Zynq-7000; 21.1 ps a code was measured on an ECP5 (M, ECP5-2ADC-2DAC) |
 | timed edges on the six outputs | today whole cycles of the register clock, 8 or 10 ns. With a serializer 1 ns, with the delay taps of a ZCU102 a few ps, on a Zynq-7000 12 to 18 ps by phase steps | D, `clfmc_core.v`; G, TT 8 |
 | ... and their drift | 5 to 10 ps/°C, the largest term. A cable from OUT0 to IN2 measures it | G, TT 7 |
 | 10 MHz out | from an OUT jack through the FPGA, 5 to 10 ps rms | G, TT 8 |
@@ -112,7 +112,7 @@ in a second (G, TT 9).
   carrier's cages can run on the card's own clock (the ZCU102's cages are the transceiver group next to that pin: 230 beside 229, D; that they may share it is from memory).
 - **The carriers then sit on multiples of 250 MHz: 5.25 and 5.75 GHz.** The synthesizers take 210 MHz at most (D), so the 250 is divided, and a divider starts in any of its phases. One period of 250 MHz is 21 or 23 whole cycles of those carriers, so
   the carrier's phase is the same whichever it is (C). At 5.8 GHz each start could be off by a fifth of a cycle, 34 ps. The phase detectors stay at 25 MHz and the loop filters as they are.
-- **The VCXO stays** for the fast link: its loop, its synthesizer and the 9 to 10 ns path are not touched. For TDD the receiver's synthesizer can be switched to the Si549. The received carrier's angle against the station's time is then what the ADC reads, every 0.8 us.
+- **The VCXO stays** for the fast link: its loop, its synthesizer and the fast path (8.6 ns, est.; 9 to 10 with a settle strobe of 1 ns) are not touched. For TDD the receiver's synthesizer can be switched to the Si549. The received carrier's angle against the station's time is then what the ADC reads, every 0.8 us.
 - **The pins are the difficulty.** The Si549's bus takes two and the flip-flops' data at least two. Candidates: the lowest two of the ADC's eight bits, IN3, or the free transceiver pair DP0, which could carry both patterns to the flip-flops. To settle before the schematic.
 - **Room is the other one.** No shield cans fitted for want of it (DESIGN_NOTES 19.3). The board may grow only beside the fast path: 48 mm put into the middle cost 0.34 ns a board (C, IO_OPTIONS).
 - **A calibration tone** for the receiver fits here: section 9.1.
@@ -166,7 +166,7 @@ So D would stand level with the best published accuracy over the air, some 30 ti
 | does the carrier-phase scheme hold at picoseconds on these parts | rev A, two boards, TT 13 step 1; then step 2 for one carrier on one antenna |
 | two synthesizers of one card on the same frequency: do they pull each other | the same step 2; on rev B, TDD into a cable and an attenuator |
 | a module's temperature coefficient, 1 to 3 ps/°C (G) | two cards side by side on one reference, a heat gun on one, the thermistors logged |
-| the time stamper's real spread and nonlinearity | a bare ZCU102: a code-density run and one pulse on two inputs |
+| the time stamper's real spread and nonlinearity | done on a bare ZCU102, 2026-12-26: 4.6 to 5.4 ps rms a stamp (M). Open: a Zynq-7000, and a better ruler for the nonlinearity |
 | REF IN's jitter on a sine: 0.3 mV of comparator noise is taken (G) | the carrier's phase noise with +7 and +13 dBm and with a square wave |
 | the output driver's drift, also the MX1025D's that stands in for it | OUT0 to IN2 by a cable, warm and cold |
 | the Si549's noise while it is written to all the time | the node, once it is built |
@@ -186,8 +186,8 @@ the feed point against the station's clock: the receiver's delay and its oscilla
 - **The gate must be fast.** The lines for one side into 50 ohm (C, edges taken as Gaussian): CML with 35 ps edges and 0.4 V, -30 and -32 dBm. ECL with 110 to 150 ps and 0.8 V, -42 to -60 and -47 to -68 dBm, and there the line's phase hangs on the edge's shape. So a 35 ps part.
 - **The feed point exists.** R801, 1 kohm, joins the self-test line to the receiver's input, -26 dB. It sits 9 mm from the jack, behind the DC block. The stretch between is left out of the calibration: some 50 ps of passive line, about 0.01 ps/°C (G). A coupler at the jack
   itself would gain nothing more.
-- **The level.** -30 dBm less 26 is -56 at the LNA and about -24 at the mixer (32 dB from jack to demodulator). That is more than needed, and would push the decision points of a weak link. With another 25 dB of pad: -81 dBm at the LNA, -49 at the mixer. The noise is then under 0.001 ps in a
-  second (C); the noise of the receiver in its 200 MHz is -88 dBm.
+- **The level.** -30 dBm less 26 is -56 at the LNA and about -24 at the mixer (32 dB from jack to demodulator). That is more than needed, and would push the decision points of a weak link. With another 25 dB of pad: -81 dBm at the LNA, -49 at the mixer. The noise is then 0.017 ps in a
+  second with the tone on 5 % of the time and the converter's folding, 0.001 ps with it always on (computed, `sim/twtt/revc/tone.py`). As drawn on rev C the line is lower, -84 and -85 dBm at the receiver, and hangs on the clock's duty cycle (`REVC_PLAN.md` section 4); the noise of the receiver in its 200 MHz is -88 dBm.
 - **It falls on the mixer's zero.** The two stations run at the same rate, so the line stands still in the I/Q plane, on top of the converter's and mixer's offsets. Switch it on and off some times a second and take the difference (gateware). The offsets drop out.
 - **Off:** the gate stands still, so there is no line but what couples round it: 40 dB down or better (G), -121 dBm at the LNA, 33 dB under the noise. It is off during position verification. Its state is the program's to set and the log's to keep.
 - **The pin:** P16 of the expander U1202 is free (`gen/blocks2.py`). A change takes some 72 us on the I2C bus: enough for this gate.

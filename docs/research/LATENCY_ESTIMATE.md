@@ -47,15 +47,31 @@ Receive jack to transmit jack with no optics (requirement 10): what rev A measur
 | transmit drive into the modulator | about 2.4 ns (the 200 ohm again) | about 0.3 ns |
 | transmit RF | about 0.5 ns | about 0.9 ns |
 | traces and connector not counted above | 1 to 1.5 ns | about 1.7 ns: the 168 mm board of D+2 (2026-12-16) has 1.83 ns of copper on the two legs as routed, 0.73 ns more than the 122 mm board's 1.1 (`tools/fastpath_lengths.py`) |
-| **total** | **20.4 to 25 ns, measured** | **about 9 to 10 ns** (8 to 9 before D+2) |
+| **total** | **20.4 to 25 ns, measured** | **8.3 to 8.7 ns, the rows added; 9 to 10 ns only with a settle strobe of about 1 ns** |
+
+**The total was corrected on 2026-12-28.** It had said "about 9 to 10 ns", and the rows do not add to that. A second
+calculation, leg by leg and once whole in the time domain (`sim/concept/latency.py`, simulated, nothing measured), gives for the 3 x 3 grid:
+
+| | low | typical | high |
+|---|---|---|---|
+| no strobe, the plain table of `gateware/fastpath/fastpath.v` | 6.7 ns | **8.6 ns** | 12.3 ns |
+| with a settle strobe of 1 ns | | **about 9.6 ns** | |
+
+The 5 x 5 grid takes up to 0.5 ns more, and a strobe of 1.0 to 1.6 ns or more counted from its first comparator, which it cannot do without
+(`FASTPATH_TIMING.md`, "The settle strobe").
+
+**The weakest assumption is the received edge.** Rev A lost 4 to 7 ns there that nobody has explained. The model has 1.46 ns
+from 10 to 90 % at the comparators (simulated). If this board loses what rev A lost, the turnaround is 13 to 16 ns. After it come
+the FPGA's scaling from one board's ratio (-1.1, +1.8 ns) and the connector with the carrier's traces (0.2 to 1.2 ns both ways, a guess).
 
 The figure given to Jason on 2026-11-25 was 9 to 10 ns, with the TLV3604 comparator (0.8 ns); the TLV3801 chosen
-since takes 0.6 ns off.
+since takes 0.6 ns off. Neither figure had a settle strobe in it.
 
 ## What would move it
 
 * **The edge.** If the new arms inherit rev A's unexplained slowness, every figure above grows by 3 to 6 ns. Test 1
   finds the cause on rev A before the arms are drawn.
+* The settle strobe: its own delay, in every leg that starts at the window comparators (the first and third tables; not the detector's).
 * A band filter switched in ahead of the LNA: 2 to 3 ns (its group delay).
 * 1 of 24 instead of 1 of 8: about 1 ns more wait at a 3 ns edge (0.6 of the edge instead of 0.3).
 * A ZC706 instead of a ZCU102: about 1 to 1.5 ns more in each leg. A ZedBoard: about 2.5 ns more.

@@ -61,8 +61,9 @@ whatever delays the two directions differently, which the exchange cannot see:
 
 **Tweaks.** None is needed, and none is advised before this order. Section 10 lists the possible improvements for
 the next revision. The large improvements are in how the pair is used:
-- **One antenna per station, both directions on one carrier in turn.** Reflections then cancel exactly (sections 2
-  and 4).
+- **One antenna per station, both directions on one carrier in turn.** Reflections in the air
+  then cancel (sections 2 and 4). An echo on the antenna's own cable does not quite: about 1 ps on the carrier, constant, so
+  calibrate with the antennas on (section 2.5).
 - **A square-wave 10 MHz, or a sine near +13 dBm, into REF IN.** A +7 dBm sine adds about 5° rms of phase noise
   to the carrier (est.). That is a link problem, not only a timing one: from phase noise alone, about 2 % of the
   3 x 3 grid's messages at I = 2, and 11 % of the 5 x 5 grid's at I = 3, would land outside their windows
@@ -156,6 +157,11 @@ reach REF OUT on this board (section 10).
 - **Put the two stations side by side on one reference.** The 10 MHz goes to both REF INs from one splitter, the
   1 pps to both IN2s. Measure the splitter's cables with a scope.
 - **Join the two antenna ports** (the T/R switches' common ports) by a cable and an attenuator.
+- **Then calibrate once more with the antennas and their own cables on.** An echo to and fro on the antenna's cable meets the
+  power amplifier when the station sends and the receiver when it listens, so it is not the same both ways. With 0.3 m
+  of cable (the echo 26 dB down; 14 dB of return loss at the antenna and 10 dB at the amplifiers are guesses) it moves the
+  marks by 22 ps rms and the carrier's phase by about 1 ps rms (simulated, `sim/twtt/revc/audit.py`). It stays constant while cable and
+  antenna stay. A calibration with a cable in place of the antennas misses it.
 - **Run the exchange.** The offset it reports should be zero. What it does report is the pair's constant, the
   difference of the two stations' (transmit less receive) delays, and it is subtracted in the field.
 - **Do it at two or three temperatures,** with a heat gun or a chamber, reading the NTCs at the PA, the demodulator
@@ -171,13 +177,13 @@ reach REF OUT on this board (section 10).
 |---|---|
 | a mark's centre | 14.0 ns after the first transmit pair switches (the rising edge at 4.0 ns, as the README's decision time) |
 | threshold off the step's middle by 0.1 step | each edge moves 150 ps; the centre 5.7 ps (second order: 24 ps at 0.2) |
-| the received level 0.5 dB off and the threshold not moved | each edge 125 to 140 ps; the centre 4 ps. The gateware sets the threshold from the ADC's measured idle and step; within 0.03 step of the middle, the centre is within 0.5 ps |
-| noise, one mark's centre, at the idle's S/N in 200 MHz | 39 ps rms at 30 dB (the 3 x 3 grid's floor), 17 at 38 (across the lab), 7.5 at 45, 4 at 50. At 20 dB the falling edge breaks up (450 ps) |
+| the received level 0.5 dB off and the threshold not moved | each edge 125 to 140 ps; the centre 4 ps. The gateware scales the threshold with the ADC's measured idle and step, between two trip points found by sweeping that comparator's own DAC (`docs/BRINGUP.md` section 2). The ADC alone cannot place it: the legs' common level differs by about 21 mV from board to board (simulated, 2026-12-28). Within 0.03 step of the middle, the centre is within 0.5 ps |
+| noise, one mark's centre, at the idle's S/N in 200 MHz | 39 ps rms at 30 dB, 17 at 38 (across the lab), 7.5 at 45, 4 at 50. (Either grid's floor is 25 dB at the idle, `sim/concept/NOTES.md`; this row had 30.) **Through rev C's T/R switches and their four cables**, which take 3 dB, the lab's 38 dB are 35 and a mark is 22.8 ps (simulated). At 20 dB the falling edge breaks up (450 ps) |
 | a small bias at low S/N | +2.6 ps at 30 dB, +4.4 at 25: keep the two directions' S/N alike, or correct from the table |
 | the comparator's own delay against overdrive (not simulated) | the TLV3801's sheet gives 5 ps of dispersion. It delays both edges alike, so the centre does not cancel it; with the level held it is a constant. Rev A's slower comparator measured 1 ns per halving of the level (section 12) |
-| the carrier | the centre's delay changes 200 ps across 5.0 to 6.0 GHz; 5.8 GHz is 54 ps later than 5.3. In FDD that is part of the pair's constant; in TDD it cancels |
-| a time stamp's own spread (est.) | 6 ps on a Zynq UltraScale+ (ZCU102), 12 on a Zynq-7000 (ZC706, ZedBoard): carry-chain TDCs after code-density calibration |
-| precision, 1e5 marks a second each way | at 38 dB: 0.06 ps in 1 s, 1.9 ps in 1 ms |
+| the carrier | the centre's delay changes 183 ps across 5.0 to 6.0 GHz; 5.8 GHz is 25.5 ps later than 5.3 (`sim/twtt/edge_timing.py` run again 2026-12-28; on the older chains 200 and 54). In FDD that is part of the pair's constant; in TDD it cancels |
+| a time stamp's own spread | **4.6 to 5.4 ps rms on a Zynq UltraScale+, measured** on a bare ZCU102, 2026-12-26 (`gateware/timing/nocard/BOARD_TEST.md`); 12 on a Zynq-7000 (ZC706, ZedBoard), est.: carry-chain TDCs after code-density calibration |
+| precision, 1e5 marks a second each way | at 38 dB: 0.06 ps in 1 s, 1.9 ps in 1 ms; through rev C's switches (35 dB) 0.07 and 2.3 |
 
 The TDC's nonlinearity needs care. B's clock is locked to A's, so a mark arrives at the same phase of the TDC's
 clock every time and its error never averages out. The launch times are therefore dithered over the TDC's clock
@@ -204,7 +210,8 @@ Measured on the carrier's phase instead of the marks, the error is 10 to 30 time
 amplitude a and extra delay τ moves the marks' edges by about a·τ, but the carrier's phase by at most a radians: a
 times 27 ps at 5.8 GHz. A room's reflections arrive nanoseconds late, so the carrier's phase wins. A carrier-phase exchange needs B's carrier coherent with B's clock (2.4) and A's FPGA
 to compare its VCXO with its reference, so it is the second step. TDD with one antenna is simpler and better: it
-removes reflections whatever the method.
+removes the reflections in the air whatever the method. **The table's zeros are for those.** The echo on the antenna's own cable is
+not in this simulation; it leaves about 1 ps on the carrier and 22 ps on the marks with 0.3 m of cable, constant (section 2.5).
 
 ## 5. The reference and the carrier (`sim/twtt/ref_noise.py`)
 
@@ -218,8 +225,8 @@ and B's 3.1 kHz carrier loop cannot follow it.
 | the transmit synthesizer's reference | the squarer's jitter | the carrier, 100 Hz to 20 MHz | the far demodulator, after its carrier loop | the far station's clock against the reference, 1 Hz to 3 kHz |
 |---|---|---|---|---|
 | the TCXO (as built, no REF IN) | | 0.9° rms | 1.2° | 0.12 ps |
-| GPSDO sine, +7 dBm | 13.6 ps | 5.8° | 6.0° | 0.39 ps |
-| GPSDO sine, +13 dBm | 6.9 ps | 3.0° | 3.2° | 0.22 ps |
+| GPSDO sine, +7 dBm | 13.6 ps | 5.8° | 6.0° | 0.42 ps |
+| GPSDO sine, +13 dBm | 6.9 ps | 3.0° | 3.2° | 0.24 ps |
 | 10 MHz CMOS square from 50 ohm | 0.7 ps | 2.1° | 2.2° | 0.12 ps |
 | B's VCXO forwarded by its FPGA into its own REF IN (2.4) | 3.0 ps | 1.9° | 1.5° | 0.13 ps |
 
@@ -361,7 +368,7 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
 | possible improvement | what it buys | today | from rev A |
 |---|---|---|---|
 | **REF OUT able to carry the recovered VCXO**: a second switch before U670, on one expander line (P16 or P17 of U1202 is spare) | a coherent transponder with one lead (REF OUT to REF IN), as rev A; a relay station's second module on it; SYSTEM.md's relay plan assumes it | the FPGA forwards the VCXO out of an OUT jack: one output spent, B's carrier 1.9° instead of 0.9° | rev A's REF OUT was the VCXO, measured at 1.63 V p-p into 50 ohm, 2.35 ns edges |
-| **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where reflections cancel exactly (section 4), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
+| **a T/R switch on the board**: TX OUT and RX IN to one ANT jack, on its own three jacks as on rev A, so a link that wants FDD cables past it | TDD with one antenna, where the reflections in the air cancel (section 4; not the echo on the antenna's own cable, section 2.5), with no part outside the module; one control line from the FPGA | an external SPDT switch per station, driven from an OUT jack | rev A's HMC536 switched in 30 ns but isolated only 25 dB. That does not matter in TDD while the transmitter is muted, but choose 40 dB or more, absorptive |
 | **REF IN's comparator on the jack's full voltage**, or a low-noise limiter ahead of it | a +7 dBm sine adds 3° instead of 6° to the carrier | use a square wave or +13 dBm | |
 | the OUT jacks enabled apart from TX_INH (low priority) | a station could switch its modulator fully off and keep its outputs | a zero baseband mutes a TDD slot (section 2.3) | rev A's modulator disable (DSOP) pushed its reference 7 to 16 ppb each time it switched (BRINGUP_LOG 3.9i): mute with the attenuator, not the disable |
 
@@ -371,9 +378,9 @@ Possible improvements for the next revision (Prompt 111), most useful first. The
   against a square wave. That replaces section 5's 0.3 mV, and with it the grid's error estimates.
 - **The oscillators' phase noise:** the VCXO, the TCXO, and the carrier on each reference.
 - **The pair's constant and each module's temperature coefficient,** side by side (2.5).
-- **The TDC's single-shot spread and nonlinearity** on the ZCU102 and a Zynq-7000.
+- **The TDC's single-shot spread and nonlinearity** on a Zynq-7000. On a ZCU102 the spread is measured, 4.6 to 5.4 ps rms (section 3); how much of its error against a stepped clock is its own is open.
 - **One pair in TDD across a room.** First with cables in place of the air, then with antennas and a person walking
-  past. This checks section 4's zero.
+  past. This checks section 4's zero, and with the antennas on it shows their cables' echo (section 2.5).
 
 ## 12. Rev A (CostasLink-PYNQ-Z2) at these tasks
 
@@ -392,10 +399,10 @@ limits accuracy. What does limit it is rev A's slow decision path:
 | the carrier | measured 4.4 to 5.5 GHz; the receive gain falls above 4.5 GHz | 5.0 to 6.0 GHz (simulated) |
 | the arms | 94 MHz (THS4541) | 320 MHz |
 | the comparators | TLV3603, 2.5 ns. **Measured: the delay moves 1 ns per halving of the level** (to 40 mV; 7 ns at 25 mV), and **falling edges are 3.4 ns later than rising** (REVB 65) | TLV3801, 225 ps; 5 ps of dispersion (its sheet) |
-| one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 17 ps at 38 dB (simulated) |
-| time stamps | the 1.25 ns sampler (0.36 ns rms); a carry-chain TDC proposed (docs/HOSTS.md), not built | a carry-chain TDC (to build) on LVDS inputs |
+| one event's timing, one way | **0.26 to 0.34 ns rms** over the dishes, on a scope (BRINGUP_LOG 4.69) | 17 ps at 38 dB; 22.8 through rev C's switches, 35 dB (simulated) |
+| time stamps | the 1.25 ns sampler (0.36 ns rms); a carry-chain TDC proposed (docs/HOSTS.md), not built | a carry-chain TDC on LVDS inputs, written and measured on a bare ZCU102 (4.6 to 5.4 ps rms a stamp); not yet on a card |
 | muting a TDD slot | DSOP, 72 to 85 ns off and 112 to 126 ns on. **Measured: it pushes the reference by 7 to 16 ppb** (3.9i), and held gaps of 10 ms or more come back at a random 180° | a zero baseband (section 2.3); no load step |
-| the level | the DSA; thresholds set for one level, within about 6 dB | an ADC on I and Q, which sets the thresholds and reads the level |
+| the level | the DSA; thresholds set for one level, within about 6 dB | an ADC on I and Q, which reads the level and scales the thresholds with it; each window's place comes from sweeping its own comparator's DAC (`docs/BRINGUP.md` section 2) |
 | a reference in | REF IN at 25 MHz, high impedance (tested from a generator, 2.4); no 1 pps input | REF IN at 10 or 25 MHz, squared; the 1 pps on IN2 |
 | **two-way time transfer with marks** (est.) | **20 to 50 ps**: at 1 ns per halving, holding each direction's level to 0.2 dB still leaves 30 ps; a table of delay against level helps | **5 to 15 ps** |
 | **carrier-phase two-way with a transponder** (est.) | **a few ps**: the comparators are not in the path at all | the same, with the VCXO forwarded by the FPGA |
@@ -555,7 +562,7 @@ reference outside the link.
 - temperature corrected from the three NTCs, or held.
 
 **A ZCU102 or the Kria carrier changes none of the numbers.** Both are Zynq UltraScale+, so both have the same TDC
-(6 ps a stamp, est.) and the same fine MMCM steps. What the carrier changes:
+(4.6 to 5.4 ps rms a stamp, measured on a ZCU102) and the same fine MMCM steps. What the carrier changes:
 - **the links a station has:** two FMC sites on a ZCU102, three on the Kria carrier;
 - **how well the modules' temperature can be held:** a closed box of our own, against an evaluation board on a
   bench.
@@ -574,12 +581,12 @@ reference outside the link.
 | **TWSTFT** (the TimeTech SATRE modem, commercial; [NIST](https://tf.nist.gov/general/pdf/2865.pdf), [SDR receivers](https://webtai.bipm.org/ftp/pub/tai/publication/time-calibration/Current/0517-2020_TWSDR_OP_v1-0.pdf)) | two-way through a geostationary satellite | Ku band; between continents | about 0.5 ns | daily swings up to 2 ns, cut 2 to 3 times by SDR receivers | ns, calibrated |
 | **ACES's microwave link** (ESA, on the ISS since 2025; [design](https://arxiv.org/abs/1709.06491)) | two-way, Ku up, Ku and S down, the ionosphere removed | ISS to ground | | 0.3 ps at 300 s in common view (**target**); commissioning, first results due in 2026 | |
 | UWB, Wi-Fi (from the table in Merlo 2023) | packet time stamps | 3.5 to 6.5 GHz; 2.4 GHz | 477 ps (RFClock); about 650 ps (802.11n) | | ns |
-| **a tweaked CostasLink-FMC pair (est.)** | marks and carrier phase both ways in TDD; clocks locked to the carrier; all in the FPGA | 5.8 GHz; a room, or dishes to about 1.5 km | 17 ps a mark at 38 dB; 1.9 ps in 1 ms; 0.06 ps in 1 s | ADEV about 2e-13 at 1 s; a few ps over hours | 5 to 15 ps in TDD, calibrated |
+| **a tweaked CostasLink-FMC pair (est.)** | marks and carrier phase both ways in TDD; clocks locked to the carrier; all in the FPGA | 5.8 GHz; a room, or dishes to about 1.5 km | 17 ps a mark at 38 dB (22.8 through rev C's switches); 1.9 ps in 1 ms; 0.06 ps in 1 s | ADEV about 2e-13 at 1 s; a few ps over hours | 5 to 15 ps in TDD, calibrated |
 
 ### 14.2 Where the pair stands
 
 **Among radio links it would be at the top, on paper.**
-- **Precision.** Pulse for pulse, Merlo et al.'s 2.26 ps beats a mark's 17 ps. The pair sends 1e5 marks a second,
+- **Precision.** Pulse for pulse, Merlo et al.'s 2.26 ps beats a mark's 17 ps (22.8 through rev C's switches). The pair sends 1e5 marks a second,
   though, so it reaches 1.9 ps in a millisecond and 0.06 ps in a second, and the carrier phase is finer still.
 - **Stability at 1 s.** About 30 times better than WR over E-band (2e-13 against 7.1e-12). The pair's clocks are
   locked to a 5.8 GHz carrier; WR recovers its clock from the 1.25 Gb/s data.
@@ -597,7 +604,8 @@ and then held or corrected.
   loop. The SDR results above process pulses on a host; their real-time version reports about 60 ps.
 - **The clock is the carrier.** Frequency transfer costs no second carrier (Merlo et al. used 4.3 GHz for it) and no
   data clock.
-- **One antenna each in TDD cancels reflections exactly.** Merlo et al. switched TDD too; WR over E-band uses two
+- **One antenna each in TDD cancels the reflections in the air.** What is left is the echo on the antenna's own cable, about 1 ps
+  on the carrier and constant: calibrate with the antennas on. Merlo et al. switched TDD too; WR over E-band uses two
   directions of a radio, which the calibration must take as constant.
 - **Its seven inputs make a distributed time tagger,** with latency the board was built for. None of the others
   has inputs.
