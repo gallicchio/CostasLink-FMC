@@ -70,7 +70,7 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 1. **First, by Global Sourcing: 3 of ADL5380ACPZ-R7 and 3 of 549BACB001937ACG.** In the JLCPCB account: Parts Manager, Order Parts, Global Sourcing Parts; search the maker's number, compare the sellers, add, pay. It has to be paid within an hour and cannot be taken back. 1 to 3 business days of review, then 9 to 20
    ([their help page](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), read 2026-12-29): from December 30 that is February 2 at the latest, four days before the Spring Festival. Pieces sourced so cannot be mixed with the shelf's one ADL5380 in an order.
-2. **The same day, from JLCPCB's shelf** (Parts Manager, Order Parts): 5 HHM1907B1, 20 YC124-FR-0768RL and 32 TLV3801DSGR (the table below).
+2. **The same day, from JLCPCB's shelf** (Parts Manager, Order Parts): 5 HHM1907B1, 20 YC124-FR-0768RL, 6 MC100EP52DG and 32 TLV3801DSGR (the table below). Everything for all boards together: `~/pcbs/GLOBAL_SOURCING.md`.
 3. **What Global Sourcing does not offer** is bought and sent in: `~/pcbs/CONSIGNMENT.md` has the row, the sellers, the other Si549 numbers that fit, and why there is no good substitute.
 4. **If only the oscillator cannot be had, order without it** and solder it on later: the card is then the radio without its station clock (`docs/REVC_PLAN.md`, section 5).
 5. When the parts are there: the release is made again that day, then the order.
@@ -88,8 +88,9 @@ Stock below: JLCPCB on 2026-12-29 at 13:16, Digi-Key's page for the ADL5380 the 
 | C17333112 | 549BACB001937ACG, the Si549: by Global Sourcing, or from Mouser (about $36, 230 to 1,012 there by search results of unknown age, 2026-12-28) | Y1510 | 2 | **3** | 0 | about $36 | about $108 |
 | C531388 | HHM1907B1 | T850 | 2 | **5** | 6 | $0.14 | $0.72 |
 | C728752 | YC124-FR-0768RL | RN700, RN701, RN720, RN721 | 8 | **20** | 31 | $0.0075 | $0.15 |
+| C603229 | MC100EP52DG: 28 free at 18:00, 38 at 13:16, and ECP5-white-rabbit takes 6 from the same shelf | U1530, U1540, U1550 | 6 | **6** | 28 | $9.87 | $59.22 |
 
-Together about $300 (JLCPCB's at the prices of 2026-12-29). *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Every other part has more than fifty times what this order takes.
+Together about $330 (JLCPCB's at the prices of 2026-12-29; its catalogue has the ADL5380 at $23.33 and the oscillator at $56.23, which would make it about $400). *Why the comparators now, with 996 free:* only 35 were free from December 24 to 28, and nothing else fits. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. Thin but steady, bought with the order: LTC5510 (18 free for 2), NB7L1008 (33 for 2), CDCLVD1204 (59 for 2).
 
 **2. From Digi-Key: twelve Amphenol RF 132322** (ACX1652-ND), the jacks that are soldered by hand: ten for two boards and two spare. 2,918 in stock on 2026-12-24; ten cost $89.18, singles $10.49.
 
@@ -97,12 +98,12 @@ Together about $300 (JLCPCB's at the prices of 2026-12-29). *Why 5 baluns for 2 
 
 | part | Digi-Key's stock | price | for this order |
 |---|---:|---|---|
-| [TLV3801DSGR](https://www.digikey.com/en/products/detail/texas-instruments/TLV3801DSGR/15904201) | 6,948 | $5.20; from 10, $3.96; from 25, $3.66 | 34 for $124.28 |
+| [TLV3801DSGR](https://www.digikey.com/en/products/detail/texas-instruments/TLV3801DSGR/15904201) | 6,948 | $5.20; from 10, $3.96; from 25, $3.66 | 32 for $117.12 |
 | [ADL5380ACPZ-R7](https://www.digikey.com/en/products/detail/analog-devices-inc/ADL5380ACPZ-R7/2107486) | 4,097 | $17.96; from 10, $14.27 | 3 for $53.88 |
 | [HHM1907B1](https://www.digikey.com/en/products/detail/tdk/HHM1907B1/2342075) | 9,435 | $0.32; from 10, $0.22 | 10 for $2.23 |
-| [132322](https://www.digikey.com/en/products/detail/amphenol-rf/132322/2181040) | 2,918 | $10.49; from 10, $8.92 | 6 for $62.94 |
+| [132322](https://www.digikey.com/en/products/detail/amphenol-rf/132322/2181040) | 2,918 | $10.49; from 10, $8.92 | 12 for $107.04 |
 
-- One part number cannot come from two sources in one order: all 34 comparators from JLCPCB, or all 34 sent in.
+- One part number cannot come from two sources in one order: all 32 comparators from JLCPCB, or all 32 sent in.
 - *Sent in to JLCPCB (consigned; their help page):* they look at the request within two working days; the parts go to their Hong Kong warehouse; the handling is 2 % of the value and at least $10 a shipment, with
   import duty and a refundable 13 % VAT deposit on top. How long until a part can be used is not stated.
 - **What this order leaves at JLCPCB:** 1 HHM1907B1. Whoever comes second buys at Digi-Key and sends in.
