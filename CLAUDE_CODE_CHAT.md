@@ -3732,3 +3732,11 @@ The resistor arrays are drawn as they are on the board, so the count is 1097 par
 The same purchase could serve the sister boards: 5 more ADL5380 for DroneSAR, 5 more oscillators for ECP5-white-rabbit. That is Jason's to say.
 
 Written in: `~/pcbs/CONSIGNMENT.md` (this card's section), `docs/ORDER_NOTES.md` ("What to buy first"), `docs/REVC_PLAN.md`, `HANDOFF.md`, `README.md`. Not pushed.
+
+## Prompt 149 (2026-12-29, about 16:57, typed by Jason)
+
+> I can push things myself
+
+### Response to Prompt 149 (2026-12-29, 16:57, Claude Opus 5.6)
+
+Understood: Jason pushes, and this session stops asking about it. `main` of CostasLink-FMC is committed and ready; it is ahead of GitHub (b9fd384) by everything since 06:58 on 2026-12-29, about 185 MB, no file over 27 MB.
