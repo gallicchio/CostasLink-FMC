@@ -530,7 +530,7 @@ class Module:
         s = self.rd(0x1C)
         strap, s = s >> 2 & 1, s & 3
         self.step("the two lines at rest", "SCL %d, SDA %d" % (s & 1, s >> 1), "both 1", s == 3, "the carrier's pull-ups, 3P3VAUX, a line on ground")
-        for a, what, look in ((EEPROM, "U101, the identity EEPROM", "3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U1205 of the I2C bus (TCA4307 or TCA9511A)"),
+        for a, what, look in ((EEPROM, "U101, the identity EEPROM", "is the card seated, and in the connector this bitstream is for? Then 3P3VAUX, U101, GA0 and GA1"), (E0, "U1200", "12V_BUS, 3V3_D, the buffer U1205 of the I2C bus (TCA4307 or TCA9511A)"),
                               (E1, "U1201", "U1201 and its ADDR pin"), (E2, "U1202", "U1202 and its address pins")):
             got = self.i2c(a, [0], 1)
             self.step("%s at 0x%x" % (what, a), "answers" if got is not None else "silent", "answers", got is not None, look)
