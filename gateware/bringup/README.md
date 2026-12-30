@@ -44,13 +44,15 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
   `clfmc.py --host root@zcu102 --base 80000000 --bus mux:1-0075:0 --vadj 1.8 check`. The carrier's Linux reaches the module's I2C through channel 0 of the multiplexer
   at 0x75 **of I2C bus 1** (UG1182, table 3-24; bus 0 has another at the same address, and its channel 0 holds the carrier's supply monitors). The registers and the port run on the board's own
   125 MHz oscillator, because Linux may switch the processor's PL0 clock off, and a read then hangs the processor. **A bitstream built before 2026-12-25 has that fault: build it anew.**
-  This one is built and in time, and has run on nothing; the same core, port and clocks have run on a ZCU102 without the card (`nocard/`).
+  **This very file ran on a bare ZCU102 on 2026-12-29** (`zcu102/run_bare.py`, both FMC connectors empty): 6000 words written and read back and 4700 reads of all 47 registers without a fault, nothing sent after the load, the watchdog, the serial engine and
+  64 fillings of the clockless table right, and Linux well afterwards. Started like that, `check` stops at the EEPROM and asks whether the card is seated. With nothing on its pins the reference clock's counter reads some 44 MHz: an open clock input swings by itself, so a number there
+  does not prove a clock; `check` wants 25.00. No card has been on it yet.
 - **`selftest` begins with the receiver alone**, at 0 and 31.75 dB of attenuation: a level at its detector with nothing sent is an oscillation of its own amplifiers (or a real signal in the jack). It then measures how far
   the detector stands under the line (18 to 22 dB computed, 25 assumed until then) and uses that figure for the attenuator's guard.
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - **The clockless table (`rtl/fast_answer.v`)** is in the core only where its top sets the parameter `FAST` (1 for UltraScale+, 7 for the 7-series; 0, the default, leaves it out, and `turnaround` then says so).
   **Both bitstreams have it** (built 2026-12-29). From a comparator's pin to a transmit pin: 4.90 ns at the slow corner and 1.93 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.35 and 2.68 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
-  the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. Neither has run on anything yet.
+  the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. The ZedBoard's has run on nothing yet; the ZCU102's has, without a card.
 - **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
 - **A run ends in one of three ways.** `done`: every step passed (exit code 0). `STOPPED`: a step failed; its line names the parts to look at (1). `ONE DOUBT LEFT`: every step passed, and one reading was odd all the same (2): the receive detector
   under 16 dB below the demodulator, where a good board gives 18 to 22. An open leg of the receive oscillator (L501, L502) does that and gets through everything else, because the self-test's signal is strong.

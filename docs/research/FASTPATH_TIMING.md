@@ -163,7 +163,8 @@ minute and repeats to 5 ps. The chip stood at about 30 C. `run_chip.py --sim` ru
 (Each is less the comparator's own net, and in doubt by about 0.05 ns, because the scope's clock does not reach all its registers at the same moment. So the short delays say nothing about a ratio.
 The chain is 0.053 ns and 0.73 of Vivado's slow corner, to 13 ps rms over all 24 lengths, which is why its shortest settings look slower than the rest.)
 
-* **This chip is 5 to 7 % slower than Vivado's fast corner and takes 0.71 to 0.73 of its slow one**: by its gates, its wires and its pins. So the ZCU102's 4.2 to 4.6 ns become 3.0 to 3.4 at room temperature. It is one chip.
+* **This chip is 5 to 7 % slower than Vivado's fast corner and takes 0.71 to 0.73 of its slow one**: by its gates, its wires and its pins. So the ZCU102's 4.2 to 4.6 ns become 3.0 to 3.4 at room temperature.
+* **A second chip says the same** (the lab's other ZCU102, the same evening, `chip/measured_board1.json`): 0.70 to 0.73 of the slow corner; its long way round is 0.5 % slower and its gates are 2.4 % faster (0.165 ns each for 0.169). Two chips, both near 30 C: what a hot one does is not measured.
 * **The settling delay does what it is for.** Two comparators that switch 0.7 ns apart make an output that should stay quiet say the wrong thing for 0.58 ns through the plain table. Behind 12 gates it does
   not move in any of 256 looks. A wrong pattern gets out if it lasts 0.6 ns with 4 gates, 1.2 with 8, 2.1 with 12 (steps of 0.1); a lone peak of noise 0.80, 1.45 and 2.3 ns.
 * **`quiet.v` works**: a ghost 4 ns after a message is answered without it and not with it. Silence began 14 ns after go.

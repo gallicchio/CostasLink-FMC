@@ -149,10 +149,13 @@ back,** and all that the chip adds on the way is the same in both and falls out.
 - The first run, in the morning, with the timing test's own design and LA06 only, gave 1.60 to 1.70 ns one way. The two agree.
 - Before anything drove, all 34 pins followed the weak pull-ups and then the weak pull-downs. Then 1.8 V, 2 mA, slow edges, one pin at a time; the memory chip's two address lines, which end on the board, showed no echo, as they should.
 - The run took half a minute, all of it with loading, listening and giving back two minutes. Linux stayed up, the board's own bitstream was loaded again and the board was as it had been found.
-- What it is not: another ZCU102, another temperature, the pins of the detectors and triggers, or J4.
+- **The lab's other ZCU102 gives the same** (number 1, 2026-12-29, 17:24, by Jason's word; `gateware/fastpath/wires/measured_board1.json`): 1.58 to 1.65 ns, mean 1.62 on both boards, no pin more than 0.03 ns apart. VADJ was read before on each, from its own monitor (U65): 1.80 V with no card in.
+- What it is not: another temperature, the pins of the detectors and triggers, or J4.
 - **For the rest of 2026-12-29 the session that keeps this board has said yes to volatile runs of this kind** when nobody has claimed it: claim, run, give back, release. After that ask again.
 
-    python3 gateware/fastpath/wires/run_wires.py --help        the steps; --sim 3 18: against a simulated board whose wires are known; fit: ## Again after three days and a new load (2026-12-29, 17:02 to 17:09, measured)
+    python3 gateware/fastpath/wires/run_wires.py --help        the steps; --sim 3 18: against a simulated board whose wires are known; fit: the lengths again from the stored numbers
+
+## Again after three days and a new load (2026-12-29, 17:02 to 17:09, measured)
 
 Two runs of the mended runner, every step inside its limit both times. The chip had been loaded with other designs in between.
 
@@ -169,24 +172,27 @@ Two runs of the mended runner, every step inside its limit both times. The chip 
 | pads 0 and 1 (memory pins) | 24.4 / 23.0, 21.7 / 18.2 | 25.8 / 22.9, 21.2 / 20.3 |
 
 - **Pad 0's table outlived a new load and three days** (it is the only pad that the 320 edges try). The fine delay's own table, over the same three days: 3 ps at most on pads 0 and 2, but **21 ps on pad 1 and 30 on pad 3**, where two runs of one day agree to 4. Drift is not the likely cause: the mended runner leaves each pad at step 0 when it goes on to the next,
-  where the first one left it at step 16. So pads 1 and 3 were scanned now with their partner's edge on top of their own (a guess; step 12 asks it).
+  where the first one left it at step 16. So pads 1 and 3 were scanned now with their partner's edge on top of their own. **Step 12 confirms it:** the partner's edge at the same moment moves the fine table by up to 22 ps on pad 1 and by 24 to 66 on pad 3; 16 ns away, by 7 and 4 at most.
 - **An edge is moved by its pair partner.** An output on LA06_P or LA06_N that switches within some 10 ns of the other one leaves up to 35 to 40 ps earlier than one that switches alone. That it is the partner, and not the two memory pins, follows from both days' records: on the 26th
-  the memory pins stood at step 16 and on the 29th at step 0, and LA06_P's errors were the same to a few ps; LA06_N's early steps moved from 13 to 16, where LA06_P stood then, to 1 to 7, where it stood now. `run --only 12 --fmc` asks it directly, one neighbour at a time (written, simulated, not run yet).
+  the memory pins stood at step 16 and on the 29th at step 0, and LA06_P's errors were the same to a few ps; LA06_N's early steps moved from 13 to 16, where LA06_P stood then, to 1 to 7, where it stood now. Then asked directly, one neighbour at a time (`run --only 12 --fmc`, 17:16 the same day):
+
+  | an edge, against the same edge with everything else at rest | beside its pair partner | beside any other of the four |
+  |---|---|---|
+  | LA06_P | **40 ps early** at 2 ns after the partner's | 1 ps |
+  | LA06_N | **42 ps early**, the same place | 1.4 ps |
+  | pad 0 (its partner is pad 1) | 2 ps in steps of 2 ns; up to 14 when the two edges all but coincide | 3 ps |
 - Alone, LA06_N shows the uneven halves of the clock as pads 0 and 1 do (every second ns 10 to 15 ps early), and a table of eight takes that off. LA06_P shows none of it.
 - **For the card:** OUT0 and OUT1 are LA06_P and LA06_N; OUT2 and OUT3 share LA10, OUT4 and OUT5 LA33. **Two edges that must be right to better than 40 ps and may fall together belong on two pairs, OUT0 and OUT2 say,** and an output's table is learned with its partner at rest. The figure is for 2 mA and slow edges on bare pins; with
   the card's buffers behind them it has to be measured again.
-
-the lengths again from the stored numbers
 
 ## Next time on the board
 
 The same three designs, the same pins and levels. `run --fmc` takes 3 and a half minutes.
 
 1. One night: `night.py`, a whole run once an hour, with the chip's temperature beside it. Do the tables of all four pads hold to 1 ps rms, and the inputs' delays to 2 ps? If so the card's program learns them once and keeps them; if not it learns them at every start, or as often as the drift asks.
-2. `run --only 12 --fmc`: which neighbour moves an edge, from how far, and what the partner does to the fine delay's table.
-3. The inputs' delays hold for one bitstream and one source: the way from the source to each input is in them, so the stepped clock's edge gives other numbers. **On the card it needs one pulse from outside on all jacks, through a splitter and equal cables.**
-4. Another board: is its table another one?
-5. **For Jason, with an instrument: the jitter of the output edges.** No measurement inside the FPGA can show it, as the stamper has the same clock.
+2. The inputs' delays hold for one bitstream and one source: the way from the source to each input is in them, so the stepped clock's edge gives other numbers. **On the card it needs one pulse from outside on all jacks, through a splitter and equal cables.**
+3. Another board: is its table another one?
+4. **For Jason, with an instrument: the jitter of the output edges.** No measurement inside the FPGA can show it, as the stamper has the same clock.
    - Instrument: a real-time oscilloscope of 4 GHz or more at 20 GS/s with 50 ohm inputs and jitter software. The inventory of instruments lists an Agilent 54855A and a Tektronix TDS7404. Their own jitter floor must be looked up and measured first; it may be as large as what is sought. A 100 MHz oscilloscope cannot do it. For 10 and 125 MHz
      alone a phase noise analyzer is better.
    - Connection: the bare board has no coaxial jack on these outputs. It takes a breakout board on J5 that brings C10 and C11 (LA06_P, LA06_N) and ground to coax. Then two 50 ohm cables of equal length: one output against the other shows what the two do not share; one output alone, against a clock recovered by the software, shows the jitter that includes the oscillator.

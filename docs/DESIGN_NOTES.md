@@ -2727,7 +2727,7 @@ Every pin, partner, bank and standard is the constraint file's; every standard a
 the test design leaves out the processor. **Nothing asks for a change of the board.** What Vivado cannot say is whether the constraint file has the right ball for a connector pin: that rests on
 `tools/fmc_carriers.py` and its two or three sources for each carrier.
 
-**The bring-up gateware builds for the ZCU102 too** (`gateware/bringup/zcu102/`, J5, Vivado 2022.1): timing met with 0.50 ns, the converter's bus with 0.50 ns of setup and 2.5 ns of hold. It has run on nothing, not
+**The bring-up gateware builds for the ZCU102 too** (`gateware/bringup/zcu102/`, J5, Vivado 2022.1): timing met with 0.50 ns, the converter's bus with 0.50 ns of setup and 2.5 ns of hold. (Its successor ran on a bare ZCU102 on 2026-12-29: `gateware/bringup/README.md`.) It has run on nothing, not
 even on the simulated board, which is the ZedBoard's; the core is the same. One trap was found on the way: a ZCU102 has two I2C multiplexers at address 0x75, on two buses, and channel 0 of the other one leads to the
 carrier's supply monitors. `clfmc_io` took the first that fits. It refuses now when two fit, and takes the bus's number.
 

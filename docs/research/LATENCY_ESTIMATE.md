@@ -64,8 +64,8 @@ amplifier's feedback that halves its overshoot. `sim/concept/NOTES.md`, section 
 The 5 x 5 grid takes up to 0.4 ns more, and a strobe of 1.0 to 1.6 ns or more counted from its first comparator, which it cannot do without
 (`FASTPATH_TIMING.md`, "The settle strobe").
 
-**The weakest assumption** is the received edge again. The other two were measured on a bare ZCU102 on 2026-12-29: the FPGA takes 0.71 to 0.73 of Vivado's slow corner at about 30 C (one chip), and the board's own wires
-between the FPGA and J5 are 1.46 to 1.53 ns long each way (one board). The edge was the weakest before too: rev A lost 4 to 7 ns there, and nobody knew why. Its model had left out the copper of its
+**The weakest assumption** is the received edge again. The other two were measured on a bare ZCU102 on 2026-12-29: the FPGA takes 0.71 to 0.73 of Vivado's slow corner at about 30 C (two chips), and the board's own wires
+between the FPGA and J5 are 1.46 to 1.53 ns long each way (the lab's two boards agree to 0.03 ns on every pin). The edge was the weakest before too: rev A lost 4 to 7 ns there, and nobody knew why. Its model had left out the copper of its
 own wires, 37 to 151 mm behind 200 and 240 ohm; with it the model gives 14.2 to 14.6 ns from 10 to 90 %, and 11.5 to 15.8 were measured
 (`sim/concept/edge.py`, computed). This board's edge is 1.08 ns, and 2.2 with every stray capacitance five times what it is taken to be (simulated).
 It remains the first thing to measure.

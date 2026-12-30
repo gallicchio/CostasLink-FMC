@@ -3751,3 +3751,18 @@ Understood: Jason pushes, and this session stops asking about it. `main` of Cost
 - **Open, asked tonight:** two of the four outputs' fine tables moved by 21 and 30 ps in three days. The likely cause is the test's own order; `run_timing.py --only 12` asks it. `night.py` then runs the whole test once an hour until 08:40.
 - During the test RabbitEars' script read register 0 of our design four times by mistake; a read changes nothing there.
 - Its find on GTP receivers (the threshold moves with each reset) went to the DroneChirp session, which is at work in that repository.
+
+## Prompt 150 (2026-12-29, about 17:21, typed by Jason)
+
+> Yes, do both tests. Coordinate with the other agents on this.
+
+(The answer to my question: the wire and speed measurements on ZCU102 1, and the card's own FPGA design on the bare ZCU102 2.)
+
+### Response to Prompt 150 (2026-12-29, 17:21 to 17:26, Claude Opus 5.6)
+
+- **Both ran at once, 17:22 to 17:25, and passed.** bell-RabbitEars, which keeps the two boards, was told Jason's words, agreed, and has the results. Each board was claimed first, its FMC supply read first (1.80 V on both), its pins listened to first, and got RabbitEars' bitstream back (number 2 in the morning).
+- **The second board (ZCU102 1) agrees with the first:** the wires to J5 take 1.62 ns one way on both, no pin more than 0.03 ns apart; its chip takes 0.70 to 0.73 of Vivado's slow corner, its gates 2.4 % faster. The estimated turnaround of about 11.9 ns therefore holds for either board.
+- **The card's own FPGA design answers on the bare board (ZCU102 2):** 6000 random words and 4700 reads of all 47 registers without a fault, nothing sent after the load; watchdog, serial engine and answer table right; Linux well. This was the file that will be loaded on the card's first evening.
+- **Two things learned from it.** `clfmc.py check` stopped, as it should, at the card's silent EEPROM, but its words sent the reader to look for a bad chip; it now asks first whether the card is seated. And an open clock input counted 44 MHz by itself: a number there is no proof of a clock.
+- **The 40 ps are settled:** the other pin of the same FMC pair moves an edge by 40 to 42 ps, any other output by 3 at most. The tables that seemed to have drifted since December 26 had moved for that reason.
+- **Through the night** the timing test runs once an hour until 08:40 on ZCU102 2.

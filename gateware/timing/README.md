@@ -4,7 +4,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 
 - **Ran on a real chip** (a bare ZCU102, four runs of two loads, three days apart; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 12 to 13 ps rms, 10 with a table of the output's own errors; that table (tried on one output) and the inputs' delays outlived a new load and three days;
   the 1 ns steps to 52 ps at the most; 1 pps leaves 9.8 ns after the second.
-- **A rule from it:** an output's edge leaves up to 40 ps early when the other output of its FMC pair switches within some 10 ns. Two edges that must be exact and may fall together go on two pairs: OUT0 and OUT2, not OUT0 and OUT1.
+- **A rule from it:** an output's edge leaves 40 ps early when the other output of its FMC pair switches just before it (measured one neighbour at a time; any other output moves it by 3 ps at most). Learn a table with the partner at rest. Two edges that must be exact and may fall together go on two pairs: OUT0 and OUT2, not OUT0 and OUT1.
 - **Simulated only:** `card_rev.v`; the card's build in `zcu102/`, which is built and has run on nothing.
 - **Open:** the jitter of the output edges (needs a fast oscilloscope), a night's drift, another temperature, another board, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
 
@@ -22,7 +22,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `rtl/ser_usp.v`, `in_mux.v` | the pads of the UltraScale+: 1 ns steps, then 512 fine ones; the choice of an input's source |
 | `sw/timing.py`, `timing_io.c` | the program, and its small helper on the board |
 | `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, fifteen tests; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
-| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches, its results and what comes next**; `compare_runs.py`, two runs against each other |
+| `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; `night.py`, a run every hour through a night; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches, its results and what comes next**; `compare_runs.py`, two runs against each other |
 | `zcu102/` | the card's build: both cores; the stamper on the six input jacks of rev C, the edges on the six; the station's time from the card's 25 MHz |
 
     gateware/timing/tb/build.sh; python3 gateware/timing/tb/test_timing.py
