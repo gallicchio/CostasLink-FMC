@@ -75,6 +75,8 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 4. **If only the oscillator cannot be had, order without it** and solder it on later: the card is then the radio without its station clock (`docs/REVC_PLAN.md`, section 5).
 5. When the parts are there: the release is made again that day, then the order.
 
+Asked again for all 168 codes on 2026-12-29 at 18:00: the same two are short, nothing else. Thin, for two boards: HHM1907B1 (6 free), LTC5510 (18), MC100EP52 (28), YC124-FR-0768RL (31), NB7L1008 (33), CDCLVD1204 (59).
+
 Stock below: JLCPCB on 2026-12-29 at 13:16, Digi-Key's page for the ADL5380 the same day; its other rows are of 2026-12-24, 22:19. "Free" is what an order can still take, the smaller of `stockCount` and `canPresaleNumber`.
 
 **1. Into the JLCPCB library** (Parts Manager, Order Parts), **as early as possible.** Without the first three the board cannot be built, and nothing else fits their places.

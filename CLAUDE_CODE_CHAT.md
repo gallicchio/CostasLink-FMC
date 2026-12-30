@@ -3766,3 +3766,11 @@ Understood: Jason pushes, and this session stops asking about it. `main` of Cost
 - **Two things learned from it.** `clfmc.py check` stopped, as it should, at the card's silent EEPROM, but its words sent the reader to look for a bad chip; it now asks first whether the card is seated. And an open clock input counted 44 MHz by itself: a number there is no proof of a clock.
 - **The 40 ps are settled:** the other pin of the same FMC pair moves an edge by 40 to 42 ps, any other output by 3 at most. The tables that seemed to have drifted since December 26 had moved for that reason.
 - **Through the night** the timing test runs once an hour until 08:40 on ZCU102 2.
+
+## 2026-12-29, 18:00 to 18:01: this card's part of the Global Sourcing list (Claude Opus 5.6)
+
+(Not prompted by Jason here. bell-ECP5-white-rabbit collects one list for all boards, with Jason's words of about 17:58: "I want a list of all of the things to global source, including total quantity, which in broken down by board order. Coordinate with all of the agents to make this list.")
+
+- **Sent:** 3 ADL5380ACPZ-R7 and 3 549BACB001937ACG for two rev C boards. JLCPCB's free stock was asked again for all 168 codes at 18:00: only these two are short.
+- **Thin on the shelf:** HHM1907B1 (6 free, DroneSAR wants some too), LTC5510 (18), MC100EP52 (28), YC124-FR-0768RL (31), NB7L1008 (33), CDCLVD1204 (59).
+- **Mended on the way:** this card's section of `~/pcbs/BUY_FOR_LAB.md` still had rev B's numbers. It has rev C's now: 12 edge jacks and not 6, five posts, nine holes; the total to buy at Digi-Key is 108 jacks.
