@@ -194,7 +194,7 @@ Sixteen runs, one an hour from 17:20 to 08:24, all passed; the warmest of the ch
 | 1 ns steps, largest rms change of the night | 1.0 ps | 1.6 | 2.8 | **5.6** |
 | the inputs' own delays, largest change | | 0.8 ps, all inputs | | |
 
-Through a new load (between the first run and the second): 0.5 to 0.9 ps. So pad 0 held to 1 ps, pads 1 to 3 did not. **But it was the reading that moved, not the outputs' tables:**
+Through a new load (between the first run and the second): 0.5 to 0.9 ps. So pad 0 held to 1 ps, pads 1 to 3 did not. **Most likely it was the reading that moved, not the outputs' tables;** only a night with tables learned the new way can prove it:
 
 - An edge made from the stamper's own clock meets its line always in the same place. All 2000 stamps may then fall on one count (their scatter was 0.00 ps at some steps), and their mean is the middle of that count, not the edge. Most counts are 7 ps wide, the widest 50 to 60.
 - The outputs as a whole leave 3 to 10 ps earlier when the chip has cooled by some 3 degrees (1 to 2 ps/K on pads 0 and 1, 3 to 5 on the slow FMC pads, input included; correlation with the temperature 0.85 to 0.96). That carries an edge from one count to the next, and the table seems to change. Computed with the measured widths, this one shift explains nearly half of the change on pads 2 and 3.
