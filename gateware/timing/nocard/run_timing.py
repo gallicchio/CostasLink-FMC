@@ -456,6 +456,59 @@ class Run:
                 t[x[0]] = (float(x[1]) + float(x[2])) * float(x[3]) / 1000
         return t
 
+    def s12(self):
+        """which neighbour moves an edge? One pad's edge walks past another's, one other pad at a time (only with --only 12; 3 minutes)"""
+        m = self.m
+        if len(self.pads()) < 4 and not self.sim:
+            return self.say("needs --fmc", "left out")
+        self.source(2, 3, 2, 3)
+        walk = list(range(-20, 21, 2))                                             # ns after the other's edge, which stands at 40 ns
+        for p, k in self.pads():
+            if p == 1:                                                             # as pad 0, its neighbour in the same bank
+                continue
+            m.inputs(1 << k), m.fine(p, 0)
+
+            def line(other):
+                m.wr(0x818, 1 << p | (1 << other if other is not None else 0))
+                x = []
+                for j in walk:
+                    m.out(p, "wave", period=1000, start=40 + j), self.second()
+                    s = m.stamps(200 if self.sim else 2000, 200 if self.sim else 1000).of(k)
+                    y = s.tick % 125 * 8000 + s.sub * 8000 / 2 ** 18
+                    x.append(((y - y[0] + 5e5) % 1e6 - 5e5 + y[0]).mean() - 1000 * j)
+                return np.unwrap(np.array(x), period=1e6)
+            rest = line(None)
+            for q, _ in self.pads():
+                if q == p:
+                    continue
+                m.out(q, "wave", period=1000, start=40)
+                d = line(q) - rest
+                d = (d + 5e5) % 1e6 - 5e5
+                self.keep("past%d_%d" % (p, q), d)
+                self.say("pad %d past pad %d: most early, most late, against pad %d alone" % (p, q, p), "%.1f ps at %d ns, %.1f ps at %d ns" % (d.min(), walk[int(d.argmin())], d.max(), walk[int(d.argmax())]))
+        for p, k in self.pads():                                                   # the fine delay's table, with the partner's edge at rest, on top of it, and 16 ns away
+            m.inputs(1 << k), m.out(p, "wave", period=1000)
+
+            def fine(start):
+                m.wr(0x818, 1 << p | (0 if start is None else 1 << (p ^ 1)))
+                if start is not None:
+                    m.out(p ^ 1, "wave", period=1000, start=start)
+                self.second()
+                y = []
+                for t in range(0, 512, 128 if self.sim else 8):
+                    m.fine(p, t), m.wait(20)
+                    s = m.stamps(200 if self.sim else 2000, 200 if self.sim else 1000).of(k)
+                    x = s.tick % 125 * 8000 + s.sub * 8000 / 2 ** 18
+                    y.append(((x - x[0] + 5e5) % 1e6 - 5e5 + x[0]).mean())
+                m.fine(p, 0)
+                return unwrap(np.array(y), 1e6)
+            rest = fine(None)
+            for start in (0, 16):
+                d = (fine(start) - rest + 5e5) % 1e6 - 5e5
+                self.keep("fine%d_partner%d" % (p, start), d)
+                self.say("pad %d's fine table, its partner's edge at %d ns, against the partner at rest" % (p, start), "%.1f to %.1f ps" % (d.min(), d.max()))
+        m.wr(0x818, sum(1 << p for p, _ in self.pads())), m.inputs(15)
+
     def s10(self):
         """what drifts, over minutes, first at rest, then with the processor's four cores at work, which warms the chip. The table is made anew before each look"""
         m = self.m

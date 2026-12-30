@@ -1,11 +1,12 @@
 # The station's time: stamps, timed edges, 10 MHz, 1 pps, IRIG-B
 
-For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. Three states, 2026-12-26:
+For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. Three states, 2026-12-29:
 
-- **Ran on a real chip** (a bare ZCU102, two runs of one load; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 12 ps rms, 8.4 with a table of the output's own errors, worked out afterwards from the recorded data;
+- **Ran on a real chip** (a bare ZCU102, four runs of two loads, three days apart; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 12 to 13 ps rms, 10 with a table of the output's own errors; that table (tried on one output) and the inputs' delays outlived a new load and three days;
   the 1 ns steps to 52 ps at the most; 1 pps leaves 9.8 ns after the second.
-- **Simulated only:** the program that applies that table and takes the inputs' delays off (`learned()`, `edge_ps()`, `less()`); the runner's mended IRIG-B step; `card_rev.v`; the card's build in `zcu102/`, which is built and has run on nothing.
-- **Open:** the jitter of the output edges (needs a fast oscilloscope), a new load, another day and temperature, why pads on J5 move by 40 ps, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
+- **A rule from it:** an output's edge leaves up to 40 ps early when the other output of its FMC pair switches within some 10 ns. Two edges that must be exact and may fall together go on two pairs: OUT0 and OUT2, not OUT0 and OUT1.
+- **Simulated only:** `card_rev.v`; the card's build in `zcu102/`, which is built and has run on nothing.
+- **Open:** the jitter of the output edges (needs a fast oscilloscope), a night's drift, another temperature, another board, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
 
 | file | what |
 |---|---|
