@@ -3740,3 +3740,14 @@ Written in: `~/pcbs/CONSIGNMENT.md` (this card's section), `docs/ORDER_NOTES.md`
 ### Response to Prompt 149 (2026-12-29, 16:57, Claude Opus 5.6)
 
 Understood: Jason pushes, and this session stops asking about it. `main` of CostasLink-FMC is committed and ready; it is ahead of GitHub (b9fd384) by everything since 06:58 on 2026-12-29, about 185 MB, no file over 27 MB.
+
+## 2026-12-29, 17:00 to 17:13: the FPGA boards on the bench (Claude Opus 5.6)
+
+(Not prompted by Jason here. bell-RabbitEars asked every session on `bell`, with Jason's words of about 17:00: "What was learned from the FPGA firmware tests on the ZCU102, Brain-1, and possibly ECP5 board? Ask the other agents on bell this question too, and collect their answers here. If there are other tests worth running on those boards, now is the time to coordinate those tests with the other sessions, since nobody will be needing these boards in the office for the next week or two.")
+
+- **Answered** with this card's and the DroneChirp pod's findings, each with its file, and three wishes: the timing test again and through a night (ZCU102 2), the wires and the chip's speed on a second board (ZCU102 1), the card's own bitstream on the bare board. The last two wait for Jason; RabbitEars puts them to him.
+- **Run at once, 17:02 to 17:09, on ZCU102 2** (claimed, volatile, their bitstream back, released): the timing test twice after a new load. Every step passed. One output's table of 2026-12-26 is as good as today's own (10.0 and 9.6 ps rms); IRIG-B passes; the unexplained 40 ps come from the other pin of the same FMC pair.
+- **What follows for the card:** OUT0 and OUT1 share a pair, as do OUT2 and OUT3, OUT4 and OUT5. Two edges that must be exact and may fall together go on two pairs. No copper changes.
+- **Open, asked tonight:** two of the four outputs' fine tables moved by 21 and 30 ps in three days. The likely cause is the test's own order; `run_timing.py --only 12` asks it. `night.py` then runs the whole test once an hour until 08:40.
+- During the test RabbitEars' script read register 0 of our design four times by mistake; a read changes nothing there.
+- Its find on GTP receivers (the threshold moves with each reset) went to the DroneChirp session, which is at work in that repository.
