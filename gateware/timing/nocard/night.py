@@ -2,7 +2,7 @@
 """night.py - does what the timing core learned hold through a night? run_timing.py once an hour, with the chip's temperature beside it.
 
     night.py run --host petalinux@BOARD --until 08:40 --old FILE.json      preflight, listen, load, step 12 once, then a whole run every hour; at the end the keeper's bitstream back
-    night.py run --host petalinux@BOARD --until 08:40 --swept              every hour steps 1, 2 and 13 alone: the outputs' tables, learned over all counts (a minute and a half)
+    night.py run --host petalinux@BOARD --until 08:40 --swept              step 14 once, then every hour steps 1, 2 and 13 alone: the outputs' tables, learned over all counts (a minute and a half)
     night.py run --sim build/timing_sim --rounds 2                         the same loop against the simulator (a minute)
     night.py table [FOLDER]                                                what the runs of one night say (default: the newest night in build/zcu102_timing)
 
@@ -52,6 +52,10 @@ def night(a):
         code, text = call(a, "run", "--fmc", "--only", "1,2,12", secs=900)
         open(os.path.join(out, "neighbours.txt"), "w").write(text)
         say("step 12:\n    " + "\n    ".join(x.strip() for x in text.splitlines() if " past pad " in x or "fine table" in x or "PASSED" in x))
+    if a.swept:
+        code, text = call(a, "run", *([] if a.sim else ["--fmc"]), "--only", "1,2,14", secs=900)
+        open(os.path.join(out, "partner.txt"), "w").write(text)
+        say("step 14:\n    " + "\n    ".join(x.strip() for x in text.splitlines() if "partner's edge" in x or "PASSED" in x))
     n, t = 0, time.time()
     while (end is None or t + 300 < end) and (not a.rounds or n < a.rounds):
         time.sleep(max(0, t - time.time()))

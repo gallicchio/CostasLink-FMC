@@ -555,6 +555,39 @@ class Run:
             m.out(p, "low"), m.wr(0x818, 0)
         m.wr(0x818, sum(1 << p for p, _ in self.pads())), m.inputs(15)
 
+    def s14(self):
+        """how far a pair partner moves an edge, read over all counts: both edges walk together, a fixed time apart (only with --only 1,2,14; 3 minutes)"""
+        m = self.m
+        self.source(2, 3, 2, 3)
+        taps = range(0, 512, 128 if self.sim else 8)
+        apart = (2, 16) if self.sim else (-4, -1, 0, 1, 2, 3, 5, 8, 12, 20)          # ns from the partner's edge to this one
+        for p, k in self.pads():
+            q = p ^ 1
+            m.inputs(1 << k)
+
+            def mean(d):
+                """The edge's place, averaged over 2 ns of the stamper's line; the partner's edge d ns before it, or at rest."""
+                m.wr(0x818, 1 << p | (0 if d is None else 1 << q))
+                y = []
+                for j in (40, 41):
+                    m.fine(p, 0), m.fine(q, 0), m.out(p, "wave", period=1000, start=j)
+                    if d is not None:
+                        m.out(q, "wave", period=1000, start=j - d)
+                    self.second()
+                    for t in taps:
+                        m.fine(p, t), m.fine(q, t), m.wait(20)
+                        s = m.stamps(200 if self.sim else 1000, 200 if self.sim else 1000).of(k)
+                        x = s.tick % 125 * 8000 + s.sub * 8000 / 2 ** 18
+                        y.append(((x - x[0] + 5e5) % 1e6 - 5e5 + x[0]).mean())
+                m.fine(p, 0), m.fine(q, 0)
+                return np.array(y)
+            rest = mean(None)
+            d = np.array([(mean(a) - rest + 5e5) % 1e6 - 5e5 for a in apart])
+            again = ((mean(None) - rest + 5e5) % 1e6 - 5e5).mean()
+            self.keep("partner%d" % p, d.mean(1)), self.keep("partner_apart", list(apart)), self.keep("partner_again%d" % p, again)
+            self.say("pad %d, its partner's edge %s ns before its own" % (p, " ".join("%d" % a for a in apart)), " ".join("%.1f" % v for v in d.mean(1)) + " ps; at rest again %.1f" % again, abs(again) < 3, "under 3")
+        m.wr(0x818, sum(1 << p for p, _ in self.pads())), m.inputs(15)
+
     def s10(self):
         """what drifts, over minutes, first at rest, then with the processor's four cores at work, which warms the chip. The table is made anew before each look"""
         m = self.m
