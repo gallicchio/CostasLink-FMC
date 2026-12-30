@@ -1,12 +1,12 @@
 # The station's time: stamps, timed edges, 10 MHz, 1 pps, IRIG-B
 
-For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. Three states, 2026-12-29:
+For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu102/` is it beside the bring-up gateware (`../bringup/`), for the card on J5. Three states, 2026-12-30:
 
-- **Ran on a real chip** (a bare ZCU102, four runs of two loads, three days apart; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 12 to 13 ps rms, 10 with a table of the output's own errors; that table (tried on one output) and the inputs' delays outlived a new load and three days;
+- **Ran on a real chip** (a bare ZCU102, on three days and through a night; `nocard/BOARD_TEST.md`): the stamper, its calibration, the timed edges, 10 MHz, 125 MHz, 1 pps, IRIG-B out and in. One stamp is good to 4.6 to 5.4 ps rms; an edge at a random time to 9 to 13 ps rms, **8 on all four outputs with a table of the output's own errors, learned over all of the stamper's counts** (`Timing.learn()`); the inputs' delays held to 0.8 ps through a night;
   the 1 ns steps to 52 ps at the most; 1 pps leaves 9.8 ns after the second.
-- **A rule from it:** an output's edge leaves 40 ps early when the other output of its FMC pair switches just before it (measured one neighbour at a time; any other output moves it by 3 ps at most). Learn a table with the partner at rest. Two edges that must be exact and may fall together go on two pairs: OUT0 and OUT2, not OUT0 and OUT1.
+- **A rule from it:** an output's edge leaves 40 ps early when the other output of its FMC pair switches just before it (measured one neighbour at a time; any other output moves it by 3 ps at most). Learn a table with the partner at rest, and never in one place of the stamper: an edge from its own clock falls on one count and is read up to 30 ps wrong. Two edges that must be exact and may fall together go on two pairs: OUT0 and OUT2, not OUT0 and OUT1.
 - **Simulated only:** `card_rev.v`; the card's build in `zcu102/`, which is built and has run on nothing.
-- **Open:** the jitter of the output edges (needs a fast oscilloscope), a night's drift, another temperature, another board, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
+- **Open:** the jitter of the output edges (needs a fast oscilloscope), whether such a table holds through a night, a temperature further away than 3 degrees, another board, the stamper's error with a better ruler, everything on the card. The list for the next time is at the end of `nocard/BOARD_TEST.md`.
 
 | file | what |
 |---|---|

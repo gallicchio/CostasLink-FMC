@@ -181,15 +181,46 @@ Two runs of the mended runner, every step inside its limit both times. The chip 
   | LA06_P | **40 ps early** at 2 ns after the partner's | 1 ps |
   | LA06_N | **42 ps early**, the same place | 1.4 ps |
   | pad 0 (its partner is pad 1) | 2 ps in steps of 2 ns; up to 14 when the two edges all but coincide | 3 ps |
-- Alone, LA06_N shows the uneven halves of the clock as pads 0 and 1 do (every second ns 10 to 15 ps early), and a table of eight takes that off. LA06_P shows none of it.
+- Alone, LA06_N shows the uneven halves of the clock as pads 0 and 1 do (every second ns 10 to 15 ps early), and a table of eight takes that off. LA06_P shows none of it. *(Wrong, 2026-12-30: it does, 4 to 12 ps; see the next section.)*
 - **For the card:** OUT0 and OUT1 are LA06_P and LA06_N; OUT2 and OUT3 share LA10, OUT4 and OUT5 LA33. **Two edges that must be right to better than 40 ps and may fall together belong on two pairs, OUT0 and OUT2 say,** and an output's table is learned with its partner at rest. The figure is for 2 mA and slow edges on bare pins; with
   the card's buffers behind them it has to be measured again.
+
+## The night of 2026-12-29 and the morning after: learn a table over all counts
+
+Sixteen runs, one an hour from 17:20 to 08:24, all passed; the warmest of the chip's three thermometers went from 30.0 to 27.0 degC and back to 28.1. RabbitEars' bitstream went back, Linux ran on. Each run against the first (`night.py table`):
+
+| | pad 0 | pad 1 | pad 2 (LA06_P) | pad 3 (LA06_N) |
+|---|---:|---:|---:|---:|
+| 1 ns steps, largest rms change of the night | 1.0 ps | 1.6 | 2.8 | **5.6** |
+| the inputs' own delays, largest change | | 0.8 ps, all inputs | | |
+
+Through a new load (between the first run and the second): 0.5 to 0.9 ps. So pad 0 held to 1 ps, pads 1 to 3 did not. **But it was the reading that moved, not the outputs' tables:**
+
+- An edge made from the stamper's own clock meets its line always in the same place. All 2000 stamps may then fall on one count (their scatter was 0.00 ps at some steps), and their mean is the middle of that count, not the edge. Most counts are 7 ps wide, the widest 50 to 60.
+- The outputs as a whole leave 3 to 10 ps earlier when the chip has cooled by some 3 degrees (1 to 2 ps/K on pads 0 and 1, 3 to 5 on the slow FMC pads, input included; correlation with the temperature 0.85 to 0.96). That carries an edge from one count to the next, and the table seems to change. Computed with the measured widths, this one shift explains nearly half of the change on pads 2 and 3.
+
+**So the table was learned in another way** (`Timing.learn()`, step 13; the same design, pins and drive; two runs, 08:28 and 08:30): each of the eight ns is scanned with the whole fine delay, 64 steps, and averaged. Then 480 edges at random times, which had no part in it:
+
+| rms, first run / second run | pad 0 | pad 1 | pad 2 | pad 3 |
+|---|---:|---:|---:|---:|
+| no table | 13.5 / 13.0 ps | 11.9 / 12.0 | 9.9 / 9.3 | 10.0 / 10.6 |
+| learned in one place, as before | 9.0 / 8.5 | 8.6 / 8.7 | 9.4 / 8.7 | 8.2 / 8.8 |
+| **learned over all counts** | **8.5 / 8.1** | **7.9 / 8.0** | **8.5 / 8.0** | **7.5 / 8.0** |
+| the first run's table on the second run's edges | 8.1 | 8.1 | 8.0 | 8.0 |
+| the night's sixteen one-place tables on the same edges, best and worst | 8.9, 9.1 | 9.0, 9.3 | 10.0, 10.5 | 9.8, **12.6** |
+
+- Two such tables, two minutes apart, differ by 0.14 to 0.36 ps rms, 1.1 at most. The 8 ps contain one stamp's own error, 4.6 to 5.4.
+- **All four pads now show the same pattern:** every second ns leaves later than its neighbours, by 16 to 21 ps on pads 0 and 1, 8 to 17 on LA06_N, 4 to 12 on LA06_P. It comes from the clock they share. One place had hidden it on LA06_P.
+- **Read with care, because taken in one place:** the 40 ps by which a pair partner moves an edge, and the fine tables with the partner's edge on top. The effect is there on both pins and far above the 7 ps of a usual count; its size may be wrong by 10 ps or more.
+- **Not known yet:** whether a table learned over all counts holds through a night. The night's tables were all learned in one place.
+
+**For the card:** calibrate the stamper, then `learn()` every output with its partner at rest, about ten seconds each. The absolute delay of an output moves with the temperature by some ps per degree; a table does not take that off, a measured loop on the board does.
 
 ## Next time on the board
 
 The same three designs, the same pins and levels. `run --fmc` takes 3 and a half minutes.
 
-1. One night: `night.py`, a whole run once an hour, with the chip's temperature beside it. Do the tables of all four pads hold to 1 ps rms, and the inputs' delays to 2 ps? If so the card's program learns them once and keeps them; if not it learns them at every start, or as often as the drift asks.
+1. One night with `night.py run … --swept`: does a table learned over all counts hold to 1 ps rms? If so the card's program learns it once and keeps it; if not, at every start. (The first night, 2026-12-29, answered for the inputs' delays: 0.8 ps, they hold.) And the pair partner's 40 ps again, scanned over all counts.
 2. The inputs' delays hold for one bitstream and one source: the way from the source to each input is in them, so the stepped clock's edge gives other numbers. **On the card it needs one pulse from outside on all jacks, through a splitter and equal cables.**
 3. Another board: is its table another one?
 4. **For Jason, with an instrument: the jitter of the output edges.** No measurement inside the FPGA can show it, as the stamper has the same clock.

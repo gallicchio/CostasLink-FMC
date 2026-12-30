@@ -164,6 +164,28 @@ class Timing:
         x = x[x <= taps[-1]]
         self.places[k] = np.asarray(ns8, float), np.interp(x, taps, fine_ps)
 
+    def learn(self, k, ch, second, taps=range(0, 512, 8), n=1000, step_us=1000):
+        """Measures output k by input ch, which must see it, after a calibration, and keeps the result. Every ns of a tick is scanned with the whole fine delay and the readings are averaged:
+        one place alone is read with the error of the one or two counts it falls on, up to 30 ps (BOARD_TEST.md, 2026-12-30). `second()` waits until a new second has begun: a wave takes its
+        phase then. The other output of the same pair must be at rest. Returns ns8, fine and the readings (8 rows), in ps. It leaves the output on `wave`, the inputs on ch alone."""
+        taps, y = np.asarray(list(taps)), []
+        self.inputs(1 << ch)
+        for j in range(8):
+            self.fine(k, 0), self.out(k, "wave", period=1000, start=j), second()
+            row = []
+            for t in taps:
+                self.fine(k, int(t)), self.wait(20)
+                s = self.stamps(n, step_us).of(ch)
+                x = s.tick % 125 * float(TICK) + s.sub * SUB
+                row.append(((x - x[0] + 5e5) % 1e6 - 5e5 + x[0]).mean())
+            y.append(np.unwrap(row, period=1e6) - 1000 * j)
+        self.fine(k, 0)
+        y = np.array(y)
+        y = y - np.round((y[:, :1] - y[0, 0]) / 1e6) * 1e6
+        ns8, fine = y.mean(1) - y.mean(), y.mean(0) - y.mean()
+        self.learned(k, ns8, taps, fine - fine[0])
+        return ns8, fine - fine[0], y
+
     def place(self, k, ps):
         """The whole ns and the tap that bring output k nearest to `ps` after a second; ns may be -1: the second before."""
         ns8, fine = self.places[k]

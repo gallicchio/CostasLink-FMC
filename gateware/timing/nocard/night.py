@@ -2,6 +2,7 @@
 """night.py - does what the timing core learned hold through a night? run_timing.py once an hour, with the chip's temperature beside it.
 
     night.py run --host petalinux@BOARD --until 08:40 --old FILE.json      preflight, listen, load, step 12 once, then a whole run every hour; at the end the keeper's bitstream back
+    night.py run --host petalinux@BOARD --until 08:40 --swept              every hour steps 1, 2 and 13 alone: the outputs' tables, learned over all counts (a minute and a half)
     night.py run --sim build/timing_sim --rounds 2                         the same loop against the simulator (a minute)
     night.py table [FOLDER]                                                what the runs of one night say (default: the newest night in build/zcu102_timing)
 
@@ -47,15 +48,16 @@ def night(a):
             say(step, "ok" if not code else "FAILED\n" + text[-1500:])
             if code:
                 return 1                                                           # the runner has said what stopped it; the keeper's file is not loaded blindly
-    code, text = call(a, "run", "--fmc", "--only", "1,2,12", secs=900)
-    open(os.path.join(out, "neighbours.txt"), "w").write(text)
-    say("step 12:\n    " + "\n    ".join(x.strip() for x in text.splitlines() if " past pad " in x or "fine table" in x or "PASSED" in x))
+    if not a.swept:
+        code, text = call(a, "run", "--fmc", "--only", "1,2,12", secs=900)
+        open(os.path.join(out, "neighbours.txt"), "w").write(text)
+        say("step 12:\n    " + "\n    ".join(x.strip() for x in text.splitlines() if " past pad " in x or "fine table" in x or "PASSED" in x))
     n, t = 0, time.time()
     while (end is None or t + 300 < end) and (not a.rounds or n < a.rounds):
         time.sleep(max(0, t - time.time()))
         w0 = warm(a)
         before = set(glob.glob(os.path.join(rt.OUT, "run_*.json")))
-        code, text = call(a, "run", *([] if a.sim else ["--fmc"]), *(["--old", a.old] if a.old else []), *(["--only", "1,2,3"] if a.sim else []), secs=900)
+        code, text = call(a, "run", *([] if a.sim else ["--fmc"]), *(["--old", a.old] if a.old else []), *(["--only", "1,2,13"] if a.swept else ["--only", "1,2,3"] if a.sim else []), secs=900)
         if a.host and rt.ssh(a.host, "cat /proc/sys/kernel/random/boot_id") != boot:
             say("the board has started anew: the night ends, nothing more is sent"); return 1
         name = os.path.join(out, "%02d" % n)
@@ -74,6 +76,8 @@ def night(a):
 
 def table(folder):
     d = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(folder, "[0-9][0-9].json")))]
+    if any("map0" in x for x in d):
+        return swept([x for x in d if "map0" in x])
     d = [x for x in d if "tap0" in x]
     if not d:
         raise SystemExit("no whole run in " + folder)
@@ -87,10 +91,27 @@ def table(folder):
         print("%s  %5.1f C  table %s  fine %4.1f  inputs %4.2f  edges %s  %s" % (x["when"][5:16], max(x["warm"][0]), " ".join("%4.1f" % v for v in ns), tap, off, " ".join("%4.1f" % v for v in ed), "ok" if x["text_ok"] else "NOT PASSED: %s" % x.get("faults")))
 
 
+def swept(d):
+    """Each swept table against the first of the night: on their own, and on the same random edges, the last run's."""
+    def learned(x, p):
+        y = np.array(x["map%d" % p]).reshape(8, -1)
+        return y.mean(1) - y.mean(), y.mean(0) - y.mean()
+    pads = [p for p in range(4) if "map%d" % p in d[0]]
+    print("each run's tables against the first run's, ps, by pad. ns: rms change of the eight ns; fine: rms and largest change of the fine delay's; edges: rms of the last run's random edges with this run's table")
+    for x in d:
+        ns, fine, big, ed = [], [], [], []
+        for p in pads:
+            (a, f), (a0, f0) = learned(x, p), learned(d[0], p)
+            n, tap, t = np.array(d[-1]["shots%d" % p]).reshape(-1, 3).T
+            ns.append((a - a0).std()), fine.append((f - f0).std()), big.append(np.abs(f - f0).max())
+            ed.append((t - a[n.astype(int)] - np.interp(tap, np.arange(0, 512, 512 // len(f)), f)).std())
+        print("%s  %5.1f C " % (x["when"][5:16], max(x["warm"][0])) + "  ".join(w + " " + " ".join("%4.*f" % (k, v) for v in vs) for w, vs, k in (("ns", ns, 2), ("fine", fine, 2), ("largest", big, 1), ("edges", ed, 1))) + ("  ok" if x["text_ok"] else "  NOT PASSED: %s" % x.get("faults")))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=("run", "table")), ap.add_argument("folder", nargs="?")
-    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--until"), ap.add_argument("--old"), ap.add_argument("--rounds", type=int, default=0)
+    ap.add_argument("--host"), ap.add_argument("--sim"), ap.add_argument("--until"), ap.add_argument("--old"), ap.add_argument("--rounds", type=int, default=0), ap.add_argument("--swept", action="store_true")
     a = ap.parse_args()
     if a.what == "table":
         return table(a.folder or sorted(glob.glob(os.path.join(rt.OUT, "night_*")))[-1])
