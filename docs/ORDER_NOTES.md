@@ -66,20 +66,24 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 ## What to buy first
 
-**Jason, 2026-12-29: "Go with rev C. [...] If i can do global sourcing, let's try that."** So, in this order:
+**Jason bought the scarce parts on 2026-12-30, about 10:35,** for this card and the others in one purchase (`~/pcbs/GLOBAL_SOURCING.md` has whose is whose). This card's share, for two boards:
 
-1. **First, by Global Sourcing: 3 of ADL5380ACPZ-R7 and 3 of 549BACB001937ACG.** In the JLCPCB account: Parts Manager, Order Parts, Global Sourcing Parts; search the maker's number, compare the sellers, add, pay. It has to be paid within an hour and cannot be taken back. 1 to 3 business days of review, then 9 to 20
-   ([their help page](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service), read 2026-12-29): from December 30 that is February 2 at the latest, four days before the Spring Festival. Pieces sourced so cannot be mixed with the shelf's one ADL5380 in an order.
-2. **The same day, from JLCPCB's shelf** (Parts Manager, Order Parts): 5 HHM1907B1, 20 YC124-FR-0768RL, 6 MC100EP52DG, 32 TLV3801DSGR, and since 2026-12-30 3 each of LMK1D1204RGTR, LTC5510IUF, NB7L1008MNTXG and CDCLVD1204RGTR (the table below). Everything for all boards together: `~/pcbs/GLOBAL_SOURCING.md`.
-3. **What Global Sourcing does not offer** is bought and sent in: `~/pcbs/CONSIGNMENT.md` has the row, the sellers, the other Si549 numbers that fit, and why there is no good substitute.
-4. **If only the oscillator cannot be had, order without it** and solder it on later: the card is then the radio without its station clock (`docs/REVC_PLAN.md`, section 5).
-5. When the parts are there: the release is made again that day, then the order.
+| from | parts | state |
+|---|---|---|
+| **pre-order** | 3 ADL5380ACPZ-R7, 3 of 549BACB001937ACG | **not certain yet:** JLCPCB confirms price and delivery within 48 hours, by about January 1, and refunds what it cannot buy |
+| JLCPCB's shelf | 32 TLV3801DSGR, 6 MC100EP52DG, 5 HHM1907B1, 23 YC124-FR-0768RL, 3 each of LMK1D1204RGTR, LTC5510IUF#TRPBF, NB7L1008MNTXG, CDCLVD1204RGTR | in the library as soon as they are paid |
 
-Asked again for all 168 codes on 2026-12-29 at 18:00: the same two are short, nothing else. Thin, for two boards: HHM1907B1 (6 free), LTC5510 (18), MC100EP52 (28), YC124-FR-0768RL (31), NB7L1008 (33), CDCLVD1204 (59).
+1. **Still to buy: twelve Amphenol RF 132322** from Digi-Key, the jacks that are soldered by hand (2. below).
+2. **When both pre-ordered parts are booked in:** the release is made again that day (`python3 mfg/make_release.py`; it knows what is in the library, `BOUGHT` in `gen/board_info.py`), then the order.
+3. **On the order's BOM page, take these ten lines from "My parts lib", and no more than this card's share.** Other boards' pieces of the same numbers lie there too. One part number comes from one source: the five baluns from the shelf do not mix with the 80 pre-ordered for DroneSAR.
+4. **No spare** of the comparators (32 of 32) and of the MC100EP52 (6 of 6).
+5. **If a pre-order fails:** the part is bought elsewhere and sent in; `~/pcbs/CONSIGNMENT.md` has the sellers, the other Si549 numbers that fit, and why there is no good substitute. Without the ADL5380 there is no receiver. **Without the oscillator the boards can be ordered all the same,** and it is soldered on later: the card is then the radio without its station clock (`docs/REVC_PLAN.md`, section 5).
+
+**What follows is how these parts were chosen and what they cost and had in stock before the purchase.**
 
 Stock below: JLCPCB on 2026-12-29 at 13:16, Digi-Key's page for the ADL5380 the same day; its other rows are of 2026-12-24, 22:19. "Free" is what an order can still take, the smaller of `stockCount` and `canPresaleNumber`.
 
-**1. Into the JLCPCB library** (Parts Manager, Order Parts), **as early as possible.** Without the first three the board cannot be built, and nothing else fits their places.
+**1. Into the JLCPCB library: done on 2026-12-30.** Without the first three the board cannot be built as drawn, and nothing else fits their places.
 
 | code | part | where | placed on two boards | buy | free | each | sum |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -118,7 +122,7 @@ Together about $420 (JLCPCB's at the prices of 2026-12-29 and 30; its catalogue 
 
 - **The release is written again on the day of the order** (`python3 mfg/make_release.py`, a few minutes): stock changes by the hour, and it stops when a part ran short.
 - **Three files are uploaded, all with `_revC_` in the name.** Nothing of another board lies beside them in `mfg/release_revC/` any more (until 2026-12-24 the shorter rev A's files did).
-- **The scarce parts are bought first** (the section above).
+- **The scarce parts are in the library** (the section above), the two pre-ordered ones booked in.
 - **The amplifier U860, U870 is the THS4541QRGTRQ1 (C2868716), 3 x 3 mm,** since 2026-12-24 (DESIGN_NOTES 19.16, 19.19): 4 needed, 3199 free. The 2 x 2 mm THS4541IRUNR of the first version does not fit this board.
 - The Gerbers opened in a viewer (KiCad's or JLCPCB's) and looked at layer by layer.
 - `PLACEMENT_CHECKS.txt` against the preview: pin 1 of every listed part on the board's pin-1 mark.

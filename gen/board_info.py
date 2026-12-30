@@ -17,9 +17,12 @@ JACKS_BY_HAND = True
 # Parts that JLCPCB has not on its shelf, bought before the order through its Global Sourcing or bought by Jason and sent in (consigned): ref -> (maker's
 # number, what it is, what to know, JLCPCB's code for it). They stay in the BOM and the placement list; FABRICATION_NOTES.txt says so at its top.
 CONSIGNED = {"Y1510": ("549BACB001937ACG", "the station clock's oscillator, Skyworks Si549, the kind that distributors stock",
-                       "ECP5-white-rabbit takes the same part: one purchase can serve both. The board also takes a made-to-order 549BACC......ACG (enable on pin 2, active high).", "C17333112"),
-             "U850": ("ADL5380ACPZ-R7", "the receiver's I/Q mixer, Analog Devices", "0 free on 2026-12-28, 3 two days before. DroneSAR takes the same part. If the "
-                      "BOM page shows enough of it on the shelf on the day, that will do.", "C579152")}
+                       "Three pre-ordered on 2026-12-30; JLCPCB confirms price and delivery by about January 1. ECP5-white-rabbit has five more in the same library. The board also takes a made-to-order 549BACC......ACG (enable on pin 2, active high).", "C17333112"),
+             "U850": ("ADL5380ACPZ-R7", "the receiver's I/Q mixer, Analog Devices", "Three pre-ordered on 2026-12-30; JLCPCB confirms price and delivery by about January 1. DroneSAR has five more in the same library.", "C579152")}
+# Bought from JLCPCB's shelf ahead of the order, 2026-12-30; they wait in Jason's library there ("My parts lib"), beside other boards' pieces of the same numbers: code -> (this card's share, name).
+# The release does not ask the shelf for a part of which this is enough.
+BOUGHT = {"C3658765": (32, "TLV3801DSGR"), "C603229": (6, "MC100EP52DG"), "C2985730": (3, "LMK1D1204RGTR"), "C688646": (3, "LTC5510IUF#TRPBF"), "C899920": (3, "NB7L1008MNTXG"),
+          "C485561": (3, "CDCLVD1204RGTR"), "C531388": (5, "HHM1907B1"), "C728752": (23, "YC124-FR-0768RL")}
 AUTHORS = "Jason Gallicchio and Claude"
 DESIGNER = "Jason Gallicchio"
 URL = "github.com/gallicchio/CostasLink-FMC"

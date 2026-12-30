@@ -94,6 +94,8 @@ def supply(P):
         free, buy, name, ts = look(code, n)
         where = "%s%s" % (", ".join(refs[:6]), " ..." if len(refs) > 6 else "")
         t = twins.get(code)
+        if BI.BOUGHT.get(code, (0,))[0] >= buy:                    # it lies in the library already: notes() lists it
+            continue
         if free < buy and t:
             tfree, tbuy, tname, tts = look(t["code"], n)
             if tfree >= tbuy:
@@ -135,10 +137,13 @@ def notes(B, P, rows, supplied, gerbers, zpath):
             N += OF.wrap("  " + t)
         N += [""]
     for ref, (mpn, what, note, code) in sorted(BI.CONSIGNED.items()):
-        N += OF.wrap("%s IS BOUGHT FIRST: %s (%s), %s at JLCPCB, which has none on its shelf. Ask its Global Sourcing for %d, for %d boards and one spare (Parts "
-                     "Manager, Order Parts). If it does not offer them, buy them from a distributor and send them in (Parts Manager, Consigned Parts). Order the boards "
-                     "when they are booked in, and see on the BOM page that this line has found them: without them JLCPCB leaves the part off. %s"
-                     % (ref, mpn, what, code, RC.BOARDS + 1, RC.BOARDS, note)) + [""]
+        N += OF.wrap("%s COMES FROM 'MY PARTS LIB': %s (%s), %s at JLCPCB, which has none on its shelf. %s Order the boards when %d of them are booked in, and see on the "
+                     "BOM page that this line has found them: without them JLCPCB leaves the part off. If they do not come: ORDER_NOTES.md, 'What to buy first'."
+                     % (ref, mpn, what, code, note, RC.BOARDS)) + [""]
+    if BI.BOUGHT:
+        N += OF.wrap("ALSO FROM 'MY PARTS LIB', bought ahead for this card. Choose the library for these lines on the BOM page and take no more than this card's share, as other "
+                     "boards' pieces of the same numbers lie there too: " + ", ".join("%s %s (%d placed, share %d)" % (c, w, n[c] * RC.BOARDS, k)
+                                                                                     for c, (k, w) in sorted(BI.BOUGHT.items()) if n[c]) + ".") + [""]
     if BI.JACKS_BY_HAND:
         N += OF.wrap("%s ARE NOT IN THIS ORDER: Amphenol RF 132322, %d for %d boards, bought elsewhere and soldered by hand (JACKS_BY_HAND.txt). "
                      "JLCPCB leaves them off." % (" and ".join(B.jacks), len(B.jacks) * RC.BOARDS, RC.BOARDS)) + [""]

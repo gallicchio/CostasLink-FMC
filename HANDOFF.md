@@ -3,7 +3,7 @@
 | | files for the order | the board's KiCad files | state |
 |---|---|---|---|
 | **rev B** | **`mfg/revB-potential-release-2026-12-26/`**, frozen: never change them in place | the tag `revB-potential-release-2026-12-26` | Can be ordered. **Known since its freeze:** its six fiducials have no copper; JLCPCB's rails bring fiducials of their own (the review of 2026-12-26, finding 2). Not ordered |
-| **rev C** | `mfg/release_revC/`, a **candidate** | `hardware/`, on `main` | **reviewed from top to bottom on 2026-12-26 and corrected** (`design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`): ready once its Si549 and its ADL5380 are bought (since 2026-12-28 the Si549 is the stocked kind: no part number to ask for). Not ordered |
+| **rev C** | `mfg/release_revC/`, a **candidate** | `hardware/`, on `main` | **reviewed from top to bottom on 2026-12-26 and corrected** (`design-reviews/2026-12-26_Claude-Opus-5.6/REPORT.md`): ready to order once its Si549 and its ADL5380 have come (pre-ordered on 2026-12-30, to be confirmed by about January 1; the other scarce parts are bought: `docs/ORDER_NOTES.md`). Not ordered |
 
 Everything outside rev B's folder (schematic, `gen/`, `hardware/`, `gateware/bringup`, the documents) is rev C's from here on; only the parts of the text that say so are still rev B's. Rev B's own program and gateware are at the tag:
 `git worktree add ../CostasLink-revB revB-potential-release-2026-12-26`. The bring-up program of rev C refuses a rev B card.
@@ -65,7 +65,7 @@ with its part; the plotted copper joins what the circuit joins (`tools/net_plott
 - **The board is made from rev B's**, not generated anew: `python3 tools/revc_build.py place`, `pair`, `route 25 FORMER`. Every change to rev B's copper is in `tools/revc_eco.py`, every new part's place in `tools/revc_place.py`. Each stage starts itself under a limit of
   16 GB. Then `python3 tools/revc_review.py build/revC/s7.kicad_pcb hardware/CostasLink-FMC.kicad_pcb` (the review's changes: the mute's track, seven ground vias, the 12 V pour under the DC jack's live foot, the 3.8 V converter's wider switch node), then `python3 tools/revc_feed_diodes.py IN OUT` (2026-12-29: a Schottky diode at each antenna feed, DESIGN_NOTES 19.25), then `python3 tools/revc_sheet_round.py IN OUT` (2026-12-29: two parts and seven values that the data sheets ask for, 19.26), `tools/trial_checks.py`, and when it has passed `tools/trial_checks.py --install`, which runs nothing and refuses if a source has changed since.
 - **The router** (`tools/multi_route.cpp`) needs 1.9 GB and about a minute a pass; from a former answer it is whole in 5 to 10 passes. `tests/test_router.py` holds the faults it once had.
-- **Before the order:** the Si549 (Y1510, since 2026-12-28 the stocked 549BACB001937ACG) and the ADL5380 (U850) are bought through JLCPCB's Global Sourcing, or bought elsewhere and sent in; three scarce parts are bought first; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
+- **Before the order:** the Si549 (Y1510, since 2026-12-28 the stocked 549BACB001937ACG) and the ADL5380 (U850) are pre-ordered at JLCPCB since 2026-12-30 and must be booked in; eight scarce parts were bought from its shelf the same day and come from "My parts lib"; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
 - The leak along the board from the TX jack to the transmit/receive switch's other jacks is -56 dB or less (3D solve), under the switch's own -51 dB (data sheet).
 - **At a link's idle all eight comparator lines are low (0x00)**: two of each axis watch the negative leg (`docs/INTERFACES.md`, Polarity). `settle.v` had 0x33 until 2026-12-29 and would never have answered.
 - **The turnaround by the card's own ring**: `clfmc.py turnaround --load`, with a cable and 40 dB of pads from TX OUT to RX IN and a bitstream whose core has `FAST` set (both have it since 2026-12-29). The chip's own test on a bare ZCU102 is `gateware/fastpath/chip/run_chip.py`, with `--memory` for the table that software fills.
@@ -116,9 +116,9 @@ when nothing but C5 (or a part to buy) is unmet and no source has changed since.
 
 What waits for Jason:
 
-1. **Buy the ADL5380, the balun HHM1907B1, the TLV3801 and the resistor array YC124-FR-0768RL at once:** 3, 6, 35 and 31 are left for the 2, 5, 34 and 20 this order takes, and other boards want the first three too.
+1. **The scarce parts are bought** (2026-12-30; the ADL5380 and the Si549 as pre-orders that JLCPCB confirms by about January 1): `docs/ORDER_NOTES.md`, "What to buy first".
    For boards in February the order goes in by about 14 January (JLCPCB's Spring Festival break).
-2. **Six Amphenol 132322 jacks** from Digi-Key (four and two spare), soldered by hand. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
+2. **Twelve Amphenol 132322 jacks** from Digi-Key (ten and two spare), soldered by hand. `JACKS_BY_HAND` in `gen/board_info.py` turns this round.
 3. **The two stand-ins** in the BOM (`mfg/stand_ins.json`), his to confirm at the order: the TCA9511A does not free a stuck I2C bus by itself; the MX1025D is another maker's trigger driver that nobody here has measured.
    The order's estimate with both stand-ins: $1,790 to $1,920 delivered for five boards, two of them assembled (`mfg/cost_estimate.py`, asked 2026-12-24; scaled from another
    board's cart, not a quotation).
