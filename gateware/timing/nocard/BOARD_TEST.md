@@ -1,6 +1,6 @@
 # The test on a bare ZCU102, step by step
 
-What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **Run on 2026-12-26, twice, and on 2026-12-29 after a new load, twice; the results are at the end. On 2026-12-29 another design on the same board measured how long its own wires to J5 are ([below](#how-long-the-boards-own-wires-to-j5-are-2026-12-29-measured)).** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
+What is tried: the time stamper, the timed edges, 10 MHz, 125 MHz, 1 pps and IRIG-B, on a real chip for the first time, with no card. **Run on 2026-12-26, twice, on 2026-12-29 after a new load, twice, and through the two nights that followed; the results are at the end. On 2026-12-29 another design on the same board measured how long its own wires to J5 are ([below](#how-long-the-boards-own-wires-to-j5-are-2026-12-29-measured)).** Pins and nets: AMD's UG1182 v1.7 and the board's schematic, rev 1.0.
 
 The rules for this board: Linux on it stays running. No power switching, no JTAG, no console, no flash, no change to the SD card's boot files. If Linux stops answering: stop, tell the coordinating session, touch nothing more.
 
@@ -178,11 +178,11 @@ Two runs of the mended runner, every step inside its limit both times. The chip 
 
   | an edge, against the same edge with everything else at rest | beside its pair partner | beside any other of the four |
   |---|---|---|
-  | LA06_P | **40 ps early** at 2 ns after the partner's | 1 ps |
+  | LA06_P | **40 ps early** at 2 ns after the partner's (read over all counts on 2026-12-30: 47 at most) | 1 ps |
   | LA06_N | **42 ps early**, the same place | 1.4 ps |
   | pad 0 (its partner is pad 1) | 2 ps in steps of 2 ns; up to 14 when the two edges all but coincide | 3 ps |
 - Alone, LA06_N shows the uneven halves of the clock as pads 0 and 1 do (every second ns 10 to 15 ps early), and a table of eight takes that off. LA06_P shows none of it. *(Wrong, 2026-12-30: it does, 4 to 12 ps; see the next section.)*
-- **For the card:** OUT0 and OUT1 are LA06_P and LA06_N; OUT2 and OUT3 share LA10, OUT4 and OUT5 LA33. **Two edges that must be right to better than 40 ps and may fall together belong on two pairs, OUT0 and OUT2 say,** and an output's table is learned with its partner at rest. The figure is for 2 mA and slow edges on bare pins; with
+- **For the card:** OUT0 and OUT1 are LA06_P and LA06_N; OUT2 and OUT3 share LA10, OUT4 and OUT5 LA33. **Two edges that must be right to better than 50 ps and may fall within 20 ns of each other belong on two pairs, OUT0 and OUT2 say,** and an output's table is learned with its partner at rest. The figure is for 2 mA and slow edges on bare pins; with
   the card's buffers behind them it has to be measured again.
 
 ## The night of 2026-12-29 and the morning after: learn a table over all counts
@@ -211,16 +211,57 @@ Through a new load (between the first run and the second): 0.5 to 0.9 ps. So pad
 
 - Two such tables, two minutes apart, differ by 0.14 to 0.36 ps rms, 1.1 at most. The 8 ps contain one stamp's own error, 4.6 to 5.4.
 - **All four pads now show the same pattern:** every second ns leaves later than its neighbours, by 16 to 21 ps on pads 0 and 1, 8 to 17 on LA06_N, 4 to 12 on LA06_P. It comes from the clock they share. One place had hidden it on LA06_P.
-- **Read with care, because taken in one place:** the 40 ps by which a pair partner moves an edge, and the fine tables with the partner's edge on top. The effect is there on both pins and far above the 7 ps of a usual count; its size may be wrong by 10 ps or more.
-- **Not known yet:** whether a table learned over all counts holds through a night. The night's tables were all learned in one place.
+- **Read with care, because taken in one place:** the 40 ps by which a pair partner moves an edge, and the fine tables with the partner's edge on top. *(Read again over all counts the next evening: up to 49 ps, see the next section.)*
+- Not known on that morning: whether a table learned over all counts holds through a night. *(It does, see the next section.)*
 
 **For the card:** calibrate the stamper, then `learn()` every output with its partner at rest, about ten seconds each. The absolute delay of an output moves with the temperature by some ps per degree; a table does not take that off, a measured loop on the board does.
+
+## The night of 2026-12-30: a table learned once holds, and the pair partner's true size
+
+`night.py run --swept` on the same board, design, pins and drive: first step 14, then sixteen runs of steps 1, 2 and 13, one an hour from 17:04 to 08:04. All passed. The chip stayed between 29.3 and 31.6 degC, RabbitEars' bitstream went back, Linux ran on.
+
+**A table learned over all counts is learned once and kept.** Each run's tables against the first run's, the worst of the night:
+
+| | pad 0 | pad 1 | pad 2 (LA06_P) | pad 3 (LA06_N) |
+|---|---:|---:|---:|---:|
+| 1 ns steps, rms change | 0.7 ps | 0.7 | 0.7 | 0.4 |
+| the night before, learned in one place | 1.0 | 1.6 | 2.8 | 5.6 |
+| fine delay, rms change | 0.5 | 0.9 | 0.4 | 0.4 |
+| largest change of any one entry | 2.1 | 1.9 | 1.7 | 1.3 |
+
+And on edges at random times, which had no part in any table (rms, best and worst of the runs):
+
+| the table used | pad 0 | pad 1 | pad 2 | pad 3 |
+|---|---:|---:|---:|---:|
+| each run's own, minutes old | 7.5 to 8.3 ps | 7.1 to 8.1 | 7.5 to 8.4 | 7.3 to 8.2 |
+| **the first run's, up to 15 hours old** | 7.5 to 8.3 | 7.2 to 8.0 | 7.5 to 8.4 | 7.3 to 8.2 |
+| the morning's (08:29), with another design loaded in between | 7.4 to 8.3 | 7.2 to 8.1 | 7.5 to 8.3 | 7.2 to 8.2 |
+
+- So the drift that the first night seemed to show was mostly the way of reading, as supposed.
+- **Its limits:** one board, one bitstream, and a chip that moved by 2.2 degrees only. How far a table holds over a wide range of temperature is not known.
+
+**The pair partner, read over all counts** (step 14; both edges rise and walk together over 2 ns; against the same edge with the partner at rest):
+
+| the partner's edge comes | 4 ns after | 1 ns after | together | 1 ns before | 2 | 3 | 5 | 8 | 12 | 20 ns before |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LA06_P moves by | 1 ps | -25 | -41 | -43 | -41 | **-47** | -33 | -23 | -10 | -2 |
+| LA06_N | 1 | -26 | -38 | -46 | -44 | **-49** | -35 | -25 | -13 | -2 |
+| pad 0 (memory pin) | -1 | -1 | 0 | -2 | -2 | -1 | -1 | -1 | 0 | 0 |
+| pad 1 | -1 | -1 | 1 | -2 | -1 | 0 | 1 | 0 | 0 | 0 |
+
+- Minus is early. The 40 ps were right, a little small: up to 49 ps at 3 ns. Two edges that coincide move **both**, by about 40 ps.
+- It is over 20 ns after the partner's edge. An edge that has already left is still moved if the partner's follows within a nanosecond or so (these pads' edges are slow); 4 ns later it is not.
+- Not measured: a partner that falls while this one rises.
+- **For the card:** 20 ns between two edges of one pair, or two pairs.
+
+**A fault in step 13, found in this night's records and mended.** It read the counter of late edges after the command that clears it, so its "0 late" said nothing. And 11 of the night's 3840 groups of eight edges are missing without a word, all before 22:05. No figure above rests on them. Most likely commands were held up on the network for more than the 50 ms that the program allowed; the records cannot prove it.
+Step 13 now reads the counts first, reports every group that is missing and why, fails if one is missing without a late command, and allows 80 ms. In the simulator, with commands made late, it counts them. On the board on 2026-12-31 at 08:07: 240 of 240 groups arrived, and 240 of 240 with only 20 ms allowed.
 
 ## Next time on the board
 
 The same three designs, the same pins and levels. `run --fmc` takes 3 and a half minutes.
 
-1. One night with `night.py run … --swept`: does a table learned over all counts hold to 1 ps rms? If so the card's program learns it once and keeps it; if not, at every start. (The first night, 2026-12-29, answered for the inputs' delays: 0.8 ps, they hold.) And the pair partner's 40 ps again, scanned over all counts.
+1. A table over a wide range of temperature: a cold start, or the chip warmed. (Both nights had 3 degrees or less.) And the pair partner's effect when it falls while the other rises.
 2. The inputs' delays hold for one bitstream and one source: the way from the source to each input is in them, so the stepped clock's edge gives other numbers. **On the card it needs one pulse from outside on all jacks, through a splitter and equal cables.**
 3. Another board: is its table another one?
 4. **For Jason, with an instrument: the jitter of the output edges.** No measurement inside the FPGA can show it, as the stamper has the same clock.

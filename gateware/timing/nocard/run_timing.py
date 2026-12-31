@@ -509,6 +509,8 @@ class Run:
                 self.say("pad %d's fine table, its partner's edge at %d ns, against the partner at rest" % (p, start), "%.1f to %.1f ps" % (d.min(), d.max()))
         m.wr(0x818, sum(1 << p for p, _ in self.pads())), m.inputs(15)
 
+    LEAD = 80_000_000                                                              # ns from reading the clock to a group's first edge: 48 commands over the network must fit in
+
     def s13(self):
         """each output's table learned over all of the stamper's 2 ns, and in one place of it; then edges at random times that judge both (only with --only 1,2,13; a minute and a half)"""
         m = self.m
@@ -520,11 +522,11 @@ class Run:
             spot = y[:, 0] - y[:, 0].mean(), y[0] - y[0].mean()                    # as steps 6 and 8 learn it: the ns at fine 0, the fine delay at one ns
             self.keep("map%d" % p, y.ravel())
             m.fine(p, 0), m.out(p, "low"), m.out(p, "edges"), m.wait(100)
-            got = []
+            got, count = [], []
             for _ in range(3 if self.sim else 60):
                 m.inputs(1 << k), m.flush()
                 sec, tick = m.now()
-                t0, want = tick * 8 + (60_000 if self.sim else 50_000_000), []
+                t0, want = tick * 8 + (60_000 if self.sim else self.LEAD), []
                 for i in range(8):
                     n, f = t0 + i * 2000 + int(rng.integers(0, 900)), int(rng.integers(0, taps[-1] + 1))
                     n, sec1 = n % 1_000_000_000, sec + n // 1_000_000_000
@@ -532,12 +534,15 @@ class Run:
                         n -= 1000
                     m.edge(p, sec1, n, 1, f), m.edge(p, sec1, n + 500, 0, f), want.append((sec1, n, f))
                 m.wait(100 if self.sim else 100_000)
-                g = Stamps([int(x, 16) for x in m.l.ask("f 100").split()])
+                g, e = Stamps([int(x, 16) for x in m.l.ask("f 100").split()]), m.edges_done(p)
+                count.append((e["sent"], e["late"], len(g)))                       # before the queue is emptied: that clears the counts
                 if len(g) == 8:
                     got += [(n % 8, f, (a - b) * 1e12 + c - 1000.0 * n) for a, c, (b, n, f) in zip(g.sec, g.ps, want)]
                 m.wr(0x12C + 0x40 * p, 0)
-            late, got = m.edges_done(p)["late"], np.array(got)
-            self.keep("shots%d" % p, got.ravel())
+            got, count = np.array(got), np.array(count)
+            lost = ((count[:, 1] == 0) & ((count[:, 0] != 16) | (count[:, 2] != 8))).sum()
+            self.keep("shots%d" % p, got.ravel()), self.keep("count%d" % p, count.ravel())
+            self.say("pad %d: groups of eight edges sent, used, spoiled by commands that came late, spoiled without that" % p, "%d, %d, %d, %d" % (len(count), len(got) // 8, (count[:, 1] > 0).sum(), lost), lost == 0, "none of the last")
             if not len(got):
                 self.say("pad %d: no edges came" % p, "", False)
                 continue
@@ -551,7 +556,7 @@ class Run:
             self.keep("left%d" % p, r)
             self.say("pad %d: the eight ns, swept" % p, " ".join("%.1f" % v for v in swept[0]) + " ps")
             self.say("   the eight ns, in one place", " ".join("%.1f" % v for v in spot[0]) + " ps")
-            self.say("   %d random edges, rms: no table; learned in one place; swept; the ns swept, the fine delay a line" % len(x), "%.1f; %.1f; %.1f; %.1f ps; %d late" % (*r, late), late == 0 and r[2] < 30, "none late, under 30")
+            self.say("   %d random edges, rms: no table; learned in one place; swept; the ns swept, the fine delay a line" % len(x), "%.1f; %.1f; %.1f; %.1f ps" % tuple(r), r[2] < 30, "under 30")
             m.out(p, "low"), m.wr(0x818, 0)
         m.wr(0x818, sum(1 << p for p, _ in self.pads())), m.inputs(15)
 
