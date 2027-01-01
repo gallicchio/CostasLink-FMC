@@ -4,9 +4,11 @@
     python3 sim/thermal.py [--jack 15] [--pa 1.4] [--list] [--pcb board.kicad_pcb]
 
 Each part's dissipation from gen/build_model.py (typical currents, as tools/rail_drop.py reads them): a load takes
-its rail's voltage times its current; a linear regulator its drop times what its rail carries; a buck or the
-inverter its output power times (1/efficiency - 1), a quarter of it in the inductor; the eFuses their drop. --jack
-runs the 12 V bus from the DC jack at that voltage (the 8 V regulator's drop grows); --pa sets the PA's dissipation.
+its rail's voltage times its current; a linear regulator its drop times what its rail carries; a buck its output
+power times (1/efficiency - 1), a quarter of it in the inductor; the charge pump what comes in less what it gives; the eFuses
+their drop; the loads that no part's definition carries stand where HEAT says. The sum is held against the watts that come in. --jack
+runs the card from the DC jack at that voltage, both mast feeds loaded: D350 and U350 then warm, not U200, and the 8 V regulator's
+drop grows; --pa sets the PA's dissipation.
 
 The board is a plate: 0.5 mm cells, its in-plane conductance the stack's copper (gen/stack.py's layers at the
 copper fractions below) and FR-4, losing heat from both faces to the air at a film coefficient (convection by the
@@ -18,9 +20,10 @@ on its carrier, the bottom face 10 mm over the carrier's own board, which radiat
 cools it better than the same air along it: a laminar film thickens with the way the air has come over the plate,
 68.5 mm across and 213 mm along (the plate's own mean film goes as one over the root of that length).
 
-The gate (tools/final_checks.py): the README asks for a fan blowing across the card at 2 m/s or more, or along it at
-3 m/s or more, so every part must be within its limits in those cases (GATED); the others are printed for the
-record. (Until 2026-12-28 the gate was 2 m/s along the card. Rev C's real outline is over there: see INSIDE.) The plate is the
+The gate (tools/final_checks.py, from the carrier and from 15 V at the jack): the README asks for a fan blowing across the
+card at 2 m/s or more, so every part must be within its limits in those cases (GATED); the others are printed for the
+record. (Until 2026-12-28 the gate was 2 m/s along the card, and until 2026-12-31 3 m/s along it passed too: with every
+watt in its place the PA's lead is over its 85 C there.) The plate is the
 board's own outline, read from its Edge.Cuts; a part that falls outside it, or a temperature that is not a number, is
 an error. (Until 2026-12-16 the plate was a constant 120 mm, left from before the board grew to 168 mm: nine of the
 parts were off it, their temperatures NaN, and NaN is never over a limit. Design review round 1: Kimi K3.1 Pro's
@@ -56,8 +59,8 @@ T_PCB = 1.6e-3
 # copper per layer (thickness in m, the share of the layer that is copper): outer 1 oz, inner 0.5 oz; the shares
 # measured on the routed board of build/capF8 (filled zones, tracks, vias and pads merged, over the outline's box,
 # 2026-12-10; on 2b5f059's, 2026-12-08, each was within 0.005 of these)
-LAYERS = [(35e-6, 0.733), (17.5e-6, 0.936), (17.5e-6, 0.798), (17.5e-6, 0.943), (17.5e-6, 0.843), (17.5e-6, 0.814),
-          (17.5e-6, 0.943), (35e-6, 0.776)]
+import stack as ST                                                      # noqa: E402
+LAYERS = list(zip([t * 1e-3 for _, kind, t in ST.STACKUP if kind == "copper"], (0.733, 0.936, 0.798, 0.943, 0.843, 0.814, 0.943, 0.776)))
 SIGMA, EPS = 5.67e-8, 0.9
 GAP = 10e-3                         # m, the card's bottom face over the carrier's board (VITA 57.1's 10 mm stack)
 CARRIER_RISE = 10.0                 # C, the carrier's board over the room (it has its own FPGA and regulators)
@@ -85,6 +88,8 @@ THETA = {
     "U320": (19.2, "psi", 150, None, "TPS62933F 5.5 V buck (psi_JB)"),
     "U330": (19.2, "psi", 150, None, "TPS62933F 3.8 V buck"),
     "U310": (54.1, "psi", 125, None, "TPS7A2018 1.8 V (psi_JB, SOT-23-5)"),
+    "U340": (38.0, "psi", 125, None, "LM27761 -2.5 V charge pump (psi_JB)"),
+    "D350": (20.0, "psi", 125, None, "SS34 behind the DC jack (junction to lead: a guess, its sheet has 70 to ambient)"),
     # rev C's parts (datasheets/revC and datasheets/txt). The MC100EP52's sheet gives junction to ambient (190) and to
     # case (41 to 44) only: 110 to the board is a guess between them. The Si549's is its junction to ambient, which
     # is too high for a part on copper, so safe.
@@ -113,8 +118,16 @@ def volts(c, net):
     return abs(r.nom) if r else None
 
 
+# where the loads that the parts' definitions do not carry (gen/build_model.py PENDING_LOADS) turn into heat, in its order: each in equal parts, or nowhere on the board
+HEAT = {"N2V5": [("U1000", "U1010", "U1020", "U1040", "U1050", "U1060", "U650"), ("U652", "U1001", "U1021", "U1041", "U1061")],
+        "3V3_PLL_RX": [("U500",)], "3V3_PLL_TX": [("U520",)], "5V0_A": [("U860", "U870")],          # the amplifiers drive the dividers beside them
+        "3V3_D": [tuple("D%d" % k for k in range(1211, 1218))], "FAN_12V": [None]}
+FEEDS_A = 2 * 0.36                  # A, both mast feeds at the load that DESIGN_NOTES plans for, through D350 and their own switches
+V_SS34, R_EFUSE = 0.45, 0.028       # V at some 2 A (its curve), ohm (TPS25947's typical; the mast switches' and U350's)
+
+
 def dissipation(jack=None, pa=None):
-    """{ref: W} and notes"""
+    """{ref: W}, the watts that come in, the model, and the watts that leave by a connector. Every watt once: main() stops when they do not add up (until 2026-12-31 0.9 W of 15.4 had no place)."""
     import build_model
     c = build_model.build()
     tree = c.tree(build_model.PENDING_LOADS)
@@ -130,33 +143,48 @@ def dissipation(jack=None, pa=None):
             v = volts(c, net)
             if v:
                 P[inst.ref] += v * ma / 1000.0
+    off = 0.0
+    for net, rows in build_model.PENDING_LOADS.items():
+        for (what, ma), refs in zip(rows, HEAT[net], strict=True):
+            w = volts(c, net) * ma / 1000.0
+            off += 0.0 if refs else w
+            for r in refs or ():
+                P[r] += w / len(refs)
     vin = {}
     for rail, g in c.regs.items():
         vin[rail] = c.rails[g["parent"]].nom if g["parent"] in c.rails else None
-    if jack:
-        vin["12V_BUS"] = jack
-        for rail, g in c.regs.items():
-            if g["parent"] == "12V_BUS":
-                vin[rail] = jack
+    bus = jack - V_SS34 - 0.05 if jack else 12.0
+    for rail, g in c.regs.items():
+        if g["parent"] == "12V_BUS":
+            vin[rail] = bus
     inductor = {"5V5_SW": "L320", "3V8_SW": "L330"}
     for rail, g in c.regs.items():
         i = tree.get(rail, {}).get("total", 0.0) / 1000.0
         vo = abs(c.rails[rail].nom)
         if g["kind"] == "ldo":
             P[g["ref"]] += max(0.0, (vin[rail] or vo) - vo) * i
-        elif g["kind"] in ("buck", "inverter"):
+        elif g["kind"] == "buck":
             loss = vo * i * (1.0 / g["eff"] - 1.0)
-            if rail in inductor:
-                P[g["ref"]] += 0.75 * loss
-                P[inductor[rail]] += 0.25 * loss
-            else:
-                P[g["ref"]] += loss
-        elif g["kind"] == "switch":
-            P[g["ref"]] += g["dropout"] * i
+            P[g["ref"]] += 0.75 * loss
+            P[inductor[rail]] += 0.25 * loss
+        elif g["kind"] == "inverter":                     # a charge pump: what comes in (model.tree's 1.1 of what goes out) at the input's volts, less what it gives
+            P[g["ref"]] += (1.1 * vin[rail] - vo) * i
     if pa is not None:
+        off -= pa - P["U770"]                             # asked for by hand: the sum below is not to trip over it
         P["U770"] = pa
-    total_in = (jack or 12.0) * tree["12V_BUS"]["total"] / 1000.0
-    return dict(P), total_in, c
+    # the way in. From the carrier: U200's 0.1 V. From the jack: D350 and U350, and the bucks take less current from a higher bus
+    amps = sum(a * (12.0 / bus if c.regs[k]["kind"] == "buck" else 1.0) for k, a in tree["12V_BUS"]["feeds"]) / 1000.0 + tree["12V_BUS"]["own"] / 1000.0
+    if jack:
+        off *= bus / 12.0
+        P["D350"] += V_SS34 * (amps + FEEDS_A)
+        P["U350"] += R_EFUSE * amps ** 2
+        for r in ("U1301", "U1351"):
+            P[r] += R_EFUSE * (FEEDS_A / 2) ** 2
+        total_in = bus * amps + V_SS34 * (amps + FEEDS_A) + R_EFUSE * (amps ** 2 + FEEDS_A ** 2 / 2)          # the mast units' own watts come in and go out again
+    else:
+        P["U200"] += c.regs["12V_BUS"]["dropout"] * amps
+        total_in = (bus + c.regs["12V_BUS"]["dropout"]) * amps
+    return dict(P), total_in, c, off
 
 
 def board_parts(pcb=None):
@@ -296,9 +324,9 @@ def junctions(T, P, parts):
 # (name, m/s, ambient C, across the width, gated)
 CASES = [("still air, 25 C", 0, 25.0, False, False), ("still air, 40 C (a closed box)", 0, 40.0, False, False),
          ("1 m/s along the card, 25 C", 1.0, 25.0, False, False), ("2 m/s along the card, 25 C", 2.0, 25.0, False, False),
-         ("3 m/s along the card, 25 C", 3.0, 25.0, False, True), ("2 m/s across the card, 25 C", 2.0, 25.0, True, True),
+         ("3 m/s along the card, 25 C", 3.0, 25.0, False, False), ("4 m/s along the card, 25 C", 4.0, 25.0, False, False), ("2 m/s across the card, 25 C", 2.0, 25.0, True, True),
          ("3 m/s across the card, 25 C", 3.0, 25.0, True, True)]
-REQUIRED = "a fan across the card at 2 m/s or more, or along it at 3 m/s or more"       # the README's words
+REQUIRED = "a fan across the card at 2 m/s or more"       # the README's words
 
 
 def main():
@@ -308,9 +336,11 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--pcb", help="the board to read the placement and paddle vias from (default the project's)")
     a = ap.parse_args()
-    P, total_in, c = dissipation(a.jack, a.pa)
+    P, total_in, c, off = dissipation(a.jack, a.pa)
     tot = sum(P.values())
-    print("dissipated on the board: %.2f W of %.2f W in from 12 V" % (tot, total_in))
+    print("dissipated on the board: %.2f W of %.2f W in from %s; %.2f W leave it by the fan's header" % (tot, total_in, "%g V at the jack" % a.jack if a.jack else "the carrier's 12 V", off))
+    if abs(total_in - tot - off) > 0.02 * total_in:
+        raise SystemExit("thermal: FAIL: %.2f W come in and %.2f W are placed" % (total_in, tot + off))
     if a.list:
         for ref, w in sorted(P.items(), key=lambda kv: -kv[1]):
             if w >= 0.03:

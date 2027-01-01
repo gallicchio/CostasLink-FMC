@@ -68,7 +68,7 @@ for i in range(4, 12):
 pair("IN2", 15, SLOW, "single-threshold input 2, every site: the 1 pps by convention")
 # LA16 was input 3 on rev B. Rev C (docs/REVC_PLAN.md section 0): the station oscillator's data and the tone's gate, which every site must have
 line("ST_SDA", 16, "P", BOTH, SLOW, "the station oscillator's I2C data; 4.7 kohm to VADJ (rev B: input 3's + leg, driven by the module)")
-line("CAL_ON", 16, "N", C2M, SLOW, "high lets the calibration tone into the receiver, if the expander armed it (rev B: input 3's - leg, driven by the module: leave undriven there)")
+line("CAL_ON", 16, "N", C2M, SLOW, "high lets the calibration tone into the receiver, if the expander armed it. **High through a link too, armed for RX and with the tone's supply off:** it then turns the receiver's test input away from the card's own transmitter, 23 dB more isolation (DESIGN_NOTES 19.11) (rev B: input 3's - leg, driven by the module: leave undriven there)")
 # ---- LA17-LA29, one FPGA bank on every carrier site: the answer leg, and the serial bus ----
 # the two inputs in the latency path, in the bank that drives the transmitter (rev B's two detector inputs' places)
 pair("IN0", 17, ANS, "single-threshold input 0, every site")
@@ -83,13 +83,13 @@ for i in range(4):
 for i in range(4):
     pair("TXQ%d" % i, 26 + i, ANS, "transmit drive, Q axis, pair %d of 4" % (i + 1), C2M)
 line("SPI_SCLK", 19, "P", C2M, SLOW, "serial clock, 5 MHz at most")
-line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module")
+line("SPI_MOSI", 19, "N", C2M, SLOW, "serial data to the module; the ADC answers on it too, so the FPGA's pin is made bidirectional")
 line("SPI_MISO", 20, "P", M2C, SLOW, "serial data from the module")
 line("TX_ON", 20, "N", C2M, SLOW, "high throws the T/R switch to transmit, if the expander's TR_ARM is set; low, to receive (rev B: LOOP_HOLD)")
 line("TX_ENABLE", 21, "P", C2M, SLOW, "high lifts the modulator's mute, if TR_ARM is set; low at power-up (rev B: the outputs' enable too, now OUT_EN)")
 line("SPI_CS_STROBE", 21, "N", C2M, SLOW, "chip-select strobe: the select the expander's address names is asserted only while this is high")
 # ---- the two clock pairs: the only clocks ----
-T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO or the recovered VCXO"))
+T.append(("REF_CLK", "CLK0_M2C", "lvds", M2C, CLOCK, "the station's reference: REF IN, the TCXO, the recovered VCXO or the station clock's 125 MHz"))
 T.append(("ADC_DCO", "CLK1_M2C_P", "se", M2C, CLOCK, "the ADC's data clock; a single-ended line, not a pair"))
 T.append(("ST_SCL", "CLK1_M2C_N", "se", BOTH, SLOW, "the station oscillator's I2C clock; 4.7 kohm to VADJ says rev C (rev B: 1 kohm to ground)"))
 # ---- LA30-LA33, absent on ZCU102 J4: a module there has four inputs and four outputs ----
@@ -234,6 +234,17 @@ def main():
           "are not inverted: each amplifier takes the demodulator's HI on IN+, so its _P leg is 1.81 x (HI - LO) above the",
           "middle (docs/DESIGN_NOTES.md 16.1, the signs end to end). The sign of a transmit pair is as drawn: _P high",
           "raises the modulator's + baseband pin of that axis.", "",
+          '**Which leg each window comparator watches.** The two lower edges of an axis are watched on the - leg, the two upper ones on the + leg:',
+          '',
+          '| lines | leg | the pair is high while the arm is | ',
+          '|---|---|---|',
+          '| IW1, IW2, QW1, QW2 | - | **below** that edge |',
+          '| IW3, IW4, QW3, QW4 | + | above that edge |',
+          '',
+          'So a point in the middle of an axis gives four lows, and every step away from it raises one line more. Along one axis the five steps of the 5 x 5 grid read 1 2 3 4 = 1100, 0100, 0000, 0010, 0011 from the lowest to the highest',
+          "(on the 3 x 3 grid only 2 and 3 move). **At a link's idle, I one step up and Q in the middle, with the windows set round that idle, all eight lines are low: 0x00.** A table, a settling delay or a test that takes any other pattern for the idle",
+          'never answers on a real card (`gateware/fastpath/settle.v` had 0x33 until 2026-12-29).',
+          "",
           "The fast ADC (AD9251) samples the arms as the comparators see them. **Channel A is +Q; channel B is -I**: I's",
           "+ leg goes to VIN-B (rev B; so that neither input pair crosses the other on the board), so the gateware takes",
           "I as minus channel B. The eight bits ADC_D4-D11 are the top of channel A's bus in the interleaved mode (the low four",

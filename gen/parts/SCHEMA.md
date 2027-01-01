@@ -5,6 +5,9 @@ second, independent one (docs/METHOD.md 2.3). `tools/check_part.py` validates a 
 against the data sheet's text; `tools/compare_parts.py` compares a against b. Only a definition that both checks
 pass is used to build the board.
 
+**Edit only `a/` and `b/`.** What lies beside this file, `gen/parts/<key>.json`, is a copy of `a/` that `compare_parts.py` writes
+in every build; it stops on a copy that somebody edited.
+
 **Rules for the transcriber**
 
 * Read the data sheet itself: the PDF saved under `datasheets/<maker>/`, and its text made with

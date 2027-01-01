@@ -111,6 +111,11 @@
    "slope_most": 1.11803
   }
  },
+ "bringup_program": {
+  "readings_per_direction": 8,
+  "round_ms_at_least": 42.4,
+  "ps_per_round_8mV_pilots_only": 0.00739881
+ },
  "flicker": {
   "adc_uv_rthz": 0.376632,
   "mixer_white_nv_rthz": 3.63638,

@@ -115,9 +115,9 @@
  "logic": [],
  "current": {
   "V+": {
-   "typ_ma": 1.9,
-   "max_ma": 2.6,
-   "cond": "PER AMPLIFIER, as the sheet gives it ('Quiescent current per amplifier'); the package holds two and no per-package figure is given. VS = +/-2.75 V (5.5 V), IO = 0 A, 25 C; the same 1.9 typ, 2.6 max over -40 C to +125 C. At VS = +/-1.25 V (2.5 V): 1.7 typ, 2.4 max per amplifier",
+   "typ_ma": 3.8,
+   "max_ma": 5.2,
+   "cond": "TWO AMPLIFIERS at 1.9 mA (2.6 at most) each; one alone stood here until 2026-12-31. The figures are PER AMPLIFIER, as the sheet gives it ('Quiescent current per amplifier'); the package holds two and no per-package figure is given. VS = +/-2.75 V (5.5 V), IO = 0 A, 25 C; the same 1.9 typ, 2.6 max over -40 C to +125 C. At VS = +/-1.25 V (2.5 V): 1.7 typ, 2.4 max per amplifier",
    "cite": [
     "L522: IO = 0 A 1.9 2.6",
     "L523: VS = ±2.75 V (VS = 5.5 V)",

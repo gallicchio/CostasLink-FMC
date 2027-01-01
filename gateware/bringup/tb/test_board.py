@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """test_board.py - the whole chain without hardware: sw/clfmc.py, sw/clfmc_io.c and the gateware, against the module as KiCad's netlist has it.
 
-    python3 gateware/bringup/sim/build.sh; python3 gateware/bringup/tb/test_board.py
+    gateware/bringup/sim/build.sh; JOBS=10 python3 gateware/bringup/tb/test_board.py [names]          JOBS: so many at a time
 
 Each test starts a board of its own. The last line says how many passed. What the model does not cover is in ../README.md.
 """
@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UP = os.path.dirname(HERE)
@@ -45,6 +46,17 @@ class Bench:
     def clean(self):
         c = self.sim("log")
         assert c == "none", c
+
+
+def stops(what, *words):
+    """It has to end in a Fault that says these words."""
+    try:
+        what()
+    except clfmc.Fault as e:
+        for w in words:
+            assert w in str(e), str(e)
+        return str(e)
+    raise AssertionError("no Fault, where one should say %r" % (words,))
 
 
 def near(a, b, tol, what=""):
@@ -111,13 +123,16 @@ def t_selftest_ends():
 def t_leak():
     """The modulator's carrier leak at 5.8 GHz is a quarter of a full I and has any angle (ADL5375, figure 9). Until 2026-12-29 this model had none, and the program judged the points before it trimmed:
     a good board would have failed at its first corner. Five leaks, and one that no good modulator has."""
-    for i, q in ((-0.28, 0.02), (0.30, 0.0), (0.0, -0.3), (-0.1, 0.28), (0.0, 0.0)):
+    def one(iq):
+        i, q = iq
         b = Bench()
         b.sim("set leak_i %g" % i), b.sim("set leak_q %g" % q)
         b.m.selftest()
         b.clean()
         near(b.m.nulled["volts"]["IP"] - b.m.nulled["volts"]["IN"], -i * 3.4, 0.08, "the I trims' difference for a leak of %+g" % i)
         near(b.m.nulled["volts"]["QP"] - b.m.nulled["volts"]["QN"], -q * 3.4, 0.08, "the Q trims' difference for a leak of %+g" % q)
+    with ThreadPoolExecutor(5) as pool:
+        list(pool.map(one, ((-0.28, 0.02), (0.30, 0.0), (0.0, -0.3), (-0.1, 0.28), (0.0, 0.0))))
     b = Bench()
     b.sim("set leak_i 0.4"), b.sim("set leak_q 0.4")
     try:
@@ -235,11 +250,23 @@ def t_windows():
     b.clean()
 
 
-def t_acceptance():
-    for power in ("carrier", "jack"):
-        b = Bench(power=power)
-        b.m.acceptance(b.sim, power)
-        b.clean()
+def t_acceptance(carrier=0):
+    """From the DC jack alone."""
+    b = Bench(power="jack")
+    b.sim("set v12 %g" % carrier), b.sim("run 50000")
+    b.m.acceptance(b.sim)
+    b.clean()
+
+
+def t_acceptance_both():
+    """The same with the carrier's 12 V there too, and higher than the jack's, as on the bench."""
+    t_acceptance(12.6)
+
+
+def t_acceptance_needs_jack():
+    b = Bench()
+    stops(lambda: b.m.acceptance(b.sim), "runs from the DC jack")
+    assert b.get("pa") < 1, "the PA is on"
 
 
 def t_watchdog():
@@ -251,19 +278,134 @@ def t_watchdog():
     assert b.get("tx_on") == 1, "too early"
     b.sim("run 200000")
     assert b.get("tx_on") == 0 and b.volts("TX_MUTE") > 3, "still transmitting"
+    assert b.get("tr") == 0, "the T/R switch stays at transmit"
     b.m.ok("a 500")
     b.m.wait(50)
-    assert b.get("tx_on") == 0 and b.m.rd(0x0C) & 4, "came back by itself"
+    assert b.get("tx_on") == 0 and b.get("tr") == 0 and b.m.rd(0x0C) & 4, "came back by itself"
+
+
+def t_watchdog_tone():
+    """The same for the calibration tone, with no transmitter on: CAL_ON falls."""
+    b = Bench(power="jack")
+    b.m.check()
+    b.m.tone(True)
+    assert b.get("tone_hz") > 0
+    b.sim("run 700000")
+    assert b.get("tone_hz") == 0 and b.volts("CAL_ON") < 0.1 and b.m.rd(0x0C) & 4, "the tone still goes into the receiver"
 
 
 def t_leave():
-    """The board program ends: TX_ENABLE and PA_EN go low at once."""
+    """The board program ends: the transmitter off, the T/R switch at receive, the PA's supply off, at once."""
     b = Bench()
     b.m.selftest()
-    b.sim("leave")
+    assert b.get("tr") == 1
+    assert b.sim("leave") == "ok"
     b.sim("run 50000")
-    assert b.get("tx_on") == 0 and b.get("pa") < 1 and b.volts("PA_EN") < 0.3
+    assert b.get("tx_on") == 0 and b.get("tr") == 0 and b.get("pa") < 1 and b.volts("PA_EN") < 0.3 and b.volts("TR_ARM") < 0.3
     assert not b.m.rd(0xA0) & 1, "the loop still has the bus"
+
+
+def t_leave_tone():
+    """And the calibration tone: its switch open, its supply and both ways off."""
+    for where in ("rx", "ant"):
+        b = Bench(power="jack")
+        b.m.check()
+        b.m.tone(True, where)
+        assert b.sim("leave") == "ok"
+        b.sim("run 50000")
+        assert b.get("tone_hz") == 0 and max(b.volts(n) for n in ("CAL_ON", "CAL_RX_ARM", "CAL_ANT_ARM", "TONE_EN", "3V3_TONE")) < 0.3
+        b.clean()
+
+
+def t_leave_bad_bus():
+    """12 V on a mast, and the bus drops a byte as the program ends: it tries again. The bus stays dead: it says what it could not switch off. Nothing was on: a silent chip is no news."""
+    for naks, want in ((1, "ok"), (3, "ok"), (1000, "left on 1")):
+        b = Bench(power="jack")
+        b.m.check()
+        b.m.feed("rx", True)
+        b.sim("nak 21 0 %d" % naks)
+        assert b.sim("leave") == want
+        b.sim("run 50000")
+        assert (b.volts("MAST_RX_EN") > 3) == (naks == 1000)
+    b = Bench(power="jack")
+    b.m.check()
+    b.sim("nak 21 0 1000")
+    assert b.sim("leave") == "ok"
+
+
+def t_lease():
+    """The line to the PC dies without a word: after the lease everything goes off. A k a second keeps it, and does not keep the transmitter on."""
+    b = Bench(power="jack")
+    b.m.check()
+    b.m.ok("l 15000")
+    b.m.feed("rx", True)
+    for _ in range(3):
+        assert b.sim("idle 10000") == "ok"
+        b.m.ok("k")
+    assert b.volts("MAST_RX_EN") > 3
+    b.m.transmit(True)
+    assert b.sim("idle 14000") == "ok" and b.get("tx_on") == 0 and b.get("tr") == 0
+    assert b.sim("idle 15000") == "left"
+    b.sim("run 50000")
+    assert b.volts("MAST_RX_EN") < 0.3
+
+
+def t_long_wait():
+    """One wait of a second with the transmitter on and 500 ms on the watchdog: it goes on sending, as the program that waits is alive."""
+    b = Bench()
+    b.m.selftest()
+    b.m.wait(1000)
+    assert b.get("tx_on") == 1 and not b.m.rd(0x0C) & 4
+
+
+def t_first_writes():
+    """An expander's first write is lost: its pins stay inputs, and nothing on it is switched on. (Its output registers wake as ones.)"""
+    for addr, nets in ((0x23, ("ST_EN", "TONE_EN", "TR_ARM", "OUT_EN", "OUT4_EN", "OUT5_EN")), (0x24, ("CAL_RX_ARM", "CAL_ANT_ARM")), (0x20, ("PA_EN",)), (0x21, ("MAST_RX_EN", "MAST_TX_EN")), (0x22, ())):
+        for k in range(1, 6):                                                     # whichever transaction it is
+            b = Bench(power="jack")
+            b.sim("nak %x %d 1" % (addr, k))
+            try:
+                b.m.start()
+            except clfmc.Fault as e:
+                assert "U120" in str(e) or "expander" in str(e) or "0x2" in str(e), str(e)
+            b.sim("run 20000")
+            on = [n for n in nets if b.volts(n) > 0.5 and not (n.startswith("OUT") and b.m.wide[clfmc.E3] & clfmc.OUTPUTS)]
+            assert not on, "0x%x, transaction %d lost: %s high" % (addr, k, on)
+
+
+def t_carrier_budget():
+    """From the carrier's 12 V no load goes on that takes the card over 1.05 A; a sensor that reads 0 is no supply from the jack; the gateware's loop must not have the bus."""
+    b = Bench()
+    b.m.check()
+    b.m.station_clock()                                                           # 0.85 and 0.17 A
+    t = stops(lambda: b.m.tone(True), "over the FMC's 1 A", "DC jack")
+    assert b.volts("TONE_EN") < 0.3, t
+    stops(lambda: b.m.room(0.15, "the PA"), "over the FMC's 1 A")
+    b.sim("stick TEL9 0")
+    b.m.wait(2)
+    stops(lambda: b.m.room(0.15, "the PA"), "neither current sensor")
+    b = Bench()
+    b.m.selftest()                                                                # it leaves the loop on
+    stops(lambda: b.m.room(0.1, "a load"), "the carrier loop has the serial bus")
+    b = Bench(power="jack")
+    b.m.check()
+    b.m.tone(True)                                                                # the jack has room
+    b.sim("stick TEL10 0")
+    b.m.wait(2)
+    stops(lambda: b.m.room(0.1, "a load"), "neither current sensor")
+
+
+def t_deaf_detector():
+    """The receive detector's tap open, or its line on a supply: the receiver is not opened under 10 dB, whatever the detector says."""
+    b = Bench()
+    b.m.check()
+    b.m.attenuator("rx", 10.0)
+    stops(lambda: b.m.attenuator("rx", 9.75), "nobody has yet seen")
+    b.m.det_ok = True
+    b.m.attenuator("rx", 31.75)
+    b.sim("stick TEL1 2.47")
+    b.m.wait(2)
+    stops(lambda: b.m.attenuator("rx", 20), "no signal gives")
 
 
 def t_feeds_off():
@@ -273,23 +415,23 @@ def t_feeds_off():
     for side in ("rx", "tx"):
         b.m.feed(side, True)
     assert b.volts("MAST_RX_EN") > 3 and b.volts("MAST_TX_EN") > 3
-    b.sim("leave")
+    assert b.sim("leave") == "ok"
     b.sim("run 50000")
     assert b.volts("MAST_RX_EN") < 0.3 and b.volts("MAST_TX_EN") < 0.3, "a feed is still on"
 
 
 def t_tx_guard():
-    """Under 5 dB at the transmit attenuator only with a load on TX OUT, and said so."""
+    """Under 7 dB at the transmit attenuator only with a load on TX OUT, and said so."""
     b = Bench()
     b.m.check()
-    for db in (0.0, 4.75):
+    for db in (0.0, 6.75):
         try:
             b.m.attenuator("tx", db)
         except clfmc.Fault as e:
             assert "load" in str(e)
         else:
             raise AssertionError("%g dB was set" % db)
-    b.m.attenuator("tx", 5.0), b.m.attenuator("tx", 0.0, load=True)
+    b.m.attenuator("tx", 7.0), b.m.attenuator("tx", 0.0, load=True)
 
 
 def t_ring():
@@ -372,18 +514,102 @@ def t_wrong_cable():
 
 
 def t_thresholds():
-    """A voltage at each input jack against its threshold, 50 mV either side, -1.5 to +3 V."""
+    """A voltage at each input jack against its threshold, 25 mV either side, over the whole range that can be set: the comparator's own feedback, up to 0.12 V, is taken off. Without the 50 ohm, which halve it."""
     b = Bench()
     b.m.check()
     for k in (0, 1, 2, 4, 5, 6):
-        for v in (-0.9, 0.0, 1.5, 1.9):
+        b.m.terminate("IN%d" % k, False)
+    for k in (0, 1, 2, 4, 5, 6):
+        for v in (-0.85, 0.0, 1.5, 1.9):
             b.m.threshold("IN%d" % k, v)
             b.m.wait(clfmc.TH_MS)
-            for d, want in ((-0.05, 0), (0.05, 1)):
+            for d, want in ((-0.025, 0), (0.025, 1)):
                 b.sim("volts IN%d %g" % (k, v + d))
                 b.m.wait(1)
                 assert b.m.rd(0x60) >> (9 + k) & 1 == want, "IN%d at %.2f V against %.2f V" % (k, v + d, v)
         b.sim("volts IN%d none" % k)
+    b.clean()
+
+
+def t_threshold_range():
+    """A threshold that the converter cannot make is refused, not set somewhere near."""
+    b = Bench()
+    b.m.check()
+    for v in (-0.95, 1.99):
+        try:
+            b.m.threshold("IN0", v)
+        except ValueError:
+            continue
+        raise AssertionError("%g V was taken" % v)
+    b.clean()
+
+
+def t_terminations():
+    """The seven inputs keep the 50 ohm that they wake with: after the self-test, after a cable test, and after one that stopped in the middle."""
+    F, b = clfmc, Bench()
+    b.m.selftest()
+    rest = lambda: [x & y for x, y in zip(b.m.i2c(F.E2, [2], 2), (0x78, 7))] == [0x78, 7]      # noqa: E731
+    assert rest()
+    b.m.transmit(False), b.sim("cable OUT0 IN0")
+    stops(lambda: b.m.cable("OUT0", "IN0"), "the carrier loop has the serial bus")
+    b.clean()
+    b.m.loop_off(), b.m.cable("OUT0", "IN0")
+    assert rest()
+    b.sim("cable OUT0 IN0 20")
+    pulses = b.m.pulses
+    b.m.pulses = lambda *a, **k: (_ for _ in ()).throw(clfmc.Fault("the cable fell out"))
+    for f in (lambda: b.m.pad("OUT0", "IN0"), lambda: b.m.link("OUT0", "IN0", "IN1")):
+        stops(f, "the cable fell out")
+        assert rest()
+    b.m.pulses = pulses
+    b.clean()
+    with b.m.open_end("IN0"):
+        b.sim("cable OUT0 IN0")
+    assert "while its 50 ohm are off" in b.sim("log")
+
+
+def t_open_input():
+    """5 V into an input whose 50 ohm are off: the emulator calls it, as the README's table does."""
+    b = Bench()
+    b.m.check()
+    b.sim("cable OUT0 IN0")
+    with b.m.open_end("IN0"):
+        b.m.pulses("OUT0", ["IN0"], 0.6)
+    c = b.sim("log")
+    assert "IN0_TAP is driven beyond its comparator's supplies" in c, c
+
+
+def t_forgotten_pad():
+    """The pad is not in the cable, or 10 dB in place of 20: every test that takes an input's 50 ohm off says so first, and the input never sees more than it bears."""
+    b = Bench()
+    b.m.check()
+    for s in ("cable OUT0 IN0", "cable OUT0 IN0 10"):
+        b.sim(s)
+        for f in (lambda: b.m.pad("OUT0", "IN0"), lambda: b.m.link("OUT0", "IN0", "IN1")):
+            stops(f, "the 20 dB pad in the cable from OUT0 to IN0")
+            b.clean()
+    b.sim("cable OUT0 IN0 20")
+    b.m.pad("OUT0", "IN0"), b.m.link("OUT0", "IN0", "IN1")
+    b.clean()
+
+
+def t_forgotten_pad_ref():
+    """The same for REF OUT into REF IN, where 10 dB belong into the cable."""
+    b = Bench()
+    b.m.check(), b.m.transmit(False)
+    stops(lambda: b.m.station(lambda s: b.sim("cable REFOUT REFIN" if s.startswith("cable REFOUT") else s)), "the 10 dB pad in the cable from REF OUT to REF IN")
+    b.clean()
+
+
+def t_leave_fifty():
+    """The program ends while two inputs are without their 50 ohm: they get them back, and nothing else of that chip changes."""
+    b = Bench()
+    b.m.check()
+    b.m.terminate("IN0", False), b.m.terminate("REFIN", False)
+    a = b.m.i2c(clfmc.E2, [2], 2)
+    assert a[0] & 0x7F != 0x7F
+    assert b.sim("leave") == "ok"
+    assert b.m.i2c(clfmc.E2, [2], 2) == [a[0] | 0x7F, a[1]]
     b.clean()
 
 
@@ -445,6 +671,7 @@ def t_far_carrier():
     """A signal at RX IN from another station, -60 dBm, 37 kHz off: the loop locks to it with the transmitter off."""
     b = Bench()
     b.m.check()
+    b.m.det_ok = True                                                             # as selftest() leaves it
     b.sim("set far_hz 5800037000"), b.sim("set far_dbm -45")
     b.m.attenuator("rx", 0)
     f, a, _ = b.m.beat()
@@ -635,6 +862,7 @@ def t_clean_clocks():
         assert [g[0] for g in got] == [1, 0, 1, 0], (jack, got)
         b.m.bits16(F.E4, 0, en)
     b.m.transmit(False)
+    b.m.bits16(F.E3, F.OUT_EN)
     b.m.threshold("IN2", 0.08), b.m.terminate("IN2", True)
     assert [g[0] for g in levels(0, 2, None)] == [0, 0, 0, 0]
     b.m.bits16(F.E4, 0, F.LOOP0_EN_N)
@@ -644,7 +872,7 @@ def t_clean_clocks():
 
 
 def t_tone():
-    F, b = clfmc, Bench()
+    F, b = clfmc, Bench(power="jack")
     b.m.check()
     b.m.tone(True)
     near(b.get("tone_hz") / 250e6, 1, 1e-5)
@@ -659,13 +887,82 @@ def t_tone():
     b.clean()
 
 
+def t_strap_is_a_key():
+    """A program that says "rev C" in front of another card: G3 stands low there, and the gateware drives neither CAL_ON nor the station oscillator's bus, whatever it is told."""
+    b = Bench()
+    b.sim("stick ST_SCL 0"), b.m.wait(1)
+    b.m.ok("a 500")
+    b.m.wr(0x14, clfmc.CAL_ON | clfmc.CARD_C), b.m.wr(0x18, 12), b.m.wait(10)
+    assert not b.m.rd(0x14) & clfmc.CARD_C and b.volts("CAL_ON") < 0.1 and b.volts("ST_SDA") > 2.3
+    b.m.wr(0x18, 0)
+    b.sim("stick ST_SCL none")
+
+
+def t_pulse_length():
+    """No write makes an output pulse longer than it was asked for: 300 more starts, and a new width, while it is high. And a zero stops the train."""
+    b = Bench()
+    b.m.check()
+    b.m.transmit(True)
+    b.m.wr(0x80, 300), b.m.wr(0x84, 1200), b.m.wr(0x88, 50), b.m.wr(0x60, 0)
+    b.sim("cable OUT0 IN0")
+    b.m.terminate("IN0", True), b.m.threshold("IN0", 1.5), b.m.wait(clfmc.TH_MS)
+    b.m.wr(0x60, 0), b.m.wr(0x54, clfmc.LINE["IN0"]), b.m.wr(0x50, 70000)
+    b.m.l.asks(["w 8c 1"] + ["w 80 5000", "w 8c 1"] * 300)
+    b.m.wait(40)
+    rises, high = b.m.rd(0x5C), b.m.rd(0x58)
+    assert high <= 300 * rises + 600, (rises, high)                                   # some trains may have followed one another: each of their pulses is 300 long
+    b.m.wr(0x80, 300), b.m.wr(0x88, 1000000), b.m.wr(0x8C, 1), b.m.wait(1)
+    assert b.m.rd(0x0C) & 128
+    b.m.wr(0x8C, 0)
+    assert not b.m.rd(0x0C) & 128
+
+
+def t_hot_pa():
+    """The PA's thermistor over 80 C, or gone, in the middle of a run: the PA goes off, and the run stops."""
+    for t in (95, -60):
+        b = Bench()
+        b.m.selftest()
+        assert b.volts("PA_EN") > 2
+        b.sim("set temp %d" % t)
+        b.m.felt = 0
+        stops(lambda: b.m.quiet_bus(lambda: None), "the PA is off again", "TH1233")
+        assert b.volts("PA_EN") < 0.5 and b.volts("TX_ENABLE") < 0.1
+
+
+def t_slow_hands():
+    """The turnaround's cable takes a person a while: nothing is sent meanwhile, the PA has no 8 V, and afterwards the run switches both on again."""
+    b = Bench()
+    b.m.ok("l 15000")
+    r = b.m.windows(b.m.selftest())
+    seen = []
+
+    def plug(text):
+        seen.append((b.volts("TX_ENABLE"), b.volts("PA_EN")))
+        for _ in range(5):                                                        # five seconds: the watchdog has long run out
+            b.m.ok("k")
+            b.sim("idle 1000")
+        b.sim(text)
+    b.sim("set loop_ns 18.9")
+    b.m.turnaround(r, 7.0, plug)
+    assert len(seen) == 1 and max(seen[0]) < 0.5, seen
+
+
+def t_words():
+    """The words after a command are looked at before anything is opened."""
+    bad = clfmc.bad_words
+    assert not any(bad(*x) for x in (("feed", ["rx", "on"]), ("feed", ["tx", "off"]), ("fan", ["on"]), ("cable", ["OUT0", "IN2"]), ("refin", ["10"]), ("turnaround", []), ("turnaround", ["7.5"]), ("windows", ["x.json"]), ("check", [])))
+    assert all(bad(*x) for x in (("feed", ["RX", "on"]), ("feed", ["rx", "ON"]), ("feed", ["rx"]), ("feed", []), ("fan", ["rx", "on"]), ("cable", ["OUT0", "IN3"]), ("refin", ["-5"]), ("refin", ["ten"]), ("turnaround", ["0"]), ("check", ["x"])))
+
+
 def t_cal_undriven():
     """CAL_ON and the station oscillator's bus stay undriven until the program has read "rev C": on a rev B card a comparator drives those pins. And without an arming line the tone goes nowhere."""
     b = Bench()
+    b.m.ok("a 500")
     b.m.wr(0x14, clfmc.CAL_ON), b.m.wr(0x18, 12)
     assert b.volts("CAL_ON") < 0.1 and b.volts("ST_SCL") > 2.3 and b.volts("ST_SDA") > 2.3 and b.m.rd(0x1C) >> 2 == 3
     b.m.wr(0x14, clfmc.CAL_ON | clfmc.CARD_C)
-    b.m.wait(1)
+    assert b.volts("CAL_ON") < 0.1 and not b.m.rd(0x14) & clfmc.CARD_C                # the gateware looks at the strap for a millisecond first
+    b.m.wait(3)
     assert b.volts("CAL_ON") > 2.3 and b.volts("ST_SCL") < 0.1 and b.volts("ST_SDA") < 0.1 and b.m.rd(0x1C) >> 2 == 0
     assert b.volts("CAL_RX") < 0.1 and b.volts("CAL_ANT") < 0.1
     b.m.wr(0x18, 0)
@@ -674,7 +971,7 @@ def t_cal_undriven():
 
 def t_cal_vadj_18():
     """The tone's gates take a 1.8 V carrier's levels."""
-    b = Bench(vadj=1.8)
+    b = Bench(vadj=1.8, power="jack")
     b.m.check()
     b.m.tone(True)
     near(b.get("tone_hz") / 250e6, 1, 1e-5)
@@ -719,6 +1016,7 @@ def t_strong_signal():
     both took it for the line itself, so the test passed and the guard would have let 20 dB too much through."""
     b = Bench()
     b.m.check()
+    b.m.det_ok = True                                                             # as selftest() leaves it
     b.m.attenuator("rx", 31.75)
     b.sim("set far_hz 5800037000"), b.sim("set far_dbm -31"), b.m.wait(5)
     b.m.attenuator("rx", 0)
@@ -787,6 +1085,7 @@ def t_lamps():
 def t_attenuators():
     b = Bench()
     b.m.check()
+    b.m.det_ok = True                                                             # as selftest() leaves it
     for w in ("tx", "rx"):
         for db in (0, 0.25, 0.5, 1, 2, 4, 8, 16, 31.75, 12.75):
             b.m.attenuator(w, db, load=True)
@@ -860,13 +1159,26 @@ def t_sudo():
 
 def main():
     want = sys.argv[1:]
+    jobs = int(os.environ.get("JOBS", 1))
+    if jobs > 1:
+        names = [k[2:] for k in globals() if k.startswith("t_") and (not want or k[2:] in want)]
+        names.sort(key=lambda k: not k.startswith(("acceptance", "leak", "carrier_budget", "first_writes")))      # the long ones first
+        env = dict(os.environ, JOBS="1", OMP_NUM_THREADS="1")
+        with ThreadPoolExecutor(jobs) as pool:
+            out = pool.map(lambda k: subprocess.run([sys.executable, os.path.abspath(__file__), k], capture_output=True, text=True, env=env).stdout, names)
+            good = 0
+            for t in out:
+                print(t.splitlines()[0] if t else "  FAIL  (no word)", flush=True)
+                good += t.startswith("  pass")
+        print("test_board: %d of %d passed" % (good, len(names)))
+        return good != len(names)
     n = bad = 0
     for name, f in list(globals().items()):
         if name.startswith("t_") and (not want or name[2:] in want):
             n += 1
             try:
                 f()
-                print("  pass  %s" % name[2:])
+                print("  pass  %s" % name[2:], flush=True)
             except Exception as e:                                                # noqa: BLE001
                 bad += 1
                 at = traceback.extract_tb(e.__traceback__)[-1]

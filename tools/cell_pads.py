@@ -32,6 +32,7 @@ import floorplan as F                                                   # noqa: 
 
 # parts whose named pad is rightly the farther one from the pin, with the reason
 BY_DESIGN = {"R1604": "a select line's pull-down: a level",
+             "C1245": "on the back, its TEL_REF pad 0.55 mm from the via of U1220's REFP and its ground pad 0.65 mm from the via of REFM: turned round, both ways would be longer (Astra's D7)",
              "C742": "its supply pad is at pin 24's via, in the pocket at the modulator's north-west corner; the pin itself "
                      "is over the middle of the capacitor",
              "C522": "its supply pad is at the via that feeds pin 10 and the two output chokes (0.4 mm from it, on the back); "

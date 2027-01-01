@@ -113,7 +113,7 @@ Compression by Rapp's curve through each data sheet's 1 dB point. How far an amp
   the PMA3-83LN+ draws about 67 mA at its 5.4 to 5.5 V, not 60 (+11); the ADL5380 about 216 mA with ADJ open (figure 39), not 245 (-15).
 * `sim/budget_max.py` has none of rev C's parts in its table and uses 1.25: the Si549 is 1.46 and the TPS7A9401 1.47.
 * **Heat: `sim/thermal.py` cools a rectangle, and the board is a T.** 8 % of the plate it cools is not there. With the real outline the PA's lead
-  is **87 °C at 2 m/s, over its 85** (`README.md:58` says 82), and 82 at 3 m/s; from a 15 V jack 91 and 86. Without the tone 84 at 2 m/s.
+  is **87 °C at 2 m/s, over its 85** (`README.md:58` says 82), and 82 at 3 m/s; from a 15 V jack 91 and 86. *(2026-12-31, with every watt in its place, Astra's J2, J3, J5, J6: 91 °C at 2 m/s along the card, 86 at 3, 77 at 2 m/s **across** it; from a 15 V jack 97, 91 and 82. Air along the card is no longer enough.)* Without the tone 84 at 2 m/s.
 * Rev C's parts are not in that script's list of parts looked at. Looked at here, at 2 m/s and 25 °C: the hottest junctions are the MC100EP52s, about 94 °C of 125
   (their junction-to-board figure is a **guess**, 110 °C/W). None is over. In a 40 °C box several pass their 85 °C board rating.
 

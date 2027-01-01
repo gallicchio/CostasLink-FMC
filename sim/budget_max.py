@@ -29,7 +29,8 @@ MAXIMUM = {
     # rev C's parts, read 2026-12-28 (sim/circuit/power_heat.py, from datasheets/revC and datasheets/txt)
     "Si549": (121 / 83.0, "LVDS: 83 typ, 121 max"),
     "TPS7A9401": (22 / 15.0, "its own current: 15 typ, 22 max"),
-    "NB7L1008": (242 / 192.0, "192 typ, 242 max"),
+    "NB7L1008": (269 / 219.0, "219 typ, 269 max, with both loaded pairs"),
+    "OPA2388": (2.6 / 1.9, "per amplifier: 1.9 typ, 2.6 max"),
     "LMK1D1204": (72 / 60.0, "60 typ, 72 max"),
 }
 DEFAULT = 1.25

@@ -92,7 +92,7 @@ class Board:
         self.copper_in = round(min(min(y - r - y0, y0 + self.h - y - r) for y, r in ys), 2)
         self.pad_holes = holes                                          # plated holes of parts, by their longest size
         small = [d for d in holes if d <= 0.5]
-        assert len(self.vias) == 1 and not small, (self.vias, small)    # the remark names one via size and no thermal holes
+        assert max(d for _, d in self.vias) <= 0.5 and not small, (self.vias, small)    # every via can be filled (JLCPCB: up to 0.5 mm), and no thermal holes
 
 
 def by_hand():
@@ -133,12 +133,17 @@ def impedance_table(B):
     return "\n".join(L) + "\n"
 
 
+def holes(B):
+    """the vias' drills in words: one size until 2026-12-31, when the DC jack's eFuse got one of 0.4 mm"""
+    return " and ".join("%g" % d for d in sorted({d for _, d in B.vias})) + " mm"
+
+
 def remarks(B):
-    n, d = sum(B.vias.values()), min(B.vias)[1]
+    n, d = sum(B.vias.values()), holes(B)
     # rev C's outline is a T: the end-launch jacks stand on two short edges, the board's own and the tongue's end, and nothing else passes an edge
     assert set(B.out) == {"right"} and set(dict(B.out["right"])) < set(B.jacks), B.out                      # the long edges stay clear
     rails = "rails ONLY on the 2 LONG edges, by tabs, no V-cut (copper %.1f mm in). X-ray J101 (bottom)." % B.copper_in
-    pcb = ("Fill and cap ALL %d vias of %g mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the "
+    pcb = ("Fill and cap ALL %d vias (%s): many stand in pads. Leave all part holes and slots open. Pads reach the "
            "right short edges (a T) on purpose. Finished thickness there %.2f-%.2f mm." % (n, d, THICK[0], THICK[1]))
     if by_hand():
         asm = "%s: fit nothing, no solder on their pads. %s" % (", ".join(B.jacks), rails[0].upper() + rails[1:])
@@ -165,7 +170,7 @@ def form(B, boards, assembled):
         ("PCB Specifications", [
             ("Different Design", "1", None, ""),
             ("Delivery Format", "Single PCB", None, ""),
-            ("PCB Thickness", "1.6mm", None, "no thicker: the FMC's height, and the edge jacks' slot of 1.73 mm"),
+            ("PCB Thickness", "1.6mm", None, "no thicker: the FMC's height, and the edge jacks' slot of 1.73 +-0.20 mm"),
             ("PCB Color", "Green", None, ""),
             ("Silkscreen", "White", None, ""),
             ("Material Type", "FR4 TG155", None, "or better; the form may select it by itself"),
@@ -243,9 +248,10 @@ def after(B, codes, assembled, top):
               "both sides. Stop if a part stands off its pads or anything is turned.")
     strip = "".join(", with a strip of copper %.2f to %.2f mm in from the edge left across the open window of layer %d there" % (
         LG.EDGE_CLEAR, to, ST.COPPER.index(k) + 1) for k, to in LG.STRIP_TO.items())
-    t += wrap("5. The production file, before confirming it. Stop unless: all %d holes of %g mm are among the filled ones; the pads of %s "
+    t += wrap("5. The production file, before confirming it. Stop unless: all %d via holes (%s) are among the filled ones; every hole and slot of a part is open, the DC jack J350's "
+             "three slots of 0.9 x 3.2 mm too; the pads of %s "
               "still reach the edge%s; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are still %g mm wide." % (
-                  sum(B.vias.values()), min(B.vias)[1], ", ".join(B.jacks), strip, NC.RF_W))
+                  sum(B.vias.values()), holes(B), ", ".join(B.jacks), strip, NC.RF_W))
     t += wrap("   For the rails, if they ask: the long edges run 168 mm, up to where the board narrows to its tongue; no part passes any edge but the "
               "edge jacks. Copper stands %.2f mm in from the long edges." % B.copper_in)
     n = sum(B.vias.values()) + sum(B.pad_holes.values())
@@ -266,7 +272,8 @@ def jacks_by_hand(B, assembled):
     L += ["", "BEFORE THE FIRST ONE"]
     L += P("- Bring the board up first (docs/BRINGUP.md sections 0 and 1). A board that does not start needs no jacks yet. PA_EN stays low "
            "until TX OUT has its jack and a load.")
-    L += P("- Look along the edge: no burr where a jack goes. The jack's slot is 1.73 mm and the board %.2f to %.2f: it slides on without force." % THICK)
+    L += P("- Look along the edge: no burr where a jack goes. The jack's slot is 1.73 mm by its drawing, give or take 0.20, and the board %.2f to %.2f: "
+           "measure the slot of every jack and try each on, dry. It slides on without force; one that does not goes back." % THICK)
     L += ["", "EACH JACK: five joints"]
     L += P("1. No power. Push the jack on until its flange stands flat against the board's edge, the pin in the middle of the centre pad. "
            "A gap there is a longer ground path and costs match at 6 GHz.")

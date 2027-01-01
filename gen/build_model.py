@@ -49,7 +49,7 @@ PENDING_LOADS = {
     # U1061 and U652. Until then this said four and two, left from before the inputs grew to six and REF IN's
     # comparator moved to this rail (found by sim/circuit/power_heat.py)
     "N2V5": [("seven TLV3801 on -2.5 V: their supply current returns through VEE (20 mA each, est from VCC)", 140),
-             ("five OPA2388 on -2.5 V (1.9 mA each)", 10)],
+             ("five OPA2388 on -2.5 V (two amplifiers of 1.9 mA each)", 19)],
     "3V3_PLL_RX": [("the MAX2871's supply pins other than VCC_VCO (est; rev A's rail carried about 175 mA)", 50)],
     "3V3_PLL_TX": [("the MAX2871's supply pins other than VCC_VCO (est; rev A's rail carried about 175 mA)", 50)],
     "5V0_A": [("the two arms into the fast ADC's dividers: four legs of 2.4 V over 324 ohm", 30)],

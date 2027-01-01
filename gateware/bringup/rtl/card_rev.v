@@ -7,7 +7,8 @@
 //   LA20_N      LOOP_HOLD                           TX_ON: high transmits                      nothing
 //
 // So G3 is the strap: high only on rev C. It is read while this side leaves it alone: after reset, and then the answer is kept, as the bus itself moves the line later. The program reads the card's EEPROM
-// and writes the letter it found into `key`. Until the two agree nothing is driven on any of the four lines and `ok` is low, which must also hold TX_ENABLE low.
+// and says which letter it found (`key`; clfmc_core.v: control register, bit 5, for "C"). Until the two agree `ok` is low, and whoever uses this drives neither
+// ST_SCL, ST_SDA nor CAL_ON (clfmc_core.v). TX_ENABLE and LA20_N do not hang on it there: on both revisions this side drives them, and the program asks for neither before it knows the card (tb/test_board.py, t_revision).
 `default_nettype none
 module card_rev #(parameter SETTLE = 20) (                                         // 2^SETTLE cycles without a change: 8 ms at 125 MHz
     input  wire clk, rst, g3, again,                                               // `again`: forget the answer and look anew; taken only while the bus is at rest and the transmitter off (the program's duty)

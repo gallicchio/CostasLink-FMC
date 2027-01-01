@@ -86,15 +86,23 @@ class Timing:
         i = self.rd(0x0C)
         self.nch, self.nout, self.taps, self.lag = i >> 28, i >> 24 & 15, i >> 8 & 0xFFF, i & 255
 
+    def read(self, line):
+        """The words of an answer. The bus answers DEAD and the address for the station's clock when that stands still, which looks like a number: the program on the board says so in the last word."""
+        a = self.l.ask(line).split()
+        if a[-1:] == ["lost"]:
+            raise Fault("the station's clock stands still: nothing was read (%s)" % line)
+        return [int(x, 16) for x in a]
+
     def rd(self, off):
-        return int(self.l.ask("r %x" % off), 16)
+        return self.read("r %x" % off)[0]
 
     def rds(self, off, n):
-        return [int(x, 16) for x in self.l.ask("r %x %d" % (off, n)).split()]
+        return self.read("r %x %d" % (off, n))
 
     def wr(self, off, val):
-        if self.l.ask("w %x %x" % (off, val & 0xFFFFFFFF)) != "ok":
-            raise Fault("a write was not answered")
+        a = self.l.ask("w %x %x" % (off, val & 0xFFFFFFFF))
+        if a != "ok":
+            raise Fault("the station's clock stands still: register %x may not have taken %x. Write it again when the clock is back" % (off, val) if a.split()[-1:] == ["lost"] else "a write was answered with %r" % a)
 
     def wait(self, us):
         self.l.ask("s %d" % us)
@@ -125,11 +133,11 @@ class Timing:
         raise Fault("the calibration does not end: %x. Do edges come?" % self.rd(0x10))
 
     def histogram(self, ch):
-        return np.array([int(x, 16) for x in self.l.ask("h %x 1024" % (ch << 1)).split()])
+        return np.array(self.read("h %x 1024" % (ch << 1)))
 
     def table(self, ch):
         """What a stamp takes off the time of its picture, in ps, for each count."""
-        return np.array([int(x, 16) for x in self.l.ask("h %x 1024" % (ch << 1 | 1)).split()]) * 2000.0 / 65536
+        return np.array(self.read("h %x 1024" % (ch << 1 | 1))) * 2000.0 / 65536
 
     def flush(self):
         self.wr(0x74, 0)
@@ -141,14 +149,30 @@ class Timing:
             if self.rd(0x60) >= n:
                 break
             self.wait(step_us)
-        return Stamps([int(x, 16) for x in self.l.ask("f %d" % n).split()])
+        s = Stamps(self.read("f %d" % n))
+        if len(s) != n or (s.ch >= self.nch).any() or (s.tick >= self.ticks).any():
+            raise Fault("%d stamps were asked for, and %d came, or some that cannot be: an input over %d, a tick over the second's end" % (n, len(s), self.nch - 1))
+        return s
 
     # ---- the outputs
+    def rest(self):
+        """Every output low, its queue empty, and the pads given back."""
+        self.l.ask("z")
+
     def out(self, k, mode, inv=0, period=None, high=None, start=0, fine=0, same=0):
         o = 0x100 + 0x40 * k
         if period:
             self.wr(o + 4, period), self.wr(o + 8, period // 2 if high is None else high), self.wr(o + 0xC, (period - start) % period)
         self.wr(o + 0x10, fine), self.wr(o + 0x14, same), self.wr(o, self.MODES[mode] | inv << 8)
+
+    def retimed(self, k, period, high=None, start=0, fine=0):
+        """A wave for a jack behind a 250 MHz flip-flop: CLK OUT (output 4) and PPS OUT (output 5) of the card. The flip-flop looks at its data once in 4 ns, so the rise and the fall must stand
+        at the same place in those 4 ns. 10 MHz of 50 and 50 ns has one of them in the middle and the other 2 ns away, on the clock's own edge, whatever `start` and `fine` are: that edge
+        would leave now 4 ns early, now not. So 10 MHz is 48 ns high and 52 low; the rise, which carries the time, is untouched. `start` and `fine` then move both edges to the middle."""
+        high = period // 8 * 4 if high is None else high
+        if period % 4 or high % 4 or not 0 < high < period:
+            raise ValueError("behind a 250 MHz flip-flop a period and its high part are multiples of 4 ns, not %s and %s" % (period, high))
+        self.out(k, "wave", period=period, high=high, start=start, fine=fine)
 
     def fine(self, k, tap):
         self.wr(0x110 + 0x40 * k, tap)
@@ -204,8 +228,9 @@ class Timing:
         return e
 
     def edges_done(self, k):
-        x = self.rd(0x130 + 0x40 * k)
-        return {"sent": x & 0xFFFF, "late": x >> 16, "waiting": self.rd(0x12C + 0x40 * k)}
+        """What became of the single edges of output k. waiting: those in the queue and the one that is already on its way to the pad."""
+        x, q = self.rd(0x130 + 0x40 * k), self.rd(0x12C + 0x40 * k)
+        return {"sent": x & 0xFFFF, "late": x >> 16, "waiting": (q & 31) + (q >> 5 & 1)}
 
     # ---- IRIG-B
     def irig_send(self, sec, y, ddd, hh, mm, ss, cf=0):

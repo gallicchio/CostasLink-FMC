@@ -1,9 +1,12 @@
 // zcu_time_top.v - the card on a ZCU102, connector J5 (HPC0), VADJ 1.8 V, with both cores: the bring-up core (../../bringup/rtl/clfmc_core.v) at 0x80000000, as ../../bringup/zcu102/zcu_top.v has it, and
 // the timing core (../rtl/timing_core.v) at 0x80008000. BUILT ONLY: it has run on nothing.
 // The station's time runs on the card's reference: REF_CLK, 25 MHz, which is the TCXO or REF IN (CLK_SEL low), times 60 in an MMCM. REF IN at 10 MHz needs another MULT and DIV (a parameter), so another build.
-// With CLK_SEL high it would run on the recovered oscillator instead. Without the clock the timing registers say DEAD, the outputs stand still, and the bring-up core goes on.
+// With CLK_SEL high it would run on the recovered oscillator instead. Without the clock the timing registers say DEAD, all six outputs are let go (the card's pull-downs take them low) within half a microsecond, and the bring-up core goes on.
+// **REF_CLK must be 25 MHz with this bitstream:** the station clock's 125 MHz there (RXREF_SEL, as the acceptance run switches it) would ask the MMCM for 7.5 GHz. clfmc.py refuses that step here.
 //  8800 source of each input 0..7, two bits each: 0 its jack (input 7: nothing), 1 the carrier's own 125 MHz oscillator over 97, for the calibration, 2 the pad of the output with the same number
-//  8804 [5:0] these outputs belong to the timing core; the others follow the bring-up core as before, some ns later   8808 {locked}
+//  8804 [5:0] these outputs belong to the timing core; the others follow the bring-up core as before, some ns later. 0 again after the clock has stood still   8808 {locked}
+//  887C "CARD": which top this is, for timing_io.c, which gives the outputs back (8804 = 0) when it ends
+//  FFFC, on the bus's own clock: reads (31..16) and writes (15..0) of the timing core that were lost for want of the station's clock; a write clears it
 `default_nettype none
 module zcu_time_top #(parameter real REF_NS = 40.0, REF_MULT = 60.0, REF_DIV = 3.0) (
     input  wire iw1_p, iw1_n, iw2_p, iw2_n, iw3_p, iw3_n, iw4_p, iw4_n, qw1_p, qw1_n, qw2_p, qw2_n, qw3_p, qw3_n, qw4_p, qw4_n, sgn_i_p, sgn_i_n,
@@ -56,11 +59,12 @@ module zcu_time_top #(parameter real REF_NS = 40.0, REF_MULT = 60.0, REF_DIV = 3
     IBUF u_ad [7:0] (.I({adc_d11, adc_d10, adc_d9, adc_d8, adc_d7, adc_d6, adc_d5, adc_d4}), .O(ad));
     IDDRE1 #(.DDR_CLK_EDGE("SAME_EDGE_PIPELINED"), .IS_CB_INVERTED(1'b1)) u_iddr [7:0] (.C(dco), .CB(dco), .D(ad), .R(1'b0), .Q1(adc_r), .Q2(adc_f));
     // ---- the station's clocks: 500 MHz and its quarter
-    wire fbt, m500, lockt;
+    wire fbt, m500, lockt, again; relock u_re (.bclk(clk), .locked(lockt), .rst(again));       // after an outage of the reference the MMCM wants a reset
     MMCME4_BASE #(.CLKIN1_PERIOD(REF_NS), .DIVCLK_DIVIDE(1), .CLKFBOUT_MULT_F(REF_MULT), .CLKOUT0_DIVIDE_F(REF_DIV), .BANDWIDTH("HIGH")) u_mmt (.CLKIN1(ref_clk), .CLKFBIN(fbt), .CLKFBOUT(fbt), .CLKOUT0(m500),
-        .LOCKED(lockt), .PWRDWN(1'b0), .RST(1'b0));
+        .LOCKED(lockt), .PWRDWN(1'b0), .RST(again));
     BUFG u_clk5 (.I(m500), .O(tclk5)); BUFGCE_DIV #(.BUFGCE_DIVIDE(4)) u_tclk (.I(m500), .CE(1'b1), .CLR(1'b0), .O(tclk));
     reg [7:0] rs = 8'hFF; always @(posedge tclk or negedge lockt) if (!lockt) rs <= 8'hFF; else rs <= {rs[6:0], 1'b0};
+    wire dead, dead_t; clock_alive u_al (.bclk(clk), .clk(tclk), .locked(lockt), .dead(dead)); cdc_sync u_de (.clk(tclk), .d(dead), .q(dead_t));
     // ---- the timing core: six jacks and two spares in (input 3 is a spare on rev C), six jacks out
     wire [5:0] slow, slow_s, pad; wire [47:0] tbits; wire [53:0] ttap; reg [15:0] src = 16'd0; reg [5:0] own = 6'd0; reg [31:0] tb = 32'd0; reg tcore = 1'b1; wire lk;
     reg [6:0] fc = 7'd0; (* DONT_TOUCH = "TRUE" *) reg fe = 1'b0; always @(posedge c125) begin fc <= (fc == 7'd96) ? 7'd0 : fc + 7'd1; fe <= fc < 7'd48; end
@@ -72,19 +76,20 @@ module zcu_time_top #(parameter real REF_NS = 40.0, REF_MULT = 60.0, REF_DIV = 3
     for (g = 0; g < 6; g = g + 1) begin : p
         reg [7:0] w = 8'd0; always @(posedge tclk) w <= own[g] ? tbits[8*g+7:8*g] : {8{slow_s[g]}};
     end endgenerate
-    ser_usp u_ser0 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[0].w), .tap(ttap[8:0]), .back(pad[0]), .pad(out0));
-    ser_usp u_ser1 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[1].w), .tap(ttap[17:9]), .back(pad[1]), .pad(out1));
-    ser_usp u_ser2 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[2].w), .tap(ttap[26:18]), .back(pad[2]), .pad(out2));
-    ser_usp u_ser3 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[3].w), .tap(ttap[35:27]), .back(pad[3]), .pad(out3));
-    ser_usp u_ser4 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[4].w), .tap(ttap[44:36]), .back(pad[4]), .pad(out4));
-    ser_usp u_ser5 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .bits(p[5].w), .tap(ttap[53:45]), .back(pad[5]), .pad(out5));
+    ser_usp u_ser0 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[0].w), .tap(ttap[8:0]), .back(pad[0]), .pad(out0));
+    ser_usp u_ser1 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[1].w), .tap(ttap[17:9]), .back(pad[1]), .pad(out1));
+    ser_usp u_ser2 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[2].w), .tap(ttap[26:18]), .back(pad[2]), .pad(out2));
+    ser_usp u_ser3 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[3].w), .tap(ttap[35:27]), .back(pad[3]), .pad(out3));
+    ser_usp u_ser4 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[4].w), .tap(ttap[44:36]), .back(pad[4]), .pad(out4));
+    ser_usp u_ser5 (.clk5(tclk5), .clk(tclk), .rst(rs[7]), .on(1'b1), .dead(dead), .bits(p[5].w), .tap(ttap[53:45]), .back(pad[5]), .pad(out5));
     cdc_sync #(.W(6)) u_slow (.clk(tclk), .d(slow), .q(slow_s)); cdc_sync u_lkt (.clk(tclk), .d(lockt), .q(lk));
     timing_core #(.NCH(8), .NOUT(6), .LAG(7)) u_time (.clk5(tclk5), .clk(tclk), .wr_en(t_we && t_a[14:11] == 4'd0), .rd_en(t_re && t_a[14:11] == 4'd0), .addr(t_a[11:0]), .wr_data(t_wd), .rd_data(t_core),
         .in(tin), .bits(tbits), .tap(ttap), .second_s());
     always @(posedge tclk) begin
         if (t_we && t_a == 16'h0800) src <= t_wd[15:0];
         if (t_we && t_a == 16'h0804) own <= t_wd[5:0];
-        case (t_a) 16'h0800: tb <= {16'd0, src}; 16'h0804: tb <= {26'd0, own}; 16'h0808: tb <= {31'd0, lk}; default: tb <= {16'hDEAD, t_a}; endcase
+        if (dead_t) own <= 6'd0;
+        case (t_a) 16'h0800: tb <= {16'd0, src}; 16'h0804: tb <= {26'd0, own}; 16'h0808: tb <= {31'd0, lk}; 16'h087C: tb <= 32'h4341_5244; default: tb <= {16'hDEAD, t_a}; endcase
         tcore <= t_a[14:11] == 4'd0; t_q <= tcore ? t_core : tb;
     end
     wire [1:0] st_low, st_in; IOBUF u_st [1:0] (.IO({st_sda, st_scl}), .I(2'b00), .T(~st_low), .O(st_in));      // the station oscillator's bus (rev C)

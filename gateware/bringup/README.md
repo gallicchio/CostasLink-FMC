@@ -26,9 +26,9 @@ one the bitstream is built from; the PC program is the one that will be used at 
    boot image's design uses.
 4. On the PC, `python3 gateware/bringup/sw/clfmc.py`, with numpy; `--host` is what ssh takes. If sudo on the carrier asks for a password, give it in the environment, never on the command line:
    `read -rs CLFMC_SUDO && export CLFMC_SUDO`. It goes to the carrier through ssh's standard input.
-5. `acceptance` prints commands that the simulator understands, such as `cable OUT0 IN0 10`. At the bench that means: a cable from OUT0 to IN0 with a 10 dB pad in it. `none` means take it off;
-   `set ref_in 10000000` a 10 MHz sine of about +7 dBm round 0 V; `set feed_rx 0.25` a load of 0.25 A (47 ohm, 5 W at 12 V) from the feed to ground. The transmit feed's load goes to C1302, as L1301 is not fitted.
-   For rev C's tongue: `cable REFOUT REFIN` a cable from REF OUT to REF IN. `set tr_cable 1` moves the load from TX OUT to the T/R switch's ANT jack and joins TX OUT to its TX jack by a short cable
+5. `acceptance` prints commands that the simulator understands, such as `cable OUT0 IN0 10`. At the bench that means: a cable from OUT0 to IN0 with a 10 dB pad in it. At the bench the program says the same in words and waits for Enter. **The pads count:** 20 dB wherever it switches an input's 50 ohm off, 10 dB from REF OUT to REF IN. Without them an open input sees 5 V, and takes 2.5. `none` means take it off;
+   `set ref_in 10000000` a 10 MHz sine of about +7 dBm round 0 V; `set feed_rx 0.25` a load of 0.25 A (47 ohm, 10 W, at 12 V) from the feed to ground. The transmit feed's load goes to C1302, as L1301 is not fitted.
+   For rev C's tongue: `cable REFOUT REFIN 10` a cable from REF OUT to REF IN with 10 dB in it. `set tr_cable 1` moves the load from TX OUT to the T/R switch's ANT jack and joins TX OUT to its TX jack by a short cable
    (the jacks' names are on the card); up to +20 dBm goes that way. `set tr_cable 2` adds a second short cable, from the switch's RX jack to RX IN. `set tr_cable 0` takes both off and puts the load back on TX OUT.
 
 ```
@@ -37,7 +37,7 @@ clfmc.py --host root@zedboard selftest --load          the module hears itself. 
 clfmc.py --host root@zedboard windows --load FILE      the self-test, then each window comparator's own zero and slope, written to FILE (docs/BRINGUP.md section 2)
 clfmc.py --host root@zedboard turnaround --load        after the windows: the card answers itself by the clockless table, and the ring's period says how long once round takes. With a number: the
                                                        delay in ns of a cable with 40 dB of pads from TX OUT to RX IN, for the time from jack to jack
-clfmc.py --host root@zedboard acceptance --load        a new board: the self-test, then every connector in turn. It says what to plug in
+clfmc.py --host root@zedboard acceptance --load --jack  a new board, 12 V in its DC jack: the self-test, then every connector in turn. It says what to plug in
 ```
 
 - **On a ZCU102:** the module on J5, its identity EEPROM written before (`docs/FRU_EEPROM.md`: a blank one gets no VADJ), `build/out/clfmc_zcu102.bit`, and
@@ -47,16 +47,22 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
   **This very file ran on a bare ZCU102 on 2026-12-29** (`zcu102/run_bare.py`, both FMC connectors empty): 6000 words written and read back and 4700 reads of all 47 registers without a fault, nothing sent after the load, the watchdog, the serial engine and
   64 fillings of the clockless table right, and Linux well afterwards. Started like that, `check` stops at the EEPROM and asks whether the card is seated. With nothing on its pins the reference clock's counter reads some 44 MHz: an open clock input swings by itself, so a number there
   does not prove a clock; `check` wants 25.00. No card has been on it yet.
-- **`selftest` begins with the receiver alone**, at 0 and 31.75 dB of attenuation: a level at its detector with nothing sent is an oscillation of its own amplifiers (or a real signal in the jack). It then measures how far
+- **`selftest` begins with the receiver alone**, at 10 and 31.75 dB of attenuation: a level at its detector with nothing sent is an oscillation of its own amplifiers (or a real signal in the jack). It then measures how far
   the detector stands under the line (18 to 22 dB computed, 25 assumed until then) and uses that figure for the attenuator's guard.
 - `--jack` when 12 V comes from the DC jack (**plugged in first, switched on second**; only then do the mast feeds work, and the program refuses them otherwise); `--vadj 1.8` for a carrier with 1.8 V.
 - **The clockless table (`rtl/fast_answer.v`)** is in the core only where its top sets the parameter `FAST` (1 for UltraScale+, 7 for the 7-series; 0, the default, leaves it out, and `turnaround` then says so).
-  **Both bitstreams have it** (built 2026-12-29). From a comparator's pin to a transmit pin: 4.90 ns at the slow corner and 1.93 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.35 and 2.68 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
-  the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. The ZedBoard's has run on nothing yet; the ZCU102's has, without a card.
-- **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 5 dB at the transmit attenuator the program asks for a load on TX OUT.
+  **Both bitstreams have it** (built 2026-12-31, from the source after Astra's review). From a comparator's pin to a transmit pin: 4.87 ns at the slow corner and 1.91 at the fast one on the ZCU102 (`zcu102/zcu_fast.xdc`), 10.47 and 2.79 on the ZedBoard (`zedboard/zed_fast.xdc`), whose chip is
+  the slower: what a ring should read on each is in `docs/BRINGUP.md`, section 3. Neither of these two builds has run on a board; the ZCU102's of 2026-12-29 had, without a card.
+- **`feed`** switches a mast feed off when the program ends, also by a fault or Ctrl-C. Under 7 dB at the transmit attenuator the program asks for a load on TX OUT.
 - **A run ends in one of three ways.** `done`: every step passed (exit code 0). `STOPPED`: a step failed; its line names the parts to look at (1). `ONE DOUBT LEFT`: every step passed, and one reading was odd all the same (2): the receive detector
   under 16 dB below the demodulator, where a good board gives 18 to 22. An open leg of the receive oscillator (L501, L502) does that and gets through everything else, because the self-test's signal is strong.
-- The transmitter goes off when the program ends, when the ssh connection breaks (after 3 s), and by a watchdog in the gateware if the carrier's program dies.
+- **What goes off, and when** (new on 2026-12-31): `clfmc_io` withdraws the transmitter, sets the T/R switch to receive, opens the tone's switch, and switches off the PA, the tone's supply and **both mast feeds** when the program ends, at a signal, after 15 s without a word from the PC, and when it is itself killed. Inputs that stood
+  without their 50 ohm get them back. Only one `clfmc_io` runs at a time: a second one waits up to 30 s for the first to put things down, then says so and ends. It reads the pins afterwards and says so if one stays up. The watchdog in the gateware (500 ms) does the FPGA's own pins by itself. **When the whole carrier stands still, nothing switches the PA and the feeds off:** take the jack's plug out.
+- **A pad in the cable is proved, not believed:** before an input's 50 ohm go off, the program looks through the cable with them still on and stops if the 20 dB (at REF IN 10 dB) are not there.
+- **Ctrl-C belongs to `clfmc.py`:** it switches off in order, and a second one does not cut that short. With nobody at the keyboard (input closed), a question stops the run.
+- **`clfmc.py`, `clfmc_io` and the bitstream belong together.** The program refuses a `clfmc_io` from before 2026-12-31 and a bitstream without the look at the card's strap.
+- **While the carrier loop runs it owns the serial bus.** `select()` refuses any other chip then: switch the loop off (`loop_off`) or borrow the bus (`quiet_bus`).
+- The PA's own thermistor is read each time the transmitter is switched on and when the program borrows the bus from the carrier loop, at most once a second: over 80 C, or no reading, and the PA goes off. Nothing reads it in between. It is off whenever the program asks for hands at the jacks.
 - An input's threshold is given where its comparator sits, at the tap between two 24.9 ohm resistors. **With the 50 ohm on, that is half of the jack's voltage.**
 - The four trim converters wake at 0 V and pull the modulator's bias down by 0.04 V. The program sets them to 0.5 V.
 - The attenuators, the synthesizers and the VCXO's converter cannot say what they were set to. The program judges them by their effect.
@@ -67,7 +73,8 @@ clfmc.py --host root@zedboard acceptance --load        a new board: the self-tes
 ```
 gcc -O2 -Wall -o clfmc_io clfmc_io.c                   on the carrier, in the folder with sw/clfmc_io.c
 gateware/bringup/sim/build.sh                          the simulator, into build/bsim (Verilator and g++)
-python3 gateware/bringup/tb/test_board.py              about a minute
+python3 gateware/bringup/tb/test_io.py                 12 tests of the real clfmc_io on files in place of the board's memory and bus, 3 s
+JOBS=14 python3 gateware/bringup/tb/test_board.py      72 tests, about four minutes with 14 at once. **Build the simulator again after every change to the board or the gateware:** the tests run on what is in build/bsim
 python3 gateware/bringup/tb/test_faults.py -j 5        about 15 minutes; not together with a build. --again FILE runs only what an earlier faults.txt has as not caught
 vivado -mode batch -source gateware/bringup/zedboard/build.tcl          the ZedBoard's bitstream, into build/out
 vivado -mode batch -source gateware/bringup/zcu102/build.tcl            the ZCU102's

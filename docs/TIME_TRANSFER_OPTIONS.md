@@ -307,7 +307,7 @@ On a rev B card a bus master or a CAL_ON driven here would work against the comp
 | **0x23 on the card's I2C** (added when rev C's plan put its new expander U1203 there) | silent | answers | silent | the program |
 | **U1202 P17**, only while it is an input: an expander keeps its state when the FPGA alone is loaded anew | high: nothing on it but the expander's own pull-up (100 uA at most, its sheet) | low: LOOP_HOLD_M with its 10 kohm to ground (R404) | does not answer | the program, before it makes P17 an output |
 
-**The gateware** (`gateware/timing/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all four lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
+**The gateware** (`gateware/bringup/rtl/card_rev.v`, simulated with all three cards and with right and wrong letters): after its reset it leaves all four lines alone, waits until G3 has stood still for 8 ms, and keeps what it saw, as the bus moves the line later. The program writes the letter from the EEPROM into a register.
 Only when both agree does it drive: LOOP_HOLD for "B", TX_ON and the bus for "C". **Until then it drives none of the four and holds TX_ENABLE low.** A loose card or a VADJ that comes late looks like "B or none", which then disagrees with the letter: the program asks for a second look.
 
 **The program:** clears rev C's TR_ARM and CAL_ARM first (U1203: the value, then the direction), then reads the EEPROM, the strap, 0x23 and P17.

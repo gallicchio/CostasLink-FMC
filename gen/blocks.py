@@ -82,10 +82,10 @@ def power(c):
     # rings to about twice its voltage on a ceramic input, and the series diode holds the peak on C350: 24 V from a
     # 12 V supply, 30 V from the 15 V the jack's label allows, where the TPS259470A's IN is rated 28 V (its sheet
     # 6.1, and its section on transients asks for a TVS). 20 V standoff, so the 20 V supply of the states below leaves
-    # it off; it breaks down from 22.2 V. SMF20A in SOD-123FL, 200 W (JLCPCB's Preferred, no extended fee): the ring
+    # it off; it breaks down from 22.2 V. SMF20A in SOD-123FL, 200 W: the ring
     # of a plug-in is little energy, and the SMA package's SMAJ20A did not fit under the jack with the diode
     # (Prompt 54 cleared the top below the jack for its label).
-    c.two("D351", lib.D("SMF20A", package="SOD-123F", lcsc="C41411782"), "JACK_IN", "GND")
+    c.two("D351", lib.D("SMF20A", package="SOD-123F", lcsc="C353298"), "JACK_IN", "GND")
     for ref, vin, ilm, ov in (("U200", "12P0V", "2k67", None), ("U350", "JACK_IN", "1k33", "OV_JACK")):
         k = ref[1:3]
         c.add(ref, ef, IN=vin, OUT="12V_BUS", GND="GND", OVLO=ov or "JACK_GOOD", AUXOFF="JACK_GOOD" if ov else None,
@@ -105,8 +105,12 @@ def power(c):
     # (tools/jack_range.py, a gate).
     c.two("R356", R("402k"), "JACK_IN", "OV_JACK")
     c.two("R357", R("30k1"), "OV_JACK", "GND")
-    c.two("R358", R("402k"), "JACK_IN", "JACK_GOOD")                    # 1.3 to 1.8 V while the jack is good: the
-    c.two("R359", R("56k2"), "JACK_GOOD", "GND")                        # FMC's eFuse reads that as "stay off"
+    # JACK_GOOD, while U350 lets go of it: 1.53 V or more from the moment U350 itself is on (AUXOFF's 3 uA of leakage counted), over the 1.223 V at which the FMC's eFuse U200 is off for certain;
+    # 2.5 V at 15.4 V. AUXOFF is made for 5 V; U200's OVLO for 1.5, and bears 6.5: TI ties the two together at a logic supply's level as well (tps25947.txt Figure 8-10). A wrong 28 V would make 4.7 V.
+    # Its notes ask for 350k or more where the wrong polarity can reach a pin: here D350 blocks it and D351 holds JACK_IN at -0.7 V, so some -0.1 V gets there. 402k over 56k2, here until 2026-12-31, gave 1.12 V at U350's lowest threshold: from 9.7 to 10.8 V at JACK_IN
+    # both eFuses could be on, and the carrier fed the bus beside the jack (Astra's A1; tools/jack_range.py, a gate, has this divider too now)
+    c.two("R358", R("51k"), "JACK_IN", "JACK_GOOD")
+    c.two("R359", R("10k"), "JACK_GOOD", "GND")
     # holds the bus through a changeover: two 22 uF 25 V (no 1206 of 100 uF is rated for the 12.6 V bus)
     c.two("C205", C("22u", "1206"), "12V_BUS", "GND")
     c.two("C206", C("22u", "1206"), "12V_BUS", "GND")
@@ -121,7 +125,7 @@ def power(c):
     # and keeps EN under its 5.5 V (1.6 V at 12.6 V). On-time at 12.6 V in: 181 ns for 3.8 V, against 70 ns minimum.
     def buck(n, rail, volts, rtop, note):
         ref, k = "U3%d0" % n, rail.split("_")[0]
-        c.regulator(ref, "SW", rail, volts, 0.025, "12V_BUS", kind="buck", dropout=1.5, imax=3000, eff=0.88, note=note)
+        c.regulator(ref, "SW", rail, volts, 0.022, "12V_BUS", kind="buck", dropout=1.5, imax=3000, eff=0.88, note=note)
         c.add(ref, lib.ic("tps62933f"), VIN="12V_BUS", GND="GND", SW="SW_" + k, BST="BST_" + k, FB="FB_" + k,
               EN="EN_" + k, SS="SS_" + k, RT="RT_" + k)
         c.two("C3%d0" % n, C("10u", "1206"), "12V_BUS", "GND")
@@ -131,13 +135,15 @@ def power(c):
         c.two("C3%d3" % n, C("22u", "1206"), rail, "GND")
         c.two("C3%d4" % n, C("22u", "1206"), rail, "GND")
         c.two("R3%d0" % n, R(rtop), rail, "FB_" + k)
-        c.two("R3%d1" % n, R("10k"), "FB_" + k, "GND")
+        c.two("R3%d1" % n, R("10k0"), "FB_" + k, "GND")
         c.two("R3%d2" % n, R("100k"), "12V_BUS", "EN_" + k)
         c.two("R3%d3" % n, R("14k7"), "EN_" + k, "GND")
         c.two("C3%d5" % n, C("10n"), "SS_" + k, "GND")
         c.two("R3%d4" % n, R("12k"), "RT_" + k, "GND")
-    buck(2, "5V5_SW", 5.52, "59k0", "5.38 to 5.66 V: under the TPS7A94's 5.7 V, and its dropout above 5.05 V")
-    buck(3, "3V8_SW", 3.79, "37k4", "")
+    # Both dividers of 0.1 % since 2026-12-31 (Astra's A2, A3): the converter's own 2 % (0.784 to 0.816 V at FB) is then all there is. With 1 % parts the 5.5 V bus could stand at 5.73 V, over the
+    # TPS7A94's 5.7; and the 3.8 V bus at 3.66, which less the board's own 0.12 V left the station clock's regulator too little to hold the switcher's ripple back (38k3 for 37k4: 70 mV more)
+    buck(2, "5V5_SW", 5.52, "59k0", "5.40 to 5.64 V: under the TPS7A94's 5.7 V, and its dropout above 5.05 V")
+    buck(3, "3V8_SW", 3.86, "38k3", "3.78 to 3.95 V")
 
     def bead(ref, bus, node, cap="10u"):
         """A ferrite from a bus to a regulator's input, with the input capacitor: -> the filtered node."""
@@ -290,6 +296,7 @@ def io(c):
     c.two("C402", C("100n"), "3V3_D", "GND")
     # what must rest off: the transmit enable on both sides of the translator, and the select strobe
     c.two("R401", R("2k2"), "TX_ENABLE", "GND")          # beats an unconfigured FPGA's pull-up
+    c.two("R420", R("2k2"), "SPI_CS_STROBE", "GND")      # the same for the select strobe: no part is picked while the FPGA's pins are still pulled up (Astra's A8)
     c.two("R402", R("10k"), "TX_EN", "GND")
     c.two("R403", R("10k"), "CS_STB", "GND")
     # LOOP_HOLD comes from the expander U1202 since rev C: 4.7 kohm, against the expander's pull-up of 100 uA at most

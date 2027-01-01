@@ -33,7 +33,7 @@ KV = {"^TUNE": 100e6, "^VC": 25e6 * 100e-6}                             # Hz/V, 
 def main():
     B = board_geom.Board(os.path.join(ROOT, "hardware", "CostasLink-FMC.kicad_pcb"))
     coils = {}
-    for net, volts in (("SW_5V5", 5.52), ("SW_3V8", 3.79)):
+    for net, volts in (("SW_5V5", 5.52), ("SW_3V8", 3.86)):
         ref = next(p[0] for p in B.items["pads"] if p[2] == net and p[0].startswith("L"))
         pads = [p for p in B.items["pads"] if p[0] == ref]
         xy = np.mean([p[7] for p in pads], 0)

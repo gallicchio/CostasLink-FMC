@@ -9,8 +9,9 @@ BUY
 BEFORE THE FIRST ONE
 - Bring the board up first (docs/BRINGUP.md sections 0 and 1). A board that does not start needs no jacks yet. PA_EN
    stays low until TX OUT has its jack and a load.
-- Look along the edge: no burr where a jack goes. The jack's slot is 1.73 mm and the board 1.45 to 1.70: it slides on
-   without force.
+- Look along the edge: no burr where a jack goes. The jack's slot is 1.73 mm by its drawing, give or take 0.20, and
+   the board 1.45 to 1.70: measure the slot of every jack and try each on, dry. It slides on without force; one that
+   does not goes back.
 
 EACH JACK: five joints
 1. No power. Push the jack on until its flange stands flat against the board's edge, the pin in the middle of the

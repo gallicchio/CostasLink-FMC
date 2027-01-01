@@ -28,7 +28,7 @@ def meaning(net):
     if n[:5] == "ADC_D" and n != "ADC_DCO":
         return ADC, "sample, bit %s" % n[5:]
     return {"SGN_I": (MSG_IN, "I above the middle?"), "ADC_DCO": (ADC, "the samples' clock"), "REF_CLK": (CLK, "the station's reference"),
-            "GBTCLK": (CLK, "for fast serial links"), "SPI_SCLK": (SLOW, "SPI: clock"), "SPI_MOSI": (SLOW, "SPI: data to the chips"),
+            "GBTCLK": (CLK, "for fast serial links"), "SPI_SCLK": (SLOW, "SPI: clock"), "SPI_MOSI": (SLOW, "SPI: data, both ways"),
             "SPI_MISO": (SLOW, "SPI: their answer"), "SPI_CS_STROBE": (SLOW, "SPI: \"you, now\""), "TX_ON": (SLOW, "transmit or receive"),
             "TX_ENABLE": (SLOW, "transmitter's mute off"), "CAL_ON": (SLOW, "calibration tone on"), "ST_SCL": (SLOW, "station clock, I2C"),
             "ST_SDA": (SLOW, "station clock, I2C"), "FMC_SCL": (OWN, "the carrier's I2C bus"), "FMC_SDA": (OWN, "the carrier's I2C bus"),

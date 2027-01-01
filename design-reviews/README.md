@@ -8,7 +8,7 @@ directory of its own here, and writes its report there. Nothing a reviewer write
 | path | what |
 |---|---|
 | `DESIGN_REVIEW_PROMPT.md` | round 1's brief: give it whole to each reviewer |
-| `DESIGN_REVIEW_PROMPT_2.md` | round 2's brief, if there is one: what changed since round 1, beside the first |
+| `DESIGN_REVIEW_PROMPT_2.md`, `make_package.py` | round 3's brief, and the program that makes the package for an outside reviewer: names neutral, no log, no mail |
 | `<YYYY-MM-DD>_<Model-Version>/` | one reviewer's directory: `RUN.md` (who, what commit, when), `REPORT.md`, `work/`, `patches/`, and `project/`, its clone of the project (git-ignored, as is `work/big/`) |
 
 The date orders the rounds: a second round is a later date, not a suffix.
@@ -51,3 +51,4 @@ By hand, in any other agent:
 |---|---|---|---|
 | 1 (2026-12-16) | `DESIGN_REVIEW_PROMPT.md` | d8edd77 (D+2, 168 mm); the reviewers cloned f66d640, which changes documents only | GPT-6.3 Astra: do not order unmodified (cut short by the quota after section 5); Kimi K3.1 Pro: do not order; Grok 4.7: order after fixes; Gemini 4 Carbon: nothing delivered (quota); the author: order as is. Graded in `EVALUATION.md` |
 | 2 (2026-12-26), rev C | Jason's Prompt 137 in `CLAUDE_CODE_CHAT.md`: from the concept to the pads, with the lessons of ai-pcb-design and the other boards' sessions | df9d11a (rev C's candidate, 213 mm, T-shaped) | Claude Opus 5.6, who briefed the agent that drew it: order after the corrections, which are made. Sixteen findings, three of them high: `2026-12-26_Claude-Opus-5.6/REPORT.md` |
+| 3 (2026-12-31), rev C as released | `DESIGN_REVIEW_PROMPT_2.md`, the package by `make_package.py` | 5ee6fe9 (1097 parts) | GPT-6.3 Astra: order after the listed changes; no demonstrated universal board failure. 110 findings, 12 major, ten of them in the program that tests the card. All answered; on the board seven parts more, 20 values, and copper in six places: `EVALUATION_ROUND3.md` |

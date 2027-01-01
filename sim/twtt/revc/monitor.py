@@ -7,6 +7,9 @@ the idle's offset and the oscillator's level do to it.
 From the data sheets: LTC5510 (5510fa.pdf): conversion gain about +0.8 dB at 5.3 GHz in, matched, balanced (page 26, read off the curve);
 flat for an LO of -12 to +6 dBm at 1.8 GHz (page 7), specified for -6 to +6 dBm up to 5 GHz (page 2); output resistance 245 ohm (table 4);
 LO pin about 40 + j7 ohm at 5.3 GHz (table 2). ADS1115 (table 6-1): 7.81 uV rms at +-0.256 V, 860 readings a second.
+The converter is taken as running without a pause, 860 readings a second, the first of each dwell dropped. The bring-up program does not read it so: clfmc.py starts eight single conversions for each
+direction, at least 1 ms + 8 x 1.2 ms, so four directions take 42.4 ms of waiting alone and the bus and the PC come on top (Astra's H11, 2026-12-31). That is a test, not a tracker: one that needs the
+rate below has to let the converter run and note when each reading was taken.
 The circuit: gen/blocks3.py monitor(): 24.9 ohm to the supply at each output, 1 kohm and 100 nF, 499 ohm from the ANT jack.
 """
 import numpy as np
@@ -64,6 +67,10 @@ def main():
                 ps, nr = noise_ps(a, share, f)
                 res["noise"].append(dict(mv=a, share=share, ps_1s=ps, readings_per_direction=nr))
                 print("  %.0f mV, pilots %3.0f %%: %.4f ps (%.0f readings a direction)" % (a, 100 * share, ps, nr))
+    one = dict(readings_per_direction=8, round_ms_at_least=4 * (1 + 8 * 1.2))
+    one["ps_per_round_8mV_pilots_only"] = float(V_N / np.sqrt(8) / np.sqrt(2) / 8e-3 / (2 * np.pi * K.F525) * 1e12)
+    res["bringup_program"] = one
+    print("  the bring-up program's own reading, 8 single conversions a direction: %.1f ms a round or more, %.4f ps in one round at 8 mV" % (one["round_ms_at_least"], one["ps_per_round_8mV_pilots_only"]))
     print("RANDOM DATA, not balanced, in one second")
     for grid, nm in ((1, "3 x 3"), (2, "5 x 5")):
         for share in (0.1, 0.01):

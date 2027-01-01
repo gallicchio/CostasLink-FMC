@@ -104,10 +104,10 @@ great many. That is the physicists' half of the problem.)
 The same round as hardware. The radio's challenge names a measurement basis. The card hears it and triggers a Pockels
 cell, a crystal that turns the photon's polarisation when a voltage is put across it; the cell sets the basis; the
 photon, sent so as to arrive just after the cell has turned, is detected; the card sends the click back by radio. The
-card is in the loop twice: radio in to trigger out (10 to 14 ns), and detector in to radio out (about 9 ns). Both are
+card is in the loop twice: radio in to trigger out (13 to 14 ns), and detector in to radio out (about 9 ns). Both are
 estimates.
 
-The optics take longer than the card: the least the whole loop can take is about 69 ns, ±10 m. Two metres of cable, there
+The optics take longer than the card: the least the whole loop can take is about 72 ns, ±11 m. Two metres of cable, there
 and back, cost more than one pass through the card. So the card carries the detectors' inputs and the triggers' outputs
 itself, next to the radio ([`docs/EXPERIMENT_SETUP.md`](../EXPERIMENT_SETUP.md), section 1).
 

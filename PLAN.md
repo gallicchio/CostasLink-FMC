@@ -18,8 +18,8 @@ deviation is written back into it.
 > - **A trigger cell's "on" and "off" lines are interlocked in the gateware** (section 5), not in hardware.
 > - **The back face over the carrier carries chips** (about 410 of the 830 parts are on the back, the clock buffer and the
 >   transmit reference's switch among them), not passives alone: DESIGN_NOTES 17.9, 18.5; `docs/ORDER_NOTES.md`.
-> - **Power** (3.8), rev C: 1283 mA and 15.4 W from 12 V typical with everything on and the fan, 1.56 A with every part at
->   its maximum (`docs/MODEL_CHECKS.md`, `sim/budget_max.py`); as the radio alone about 1000 mA. About 14 W becomes heat on
+> - **Power** (3.8), rev C: 1313 mA and 15.8 W from 12 V typical with everything on and the fan, 1.61 A with every part at
+>   its maximum (`docs/MODEL_CHECKS.md`, `sim/budget_max.py`); as the radio alone about 1000 mA. About 15 W becomes heat on
 >   the board. A fully used card runs from 12 V at its DC jack (DESIGN_NOTES 10.2), with a fan across it at 2 m/s or more, or
 >   along it at 3 m/s or more (`docs/BRINGUP.md` section 2).
 > - **A 12 V fan header** (J1400, Prompt 63), on at power-up and off from software: DESIGN_NOTES 19.5.
@@ -316,13 +316,13 @@ The reference's copper is kept away from the transmit baseband (measured, row 5:
 The tree is `docs/DESIGN_NOTES.md` section 10 and is in the model: the 12 V bus from the FMC or the jack through
 an eFuse each; a 5.5 V and a 3.8 V buck converter at a fixed 1.66 MHz; an LDO for each of three 5 V rails, five
 3.3 V rails, 1.8 V and +2.5 V; the PA's 8 V from its own LDO on the bus; -2.5 V from a charge pump. **The model's
-own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1283 mA at 12 V, 15.4 W** for rev C with everything on
-and the fan on J1400 (1192 mA without it; as the radio alone about 1000 mA; rev B was 974 mA and 11.7 W); 1.56 A with every part at its
+own budget** (`docs/MODEL_CHECKS.md`, typical data-sheet currents): **1313 mA at 12 V, 15.8 W** for rev C with everything on
+and the fan on J1400 (1233 mA without it; as the radio alone about 1000 mA; rev B was 974 mA and 11.7 W); 1.61 A with every part at its
 maximum and the fan (`sim/budget_max.py`); against the FMC's 1 A and the standard's 10 W for a module. What that means and what is done about it: DESIGN_NOTES.md 10.2.
 
 Rev A drew 1.37 A at 5 V with everything on (measured), 6.9 W.
 
-* **The heat.** About 14 W is dissipated on rev C's board with everything on. The standard's 10 W is an allowance for a card in a rack, and no carrier enforces it. The hot
+* **The heat.** About 15 W is dissipated on rev C's board with everything on. The standard's 10 W is an allowance for a card in a rack, and no carrier enforces it. The hot
   parts (the PA, the demodulator, the regulators) go on the half of the board that overhangs the carrier in free
   air, each on copper with vias through to the far side (rev A's demodulator ran 75 to 79 C without them: REVB
   row 3); their temperatures are read by the board; and requirement 15 is tested with the board at full power.
@@ -353,14 +353,14 @@ Each is a bring-up test. Rev A's figure is beside it where there is one.
 | 2 | transmit linearity: every point of the 5 x 5 grid within 5 % of the grid's extent of its place, at full power | 5 % | saturated: every point at one amplitude |
 | 3 | one axis's drive appearing on the other | 2 % or less | 15 % |
 | 4 | I and Q steps at the receiver | within 0.5 dB | Q half of I at one level |
-| 5 | the module's own transmitter in its own receive channel, carriers 500 MHz apart | under the receiver's noise | every event decided as a reply at 200 MHz apart |
+| 5 | the module's own transmitter in its own receive channel, carriers 500 MHz apart | under the receiver's noise. **The card alone does not do it:** 69 to 71 dB between its own jacks' stretches leave the transmitter some 30 dB over the noise at 1 km, and no filter outside mends that (computed). For decisions alone the 3 x 3 grid is well served and the 5 x 5 wants 74 dB at 1 km; for clean measurements the directions go in turn | every event decided as a reply at 200 MHz apart |
 | 6 | level at the receive jack over which it locks and decodes without a hand | a peak of -57 dBm (3 x 3 grid; -53 for the 5 x 5) to -3 dBm, the top with the attenuator up. The idle held within 1 dB from a peak of about -27 dBm up; below that the attenuator is at 0 dB and the grid shrinks with the signal (computed, `sim/circuit/NOTES.md`; until 2026-12-28 the target said -75) | clean within about 6 dB of its setup level |
 | 7 | the loop | one lock point; locked within 0.1 s of a carrier appearing; no false lock in 1,000 trials | two points; false locks; 2 to 3 s by software |
 | 8 | transmit power at the jack, 5.8 GHz, peak, linear | +20 dBm | +3.8 dBm |
 | 9 | receive gain across 4.9 to 6.0 GHz | within 2 dB of flat | 30 dB short at 5.8 GHz |
 | 10 | receive jack to transmit jack, clockless, 1 of 8, on a ZCU102 | 15 ns or less (est 11.9; about 13 with a settle strobe of 1 ns) | 20.4 to 25 ns at 1 of 4 |
-| 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 10 to 14, by the output driver: the ZCU102's own wires take 3 of them, measured 2026-12-29) | no outputs |
-| 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 9: the same 3 ns) | no inputs |
+| 11 | receive jack to output jack (OUT0-OUT3), 1 of 8 | 12 ns or less (est 13 to 14 with the 5 V drivers fitted: **missed by 1 to 2 ns**; the ZCU102's own wires take 3 of them, measured 2026-12-29) | no outputs |
+| 12 | input jack (IN0, IN1) to transmit jack | 8 ns or less (est 9, the same 3 ns in it: **missed by 1**) | no inputs |
 | 13 | time stamp of any edge | 50 ps rms or better | 1.25 ns samples |
 | 14 | trigger at the far end of 20 m of foam coax into 50 ohm | 3 V or more, edge under 4 ns, no pulse at power-up | |
 | 15 | unattended, with every trim automatic | -20 to +60 C | trimmed at one temperature |

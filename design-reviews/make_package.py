@@ -191,7 +191,8 @@ def main():
     (ox, oy), n, parts = board(ev)
     # the order's files, and the plotted layers that copper.jsonl does not show; each hash is the original's
     L = ["Every file of the release (%s), with the original's size and hash. Names were replaced in the copies here, so their hashes differ." % REL,
-         "The Gerbers' frame: x = board x + %.3f mm, y = -(board y + %.3f mm)." % (ox, oy), ""]
+         "The Gerbers' frame: the origin at the board's lower left corner, y upwards: x = board x, y = 68.5 mm - board y.",          # round 3's G1: it had KiCad's page here
+         "KiCad's own page has the board at x + %.3f, y + %.3f mm." % (ox, oy), ""]
     for f in sorted(os.listdir(os.path.join(ROOT, REL))):
         p = os.path.join(ROOT, REL, f)
         if os.path.isdir(p):

@@ -23,10 +23,14 @@ def regulator_33(c, ref, b, rail, en, pg, first=True):
     if first:                                                       # a second supply on the same lines has them already
         c.two("R%d" % (b + 1), R("4k7"), en, "GND")
         c.must_rest_low(en, "the supply is off until software wants it")
-    c.two("R%d" % (b + 2), R("22k"), "NR_" + rail, "GND")          # 150 uA x 22 k = 3.30 V
-    # 1 uF: the rail is up from 10 to 90 % in some 10 ms. With 4.7 uF (until 2026-12-29) it took 46, and the station clock's buffer U1520 wants 0.1 to 20 ms (lmk1d1204.txt L514)
-    c.two("C%d" % (b + 2), C("1u", "0603"), "NR_" + rail, "GND")
-    c.two("R%d" % (b + 3), R("162k"), rail, "FB_" + rail)          # power-good at 85 %, as the other rails' (blocks.a94)
+    c.two("R%d" % (b + 2), R("22k0"), "NR_" + rail, "GND")         # 150 uA x 22 k = 3.30 V; 0.1 %, so that the rail is the regulator's own 1 %
+    # Two limits: the station clock's buffer U1520 wants its rail up from 10 to 90 % in 0.1 to 20 ms (lmk1d1204.txt L514), and the regulator 1 uF or more at NR/SS (tps7a94.txt Table 6.3) that is
+    # there in truth. So 1.5 uF, and the regulator's fast start goes on until 91 % (its power-good's trip: 84 to 98.5 %), which leaves 1.6 to
+    # 19.6 ms by the tolerances (20.7 with the 100 nA that FB_PG may leak, if the capacitor lost nothing at 3.3 V; a loss of 4 % is back at 20). At the least 1.35 uF by tolerance, 1.15 with X5R's 15 % over
+    # temperature, less what 3.3 V of 16 take: its maker's curve was not read. 1 uF and a trip at
+    # 85 %, here until 2026-12-31, could come to 0.9 uF and to 20.9 ms (Astra's D3); 4.7 uF, until 2026-12-29, took 46
+    c.two("C%d" % (b + 2), C("1u5", "0603"), "NR_" + rail, "GND")
+    c.two("R%d" % (b + 3), R("174k"), rail, "FB_" + rail)
     c.two("R%d" % (b + 4), R("12k4"), "FB_" + rail, "GND")
     if first:
         c.two("R%d" % (b + 5), R("10k"), "3V3_D", pg)
@@ -305,7 +309,7 @@ def monitor(c):
                                          "VCC1": "3V3_TONE", "VCC2": "3V3_TONE", "IADJ": "MON_IADJ", "OUT-": "MON_OUTN", "OUT+": "MON_OUTP",
                                          "LO-": "MON_LON", "LO+": "MON_LO", "TP": "GND", "GND": "GND", "EP": "GND"})
     c.two("R1730", R("1k"), "3V3_TONE", "MON_EN")
-    c.two("R1724", R("1k8"), "MON_IADJ", "GND")                    # the sheet's value at 3.3 V
+    c.two("R1724", R("1k"), "MON_IADJ", "GND")                     # the sheet's value at 3.3 V for an output under 1.2 GHz (its Table 7); ours is at 0 Hz. 1.8 k, for one above, until 2026-12-31 (Astra's H1)
     for i, v in enumerate(("10n", "10n", "1u")):
         c.two("C%d" % (1725 + i), C(v), "3V3_TONE", "GND")
     # the outputs are open collectors, 32 mA each: 24.9 ohm to the supply leaves them at 2.5 V, inside the converter's range

@@ -4,7 +4,7 @@
 
     python3 tools/rail_drop.py [board.kicad_pcb] [--path RAIL]
 
-The copper: tracks (35 um outer, 17.5 um inner: the stack-up's 1 oz / 0.5 oz, gen/stack.py), 1 mOhm a via, a zone of the rail
+The copper: tracks (35 um outer, 15.2 um inner: the stack-up's own, gen/stack.py), 1 mOhm a via, a zone of the rail
 as a node every via and through-hole pad inside it joins. A rail's sources are the pads on it of a regulator's output
 pin (its model pin name OUT, VOUT, VO or the like), of a bead or a switcher's inductor, of the FMC connector or the
 DC jack. Each chip's worst pin is printed with the drop at the chip's share of the rail's current if the model gives
@@ -31,7 +31,7 @@ import geom as G                                                        # noqa: 
 RHO = 1.72e-8
 sys.path.insert(0, os.path.join(ROOT, "gen"))
 import stack as ST                                                      # noqa: E402
-T = dict({n: 17.5e-6 for n in ST.INNER}, **{"F.Cu": 35e-6, "B.Cu": 35e-6})
+T = {name: t * 1e-3 for name, kind, t in ST.STACKUP if kind == "copper"}
 LAYERS = list(ST.COPPER)
 OUT_PINS = ("OUT", "VOUT", "VO", "OUTPUT", "LDO_OUT", "VREG")
 # The gate (rev B): no chip's supply pin more than LIMIT_OHM of copper from its rail's source, and no more than
@@ -50,7 +50,7 @@ SKIP = {"GND"}
 # the current a track or via carries for a DT rise: IPC-2221's outer-layer curve I = 0.048 DT^0.44 A^0.725 (A in
 # square mils), used for the inner layers too (IPC-2152 found inner tracks no hotter than outer ones of the same
 # section; IPC-2221's inner curve, half this, came from tracks in still air). A via: its barrel, PLATE thick.
-DT = 11.0                          # rev C's 1.25 A at 12 V warms a 0.25 mm via 10.1 C by this formula (rev B: 10.0 allowed)
+DT = 12.0                          # rev C's 1.31 A at 12 V warms a 0.25 mm via 11.4 C by this formula (11.0 and 1.25 A until every load was counted, 2026-12-31). tools/neck_check.py allows 20 on a way's whole length
 PLATE = 18e-6
 NECK_MM = 0.5                       # tracks shorter than this, between pads and vias, are judged by their ends' copper
 

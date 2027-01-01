@@ -3,7 +3,7 @@
 	(paper "User" 645.16 436.88)
 	(title_block
 		(title "CostasLink-FMC: references, the VCXO's loops")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "C")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_clocks.py from the model (gen/blocks*.py): a view, not the source")

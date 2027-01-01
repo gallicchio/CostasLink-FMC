@@ -3,7 +3,7 @@
 	(paper "User" 654 440)
 	(title_block
 		(title "CostasLink-FMC: the single-threshold inputs")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "C")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_inputs.py from the model (gen/blocks*.py): a view, not the source")

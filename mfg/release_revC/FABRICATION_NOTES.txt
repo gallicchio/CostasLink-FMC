@@ -1,30 +1,21 @@
-CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-29; design date 2026-12-29)
+CostasLink-FMC rev C: the order at JLCPCB (written 2026-12-31; design date 2026-12-31)
 
-BUY FIRST, before the upload: 2 parts of which JLCPCB has less than three times what this order takes. One other buyer can stop
-   the order. Buy them into the JLCPCB library (Parts Manager, Order Parts); prices and a second source: ORDER_NOTES.md, 'What to
-   buy first'.
-  C531388 HHM1907B1 (T850): 6 free, 5 to buy (asked 2026-12-29 12:50)
-  C728752 YC124-FR-0768RL (RN700, RN701, RN720, RN721): 31 free, 20 to buy (asked 2026-12-29 12:50)
+U850 COMES FROM 'MY PARTS LIB': ADL5380ACPZ-R7 (the receiver's I/Q mixer, Analog Devices), C579152 at JLCPCB, which has none on
+   its shelf. Three pre-ordered on 2026-12-30; JLCPCB confirms price and delivery by about January 1. DroneSAR has five more in
+   the same library. Order the boards when 2 of them are booked in, and see on the BOM page that this line has found them: without
+   them JLCPCB leaves the part off. If they do not come: ORDER_NOTES.md, 'What to buy first'.
 
-STAND-INS in this order, because the first choice is short today (mfg/stand_ins.json):
-  C5341121 MX1025D in the place of C1858371 LMG1025QDEERQ1 (0 free, 12 to buy) on U1101, U1111, U1121, U1131, U1141, U1151: 13860
-   free, 12 to buy. Not the same: another maker (Wuxi Maxin Micro), its data sheet marked preliminary; nobody here has measured
-   one. It drives the six trigger outputs and nothing else
-  C1855780 TCA9511ADGKR in the place of C880333 TCA4307DGKR (0 free, 4 to buy) on U1205: 2702 free, 2 to buy. Not the same: it
-   does not let go of a bus that is stuck low for 40 ms by itself: software drops I2C_EN's rail or cycles the card
+Y1510 COMES FROM 'MY PARTS LIB': 549BACB001937ACG (the station clock's oscillator, Skyworks Si549, the kind that distributors
+   stock), C17333112 at JLCPCB, which has none on its shelf. Three pre-ordered on 2026-12-30; JLCPCB confirms price and delivery
+   by about January 1. ECP5-white-rabbit has five more in the same library. The board also takes a made-to-order 549BACC......ACG
+   (enable on pin 2, active high). Order the boards when 2 of them are booked in, and see on the BOM page that this line has found
+   them: without them JLCPCB leaves the part off. If they do not come: ORDER_NOTES.md, 'What to buy first'.
 
-U850 IS BOUGHT FIRST: ADL5380ACPZ-R7 (the receiver's I/Q mixer, Analog Devices), C579152 at JLCPCB, which has none on its shelf.
-   Ask its Global Sourcing for 3, for 2 boards and one spare (Parts Manager, Order Parts). If it does not offer them, buy them
-   from a distributor and send them in (Parts Manager, Consigned Parts). Order the boards when they are booked in, and see on the
-   BOM page that this line has found them: without them JLCPCB leaves the part off. 0 free on 2026-12-28, 3 two days before.
-   DroneSAR takes the same part. If the BOM page shows enough of it on the shelf on the day, that will do.
-
-Y1510 IS BOUGHT FIRST: 549BACB001937ACG (the station clock's oscillator, Skyworks Si549, the kind that distributors stock),
-   C17333112 at JLCPCB, which has none on its shelf. Ask its Global Sourcing for 3, for 2 boards and one spare (Parts Manager,
-   Order Parts). If it does not offer them, buy them from a distributor and send them in (Parts Manager, Consigned Parts). Order
-   the boards when they are booked in, and see on the BOM page that this line has found them: without them JLCPCB leaves the part
-   off. ECP5-white-rabbit takes the same part: one purchase can serve both. The board also takes a made-to-order 549BACC......ACG
-   (enable on pin 2, active high).
+ALSO FROM 'MY PARTS LIB', bought ahead for this card. Choose the library for these lines on the BOM page and take no more than
+   this card's share, as other boards' pieces of the same numbers lie there too: C2985730 LMK1D1204RGTR (2 placed, share 3),
+   C3658765 TLV3801DSGR (32 placed, share 32), C485561 CDCLVD1204RGTR (2 placed, share 3), C531388 HHM1907B1 (2 placed, share 5),
+   C603229 MC100EP52DG (6 placed, share 6), C688646 LTC5510IUF#TRPBF (2 placed, share 3), C728752 YC124-FR-0768RL (8 placed, share
+   23), C899920 NB7L1008MNTXG (2 placed, share 3).
 
 J1300 and J1350 and J1615 and J1616 and J1617 ARE NOT IN THIS ORDER: Amphenol RF 132322, 10 for 2 boards, bought elsewhere and
    soldered by hand (JACKS_BY_HAND.txt). JLCPCB leaves them off.
@@ -45,7 +36,7 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
   PCB Specifications
      Different Design .............................. 1
      Delivery Format ............................... Single PCB
-     PCB Thickness ................................. 1.6mm                           no thicker: the FMC's height, and the edge jacks' slot of 1.73 mm
+     PCB Thickness ................................. 1.6mm                           no thicker: the FMC's height, and the edge jacks' slot of 1.73 +-0.20 mm
      PCB Color ..................................... Green
      Silkscreen .................................... White
      Material Type ................................. FR4 TG155                       or better; the form may select it by itself
@@ -66,7 +57,7 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      Board Outline Tolerance ....................... +-0.2mm (Regular)
   >> Confirm Production file ....................... Yes                             NOT No. step 5 says what to look for
      Mark on PCB ................................... Remove Mark
-  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4040 filled vias on eight layers
+  >> Electrical Test ............................... 4-Wire Kelvin Test              NOT Flying Probe Fully Test. 4042 filled vias on eight layers
      Gold Fingers .................................. No
      Castellated Holes ............................. No
      Press-Fit Hole ................................ No
@@ -75,13 +66,13 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
      UL Marking .................................... No
      Backdrill ..................................... No
      Humidity Indicator Card ....................... No
-  >> PCB Remark .................................... "Fill and cap ALL 4040 vias of 0.25 mm: many stand in pads. Plated holes of 1.0 mm and more stay open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
-                                                     NOT empty. 191 of 200 characters: paste what stands between the quotes
+  >> PCB Remark .................................... "Fill and cap ALL 4042 vias (0.25 and 0.4 mm): many stand in pads. Leave all part holes and slots open. Pads reach the right short edges (a T) on purpose. Finished thickness there 1.45-1.70 mm."
+                                                     NOT empty. 192 of 200 characters: paste what stands between the quotes
 
   PCB Assembly
   >> PCB Assembly .................................. On                              NOT Off.
   >> PCBA Type ..................................... Standard                        NOT Economic.
-  >> Assembly Side ................................. Both Sides                      NOT Top Side. 568 parts on the top, 520 on the bottom
+  >> Assembly Side ................................. Both Sides                      NOT Top Side. 569 parts on the top, 526 on the bottom
   >> PCBA Qty ...................................... 2                               NOT 5.
      Edge Rails/Fiducials .......................... Added by JLCPCB                 68.5 mm is under the 70 mm of Standard. The remark says which edges
   >> Confirm Parts Placement ....................... Yes                             NOT No. step 4
@@ -115,14 +106,15 @@ Upload these three and nothing else: CostasLink-FMC_revC_gerbers.zip, CostasLink
    2, C579152 (the demodulator) 2, C3658765 (the comparator) 32.
 4. The page Component Placements: hold every part in PLACEMENT_CHECKS.txt against the preview, pin 1 on the board's pin-1 mark,
    both sides. Stop if a part stands off its pads or anything is turned.
-5. The production file, before confirming it. Stop unless: all 4040 holes of 0.25 mm are among the filled ones; the pads of J1300,
-   J1350, J1615, J1616, J1617 still reach the edge, with a strip of copper 0.30 to 0.55 mm in from the edge left across the open
-   window of layer 2 there; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are
-   still 0.3 mm wide.
+5. The production file, before confirming it. Stop unless: all 4042 via holes (0.25 and 0.4 mm) are among the filled ones; every
+   hole and slot of a part is open, the DC jack J350's three slots of 0.9 x 3.2 mm too; the pads of J1300, J1350, J1615, J1616,
+   J1617 still reach the edge, with a strip of copper 0.30 to 0.55 mm in from the edge left across the open window of layer 2
+   there; rails are on the two long edges only, held by tabs and not by a V-cut; the 50 ohm lines on the top are still 0.3 mm
+   wide.
    For the rails, if they ask: the long edges run 168 mm, up to where the board narrows to its tongue; no part passes any edge but
    the edge jacks. Copper stands 0.30 mm in from the long edges.
-6. The cart: 4136 drilled holes, 283 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
+6. The cart: 4138 drilled holes, 284 thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there.
 
-STOCK for 2 boards, asked within the hour: enough of every part; 2 of them barely: BUY FIRST, at the top.
+STOCK for 2 boards, asked within the hour: enough of every part.
 
 Files in the zip: CostasLink-FMC-B_Cu.gbl, CostasLink-FMC-B_Mask.gbs, CostasLink-FMC-B_Paste.gbp, CostasLink-FMC-B_Silkscreen.gbo, CostasLink-FMC-Edge_Cuts.gm1, CostasLink-FMC-F_Cu.gtl, CostasLink-FMC-F_Mask.gts, CostasLink-FMC-F_Paste.gtp, CostasLink-FMC-F_Silkscreen.gto, CostasLink-FMC-In1_Cu.g1, CostasLink-FMC-In2_Cu.g2, CostasLink-FMC-In3_Cu.g3, CostasLink-FMC-In4_Cu.g4, CostasLink-FMC-In5_Cu.g5, CostasLink-FMC-In6_Cu.g6, CostasLink-FMC-NPTH.drl, CostasLink-FMC-PTH.drl, CostasLink-FMC-job.gbrjob, IMPEDANCE_TABLE.txt.

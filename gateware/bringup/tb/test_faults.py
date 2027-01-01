@@ -36,6 +36,7 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^exchanged .*\(unconnected.*, unconnected  ->  two pins that nothing uses
 ^exchanged U1220\.Ch1[45] and Ch1[34]  ->  three thermistors at one temperature; they part when the PA warms
 ^exchanged U1220\.Ch[76] and Ch[65]  ->  the same volts at both channels
+^exchanged U1220\.Ch5 and Ch4  ->  1.67 and 1.65 V, nearer to each other than the meter is right (until 2026-12-31 limits that were too narrow for a good card told them apart)
 ^open U8[67]0\.Vs\+/  ->  one of the four pins of one supply, which the other three carry
 ^R1306 (missing|of twice)  ->  drains the charge of the transmit antenna's centre: no level shows it
 ^R801 of twice  ->  the resistor that feeds the self-test's signal in, and nothing else: with 2 kohm the receiver hears it some 5 dB weaker, and the program takes 5 dB of attenuation out

@@ -41,7 +41,7 @@ speed. The splits differ in what else they add, not in this term.
 (Data sheet. Speeds are the makers' velocity factors; one copy of the LMR-400 sheet says 84 %.)
 
 * **Every metre of route is 7.6 to 7.8 ns of turnaround**, 1.2 m of position. A 20 m route is 150 ns: seven times the
-  module's own share (19 to 23 ns, est, with the detector's and the trigger's way). The route's length matters more than anything on the board.
+  module's own share (22 to 24 ns, est, with the detector's and the trigger's way). The route's length matters more than anything on the board.
 * **The dielectric is a latency choice.** Foam cable is 45 ns faster than RG-58 over a 20 m route, there and back.
   This applies to the trigger and detector cables as much as to the RF ones: no solid-dielectric cable anywhere in
   the loop.

@@ -146,7 +146,7 @@ def fda(ref, x, y, r_in, r_fb, c_fb, r_out, r_vocm, c_vocm, caps, xin):
 
 def synthesizer(ref, x, y, p, text):
     """One MAX2871 with its RFOUTA_N pin at (x, y) and everything round it (sim/loop_tolerance.py: the loop filter's values, rev A's).
-    p: dict of the model's references: caps (the supply's, nearest first), ce, rfen (the pull-ups), rset, nf, bf,
+    p: dict of the model's references: caps (the supply's, nearest first), near (two more of them), ce, rfen (the pull-ups), rset, nf, bf,
     reg, c1 (the charge pump's shunt), r2, c2 (the series shunt), r3, c3 (to TUNE), cref (the reference's
     coupling capacitor), lp, ln (the output chokes on RFOUTA_P and RFOUTA_N), cp, cn (their DC blocks). Returns
     dict(u, top: the upper output's far end (from RFOUTA_N), bottom: the lower one's, ref: the reference's port
@@ -162,6 +162,11 @@ def synthesizer(ref, x, y, p, text):
         W(t, (q[0], yb))
         port(q[0], q[1], netof(ref, pin), face="right" if pin == "RFOUT_EN" else "left", size=0.7)
     W(xy(u, "16")[0:1] + (yb,), (xy(u, "RFOUT_EN")[0], yb))
+    x = xy(u, "RFOUT_EN")[0]
+    for c in p["near"]:                                       # the two on the back, at the vias of pins 28 and 32
+        W((x, yb), (x + 4 * G, yb))
+        x += 4 * G
+        down(c, x, yb, drop=G, text="right")
     grounds(u, ["8", "9", "27", "31", "21", "18", "11", "33"])
     # the reference in through its coupling capacitor
     q = xy(u, "REF_IN")

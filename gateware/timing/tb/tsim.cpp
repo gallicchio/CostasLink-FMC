@@ -29,8 +29,11 @@ static int src[6] = {0, 0, 0, 0, 0, 0}; static fs_t t_second = 0; static long lo
 static std::deque<std::pair<long long, fs_t>> rises[12];             // 0..5 the rises, 6..11 the falls
 static int last_bit[4] = {0, 0, 0, 0}, last_ev[2] = {0, 0};
 static void at(fs_t t) { now = t; ctx.time((uint64_t)t); }
+static int pads() { return v->dead ? 0 : v->pads_on; }                 // a pad that is not driven is taken to `pull`
 static void apply() {
-    v->pad_in = (uint8_t)((v->pads_on & 1 ? src[2] : pull) | (v->pads_on & 2 ? src[3] : pull) << 1 | (v->pads_on & 4 ? src[4] : pull) << 2 | (v->pads_on & 8 ? src[5] : pull) << 3);
+    int on = pads(), x = 0;
+    for (int k = 0; k < 4; k++) x |= (on >> k & 1 ? src[2 + k] : pull) << k;
+    v->pad_in = (uint8_t)x;
 }
 static void note(int k) { rises[k].push_back({seconds, now - t_second}); if (rises[k].size() > 200000) rises[k].pop_front(); }
 // the sources' registers change right after their clocks: their edge is delayed here by the jitter and by nothing else. Verilator has the source inside, so the clock itself is moved
@@ -60,6 +63,11 @@ static void upto(fs_t end) {
         if (!due.empty() && due.begin()->first <= t) { t = due.begin()->first; w = 4; }
         if (t > end) return;
         if (t > now) at(t);
+        static int was_on = 0; int on = pads();
+        if (on != was_on) {                                       // driven or let go: that is an edge too, if the serializer stood high
+            for (int k = 0; k < 4; k++) if ((on ^ was_on) >> k & 1 && src[2 + k] != pull) note(2 + k + ((on >> k & 1 ? src[2 + k] : pull) ? 0 : 6));
+            was_on = on; apply(); v->eval();
+        }
         switch (w) {
         case 0: v->bclk = 1; v->eval(); v->bclk = 0; v->eval(); tbus += 10000000; return;      // one cycle of the bus: the caller looks at it
         case 1: station_edge(); v->clk5 = 0; if (n5 == 2) v->clk = 0; v->eval(); tstation += 2000000; break;
@@ -67,7 +75,7 @@ static void upto(fs_t end) {
             { static double base = 1234567; static long long n = 0; n++; base += 1e15 / 300e6 * (1 - free_ppm * 1e-6); tfree = (fs_t)(base + 1000 * jitter * gauss(rng)); } break;
         case 3: v->step_clk = 1; v->eval(); v->step_clk = 0; v->eval(); if (v->step_ev && !last_ev[1]) note(1); last_ev[1] = v->step_ev;
             { static long long n = 0; n++; tstep = (fs_t)(300000 + n * 8000000LL + (double)steps * 2e6 / 168 + 1000 * jitter * gauss(rng)); if (tstep <= now) tstep = now + 1; } break;
-        case 4: { Ed e = due.begin()->second; due.erase(due.begin()); src[e.which] = e.lev; apply(); v->eval(); if (v->pads_on >> (e.which - 2) & 1) note(e.which + (e.lev ? 0 : 6)); } break;
+        case 4: { Ed e = due.begin()->second; due.erase(due.begin()); src[e.which] = e.lev; apply(); v->eval(); if (pads() >> (e.which - 2) & 1) note(e.which + (e.lev ? 0 : 6)); } break;
         }
     }
 }
@@ -106,7 +114,7 @@ static void talk(char *l, FILE *o) {
     fprintf(o, "bad\n");
 }
 int main() {
-    v.reset(new Vnocard_core(&ctx)); v->rstn = 0; v->locked = 7; for (int k = 0; k < 40; k++) tick(); v->rstn = 1; for (int k = 0; k < 20; k++) tick();
+    v.reset(new Vnocard_core(&ctx)); v->rstn = 0; v->locked = 7; for (int k = 0; k < 40; k++) tick(); v->rstn = 1; for (int k = 0; k < 1200; k++) tick();      // clock_alive.v looks at the clock for 10 us before it lets a pad be driven
     printf("timing_io 1\n"); fflush(stdout);
     static char l[1 << 16]; while (!dead && fgets(l, sizeof l, stdin)) { if (l[0] == '!') talk(l, stdout); else io_line(l, stdout); fflush(stdout); }
     return dead;

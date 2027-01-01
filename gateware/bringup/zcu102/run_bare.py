@@ -54,7 +54,7 @@ def steps(l, sim):
         if l.ask("w %x %x" % (a, v)) != "ok":
             raise Fault("a write was not taken")
     print("1. the registers")
-    say("name, version", "%08x %08x" % (rd(0), rd(4)), rd(0) == 0x434C464D and rd(4) == 0x20261226)
+    say("name, version", "%08x %08x" % (rd(0), rd(4)), rd(0) == 0x434C464D and rd(4) == 0x20261231)
     r = random.Random(1)
     v = [r.getrandbits(32) for _ in range(500 if sim else 6000)]
     a = many([x for y in v for x in ("w 8 %x" % y, "r 8")])

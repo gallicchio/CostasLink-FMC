@@ -442,8 +442,8 @@ def supply(x0, y0):
     out = tone_supply(x0 + 86.36, y0 + 45.72)
     xa, xb, ya, yb = x0 + 5.08, x0 + 104.14, y0 + 109.22, y0 + 157.48
     note(xa, ya, "TPS7A94, a quiet regulator: 3.30 V for the clock buffer and for the monitor's mixer.\n"
-         "- 150 uA through 22 kohm set the voltage; 1 uF beside it takes the noise out.\n"
-         "- 162 and 12.4 kohm: PG says good from 85 %.\n- The bead keeps the 3.8 V converter's ripple out.", cols=48)
+         "- 150 uA through 22 kohm set the voltage; 1.5 uF beside it takes the noise out.\n"
+         "- 174 and 12.4 kohm: PG says good from 91 %.\n- The bead keeps the 3.8 V converter's ripple out.", cols=48)
     why(xa, yb, "WHY A SUPPLY THAT CAN BE OFF\nA buffer without a supply sends no tone: nothing can creep round a switch into the message. It also saves 0.11 A of the card's 12 V.", cols=48)
     warn(xb, ya, "THE CLOCK FIRST, THEN THIS SUPPLY\nWith no clock at its input the buffer may start to oscillate by itself (its data sheet). When done: the supply first.", cols=48)
     why(xb, yb, "WHY IT STAYS ON THROUGH A MEASUREMENT\nThe mixer hangs on the ANT line. Switched on or off it loads the line a little differently: the carrier's phase there may step by up to 0.6 ps "

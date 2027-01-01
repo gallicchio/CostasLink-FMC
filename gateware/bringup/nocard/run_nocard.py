@@ -91,7 +91,7 @@ def steps(m, sim, secs):
 
     m.say("1. the register bus")
     a = m.rd(0, 2) + [m.rd(0x1000)]
-    step("the three names", " ".join("%x" % x for x in a), "434c464d 20261226 454d554c", a == [0x434C464D, 0x20261226, 0x454D554C])
+    step("the three names", " ".join("%x" % x for x in a), "434c464d 20261231 454d554c", a == [0x434C464D, 0x20261231, 0x454D554C])
     rng, n, wrong, t = random.Random(1), 200 if sim else 2000, 0, time.time()
     regs = (0x08, 0x20, 0x24, 0x84, 0x1008, 0x100C)                    # neighbours on every one of the four places of a 128 bit port, had the width been wrong
     for _ in range(n):
@@ -169,12 +169,13 @@ def steps(m, sim, secs):
         tol = 0.1 * FS / 2 ** n / 4096                                 # a tenth of a bin; between two bins the window shows up to 1.5 dB less
         step("a beat of %.0f kHz" % (f / 1e3), "%.2f kHz, %.3f of full scale" % (g / 1e3, a), "within %.2f kHz, 0.65 to 0.81" % (tol / 1e3), abs(g - f) < tol and 0.65 < a < 0.81)
     m.emu(beat=m.hz(100e3))
-    m.attenuator("tx", 0)
+    # load=True: there is no TX OUT here, only the stand-in, and the guard is for what hangs on that jack
+    m.attenuator("tx", 0, load=True)
     a0, lv = m.beat()[1], []
     for db in (0.25, 1.0, 4.0, 10.0):
-        m.attenuator("tx", db)
+        m.attenuator("tx", db, load=True)
         lv.append(20 * math.log10(a0 / m.beat()[1]))
-    m.attenuator("tx", 0)
+    m.attenuator("tx", 0, load=True)
     step("the attenuator: 0.25, 1, 4, 10 dB", " ".join("%.2f" % x for x in lv), "those within 0.15 + 0.08 of the step", all(abs(x - y) < 0.15 + 0.08 * y for x, y in zip(lv, (0.25, 1, 4, 10))))
     m.emu(ampl=0)
     for q in (28, 110):
@@ -272,7 +273,7 @@ class SudoLink(Link):
         self.p.stdin.write(os.environ.get("ZCU_SUDO", "") + "\n")
         self.p.stdin.flush()
         hello = self.p.stdout.readline()
-        if not hello.startswith("clfmc_io 1"):
+        if not hello.startswith("clfmc_io 2"):
             raise Fault("the board's program did not start: %r" % hello)
 
 

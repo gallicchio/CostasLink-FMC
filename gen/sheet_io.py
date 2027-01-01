@@ -41,8 +41,8 @@ def draw(c):
     for k in (1, 2, 6, 7):                                 # A1, A2, A6, A7 come from the connector
         a = xy(u, "A%d" % k)
         W(a, (a[0] - 4 * G, a[1]))
-        if k == 7:                                         # TX_ON: held low until the FPGA drives it, as the transmit enable
-            down("R408", a[0] - 4 * G, a[1], text="left")
+        if k in (6, 7):                                    # the strobe and TX_ON: held low until the FPGA drives them, as the transmit enable
+            down("R408" if k == 7 else "R420", a[0] - 4 * G, a[1], text="left")
             W((a[0] - 4 * G, a[1]), (a[0] - 8 * G, a[1]))
             a = (a[0] - 4 * G, a[1])
         port(a[0] - 4 * G, a[1], netof("U400", "A%d" % k), face="left", shape="input")
@@ -117,8 +117,8 @@ def draw(c):
         "the comparators straight to the connector.", cols=54)
     why(xn, 114.3, "WHY 330 ohm IN THE CLOCK AND THE DATA\nThe clock's wire is 280 mm long and serves nine chips. The translator's edge takes less than a nanosecond; without the "
         "resistor it would come back from the far ends and ring by 1.2 V, enough for a chip to count one edge twice. With it, 0.12 V (simulated). The price: 5 MHz at most.", cols=54)
-    why(xn, 140.97, "WHY 2.2 kohm TO GROUND AT TX_ON AND TX_ENABLE\nAn FPGA that is not yet loaded pulls its pins up, weakly. 2.2 kohm is stronger: the transmitter stays silent until "
-        "a program asks for it.", cols=54)
+    why(xn, 140.97, "WHY 2.2 kohm TO GROUND AT THREE LINES\nAn FPGA that is not yet loaded pulls its pins up, weakly. 2.2 kohm is stronger: the transmitter stays silent and no chip is "
+        "selected until a program asks for it.", cols=54)
     note(xn, 160.02, "A3 to A5 are spare. An open input drifts, so they are grounded.", cols=54)
 
     decouple(d, ["VCC"], ["C403"], side=+1)

@@ -111,14 +111,6 @@
   "spec": "34.8kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "1% thick film, exact value; no Basic/Preferred part at 34.8kΩ, most stock among Extended"
  },
- "R 56k2 0402": {
-  "lcsc": "C54968",
-  "mpn": "0402WGF5622TCE",
-  "library": "Extended",
-  "stock": 74275,
-  "spec": "50V 56.2kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "1% thick film, exact value; no Basic/Preferred part at 56.2kΩ, most stock among Extended"
- },
  "C 22u 1206": {
   "lcsc": "C342620",
   "mpn": "C3216X5R1V226MTJ00E",
@@ -137,12 +129,20 @@
   "why": "4x4x2.0 mm, moulded, its maker calls it magnetically shielded; saturates at 6.3 A (30 % less inductance), over the TPS62933F's 5.8 A limit (tools/coil_limit.py); 5 A heating, 58 mΩ; terminals 1.2 mm at the two edges, as the FNR4020S4R7MT's (2.5 A) that stood here until 2026-12-24"
  },
  "R 59k0 0402": {
-  "lcsc": "C3013182",
-  "mpn": "FRC0402F5902TS",
+  "lcsc": "C2684527",
+  "mpn": "ARG02BTC5902",
   "library": "Extended",
-  "stock": 151585,
-  "spec": "50V 59kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "1% thick film, exact value; no Basic/Preferred part at 59kΩ, most stock among Extended"
+  "stock": 8921,
+  "spec": "-55℃~+155℃ 59kΩ 50V 62.5mW Thin Film Resistor ±0.1% ±25ppm/℃ 0402",
+  "why": "0.1 %: the 5.5 V bus stays under the TPS7A94's 5.7 V (asked 2026-12-31)"
+ },
+ "R 10k0 0402": {
+  "lcsc": "C190095",
+  "mpn": "RT0402BRD0710KL",
+  "library": "Extended",
+  "stock": 1459676,
+  "spec": "-55℃~+155℃ 10kΩ 50V 62.5mW Thin Film Resistor ±0.1% ±25ppm/℃ 0402",
+  "why": "0.1 %: the feet of the two converters' dividers (asked 2026-12-31)"
  },
  "R 14k7 0402": {
   "lcsc": "C138055",
@@ -160,13 +160,13 @@
   "spec": "50V 62.5mW 9.09kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "1% thick film, exact value; no Basic/Preferred part at 9.09kΩ, most stock among Extended"
  },
- "R 37k4 0402": {
-  "lcsc": "C2998134",
-  "mpn": "FRC0402F3742TS",
+ "R 38k3 0402": {
+  "lcsc": "C852750",
+  "mpn": "RT0402BRD0738K3L",
   "library": "Extended",
-  "stock": 76970,
-  "spec": "37.4kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "1% thick film, exact value; no Basic/Preferred part at 37.4kΩ, most stock among Extended"
+  "stock": 12041,
+  "spec": "-55℃~+155℃ 38.3kΩ 50V 62.5mW Thin Film Resistor ±0.1% ±25ppm/℃ 0402",
+  "why": "0.1 %: the 3.8 V bus at 3.78 V or more (asked 2026-12-31)"
  },
  "FB 600R 0603": {
   "lcsc": "C107335",
@@ -225,12 +225,12 @@
   "why": "1% thick film, exact value; no Basic/Preferred part at 12.4kΩ, most stock among Extended"
  },
  "R 34k0 0402": {
-  "lcsc": "C2933089",
-  "mpn": "FRC0402F3402TS",
+  "lcsc": "C19688018",
+  "mpn": "PTFR0402B34K0P9",
   "library": "Extended",
-  "stock": 52794,
-  "spec": "34kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "1% thick film, exact value; no Basic/Preferred part at 34kΩ, most stock among Extended"
+  "stock": 4165,
+  "spec": "-55℃~+155℃ 34kΩ 60mW 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0402",
+  "why": "0.1 %: 5V0_A stays over the DAC60508's 5.0 V (asked 2026-12-31)"
  },
  "R 287k 0402": {
   "lcsc": "C5126158",
@@ -616,6 +616,14 @@
   "spec": "1uF 50V X5R ±10% 0603",
   "why": "X5R 50V >= 2 x 15 V; Basic"
  },
+ "C 1u5 0603": {
+  "lcsc": "C50767275",
+  "mpn": "TCC0603X5R155K160CT",
+  "library": "Extended",
+  "stock": 9823,
+  "spec": "1.5uF 16V X5R ±10% 0603",
+  "why": "X5R 16V: 1.35 uF by tolerance, 1.15 with the 15 % over temperature, where the regulator wants 1; the loss at 3.3 V not read (asked 2026-12-31)"
+ },
  "R 2R 0603": {
   "lcsc": "C22977",
   "mpn": "0603WAF200KT5E",
@@ -696,13 +704,13 @@
   "spec": "1uH 35mΩ 4A 5.6A Consumer grade ±20% 1008 Molding",
   "why": "1008, rated 4A >= 0.6 A (Isat 5.6); no Basic/Preferred 1 uH 1008, most stock"
  },
- "R 6k65 0402": {
-  "lcsc": "C2998056",
-  "mpn": "FRC0402F6651TS",
+ "R 6k49 0402": {
+  "lcsc": "C2998055",
+  "mpn": "FRC0402F6491TS",
   "library": "Extended",
-  "stock": 96470,
-  "spec": "50V 6.65kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "1% thick film, exact value; no Basic/Preferred part at 6.65kΩ, most stock among Extended"
+  "stock": 256691,
+  "spec": "-55℃~+155℃ 50V 6.49kΩ 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact value, 1% thick film (asked 2026-12-31)"
  },
  "R 12k 0402": {
   "lcsc": "C25752",
@@ -832,21 +840,21 @@
   "spec": "300Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
   "why": "Preferred; the 3 dB pad's shunt arms"
  },
- "R 22k 0402": {
-  "lcsc": "C25768",
-  "mpn": "0402WGF2202TCE",
-  "library": "Basic",
-  "stock": 1596054,
-  "spec": "-55℃~+155℃ 22kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
-  "why": "rev C, asked 2026-12-26; exact value"
- },
- "R 162k 0402": {
-  "lcsc": "C54068",
-  "mpn": "0402WGF1623TCE",
+ "R 22k0 0402": {
+  "lcsc": "C478869",
+  "mpn": "PTFR0402B22K0P9",
   "library": "Extended",
-  "stock": 85818,
-  "spec": "-55℃~+155℃ 162kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
-  "why": "rev C, asked 2026-12-26; exact value"
+  "stock": 46837,
+  "spec": "-55℃~+125℃ 22kΩ 60mW 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0402",
+  "why": "0.1 %: the station clock's three rails at 3.3 V within the regulator's own 1 % (asked 2026-12-31)"
+ },
+ "R 174k 0402": {
+  "lcsc": "C138048",
+  "mpn": "RC0402FR-07174KL",
+  "library": "Extended",
+  "stock": 19194,
+  "spec": "-55℃~+155℃ 174kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
+  "why": "exact value, 1% thick film (asked 2026-12-31)"
  },
  "R 200k 0402": {
   "lcsc": "C25764",
@@ -887,13 +895,5 @@
   "stock": 3372631,
   "spec": "-55℃~+155℃ 100mW 510Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
   "why": "rev C, asked 2026-12-26; exact value"
- },
- "R 1k8 0402": {
-  "lcsc": "C25871",
-  "mpn": "0402WGF1801TCE",
-  "library": "Extended",
-  "stock": 246937,
-  "spec": "1.8kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402",
-  "why": "exact value, 1% thick film, the family of the others"
  }
 }

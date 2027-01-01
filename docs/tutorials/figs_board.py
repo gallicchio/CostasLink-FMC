@@ -364,7 +364,7 @@ def t3_03_pipeline():
                         evidence="design")
     fs.box(ax, 8, 31, 34, 24, None, None, fc=fs.BLUE_WASH, ec=fs.BLUE, lw=2.4)
     fs.text(ax, 25, 48.5, "the model", size=fs.T_BODY, weight="bold")
-    fs.text(ax, 25, 43.0, "1097 parts, 674 nets", size=fs.T_SMALL)
+    fs.text(ax, 25, 43.0, "1104 parts, 674 nets", size=fs.T_SMALL)
     fs.text(ax, 25, 38.6, "every pin with its kind,", size=fs.T_MIN, color=fs.INK2)
     fs.text(ax, 25, 35.2, "supply and limits", size=fs.T_MIN, color=fs.INK2)
     outs = [(59.5, "schematic", "drawn by script, read back", "through KiCad, pin by pin"),
@@ -460,7 +460,7 @@ def t3_06_heat():
     sys.path.insert(0, os.path.join(ROOT, "sim"))
     import thermal as th
     from matplotlib.colors import LinearSegmentedColormap
-    P, total, _ = th.dissipation(None, None)
+    P, total, _, _ = th.dissipation(None, None)
     parts = th.board_parts(None)
     cmap = LinearSegmentedColormap.from_list("heat", ["#fdf1ea", "#f9c9ad", "#f47230", "#b8430f", "#6e2405"])
     fig = plt.figure(figsize=(fs.W_IN, fs.H_IN))
@@ -488,7 +488,7 @@ def t3_06_heat():
                     ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>,head_width=0.45,head_length=0.7", color=fs.BLUE, lw=3.0, shrinkA=0, shrinkB=0), annotation_clip=False)
                 ax.text(0, -3.5, "Air %s the card, 2 m/s" % ("across" if across else "along"), fontsize=fs.T_BODY,
                         fontweight="bold", color=fs.INK, ha="left", va="bottom")
-    fs._head(fig, "At 2 m/s the fan must blow across the card, not along it",
+    fs._head(fig, "The fan must blow across the card, not along it",
              "Everything on, %.0f W, in air at 25 °C. Across at 2 m/s, the amplifier stays within its limit in air up to %.0f °C." % (sum(P.values()), hottest[(True, 2.0)]), "simulated")
     cax = fig.add_axes([0.572, 0.2, 0.011, 0.5])
     cb = fig.colorbar(im, cax=cax)
@@ -502,7 +502,7 @@ def t3_06_heat():
     yy = np.arange(4)[::-1]
     ax.barh(yy, vals, height=0.56, color=fs.BLUE, lw=0)
     for yv, v in zip(yy, vals):
-        ax.text(v - 4.5, yv, "%.0f °C" % v, fontsize=fs.T_SMALL, color="white", fontweight="bold", ha="right", va="center")
+        ax.text(min(v, 86.0) - 4.5, yv, "%.0f °C" % v, fontsize=fs.T_SMALL, color="white", fontweight="bold", ha="right", va="center")
     ax.set_yticks(yy, names)
     ax.tick_params(axis="y", labelsize=fs.T_SMALL, labelcolor=fs.INK)
     ax.set_xlim(25, 95), ax.set_ylim(-0.6, 3.6)

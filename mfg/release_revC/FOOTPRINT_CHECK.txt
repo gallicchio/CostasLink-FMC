@@ -3,23 +3,23 @@ FOOTPRINT vs ORDERED PART -- does the part fit the copper?
 
 board  hardware/CostasLink-FMC.kicad_pcb
 BOM    mfg/release_revC/CostasLink-FMC_revC_bom.csv
-run    2026-12-29T12:50:47-08:00
-1106 footprint(s) placed, 4138 drill(s) on the board
+run    2026-12-31T23:29:00-08:00
+1113 footprint(s) placed, 4140 drill(s) on the board
 
   ok C307331     C_0402_1005Metric                            C0402              50 placement(s)
-  ok C307331     C_0402_1005Metric                            C0402              157 placement(s) bottom
+  ok C307331     C_0402_1005Metric                            C0402              161 placement(s) bottom
   ok C15195      C_0402_1005Metric                            C0402              15 placement(s)
   ok C15195      C_0402_1005Metric                            C0402              21 placement(s) bottom
   ok C1531       C_0402_1005Metric                            C0402              2 placement(s)
   ok C1531       C_0402_1005Metric                            C0402              3 placement(s) bottom
   ok C342620     C_1206_3216Metric                            C1206              6 placement(s)
   ok C342620     C_1206_3216Metric                            C1206              2 placement(s) bottom
-  ok C15849      C_0603_1608Metric                            C0603              4 placement(s)
+  ok C15849      C_0603_1608Metric                            C0603              1 placement(s)
   ok C15849      C_0603_1608Metric                            C0603              12 placement(s) bottom
   ok C440198     C_0805_2012Metric                            C0805              16 placement(s)
   ok C440198     C_0805_2012Metric                            C0805              12 placement(s) bottom
   ok C52923      C_0402_1005Metric                            C0402              12 placement(s)
-  ok C52923      C_0402_1005Metric                            C0402              23 placement(s) bottom
+  ok C52923      C_0402_1005Metric                            C0402              25 placement(s) bottom
   ok C19666      C_0603_1608Metric                            C0603              6 placement(s)
   ok C19666      C_0603_1608Metric                            C0603              4 placement(s) bottom
   ok C28323      C_0805_2012Metric                            C0805              4 placement(s) bottom
@@ -46,11 +46,12 @@ run    2026-12-29T12:50:47-08:00
   ok C7393865    C_0402_1005Metric                            C0402              2 placement(s)
   ok C7393865    C_0402_1005Metric                            C0402              1 placement(s) bottom
   ok C1537       C_0402_1005Metric                            C0402              1 placement(s)
+  ?  C50767275   C_0603_1608Metric                            cannot fetch footprint for C50767275: easyeda said no for C50767275
   ok C8598       D_SOD-123                                    SOD-123_L2.7-W1.6- 2 placement(s) bottom
   !! C8678       D_SMA                                        SMA_L4.3-W2.6-LS5. 3 placement(s) bottom
        land  worst pad-centre miss 0.200 mm (pad 2) at 0 deg, 2 pad(s) matched by name
-  !! C41411782   D_SOD-123F                                   SOD-123FL_L2.8-W1. 1 placement(s) bottom
-       land  worst pad-centre miss 0.301 mm (pad 2) at 0 deg, 2 pad(s) matched by name
+  !! C353298     D_SOD-123F                                   SOD-123FL_L2.7-W1. 1 placement(s) bottom
+       land  worst pad-centre miss 0.236 mm (pad 2) at 0 deg, 2 pad(s) matched by name
   !! C2500       SOT-23                                       SOT-23-3_L2.9-W1.6 7 placement(s)
        land  worst pad-centre miss 0.396 mm (pad 3) at 180 deg, 3 pad(s) matched by name
   ok C125098     LED_0603_1608Metric                          LED0603-RD         7 placement(s)
@@ -80,11 +81,11 @@ run    2026-12-29T12:50:47-08:00
   ok C25900      R_0402_1005Metric                            R0402              12 placement(s) bottom
   ok C25076      R_0402_1005Metric                            R0402              15 placement(s)
   ok C25076      R_0402_1005Metric                            R0402              26 placement(s) bottom
-  ok C25744      R_0402_1005Metric                            R0402              33 placement(s)
+  ok C25744      R_0402_1005Metric                            R0402              32 placement(s)
   ok C25744      R_0402_1005Metric                            R0402              36 placement(s) bottom
-  ok C25879      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C25879      R_0402_1005Metric                            R0402              4 placement(s)
   ok C25879      R_0402_1005Metric                            R0402              8 placement(s) bottom
-  ok C25785      R_0402_1005Metric                            R0402              3 placement(s)
+  ok C25785      R_0402_1005Metric                            R0402              2 placement(s)
   ok C25785      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C11626      R_0402_1005Metric                            R0402              1 placement(s)
   ok C11626      R_0402_1005Metric                            R0402              1 placement(s) bottom
@@ -98,20 +99,22 @@ run    2026-12-29T12:50:47-08:00
   ok C270623     R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C2929935    R_0402_1005Metric                            R0402              2 placement(s)
   ok C2929935    R_0402_1005Metric                            R0402              6 placement(s) bottom
-  ok C2933089    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C19688018   R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C27003      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C3013155    R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C11693      R_0402_1005Metric                            R0402              1 placement(s) bottom
-  ok C3013182    R_0402_1005Metric                            R0402              1 placement(s)
+  ok C2684527    R_0402_1005Metric                            R0402              1 placement(s)
+  ok C190095     R_0402_1005Metric                            R0402              2 placement(s)
   ok C138055     R_0402_1005Metric                            R0402              1 placement(s)
   ok C138055     R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C25752      R_0402_1005Metric                            R0402              2 placement(s)
-  ok C2998134    R_0402_1005Metric                            R0402              1 placement(s)
+  ok C852750     R_0402_1005Metric                            R0402              1 placement(s)
   ok C2933067    R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C2974006    R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C29402      R_0402_1005Metric                            R0402              1 placement(s)
   ok C29402      R_0402_1005Metric                            R0402              1 placement(s) bottom
-  ok C54968      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C25794      R_0402_1005Metric                            R0402              1 placement(s)
+  ok C25794      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C25104      R_0402_1005Metric                            R0402              4 placement(s) bottom
   ok C25905      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C2909387    R_0402_1005Metric                            R0402              2 placement(s)
@@ -137,7 +140,7 @@ run    2026-12-29T12:50:47-08:00
   ok C21189      R_0603_1608Metric                            R0603              1 placement(s) bottom
   ok C49654038   R_0402_1005Metric                            R0402              1 placement(s)
   ok C11702      R_0402_1005Metric                            R0402              8 placement(s)
-  ok C11702      R_0402_1005Metric                            R0402              22 placement(s) bottom
+  ok C11702      R_0402_1005Metric                            R0402              23 placement(s) bottom
   ok C25125      R_0402_1005Metric                            R0402              4 placement(s)
   ok C2960788    R_0402_1005Metric                            R0402              6 placement(s)
   ok C2960788    R_0402_1005Metric                            R0402              1 placement(s) bottom
@@ -149,16 +152,15 @@ run    2026-12-29T12:50:47-08:00
   ?  C4309448    R_0805_2012Metric                            cannot fetch footprint for C4309448: easyeda said no for C4309448
   ?  C4309448    R_0805_2012Metric                            cannot fetch footprint for C4309448: easyeda said no for C4309448
   ok C22977      R_0603_1608Metric                            R0603              6 placement(s)
-  ok C25794      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C25765      R_0402_1005Metric                            R0402              1 placement(s)
   ok C25765      R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C25776      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C25077      R_0402_1005Metric                            R0402              4 placement(s)
-  ok C2998056    R_0402_1005Metric                            R0402              2 placement(s)
-  ok C2998056    R_0402_1005Metric                            R0402              1 placement(s) bottom
-  ok C25768      R_0402_1005Metric                            R0402              3 placement(s) bottom
-  ok C54068      R_0402_1005Metric                            R0402              1 placement(s)
-  ok C54068      R_0402_1005Metric                            R0402              2 placement(s) bottom
+  ok C2998055    R_0402_1005Metric                            R0402              2 placement(s)
+  ok C2998055    R_0402_1005Metric                            R0402              1 placement(s) bottom
+  ok C478869     R_0402_1005Metric                            R0402              3 placement(s) bottom
+  ok C138048     R_0402_1005Metric                            R0402              1 placement(s)
+  ok C138048     R_0402_1005Metric                            R0402              2 placement(s) bottom
   ok C25764      R_0402_1005Metric                            R0402              1 placement(s)
   ok C227191     R_0402_1005Metric                            R0402              1 placement(s)
   ok C227191     R_0402_1005Metric                            R0402              2 placement(s) bottom
@@ -167,7 +169,6 @@ run    2026-12-29T12:50:47-08:00
   ok C25082      R_0402_1005Metric                            R0402              7 placement(s)
   ok C25082      R_0402_1005Metric                            R0402              3 placement(s) bottom
   ok C23193      R_0603_1608Metric                            R0603              1 placement(s) bottom
-  ok C25871      R_0402_1005Metric                            R0402              1 placement(s) bottom
   ok C226372     R_0402_1005Metric                            R0402              2 placement(s)
   !! C728752     R_Array_Convex_4x0402                        RES-ARRAY-SMD_0402 4 placement(s) bottom
        names the land pattern fits to 0.072 mm but the two libraries number the pins differently -- by name the worst miss is 1.50 mm at pad 8.  Placement is fine; the NET on each pin is the thing to look at
@@ -222,11 +223,11 @@ run    2026-12-29T12:50:47-08:00
   ok C2868716    VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm       VQFN-16_L3.0-W3.0- 2 placement(s)
   ok C653380     QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm              LFCSP-64_L9.0-W9.0 1 placement(s)
   ok C2679476    Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0. WQFN-16_L3.0-W3.0- 3 placement(s)
-  ok C5341121    WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm           TDFN-6_L2.0-W2.0-P 6 placement(s)
+  ok C1858371    WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm           WSON-6_L2.0-W2.0-P 6 placement(s)
   ok C181499     VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm       QFN-16_L3.0-W3.0-P 2 placement(s)
   ok C140277     WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm       VFQFPN-24_L4.0-W4. 1 placement(s)
   ok C140277     WQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm       VFQFPN-24_L4.0-W4. 2 placement(s) bottom
-  ok C1855780    VSSOP-8_3x3mm_P0.65mm                        VSSOP-8_L3.0-W3.0- 1 placement(s)
+  ok C880333     VSSOP-8_3x3mm_P0.65mm                        VSSOP-8_L3.0-W3.0- 1 placement(s)
   ok C2670383    VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm       VQFN-32_L5.0-W5.0- 1 placement(s)
   ok C123752     SSOP-8_2.95x2.8mm_P0.65mm                    SM8_L3.2-W2.9-P0.6 1 placement(s)
   ok C2985730    VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm       VQFN-16_L3.0-W3.0- 1 placement(s)
@@ -277,7 +278,7 @@ worth a look: datum x2, land x20, names x3
   names the pads line up but the pin NUMBERS disagree
   tab   JLCPCB draws a tab as a second pad of the same number; fitted by the leads
 
-PROBLEMS: NET x5, PADS x2
+PROBLEMS: NET x6, PADS x2
 
 HOLE is a stop-the-order problem: the part cannot sit down on the
 copper at all, and no amount of paste fixes it.  PADS and LAND want

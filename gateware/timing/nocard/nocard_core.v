@@ -3,6 +3,8 @@
 //      inputs 0 and 1, pads 2 and 3 for the inputs 2 and 3
 //  804 the free oscillator is divided by this (6 or more)   808 write: so many fine steps of the stepped clock's phase, signed; read: where it stands   80C [0] stepping
 //  810 the stepped clock gives an edge every so many cycles (8 or more)   814 {locked}   818 [3:0]: these pads are driven (else they rest)   81C [3:0] the pads' levels now
+//  87C "NOCD": which top this is, for timing_io.c, which lets the pads go when it ends
+//  7FFC, on the bus's own clock: reads (31..16) and writes (15..0) lost for want of the station's clock; a write clears it. When that clock has stood still, 818 is 0 again
 `default_nettype none
 module nocard_core #(parameter NCH = 4, NC = 112, PER = 4, TICKS = 125_000_000, MS = 125_000, LAG = 6, SETTLE = 63) (
     input  wire        bclk, rstn,
@@ -10,13 +12,14 @@ module nocard_core #(parameter NCH = 4, NC = 112, PER = 4, TICKS = 125_000_000, 
     output wire [1:0]  bresp, output wire bvalid, input wire bready,
     input  wire [15:0] araddr, input wire arvalid, output wire arready, output wire [31:0] rdata, output wire [1:0] rresp, output wire rvalid, input wire rready,
     input  wire        clk5, clk, free_clk, step_clk, input wire [2:0] locked, input wire [3:0] pad_in, output wire [31:0] bits, output wire [35:0] tap, output reg [3:0] pads_on = 4'd0,
-    output reg         ps_go = 1'b0, ps_up = 1'b0, input wire ps_done, output wire second_s, free_ev, step_ev
+    output reg         ps_go = 1'b0, ps_up = 1'b0, input wire ps_done, output wire second_s, free_ev, step_ev, dead
 );
     wire wr_en, rd_en; wire [15:0] addr; wire [31:0] wr_data, rd_core;
     reg [31:0] rb = 32'd0; reg bench = 1'b0; reg [31:0] rq = 32'd0;
     bus_cross u_bus (.bclk(bclk), .rstn(rstn), .awaddr(awaddr), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
         .bready(bready), .araddr(araddr), .arvalid(arvalid), .arready(arready), .rdata(rdata), .rresp(rresp), .rvalid(rvalid), .rready(rready),
         .clk(clk), .wr_en(wr_en), .rd_en(rd_en), .addr(addr), .wr_data(wr_data), .rd_data(rq));
+    clock_alive u_al (.bclk(bclk), .clk(clk), .locked(locked[0]), .dead(dead)); wire dead_s; cdc_sync u_de (.clk(clk), .d(dead), .q(dead_s));
     wire core = addr[15:11] == 5'd0; wire [NCH-1:0] in;
     timing_core #(.NCH(NCH), .NOUT(4), .NC(NC), .PER(PER), .TICKS(TICKS), .MS(MS), .LAG(LAG), .SETTLE(SETTLE)) u_core (.clk5(clk5), .clk(clk), .wr_en(wr_en && core), .rd_en(rd_en && core),
         .addr(addr[11:0]), .wr_data(wr_data), .rd_data(rd_core), .in(in), .bits(bits), .tap(tap), .second_s(second_s));
@@ -44,8 +47,10 @@ module nocard_core #(parameter NCH = 4, NC = 112, PER = 4, TICKS = 125_000_000, 
             8'h14: rb <= {29'd0, lk};
             8'h18: rb <= {28'd0, pads_on};
             8'h1C: rb <= {28'd0, pl};
+            8'h7C: rb <= 32'h4E4F_4344;
             default: rb <= {16'hDEAD, addr};
         endcase
+        if (dead_s) pads_on <= 4'd0;
         bench <= !core; rq <= bench ? rb : rd_core;
     end
     // ---- the two sources. Their settings stand still while they run

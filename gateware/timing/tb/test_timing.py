@@ -8,6 +8,7 @@ taps are and how they stand in a real chip, jitter, the first registers' bad mom
 and the pads are models here, by the same author as the gateware.
 """
 import os
+import subprocess
 import sys
 import traceback
 
@@ -58,12 +59,12 @@ def t_stopped_clock():
     m = bench()
     m.wr(8, 0x1234)
     m.l.ask("! set stop 1")
-    assert [m.rd(8) for _ in range(3)] == [0xDEAD0008] * 3
-    m.wr(8, 5), m.wr(8, 6)
+    assert [m.l.ask("r 8") for _ in range(3)] == ["dead0008 lost"] * 3
+    for x in (5, 6):
+        assert m.l.ask("w 8 %x" % x) == "ok lost"
     m.l.ask("! set stop 0")
     m.wait(5)
-    got = [m.rd(8) for _ in range(3)]
-    assert got[1:] == [0x1234] * 2, got                                           # the first may still belong to the time without a clock; the writes were lost
+    assert [m.rd(8) for _ in range(3)] == [0x1234] * 3                            # the writes were lost
     m.wr(8, 77)
     assert m.rd(8) == 77
 
@@ -246,6 +247,176 @@ def t_waves():
     assert abs(df[1][-1] - lat) < 0.01 and abs(d[1][-1] - lat - 10_000 * NS) < 0.01
 
 
+def t_slip_over_the_fall():
+    """The clock is slipped over the time of a fall that stands armed, by one tick and by more, at every tick around it: the pulse ends all the same."""
+    m = bench("short")
+    pads(m, 1)
+    m.out(0, "edges")
+
+    def go(ahead, by):
+        s, t = m.now()
+        if t > 110_000:
+            m.wait(150)
+            s, t = m.now()
+        m.edge(0, s, (t + 200) * 8, 1), m.edge(0, s, (t + 200 + ahead) * 8, 0)
+        while m.now()[1] < t + 205:
+            pass
+        m.slip(by)
+        took = m.now()[1] - by - t - 200
+        m.wait(10)
+        return took, m.rd(0x81C) & 1
+    d = int(np.mean([go(1000, 1)[0] for _ in range(5)]))                           # so many ticks after the rise the slip is done
+    bad, n = 0, 0
+    for by in (1, 2, 30):
+        for k in range(50):
+            _, high = go(max(30, d - 35 + k), by)
+            n += 1
+            if high:
+                bad += 1
+                m.out(0, "low"), m.out(0, "edges")
+    assert not bad, "high for good after %d of %d" % (bad, n)
+    assert m.edges_done(0)["late"] >= 3, "no slip went over a fall: the test looks at nothing"
+
+
+def t_lost_reads():
+    """Without the station's clock a count, a time and a stamp are not numbers, and nothing takes them for some; afterwards all is as before."""
+    m = bench()
+    m.inputs(15), m.wait(20)
+    m.l.ask("! set stop 1")
+    for f in (lambda: m.rd(0x60), m.now, lambda: m.stamps(5), lambda: m.table(0), lambda: m.edges_done(0), lambda: m.read("f 2")):
+        try:
+            x = f()
+        except Fault as e:
+            assert "clock" in str(e), e
+            continue
+        raise AssertionError("taken for an answer: %r" % (x,))
+    m.l.ask("! set stop 0"), m.wait(5)
+    assert len(m.stamps(20)) == 20
+
+
+def t_let_go():
+    """The end of the program on the board: every output low, whatever it was doing, and its pad no longer driven."""
+    m = bench("short")
+    for mode in ("same", "wave", "edges"):
+        pads(m, 1)
+        m.out(0, mode, same=255, period=1000, high=990)
+        if mode == "edges":
+            s, _ = m.now()
+            m.edge(0, s + 1, 1000, 1), m.edge(0, s + 2, 0, 0), m.wait(1100)
+        m.wait(3)
+        assert m.rd(0x81C) & 1 or mode == "wave"
+        m.rest(), m.wait(2)
+        assert m.rd(0x818) == 0 and not m.rd(0x81C) & 1 and m.edges_done(0)["waiting"] == 0
+        pads(m, 1)                                                                   # driven again, it is still low: the output itself was put to rest, not only its pad
+        m.wait(3)
+        assert not m.rd(0x81C) & 1, mode
+
+
+def t_flush_race():
+    """An output's queue is emptied at the very tick in which an edge leaves, some ticks before and after it: the output is low afterwards, always, and stays so."""
+    m = bench("short")
+    pads(m, 1)
+    m.out(0, "edges")
+    def go(ahead):
+        """A pulse of 200 ns that begins so many ticks after now, and the queue emptied as soon as it is in. Returns how many ticks that took."""
+        s, t = m.now()
+        if t > 120_000:
+            m.wait(60)
+            s, t = m.now()
+        m.edge(0, s, (t + ahead) * 8, 1), m.edge(0, s, (t + ahead + 25) * 8, 0), m.wr(0x12C, 0)
+        took = m.now()[1] - t
+        m.wait(3)
+        return took
+    d, bad = [go(2000) for _ in range(5)], 0
+    for k in range(200):
+        go(int(np.mean(d)) - 25 + k % 25)
+        if m.rd(0x81C) & 1:
+            bad += 1
+            m.out(0, "low"), m.out(0, "edges")
+    assert not bad, "high for good after %d of 200" % bad
+
+
+def t_flush_inputs():
+    """What the stamper had seen before it was emptied does not come afterwards, out of its inner queues; and every stamp is either there or counted as lost."""
+    m = bench()
+    m.inputs(15), m.wr(0x804, 97), m.calibrate(15, 13, 200)
+    m.inputs(0), m.wait(5), m.flush(), m.wait(5), truth(m, 0)
+    assert m.rd(0x60) == 0
+    m.wr(0x804, 6), m.inputs(15), m.wait(12), m.inputs(0)
+    n = len(truth(m, 0)[1])
+    m.wait(20)
+    have, lost = m.rd(0x60), m.rd(0x64)
+    assert lost > 500 and abs(have + lost - 4 * n) < 0.03 * 4 * n, (have, lost, 4 * n)     # the edges between the two switches are not all seen: some 0.1 us at either end
+    m.inputs(15), m.wait(3), m.inputs(0), m.flush(), m.wait(20)
+    assert m.rd(0x60) == 0, "%d old stamps after the memory was emptied" % m.rd(0x60)
+
+
+def t_benches():
+    """Two small parts that the whole core's simulation does not have: which card is there (tb_rev.v), and the clock generator started again after an outage (tb_relock.v)."""
+    path = os.environ["PATH"] + ":" + os.environ.get("OSS_CAD", os.path.expanduser("~/mudd/133electronics/icepi-zero-dac-adc/tools/oss-cad-suite/bin"))
+    for tb, parts in (("tb_rev", ["../bringup/rtl/card_rev.v"]), ("tb_relock", ["rtl/relock.v"])):
+        out = os.path.join(SIM, tb + ".vvp")
+        subprocess.run(["iverilog", "-g2012", "-o", out] + [os.path.join(os.path.dirname(HERE), x) for x in ["tb/%s.v" % tb, "../bringup/rtl/cdc.v"] + parts], check=True, env=dict(os.environ, PATH=path))
+        t = subprocess.run(["vvp", out], capture_output=True, text=True, env=dict(os.environ, PATH=path)).stdout
+        assert "ok: 0 wrong" in t and "FAULT" not in t, t
+
+
+def t_lost_writes():
+    """A write while the station's clock stands still is answered as lost, and is not done later, when the clock is back: neither the first nor the next."""
+    for n in (1, 2, 3):
+        m = bench()
+        m.wr(8, 0x1234), m.wait(2)
+        m.l.ask("! set stop 1")
+        for k in range(n):
+            try:
+                m.wr(8, 5 + k)
+            except Fault:
+                continue
+            raise AssertionError("a write without a clock was called done")
+        m.l.ask("! set stop 0"), m.wait(5)
+        if n < 3:                                                                  # the third time a write is the first to come after the clock
+            assert m.rd(8) == 0x1234, "%x" % m.rd(8)
+        m.wr(8, 77)
+        assert m.rd(8) == 77
+
+
+def t_clock_dies():
+    """The station's clock stops while an output is high: the pad is let go within a microsecond, and the card's pull-down takes it low. When the clock is back it stays so until it is asked for again."""
+    m = bench()
+    pads(m, 1)
+    m.out(0, "same", same=0xFF), m.wait(2)
+    assert m.rd(0x81C) & 1
+    truth(m, 8)
+    m.l.ask("! set stop 1"), m.wait(1)
+    assert len(truth(m, 8)[1]) == 1, "still high without a clock"
+    m.l.ask("! set stop 0"), m.wait(20)
+    assert not m.rd(0x81C) & 1 and m.rd(0x818) == 0, "it came back by itself"
+    m.wr(0x818, 1), m.wait(2)
+    assert m.rd(0x81C) & 1
+
+
+def t_retimed():
+    """What the card's 250 MHz flip-flops see: sampled every 4 ns with the worst error that leaves 1 ns to either side, a retimed 10 MHz is the same wave at every phase but one ns in four; plain 10 MHz is not."""
+    m = bench("short")
+    pads(m, 1)
+
+    def places(ask):
+        ask(), m.wait(1100), truth(m, 2), truth(m, 8), m.wait(20)
+        r, f = truth(m, 2)[1], truth(m, 8)[1]
+        assert len(r) > 100 and len(f) > 100
+        return set(np.round(r / NS).astype(int) % 4) | set(np.round(f / NS).astype(int) % 4), np.unique(np.round(np.diff(r[-50:]) / NS))
+    got, period = places(lambda: m.retimed(0, 100))
+    assert len(got) == 1 and period.tolist() == [100], (got, period)
+    got, _ = places(lambda: m.out(0, "wave", period=100))
+    assert len(got) == 2, got                                                     # the fault that `retimed` is for
+    for bad in ((100, 50), (1_000_000, 10_001), (10, None)):
+        try:
+            m.retimed(0, *bad)
+        except ValueError:
+            continue
+        raise AssertionError("%s was taken" % (bad,))
+
+
 def t_edges():
     """Single edges leave at their own times, to the ns and the fine step, over a second's border; late ones are dropped and counted; the queue holds 16."""
     m = bench("short")
@@ -265,7 +436,7 @@ def t_edges():
         m.edge(0, t // 1_000_000, t % 1_000_000, 1 - i % 2, f), want.append((t, f, 1 - i % 2))
         t += int(rng.integers(200, 1500))
     x = m.edges_done(0)
-    assert x["waiting"] >= 15 and x["late"] == 0, x
+    assert x["waiting"] == 16 and x["late"] == 0, x                                 # fifteen in the queue and the one on its way to the pad
     base = truth(m, 3)
     m.wait(5200)
     x = m.edges_done(0)
@@ -285,6 +456,39 @@ def t_edges():
     m.edge(0, s - 1, 0, 1), m.edge(0, s, 10, 1), m.wait(3)
     x = m.edges_done(0)
     assert m.now()[0] == s and x == {"sent": 16, "late": 2, "waiting": 0}, x
+
+
+def t_no_pulse_stays_high():
+    """Whatever becomes of its fall, a pulse ends: one shorter than the queue can make, a clock that steps over the fall, a queue too full to take it."""
+    m = bench("short")
+    pads(m, 1)
+    m.out(0, "edges"), m.wait(5)
+
+    def ends():
+        r, f = truth(m, 2), truth(m, 8)
+        return len(r[0]), len(f[0])
+    m.wait((125_000 + 5_000 - m.now()[1]) % 125_000 // 125)
+    s, t = m.now()
+    t = t * 8 + 300_000
+    m.edge(0, s, t, 1), m.edge(0, s, t + 50, 0), m.wait(400)                       # 50 ns: the fall's time is over before it can be armed
+    assert ends() == (1, 1) and m.edges_done(0) == {"sent": 1, "late": 1, "waiting": 0}, m.edges_done(0)
+    s, t = m.now()
+    m.edge(0, s + 1, 1000, 1), m.edge(0, s + 1, 900_000, 0)
+    m.wait((125_000 - m.now()[1]) // 125 + 50)
+    assert ends() == (1, 0)
+    m.slip(-20_000), m.wait(5)                                                     # back by 160 us: nothing to mend, the fall is still to come
+    assert ends() == (0, 0)
+    m.set(s + 3), m.wait(5)                                                        # forward over the fall
+    assert ends() == (0, 1) and m.edges_done(0)["late"] == 2, m.edges_done(0)
+    s, _ = m.now()
+    for i in range(19):                                                            # the 16th, a fall, fills the queue; what comes then is refused and counted
+        m.edge(0, s + 2, 1000 * (i + 1), 1 - i % 2)
+    assert m.edges_done(0)["late"] in (4, 5), m.edges_done(0)
+    m.wait(3000)
+    r, f = ends()
+    assert r == f == 8, (r, f, m.edges_done(0))
+    m.edge(0, s, 0, 1), m.wait(5)                                                  # a late rise makes nothing
+    assert ends() == (0, 0)
 
 
 def t_place():
@@ -418,7 +622,10 @@ def t_irig_loop():
 
 
 def main():
-    names = sys.argv[1:] or [k for k in globals() if k.startswith("t_")]
+    first = "--first" in sys.argv[1:]                                              # stop at the first test that fails, the long ones last: enough to know that a fault is seen
+    names = [k for k in sys.argv[1:] if k != "--first"] or [k for k in globals() if k.startswith("t_")]
+    if first:
+        names.sort(key=lambda k: k in ("t_irig_loop", "t_seconds_border"))
     bad = 0
     for k in names:
         try:
@@ -427,6 +634,8 @@ def main():
         except (AssertionError, Fault, IndexError, ValueError):
             bad += 1
             print("FAULT  %s\n%s" % (k, traceback.format_exc(limit=3)), flush=True)
+            if first:
+                return 1
     print("%d of %d passed" % (len(names) - bad, len(names)))
     return bad
 

@@ -16,8 +16,8 @@ section 4's.
 | comparator to the FPGA's pin | about 1.9 ns | est: 40 mm of pair on the card, 0.3 ns, and the ZCU102's own wire from its connector to the FPGA, 1.5 ns, measured on 34 pins of J5 on 2026-12-29 (`gateware/fastpath/wires`). The card's 0.3 was all this row had until then |
 | FPGA, pin to pin | 2.8 to 3.0 ns | Vivado's 4.0 to 4.1 ns at the slow corner times 0.71 to 0.73, measured on a bare ZU9EG on 2026-12-29 (`FASTPATH_TIMING.md`). It was 2.5 to 2.8, scaled by rev A's ratio |
 | FPGA's pin to the trigger driver | about 1.9 ns | est: the same 1.5 ns again (the triggers' pins were not among the 34), and 0.3 on the card |
-| trigger driver | 1 to 5 ns | by which driver: a translator and a gate driver about 4 to 5 ns (data sheets), a fast amplifier about 1 ns (est); `docs/DESIGN_NOTES.md` section 9 |
-| **total** | **about 10 to 14 ns** | requirement 11 asks for 12: a translator with a gate driver would miss it |
+| trigger driver | 4 to 5 ns | a translator and a gate driver, as fitted (data sheets). The 1 ns of a fast amplifier stood here as the lower end until 2026-12-31: the card has none (Astra's J13); `docs/DESIGN_NOTES.md` section 9 |
+| **total** | **about 13 to 14 ns** | requirement 11 asks for 12: missed by 1 to 2 ns |
 
 **Detector in to answer out** (requirement 12): a detector jack to the transmit jack.
 
@@ -31,7 +31,7 @@ section 4's.
 | transmit RF: modulator, attenuator, driver, PA, coupler, jack | about 0.9 ns | est, from rev A's 0.5 ns with three parts more |
 | **total** | **about 9 ns** | requirement 12 asks for 8 |
 
-Together about 19 to 23 ns of electronics at the prover (12 to 16 until the ZCU102's wires were measured), beside the Pockels driver's own 25 to 55 ns and the cable
+Together about 22 to 24 ns of electronics at the prover (12 to 16 until the ZCU102's wires were measured), beside the Pockels driver's own 25 to 55 ns and the cable
 to the roof (`docs/ROOF_AND_LAB.md`).
 
 ## The radio's own turnaround, for comparison with rev A

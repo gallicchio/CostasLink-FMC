@@ -19,8 +19,8 @@
    ],
    "net": "SW_3V8",
    "side_mm": 4.1,
-   "di_dt": 1746808.510638298,
-   "ripple": 0.3315506938761593,
+   "di_dt": 1731914.8936170214,
+   "ripple": 0.334795246863066,
    "moment": 0.00017650500000000196
   }
  },
@@ -29,8 +29,8 @@
    "group": "the receive arms: demodulator to amplifier",
    "net": "DEM_ILO",
    "nearest_coil_mm": 25.3,
-   "peak_uV": 38.23,
-   "at_the_comparators_uV": 114.68
+   "peak_uV": 38.0,
+   "at_the_comparators_uV": 114.01
   },
   {
    "group": "the receive arms: amplifier to comparators",
@@ -50,17 +50,17 @@
    "group": "the synthesizers' tuning lines",
    "net": "TUNE_RX",
    "nearest_coil_mm": 22.3,
-   "peak_uV": 8.92,
-   "swing_Hz": 812.3,
+   "peak_uV": 8.86,
+   "swing_Hz": 817.28,
    "spur_dBc_at_f_sw": -72.2
   },
   {
    "group": "the reference oscillator's control",
    "net": "VCXO_VC",
    "nearest_coil_mm": 14.9,
-   "peak_uV": 210.34,
+   "peak_uV": 209.16,
    "swing_Hz": 0.49,
-   "spur_dBc_at_f_sw": -136.7
+   "spur_dBc_at_f_sw": -136.6
   }
  ]
 }

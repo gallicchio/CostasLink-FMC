@@ -48,7 +48,7 @@ But for as long as the prover's own electronics take, the answer could have
 come from anywhere that light crosses in that time: **30 cm for every nanosecond**. A clocked software radio takes a
 microsecond or more, which is hundreds of metres. Rev A took 20.4 to 25 ns (measured). This card is designed for
 about 12 ns from its receive jack to its transmit jack: a stretch of 3.6 m, 1.8 m to either side. With the optics in between, the card is in the loop twice: from its receive jack to a trigger output, and from a detector's
-click to its transmit jack. Of the 69 ns that the whole loop takes at the least (±10 m), 19 are the card's (estimated).
+click to its transmit jack. Of the 72 ns that the whole loop takes at the least (±11 m), 22 are the card's (estimated).
 
 ![The prover's loop: the card, the Pockels cell, the photon detector, the card again, with the least each can take](docs/tutorials/img/t1_02_station.png)
 
@@ -108,9 +108,8 @@ its chip, there and back (measured on a ZCU102, the evaluation board from AMD th
 
 ![The turnaround leg by leg, the last board beside this one](docs/tutorials/img/t1_latency_legs.png)
 
-Where the time goes, against rev A's measured 20 to 25 ns. The sum is **11.9 ns typical** (9.9 to 15.1 over process,
-voltage and temperature), and about 13 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
-needs. Of the last bar, the copper, 3.1 ns are the FPGA board's: its connector stands 117 mm from its chip, and nothing on this card can win that back.
+Where the time goes, against rev A's measured 20 to 25 ns. The sum is **11.9 ns typical**, and about 13 ns once a 1 ns settling delay in the logic is counted, which the 5 x 5 grid
+needs. Two cases worked out on either side of it gave 9.9 and 15.1 ns; they show what it hangs on and are no limits, since no data sheet gives a slowest figure for these comparators. Of the last bar, the copper, 3.1 ns are the FPGA board's: its connector stands 117 mm from its chip, and nothing on this card can win that back.
 The first bar is the lesson of rev A, whose received edge was 5 to 9 ns slower than its model. The model had left
 out the capacitance of its own wires, up to 151 mm long behind hundreds of ohms; with them in, it gives the edge that was
 measured (computed 2026-12-28; [the story in Tutorial 3](docs/tutorials/3_from_concept_to_copper.md#6-a-long-wire-is-slow-to-fill)).
@@ -120,7 +119,8 @@ with a cable and 40 dB of attenuators from its transmit jack to its receive jack
 
 **From jack to jack is not from antenna to antenna.** A station that sends on one carrier while it receives on another
 must keep its own +20 dBm out of its receiver: 61 to 88 dB in all, by grid and distance, with the carriers 500 MHz
-apart. What the antennas do not give, a filter ahead of the receive jack must, and it adds 0.6 to 1.8 ns. And an antenna is not a point:
+apart. What the antennas do not give, a filter ahead of the receive jack must, and it adds 0.6 to 1.8 ns. **A filter does not help against what leaks on the card itself,** behind the jack: 69 to 71 dB stand between its two antenna jacks' stretches (computed).
+That is enough for the 3 x 3 grid at 500 MHz's distance. The 5 x 5 at 1 km asks for 74 there, so it needs carriers farther apart, or the two directions in turn. And an antenna is not a point:
 in each of the lab's grid dishes a wave spends 1.6 ns between the mirror and the plug (measured), 3.2 ns for the way in and the way out. With the carriers
 900 MHz apart and 65 dB between the antennas the 3 x 3 grid needs no filter at 1 km (computed,
 [`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 7).
@@ -184,7 +184,7 @@ pair of cards is 5 to 15 ps between the two stations' timescales, set by their c
 
 ![Six models from the idea down to heat, with what each one caught](docs/tutorials/img/t3_01_ladder.png)
 
-The circuit is a model in Python (1097 parts, 674 nets); the schematic, the copper and a simulated board are made
+The circuit is a model in Python (1104 parts, 674 nets); the schematic, the copper and a simulated board are made
 from it and checked against it. Six models, each but the last finer than the one before, each with something it caught in this design.
 The bring-up program already runs against the simulated board, and stops on 1523 of 2046 faults planted in its
 wiring. With all known faults at once (own transmitter, echo, noise, bent
@@ -196,31 +196,31 @@ None of it replaces the bench ([Tutorial 3](docs/tutorials/3_from_concept_to_cop
 
 | | simulated, computed or estimated | measured |
 |---|---|---|
-| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **11.9 ns typical, 9.9 to 15.1**; about 13 ns with a 1 ns settling delay: 2.6 m of RG58. Measured on a bare ZCU102 on 2026-12-29: the 3 ns of that board's own wires, and how quick its chip is against the tools' figures, from which the FPGA's share follows. 1.8 ns is this board's copper as routed | rev A: 20.4 to 25 ns |
-| RX jack to an output jack | about 10 to 14 ns, est. | |
+| **turnaround, RX jack to TX jack** (clockless, 1 of 8, ZCU102) | **11.9 ns typical** (9.9 and 15.1 in two cases on either side, no limits); about 13 ns with a 1 ns settling delay: 2.6 m of RG58. Measured on a bare ZCU102 on 2026-12-29: the 3 ns of that board's own wires, and how quick its chip is against the tools' figures, from which the FPGA's share follows. 1.8 ns is this board's copper as routed | rev A: 20.4 to 25 ns |
+| RX jack to an output jack | about 13 to 14 ns, est., with the 5 V drivers that are fitted | |
 | input jack to TX jack | about 9 ns, est. | |
 | received edge at the comparators, 10 to 90 % | 1.08 ns, with 10 to 17 % of overshoot (simulated, `sim/concept/latency.py`, `sim/baseband.py`); 4 ns or less is required | rev A: 11.5 to 15.8 ns |
 | signal to noise needed, at full transmit power in 200 MHz | 32 dB for the 3 x 3 grid, 36 dB for the 5 x 5: one false message an hour. With a settling delay of 1 ns 1 dB less, with none 1 dB more | |
-| carrier loop | one lock point; locks from anywhere within ±500 kHz in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
+| carrier loop | one lock point; locked from 21 starts out of 21 within ±500 kHz, in 0.6 to 1.5 ms with messages flowing; 0.05° rms tracking ([below](#locking-to-the-carrier)) | rev A: two lock points |
 | band | 5 to 6 GHz, receive and transmit, each with its own synthesized oscillator (LO) | |
 | receive gain, RX jack to the demodulator | 32.5 to 33.1 dB across 4.9 to 6.0 GHz (33.0 at 5.8), as laid, a 3 dB pad before the demodulator included | |
 | receive noise figure, at the jack | 2.0 dB with no attenuation; 3 dB or less up to 10 dB of attenuation | |
-| receive level | a peak of −57 dBm (3 x 3 grid; −53 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level | |
+| receive level | a peak of −57 dBm (3 x 3 grid; −53 for the 5 x 5) to −3 dBm at the jack, with the attenuator set for the level. At the weak end a step is only 16 mV at a comparator, whose own hysteresis is 2: to be measured there | |
 | transmit gain, modulator to TX jack | 33.9 to 35.4 dB across 4.9 to 6.0 GHz (34.2 at 5.8), as laid | |
 | antenna jacks' return loss | the launch by itself 29 dB or better across 4.9 to 6.0 GHz (3D field solve on two meshes); the whole card as an antenna's cable sees it 11 dB or better (RX) and 6.7 dB or better (TX) in the two bands, with both jacks' copper solved in 3D: there the amplifiers' own return counts, not the jack's | |
 | range, 3 x 3 grid | 2.0 km with the modules at the dishes; 4.6 km with a +27 dBm PA and an LNA at each dish ([below](#range)) | |
 | 50 ohm lines | 0.30 mm grounded coplanar waveguide, 49.8 ohm by 2D field solve, 0.034 dB/mm at 5.8 GHz | |
-| power | about 1000 mA from the FPGA board's 12 V as the radio alone (the FMC allows 1 A); **1283 mA, 15.4 W with the station clock and the tone on**, 14 W of it as heat on the card: more than an FPGA board gives, so a fully used card runs from its own DC jack | |
-| cooling | **a fan across the card at 2 m/s or more, or along it at 3 m/s or more** ([below](#power-and-cooling)) | |
+| power | about 1000 mA from the FPGA board's 12 V as the radio alone (the FMC allows 1 A); **1313 mA, 15.8 W with the station clock and the tone on**, 15 W of it as heat on the card: more than an FPGA board gives, so a fully used card runs from its own DC jack | |
+| cooling | **a fan across the card, over both faces, at 2 m/s or more** ([below](#power-and-cooling)) | |
 | **time transfer, two modules** (one antenna each, the directions in turn, calibrated side by side) | **5 to 15 ps** between the two FPGAs' timescales; 0.1 ps or less of noise after 1 s. What limits it: calibration, and each module's temperature, 0.5 to 1.5 ps/°C | |
 | the same with two antennas and two carriers | add the reflections: 5 to 15 ps with dishes indoors, 50 to 200 ps outdoors over the ground | |
 | a timing mark, one way | 14 ps rms at 38 dB of signal to noise, 19 ps through the T/R switch and its cables (35 dB); 2 ps or less averaged over 1 ms | |
-| station clock at the FPGA | 0.11 ps rms (12 kHz to 20 MHz), 0.25 ps (20 Hz to 3 kHz), from the data sheets | |
+| station clock at the FPGA | 0.11 ps rms (12 kHz to 20 MHz), 0.25 ps (20 Hz to 3 kHz), modelled from typical figures of the data sheets | |
 | a time stamp on an input | 12 ps rms on a Zynq-7000, est. | **4.6 to 5.4 ps rms** in a ZCU102's logic, no card fitted |
 | inputs | 6 single-threshold inputs (3 on ZCU102 J4): either polarity, a threshold each from a 12-bit DAC, 50 ohm or AC terminated from software | |
 | outputs | 6 single-ended 5 V outputs (4 on ZCU102 J4), each into 20 m of 50 ohm at 3 V or more; CLK OUT and PPS OUT at 3.3 V, retimed by the station clock | |
 | FPGA boards | with an FMC LPC connector and 1.8 or 2.5 V on it for the signals (VADJ): ZCU102, ZC706, ZedBoard; pins mapped and timed at five such connectors | |
-| board | a T, 213 x 68.5 mm, 8 layers, 1097 parts: 76.5 mm over the FPGA board, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
+| board | a T, 213 x 68.5 mm, 8 layers, 1104 parts: 76.5 mm over the FPGA board, the rest beyond its edge on five M2.5 standoffs to a base plate ([`docs/BRINGUP.md`](docs/BRINGUP.md) section 2) | |
 | enclosure | none of its own: it rides on its FPGA board, in the lab or in that board's box on the roof | |
 
 ## Range
@@ -259,16 +259,16 @@ the 2.0 ([`sim/concept/NOTES.md`](sim/concept/NOTES.md) section 10). Outdoors th
 
 | connector | direction | keep it within |
 |---|---|---|
-| TX antenna | out | +20 dBm peak. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
+| TX antenna | out | +20 dBm peak as it is meant to be used. **The attenuator sets that, nothing limits it:** the 5 x 5 grid's corner needs 10.7 to 12.5 dB there, and with less the jack gives up to some 26 dBm. Put a load of 1 W on it. Its bias tee's 1 uH (L1301) is **not fitted**, so it carries no DC; fitted, 10 to 15 V DC when switched on, and then no instrument without a DC block |
 | RX antenna | in | **+16 dBm** at most (the first amplifier's absolute maximum), and that only with the receive attenuator at 31.75 dB, as it is after power-up. **Turn the attenuator down only as far as the signal allows:** 20 dB up to −10 dBm at the jack, 10 dB up to −20 dBm, 0 dB up to −30 dBm. More drives the window comparators' inputs past their 3.6 V (computed). A bias tee as on TX |
-| T/R ANT, T/R TX IN, T/R RX OUT | the transmit/receive switch's three jacks | +27 dBm at most. Short cables join TX antenna to T/R TX IN and T/R RX OUT to RX antenna when one antenna serves both directions; left open otherwise |
-| IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V with the 50 ohm on, as at power-up; −1 to +2.5 V with it off; **±1.5 V at most while the module is off**. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
+| T/R ANT, T/R TX IN, T/R RX OUT | the transmit/receive switch's three jacks | +27 dBm at most at 85 °C, +24 at 105 °C, nothing while the card is off. **With T/R RX OUT joined to RX antenna, +17 dBm at ANT:** the receiver behind it bears +16. Short cables join TX antenna to T/R TX IN and T/R RX OUT to RX antenna when one antenna serves both directions; left open otherwise |
+| IN0 to IN2, IN4 to IN6 | in, 50 ohm or AC terminated (set from software) | −2 to +5 V with the 50 ohm on, as at power-up; −1 to +2.5 V with it off; **±1.5 V at most while the module is off**. That is what they bear; for the best timing keep the signal's two levels within 1.5 V of the threshold at the comparator, which has half of the jack's voltage with the 50 ohm on. IN2 is the 1 pps. IN4 to IN6 are not wired on ZCU102 J4 |
 | OUT0 to OUT5 | out | about 4.8 V into 50 ohm; never driven from outside, never shorted while high. OUT4 and OUT5 are not wired on ZCU102 J4 |
 | CLK OUT, PPS OUT | out | 3.3 V logic (1.6 V and 2.4 V into 50 ohm), retimed by the station clock. They take their data from OUT4 and OUT5, so they do not work on ZCU102 J4 |
-| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 to +10 dBm, or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
-| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled: what REF IN gets, the 25 MHz TCXO, the VCXO, or the station clock's 125 MHz |
-| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. On at power-up, off from software |
-| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17.5 V. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
+| REF IN | in, 50 ohm | 10 or 25 MHz: a sine of +7 dBm (up to +10), or 3.3 V logic from a 50 ohm source (its threshold set from software). **−2 to +2.5 V at most.** A sine of +13 dBm does no harm, but its lowest point lies under what the comparator is specified for: put a 3 dB attenuator before the jack |
+| REF OUT | out | 3.3 V CMOS through 33 ohm, DC-coupled, **for an input of high impedance**; into 50 ohm it gives 1.6 V and 32 mA, more than the 24 that its driver is meant for: what REF IN gets, the 25 MHz TCXO, the VCXO, or the station clock's 125 MHz |
+| fan header | out, 4 pins, pin 1 ground | **a PC fan's 3- or 4-pin plug**, 12 V from the module's bus, limited to 0.5 A. **It gets what comes in:** with 15 V in the DC jack 14.3 V, so a 12 V fan wants 12 V there. On at power-up, off from software |
+| DC jack | in, centre positive, plugged from above | **11 to 15 V, a 3 A supply.** Needed for a fully used card and to send DC up the antenna cables. The module and its two feeds up the antenna cables lock out above about 17 V; **24 V is too much all the same**, for the clamp before the lockout. Pulling this plug in a run restarts the radio, even with the FPGA board's 12 V there. A plug for a 2.0 or 2.1 mm pin. **Plug in first, switch on second**: a live plug rings |
 | FMC connector (back) | in from the FPGA board | 12 V, VADJ 1.8 or 2.5 V, 3.3 V auxiliary; the fast signals both ways |
 
 Each connector's name is on the silkscreen beside it, most with their direction and limit. The reasons for each limit:
@@ -285,12 +285,12 @@ all off, for the optics lab.
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](docs/tutorials/img/t3_06_heat.png)
 
 - **Put a fan beside the card, blowing across it** (across its short dimension, over the power amplifier at the
-  antenna end), at 2 m/s or more; or along it at 3 m/s or more. A 60 to 80 mm 12 V fan on the card's own header does
-  it. The power amplifier's ground lead is rated to 85 °C: with air at 25 °C it reaches 74 °C with 2 m/s across the
-  card, 87 °C with 2 m/s along it, and about 103 °C in still air (simulated, `sim/thermal.py`; a release gate).
+  antenna end), at 2 m/s or more, over both faces. A 60 to 80 mm 12 V fan on the card's own header does
+  it, with 12 V in the DC jack. The power amplifier's ground lead is rated to 85 °C: with air at 25 °C it reaches 77 °C with 2 m/s across the
+  card (82 °C from a 15 V supply), 91 °C with 2 m/s along it, 86 °C with 3, and about 107 °C in still air (simulated, `sim/thermal.py`; a release gate).
 - **From the FPGA board's 12 V alone** the card runs as the radio: about 1000 mA typical with its fan (computed), of the 1 A that
   the FMC standard asks of such a board, with no margin.
-- **With the station clock and the tone on** it should draw 1283 mA, 15.4 W (computed): use the DC jack. A supply in the jack powers
+- **With the station clock and the tone on** it should draw 1313 mA, 15.8 W (computed): use the DC jack. A supply in the jack powers
   everything, and the FPGA board's 12 V then carries nothing. Its plug goes in first and the supply is switched on
   second.
 - **The DC jack is also the only source for the antenna feeds**: each antenna jack has a bias tee for 10 to 15 V,
@@ -305,8 +305,8 @@ First power-up, rail by rail and connector by connector: [`docs/BRINGUP.md`](doc
 
 Each chain is simulated whole on the routed copper: every passive and amplifier from its maker's measured
 S-parameters, the copper extracted from the board. The reference is the makers' own circuits at the pins, with the
-line the board needs between them. At 5.8 GHz the receiver is 0.6 dB under it and the transmitter 0.8 dB; across the
-band the worst are 1.5 and 2.0 dB, where the makers' circuits peak and this board does not. A search over the
+line the board needs between them. At 5.8 GHz the receiver is 3.6 dB under it and the transmitter 0.8 dB. 3 dB of the receiver's are a pad put there on purpose, which guards the demodulator. Without it the worst across the
+band are 1.5 and 2.0 dB, where the makers' circuits peak and this board does not. A search over the
 matching parts' values found none that lifts the low end of the band without losing gain at 5.8 GHz. An attenuator
 sets each chain's level, so this costs a little margin and no function
 ([`docs/SIMULATION_PLAN.md`](docs/SIMULATION_PLAN.md)).
@@ -420,8 +420,8 @@ on +I.
 
 **Pull-in.** The two ends can start ±63 ppm apart (±365 kHz at 5.8 GHz). Rev A's analog loop, computed from its measured
 drift: from above the carrier it locks in up to 0.17 s; from 15 kHz below down to 90 or 125, by the carrier's frequency, it parks in a false lock 43 to
-49 kHz below; further down it runs to its rail, and software finds it again in about 2 s. This board's loop, simulated, locks from
-anywhere in that range in 0.6 to 1.5 ms with messages flowing.
+49 kHz below; further down it runs to its rail, and software finds it again in about 2 s. This board's loop, simulated, locked from
+21 starts spread over ±500 kHz, each with another oscillator gain, in 0.6 to 1.5 ms with messages flowing. That is a sample and no proof: with the least gain the oscillator's control reaches ±494 kHz.
 
 ![The receiver's I and Q as a scope's persistence while the loop locks with a 3 x 3 PRBS on, and the frequency and phase against time](docs/images/readme_lock_prbs.png)
 

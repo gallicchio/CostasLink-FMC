@@ -279,7 +279,12 @@ def main():
                 bad.append("%s: used on the board and has no second witness" % key)
             continue
         if clean and used and "**" not in sup:
-            shutil.copyfile(pa, os.path.join(HERE, "gen", "parts", key + ".json"))
+            copy = os.path.join(HERE, "gen", "parts", key + ".json")
+            if os.path.exists(copy) and os.path.getmtime(copy) > os.path.getmtime(pa) and open(copy).read() != open(pa).read():
+                # on 2026-12-31 two corrected currents were put back to the old ones here without a word, and the release was checked with those
+                bad.append("%s: gen/parts/%s.json was edited by hand, and it is a copy that this step writes. Make the change in gen/parts/a/%s.json" % (key, key, key))
+                continue
+            shutil.copyfile(pa, copy)
             promoted.append(key)
     L += ["", "## Differences to settle from the data sheet", ""] + (notes or ["None."])
     if SETTLED:

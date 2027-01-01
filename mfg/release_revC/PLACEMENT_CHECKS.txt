@@ -10,8 +10,8 @@ D_SOD-123                                                  C8598        2: D340 
       correction 0, predicted: B5819W SOD-123: '-' and the cathode bar on the left (ECP5 read the same mark)
 D_SMA                                                      C8678        3: D350 D1301 D1351
       correction 0, predicted: SS34 SMA (ECP5-2ADC-2DAC build 32), by the mark: the band and the '-' on the left pad at 0 deg in JLCPCB's land drawing; KiCad's D_SMA has pad 1 (cath
-D_SOD-123F                                                 C41411782    1: D351
-      correction 0, predicted: SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on
+D_SOD-123F                                                 C353298      1: D351
+      correction 0, predicted: SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode has its bar and '-' on the left, their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on th
 Samtec_FMC_ASP-134604-01_4x40_Vertical                     C2830435     1: J101
       correction 90, predicted: JLCPCB's drawing turned 270 to lie on ours (bottom side, 160 pads by number, worst 0.03 mm)
 SOT-23                                                     C20917      11: Q650 Q1000 Q1001 Q1002 Q1010 Q1041 Q1042 Q1020 Q1040 Q1050 Q1060
@@ -102,11 +102,11 @@ QFN-64-1EP_9x9mm_P0.5mm_EP6x6mm                            C653380      1: U910
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 65 pads by number, worst 0.06 mm)
 Texas_RTE0016D_WQFN-16-1EP_3x3mm_P0.5mm_EP0.8x0.8mm        C2679476     3: U930 U931 U932
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.03 mm)
-WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm                         C5341121     6: U1101 U1111 U1121 U1131 U1141 U1151
-      correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 7 pads by number, worst 0.14 mm)
+WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm                         C1858371     6: U1101 U1111 U1121 U1131 U1141 U1151
+      correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 7 pads by number, worst 0.14 mm)
 VQFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm                     C181499      2: U1200 U1201
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 17 pads by number, worst 0.01 mm)
-VSSOP-8_3x3mm_P0.65mm                                      C1855780     1: U1205
+VSSOP-8_3x3mm_P0.65mm                                      C880333      1: U1205
       correction 270, predicted: JLCPCB's drawing turned 90 to lie on ours (top side, 8 pads by number, worst 0.09 mm)
 VQFN-32-1EP_5x5mm_P0.5mm_EP3.15x3.15mm                     C2670383     1: U1220
       correction 0, predicted: JLCPCB's drawing turned 0 to lie on ours (top side, 33 pads by number, worst 0.06 mm)
@@ -125,6 +125,6 @@ JLCPCB's origin is not ours for these: the CPL point is moved by (dx, dy) mm, y 
   J350    C381117    (-1.050, -2.650)
   J1400   C32713270  (+3.810, -0.000)
 
-Undrawn at JLCPCB (their engineer draws the part at review; the CPL carries KiCad's angle): C2974005, C4309448, C5126204
+Undrawn at JLCPCB (their engineer draws the part at review; the CPL carries KiCad's angle): C2974005, C4309448, C50767275, C5126204
 
 Placed by the CPL, JLCPCB's drawing lands on our pads pin for pin: 169 parts; 0 do not.

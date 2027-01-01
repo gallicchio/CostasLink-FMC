@@ -120,7 +120,7 @@ def path(name, src, stages, judge, lsb):
 
 def main():
     di55, r55 = bus_ripple(5.52)
-    di38, r38 = bus_ripple(3.79)
+    di38, r38 = bus_ripple(3.86)
     cp = [(2.0e6, 2.0e-3 / 2)]                           # LM27761: 2 mV p-p at its 2 MHz, as a peak
     print("Bus ripple (the converter's output capacitors, peak at each harmonic):")
     for name, di, r in (("5V5_SW", di55, r55), ("3V8_SW", di38, r38)):

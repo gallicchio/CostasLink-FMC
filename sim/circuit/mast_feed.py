@@ -17,7 +17,7 @@ import os
 import numpy as np
 
 VJ = 15.0                                                               # V: the most that the DC jack may bring
-LIMIT = 3334 / 6650.0                                                   # A: the switch's limit; it lets twice that through for the time that ITIMER gives, and trips above
+LIMIT = 3334 / 6490.0                                                   # A: the switch's limit; it lets twice that through for the time that ITIMER gives, and trips above
 HBM_A, HBM_NJ = 250 / 1500.0, (250 / 1500.0) ** 2 * 50 * 75e-9 * 1e9    # what class 1A promises, in 50 ohm
 NAMES = ["vj", "i0", "va", "i1", "vf", "vc", "i2", "vn1", "i3", "vn2", "i4", "vn3", "i8"]
 
@@ -74,7 +74,7 @@ def shorted(diode, trip, cable=0.0):
     """A short at the jack (20 mohm) on a feed at 15 V; the switch opens `trip` after it (500 ns typical, its sheet's t_SC). States: the capacitor at the chip, the track's current,
     the node at the coil's foot, the coil's current. diode: (volts, ohms) of the one at the coil's foot, or None. The chip's own way from ground to OUT is taken as 0.65 V and 50 mohm."""
     from scipy.integrate import solve_ivp
-    track_r, track_l, r, c = 0.125, 12e-9, 0.035 + 0.068 + 0.020, 1e-6    # 25 mm of 0.2 mm track; the two coils and the short
+    track_r, track_l, r, c = 0.10, 12e-9, 0.035 + 0.068 + 0.020, 1e-6     # 25 mm of 0.25 mm track (0.2 until 2026-12-31); the two coils and the short
     coil = lambda i: 1e-6 / (1 + (i / 12.0) ** 2) + cable               # noqa: E731  5.6 A takes a fifth of it away, as its sheet has it
     from_ground = lambda v, p: max(-v - p[0], 0) / p[1] if p and v < 0 else 0.0                  # noqa: E731
     chip = (0.65, 0.05)
@@ -85,7 +85,8 @@ def shorted(diode, trip, cable=0.0):
     s = solve_ivp(f, (0, 12e-6), [VJ, 0, VJ, 0], method="LSODA", rtol=1e-6, atol=1e-6, max_step=5e-9)
     i = np.array([from_ground(v, chip) for v in s.y[0]])
     d = np.array([from_ground(v, diode) for v in s.y[2]])
-    return dict(coil_peak_a=round(float(s.y[3].max()), 1), out_lowest_v=round(float(s.y[0].min()), 2), chip_peak_a=round(float(i.max()), 1), chip_uc=round(float(np.trapezoid(i, s.t)) * 1e6, 1),
+    under = lambda v: round(float(np.sum(np.diff(s.t)[s.y[0][:-1] < v])) * 1e6, 2)                                        # noqa: E731
+    return dict(coil_peak_a=round(float(s.y[3].max()), 1), out_lowest_v=round(float(s.y[0].min()), 2), us_under_0v3=under(-0.3), us_under_0v8=under(-0.8), chip_peak_a=round(float(i.max()), 1), chip_uc=round(float(np.trapezoid(i, s.t)) * 1e6, 1),
                 diode_peak_a=round(float(d.max()), 1), diode_uc=round(float(np.trapezoid(d, s.t)) * 1e6, 1))
 
 
@@ -132,7 +133,15 @@ def main():
     res["worst_nj"] = worst
     json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mast_feed.json"), "w"), indent=1)
     good &= worst < HBM_NJ / 10 and eases > 5
-    print("mast_feed:", "PASS" if good else "FAIL")
+    # the eFuse's own limits at OUT (tps25947.txt Table 6.1): -0.3 V, and -0.8 V for under 1 us. The diode is TI's remedy, and with it the pin still goes past both: so a short on a live feed stays a
+    # fault that the board is not promised to survive, and docs/BRINGUP.md says to switch the feed off before a cable is touched (Astra's D2, 2026-12-31)
+    d = [q for k, q in short.items() if "D1351" in k]
+    inside = all(q["out_lowest_v"] >= -0.8 and q["us_under_0v3"] < 1.0 for q in d)
+    res["short_within_the_sheet"] = inside
+    json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mast_feed.json"), "w"), indent=1)
+    print("a short on a live feed: the eFuse's OUT goes to %.2f V and stays under -0.3 V for up to %.1f us, %s its sheet's limits (-0.8 V for 1 us, else -0.3)" % (
+        min(q["out_lowest_v"] for q in d), max(q["us_under_0v3"] for q in d), "inside" if inside else "OUTSIDE"))
+    print("mast_feed: %s" % ("PASS for cables plugged and pulled; a short on a live feed is %s" % ("inside the sheet too" if inside else "not covered: feeds off before a cable is touched") if good else "FAIL"))
     return not good
 
 

@@ -3,7 +3,7 @@
 	(paper "User" 600 374)
 	(title_block
 		(title "CostasLink-FMC: the FMC connector and the identity EEPROM")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "C")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_fmc.py from the model (gen/blocks*.py): a view, not the source")
@@ -5123,7 +5123,7 @@
 	(rectangle (start 506.7300 146.0500) (end 560.0700 148.5900) (stroke (width -0.0001) (type default)) (fill (type color) (color 212 212 212 1)) (uuid "b2a7292d-7888-c010-9d7c-aafd8330fca5"))
 	(text "SPI: clock" (exclude_from_sim no) (at 529.5900 148.5900 0) (effects (font (size 1.50 1.50)) (justify left bottom)) (uuid "dec76f7a-587f-d123-5910-3f50e98ce980"))
 	(rectangle (start 506.7300 148.5900) (end 560.0700 151.1300) (stroke (width -0.0001) (type default)) (fill (type color) (color 212 212 212 1)) (uuid "e1d42fd5-dfc2-2887-4f4c-e88c2953a75a"))
-	(text "SPI: data to the chips" (exclude_from_sim no) (at 529.5900 151.1300 0) (effects (font (size 1.50 1.50)) (justify left bottom)) (uuid "23bf6260-0aef-560d-3871-9b1966f3278e"))
+	(text "SPI: data, both ways" (exclude_from_sim no) (at 529.5900 151.1300 0) (effects (font (size 1.50 1.50)) (justify left bottom)) (uuid "06a8d993-ad1e-bbc9-e55f-2f9fae50018e"))
 	(rectangle (start 506.7300 153.6700) (end 560.0700 156.2100) (stroke (width -0.0001) (type default)) (fill (type color) (color 212 212 212 1)) (uuid "ce12de71-6daa-c2a1-3669-fca5ff753a8d"))
 	(text "transmitter's mute off" (exclude_from_sim no) (at 529.5900 156.2100 0) (effects (font (size 1.50 1.50)) (justify left bottom)) (uuid "66b42ce1-84b9-cbeb-64a1-2e043bad149f"))
 	(rectangle (start 506.7300 156.2100) (end 560.0700 158.7500) (stroke (width -0.0001) (type default)) (fill (type color) (color 212 212 212 1)) (uuid "f5e9fdfe-4493-e366-a354-fec8d5106b18"))

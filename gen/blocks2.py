@@ -51,6 +51,8 @@ def synth(c):
         for i in range(6):                                   # one 100 nF at each of the six supply pins
             c.two("C%d" % (b + 1 + i), C("100n"), rail, "GND")
         c.two("C%d" % (b + 7), C("10u", "0603"), rail, "GND")
+        c.two("C%d" % (b + 17), C("100n"), rail, "GND")      # on the back, at the vias of pins 28 (VCC_DIG) and 32 (VCC_SD): the six stand 9 to 12 mm of copper from those two (Astra's C5)
+        c.two("C%d" % (b + 18), C("100n"), rail, "GND")
         c.two("R%d" % (b + 1), R("10k"), rail, "CE_" + k)
         c.two("R%d" % (b + 2), R("10k"), rail, "RFEN_" + k)
         c.two("R%d" % (b + 3), R("5k1"), "RSET_" + k, "GND")
@@ -702,7 +704,8 @@ def housekeeping(c):
              ("5V0_A", "20k", "10k"), ("3V3_CMP", "10k", "10k"), ("5V0_RX", "20k", "10k"), ("5V0_TX", "20k", "10k"),
              ("8V0_PA", "30k", "10k"), ("ILM_20", "10k", None), ("ILM_35", "10k", None), ("ILM_MTX", "10k", None),
              ("ILM_MRX", "10k", None), ("NTC_PA", None, None), ("NTC_DEM", None, None), ("NTC_OSC", None, None)]
-    conn = {"+VA": "3V3_A", "+VBD": "3V3_D", "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
+    conn = {"+VA": "3V3_A", "+VBD": "3V3_A",                                  # one rail for both: the sheet lets VBD be VA at the most, and two regulators of 1 % do not promise that (Astra's A5)
+             "AGND": "GND", "BDGND": "GND", "EP": "GND", "REFP": "TEL_REF",
             "REFM": "GND", "CS": "CS_TELEM_N", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO_M", "GPIO0": "FAN_EN",
             "MXO": "TEL_MUX", "AINP": "TEL_MUX", "AINM": "GND"}
     for ch, (src, rtop, rbot) in enumerate(chans):
@@ -720,13 +723,15 @@ def housekeeping(c):
     c.add("U1220", lib.ic("ads7953"), **conn)
     c.tristate_out("U1220", "SDO", "CS_TELEM_N")
     c.two("C1240", C("1u"), "3V3_A", "GND")                         # 1 uF at each supply, "required" (ads7953.txt L3773); 100 nF until 2026-12-29
-    c.two("C1241", C("1u"), "3V3_D", "GND")
+    c.two("C1241", C("1u"), "3V3_A", "GND")
+    c.two("C1244", C("1u"), "3V3_A", "GND")                         # where the analog rail comes up beside it
     c.two("R1260", R("10R"), "2V5", "TEL_REF")
     c.two("C1242", C("10u", "0603"), "TEL_REF", "GND")
+    c.two("C1245", C("1u"), "TEL_REF", "GND")                       # under the reference's pins, for the charge that each conversion takes: C1242 is across the board (Astra's D7)
     c.two("C1243", C("470p"), "TEL_MUX", "GND")
 
     # The fan (Jason, Prompt 63: a 60 to 80 mm 12 V fan, on and off under the processor's control, for a box on the
-    # roof). The 12 V bus through a TPS259470A as the mast feeds have, limited to 0.5 A (6.65 k; 9.09 k for 0.37 A until 2026-12-16: a quiet fan of that
+    # roof). The 12 V bus through a TPS259470A as the mast feeds have, limited to 0.5 A (6.49 k; 9.09 k for 0.37 A until 2026-12-16: a quiet fan of that
     # size draws 0.05 to 0.15 A running, twice that starting, and the FMC's eFuse U200 trips at 1.25 A, 0.85 A of it
     # the module's own). Its enable is the telemetry ADC's GPIO0, the one line left: every FMC user pin and both
     # expanders' sixteen lines are taken. GPIO0 is an input at power-up and after a reset (ads7953.txt Table 11), so
@@ -740,9 +745,9 @@ def housekeeping(c):
     c.add("U1400", ef, IN="12V_BUS", OUT="FAN_12V", GND="GND", OVLO="GND", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_FAN",
           ILM="ILM_FAN", ITIMER="ITIMER_FAN", **{"EN/UVLO": "FAN_EN"})
     c.two("R1400", R("100k"), "3V3_D", "FAN_EN")
-    # ILM 6.65 k: 0.425 to 0.575 A (tps25947.txt L451). The sheet allows 549 to 6650 ohm (L354); the 9.09 k here until
+    # ILM 6.49 k: 0.43 to 0.60 A (tps25947.txt L451, scaled, with the resistor's 1 %). The sheet allows 549 to 6650 ohm (L354): 6.65 k, here until 2026-12-31, passed that with its 1 % (Astra's D5); the 9.09 k until
     # 2026-12-16 (0.37 A by the formula) was outside it (design review round 1: Grok 4.7 F4, GPT-6.3 Astra P6).
-    c.two("R1401", R("6k65"), "ILM_FAN", "GND")
+    c.two("R1401", R("6k49"), "ILM_FAN", "GND")
     c.two("C1400", C("10n"), "DVDT_FAN", "GND")
     c.two("C1401", C("2n2"), "ITIMER_FAN", "GND")
     c.two("C1402", C("1u", "0603"), "12V_BUS", "GND")
@@ -785,7 +790,7 @@ def antennas(c):
         c.add(u, ef, IN="JACK_IN", OUT=feed, GND="GND", OVLO="OV_MAST", AUXOFF=None, FLT="FLT_N", DVDT="DVDT_M" + k,
               ILM="ILM_M" + k, ITIMER="ITIMER_M" + k, **{"EN/UVLO": "MAST_%s_EN" % k})
         c.two("R%d" % (b + 1), R("100k"), "MAST_%s_EN" % k, "GND")
-        c.two("R%d" % (b + 2), R("6k65"), "ILM_M" + k, "GND")
+        c.two("R%d" % (b + 2), R("6k49"), "ILM_M" + k, "GND")
         c.two("C%d" % (b + 3), C("10n"), "DVDT_M" + k, "GND")
         c.two("C%d" % (b + 4), C("2n2"), "ITIMER_M" + k, "GND")
         c.two("C%d" % (b + 5), C("1u", "0603"), "JACK_IN", "GND")

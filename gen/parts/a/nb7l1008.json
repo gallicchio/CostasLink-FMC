@@ -267,9 +267,9 @@
  "logic": [],
  "current": {
   "VCC": {
-   "typ_ma": 192,
-   "max_ma": 242,
-   "cond": "165 mA of its own (215 at most) and 27 mA of the one loaded pair, two outputs into 150 ohm to ground",
+   "typ_ma": 219,
+   "max_ma": 269,
+   "cond": "165 mA of its own (215 at most, outputs open) and 27 mA of each of the two loaded pairs, Q0 and Q1, every leg into 150 ohm to ground (one pair alone until 2026-12-31)",
    "cite": "L193: ICC Power Supply Current, Inputs and Outputs Open 165 215 mA"
   }
  },

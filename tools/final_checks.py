@@ -197,6 +197,7 @@ def main():
         # the temperatures with the fan the README asks for (2 m/s and more), on the board's own outline (design review
         # round 1, 2026-12-16: the model was a 120 mm plate, the PA off it, its temperature NaN, and no gate ran it)
         step("temperatures at 2 m/s and more", [EM, "sim/thermal.py", "--pcb", BI.PCB], tail=4)
+        step("the same from 15 V at the DC jack, both mast feeds loaded", [EM, "sim/thermal.py", "--jack", "15", "--pcb", BI.PCB], tail=4)
         # each stretch between two devices by itself, against its maker's circuit and in 50 ohm; the two antenna jacks' stretches make an echo in the
         # antenna's cable (2026-12-29: 10 to 13 dB of return at both, seen by no gate, the whole chain's gain within its limit all the same)
         step("each stretch of the chains, and both antenna jacks matched", [EM, "sim/aslaid/chains.py"], env={"ASLAID_PCB": filled}, tail=4)

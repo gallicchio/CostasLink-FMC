@@ -34,7 +34,7 @@ that the models above it had passed:
 |---|---|---|
 | the idea: timing and noise of the decision | [`sim/concept`](../../sim/concept/NOTES.md) | the grids need 32 and 36 dB, not the 30 and 34 written down; the 5 x 5 grid needs a settling delay |
 | the circuit: levels, noise, part tolerances | [`sim/circuit`](../../sim/circuit/NOTES.md) | each comparator must be trimmed by itself: the amplifiers' output level differs by 21 mV from board to board |
-| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 51 tests; it stops on 1523 of 2046 planted faults |
+| the whole board: every chip a model, the real gateware | [`gateware/bringup/tb`](../../gateware/bringup/README.md) | the program that will switch the first board on is tried before there is a board: 72 tests; it stops on 1523 of 2046 planted faults |
 | the copper as laid: makers' measured parts on the routed lines | [`sim/aslaid`](../../sim/aslaid) | two receive amplifiers could have howled through the supply they share (section 8); the gain is within 0.8 dB of the makers' own circuits at 5.8 GHz, 2.0 dB at the worst in the band |
 | the field, in 3D | [`sim/field`](../../sim/field), [`sim/launch`](../../sim/launch) | an end launch replaces the through-hole antenna jack, which reflects half the power |
 | heat: the board as a plate, part by part | [`sim/thermal.py`](../../sim/thermal.py) | the fan must blow across the card: the power amplifier stands at a missing corner of the T-shaped board |
@@ -43,7 +43,7 @@ that the models above it had passed:
 
 ![The model, what is made from it, the gates and the release](img/t3_03_pipeline.png)
 
-What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1097 parts and 674 nets, every
+What makes the ladder possible. The circuit is not a drawing; it is a model in Python: 1104 parts and 674 nets, every
 pin with its kind, its supply and its limits. The schematic is drawn from the model by a script and read back
 through KiCad pin by pin. The board is placed and routed by scripts, and its plotted copper is compared with the
 model's nets. The simulated board is the same netlist with a behavioural model in place of each chip, and the real
@@ -375,18 +375,19 @@ it, and the pad's field runs through the whole board to the bottom layer, 1.44 m
 that the field does what the drawing intends: it fills the cut under the pad and stops at the planes' edge, where
 the line takes over.
 
-### 14. At 2 m/s the fan must blow across the card, not along it
+### 14. The fan must blow across the card, not along it
 
 ![The board's temperature with the fan along it and across it, and the power amplifier's lead in four cases](img/t3_06_heat.png)
 
 The last model is a coarse one, and it found the most practical thing. The board is a plate of its real outline, with
-each part's own heat (14 W in all with everything on). Rev C's outline is a T, and the power amplifier stands at one
+each part's own heat (15 W in all with everything on). Rev C's outline is a T, and the power amplifier stands at one
 of its missing corners, with less copper around it than on a rectangle.
 
 Moving air cools a surface best where it first meets it. Further on, a layer of slow, warmed air has built up over the surface and
 shields it. Along the card the air has 213 mm to go, across it 68. So the same fan does more when it blows across. In a room at 25 °C, with
-2 m/s along the card, the amplifier's ground lead reaches 87 °C, and its limit is 85. Across the card it reaches 74, and that way there is
-room for a warmer day: up to 36 °C of air. A stronger fan, 3 m/s, would do along the card as well, but only up to 28 °C of air. The bring-up notes say
+2 m/s along the card, the amplifier's ground lead reaches 91 °C, and its limit is 85. Across the card it reaches 77, and that way there is
+room for a warmer day: up to 33 °C of air. A stronger fan, 3 m/s, does not save the way along the card: 86 °C. (Until a reviewer added up the watts, the model had forgotten one in
+sixteen of them, and 3 m/s along the card passed. Now the sum of all parts is held against what comes in, and the program stops if they differ.) The bring-up notes say
 where the fan goes, and the release gate checks these cases. (The model takes one average cooling for the whole board. It does not know from which end
 the air comes.)
 

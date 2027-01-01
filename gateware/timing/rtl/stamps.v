@@ -1,5 +1,6 @@
 // stamps.v - from pictures to times. Each input's count becomes a time in seconds, ticks of 8 ns and parts of 2^-18 of a tick (0.0305 ps), and waits in a small queue of its own; one after
-// another they go to the common memory, which fills up and then stops, so that what is in it has no gap; `lost` counts what came too fast for the small queue.
+// another they go to the common memory, which fills up and then stops, so that what is in it has no gap; `lost` counts every stamp that came too fast for the small queues
+// (to 65535). `flush` empties the memory and the small queues, and holds them empty for 32 ticks, until what was on its way through the tables has come out: no stamp of an edge from before it comes after it.
 `default_nettype none
 module stamps #(parameter NCH = 4, NC = 112, PER = 4, DEEP = 12, TICKS = 125_000_000) (
     input  wire clk5, clk, input wire [NCH-1:0] in, en, input wire [31:0] sec, input wire [26:0] tick,
@@ -13,6 +14,7 @@ module stamps #(parameter NCH = 4, NC = 112, PER = 4, DEEP = 12, TICKS = 125_000
     always @(posedge clk) begin
         if (tick >= LATE) begin t0 <= tick - LATE; s0 <= sec; end else begin t0 <= tick + TICKS[26:0] - LATE; s0 <= sec - 32'd1; end
     end
+    reg [4:0] hold = 5'd0; reg hush = 1'b0; always @(posedge clk) begin hold <= flush ? 5'd31 : hold - {4'd0, hold != 5'd0}; hush <= flush || hold != 5'd0; end
     wire [NCH-1:0] ne; wire [90:0] word [0:NCH-1]; reg [NCH-1:0] take = {NCH{1'b0}}; wire [31:0] seen_ [0:NCH-1]; wire [7:0] runs_ [0:NCH-1]; wire [NCH-1:0] miss;
     genvar g;
     generate for (g = 0; g < NCH; g = g + 1) begin : ch
@@ -34,6 +36,7 @@ module stamps #(parameter NCH = 4, NC = 112, PER = 4, DEEP = 12, TICKS = 125_000
             if (r2 && !is_full) begin q[wp[3:0]] <= {c2, s2, t2, sub}; wp <= wp + 5'd1; end
             o <= q[rp[3:0]];
             if (take[g]) rp <= rp + 5'd1;
+            if (flush || hush) begin wp <= 5'd0; rp <= 5'd0; end
         end
         assign ne[g] = wp != rp; assign word[g] = {4'd0, o}; assign miss[g] = r2 && is_full;
     end endgenerate
@@ -41,6 +44,8 @@ module stamps #(parameter NCH = 4, NC = 112, PER = 4, DEEP = 12, TICKS = 125_000
     localparam CW = NCH > 8 ? 4 : NCH > 4 ? 3 : NCH > 2 ? 2 : 1;
     reg [CW-1:0] who = {CW{1'b0}}; reg [1:0] st = 2'd0;
     reg [95:0] mem [0:(1<<DEEP)-1]; reg [DEEP:0] wr = {(DEEP+1){1'b0}}, rdp = {(DEEP+1){1'b0}}; reg we = 1'b0; reg [95:0] wd = 96'd0; reg [95:0] mq = 96'd0; integer i;
+    reg [NCH-1:0] miss_q = {NCH{1'b0}}; reg [4:0] nm = 5'd0; reg [4:0] sum; always @* begin sum = 5'd0; for (i = 0; i < NCH; i = i + 1) sum = sum + {4'd0, miss_q[i]}; end
+    wire [16:0] more = {1'b0, lost} + {12'd0, nm};
     assign have = wr - rdp;
     always @(posedge clk) begin
         take <= {NCH{1'b0}}; we <= 1'b0;
@@ -53,8 +58,8 @@ module stamps #(parameter NCH = 4, NC = 112, PER = 4, DEEP = 12, TICKS = 125_000
         if (we && !full) begin mem[wr[DEEP-1:0]] <= wd; wr <= wr + 1'b1; if (have == (1 << DEEP) - 2) full <= 1'b1; end
         mq <= mem[rdp[DEEP-1:0]]; out <= mq;
         if (pop && have != 0) rdp <= rdp + 1'b1;
-        if (|miss) lost <= lost + 16'd1;
-        if (flush) begin wr <= 0; rdp <= 0; full <= 1'b0; lost <= 16'd0; we <= 1'b0; end
+        miss_q <= miss; nm <= sum; lost <= more[16] ? 16'hFFFF : more[15:0];
+        if (flush || hush) begin wr <= 0; rdp <= 0; full <= 1'b0; lost <= 16'd0; we <= 1'b0; miss_q <= {NCH{1'b0}}; nm <= 5'd0; st <= 2'd0; take <= {NCH{1'b0}}; end
         seen <= seen_[look[11+:CW]]; runs <= runs_[look[11+:CW]];
     end
 endmodule

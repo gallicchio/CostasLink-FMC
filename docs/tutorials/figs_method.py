@@ -180,7 +180,7 @@ def t1_02_station():
     yb, h = 42.0, 18.0
     W = fs.BLUE_WASH
     items = [                                             # x, w, title, sub, ours?, time
-        (9.0, 24.0, "this card", "radio in, decide,\ntrigger out", True, "10 to 14 ns"),
+        (9.0, 24.0, "this card", "radio in, decide,\ntrigger out", True, "13 to 14 ns"),
         (43.0, 24.0, "Pockels cell", "driver and crystal\nset the basis", False, "25 to 55 ns"),
         (77.0, 24.0, "photon detector", "click A, click B\nor none", False, "10 to 60 ns"),
         (111.0, 24.0, "this card", "detector in,\nanswer by radio", True, "about 9 ns"),
@@ -206,13 +206,13 @@ def t1_02_station():
     # the least each can take, to one scale
     y0, sc, x = 15.0, 1.45, 9.0                           # units per ns
     fs.text(ax, 9.0, y0 + 9.4, "The least each can take, to scale", size=fs.T_SMALL, weight="bold", ha="left")
-    for name, ns, ours in (("card", 10.0, True), ("Pockels cell", 25.0, False), ("detector", 10.0, False),
+    for name, ns, ours in (("card", 13.0, True), ("Pockels cell", 25.0, False), ("detector", 10.0, False),
                            ("card", 9.0, True), ("2 m of cable, twice", 15.4, False)):
         ax.add_patch(Rectangle((x + 0.25, y0), ns * sc - 0.5, 4.8, fc=fs.BLUE if ours else fs.AXIS, ec="none"))
         if name:
             fs.text(ax, x + ns * sc / 2, y0 - 2.7, name, size=fs.T_MIN, color=fs.INK2)
         x += ns * sc
-    fs.text(ax, x + 2.0, y0 + 2.4, "69 ns: ± 10 m", size=fs.T_BODY, weight="bold", ha="left")
+    fs.text(ax, x + 2.0, y0 + 2.4, "72 ns: ± 11 m", size=fs.T_BODY, weight="bold", ha="left")
     fs.footer(fig, "Estimates: docs/EXPERIMENT_SETUP.md section 1. The cell and the detector are the largest unknowns; "
                    "foam coax is 3.9 ns/m.")
     fs.save(fig, "t1_02_station")
@@ -372,7 +372,7 @@ def t1_05_card():
             size=fs.T_MIN, color=fs.INK2, ha="left", linespacing=1.32)
     # the three times
     fs.legend_row(fig, [(B, "radio in", "box"), (fs.AQUA, "radio out, about 12 ns later", "box"),
-                        (O, "optics: radio in to a trigger 10 to 14 ns, a detector to radio out about 9 ns", "box")],
+                        (O, "optics: radio in to a trigger 13 to 14 ns, a detector to radio out about 9 ns", "box")],
                   y=0.105, size=fs.T_MIN)
     fs.footer(fig, "Estimates: data sheets, Vivado's timing, copper (5 ns, 3 of them the FPGA board's). "
                    "docs/research/LATENCY_ESTIMATE.md", y=0.04)

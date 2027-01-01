@@ -33,9 +33,9 @@ FITTINGS = {"D complete": set(), "D without the tone": TONE, "C": TONE | CLOCK_C
 # what the model has and what the sheets say
 FIXES = {"PMA3-83LN+": ("RF-OUT & DC-IN", 67.0, "60 mA is the 5 V figure; at 5.4 to 5.5 V 60 + 0.016 mA/mV x 450 mV"),
          "ADL5380": ("VCC1", 216.0, "245 mA is with 1.5 kohm from ADJ to VS; ADJ is open here (figure 39, 25 C)")}
-N2V5_LOAD = 7 * 20.0 + 5 * 1.9                                          # seven TLV3801 and five OPA2388 on +-2.5 V
+N2V5_LOAD = 7 * 20.0 + 5 * 3.8                                          # seven TLV3801 and five OPA2388 on +-2.5 V
 # maximum over typical where budget_max.py uses its default of 1.25
-MORE_MAX = {"Si549": 121 / 83.0, "TPS7A9401": 22 / 15.0, "NB7L1008": 242 / 192.0, "LMK1D1204": 72 / 60.0}
+MORE_MAX = {"Si549": 121 / 83.0, "TPS7A9401": 22 / 15.0, "NB7L1008": 269 / 219.0, "LMK1D1204": 72 / 60.0}
 
 # (theta, kind, junction limit, board limit, name): rev C's parts, not in sim/thermal.py's list
 NEW = {
@@ -60,7 +60,7 @@ def current(fixed, off, maximum=False, fan=True):
     c = _build()
     pend = copy.deepcopy(build_model.PENDING_LOADS)
     if fixed:
-        pend["N2V5"] = [("seven TLV3801, five OPA2388", N2V5_LOAD)]
+        pend["N2V5"] = [("seven TLV3801", N2V5_LOAD * 140 / 159), ("five OPA2388", N2V5_LOAD * 19 / 159)]
     if not fan:
         pend.pop("FAN_12V")
     k = budget_max.DEFAULT if maximum else 1.0
@@ -177,7 +177,7 @@ def main():
                                          ("the real outline, corrected currents", True, True, None, set()),
                                          ("the same from a 15 V jack", True, True, 15.0, set()),
                                          ("the same, 12 V, without the tone", True, True, None, TONE)):
-        P, tot, _ = heat(fixed, off, jack)
+        P = heat(fixed, off, jack)[0]
         for v, ta in ((2.0, 25.0), (3.0, 25.0), (2.0, 40.0)):
             T = solve_cut(P, parts, v, ta, mask if cut else np.ones_like(mask))
             J = TH.junctions(T, P, parts)

@@ -9,7 +9,7 @@ REV = "C"          # docs/REVC_PLAN.md; rev B is frozen in mfg/revB-potential-re
 # The design's date: on the silkscreen first, as the revision people can read (Jason, Prompt 54: the year and month
 # matter most, the day need not be exact); the schematic's title blocks take it too. 2026-12-16: the D+2 board,
 # 168 mm, routed and repaired (DESIGN_NOTES.md 19.9; 2026-12-09 before); tools/post_fixups.py dates the silkscreen
-DATE = "2026-12-29"
+DATE = "2026-12-31"
 # The two antenna jacks (J1300, J1350: Amphenol RF 132322, LCSC C42394535) are bought and soldered by hand: they stay
 # out of the BOM and the placement list, and the release writes JACKS_BY_HAND.txt. Set so on 2026-12-24, when JLCPCB had
 # one left (337 the day before). False puts them back into the order.

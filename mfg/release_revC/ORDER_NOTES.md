@@ -21,12 +21,13 @@ What the order page asks, and what this board needs:
 |---|---|---|
 | layers | 8 | `gen/stack.py`: F / GND / signals / GND / supplies / signals / GND / B |
 | dimensions | 213 x 68.5 mm (rev B: 168 x 68.5) | the Gerbers' outline |
-| thickness | 1.6 mm; the PCB remark asks for 1.45 to 1.70 mm finished at the right edge | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`) |
+| thickness | 1.6 mm; the PCB remark asks for 1.45 to 1.70 mm finished at the right edge | the FMC standard's module thickness; the end-launch SMAs' slot (Amphenol 132322) is 1.73 mm by its drawing, +-0.20 mm, and JLCPCB's +-10 % reaches 1.76 (`gen/launch_geom.py`). Within its tolerance a jack could be too narrow for the thickest board: each is measured and tried on dry (`JACKS_BY_HAND.txt`) |
 | impedance control | yes, stack-up **JLC08161H-7628** (the lines and their targets: `docs/DESIGN_NOTES.md` and `gen/stack.py`; JLCPCB's form asks only for the stack) | every line width was solved on this stack (`sim/pair_xsec.py`, `sim/xsec.py`); a different stack moves every 50 ohm line and every pair; `docs/TO_FETCH.md` item 16: compare JLCPCB's stack-up dialog with `docs/research/JLC_8LAYER_STACK.md` |
 | material | FR-4, TG155 or better | the PA's and the regulators' heat |
 | outer / inner copper | 1 oz / 0.5 oz | the stack-up's own; the rails' resistance and the lines' widths assume it |
 | via covering | **Epoxy filled and capped** | vias stand in pads (`tools/via_in_pad.py` counts them): an open via in a pad draws its solder away (`docs/TO_FETCH.md` item 17: that it is still free on 8 layers) |
-| minimum via | 0.25 mm hole, 0.45 mm pad | `gen/project.py` |
+| minimum via | 0.25 mm hole, 0.45 mm pad; one via of 0.4 mm in 0.6, at the DC jack's eFuse | `gen/project.py`, `tools/revc_astra_round.py` |
+| holes that stay open | every hole and slot of a part. The DC jack J350 has three slots of 0.9 x 3.2 mm, the narrowest | filling is for vias; the PCB remark says so |
 | minimum track and space | 0.10 mm and 0.09 mm | `gen/project.py` (JLCPCB's multilayer limit is 0.09) |
 | surface finish | ENIG | the QFNs' and the FMC connector's flat pads |
 | solder mask | green (any) | none of the board's figures depends on the colour |
@@ -38,8 +39,8 @@ What the order page asks, and what this board needs:
 
 | option | set to | why |
 |---|---|---|
-| assembly side | both sides | 521 of the 1088 parts JLCPCB places are on the back, the FMC connector among them |
-| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries 521 parts |
+| assembly side | both sides | 526 of the 1095 parts JLCPCB places are on the back, the FMC connector among them |
+| fiducials | the board's own three on each side: top at 3, 3; 3, 65.5; 156, 27 mm from its top-left corner (as seen from the top); back at 3, 3; 3, 65.5; 159.5, 12 (`gen/floorplan.py` FIDUCIALS_B, moved 48 mm by `bx()` when the board grew; these notes said 111.5 until 2026-12-16: design review round 1, Kimi K3.1 Pro's E5-1) | the back carries 526 parts |
 | panel and edge rails | added by JLCPCB, **on the two long edges only, held by tabs, no V-cut** | the outline is a T, 213 x 68.5 mm: a tongue, 45 mm long, stands out of the right short edge at y 13.5 to 55. The pads of the five end-launch jacks reach the edges at x 168 (J1300, J1350) and x 213 (J1615, J1616, J1617). Copper stands 0.30 mm in from the long edges on all eight layers, and [JLCPCB asks 0.4 mm](https://jlcpcb.com/blog/v-cut-panelization-standards) between copper and the middle of a V-cut |
 | stencil | 0.12 mm, or 0.15 mm if offered for the FMC connector | Samtec asks for a 0.15 mm stencil for the connector; the 0.5 mm QFNs prefer 0.12 (`docs/TO_FETCH.md` item 10: ask JLCPCB). The form's "Special stencil" stays at No: it means a stencil shipped to the buyer. The form has no line for the thickness, and the 200 characters of the assembly remark are full: JLCPCB chooses it |
 | reflow | nitrogen, if offered | Samtec "strongly recommends" it for the connector (`docs/TO_FETCH.md` item 10) |
@@ -70,7 +71,8 @@ To buy with the order, for each module (`docs/BRINGUP.md` section 2):
 
 | from | parts | state |
 |---|---|---|
-| **pre-order** | 3 ADL5380ACPZ-R7, 3 of 549BACB001937ACG | **not certain yet:** JLCPCB confirms price and delivery within 48 hours, by about January 1, and refunds what it cannot buy |
+| **pre-order** | 3 of 549BACB001937ACG | **JLCPCB can get it, and asked Jason on 2026-12-31 whether to go on:** 19 working days, to about January 28, and a tariff on top if the parts prove to be made in the USA; the price would then be agreed anew |
+| **pre-order** | 3 ADL5380ACPZ-R7 | **not certain yet** (2026-12-31); what JLCPCB cannot buy it refunds |
 | JLCPCB's shelf | 32 TLV3801DSGR, 6 MC100EP52DG, 5 HHM1907B1, 23 YC124-FR-0768RL, 3 each of LMK1D1204RGTR, LTC5510IUF#TRPBF, NB7L1008MNTXG, CDCLVD1204RGTR | in the library as soon as they are paid |
 
 1. **Still to buy: twelve Amphenol RF 132322** from Digi-Key, the jacks that are soldered by hand (2. below).
@@ -98,7 +100,7 @@ Stock below: JLCPCB on 2026-12-29 at 13:16, Digi-Key's page for the ADL5380 the 
 | C899920 | NB7L1008MNTXG | U1670 | 2 | **3** | 33 | $10.72 | $32.17 |
 | C485561 | CDCLVD1204RGTR: 59 free on the 29th, 51 on the 30th | U640 | 2 | **3** | 51 | $3.87 | $11.60 |
 
-Together about $420 (JLCPCB's at the prices of 2026-12-29 and 30; its catalogue has the ADL5380 at $23.33 and the oscillator at $56.23, which would make it about $500). The third piece of a chip is a spare of our choice; JLCPCB asks for none. *Why the comparators now, with 996 free:* only 35 were free from December 24 to 28, and nothing else fits. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. SMF20A (C41411782, 37 free for 2) is bought with the order: other makers have it by the thousand.
+Together about $420 (JLCPCB's at the prices of 2026-12-29 and 30; its catalogue has the ADL5380 at $23.33 and the oscillator at $56.23, which would make it about $500). The third piece of a chip is a spare of our choice; JLCPCB asks for none. *Why the comparators now, with 996 free:* only 35 were free from December 24 to 28, and nothing else fits. *Why 5 baluns for 2 places:* JLCPCB counts 2 more as lost on the feeder and loads no fewer than 5. The resistor arrays likewise: 8, 6 lost, 20 at the least. SMF20A (D351: C353298 since 2026-12-31, the one that the sister boards take; C41411782 before, 37 free for 2) is bought with the order.
 
 **2. From Digi-Key: twelve Amphenol RF 132322** (ACX1652-ND), the jacks that are soldered by hand: ten for two boards and two spare. 2,918 in stock on 2026-12-24; ten cost $89.18, singles $10.49.
 

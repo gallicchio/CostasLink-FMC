@@ -258,8 +258,9 @@ def telemetry(x0, y0):
     J(xm, ai[1])
     tag(xm, mx[1], "TEL_MUX", size=0.8)
     rp = xy(u, "REFP")
-    n = (rp[0] + 6 * G, rp[1])
-    W(rp, n)
+    n = (rp[0] + 10 * G, rp[1])
+    W(rp, (rp[0] + 5 * G, rp[1]), n)
+    down("C1245", rp[0] + 5 * G, rp[1], drop=0.0)
     down("C1242", n[0], n[1], drop=0.0)
     e = ser("R1260", n[0], n[1], lead=G, text="above")
     W(e, (e[0] + G, e[1]), (e[0] + G, e[1] - G))
@@ -268,7 +269,7 @@ def telemetry(x0, y0):
     for pin in ("CS", "SCLK", "SDI", "SDO"):
         out(xy(u, pin), netof("U1220", pin), shape="output" if pin == "SDO" else "input")
     out(xy(u, "GPIO0"), "FAN_EN")
-    decouple(u, ["21", "32"], ["C1240"], side=-1, first=8 * G)
+    decouple(u, ["21", "32"], ["C1240", "C1244"], side=-1, first=8 * G)
     decouple(u, ["28"], ["C1241"], side=+1)
     grounds(u, ["1", "22", "27", "33"])
     finish(u)
@@ -325,13 +326,13 @@ def fan(x0, y0):
     finish(e)
     finish(j)
     x1, x2, x3 = x0 + 204.47, x0 + 311.15, x0 + 424.18
-    note(x1, y0 + 19.05, "TPS259470A, an electronic fuse. 6.65 kohm sets its limit: 0.5 A. A 60 to 80 mm fan draws 0.05 to 0.15 A, twice that when it starts.\n"
+    note(x1, y0 + 19.05, "TPS259470A, an electronic fuse. 6.49 kohm sets its limit: 0.5 A. A 60 to 80 mm fan draws 0.05 to 0.15 A, twice that when it starts.\n"
          "- C1400: how fast the output rises. C1401: how long more may flow before the limit takes hold.", cols=56)
     note(x1, y0 + 53.34, "J1400, a plain row of four pins: 1 ground, 2 +12 V, 3 speed pulses (for a probe; nothing reads them), 4 speed control, open: full speed. A plug of three pins fits 1 to 3.", cols=56)
     why(x2, y0 + 19.05, "WHY IT RUNS WHEN NOBODY HAS ASKED\nFAN_EN is a pin of the telemetry ADC, an input until software makes it an output, and 100 kohm pull it up. So a card whose FPGA is empty or has hung "
         "is still cooled.", cols=56)
     why(x2, y0 + 53.34, "WHY A DIODE AT THE OUTPUT\nA fan and its cable are a coil. When the fuse opens, the current wants to go on and would pull the output below ground; the diode lets it flow.", cols=56)
-    why(x3, y0 + 19.05, "WHY A FAN AT ALL\nWith everything on, the card turns some 14 W into heat (computed). It wants air at 2 m/s across it.", cols=52)
+    why(x3, y0 + 19.05, "WHY A FAN AT ALL\nWith everything on, the card turns some 15 W into heat (computed). It wants air at 2 m/s across it, not along it.", cols=52)
     warn(x3, y0 + 45.72, "12 V, NOT MORE\nWith a supply in the DC jack the fan gets that supply's voltage; most 12 V fans take 13.8 V.", cols=52)
 
 

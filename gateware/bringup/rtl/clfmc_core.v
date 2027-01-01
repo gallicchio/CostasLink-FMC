@@ -1,17 +1,19 @@
 // clfmc_core.v - the registers and engines a host needs to bring one CostasLink-FMC module up. Plain Verilog, no vendor parts: the carrier's top has those.
 //
-// What keeps the module silent: tx_enable leaves this chip high only while the program asks for it AND feeds the watchdog. When the watchdog runs out the request
-// is forgotten and has to be made again, the output pulses stop, and a flag stays up until it is cleared. On the board a low TX_ENABLE holds the modulator and all
-// six output drivers off (TX_INH). The power amplifier's supply is not on this line: it is the expander's PA_EN.
+// What keeps the module silent: tx_enable leaves this chip high only while the program asks for it AND feeds the watchdog. When the watchdog runs out, this request and the two
+// beside it are forgotten and have to be made again: the modulator goes off first, a clock later the T/R switch goes to receive (TX_ON) and the calibration tone's switch opens
+// (CAL_ON). The output pulses stop, and a flag stays up until it is cleared. On the board a low TX_ENABLE holds the modulator off. **Not on these lines:** the power
+// amplifier's supply (PA_EN) and the 12 V of the mast feeds hang on expanders behind I2C. sw/clfmc_io.c switches them off; a carrier that stands still does not.
 //
 // Registers, 32 bits, byte addresses:
 //   000 r   "CLFM"                                   004 r   version
 //   008 rw  scratch                                  00C r   status: 0 spi busy, 1 tx_enable as it leaves, 2 the watchdog ran out (sticky), 3 watchdog alive,
 //                                                            4 capture done, 5 level window done, 6 loop on, 7 pulses running
 //   010 rw  watchdog, ms from now (20000 at most); reads what is left
-//   014 rw  control: 0 ask for TX_ENABLE, 1 the pin loop_hold (rev B: LOOP_HOLD; rev C: TX_ON), 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged,
+//   014 rw  control: 0 ask for TX_ENABLE, 1 ask for the pin loop_hold (rev C: TX_ON), 2 clear the watchdog's flag (acts once), 3 ADC's edges exchanged,
 //                                                            4 CAL_ON, the calibration tone's switch, 5 the card is a rev C: only then are CAL_ON and the station oscillator's bus driven
-//                                                            (on a rev B card a comparator drives those pins, so the program sets 5 after it has read the revision)
+//                                                            (on a rev B card a comparator drives those pins, so the program sets 5 after it has read the revision). The gateware looks
+//                                                            itself too: 5 holds, and reads back 1, only once the strap has stood high for a millisecond (card_rev.v)
 //   018 rw  I2C lines pulled low: 0 SCL, 1 SDA, 2 and 3 the station oscillator's SCL and SDA      01C r   the four lines as they are. While nobody pulls, 2 is the strap: 1 on a rev C
 //   020 rw  SPI frame bits 31..0    024 rw 63..32    028 rw 79..64
 //   02C rw  SPI: 6..0 bits, 8 part takes the clock's fall, 9 strobe over the frame (else pulsed after it), 22..16 bits read on the data line, 31..24 half period
@@ -23,6 +25,7 @@
 //   070 rw  transmit pattern: 3..0 TXI, 7..4 TXQ, 11..8 and 15..12 the second pattern, 16 alternate between the two
 //   074 rw  cycles of clk each pattern stands (alternating)
 //   080 rw  output pulses: width, cycles of clk (1 ms at most)         084 rw  period            088 rw  how many (0: none)      08C w  start on these outputs (5..0)
+//           While a train runs all four stand as they are, so that no write can lengthen a pulse; only 0 written to 08C stops it
 //   090 rw  capture: each entry the mean of 2^n samples, n = 0 to 9      094 w   start        098 r   next entry: I 31..16, Q 15..0, full scale +-32768; moves on
 //   09C w   back to the first entry;  r  entries in the buffer
 //   0A0 rw  loop: 0 on, 1 hold                       0A4 rw  proportional gain                   0A8 rw  integral gain            0AC rw  code to start from (loads the integrator)
@@ -54,7 +57,7 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     input  wire        ref_clk, adc_dco,
     input  wire [7:0]  adc_r, adc_f         // the ADC's bus as taken on DCO's rise and on its fall, both in adc_dco's domain
 );
-    localparam [31:0] VERSION = 32'h2026_1226;
+    localparam [31:0] VERSION = 32'h2026_1231;
     // ---- the watchdog and what hangs on it
     reg [31:0] ms_cnt = 32'd0; reg ms_tick = 1'b0;
     always @(posedge clk) begin
@@ -62,24 +65,28 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
         ms_cnt <= (ms_cnt == MS - 1) ? 32'd0 : ms_cnt + 32'd1;
     end
     reg [14:0] dog = 15'd0; reg bitten = 1'b0;
-    reg want_tx = 1'b0, hold = 1'b0, swap = 1'b0, cal = 1'b0, card_c = 1'b0; reg [1:0] st_pull = 2'b00;
-    wire alive = (dog != 15'd0);
+    reg want_tx = 1'b0, hold = 1'b0, swap = 1'b0, cal = 1'b0, ask_c = 1'b0; reg [1:0] st_pull = 2'b00;
+    wire card_c;
+    wire alive = dog != 15'd0;
     reg  tx_q = 1'b0;
     always @(posedge clk) tx_q <= rstn & want_tx & alive;
     assign tx_enable = tx_q, loop_hold = hold;
     assign cal_oe = card_c, cal_on = card_c & cal, st_low = card_c ? st_pull : 2'b00;
     wire w = wr_en;
+    card_rev #(.SETTLE($clog2(MS))) u_rev (.clk(clk), .rst(!rstn), .g3(st_in[0]), .again(!ask_c), .key(ask_c ? "C" : 8'h00), .seen(), .high(), .ok_b(), .ok_c(card_c));      // asked for again, it looks again; the bus is at rest then
     wire [15:0] wa = wr_addr;
+    reg gone = 1'b0;                                // the modulator is off since a clock, for want of the watchdog
     always @(posedge clk) begin
         if (w && wa == 16'h010) dog <= wr_data > 32'd20000 ? 15'd20000 : wr_data[14:0];
         else if (ms_tick && alive) dog <= dog - 15'd1;
         if (w && wa == 16'h014) begin
-            want_tx <= wr_data[0] & alive;          // asked for without a fed watchdog, it is not remembered either
-            hold <= wr_data[1]; swap <= wr_data[3]; cal <= wr_data[4]; card_c <= wr_data[5];
+            want_tx <= wr_data[0] & alive; hold <= wr_data[1] & alive; cal <= wr_data[4] & alive;          // asked for without a fed watchdog, they are not remembered either
+            swap <= wr_data[3]; ask_c <= wr_data[5];
             if (wr_data[2]) bitten <= 1'b0;
         end
-        if (want_tx && !alive) begin want_tx <= 1'b0; bitten <= 1'b1; end
-        if (!rstn) begin dog <= 15'd0; want_tx <= 1'b0; hold <= 1'b0; bitten <= 1'b0; swap <= 1'b0; cal <= 1'b0; card_c <= 1'b0; end
+        gone <= !alive;
+        if (!alive && (want_tx || hold || cal)) begin want_tx <= 1'b0; bitten <= 1'b1; if (gone) begin hold <= 1'b0; cal <= 1'b0; end end
+        if (!rstn) begin dog <= 15'd0; want_tx <= 1'b0; hold <= 1'b0; bitten <= 1'b0; swap <= 1'b0; cal <= 1'b0; ask_c <= 1'b0; end
     end
     // ---- the serial bus: the program's frames, or the loop's
     reg [79:0] sd = 80'd0; reg [31:0] scfg = 32'd0; reg sgo = 1'b0; reg [31:0] frames = 32'd0;
@@ -147,13 +154,14 @@ module clfmc_core #(parameter CLK_KHZ = 100000, MS = CLK_KHZ, GATE_LOG2 = 20, CA
     end endgenerate
     // ---- the outputs' pulses, only while the transmitter is allowed
     reg [31:0] pwid = 32'd100, pper = 32'd1000, pnum = 32'd1, pcnt = 32'd0, pleft = 32'd0; reg [5:0] pmask = 6'd0, pout = 6'd0;
-    assign out = pout;
+    assign out = pout; wire rest = pleft == 32'd0;
     always @(posedge clk) begin
-        if (w && wa == 16'h080) pwid <= wr_data > MS ? MS : wr_data;
-        if (w && wa == 16'h084) pper <= wr_data;
-        if (w && wa == 16'h088) pnum <= wr_data;
-        if (w && wa == 16'h08C) begin pmask <= wr_data[5:0]; pleft <= pnum; pcnt <= 32'd0; end
-        else if (pleft != 32'd0) begin
+        if (w && rest && wa == 16'h080) pwid <= wr_data > MS ? MS : wr_data;
+        if (w && rest && wa == 16'h084) pper <= wr_data;
+        if (w && rest && wa == 16'h088) pnum <= wr_data;
+        if (w && wa == 16'h08C && rest) begin pmask <= wr_data[5:0]; pleft <= pnum; pcnt <= 32'd0; end
+        else if (w && wa == 16'h08C && wr_data[5:0] == 6'd0) pleft <= 32'd0;
+        else if (!rest) begin
             if (pcnt + 32'd1 >= pper && pcnt >= pwid) begin pcnt <= 32'd0; pleft <= pleft - 32'd1; end else pcnt <= pcnt + 32'd1;
         end
         pout <= (pleft != 32'd0 && pcnt < pwid && tx_q) ? pmask : 6'd0;

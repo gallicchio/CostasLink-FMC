@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../CostasLink-FMC.kicad_sch")
-		(date "2026-12-29T13:07:01")
+		(date "2026-12-31T23:23:46")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "CostasLink-FMC: one low-latency radio link on an FMC card")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "CostasLink-FMC.kicad_sch")
 				(comment
 					(number "1")
@@ -60,7 +60,7 @@
 				(title "CostasLink-FMC: the receiver: antenna to comparators")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "rx.kicad_sch")
 				(comment
 					(number "1")
@@ -108,7 +108,7 @@
 				(title "CostasLink-FMC: the FMC connector and the identity EEPROM")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "fmc.kicad_sch")
 				(comment
 					(number "1")
@@ -156,7 +156,7 @@
 				(title "CostasLink-FMC: the transmitter: FPGA to antenna")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "tx.kicad_sch")
 				(comment
 					(number "1")
@@ -204,7 +204,7 @@
 				(title "CostasLink-FMC: references, the VCXO's loops")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "clocks.kicad_sch")
 				(comment
 					(number "1")
@@ -252,7 +252,7 @@
 				(title "CostasLink-FMC: reference choice, T/R switch, tone, watches")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "radio.kicad_sch")
 				(comment
 					(number "1")
@@ -300,7 +300,7 @@
 				(title "CostasLink-FMC: the station clock")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "station.kicad_sch")
 				(comment
 					(number "1")
@@ -348,7 +348,7 @@
 				(title "CostasLink-FMC: the fast ADC")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "adc.kicad_sch")
 				(comment
 					(number "1")
@@ -396,7 +396,7 @@
 				(title "CostasLink-FMC: the threshold and trim DACs")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "dac.kicad_sch")
 				(comment
 					(number "1")
@@ -444,7 +444,7 @@
 				(title "CostasLink-FMC: the single-threshold inputs")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "inputs.kicad_sch")
 				(comment
 					(number "1")
@@ -492,7 +492,7 @@
 				(title "CostasLink-FMC: the single-ended outputs")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "outputs.kicad_sch")
 				(comment
 					(number "1")
@@ -540,7 +540,7 @@
 				(title "CostasLink-FMC: expanders, telemetry, LEDs, fan")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "hk.kicad_sch")
 				(comment
 					(number "1")
@@ -588,7 +588,7 @@
 				(title "CostasLink-FMC: the FPGA's slow lines into the module")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "io.kicad_sch")
 				(comment
 					(number "1")
@@ -636,7 +636,7 @@
 				(title "CostasLink-FMC: power: every rail from the 12 V bus")
 				(company "Jason Gallicchio with Claude")
 				(rev "C")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "power.kicad_sch")
 				(comment
 					(number "1")
@@ -1095,7 +1095,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "6d45358f-5d8b-0c30-4a16-99a0e68cc3c1")
+			(tstamps "76ba8e1f-2fda-7c2a-02a2-1d796fa3030a")
 			(units
 				(unit
 					(name "A")
@@ -1149,7 +1149,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "e0491aaf-3e75-c67b-acef-328d0390652a")
+			(tstamps "4db39689-4b67-d843-419a-fc89ce641aa3")
 			(units
 				(unit
 					(name "A")
@@ -1203,7 +1203,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "b0caa9f6-f398-8714-b813-c283aeece7db")
+			(tstamps "ce51b0ea-700f-ffae-27f8-037d0cb7b753")
 			(units
 				(unit
 					(name "A")
@@ -1257,7 +1257,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "72cb872e-30ee-95bf-ded2-56315eba4d51")
+			(tstamps "94daf5bf-9a5c-175c-1bbf-2eff941f3a29")
 			(units
 				(unit
 					(name "A")
@@ -1311,7 +1311,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "d7e9f3a3-75f3-a235-3ccc-2313099bbbd8")
+			(tstamps "3bd7279e-8a19-95a2-aea2-b57ab3f39804")
 			(units
 				(unit
 					(name "A")
@@ -1365,7 +1365,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "feaa7a85-e3e0-48bb-13d1-fee45ceb7fd4")
+			(tstamps "209964b6-9104-b16f-4745-2cf75a3126e0")
 			(units
 				(unit
 					(name "A")
@@ -1419,7 +1419,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "991f4c8f-0cd1-7a86-fded-75d2cdd563a3")
+			(tstamps "c5fc429c-3917-4cb8-18e8-07f60bf8a4bd")
 			(units
 				(unit
 					(name "A")
@@ -1473,7 +1473,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "e355bc47-276c-ada2-70c9-b0b6746d8cdc")
+			(tstamps "63aabc41-e1d0-ea3f-7cf0-889b11508949")
 			(units
 				(unit
 					(name "A")
@@ -1527,7 +1527,115 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "0966665d-fd7d-4b17-abff-33e7746f8903")
+			(tstamps "c99f58b4-a19d-dd6e-30bd-e62c361aeab8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C517")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "the receiver: antenna to comparators")
+			)
+			(property
+				(name "Sheetfile")
+				(value "rx.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/the receiver: antenna to comparators/")
+				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
+			)
+			(tstamps "3ee944cf-0a02-82ab-c1ab-eb1da250afea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C518")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "the receiver: antenna to comparators")
+			)
+			(property
+				(name "Sheetfile")
+				(value "rx.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/the receiver: antenna to comparators/")
+				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
+			)
+			(tstamps "1d6891a9-8a92-064a-8df8-ca96ea208853")
 			(units
 				(unit
 					(name "A")
@@ -2931,7 +3039,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "acea09bd-0e75-db62-7047-60c00f8ea505")
+			(tstamps "a46e1715-d290-ef56-1454-0654a28bc5ff")
 			(units
 				(unit
 					(name "A")
@@ -2985,7 +3093,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "cf7fa077-d399-b1a1-ef23-a2409aefa5dd")
+			(tstamps "6d27dea2-6a21-aca9-4af3-d2b570cc61fb")
 			(units
 				(unit
 					(name "A")
@@ -3042,7 +3150,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "0e9aec9e-bb1f-97a7-9f8b-64309a53dec7")
+			(tstamps "30817c81-eaac-700f-ea0e-0851fbd6cc79")
 			(units
 				(unit
 					(name "A")
@@ -3096,7 +3204,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "889ef743-acf3-6739-a9cc-1d6bc97e2a1b")
+			(tstamps "3dd4767f-ffff-0148-3956-d745b622fd77")
 			(units
 				(unit
 					(name "A")
@@ -3150,7 +3258,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "6a661f91-6e4e-872b-28cc-ef039a704757")
+			(tstamps "7ec9151c-5dd7-9907-17ca-3bbdd347cf2f")
 			(units
 				(unit
 					(name "A")
@@ -3204,7 +3312,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "9a51b32a-c1c1-40c1-b378-07674a4ef4bc")
+			(tstamps "f9b2fc1b-6091-ae8f-59c3-bc6997236867")
 			(units
 				(unit
 					(name "A")
@@ -3258,7 +3366,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "2bdc62e8-47df-2672-da02-46189700172c")
+			(tstamps "661c6cd3-bfa6-068b-00c7-99f999887e7a")
 			(units
 				(unit
 					(name "A")
@@ -3312,7 +3420,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "b64006d4-4ea0-8361-8634-ad3e682645ef")
+			(tstamps "9097a0dc-641e-9024-ea0c-afd746b86450")
 			(units
 				(unit
 					(name "A")
@@ -3369,7 +3477,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "269541a7-a060-2248-8c68-7d5ba1eafdaa")
+			(tstamps "5b40ffe9-a48a-f9fd-0c81-1e3b3d3acadf")
 			(units
 				(unit
 					(name "A")
@@ -3423,7 +3531,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "86800515-be94-eddb-e253-edc5948e5510")
+			(tstamps "75619ab8-4164-0dc6-f39a-828c5bc6b942")
 			(units
 				(unit
 					(name "A")
@@ -3477,7 +3585,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "438fe555-0e73-8ecf-5dd8-7a661a3ea82b")
+			(tstamps "c3e6d347-970a-47ac-9b19-09890fe8f36c")
 			(units
 				(unit
 					(name "A")
@@ -3531,7 +3639,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5d879206-91f7-ff01-deb3-5c32ce54d084")
+			(tstamps "312a7f9a-8c97-a201-5def-93385475f961")
 			(units
 				(unit
 					(name "A")
@@ -3585,7 +3693,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "29bef734-5874-227c-9c13-8b557e324a28")
+			(tstamps "9184834e-2a90-9707-a741-0922fda92abf")
 			(units
 				(unit
 					(name "A")
@@ -3639,7 +3747,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "475b83f5-53f6-9246-7859-6f9450566a41")
+			(tstamps "d86f9336-88f2-1050-2dc1-924b1967b239")
 			(units
 				(unit
 					(name "A")
@@ -3693,7 +3801,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "6acc23c4-3b38-4006-0464-ea251ce95937")
+			(tstamps "288b8b40-1b2b-2a8b-c78b-ce309f0218fe")
 			(units
 				(unit
 					(name "A")
@@ -3747,7 +3855,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "c59a7af5-bf0a-7f46-f206-c09f5a4ab570")
+			(tstamps "8d08970c-cc2f-68e4-25ee-e98bb11dd7ec")
 			(units
 				(unit
 					(name "A")
@@ -3801,7 +3909,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "e65b8b62-df0d-1cf8-5ccc-dd179c2c4360")
+			(tstamps "e9cc6f3f-9871-a1aa-d0e0-4ef4a2536395")
 			(units
 				(unit
 					(name "A")
@@ -3855,7 +3963,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "fdef3a3a-3574-e8aa-9f31-93a3855275bb")
+			(tstamps "e966485e-c326-3c05-6554-4c735e59c514")
 			(units
 				(unit
 					(name "A")
@@ -3909,7 +4017,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "ba47a6cf-de14-f86d-c256-19a22d20712d")
+			(tstamps "e9c3cd73-8497-cb52-b039-e023706f4e5a")
 			(units
 				(unit
 					(name "A")
@@ -3963,7 +4071,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "47a45383-b1af-d179-69ee-20c4ec3c2a84")
+			(tstamps "a5518436-8d54-886f-c51e-076e03b7fb2b")
 			(units
 				(unit
 					(name "A")
@@ -4017,7 +4125,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "576a3b0e-5b20-eed3-821b-6959c98de0be")
+			(tstamps "293e851f-d832-c384-8580-faa4b094ded4")
 			(units
 				(unit
 					(name "A")
@@ -4071,7 +4179,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "187fb6b3-64b4-d461-b3a8-6781988e8359")
+			(tstamps "d641375d-1255-2a5a-d834-efc369f0cec5")
 			(units
 				(unit
 					(name "A")
@@ -4125,7 +4233,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "16b9a098-0d89-3a98-7489-e0d983a4ab90")
+			(tstamps "b52ee48a-abae-1f9c-98a2-0bff95e87c33")
 			(units
 				(unit
 					(name "A")
@@ -4179,7 +4287,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5123f0db-1cd7-1200-e44c-dd39d6f4daae")
+			(tstamps "4478706d-5e69-739c-8093-ded2caa92360")
 			(units
 				(unit
 					(name "A")
@@ -4233,7 +4341,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5e06aa74-bc0b-a8b3-1755-58b33fef3c9c")
+			(tstamps "2b1fb62f-c17d-23f7-b1db-d9fb6d4068b0")
 			(units
 				(unit
 					(name "A")
@@ -4287,7 +4395,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "18a6f190-f2c9-b2a0-aafc-f4746408d1b4")
+			(tstamps "8dbf2eec-223a-9028-e1c0-41add6acb88c")
 			(units
 				(unit
 					(name "A")
@@ -4341,7 +4449,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "3a1f2a09-24e5-fac1-a257-5d3e49150cdb")
+			(tstamps "dfb773df-9799-10a0-e96b-76f9ac04f62a")
 			(units
 				(unit
 					(name "A")
@@ -4395,7 +4503,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "385ef124-3808-fef8-9892-75dab71f245e")
+			(tstamps "3fe92938-7ddc-c64a-171e-8edef8de41b6")
 			(units
 				(unit
 					(name "A")
@@ -4449,7 +4557,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "e5b0acec-147a-48be-2407-717f078e1b8f")
+			(tstamps "50c76391-61b8-c945-c4dd-a705315f5282")
 			(units
 				(unit
 					(name "A")
@@ -4503,7 +4611,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "52579dd1-e7eb-cdb1-1a7e-cca67faf2113")
+			(tstamps "72703596-0e36-f83d-a646-f486ac017078")
 			(units
 				(unit
 					(name "A")
@@ -4557,7 +4665,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "b59e35c1-23db-0fcb-609f-3d60a35d0c26")
+			(tstamps "6a6df777-d2f0-c114-09dd-36ac903883e4")
 			(units
 				(unit
 					(name "A")
@@ -4935,7 +5043,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "17aef54c-2828-18b0-7a34-be8f52f61a5e")
+			(tstamps "97f957cc-22d5-21ca-76e4-dde2ab9d0e6e")
 			(units
 				(unit
 					(name "A")
@@ -5049,7 +5157,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "81e8d9fd-be3c-87e7-4ae1-6288d78012ab")
+			(tstamps "0bc34669-10a6-f479-6194-c53d1c49ef35")
 			(units
 				(unit
 					(name "A")
@@ -5163,7 +5271,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "ce666fee-de05-f66e-1c2a-79fa361e762b")
+			(tstamps "77b40e53-2ea8-d790-e93e-ccb1ce6bbcef")
 			(units
 				(unit
 					(name "A")
@@ -5217,7 +5325,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "6ebaaada-2e89-67e0-47ea-88a04dfc2469")
+			(tstamps "683a3cb7-fe2a-0d8a-cef4-eaf985965d54")
 			(units
 				(unit
 					(name "A")
@@ -5703,7 +5811,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "100fe129-5ebf-1230-8829-98ad56863440")
+			(tstamps "632408fd-54d4-7b5c-8d92-76439bda1537")
 			(units
 				(unit
 					(name "A")
@@ -5757,7 +5865,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "8d4356b5-53bc-370d-1b5d-2efd7776fc12")
+			(tstamps "1b9b78f0-3a14-023e-e86e-4e1b2e21374a")
 			(units
 				(unit
 					(name "A")
@@ -5811,7 +5919,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "ab8d73d3-ae6b-ce9e-ab99-c50c5544c610")
+			(tstamps "a1423e09-f5a9-1063-c59e-69c5ce1ac4e4")
 			(units
 				(unit
 					(name "A")
@@ -6351,7 +6459,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "4eceac8e-e79e-3db4-eab4-0ca4dd9d51ec")
+			(tstamps "a4c9c2a0-4154-c534-1b95-246ebda46fd5")
 			(units
 				(unit
 					(name "A")
@@ -6405,7 +6513,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "87c75146-3b1c-820c-62ed-7cc7e3af7657")
+			(tstamps "b52a37ff-0bcb-68a6-86ac-8e3a2bef0ff7")
 			(units
 				(unit
 					(name "A")
@@ -6459,7 +6567,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "e835618f-f40d-7591-f91e-783b91d2711e")
+			(tstamps "627e9fcb-9a16-be59-efd6-af7aa1850a5d")
 			(units
 				(unit
 					(name "A")
@@ -6513,7 +6621,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5c306cde-0326-3695-58c1-a7153d1efabf")
+			(tstamps "2c8c7355-30e2-ba27-73f3-85117568e1d7")
 			(units
 				(unit
 					(name "A")
@@ -6567,7 +6675,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "c962ac79-85e7-7c1a-7c02-157b719c8da4")
+			(tstamps "a4b8d907-07c8-ea2e-7b2c-1533c7905b52")
 			(units
 				(unit
 					(name "A")
@@ -6621,7 +6729,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "023eecb6-bcee-d547-af4a-a07544105c75")
+			(tstamps "c434d98d-cfbb-e28a-a0b5-7d6ec803769d")
 			(units
 				(unit
 					(name "A")
@@ -6675,7 +6783,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "3de95c4e-1cd1-f1ed-089e-20c4100c28f5")
+			(tstamps "773843f0-7a7a-d85d-b4b0-013de2def4ba")
 			(units
 				(unit
 					(name "A")
@@ -6837,7 +6945,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "4ee8cdb1-aa10-7ef9-e0ea-bf624fec63a7")
+			(tstamps "d3e9dbec-3431-99a5-9225-b810dd09f922")
 			(units
 				(unit
 					(name "A")
@@ -6891,7 +6999,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "9658a36c-7e7f-0d9b-a153-545093a67d1a")
+			(tstamps "9b1fd85c-0a3c-7c48-d3c0-e9668cd4ea22")
 			(units
 				(unit
 					(name "A")
@@ -6945,7 +7053,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "67a670d6-ac19-96ef-6eb1-6b2806a0c165")
+			(tstamps "c564c4a0-fc5b-8916-b815-45ac391a45c0")
 			(units
 				(unit
 					(name "A")
@@ -6999,7 +7107,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "d51d2251-64df-9524-944e-15cd8d3820b3")
+			(tstamps "f1a3f078-74ef-41df-513f-8f58e86a5c64")
 			(units
 				(unit
 					(name "A")
@@ -7053,7 +7161,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5d35ab3e-d7c1-26a6-bae4-372442ab00cf")
+			(tstamps "c21d3f3f-f081-556f-a7ce-109e4b938c08")
 			(units
 				(unit
 					(name "A")
@@ -7107,7 +7215,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "fc089541-6603-07c3-7f79-e57fda9ac1b3")
+			(tstamps "66d543d4-fa7a-1998-ca10-ef28a823dd4f")
 			(units
 				(unit
 					(name "A")
@@ -7161,7 +7269,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "56f740e2-1b48-93d9-2f4b-743520dc88ae")
+			(tstamps "0dc5ee8d-069a-ee81-0dd8-d0e6bb0ef95b")
 			(units
 				(unit
 					(name "A")
@@ -7215,7 +7323,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "178bed58-0ee4-d6ca-3646-1460b03354ec")
+			(tstamps "507f4f4d-054c-fbbd-4531-398959be0f05")
 			(units
 				(unit
 					(name "A")
@@ -7377,7 +7485,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "f7d096ef-e980-46b3-759b-4df2fcb96660")
+			(tstamps "1c260898-8435-7c69-d036-0a8919dc5dfb")
 			(units
 				(unit
 					(name "A")
@@ -7431,7 +7539,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "7c153fa4-2ab7-a0fa-5d9d-3dd935d61a48")
+			(tstamps "69a70e2e-b255-37ff-c335-015a3b47aa70")
 			(units
 				(unit
 					(name "A")
@@ -7485,7 +7593,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "28793204-1ae2-1302-5efa-8f23864ba162")
+			(tstamps "a92b4850-b25f-4cd6-3423-f93be59ce129")
 			(units
 				(unit
 					(name "A")
@@ -7539,7 +7647,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "19792483-bd08-32d2-948b-cedafbca4a27")
+			(tstamps "f70b9471-0752-debc-86a2-b0825018630c")
 			(units
 				(unit
 					(name "A")
@@ -7593,7 +7701,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "acac4955-57cc-1239-65ba-446bcf63469b")
+			(tstamps "d37c092c-daac-6c79-577c-e3a948278549")
 			(units
 				(unit
 					(name "A")
@@ -7647,7 +7755,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "ca40da56-8c83-ad04-505a-693f280d7c74")
+			(tstamps "19e01647-1c7b-b1d8-3a02-0515fe09caeb")
 			(units
 				(unit
 					(name "A")
@@ -7701,7 +7809,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "f54e34c5-7dd2-fb4c-4b8a-ccff8135d877")
+			(tstamps "7d4d8724-9920-c832-9a44-bf1f77c47aaf")
 			(units
 				(unit
 					(name "A")
@@ -7755,7 +7863,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "983b319c-3a26-881c-c1fa-a0a9a5504549")
+			(tstamps "f9a03530-d8d4-45f1-a477-e6bf6beda96e")
 			(units
 				(unit
 					(name "A")
@@ -7809,7 +7917,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "71c3ae8b-b1e0-b884-5606-780ef22c1eb7")
+			(tstamps "c2b0f994-d5bb-babb-5be5-ee5b9d15931d")
 			(units
 				(unit
 					(name "A")
@@ -7863,7 +7971,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "98cf391a-e585-fdf2-eb37-74f72a54b7b8")
+			(tstamps "8cb66c7d-f4e7-74f8-0bd4-72f2d9b2c8c8")
 			(units
 				(unit
 					(name "A")
@@ -7988,7 +8096,7 @@
 		)
 		(comp
 			(ref "R1352")
-			(value "6k65")
+			(value "6k49")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -8765,7 +8873,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "49cf1466-6143-dcee-09d0-5a552435519f")
+			(tstamps "18c4de11-b5c0-2c48-7d1c-42df62978b7f")
 			(units
 				(unit
 					(name "A")
@@ -8862,7 +8970,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "81967ee7-23b8-601d-1dba-e117b566742a")
+			(tstamps "25e92ad8-a2ab-15b2-27ac-8313fbffca57")
 			(units
 				(unit
 					(name "A")
@@ -8959,7 +9067,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "6bd74ab7-cf35-4770-a0fe-e90bf118e58e")
+			(tstamps "c6e45b91-6380-469c-b8d3-11668792b783")
 			(units
 				(unit
 					(name "A")
@@ -9032,7 +9140,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "18a29695-4ec0-6fb6-a5be-00ea197c41b7")
+			(tstamps "7777f3c9-25ac-4948-3906-b023596d2e0b")
 			(units
 				(unit
 					(name "A")
@@ -9105,7 +9213,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "0e73144b-e231-006c-02f7-1d8d5afbf0db")
+			(tstamps "ffeeb689-c3b0-5814-3c54-f91f65f0998d")
 			(units
 				(unit
 					(name "A")
@@ -9178,7 +9286,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "71d447d9-9297-8db0-8c4b-57351ce1e61d")
+			(tstamps "52a69e78-7416-1270-0f34-412cd583e5f4")
 			(units
 				(unit
 					(name "A")
@@ -9251,7 +9359,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "3bc9b15a-53eb-a2ec-c47a-68166ae1682c")
+			(tstamps "bb136308-1049-2240-ee99-c98df116dc8d")
 			(units
 				(unit
 					(name "A")
@@ -9324,7 +9432,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "48ff4d19-4b44-8da6-b68e-ab00f67d468b")
+			(tstamps "cb4a1be7-3d5e-35af-09c4-bca40017bc04")
 			(units
 				(unit
 					(name "A")
@@ -9397,7 +9505,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "5ae2e42b-71c8-720d-d5b0-c064b80e74d1")
+			(tstamps "83e4eddc-feac-77bb-91f6-6ebcdfd7b408")
 			(units
 				(unit
 					(name "A")
@@ -9470,7 +9578,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "d5494a41-3048-c172-ac68-473962719291")
+			(tstamps "aa9f0edc-4899-9b3a-0708-94ed91a1971f")
 			(units
 				(unit
 					(name "A")
@@ -9543,7 +9651,7 @@
 				(names "/the receiver: antenna to comparators/")
 				(tstamps "/502550e2-315f-7357-6649-d31973d1ea8e/")
 			)
-			(tstamps "90ea9015-8aac-c66d-78f1-63f7f24c4215")
+			(tstamps "28b400f7-cbc2-9a68-ef7d-419a2568ab02")
 			(units
 				(unit
 					(name "A")
@@ -11063,7 +11171,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "234f44b7-751c-b938-8ecf-d8cc78564a86")
+			(tstamps "2efebd48-1300-bc9f-ba45-84141f4f4347")
 			(units
 				(unit
 					(name "A")
@@ -11117,7 +11225,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "745848bc-96aa-8506-1375-3feeaccc8fa0")
+			(tstamps "2ad30800-31ca-2c65-4196-1e2470bce247")
 			(units
 				(unit
 					(name "A")
@@ -11171,7 +11279,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "781946fe-2866-cdbf-2b2f-2f0ad72c0e5a")
+			(tstamps "4a86ed65-044b-fd0f-4702-b3899667d94b")
 			(units
 				(unit
 					(name "A")
@@ -11225,7 +11333,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "1fc1bdb5-489d-359f-009c-ac52c2c9470f")
+			(tstamps "3a8df1d5-b172-7527-9a4a-4b2ab66910da")
 			(units
 				(unit
 					(name "A")
@@ -11279,7 +11387,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b637f32f-55d1-d95b-dd9e-d4169731e8a0")
+			(tstamps "aa4e8aaa-1ddc-6d25-3e5d-b7d04dcb218d")
 			(units
 				(unit
 					(name "A")
@@ -11333,7 +11441,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "e82be4b4-0b38-8224-3dc0-059634788c20")
+			(tstamps "7864d1c9-0c41-50ef-e844-88e015d7a103")
 			(units
 				(unit
 					(name "A")
@@ -11387,7 +11495,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "8adc1fe6-51a0-183c-9403-466759dae3a7")
+			(tstamps "788bec4e-ee91-7f72-961e-a8ab00a5c1ae")
 			(units
 				(unit
 					(name "A")
@@ -11441,7 +11549,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b2bf46fc-aa96-22f9-e891-2a0091420c58")
+			(tstamps "cfe2b28c-3448-b8a9-38ad-ffac075c463a")
 			(units
 				(unit
 					(name "A")
@@ -11495,7 +11603,115 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "78a325df-a411-2c9f-f32c-afd3ce28db40")
+			(tstamps "0390848f-edce-2387-cf5d-954f406c6270")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C537")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "972460d9-1d13-b59e-365e-4343b0433c11")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C538")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "the transmitter: FPGA to antenna")
+			)
+			(property
+				(name "Sheetfile")
+				(value "tx.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/the transmitter: FPGA to antenna/")
+				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
+			)
+			(tstamps "2b5c71e9-21d6-236b-bc4d-753840d5d35a")
 			(units
 				(unit
 					(name "A")
@@ -11819,7 +12035,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b9fdc035-8244-5953-1cee-3970528f3046")
+			(tstamps "03eb17fa-3b28-e8e9-13ce-96a04ba38eb5")
 			(units
 				(unit
 					(name "A")
@@ -11873,7 +12089,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "166ad335-2511-07e8-2aef-f3534b6208e6")
+			(tstamps "8201baef-a73b-3563-c441-5a89479d0d82")
 			(units
 				(unit
 					(name "A")
@@ -11927,7 +12143,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "0ba14469-ab8f-60ae-86fe-56381654c95a")
+			(tstamps "14f87a54-b4fc-ff19-388b-fb88cf2bafcd")
 			(units
 				(unit
 					(name "A")
@@ -11981,7 +12197,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "7ba330e5-d0d5-3346-ddac-1fb2c6194a71")
+			(tstamps "4e87e118-133b-50a2-8ec9-ce4d407a55a1")
 			(units
 				(unit
 					(name "A")
@@ -12035,7 +12251,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "942ed8a5-14d8-e88d-e93f-63b0a1a5ec10")
+			(tstamps "55fb9aca-07f7-0fbf-b85e-efaf68cd68ce")
 			(units
 				(unit
 					(name "A")
@@ -12089,7 +12305,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "8ca96bec-6249-1a83-0171-454101f8fcc8")
+			(tstamps "1ba7764b-a3aa-27be-0b32-d42a1983e5f8")
 			(units
 				(unit
 					(name "A")
@@ -12143,7 +12359,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "6dc08803-7331-6ec8-1070-8d14bd4175b3")
+			(tstamps "7db50b57-bc01-3492-060b-6554c95f7d83")
 			(units
 				(unit
 					(name "A")
@@ -12197,7 +12413,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "0486f221-3432-9149-a9de-a08b2f5115ab")
+			(tstamps "ff838d67-3b17-e711-a389-037a4918361f")
 			(units
 				(unit
 					(name "A")
@@ -12251,7 +12467,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "351b5685-216b-5134-1d03-e10b1a9f7890")
+			(tstamps "f8d01f70-a2d2-845f-a71c-096ee7ccc1f2")
 			(units
 				(unit
 					(name "A")
@@ -12305,7 +12521,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "7b908021-2e78-866c-2848-2cdc3f5c1e97")
+			(tstamps "e3d0bbec-fa18-5686-cf81-85c522a5056c")
 			(units
 				(unit
 					(name "A")
@@ -12359,7 +12575,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c2a6dcee-470e-1181-beb6-be21a1e7061f")
+			(tstamps "e069e542-aaa7-15a2-adeb-36e0be731f07")
 			(units
 				(unit
 					(name "A")
@@ -12413,7 +12629,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "5b6fb8a8-a930-a4aa-f6e3-16f2c42e155b")
+			(tstamps "876e2829-9c72-0860-5626-8197121d2024")
 			(units
 				(unit
 					(name "A")
@@ -12467,7 +12683,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "086f135e-aed2-d95f-bc14-8a0dc22a9fc5")
+			(tstamps "569a77a3-a2c3-f39d-dedb-34686ef43006")
 			(units
 				(unit
 					(name "A")
@@ -12524,7 +12740,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "dd4b7b3e-0aac-8dcf-f434-6c58ed72a187")
+			(tstamps "61f48c63-736b-9400-9120-27349b922bd7")
 			(units
 				(unit
 					(name "A")
@@ -12578,7 +12794,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "684dc5c5-8fb0-5734-410f-adaf5683e17c")
+			(tstamps "85aea00e-19d7-6afb-052b-1504cef3322e")
 			(units
 				(unit
 					(name "A")
@@ -12632,7 +12848,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "580d2573-a272-52e6-c3d7-b2ea702e40d8")
+			(tstamps "4cf75d83-4d69-d78c-73b3-156034b52cf6")
 			(units
 				(unit
 					(name "A")
@@ -12686,7 +12902,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "2e3ed66b-f00e-6a45-0706-a4e3a1911c25")
+			(tstamps "4da380e5-4507-d463-fed9-b11f7a15405c")
 			(units
 				(unit
 					(name "A")
@@ -12740,7 +12956,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "7c555093-6edc-46ba-3330-0a7cf3e7cd34")
+			(tstamps "2e71e496-0fe8-c2bc-4efb-9e8a3764eed6")
 			(units
 				(unit
 					(name "A")
@@ -12794,7 +13010,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "02fea5e0-ab01-1b14-54cd-26c6a9676d37")
+			(tstamps "16b99fe9-6e31-e34a-120d-31a9fb7737e2")
 			(units
 				(unit
 					(name "A")
@@ -12848,7 +13064,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "29f65ae0-47a8-0e86-1726-38384e15e908")
+			(tstamps "5253c3d9-af9d-8d11-e476-180df2cb311a")
 			(units
 				(unit
 					(name "A")
@@ -12902,7 +13118,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c3830e8f-90b9-3781-1973-0661bbf1ed95")
+			(tstamps "ffbdaac0-00f7-af28-23dd-4f49282604e7")
 			(units
 				(unit
 					(name "A")
@@ -13010,7 +13226,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "2fe1b503-dfb6-2e77-7d29-a21433606d35")
+			(tstamps "3227d0bb-6443-4394-153c-18bfe42f4b95")
 			(units
 				(unit
 					(name "A")
@@ -13064,7 +13280,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "cd76b18a-2d6c-1525-6161-8abac53c7dca")
+			(tstamps "643038dd-e666-fd20-b202-32870e85b74b")
 			(units
 				(unit
 					(name "A")
@@ -13118,7 +13334,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "61be78e6-f29c-a3d5-4615-6888b94d440a")
+			(tstamps "d3bff5ba-4966-e788-d5b5-26874d9b3f9e")
 			(units
 				(unit
 					(name "A")
@@ -13172,7 +13388,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "8d4a1b4b-f45c-11ad-bad6-d778462995a6")
+			(tstamps "497162bd-3638-b399-89be-d14054293bb7")
 			(units
 				(unit
 					(name "A")
@@ -13226,7 +13442,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b226be88-fd47-b227-cca5-08fd4b55c6cc")
+			(tstamps "7eac3354-6731-83b7-f41a-3838c1b5fda4")
 			(units
 				(unit
 					(name "A")
@@ -13280,7 +13496,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "51aa1dc0-2e4d-21a6-4b2c-b611dbbf36cf")
+			(tstamps "5082bc3e-6541-1639-ee18-9c13f3cec229")
 			(units
 				(unit
 					(name "A")
@@ -13334,7 +13550,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "2f7fd8d7-5373-f051-c0b9-547f25a1edfe")
+			(tstamps "13567193-7123-5627-5e4d-869f55b43d52")
 			(units
 				(unit
 					(name "A")
@@ -13394,7 +13610,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "a86bd0e8-5bfb-ee68-4b66-70a6dee0be1b")
+			(tstamps "0985e60f-b878-0234-6cfe-38404f85e9b9")
 			(units
 				(unit
 					(name "A")
@@ -13448,7 +13664,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "6a3f50c3-4ba4-81ac-6d5a-febf9e72dcb3")
+			(tstamps "b575c8c5-3d1c-9d8c-3b54-149db2faea09")
 			(units
 				(unit
 					(name "A")
@@ -13508,7 +13724,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "30b3ef1a-13fe-1046-3288-cb154a33ab2d")
+			(tstamps "0e5e0f11-d4c7-3062-00d1-cee9e59b2c14")
 			(units
 				(unit
 					(name "A")
@@ -13562,7 +13778,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c0d54ca3-191b-614b-327c-db484db29f6e")
+			(tstamps "657d75de-5150-fd6f-0722-bb6ec08c0481")
 			(units
 				(unit
 					(name "A")
@@ -13616,7 +13832,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "496d3d4f-31bc-8fd7-6915-107bc0cd7092")
+			(tstamps "2866945e-edd5-6c50-5e56-03973743505f")
 			(units
 				(unit
 					(name "A")
@@ -13670,7 +13886,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "2cd4c747-caec-7721-72ea-ba1d81f21045")
+			(tstamps "81a9d243-eb27-2e34-10c3-1e519c18bdc1")
 			(units
 				(unit
 					(name "A")
@@ -13724,7 +13940,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "623fbb7e-b87c-9798-3ad3-6d369fc5cc2f")
+			(tstamps "91c91bd6-23a3-0e06-286f-ea235eea3e91")
 			(units
 				(unit
 					(name "A")
@@ -13778,7 +13994,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "edf9698b-bbeb-038c-7061-b77f1393cc11")
+			(tstamps "3637ba56-4918-d3a2-6029-e6248131973e")
 			(units
 				(unit
 					(name "A")
@@ -13832,7 +14048,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "da17eda8-2eb7-f22e-7983-d8d6673463aa")
+			(tstamps "7aa063be-bcc3-928a-6577-77373ac811fd")
 			(units
 				(unit
 					(name "A")
@@ -13889,7 +14105,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "e0a70ae5-14c2-aae2-8ebc-79072b6b9806")
+			(tstamps "ead35604-1f81-684d-b375-4d9ee8a9d099")
 			(units
 				(unit
 					(name "A")
@@ -14051,7 +14267,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "d4c1c18f-d1d9-d2e3-31d8-3e475e977cc8")
+			(tstamps "116bf1d0-170c-0f88-6ac7-72b018864312")
 			(units
 				(unit
 					(name "A")
@@ -14105,7 +14321,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "85798be8-e420-b114-69c2-240123cca81f")
+			(tstamps "c845c636-32f2-6f5f-fd99-a9f7a5a6d660")
 			(units
 				(unit
 					(name "A")
@@ -14159,7 +14375,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "43c4cb27-4a70-0d82-e570-64f8e8243beb")
+			(tstamps "df436db4-d1cf-14c7-a948-110bca4e6428")
 			(units
 				(unit
 					(name "A")
@@ -14861,7 +15077,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c34667c0-9af3-251b-ea93-abc3451df551")
+			(tstamps "2d929799-66d5-bf76-3b12-443ba1749a93")
 			(units
 				(unit
 					(name "A")
@@ -14915,7 +15131,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "7ee0bed1-6511-553c-303b-e28f7ed481e0")
+			(tstamps "36abdca5-f0ec-8565-f79c-e14fef36807f")
 			(units
 				(unit
 					(name "A")
@@ -14969,7 +15185,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "333ebe99-8c06-f1cb-cbf8-65226614169f")
+			(tstamps "bae42c12-48bc-fa91-998f-134d836e13e6")
 			(units
 				(unit
 					(name "A")
@@ -15023,7 +15239,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "ce32785b-6a9a-2a30-0b85-6eee1dc59670")
+			(tstamps "cf33b7db-e1d1-37be-d167-e55a72884b73")
 			(units
 				(unit
 					(name "A")
@@ -15077,7 +15293,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "5e8d4229-31cd-d3cf-f9e8-5e690991fd0b")
+			(tstamps "02ffded2-7a50-1761-cdef-dfe9080b05b9")
 			(units
 				(unit
 					(name "A")
@@ -15131,7 +15347,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "d1a9bf0a-071b-7bc8-9d9c-0e70a09748b1")
+			(tstamps "0410f869-a529-3478-0d3c-7b46ba20b427")
 			(units
 				(unit
 					(name "A")
@@ -15185,7 +15401,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "560dc6de-5aa0-472d-9a9a-f111d8fe98e0")
+			(tstamps "c9de13e3-3fbe-3927-603e-bfa6578595b1")
 			(units
 				(unit
 					(name "A")
@@ -15239,7 +15455,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "703e4304-51ea-66c7-577a-3e25ad52a85b")
+			(tstamps "73f93880-b5e3-e438-2b0f-25ab5cdd2614")
 			(units
 				(unit
 					(name "A")
@@ -15293,7 +15509,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "88216c39-1c82-92dd-fd1e-179cb7d18d67")
+			(tstamps "6b375c8c-2fe6-9e58-5870-90e05b3c08a8")
 			(units
 				(unit
 					(name "A")
@@ -15455,7 +15671,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b30568c3-60ac-9a8f-3526-d73566c71b80")
+			(tstamps "0e7a80b2-f524-faa0-4e41-3a108f7d4b3c")
 			(units
 				(unit
 					(name "A")
@@ -15509,7 +15725,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "742f2a7d-5917-2522-860a-7f3e76bfbe11")
+			(tstamps "39dcbfd2-44ad-c7c3-b480-0bcf70dc6046")
 			(units
 				(unit
 					(name "A")
@@ -15526,7 +15742,7 @@
 		)
 		(comp
 			(ref "R1302")
-			(value "6k65")
+			(value "6k49")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -15563,7 +15779,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "89a9abad-bd10-1705-8a4b-2cb832e85413")
+			(tstamps "c62e4a3f-ca8c-4e3f-337f-2bb7b09ca1cb")
 			(units
 				(unit
 					(name "A")
@@ -15617,7 +15833,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c87688e4-f1a0-3944-63d3-a37dbfd721b8")
+			(tstamps "21890cea-370a-e20c-3c41-b7cbbb590101")
 			(units
 				(unit
 					(name "A")
@@ -15671,7 +15887,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "d4105b17-a330-f717-09bb-f4c6ce8662d2")
+			(tstamps "331c5769-d0de-0b08-6808-0660bc3678bd")
 			(units
 				(unit
 					(name "A")
@@ -15725,7 +15941,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "2ccf0d12-8f03-6013-53e9-1652dd40be28")
+			(tstamps "770dbfdd-4883-7c49-add1-b5fe00289a61")
 			(units
 				(unit
 					(name "A")
@@ -15951,8 +16167,8 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "b4245860-6496-02f6-db00-d3f07e44e8dc" "307e9f2d-dc02-93ae-21af-3af5b12b9cbf"
-				"4aa47670-fd45-9a2a-6fab-b4ff58e82084" "0998f1e2-8192-ac4a-dbc8-f4b091bb4b1e"
+			(tstamps "b4245860-6496-02f6-db00-d3f07e44e8dc" "4aa47670-fd45-9a2a-6fab-b4ff58e82084"
+				"307e9f2d-dc02-93ae-21af-3af5b12b9cbf" "0998f1e2-8192-ac4a-dbc8-f4b091bb4b1e"
 			)
 			(units
 				(unit
@@ -16391,7 +16607,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "1d14a1dc-7cf3-c8da-8873-71e0cbda48ac")
+			(tstamps "036d705e-218a-b0cf-23e2-72daeb5e2664")
 			(units
 				(unit
 					(name "A")
@@ -16512,7 +16728,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "7932197c-08f5-986d-fa06-d1715978cda4")
+			(tstamps "b96177a9-3a68-322e-91c4-e80824d2cd27")
 			(units
 				(unit
 					(name "A")
@@ -16597,7 +16813,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "c9f7f9a1-790d-cb67-e2b3-e8bbf3ba2d7c")
+			(tstamps "7d87d2b9-e50d-7891-95c4-09de7a19c1fe")
 			(units
 				(unit
 					(name "A")
@@ -16682,7 +16898,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "91e708e5-73ed-0072-07e7-ec6fbc7e03b1")
+			(tstamps "198297c1-fe29-34cd-f283-cd7c0ab3f31a")
 			(units
 				(unit
 					(name "A")
@@ -16749,7 +16965,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "028e789d-39af-e09c-2b93-6c45b19d6957")
+			(tstamps "0d15af86-6fe5-f308-fdcb-aa67b352b885")
 			(units
 				(unit
 					(name "A")
@@ -16883,7 +17099,7 @@
 				(names "/the transmitter: FPGA to antenna/")
 				(tstamps "/a2ff747f-94d3-d3c3-413f-8e2e9019e848/")
 			)
-			(tstamps "e3b41af2-35e0-fbe8-9f30-e4efe24a6aa0")
+			(tstamps "fe8d6cef-fdca-eb22-bc0b-59f2bb981619")
 			(units
 				(unit
 					(name "A")
@@ -22312,7 +22528,7 @@
 		)
 		(comp
 			(ref "C1662")
-			(value "1u")
+			(value "1u5")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -25894,7 +26110,7 @@
 		)
 		(comp
 			(ref "R1662")
-			(value "22k")
+			(value "22k0")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -25948,7 +26164,7 @@
 		)
 		(comp
 			(ref "R1663")
-			(value "162k")
+			(value "174k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -26758,7 +26974,7 @@
 		)
 		(comp
 			(ref "R1724")
-			(value "1k8")
+			(value "1k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -29626,7 +29842,7 @@
 		)
 		(comp
 			(ref "C1502")
-			(value "1u")
+			(value "1u5")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -31570,7 +31786,7 @@
 		)
 		(comp
 			(ref "C1592")
-			(value "1u")
+			(value "1u5")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -32068,7 +32284,7 @@
 		)
 		(comp
 			(ref "R1502")
-			(value "22k")
+			(value "22k0")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -32122,7 +32338,7 @@
 		)
 		(comp
 			(ref "R1503")
-			(value "162k")
+			(value "174k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -34606,7 +34822,7 @@
 		)
 		(comp
 			(ref "R1592")
-			(value "22k")
+			(value "22k0")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -34660,7 +34876,7 @@
 		)
 		(comp
 			(ref "R1593")
-			(value "162k")
+			(value "174k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -50646,7 +50862,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "9e6f89a1-b049-4b31-426e-d1700b49ec55")
+			(tstamps "c199e4d9-1351-35c9-d60a-a29601cf28b8")
 			(units
 				(unit
 					(name "A")
@@ -50700,7 +50916,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "f804b253-9d51-fbff-ff19-edf849d9cb6f")
+			(tstamps "da0ceba1-7b55-92c5-6672-878dd7ff5495")
 			(units
 				(unit
 					(name "A")
@@ -50754,7 +50970,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "cb1d7578-9343-b604-d461-44fb7f4fa639")
+			(tstamps "a8fc480b-3e28-aeb9-8429-567c4b1def53")
 			(units
 				(unit
 					(name "A")
@@ -50824,6 +51040,114 @@
 			)
 		)
 		(comp
+			(ref "C1244")
+			(value "1u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs, fan")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs, fan/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "0f2f9a3e-f1aa-4467-f810-7d659414557a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C1245")
+			(value "1u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "expanders, telemetry, LEDs, fan")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hk.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/expanders, telemetry, LEDs, fan/")
+				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
+			)
+			(tstamps "e07a35ae-0990-a78b-3d06-bbc8304f4bee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C1400")
 			(value "10n")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
@@ -50862,7 +51186,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "1dc1bb41-6600-1fc1-2c40-abdd8c31d2db")
+			(tstamps "34bd30f9-7f57-d40e-c061-91a9da0d4a01")
 			(units
 				(unit
 					(name "A")
@@ -50916,7 +51240,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "15e90a44-0698-6191-dc44-11d2969705b4")
+			(tstamps "72e7338a-4e38-e701-08b5-c44ff6ab4811")
 			(units
 				(unit
 					(name "A")
@@ -50970,7 +51294,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "12b270e7-99f4-b59a-e786-5291f4e35cf5")
+			(tstamps "d7d0f24d-aa76-3614-ac07-e7492486509c")
 			(units
 				(unit
 					(name "A")
@@ -51024,7 +51348,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "28168364-f120-3dff-5196-80d4e096d64b")
+			(tstamps "6eef436f-2a71-b43f-b97b-218a5a62919f")
 			(units
 				(unit
 					(name "A")
@@ -51462,7 +51786,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "f99d48bf-1ea1-5596-fa6a-bf1b2cb0c471")
+			(tstamps "3010d136-fa6f-dddf-e96e-bd2e134c7f6e")
 			(units
 				(unit
 					(name "A")
@@ -51514,7 +51838,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "4e1686d0-ec2f-5ffe-6f04-a82907d51e48")
+			(tstamps "7f340a2c-cd67-bb84-9470-80c257981c43")
 			(units
 				(unit
 					(name "A")
@@ -53788,7 +54112,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "eccf0958-42d5-4d0c-f832-46981125598e")
+			(tstamps "46de334c-dcaf-2ec3-d00d-ef0985acfdbe")
 			(units
 				(unit
 					(name "A")
@@ -53842,7 +54166,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "3cbf217b-390b-35ac-813c-718ef6086f49")
+			(tstamps "83a3e4ff-d94f-42bd-1cda-b708caf35483")
 			(units
 				(unit
 					(name "A")
@@ -53859,7 +54183,7 @@
 		)
 		(comp
 			(ref "R1401")
-			(value "6k65")
+			(value "6k49")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -53896,7 +54220,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "d62c61cb-c9e9-01ab-40d1-8954e0738eeb")
+			(tstamps "fbcd5b97-eb14-6ec3-75b1-d356cc44cc2f")
 			(units
 				(unit
 					(name "A")
@@ -53950,7 +54274,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "0e41f83f-3d2d-f562-a3e6-6e70287508c7")
+			(tstamps "f47cbfe7-4152-fb80-a4b9-2e2380bf2a46")
 			(units
 				(unit
 					(name "A")
@@ -54773,7 +55097,7 @@
 				(names "/expanders, telemetry, LEDs, fan/")
 				(tstamps "/b823cabb-838f-d3dc-bb7b-90ba3a3fb4c7/")
 			)
-			(tstamps "d692ffa8-caa1-c4a7-242d-b87a9bebefdd")
+			(tstamps "0758ab78-f0da-8e6d-7063-76fa632c3145")
 			(units
 				(unit
 					(name "A")
@@ -54851,7 +55175,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "5e08f6f9-0f6b-e789-bada-5fe5c08c0f29")
+			(tstamps "e3af145d-4964-3b84-cb6d-e3ae846cc646")
 			(units
 				(unit
 					(name "A")
@@ -54905,7 +55229,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "b6475009-033a-7484-d05b-d81bd9c41722")
+			(tstamps "14fa6563-7477-5258-e4a7-fde90cb2777d")
 			(units
 				(unit
 					(name "A")
@@ -54959,7 +55283,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "07eaf76c-f703-7f79-c348-d4c261c92495")
+			(tstamps "db902cdd-18ec-6be9-251c-21892b017c15")
 			(units
 				(unit
 					(name "A")
@@ -55013,7 +55337,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "4b3e43d4-f7ca-7d95-2958-91b499f01eb4")
+			(tstamps "ab2e962e-229e-4c90-0e14-dca7eefb0a7f")
 			(units
 				(unit
 					(name "A")
@@ -55067,7 +55391,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "ae4a2928-5b5e-b481-a32a-edde928bef68")
+			(tstamps "98b1847e-a8a8-5815-fe2e-f46218a0aea0")
 			(units
 				(unit
 					(name "A")
@@ -55121,7 +55445,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "bb6d73dd-a00e-c73f-207e-d5a5022c47d6")
+			(tstamps "091244c7-d7d7-a04d-1f64-8d13c95bd425")
 			(units
 				(unit
 					(name "A")
@@ -55175,7 +55499,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "2a4d3de9-95d5-8499-7594-4f53327adf43")
+			(tstamps "9e97aba1-294e-64ea-f0e0-6132b2192568")
 			(units
 				(unit
 					(name "A")
@@ -55229,7 +55553,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "cd228f59-fd01-0d25-a9df-eab24307c25e")
+			(tstamps "a7373741-4cec-4943-b50d-0ae86ac2ab02")
 			(units
 				(unit
 					(name "A")
@@ -55283,7 +55607,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "a9e40ffd-a3b8-0d29-b8f6-fb3fb3a731d0")
+			(tstamps "b4ce317d-6c9e-6ca5-1052-565dab79f1ee")
 			(units
 				(unit
 					(name "A")
@@ -55337,7 +55661,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "7360a798-6739-f99c-1130-de001d7b1824")
+			(tstamps "038c2756-ccf1-b7d3-9299-2391bb81560b")
 			(units
 				(unit
 					(name "A")
@@ -55391,7 +55715,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "463d9057-22b7-124d-cb2d-5ee78163cb4f")
+			(tstamps "a26dd2f0-e282-0227-b825-6b563c507e05")
 			(units
 				(unit
 					(name "A")
@@ -55445,7 +55769,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "782a3897-063b-c01d-5d33-e2ba34d728b1")
+			(tstamps "e58781f5-7f9a-f1ae-edb7-592eaec5e9a8")
 			(units
 				(unit
 					(name "A")
@@ -55499,7 +55823,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "05431286-8836-4fa4-7287-caedbed9e77d")
+			(tstamps "e3a2c016-9083-3b9f-560d-87891734f366")
 			(units
 				(unit
 					(name "A")
@@ -55553,7 +55877,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "cbe1c14f-c7d9-9608-da3a-21bd64232e2b")
+			(tstamps "df7a1300-8312-3669-a372-97d421079c4e")
 			(units
 				(unit
 					(name "A")
@@ -55607,7 +55931,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "11d42e37-aeb2-18dd-0307-53283f3f872f")
+			(tstamps "8d07991b-9409-20b7-4b9e-9c4b1c4d6bd5")
 			(units
 				(unit
 					(name "A")
@@ -55661,7 +55985,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "349d1008-d7f4-1c18-3247-7255d2b845d7")
+			(tstamps "6f1aadb8-bea6-ee7f-9234-c890549e5776")
 			(units
 				(unit
 					(name "A")
@@ -55715,7 +56039,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "260a3292-8a4f-1e0d-e60c-1810995c7b8d")
+			(tstamps "a7b6fc89-17c2-16d7-bb8b-1930662232da")
 			(units
 				(unit
 					(name "A")
@@ -55769,7 +56093,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "9048add0-1f2b-7f41-77b5-7916d6321f57")
+			(tstamps "5967e250-f4e3-00cf-bd67-1a7ce5b0ea18")
 			(units
 				(unit
 					(name "A")
@@ -55823,7 +56147,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "e930ff82-2454-2392-673c-ca55eeae591b")
+			(tstamps "594795a7-9eda-b56c-fdbb-7c6f2464461c")
 			(units
 				(unit
 					(name "A")
@@ -55877,7 +56201,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "f6f376ac-b1b8-81b7-d75a-b9ef54e15270")
+			(tstamps "f95d212f-f37d-a4a5-a5e4-349f1d4315f0")
 			(units
 				(unit
 					(name "A")
@@ -55931,7 +56255,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "f1625a77-3d7c-84be-0bdb-2f43d89a4cd0")
+			(tstamps "2a16f7df-39be-6dd9-2059-e74010e5aedd")
 			(units
 				(unit
 					(name "A")
@@ -55985,7 +56309,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "c2593aa1-fb9c-849c-b842-e662c03f4034")
+			(tstamps "6996f5c0-bb17-fc22-445c-0cbfb08b0997")
 			(units
 				(unit
 					(name "A")
@@ -56039,7 +56363,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "dadce209-95e5-acd9-8fae-3bce6c496109")
+			(tstamps "8a7589ff-5536-840a-ced2-d31311f459dc")
 			(units
 				(unit
 					(name "A")
@@ -56093,7 +56417,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "5dc67c04-984f-5b13-70c6-563faf509416")
+			(tstamps "271c2284-4fa9-3f33-6bed-fee1112118ae")
 			(units
 				(unit
 					(name "A")
@@ -56147,7 +56471,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "aae4825a-0e52-559c-556f-b1fb2218d0ec")
+			(tstamps "e8fafada-c2d3-492c-30b0-c0d77e155f02")
 			(units
 				(unit
 					(name "A")
@@ -56201,7 +56525,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "50c0bda4-6a5a-917d-8f87-d01f3ff72530")
+			(tstamps "d1d74dd4-b8a1-8f01-9ed7-2d5ed4445c8b")
 			(units
 				(unit
 					(name "A")
@@ -56255,7 +56579,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "c82912e7-b734-cbbd-8f3a-b533c9e64a68")
+			(tstamps "1587fbc2-a38a-6f72-4196-ae609f7a0602")
 			(units
 				(unit
 					(name "A")
@@ -56309,7 +56633,61 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "f6e34710-a523-c4a0-264f-e8d6503696ad")
+			(tstamps "9794d8c5-065f-dba1-5c71-19d31ffee126")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R420")
+			(value "2k2")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "CostasLink-FMC")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "the FPGA's slow lines into the module")
+			)
+			(property
+				(name "Sheetfile")
+				(value "io.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/the FPGA's slow lines into the module/")
+				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
+			)
+			(tstamps "7f032f05-0df2-81fe-d853-48a4e037d223")
 			(units
 				(unit
 					(name "A")
@@ -56479,7 +56857,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "be721ac8-0cdd-af7d-a301-d4885e4c928c")
+			(tstamps "3962e40d-317f-e342-965b-ef3e614223b6")
 			(units
 				(unit
 					(name "A")
@@ -56540,7 +56918,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "2d7e9920-e654-8ce7-7b6a-4b830a79be5f")
+			(tstamps "87c39a37-958a-6d96-d73c-915fa42861a9")
 			(units
 				(unit
 					(name "A")
@@ -56634,7 +57012,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "a0fd2cf8-af75-ee94-5731-5b3612a94dbc")
+			(tstamps "4983027b-ae4d-0730-8443-b3157fdaa931")
 			(units
 				(unit
 					(name "A")
@@ -56698,7 +57076,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "989f23f8-169d-6cc3-b43f-2b28ca0ff842")
+			(tstamps "682eb8e5-da95-98d0-f6e0-e5fe6dc217a4")
 			(units
 				(unit
 					(name "A")
@@ -56762,7 +57140,7 @@
 				(names "/the FPGA's slow lines into the module/")
 				(tstamps "/44c11bba-2c45-b43a-9795-f1673ed36661/")
 			)
-			(tstamps "554262c4-804f-6ab1-0b88-609b0d73b37e")
+			(tstamps "fa5513c5-ffea-2573-cc52-9dc5f65693c7")
 			(units
 				(unit
 					(name "A")
@@ -60053,7 +60431,7 @@
 			(footprint "Diode_SMD:D_SOD-123F")
 			(fields
 				(field
-					(name "LCSC") "C41411782")
+					(name "LCSC") "C353298")
 				(field
 					(name "Footprint") "Diode_SMD:D_SOD-123F")
 				(field
@@ -60070,7 +60448,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C41411782")
+				(value "C353298")
 			)
 			(property
 				(name "Sheetname")
@@ -62216,7 +62594,7 @@
 		)
 		(comp
 			(ref "R321")
-			(value "10k")
+			(value "10k0")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -62432,7 +62810,7 @@
 		)
 		(comp
 			(ref "R330")
-			(value "37k4")
+			(value "38k3")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -62486,7 +62864,7 @@
 		)
 		(comp
 			(ref "R331")
-			(value "10k")
+			(value "10k0")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -63134,7 +63512,7 @@
 		)
 		(comp
 			(ref "R358")
-			(value "402k")
+			(value "51k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -63188,7 +63566,7 @@
 		)
 		(comp
 			(ref "R359")
-			(value "56k2")
+			(value "10k")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
@@ -70941,6 +71319,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C1241")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1244")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C1604")
 				(pin "1")
 				(pintype "passive")
@@ -71034,6 +71422,12 @@
 				(ref "U1220")
 				(pin "21")
 				(pinfunction "+VA_21")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1220")
+				(pin "28")
+				(pinfunction "+VBD_28")
 				(pintype "power_in")
 			)
 			(node
@@ -71382,11 +71776,6 @@
 			)
 			(node
 				(ref "C1210")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C1241")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -71747,12 +72136,6 @@
 				(ref "U1210")
 				(pin "5")
 				(pinfunction "VCC_5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1220")
-				(pin "28")
-				(pinfunction "+VBD_28")
 				(pintype "power_in")
 			)
 			(node
@@ -72149,6 +72532,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C517")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C518")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C610")
 				(pin "1")
 				(pintype "passive")
@@ -72315,6 +72708,16 @@
 			)
 			(node
 				(ref "C527")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C537")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C538")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -77557,6 +77960,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C1244")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1245")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C1301")
 				(pin "2")
 				(pintype "passive")
@@ -78432,6 +78845,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C517")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C518")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C521")
 				(pin "2")
 				(pintype "passive")
@@ -78493,6 +78916,16 @@
 			)
 			(node
 				(ref "C533")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C537")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C538")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -80214,6 +80647,11 @@
 			)
 			(node
 				(ref "R409")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R420")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -89492,6 +89930,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R420")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U400")
 				(pin "8")
 				(pinfunction "A6_8")
@@ -90569,6 +91012,11 @@
 			(class "Default")
 			(node
 				(ref "C1242")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C1245")
 				(pin "1")
 				(pintype "passive")
 			)

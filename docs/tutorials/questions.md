@@ -11,7 +11,7 @@ chip is against its maker's figures was measured there too, and from that anothe
 The first card can measure its own with a cable and an attenuator: [how to time twelve nanoseconds](anim/ownring.mp4).
 [Twelve nanoseconds, leg by leg](anim/turnaround.mp4)
 
-**The whole loop takes at least 69 ns, and the card is only 19 of them. Why fight for so few?** Because the radio is in
+**The whole loop takes at least 72 ns, and the card is only 22 of them. Why fight for so few?** Because the radio is in
 that loop twice: once to hear how the photon is to be measured, once to send the result. An ordinary software radio
 needs more than a thousand nanoseconds for that, and then nothing else in the loop would matter. With this card the radio is the
 smaller part, and the next things to improve are the Pockels cell and the cables. [The loop as hardware](img/t1_02_station.png)

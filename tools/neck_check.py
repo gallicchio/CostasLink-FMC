@@ -40,20 +40,22 @@ import json                                                             # noqa: 
 import re                                                               # noqa: E402
 import pcbnew                                                           # noqa: E402
 import board_info as BI                                                 # noqa: E402
+import stack as ST                                                      # noqa: E402
 
 NECK, PER_AMP, RUN_MM, RISE, COOL, WIDE = 0.14, 0.19, 1.0, 20.0, 10.0, 0.5      # PER_AMP: 0.25 mm for a converter's 1.3 A, about its pins' 0.30
 # net: (its sources, {its loads: the most amperes each takes for longer than a moment}): the eFuses' limits at their highest, sim/budget_max.py for the converters.
 # The beads and regulators behind the 5.5 and 3.8 V buses take under 0.45 A each, the station clock's (FB1500) 0.5. Rev C's 3.8 V: 1.79 A typical, 2.25 with every
-# part at its maximum (sim/budget_max.py); rev B's 1.3 stood here until the review of 2026-12-26, and the switch node was 0.35 mm wide.
-WAYS = {"12V_JACK": ("J350", {"D350": 2.55}), "JACK_IN": ("D350", {"U350": 1.4, "U1301": 0.575, "U1351": 0.575}), "12P0V": ("J101", {"U200": 1.4}),
-        "12V_BUS": ("U200 U350", {"U320": 0.65, "U330": 0.85, "FB21": 0.2, "U1400": 0.58}), "SW_5V5": ("U320", {"L320": 1.1}), "SW_3V8": ("U330", {"L330": 2.25}),
-        "5V5_SW": ("L320", {"FB*": 0.45}), "3V8_SW": ("L330", {"FB*": 0.45, "FB1500": 0.5}), "MTX_FEED": ("U1301", {"L1301": 0.575}), "MRX_FEED": ("U1351", {"L1351": 0.575}),
+# part at its maximum (sim/budget_max.py); rev B's 1.3 stood here until the review of 2026-12-26, and the switch node was 0.35 mm wide. The jack's way to the board carries
+# 1.9 A: 1.61 with every part at its maximum (sim/budget_max.py) and 0.3 for six outputs held high into 50 ohm; its eFuse U350 stops at 2.5 only (1.4, the FMC's way, stood here until 2026-12-31).
+WAYS = {"12V_JACK": ("J350", {"D350": 2.55}), "JACK_IN": ("D350", {"U350": 1.9, "U1301": 0.59, "U1351": 0.59}), "12P0V": ("J101", {"U200": 1.4}),
+        "12V_BUS": ("U200 U350", {"U320": 0.65, "U330": 0.85, "FB21": 0.2, "U1400": 0.59}), "SW_5V5": ("U320", {"L320": 1.1}), "SW_3V8": ("U330", {"L330": 2.25}),
+        "5V5_SW": ("L320", {"FB*": 0.45}), "3V8_SW": ("L330", {"FB*": 0.45, "FB1500": 0.5}), "MTX_FEED": ("U1301", {"L1301": 0.59}), "MRX_FEED": ("U1351", {"L1351": 0.59}),
         "12V_PA": ("FB21", {"U210": 0.2}), "8V0_PA": ("U210", {"R770": 0.2}), "3V3_CMP": ("U300", {"U*": 0.1})}
 MARGIN = 1.75                                                           # largest over typical: sim/budget_max.py has 1.1 to 1.72 for the supplies
 # what the circuit model has no current for. A mast feed goes through its bias tee to the jack: the eFuse's limit. The six trigger drivers hold 5 V on 50 ohm loads. An input with its 50 ohm
 # on and 6.3 V held on it, the most its resistors bear: 0.13 A. The charge pump makes -2.5 V for the comparators' emitters: what it takes it gives.
-MORE = {"MTX_RF": ("L1301", {"L1300": 0.575}), "TX_ANT": ("L1300", {"J1300": 0.575}), "MRX_RF": ("L1351", {"L1350": 0.575}), "RX_ANT": ("L1350", {"J1350": 0.575}),
-        "FAN_12V": ("U1400", {"J1400": 0.58}), "5V5_IN_OUT": ("FB1160", {"U1160": 0.66}), "5V0_OUT": ("U1160", {"U11*": 0.11}),
+MORE = {"MTX_RF": ("L1301", {"L1300": 0.59}), "TX_ANT": ("L1300", {"J1300": 0.59}), "MRX_RF": ("L1351", {"L1350": 0.59}), "RX_ANT": ("L1350", {"J1350": 0.59}),
+        "FAN_12V": ("U1400", {"J1400": 0.59}), "5V5_IN_OUT": ("FB1160", {"U1160": 0.66}), "5V0_OUT": ("U1160", {"U11*": 0.11}),
         "N2V5": ("U340", {"U*": 0.025, "D*": 0.0}), "CP_NEG": ("U340", {"C342": 0.17}), "CP_C1P": ("U340", {"C341": 0.17}), "CP_C1N": ("U340", {"C341": 0.17}),
         "RFA_P_RX": ("L501", {"U500": 0.03}), "RFA_N_RX": ("L502", {"U500": 0.03}), "RFA_P_TX": ("L521", {"U520": 0.03}), "RFA_N_TX": ("L522", {"U520": 0.03}),
         "REFIN_X": ("R651", {"Q650": 0.13}), "LINK_IN01_S": ("Q1001", {"Q1002": 0.13}), "LINK_IN23_S": ("Q1021", {"Q1022": 0.13}), "LINK_IN45_S": ("Q1041", {"Q1042": 0.13})}
@@ -63,8 +65,8 @@ NO_POWER = [(r"(EN|UV|OV|FB|PG|NR|SS|RT|DVDT|ILM|ITIMER|FLT)_.*|PA_NR|PA_EN|ST_E
             (r"BST_\w+", "a converter's bootstrap: the charge of one gate each cycle, some mA in the mean"),
             (r"RX_IN|RX_G_IN|TX_D_IN", "a coil from an RF line to ground, no direct current"),
             (r"FAN_TACH", "the fan's tachometer: a pull-up of 10 k"), (r"3P3V", "the carrier's 3.3 V: four connector pins and nothing else")]
-# The DC jack's eFuse U350 (design review by eye, 2026-12-24): its input, 1.4 A, came up one 0.25 mm via and 0.45 mm of 0.15 mm track, and its output leaves by one via. The output's
-# stays alone: 3V3_A on the back and 5V5_GB_TX on In4 leave no place for a second (13 K at 1.4 A, IPC-2221).
+# The DC jack's eFuse U350 (design review by eye, 2026-12-24): its input came up one 0.25 mm via and 0.45 mm of 0.15 mm track, and its output leaves by one via. The output's
+# stays alone: 3V3_A on the back and 5V5_GB_TX on In4 leave no place for a second. Since 2026-12-31 it has a hole of 0.4 mm (tools/revc_astra_round.py).
 # In the generator's frame: (what, net, layer, points).
 HAND = [("pour", "JACK_IN", "F.Cu", [(152.62, 35.05), (153.1, 35.05), (153.1, 35.36), (154.15, 35.36), (154.15, 37.9), (152.62, 37.9)]),
         ("via", "JACK_IN", None, [(153.85, 36.0)]), ("via", "JACK_IN", None, [(153.85, 36.6)]),
@@ -231,7 +233,7 @@ def warm(board, w, amps, thin):
         need = max(NECK if amps >= 0.1 else 0.095, PER_AMP * amps)
         return w >= need - 1e-6, "a neck" + ("" if w >= need - 1e-6 else ", %.2f needed" % need)
     inside = any(not board.GetLayerName(t.GetLayer()).startswith(("F.", "B.")) for t in thin)
-    mil2 = max(w, 0.02) * (0.0175 if inside else 0.035) / 0.0254 ** 2
+    mil2 = max(w, 0.02) * (ST._IN if inside else ST._OUT) / 0.0254 ** 2
     dt = (amps / (0.048 * mil2 ** 0.725)) ** (1 / 0.44)
     return dt <= (RISE if thin[0].GetNetname() in WAYS else COOL), "%.0f mm of it%s, %s K warmer" % (run, " inside" if inside else "", "under 1" if dt < 1 else "%.0f" % dt)
 

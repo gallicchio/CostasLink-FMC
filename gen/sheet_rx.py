@@ -171,7 +171,7 @@ def draw(c):
     loip, loin = xy(dem, "LOIP"), xy(dem, "LOIN")
     x0, y0, x1, y1 = box_of(dem)
     syn = synthesizer("U500", loip[0] - 63.5, y1 + 228.6, dict(
-        caps=["C501", "C502", "C503", "C504", "C505", "C506", "C507"], ce="R501", rfen="R502", rset="R503",
+        caps=["C501", "C502", "C503", "C504", "C505", "C506", "C507"], near=["C517", "C518"], ce="R501", rfen="R502", rset="R503",
         nf="C508", bf="C509", reg="C510", c1="C511", r2="R504", c2="C512", r3="R505", c3="C513", cref="C514",
         lp="L501", ln="L502", cp="C515", cn="C516"),
         "MAX2871, a frequency synthesizer, 23.5 MHz to 6 GHz: an oscillator inside, locked to a multiple of 25 MHz.\n"
@@ -279,7 +279,7 @@ def draw(c):
         "attenuator stands there and not in front. The second amplifier comes after it, so that a strong signal is turned down before it can overload "
         "what follows. The attenuator is set between messages, never in one.", cols=54)
     why(201.93, 383.0, "WHY 1 nF AT THE CHOKES, NOT THE MAKER'S 10 pF\nBoth amplifiers hang on one rail. 10 pF and the strip to the 10 nF would resonate near 800 MHz, and the "
-        "two would hear each other through the rail and might oscillate. With 1 nF nothing at the jacks can make them oscillate (computed).", cols=54)
+        "two would hear each other through the rail and might oscillate. With 1 nF nothing at the jacks makes them oscillate (computed from their maker's data, not measured).", cols=54)
     why(314.96, 338.0, "WHY NO FILTER IN THE LINE\nA filter that keeps a neighbour out also rounds the edge and holds it back, 0.6 to 1.8 ns here. This card is built to "
         "answer fast; where a neighbour is strong, a filter goes in front of RX.", cols=54)
     warn(314.96, 383.0, "NO MORE THAN +16 dBm AT RX, AND ONLY AT FULL ATTENUATION\nIt is the first amplifier's limit. At 0 dB of attenuation the comparators' inputs pass their rating "

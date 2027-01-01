@@ -6,7 +6,7 @@
 //  040 inputs on   044 write: bit k begins the calibration of input k   048 log2 of the edges it takes   04C what to look at: {input, table or histogram, count[9:0]}   050 the look   054 tables made
 //  060 stamps waiting   064 stamps lost   068, 06C, 070 the oldest stamp: {tick[13:0], sub[17:0]}, {second[18:0], tick[26:14]}, {count[9:0], input[5:0], 000, second[31:19]}; reading 070 moves on   074 write: empties it
 //  100 + 40 k, output k: 00 {inv [8], mode [2:0]}   04 period ns   08 high ns   0C first   10 fine delay   14 the eight bits of mode 3   20 second, 24 tick   28 write {level [16], fine [12:4], bit [2:0]}: the edge
-//                        goes into the queue   2C write: empties the queue; read {waiting}   30 {late, sent}
+//                        goes into the queue   2C write: empties the queue; read {armed [5], waiting [4:0]}   30 {late, sent}
 //  300 IRIG out: {on}   304 {hh, mm, ss} in decimal digits [22:0]   308 {leap [31], yy [23:16], ddd [9:0]}   30C second of the day   310 the second it belongs to   314 control bits   318 write: load   31C {lost, waiting, running}
 //  340 IRIG in: {inv [8], input [3:0]}   344..350 the frame's places 0..99   354 second   358 tick   35C {locked [31], errors [27:16], frames [15:0]}
 `default_nettype none
@@ -29,12 +29,12 @@ module timing_core #(parameter NCH = 4, NOUT = 2, NC = 112, PER = 4, TICKS = 125
         .look(look), .seen(seen), .runs(runs), .flush(flush), .pop(pop), .have(have), .full(full), .out(st), .lost(lost));
     // ---- outputs
     reg [2:0] mode [0:NOUT-1]; reg [NOUT-1:0] inv = {NOUT{1'b0}}, push = {NOUT{1'b0}}, wipe = {NOUT{1'b0}}; reg [29:0] per [0:NOUT-1], high [0:NOUT-1], first [0:NOUT-1]; reg [8:0] fine [0:NOUT-1];
-    reg [7:0] same [0:NOUT-1]; reg [31:0] ev_s = 32'd0; reg [26:0] ev_t = 27'd0; reg [12:0] ev_w = 13'd0; wire [4:0] ew [0:NOUT-1]; wire [15:0] el [0:NOUT-1], es [0:NOUT-1]; wire irig;
+    reg [7:0] same [0:NOUT-1]; reg [31:0] ev_s = 32'd0; reg [26:0] ev_t = 27'd0; reg [12:0] ev_w = 13'd0; wire [4:0] ew [0:NOUT-1]; wire [NOUT-1:0] ea; wire [15:0] el [0:NOUT-1], es [0:NOUT-1]; wire irig;
     initial for (i = 0; i < NOUT; i = i + 1) begin mode[i] = 3'd0; per[i] = 30'd100; high[i] = 30'd50; first[i] = 30'd0; fine[i] = 9'd0; same[i] = 8'd0; end
     genvar g;
     generate for (g = 0; g < NOUT; g = g + 1) begin : o
         out_chan u_o (.clk(clk), .start_a(start_a), .irig(irig), .sec_a(sec_a), .tick_a(tick_a), .mode(mode[g]), .inv(inv[g]), .period(per[g]), .high(high[g]), .first(first[g]), .same(same[g]),
-            .fine(fine[g]), .push(push[g]), .ev({ev_w, ev_s, ev_t}), .flush(wipe[g]), .waiting(ew[g]), .late(el[g]), .sent(es[g]), .bits(bits[8*g+7:8*g]), .tap(tap[9*g+8:9*g]));
+            .fine(fine[g]), .push(push[g]), .ev({ev_w, ev_s, ev_t}), .flush(wipe[g]), .waiting(ew[g]), .armed(ea[g]), .late(el[g]), .sent(es[g]), .bits(bits[8*g+7:8*g]), .tap(tap[9*g+8:9*g]));
     end endgenerate
     // ---- IRIG-B
     reg it_on = 1'b0, it_load = 1'b0; reg [22:0] it_hms = 23'd0; reg [31:0] it_day = 32'd1, it_at = 32'd0; reg [16:0] it_sod = 17'd0; reg [17:0] it_cf = 18'd0; wire it_run, it_wait, it_lost;
@@ -91,13 +91,13 @@ module timing_core #(parameter NCH = 4, NOUT = 2, NC = 112, PER = 4, TICKS = 125
             6'h0C: ro <= {2'd0, first[ok]};
             6'h10: ro <= {23'd0, fine[ok]};
             6'h14: ro <= {24'd0, same[ok]};
-            6'h2C: ro <= {27'd0, ew[ok]};
+            6'h2C: ro <= {26'd0, ea[ok], ew[ok]};
             6'h30: ro <= {el[ok], es[ok]};
             default: ro <= {20'hDEAD0, addr};
         endcase
         case (addr)
             12'h000: rt <= 32'h54494D45;
-            12'h004: rt <= 32'h20261226;
+            12'h004: rt <= 32'h20261231;
             12'h008: rt <= scratch;
             12'h00C: begin rt <= 32'd0; rt[31:28] <= NCH; rt[27:24] <= NOUT; rt[19:8] <= NC * PER; rt[7:0] <= LAG; end
             12'h010: begin rt <= 32'd0; rt[NCH-1:0] <= busy; rt[31] <= full; end

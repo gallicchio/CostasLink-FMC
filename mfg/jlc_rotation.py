@@ -340,8 +340,8 @@ JLC_ROTATION_BY_PART = {
                                    "KiCad's angle: look that the dot on its lid lies at the board's pin-1 mark"),
     "C125098": (0, "predicted", "LTST-C191KGKT yellow-green 0603 LED (D1211-D1217): JLCPCB's arrow points at the left "
                                 "pad, their pad 1, at 0 deg; ours has pad 1 (LED_K, the cathode) on the left"),
-    "C41411782": (0, "predicted", "SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode symbol has its bar at the left pad, "
-                                  "their pad 1, at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on the left"),
+    "C353298": (0, "predicted", "SMF20A TVS on D_SOD-123F (D351): JLCPCB's diode has its bar and '-' on the left, their pad 1, "
+                                "at 0 deg; ours has pad 1 (the cathode, on JACK_IN) on the left"),
     # two pads and no polarity, though the footprint is a diode's
     "C19626254": (0, "symmetric", "PESD0402V05 on D_0402_1005Metric: a bidirectional ESD diode (JLCPCB's listing says "
                                   "so), either way round"),

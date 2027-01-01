@@ -8,7 +8,7 @@ extern "C" {
 #include "../sw/clfmc_io.c"
 }
 static VerilatedContext ctx; static std::unique_ptr<Vnocard_core> v; static std::mt19937 rng(7);
-static double now_s = 0, nd = 0, nr = 0; static io_state io = {0}; static bool stopped = false;
+static double now_s = 0, nd = 0, nr = 0; static io_state io = {}; static bool stopped = false;
 static void tick() {
     now_s += 10e-9; v->clk = 1; v->eval(); v->clk = 0; v->eval();
     while (nd < now_s) { nd += 12.5e-9 * (1 - 3e-6); if (!v->dco_stop) { v->dco = 1; v->eval(); v->dco = 0; v->eval(); } }
@@ -35,11 +35,11 @@ void wr(uint32_t off, uint32_t val) {
     }
     fprintf(stderr, "a write to %x without an answer\n", off); stopped = true;
 }
-void wait_us(unsigned us) { long n = (long)us * 100, next = 100000L * 20; for (long k = 1; k <= n; k++) { tick(); if (k % next == 0) io_feed(&io); } }
+void wait_us(unsigned us) { for (long n = (long)us * 100; n > 0; n--) tick(); }
 int i2c_dev(int, const uint8_t *, int, uint8_t *, int) { return -1; }
 int main() {
     v.reset(new Vnocard_core(&ctx)); v->rstn = 0; for (int k = 0; k < 40; k++) tick(); v->rstn = 1; for (int k = 0; k < 20; k++) tick();
-    io_leave(&io); printf("clfmc_io 1\n"); fflush(stdout);
+    io_leave(&io); printf("clfmc_io 2\n"); fflush(stdout);
     static char l[1 << 16]; while (!stopped && fgets(l, sizeof l, stdin)) { io_line(&io, l, stdout); fflush(stdout); }
     io_leave(&io); return stopped;
 }

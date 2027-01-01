@@ -28,7 +28,7 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 - **Echoes and Wi-Fi were checked against the decision for the first time (2026-12-29, computed):** set the thresholds on received messages, not on the idle alone; keep silent about 0.1 us after an answer (`gateware/fastpath/quiet.v`, simulated, not in the bring-up core); indoors dishes rather than horns; on a roof one good height. `sim/concept/NOTES.md` section 5.
 - **Each comparator's window is found by a sweep of its own DAC:** the legs' common level differs by 21 mV (1 sd) from board to board. `clfmc.py windows` does it, all nine at once, and `acceptance` includes it (simulated board only: zeros within 2 mV, slopes within 2 %).
 - **The bring-up program would have stopped on a good card, and no longer does:** it read each comparator 0.2 ms after moving its threshold, whose filter takes 1 ms. The simulated board had no such filter; it has one now, and the program waits 7 ms.
-- **The fan blows across the card at 2 m/s or more, or along it at 3 m/s or more.** On the real T outline the PA's lead is 87 C with 2 m/s along (limit 85), 74 C across; `sim/thermal.py` gates this.
+- **The fan blows across the card at 2 m/s or more, over both faces.** The PA's lead is 77 C then (82 from 15 V in the jack; limit 85), and over its limit with air along the card, 91 C at 2 m/s and 86 at 3; `sim/thermal.py` gates both supplies and stops when the watts placed are not the watts that come in.
 - **The pilot tones depend on the tone gate's duty cycle:** -86 and -88 dBm at 49 %, gone at 47.6 and 47.8 %; the even lines (5.0, 5.5, 6.0 GHz) are the fallback.
 - **The T/R switch's three lines are solved in 3D** (`sim/field/TR_SWITCH.md`): 21.4 dB of return loss or better on ANT, 23.6 on TX IN, 19.9 on RX OUT, 4.9 to 6.0 GHz, with In1 cut away under eight pads. Without the cuts ANT had 13.5 dB, short of the 15 dB gate.
 
@@ -39,7 +39,7 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 - **A box states a fact that no netlist check tests.** Two readers held all 373 against the data sheets, the model and the studies and about 60 were corrected; six more took every sentence the same day, and 70 more were. After a change of a value look for the boxes that quote it.
 - What writing the reasons brought to light: REF IN bears -2 to +2.5 V, not +5 (its label on the board said so); pulling the DC jack's plug restarts the card; the board's back was printed "rev B" (`tools/marks_check.py` asks now).
 - **Every comment was held against the board and the README on 2026-12-29 (Prompt 147; `docs/DESIGN_NOTES.md` 19.28).** The board changed for it: the three thermistors stand at the parts they are named for, seven pull-downs are 2.2 kohm, R795 hangs
-  on the outputs' own 5 V, IN4's and IN5's limits stand under their own jacks (`tools/revc_words_round.py` did it once; nothing calls it again). The resistor arrays RN700, RN701, RN720, RN721 are drawn as such: 1097 parts.
+  on the outputs' own 5 V, IN4's and IN5's limits stand under their own jacks (`tools/revc_words_round.py` did it once; nothing calls it again). The resistor arrays RN700, RN701, RN720, RN721 are drawn as such. The board has 1104 parts since 2026-12-31.
 - `tools/sch_words_check.py` stops on a comment that names a part, net or chip that is not there; `tools/sch_text_check.py` on two boxes with less than 1 mm between them.
   **For a next spin, not worth one of its own:** what 19.28 lists last; R1510, 100 ohm in the clock line of the Si549's bus, stands 160 mm from the connector and would slow the edge there only if it stood beside it.
 
@@ -54,7 +54,7 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 ## Rev C, 2026-12-26
 
 **Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
-with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 51 tests with rev C's program, and its acceptance run stops on 1523 of 2046 planted faults; every other one has a written reason (2026-12-29).
+with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 72 tests with rev C's program, and its acceptance run stops on 1523 of 2046 planted faults; every other one has a written reason (2026-12-29).
 
 **Not proved:** the station clock's jitter, the tone's level and the monitor's size are computed. Rev C's bring-up bitstreams for the ZedBoard and the ZCU102 are built, with the clockless table in both, and in time (0.15 and 0.30 ns to spare), so is the ZCU102's with the timing core (0.23 ns; built before the table), and every line places on all five carrier slots; none has met a card.
 
@@ -63,7 +63,7 @@ with its part; the plotted copper joins what the circuit joins (`tools/net_plott
 **There is a release candidate: `mfg/release_revC/`.** Nothing has been ordered. `docs/REVC_PLAN.md` says what rev C is and lists the decisions Jason can turn round; `docs/GATES.md` says which check asks what.
 
 - **The board is made from rev B's**, not generated anew: `python3 tools/revc_build.py place`, `pair`, `route 25 FORMER`. Every change to rev B's copper is in `tools/revc_eco.py`, every new part's place in `tools/revc_place.py`. Each stage starts itself under a limit of
-  16 GB. Then `python3 tools/revc_review.py build/revC/s7.kicad_pcb hardware/CostasLink-FMC.kicad_pcb` (the review's changes: the mute's track, seven ground vias, the 12 V pour under the DC jack's live foot, the 3.8 V converter's wider switch node), then `python3 tools/revc_feed_diodes.py IN OUT` (2026-12-29: a Schottky diode at each antenna feed, DESIGN_NOTES 19.25), then `python3 tools/revc_sheet_round.py IN OUT` (2026-12-29: two parts and seven values that the data sheets ask for, 19.26), `tools/trial_checks.py`, and when it has passed `tools/trial_checks.py --install`, which runs nothing and refuses if a source has changed since.
+  16 GB. Then `python3 tools/revc_review.py build/revC/s7.kicad_pcb hardware/CostasLink-FMC.kicad_pcb` (the review's changes: the mute's track, seven ground vias, the 12 V pour under the DC jack's live foot, the 3.8 V converter's wider switch node), then `python3 tools/revc_feed_diodes.py IN OUT` (2026-12-29: a Schottky diode at each antenna feed, DESIGN_NOTES 19.25), then `python3 tools/revc_sheet_round.py IN OUT` (2026-12-29: two parts and seven values that the data sheets ask for, 19.26), then `python3 tools/revc_astra_round.py IN OUT` (2026-12-31: what the third review asked for, 19.29), `tools/trial_checks.py`, and when it has passed `tools/trial_checks.py --install`, which runs nothing and refuses if a source has changed since.
 - **The router** (`tools/multi_route.cpp`) needs 1.9 GB and about a minute a pass; from a former answer it is whole in 5 to 10 passes. `tests/test_router.py` holds the faults it once had.
 - **Before the order:** the Si549 (Y1510, since 2026-12-28 the stocked 549BACB001937ACG) and the ADL5380 (U850) are pre-ordered at JLCPCB since 2026-12-30 and must be booked in; eight scarce parts were bought from its shelf the same day and come from "My parts lib"; twelve end-launch jacks are bought and soldered by hand. The top of `mfg/release_revC/FABRICATION_NOTES.txt` has them.
 - The leak along the board from the TX jack to the transmit/receive switch's other jacks is -56 dB or less (3D solve), under the switch's own -51 dB (data sheet).
@@ -254,14 +254,14 @@ faults, 286 have a written reason, 75 have none yet (listed by kind in DESIGN_NO
      before the order, on Jason's word (Prompt 105):
      - the PA's paddle: the 8V0_PA trunk on In4 moved east of it (`tools/hand_repair.py` 9), 7 ground vias in it
        instead of 2; the lead 82 C at 2 m/s instead of 93 (its rating 85 C). On rev C's T outline (2026-12-28) it is
-       87 C with that air along the card and 74 C with it across: the fan blows across, or along at 3 m/s;
+       over the limit with that air along the card (91 C; line 31): the fan blows across;
      - `sim/thermal.py`: the plate is the board's own outline (it was a constant 120 mm, and nine parts were off it
        as NaN), parts off it and NaN are errors, and it is a release gate at 2 m/s and more;
      - the DC jack's diode D350: pours of its two nets on B.Cu at its pads (`tools/hand_repair.py` 10); it had bare
        pads and 0.2 mm tracks for up to 2.5 A;
      - the TPS7A94s' power-good at 87 % (255 k, 261 k, 121 k over 12.4 k), so that no corner of the sheet's limits
        holds the translators off;
-     - the fan eFuse's ILM 6.65 k (0.5 A), inside the sheet's range;
+     - the fan eFuse's ILM 6.65 k (0.5 A), inside the sheet's range (rev C: 6.49 k since 2026-12-31, for 6.65 k is its very end);
      - no paste on the seven DNP parts (`tools/post_fixups.py` 6f, and a release check);
      - `tools/final_checks.py` exits 1 when a gate is not met; the release fails on a fitted part without a code;
      - documents: the arms' gain (1.81), the VCO gain's source and 100 and 130 MHz/V swept, the fan's limit, the
@@ -277,6 +277,7 @@ faults, 286 have a written reason, 75 have none yet (listed by kind in DESIGN_NO
      into the receiver (DESIGN_NOTES 19.11, `sim/bias_tee_leak.py`). The receive feed (L1351) stays fitted for a
      masthead LNA. To use the transmit feed, solder a 1 uH 1008 at L1301 (ORDER_NOTES lists spares to buy) and
      measure the leak again.
+   - **Round 3 ran on 2026-12-31 on rev C as released and is answered** (GPT-6.3 Astra, 110 findings; `design-reviews/EVALUATION_ROUND3.md`, `docs/DESIGN_NOTES.md` 19.29, Prompt 151).
    - Known before the round: no copper layer-number markers on the board (CLAUDE_PCB.md section 5, "Layer
      markers"). Searched on 2026-12-16 (Prompt 100): the routed board has no 10 x 2.2 mm spot clear of tracks, pads
      and vias on all eight layers, even with In4's pours ignored, so they cannot go in without moving copper, and

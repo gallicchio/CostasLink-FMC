@@ -76,8 +76,9 @@ def rows():
     assert all(v == 1.0 for q in (horn, dish_) for v in q["rooms_that_work_with_both_cures"].values()), "the texts say that both cures rescue every room"
     m1, m0 = (bb["check"]["margins by the sheet's curves: phase (degrees), gain (dB), at MHz"]["this board, " + k] for k in ("1 pF", "0.5 pF fitted"))
     table = [
-        ("README.md", r"The sum is \*\*%s ns typical\*\* \(%s to %s over" % (N, N, N), [typ, lo, hi]),
-        ("README.md", r"\*\*%s ns typical, %s to %s\*\*; about 13 ns" % (N, N, N), [typ, lo, hi]),
+        ("README.md", r"The sum is \*\*%s ns typical\*\*, and about 13 ns once" % N, [typ]),
+        ("README.md", r"on either side of it gave %s and %s ns; they show" % (N, N), [lo, hi]),
+        ("README.md", r"\*\*%s ns typical\*\* \(%s and %s in two cases" % (N, N, N), [typ, lo, hi]),
         ("README.md", r"comparators, 10 to 90 %% \| %s ns, with 10 to %s %%" % (N, N), [lat["edge_10_90_ns"]["at_comparators"], built["over"]]),
         ("README.md", r"\| %s dB for the 3 x 3 grid, %s dB for the 5 x 5: one false" % (N, N), [d3, d5]),
         ("README.md", r"%s dB at the peak and the 5 x 5 %s \(one" % (N, N), [d3, d5]),

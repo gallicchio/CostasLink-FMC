@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""test_faults.py - do the tests see a fault? One line of the gateware is changed at a time, in a copy under build/, the simulators are built from the copy, and test_timing.py must fail."""
+"""test_faults.py - do the tests see a fault? One line of the gateware is changed at a time, in a copy under build/, the simulators are built from the copy, and test_timing.py must fail.
+    python3 gateware/timing/tb/test_faults.py [numbers of faults]          JOBS=5: so many at a time, each in its own copy"""
 import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UP = os.path.dirname(HERE)
@@ -32,37 +34,51 @@ FAULTS = [
     ("irig_tx.v", "running <= 1'b0; lost <= 1'b1;", "lost <= 1'b1;", "the code goes on after the time has jumped"),
     ("irig_rx.v", "long_ != (idx == 7'd100 || ten == 4'd9)", "1'b0", "marks in wrong places are taken"),
     ("bus_cross.v", "if (t[TO] || (ack_s", "if ((ack_s", "the bus waits for ever for a clock that stands"),
-    ("bus_cross.v", "if (ack_s == req) begin a_ <= awaddr; d_ <= wdata; we <= 1'b1; req <= ~req; end", "begin a_ <= awaddr; d_ <= wdata; we <= 1'b1; if (ack_s == req) req <= ~req; end", "an access under way is overwritten"),
+    ("bus_cross.v", "a_ <= awaddr; d_ <= wdata; we <= 1'b1; req <= ~req; cancel <= 1'b0; end", "a_ <= awaddr; d_ <= wdata; we <= 1'b1; req <= ~req; end", "the withdrawal of a lost write withdraws the next ones too"),
+    ("out_chan.v", "if (lev && !o_lev) begin", "if (1'b0) begin", "a late fall is dropped, and the output stays high"),
+    ("out_chan.v", "waiting < 5'd15 || (waiting == 5'd15 && !ev[71])", "waiting != 5'd16", "a rise takes the queue's last place, and its fall is refused"),
+    ("out_chan.v", "now_ <= 1'b0; gone <= 1'b0; eb <= 8'd0; eb1 <= 8'd0; end", "end", "an edge leaves at the tick in which the queue is emptied"),
+    ("stamps.v", "if (flush || hush) begin wp", "if (flush) begin wp", "stamps on their way come after the memory was emptied"),
+    ("stamps.v", "sum = sum + {4'd0, miss_q[i]}", "sum = sum | {4'd0, miss_q[i]}", "stamps lost in one tick count as one"),
+    ("bus_cross.v", "wr_en <= we & ~cancel_s", "wr_en <= we", "a write that was called lost is done when the clock is back"),
+    ("bus_cross.v", "gone <= gone + 16'd1;", "gone <= gone;", "a lost write is called done"),
+    ("bus_cross.v", "blind <= blind + 16'd1;", "blind <= blind;", "a read without an answer is taken for a number"),
+    ("out_chan.v", "armed = st == SETTLE || st == ARMED;", "armed = 1'b0;", "an edge on its way to the pad is not told"),
+    ("clock_alive.v", "wire bad = quiet[5] || !lk;", "wire bad = !lk;", "the pads stay driven when the station's clock stops"),
 ]
 
 
+def one(i):
+    """Plant fault i in a copy of its own, build it, run the tests: the names of the tests that fail."""
+    f, a, b, what = FAULTS[i]
+    out = os.path.join(OUT, str(i))
+    shutil.rmtree(out, ignore_errors=True)
+    for d in ("gateware/timing", "gateware/bringup/rtl"):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns("__pycache__"))
+    p = os.path.join(out, "gateware", "timing", "rtl", f)
+    s = open(p).read()
+    assert s.count(a) == 1, (f, a, s.count(a))
+    open(p, "w").write(s.replace(a, b))
+    sim = os.path.join(out, "build", "timing_sim")
+    r = subprocess.run([os.path.join(out, "gateware/timing/tb/build.sh")], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k not in ("SIM_OUT", "RTL", "PER")})
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "test_timing.py"), "--first"], capture_output=True, text=True, env=dict(os.environ, TIMING_SIM=sim), timeout=900)
+        seen = [x.split()[1] for x in r.stdout.splitlines() if x.startswith("FAULT")]
+        assert seen or " passed" in r.stdout, r.stdout[-2000:] + r.stderr[-2000:]
+    except subprocess.TimeoutExpired:
+        seen = ["(no end)"]
+    shutil.rmtree(out, ignore_errors=True)
+    print("%2d %-13s %-66s %s" % (i, f, what, "seen by " + " ".join(seen) if seen else "NOT SEEN"), flush=True)
+    return bool(seen)
+
+
 def main():
-    only = sys.argv[1:]
-    missed = n = 0
-    for i, (f, a, b, what) in enumerate(FAULTS):
-        if what is None or (only and str(i) not in only):
-            continue
-        shutil.rmtree(OUT, ignore_errors=True)
-        for d in ("gateware/timing", "gateware/bringup/rtl"):
-            shutil.copytree(os.path.join(ROOT, d), os.path.join(OUT, d), ignore=shutil.ignore_patterns("__pycache__"))
-        p = os.path.join(OUT, "gateware", "timing", "rtl", f)
-        s = open(p).read()
-        assert s.count(a) == 1, (f, a, s.count(a))
-        open(p, "w").write(s.replace(a, b))
-        sim = os.path.join(OUT, "build", "timing_sim")
-        r = subprocess.run([os.path.join(OUT, "gateware/timing/tb/build.sh")], capture_output=True, text=True)
-        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
-        try:
-            r = subprocess.run([sys.executable, os.path.join(HERE, "test_timing.py")], capture_output=True, text=True, env=dict(os.environ, TIMING_SIM=sim), timeout=400)
-            seen = [x.split()[1] for x in r.stdout.splitlines() if x.startswith("FAULT")]
-        except subprocess.TimeoutExpired:
-            seen = ["(no end)"]
-        n += 1
-        missed += not seen
-        print("%2d %-13s %-66s %s" % (i, f, what, "seen by " + " ".join(seen) if seen else "NOT SEEN"), flush=True)
-    shutil.rmtree(OUT, ignore_errors=True)
-    print("%d of %d seen" % (n - missed, n))
-    return missed
+    todo = [i for i in range(len(FAULTS)) if not sys.argv[1:] or str(i) in sys.argv[1:]]
+    with ThreadPoolExecutor(int(os.environ.get("JOBS", 5))) as pool:
+        seen = list(pool.map(one, todo))
+    print("%d of %d seen" % (sum(seen), len(seen)))
+    return len(seen) - sum(seen)
 
 
 if __name__ == "__main__":

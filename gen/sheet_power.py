@@ -369,7 +369,7 @@ def draw(c):
     note(27.94, 434.34, "U350, the same part for the DC jack.\n"
          "- On above 10.0 V, off above 17.2 V, back below 15.6 V: a laptop's 20 V does no harm, the card takes no notice of it.\n"
          "- The limit is about 2.5 A (1.33k).\n"
-         "- AUXOFF rises when this switch is fully on: JACK_GOOD, about 1.3 to 1.8 V, which U200 compares with 1.20 V.\n"
+         "- AUXOFF rises when this switch is fully on: JACK_GOOD, 1.5 to 2.5 V (51k over 10k), which U200 compares with 1.20 V.\n"
          "- It is pulled up from the jack itself, so an empty jack can never hold the carrier's supply off.", cols=54)
     note(27.94, 477.52, "The way from the jack:\n- D350 lets nothing through if the plug's poles are swapped.\n"
          "- A supply that is plugged in can ring to twice its voltage. C351's own resistance damps the ring, and D351 holds what is left under the 28 V "
@@ -380,7 +380,7 @@ def draw(c):
         "one source there is no moment when half of the card is awake and the other half is not.", cols=54)
     warn(27.94, 510.54, "THE JACK: 11 TO 15 V, 3 A, CENTRE POSITIVE\nThe carrier alone is enough for first tests, not for everything on. Pulling the plug while the card runs restarts it: "
          "before U200 takes over, the bus falls below 8.9 V, where the switchers stop.", cols=54)
-    warn(147.32, 510.54, "%.0f W IN A CARD NEED AIR\n2 m/s across it, or 3 m/s along it. A 12 V fan on the card's own header does that." % (t["12V_BUS"]["total"] * 0.012), cols=54)
+    warn(147.32, 510.54, "%.0f W IN A CARD NEED AIR\n2 m/s across it, over both faces. A 12 V fan on the card's own header does that, fed with 12 V." % (t["12V_BUS"]["total"] * 0.012), cols=54)
 
     # ==== the two switchers ============================================================================================
     xs = 312.42
@@ -391,9 +391,9 @@ def draw(c):
         down(rlo, xf_, fb_[1], drop=G, text="right")
     sw1, sw2 = xy(b1, "SW"), xy(b2, "SW")
     sig(xf1 + 3 * G, sw1[1] - 33.0, "5.52 V, %s, ripple 1.4 mV peak to peak (computed)" % amp("5V5_SW"), at=(xf1 + 4 * G, sw1[1]), cols=20)
-    sig(xf2 + 3 * G, sw2[1] - 33.0, "3.79 V, %s" % amp("3V8_SW"), at=(xf2 + 4 * G, sw2[1]), cols=20)
+    sig(xf2 + 3 * G, sw2[1] - 33.0, "3.86 V, %s" % amp("3V8_SW"), at=(xf2 + 4 * G, sw2[1]), cols=20)
     note(274.32, 163.83, "U320 and U330, TPS62933F: a step-down switcher, 3 A at most. At SW stands 12 V, 0 V, 12 V, ... and the coil averages it.\n"
-         "- 59k over 10k makes 5.52 V, 37.4k over 10k makes 3.79 V (0.8 V at FB).", cols=46)
+         "- 59k over 10k makes 5.52 V, 38.3k over 10k makes 3.86 V (0.8 V at FB). They are 0.1 % parts: the 5.5 V must stay under the 5.7 V that the linear regulators bear.", cols=46)
     note(365.76, 163.83, "What the small parts set:\n- 12k at RT: 1.7 MHz.\n- 10 nF at SS: the output rises in 1.5 ms.\n- 100k over 14.7k at EN: on above 9.4 V of bus.", cols=46)
     why(274.32, 271.78, "WHY SWITCHERS FIRST, LINEAR AFTER\nA linear regulator burns what it takes away. From 12 V, linear regulators alone would take %.0f W for these loads; "
         "with the switchers the card takes %.0f W, and most regulators have half a volt left to burn." % (linear, t["12V_BUS"]["total"] * 0.012), cols=46)

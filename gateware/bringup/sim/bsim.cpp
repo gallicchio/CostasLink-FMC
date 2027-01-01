@@ -6,7 +6,7 @@
 //                        loop_ns: once round the card for a clockless answer; gate_ns: each gate of its settling chain; slow_tx0 to 7, slow_cmp0 to 7: ns more by that pair, by that comparator
 //   ! volts JACK V       a voltage at an input jack ("none": open)        ! cable OUTn INm [dB]    a cable from an output ("none": pulled) to an input, with a pad
 //   ! cable TXOUT RXIN dB  a cable with a pad in place of the load; its delay goes into loop_ns
-//   ! cable REFOUT REFIN  the same between those two ("cable none REFIN": pulled)
+//   ! cable REFOUT REFIN [DB]  the same between those two ("cable none REFIN": pulled)
 //   ! v NET              a net's voltage                                  ! run US              time passes and nobody feeds the watchdog
 //   ! get NAME           tx_hz tx_dbm lo_hz vcxo_hz beat_hz att_tx att_rx code writes time theta tx_on pa tr (1: the T/R switch at transmit) tone_ant (1: the tone goes to the ANT jack) cal (volts at CAL_ON) ref_tx ref_rx ref_out st_hz gbt tone_hz
 //   ! log                what the board, the bus or the gateware did against a rule since the last time, "none" if nothing      ! leave
@@ -31,7 +31,7 @@ static VerilatedContext ctx;
 static std::unique_ptr<Vsim_top> v;
 static std::mt19937 rng(7);
 static double now_s = 0, next_dco = 0, next_ref = 0;
-static io_state io = {0};
+static io_state io = {};
 static int owe_b = 0, owe_r = 0, edges_other = 0;
 struct Pin { int p = -1, n = -1; };
 static std::map<std::string, Pin> fmc;
@@ -48,7 +48,7 @@ static void jacks() {                                                   // a vol
         if (cable_[k] >= 0) { x = b.v_at(out_jack[cable_[k]]); r = 4; if (pad_[k] > 0) { x *= 2 * 50 / 54.0 * std::pow(10, -pad_[k] / 20); r = 50; } }
         q.v[k & 1] = x; q.rs[k & 1] = r;
     }
-    b.solve_jacks();
+    b.solve_jacks(); b.over_jacks();
 }
 // The clockless answer (rtl/fast_answer.v): while it is on, a line of a window comparator moves only so long after the pairs that made it move: once round the card, without the clock.
 // loop_ns: from the pairs over the air path or a cable to the FPGA's pins and through it, back to the pairs. slow_tx, slow_cmp: more for one pair, one comparator (a fault, a longer track).
@@ -174,7 +174,7 @@ static void pass(double us, bool feed) {                                // board
     for (long k = 1; k <= n; k++) { tick(); if (feed && k % next == 0) io_feed(&io); }
 }
 // A wait of 10 us to 1 ms is one for the gateware and the converter, whose clocks are not squeezed: point() in sw/clfmc.py waits so for its samples. It passes in full.
-void wait_us(unsigned us) { bool full = us >= 10 && us < 1000; slow_now = full ? 1 : SLOW; pass(full ? us * (double)SLOW : us, true); slow_now = SLOW; }
+void wait_us(unsigned us) { bool full = us >= 10 && us < 1000; slow_now = full ? 1 : SLOW; pass(full ? us * (double)SLOW : us, false); slow_now = SLOW; }
 int i2c_dev(int, const uint8_t *, int, uint8_t *, int) { return -2; }
 
 int main(int argc, char **argv) {
@@ -201,7 +201,7 @@ int main(int argc, char **argv) {
     v->rstn = 1;
     for (int k = 0; k < 10; k++) tick();
     b.log.clear();
-    printf("clfmc_io 1\n"); fflush(stdout);
+    printf("clfmc_io 2\n"); fflush(stdout);
     static char l[1 << 16];
     while (fgets(l, sizeof l, stdin)) {
         if (l[0] != '!') { io_line(&io, l, stdout); fflush(stdout); continue; }
@@ -213,9 +213,9 @@ int main(int argc, char **argv) {
             else if (n == "edges") edges_other = y > 0; else if (m.count(n)) *m[n] = y; else { printf("bad\n"); fflush(stdout); continue; }
             printf("ok\n");
         } else if (op == "volts") { int k = atoi(n.c_str() + 2); jack_v[k] = x == "none" ? NAN : y; cable_[k] = -1; printf("ok\n"); }
-        else if (op == "cable" && (n == "REFOUT" || x == "REFIN")) { b.ref_loop = n == "REFOUT"; printf("ok\n"); }
+        else if (op == "cable" && (n == "REFOUT" || x == "REFIN")) { b.ref_loop = n == "REFOUT"; b.ref_pad = 0; s >> b.ref_pad; if (b.ref_loop) b.plugged("REFIN"); printf("ok\n"); }
         else if (op == "cable" && n == "TXOUT") { double d = 0; s >> d; b.air_db = -d; printf("ok\n"); }
-        else if (op == "cable") { { int k = atoi(x.c_str() + 2); double d = 0; s >> d; pad_[k] = d; jack_v[k] = NAN; cable_[k] = n == "none" ? -1 : atoi(n.c_str() + 3); } printf("ok\n"); }
+        else if (op == "cable") { { int k = atoi(x.c_str() + 2); double d = 0; s >> d; pad_[k] = d; jack_v[k] = NAN; cable_[k] = n == "none" ? -1 : atoi(n.c_str() + 3); if (cable_[k] >= 0) b.plugged("IN" + std::to_string(k)); } printf("ok\n"); }
         else if (op == "v") printf("%.6g\n", b.volts(b.net(n)));
         else if (op == "run") { pass(atof(n.c_str()), false); printf("ok\n"); }
         else if (op == "get") {
@@ -227,7 +227,15 @@ int main(int argc, char **argv) {
         } else if (op == "log") { if (b.log.empty()) printf("none"); const char *sep = ""; for (auto &e : b.log) { printf("%s%s (%d)", sep, e.first.c_str(), e.second); sep = "; "; } printf("\n"); b.log.clear(); }
         else if (op == "clk") printf("%.9g\n", b.clk(b.net(n)));
         else if (op == "used") { const char *sep = ""; for (auto &e : b.used) { printf("%s%s", sep, e.c_str()); sep = ";"; } printf("\n"); }
-        else if (op == "leave") { io_leave(&io); printf("ok\n"); }
+        else if (op == "leave") { int e = io_leave(&io); if (e) printf("left on %x\n", e); else printf("ok\n"); }
+        else if (op == "idle") {                                        // the host is silent for so many ms of the helper's clock: its poll loop
+            unsigned ms = (unsigned)atoi(n.c_str()), k; int e = 0;
+            for (k = 50; k <= ms && !(e = io_idle(&io, k, k)); k += 50) pass(50e3, false);
+            if (e) io_leave(&io);
+            printf(e ? "left\n" : "ok\n");
+        }
+        else if (op == "nak") { b.deaf_at = strtol(n.c_str(), 0, 16); b.deaf_from = atoi(x.c_str()); int m = 1; s >> m; b.deaf_n = m; printf("ok\n"); }      // nak ADDR K N: of the next transactions with ADDR, N from the K-th on (0: the next) are not acknowledged
+        else if (op == "stick") { if (x == "none") b.stuck.erase(b.net(n)); else b.stuck[b.net(n)] = y; printf("ok\n"); }                                     // a net held at so many volts from now on
         else printf("bad\n");
         fflush(stdout);
     }

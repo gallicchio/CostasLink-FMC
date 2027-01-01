@@ -237,7 +237,7 @@ def say_rows(yd, yc, yp, ye):
     note(x1, y + 11 * G, "At rest all of this is off, and the card is a plain fast radio.", cols=72)
     why(76 * G, y, "WHY HERE AND NOWHERE ELSE\nWhat reaches the open end of a line comes back. 50 ohm, the line's own, takes it in: once, after the last of the three.", cols=30)
     why(101 * G, y, "WHY 2.48 V\nThe flip-flops want the higher wire of a pair at 2.0 V or more; LVDS has 1.2 V. Behind its 100 nF the pair may stand where we like.", cols=30)
-    note(161 * G, y, "JITTER, computed from the data sheets\n- the 250 MHz at the FPGA: 0.11 ps rms (12 kHz to 20 MHz)\n- CLK OUT: 0.17 ps, 0.6 at worst\n"
+    note(161 * G, y, "JITTER, modelled from typical figures, no limits\n- the 250 MHz at the FPGA: 0.11 ps rms (12 kHz to 20 MHz)\n- CLK OUT: 0.17 ps, 0.6 in our worst case\n"
          "- a time stamp in the FPGA: 5 ps (measured on a bare ZCU102)\nThe clock is not what limits a time stamp.", cols=40)
     why(195 * G, y, "WHY ONE OSCILLATOR FOR ALL\nOscillators wander against each other. Carrier, time stamps and jacks from one source wander together: what the link "
         "measures at the antenna then holds at the jack.", cols=40)
@@ -489,8 +489,8 @@ def supplies(x, top):
     finish(a)
     finish(b)
     y = yp + 5 * G
-    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of one microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out. Not more than 1 uF: the buffer wants its supply up in 20 ms.\n"
+    note(x + 14 * G, y, "Two TPS7A94: 3.30 V, 1 A, noise of one microvolt.\n- R1502 sets the voltage (150 uA x 22 kohm), C1502 keeps its noise out. Not more than 1.5 uF: the buffer wants its supply up in 20 ms.\n"
          "- ST_EN turns both on; PG_ST is high when both are up.", cols=46)
     why(x + 14 * G, y + 11 * G, "WHY A SUPPLY OF ITS OWN\nAn edge moves when its chip's supply moves. The switcher's ripple and the other chips' currents stay outside.", cols=40)
     why(x + 49 * G, y, "WHY A SECOND ONE FOR THE JACKS\n125 MHz into 50 ohm is 33 mA on and off. The flip-flops, which make the edges, should not feel it.", cols=40)
-    warn(x + 49 * G, y + 11 * G, "3.57 V OR MORE AT C1500\nthe regulator's input: to be checked with everything on. Below 3.54 V it may let the switcher's ripple through.", cols=40)
+    warn(x + 49 * G, y + 11 * G, "3.57 V OR MORE AT C1500\nthe regulator's input: to be checked with everything on (computed: 3.66 V or more). Below 3.54 V it may let the switcher's ripple through.", cols=40)

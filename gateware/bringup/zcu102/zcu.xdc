@@ -17,7 +17,8 @@ set_property -dict {PACKAGE_PIN A13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_
 set_property -dict {PACKAGE_PIN B13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[2]}]
 set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33 DRIVE 4 SLEW SLOW} [get_ports {sfp_en[3]}]
 create_clock -name adc_dco -period 12.500 [get_ports adc_dco]
-create_clock -name ref_clk -period 20.000 [get_ports ref_clk_p]
+# REF_CLK is 25 MHz, or the station clock's 125 MHz on the copy for the receive side (RXREF_SEL; the acceptance run counts it): timed for the faster, with 1 % to spare
+create_clock -name ref_clk -period 7.920 [get_ports ref_clk_p]
 
 # The converter's data change at its clock's edges, 0.1 ns apart (AD9251, table 4: DCO to data skew, typical); 0.6 ns is allowed here for its spread, the traces and
 # the unequal legs of the clock. What an edge launches is taken by the same edge, which arrives later through the global buffer: hence half a period, 6.25 +- 0.6.

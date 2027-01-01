@@ -114,8 +114,8 @@ reaches a chip. This closes rev A's fault of serial words written into unpowered
   5V0_A is still under the 5.0 V the DAC60508s' gain of two needs. Software waits 0.5 s after "rails good" before it
   sets the DACs' gain, or reads their alarm and clears it (docs/BRINGUP.md).
 - **On rev C's three 3.3 V supplies (U1500, U1590, U1660) the same divider is a limit from below too** (looked at again on 2026-12-31, after an outside review of ECP5-white-rabbit). The station clock's buffer U1520, an LMK1D1204, wants its supply
-  up from 10 to 90 % in 20 ms (lmk1d1204.txt L514). With the trip at 85 % (162 k over 12.4 k) and 1 uF at NR/SS that takes 9.7 ms, and 19.5 ms with every tolerance against it (computed). So neither a lower trip nor a larger capacitor there. 169 k would give
-  15.7 ms at the worst, and its highest trip would still be 3 % under the rail: for a later revision. The 2.5 V rail takes 25 ms, 62 at the worst; the CDCLVD1204 on it names no limit.
+  up from 10 to 90 % in 20 ms (lmk1d1204.txt L514). Until 2026-12-31 the trip stood at 85 % (162 k over 12.4 k) with 1 uF at NR/SS: up to 20.9 ms with every tolerance against it, and 0.9 uF where the regulator
+  wants 1 (Astra's D3). Now 174 k over 12.4 k and 1.5 uF: 1.6 to 19.6 ms, 1.35 uF at the least, and the highest trip 1.5 % under the rail, all by the tolerances alone (computed; what a pin's leakage and the temperature add is in 19.29). The 2.5 V rail takes 25 ms, 62 at the worst; the CDCLVD1204 on it names no limit.
 
 **2.4 Outputs that act on the world rest off.** The transmit enable and the four trigger lines have pull-downs on
 the module's side that beat any pull-up an unconfigured FPGA applies; the trigger drivers and the PA also need a
@@ -404,14 +404,14 @@ the parts' own data-sheet figures and writes it to `docs/MODEL_CHECKS.md`. This 
 from the 12 V bus. Its data sheet says 1.7 to 5.7 V in, 6.0 V absolute maximum. So:
 
 * the PA's 8 V comes from a TPS7A4700 (36 V in), set by grounding its 6.4 V and 0.2 V program pins;
-* the 5 V rails' bus is **5.5 V, not 5.6**: with the converter's tolerance it is 5.38 to 5.66 V, under the 5.7 V
-  limit and above 5.05 V plus the 0.24 V dropout. The margin at the bottom is 40 mV with every tolerance against
+* the 5 V rails' bus is **5.5 V, not 5.6**: with the converter's tolerance it is 5.40 to 5.64 V (59.0 k over 10.0 k, 0.1 %, since 2026-12-31; 5.38 to 5.66 before), under the 5.7 V
+  limit and above 5.05 V plus the 0.24 V dropout. The margin at the bottom is 60 mV with every tolerance against
   it; the model's headroom rule holds it.
 * Its quiescent current is 15 mA (41 mA at 1 A), which the tree counts.
 
-**10.2 Rev C draws 1.28 A from 12 V with everything on: 15.4 W** by typical figures (`docs/MODEL_CHECKS.md`, 1283 mA; 1.56 A
-with every part at its maximum), and about 1.0 A as the radio alone. About 14 W is dissipated on the board. **It runs from 12 V at its
-DC jack when fully used**, with a fan across it at 2 m/s or more, or along it at 3 m/s or more. The rest of this section is rev B's:
+**10.2 Rev C draws 1.31 A from 12 V with everything on: 15.8 W** by typical figures (`docs/MODEL_CHECKS.md`, 1313 mA; 1.61 A
+with every part at its maximum), and about 1.0 A as the radio alone. About 15 W is dissipated on the board. **It runs from 12 V at its
+DC jack when fully used**, with a fan across it at 2 m/s or more. The rest of this section is rev B's:
 0.97 A and 11.7 W (974 mA, D+2;
 852 mA and 10.2 W with rev B's two detector inputs and four triggers). The FMC allows 1 A. The standard's allowance
 for a module's heat is 10 W, which D+2 is over.
@@ -551,10 +551,10 @@ short as the room allows; this table is the whole of each.
 | J1000 to J1060, inputs 0 to 6 (vertical) | IN0 / -2..+5V | in: 50 ohm (two 24.9 ohm, the foot switched to ground) or AC terminated; 100 ohm, clamps, a TLV3801 (section 8) | **-2 to +5 V at the jack** in the 50 ohm mode (the default); -1 to +2.5 V for levels when AC terminated. The terminations are 0805s of 0.4 W: +5 V may be held there. IN4 to IN6 are absent on ZCU102 J4 ("NOT ON ZCU102 J4" on the silk) |
 | J1100 to J1150, outputs 0 to 5 (vertical) | OUT0 / OUT 5V | out: an LMG1025 on its own 5 V through 2 ohm | about 4.8 V into 50 ohm. Into 50 ohm only, and never driven from outside: held high into a short, 2.5 A would flow through the 2 ohm 0603. OUT4 and OUT5 are absent on ZCU102 J4 |
 | J650, REF IN (edge) | REF IN 10MHz / -2..+2.5V | in: the inputs' front end (section 8), TERM_REFIN, into an SN65LVDT2 | **-2 to +2.5 V at the jack.** Since rev C the comparator has the jack's whole voltage (R650 is 0 ohm), so -1.0 to +2.6 V is the range it is specified for, 2.8 V either way its absolute maximum, and 5 V would push 18 mA through the clamp (until 2026-12-29 this row and the silkscreen said +5 V, rev B's figure). A GPSDO's sine (threshold near 0 V, 50 ohm) from about -10 to +10 dBm; +13 dBm reaches -1.4 V, harmless but outside the specified range: 3 dB before the jack. Or a 3.3 V logic square from 50 ohm (threshold at the middle of its swing). 10 or 25 MHz, as the synthesizer's registers are set. Rev B's Schmitt squarer needed +7 dBm or more |
-| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS, about 1.6 V into 50 ohm; REF IN, the TCXO, the VCXO or the station clock's 125 MHz, as selected |
-| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). A supply of up to 24 V only leaves it off. **Not 28 V**: that is the eFuse's absolute maximum, and a plug pushed on to a live supply overshoots (C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
-| J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.65 k, the sheet's highest ILM: 0.43 to 0.58 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
-| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1283 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
+| J670, REF OUT (edge, the 1 pps's place in rev B) | REF OUT / 3.3V | out: an SN74LVC1G34 on 3.3 V through 33 ohm | 3.3 V CMOS for an input of high impedance; into 50 ohm about 1.6 V and 32 mA, past the 24 mA its sheet recommends (50 is its maximum): to look at, not to run; REF IN, the TCXO, the VCXO or the station clock's 125 MHz, as selected |
+| J350, DC jack | DC IN 11-15V 3A / Antenna Bias-T DC (Jason's words, Prompt 55; 0.75 mm text on end between U350 and the jack, section 19.5) | in: centre positive, through an SS34 (a reversed plug sees a diode) and an eFuse (TPS259470A, U350) | **11 to 15 V at the jack**: on above 10 V at the eFuse (402k over 54.9k, VUVLO 1.20 V), locked out above 17.2 V there and back below 15.7 V (402k over 30.1k, VOV 1.20 and 1.09 V; `tools/jack_range.py`), about 0.4 V more at the jack; 2.5 A limit (1.33k on ILM). A supply over 15 V is not for this jack: the eFuse leaves the card off, but the clamp D351 stands before it and begins to conduct at 22.2 V (until 2026-12-31 this line called 24 V harmless). **Not 28 V**: that is the eFuse's absolute maximum, and a plug pushed on to a live supply overshoots (C350 is 50 V, D350 40 V). It feeds the mast feeds and can feed the whole module |
+| J1400, fan header (pins) | FAN 12V / 1: GND (0.75 mm, on end beside pin 1) | out: the 12 V bus through a TPS259470A (U1400), 0.5 A (6.49 k; the sheet's range for ILM ends at 6.65 k, and 1 % over that was outside: 0.44 to 0.59 A); pin 3 the fan's tachometer (10 k to 3.3 V), pin 4 PWM open | a 60 to 80 mm 12 V PC fan, 3- or 4-pin plug, pin 1 ground (section 19.5); the bus is the jack's own voltage when a supply is in it, so 12 V there |
+| J101, FMC LPC (back) | FMC LPC / IN 12V, VADJ 1.8/2.5V (on the back) | in from the carrier: 12P0V, VADJ, 3P3VAUX; the fast LVDS both ways | 12 V at about 1000 mA typical as the radio alone, 1313 mA with rev C's station clock and tone, against the standard's 1 A (a fully used card runs from 12 V at its DC jack, section 10.2); VADJ 1.8 V (ZCU102) or 2.5 V (ZC706, ZedBoard), set by the carrier from the EEPROM |
 
 How the labels are placed: beside their own jacks, nearer each than any other jack by 2.5 mm, over no pad and as
 little as possible of any part's body; where the parts round a jack leave no room, the label stands off and a silk
@@ -1942,7 +1942,7 @@ sticking this in a box on the roof."
 - **The 12 V budget** (`sim/budget_max.py`): without a fan 853 mA typical and 1020 mA with every part at its
   maximum; with an 80 mA fan 933 and 1120 mA, against the FMC's 1 A. A typical module and a quiet fan fit the
   carrier's 12 V; at the extremes the DC jack, as before. With a supply in the jack the fan sees the jack's voltage
-  (15 V, and 17.9 V at the most before the lockout), where a 12 V fan is usually rated to 13.8 V: the README asks for 12 V there.
+  (15 V, and 17.9 V at the most before the lockout), where a 12 V fan is usually rated to 13.8 V: the README asks for 12 V there (since 2026-12-31; this line had said so before it did).
 - **Where it went.** No 11 mm of the top was free on both faces. The one place is on the front edge between the DC
   jack's body and the 1 pps jack's, 6.2 mm, where the jack's label stood: the header's row of four pins points at
   the edge, pin 1 innermost (west), and a fan's plug (about 5 mm wide) stands between the two jacks' bodies with
@@ -3002,3 +3002,38 @@ or connection was found, and some 70 sentences were not true or not true any mor
   capacitors empty into the inputs (7 to 9 mA for 0.1 ms, of 10 allowed); RAILS_PG does not see a dead 5.5 V converter.
 - **The lesson:** a gate that has a list of exceptions passes whatever is on the list. The schematic's four resistors, the thermistors' distance and the inhibit's pull-up were each an entry in such a list, with a reason that had been true. So every list was read once more: nine of the distance gate's 27 entries
   excused nothing any more, one of them under a number that had gone to another part, and three of the fault test's reasons were for parts that are never planted. All are deleted, and both programs now fail on an entry that nothing needs.
+
+### 19.29 An outside review of the whole release, and what it changed (GPT-6.3 Astra, 2026-12-31, Prompt 151)
+
+110 findings, 12 of them major, none of those wrong; no fault that would have kept every board from working. Each finding with its answer is in `design-reviews/EVALUATION_ROUND3.md`. What changed on the board, by `tools/revc_astra_round.py` on the finished copper and
+without a new route of the fast path:
+
+| what | before | now | why |
+|---|---|---|---|
+| R358, R359, the jack's "I am good" | 402 k, 56.2 k | 51 k, 10 k | Once the jack's eFuse U350 is on, this divider has to hold the carrier's eFuse U200 off, which takes up to 1.223 V. It gave 1.12 V at U350's lowest threshold (computed, with the pin's 3 uA of leakage), so from 9.7 to 10.8 V behind the diode both could be on. Now 1.53 V |
+| R320, R321, R330, R331, the converters' dividers | 1 %, 5.52 and 3.79 V | the feet 0.1 %; 5.52 and **3.86 V** | with the reference's own tolerance 1 % parts could pass the 5.7 V that the regulators behind them take. 70 mV more on the 3.8 V bus pay for the 136 mV that its pour loses on the way to the tone's regulator |
+| R242; R1502, R1592, R1662, the set-points of 5V0_A and the three 3.3 V rails | 1 % | 0.1 % | the DACs' gain of two needs 5.0 V, and the Si549's bus shifter 0.6 V over VADJ |
+| C1502, C1592, C1662 and R1503, R1593, R1663 | 1 uF; 162 k | 1.5 uF; 174 k | the regulator wants 1 uF that is there in truth, the clock's buffer a rise of 20 ms at the most: now 1.35 uF at the least and 19.6 ms at the most, by the tolerances. The fresh reader of this change added what I had left out: FB_PG's 100 nA make it 20.7 ms, unless the capacitor loses 4 % or more at 3.3 V; and X5R's 15 % over temperature leave 1.15 uF. Kept so: both limits cannot be met with every worst case at once |
+| R1302, R1352, R1401, three current limits | 6.65 k | 6.49 k | 6.65 k is the end of the sheet's range, and 1 % over it was outside |
+| C517, C518, C537, C538 | none | 100 nF | pins 28 and 32 of the two synthesizers, the digital supplies, were 9 to 12 mm from a capacitor |
+| U1220's digital supply, C1241, C1244, C1245 | on 3V3_D; none; none | on 3V3_A; 1 uF; 1 uF | its sheet wants the digital supply not over the analog one, 1 uF at each of three pins, and the reference's capacitor beside its pins |
+| R420, 2.2 k from SPI_CS_STROBE to ground | none | fitted | an FPGA without a bitstream pulls the line up, and the slow ADC would then be selected |
+| R1724, the monitor mixer's bias | 1.8 k | 1 k | the sheet's table goes by the output's frequency, and ours is DC |
+| MTX_FEED, MRX_FEED, the mast feeds inside the board | 0.20 mm | 0.25 mm | 22 K warmer at the limit, with the copper as thick as the stack really has it |
+| the via behind U350 | 0.25 mm | 0.4 mm | it carries the whole card from the jack, 1.9 A at the most |
+| a via of TONE_RX beside the DC jack | its rim 1.9 mm from the middle line of the jack's live foot | 3.8 mm; the jack's nearest metal is 0.9 mm away, 0.65 with its play | the foot may move by 0.25 mm in its slot |
+
+- **The models were wrong in the same direction as the hope.** Loads that no part's definition carried were in the current and not in the heat; the jack's own path was in neither; inner copper was 15 % too thick. Put right, the card takes 1.31 A instead of 1.28, and the power amplifier's lead is 3 to 4 °C warmer. **Air along the
+  card at 3 m/s, which the README had offered, is over the limit.** `sim/thermal.py` now stops when the watts on the plate are not the watts that come in, and a gate runs it from 15 V at the jack as well.
+- **Ten of the twelve majors were in the program that tests the card,** and it had passed 51 tests on the simulated one and found 1523 of 2046 planted faults there. They had one thing in common: the simulator was kinder than the bench. Its waits fed the watchdog, the real helper's did not. It took a threshold as it was asked for, without the comparator's own
+  feedback. It knew no pause of a person at a cable. So the simulator learned each of these first, the old program then failed on it, and only then was the program changed.
+- **A cure is a change like any other.** The first new divider for the jack was still too low, because it reckoned with 1 uA of leakage and the sheet allows 3; the gate that had just learned this divider said so within a minute. A guard read the thermistor through the serial bus while the carrier loop was writing to it. A faster calibration of
+  the windows passed on one simulated card and failed on the next; it has been run on 64 since.
+- **Two fresh readers went over the cures the same night,** one over the board, one over the program and gateware. Neither found anything serious. What the board's found is in the table above and in this list. The other's: a forgotten
+  20 dB pad would have been noticed only after the 50 ohm were off (now it is proved first); Ctrl-C reached the helper too, and could leave an input without its 50 ohm (now the helper puts them back in every case); a helper whose reader had
+  stopped could hang with the PA on (now it gives up after its 15 s); two helpers could fight (now one at a time). `gateware/bringup/tb/test_io.py` runs the real helper on a stand-in for the board: 12 tests.
+- **An older fault, found on the way:** the MMCM that makes the station's clocks was never reset after its reference had gone away, which its sheet asks for (`gateware/timing/rtl/relock.v`).
+- **Another, found in a picture:** two corrected currents (the tone's divider, the double op-amps) had been entered in `gen/parts/`, whose files are copies that each build writes anew from `gen/parts/a/`. The gates had therefore judged the board with the
+  old ones, 1299 mA in place of 1313. They were run again, and `tools/compare_parts.py` now refuses a copy that somebody edited.
+- **Left as it is on this revision:** nothing on the card switches the amplifier and the mast feeds off when the carrier stands still (an independent cut-off belongs on the next one); the clock drivers' shared capacitors; the trigger drivers' capacitors on the back; a short on a live mast feed, which takes the eFuse past its sheet for some
+  microseconds even with the diode; and with a dead regulator for 3V3_D alone the slow ADC, now wholly on 3V3_A, may be selected and drive the bus's return line into chips without supply (RAILS_PG is low then, and the self-test stops there).

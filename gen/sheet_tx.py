@@ -108,7 +108,7 @@ def draw(c):
     loip, loin = xy(mod, "LOIP"), xy(mod, "LOIN")
     x0, y0, x1, y1 = box_of(mod)
     syn = synthesizer("U520", loip[0] - 63.5, y1 + 162.56, dict(
-        caps=["C521", "C522", "C523", "C524", "C525", "C526", "C527"], ce="R521", rfen="R522", rset="R523",
+        caps=["C521", "C522", "C523", "C524", "C525", "C526", "C527"], near=["C537", "C538"], ce="R521", rfen="R522", rset="R523",
         nf="C528", bf="C529", reg="C530", c1="C531", r2="R524", c2="C532", r3="R525", c3="C533", cref="C534",
         lp="L521", ln="L522", cp="C535", cn="C536"),
         "MAX2871, a frequency synthesizer, 23.5 MHz to 6 GHz: an oscillator inside, locked to a multiple of 25 MHz.\n"

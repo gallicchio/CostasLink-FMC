@@ -20,15 +20,15 @@ module nocard_top #(parameter PER = 4) (input wire clk125_p, clk125_n, si570_p, 
         .M_AXI_REG_awaddr(awaddr), .M_AXI_REG_awprot(), .M_AXI_REG_awvalid(awvalid), .M_AXI_REG_awready(awready), .M_AXI_REG_wdata(wdata), .M_AXI_REG_wstrb(), .M_AXI_REG_wvalid(wvalid),
         .M_AXI_REG_wready(wready), .M_AXI_REG_bresp(bresp), .M_AXI_REG_bvalid(bvalid), .M_AXI_REG_bready(bready), .M_AXI_REG_araddr(araddr), .M_AXI_REG_arprot(), .M_AXI_REG_arvalid(arvalid),
         .M_AXI_REG_arready(arready), .M_AXI_REG_rdata(rdata), .M_AXI_REG_rresp(rresp), .M_AXI_REG_rvalid(rvalid), .M_AXI_REG_rready(rready));
-    wire [3:0] back, pads_on; wire [31:0] bits; wire [35:0] tap; wire second_s;
+    wire [3:0] back, pads_on; wire [31:0] bits; wire [35:0] tap; wire second_s, dead;
     nocard_core #(.PER(PER)) u_all (.bclk(bclk), .rstn(rstn), .awaddr(awaddr[15:0]), .awvalid(awvalid), .awready(awready), .wdata(wdata), .wvalid(wvalid), .wready(wready), .bresp(bresp), .bvalid(bvalid),
         .bready(bready), .araddr(araddr[15:0]), .arvalid(arvalid), .arready(arready), .rdata(rdata), .rresp(rresp), .rvalid(rvalid), .rready(rready), .clk5(clk5), .clk(clk), .free_clk(free_clk),
         .step_clk(step_clk), .locked({1'b1, lock2, lock1}), .pad_in(back), .bits(bits), .tap(tap), .pads_on(pads_on), .ps_go(ps_go), .ps_up(ps_up), .ps_done(ps_done), .second_s(second_s),
-        .free_ev(), .step_ev());
+        .free_ev(), .step_ev(), .dead(dead));
     reg [7:0] rs = 8'hFF; always @(posedge clk or negedge lock1) if (!lock1) rs <= 8'hFF; else rs <= {rs[6:0], 1'b0};
     genvar g;
     generate for (g = 0; g < 4; g = g + 1) begin : p
-        ser_usp u_ser (.clk5(clk5), .clk(clk), .rst(rs[7]), .on(pads_on[g]), .bits(bits[8*g+7:8*g]), .tap(tap[9*g+8:9*g]), .back(back[g]), .pad(pad[g]));
+        ser_usp u_ser (.clk5(clk5), .clk(clk), .rst(rs[7]), .on(pads_on[g]), .dead(dead), .bits(bits[8*g+7:8*g]), .tap(tap[9*g+8:9*g]), .back(back[g]), .pad(pad[g]));
     end endgenerate
     assign mem_cs_n = 1'b1; assign mem_cke = 1'b0;
     reg [23:0] lit = 24'd0; always @(posedge clk) lit <= second_s ? 24'hFFFFFF : lit - {23'd0, lit != 24'd0};
