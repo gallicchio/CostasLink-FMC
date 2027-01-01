@@ -23,7 +23,7 @@ For the ZCU102 first. `nocard/` is it alone, for a board without the card; `zcu1
 | `../bringup/rtl/card_rev.v` | which revision of the card is there, and so which lines may be driven (`docs/TIME_TRANSFER_OPTIONS.md` 10.5). In the bring-up core since 2026-12-31, so in both bring-up builds and in `zcu102/`; its own test is `tb/tb_rev.v` |
 | `rtl/ser_usp.v`, `in_mux.v` | the pads of the UltraScale+: 1 ns steps, then 512 fine ones; the choice of an input's source |
 | `sw/timing.py`, `timing_io.c` | the program, and its small helper on the board |
-| `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, 25 tests, `tb_rev.v` and `tb_relock.v` among them; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
+| `tb/` | `tsim.cpp`, the simulator, which knows when every edge truly came; `test_timing.py`, 26 tests, `tb_rev.v` and `tb_relock.v` among them; `test_faults.py`, the same tests on gateware with one line made wrong at a time; `tb_split.v`, the two cores' bus |
 | `nocard/` | the ZCU102 without a card: `build.tcl`; `listen.tcl`, which only listens on four FMC pins; `run_timing.py`, the steps on the board, or in the simulator with `--sim build/timing_sim`; `night.py`, a run every hour through a night; **`BOARD_TEST.md`, the test on a bare ZCU102 step by step, with every pin it touches, its results and what comes next**; `compare_runs.py`, two runs against each other |
 | `zcu102/` | the card's build: both cores; the stamper on the six input jacks of rev C, the edges on the six; the station's time from the card's 25 MHz |
 

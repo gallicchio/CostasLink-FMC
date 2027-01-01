@@ -2,7 +2,7 @@
  *   r OFF [N]   read N registers from OFF on      R OFF N   the same register N times      w OFF VAL   write      s US   wait
  *   f N         up to N stamps from the memory, three words each (oldest first; it ends where the memory is empty)
  *   h K N       K = {input, table or histogram}: N entries of the calibration's memory
- *   z           let go: every output low, its queue empty, and the pads given back. Done at the end of the input too
+ *   z           let go: every output low, its queue empty, and the pads given back. Done at the end of the input too, at a signal, and when nobody reads
  * A line whose last word is "lost": the station's clock was not there for some of its registers. A write so answered is as a rule not done, also not later (rtl/bus_cross.v has the two narrow
  *             exceptions): write it again. The values of a read are then no values.
  *   timing_io BASE       It ends when its input ends. The simulator (tb/tsim.cpp) compiles the commands in. */
@@ -55,6 +55,7 @@ void io_line(char *line, FILE *out) {
 
 #ifndef SIMULATED
 #include <fcntl.h>
+#include <signal.h>
 #include <sys/mman.h>
 #include <time.h>
 #include <unistd.h>
@@ -62,8 +63,11 @@ static volatile uint32_t *regs;
 uint32_t rd(uint32_t off) { return regs[(off & 0xFFFF) >> 2]; }
 void wr(uint32_t off, uint32_t val) { regs[(off & 0xFFFF) >> 2] = val; __sync_synchronize(); }
 void wait_us(unsigned us) { struct timespec a; a.tv_sec = us / 1000000; a.tv_nsec = (long)(us % 1000000) * 1000; nanosleep(&a, 0); }
+static volatile sig_atomic_t leaving;
+static void on_signal(int s) { (void)s; leaving = 1; }
 int main(int argc, char **argv) {
     static char buf[1 << 16];
+    struct sigaction sig = {0}, was;
     int fd;
     if (argc < 2) { fprintf(stderr, "usage: timing_io BASE\n"); return 2; }
     fd = open("/dev/mem", O_RDWR | O_SYNC);
@@ -71,8 +75,11 @@ int main(int argc, char **argv) {
     regs = mmap(0, 0x10000, PROT_READ | PROT_WRITE, MAP_SHARED, fd, (off_t)strtoul(argv[1], 0, 16));
     if (regs == MAP_FAILED) { perror("mmap"); return 1; }
     if (rd(0) != 0x54494D45u) { fprintf(stderr, "register 0 is %08x: this is not the timing bitstream\n", rd(0)); return 1; }
+    sig.sa_handler = on_signal;                                 /* without SA_RESTART: a signal ends a read, a wait and a blocked answer too, and then the outputs go to rest */
+    sigaction(SIGINT, 0, &was); if (was.sa_handler != SIG_IGN) sigaction(SIGINT, &sig, 0);
+    sigaction(SIGTERM, &sig, 0); sigaction(SIGHUP, &sig, 0); sigaction(SIGPIPE, &sig, 0);
     printf("timing_io 1\n"); fflush(stdout);
-    while (fgets(buf, sizeof buf, stdin)) { io_line(buf, stdout); fflush(stdout); }
+    while (!leaving && fgets(buf, sizeof buf, stdin)) { io_line(buf, stdout); fflush(stdout); }
     io_rest();
     return 0;
 }

@@ -8,8 +8,12 @@ taps are and how they stand in a real chip, jitter, the first registers' bad mom
 and the pads are models here, by the same author as the gateware.
 """
 import os
+import signal
+import struct
 import subprocess
 import sys
+import tempfile
+import time
 import traceback
 
 import numpy as np
@@ -349,6 +353,54 @@ def t_flush_inputs():
     assert lost > 500 and abs(have + lost - 4 * n) < 0.03 * 4 * n, (have, lost, 4 * n)     # the edges between the two switches are not all seen: some 0.1 us at either end
     m.inputs(15), m.wait(3), m.inputs(0), m.flush(), m.wait(20)
     assert m.rd(0x60) == 0, "%d old stamps after the memory was emptied" % m.rd(0x60)
+
+
+def t_helper_ends():
+    """sw/timing_io.c with its real main(), on a file in place of the board's memory: however it ends, its outputs are at rest afterwards. Ctrl-C is its own only where nobody above it keeps that."""
+    d = tempfile.mkdtemp(dir=SIM)
+    src = '#include <fcntl.h>\n#include <signal.h>\n#include <stdio.h>\n#include <unistd.h>\n#define open(p, f) open("mem.bin", O_RDWR)\n#include "%s"\n' % os.path.join(os.path.dirname(HERE), "sw", "timing_io.c")
+    subprocess.run(["gcc", "-O2", "-Wall", "-x", "c", "-", "-o", os.path.join(d, "io")], input=src, text=True, check=True)
+    mem = os.path.join(d, "mem.bin")
+
+    def start(**k):
+        m = bytearray(65536)
+        for at, v in ((0, 0x54494D45), (0x0C, 2 << 24), (0x87C, 0x43415244)):
+            struct.pack_into("<I", m, at, v)
+        open(mem, "wb").write(m)
+        h = subprocess.Popen([os.path.join(d, "io"), "0"], cwd=d, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, **k)
+        assert h.stdout.readline() == "timing_io 1\n"
+        for x in ("w 100 1", "w 140 1", "w 804 1"):
+            h.stdin.write(x + "\n"), h.stdin.flush()
+            assert h.stdout.readline() == "ok\n"
+        return h
+
+    def rest():
+        m = open(mem, "rb").read()
+        return [struct.unpack_from("<I", m, at)[0] for at in (0x100, 0x140, 0x804)]
+
+    bad = []
+    for how in ("end", "TERM", "HUP", "INT", "TERM in a wait", "nobody reads"):
+        h = start()
+        if how == "end":
+            h.stdin.close()
+        elif how == "nobody reads":
+            h.stdout.close(), h.stdin.write("r 0\nr 0\n"), h.stdin.flush()
+        else:
+            if "wait" in how:
+                h.stdin.write("s 20000000\n"), h.stdin.flush(), time.sleep(0.2)
+            h.send_signal(getattr(signal, "SIG" + how.split()[0]))
+        try:
+            h.wait(3)
+        except subprocess.TimeoutExpired:
+            bad.append("%s: it does not end" % how), h.kill(), h.wait()
+        if rest() != [0, 0, 0]:
+            bad.append("%s: outputs left at %s" % (how, rest()))
+    h = start(preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_IGN))
+    h.send_signal(signal.SIGINT), time.sleep(0.2)
+    if h.poll() is not None:
+        bad.append("an ignored Ctrl-C ends it")
+    h.kill(), h.wait()
+    assert not bad, "; ".join(bad)
 
 
 def t_benches():

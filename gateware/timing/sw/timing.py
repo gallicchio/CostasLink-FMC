@@ -3,6 +3,7 @@
 
 A time is a pair: a second, and picoseconds after it as a float good to 0.03 ps (numpy: two arrays). A difference of two times is taken with diff_ps(), which does not lose digits.
 """
+import signal
 import subprocess
 
 import numpy as np
@@ -17,7 +18,8 @@ class Fault(Exception):
 class Link:
     """timing_io, or the simulator: a command a line, an answer a line."""
     def __init__(self, cmd, first=None):
-        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
+                                  preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_IGN))     # Ctrl-C is this program's: ssh would die of it at once, and nothing could be put back
         if first is not None:
             self.p.stdin.write(first + "\n")
             self.p.stdin.flush()
