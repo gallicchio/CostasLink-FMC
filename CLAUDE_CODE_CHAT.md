@@ -3786,3 +3786,17 @@ Understood: Jason pushes, and this session stops asking about it. `main` of Cost
 
 > Run an Astra review on this board like the ECP5 white rabbit season did on its board. Then fox any problems that are found.
 
+
+### Response to Prompt 151 (2026-12-31, 20:40 to 23:38, Claude Opus 5.6)
+
+**Astra's verdict: "Order after the listed changes, not this release unchanged. I found no demonstrated universal board failure."** 110 findings, 12 of them major; my status lines said 114 twice, which was wrong. It took 72 minutes and 6,073 of the Copilot plan's credits.
+
+- **The card would have worked; its test program would not have.** Ten of the twelve majors were in the program for the first evening. It would have called a good card faulty several times, and once put 5 V on an input that takes 2.5. Our simulated board was kinder than a real one, so it never showed. The simulator was corrected first, then the program.
+- **On the board:** with a weak supply at the DC jack (11 V), the FPGA board could have gone on feeding the card too. That divider is changed, and smaller things with it: tighter resistors at the supplies, six capacitors, one pull-down, wider antenna feeds, two vias. 1104 parts now. The fast path is untouched.
+- **In the gateware:** a stopped reference clock left outputs high. Now they go quiet within half a microsecond, and the clock generator is started again when the reference returns.
+- **Left as it is, with reasons:** nothing on the card switches the power amplifier and the antenna feeds off if the whole FPGA board freezes; then the jack's plug has to come out. Each finding's answer is in `design-reviews/EVALUATION_ROUND3.md`.
+- **Two fresh Claude readers went over the cures** and found nothing serious; their smaller points are cured too.
+- **One slip of mine, found in a picture:** two corrected currents had been entered in files that each build writes anew, so the release checks had run with the old ones (1299 mA in place of 1313). They were run again, and that step now refuses such an edit.
+- **Checks:** all 57 steps of the release, with the one known exception (the receiver's gain is 4.5 dB low at 5.2 GHz); 72 tests on the simulated board, 12 of the helper program, 25 and all 33 planted faults of the timing core, both card bitstreams within their timing. The long run over the bring-up program's 2046 planted faults is still going; its count follows here.
+- **The order files are new** (`mfg/release_revC/`, f00d59b): earlier downloads are void.
+- **Waiting for Jason:** his answer to JLCPCB about the oscillator Si549 (19 working days, to about January 28; a duty of 10 to 35 % on top if it proves US-made); the mixer ADL5380 is not confirmed yet; twelve edge jacks 132322 at Digi-Key; for the bench a 20 dB and a 10 dB SMA pad, two 47 ohm 10 W resistors, a 1 W 50 ohm load and a DC-pass bias tee (`~/pcbs/BUY_FOR_LAB.md`).
