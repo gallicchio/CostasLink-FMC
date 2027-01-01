@@ -113,6 +113,9 @@ reaches a chip. This closes rev A's fault of serial words written into unpowered
   own time constant (33.2 k x 4.7 uF, 0.16 s), about 0.4 s from 87 % to within 1 %. So "rails good" can come while
   5V0_A is still under the 5.0 V the DAC60508s' gain of two needs. Software waits 0.5 s after "rails good" before it
   sets the DACs' gain, or reads their alarm and clears it (docs/BRINGUP.md).
+- **On rev C's three 3.3 V supplies (U1500, U1590, U1660) the same divider is a limit from below too** (looked at again on 2026-12-31, after an outside review of ECP5-white-rabbit). The station clock's buffer U1520, an LMK1D1204, wants its supply
+  up from 10 to 90 % in 20 ms (lmk1d1204.txt L514). With the trip at 85 % (162 k over 12.4 k) and 1 uF at NR/SS that takes 9.7 ms, and 19.5 ms with every tolerance against it (computed). So neither a lower trip nor a larger capacitor there. 169 k would give
+  15.7 ms at the worst, and its highest trip would still be 3 % under the rail: for a later revision. The 2.5 V rail takes 25 ms, 62 at the worst; the CDCLVD1204 on it names no limit.
 
 **2.4 Outputs that act on the world rest off.** The transmit enable and the four trigger lines have pull-downs on
 the module's side that beat any pull-up an unconfigured FPGA applies; the trigger drivers and the PA also need a
