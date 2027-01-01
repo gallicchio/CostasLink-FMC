@@ -104,7 +104,7 @@ For afterwards: [questions a listener may ask](questions.md), answered in a few 
 | [The price of speed](anim/window.mp4) | A quick edge needs a wide-open receiver, and that lets everybody else in. |
 | [The wait keeps the wrong answer in](img/t1_10_chip.png) | Measured in a real FPGA: a wrong answer half a nanosecond long, and a chain of gates that keeps it in. |
 | [A slow clock that sees a fast edge](anim/sampler.mp4) | How the FPGA drew that picture of itself, with a clock of 4 ns. |
-| [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2046 boards broken on purpose. |
+| [Test the test](anim/planted.mp4) | A checking program is itself checked, with 2050 boards broken on purpose. |
 
 ## 1. A radio that answers in twelve nanoseconds
 

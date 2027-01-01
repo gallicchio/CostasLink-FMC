@@ -53,9 +53,9 @@ spectrum analyser and a signal generator.
   So measure: 59.0 k from C323's pad to R320's other end, 38.3 k from C333's to R330's, 10.0 k from there to ground.
   Look also at R323 (143.6, 31.9) and R333 (back, 139.9, 41.3), 14.7 k each: they divide the supply for the enable pins of U320 and U330. With one missing, the pin gets
   the whole 12 V through 100 k; it bears 6 V. The rails come up as usual, so no program sees it.
-- **Three more to look at or measure**, for the transmitter: R772, 1 k (146.5, 1.6), holds the power amplifier's bias pin at 1.8 V, and without it the pin goes over its
+- **Four more to look at or measure**, three for the transmitter: R772, 1 k (146.5, 1.6), holds the power amplifier's bias pin at 1.8 V, and without it the pin goes over its
   2.0 V. R211 (149.5, 14.2) reads 100 k to ground and R401 (back, 15.2, 4.1) 2.2 k: they keep the amplifier's supply and the modulator off until the gateware
-  speaks, and no program can see them missing.
+  speaks, and no program can see them missing. The fourth, R420 (top, 16.2, 6.0), reads 2.2 k to ground too: it keeps the slow ADC unselected while the FPGA is empty.
 - **The tracks under the jacks.** Thirteen of the vertical jacks are flat, grounded metal squares that stand on the board, and signals pass below some of them. The
   solder mask insulates them. The ink printed over it is a second coat that nobody rates, neither JLCPCB nor the jack's maker (searched 2026-12-24). So measure each
   to ground at the pin named, power off: none may read under 10 ohm, and the two boards must agree. MOSI U620.7, SPI_SCLK U910.45, PA_EN R211.1 (149.0, 14.2; it reads R211's 100 k), LE_ATT_TX

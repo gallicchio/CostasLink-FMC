@@ -54,7 +54,7 @@ Four studies checked the design's assumptions from the idea down to the heat; th
 ## Rev C, 2026-12-26
 
 **Proved, by programs only; no rev C exists and nothing was measured:** KiCad's rule check has 0 errors and 0 unconnected; every gate of `tools/final_checks.py` is met but C5 (as on rev B); the fast path is rev B's copper, piece for piece; every footprint was compared
-with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 72 tests with rev C's program, and its acceptance run stops on 1523 of 2046 planted faults; every other one has a written reason (2026-12-29).
+with its part; the plotted copper joins what the circuit joins (`tools/net_plotted.py`); the simulated board passes its 72 tests with rev C's program, and its acceptance run stops on 1523 of 2050 planted faults; every other one has a written reason (2026-12-29).
 
 **Not proved:** the station clock's jitter, the tone's level and the monitor's size are computed. Rev C's bring-up bitstreams for the ZedBoard and the ZCU102 are built, with the clockless table in both, and in time (0.15 and 0.30 ns to spare), so is the ZCU102's with the timing core (0.23 ns; built before the table), and every line places on all five carrier slots; none has met a card.
 

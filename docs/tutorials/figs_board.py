@@ -349,7 +349,7 @@ def t3_02_faults():
             fs.text(ax, lx, yy - 7.6, name, size=fs.T_SMALL)
         x += ww
     fs.text(ax, 10, 19.0, "One fault at a time: a pin open, two neighbouring pins exchanged, a line stuck, a resistor doubled or missing.", size=fs.T_SMALL, color=fs.INK2, ha="left")
-    fs.text(ax, 10, 10.2, "Not planted: the nets that the simulator does not compute, with all capacitors and 87 of the 401 resistors.", size=fs.T_SMALL, color=fs.INK2, ha="left")
+    fs.text(ax, 10, 10.2, "Not planted: the nets that the simulator does not compute, with all capacitors and 87 of the 402 resistors.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.text(ax, 10, 14.6, "The written reasons: mostly pull-downs that count only before the program's first word, and supply pins with a twin.", size=fs.T_SMALL, color=fs.INK2, ha="left")
     fs.footer(fig, "gateware/bringup/tb/test_faults.py on rev C, " + F["date"] + ". The models and the program share one author and the same data sheets.")
     return fig

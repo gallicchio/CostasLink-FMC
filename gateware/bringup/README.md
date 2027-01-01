@@ -75,7 +75,7 @@ gcc -O2 -Wall -o clfmc_io clfmc_io.c                   on the carrier, in the fo
 gateware/bringup/sim/build.sh                          the simulator, into build/bsim (Verilator and g++)
 python3 gateware/bringup/tb/test_io.py                 12 tests of the real clfmc_io on files in place of the board's memory and bus, 3 s
 JOBS=14 python3 gateware/bringup/tb/test_board.py      72 tests, about four minutes with 14 at once. **Build the simulator again after every change to the board or the gateware:** the tests run on what is in build/bsim
-python3 gateware/bringup/tb/test_faults.py -j 5        about 15 minutes; not together with a build. --again FILE runs only what an earlier faults.txt has as not caught
+python3 gateware/bringup/tb/test_faults.py -j 20       all 2050: an hour and a half with 20 at once; not together with a build. --again FILE runs only what an earlier faults.txt has as not caught
 vivado -mode batch -source gateware/bringup/zedboard/build.tcl          the ZedBoard's bitstream, into build/out
 vivado -mode batch -source gateware/bringup/zcu102/build.tcl            the ZCU102's
 python3 tools/pins_vivado.py                                            every line of the module on all five carrier slots, placed, routed and checked: ten minutes
@@ -94,9 +94,9 @@ The build stops at any critical warning. Vivado drops a constraint that it does 
 
 ## What it cannot show
 
-- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1523 of 2046 planted faults of rev C (2026-12-29). In 33 more only the simulator complains. 490 have a written reason in `test_faults.py`, most of them pull-downs that count only
-  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none. The list was run in parts on 2026-12-29: 1857 faults on the program of that noon, 189 on the one of 08:39 (the changes between do not touch them); after the board's change that afternoon the 117 faults at the changed parts were planted again, with the same outcome.
-  **Not planted at all:** faults at parts whose nets the model does not compute: every capacitor, 87 of the 401 resistors (among them the synthesizers' loop filters, the comparators' series resistors, the RF pads, the current limits) and 21 of the 144 chips (among them the threshold buffers, the detectors, the station clock's fan-out). Three in four is of the planted ones, not of all that can be wrong.
+- **A wrong board is noticed in about three cases of four**: the acceptance run stops on 1523 of 2050 planted faults of rev C (the whole list, in the night to 2027-01-01, on the program and the board after Astra's review). In 33 more only the simulator complains. 494 have a written reason in `test_faults.py`, most of them pull-downs that count only
+  before the program's first word, and supply pins that have a twin; the test ends with an error while one has none.
+  **Not planted at all:** faults at parts whose nets the model does not compute: every capacitor, 87 of the 402 resistors (among them the synthesizers' loop filters, the comparators' series resistors, the RF pads, the current limits) and 21 of the 144 chips (among them the threshold buffers, the detectors, the station clock's fan-out). Three in four is of the planted ones, not of all that can be wrong.
 - **The models and the program have one author and the same data sheets.** A data sheet misread by one is misread by both. Only the wiring is independent.
 - The receiver has thermal noise, and the oscillators a random starting phase and error (`BSIM_SEED=n`; 24 seeds passed). The modulator leaks a quarter of a full I of its carrier until the program trims it (since 2026-12-29; before, it had no leak, which hid that the program judged the points before the trim: a good board would have failed). No phase noise, no quadrature error (both are in `sim/concept/points.py`), no harmonics, no reflections. The radio levels are the data sheets' typical gains.
 - The converter's data bus arrives at the ideal moment. Its timing is in Vivado's constraints instead (6.25 +- 0.6 ns after the clock's edge).

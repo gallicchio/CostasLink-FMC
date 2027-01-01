@@ -91,6 +91,7 @@ KNOWN = [ln.split("  ->  ") for ln in r"""
 ^R668 of twice  ->  1.70 V on the clock buffer's select, which asks for 1.75 (0.7 of 2.5 V): nearly every part takes it as high
 ^R(40[56]|41[0-9]) of twice  ->  a series resistor in a digital line, of twice the value: slower, the same levels
 ^R1207 missing  ->  a pull-down that counts only while the logic rail is off
+^R420 (missing|of twice)  ->  a pull-down that counts only while the FPGA has no bitstream and pulls its pins up: docs/BRINGUP.md section 0 reads it with an ohmmeter
 ^R796 (missing|of twice)  ->  a pull-down that counts only until the expander drives the net: from power-on to the program's first word
 ^R1390 (missing|of twice)  ->  the mast feeds' lockout over 17 V: tried by hand once (docs/BRINGUP.md section 1)
 ^R358 (missing|of twice)  ->  with both 12 V plugged in, both inputs' eFuses are on: the higher supply feeds the card, and neither feeds the other (TPS25947 blocks reverse current). Measured by hand once (docs/BRINGUP.md section 1)
